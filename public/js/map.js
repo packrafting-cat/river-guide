@@ -775,14 +775,13 @@ function detailHtml(d) {
   const live = hasLiveFlow(d);
   const flow = f && (f.min || f.good || f.max || f.gauge || live) ? `
     <section class="block"><h3>Caudal</h3>
-      ${f.min || f.good || f.max ? `<div class="flow">${f.min ? `<span><small>Mín.</small>${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small>${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small>${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div><p class="note">${f.references?.length ? `Rangos del medidor ${d.rivermap ? "que usa RiverMap" : "propio"}${f.gauge ? " (" + esc(f.gauge) + ")" : ""}; no aplicables a ${d.rivermap ? "la estación oficial de esta ficha" : "las estaciones orientativas"}.` : (d.rivermap ? "Rango orientativo de RiverMap." : "Rango orientativo de Packrafting.cat.")}</p>` : ''}
+      ${f.min || f.good || f.max ? `<div class="flow flow-line">${f.min ? `<span><small>Mín.</small> ${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small> ${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small> ${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div><p class="note">${f.references?.length ? `Rangos del medidor ${d.rivermap ? "que usa RiverMap" : "propio"}${f.gauge ? " (" + esc(f.gauge) + ")" : ""}; no aplicables a ${d.rivermap ? "la estación oficial de esta ficha" : "las estaciones orientativas"}.` : (d.rivermap ? "Rango orientativo de RiverMap." : "Rango orientativo de Packrafting.cat.")}</p>` : ''}
       ${live ? '<div data-flow-live></div>' : f.gauge ? `<p>Medidor: ${f.gaugeUrl ? `<a href="${esc(f.gaugeUrl)}" target="_blank" rel="noopener">${esc(f.gauge)} ↗</a>` : esc(f.gauge)}</p>` : ''}
     </section>` : '';
   const draft = d.blogState === 'draft';
-  const links = LINKS.filter(([k]) => d.links?.[k] && !(k === 'video' && d.videos?.length)).map(([k, label, cls]) =>
-    k === 'blog' && draft
-      ? `<a class="btn draft" href="${esc(d.links[k])}" target="_blank" rel="noopener">${srcIcon(k)}${label} <small>· en construcción</small></a>`
-      : `<a class="btn ${cls || ''}" href="${esc(d.links[k])}" target="_blank" rel="noopener">${srcIcon(k)}${label}</a>`).join('');
+  // El artículo ya está arriba («Blog»): aquí no se repite.
+  const links = LINKS.filter(([k]) => k !== 'blog' && d.links?.[k] && !(k === 'video' && d.videos?.length)).map(([k, label, cls]) =>
+    `<a class="btn ${cls || ''}" href="${esc(d.links[k])}" target="_blank" rel="noopener">${srcIcon(k)}${label}</a>`).join('');
   const draftNote = draft && d.links?.blog ? '<p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p>' : '';
 
   return `
@@ -821,7 +820,7 @@ function detailHtml(d) {
         <ul class="tr-descents" data-descents hidden></ul>
       </section>
       ${d.videos?.length ? `<section class="block"><h3>Vídeos (${d.videos.length})</h3>${videosHtml(d.videos)}</section>` : ''}
-      ${links ? `<div class="links">${links}</div>${draftNote}` : ''}
+      ${links || draftNote ? `<section class="block"><h3>Más en otras webs</h3>${links ? `<div class="links">${links}</div>` : ''}${draftNote}</section>` : ''}
       ${SET.hide.comunidad ? '' : communityBlock(d)}
       ${SET.hide.apoyo ? '' : supportBlock()}
       ${d.spotify ? `<section class="block"><h3>🎵 Banda sonora</h3>${spotifyHtml(d.spotify)}</section>` : ''}
@@ -883,7 +882,7 @@ async function select(id, { fly = true, first = false } = {}) {
     body.querySelector('[data-hero-img]')?.addEventListener('error', (ev) => { ev.target.closest('.hero-wrap')?.replaceWith(Object.assign(document.createElement('div'), { innerHTML: heroPlaceholder() }).firstElementChild); }, { once: true });
     body.querySelector('[data-gallery]')?.addEventListener('click', () => openGallery(galleryItems(d), 0, { albums: d.albums || [] }));
     bindCommunity(body, d);
-    import('./descensos.js?v=4').then((m) => m.mountCardDescents(body, d)).catch(() => {});
+    import('./descensos.js?v=5').then((m) => m.mountCardDescents(body, d)).catch(() => {});
     mountFlow(body.querySelector('[data-flow-live]'), d);
     mountFlowStatus(body.querySelector('[data-flow-status]'), d);
     // Migas de pan: filtran el mapa por país, región o zona sin recargar la página.

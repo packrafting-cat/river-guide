@@ -53,6 +53,17 @@ async function load() {
       ${u.me ? '' : u.devices.map((d) => devRow(d, '', `<button type="button" class="no" data-dev="${esc(d.id)}">Quitar</button>`)).join('')}
       <div class="acts">${!u.me && n < max ? `<button type="button" data-inv>${out ? 'Volver a invitar' : 'Crear enlace nuevo'}</button>` : ''}${u.me ? '' : out || u.status === 'invited' ? '<button type="button" class="no" data-del>Borrar</button>' : '<button type="button" class="no" data-off>Retirar acceso</button>'}</div></article>`;
   }).join('');
+  focusAccount();
+}
+/** Desde /admin/socios/ se llega con #cuenta=<id>: se busca su cuenta y se lleva la vista hasta ella, una vez. */
+function focusAccount() {
+  const id = new URLSearchParams(location.hash.slice(1)).get('cuenta');
+  if (!id) return;
+  history.replaceState(null, '', location.pathname);
+  const a = accounts.find((x) => x.id === id), u = people.find((x) => x.id === id);
+  if (a) { $('#pubQ').value = a.name; paintAccounts(); }
+  const box = a ? $('#public') : u ? document.querySelector(`[data-u="${CSS.escape(id)}"]`) : null;
+  if (box) box.scrollIntoView({ block: 'start' }); else say('Esa cuenta ya no está.', true);
 }
 
 $('#devs').onclick = async (ev) => {

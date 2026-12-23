@@ -558,12 +558,48 @@ small.est { font-weight: 500; color: var(--muted); border-bottom: 1px dotted cur
 .cm-more > div { display: flex; flex-wrap: wrap; gap: 6px; }
 .cm-more:not([open]) > div { display: none; }
 
+/* Datos de la ficha en filas: nombre a la izquierda y dato a la derecha, sin casillas medio vacías */
+#detail .facts, #informacion .facts { display: block; margin: 0 0 6px; }
+#detail .facts > div, #informacion .facts > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0 10px; align-items: baseline; padding: 6px 0; border-radius: 0; background: none; border-bottom: 1px solid var(--line); }
+#detail .facts > div:last-child, #informacion .facts > div:last-child { border-bottom: 0; }
+#detail .facts dt, #informacion .facts dt { font-size: 12px; text-transform: none; letter-spacing: 0; }
+#detail .facts dd, #informacion .facts dd { margin: 0; font-size: 14px; }
+#detail .fact-sub, #informacion .fact-sub { display: inline; margin: 0 0 0 8px; }
+#detail .fact-rate, #informacion .fact-rate { display: inline-flex; gap: 5px; margin-right: 12px; }
+
+/* Rango de caudal en una línea */
+.flow-line { gap: 2px 14px; font-size: 14px; }
+.flow-line span, .flow-line span.good { background: none; padding: 0; }
+.flow-line small { display: inline; font-size: 12px; font-weight: 400; text-transform: none; }
+
+/* Ficha del mapa: vídeos de lado, enlaces pequeños y libros sin sus datos de catálogo (están en /libros/) */
+#detail .videos { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 168px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; }
+#detail .videos li { scroll-snap-align: start; }
+#detail .videos a { font-size: 12.5px; }
+#detail .videos a span:last-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+#detail .links { gap: 6px; margin-top: 6px; }
+#detail .links .btn { font-size: 12.5px; padding: 5px 9px; border-radius: 999px; }
+#detail .links .src-ico { width: 14px; height: 14px; margin-right: 4px; }
+#detail .bib-meta > div:not(:last-child) { display: none; }
+#detail .block > p:not(.note, .cm-summary) { font-size: 14px; }
+
+/* Valoración: el comentario y el botón salen al elegir las estrellas */
+@supports selector(:has(*)) {
+  .cm-form:not(:has([data-star][aria-checked="true"])) > :is(textarea, input[name="name"], button[type="submit"]) { display: none; }
+}
+/* Apoyo: tres botones y el resto como enlaces */
+.cm-support p { font-size: 14px; }
+.cm-support-row { align-items: center; gap: 6px 10px; }
+.cm-support-row .btn { font-size: 13px; padding: 6px 10px; }
+.cm-support-row .btn:nth-child(n+4) { border: 0; background: none; padding: 4px 0; color: var(--accent-ink); }
+.cm-support-row .btn:nth-child(n+4):hover { text-decoration: underline; }
+
 /* Casillas con varios datos (Topo Dirk, Cuenca, Descensos): dato principal, enlaces y explicación */
 .fact-sub { display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; font-weight: 600; }
 .fact-note { display: block; margin-top: 2px; font-size: 11px; line-height: 1.35; font-weight: 400; color: var(--muted, #667); }
 .fact-go { font: inherit; padding: 0; border: 0; background: none; color: var(--accent-ink); text-decoration: underline; cursor: pointer; }
 
-/* Descensos en la ficha del mapa (los de la página del tramo están en tramo.css) */
+/* Descensos en las dos fichas (descensos.js pone la clase card-descents) */
 /* Jerarquía por peso y color antes que por tamaño: fecha y caudal en negrita, compañeros en color de texto y el resto en gris. */
 .cd-top { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 12px; margin: 16px 0 4px; }
 .cd-top h3 { margin: 0; }
@@ -581,7 +617,7 @@ small.est { font-weight: 500; color: var(--muted); border-bottom: 1px dotted cur
 [data-theme=dark] .cd-flow { color: #7cc0ea; }
 .card-descents .tr-crew { font-size: 13px; color: var(--ink); font-weight: 500; }
 .card-descents .tr-crew .cp-av, .card-descents li .tr-crew > .muted:first-child { display: none; }
-.card-descents .cp-chip { color: inherit; text-decoration: none; }
+.card-descents .cp-chip { display: inline; padding: 0; margin: 0; background: none; font-size: inherit; color: inherit; text-decoration: none; }
 .card-descents .cp-chip:hover { text-decoration: underline; }
 .card-descents .cp-chip:has(+ .cp-chip)::after { content: ', '; }
 .cd-meta, .cd-text { color: var(--muted); font-size: 12.5px; }
@@ -678,6 +714,7 @@ a.cm-btn { text-decoration: none; }
 .pts-list { list-style: none; margin: 8px 0 0; padding: 0; font-size: 13.5px; }
 .pts-list li { padding: 3px 0; border-bottom: 1px dashed #e3e8eb; }
 .pts-list li b { display: inline-block; min-width: 56px; color: #3c4d57; font-variant-numeric: tabular-nums; }
+[data-theme=dark] .pts-list li { border-color: var(--line); }
 [data-theme=dark] .pts-list li b { color: var(--ink); }
 .pts-list .pt-hazard { color: #a1281b; }
 .pts-more { font-size: 13px; margin: 6px 0 0; }

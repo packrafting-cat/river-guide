@@ -95,12 +95,18 @@ const CONTRIB = {
 };
 const tableNames = async (db) => new Set((await db.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all()).results.map((x) => x.name));
 
-/** Cuentas públicas que alguien ha estrenado, con cuántas aportaciones tiene cada una. */
-export async function publicAccounts(db) {
-  const { results } = await db.prepare("SELECT id, name, created FROM auth_users WHERE role = 'user' AND status = 'active' ORDER BY created DESC").all(), n = new Map();
+/** Aportaciones de cada cuenta: Map «u:<id>» → n. */
+export async function contributionCounts(db) {
+  const n = new Map();
   for (const [t] of (await present(db)).filter(([x]) => CONTRIB[x])) {
     for (const r of (await db.prepare(`SELECT cid, COUNT(*) AS n FROM ${t} WHERE cid LIKE 'u:%' GROUP BY cid`).all()).results) n.set(r.cid, (n.get(r.cid) || 0) + r.n);
   }
+  return n;
+}
+
+/** Cuentas públicas que alguien ha estrenado, con cuántas aportaciones tiene cada una. */
+export async function publicAccounts(db) {
+  const { results } = await db.prepare("SELECT id, name, created FROM auth_users WHERE role = 'user' AND status = 'active' ORDER BY created DESC").all(), n = await contributionCounts(db);
   return results.map((u) => ({ ...u, n: n.get(accountId(u.id)) || 0 }));
 }
 

@@ -62,7 +62,7 @@ const [mine, own, pub, calendar, people, stats] = await Promise.all([
   get(`/api/community/mine?cid=${encodeURIComponent(cid())}`), account ? get('/api/preferidos/mios') : null, get('/api/preferidos'),
   getMe() ? get('/data/calendar.json') : null, getMe() ? get('/data/companeros.json') : null, get('/api/community/stats'),
 ]);
-let picks = own?.picks || {}, profile = own?.profile || null, byDefault = own?.show ?? null, tops = pub?.cats || {};
+let picks = own?.picks || {}, profile = own?.profile || null, byDefault = own?.show !== false, tops = pub?.cats || {};
 const me = people?.find((c) => c.id === getMe()) || null;
 const rated = new Set((mine?.ratings || []).map((x) => x.sid)), days = new Map();
 const rides = [...(me ? descentsOf(calendar || [], me).filter((e) => e.id).map((e) => [e.id, e.d]) : []), ...(mine?.descents || []).filter((x) => x.status !== 'rejected').map((x) => [x.sid, x.day || ''])]
@@ -189,8 +189,8 @@ async function askProfile() {
   profile = { companion: me.id, status: 'open' };
 }
 async function save(cat, items) {
-  const j = await send('/api/preferidos/mios', 'PUT', { cat, items, show: true });
-  picks = { ...picks, [cat]: items }; byDefault = j.show ?? null;
+  const j = await send('/api/preferidos/mios', 'PUT', { cat, items });
+  picks = { ...picks, [cat]: items }; byDefault = j.show !== false;
   await publish();
   // El resultado común se guarda un minuto en caché: se pide de nuevo sin ella.
   const d = await get(`/api/preferidos?t=${Date.now()}`); if (d) { tops = d.cats; cifras(d.figures); }
@@ -233,11 +233,10 @@ function choose(focus = '') {
 function inProfile() {
   if (profile?.status === 'ok') return `<p class="pa-public"><span>Tu top 5 sale en</span> <a href="/companeros/${encodeURIComponent(profile.companion)}/">tu ficha pública</a>. <button type="button" class="btn-link" data-hide>Dejar de enseñarlo</button></p>`;
   if (profile) return '<p class="pa-public"><span>Tu top 5 saldrá en tu ficha pública cuando comprobemos que eres tú.</span> <button type="button" class="btn-link" data-hide>Cancelar</button></p>';
-  const auto = byDefault || (byDefault === null && !Object.values(picks).some((l) => l.length));
-  if (me && auto) return '<p class="pa-public muted">Tu top 5 saldrá en tu ficha pública.</p>';
-  // Lo eligió cuando era privado, o lo ha quitado de su ficha: solo sale si lo pide.
-  if (me) return '<p class="pa-public"><button type="button" class="btn" data-show>Enseñarlo en mi ficha</button></p>';
-  return `<p class="pa-public muted">Si tienes ficha en Compañeros de ruta, <a href="/mi/#yo">dinos quién eres</a> y ${auto ? 'tu top 5 saldrá en ella' : 'podrás enseñarlo en ella'}.</p>`;
+  if (me && byDefault) return '<p class="pa-public muted">Tu top 5 saldrá en tu ficha pública.</p>';
+  // Lo ha quitado de su ficha: no vuelve solo.
+  if (me) return '<p class="pa-public"><span>Tu top 5 no sale en tu ficha pública.</span> <button type="button" class="btn-link" data-show>Volver a enseñarlo</button></p>';
+  return `<p class="pa-public muted">Si tienes ficha en Compañeros de ruta, <a href="/mi/#yo">dinos quién eres</a> y tu top 5 saldrá en ella.</p>`;
 }
 function awards() {
   const y = Object.keys(pub?.awards || {}).sort().reverse();

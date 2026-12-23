@@ -42,6 +42,9 @@
     .empty { color: #52626c; }
     #msg { min-height: 24px; }
     a { color: #0d5f82; }
+    .who { display: flex; align-items: center; gap: 10px; }
+    .face { width: 44px; height: 44px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #0d4f6c; color: #fff; font-size: 15px; font-weight: 700; object-fit: cover; }
+    .links { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 0; font-size: 15px; } .links a { display: inline-flex; align-items: center; min-height: 44px; }
     .live { border-left-color: #237046; }
   </style>
 </head>
@@ -68,6 +71,6 @@
     <div class="acts" id="mNav"><button type="button" id="prev">← Anterior</button><button type="button" id="next">Siguiente →</button></div>
     <p id="mMsg" role="status" aria-live="polite"></p>
     <div class="acts"><button type="button" class="ok" id="send"></button><button type="button" id="close">Cerrar</button></div></dialog>
-  <script type="module" src="/admin/socios/socios.js?v=1"></script>
+  <script type="module" src="/admin/socios/socios.js?v=2"></script>
 </body>
 </html>

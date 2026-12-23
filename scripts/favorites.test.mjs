@@ -114,13 +114,13 @@ test('en la ficha pública solo sale cuando el equipo comprueba que la cuenta es
   assert.equal(sql.prepare("SELECT COUNT(*) AS n FROM top_picks WHERE uid = 'ana'").get().n, 0);
 });
 
-test('por defecto se enseña el top 5 nuevo; el elegido como privado, el quitado y el descartado, no', async () => {
+test('por defecto se enseña siempre el top 5; el quitado y el descartado, no', async () => {
   const { go, com, sql, env } = await site('ana', 'leo', 'eva'), shown = async (u) => (await go('mios', u)).j.show;
-  const put = (u, items, extra = { show: true }) => go('mios', u, 'PUT', { cat: 'rio', items, ...extra });
-  assert.equal(await shown('ana'), null);
+  const put = (u, items) => go('mios', u, 'PUT', { cat: 'rio', items });
+  assert.equal(await shown('ana'), true);
   assert.equal((await put('ana', ['ara'])).j.show, true);
-  await put('leo', ['ara'], {}); // guardado antes del cambio
-  assert.equal((await put('leo', ['sella'])).j.show, null, 'cambiarlo no lo hace público');
+  sql.exec("INSERT INTO top_picks VALUES ('leo', 'rio', 1, 'ara', '2026')"); // elegido cuando era privado
+  assert.equal(await shown('leo'), true);
   await go('ficha', 'ana', 'DELETE');
   await put('ana', []); await put('ana', ['ara']);
   assert.equal(await shown('ana'), false, 'quitado: no vuelve solo');

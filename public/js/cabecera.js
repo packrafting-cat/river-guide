@@ -59,8 +59,9 @@ function signDialog() {
     <div data-ways><button type="button" class="btn primary" data-login>Ya tengo cuenta: entrar</button>
     <form class="acct-new" data-new novalidate><h3>¿Es tu primera vez?</h3><label>Nombre o alias<input name="name" maxlength="40" autocomplete="nickname"></label><button class="btn">Crear mi cuenta</button></form></div>
     <p class="pd-msg" role="status"></p>
-    <p class="acct-more"><a href="/mi/">Abrir Mi guía sin cuenta</a><a href="/mi/#cuenta" data-lost>He perdido mi dispositivo</a></p>`;
+    <p class="acct-more"><a href="/mi/">Abrir Mi guía sin cuenta</a><a href="/mi/#cuenta" data-lost>He perdido mi dispositivo</a><a href="/?bienvenida=1" data-how>Cómo funciona</a></p>`;
   const $ = (s) => d.querySelector(s), msg = $('.pd-msg'), buttons = d.querySelectorAll('[data-ways] button');
+  $('[data-how]').onclick = openHow;
   const key = import('./passkey.js?v=1');
   const act = (fn) => async (e) => {
     e.preventDefault(); msg.textContent = '';
@@ -113,6 +114,13 @@ const shut = (focus) => {
   if (focus) b.focus();
 };
 
+/** «Cómo funciona»: abre la bienvenida aquí mismo. En el mapa no hay pie: sin sesión se llega desde «Entrar». */
+function openHow(e) {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault(); shut(true);
+  import('./bienvenida.js?v=3').then((m) => m.openWelcome());
+}
+
 async function logout(b) {
   b.disabled = true;
   try {
@@ -148,7 +156,7 @@ function paint() {
   push.onclick = () => { shut(true); openPush(); };
   out.onclick = () => logout(out);
   const how = el('a', '', 'Cómo funciona'); how.href = '/?bienvenida=1';
-  how.onclick = (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); shut(true); import('./bienvenida.js?v=3').then((m) => m.openWelcome()); };
+  how.onclick = openHow;
   menu.append(who, mine, more, push, how);
   if (staff) { const a = el('a', 'acct-admin', 'Administrar'); a.href = '/admin/'; menu.append(a); }
   menu.append(out, msg);

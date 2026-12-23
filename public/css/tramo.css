@@ -45,7 +45,7 @@
 .tr-table-wrap { overflow-x: auto; }
 .tr-wps { width: 100%; border-collapse: collapse; font-size: 14px; }
 .tr-wps th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line); }
-.tr-wps td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tr-wps td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .tr-wps .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; white-space: nowrap; }
 .wp-type { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
 .wp-in { background: #e3f4f2; color: #0f6f68; } .wp-out { background: #fde8e6; color: #a1281b; }
@@ -78,20 +78,6 @@
 .tr-embed { width: 100%; height: 420px; border: 0; border-radius: 10px; background: var(--bg); }
 
 /* Descensos */
-/* Un descenso por fila: fecha, compañeros y álbumes */
-.tr-descents { list-style: none; margin: 0; padding: 0; }
-.tr-descents li { padding: 10px 0; border-top: 1px solid var(--line); }
-.tr-descents li:first-child { padding-top: 0; border-top: 0; }
-.tr-d-date { color: var(--ink); font-weight: 600; font-size: 15px; text-decoration: none; }
-a.tr-d-date:hover { text-decoration: underline; }
-.tr-d-tag { font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--bg); color: var(--muted); }
-.tr-block .tr-descents p { margin: 6px 0 0; }
-.tr-descents .tr-dname { font-weight: 600; overflow-wrap: anywhere; }
-.tr-descents .tr-dl::after { content: ':'; }
-.tr-descents .tr-dfacts { display: flex; flex-wrap: wrap; gap: 2px 16px; }
-.tr-albums { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; }
-.tr-albums a { color: var(--accent-ink, #0f6f68); font-weight: 600; text-decoration: none; padding: 3px 0; }
-.tr-albums a:hover { text-decoration: underline; }
 .tr-block .tr-add { margin: 12px 0 0; }
 
 /* Otros tramos del río (columna lateral) */
@@ -200,21 +186,26 @@ a.tr-d-date:hover { text-decoration: underline; }
 /* Tabla de puntos al estilo Trailcode: PK · Punto · Tipo (icono) · Lat/Lon */
 .tr-wps .wp-pk { white-space: nowrap; font-variant-numeric: tabular-nums; width: 64px; }
 .tr-wps .wp-name b { font-weight: 700; }
-.tr-wps .wp-ico { text-align: center; width: 76px; }
-.tr-wps .wp-ico small { display: block; font-size: 10.5px; color: var(--muted); line-height: 1.2; margin-top: 2px; }
-.wp-ic { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; font-size: 15px; background: #eef2f4; }
+.tr-wps .wp-ico { text-align: center; width: 44px; }
+.tr-wps .wp-ico small { display: none; } /* el tipo sale al pasar el ratón */
+.wp-ic { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 13px; background: #eef2f4; }
 .wp-ic.wp-in { background: #2f9e5b; color: #fff; font-size: 13px; } .wp-ic.wp-out { background: #fff; border: 1px solid var(--line); }
 .wp-ic.pt-hazard { background: #fde8e6; } .wp-ic.pt-rapid { background: #e5f0fb; } .wp-ic.pt-weir, .wp-ic.pt-portage { background: #fdeee3; }
-.tr-wps .wp-ll a.mono { font-weight: 600; color: inherit; text-decoration: underline; text-decoration-color: #9fb6c3; text-underline-offset: 3px; white-space: nowrap; }
+.tr-wps .wp-ll a.mono { font-weight: 400; color: inherit; text-decoration: underline; text-decoration-color: #9fb6c3; text-underline-offset: 3px; white-space: nowrap; }
 .tr-wps .wp-ll .wp-go { display: flex; gap: 10px; font-size: 12px; margin-top: 3px; }
 .tr-wps tr.pt-row[data-ll] { cursor: pointer; }
 .tr-wps tr.pt-row[data-ll]:hover td, .tr-wps tr.on td { background: #f3f8fa; }
 .tr-wps tr.pt-hazard .wp-name b { color: #a1281b; }
 @media (max-width: 560px) {
-  .tr-wps .wp-ico small { display: none; } .tr-wps .wp-ico { width: 40px; }
-  .tr-wps td { padding: 8px 5px; }
-  .tr-wps .wp-ll a.mono { white-space: normal; display: inline-block; max-width: 9ch; font-size: 11.5px; }
-  .tr-wps .wp-ll .wp-go { flex-direction: column; gap: 2px; }
+  /* Una línea por punto: PK, icono, nombre y enlace al mapa. Las coordenadas, solo en embarque y desembarque. */
+  .tr-wps thead { display: none; }
+  .tr-wps tr { display: grid; grid-template-columns: 38px 28px minmax(0, 1fr) auto; gap: 0 6px; align-items: center; padding: 4px 0; border-bottom: 1px solid var(--line); }
+  .tr-wps td, .tr-wps .wp-pk, .tr-wps .wp-ico { width: auto; padding: 0; border: 0; }
+  .tr-wps .wp-pk { order: 1; font-size: 13px; } .tr-wps .wp-ico { order: 2; } .tr-wps .wp-name { order: 3; } .tr-wps .wp-ll { order: 4; }
+  .tr-wps tr:not(.wp-start, .wp-end) .wp-ll a.mono { font-size: 0; text-decoration: none; padding: 4px 6px; }
+  .tr-wps tr:not(.wp-start, .wp-end) .wp-ll a.mono::before { content: '📍'; font-size: 14px; }
+  .tr-wps tr:is(.wp-start, .wp-end) .wp-ll { grid-column: 3 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+  .tr-wps .wp-ll .wp-go { margin: 0; } .tr-wps .wp-go a { margin: 0; }
 }
 /* 52 · Rápidos y peligros en el perfil */
 .tr-psvg .pmk { cursor: pointer; outline: none; }
