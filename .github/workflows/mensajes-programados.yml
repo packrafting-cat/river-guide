@@ -1,0 +1,28 @@
+name: Mensajes programados por push
+
+# Envía los push de los mensajes programados que ya han llegado a su hora. La web también lo hace con cada
+# visita; esto cubre los ratos sin nadie. La guía decide qué toca: si no hay nada, no hace nada.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: mensajes-programados
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Enviar lo que toque
+        env:
+          SITE: ${{ vars.PUSH_BASE || 'https://kayak-whitewater-river-guide.packrafting.cat' }}
+        run: |
+          for i in $(seq 1 100); do
+            r=$(curl -fsS --max-time 60 -X POST "$SITE/api/mensajes/enviar")
+            echo "$r"
+            case "$r" in *'"pending":true'*) sleep 1 ;; *) break ;; esac
+          done

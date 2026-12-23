@@ -1,14 +1,15 @@
 // Escribir y programar los mensajes destacados de la web.
 import { api as request, can, gate } from '/admin/session.js?v=1';
-import { KINDS, LANGS, quiet, safeUrl } from '/js/mensajes-modelo.js?v=1';
-import { card } from '/js/mensajes.js?v=1';
+import { KINDS, LANGS, begun, quiet, safeUrl } from '/js/mensajes-modelo.js?v=2';
+import { card, entry } from '/js/mensajes.js?v=2';
+import { cropper } from './recorte.js?v=1';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const NAMES = { ca: 'Catalán', en: 'Inglés', fr: 'Francés', it: 'Italiano' };
-const FIELDS = ['title', 'body', 'kind', 'mode', 'starts', 'ends', 'url', 'cta'];
+const FIELDS = ['title', 'body', 'kind', 'mode', 'starts', 'hour', 'ends', 'url', 'cta', 'alt'];
 const f = $('#form').elements;
-let messages = [], today = '', editing = null, audience = {}, busy = false;
+let messages = [], today = '', now = '', editing = null, audience = {}, busy = false;
 
 function say(text, err) { const m = $('#msg'); m.textContent = text || ''; m.className = `msg${err ? ' err' : ''}`; m.hidden = !text; }
 async function api(path = '', method = 'GET', body) {
@@ -18,11 +19,19 @@ async function api(path = '', method = 'GET', body) {
   if (!r.ok) throw Error(r.status === 401 ? 'La sesión había terminado y no se ha guardado. Repite el cambio.' : j.error || `Error ${r.status}`);
   return j;
 }
+async function upload(blob, original) {
+  let r;
+  try { r = await request(`/api/mensajes/imagen${original ? '?original=1' : ''}`, { method: 'POST', headers: { 'content-type': 'image/jpeg' }, body: blob }); } catch { throw Error('Sin conexión. No se ha podido subir la imagen: vuelve a intentarlo.'); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw Error(r.status === 401 ? 'La sesión había terminado y no se ha guardado. Repite el cambio.' : j.error || 'No se ha podido subir la imagen.');
+  return j.id;
+}
 const day = (d) => d.split('-').reverse().join('/');
 const plus = (d, n) => { const x = new Date(`${d}T12:00:00Z`); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+const when = (m) => `${day(m.starts)}${m.hour ? ` a las ${m.hour}` : ''}`;
 function state(m) {
   if (m.status === 'draft') return ['', 'Borrador: no se ve'];
-  if (m.starts > today) return ['soon', `Programado para el ${day(m.starts)}`];
+  if (!begun(m, now)) return ['soon', `🕒 Programado para el ${when(m)}${m.autopush ? `, también por push (hoy lo recibirían ${devices(audience[m.kind])})` : ', sin push'}`];
   if (m.ends < today) return ['', `Terminó el ${day(m.ends)}: solo en la campana`];
   return ['live', `${m.mode === 'flotante' ? 'Flotando' : 'Solo en la campana'} hasta el ${day(m.ends)}`];
 }
@@ -35,60 +44,85 @@ async function sendPush(m) {
   busy = true; render();
   try {
     let r;
-    do { r = await api(`/${m.id}/push`, 'POST', {}); say(`Enviando «${m.title}»: ${r.sent} de ${devices(audience[m.kind])}. No cierres la página.`); } while (!r.done);
+    let last = -1;
+    do {
+      r = await api(`/${m.id}/push`, 'POST', {});
+      if (r.sent === last && !r.done) await new Promise((ok) => setTimeout(ok, 700)); // otro lote saliendo a la vez
+      last = r.sent;
+      say(`Enviando «${m.title}»: ${r.sent} de ${devices(audience[m.kind])}. `);
+    } while (!r.done);
     await load(); say(`«${m.title}» enviado por push a ${devices(r.sent)}.`);
-  } catch (e) { await load(); say(e.message, true); } finally { busy = false; render(); }
+  } catch (e) {
+    await load();
+    const p = messages.find((x) => x.id === m.id)?.push;
+    if (p?.done) say(`«${m.title}» enviado por push a ${devices(p.sent)}.`); else say(e.message, true);
+  } finally { busy = false; render(); }
 }
 function render() {
   $('#list').innerHTML = messages.map((m) => {
     const [cls, text] = state(m), left = LANGS.filter((l) => !m.tr[l]?.title);
     return `<article class="item ${cls}"><h2>${KINDS[m.kind][0]} ${esc(m.title)}</h2><p>${text}</p>${m.push ? `<p>${m.push.done ? 'Enviado' : 'Envío a medias'} por push a ${devices(m.push.sent)}</p>` : ''}${left.length ? `<p class="hint">Sin traducir: ${left.map((l) => NAMES[l].toLowerCase()).join(', ')}</p>` : ''}
-      <div class="acts"><button type="button" data-edit="${m.id}" aria-label="Editar ${esc(m.title)}">Editar</button>${pushable(m) ? `<button type="button" data-push="${m.id}"${busy ? ' disabled' : ''} aria-label="Enviar por push ${esc(m.title)}">${m.push ? 'Seguir el envío por push' : `Enviar por push a ${devices(audience[m.kind])}`}</button>` : ''}${m.status === 'published' ? `<button type="button" data-off="${m.id}" aria-label="Retirar ${esc(m.title)}">Retirar de la web</button>` : ''}</div></article>`;
+      <div class="acts"><button type="button" data-edit="${m.id}" aria-label="Editar ${esc(m.title)}">Editar</button>${pushable(m) ? `<button type="button" data-push="${m.id}"${busy ? ' disabled' : ''} aria-label="Enviar por push ${esc(m.title)}">${m.push ? 'Seguir el envío por push' : `Enviar por push a ${devices(audience[m.kind])}`}</button>` : ''}${m.status === 'published' ? `<button type="button" data-off="${m.id}" aria-label="${cls === 'soon' ? 'Cancelar la programación de' : 'Retirar'} ${esc(m.title)}">${cls === 'soon' ? 'Cancelar la programación' : 'Retirar de la web'}</button>` : ''}</div></article>`;
   }).join('') || '<p class="hint">Todavía no hay mensajes.</p>';
 }
 function data(status) {
   const tr = {};
   for (const l of LANGS) tr[l] = Object.fromEntries(['title', 'body', 'cta'].map((k) => [k, f[`${l}-${k}`].value]));
-  return { ...Object.fromEntries(FIELDS.map((k) => [k, f[k].value])), tr, status };
+  return { ...Object.fromEntries(FIELDS.map((k) => [k, f[k].value])), tr, status, push: can('push') && !f.push.disabled && f.push.checked };
 }
 function preview() {
-  // El push sale al momento: con fecha futura, para una corrección o si nadie lo ha pedido, no se puede marcar.
-  const n = audience[f.kind.value] || 0, why = quiet(f.kind.value) ? 'Las correcciones no se envían por push.' : editing?.push ? 'Este mensaje ya se ha enviado.' : f.starts.value > today ? 'Empieza otro día: envíalo desde la lista cuando ya se vea.' : !n ? 'Nadie ha activado todavía este tipo de notificación.' : '';
-  $('#pushbox').hidden = !can('push'); f.push.disabled = !!why; if (why) f.push.checked = false;
-  $('#pushbox small').textContent = why || `Les llega ahora mismo a ${devices(n)}, y no se puede deshacer.`;
+  const m = data(), n = audience[m.kind] || 0, later = !begun(m, now), name = KINDS[m.kind][1];
+  $('#go').textContent = later ? 'Programar' : 'Publicar';
+  $('#when').textContent = `Hora de España. ${later ? `Saldrá el ${when(m)}${m.hour ? '' : ', a medianoche'}.` : 'Sin hora o con una ya pasada, sale al publicarlo.'}`;
+  const why = !can('push') ? 'Solo lo puede enviar por push el responsable.' : quiet(m.kind) ? 'Las correcciones no se envían por push.' : editing?.push ? (editing.push.done ? 'Este mensaje ya se ha enviado por push.' : 'Este mensaje ya está saliendo por push.') : !n && !later ? `Nadie ha activado todavía las notificaciones de «${name}».` : '';
+  f.push.disabled = !!why; if (why) f.push.checked = false;
+  $('#pushbox small').textContent = why || `Llega solo a quien ha activado las notificaciones y ha marcado «${name}»: ahora, ${devices(n)}. ${later ? 'Sale a la hora programada, con unos minutos de margen, y puedes cancelarlo antes.' : 'Sale al publicarlo y no se puede deshacer.'} Sin marcar, el mensaje solo se ve en la web.`;
   f.mode.disabled = quiet(f.kind.value); if (f.mode.disabled) f.mode.value = 'lista';
-  const m = data();
-  $('#preview').replaceChildren(card({ ...m, title: m.title || 'Título del mensaje', url: safeUrl(m.url) }));
+  const pic = crop.preview(), shown = { ...m, title: m.title || 'Título del mensaje', url: safeUrl(m.url), date: m.starts || today, img: pic && { ...pic, alt: m.alt } };
+  const li = entry(shown, false); li.firstChild.open = true;
+  $('#preview').replaceChildren(quiet(m.kind) || f.mode.value === 'lista' ? Object.assign(document.createElement('p'), { textContent: 'Este mensaje no flota: solo sale en la campana.' }) : card(shown));
+  $('#inbell').replaceChildren(li);
 }
 function open(m) {
   editing = m || null;
   const v = m || { kind: 'novedad', mode: 'flotante', starts: today, ends: plus(today, 14), tr: {} };
   for (const k of FIELDS) f[k].value = v[k] || '';
   for (const l of LANGS) for (const k of ['title', 'body', 'cta']) f[`${l}-${k}`].value = v.tr[l]?.[k] || '';
-  f.push.checked = false;
+  f.push.checked = !!m?.autopush; f.file.value = '';
   $('#ft').textContent = m ? 'Editar mensaje' : 'Mensaje nuevo';
   $('#del').hidden = !m; $('#err').hidden = true; $('#form').hidden = false; $('#new').hidden = true;
   preview(); f.title.focus();
+  $('#imgerr').hidden = true;
+  crop.open(m).then(preview, () => imgError('No se ha podido cargar la imagen de este mensaje. Si no eliges otra, se queda como estaba.'));
 }
 function close() { $('#form').hidden = true; $('#new').hidden = false; editing = null; }
 async function load() {
-  try { ({ messages, today, audience = {} } = await api('/admin')); $('#panel').hidden = false; render(); } catch (e) { say(e.message, true); }
+  try { ({ messages, today, now = today, audience = {} } = await api('/admin')); $('#panel').hidden = false; render(); } catch (e) { say(e.message, true); }
 }
 const fail = (e) => { $('#err').textContent = e.message; $('#err').hidden = false; $('#err').scrollIntoView({ block: 'nearest' }); };
 
 f.kind.innerHTML = Object.entries(KINDS).map(([k, [i, n]]) => `<option value="${k}">${i} ${n}</option>`).join('');
 $('#tr').innerHTML = LANGS.map((l) => `<fieldset lang="${l}"><legend lang="es">${NAMES[l]}</legend><label lang="es">Título<input lang="${l}" name="${l}-title" maxlength="80"></label><label lang="es">Texto<textarea lang="${l}" name="${l}-body" rows="3" maxlength="400"></textarea></label><label lang="es">Texto del botón<input lang="${l}" name="${l}-cta" maxlength="40"></label></fieldset>`).join('');
-$('#form').addEventListener('input', preview);
-$('#preview').addEventListener('click', (e) => e.preventDefault()); // la vista previa no lleva a ningún sitio
+const imgError = (t) => { $('#imgerr').textContent = t || ''; $('#imgerr').hidden = !t; };
+const crop = cropper($('#image'), () => preview());
+f.file.addEventListener('change', async () => {
+  const file = f.file.files[0]; f.file.value = '';
+  if (!file) return;
+  imgError(); try { await crop.pick(file); } catch (e) { imgError(e.message); }
+});
+$('#imgoff').addEventListener('click', () => { crop.clear(); imgError(); f.file.focus(); });
+$('#form').addEventListener('input', (e) => { if (!/^crop|^file$/.test(e.target.name)) preview(); });
+$('#preview').addEventListener('click', (e) => e.preventDefault()); $('#inbell').addEventListener('click', (e) => { if (e.target.closest('a')) e.preventDefault(); }); // la vista previa no lleva a ningún sitio
 $('#form').addEventListener('submit', async (ev) => {
   ev.preventDefault();
   const b = ev.submitter, status = b?.value || 'draft'; if (b) b.disabled = true;
   try {
-    const push = status === 'published' && f.push.checked;
-    const { message } = await api(editing ? `/${editing.id}` : '', editing ? 'PUT' : 'POST', data(status));
+    const body = { ...data(status), ...await crop.save(upload) };
+    const { message } = await api(editing ? `/${editing.id}` : '', editing ? 'PUT' : 'POST', body);
     close(); await load();
-    if (push) { await sendPush(message); return; }
-    say(status === 'published' ? 'Mensaje publicado. Puede tardar cinco minutos en verse.' : 'Borrador guardado.');
+    const soon = !begun(message, now);
+    if (status === 'published' && body.push && !soon) { await sendPush(message); return; }
+    say(status === 'published' && soon ? `Mensaje programado para el ${when(message)}${message.autopush ? ', también por push' : ''}.` : status === 'published' ? 'Mensaje publicado. Puede tardar cinco minutos en verse.' : 'Borrador guardado.');
   } catch (e) { fail(e); } finally { if (b) b.disabled = false; }
 });
 $('#del').addEventListener('click', async () => {
@@ -101,7 +135,7 @@ $('#list').addEventListener('click', async (ev) => {
   if (e) open(messages.find((m) => m.id === Number(e.dataset.edit)));
   if (o) {
     const m = messages.find((x) => x.id === Number(o.dataset.off)); o.disabled = true;
-    try { await api(`/${m.id}`, 'PUT', { ...m, status: 'draft' }); await load(); say('Mensaje retirado. Queda guardado como borrador.'); } catch (x) { say(x.message, true); o.disabled = false; }
+    try { await api(`/${m.id}`, 'PUT', { ...m, status: 'draft' }); await load(); say(begun(m, now) ? 'Mensaje retirado. Queda guardado como borrador.' : 'Programación cancelada: no saldrá ni se enviará. Queda guardado como borrador.'); } catch (x) { say(x.message, true); o.disabled = false; }
   }
 });
 $('#new').addEventListener('click', () => open());

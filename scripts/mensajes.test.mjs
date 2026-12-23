@@ -3,13 +3,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { onRequest } from '../functions/api/mensajes/[[path]].js';
-import { today } from '../functions/_lib/mensajes.js';
+import { stamp, today } from '../functions/_lib/mensajes.js';
 import { ensureAuth, openSession } from '../functions/_lib/auth.js';
 import { onRequest as pushApi } from '../functions/api/push/[[path]].js';
 import { notifyCommunityAccepted } from '../functions/_lib/community-notices.js';
 import { EMAIL_TABLES } from '../functions/_lib/emails.js';
 import { browserId, deleteAccount } from '../functions/_lib/accounts.js';
-import { closed, inLang, plan, readSome, safeUrl } from '../public/js/mensajes-modelo.js';
+import { cropRect } from '../public/admin/mensajes/recorte-modelo.js';
+import { begun, closed, inLang, plan, readSome, safeUrl } from '../public/js/mensajes-modelo.js';
 
 const M = (id, o = {}) => ({ id, kind: 'novedad', live: true, pop: true, ...o });
 const ago = (d) => new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);
@@ -175,4 +176,52 @@ test('push desde administración: solo el responsable, solo a quien eligió ese 
   const list = JSON.stringify((await msgs('admin', null, { cookie: editor })).messages);
   assert.ok(!list.includes('push.test') && list.includes('"sent":42'));
   for (const o of [{ kind: 'correccion' }, { kind: 'evento', status: 'draft' }, { kind: 'evento', starts: '2098-01-01' }, { kind: 'novedad' }]) assert.equal((await send(await add(o))).s, 400);
+});
+test('programado: sale a su hora con push, se puede cancelar, y un editor no cambia lo que va por push', async () => {
+  const { sql, env, push, msgs, sub, device, pushed } = await world();
+  assert.equal(stamp(new Date('2026-12-24T09:00:00Z')), '2026-12-24T10:00');
+  assert.deepEqual(['2026-12-24T09:59', '2026-12-24T10:00'].map((t) => begun({ starts: '2026-12-24', hour: '10:00' }, t)), [false, true]);
+  for (let n = 1; n <= 25; n++) { await sub(E(n), true); await push('prefs', { endpoint: E(n), general: true, kinds: ['evento'] }); }
+  const owner = await device('jefa', 'j1', 'owner'), editor = await device('edu', 'e1', 'editor');
+  const save = (o, cookie = owner, id) => msgs(id ? String(id) : '', msg({ kind: 'evento', starts: '2098-01-01', hour: '10:00', push: true, ...o }), { cookie, method: id ? 'PUT' : 'POST' });
+  const due = async () => (await msgs('enviar', {})).pending, arrive = (id) => sql.prepare("UPDATE mensajes SET starts = '2026-01-01' WHERE id = ?").run(id);
+  for (const o of [{ hour: '' }, { hour: '25:00' }, { kind: 'correccion' }, { starts: '2025-01-01', ends: '2025-02-01' }]) assert.equal((await save(o)).s, 400);
+  assert.equal((await save({}, editor)).s, 403);
+  const a = (await save({})).message; assert.equal(a.autopush, true);
+  assert.equal((await save({ push: false }, editor, a.id)).s, 403);
+  assert.deepEqual([await due(), pushed.length, (await msgs('')).messages.length], [false, 0, 0]);
+  assert.equal((await save({ status: 'draft', push: false }, editor, a.id)).message.autopush, false); // cancelar sí
+  arrive(a.id); assert.deepEqual([await due(), pushed.length], [false, 0]);
+  const b = (await save({})).message; arrive(b.id);
+  let job; await onRequest({ request: new Request('https://x/api/mensajes'), env, params: {}, waitUntil: (p) => { job = p; } }); await job; // una visita
+  assert.equal(pushed.length, 20);
+  assert.deepEqual([await due(), await due(), new Set(pushed).size, pushed.length], [true, false, 25, 25]);
+  const c = (await save({ kind: 'funcion' })).message; arrive(c.id); // nadie lo ha marcado: no se reintenta sin fin
+  assert.deepEqual([await due(), await due(), pushed.length], [true, false, 25]);
+});
+test('imagen: solo JPEG, la original no es pública, y se borra lo que nadie usa', async () => {
+  const { sql, env } = await world(), jpg = (n) => { const b = new Uint8Array(200).fill(n); b.set([0xff, 0xd8, 0xff]); return b; };
+  const req = async (path, { method = 'GET', body, token = TOKEN } = {}) => onRequest({ request: new Request(`https://x/api/mensajes/${path}`, { method, body, headers: token ? { authorization: `Bearer ${token}` } : {} }), env, params: { path: path.split('?')[0].split('/').filter(Boolean) } });
+  const up = async (b, q = '') => (await req(`imagen${q}`, { method: 'POST', body: b })).json();
+  assert.ok((await up(new Uint8Array(200))).error); assert.ok((await up(new Uint8Array(500e3).fill(1))).error);
+  const { id: img } = await up(jpg(1)), { id: img_src } = await up(jpg(2), '?original=1'), crop = { r: '5:2', x: 0.2, y: 1, z: 1.5 };
+  const save = async (o) => (await req('', { method: 'POST', body: JSON.stringify(msg({ img, img_src, crop, alt: 'Río', ...o })) })).json();
+  for (const o of [{ img: img_src }, { img_src: img }, { crop: null }, { crop: { ...crop, r: 'toString' } }, { crop: { ...crop, x: 2 } }, { img: 'f'.repeat(32) }]) assert.ok((await save(o)).error, JSON.stringify(o));
+  const { message } = await save({}); assert.deepEqual(message.crop, crop);
+  const [m] = (await (await req('', { token: '' })).json()).messages;
+  assert.deepEqual(m.img, { src: `/api/mensajes/imagen/${img}`, r: '5:2', alt: 'Río' }); assert.ok(!JSON.stringify(m).includes(img_src));
+  const r = await req(`imagen/${img}`, { token: '' });
+  assert.deepEqual([r.headers.get('content-type'), new Uint8Array(await r.arrayBuffer())], ['image/jpeg', jpg(1)]);
+  assert.deepEqual([(await req(`imagen/${img_src}`, { token: '' })).status, (await req(`imagen/${img_src}`)).status], [401, 200]);
+  await up(jpg(3)); const left = () => sql.prepare('SELECT COUNT(*) AS n FROM mensajes_img').get().n;
+  sql.prepare("UPDATE mensajes_img SET created = '2026-01-01'").run();
+  await save({}); assert.equal(left(), 2);
+  await req(String(message.id), { method: 'DELETE' }); assert.equal(left(), 2); await req(String(message.id + 1), { method: 'DELETE' }); assert.equal(left(), 0);
+});
+test('recorte: el trozo tiene la forma pedida, no se sale de la foto y sigue los controles', () => {
+  for (const [w, h] of [[2000, 1500], [900, 1600], [300, 300]]) for (const r of ['16:9', '5:2', '4:3']) for (const x of [0, 0.3, 1]) for (const z of [1, 2.5]) {
+    const c = cropRect(w, h, { r, x, y: x, z }), [a, b] = r.split(':');
+    assert.ok(Math.abs(c.sw / c.sh - a / b) < 1e-9 && c.sx >= 0 && c.sy >= 0 && c.sx + c.sw <= w + 1e-6 && c.sy + c.sh <= h + 1e-6);
+  }
+  assert.equal(cropRect(1600, 1600, { r: '16:9', x: 0, y: 1, z: 1 }).sy, 700);
 });
