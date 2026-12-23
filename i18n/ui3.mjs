@@ -1679,4 +1679,7 @@ export default [
   ["Ocultar la cabecera en esta visita", "Hide the header for this visit", "Amaga la capçalera en aquesta visita", "Masquer l'en-tête pendant cette visite", "Nascondi l'intestazione per questa visita"],
   ["Mostrar la cabecera", "Show the header", "Mostra la capçalera", "Afficher l'en-tête", "Mostra l'intestazione"],
   ["Más en otras webs", "More on other sites", "Més en altres webs", "Plus sur d'autres sites", "Altro su altri siti"],
+  ["Ver gráfico y medidor", "See chart and gauge", "Mostra el gràfic i l'estació", "Voir le graphique et la station", "Vedi grafico e stazione"],
+  ["Ver rango y medidor", "See range and gauge", "Mostra el rang i l'estació", "Voir la plage et la station", "Vedi intervallo e stazione"],
+  ["Es de una ruta más larga:", "It belongs to a longer route:", "És d'una ruta més llarga:", "Il provient d'un parcours plus long :", "È di un percorso più lungo:"],
 ];

@@ -100,6 +100,8 @@ export function trackFact(s, fmt) {
   if (s.split || t.loop) return ['Total', `<span title="${esc('Distancia total del GPX: el río más la aproximación o la vuelta.')}">${fmt(t.km)}</span>`];
   if (s.km && Math.abs(t.km - s.km) <= Math.max(0.5, 0.1 * s.km)) return null;
   const gps = /gpx/i.test(t.source || '') || !!s.gpxId || !!s.links?.gpx;
+  // El GPX es de una ruta que incluye este tramo y sigue más allá: sin decirlo, los km parecen un error.
+  if (gps && s.km && t.km > 1.5 * s.km && t.km - s.km > 3) return ['Track GPS', `<span class="fact-note fact-long"><span>Es de una ruta más larga:</span> ${fmt(t.km)}</span>`];
   return [gps ? 'Track GPS' : 'Por el cauce', fmt(t.km)];
 }
 

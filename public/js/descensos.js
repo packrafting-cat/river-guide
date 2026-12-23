@@ -85,7 +85,16 @@ export function mountDescents(d) {
   document.querySelector('[data-add-descent]')?.addEventListener('click', () => openForm(d));
   const box = list.closest('section');
   box.classList.add('card-descents');
-  loadCommunity(list, d.id).finally(() => compactList(list, (more) => list.after(more)));
+  loadCommunity(list, d.id).finally(() => {
+    compactList(list, (more) => list.after(more));
+    // La fila «Descensos» de arriba, con los de la comunidad que acaban de llegar.
+    const fact = document.querySelector('#informacion .facts a[href="#descensos"]'), last = list.querySelector('.tr-d-date');
+    if (fact && last && list.children.length >= Number(fact.textContent)) {
+      fact.textContent = list.children.length;
+      const when = fact.parentElement.querySelector('.fact-note');
+      if (when) when.textContent = last.title || last.textContent;
+    }
+  });
 }
 
 const CARD_MAX = 5; // descensos a la vista en las dos fichas; el resto, con un botón
