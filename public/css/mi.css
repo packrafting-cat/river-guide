@@ -36,6 +36,11 @@
 .ac-msg:empty { display: none; }
 .ac-msg { font-weight: 600; } .ac-msg.is-bad { color: #b03426; }
 [data-theme=dark] .ac-msg.is-bad { color: #ffa79b; }
+.ac-msg.is-good, .ac-warn { border-radius: 10px; padding: 12px 14px; border: 1px solid; }
+.ac-msg.is-good { background: #e4f6ea; border-color: #8fcfa5; color: #145c30; }
+.ac-warn { background: #fff4cf; border-color: #e3bf4a; color: #5c4300; }
+[data-theme=dark] .ac-msg.is-good { background: #12351f; border-color: #2f7a4b; color: #b5edc8; }
+[data-theme=dark] .ac-warn { background: #3a2f0c; border-color: #8a6d1a; color: #ffe49a; }
 .ac-link { border: 1px solid var(--accent); border-radius: 10px; padding: 4px 14px 14px; margin: 10px 0; }
 .ac-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .ac-dev { list-style: none; margin: 0; padding: 0; }

@@ -194,6 +194,11 @@ async function email(request, env, db, who, step, body) {
   const m = request.method, t = now();
   if (m === 'POST' && step === 'confirm') {
     // Sin sesión: el email se puede abrir en otro navegador. Hay que pulsar un botón, para que un antivirus que visite el enlace no lo gaste.
+    // Con la sesión de esa misma cuenta abierta, la página confirma sola («auto»): un antivirus no la tiene.
+    if (body.auto && typeof body.code === 'string') {
+      const own = await db.prepare('SELECT user_id FROM auth_email_codes WHERE hash = ? AND expires > ?').bind(await sha(body.code), t).first();
+      if (own && own.user_id !== who?.id) return fail('Pulsa el botón para confirmar tu email.', 409, 'press');
+    }
     const c = typeof body.code === 'string' && /^[\w-]{43}$/.test(body.code)
       ? await db.prepare('DELETE FROM auth_email_codes WHERE hash = ? AND expires > ? RETURNING user_id, enc, idx').bind(await sha(body.code), t).first() : null;
     if (!c || !await db.prepare("SELECT 1 AS x FROM auth_users WHERE id = ? AND role = 'user' AND status = 'active'").bind(c.user_id).first()) return fail('Este enlace ya se ha usado o ha caducado. Pide otro desde Mi guía.', 410, 'invite');

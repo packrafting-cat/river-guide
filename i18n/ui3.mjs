@@ -1337,4 +1337,6 @@ export default [
   ["Abrir en Spotify ↗", "Open in Spotify ↗", "Obrir a Spotify ↗", "Ouvrir dans Spotify ↗", "Apri in Spotify ↗"],
   ["Abrir en Google Maps ↗", "Open in Google Maps ↗", "Obrir a Google Maps ↗", "Ouvrir dans Google Maps ↗", "Apri in Google Maps ↗"],
   ["Abrir en Wikiloc ↗", "Open in Wikiloc ↗", "Obrir a Wikiloc ↗", "Ouvrir dans Wikiloc ↗", "Apri in Wikiloc ↗"],
+  ["⚠️ Falta un paso:", "⚠️ One step left:", "⚠️ Falta un pas:", "⚠️ Il reste une étape :", "⚠️ Manca un passaggio:"],
+  ["pulsa el botón para confirmar tu email.", "press the button to confirm your email.", "prem el botó per confirmar el teu correu.", "appuyez sur le bouton pour confirmer votre e-mail.", "premi il pulsante per confermare la tua email."],
 ];
