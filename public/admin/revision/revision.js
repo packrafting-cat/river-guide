@@ -49,6 +49,7 @@ function card(it, i) {
     <p class="text">${summary(it)}</p>
     ${it.checks.length ? `<ul class="checks">${it.checks.map((c) => `<li>${c.ok ? '✓' : '⚠️'} ${esc(c.text)}</li>`).join('')}</ul>` : ''}
     ${x.credit ? `<p class="meta">Quiere salir como <b>${esc(x.credit)}</b> en los agradecimientos.</p>` : ''}
+    ${it.type === 'correction' ? '<label class="meta">Qué aporta <select data-cat><option value="correction">Una corrección (20 gotas)</option><option value="range">Un rango de caudal con su fuente (40)</option><option value="gpx">Un GPX o un acceso (20)</option></select></label>' : ''}
     <div class="acts">${it.type === 'proposal' ? '<a class="btn" href="/admin/propuestas/">Abrir en Rutas propuestas</a>'
       : `<button type="button" class="ok" data-ok>${it.type === 'correction' ? 'Ya está corregido' : it.type === 'hazard' ? 'Confirmar' : 'Publicar'}</button><button type="button" class="no" data-no>${it.type === 'hazard' ? 'Retirar' : 'Descartar'}</button>${it.type === 'hazard' ? '<button type="button" data-gone>Ya no está</button>' : ''}${x.credit ? '<button type="button" data-anon>Quitar el nombre</button>' : ''}`}</div>
     <div class="reject" hidden></div>
@@ -56,9 +57,15 @@ function card(it, i) {
 }
 
 const say = (t) => { $('#msg').textContent = t; };
-const setStatus = async (it, status, note) => {
-  const r = await api(`community/admin/${it.type}/${it.id}`, { status, note }).catch(() => null);
-  if (r?.ok) return true;
+let won = 0; // gotas de la última aprobación
+const setStatus = async (it, status, note, cat) => {
+  const r = await api(`community/admin/${it.type}/${it.id}`, { status, note, cat }).catch(() => null);
+  if (r?.ok) {
+    const j = await r.json().catch(() => ({}));
+    won = j.gotas || 0;
+    if (j.awardError) alert('Se ha guardado, pero no se han podido apuntar sus gotas. Avisa a quien lleva la web.');
+    return true;
+  }
   say((await r?.json().catch(() => null))?.error || 'No se ha podido guardar.');
   return false;
 };
@@ -85,7 +92,8 @@ $('#list').addEventListener('click', async (e) => {
 });
 async function act(b, it, status, note = '') {
   b.disabled = true;
-  if (await setStatus(it, status, note)) { say(status === 'rejected' ? 'Descartado.' : 'Guardado.'); await load(); } else b.disabled = false;
+  const cat = b.closest('.item')?.querySelector('[data-cat]')?.value;
+  if (await setStatus(it, status, note, cat)) { say(status === 'rejected' ? 'Descartado.' : won ? `Guardado: +${won} gotas para quien lo envió.` : 'Guardado.'); await load(); } else b.disabled = false;
 }
 async function uncredit(kind, id) {
   const r = await api(`community/admin/credit/${kind}/${id}`, { credit: '' }).catch(() => null);

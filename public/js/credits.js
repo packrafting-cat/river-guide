@@ -1,5 +1,6 @@
 // Agradecimientos: quien aporta algo elige si sale en la ficha con su nombre o alias (por defecto, no), y la ficha los enseña.
 import { getSettings } from './settings.js?v=3';
+import { chip } from './insignias.js?v=1';
 
 const KEY = 'rg-credit';
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -30,5 +31,5 @@ const KIND = { correction: 'corrigió datos', descent: 'aportó un descenso', pr
 export async function mountCredits(block, sid) {
   const r = await fetch(`/api/community/credits/${encodeURIComponent(sid)}`).then((x) => (x.ok ? x.json() : null)).catch(() => null);
   if (!r?.credits?.length || !block.isConnected || block.querySelector('.cr-thanks')) return;
-  block.insertAdjacentHTML('beforeend', `<div class="cr-thanks"><h3>Gracias por mejorar esta ficha</h3><ul>${r.credits.map((c) => `<li><b>${esc(c.name)}</b> <small>${c.kinds.map((k) => `<span>${KIND[k] || ''}</span>`).join(' · ')}</small></li>`).join('')}</ul></div>`);
+  block.insertAdjacentHTML('beforeend', `<div class="cr-thanks"><h3>Gracias por mejorar esta ficha</h3><ul>${r.credits.map((c) => `<li><b>${esc(c.name)}</b> <small>${c.kinds.map((k) => `<span>${KIND[k] || ''}</span>`).join(' · ')}</small>${c.badges ? ` ${c.badges.map(chip).join(' ')}` : ''}</li>`).join('')}</ul></div>`);
 }
