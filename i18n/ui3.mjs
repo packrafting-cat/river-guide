@@ -1358,4 +1358,6 @@ export default [
   ["No se han podido cargar los mensajes. Inténtalo más tarde.", "The messages could not be loaded. Try again later.", "No s'han pogut carregar els missatges. Torna-ho a provar més tard.", "Impossible de charger les messages. Réessayez plus tard.", "Impossibile caricare i messaggi. Riprova più tardi."],
   ["🔔 Avisos de rutas nuevas", "🔔 New route notifications", "🔔 Avisos de rutes noves", "🔔 Notifications de nouveaux parcours", "🔔 Avvisi di nuovi percorsi"],
   ["Recibe una notificación en este dispositivo cuando añadamos un tramo.", "Get a notification on this device when we add a section.", "Rep una notificació en aquest dispositiu quan afegim un tram.", "Recevez une notification sur cet appareil quand nous ajoutons un tronçon.", "Ricevi una notifica su questo dispositivo quando aggiungiamo un tratto."],
+  ["Nueva función", "New feature", "Nova funció", "Nouvelle fonction", "Nuova funzione"],
+  ["Filtrar por tipo", "Filter by type", "Filtra per tipus", "Filtrer par type", "Filtra per tipo"],
 ];

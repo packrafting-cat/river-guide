@@ -58,12 +58,29 @@ function panel(list, failed, fresh) {
   if (!list.length) d.append(el('p', 'mz-empty', failed ? 'No se han podido cargar los mensajes. Inténtalo más tarde.' : 'No hay mensajes por ahora.'));
   const ul = el('ul', 'mz-items');
   for (const m of list) {
-    const li = el('li', fresh.includes(m.id) ? 'is-new' : ''), t = el('time', '', new Date(`${m.date}T12:00:00`).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' })), k = tag(m);
+    const li = el('li', fresh.includes(m.id) ? 'is-new' : '');
+    li.dataset.kind = m.kind;
+    const t = el('time', '', new Date(`${m.date}T12:00:00`).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' })), k = tag(m);
     t.dateTime = m.date; k.append(' · ', t);
     li.append(k, el('h3', '', m.title));
     if (m.body) li.append(el('p', 'mz-body', m.body));
     const a = link(m); if (a) { a.className = 'mz-link'; li.append(a); }
     ul.append(li);
+  }
+  // Filtro por tipo: solo los tipos que hay, y solo si hay más de uno.
+  const kinds = Object.keys(KINDS).filter((k) => list.some((m) => m.kind === k));
+  if (kinds.length > 1) {
+    const bar = el('div', 'mz-filter'); bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Filtrar por tipo');
+    for (const k of ['', ...kinds]) {
+      const c = el('button', '', k ? '' : 'Todas'); c.type = 'button'; c.setAttribute('aria-pressed', String(!k));
+      if (k) { const i = el('span', '', KINDS[k][0]); i.setAttribute('aria-hidden', 'true'); c.append(i, ' ', el('span', '', KINDS[k][1])); }
+      c.onclick = () => {
+        for (const x of bar.children) x.setAttribute('aria-pressed', String(x === c));
+        for (const li of ul.children) li.hidden = !!k && li.dataset.kind !== k;
+      };
+      bar.append(c);
+    }
+    d.append(bar);
   }
   if (list.length) d.append(ul);
   const foot = el('div', 'mz-foot'), b = el('button', 'btn', '🔔 Avisos de rutas nuevas'); b.type = 'button';

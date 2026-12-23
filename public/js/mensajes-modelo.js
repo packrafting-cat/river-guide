@@ -1,5 +1,5 @@
 // Mensajes destacados: qué se enseña y qué cuenta como leído. Sin DOM: lo usan la web, el servidor y las pruebas.
-export const KINDS = { importante: ['📣', 'Importante'], novedad: ['✨', 'Novedad'], evento: ['📅', 'Evento'] };
+export const KINDS = { importante: ['📣', 'Importante'], novedad: ['✨', 'Novedad'], funcion: ['🛠️', 'Nueva función'], evento: ['📅', 'Evento'] };
 export const LANGS = ['ca', 'en', 'fr', 'it'];
 export const LIMITS = { title: 80, body: 400, cta: 40, url: 300 };
 
