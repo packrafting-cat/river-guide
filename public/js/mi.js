@@ -152,6 +152,7 @@ async function render(giftNote = '', duckNote = '') {
     ${mine.gotas ? `<nav class="mi-jump" aria-label="En esta página">${[['gotas', 'Gotas'], ['insignias', 'Insignias'], ['regalos', 'Regalos'], ['patos', 'Salidas'], ['favoritos', 'Favoritos'], ['aportaciones-todas', 'Aportaciones']].map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav>` : ''}
     ${gotasHtml(mine.gotas, mine.badges, (id) => { const s = index.get(id); return s ? `${s.r} · ${s.s}` : id; })}
     ${mine.gotas ? '<section class="mi-me" id="regalos"></section>' : ''}
+    ${mine.gotas ? '<section class="mi-me" id="compras"><h2>🛒 Compras conjuntas</h2><p>Si eres socio, puedes proponer un pedido en grupo y gestionarlo.</p><p><a class="btn" href="/compras/">Mis compras conjuntas</a></p></section>' : ''}
     ${mine.gotas ? '<section class="mi-me" id="conozco"></section>' : ''}
     <section class="mi-me" id="patos" hidden></section>
     <section class="mi-me" id="rio-comun" hidden></section>

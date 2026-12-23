@@ -1,11 +1,11 @@
 // Página de invitados de una compra conjunta: /compra/#<enlace>. El enlace va tras la almohadilla para que no quede en registros.
-import { DONATE, STATUS, longDay } from '/js/compra-textos.js?v=1';
+import { DONATE, PAYMENTS, PICKUP, STATUS, STEPS, longDay } from '/js/compra-textos.js?v=2';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const links = (s) => esc(s).replace(/https?:\/\/[^\s<]+/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]} ↗</a>`);
 const app = $('#app');
-let token = '', data = null, editing = null, note = null;
+let preview = null, token = '', data = null, editing = null, note = null;
 
 // Si el navegador no deja guardar nada, la clave dura lo que esté abierta la página.
 let memory = '';
@@ -25,6 +25,7 @@ async function call(path = '', method = 'GET', body) {
 const message = () => (note ? `<p class="${note.bad ? 'bc-err' : 'bc-ok'}" role="${note.bad ? 'alert' : 'status'}">${esc(note.text)}</p>` : '');
 const about = (b) => `<section class="bc-card"><h2>De qué va</h2><p class="bc-intro">${links(b.intro)}</p>
   <p><b>Portes:</b> ${esc(b.shipping)}</p><p><b>Descuento:</b> ${esc(b.discount)}</p>
+  <p><b>Recogida:</b> ${esc(PICKUP)}</p><p><b>Organiza:</b> ${esc(b.organizer)}</p>
   ${b.supplier?.web ? `<p><a href="${esc(b.supplier.web)}" target="_blank" rel="noopener">Ver la tienda de ${esc(b.supplier.name)} ↗</a></p>` : ''}</section>`;
 
 const who = (d) => (d.buy.open ? `<section class="bc-card"><h2>¿Quién eres?</h2>
@@ -47,12 +48,23 @@ const line = (x) => `<li><span><b>${x.qty} × ${esc(x.what)}</b>${x.variant ? ` 
   ${x.note ? `<span>${esc(x.note)}</span>` : ''}${x.url ? `<span><a href="${esc(x.url)}" target="_blank" rel="noopener">Ver el producto ↗</a></span>` : ''}
   ${x.mine && data.buy.open ? `<span class="bc-acts"><button type="button" class="btn" data-edit="${x.id}">Cambiar</button><button type="button" class="btn" data-del="${x.id}">Quitar</button></span>` : ''}</li>`;
 
+const day = (s) => new Date(s).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
+/** Por dónde va la compra, y si esta persona ha pagado y recogido lo suyo. */
+function progress(d) {
+  const at = STEPS.indexOf(d.buy.status === 'open' && !d.buy.open ? 'closed' : d.buy.status), mine = d.items.some((i) => i.mine);
+  return `<section class="bc-card"><h2>Cómo va</h2>
+    ${at < 0 ? `<p>${esc(STATUS[d.buy.status])}</p>` : `<ol class="bc-steps">${STEPS.map((k, i) => `<li class="${i < at ? 'past' : i === at ? 'now' : ''}"${i === at ? ' aria-current="step"' : ''}>${STATUS[k]}</li>`).join('')}</ol>`}
+    ${mine ? `<p><b>Tu pago:</b> ${d.me.paid ? `recibido (${PAYMENTS[d.me.paid]})` : 'pendiente'}</p><p><b>Tu entrega:</b> ${d.me.delivered ? `entregado el ${day(d.me.delivered)}` : 'pendiente'}</p>` : ''}
+    ${d.buy.payinfo ? `<p class="bc-intro"><b>Cómo pagar:</b> ${links(d.buy.payinfo)}</p>` : ''}</section>`;
+}
+
 function inside(d) {
   const x = editing && d.items.find((i) => i.id === editing);
   const units = d.items.reduce((n, i) => n + i.qty, 0);
   return `${d.buy.open ? `<section class="bc-card" id="edit"><h2>${x ? 'Cambia tu pedido' : `${esc(d.me.name)}, ¿qué quieres pedir?`}</h2>${form(x || {})}</section>` : ''}
   <section class="bc-card"><h2>Lo que se ha pedido${units ? ` · ${units} ${units === 1 ? 'unidad' : 'unidades'}` : ''}</h2>
     ${d.items.length ? `<ul class="bc-list">${d.items.map(line).join('')}</ul>` : '<p>Todavía no hay nada. Puedes ser la primera persona en pedir.</p>'}</section>
+  ${progress(d)}
   <section class="bc-card"><h2>Tus opciones</h2><p class="bc-muted">Has entrado como <b>${esc(d.me.name)}</b></p>
     <label class="chk"><input type="checkbox" data-opt="hidden"${d.me.hidden ? ' checked' : ''}><span>No enseñar mi nombre a los demás. Quien organiza la compra sí lo verá.</span></label>
     <label class="chk"><input type="checkbox" data-opt="donate"${d.me.donate ? ' checked' : ''}><span>Donar mi descuento a Packrafting.cat. <span class="bc-muted">${esc(DONATE)}</span></span></label>
@@ -65,7 +77,8 @@ function paint() {
   $('#title').textContent = b.title;
   $('#lead').textContent = [b.supplier?.name, b.open ? (b.deadline ? `Abierta hasta el ${longDay(b.deadline)}` : 'Abierta') : b.status === 'open' ? 'Cerrada: ha pasado la fecha límite' : STATUS[b.status]].filter(Boolean).join(' · ');
   const s = d.me?.status;
-  app.innerHTML = message() + (s === 'joined' ? inside(d) + about(b)
+  const bar = preview ? `<section class="bc-card bc-view"><h2>Vista previa</h2><p>Así lo ven los invitados. Aquí no se guarda nada.</p><p class="bc-acts"><button type="button" class="btn" data-view="before" aria-pressed="${s !== 'joined'}">Al abrir el enlace</button><button type="button" class="btn" data-view="inside" aria-pressed="${s === 'joined'}">Una vez dentro</button></p></section>` : '';
+  app.innerHTML = bar + message() + (s === 'joined' ? inside(d) + about(b)
     : s === 'pending' ? `<section class="bc-card"><h2>Has pedido acceso como ${esc(d.me.name)}</h2><p>Cuando quien organiza la compra lo apruebe, podrás ver los pedidos y añadir el tuyo desde este mismo enlace.</p><button type="button" class="btn primary" data-reload>Comprobar si ya puedo entrar</button></section>${about(b)}`
       : s === 'rejected' ? '<section class="bc-card"><h2>No se ha aprobado tu acceso</h2><p>Si crees que es un error, escribe a quien te pasó el enlace.</p></section>'
         : about(b) + who(d));
@@ -96,6 +109,8 @@ app.addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b || b.type === 'submit') return;
   const v = b.dataset;
+  if (v.view) { data = preview[v.view]; editing = null; paint(); $(`[data-view=${v.view}]`).focus(); return; }
+  if (preview) return;
   if (v.me) run(async () => setKey((await call('/entrar', 'POST', { member: Number(v.me) })).key), 'Ya estás dentro.', b);
   else if ('reload' in v) run(async () => {}, '', b);
   else if ('stop' in v) { editing = null; note = null; paint(); }
@@ -105,12 +120,13 @@ app.addEventListener('click', (e) => {
 });
 app.addEventListener('submit', (e) => {
   e.preventDefault();
+  if (preview) return;
   const f = e.target, v = Object.fromEntries(new FormData(f)), b = $('button', f.querySelector('.bc-acts') || f);
   if (f.id === 'ask') run(async () => setKey((await call('/acceso', 'POST', v)).key), 'Hemos avisado a quien organiza la compra.', b);
   else run(async () => { await call(`/pedido${f.dataset.id ? `/${f.dataset.id}` : ''}`, f.dataset.id ? 'PUT' : 'POST', { ...v, qty: Number(v.qty) }); editing = null; }, f.dataset.id ? 'Cambios guardados.' : 'Añadido a la lista.', b);
 });
 app.addEventListener('change', async (e) => {
-  if (!e.target.dataset.opt) return;
+  if (!e.target.dataset.opt || preview) return;
   const box = e.target, on = (k) => $(`[data-opt=${k}]`).checked;
   box.disabled = true;
   try { await call('/yo', 'PUT', { hidden: on('hidden'), donate: on('donate') }); data.me.hidden = on('hidden'); data.me.donate = on('donate'); } catch (err) { box.checked = !box.checked; alert(err.message); }
@@ -119,7 +135,15 @@ app.addEventListener('change', async (e) => {
 
 async function start() {
   token = location.hash.slice(1).replace(/[^\w-].*$/, ''); editing = null; note = null; memory = '';
+  preview = null;
   try {
+    // /compra/#vista=<id>: solo para quien gestiona la compra, con su sesión abierta.
+    const view = (location.hash.match(/^#vista=(\d+)$/) || [])[1];
+    if (view) {
+      const r = await fetch(`/api/compras/vista/${view}`, { cache: 'no-store' }), j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || 'No se puede abrir la vista previa.');
+      preview = j; data = j.before; paint(); return;
+    }
     if (!token) throw new Error('Falta el enlace de la compra. Ábrelo tal como te llegó por WhatsApp.');
     await load();
   } catch (e) {

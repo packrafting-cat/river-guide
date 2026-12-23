@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <script>try{var t=(JSON.parse(localStorage.getItem("rg-settings")||"{}").theme)||"light";if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Compras conjuntas · The River Guide by Packrafting.cat</title>
+  <meta name="description" content="Propón un pedido en grupo y gestiónalo desde aquí.">
+  <meta name="theme-color" content="#0b2230">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The River Guide by Packrafting.cat">
+  <meta property="og:title" content="Compras conjuntas · Packrafting.cat">
+  <meta property="og:description" content="Propón un pedido en grupo y gestiónalo desde aquí.">
+  <meta property="og:image" content="https://kayak-whitewater-river-guide.packrafting.cat/img/og-default.jpg">
+  <link rel="stylesheet" href="/css/app.css?v=37">
+  <link rel="stylesheet" href="/css/guia.css?v=5">
+  <link rel="stylesheet" href="/css/compras-gestion.css?v=1">
+</head>
+<body class="page-guide page-index">
+  <header class="topbar">
+    <a class="brand" href="/guia/" title="The River Guide by Packrafting.cat">
+      <span class="brand-logo"><img src="https://storage.ghost.io/c/0c/a7/0ca797d5-9193-4d00-9009-692677964eb1/content/images/2024/11/LogoPackraftingCatAllargatBlanc.png" alt="Packrafting.cat" height="44"></span>
+      <span class="brand-text"><span class="brand-name">The River Guide <span class="brand-by">by <span class="brand-pc">Packrafting.cat</span></span></span><span class="brand-tag">Rutas de packraft y kayak contadas por quienes las reman</span></span>
+    </a>
+    <nav class="mainnav" aria-label="Principal"><a href="/">Mapa</a><a href="/rios/" class="hide-sm">Ríos A–Z</a><a href="/calendario/" class="hide-sm">Calendario</a></nav>
+  </header>
+  <section class="hero-guide hero-index"><div class="wrap">
+    <p class="eyebrow">Compras conjuntas</p><h1>Organiza una compra</h1><p class="lead">Propón un pedido en grupo y gestiónalo desde aquí.</p>
+  </div></section>
+  <main class="wrap bc">
+    <p id="msg" role="status" aria-live="polite"></p>
+    <div id="view"></div>
+    <div id="notices" hidden></div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><p>The River Guide by Packrafting.cat · <a href="/privacidad/">Privacidad</a> · <a href="mailto:info@packrafting.cat">info@packrafting.cat</a></p></div></footer>
+  <script type="module" src="/js/compras.js?v=1"></script>
+</body>
+</html>

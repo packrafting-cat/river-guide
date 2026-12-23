@@ -1,0 +1,219 @@
+// Gestión de compras conjuntas: compras, participantes, pedidos, pagos y entregas. #<id> abre una compra.
+// En /admin/compras/ salen todas (all); en /compras/, solo las que organiza la cuenta que ha entrado.
+import { DISCOUNT, PAYMENTS, SHIPPING, STATUS, groupMessage, introFor, linkOf, longDay, supplierOrder } from '/js/compra-textos.js?v=2';
+
+const $ = (s, el = document) => el.querySelector(s);
+const view = $('#view');
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const plain = (s) => String(s || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const say = (t, bad = false) => { const m = $('#msg'); m.textContent = t; m.className = t ? (bad ? 'bad' : 'good') : ''; };
+const LANG = { es: 'Castellano', en: 'Inglés', fr: 'Francés' };
+const HELD = ['proposed', 'rejected'];
+let request = fetch, base = '', all = false, published = null;
+let list = { suppliers: [], buys: [], companions: [] }, cur = null, picked = new Map(), dirty = false;
+
+async function call(path = '', method = 'GET', body) {
+  const r = await request(`${base}${path}`, { method, headers: { 'content-type': 'application/json' }, ...(body ? { body: JSON.stringify(body) } : {}) }).catch(() => null);
+  const j = await r?.json().catch(() => ({})) || {};
+  if (!r?.ok) { say(j.error || 'No se ha podido guardar. Inténtalo más tarde.', true); $('#msg').scrollIntoView({ block: 'center' }); return null; }
+  return j;
+}
+const opts = (o, v) => Object.entries(o).map(([k, t]) => `<option value="${esc(k)}"${String(v) === k ? ' selected' : ''}>${esc(t)}</option>`).join('');
+const states = Object.fromEntries(Object.entries(STATUS).filter(([k]) => !HELD.includes(k)));
+const supplierOf = (id) => list.suppliers.find((s) => s.id === id);
+
+/* ---------- lista ---------- */
+const buyCard = (b) => `<article class="item${b.status === 'proposed' ? ' l0' : b.status === 'open' ? ' live' : ''}"><a class="where" href="#${b.id}">${esc(b.title)}</a>
+  <p class="meta">${esc(b.supplier_name)} · ${STATUS[b.status]}${b.deadline ? ` · hasta el ${longDay(b.deadline)}` : ''}${all && b.organizer_name ? ` · organiza ${esc(b.organizer_name)}` : ''}</p>
+  <p class="meta">${b.buyers} ${b.buyers === 1 ? 'persona ha' : 'personas han'} pedido · ${b.units} ${b.units === 1 ? 'unidad' : 'unidades'}${b.pending ? ` · <span class="late">${b.pending} ${b.pending === 1 ? 'pide' : 'piden'} acceso</span>` : ''}</p></article>`;
+const supplierCard = (s) => `<article class="item"><b>${esc(s.name)}</b>${s.active ? '' : ' <span class="tag">Oculto</span>'}
+  <p class="meta">${[s.contact, s.country, s.email].filter(Boolean).map(esc).join(' · ')}</p>${s.phone ? `<p class="meta">Teléfono: ${esc(s.phone)}</p>` : ''}${s.note ? `<p class="text">${esc(s.note)}</p>` : ''}
+  <div class="acts">${s.web ? `<a class="btn" href="${esc(s.web)}" target="_blank" rel="noopener">Abrir la tienda</a>` : ''}<button type="button" data-supplier="${s.id}">Editar</button></div></article>`;
+function home() {
+  cur = null; delete view.dataset.buy;
+  const wait = list.buys.filter((b) => b.status === 'proposed').length;
+  const buys = `<section><h2>${all ? 'Compras' : 'Mis compras'}</h2>${all && wait ? `<p class="bulk"><b>${wait === 1 ? 'Hay una compra por validar.' : `Hay ${wait} compras por validar.`}</b> Ábrela para aprobarla o no.</p>` : ''}
+    ${list.buys.map(buyCard).join('') || '<p class="empty">Todavía no hay ninguna.</p>'}${list.can ? `<button type="button" class="ok" data-new>${all ? 'Nueva compra' : 'Proponer una compra'}</button>` : ''}</section>`;
+  view.innerHTML = all ? `${buys}<section><h2>Proveedores</h2>${list.suppliers.map(supplierCard).join('')}<button type="button" data-supplier="">Añadir un proveedor</button><div id="editor"></div></section>`
+    : `${buys}${list.can ? '<p class="meta">Revisamos cada propuesta antes de que se pueda abrir. Después la gestionas tú: personas, pedidos, pagos y entregas.</p>' : '<p class="bulk">Proponer compras es para socios de Packrafting.cat. Si ya lo eres, escríbenos a <a href="mailto:info@packrafting.cat">info@packrafting.cat</a> con el nombre de tu cuenta y la activamos. Si no, puedes <a href="https://www.packrafting.cat/hazte-socio/" target="_blank" rel="noopener">hacerte socio</a>.</p>'}`;
+}
+const supplierForm = (s = { lang: 'es', active: 1 }) => `<form class="item" id="supplier" data-id="${s.id || ''}"><b>${s.id ? `Editar: ${esc(s.name)}` : 'Proveedor nuevo'}</b>
+  <label>Nombre<input name="name" maxlength="80" value="${esc(s.name)}" required></label>
+  <div class="two"><label>Persona de contacto<input name="contact" maxlength="80" value="${esc(s.contact)}"></label><label>País<input name="country" maxlength="60" value="${esc(s.country)}"></label></div>
+  <div class="two"><label>Tienda (dirección web)<input name="web" inputmode="url" value="${esc(s.web)}"></label><label>Email<input name="email" type="email" value="${esc(s.email)}"></label></div>
+  <div class="two"><label>Teléfono o WhatsApp (solo se ve aquí)<input name="phone" maxlength="40" value="${esc(s.phone)}"></label><label>Idioma del pedido<select name="lang">${opts(LANG, s.lang)}</select></label></div>
+  <label>Notas (solo se ven aquí)<textarea name="note" rows="3" maxlength="1000">${esc(s.note)}</textarea></label>
+  <label class="chk"><input type="checkbox" name="active"${s.active ? ' checked' : ''}> Se puede elegir en compras nuevas</label>
+  <div class="acts"><button class="ok">Guardar</button><button type="button" data-close>Cerrar</button></div></form>`;
+
+/* ---------- una compra ---------- */
+function buyForm(b) {
+  const sup = Object.fromEntries(list.suppliers.filter((s) => s.active || s.id === b.supplier).map((s) => [s.id, s.name]));
+  if (!all && !b.id) sup.new = 'Otro proveedor…';
+  const org = Object.fromEntries((list.organizers || []).map((o) => [o.id, o.name]));
+  return `<form class="item" id="buy" data-id="${b.id || ''}">
+  <label>Qué compramos<input name="title" maxlength="100" value="${esc(b.title)}" placeholder="Por ejemplo: bolsas de proa estancas" required></label>
+  <div class="two"><label>Proveedor<select name="supplier">${opts(sup, b.supplier)}</select></label>${all && list.organizers?.length ? `<label>Quién la organiza<select name="organizer">${opts(org, b.organizer || list.me.id)}</select></label>` : ''}</div>
+  <div class="two" id="other" hidden><label>Nombre del proveedor<input name="newName" maxlength="80"></label><label>Dirección de su tienda<input name="newWeb" inputmode="url" maxlength="500"></label></div>
+  <label>Fecha límite (opcional; ese día aún se puede pedir)<input name="deadline" type="date" value="${esc(b.deadline)}"></label>
+  <label>Presentación<textarea name="intro" rows="10" maxlength="4000">${esc(b.intro)}</textarea></label>
+  <button type="button" data-intro>Escribir la presentación de nuevo</button>
+  <label>Portes (vacío: «${esc(SHIPPING)}»)<textarea name="shipping" rows="2" maxlength="400">${esc(b.shipping)}</textarea></label>
+  <label>Descuento (vacío: «${esc(DISCOUNT)}»)<textarea name="discount" rows="2" maxlength="400">${esc(b.discount)}</textarea></label>
+  <label>Cómo pagar (opcional; solo lo ve quien ya ha entrado)<textarea name="payinfo" rows="3" maxlength="600" placeholder="Por ejemplo: a qué cuenta o a qué número de Bizum, y qué poner en el concepto">${esc(b.payinfo)}</textarea></label>
+  <div class="acts"><button class="ok">${b.id ? 'Guardar' : all ? 'Crear la compra' : 'Enviar la propuesta'}</button>${b.status === 'rejected' ? '<button type="submit" value="resend">Guardar y volver a proponerla</button>' : ''}</div></form>`;
+}
+/** Quién ha pagado y a quién se le ha entregado, persona a persona. */
+function money(people, items) {
+  const who = people.filter((p) => items.some((x) => x.member === p.id));
+  if (!who.length) return '<p class="empty">Aquí saldrá cada persona cuando haya pedidos.</p>';
+  const paid = who.filter((p) => p.paid).length, given = who.filter((p) => p.delivered_at).length;
+  return `<p class="meta">Han pagado ${paid} de ${who.length} · Entregado a ${given} de ${who.length}</p><div class="item">${who.map((p) => `<div class="pay"><span><b>${esc(p.name)}</b><br><small>${items.filter((x) => x.member === p.id).map((x) => `${x.qty} × ${esc(x.what)}${x.variant ? ` (${esc(x.variant)})` : ''}`).join(' · ')}</small></span>
+    <label>Pago<select data-pay="${p.id}">${opts({ '': 'No ha pagado', ...PAYMENTS }, p.paid)}</select>${p.paid_at ? `<small>Marcado el ${date(p.paid_at)}</small>` : ''}</label>
+    <button type="button" class="${p.delivered_at ? 'ok' : ''}" data-deliver="${p.id}" data-on="${p.delivered_at ? '' : '1'}" aria-pressed="${!!p.delivered_at}">${p.delivered_at ? `✓ Entregado el ${date(p.delivered_at)}` : 'Marcar como entregado'}</button></div>`).join('')}</div>`;
+}
+const date = (s) => new Date(s).toLocaleDateString('es-ES', { day: 'numeric', month: 'numeric', year: 'numeric' });
+const personRow = (p, n) => `<div class="person"><span><b>${esc(p.name)}</b><small class="meta"> ${p.status === 'pending' ? 'Pide acceso' : p.status === 'rejected' ? 'No aprobada' : p.linked ? 'Ha entrado' : 'Aún no ha entrado'}${n ? ` · ${n} ${n === 1 ? 'producto' : 'productos'}` : ''}${p.hidden ? ' · no enseña su nombre' : ''}${p.donate ? ' · dona su descuento' : ''}</small></span>
+  <span class="acts">${p.status === 'pending' || p.status === 'rejected' ? `<button type="button" class="ok" data-act="approve" data-id="${p.id}">Aprobar</button>` : ''}${p.status === 'pending' ? `<button type="button" data-act="reject" data-id="${p.id}">No aprobar</button>` : ''}${p.status === 'joined' && p.linked ? `<button type="button" data-act="release" data-id="${p.id}">Liberar el nombre</button>` : ''}<button type="button" data-act="remove" data-id="${p.id}">Quitar</button></span></div>`;
+const itemRow = (x, name) => `<div class="person"><span><b>${x.qty} × ${esc(x.what)}</b>${x.variant ? ` · ${esc(x.variant)}` : ''}<small class="meta"> ${esc(name)}</small>${x.note ? `<br>${esc(x.note)}` : ''}${x.url ? `<br><a href="${esc(x.url)}" target="_blank" rel="noopener">Ver el producto</a>` : ''}</span>
+  <span class="acts"><button type="button" data-item="${x.id}">Cambiar</button><button type="button" data-drop="${x.id}">Quitar</button></span></div>`;
+const itemForm = (x = {}) => `<form class="item" id="item" data-id="${x.id || ''}"><b>${x.id ? 'Cambiar un pedido' : 'Apuntar un pedido por otra persona'}</b>
+  ${x.id ? '' : `<label>Para quién<select name="member" required><option value="">Elige…</option>${cur.people.filter((p) => ['invited', 'joined'].includes(p.status)).map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></label>`}
+  <div class="two"><label>Cantidad<input name="qty" type="number" min="1" max="99" value="${x.qty || 1}" required></label><label>Producto<input name="what" maxlength="200" value="${esc(x.what)}" required></label></div>
+  <div class="two"><label>Talla, color u otra variante<input name="variant" maxlength="120" value="${esc(x.variant)}"></label><label>Enlace<input name="url" inputmode="url" value="${esc(x.url)}"></label></div>
+  <label>Comentarios<input name="note" maxlength="400" value="${esc(x.note)}"></label>
+  <div class="acts"><button class="ok">Guardar</button>${x.id ? '<button type="button" data-close>Cerrar</button>' : ''}</div></form>`;
+
+function pickList() {
+  const q = plain($('#q')?.value).trim(), inside = new Set(cur.people.map((p) => p.companion));
+  const found = list.companions.filter((c) => !inside.has(c.id) && (!q || plain(c.name).includes(q)));
+  $('#pick').innerHTML = found.map((c) => `<label><input type="checkbox" value="${esc(c.id)}"${picked.has(c.id) ? ' checked' : ''}> ${esc(c.name)}</label>`).join('') || '<p class="empty">Nadie más con ese nombre en la lista. Puedes añadirlo a mano.</p>';
+  $('#invite').textContent = picked.size ? `Añadir a ${picked.size} ${picked.size === 1 ? 'persona' : 'personas'}` : 'Añadir';
+  $('#invite').disabled = !picked.size;
+  const typed = $('#q').value.trim();
+  $('#byhand').hidden = typed.length < 2; $('#byhand').textContent = `Añadir a mano: «${typed}»`;
+}
+const share = (label, text) => `<details><summary>${label}</summary><pre>${esc(text)}</pre><div class="acts"><button type="button" data-copy>Copiar</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">Abrir en WhatsApp</a></div></details>`;
+
+function detail() {
+  const { buy: b, people, items } = cur, s = supplierOf(b.supplier) || {}, name = Object.fromEntries(people.map((p) => [p.id, p.name]));
+  const { token } = b, link = linkOf(location.origin, token), m = { title: b.title, supplier: s.name, deadline: b.deadline, link };
+  const count = (id) => items.filter((x) => x.member === id).length;
+  const kinds = { open: 'Mensaje para abrirla', remind: 'Recordatorio', closed: 'Mensaje de cierre', ordered: 'Pedido hecho al proveedor', shipped: 'El proveedor ha confirmado el envío', received: 'Ha llegado' };
+  const held = HELD.includes(b.status);
+  const state = b.status === 'proposed' ? (all ? `<div class="bulk"><p><b>${esc(list.buys.find((x) => x.id === b.id)?.organizer_name || 'Un socio')} propone esta compra.</b> Si la apruebas, podrá abrirla y gestionarla. Mira antes la vista previa.</p><div class="acts"><button type="button" class="ok" data-ok="1">Aprobar</button><button type="button" class="no" data-ok="">No aprobar</button></div></div>` : '<p class="bulk"><b>Pendiente de validar.</b> Te avisaremos cuando la revisemos. Mientras tanto puedes completar los datos y proponer personas.</p>')
+    : held ? `<p class="bulk"><b>No se ha aprobado.</b> ${esc(b.review || '')} ${all ? '' : 'Puedes cambiar los datos y volver a proponerla.'}</p>`
+      : `<form class="item state" id="state"><label>Estado<select name="status">${opts(states, b.status)}</select></label><button class="ok">Cambiar el estado</button></form>`;
+  // Al repintar tras un cambio, lo que estaba desplegado sigue desplegado.
+  const unfolded = view.dataset.buy === String(b.id) ? [...view.querySelectorAll('details[open] > summary')].map((x) => x.textContent) : [];
+  view.innerHTML = `<p><a href="#">← Todas las compras</a></p><h2>${esc(b.title)}</h2>
+    ${state}${b.status === 'draft' ? '<p class="bulk">Es un borrador: el enlace no funciona hasta que cambies el estado a «Abierta».</p>' : ''}
+    <p><a class="btn" href="/compra/#vista=${b.id}" target="_blank" rel="noopener">👁 Vista previa de lo que ven los invitados</a></p>
+    <section><h2>Personas</h2><div class="item">${people.map((p) => personRow(p, count(p.id))).join('') || '<p class="empty">Todavía no has propuesto a nadie.</p>'}</div>
+      <details class="item"${people.length ? '' : ' open'}><summary>Proponer personas</summary><label>Buscar en compañeros<input id="q" class="search" type="search" autocomplete="off"></label><div class="pick" id="pick"></div>
+      <div class="acts"><button type="button" class="ok" id="invite"></button><button type="button" id="byhand" hidden></button></div></details></section>
+    ${held ? '' : `<section><h2>Enlace y mensajes</h2><div class="item"><pre>${esc(link)}</pre><div class="acts"><button type="button" data-copy>Copiar el enlace</button><button type="button" data-relink>Cambiar el enlace</button></div>
+      ${Object.entries(kinds).map(([k, t]) => share(t, groupMessage(k, m))).join('')}</div></section>`}
+    <section><h2>Pedidos · ${((n) => `${n} ${n === 1 ? 'unidad' : 'unidades'}`)(items.reduce((n, x) => n + x.qty, 0))}</h2><div class="item">${items.map((x) => itemRow(x, name[x.member])).join('') || '<p class="empty">Todavía no hay pedidos.</p>'}</div>
+      <div id="editor"></div><details><summary>Apuntar un pedido por otra persona</summary>${itemForm()}</details>
+      ${items.length ? `<details class="item"><summary>Lista para ${esc(s.name)}</summary><p class="meta">Sin nombres. Lo que escribe cada persona sale tal cual.</p><pre>${esc(supplierOrder(items, s.lang))}</pre><div class="acts"><button type="button" data-copy>Copiar</button></div></details>` : ''}</section>
+    <section><h2>Pagos y entregas</h2>${money(people, items)}</section>
+    <section><h2>Datos de la compra</h2>${buyForm(b)}</section>`;
+  view.dataset.buy = b.id;
+  for (const x of view.querySelectorAll('details > summary')) if (unfolded.includes(x.textContent)) x.parentElement.open = true;
+  pickList();
+}
+
+/* ---------- navegación y acciones ---------- */
+async function open() {
+  const id = location.hash.slice(1); dirty = false;
+  const l = await call();
+  if (!l) return;
+  list = l;
+  // Quien no administra elige entre los compañeros que ya son públicos.
+  if (!all) list.companions = published ??= await fetch('/data/companeros.json').then((r) => r.json()).then((d) => d.map(({ id: i, name }) => ({ id: i, name })).sort((a, b) => a.name.localeCompare(b.name, 'es'))).catch(() => []);
+  if (/^\d+$/.test(id)) {
+    if (cur?.buy.id !== Number(id)) picked = new Map();
+    const d = await call(`/compra/${id}`);
+    if (d) { cur = d; detail(); return; }
+  }
+  if (id === 'nueva' && list.can) {
+    cur = null;
+    const s = list.suppliers.find((x) => x.active);
+    view.innerHTML = `<p><a href="#">← Todas las compras</a></p><h2>${all ? 'Nueva compra' : 'Proponer una compra'}</h2>${all ? '' : '<p class="meta">La revisamos antes de que se pueda abrir. Tú serás quien la organiza: recoges los pedidos, llevas los pagos y entregas las compras.</p>'}${buyForm({ status: 'draft', supplier: s?.id, intro: introFor({ supplier: s?.name }) })}`;
+    return;
+  }
+  home();
+}
+async function act(path, method, body, ok, b) {
+  if (dirty && !confirm('Hay cambios sin guardar en esta página y se perderán. ¿Seguir?')) return;
+  if (b) b.disabled = true;
+  const r = await call(path, method, body);
+  if (b) b.disabled = false;
+  if (r) { const y = scrollY; say(ok); await open(); scrollTo(0, y); }
+}
+const buyIntro = (f) => introFor({ title: f.elements.title.value.trim(), supplier: f.elements.supplier.value === 'new' ? f.elements.newName.value.trim() : supplierOf(Number(f.elements.supplier.value))?.name });
+
+view.addEventListener('click', async (e) => {
+  const b = e.target.closest('button');
+  if (!b || b.type === 'submit') return;
+  const v = b.dataset;
+  if ('new' in v) location.hash = 'nueva';
+  else if ('supplier' in v) { $('#editor').innerHTML = supplierForm(supplierOf(Number(v.supplier))); $('#editor').scrollIntoView(); }
+  else if ('close' in v) { $('#editor').innerHTML = ''; dirty = false; }
+  else if ('intro' in v) { const f = $('#buy'); if (!f.elements.intro.value.trim() || confirm('¿Sustituir la presentación actual?')) { f.elements.intro.value = buyIntro(f); f.dataset.own = ''; dirty = true; } }
+  else if ('copy' in v) { const t = b.closest('.acts').previousElementSibling.textContent; try { await navigator.clipboard.writeText(t); say('Copiado.'); } catch { getSelection().selectAllChildren(b.closest('.acts').previousElementSibling); say('Está seleccionado: cópialo desde el menú del navegador.'); } }
+  else if ('relink' in v) { if (confirm('El enlace actual dejará de funcionar y tendrás que enviar el nuevo. Quien ya había entrado tendrá que volver a elegir su nombre, y antes tendrás que liberárselo. ¿Cambiarlo?')) act(`/compra/${cur.buy.id}/enlace`, 'POST', {}, 'Enlace cambiado.', b); }
+  else if ('ok' in v) {
+    const note = v.ok ? '' : prompt('¿Por qué no se aprueba? Lo verá quien la propone.', '');
+    if (note !== null) act(`/compra/${cur.buy.id}/validar`, 'POST', { ok: !!v.ok, note }, v.ok ? 'Compra aprobada.' : 'Hecho: verá el motivo.', b);
+  } else if (v.deliver) act(`/persona/${v.deliver}`, 'POST', { action: 'deliver', on: !!v.on }, v.on ? 'Marcado como entregado.' : 'Marcado como no entregado.', b);
+  else if (v.act) {
+    const ask = { remove: '¿Quitar a esta persona, todo lo que ha pedido y si ha pagado?', release: 'Podrá volver a elegir el nombre desde otro móvil u ordenador. Sus pedidos se conservan. ¿Liberarlo?' }[v.act];
+    if (!ask || confirm(ask)) act(`/persona/${v.id}`, 'POST', { action: v.act }, 'Hecho.', b);
+  } else if (b.id === 'invite') { const people = [...picked].map(([id, name]) => ({ id, name })); picked = new Map(); act(`/compra/${cur.buy.id}/gente`, 'POST', { people }, 'Personas añadidas.', b); }
+  else if (b.id === 'byhand') act(`/compra/${cur.buy.id}/gente`, 'POST', { people: [{ name: $('#q').value }] }, 'Persona añadida.', b);
+  else if (v.item) { $('#editor').innerHTML = itemForm(cur.items.find((x) => x.id === Number(v.item))); $('#editor').scrollIntoView({ block: 'center' }); }
+  else if (v.drop && confirm('¿Quitar este pedido?')) act(`/pedido/${v.drop}`, 'DELETE', null, 'Pedido quitado.', b);
+});
+view.addEventListener('input', (e) => {
+  if (e.target.id === 'q') return pickList();
+  if (e.target.closest('#pick')) { const c = list.companions.find((x) => x.id === e.target.value); if (e.target.checked) picked.set(c.id, c.name); else picked.delete(c.id); return pickList(); }
+  if (e.target.dataset.pay || e.target.closest('#state')) return undefined;
+  dirty = true;
+  const f = e.target.closest('#buy');
+  if (f && e.target.name === 'supplier') $('#other').hidden = e.target.value !== 'new';
+  if (!f) return undefined;
+  if (e.target.name === 'intro') f.dataset.own = '1';
+  // En una compra nueva, la presentación sigue al nombre y al proveedor mientras nadie la toque.
+  else if (!f.dataset.id && !f.dataset.own) f.elements.intro.value = buyIntro(f);
+  return undefined;
+});
+view.addEventListener('change', async (e) => {
+  const id = e.target.dataset.pay;
+  if (!id) return;
+  const old = cur.people.find((p) => p.id === Number(id)).paid;
+  await act(`/persona/${id}`, 'POST', { action: 'pay', method: e.target.value }, 'Pago guardado.', e.target);
+  if (e.target.isConnected) e.target.value = old; // no se ha guardado
+});
+view.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target, b = e.submitter, id = f.dataset.id, d = Object.fromEntries(new FormData(f)), to = id ? `/${id}` : '';
+  if (f.id === 'state') { act(`/compra/${cur.buy.id}`, 'PUT', { ...cur.buy, status: d.status }, `Estado: ${STATUS[d.status]}.`, b); return; }
+  if (f.id === 'buy') {
+    d.status = cur?.buy.status; d.resend = b.value === 'resend';
+    if (d.supplier === 'new') d.newSupplier = { name: d.newName, web: d.newWeb };
+  }
+  dirty = false; b.disabled = true;
+  const r = f.id === 'supplier' ? await call(`/proveedor${to}`, id ? 'PUT' : 'POST', { ...d, active: f.elements.active.checked })
+    : f.id === 'item' ? await call(`/pedido${to}`, id ? 'PUT' : 'POST', { ...d, qty: Number(d.qty), member: Number(d.member) })
+      : await call(`/compra${to}`, id ? 'PUT' : 'POST', d);
+  b.disabled = false;
+  if (!r) { dirty = true; return; }
+  say(d.resend || (f.id === 'buy' && !id && !all) ? 'Propuesta enviada. Te avisaremos cuando la revisemos.' : 'Guardado.');
+  if (f.id === 'buy' && !id) { keep = true; location.hash = r.id; } else { await open(); $('#msg').scrollIntoView({ block: 'center' }); }
+});
+let keep = false;
+addEventListener('hashchange', () => { if (!keep) say(''); keep = false; open(); scrollTo(0, 0); });
+addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });
+export function start(o) { ({ request, base, all = false } = o); return open(); }

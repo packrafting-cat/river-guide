@@ -9,29 +9,44 @@
  *   PUT    /api/compras/p/<enlace>/yo            { hidden, donate }
  *   POST   /api/compras/p/<enlace>/pedido        { qty, what, variant?, url?, note? }
  *   PUT    /api/compras/p/<enlace>/pedido/<id>   lo mismo · DELETE lo quita
- * Administración (zona «compras»):
- *   GET    /api/compras/admin                    → { suppliers, buys, companions }
- *   POST   /api/compras/admin/proveedor · PUT …/proveedor/<id>
- *   POST   /api/compras/admin/compra    · GET y PUT …/compra/<id>
- *   POST   /api/compras/admin/compra/<id>/gente  { people: [{ id?, name }] }
- *   POST   /api/compras/admin/compra/<id>/enlace cambia el enlace: el anterior deja de funcionar
- *   POST   /api/compras/admin/persona/<id>       { action: approve | reject | release | remove }
- *   POST   /api/compras/admin/pedido             { member, … } · PUT y DELETE …/pedido/<id>
+ * Gestión. Con /admin/ (zona «compras»), todas las compras. Con /mias/, las que organiza la cuenta que ha entrado:
+ *   GET    …                       → { can, me, suppliers, buys, companions?, organizers? }
+ *   POST   …/compra                crea; desde /mias/ queda propuesta hasta que se valida { …, newSupplier? }
+ *   GET y PUT …/compra/<id>        PUT con resend: true vuelve a proponer una compra no aprobada
+ *   POST   …/compra/<id>/gente     { people: [{ id?, name }] }
+ *   POST   …/compra/<id>/enlace    cambia el enlace: el anterior deja de funcionar
+ *   POST   …/persona/<id>          { action: approve | reject | release | remove | pay | deliver, method?, on? }
+ *   POST   …/pedido                { member, … } · PUT y DELETE …/pedido/<id>
+ * Vista previa, para quien gestiona la compra, aunque sea un borrador:
+ *   GET    /api/compras/vista/<id>  → { before, inside } lo que ve un invitado antes y después de decir quién es
+ * Solo /admin/:
+ *   POST   …/proveedor · PUT …/proveedor/<id>
+ *   POST   …/compra/<id>/validar   { ok, note? } aprueba o no una compra propuesta
  */
-import { deny, random, sha } from '../../_lib/auth.js';
-import { LIMITS, clean, companionNames, ensureBuys, guestView, isOpen, normalizeBuy, normalizeSupplier, saveItem } from '../../_lib/compras.js';
+import { canRole, deny, random, sha, whoami } from '../../_lib/auth.js';
+import { accountId } from '../../_lib/accounts.js';
+import { notifyCommunityAccepted } from '../../_lib/community-notices.js';
+import { LIMITS, clean, companionNames, ensureBuys, guestView, isOpen, isPayment, normalizeBuy, normalizeSupplier, organizers, saveItem, webUrl } from '../../_lib/compras.js';
+import { isMember } from '../../_lib/references.js';
 import { notifyAdmins } from '../../_lib/push.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const fail = (error, status = 400) => json({ error }, status);
 const ID = /^\d{1,9}$/;
+const HELD = ['proposed', 'rejected'];
+/** Aviso a quien organiza: a su cuenta y, si es responsable de la guía, a los dispositivos de administración. */
+async function tell(db, buy, title, body) {
+  const boss = await db.prepare("SELECT 1 AS x FROM auth_users WHERE id = ? AND role = 'owner'").bind(buy.organizer).first();
+  if (boss || !buy.organizer) await notifyAdmins(db, { title, body, url: `/admin/compras/#${buy.id}` }).catch(() => {});
+  else await notifyCommunityAccepted(db, accountId(buy.organizer), 'buy', { title, body, url: `/compras/#${buy.id}` });
+}
 const done = (r, status = 200) => (r.error ? fail(r.error, r.status) : json({ ok: true, id: r.id }, status));
 
 async function guest(request, db, [token, what, id], body) {
   const m = request.method;
   const buy = /^[\w-]{20,64}$/.test(token || '') && await db.prepare('SELECT * FROM buys WHERE token = ?').bind(token).first();
   if (!buy) return fail('Este enlace no funciona. Pide el nuevo a quien organiza la compra.', 404);
-  if (buy.status === 'draft') return fail('Esta compra todavía no está abierta. Vuelve a probar cuando te avisen.', 403);
+  if (buy.status === 'draft' || HELD.includes(buy.status)) return fail('Esta compra todavía no está abierta. Vuelve a probar cuando te avisen.', 403);
   const key = request.headers.get('x-buy-key') || '';
   const me = /^[\w-]{43}$/.test(key) ? await db.prepare('SELECT * FROM buy_members WHERE buy = ? AND keyhash = ?').bind(buy.id, await sha(key)).first() : null;
   if (m === 'GET' && !what) return json(await guestView(db, buy, me));
@@ -49,7 +64,7 @@ async function guest(request, db, [token, what, id], body) {
     if (name.length < 2) return fail('Escribe tu nombre.');
     const r = await db.prepare("INSERT INTO buy_members (buy, name, status, keyhash, created) SELECT ?1, ?2, 'pending', ?3, ?4 WHERE (SELECT COUNT(*) FROM buy_members WHERE buy = ?1 AND status = 'pending') < ?5 AND (SELECT COUNT(*) FROM buy_members WHERE buy = ?1) < ?6 RETURNING id").bind(buy.id, name, hash, new Date().toISOString(), LIMITS.pending, LIMITS.people).first();
     if (!r) return fail('Hay demasiadas peticiones pendientes. Avisa a quien organiza la compra.', 429);
-    await notifyAdmins(db, { title: `🛒 ${name} pide acceso`, body: buy.title, url: `/admin/compras/#${buy.id}` }).catch(() => {});
+    await tell(db, buy, `🛒 ${name} pide acceso`, buy.title);
     return json({ key: fresh }, 201);
   }
 
@@ -74,17 +89,19 @@ async function guest(request, db, [token, what, id], body) {
   return fail('no encontrado', 404);
 }
 
-async function admin(request, db, [kind, id, sub], body) {
+/** who: la cuenta que ha entrado. all: gestiona todas las compras; si no, solo las que organiza. */
+async function manage(request, db, who, all, [kind, id, sub], body) {
   const m = request.method, t = new Date().toISOString(), n = ID.test(id || '') ? Number(id) : null;
+  const mine = (buy) => all || (!!buy && buy.organizer === who.id);
   if (m === 'GET' && !kind) {
-    const [s, b, companions] = await Promise.all([
-      db.prepare('SELECT * FROM buy_suppliers ORDER BY active DESC, name COLLATE NOCASE').all(),
-      db.prepare("SELECT b.*, s.name AS supplier_name, (SELECT COUNT(*) FROM buy_members WHERE buy = b.id AND status = 'pending') AS pending, (SELECT COUNT(DISTINCT member) FROM buy_items WHERE buy = b.id) AS buyers, (SELECT COALESCE(SUM(qty), 0) FROM buy_items WHERE buy = b.id) AS units FROM buys b LEFT JOIN buy_suppliers s ON s.id = b.supplier ORDER BY b.id DESC").all(),
-      companionNames(db),
+    const [s, b, people, names] = await Promise.all([
+      db.prepare(all ? 'SELECT * FROM buy_suppliers ORDER BY active DESC, name COLLATE NOCASE' : 'SELECT id, name, contact, country, web, email, lang, active FROM buy_suppliers WHERE active = 1 OR id IN (SELECT supplier FROM buys WHERE organizer = ?) ORDER BY name COLLATE NOCASE').bind(...(all ? [] : [who.id])).all(),
+      db.prepare(`SELECT b.*, s.name AS supplier_name, u.name AS organizer_name, (SELECT COUNT(*) FROM buy_members WHERE buy = b.id AND status = 'pending') AS pending, (SELECT COUNT(DISTINCT member) FROM buy_items WHERE buy = b.id) AS buyers, (SELECT COALESCE(SUM(qty), 0) FROM buy_items WHERE buy = b.id) AS units FROM buys b LEFT JOIN buy_suppliers s ON s.id = b.supplier LEFT JOIN auth_users u ON u.id = b.organizer ${all ? '' : 'WHERE b.organizer = ?'} ORDER BY b.status = 'proposed' DESC, b.id DESC`).bind(...(all ? [] : [who.id])).all(),
+      all ? organizers(db) : null, all ? companionNames(db) : null, // sin ser administración, la página usa solo los compañeros publicados
     ]);
-    return json({ suppliers: s.results, buys: b.results, companions });
+    return json({ me: { id: who.id, name: who.name }, can: all || who.role !== 'user' || await isMember(db, who.id), suppliers: s.results, buys: b.results, ...(all ? { organizers: people, companions: names } : {}) });
   }
-  if (kind === 'proveedor') {
+  if (kind === 'proveedor' && all) {
     const s = normalizeSupplier(body);
     if (s.error) return fail(s.error);
     const v = [s.name, s.contact, s.country, s.web, s.email, s.lang, s.phone, s.note, s.active, t];
@@ -96,21 +113,49 @@ async function admin(request, db, [kind, id, sub], body) {
   }
   if (kind === 'compra') {
     const buy = n && await db.prepare('SELECT * FROM buys WHERE id = ?').bind(n).first();
-    if (id && !buy) return fail('No encontrada', 404);
+    if (id && (!buy || !mine(buy))) return fail('No encontrada', 404);
     if (m === 'GET' && buy && !sub) {
       const [people, items] = await Promise.all([
-        db.prepare("SELECT id, companion, name, status, hidden, donate, keyhash IS NOT NULL AS linked, created FROM buy_members WHERE buy = ? ORDER BY status = 'pending' DESC, name COLLATE NOCASE").bind(n).all(),
+        db.prepare("SELECT id, companion, name, status, hidden, donate, paid, paid_at, delivered_at, keyhash IS NOT NULL AS linked, created FROM buy_members WHERE buy = ? ORDER BY status = 'pending' DESC, name COLLATE NOCASE").bind(n).all(),
         db.prepare('SELECT * FROM buy_items WHERE buy = ? ORDER BY id').bind(n).all(),
       ]);
       return json({ buy: { ...buy, open: isOpen(buy) }, people: people.results, items: items.results });
     }
     if ((m === 'POST' && !id) || (m === 'PUT' && buy && !sub)) {
-      const x = normalizeBuy(body);
+      const fresh = !buy, propose = fresh ? !all : body.resend === true && buy.status === 'rejected';
+      if (fresh && !all) {
+        if (who.role === 'user' && !await isMember(db, who.id)) return fail('Solo los socios de Packrafting.cat pueden proponer compras.', 403);
+        if ((await db.prepare("SELECT COUNT(*) AS n FROM buys WHERE organizer = ? AND status = 'proposed'").bind(who.id).first()).n >= 3) return fail('Ya tienes tres compras pendientes de validar. Espera a que las revisemos.', 409);
+      }
+      const extra = !all && fresh && body.newSupplier ? { name: clean(body.newSupplier.name, 80), web: webUrl(body.newSupplier.web) } : null;
+      if (extra && !extra.name) return fail('Escribe el nombre del proveedor.');
+      if (extra && extra.web === null) return fail('La web del proveedor no parece una dirección válida.');
+      const x = normalizeBuy({ ...body, ...(extra ? { supplier: 0 } : {}), status: propose ? 'proposed' : buy && HELD.includes(buy.status) ? buy.status : body.status });
       if (x.error) return fail(x.error);
-      if (!await db.prepare('SELECT 1 AS ok FROM buy_suppliers WHERE id = ?').bind(x.supplier).first()) return fail('Elige un proveedor.');
-      const v = [x.supplier, x.title, x.intro, x.shipping, x.discount, x.deadline, x.status, t];
-      if (buy) await db.prepare('UPDATE buys SET supplier = ?, title = ?, intro = ?, shipping = ?, discount = ?, deadline = ?, status = ?, updated = ? WHERE id = ?').bind(...v, n).run();
-      return buy ? json({ ok: true, id: n }) : json({ id: (await db.prepare('INSERT INTO buys (supplier, title, intro, shipping, discount, deadline, status, updated, created, token) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id').bind(...v, t, random(18)).first()).id }, 201);
+      if (!propose && HELD.includes(x.status) && x.status !== buy?.status) return fail('Estado no válido.');
+      const old = buy?.supplier === x.supplier;
+      if (!extra && !old && !await db.prepare(`SELECT 1 AS ok FROM buy_suppliers WHERE id = ?${all ? '' : ' AND active = 1'}`).bind(x.supplier).first()) return fail('Elige un proveedor.');
+      let organizer = buy?.organizer ?? who.id ?? '';
+      if (all && body.organizer && body.organizer !== organizer) {
+        if (!(await organizers(db)).some((o) => o.id === body.organizer)) return fail('Elige quién organiza la compra.');
+        organizer = body.organizer;
+      }
+      // El proveedor nuevo queda oculto para los demás hasta que se valida la compra.
+      if (extra) x.supplier = (await db.prepare('INSERT INTO buy_suppliers (name, web, active, updated) VALUES (?, ?, 0, ?) RETURNING id').bind(extra.name, extra.web, t).first()).id;
+      const v = [x.supplier, x.title, x.intro, x.shipping, x.discount, x.payinfo, x.deadline, x.status, organizer, t];
+      const saved = buy
+        ? await db.prepare('UPDATE buys SET supplier = ?, title = ?, intro = ?, shipping = ?, discount = ?, payinfo = ?, deadline = ?, status = ?, organizer = ?, updated = ? WHERE id = ? RETURNING id').bind(...v, n).first()
+        : await db.prepare('INSERT INTO buys (supplier, title, intro, shipping, discount, payinfo, deadline, status, organizer, updated, created, token) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id').bind(...v, t, random(18)).first();
+      if (propose) await notifyAdmins(db, { title: '🛒 Compra conjunta por validar', body: `${who.name}: ${x.title}`, url: `/admin/compras/#${saved.id}` }).catch(() => {});
+      return json({ ok: true, id: saved.id }, buy ? 200 : 201);
+    }
+    if (m === 'POST' && buy && sub === 'validar' && all) {
+      if (typeof body.ok !== 'boolean') return fail('Falta decir si se aprueba.');
+      const r = await db.prepare("UPDATE buys SET status = ?, review = ?, updated = ? WHERE id = ? AND status = 'proposed'").bind(body.ok ? 'draft' : 'rejected', body.ok ? '' : clean(body.note, 300), t, n).run();
+      if (!r.meta.changes) return fail('Esta compra ya estaba revisada.', 409);
+      if (body.ok) await db.prepare('UPDATE buy_suppliers SET active = 1 WHERE id = ?').bind(buy.supplier).run();
+      await tell(db, buy, body.ok ? 'Tu compra conjunta está aprobada 🛒' : 'Tu compra conjunta no se ha aprobado', body.ok ? `${buy.title}: ya puedes abrirla y enviar el enlace.` : `${buy.title}: mira el motivo y vuelve a proponerla si quieres.`);
+      return json({ ok: true });
     }
     if (m === 'POST' && buy && sub === 'enlace') {
       await db.prepare('UPDATE buys SET token = ?, updated = ? WHERE id = ?').bind(random(18), t, n).run();
@@ -125,6 +170,16 @@ async function admin(request, db, [kind, id, sub], body) {
     }
   }
   if (kind === 'persona' && m === 'POST' && n) {
+    if (!mine(await db.prepare('SELECT b.organizer FROM buy_members p JOIN buys b ON b.id = p.buy WHERE p.id = ?').bind(n).first())) return fail('No encontrada', 404);
+    if (body.action === 'pay') {
+      if (!isPayment(body.method)) return fail('Forma de pago no válida.');
+      await db.prepare("UPDATE buy_members SET paid = ?, paid_at = CASE WHEN ? = '' THEN NULL ELSE COALESCE(paid_at, ?) END WHERE id = ?").bind(body.method, body.method, t, n).run();
+      return json({ ok: true });
+    }
+    if (body.action === 'deliver') {
+      await db.prepare('UPDATE buy_members SET delivered_at = ? WHERE id = ?').bind(body.on ? t : null, n).run();
+      return json({ ok: true });
+    }
     const run = {
       approve: ["UPDATE buy_members SET status = 'joined' WHERE id = ? AND status IN ('pending', 'rejected')"],
       reject: ["UPDATE buy_members SET status = 'rejected' WHERE id = ? AND status = 'pending'"],
@@ -136,12 +191,12 @@ async function admin(request, db, [kind, id, sub], body) {
     return json({ ok: true });
   }
   if (kind === 'pedido') {
-    // La administración puede apuntar y corregir pedidos también con la compra cerrada.
-    if (m === 'DELETE' && n) return json({ ok: !!(await db.prepare('DELETE FROM buy_items WHERE id = ?').bind(n).run()).meta.changes });
-    const old = n && await db.prepare('SELECT buy, member FROM buy_items WHERE id = ?').bind(n).first();
-    const who = old || await db.prepare("SELECT id AS member, buy FROM buy_members WHERE id = ? AND status IN ('invited', 'joined')").bind(Number(body.member) || 0).first();
-    if (!who || (id && !old)) return fail('Elige de quién es el pedido.', 404);
-    if ((m === 'POST' && !id) || (m === 'PUT' && old)) return done(await saveItem(db, { id: who.buy }, who.member, body, n), old ? 200 : 201);
+    // Quien gestiona puede apuntar y corregir pedidos también con la compra cerrada.
+    const old = n && await db.prepare('SELECT i.buy, i.member, b.organizer FROM buy_items i JOIN buys b ON b.id = i.buy WHERE i.id = ?').bind(n).first();
+    const target = id ? old : await db.prepare("SELECT p.id AS member, p.buy, b.organizer FROM buy_members p JOIN buys b ON b.id = p.buy WHERE p.id = ? AND p.status IN ('invited', 'joined')").bind(Number(body.member) || 0).first();
+    if (!target || !mine(target)) return fail(id ? 'Este pedido ya no existe.' : 'Elige de quién es el pedido.', 404);
+    if (m === 'DELETE' && old) { await db.prepare('DELETE FROM buy_items WHERE id = ?').bind(n).run(); return json({ ok: true }); }
+    if ((m === 'POST' && !id) || (m === 'PUT' && old)) return done(await saveItem(db, { id: target.buy }, target.member, body, n), old ? 200 : 201);
   }
   return fail('no encontrado', 404);
 }
@@ -154,7 +209,18 @@ export async function onRequest({ request, env, params }) {
     await ensureBuys(db);
     let body = ['POST', 'PUT'].includes(request.method) ? await request.json().catch(() => null) : null;
     if (!body || typeof body !== 'object' || Array.isArray(body)) body = {};
-    if (area === 'admin') return await admin(request, db, rest, body);
+    if (area === 'admin') return await manage(request, db, await whoami(request, env), true, rest, body);
+    if (area === 'vista' && request.method === 'GET' && ID.test(rest[0] || '')) {
+      const who = await whoami(request, env), buy = await db.prepare('SELECT * FROM buys WHERE id = ?').bind(Number(rest[0])).first();
+      if (!who) return fail('Entra en tu cuenta para ver la vista previa.', 401);
+      if (!buy || !(canRole(who.role, 'compras') || (who.id && buy.organizer === who.id))) return fail('No encontrada', 404);
+      const shown = { ...buy, status: ['draft', ...HELD].includes(buy.status) ? 'open' : buy.status };
+      return json({ before: await guestView(db, shown, null), inside: await guestView(db, shown, { id: 0, name: 'Tu nombre', status: 'joined', paid: '', delivered_at: null }) });
+    }
+    if (area === 'mias') {
+      const who = await whoami(request, env);
+      return who?.id ? await manage(request, db, who, false, rest, body) : fail('Entra en tu cuenta.', 401);
+    }
     if (area === 'p') return await guest(request, db, rest, body);
     return fail('no encontrado', 404);
   } catch (e) { console.error('compras:', e?.message); return fail('No se ha podido completar. Inténtalo más tarde.', 500); }

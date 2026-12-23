@@ -3,12 +3,16 @@
  *
  * El enlace de una compra lo puede abrir cualquiera que lo tenga, así que hasta decir quién eres solo se ven la
  * presentación y los nombres abreviados. El primer navegador que elige un nombre se lo queda (se guarda la huella de su
- * clave); solo la administración puede liberarlo. Los teléfonos y las notas de proveedores no salen nunca de /admin/.
+ * clave); solo quien organiza puede liberarlo. Los teléfonos y las notas de proveedores no salen nunca de /admin/.
+ *
+ * Cada compra tiene una cuenta organizadora, que gestiona solo la suya. Los socios pueden proponer compras: no se abren
+ * hasta que las valida quien administra. Lo que ha pagado cada persona solo lo ven ella y quien gestiona la compra.
  *
  * El repositorio es público: aquí solo van datos que el proveedor ya publica en su web.
  */
-import { random } from './auth.js';
-import { STATUS, SHIPPING, DISCOUNT, HIDDEN, introFor } from '../../public/js/compra-textos.js';
+import { ensureAuth, random } from './auth.js';
+import { ensureReferences } from './references.js';
+import { PAYMENTS, STATUS, SHIPPING, DISCOUNT, HIDDEN, introFor } from '../../public/js/compra-textos.js';
 
 export const LIMITS = { people: 200, pending: 30, items: 40 };
 
@@ -33,9 +37,16 @@ Colores: amarillo, azul, azul claro, negro, verde oscuro, verde oliva, rojo, nar
 Ver la bolsa: https://currentraft.com/products/bugtasche-bowbag-25l-40l-60l-wasserdicht-waterproof`,
 };
 
+const ADDED = [
+  "ALTER TABLE buys ADD COLUMN organizer TEXT NOT NULL DEFAULT ''", "ALTER TABLE buys ADD COLUMN payinfo TEXT NOT NULL DEFAULT ''", "ALTER TABLE buys ADD COLUMN review TEXT NOT NULL DEFAULT ''",
+  "ALTER TABLE buy_members ADD COLUMN paid TEXT NOT NULL DEFAULT ''", "ALTER TABLE buy_members ADD COLUMN paid_at TEXT", 'ALTER TABLE buy_members ADD COLUMN delivered_at TEXT',
+];
+/** Frase que llevaban las presentaciones hasta el 23/12/2026. */
+const OLD_LINE = '\n\nApuntarte no te compromete: te confirmaremos el precio final antes de hacer el pedido.';
 const ready = new WeakSet();
 export async function ensureBuys(db) {
   if (ready.has(db)) return;
+  await ensureAuth(db); await ensureReferences(db);
   await db.batch([
     db.prepare("CREATE TABLE IF NOT EXISTS buy_suppliers (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, contact TEXT NOT NULL DEFAULT '', country TEXT NOT NULL DEFAULT '', web TEXT NOT NULL DEFAULT '', email TEXT NOT NULL DEFAULT '', lang TEXT NOT NULL DEFAULT 'es', phone TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT '', active INTEGER NOT NULL DEFAULT 1, updated TEXT NOT NULL)"),
     db.prepare("CREATE TABLE IF NOT EXISTS buys (id INTEGER PRIMARY KEY AUTOINCREMENT, token TEXT NOT NULL UNIQUE, supplier INTEGER NOT NULL, title TEXT NOT NULL, intro TEXT NOT NULL, shipping TEXT NOT NULL DEFAULT '', discount TEXT NOT NULL DEFAULT '', deadline TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'draft', created TEXT NOT NULL, updated TEXT NOT NULL)"),
@@ -46,6 +57,12 @@ export async function ensureBuys(db) {
     ...SUPPLIERS.map((s, i) => db.prepare('INSERT OR IGNORE INTO buy_suppliers (id, name, contact, country, web, email, lang, updated) VALUES (?, ?, ?, ?, ?, ?, ?, ?)').bind(i + 1, ...s, '')),
     ...HOMES.map((h, i) => db.prepare('UPDATE buy_suppliers SET web = ? WHERE id = ? AND web IN (?, ?)').bind(SUPPLIERS[i][3], i + 1, h, `${h}/`)),
     db.prepare("INSERT OR IGNORE INTO buys (id, token, supplier, title, intro, created, updated) VALUES (1, ?, 1, ?, ?, '', '')").bind(random(18), FIRST.title, FIRST.intro),
+  ]);
+  for (const q of ADDED) { try { await db.prepare(q).run(); } catch { /* ya existe */ } }
+  await db.batch([
+    db.prepare("UPDATE buys SET intro = REPLACE(intro, ?, '')").bind(OLD_LINE),
+    // Una compra sin organizador (las primeras, o si borró su cuenta) pasa a la persona responsable de la guía.
+    db.prepare("UPDATE buys SET organizer = COALESCE((SELECT id FROM auth_users WHERE role = 'owner' AND status = 'active' ORDER BY created, id LIMIT 1), '') WHERE organizer NOT IN (SELECT id FROM auth_users WHERE status = 'active')"),
   ]);
   ready.add(db);
 }
@@ -67,7 +84,7 @@ export function normalizeSupplier(b) {
   return s;
 }
 export function normalizeBuy(b) {
-  const x = { supplier: Number(b.supplier), title: clean(b.title, 100), intro: cleanText(b.intro, 4000), shipping: cleanText(b.shipping, 400), discount: cleanText(b.discount, 400), deadline: clean(b.deadline, 10), status: b.status || 'draft' };
+  const x = { supplier: Number(b.supplier), title: clean(b.title, 100), intro: cleanText(b.intro, 4000), shipping: cleanText(b.shipping, 400), discount: cleanText(b.discount, 400), payinfo: cleanText(b.payinfo, 600), deadline: clean(b.deadline, 10), status: b.status || 'draft' };
   if (!x.title) return { error: 'Falta el nombre de la compra.' };
   if (!Number.isInteger(x.supplier)) return { error: 'Elige un proveedor.' };
   if (x.deadline && (!/^\d{4}-\d\d-\d\d$/.test(x.deadline) || Number.isNaN(Date.parse(x.deadline)))) return { error: 'La fecha límite no es válida.' };
@@ -100,11 +117,12 @@ export function shortNames(people) {
 /** Lo que ve quien abre el enlace. Sin haber entrado: ni pedidos ni quién participa. */
 export async function guestView(db, buy, me) {
   const supplier = await db.prepare('SELECT name, web FROM buy_suppliers WHERE id = ?').bind(buy.supplier).first();
+  const organizer = (await db.prepare('SELECT name FROM auth_users WHERE id = ?').bind(buy.organizer).first())?.name || 'Packrafting.cat';
   const people = (await db.prepare("SELECT id, name, status, hidden, keyhash FROM buy_members WHERE buy = ? AND status IN ('invited', 'joined') ORDER BY name COLLATE NOCASE").bind(buy.id).all()).results;
   const names = shortNames(people), hidden = new Set(people.filter((p) => p.hidden).map((p) => p.id));
   const out = {
-    buy: { title: buy.title, intro: buy.intro, status: buy.status, open: isOpen(buy), deadline: buy.deadline, shipping: buy.shipping || SHIPPING, discount: buy.discount || DISCOUNT, supplier },
-    me: me && { id: me.id, name: names[me.id] || me.name, status: me.status, hidden: !!me.hidden, donate: !!me.donate },
+    buy: { title: buy.title, intro: buy.intro, status: buy.status, open: isOpen(buy), deadline: buy.deadline, shipping: buy.shipping || SHIPPING, discount: buy.discount || DISCOUNT, supplier, organizer, ...(me?.status === 'joined' ? { payinfo: buy.payinfo } : {}) },
+    me: me && { id: me.id, name: names[me.id] || me.name, status: me.status, hidden: !!me.hidden, donate: !!me.donate, ...(me.status === 'joined' ? { paid: me.paid, delivered: me.delivered_at } : {}) },
   };
   if (me?.status !== 'joined') return { ...out, people: people.map((p) => ({ id: p.id, name: names[p.id], taken: !!p.keyhash })) };
   const { results } = await db.prepare('SELECT id, member, qty, what, variant, url, note FROM buy_items WHERE buy = ? ORDER BY id').bind(buy.id).all();
@@ -123,6 +141,10 @@ export async function saveItem(db, buy, member, body, id = null) {
   const r = await db.prepare('INSERT INTO buy_items (buy, member, qty, what, variant, url, note, created, updated) SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?8 WHERE (SELECT COUNT(*) FROM buy_items WHERE buy = ?1 AND member = ?2) < ?9 RETURNING id').bind(buy.id, member, ...v, t, LIMITS.items).first();
   return r ? { id: r.id } : { error: 'Has llegado al máximo de productos por persona.', status: 409 };
 }
+
+export const isPayment = (v) => v === '' || Object.hasOwn(PAYMENTS, v);
+/** Cuentas que pueden organizar: el equipo y los socios. */
+export const organizers = async (db) => (await db.prepare("SELECT id, name FROM auth_users u WHERE status = 'active' AND (role <> 'user' OR EXISTS (SELECT 1 FROM ref_honors h WHERE h.uid = u.id AND h.kind IN ('socio', 'honor'))) ORDER BY name COLLATE NOCASE").all()).results;
 
 /** Compañeros para el desplegable del panel: nombre actual, sin los fusionados ni los quitados. */
 export async function companionNames(db) {

@@ -1,5 +1,9 @@
 /** Compras conjuntas: textos que comparten el servidor, el panel y la página de invitados. Sin DOM. */
-export const STATUS = { draft: 'Borrador', open: 'Abierta', closed: 'Cerrada', ordered: 'Pedido hecho', received: 'Recibida', done: 'Repartida', cancelled: 'Cancelada' };
+export const STATUS = { proposed: 'Pendiente de validar', rejected: 'No aprobada', draft: 'Borrador', open: 'Abierta', closed: 'Cerrada: preparando el pedido', ordered: 'Pedida al proveedor', shipped: 'Envío confirmado por el proveedor', received: 'Envío recibido', done: 'Entregada a todos', cancelled: 'Cancelada' };
+/** Recorrido normal de una compra, para enseñar por dónde va. */
+export const STEPS = ['open', 'closed', 'ordered', 'shipped', 'received', 'done'];
+export const PAYMENTS = { deposit: 'Ingreso en la asociación', bizum: 'Bizum a la asociación', organizer: 'Bizum a quien organiza la compra' };
+export const PICKUP = 'Las compras conjuntas se recogen según se haya pactado con quien organiza la compra. Si no podéis quedar y hay que enviar algún producto con urgencia, el envío lo paga quien lo recibe, no quien organiza. Se intentará usar el sistema de envío más barato.';
 export const SHIPPING = 'Los portes se dividen entre las personas que hacen el pedido.';
 export const DISCOUNT = 'Aún no sabemos el descuento. El proveedor suele concretarlo al hacer el pedido, según la cantidad y los productos.';
 export const DONATE = 'Es voluntario y solo lo ve quien organiza la compra.';
@@ -11,18 +15,18 @@ export const linkOf = (origin, token) => `${origin}/compra/#${token}`;
 /** Presentación que se propone al crear la compra. */
 export const introFor = ({ title, supplier }) => `Hacemos un pedido conjunto a ${supplier || 'un proveedor'}${title ? `: ${title}` : ''}. Al pedir juntos compartimos los portes y podemos conseguir mejor precio.
 
-Mira lo que ya se ha pedido y añade lo tuyo: cuántas unidades, qué producto y, si hace falta, la talla o el color. Puedes cambiarlo mientras la compra esté abierta.
-
-Apuntarte no te compromete: te confirmaremos el precio final antes de hacer el pedido.`;
+Mira lo que ya se ha pedido y añade lo tuyo: cuántas unidades, qué producto y, si hace falta, la talla o el color. Puedes cambiarlo mientras la compra esté abierta.`;
 
 /** Mensajes de WhatsApp para el grupo. */
 export function groupMessage(kind, { title, supplier, deadline, link }) {
   const until = deadline ? `📅 Hasta el ${longDay(deadline)}.` : '';
   const body = {
-    open: [`🛶 *Compra conjunta: ${title}*`, `Abrimos un pedido conjunto a ${supplier}. Compartimos portes y pedimos precio de grupo.`, `Esta vez lo hacemos con nuestra app, The River Guide: abre el enlace, di quién eres y añade lo que quieres. También verás lo que piden los demás.\n👉 ${link}`, [until, 'Apuntarse no compromete: confirmaremos el precio final antes de pedir.'].filter(Boolean).join('\n')],
+    open: [`🛶 *Compra conjunta: ${title}*`, `Abrimos un pedido conjunto a ${supplier}. Compartimos portes y pedimos precio de grupo.`, `Esta vez lo hacemos con nuestra app, The River Guide: abre el enlace, di quién eres y añade lo que quieres. También verás lo que piden los demás.\n👉 ${link}`, until],
     remind: [`⏰ *Últimos días: ${title}*`, `Si quieres algo de ${supplier}, añádelo aquí:\n👉 ${link}`, until],
     closed: [`✅ *Compra cerrada: ${title}*`, `Ya no se pueden añadir cosas. Enviamos la lista a ${supplier} y os contamos el precio final.`, `Tu pedido:\n👉 ${link}`],
-    received: [`📦 *Ya ha llegado: ${title}*`, 'Os decimos por aquí cómo recogerlo.', `Tu pedido:\n👉 ${link}`],
+    ordered: [`🧾 *Pedido hecho: ${title}*`, `Ya hemos hecho el pedido a ${supplier}. Os avisaremos cuando confirme el envío.`, `Tu pedido:\n👉 ${link}`],
+    shipped: [`🚚 *En camino: ${title}*`, `${supplier} ha confirmado el envío. Os avisaremos cuando llegue.`, `Tu pedido:\n👉 ${link}`],
+    received: [`📦 *Ya ha llegado: ${title}*`, PICKUP, `Tu pedido:\n👉 ${link}`],
   }[kind];
   return body.filter(Boolean).join('\n\n');
 }

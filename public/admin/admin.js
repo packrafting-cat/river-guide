@@ -71,8 +71,8 @@ async function load() {
   const buys = can('compras') && await j('/api/compras/admin');
   const stats = {};
   if (buys) {
-    const live = buys.buys.filter((b) => b.status === 'open'), wait = buys.buys.reduce((n, b) => n + b.pending, 0);
-    stats.compras = { n: live.length, alert: wait > 0, sub: `${live.length === 1 ? '1 abierta' : `${live.length} abiertas`}${wait ? ` · ${wait} piden acceso` : ''}` };
+    const live = buys.buys.filter((b) => b.status === 'open'), wait = buys.buys.filter((b) => b.organizer === buys.me.id).reduce((n, b) => n + b.pending, 0), ask = buys.buys.filter((b) => b.status === 'proposed').length;
+    stats.compras = { n: live.length, alert: wait + ask > 0, sub: `${ask ? `${ask} por validar · ` : ''}${live.length === 1 ? '1 abierta' : `${live.length} abiertas`}${wait ? ` · ${wait} piden acceso` : ''}` };
   }
   if (back) {
     const c = (st) => back.tasks.filter((t) => t.status === st).length;

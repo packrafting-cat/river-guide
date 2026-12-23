@@ -17,7 +17,7 @@ export const SECTIONS = [
     'Tu nombre o alias, si lo escribes. En los agradecimientos solo sale si marcas la casilla.',
     'Tu email, si lo escribes al enviar algo. Solo lo ve el equipo y solo lo usamos para preguntarte dudas.',
     'Los nombres de quienes te acompañaron en un descenso. Solo se publican los de quienes ya tienen ficha de compañero; los demás se cuentan sin nombrarlos.',
-    'Si participas en una compra conjunta, guardamos tu nombre y lo que pides. Lo ven las demás personas de esa compra, salvo que elijas no enseñar tu nombre. Quien organiza la compra lo ve siempre, y al proveedor le llega la lista sin nombres.',
+    'Si participas en una compra conjunta, guardamos tu nombre, lo que pides y si has pagado y recogido lo tuyo. Tu nombre y tu pedido los ven las demás personas de esa compra, salvo que elijas no enseñar tu nombre. Quien organiza la compra lo ve todo, y al proveedor le llega la lista sin nombres.',
     'Un identificador al azar de tu navegador, guardado cifrado, para que puedas ver tus aportaciones en «Mi guía».',
     'Una huella de tu dirección IP al enviar algo, para frenar abusos. Se borra automáticamente al cabo de una semana.',
     'Si activas los avisos, la dirección técnica que da tu navegador para enviártelos y qué tramos sigues. Se borra al desactivarlos o cuando deja de funcionar.',
