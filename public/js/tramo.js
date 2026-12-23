@@ -1,5 +1,6 @@
 // Página completa de un tramo: mapa propio (inicio, fin y trazado por el cauce), visor de fotos
 // y botones de compartir. El HTML ya llega completo desde la sincronización; esto solo lo anima.
+import './incrustado.js'; // Spotify, Google y Wikiloc: se cargan al pulsar
 import { openGallery, tramoPhotos } from './gallery.js?v=2';
 import { flowArrows } from './flow-arrows.js?v=2';
 import { drawTrack, hasLandPart, loopToggleHtml, setLoopToggle } from './track-draw.js?v=3';

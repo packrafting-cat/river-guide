@@ -1,3 +1,4 @@
+import { embedHtml } from './incrustado.js';
 // Datos de tramo que se pintan igual en la ficha del mapa (navegador) y en la ficha completa
 // (generada en Node por la sincronización): transporte y duración. Sin dependencias del navegador.
 
@@ -291,10 +292,10 @@ export function reviewedHtml(r) {
 }
 
 // ---------------------------------------------------------------- 39 · canción de Spotify
-export function spotifyHtml(sp, { lazy = true } = {}) {
+export function spotifyHtml(sp) {
   if (!sp?.id) return '';
-  const src = `https://open.spotify.com/embed/track/${encodeURIComponent(sp.id)}?utm_source=generator&amp;theme=0`;
-  return `<div class="tr-spotify"><iframe title="${esc(sp.title ? `Canción del tramo: ${sp.title}` : 'Canción del tramo en Spotify')}" src="${src}" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"${lazy ? ' loading="lazy"' : ''}></iframe></div>`;
+  const id = encodeURIComponent(sp.id);
+  return `<div class="tr-spotify">${embedHtml({ site: 'spotify', height: '80', title: sp.title ? `Canción del tramo: ${sp.title}` : 'Canción del tramo en Spotify', src: `https://open.spotify.com/embed/track/${id}?utm_source=generator&theme=0`, href: `https://open.spotify.com/track/${id}` })}</div>`;
 }
 
 // ---------------------------------------------------------------- 41 · Topos Dirk©
