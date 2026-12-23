@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { onRequest } from '../functions/api/compras/[[path]].js';
-import { shortNames, today, webUrl } from '../functions/_lib/compras.js';
+import { ensureBuys, shortNames, today, webUrl } from '../functions/_lib/compras.js';
 import { grouped, groupMessage, supplierOrder } from '../public/js/compra-textos.js';
 
 const SITE = 'https://kayak-whitewater-river-guide.packrafting.cat';
@@ -43,6 +43,13 @@ test('de partida: tres proveedores y la compra de Current Raft en borrador, cerr
   assert.equal((await go(`p/${first.token}`)).s, 403);
   assert.equal((await go('p/inventado-inventado-inventado')).s, 404);
   assert.equal((await go('admin')).s, 401);
+});
+test('los proveedores enlazan a su tienda; lo cambiado a mano se respeta', async () => {
+  const { env, admin } = await site(), { sql } = env.DB;
+  sql.exec("UPDATE buy_suppliers SET web = 'https://currentraft.com/' WHERE id = 1; UPDATE buy_suppliers SET web = 'https://otra.example/' WHERE id = 2");
+  await ensureBuys({ ...env.DB }); // otra instancia de la Function
+  const web = Object.fromEntries((await admin()).j.suppliers.map((s) => [s.id, s.web]));
+  assert.deepEqual(web, { 1: 'https://currentraft.com/es/collections/all', 2: 'https://otra.example/', 3: 'https://www.prokayaker.es/shop/' });
 });
 test('sin decir quién eres solo se ven la presentación y los nombres abreviados', async () => {
   const { as, enter, env } = await site(), ana = await enter('ana');

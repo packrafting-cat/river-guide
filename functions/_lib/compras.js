@@ -13,10 +13,12 @@ import { STATUS, SHIPPING, DISCOUNT, HIDDEN, introFor } from '../../public/js/co
 export const LIMITS = { people: 200, pending: 30, items: 40 };
 
 const SUPPLIERS = [
-  ['Current Raft', 'Tim Eggen', 'Alemania', 'https://currentraft.com', 'current-raft@t-online.de', 'en'],
-  ['Mekong', '', 'Francia', 'https://mekongpackraft.com', 'olivier@mekongpackraft.com', 'fr'],
-  ['Prokayaker', 'Quim', 'España', 'https://www.prokayaker.es', '', 'es'],
+  ['Current Raft', 'Tim Eggen', 'Alemania', 'https://currentraft.com/es/collections/all', 'current-raft@t-online.de', 'en'],
+  ['Mekong', '', 'Francia', 'https://www.mekongpackraft.com/nos-packrafts/', 'olivier@mekongpackraft.com', 'fr'],
+  ['Prokayaker', 'Quim', 'España', 'https://www.prokayaker.es/shop/', '', 'es'],
 ];
+/** Las altas de la primera versión llevaban a la portada: pasan a la tienda si nadie las ha cambiado. */
+const HOMES = ['https://currentraft.com', 'https://mekongpackraft.com', 'https://www.prokayaker.es'];
 const FIRST = {
   title: 'Bolsas de proa estancas',
   intro: `${introFor({ title: 'bolsas de proa estancas', supplier: 'Current Raft' })}
@@ -42,6 +44,7 @@ export async function ensureBuys(db) {
     db.prepare("CREATE TABLE IF NOT EXISTS buy_items (id INTEGER PRIMARY KEY AUTOINCREMENT, buy INTEGER NOT NULL, member INTEGER NOT NULL, qty INTEGER NOT NULL, what TEXT NOT NULL, variant TEXT NOT NULL DEFAULT '', url TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT '', created TEXT NOT NULL, updated TEXT NOT NULL)"),
     db.prepare('CREATE INDEX IF NOT EXISTS buy_items_buy ON buy_items(buy)'),
     ...SUPPLIERS.map((s, i) => db.prepare('INSERT OR IGNORE INTO buy_suppliers (id, name, contact, country, web, email, lang, updated) VALUES (?, ?, ?, ?, ?, ?, ?, ?)').bind(i + 1, ...s, '')),
+    ...HOMES.map((h, i) => db.prepare('UPDATE buy_suppliers SET web = ? WHERE id = ? AND web IN (?, ?)').bind(SUPPLIERS[i][3], i + 1, h, `${h}/`)),
     db.prepare("INSERT OR IGNORE INTO buys (id, token, supplier, title, intro, created, updated) VALUES (1, ?, 1, ?, ?, '', '')").bind(random(18), FIRST.title, FIRST.intro),
   ]);
   ready.add(db);

@@ -25,7 +25,7 @@ const buyCard = (b) => `<article class="item${b.status === 'open' ? ' live' : ''
   <p class="meta">${b.buyers} ${b.buyers === 1 ? 'persona ha' : 'personas han'} pedido · ${b.units} ${b.units === 1 ? 'unidad' : 'unidades'}${b.pending ? ` · <span class="late">${b.pending} ${b.pending === 1 ? 'pide' : 'piden'} acceso</span>` : ''}</p></article>`;
 const supplierCard = (s) => `<article class="item"><b>${esc(s.name)}</b>${s.active ? '' : ' <span class="tag">Oculto</span>'}
   <p class="meta">${[s.contact, s.country, s.email].filter(Boolean).map(esc).join(' · ')}</p>${s.phone ? `<p class="meta">Teléfono: ${esc(s.phone)}</p>` : ''}${s.note ? `<p class="text">${esc(s.note)}</p>` : ''}
-  <div class="acts">${s.web ? `<a class="btn" href="${esc(s.web)}" target="_blank" rel="noopener">Abrir la web</a>` : ''}<button type="button" data-supplier="${s.id}">Editar</button></div></article>`;
+  <div class="acts">${s.web ? `<a class="btn" href="${esc(s.web)}" target="_blank" rel="noopener">Abrir la tienda</a>` : ''}<button type="button" data-supplier="${s.id}">Editar</button></div></article>`;
 function home() {
   cur = null; delete view.dataset.buy;
   view.innerHTML = `<section><h2>Compras</h2>${list.buys.map(buyCard).join('') || '<p class="empty">Todavía no hay ninguna.</p>'}<button type="button" class="ok" data-new>Nueva compra</button></section>
@@ -34,7 +34,7 @@ function home() {
 const supplierForm = (s = { lang: 'es', active: 1 }) => `<form class="item" id="supplier" data-id="${s.id || ''}"><b>${s.id ? `Editar: ${esc(s.name)}` : 'Proveedor nuevo'}</b>
   <label>Nombre<input name="name" maxlength="80" value="${esc(s.name)}" required></label>
   <div class="two"><label>Persona de contacto<input name="contact" maxlength="80" value="${esc(s.contact)}"></label><label>País<input name="country" maxlength="60" value="${esc(s.country)}"></label></div>
-  <div class="two"><label>Web<input name="web" inputmode="url" value="${esc(s.web)}"></label><label>Email<input name="email" type="email" value="${esc(s.email)}"></label></div>
+  <div class="two"><label>Tienda (dirección web)<input name="web" inputmode="url" value="${esc(s.web)}"></label><label>Email<input name="email" type="email" value="${esc(s.email)}"></label></div>
   <div class="two"><label>Teléfono o WhatsApp (solo se ve aquí)<input name="phone" maxlength="40" value="${esc(s.phone)}"></label><label>Idioma del pedido<select name="lang">${opts(LANG, s.lang)}</select></label></div>
   <label>Notas (solo se ven aquí)<textarea name="note" rows="3" maxlength="1000">${esc(s.note)}</textarea></label>
   <label class="chk"><input type="checkbox" name="active"${s.active ? ' checked' : ''}> Se puede elegir en compras nuevas</label>

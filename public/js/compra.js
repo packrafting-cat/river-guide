@@ -25,7 +25,7 @@ async function call(path = '', method = 'GET', body) {
 const message = () => (note ? `<p class="${note.bad ? 'bc-err' : 'bc-ok'}" role="${note.bad ? 'alert' : 'status'}">${esc(note.text)}</p>` : '');
 const about = (b) => `<section class="bc-card"><h2>De qué va</h2><p class="bc-intro">${links(b.intro)}</p>
   <p><b>Portes:</b> ${esc(b.shipping)}</p><p><b>Descuento:</b> ${esc(b.discount)}</p>
-  ${b.supplier?.web ? `<p><a href="${esc(b.supplier.web)}" target="_blank" rel="noopener">Ver la web de ${esc(b.supplier.name)} ↗</a></p>` : ''}</section>`;
+  ${b.supplier?.web ? `<p><a href="${esc(b.supplier.web)}" target="_blank" rel="noopener">Ver la tienda de ${esc(b.supplier.name)} ↗</a></p>` : ''}</section>`;
 
 const who = (d) => (d.buy.open ? `<section class="bc-card"><h2>¿Quién eres?</h2>
   <p>Elige tu nombre para ver los pedidos y añadir el tuyo. Este móvil u ordenador lo recordará.</p>
