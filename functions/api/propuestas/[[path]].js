@@ -19,6 +19,7 @@
  * El GPX se guarda en la tabla gpx con el id «p<número>» → /api/gpx/p<n>.gpx y .kml (público solo al aprobarla), y la
  * sincronización lo usa como track cuando la columna GPX de la hoja apunta ahí.
  */
+import { cleanCredit, creditColumn } from '../../_lib/credits.js';
 import { normalizeDescent, ensureDescents } from '../../_lib/descents.js';
 import { notifyAdmins, schema, saveMessage, pushTo } from '../../_lib/push.js';
 import { parseGpx, simplifyPts, trackName } from '../../_lib/gpxlib.js';
@@ -61,6 +62,7 @@ async function ensure(db) {
   for (const sql of ['ALTER TABLE gpx ADD COLUMN raw TEXT', "ALTER TABLE proposals ADD COLUMN kind TEXT DEFAULT 'new'", 'ALTER TABLE proposals ADD COLUMN sid TEXT', 'ALTER TABLE proposals ADD COLUMN orig TEXT']) {
     try { await db.prepare(sql).run(); } catch { /* ya existe */ }
   }
+  await creditColumn(db, 'proposals');
   ready = true;
 }
 
@@ -139,7 +141,7 @@ function view(r, admin) {
   const v = { id: r.id, created: r.created, updated: r.updated, status: r.status, name: r.name,
     fields: JSON.parse(r.fields || '{}'), stats: JSON.parse(r.stats || 'null'), gpx: r.hasGpx === 0 ? null : `p${r.id}`, ai: !!r.ai,
     kind: r.kind || 'new', sid: r.sid || null, orig: JSON.parse(r.orig || '{}') };
-  if (admin) { v.email = r.email; v.note = r.note; }
+  if (admin) { v.email = r.email; v.note = r.note; v.credit = r.credit || ''; }
   else delete v.fields.privateNotes;
   return v;
 }
@@ -317,9 +319,9 @@ export async function onRequest({ request, env, params }) {
     if (edit && !Object.keys(fields).length && !hasGpx) return json({ error: 'No has cambiado nada.' }, 400);
     const name = String(b.contact?.name || '').slice(0, 80).trim() || null;
     const email = String(b.contact?.email || '').slice(0, 120).trim() || null;
-    const row = await db.prepare('INSERT INTO proposals (created, updated, status, keyhash, name, email, fields, stats, iph, ai, kind, sid, orig) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id')
+    const row = await db.prepare('INSERT INTO proposals (created, updated, status, keyhash, name, email, fields, stats, iph, ai, kind, sid, orig, credit) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id')
       .bind(now(), now(), 'pending', await sha(`rg-prop:${key}`), name, email, JSON.stringify(fields), JSON.stringify(cleanStats(b.stats)), iph, b.ai ? 1 : 0,
-        edit ? 'edit' : 'new', sid, edit ? JSON.stringify(cleanFields(b.orig)) : null).first();
+        edit ? 'edit' : 'new', sid, edit ? JSON.stringify(cleanFields(b.orig)) : null, edit ? cleanCredit(b.credit) : null).first();
     let g = null;
     if (hasGpx) {
       g = await storeGpx(db, `p${row.id}`, b.gpx, [fields.river, fields.section].filter(Boolean).join(' · ') || sid);

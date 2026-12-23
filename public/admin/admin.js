@@ -11,6 +11,7 @@ const REPO = 'https://github.com/packrafting-cat/river-guide';
 const SECTIONS = [
   ['Herramientas de la River Guide', [
     { href: '/admin/backlog/', t: 'Backlog', d: 'Tareas del equipo: qué está pendiente, bloqueado o en curso, y quién lo lleva', k: 'backlog' },
+    { href: '/admin/revision/', t: 'Bandeja de revisión', d: 'Todo lo que envía la comunidad, lo más importante primero', k: 'revision' },
     { href: '/admin/fotos/', t: 'Asistente de fotos', d: 'Elegir imagen destacada y galería de cada tramo', k: 'fotos' },
     { href: '/admin/gpx/', t: 'GPX de Wikiloc', d: 'Abrir la siguiente descarga y arrastrar los GPX', k: 'gpx' },
     { href: '/admin/propuestas/', t: 'Rutas propuestas', d: 'Validar las rutas que aportan colaboradores (GPX + ficha) y pasarlas a la hoja', k: 'propuestas' },
@@ -81,6 +82,10 @@ async function load() {
   if (props) {
     const by = (st) => props.proposals.filter((x) => x.status === st).length;
     stats.propuestas = { n: by('pending'), alert: by('pending') > 0, sub: `${by('pending')} por revisar · ${by('approved')} aprobadas sin pasar a la hoja · ${by('imported')} en la hoja` };
+  }
+  if (com && props) {
+    const n = com.comments.length + com.corrections.length + (com.descents || []).length + props.proposals.filter((x) => x.status === 'pending').length;
+    stats.revision = { n, alert: n > 0, sub: n ? 'por revisar' : 'todo revisado' };
   }
   if (gpx && wl) {
     const saved = Object.keys(gpx.gpx || {});

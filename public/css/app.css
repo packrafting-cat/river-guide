@@ -616,3 +616,16 @@ a.cm-btn { text-decoration: none; }
 [data-theme=dark] .ds-dialog input:not([type=radio]), [data-theme=dark] .ds-dialog select, [data-theme=dark] .ds-dialog textarea { background: var(--bg); }
 [data-theme=dark] .ds-dialog .ds-chips input:checked + span, [data-theme=dark] .ds-dialog button[aria-pressed="true"] { background: #19a7a0; border-color: #19a7a0; color: #0b2230; }
 .ds fieldset > small { display: block; margin-top: 6px; }
+
+/* Agradecimientos: casilla de los formularios y lista de la ficha */
+.cr-field { margin: 12px 0; }
+.cr-field .cr-check { display: flex; gap: 8px; align-items: flex-start; margin: 0; font-weight: 600; }
+.cr-field .cr-check input { width: 20px; height: 20px; flex: none; margin: 1px 0 0; }
+.cr-field .cr-name { display: block; margin: 8px 0 0; font-size: 14px; font-weight: 600; }
+.cr-field .cr-name[hidden] { display: none; }
+.cr-field .cr-name input { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 8px 10px; margin-top: 4px; border: 1px solid #b9c9d3; border-radius: 8px; background: #fff; color: inherit; font-weight: 400; }
+.cr-field small { display: block; margin-top: 6px; opacity: .8; }
+.cr-thanks { margin-top: 16px; }
+.cr-thanks h3 { font-size: 15px; margin: 0 0 6px; }
+.cr-thanks ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.cr-thanks li { overflow-wrap: anywhere; }
