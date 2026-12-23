@@ -67,7 +67,7 @@ function optionsFor(d) {
   // Fichas generadas antes de la lista de fuentes: se usa el medidor principal (flow.station).
   const stations = f.stations || (f.station?.id ? [{ ...f.station, url: f.gaugeUrl, name: SRC_NAME[f.station.src] || f.station.src, label: f.gauge && !/^https?:/i.test(f.gauge) ? f.gauge : null }] : []);
   const toOption = (s) => ({
-    key: s.api ? `${s.src}:${s.id}` : `link:${s.url}`, api: s.api, src: s.src, id: s.id, url: s.url, reference: !!s.reference, note: s.note,
+    key: s.api ? `${s.src}:${s.id}` : `link:${s.url}`, api: s.api, src: s.src, id: s.id, url: s.url, reference: !!s.reference, note: s.note, unconfirmed: !!s.unconfirmed,
     label: `${s.label || s.name}${s.label ? ` · ${s.name}` : ''}${s.reference ? ' · Referencia orientativa' : ''}${s.api ? '' : ' (solo enlace)'}`,
   });
   const list = stations.map(toOption);
@@ -95,7 +95,7 @@ export function mountFlow(el, d) {
   // El rango es de la estación principal (la primera con datos abiertos): no sirve para las demás.
   const baseRange = rangeOf(d.flow || {});
   const mainKey = opts.find((o) => o.api && !o.reference)?.key;
-  const referenceNote = o => o.reference ? `<p class="fl-msg"><b>Medidor orientativo: no mide el tramo.</b> ${esc(o.note || '')} No usar esta lectura para aplicar los rangos de navegación del tramo.</p>` : '';
+  const referenceNote = o => o.reference ? `<p class="fl-msg"><b>Medidor orientativo: ${o.unconfirmed ? 'sin confirmar para este tramo' : 'no mide el tramo'}.</b> ${esc(o.note || '')} No usar esta lectura para aplicar los rangos de navegación del tramo.</p>` : '';
 
   el.classList.add('fl');
   el.innerHTML = `

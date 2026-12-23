@@ -131,7 +131,7 @@ export function applyRiverMapGauge(s, g) {
   const st = g && gaugeStation(g.url);
   const src = g?.src === 'ehyd' ? { src: 'ehyd', id: g.id, api: /^\d{6}$/.test(g.id), name: 'ehyd.gv.at (Austria)' } : st;
   if (!src?.api || !src.id || src.src !== g.src || src.id !== g.id || !g.note || s.kind !== 'river') return;
-  (s.flow ||= {}).references = [{ ...src, url: g.url, label: g.label || null, note: g.note }];
+  (s.flow ||= {}).references = [{ ...src, url: g.url, label: g.label || null, note: g.note, unconfirmed: true }];
 }
 
 /** Lista de estaciones con API para el recolector de caudales (/data/flow-stations.json). */
