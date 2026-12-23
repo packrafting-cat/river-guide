@@ -20,7 +20,7 @@ self.addEventListener('push', (e) => {
       // Icono pequeño de la barra de Android: silueta blanca sobre transparente (si es de color sale un cuadrado).
       badge: '/img/badge-96.png',
       tag: 'river-guide-' + (m.id || 'aviso'),
-      data: { url: m.url || '/' },
+      data: { url: m.url || '/', ref: m.ref || '' },
       // Botón propio para que la acción principal vaya antes que las del navegador (p. ej. «Darse de baja»).
       actions: [{ action: 'abrir', title: 'Ver en la guía' }],
     });
@@ -29,7 +29,10 @@ self.addEventListener('push', (e) => {
 
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
-  const url = new URL((e.notification.data && e.notification.data.url) || '/', self.location.origin).href;
+  const d = e.notification.data || {}, to = new URL(d.url || '/', self.location.origin);
+  // La página que se abre lo da por leído en la campana (js/mensajes.js) y quita el parámetro.
+  if (d.ref && to.origin === self.location.origin) to.searchParams.set('leido', d.ref);
+  const url = to.href;
   e.waitUntil((async () => {
     const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     for (const w of wins) if (w.url === url && 'focus' in w) return w.focus();
