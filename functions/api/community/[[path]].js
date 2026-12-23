@@ -35,7 +35,7 @@ import { cleanCredit, creditColumn, creditKinds, setCredit, tramoCredits } from 
 import { notifyAdmins } from '../../_lib/push.js';
 import { deny, whoami } from '../../_lib/auth.js';
 import { identity, browserId, accountId, countOf, proposalOwner, signupOpen } from '../../_lib/accounts.js';
-import { duckCounts } from '../../_lib/ducks.js';
+import { badgeExtras } from '../../_lib/references.js';
 import { spentBy } from '../../_lib/gifts.js';
 import { settle, awardsOf, catchUp, balance, badgesOf, sectionReader } from '../../_lib/awards.js';
 import { ensureHazards, normalizeHazard, addHazard, publicHazards, hazardList, HAZARD_STATUSES } from '../../_lib/hazards.js';
@@ -409,7 +409,7 @@ async function mine(request, env, db) {
     await catchUp(db, hc, sectionReader(env, request));
     const rows = (await awardsOf(db, [hc]))[hc], b = balance(rows, undefined, await spentBy(db, who.id));
     account.gotas = { ...b, history: b.history.slice(0, 100) };
-    account.badges = badgesOf(rows, (await duckCounts(db, [hc]))[hc]);
+    account.badges = badgesOf(rows, (await badgeExtras(db, [hc]))[hc]);
     account.unlinked = await countOf(db, await browserId(cid));
     account.proposals = (await db.prepare("SELECT id, status, kind, sid, fields, created AS date FROM proposals WHERE cid = ? ORDER BY id DESC LIMIT 100").bind(hc).all().catch(() => ({ results: [] }))).results.map(({ fields, ...x }) => {
       let f = {}; try { f = JSON.parse(fields) || {}; } catch { /* nada */ }

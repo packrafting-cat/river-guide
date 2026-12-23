@@ -721,6 +721,15 @@ export async function challengePage(publicDir, site) {
   }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=1">\n</head>');
 }
 
+/** /podios/: medallas del año (js/podios.js). */
+export async function podiumPage(publicDir, site) {
+  return shellPage(await template(publicDir, 'podios'), site, {
+    path: 'podios', title: 'Podios del año', desc: 'Medallas del año entre los compañeros de Packrafting.cat: descensos, km, ríos, países, regiones y expediciones.',
+    h1: 'Podios del año', lead: 'Quién ha salido más al río cada año. No hay medallas por dificultad, por caudal ni por velocidad.',
+    body: '<div id="podios"><p class="loading">Cargando…</p></div><p class="muted">Cuentan los descensos con fecha de quienes tienen ficha pública. Quien administra la guía no compite. Si sales y no quieres, escríbenos a info@packrafting.cat.</p>', script: '/js/podios.js?v=1',
+  }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=1">\n</head>');
+}
+
 export async function privacyPage(publicDir, site) {
   const t = await template(publicDir, 'privacidad');
   return meta(t.head, { title: `${PRV_TITLE} · The River Guide by Packrafting.cat`, desc: PRV_DESC, url: `${site}/privacidad/` }) + `<section class="hero-guide hero-index">
@@ -760,6 +769,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'tramos', 'index.html'), withPic(sectionsPage(list, rivers, ts, site), pic(2)))) n++;
   if (await writeIfChanged(path.join(publicDir, 'calendario', 'index.html'), withPic(calendarPage(await template(publicDir, 'calendario'), site), pic(3)))) n++;
   if (await writeIfChanged(path.join(publicDir, 'estadisticas', 'index.html'), withPic(statsPage(await template(publicDir, 'estadisticas'), site), pic(6)))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'podios', 'index.html'), await podiumPage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'reto', 'index.html'), await challengePage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'privacidad', 'index.html'), await privacyPage(publicDir, site))) n++;
   const tAj = await template(publicDir, 'ajustes');

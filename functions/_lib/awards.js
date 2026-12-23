@@ -20,7 +20,7 @@ export const EXPIRY_MONTHS = 24;
 /** Categorías que elige quien revisa una corrección. */
 export const CORRECTION_CATS = ['correction', 'range', 'gpx'];
 
-/** Insignias y aportaciones para 1, 2 y 3 palas; con un solo escalón, no tienen niveles. x: salidas acompañadas (_lib/ducks.js). */
+/** Insignias y aportaciones para 1, 2 y 3 palas; con un solo escalón, no tienen niveles. x: lo que no son gotas (badgeExtras en _lib/references.js). */
 export const BADGES = [
   { id: 'vigia', steps: [1, 5, 15], count: (r) => r.filter((x) => x.cat === 'hazard').length },
   { id: 'aforador', steps: [1, 5, 20], count: (r) => r.filter((x) => x.cat === 'range').length },
@@ -32,6 +32,8 @@ export const BADGES = [
   { id: 'mamapato', steps: [3, 10, 30], count: (r, x) => x.led },
   { id: 'patito', steps: [1], count: (r, x) => x.followed },
   { id: 'niveles', steps: [1], count: (r) => r.filter((a) => a.cat === 'range' && during(a.at)).length },
+  { id: 'pionero', steps: [1], count: (r, x) => x.pionero || 0 },
+  { id: 'honor', steps: [1], count: (r, x) => x.honor || 0 },
 ];
 
 /** ref: columna con la que se une a la aportación; ok: estados aprobados. */
@@ -161,8 +163,8 @@ export function balance(rows, now = new Date().toISOString(), spent = []) {
 }
 
 /** → [{ id, level: 0-3, n, next }] · next: lo que hace falta para la pala siguiente (null con las tres). */
-export const badgesOf = (rows, ducks = {}) => BADGES.map((b) => {
-  const n = b.count(rows, { led: 0, followed: 0, ...ducks }), level = b.steps.filter((x) => n >= x).length;
+export const badgesOf = (rows, extras = {}) => BADGES.map((b) => {
+  const n = b.count(rows, { led: 0, followed: 0, ...extras }), level = b.steps.filter((x) => n >= x).length;
   return { id: b.id, level, n, next: b.steps[level] ?? null };
 });
 
@@ -175,4 +177,15 @@ export function sectionReader(env, request) {
     return d?.river ? { river: `${d.river}|${d.country || ''}`, ranged: !!d.flow?.ranges?.length } : null;
   };
   return { section: (sid) => { if (!seen.has(sid)) seen.set(sid, read(sid)); return seen.get(sid); } };
+}
+
+/** Cuentas con algo aprobado: [{ uid, first, n }]. first: cuándo se aprobó lo primero. */
+export async function contributors(db) {
+  await ensureAwards(db);
+  const out = new Map();
+  for (const [kind, s] of Object.entries(SOURCES)) {
+    const { results } = await db.prepare(`SELECT s.cid, MIN(a.at) AS first, COUNT(DISTINCT a.ref) AS n FROM awards a JOIN ${s.table} s ON s.id = a.ref WHERE a.kind = ? AND s.cid LIKE 'u:%' GROUP BY s.cid`).bind(kind).all().catch(() => ({ results: [] }));
+    for (const { cid, first, n } of results) { const p = out.get(cid) || { uid: cid.slice(2), first, n: 0 }; p.n += n; if (first < p.first) p.first = first; out.set(cid, p); }
+  }
+  return [...out.values()];
 }

@@ -9,6 +9,7 @@
 import { sha as shaB64, whoami } from './auth.js';
 import { giftsOnDelete } from './gifts.js';
 import { ducksOnDelete } from './ducks.js';
+import { referencesOnDelete } from './references.js';
 
 export const validCid = (v) => /^[\w-]{16,64}$/.test(String(v || ''));
 const hex = async (s) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -90,6 +91,7 @@ export async function deleteAccount(db, uid) {
   if (names.has('companion_proposals')) run.push(db.prepare('UPDATE companion_proposals SET name = NULL, email = NULL, cid = NULL WHERE cid = ?').bind(id));
   if (names.has('cover_proposals')) run.push(db.prepare('UPDATE cover_proposals SET email = NULL, cid = NULL WHERE cid = ?').bind(id));
   for (const q of ducksOnDelete) if (tables.has('duck_outings')) run.push(db.prepare(q).bind(uid));
+  for (const q of referencesOnDelete) if (tables.has('ref_people')) run.push(db.prepare(q).bind(uid));
   for (const q of giftsOnDelete) if (tables.has('gift_orders')) run.push(db.prepare(q).bind(uid));
   for (const t of ['auth_sessions', 'auth_credentials', 'auth_invites', 'auth_emails', 'auth_email_codes']) run.push(db.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(uid));
   run.push(db.prepare("DELETE FROM auth_users WHERE id = ? AND role = 'user'").bind(uid));
