@@ -1,7 +1,7 @@
 // Página de invitados de una compra conjunta: /compra/#<enlace>. El enlace va tras la almohadilla para que no quede en registros.
-import { DONATE, PAYMENTS, PICKUP, STATUS, STEPS, euros, longDay, percent, plainEuros } from '/js/compra-textos.js?v=4';
-import { face } from '/js/compra-cara.js?v=2';
-import { FOUND, lookUp } from '/js/compra-producto.js?v=1';
+import { DONATE, PAYMENTS, PICKUP, STATUS, STEPS, euros, longDay, percent, plainEuros } from '/js/compra-textos.js?v=5';
+import { face } from '/js/compra-cara.js?v=3';
+import { FOUND, lookUp } from '/js/compra-producto.js?v=2';
 import { linkField } from '/js/enlace-campo.js?v=1';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -71,7 +71,7 @@ function sums(t) {
   return `<div class="bc-kpis"><div><b>${t.people}</b>${t.people === 1 ? 'persona' : 'personas'}${t.club ? ' + asociación' : ''}</div><div><b>${t.units}</b>${t.units === 1 ? 'producto' : 'productos'}</div><div><b>${some ? euros(t.total) : '—'}</b>total estimado</div></div>
     <div class="bc-sums"><section><h3>Entre todos</h3><dl>${row('Productos', some ? euros(t.sum) : wait)}${row(`Descuento${t.disc == null ? '' : ` (${percent(t.disc)})`}`, t.discount == null ? wait : less(t.discount))}${row('Portes', t.shipping == null ? wait : euros(t.shipping))}${row('Total estimado', some ? euros(t.total) : wait, 'sum')}</dl>${t.missing ? `<p class="bc-muted">${gap(t.missing)}</p>` : ''}</section>
     ${m ? `<section><h3>Tu parte</h3><dl>${row('Tus productos', m.sum ? euros(m.sum) : wait)}${row('Tu descuento', m.discount == null ? wait : data.me.donate ? 'donado' : less(m.discount))}${row('Tus portes', m.shipping == null ? wait : euros(m.shipping))}${row('Te tocaría pagar', `${m.sum ? euros(m.total) : wait}<span aria-hidden="true">*</span>`, 'sum')}</dl>${m.missing ? `<p class="bc-muted">${gap(m.missing)}</p>` : ''}</section>` : ''}</div>
-    <p class="bc-muted">Los portes se reparten a partes iguales${t.club ? ', también con la asociación' : ''}. Son cálculos orientativos con los precios que ha puesto cada persona; el importe definitivo lo confirma quien organiza.</p>
+    <p class="bc-muted">Los portes se reparten a partes iguales${t.club ? ' entre las personas; la asociación no cuenta' : ''}. Son cálculos orientativos con los precios que ha puesto cada persona; el importe definitivo lo confirma quien organiza.</p>
     ${m ? '<p class="bc-muted">* El importe que te tocaría pagar puede cambiar, subir o bajar, cuando se confirmen los portes y el descuento.</p>' : ''}`;
 }
 

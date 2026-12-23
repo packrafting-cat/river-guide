@@ -1,8 +1,8 @@
 // Gestión de compras conjuntas: compras, participantes, pedidos, pagos y entregas. #<id> abre una compra.
 // En /admin/compras/ salen todas (all); en /compras/, solo las que organiza la cuenta que ha entrado.
-import { CLUB, DISCOUNT, PAYMENTS, SHIPPING, STATUS, accounts, euros, groupMessage, introFor, linkOf, longDay, percent, plainEuros, supplierOrder } from '/js/compra-textos.js?v=4';
-import { face } from '/js/compra-cara.js?v=2';
-import { FOUND, lookUp } from '/js/compra-producto.js?v=1';
+import { CLUB, DISCOUNT, PAYMENTS, SHIPPING, STATUS, accounts, euros, groupMessage, introFor, linkOf, longDay, percent, plainEuros, supplierOrder } from '/js/compra-textos.js?v=5';
+import { face } from '/js/compra-cara.js?v=3';
+import { FOUND, lookUp } from '/js/compra-producto.js?v=2';
 import { linkField } from '/js/enlace-campo.js?v=1';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -76,7 +76,7 @@ const itemRow = (x, locked) => `<tr><td><b>${esc(x.what)}</b>${x.variant ? `<br>
 function orders({ people, items, buy }) {
   const who = people.filter((p) => items.some((x) => x.member === p.id)).sort((a, b) => (a.companion === CLUB) - (b.companion === CLUB));
   if (!who.length) return '<div class="item"><p class="empty">Todavía no hay pedidos.</p></div>';
-  const sum = accounts(items, buy, new Set(people.filter((p) => p.donate).map((p) => p.id))), club = who.some((p) => p.companion === CLUB), n = who.length;
+  const sum = accounts(items, buy, new Set(people.filter((p) => p.donate).map((p) => p.id)), people.find((p) => p.companion === CLUB)?.id), club = who.some((p) => p.companion === CLUB), n = who.length;
   const paid = who.filter((p) => p.paid), given = who.filter((p) => p.delivered_at).length;
   const cash = paid.reduce((t, p) => t + sum.each[p.id].total, 0), owed = who.reduce((t, p) => t + sum.each[p.id].total, 0) - cash;
   const gap = (k) => `Falta el precio de ${things(k, 'producto', 'productos')}`;
@@ -110,7 +110,7 @@ const personRow = (p, n) => `<div class="person"><span class="bc-who">${face({ w
   <span class="acts">${p.status === 'pending' || p.status === 'rejected' ? `<button type="button" class="ok" data-act="approve" data-id="${p.id}">Aprobar</button>` : ''}${p.status === 'pending' ? `<button type="button" data-act="reject" data-id="${p.id}">No aprobar</button>` : ''}${p.status === 'joined' && p.linked ? `<button type="button" data-act="release" data-id="${p.id}">Liberar el nombre</button>` : ''}<button type="button" data-act="remove" data-id="${p.id}">Quitar</button></span></div>`;
 const itemForm = (x = {}, club = false) => `<form class="item" id="item" data-id="${x.id || ''}" data-club="${club ? 1 : ''}"><b>${x.id ? 'Cambiar un pedido' : club ? 'Añadir un producto para la asociación' : 'Apuntar un pedido por otra persona'}</b>
   ${supplierOf(cur.buy.supplier)?.web ? `<a href="${esc(supplierOf(cur.buy.supplier).web)}" target="_blank" rel="noopener">Ver la tienda de ${esc(supplierOf(cur.buy.supplier).name)} ↗</a>` : ''}
-  ${club ? '<p class="meta">Saldrá en la lista a nombre de Packrafting.cat y cuenta como uno más al repartir los portes.</p>' : ''}${x.id || club ? '' : `<label>Para quién<select name="member" required><option value="">Elige…</option>${cur.people.filter((p) => ['invited', 'joined'].includes(p.status) && p.companion !== CLUB).map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></label>`}
+  ${club ? '<p class="meta">Saldrá en la lista a nombre de Packrafting.cat. No cuenta al repartir los portes.</p>' : ''}${x.id || club ? '' : `<label>Para quién<select name="member" required><option value="">Elige…</option>${cur.people.filter((p) => ['invited', 'joined'].includes(p.status) && p.companion !== CLUB).map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></label>`}
   <div class="two"><label>Cantidad<input name="qty" type="number" min="1" max="99" value="${x.qty || 1}" required></label><label>Producto<input name="what" maxlength="200" value="${esc(x.what)}" required></label></div>
   <div class="two"><label>Talla, color u otra variante<input name="variant" maxlength="120" value="${esc(x.variant)}"></label><label>Precio por unidad en euros (opcional)<input name="price" inputmode="decimal" maxlength="12" value="${plainEuros(x.price)}"></label></div>
   <label>Enlace${linkField('url', x.url)}</label>${FOUND}
