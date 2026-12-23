@@ -22,7 +22,8 @@
 .lead { max-width: 640px; font-size: 18px; line-height: 1.5; color: #d6e6ee; margin: 0; }
 .cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
 .btn.big { font-size: 16px; padding: 12px 18px; }
-.btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
+/* Letra blanca solo sobre la cabecera oscura; en el resto de la página, el botón normal de app.css. */
+.hero-guide .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 36px 0 0; max-width: 720px; }
 .stats div { background: rgba(255,255,255,.08); border-radius: 12px; padding: 12px 14px; }
 .stats dt { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #9fb8c4; }
