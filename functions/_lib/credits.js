@@ -1,3 +1,5 @@
+import { awardsOf, badgesOf } from './awards.js';
+
 /**
  * Agradecimientos en la ficha: el nombre o alias con el que quiere salir quien aporta algo. Es opcional; vacío = anónimo.
  * Se guarda con la aportación (columna «credit») y solo se publica mientras esté aprobada: si se retira, deja de salir.
@@ -28,21 +30,32 @@ export async function setCredit(db, kind, id, credit) {
   return !!r.meta.changes;
 }
 
-/** → [{ name, kinds: ['correction', 'descent', 'proposal'] }], por orden de la primera aportación. */
-export async function tramoCredits(db, sid) {
+/**
+ * → [{ name, kinds: ['correction', 'descent', 'proposal'], badges?: [{ id, level }] }], por orden de la primera aportación.
+ * showBadges: las insignias de quien aportó con su cuenta. Nunca el saldo.
+ */
+export async function tramoCredits(db, sid, showBadges = false) {
   const rows = [];
   for (const [kind, t] of Object.entries(TABLES)) {
     const ok = [t.ok].flat();
     try {
-      const { results } = await db.prepare(`SELECT credit, ${t.at} AS at FROM ${t.table} WHERE sid = ? AND status IN (${ok.map(() => '?')}) AND credit <> '' ORDER BY id LIMIT 200`).bind(sid, ...ok).all();
+      const { results } = await db.prepare(`SELECT credit, cid, ${t.at} AS at FROM ${t.table} WHERE sid = ? AND status IN (${ok.map(() => '?')}) AND credit <> '' ORDER BY id LIMIT 200`).bind(sid, ...ok).all();
       rows.push(...results.map((x) => ({ ...x, kind })));
     } catch { /* la tabla de propuestas se crea con la primera */ }
   }
   const out = new Map();
   for (const x of rows.sort((a, b) => a.at.localeCompare(b.at))) {
     const k = x.credit.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-    if (!out.has(k)) out.set(k, { name: x.credit, kinds: [] });
+    if (!out.has(k)) out.set(k, { name: x.credit, kinds: [], owners: new Set() });
+    if (x.cid?.startsWith('u:')) out.get(k).owners.add(x.cid);
     if (!out.get(k).kinds.includes(x.kind)) out.get(k).kinds.push(x.kind);
   }
-  return [...out.values()].slice(0, 60);
+  const list = [...out.values()].slice(0, 60);
+  // Dos cuentas con el mismo nombre: no se sabe de quién son las insignias y no se enseñan.
+  const owner = (x) => (x.owners.size === 1 ? [...x.owners][0] : null);
+  const won = showBadges ? await awardsOf(db, list.map(owner).filter(Boolean)) : {};
+  return list.map((x) => {
+    const badges = won[owner(x)] ? badgesOf(won[owner(x)]).filter((b) => b.level).map(({ id, level }) => ({ id, level })) : [];
+    return { name: x.name, kinds: x.kinds, ...(badges.length ? { badges } : {}) };
+  });
 }

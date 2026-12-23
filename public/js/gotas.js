@@ -1,0 +1,23 @@
+// «Tus gotas» y «Tus insignias» en /mi/. Solo las ve cada persona; las insignias también salen junto a su nombre en las fichas.
+import { BADGE, palas } from './insignias.js?v=1';
+
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const day = (s) => s.slice(0, 10).split('-').reverse().join('/');
+const nf = (n) => n.toLocaleString('es-ES');
+const CAT = { hazard: 'Aviso de peligro', range: 'Rango de caudal', section: 'Tramo nuevo', correction: 'Corrección', gpx: 'GPX o acceso', photo: 'Foto', descent: 'Descenso' };
+const WHY = { cap: 'Llegaste al máximo del mes en descensos y fotos', repeated: 'Ya contaba otro descenso ese día en este tramo' };
+const VALUES = [['Aviso de peligro confirmado', '50'], ['Rango de caudal con su fuente', '40'], ['Tramo nuevo completo', '40'], ['Corrección de una ficha', '20'], ['GPX o puntos de acceso', '20'], ['Descenso, según los datos que lleve', 'hasta 25'], ['Foto elegida', '5']];
+
+/** g: { total, expires, month, history } · badges: [{ id, level, n, next }] · name(sid): nombre del tramo. */
+export function gotasHtml(g, badges, name) {
+  if (!g || !badges) return '';
+  return `<section class="mi-me" id="gotas"><h2>💧 Tus gotas</h2>
+    <p class="gt-total"><b>${nf(g.total)}</b> <span>${g.total === 1 ? 'gota' : 'gotas'}</span></p>
+    <p class="muted"><span>Solo lo ves tú.</span> ${g.expires ? `<span>Caducan el ${day(g.expires)} si no aportas nada más; con una sola aportación se renuevan todas.</span>` : '<span>Ganas gotas cuando aprobamos lo que envías.</span>'}</p>
+    ${g.history.length ? `<details><summary>Historial</summary><ul class="gt-list">${g.history.map((x) => `<li><span><b>${CAT[x.cat] || ''}</b>${x.sid ? ` · <a href="/?t=${encodeURIComponent(x.sid)}">${esc(name(x.sid))}</a>` : ''}<br><small>${day(x.at)}</small>${x.why ? `<br><small>${WHY[x.why]}</small>` : ''}</span><b>+${x.points}</b></li>`).join('')}</ul><p class="muted">Lo que aportaste antes de que hubiera gotas aparece con 0, pero cuenta para las insignias.</p></details>` : ''}
+    <details><summary>Cuánto vale cada aportación</summary><ul class="gt-list">${VALUES.map(([t, v]) => `<li><span>${t}</span><b>${v}</b></li>`).join('')}</ul>
+      <p class="muted">Solo cuenta lo aprobado. Entre descensos y fotos, como mucho 100 gotas al mes. Un descenso de hace más de un año vale la mitad. No se premia bajar ríos más difíciles, con más agua ni más rápido.</p></details>
+    <h2 class="gt-h">🏅 Tus insignias</h2>
+    <ul class="bd-list">${badges.map((b) => { const [icon, title, how] = BADGE[b.id] || ['', '', '']; return `<li class="${b.level ? '' : 'is-off'}"><span class="bd-icon" aria-hidden="true">${icon}</span><div><b>${title}</b> ${palas(b.level, true)}<br><small>${how}</small><br><small>${b.next ? `${b.n} de ${b.next}` : `${b.n}`}</small></div></li>`; }).join('')}</ul>
+    <p class="muted">Tus insignias salen junto a tu nombre en las fichas donde elegiste aparecer en los agradecimientos.</p></section>`;
+}

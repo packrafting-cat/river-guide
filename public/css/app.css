@@ -653,3 +653,11 @@ a.cm-btn { text-decoration: none; }
 [data-theme=dark] .cm-fix select { background: #0f1c24; color: var(--ink); }
 [data-theme=dark] .cm-btn[data-danger] { background: #3d2a10; border-color: #d98a1f; color: #ffd9a3; }
 @media (max-width: 720px) { .legend .legend-rm { display: none; } }
+
+/* Insignias */
+.bd-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
+.bd-palas { display: inline-flex; gap: 1px; vertical-align: middle; color: #a8640a; }
+.bd-palas .is-off { display: inline-flex; gap: 1px; opacity: .25; }
+.bd-chip .bd-palas svg { height: 14px; width: 5px; }
+[data-theme=dark] .bd-palas { color: #f0b35a; }
+.bd-palas .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
