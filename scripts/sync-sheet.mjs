@@ -24,7 +24,7 @@
  *   SHEET_ID                     ID de la hoja (por defecto, la hoja de rutas de Packrafting.cat)
  *   SHEET_RANGE                  Rango a leer (por defecto «Rutas»)
  */
-import { buildDashboardQuality } from './dashboard-quality.mjs';
+import { buildDashboardQuality, buildImportedDashboardQuality } from './dashboard-quality.mjs';
 import { mergeCommunity } from './community-descents.mjs';
 import { createSign, createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
@@ -683,6 +683,7 @@ async function main() {
   const imported = await riverMapSections(rows);
   await writeAll(sections, prevMeta, sourceModified, metaFile);
   await writeIfChanged(path.join(OUT, 'dashboard-quality.json'), buildDashboardQuality(sections));
+  await writeIfChanged(path.join(OUT, 'dashboard-rivermap-quality.json'), buildImportedDashboardQuality(imported));
   if (Object.keys(rawCoords).length) {
     const links = await resolveMapLinks(Object.values(rawCoords).flatMap((r) => [r.inLink, r.outLink]), path.join(CACHE, 'maplinks.json'));
     for (const r of Object.values(rawCoords)) { r.inPt = links[r.inLink] || null; r.outPt = links[r.outLink] || null; }

@@ -16,3 +16,14 @@ export function buildDashboardQuality(sections) {
     }];
   }))};
 }
+
+/** Indicadores de fichas públicas importadas, separados del catálogo propio y sin copiar textos ni notas. */
+export function buildImportedDashboardQuality(sections) {
+  const base=buildDashboardQuality(sections).sections;
+  return {schema:1, sections:Object.fromEntries(sections.map(s=>{
+    const f=s.flow||{}, refs=(f.references||[]).filter(r=>r.api && r.id);
+    return [s.id,{...base[s.id],estimated:!!s.durationEst,graph:!!s.links?.rivermapGauge,
+      reference:refs.length>0,directReference:refs.some(r=>r.direct===true),
+      region:s.region||null,basin:s.basin||null,page:s.page||null}];
+  }))};
+}
