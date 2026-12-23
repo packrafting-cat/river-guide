@@ -76,8 +76,8 @@ export function flowRanges({ rivermap = [], rmUnits = null, ww = [], riverapp = 
     let r = { src: 'Packrafting.cat', on: u === 'q' ? 'q' : 'h', min: a ?? null, gmin: i ?? j ?? null, gmax: j ?? i ?? null, max: z ?? null };
     // Un ideal que no cuadra no debe tirar el mínimo y el máximo.
     if (!ordered(r)) r = { ...r, gmin: null, gmax: null };
-    // El nuestro está validado: manda sobre los demás. Si le falta el mínimo o el máximo, va el último.
-    if (top(r) != null && ordered(r)) out[r.min != null && r.max != null ? 'unshift' : 'push'](r);
+    // El nuestro está validado: manda sobre los demás. Si le falta algo (también el ideal: sin él todo el rango sale en verde), va el último.
+    if (top(r) != null && ordered(r)) out[[r.min, r.gmin, r.gmax, r.max].every((x) => x != null) ? 'unshift' : 'push'](r);
   }
   return { ranges: out, units: unit === 'q' ? 'm³/s' : unit, doubtful };
 }

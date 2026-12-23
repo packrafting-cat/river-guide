@@ -30,6 +30,7 @@ test('manda el rango de Packrafting.cat si está entero; las otras fuentes sigue
   const rm = ['10', '20-40', '60', 'm³/s'], srcs = (a) => flowRanges(a).ranges.map((r) => r.src);
   assert.deepEqual(srcs({ rivermap: rm, sheet: ['15', '90', '30', '70'] }), ['Packrafting.cat', 'Rivermap']);
   assert.deepEqual(srcs({ rivermap: rm, sheet: ['', '90', '', ''] }), ['Rivermap', 'Packrafting.cat'], 'sin mínimo no manda');
+  assert.deepEqual(srcs({ rivermap: rm, sheet: ['15', '90', '', ''] }), ['Rivermap', 'Packrafting.cat'], 'sin ideal tampoco');
   const last = { q: 75, h: 1.5, t: 1 }, of = (a, l = last) => { const j = judge(l, flowRanges(a).ranges); return [j.r.src, j.on, j.level]; };
   assert.deepEqual(of({ rivermap: rm, sheet: ['15', '90', '30', '70'] }), ['Packrafting.cat', 'q', 'high']);
   const level = { rivermap: rm, sheet: ['0,3 m', '1,2 m', '0,5 m', '0,9 m'] };
