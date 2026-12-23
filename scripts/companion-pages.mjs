@@ -29,6 +29,7 @@ export function profileHTML(root, c, site) {
   let html = root.replace('<!DOCTYPE html>', `<!DOCTYPE html>\n${marker}`)
     .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(title)}</title>`)
     .replace(/<p class="eyebrow">[^<]*<\/p>/, () => `<p class="eyebrow">${esc(eyebrow(c))}</p>`)
+    .replace(/<p class="hero-links">.*?<\/p>/, '')
     .replace(/<h1>Compañeros de ruta<\/h1>/, () => `<h1>${esc(c.name)}</h1>`)
     .replace(/<p class="lead">[^<]*<\/p>/, () => `<p class="lead">${esc(lead(c))}</p>`)
     .replace('<div id="cp"><p class="loading">Cargando…</p></div>', () => `<div id="cp" data-profile="${esc(c.id)}"><p>${esc(c.name)} · ${Number(c.descents)||0} descensos. <a href="/companeros/">Todos los compañeros de ruta</a>.</p><p class="loading">Cargando…</p></div>`);
