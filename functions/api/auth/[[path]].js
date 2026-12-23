@@ -188,6 +188,7 @@ async function signup(request, env, db, step, body, who) {
 }
 
 const NO_MAIL = 'Hoy no podemos enviar más emails. Prueba mañana.';
+const NO_ADDRESS = 'Ya hemos enviado varios emails a esta dirección en las últimas 24 horas. Usa el enlace del último, prueba con otra dirección o espera a mañana.';
 /** Email de recuperación. No se usa para nada más. */
 async function email(request, env, db, who, step, body) {
   if (!mailReady(env)) return fail('El email todavía no está disponible.', 503, 'mail');
@@ -218,13 +219,18 @@ async function email(request, env, db, who, step, body) {
   const to = normalizeEmail(body.email);
   if (!to) return fail('Revisa el email: parece que no está bien escrito.');
   if (!await tryAllowed(db, await mailIp(request), t)) return fail('Demasiados intentos. Prueba dentro de una hora.', 429);
-  const code = random(), [idx] = await indexes(env, to);
+  const code = random(), hash = await sha(code), [idx] = await indexes(env, to);
   await db.batch([
-    db.prepare('DELETE FROM auth_email_codes WHERE user_id = ? OR expires <= ?').bind(who.id, t),
-    db.prepare('INSERT INTO auth_email_codes (hash, user_id, enc, idx, expires) VALUES (?, ?, ?, ?, ?)').bind(await sha(code), who.id, await seal(env, to, who.id), idx, t + CONFIRM_SECONDS),
+    db.prepare('DELETE FROM auth_email_codes WHERE expires <= ?').bind(t),
+    db.prepare('INSERT INTO auth_email_codes (hash, user_id, enc, idx, expires) VALUES (?, ?, ?, ?, ?)').bind(hash, who.id, await seal(env, to, who.id), idx, t + CONFIRM_SECONDS),
   ]);
   const r = await sendMail(db, env, { kind: 'verify', to, who: idx, lang: mailLang(body.lang), url: `${new URL(request.url).origin}/mi/#correo=${code}`, t, notify: (x) => notifyAdmins(db, x) });
-  if (r === 'full') return fail(NO_MAIL, 429, 'full');
+  // El enlace anterior solo deja de valer cuando sale el nuevo.
+  if (r === 'full' || r === 'address') {
+    await db.prepare('DELETE FROM auth_email_codes WHERE hash = ?').bind(hash).run();
+    return r === 'full' ? fail(NO_MAIL, 429, 'full') : fail(NO_ADDRESS, 429, 'address');
+  }
+  if (r === 'sent') await db.prepare('DELETE FROM auth_email_codes WHERE user_id = ? AND hash <> ?').bind(who.id, hash).run();
   if (r === 'failed') return fail('No se ha podido enviar el email. Prueba dentro de un rato.', 502);
   return json({ ok: true, sent: mask(to) });
 }
