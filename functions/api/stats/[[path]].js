@@ -10,12 +10,14 @@
  *
  *  2. Contador propio de fichas de tramo en la D1 (binding DB). Web Analytics no ve qué tramo se abre
  *     en el mapa (va en ?t=…), así que el mapa y la ficha completa avisan aquí. Sin IP, sin cookies,
- *     sin identificador: solo día, tramo, vía y número de aperturas.
+ *     sin identificador: solo día, tramo, vía y número de aperturas. Con la sesión abierta se apunta además en la
+ *     actividad de esa cuenta, en otras tablas (_lib/activity.js).
  *
  *   POST /api/stats/hit        → { id, via: 'mapa' | 'ficha' }   (público)
  *   GET  /api/stats?days=30    → { web, tramos, config }         (zona «estadisticas»)
  */
-import { deny } from '../../_lib/auth.js';
+import { deny, whoami } from '../../_lib/auth.js';
+import { riverReader, seenSection } from '../../_lib/activity.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
@@ -41,6 +43,8 @@ async function hit(request, env) {
   await ensure(env.DB);
   await env.DB.prepare(`INSERT INTO tramo_views (day, id, via, n) VALUES (?, ?, ?, 1)
     ON CONFLICT(day, id, via) DO UPDATE SET n = n + 1`).bind(day(new Date()), id, via).run();
+  const who = await whoami(request, env);
+  if (who?.id) await seenSection(env.DB, who.id, id, riverReader(env, request)).catch((e) => console.error('actividad:', e?.message));
   return json({ ok: true });
 }
 

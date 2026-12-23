@@ -1,4 +1,5 @@
 // /podios/ · medallas del año, de los descensos con fecha.
+import { mountActivityTop } from './actividad.js?v=1';
 import { podiums, years } from './podios-model.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -21,3 +22,5 @@ else {
   const asked = new URLSearchParams(location.search).get('ano');
   draw(list.includes(asked) ? asked : list[0]);
 }
+await mountActivityTop(document.querySelector('#actividad-top'));
+if (location.hash === '#actividad') document.querySelector('#actividad').scrollIntoView();

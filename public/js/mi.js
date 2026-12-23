@@ -7,6 +7,7 @@ import { cid, favorites, toggleFav, wishlist, toggleGo } from './comunidad.js?v=
 import { pushState, setFollow } from './push.js?v=3';
 import { getMe, setMe, descentsOf } from './me.js';
 import { loadAccount, mountAccount } from './cuenta.js?v=3';
+import { mountActivity } from './actividad.js?v=1';
 import { mountPermission } from './conocen.js?v=1';
 import { mountDucks } from './patos.js?v=2';
 import { mountGifts, mountRiver } from './regalos.js?v=1';
@@ -151,7 +152,7 @@ async function render(giftNote = '', duckNote = '') {
     <section class="mi-me" id="cuenta"></section>
     ${mine.gotas ? `<p><a class="btn primary" href="/participa/">🙌 Participa: qué puedes hacer hoy</a></p><nav class="mi-jump" aria-label="En esta página">${[['gotas', 'Gotas'], ['insignias', 'Insignias'], ['regalos', 'Regalos'], ['patos', 'Salidas'], ['favoritos', 'Favoritos'], ['aportaciones-todas', 'Aportaciones']].map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav>` : ''}
     ${gotasHtml(mine.gotas, mine.badges, (id) => { const s = index.get(id); return s ? `${s.r} · ${s.s}` : id; })}
-    ${mine.gotas ? '<section class="mi-me" id="regalos"></section>' : ''}
+    ${mine.gotas ? '<section class="mi-me" id="actividad"></section><section class="mi-me" id="regalos"></section>' : ''}
     ${mine.gotas ? '<section class="mi-me" id="compras"><h2>🛒 Compras conjuntas</h2><p>Si eres socio, puedes proponer un pedido en grupo y gestionarlo.</p><p><a class="btn" href="/compras/">Mis compras conjuntas</a></p></section>' : ''}
     ${mine.gotas ? '<section class="mi-me" id="conozco"></section>' : ''}
     <section class="mi-me" id="patos" hidden></section>
@@ -180,6 +181,7 @@ async function render(giftNote = '', duckNote = '') {
   mountCommunityNotices($('#mi-notices'), cid());
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   const parts = [];
+  if ($('#actividad')) parts.push(mountActivity($('#actividad')));
   if ($('#conozco')) parts.push(mountPermission($('#conozco'), { index }));
   const patos = $('#patos');
   parts.push(mountDucks(patos, { index, account, note: duckNote, reload: (t) => render('', t).then(() => $('#patos')?.scrollIntoView({ block: 'start' })) }).then(() => { patos.hidden = false; }));
