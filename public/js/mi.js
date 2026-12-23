@@ -7,6 +7,7 @@ import { cid, favorites, toggleFav, wishlist, toggleGo } from './comunidad.js?v=
 import { pushState, setFollow } from './push.js?v=3';
 import { getMe, setMe, descentsOf } from './me.js';
 import { loadAccount, mountAccount } from './cuenta.js?v=1';
+import { mountPermission } from './conocen.js?v=1';
 import { mountDucks } from './patos.js?v=1';
 import { mountGifts, mountRiver } from './regalos.js?v=1';
 import { gotasHtml } from './gotas.js?v=1';
@@ -149,6 +150,7 @@ async function render(giftNote = '', duckNote = '') {
     <section class="mi-me" id="cuenta"></section>
     ${gotasHtml(mine.gotas, mine.badges, (id) => { const s = index.get(id); return s ? `${s.r} · ${s.s}` : id; })}
     ${mine.gotas ? '<section class="mi-me" id="regalos"></section>' : ''}
+    ${mine.gotas ? '<section class="mi-me" id="conozco"></section>' : ''}
     <section class="mi-me" id="patos" hidden></section>
     <section class="mi-me" id="rio-comun" hidden></section>
     ${meSection()}
@@ -174,6 +176,7 @@ async function render(giftNote = '', duckNote = '') {
   bindMe();
   mountCommunityNotices($('#mi-notices'), cid());
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  if ($('#conozco')) mountPermission($('#conozco'), { index });
   const patos = $('#patos');
   mountDucks(patos, { index, account, note: duckNote, reload: (t) => render('', t).then(() => $('#patos')?.scrollIntoView({ block: 'start' })) }).then(() => { patos.hidden = false; });
   const rio = $('#rio-comun'); mountRiver(rio).then(() => { rio.hidden = false; });
