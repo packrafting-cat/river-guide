@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { asksWelcome, examples, isPlainMap, liveCount } from '../public/js/bienvenida-modelo.js';
+import { asksWelcome, examples, isPlainMap, liveCount, resumeStep } from '../public/js/bienvenida-modelo.js';
 import ui3 from '../i18n/ui3.mjs';
 
 const u = (p) => new URL(p, 'https://x');
@@ -23,6 +23,11 @@ test('ríos de ejemplo: ideales ahora, revisados, hasta clase III y sin repetir 
 test('solo cuentan como en directo las lecturas recientes del propio medidor', () => {
   assert.equal(liveCount({ a: { l: 'good' }, b: { l: 'norange' }, c: { l: 'stale' }, d: { l: 'reference' } }), 2);
   assert.equal(liveCount(undefined), 0);
+});
+
+test('en la app se sigue por la ficha en la que se dejó', () => {
+  assert.equal(resumeStep('1', 5), 1); assert.equal(resumeStep('0', 5), 0);
+  for (const x of [null, undefined, '', '5', '-1', 'x', '12']) assert.equal(resumeStep(x, 5), null, String(x));
 });
 
 test('los textos de las fichas están en los cuatro idiomas', async () => {
