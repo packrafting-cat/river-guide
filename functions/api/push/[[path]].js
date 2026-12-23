@@ -3,7 +3,7 @@
  *
  * Rutas:
  *   GET  /api/push/key          → clave pública VAPID (se genera y guarda en D1 la primera vez)
- *   POST /api/push/subscribe    → guarda una suscripción { subscription }
+ *   POST /api/push/subscribe    → guarda una suscripción { subscription } → { ok, gotas } gotas ganadas, la primera vez con cuenta
  *   POST /api/push/unsubscribe  → borra una suscripción { endpoint }
  *   GET  /api/push/latest       → aviso a mostrar (?endpoint=… primero los dirigidos a ese dispositivo)
  *   POST /api/push/state        → { endpoint } → { subscribed, general, kinds[], admin, follows[] }
@@ -34,6 +34,7 @@ import { allowed, deny, whoami } from '../../_lib/auth.js';
 import { flowAlerts, flowNow } from '../../_lib/flow-alerts.js';
 import { sendDigest } from '../../_lib/digest.js';
 import { PUSH_KINDS, deviceId, kindsOf, record, wantKind } from '../../_lib/avisos.js';
+import { rewardPush } from '../../_lib/activity.js';
 import { addNews } from '../../_lib/mensajes.js';
 
 const OIDC_ISSUER = 'https://token.actions.githubusercontent.com';
@@ -69,7 +70,7 @@ async function verifyGitHub(request, env) {
 }
 
 // ------------------------------------------------------------------ rutas
-async function subscribe(request, db) {
+async function subscribe(request, env, db) {
   const { subscription, general = true } = await request.json();
   const ep = subscription && subscription.endpoint;
   if (!ep || !/^https:\/\//.test(ep) || ep.length > 1000) return json({ error: 'suscripción no válida' }, 400);
@@ -78,7 +79,7 @@ async function subscribe(request, db) {
   // si ya existía, «general = true» la apunta también a los avisos generales.
   await db.prepare('INSERT INTO subs (endpoint, keys, created, general) VALUES (?, ?, ?, ?) ON CONFLICT(endpoint) DO UPDATE SET keys = excluded.keys, general = MAX(subs.general, excluded.general)')
     .bind(ep, JSON.stringify(subscription.keys || {}), new Date().toISOString(), general ? 1 : 0).run();
-  return json({ ok: true });
+  return json({ ok: true, gotas: await rewardPush(db, await whoami(request, env), ep) });
 }
 
 async function unsubscribe(request, db) {
@@ -200,7 +201,7 @@ export async function onRequest(context) {
   try {
     if (m === 'GET' && route === 'key') return json({ publicKey: (await vapid(db)).publicKey });
     if (m === 'GET' && route === 'latest') return latest(request, db);
-    if (m === 'POST' && route === 'subscribe') return subscribe(request, db);
+    if (m === 'POST' && route === 'subscribe') return subscribe(request, env, db);
     if (m === 'POST' && route === 'unsubscribe') return unsubscribe(request, db);
     if (m === 'POST' && route === 'state') return state(request, db);
     if (m === 'POST' && route === 'prefs') return prefs(request, env, db);
