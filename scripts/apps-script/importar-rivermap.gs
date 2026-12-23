@@ -9,6 +9,7 @@
  *  1. En la hoja de rutas: Extensiones → Apps Script → archivo nuevo, pega este código y guarda.
  *  2. Configuración del proyecto (rueda dentada) → Propiedades del script → ADMIN_TOKEN = la clave de /admin/.
  *  3. Ejecuta «simularRiverMap» (no escribe nada; mira el registro) y después «instalarRiverMap».
+ * El registro va contando cómo va cada tanda. Las pasadas automáticas se ven en Apps Script → Ejecuciones.
  */
 const RM_SITE = 'https://kayak-whitewater-river-guide.packrafting.cat';
 const RM_TAB = 'RiverMap';
@@ -31,17 +32,24 @@ function simularRiverMap() {
 
 function importarRiverMap() {
   const lock = LockService.getScriptLock();
-  if (!lock.tryLock(1000)) return;
+  if (!lock.tryLock(1000)) { console.log('Ya hay otra importación en marcha: esta no hace nada.'); return; }
+  const t0 = Date.now(), secs = () => `${Math.round((Date.now() - t0) / 1000)} s`;
+  let total = 0, left = 0;
   try {
     for (let page = 0; page < 10; page++) {
       const d = rmApi_('export');
-      if (!d.orders.length) return;
+      if (!d.orders.length) { console.log(total ? `✓ Terminado: ${total} tramos en ${secs()}. No queda nada pendiente.` : 'No hay nada pendiente.'); return; }
+      if (!page) { left = rmApi_('summary').pending || d.orders.length; console.log(`Empieza la importación: ${left} tramos pendientes.`); }
+      console.log(`Tanda ${page + 1}: ${d.orders.length} tramos…`);
       const ss = SpreadsheetApp.getActiveSpreadsheet();
       const done = rmTab_(ss, d.orders.filter((o) => o.op !== 'enlazar')).concat(rmLink_(ss, d.orders.filter((o) => o.op === 'enlazar')));
       SpreadsheetApp.flush();
       rmApi_('ack', { items: done });
-      if (!d.more) return;
+      total += done.length; left = Math.max(0, left - done.length);
+      console.log(`Tanda ${page + 1} guardada: ${total} hechos, quedan ${left} (${secs()}).`);
+      if (!d.more) { console.log(`✓ Terminado: ${total} tramos en ${secs()}. No queda nada pendiente.`); return; }
     }
+    console.log(`Pausa: ${total} tramos en ${secs()}. Quedan ${left}; si el activador está instalado, sigue solo en unos 10 minutos.`);
   } finally { lock.releaseLock(); }
 }
 
@@ -72,10 +80,11 @@ function rmTab_(ss, orders) {
   const at = {};
   data.forEach((r, i) => { at[String(r[col('UUID')]).toLowerCase()] = i; });
   const fresh = [], done = [];
+  let changed = 0, removed = 0;
   orders.forEach((o) => {
     const i = at[o.uuid];
     if (o.op === 'quitar') {
-      if (i !== undefined) sh.getRange(i + 2, col('Publicar') + 1).setValue('n');
+      if (i !== undefined) { sh.getRange(i + 2, col('Publicar') + 1).setValue('n'); removed++; }
       done.push({ uuid: o.uuid, updated: o.updated, op: 'quitar' });
       return;
     }
@@ -83,7 +92,7 @@ function rmTab_(ss, orders) {
       if (old && RM_MINE.indexOf(h) >= 0 && old[j] !== '') return rmSafe_(old[j]);
       return h in o.row ? rmSafe_(o.row[h]) : old ? rmSafe_(old[j]) : '';
     });
-    if (i !== undefined) { rmFormat_(sh, i + 2, 1, head); sh.getRange(i + 2, 1, 1, head.length).setValues([line(data[i])]); }
+    if (i !== undefined) { rmFormat_(sh, i + 2, 1, head); sh.getRange(i + 2, 1, 1, head.length).setValues([line(data[i])]); changed++; }
     else fresh.push(line(null));
     done.push({ uuid: o.uuid, updated: o.updated, op: 'guardar' });
   });
@@ -93,6 +102,7 @@ function rmTab_(ss, orders) {
     rmFormat_(sh, from, fresh.length, head);
     sh.getRange(from, 1, fresh.length, head.length).setValues(fresh);
   }
+  console.log(`  Pestaña «${RM_TAB}»: ${fresh.length} filas nuevas, ${changed} actualizadas, ${removed} pasadas a Publicar = n.`);
   return done;
 }
 /** Texto como texto (que «1-2» no se vuelva fecha) y coordenadas con todos sus decimales. */
@@ -108,7 +118,9 @@ function rmLink_(ss, orders) {
   const col = (n) => head.indexOf(n) + 1;
   if (!col('id')) throw new Error('No encuentro la columna id en «Rutas»');
   const ids = sh.getRange(1, col('id'), sh.getLastRow(), 1).getValues().map((r) => String(r[0]).trim());
-  return orders.map((o) => {
+  console.log(`  «Rutas»: ${orders.length} tramos por enlazar (es la parte más lenta)…`);
+  const done = orders.map((o, k) => {
+    if (k && k % 25 === 0) console.log(`  «Rutas»: ${k} de ${orders.length} revisados.`);
     const ack = { uuid: o.uuid, updated: o.updated, op: 'enlazar', msg: '' };
     const row = ids.indexOf(o.target) + 1;
     if (row < 2) { ack.msg = `No hay ninguna fila con id ${o.target}`; return ack; }
@@ -121,6 +133,10 @@ function rmLink_(ss, orders) {
     ack.msg = rmRange_(o.range, get, put);
     return ack;
   });
+  const notes = done.filter((a) => a.msg);
+  console.log(`  «Rutas»: ${done.length} revisados, ${notes.length} con aviso.`);
+  notes.forEach((a) => console.log(`  Aviso · ${orders.find((o) => o.uuid === a.uuid).target}: ${a.msg}`));
+  return done;
 }
 /**
  * Rango de caudal: o se completa entero o no se toca. Si la fila ya tiene números, solo se añaden las unidades
