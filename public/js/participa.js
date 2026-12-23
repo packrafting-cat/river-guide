@@ -62,7 +62,7 @@ const [mine, own, pub, calendar, people, stats] = await Promise.all([
   get(`/api/community/mine?cid=${encodeURIComponent(cid())}`), account ? get('/api/preferidos/mios') : null, get('/api/preferidos'),
   getMe() ? get('/data/calendar.json') : null, getMe() ? get('/data/companeros.json') : null, get('/api/community/stats'),
 ]);
-let picks = own?.picks || {}, profile = own?.profile || null, tops = pub?.cats || {};
+let picks = own?.picks || {}, profile = own?.profile || null, byDefault = own?.show ?? null, tops = pub?.cats || {};
 const me = people?.find((c) => c.id === getMe()) || null;
 const rated = new Set((mine?.ratings || []).map((x) => x.sid)), days = new Map();
 const rides = [...(me ? descentsOf(calendar || [], me).filter((e) => e.id).map((e) => [e.id, e.d]) : []), ...(mine?.descents || []).filter((x) => x.status !== 'rejected').map((x) => [x.sid, x.day || ''])]
@@ -96,32 +96,42 @@ function today(focus = false) {
   if (focus) el.focus({ preventScroll: true });
 }
 
-/** Tres pasos: estrellas, cómo bajaba (opcional) y seguir con una foto o un comentario (opcional). */
+/** Las tres notas de un tramo, como en la ficha. Solo la general es obligatoria. */
+const NOTES = [['stars', 'Valoración general'], ['scenery', 'Paisaje'], ['ww', 'Aguas bravas']];
+/** Tres pasos: estrellas (general, paisaje y aguas bravas), cómo bajaba (opcional) y seguir con una foto o un comentario (opcional). */
 function rate(el, sid, more, focus = false) {
   const s = byId.get(sid), day = days.get(sid) || '';
   const head = `<h3><a href="/?t=${encodeURIComponent(sid)}">${esc(s.r)} · ${esc(s.s)}</a></h3>`;
-  let stars = 0;
+  const notes = { stars: 0, scenery: 0, ww: 0 };
   const msg = (t) => { const m = el.querySelector('[data-msg]'); if (m) m.textContent = t; };
-  const post = (extra = {}) => send('/api/community/rate', 'POST', { sid, stars, cid: cid(), day, ...extra });
+  const post = (extra = {}) => send('/api/community/rate', 'POST', { sid, stars: notes.stars, ...(notes.scenery ? { scenery: notes.scenery } : {}), ...(notes.ww ? { ww: notes.ww } : {}), cid: cid(), day, ...extra });
   // La ficha enseña lo que ya has puesto (la misma clave que js/comunidad.js).
-  const remember = (extra = {}) => { try { const all = JSON.parse(localStorage.getItem('rg-ratings')) || {}; all[sid] = { stars, text: '', name: '', ...extra }; localStorage.setItem('rg-ratings', JSON.stringify(all)); } catch { /* sin almacenamiento */ } };
+  const remember = (extra = {}) => { try { const all = JSON.parse(localStorage.getItem('rg-ratings')) || {}; all[sid] = { stars: notes.stars, text: '', name: '', ...extra }; localStorage.setItem('rg-ratings', JSON.stringify(all)); } catch { /* sin almacenamiento */ } };
   const wire = () => { const n = el.querySelector('[data-next]'); if (n) n.onclick = () => { turn = 0; today(true); }; };
   el.innerHTML = `${day.length === 10 ? `<p class="muted">Lo bajaste el ${day.split('-').reverse().join('/')}</p>` : ''}${head}<p>¿Qué te pareció?</p>
-    <div class="pa-stars" role="group" aria-label="Tu nota">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-star="${n}" aria-label="${n} de 5">★</button>`).join('')}</div>
-    <p class="pa-msg" role="status" data-msg></p><p class="pa-acts">${more}</p>`;
+    <div class="pa-notes">${NOTES.map(([k, t]) => `<div><span id="pa-n-${k}"><b>${t}</b>${k === 'stars' ? '' : ' <small>Opcional</small>'}</span><div class="pa-stars" role="group" aria-labelledby="pa-n-${k}" data-note="${k}">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-star="${n}" aria-pressed="false" aria-label="${n} de 5">★</button>`).join('')}</div></div>`).join('')}</div>
+    <p class="pa-msg" role="status" data-msg></p><p class="pa-acts"><button type="button" class="btn primary" data-save>Guardar valoración</button> ${more}</p>`;
   el.querySelector('[data-next]').onclick = () => { turn++; today(true); };
   if (focus) el.focus({ preventScroll: true });
-  el.querySelectorAll('[data-star]').forEach((b) => { b.onclick = async () => {
-    stars = Number(b.dataset.star);
-    el.querySelectorAll('[data-star]').forEach((x) => { x.classList.toggle('is-on', Number(x.dataset.star) <= stars); x.disabled = true; });
-    try { await post(); } catch (e) { msg(e.message); el.querySelectorAll('[data-star]').forEach((x) => { x.disabled = false; }); return; }
+  el.querySelectorAll('[data-note]').forEach((g) => { g.onclick = (e) => {
+    const b = e.target.closest('[data-star]'); if (!b) return;
+    const k = g.dataset.note, n = Number(b.dataset.star);
+    notes[k] = notes[k] === n ? 0 : n; // pulsar otra vez la misma la quita
+    g.querySelectorAll('[data-star]').forEach((x) => { const v = Number(x.dataset.star); x.classList.toggle('is-on', v <= notes[k]); x.setAttribute('aria-pressed', String(v === notes[k])); });
+    msg('');
+  }; });
+  el.querySelector('[data-save]').onclick = async () => {
+    if (!notes.stars) { msg('Pon al menos la valoración general.'); el.querySelector('[data-note=stars] button').focus(); return; }
+    const buttons = el.querySelectorAll('[data-star], [data-save]');
+    buttons.forEach((x) => { x.disabled = true; });
+    try { await post(); } catch (e) { msg(e.message); buttons.forEach((x) => { x.disabled = false; }); return; }
     rated.add(sid); remember();
     el.innerHTML = `${head}<p><b>¡Gracias!</b> <span>¿Cómo bajaba?</span></p>
       <div class="ds-chips" role="group" aria-label="Sensación de agua">${[['low', '🟦 Poca agua'], ['ok', '🟩 En su punto'], ['high', '🟥 Mucha agua'], ['', 'No lo sé']].map(([k, t]) => `<button type="button" data-feel="${k}">${t}</button>`).join('')}</div><p class="pa-msg" role="status" data-msg></p>`;
     el.focus({ preventScroll: true });
     el.querySelectorAll('[data-feel]').forEach((f) => { f.onclick = async () => {
       if (f.dataset.feel) try { await post({ feel: f.dataset.feel }); } catch (e) { msg(e.message); return; }
-      const can = stars === 5 && account && !(picks.tramo || []).includes(sid) && (picks.tramo || []).length < SIZE;
+      const can = notes.stars === 5 && account && !(picks.tramo || []).includes(sid) && (picks.tramo || []).length < SIZE;
       el.innerHTML = `${head}<p><b>¡Apuntado!</b> ${can ? '<span>Le has puesto un 5: ¿lo añades a tus mejores tramos?</span>' : '<span>Si quieres, cuenta algo más.</span>'}</p>
         ${can ? '<p class="pa-acts"><button type="button" class="btn primary" data-add>Añadir a mi top 5</button></p>' : ''}
         <form class="pa-comment" novalidate><label><span>Tu comentario (opcional)</span><textarea rows="3" maxlength="1000" placeholder="Nivel de agua, consejos… Se publica cuando lo revisemos."></textarea></label>
@@ -143,7 +153,7 @@ function rate(el, sid, more, focus = false) {
       const add = el.querySelector('[data-add]');
       if (add) add.onclick = async () => { add.disabled = true; try { await save('tramo', [...(picks.tramo || []), sid]); current = 'tramo'; choose(); msg('Añadido a «Mejor tramo».'); add.remove(); } catch (e) { msg(e.message); add.disabled = false; } };
     }; });
-  }; });
+  };
 }
 
 // ------------------------------------------------------------------ 2 · Tú
@@ -167,9 +177,19 @@ function you() {
 
 // ------------------------------------------------------------------ 3 · Elige tus ríos y top de la comunidad
 let current = CATS.some((c) => c.id === location.hash.slice(1)) ? location.hash.slice(1) : 'rio', note = '';
+/** Por defecto el top 5 sale en la ficha: se pide solo, y el equipo comprueba una vez que la cuenta es de esa persona. */
+async function publish() {
+  if (!byDefault || profile || !me || !Object.values(picks).some((l) => l.length)) return;
+  try { await askProfile(); } catch { /* se vuelve a pedir en la próxima visita */ }
+}
+async function askProfile() {
+  await send('/api/community/companion-proposal', 'POST', { id: me.id, kind: 'top5', permission: true, cid: cid() });
+  profile = { companion: me.id, status: 'open' };
+}
 async function save(cat, items) {
-  await send('/api/preferidos/mios', 'PUT', { cat, items });
-  picks = { ...picks, [cat]: items };
+  const j = await send('/api/preferidos/mios', 'PUT', { cat, items, show: true });
+  picks = { ...picks, [cat]: items }; byDefault = j.show ?? null;
+  await publish();
   // El resultado común se guarda un minuto en caché: se pide de nuevo sin ella.
   const d = await get(`/api/preferidos?t=${Date.now()}`); if (d) { tops = d.cats; cifras(d.figures); }
 }
@@ -203,16 +223,19 @@ function choose(focus = '') {
   const show = el.querySelector('[data-show]'), hide = el.querySelector('[data-hide]');
   if (show) show.onclick = async () => {
     show.disabled = true;
-    try { await send('/api/community/companion-proposal', 'POST', { id: me.id, kind: 'top5', permission: true, cid: cid() }); profile = { companion: me.id, status: 'open' }; choose(); } catch (e) { el.querySelector('[data-msg]').textContent = e.message; show.disabled = false; }
+    try { await askProfile(); choose(); } catch (e) { el.querySelector('[data-msg]').textContent = e.message; show.disabled = false; }
   };
-  if (hide) hide.onclick = async () => { hide.disabled = true; try { await send('/api/preferidos/ficha', 'DELETE'); profile = null; choose(); } catch (e) { el.querySelector('[data-msg]').textContent = e.message; hide.disabled = false; } };
+  if (hide) hide.onclick = async () => { hide.disabled = true; try { await send('/api/preferidos/ficha', 'DELETE'); profile = null; byDefault = false; choose(); } catch (e) { el.querySelector('[data-msg]').textContent = e.message; hide.disabled = false; } };
 }
 /** Publicarlo en la ficha: el equipo comprueba una vez que la cuenta es de esa persona. */
 function inProfile() {
   if (profile?.status === 'ok') return `<p class="pa-public"><span>Tu top 5 sale en</span> <a href="/companeros/${encodeURIComponent(profile.companion)}/">tu ficha pública</a>. <button type="button" class="btn-link" data-hide>Dejar de enseñarlo</button></p>`;
   if (profile) return '<p class="pa-public"><span>Tu top 5 saldrá en tu ficha pública cuando comprobemos que eres tú.</span> <button type="button" class="btn-link" data-hide>Cancelar</button></p>';
-  if (me) return `<p class="pa-public"><span>Tu top 5 solo lo ves tú; en el top de la comunidad no sale tu nombre.</span> <button type="button" class="btn" data-show>Enseñarlo en mi ficha</button></p>`;
-  return '<p class="pa-public muted">Tu top 5 solo lo ves tú; en el top de la comunidad no sale tu nombre. Si tienes ficha en Compañeros de ruta, <a href="/mi/#yo">dinos quién eres</a> y podrás enseñarlo en ella.</p>';
+  const auto = byDefault || (byDefault === null && !Object.values(picks).some((l) => l.length));
+  if (me && auto) return '<p class="pa-public muted">Tu top 5 saldrá en tu ficha pública.</p>';
+  // Lo eligió cuando era privado, o lo ha quitado de su ficha: solo sale si lo pide.
+  if (me) return '<p class="pa-public"><button type="button" class="btn" data-show>Enseñarlo en mi ficha</button></p>';
+  return `<p class="pa-public muted">Si tienes ficha en Compañeros de ruta, <a href="/mi/#yo">dinos quién eres</a> y ${auto ? 'tu top 5 saldrá en ella' : 'podrás enseñarlo en ella'}.</p>`;
 }
 function awards() {
   const y = Object.keys(pub?.awards || {}).sort().reverse();
@@ -260,7 +283,7 @@ function articles() {
 }
 
 if (!index) $('#pa-hoy').innerHTML = '<p>No se han podido cargar los tramos. Inténtalo más tarde.</p>';
-else { today(); you(); choose(); articles(); }
+else { today(); you(); choose(); articles(); if (byDefault && !profile) publish().then(() => profile && choose()); }
 cifras(pub?.figures);
 mountRiver($('#pa-rio'));
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

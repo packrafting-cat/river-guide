@@ -88,10 +88,13 @@
 .gt-soon { padding: 12px 14px; }
 .prv .bd-list { padding: 0; } .prv .gt-list { padding: 0; } .prv .gt-list li, .prv .bd-list li { margin: 0; } .prv ol { padding-left: 22px; }
 
+.mi-rate small { display: inline-block; white-space: nowrap; margin-right: 6px; }
+
 /* /participa/ */
 .pa-today { background: #fff; border: 2px solid var(--accent); border-radius: 14px; padding: 16px 18px; margin: 18px 0; }
 .pa-today h2 { font-size: 15px; margin: 0; color: var(--muted); } .pa-today h3 { font-size: 21px; margin: 4px 0 6px; } .pa-today h3 a { color: inherit; } #pa-hoy:focus { outline: none; }
 .pa-acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; } .pa-acts .btn { min-height: 44px; box-sizing: border-box; font-size: 15px; padding: 11px 15px; }
+.pa-notes { display: grid; gap: 6px; } .pa-notes > div { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; } .pa-notes > div > span { flex: 0 0 170px; } .pa-notes small { color: var(--muted); }
 .pa-stars { display: flex; gap: 2px; } .pa-stars button { width: 52px; height: 52px; border: 0; background: none; font-size: 36px; line-height: 1; color: #b4bfc5; cursor: pointer; padding: 0; } .pa-stars button.is-on, .pa-stars:not(:has(.is-on)) button:is(:hover, :has(~ button:hover)) { color: #d98200; }
 .pa-comment { display: grid; gap: 10px; margin: 12px 0 0; max-width: 560px; } .pa-comment label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; } .pa-comment textarea, .pa-comment input { font: inherit; font-size: 16px; font-weight: 400; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; width: 100%; box-sizing: border-box; background: var(--card, #fff); color: inherit; } .pa-comment .btn { min-height: 44px; justify-self: start; }
 .pa-msg:empty, .pa-found:empty, [data-none]:empty { display: none; }
