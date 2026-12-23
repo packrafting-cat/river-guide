@@ -309,10 +309,7 @@
       "track": true,
       "gps": true,
       "loop": false,
-      "days": [
-        "2026-08-01",
-        "2026-10-09"
-      ],
+      "days": [],
       "drop": 121,
       "grad": 6.9,
       "links": {
