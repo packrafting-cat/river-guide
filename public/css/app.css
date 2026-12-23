@@ -636,7 +636,7 @@ a.cm-btn { text-decoration: none; }
 .rm-pin.ban::after { content: '⛔'; position: absolute; right: -8px; top: -9px; font-size: 12px; line-height: 1; }
 .rm-cluster { background: #fff url(/img/fuentes/rivermap.png) 5px center / 13px no-repeat; border: 2px solid #1f6f8b; border-radius: 9px; box-shadow: 0 1px 4px #0005; }
 .rm-cluster span { display: block; font: 700 12px/30px system-ui, sans-serif; color: #12303d; padding-left: 17px; text-align: center; }
-.rm-pop { font-size: 13.5px; line-height: 1.45; max-height: 60vh; overflow: auto; }
+.rm-pop { font-size: 13.5px; line-height: 1.45; }
 .rm-pop .rm-tag { display: inline-flex; gap: 5px; align-items: center; background: #e6f1f5; color: #12303d; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
 .rm-pop .rm-ban { background: #fdecea; color: #7a1c12; border-left: 4px solid #c62828; padding: 6px 8px; margin: 6px 0; border-radius: 4px; }
 .rm-pop p { margin: 5px 0; }

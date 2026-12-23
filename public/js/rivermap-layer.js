@@ -31,7 +31,7 @@ export function popupHtml(s, source) {
 /** Marcador cuadrado con el icono de RiverMap; al abrirlo se dibuja su trazado en la capa. */
 export function riverMapMarker(L, s, { source, layer }) {
   const m = L.marker(s.p, { icon: L.divIcon({ className: '', html: `<div class="rm-pin${s.ban ? ' ban' : ''}" style="border-color:${colorFor(s)}"></div>`, iconSize: [22, 22] }), title: `${s.r} · ${s.s} (RiverMap)`, alt: `RiverMap: ${s.r}` });
-  m.bindPopup(() => popupHtml(s, source), { maxWidth: 300 });
+  m.bindPopup(() => popupHtml(s, source), { maxWidth: 300, maxHeight: Math.max(220, innerHeight - 330), autoPanPaddingTopLeft: [10, 125], autoPanPaddingBottomRight: [10, 60] });
   let line = null;
   m.on('popupopen', () => {
     const pts = s.l || (s.e ? [s.p, s.e] : null);

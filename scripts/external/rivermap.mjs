@@ -17,9 +17,18 @@ const readJson = async (f, d) => { try { return JSON.parse(await readFile(f, 'ut
 
 async function load(file, url) {
   if (file) return JSON.parse(await readFile(file, 'utf8'));
-  const r = await fetch(url, { headers: { 'user-agent': 'TheRiverGuide-import/1.0 (+https://kayak-whitewater-river-guide.packrafting.cat)' }, signal: AbortSignal.timeout(120000) });
-  if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
-  return r.json();
+  // RiverMap a veces tarda en contestar: tres intentos con pausa. Si no responde, se conservan los datos anteriores.
+  for (let i = 1; ; i++) {
+    try {
+      const r = await fetch(url, { headers: { 'user-agent': 'TheRiverGuide-import/1.0 (+https://kayak-whitewater-river-guide.packrafting.cat)' }, signal: AbortSignal.timeout(120000) });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return await r.json();
+    } catch (e) {
+      if (i === 3) throw new Error(`${url}: ${e.cause?.message || e.message}`);
+      console.log(`${url}: ${e.cause?.message || e.message}; se reintenta.`);
+      await new Promise((ok) => setTimeout(ok, i * 20000));
+    }
+  }
 }
 
 /** Coordenada de la hoja («42,5», «42.5»). */
