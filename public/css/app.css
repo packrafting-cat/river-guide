@@ -93,9 +93,10 @@ a { color: var(--accent-ink); }
   .nav-how b { display: inline; } .nav-how span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 @media (min-width: 1641px) and (max-width: 2159px) { .mainnav > a { padding-inline: 8px; } }
+@media (min-width: 1641px) and (max-width: 1759px) { .mainnav > a { padding-inline: 6px; } }
 
 /* Sin sitio para el nombre junto al menú desplegado, queda solo el emblema. */
-@media (max-width: 1999px) { .topbar .brand-text { display: none; } }
+@media (max-width: 2119px) { .topbar .brand-text { display: none; } }
 
 /* ---------- avisos ---------- */
 .nav-me { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: #d6e6ee !important; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 6px 10px; margin-left: 4px; text-decoration: none; white-space: nowrap; }
