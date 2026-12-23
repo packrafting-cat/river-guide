@@ -79,7 +79,10 @@
   "split": null,
   "profile": null,
   "points": [],
-  "track": null,
+  "track": {
+    "km": 12.17,
+    "matched": true
+  },
   "page": "/rios/sjoa/asengjuvet-rm703/",
   "rivermap": {
     "id": 703,

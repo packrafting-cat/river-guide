@@ -62,7 +62,10 @@
   "split": null,
   "profile": null,
   "points": [],
-  "track": null,
+  "track": {
+    "km": 3.67,
+    "matched": true
+  },
   "page": "/rios/maulde/pont-d3-lac-de-vassiviere-plage-de-broussas-rm1206/",
   "rivermap": {
     "id": 1206,

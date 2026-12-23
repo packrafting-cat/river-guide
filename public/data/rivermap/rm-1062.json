@@ -79,7 +79,10 @@
   "split": null,
   "profile": null,
   "points": [],
-  "track": null,
+  "track": {
+    "km": 3.46,
+    "matched": true
+  },
   "page": "/rios/osterbach/grenzbach-rm1062/",
   "rivermap": {
     "id": 1062,

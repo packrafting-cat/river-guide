@@ -79,7 +79,10 @@
   "split": null,
   "profile": null,
   "points": [],
-  "track": null,
+  "track": {
+    "km": 5.41,
+    "matched": true
+  },
   "page": "/rios/sjoa/steinholet-rm1342/",
   "rivermap": {
     "id": 1342,

@@ -3075,6 +3075,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:14:46.384Z"
  },
+ "segre-tx-riberes-de-l-alt-segre-del-riu-carol-a-martinet": {
+  "key": "21371755aefe",
+  "status": "ok",
+  "km": 21.28,
+  "matched": true,
+  "at": "2026-12-23T10:12:16.521Z"
+ },
  "sella-descenso-internacional-del-sella": {
   "key": "4154570cf3d5",
   "status": "ok",
@@ -3248,6 +3255,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:15:45.085Z"
+ },
+ "sor-t0-rego-de-santar": {
+  "key": "0c9ea7a2136e",
+  "status": "fail",
+  "error": "el cauce no lleva el nombre de ese río en OpenStreetMap",
+  "tries": 1,
+  "at": "2026-12-23T10:12:22.446Z"
  },
  "sor-t1-ambosores": {
   "key": "937aace078dc",

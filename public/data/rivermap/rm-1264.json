@@ -79,7 +79,10 @@
   "split": null,
   "profile": null,
   "points": [],
-  "track": null,
+  "track": {
+    "km": 4.45,
+    "matched": true
+  },
   "page": "/rios/biela/bielatal-konigstein-rm1264/",
   "rivermap": {
     "id": 1264,

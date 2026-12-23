@@ -79,7 +79,10 @@
   "split": null,
   "profile": null,
   "points": [],
-  "track": null,
+  "track": {
+    "km": 3.07,
+    "matched": true
+  },
   "page": "/rios/naarn/obere-rm1070/",
   "rivermap": {
     "id": 1070,
