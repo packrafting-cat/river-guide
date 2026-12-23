@@ -1,5 +1,5 @@
 // «Tus gotas» y «Tus insignias» en /mi/. Solo las ve cada persona; las insignias también salen junto a su nombre en las fichas.
-import { BADGE, SINGLE, palas } from './insignias.js?v=1';
+import { BADGE, SINGLE, palas } from './insignias.js?v=2';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const day = (s) => s.slice(0, 10).split('-').reverse().join('/');

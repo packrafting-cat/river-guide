@@ -721,13 +721,13 @@ export async function challengePage(publicDir, site) {
     path: 'reto', title: 'Pon nivel a tu río', desc: 'Reto de The River Guide: poner el rango de caudal a los tramos que ya tienen medidor en directo.',
     h1: 'Pon nivel a tu río', lead: 'Estos tramos ya tienen el caudal en directo, pero no sabemos con cuánta agua se bajan. Si los conoces, ayúdanos a poner su rango.',
     body: '<div id="reto"><p class="loading">Cargando…</p></div>', script: '/js/reto.js?v=2',
-  }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=2">\n</head>');
+  }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=3">\n</head>');
 }
 
 /** /gotas/: las reglas. Se llega desde Mi guía. */
 export async function dropsPage(publicDir, site) {
   return shellPage(await template(publicDir, 'gotas'), site, { path: 'gotas', title: DR_TITLE, desc: DR_DESC, h1: DR_TITLE, lead: DR_LEAD, body: dropsBody(), script: '/js/indice.js?v=6' })
-    .replace('\n  <meta name="robots" content="noindex">', '').replace('<main class="wrap idx">', '<main class="wrap idx prv">').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=2">\n</head>');
+    .replace('\n  <meta name="robots" content="noindex">', '').replace('<main class="wrap idx">', '<main class="wrap idx prv">').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=3">\n</head>');
 }
 
 /** /podios/: medallas del año (js/podios.js). */
@@ -736,7 +736,24 @@ export async function podiumPage(publicDir, site) {
     path: 'podios', title: 'Podios del año', desc: 'Medallas del año entre los compañeros de Packrafting.cat: descensos, km, ríos, países, regiones y expediciones.',
     h1: 'Podios del año', lead: 'Quién ha salido más al río cada año. No hay medallas por dificultad, por caudal ni por velocidad.',
     body: '<div id="podios"><p class="loading">Cargando…</p></div><p class="muted">Cuentan los descensos con fecha de quienes tienen ficha pública. Quien administra la guía no compite. Si sales y no quieres, escríbenos a info@packrafting.cat.</p>', script: '/js/podios.js?v=1', extra: STATS_TABS('podios'),
-  }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=2">\n</head>');
+  }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=3">\n</head>');
+}
+
+/** /participa/: el sitio de la participación (js/participa.js). Los bloques vacíos se rellenan en el navegador. */
+export async function participatePage(publicDir, site) {
+  const wait = '<p class="loading">Cargando…</p>';
+  return shellPage(await template(publicDir, 'participa'), site, {
+    path: 'participa', title: 'Participa', desc: 'Valora los tramos que has bajado, elige tus ríos preferidos, gana gotas e insignias y vota el próximo artículo del blog.',
+    h1: 'Participa', lead: 'La guía la hacemos entre todos. Un minuto tuyo ayuda a quien baja el río después.',
+    body: `<section class="pa-today" aria-labelledby="pa-h-hoy"><h2 id="pa-h-hoy">Qué puedes hacer hoy</h2><div id="pa-hoy" tabindex="-1">${wait}</div></section>
+    <section class="sect"><h2>Tú</h2><div id="pa-tu">${wait}</div></section>
+    <section class="sect" id="pa-elige"><h2>Elige tus ríos</h2><div id="pa-elige-in">${wait}</div></section>
+    <section class="sect" id="pa-articulos"><h2>Vota el próximo artículo del blog</h2><p>Estos tramos ya tienen un borrador. Los más votados se publican antes.</p><div id="pa-art-in">${wait}</div></section>
+    <section class="sect"><h2>Entre todos</h2><div class="pa-kpis" id="pa-cifras"></div><section class="mi-me" id="pa-rio">${wait}</section></section>
+    <section class="sect"><h2>Galardones</h2><ul class="pa-links"><li><a href="/podios/">🏅 Podios del año</a></li><li><a href="/gotas/">💧 Gotas, insignias y regalos</a></li><li><a href="/estadisticas/">📊 Estadísticas</a></li></ul></section>
+    <section class="sect" id="pa-aporta"><h2>Más formas de aportar</h2><ul class="pa-links"><li><a href="/proponer/">➕ Aporta una ruta</a></li><li><a href="/proponer/?descenso">🛶 Añade un descenso</a></li><li><a href="/reto/">🌊 Pon nivel a tu río</a></li></ul><p class="muted">Para avisar de un peligro o corregir un dato, abre la ficha del tramo.</p></section>`,
+    script: '/js/participa.js?v=1',
+  }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=3">\n</head>');
 }
 
 export async function privacyPage(publicDir, site) {
@@ -780,6 +797,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'estadisticas', 'index.html'), withPic(statsPage(await template(publicDir, 'estadisticas'), site), pic(6)))) n++;
   if (await writeIfChanged(path.join(publicDir, 'gotas', 'index.html'), await dropsPage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'podios', 'index.html'), await podiumPage(publicDir, site))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'participa', 'index.html'), await participatePage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'reto', 'index.html'), await challengePage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'privacidad', 'index.html'), await privacyPage(publicDir, site))) n++;
   const tAj = await template(publicDir, 'ajustes');
@@ -792,8 +810,8 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'mi', 'index.html'), withPic(shellPage(tMi, site, {
     path: 'mi', title: 'Mi River Guide', desc: 'Tus favoritos, los tramos que sigues y tus aportaciones a la comunidad de The River Guide.',
     h1: 'Mi River Guide', lead: 'Tus favoritos, los tramos que sigues y todo lo que has aportado a la comunidad desde este navegador.', tabs: 'mi',
-    body: '<div id="mi"><p class="loading">Cargando…</p></div>', script: '/js/mi.js?v=8',
-  }), pic(5)).replace('</head>', '  <link rel="stylesheet" href="/css/companeros.css?v=2">\n  <link rel="stylesheet" href="/css/mi.css?v=2">\n</head>'))) n++;
+    body: '<div id="mi"><p class="loading">Cargando…</p></div>', script: '/js/mi.js?v=9',
+  }), pic(5)).replace('</head>', '  <link rel="stylesheet" href="/css/companeros.css?v=2">\n  <link rel="stylesheet" href="/css/mi.css?v=3">\n</head>'))) n++;
   const expFile = path.join(publicDir, 'data', 'expediciones.json');
   const exps = await readFile(expFile, 'utf8').then(JSON.parse).catch(() => null);
   // Calendario al que suscribirse desde iPhone, Mac, Outlook… (los mismos eventos que /calendario/).
@@ -809,7 +827,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'companeros', 'index.html'), withPic(shellPage(tCp, site, {
     path: 'companeros', title: 'Compañeros de ruta', desc: 'Los compañeros con los que hemos remado: sus ríos, sus descensos y el mapa de sus tramos.',
     h1: 'Compañeros de ruta', lead: 'Las personas con las que hemos bajado ríos: socios, colaboradores y compañeros de viaje. Entra en cada ficha para ver su mapa de tramos, su calendario y su cronología. Solo salen quienes han aceptado aparecer.',
-    body: '<div id="cp"><p class="loading">Cargando…</p></div>', script: '/js/companeros.js?v=8', extra: PODIUM_LINK,
+    body: '<div id="cp"><p class="loading">Cargando…</p></div>', script: '/js/companeros.js?v=9', extra: PODIUM_LINK,
   }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/app.css'), pic(9)).replace('</head>', '  <link rel="stylesheet" href="/css/companeros.css?v=2">\n</head>'))) n++;
   n += await buildCompanionPages({ publicDir, site, writeIfChanged });
   // Aportar una ruta (con o sin GPX, ficha editable). Se publica solo tras la validación en /admin/propuestas/.

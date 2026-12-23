@@ -53,9 +53,9 @@ const sha = async (s) => [...new Uint8Array(await crypto.subtle.digest('SHA-256'
 const clean = (s, max) => String(s || '').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').replace(/\s+\n/g, '\n').trim().slice(0, max);
 const now = () => new Date().toISOString();
 
-let ready = false;
+const ready = new WeakSet();
 async function schema(db) {
-  if (ready) return;
+  if (ready.has(db)) return;
   await db.batch([
     db.prepare('CREATE TABLE IF NOT EXISTS ratings (id INTEGER PRIMARY KEY AUTOINCREMENT, sid TEXT, cid TEXT, stars INTEGER, text TEXT, name TEXT, status TEXT, created TEXT, updated TEXT, ip TEXT, UNIQUE (sid, cid))'),
     db.prepare('CREATE TABLE IF NOT EXISTS votes (sid TEXT, cid TEXT, created TEXT, ip TEXT, PRIMARY KEY (sid, cid))'),
@@ -67,12 +67,13 @@ async function schema(db) {
   ]);
   await ensureDescents(db);
   await ensureHazards(db);
+  for (const c of ['feel', 'day']) try { await db.prepare(`ALTER TABLE ratings ADD COLUMN ${c} TEXT`).run(); } catch { /* ya existe */ }
   try { await db.prepare('ALTER TABLE corrections ADD COLUMN cid TEXT').run(); } catch { /* ya existe */ }
   for (const t of ['corrections', 'descents']) {
     await creditColumn(db, t);
     try { await db.prepare(`ALTER TABLE ${t} ADD COLUMN note TEXT`).run(); } catch { /* ya existe */ }
   }
-  ready = true;
+  ready.add(db);
 }
 
 /** Comprueba que el tramo existe y devuelve su nombre (desde el índice publicado). */
@@ -141,6 +142,8 @@ async function rate(request, env, db) {
   const ip = await ipHash(request);
   if (await limited(db, ip)) return json({ error: 'Demasiados envíos seguidos. Prueba dentro de un rato.' }, 429);
   const text = clean(b.text, 1000);
+  // «¿Cómo bajaba?»: ayuda a afinar el rango del tramo. No da gotas.
+  const feel = ['low', 'ok', 'high'].includes(b.feel) ? b.feel : null, day = /^\d{4}-\d{2}-\d{2}$/.test(b.day || '') ? b.day : null;
   const name = clean(b.name, 60).replace(/\n/g, ' ');
   const status = text ? 'pending' : 'ok';
   const hc = await identity(request, env, cid);
@@ -149,6 +152,7 @@ async function rate(request, env, db) {
   const keep = prev && prev.status === 'ok' && prev.text === text;
   await db.prepare('INSERT INTO ratings (sid, cid, stars, text, name, status, created, ip) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(sid, cid) DO UPDATE SET stars = excluded.stars, text = excluded.text, name = excluded.name, status = ?, updated = ?, ip = excluded.ip')
     .bind(b.sid, hc, stars, text, name, status, now(), ip, keep ? 'ok' : status, now()).run();
+  if (feel) await db.prepare('UPDATE ratings SET feel = ?, day = ? WHERE sid = ? AND cid = ?').bind(feel, day, b.sid, hc).run();
   if (text && !keep) {
     await notifyAdmins(db, { title: `Comentario nuevo · ${s.r}`, body: `${'★'.repeat(stars)} ${text.slice(0, 140)}`, url: '/admin/comunidad/' }).catch(() => {});
   }
@@ -274,6 +278,13 @@ async function companionProposal(request,env,db) {
   if(await limited(db,ip))return json({error:'Demasiados envíos seguidos. Prueba dentro de un rato.'},429);
   const cid=await identity(request,env,b.cid);
   if(!cid)return json({error:'Identificador no válido.'},400);
+  // El top 5 es de una cuenta: al aprobarlo se une a la ficha, y el equipo ve qué nombre tiene esa cuenta.
+  if(p.kind==='top5'){
+    const who=await whoami(request,env);
+    if(!who?.id)return json({error:'Entra en tu cuenta.'},401);
+    p.name=who.name||'';p.email='';
+    await db.prepare("DELETE FROM companion_proposals WHERE cid=? AND kind='top5' AND status='open'").bind(cid).run();
+  }
   // No proposal photo URLs are fetched by the server, nor are they sent to other visitors.
   await db.prepare("INSERT INTO companion_proposals (companion,label,kind,payload,text,name,email,status,created,ip,cid) VALUES (?,?,?,?,?,?,?,'open',?,?,?)").bind(p.id,c.name,p.kind,JSON.stringify(p.data),p.text,p.name,p.email,now(),ip,cid).run();
   await notifyAdmins(db,{title:`Propuesta de compañero · ${c.name}`,body:proposalKinds[p.kind],url:'/admin/comunidad/'}).catch(()=>{});
@@ -290,8 +301,8 @@ async function moderateCompanion(request,env,db,id) {
   if(!['done','rejected'].includes(status))return json({error:'Estado no válido.'},400);
   const proposal=await db.prepare("SELECT * FROM companion_proposals WHERE id=? AND status='open'").bind(id).first();
   if(!proposal)return json({error:'La propuesta ya se ha revisado o no existe.'},409);
-  const isLists=proposal.kind==='lists';
-  if(status==='rejected'||!(isLists||photoKinds.has(proposal.kind))){
+  const isLists=proposal.kind==='lists',isTop=proposal.kind==='top5';
+  if(status==='rejected'||!(isLists||isTop||photoKinds.has(proposal.kind))){
     const result = await db.prepare("UPDATE companion_proposals SET status=?,updated=? WHERE id=? AND status='open'").bind(status,now(),id).run();
     if (!result.meta.changes) return json({error:'La propuesta ya se ha revisado.'},409);
     return json({ok:true, notification: status==='done' ? await notifyCommunityAccepted(db,proposal.cid,'companion') : null});
@@ -303,11 +314,11 @@ async function moderateCompanion(request,env,db,id) {
   const decisions=await db.prepare("SELECT body FROM companions_admin WHERE key='decisions'").first();
   const decision=decisions?JSON.parse(decisions.body).comp?.[proposal.companion]:null;
   if(decision?.publish===false||decision?.deleted||decision?.mergeInto)return json({error:'La ficha tiene una retirada o fusión pendiente en el panel.'},409);
-  const key=(isLists?'lists:':'photo:')+proposal.companion;
+  const key=(isTop?'top5:':isLists?'lists:':'photo:')+proposal.companion;
   const prev=await db.prepare('SELECT body FROM companions_admin WHERE key=?').bind(key).first();
   const current=prev?JSON.parse(prev.body):{};
   let patch;
-  try{const data=JSON.parse(proposal.payload);patch=isLists?normalizeLists(data.lists):photoProposalPatch(proposal.kind,data,current)}catch(e){return json({error:e.message},409)}
+  try{const data=JSON.parse(proposal.payload);if(isTop&&!/^u:./.test(proposal.cid||''))throw Error('La propuesta no viene de una cuenta.');patch=isTop?{uid:proposal.cid.slice(2)}:isLists?normalizeLists(data.lists):photoProposalPatch(proposal.kind,data,current)}catch(e){return json({error:e.message},409)}
   const desired=JSON.stringify({...current,...patch}),updated=now();
   // Compare-and-swap to avoid losing edits made in the photo selector while moderating.
   // Both statements form a single atomic D1 batch; only close when the new photo state is persisted.

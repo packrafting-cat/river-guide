@@ -8,8 +8,8 @@ const api = (path, opts = {}) => request(`/api/community/${path}`, { ...opts, he
 let names = new Map();
 const date = (s) => (s || '').slice(0, 16).replace('T', ' ');
 const tramo = (sid) => { const s = names.get(sid); return `<b>${esc(s ? `${s.r} · ${s.s}` : sid)}</b>`; };
-const cpKinds={avatar:'Cambiar avatar','remove-avatar':'Quitar avatar','add-photo':'Añadir foto','remove-photo':'Retirar foto',noindex:'Excluir de buscadores',unpublish:'Retirar el perfil público',name:'Corregir nombre o alias',descent:'Corregir descensos o fechas',profile:'Completar la ficha (presentación y redes)',lists:'Publicar sus listas de ríos',other:'Otros ajustes'};
-const autoKinds=new Set(['avatar','add-photo','remove-avatar','remove-photo','lists']);
+const cpKinds={avatar:'Cambiar avatar','remove-avatar':'Quitar avatar','add-photo':'Añadir foto','remove-photo':'Retirar foto',noindex:'Excluir de buscadores',unpublish:'Retirar el perfil público',name:'Corregir nombre o alias',descent:'Corregir descensos o fechas',profile:'Completar la ficha (presentación y redes)',lists:'Publicar sus listas de ríos',top5:'Enseñar su top 5 en la ficha',other:'Otros ajustes'};
+const autoKinds=new Set(['avatar','add-photo','remove-avatar','remove-photo','lists','top5']);
 const https=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}};
 // «Completa tu ficha»: campos propuestos y fila lista para pegar en «Compañeros» (Qué aporta · … · Instagram · Web / blog · YouTube · Wikiloc).
 const PF=[['who','Quién lo envía'],['about','Presentación (→ Qué aporta)'],['zone','Dónde rema'],['boat','Packraft o kayak (→ Packrafts)'],['instagram','Instagram'],['web','Web / blog'],['youtube','YouTube'],['wikiloc','Wikiloc'],['strava','Strava (sin columna: va en notas)']];
@@ -26,7 +26,7 @@ function cpItem(c,closed=false){
  const p=c.payload?.photo, image=https(p?.url||c.payload?.url), source=https(p?.source);
  const automatic=autoKinds.has(c.kind);
  const isPrivacy=c.kind==='unpublish'||c.kind==='noindex';
- const note=c.kind==='noindex'?'La ficha ya tiene noindex. Confirma la preferencia del usuario.':c.kind==='lists'?'Comprueba que lo envía la propia persona. Al aprobar, estas listas sustituyen a las que haya en su ficha.':automatic?'Comprueba la identidad, el contenido de la foto y los permisos. Al aprobar se actualizará el selector y la ficha.':'Aplica primero el cambio solicitado en la hoja o en la configuración correspondiente (si hace falta, sincroniza) y marca como hecho.';
+ const note=c.kind==='noindex'?'La ficha ya tiene noindex. Confirma la preferencia del usuario.':c.kind==='top5'?'Comprueba que esa cuenta es de esta persona (arriba sale el nombre de la cuenta). Solo se aprueba una vez: después, sus cambios salen al momento.':c.kind==='lists'?'Comprueba que lo envía la propia persona. Al aprobar, estas listas sustituyen a las que haya en su ficha.':automatic?'Comprueba la identidad, el contenido de la foto y los permisos. Al aprobar se actualizará el selector y la ficha.':'Aplica primero el cambio solicitado en la hoja o en la configuración correspondiente (si hace falta, sincroniza) y marca como hecho.';
  return `<div class="item cp-proposal-item"><div class="meta"><span class="tag">Compañero</span><b>${esc(c.label)}</b> · ${esc(cpKinds[c.kind]||c.kind)} · ${date(c.date)}${closed?`<span class="tag ${c.status==='done'?'okk':'rej'}">${c.status==='done'?'✓ aprobada / hecha':'descartada'}</span>`:''}<a class="goto" href="/companeros/${encodeURIComponent(c.companion)}/" target="_blank" rel="noopener">Abrir perfil ↗</a></div>
  ${c.name||c.email?`<p class="meta">Propuesta por ${esc(c.name||'Sin nombre')}${c.email?` · <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:''}</p>`:''}
  ${c.text?`<p>${esc(c.text)}</p>`:''}
