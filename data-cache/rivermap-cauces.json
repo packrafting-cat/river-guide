@@ -1,0 +1,23 @@
+{
+ "rm-1062": {
+  "key": "b1ae03b708e4",
+  "status": "ok",
+  "km": 3.46,
+  "matched": true,
+  "at": "2026-12-23T09:44:14.621Z"
+ },
+ "rm-1206": {
+  "key": "2b3db413c553",
+  "status": "ok",
+  "km": 3.67,
+  "matched": true,
+  "at": "2026-12-23T09:44:20.312Z"
+ },
+ "rm-1402": {
+  "key": "429a2d313515",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 1,
+  "at": "2026-12-23T09:45:23.183Z"
+ }
+}
