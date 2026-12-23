@@ -29,6 +29,13 @@
     .foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 9px; }
     .foot select { width: auto; padding: 7px 8px; font-size: 16px; } .foot small { color: #52626d; flex: 1 1 150px; }
     .msg { padding: 9px 13px; border-radius: 6px; background: #dff1ee; margin: 0 0 12px; } .msg.err { background: #fbe3e0; }
+    #doc { background: #fff; border-radius: 6px; margin-bottom: 14px; }
+    #doc summary { position: sticky; top: 0; z-index: 1; background: #fff; border-radius: 6px; padding: 9px 14px; font-weight: 600; cursor: pointer; } #doc[open] summary { border-bottom: 1px solid #d5dee3; border-radius: 6px 6px 0 0; }
+    #doc summary small { color: #52626d; font-weight: 400; margin-left: 6px; }
+    .tools { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 12px 14px 0; } .tools a { padding: 9px 0; color: #0d4f6c; }
+    #md { padding: 4px 14px 14px; overflow-wrap: anywhere; } #md h2 { font-size: 24px; line-height: 1.2; margin: 14px 0 0; } #md h3 { font-size: 18px; margin: 22px 0 8px; } #md p { margin: 6px 0 0; } #md a { color: #0d4f6c; }
+    #md .checks { list-style: none; margin: 0; padding: 0; } #md .checks > li { position: relative; padding: 0 0 0 28px; margin: 0 0 10px; } #md li ul, #md li ol { margin: 4px 0 0; padding-left: 20px; }
+    #md .box { position: absolute; left: 0; top: 3px; width: 17px; height: 17px; border: 1.5px solid #6b7f8b; border-radius: 4px; font-size: 13px; line-height: 14px; text-align: center; } #md .x { color: #52626d; } #md .x .box { background: #237045; border-color: #237045; color: #fff; }
     .empty, .hint { color: #52626d; }
     dialog { width: min(620px, calc(100vw - 24px)); border: 0; border-radius: 10px; padding: 18px; color: inherit; } dialog::backdrop { background: #0b2230aa; }
     dialog h2 { margin: 0 0 12px; font-size: 18px; } dialog textarea { min-height: 170px; }
@@ -40,6 +47,11 @@
   <main>
     <p id="msg" class="msg" role="status" hidden></p>
     <div id="panel" hidden>
+      <details id="doc" open>
+        <summary>Documento <small id="count"></small></summary>
+        <div class="tools"><button type="button" id="copy2">Copiar en Markdown</button><a href="/api/backlog/md">Abrir como texto</a></div>
+        <div id="md"></div>
+      </details>
       <div class="bar"><button type="button" id="new" class="ok">Añadir tarea</button><input type="search" id="q" placeholder="Buscar tareas" aria-label="Buscar tareas"></div>
       <div class="tabs" id="tabs"></div>
       <div id="list"></div>
@@ -61,6 +73,6 @@
     <label>Texto<textarea id="text" placeholder="- [ ] **Título**: detalles"></textarea></label>
     <div class="acts"><button class="ok">Importar</button><button type="button" data-close>Cancelar</button></div>
   </form></dialog>
-  <script type="module" src="/admin/backlog/backlog.js?v=2"></script>
+  <script type="module" src="/admin/backlog/backlog.js?v=3"></script>
 </body>
 </html>

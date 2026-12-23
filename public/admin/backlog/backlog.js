@@ -1,5 +1,6 @@
 // Backlog compartido del equipo. Los datos solo llegan a quien ha entrado (session.js).
 import { api as request, gate, me } from '/admin/session.js?v=1';
+import { rich, toHtml, toMarkdown } from '/admin/backlog/markdown.js?v=1';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -22,22 +23,13 @@ async function api(path = '', method = 'GET', body) {
   return j;
 }
 
-// Texto seguro con enlaces: [texto](https://…), direcciones sueltas, **negrita** y `código`.
-function rich(s) {
-  const a = (u, t) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
-  return esc(s).split(/(\[[^\]\n]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s<]+|`[^`\n]+`)/).map((p) => {
-    const l = p.match(/^\[([^\]]+)\]\((.+)\)$/);
-    if (l) return a(l[2], l[1]);
-    if (/^https?:/.test(p)) { const end = p.match(/[.,;:)]*$/)[0], u = p.slice(0, p.length - end.length); return a(u, u) + end; }
-    if (/^`.+`$/.test(p)) return `<code>${p.slice(1, -1)}</code>`;
-    return p.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-  }).join('');
-}
 const inTab = (t, k) => (k === 'open' ? t.status !== 'done' : t.status === k);
 const options = (sel) => Object.entries(ST).map(([k, l]) => `<option value="${k}"${k === sel ? ' selected' : ''}>${l}</option>`).join('');
 const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 function render() {
+  $('#md').innerHTML = toHtml(toMarkdown(tasks));
+  $('#count').textContent = `${tasks.filter((t) => t.status !== 'done').length} abiertas`;
   $('#tabs').innerHTML = Object.entries(TABS).map(([k, l]) => `<button type="button" data-tab="${k}" aria-pressed="${k === tab}">${l} ${tasks.filter((t) => inTab(t, k)).length}</button>`).join('');
   const q = norm($('#q').value);
   const list = tasks.filter((t) => inTab(t, tab) && (!q || norm(`${t.title} ${t.body} ${t.owner}`).includes(q)))
@@ -104,11 +96,13 @@ $('#q').addEventListener('input', render);
 $('#new').addEventListener('click', () => open());
 $('#reload').addEventListener('click', () => { say(''); load(); });
 $('#me').addEventListener('click', askName);
-$('#copy').addEventListener('click', async () => {
-  const H = { doing: 'En curso', blocked: 'Bloqueado', todo: 'Pendiente', done: 'Hecho' };
-  const md = `# Backlog River Guide\n\n${ORDER.map((s) => { const l = tasks.filter((t) => t.status === s); return l.length ? `## ${H[s]}\n\n${l.map((t) => `- [${s === 'done' ? 'x' : ' '}] **${t.title}**${t.body ? `: ${t.body.replace(/\n+/g, '\n  ')}` : ''}${t.owner ? `\n  Responsable: ${t.owner}` : ''}`).join('\n')}\n` : ''; }).filter(Boolean).join('\n')}`;
-  try { await navigator.clipboard.writeText(md); say('Backlog copiado en Markdown.'); } catch { say('El navegador no ha dejado copiar.', true); }
-});
+const copy = async () => {
+  try { await navigator.clipboard.writeText(toMarkdown(tasks)); say('Backlog copiado en Markdown.'); } catch { say('El navegador no ha dejado copiar.', true); }
+};
+$('#copy').addEventListener('click', copy); $('#copy2').addEventListener('click', copy);
+// El documento sale desplegado; si alguien lo pliega, se recuerda en ese navegador.
+$('#doc').open = ls('rg-backlog-doc') !== 'plegado';
+$('#doc').addEventListener('toggle', () => put('rg-backlog-doc', $('#doc').open ? 'abierto' : 'plegado'));
 $('#imp').addEventListener('click', () => { $('#if').reset(); $('#ie').hidden = true; $('#import').showModal(); });
 $('#file').addEventListener('change', async (ev) => { const f = ev.target.files[0]; if (f) $('#text').value = await f.text(); });
 $('#if').addEventListener('submit', async (ev) => {
