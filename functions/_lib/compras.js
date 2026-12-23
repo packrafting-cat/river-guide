@@ -124,8 +124,11 @@ export function shortNames(people) {
   return Object.fromEntries(people.map((p) => [p.id, n.get(brief(p.name)) > 1 ? p.name : brief(p.name)]));
 }
 
-/** Lo que ve quien abre el enlace. Sin haber entrado: ni pedidos ni quién participa. */
-export async function guestView(db, buy, me) {
+/**
+ * Lo que ve quien abre el enlace. Sin haber entrado: ni pedidos ni quién participa.
+ * manage: 'admin' o 'mias' si quien mira gestiona la compra; ve todos los nombres y puede cambiar los pedidos desde la lista.
+ */
+export async function guestView(db, buy, me, manage = '') {
   const supplier = await db.prepare('SELECT name, web FROM buy_suppliers WHERE id = ?').bind(buy.supplier).first();
   const organizer = (await db.prepare('SELECT name FROM auth_users WHERE id = ?').bind(buy.organizer).first())?.name || 'Packrafting.cat';
   const people = (await db.prepare("SELECT id, companion, name, status, hidden, donate, keyhash FROM buy_members WHERE buy = ? AND status IN ('invited', 'joined') ORDER BY name COLLATE NOCASE").bind(buy.id).all()).results;
@@ -140,10 +143,10 @@ export async function guestView(db, buy, me) {
   // Lo que dona cada persona solo sale en sus propias cuentas.
   const { each, donated, ...totals } = accounts(results, buy, new Set(me.donate ? [me.id] : []));
   return {
-    ...out, totals: { ...totals, people: totals.people - (each[club] ? 1 : 0), club: !!each[club], disc: buy.disc, mine: each[me.id] || null },
+    ...out, ...(manage ? { manage } : {}), totals: { ...totals, people: totals.people - (each[club] ? 1 : 0), club: !!each[club], disc: buy.disc, mine: each[me.id] || null },
     items: results.map(({ member, ...x }) => {
-      const secret = member !== me.id && hidden.has(member);
-      return { ...x, mine: member === me.id, who: secret ? HIDDEN : names[member] || HIDDEN, avatar: secret ? '' : face[member] || '', ...(member === club ? { club: true } : {}) };
+      const secret = !manage && member !== me.id && hidden.has(member);
+      return { ...x, mine: member === me.id, who: secret ? HIDDEN : names[member] || HIDDEN, avatar: secret ? '' : face[member] || '', ...(member === club ? { club: true } : {}), ...(manage && hidden.has(member) ? { secret: true } : {}) };
     }),
   };
 }

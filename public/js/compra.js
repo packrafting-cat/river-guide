@@ -13,9 +13,9 @@ const slot = () => `rg-buy-${token}`;
 const getKey = () => { try { return localStorage.getItem(slot()) || memory; } catch { return memory; } };
 function setKey(k) { memory = k; try { if (k) localStorage.setItem(slot(), k); else localStorage.removeItem(slot()); } catch { /* sin almacenamiento */ } }
 
-async function call(path = '', method = 'GET', body) {
+async function call(path = '', method = 'GET', body, base = `p/${token}`) {
   const key = getKey();
-  const r = await fetch(`/api/compras/p/${token}${path}`, { method, cache: 'no-store', headers: { ...(key ? { 'x-buy-key': key } : {}), ...(body ? { 'content-type': 'application/json' } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) }).catch(() => null);
+  const r = await fetch(`/api/compras/${base}${path}`, { method, cache: 'no-store', headers: { ...(key ? { 'x-buy-key': key } : {}), ...(body ? { 'content-type': 'application/json' } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) }).catch(() => null);
   if (!r) throw new Error('No hay conexión. Vuelve a intentarlo.');
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(j.error || 'No se ha podido completar. Inténtalo más tarde.');
@@ -54,10 +54,12 @@ function face(x) {
   const anon = x.who === HIDDEN, letters = anon ? '?' : x.who.split(' ').filter((w) => /^\p{Lu}/u.test(w)).slice(0, 2).map((w) => w[0]).join('') || x.who[0].toUpperCase();
   return `<span class="bc-face" aria-hidden="true" style="background:${anon ? '#5b6b76' : COLORS[[...x.who].reduce((n, c) => n + c.codePointAt(0), 0) % COLORS.length]}">${esc(letters)}</span>`;
 }
-const person = (x) => `${face(x)}<span>${esc(x.who)}${x.mine ? '<span class="mine">Lo tuyo</span>' : x.club ? '<span class="mine">Asociación</span>' : ''}</span>`;
+const person = (x) => `${face(x)}<span>${esc(x.who)}${x.mine ? '<span class="mine">Lo tuyo</span>' : x.club ? '<span class="mine">Asociación</span>' : ''}${x.secret ? '<br><span class="bc-muted">No enseña su nombre a los demás</span>' : ''}</span>`;
+/** Cada persona cambia lo suyo mientras está abierta; quien organiza, todo y siempre, menos lo de la asociación. */
+const canEdit = (x) => !preview && (data.manage ? !x.club || data.manage === 'admin' : x.mine && data.buy.open);
 const line = (x) => `<tr${x.mine ? ' class="is-mine"' : ''}><td class="wide"><span class="bc-who">${person(x)}</span></td>
   <td><span class="bc-who phone">${person(x)}</span><b>${esc(x.what)}</b>${x.variant ? `<br>${esc(x.variant)}` : ''}${x.note ? `<br><span class="bc-muted">${esc(x.note)}</span>` : ''}${x.url ? `<br><a href="${esc(x.url)}" target="_blank" rel="noopener">Ver el producto ↗</a>` : ''}
-  ${x.mine && data.buy.open ? `<span class="bc-acts"><button type="button" class="btn" data-edit="${x.id}">Cambiar</button><button type="button" class="btn" data-del="${x.id}">Quitar</button></span>` : ''}</td>
+  ${canEdit(x) || (preview && x.mine) ? `<span class="bc-acts"><button type="button" class="btn" data-edit="${x.id}" aria-label="Cambiar ${esc(x.what)}, de ${esc(x.who)}">Cambiar</button><button type="button" class="btn" data-del="${x.id}" aria-label="Quitar ${esc(x.what)}, de ${esc(x.who)}">Quitar</button></span>` : ''}</td>
   <td class="num">${x.qty}</td><td class="num wide">${x.price == null ? '—' : euros(x.price)}</td>
   <td class="num">${x.price == null ? '<span class="bc-muted">Sin precio</span>' : `<b>${euros(x.price * x.qty)}</b>${x.qty > 1 ? `<small class="phone">${euros(x.price)} c/u</small>` : ''}`}</td></tr>`;
 
@@ -86,8 +88,9 @@ function progress(d) {
 
 function inside(d) {
   const x = editing && d.items.find((i) => i.id === editing);
-  return `${d.buy.open ? `<section class="bc-card" id="edit"><h2>${x ? 'Cambia tu pedido' : `${esc(d.me.name)}, ¿qué quieres pedir?`}</h2>${form(x || {})}</section>` : ''}
+  return `${d.buy.open || x ? `<section class="bc-card" id="edit"><h2>${x ? (x.mine ? 'Cambia tu pedido' : `Cambia el pedido de ${esc(x.who)}`) : `${esc(d.me.name)}, ¿qué quieres pedir?`}</h2>${form(x || {})}</section>` : ''}
   <section class="bc-card"><h2>Lo que se ha pedido</h2>
+    ${d.manage && !preview ? `<p class="bc-muted">Gestionas esta compra: puedes cambiar o quitar cualquier pedido, también cuando esté cerrada. <a href="${d.manage === 'admin' ? '/admin/compras/' : '/compras/'}">Ir al panel</a></p>` : ''}
     ${d.items.length ? `<table class="bc-table"><thead><tr><th scope="col" class="wide">Quién</th><th scope="col">Producto</th><th scope="col" class="num">Cant.</th><th scope="col" class="num wide">Precio</th><th scope="col" class="num">Importe</th></tr></thead><tbody>${d.items.map(line).join('')}</tbody></table>${sums(d.totals)}` : '<p>Todavía no hay nada. Puedes ser la primera persona en pedir.</p>'}</section>
   ${progress(d)}
   <section class="bc-card"><h2>Tus opciones</h2><p class="bc-muted">Has entrado como <b>${esc(d.me.name)}</b></p>
@@ -140,7 +143,7 @@ app.addEventListener('click', (e) => {
   else if ('reload' in v) run(async () => {}, '', b);
   else if ('stop' in v) { editing = null; note = null; paint(); }
   else if (v.edit) { editing = Number(v.edit); note = null; paint(); $('#edit').scrollIntoView({ block: 'center' }); $('#item [name=what]').focus({ preventScroll: true }); }
-  else if (v.del && confirm('¿Quitar este producto de tu pedido?')) run(async () => { await call(`/pedido/${v.del}`, 'DELETE'); if (editing === Number(v.del)) editing = null; }, 'Lo hemos quitado de la lista.', b);
+  else if (v.del && confirm(data.items.find((i) => i.id === Number(v.del)).mine ? '¿Quitar este producto de tu pedido?' : `¿Quitar este producto del pedido de ${data.items.find((i) => i.id === Number(v.del)).who}?`)) run(async () => { await call(`/pedido/${v.del}`, 'DELETE', undefined, data.manage); if (editing === Number(v.del)) editing = null; }, 'Lo hemos quitado de la lista.', b);
   else if ('leave' in v) run(async () => { await call('/salir', 'POST', {}); setKey(''); }, 'Elige tu nombre.', b);
 });
 app.addEventListener('submit', (e) => {
@@ -148,7 +151,7 @@ app.addEventListener('submit', (e) => {
   if (preview) return;
   const f = e.target, v = Object.fromEntries(new FormData(f)), b = $('button', f.querySelector('.bc-acts') || f);
   if (f.id === 'ask') run(async () => setKey((await call('/acceso', 'POST', v)).key), 'Hemos avisado a quien organiza la compra.', b);
-  else run(async () => { await call(`/pedido${f.dataset.id ? `/${f.dataset.id}` : ''}`, f.dataset.id ? 'PUT' : 'POST', { ...v, qty: Number(v.qty) }); editing = null; }, f.dataset.id ? 'Cambios guardados.' : 'Añadido a la lista.', b);
+  else run(async () => { await call(`/pedido${f.dataset.id ? `/${f.dataset.id}` : ''}`, f.dataset.id ? 'PUT' : 'POST', { ...v, qty: Number(v.qty) }, f.dataset.id ? data.manage : undefined); editing = null; }, f.dataset.id ? 'Cambios guardados.' : 'Añadido a la lista.', b);
 });
 app.addEventListener('change', async (e) => {
   if (!e.target.dataset.opt || preview) return;

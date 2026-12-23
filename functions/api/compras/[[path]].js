@@ -45,14 +45,17 @@ async function tell(db, buy, title, body) {
 }
 const done = (r, status = 200) => (r.error ? fail(r.error, r.status) : json({ ok: true, id: r.id }, status));
 
-async function guest(request, db, [token, what, id], body) {
+async function guest(request, env, db, [token, what, id], body) {
   const m = request.method;
   const buy = /^[\w-]{20,64}$/.test(token || '') && await db.prepare('SELECT * FROM buys WHERE token = ?').bind(token).first();
   if (!buy) return fail('Este enlace no funciona. Pide el nuevo a quien organiza la compra.', 404);
   if (buy.status === 'draft' || HELD.includes(buy.status)) return fail('Esta compra todavía no está abierta. Vuelve a probar cuando te avisen.', 403);
   const key = request.headers.get('x-buy-key') || '';
   const me = /^[\w-]{43}$/.test(key) ? await db.prepare('SELECT * FROM buy_members WHERE buy = ? AND keyhash = ?').bind(buy.id, await sha(key)).first() : null;
-  if (m === 'GET' && !what) return json(await guestView(db, buy, me));
+  if (m === 'GET' && !what) {
+    const who = await whoami(request, env); // quien organiza puede tener también su sesión abierta
+    return json(await guestView(db, buy, me, !who ? '' : canRole(who.role, 'compras') ? 'admin' : who.id && who.id === buy.organizer ? 'mias' : ''));
+  }
 
   if (m === 'POST' && (what === 'entrar' || what === 'acceso')) {
     if (me) return fail('Ya has dicho quién eres. Recarga la página.', 409);
@@ -228,7 +231,7 @@ export async function onRequest({ request, env, params }) {
       const who = await whoami(request, env);
       return who?.id ? await manage(request, db, who, false, rest, body) : fail('Entra en tu cuenta.', 401);
     }
-    if (area === 'p') return await guest(request, db, rest, body);
+    if (area === 'p') return await guest(request, env, db, rest, body);
     return fail('no encontrado', 404);
   } catch (e) { console.error('compras:', e?.message); return fail('No se ha podido completar. Inténtalo más tarde.', 500); }
 }

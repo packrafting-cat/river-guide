@@ -145,6 +145,7 @@ async function team() {
   sql.exec("INSERT INTO ref_honors VALUES ('soci', 'socio', '')");
   await ensureBuys({ ...env.DB }); // las compras sin organizador pasan a jefe
   const by = (id) => (path = '', method, body) => go(path, method, body, { cookie: cookie[id], origin: SITE });
+  by.cookie = cookie;
   return { ...x, by };
 }
 const plan = { supplier: 2, title: 'Palas', intro: 'Hola' };
@@ -262,6 +263,20 @@ test('productos para la asociación: solo los toca la administración y nadie pu
   assert.deepEqual([items[1].who, items[1].club, totals.people, totals.club, totals.total, totals.mine.shipping], ['Packrafting.cat', true, 1, true, 3400, 450]);
   assert.equal((await admin(`pedido/${item}`, 'DELETE')).s, 200);
   assert.equal((await ana()).j.totals.club, false);
+});
+test('quien organiza puede cambiar los pedidos de los demás desde la lista; los demás no', async () => {
+  const { by, admin, id, buy, token, as, enter, go } = await team(), ana = await enter('ana');
+  const item = (await ana('pedido', 'POST', { qty: 1, what: 'Bolsa' })).j.id;
+  await ana('yo', 'PUT', { hidden: true });
+  await admin(`compra/${id}`, 'PUT', { ...buy, organizer: 'soci', status: 'closed' });
+  const key = (await (async () => { await admin(`compra/${id}`, 'PUT', { ...buy, status: 'open' }); return as()('entrar', 'POST', { member: (await as()()).j.people.find((p) => p.name === 'Leo V.').id }); })()).j.key;
+  const view = async (who) => (await go(`p/${token}`, 'GET', undefined, { 'x-buy-key': key, ...(who ? { cookie: by.cookie[who] } : {}) })).j;
+  let v = await view('soci'); assert.deepEqual([v.manage, v.items[0].who, v.items[0].secret], ['mias', 'Ana R.', true]);
+  assert.equal((await view('jefe')).manage, 'admin');
+  for (const who of ['nadie', 'ed', null]) { v = await view(who); assert.equal(v.manage, undefined); assert.equal(v.items[0].who, 'Alguien del grupo'); }
+  assert.equal((await by('soci')(`mias/pedido/${item}`, 'PUT', { qty: 2, what: 'Bolsa', price: '9' })).s, 200);
+  assert.equal((await by('nadie')(`mias/pedido/${item}`, 'PUT', { qty: 5, what: 'x' })).s, 404);
+  assert.equal((await ana()).j.items[0].qty, 2);
 });
 test('avatares: solo de quien tiene ficha pública y enseña su nombre', async () => {
   const { env, enter } = await site(), { sql } = env.DB, url = 'https://img.example/ana.jpg';
