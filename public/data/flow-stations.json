@@ -478,6 +478,15 @@
   },
   {
     "src": "hubeau",
+    "id": "O519254001",
+    "name": "L’Aveyron à Villefranche-de-Rouergue [HE] · Vigicrues O519254001",
+    "url": "https://www.vigicrues.gouv.fr/station/O519254001",
+    "tramos": [
+      "aveyron-compolibat-villefranche-de-rouergue"
+    ]
+  },
+  {
+    "src": "hubeau",
     "id": "O560252001",
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/O560252001/fiche",

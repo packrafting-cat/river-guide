@@ -7215,6 +7215,19 @@
       "source": true,
       "gauge": false,
       "ranges": false
+    },
+    "aveyron-compolibat-villefranche-de-rouergue": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": false,
+      "grade": true,
+      "source": true,
+      "gauge": true,
+      "ranges": false
     }
   }
 }

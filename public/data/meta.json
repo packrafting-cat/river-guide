@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-23T07:19:27.233Z",
-  "sourceModified": "2026-12-22T22:22:04.843Z",
+  "generatedAt": "2026-12-23T07:56:22.717Z",
+  "sourceModified": "2026-12-23T07:51:42.005Z",
   "picksHash": "d7f994109354",
-  "version": "9ad6b762057cb624",
+  "version": "731dbc2c92eff55a",
   "counts": {
-    "sections": 555,
+    "sections": 556,
     "rivers": 214,
     "countries": 31,
     "km": 7033
@@ -564,6 +564,7 @@
     "drina-divlja-rijeka-aguas-abajo-foca": "48115f4f8f194512",
     "cehotina-vikoc-foca": "8d13ad138abb32ec",
     "sanica-sanica-donja-salesevici": "2c2f9ab480bc5e62",
-    "lago-verde": "6d2765a004a1f4d8"
+    "lago-verde": "6d2765a004a1f4d8",
+    "aveyron-compolibat-villefranche-de-rouergue": "df5ae607e178031b"
   }
 }
