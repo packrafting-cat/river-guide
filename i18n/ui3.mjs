@@ -1638,6 +1638,8 @@ export default [
   ["Más apartados", "More sections", "Més apartats", "Autres rubriques", "Altre sezioni"],
   ["Ver menos", "See less", "Mostra'n menys", "Voir moins", "Vedi meno"],
   ["Dispositivos y recuperación", "Devices and recovery", "Dispositius i recuperació", "Appareils et récupération", "Dispositivi e recupero"],
+  ["General", "Overall", "General", "Général", "Generale"],
+  ["Artículo en construcción", "Article in progress", "Article en construcció", "Article en construction", "Articolo in costruzione"],
 
   // Actividad y gotas por los push
   ["Rastreador", "Tracker", "Rastrejador", "Pisteur", "Esploratore di fiumi"],
@@ -1670,4 +1672,8 @@ export default [
   ["Quien administra la guía no compite.", "Whoever runs the guide does not compete.", "Qui administra la guia no competeix.", "La personne qui administre le guide ne participe pas.", "Chi amministra la guida non gareggia."],
   ["En el top se verán tus cifras y tu nombre en la guía:", "The top will show your figures and your name on the guide:", "Al top es veuran les teves xifres i el teu nom a la guia:", "Le top affichera vos chiffres et votre nom sur le guide :", "Nella classifica si vedranno le tue cifre e il tuo nome nella guida:"],
   ["Se borrará lo contado hasta ahora y perderás estas insignias. ¿Continuar?", "What has been counted so far will be deleted and you will lose these badges. Continue?", "S'esborrarà el que s'ha comptat fins ara i perdràs aquestes insígnies. Vols continuar?", "Ce qui a été compté jusqu'ici sera effacé et vous perdrez ces badges. Continuer ?", "Quanto contato finora sarà cancellato e perderai questi distintivi. Continuare?"],
+  ["Ocultar", "Hide", "Amaga", "Masquer", "Nascondi"],
+  ["Mostrar", "Show", "Mostra", "Afficher", "Mostra"],
+  ["Ocultar la cabecera en esta visita", "Hide the header for this visit", "Amaga la capçalera en aquesta visita", "Masquer l'en-tête pendant cette visite", "Nascondi l'intestazione per questa visita"],
+  ["Mostrar la cabecera", "Show the header", "Mostra la capçalera", "Afficher l'en-tête", "Mostra l'intestazione"],
 ];

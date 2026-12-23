@@ -13,12 +13,13 @@ const TOGGLE = '<button type="button" class="nav-toggle" aria-controls="mainnav"
 
 /**
  * Se ejecuta antes de pintar, con lo que guardó este navegador la última vez: idioma, sitio de cada cosa según el ancho,
- * cuenta (iniciales y foto) y campana (sin leer y push). js/cabecera.js, mensajes.js y push.js lo ponen al día después.
+ * cuenta (iniciales y foto), campana (sin leer y push) y cabecera azul plegada (js/portada.js). js/cabecera.js, mensajes.js y push.js lo ponen al día después.
  */
 function first() {
   try {
     const bar = document.querySelector('.topbar'), $ = (s) => bar.querySelector(s), get = (k) => localStorage.getItem(k);
     const lang = (location.pathname.match(/^\/(en|ca|fr|it)(\/|$)/) || [])[1], nav = $('.mainnav'), bell = $('.nav-bell');
+    if (sessionStorage.getItem('rg-portada') === '0') document.documentElement.classList.add('hero-min');
     if (lang && $('.lang-btn')) $('.lang-btn').textContent = '🌐 ' + lang.toUpperCase();
     if (!matchMedia('(min-width: 1641px)').matches) {
       ['.lang-sw', matchMedia('(min-width: 720px)').matches ? '' : '.nav-coffee'].forEach((s) => { if (s && $(s)) nav.append($(s)); });
