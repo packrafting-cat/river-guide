@@ -521,9 +521,10 @@ function riverPage(name, list, t, site, days = []) {
   const flowData = flowOrder.map((s) => ({ id: s.id, kind: s.kind, grade: s.grade || null, flow: s.flow || null, links: s.links?.rivermap ? { rivermap: s.links.rivermap } : null }));
   const nav = [['#tramos', 'Tramos'], ['#mapa', 'Mapa'], flowList.length && ['#caudal', 'Caudal ahora'], dates.length && ['#temporada', 'Temporada'], blogList.length && ['#blog', 'Blog'], mmList.length && ['#mymaps', 'My Maps'], (riverLinks.length || usedCols.length || stList.length) && ['#fuentes', 'Fuentes y medidores'], vids.length && ['#videos', 'Vídeos']].filter(Boolean);
 
+  const nRm = list.filter((s) => s.rivermap).length;
   return withMeta(t.head, {
     title: `${label} en packraft y kayak · The River Guide`,
-    desc: `${list.length} tramo${list.length > 1 ? 's' : ''} del río ${name} (${countries.join(', ')}) ${list.every((s) => s.rivermap) ? 'en The River Guide, con datos de RiverMap: dificultad, distancia y embarques.' : 'documentados por Packrafting.cat: dificultad, distancia, embarques y crónicas.'}`,
+    desc: `${list.length} tramo${list.length > 1 ? 's' : ''} del río ${name} (${countries.join(', ')}) ${nRm === list.length ? 'en The River Guide, con datos de RiverMap: dificultad, distancia y embarques.' : nRm ? 'en The River Guide, propios e importados de RiverMap: dificultad, distancia y embarques.' : 'documentados por Packrafting.cat: dificultad, distancia, embarques y crónicas.'}`,
     url, image: img ? ogImage(img, site) : `${site}/img/og-default.jpg`, noindex: !verified,
     extraHead: '\n  <link rel="stylesheet" href="/css/rio.css?v=1">',
   }) + `
@@ -533,6 +534,7 @@ function riverPage(name, list, t, site, days = []) {
       <h1>${esc(label)}</h1>
       <p class="lead">${countries.map((c) => `<a href="${countryHref(c)}">${esc(c)}</a>`).join(' · ')} · ${list.length} tramo${list.length > 1 ? 's' : ''}${km ? ` · ${fmtKm(km)} km` : ''}${bn ? ` · cuenca: <a href="${basinPath(bn)}">${esc(bn)}</a>` : ''}</p>
       ${chain ? `<p class="basin-chain">${esc(chain)}</p>` : ''}
+      ${nRm ? `<p class="place-rm">${RM_ICO} <span>${nRm === list.length ? 'Tramos importados de RiverMap, aún sin comprobar por nosotros.' : nRm === 1 ? 'Incluye 1 tramo importado de RiverMap' : `Incluye ${nRm} tramos importados de RiverMap`}</span></p>` : ''}
       <div class="cta"><a class="btn primary big" href="/?${new URLSearchParams({ q: name })}">Ver en el mapa</a>${riverBlog ? `<a class="btn big ghost" href="${esc(riverBlog.url)}" target="_blank" rel="noopener">📖 Artículo en el blog</a>` : ''}</div>
     </div></section>
     <div class="wrap idx">
@@ -832,10 +834,12 @@ function placePage(g, parent, t, site, extra = 0) {
 function placesIndexPage(groups, t, site, imported = [], extras = []) {
   const rm = importedByCountry(imported);
   const rmLine = (name) => (rm.has(name) ? `<p class="place-rm"><a href="${esc(importedMapHref(name))}">${RM_ICO} ${rmCount(rm.get(name).n)}</a></p>` : '');
-  const total = new Set(groups.flatMap((g) => g.list.map((s) => s.id))).size;
+  // Las mismas cifras que /guia/: tramos revisados, y los ríos frontera cuentan en sus dos países.
+  const own = [...new Map(groups.flatMap((g) => g.list.filter((s) => s.verified).map((s) => [s.id, s]))).values()], total = own.length;
+  const nCountries = new Set([...own.flatMap((s) => countryList(s.country, s.countries)), ...rm.keys()]).size;
   return withMeta(t.head, {
     title: 'Rutas de packraft y kayak por país y región · The River Guide',
-    desc: `${groups.length} países con ${total} tramos de packraft y kayak documentados por Packrafting.cat, agrupados por región: mapa, dificultad, distancia y crónicas.`,
+    desc: rm.size ? `${nCountries} países con ${thousands(total + imported.length)} tramos de packraft y kayak: ${total} documentados por Packrafting.cat y ${thousands(imported.length)} importados de RiverMap.` : `${nCountries} países con ${total} tramos de packraft y kayak documentados por Packrafting.cat, agrupados por región: mapa, dificultad, distancia y crónicas.`,
     url: `${site}/paises/`, image: `${site}/img/og-default.jpg`, noindex: false,
     extraHead: crumbsLd([['/guia/', 'Guía'], ['/paises/', 'Países']], site),
   }) + `
@@ -843,7 +847,7 @@ function placesIndexPage(groups, t, site, imported = [], extras = []) {
     <section class="hero-guide hero-index"><div class="wrap">
       <p class="eyebrow"><a href="/guia/">Guía</a></p>
       <h1>Países y regiones</h1>
-      <p class="lead">${groups.length} países · ${total} tramos. También por <a href="/cuencas/">cuencas hidrográficas</a> y en el <a href="/rios/">índice de ríos</a>.</p>
+      <p class="lead">${rm.size ? `<span>${nCountries} países.</span> <span>${thousands(total + imported.length)} tramos: ${total} de la guía y ${thousands(imported.length)} importados de RiverMap.</span> <span>También por</span>` : `${nCountries} países · ${total} tramos. También por`} <a href="/cuencas/">cuencas hidrográficas</a> y en el <a href="/rios/">índice de ríos</a>.</p>
     </div></section>
     <div class="wrap idx basin-index">
       ${groups.sort((a, b) => b.list.length - a.list.length || coll.compare(a.name, b.name)).map((g) => `<h2><a href="${g.path}">${esc(g.name)}</a> <small>${plural(g.list.length, 'tramo', 'tramos')}</small></h2>${rmLine(g.name)}${g.regions.size ? `<ul class="basin-cards">${[...g.regions.values()].sort((a, b) => b.list.length - a.list.length || coll.compare(a.name, b.name)).map((r) => `<li><a href="${r.path}"><b>${esc(r.name)}</b><small>${plural(r.list.length, 'tramo', 'tramos')}</small></a></li>`).join('')}</ul>` : ''}`).join('\n      ')}

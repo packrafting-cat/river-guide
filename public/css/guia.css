@@ -42,7 +42,8 @@
 .country-rm { display: flex; align-items: center; gap: 7px; padding: 9px 16px; font-size: 13px; color: var(--ink); text-decoration: none; }
 .country-rm:hover { text-decoration: underline; }
 .country-rm + ul { border-top: 1px solid var(--line); }
-.stats-rm { margin: 14px 0 0; font-size: 14px; color: #c9d9e1; }
+.hero-guide .lead a { color: inherit; }
+.stats dd small { display: block; font-size: 12px; font-weight: 500; color: #c9d9e1; }
 .rm-credit { margin-top: 14px; font-size: 13px; color: var(--muted); }
 .country ul { list-style: none; margin: 0; padding: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
 .country li a { display: inline-block; font-size: 13px; padding: 5px 10px; border-radius: 999px; background: var(--bg); color: var(--ink); text-decoration: none; }
