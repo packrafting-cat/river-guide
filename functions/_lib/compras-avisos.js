@@ -84,7 +84,7 @@ export function newsText(title, rows) {
 const people = (n) => `${n} ${n === 1 ? 'persona' : 'personas'}`;
 const hour = (d) => Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', hourCycle: 'h23' }).format(d));
 
-/** Lo que va con reloj. Lo llama mensajes-programados.yml cada cuarto de hora; de noche espera a las nueve. */
+/** Lo que va con reloj. Lo llaman las visitas a la guía (buyVisit) y, sin visitas, mensajes-programados.yml; de noche espera a las nueve. */
 export const buyTick = quietly(async (db, now = new Date()) => {
   if (hour(now) < 9 || hour(now) >= 21) return;
   await ensureBuys(db);
@@ -117,3 +117,11 @@ export const buyTick = quietly(async (db, now = new Date()) => {
     }
   }
 });
+
+const looked = new WeakMap();
+/** Con cada visita, como mucho una vez cada cinco minutos por servidor. Si coinciden dos, buyTick no repite avisos. */
+export async function buyVisit(db, now = new Date()) {
+  if (now - (looked.get(db) || 0) < 3e5) return;
+  looked.set(db, +now);
+  await buyTick(db, now);
+}

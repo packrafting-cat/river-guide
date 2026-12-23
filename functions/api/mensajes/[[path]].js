@@ -18,7 +18,7 @@
 import { allowed, deny, whoami } from '../../_lib/auth.js';
 import { browserId } from '../../_lib/accounts.js';
 import { PUSH_KINDS, deviceId, markSeen, mine } from '../../_lib/avisos.js';
-import { buyTick } from '../../_lib/compras-avisos.js';
+import { buyTick, buyVisit } from '../../_lib/compras-avisos.js';
 import { ensureMensajes, stamp, today } from '../../_lib/mensajes.js';
 import { getImg, hasImg, isImg, saveImg, sweepImgs } from '../../_lib/mensajes-img.js';
 import { pushTo, saveMessage, schema } from '../../_lib/push.js';
@@ -135,8 +135,8 @@ export async function onRequest({ request, env, params, waitUntil }) {
   }
   if (open) {
     const now = stamp(), day = now.slice(0, 10);
-    // Los push programados salen con la primera visita que llega a su hora (y, sin visitas, con mensajes-programados.yml).
-    waitUntil?.(sendDue(db).catch((e) => console.log('push programado:', e.message)));
+    // Los push programados y los avisos de compras salen con la primera visita que llega a su hora (y, sin visitas, con mensajes-programados.yml).
+    waitUntil?.(sendDue(db).catch((e) => console.log('push programado:', e.message)).then(() => buyVisit(db)));
     const { results } = await db.prepare("SELECT * FROM mensajes WHERE status = 'published' AND starts || 'T' || COALESCE(NULLIF(hour, ''), '00:00') <= ? AND ends >= date(?, '-1 year') ORDER BY starts DESC, hour DESC, id DESC LIMIT 90").bind(now, day).all();
     // Cinco minutos en el navegador: lo pide cada página que se abre.
     return json({ messages: results.map(parse).map((m) => ({ id: m.id, kind: m.kind, title: m.title, body: m.body, url: m.url, cta: m.cta, tr: m.tr, date: m.starts, live: isLive(m, now), pop: m.mode === 'flotante', ...(m.img && { img: { src: `/api/mensajes/imagen/${m.img}`, r: m.crop.r, alt: m.alt } }) })) }, 200, 'public, max-age=300');

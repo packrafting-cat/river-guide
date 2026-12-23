@@ -3,9 +3,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { onRequest } from '../functions/api/compras/[[path]].js';
+import { onRequest as messages } from '../functions/api/mensajes/[[path]].js';
 import { ensureBuys, shortNames, today, webUrl } from '../functions/_lib/compras.js';
 import { ensureAuth, openSession } from '../functions/_lib/auth.js';
-import { buyTick } from '../functions/_lib/compras-avisos.js';
+import { buyTick, buyVisit } from '../functions/_lib/compras-avisos.js';
 import { mine } from '../functions/_lib/avisos.js';
 import { schema as pushSchema } from '../functions/_lib/push.js';
 import { deleteAccount } from '../functions/_lib/accounts.js';
@@ -443,4 +444,19 @@ test('avisos: si el proveedor de push falla, el pedido se guarda igual; al borra
   for (const q of EMAIL_TABLES) env.DB.sql.exec(q);
   await deleteAccount(env.DB, 'ana');
   assert.equal(env.DB.sql.prepare("SELECT COUNT(*) AS n FROM buy_members WHERE uid = 'ana'").get().n, 0);
+});
+
+test('avisos: una visita a la guía lanza los que van con reloj, sin repetirlos aunque coincidan varias', async (t) => {
+  const { env, as, bell, at, sent } = await noticed(t), ana = await as('ana');
+  await ana('pedido', 'POST', { qty: 1, what: 'Bolsa' }); later(env, 1);
+  const visit = async () => { const run = []; const r = await messages({ env, params: { path: [] }, request: new Request(`${SITE}/api/mensajes`), waitUntil: (p) => run.push(p) }); assert.equal(r.status, 200); await Promise.all(run); };
+  await visit(); // a la hora real: de noche no sale
+  await Promise.all([buyVisit({ ...env.DB }, at('11:00')), buyVisit({ ...env.DB }, at('11:00'))]);
+  await buyVisit({ ...env.DB }, at('11:10'));
+  assert.deepEqual([(await bell('olga')).length, sent.length], [1, 1]);
+  await ana('pedido', 'POST', { qty: 1, what: 'Pala' }); later(env, 1);
+  const db = { ...env.DB }; await buyVisit(db, at('12:00')); assert.equal((await bell('olga')).length, 2);
+  await ana('pedido', 'POST', { qty: 1, what: 'Casco' }); later(env, 1);
+  await buyVisit(db, at('12:04')); assert.equal((await bell('olga')).length, 2, 'antes de cinco minutos no se vuelve a mirar');
+  await buyVisit(db, at('12:05')); assert.equal((await bell('olga')).length, 3);
 });
