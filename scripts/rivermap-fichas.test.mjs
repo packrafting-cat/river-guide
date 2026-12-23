@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { asRutas, endsOf, ownText } from './rivermap-layer.mjs';
 import { riverMapNote } from '../public/js/tramo-info.js';
 import { CONFIG, isRm } from '../public/js/config.js';
@@ -43,9 +44,12 @@ test('los créditos citan RiverMap y la licencia ODbL', () => {
 });
 
 test('en un tramo de RiverMap no se ofrece editar la ficha ni pedir el artículo', async () => {
-  globalThis.localStorage ||= { getItem: () => null, setItem() {} };
-  const { communityBar } = await import('../public/js/comunidad.js');
-  const rm = communityBar({ id: 'rm-7', flow: {}, links: {} }), own = communityBar({ id: 'ara-x', flow: {}, links: {} });
+  // comunidad.js es del navegador: se prueba solo la botonera, con lo mínimo de su entorno.
+  const src = await readFile(new URL('../public/js/comunidad.js', import.meta.url), 'utf8');
+  const body = src.match(/export function communityBar\(d\) \{[\s\S]*?\n\}/)[0].replace('export ', '');
+  const bar = new Function('favorites', 'wishlist', 'esc', 'goLabel', 'flowWatchable', 'published', `${body}; return communityBar;`)(
+    () => new Set(), () => new Set(), String, () => '', () => false, () => false);
+  const rm = bar({ id: 'rm-7' }), own = bar({ id: 'ara-x' });
   assert.doesNotMatch(rm, /\/editar\/|data-want/); assert.match(rm, /data-fix/);
   assert.match(own, /\/editar\//); assert.match(own, /data-want/);
 });
