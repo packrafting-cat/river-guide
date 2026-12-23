@@ -33,14 +33,14 @@ function fakeSheet(name, values) {
   };
   return sh;
 }
-async function runScript(call, sheets) {
+async function runScript(call, sheets, log = []) {
   // UrlFetchApp es síncrono: se piden antes las respuestas y se guardan los acuses.
-  const orders = await call('export'); let served = false; const acks = [];
+  const orders = await call('export'), summary = await call('summary'); let served = false; const acks = [];
   const ss = { getSheetByName: (n) => sheets.find((s) => s.name === n) || null, getNumSheets: () => sheets.length, insertSheet: (n) => { const s = fakeSheet(n, []); sheets.push(s); return s; } };
   const res = (o) => ({ getResponseCode: () => 200, getContentText: () => JSON.stringify(o) });
-  const ctx = vm.createContext({ console, LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock() {} }) }, SpreadsheetApp: { getActiveSpreadsheet: () => ss, flush() {} },
+  const ctx = vm.createContext({ console: { log: (m) => log.push(m) }, LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock() {} }) }, SpreadsheetApp: { getActiveSpreadsheet: () => ss, flush() {} },
     PropertiesService: { getScriptProperties: () => ({ getProperty: () => TOKEN }) },
-    UrlFetchApp: { fetch: (u, o) => { if (u.endsWith('/ack')) { acks.push(JSON.parse(o.payload)); return res({ ok: true }); } if (served) return res({ orders: [], more: false }); served = true; return res({ orders: orders.orders, more: false }); } } });
+    UrlFetchApp: { fetch: (u, o) => { if (u.endsWith('/ack')) { acks.push(JSON.parse(o.payload)); return res({ ok: true }); } if (u.endsWith('/summary')) return res(summary); if (served) return res({ orders: [], more: false }); served = true; return res({ orders: orders.orders, more: false }); } } });
   vm.runInContext(readFileSync(new URL('./apps-script/importar-rivermap.gs', import.meta.url), 'utf8'), ctx);
   vm.runInContext('importarRiverMap()', ctx);
   for (const a of acks) await call('ack', a);
@@ -120,4 +120,14 @@ test('capa: sin unidades no hay números; sin coordenadas o Publicar = n no sale
   assert.equal(riverMapSection(row).flow, null); assert.equal(riverMapSection({ ...row, Unidades: 'cm' }).flow.min, 5);
   assert.deepEqual(riverMapSection(row).p, [42.5, 1.5]);
   assert.equal(riverMapSection({ ...row, Latitud: '' }), null); assert.equal(riverMapSection({ ...row, Publicar: 'n' }), null);
+});
+test('el registro cuenta cómo va: pendientes, tanda, filas y resumen', async () => {
+  const call = client(d1()), sheets = [], log = [];
+  await call('', { items: [item(1), item(2)] });
+  await runScript(call, sheets, log);
+  const text = log.join('\n');
+  assert.match(text, /2 tramos pendientes/); assert.match(text, /Tanda 1: 2 tramos/); assert.match(text, /2 filas nuevas, 0 actualizadas/);
+  assert.match(text, /2 hechos, quedan 0/); assert.match(text, /Terminado: 2 tramos/);
+  const again = []; await runScript(call, sheets, again);
+  assert.deepEqual(again, ['No hay nada pendiente.']);
 });
