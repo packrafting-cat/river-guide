@@ -21,7 +21,8 @@
  */
 import { cleanCredit, creditColumn } from '../../_lib/credits.js';
 import { allowed, deny } from '../../_lib/auth.js';
-import { identity, proposalOwner } from '../../_lib/accounts.js';
+import { identity, proposalOwner, signupOpen } from '../../_lib/accounts.js';
+import { settle, sectionReader } from '../../_lib/awards.js';
 import { normalizeDescent, ensureDescents } from '../../_lib/descents.js';
 import { notifyAdmins, schema, saveMessage, pushTo } from '../../_lib/push.js';
 import { parseGpx, simplifyPts, trackName } from '../../_lib/gpxlib.js';
@@ -85,8 +86,8 @@ async function queueDescent(db, p, sid) {
   await ensureDescents(db);
   if ((await db.prepare('SELECT id FROM descents WHERE data LIKE ?').bind(`{"proposal":${p.id},%`).first())) return false;
   if (d.extra.flow) d.extra.flow.src = 'own';
-  await db.prepare("INSERT INTO descents (sid, date, companions, albums, data, status, created) VALUES (?, ?, ?, ?, ?, 'open', ?)")
-    .bind(sid, d.date, JSON.stringify(d.companions), JSON.stringify(d.albums), JSON.stringify({ proposal: p.id, by: p.name || '', ...d.extra }), now()).run();
+  await db.prepare("INSERT INTO descents (sid, date, companions, albums, data, status, created, cid) VALUES (?, ?, ?, ?, ?, 'open', ?, ?)")
+    .bind(sid, d.date, JSON.stringify(d.companions), JSON.stringify(d.albums), JSON.stringify({ proposal: p.id, by: p.name || '', ...d.extra }), now(), p.cid || null).run();
   return true;
 }
 function cleanFields(f) {
@@ -374,7 +375,7 @@ export async function onRequest({ request, env, params }) {
     if (no) return no;
     const b = await request.json().catch(() => ({}));
     if (!STATUSES.includes(b.status)) return json({ error: 'Estado no válido' }, 400);
-    const previous = await db.prepare('SELECT id, status, kind, name, fields FROM proposals WHERE id = ?').bind(id).first();
+    const previous = await db.prepare('SELECT id, status, kind, name, fields, cid FROM proposals WHERE id = ?').bind(id).first();
     if (!previous) return json({ error: 'No existe' }, 404);
     const changed = await db.prepare('UPDATE proposals SET status = ?, note = ?, updated = ? WHERE id = ? AND status = ?')
       .bind(b.status, String(b.note || '').slice(0, 1000) || null, now(), id, previous.status).run();
@@ -398,13 +399,17 @@ export async function onRequest({ request, env, params }) {
       } catch { notification = { error: true }; }
     }
     const descent = b.status === 'imported' && previous.status !== 'imported' && !b.ours ? await queueDescent(db, previous, b.sid).catch(() => false) : false;
-    return json({ ok: true, notification, descent });
+    if (b.status === 'imported' && /^[a-z0-9-]{1,140}$/.test(b.sid || '')) await db.prepare('UPDATE proposals SET sid = ? WHERE id = ? AND sid IS NULL').bind(b.sid, id).run();
+    let gotas = 0;
+    try { gotas = await settle(db, 'proposal', id, b.status, sectionReader(env, request), { live: signupOpen(request, env) }); } catch (e) { console.error('gotas:', e?.message); gotas = null; }
+    return json({ ok: true, notification, descent, gotas });
   }
 
   if (m === 'DELETE') {
     const no = await deny(request, env, 'propuestas');
     if (no) return no;
     await schema(db);
+    await settle(db, 'proposal', id, 'rejected', null).catch(() => {});
     await db.batch([db.prepare('DELETE FROM proposals WHERE id = ?').bind(id), db.prepare('DELETE FROM gpx WHERE wid = ?').bind(`p${id}`), db.prepare('DELETE FROM proposal_subs WHERE proposal_id = ?').bind(id)]);
     return json({ ok: true });
   }

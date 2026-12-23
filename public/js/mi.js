@@ -7,6 +7,7 @@ import { cid, favorites, toggleFav, wishlist, toggleGo } from './comunidad.js?v=
 import { pushState, setFollow } from './push.js?v=3';
 import { getMe, setMe, descentsOf } from './me.js';
 import { loadAccount, mountAccount } from './cuenta.js?v=1';
+import { gotasHtml } from './gotas.js?v=1';
 import { HAZARD } from './hazards.js?v=1';
 import { profileWizard } from './companion-wizard.js';
 
@@ -144,6 +145,7 @@ async function render() {
   await loadImages([...new Set([...favs, ...gos, ...follows, ...r.map((x) => x.sid), ...v.map((x) => x.sid), ...c.map((x) => x.sid), ...ds.map(x => x.sid), ...hz.map((x) => x.sid)])].slice(0, 120));
   $('#mi').innerHTML = `
     <section class="mi-me" id="cuenta"></section>
+    ${gotasHtml(mine.gotas, mine.badges, (id) => { const s = index.get(id); return s ? `${s.r} · ${s.s}` : id; })}
     ${meSection()}
     <section class="mi-sec" id="avisos"><h2>🔔 Avisos de mis propuestas</h2><div id="mi-notices"></div></section>
     <div class="mi-stats">

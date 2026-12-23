@@ -11,7 +11,7 @@
  *   GET  /api/community/descents           → todos los aprobados, para la sincronización: { descents: [{ sid, d, p: [ids públicos], po }] }
  *   GET  /api/community/descents/<id>      → { descents: [{ d, crew: [{ n, id }], others, albums, time?, flow?, feel?, notes?, portage?, portages?, hazards?, minutes?, craft? }] } (solo aprobados)
  *   POST /api/community/descent            → { sid, date | unknown, time?, companions?, albums?, flow?, feel?, notes?, portage?, portages?, hazards?, minutes?, craft?, cid?, web? }
- *   GET  /api/community/credits/<id>       → { credits: [{ name, kinds }] } a quién dar las gracias en la ficha (solo aprobado)
+ *   GET  /api/community/credits/<id>       → { credits: [{ name, kinds, badges? }] } a quién dar las gracias en la ficha (solo aprobado)
  *   POST /api/community/hazard             → { sid, cid, kind, place, day, text?, credit? } aviso de peligro: se publica al momento como «sin confirmar»
  *   GET  /api/community/hazards/<id>       → { hazards: [{ kind, place, text, day, confirmed }] }
  *   GET  /api/community/mine?cid=          → valoraciones, votos y correcciones de ese navegador
@@ -20,7 +20,7 @@
  *   GET  /api/community/admin/new?since=   → correcciones y comentarios creados después de «since»
  *   POST /api/community/admin/comment/<n>  → { status: 'ok' | 'rejected' }
  *   POST /api/community/admin/descent/<n>  → { status: 'open' | 'ok' | 'rejected' }
- *   POST /api/community/admin/correction/<n> → { status: 'open' | 'done' | 'rejected' }
+ *   POST /api/community/admin/correction/<n> → { status: 'open' | 'done' | 'rejected', cat?: 'correction' | 'range' | 'gpx' } cat: por qué dato se dan gotas
  *        descent y correction aceptan «note» al descartar: el motivo, que su autor ve en Mi guía
  *   POST /api/community/admin/hazard/<n>   → { status: 'open' | 'ok' | 'gone' | 'rejected', note? }
  *   POST /api/community/admin/credit/<correction|descent|proposal|hazard>/<n> → { credit } cambia o quita el agradecimiento
@@ -34,7 +34,8 @@ import { noticePreference, notifyCommunityAccepted } from '../../_lib/community-
 import { cleanCredit, creditColumn, creditKinds, setCredit, tramoCredits } from '../../_lib/credits.js';
 import { notifyAdmins } from '../../_lib/push.js';
 import { deny, whoami } from '../../_lib/auth.js';
-import { identity, browserId, accountId, countOf, proposalOwner } from '../../_lib/accounts.js';
+import { identity, browserId, accountId, countOf, proposalOwner, signupOpen } from '../../_lib/accounts.js';
+import { settle, awardsOf, catchUp, balance, badgesOf, sectionReader } from '../../_lib/awards.js';
 import { ensureHazards, normalizeHazard, addHazard, publicHazards, hazardList, HAZARD_STATUSES } from '../../_lib/hazards.js';
 import { normalizeDescent, resolveFlow, ensureDescents, nameKey } from '../../_lib/descents.js';
 import { normalizeLists } from '../../_lib/companion-lists.js';
@@ -362,6 +363,12 @@ async function coverImage(db,id,admin=false){
   if(!row||!row.jpeg||(!admin&&row.status!=='ok'))return json({error:'Foto no disponible.'},404);
   return new Response(Uint8Array.from(atob(row.jpeg),c=>c.charCodeAt(0)),{headers:{'content-type':'image/jpeg','cache-control':'no-store','x-content-type-options':'nosniff'}});
 }
+/** Da o quita las gotas de una aportación tras cambiar su estado. Un fallo aquí no deshace la moderación: se avisa en la respuesta. */
+async function award(request, env, db, kind, id, status, cat) {
+  try { return { gotas: await settle(db, kind, id, status, sectionReader(env, request), { live: signupOpen(request, env), cat }) }; }
+  catch (e) { console.error('gotas:', e?.message); return { awardError: true }; }
+}
+
 async function moderateCover(request,env,db,id){
   const {status}=await body(request);
   if(!['ok','rejected'].includes(status))return json({error:'Estado no válido.'},400);
@@ -369,7 +376,7 @@ async function moderateCover(request,env,db,id){
   if(!proposal||!['open','ok'].includes(proposal.status)||status==='ok'&&proposal.status!=='open')return json({error:'La propuesta ya se ha revisado o no existe.'},409);
   if(status==='rejected'){
     await db.prepare("UPDATE cover_proposals SET status='rejected',updated=? WHERE id=? AND status IN ('open','ok')").bind(now(),id).run();
-    return json({ok:true});
+    return json({ok:true,...await award(request,env,db,'cover',id,status)});
   }
   if(!await resolveCoverTarget(env,request,proposal.target))return json({error:'El evento o expedición ya no es público.'},409);
   // Una aprobación sustituye la anterior de forma atómica; la foto antigua queda en el histórico privado.
@@ -378,7 +385,7 @@ async function moderateCover(request,env,db,id){
     db.prepare("UPDATE cover_proposals SET status='ok',updated=? WHERE id=? AND status='open'").bind(now(),id)
   ]);
   if(!changed[1]?.meta?.changes)return json({error:'La propuesta cambió mientras la revisabas.'},409);
-  return json({ok:true, notification:await notifyCommunityAccepted(db,proposal.cid,'cover')});
+  return json({ok:true, ...await award(request,env,db,'cover',id,status), notification:await notifyCommunityAccepted(db,proposal.cid,'cover')});
 }
 
 /** Aportaciones de la cuenta o, sin sesión, de este navegador (identificado por su cid). unlinked: las de este navegador que no están en la cuenta. */
@@ -397,6 +404,10 @@ async function mine(request, env, db) {
   const account = {};
   if (who?.id) {
     await proposalOwner(db);
+    await catchUp(db, hc, sectionReader(env, request));
+    const rows = (await awardsOf(db, [hc]))[hc], b = balance(rows);
+    account.gotas = { ...b, history: b.history.slice(0, 100) };
+    account.badges = badgesOf(rows);
     account.unlinked = await countOf(db, await browserId(cid));
     account.proposals = (await db.prepare("SELECT id, status, kind, sid, fields, created AS date FROM proposals WHERE cid = ? ORDER BY id DESC LIMIT 100").bind(hc).all().catch(() => ({ results: [] }))).results.map(({ fields, ...x }) => {
       let f = {}; try { f = JSON.parse(fields) || {}; } catch { /* nada */ }
@@ -448,7 +459,7 @@ async function admin(request, env, db, route) {
     if (row.status === status) return json({ ok: true });
     const r = await db.prepare('UPDATE hazards SET status = ?, note = ?, updated = ? WHERE id = ? AND status = ?').bind(status, reason(status, note), now(), id, row.status).run();
     if (!r.meta.changes) return json({ error: 'El estado ha cambiado.' }, 409);
-    return json({ ok: true, notification: status === 'ok' && row.status === 'open' ? await notifyCommunityAccepted(db, row.cid, 'hazard') : null });
+    return json({ ok: true, ...await award(request, env, db, 'hazard', id, status), notification: status === 'ok' && row.status === 'open' ? await notifyCommunityAccepted(db, row.cid, 'hazard') : null });
   }
   const ds = route.match(/^admin\/descent\/(\d+)$/);
   if (request.method === 'POST' && ds) {
@@ -460,11 +471,11 @@ async function admin(request, env, db, route) {
     if (row.status===status) return json({ok:true});
     const result = await db.prepare('UPDATE descents SET status=?,updated=?,note=? WHERE id=? AND status=?').bind(status,now(),reason(status,note),id,row.status).run();
     if (!result.meta.changes) return json({error:'El estado ha cambiado.'},409);
-    return json({ok:true, notification:status==='ok' ? await notifyCommunityAccepted(db,row.cid,'descent') : null});
+    return json({ok:true, ...await award(request,env,db,'descent',id,status), notification:status==='ok' ? await notifyCommunityAccepted(db,row.cid,'descent') : null});
   }
   const m = route.match(/^admin\/(comment|correction)\/(\d+)$/);
   if (request.method === 'POST' && m) {
-    const { status, note } = await body(request);
+    const { status, note, cat } = await body(request);
     const allowed = m[1] === 'comment' ? ['ok', 'rejected', 'pending'] : ['open', 'done', 'rejected'];
     if (!allowed.includes(status)) return json({ error: 'estado no válido' }, 400);
     const table = m[1] === 'comment' ? 'ratings' : 'corrections';
@@ -476,7 +487,7 @@ async function admin(request, env, db, route) {
       ? db.prepare('UPDATE corrections SET status=?,note=? WHERE id=? AND status=?').bind(status,reason(status,note),id,row.status)
       : db.prepare('UPDATE ratings SET status=? WHERE id=? AND status=?').bind(status,id,row.status)).run();
     if (!result.meta.changes) return json({error:'El estado ha cambiado.'},409);
-    return json({ok:true, notification: m[1]==='correction' && status==='done' ? await notifyCommunityAccepted(db,row.cid,'correction') : null});
+    return json({ok:true, ...(m[1]==='correction' ? await award(request,env,db,'correction',id,status,cat) : {}), notification: m[1]==='correction' && status==='done' ? await notifyCommunityAccepted(db,row.cid,'correction') : null});
   }
   return json({ error: 'no encontrado' }, 404);
 }
@@ -502,7 +513,7 @@ export async function onRequest({ request, env, params }) {
     if (m === 'GET' && route.startsWith('descents/')) return publicDescents(request, env, db, route.slice(9));
     if (m === 'GET' && route.startsWith('credits/')) {
       const sid = route.slice(8);
-      return SID.test(sid) ? json({ credits: await tramoCredits(db, sid) }, 200, { 'cache-control': 'public, max-age=60' }) : json({ error: 'tramo no válido' }, 400);
+      return SID.test(sid) ? json({ credits: await tramoCredits(db, sid, signupOpen(request, env)) }, 200, { 'cache-control': 'public, max-age=60' }) : json({ error: 'tramo no válido' }, 400);
     }
     if (m === 'GET' && route.startsWith('hazards/')) {
       const sid = route.slice(8);

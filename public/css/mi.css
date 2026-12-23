@@ -41,3 +41,15 @@
 .ac-dev { list-style: none; margin: 0; padding: 0; }
 .ac-dev li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 [data-url] { display: grid; gap: 8px; } [data-url][hidden] { display: none; }
+
+/* /mi/ · gotas e insignias */
+.gt-total b { font-size: 34px; } .gt-total { margin: 4px 0; }
+#gotas summary { cursor: pointer; padding: 8px 0; }
+.gt-list { list-style: none; margin: 0; padding: 0; }
+.gt-list li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.gt-list li > b { white-space: nowrap; }
+.mi-me .gt-h { margin-top: 22px; }
+.bd-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.bd-list li { display: flex; gap: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.bd-list .bd-icon { font-size: 26px; line-height: 1.2; }
+.bd-list li.is-off .bd-icon { filter: grayscale(1); opacity: .5; }
