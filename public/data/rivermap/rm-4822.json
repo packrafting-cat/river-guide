@@ -85,7 +85,7 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "rivermap": "https://rivermap.org/map/?inf=4822",
+    "rivermap": "https://rivermap.org/hinweise.php?id=4822",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8fd38e08-ed59-5bef-a6f5-5b7098c3cd83.H"
   },
   "countries": [

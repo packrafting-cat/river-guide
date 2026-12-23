@@ -3274,8 +3274,8 @@
   "key": "0c9ea7a2136e",
   "status": "fail",
   "error": "el cauce no lleva el nombre de ese río en OpenStreetMap",
-  "tries": 2,
-  "at": "2026-12-23T12:35:39.939Z"
+  "tries": 3,
+  "at": "2026-12-23T17:43:44.054Z"
  },
  "sor-t1-ambosores": {
   "key": "937aace078dc",
