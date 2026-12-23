@@ -6,6 +6,7 @@ const TABLES = {
   correction: { table: 'corrections', ok: 'done', at: 'created' },
   descent: { table: 'descents', ok: 'ok', at: 'created' },
   proposal: { table: 'proposals', ok: 'imported', at: 'created' },
+  hazard: { table: 'hazards', ok: ['ok', 'gone'], at: 'created' },
 };
 export const creditKinds = Object.keys(TABLES);
 
@@ -31,8 +32,9 @@ export async function setCredit(db, kind, id, credit) {
 export async function tramoCredits(db, sid) {
   const rows = [];
   for (const [kind, t] of Object.entries(TABLES)) {
+    const ok = [t.ok].flat();
     try {
-      const { results } = await db.prepare(`SELECT credit, ${t.at} AS at FROM ${t.table} WHERE sid = ? AND status = ? AND credit <> '' ORDER BY id LIMIT 200`).bind(sid, t.ok).all();
+      const { results } = await db.prepare(`SELECT credit, ${t.at} AS at FROM ${t.table} WHERE sid = ? AND status IN (${ok.map(() => '?')}) AND credit <> '' ORDER BY id LIMIT 200`).bind(sid, ...ok).all();
       rows.push(...results.map((x) => ({ ...x, kind })));
     } catch { /* la tabla de propuestas se crea con la primera */ }
   }
