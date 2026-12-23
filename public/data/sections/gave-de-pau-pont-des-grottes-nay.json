@@ -1,0 +1,91 @@
+{
+  "id": "gave-de-pau-pont-des-grottes-nay",
+  "river": "Gave de Pau",
+  "section": "Pont des Grottes (Saoux) – Nay",
+  "country": "Francia",
+  "region": "Pirineos franceses",
+  "area": null,
+  "basin": "Adour",
+  "basinChain": "Adour › Gave de Pau",
+  "putIn": "Pont des Grottes, Saoux (aprox., OpenStreetMap; por comprobar)",
+  "takeOut": "Nay, antes del azud Digue du Rey (aprox., OpenStreetMap; por comprobar)",
+  "start": [
+    43.11465,
+    -0.19365
+  ],
+  "end": [
+    43.17442,
+    -0.25864
+  ],
+  "km": 10.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río",
+      "author": "Patrick Santal (Association Rivières Sauvages)",
+      "publisher": "Rivers Publishing",
+      "year": "2000",
+      "lang": "Inglés",
+      "isbn": "9780951941355",
+      "cover": "/img/libros/white-water-pyrenees.jpg",
+      "url": "https://upandunder.co.uk/rivers-publishing-white-water-pyrenees"
+    }
+  ],
+  "topo": {
+    "name": "Gave de Pau",
+    "url": null
+  },
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Muchos azudes (Lestelle, Bétharram, Montaut y otros): reconocerlos todos. El croquis de Dirk (jul 2026) lo da como WW II, pero no lo bajaron.",
+  "description": "Tramo añadido a partir de los croquis de Dirk Höwing (Topos Dirk©). Los puntos de entrada y salida son aproximados: comprobar sobre el terreno.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": false,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1093
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": {
+    "km": 10.47,
+    "matched": true
+  },
+  "page": "/rios/gave-de-pau/pont-des-grottes-nay/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -8,13 +8,16 @@
   "basin": "Ebro",
   "basinChain": "Ebro › Segre",
   "putIn": "Puente El Pla - Adrall",
-  "takeOut": null,
+  "takeOut": "Organyà, puente de la carretera de Fígols (aprox., OpenStreetMap; por comprobar)",
   "start": [
     42.324949,
     1.398084
   ],
-  "end": null,
-  "km": null,
+  "end": [
+    42.21112,
+    1.33375
+  ],
+  "km": 16,
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
@@ -80,10 +83,18 @@
     "España",
     "Catalunya"
   ],
-  "track": null,
+  "track": {
+    "km": 16.46,
+    "matched": true
+  },
   "page": "/rios/segre/tx-congost-de-tres-ponts-de-adrall-a-panta-oliana/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 3,
+    "max": 4,
+    "text": "3–4 h",
+    "basis": "distancia y dificultad"
+  }
 }

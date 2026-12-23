@@ -1,0 +1,73 @@
+{
+  "id": "cabriel-tete-villatoya",
+  "river": "Cabriel",
+  "section": "Área recreativa del Tete – Villatoya",
+  "country": "España",
+  "region": "Valencia",
+  "area": "Hoces del Cabriel",
+  "basin": "Júcar",
+  "basinChain": "Jucar › Cabriel",
+  "putIn": "Área Recreativa Río Cabriel - Hoz del Tete",
+  "takeOut": "Villatoya, zona recreativa (aprox., OpenStreetMap; por comprobar)",
+  "start": [
+    39.378473,
+    -1.42536
+  ],
+  "end": [
+    39.34035,
+    -1.34332
+  ],
+  "km": 14.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "topo": {
+    "name": "Cabriel",
+    "url": null
+  },
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Según el croquis de Dirk (dic 2022): hay un azud abierto donde se pueden acumular troncos y, más abajo, el paso de las Ventanas del Cabriel. Orillas difíciles para salir, con la del lado valenciano vallada. 8,5-9,5 m³/s en Cofrentes fue un caudal correcto.",
+  "description": "Tramo añadido a partir de los croquis de Dirk Höwing (Topos Dirk©). Los puntos de entrada y salida son aproximados: comprobar sobre el terreno.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": false,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1091
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/cabriel/tete-villatoya/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

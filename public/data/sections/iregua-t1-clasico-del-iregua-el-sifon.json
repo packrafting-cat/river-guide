@@ -7,14 +7,17 @@
   "area": null,
   "basin": "Ebro",
   "basinChain": "Ebro › Iregua › Arroyo De Los Albercos",
-  "putIn": "Villanueva de Cameros",
-  "takeOut": null,
+  "putIn": "Cruce de Villoslada, puente de la N-111 (aprox., OpenStreetMap; por comprobar)",
+  "takeOut": "Villanueva de Cameros, orilla derecha (aprox., OpenStreetMap; por comprobar)",
   "start": [
-    42.166568,
-    -2.650644
+    42.12605,
+    -2.65321
   ],
-  "end": null,
-  "km": 0,
+  "end": [
+    42.16606,
+    -2.65102
+  ],
+  "km": 5.5,
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
@@ -61,10 +64,18 @@
     "trailCode": "https://thetrailcode.com/rios/iregua/del-puente-de-gallinero-al-puente-de-almarza-en-la-lr-245"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 5.55,
+    "matched": true
+  },
   "page": "/rios/iregua/t1-clasico-del-iregua-el-sifon/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

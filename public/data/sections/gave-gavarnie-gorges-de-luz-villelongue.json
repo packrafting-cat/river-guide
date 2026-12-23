@@ -1,0 +1,76 @@
+{
+  "id": "gave-gavarnie-gorges-de-luz-villelongue",
+  "river": "Gave Gavarnie",
+  "section": "Gorges de Luz - Villelongue",
+  "country": "Francia",
+  "region": "Pirineos franceses",
+  "area": null,
+  "basin": "Adour",
+  "basinChain": "Adour › Gave de Pau › Gave de Gavarnie",
+  "putIn": "Chèze (aprox., RiverMap; por comprobar)",
+  "takeOut": "Villelongue (aprox., RiverMap; por comprobar)",
+  "start": [
+    42.8984,
+    -0.0275
+  ],
+  "end": [
+    42.9587,
+    -0.064
+  ],
+  "km": 9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "topo": {
+    "name": "Gave de Pau",
+    "url": null
+  },
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": "Packraft WW IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Según el croquis de Dirk (jul 2026): 9 km de WW IV; solo hicieron los 4 km inferiores, III+ con caudal mínimo. Reconocer desde la carretera. Caudal bajo, unos 0,5 m en la escala de Esquièze; con 0,46 m había muy poca agua.",
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": false,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1059
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": {
+    "km": 8.97,
+    "matched": false
+  },
+  "page": "/rios/gave-gavarnie/gorges-de-luz-villelongue/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -239,6 +239,10 @@
   "h": "8c7a260cf0fa9680",
   "t": "2026-12-23T17:43:59.794Z"
  },
+ "bellos-salida-canyon-cinca-escalona": {
+  "h": "ac6837fb5413b90f",
+  "t": "2026-12-23T22:22:19.590Z"
+ },
  "bergantes-forcall-frontera-castello-teruel": {
   "h": "e8c5f48636859c66",
   "t": "2026-12-22T04:29:22.876Z"
@@ -294,6 +298,10 @@
  "cabriel-salto-presa-despues-embalse-contreras-a-aldea-de-los-carceles": {
   "h": "33370d5a3f35fea0",
   "t": "2026-12-23T22:10:40.751Z"
+ },
+ "cabriel-tete-villatoya": {
+  "h": "d7aa9b589c169ea6",
+  "t": "2026-12-23T22:22:19.590Z"
  },
  "cardener-t1-presa-llosa-de-cavall-a-olius": {
   "h": "46eff2377f52793e",
@@ -859,9 +867,25 @@
   "h": "450b87a734085729",
   "t": "2026-12-22T03:12:41.377Z"
  },
+ "gave-de-pau-lourdes-pte-des-grottes-saoux": {
+  "h": "e5891cb4400a8f37",
+  "t": "2026-12-23T22:22:19.590Z"
+ },
+ "gave-de-pau-pont-des-grottes-nay": {
+  "h": "730658f40f49d5c2",
+  "t": "2026-12-23T22:22:19.590Z"
+ },
  "gave-de-pau-vilellongue-lourdes": {
   "h": "40e9795d81a7de2f",
   "t": "2026-12-23T22:10:40.751Z"
+ },
+ "gave-de-pau-villelongue-argeles-gazost": {
+  "h": "418a7f09590d2d89",
+  "t": "2026-12-23T22:22:19.590Z"
+ },
+ "gave-gavarnie-gorges-de-luz-villelongue": {
+  "h": "7c6a576ed26a7d8e",
+  "t": "2026-12-23T22:22:19.590Z"
  },
  "giffre-gorges-tines-sixt-fer-a-cheval-samoens": {
   "h": "eff5555e69389bf2",
@@ -951,9 +975,25 @@
   "h": "1bf6a3b9f72d75e8",
   "t": "2026-12-23T17:43:59.794Z"
  },
+ "iregua-islallana-ebro": {
+  "h": "a1688c6f1f7a15a6",
+  "t": "2026-12-23T22:22:19.590Z"
+ },
+ "iregua-molino-de-nieva-torrecilla": {
+  "h": "5294c15b4706cc25",
+  "t": "2026-12-23T22:22:19.590Z"
+ },
+ "iregua-pradillo-cruce-de-almarza": {
+  "h": "aa21919a09f4889d",
+  "t": "2026-12-23T22:22:19.590Z"
+ },
+ "iregua-presa-islallana": {
+  "h": "63097764a482fcf8",
+  "t": "2026-12-23T22:22:19.590Z"
+ },
  "iregua-t1-clasico-del-iregua-el-sifon": {
-  "h": "6b5d411e9410bdb7",
-  "t": "2026-12-23T22:10:40.751Z"
+  "h": "3aacdd533154a7c4",
+  "t": "2026-12-23T22:22:22.151Z"
  },
  "isabena-extension-del-tramo-bajo-capella-graus": {
   "h": "7352c03f59e059eb",
@@ -1027,6 +1067,10 @@
   "h": "055a9f4b0af699ae",
   "t": "2026-12-22T20:00:01.768Z"
  },
+ "khrami-lower-bolnisi-nakhiduri": {
+  "h": "7c8241ca5fde630e",
+  "t": "2026-12-23T22:22:19.590Z"
+ },
  "kintrishi-t1-upper": {
   "h": "ae22be7aa9337fce",
   "t": "2026-12-21T18:37:02.831Z"
@@ -1054,6 +1098,14 @@
  "krivaja": {
   "h": "b6405b64d51b3c64",
   "t": "2026-12-22T05:16:42.277Z"
+ },
+ "kura-mtkvari-t1-upper-del-puente-de-mirashkhani-a-khertvisi": {
+  "h": "1cd000e682f9bed5",
+  "t": "2026-12-23T22:22:19.590Z"
+ },
+ "kura-mtkvari-vardzia-khertvisi": {
+  "h": "740bc6c913b192c3",
+  "t": "2026-12-23T22:22:19.590Z"
  },
  "kuusinkijoki-t6-kuusinkijoki": {
   "h": "06e03d47d69d3cc5",
@@ -1140,8 +1192,8 @@
   "t": "2026-12-23T11:49:05.280Z"
  },
  "lot-t1-de-st-laurent-a-st-genies": {
-  "h": "18c31b50f99489b9",
-  "t": "2026-12-23T22:10:40.751Z"
+  "h": "88c4a093f29c99d8",
+  "t": "2026-12-23T22:22:22.151Z"
  },
  "lukhunistkali-tx-lower-lukhunistkali": {
   "h": "bb111a16150e071c",
@@ -1664,8 +1716,8 @@
   "t": "2026-12-22T03:12:41.377Z"
  },
  "segre-tx-congost-de-tres-ponts-de-adrall-a-panta-oliana": {
-  "h": "5dbbb90852bf4b50",
-  "t": "2026-12-23T22:10:40.751Z"
+  "h": "154d4d0737ee4dec",
+  "t": "2026-12-23T22:22:22.151Z"
  },
  "segre-tx-de-martinet-a-arseguel": {
   "h": "c3cf66fa6187abae",
@@ -1911,6 +1963,10 @@
   "h": "dd4d91133249a112",
   "t": "2026-12-23T17:43:59.794Z"
  },
+ "tech-pas-del-llop-arles": {
+  "h": "b3b4f67d87e2503e",
+  "t": "2026-12-23T22:22:19.590Z"
+ },
  "tech-t1-alto-tech": {
   "h": "dcddbadffce50d89",
   "t": "2026-12-23T11:49:05.280Z"
@@ -1942,6 +1998,10 @@
  "ter-kab-sprint-giant-slalom": {
   "h": "500a7961055d41db",
   "t": "2026-12-22T06:15:03.959Z"
+ },
+ "ter-packraft-al-riu-ter-de-bonmati-a-la-pilastra": {
+  "h": "fa1a920f0b8391da",
+  "t": "2026-12-23T22:22:19.590Z"
  },
  "ter-packraft-al-riu-ter-del-pasteral-a-bonmati": {
   "h": "5e2d818be7cc0a3f",

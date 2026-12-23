@@ -2878,10 +2878,34 @@
         "byRiver": true
       },
       {
+        "id": "gave-de-pau-lourdes-pte-des-grottes-saoux",
+        "r": "Gave de Pau",
+        "s": "Lourdes - Pte des Grottes (Saoux)",
+        "page": "/rios/gave-de-pau/lourdes-pte-des-grottes-saoux/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gave-de-pau-pont-des-grottes-nay",
+        "r": "Gave de Pau",
+        "s": "Pont des Grottes (Saoux) – Nay",
+        "page": "/rios/gave-de-pau/pont-des-grottes-nay/",
+        "note": null,
+        "byRiver": true
+      },
+      {
         "id": "gave-de-pau-vilellongue-lourdes",
         "r": "Gave de Pau",
         "s": "Vilellongue - Lourdes",
         "page": "/rios/gave-de-pau/vilellongue-lourdes/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gave-de-pau-villelongue-argeles-gazost",
+        "r": "Gave de Pau",
+        "s": "Villelongue – Argelès-Gazost",
+        "page": "/rios/gave-de-pau/villelongue-argeles-gazost/",
         "note": null,
         "byRiver": true
       },
@@ -3162,6 +3186,14 @@
         "r": "Segre",
         "s": "TX Riberes de l'Alt Segre del Riu Carol a Martinet",
         "page": "/rios/segre/tx-riberes-de-l-alt-segre-del-riu-carol-a-martinet/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tech-pas-del-llop-arles",
+        "r": "Tech",
+        "s": "Pas del Llop – Arles",
+        "page": "/rios/tech/pas-del-llop-arles/",
         "note": null,
         "byRiver": true
       },

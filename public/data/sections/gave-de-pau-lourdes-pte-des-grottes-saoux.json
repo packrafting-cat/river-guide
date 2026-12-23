@@ -1,0 +1,91 @@
+{
+  "id": "gave-de-pau-lourdes-pte-des-grottes-saoux",
+  "river": "Gave de Pau",
+  "section": "Lourdes - Pte des Grottes (Saoux)",
+  "country": "Francia",
+  "region": "Pirineos franceses",
+  "area": null,
+  "basin": "Adour",
+  "basinChain": "Adour › Gave de Pau",
+  "putIn": "Lourdes (aprox., RiverMap; por comprobar)",
+  "takeOut": "Pont des Grottes, Saoux (aprox., OpenStreetMap; por comprobar)",
+  "start": [
+    43.0977,
+    -0.0775
+  ],
+  "end": [
+    43.11465,
+    -0.19365
+  ],
+  "km": 12.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río",
+      "author": "Patrick Santal (Association Rivières Sauvages)",
+      "publisher": "Rivers Publishing",
+      "year": "2000",
+      "lang": "Inglés",
+      "isbn": "9780951941355",
+      "cover": "/img/libros/white-water-pyrenees.jpg",
+      "url": "https://upandunder.co.uk/rivers-publishing-white-water-pyrenees"
+    }
+  ],
+  "topo": {
+    "name": "Gave de Pau",
+    "url": null
+  },
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Según el croquis de Dirk (jul 2026): 6 km de WW II(III) hasta Rieulhès y 6,5 km de II-III hasta el Pont des Grottes. La presa de Saint-Pé tiene buena línea empezando por la orilla derecha; ola grande en un azud y zona de eslalon de 200 m. Mínimo 10-12 m³/s en Saint-Pé, bueno a partir de 20; con 35 estaba perfecto.",
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": false,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1060
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": {
+    "km": 12.23,
+    "matched": true
+  },
+  "page": "/rios/gave-de-pau/lourdes-pte-des-grottes-saoux/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "iregua-pradillo-cruce-de-almarza",
+  "river": "Iregua",
+  "section": "Pradillo – cruce de Almarza",
+  "country": "España",
+  "region": "La Rioja",
+  "area": null,
+  "basin": "Ebro",
+  "basinChain": "Ebro › Iregua",
+  "putIn": "Pradillo (aprox., OpenStreetMap; por comprobar)",
+  "takeOut": "Cruce de Almarza (aprox., OpenStreetMap; por comprobar)",
+  "start": [
+    42.17483,
+    -2.64083
+  ],
+  "end": [
+    42.22487,
+    -2.62792
+  ],
+  "km": 7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "topo": {
+    "name": "Iregua",
+    "url": null
+  },
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III+",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "El croquis de Dirk (mar 2024) solo lo nombra como WW III+, sin detalle de los pasos: reconocer.",
+  "description": "Tramo añadido a partir de los croquis de Dirk Höwing (Topos Dirk©). Los puntos de entrada y salida son aproximados: comprobar sobre el terreno.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": false,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1094
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": {
+    "km": 7.2,
+    "matched": true
+  },
+  "page": "/rios/iregua/pradillo-cruce-de-almarza/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

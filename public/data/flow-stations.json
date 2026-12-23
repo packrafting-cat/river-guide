@@ -1701,7 +1701,8 @@
     "name": "Station Argelès-Gazost (Gave de Pau)",
     "url": "https://www.vigicrues.gouv.fr/station/Q470101001",
     "tramos": [
-      "gave-de-pau-vilellongue-lourdes"
+      "gave-de-pau-vilellongue-lourdes",
+      "gave-de-pau-villelongue-argeles-gazost"
     ]
   },
   {

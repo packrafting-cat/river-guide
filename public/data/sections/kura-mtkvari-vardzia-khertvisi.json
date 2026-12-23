@@ -1,0 +1,78 @@
+{
+  "id": "kura-mtkvari-vardzia-khertvisi",
+  "river": "Kura (Mtkvari)",
+  "section": "Vardzia – Khertvisi",
+  "country": "Georgia",
+  "region": "Samtskhe-Javakheti",
+  "area": null,
+  "basin": "Kura",
+  "basinChain": null,
+  "putIn": "Puente de Vardzia (aprox., OpenStreetMap; por comprobar)",
+  "takeOut": "Aguas arriba de Khertvisi y de la CHE Paravani (aprox., OpenStreetMap; por comprobar)",
+  "start": [
+    41.37757,
+    43.28105
+  ],
+  "end": [
+    41.46409,
+    43.29143
+  ],
+  "km": 14,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "topo": {
+    "name": "Topos Dirk© (croquis privado)",
+    "url": null
+  },
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": "Packraft WW III+",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "Tramo de cañón de Tmogvi (III+ según croquis). El caudal depende de desembalses hidroeléctricos aguas arriba, en Turquía. Comprobar condiciones y accesos.",
+  "description": "Valle de roca volcánica junto a la ciudad excavada de Vardzia. Dos sectores de 8 y 6 km según el dibujo, con referencia de posible entrada/salida intermedia a 1190 m, Tmogvi, Pia, termas y fortaleza de Khertvisi. El croquis sitúa la salida antes de la central Paravani, no en la confluencia. Falta el GPX y los puntos son aproximados.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": false,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1090
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mtkravi"
+  },
+  "countries": null,
+  "track": {
+    "km": 13.65,
+    "matched": true
+  },
+  "page": "/rios/kura-mtkvari/vardzia-khertvisi/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

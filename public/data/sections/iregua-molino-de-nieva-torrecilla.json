@@ -1,0 +1,76 @@
+{
+  "id": "iregua-molino-de-nieva-torrecilla",
+  "river": "Iregua",
+  "section": "Molino de Nieva - Torrecilla",
+  "country": "España",
+  "region": "La Rioja",
+  "area": null,
+  "basin": "Ebro",
+  "basinChain": "Ebro › Iregua",
+  "putIn": "Molino de Nieva (aprox., OpenStreetMap; por comprobar)",
+  "takeOut": "Torrecilla en Cameros, antes de la presa (aprox., OpenStreetMap; por comprobar)",
+  "start": [
+    42.21508,
+    -2.62919
+  ],
+  "end": [
+    42.24889,
+    -2.62959
+  ],
+  "km": 5.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "topo": {
+    "name": "Iregua",
+    "url": null
+  },
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Según el croquis de Dirk (mar 2024): WW II+(III), buena iniciación. Antes del final hay un escalón de 0,8 m y justo después una presa de unos 3 m: no pasarse la salida. Mínimo unos 8 m³/s; ellos bajaron con 11.",
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": false,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1069
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": {
+    "km": 5.5,
+    "matched": true
+  },
+  "page": "/rios/iregua/molino-de-nieva-torrecilla/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}
