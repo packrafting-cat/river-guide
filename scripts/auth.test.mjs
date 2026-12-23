@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { onRequest as authApi } from '../functions/api/auth/[[path]].js';
+import { onRequest as community } from '../functions/api/community/[[path]].js';
+import { onRequest as propuestas } from '../functions/api/propuestas/[[path]].js';
 import { AREAS, COOKIE, canRole } from '../functions/_lib/auth.js';
 import { schema as pushSchema } from '../functions/_lib/push.js';
 import { relyingParty } from '../functions/_lib/webauthn.js';
@@ -25,6 +27,7 @@ function d1() {
 }
 // Las tablas de avisos se crean una sola vez por proceso: se copian a cada base de datos de prueba.
 const model = d1(); await pushSchema(model);
+for (const [h, path] of [[community, 'stats'], [propuestas, 'x']]) await h({ env: { DB: model }, request: new Request(`${SITE}/api/x/${path}`), params: { path: [path] } });
 const TABLES = model.sql.prepare("SELECT sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%'").all().map((x) => x.sql).join(';');
 const setup = () => { const DB = d1(); DB.sql.exec(TABLES); return { DB, ADMIN_TOKEN: KEY }; };
 
@@ -324,4 +327,101 @@ test('ninguna página de /admin/ pide ni envía la clave por su cuenta', () => {
     if (!f.name.endsWith('.js') || f.name === 'session.js') continue;
     assert.ok(!/authorization|Bearer|\.token\b(?!,)/i.test(readFileSync(`${f.parentPath}/${f.name}`, 'utf8').replace(/c\.token|elements\.token/g, '')), `${f.parentPath}/${f.name}`);
   }
+});
+
+// ------------------------------------------------------------------ cuentas públicas
+async function join(go, dev, name = 'Marta', over) {
+  const o = await go('signup/options', 'POST', { name });
+  return o.s === 200 ? go('signup/verify', 'POST', { label: 'Móvil', credential: await dev.create(o.j.publicKey, over) }) : o;
+}
+const openSite = () => ({ ...setup(), ACCOUNTS: 'on', ASSETS: { fetch: async () => Response.json([{ id: 'rio-a', r: 'Río', s: 'A' }, { id: 'rio-b', r: 'Río', s: 'B' }]) } });
+const at = (handler, base) => ({ handler, base: `/api/${base}/` });
+
+test('cuenta pública: cerrada sin ACCOUNTS; no abre nada de administración', async () => {
+  const shut = setup(), g0 = browser(shut);
+  assert.equal((await g0('me')).j.signup, false);
+  assert.equal((await join(g0, await device())).s, 403);
+  const env = openSite(), go = browser(env), dev = await device();
+  for (const bad of ['', 'https://x.es', '600 123 456 789']) assert.equal((await join(go, dev, bad)).s, 400);
+  assert.equal(env.DB.sql.prepare('SELECT COUNT(*) AS n FROM auth_users').get().n, 0, 'sin passkey no hay persona');
+  assert.equal((await join(go, dev)).s, 201);
+  const me = (await go('me')).j;
+  assert.deepEqual([me.user, me.areas, me.account.name, me.account.staff], [null, [], 'Marta', false]);
+  assert.equal((await go('users')).s, 403);
+  assert.equal((await go('users', 'POST', { name: 'x', role: 'owner' })).s, 403);
+  assert.equal((await go('admin', 'GET', undefined, at(community, 'community'))).s, 403);
+  assert.equal((await join(go, await device())).s, 409, 'con la sesión abierta no se crea otra');
+  assert.equal((await browser(env)('users', 'GET', undefined, { headers: bearer })).j.users.length, 0, 'no sale entre los accesos del equipo');
+  await go('logout', 'POST', {}); assert.equal((await go('me')).j.account, null);
+  assert.equal((await enter(go, dev)).s, 200); assert.equal((await go('me')).j.account.name, 'Marta');
+});
+test('el papel y el nombre no se pueden colar, y el reto vale una vez', async () => {
+  const env = openSite(), go = browser(env), dev = await device();
+  const o = await go('signup/options', 'POST', { name: 'Leo', role: 'owner' }), credential = await dev.create(o.j.publicKey);
+  assert.equal((await go('signup/verify', 'POST', { credential, role: 'owner', name: 'Otro' })).s, 201);
+  assert.deepEqual({ ...env.DB.sql.prepare('SELECT name, role FROM auth_users').get() }, { name: 'Leo', role: 'user' });
+  assert.equal((await browser(env)('signup/verify', 'POST', { credential })).s, 400);
+  const login = await browser(env)('login/options', 'POST', {});
+  assert.equal((await browser(env)('signup/verify', 'POST', { credential: await (await device()).create({ ...o.j.publicKey, challenge: login.j.publicKey.challenge }) })).s, 400, 'un reto de entrada no sirve');
+});
+test('segundo dispositivo de una cuenta pública', async () => {
+  const env = openSite(), go = browser(env);
+  await join(go, await device());
+  const inv = await go('devices/invite', 'POST', {});
+  assert.match(inv.j.url, /\/mi\/#alta=[\w-]{43}$/);
+  const pc = browser(env);
+  const o = await pc('register/options', 'POST', { invite: inv.j.url.split('=')[1] });
+  assert.equal((await pc('register/verify', 'POST', { invite: inv.j.url.split('=')[1], credential: await (await device()).create(o.j.publicKey) })).s, 201);
+  assert.deepEqual([(await pc('me')).j.account.devices, (await pc('me')).j.areas], [2, []]);
+});
+test('unir un navegador: pasa todo a la cuenta una vez, vale la última valoración y nadie más lo puede tomar', async () => {
+  const env = openSite(), C = at(community, 'community'), P = at(propuestas, 'propuestas'), cid = 'navegador-de-prueba-1', go = browser(env), anon = browser(env);
+  const mine = async (g, id = cid) => (await g(`mine?cid=${id}`, 'GET', undefined, C)).j;
+  await join(go, await device());
+  assert.equal((await go('rate', 'POST', { sid: 'rio-a', cid: 'otro-navegador-12345', stars: 2 }, C)).s, 200);
+  await go('vote', 'POST', { sid: 'rio-a', cid, on: true }, C);
+  env.DB.sql.exec("UPDATE ratings SET created = '2020-01-01', updated = '2020-01-01'");
+  await anon('rate', 'POST', { sid: 'rio-a', cid, stars: 5 }, C);
+  await anon('vote', 'POST', { sid: 'rio-a', cid, on: true }, C); await anon('vote', 'POST', { sid: 'rio-b', cid, on: true }, C);
+  await anon('correction', 'POST', { sid: 'rio-a', cid, text: 'El puente está más abajo', email: 'ana@example.com', credit: 'Ana' }, C);
+  const p = (await anon('', 'POST', { kind: 'edit', sid: 'rio-a', fields: { description: 'Nuevo' }, orig: {}, contact: { name: 'Ana', email: 'ana@example.com' } }, P)).j;
+  let m = await mine(go);
+  assert.deepEqual([m.ratings.length, m.corrections.length, m.unlinked, m.proposals.length], [1, 0, 4, 0]);
+  assert.equal((await browser(env)('link', 'POST', { cid })).s, 401);
+  await go('link', 'POST', { cid, proposals: [{ id: p.id, key: 'clave-falsa' }] });
+  assert.equal((await mine(go)).proposals.length, 0, 'sin la clave no se une una ruta');
+  await go('link', 'POST', { cid, proposals: [{ id: p.id, key: p.key }, null, { id: 'x' }] });
+  m = await mine(go);
+  assert.deepEqual([m.ratings.map((x) => x.stars), m.votes.length, m.corrections.length, m.unlinked, m.proposals.map((x) => x.id)], [[5], 2, 1, 0, [p.id]]);
+  const other = browser(env); await join(other, await device(), 'Leo');
+  await other('link', 'POST', { cid, proposals: [{ id: p.id, key: p.key }] });
+  m = await mine(other); assert.deepEqual([m.corrections.length, m.proposals.length], [0, 0]);
+  assert.equal((await mine(go)).proposals.length, 1);
+
+  // Lo que se envía con la sesión abierta es de la cuenta, desde cualquier navegador.
+  await go('correction', 'POST', { sid: 'rio-b', cid: 'tercer-navegador-1', text: 'Falta el aparcamiento' }, C);
+  assert.equal((await mine(go)).corrections.length, 2);
+  assert.equal((await mine(anon, 'tercer-navegador-1')).corrections.length, 0);
+
+  // Borrar la cuenta: queda la aportación, sin nada que la una a la persona.
+  assert.equal((await go('account', 'DELETE')).s, 200);
+  assert.equal((await go('me')).j.account, null);
+  const dump = JSON.stringify(['corrections', 'proposals', 'ratings', 'votes', 'auth_users', 'auth_credentials', 'auth_sessions'].map((t) => env.DB.sql.prepare(`SELECT * FROM ${t}`).all()));
+  assert.ok(!/ana@example|"Ana"|Marta/.test(dump), dump);
+  assert.equal(env.DB.sql.prepare('SELECT COUNT(*) AS n FROM corrections').get().n, 2);
+  assert.ok(!env.DB.sql.prepare("SELECT 1 AS x FROM corrections WHERE cid LIKE 'u:%'").get());
+});
+test('borrar la cuenta pide la passkey reciente; el equipo no puede hacerlo desde ahí', async () => {
+  const env = openSite(), go = browser(env); await join(go, await device());
+  env.DB.sql.exec('UPDATE auth_sessions SET verified = verified - 3600');
+  assert.deepEqual([(await go('account', 'DELETE')).j.code, (await go('account', 'PUT', { name: 'Marta R.' })).s], ['verify', 200]);
+  const staff = await person(env, 'owner');
+  assert.equal((await staff.go('account', 'DELETE')).s, 409);
+  assert.equal((await staff.go('me')).j.account.staff, true);
+});
+test('límite de altas por conexión', async () => {
+  const env = openSite(), headers = { 'cf-connecting-ip': '192.0.2.1' }; let last;
+  for (let i = 0; i < 21; i++) last = await browser(env)('signup/options', 'POST', { name: 'Ana' }, { headers });
+  assert.equal(last.s, 429);
+  assert.equal((await browser(env)('signup/options', 'POST', { name: 'Ana' }, { headers: { 'cf-connecting-ip': '192.0.2.2' } })).s, 200);
 });

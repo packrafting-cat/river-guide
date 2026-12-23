@@ -8,6 +8,11 @@
  *   POST   /api/auth/logout                  cierra la sesión de este navegador
  *   POST   /api/auth/register/options        { invite } → de quién es la invitación y reto para el alta
  *   POST   /api/auth/register/verify         { invite, credential, label } → gasta la invitación, guarda la passkey y entra
+ *   POST   /api/auth/signup/options          { name } → reto para abrir una cuenta pública (papel «user»)
+ *   POST   /api/auth/signup/verify           { credential, label } → crea la cuenta y entra
+ *   PUT    /api/auth/account                 { name } cambia mi nombre                           (cuenta pública)
+ *   DELETE /api/auth/account                 borra mi cuenta                                     (cuenta pública)
+ *   POST   /api/auth/link                    { cid, proposals? } une a mi cuenta lo enviado desde este navegador
  *   GET    /api/auth/devices                 mis dispositivos
  *   POST   /api/auth/devices/invite          enlace para mi segundo dispositivo
  *   DELETE /api/auth/devices/<id>            quita uno de mis dispositivos (nunca el último)
@@ -23,6 +28,8 @@ import {
   AREAS, FRESH_SECONDS, ROLES, canRole, deny, ensureAuth, isAdminToken, now, openSession, random, sameOrigin, sessionCookie, sha, whoami,
 } from '../../_lib/auth.js';
 import { ALGS, RP_NAME, mainOrigin, readClientData, relyingParty, verifyAssertion, verifyRegistration } from '../../_lib/webauthn.js';
+import { cleanCredit } from '../../_lib/credits.js';
+import { deleteAccount, linkBrowser, signupAllowed, signupOpen } from '../../_lib/accounts.js';
 import { schema as pushSchema } from '../../_lib/push.js';
 
 const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), {
@@ -51,13 +58,13 @@ const devicesOf = async (db, id) => (await db.prepare('SELECT id, rp_id, label, 
 const device = (d) => ({ id: d.id, label: d.label || 'Dispositivo', synced: !!d.synced, created: d.created, used: d.used });
 
 /** Enlace de un solo uso. El secreto va detrás de «#»: no llega al servidor ni a los registros al abrirlo. */
-async function invite(db, request, userId, kind) {
+async function invite(db, request, userId, kind, role) {
   const code = random(), t = now(), expires = t + INVITE_SECONDS[kind];
   await db.batch([
     db.prepare('DELETE FROM auth_invites WHERE user_id = ? OR expires <= ?').bind(userId, t), // el nuevo sustituye al anterior
     db.prepare('INSERT INTO auth_invites (hash, user_id, created, expires) VALUES (?, ?, ?, ?)').bind(await sha(code), userId, t, expires),
   ]);
-  return { url: `${new URL(request.url).origin}/admin/accesos/alta/#${code}`, expires };
+  return { url: `${new URL(request.url).origin}${role === 'user' ? '/mi/#alta=' : '/admin/accesos/alta/#'}${code}`, expires };
 }
 const openInvite = async (db, code) => (typeof code === 'string' && /^[\w-]{43}$/.test(code)
   ? db.prepare("SELECT i.hash, u.id, u.name, u.role FROM auth_invites i JOIN auth_users u ON u.id = i.user_id WHERE i.hash = ? AND i.used IS NULL AND i.expires > ? AND u.status != 'revoked'").bind(await sha(code), now()).first()
@@ -104,13 +111,7 @@ async function register(request, env, db, step, body) {
   if (step === 'options') {
     return json({
       user: { name: inv.name, role: inv.role, first: !mine.length },
-      publicKey: {
-        challenge: await newChallenge(db, 'register', inv.hash), rp: { id: rp.id, name: RP_NAME },
-        user: { id: inv.id, name: inv.name, displayName: inv.name },
-        pubKeyCredParams: ALGS.map((alg) => ({ type: 'public-key', alg })), timeout: 300000, attestation: 'none',
-        authenticatorSelection: { residentKey: 'required', requireResidentKey: true, userVerification: 'required' },
-        excludeCredentials: mine.filter((d) => d.rp_id === rp.id).map((d) => ({ type: 'public-key', id: d.id })),
-      },
+      publicKey: creationOptions(rp, await newChallenge(db, 'register', inv.hash), inv, mine.filter((d) => d.rp_id === rp.id).map((d) => d.id)),
     });
   }
   let cred;
@@ -118,17 +119,72 @@ async function register(request, env, db, step, body) {
     const challenge = readClientData(body.credential.response.clientDataJSON, 'webauthn.create', rp);
     if ((await spend(db, challenge, 'register'))?.subject !== inv.hash) return fail('La petición ha caducado. Vuelve a intentarlo.', 400, 'expired');
     cred = await verifyRegistration(body.credential, rp);
-  } catch (e) { console.warn('alta rechazada:', e?.message); return fail('El dispositivo no ha dado una passkey válida. Prueba otra vez o con otro dispositivo.'); }
+  } catch (e) { console.warn('alta rechazada:', e?.message); return fail(BAD_PASSKEY); }
   if (await db.prepare('SELECT 1 AS x FROM auth_credentials WHERE id = ?').bind(cred.id).first()) return fail('Esta passkey ya está dada de alta.', 409);
   // Gastar la invitación decide quién gana si el enlace se abre dos veces a la vez.
   const t = now();
   if (!await db.prepare('UPDATE auth_invites SET used = ? WHERE hash = ? AND used IS NULL AND expires > ? RETURNING hash').bind(t, inv.hash, t).first()) return fail(BAD_INVITE, 410, 'invite');
   await db.batch([
-    db.prepare('INSERT INTO auth_credentials (id, user_id, rp_id, public_key, alg, counter, transports, synced, label, created, used) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
-      .bind(cred.id, inv.id, rp.id, cred.publicKey, cred.alg, cred.counter, JSON.stringify(cred.transports), cred.synced ? 1 : 0, clean(body.label, 60) || 'Dispositivo', t, t),
+    insertCredential(db, cred, inv.id, rp, body.label, t),
     db.prepare("UPDATE auth_users SET status = 'active' WHERE id = ? AND status = 'invited'").bind(inv.id),
   ]);
   return json({ ok: true, devices: mine.length + 1 }, 201, { 'set-cookie': await openSession(db, { userId: inv.id, credentialId: cred.id }) });
+}
+
+const creationOptions = (rp, challenge, user, exclude = []) => ({
+  challenge, rp: { id: rp.id, name: RP_NAME }, user: { id: user.id, name: user.name, displayName: user.name },
+  pubKeyCredParams: ALGS.map((alg) => ({ type: 'public-key', alg })), timeout: 300000, attestation: 'none',
+  authenticatorSelection: { residentKey: 'required', requireResidentKey: true, userVerification: 'required' },
+  excludeCredentials: exclude.map((id) => ({ type: 'public-key', id })),
+});
+const BAD_PASSKEY = 'El dispositivo no ha dado una passkey válida. Prueba otra vez o con otro dispositivo.';
+const insertCredential = (db, cred, userId, rp, label, t) => db.prepare('INSERT INTO auth_credentials (id, user_id, rp_id, public_key, alg, counter, transports, synced, label, created, used) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+  .bind(cred.id, userId, rp.id, cred.publicKey, cred.alg, cred.counter, JSON.stringify(cred.transports), cred.synced ? 1 : 0, clean(label, 60) || 'Dispositivo', t, t);
+
+/** Cuenta pública: la persona no existe hasta que su passkey se ha comprobado. El papel es siempre «user». */
+async function signup(request, env, db, step, body, who) {
+  const rp = relyingParty(request, env);
+  if (!rp) return fail(`Abre la guía en ${mainOrigin}`, 400, 'site');
+  if (!signupOpen(request, env)) return fail('Las cuentas todavía no están abiertas.', 403, 'closed');
+  if (who?.id) return fail('Ya has entrado con una cuenta.', 409);
+  if (step === 'options') {
+    const name = cleanCredit(body.name);
+    if (!name) return fail('Pon un nombre o alias, sin enlaces ni teléfonos.');
+    if (!await signupAllowed(db, request, now())) return fail('Se han creado muchas cuentas desde esta conexión. Prueba dentro de un rato.', 429);
+    const user = { id: random(16), name };
+    return json({ publicKey: creationOptions(rp, await newChallenge(db, 'signup', JSON.stringify(user)), user) });
+  }
+  let cred, user;
+  try {
+    const spent = await spend(db, readClientData(body.credential.response.clientDataJSON, 'webauthn.create', rp), 'signup');
+    if (!spent) return fail('La petición ha caducado. Vuelve a intentarlo.', 400, 'expired');
+    user = JSON.parse(spent.subject);
+    cred = await verifyRegistration(body.credential, rp);
+  } catch (e) { console.warn('alta rechazada:', e?.message); return fail(BAD_PASSKEY); }
+  if (await db.prepare('SELECT 1 AS x FROM auth_credentials WHERE id = ?').bind(cred.id).first()) return fail('Esta passkey ya está dada de alta.', 409);
+  const t = now();
+  await db.batch([
+    db.prepare("INSERT INTO auth_users (id, name, role, status, created) VALUES (?, ?, 'user', 'active', ?)").bind(user.id, user.name, t),
+    insertCredential(db, cred, user.id, rp, body.label, t),
+  ]);
+  return json({ ok: true, synced: cred.synced }, 201, { 'set-cookie': await openSession(db, { userId: user.id, credentialId: cred.id }) });
+}
+
+/** Lo que cada persona gestiona de su cuenta. Las del equipo se gestionan en /admin/accesos/. */
+async function account(request, db, who, body) {
+  if (who.role !== 'user') return fail('Tu acceso también es de administración: se gestiona en /admin/accesos/.', 409);
+  if (request.method === 'PUT') {
+    const name = cleanCredit(body.name);
+    if (!name) return fail('Pon un nombre o alias, sin enlaces ni teléfonos.');
+    await db.prepare('UPDATE auth_users SET name = ? WHERE id = ?').bind(name, who.id).run();
+    return json({ ok: true, name });
+  }
+  if (request.method === 'DELETE') {
+    await pushSchema(db);
+    await deleteAccount(db, who.id);
+    return json({ ok: true }, 200, { 'set-cookie': sessionCookie('', 0) });
+  }
+  return fail('método no permitido', 405);
 }
 
 async function devices(request, db, who, [id], body) {
@@ -138,7 +194,7 @@ async function devices(request, db, who, [id], body) {
   if (m === 'GET' && !id) return json({ devices: mine.map((d) => ({ ...device(d), current: d.id === who.credential })), max: MAX_DEVICES });
   if (m === 'POST' && id === 'invite') {
     if (mine.length >= MAX_DEVICES) return fail(`Ya tienes ${MAX_DEVICES} dispositivos. Quita uno antes de añadir otro.`, 409, 'full');
-    return json(await invite(db, request, who.id, 'device'), 201);
+    return json(await invite(db, request, who.id, 'device', who.role), 201);
   }
   if (m === 'DELETE' && id) {
     if (!mine.some((d) => d.id === id)) return fail('Ese dispositivo ya no está.', 404);
@@ -244,6 +300,7 @@ export async function onRequest({ request, env, params }) {
     const count = who?.id ? (await devicesOf(db, who.id)).length : 0;
     return json({
       user: who && who.role !== 'user' ? { id: who.id, name: who.name, role: who.role, via: who.via, devices: count, max: MAX_DEVICES } : null,
+      account: who?.id ? { name: who.name, staff: who.role !== 'user', devices: count, max: MAX_DEVICES } : null, signup: signupOpen(request, env) && !!relyingParty(request, env),
       areas: who ? Object.keys(AREAS).filter((a) => canRole(who.role, a)) : [],
       passkeys: !!relyingParty(request, env), site: `${mainOrigin}/admin/`,
     });
@@ -251,6 +308,17 @@ export async function onRequest({ request, env, params }) {
   if (area === 'logout' && m === 'POST') {
     if (who?.session) await db.prepare('DELETE FROM auth_sessions WHERE hash = ?').bind(who.session).run();
     return json({ ok: true }, 200, { 'set-cookie': sessionCookie('', 0) });
+  }
+  if (area === 'signup' && m === 'POST' && ['options', 'verify'].includes(rest[0])) return signup(request, env, db, rest[0], body, who);
+  if (area === 'link' && m === 'POST') {
+    if (!who?.id) return fail('Entra con tu passkey.', 401);
+    await linkBrowser(db, who.id, body.cid, body.proposals);
+    return json({ ok: true });
+  }
+  if (area === 'account') {
+    if (!who?.id) return fail('Entra con tu passkey.', 401);
+    if (m === 'DELETE' && now() - who.verified > FRESH_SECONDS) return fail('Confirma que eres tú para hacer este cambio.', 403, 'verify');
+    return account(request, db, who, body);
   }
   if (area === 'devices' || area === 'users') {
     if (area === 'users') { const no = await deny(request, env, 'accesos'); if (no) return no; }
