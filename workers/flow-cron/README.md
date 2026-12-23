@@ -3,6 +3,8 @@
 Worker de Cloudflare que cada 3 minutos llama a `/api/flow/refresh?max=8` (hasta 160 estaciones por hora).
 GitHub lanza `flow-collect.yml` con horas de retraso; esa tarea se mantiene como respaldo y para el Ebro y los avisos.
 
+Una vez por hora pide también el resumen de lo que espera revisión (`/api/push/digest`), que la guía envía como mucho una vez al día.
+
 **Fusionar esto en `main` no lo activa.** Se activa una sola vez en Cloudflare.
 
 ## Desde el panel

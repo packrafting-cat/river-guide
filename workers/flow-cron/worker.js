@@ -8,6 +8,8 @@ const SITE = 'https://kayak-whitewater-river-guide.packrafting.cat';
 
 export default {
   async scheduled(event) {
+    // Una vez por hora, el resumen de lo que espera revisión: la guía decide si toca. Si falla, no afecta a los caudales.
+    if (new Date(event.scheduledTime).getUTCMinutes() < 3) await fetch(`${SITE}/api/push/digest`, { method: 'POST', signal: AbortSignal.timeout(30000) }).catch(() => {});
     const r = await fetch(`${SITE}/api/flow/refresh?max=8&t=${event.scheduledTime}`, {
       headers: { accept: 'application/json', 'user-agent': 'TheRiverGuide-cron/1.0' },
       signal: AbortSignal.timeout(90000),
