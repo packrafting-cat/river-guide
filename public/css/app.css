@@ -26,7 +26,8 @@ a { color: var(--accent-ink); }
   padding: 0 14px; background: var(--deep); color: #fff;
   padding-top: env(safe-area-inset-top);
 }
-.brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; min-width: 0; }
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; min-width: 0; }
+.brand a { color: inherit; text-decoration: none; }
 @font-face { font-family: 'Graduate'; src: url('/fonts/graduate.woff2') format('woff2'); font-display: swap; }
 /* Solo el emblema del logo (la imagen alargada se recorta por la izquierda). */
 .brand-logo { display: block; width: 50px; height: 44px; overflow: hidden; flex: none; }
@@ -35,18 +36,25 @@ a { color: var(--accent-ink); }
 .brand-name { font-weight: 700; letter-spacing: .02em; white-space: nowrap; font-size: 16px; }
 .brand-by { font-weight: 400; font-size: 12px; color: #b9d3df; letter-spacing: .03em; }
 .brand-pc { font-family: 'Graduate', 'Rockwell', 'Roboto Slab', serif; text-transform: uppercase; font-size: 12.5px; color: #fff; letter-spacing: .04em; }
+/* Enlace a la web de la asociación, en otra pestaña. Donde no cabe el nombre, sigue en el menú (.nav-pc). */
+.brand .brand-pc { padding: 6px 2px; text-decoration: underline; text-decoration-color: rgba(159,227,221,.6); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.brand .brand-pc:hover { color: #9fe3dd; }
+.topbar .brand a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 4px; }
 .brand-tag { font-size: 11.5px; color: #9fe3dd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mainnav { display: flex; gap: 4px; }
 .mainnav a { color: #d6e6ee; text-decoration: none; font-size: 14px; padding: 7px 10px; border-radius: 8px; white-space: nowrap; }
 .mainnav a:hover, .mainnav a[aria-current] { color: #fff; background: rgba(255,255,255,.1); }
-/* «Cómo funciona» (js/lang.js): texto en el menú de hamburguesa, solo «?» en la barra ancha. */
-.nav-how b { display: none; }
+/* «Participa» y «Aporta»: destacados, siempre juntos. En el menú de hamburguesa comparten fila. */
+.mainnav .nav-cta { color: #c3f0ec; font-weight: 700; background: rgba(159,227,221,.14); box-shadow: inset 0 0 0 1px rgba(159,227,221,.5); }
+.mainnav .nav-cta:is(:hover, [aria-current]) { color: #fff; background: rgba(159,227,221,.3); }
 
-/* Derecha de la cabecera (js/cabecera.js): café, idioma, «?», campana y cuenta. */
+/* Derecha de la cabecera (js/cabecera.js): café, idioma, campana y cuenta. */
 .nav-end { display: flex; align-items: center; gap: 8px; flex: none; margin-left: auto; }
 .nav-end .nav-bell { position: relative; justify-content: center; width: 44px; height: 44px; margin: 0; padding: 0; border-radius: 10px; }
 .nav-end .nav-bell svg { width: 20px; height: 20px; } .nav-end .nav-bell .hide-sm { display: none; }
 .nav-end + .nav-toggle { margin-left: 0; }
+.mz-num { position: absolute; top: -7px; right: -7px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #c2410c; color: #fff; border: 2px solid var(--deep, #0b2230); box-sizing: border-box; font-size: 11px; font-weight: 700; line-height: 16px; text-align: center; }
+.mz-num[hidden] { display: none; }
 .acct { position: relative; display: flex; }
 .acct-in { min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #9fe3dd; color: #0b2230; font: inherit; font-size: 15px; font-weight: 700; white-space: nowrap; cursor: pointer; }
 .acct-in:hover { background: #c3f0ec; }
@@ -54,8 +62,13 @@ a { color: var(--accent-ink); }
 .acct-face { display: grid; place-items: center; width: 100%; height: 100%; overflow: hidden; border: 2px solid #9fe3dd; border-radius: 50%; background: #12364a; color: #fff; font-size: 14px; font-weight: 700; }
 .acct-face img { width: 100%; height: 100%; object-fit: cover; }
 .topbar :is(.acct-in, .acct-me, .nav-bell, .nav-toggle, .lang-btn):focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-.acct-menu { position: absolute; right: 0; top: calc(100% + 8px); display: flex; flex-direction: column; width: max-content; min-width: 220px; max-width: min(300px, calc(100vw - 24px)); padding: 6px; border-radius: 12px; background: #fff; color: #0f1f2a; box-shadow: var(--shadow); }
+.acct-menu { position: absolute; right: 0; top: calc(100% + 8px); display: flex; flex-direction: column; width: max-content; min-width: 280px; max-width: min(320px, calc(100vw - 24px)); padding: 6px; border-radius: 12px; background: #fff; color: #0f1f2a; box-shadow: var(--shadow); }
 .acct-menu[hidden] { display: none; }
+.acct-menu { max-height: calc(100dvh - 72px); overflow-y: auto; }
+.acct-two { display: grid; grid-template-columns: 1fr 1fr; }
+.acct-more-links { margin: 4px 0; padding: 4px 0; border-block: 1px solid var(--line); } .acct-menu .acct-more-links a { min-height: 40px; font-size: 14px; color: var(--muted, #52656f); }
+.acct-menu .acct-two:first-of-type a { font-weight: 600; } .acct-menu a[aria-current] { text-decoration: underline; text-underline-offset: 3px; }
+.acct-menu .acct-admin { background: #0d4f6c; color: #fff; font-weight: 600; margin: 4px 0; } .acct-menu .acct-admin:is(:hover, :focus-visible) { background: #12688c; }
 .acct-menu p { margin: 0; padding: 8px 12px; font-size: 14px; overflow-wrap: anywhere; } .acct-msg:empty { display: none; }
 .acct-who { margin-bottom: 4px !important; border-bottom: 1px solid var(--line); }
 .acct-menu :is(a, button) { display: flex; align-items: center; min-height: 44px; padding: 6px 12px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; font-size: 15px; text-align: left; text-decoration: none; cursor: pointer; }
@@ -78,21 +91,24 @@ a { color: var(--accent-ink); }
   .mainnav > :is(.lang-sw, .nav-me, .nav-coffee, .nav-bell) { display: none; }
   .nav-end > :is(.lang-sw, .nav-coffee) { margin: 0; }
   .nav-end .lang-btn, .nav-end .nav-coffee { min-height: 36px; }
-  .nav-end .nav-how { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; color: #d6e6ee; font-size: 14px; text-decoration: none; }
-  .nav-end .nav-how:hover { background: rgba(255,255,255,.1); color: #fff; }
-  .nav-how b { display: inline; } .nav-how span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
-/* Hasta aquí, en francés no caben los textos completos: el café se queda en su icono. */
-@media (min-width: 1641px) and (max-width: 2159px) { .mainnav > a { padding-inline: 8px; } .nav-end .nav-coffee .hide-sm { display: none; } }
+@media (min-width: 1641px) and (max-width: 2159px) { .mainnav > a { padding-inline: 8px; } }
+@media (min-width: 1641px) and (max-width: 1759px) { .mainnav > a { padding-inline: 6px; } }
 
-/* Sin sitio para el nombre junto al menú desplegado, queda solo el emblema. */
-@media (max-width: 1919px) { .topbar .brand-text { display: none; } }
+/* El lema, solo en pantallas muy anchas. Sin sitio para el nombre (móvil, y francés con la barra justa), queda el emblema
+   y el enlace a Packrafting.cat vuelve al menú. */
+@media (max-width: 2119px) { .brand-tag { display: none; } }
+@media (min-width: 860px) { .mainnav .nav-pc { display: none; } }
+@media (max-width: 859px) { .topbar .brand-text { display: none; } }
+@media (min-width: 1641px) and (max-width: 1779px) { .topbar:lang(fr) .brand-text { display: none; } .topbar:lang(fr) .mainnav .nav-pc { display: block; } }
 
 /* ---------- avisos ---------- */
 .nav-me { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: #d6e6ee !important; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 6px 10px; margin-left: 4px; text-decoration: none; white-space: nowrap; }
 .nav-me:hover { background: rgba(255,255,255,.1); color: #fff !important; }
-.nav-coffee { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; color: #ffe680 !important; background: none; border: 1px solid rgba(255,230,128,.5); border-radius: 8px; padding: 6px 10px; margin-left: 4px; text-decoration: none; white-space: nowrap; }
-.nav-coffee:hover { background: rgba(255,230,128,.14); }
+/* «Invítanos a un café»: siempre en amarillo y con el texto entero (decisión de Sergi, 23/12/2026). */
+.nav-coffee { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; color: #2b2200 !important; background: #ffdd00; border: 1px solid #e6c500; border-radius: 8px; padding: 6px 10px; margin-left: 4px; text-decoration: none; white-space: nowrap; }
+.nav-coffee:hover, .mainnav .nav-coffee:hover { background: #ffe633; }
+.nav-end .nav-coffee { min-height: 36px; margin: 0; box-sizing: border-box; } .nav-end .nav-coffee .hide-sm { display: inline; }
 .nav-bell { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 14px; color: #d6e6ee; background: transparent; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 6px 10px; cursor: pointer; margin-left: 4px; }
 .nav-bell svg { width: 16px; height: 16px; fill: currentColor; }
 .nav-bell:hover { color: #fff; background: rgba(255,255,255,.1); }
@@ -165,7 +181,17 @@ a { color: var(--accent-ink); }
 .drawer-body { padding: 6px 16px 12px; overflow: auto; flex: 1; }
 .drawer-foot { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-top: 1px solid var(--line); font-weight: 600; }
 .close { border: 0; background: transparent; font-size: 26px; line-height: 1; cursor: pointer; color: var(--muted); padding: 0 4px; }
-.close.floating { position: sticky; top: 8px; float: right; margin: 8px 8px -40px 0; z-index: 2; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.92); box-shadow: 0 1px 6px rgba(0,0,0,.2); color: var(--ink); }
+.close.floating { flex: none; margin-left: auto; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.92); box-shadow: 0 1px 6px rgba(0,0,0,.2); color: #0f1f2a; }
+/* Al bajar por la ficha, la × va en una barra con el nombre del tramo: así no tapa el texto. Arriba solo se ve la ×. */
+.detail-bar { position: sticky; top: 0; height: 0; z-index: 5; }
+.detail-bar > div { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 8px 0 18px; margin-top: 0; }
+.detail-bar b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; visibility: hidden; }
+.detail-bar b span { font-weight: 400; color: var(--muted); }
+.is-scrolled > .detail-bar > div { background: var(--panel, #fff); box-shadow: 0 1px 0 var(--line); }
+[data-theme=dark] .is-scrolled > .detail-bar > div { background: #172a35; }
+.is-scrolled > .detail-bar b { visibility: visible; }
+.is-scrolled > .detail-bar .close.floating { background: none; box-shadow: none; color: var(--ink); }
+#detail .block { scroll-margin-top: 46px; }
 .field { display: block; border: 0; padding: 0; margin: 0 0 14px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .field legend { padding: 0; margin-bottom: 6px; }
 .field select { display: block; width: 100%; margin-top: 6px; font: inherit; font-size: 15px; color: var(--ink); padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
@@ -257,7 +283,7 @@ body.detail-open .leaflet-right { right: 412px; }
 
 /* ---------- móvil ---------- */
 @media (max-width: 720px) {
-  .hide-sm, .brand-text { display: none; }
+  .hide-sm:not(.nav-pc), .brand-text { display: none; }
   .mainnav a { padding: 7px 8px; font-size: 13px; }
   .btn-filters span { display: none; }
   .drawer-left { left: 8px; right: 8px; width: auto; bottom: 8px; }
@@ -381,6 +407,8 @@ body.detail-open .leaflet-right { right: 412px; }
 .aj-row { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
 .aj-col { flex-direction: column; align-items: flex-start; }
 .aj-opt { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.aj-opt select { min-width: 0; max-width: 100%; }
+.aj-col .aj-opt { max-width: 100%; }
 .aj-opt small { color: var(--muted); }
 .aj-card select, .aj-card input[type=text], .aj-card input:not([type]) { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; }
 .aj-saved { position: fixed; right: 16px; bottom: 16px; background: var(--accent-ink); color: #fff; padding: 6px 12px; border-radius: 999px; z-index: 50; }
@@ -477,16 +505,17 @@ small.est { font-weight: 500; color: var(--muted); border-bottom: 1px dotted cur
 .topbar.nav-open .nav-toggle .l3 { transform: translateY(-6px) rotate(-45deg); }
 @media (max-width: 1640px) {
   .nav-toggle { display: inline-flex; }
-  .topbar .brand-text { display: none; }
   .mainnav {
     position: fixed; left: 0; right: 0; top: calc(var(--top) + env(safe-area-inset-top)); z-index: 1001;
-    flex-direction: column; align-items: stretch; gap: 2px; padding: 8px 12px calc(16px + env(safe-area-inset-bottom));
+    display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 2px 8px; padding: 8px 12px calc(16px + env(safe-area-inset-bottom));
     max-height: calc(100dvh - var(--top)); overflow-y: auto; overscroll-behavior: contain;
     background: var(--deep); box-shadow: 0 12px 24px rgba(0,0,0,.3);
     opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .18s, transform .18s, visibility .18s;
   }
+  .mainnav > * { grid-column: 1 / -1; }
+  .mainnav > .nav-cta { grid-column: auto; margin: 4px 0; text-align: center; }
   .topbar.nav-open .mainnav { opacity: 1; visibility: visible; transform: none; }
-  .mainnav a, .mainnav .hide-sm { display: block; }
+  .mainnav a, .mainnav .hide-sm:not(.nav-pc) { display: block; }
   .mainnav a { font-size: 16px; padding: 12px 12px; border-radius: 10px; }
   .nav-app:not([hidden]) { display: block; width: 100%; padding: 12px; border: 0; border-radius: 10px; background: none; color: #d6e6ee; font: inherit; font-size: 16px; text-align: left; cursor: pointer; }
   .nav-app:hover { background: rgba(255,255,255,.1); color: #fff; }
@@ -514,10 +543,52 @@ small.est { font-weight: 500; color: var(--muted); border-bottom: 1px dotted cur
 .topbar.nav-open { z-index: 3000; }
 
 
+/* Casillas con varios datos (Topo Dirk, Cuenca, Descensos): dato principal, enlaces y explicación */
+.fact-sub { display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; font-weight: 600; }
+.fact-note { display: block; margin-top: 2px; font-size: 11px; line-height: 1.35; font-weight: 400; color: var(--muted, #667); }
+.fact-go { font: inherit; padding: 0; border: 0; background: none; color: var(--accent-ink); text-decoration: underline; cursor: pointer; }
+
+/* Descensos en la ficha del mapa (los de la página del tramo están en tramo.css) */
+/* Jerarquía por peso y color antes que por tamaño: fecha y caudal en negrita, compañeros en color de texto y el resto en gris. */
+.cd-top { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 12px; margin: 16px 0 4px; }
+.cd-top h3 { margin: 0; }
+.cd-link { font: inherit; font-size: 13px; font-weight: 600; padding: 4px 0; border: 0; background: none; color: var(--accent-ink); cursor: pointer; }
+.cd-link:hover { text-decoration: underline; }
+.card-descents .tr-descents { list-style: none; margin: 0; padding: 0; font-size: 13px; line-height: 1.4; }
+.card-descents .tr-descents li { padding: 1px 0 1px 10px; margin: 0 0 10px; border-left: 3px solid var(--line); overflow-wrap: anywhere; }
+.card-descents .tr-descents li[data-cm] { border-left-color: var(--accent); }
+.card-descents .tr-descents p { margin: 0; line-height: inherit; }
+.cd-head { display: flex; align-items: baseline; gap: 0 8px; }
+.cd-head .tr-d-date { color: var(--ink); font-size: 14px; font-weight: 700; text-decoration: none; }
+.cd-head a.tr-d-date:hover { text-decoration: underline; }
+.cd-head .tr-d-tag { font-size: 11px; font-weight: 600; color: var(--accent-ink); }
+.cd-flow { margin-left: auto; white-space: nowrap; font-size: 14px; font-weight: 700; color: #1d6fa5; }
+[data-theme=dark] .cd-flow { color: #7cc0ea; }
+.card-descents .tr-crew { font-size: 13px; color: var(--ink); font-weight: 500; }
+.card-descents .tr-crew .cp-av, .card-descents li .tr-crew > .muted:first-child { display: none; }
+.card-descents .cp-chip { color: inherit; text-decoration: none; }
+.card-descents .cp-chip:hover { text-decoration: underline; }
+.card-descents .cp-chip:has(+ .cp-chip)::after { content: ', '; }
+.cd-meta, .cd-text { color: var(--muted); font-size: 12.5px; }
+.cd-meta > *:not(:first-child)::before { content: '·'; display: inline-block; margin: 0 5px; font-weight: 400; color: var(--muted); }
+.cd-meta b { font-weight: 600; }
+.cd-meta .tr-dl::after { content: ':'; }
+.cd-meta a { font-weight: 600; text-decoration: none; }
+.cd-head .cd-meta { margin-left: auto; text-align: right; }
+.card-descents .cd-hazard { color: #8a4b00; font-size: 12.5px; }
+[data-theme=dark] .card-descents .cd-hazard { color: #ffc27a; }
+.cd-text, .card-descents li .tr-crew { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.cd-text p { display: inline; }
+.cd-text .tr-dname { font-weight: 600; }
+.cd-text .tr-dl::after { content: ':'; }
+.cd-open .cd-text, .card-descents li.cd-open .tr-crew { display: block; }
+.cd-open .cd-text p { display: block; }
+.card-descents .cd-more { font-size: 12px; padding: 2px 0; }
+
 /* Cuenca: enlace al SAIH de la demarcación y cadena de afluentes (basins.js) */
-.basin-link small { color: var(--muted, #667); font-weight: normal; }
+.basin-link small { color: inherit; font-size: inherit; font-weight: inherit; }
 .basin-chain { display: block; font-size: .85em; color: var(--muted, #667); margin-top: .15em; }
-.facts .basin-chain { font-size: max(12px, .75em); font-weight: 400; line-height: 1.35; }
+.facts .basin-chain { font-size: 11px; font-weight: 400; line-height: 1.35; }
 .videos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
 .videos a { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: inherit; font-size: .9em; line-height: 1.3; }
 .videos img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; background: #e3e7ea; }
@@ -592,6 +663,7 @@ a.cm-btn { text-decoration: none; }
 .pts-list { list-style: none; margin: 8px 0 0; padding: 0; font-size: 13.5px; }
 .pts-list li { padding: 3px 0; border-bottom: 1px dashed #e3e8eb; }
 .pts-list li b { display: inline-block; min-width: 56px; color: #3c4d57; font-variant-numeric: tabular-nums; }
+[data-theme=dark] .pts-list li b { color: var(--ink); }
 .pts-list .pt-hazard { color: #a1281b; }
 .pts-more { font-size: 13px; margin: 6px 0 0; }
 .pt-grade { font-style: normal; font-size: 11px; font-weight: 700; background: #2378c8; color: #fff; border-radius: 4px; padding: 0 5px; }

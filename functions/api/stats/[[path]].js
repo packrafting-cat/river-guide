@@ -12,16 +12,22 @@
  *     en el mapa (va en ?t=…), así que el mapa y la ficha completa avisan aquí. Sin IP, sin cookies,
  *     sin identificador: solo día, tramo, vía y número de aperturas.
  *
- *   POST /api/stats/hit        → { id, via: 'mapa' | 'ficha' }   (público)
+ *  3. De dónde vienen: tablas visit_sources (visitas por fuente) y tramo_sources (fichas por cómo se abren y fuente).
+ *     El navegador manda solo el nombre de la fuente (public/js/origen-modelo.js), sin la dirección anterior.
+ *
+ *   POST /api/stats/hit        → { id, via: 'mapa' | 'ficha', from: 'fuera' | 'mapa' | 'guia', src }   (público)
+ *   POST /api/stats/visit      → { src }                         (público)
  *   GET  /api/stats?days=30    → { web, tramos, config }         (zona «estadisticas»)
  */
 import { deny } from '../../_lib/auth.js';
+import { isSource } from '../../../public/js/origen-modelo.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
 });
 const SID = /^[a-z0-9-]{1,140}$/;
-const VIAS = new Set(['mapa', 'ficha']);
+const VIAS = new Set(['mapa', 'ficha']), FROM = new Set(['fuera', 'mapa', 'guia']);
+const MAX_WEBS = 150; // webs distintas que se apuntan por su nombre cada día; el resto, juntas
 const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|monitor|curl|wget|python|httpclient|facebookexternalhit/i;
 const HOST = 'kayak-whitewater-river-guide.packrafting.cat';
 const day = (d) => d.toISOString().slice(0, 10);
@@ -29,6 +35,37 @@ const day = (d) => d.toISOString().slice(0, 10);
 async function ensure(db) {
   await db.prepare(`CREATE TABLE IF NOT EXISTS tramo_views (
     day TEXT, id TEXT, via TEXT, n INTEGER, PRIMARY KEY (day, id, via))`).run();
+}
+async function ensureSources(db) {
+  await db.prepare('CREATE TABLE IF NOT EXISTS visit_sources (day TEXT, src TEXT, n INTEGER, PRIMARY KEY (day, src))').run();
+  await db.prepare('CREATE TABLE IF NOT EXISTS tramo_sources (day TEXT, id TEXT, how TEXT, src TEXT, n INTEGER, PRIMARY KEY (day, id, how, src))').run();
+}
+/** La fuente, si es de las conocidas. Quien quiera llenar la tabla de webs inventadas se queda en «otras». */
+async function cleanSource(db, src, today) {
+  if (!isSource(src)) return null;
+  if (!src.startsWith('web:') || await db.prepare('SELECT 1 AS n FROM visit_sources WHERE day = ? AND src = ?').bind(today, src).first()) return src;
+  const { n } = await db.prepare("SELECT COUNT(*) AS n FROM visit_sources WHERE day = ? AND src LIKE 'web:%'").bind(today).first();
+  return n < MAX_WEBS ? src : 'web:otras.webs';
+}
+async function visit(request, env) {
+  if (!env.DB || BOT.test(request.headers.get('user-agent') || '')) return json({ ok: true });
+  const b = await request.json().catch(() => ({})), today = day(new Date());
+  await ensureSources(env.DB);
+  const src = b?.src === 'guia' ? null : await cleanSource(env.DB, b?.src, today);
+  if (!src) return json({ error: 'datos' }, 400);
+  await env.DB.prepare('INSERT INTO visit_sources (day, src, n) VALUES (?, ?, 1) ON CONFLICT(day, src) DO UPDATE SET n = n + 1').bind(today, src).run();
+  return json({ ok: true });
+}
+async function sources(env, since) {
+  if (!env.DB) return { visits: [], opened: [], tramos: [], first: null };
+  await ensureSources(env.DB);
+  const all = async (q) => (await env.DB.prepare(q).bind(since).all()).results;
+  return {
+    visits: await all('SELECT src, SUM(n) AS n FROM visit_sources WHERE day >= ? GROUP BY src ORDER BY n DESC LIMIT 200'),
+    opened: await all('SELECT src, SUM(n) AS n, SUM(CASE WHEN how = \'fuera\' THEN n ELSE 0 END) AS direct FROM tramo_sources WHERE day >= ? GROUP BY src ORDER BY n DESC LIMIT 200'),
+    tramos: await all('SELECT id, how, src, SUM(n) AS n FROM tramo_sources WHERE day >= ?1 AND id IN (SELECT id FROM tramo_views WHERE day >= ?1 GROUP BY id ORDER BY SUM(n) DESC, id LIMIT 100) GROUP BY id, how, src'),
+    first: (await env.DB.prepare('SELECT MIN(day) AS d FROM visit_sources').first())?.d || null,
+  };
 }
 
 async function hit(request, env) {
@@ -41,6 +78,11 @@ async function hit(request, env) {
   await ensure(env.DB);
   await env.DB.prepare(`INSERT INTO tramo_views (day, id, via, n) VALUES (?, ?, ?, 1)
     ON CONFLICT(day, id, via) DO UPDATE SET n = n + 1`).bind(day(new Date()), id, via).run();
+  if (FROM.has(b.from)) {
+    await ensureSources(env.DB);
+    const src = await cleanSource(env.DB, b.src, day(new Date()));
+    if (src) await env.DB.prepare('INSERT INTO tramo_sources (day, id, how, src, n) VALUES (?, ?, ?, ?, 1) ON CONFLICT(day, id, how, src) DO UPDATE SET n = n + 1').bind(day(new Date()), id, b.from, src).run();
+  }
   return json({ ok: true });
 }
 
@@ -49,7 +91,7 @@ async function tramos(env, since) {
   await ensure(env.DB);
   const top = await env.DB.prepare(`SELECT id, SUM(CASE WHEN via='mapa' THEN n ELSE 0 END) AS mapa,
       SUM(CASE WHEN via='ficha' THEN n ELSE 0 END) AS ficha, SUM(n) AS total
-    FROM tramo_views WHERE day >= ? GROUP BY id ORDER BY total DESC LIMIT 100`).bind(since).all();
+    FROM tramo_views WHERE day >= ? GROUP BY id ORDER BY total DESC, id LIMIT 100`).bind(since).all();
   const daily = await env.DB.prepare('SELECT day, SUM(n) AS n FROM tramo_views WHERE day >= ? GROUP BY day ORDER BY day').bind(since).all();
   const tot = await env.DB.prepare('SELECT COUNT(DISTINCT id) AS ids, COALESCE(SUM(n),0) AS n FROM tramo_views WHERE day >= ?').bind(since).first();
   return { top: top.results, daily: daily.results, distinct: tot?.ids || 0, total: tot?.n || 0 };
@@ -135,15 +177,16 @@ export async function onRequest({ request, env, params }) {
     if (request.method !== 'POST') return json({ error: 'método' }, 405);
     return hit(request, env);
   }
+  if (path === 'visit') return request.method === 'POST' ? visit(request, env) : json({ error: 'método' }, 405);
   if (path !== '' || request.method !== 'GET') return json({ error: 'no encontrado' }, 404);
   const no = await deny(request, env, 'estadisticas');
   if (no) return no;
   const days = Math.min(Math.max(parseInt(new URL(request.url).searchParams.get('days'), 10) || 30, 1), 366);
   const until = new Date();
   const since = new Date(until.getTime() - days * 864e5);
-  const [w, t] = await Promise.all([web(env, since, until), tramos(env, day(since))]);
+  const [w, t, src] = await Promise.all([web(env, since, until), tramos(env, day(since)), sources(env, day(since))]);
   return json({
-    days, since: day(since), web: w, tramos: t,
+    days, since: day(since), web: w, tramos: t, sources: src,
     config: { token: !!env.CF_API_TOKEN, account: !!env.CF_ACCOUNT_ID, site: !!env.CF_WA_SITE_TAG, db: !!env.DB },
   });
 }

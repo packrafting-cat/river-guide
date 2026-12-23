@@ -23,7 +23,7 @@ export const SECTIONS = [
     'Si activas los avisos, la dirección técnica que da tu navegador para enviártelos y qué tramos sigues. Se borra al desactivarlos o cuando deja de funcionar.',
     'Los avisos personales de la campana, como los de un tramo que sigues o una aportación aceptada. Los guardamos tres meses, unidos a tu cuenta si has entrado con ella.',
     'Si dictas una ruta o pides ayuda a la IA, el audio y el texto se procesan en Cloudflare para rellenar el formulario. El audio no se guarda.',
-    'Cuántas veces se abre cada ficha, sin saber quién lo hace, y estadísticas de visitas de Cloudflare sin cookies.',
+    'Cuántas veces se abre cada ficha y desde qué web o app llegan las visitas (por ejemplo, Instagram o Google), sin saber quién lo hace, y estadísticas de visitas de Cloudflare sin cookies.',
   ]],
   ['Si tienes una cuenta', [
     'Guardamos tu nombre o alias, la clave pública de cada dispositivo y qué aportaciones son tuyas. Tu huella o tu cara nunca salen de tu dispositivo, y no hay contraseña.',
@@ -36,7 +36,7 @@ export const SECTIONS = [
     'Si quieres que te pregunten por los tramos que conoces, publicamos tu nombre o alias y la web o el Instagram que elijas. Puedes dejar de aparecer cuando quieras.',
     'Si eres socio de la asociación, lo anotamos en tu cuenta para aplicarte su precio en los regalos.',
     'Si eres socio, podemos enviarte una invitación con el email que diste a la asociación. Guardamos tu nombre, tu número de socio y tu email cifrado. Si no la aceptas, lo borramos 30 días después de que caduque.',
-    'Tus ríos preferidos se guardan en tu cuenta y cuentan, sin tu nombre, en el top de la comunidad. Solo salen en tu ficha pública si lo pides, y puedes retirarlos cuando quieras.',
+    'Tus ríos preferidos se guardan en tu cuenta y cuentan, sin tu nombre, en el top de la comunidad. Si tienes ficha pública, salen en ella cuando comprobamos que eres tú, y puedes retirarlos cuando quieras. Los que elegiste cuando eran privados solo salen si lo pides.',
     'Puedes borrar la cuenta desde «Mi guía». Lo que aportaste se queda en la guía sin tu nombre.',
   ]],
   ['Compañeros de ruta', [

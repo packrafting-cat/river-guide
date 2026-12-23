@@ -46,8 +46,19 @@ function descentItem(c, closed = false) {
   const more = `${x.time ? `\nHora de inicio: ${esc(x.time)}` : ''}${flow}${feel ? `\nSensación: ${feel}` : ''}${[['Porteos', x.portage === 'no' ? 'no hubo' : x.portage ? String(x.portages || 'sí') : ''], ['Obstáculos', x.hazards], ['Duración', x.minutes ? `${Math.floor(x.minutes / 60)} h ${x.minutes % 60} min` : ''], ['Embarcación', (x.craft || []).join(', ')]].filter(([, v]) => v).map(([k, v]) => `\n${k}: ${esc(v)}`).join('')}${x.notes ? `\nNotas: ${esc(x.notes)}` : ''}${x.proposal ? `\nViene de la propuesta #${Number(x.proposal)}${x.by ? `, de ${esc(x.by)}` : ''}` : ''}`;
   return `<div class="item"><div class="meta"><span class="tag">Descenso</span>${tramo(c.sid)} · ${date(c.date)}${closed ? `<span class="tag ${c.status === 'ok' ? 'okk' : 'rej'}">${c.status === 'ok' ? 'publicado' : 'descartado'}</span>` : ''}${goto(c.sid)}</div>
     <p><b>${esc(c.day.split('-').reverse().join('/') || 'Sin fecha')}</b>${c.companions.length ? `\nCompañeros: ${esc(c.companions.join(', '))}` : ''}${more}${albums.map((u) => `\n<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a>`).join('')}</p>
-    <div class="acts">${c.status !== 'ok' ? `<button class="ok" onclick="rgSet('descent', ${c.id}, 'ok')">Publicar</button>` : ''}${c.status !== 'rejected' ? `<button class="no" onclick="rgSet('descent', ${c.id}, 'rejected')">${closed ? 'Retirar' : 'Descartar'}</button>` : ''}</div></div>`;
+    <div class="acts">${c.status !== 'ok' ? `<button class="ok" onclick="rgSet('descent', ${c.id}, 'ok')">Publicar</button>` : ''}${c.status !== 'rejected' ? `<button class="no" onclick="rgSet('descent', ${c.id}, 'rejected')">${closed ? 'Retirar' : 'Descartar'}</button>` : ''}</div>
+    <details class="ds-fix"><summary>Corregir obstáculos y notas</summary><form onsubmit="rgTexts(event, ${c.id})">
+      <label>Obstáculos <small>(solo peligros: árbol cruzado, presa, sifón…)</small><textarea name="hazards" rows="2" maxlength="600">${esc(x.hazards || '')}</textarea></label>
+      <label>Notas <small>(caudal, ecoflow, comentarios…)</small><textarea name="notes" rows="3" maxlength="1500">${esc(x.notes || '')}</textarea></label>
+      <div class="acts"><button class="ok">Guardar textos</button></div></form></details></div>`;
 }
+window.rgTexts = async (e, id) => {
+  e.preventDefault();
+  const f = e.target, r = await api(`admin/descent/${id}/texts`, { method: 'POST', body: JSON.stringify({ hazards: f.elements.hazards.value, notes: f.elements.notes.value }) });
+  if (!r.ok) { alert((await r.json().catch(() => ({}))).error || 'No se ha podido guardar.'); return; }
+  $('#moderation-result').textContent = 'Textos corregidos.';
+  load();
+};
 
 // Las fotos pendientes no se cargan automáticamente desde servidores de terceros.
 let previews=[];

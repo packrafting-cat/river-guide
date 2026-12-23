@@ -6,6 +6,8 @@
  * Criterio de Sergi (22/12/2026): se publican también las «Notas» y los textos que nombran a personas. De las
  * notas solo se quitan las frases de gestión de la hoja (filas, km por confirmar…), enlaces y datos de contacto.
  */
+import { transportHtml } from '../public/js/tramo-info.js';
+
 const clean = (v) => String(v ?? '').replace(/\s+/g, ' ').trim();
 const norm = (v) => clean(v).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const MANAGE = /confirmad[oa]|\bSergi\b|\bfilas?\b|\bficha\b|provisional|asignados|contabiliz|no sumar|no duplicar|sin duplicar|Km1|\bGPX\b|\bOSM\b|\bMap\b|backlog|auditor[ií]a|geometr[ií]a|duplicad|documental|wikiloc|pendientes? de|verificad|verificar|sin umbrales|registro de actividad|scouting original|subdivisi[oó]n|distancia (?:de referencia|personal|provisional)|kilometraje|km personales|álbum|fecha corregida|interpretaci[oó]n|según longitud|medici[oó]n|sustitu|estimaci[oó]n|cartogr[aá]fic|waypoint|sin cambios|consultado|\btrack\b|EVO|Eaux Vives|4-paddlers|geolocalizad|caudal elaborado|fotograf[ií]a original|foto original|fotos y capturas|confirmar|^descenso (?:personal|realizado el) [\d/]+\.?$|^realizado el [\d/]+\.?$|https?:|@|(?:\+?\d[ .-]?){9,}/i;
@@ -65,7 +67,7 @@ export function descentInfoHtml(o) {
   const row = (t, v) => `<span class="tr-dx"><span class="muted tr-dl">${t}</span> <span>${v}</span></span>`;
   const facts = [
     o.k && row('Distancia', `${String(o.k).replace('.', ',')} km`), o.g && row('Dificultad', esc(o.g)), o.h && row('Duración', esc(o.h)),
-    o.a && row('Embarque', esc(o.a)), o.b && row('Desembarque', esc(o.b)), o.t && row('Transporte', esc(o.t)),
+    o.a && row('Embarque', esc(o.a)), o.b && row('Desembarque', esc(o.b)), o.t && row('Transporte', transportHtml(o.t)),
     o.s && row('Valoración', `<span role="img" aria-label="${o.s} de 5">${'★'.repeat(o.s)}${'☆'.repeat(Math.max(0, 5 - o.s))}</span>`),
   ].filter(Boolean);
   const a = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;

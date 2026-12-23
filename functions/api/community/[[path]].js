@@ -5,7 +5,7 @@
  * Público:
  *   GET  /api/community/stats              → { r: { <tramo>: [n, media] }, v: { <tramo>: votos } }
  *   GET  /api/community/tramo/<id>         → { n, avg, comments: [{ stars, text, name, date }], votes }
- *   POST /api/community/rate               → { sid, cid, stars, text?, name?, web? }
+ *   POST /api/community/rate               → { sid, cid, stars, scenery?, ww?, text?, name?, web? } general, paisaje y aguas bravas, de 1 a 5
  *   POST /api/community/vote               → { sid, cid, on }
  *   POST /api/community/correction         → { sid, text, email?, cid?, web? }
  *   GET  /api/community/descents           → todos los aprobados, para la sincronización: { descents: [{ sid, d, p: [ids públicos], po }] }
@@ -39,7 +39,7 @@ import { badgeExtras } from '../../_lib/references.js';
 import { spentBy } from '../../_lib/gifts.js';
 import { settle, awardsOf, catchUp, balance, badgesOf, sectionReader } from '../../_lib/awards.js';
 import { ensureHazards, normalizeHazard, addHazard, publicHazards, hazardList, HAZARD_STATUSES } from '../../_lib/hazards.js';
-import { normalizeDescent, resolveFlow, ensureDescents, nameKey } from '../../_lib/descents.js';
+import { normalizeDescent, withTexts, resolveFlow, ensureDescents, nameKey } from '../../_lib/descents.js';
 import { normalizeLists } from '../../_lib/companion-lists.js';
 import { normalizeProposal, photoProposalPatch, photoKinds, proposalKinds } from '../../_lib/companion-proposals.js';
 
@@ -68,6 +68,7 @@ async function schema(db) {
   await ensureDescents(db);
   await ensureHazards(db);
   for (const c of ['feel', 'day']) try { await db.prepare(`ALTER TABLE ratings ADD COLUMN ${c} TEXT`).run(); } catch { /* ya existe */ }
+  for (const c of ['scenery', 'ww']) try { await db.prepare(`ALTER TABLE ratings ADD COLUMN ${c} INTEGER`).run(); } catch { /* ya existe */ }
   try { await db.prepare('ALTER TABLE corrections ADD COLUMN cid TEXT').run(); } catch { /* ya existe */ }
   for (const t of ['corrections', 'descents']) {
     await creditColumn(db, t);
@@ -136,7 +137,10 @@ async function rate(request, env, db) {
   const s = await tramo(env, request, b.sid);
   const stars = Math.round(Number(b.stars));
   const cid = String(b.cid || '');
+  // Paisaje y aguas bravas son opcionales: null si no vienen.
+  const [scenery, ww] = [b.scenery, b.ww].map((v) => (v == null || v === '' ? null : Math.round(Number(v))));
   if (!s) return json({ error: 'tramo no encontrado' }, 400);
+  if ([scenery, ww].some((v) => v !== null && !(v >= 1 && v <= 5))) return json({ error: 'elige de 1 a 5 estrellas' }, 400);
   if (!(stars >= 1 && stars <= 5)) return json({ error: 'elige de 1 a 5 estrellas' }, 400);
   if (!/^[\w-]{16,64}$/.test(cid)) return json({ error: 'identificador no válido' }, 400);
   const ip = await ipHash(request);
@@ -152,6 +156,8 @@ async function rate(request, env, db) {
   const keep = prev && prev.status === 'ok' && prev.text === text;
   await db.prepare('INSERT INTO ratings (sid, cid, stars, text, name, status, created, ip) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(sid, cid) DO UPDATE SET stars = excluded.stars, text = excluded.text, name = excluded.name, status = ?, updated = ?, ip = excluded.ip')
     .bind(b.sid, hc, stars, text, name, status, now(), ip, keep ? 'ok' : status, now()).run();
+  // La ficha solo pide la general: al cambiarla allí no se pierden las otras dos.
+  if (scenery || ww) await db.prepare('UPDATE ratings SET scenery = COALESCE(?, scenery), ww = COALESCE(?, ww) WHERE sid = ? AND cid = ?').bind(scenery, ww, b.sid, hc).run();
   if (feel) await db.prepare('UPDATE ratings SET feel = ?, day = ? WHERE sid = ? AND cid = ?').bind(feel, day, b.sid, hc).run();
   if (text && !keep) {
     await notifyAdmins(db, { title: `Comentario nuevo · ${s.r}`, body: `${'★'.repeat(stars)} ${text.slice(0, 140)}`, url: '/admin/comunidad/' }).catch(() => {});
@@ -407,7 +413,7 @@ async function mine(request, env, db) {
   if (!/^[\w-]{16,64}$/.test(cid)) return json({ error: 'identificador no válido' }, 400);
   const who = await whoami(request, env);
   const hc = who?.id ? accountId(who.id) : await browserId(cid);
-  const r = await db.prepare('SELECT sid, stars, text, name, status, COALESCE(updated, created) AS date FROM ratings WHERE cid = ? ORDER BY date DESC').bind(hc).all();
+  const r = await db.prepare('SELECT sid, stars, scenery, ww, text, name, status, COALESCE(updated, created) AS date FROM ratings WHERE cid = ? ORDER BY date DESC').bind(hc).all();
   const v = await db.prepare('SELECT v.sid, v.created AS date, (SELECT COUNT(*) FROM votes x WHERE x.sid = v.sid) AS total FROM votes v WHERE v.cid = ? ORDER BY v.created DESC').bind(hc).all();
   const c = await db.prepare("SELECT sid, text, status, created AS date, CASE WHEN status = 'rejected' THEN note END AS note FROM corrections WHERE cid = ? ORDER BY id DESC").bind(hc).all();
   const p = await db.prepare('SELECT companion,label,kind,status,created AS date,updated FROM companion_proposals WHERE cid=? ORDER BY id DESC').bind(hc).all();
@@ -473,6 +479,17 @@ async function admin(request, env, db, route) {
     const r = await db.prepare('UPDATE hazards SET status = ?, note = ?, updated = ? WHERE id = ? AND status = ?').bind(status, reason(status, note), now(), id, row.status).run();
     if (!r.meta.changes) return json({ error: 'El estado ha cambiado.' }, 409);
     return json({ ok: true, ...await award(request, env, db, 'hazard', id, status), notification: status === 'ok' && row.status === 'open' ? await notifyCommunityAccepted(db, row.cid, 'hazard') : null });
+  }
+  // Corregir los textos de un descenso, p. ej. un comentario escrito en la casilla de obstáculos. No cambia estado ni gotas.
+  const dt = route.match(/^admin\/descent\/(\d+)\/texts$/);
+  if (request.method === 'POST' && dt) {
+    const b = await body(request), id = Number(dt[1]);
+    const row = await db.prepare('SELECT data FROM descents WHERE id=?').bind(id).first();
+    if (!row) return json({ error: 'No encontrado' }, 404);
+    const old = row.data || '{}';
+    const r = await db.prepare("UPDATE descents SET data=?,updated=? WHERE id=? AND COALESCE(data,'{}')=?").bind(JSON.stringify(withTexts(JSON.parse(old), b)), now(), id, old).run();
+    if (!r.meta.changes) return json({ error: 'El descenso ha cambiado. Recarga la página.' }, 409);
+    return json({ ok: true });
   }
   const ds = route.match(/^admin\/descent\/(\d+)$/);
   if (request.method === 'POST' && ds) {

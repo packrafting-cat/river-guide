@@ -1,7 +1,4 @@
 /* Mensajes destacados (js/mensajes.js). Por debajo del buscador, los filtros, la ficha del mapa y los avisos de peligro. */
-.nav-bell { position: relative; }
-.mz-num { position: absolute; top: -7px; right: -7px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #c2410c; color: #fff; border: 2px solid var(--deep, #0b2230); box-sizing: border-box; font-size: 11px; font-weight: 700; line-height: 16px; text-align: center; }
-.mz-num[hidden] { display: none; }
 @media (prefers-reduced-motion: no-preference) { .nav-bell.ring svg { transform-origin: 50% 10%; animation: mz-ring .8s ease-in-out .6s 2; } }
 @keyframes mz-ring { 0%, 100% { transform: none; } 15% { transform: rotate(18deg); } 35% { transform: rotate(-16deg); } 55% { transform: rotate(10deg); } 75% { transform: rotate(-6deg); } }
 .mz-card { position: fixed; z-index: 998; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: min(360px, calc(100vw - 32px)); padding: 12px 14px 14px; background: #fff; color: #0f1f2a; border-radius: 14px; border-top: 4px solid #19a7a0; box-shadow: 0 8px 30px rgba(10, 30, 45, .28); animation: mz-in .25s ease-out; max-height: calc(100dvh - 90px); overflow-y: auto; }

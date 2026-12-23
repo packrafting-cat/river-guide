@@ -41,7 +41,7 @@ async function loadCommunity(list, sid) {
   }
   if (list.children.length) list.hidden = false;
   if (list.querySelector('[data-cm]')) {
-    const n = list.closest('section')?.querySelector('h2 small');
+    const n = list.closest('section')?.querySelector(':is(h2, h3) small');
     if (n) n.textContent = list.children.length;
   }
 }
@@ -84,4 +84,92 @@ export function mountDescents(d) {
   if (!list || !d.id) return;
   document.querySelector('[data-add-descent]')?.addEventListener('click', () => openForm(d));
   loadCommunity(list, d.id);
+}
+
+const CARD_MAX = 5; // descensos a la vista en la ficha del mapa; el resto, con un botón
+
+const div = (className, ...kids) => { const e = document.createElement('div'); e.className = className; e.append(...kids); return e; };
+
+/**
+ * Descenso compacto para la ficha del mapa, con los mismos datos: fecha y caudal en la primera línea, compañeros en
+ * la segunda, datos sueltos en una sola línea y los textos recortados a dos, que se abren con «Ver más». Los
+ * obstáculos no se recortan nunca.
+ */
+function compact(li) {
+  const date = li.querySelector('.tr-d-date'), crew = li.querySelector('.tr-crew');
+  if (/^\d{4}-\d{2}-\d{2}$/.test(li.dataset.d)) {
+    date.title = date.textContent;
+    date.textContent = new Date(`${li.dataset.d}T12:00:00Z`).toLocaleDateString(window.RG_LANG || 'es', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  }
+  const head = div('cd-head', date, ...li.querySelectorAll(':scope > .tr-d-tag'));
+  const meta = div('cd-meta'), text = div('cd-text'), hazards = [];
+  for (const p of [...li.querySelectorAll(':scope > p')]) {
+    if (p === crew) continue;
+    if (p.matches('.tr-d-flow')) {
+      const water = p.textContent.includes('💧') && p.querySelector('b');
+      if (water) {
+        water.title = p.querySelector('small')?.textContent || '';
+        water.className = 'cd-flow';
+        head.append(water);
+        p.querySelector('small')?.remove();
+        p.firstChild?.nodeType === 3 && p.firstChild.remove(); // 💧
+      }
+      for (const n of [...p.children]) meta.append(n);
+      p.remove();
+    } else if (p.matches('.tr-dfacts, .tr-albums')) { meta.append(...p.children); p.remove(); } else if (p.textContent.startsWith('⚠️')) { p.className = 'cd-hazard'; hazards.push(p); } else text.append(p, ' ');
+  }
+  // Álbumes en corto: «📷 Fotos · 2». Si solo hay enlaces y la primera línea tiene sitio, van en ella.
+  [...meta.querySelectorAll('a')].filter((a) => a.textContent.startsWith('📷')).forEach((a, i) => { a.title = a.textContent; a.textContent = i ? `${i + 1}` : '📷 Fotos'; });
+  const inHead = meta.children.length && !head.querySelector('.cd-flow') && [...meta.children].every((n) => n.matches('a'));
+  if (inHead) head.append(meta);
+  li.replaceChildren(...[head, crew, !inHead && meta.children.length && meta, ...hazards, text.children.length && text].filter(Boolean));
+}
+
+/** «Ver más» solo si el texto o los compañeros no caben en dos líneas (se mide ya pintado). */
+function moreText(li) {
+  if (li.hidden || li.querySelector('.cd-more') || ![...li.querySelectorAll('.cd-text, .tr-crew')].some((e) => e.scrollHeight > e.clientHeight + 2)) return;
+  const b = Object.assign(document.createElement('button'), { type: 'button', className: 'cd-link cd-more', textContent: 'Ver más' });
+  b.setAttribute('aria-expanded', 'false');
+  b.addEventListener('click', () => { const open = li.classList.toggle('cd-open'); b.textContent = open ? 'Ver menos' : 'Ver más'; b.setAttribute('aria-expanded', open); });
+  li.append(b);
+}
+
+/**
+ * Descensos en la ficha del mapa. Los de la hoja se leen de la página completa del tramo (d.page), que ya los
+ * lleva escritos: así las dos fichas dicen siempre lo mismo. Los de la comunidad se añaden después, como allí.
+ */
+export async function mountCardDescents(root, d) {
+  const box = root.querySelector('[data-card-descents]');
+  if (!box) return;
+  const list = box.querySelector('[data-descents]'), msg = box.querySelector('[data-descents-msg]'), fact = root.querySelector('[data-descents-fact]');
+  box.querySelector('[data-add-descent]').addEventListener('click', () => openForm({ ...d, title: `${d.river} · ${d.section}` }));
+  const html = d.page ? await fetch(d.page).then((r) => (r.ok ? r.text() : null)).catch(() => null) : null;
+  const src = html && new DOMParser().parseFromString(html, 'text/html').querySelector('#descensos');
+  if (src) {
+    list.append(...(src.querySelector('[data-descents]')?.children || []));
+    const rest = src.querySelector(':scope > .tr-crew'); // compañeros sin fecha
+    if (rest) list.after(rest);
+  }
+  await loadCommunity(list, d.id);
+  const rows = [...list.children], n = rows.length;
+  list.hidden = !n;
+  if (!n) {
+    msg.textContent = !src ? 'No se han podido cargar los descensos. Inténtalo más tarde.' : src.querySelector('.tr-none')?.textContent || 'Aún no lo hemos bajado.';
+    if (fact) fact.textContent = src ? '0' : '—';
+    return;
+  }
+  msg.remove();
+  box.querySelector('h3 small').textContent = n;
+  if (fact) {
+    const last = rows[0].querySelector('.tr-d-date')?.textContent.trim();
+    fact.innerHTML = `<button type="button" class="fact-go" title="Ver los descensos">${n}</button>${last ? `<span class="fact-sub">Último descenso</span><span class="fact-note">${esc(last)}</span>` : ''}`;
+    fact.querySelector('button').addEventListener('click', () => box.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }
+  rows.forEach(compact);
+  rows.slice(CARD_MAX).forEach((li) => { li.hidden = true; });
+  rows.forEach(moreText);
+  if (n <= CARD_MAX) return;
+  const more = Object.assign(document.createElement('button'), { type: 'button', className: 'cd-link cd-all', textContent: `Ver los ${n} descensos` });
+  more.addEventListener('click', () => { for (const li of rows) { li.hidden = false; moreText(li); } more.remove(); });
+  box.append(more);
 }

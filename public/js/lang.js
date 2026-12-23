@@ -1,9 +1,10 @@
 // Cabecera: selector de idioma (enlaza la misma página en los otros idiomas). El menú de hamburguesa está en menu.js.
 import './app-links.js';
 import './menu.js';
+import './origen.js?v=1'; // cuenta la visita y de dónde viene
 import { initMensajes } from './mensajes.js?v=2';
-import { initHeader } from './cabecera.js?v=1';
-import { initWelcome, openWelcome } from './bienvenida.js?v=2';
+import { initHeader } from './cabecera.js?v=2';
+import { initWelcome, openWelcome } from './bienvenida.js?v=3';
 // La dirección con la que se abrió la página: el mapa reescribe la suya y quitaría ?bienvenida=1.
 const opened = new URL(performance.getEntriesByType('navigation')[0]?.name || location.href);
 
@@ -13,17 +14,13 @@ const nav = bar?.querySelector('.mainnav');
 const calendarLabels = {es:'Calendario y eventos',ca:'Calendari i esdeveniments',en:'Calendar & events',fr:'Calendrier et événements',it:'Calendario ed eventi'};
 const calendarLocale = location.pathname.match(/^\/(en|ca|fr|it)(\/|$)/)?.[1] || 'es';
 nav?.querySelectorAll('a[href]').forEach(a => { if (/\/(?:calendario)\/$/.test(new URL(a.href, location.href).pathname)) a.textContent = calendarLabels[calendarLocale]; });
-// «Cómo funciona»: vuelve a abrir la bienvenida, en el menú y en el pie. Se añade aquí porque las páginas son estáticas.
+// «Cómo funciona»: vuelve a abrir la bienvenida, en el pie; también está en el menú de la cuenta (cabecera.js). Se añade aquí porque las páginas son estáticas.
 const howTo = () => {
   const a = document.createElement('a');
   a.href = '/?bienvenida=1'; a.append(Object.assign(document.createElement('span'), { textContent: 'Cómo funciona' }));
   a.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); openWelcome(); });
   return a;
 };
-// En pantallas anchas el menú ya va lleno: ahí queda solo el «?» (css/app.css).
-const inMenu = howTo(), mark = document.createElement('b');
-mark.textContent = '?'; mark.setAttribute('aria-hidden', 'true'); inMenu.className = 'nav-how'; inMenu.title = 'Cómo funciona'; inMenu.prepend(mark);
-nav?.querySelector('#lang-sw')?.before(inMenu);
 document.querySelector('footer nav:not(.social)')?.prepend(howTo());
 
 const LANGS = { es: 'ES', en: 'EN', ca: 'CA', fr: 'FR', it: 'IT' };

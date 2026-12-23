@@ -73,6 +73,17 @@ export function normalizeDescent(b, today = Date.now()) {
   return { date, companions, albums, extra };
 }
 
+/** Corrige los textos de un descenso ya enviado (obstáculos y notas) sin tocar lo demás. Vacío = sin dato. */
+export function withTexts(extra, b) {
+  const out = { ...extra };
+  for (const [k, max] of [['hazards', 600], ['notes', 1500]]) {
+    if (!(k in b)) continue;
+    const v = cleanText(b[k], max);
+    if (v) out[k] = v; else delete out[k];
+  }
+  return out;
+}
+
 /** Pone el valor del histórico (nunca el que diga el navegador) o compara con él el que escribe la persona. */
 export async function resolveFlow(d, ctx) {
   const f = d.extra.flow;

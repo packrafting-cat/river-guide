@@ -1431,7 +1431,10 @@ export default [
   ["🔎 Busca un río", "🔎 Find a river", "🔎 Busca un riu", "🔎 Chercher une rivière", "🔎 Cerca un fiume"],
   ["🛶 Añade un descenso", "🛶 Add a descent", "🛶 Afegeix un descens", "🛶 Ajouter une descente", "🛶 Aggiungi una discesa"],
   ["👤 Crea tu cuenta", "👤 Create your account", "👤 Crea el teu compte", "👤 Créer votre compte", "👤 Crea il tuo account"],
-  ["Vuelve a verla cuando quieras: «Cómo funciona» en el menú, o el botón «?» en pantallas grandes.", "See this again any time: “How it works” in the menu, or the “?” button on large screens.", "Torna-la a veure quan vulguis: «Com funciona» al menú, o el botó «?» en pantalles grans.", "À revoir quand vous voulez : « Comment ça marche » dans le menu, ou le bouton « ? » sur grand écran.", "Rivedila quando vuoi: «Come funziona» nel menu, o il pulsante «?» sugli schermi grandi."],
+  ["Vuelve a verla cuando quieras: «Cómo funciona», en el menú de tu cuenta o al pie de las páginas.", "See this again any time: “How it works”, in your account menu or at the foot of the pages.", "Torna-la a veure quan vulguis: «Com funciona», al menú del teu compte o al peu de les pàgines.", "À revoir quand vous voulez : « Comment ça marche », dans le menu de votre compte ou en bas des pages.", "Rivedila quando vuoi: «Come funziona», nel menu del tuo account o in fondo alle pagine."],
+  ["Se abre en otra pestaña", "Opens in a new tab", "S'obre en una altra pestanya", "S'ouvre dans un nouvel onglet", "Si apre in un'altra scheda"],
+  ["Seguir con la guía", "Continue the tour", "Continua amb la guia", "Reprendre la visite", "Continua con la guida"],
+  ["Terminar la guía", "End the tour", "Acaba la guia", "Terminer la visite", "Termina la guida"],
   // Participa
   ["Participa", "Take part", "Participa", "Participez", "Partecipa"],
   ["🙌 Participa", "🙌 Take part", "🙌 Participa", "🙌 Participez", "🙌 Partecipa"],
@@ -1441,6 +1444,7 @@ export default [
   ["La guía la hacemos entre todos. Un minuto tuyo ayuda a quien baja el río después.", "We all make this guide together. One minute of your time helps whoever paddles the river next.", "La guia la fem entre tots. Un minut teu ajuda qui baixa el riu després.", "Ce guide, nous le faisons tous ensemble. Une minute de votre temps aide ceux qui descendront la rivière après vous.", "La guida la facciamo tutti insieme. Un tuo minuto aiuta chi scenderà il fiume dopo di te."],
   ["Qué puedes hacer hoy", "What you can do today", "Què pots fer avui", "Ce que vous pouvez faire aujourd'hui", "Cosa puoi fare oggi"],
   ["Tú", "You", "Tu", "Vous", "Tu"],
+  ["Tus logros", "Your achievements", "Els teus assoliments", "Vos réussites", "I tuoi traguardi"],
   ["Elige tus ríos", "Pick your rivers", "Tria els teus rius", "Choisissez vos rivières", "Scegli i tuoi fiumi"],
   ["Galardones", "Awards", "Guardons", "Récompenses", "Riconoscimenti"],
   ["💧 Gotas, insignias y regalos", "💧 Drops, badges and gifts", "💧 Gotes, insígnies i regals", "💧 Gouttes, badges et cadeaux", "💧 Gocce, distintivi e regali"],
@@ -1476,6 +1480,8 @@ export default [
   ["~Lo bajaste el {x}", "You paddled it on {x}", "El vas baixar el {x}", "Vous l'avez descendu le {x}", "L'hai disceso il {x}"],
   ["¿Qué te pareció?", "What did you think of it?", "Què et va semblar?", "Qu'en avez-vous pensé ?", "Che te ne è parso?"],
   ["Tu nota", "Your rating", "La teva nota", "Votre note", "Il tuo voto"],
+  ["Valoración general", "Overall rating", "Valoració general", "Note générale", "Valutazione generale"],
+  ["Pon al menos la valoración general.", "Please give at least the overall rating.", "Posa almenys la valoració general.", "Indiquez au moins la note générale.", "Inserisci almeno la valutazione generale."],
   ["¡Gracias!", "Thank you!", "Gràcies!", "Merci !", "Grazie!"],
   ["¿Cómo bajaba?", "How was the water level?", "Com baixava?", "Comment était le niveau ?", "Com'era il livello?"],
   ["No lo sé", "I don't know", "No ho sé", "Je ne sais pas", "Non lo so"],
@@ -1523,9 +1529,10 @@ export default [
   ["tu ficha pública", "your public profile", "la teva fitxa pública", "votre fiche publique", "tua scheda pubblica"],
   ["Dejar de enseñarlo", "Stop showing it", "Deixa de mostrar-lo", "Ne plus l'afficher", "Smetti di mostrarla"],
   ["Tu top 5 saldrá en tu ficha pública cuando comprobemos que eres tú.", "Your top 5 will appear on your public profile once we check it is you.", "El teu top 5 sortirà a la teva fitxa pública quan comprovem que ets tu.", "Votre top 5 apparaîtra sur votre fiche publique quand nous aurons vérifié que c'est bien vous.", "La tua top 5 comparirà nella tua scheda pubblica quando avremo verificato che sei tu."],
-  ["Tu top 5 solo lo ves tú; en el top de la comunidad no sale tu nombre.", "Only you can see your top 5; your name does not appear in the community top.", "El teu top 5 només el veus tu; al top de la comunitat no surt el teu nom.", "Vous seul voyez votre top 5 ; votre nom n'apparaît pas dans le top de la communauté.", "La tua top 5 la vedi solo tu; nella top della comunità non compare il tuo nome."],
+  ["Tu top 5 saldrá en tu ficha pública.", "Your top 5 will appear on your public profile.", "El teu top 5 sortirà a la teva fitxa pública.", "Votre top 5 apparaîtra sur votre fiche publique.", "La tua top 5 comparirà nella tua scheda pubblica."],
   ["Enseñarlo en mi ficha", "Show it on my profile", "Mostra'l a la meva fitxa", "L'afficher sur ma fiche", "Mostrala nella mia scheda"],
-  ["Tu top 5 solo lo ves tú; en el top de la comunidad no sale tu nombre. Si tienes ficha en Compañeros de ruta,", "Only you can see your top 5; your name does not appear in the community top. If you have a profile in Paddling companions,", "El teu top 5 només el veus tu; al top de la comunitat no surt el teu nom. Si tens fitxa a Companys de ruta,", "Vous seul voyez votre top 5 ; votre nom n'apparaît pas dans le top de la communauté. Si vous avez une fiche dans Compagnons de route,", "La tua top 5 la vedi solo tu; nella top della comunità non compare il tuo nome. Se hai una scheda in Compagni di viaggio,"],
+  ["Si tienes ficha en Compañeros de ruta,", "If you have a profile in Paddling companions,", "Si tens fitxa a Companys de ruta,", "Si vous avez une fiche dans Compagnons de route,", "Se hai una scheda in Compagni di viaggio,"],
+  ["y tu top 5 saldrá en ella.", "and your top 5 will appear there.", "i el teu top 5 hi sortirà.", "et votre top 5 y apparaîtra.", "e la tua top 5 comparirà lì."],
   ["y podrás enseñarlo en ella.", "and you will be able to show it there.", "i podràs mostrar-lo-hi.", "et vous pourrez l'y afficher.", "e potrai mostrarla lì."],
   ["~El 31 de diciembre de {n} guardaremos el resultado: serán los premios del año.", "On 31 December {n} we will save the result: those will be the awards of the year.", "El 31 de desembre de {n} desarem el resultat: seran els premis de l'any.", "Le 31 décembre {n}, nous enregistrerons le résultat : ce seront les prix de l'année.", "Il 31 dicembre {n} salveremo il risultato: saranno i premi dell'anno."],
   ["aportaciones aprobadas", "approved contributions", "aportacions aprovades", "contributions approuvées", "contributi approvati"],
@@ -1538,7 +1545,7 @@ export default [
   ["No se ha podido guardar. Inténtalo más tarde.", "It could not be saved. Try again later.", "No s'ha pogut desar. Prova-ho més tard.", "Impossible d'enregistrer. Réessayez plus tard.", "Impossibile salvare. Riprova più tardi."],
   ["Cambiar mi top 5", "Change my top 5", "Canvia el meu top 5", "Modifier mon top 5", "Modifica la mia top 5"],
   ["🙌 Participa: qué puedes hacer hoy", "🙌 Take part: what you can do today", "🙌 Participa: què pots fer avui", "🙌 Participez : que faire aujourd'hui", "🙌 Partecipa: cosa puoi fare oggi"],
-  ["Tus ríos preferidos se guardan en tu cuenta y cuentan, sin tu nombre, en el top de la comunidad. Solo salen en tu ficha pública si lo pides, y puedes retirarlos cuando quieras.", "Your favourite rivers are stored in your account and count, without your name, towards the community top. They only appear on your public profile if you ask, and you can withdraw them at any time.", "Els teus rius preferits es guarden al teu compte i compten, sense el teu nom, al top de la comunitat. Només surten a la teva fitxa pública si ho demanes, i pots retirar-los quan vulguis.", "Vos rivières préférées sont enregistrées dans votre compte et comptent, sans votre nom, dans le top de la communauté. Elles n'apparaissent sur votre fiche publique que si vous le demandez, et vous pouvez les retirer à tout moment.", "I tuoi fiumi preferiti sono salvati nel tuo account e contano, senza il tuo nome, nella top della comunità. Compaiono nella tua scheda pubblica solo se lo chiedi e puoi ritirarli quando vuoi."],
+  ["Tus ríos preferidos se guardan en tu cuenta y cuentan, sin tu nombre, en el top de la comunidad. Si tienes ficha pública, salen en ella cuando comprobamos que eres tú, y puedes retirarlos cuando quieras. Los que elegiste cuando eran privados solo salen si lo pides.", "Your favourite rivers are stored in your account and count, without your name, towards the community top. If you have a public profile, they appear there once we check it is you, and you can withdraw them at any time. Those you chose when they were private only appear if you ask.", "Els teus rius preferits es guarden al teu compte i compten, sense el teu nom, al top de la comunitat. Si tens fitxa pública, hi surten quan comprovem que ets tu, i pots retirar-los quan vulguis. Els que vas triar quan eren privats només surten si ho demanes.", "Vos rivières préférées sont enregistrées dans votre compte et comptent, sans votre nom, dans le top de la communauté. Si vous avez une fiche publique, elles y apparaissent quand nous avons vérifié que c'est bien vous, et vous pouvez les retirer à tout moment. Celles choisies quand elles étaient privées n'apparaissent que si vous le demandez.", "I tuoi fiumi preferiti sono salvati nel tuo account e contano, senza il tuo nome, nella top della comunità. Se hai una scheda pubblica, vi compaiono quando verifichiamo che sei tu, e puoi ritirarli quando vuoi. Quelli scelti quando erano privati compaiono solo se lo chiedi."],
 
   // Cuenta en la cabecera (js/cabecera.js)
   ["Entrar", "Sign in", "Entra", "Connexion", "Accedi"],
@@ -1616,4 +1623,18 @@ export default [
   ["No soy yo: salir de esta cuenta", "This is not me: sign out", "No soc jo: sortir d'aquest compte", "Ce n'est pas moi : me déconnecter", "Non sono io: esci da questo account"],
   ["Hecho: tu cuenta ya es de socio.", "Done: your account is now a member account.", "Fet: el teu compte ja és de soci.", "C'est fait : votre compte est désormais un compte de membre.", "Fatto: il tuo account è ora da socio."],
   ["Esta invitación ya se ha usado, ha caducado o hay otra más nueva. Mira si tienes un email más reciente o pídenos otra.", "This invitation has already been used, has expired or there is a newer one. Check for a more recent email or ask us for another.", "Aquesta invitació ja s'ha fet servir, ha caducat o n'hi ha una de més nova. Mira si tens un correu més recent o demana'ns-en una altra.", "Cette invitation a déjà été utilisée, a expiré ou une plus récente existe. Vérifiez si vous avez un e-mail plus récent ou demandez-nous-en une autre.", "Questo invito è già stato usato, è scaduto o ce n'è uno più recente. Controlla se hai un'email più recente o chiedicene un altro."],
+
+  // Descensos en la ficha del mapa
+  ["Ver los descensos", "See the descents", "Mostra els descensos", "Voir les descentes", "Vedi le discese"],
+  ["~Ver los {n} descensos", "See all {n} descents", "Mostra els {n} descensos", "Voir les {n} descentes", "Vedi le {n} discese"],
+  ["Aún no lo hemos bajado.", "We have not paddled it yet.", "Encara no l'hem baixat.", "Nous ne l'avons pas encore descendu.", "Non l'abbiamo ancora disceso."],
+  ["No se han podido cargar los descensos. Inténtalo más tarde.", "The descents could not be loaded. Try again later.", "No s'han pogut carregar els descensos. Torna-ho a provar més tard.", "Impossible de charger les descentes. Réessayez plus tard.", "Impossibile caricare le discese. Riprova più tardi."],
+
+  // Menú de la cuenta
+  ["Podios", "Podiums", "Podis", "Podiums", "Podi"],
+  ["Gotas y regalos", "Drops and gifts", "Gotes i regals", "Gouttes et cadeaux", "Gocce e regali"],
+  ["Material", "Gear", "Material", "Matériel", "Attrezzatura"],
+  ["Administrar", "Manage the guide", "Administrar", "Administrer", "Amministra"],
+  ["Más apartados", "More sections", "Més apartats", "Autres rubriques", "Altre sezioni"],
+  ["Ver menos", "See less", "Mostra'n menys", "Voir moins", "Vedi meno"],
 ];
