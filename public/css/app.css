@@ -329,6 +329,8 @@ body.detail-open .leaflet-right { right: 412px; }
 
 /* Aviso de rápidos y peligros */
 .hz-btn { display: inline-flex; align-items: center; gap: 6px; margin: 2px 0 10px; padding: 5px 11px; border: 1px solid #f2b84b; background: #fff6dd; color: #6b4a00; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.title-row .hz-btn { flex: none; margin: 4px 0 0; }
 .hz-btn:hover, .hz-btn[aria-expanded="true"] { background: #ffe7a6; }
 .hazard-pop { position: fixed; z-index: 4000; background: #fff; color: #1b2a31; border-radius: 12px; padding: 14px 16px 12px; box-shadow: 0 10px 34px rgba(0,0,0,.28); border-top: 4px solid #f2a900; font-size: 14px; line-height: 1.5; }
 .hazard-pop h4 { margin: 0 24px 6px 0; font-size: 14px; }

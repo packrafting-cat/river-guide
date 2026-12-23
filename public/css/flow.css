@@ -77,6 +77,8 @@
 .fs-row.vlow .fs-state { color: #6b3f1a; } .fs-row.low .fs-state { color: #1648a8; } .fs-row.good .fs-state { color: #147a39; }
 .fs-row.high .fs-state { color: #7a5c00; } .fs-row.vhigh .fs-state { color: #a8261d; }
 .fs-trend { font-weight: 700; }
+/* Los topes del rango son el dato de apoyo: más pequeños que el resto, para que quepan en una línea. */
+.fs-row .fs-range { font-size: 11px; }
 @media (prefers-color-scheme: dark) {
   :root[data-theme="auto"] .fs-row { color: inherit; }
 }

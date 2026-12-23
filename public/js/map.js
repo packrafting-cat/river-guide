@@ -3,7 +3,7 @@ import { drawTrack as drawTrackParts, LAND_COLOR, loopToggleHtml, setLoopToggle 
 import { CONFIG, GRADES, KINDS, gradeColor, colorFor, realImage, heroPlaceholder } from './config.js?v=2';
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
 import { openGallery, tramoPhotos } from './gallery.js?v=2';
-import { toggleHazard } from './hazard.js';
+import { toggleHazard, placeHazard } from './hazard.js';
 import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge, riverMapNote } from './tramo-info.js?v=21';
 import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=12';
 import { layersReset, getSettings, setSettings, fmtDist } from './settings.js?v=3';
@@ -856,6 +856,7 @@ async function select(id, { fly = true, first = false } = {}) {
       refreshSelects();
       render({ fit: true });
     }));
+    placeHazard(body.querySelector('[data-hazard]'), body.querySelector('.detail-pad h2'));
     body.querySelector('[data-hazard]')?.addEventListener('click', (e) => toggleHazard(e.currentTarget, { text: d.highlights, blog: d.links?.blog, draft: d.blogState === 'draft' }));
     body.querySelector('[data-mosaic]')?.addEventListener('click', () => openGallery(galleryItems(d), 0, { mosaic: true, albums: d.albums || [] }));
     body.querySelector('[data-copy]')?.addEventListener('click', async (e) => {
