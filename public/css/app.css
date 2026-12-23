@@ -7,6 +7,7 @@
   --deep-2: #12364a;
   --accent: #19a7a0;
   --accent-ink: #0d6f6a;
+  --accent-btn: #0f7f79; /* fondo de los botones con texto blanco: contraste de más de 4,5:1 */
   --warm: #ff7a2f;
   --radius: 12px;
   --shadow: 0 6px 24px rgba(10, 30, 45, .18);
@@ -250,7 +251,7 @@ a { color: var(--accent-ink); }
 .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .btn { display: inline-block; text-decoration: none; font-size: 14px; font-weight: 600; padding: 9px 13px; border-radius: 9px; border: 1px solid var(--line); color: var(--ink); background: #fff; }
 .btn:hover { border-color: var(--accent); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary { background: var(--accent-btn); border-color: var(--accent-btn); color: #fff; }
 .btn.draft { background: #fff4e5; border-color: #f0b45a; color: #8a4b00; }
 .btn.draft small { font-weight: 500; }
 .draft-note { font-size: 12px; color: #8a4b00; margin: 8px 0 0; }
@@ -296,8 +297,8 @@ body.detail-open .leaflet-right { right: 412px; }
 
 /* Paso de la ficha del mapa a la página completa del tramo */
 .to-page-row { margin: -4px 0 12px; }
-.btn.to-page { display: inline-flex; align-items: center; gap: 7px; background: var(--deep); border-color: var(--deep); color: #fff; }
-.btn.to-page:hover { background: var(--deep-2); }
+.btn.to-page { display: inline-flex; align-items: center; gap: 7px; }
+.btn.to-page:hover { background: var(--accent-ink); }
 .btn.to-page svg { width: 16px; height: 16px; fill: currentColor; }
 
 /* Galería: mosaico dentro del visor */
@@ -542,6 +543,19 @@ small.est { font-weight: 500; color: var(--muted); border-bottom: 1px dotted cur
 .topbar.nav-open { z-index: 3000; }
 
 
+/* Ficha del mapa: dificultad, distancia y duración en una línea, bajo el título */
+.keyline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: -4px 0 12px; }
+.keyline dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.keyline dd { margin: 0; font-size: 16px; font-weight: 700; }
+.keyline .est { font-weight: 400; font-size: 12px; }
+.fact-rate > span:first-child { white-space: nowrap; } .fact-rate .stars { font-size: 12px; letter-spacing: 0; white-space: nowrap; }
+.fact-rate { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 400; line-height: 1.5; }
+.cm-more { display: contents; }
+.cm-more > summary { list-style: none; } .cm-more > summary::-webkit-details-marker { display: none; }
+.cm-more > summary::after { content: '▾'; } .cm-more[open] > summary::after { content: '▴'; }
+.cm-more > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.cm-more:not([open]) > div { display: none; }
+
 /* Casillas con varios datos (Topo Dirk, Cuenca, Descensos): dato principal, enlaces y explicación */
 .fact-sub { display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; font-weight: 600; }
 .fact-note { display: block; margin-top: 2px; font-size: 11px; line-height: 1.35; font-weight: 400; color: var(--muted, #667); }
@@ -621,7 +635,7 @@ a.cm-btn { text-decoration: none; }
 /* /material/ */
 .mat-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0 14px; }
 .mat-bar button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 14px; cursor: pointer; }
-.mat-bar button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.mat-bar button[aria-pressed="true"] { background: var(--accent-btn); color: #fff; border-color: var(--accent-btn); }
 .mat-form label { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; }
 .mat-form select { font: inherit; font-size: 14px; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--line); }
 .mat-total { font-weight: 600; color: var(--muted); }

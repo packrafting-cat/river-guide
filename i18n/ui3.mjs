@@ -1637,4 +1637,6 @@ export default [
   ["Administrar", "Manage the guide", "Administrar", "Administrer", "Amministra"],
   ["Más apartados", "More sections", "Més apartats", "Autres rubriques", "Altre sezioni"],
   ["Ver menos", "See less", "Mostra'n menys", "Voir moins", "Vedi meno"],
+  ["General", "Overall", "General", "Général", "Generale"],
+  ["Artículo en construcción", "Article in progress", "Article en construcció", "Article en construction", "Articolo in costruzione"],
 ];
