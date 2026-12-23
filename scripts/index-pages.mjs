@@ -202,7 +202,9 @@ function sectionsPage(list, rivers, t, site) {
 
 // 45/42/43 · Pestañas Calendario / Estadísticas y su hoja de estilos propia.
 const STATS_CSS = '<link rel="stylesheet" href="/css/estadisticas.css?v=1">';
-const STATS_TABS = (cur) => `<nav class="me-tabs" aria-label="Calendario y estadísticas"><a href="/calendario/?vista=descensos"${cur === 'calendario' ? ' aria-current="page"' : ''}>📅 Calendario</a><a href="/estadisticas/"${cur === 'estadisticas' ? ' aria-current="page"' : ''}>📊 Estadísticas</a><a href="/estadisticas/globales/">🌍 Estadísticas globales</a></nav>`;
+/** Botón de /companeros/ a los podios. companion-pages.mjs lo quita de la ficha de cada persona. */
+const PODIUM_LINK = '<p class="hero-links"><a class="btn big ghost" href="/podios/">🏅 Podios del año</a></p>';
+const STATS_TABS = (cur) => `<nav class="me-tabs" aria-label="Calendario y estadísticas"><a href="/calendario/?vista=descensos"${cur === 'calendario' ? ' aria-current="page"' : ''}>📅 Calendario</a><a href="/estadisticas/"${cur === 'estadisticas' ? ' aria-current="page"' : ''}>📊 Estadísticas</a><a href="/estadisticas/globales/">🌍 Estadísticas globales</a><a href="/podios/"${cur === 'podios' ? ' aria-current="page"' : ''}>🏅 Podios</a></nav>`;
 
 /** /estadisticas/ (42 + 43): km personales y estadísticas de los descensos (de /data/calendar.json, columnas «#» y «Km1»). */
 function statsPage(t, site) {
@@ -697,14 +699,14 @@ function sourcesPage(list, t, site) {
   ` + t.foot;
 }
 
-function shellPage(t, site, { path: p, title, desc, h1, lead, body, script, tabs }) {
+function shellPage(t, site, { path: p, title, desc, h1, lead, body, script, tabs, extra = '' }) {
   return meta(t.head, { title: `${title} · The River Guide by Packrafting.cat`, desc, url: `${site}/${p}/` })
     .replace('</title>', '</title>\n  <meta name="robots" content="noindex">') + `<section class="hero-guide hero-index">
     <div class="wrap">
       <p class="eyebrow">The River Guide by Packrafting.cat</p>
       <h1>${esc(h1)}</h1>
       <p class="lead">${lead}</p>
-      ${tabs ? `<nav class="me-tabs" aria-label="Mi River Guide y Ajustes"><a href="/mi/"${tabs === 'mi' ? ' aria-current="page"' : ''}>👤 Mi River Guide</a><a href="/ajustes/"${tabs === 'ajustes' ? ' aria-current="page"' : ''}>⚙️ Ajustes</a></nav>` : ''}
+      ${tabs ? `<nav class="me-tabs" aria-label="Mi River Guide y Ajustes"><a href="/mi/"${tabs === 'mi' ? ' aria-current="page"' : ''}>👤 Mi River Guide</a><a href="/ajustes/"${tabs === 'ajustes' ? ' aria-current="page"' : ''}>⚙️ Ajustes</a></nav>` : extra}
     </div>
   </section>
   <main class="wrap idx">${body}</main>
@@ -733,7 +735,7 @@ export async function podiumPage(publicDir, site) {
   return shellPage(await template(publicDir, 'podios'), site, {
     path: 'podios', title: 'Podios del año', desc: 'Medallas del año entre los compañeros de Packrafting.cat: descensos, km, ríos, países, regiones y expediciones.',
     h1: 'Podios del año', lead: 'Quién ha salido más al río cada año. No hay medallas por dificultad, por caudal ni por velocidad.',
-    body: '<div id="podios"><p class="loading">Cargando…</p></div><p class="muted">Cuentan los descensos con fecha de quienes tienen ficha pública. Quien administra la guía no compite. Si sales y no quieres, escríbenos a info@packrafting.cat.</p>', script: '/js/podios.js?v=1',
+    body: '<div id="podios"><p class="loading">Cargando…</p></div><p class="muted">Cuentan los descensos con fecha de quienes tienen ficha pública. Quien administra la guía no compite. Si sales y no quieres, escríbenos a info@packrafting.cat.</p>', script: '/js/podios.js?v=1', extra: STATS_TABS('podios'),
   }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=2">\n</head>');
 }
 
@@ -790,7 +792,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'mi', 'index.html'), withPic(shellPage(tMi, site, {
     path: 'mi', title: 'Mi River Guide', desc: 'Tus favoritos, los tramos que sigues y tus aportaciones a la comunidad de The River Guide.',
     h1: 'Mi River Guide', lead: 'Tus favoritos, los tramos que sigues y todo lo que has aportado a la comunidad desde este navegador.', tabs: 'mi',
-    body: '<div id="mi"><p class="loading">Cargando…</p></div>', script: '/js/mi.js?v=6',
+    body: '<div id="mi"><p class="loading">Cargando…</p></div>', script: '/js/mi.js?v=7',
   }), pic(5)).replace('</head>', '  <link rel="stylesheet" href="/css/companeros.css?v=2">\n  <link rel="stylesheet" href="/css/mi.css?v=2">\n</head>'))) n++;
   const expFile = path.join(publicDir, 'data', 'expediciones.json');
   const exps = await readFile(expFile, 'utf8').then(JSON.parse).catch(() => null);
@@ -807,7 +809,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'companeros', 'index.html'), withPic(shellPage(tCp, site, {
     path: 'companeros', title: 'Compañeros de ruta', desc: 'Los compañeros con los que hemos remado: sus ríos, sus descensos y el mapa de sus tramos.',
     h1: 'Compañeros de ruta', lead: 'Las personas con las que hemos bajado ríos: socios, colaboradores y compañeros de viaje. Entra en cada ficha para ver su mapa de tramos, su calendario y su cronología. Solo salen quienes han aceptado aparecer.',
-    body: '<div id="cp"><p class="loading">Cargando…</p></div>', script: '/js/companeros.js?v=8',
+    body: '<div id="cp"><p class="loading">Cargando…</p></div>', script: '/js/companeros.js?v=8', extra: PODIUM_LINK,
   }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/app.css'), pic(9)).replace('</head>', '  <link rel="stylesheet" href="/css/companeros.css?v=2">\n</head>'))) n++;
   n += await buildCompanionPages({ publicDir, site, writeIfChanged });
   // Aportar una ruta (con o sin GPX, ficha editable). Se publica solo tras la validación en /admin/propuestas/.

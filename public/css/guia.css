@@ -200,6 +200,7 @@ a.cal-item:hover b { text-decoration: underline; }
 .me-tabs a { color: #fff; text-decoration: none; font-weight: 700; font-size: 16px; padding: 10px 20px; border-radius: 999px; transition: background .15s; }
 .me-tabs a:hover { background: rgba(255,255,255,.15); }
 .me-tabs a[aria-current] { background: #fff; color: var(--deep); box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+@media (max-width: 720px) { .me-tabs { flex-wrap: wrap; border-radius: 20px; } .me-tabs a { font-size: 15px; padding: 8px 14px; } }
 
 /* Compañeros de ruta (/companeros/, filtros de índices y expediciones) */
 .idx-cp { display: inline-flex; gap: 6px; align-items: center; margin-top: 10px; font-size: 14px; }

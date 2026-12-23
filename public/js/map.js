@@ -216,7 +216,7 @@ const guidesLayer = L.layerGroup();
 const stationsLayer = L.layerGroup();
 const extLoaded = { guias: false, estaciones: false };
 // Tramos importados de RiverMap (pestaña «RiverMap»): marcador propio con su icono y los mismos filtros que la guía.
-const riverMapLayer = L.layerGroup([], { attribution: 'Tramos: <a href="https://rivermap.org/">RiverMap</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>)' });
+const riverMapLayer = L.layerGroup();
 const rmTracks = L.layerGroup().addTo(riverMapLayer);
 let rmAll = null, rmLinks = {}, booting = true;
 async function ensureRiverMap() {
@@ -244,6 +244,16 @@ async function setSource(v) {
   if (v === 'guia') { if (map.hasLayer(riverMapLayer)) map.removeLayer(riverMapLayer); else render(); return; }
   await ensureRiverMap();
   if (map.hasLayer(riverMapLayer)) render(); else map.addLayer(riverMapLayer); // «overlayadd» guarda la capa y repinta
+}
+/** De quién son los tramos que se ven, al pie del mapa. La de RiverMap es obligatoria por su licencia (ODbL). */
+let credit = '';
+function syncCredit() {
+  const own = !state.onlyRm && '<a href="https://www.packrafting.cat/">Packrafting.cat</a>';
+  const rm = map.hasLayer(riverMapLayer) && '<a href="https://rivermap.org/">RiverMap</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>)';
+  const next = `Tramos: ${[own, rm].filter(Boolean).join(' · ')}`;
+  if (next === credit) return;
+  if (credit) map.attributionControl.removeAttribution(credit);
+  map.attributionControl.addAttribution(credit = next);
 }
 const syncSource = () => { const el = $('#f-source'); if (el) el.value = state.onlyRm ? 'rivermap' : layersOn.has('rivermap') ? 'todas' : 'guia'; };
 const extLink = (u, t) => (u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t));
@@ -370,6 +380,7 @@ function activeFilterCount() {
 
 let firstRender = true;
 function render({ fit = false } = {}) {
+  syncCredit();
   const list = filtered();
   const rm = visibleRiverMap();
   fillPoints(list, rm);

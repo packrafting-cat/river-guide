@@ -8,7 +8,7 @@ import { pushState, setFollow } from './push.js?v=3';
 import { getMe, setMe, descentsOf } from './me.js';
 import { loadAccount, mountAccount } from './cuenta.js?v=2';
 import { mountPermission } from './conocen.js?v=1';
-import { mountDucks } from './patos.js?v=1';
+import { mountDucks } from './patos.js?v=2';
 import { mountGifts, mountRiver } from './regalos.js?v=1';
 import { gotasHtml } from './gotas.js?v=1';
 import { HAZARD } from './hazards.js?v=1';
