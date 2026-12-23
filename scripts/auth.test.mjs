@@ -10,6 +10,8 @@ import { AREAS, COOKIE, canRole, ensureAuth, personName } from '../functions/_li
 import { schema as pushSchema } from '../functions/_lib/push.js';
 import { relyingParty } from '../functions/_lib/webauthn.js';
 import { CAPS, compose, sendMail } from '../functions/_lib/mail.js';
+import { purgeMembers } from '../functions/_lib/members.js';
+import { readMembers } from '../public/admin/socios/leer.js';
 import { indexes, normalizeEmail, open as openEmail, seal } from '../functions/_lib/emails.js';
 
 const SITE = 'https://kayak-whitewater-river-guide.packrafting.cat', KEY = 'clave-de-prueba';
@@ -450,7 +452,7 @@ function mailbox(t, { status = 200 } = {}) {
   globalThis.fetch = async (url, o) => {
     assert.equal(url, 'https://api.mailjet.com/v3.1/send');
     const m = JSON.parse(o.body).Messages[0];
-    sent.push({ to: m.To[0].Email, m, code: m.TextPart.match(/#(?:correo|recuperar)=([\w-]{43})/)[1], auth: o.headers.authorization });
+    sent.push({ to: m.To[0].Email, m, code: m.TextPart.match(/#(?:correo|recuperar|socio)=([\w-]{43})/)[1], auth: o.headers.authorization });
     return Response.json({ Messages: [{ Status: status === 200 ? 'success' : 'error' }] }, { status });
   };
   t.after(() => { globalThis.fetch = real; });
@@ -553,4 +555,94 @@ test('sesión: un año para las cuentas públicas, que se renueva; el equipo sig
   assert.ok(s.expires > Date.now() / 1000 + 364 * 86400); assert.equal(s.verified, 5, 'renovar no cuenta como usar la passkey');
   const staff = await person(env, 'owner'); assert.match(staff.go.cookie, /Max-Age=2592000;/);
   const c = staff.go.cookie; env.DB.sql.exec('UPDATE auth_sessions SET expires = expires - 86400 * 9'); await staff.go('me'); assert.equal(staff.go.cookie, c);
+});
+
+// ------------------------------------------------------------------ invitar a los socios
+const dumpOf = (env) => JSON.stringify(env.DB.sql.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all().map(({ name }) => env.DB.sql.prepare(`SELECT * FROM ${name}`).all()));
+const count = (env, q) => env.DB.sql.prepare(`SELECT COUNT(*) AS n FROM ${q}`).get().n;
+const eva = { name: 'Eva Mar Soler', email: 'Eva@Example.com', number: 7, paid: true, lang: 'ca' };
+async function accept(env, code, name) {
+  const go = browser(env), dev = await device(), o = await go('register/options', 'POST', { invite: code, ...(name === undefined ? {} : { name }) });
+  return { go, dev, r: o.s === 200 ? await go('register/verify', 'POST', { invite: code, credential: await dev.create(o.j.publicKey) }) : o };
+}
+test('socios: la vista previa no envía nada; al aceptar queda la cuenta, el email confirmado y la marca de socio', async (t) => {
+  const sent = mailbox(t), env = mailSite(), { go } = await person(env, 'owner');
+  assert.deepEqual((await go('socios', 'POST', { people: [eva, { ...eva, name: 'Otra' }, { name: 'Sin', email: 'x' }] })).j.results.map((x) => x.result).sort(), ['added', 'email', 'repeated']);
+  assert.equal((await go('socios', 'POST', { people: [eva] })).j.results[0].result, 'exists');
+  let [p] = (await go('socios')).j.people;
+  assert.deepEqual([p.state, p.email, p.number, p.paid, p.lang], ['new', 'e•••@example.com', 7, true, 'ca']);
+  const see = (await go(`socios/${p.id}/preview`)).j;
+  assert.match(see.subject, /^El teu compte de soci/); assert.match(see.html, /Hola, Eva:/); assert.ok(!see.html.includes('#socio='));
+  assert.equal(sent.length, 0); assert.equal(count(env, "auth_users WHERE role = 'user'") + count(env, 'mail_log') + count(env, 'auth_invites WHERE used IS NULL'), 0, 'ni envía ni prepara nada');
+
+  assert.equal((await go(`socios/${p.id}/send`, 'POST', {})).s, 200);
+  assert.equal(sent[0].to, 'eva@example.com'); assert.equal(sent[0].m.Subject, see.subject); assert.match(sent[0].m.TextPart, /\/mi\/#socio=/);
+  await browser(env)('recover', 'POST', { email: 'eva@example.com' }); assert.equal(sent.length, 1, 'sin aceptar no hay cuenta que recuperar');
+  assert.ok(!/eva@|example\.com/i.test(dumpOf(env))); assert.ok(!dumpOf(env).includes(sent[0].code));
+  await go(`socios/${p.id}/send`, 'POST', {});
+  assert.equal((await accept(env, sent[0].code)).r.s, 410, 'solo vale la última');
+  assert.deepEqual((await browser(env)('register/info', 'POST', { invite: sent[1].code })).j, { name: 'Eva Mar Soler', member: true, email: 'e•••@example.com' });
+  assert.equal((await accept(env, sent[1].code, 'https://x.es')).r.s, 400);
+  const e = await accept(env, sent[1].code, 'Eva M.');
+  assert.equal(e.r.s, 201); assert.match(e.go.cookie, /Max-Age=31536000;/);
+  const me = (await e.go('me')).j; assert.deepEqual([me.account.name, me.account.email, me.areas], ['Eva M.', 'e•••@example.com', []]);
+  assert.equal(count(env, "ref_honors WHERE kind = 'socio'"), 1);
+  [p] = (await go('socios')).j.people; assert.deepEqual([p.state, p.email], ['accepted', '']);
+  assert.equal((await go(`socios/${p.id}/send`, 'POST', {})).s, 409);
+  await browser(env)('recover', 'POST', { email: 'eva@example.com' }); assert.match(sent.at(-1).m.TextPart, /#recuperar=/, 'y el email sirve para recuperarla');
+  await go(`socios/${p.id}`, 'PUT', { paid: false }); assert.equal(count(env, 'ref_honors'), 0);
+  await e.go('account', 'DELETE'); assert.equal(count(env, 'socios') + count(env, 'auth_emails'), 0, 'al borrar la cuenta no queda nada');
+});
+test('socios: quien ya tiene cuenta no crea otra', async (t) => {
+  const sent = mailbox(t), env = mailSite(), { go, id } = await person(env, 'owner'), invited = async (x) => { await go('socios', 'POST', { people: [x] }); const p = (await go('socios')).j.people.find((y) => y.state === 'new'); await go(`socios/${p.id}/send`, 'POST', {}); return sent.at(-1).code; };
+  // Con el email ya confirmado: se une sin enviar nada.
+  const a = browser(env); await join(a, await device()); await a('email', 'PUT', { email: 'a@example.com' }); await a('email/confirm', 'POST', { code: sent[0].code });
+  assert.equal((await go('socios', 'POST', { people: [{ ...eva, email: 'a@example.com' }] })).j.results[0].result, 'account'); assert.equal(count(env, 'ref_honors'), 1); assert.equal(sent.length, 1);
+  // Con la sesión abierta y sin email: une la invitación.
+  const b = browser(env); await join(b, await device(), 'Leo');
+  let code = await invited({ ...eva, email: 'b@example.com' });
+  assert.equal((await browser(env)('register/join', 'POST', { invite: code })).s, 401);
+  env.DB.sql.exec("UPDATE auth_sessions SET verified = 5 WHERE user_id IN (SELECT id FROM auth_users WHERE name = 'Leo')");
+  assert.equal((await b('register/join', 'POST', { invite: code })).j.code, 'verify');
+  env.DB.sql.exec('UPDATE auth_sessions SET verified = expires');
+  assert.equal((await b('register/join', 'POST', { invite: code })).s, 200); assert.equal((await b('me')).j.account.email, 'b•••@example.com');
+  assert.equal((await b('register/join', 'POST', { invite: code })).s, 410, 'una sola vez');
+  // Confirma por su lado el mismo email de una invitación pendiente.
+  const c = browser(env); await join(c, await device(), 'Noa'); code = await invited({ ...eva, email: 'c@example.com' });
+  await c('email', 'PUT', { email: 'c@example.com' }); assert.equal((await c('email/confirm', 'POST', { code: sent.at(-1).code })).s, 200);
+  assert.equal((await accept(env, code)).r.s, 410);
+  // Una persona del equipo la une a su acceso: su papel no cambia y su email no se guarda.
+  code = await invited({ ...eva, email: 'd@example.com' }); assert.equal((await go('register/join', 'POST', { invite: code })).s, 200);
+  assert.equal((await go('me')).j.user.role, 'owner'); assert.equal(count(env, `auth_emails WHERE user_id = '${id}'`), 0);
+  assert.equal(count(env, 'ref_honors'), 4); assert.equal(count(env, "auth_users WHERE status = 'invited'"), 0, 'no quedan cuentas a medias');
+  assert.ok((await go('socios')).j.people.every((p) => p.state === 'accepted'));
+});
+test('socios: solo la persona responsable y con la passkey reciente; un enlace de otro tipo no sirve para unir', async (t) => {
+  mailbox(t); const env = mailSite(), { go } = await person(env, 'owner'), ed = (await person(env, 'editor')).go, u = browser(env); await join(u, await device());
+  for (const x of [ed, u]) { assert.equal((await x('socios')).s, 403); assert.equal((await x('socios', 'POST', { people: [eva] })).s, 403); }
+  assert.equal((await browser(env)('socios')).s, 401);
+  const inv = codeOf((await go('users', 'POST', { name: 'Equipo', role: 'editor' })).j.url); assert.equal((await u('register/join', 'POST', { invite: inv })).s, 410);
+  assert.equal((await browser(env)('register/info', 'POST', { invite: inv })).j.member, false);
+  env.DB.sql.exec('UPDATE auth_sessions SET verified = verified - 3600'); assert.equal((await go('socios', 'POST', { people: [eva] })).j.code, 'verify'); assert.equal((await go('socios')).s, 200);
+});
+test('socios: si falla el envío sigue valiendo el enlace anterior; cambiar el email lo anula; lo caducado se borra', async (t) => {
+  const sent = mailbox(t), env = mailSite(), { go } = await person(env, 'owner');
+  await go('socios', 'POST', { people: [eva] }); const [{ id }] = (await go('socios')).j.people, send = () => go(`socios/${id}/send`, 'POST', {});
+  await send(); const real = globalThis.fetch; globalThis.fetch = async () => Response.json({}, { status: 500 }); assert.equal((await send()).s, 502); globalThis.fetch = real;
+  assert.equal((await browser(env)('register/info', 'POST', { invite: sent[0].code })).s, 200);
+  await go(`socios/${id}`, 'PUT', { email: 'nueva@example.com' }); assert.equal((await browser(env)('register/info', 'POST', { invite: sent[0].code })).s, 410);
+  assert.equal((await go('socios')).j.people[0].state, 'new'); await send(); assert.equal(sent.at(-1).to, 'nueva@example.com');
+  const t0 = Math.floor(Date.now() / 1000), day = 86400;
+  await purgeMembers(env.DB, t0 + 40 * day); assert.equal(count(env, 'socios'), 1); await purgeMembers(env.DB, t0 + 45 * day);
+  assert.equal(count(env, 'socios') + count(env, "auth_users WHERE status = 'invited'") + count(env, 'auth_invites WHERE used IS NULL'), 0);
+  assert.ok(!compose('invite', 'es', 'https://x/', { name: '<b>' }).HTMLPart.includes('<b>'));
+  for (const l of ['es', 'en', 'ca', 'fr', 'it']) assert.ok(compose('invite', l, 'https://x/', { name: 'Eva' }).TextPart.includes('https://x/'));
+});
+test('socios: lo pegado de la hoja se queda en nombre, email, número y pago', () => {
+  const row = (n, a, e, num, paid) => ['1/1/2026', n, a, '12345678Z', e, '600000000', '"C/ Mayor, 1\n2.º ""B"""', 'Sí', '', num, paid, '30'].join('\t');
+  const r = readMembers([['Marca temporal', 'NOMBRE', 'APELLIDOS', 'DNI', 'Correo', 'Teléfono', 'Dirección', 'Acepta', '', 'Socio', 'Pagado'].join('\t'), row('Eva', 'Mar', 'Eva@example.com', 7, 1), row('Leo', 'Mar', 'eva@example.com', 8, 1), row('Noa', 'Sol', '', '', 0), row('Pau', 'Riu', 'pau@example.com', '', 0)].join('\n'));
+  assert.deepEqual(r.people, [{ name: 'Eva Mar', email: 'eva@example.com', number: 7, paid: true }, { name: 'Pau Riu', email: 'pau@example.com', number: null, paid: false }]);
+  assert.deepEqual(r.skipped, [{ name: 'Leo Mar', why: 'mismo email que Eva Mar' }, { name: 'Noa Sol', why: 'sin email' }]);
+  assert.ok(!/12345678Z|600000000|Mayor/.test(JSON.stringify(r)));
+  assert.deepEqual(readMembers('Eva Mar\teva@example.com\t7').people, [{ name: 'Eva Mar', email: 'eva@example.com', number: 7, paid: false }]);
 });

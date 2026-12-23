@@ -769,7 +769,7 @@ export async function participatePage(publicDir, site) {
     <section class="sect"><h2>Entre todos</h2><div class="pa-kpis" id="pa-cifras"></div><section class="mi-me" id="pa-rio">${wait}</section></section>
     <section class="sect"><h2>Galardones</h2><ul class="pa-links"><li><a href="/podios/">🏅 Podios del año</a></li><li><a href="/gotas/">💧 Gotas, insignias y regalos</a></li><li><a href="/estadisticas/">📊 Estadísticas</a></li></ul></section>
     <section class="sect" id="pa-aporta"><h2>Más formas de aportar</h2><ul class="pa-links"><li><a href="/proponer/">➕ Aporta una ruta</a></li><li><a href="/proponer/?descenso">🛶 Añade un descenso</a></li><li><a href="/reto/">🌊 Pon nivel a tu río</a></li></ul><p class="muted">Para avisar de un peligro o corregir un dato, abre la ficha del tramo.</p></section>`,
-    script: '/js/participa.js?v=2',
+    script: '/js/participa.js?v=3',
   }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=4">\n</head>');
 }
 
@@ -827,7 +827,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'mi', 'index.html'), withPic(shellPage(tMi, site, {
     path: 'mi', title: 'Mi River Guide', desc: 'Tus favoritos, los tramos que sigues y tus aportaciones a la comunidad de The River Guide.',
     h1: 'Mi River Guide', lead: 'Tus favoritos, los tramos que sigues y todo lo que has aportado a la comunidad desde este navegador.', tabs: 'mi',
-    body: '<div id="mi"><p class="loading">Cargando…</p></div>', script: '/js/mi.js?v=9',
+    body: '<div id="mi"><p class="loading">Cargando…</p></div>', script: '/js/mi.js?v=10',
   }), pic(5)).replace('</head>', '  <link rel="stylesheet" href="/css/companeros.css?v=2">\n  <link rel="stylesheet" href="/css/mi.css?v=3">\n</head>'))) n++;
   const expFile = path.join(publicDir, 'data', 'expediciones.json');
   const exps = await readFile(expFile, 'utf8').then(JSON.parse).catch(() => null);

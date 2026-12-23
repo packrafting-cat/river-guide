@@ -1,6 +1,6 @@
 # Emails automáticos (Mailjet)
 
-Solo se envían dos: **confirmar la dirección** y **recuperar la cuenta**. Los envíos a mucha gente se hacen aparte, desde info@packrafting.cat.
+Se envían tres: **confirmar la dirección**, **recuperar la cuenta** y **la invitación a un socio**, que solo sale cuando una persona responsable la envía desde `/admin/socios/`, donde antes se ve en pantalla. Los envíos a mucha gente se hacen aparte, desde info@packrafting.cat.
 
 ## Ponerlo en marcha
 
@@ -26,8 +26,8 @@ Las claves no se ponen en el repositorio (es público), ni en un chat, ni en una
 
 Están en `functions/_lib/mail.js` y quedan por debajo del plan gratis (200 al día, 6.000 al mes):
 
-- 150 al día y 4.500 al mes. De los 150, como mucho 100 son para confirmar direcciones: 50 quedan siempre para recuperar cuentas.
-- Por dirección, en 24 horas: 5 para confirmar y 3 para recuperar, contados por separado y sin los que fallan. Además, 10 intentos por hora y conexión.
+- 150 al día y 4.500 al mes. De los 150, como mucho 100 son para confirmar direcciones e invitar: 50 quedan siempre para recuperar cuentas.
+- Por dirección, en 24 horas: 5 para confirmar, 3 para recuperar y 3 invitaciones, contados por separado y sin los que fallan. Además, 10 intentos por hora y conexión.
 - Al llegar al 80 % del día se avisa a los dispositivos de administración. Al llegar al tope no se envía nada más, y se dice en pantalla.
 
 ## Cambiar la clave de cifrado
