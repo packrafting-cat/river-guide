@@ -85,6 +85,19 @@ const INVITE = {
 };
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
+/** La misma invitación, corta, para que una persona responsable la copie y la envíe por WhatsApp. */
+const SHARE = {
+  es: ['¡Hola, {n}!', 'Ya tienes lista tu cuenta de socio en The River Guide, la guía de ríos de Packrafting.cat. Para activarla, abre este enlace en tu móvil y acepta con la huella, la cara o el PIN. No hay contraseña:', 'Es personal, así que no lo reenvíes. Caduca en 14 días.'],
+  en: ['Hi {n}!', 'Your member account on The River Guide, the Packrafting.cat river guide, is ready. To activate it, open this link on your phone and accept with your fingerprint, face or PIN. There is no password:', 'It is personal, so please do not forward it. It expires in 14 days.'],
+  ca: ['Hola, {n}!', 'Ja tens a punt el teu compte de soci a The River Guide, la guia de rius de Packrafting.cat. Per activar-lo, obre aquest enllaç al mòbil i accepta amb l’empremta, la cara o el PIN. No hi ha contrasenya:', 'És personal, així que no el reenviïs. Caduca en 14 dies.'],
+  fr: ['Bonjour {n} !', 'Votre compte de membre sur The River Guide, le guide des rivières de Packrafting.cat, est prêt. Pour l’activer, ouvrez ce lien sur votre téléphone et acceptez avec votre empreinte, votre visage ou votre code. Il n’y a pas de mot de passe :', 'Il est personnel, ne le transférez pas. Il expire dans 14 jours.'],
+  it: ['Ciao {n}!', 'Il tuo account da socio su The River Guide, la guida dei fiumi di Packrafting.cat, è pronto. Per attivarlo, apri questo link sul telefono e accetta con l’impronta, il volto o il PIN. Non c’è nessuna password:', 'È personale, quindi non inoltrarlo. Scade tra 14 giorni.'],
+};
+export function inviteText(lang, url, name) {
+  const [hello, text, foot] = SHARE[mailLang(lang)];
+  return `${hello.replace('{n}', () => name)} ${text}\n\n${url}\n\n${foot}`;
+}
+
 export function compose(kind, lang, url, { name = '' } = {}) {
   if (kind === 'invite') {
     const l = mailLang(lang), [subject, hello, text, button, foot] = INVITE[l], hi = hello.replace('{n}', () => name), small = 'font-size:14px;color:#52626c';

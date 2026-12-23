@@ -87,7 +87,7 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
     const use = async (fn) => { try { await fn(); } catch (x) { if (x.status !== 410) throw x; member = ''; guest = null; await again(x.message); return false; } return true; };
     if (a) {
       el.innerHTML = `<h2>👤 Tu cuenta de socio</h2><p>Ya tienes una cuenta abierta aquí:</p><p><b>${esc(a.name)}</b></p>
-        <p>Únela a esta invitación y constará que eres socio.</p>${a.staff || a.email ? '' : `<p>Tu email quedará guardado para recuperar la cuenta: <b>${esc(guest.email)}</b></p>`}
+        <p>Únela a esta invitación y constará que eres socio.</p>${a.staff || a.email || !guest.email ? '' : `<p>Tu email quedará guardado para recuperar la cuenta: <b>${esc(guest.email)}</b></p>`}
         <button type="button" class="btn primary" data-unite>Unir a mi cuenta</button><p><button type="button" class="btn-link" data-logout>No soy yo: salir de esta cuenta</button></p>${msg}`;
       on('[data-unite]', async () => { if (await use(() => call('register/join', 'POST', { invite: member }))) await done('Hecho: tu cuenta ya es de socio.'); });
       on('[data-logout]', async () => { await call('logout', 'POST', {}); await again(); });
@@ -96,7 +96,7 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
     el.innerHTML = `<h2>👤 Tu cuenta de socio</h2><p>Ya está preparada. Acepta y tu dispositivo te pedirá la huella, la cara o el PIN: así entrarás siempre, sin contraseña.</p>
       <form class="ac-new"><label>Nombre o alias<input name="name" maxlength="40" autocomplete="nickname" value="${esc(guest.name)}"></label><button class="btn primary">Aceptar y crear mi cuenta</button></form>
       <p class="muted">Con este nombre saldrás en la guía cuando elijas aparecer.</p>
-      <p class="muted">Guardaremos tu email, cifrado, para que puedas recuperar la cuenta.</p>
+      ${guest.email ? '<p class="muted">Guardaremos tu email, cifrado, para que puedas recuperar la cuenta.</p>' : ''}
       <p><a href="/privacidad/">Política de privacidad</a></p>
       <p><button type="button" class="btn" data-login>Ya tengo cuenta: entrar</button></p>${msg}`;
     const f = $('form');

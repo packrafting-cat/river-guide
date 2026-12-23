@@ -71,6 +71,9 @@
     <div class="acts" id="mNav"><button type="button" id="prev">← Anterior</button><button type="button" id="next">Siguiente →</button></div>
     <p id="mMsg" role="status" aria-live="polite"></p>
     <div class="acts"><button type="button" class="ok" id="send"></button><button type="button" id="close">Cerrar</button></div></dialog>
-  <script type="module" src="/admin/socios/socios.js?v=2"></script>
+  <dialog id="wa" aria-labelledby="waT"><h2 id="waT"></h2><p>El enlace es solo para esta persona, sirve una vez y caduca en 14 días. No lo pegues en un grupo.</p>
+    <label>Mensaje<textarea id="waText" rows="11" readonly></textarea></label><p id="waMsg" role="status" aria-live="polite"></p>
+    <div class="acts"><button type="button" class="ok" id="waCopy">Copiar mensaje</button><button type="button" id="waClose">Cerrar</button></div></dialog>
+  <script type="module" src="/admin/socios/socios.js?v=3"></script>
 </body>
 </html>

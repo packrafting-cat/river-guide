@@ -1,6 +1,7 @@
 /**
  * Invitaciones a los socios (/admin/socios/). Se cargan de la hoja de altas, sin DNI, teléfono ni dirección, y cada uno recibe
  * un enlace personal: al aceptar guarda su passkey, y su email queda confirmado porque el enlace le ha llegado ahí.
+ * Con el enlace para WhatsApp (shared) el email no queda confirmado, así que no se guarda en la cuenta. Los dos valen a la vez, hasta que se usa uno.
  *
  * socios.enc es el email cifrado (ligado a la fila) y se borra al aceptar: pasa a auth_emails. idx, su huella, se queda para
  * no invitarlo dos veces. uid es la cuenta: hasta que acepta, una con estado «invited», que no puede entrar.
@@ -9,7 +10,7 @@ import { now, random, sha } from './auth.js';
 import { accountId, contributionCounts } from './accounts.js';
 import { cleanCredit } from './credits.js';
 import { indexes, mask, normalizeEmail, open, seal } from './emails.js';
-import { compose, mailLang, sendMail } from './mail.js';
+import { compose, inviteText, mailLang, sendMail } from './mail.js';
 import { ensureReferences, setHonor } from './references.js';
 
 export const INVITE_DAYS = 14;
@@ -56,10 +57,10 @@ async function settle(db, env, row, uid, t, withEmail = true) {
 }
 const open1 = (db, uid) => db.prepare('SELECT * FROM socios WHERE uid = ? AND accepted IS NULL').bind(uid).first();
 /** Tras guardar la passkey con su invitación. */
-export async function memberJoined(db, env, uid, t) {
+export async function memberJoined(db, env, uid, t, withEmail = true) {
   await ensureMembers(db);
   const row = await open1(db, uid);
-  if (row) await settle(db, env, row, uid, t);
+  if (row) await settle(db, env, row, uid, t, withEmail);
 }
 /** Alguien con cuenta confirma por su lado el email de una invitación: se une a su cuenta. */
 export async function memberConfirmed(db, env, uid, idx, t) {
@@ -74,10 +75,10 @@ export async function memberInvite(db, env, uid) {
   return row ? { row, email: mask(await open(env, row.enc, row.id)) } : null;
 }
 /** Une la invitación a la cuenta con la que ya se ha entrado. */
-export const memberLink = (db, env, row, who, t) => settle(db, env, row, who.id, t, who.role === 'user');
+export const memberLink = (db, env, row, who, t, withEmail = true) => settle(db, env, row, who.id, t, withEmail && who.role === 'user');
 
 const view = async (env, r, t) => ({
-  id: r.id, name: r.name, number: r.number, lang: r.lang, paid: !!r.paid, state: stateOf(r, t), sent: r.sent, expires: r.expires, accepted: r.accepted,
+  id: r.id, name: r.name, number: r.number, lang: r.lang, paid: !!r.paid, state: stateOf(r, t), sent: r.sent, expires: r.expires, accepted: r.accepted, shared: !!r.shared,
   email: r.enc ? await open(env, r.enc, r.id).then(mask, () => '•••') : '',
 });
 
@@ -97,7 +98,7 @@ export async function members({ request, env, db, path: [id, action], body, noti
   await ensureMembers(db);
   if (!id && m === 'GET') {
     await purgeMembers(db, t);
-    const { results } = await db.prepare('SELECT * FROM socios ORDER BY number IS NULL, number, name').all(), acc = results.some((r) => r.accepted) ? await accountsOf(db) : {};
+    const { results } = await db.prepare('SELECT s.*, EXISTS (SELECT 1 FROM auth_invites i WHERE i.user_id = s.uid AND i.shared = 1 AND i.used IS NULL AND i.expires > ?) AS shared FROM socios s ORDER BY number IS NULL, number, name').bind(t).all(), acc = results.some((r) => r.accepted) ? await accountsOf(db) : {};
     return { data: { people: await Promise.all(results.map(async (r) => ({ ...await view(env, r, t), account: (r.accepted && acc[r.uid]) || null }))), days: INVITE_DAYS } };
   }
   if (!id && m === 'POST') {
@@ -140,28 +141,29 @@ export async function members({ request, env, db, path: [id, action], body, noti
     const x = letter(`${new URL(request.url).origin}/mi/`);
     return { data: { to: mask(await open(env, row.enc, row.id)), subject: x.Subject, html: x.HTMLPart } };
   }
-  if (m === 'POST' && action === 'send') {
+  if (m === 'POST' && (action === 'send' || action === 'link')) {
     if (row.accepted) return no('Ya ha aceptado.', 409);
     const to = await open(env, row.enc, row.id), all = await indexes(env, to);
     const own = await db.prepare(`SELECT e.user_id FROM auth_emails e JOIN auth_users u ON u.id = e.user_id AND u.status = 'active' WHERE e.idx IN (${marks(all)})`).bind(...all).first();
     if (own) { await settle(db, env, row, own.user_id, t, false); return { data: { ok: true, account: true } }; }
-    const uid = row.uid || random(16), code = random(), hash = await sha(code), expires = t + INVITE_DAYS * 86400;
+    const uid = row.uid || random(16), code = random(), hash = await sha(code), expires = t + INVITE_DAYS * 86400, shared = action === 'link' ? 1 : 0;
+    const url = `${new URL(request.url).origin}/mi/#socio=${code}`, first = row.name.split(' ')[0];
     await db.batch([
       db.prepare("INSERT OR IGNORE INTO auth_users (id, name, role, status, created) VALUES (?, ?, 'user', 'invited', ?)").bind(uid, row.name, t),
-      db.prepare('INSERT INTO auth_invites (hash, user_id, created, expires, recover) VALUES (?, ?, ?, ?, 0)').bind(hash, uid, t, expires),
+      db.prepare('INSERT INTO auth_invites (hash, user_id, created, expires, recover, shared) VALUES (?, ?, ?, ?, 0, ?)').bind(hash, uid, t, expires, shared),
       db.prepare('UPDATE socios SET uid = ? WHERE id = ?').bind(uid, id),
     ]);
-    const r = await sendMail(db, env, { kind: 'invite', to, who: all[0], lang: row.lang, url: `${new URL(request.url).origin}/mi/#socio=${code}`, data: { name: row.name.split(' ')[0] }, t, notify });
+    const r = shared ? 'sent' : await sendMail(db, env, { kind: 'invite', to, who: all[0], lang: row.lang, url, data: { name: first }, t, notify });
     if (r !== 'sent') { // el enlace anterior, si lo había, sigue valiendo
       await db.prepare('DELETE FROM auth_invites WHERE hash = ?').bind(hash).run();
       return r === 'full' ? { ...no('Hoy no se pueden enviar más emails. Sigue mañana.', 429), code: 'full' }
         : r === 'address' ? no('Ya se le han enviado varias invitaciones en las últimas 24 horas.', 429) : no('No se ha podido enviar. Prueba dentro de un rato.', 502);
     }
     await db.batch([
-      db.prepare('DELETE FROM auth_invites WHERE user_id = ? AND hash <> ?').bind(uid, hash),
+      db.prepare('DELETE FROM auth_invites WHERE user_id = ? AND hash <> ? AND shared = ?').bind(uid, hash, shared), // solo sustituye al del mismo tipo
       db.prepare('UPDATE socios SET sent = ?, expires = ? WHERE id = ?').bind(t, expires, id),
     ]);
-    return { data: { ok: true } };
+    return { data: shared ? { text: inviteText(row.lang, url, first), expires } : { ok: true } };
   }
   if (m === 'PUT' && !action) {
     const name = 'name' in body ? cleanCredit(body.name) : row.name, paid = 'paid' in body ? (body.paid === true ? 1 : 0) : row.paid;

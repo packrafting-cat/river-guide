@@ -38,6 +38,7 @@
  *   DELETE /api/auth/socios/<id>             lo quita de la lista                                (responsable)
  *   GET    /api/auth/socios/<id>/preview     el email que recibiría, sin enviar nada             (responsable)
  *   POST   /api/auth/socios/<id>/send        le envía la invitación                              (responsable)
+ *   POST   /api/auth/socios/<id>/link        { text, expires } mensaje con su enlace, para copiar (responsable)
  */
 import {
   AREAS, FRESH_SECONDS, ROLES, canRole, deny, ensureAuth, isAdminToken, now, openSession, personName, random, renewSession, sameOrigin, sessionCookie, sha, whoami,
@@ -82,6 +83,8 @@ async function ensureMail(db) {
   await db.batch([...EMAIL_TABLES, ...MAIL_TABLES].map((q) => db.prepare(q)));
   // recover = 1: al usar el enlace se quitan los dispositivos anteriores.
   try { await db.prepare('ALTER TABLE auth_invites ADD COLUMN recover INTEGER NOT NULL DEFAULT 0').run(); } catch { /* ya existe */ }
+  // shared = 1: enlace de socio para enviar por WhatsApp. No demuestra que el email de la lista sea suyo.
+  try { await db.prepare('ALTER TABLE auth_invites ADD COLUMN shared INTEGER NOT NULL DEFAULT 0').run(); } catch { /* ya existe */ }
   readyMail.add(db);
 }
 
@@ -95,7 +98,7 @@ async function invite(db, request, userId, kind, role) {
   return { url: `${new URL(request.url).origin}${role === 'user' ? (kind === 'recover' ? '/mi/#recuperar=' : '/mi/#alta=') : '/admin/accesos/alta/#'}${code}`, expires };
 }
 const openInvite = async (db, code) => (typeof code === 'string' && /^[\w-]{43}$/.test(code)
-  ? db.prepare("SELECT i.hash, i.recover, u.id, u.name, u.role, u.status FROM auth_invites i JOIN auth_users u ON u.id = i.user_id WHERE i.hash = ? AND i.used IS NULL AND i.expires > ? AND u.status != 'revoked'").bind(await sha(code), now()).first()
+  ? db.prepare("SELECT i.hash, i.recover, i.shared, u.id, u.name, u.role, u.status FROM auth_invites i JOIN auth_users u ON u.id = i.user_id WHERE i.hash = ? AND i.used IS NULL AND i.expires > ? AND u.status != 'revoked'").bind(await sha(code), now()).first()
   : null);
 
 /** Otro responsable en activo, para no quedarse sin ninguno. */
@@ -136,7 +139,7 @@ async function register(request, env, db, step, body, who) {
   if (!inv) return fail(BAD_INVITE, 410, 'invite');
   // Solo las cuentas preparadas para un socio están sin estrenar y con el papel «user».
   const member = inv.role === 'user' && inv.status === 'invited' ? await memberInvite(db, env, inv.id) : null;
-  if (step === 'info') return json({ name: inv.name, member: !!member, email: member?.email || null });
+  if (step === 'info') return json({ name: inv.name, member: !!member, email: (!inv.shared && member?.email) || null });
   if (step === 'join') {
     if (!member) return fail(BAD_INVITE, 410, 'invite');
     if (!who?.id) return fail('Entra con tu passkey.', 401);
@@ -144,7 +147,7 @@ async function register(request, env, db, step, body, who) {
     if (now() - who.verified > FRESH_SECONDS) return fail('Confirma que eres tú para hacer este cambio.', 403, 'verify');
     const t = now();
     if (!await db.prepare('UPDATE auth_invites SET used = ? WHERE hash = ? AND used IS NULL AND expires > ? RETURNING hash').bind(t, inv.hash, t).first()) return fail(BAD_INVITE, 410, 'invite');
-    await memberLink(db, env, member.row, who, t);
+    await memberLink(db, env, member.row, who, t, !inv.shared);
     return json({ ok: true });
   }
   const mine = await devicesOf(db, inv.id);
@@ -175,9 +178,11 @@ async function register(request, env, db, step, body, who) {
     ...(inv.recover ? ['auth_sessions', 'auth_credentials'].map((x) => db.prepare(`DELETE FROM ${x} WHERE user_id = ?`).bind(inv.id)) : []),
     insertCredential(db, cred, inv.id, rp, body.label, t),
     db.prepare("UPDATE auth_users SET status = 'active' WHERE id = ? AND status = 'invited'").bind(inv.id),
+    // Un socio puede tener dos enlaces, el del email y el de WhatsApp: al usar uno, el otro ya no abre su cuenta.
+    ...(member ? [db.prepare('DELETE FROM auth_invites WHERE user_id = ? AND hash <> ?').bind(inv.id, inv.hash)] : []),
   ]);
   // La cuenta ya vale aunque esto falle.
-  if (member) await memberJoined(db, env, inv.id, t).catch((e) => console.error('socio:', e?.message));
+  if (member) await memberJoined(db, env, inv.id, t, !inv.shared).catch((e) => console.error('socio:', e?.message));
   return json({ ok: true, devices: inv.recover ? 1 : mine.length + 1 }, 201, { 'set-cookie': await openSession(db, { userId: inv.id, credentialId: cred.id, role: inv.role }) });
 }
 

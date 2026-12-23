@@ -1,6 +1,6 @@
 # Emails automáticos (Mailjet)
 
-Se envían tres: **confirmar la dirección**, **recuperar la cuenta** y **la invitación a un socio**, que solo sale cuando una persona responsable la envía desde `/admin/socios/`, donde antes se ve en pantalla. Los envíos a mucha gente se hacen aparte, desde info@packrafting.cat.
+Se envían tres: **confirmar la dirección**, **recuperar la cuenta** y **la invitación a un socio**, que solo sale cuando una persona responsable la envía desde `/admin/socios/`, donde antes se ve en pantalla. En esa misma página, «Copiar para WhatsApp» prepara la invitación como mensaje, sin enviar ningún email: ese enlace no confirma el email del socio, así que no se guarda en su cuenta. Los envíos a mucha gente se hacen aparte, desde info@packrafting.cat.
 
 ## Ponerlo en marcha
 

@@ -49,7 +49,7 @@ function paint() {
     return `<article class="item ${p.state === 'accepted' ? 'live' : p.state === 'sent' ? 'sent' : ''}" data-id="${esc(p.id)}">
       ${p.state === 'accepted' ? `<div class="who">${acc.face}<b>${esc(p.name)}</b></div>` : `<label class="tick"><input type="checkbox" data-pick${picked.has(p.id) ? ' checked' : ''}> <b>${esc(p.name)}</b></label>`}
       <p class="meta">${p.number ? `Socio ${p.number}` : 'Sin número de socio'}${p.email ? ` · ${esc(p.email)}` : ''}</p><p class="meta">${text}</p>${acc.html}
-      <div class="acts">${p.state === 'accepted' ? '' : `<button type="button" data-see>Ver el email</button>`}<button type="button" data-paid aria-pressed="${p.paid}" class="${p.paid ? 'ok' : ''}">${p.paid ? '✓ Cuota pagada' : 'Cuota sin pagar'}</button>
+      <div class="acts">${p.state === 'accepted' ? '' : `<button type="button" data-see>Ver el email</button><button type="button" data-wa>Copiar para WhatsApp</button>`}<button type="button" data-paid aria-pressed="${p.paid}" class="${p.paid ? 'ok' : ''}">${p.paid ? '✓ Cuota pagada' : 'Cuota sin pagar'}</button>
       ${p.state === 'accepted' ? '' : `<select data-lang aria-label="Idioma del email de ${esc(p.name)}" style="width:auto">${Object.entries(LANGS).map(([k, t]) => `<option value="${k}"${k === p.lang ? ' selected' : ''}>${t}</option>`).join('')}</select><button type="button" data-mail>Cambiar email</button>`}
       <button type="button" data-del>Quitar</button></div></article>`;
   }).join('');
@@ -80,6 +80,7 @@ $('#list').onclick = (e) => {
   if (!b) return;
   const p = people.find((x) => x.id === b.closest('[data-id]').dataset.id);
   if ('see' in b.dataset) open([p]);
+  if ('wa' in b.dataset) whatsapp(b, p);
   if ('paid' in b.dataset) change(b, () => sensitive(`socios/${p.id}`, 'PUT', { paid: !p.paid }), 'Guardado.');
   if ('mail' in b.dataset) {
     const email = prompt(`Email de ${p.name}${p.state === 'sent' ? '. La invitación que ya se le envió dejará de valer' : ''}`);
@@ -141,9 +142,26 @@ $('#go').onclick = () => open(people.filter((p) => picked.has(p.id)));
 $('#close').onclick = () => $('#mail').close();
 $('#mail').oncancel = (e) => { if (busy) e.preventDefault(); };
 $('#mail').onclose = refresh;
+// ---------------------------------------------------------------- mensaje para WhatsApp
+/** Prepara su enlace y enseña el mensaje. Se copia con otro botón: tras pedir la passkey, el navegador ya no deja copiar solo. */
+async function whatsapp(b, p) {
+  if (p.shared && !confirm(`Ya hay un mensaje de WhatsApp para ${p.name}. Si preparas otro, el enlace del anterior dejará de valer. ¿Seguir?`)) return;
+  b.disabled = true; say('');
+  try {
+    const r = await sensitive(`socios/${p.id}/link`, 'POST');
+    if (r.account) { await load(); say(`${p.name} ya tenía cuenta: no hace falta invitarle.`); return; }
+    $('#waT').textContent = `WhatsApp para ${p.name}`; $('#waText').value = r.text; $('#waMsg').textContent = '';
+    $('#wa').showModal();
+  } catch (e) { say(e.message); } finally { b.disabled = false; }
+}
+$('#waCopy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('#waText').value); $('#waMsg').textContent = 'Copiado. Pégalo en su chat de WhatsApp.'; } catch { $('#waText').select(); $('#waMsg').textContent = 'No se ha podido copiar solo. El texto está seleccionado: cópialo a mano.'; }
+};
+$('#waClose').onclick = () => $('#wa').close();
+$('#wa').onclose = () => { $('#waText').value = ''; refresh(); };
 $('#send').onclick = async () => {
   const again = queue.filter((p) => p.state === 'sent').length;
-  if (!confirm(`Se ${queue.length === 1 ? 'enviará 1 email' : `enviarán ${queue.length} emails`}.${again ? ` ${again === 1 ? 'Uno ya tenía' : `${again} ya tenían`} una invitación, que dejará de valer.` : ''} ¿Enviar?`)) return;
+  if (!confirm(`Se ${queue.length === 1 ? 'enviará 1 email' : `enviarán ${queue.length} emails`}.${again ? ` ${again === 1 ? 'Uno ya tenía' : `${again} ya tenían`} una invitación. Si fue por email, ese enlace dejará de valer; el de WhatsApp sigue sirviendo.` : ''} ¿Enviar?`)) return;
   busy = true; for (const s of ['#send', '#close', '#prev', '#next']) $(s).disabled = true;
   let ok = 0, had = 0, stop = ''; const bad = [];
   for (const p of queue) {

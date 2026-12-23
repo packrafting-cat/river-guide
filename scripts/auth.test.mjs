@@ -9,7 +9,7 @@ import { onRequest as propuestas } from '../functions/api/propuestas/[[path]].js
 import { AREAS, COOKIE, canRole, ensureAuth, personName } from '../functions/_lib/auth.js';
 import { schema as pushSchema } from '../functions/_lib/push.js';
 import { relyingParty } from '../functions/_lib/webauthn.js';
-import { CAPS, compose, sendMail } from '../functions/_lib/mail.js';
+import { CAPS, compose, inviteText, sendMail } from '../functions/_lib/mail.js';
 import { purgeMembers } from '../functions/_lib/members.js';
 import { companionOf, groupOf } from '../public/admin/socios/cuentas.js';
 import { readMembers } from '../public/admin/socios/leer.js';
@@ -679,6 +679,26 @@ test('socios: si falla el envío sigue valiendo el enlace anterior; cambiar el e
   assert.equal(count(env, 'socios') + count(env, "auth_users WHERE status = 'invited'") + count(env, 'auth_invites WHERE used IS NULL'), 0);
   assert.ok(!compose('invite', 'es', 'https://x/', { name: '<b>' }).HTMLPart.includes('<b>'));
   for (const l of ['es', 'en', 'ca', 'fr', 'it']) assert.ok(compose('invite', l, 'https://x/', { name: 'Eva' }).TextPart.includes('https://x/'));
+});
+test('socios: el enlace para WhatsApp no gasta emails, convive con el del email y no da por bueno el email', async (t) => {
+  const sent = mailbox(t), env = mailSite(), { go } = await person(env, 'owner'), ed = (await person(env, 'editor')).go;
+  await go('socios', 'POST', { people: [eva, { ...eva, name: 'Leo Mar', email: 'leo@example.com' }] });
+  const [e, l] = (await go('socios')).j.people, link = async (id) => (await go(`socios/${id}/link`, 'POST', {})).j, code = (x) => x.text.match(/\/mi\/#socio=([\w-]{43})\n/)[1], ok = async (c) => (await browser(env)('register/info', 'POST', { invite: c })).s === 200;
+  assert.equal((await ed(`socios/${e.id}/link`, 'POST', {})).s, 403); assert.equal((await browser(env)(`socios/${e.id}/link`, 'POST', {})).s, 401); assert.equal((await go(`socios/${e.id}/link`)).s, 404);
+  const one = await link(e.id); assert.match(one.text, /^Hola, Eva! Ja tens/); assert.equal(sent.length + count(env, 'mail_log'), 0); assert.ok(!dumpOf(env).includes(code(one)));
+  let p = (await go('socios')).j.people[0]; assert.deepEqual([p.state, p.shared], ['sent', true]);
+  const two = await link(e.id); assert.deepEqual([await ok(code(one)), await ok(code(two))], [false, true], 'el segundo sustituye al primero');
+  await go(`socios/${e.id}/send`, 'POST', {}); await go(`socios/${e.id}/send`, 'POST', {});
+  assert.deepEqual([await ok(code(two)), await ok(sent[0].code), await ok(sent[1].code)], [true, false, true]);
+  assert.equal((await browser(env)('register/info', 'POST', { invite: code(two) })).j.email, null);
+  const a = await accept(env, code(two)); assert.equal(a.r.s, 201); assert.equal((await a.go('me')).j.account.email, null); assert.equal(count(env, 'auth_emails'), 0);
+  assert.equal((await accept(env, sent[1].code)).r.s, 410, 'el del email ya no abre la cuenta'); assert.equal(count(env, "ref_honors WHERE kind = 'socio'"), 1);
+  await browser(env)('recover', 'POST', { email: 'eva@example.com' }); assert.equal(sent.length, 2);
+  p = (await go('socios')).j.people.find((x) => x.id === e.id); assert.deepEqual([p.state, p.shared], ['accepted', false]); assert.equal((await go(`socios/${e.id}/link`, 'POST', {})).s, 409);
+  // Con la sesión abierta: se une, y tampoco se guarda el email. El otro enlace deja de valer.
+  const b = browser(env); await join(b, await device(), 'Leo'); const w = code(await link(l.id)); await go(`socios/${l.id}/send`, 'POST', {});
+  assert.equal((await b('register/join', 'POST', { invite: w })).s, 200); assert.equal((await b('me')).j.account.email, null); assert.equal(await ok(sent.at(-1).code), false);
+  for (const x of ['es', 'en', 'ca', 'fr', 'it']) assert.match(inviteText(x, 'https://x/', 'Eva'), /Eva[\s\S]*\n\nhttps:\/\/x\/\n\n/);
 });
 test('socios: la ficha de compañero solo se une por nombre completo y único', () => {
   const list = [{ id: 'eva', name: 'Eva Mar Soler' }, { id: 'leo', name: 'Leo' }, { id: 'a1', name: 'Ana Río' }, { id: 'a2', name: 'Ana Rio' }], id = (...x) => companionOf(...x, list)?.id ?? null;

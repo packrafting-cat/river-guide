@@ -2,7 +2,7 @@
 import { CATS, FIRST_AWARDS, MIN_VOTERS, SIZE, catOf, fits, nextCat, riverId, suggestions } from './preferidos-modelo.js?v=2';
 import { cid } from './comunidad.js?v=6';
 import { getSettings } from './settings.js?v=3';
-import { loadAccount } from './cuenta.js?v=4';
+import { loadAccount } from './cuenta.js?v=5';
 import { descentsOf, getMe } from './me.js';
 import { mountRiver } from './regalos.js?v=1';
 import { chip } from './insignias.js?v=2';
