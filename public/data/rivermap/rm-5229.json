@@ -80,7 +80,10 @@
   "split": null,
   "profile": null,
   "points": [],
-  "track": null,
+  "track": {
+    "km": 6.1,
+    "matched": true
+  },
   "page": "/rios/muota/hinteribach-brunnen-rm5229/",
   "rivermap": {
     "id": 5229,

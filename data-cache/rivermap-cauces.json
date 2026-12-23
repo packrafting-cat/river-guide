@@ -97,12 +97,26 @@
   "tries": 1,
   "at": "2026-12-23T10:24:48.877Z"
  },
+ "rm-5091": {
+  "key": "5caab16b89b4",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 1,
+  "at": "2026-12-23T11:28:22.623Z"
+ },
  "rm-5206": {
   "key": "fb46d6326de3",
   "status": "ok",
   "km": 3.13,
   "matched": true,
   "at": "2026-12-23T10:25:17.473Z"
+ },
+ "rm-5229": {
+  "key": "b82a455e1458",
+  "status": "ok",
+  "km": 6.1,
+  "matched": true,
+  "at": "2026-12-23T11:29:16.205Z"
  },
  "rm-703": {
   "key": "42036c6e8a7d",
