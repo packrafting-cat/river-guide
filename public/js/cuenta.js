@@ -14,17 +14,29 @@ if (invite) history.replaceState(null, '', location.pathname);
 let confirmCode = (location.hash.match(/^#correo=([\w-]{43})$/) || [])[1] || '';
 if (confirmCode) history.replaceState(null, '', location.pathname);
 const lang = () => document.documentElement.lang.slice(0, 2);
-let state = null, notice = '';
+let state = null, notice = '', good = false, show = !!confirmCode;
 
-export const loadAccount = async () => { state = await call('me').catch(() => null); return state?.account || null; };
+const CONFIRMED = 'Email confirmado. Ya puedes recuperar tu cuenta con él.';
+const me = async () => { state = await call('me').catch(() => null); };
+export const loadAccount = async () => {
+  await me();
+  // Con la sesión abierta en este navegador, el enlace confirma sin pulsar nada. Si no se puede, queda el botón.
+  if (confirmCode && state?.account && !state.account.staff) {
+    try {
+      await call('email/confirm', 'POST', { code: confirmCode, auto: true });
+      confirmCode = ''; notice = CONFIRMED; good = true; await me();
+    } catch (x) { if (x.code !== 'press' && (x.status === 410 || x.status === 409)) { confirmCode = ''; notice = x.message; } }
+  }
+  return state?.account || null;
+};
 
 /** unlinked: aportaciones de este navegador que no están en la cuenta. own: rutas propuestas que ya lo están. reload: vuelve a pintar la página. */
 export function mountAccount(el, { unlinked = 0, own = [], reload }) {
   const a = state?.account;
   if (!state || !state.passkeys || (!a && !state.signup && !invite && !confirmCode)) { el.remove(); return; }
   const $ = (s) => el.querySelector(s);
-  const say = (t, bad = true) => { const m = $('[data-msg]'); m.textContent = t; m.classList.toggle('is-bad', bad); };
-  const again = async (text = '') => { notice = text; await loadAccount(); await reload(); };
+  const say = (t, bad = true) => { const m = $('[data-msg]'); m.textContent = t; m.classList.toggle('is-bad', bad); m.classList.remove('is-good'); };
+  const again = async (text = '', ok = false) => { notice = text; good = ok; await loadAccount(); await reload(); };
   /** Ejecuta una acción con el botón desactivado. Si el servidor pide confirmar quién eres, pasa la passkey y repite. */
   const act = (b, fn) => async (e) => {
     e?.preventDefault();
@@ -35,20 +47,20 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
     if (b.isConnected) b.disabled = false;
   };
   const on = (s, fn) => { const b = $(s); if (b) b.onclick = act(b, fn); };
-  const msg = `<p class="ac-msg" role="status" data-msg>${esc(notice)}</p>`; notice = '';
-
-  if (!supported()) { el.innerHTML = '<h2>👤 Tu cuenta</h2><p>Este navegador no puede usar passkeys. Abre la guía en Chrome, Safari, Edge o Firefox, con el bloqueo de pantalla activado.</p>'; return; }
+  const msg = `<p class="ac-msg${good ? ' is-good' : ''}" role="status" data-msg>${esc(notice)}</p>`; notice = ''; good = false;
+  if (show) { show = false; setTimeout(() => el.scrollIntoView({ block: 'center' })); }
 
   if (confirmCode) {
-    el.innerHTML = `<h2>👤 Confirmar tu email</h2><p>Lo usaremos solo para que puedas recuperar tu cuenta.</p><button type="button" class="btn primary" data-confirm>Confirmar mi email</button>${msg}`;
+    el.innerHTML = `<h2>👤 Confirmar tu email</h2><p class="ac-warn"><b>⚠️ Falta un paso:</b> <span>pulsa el botón para confirmar tu email.</span></p><p>Lo usaremos solo para que puedas recuperar tu cuenta.</p><button type="button" class="btn primary" data-confirm>Confirmar mi email</button>${msg}`;
     on('[data-confirm]', async () => {
       const code = confirmCode;
       try { await call('email/confirm', 'POST', { code }); } catch (x) { if (x.status !== 410 && x.status !== 409) throw x; confirmCode = ''; return again(x.message); }
       confirmCode = '';
-      return again('Email confirmado. Ya puedes recuperar tu cuenta con él.');
+      return again(CONFIRMED, true);
     });
     return;
   }
+  if (!supported()) { el.innerHTML = '<h2>👤 Tu cuenta</h2><p>Este navegador no puede usar passkeys. Abre la guía en Chrome, Safari, Edge o Firefox, con el bloqueo de pantalla activado.</p>' + msg; return; }
   if (invite && !a) {
     el.innerHTML = recovering
       ? `<h2>👤 Recuperar tu cuenta</h2><p>Entrarás desde este dispositivo, y los anteriores dejarán de tener acceso.</p><button type="button" class="btn primary" data-join>Usar este dispositivo</button>${msg}`

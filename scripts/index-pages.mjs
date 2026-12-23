@@ -719,13 +719,13 @@ export async function challengePage(publicDir, site) {
     path: 'reto', title: 'Pon nivel a tu río', desc: 'Reto de The River Guide: poner el rango de caudal a los tramos que ya tienen medidor en directo.',
     h1: 'Pon nivel a tu río', lead: 'Estos tramos ya tienen el caudal en directo, pero no sabemos con cuánta agua se bajan. Si los conoces, ayúdanos a poner su rango.',
     body: '<div id="reto"><p class="loading">Cargando…</p></div>', script: '/js/reto.js?v=1',
-  }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=1">\n</head>');
+  }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=2">\n</head>');
 }
 
-/** /gotas/: las reglas. Sin indexar hasta que se abran las cuentas; se llega desde Mi guía. */
+/** /gotas/: las reglas. Se llega desde Mi guía. */
 export async function dropsPage(publicDir, site) {
   return shellPage(await template(publicDir, 'gotas'), site, { path: 'gotas', title: DR_TITLE, desc: DR_DESC, h1: DR_TITLE, lead: DR_LEAD, body: dropsBody(), script: '/js/indice.js?v=6' })
-    .replace('<main class="wrap idx">', '<main class="wrap idx prv">').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=1">\n</head>');
+    .replace('\n  <meta name="robots" content="noindex">', '').replace('<main class="wrap idx">', '<main class="wrap idx prv">').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=2">\n</head>');
 }
 
 /** /podios/: medallas del año (js/podios.js). */
@@ -734,7 +734,7 @@ export async function podiumPage(publicDir, site) {
     path: 'podios', title: 'Podios del año', desc: 'Medallas del año entre los compañeros de Packrafting.cat: descensos, km, ríos, países, regiones y expediciones.',
     h1: 'Podios del año', lead: 'Quién ha salido más al río cada año. No hay medallas por dificultad, por caudal ni por velocidad.',
     body: '<div id="podios"><p class="loading">Cargando…</p></div><p class="muted">Cuentan los descensos con fecha de quienes tienen ficha pública. Quien administra la guía no compite. Si sales y no quieres, escríbenos a info@packrafting.cat.</p>', script: '/js/podios.js?v=1',
-  }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=1">\n</head>');
+  }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=2">\n</head>');
 }
 
 export async function privacyPage(publicDir, site) {
@@ -790,8 +790,8 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'mi', 'index.html'), withPic(shellPage(tMi, site, {
     path: 'mi', title: 'Mi River Guide', desc: 'Tus favoritos, los tramos que sigues y tus aportaciones a la comunidad de The River Guide.',
     h1: 'Mi River Guide', lead: 'Tus favoritos, los tramos que sigues y todo lo que has aportado a la comunidad desde este navegador.', tabs: 'mi',
-    body: '<div id="mi"><p class="loading">Cargando…</p></div>', script: '/js/mi.js?v=5',
-  }), pic(5)).replace('</head>', '  <link rel="stylesheet" href="/css/companeros.css?v=2">\n  <link rel="stylesheet" href="/css/mi.css?v=1">\n</head>'))) n++;
+    body: '<div id="mi"><p class="loading">Cargando…</p></div>', script: '/js/mi.js?v=6',
+  }), pic(5)).replace('</head>', '  <link rel="stylesheet" href="/css/companeros.css?v=2">\n  <link rel="stylesheet" href="/css/mi.css?v=2">\n</head>'))) n++;
   const expFile = path.join(publicDir, 'data', 'expediciones.json');
   const exps = await readFile(expFile, 'utf8').then(JSON.parse).catch(() => null);
   // Calendario al que suscribirse desde iPhone, Mac, Outlook… (los mismos eventos que /calendario/).

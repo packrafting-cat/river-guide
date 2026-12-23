@@ -455,8 +455,11 @@ test('email: confirmar, recuperar con un dispositivo nuevo y cortar los anterior
   assert.deepEqual([sent[0].m.TrackClicks, sent[0].m.TrackOpens], ['disabled', 'disabled']);
   assert.equal((await old('me')).j.account.email, null, 'sin confirmar no cuenta');
   await browser(env)('recover', 'POST', { email: 'marta@example.com' }); assert.equal(sent.length, 1, 'ni sirve para recuperar');
-  assert.equal((await browser(env)('email/confirm', 'POST', { code: sent[0].code })).s, 200);
-  assert.equal((await browser(env)('email/confirm', 'POST', { code: sent[0].code })).s, 410, 'una sola vez');
+  const other = browser(env); await join(other, await device(), 'Leo');
+  for (const go of [browser(env), other]) assert.equal((await go('email/confirm', 'POST', { code: sent[0].code, auto: true })).j.code, 'press', 'sin la sesión de esa cuenta no se confirma solo');
+  await other('account', 'DELETE');
+  assert.equal((await browser(env)('email/confirm', 'POST', { code: sent[0].code })).s, 200, 'y el enlace no se ha gastado');
+  assert.equal((await old('email/confirm', 'POST', { code: sent[0].code, auto: true })).s, 410, 'una sola vez');
   assert.equal((await old('me')).j.account.email, 'm•••@example.com');
 
   const a = await browser(env)('recover', 'POST', { email: 'MARTA@example.com', lang: 'en' }), b = await browser(env)('recover', 'POST', { email: 'nadie@example.com' });
@@ -479,7 +482,7 @@ test('email: una dirección, una cuenta; pide passkey reciente; el equipo no se 
   const sent = mailbox(t), env = mailSite(), a = browser(env), b = browser(env);
   await join(a, await device()); await join(b, await device(), 'Leo');
   await a('email', 'PUT', { email: 'x@example.com' }); await b('email', 'PUT', { email: 'x@example.com' });
-  assert.equal((await a('email/confirm', 'POST', { code: sent[0].code })).s, 200);
+  assert.equal((await a('email/confirm', 'POST', { code: sent[0].code, auto: true })).s, 200, 'con su sesión, directo');
   assert.equal((await b('email/confirm', 'POST', { code: sent[1].code })).s, 409);
   env.DB.sql.exec('UPDATE auth_sessions SET verified = verified - 3600');
   assert.equal((await a('email', 'PUT', { email: 'y@example.com' })).j.code, 'verify'); assert.equal((await a('email', 'DELETE')).j.code, 'verify');
