@@ -22,8 +22,8 @@ const SOURCES = [
   // Guadalquivir: enlace a su página de tiempo real con el punto tras «#» (p. ej. EmbalJA.aspx#E01 → «EmbalJA:E01»).
   ['saih-guadalquivir', 'SAIH Guadalquivir', true, /chguadalquivir\.es\/saih/, /saih\/([A-Za-z]+\.aspx#[A-Z]\d{2,3})/],
   ['saih-jucar', 'SAIH Júcar', false, /saih\.chj\.es/, /aforos\/(\d+)/],
-  // Galicia-Costa: JSON de MeteoGalicia con clave (METEOGALICIA_KEY). Pasar a true cuando esté la clave.
-  ['augas-galicia', 'Augas de Galicia', false, /meteogalicia\.gal/, /(?:Nest|idEst)=(\d+)/i],
+  // Galicia-Costa: JSON de MeteoGalicia con clave (METEOGALICIA_KEY, secreto de Cloudflare Pages; flow-galicia.js). Activo desde el 23/12/2026.
+  ['augas-galicia', 'Augas de Galicia', true, /meteogalicia\.gal/, /(?:Nest|idEst)=(\d+)/i],
   ['arso', 'ARSO (Eslovenia)', true, /arso\.gov\.si/, /\/(H\d{4})_/i],
   ['smhi', 'SMHI (Suecia)', true, /smhi\.se/, /stationid=(\d+)/i],
   // SYKE: API abierta con la media diaria (flow-nordic.js). El enlace de la hoja es la propia consulta.
