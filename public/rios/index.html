@@ -63,10 +63,11 @@
         <input type="search" id="idx-q" placeholder="Filtra por río, país o tramo…" autocomplete="off">
         <output id="idx-n">1.116 ríos</output>
       </label>
-      <label class="idx-cp" hidden>Con <select id="idx-cp"><option value="">cualquier compañero</option></select></label>
+      <label class="idx-cp">Con <select id="idx-cp" disabled><option value="">cualquier compañero</option></select></label>
     </div>
   </section>
   <main class="wrap idx">
+    <section class="idx-recent" id="idx-recent"></section>
     <div class="idx-tools" id="idx-tools">
       <label>Fuente
         <select id="idx-src">
@@ -1301,7 +1302,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/indice.js?v=6"></script>
+  <script type="module" src="/js/indice.js?v=7"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=2"></script>
 </body>

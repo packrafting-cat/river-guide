@@ -51,7 +51,7 @@ async function template(publicDir, which) {
     .replace(' aria-current="page"', '')
     .replace(`href="/${which}/"`, `href="/${which}/" aria-current="page"`);
   const foot = html.slice(html.indexOf('<footer'));
-  return { head, foot: foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/indice.js?v=6"></script>') };
+  return { head, foot: foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/indice.js?v=7"></script>') };
 }
 
 function meta(head, { title, desc, url }) {
@@ -67,7 +67,7 @@ function meta(head, { title, desc, url }) {
     .replace('<body class="page-guide">', '<body class="page-guide page-index">');
 }
 
-function hero(h1, lead, n, placeholder) {
+function hero(h1, lead, n, placeholder, companions = false) {
   return `<section class="hero-guide hero-index">
     <div class="wrap">
       <p class="eyebrow">The River Guide by Packrafting.cat</p>
@@ -77,7 +77,7 @@ function hero(h1, lead, n, placeholder) {
         <input type="search" id="idx-q" placeholder="${esc(placeholder)}" autocomplete="off">
         <output id="idx-n">${n}</output>
       </label>
-      <label class="idx-cp" hidden>Con <select id="idx-cp"><option value="">cualquier compañero</option></select></label>
+      <label class="idx-cp"${companions ? '' : ' hidden'}>Con <select id="idx-cp"${companions ? ' disabled' : ''}><option value="">cualquier compañero</option></select></label>
     </div>
   </section>`;
 }
@@ -180,6 +180,10 @@ const SORT_BAR = `<div class="idx-tools" id="idx-tools">
 
 const letterNav = (letters) => `<nav class="az" aria-label="Índice alfabético">${letters.map((l) => `<a href="#l-${l}">${l}</a>`).join('')}</nav>`;
 
+/** Hueco de «Últimas novedades»: lo llena indice.js, y así la lista no baja al llegar. */
+const recentSlot = (cls = '') => `<section class="idx-recent${cls}" id="idx-recent"></section>\n    `;
+const hasCompanions = (list) => list.some((s) => s.companions?.length);
+
 function riversPage(rivers, total, t, site, imported) {
   const all = countRivers([...rivers.map((r) => r.name), ...imported.map((s) => s.river)]), more = all - rivers.length;
   const letters = [...new Set(rivers.map((r) => r.letter))];
@@ -197,8 +201,8 @@ function riversPage(rivers, total, t, site, imported) {
     title: 'Índice de ríos A–Z · The River Guide by Packrafting.cat',
     desc: more ? `Índice alfabético de ${thousands(all)} ríos de packraft y kayak: ${rivers.length} de la guía de Packrafting.cat y ${thousands(more)} importados de RiverMap.` : `Índice alfabético de los ${rivers.length} ríos de la guía de packraft y kayak de Packrafting.cat, con sus ${total} tramos documentados.`,
     url: `${site}/rios/`,
-  }) + hero('Índice de ríos', more ? `<span>${thousands(all)} ríos: ${rivers.length} de la guía y ${thousands(more)} importados de RiverMap.</span> <span>Despliega un río para ver sus tramos o ábrelo en el mapa.</span> <span>También por</span> <a href="/cuencas/">cuencas hidrográficas</a>.` : `${rivers.length} ríos ordenados alfabéticamente. Despliega un río para ver sus tramos o ábrelo en el mapa. También por <a href="/cuencas/">cuencas hidrográficas</a>.`, `${thousands(all)} ríos`, 'Filtra por río, país o tramo…')
-    + `\n  <main class="wrap idx">\n    ${RIVER_BAR}\n    <p class="muted">La valoración de cada río es la media de sus tramos valorados.</p>\n    ${RM_NOTE}\n    <div id="idx-list">\n    ${letterNav(letters)}\n    ${body}\n    </div>\n    <p class="idx-empty" hidden>No hay ríos que coincidan con la búsqueda.</p>\n  </main>\n\n  ` + t.foot;
+  }) + hero('Índice de ríos', more ? `<span>${thousands(all)} ríos: ${rivers.length} de la guía y ${thousands(more)} importados de RiverMap.</span> <span>Despliega un río para ver sus tramos o ábrelo en el mapa.</span> <span>También por</span> <a href="/cuencas/">cuencas hidrográficas</a>.` : `${rivers.length} ríos ordenados alfabéticamente. Despliega un río para ver sus tramos o ábrelo en el mapa. También por <a href="/cuencas/">cuencas hidrográficas</a>.`, `${thousands(all)} ríos`, 'Filtra por río, país o tramo…', hasCompanions(rivers.flatMap((r) => r.list)))
+    + `\n  <main class="wrap idx">\n    ${recentSlot()}${RIVER_BAR}\n    <p class="muted">La valoración de cada río es la media de sus tramos valorados.</p>\n    ${RM_NOTE}\n    <div id="idx-list">\n    ${letterNav(letters)}\n    ${body}\n    </div>\n    <p class="idx-empty" hidden>No hay ríos que coincidan con la búsqueda.</p>\n  </main>\n\n  ` + t.foot;
 }
 
 function sectionsPage(list, rivers, t, site, imported) {
@@ -213,8 +217,8 @@ function sectionsPage(list, rivers, t, site, imported) {
     title: 'Índice de tramos · The River Guide by Packrafting.cat',
     desc: imported.length ? `${thousands(list.length + imported.length)} tramos de río para packraft y kayak: ${list.length} de la guía de Packrafting.cat y ${thousands(imported.length)} importados de RiverMap. Grado, kilómetros y país.` : `Los ${list.length} tramos de río para packraft y kayak documentados por Packrafting.cat: grado, kilómetros, país y crónica en el blog.`,
     url: `${site}/tramos/`,
-  }) + hero('Índice de tramos', imported.length ? `<span>${thousands(list.length + imported.length)} tramos: ${list.length} de la guía y ${thousands(imported.length)} importados de RiverMap.</span> <span>Ordénalos y agrúpalos como quieras; pulsa un tramo para abrir su ficha en el mapa.</span>` : `${list.length} tramos de ${rivers.length} ríos. Ordénalos y agrúpalos como quieras; pulsa un tramo para abrir su ficha en el mapa.`, `${thousands(list.length + imported.length)} tramos`, 'Filtra por río, tramo, región, grado…')
-    + `\n  <main class="wrap idx">\n    ${SORT_BAR}\n    ${RM_NOTE}\n    <div id="idx-list">\n    ${letterNav(letters)}\n    ${body}\n    </div>\n    <p class="idx-empty" hidden>No hay tramos que coincidan con la búsqueda.</p>\n  </main>\n\n  ` + t.foot;
+  }) + hero('Índice de tramos', imported.length ? `<span>${thousands(list.length + imported.length)} tramos: ${list.length} de la guía y ${thousands(imported.length)} importados de RiverMap.</span> <span>Ordénalos y agrúpalos como quieras; pulsa un tramo para abrir su ficha en el mapa.</span>` : `${list.length} tramos de ${rivers.length} ríos. Ordénalos y agrúpalos como quieras; pulsa un tramo para abrir su ficha en el mapa.`, `${thousands(list.length + imported.length)} tramos`, 'Filtra por río, tramo, región, grado…', hasCompanions(list))
+    + `\n  <main class="wrap idx">\n    ${recentSlot(' with-modes')}${SORT_BAR}\n    ${RM_NOTE}\n    <div id="idx-list">\n    ${letterNav(letters)}\n    ${body}\n    </div>\n    <p class="idx-empty" hidden>No hay tramos que coincidan con la búsqueda.</p>\n  </main>\n\n  ` + t.foot;
 }
 
 // 45/42/43 · Pestañas Calendario / Estadísticas y su hoja de estilos propia.
@@ -743,7 +747,7 @@ export async function challengePage(publicDir, site) {
 
 /** /gotas/: las reglas. Se llega desde Mi guía. */
 export async function dropsPage(publicDir, site) {
-  return shellPage(await template(publicDir, 'gotas'), site, { path: 'gotas', title: DR_TITLE, desc: DR_DESC, h1: DR_TITLE, lead: DR_LEAD, body: dropsBody(), script: '/js/indice.js?v=6' })
+  return shellPage(await template(publicDir, 'gotas'), site, { path: 'gotas', title: DR_TITLE, desc: DR_DESC, h1: DR_TITLE, lead: DR_LEAD, body: dropsBody(), script: '/js/indice.js?v=7' })
     .replace('\n  <meta name="robots" content="noindex">', '').replace('<main class="wrap idx">', '<main class="wrap idx prv">').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=3">\n</head>');
 }
 

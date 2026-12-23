@@ -179,7 +179,7 @@ a { color: var(--accent-ink); }
 /* ---------- ficha ---------- */
 .hero { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: linear-gradient(135deg, var(--deep-2), var(--accent)); }
 /* Foto destacada entera: sin recortar, con fondo difuminado de la misma foto para rellenar */
-.hero-wrap { position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in; overflow: hidden; background: var(--deep); }
+.hero-wrap { position: relative; display: grid; align-items: center; min-height: calc(min(100vw, 400px) * .5625); width: 100%; padding: 0; border: 0; cursor: zoom-in; overflow: hidden; background: var(--deep); }
 .hero-wrap::before { content: ''; position: absolute; inset: -20px; background: var(--hero-bg) center / cover; filter: blur(18px) brightness(.6); }
 .hero-wrap .hero { position: relative; aspect-ratio: auto; height: auto; max-height: 300px; object-fit: contain; background: none; margin: 0 auto; width: auto; max-width: 100%; }
 .hero-zoom { position: absolute; right: 10px; bottom: 10px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: rgba(0,0,0,.55); color: #fff; font-size: 17px; }
@@ -262,6 +262,7 @@ body.detail-open .leaflet-right { right: 412px; }
   .btn-filters span { display: none; }
   .drawer-left { left: 8px; right: 8px; width: auto; bottom: 8px; }
   .drawer-right { left: 0; right: 0; bottom: 0; top: auto; width: auto; max-height: 55vh; border-radius: 16px 16px 0 0; }
+  #detail-body > .loading { min-height: 55vh; margin: 0; } /* la ficha sale ya con su alto y no crece al llegar los datos */
   body.detail-open .leaflet-right { right: 0; }
   body.detail-open .legend { display: none; }
   .legend { bottom: 8px; left: 8px; font-size: 11px; gap: 7px; }
