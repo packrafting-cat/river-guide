@@ -31,9 +31,11 @@ export function popupHtml(s, source) {
 /** Trazados de los tramos que aún no han pasado por la hoja: se piden al abrir la primera ficha. */
 let paths = null;
 const trackOf = async (uuid) => { paths ||= fetch('/data/rivermap-trazados.json').then((r) => r.json()).then((j) => j.paths || {}).catch(() => ({})); return (await paths)[uuid]; };
-/** Marcador cuadrado con el icono de RiverMap; al abrirlo se dibuja su trazado en la capa. */
+/** Lado de la zona que responde al toque: el punto es pequeño, pero con el dedo hace falta más margen. */
+const HIT = globalThis.matchMedia?.('(pointer: coarse)').matches ? 26 : 16;
+/** Punto pequeño del color de la dificultad, con borde oscuro (los nuestros son mayores y con borde blanco); al abrirlo se dibuja su trazado en la capa. */
 export function riverMapMarker(L, s, { source, layer, open }) {
-  const m = L.marker(s.p, { icon: L.divIcon({ className: '', html: `<div class="rm-pin${s.ban ? ' ban' : ''}" style="border-color:${colorFor(s)}"></div>`, iconSize: [22, 22] }), title: `${s.r} · ${s.s} (RiverMap)`, alt: `RiverMap: ${s.r}` });
+  const m = L.marker(s.p, { icon: L.divIcon({ className: '', html: `<div class="rm-pin${s.ban ? ' ban' : ''}"><i style="background:${colorFor(s)}"></i></div>`, iconSize: [HIT, HIT] }), title: `${s.r} · ${s.s} (RiverMap)`, alt: `RiverMap: ${s.r}` });
   if (s.f) return m.on('click', () => open(s.id)); // con ficha: la misma que las nuestras
   m.bindPopup(() => popupHtml(s, source), { maxWidth: 300, maxHeight: Math.max(220, innerHeight - 330), autoPanPaddingTopLeft: [10, 125], autoPanPaddingBottomRight: [10, 60] });
   let line = null;
