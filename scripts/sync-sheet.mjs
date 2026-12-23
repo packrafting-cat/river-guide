@@ -1288,7 +1288,10 @@ async function writeRiverMap(rows) {
     try { tracks = JSON.parse(await readFile(path.join(OUT, 'rivermap-trazados.json'), 'utf8')).paths || {}; } catch { /* sin trazados */ }
     const seen = new Set();
     const list = tab.map((r) => riverMapSection(r, tracks)).filter((x) => x && !ours.has(x.uuid) && !seen.has(x.uuid) && seen.add(x.uuid));
-    await writeIfChanged(path.join(OUT, 'rivermap.json'), { source: RIVERMAP_SOURCE, sections: list });
+    // «off»: están en la hoja pero no deben salir (Publicar = n o ya son nuestros); el mapa los quita también de lo validado en el panel.
+    const on = new Set(list.map((x) => x.uuid));
+    const off = [...new Set([...tab.map((r) => String(r.UUID || '').toLowerCase()), ...ours])].filter((u) => u && !on.has(u));
+    await writeIfChanged(path.join(OUT, 'rivermap.json'), { source: RIVERMAP_SOURCE, sections: list, off });
     console.log(`RiverMap: ${list.length} tramos en la capa.`);
   } catch (e) { console.log(`RiverMap: ${e.message}`); }
 }

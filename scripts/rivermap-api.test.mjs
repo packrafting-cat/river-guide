@@ -52,6 +52,17 @@ test('sin clave no se lee ni se escribe', async () => {
   const bad = client(d1(), 'otra-clave-malita');
   assert.equal((await bad('')).status, 401); assert.equal((await bad('', { items: [item(1)] })).status, 401);
 });
+test('capa pública: solo lo añadido, sin datos internos; al deshacer desaparece', async () => {
+  const DB = d1(), call = client(DB), anon = client(DB, 'nadie');
+  assert.deepEqual((await anon('capa')).sections, []);
+  await call('', { items: [item(1), item(2, { action: 'discard', data: null }), item(3, { action: 'same', target: 'mio' }), item(4, { data: data({ id: 5110, s: 'Upper / Illegal', prohibited: true }) })] });
+  const r = await anon('capa');
+  assert.deepEqual([r.status, r.sections.map((s) => s.id), r.sections[1].ban, r.sections[0].flow.u], [200, ['rm-1268', 'rm-5110'], 1, 'cm']);
+  assert.ok(!/updated|light|hash|sem/i.test(Object.keys(r.sections[0]).join()));
+  await call('', { items: [item(1, { action: 'none', data: null })] });
+  assert.equal((await anon('capa')).sections.length, 1);
+  assert.equal((await anon('capa', { items: [item(1)] })).status, 401);
+});
 test('lote de 300, todo o nada, y límite', async () => {
   const call = client(d1());
   assert.equal((await call('', { items: Array.from({ length: 300 }, (_, i) => item(i + 1)) })).saved, 300);

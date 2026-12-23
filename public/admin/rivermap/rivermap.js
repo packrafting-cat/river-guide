@@ -1,6 +1,6 @@
 // Validación de los tramos de RiverMap: semáforo, acciones en lote y deshacer. Lo decidido se guarda en /api/rivermap
 // y el Apps Script importar-rivermap.gs lo pasa a la hoja. Aquí no se publica ni se escribe nada en la hoja.
-import { flowText } from '/js/rivermap-layer.js?v=1';
+import { flowText } from '/js/rivermap-layer.js?v=2';
 import { api as request, gate } from '/admin/session.js?v=1';
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -58,7 +58,7 @@ function render() {
 }
 function item(x) {
   const d = dec[x.uuid], t = x.targets[0], st = stateOf(x);
-  const act = st === 'open' ? `Propuesta: ${ACT[x.action].toLowerCase()}${x.action !== 'add' && x.action !== 'discard' && t ? ` · ${t.name}` : ''}` : `${ACT[d.a]}${d.t ? ` · ${d.t}` : ''}${st === 'done' ? (d.s ? (d.m ? ` · ⚠️ ${d.m}` : ' · en la hoja') : ' · esperando a la hoja') : ''}`;
+  const act = st === 'open' ? `Propuesta: ${ACT[x.action].toLowerCase()}${x.action !== 'add' && x.action !== 'discard' && t ? ` · ${t.name}` : ''}` : `${ACT[d.a]}${d.t ? ` · ${d.t}` : ''}${st === 'done' ? (d.s ? (d.m ? ` · ⚠️ ${d.m}` : ' · en la hoja') : ' · en el mapa; falta pasar a la hoja') : ''}`;
   return `<div class="it"><label><input type="checkbox" data-sel="${x.uuid}" ${sel.has(x.uuid) ? 'checked' : ''} aria-label="Seleccionar ${esc(`${x.r} ${x.s}`)}"></label>
     <details data-id="${x.uuid}"><summary><span class="dot ${x.light}" title="${LIGHTS[x.light]}"></span><b>${esc(x.r)}</b>${x.s ? ` · ${esc(x.s)}` : ''} <span class="muted">${esc([x.g, x.km && `${String(x.km).replace('.', ',')} km`, x.c].filter(Boolean).join(' · '))}</span>
     <span class="why">${esc(x.why.join(' · '))}</span><span class="act">${esc(act)}</span>${x.prohibited ? ' <span class="act ban">⛔ Prohibido: saldrá con aviso</span>' : ''}</summary><div class="body"></div></details></div>`;

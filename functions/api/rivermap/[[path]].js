@@ -6,11 +6,13 @@
  *   GET  /api/rivermap            → { decisions: { <uuid>: { a, t, h, d, s, m } } }   a acción, t ficha, h huella, d fecha, s en la hoja, m aviso
  *   GET  /api/rivermap/summary    → { counts, pending }
  *   POST /api/rivermap            → { items: [{ uuid, action, target?, hash, light, data? }] }  hasta 300 de golpe
+ *   GET  /api/rivermap/capa       → { source, sections } PÚBLICO: lo validado, para que salga en el mapa sin esperar a la hoja
  *   GET  /api/rivermap/export     → { orders: [...], more }                          (Apps Script)
  *   POST /api/rivermap/ack        → { items: [{ uuid, updated, op, msg? }] }          (Apps Script)
  */
 import { deny } from '../../_lib/auth.js';
 import { cleanItem, order } from '../../_lib/rivermap.js';
+import { riverMapSection, RIVERMAP_SOURCE } from '../../../scripts/rivermap-layer.mjs';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
@@ -19,10 +21,16 @@ const MAX = 300, PAGE = 150;
 const DUE = "(exported IS NULL OR exported <> updated) AND (action IN ('add', 'variant', 'same') OR in_sheet = 1)";
 
 export async function onRequest({ request, env, params }) {
-  const no = await deny(request, env, 'hoja');
-  if (no) return no;
   const db = env.DB;
   if (!db) return json({ error: 'falta la base de datos D1 (binding DB)' }, 500);
+  // Lo único público: los tramos validados, con los mismos campos que /data/rivermap.json.
+  if (request.method === 'GET' && params.path?.length === 1 && params.path[0] === 'capa') {
+    const { results } = await db.prepare("SELECT uuid, action, target, light, data, updated, in_sheet FROM rivermap_decisions WHERE action IN ('add', 'variant')").all().catch(() => ({ results: [] }));
+    const sections = results.map((x) => riverMapSection(order(x)?.row || {})).filter(Boolean);
+    return new Response(JSON.stringify({ source: RIVERMAP_SOURCE, sections }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=60' } });
+  }
+  const no = await deny(request, env, 'hoja');
+  if (no) return no;
   await db.prepare(`CREATE TABLE IF NOT EXISTS rivermap_decisions (uuid TEXT PRIMARY KEY, action TEXT NOT NULL, target TEXT, hash TEXT, light TEXT, data TEXT,
     updated TEXT NOT NULL, exported TEXT, in_sheet INTEGER NOT NULL DEFAULT 0, msg TEXT)`).run();
   const [area = ''] = params.path || [];
