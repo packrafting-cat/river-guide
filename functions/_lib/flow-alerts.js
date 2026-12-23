@@ -15,6 +15,7 @@
  *   · como mucho un aviso cada 12 h por tramo (si el caudal baila en el límite del rango);
  *   · lecturas de hace más de 3 h no cuentan (ni para avisar ni para cambiar el estado).
  */
+import { lastFrom, readPoints, stationRow } from './flow-store.js';
 const HOUR = 36e5;
 export const STALE = 3 * HOUR;
 export const COOLDOWN = 12 * HOUR;
@@ -77,19 +78,14 @@ export function message(tr, j, trend) {
 // ------------------------------------------------------------------ acceso a datos
 
 /** Última lectura de cada magnitud de una estación (como /api/flow), y la de ~3 h antes para la tendencia. */
-async function lastOf(db, key) {
-  const lq = await db.prepare('SELECT t, q FROM flow_readings WHERE key = ?1 AND q IS NOT NULL ORDER BY t DESC LIMIT 1').bind(key).first();
-  const lh = await db.prepare('SELECT t, h FROM flow_readings WHERE key = ?1 AND h IS NOT NULL ORDER BY t DESC LIMIT 1').bind(key).first();
-  if (!lq && !lh) return null;
-  return { key, t: Math.max(lq?.t || 0, lh?.t || 0), q: lq?.q ?? null, tq: lq?.t ?? null, h: lh?.h ?? null, th: lh?.t ?? null };
-}
+const lastOf = async (db, key) => lastFrom(await stationRow(db, key));
 async function trendOf(db, key, j) {
   const col = j.on === 'q' ? 'q' : 'h';
-  const p = await db.prepare(`SELECT ${col} AS v FROM flow_readings WHERE key = ?1 AND ${col} IS NOT NULL AND t BETWEEN ?2 AND ?3 ORDER BY ABS(t - ?4) LIMIT 1`)
-    .bind(key, j.t - 6 * HOUR, j.t - 1.5 * HOUR, j.t - 3 * HOUR).first();
+  const near = (x) => Math.abs(x.t - (j.t - 3 * HOUR));
+  const p = (await readPoints(db, key, j.t - 6 * HOUR, j.t - 1.5 * HOUR + 1)).filter((x) => x[col] != null).sort((a, b) => near(a) - near(b))[0];
   if (!p) return null;
-  const d = j.v - p.v;
-  const moving = j.on === 'q' ? Math.abs(d) > 0.05 && Math.abs(d) / Math.max(Math.abs(p.v), 0.01) > 0.05 : Math.abs(d) > 0.02;
+  const v = p[col], d = j.v - v;
+  const moving = j.on === 'q' ? Math.abs(d) > 0.05 && Math.abs(d) / Math.max(Math.abs(v), 0.01) > 0.05 : Math.abs(d) > 0.02;
   return moving ? (d > 0 ? 'up' : 'down') : 'flat';
 }
 

@@ -1,6 +1,7 @@
 // Caudal de un tramo en un día concreto (para los descensos): primero nuestras lecturas y, si no hay, el
 // histórico de la fuente (Hub'Eau y USGS, las dos con caudales diarios de hace décadas).
 import { SOURCES } from './flow-sources.js';
+import { readPoints } from './flow-store.js';
 
 const DAY = 864e5, MIN = 6e4;
 const UA = { accept: 'application/json', 'user-agent': 'TheRiverGuide/1.0 (+https://kayak-whitewater-river-guide.packrafting.cat; info@packrafting.cat)' };
@@ -90,7 +91,7 @@ export async function dayFlow({ db, env, request, sid, day, time = '' }) {
     const key = `${s.src}:${s.id}`;
     let r = null;
     try {
-      const { results } = await db.prepare('SELECT t, q, h FROM flow_readings WHERE key = ?1 AND t >= ?2 AND t < ?3 ORDER BY t').bind(key, t0, t1).all();
+      const results = await readPoints(db, key, t0, t1);
       // Con pocas lecturas (el día en que se dio de alta la estación) es mejor la media de la fuente, si la tiene.
       if (results.length >= (Object.hasOwn(REMOTE, s.src) ? 12 : 1)) r = summarize(results, at);
       if (!r) {

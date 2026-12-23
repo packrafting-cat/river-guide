@@ -41,9 +41,8 @@ test('día local del río y lectura más cercana', () => {
 
 function setup() {
   const sql = new DatabaseSync(':memory:');
-  sql.exec('CREATE TABLE flow_readings (key TEXT, t INTEGER, q REAL, h REAL); CREATE TABLE flow_daily (key TEXT, d INTEGER, q REAL, h REAL, qmin REAL, qmax REAL, hmin REAL, hmax REAL, n INTEGER)');
-  const num = (q) => q.replace(/\?\d/g, '?');
-  const db = { prepare: (q) => ({ bind: (...a) => ({ all: async () => ({ results: sql.prepare(num(q)).all(...a) }), first: async () => sql.prepare(num(q)).get(...a) ?? null }) }) };
+  sql.exec('CREATE TABLE flow_readings (key TEXT, t INTEGER, q REAL, h REAL); CREATE TABLE flow_daily (key TEXT, d INTEGER, q REAL, h REAL, qmin REAL, qmax REAL, hmin REAL, hmax REAL, n INTEGER, pts TEXT); CREATE TABLE flow_stations (key TEXT, buf TEXT)');
+  const db = { prepare: (q) => ({ bind: (...a) => ({ all: async () => ({ results: sql.prepare(q).all(...a) }), first: async () => sql.prepare(q).get(...a) ?? null }) }) };
   const files = { '/data/flow-stations.json': [{ src: 'hubeau', id: 'H1', name: 'Allier', tramos: ['a'] }, { src: 'aca', id: 'C/1', name: null, tramos: ['a'] }],
     '/data/sections/a.json': { country: 'Francia', flow: { stations: [{ src: 'aca', id: 'C/1', reference: true, label: 'Ref' }, { src: 'hubeau', id: 'H1' }] } } };
   const env = { ASSETS: { fetch: async (u) => Response.json(files[u.pathname] ?? null, { status: files[u.pathname] ? 200 : 404 }) } };
