@@ -10,6 +10,7 @@ const REPO = 'https://github.com/packrafting-cat/river-guide';
 
 const SECTIONS = [
   ['Herramientas de la River Guide', [
+    { href: '/admin/backlog/', t: 'Backlog', d: 'Tareas del equipo: qué está pendiente, bloqueado o en curso, y quién lo lleva', k: 'backlog' },
     { href: '/admin/fotos/', t: 'Asistente de fotos', d: 'Elegir imagen destacada y galería de cada tramo', k: 'fotos' },
     { href: '/admin/gpx/', t: 'GPX de Wikiloc', d: 'Abrir la siguiente descarga y arrastrar los GPX', k: 'gpx' },
     { href: '/admin/propuestas/', t: 'Rutas propuestas', d: 'Validar las rutas que aportan colaboradores (GPX + ficha) y pasarlas a la hoja', k: 'propuestas' },
@@ -66,7 +67,12 @@ async function load() {
   ]);
   const props = await j('/api/propuestas', { headers: auth() });
   const hoja = await j('/api/hoja/summary', { headers: auth() });
+  const back = await j('/api/backlog', { headers: auth() });
   const stats = {};
+  if (back) {
+    const c = (st) => back.tasks.filter((t) => t.status === st).length;
+    stats.backlog = { n: back.tasks.length - c('done'), sub: `${c('doing')} en curso · ${c('todo')} pendientes · ${c('blocked')} bloqueadas` };
+  }
   if (hoja?.total != null) stats.hoja = { n: hoja.total, sub: `${hoja.auto ? `${hoja.auto} corregidas solas · ` : ''}${(hoja.counts['sin-inicio'] || 0) + (hoja.counts['inicio-roto'] || 0)} sin embarque (no salen en la web) · ${hoja.counts['sin-fin'] || 0} sin desembarque` };
   if (com) {
     const p = com.comments.length + com.corrections.length + (com.descents || []).length;
