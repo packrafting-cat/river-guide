@@ -60,7 +60,7 @@ function syncUrl() {
   if (state.selected) p.set('t', state.selected);
   if (state.exp) p.set('exp', state.exp);
   const other = [...layersOn].filter((l) => l !== 'rivermap'); // RiverMap va en «fuente»
-  if (!(other.length === 1 && other[0] === 'puntos')) p.set('capa', other.join(',') || 'ninguna');
+  if ([...other].sort().join() !== 'puntos,trazados') p.set('capa', other.join(',') || 'ninguna');
   const qs = p.toString();
   history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
 }
@@ -227,7 +227,7 @@ async function showFlowLayer() {
   renderFlow(filtered());
 }
 const pref = (() => { try { return params.get('capa') || localStorage.getItem('rg-capa') || SET.layers.join(','); } catch { return params.get('capa') || SET.layers.join(','); } })();
-const layersOn = new Set(pref ? pref.split(',') : ['puntos']);
+const layersOn = new Set(pref ? pref.split(',') : ['puntos', 'trazados']);
 // RiverMap se ve de entrada, salvo que se quite en Ajustes, en las capas o en el enlace (?fuente=guia).
 if (params.get('fuente') === 'guia' || (!params.has('fuente') && !SET.rivermap && !(params.get('capa') || '').includes('rivermap'))) layersOn.delete('rivermap');
 else layersOn.add('rivermap');
