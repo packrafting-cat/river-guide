@@ -1,25 +1,20 @@
 import {editorial,portraitGuidance} from './editorial.js';
+import { api, gate } from '/admin/session.js?v=1';
 const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[x]), norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const url=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}};
 const preview=(u,size=480)=> /^https:\/\/lh3\.googleusercontent\.com\//.test(u)?u.replace(/=[^/=]*$/,'')+'=w'+size:u;
-const tokenKey='rg-fotos-v2';
-let token='';try{token=JSON.parse(localStorage.getItem(tokenKey))?.token||''}catch{}
-const headers=()=>({authorization:'Bearer '+token});
 let data,decisions={},photos={},people=[],person,imported={},candidates=[],busy=false,albumGeneration=0;
 function message(s,err=false){$('#status').textContent=s;$('#status').classList.toggle('error',err)}
-const read=async path=>{const r=await fetch('/api/companions/'+path,{headers:headers(),cache:'no-store'});if(!r.ok)throw Error(r.status===401?'Clave incorrecta o caducada.':'Error HTTP '+r.status);return r.json()};
+const read=async path=>{const r=await api('/api/companions/'+path);if(!r.ok)throw Error(r.status===401?'La sesión ha terminado.':'Error HTTP '+r.status);return r.json()};
 const effective=p=>({...p,...(decisions[p.id]||{})});
 const selected=p=>{const s=photos[p.id]||{},c=effective(p);return {avatar:Object.hasOwn(s,'avatar')?s.avatar:(url(c.avatar)?{url:c.avatar,source:url(c.album)}:null),gallery:s.gallery||[]}};
-function login(){const t=prompt('Clave de administración (ADMIN_TOKEN):');if(!t)return;token=t.trim();try{const s=JSON.parse(localStorage.getItem(tokenKey)||'{}');localStorage.setItem(tokenKey,JSON.stringify({...s,token}))}catch{}load()}
-$('#login').onclick=login;
 async function load(){
-  if(!token){$('#login').hidden=false;message('Acceso privado. Introduce la clave de administración.');return}
   try{
     [data,decisions,photos]=await Promise.all([read('data'),read('decisions'),read('photos')]); rowsDec=decisions.rows||{}; decisions=decisions.comp||{};
     people=data.companions.filter(p=>!effective(p).mergeInto&&!effective(p).deleted).sort((a,b)=>(b.descents||0)-(a.descents||0)||a.name.localeCompare(b.name,'es'));
     if(!people.length){message('No hay compañeros sincronizados.');return}
-    const id=new URL(location.href).searchParams.get('c');person=people.find(p=>p.id===id)||people[0];$('#login').hidden=true;$('#workspace').hidden=false;message('Datos guardados en la administración de River Guide.');render();
-  }catch(e){message(e.message,true);$('#login').hidden=false}
+    const id=new URL(location.href).searchParams.get('c');person=people.find(p=>p.id===id)||people[0];$('#workspace').hidden=false;message('Datos guardados en la administración de River Guide.');render();
+  }catch(e){message(e.message,true)}
 }
 function sidebar(){
  const q=norm($('#q').value),f=$('#filter').value;
@@ -71,4 +66,4 @@ $('#detail').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;c
 };
 $('#manual').onsubmit=e=>{e.preventDefault();const p=Object.fromEntries(new FormData(e.target));p.url=url(p.url);p.source=url(p.source);if(!p.url){message('Introduce una URL HTTPS válida.',true);return}$('#candidates').insertAdjacentHTML('afterbegin',candidateCard(p));e.target.reset();message('Candidata añadida. Elige si quieres usarla como avatar o galería.')};
 $('#import').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;const j=JSON.parse(await f.text());if(j.version!==1||!j.selections)throw Error('Formato no reconocido');let n=0;for(const p of people){const s=j.selections[p.id];if(!s)continue;const list=[s.avatar,s.feature,...(Array.isArray(s.custom)?s.custom:[])].filter(x=>url(x?.url)).map(x=>({url:url(x.url),source:url(x.source),title:String(x.title||'Foto importada').slice(0,200),credit:String(x.credit||'').slice(0,200)}));if(list.length){imported[p.id]=list;n+=list.length}}$('#imported').innerHTML=(imported[person.id]||[]).map(candidateCard).join('');message(n+' candidatas recuperadas. Selecciónalas para guardarlas.')}catch(err){message('No se pudo importar: '+err.message,true)}};
-load();
+gate('companeros',load);

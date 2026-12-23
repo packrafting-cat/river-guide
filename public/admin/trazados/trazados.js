@@ -3,13 +3,12 @@
 // de celdas para aplicarlas después (con la IA y el conector de Google Sheets, a mano o con un Apps Script).
 /* global L */
 import { gpxWithAlternatives } from './gpx-alternatives.js?v=1';
+import { api as request, gate } from '/admin/session.js?v=1';
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const norm = (s) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const SHEET_ID = '1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E';
 const SHEET = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit#gid=198795228&range=A`;
-const token = (() => { try { return JSON.parse(localStorage.getItem('rg-fotos-v2'))?.token || ''; } catch { return ''; } })();
-const auth = { authorization: `Bearer ${token}` };
 
 const KIND = {
   sinfin: 'Sin desembarque (el GPX lo propone)',
@@ -67,7 +66,7 @@ const km = (d) => (d == null ? '—' : d < 1 ? `${Math.round(d * 1000)} m` : `${
 const ll = (p) => (p ? `${p[0].toFixed(6)}, ${p[1].toFixed(6)}` : '—');
 const gm = (p) => (p ? ` <a href="https://www.google.com/maps/search/?api=1&query=${p[0]},${p[1]}" target="_blank" rel="noopener" title="Google Maps">↗</a>` : '');
 const dcls = (d) => (d == null ? '' : d > (audit.tolKm || 1.5) ? 'far' : 'near');
-const api = (path, opts = {}) => fetch(`/api/coords${path}`, { ...opts, headers: { ...auth, ...(opts.body ? { 'content-type': 'application/json' } : {}), ...(opts.headers || {}) } })
+const api = (path, opts = {}) => request(`/api/coords${path}`, { ...opts, headers: { ...(opts.body ? { 'content-type': 'application/json' } : {}), ...(opts.headers || {}) } })
   .then(async (r) => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || `error ${r.status}`); return j; });
 const stateOf = (x) => fixes[x.id]?.status || 'todo';
 const confOf = (x) => x.fixes[0]?.conf || 'none';
@@ -441,9 +440,7 @@ $('#markApplied').addEventListener('click', async () => {
 });
 
 // ---------------------------------------------------------------- arranque
-(async () => {
-  const ok = token && (await fetch('/api/picks/auth', { headers: auth }).then((r) => r.ok).catch(() => false));
-  if (!ok) { $('#lock').hidden = false; return; }
+gate('trazados', async () => {
   const [a, f] = await Promise.all([
     fetch('/data/auditoria.json', { cache: 'no-store' }).then((r) => r.json()),
     api('').catch((err) => { alert(`No se pueden leer las decisiones guardadas: ${err.message}`); return { fixes: {} }; }),
@@ -462,4 +459,4 @@ $('#markApplied').addEventListener('click', async () => {
   $('#q').addEventListener('input', filter);
   filter();
   if (shown[0]) select(shown[0]);
-})();
+});

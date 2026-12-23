@@ -50,14 +50,10 @@
       <option value="180">Últimos 180 días</option>
       <option value="365">Último año</option>
     </select>
-    <button type="button" id="conn" class="off">○ Sin conectar</button>
+    <button type="button" id="conn" class="off">○ Sin entrar</button>
   </header>
   <main>
-    <div id="lock" class="lock" hidden>
-      <p>Escribe la clave de administración (ADMIN_TOKEN) para ver las estadísticas.</p>
-      <button type="button" id="unlock" class="on">Escribir la clave</button>
-      <p id="err" class="muted"></p>
-    </div>
+    <p id="err" class="muted" role="alert"></p>
     <div id="panel" hidden>
       <div id="setup"></div>
       <div class="kpis" id="kpis"></div>
@@ -92,6 +88,6 @@
       </div>
     </div>
   </main>
-  <script type="module" src="/admin/estadisticas/estadisticas.js?v=2"></script>
+  <script type="module" src="/admin/estadisticas/estadisticas.js?v=3"></script>
 </body>
 </html>

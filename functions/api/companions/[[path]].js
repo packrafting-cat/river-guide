@@ -3,27 +3,21 @@
  *
  *   POST /api/companions/data       la sincronización deja aquí la lista completa (todos los nombres, texto libre,
  *                                   notas). Authorization: Bearer OIDC del workflow sync-data.yml (o ADMIN_TOKEN).
- *   GET  /api/companions/data       la lee el panel. Requiere ADMIN_TOKEN.
+ *   GET  /api/companions/data       la lee el panel. Zona «companeros».
  *   GET  /api/companions/decisions  decisiones guardadas en el panel (publicar, avatar, fusiones, listas por fila).
- *   PUT  /api/companions/decisions  guarda las decisiones. Requiere ADMIN_TOKEN.
+ *   PUT  /api/companions/decisions  guarda las decisiones. Zona «companeros».
  *   GET  /api/companions/public-lists  ríos favoritos y ríos donde quiere ir, aprobados para la ficha pública.
  *
  * Nada de lo demás es público: la web solo usa /data/companeros.json, con los compañeros que tienen Publicar = s.
  */
 import { photoId, normalizePhotoSelection, publicPhotoSelections } from '../../_lib/companion-photos.js';
 import { publicLists } from '../../_lib/companion-lists.js';
+import { allowed, deny } from '../../_lib/auth.js';
 import { inspectIngestOIDC } from '../../_lib/ingest-oidc.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
 });
-const tokenOf = (request) => (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '').trim();
-function same(a, b) {
-  if (!a || !b || a.length !== b.length) return false;
-  const x = new TextEncoder().encode(a), y = new TextEncoder().encode(b);
-  return crypto.subtle.timingSafeEqual ? crypto.subtle.timingSafeEqual(x, y) : a === b;
-}
-const isAdmin = (request, env) => same(tokenOf(request), String(env.ADMIN_TOKEN || '').trim());
 
 async function ensure(db) {
   await db.prepare('CREATE TABLE IF NOT EXISTS companions_admin (key TEXT PRIMARY KEY, body TEXT, updated TEXT)').run();
@@ -37,7 +31,7 @@ export async function onRequest({ request, env, params }) {
   const m = request.method;
 
   if (m === 'POST' && key === 'data') {
-    const admin = isAdmin(request, env);
+    const admin = !!await allowed(request, env, 'companeros');
     const reason = admin ? null : await inspectIngestOIDC(request, 'companions', { env });
     const oidc = !admin && reason === null;
     if (!admin && !oidc) return json({ error: 'no autorizado', reason }, 401);
@@ -80,8 +74,8 @@ export async function onRequest({ request, env, params }) {
     const [data, decisions, selected] = await Promise.all([read('data'),read('decisions'),photos()]);
     return json(publicPhotoSelections(selected, data.companions, decisions.comp));
   }
-  if (!env.ADMIN_TOKEN) return json({ error: 'Falta la variable ADMIN_TOKEN en Cloudflare' }, 503);
-  if (!isAdmin(request, env)) return json({ error: 'no autorizado' }, 401);
+  const no = await deny(request, env, 'companeros');
+  if (no) return no;
   await ensure(db);
 
   if (key === 'photos') {
