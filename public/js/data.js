@@ -7,7 +7,7 @@ let cache;
 /** Carga index.json una vez y prepara el texto de búsqueda de cada tramo. */
 export async function loadIndex() {
   if (cache) return cache;
-  const res = await fetch(CONFIG.dataUrl, { cache: 'no-cache' });
+  const res = await fetch(CONFIG.dataUrl);
   if (!res.ok) throw new Error(`No se pudo cargar ${CONFIG.dataUrl}`);
   const list = await res.json();
   for (const s of list) s._q = norm([s.r, s.s, s.c, ...(s.cs || []), s.rg, s.a, s.pi, s.to].filter(Boolean).join(' '));

@@ -284,9 +284,10 @@ const extLoaded = { guias: false, estaciones: false };
 // Tramos importados de RiverMap (pestaña «RiverMap»): marcador propio con su icono y los mismos filtros que la guía.
 const riverMapLayer = L.layerGroup();
 const rmTracks = L.layerGroup().addTo(riverMapLayer);
-let rmAll = null, rmLinks = {}, booting = true;
-async function ensureRiverMap() {
-  if (rmAll) return;
+let rmAll = null, rmLinks = {}, booting = true, rmLoading = null;
+/** Al arrancar se pide desde dos sitios a la vez: se descarga y se monta una sola vez. */
+const ensureRiverMap = () => (rmLoading ||= loadRiverMap());
+async function loadRiverMap() {
   // La hoja es la única fuente (/data/rivermap.json). Solo mientras su pestaña no exista, se enseña lo validado en el panel.
   const get = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const file = await get('/data/rivermap.json'), fresh = file?.sections?.length ? null : await get('/api/rivermap/capa');
@@ -790,6 +791,18 @@ function detailHtml(d) {
     </div>`;
 }
 
+/**
+ * Lleva el mapa a `bounds` dejando libre la zona que ocupa la ficha (derecha en escritorio, abajo en móvil).
+ * Sin `animate` va directo: el vuelo desde la vista general descarga los mapas de todos los zooms intermedios.
+ */
+function frame(bounds, { animate = true, ...o }) {
+  const mobile = window.innerWidth < 720;
+  const pad = mobile ? { paddingTopLeft: [20, 80], paddingBottomRight: [20, window.innerHeight * 0.55] }
+                     : { paddingTopLeft: [40, 80], paddingBottomRight: [440, 40] };
+  if (animate) map.flyToBounds(bounds, { ...pad, ...o }); else map.fitBounds(bounds, { ...pad, ...o, animate: false });
+}
+const frameTramo = (s, animate) => frame(L.latLngBounds(s.e ? [s.p, s.e] : [s.p, s.p]), { maxZoom: s.e ? 13 : 12, duration: 0.8, animate });
+
 async function select(id, { fly = true, first = false } = {}) {
   const s = findTramo(id);
   if (!s) return;
@@ -809,14 +822,7 @@ async function select(id, { fly = true, first = false } = {}) {
   const panel = $('#detail'); const body = $('#detail-body');
   panel.hidden = false;
   document.body.classList.add('detail-open');
-  if (fly) {
-    // Deja libre la zona que ocupa la ficha (derecha en escritorio, abajo en móvil).
-    const mobile = window.innerWidth < 720;
-    const pad = mobile ? { paddingTopLeft: [20, 80], paddingBottomRight: [20, window.innerHeight * 0.55] }
-                       : { paddingTopLeft: [40, 80], paddingBottomRight: [440, 40] };
-    const bounds = L.latLngBounds(s.e ? [s.p, s.e] : [s.p, s.p]);
-    map.flyToBounds(bounds, { ...pad, maxZoom: s.e ? 13 : 12, duration: 0.8 });
-  }
+  if (fly) frameTramo(s, !first);
   body.innerHTML = '<p class="loading">Cargando…</p>';
   try {
     const d = await loadSection(id);
@@ -862,7 +868,7 @@ async function select(id, { fly = true, first = false } = {}) {
       navigator.share({ title: `${d.river} · ${d.section}`, text: 'The River Guide by Packrafting.cat', url: shareUrl(d) }).catch(() => {});
     });
     selTrack = null;
-    if (s.tr) drawTrack(s, fly);
+    if (s.tr) drawTrack(s, fly, false, !first);
     // Ruta circular: el mapa muestra solo el río; el botón añade (o quita) la vuelta fuera del agua.
     body.querySelector('[data-loop-full]')?.addEventListener('click', (e) => {
       const b = e.currentTarget;
@@ -883,7 +889,7 @@ async function select(id, { fly = true, first = false } = {}) {
  * defecto solo el río; `full` añade la aproximación y la vuelta fuera del agua.
  */
 let selTrack = null;
-async function drawTrack(s, fly, full = false) {
+async function drawTrack(s, fly, full = false, animate = true) {
   const t = await loadTrack(s.id);
   if (!t || state.selected !== s.id) return;
   const d = await loadSection(s.id).catch(() => null);
@@ -892,12 +898,7 @@ async function drawTrack(s, fly, full = false) {
   selTrack = L.layerGroup().addTo(selectionLayer);
   const { line, landHidden } = drawTrackParts(L, selTrack, t, d?.split || null, { full });
   const whole = landHidden ? line : L.polyline(t.coords);
-  if (fly) {
-    const mobile = window.innerWidth < 720;
-    const pad = mobile ? { paddingTopLeft: [20, 80], paddingBottomRight: [20, window.innerHeight * 0.55] }
-                       : { paddingTopLeft: [40, 80], paddingBottomRight: [440, 40] };
-    map.flyToBounds(whole.getBounds(), { ...pad, maxZoom: 14, duration: 0.6 });
-  }
+  if (fly) frame(whole.getBounds(), { maxZoom: 14, duration: 0.6, animate });
 }
 
 /** Con entrada propia en el historial, la dirección se arregla al llegar a la de antes (rg:atras). */
@@ -940,6 +941,9 @@ function initialView() {
     console.error(e);
     return;
   }
+  // Un enlace a un tramo abre el mapa ya en su sitio, antes de dibujar nada.
+  const linked = state.selected && all.find((x) => x.id === state.selected);
+  if (linked) frameTramo(linked, false);
   for (const s of all) markers.set(s.id, markerFor(s));
   if (state.exp) {
     const exps = await fetch('/data/expediciones.json').then((r) => r.json()).catch(() => []);

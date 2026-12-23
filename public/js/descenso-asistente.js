@@ -1,5 +1,6 @@
 // /proponer/ → «Añadir un descenso»: primero el río y el tramo (tienen que estar en la guía) y después el formulario.
-import { loadIndex, riverKey, riverNames, searchRivers } from './tramo-existente.js?v=4';
+import { loadIndex, riverKey, riverNames, searchRivers, isRm, sectionHref } from './tramo-existente.js?v=5';
+import { rmTag } from './ruta-asistente.js?v=11';
 import { countryLabel } from './paises.js';
 import { mainCountry } from './places.js';
 import { mountDescentForm, sendDescent, esc } from './descenso-form.js?v=1';
@@ -21,12 +22,12 @@ export async function descentScreen(root, { sid = '', onExit, onNew }) {
       <div data-res aria-live="polite"></div>
       <div class="pp-wiz-nav"><button type="button" class="pp-btn alt" data-back>Atrás</button></div></section>`;
     const input = root.querySelector('input'), res = root.querySelector('[data-res]');
-    const row = (s) => `<button type="button" data-sid="${esc(s.id)}"><b>${esc(s.r)} · ${esc(s.s)}</b><small>${[s.k && `${String(s.k).replace('.', ',')} km`, s.g, countryLabel(s.c)].filter(Boolean).map(esc).join(' · ')}</small></button>`;
+    const row = (s) => `<button type="button" data-sid="${esc(s.id)}"><b>${esc(s.r)} · ${esc(s.s)}</b><small>${[s.k && `${String(s.k).replace('.', ',')} km`, s.g, countryLabel(s.c)].filter(Boolean).map(esc).join(' · ')}${rmTag(s)}</small></button>`;
     const none = (r) => `<p class="ds-none"><span>¿No está tu tramo?</span> <button type="button" class="pp-link" data-new="${esc(r)}">Dalo de alta como tramo nuevo</button></p>`;
     const draw = () => {
       const t = input.value.trim(), k = riverKey(t);
       if (river) {
-        const list = index.filter((s) => s.r === river.r && mainCountry(s.c, s.cs) === river.c).sort((a, b) => a.s.localeCompare(b.s, 'es', { numeric: true }));
+        const list = index.filter((s) => riverKey(s.r) === river.k && mainCountry(s.c, s.cs) === river.c).sort((a, b) => isRm(a) - isRm(b) || a.s.localeCompare(b.s, 'es', { numeric: true }));
         res.innerHTML = `<p><b>¿Qué tramo bajaste?</b></p><div class="ds-list">${list.map(row).join('')}</div>${none(river.r)}`;
         return;
       }
@@ -34,7 +35,7 @@ export async function descentScreen(root, { sid = '', onExit, onNew }) {
       const rivers = searchRivers(names, t).slice(0, 6);
       const words = k.split(' ');
       const secs = index.filter((s) => { const x = ` ${riverKey([s.r, s.s, s.pi, s.to].join(' '))}`; return words.every((w) => x.includes(` ${w}`)); })
-        .filter((s) => !rivers.some((r) => r.r === s.r && r.c === mainCountry(s.c, s.cs))).slice(0, 8);
+        .filter((s) => !rivers.some((r) => r.k === riverKey(s.r) && r.c === mainCountry(s.c, s.cs))).slice(0, 8);
       res.innerHTML = `${rivers.length ? `<p><b>Ríos</b></p><div class="ds-list">${rivers.map((r) => `<button type="button" data-river="${names.indexOf(r)}"><b>${esc(r.r)}</b><small>${esc(countryLabel(r.c))} · <span>${r.n} ${r.n === 1 ? 'tramo' : 'tramos'}</span></small></button>`).join('')}</div>` : ''}
         ${secs.length ? `<p><b>Tramos</b></p><div class="ds-list">${secs.map(row).join('')}</div>` : ''}${rivers.length || secs.length ? '' : '<p>No encontramos ese río ni ese tramo en la guía.</p>'}${none(t)}`;
     };
@@ -64,7 +65,7 @@ export async function descentScreen(root, { sid = '', onExit, onNew }) {
     const f = mountDescentForm(root.querySelector('[data-ds]'), { sid: s.id, onChange: () => { err.hidden = true; } });
     mountCredit(root);
     const err = root.querySelector('.pp-msg.err'), btn = root.querySelector('[data-send]');
-    const same = () => pick(names.find((r) => r.r === s.r && r.c === mainCountry(s.c, s.cs)) || null);
+    const same = () => pick(names.find((r) => r.k === riverKey(s.r) && r.c === mainCountry(s.c, s.cs)) || null);
     root.querySelector('[data-change]').onclick = same;
     root.querySelector('[data-back]').onclick = same;
     btn.onclick = async () => {
@@ -75,7 +76,7 @@ export async function descentScreen(root, { sid = '', onExit, onNew }) {
       const r = await sendDescent(s.id, { ...f.get(), credit: readCredit(root) }, cid());
       if (!r.ok) { err.textContent = r.error; err.hidden = false; btn.disabled = false; return; }
       root.innerHTML = `<section class="pp-step pp-done"><h2 tabindex="-1">¡Gracias! 🛶</h2><p><b>${esc(s.r)} · ${esc(s.s)}</b></p><p>Hemos recibido el descenso y lo publicaremos cuando lo revisemos.</p>
-        <div data-notice></div><p><button type="button" class="pp-btn" data-more>Añadir otro descenso</button> <a class="pp-btn alt" href="/t/${encodeURIComponent(s.id)}/">Ver la ficha</a></p></section>`;
+        <div data-notice></div><p><button type="button" class="pp-btn" data-more>Añadir otro descenso</button> <a class="pp-btn alt" href="${sectionHref(s)}">Ver la ficha</a></p></section>`;
       mountCommunityNotices(root.querySelector('[data-notice]'), cid());
       root.querySelector('[data-more]').onclick = () => pick();
       root.scrollIntoView({ block: 'start' });

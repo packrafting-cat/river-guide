@@ -2,12 +2,12 @@
 // (se calcula casi todo), paso a paso, contándolo por texto o audio (lo ordena la IA) o ficha en blanco.
 // La ficha se guarda en el navegador mientras se escribe y se envía para que Packrafting.cat la valide.
 import { readGpx, computeStats, thin, wikilocLink, guessRiver, placeNames } from '/js/gpx-stats.js?v=1';
-import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=13';
-import { runWizard, tellScreen, existingHtml, newHtml, missingSteps, pointsOf, today, flowError } from '/js/ruta-asistente.js?v=10';
-import { loadIndex, findSections, countriesOf, riverKey } from '/js/tramo-existente.js?v=4';
-import { mountSources, keepSource, setSource } from '/js/puntos-fuentes.js?v=3';
+import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=14';
+import { runWizard, tellScreen, existingHtml, newHtml, rmButtons, missingSteps, pointsOf, today, flowError } from '/js/ruta-asistente.js?v=11';
+import { loadIndex, findSections, countriesOf, riverKey } from '/js/tramo-existente.js?v=5';
+import { mountSources, keepSource, setSource } from '/js/puntos-fuentes.js?v=4';
 import { mountDescentForm } from '/js/descenso-form.js?v=1';
-import { descentScreen } from '/js/descenso-asistente.js?v=2';
+import { descentScreen } from '/js/descenso-asistente.js?v=3';
 import { contactHtml, mountContact, rememberContact, formErrors, contactErrors } from '/js/form-envio.js?v=1';
 
 import { enable, pushState, pushSupport, invalidatePushState } from '/js/push.js?v=3';
@@ -264,6 +264,13 @@ function editor(fields) {
   mountMine(fields, open);
   meter(); aiCheck(); lockCountry(); duplicates(); sources(); lookAtRiver();
   $('#dup').addEventListener('click', (e) => { const b = e.target.closest('[data-river]'); if (b) state.ficha.set({ river: b.dataset.river, country: b.dataset.country }); });
+  // Se cambia una copia y se pinta en la ficha, también lo que se queda vacío.
+  rmButtons($('#dup'), () => ({ ...state.ficha.get() }), (f) => {
+    const now = state.ficha.get();
+    delete now._ext;
+    state.ficha.set({ ...Object.fromEntries(['section', 'country', 'km', 'startLat', 'startLon', 'endLat', 'endLon', 'pointsFrom', 'sources'].filter((k) => (now[k] || '') !== (f[k] || '')).map((k) => [k, f[k] || ''])), ...(f._ext ? { _ext: f._ext } : {}) });
+    dupKey = ''; duplicates();
+  });
   if (open) $('#gpx2').addEventListener('change', (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) addGpx(f); });
   $('#back')?.addEventListener('click', () => { saveDraft(state.ficha.get(), true); intro(); top(); });
   for (const [k, sel] of [['name', '#cname'], ['email', '#cmail']]) $(sel).addEventListener('input', (e) => { state.contact[k] = e.target.value; saveDraft(state.ficha.get()); });
@@ -306,7 +313,7 @@ let dupKey = '';
 async function duplicates() {
   const box = $('#dup');
   if (!box || state.id) return;
-  const f = state.ficha.get(), k = JSON.stringify([f.river, f.country, pointsOf(f)]);
+  const f = state.ficha.get(), k = JSON.stringify([f.river, f.country, f.sources, pointsOf(f)]);
   if (k === dupKey && box.innerHTML) return;
   dupKey = k;
   const h = await newHtml(f) + await existingHtml(f);

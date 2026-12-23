@@ -248,6 +248,9 @@ a.cal-item:hover b { text-decoration: underline; }
 
 /* Las tres novedades ocupan una sola fila; en móvil se pueden desplazar horizontalmente. */
 .idx-recent { padding:18px 0 12px; }
+#idx-recent { min-height:206px; }
+#idx-recent.with-modes { min-height:246px; }
+@media (max-width:720px) { #idx-recent { min-height:217px; } #idx-recent.with-modes { min-height:257px; } }
 .idx-recent-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 16px; margin-bottom:10px; }
 .idx-recent-head h2 { font-size:22px; color:var(--ink); margin:0; }
 .idx-recent-head a { font-size:14px; font-weight:700; color:var(--accent-ink, var(--deep-2)); }

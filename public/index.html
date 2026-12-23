@@ -32,6 +32,9 @@
   <link rel="stylesheet" href="/css/app.css?v=44">
   <link rel="stylesheet" href="/css/flow.css?v=8">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
+  <!-- Los datos se piden ya, sin esperar a que cargue el código del mapa. -->
+  <link rel="preload" href="/data/index.json" as="fetch" crossorigin>
+  <script>try{var t=new URLSearchParams(location.search).get("t");if(/^[a-z0-9-]+$/.test(t||"")){var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="";l.href="/data/"+(/^rm-\d+$/.test(t)?"rivermap/":"sections/")+t+".json";document.head.append(l)}}catch(e){}</script>
 </head>
 <body class="page-map">
   <header class="topbar">
