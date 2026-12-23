@@ -142,6 +142,6 @@ export async function openSession(db, { userId = null, credentialId = null, role
 export async function renewSession(request, db, who) {
   if (who?.via !== 'passkey' || who.role !== 'user') return null;
   const t = now(), life = sessionLife('user');
-  const r = await db.prepare('UPDATE auth_sessions SET expires = ? WHERE hash = ? AND expires < ? RETURNING hash').bind(t + life, who.session, t + life - 86400).first();
+  const r = await db.prepare('UPDATE auth_sessions SET expires = ? WHERE hash = ? AND expires < ? RETURNING hash').bind(t + life, who.session, t + life - 86400).first().catch(() => null); // si la base de datos no deja escribir, la sesión sigue valiendo
   return r ? sessionCookie(cookie(request), life) : null;
 }

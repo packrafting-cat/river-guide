@@ -123,7 +123,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
     const owners = [uid && `u:${uid}`, await browserId(b.cid), endpoint && deviceId(endpoint)].filter(Boolean);
     if (key === 'mios') {
       // Con cuenta, lo de los tramos seguidos en este dispositivo pasa a verse en todos los suyos.
-      if (endpoint) await db.prepare('UPDATE subs SET uid = ?1 WHERE endpoint = ?2 AND uid IS NOT ?1').bind(uid, endpoint).run();
+      if (endpoint) await db.prepare('UPDATE subs SET uid = ?1 WHERE endpoint = ?2 AND uid IS NOT ?1').bind(uid, endpoint).run().catch((e) => console.error('campana:', e?.message));
       // La campana pregunta en cada visita: sirve para saber que hoy ha entrado, y para quien activó los push antes de tener cuenta.
       if (uid) await Promise.all([seenDay(db, uid), rewardPush(db, who, endpoint)]).catch((e) => console.error('actividad:', e?.message));
       const read = uid ? (await db.prepare('SELECT mid FROM mensajes_leidos WHERE uid = ? ORDER BY mid DESC LIMIT 300').bind(uid).all()).results.map((r) => r.mid) : [];

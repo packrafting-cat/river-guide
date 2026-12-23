@@ -570,7 +570,10 @@ export async function onRequest({ request, env, params }) {
     }
     return json({ error: 'no encontrado' }, 404);
   } catch (e) {
-    return json({ error: String((e && e.message) || e) }, 500);
+    // Los fallos de la base de datos (p. ej. el tope diario de escrituras) llegan en inglés: a la persona, un texto claro.
+    const text = String(e?.message || e);
+    if (/D1_ERROR/.test(text)) { console.error('comunidad:', text); return json({ error: 'No se ha podido completar. Inténtalo más tarde.' }, 503); }
+    return json({ error: text }, 500);
   }
 }
 

@@ -17,6 +17,11 @@
  * Tablas: flow_stations (una fila por estación), flow_readings (key = «fuente:estación», t, q m³/s, h m; los
  * últimos 400 días) y flow_daily (resumen por día: media, mín. y máx.; se guarda para siempre y alimenta los
  * rangos «3 años» y «Todo»).
+ *
+ * El plan gratuito de D1 deja escribir 100.000 filas al día en toda la cuenta; al pasarse no se puede guardar nada
+ * (cuentas, propuestas, avisos). Por eso aquí solo se escriben las lecturas nuevas o cambiadas, las estaciones
+ * `lazy` guardan una cada 3 h, y al llegar a DAY_ROWS filas en el día se deja de guardar hasta las 00:00 UTC. Sin
+ * poder guardar, la ficha enseña igualmente lo que responde la fuente.
  */
 import { SOURCES as BASE_SOURCES } from '../../_lib/flow-sources.js';
 import { ehyd } from '../../_lib/flow-ehyd.js';
@@ -31,6 +36,8 @@ const DAY = 864e5, HOUR = 36e5;
 const TTL = 20 * 60e3;            // como mucho una consulta a la fuente cada 20 min por estación
 const BUCKET = 30 * 60e3;         // una lectura guardada cada 30 min
 const BACKFILL = 7 * DAY;         // la primera vez se piden los últimos 7 días (si la fuente los tiene)
+const LAZY_STEP = 3 * HOUR;       // en las estaciones `lazy` que dan la serie entera, una lectura guardada cada 3 h
+const DAY_ROWS = 40000;           // filas que el caudal puede escribir al día (UTC); el resto queda para las cuentas y lo demás
 const KEEP = 400 * DAY;           // lecturas guardadas (lo anterior queda en flow_daily, por días)
 
 const json = (data, status = 200, cache = 'no-store') => new Response(JSON.stringify(data), {
@@ -59,54 +66,97 @@ async function stationList(env, request) {
   return allowed;
 }
 
-/** Pide a la fuente las lecturas nuevas y las guarda. Nunca lanza: los errores quedan en la estación. */
-async function refresh(db, env, src, sid, row) {
-  const key = `${src}:${sid}`;
+// Filas escritas hoy por el caudal: una fila por día en flow_meta («filas:AAAA-MM-DD»).
+const rowsKey = () => `filas:${ymd(Date.now())}`;
+const written = (results) => [].concat(results).reduce((n, r) => n + (r?.meta?.rows_written || 0), 0);
+async function hasRoom(db) {
+  const r = await db.prepare('SELECT v FROM flow_meta WHERE k = ?1').bind(rowsKey()).first();
+  return Number(r?.v || 0) < DAY_ROWS;
+}
+async function countRows(db, n) {
+  if (n > 0) await db.prepare('INSERT INTO flow_meta (k, v) VALUES (?1, ?2) ON CONFLICT(k) DO UPDATE SET v = CAST(v AS INTEGER) + ?2').bind(rowsKey(), Math.round(n) + 1).run();
+}
+const setMeta = (db, k) => db.prepare('INSERT INTO flow_meta (k, v) VALUES (?1, ?2) ON CONFLICT(k) DO UPDATE SET v = excluded.v').bind(k, String(Date.now())).run();
+const saveError = (db, src, sid, now, msg) => db.prepare('INSERT INTO flow_stations (key, src, sid, fetched, error, n_err) VALUES (?1, ?2, ?3, ?4, ?5, 1) ON CONFLICT(key) DO UPDATE SET fetched = ?4, error = ?5, n_err = n_err + 1')
+  .bind(`${src}:${sid}`, src, sid, now, msg).run();
+
+/**
+ * Pide a la fuente las lecturas nuevas y las guarda (con `save`). Nunca lanza: los errores de la fuente quedan en la
+ * estación. `points` trae lo leído aunque no se haya podido guardar; `rows`, las filas escritas.
+ */
+async function refresh(db, env, src, sid, row, { save = true, lazy = false } = {}) {
   const now = Date.now();
-  const since = row?.last_t ? Math.max(row.last_t - 2 * HOUR, now - BACKFILL) : now - BACKFILL;
+  const since = row?.last_t && !lazy ? Math.max(row.last_t - 2 * HOUR, now - BACKFILL) : now - BACKFILL;
   let res;
   const t0 = Date.now();
   try {
     res = await SOURCES[src].fetch(sid, since, env, row?.meta ? JSON.parse(row.meta) : null);
   } catch (e) {
     const msg = `${String(e?.name === 'TimeoutError' ? 'La fuente no responde (20 s)' : e?.message || e).slice(0, 280)} [${Date.now() - t0} ms]`;
-    await db.prepare('INSERT INTO flow_stations (key, src, sid, fetched, error, n_err) VALUES (?1, ?2, ?3, ?4, ?5, 1) ON CONFLICT(key) DO UPDATE SET fetched = ?4, error = ?5, n_err = n_err + 1')
-      .bind(key, src, sid, now, msg).run();
-    return { ok: false, error: msg };
+    const r = save ? await saveError(db, src, sid, now, msg).catch(() => null) : null;
+    return { ok: false, error: msg, rows: written(r) };
   }
-  return { ...(await store(db, src, sid, res.points, res.meta, row)), fetchMs: Date.now() - t0 };
+  const fetchMs = Date.now() - t0;
+  const points = buckets(res.points, BUCKET);
+  if (!save) return { ok: true, saved: false, n: 0, points, fetchMs };
+  try {
+    return { ...(await store(db, src, sid, res.points, res.meta, row, lazy)), points, fetchMs };
+  } catch (e) {
+    console.error('caudal sin guardar:', `${src}:${sid}`, e?.message);
+    return { ok: false, error: 'No se ha podido guardar la lectura', points, fetchMs };
+  }
 }
 
-/** Guarda lecturas de una estación (de su adaptador o de un recolector externo) y pone al día su resumen. */
-async function store(db, src, sid, points, resMeta, row) {
-  const key = `${src}:${sid}`;
-  const now = Date.now();
-  const t0 = now;
-  // Una lectura por tramo de 30 min (la última de cada tramo), sin fechas imposibles.
-  const byBucket = new Map();
+/** Una lectura por intervalo (la última de cada uno), por orden y sin fechas imposibles. */
+function buckets(points, step) {
+  const now = Date.now(), m = new Map();
   for (const p of points || []) {
     if (!Number.isFinite(p.t) || p.t > now + HOUR || p.t < now - KEEP) continue;
     if (p.q == null && p.h == null) continue;
-    byBucket.set(Math.floor(p.t / BUCKET), p);
+    const k = Math.floor(p.t / step), had = m.get(k);
+    if (!had || p.t >= had.t) m.set(k, p);
   }
-  const pts = [...byBucket.values()].sort((a, b) => a.t - b.t);
-  const stmt = db.prepare('INSERT OR REPLACE INTO flow_readings (key, t, q, h) VALUES (?1, ?2, ?3, ?4)');
+  return [...m.values()].sort((a, b) => a.t - b.t).map((p) => ({ t: p.t, q: round(p.q), h: round(p.h) }));
+}
+/** Lecturas guardadas más las recién leídas (que pueden no estar guardadas o tener más detalle). */
+function withFresh(rows, fresh, from) {
+  if (!fresh.length) return rows;
+  const m = new Map(rows.map((r) => [r.t, r]));
+  for (const p of fresh) if (p.t >= from) m.set(p.t, { t: p.t, q: p.q ?? m.get(p.t)?.q ?? null, h: p.h ?? m.get(p.t)?.h ?? null });
+  return [...m.values()].sort((a, b) => a.t - b.t);
+}
+
+/** Guarda lecturas de una estación (de su adaptador o de un recolector externo) y pone al día su resumen. */
+async function store(db, src, sid, points, resMeta, row, lazy = false) {
+  const key = `${src}:${sid}`;
+  const now = Date.now();
+  const t0 = now;
+  let pts = buckets(points, BUCKET);
+  if (lazy && pts.length > 12) pts = buckets(pts, LAZY_STEP);
+  // Lo que ya estaba igual no se escribe. Una lectura que ahora viene sin caudal o sin nivel no borra el que había.
+  const stmt = db.prepare(`INSERT INTO flow_readings (key, t, q, h) VALUES (?1, ?2, ?3, ?4)
+    ON CONFLICT(key, t) DO UPDATE SET q = COALESCE(excluded.q, q), h = COALESCE(excluded.h, h)
+    WHERE (excluded.q IS NOT NULL AND q IS NOT excluded.q) OR (excluded.h IS NOT NULL AND h IS NOT excluded.h)`);
+  let rows = 0;
   for (let i = 0; i < pts.length; i += 100) {
-    await db.batch(pts.slice(i, i + 100).map((p) => stmt.bind(key, p.t, round(p.q), round(p.h))));
+    rows += written(await db.batch(pts.slice(i, i + 100).map((p) => stmt.bind(key, p.t, p.q, p.h))));
   }
   const last = pts.at(-1);
   const meta = resMeta ? JSON.stringify(resMeta) : row?.meta || null;
-  await db.prepare(`INSERT INTO flow_stations (key, src, sid, fetched, last_t, last_q, last_h, error, meta, n_ok) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, NULL, ?8, 1)
+  rows += written(await db.prepare(`INSERT INTO flow_stations (key, src, sid, fetched, last_t, last_q, last_h, error, meta, n_ok) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, NULL, ?8, 1)
     ON CONFLICT(key) DO UPDATE SET fetched = ?4, error = NULL, meta = ?8, n_ok = n_ok + 1,
       last_t = CASE WHEN ?5 IS NOT NULL AND (last_t IS NULL OR ?5 >= last_t) THEN ?5 ELSE last_t END,
       last_q = CASE WHEN ?5 IS NOT NULL AND (last_t IS NULL OR ?5 >= last_t) THEN ?6 ELSE last_q END,
       last_h = CASE WHEN ?5 IS NOT NULL AND (last_t IS NULL OR ?5 >= last_t) THEN ?7 ELSE last_h END`)
-    .bind(key, src, sid, now, last?.t ?? null, round(last?.q), round(last?.h), meta).run();
-  return { ok: true, n: pts.length, raw: (points || []).length, dbMs: Date.now() - t0 };
+    .bind(key, src, sid, now, last?.t ?? null, last?.q ?? null, last?.h ?? null, meta).run());
+  return { ok: true, n: pts.length, rows, raw: (points || []).length, dbMs: Date.now() - t0 };
 }
 const round = (v) => (v == null || !Number.isFinite(v) ? null : Math.round(v * 1000) / 1000);
 
-const withTimeout = (p, ms) => Promise.race([p, new Promise((r) => setTimeout(() => r({ ok: false, error: 'La fuente tarda demasiado en responder' }), ms))]);
+const withTimeout = (p, ms) => {
+  let timer;
+  return Promise.race([p, new Promise((r) => { timer = setTimeout(() => r({ ok: false, error: 'La fuente tarda demasiado en responder' }), ms); })]).finally(() => clearTimeout(timer));
+};
 
 /**
  * Tendencia: compara la última lectura con la de unas 3 h antes (entre 1,5 y 6 h).
@@ -263,10 +313,13 @@ async function rollup(db) {
   const today = Math.floor(Date.now() / DAY) * DAY;
   const last = await db.prepare("SELECT v FROM flow_meta WHERE k = 'rollup'").first();
   const from = last ? Number(last.v) - 2 * DAY : 0;
-  await db.prepare(`INSERT OR REPLACE INTO flow_daily (key, d, q, h, qmin, qmax, hmin, hmax, n)
+  const r = await db.prepare(`INSERT INTO flow_daily (key, d, q, h, qmin, qmax, hmin, hmax, n)
     SELECT key, (t / ${DAY}) * ${DAY}, ROUND(AVG(q), 3), ROUND(AVG(h), 3), MIN(q), MAX(q), MIN(h), MAX(h), COUNT(*)
-    FROM flow_readings WHERE t >= ?1 AND t < ?2 GROUP BY key, t / ${DAY}`).bind(from, today).run();
+    FROM flow_readings WHERE t >= ?1 AND t < ?2 GROUP BY key, t / ${DAY}
+    ON CONFLICT(key, d) DO UPDATE SET q = excluded.q, h = excluded.h, qmin = excluded.qmin, qmax = excluded.qmax, hmin = excluded.hmin, hmax = excluded.hmax, n = excluded.n
+    WHERE n IS NOT excluded.n OR q IS NOT excluded.q OR h IS NOT excluded.h OR qmin IS NOT excluded.qmin OR qmax IS NOT excluded.qmax OR hmin IS NOT excluded.hmin OR hmax IS NOT excluded.hmax`).bind(from, today).run();
   await db.prepare("INSERT OR REPLACE INTO flow_meta (k, v) VALUES ('rollup', ?1)").bind(String(today)).run();
+  return written(r);
 }
 
 async function station(db, env, request, src, sid) {
@@ -281,25 +334,36 @@ async function station(db, env, request, src, sid) {
   const key = `${src}:${sid}`;
   let row = await db.prepare('SELECT * FROM flow_stations WHERE key = ?1').bind(key).first();
   let note = null;
-  if (!SOURCES[src].pushed && (!row || Date.now() - (row.fetched || 0) > TTL)) {
-    const r = await withTimeout(refresh(db, env, src, sid, row), 25000);
+  // Las `lazy` guardan menos detalle: su semana se pide entera a la fuente y se recuerda 20 min en la caché.
+  const lazy = !!info.lazy, c = lazy && typeof caches !== 'undefined' ? caches.default : null;
+  const cacheKey = `https://flow-lazy.invalid/${src}/${encodeURIComponent(sid)}`;
+  const recentRow = row && Date.now() - (row.fetched || 0) <= TTL;
+  const hit = c && await c.match(cacheKey);
+  let fresh = hit ? await hit.json() : [];
+  if (!SOURCES[src].pushed && !hit && (!recentRow || (c && !row.error))) {
+    const r = await withTimeout(refresh(db, env, src, sid, row, { save: await hasRoom(db), lazy }), 25000);
     if (!r.ok) note = r.error;
+    fresh = r.points || [];
+    if (c && fresh.length) await c.put(cacheKey, new Response(JSON.stringify(fresh), { headers: { 'cache-control': `public, max-age=${TTL / 1000}`, 'content-type': 'application/json' } }));
+    await countRows(db, r.rows).catch(() => {});
     row = await db.prepare('SELECT * FROM flow_stations WHERE key = ?1').bind(key).first();
   }
-  const first = await db.prepare('SELECT MIN(t) AS t FROM flow_readings WHERE key = ?1').bind(key).first();
+  const saved = await db.prepare('SELECT MIN(t) AS t FROM flow_readings WHERE key = ?1').bind(key).first();
+  const first = { t: saved?.t ?? fresh[0]?.t };
   const firstDay = await db.prepare('SELECT MIN(d) AS d FROM flow_daily WHERE key = ?1').bind(key).first();
   let series, statPts;
   if (!long) {
     const { results } = await db.prepare('SELECT t, q, h FROM flow_readings WHERE key = ?1 AND t >= ?2 ORDER BY t').bind(key, t0).all();
-    statPts = (results || []).map((r) => [r.t, r.q, r.h]);
-    series = seriesFor(results || [], days);
+    const all7 = withFresh(results || [], fresh, t0);
+    statPts = all7.map((r) => [r.t, r.q, r.h]);
+    series = seriesFor(all7, days);
   } else {
     // Días ya resumidos + lecturas de los días que aún no lo están (hoy y, como mucho, algún día atrasado).
     const { results: dd } = await db.prepare('SELECT d, q, h, qmin, qmax, hmin, hmax FROM flow_daily WHERE key = ?1 AND d >= ?2 ORDER BY d').bind(key, Math.floor(t0 / DAY) * DAY).all();
     const lastD = dd?.length ? dd.at(-1).d + DAY : t0;
     const { results: rr } = await db.prepare('SELECT t, q, h FROM flow_readings WHERE key = ?1 AND t >= ?2 ORDER BY t').bind(key, Math.max(lastD, t0)).all();
     const byDay = new Map();
-    for (const r of rr || []) {
+    for (const r of withFresh(rr || [], fresh, Math.max(lastD, t0))) {
       const d = Math.floor(r.t / DAY) * DAY;
       const b = byDay.get(d) || { q: [], h: [] };
       if (r.q != null) b.q.push(r.q);
@@ -329,7 +393,7 @@ async function station(db, env, request, src, sid) {
   let recent = series;
   if (long || (days || 0) > 7) {
     const { results } = await db.prepare('SELECT t, q, h FROM flow_readings WHERE key = ?1 AND t >= ?2 ORDER BY t').bind(key, Date.now() - 8 * HOUR).all();
-    recent = (results || []).map((r) => [r.t, r.q, r.h]);
+    recent = withFresh(results || [], fresh, Date.now() - 8 * HOUR).map((r) => [r.t, r.q, r.h]);
   }
   // «Todo» puede abarcar décadas: semanas hasta 12 años y meses a partir de ahí.
   let step = null;
@@ -341,8 +405,12 @@ async function station(db, env, request, src, sid) {
   const S = SOURCES[src];
   // Último valor de cada magnitud por separado: hay fuentes que publican el caudal con retraso respecto al
   // nivel (SEPA, unos 45 min), así que la lectura más reciente puede traer solo uno de los dos.
-  const lq = await db.prepare('SELECT t, q FROM flow_readings WHERE key = ?1 AND q IS NOT NULL ORDER BY t DESC LIMIT 1').bind(key).first();
-  const lh = await db.prepare('SELECT t, h FROM flow_readings WHERE key = ?1 AND h IS NOT NULL ORDER BY t DESC LIMIT 1').bind(key).first();
+  let lq = await db.prepare('SELECT t, q FROM flow_readings WHERE key = ?1 AND q IS NOT NULL ORDER BY t DESC LIMIT 1').bind(key).first();
+  let lh = await db.prepare('SELECT t, h FROM flow_readings WHERE key = ?1 AND h IS NOT NULL ORDER BY t DESC LIMIT 1').bind(key).first();
+  for (const p of fresh) {
+    if (p.q != null && p.t >= (lq?.t || 0)) lq = p;
+    if (p.h != null && p.t >= (lh?.t || 0)) lh = p;
+  }
   const last = lq || lh ? { t: Math.max(lq?.t || 0, lh?.t || 0), q: lq?.q ?? null, tq: lq?.t ?? null, h: lh?.h ?? null, th: lh?.t ?? null } : null;
   return json({
     station: { src, id: sid, name: info.name, url: info.url || S.page(sid), tramos: info.tramos?.length || 0 },
@@ -365,11 +433,13 @@ async function refreshAll(db, env, request) {
   const max = Math.min(Number(new URL(request.url).searchParams.get('max')) || 8, 8);
   const lastRun = await db.prepare("SELECT v FROM flow_meta WHERE k = 'refresh'").first();
   if (lastRun && Date.now() - Number(lastRun.v) < 3e3) return json({ skipped: 'Acaba de empezar otra tanda; espera unos segundos' });
-  await db.prepare("INSERT OR REPLACE INTO flow_meta (k, v) VALUES ('refresh', ?1)").bind(String(Date.now())).run();
   const list = [...(await stationList(env, request)).values()].filter((s) => SOURCES[s.src] && !SOURCES[s.src].pushed && !s.lazy);
+  // `pending: 0` para que quien llama por tandas (el mapa, el recolector) no siga insistiendo.
+  if (!await hasRoom(db)) return json({ stations: list.length, refreshed: 0, pending: 0, done: [], paused: `El caudal ya ha escrito hoy ${DAY_ROWS} filas: sigue a las 00:00 UTC` });
+  let rows = written(await setMeta(db, 'refresh'));
   const { results } = await db.prepare('SELECT * FROM flow_stations').all();
-  const rows = new Map((results || []).map((r) => [r.key, r]));
-  const late = list.map((s) => ({ s, row: rows.get(`${s.src}:${s.id}`) }))
+  const byKey = new Map((results || []).map((r) => [r.key, r]));
+  const late = list.map((s) => ({ s, row: byKey.get(`${s.src}:${s.id}`) }))
     .filter(({ row }) => !row || Date.now() - (row.fetched || 0) > TTL)
     .sort((a, b) => (a.row?.fetched || 0) - (b.row?.fetched || 0));
   const todo = late.slice(0, max);
@@ -377,17 +447,23 @@ async function refreshAll(db, env, request) {
   const done = [];
   // De 4 en 4 en paralelo, con un tope de tiempo total para no pasar del límite de una petición.
   for (let i = 0; i < todo.length && Date.now() - start < 60e3; i += 4) {
-    const part = await Promise.all(todo.slice(i, i + 4).map(async ({ s, row }) => ({ station: `${s.src}:${s.id}`, ...(await withTimeout(refresh(db, env, s.src, s.id, row), 25000)) })));
+    const part = await Promise.all(todo.slice(i, i + 4).map(async ({ s, row }) => {
+      const { points, ...r } = await withTimeout(refresh(db, env, s.src, s.id, row), 25000);
+      return { station: `${s.src}:${s.id}`, ...r };
+    }));
     done.push(...part);
   }
   // Limpieza de lecturas viejas, una vez al día.
   const pruned = await db.prepare("SELECT v FROM flow_meta WHERE k = 'prune'").first();
   if (!pruned || Date.now() - Number(pruned.v) > DAY) {
-    await rollup(db); // antes de borrar: lo viejo queda resumido por días
-    await db.prepare('DELETE FROM flow_readings WHERE t < ?1').bind(Math.floor((Date.now() - KEEP) / DAY) * DAY).run();
-    await db.prepare("INSERT OR REPLACE INTO flow_meta (k, v) VALUES ('prune', ?1)").bind(String(Date.now())).run();
+    rows += await rollup(db); // antes de borrar: lo viejo queda resumido por días
+    rows += written(await db.prepare('DELETE FROM flow_readings WHERE t < ?1').bind(Math.floor((Date.now() - KEEP) / DAY) * DAY).run());
+    await db.prepare("DELETE FROM flow_meta WHERE k LIKE 'filas:%' AND k < ?1").bind(`filas:${ymd(Date.now() - 30 * DAY)}`).run();
+    await setMeta(db, 'prune');
   }
-  return json({ stations: list.length, refreshed: done.length, pending: Math.max(late.length - done.length, 0), done });
+  rows += done.reduce((n, r) => n + (r.rows || 0), 0);
+  await countRows(db, rows);
+  return json({ stations: list.length, refreshed: done.length, pending: Math.max(late.length - done.length, 0), rows, done });
 }
 
 /**
@@ -415,8 +491,7 @@ async function ingest(db, env, request) {
   // Estaciones de la hoja sin datos en este envío: se apunta el motivo (si lo trae) para verlo en /status.
   for (const [sid, msg] of Object.entries(body.errors || {})) {
     if (!list.has(`${src}:${sid}`)) continue;
-    await db.prepare('INSERT INTO flow_stations (key, src, sid, fetched, error, n_err) VALUES (?1, ?2, ?3, ?4, ?5, 1) ON CONFLICT(key) DO UPDATE SET fetched = ?4, error = ?5, n_err = n_err + 1')
-      .bind(`${src}:${sid}`, src, sid, Date.now(), String(msg).slice(0, 280)).run();
+    await saveError(db, src, sid, Date.now(), String(msg).slice(0, 280));
   }
   return json({ ok: true, auth: 'oidc', stations: Object.keys(out).length, out });
 }
@@ -425,8 +500,9 @@ async function status(db, env, request) {
   const list = [...(await stationList(env, request)).values()].filter((s) => !s.lazy);
   const { results } = await db.prepare('SELECT key, fetched, last_t, last_q, last_h, error, n_ok, n_err, (SELECT COUNT(*) FROM flow_readings r WHERE r.key = s.key) AS n FROM flow_stations s').all();
   const rows = new Map((results || []).map((r) => [r.key, r]));
+  const rowsToday = await db.prepare('SELECT v FROM flow_meta WHERE k = ?1').bind(rowsKey()).first();
   return json({
-    now: Date.now(),
+    now: Date.now(), rowsToday: Number(rowsToday?.v || 0), rowsMax: DAY_ROWS,
     stations: list.map((s) => {
       const r = rows.get(`${s.src}:${s.id}`) || {};
       return { key: `${s.src}:${s.id}`, name: s.name, adapter: !!SOURCES[s.src], tramos: s.tramos?.length || 0, fetched: r.fetched || null, last: r.last_t ? { t: r.last_t, q: r.last_q, h: r.last_h } : null, readings: r.n || 0, ok: r.n_ok || 0, errors: r.n_err || 0, error: r.error || null };
