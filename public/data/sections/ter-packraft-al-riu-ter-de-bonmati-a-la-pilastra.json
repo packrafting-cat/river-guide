@@ -170,7 +170,10 @@
     "España",
     "Catalunya"
   ],
-  "track": null,
+  "track": {
+    "km": 7.26,
+    "matched": true
+  },
   "page": "/rios/ter/packraft-al-riu-ter-de-bonmati-a-la-pilastra/",
   "engagement": null,
   "split": null,

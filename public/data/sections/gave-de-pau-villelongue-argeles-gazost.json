@@ -98,7 +98,10 @@
     "blog": "https://blog.packrafting.cat/packraft-gave-de-pau"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 6.12,
+    "matched": true
+  },
   "page": "/rios/gave-de-pau/villelongue-argeles-gazost/",
   "engagement": null,
   "split": null,
