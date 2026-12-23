@@ -131,7 +131,7 @@ export function shortNames(people) {
 export async function guestView(db, buy, me, manage = '') {
   const supplier = await db.prepare('SELECT name, web FROM buy_suppliers WHERE id = ?').bind(buy.supplier).first();
   const organizer = (await db.prepare('SELECT name FROM auth_users WHERE id = ?').bind(buy.organizer).first())?.name || 'Packrafting.cat';
-  const people = (await db.prepare("SELECT id, companion, name, status, hidden, donate, keyhash FROM buy_members WHERE buy = ? AND status IN ('invited', 'joined') ORDER BY name COLLATE NOCASE").bind(buy.id).all()).results;
+  const people = (await db.prepare("SELECT id, companion, name, status, hidden, donate, paid, keyhash FROM buy_members WHERE buy = ? AND status IN ('invited', 'joined') ORDER BY name COLLATE NOCASE").bind(buy.id).all()).results;
   const names = shortNames(people), hidden = new Set(people.filter((p) => p.hidden).map((p) => p.id));
   const out = {
     buy: { title: buy.title, intro: buy.intro, status: buy.status, open: isOpen(buy), deadline: buy.deadline, shipping: shippingText(buy), discount: discountText(buy), supplier, organizer, ...(me?.status === 'joined' ? { payinfo: buy.payinfo } : {}) },
@@ -139,6 +139,7 @@ export async function guestView(db, buy, me, manage = '') {
   };
   if (me?.status !== 'joined') return { ...out, people: people.filter((p) => p.companion !== CLUB).map((p) => ({ id: p.id, name: names[p.id], taken: !!p.keyhash })) };
   const { results } = await db.prepare('SELECT id, member, qty, what, variant, url, note, price FROM buy_items WHERE buy = ? ORDER BY (SELECT MIN(f.id) FROM buy_items f WHERE f.buy = buy_items.buy AND f.member = buy_items.member), id').bind(buy.id).all();
+  const paid = Object.fromEntries(people.map((p) => [p.id, p.paid]));
   const club = people.find((p) => p.companion === CLUB)?.id, faces = await avatars(db), face = Object.fromEntries(people.map((p) => [p.id, faces[p.companion] || '']));
   // Lo que dona cada persona solo sale en sus propias cuentas.
   const { each, donated, ...totals } = accounts(results, buy, new Set(me.donate ? [me.id] : []));
@@ -146,7 +147,7 @@ export async function guestView(db, buy, me, manage = '') {
     ...out, ...(manage ? { manage } : {}), totals: { ...totals, people: totals.people - (each[club] ? 1 : 0), club: !!each[club], disc: buy.disc, mine: each[me.id] || null },
     items: results.map(({ member, ...x }) => {
       const secret = !manage && member !== me.id && hidden.has(member);
-      return { ...x, mine: member === me.id, who: secret ? HIDDEN : names[member] || HIDDEN, avatar: secret ? '' : face[member] || '', ...(member === club ? { club: true } : {}), ...(manage && hidden.has(member) ? { secret: true } : {}) };
+      return { ...x, mine: member === me.id, who: secret ? HIDDEN : names[member] || HIDDEN, avatar: secret ? '' : face[member] || '', ...(member === club ? { club: true } : {}), ...(manage ? { person: member, paid: paid[member] || '', ...(hidden.has(member) ? { secret: true } : {}) } : {}) };
     }),
   };
 }

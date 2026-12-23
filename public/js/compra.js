@@ -56,11 +56,14 @@ function face(x) {
   return `<span class="bc-face" aria-hidden="true" style="background:${anon ? '#5b6b76' : COLORS[[...x.who].reduce((n, c) => n + c.codePointAt(0), 0) % COLORS.length]}">${esc(letters)}</span>`;
 }
 const person = (x) => `${face(x)}<span>${esc(x.who)}${x.mine ? '<span class="mine">Lo tuyo</span>' : x.club ? '<span class="mine">Asociación</span>' : ''}${x.secret ? '<br><span class="bc-muted">No enseña su nombre a los demás</span>' : ''}</span>`;
+/** Solo para quien organiza, una vez por persona: marcar si ha pagado y cómo. */
+const payment = (x, i) => (!data.manage || preview || data.items[i - 1]?.person === x.person ? '' : `<details class="bc-pay${x.paid ? ' is-paid' : ''}"><summary aria-label="${x.paid ? `Pagado: ${PAYMENTS[x.paid]}. Cambiar el pago de ${esc(x.who)}` : `Marcar como pagado a ${esc(x.who)}`}">${x.paid ? `✓ Pagado · ${PAYMENTS[x.paid]}` : 'Marcar como pagado'}</summary>
+    <span class="bc-acts" role="group" aria-label="Cómo ha pagado ${esc(x.who)}">${Object.entries(PAYMENTS).filter(([k]) => k !== x.paid).map(([k, t]) => `<button type="button" class="btn" data-paid="${k}" data-person="${x.person}">${t}</button>`).join('')}${x.paid ? `<button type="button" class="btn" data-paid="" data-person="${x.person}">No ha pagado</button>` : ''}</span></details>`);
 /** Cada persona cambia lo suyo mientras está abierta; quien organiza, todo y siempre, menos lo de la asociación. */
 const canEdit = (x) => !preview && (data.manage ? !x.club || data.manage === 'admin' : x.mine && data.buy.open);
-const line = (x) => `<tr${x.mine ? ' class="is-mine"' : ''}><td class="wide"><span class="bc-who">${person(x)}</span></td>
+const line = (x, i) => `<tr${x.mine ? ' class="is-mine"' : ''}><td class="wide"><span class="bc-who">${person(x)}</span></td>
   <td><span class="bc-who phone">${person(x)}</span><b>${esc(x.what)}</b>${x.variant ? `<br>${esc(x.variant)}` : ''}${x.note ? `<br><span class="bc-muted">${esc(x.note)}</span>` : ''}${x.url ? `<br><a href="${esc(x.url)}" target="_blank" rel="noopener">Ver el producto ↗</a>` : ''}
-  ${canEdit(x) || (preview && x.mine) ? `<span class="bc-acts"><button type="button" class="btn" data-edit="${x.id}" aria-label="Cambiar ${esc(x.what)}, de ${esc(x.who)}">Cambiar</button><button type="button" class="btn" data-del="${x.id}" aria-label="Quitar ${esc(x.what)}, de ${esc(x.who)}">Quitar</button></span>` : ''}</td>
+  ${canEdit(x) || (preview && x.mine) ? `<span class="bc-acts"><button type="button" class="btn" data-edit="${x.id}" aria-label="Cambiar ${esc(x.what)}, de ${esc(x.who)}">Cambiar</button><button type="button" class="btn" data-del="${x.id}" aria-label="Quitar ${esc(x.what)}, de ${esc(x.who)}">Quitar</button></span>` : ''}${payment(x, i)}</td>
   <td class="num">${x.qty}</td><td class="num wide">${x.price == null ? '—' : euros(x.price)}</td>
   <td class="num">${x.price == null ? '<span class="bc-muted">Sin precio</span>' : `<b>${euros(x.price * x.qty)}</b>${x.qty > 1 ? `<small class="phone">${euros(x.price)} c/u</small>` : ''}`}</td></tr>`;
 
@@ -91,7 +94,7 @@ function inside(d) {
   const x = editing && d.items.find((i) => i.id === editing);
   return `${d.buy.open || x ? `<section class="bc-card" id="edit"><h2>${x ? (x.mine ? 'Cambia tu pedido' : `Cambia el pedido de ${esc(x.who)}`) : `${esc(d.me.name)}, ¿qué quieres pedir?`}</h2>${form(x || {})}</section>` : ''}
   <section class="bc-card"><h2>Lo que se ha pedido</h2>
-    ${d.manage && !preview ? `<p class="bc-muted">Gestionas esta compra: puedes cambiar o quitar cualquier pedido, también cuando esté cerrada. <a href="${d.manage === 'admin' ? '/admin/compras/' : '/compras/'}">Ir al panel</a></p>` : ''}
+    ${d.manage && !preview ? `<p class="bc-muted">Gestionas esta compra: puedes cambiar o quitar cualquier pedido y marcar quién ha pagado, también cuando esté cerrada. Cada persona solo ve su propio pago. <a href="${d.manage === 'admin' ? '/admin/compras/' : '/compras/'}">Ir al panel</a></p>` : ''}
     ${d.items.length ? `<table class="bc-table"><thead><tr><th scope="col" class="wide">Quién</th><th scope="col">Producto</th><th scope="col" class="num">Cant.</th><th scope="col" class="num wide">Precio</th><th scope="col" class="num">Importe</th></tr></thead><tbody>${d.items.map(line).join('')}</tbody></table>${sums(d.totals)}` : '<p>Todavía no hay nada. Puedes ser la primera persona en pedir.</p>'}</section>
   ${progress(d)}
   <section class="bc-card"><h2>Tus opciones</h2><p class="bc-muted">Has entrado como <b>${esc(d.me.name)}</b></p>
@@ -140,6 +143,7 @@ app.addEventListener('click', (e) => {
   const v = b.dataset;
   if (v.view) { data = preview[v.view]; editing = null; paint(); $(`[data-view=${v.view}]`).focus(); return; }
   if (preview) return;
+  if (v.person) { const who = data.items.find((i) => i.person === Number(v.person)).who; run(() => call(`/persona/${v.person}`, 'POST', { action: 'pay', method: v.paid }, data.manage), v.paid ? `Pago de ${who} guardado: ${PAYMENTS[v.paid]}.` : `${who}: marcado como no pagado.`, b); return; }
   if (v.me) run(async () => setKey((await call('/entrar', 'POST', { member: Number(v.me) })).key), 'Ya estás dentro.', b);
   else if ('reload' in v) run(async () => {}, '', b);
   else if ('stop' in v) { editing = null; note = null; paint(); }

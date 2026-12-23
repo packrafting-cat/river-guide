@@ -49,3 +49,5 @@
 .bc-club { background: #0b2230; object-fit: contain; padding: 4px; }
 @media (max-width: 640px) { .bc-kpis div { padding: 8px; font-size: 13px; } }
 .link-field { display: flex; gap: 10px; align-items: center; } .link-field input { flex: 1; min-width: 0; } .link-field a { flex: none; min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; } .link-field a[hidden] { display: none; }
+.bc-pay { margin-top: 8px; } .bc details.bc-pay summary { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid #0d6f6a; border-radius: 9px; color: #0d6f6a; font-size: 15px; list-style: none; } .bc-pay summary::-webkit-details-marker { display: none; }
+.bc details.bc-pay.is-paid summary { background: #0d6f6a; color: #fff; } [data-theme=dark] .bc details.bc-pay:not(.is-paid) summary { color: #6fd3cc; border-color: #6fd3cc; }

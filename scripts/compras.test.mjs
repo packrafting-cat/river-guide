@@ -273,7 +273,9 @@ test('quien organiza puede cambiar los pedidos de los demás desde la lista; los
   const view = async (who) => (await go(`p/${token}`, 'GET', undefined, { 'x-buy-key': key, ...(who ? { cookie: by.cookie[who] } : {}) })).j;
   let v = await view('soci'); assert.deepEqual([v.manage, v.items[0].who, v.items[0].secret], ['mias', 'Ana R.', true]);
   assert.equal((await view('jefe')).manage, 'admin');
-  for (const who of ['nadie', 'ed', null]) { v = await view(who); assert.equal(v.manage, undefined); assert.equal(v.items[0].who, 'Alguien del grupo'); }
+  await by('soci')(`mias/persona/${v.items[0].person}`, 'POST', { action: 'pay', method: 'bizum' });
+  assert.equal((await view('soci')).items[0].paid, 'bizum');
+  for (const who of ['nadie', 'ed', null]) { v = await view(who); assert.equal(v.items[0].paid, undefined); assert.equal(v.items[0].person, undefined); assert.equal(v.manage, undefined); assert.equal(v.items[0].who, 'Alguien del grupo'); }
   assert.equal((await by('soci')(`mias/pedido/${item}`, 'PUT', { qty: 2, what: 'Bolsa', price: '9' })).s, 200);
   assert.equal((await by('nadie')(`mias/pedido/${item}`, 'PUT', { qty: 5, what: 'x' })).s, 404);
   assert.equal((await ana()).j.items[0].qty, 2);
