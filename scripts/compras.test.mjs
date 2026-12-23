@@ -239,9 +239,10 @@ test('precio opcional: se guarda en céntimos, se quita y los totales salen sin 
   await admin(`compra/${id}`, 'PUT', { ...buy, ship: '10', disc: '10' });
   t = (await ana()).j.totals;
   assert.deepEqual([t.discount, t.shipping, t.total], [1200, 1000, 11801]);
-  assert.deepEqual(t.mine, { sum: 10000, missing: 0, shipping: 334, discount: 1000, total: 9334 });
+  assert.deepEqual(t.mine, { sum: 10000, missing: 0, shipping: 334, off: 1000, discount: 1000, total: 9334 });
   await ana('yo', 'PUT', { donate: true });
   assert.equal((await ana()).j.totals.mine.total, 10334); assert.equal((await ana()).j.totals.total, 11801);
+  assert.equal((await ana()).j.totals.mine.off, 1000);
   assert.equal((await leo()).j.totals.donated, undefined);
   await admin(`compra/${id}`, 'PUT', { ...buy, status: 'closed' }); // cambiar el estado no borra portes ni descuento
   assert.deepEqual([(await read()).buy.ship_cents, (await read()).buy.disc], [1000, 10]);
