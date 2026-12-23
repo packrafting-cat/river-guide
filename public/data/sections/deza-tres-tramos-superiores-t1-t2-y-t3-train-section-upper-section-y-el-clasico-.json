@@ -71,25 +71,21 @@
     "row": 228
   },
   "flow": {
-    "gauge": "Deza",
-    "gaugeUrl": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30552",
+    "gauge": null,
+    "gaugeUrl": null,
     "min": null,
     "good": null,
     "max": null,
     "units": null,
-    "station": {
-      "src": "augas-galicia",
-      "id": "30552",
-      "api": true
-    },
-    "stations": [
+    "references": [
       {
         "src": "augas-galicia",
         "id": "30552",
         "api": true,
         "name": "Augas de Galicia",
-        "url": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30552",
-        "label": "Deza"
+        "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30552",
+        "label": "Deza",
+        "note": "Mide aguas abajo de este tramo, a unos 7 km en línea recta, al final del Bajo Deza: recoge también el agua que entra por el camino."
       }
     ]
   },

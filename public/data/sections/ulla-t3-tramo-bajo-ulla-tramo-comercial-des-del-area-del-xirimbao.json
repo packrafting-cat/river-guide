@@ -92,6 +92,17 @@
         "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/consultar.action",
         "label": "Ulla Teo"
       }
+    ],
+    "references": [
+      {
+        "src": "augas-galicia",
+        "id": "30554",
+        "api": true,
+        "name": "Augas de Galicia",
+        "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30554",
+        "label": "Ulla-Teo",
+        "note": "Mide aguas arriba, a unos 1,4 km en línea recta del embarque."
+      }
     ]
   },
   "profileRef": null,

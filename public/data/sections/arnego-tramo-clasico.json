@@ -75,8 +75,8 @@
     "row": 234
   },
   "flow": {
-    "gauge": "Arnego_Ulla",
-    "gaugeUrl": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30546",
+    "gauge": null,
+    "gaugeUrl": null,
     "min": null,
     "good": null,
     "max": null,
@@ -91,19 +91,15 @@
         "gmax": 25
       }
     ],
-    "station": {
-      "src": "augas-galicia",
-      "id": "30546",
-      "api": true
-    },
-    "stations": [
+    "references": [
       {
         "src": "augas-galicia",
         "id": "30546",
         "api": true,
         "name": "Augas de Galicia",
-        "url": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30546",
-        "label": "Arnego_Ulla"
+        "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30546",
+        "label": "Arnego-Ulla",
+        "note": "Mide unos 600 m aguas abajo del desembarque, ya en el Bajo Arnego."
       }
     ]
   },

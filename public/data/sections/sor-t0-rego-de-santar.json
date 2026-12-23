@@ -75,6 +75,17 @@
         "gmin": 20,
         "gmax": 35
       }
+    ],
+    "references": [
+      {
+        "src": "augas-galicia",
+        "id": "30440",
+        "api": true,
+        "name": "Augas de Galicia",
+        "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30440",
+        "label": "Sor",
+        "note": "Mide aguas abajo, cerca del final del tramo T1 Ambosores: recoge también el agua que entra por el camino."
+      }
     ]
   },
   "profileRef": null,
