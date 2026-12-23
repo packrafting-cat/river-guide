@@ -21,6 +21,11 @@ export const catOf = (id) => CATS.find((c) => c.id === id) || null;
 export const fits = (cat, s) => cat !== 'bravas' || !(s.g === 'AT' || s.at || s.t === 'sea' || s.t === 'lake');
 /** Igual que la dirección /rios/<río>/ (slug de scripts/section-pages.mjs). */
 export const riverId = (r) => String(r ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'rio';
+/** Categoría que se abre al entrar: la primera sin nada elegido; si no hay, la primera a medias; con todas llenas, la primera. */
+export const nextCat = (picks) => {
+  const n = (c) => (picks?.[c.id] || []).length;
+  return (CATS.find((c) => !n(c)) || CATS.find((c) => n(c) < SIZE) || CATS[0]).id;
+};
 /** 5 puntos al primero, 1 al quinto. */
 export const pointsFor = (pos) => SIZE + 1 - pos;
 
