@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "country": "Nueva Zelanda",
+  "prepared": "2026-12-23",
+  "status": "editorial-staging-only",
+  "credit": "Department of Conservation (NZ) / DOC, © Crown; CC BY 4.0 unless otherwise stated. Factual fields independently reviewed; no copied itinerary, photos or GPX from PackraftingTrips.",
+  "licenseUrl": "https://www.doc.govt.nz/footer-links/copyright/",
+  "coordinateSystem": "WGS84 [longitude, latitude]; original NZTM2000 (EPSG:2193) coordinates included for reference points",
+  "routes": [
+    {
+      "candidateId": "nz-wairaurahiri",
+      "draftId": "wairaurahiri-lake-hauroko-coast",
+      "river": "Wairaurahiri",
+      "section": "Lake Hauroko – sector costero",
+      "region": "Southland",
+      "kind": "river",
+      "published": false,
+      "start": null, "end": null, "track": null,
+      "documentedDistanceKm": 25,
+      "documentedGrade": "II",
+      "documentedDropM": 150,
+      "source": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/know-before-you-go/kayaking-packrafting-in-fiordland/",
+      "notes": "Tramo de agua, no circuito mixto. Aproximación por Teal Bay o Lake Hauroko; revisar bioseguridad, tráfico de jetboats, libro de intenciones y alertas. No se sugiere salir al mar.",
+      "referencePois": [
+        {"name":"Teal Bay Hut","type":"hut","coordinates":[167.29478418,-46.06642572],"nztm":[1158788,4882727],"source":"https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/huts/teal-bay-hut/"},
+        {"name":"Wairaurahiri Hut","type":"hut","coordinates":[167.21921284,-46.25436732],"nztm":[1154469,4861426],"source":"https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/huts/wairaurahiri-hut/"}
+      ],
+      "gaugeCandidate": null,
+      "pending": ["Verificar acceso exacto a la salida del lago y zona de desembarque antes del mar", "Obtener trazado propio revisado; comprobar permisos y alertas", "Buscar aforo independiente"]
+    },
+    {
+      "candidateId": "nz-ngaruroro",
+      "draftId": "ngaruroro-boyd-hut-kuripapango",
+      "river": "Ngaruroro",
+      "section": "Boyd Hut – Kuripapango",
+      "region": "Hawke's Bay",
+      "kind": "river",
+      "published": false,
+      "start": null, "end": null, "track": null,
+      "documentedDays": [3,4],
+      "documentedGrade": "II (predominante; máximo no confirmado)",
+      "source": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/hawkes-bay/places/kaweka-forest-park/?tab-id=Rafting",
+      "referencePois": [
+        {"name":"Boyd Hut","type":"hut","coordinates":[176.16928250,-39.15462536],"nztm":[1873864,5661279],"source":"https://dxcprod.doc.govt.nz/parks-and-recreation/places-to-go/central-north-island/places/kaimanawa-forest-park/things-to-do/huts/boyd-hut/"},
+        {"name":"Kuripapango (Ox Bow) Campsite","type":"campsite","coordinates":[176.32406930,-39.38822551],"nztm":[1886289,5634867],"source":"https://www.doc.govt.nz/parks-and-recreation/places-to-go/hawkes-bay/places/kaweka-forest-park/things-to-do/campsites/kuripapango-ox-bow-campsite/"}
+      ],
+      "gaugeCandidate": {"provider":"HBRC / ESNZ (confirmar titularidad de serie)","site":"Ngaruroro River at Kuripapango","state":"not-live-verified"},
+      "pending": ["Confirmar ubicación en ribera y acceso del embarque y desembarque; refugio y camping no son puntos de agua","Trazado y distancia propia", "Confirmar cobertura, licencia específica de serie y ubicación del aforo"]
+    },
+    {
+      "candidateId": "nz-mohaka",
+      "draftId": "mohaka-upper-taharua-highway",
+      "river": "Mohaka",
+      "section": "Confluencia Taharua – carretera Napier–Taupo",
+      "region": "Hawke's Bay",
+      "kind": "river",
+      "published": false,
+      "start": null, "end": null, "track": null,
+      "documentedGrade": null,
+      "source": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/hawkes-bay/places/kaweka-forest-park/?tab-id=Rafting",
+      "notes": "DOC identifica esta variante como utilizada por empresas de rafting; confirmar acceso por terrenos privados. No presupone permiso para uso individual.",
+      "referencePois": [],
+      "gaugeCandidate": {"provider":"HBRC","site":"Mohaka River at McVicars Bridge","state":"not-live-verified"},
+      "pending": ["Confirmar derechos de paso antes de definir embarque", "Trazado, distancia, grado máximo y salida", "Confirmar medida y correspondencia del aforo"]
+    },
+    {
+      "candidateId": "additional-mohaka-doc",
+      "draftId": "mohaka-pakaututu-napier-taupo",
+      "river": "Mohaka",
+      "section": "Pakaututu Road – carretera Napier–Taupo",
+      "region": "Hawke's Bay",
+      "kind": "river",
+      "published": false,
+      "start": null, "end": null, "track": null,
+      "documentedDistanceKm": 22,
+      "documentedGrade": "II (predominante; máximo no confirmado)",
+      "documentedHours": [3,4],
+      "source": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/hawkes-bay/places/kaweka-forest-park/?tab-id=Rafting",
+      "notes": "Variante más corta documentada por DOC; distinta del Mohaka superior. Comprobar duplicado por extremos al incorporar.",
+      "referencePois": [],
+      "gaugeCandidate": null,
+      "pending": ["Verificar coordenadas de acceso al agua, derechos de paso y salida", "Trazado propio y aforo"]
+    },
+    {
+      "candidateId": "additional-ngaruroro-doc",
+      "draftId": "ngaruroro-cameron-kuripapango",
+      "river": "Ngaruroro",
+      "section": "Cameron Carpark – Kuripapango (Oxbow)",
+      "region": "Hawke's Bay",
+      "kind": "river",
+      "published": false,
+      "start": null, "end": null, "track": null,
+      "documentedGrade": "II (rápidos descritos por DOC; máximo no confirmado)",
+      "source": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/hawkes-bay/places/kaweka-forest-park/?tab-id=Rafting",
+      "notes": "Excursión corta en el meandro; no duplicar con el descenso de varios días.",
+      "referencePois": [],
+      "gaugeCandidate": null,
+      "pending": ["Confirmar coordenadas, longitud, acceso y salida", "Trazado y estación representativa"]
+    }
+  ]
+}
