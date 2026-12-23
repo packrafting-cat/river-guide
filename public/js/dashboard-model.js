@@ -11,6 +11,11 @@ export function publicParticipants(e, profiles) {
   const known = new Set(profiles.map(p => p.id));
   return distinct([...(e.p || []), ...(!e.cm && owner ? [owner.id] : [])]).filter(id => known.has(id));
 }
+// Rankings de personas: quien administra la guía (owner) no compite. Sus descensos sí suman en los totales.
+export function competitors(e, profiles) {
+  const out = new Set(profiles.filter(p => p.owner).map(p => p.id));
+  return publicParticipants(e, profiles).filter(id => !out.has(id));
+}
 export function catalogFilter(index, f = {}) {
   return index.filter(s => (!f.country || countries(s).includes(f.country)) &&
     (!f.region || s.rg === f.region) && (!f.basin || s.cu === f.basin) &&

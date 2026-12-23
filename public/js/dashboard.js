@@ -1,4 +1,4 @@
-import { countries, riverKey, catalogFilter, eventFilter, aggregate, ranking, quality, descents, publicParticipants, number } from './dashboard-model.js';
+import { countries, riverKey, catalogFilter, eventFilter, aggregate, ranking, quality, descents, competitors, number } from './dashboard-model.js';
 
 const $=id=>document.getElementById(id);
 const fmt=(n,d=0)=>n==null?'—':new Intl.NumberFormat('es-ES',{maximumFractionDigits:d}).format(n);
@@ -112,7 +112,7 @@ async function start(){
     rank(ranks,'Tramos más descendidos',ranking(active,sections,descents),top,{labels,routeLinks:true});
     rank(ranks,'Ríos más visitados físicamente',ranking(filtered,rivers),top,{note:'Registros de actividad y visitas sin descenso.'});
     rank(ranks,'Tramos más visitados físicamente',ranking(filtered,sections),top,{labels,routeLinks:true,note:'Registros de actividad y visitas sin descenso.'});
-    rank(ranks,'Participantes · descensos',ranking(active,e=>publicParticipants(e,people),descents),top,{labels:new Map(people.map(p=>[p.id,p.name])),note:'Perfiles públicos de los descensos seleccionados; incluye compañeros del grupo, no todos los usuarios.'});
+    rank(ranks,'Participantes · descensos',ranking(active,e=>competitors(e,people),descents),top,{labels:new Map(people.map(p=>[p.id,p.name])),note:'Perfiles públicos de los descensos seleccionados; incluye compañeros del grupo, no todos los usuarios. Quien administra la guía no compite, aunque sus descensos cuentan en los totales.'});
     const rated=(ratings?.r?catalog.flatMap(s=>{const r=ratings.r[s.id];return Array.isArray(r)&&r[0]>=3&&number(r[1])!=null?[[s.id,r[1],fmt(r[0])+' valoraciones']]:[]}).sort((a,b)=>b[1]-a[1]):[]);
     rank(ranks,'Tramos mejor valorados por la comunidad',rated,top,{labels,routeLinks:true,dec:2,suffix:' / 5',note:ratings?.r?'Mínimo 3 valoraciones; territorio seleccionado, sin filtro temporal.':'Servicio de valoraciones no disponible.'});
     rank(ranks,'Tramos mejor valorados en la guía',catalog.filter(s=>number(s.v)>0).map(s=>[s.id,s.v]).sort((a,b)=>b[1]-a[1]),top,{labels,routeLinks:true,suffix:' / 5',dec:1,note:'Valoración editorial de la ficha; separada de las votaciones.'});
