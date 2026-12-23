@@ -55,6 +55,7 @@ import { applyPoints, project, distKm } from './points.mjs';
 import { fixEndNames } from './alt-points.mjs';
 import { descentInfo, dropCopiedNotes } from './descent-info.mjs';
 import { findIssues } from './sheet-issues.mjs';
+import { flowRanges } from './flow-ranges.mjs';
 import { asRutas, riverMapSection, RIVERMAP_SOURCE } from './rivermap-layer.mjs';
 import { computedTracks, writeRiverMapTracksLayer } from './rivermap-cauces.mjs';
 import { hasActionsOIDC, ingestPost, waitForIngest } from './ingest-oidc.mjs';
@@ -65,6 +66,11 @@ const SECTIONS = path.join(OUT, 'sections');
 const TRACKS = path.join(OUT, 'tracks');
 const CACHE = path.join(ROOT, 'data-cache');
 // Resultados de las auditorías externas (scripts/external, Action «Auditorías externas»).
+/** Unidad de los rangos de RiverMap según su extracto oficial, para las filas en que la hoja no la dice. */
+const RM_UNITS = new Map((() => { try { return JSON.parse(readFileSync(path.join(ROOT, 'public', 'data', 'rivermap-candidatos.json'), 'utf8')).sections; } catch { return []; } })()
+  .filter((x) => x.flow?.units).map((x) => [String(x.id), x.flow.units]));
+/** Tramos con rangos de whitewater.guide o RiverApp que no se usan porque no se sabe su unidad. */
+const DOUBTFUL = [];
 const readExt = (f) => { try { return JSON.parse(readFileSync(path.join(CACHE, 'external', f), 'utf8')); } catch { return null; } };
 const EXT_EV = readExt('eauxvives.json');
 const EXT_WW = readExt('wwguide.json');
@@ -100,54 +106,6 @@ function slugify(s) {
 }
 
 /** Número con coma o punto decimal («43,388» o «43.388»). */
-/** Número con unidad opcional («25», «0,55m», «40 cm», «1m») → { v, on: 'q'|'h' } (nivel en metros). */
-function qty(v, units) {
-  const t = String(v ?? '').trim().replace(',', '.');
-  const m = t.match(/-?\d+(?:\.\d+)?/);
-  if (!m) return null;
-  const n = Number(m[0]);
-  const u = (t.slice(m.index + m[0].length) || units || '').toLowerCase();
-  if (/cm/.test(u)) return { v: n / 100, on: 'h' };
-  if (/^\s*m\b(?!³|3)|metro/.test(u)) return { v: n, on: 'h' };
-  return { v: n, on: 'q' };
-}
-/** Rangos de navegación de cada fuente, normalizados a { src, on, min, gmin, gmax, max }. */
-function flowRanges({ rivermap, ww, riverapp, sheet }) {
-  const out = [];
-  const ok = (r) => r && [r.min, r.gmin, r.gmax, r.max].filter((x) => x != null).every((x, i, a) => i === 0 || x >= a[i - 1]);
-  // Rivermap: mínimo, rango ideal «20-70» y máximo; unidades de su columna.
-  {
-    const [mn, good, mx, units] = rivermap;
-    const a = qty(mn, units), z = qty(mx, units);
-    const g = String(good ?? '').replace(/,/g, '.').match(/\d+(?:\.\d+)?/g)?.map((x) => qty(x, units));
-    const on = (a || z || g?.[0])?.on;
-    const r = on && { src: 'Rivermap', on, min: a?.v ?? null, gmin: g?.[0]?.v ?? null, gmax: g?.at(-1)?.v ?? null, max: z?.v ?? null };
-    if (r && ok(r)) out.push(r);
-  }
-  // whitewater.guide (min / opt / max) y RiverApp (Low / Med / High): la zona ideal va de la mitad entre
-  // el mínimo y el óptimo a la mitad entre el óptimo y el máximo.
-  for (const [src, [mn, op, mx]] of [['whitewater.guide', ww], ['RiverApp', riverapp]]) {
-    const a = qty(mn), o = qty(op), z = qty(mx);
-    const on = (a || o || z)?.on;
-    if (!on || [a, o, z].some((x) => x && x.on !== on)) continue;
-    const r = { src, on, min: a?.v ?? null, max: z?.v ?? null, gmin: null, gmax: null };
-    if (o) { r.gmin = a ? +((a.v + o.v) / 2).toFixed(3) : o.v; r.gmax = z ? +((o.v + z.v) / 2).toFixed(3) : o.v; }
-    if ((r.min != null || r.max != null) && ok(r)) out.push(r);
-  }
-  // Columnas propias de la hoja (Caudal Min / Max y, opcionales, Caudal Ideal Min / Max).
-  {
-    const a = qty(sheet[0]), z = qty(sheet[1]);
-    const g = [qty(sheet[2]), qty(sheet[3])], g0 = g[0] || g[1], g1 = g[1] || g[0];
-    const all = [a, g0, g1, z].filter(Boolean), on = all[0]?.on;
-    const same = all.every((x) => x.on === on);
-    let r = on && { src: 'Packrafting.cat', on, min: a?.v ?? null, gmin: same ? g0?.v ?? null : null, gmax: same ? g1?.v ?? null : null, max: z?.v ?? null };
-    // Un ideal que no cuadra no debe tirar el mínimo y el máximo.
-    if (r && !ok(r)) r = { ...r, gmin: null, gmax: null };
-    if (r && (r.min != null || r.gmin != null || r.max != null) && ok(r)) out.push(r);
-  }
-  return out;
-}
-
 function num(v) {
   const s = clean(v).replace(/\s/g, '');
   if (!s) return null;
@@ -413,13 +371,16 @@ function buildSection(get, id, sourceRow) {
   };
   // Rangos de navegación por fuente (estado del tramo según el caudal actual). Cada uno en su magnitud:
   // caudal (q, m³/s) o nivel (h, m). min = mínimo navegable · ideal = [gmin, gmax] · max = máximo recomendado.
-  const ranges = flowRanges({
+  const { ranges, units, doubtful } = flowRanges({
+    rmUnits: RM_UNITS.get(clean(get('Rivermap ID'))) || RM_UNITS.get(String(get('riverMapUrl') || '').match(/[?&]inf=(\d+)/)?.[1]),
     rivermap: [get('Rivermap Min'), clean(get('Rivermap Good Min')) && clean(get('Rivermap Good Max')) ? `${get('Rivermap Good Min')}-${get('Rivermap Good Max')}` : get('Good'), get('Rivermap Max'), rmUnits],
     ww: [get('min'), get('opt'), get('max')],
     riverapp: [get('Low'), get('Med'), get('High')],
     sheet: [get('Caudal\nMin') || get('Caudal Min'), get('Caudal\nMax') || get('Caudal Max'), get('Caudal Ideal Min'), get('Caudal Ideal Max')],
   });
   if (ranges.length) flow.ranges = ranges;
+  flow.units = units || rmUnits;
+  if (doubtful.length) DOUBTFUL.push(`${river} · ${section}: ${doubtful.join(', ')}`);
   // Fuente y código de la estación del medidor (para el caudal en tiempo real, backlog 72).
   // Desnivel y pendientes que vienen en la hoja (copiados de RiverApp): para comparar con los del GPX.
   const refDrop = num(get('Drop')), refGrad = num(get('Gradient')), refTop = num(get('Top gradient'));
@@ -429,6 +390,11 @@ function buildSection(get, id, sourceRow) {
   // Todas las fuentes del caudal en tiempo real (backlog 72): una o varias en medidorUrl.
   const stations = gaugeStations(get('medidorUrl'), flow.gauge);
   if (stations.length) flow.stations = stations;
+  // Un nivel solo vale en su escala. Si la del rango es la de RiverMap y en directo se lee otra, no se pueden comparar.
+  if (flow.ranges && stations.some((x) => x.src === 'rivermap' && !x.api) && stations.some((x) => x.api)) {
+    flow.ranges = flow.ranges.filter((x) => x.on === 'q');
+    if (!flow.ranges.length) delete flow.ranges;
+  }
 
   return {
     id,
@@ -712,6 +678,7 @@ async function main() {
   if (gaugeSuggest && acaSuggest.length) gaugeSuggest.push(...acaSuggest);
   const arsoSuggest = await suggestArsoGauges(sections, path.join(CACHE, 'arso-stations.json')).catch((e) => { console.warn(`Sugerencias de medidores ARSO: ${e.message}`); return []; });
   if (gaugeSuggest && arsoSuggest.length) gaugeSuggest.push(...arsoSuggest);
+  if (DOUBTFUL.length) console.log(`Rangos de caudal sin unidad clara, que no se usan (${DOUBTFUL.length}):\n - ${DOUBTFUL.join('\n - ')}`);
   // Sin leer la hoja no hay valores originales ni sitios de Google Maps (J/K): se conserva la auditoría anterior.
   if (Object.keys(rawCoords).length || !existsSync(path.join(OUT, 'auditoria.json'))) {
     const audit = await buildAudit(sections, { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json'), raw: rawCoords, gradStats, cols: Object.keys(SHEET_COLS).length ? SHEET_COLS : null, gaugeSuggest, extra: { riverGuruGeneric } });
