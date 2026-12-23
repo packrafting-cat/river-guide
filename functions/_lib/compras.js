@@ -80,7 +80,7 @@ export function webUrl(v) {
 }
 
 export function normalizeSupplier(b) {
-  const s = { name: clean(b.name, 80), contact: clean(b.contact, 80), country: clean(b.country, 60), web: webUrl(b.web), email: clean(b.email, 120), lang: ['es', 'en', 'fr'].includes(b.lang) ? b.lang : 'es', phone: clean(b.phone, 40), note: cleanText(b.note, 1000), active: b.active === false ? 0 : 1 };
+  const s = { name: clean(b.name, 80), contact: clean(b.contact, 80), country: clean(b.country, 60), web: webUrl(b.web), email: clean(b.email, 120), lang: ['es', 'ca', 'en', 'fr'].includes(b.lang) ? b.lang : 'es', phone: clean(b.phone, 40), note: cleanText(b.note, 1000), active: b.active === false ? 0 : 1 };
   if (!s.name) return { error: 'Falta el nombre del proveedor.' };
   if (s.web === null) return { error: 'La web no parece una dirección válida.' };
   if (s.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email)) return { error: 'El email no parece válido.' };

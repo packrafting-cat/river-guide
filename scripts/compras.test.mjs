@@ -305,6 +305,9 @@ test('la tienda pone nombre y referencia en la lista del proveedor, sin precios;
     assert.match(m, /^Hello Tim,/); assert.match(m, /Bugtasche\n- 3 × 60l \/ schwarz \(ref\. B-60\)/); assert.match(m, /- 1 × Parche\n {2}https:\/\/otra/); assert.match(m, /Total units: 4/);
     assert.doesNotMatch(m, /€|EUR|99|Ana|Leo|Negra/);
   }
+  for (const [lang, hi] of [['es', /Hola[^]*Total de unidades/], ['ca', /Hola[^]*comanda conjunta/], ['fr', /Bonjour[^]*commande groupée/]]) for (const kind of ['quote', 'order']) { const m = supplierOrder(items, { lang, kind }); assert.match(m, hi); assert.doesNotMatch(m, /€|99/); }
+  assert.equal((await admin('proveedor/3', 'PUT', { name: 'Prokayaker', lang: 'ca' })).s, 200);
+  assert.equal((await admin()).j.suppliers.find((x) => x.id === 3).lang, 'ca');
   const p = (await ana(`producto`)).j; assert.equal(p.product, null);
   assert.equal((await as()('producto')).s, 401);
   assert.equal((await admin(`compra/${id}/producto`)).s, 200);

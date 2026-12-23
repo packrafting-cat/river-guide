@@ -10,7 +10,7 @@ const view = $('#view');
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const plain = (s) => String(s || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const say = (t, bad = false) => { const m = $('#msg'); m.textContent = t; m.className = t ? (bad ? 'bad' : 'good') : ''; };
-const LANG = { es: 'Castellano', en: 'Inglés', fr: 'Francés' };
+const LANG = { en: 'Inglés', fr: 'Francés', ca: 'Catalán', es: 'Castellano' };
 const HELD = ['proposed', 'rejected'];
 let request = fetch, base = '', all = false, published = null;
 let list = { suppliers: [], buys: [], companions: [] }, cur = null, picked = new Map(), dirty = false;
@@ -44,7 +44,7 @@ const supplierForm = (s = { lang: 'es', active: 1 }) => `<form class="item" id="
   <label>Nombre<input name="name" maxlength="80" value="${esc(s.name)}" required></label>
   <div class="two"><label>Persona de contacto<input name="contact" maxlength="80" value="${esc(s.contact)}"></label><label>País<input name="country" maxlength="60" value="${esc(s.country)}"></label></div>
   <div class="two"><label>Tienda (dirección web)${linkField('web', s.web)}</label><label>Email<input name="email" type="email" value="${esc(s.email)}"></label></div>
-  <div class="two"><label>Teléfono o WhatsApp (solo se ve aquí)<input name="phone" maxlength="40" value="${esc(s.phone)}"></label><label>Idioma del pedido<select name="lang">${opts(LANG, s.lang)}</select></label></div>
+  <div class="two"><label>Teléfono o WhatsApp (solo se ve aquí)<input name="phone" maxlength="40" value="${esc(s.phone)}"></label><label>Idioma de los mensajes<select name="lang">${opts(LANG, s.lang)}</select></label></div>
   <label>Notas (solo se ven aquí)<textarea name="note" rows="3" maxlength="1000">${esc(s.note)}</textarea></label>
   <label class="chk"><input type="checkbox" name="active"${s.active ? ' checked' : ''}> Se puede elegir en compras nuevas</label>
   <div class="acts"><button class="ok">Guardar</button><button type="button" data-close>Cerrar</button></div></form>`;
@@ -118,6 +118,15 @@ function pickList() {
 }
 const share = (label, text) => `<details><summary>${label}</summary><pre>${esc(text)}</pre><div class="acts"><button type="button" data-copy>Copiar</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">Abrir en WhatsApp</a></div></details>`;
 
+/** Los dos mensajes para el proveedor, en el idioma elegido. */
+function mails(lang) {
+  const s = supplierOf(cur.buy.supplier) || {}, from = list.buys.find((x) => x.id === cur.buy.id)?.organizer_name;
+  return [['quote', 'Pedir oferta'], ['order', 'Confirmar el pedido']].map(([kind, t]) => {
+    const text = supplierOrder(cur.items, { lang, kind, contact: s.contact, from });
+    return `<details data-mail="${kind}"><summary>${t}</summary>${kind === 'order' ? '<p class="meta">Pon la dirección de envío antes de enviarlo.</p>' : ''}<pre lang="${lang}">${esc(text)}</pre><div class="acts"><button type="button" data-copy>Copiar</button>${s.email ? `<a class="btn" href="mailto:${esc(s.email)}?body=${encodeURIComponent(text)}">Abrir en el correo</a>` : ''}</div></details>`;
+  }).join('');
+}
+
 function detail() {
   const { buy: b, people, items } = cur, s = supplierOf(b.supplier) || {};
   const { token } = b, link = linkOf(location.origin, token), m = { title: b.title, supplier: s.name, deadline: b.deadline, link };
@@ -141,7 +150,7 @@ function detail() {
     <section><h2>Pedidos, pagos y entregas</h2>${orders(cur)}
       <div id="editor"></div><details><summary>Apuntar un pedido por otra persona</summary>${itemForm()}</details>${all ? `<details><summary>Añadir un producto para la asociación</summary>${itemForm({}, true)}</details>` : ''}
       ${items.length ? `<div class="item"><b>Mensajes para ${esc(s.name)}</b><p class="meta">Sin nombres ni precios. Si el enlace de un producto se reconoce en su tienda, sale con su nombre y su referencia; si no, sale lo que escribió cada persona.</p>
-        ${[['quote', 'Pedir oferta'], ['order', 'Confirmar el pedido']].map(([k, t]) => { const text = supplierOrder(items, { lang: s.lang, kind: k, contact: s.contact, from: list.buys.find((x) => x.id === b.id)?.organizer_name }); return `<details><summary>${t}</summary>${k === 'order' ? '<p class="meta">Pon la dirección de envío antes de enviarlo.</p>' : ''}<pre>${esc(text)}</pre><div class="acts"><button type="button" data-copy>Copiar</button>${s.email ? `<a class="btn" href="mailto:${esc(s.email)}?body=${encodeURIComponent(text)}">Abrir en el correo</a>` : ''}</div></details>`; }).join('')}</div>` : ''}</section>
+        <label class="meta">Idioma de los mensajes<select id="tongue">${opts(LANG, s.lang)}</select></label><div id="mails">${mails(s.lang)}</div></div>` : ''}</section>
     <section><h2>Datos de la compra</h2>${buyForm(b)}</section>`;
   view.dataset.buy = b.id;
   for (const x of view.querySelectorAll('details > summary')) if (unfolded.includes(x.textContent)) x.parentElement.open = true;
@@ -203,7 +212,7 @@ view.addEventListener('click', async (e) => {
 view.addEventListener('input', (e) => {
   if (e.target.id === 'q') return pickList();
   if (e.target.closest('#pick')) { const c = list.companions.find((x) => x.id === e.target.value); if (e.target.checked) picked.set(c.id, c.name); else picked.delete(c.id); return pickList(); }
-  if (e.target.dataset.pay || e.target.closest('#state')) return undefined;
+  if (e.target.dataset.pay || e.target.id === 'tongue' || e.target.closest('#state')) return undefined;
   dirty = true;
   const f = e.target.closest('#buy');
   if (f && e.target.name === 'supplier') $('#other').hidden = e.target.value !== 'new';
@@ -214,6 +223,12 @@ view.addEventListener('input', (e) => {
   return undefined;
 });
 view.addEventListener('change', async (e) => {
+  if (e.target.id === 'tongue') {
+    const open = [...view.querySelectorAll('[data-mail][open]')].map((x) => x.dataset.mail);
+    $('#mails').innerHTML = mails(e.target.value);
+    for (const k of open) $(`[data-mail=${k}]`).open = true;
+    return;
+  }
   if (e.target.name === 'url' && e.target.form.id === 'item') { lookUp(e.target.form, async (u) => (await call(`/compra/${cur.buy.id}/producto?url=${encodeURIComponent(u)}`))?.product); return; }
   const id = e.target.dataset.pay;
   if (!id) return;
