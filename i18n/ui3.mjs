@@ -1241,7 +1241,7 @@ export default [
   ["No hay ningún tramo pendiente con ese nombre.", "There is no pending section with that name.", "No hi ha cap tram pendent amb aquest nom.", "Aucun tronçon en attente avec ce nom.", "Nessun tratto in sospeso con quel nome."],
   ["¡Reto conseguido!", "Challenge complete!", "Repte aconseguit!", "Défi réussi !", "Sfida riuscita!"],
   ["¿Sabes con cuánta agua se baja? Pon su rango", "Do you know how much water it needs? Add its range", "Saps amb quanta aigua es baixa? Posa'n el rang", "Savez-vous avec combien d'eau il se descend ? Indiquez sa plage", "Sai con quanta acqua si scende? Metti l'intervallo"],
-  ["🦆 Salidas acompañadas", "🦆 Accompanied outings", "🦆 Sortides acompanyades", "🦆 Sorties accompagnées", "🦆 Uscite accompagnate"],
+  ["🦆 Salidas acompañadas (mamá Pato)", "🦆 Accompanied outings (Mother Duck)", "🦆 Sortides acompanyades (mare Ànec)", "🦆 Sorties accompagnées (maman Canard)", "🦆 Uscite accompagnate (mamma Papera)"],
   ["dice que te acompañó en esta salida:", "says they accompanied you on this outing:", "diu que et va acompanyar en aquesta sortida:", "dit vous avoir accompagné lors de cette sortie :", "dice di averti accompagnato in questa uscita:"],
   ["Sí, me acompañó", "Yes, they did", "Sí, em va acompanyar", "Oui, c'est vrai", "Sì, è vero"],
   ["Esa persona verá tu nombre o alias.", "That person will see your name or nickname.", "Aquesta persona veurà el teu nom o àlies.", "Cette personne verra votre nom ou pseudo.", "Quella persona vedrà il tuo nome o soprannome."],

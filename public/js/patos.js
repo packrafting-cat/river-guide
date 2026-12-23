@@ -35,7 +35,7 @@ export async function mountDucks(el, { index, account, reload, note = '' }) {
   const d = account ? await call().catch(() => null) : null;
   if (!ask && !d && !note) { el.remove(); return; }
   const now = new Date(), min = new Date(now - 60 * 864e5);
-  el.innerHTML = `<h2>🦆 Salidas acompañadas</h2>${ask}<p class="ac-msg" role="status" data-dmsg>${esc(note)}</p>
+  el.innerHTML = `<h2>🦆 Salidas acompañadas (mamá Pato)</h2>${ask}<p class="ac-msg" role="status" data-dmsg>${esc(note)}</p>
     ${d ? `<p>¿Has llevado al río a gente con menos experiencia? Apunta la salida y pásales el enlace para que lo confirmen.</p>
     <p class="muted">Es un reconocimiento entre compañeros. No es un título, ni un servicio de guía, ni garantiza la seguridad de nadie.</p>
     ${d.led.length ? `<h3>He acompañado</h3><ul class="gt-list">${d.led.map((o) => `<li><span><b>${esc(name(o.sid))}</b> <span class="mi-tag ${ST[o.status][1]}">${ST[o.status][0]}</span><br><small>${show(o.day)}</small>${o.people.length ? `<br><small><span>Han confirmado:</span> ${esc(o.people.join(', '))}</small>` : '<br><small>Nadie lo ha confirmado todavía.</small>'}${o.note ? `<br><small><b>Motivo:</b> <span>${esc(o.note)}</span></small>` : ''}${o.status === 'open' ? `<br><button type="button" class="btn-link" data-share="${esc(o.code)}">Compartir el enlace</button> · <button type="button" class="btn-link" data-del="${o.id}">Borrar</button>` : ''}</span></li>`).join('')}</ul>` : ''}
