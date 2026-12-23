@@ -30,7 +30,8 @@ test('solape parcial: variante; tramos seguidos: tramo nuevo', () => {
 test('ya enlazado: comprueba los extremos', () => {
   assert.equal(candidate(raw(), [our({ rmId: 9 })]).light, 'verde');
   assert.equal(candidate(raw(), [our({ rmId: 9, start: [42.5, 0.2] })]).light, 'naranja');
-  assert.equal(candidate(raw(), [our({ rmId: 9 }), our({ id: 'y', rmId: 9 })]).light, 'naranja');
+  assert.equal(candidate(raw(), [our({ rmId: 9 }), our({ id: 'y', rmId: 9, section: 'Otro nombre' })]).light, 'naranja');
+  assert.equal(candidate(raw(), [our({ rmId: 9 }), our({ id: 'y', rmId: 9 })]).light, 'verde'); // fila repetida = otro descenso
 });
 test('prohibido: se puede importar, pero nunca en verde', () => {
   for (const s of ['Upper (Prohibited!)', 'Upper / Illegal', 'Alto / Illegale']) {

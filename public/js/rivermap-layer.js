@@ -1,0 +1,40 @@
+// Capa «RiverMap»: marcador y ficha de los tramos importados (datos ODbL de RiverMap, pestaña «RiverMap» de la hoja).
+import { colorFor } from './config.js?v=2';
+import { esc } from './data.js';
+
+const TYPE = { slalom: 'Canal de eslalon', playspot: 'Punto de juego', drop: 'Salto' };
+const nf = (v) => String(v).replace('.', ',');
+/** «mín. 5 · medio 12 (10–20) · máx. 25 m³/s»: siempre con su unidad. */
+export function flowText(f) {
+  if (!f?.u) return '';
+  const mid = f.mid ?? null, band = f.gmin !== null && f.gmax !== null ? `${nf(f.gmin)}–${nf(f.gmax)}` : '';
+  return [f.min !== null && `mín. ${nf(f.min)}`, mid !== null ? `medio ${nf(mid)}${band ? ` (${band})` : ''}` : band && `medio ${band}`, f.max !== null && `máx. ${nf(f.max)}`].filter(Boolean).join(' · ') + ` ${f.u}`;
+}
+export function popupHtml(s, source) {
+  const nav = (p) => `https://www.google.com/maps/dir/?api=1&destination=${p[0]},${p[1]}`;
+  const facts = [TYPE[s.ty], s.g && `Dificultad ${s.g}${s.sp ? ` (${s.sp})` : ''}`, s.k && `${nf(s.k)} km`, s.c].filter(Boolean).map(esc).join(' · ');
+  // El aviso de prohibición sale siempre, aunque alguien edite la descripción en la hoja.
+  const desc = s.ban ? s.d.replace(/^⚠️ Posible prohibición:.*?navegarlo\.\s*/, '') : s.d;
+  return `<div class="rm-pop"><span class="rm-tag"><img class="rm-ico" src="/img/fuentes/rivermap.png" alt=""> Tramo de RiverMap</span><br>
+    <b>${esc(s.r)}</b>${s.s ? `<br>${esc(s.s)}` : ''}<p>${facts}</p>
+    ${s.ban ? '<div class="rm-ban"><b>⛔ Posible prohibición.</b> RiverMap señala este tramo como prohibido o ilegal. Comprueba la normativa vigente antes de ir: puede no estar permitido navegarlo.</div>' : ''}
+    ${flowText(s.flow) ? `<p>🌊 ${esc(flowText(s.flow))}<br><small>Valores orientativos de RiverMap. No tomes el máximo como límite seguro.</small></p>` : ''}
+    ${desc ? `<p>${esc(desc)}</p>` : ''}
+    ${s.va ? `<p><a href="/?t=${encodeURIComponent(s.va)}">Ver el tramo de la guía del que es variante</a></p>` : ''}
+    <p><a href="${nav(s.p)}" target="_blank" rel="noopener">Ir al embarque</a>${s.e ? ` · <a href="${nav(s.e)}" target="_blank" rel="noopener">Ir al desembarque</a>` : ''}</p>
+    <p><a href="https://rivermap.org/map/?inf=${s.rm}" target="_blank" rel="noopener"><b>Ver en RiverMap ↗</b></a></p>
+    <small>Fuente: <a href="${esc(source?.url || 'https://rivermap.org/')}" target="_blank" rel="noopener">RiverMap</a>, Riverzone y Jonathan Riddell · <a href="${esc(source?.licenseUrl || 'https://opendatacommons.org/licenses/odbl/1-0/')}" target="_blank" rel="noopener">ODbL</a>${s.l ? ' · trazado © OpenStreetMap' : ''}</small></div>`;
+}
+/** Marcador cuadrado con el icono de RiverMap; al abrirlo se dibuja su trazado en la capa. */
+export function riverMapMarker(L, s, { source, layer }) {
+  const m = L.marker(s.p, { icon: L.divIcon({ className: '', html: `<div class="rm-pin${s.ban ? ' ban' : ''}" style="border-color:${colorFor(s)}"></div>`, iconSize: [22, 22] }), title: `${s.r} · ${s.s} (RiverMap)`, alt: `RiverMap: ${s.r}` });
+  m.bindPopup(() => popupHtml(s, source), { maxWidth: 300 });
+  let line = null;
+  m.on('popupopen', () => {
+    const pts = s.l || (s.e ? [s.p, s.e] : null);
+    if (pts && !line) line = L.polyline(pts, { color: colorFor(s), weight: 5, opacity: 0.9, dashArray: s.l ? null : '4 7' });
+    if (line) layer.addLayer(line);
+  });
+  m.on('popupclose', () => line && layer.removeLayer(line));
+  return m;
+}

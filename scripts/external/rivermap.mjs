@@ -26,12 +26,20 @@ async function load(file, url) {
 const coord = (v) => (String(v ?? '').trim() ? Number(String(v).trim().replace(',', '.')) : null);
 const rmId = (u) => Number(String(u || '').match(/rivermap\.\w+\/.*?[?&]inf=(\d+)/i)?.[1]) || null;
 
+/** Nuestro recorrido por el río (sin vueltas a pie o en bici), para medir cuánto se solapan los tramos. */
+const tracks = await readJson(path.join(ROOT, 'public/data/tracks-all.json'), {});
+const lineFor = (id) => {
+  const c = tracks[id]?.c;
+  return Array.isArray(c) && c.length ? (Array.isArray(c[0]?.[0]) ? c.flat() : c) : null;
+};
+
 async function ourRows() {
   const index = await readJson(path.join(ROOT, 'public/data/index.json'), []);
   const byId = new Map(index.map((s) => [s.id, s]));
-  const token = process.env.GOOGLE_ACCESS_TOKEN, sheet = process.env.SHEET_ID;
-  if (token && sheet) {
-    const r = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${sheet}/values/${encodeURIComponent('Rutas')}?valueRenderOption=FORMATTED_VALUE`, { headers: { authorization: `Bearer ${token}` } });
+  const file = arg('rows'); // copia local de la pestaña «Rutas» ({ values }), para probar sin permisos de Google
+  const token = process.env.GOOGLE_ACCESS_TOKEN, sheet = process.env.SHEET_ID || '1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E';
+  if (file || (token && sheet)) {
+    const r = file ? { ok: true, json: async () => JSON.parse(await readFile(file, 'utf8')) } : await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${sheet}/values/${encodeURIComponent('Rutas')}?valueRenderOption=FORMATTED_VALUE`, { headers: { authorization: `Bearer ${token}` } });
     if (r.ok) {
       const v = (await r.json()).values || [];
       const H = v[0].map((h) => String(h).trim());
@@ -42,7 +50,7 @@ async function ourRows() {
         let end = web ? web.e || null : okPoint(coord(at(row, 'LatitudFin')), coord(at(row, 'LongitudFin')));
         if (start && end && km(start, end) > 150) end = null; // LatitudFin con la longitud repetida
         return { id, row: i + 2, river: at(row, 'Río'), section: at(row, 'Tramo'), country: at(row, 'País'), start, end, map: at(row, 'Map') === '1',
-          rmId: Number(at(row, 'Rivermap ID')) || rmId(at(row, 'riverMapUrl')), uuid: at(row, 'Rivermap UUID').toLowerCase() || null };
+          rmId: Number(at(row, 'Rivermap ID')) || rmId(at(row, 'riverMapUrl')), uuid: at(row, 'Rivermap UUID').toLowerCase() || null, line: web ? lineFor(id) : null, web: !!web };
       }).filter((x) => x.id && x.river && x.section);
       return { rows, source: 'hoja' };
     }
@@ -52,7 +60,7 @@ async function ourRows() {
   const rows = [];
   for (const s of index) {
     const d = await readJson(path.join(ROOT, 'public/data/sections', `${s.id}.json`), {});
-    rows.push({ id: s.id, row: d.source?.row || null, river: s.r, section: s.s, country: s.c, start: s.p, end: s.e || null, map: !!s.ok, rmId: rmId(d.links?.rivermap), uuid: null });
+    rows.push({ id: s.id, row: d.source?.row || null, river: s.r, section: s.s, country: s.c, start: s.p, end: s.e || null, map: !!s.ok, rmId: rmId(d.links?.rivermap), uuid: null, line: lineFor(s.id) });
   }
   return { rows, source: 'web' };
 }

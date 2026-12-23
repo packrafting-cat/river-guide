@@ -54,6 +54,7 @@ import { applyPoints, project, distKm } from './points.mjs';
 import { fixEndNames } from './alt-points.mjs';
 import { descentInfo, dropCopiedNotes } from './descent-info.mjs';
 import { findIssues } from './sheet-issues.mjs';
+import { riverMapSection, RIVERMAP_SOURCE } from './rivermap-layer.mjs';
 import { hasActionsOIDC, ingestPost, waitForIngest } from './ingest-oidc.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -686,7 +687,7 @@ async function main() {
   // Antes de writeAll: /material/ se genera con las páginas índice a partir de material.json.
   if (rows) await writeGear(sections);
   if (rows) await writeExtras(sections);
-  if (rows) await writeExternalLayers();
+  if (rows) { await writeExternalLayers(); await writeRiverMap(rows); }
   await writeAll(sections, prevMeta, sourceModified, metaFile);
   if (Object.keys(rawCoords).length) {
     const links = await resolveMapLinks(Object.values(rawCoords).flatMap((r) => [r.inLink, r.outLink]), path.join(CACHE, 'maplinks.json'));
@@ -1266,6 +1267,28 @@ async function writeExternalLayers() {
     });
     console.log(`Capas externas: Sierra Ríos ${guide.length} tramos (${guide.filter((x) => x.start).length} con coordenadas), estaciones MWW ${st.length}.`);
   } catch (e) { console.log(`Capas externas: ${e.message}`); }
+}
+
+// ------------------------------------------------ tramos importados de RiverMap (pestaña «RiverMap»)
+/**
+ * Tramos validados en /admin/rivermap/ (los escribe en la hoja scripts/apps-script/importar-rivermap.gs). Van en un fichero
+ * y una capa propios, con su licencia (ODbL), sin mezclarse con los nuestros. No tienen ficha ni generan avisos.
+ * Si un tramo pasa a «Rutas» con su Rivermap UUID, deja de salir aquí.
+ */
+async function writeRiverMap(rows) {
+  if (!TOKEN) return;
+  try {
+    const tab = await readTab(TOKEN, 'RiverMap');
+    if (!tab.length) { console.log('RiverMap: pestaña sin crear o vacía; no se cambia nada.'); return; }
+    const H = (rows[0] || []).map((h) => clean(h)), iu = H.indexOf('Rivermap UUID'), im = H.indexOf('Map');
+    const ours = new Set(iu < 0 ? [] : rows.slice(1).filter((r) => clean(r[im] || '') === '1').map((r) => clean(r[iu] || '').toLowerCase()).filter(Boolean));
+    let tracks = {};
+    try { tracks = JSON.parse(await readFile(path.join(OUT, 'rivermap-trazados.json'), 'utf8')).paths || {}; } catch { /* sin trazados */ }
+    const seen = new Set();
+    const list = tab.map((r) => riverMapSection(r, tracks)).filter((x) => x && !ours.has(x.uuid) && !seen.has(x.uuid) && seen.add(x.uuid));
+    await writeIfChanged(path.join(OUT, 'rivermap.json'), { source: RIVERMAP_SOURCE, sections: list });
+    console.log(`RiverMap: ${list.length} tramos en la capa.`);
+  } catch (e) { console.log(`RiverMap: ${e.message}`); }
 }
 
 // ------------------------------------------------ fuentes (pestaña «Fuentes»)

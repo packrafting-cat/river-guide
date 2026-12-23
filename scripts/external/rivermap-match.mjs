@@ -6,6 +6,7 @@
 
 export const NEAR = 0.3, CLOSE = 1, OVERLAP = 1, SAME_RIVER_KM = 60, MAX_KM = 60;
 const STOP = new Set(['rio', 'riu', 'river', 'riviere', 'fiume', 'torrente', 'reka', 'rijeka', 'potok', 'la', 'le', 'les', 'l', 'el', 'los', 'las', 'de', 'del', 'des', 'du', 'd', 'di', 'the', 'of']);
+const GENERIC = new Set('tramo tramos puente ponte barrage presa central clasico classique classico upper lower middle alto basso medio inferior superior section camping playa rafting canyon canon gorge gorges gorgas garganta gargantas congosto integral slalom eslalom campo pantano embalse desde hasta aguas'.split(' '));
 export const norm = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ł/g, 'l').replace(/đ/g, 'd').replace(/ø/g, 'o').replace(/[^a-z0-9]+/g, ' ').trim();
 
 /** Nombres comparables de un río: «Isarco/Eisack» → ['isarco', 'eisack']; «Naßfelder Ache (Gasteiner Ache)» → dos. */
@@ -54,6 +55,18 @@ export function kmToLine(p, line) {
     best = Math.min(best, Math.hypot(ax + t * dx, ay + t * dy));
   }
   return best;
+}
+/** Km de la línea a que van a menos de tol km de la línea b. */
+export function sharedKm(a, b, tol = 0.25) {
+  let n = 0;
+  for (let i = 1; i < (a || []).length; i++) {
+    const L = km(a[i - 1], a[i]), k = Math.max(1, Math.ceil(L / 0.2));
+    for (let j = 0; j < k; j++) {
+      const t = (j + 0.5) / k, p = [a[i - 1][0] + (a[i][0] - a[i - 1][0]) * t, a[i - 1][1] + (a[i][1] - a[i - 1][1]) * t];
+      if (kmToLine(p, b) <= tol) n += L / k;
+    }
+  }
+  return n;
 }
 export const lineKm = (l) => (l || []).reduce((n, p, i) => (i ? n + km(l[i - 1], p) : 0), 0);
 
@@ -148,14 +161,32 @@ export function relate(s, ours, { path = null } = {}) {
   const T = (list) => list.slice(0, 6).map((o) => ({ id: o.id, row: o.row, name: name(o), map: !!o.map, a: o.start || null, b: o.end || null }));
   const fmt = (d) => (d < 1 ? `${Math.round(d * 1000)} m` : `${d.toFixed(1)} km`);
 
+  // Parte del tramo de RiverMap que cubre el nuestro, y al revés (0–1). Sin trazado se usa la recta, con más margen.
+  const lineOf = (o) => (o.line?.length > 1 ? o.line : [o.start, o.end].filter(Boolean));
+  const cover = (o) => {
+    const l = lineOf(o);
+    if (l.length < 2 || line.length < 2) return null;
+    const tol = o.line?.length > 1 && path?.length > 1 ? 0.25 : OVERLAP;
+    const sk = sharedKm(line, l, tol), ok = sharedKm(l, line, tol);
+    return { km: sk, min: tol === OVERLAP ? 1.5 : 0.6, s: sk / (lineKm(line) || 1), o: ok / (lineKm(l) || 1) };
+  };
+  const ends = (o) => Math.max(o.start ? km(o.start, s.start) : 0, o.end && s.end ? km(o.end, s.end) : 0);
+
   const linked = ours.filter((o) => (o.uuid && o.uuid === s.uuid) || (!o.uuid && o.rmId === s.id));
   if (linked.length) {
-    const far = linked.filter((o) => (o.start && km(o.start, s.start) > CLOSE) || (o.end && s.end && km(o.end, s.end) > CLOSE));
-    const level = far.length || linked.length > 1 || !linked[0].start ? 1 : 0;
-    const notes = far.length ? [`Ya enlazado, pero los extremos no coinciden (${fmt(Math.max(...far.map((o) => Math.max(o.start ? km(o.start, s.start) : 0, o.end && s.end ? km(o.end, s.end) : 0))))})`]
-      : linked.length > 1 ? [`${linked.length} filas enlazan a este tramo: elige la buena`]
-        : [linked[0].start ? 'Ya enlazado y los extremos coinciden' : 'Ya enlazado; nuestra fila no tiene coordenadas para comprobarlo'];
-    return { kind: 'enlazado', action: 'same', targets: T(linked), level, notes };
+    // Las filas repetidas (mismo río y tramo, otros descensos) son una sola ficha en la web: basta con la primera publicada.
+    const seen = new Set();
+    const fit = linked.filter((o) => o.start && (!s.end || o.end) && ends(o) <= CLOSE).sort((a, b) => !!b.web - !!a.web)
+      .filter((o) => { const k = `${norm(o.river)}|${norm(o.section)}`; return !seen.has(k) && seen.add(k); });
+    if (fit.length === 1) return { kind: 'enlazado', action: 'same', targets: T(fit), level: 0,
+      notes: [`Ya enlazado y los extremos coinciden${linked.length > 1 ? ` (hay ${linked.length - 1} ${linked.length === 2 ? 'fila más enlazada' : 'filas más enlazadas'})` : ''}`] };
+    if (fit.length) return { kind: 'enlazado', action: 'same', targets: T(fit), level: 1, notes: [`${fit.length} tramos nuestros enlazan a este y coinciden: elige la buena`] };
+    const near = linked.filter((o) => o.start).sort((a, b) => ends(a) - ends(b));
+    if (!near.length) return { kind: 'enlazado', action: 'same', targets: T(linked), level: 1, notes: ['Ya enlazado; nuestra fila no tiene coordenadas para comprobarlo'] };
+    if (ends(near[0]) <= CLOSE) return { kind: 'enlazado', action: 'same', targets: T(near), level: 1, notes: ['Ya enlazado y el embarque coincide; nuestra fila no tiene desembarque para comparar'] };
+    const c = cover(near[0]);
+    return { kind: 'enlazado', action: 'same', targets: T(near), level: 1,
+      notes: [`Ya enlazado, pero los extremos no coinciden (hasta ${fmt(ends(near[0]))}${c ? `; compartimos el ${Math.round(Math.min(1, c.s) * 100)} % de su recorrido` : ''})`] };
   }
   const placed = ours.filter((o) => o.start).map((o) => {
     const a = km(o.start, s.start), b = o.end && s.end ? km(o.end, s.end) : null;
@@ -171,17 +202,26 @@ export function relate(s, ours, { path = null } = {}) {
   }
   if (both.length && both[0].b !== null) return { kind: 'mismo', action: 'same', targets: T(both.map((y) => y.o)), level: 1, notes: ['Los extremos coinciden, pero el río tiene otro nombre'] };
 
-  const mid = (o) => (o.start && o.end ? [(o.start[0] + o.end[0]) / 2, (o.start[1] + o.end[1]) / 2] : null);
-  const over = placed.filter((x) => x.r && ([x.o.start, x.o.end, mid(x.o)].some((p) => p && kmToLine(p, line) <= OVERLAP)
-    || (x.o.end && [s.start, s.end].some((p) => p && kmToLine(p, [x.o.start, x.o.end]) <= OVERLAP))));
+  // Solape real a lo largo del río. Dos tramos seguidos que solo se tocan en el extremo no cuentan.
+  const over = placed.filter((x) => x.a <= SAME_RIVER_KM * 2).map((x) => ({ ...x, c: x.r || x.a < 5 || x.b < 5 ? cover(x.o) : null }))
+    .filter((x) => x.c && x.c.km > x.c.min && (x.c.s > 0.15 || x.c.o > 0.15) && (x.r || (x.o.line?.length > 1 && path?.length > 1)))
+    .sort((x, y) => (y.c.s + y.c.o) - (x.c.s + x.c.o));
   if (over.length) {
-    // Tramos seguidos: solo se tocan en el extremo (nuestro final = su inicio, o al revés). No es un solape.
-    const joint = (o) => [[o.end, s.start], [o.start, s.end]].some(([p, q]) => p && q && km(p, q) <= OVERLAP);
-    const real = over.filter((x) => !joint(x.o));
-    if (real.length) return { kind: 'variante', action: 'variant', targets: T(real.map((x) => x.o)), level: 1, notes: ['Coincide en parte con un tramo nuestro: puede ser el mismo, una variante o uno distinto'] };
+    const pc = (v) => `${Math.round(Math.min(1, v) * 100)} %`;
+    const x = over[0], same = x.c.s > 0.85 && x.c.o > 0.85;
+    return { kind: same ? 'mismo' : 'variante', action: same ? 'same' : 'variant', targets: T(over.map((y) => y.o)), level: 1,
+      notes: [`${same ? 'Casi el mismo recorrido que' : 'Coincide en parte con'} un tramo nuestro (el ${pc(x.c.s)} del suyo y el ${pc(x.c.o)} del nuestro)${x.r ? '' : ', con otro nombre de río'}`] };
   }
+  const touch = placed.filter((x) => x.r && !x.o.end && kmToLine(x.o.start, line) <= OVERLAP);
+  if (touch.length) return { kind: 'variante', action: 'variant', targets: T(touch.map((x) => x.o)), level: 1, notes: ['Un embarque nuestro sin desembarque cae en este tramo: puede ser el mismo'] };
   const loose = ours.filter((o) => !o.start && sameRiver(o.river, s.river) && (!o.country || !s.countryName || norm(o.country) === norm(s.countryName) || /catalunya|escocia/i.test(o.country)));
-  if (loose.length) return { kind: 'sin-coordenadas', action: 'add', targets: T(loose), level: 1, notes: [`Tenemos ${loose.length} ${loose.length === 1 ? 'fila' : 'filas'} de este río sin coordenadas: puede ser una de ellas`] };
+  if (loose.length) return { kind: 'sin-coordenadas', action: 'add', targets: T(loose), level: 1, notes: [`Tenemos ${loose.length} ${loose.length === 1 ? 'fila' : 'filas'} de este río sin coordenadas: puede ser ${loose.length === 1 ? 'esa' : 'una de ellas'}`] };
+  const words = (v) => new Set(norm(v).split(' ').filter((w) => w.length >= 5 && !GENERIC.has(w) && !riverNames(s.river).join(' ').includes(w)));
+  const mine = words(s.section);
+  // Nombre parecido sin solape: puede ser una coordenada nuestra equivocada. El pueblo donde se unen dos tramos seguidos no cuenta.
+  const alike = placed.filter((x) => x.r && !(x.o.end && s.end && Math.min(km(x.o.end, s.start), km(x.o.start, s.end)) <= OVERLAP && [...words(x.o.section)].filter((w) => mine.has(w)).length < 2)
+    && [...words(x.o.section)].some((w) => mine.has(w)));
+  if (alike.length) return { kind: 'tramo-nuevo', action: 'add', targets: T(alike.map((x) => x.o)), level: 1, notes: ['Tenemos un tramo de este río con un nombre parecido: comprueba que no sea el mismo'] };
   if (placed.some((x) => x.r)) return { kind: 'tramo-nuevo', action: 'add', targets: [], level: 0, notes: ['Tramo nuevo en un río que ya tenemos'] };
   return { kind: 'rio-nuevo', action: 'add', targets: [], level: 0, notes: ['Río nuevo'] };
 }

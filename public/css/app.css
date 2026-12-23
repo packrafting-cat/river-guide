@@ -629,3 +629,14 @@ a.cm-btn { text-decoration: none; }
 .cr-thanks h3 { font-size: 15px; margin: 0 0 6px; }
 .cr-thanks ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .cr-thanks li { overflow-wrap: anywhere; }
+
+/* Tramos importados de RiverMap: cuadrado con su icono (los nuestros son redondos) y borde del color de la dificultad */
+.rm-ico { width: 14px; height: 14px; vertical-align: -2px; border-radius: 3px; }
+.rm-pin { width: 22px; height: 22px; box-sizing: border-box; border: 3px solid #78909c; border-radius: 6px; background: #fff url(/img/fuentes/rivermap.png) center / 14px no-repeat; box-shadow: 0 1px 3px #0006; }
+.rm-pin.ban::after { content: '⛔'; position: absolute; right: -8px; top: -9px; font-size: 12px; line-height: 1; }
+.rm-cluster { background: #fff url(/img/fuentes/rivermap.png) 4px center / 12px no-repeat; border: 2px solid #1f6f8b; border-radius: 9px; box-shadow: 0 1px 4px #0005; }
+.rm-cluster span { display: block; font: 700 12px/30px system-ui, sans-serif; color: #12303d; padding-left: 13px; text-align: center; }
+.rm-pop { font-size: 13.5px; line-height: 1.45; max-height: 60vh; overflow: auto; }
+.rm-pop .rm-tag { display: inline-flex; gap: 5px; align-items: center; background: #e6f1f5; color: #12303d; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+.rm-pop .rm-ban { background: #fdecea; color: #7a1c12; border-left: 4px solid #c62828; padding: 6px 8px; margin: 6px 0; border-radius: 4px; }
+.rm-pop p { margin: 5px 0; }
