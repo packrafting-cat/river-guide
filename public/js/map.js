@@ -657,7 +657,7 @@ function detailHtml(d) {
   const live = hasLiveFlow(d);
   const flow = f && (f.min || f.good || f.max || f.gauge || live) ? `
     <section class="block"><h3>Caudal</h3>
-      ${f.min || f.good || f.max ? `<div class="flow">${f.min ? `<span><small>Mín.</small>${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small>${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small>${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div><p class="note">${f.references?.length ? `Rangos del medidor ${d.rivermap ? "que usa RiverMap" : "propio"}${f.gauge ? " (" + esc(f.gauge) + ")" : ""}; no aplicables a las estaciones orientativas.` : (d.rivermap ? "Rango orientativo de RiverMap." : "Rango orientativo de Packrafting.cat.")}</p>` : ''}
+      ${f.min || f.good || f.max ? `<div class="flow">${f.min ? `<span><small>Mín.</small>${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small>${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small>${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div><p class="note">${f.references?.length ? `Rangos del medidor ${d.rivermap ? "que usa RiverMap" : "propio"}${f.gauge ? " (" + esc(f.gauge) + ")" : ""}; no aplicables a ${d.rivermap ? "la estación oficial de esta ficha" : "las estaciones orientativas"}.` : (d.rivermap ? "Rango orientativo de RiverMap." : "Rango orientativo de Packrafting.cat.")}</p>` : ''}
       ${live ? '<div data-flow-live></div>' : f.gauge ? `<p>Medidor: ${f.gaugeUrl ? `<a href="${esc(f.gaugeUrl)}" target="_blank" rel="noopener">${esc(f.gauge)} ↗</a>` : esc(f.gauge)}</p>` : ''}
     </section>` : '';
   const draft = d.blogState === 'draft';

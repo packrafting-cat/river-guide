@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SOURCES } from '../../functions/_lib/flow-sources.js';
 import { ehyd } from '../../functions/_lib/flow-ehyd.js';
-import { matchGauge, gaugeNote, riverFromLabel } from './rivermap-gauges-match.mjs';
+import { matchGauge, gaugeNote, riverFromLabel, isDirect, DIRECT_NOTE } from './rivermap-gauges-match.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const OUT = path.join(ROOT, 'scripts/rivermap-gauges.json');
@@ -68,7 +68,7 @@ const prev = await readJson('scripts/rivermap-gauges.json', { sections: {} });
 const sections = cands.filter((x) => live.has(x.uuid));
 const stats = {}, result = {}, failed = [];
 for (const [country, [src, load, page]] of Object.entries(CATALOGS)) {
-  const S = (stats[country] = { tramos: 0, conMedidorRiverMap: 0, estaciones: 0, mismoRio: 0, conLectura: 0, enElTramo: 0 });
+  const S = (stats[country] = { tramos: 0, conMedidorRiverMap: 0, estaciones: 0, mismoRio: 0, conLectura: 0, enElTramo: 0, medidoEnElTramo: 0 });
   const mine = sections.filter((x) => x.c === country);
   S.tramos = mine.length; S.conMedidorRiverMap = mine.filter((x) => x.station).length;
   let list;
@@ -95,7 +95,9 @@ for (const [country, [src, load, page]] of Object.entries(CATALOGS)) {
       for (const m of q.m.slice(0, 3)) {
         if (!await check(m.id)) continue;
         S.conLectura++; if (m.where === 'on') S.enElTramo++;
-        result[`rm-${q.x.id}`] = { src, id: m.id, url: m.url, label: m.name, km: m.km, where: m.where, note: gaugeNote(m) };
+        const direct = isDirect({ line: paths[q.x.uuid], km: q.x.km, indirect: q.x.station && q.x.indirect }, m);
+        if (direct) S.medidoEnElTramo++;
+        result[`rm-${q.x.id}`] = { src, id: m.id, url: m.url, label: m.name, km: m.km, where: m.where, ...(direct ? { direct } : {}), note: direct ? DIRECT_NOTE : gaugeNote(m) };
         break;
       }
     }

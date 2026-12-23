@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { matchGauge, nearLine, riverKey, riverFromLabel, gaugeNote } from './external/rivermap-gauges-match.mjs';
+import { isDirect, matchGauge, nearLine, riverKey, riverFromLabel, gaugeNote } from './external/rivermap-gauges-match.mjs';
 import { applyRiverMapGauge, flowStationList, flowAlertList } from './gauges.mjs';
 import { riverMapGraph } from './rivermap-layer.mjs';
 import { mountFlowStatus } from '../public/js/flow-live.js';
@@ -53,5 +53,21 @@ test('aunque la lectura caiga en el rango ideal de RiverMap, no hay semáforo', 
     await mountFlowStatus(root, s);
     assert.match(root.innerHTML, /30/); assert.match(root.innerHTML, /Referencia orientativa/); assert.match(root.innerHTML, /graph\.rivermap\.org/);
     assert.doesNotMatch(root.innerHTML, /fs-row good|fs-dot good|fs-range|fs-pick|Nivel ideal/);
+  } finally { globalThis.fetch = old; }
+});
+
+test('«medido en el tramo» solo si no hay motivo para dudar, y tampoco lleva semáforo', async () => {
+  const s = { line, km: 8, indirect: false }, m = { where: 'on', name: "L'Isère à Aime" };
+  assert.equal(isDirect(s, m), true);
+  for (const [a, b] of [[{ indirect: true }, {}], [{ km: 40 }, {}], [{ km: null }, {}], [{ line: null }, {}], [{}, { where: 'near' }], [{}, { name: 'La Loue [source canal]' }], [{}, { name: 'La Bourne - EDF' }]]) assert.equal(isDirect({ ...s, ...a }, { ...m, ...b }), false);
+  const old = globalThis.fetch, t = Date.now();
+  globalThis.fetch = async () => ({ json: async () => ({ last: { t, tq: t, q: 30, h: null }, series: [[t, 30, null]], source: { staleHours: 6 } }) });
+  try {
+    const x = rm(); applyRiverMapGauge(x, { ...g, direct: true });
+    assert.deepEqual(flowAlertList([x]), []);
+    const root = { innerHTML: '', querySelector: () => null };
+    await mountFlowStatus(root, x);
+    assert.match(root.innerHTML, /Medido en el tramo/);
+    assert.doesNotMatch(root.innerHTML, /orientativa|fs-row good|fs-dot good|fs-range|Nivel ideal/);
   } finally { globalThis.fetch = old; }
 });

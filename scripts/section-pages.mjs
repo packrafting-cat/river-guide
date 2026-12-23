@@ -90,7 +90,7 @@ export function creditsHtml(s) {
   if (ext.length) li.push(`<b>Información enlazada:</b> ${ext.map((id) => src(id)).join(', ')}. Solo enlazamos: el contenido es de cada fuente.`);
   if (s.books?.length) li.push(`<b>Bibliografía:</b> ${s.books.map((b) => `<a href="/libros/#${encodeURIComponent(b.id)}">${esc(b.title)}</a>`).join(', ')}.`);
   if (s.topo) li.push(`<b>Topo:</b> ${src('topos-dirk', 'Topos Dirk©')}, de Dirk Höwing.`);
-  for (const st of [...(s.flow?.stations || []), ...(s.flow?.references || [])]) li.push(`<b>${st.note ? "Caudal · referencia orientativa" : "Caudal"}:</b> ${st.url ? `<a href="${esc(st.url)}" target="_blank" rel="noopener">${esc(st.name || st.src)}</a>` : esc(st.name || st.src)}${st.label ? ` · ${esc(st.label)}` : ''}${lic(st.src) || lic(String(st.src).split('-')[0])}. Valores en tiempo real sin validar.`);
+  for (const st of [...(s.flow?.stations || []), ...(s.flow?.references || [])]) li.push(`<b>${st.note && !st.direct ? "Caudal · referencia orientativa" : "Caudal"}:</b> ${st.url ? `<a href="${esc(st.url)}" target="_blank" rel="noopener">${esc(st.name || st.src)}</a>` : esc(st.name || st.src)}${st.label ? ` · ${esc(st.label)}` : ''}${lic(st.src) || lic(String(st.src).split('-')[0])}. Valores en tiempo real sin validar.`);
   if (s.flow?.min || s.flow?.good || s.flow?.max) li.push(s.rivermap ? '<b>Rangos de caudal:</b> RiverMap.' : '<b>Rangos de caudal:</b> Packrafting.cat y, si se indica, Rivermap.');
   if (s.start) li.push(`<b>Meteo:</b> ${src('open-meteo', 'Open-Meteo')} y ${src('windy', 'Windy')}. <b>Perfil:</b> altitudes del GPS o de Open-Meteo (Copernicus DEM).`);
   li.push('<b>Mapas:</b> © colaboradores de OpenStreetMap (ODbL), OpenTopoMap (CC BY-SA) e imágenes de Esri.');
@@ -339,7 +339,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
 
       <div class="tr-full">
       ${hasFlow ? `<section id="caudal" class="tr-block"><h2>Caudal</h2>
-        ${f.min || f.good || f.max ? `<div class="flow">${f.min ? `<span><small>Mín.</small>${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small>${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small>${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div><p class="note">${f.references?.length ? `Rangos del medidor ${s.rivermap ? "que usa RiverMap" : "propio"}${f.gauge ? " (" + esc(f.gauge) + ")" : ""}; no aplicables a las estaciones orientativas.` : (s.rivermap ? "Rango orientativo de RiverMap." : "Rango orientativo de Packrafting.cat.")}</p>` : ''}
+        ${f.min || f.good || f.max ? `<div class="flow">${f.min ? `<span><small>Mín.</small>${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small>${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small>${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div><p class="note">${f.references?.length ? `Rangos del medidor ${s.rivermap ? "que usa RiverMap" : "propio"}${f.gauge ? " (" + esc(f.gauge) + ")" : ""}; no aplicables a ${s.rivermap ? "la estación oficial de esta ficha" : "las estaciones orientativas"}.` : (s.rivermap ? "Rango orientativo de RiverMap." : "Rango orientativo de Packrafting.cat.")}</p>` : ''}
         ${f.gauge ? `<p>Medidor: ${f.gaugeUrl ? `<a href="${esc(f.gaugeUrl)}" target="_blank" rel="noopener">${esc(f.gauge)} ↗</a>` : esc(f.gauge)}</p>` : ''}
         ${live ? '<div data-flow-live></div>' : ''}
       </section>` : ''}

@@ -38,6 +38,16 @@ export function matchGauge(section, stations) {
   return out.sort((a, b) => (b.where === 'on') - (a.where === 'on') || a.km - b.km);
 }
 
+// Estación en el propio tramo que, aun así, puede no representarlo: embalses, canales, derivaciones o centrales.
+const REGULATED = /barrage|retenue|usine|plan d['’]eau|canal|d[ée]riv|restitution|d[ée]versoir|centrale|\bEDF\b|\bQNR\b|\bCNR\b|kraftwerk|speicher|stausee/i;
+export const DIRECT_MAX_KM = 20;
+/**
+ * ¿Se puede decir que la estación mide el tramo? Solo si está junto a su cauce, el tramo no es muy largo, no hay señales de regulación y
+ * RiverMap no marca su medidor como indirecto. En otro caso queda como orientativa. Nunca implica que valgan los rangos de RiverMap.
+ */
+export const isDirect = (section, m) => m.where === 'on' && section.line?.length > 1 && section.km > 0 && section.km <= DIRECT_MAX_KM && !section.indirect && !REGULATED.test(`${m.name || ''}`);
+export const DIRECT_NOTE = 'Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.';
+
 const PLACE = { on: 'está en este mismo tramo', near: 'está cerca del tramo', up: 'parece estar aguas arriba', down: 'parece estar aguas abajo' };
 export function gaugeNote(m) {
   const n = String(m.km).replace('.', ',');
