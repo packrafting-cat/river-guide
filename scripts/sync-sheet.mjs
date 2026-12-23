@@ -43,7 +43,7 @@ import { suggestArsoGauges } from './gauge-suggest-arso.mjs';
 import { countriesOf } from './countries.mjs';
 import { countryList } from '../public/js/places.js';
 import { riverProfile, profileStats } from '../public/js/profile-clean.js';
-import { gpsSplit as gpsSplitOf, tracksLayerEntry } from './track-split.mjs';
+import { gpsSplit as gpsSplitOf, sectionDuration, tracksLayerEntry } from './track-split.mjs';
 import { writeGradientStats } from './gradients.mjs';
 import { buildSitePages, pendingAnnouncements } from './site-pages.mjs';
 import { syncEvents } from './sync-events.mjs';
@@ -678,7 +678,7 @@ async function main() {
     if (isSlalom(s)) s.slalom = true; // campo de slalom (85): sin desembarque «real»
     s.split = gpsSplit(s);
     s.profile = gpsProfile(s);
-    s.durationEst = s.duration ? null : estimateDuration({ ...s, km: s.split?.river || (!s.track?.loop && s.track?.km) || s.km }, (s.split || !s.track?.loop) && s.profile?.grad > 0 ? s.profile.grad : null, s.split);
+    s.durationEst = sectionDuration(s, trackOf(s));
   }
   await extractVariants(sections, tracks);
   if (rows) await addCommunity(sections);
@@ -1413,6 +1413,11 @@ function gpsProfile(s) {
 }
 
 /** Rutas circulares y con aproximación (93): reparto del GPX entre el río y la parte en tierra (ver track-split.mjs). */
+/** Track publicado del tramo, o null. */
+function trackOf(s) {
+  if (!s.track) return null;
+  try { return JSON.parse(readFileSync(path.join(TRACKS, `${s.id}.json`), 'utf8')); } catch { return null; }
+}
 function gpsSplit(s) {
   if (!s.track || s.kind !== 'river' || s.slalom) return null;
   try { return gpsSplitOf(s, JSON.parse(readFileSync(path.join(TRACKS, `${s.id}.json`), 'utf8'))); } catch { return null; }
