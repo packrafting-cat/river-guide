@@ -26,14 +26,19 @@ export function popupHtml(s, source) {
     ${s.va ? `<p><a href="/?t=${encodeURIComponent(s.va)}">Ver el tramo de la guía del que es variante</a></p>` : ''}
     <p><a href="${nav(s.p)}" target="_blank" rel="noopener">Ir al embarque</a>${s.e ? ` · <a href="${nav(s.e)}" target="_blank" rel="noopener">Ir al desembarque</a>` : ''}</p>
     <p><a href="https://rivermap.org/map/?inf=${s.rm}" target="_blank" rel="noopener"><b>Ver en RiverMap ↗</b></a></p>
-    <small>Fuente: <a href="${esc(source?.url || 'https://rivermap.org/')}" target="_blank" rel="noopener">RiverMap</a>, Riverzone y Jonathan Riddell · <a href="${esc(source?.licenseUrl || 'https://opendatacommons.org/licenses/odbl/1-0/')}" target="_blank" rel="noopener">ODbL</a>${s.l ? ' · trazado © OpenStreetMap' : ''}</small></div>`;
+    <small>Fuente: <a href="${esc(source?.url || 'https://rivermap.org/')}" target="_blank" rel="noopener">RiverMap</a>, Riverzone y Jonathan Riddell · <a href="${esc(source?.licenseUrl || 'https://opendatacommons.org/licenses/odbl/1-0/')}" target="_blank" rel="noopener">ODbL</a> · trazado © OpenStreetMap</small></div>`;
 }
+/** Trazados de los tramos que aún no han pasado por la hoja: se piden al abrir la primera ficha. */
+let paths = null;
+const trackOf = async (uuid) => { paths ||= fetch('/data/rivermap-trazados.json').then((r) => r.json()).then((j) => j.paths || {}).catch(() => ({})); return (await paths)[uuid]; };
 /** Marcador cuadrado con el icono de RiverMap; al abrirlo se dibuja su trazado en la capa. */
 export function riverMapMarker(L, s, { source, layer }) {
   const m = L.marker(s.p, { icon: L.divIcon({ className: '', html: `<div class="rm-pin${s.ban ? ' ban' : ''}" style="border-color:${colorFor(s)}"></div>`, iconSize: [22, 22] }), title: `${s.r} · ${s.s} (RiverMap)`, alt: `RiverMap: ${s.r}` });
   m.bindPopup(() => popupHtml(s, source), { maxWidth: 300, maxHeight: Math.max(220, innerHeight - 330), autoPanPaddingTopLeft: [10, 125], autoPanPaddingBottomRight: [10, 60] });
   let line = null;
-  m.on('popupopen', () => {
+  m.on('popupopen', async () => {
+    if (!s.l && !line) s.l = (await trackOf(s.uuid)) || null;
+    if (!m.isPopupOpen()) return;
     const pts = s.l || (s.e ? [s.p, s.e] : null);
     if (pts && !line) line = L.polyline(pts, { color: colorFor(s), weight: 5, opacity: 0.9, dashArray: s.l ? null : '4 7' });
     if (line) layer.addLayer(line);

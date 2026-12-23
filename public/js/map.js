@@ -11,7 +11,7 @@ import { communityBar, communityBlock, supportBlock, bindCommunity } from './com
 import { hit } from './hit.js';
 import { engagementHtml } from './engagement.js?v=1';
 import { basinHtml } from './basins.js?v=2';
-import { riverMapMarker, searchKey } from './rivermap-layer.js?v=1';
+import { riverMapMarker, searchKey } from './rivermap-layer.js?v=2';
 import { placePath, countryList, regionIsCountry } from './places.js';
 import { FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=5';
 
@@ -220,8 +220,11 @@ const rmTracks = L.layerGroup().addTo(riverMapLayer);
 let rmAll = null;
 async function ensureRiverMap() {
   if (rmAll) return;
-  const d = await fetch('/data/rivermap.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  rmAll = (d?.sections || []).map((s) => ({ ...s, _q: searchKey(s), m: riverMapMarker(L, s, { source: d.source, layer: rmTracks }) }));
+  // Lo que ya está en la hoja manda; lo recién validado en /admin/rivermap/ se añade mientras no haya pasado por ella.
+  const get = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const [file, fresh] = await Promise.all([get('/data/rivermap.json'), get('/api/rivermap/capa')]);
+  const d = { source: file?.source || fresh?.source }, known = new Set([...(file?.sections || []).map((s) => s.uuid), ...(file?.off || [])]);
+  rmAll = [...(file?.sections || []), ...(fresh?.sections || []).filter((s) => !known.has(s.uuid))].map((s) => ({ ...s, _q: searchKey(s), m: riverMapMarker(L, s, { source: d.source, layer: rmTracks }) }));
 }
 /** Filtros que tienen sentido para RiverMap. Los de datos propios (artículo, valoración, región…) los dejan fuera. */
 function rmFiltered() {
