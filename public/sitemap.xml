@@ -551,56 +551,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/material/"/>
   </url>
   <url>
-    <loc>https://kayak-whitewater-river-guide.packrafting.cat/eventos/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/eventos/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/eventos/"/>
-    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/eventos/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/eventos/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/eventos/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/eventos/"/>
-  </url>
-  <url>
-    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/eventos/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/eventos/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/eventos/"/>
-    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/eventos/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/eventos/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/eventos/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/eventos/"/>
-  </url>
-  <url>
-    <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/eventos/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/eventos/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/eventos/"/>
-    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/eventos/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/eventos/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/eventos/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/eventos/"/>
-  </url>
-  <url>
-    <loc>https://kayak-whitewater-river-guide.packrafting.cat/fr/eventos/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/eventos/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/eventos/"/>
-    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/eventos/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/eventos/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/eventos/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/eventos/"/>
-  </url>
-  <url>
-    <loc>https://kayak-whitewater-river-guide.packrafting.cat/it/eventos/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/eventos/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/eventos/"/>
-    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/eventos/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/eventos/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/eventos/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/eventos/"/>
-  </url>
-  <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/colaboradores/</loc>
     <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/colaboradores/"/>
@@ -19599,6 +19549,141 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/suiza-francia/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/suiza-francia/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/suiza-francia/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/paises/chequia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/chequia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/chequia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/chequia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/chequia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/chequia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/chequia/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/chequia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/chequia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/chequia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/chequia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/chequia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/chequia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/chequia/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/chequia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/chequia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/chequia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/chequia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/chequia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/chequia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/chequia/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/chequia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/chequia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/chequia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/chequia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/chequia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/chequia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/chequia/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/it/paises/chequia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/chequia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/chequia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/chequia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/chequia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/chequia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/chequia/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/paises/eslovaquia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/eslovaquia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/eslovaquia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/eslovaquia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/eslovaquia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/eslovaquia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/eslovaquia/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/eslovaquia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/eslovaquia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/eslovaquia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/eslovaquia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/eslovaquia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/eslovaquia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/eslovaquia/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/eslovaquia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/eslovaquia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/eslovaquia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/eslovaquia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/eslovaquia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/eslovaquia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/eslovaquia/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/eslovaquia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/eslovaquia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/eslovaquia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/eslovaquia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/eslovaquia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/eslovaquia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/eslovaquia/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/it/paises/eslovaquia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/eslovaquia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/eslovaquia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/eslovaquia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/eslovaquia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/eslovaquia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/eslovaquia/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/paises/polonia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/polonia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/polonia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/polonia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/polonia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/polonia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/polonia/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/polonia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/polonia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/polonia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/polonia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/polonia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/polonia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/polonia/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/polonia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/polonia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/polonia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/polonia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/polonia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/polonia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/polonia/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/polonia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/polonia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/polonia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/polonia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/polonia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/polonia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/polonia/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/it/paises/polonia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/polonia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/polonia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/polonia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/polonia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/polonia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/polonia/"/>
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/rios/sella/descenso-internacional-del-sella/</loc>

@@ -1,17 +1,17 @@
 {
- "pages": 4259,
- "missing": 3320,
+ "pages": 4262,
+ "missing": 3452,
  "list": [
   {
    "t": "RiverMap",
-   "pages": 2723,
+   "pages": 2730,
    "langs": [
     "en",
     "ca",
     "fr",
     "it"
    ],
-   "example": "/rios/aare/aareschlucht-rm109/"
+   "example": "/guia/"
   },
   {
    "t": "Lat / Lon",
@@ -47,18 +47,18 @@
    "example": "/rios/aare/aareschlucht-rm109/"
   },
   {
-   "t": ", con datos de Riverzone y Jonathan Riddell, con licencia",
-   "pages": 1717,
+   "t": "ODbL 1.0",
+   "pages": 1724,
    "langs": [
     "en",
     "ca",
     "fr",
     "it"
    ],
-   "example": "/rios/aare/aareschlucht-rm109/"
+   "example": "/guia/"
   },
   {
-   "t": "ODbL 1.0",
+   "t": ", con datos de Riverzone y Jonathan Riddell, con licencia",
    "pages": 1717,
    "langs": [
     "en",
@@ -202,14 +202,14 @@
   },
   {
    "t": "Chequia",
-   "pages": 101,
+   "pages": 103,
    "langs": [
     "en",
     "ca",
     "fr",
     "it"
    ],
-   "example": "/rios/blanice/blazejovice-repesin-rm1540/"
+   "example": "/paises/chequia/"
   },
   {
    "t": "Rivières nature en France",
@@ -301,14 +301,14 @@
   },
   {
    "t": "Eslovaquia",
-   "pages": 58,
+   "pages": 60,
    "langs": [
     "en",
     "ca",
     "fr",
     "it"
    ],
-   "example": "/rios/bela/"
+   "example": "/paises/eslovaquia/"
   },
   {
    "t": "Jules Galende",
@@ -498,6 +498,17 @@
    "example": "/libros/"
   },
   {
+   "t": "Polonia",
+   "pages": 26,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/paises/"
+  },
+  {
    "t": "Andrés Sio González",
    "pages": 26,
    "langs": [
@@ -573,17 +584,6 @@
     "it"
    ],
    "example": "/rios/ara/broto-fiscal/"
-  },
-  {
-   "t": "Polonia",
-   "pages": 24,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/bia-a-wise-ka/"
   },
   {
    "t": "Peter Knowles y Pete Bandtock",
@@ -1202,6 +1202,17 @@
    "example": "/cuencas/ebro/"
   },
   {
+   "t": "Standard",
+   "pages": 12,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/paises/polonia/"
+  },
+  {
    "t": "Rivermap · Lower",
    "pages": 12,
    "langs": [
@@ -1420,17 +1431,6 @@
     "it"
    ],
    "example": "/rios/almond/"
-  },
-  {
-   "t": "Standard",
-   "pages": 11,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/bialka/"
   },
   {
    "t": "Rowild PlayList Galicia Packraft Tour",

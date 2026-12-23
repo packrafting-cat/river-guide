@@ -58,16 +58,27 @@
     <div class="wrap">
       <p class="eyebrow">The River Guide by Packrafting.cat</p>
       <h1>Índice de tramos</h1>
-      <p class="lead">544 tramos de 204 ríos. Ordénalos y agrúpalos como quieras; pulsa un tramo para abrir su ficha en el mapa.</p>
+      <p class="lead">544 tramos de 204 ríos. Ordénalos y agrúpalos como quieras; pulsa un tramo para abrir su ficha en el mapa. <span>Además, 1.717 tramos importados de RiverMap.</span></p>
       <label class="idx-search"><span class="sr">Buscar</span>
         <input type="search" id="idx-q" placeholder="Filtra por río, tramo, región, grado…" autocomplete="off">
-        <output id="idx-n">544 tramos</output>
+        <output id="idx-n">2.261 tramos</output>
       </label>
       <label class="idx-cp" hidden>Con <select id="idx-cp"><option value="">cualquier compañero</option></select></label>
     </div>
   </section>
   <main class="wrap idx">
     <div class="idx-tools" id="idx-tools">
+      <label>Fuente
+        <select id="idx-src">
+          <option value="">Guía + RiverMap</option>
+          <option value="guia">Guía de Packrafting.cat</option>
+          <option value="rivermap">Solo RiverMap</option>
+        </select>
+      </label>
+      <label>País
+        <select id="idx-pais"><option value="">Todos</option></select>
+      </label>
+      <button type="button" class="btn idx-more" id="idx-more" aria-expanded="false" aria-controls="idx-tools">Más filtros y orden</button>
       <label>Ordenar por
         <select id="idx-sort">
           <option value="rio">Río (A–Z)</option>
@@ -136,6 +147,7 @@
         </select>
       </label>
     </div>
+    <p class="note rm-credit"><span>Los tramos con el icono de RiverMap no los hemos comprobado en el río. Datos:</span> <a href="https://rivermap.org/" target="_blank" rel="noopener">RiverMap</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>)</p>
     <div id="idx-list">
     <nav class="az" aria-label="Índice alfabético"><a href="#l-A">A</a><a href="#l-B">B</a><a href="#l-C">C</a><a href="#l-D">D</a><a href="#l-E">E</a><a href="#l-F">F</a><a href="#l-G">G</a><a href="#l-H">H</a><a href="#l-I">I</a><a href="#l-J">J</a><a href="#l-K">K</a><a href="#l-L">L</a><a href="#l-M">M</a><a href="#l-N">N</a><a href="#l-O">O</a><a href="#l-P">P</a><a href="#l-R">R</a><a href="#l-S">S</a><a href="#l-T">T</a><a href="#l-U">U</a><a href="#l-V">V</a><a href="#l-W">W</a><a href="#l-Z">Z</a></nav>
     <section class="az-group" id="l-A" data-group>

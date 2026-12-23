@@ -88,7 +88,10 @@
     "rivermap": "https://rivermap.org/map/?inf=5181",
     "rivermapGauge": "https://graph.rivermap.org/calibration/75ab0bd4-6ae9-41a7-86dc-31696b11bf3d.H"
   },
-  "countries": null,
+  "countries": [
+    "Reino Unido",
+    "Escocia"
+  ],
   "split": null,
   "profile": null,
   "points": [],
