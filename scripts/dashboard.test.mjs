@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {aggregate, eventFilter, catalogFilter, ranking, quality, descents} from '../public/js/dashboard-model.js';
+import {aggregate, eventFilter, catalogFilter, ranking, quality, descents, competitors} from '../public/js/dashboard-model.js';
 import {buildDashboardQuality} from './dashboard-quality.mjs';
 const read=n=>JSON.parse(readFileSync(new URL('../public/data/'+n+'.json',import.meta.url)));
 const profiles=[{id:'owner',owner:1,socio:true},{id:'a',socio:true},{id:'b',role:'destacado'}];
@@ -17,6 +17,11 @@ test('un registro colectivo cuenta una vez y no se atribuye al titular',()=>{
  assert.equal(eventFilter(events,index,profiles,{person:'owner'}).filter(x=>x.cm).length,0);
  assert.equal(eventFilter(events,index,profiles,{group:'contributors'}).length,1);
  assert.equal(eventFilter(events,index,profiles,{person:'a'}).length,2);
+});
+test('quien administra la guía no sale en los rankings de personas, pero suma en los totales',()=>{
+ const active=events.filter(e=>!e.v);
+ assert.deepEqual(ranking(active,e=>competitors(e,profiles),descents),[['a',3],['b',1]]);
+ assert.equal(aggregate(index,events,profiles).descents,4);
 });
 test('territorios solapados no duplican el total y filtros combinados',()=>{
  assert.equal(catalogFilter(index,{country:'Catalunya',basin:'Ter'}).length,1);
