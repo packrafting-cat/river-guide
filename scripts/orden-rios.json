@@ -1,0 +1,14 @@
+{
+  "_info": "Correcciones a mano del orden de los tramos (de la fuente a la desembocadura), que calcula scripts/river-order.mjs. Las claves son el río tal como sale en su dirección (/rios/<río>/). «distintos»: ríos distintos que se llaman igual, con los km a partir de los que dos tramos se consideran de otro río; se ordena cada uno por su lado. «orden»: ids en el orden correcto; basta con los que salen mal, y ocupan entre ellos los puestos que ya tenían.",
+  "distintos": {
+    "arno": 60, "avon": 20, "bes": 60, "biela": 60, "blackwater": 60, "dee": 60, "garry": 60, "ill": 60,
+    "landwasser": 60, "murg": 60, "north-esk": 60, "rotbach": 60, "rothbach": 60, "schwarzwasser": 60
+  },
+  "orden": {
+    "drome": ["drome-de-die-a-salhans-t2-drome-die-pontaix-saillans-ii-iii", "drome-de-die-a-salhans-trainrafting", "drome-t3-drome-saillans-aouste-sur-sye-clase-ii"],
+    "ebro": ["ebro-xerta-tortosa", "ebro-tortosa-illa-dels-bous-campredo", "ebro-tortosa-amposta", "ebro-club-de-rem-a-pont-del-tren-sobre-l-ebre-parc-de-la-pedrera"],
+    "nive-irrobi": ["nive-irrobi-st-jean-pied-de-port-a-puente-de-noblia", "nive-irrobi-puente-de-noblia-paso-de-roland-campo-eslalom-itxassou", "nive-irrobi-stade-d-eaux-vives-itxassou"],
+    "segre": ["segre-camp-eslalom-seu-urgell", "segre-tx-prop-seu-urgell"],
+    "ubaye": ["ubaye-t0-gorges-de-st-paul", "ubaye-t1-ubaye-sortie-des-gorges-de-st-paul-jausiers"]
+  }
+}

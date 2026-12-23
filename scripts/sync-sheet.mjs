@@ -47,7 +47,8 @@ import { gpsSplit as gpsSplitOf, sectionDuration, tracksLayerEntry } from './tra
 import { writeGradientStats } from './gradients.mjs';
 import { buildSitePages, pendingAnnouncements } from './site-pages.mjs';
 import { syncEvents } from './sync-events.mjs';
-import { pagePath, descentKey } from './section-pages.mjs';
+import { pagePath, descentKey, riverSlug } from './section-pages.mjs';
+import { buildRiverOrder } from './river-order.mjs';
 import { estimateDuration, cleanTransport, cleanExtra } from '../public/js/tramo-info.js';
 import { basinName } from '../public/js/basins.js';
 import { riverMapLink } from '../public/js/rivermap-enlace.js';
@@ -681,6 +682,7 @@ async function main() {
   if (rows) await writeExtras(sections);
   if (rows) await writeExternalLayers();
   const imported = await riverMapSections(rows);
+  await buildRiverOrder([...sections, ...imported], { root: ROOT, keyOf: riverSlug });
   await writeAll(sections, prevMeta, sourceModified, metaFile);
   await writeIfChanged(path.join(OUT, 'dashboard-quality.json'), buildDashboardQuality(sections));
   await writeIfChanged(path.join(OUT, 'dashboard-rivermap-quality.json'), buildImportedDashboardQuality(imported));

@@ -92,6 +92,10 @@ Pruebas: `node --test scripts/auth.test.mjs`.
 
 **Medidor de cada rango**: un rango solo vale en su medidor. `scripts/rivermap-stations.json` dice qué estación usa cada rango de RiverMap y `scripts/range-gauge.mjs` la pone delante de la de la hoja, que sigue visible sin color. Si no se puede leer, el rango no se usa. El registro de la sincronización lista los cambios y los que faltan por comprobar: para añadir uno, abre `https://graph.rivermap.org/calibration/<UUID>` y copia su estación. Pruebas: `node --test scripts/range-gauge.test.mjs`.
 
+## Orden de los tramos de un río
+
+Las listas de tramos de un río van de la fuente a la desembocadura. Lo calcula `scripts/river-order.mjs` en cada sincronización: manda la posición sobre un trazado del mismo río y, si no lo hay, la altitud del embarque ([Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), guardada en `data-cache/altitudes.json` para no pedirla dos veces). El resultado queda en `public/data/orden-rios.json`. Si un río sale mal, primero mira el embarque en la hoja; si está bien, fija el orden en `scripts/orden-rios.json`, donde también están los ríos distintos que se llaman igual. Pruebas: `node --test scripts/river-order.test.mjs`.
+
 ## Resumen diario de lo pendiente
 
 Una vez al día, desde las 8 de Madrid, los dispositivos con «Avisos en este dispositivo» activado en `/admin/comunidad/` reciben cuántas cosas esperan revisión y desde cuándo. Si no hay nada, no se envía. Lo decide `functions/_lib/digest.js` cuando alguien llama a `POST /api/push/digest`: lo hacen `flow-collect.yml`, `sync-data.yml` y el Worker `flow-cron`. Sin el Worker activado, la hora depende de GitHub y puede retrasarse. Pruebas: `node --test scripts/digest.test.mjs`.

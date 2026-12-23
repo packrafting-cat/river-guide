@@ -9,6 +9,7 @@ import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { riverSlug } from './section-pages.mjs';
+import { compareSections } from './river-order.mjs';
 import { TITLE as DR_TITLE, LEAD as DR_LEAD, DESC as DR_DESC, dropsBody } from './drops-page.mjs';
 import { TITLE as PRV_TITLE, LEAD as PRV_LEAD, DESC as PRV_DESC, privacyMain } from './privacy-page.mjs';
 import { countRivers, countryList } from '../public/js/places.js';
@@ -51,7 +52,7 @@ async function template(publicDir, which) {
     .replace(' aria-current="page"', '')
     .replace(`href="/${which}/"`, `href="/${which}/" aria-current="page"`);
   const foot = html.slice(html.indexOf('<footer'));
-  return { head, foot: foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/indice.js?v=7"></script>') };
+  return { head, foot: foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/indice.js?v=8"></script>') };
 }
 
 function meta(head, { title, desc, url }) {
@@ -192,7 +193,7 @@ function riversPage(rivers, total, t, site, imported) {
       <div class="rivers">${rivers.filter((r) => r.letter === L).map((r) => `
         <details class="river" data-cs="${esc(r.places.join('|'))}" data-r="${esc(norm(r.name))}" data-v="${avgRating(r.list, 'rating')}" data-ps="${avgRating(r.list, 'ratingScenery')}" data-ww="${avgRating(r.list, 'ratingWW')}" data-q="${esc(norm([r.name, ...r.places, ...r.list.map((s) => s.section)].join(' ')))}"${(() => { const cp = [...new Set(r.list.flatMap((s) => s.companions || []))]; return cp.length ? ` data-cp="${esc(cp.join(' '))}"` : ''; })()}>
           <summary><b>${esc(r.name)}</b><small>${esc(r.places.join(' · '))}</small><span>${r.list.length} ${r.list.length === 1 ? 'tramo' : 'tramos'}${r.km ? ` · ${fmtKm(r.km)} km` : ''}</span></summary>
-          <ul>${r.list.map((s) => `<li><a href="${tLink(s)}">${thumb(s)}${badge(s)}<span>${esc(s.section)}${s.km ? ` <small>${fmtKm(s.km)} km</small>` : ''}</span>${blogMark(s)}</a></li>`).join('')}</ul>
+          <ul>${r.list.map((s) => `<li data-id="${esc(s.id)}"><a href="${tLink(s)}">${thumb(s)}${badge(s)}<span>${esc(s.section)}${s.km ? ` <small>${fmtKm(s.km)} km</small>` : ''}</span>${blogMark(s)}</a></li>`).join('')}</ul>
           <p class="river-links"><a class="river-map" href="/rios/${r.slug}/">Página del río ${esc(r.name)} →</a><a class="river-map" href="/?${new URLSearchParams({ q: r.name })}">Verlo en el mapa →</a></p>
         </details>`).join('')}
       </div>
@@ -210,7 +211,7 @@ function sectionsPage(list, rivers, t, site, imported) {
   const body = letters.map((L) => `<section class="az-group" id="l-${L}" data-group>
       <h2>${L}</h2>
       <ol class="sections">${list.filter((s) => letterOf(s.river) === L).map((s) => `
-        <li data-id="${esc(s.id)}" data-q="${esc(norm([s.river, s.section, s.region, ...new Set([s.country, ...(s.countries || [])]), s.putIn, s.takeOut, s.grade].join(' ')))}" data-r="${esc(norm(`${s.river} ${s.section || ''}`))}" data-gx="${s.flatwater ? 0.5 : s.gmax || ''}" data-gn="${s.gmin || ''}" data-km="${s.km || ''}" data-v="${s.rating || ''}" data-ps="${s.ratingScenery || ''}" data-ww="${s.ratingWW || ''}" data-c="${esc(s.country || '')}"${s.countries ? ` data-cs="${esc(countryList(s.country, s.countries).join('|'))}"` : ''} data-rg="${esc(s.region || '')}" data-b="${s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0}" data-img="${hasImg(s) ? 1 : 0}"${s.companions?.length ? ` data-cp="${esc(s.companions.join(' '))}"` : ''}><a class="card" href="${tLink(s)}" title="${esc(`${s.river} · ${s.section}`)}">${thumb(s)}<span class="cb"><span class="nm"><b>${esc(s.river)}</b> · ${esc(s.section)}</span><small>${esc([place(s), s.km && `${fmtKm(s.km)} km`].filter(Boolean).join(' · '))}</small><span class="tags">${badge(s)}${s.highlights ? `<span class="hz" title="${esc(`Rápidos y peligros: ${s.highlights.length > 280 ? s.highlights.slice(0, 277) + '…' : s.highlights}`)}">⚠️</span>` : ''}${blogMark(s)}</span></span></a></li>`).join('')}
+        <li data-id="${esc(s.id)}" data-rn="${esc(norm(s.river))}" data-q="${esc(norm([s.river, s.section, s.region, ...new Set([s.country, ...(s.countries || [])]), s.putIn, s.takeOut, s.grade].join(' ')))}" data-r="${esc(norm(`${s.river} ${s.section || ''}`))}" data-gx="${s.flatwater ? 0.5 : s.gmax || ''}" data-gn="${s.gmin || ''}" data-km="${s.km || ''}" data-v="${s.rating || ''}" data-ps="${s.ratingScenery || ''}" data-ww="${s.ratingWW || ''}" data-c="${esc(s.country || '')}"${s.countries ? ` data-cs="${esc(countryList(s.country, s.countries).join('|'))}"` : ''} data-rg="${esc(s.region || '')}" data-b="${s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0}" data-img="${hasImg(s) ? 1 : 0}"${s.companions?.length ? ` data-cp="${esc(s.companions.join(' '))}"` : ''}><a class="card" href="${tLink(s)}" title="${esc(`${s.river} · ${s.section}`)}">${thumb(s)}<span class="cb"><span class="nm"><b>${esc(s.river)}</b> · ${esc(s.section)}</span><small>${esc([place(s), s.km && `${fmtKm(s.km)} km`].filter(Boolean).join(' · '))}</small><span class="tags">${badge(s)}${s.highlights ? `<span class="hz" title="${esc(`Rápidos y peligros: ${s.highlights.length > 280 ? s.highlights.slice(0, 277) + '…' : s.highlights}`)}">⚠️</span>` : ''}${blogMark(s)}</span></span></a></li>`).join('')}
       </ol>
     </section>`).join('\n');
   return meta(t.head, {
@@ -747,7 +748,7 @@ export async function challengePage(publicDir, site) {
 
 /** /gotas/: las reglas. Se llega desde Mi guía. */
 export async function dropsPage(publicDir, site) {
-  return shellPage(await template(publicDir, 'gotas'), site, { path: 'gotas', title: DR_TITLE, desc: DR_DESC, h1: DR_TITLE, lead: DR_LEAD, body: dropsBody(), script: '/js/indice.js?v=7' })
+  return shellPage(await template(publicDir, 'gotas'), site, { path: 'gotas', title: DR_TITLE, desc: DR_DESC, h1: DR_TITLE, lead: DR_LEAD, body: dropsBody(), script: '/js/indice.js?v=8' })
     .replace('\n  <meta name="robots" content="noindex">', '').replace('<main class="wrap idx">', '<main class="wrap idx prv">').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=3">\n</head>');
 }
 
@@ -793,7 +794,7 @@ let publicDirG = 'public';
 export async function buildIndexPages(sections, { publicDir, site, writeIfChanged, imported = [] }) {
   publicDirG = publicDir;
   const list = sections.filter((s) => s.verified && s.river)
-    .sort((a, b) => coll.compare(a.river, b.river) || coll.compare(a.section || '', b.section || ''));
+    .sort((a, b) => coll.compare(a.river, b.river) || compareSections(a, b));
   const byRiver = new Map();
   for (const s of list) {
     const key = norm(s.river).trim();
