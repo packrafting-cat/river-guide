@@ -21,6 +21,22 @@
   "duration": null,
   "transport": null,
   "extra": null,
+  "author": {
+    "name": "Dirk Howing",
+    "id": "dirk-howing",
+    "avatar": null
+  },
+  "reviewed": {
+    "people": [
+      {
+        "name": "Sergi Tur",
+        "org": "Packrafting.cat",
+        "id": "sergi-tur"
+      }
+    ],
+    "anon": 0,
+    "date": "2026-12-23"
+  },
   "topo": {
     "name": "Gave de Pau",
     "url": null
@@ -41,7 +57,7 @@
   "wikilocId": null,
   "gpxId": null,
   "flatwater": false,
-  "verified": false,
+  "verified": true,
   "done": false,
   "blogState": null,
   "source": {

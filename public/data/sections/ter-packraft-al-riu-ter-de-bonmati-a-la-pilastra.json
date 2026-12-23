@@ -22,9 +22,20 @@
   "transport": "Dos coches",
   "extra": null,
   "author": {
-    "name": "Sergi Tur",
-    "org": "Packrafting.cat",
-    "id": "sergi-tur"
+    "name": "Dirk Howing",
+    "id": "dirk-howing",
+    "avatar": null
+  },
+  "reviewed": {
+    "people": [
+      {
+        "name": "Sergi Tur",
+        "org": "Packrafting.cat",
+        "id": "sergi-tur"
+      }
+    ],
+    "anon": 0,
+    "date": "2026-12-23"
   },
   "topo": {
     "name": "El Ter",
@@ -46,7 +57,7 @@
   "wikilocId": null,
   "gpxId": null,
   "flatwater": false,
-  "verified": false,
+  "verified": true,
   "done": true,
   "blogState": "published",
   "source": {
