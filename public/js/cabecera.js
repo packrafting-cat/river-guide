@@ -90,6 +90,18 @@ function signDialog() {
   document.body.append(d); d.showModal(); $('[data-login]').focus();
 }
 
+// Iconos del menú de la cuenta: libro con marcapáginas y rueda dentada, con el color del texto (también en modo oscuro).
+const ICONS = {
+  guide: 'M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20M10 2v8l3-2.5L16 10V2',
+  cog: 'M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
+};
+function icon(d) {
+  const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), path = document.createElementNS(ns, 'path');
+  for (const [k, v] of Object.entries({ viewBox: '0 0 24 24', width: 20, height: 20, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) svg.setAttribute(k, v);
+  svg.style.flex = 'none'; path.setAttribute('d', d); svg.append(path);
+  return svg;
+}
+
 let box, bar;
 const shut = (focus) => {
   const b = box?.querySelector('[aria-expanded="true"]');
@@ -125,7 +137,7 @@ function paint() {
   const n = el('b', '', name); n.translate = false; who.append(el('span', '', 'Has entrado como'), ' ', n);
   const link = (text, href, cls) => { const a = el('a', cls, text); a.href = window.rgPath?.(href) || href; if (location.pathname === a.pathname) a.setAttribute('aria-current', 'page'); return a; };
   const mine = el('div', 'acct-two'), more = el('div', 'acct-two acct-more-links');
-  mine.append(link('Mi guía', '/mi/'), link('Ajustes', '/ajustes/'));
+  mine.append(...[['Mi guía', '/mi/', ICONS.guide], ['Ajustes', '/ajustes/', ICONS.cog]].map(([t, h, d]) => { const x = link(t, h); x.prepend(icon(d)); x.style.gap = '8px'; return x; }));
   more.setAttribute('role', 'group'); more.setAttribute('aria-label', 'Más apartados');
   // Lo que no está en el menú principal.
   more.append(...[['Estadísticas', '/estadisticas/'], ['Compañeros', '/companeros/'], ['Podios', '/podios/'], ['Gotas y regalos', '/gotas/'], ['Material', '/material/'], ['Compras conjuntas', '/compras/']].map(([t, h]) => link(t, h)));
