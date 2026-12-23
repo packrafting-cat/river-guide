@@ -820,6 +820,7 @@ async function select(id, { fly = true, first = false } = {}) {
     if (rmLinks[id] && !d.links?.rivermap) d.links = { ...d.links, rivermap: riverMapUrl(rmLinks[id]) };
     else if (d.links?.rivermap) d.links = { ...d.links, rivermap: riverMapLink(d.links.rivermap) };
     body.innerHTML = detailHtml(d);
+    $('#detail-name').innerHTML = `${esc(d.river)} <span>· ${esc(d.section)}</span>`;
     // 52 · Rápidos, peligros y otros puntos en el mapa (solo los situados).
     for (const p of (d.points || []).filter((x) => x.lat != null && /hazard|rapid|weir|portage/.test(x.type))) {
       const [ico, lab] = POINT_TYPE[p.type] || POINT_TYPE.info;
@@ -905,6 +906,7 @@ function hideDetail() {
   document.title = 'Mapa · The River Guide by Packrafting.cat';
 }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#detail').hidden) closeDetail(); });
+$('#detail').addEventListener('scroll', (e) => e.target.classList.toggle('is-scrolled', e.target.scrollTop > 150), { passive: true });
 // «Adelante» vuelve a abrir la ficha; al volver atrás, la dirección recupera los filtros de ahora.
 document.addEventListener('rg:adelante', () => {
   const id = new URLSearchParams(location.search).get('t');

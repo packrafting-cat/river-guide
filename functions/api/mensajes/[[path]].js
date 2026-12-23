@@ -15,6 +15,7 @@
  *   POST   /api/mensajes/leidos  → { ids, endpoint?, cid? } los apunta como leídos (números: generales; «a…»: personales)
  * Salvo la lista pública y lo leído de cada uno, todo necesita la zona «mensajes» (_lib/auth.js).
  */
+import { rewardPush, seenDay } from '../../_lib/activity.js';
 import { allowed, deny, whoami } from '../../_lib/auth.js';
 import { browserId } from '../../_lib/accounts.js';
 import { PUSH_KINDS, deviceId, markSeen, mine } from '../../_lib/avisos.js';
@@ -123,6 +124,8 @@ export async function onRequest({ request, env, params, waitUntil }) {
     if (key === 'mios') {
       // Con cuenta, lo de los tramos seguidos en este dispositivo pasa a verse en todos los suyos.
       if (endpoint) await db.prepare('UPDATE subs SET uid = ?1 WHERE endpoint = ?2 AND uid IS NOT ?1').bind(uid, endpoint).run();
+      // La campana pregunta en cada visita: sirve para saber que hoy ha entrado, y para quien activó los push antes de tener cuenta.
+      if (uid) await Promise.all([seenDay(db, uid), rewardPush(db, who, endpoint)]).catch((e) => console.error('actividad:', e?.message));
       const read = uid ? (await db.prepare('SELECT mid FROM mensajes_leidos WHERE uid = ? ORDER BY mid DESC LIMIT 300').bind(uid).all()).results.map((r) => r.mid) : [];
       return json({ account: !!uid, read, items: await mine(db, owners) });
     }

@@ -1,0 +1,35 @@
+// Uso de la guía: el top del año en /podios/ y, en /mi/, si se cuenta tu actividad y si sales en el top.
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const nf = (n) => n.toLocaleString('es-ES');
+const get = (u) => fetch(u, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+const LISTS = [['rios', '🔎', 'Ríos consultados'], ['tramos', '📖', 'Tramos consultados'], ['dias', '📅', 'Días en la guía']];
+const MEDAL = { 1: '🥇', 2: '🥈', 3: '🥉' };
+
+export async function mountActivityTop(el) {
+  const d = await get('/api/actividad/top');
+  if (!d) { el.innerHTML = '<p>No se ha podido cargar. Inténtalo más tarde.</p>'; return; }
+  const left = d.min - d.people;
+  el.innerHTML = `${d.lists ? `<div class="pd-grid">${LISTS.filter(([k]) => d.lists[k].length).map(([k, icon, t]) => `<section><h3><span aria-hidden="true">${icon}</span> <span>${t}</span></h3><ol>${d.lists[k].map((x) => `<li>${MEDAL[x.place] ? `<span aria-hidden="true">${MEDAL[x.place]}</span><span class="sr-only">${x.place}</span>` : `<span>${x.place}</span>`} <span translate="no">${esc(x.name)}</span> <b>${nf(x.n)}</b></li>`).join('')}</ol></section>`).join('') || '<p>Todavía no hay actividad este año.</p>'}</div>`
+    : `<p class="pa-locked"><span aria-hidden="true">🔒</span> <span>${left === 1 ? 'Falta 1 persona para abrir este top' : `Faltan ${left} personas para abrir este top`}</span></p>`}
+    <p><a href="/mi/#actividad">Quiero salir en este top →</a></p>`;
+}
+
+export async function mountActivity(el, note = '') {
+  const d = await get('/api/actividad');
+  if (!d) { el.remove(); return; }
+  el.innerHTML = `<h2>📊 Tu actividad</h2><p>Contamos qué tramos distintos consultas y qué días entras en la guía, para tus insignias. No da gotas, y no enseñamos a nadie qué has consultado.</p>
+    <div class="pd-topics"><label><input type="checkbox" name="on"${d.on ? ' checked' : ''}> <span>Contar mi actividad</span></label>
+    ${d.owner ? '' : `<label><input type="checkbox" name="show"${d.public ? ' checked' : ''}${d.on ? '' : ' disabled'}> <span>Salir en el top de los más activos</span></label>`}</div>
+    ${d.owner ? '<p class="muted">Quien administra la guía no compite.</p>' : `<p class="muted"><span>En el top se verán tus cifras y tu nombre en la guía:</span> <b translate="no">${esc(d.name)}</b></p>`}
+    <p class="ac-msg" role="status" data-amsg>${esc(note)}</p><p><a href="/podios/#actividad">Ver el top de los más activos →</a></p>`;
+  const on = el.querySelector('[name=on]'), show = el.querySelector('[name=show]');
+  const save = (input) => async () => {
+    if (input === on && !on.checked && !confirm('Se borrará lo contado hasta ahora y perderás estas insignias. ¿Continuar?')) { on.checked = true; return; }
+    const body = { on: on.checked, show: on.checked && !!show?.checked };
+    el.querySelectorAll('input').forEach((x) => { x.disabled = true; });
+    const r = await fetch('/api/actividad', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).catch(() => null);
+    await mountActivity(el, r?.ok ? 'Guardado.' : 'No se ha podido completar. Inténtalo más tarde.');
+    el.querySelector(`[name=${input.name}]`)?.focus({ preventScroll: true });
+  };
+  on.onchange = save(on); if (show) show.onchange = save(show);
+}

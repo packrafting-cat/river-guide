@@ -10,7 +10,8 @@
  *
  *  2. Contador propio de fichas de tramo en la D1 (binding DB). Web Analytics no ve qué tramo se abre
  *     en el mapa (va en ?t=…), así que el mapa y la ficha completa avisan aquí. Sin IP, sin cookies,
- *     sin identificador: solo día, tramo, vía y número de aperturas.
+ *     sin identificador: solo día, tramo, vía y número de aperturas. Con la sesión abierta se apunta además en la
+ *     actividad de esa cuenta, en otras tablas (_lib/activity.js).
  *
  *  3. De dónde vienen: tablas visit_sources (visitas por fuente) y tramo_sources (fichas por cómo se abren y fuente).
  *     El navegador manda solo el nombre de la fuente (public/js/origen-modelo.js), sin la dirección anterior.
@@ -19,7 +20,8 @@
  *   POST /api/stats/visit      → { src }                         (público)
  *   GET  /api/stats?days=30    → { web, tramos, config }         (zona «estadisticas»)
  */
-import { deny } from '../../_lib/auth.js';
+import { deny, whoami } from '../../_lib/auth.js';
+import { riverReader, seenSection } from '../../_lib/activity.js';
 import { isSource } from '../../../public/js/origen-modelo.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
@@ -83,6 +85,8 @@ async function hit(request, env) {
     const src = await cleanSource(env.DB, b.src, day(new Date()));
     if (src) await env.DB.prepare('INSERT INTO tramo_sources (day, id, how, src, n) VALUES (?, ?, ?, ?, 1) ON CONFLICT(day, id, how, src) DO UPDATE SET n = n + 1').bind(day(new Date()), id, b.from, src).run();
   }
+  const who = await whoami(request, env);
+  if (who?.id) await seenSection(env.DB, who.id, id, riverReader(env, request)).catch((e) => console.error('actividad:', e?.message));
   return json({ ok: true });
 }
 
