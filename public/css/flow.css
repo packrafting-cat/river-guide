@@ -85,6 +85,9 @@
 }
 :root[data-theme="dark"] .fs-row { background: #1e2a31; border-color: #33434d; }
 :root[data-theme="dark"] .fs-row small { color: #b7c4cc; }
+:root[data-theme="dark"] .fs-pick { color: #b7c4cc; }
+:root[data-theme="dark"] .fs-pick select { background: #13242e; color: #e6eef2; border-color: #4a5d68; }
+:root[data-theme="dark"] .fs-diff { background: #4a3510; color: #ffd28a; }
 @media (max-width: 420px) { .fl-seg button { padding: 4px 7px; font-size: 11.5px; } }
 
 /* 49 · Rangos largos y estadísticas del periodo */
