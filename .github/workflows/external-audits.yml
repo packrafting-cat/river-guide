@@ -49,7 +49,7 @@ jobs:
           GOOGLE_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}
           SHEET_ID: ${{ vars.SHEET_ID }}
         run: |
-          npm install --no-save --no-package-lock --ignore-scripts @rapideditor/country-coder@5 || true
+          npm install --no-save --no-package-lock --ignore-scripts @rapideditor/country-coder@6 || true
           node scripts/external/rivermap.mjs
       - name: Commit si hay cambios
         if: ${{ !cancelled() }}
