@@ -1,0 +1,101 @@
+{
+  "id": "rm-4837",
+  "river": "Garry",
+  "section": "Great Glen",
+  "country": "Reino Unido",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    57.0753,
+    -4.8439
+  ],
+  "end": [
+    57.0711,
+    -4.8329
+  ],
+  "km": 1,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1534
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "40",
+    "good": "80",
+    "max": "140",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.4,
+        "gmin": 0.6,
+        "gmax": 1,
+        "max": 1.4
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=4837"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 1,
+    "matched": true
+  },
+  "page": "/rios/garry/great-glen-rm4837/",
+  "rivermap": {
+    "id": 4837,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

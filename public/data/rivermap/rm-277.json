@@ -1,0 +1,101 @@
+{
+  "id": "rm-277",
+  "river": "Gurgelener Ache",
+  "section": "Obergurgl - Liftparkplatz Pill",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Obergurgl",
+  "takeOut": "Liftparkplatz Pill",
+  "start": [
+    46.8664,
+    11.0201
+  ],
+  "end": [
+    46.8984,
+    11.0391
+  ],
+  "km": 4.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 178
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "50",
+    "good": "65",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.5,
+        "gmin": 0.6,
+        "gmax": 0.7,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=277"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4.2,
+    "matched": true
+  },
+  "page": "/rios/gurgelener-ache/obergurgl-liftparkplatz-pill-rm277/",
+  "rivermap": {
+    "id": 277,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

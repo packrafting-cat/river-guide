@@ -1,0 +1,105 @@
+{
+  "id": "rm-67",
+  "river": "Rhône / Rotten",
+  "section": "Untere Rhoneschlucht",
+  "country": "Suiza",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    46.3913,
+    8.1261
+  ],
+  "end": [
+    46.3764,
+    8.0901
+  ],
+  "km": 3.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 71
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "98",
+    "good": "130",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.98,
+        "gmin": 1.1,
+        "gmax": 1.5,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMW_Zssi_uiCeP0u2e62GMNRlkn0oTtwWDPA9N-nmFj73KLu4vbVlJGtirg2dXzQvQqmPWvMRWbyTT5gEHrKcEY3wlbfrK_LH3AZUoZiGmRDqSqEPrt",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMW_Zssi_uiCeP0u2e62GMNRlkn0oTtwWDPA9N-nmFj73KLu4vbVlJGtirg2dXzQvQqmPWvMRWbyTT5gEHrKcEY3wlbfrK_LH3AZUoZiGmRDqSqEPrt",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczMW_Zssi_uiCeP0u2e62GMNRlkn0oTtwWDPA9N-nmFj73KLu4vbVlJGtirg2dXzQvQqmPWvMRWbyTT5gEHrKcEY3wlbfrK_LH3AZUoZiGmRDqSqEPrt",
+    "https://lh3.googleusercontent.com/pw/AP1GczOKram0OFY9ZhBSn_OGFOGypS0J2kS3x1MAp3Dt8dsi8ecjkzmZz0WGcnVgyv1TU-RoLN6uAtcZacJvujtEA-9I6gjBy1hPZf6YuEkWHj2yCfmOIe82",
+    "https://lh3.googleusercontent.com/pw/AP1GczP33PjXOWf_9FwI1Vai863ZbrfW1PbHR49OWYxG8ToPKbMV9IGiIMBVoCtr0t6bovkJmT8L0n2ggGG5YqzikQLvkWrzx35KOfwl6y4BfnyUBa_Pn-5f"
+  ],
+  "albums": [],
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=67"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.8,
+    "matched": true
+  },
+  "page": "/rios/rhone-rotten/untere-rhoneschlucht-rm67/",
+  "rivermap": {
+    "id": 67,
+    "type": "section",
+    "spots": "(VI)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

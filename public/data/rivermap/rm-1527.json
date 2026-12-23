@@ -1,0 +1,101 @@
+{
+  "id": "rm-1527",
+  "river": "Skirva",
+  "section": "Bakkåsen - Tinnsjøen",
+  "country": "Noruega",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Bakkåsen",
+  "takeOut": "Tinnsjøen",
+  "start": [
+    59.9142,
+    9.0151
+  ],
+  "end": [
+    59.8377,
+    9.0047
+  ],
+  "km": 10.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1190
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "11",
+    "good": "16",
+    "max": "21",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 11,
+        "gmin": 16,
+        "gmax": 16,
+        "max": 21
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=1527"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 10.7,
+    "matched": true
+  },
+  "page": "/rios/skirva/bakkasen-tinnsj-en-rm1527/",
+  "rivermap": {
+    "id": 1527,
+    "type": "section",
+    "spots": "(V-,X)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

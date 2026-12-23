@@ -1,0 +1,101 @@
+{
+  "id": "rm-986",
+  "river": "Reverotte",
+  "section": "Le Puits de la Doye - Défilé Epais Rochers",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Le Puits de la Doye",
+  "takeOut": "Défilé Epais Rochers",
+  "start": [
+    47.1752,
+    6.4928
+  ],
+  "end": [
+    47.1985,
+    6.5609
+  ],
+  "km": 7.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 838
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "25",
+    "good": "30",
+    "max": "40",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 25,
+        "gmin": 30,
+        "gmax": 30,
+        "max": 40
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=986"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7.6,
+    "matched": true
+  },
+  "page": "/rios/reverotte/le-puits-de-la-doye-defile-epais-rochers-rm986/",
+  "rivermap": {
+    "id": 986,
+    "type": "section",
+    "spots": "(III+)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "id": "rm-819",
+  "river": "Corrèze",
+  "section": "Saint Yrieix Le Déjalat (Le saut du Loup) - Sarran (Pont de Rouffiat)",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    45.4688,
+    1.9469
+  ],
+  "end": [
+    45.4111,
+    1.9174
+  ],
+  "km": 9.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 593
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "40",
+    "good": "80",
+    "max": "150",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.4,
+        "gmin": 0.8,
+        "gmax": 0.8,
+        "max": 1.5
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=819"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 9.5,
+    "matched": true
+  },
+  "page": "/rios/correze/saint-yrieix-le-dejalat-le-saut-du-loup-sarran-pont-de-rouff-rm819/",
+  "rivermap": {
+    "id": 819,
+    "type": "section",
+    "spots": "(IV)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

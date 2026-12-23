@@ -1,0 +1,110 @@
+{
+  "id": "rm-474",
+  "river": "Lech",
+  "section": "Steeg - Stanzach",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Steeg",
+  "takeOut": "Stanzach",
+  "start": [
+    47.2409,
+    10.2829
+  ],
+  "end": [
+    47.3797,
+    10.5504
+  ],
+  "km": 29.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 320
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "110",
+    "good": "150",
+    "max": "230",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.1,
+        "gmin": 1.5,
+        "gmax": 1.5,
+        "max": 2.3
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMVT6Wr6Zic0qyKPtbYna_GQxF8GcGqmNrHqu91QPWFY44ytOsvbI3IqFgHVeX_dfegkl4Lc6UEk_RkBRnKoL4dYaJoukxh29sTCV0VfcMlqbK1PHB0",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMVT6Wr6Zic0qyKPtbYna_GQxF8GcGqmNrHqu91QPWFY44ytOsvbI3IqFgHVeX_dfegkl4Lc6UEk_RkBRnKoL4dYaJoukxh29sTCV0VfcMlqbK1PHB0",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczMVT6Wr6Zic0qyKPtbYna_GQxF8GcGqmNrHqu91QPWFY44ytOsvbI3IqFgHVeX_dfegkl4Lc6UEk_RkBRnKoL4dYaJoukxh29sTCV0VfcMlqbK1PHB0",
+    "https://lh3.googleusercontent.com/pw/AP1GczPN95EZq1LkXA-h8FKXYshrRTdMIh8YbB1akpGK7Ha8XcdYoYRcI-SeG3OgSuSI-pH48GkpD755vrMOOKEa7a4lCQZTVLvrDcHLbkVJWmb_qwzM3VXi",
+    "https://lh3.googleusercontent.com/pw/AP1GczMtWDc-SRKqGLJZMa0C0avMTWHhxbKqDvwfVf1dF5vpQfqGdEjmogz-JOucRQkVFvmc1UK4S_EczMnsqVUPYcaTsm2pzUQtdtOvWX-QyBXtfcQboJx0",
+    "https://lh3.googleusercontent.com/pw/AP1GczMgicdAK8DJGwz3jClVG1Sa9zfnn_lJXYp3rIb5Z_SXWsu35U4IyiCPxhSPqU7NuG0XczIBocmqyV11CYiFWwYmgUKv9wVigZfvq0Siq62dfyeZi3-x",
+    "https://lh3.googleusercontent.com/pw/AP1GczNdKdDRe_cV97Kd9sbjLbwNR11JsCh7fUxUQLBRpH1Z84aVPcv-Ff0LA2Yysdh_NhaDe6ZmUHwxqTNRmeKk67AgFVH3CdzUDYTuGkYubzjkhKdsVhbN",
+    "https://lh3.googleusercontent.com/pw/AP1GczMvYjcBEXAIqzsv3Ah9tqydQDZouOAd9sK5NZL1gqf4g24ons6TbZPtTKneg9-eFbCwxFMjtuaBarDyfhtmnTUMM9kmaG57BvNDafAe_AConwTHlPLf",
+    "https://lh3.googleusercontent.com/pw/AP1GczMjf2CIh5CPm1BBWNOuvUHRA8lmjMvEb_4aQj3SiAF5fhsRIGR9ueUbdJ16S4SAtFs-Quip1xJ4T83INjYwe8TncL2xMwlfn2J9ImRQ1AM61lHc9CR0",
+    "https://lh3.googleusercontent.com/pw/AP1GczMtnd5MD4D5nx5jc8tvW3uJUpBYi2EEdCyN4jcZg2yuvgw3Y_nOx0A38BdyGAfBRo3rxPH0GS8Qe2kZrx__MeFW8ZUs5-_nWYsmiI64v1mr5WRdAqLu"
+  ],
+  "albums": [],
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=474"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 29.6,
+    "matched": true
+  },
+  "page": "/rios/lech/steeg-stanzach-rm474/",
+  "rivermap": {
+    "id": 474,
+    "type": "section",
+    "spots": "(III)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 4.5,
+    "max": 6.5,
+    "text": "4,5–6,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

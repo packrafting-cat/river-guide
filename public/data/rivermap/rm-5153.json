@@ -1,0 +1,101 @@
+{
+  "id": "rm-5153",
+  "river": "Eyrieux",
+  "section": "Pimpie - St Laurent du Pape",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pimpie",
+  "takeOut": "St Laurent du Pape",
+  "start": [
+    44.8198,
+    4.6435
+  ],
+  "end": [
+    44.8213,
+    4.7625
+  ],
+  "km": 12.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1642
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "20",
+    "good": "150",
+    "max": null,
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 20,
+        "gmin": 50,
+        "gmax": 200,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=5153"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 12.6,
+    "matched": true
+  },
+  "page": "/rios/eyrieux/pimpie-st-laurent-du-pape-rm5153/",
+  "rivermap": {
+    "id": 5153,
+    "type": "section",
+    "spots": "(III+)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

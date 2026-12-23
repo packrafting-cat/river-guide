@@ -1,0 +1,101 @@
+{
+  "id": "rm-972",
+  "river": "Cère",
+  "section": "La Roquebrou - Lamativie gare",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "La Roquebrou",
+  "takeOut": "Lamativie gare",
+  "start": [
+    44.9687,
+    2.1853
+  ],
+  "end": [
+    44.9804,
+    2.0268
+  ],
+  "km": 16.9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 802
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "30",
+    "good": null,
+    "max": null,
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 30,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=972"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 16.9,
+    "matched": true
+  },
+  "page": "/rios/cere/la-roquebrou-lamativie-gare-rm972/",
+  "rivermap": {
+    "id": 972,
+    "type": "section",
+    "spots": "(V)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 4,
+    "max": 5.5,
+    "text": "4–5,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

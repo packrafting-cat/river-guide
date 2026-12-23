@@ -1,0 +1,101 @@
+{
+  "id": "rm-5001",
+  "river": "Noce",
+  "section": "Pizzeria Bucaneve - Monclassico",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pizzeria Bucaneve",
+  "takeOut": "Monclassico",
+  "start": [
+    46.3185,
+    10.8294
+  ],
+  "end": [
+    46.3319,
+    10.8899
+  ],
+  "km": 5.4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1494
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "40",
+    "good": "65",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.4,
+        "gmin": 0.55,
+        "gmax": 0.9,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=5001"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5.4,
+    "matched": true
+  },
+  "page": "/rios/noce/pizzeria-bucaneve-monclassico-rm5001/",
+  "rivermap": {
+    "id": 5001,
+    "type": "section",
+    "spots": "(IV)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

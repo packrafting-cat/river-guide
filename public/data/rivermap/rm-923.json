@@ -1,0 +1,101 @@
+{
+  "id": "rm-923",
+  "river": "Aspre",
+  "section": "Pont de la Bastide - Pont D35",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont de la Bastide",
+  "takeOut": "Pont D35",
+  "start": [
+    45.1017,
+    2.5945
+  ],
+  "end": [
+    45.1005,
+    2.537
+  ],
+  "km": 5.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 805
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "9",
+    "good": "11",
+    "max": "15",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 9,
+        "gmin": 11,
+        "gmax": 11,
+        "max": 15
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=923"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5.2,
+    "matched": true
+  },
+  "page": "/rios/aspre/pont-de-la-bastide-pont-d35-rm923/",
+  "rivermap": {
+    "id": 923,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

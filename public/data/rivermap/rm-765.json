@@ -1,0 +1,101 @@
+{
+  "id": "rm-765",
+  "river": "Jugetach",
+  "section": "Wiederhofen - Schüttentobel",
+  "country": "Alemania",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Wiederhofen",
+  "takeOut": "Schüttentobel",
+  "start": [
+    47.5895,
+    10.0922
+  ],
+  "end": [
+    47.6193,
+    10.0472
+  ],
+  "km": 6.9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 667
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "120",
+    "good": "150",
+    "max": "170",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.2,
+        "gmin": 1.5,
+        "gmax": 1.5,
+        "max": 1.7
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=765"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 6.9,
+    "matched": true
+  },
+  "page": "/rios/jugetach/wiederhofen-schuttentobel-rm765/",
+  "rivermap": {
+    "id": 765,
+    "type": "section",
+    "spots": "(IV,X)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

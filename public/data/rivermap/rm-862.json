@@ -1,0 +1,86 @@
+{
+  "id": "rm-862",
+  "river": "Restonica",
+  "section": "Haut (Pont de la D623 sous la Bergerie de Grotelle - Pont du camping)",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont de la D623 sous la Bergerie de Grotelle",
+  "takeOut": "Pont du camping",
+  "start": [
+    42.2369,
+    9.0392
+  ],
+  "end": [
+    42.2751,
+    9.1072
+  ],
+  "km": 8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V-VI",
+  "gmin": 5,
+  "gmax": 6,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 608
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczOaofwePAEyG9_OzsUbjuCmwFVd_JkyGrrpJhElSaUzjxSWEA7pA8Y5Pax101Nznx54mJdPr4EIwviYX615HL_3a99dgy2aSOhrGfjpdJY1CNhzCpgS",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOaofwePAEyG9_OzsUbjuCmwFVd_JkyGrrpJhElSaUzjxSWEA7pA8Y5Pax101Nznx54mJdPr4EIwviYX615HL_3a99dgy2aSOhrGfjpdJY1CNhzCpgS",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczOaofwePAEyG9_OzsUbjuCmwFVd_JkyGrrpJhElSaUzjxSWEA7pA8Y5Pax101Nznx54mJdPr4EIwviYX615HL_3a99dgy2aSOhrGfjpdJY1CNhzCpgS"
+  ],
+  "albums": [],
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=862"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 8,
+    "matched": true
+  },
+  "page": "/rios/restonica/haut-pont-de-la-d623-sous-la-bergerie-de-grotelle-pont-du-ca-rm862/",
+  "rivermap": {
+    "id": 862,
+    "type": "section",
+    "spots": "(X)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

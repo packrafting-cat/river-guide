@@ -1,0 +1,92 @@
+{
+  "id": "rm-687",
+  "river": "Isarco/Eisack",
+  "section": "Colle Isarco/Gossensass - Campo Trens/Freienfeld",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Colle Isarco/Gossensass",
+  "takeOut": "Campo Trens/Freienfeld",
+  "start": [
+    46.935,
+    11.4421
+  ],
+  "end": [
+    46.8701,
+    11.4801
+  ],
+  "km": 10.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 624
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMZ00V1Mi9gnu8GkCYZwIVXDyh4EzyU-l9MU93P1RbM60yd5-7FyZ1QHdnlrx7k3nc0kWVefx5XQXwjMbKm2VjeyqMo0ulyN6dXB8AfmvNoia-HaoVp",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMZ00V1Mi9gnu8GkCYZwIVXDyh4EzyU-l9MU93P1RbM60yd5-7FyZ1QHdnlrx7k3nc0kWVefx5XQXwjMbKm2VjeyqMo0ulyN6dXB8AfmvNoia-HaoVp",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczMZ00V1Mi9gnu8GkCYZwIVXDyh4EzyU-l9MU93P1RbM60yd5-7FyZ1QHdnlrx7k3nc0kWVefx5XQXwjMbKm2VjeyqMo0ulyN6dXB8AfmvNoia-HaoVp",
+    "https://lh3.googleusercontent.com/pw/AP1GczMiQE4U8WIdLvbPi9vSrSoQCXO4JUBHfLpQ0cSW9wEcwDZMHYYGvr0DyMVO4sIwogsXyCYo-1maG30RijHMBtiRJBXIXJDuMEhwewqGvU6F2m5a01zM",
+    "https://lh3.googleusercontent.com/pw/AP1GczMq9RNEaL2rj9Y_3Ad7oSWSt6KbsOKtL3tAMcn7-gmPLa_tEju40hmIHd0TNLaiU1BWaANm0V22ZSALuRPqjPtcsgwkERVqhi0lgrlXuaRrUfoWT3-W",
+    "https://lh3.googleusercontent.com/pw/AP1GczPVA8Atwl8trZxYTFXQMKDkeN_PRm2VUrPMm5J4rJwhgMeLvfAD3pk7jkfb46AFrKPpjmKVCbN6_NiqHbeke4tUi8p0kVFs0SvRb6xDtuR6N3WM5cox",
+    "https://lh3.googleusercontent.com/pw/AP1GczOauTqlNBMpnpMIIhVPKv9D_HC6VyxOtmLmEbND_SJP6R8Tq05eyOIJix0Th2jaVAPwauauKRLdxotzRQI25IRYcK0nYSklcBX0ZK-rtAKIyyQDLQP4",
+    "https://lh3.googleusercontent.com/pw/AP1GczMce_YSrRPaLGHwFWnM6ygbEp6d1XvcVuJV3zgoo2YUMm2QKt4nNL6DerFLMX7xCE7_6gZvLjgml7fPbHvXu5pcBDzWH3Oa4O6B_NTa3FCmqps_tx-u",
+    "https://lh3.googleusercontent.com/pw/AP1GczMzTCy9uH8LLe_J6f94lwgcPsaLnuMuCPj1NabndMsY2fngE9qo5qu2zNWKCRClS1bcDHuDjhqXqXV-F1mVcc6sRIkk7khYj38w6CjeR1o9_tNr_9uR"
+  ],
+  "albums": [],
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=687"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 10.2,
+    "matched": true
+  },
+  "page": "/rios/isarco-eisack/colle-isarco-gossensass-campo-trens-freienfeld-rm687/",
+  "rivermap": {
+    "id": 687,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

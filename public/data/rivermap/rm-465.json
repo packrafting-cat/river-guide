@@ -1,0 +1,98 @@
+{
+  "id": "rm-465",
+  "river": "Isère",
+  "section": "Au dessus de Longefoy - Séez (Usine électrique)",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    45.608,
+    6.8391
+  ],
+  "end": [
+    45.6183,
+    6.7929
+  ],
+  "km": 4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "alpes-dauphine-caskaboulons",
+      "title": "Alpes-Dauphiné, guide Caskaboulons",
+      "river": true,
+      "note": "trata este río"
+    },
+    {
+      "id": "white-water-south-alps",
+      "title": "White Water South Alps",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 348
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=465"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4,
+    "matched": true
+  },
+  "page": "/rios/isere/au-dessus-de-longefoy-seez-usine-electrique-rm465/",
+  "rivermap": {
+    "id": 465,
+    "type": "section",
+    "spots": "(III)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

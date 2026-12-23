@@ -1,0 +1,101 @@
+{
+  "id": "rm-908",
+  "river": "Lammer",
+  "section": "Obere (Annaberg - Lammeröfen)",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Annaberg",
+  "takeOut": "Lammeröfen",
+  "start": [
+    47.5365,
+    13.4229
+  ],
+  "end": [
+    47.5892,
+    13.284
+  ],
+  "km": 15,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 768
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "6",
+    "good": "15",
+    "max": "20",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 6,
+        "gmin": 15,
+        "gmax": 15,
+        "max": 20
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=908"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 15,
+    "matched": true
+  },
+  "page": "/rios/lammer/obere-annaberg-lammerofen-rm908/",
+  "rivermap": {
+    "id": 908,
+    "type": "section",
+    "spots": "(III+)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

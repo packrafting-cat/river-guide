@@ -1,0 +1,101 @@
+{
+  "id": "rm-1487",
+  "river": "Schwarzaubach",
+  "section": "Hörzenschlag - Königswiesen",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Hörzenschlag",
+  "takeOut": "Königswiesen",
+  "start": [
+    48.4275,
+    14.8816
+  ],
+  "end": [
+    48.4094,
+    14.8476
+  ],
+  "km": 3.9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1197
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "170",
+    "good": "180",
+    "max": "200",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.7,
+        "gmin": 1.8,
+        "gmax": 1.8,
+        "max": 2
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=1487"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.9,
+    "matched": true
+  },
+  "page": "/rios/schwarzaubach/horzenschlag-konigswiesen-rm1487/",
+  "rivermap": {
+    "id": 1487,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

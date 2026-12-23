@@ -1,0 +1,84 @@
+{
+  "id": "rm-460",
+  "river": "Adda",
+  "section": "Le Prese - Grosotto",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Le Prese",
+  "takeOut": "Grosotto",
+  "start": [
+    46.3501,
+    10.3542
+  ],
+  "end": [
+    46.2847,
+    10.2675
+  ],
+  "km": 10.9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 354
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=460"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 10.9,
+    "matched": true
+  },
+  "page": "/rios/adda/le-prese-grosotto-rm460/",
+  "rivermap": {
+    "id": 460,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 3.5,
+    "max": 5,
+    "text": "3,5–5 h",
+    "basis": "distancia y dificultad"
+  }
+}

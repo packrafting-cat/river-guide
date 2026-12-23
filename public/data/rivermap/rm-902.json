@@ -1,0 +1,84 @@
+{
+  "id": "rm-902",
+  "river": "Medelser Rhein",
+  "section": "Lukmanier-Schlucht",
+  "country": "Suiza",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    46.679,
+    8.8547
+  ],
+  "end": [
+    46.6962,
+    8.855
+  ],
+  "km": 2.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 796
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=902"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 2.2,
+    "matched": true
+  },
+  "page": "/rios/medelser-rhein/lukmanier-schlucht-rm902/",
+  "rivermap": {
+    "id": 902,
+    "type": "section",
+    "spots": "(X)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

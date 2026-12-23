@@ -1,0 +1,101 @@
+{
+  "id": "rm-1427",
+  "river": "Gløta",
+  "section": "Rystallbakken - Gløtberget",
+  "country": "Noruega",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Rystallbakken",
+  "takeOut": "Gløtberget",
+  "start": [
+    61.9325,
+    11.8796
+  ],
+  "end": [
+    61.9356,
+    11.8282
+  ],
+  "km": 3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1073
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "15",
+    "good": "35",
+    "max": "55",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 15,
+        "gmin": 35,
+        "gmax": 35,
+        "max": 55
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=1427"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3,
+    "matched": true
+  },
+  "page": "/rios/gl-ta/rystallbakken-gl-tberget-rm1427/",
+  "rivermap": {
+    "id": 1427,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

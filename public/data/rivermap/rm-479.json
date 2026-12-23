@@ -1,0 +1,101 @@
+{
+  "id": "rm-479",
+  "river": "Veveyse",
+  "section": "Les Chaux - Vevey",
+  "country": "Suiza",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Les Chaux",
+  "takeOut": "Vevey",
+  "start": [
+    46.5042,
+    6.8919
+  ],
+  "end": [
+    46.4773,
+    6.8571
+  ],
+  "km": 4.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 396
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "4",
+    "good": "5",
+    "max": "6",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 4,
+        "gmin": 5,
+        "gmax": 5,
+        "max": 6
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=479"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4.5,
+    "matched": true
+  },
+  "page": "/rios/veveyse/les-chaux-vevey-rm479/",
+  "rivermap": {
+    "id": 479,
+    "type": "section",
+    "spots": "(X)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

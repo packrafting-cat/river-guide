@@ -1,0 +1,93 @@
+{
+  "id": "rm-1264",
+  "river": "Biela",
+  "section": "Bielatal - Königstein",
+  "country": "Alemania",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Bielatal",
+  "takeOut": "Königstein",
+  "start": [
+    50.8821,
+    14.0459
+  ],
+  "end": [
+    50.9075,
+    14.0539
+  ],
+  "km": null,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1044
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "2",
+    "good": "6",
+    "max": "15",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 2,
+        "gmin": 6,
+        "gmax": 6,
+        "max": 15
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=1264"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": null,
+  "page": "/rios/biela/bielatal-konigstein-rm1264/",
+  "rivermap": {
+    "id": 1264,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": null
+}

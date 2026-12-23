@@ -1,0 +1,109 @@
+{
+  "id": "rm-259",
+  "river": "Inn",
+  "section": "Urgen - Landeck",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Urgen",
+  "takeOut": "Landeck",
+  "start": [
+    47.1173,
+    10.6065
+  ],
+  "end": [
+    47.1437,
+    10.5645
+  ],
+  "km": 4.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "white-water-north-alps",
+      "title": "White Water North Alps",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 269
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "280",
+    "good": "300",
+    "max": "330",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 2.8,
+        "gmin": 3,
+        "gmax": 3,
+        "max": 3.3
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=259"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4.8,
+    "matched": true
+  },
+  "page": "/rios/inn/urgen-landeck-rm259/",
+  "rivermap": {
+    "id": 259,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

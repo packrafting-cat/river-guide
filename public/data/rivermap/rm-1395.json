@@ -1,0 +1,101 @@
+{
+  "id": "rm-1395",
+  "river": "Adour de Lesponne",
+  "section": "Pont de Lesponne - Usine de Baudéan",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont de Lesponne",
+  "takeOut": "Usine de Baudéan",
+  "start": [
+    43.0067,
+    0.1411
+  ],
+  "end": [
+    43.0274,
+    0.1724
+  ],
+  "km": 3.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 998
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "60",
+    "good": "80",
+    "max": "110",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.6,
+        "gmin": 0.8,
+        "gmax": 0.8,
+        "max": 1.1
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=1395"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.8,
+    "matched": true
+  },
+  "page": "/rios/adour-de-lesponne/pont-de-lesponne-usine-de-baudean-rm1395/",
+  "rivermap": {
+    "id": 1395,
+    "type": "section",
+    "spots": "(IV)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

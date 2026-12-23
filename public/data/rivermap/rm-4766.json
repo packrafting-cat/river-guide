@@ -1,0 +1,84 @@
+{
+  "id": "rm-4766",
+  "river": "Vomano",
+  "section": "Aprati - Cerqueto",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Aprati",
+  "takeOut": "Cerqueto",
+  "start": [
+    42.5543,
+    13.4782
+  ],
+  "end": [
+    42.5535,
+    13.5566
+  ],
+  "km": 9.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1320
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=4766"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 9.6,
+    "matched": true
+  },
+  "page": "/rios/vomano/aprati-cerqueto-rm4766/",
+  "rivermap": {
+    "id": 4766,
+    "type": "section",
+    "spots": "(X)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 3,
+    "max": 4.5,
+    "text": "3–4,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

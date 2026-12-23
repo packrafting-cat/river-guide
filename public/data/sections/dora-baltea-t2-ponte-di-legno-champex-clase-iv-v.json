@@ -68,7 +68,24 @@
     "sheet": "Rutas",
     "row": 276
   },
-  "flow": null,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": "25",
+    "max": "40",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 15,
+        "gmax": 35,
+        "max": 40
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczP5Mtdcs8himCkYtL-xjOXcwmK8VN8xEglJIR8uqulliPu-2pra3dTFVnMvboVMdA8UH_PVc1SoW71OJPbtCIslof3J306b0D-VCegx93Z-TXciSvLl",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczP5Mtdcs8himCkYtL-xjOXcwmK8VN8xEglJIR8uqulliPu-2pra3dTFVnMvboVMdA8UH_PVc1SoW71OJPbtCIslof3J306b0D-VCegx93Z-TXciSvLl",

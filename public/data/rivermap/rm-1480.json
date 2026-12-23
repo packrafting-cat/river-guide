@@ -1,0 +1,101 @@
+{
+  "id": "rm-1480",
+  "river": "Loup",
+  "section": "Base de plein air SPCOC Canoe Kayak - Embouchure",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Base de plein air SPCOC Canoe Kayak",
+  "takeOut": "Embouchure",
+  "start": [
+    43.6813,
+    7.0891
+  ],
+  "end": [
+    43.644,
+    7.1457
+  ],
+  "km": 7.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1263
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "30",
+    "good": "60",
+    "max": "150",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.3,
+        "gmin": 0.6,
+        "gmax": 0.6,
+        "max": 1.5
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=1480"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7.3,
+    "matched": true
+  },
+  "page": "/rios/loup/base-de-plein-air-spcoc-canoe-kayak-embouchure-rm1480/",
+  "rivermap": {
+    "id": 1480,
+    "type": "section",
+    "spots": "(III)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

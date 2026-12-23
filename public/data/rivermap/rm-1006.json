@@ -1,0 +1,84 @@
+{
+  "id": "rm-1006",
+  "river": "Agout",
+  "section": "Barrage de Pontviel - Brassac",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Barrage de Pontviel",
+  "takeOut": "Brassac",
+  "start": [
+    43.6004,
+    2.5786
+  ],
+  "end": [
+    43.6305,
+    2.4962
+  ],
+  "km": 12.1,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 771
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=1006"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 12.1,
+    "matched": true
+  },
+  "page": "/rios/agout/barrage-de-pontviel-brassac-rm1006/",
+  "rivermap": {
+    "id": 1006,
+    "type": "section",
+    "spots": "(V)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 3,
+    "max": 4,
+    "text": "3–4 h",
+    "basis": "distancia y dificultad"
+  }
+}

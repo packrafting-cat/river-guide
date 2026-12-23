@@ -1,0 +1,101 @@
+{
+  "id": "rm-3077",
+  "river": "Farma",
+  "section": "Ponte SP73 - Bagni di Petriolo",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Ponte SP73",
+  "takeOut": "Bagni di Petriolo",
+  "start": [
+    43.083,
+    11.142
+  ],
+  "end": [
+    43.0797,
+    11.3
+  ],
+  "km": 17.1,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1375
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "30",
+    "good": "55",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.3,
+        "gmin": 0.55,
+        "gmax": 0.55,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=3077"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 17.1,
+    "matched": true
+  },
+  "page": "/rios/farma/ponte-sp73-bagni-di-petriolo-rm3077/",
+  "rivermap": {
+    "id": 3077,
+    "type": "section",
+    "spots": "(IV+)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 3,
+    "max": 4.5,
+    "text": "3–4,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "id": "rm-892",
+  "river": "Couze Pavin",
+  "section": "Cotteuge - Saurier",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Cotteuge",
+  "takeOut": "Saurier",
+  "start": [
+    45.5423,
+    3.0013
+  ],
+  "end": [
+    45.5319,
+    3.0434
+  ],
+  "km": 4.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 803
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "45",
+    "good": "60",
+    "max": "75",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.45,
+        "gmin": 0.6,
+        "gmax": 0.6,
+        "max": 0.75
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=892"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4.6,
+    "matched": true
+  },
+  "page": "/rios/couze-pavin/cotteuge-saurier-rm892/",
+  "rivermap": {
+    "id": 892,
+    "type": "section",
+    "spots": "(X)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

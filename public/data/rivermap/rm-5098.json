@@ -1,0 +1,101 @@
+{
+  "id": "rm-5098",
+  "river": "Vlára",
+  "section": "Rybníky - Nemšová",
+  "country": "Eslovaquia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Rybníky",
+  "takeOut": "Nemšová",
+  "start": [
+    49.0282,
+    18.0581
+  ],
+  "end": [
+    48.9595,
+    18.1115
+  ],
+  "km": 10,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1601
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "140",
+    "good": "175",
+    "max": "210",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.4,
+        "gmin": 1.75,
+        "gmax": 1.75,
+        "max": 2.1
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=5098"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 10,
+    "matched": true
+  },
+  "page": "/rios/vlara/rybniky-nemsova-rm5098/",
+  "rivermap": {
+    "id": 5098,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

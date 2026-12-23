@@ -1,0 +1,93 @@
+{
+  "id": "rm-703",
+  "river": "Sjoa",
+  "section": "Åsengjuvet",
+  "country": "Noruega",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    61.7041,
+    9.1748
+  ],
+  "end": [
+    61.7537,
+    9.2893
+  ],
+  "km": null,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 666
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "20",
+    "good": "65",
+    "max": "85",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 20,
+        "gmin": 65,
+        "gmax": 65,
+        "max": 85
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=703"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": null,
+  "page": "/rios/sjoa/asengjuvet-rm703/",
+  "rivermap": {
+    "id": 703,
+    "type": "section",
+    "spots": "(IV-)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": null
+}

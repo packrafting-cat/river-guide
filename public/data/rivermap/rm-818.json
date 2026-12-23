@@ -1,0 +1,101 @@
+{
+  "id": "rm-818",
+  "river": "Corrèze",
+  "section": "Saint Yrieix le Déjalat (Pont de Lanour - Le saut du Loup)",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont de Lanour",
+  "takeOut": "Le saut du Loup",
+  "start": [
+    45.4685,
+    1.9648
+  ],
+  "end": [
+    45.4688,
+    1.9469
+  ],
+  "km": 2.1,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 679
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "60",
+    "good": "75",
+    "max": "100",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.6,
+        "gmin": 0.75,
+        "gmax": 0.75,
+        "max": 1
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=818"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 2.1,
+    "matched": true
+  },
+  "page": "/rios/correze/saint-yrieix-le-dejalat-pont-de-lanour-le-saut-du-loup-rm818/",
+  "rivermap": {
+    "id": 818,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

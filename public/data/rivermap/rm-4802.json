@@ -1,0 +1,101 @@
+{
+  "id": "rm-4802",
+  "river": "Avon",
+  "section": "Spey",
+  "country": "Reino Unido",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    57.2396,
+    -3.389
+  ],
+  "end": [
+    57.4056,
+    -3.361
+  ],
+  "km": 24.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1520
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "70",
+    "good": "85",
+    "max": "120",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.7,
+        "gmin": 0.8,
+        "gmax": 1,
+        "max": 1.2
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=4802"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 24.2,
+    "matched": true
+  },
+  "page": "/rios/avon/spey-rm4802/",
+  "rivermap": {
+    "id": 4802,
+    "type": "section",
+    "spots": "(V)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 4.5,
+    "max": 6,
+    "text": "4,5–6 h",
+    "basis": "distancia y dificultad"
+  }
+}

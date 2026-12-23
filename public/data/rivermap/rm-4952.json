@@ -1,0 +1,109 @@
+{
+  "id": "rm-4952",
+  "river": "Dee",
+  "section": "Grampian Garthdee",
+  "country": "Reino Unido",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    57.1019,
+    -2.2222
+  ],
+  "end": [
+    57.1408,
+    -2.071
+  ],
+  "km": 11.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "welsh-rivers",
+      "title": "The Welsh Rivers",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
+  "grade": "I",
+  "gmin": 1,
+  "gmax": 1,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1552
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "0",
+    "good": "100",
+    "max": "200",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0,
+        "gmin": 1,
+        "gmax": 1,
+        "max": 2
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=4952"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 11.8,
+    "matched": true
+  },
+  "page": "/rios/dee/grampian-garthdee-rm4952/",
+  "rivermap": {
+    "id": 4952,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

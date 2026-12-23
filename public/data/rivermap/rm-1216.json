@@ -1,0 +1,92 @@
+{
+  "id": "rm-1216",
+  "river": "Hérault",
+  "section": "Le Mercou - Confluence avec la Vis",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Le Mercou",
+  "takeOut": "Confluence avec la Vis",
+  "start": [
+    43.9805,
+    3.6911
+  ],
+  "end": [
+    43.9393,
+    3.6897
+  ],
+  "km": 6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "kayak-cevennes-2",
+      "title": "Kayak Cévennes 2",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 876
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=1216"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 6,
+    "matched": true
+  },
+  "page": "/rios/herault/le-mercou-confluence-avec-la-vis-rm1216/",
+  "rivermap": {
+    "id": 1216,
+    "type": "section",
+    "spots": "(X)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

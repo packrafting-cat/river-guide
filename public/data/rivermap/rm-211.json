@@ -1,0 +1,101 @@
+{
+  "id": "rm-211",
+  "river": "Scheulte",
+  "section": "Courchapoix - Courroux",
+  "country": "Suiza",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Courchapoix",
+  "takeOut": "Courroux",
+  "start": [
+    47.3482,
+    7.4576
+  ],
+  "end": [
+    47.3639,
+    7.375
+  ],
+  "km": 8.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 280
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "2,5",
+    "good": "4,5",
+    "max": "6,5",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 2.5,
+        "gmin": 4.5,
+        "gmax": 4.5,
+        "max": 6.5
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=211"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 8.2,
+    "matched": true
+  },
+  "page": "/rios/scheulte/courchapoix-courroux-rm211/",
+  "rivermap": {
+    "id": 211,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

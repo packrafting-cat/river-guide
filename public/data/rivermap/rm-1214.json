@@ -1,0 +1,101 @@
+{
+  "id": "rm-1214",
+  "river": "Chapeauroux",
+  "section": "Pont de Laval-Atger - Camping de Chapeauroux",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont de Laval-Atger",
+  "takeOut": "Camping de Chapeauroux",
+  "start": [
+    44.8086,
+    3.6952
+  ],
+  "end": [
+    44.8388,
+    3.7379
+  ],
+  "km": 9.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 963
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "6",
+    "good": "12",
+    "max": "18",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 6,
+        "gmin": 12,
+        "gmax": 12,
+        "max": 18
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=1214"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 9.7,
+    "matched": true
+  },
+  "page": "/rios/chapeauroux/pont-de-laval-atger-camping-de-chapeauroux-rm1214/",
+  "rivermap": {
+    "id": 1214,
+    "type": "section",
+    "spots": "(V,X)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2.5,
+    "max": 3,
+    "text": "2,5–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

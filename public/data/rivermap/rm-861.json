@@ -1,0 +1,101 @@
+{
+  "id": "rm-861",
+  "river": "Gravona",
+  "section": "Camping de Tavaco - Sarrola Carcopino (Pont de Cuttoli, D1)",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    42.0288,
+    8.9114
+  ],
+  "end": [
+    41.9804,
+    8.8399
+  ],
+  "km": 9.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 686
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "140",
+    "good": "170",
+    "max": "200",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.4,
+        "gmin": 1.7,
+        "gmax": 1.7,
+        "max": 2
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=861"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 9.5,
+    "matched": true
+  },
+  "page": "/rios/gravona/camping-de-tavaco-sarrola-carcopino-pont-de-cuttoli-d1-rm861/",
+  "rivermap": {
+    "id": 861,
+    "type": "section",
+    "spots": "(V,X)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

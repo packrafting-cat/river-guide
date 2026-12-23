@@ -1,0 +1,101 @@
+{
+  "id": "rm-1430",
+  "river": "Austbygdåi",
+  "section": "Middle (Nyrud - Hagen)",
+  "country": "Noruega",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Nyrud",
+  "takeOut": "Hagen",
+  "start": [
+    60.1174,
+    8.7165
+  ],
+  "end": [
+    60.0626,
+    8.7823
+  ],
+  "km": 8.4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1167
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "11",
+    "good": "22",
+    "max": "30",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 11,
+        "gmin": 22,
+        "gmax": 22,
+        "max": 30
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=1430"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 8.4,
+    "matched": true
+  },
+  "page": "/rios/austbygdai/middle-nyrud-hagen-rm1430/",
+  "rivermap": {
+    "id": 1430,
+    "type": "section",
+    "spots": "(IV-V,X)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

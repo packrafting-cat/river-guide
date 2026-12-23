@@ -1,0 +1,101 @@
+{
+  "id": "rm-899",
+  "river": "Tarentaine",
+  "section": "Barrage de la Tarentaine - Pont du Diable",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Barrage de la Tarentaine",
+  "takeOut": "Pont du Diable",
+  "start": [
+    45.4494,
+    2.6897
+  ],
+  "end": [
+    45.4407,
+    2.6211
+  ],
+  "km": 7.4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V-VI",
+  "gmin": 5,
+  "gmax": 6,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 692
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "18",
+    "good": "20",
+    "max": "23",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 18,
+        "gmin": 20,
+        "gmax": 20,
+        "max": 23
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=899"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7.4,
+    "matched": true
+  },
+  "page": "/rios/tarentaine/barrage-de-la-tarentaine-pont-du-diable-rm899/",
+  "rivermap": {
+    "id": 899,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

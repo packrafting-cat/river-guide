@@ -1,0 +1,101 @@
+{
+  "id": "rm-5083",
+  "river": "Hnilec",
+  "section": "Dobšinská jaskyňa - Stratenská píla",
+  "country": "Eslovaquia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Dobšinská jaskyňa",
+  "takeOut": "Stratenská píla",
+  "start": [
+    48.8755,
+    20.2895
+  ],
+  "end": [
+    48.8729,
+    20.3609
+  ],
+  "km": 9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1577
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "85",
+    "good": "95",
+    "max": "110",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.85,
+        "gmin": 0.95,
+        "gmax": 0.95,
+        "max": 1.1
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=5083"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 9,
+    "matched": true
+  },
+  "page": "/rios/hnilec/dobsinska-jaskyna-stratenska-pila-rm5083/",
+  "rivermap": {
+    "id": 5083,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

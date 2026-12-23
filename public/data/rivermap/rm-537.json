@@ -1,0 +1,101 @@
+{
+  "id": "rm-537",
+  "river": "Rißbach",
+  "section": "Standard (Hinterriß - Klamm)",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Hinterriß",
+  "takeOut": "Klamm",
+  "start": [
+    47.4687,
+    11.478
+  ],
+  "end": [
+    47.5128,
+    11.4443
+  ],
+  "km": 6.4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 478
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "95",
+    "good": "125",
+    "max": "150",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.95,
+        "gmin": 1.25,
+        "gmax": 1.25,
+        "max": 1.5
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=537"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 6.4,
+    "matched": true
+  },
+  "page": "/rios/ri-bach/standard-hinterri-klamm-rm537/",
+  "rivermap": {
+    "id": 537,
+    "type": "section",
+    "spots": "(IV)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

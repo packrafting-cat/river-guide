@@ -1,0 +1,101 @@
+{
+  "id": "rm-1504",
+  "river": "Åsta",
+  "section": "Holmbua - Åsta",
+  "country": "Noruega",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Holmbua",
+  "takeOut": "Åsta",
+  "start": [
+    61.1037,
+    11.1516
+  ],
+  "end": [
+    61.0768,
+    11.345
+  ],
+  "km": 11.9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1174
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "14",
+    "good": null,
+    "max": "40",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 14,
+        "gmin": 20,
+        "gmax": 32,
+        "max": 40
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=1504"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 11.9,
+    "matched": true
+  },
+  "page": "/rios/asta/holmbua-asta-rm1504/",
+  "rivermap": {
+    "id": 1504,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 3,
+    "max": 4,
+    "text": "3–4 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "rm-443",
+  "river": "Weiss",
+  "section": "Hachimette - Pont D 11",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Hachimette",
+  "takeOut": "Pont D 11",
+  "start": [
+    48.1499,
+    7.1924
+  ],
+  "end": [
+    48.157,
+    7.217
+  ],
+  "km": 2.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 306
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPkoTGwra32CIonefcyiKeELevcJeGjUi59QhgqQuvUWwVKwp7vuedT6CuG7S5YnLTNjVrG2H48Exm91gWAO7c9Regy64kf44NyJq56WyJjThrK3UhT",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPkoTGwra32CIonefcyiKeELevcJeGjUi59QhgqQuvUWwVKwp7vuedT6CuG7S5YnLTNjVrG2H48Exm91gWAO7c9Regy64kf44NyJq56WyJjThrK3UhT",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczPkoTGwra32CIonefcyiKeELevcJeGjUi59QhgqQuvUWwVKwp7vuedT6CuG7S5YnLTNjVrG2H48Exm91gWAO7c9Regy64kf44NyJq56WyJjThrK3UhT",
+    "https://lh3.googleusercontent.com/pw/AP1GczPHEHSXvJ-mZ9MqeeiDudVCf6sD2U4OmkHNJEpyVg-_iIBYuQoU80mV8Ks4qLo3dqHFeyOIap2VZvpycwvCLJBFVbFhhtucKhk2JQZ6cY7aI0Kqqlth",
+    "https://lh3.googleusercontent.com/pw/AP1GczP5RaJHs3LKHmI-SYxl5hozckYYXIP-Lq7z8gr44eyC9bTdJ-f5FZwUqqdzk4u0ShKC0a0zA7-Fi330geSlFehNcrTae42EMEYLrMUv45z6fvVWxNjW"
+  ],
+  "albums": [],
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=443"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 2.2,
+    "matched": true
+  },
+  "page": "/rios/weiss/hachimette-pont-d-11-rm443/",
+  "rivermap": {
+    "id": 443,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

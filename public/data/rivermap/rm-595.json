@@ -1,0 +1,101 @@
+{
+  "id": "rm-595",
+  "river": "Taravo",
+  "section": "Ponte Novu - Pont de Traghjettu Ghjuvanni D26",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Ponte Novu",
+  "takeOut": "Pont de Traghjettu Ghjuvanni D26",
+  "start": [
+    41.88,
+    9.0765
+  ],
+  "end": [
+    41.8461,
+    9.0341
+  ],
+  "km": 6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 425
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "110",
+    "good": "140",
+    "max": "180",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.1,
+        "gmin": 1.4,
+        "gmax": 1.4,
+        "max": 1.8
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=595"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 6,
+    "matched": true
+  },
+  "page": "/rios/taravo/ponte-novu-pont-de-traghjettu-ghjuvanni-d26-rm595/",
+  "rivermap": {
+    "id": 595,
+    "type": "section",
+    "spots": "(IV,V)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "rm-1241",
+  "river": "Fella",
+  "section": "Pontebba - Dogna",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pontebba",
+  "takeOut": "Dogna",
+  "start": [
+    46.4937,
+    13.3015
+  ],
+  "end": [
+    46.4485,
+    13.3174
+  ],
+  "km": 6.1,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 880
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "-120",
+    "good": "-55",
+    "max": null,
+    "units": "cm"
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=1241"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 6.1,
+    "matched": true
+  },
+  "page": "/rios/fella/pontebba-dogna-rm1241/",
+  "rivermap": {
+    "id": 1241,
+    "type": "section",
+    "spots": "(V)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

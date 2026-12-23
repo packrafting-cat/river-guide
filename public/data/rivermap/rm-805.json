@@ -1,0 +1,109 @@
+{
+  "id": "rm-805",
+  "river": "Baume",
+  "section": "Pont des Malines - Pont submersible de Vernon",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pont des Malines",
+  "takeOut": "Pont submersible de Vernon",
+  "start": [
+    44.5158,
+    4.2084
+  ],
+  "end": [
+    44.4993,
+    4.2259
+  ],
+  "km": 3.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 626
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "15",
+    "good": "40",
+    "max": "300",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 15,
+        "gmin": 40,
+        "gmax": 40,
+        "max": 300
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMiQE4U8WIdLvbPi9vSrSoQCXO4JUBHfLpQ0cSW9wEcwDZMHYYGvr0DyMVO4sIwogsXyCYo-1maG30RijHMBtiRJBXIXJDuMEhwewqGvU6F2m5a01zM",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMiQE4U8WIdLvbPi9vSrSoQCXO4JUBHfLpQ0cSW9wEcwDZMHYYGvr0DyMVO4sIwogsXyCYo-1maG30RijHMBtiRJBXIXJDuMEhwewqGvU6F2m5a01zM",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczMiQE4U8WIdLvbPi9vSrSoQCXO4JUBHfLpQ0cSW9wEcwDZMHYYGvr0DyMVO4sIwogsXyCYo-1maG30RijHMBtiRJBXIXJDuMEhwewqGvU6F2m5a01zM",
+    "https://lh3.googleusercontent.com/pw/AP1GczMZ00V1Mi9gnu8GkCYZwIVXDyh4EzyU-l9MU93P1RbM60yd5-7FyZ1QHdnlrx7k3nc0kWVefx5XQXwjMbKm2VjeyqMo0ulyN6dXB8AfmvNoia-HaoVp",
+    "https://lh3.googleusercontent.com/pw/AP1GczMq9RNEaL2rj9Y_3Ad7oSWSt6KbsOKtL3tAMcn7-gmPLa_tEju40hmIHd0TNLaiU1BWaANm0V22ZSALuRPqjPtcsgwkERVqhi0lgrlXuaRrUfoWT3-W",
+    "https://lh3.googleusercontent.com/pw/AP1GczPVA8Atwl8trZxYTFXQMKDkeN_PRm2VUrPMm5J4rJwhgMeLvfAD3pk7jkfb46AFrKPpjmKVCbN6_NiqHbeke4tUi8p0kVFs0SvRb6xDtuR6N3WM5cox",
+    "https://lh3.googleusercontent.com/pw/AP1GczOauTqlNBMpnpMIIhVPKv9D_HC6VyxOtmLmEbND_SJP6R8Tq05eyOIJix0Th2jaVAPwauauKRLdxotzRQI25IRYcK0nYSklcBX0ZK-rtAKIyyQDLQP4",
+    "https://lh3.googleusercontent.com/pw/AP1GczMce_YSrRPaLGHwFWnM6ygbEp6d1XvcVuJV3zgoo2YUMm2QKt4nNL6DerFLMX7xCE7_6gZvLjgml7fPbHvXu5pcBDzWH3Oa4O6B_NTa3FCmqps_tx-u",
+    "https://lh3.googleusercontent.com/pw/AP1GczMzTCy9uH8LLe_J6f94lwgcPsaLnuMuCPj1NabndMsY2fngE9qo5qu2zNWKCRClS1bcDHuDjhqXqXV-F1mVcc6sRIkk7khYj38w6CjeR1o9_tNr_9uR"
+  ],
+  "albums": [],
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=805"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.8,
+    "matched": true
+  },
+  "page": "/rios/baume/pont-des-malines-pont-submersible-de-vernon-rm805/",
+  "rivermap": {
+    "id": 805,
+    "type": "section",
+    "spots": "(III+)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -2651,7 +2651,7 @@
       "grade": true,
       "source": true,
       "gauge": false,
-      "ranges": false
+      "ranges": true
     },
     "dora-baltea-t2-ponte-di-legno-champex-clase-iv-v": {
       "gps": false,
@@ -2664,7 +2664,7 @@
       "grade": true,
       "source": true,
       "gauge": false,
-      "ranges": false
+      "ranges": true
     },
     "dora-baltea-t3-champex-pre-saint-didier-clase-iv": {
       "gps": false,
@@ -2856,7 +2856,7 @@
       "image": true,
       "gallery": true,
       "duration": false,
-      "grade": false,
+      "grade": true,
       "source": true,
       "gauge": true,
       "ranges": false
@@ -5381,7 +5381,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "fojnicka-rijeka-kiseljak-buci": {
       "gps": false,
@@ -5394,7 +5394,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "biostica": {
       "gps": false,
@@ -6005,7 +6005,7 @@
       "grade": true,
       "source": true,
       "gauge": false,
-      "ranges": false
+      "ranges": true
     },
     "dochart-falls-of-dochart": {
       "gps": false,

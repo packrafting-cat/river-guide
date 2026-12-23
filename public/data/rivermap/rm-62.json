@@ -1,0 +1,101 @@
+{
+  "id": "rm-62",
+  "river": "Rovana di Campo",
+  "section": "Niva - Collinasca",
+  "country": "Suiza",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Niva",
+  "takeOut": "Collinasca",
+  "start": [
+    46.2885,
+    8.5337
+  ],
+  "end": [
+    46.3037,
+    8.554
+  ],
+  "km": 2.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 46
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "0,8",
+    "good": null,
+    "max": null,
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 0.8,
+        "gmin": 1.5,
+        "gmax": 2.4,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=62"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 2.5,
+    "matched": true
+  },
+  "page": "/rios/rovana-di-campo/niva-collinasca-rm62/",
+  "rivermap": {
+    "id": 62,
+    "type": "section",
+    "spots": "(VI)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

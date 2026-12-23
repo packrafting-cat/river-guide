@@ -990,6 +990,14 @@
     ],
     "ranges": [
       {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 120,
+        "gmin": 135,
+        "gmax": 135,
+        "max": 150
+      },
+      {
         "src": "whitewater.guide",
         "on": "q",
         "min": 0.3,
@@ -1030,6 +1038,14 @@
     ],
     "ranges": [
       {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 40,
+        "gmax": 40,
+        "max": null
+      },
+      {
         "src": "RiverApp",
         "on": "q",
         "min": 0.3,
@@ -1049,6 +1065,14 @@
       "hubeau:X031001001"
     ],
     "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 22,
+        "gmin": 80,
+        "gmax": 80,
+        "max": 250
+      },
       {
         "src": "RiverApp",
         "on": "q",
@@ -1098,6 +1122,14 @@
     ],
     "ranges": [
       {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 22,
+        "gmin": 80,
+        "gmax": 80,
+        "max": 250
+      },
+      {
         "src": "RiverApp",
         "on": "q",
         "min": 10,
@@ -1139,11 +1171,11 @@
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
-        "min": 30,
-        "gmin": 40,
-        "gmax": 65,
-        "max": 75
+        "on": "h",
+        "min": 0.3,
+        "gmin": 0.4,
+        "gmax": 0.65,
+        "max": 0.75
       },
       {
         "src": "whitewater.guide",
@@ -1256,6 +1288,46 @@
         "gmin": 18,
         "gmax": 40,
         "max": 50
+      }
+    ]
+  },
+  {
+    "id": "fojnicka-rijeka-buci-visoko",
+    "river": "Fojnička rijeka",
+    "section": "Buci - Visoko",
+    "grade": "I-II",
+    "url": "/rios/fojnicka-rijeka/buci-visoko/",
+    "stations": [
+      "voda-ba:4220"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": -0.15,
+        "gmin": 0.1,
+        "gmax": 0.25,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "fojnicka-rijeka-kiseljak-buci",
+    "river": "Fojnička rijeka",
+    "section": "Kiseljak - Buci",
+    "grade": "I-II (III+)",
+    "url": "/rios/fojnicka-rijeka/kiseljak-buci/",
+    "stations": [
+      "voda-ba:4220"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": -0.1,
+        "gmin": 0.05,
+        "gmax": 0.25,
+        "max": null
       }
     ]
   },
@@ -1387,10 +1459,10 @@
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
-        "min": 35,
-        "gmin": 50,
-        "gmax": 80,
+        "on": "h",
+        "min": 0.35,
+        "gmin": 0.5,
+        "gmax": 0.8,
         "max": null
       },
       {
@@ -1423,10 +1495,10 @@
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
-        "min": 30,
-        "gmin": 35,
-        "gmax": 70,
+        "on": "h",
+        "min": 0.3,
+        "gmin": 0.35,
+        "gmax": 0.7,
         "max": null
       },
       {
@@ -1459,10 +1531,10 @@
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
-        "min": 30,
-        "gmin": 35,
-        "gmax": 80,
+        "on": "h",
+        "min": 0.3,
+        "gmin": 0.35,
+        "gmax": 0.8,
         "max": null
       },
       {
@@ -3333,8 +3405,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 0.3,
-        "gmin": null,
-        "gmax": null,
+        "gmin": 0.4,
+        "gmax": 0.8,
         "max": 0.9
       }
     ]

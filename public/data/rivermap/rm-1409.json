@@ -1,0 +1,101 @@
+{
+  "id": "rm-1409",
+  "river": "Valldøla",
+  "section": "Middle (Langdalen - Grønning)",
+  "country": "Noruega",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Langdalen",
+  "takeOut": "Grønning",
+  "start": [
+    62.3742,
+    7.5569
+  ],
+  "end": [
+    62.3297,
+    7.5087
+  ],
+  "km": 6.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1054
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "16",
+    "good": "25",
+    "max": "35",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 16,
+        "gmin": 25,
+        "gmax": 25,
+        "max": 35
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=1409"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 6.7,
+    "matched": true
+  },
+  "page": "/rios/valld-la/middle-langdalen-gr-nning-rm1409/",
+  "rivermap": {
+    "id": 1409,
+    "type": "section",
+    "spots": "(IV+)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

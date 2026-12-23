@@ -1,0 +1,105 @@
+{
+  "id": "rm-731",
+  "river": "Savinja",
+  "section": "Raduha - Ljubno",
+  "country": "Eslovenia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Raduha",
+  "takeOut": "Ljubno",
+  "start": [
+    46.3582,
+    14.758
+  ],
+  "end": [
+    46.3695,
+    14.7979
+  ],
+  "km": 3.9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 604
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "20",
+    "good": "60",
+    "max": "120",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 20,
+        "gmin": 60,
+        "gmax": 60,
+        "max": 120
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPOANy0qulpW1OtwEu7fX4ZOHx-STE73Y5d34RkceKILA9hbXz57QAZs7FwSfmTDh-FJROIbJOW25VH3BuYC_O-zSuh9fbTbVWw6h-I1Vtc1-k2b14v",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPOANy0qulpW1OtwEu7fX4ZOHx-STE73Y5d34RkceKILA9hbXz57QAZs7FwSfmTDh-FJROIbJOW25VH3BuYC_O-zSuh9fbTbVWw6h-I1Vtc1-k2b14v",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczPOANy0qulpW1OtwEu7fX4ZOHx-STE73Y5d34RkceKILA9hbXz57QAZs7FwSfmTDh-FJROIbJOW25VH3BuYC_O-zSuh9fbTbVWw6h-I1Vtc1-k2b14v",
+    "https://lh3.googleusercontent.com/pw/AP1GczPA_zJO4qamRizQPIEN7al7PcM9TwAZcmrPY1UfeLqAgRI5vzlSJAc-ik7Yvn7jMYIheeIZjy3W8Vd3_1tnyAZWdGDqKiPZHX8OwK9Ar4ol5UdZiWoO",
+    "https://lh3.googleusercontent.com/pw/AP1GczMWI7owtC0U9awLWuJVzFPbgMho3xMkPqVsI0mhMiiBmZxlP9RhFflpogLrLQPRsLbvIyBuRx2xWBFsloBDDlonhAS5tzb6ndQ2y8GRA62W1trIiG9v"
+  ],
+  "albums": [],
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=731"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.9,
+    "matched": true
+  },
+  "page": "/rios/savinja/raduha-ljubno-rm731/",
+  "rivermap": {
+    "id": 731,
+    "type": "section",
+    "spots": "(IV+)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

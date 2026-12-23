@@ -1,0 +1,101 @@
+{
+  "id": "rm-174",
+  "river": "Bregenzerach",
+  "section": "Egger Schlucht (Wehr Egg - Müselbach)",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Wehr Egg",
+  "takeOut": "Müselbach",
+  "start": [
+    47.4286,
+    9.8875
+  ],
+  "end": [
+    47.4608,
+    9.8758
+  ],
+  "km": 5.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 260
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "12",
+    "good": "30",
+    "max": "50",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 12,
+        "gmin": 30,
+        "gmax": 30,
+        "max": 50
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=174"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5.7,
+    "matched": true
+  },
+  "page": "/rios/bregenzerach/egger-schlucht-wehr-egg-muselbach-rm174/",
+  "rivermap": {
+    "id": 174,
+    "type": "section",
+    "spots": "(III+)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

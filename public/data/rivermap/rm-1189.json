@@ -1,0 +1,101 @@
+{
+  "id": "rm-1189",
+  "river": "Thur",
+  "section": "Ebnat-Kappel - Lichtensteig",
+  "country": "Suiza",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Ebnat-Kappel",
+  "takeOut": "Lichtensteig",
+  "start": [
+    47.2656,
+    9.1142
+  ],
+  "end": [
+    47.3221,
+    9.0858
+  ],
+  "km": 8.1,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 920
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "12",
+    "good": "40",
+    "max": "60",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 12,
+        "gmin": 40,
+        "gmax": 40,
+        "max": 60
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=1189"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 8.1,
+    "matched": true
+  },
+  "page": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/",
+  "rivermap": {
+    "id": 1189,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

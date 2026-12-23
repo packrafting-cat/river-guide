@@ -1,0 +1,101 @@
+{
+  "id": "rm-1300",
+  "river": "Reuss",
+  "section": "Luzern - Unterlunkhofen",
+  "country": "Suiza",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Luzern",
+  "takeOut": "Unterlunkhofen",
+  "start": [
+    47.0584,
+    8.2877
+  ],
+  "end": [
+    47.3194,
+    8.3739
+  ],
+  "km": 36.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1046
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "70",
+    "good": "250",
+    "max": "400",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 70,
+        "gmin": 250,
+        "gmax": 250,
+        "max": 400
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=1300"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 36.7,
+    "matched": true
+  },
+  "page": "/rios/reuss/luzern-unterlunkhofen-rm1300/",
+  "rivermap": {
+    "id": 1300,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 5.5,
+    "max": 8,
+    "text": "5,5–8 h",
+    "basis": "distancia y dificultad"
+  }
+}

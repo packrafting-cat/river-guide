@@ -26,9 +26,9 @@
     "org": "Packrafting.cat",
     "id": "sergi-tur"
   },
-  "grade": null,
-  "gmin": null,
-  "gmax": null,
+  "grade": "I",
+  "gmin": 1,
+  "gmax": 1,
   "category": null,
   "kind": "river",
   "craft": "packraft",

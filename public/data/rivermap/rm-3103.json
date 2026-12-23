@@ -1,0 +1,101 @@
+{
+  "id": "rm-3103",
+  "river": "Arno",
+  "section": "Arno a Giovi (La Lama - Castelluccio)",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "La Lama",
+  "takeOut": "Castelluccio",
+  "start": [
+    43.5475,
+    11.85
+  ],
+  "end": [
+    43.52,
+    11.8286
+  ],
+  "km": 6.1,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1284
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "115",
+    "good": "145",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.15,
+        "gmin": 1.45,
+        "gmax": 1.45,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=3103"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 6.1,
+    "matched": true
+  },
+  "page": "/rios/arno/arno-a-giovi-la-lama-castelluccio-rm3103/",
+  "rivermap": {
+    "id": 3103,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

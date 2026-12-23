@@ -1,0 +1,84 @@
+{
+  "id": "rm-1113",
+  "river": "Fium Orbo",
+  "section": "Bas (sous Retenu de Trevadine - Pont de la Route de Pratello)",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "sous Retenu de Trevadine",
+  "takeOut": "Pont de la Route de Pratello",
+  "start": [
+    42.0922,
+    9.3206
+  ],
+  "end": [
+    42.0632,
+    9.3676
+  ],
+  "km": 7.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 932
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=1113"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7.2,
+    "matched": true
+  },
+  "page": "/rios/fium-orbo/bas-sous-retenu-de-trevadine-pont-de-la-route-de-pratello-rm1113/",
+  "rivermap": {
+    "id": 1113,
+    "type": "section",
+    "spots": "(IV,V)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

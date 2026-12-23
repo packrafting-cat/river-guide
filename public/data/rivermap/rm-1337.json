@@ -1,0 +1,84 @@
+{
+  "id": "rm-1337",
+  "river": "Vienne",
+  "section": "Tarnac (Pont de Guillaume, D 109) - Pont D69a vers le Pont",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Tarnac (Pont de Guillaume, D 109)",
+  "takeOut": "Pont D69a vers le Pont",
+  "start": [
+    45.6881,
+    1.9572
+  ],
+  "end": [
+    45.684,
+    1.9007
+  ],
+  "km": 7.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1117
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=1337"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7.7,
+    "matched": true
+  },
+  "page": "/rios/vienne/tarnac-pont-de-guillaume-d-109-pont-d69a-vers-le-pont-rm1337/",
+  "rivermap": {
+    "id": 1337,
+    "type": "section",
+    "spots": "(IV)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

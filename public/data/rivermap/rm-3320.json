@@ -1,0 +1,101 @@
+{
+  "id": "rm-3320",
+  "river": "Strona",
+  "section": "Middle (Piana di Fornero - Diga di Vallestrona)",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Piana di Fornero",
+  "takeOut": "Diga di Vallestrona",
+  "start": [
+    45.9092,
+    8.3207
+  ],
+  "end": [
+    45.9084,
+    8.3464
+  ],
+  "km": 2.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1379
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "39",
+    "good": "55",
+    "max": "100",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.39,
+        "gmin": 0.4,
+        "gmax": 0.65,
+        "max": 1
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=3320"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 2.3,
+    "matched": true
+  },
+  "page": "/rios/strona/middle-piana-di-fornero-diga-di-vallestrona-rm3320/",
+  "rivermap": {
+    "id": 3320,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "id": "rm-4848",
+  "river": "Lochy",
+  "section": "Fort William",
+  "country": "Reino Unido",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    56.9109,
+    -4.9968
+  ],
+  "end": [
+    56.8327,
+    -5.0809
+  ],
+  "km": 12.4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "I",
+  "gmin": 1,
+  "gmax": 1,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1473
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "0",
+    "good": "90",
+    "max": "240",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0,
+        "gmin": 0.6,
+        "gmax": 1.4,
+        "max": 2.4
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=4848"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 12.4,
+    "matched": true
+  },
+  "page": "/rios/lochy/fort-william-rm4848/",
+  "rivermap": {
+    "id": 4848,
+    "type": "section",
+    "spots": "(III)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

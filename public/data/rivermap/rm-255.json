@@ -1,0 +1,132 @@
+{
+  "id": "rm-255",
+  "river": "Entschlige",
+  "section": "Pochtenkessel - Achseten",
+  "country": "Suiza",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Pochtenkessel",
+  "takeOut": "Achseten",
+  "start": [
+    46.5211,
+    7.5891
+  ],
+  "end": [
+    46.5302,
+    7.594
+  ],
+  "km": 1.1,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 293
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "5",
+    "good": "10",
+    "max": "15",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 5,
+        "gmin": 10,
+        "gmax": 10,
+        "max": 15
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczP5_fMBn3GJF6okjVOtL1ELNKhiTU1Ooyu1beXadFBhdMkZqWFN-Il5KjTl2EDuU0HzWbrESnj4w5K3RzXOy4pNjphNUftL7PDPWUmRqtY60DYk8xVZ",
+    "https://lh3.googleusercontent.com/pw/AP1GczNyPgJdIfPgF49m0wiYMFH2f1TKh17vnLBsHJgXM3TeYx7o-JLCMDRhTDf27TV4uIeE86-oy2HtAKRb-NovwQS-yFJVB6UkgF4PamYeH7khrOqIg152",
+    "https://lh3.googleusercontent.com/pw/AP1GczOW5BITMWo2Z4W8ir7rBXBZ4B-6t2UFBfaDTQXj6r3Y7ORS5Rss4ik3HZHfq2bH8Xu3wCBYGpG86Sgisq5KEiH8SaX7TSCawud2c4lH0Rs7rvnpZgNi",
+    "https://lh3.googleusercontent.com/pw/AP1GczOJIGVZY9oLBLY6AMWUGj4EvD6Gh_7EaiFTxg_zR5cIVKcti7aNWFnOBoD89yBTmBmn3rLH1Q-mSoYBZDuttpfHVbzPhJQabPGeogLns5YLcNYcUvzS",
+    "https://lh3.googleusercontent.com/pw/AP1GczNPFG6rZudCktzKODQ-QUxuaf3UfPbIytA9HhQqdFPOJWX3Zhre18o9nGC17iVdTwmA9yND2WYF9x1qTnL7FxH2AOB9ppF0IJUB5KNQW7vMPWcUKfeG",
+    "https://lh3.googleusercontent.com/pw/AP1GczMAVPEqMkrsBVvb4vEqczAomWQCUCCKG1RBRzC-r_fJI6n_huqNsxwN1cD7jb8h4u1FQO7wjjqeH5qc2Jj0W7xLTmKud7PmHBV6iR2vEU0lt2f8G0ae",
+    "https://lh3.googleusercontent.com/pw/AP1GczP-raAO5WVJ9ZB6rMvuD8NW7dOOw20cjd-aTJ9ieb3E_L5NRf7-cQ7V5KdYMiMto1yGCZjZk22RYfQXnoa_jzmuCT4rBWKuELnaxw-1_4CryA6N-6n5",
+    "https://lh3.googleusercontent.com/pw/AP1GczNWG7uB0dj3sgZ_9Rs04woyBugCXBCEapyCSyF6ilEYMi2bZMhLWs6ztBvULAIDd120DkT4fanrIDNh3CcPbHVtKi2vtG-ETttrRCyAZFgNdWwdmY3j",
+    "https://lh3.googleusercontent.com/pw/AP1GczM-wqip-yZ_MyDdC-V36rWW6MMznuwDjuy0KtWI7Yjsn8zC9radWAEwB3xso6lP1NJHPRAk84CGlzTfrZzpqBIoHQCgFQaovrbXA18GjoEXZETIb-ib",
+    "https://lh3.googleusercontent.com/pw/AP1GczMANNoGdlH_tXW4_d0S_GhvA-9k3svhGAOLPMfYVcd-JZjIo_zeCakrbo6H85y4WPh3MMx2y1Fkkv1C6de2p409aqBc9M8Oj9UjoLqxvOHeEDXl2dwH",
+    "https://lh3.googleusercontent.com/pw/AP1GczMWiTaHz1IVjw9lTlQMKTMNze_WquMME69asU0RZZ8yBR90-NRQqC2bWIC-J-U0mm20g59k8a8hu96gSMqSP7GGZy96Rgzslmou3XjEgs16oCEATGfI",
+    "https://lh3.googleusercontent.com/pw/AP1GczOniHNok98-uZTl13-dxq1-zVrR2i_TIsTS3enQt9yiyUoQgeQUVE9zmecc4yWy0ogo4YH4DjF1XS9Q8JpapaQK9rCefBMVicBTDdWgmT6-YD7Nt0s0",
+    "https://lh3.googleusercontent.com/pw/AP1GczN9atL-MNfyymZK2g7PvCjkUuwB7dzsIVNuqCzESkZk53chTYyV-ywA7VSb0Qhg-Qag6oBTabUyB68qrwQ0YbWVv8zUh1x_-FoHNnvBsECUpFGXW79Q",
+    "https://lh3.googleusercontent.com/pw/AP1GczNjTYw0_ZhFabyloYJ1j2YqpV8gMWu6JLax7yCPQ8U0sffB37cCsq0-lGIyQRQSEp7HXWasBxcPiNpxpJh14Errb49P0JOJIUQBHGIZTgYa-iV2Kjvq",
+    "https://lh3.googleusercontent.com/pw/AP1GczPveq2AAYWGnegk-NoPwRbZq66AUwJLV3YXpmN9Jy5PmzhuorEJqQ9zqY1prKpGpvQtRKRTMQxtygnlPz8thbhFHsh6BimwNdjocX1fpNyR5OhYucYf",
+    "https://lh3.googleusercontent.com/pw/AP1GczOwCpu2roK8h-Az85eLn2e-wNjduJZqpVXSnbYmGZvu0VKUbILPPzJRtjm-JWM_WGp4Myg2nPzHAoTxHpE68J_m31XTLy1XPLrOSzoYpwcNxdtq1-Aa",
+    "https://lh3.googleusercontent.com/pw/AP1GczMhrYzTpfi65qjoj7vE89p1ulWS1lAAUHaYtCMu_0AQHy-XYtAJonJILlTAu5OP1JwtgOFc3m4E3OkL30F5tvMHJbQP7VnPKLCoIaPUahD5Im_w_oLo",
+    "https://lh3.googleusercontent.com/pw/AP1GczNAmejf_1HRunE6Mt_aU5McUe-QfbQPkuqbJWxgSRuRnVv9nZvC2eRpchml_zwh73UkuSZemnco7NDzl1T0zPMNOD0wwrj343PjArhSgJUpGD52mste",
+    "https://lh3.googleusercontent.com/pw/AP1GczOJObpnRjlAPzECjy2ABq7dPcB0eD0UFiA0hylF9iFwM9CEBC4-3D_MUJE0QtRZKwJIB175sPnxN5ojzy7phqv8NLcoVKhlGfAaZC8xNcZF1-rxK01_",
+    "https://lh3.googleusercontent.com/pw/AP1GczOIwNOZylWiWhuT4z5pkwPbSxUAu7R44A3Y3erJdB8bl5C3Jz4v6kkr-TWfOzvlFxe-FIq2ZFrO1AeqeHa_QbmxS-Db_CwonTqjhUS77Y14IhrsL5TG",
+    "https://lh3.googleusercontent.com/pw/AP1GczO3p_3RXTqoJ-Xjx98QNuc_7J4lWB9ytxkzKrKKYKmmfV7xMGz0PEP4v25GYHAFMIsilpxcClNjijBDaW9s49QJ60yVu_zHJrHRqYekDTZTCcqgJKQM",
+    "https://lh3.googleusercontent.com/pw/AP1GczO6hsXVqCfHwv28uk24UeFOFKq-tlYQf0-AFoWaJqu2TL-nsXCrnSJ1Rok8zenQkUqnQkCQUerV3GPSNtSXGzO8c9okN7zef76P7CVL39P8ppw9mGMz",
+    "https://lh3.googleusercontent.com/pw/AP1GczO-rquM26hb6uuvAgz-IU5vDw9tmVdynz4cOaoN6-3KJnxot_BC2yAroZkqh9bLZzqWSWvW0P4aRHeqUtWFqRx0NOgqqsWZIdbbY4x2VUHuQ_GNGGJF",
+    "https://lh3.googleusercontent.com/pw/AP1GczMWlg92QsvHitM8if9RRD0Mv-95Thy-p4vuKHjglaSLhZguY2M-1xydBIV-DZ5bginD3e7qHtkEmTSjAXv8MUl2w3aa2vWUhbqztlfXTyZKYwp4TKtb",
+    "https://lh3.googleusercontent.com/pw/AP1GczOFGa1nQUBTM3PH2Wh1TvBZYikxpxOHZ8jga8iA2qFX1pq_aNRq1KXbardpkq1p7EKkF1BkOGCKotgrdkOWFsaK_SWaa6GV7QlTE-VOd9fUUVYnnEQp",
+    "https://lh3.googleusercontent.com/pw/AP1GczNA6GSFB80mCeGKkGkCwPJNS6Vwid6PaOem6ffHbcvCKFpHtvc6gbQdYu9SUDod1DtaSIlKasv8RsPBYk5o1Jm9zf6zU1fG7Lw_qPODBQIpIvT1r0Qv",
+    "https://lh3.googleusercontent.com/pw/AP1GczN8zHyBbEc_3888HJMj1ALxpppfxrIl6GJn9DZOIY3UVWTQ_6kLreIzbs77H5fr5TNk1477D0F7GZZ3GLdNFznybCXezf7xlV82NQtmRnv8T6xTUU0g",
+    "https://lh3.googleusercontent.com/pw/AP1GczP-b1z4SvsMbsD84egu1NdQuTDWCrtKavOkB2p-9PM98h3pcmTBUMccOHIoerFNKobemEIESNFD3UzAGNh4sI7xF7dMP-tOBuaRJ5tnmmFXy0eQHiQm",
+    "https://lh3.googleusercontent.com/pw/AP1GczPqbIGucJDAzZ5GpGeLregJvP32pE6EL30759xMYY1kUwOgQqgYnw5X2h2GiVzKdlNpMTHYCm9UeKIx0r2QrtNBt43LYmbDHHueuCNjwqbD7kKPitgo",
+    "https://lh3.googleusercontent.com/pw/AP1GczP62MmB6N0aYehT8HrGA-LOqHVZzrK_fWMHlZuo1k5EtlfsDFPW9hxigdilLpKyYrY1zajFU3EY9OiXWxQTcGS6rDUuqAWFhwcYgUtMJ-9e3Y4tL6to"
+  ],
+  "albums": [],
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=255"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 1.1,
+    "matched": true
+  },
+  "page": "/rios/entschlige/pochtenkessel-achseten-rm255/",
+  "rivermap": {
+    "id": 255,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

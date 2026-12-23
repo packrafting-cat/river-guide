@@ -1,0 +1,101 @@
+{
+  "id": "rm-1082",
+  "river": "Alzou",
+  "section": "Classique (Le moulin de Ramon - Boscau pont ferroviaire)",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Le moulin de Ramon",
+  "takeOut": "Boscau pont ferroviaire",
+  "start": [
+    44.3901,
+    2.1021
+  ],
+  "end": [
+    44.3637,
+    2.0537
+  ],
+  "km": 7.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 917
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "42",
+    "good": "55",
+    "max": "100",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.42,
+        "gmin": 0.55,
+        "gmax": 0.55,
+        "max": 1
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=1082"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7.7,
+    "matched": true
+  },
+  "page": "/rios/alzou/classique-le-moulin-de-ramon-boscau-pont-ferroviaire-rm1082/",
+  "rivermap": {
+    "id": 1082,
+    "type": "section",
+    "spots": "(IV+)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -70,11 +70,19 @@
   "flow": {
     "gauge": "Estació d'Argentière-la-Bessee (Durance)",
     "gaugeUrl": "https://www.vigicrues.gouv.fr/station/X013001001",
-    "min": null,
-    "good": null,
-    "max": null,
-    "units": null,
+    "min": "120",
+    "good": "135",
+    "max": "150",
+    "units": "m³/s",
     "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 120,
+        "gmin": 135,
+        "gmax": 135,
+        "max": 150
+      },
       {
         "src": "whitewater.guide",
         "on": "q",

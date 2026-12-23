@@ -71,11 +71,19 @@
   "flow": {
     "gauge": null,
     "gaugeUrl": null,
-    "min": null,
+    "min": "20",
     "good": null,
     "max": null,
-    "units": null,
+    "units": "m³/s",
     "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 20,
+        "gmin": 35,
+        "gmax": 80,
+        "max": null
+      },
       {
         "src": "whitewater.guide",
         "on": "h",

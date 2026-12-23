@@ -1,0 +1,101 @@
+{
+  "id": "rm-860",
+  "river": "Gravona",
+  "section": "Bocognano (Passerelle après Busso) - Tavera (Pont de Vignale)",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    42.0925,
+    9.0669
+  ],
+  "end": [
+    42.0767,
+    8.9903
+  ],
+  "km": 7.4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 690
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "145",
+    "good": "170",
+    "max": "200",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.45,
+        "gmin": 1.7,
+        "gmax": 1.7,
+        "max": 2
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=860"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7.4,
+    "matched": true
+  },
+  "page": "/rios/gravona/bocognano-passerelle-apres-busso-tavera-pont-de-vignale-rm860/",
+  "rivermap": {
+    "id": 860,
+    "type": "section",
+    "spots": "(IV+,V)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

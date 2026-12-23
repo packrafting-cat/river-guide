@@ -66,7 +66,7 @@
     "min": "38",
     "good": "47-35",
     "max": "75",
-    "units": null,
+    "units": "cm",
     "ranges": [
       {
         "src": "whitewater.guide",

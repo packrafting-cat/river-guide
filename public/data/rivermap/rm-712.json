@@ -1,0 +1,101 @@
+{
+  "id": "rm-712",
+  "river": "Tarnon",
+  "section": "Maison forestiére du Marquairès - Rousses",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Maison forestiére du Marquairès",
+  "takeOut": "Rousses",
+  "start": [
+    44.186,
+    3.594
+  ],
+  "end": [
+    44.2055,
+    3.587
+  ],
+  "km": 3.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 573
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "75",
+    "good": "110",
+    "max": "145",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.75,
+        "gmin": 1.1,
+        "gmax": 1.1,
+        "max": 1.45
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=712"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.3,
+    "matched": true
+  },
+  "page": "/rios/tarnon/maison-forestiere-du-marquaires-rousses-rm712/",
+  "rivermap": {
+    "id": 712,
+    "type": "section",
+    "spots": "(V)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

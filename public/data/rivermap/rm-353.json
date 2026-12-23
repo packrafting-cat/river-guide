@@ -1,0 +1,101 @@
+{
+  "id": "rm-353",
+  "river": "Vénéon",
+  "section": "Base de raft de St.Christophe - Plan du Lac",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Base de raft de St.Christophe",
+  "takeOut": "Plan du Lac",
+  "start": [
+    44.9625,
+    6.1638
+  ],
+  "end": [
+    44.9783,
+    6.1451
+  ],
+  "km": 2.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 305
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczOLOrQELb1rBoqwCrSBwCIP7jmttNrypPbJhDC30iWSsWDaBtsAhsSL30RzwtFbDqZP4a4e2PIEejNdk-8bJpfsxRvV0ifPI2VS-TRKDwUekgBMKLdM",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOLOrQELb1rBoqwCrSBwCIP7jmttNrypPbJhDC30iWSsWDaBtsAhsSL30RzwtFbDqZP4a4e2PIEejNdk-8bJpfsxRvV0ifPI2VS-TRKDwUekgBMKLdM",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczOLOrQELb1rBoqwCrSBwCIP7jmttNrypPbJhDC30iWSsWDaBtsAhsSL30RzwtFbDqZP4a4e2PIEejNdk-8bJpfsxRvV0ifPI2VS-TRKDwUekgBMKLdM",
+    "https://lh3.googleusercontent.com/pw/AP1GczO52O8QMlOkpq1kAzZMs_vfvnCjCIHqYJ9QQLU7mweoOkgI2JEyM2I-7qri_gFaMpMOe0_Xje2Aktjr-hdtZMP6Vqgy21b98gXkyno5rF_390tQwOx7",
+    "https://lh3.googleusercontent.com/pw/AP1GczMRd5xp7xrIItkAHNXY6SOKZarpbngNRTEN2J8rPMP9xU3s0RnJmAyx1YtKYLpvWgXKBqjsPNqaO1lnJgjTEhpJYYPWGxd2NqfGb3pTU2yko6mTiTJy",
+    "https://lh3.googleusercontent.com/pw/AP1GczML5be9ocpVGniehf4QogzOfORrRwhxTIyfAUO35dbabIgt_c-ExI2Q8ALpSme7cnkk31qQMWcgMNp86u-2kgp4_t7iHZgJ2BuvzQKs91VwPcoHpgEV",
+    "https://lh3.googleusercontent.com/pw/AP1GczMKPz7KL-W_B6lxXFITKkj-HP4Mbs2DqCigY-eop68dNOB5KtFxpz-HqFE7TlgreY87UTeQ0wRhY5jaLFsUqMr6qb1w4T57vcwdVbrW0EezBYeYZCtz",
+    "https://lh3.googleusercontent.com/pw/AP1GczOoYelFVHPEjcjnIt5ZU5uNIRSOFv9eBvPG1bq7zBl7m9ZEJzCk-8a9pP64TpCIbuamGKxkyuGpQOSjU2rbSQcQIn5QciSLVr9X2UQHPV98RzE-0RWx",
+    "https://lh3.googleusercontent.com/pw/AP1GczPWyoZNGw5PMbwRHJP3aFbzTnPpRJxm7z1zDmbob6aWebR3F6tzNp14gCjzI6FX-eEVsfNZ7BSsJkfAHJCfSaruotIGfsTS7LD9eS_KxeWIRVrr7k04",
+    "https://lh3.googleusercontent.com/pw/AP1GczPQtczadTKQwgmTMPNQ3mTJC2AXg501s6qiO3uCaPqHZMplM751WbgnPlAqejpLq1RkBKl0KyYs7WS7S_6lbNfIj3G-0_ho8KWyISfCT-XXQdNI0GEh",
+    "https://lh3.googleusercontent.com/pw/AP1GczOYRbTyHGVz15VU2aKIp_v2ZexbNjApBc-EjbEOn5OpfNzHHBx_BqSwZyd0arWoKgT_QHqjlYMMDXkujQYBClBMdNfofOqBOoArbSEvCK-lxFx9TUj3",
+    "https://lh3.googleusercontent.com/pw/AP1GczO56seCLZHgzDG8Zcwx2FxCtVTu-RiKOFP6igeWJS47U3tHW6vrlI4CuRqIXid-Zo-TPgV528O4qct6RAwZvwxFQyojKJWEEa6R-VikaUfCY5YPeBqE",
+    "https://lh3.googleusercontent.com/pw/AP1GczP3yvhYR6ardMk6bmD59pFj3mgTMRSW-a-qB554MdAwEwqhOA49dwMdUP8yscobYnuwdWISPcU5JxGGsrlBSgkHcVlDBpui-bkSn-2WFRlf8NKz8Lct",
+    "https://lh3.googleusercontent.com/pw/AP1GczNyV7mxDwn31qQxIPmyFz2kZlmk1TLxrKfsARXq_-2S5ipeKrX9DSLTJh7v4dNT4bP-eEPT2U2zh3lML0w59odv9gKaL1vv91yUbi-xABq8Z1YM2Tlt",
+    "https://lh3.googleusercontent.com/pw/AP1GczObrONgsiSdvmn3tTh5fTy-Q4YA4SRWLWVfr4GABysNMkFPuYcqCGKS9mexn4rHiCRoMLJuXEhNja_RWrgT55HVxtwUtNNGfCW9TT10cgmEfbF5_FWl",
+    "https://lh3.googleusercontent.com/pw/AP1GczPoDl8YGmkfp5TEbJC8e0JRxpdryDtd81bmyDFMOwhlc3VaySO9AlIqrmmb3Jnt6B-oQb1lQfhQFqccP9zuBtu5gyk6EG8vqIkZOFo7ZPyKAJtLVFUl",
+    "https://lh3.googleusercontent.com/pw/AP1GczNFl8I-8G0Cvga_4AgsuVXQnth7gi4JeEJglfi6xgZKIufJj1jN_yOdece8b9aO7qr0XrrGDUG3lOYpfs-2cvJpugSdbIwcGlj7sKDOP0Utp6F6j5QY",
+    "https://lh3.googleusercontent.com/pw/AP1GczNK0c1Zhpor3hidsWtReZcHIk9DNZYBwvfxar-1X45qLNrhsTLHRZNs2DAQOBAXCutcVfHM8hn9ClCZQptQluI1wU0sQ5JAbv5OaYv4FSGjGtRv1uuO"
+  ],
+  "albums": [],
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=353"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 2.5,
+    "matched": true
+  },
+  "page": "/rios/veneon/base-de-raft-de-st-christophe-plan-du-lac-rm353/",
+  "rivermap": {
+    "id": 353,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

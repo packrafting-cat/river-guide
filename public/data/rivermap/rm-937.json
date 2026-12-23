@@ -1,0 +1,122 @@
+{
+  "id": "rm-937",
+  "river": "Krumme Steyrling",
+  "section": "Bodinggraben - Jaidhaus",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Bodinggraben",
+  "takeOut": "Jaidhaus",
+  "start": [
+    47.8103,
+    14.3773
+  ],
+  "end": [
+    47.8426,
+    14.3553
+  ],
+  "km": 4.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 798
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "100",
+    "good": "120",
+    "max": "140",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1,
+        "gmin": 1.2,
+        "gmax": 1.2,
+        "max": 1.4
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPPBbKCmfvpkUFKfWwiq5TEQhzN5P3b-RY9yT_Z087qtKHSWNfFchn3KnMQ6EqmTo8Hqu_BAwz_8w_caR9JSKr1D3i5vTt2H4SN8-IN2YKubJcys6O7",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPPBbKCmfvpkUFKfWwiq5TEQhzN5P3b-RY9yT_Z087qtKHSWNfFchn3KnMQ6EqmTo8Hqu_BAwz_8w_caR9JSKr1D3i5vTt2H4SN8-IN2YKubJcys6O7",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczPPBbKCmfvpkUFKfWwiq5TEQhzN5P3b-RY9yT_Z087qtKHSWNfFchn3KnMQ6EqmTo8Hqu_BAwz_8w_caR9JSKr1D3i5vTt2H4SN8-IN2YKubJcys6O7",
+    "https://lh3.googleusercontent.com/pw/AP1GczOX6l8LznXspzJizJ3wNFj6j3v1hfIY7LXoBFexpnXWxxSLXQSPaYbb9wh_c-gWWNHIbcdUW5RKwFDLaQEQdDyAY2V_aeURUo-blq9wL2d3ViH-a164",
+    "https://lh3.googleusercontent.com/pw/AP1GczNaq0fNTgC0DTTyI2MrseTHklhfQOJp4l-8GPFsHm880WcI48At5bmF8MIPieUmeOB4rn_KjGeAcFrYySJif03WqrVFjqdmNKj2jI0GOCwEVfrGNxDb",
+    "https://lh3.googleusercontent.com/pw/AP1GczNfsUcc4v6PifgF1JwBvHa4zpta3dr2VDaToPzOwAccF2th9iUJGtc10rlecqFYrh8yVUQr1m-FQWZfAgB7JcBnkY737HXNRZOCOSbk7OWuxlC4pgWR",
+    "https://lh3.googleusercontent.com/pw/AP1GczMKOebJNT4Gz4aOeFmmch5S0_9ahC5SoOfs9u2D_BoW0K20yGUfFSorOQLHTFVHj-A_TrGjLeddNO8qfrlzRK1sdDG2vdKomiGMwG9pRGmZe7dnj77n",
+    "https://lh3.googleusercontent.com/pw/AP1GczM8xJMQDOHnvI40ZpC4zQbY5nDJKrk_ytmpwL365tO6bdBMidUW-Q1EVhXYNbVJ0Xyf3qRiPUnhe1_8U4FY6PH_C9gthg65tZpzcB7T12O_Z5b0rsqj",
+    "https://lh3.googleusercontent.com/pw/AP1GczPW3b5rfUuyeiCgoaZxKZ_-wSQ6FiJiVR0JrpRWy_GhMpUB8wCfzMdIU6QdMDJ-Z3mUQOtpGKSrzRui7SAcr16x1dEiN-T8ltNvkMAbBnz4-cxbHINk",
+    "https://lh3.googleusercontent.com/pw/AP1GczOyjRJpXg88gmcPk942bIYW3GTJM7_8xn3rHaVN6S3KixwCgj_I6si8t4xGmZKeeE7-eS3Ug1CN1yzPT5Ib6SeHFDP_sJG9HGIbwSpYE9DayqQLSST-",
+    "https://lh3.googleusercontent.com/pw/AP1GczOBzHqyQkYKLBK8rtl0Ss2TntiTE-kZczsW9dRU-d_LzotIJ9C4RCuWaeBhS8mVAR7NzBQUgKaez3fQ70hjE8oZLqdtFQg0OBsfOiuAI2D0zr9ww3Dc",
+    "https://lh3.googleusercontent.com/pw/AP1GczNIk92HZ5VXWfS6vQ1o6XTijRgmbpdq6DbBY4YX0ZDrJkmOZyisCHDW1kUc8S-PCYcPHDBWwygKADFPdigqwRL82tWbEtD2c3YgBG4HBoXj09_MtTjV",
+    "https://lh3.googleusercontent.com/pw/AP1GczNdCSoSAaDVUu1RVFZ_LgwjDB2Mk1csDi2jPMA-gQFD1FBcKBMOBT_UrbyLqrVhCBF51omMXwzG7Q25fNYrrU-Ly0OUvfXgMw9lFJP6czisoBn2j6hO",
+    "https://lh3.googleusercontent.com/pw/AP1GczNwS5Xp6AlkPLQ5mZpnGP5z7XO--OdDAp4igF8ItIirp6UCbyFTAgGn9PUc5Yg5kfkL39yP-5S8inyrk7-nsoISvMwbwos4ctv5RPe9W6AewAbF3WMm",
+    "https://lh3.googleusercontent.com/pw/AP1GczNTspLkAO5TLDPHuQaAJOeiuB451CtO-6ht_1Tdrey6_mgjQ_uvcfE3uaCNimaFtAibaDUZezpouOV16jO9suME3M1_jipWrNZCHfbcdpZQ670rz8Wr",
+    "https://lh3.googleusercontent.com/pw/AP1GczOedVCOrFAlAuj3UFkiw-kiQR0vIXlat9o9oNHU6nRWtTDqSFJYKUV1ZkzfDp4YmiVJytSQa84-2YcSmX8zzcfemnQfLNTO7sw4rzO9CwzncwoaK9cC",
+    "https://lh3.googleusercontent.com/pw/AP1GczOrNkASN1EqgBsiu6kLK9A4PumgnTOFRZCHYPg9dzux0HZR5Rl3FfcOz4PYSyfpz6KHsgReYqYUdZkh9FRJN1El6FZDzzhChufOyQTL2s6tWYWyh00b",
+    "https://lh3.googleusercontent.com/pw/AP1GczNQtZyWJ7TTXNuOqrChpe7I33oo36Hp13LAASJx--LF-STriExgnJ7gsweDpFOs81oD-ZMbt2a3uAhmTeSme9CtlfVsITewtrRV9ETds2b2jR-Ar-1Y",
+    "https://lh3.googleusercontent.com/pw/AP1GczOEzMf1sHU5nnk9Rw95wOkz_Ifrxvs51J6QZBh5QTXQ6AmAwVEoI1LlF-sqFx4l47L69JEWzGQKQXU9c9iM2XBOFxb1KO8JWd9bUMoERG-SluYB9i0_",
+    "https://lh3.googleusercontent.com/pw/AP1GczN451J2XVgtGtfOzubnpk6VziHYiaEKRGYLnl8dMyFJ4RelFFBHILvTFd3ZO4wzlkKQMrlCRafsj6QR06d8GQfw5bkzI5K0sfxdVZNAQtBzcBA7ml1d",
+    "https://lh3.googleusercontent.com/pw/AP1GczPDX-RXMXsgwsWX72SlfFhnNcUPOdo2_LW5-hk6Llfjk5gcXoCO8f4Qxz8Eodrqm30Q_xi9Mvlx6c7BZkS3SSmln8P5c-r1CBDUR9entm4sBNBXmt8t",
+    "https://lh3.googleusercontent.com/pw/AP1GczPX6zu-uRF7kx8t4DmIy54gvtWQxbpDatoQfKkA6LUP4wb09wF2jPPDV4uZI10sj8YnkOaj6bk_oE6hZAa2Rh9xsAEyMrqIfr3D5oDhlgEDl7vpD_ic"
+  ],
+  "albums": [],
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=937"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4.6,
+    "matched": true
+  },
+  "page": "/rios/krumme-steyrling/bodinggraben-jaidhaus-rm937/",
+  "rivermap": {
+    "id": 937,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

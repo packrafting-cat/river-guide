@@ -1,0 +1,101 @@
+{
+  "id": "rm-976",
+  "river": "Dranse d'Entremont",
+  "section": "Orsières - Barrage des Trappistes",
+  "country": "Suiza",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Orsières",
+  "takeOut": "Barrage des Trappistes",
+  "start": [
+    46.0228,
+    7.1447
+  ],
+  "end": [
+    46.0786,
+    7.1269
+  ],
+  "km": 9.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 778
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "13",
+    "good": "21",
+    "max": "30",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 13,
+        "gmin": 21,
+        "gmax": 21,
+        "max": 30
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/map/?inf=976"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 9.7,
+    "matched": true
+  },
+  "page": "/rios/dranse-d-entremont/orsieres-barrage-des-trappistes-rm976/",
+  "rivermap": {
+    "id": 976,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-21"
+  },
+  "durationEst": {
+    "min": 3,
+    "max": 4.5,
+    "text": "3–4,5 h",
+    "basis": "distancia y dificultad"
+  }
+}
