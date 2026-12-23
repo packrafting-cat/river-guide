@@ -92,7 +92,10 @@
   "split": null,
   "profile": null,
   "points": [],
-  "track": null,
+  "track": {
+    "km": 2.03,
+    "matched": true
+  },
   "page": "/rios/braan/gorge-rm4808/",
   "rivermap": {
     "id": 4808,

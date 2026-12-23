@@ -77,7 +77,7 @@
    57.7593,
    -5.0344
   ],
-  "why": "pendiente de calcular"
+  "why": "el desembarque está a 0.5 km del río"
  },
  {
   "id": "rm-4938",
@@ -93,23 +93,7 @@
    46.4643,
    6.3863
   ],
-  "why": "pendiente de calcular"
- },
- {
-  "id": "rm-4808",
-  "rm": 4808,
-  "r": "Braan",
-  "s": "Gorge",
-  "c": "Reino Unido",
-  "p": [
-   56.5509,
-   -3.6336
-  ],
-  "e": [
-   56.5613,
-   -3.6153
-  ],
-  "why": "pendiente de calcular"
+  "why": "el desembarque está a 0.6 km del río"
  },
  {
   "id": "rm-4910",
@@ -125,7 +109,7 @@
    44.8777,
    5.6834
   ],
-  "why": "pendiente de calcular"
+  "why": "sin camino por el cauce"
  },
  {
   "id": "rm-4800",
@@ -141,7 +125,7 @@
    55.7895,
    -4.0217
   ],
-  "why": "pendiente de calcular"
+  "why": "el desembarque está a 1.0 km del río"
  },
  {
   "id": "rm-4806",
@@ -157,23 +141,7 @@
    56.5626,
    -3.3973
   ],
-  "why": "pendiente de calcular"
- },
- {
-  "id": "rm-5206",
-  "rm": 5206,
-  "r": "Dezzo",
-  "s": "Dezzolo loc. Somargine - Dezzo di Scalve",
-  "c": "Italia",
-  "p": [
-   45.9988,
-   10.1152
-  ],
-  "e": [
-   45.9786,
-   10.1012
-  ],
-  "why": "pendiente de calcular"
+  "why": "sin camino por el cauce"
  },
  {
   "id": "rm-5091",

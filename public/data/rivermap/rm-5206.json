@@ -62,7 +62,10 @@
   "split": null,
   "profile": null,
   "points": [],
-  "track": null,
+  "track": {
+    "km": 3.13,
+    "matched": true
+  },
   "page": "/rios/dezzo/dezzolo-loc-somargine-dezzo-di-scalve-rm5206/",
   "rivermap": {
     "id": 5206,
