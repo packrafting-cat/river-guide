@@ -27,7 +27,7 @@
 import { canRole, deny, random, sha, whoami } from '../../_lib/auth.js';
 import { accountId } from '../../_lib/accounts.js';
 import { notifyCommunityAccepted } from '../../_lib/community-notices.js';
-import { LIMITS, clean, companionNames, clubMember, ensureBuys, guestView, isOpen, isPayment, normalizeBuy, normalizeSupplier, organizers, saveItem, webUrl } from '../../_lib/compras.js';
+import { LIMITS, avatars, clean, companionNames, clubMember, ensureBuys, guestView, isOpen, isPayment, normalizeBuy, normalizeSupplier, organizers, saveItem, webUrl } from '../../_lib/compras.js';
 import { CLUB } from '../../../public/js/compra-textos.js';
 import { isMember } from '../../_lib/references.js';
 import { notifyAdmins } from '../../_lib/push.js';
@@ -121,11 +121,12 @@ async function manage(request, db, who, all, [kind, id, sub], body) {
     const buy = n && await db.prepare('SELECT * FROM buys WHERE id = ?').bind(n).first();
     if (id && (!buy || !mine(buy))) return fail('No encontrada', 404);
     if (m === 'GET' && buy && !sub) {
-      const [people, items] = await Promise.all([
+      const [people, items, faces] = await Promise.all([
         db.prepare("SELECT id, companion, name, status, hidden, donate, paid, paid_at, delivered_at, keyhash IS NOT NULL AS linked, created FROM buy_members WHERE buy = ? ORDER BY status = 'pending' DESC, name COLLATE NOCASE").bind(n).all(),
         db.prepare('SELECT * FROM buy_items WHERE buy = ? ORDER BY id').bind(n).all(),
+        avatars(db),
       ]);
-      return json({ buy: { ...buy, open: isOpen(buy) }, people: people.results, items: items.results });
+      return json({ buy: { ...buy, open: isOpen(buy) }, people: people.results.map((p) => ({ ...p, avatar: faces[p.companion] || '' })), items: items.results });
     }
     if ((m === 'POST' && !id) || (m === 'PUT' && buy && !sub)) {
       const fresh = !buy, propose = fresh ? !all : body.resend === true && buy.status === 'rejected';

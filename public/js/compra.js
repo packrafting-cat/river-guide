@@ -1,5 +1,6 @@
 // Página de invitados de una compra conjunta: /compra/#<enlace>. El enlace va tras la almohadilla para que no quede en registros.
-import { DONATE, HIDDEN, PAYMENTS, PICKUP, STATUS, STEPS, euros, longDay, percent, plainEuros } from '/js/compra-textos.js?v=3';
+import { DONATE, PAYMENTS, PICKUP, STATUS, STEPS, euros, longDay, percent, plainEuros } from '/js/compra-textos.js?v=3';
+import { face } from '/js/compra-cara.js?v=1';
 import { linkField } from '/js/enlace-campo.js?v=1';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -47,14 +48,6 @@ const form = (x = {}) => `${shop(data.buy.supplier)}<form id="item" data-id="${x
   <label>Comentarios (opcional)<textarea name="note" rows="2" maxlength="400">${esc(x.note)}</textarea></label>
   <div class="bc-acts"><button class="btn primary">${x.id ? 'Guardar los cambios' : 'Añadir a la lista'}</button>${x.id ? '<button type="button" class="btn" data-stop>Dejarlo como estaba</button>' : ''}</div></form>`;
 
-const COLORS = ['#0d6f6a', '#7a4a00', '#5b3f8c', '#8a2f4b', '#2c5f2d', '#0d4f6c'];
-/** Foto si la persona tiene ficha pública con foto; si no, sus iniciales. */
-function face(x) {
-  if (x.club) return '<img class="bc-face bc-club" src="/img/favicon.svg" alt="" width="40" height="40">';
-  if (/^https:/.test(x.avatar)) return `<img class="bc-face" src="${esc(/googleusercontent\.com/.test(x.avatar) ? `${x.avatar.replace(/=[^/=]*$/, '')}=w80-h80-p` : x.avatar)}" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">`;
-  const anon = x.who === HIDDEN, letters = anon ? '?' : x.who.split(' ').filter((w) => /^\p{Lu}/u.test(w)).slice(0, 2).map((w) => w[0]).join('') || x.who[0].toUpperCase();
-  return `<span class="bc-face" aria-hidden="true" style="background:${anon ? '#5b6b76' : COLORS[[...x.who].reduce((n, c) => n + c.codePointAt(0), 0) % COLORS.length]}">${esc(letters)}</span>`;
-}
 const person = (x) => `${face(x)}<span>${esc(x.who)}${x.mine ? '<span class="mine">Lo tuyo</span>' : x.club ? '<span class="mine">Asociación</span>' : ''}${x.secret ? '<br><span class="bc-muted">No enseña su nombre a los demás</span>' : ''}</span>`;
 /** Solo para quien organiza, una vez por persona: marcar si ha pagado y cómo. */
 const payment = (x, i) => (!data.manage || preview || data.items[i - 1]?.person === x.person ? '' : `<details class="bc-pay${x.paid ? ' is-paid' : ''}"><summary aria-label="${x.paid ? `Pagado: ${PAYMENTS[x.paid]}. Cambiar el pago de ${esc(x.who)}` : `Marcar como pagado a ${esc(x.who)}`}">${x.paid ? `✓ Pagado · ${PAYMENTS[x.paid]}` : 'Marcar como pagado'}</summary>
