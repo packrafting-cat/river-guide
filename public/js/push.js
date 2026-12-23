@@ -162,8 +162,14 @@ function dialog() {
   return d;
 }
 
-async function updateButtons() {
+/** first: al abrir una página. Lo que se supo hace menos de diez minutos vale, sin volver a preguntar. */
+async function updateButtons(first) {
+  try {
+    const on = !!localStorage.getItem('rg-push-on');
+    if (first && Date.now() - Number(sessionStorage.getItem('rg-push-visto')) < 6e5 && (!on || Notification.permission === 'granted')) { document.querySelectorAll('[data-push]').forEach((b) => b.classList.toggle('is-on', on)); return; }
+  } catch { /* sin almacenamiento */ }
   const st = await pushState().catch(() => ({})), on = !!(st.general || st.kinds?.length);
+  try { if (on) localStorage.setItem('rg-push-on', '1'); else localStorage.removeItem('rg-push-on'); sessionStorage.setItem('rg-push-visto', Date.now()); } catch { /* sin almacenamiento */ }
   document.querySelectorAll('[data-push]').forEach((b) => b.classList.toggle('is-on', on));
 }
 
@@ -174,7 +180,7 @@ export function initPush() {
   if (window.rgPushInit) return; window.rgPushInit = true;
   // La campana de la cabecera la lleva mensajes.js: abre las novedades y, desde ahí, estos avisos.
   document.querySelectorAll('[data-push]:not(.nav-bell)').forEach((b) => b.addEventListener('click', openPush));
-  if (supported) updateButtons();
+  if (supported) updateButtons(true);
 }
 
 initPush();

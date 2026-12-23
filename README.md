@@ -104,6 +104,8 @@ Tareas compartidas entre los desarrolladores, en la D1 (tabla `backlog`). Este r
 
 ## Cabecera y cuenta
 
+La derecha de la cabecera va escrita en el HTML de todas las páginas, con un script corto que la completa antes de pintar con lo guardado en el navegador (`rg-iniciales`, `rg-foto`, `rg-sin-leer`, `rg-push-on`): así no parpadea al cambiar de página. Sale de `scripts/cabecera-html.mjs`; tras cambiarlo, `node scripts/cabecera-html.mjs` pone al día todas las páginas (se puede repetir). El estado de los push se vuelve a preguntar como mucho cada diez minutos.
+
 `public/js/cabecera.js` (reglas en `cabecera-modelo.js`) monta la derecha de la cabecera: café, idioma, «?», campana y cuenta. Por debajo de 1.641 px, café, idioma y «Cómo funciona» van en el menú de hamburguesa; la campana y la cuenta se ven siempre. Sin sesión sale «Entrar» (entrar o crear cuenta con passkey, y «Mi guía» sin cuenta). Con sesión, un círculo con las iniciales del nombre de la cuenta, o la foto pública de la ficha de compañero que la persona ha elegido en «Mi guía» (`rg-me`). El nombre se guarda en el navegador (`rg-cuenta`) para pintarlo al momento; `/api/auth/me` lo confirma cada dos minutos con cuenta y cada media hora sin ella.
 
 ## La guía como app

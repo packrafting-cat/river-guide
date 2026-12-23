@@ -163,7 +163,8 @@ export async function initMensajes() {
   const bar = document.querySelector('.topbar'), bell = bar?.querySelector('.nav-bell');
   if (!bell || window.self !== window.top) return;
   bell.title = 'Novedades y avisos'; bell.setAttribute('aria-label', 'Novedades y avisos');
-  const num = el('b', 'mz-num'); num.hidden = true; num.setAttribute('aria-hidden', 'true'); bell.append(num);
+  let num = bell.querySelector('.mz-num');
+  if (!num) { num = el('b', 'mz-num'); num.hidden = true; num.setAttribute('aria-hidden', 'true'); bell.append(num); }
 
   let start; const ready = new Promise((done) => { start = done; });
   let list = [], own = [], failed = false, now = { show: null, state: { r: [], f: [] }, unread: [] }, box = null;
@@ -171,6 +172,8 @@ export async function initMensajes() {
   const dot = () => {
     const n = pending().length;
     num.hidden = !n; num.textContent = n > 9 ? '9+' : n;
+    // La página siguiente lo enseña desde el principio (scripts/cabecera-html.mjs).
+    try { if (n) localStorage.setItem('rg-sin-leer', num.textContent); else localStorage.removeItem('rg-sin-leer'); } catch { /* sin almacenamiento */ }
     bell.setAttribute('aria-label', n ? 'Novedades y avisos: hay mensajes sin leer' : 'Novedades y avisos');
   };
   // La campana se mueve una vez por visita y mensaje nuevo, no en cada página.
