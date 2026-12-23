@@ -2,10 +2,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
-import { onRequest, today } from '../functions/api/mensajes/[[path]].js';
+import { onRequest } from '../functions/api/mensajes/[[path]].js';
+import { today } from '../functions/_lib/mensajes.js';
 import { ensureAuth, openSession } from '../functions/_lib/auth.js';
+import { onRequest as pushApi } from '../functions/api/push/[[path]].js';
+import { notifyCommunityAccepted } from '../functions/_lib/community-notices.js';
 import { EMAIL_TABLES } from '../functions/_lib/emails.js';
-import { deleteAccount } from '../functions/_lib/accounts.js';
+import { browserId, deleteAccount } from '../functions/_lib/accounts.js';
 import { closed, inLang, plan, readSome, safeUrl } from '../public/js/mensajes-modelo.js';
 
 const M = (id, o = {}) => ({ id, kind: 'novedad', live: true, pop: true, ...o });
@@ -14,7 +17,7 @@ const TOKEN = 'clave-de-prueba';
 function client() {
   const db = new DatabaseSync(':memory:');
   const st = (sql, a = []) => ({ bind: (...b) => st(sql, b), run: async () => db.prepare(sql).run(...a), all: async () => ({ results: db.prepare(sql).all(...a) }), first: async () => db.prepare(sql).get(...a) || null });
-  const env = { DB: { prepare: (s) => st(s) }, ADMIN_TOKEN: TOKEN };
+  const env = { DB: { prepare: (s) => st(s), batch: async (l) => { for (const x of l) await x.run(); } }, ADMIN_TOKEN: TOKEN };
   return async (path = '', method = 'GET', body, token = TOKEN) => {
     const r = await onRequest({ request: new Request(`https://x/api/mensajes/${path}`, { method, headers: token ? { authorization: `Bearer ${token}` } : {}, body: body && JSON.stringify(body) }), env, params: { path: path ? path.split('/') : [] } });
     return { s: r.status, cache: r.headers.get('cache-control'), ...(await r.json()) };
@@ -73,26 +76,103 @@ test('abrir una descuenta solo esa', () => {
   const list = [M(3), M(2), M(1)];
   assert.deepEqual(plan(list, readSome({ r: [], f: [] }, [2])).unread, [3, 1]);
 });
-test('con cuenta, lo leído se comparte entre dispositivos, cada uno ve lo suyo y se borra con la cuenta', async () => {
+
+// ---------------------------------------------------------------- cuentas, historial personal y push
+async function world() {
   const sql = new DatabaseSync(':memory:');
-  const st = (q, a = []) => ({ q, a, bind: (...b) => st(q, b), run: async () => sql.prepare(q).run(...a), all: async () => ({ results: sql.prepare(q).all(...a) }), first: async () => sql.prepare(q).get(...a) || null });
-  const DB = { prepare: (q) => st(q), batch: async (l) => { for (const x of l) await x.run(); } }, env = { DB, ADMIN_TOKEN: TOKEN };
+  const st = (q, a = []) => ({ q, a, bind: (...b) => st(q, b), run: async () => ({ meta: { changes: Number(sql.prepare(q).run(...a).changes) } }), all: async () => ({ results: sql.prepare(q).all(...a) }), first: async () => sql.prepare(q).get(...a) || null });
+  const DB = { prepare: (q) => st(q), batch: async (l) => { for (const x of l) await x.run(); } };
+  const keys = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
+  const env = { DB, ADMIN_TOKEN: TOKEN, OIDC_JWKS_URL: 'https://jwks.test/' }, pushed = [];
+  const b64 = (x) => Buffer.from(x).toString('base64url'), jwk = { ...await crypto.subtle.exportKey('jwk', keys.publicKey), kid: 'k' };
+  globalThis.fetch = async (u) => { if (String(u) === env.OIDC_JWKS_URL) return Response.json({ keys: [jwk] }); pushed.push(String(u)); return new Response(null, { status: 201 }); };
+  const head = b64(JSON.stringify({ alg: 'RS256', kid: 'k' })), claims = b64(JSON.stringify({ iss: 'https://token.actions.githubusercontent.com', aud: 'river-guide-notify', repository: 'packrafting-cat/river-guide', exp: Date.now() / 1000 + 600 }));
+  const oidc = `${head}.${claims}.${b64(Buffer.from(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', keys.privateKey, new TextEncoder().encode(`${head}.${claims}`))))}`;
   await ensureAuth(DB); for (const q of EMAIL_TABLES) await DB.prepare(q).run();
-  const device = async (uid, dev) => {
-    sql.prepare("INSERT OR IGNORE INTO auth_users VALUES (?, ?, 'user', 'active', 1, NULL)").run(uid, uid);
+  const call = (handler, base) => async (path, body, { cookie, token, origin = 'https://x', method = body ? 'POST' : 'GET' } = {}) => {
+    const [p, q] = path.split('?');
+    const r = await handler({ request: new Request(`https://x${base}${path}`, { method, headers: { origin, ...(cookie ? { cookie } : {}), ...(token ? { authorization: `Bearer ${token}` } : {}) }, body: body && JSON.stringify(body) }), env, params: { path: p ? p.split('/') : [] } });
+    return { s: r.status, ...(await r.json()), q };
+  };
+  const device = async (uid, dev, role = 'user') => {
+    sql.prepare("INSERT OR IGNORE INTO auth_users VALUES (?, ?, ?, 'active', 1, NULL)").run(uid, uid, role);
     sql.prepare("INSERT INTO auth_credentials (id, user_id, rp_id, public_key, alg, created) VALUES (?, ?, 'x', 'k', -7, 1)").run(dev, uid);
-    return (await openSession(DB, { userId: uid, credentialId: dev, role: 'user' })).split(';')[0];
+    return (await openSession(DB, { userId: uid, credentialId: dev, role })).split(';')[0];
   };
-  const go = async (cookie, method = 'GET', ids, origin = 'https://x', path = ['leidos']) => {
-    const r = await onRequest({ request: new Request('https://x/api/mensajes/leidos', { method, headers: { ...(cookie ? { cookie } : { authorization: `Bearer ${path[0] ? '' : TOKEN}` }), origin }, body: ids && JSON.stringify(path[0] ? { ids } : ids) }), env, params: { path } });
-    return { s: r.status, ...(await r.json()) };
-  };
-  await go('', 'POST', msg(), 'https://x', []); await go('', 'POST', msg(), 'https://x', []);
+  const push = call(pushApi, '/api/push/');
+  return { sql, DB, env, pushed, oidc, device, push, msgs: call(onRequest, '/api/mensajes/'), sub: (e, general = false) => push('subscribe', { subscription: { endpoint: e, keys: {} }, general }) };
+}
+const E = (n) => `https://push.test/${String(n).padStart(3, '0')}`;
+
+test('con cuenta, lo leído se comparte entre dispositivos, cada uno ve lo suyo y se borra con la cuenta', async () => {
+  const { sql, DB, msgs, device } = await world();
+  for (const _ of [1, 2]) await msgs('', msg(), { token: TOKEN });
   const movil = await device('ana', 'a1'), pc = await device('ana', 'a2'), leo = await device('leo', 'l1');
-  assert.equal((await go('')).ids, null); assert.equal((await go('', 'POST', [1])).s, 401);
-  assert.equal((await go(movil, 'POST', [1, 99, 'x', 1])).s, 200);
-  assert.deepEqual([(await go(pc)).ids, (await go(leo)).ids], [[1], []]);
-  assert.equal((await go(pc, 'POST', [2], 'https://blog.packrafting.cat')).s, 401); // desde otra web, no
+  const read = async (cookie) => (await msgs('mios', {}, { cookie })).read;
+  assert.deepEqual([(await msgs('mios', {})).account, await read(movil)], [false, []]);
+  await msgs('leidos', { ids: [1, 99, 'x', 1] }, { cookie: movil }); await msgs('leidos', { ids: [2] });
+  assert.deepEqual([await read(pc), await read(leo)], [[1], []]);
+  await msgs('leidos', { ids: [2] }, { cookie: pc, origin: 'https://blog.packrafting.cat' }); // desde otra web no cuenta
+  assert.deepEqual(await read(pc), [1]);
   await deleteAccount(DB, 'ana');
   assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM mensajes_leidos').get().n, 0);
+});
+test('tramos que sigues: a la campana siempre, por push solo si no lo has apagado, y sin repetir entre dispositivos de una cuenta', async () => {
+  const { sql, DB, push, msgs, sub, device, oidc, pushed } = await world();
+  for (const n of [1, 2, 3]) { await sub(E(n)); await push('follow', { endpoint: E(n), sid: 'sil', on: true }); }
+  const movil = await device('ana', 'a1'), pc = await device('ana', 'a2');
+  await msgs('mios', { endpoint: E(1) }, { cookie: movil }); await msgs('mios', { endpoint: E(2) }, { cookie: pc });
+  await push('prefs', { endpoint: E(2), general: false, kinds: ['evento', 'xx'] });
+  assert.deepEqual((await push('state', { endpoint: E(2) })).kinds, ['evento']);
+  assert.deepEqual((await push('state', { endpoint: E(3) })).kinds, ['tramos', 'aportaciones']); // quien ya estaba: solo lo que aceptó
+  assert.equal((await push('notify', { message: { title: 'Sil', body: 'Cambios', url: '/t/sil/' }, topic: 'sil' }, { token: oidc })).total, 3);
+  assert.deepEqual(pushed.sort(), [E(1), E(3)]);
+  const a = await msgs('mios', {}, { cookie: pc }), item = a.items[0];
+  assert.deepEqual([a.items.length, item.kind, item.title, item.read], [1, 'tramos', 'Sil', false]);
+  assert.equal((await push(`latest?endpoint=${encodeURIComponent(E(1))}`)).ref, item.id);
+  await msgs('leidos', { ids: [item.id] }, { cookie: movil });
+  assert.equal((await msgs('mios', {}, { cookie: pc })).items[0].read, true);
+  assert.equal((await msgs('mios', { endpoint: E(3) })).items[0].read, false); // sin cuenta, el suyo aparte
+  assert.deepEqual((await msgs('mios', {})).items, []);
+  await push('follow', { endpoint: E(2), sid: 'sil', on: true });
+  assert.deepEqual((await push('state', { endpoint: E(2) })).kinds, ['evento', 'tramos']); // seguir lo vuelve a encender
+  sql.prepare("UPDATE avisos SET created = '2020-01-01'").run();
+  assert.deepEqual((await msgs('mios', { endpoint: E(3) })).items, []); // a los tres meses ya no sale
+  await push('unsubscribe', { endpoint: E(3) });
+  assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM avisos WHERE cid = ?').get(`e:${E(3)}`).n, 0);
+  await deleteAccount(DB, 'ana');
+  assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM subs WHERE uid IS NOT NULL').get().n, 0);
+});
+test('lo que envías: queda en tu campana aunque no tengas push', async () => {
+  const { DB, msgs, pushed } = await world(), cid = 'navegador-de-prueba-1';
+  await notifyCommunityAccepted(DB, await browserId(cid), 'descent');
+  const { items } = await msgs('mios', { cid });
+  assert.deepEqual([items.length, items[0].kind, items[0].url, pushed.length], [1, 'aportaciones', '/mi/#descensos', 0]);
+  await msgs('leidos', { ids: [items[0].id], cid: 'otro-navegador-cualquiera' });
+  assert.equal((await msgs('mios', { cid })).items[0].read, false); // nadie marca lo de otro
+});
+test('el aviso de tramos nuevos queda en la campana de todos; las pruebas no', async () => {
+  const { push, msgs, sub, oidc } = await world(), message = { title: 'Nuevo río: Sil', body: 'B', url: '/rios/sil/' };
+  await sub(E(1), true);
+  await push('notify', { message, history: false }, { token: oidc }); assert.equal((await msgs('')).messages.length, 0);
+  await push('notify', { message, history: true }, { token: oidc });
+  const [m] = (await msgs('')).messages;
+  assert.deepEqual([m.kind, m.title, m.pop, m.live, (await push('latest')).ref], ['novedad', 'Nuevo río: Sil', false, true, `m${m.id}`]);
+});
+test('push desde administración: solo el responsable, solo a quien eligió ese tipo, por lotes y una vez', async () => {
+  const { push, msgs, sub, device, pushed } = await world();
+  for (let n = 1; n <= 45; n++) { await sub(E(n), true); if (n > 3) await push('prefs', { endpoint: E(n), general: true, kinds: ['evento'] }); }
+  const owner = await device('jefa', 'j1', 'owner'), editor = await device('edu', 'e1', 'editor');
+  const add = async (o) => (await msgs('', msg(o), { cookie: owner })).message.id, send = (id, cookie = owner) => msgs(`${id}/push`, {}, { cookie });
+  const id = await add({ kind: 'evento' });
+  assert.deepEqual([(await send(id, editor)).s, (await send(id, '')).s], [403, 401]);
+  assert.equal((await msgs('admin', null, { cookie: owner })).audience.evento, 42);
+  const seen = []; let r; do { r = await send(id); seen.push([r.sent, r.done]); } while (!r.done && r.s === 200);
+  assert.deepEqual(seen, [[20, false], [40, false], [42, true]]);
+  assert.equal(new Set(pushed).size, 42); assert.equal(pushed.length, 42);
+  assert.equal((await send(id)).s, 409);
+  assert.equal((await push(`latest?endpoint=${encodeURIComponent(E(9))}`)).ref, `m${id}`);
+  const list = JSON.stringify((await msgs('admin', null, { cookie: editor })).messages);
+  assert.ok(!list.includes('push.test') && list.includes('"sent":42'));
+  for (const o of [{ kind: 'correccion' }, { kind: 'evento', status: 'draft' }, { kind: 'evento', starts: '2098-01-01' }, { kind: 'novedad' }]) assert.equal((await send(await add(o))).s, 400);
 });

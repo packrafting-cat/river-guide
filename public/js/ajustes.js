@@ -1,6 +1,6 @@
 // /ajustes/: preferencias de cada usuario (en este navegador).
 import { getSettings, setSettings, exportData, importData, clearData, DEFAULTS } from './settings.js?v=3';
-import { pushState, enable, setFollow, pushSupport } from './push.js?v=3';
+import { pushSettings, pushState, setFollow } from './push.js?v=3';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -142,22 +142,13 @@ function bind() {
 
 async function renderPush() {
   const el = $('#aj-push');
-  const sup = pushSupport();
-  if (sup === 'ios') { el.innerHTML = '<p>En iPhone y iPad, añade The River Guide a la pantalla de inicio (Compartir → «Añadir a pantalla de inicio») y ábrela desde el icono para activar los avisos.</p>'; return; }
-  if (sup === 'no') { el.innerHTML = '<p>Este navegador no permite avisos.</p>'; return; }
   const st = await pushState().catch(() => ({ follows: [] }));
   const name = (id) => { const x = index.find((s) => s.id === id); return x ? `${x.r} · ${x.s}` : id; };
   el.innerHTML = `
-    <label class="aj-opt"><input type="checkbox" id="aj-general"${st.general ? ' checked' : ''}> Avisarme cuando se añada un tramo nuevo a la guía</label>
+    <div id="aj-topics"></div>
     <h3>Tramos que sigo ${st.follows?.length ? `<small>(${st.follows.length})</small>` : ''}</h3>
     ${st.follows?.length ? `<ul class="aj-follows">${st.follows.map((id) => `<li><a href="/?t=${encodeURIComponent(id)}">${esc(name(id))}</a> <button type="button" class="btn-link" data-unfollow="${esc(id)}">Dejar de seguir</button></li>`).join('')}</ul>` : '<p class="muted">No sigues ningún tramo. Pulsa «🔔 Seguir» en la ficha de un tramo para recibir un aviso cuando cambie.</p>'}`;
-  $('#aj-general').onchange = async (e) => {
-    try {
-      if (e.target.checked) await enable(true);
-      else { const r = await pushState(); await fetch('/api/push/unsubscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ endpoint: r.endpoint, generalOnly: true }) }); }
-      flash();
-    } catch { e.target.checked = !e.target.checked; alert('No se ha podido cambiar ahora mismo.'); }
-  };
+  await pushSettings($('#aj-topics'));
   el.querySelectorAll('[data-unfollow]').forEach((b) => { b.onclick = async () => { b.disabled = true; await setFollow(b.dataset.unfollow, false).catch(() => {}); location.reload(); }; });
 }
 

@@ -17,7 +17,11 @@ const lang = () => document.documentElement.lang.slice(0, 2);
 let state = null, notice = '', good = false, show = !!confirmCode;
 
 const CONFIRMED = 'Email confirmado. Ya puedes recuperar tu cuenta con él.';
-const me = async () => { state = await call('me').catch(() => null); };
+const me = async () => {
+  state = await call('me').catch(() => null);
+  // Para que la campana sepa que aquí hay cuenta (js/mensajes.js).
+  try { if (state?.account) localStorage.setItem('rg-con-cuenta', '1'); else if (state) localStorage.removeItem('rg-con-cuenta'); } catch { /* sin almacenamiento */ }
+};
 export const loadAccount = async () => {
   await me();
   // Con la sesión abierta en este navegador, el enlace confirma sin pulsar nada. Si no se puede, queda el botón.

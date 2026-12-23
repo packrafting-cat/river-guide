@@ -25,6 +25,7 @@ import { identity, proposalOwner, signupOpen } from '../../_lib/accounts.js';
 import { settle, sectionReader } from '../../_lib/awards.js';
 import { normalizeDescent, ensureDescents } from '../../_lib/descents.js';
 import { notifyAdmins, schema, saveMessage, pushTo } from '../../_lib/push.js';
+import { deviceId, kindsOf, record, wantKind } from '../../_lib/avisos.js';
 import { parseGpx, simplifyPts, trackName } from '../../_lib/gpxlib.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
@@ -356,6 +357,7 @@ export async function onRequest({ request, env, params }) {
     const endpoint = typeof b.endpoint === 'string' && b.endpoint.length <= 1000 ? b.endpoint : '';
     await schema(db);
     if (b.on === true) {
+      if (endpoint) await wantKind(db, endpoint, 'aportaciones');
       if (!endpoint || !await db.prepare('SELECT 1 FROM subs WHERE endpoint = ?').bind(endpoint).first()) return json({ error: 'Activa primero los avisos del navegador.' }, 400);
       // Límite por propuesta para que la entrega quepa dentro de los límites de Workers.
       const existing = await db.prepare('SELECT 1 FROM proposal_subs WHERE proposal_id = ? AND endpoint = ?').bind(id, endpoint).first();
@@ -391,11 +393,12 @@ export async function onRequest({ request, env, params }) {
     if (previous.status !== b.status && messages[b.status]) {
       try {
         await schema(db);
-        const { results } = await db.prepare('SELECT p.endpoint FROM proposal_subs p JOIN subs s ON s.endpoint = p.endpoint WHERE p.proposal_id = ? LIMIT 10').bind(id).all();
-        if (results.length) {
+        const { results } = await db.prepare('SELECT p.endpoint, s.kinds FROM proposal_subs p JOIN subs s ON s.endpoint = p.endpoint WHERE p.proposal_id = ? LIMIT 10').bind(id).all();
+        if (results.length || previous.cid) {
           const [title, body] = messages[b.status];
           const mid = await saveMessage(db, { title, body, url: '/proponer/' });
-          notification = await pushTo(db, results.map(r => r.endpoint), mid, { targeted: true });
+          await record(db, previous.cid ? [previous.cid] : results.map(r => deviceId(r.endpoint)), mid, 'aportaciones');
+          notification = await pushTo(db, results.filter(r => kindsOf(r.kinds).includes('aportaciones')).map(r => r.endpoint), mid, { targeted: true });
         } else notification = { sent: 0, gone: 0, failed: 0 };
       } catch { notification = { error: true }; }
     }

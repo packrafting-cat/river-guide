@@ -59,7 +59,7 @@ async function main() {
     if (!announce.message) { console.log('Sin avisos de tramos nuevos.'); return; }
   }
   const token = await oidcToken();
-  let body = { message: announce.message };
+  let body = { message: announce.message, history: !test && !sampleId };
   let totals = { sent: 0, gone: 0, failed: 0 };
   for (let i = 0; i < 1000; i++) {
     const r = await fetch(`${BASE}/api/push/notify`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: JSON.stringify(body) });

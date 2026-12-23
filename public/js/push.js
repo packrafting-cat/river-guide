@@ -36,23 +36,22 @@ export async function enable(general = true) {
   return sub;
 }
 
+/** Quita este dispositivo del todo: también lo que sigue y su historial. */
 async function disable() {
   const sub = await currentSub();
   if (!sub) return;
-  const st = await pushState();
-  // Si sigue tramos, solo deja de recibir los avisos generales.
-  if (st.follows.length || st.proposalCount || st.communityNoticeCount) { await post('unsubscribe', { endpoint: sub.endpoint, generalOnly: true }).catch(() => {}); stateCache = null; return; }
-  await post('unsubscribe', { endpoint: sub.endpoint }).catch(() => {});
+  const r = await post('unsubscribe', { endpoint: sub.endpoint });
+  if (!r.ok) throw new Error('server');
   await sub.unsubscribe();
   stateCache = null;
 }
 
 let stateCache = null;
-/** Estado de los avisos de este dispositivo: { subscribed, general, admin, follows[], flowFollows[] }. */
+/** Estado de los avisos de este dispositivo: { subscribed, general, kinds[], admin, follows[], flowFollows[] }. */
 export async function pushState() {
   if (stateCache) return stateCache;
   const sub = await currentSub().catch(() => null);
-  if (!sub) return { subscribed: false, general: false, admin: false, follows: [], flowFollows: [], supported };
+  if (!sub) return { subscribed: false, general: false, kinds: [], admin: false, follows: [], flowFollows: [], supported };
   stateCache = await post('state', { endpoint: sub.endpoint }).then((r) => r.json()).catch(() => ({ subscribed: true, general: true, follows: [], flowFollows: [] }));
   stateCache.endpoint = sub.endpoint;
   return stateCache;
@@ -81,6 +80,73 @@ export function invalidatePushState() { stateCache = null; }
 
 export const pushSupport = () => (isIOS && !standalone ? 'ios' : supported ? 'ok' : 'no');
 
+/** Dirección de avisos de este dispositivo, o '' si no los tiene activados. */
+export const deviceEndpoint = async () => (await currentSub().catch(() => null))?.endpoint || '';
+
+/** Lo que se puede recibir. «general» es un tramo nuevo; el resto, los tipos de la campana. */
+const TOPICS = [
+  ['general', 'Tramos nuevos en la guía'], ['importante', 'Importante: peligros y avisos urgentes'], ['novedad', 'Novedades'], ['funcion', 'Funciones nuevas de la web'], ['evento', 'Eventos'],
+  ['tramos', 'Tramos que sigo: cambios y caudal'], ['aportaciones', 'Mis aportaciones: cuando las revisemos'],
+];
+const START = ['general', 'importante', 'tramos', 'aportaciones'];
+
+async function savePrefs(on) {
+  const sub = await currentSub();
+  const r = await post('prefs', { endpoint: sub?.endpoint, general: on.includes('general'), kinds: on.filter((k) => k !== 'general') });
+  if (!r.ok) throw new Error('server');
+  // Los avisos de lo enviado van ligados a quien lo envió, no solo al dispositivo.
+  if (on.includes('aportaciones')) {
+    const { cid } = await import('./comunidad.js?v=6');
+    await fetch('/api/community/notice-preference', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cid: cid(), endpoint: sub.endpoint, on: true }) }).catch(() => {});
+  }
+  stateCache = null;
+}
+
+/** Pinta en «box» qué notificaciones recibe este dispositivo. Lo usan la campana y Ajustes. */
+export async function pushSettings(box) {
+  const p = (text) => { const e = document.createElement('p'); e.className = 'pd-text'; e.textContent = text; box.replaceChildren(e); };
+  if (isIOS && !standalone) {
+    box.innerHTML = '<p class="pd-text">En iPhone y iPad los avisos solo funcionan si añades The River Guide a la pantalla de inicio: pulsa <b>Compartir</b> en Safari y luego <b>«Añadir a pantalla de inicio»</b>. Después abre la app desde el icono y activa los avisos aquí.</p>';
+    return;
+  }
+  if (!supported) { p('Este navegador no permite avisos. Prueba con Chrome, Edge, Firefox o Safari actualizados.'); return; }
+  if (Notification.permission === 'denied') { p('Has bloqueado las notificaciones para esta web. Puedes permitirlas en los ajustes del navegador (icono del candado junto a la dirección) y volver aquí.'); return; }
+  const st = await pushState(), sent = st.communityNoticeCount || st.proposalCount;
+  const on = !st.subscribed ? START : [...(st.general ? ['general'] : []), ...(st.kinds || []).filter((k) => k !== 'aportaciones' || sent)];
+  box.innerHTML = `<p class="pd-text">${st.subscribed ? 'Elige qué notificaciones quieres recibir en este dispositivo.' : 'Elige qué quieres recibir en este dispositivo, aunque la web esté cerrada, y actívalo.'}</p>
+    <div class="pd-topics">${TOPICS.map(([k, t]) => `<label><input type="checkbox" value="${k}"${on.includes(k) ? ' checked' : ''}> <span>${t}</span></label>`).join('')}</div>
+    <p class="pd-msg" role="status"></p><div class="pd-actions"><button type="button" class="btn${st.subscribed ? '' : ' primary'}">${st.subscribed ? 'Desactivar en este dispositivo' : 'Activar notificaciones'}</button></div>`;
+  const btn = box.querySelector('.pd-actions button'), msg = box.querySelector('.pd-msg'), boxes = [...box.querySelectorAll('input')];
+  const chosen = () => boxes.filter((x) => x.checked).map((x) => x.value);
+  if (st.subscribed) {
+    box.querySelector('.pd-topics').onchange = async (e) => {
+      boxes.forEach((x) => { x.disabled = true; });
+      try { await savePrefs(chosen()); msg.textContent = 'Guardado.'; } catch { e.target.checked = !e.target.checked; msg.textContent = 'No se ha podido cambiar ahora mismo.'; }
+      boxes.forEach((x) => { x.disabled = false; }); e.target.focus(); updateButtons();
+    };
+    btn.onclick = async () => {
+      if (st.follows?.length && !confirm('También dejarás de seguir tus tramos en este dispositivo. ¿Continuar?')) return;
+      btn.disabled = true;
+      try { await disable(); await pushSettings(box); } catch { btn.disabled = false; msg.textContent = 'No se ha podido cambiar ahora mismo.'; }
+      updateButtons();
+    };
+  } else {
+    btn.onclick = async () => {
+      const want = chosen();
+      if (!want.length) { msg.textContent = 'Elige al menos una.'; return; }
+      btn.disabled = true; btn.textContent = 'Activando…';
+      let error = '';
+      try { await enable(want.includes('general')); await savePrefs(want); } catch (e) {
+        error = e.message === 'denied' ? 'No se han podido activar: el navegador ha bloqueado las notificaciones.'
+          : e.message === 'dismissed' ? 'No has dado permiso para las notificaciones. Puedes intentarlo de nuevo.'
+          : 'No se han podido activar los avisos ahora mismo. Inténtalo más tarde.';
+      }
+      await pushSettings(box); updateButtons();
+      const m = box.querySelector('.pd-msg'); if (m) m.textContent = error || 'Notificaciones activadas.';
+    };
+  }
+}
+
 function dialog() {
   let d = document.getElementById('push-dialog');
   if (d) return d;
@@ -88,55 +154,19 @@ function dialog() {
   d.id = 'push-dialog';
   d.className = 'push-dialog';
   d.innerHTML = `<form method="dialog" class="pd-close"><button aria-label="Cerrar">×</button></form>
-    <h2>Avisos de rutas nuevas</h2>
-    <p class="pd-text"></p>
-    <div class="pd-actions"></div>
-    <p class="pd-small">Solo enviamos un aviso cuando se añade un tramo nuevo a la guía (y, si sigues un tramo, cuando cambia). Guardamos únicamente la dirección técnica de avisos de tu navegador, sin nombre, email ni otros datos personales, y puedes desactivarlo cuando quieras.</p>`;
+    <h2>Notificaciones en este dispositivo</h2>
+    <div class="pd-body"></div>
+    <p class="pd-small">En la campana lo verás todo, también lo que no actives aquí. Guardamos la dirección técnica de avisos de tu navegador y lo que eliges, unidos a tu cuenta si has entrado con ella. Puedes desactivarlo cuando quieras.</p>`;
   document.body.appendChild(d);
   return d;
 }
 
-async function render(d) {
-  const text = d.querySelector('.pd-text');
-  const actions = d.querySelector('.pd-actions');
-  actions.innerHTML = '';
-  if (isIOS && !standalone) {
-    text.innerHTML = 'En iPhone y iPad los avisos solo funcionan si añades The River Guide a la pantalla de inicio: pulsa <b>Compartir</b> en Safari y luego <b>«Añadir a pantalla de inicio»</b>. Después abre la app desde el icono y activa los avisos aquí.';
-    return;
-  }
-  if (!supported) { text.textContent = 'Este navegador no permite avisos. Prueba con Chrome, Edge, Firefox o Safari actualizados.'; return; }
-  if (Notification.permission === 'denied') { text.textContent = 'Has bloqueado las notificaciones para esta web. Puedes permitirlas en los ajustes del navegador (icono del candado junto a la dirección) y volver aquí.'; return; }
-  const st = await pushState();
-  const btn = document.createElement('button');
-  btn.className = 'btn primary';
-  if (st.general) {
-    text.textContent = 'Los avisos están activados en este dispositivo. Te avisaremos cuando añadamos un tramo nuevo.';
-    btn.textContent = 'Desactivar avisos';
-    btn.className = 'btn';
-    btn.onclick = async () => { btn.disabled = true; await disable(); render(d); updateButtons(); };
-  } else {
-    text.textContent = 'Recibe una notificación en este dispositivo cada vez que añadamos un río o un tramo nuevo a The River Guide.';
-    btn.textContent = 'Activar avisos';
-    if (st.follows?.length) text.textContent += ` Ahora mismo sigues ${st.follows.length} tramo${st.follows.length > 1 ? 's' : ''}.`;
-    btn.onclick = async () => {
-      btn.disabled = true; btn.textContent = 'Activando…';
-      try { await enable(true); } catch (e) {
-        text.textContent = e.message === 'denied' ? 'No se han podido activar: el navegador ha bloqueado las notificaciones.'
-          : e.message === 'dismissed' ? 'No has dado permiso para las notificaciones. Puedes intentarlo de nuevo.'
-          : 'No se han podido activar los avisos ahora mismo. Inténtalo más tarde.';
-      }
-      render(d); updateButtons();
-    };
-  }
-  actions.replaceChildren(btn); // si se pinta dos veces a la vez, queda un solo botón
-}
-
 async function updateButtons() {
-  const on = !!(await pushState().catch(() => ({}))).general;
+  const st = await pushState().catch(() => ({})), on = !!(st.general || st.kinds?.length);
   document.querySelectorAll('[data-push]').forEach((b) => b.classList.toggle('is-on', on));
 }
 
-export async function openPush() { const d = dialog(); await render(d); if (!d.open) d.showModal(); }
+export async function openPush() { const d = dialog(); await pushSettings(d.querySelector('.pd-body')); if (!d.open) d.showModal(); }
 
 export function initPush() {
   // En window: si una página carga el módulo con dos ?v= distintos, los botones se conectan una sola vez.
