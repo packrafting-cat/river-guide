@@ -18,6 +18,7 @@ const TTL_OK = 10 * 60e3, TTL_ERROR = 2 * 60e3;
  * https://augasdegalicia.xunta.gal/docs/7/7?content=%2FPortal-Web%2FContidos_Augas_Galicia%2FSeccions%2Frede-aforos%2Fseccion.html&std=descripcion.html
  */
 const NEW_CODE = { 30440: '141640', 30441: '141670', 30544: '140510', 30546: '140515', 30552: '140530', 30554: '140540' };
+const RIVER = { 30440: /\bSor\b|Mañón/i, 30441: /\bSor\b|Mañón/i, 30544: /\bUlla\b/i, 30546: /Arnego|Agolada/i, 30552: /Deza|Silleda/i, 30554: /\bUlla\b/i };
 
 const num = (v) => {
   if (v == null || String(v).trim() === '') return null;
@@ -37,7 +38,12 @@ export function parseUtc(s) {
 export function readStation(list, id) {
   const ids = [String(id), NEW_CODE[id]].filter(Boolean);
   const e = list.find((x) => ids.includes(String(x.idEstacion))) || list.find((x) => ids.includes(String(x.codigo)));
-  if (!e) throw new Error(`MeteoGalicia: la estación ${id} no está ahora en servicio (${list.length} en la red: ${list.slice(0, 5).map((x) => `${x.idEstacion}/${x.codigo}/${x.estacion}`).join(', ')})`.slice(0, 250));
+  if (!e) {
+    // Para el diagnóstico: las estaciones del mismo río, por si han cambiado de número (solo código y nombre).
+    const river = RIVER[id];
+    const near = list.filter((x) => river && river.test(String(x.estacion))).map((x) => `${x.idEstacion} ${x.estacion}`);
+    throw new Error(`MeteoGalicia: la estación ${id} no está ahora en servicio (${list.length} en la red; del mismo río: ${near.join(', ') || 'ninguna'})`.slice(0, 250));
+  }
   const t = parseUtc(e.dataUTC);
   const q = num(e.valorCaudal);
   if (t == null) throw new Error(`MeteoGalicia: la estación ${id} no trae fecha`);
