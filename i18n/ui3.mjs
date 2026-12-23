@@ -1620,4 +1620,10 @@ export default [
   ["No soy yo: salir de esta cuenta", "This is not me: sign out", "No soc jo: sortir d'aquest compte", "Ce n'est pas moi : me déconnecter", "Non sono io: esci da questo account"],
   ["Hecho: tu cuenta ya es de socio.", "Done: your account is now a member account.", "Fet: el teu compte ja és de soci.", "C'est fait : votre compte est désormais un compte de membre.", "Fatto: il tuo account è ora da socio."],
   ["Esta invitación ya se ha usado, ha caducado o hay otra más nueva. Mira si tienes un email más reciente o pídenos otra.", "This invitation has already been used, has expired or there is a newer one. Check for a more recent email or ask us for another.", "Aquesta invitació ja s'ha fet servir, ha caducat o n'hi ha una de més nova. Mira si tens un correu més recent o demana'ns-en una altra.", "Cette invitation a déjà été utilisée, a expiré ou une plus récente existe. Vérifiez si vous avez un e-mail plus récent ou demandez-nous-en une autre.", "Questo invito è già stato usato, è scaduto o ce n'è uno più recente. Controlla se hai un'email più recente o chiedicene un altro."],
+
+  // Descensos en la ficha del mapa
+  ["Ver los descensos", "See the descents", "Mostra els descensos", "Voir les descentes", "Vedi le discese"],
+  ["~Ver los {n} descensos", "See all {n} descents", "Mostra els {n} descensos", "Voir les {n} descentes", "Vedi le {n} discese"],
+  ["Aún no lo hemos bajado.", "We have not paddled it yet.", "Encara no l'hem baixat.", "Nous ne l'avons pas encore descendu.", "Non l'abbiamo ancora disceso."],
+  ["No se han podido cargar los descensos. Inténtalo más tarde.", "The descents could not be loaded. Try again later.", "No s'han pogut carregar els descensos. Torna-ho a provar més tard.", "Impossible de charger les descentes. Réessayez plus tard.", "Impossibile caricare le discese. Riprova più tardi."],
 ];

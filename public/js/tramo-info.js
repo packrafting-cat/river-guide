@@ -319,7 +319,8 @@ export function spotifyHtml(sp) {
 export const TOPOS_DIRK = { info: '/fuentes/#topos-dirk', order: 'https://blog.packrafting.cat/topos-dirk-mapas-rios-aguas-bravas-packraft-kayak' };
 export function topoHtml(t, s) {
   if (!t) return '';
-  return `📘 <b>Disponible</b>${t.name ? ` <small>«${esc(t.name)}»</small>` : ''} · ${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">Ver topo ↗</a> · ` : ''}<a href="${TOPOS_DIRK.order}" target="_blank" rel="noopener">Pídelo ↗</a> <small>(donativo para Packrafting.cat · <a href="${TOPOS_DIRK.info}">qué son</a>)</small>`;
+  // Tres tamaños: lo principal, los enlaces (.fact-sub) y la explicación (.fact-note).
+  return `📘 <b>Disponible</b><span class="fact-sub">${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">Ver topo ↗</a> · ` : ''}<a href="${TOPOS_DIRK.order}" target="_blank" rel="noopener">Pídelo ↗</a></span><span class="fact-note">${t.name ? `<span>«${esc(t.name)}»</span> ` : ''}<span>(donativo para Packrafting.cat ·</span> <a href="${TOPOS_DIRK.info}">qué son</a>)</span>`;
 }
 
 
