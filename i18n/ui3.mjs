@@ -532,6 +532,8 @@ export default [
   ["Más alto que el máximo recomendado: la dificultad suele subir un grado y puede ser peligroso", "Above the recommended maximum: difficulty usually goes up one grade and it can be dangerous", "Més alt que el màxim recomanat: la dificultat sol pujar un grau i pot ser perillós", "Au-dessus du maximum recommandé : la difficulté augmente généralement d'un degré et cela peut être dangereux", "Sopra il massimo consigliato: la difficoltà di solito sale di un grado e può essere pericoloso"],
   ["Entre el mínimo y el máximo recomendados", "Between the recommended minimum and maximum", "Entre el mínim i el màxim recomanats", "Entre le minimum et le maximum recommandés", "Tra il minimo e il massimo consigliati"],
   ["~mín. {x}", "min. {x}", "mín. {x}", "min. {x}", "min. {x}"],
+  ["~ideal {n}–{m} {x}", "ideal {n}–{m} {x}", "ideal {n}–{m} {x}", "idéal {n}–{m} {x}", "ideale {n}–{m} {x}"],
+  ["~ideal {n} {x}", "ideal {n} {x}", "ideal {n} {x}", "idéal {n} {x}", "ideale {n} {x}"],
   ["~máx. {x}", "max. {x}", "màx. {x}", "max. {x}", "max. {x}"],
   ["~Rango recomendado ({x}): {y}.", "Recommended range ({x}): {y}.", "Rang recomanat ({x}): {y}.", "Plage recommandée ({x}) : {y}.", "Intervallo consigliato ({x}): {y}."],
   ["Consulta el caudal en:", "Check the flow at:", "Consulta el cabal a:", "Consultez le débit sur :", "Consulta la portata su:"],
