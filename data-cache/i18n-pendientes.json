@@ -1,6 +1,6 @@
 {
- "pages": 1621,
- "missing": 659,
+ "pages": 1622,
+ "missing": 661,
  "list": [
   {
    "t": "Lat / Lon",
@@ -213,7 +213,7 @@
   },
   {
    "t": "Ángel Benedito",
-   "pages": 39,
+   "pages": 41,
    "langs": [
     "en",
     "ca",
@@ -795,6 +795,17 @@
    "example": "/companeros/javi-infantes/"
   },
   {
+   "t": "Josemi Fortea",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/josemi-fortea/"
+  },
+  {
    "t": "Nuria",
    "pages": 10,
    "langs": [
@@ -1035,17 +1046,6 @@
     "it"
    ],
    "example": "/companeros/jose-mijares/"
-  },
-  {
-   "t": "Josemi Fortea",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/companeros/josemi-fortea/"
   },
   {
    "t": "Matau",
