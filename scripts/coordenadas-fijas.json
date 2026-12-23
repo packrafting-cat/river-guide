@@ -1,4 +1,4 @@
 {
   "_info": "123 · Tramos (ids) en los que NO se corrigen solas las coordenadas: manda lo que pone la hoja aunque el GPX diga otra cosa. Lo lee scripts/auto-coords.mjs.",
-  "hojaManda": []
+  "hojaManda": ["tara-tara-integral"]
 }

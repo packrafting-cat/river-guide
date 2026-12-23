@@ -74,6 +74,7 @@ Cada persona entra con su passkey (huella, cara o PIN) y tiene un papel. No hay 
 - **Alta**: la persona responsable crea un enlace de un solo uso (3 días; 1 hora para el segundo dispositivo). El código va detrás de `#`, así que no llega a los registros del servidor. Cada persona tiene dos dispositivos como máximo.
 - **Primera vez, o si se pierden los dos dispositivos**: `/admin/` → «Acceso de emergencia» con `ADMIN_TOKEN` (una hora) → `/admin/accesos/`.
 - **Retirar**: borra sus passkeys, sesiones, enlaces y avisos de moderación; la siguiente petición ya falla. Siempre queda una persona responsable.
+- **Cuentas públicas** (en `/admin/accesos/`, solo responsable): «Borrar…» enseña todo lo que tiene la cuenta y, al escribir su nombre, la borra con sus aportaciones, sus gotas y sus GPX (`deleteAccount` con `all`, en `functions/_lib/accounts.js`). Se quedan sin autor las rutas ya aceptadas, porque su ficha usa el GPX, y los regalos, salidas y compras que cuentan para otras personas. Los descensos ya publicados salen del calendario en la siguiente sincronización. Quien borra su propia cuenta desde «Mi guía» deja sus aportaciones, sin nombre.
 - **Sesión**: 30 días, en una cookie `HttpOnly`. Para cambiar accesos se vuelve a pedir la passkey si hace más de 10 minutos que no se usa.
 - **`ADMIN_TOKEN`** queda para los procesos automáticos (`Authorization: Bearer …`, p. ej. los Apps Script) y para emergencias. Los workflows de GitHub usan OIDC y no pasan por aquí.
 - **Dominio**: las passkeys están ligadas a `packrafting.cat` y solo se aceptan desde la guía. Si la guía cambia de subdominio, añade la dirección nueva en la variable `AUTH_ORIGINS` de Cloudflare Pages (`https://…`, separadas por comas) y siguen valiendo. En las vistas previas (`*.river-guide.pages.dev`) y en `localhost` las passkeys son propias de esa dirección, solo para probar.
@@ -100,13 +101,13 @@ Tareas compartidas entre los desarrolladores, en la D1 (tabla `backlog`). Este r
 
 ## Bienvenida
 
-`public/js/bienvenida.js` (textos y fichas) y `bienvenida-modelo.js` (reglas, sin DOM). La primera vez que se abre el mapa sale una invitación pequeña, una sola vez por navegador (`rg-bienvenida`) y solo si la dirección no lleva nada más: un enlace a un tramo no se interrumpe. Si hay un mensaje flotante, la invitación espera a que se cierre. «Cómo funciona» (menú, «?» en pantallas anchas y pie) y `/?bienvenida=1` abren las cinco fichas cuando se quiera. Las cifras y los ríos en su nivel ideal se calculan al abrirla, con los mismos datos que `/estadisticas/` y la capa de caudal. Traducciones en `i18n/ui3.mjs`. Prueba: `node --test scripts/bienvenida.test.mjs`.
+`public/js/bienvenida.js` (textos y fichas) y `bienvenida-modelo.js` (reglas, sin DOM). La primera vez que se abre el mapa sale una invitación pequeña, una sola vez por navegador (`rg-bienvenida`) y solo si la dirección no lleva nada más: un enlace a un tramo no se interrumpe. Si hay un mensaje flotante, la invitación espera a que se cierre. «Cómo funciona» (menú de la cuenta y pie) y `/?bienvenida=1` abren las cinco fichas cuando se quiera. Los enlaces para mirar algo a mitad de la guía (`detour()`) no la cortan: en el navegador se abren en otra pestaña; en la app instalada, en la misma ventana, y queda «Seguir con la guía» para volver a la misma ficha. Los botones de la última ficha sí la cierran. Las cifras y los ríos en su nivel ideal se calculan al abrirla, con los mismos datos que `/estadisticas/` y la capa de caudal. Traducciones en `i18n/ui3.mjs`. Prueba: `node --test scripts/bienvenida.test.mjs`.
 
 ## Cabecera y cuenta
 
 La derecha de la cabecera va escrita en el HTML de todas las páginas, con un script corto que la completa antes de pintar con lo guardado en el navegador (`rg-iniciales`, `rg-foto`, `rg-sin-leer`, `rg-push-on`): así no parpadea al cambiar de página. Sale de `scripts/cabecera-html.mjs`; tras cambiarlo, `node scripts/cabecera-html.mjs` pone al día todas las páginas (se puede repetir). El estado de los push se vuelve a preguntar como mucho cada diez minutos.
 
-`public/js/cabecera.js` (reglas en `cabecera-modelo.js`) monta la derecha de la cabecera: café, idioma, «?», campana y cuenta. Por debajo de 1.641 px, café, idioma y «Cómo funciona» van en el menú de hamburguesa; la campana y la cuenta se ven siempre. Sin sesión sale «Entrar» (entrar o crear cuenta con passkey, y «Mi guía» sin cuenta). Con sesión, un círculo con las iniciales del nombre de la cuenta, o la foto pública de la ficha de compañero que la persona ha elegido en «Mi guía» (`rg-me`). El nombre se guarda en el navegador (`rg-cuenta`) para pintarlo al momento; `/api/auth/me` lo confirma cada dos minutos con cuenta y cada media hora sin ella.
+`public/js/cabecera.js` (reglas en `cabecera-modelo.js`) monta la derecha de la cabecera: café, idioma, campana y cuenta. Por debajo de 1.641 px, café e idioma van en el menú de hamburguesa; la campana y la cuenta se ven siempre. Sin sesión sale «Entrar» (entrar o crear cuenta con passkey, y «Mi guía» sin cuenta). Con sesión, un círculo con las iniciales del nombre de la cuenta, o la foto pública de la ficha de compañero que la persona ha elegido en «Mi guía» (`rg-me`). El nombre se guarda en el navegador (`rg-cuenta`) para pintarlo al momento; `/api/auth/me` lo confirma cada dos minutos con cuenta y cada media hora sin ella.
 
 ## La guía como app
 
@@ -116,6 +117,14 @@ La derecha de la cabecera va escrita en el HTML de todas las páginas, con un sc
 - El menú de hamburguesa está en `public/js/menu.js`. Las páginas de compras cargan solo ese, sin el resto de la cabecera.
 
 Pruebas: `node --test scripts/instalar.test.mjs`.
+
+### De dónde vienen las visitas
+
+`public/js/origen.js` (reglas en `origen-modelo.js`) reconoce la fuente al llegar: `?utm_source=`, la página anterior y la app en la que se abre (Instagram, Facebook…). La guarda en la pestaña y manda al servidor solo su nombre (`instagram`, `chatgpt`, `web:dominio`), nunca la dirección completa. En la D1: `visit_sources` (visitas) y `tramo_sources` (fichas, por cómo se abren: `mapa`, `guia` o `fuera`). Se ve en `/admin/estadisticas/`. Para añadir una fuente, una línea en `SOURCES`. Pruebas: `node --test scripts/origen.test.mjs`.
+
+### Avatares de compañeros (`/admin/companeros/fotos/`)
+
+Se llega desde cada fila de `/admin/companeros/` («Elegir avatar») y se vuelve a la misma fila con los mismos filtros. Al elegir una foto se abre el encuadre (`encuadre.js`, reglas en `encuadre-modelo.js`): zoom, posición horizontal y vertical, arrastrar y vista previa en redondo. En la D1 (`companion_avatars`) se guarda solo el recorte de 512 × 512; el enlace a la foto original y su encuadre quedan en la selección, que es privada, para poder cambiarlo. La imagen es pública solo si es el avatar actual de una ficha publicada. Google Fotos no deja leer sus imágenes desde el navegador, así que `GET /api/companions/source` las trae, solo para administración y solo de los sitios conocidos. Pruebas: `node --test scripts/companion-avatars.test.mjs`.
 
 ## Mensajes destacados (/admin/mensajes/)
 

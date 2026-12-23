@@ -63,7 +63,8 @@ export function mountDescentForm(root, { sid = null, value = {}, optional = fals
     <fieldset><legend>¿Hubo que portear? (opcional)</legend>
       <div class="ds-chips" role="group" aria-label="Porteos">${[['no', 'No'], ['yes', 'Sí']].map(([k, t]) => `<button type="button" data-portage="${k}" aria-pressed="${value.portage === k}">${t}</button>`).join('')}</div>
       <div class="ds-row" data-times${value.portage === 'yes' ? '' : ' hidden'}><label><span>¿Cuántas veces?</span><input type="number" inputmode="numeric" min="1" max="50" data-d="portages" value="${esc(value.portages || '')}"></label></div>
-      <div class="ds-row"><label><span>Obstáculos que encontraste</span><textarea rows="2" maxlength="600" data-d="hazards" placeholder="Árbol cruzado, presa, sifón… Di dónde está y por qué orilla se portea">${esc(value.hazards || '')}</textarea></label></div></fieldset>
+      <div class="ds-row"><label><span>Obstáculos o peligros</span><textarea rows="2" maxlength="600" data-d="hazards" placeholder="Árbol cruzado, presa, sifón… Di dónde está y por qué orilla se portea">${esc(value.hazards || '')}</textarea></label></div>
+      <small>Solo si hubo alguno: sale destacado como aviso. El nivel del agua, el ecoflow y lo demás, en «Notas».</small></fieldset>
     <fieldset><legend>Duración y embarcación (opcional)</legend>
       <div class="ds-row ds-dur"><label><span>Horas</span><input type="number" inputmode="numeric" min="0" max="1440" data-d="hours" value="${value.minutes ? Math.floor(value.minutes / 60) : ''}"></label>
         <label><span>Minutos</span><input type="number" inputmode="numeric" min="0" max="59" data-d="mins" value="${value.minutes ? value.minutes % 60 : ''}"></label></div>

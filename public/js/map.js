@@ -4,14 +4,14 @@ import { CONFIG, GRADES, KINDS, gradeColor, colorFor, realImage, heroPlaceholder
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
 import { openGallery, tramoPhotos } from './gallery.js?v=2';
 import { toggleHazard } from './hazard.js';
-import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge, riverMapNote } from './tramo-info.js?v=19';
+import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge, riverMapNote } from './tramo-info.js?v=21';
 import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=12';
 import { layersReset, getSettings, setSettings, fmtDist } from './settings.js?v=3';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
-import { hit } from './hit.js';
+import { hit } from './hit.js?v=2';
 import { abreCapa, cierraCapa } from './atras.js';
 import { engagementHtml } from './engagement.js?v=1';
-import { basinHtml } from './basins.js?v=2';
+import { basinHtml } from './basins.js?v=3';
 import { riverMapMarker, searchKey } from './rivermap-layer.js?v=6';
 import { riverMapUrl, riverMapLink } from './rivermap-enlace.js';
 import { placePath, countryList, regionIsCountry } from './places.js';
@@ -723,6 +723,7 @@ function detailHtml(d) {
     d.ratingScenery && ['Paisaje', `<span class="stars">${stars(d.ratingScenery)}</span>`],
     trackFact(d, fmtDist),
     (d.basin || d.basinChain) && ['Cuenca', basinHtml(d.basin, d.basinChain)],
+    ['Descensos', '<span data-descents-fact>…</span>'],
   ].filter(Boolean);
   const f = d.flow;
   const live = hasLiveFlow(d);
@@ -768,6 +769,10 @@ function detailHtml(d) {
       ${d.highlights || d.points?.length ? `<section class="block"><h3>Rápidos y puntos de interés${keyPoints(d.points).length ? ` <small>${keyPoints(d.points).length}</small>` : ''}</h3>${d.highlights ? `<p>${esc(d.highlights)}</p>` : ''}${pointsListHtml(d.points, { more: d.page ? `<a href="${esc(d.page)}#puntos">Ver los ${d.points?.length} puntos con su PK →</a>` : '' })}</section>` : ''}
       ${extraHtml(d)}
       ${flow}
+      <section class="block card-descents" data-card-descents><div class="cd-top"><h3>Nuestros descensos <small></small></h3><button type="button" class="cd-link" data-add-descent>+ Añadir un descenso</button></div>
+        <p class="note" data-descents-msg>Cargando…</p>
+        <ul class="tr-descents" data-descents hidden></ul>
+      </section>
       ${d.videos?.length ? `<section class="block"><h3>Vídeos (${d.videos.length})</h3>${videosHtml(d.videos)}</section>` : ''}
       ${links ? `<div class="links">${links}</div>${draftNote}` : ''}
       ${SET.hide.comunidad ? '' : communityBlock(d)}
@@ -815,6 +820,7 @@ async function select(id, { fly = true, first = false } = {}) {
     if (rmLinks[id] && !d.links?.rivermap) d.links = { ...d.links, rivermap: riverMapUrl(rmLinks[id]) };
     else if (d.links?.rivermap) d.links = { ...d.links, rivermap: riverMapLink(d.links.rivermap) };
     body.innerHTML = detailHtml(d);
+    $('#detail-name').innerHTML = `${esc(d.river)} <span>· ${esc(d.section)}</span>`;
     // 52 · Rápidos, peligros y otros puntos en el mapa (solo los situados).
     for (const p of (d.points || []).filter((x) => x.lat != null && /hazard|rapid|weir|portage/.test(x.type))) {
       const [ico, lab] = POINT_TYPE[p.type] || POINT_TYPE.info;
@@ -825,6 +831,7 @@ async function select(id, { fly = true, first = false } = {}) {
     body.querySelector('[data-hero-img]')?.addEventListener('error', (ev) => { ev.target.closest('.hero-wrap')?.replaceWith(Object.assign(document.createElement('div'), { innerHTML: heroPlaceholder() }).firstElementChild); }, { once: true });
     body.querySelector('[data-gallery]')?.addEventListener('click', () => openGallery(galleryItems(d), 0, { albums: d.albums || [] }));
     bindCommunity(body, d);
+    import('./descensos.js?v=4').then((m) => m.mountCardDescents(body, d)).catch(() => {});
     mountFlow(body.querySelector('[data-flow-live]'), d);
     mountFlowStatus(body.querySelector('[data-flow-status]'), d);
     // Migas de pan: filtran el mapa por país, región o zona sin recargar la página.
@@ -899,6 +906,7 @@ function hideDetail() {
   document.title = 'Mapa · The River Guide by Packrafting.cat';
 }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#detail').hidden) closeDetail(); });
+$('#detail').addEventListener('scroll', (e) => e.target.classList.toggle('is-scrolled', e.target.scrollTop > 150), { passive: true });
 // «Adelante» vuelve a abrir la ficha; al volver atrás, la dirección recupera los filtros de ahora.
 document.addEventListener('rg:adelante', () => {
   const id = new URLSearchParams(location.search).get('t');

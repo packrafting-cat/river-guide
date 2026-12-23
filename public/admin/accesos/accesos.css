@@ -25,3 +25,4 @@ dialog { width: min(480px, calc(100vw - 24px)); border: 0; border-radius: 12px; 
 dialog h2 { margin: 0 0 8px; }
 .card { max-width: 480px; margin: 24px auto; }
 .card .go { width: 100%; font-weight: 600; }
+#wipe ul { margin: 0 0 12px; padding-left: 20px; } #wipe li { overflow-wrap: anywhere; } #wipe li small { color: #52626d; font-size: 14px; } #wipe summary { min-height: 32px; cursor: pointer; }

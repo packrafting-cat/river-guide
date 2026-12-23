@@ -1,7 +1,7 @@
 // Gestión de compras conjuntas: compras, participantes, pedidos, pagos y entregas. #<id> abre una compra.
 // En /admin/compras/ salen todas (all); en /compras/, solo las que organiza la cuenta que ha entrado.
 import { CLUB, DISCOUNT, PAYMENTS, SHIPPING, STATUS, accounts, euros, groupMessage, introFor, linkOf, longDay, percent, plainEuros, supplierOrder } from '/js/compra-textos.js?v=5';
-import { face } from '/js/compra-cara.js?v=3';
+import { face } from '/js/compra-cara.js?v=4';
 import { FOUND, lookUp } from '/js/compra-producto.js?v=2';
 import { linkField } from '/js/enlace-campo.js?v=1';
 

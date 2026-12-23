@@ -142,6 +142,8 @@ export default [
   ['Se llega o se vuelve caminando con el packraft en la mochila.', 'You hike in or out with the packraft in your backpack.', "S'hi arriba o es torna caminant amb el packraft a la motxilla.", "On arrive ou on repart à pied avec le packraft dans le sac.", "Si arriva o si torna a piedi con il packraft nello zaino."],
   ['Lanzadera en tren.', 'Shuttle by train.', 'Llançadora en tren.', 'Navette en train.', 'Navetta in treno.'],
   ['Lanzadera en autobús de línea.', 'Shuttle by public bus.', 'Llançadora en autobús de línia.', 'Navette en bus de ligne.', 'Navetta in autobus di linea.'],
+  ['Lanzadera en autostop.', 'Shuttle by hitchhiking.', 'Llançadora en autoestop.', 'Navette en auto-stop.', 'Navetta in autostop.'],
+  ['Puedes marcar varios', 'You can choose more than one', 'En pots marcar més d’un', 'Plusieurs choix possibles', 'Puoi sceglierne più di uno'],
   ['Lanzadera en patinete.', 'Shuttle by scooter.', 'Llançadora en patinet.', 'Navette en trottinette.', 'Navetta in monopattino.'],
   ['Tramo pendiente de revisar por Packrafting.cat: datos orientativos.', 'Section pending review by Packrafting.cat: data are approximate.', 'Tram pendent de revisar per Packrafting.cat: dades orientatives.', 'Tronçon en attente de vérification par Packrafting.cat : données indicatives.', 'Tratto in attesa di revisione da parte di Packrafting.cat: dati indicativi.'],
   ['Guía Kayaking Spain (PDF)', 'Kayaking Spain guide (PDF)', 'Guia Kayaking Spain (PDF)', 'Guide Kayaking Spain (PDF)', 'Guida Kayaking Spain (PDF)'],
