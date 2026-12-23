@@ -1,5 +1,5 @@
 // Foto o iniciales de una persona en las compras conjuntas. x: { who, avatar?, club? }
-import { HIDDEN } from '/js/compra-textos.js?v=4';
+import { HIDDEN } from '/js/compra-textos.js?v=5';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const COLORS = ['#0d6f6a', '#7a4a00', '#5b3f8c', '#8a2f4b', '#2c5f2d', '#0d4f6c'];

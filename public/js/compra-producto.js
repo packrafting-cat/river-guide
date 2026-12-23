@@ -1,5 +1,5 @@
 // Al poner el enlace de un producto, enseña qué es según la tienda y rellena el pedido si la persona lo confirma.
-import { euros, plainEuros } from '/js/compra-textos.js?v=4';
+import { euros, plainEuros } from '/js/compra-textos.js?v=5';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const FOUND = '<div class="found" data-found hidden></div>';

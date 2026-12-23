@@ -143,7 +143,7 @@ export async function guestView(db, buy, me, manage = '') {
   const paid = Object.fromEntries(people.map((p) => [p.id, p.paid]));
   const club = people.find((p) => p.companion === CLUB)?.id, faces = await avatars(db), face = Object.fromEntries(people.map((p) => [p.id, faces[p.companion] || '']));
   // Lo que dona cada persona solo sale en sus propias cuentas.
-  const { each, donated, ...totals } = accounts(results, buy, new Set(me.donate ? [me.id] : []));
+  const { each, donated, ...totals } = accounts(results, buy, new Set(me.donate ? [me.id] : []), club);
   return {
     ...out, ...(manage ? { manage } : {}), totals: { ...totals, people: totals.people - (each[club] ? 1 : 0), club: !!each[club], disc: buy.disc, mine: each[me.id] || null },
     items: results.map(({ member, ...x }) => {

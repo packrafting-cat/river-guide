@@ -38,7 +38,7 @@ export async function signupAllowed(db, request, t) {
 }
 
 /** Aportaciones con «cid». only: una por tramo y persona, así que al unir puede haber dos. */
-const TABLES = { ratings: { only: true }, votes: { only: true }, corrections: {}, descents: {}, hazards: {}, companion_proposals: {}, cover_proposals: {}, proposals: {}, community_notice_subs: { only: true, quiet: true } };
+const TABLES = { ratings: { only: true }, votes: { only: true }, corrections: {}, descents: {}, hazards: {}, companion_proposals: {}, cover_proposals: {}, proposals: {}, community_notice_subs: { only: true, quiet: true }, avisos: { only: true, quiet: true } };
 export async function proposalOwner(db) {
   try { await db.prepare('ALTER TABLE proposals ADD COLUMN cid TEXT').run(); } catch { /* ya existe, o todavía no hay tabla */ }
 }
@@ -93,6 +93,8 @@ export async function deleteAccount(db, uid) {
   for (const q of ducksOnDelete) if (tables.has('duck_outings')) run.push(db.prepare(q).bind(uid));
   for (const q of referencesOnDelete) if (tables.has('ref_people')) run.push(db.prepare(q).bind(uid));
   for (const q of giftsOnDelete) if (tables.has('gift_orders')) run.push(db.prepare(q).bind(uid));
+  if (tables.has('avisos')) run.push(db.prepare('DELETE FROM avisos WHERE cid = ?').bind(id));
+  if (tables.has('subs') && names.has('avisos')) run.push(db.prepare('UPDATE subs SET uid = NULL WHERE uid = ?').bind(uid));
   if (tables.has('mensajes_leidos')) run.push(db.prepare('DELETE FROM mensajes_leidos WHERE uid = ?').bind(uid));
   for (const t of ['auth_sessions', 'auth_credentials', 'auth_invites', 'auth_emails', 'auth_email_codes']) run.push(db.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(uid));
   run.push(db.prepare("DELETE FROM auth_users WHERE id = ? AND role = 'user'").bind(uid));

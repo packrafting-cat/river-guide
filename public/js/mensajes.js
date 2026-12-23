@@ -1,9 +1,10 @@
 // Mensajes destacados: un flotante al entrar, y la campana de la cabecera para volver a leerlos.
 // Lo leído se guarda en este navegador (localStorage «rg-mensajes») y, con cuenta, también en ella. Se escriben en /admin/mensajes/.
-import { KINDS, closed, inLang, plan, readSome, safeUrl } from './mensajes-modelo.js?v=1';
-import { openPush } from './push.js?v=3';
+import { KINDS as WRITTEN, PERSONAL, SHAPES, closed, inLang, plan, readSome, safeUrl } from './mensajes-modelo.js?v=2';
+import { deviceEndpoint, openPush } from './push.js?v=3';
 
-const KEY = 'rg-mensajes';
+const KINDS = { ...WRITTEN, ...PERSONAL };
+const KEY = 'rg-mensajes', CACHE = 'rg-mios';
 const lang = location.pathname.match(/^\/(en|ca|fr|it)(\/|$)/)?.[1] || 'es';
 // Formularios: el flotante taparía sus botones. La campana sí está.
 const QUIET = /^(\/(en|ca|fr|it))?\/(proponer|editar|compra|compras|privacidad)\//;
@@ -14,7 +15,7 @@ function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.
 function css() {
   return new Promise((done) => {
     if (document.querySelector('link[data-mensajes]')) return done();
-    const l = el('link'); l.rel = 'stylesheet'; l.href = '/css/mensajes.css?v=1'; l.dataset.mensajes = ''; l.onload = l.onerror = done;
+    const l = el('link'); l.rel = 'stylesheet'; l.href = '/css/mensajes.css?v=2'; l.dataset.mensajes = ''; l.onload = l.onerror = done;
     document.head.append(l);
   });
 }
@@ -26,6 +27,12 @@ function link(m) {
   if (!url.startsWith('/')) { a.target = '_blank'; a.rel = 'noopener'; }
   return a;
 }
+function picture(m) {
+  if (!m.img) return null;
+  const i = el('img', 'mz-img'); i.alt = m.img.alt || ''; i.decoding = 'async'; i.style.aspectRatio = (SHAPES[m.img.r] || SHAPES['16:9'])[0];
+  i.onerror = () => i.remove(); i.src = m.img.src;
+  return i;
+}
 const tag = (m) => { const [icon, name] = KINDS[m.kind] || KINDS.novedad, t = el('p', 'mz-kind'), i = el('span', '', icon); i.setAttribute('aria-hidden', 'true'); t.append(i, ' ', el('span', '', name)); return t; };
 
 /** El flotante. more: cuántos quedan por leer. También lo usa la vista previa de /admin/mensajes/. */
@@ -34,6 +41,7 @@ export function card(m, { more = 0, onClose = () => {}, onList = () => {} } = {}
   c.setAttribute('aria-label', 'Mensaje destacado');
   x.type = 'button'; x.setAttribute('aria-label', 'Cerrar'); x.onclick = onClose;
   c.append(x, tag(m), el('h2', '', m.title));
+  const pic = picture(m); if (pic) c.append(pic);
   if (m.body) c.append(el('p', 'mz-body', m.body));
   const a = link(m);
   if (a) { a.addEventListener('click', onClose); acts.append(a); }
@@ -49,11 +57,57 @@ export function fit(c) {
   if (p && b.hidden && p.scrollHeight > p.clientHeight + 2) b.hidden = false;
 }
 
-/** Lo leído en la cuenta: [] si no hay cuenta o no se puede consultar. */
-const remote = () => fetch('/api/mensajes/leidos', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).then((j) => { signed = !!j.ids; return j.ids || []; }).catch(() => []);
-let signed = false;
-function share(ids) {
-  if (signed && ids.length) fetch('/api/mensajes/leidos', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ids }) }).catch(() => {});
+const cid = () => { try { return JSON.parse(localStorage.getItem('rg-cid')) || ''; } catch { return ''; } };
+const NONE = { account: false, read: [], items: [] };
+const ask = async (path, data) => {
+  const r = await fetch(`/api/mensajes/${path}`, { method: 'POST', cache: 'no-store', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...data, cid: cid(), endpoint: await deviceEndpoint() }) });
+  if (!r.ok) throw Error(r.status);
+  return r.json();
+};
+/**
+ * Lo leído en la cuenta y los avisos personales. now: preguntar siempre (al abrir la campana). Si no, solo cuando puede
+ * haber algo (cuenta, avisos activados o algo enviado desde este navegador) y como mucho cada dos minutos.
+ */
+async function mine(now) {
+  try {
+    if (!now) {
+      const c = JSON.parse(sessionStorage.getItem(CACHE));
+      if (c && Date.now() - c.at < 12e4) return c.data;
+      if (!cid() && !localStorage.getItem('rg-con-cuenta') && !await deviceEndpoint()) return NONE;
+    }
+    const data = await ask('mios', {});
+    sessionStorage.setItem(CACHE, JSON.stringify({ at: Date.now(), data }));
+    if (data.account) localStorage.setItem('rg-con-cuenta', '1'); else localStorage.removeItem('rg-con-cuenta');
+    return data;
+  } catch { return NONE; }
+}
+/** Apunta lo leído en la cuenta (generales) y en el historial personal («a…»). */
+async function share(ids) {
+  if (!ids.length) return;
+  try { sessionStorage.removeItem(CACHE); } catch { /* sin almacenamiento */ }
+  if (ids.some((x) => typeof x === 'string') || localStorage.getItem('rg-con-cuenta')) await ask('leidos', { ids }).catch(() => {});
+}
+/** Viene de tocar una notificación push: ?leido=m12 (general) o ?leido=a34 (personal). Se quita de la dirección. */
+function arrival() {
+  const u = new URL(location.href), ref = u.searchParams.get('leido');
+  if (!ref) return null;
+  u.searchParams.delete('leido'); history.replaceState(history.state, '', u);
+  return /^m\d{1,9}$/.test(ref) ? Number(ref.slice(1)) : /^a\d{1,12}$/.test(ref) ? ref : null;
+}
+
+/** Una entrada de la lista de la campana. También la usa la vista previa de /admin/mensajes/. */
+export function entry(m, isNew) {
+  const li = el('li'), box = el('details'), head = el('summary'), k = tag(m);
+  const t = el('time', '', new Date(`${m.date}T12:00:00`).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' }));
+  li.dataset.kind = m.kind; t.dateTime = m.date; k.append(' · ', t);
+  if (isNew) { li.className = 'is-new'; k.append(' ', el('b', 'mz-new', 'Sin leer')); }
+  head.append(k, el('h3', '', m.title)); box.append(head);
+  // La imagen se pide al abrir la entrada, no al abrir la lista.
+  if (m.img) box.addEventListener('toggle', () => { const pic = picture(m); if (pic) head.after(pic); }, { once: true });
+  if (m.body) box.append(el('p', 'mz-body', m.body));
+  const a = link(m); if (a) { a.className = 'mz-link'; box.append(a); }
+  li.append(box);
+  return li;
 }
 
 /** fresh: sin leer · focus: la que sale ya abierta · onRead(ids): al abrir una o al marcarlas todas. */
@@ -69,17 +123,10 @@ function panel(list, failed, { fresh, focus, onRead }) {
   const seen = (li) => { li.className = ''; li.querySelector('.mz-new')?.remove(); all.hidden = !ul.querySelector('.is-new'); };
   all.onclick = () => { ul.querySelectorAll('.is-new').forEach(seen); onRead(fresh); d.querySelector('.pd-close button').focus(); };
   for (const m of list) {
-    const li = el('li'), box = el('details'), head = el('summary'), k = tag(m);
-    const t = el('time', '', new Date(`${m.date}T12:00:00`).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' }));
-    li.dataset.kind = m.kind; t.dateTime = m.date; k.append(' · ', t);
-    if (fresh.includes(m.id)) { li.className = 'is-new'; k.append(' ', el('b', 'mz-new', 'Sin leer')); }
-    head.append(k, el('h3', '', m.title)); box.append(head);
-    if (m.body) box.append(el('p', 'mz-body', m.body));
-    const a = link(m); if (a) { a.className = 'mz-link'; box.append(a); }
+    const li = entry(m, fresh.includes(m.id)), box = li.firstChild;
     // Solo cuenta como leída al abrirla.
     box.addEventListener('toggle', () => { if (box.open && li.className) { seen(li); onRead([m.id]); } });
     if (m.id === focus) box.open = true;
-    li.append(box);
     ul.append(li);
   }
   // Filtro por tipo: solo los tipos que hay, y solo si hay más de uno.
@@ -98,9 +145,9 @@ function panel(list, failed, { fresh, focus, onRead }) {
     d.append(bar);
   }
   if (list.length) d.append(all, ul);
-  const foot = el('div', 'mz-foot'), b = el('button', 'btn', '🔔 Avisos de rutas nuevas'); b.type = 'button';
+  const foot = el('div', 'mz-foot'), b = el('button', 'btn', '🔔 Elegir notificaciones'); b.type = 'button';
   b.onclick = () => { d.close(); openPush(); };
-  foot.append(el('p', 'pd-small', 'Recibe una notificación en este dispositivo cuando añadamos un tramo.'), b);
+  foot.append(el('p', 'pd-small', 'Recibe también notificaciones en este dispositivo, aunque la web esté cerrada.'), b);
   d.append(foot);
   d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('a')) d.close(); });
   d.onclose = () => d.remove();
@@ -109,6 +156,7 @@ function panel(list, failed, { fresh, focus, onRead }) {
 }
 
 export async function initMensajes() {
+  const from = arrival();
   const bar = document.querySelector('.topbar'), bell = bar?.querySelector('.nav-bell');
   if (!bell || window.self !== window.top) return;
   const nav = bell.parentNode, narrow = matchMedia('(max-width: 1500px)');
@@ -119,47 +167,62 @@ export async function initMensajes() {
   place(); narrow.addEventListener('change', place);
 
   let start; const ready = new Promise((done) => { start = done; });
-  let list = [], failed = false, now = { show: null, state: { r: [], f: [] }, unread: [] }, box = null;
+  let list = [], own = [], failed = false, now = { show: null, state: { r: [], f: [] }, unread: [] }, box = null;
+  const pending = () => [...now.unread, ...own.filter((m) => !m.read).map((m) => m.id)];
   const dot = () => {
-    const n = now.unread.length;
+    const n = pending().length;
     num.hidden = !n; num.textContent = n > 9 ? '9+' : n;
     bell.setAttribute('aria-label', n ? 'Novedades y avisos: hay mensajes sin leer' : 'Novedades y avisos');
   };
   // La campana se mueve una vez por visita y mensaje nuevo, no en cada página.
   const ring = () => {
-    const top = String(Math.max(0, ...now.unread));
-    try { if (top === '0' || sessionStorage.getItem('rg-campana') === top) return; sessionStorage.setItem('rg-campana', top); } catch { return; }
+    try {
+      const before = JSON.parse(sessionStorage.getItem('rg-campana')) || [], ids = pending();
+      if (!ids.some((x) => !before.includes(x))) return;
+      sessionStorage.setItem('rg-campana', JSON.stringify([...new Set([...before, ...ids])]));
+    } catch { return; }
     bell.classList.add('ring'); setTimeout(() => bell.classList.remove('ring'), 2500);
   };
   const keep = (st) => { save(st); now = plan(list, st); dot(); };
   const hide = () => { box?.remove(); box = null; };
+  /** Al leer algo: se descuenta aquí y se apunta en la cuenta o en el historial personal. */
+  const onRead = (ids) => {
+    for (const m of own) if (ids.includes(m.id)) m.read = true;
+    keep(readSome(now.state, ids.filter((x) => typeof x === 'number')));
+    return share(ids);
+  };
   const styles = css();
-  const got = fetch('/api/mensajes').then((r) => { if (!r.ok) throw Error(r.status); return r.json(); })
+  // Desde una notificación, la lista guardada en el navegador puede no tener todavía ese mensaje.
+  const got = fetch('/api/mensajes', from ? { cache: 'reload' } : {}).then((r) => { if (!r.ok) throw Error(r.status); return r.json(); })
     .then((j) => { list = j.messages.map((m) => inLang(m, lang)); }).catch(() => { failed = true; });
-  const merge = async () => { const ids = await remote(); if (ids.length) keep(readSome(now.state, ids)); };
+  const merge = async (fresh) => { const d = await mine(fresh); own = d.items; keep(readSome(now.state, d.read)); };
   const openList = async (focus) => {
     await Promise.all([styles, got, ready]);
-    if (!failed && !signed) await merge(); // puede haber entrado en su cuenta después de cargar la página
+    if (!failed) await merge(true);
     if (document.querySelector('.mz-panel')) return;
     hide();
-    panel(list, failed, { fresh: now.unread, focus, onRead: (ids) => { share(ids); keep(readSome(now.state, ids)); } });
+    panel([...list, ...own].sort((a, b) => b.date.localeCompare(a.date)), failed, { fresh: pending(), focus, onRead });
   };
   bell.addEventListener('click', () => openList());
 
   await Promise.all([styles, got]);
   if (failed) { start(); return; }
   now = plan(list, load());
-  if (now.unread.length) await merge(); // sin nada pendiente no hace falta preguntar
+  // Lo que se acaba de abrir desde una notificación push ya está leído. En la portada no se ve cuál era: se abre la lista.
+  const home = /^(\/(en|ca|fr|it))?\/$/.test(location.pathname) && !location.search && !location.hash;
+  if (from && !home) await onRead([from]);
+  await merge();
   start();
   // Sin almacenamiento no se podría recordar que está leído, y saldría en cada página: mejor solo la campana.
   const canSave = save(now.state);
   dot(); ring();
+  if (from && home) { openList(from); return; }
   if (!canSave || !now.show || QUIET.test(location.pathname)) return;
   const m = now.show;
   setTimeout(() => {
     // Puede haberse leído mientras tanto, aquí o en otra pestaña.
     if ((load()?.r || []).includes(m.id) || document.querySelector('.mz-panel')) return;
-    box = card(m, { more: now.unread.length - 1, onClose: () => { hide(); share([m.id]); keep(closed(list, load() || now.state, m.id)); }, onList: () => { hide(); keep(closed(list, load() || now.state)); openList(m.id); } });
+    box = card(m, { more: pending().length - 1, onClose: () => { hide(); keep(closed(list, load() || now.state, m.id)); share([m.id]); }, onList: () => { hide(); keep(closed(list, load() || now.state)); openList(m.id); } });
     document.body.append(box); fit(box);
   }, 1200);
 }

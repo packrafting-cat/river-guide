@@ -239,9 +239,10 @@ test('precio opcional: se guarda en céntimos, se quita y los totales salen sin 
   await admin(`compra/${id}`, 'PUT', { ...buy, ship: '10', disc: '10' });
   t = (await ana()).j.totals;
   assert.deepEqual([t.discount, t.shipping, t.total], [1200, 1000, 11801]);
-  assert.deepEqual(t.mine, { sum: 10000, missing: 0, shipping: 334, discount: 1000, total: 9334 });
+  assert.deepEqual(t.mine, { sum: 10000, missing: 0, shipping: 334, off: 1000, discount: 1000, total: 9334 });
   await ana('yo', 'PUT', { donate: true });
   assert.equal((await ana()).j.totals.mine.total, 10334); assert.equal((await ana()).j.totals.total, 11801);
+  assert.equal((await ana()).j.totals.mine.off, 1000);
   assert.equal((await leo()).j.totals.donated, undefined);
   await admin(`compra/${id}`, 'PUT', { ...buy, status: 'closed' }); // cambiar el estado no borra portes ni descuento
   assert.deepEqual([(await read()).buy.ship_cents, (await read()).buy.disc], [1000, 10]);
@@ -261,7 +262,7 @@ test('productos para la asociación: solo los toca la administración y nadie pu
   assert.equal((await as()('entrar', 'POST', { member: club.id })).s, 409);
   assert.ok(!(await as()()).j.people.some((p) => p.id === club.id));
   const { items, totals } = (await ana()).j;
-  assert.deepEqual([items[1].who, items[1].club, totals.people, totals.club, totals.total, totals.mine.shipping], ['Packrafting.cat', true, 1, true, 3400, 450]);
+  assert.deepEqual([items[1].who, items[1].club, totals.people, totals.club, totals.total, totals.mine.shipping], ['Packrafting.cat', true, 1, true, 3400, 900]);
   assert.equal((await admin(`pedido/${item}`, 'DELETE')).s, 200);
   assert.equal((await ana()).j.totals.club, false);
 });
@@ -311,6 +312,12 @@ test('la tienda pone nombre y referencia en la lista del proveedor, sin precios;
   const p = (await ana(`producto`)).j; assert.equal(p.product, null);
   assert.equal((await as()('producto')).s, 401);
   assert.equal((await admin(`compra/${id}/producto`)).s, 200);
+});
+test('portes: solo entre las personas; la asociación paga si es la única que pide', () => {
+  const items = [1, 2, 9].map((member) => ({ member, qty: 1, price: 1000 })), ship = (a) => Object.fromEntries(Object.entries(a.each).map(([k, e]) => [k, e.shipping]));
+  const a = accounts(items, { ship_cents: 1001 }, new Set(), 9);
+  assert.deepEqual(ship(a), { 1: 501, 2: 500, 9: 0 }); assert.equal(a.total, 4001);
+  assert.deepEqual(ship(accounts(items.slice(2), { ship_cents: 1001 }, new Set(), 9)), { 9: 1001 });
 });
 test('avatares: solo de quien tiene ficha pública y enseña su nombre', async () => {
   const { env, enter } = await site(), { sql } = env.DB, url = 'https://img.example/ana.jpg';

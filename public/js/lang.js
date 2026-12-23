@@ -1,6 +1,6 @@
 // Cabecera: selector de idioma (enlaza la misma página en los otros idiomas) y menú de hamburguesa en móvil.
 import './app-links.js';
-import { initMensajes } from './mensajes.js?v=1';
+import { initMensajes } from './mensajes.js?v=2';
 
 // Menú de hamburguesa (mobile first): en pantallas estrechas el menú principal se abre como un panel.
 const bar = document.querySelector('.topbar');

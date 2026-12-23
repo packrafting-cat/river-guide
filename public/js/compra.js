@@ -1,7 +1,7 @@
 // Página de invitados de una compra conjunta: /compra/#<enlace>. El enlace va tras la almohadilla para que no quede en registros.
-import { DONATE, PAYMENTS, PICKUP, STATUS, STEPS, euros, longDay, percent, plainEuros } from '/js/compra-textos.js?v=4';
-import { face } from '/js/compra-cara.js?v=2';
-import { FOUND, lookUp } from '/js/compra-producto.js?v=1';
+import { DONATE, PAYMENTS, PICKUP, STATUS, STEPS, euros, longDay, percent, plainEuros } from '/js/compra-textos.js?v=5';
+import { face } from '/js/compra-cara.js?v=3';
+import { FOUND, lookUp } from '/js/compra-producto.js?v=2';
 import { linkField } from '/js/enlace-campo.js?v=1';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -71,7 +71,7 @@ function sums(t) {
   return `<div class="bc-kpis"><div><b>${t.people}</b>${t.people === 1 ? 'persona' : 'personas'}${t.club ? ' + asociación' : ''}</div><div><b>${t.units}</b>${t.units === 1 ? 'producto' : 'productos'}</div><div><b>${some ? euros(t.total) : '—'}</b>total estimado</div></div>
     <div class="bc-sums"><section><h3>Entre todos</h3><dl>${row('Productos', some ? euros(t.sum) : wait)}${row(`Descuento${t.disc == null ? '' : ` (${percent(t.disc)})`}`, t.discount == null ? wait : less(t.discount))}${row('Portes', t.shipping == null ? wait : euros(t.shipping))}${row('Total estimado', some ? euros(t.total) : wait, 'sum')}</dl>${t.missing ? `<p class="bc-muted">${gap(t.missing)}</p>` : ''}</section>
     ${m ? `<section><h3>Tu parte</h3><dl>${row('Tus productos', m.sum ? euros(m.sum) : wait)}${row('Tu descuento', m.discount == null ? wait : data.me.donate ? 'donado' : less(m.discount))}${row('Tus portes', m.shipping == null ? wait : euros(m.shipping))}${row('Te tocaría pagar', `${m.sum ? euros(m.total) : wait}<span aria-hidden="true">*</span>`, 'sum')}</dl>${m.missing ? `<p class="bc-muted">${gap(m.missing)}</p>` : ''}</section>` : ''}</div>
-    <p class="bc-muted">Los portes se reparten a partes iguales${t.club ? ', también con la asociación' : ''}. Son cálculos orientativos con los precios que ha puesto cada persona; el importe definitivo lo confirma quien organiza.</p>
+    <p class="bc-muted">Los portes se reparten a partes iguales${t.club ? ' entre las personas; la asociación no cuenta' : ''}. Son cálculos orientativos con los precios que ha puesto cada persona; el importe definitivo lo confirma quien organiza.</p>
     ${m ? '<p class="bc-muted">* El importe que te tocaría pagar puede cambiar, subir o bajar, cuando se confirmen los portes y el descuento.</p>' : ''}`;
 }
 
@@ -85,16 +85,26 @@ function progress(d) {
     ${d.buy.payinfo ? `<p class="bc-intro"><b>Cómo pagar:</b> ${links(d.buy.payinfo)}</p>` : ''}</section>`;
 }
 
+/** Donar el descuento: con el importe, sin marcar de antemano y fácil de quitar. */
+function gift(d) {
+  const off = d.totals.mine?.off, sum = off ? euros(off) : '';
+  if (d.me.donate) return `<section class="bc-card bc-gift is-on"><h2>💚 ¡Gracias, ${esc(d.me.name)}!</h2><p>${sum ? `Donas <b>${sum}</b>, tu descuento, a Packrafting.cat.` : 'Donarás tu descuento a Packrafting.cat. Verás aquí el importe cuando se confirme.'} Cada detalle suma.</p>
+    <p class="bc-acts"><button type="button" class="btn" data-donate="">Quitar la donación</button></p></section>`;
+  return `<section class="bc-card bc-gift"><h2>💚 Un pequeño detalle para la asociación</h2><p>${esc(DONATE)}</p>
+    <p class="bc-acts"><button type="button" class="btn primary" data-donate="1">${sum ? `Donar mi descuento: ${sum}` : 'Donar mi descuento'}</button></p>
+    <p class="bc-muted">${sum ? 'Pagarías el precio sin descuento, más tus portes.' : 'Aún no sabemos el descuento. Te diremos cuánto es y podrás cambiar de idea.'} Es voluntario y solo lo ve quien organiza la compra. También puedes <a href="https://www.packrafting.cat/hazte-socio/" target="_blank" rel="noopener">hacerte socio ↗</a>.</p></section>`;
+}
+
 function inside(d) {
   const x = editing && d.items.find((i) => i.id === editing);
   return `${d.buy.open || x ? `<section class="bc-card" id="edit"><h2>${x ? (x.mine ? 'Cambia tu pedido' : `Cambia el pedido de ${esc(x.who)}`) : `${esc(d.me.name)}, ¿qué quieres pedir?`}</h2>${form(x || {})}</section>` : ''}
   <section class="bc-card"><h2>Lo que se ha pedido</h2>
     ${d.manage && !preview ? `<p class="bc-muted">Gestionas esta compra: puedes cambiar o quitar cualquier pedido y marcar quién ha pagado, también cuando esté cerrada. Cada persona solo ve su propio pago. <a href="${d.manage === 'admin' ? '/admin/compras/' : '/compras/'}">Ir al panel</a></p>` : ''}
     ${d.items.length ? `<table class="bc-table"><thead><tr><th scope="col" class="wide">Quién</th><th scope="col">Producto</th><th scope="col" class="num">Cant.</th><th scope="col" class="num wide">Precio</th><th scope="col" class="num">Importe</th></tr></thead><tbody>${d.items.map(line).join('')}</tbody></table>${sums(d.totals)}` : '<p>Todavía no hay nada. Puedes ser la primera persona en pedir.</p>'}</section>
+  ${gift(d)}
   ${progress(d)}
   <section class="bc-card"><h2>Tus opciones</h2><p class="bc-muted">Has entrado como <b>${esc(d.me.name)}</b></p>
     <label class="chk"><input type="checkbox" data-opt="hidden"${d.me.hidden ? ' checked' : ''}><span>No enseñar mi nombre a los demás. Quien organiza la compra sí lo verá.</span></label>
-    <label class="chk"><input type="checkbox" data-opt="donate"${d.me.donate ? ' checked' : ''}><span>Donar mi descuento a Packrafting.cat. <span class="bc-muted">${esc(DONATE)}</span></span></label>
     ${d.items.some((i) => i.mine) ? '' : `<p><button type="button" class="btn" data-leave>No soy ${esc(d.me.name)}</button></p>`}</section>`;
 }
 
@@ -139,6 +149,7 @@ app.addEventListener('click', (e) => {
   if (v.view) { data = preview[v.view]; editing = null; paint(); $(`[data-view=${v.view}]`).focus(); return; }
   if (preview) return;
   if (v.person) { const who = data.items.find((i) => i.person === Number(v.person)).who; run(() => call(`/persona/${v.person}`, 'POST', { action: 'pay', method: v.paid }, data.manage), v.paid ? `Pago de ${who} guardado: ${PAYMENTS[v.paid]}.` : `${who}: marcado como no pagado.`, b); return; }
+  if ('donate' in v) { run(() => call('/yo', 'PUT', { hidden: data.me.hidden, donate: !!v.donate }), '', b).then((ok) => { if (ok) { $('.bc-gift').scrollIntoView({ block: 'center' }); $('.bc-gift button').focus({ preventScroll: true }); } }); return; }
   if (v.me) run(async () => setKey((await call('/entrar', 'POST', { member: Number(v.me) })).key), 'Ya estás dentro.', b);
   else if ('reload' in v) run(async () => {}, '', b);
   else if ('stop' in v) { editing = null; note = null; paint(); }
@@ -156,9 +167,9 @@ app.addEventListener('submit', (e) => {
 app.addEventListener('change', async (e) => {
   if (e.target.name === 'url' && !preview) { lookUp(e.target.form, async (u) => (await call(`/producto?url=${encodeURIComponent(u)}`)).product); return; }
   if (!e.target.dataset.opt || preview) return;
-  const box = e.target, on = (k) => $(`[data-opt=${k}]`).checked;
+  const box = e.target;
   box.disabled = true;
-  try { await call('/yo', 'PUT', { hidden: on('hidden'), donate: on('donate') }); data.me.hidden = on('hidden'); data.me.donate = on('donate'); await load(); } catch (err) { box.checked = !box.checked; alert(err.message); }
+  try { await call('/yo', 'PUT', { hidden: box.checked, donate: data.me.donate }); await load(); } catch (err) { box.checked = !box.checked; alert(err.message); }
   box.disabled = false;
 });
 

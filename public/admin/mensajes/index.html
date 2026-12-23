@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Mensajes destacados · administración · The River Guide</title>
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/css/mensajes.css?v=1" data-mensajes>
+  <link rel="stylesheet" href="/css/mensajes.css?v=2" data-mensajes>
   <style>
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
@@ -19,6 +19,10 @@
     :focus-visible { outline: 3px solid #19a7a0; outline-offset: 2px; }
     input, textarea, select { font: inherit; width: 100%; padding: 9px 10px; border: 1px solid #8a9ca7; border-radius: 6px; background: #fff; color: inherit; }
     label { display: block; margin: 0 0 12px; font-weight: 600; } label input, label textarea, label select { font-weight: 400; margin-top: 3px; } label small, .hint { color: #52626d; font-weight: 400; }
+    .check input { width: auto; margin: 0 4px 0 0; } .check small { display: block; }
+    .first { margin: 4px 0 10px; } .file { margin: 0; position: relative; } .file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; } .file span { display: block; padding: 9px 13px; border-radius: 6px; background: #e3ebef; font-weight: 400; } .file:focus-within span { outline: 3px solid #19a7a0; outline-offset: 2px; }
+    #image canvas { display: block; width: 100%; max-width: 480px; border-radius: 8px; cursor: grab; touch-action: none; margin: 0 0 10px; } #image canvas:active { cursor: grabbing; } #image .alt { margin-top: 12px; } input[type=range] { padding: 0; min-height: 32px; accent-color: #0d6f6a; }
+    .views { display: grid; gap: 0 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); } #inbell { margin: 4px 0 14px; }
     .two { display: grid; gap: 0 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
     .item { background: #fff; border-left: 5px solid #8aa0ac; border-radius: 6px; padding: 11px 14px; margin: 0 0 8px; } .item.live { border-color: #237045; } .item.soon { border-color: #d99a00; }
     .item h2 { font-size: 16px; margin: 0; overflow-wrap: anywhere; } .item p { margin: 3px 0 0; overflow-wrap: anywhere; }
@@ -44,18 +48,37 @@
           <label>Tipo<select name="kind"></select><small>Si coinciden varios, «Importante» sale primero. Las correcciones solo salen en la campana y no suman al número.</small></label>
           <label>Dónde sale<select name="mode"><option value="flotante">Flotante y campana</option><option value="lista">Solo en la campana</option></select></label>
           <label>Desde<input name="starts" type="date"></label>
+          <label>Hora (opcional)<input name="hour" type="time"><small id="when"></small></label>
           <label>Hasta<input name="ends" type="date"><small>Después deja de flotar, pero sigue un año en la campana.</small></label>
           <label>Enlace (opcional)<input name="url" maxlength="300" inputmode="url" placeholder="/reto/ o https://…"></label>
           <label>Texto del botón<input name="cta" maxlength="40" placeholder="Ver más"></label>
         </div>
+        <fieldset id="image"><legend>Imagen (opcional)</legend>
+          <div class="acts first"><label class="file"><input type="file" name="file" accept="image/*"><span id="pick">Elegir una imagen</span></label><button type="button" id="imgoff" hidden>Quitar la imagen</button></div>
+          <p id="imgerr" class="msg err" role="alert" hidden></p>
+          <div id="cropping" hidden>
+            <p class="hint">Arrastra la imagen para elegir qué parte se queda, o usa los controles.</p>
+            <canvas aria-label="Recorte de la imagen" role="img"></canvas>
+            <p id="blurry" class="hint" hidden>⚠️ Con este zoom puede verse borrosa.</p>
+            <div class="two">
+              <label>Forma<select name="cropr"></select></label>
+              <label>Zoom<input type="range" name="cropz" min="100" max="400" step="1"></label>
+              <label>Izquierda – derecha<input type="range" name="cropx" min="0" max="100" step="0.5"></label>
+              <label>Arriba – abajo<input type="range" name="cropy" min="0" max="100" step="0.5"></label>
+            </div>
+            <button type="button" id="center">Centrar y quitar el zoom</button>
+            <label class="alt">Qué se ve en la imagen (opcional)<input name="alt" maxlength="160"><small>Lo leen los lectores de pantalla.</small></label>
+          </div>
+        </fieldset>
         <details><summary>Traducciones (opcional)</summary><p class="hint">Lo que dejes vacío sale en castellano.</p><div id="tr"></div></details>
-        <p class="hint">Vista previa</p><div id="preview"></div>
+        <label id="pushbox" class="check"><input type="checkbox" name="push"> Enviar también por push<small></small></label>
+        <div class="views"><div><p class="hint">Vista previa: flotante</p><div id="preview"></div></div><div><p class="hint">Vista previa: en la campana</p><ul id="inbell" class="mz-items"></ul></div></div>
         <p id="err" class="msg err" role="alert" hidden></p>
-        <div class="acts"><button class="ok" value="published">Publicar</button><button value="draft">Guardar como borrador</button><button type="button" id="cancel">Cancelar</button><button type="button" id="del" class="no">Borrar</button></div>
+        <div class="acts"><button class="ok" id="go" value="published">Publicar</button><button value="draft">Guardar como borrador</button><button type="button" id="cancel">Cancelar</button><button type="button" id="del" class="no">Borrar</button></div>
       </form>
       <div id="list" style="margin-top:14px"></div>
     </div>
   </main>
-  <script type="module" src="/admin/mensajes/admin-mensajes.js?v=1"></script>
+  <script type="module" src="/admin/mensajes/admin-mensajes.js?v=3"></script>
 </body>
 </html>

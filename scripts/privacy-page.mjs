@@ -21,6 +21,7 @@ export const SECTIONS = [
     'Un identificador al azar de tu navegador, guardado cifrado, para que puedas ver tus aportaciones en «Mi guía».',
     'Una huella de tu dirección IP al enviar algo, para frenar abusos. Se borra automáticamente al cabo de una semana.',
     'Si activas los avisos, la dirección técnica que da tu navegador para enviártelos y qué tramos sigues. Se borra al desactivarlos o cuando deja de funcionar.',
+    'Los avisos personales de la campana, como los de un tramo que sigues o una aportación aceptada. Los guardamos tres meses, unidos a tu cuenta si has entrado con ella.',
     'Si dictas una ruta o pides ayuda a la IA, el audio y el texto se procesan en Cloudflare para rellenar el formulario. El audio no se guarda.',
     'Cuántas veces se abre cada ficha, sin saber quién lo hace, y estadísticas de visitas de Cloudflare sin cookies.',
   ]],

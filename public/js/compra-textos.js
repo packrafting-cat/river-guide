@@ -6,7 +6,7 @@ export const PAYMENTS = { deposit: 'Ingreso en la asociación', bizum: 'Bizum a 
 export const PICKUP = 'Las compras conjuntas se recogen según se haya pactado con quien organiza la compra. Si no podéis quedar y hay que enviar algún producto con urgencia, el envío lo paga quien lo recibe, no quien organiza. Se intentará usar el sistema de envío más barato.';
 export const SHIPPING = 'Los portes se dividen entre las personas que hacen el pedido.';
 export const DISCOUNT = 'Aún no sabemos el descuento. El proveedor suele concretarlo al hacer el pedido, según la cantidad y los productos.';
-export const DONATE = 'Es voluntario y solo lo ve quien organiza la compra.';
+export const DONATE = 'Packrafting.cat es una asociación sin ánimo de lucro que llevamos entre voluntarios. Con tu descuento nos ayudas a seguir organizando actividades y manteniendo esta guía.';
 /** Participante especial: lo que se compra para la asociación. Solo lo añade quien administra la guía. */
 export const CLUB = '@asociacion', CLUB_NAME = 'Packrafting.cat';
 export const HIDDEN = 'Alguien del grupo';
@@ -25,20 +25,24 @@ export const percent = (d) => `${String(d).replace('.', ',')} %`;
 export const shippingText = (b) => b.shipping || (b.ship_cents == null ? SHIPPING : `Los portes cuestan ${euros(b.ship_cents)} y se dividen entre las personas que hacen el pedido.`);
 export const discountText = (b) => b.discount || (b.disc == null ? DISCOUNT : `El proveedor nos hace un ${percent(b.disc)} de descuento.`);
 /**
- * Cuentas de una compra, en céntimos. Los portes se reparten a partes iguales entre quienes piden algo, sin perder céntimos.
- * items: [{ member, qty, price }] · donors: quienes donan su descuento, que lo pagan igual.
+ * Cuentas de una compra, en céntimos. Los portes se reparten a partes iguales entre las personas que piden algo, sin perder
+ * céntimos. La asociación no paga portes, salvo que sea la única que pide.
+ * items: [{ member, qty, price }] · donors: quienes donan su descuento, que lo pagan igual · club: participante de la asociación.
  * → { people, units, missing, sum, discount, shipping, total, donated, each: { [member]: { sum, discount, shipping, total, missing } } }
  */
-export function accounts(items, { ship_cents: ship = null, disc = null } = {}, donors = new Set()) {
+export function accounts(items, { ship_cents: ship = null, disc = null } = {}, donors = new Set(), club = null) {
   const each = {};
   for (const x of items) {
     const e = each[x.member] ??= { sum: 0, missing: 0 };
     if (x.price == null) e.missing += x.qty; else e.sum += x.price * x.qty;
   }
   const ids = Object.keys(each), out = { people: ids.length, units: items.reduce((n, x) => n + x.qty, 0), missing: 0, sum: 0, discount: disc == null ? null : 0, shipping: ship, donated: 0 };
-  ids.forEach((id, i) => {
+  const payers = ids.filter((id) => Number(id) !== club), split = payers.length ? payers : ids;
+  ids.forEach((id) => {
+    const i = split.indexOf(id);
     const e = each[id], off = Math.round((e.sum * (disc || 0)) / 100), gives = donors.has(Number(id));
-    e.shipping = ship == null ? null : Math.floor(ship / ids.length) + (i < ship % ids.length ? 1 : 0);
+    e.shipping = ship == null ? null : i < 0 ? 0 : Math.floor(ship / split.length) + (i < ship % split.length ? 1 : 0);
+    e.off = disc == null ? null : off; // lo que donaría o dona
     e.discount = disc == null ? null : gives ? 0 : off;
     e.total = e.sum - (e.discount || 0) + (e.shipping || 0);
     out.sum += e.sum; out.missing += e.missing; if (disc != null) out.discount += off; if (gives) out.donated += off;
@@ -59,7 +63,7 @@ Mira lo que ya se ha pedido y añade lo tuyo: cuántas unidades, qué producto y
 export function groupMessage(kind, { title, supplier, deadline, link }) {
   const until = deadline ? `📅 Hasta el ${longDay(deadline)}.` : '';
   const body = {
-    open: [`🛶 *Compra conjunta: ${title}*`, `Abrimos un pedido conjunto a ${supplier}. Compartimos portes y pedimos precio de grupo.`, `Esta vez lo hacemos con nuestra app, The River Guide: abre el enlace, di quién eres y añade lo que quieres. También verás lo que piden los demás.\n👉 ${link}`, until],
+    open: [`🛶 *Compra conjunta: ${title}*`, `Abrimos un pedido conjunto a ${supplier}. Compartimos portes y pedimos precio de grupo.`, `Esta vez lo hacemos con nuestra app, The River Guide: abre el enlace, di quién eres y añade lo que quieres. También verás lo que piden los demás.\n👉 ${link}`, until, '💚 Y si te apetece echar una mano, al apuntarte puedes donar tu descuento a la asociación.'],
     remind: [`⏰ *Últimos días: ${title}*`, `Si quieres algo de ${supplier}, añádelo aquí:\n👉 ${link}`, until],
     closed: [`✅ *Compra cerrada: ${title}*`, `Ya no se pueden añadir cosas. Enviamos la lista a ${supplier} y os contamos el precio final.`, `Tu pedido:\n👉 ${link}`],
     ordered: [`🧾 *Pedido hecho: ${title}*`, `Ya hemos hecho el pedido a ${supplier}. Os avisaremos cuando confirme el envío.`, `Tu pedido:\n👉 ${link}`],

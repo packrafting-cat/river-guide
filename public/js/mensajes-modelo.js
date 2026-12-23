@@ -1,9 +1,13 @@
 // Mensajes destacados: qué se enseña y qué cuenta como leído. Sin DOM: lo usan la web, el servidor y las pruebas.
 export const KINDS = { importante: ['📣', 'Importante'], novedad: ['✨', 'Novedad'], funcion: ['🛠️', 'Nueva función'], correccion: ['🔧', 'Corrección'], evento: ['📅', 'Evento'] };
+/** Avisos personales: no se escriben a mano, salen de los tramos que sigues y de lo que envías. */
+export const PERSONAL = { tramos: ['🔔', 'Mis tramos'], aportaciones: ['🙌', 'Mis aportaciones'] };
 /** Las correcciones se quedan en la lista: ni flotan ni suman al número de la campana. */
 export const quiet = (kind) => kind === 'correccion';
 export const LANGS = ['ca', 'en', 'fr', 'it'];
-export const LIMITS = { title: 80, body: 400, cta: 40, url: 300 };
+export const LIMITS = { title: 80, body: 400, cta: 40, url: 300, alt: 160 };
+/** Formas de la imagen: ancho entre alto y nombre. */
+export const SHAPES = { '16:9': [16 / 9, 'Apaisada (16:9)'], '5:2': [5 / 2, 'Panorámica (5:2)'], '4:3': [4 / 3, 'Alta (4:3)'] };
 
 /** Solo páginas de la guía (/reto/) o enlaces https. Devuelve '' si no vale. */
 export function safeUrl(v) {
@@ -16,8 +20,9 @@ export function inLang(m, lang) {
   const t = m.tr?.[lang] || {};
   return { ...m, title: t.title || m.title, body: t.body || m.body, cta: t.cta || m.cta };
 }
-/** De la fila publicada a lo que recibe la web. Hasta «ends» incluido flota; después solo queda en la lista. */
-export const isLive = (m, today) => m.starts <= today && today <= m.ends;
+/** De la fila publicada a lo que recibe la web. Hasta «ends» incluido flota; después solo queda en la lista. now: «2026-12-24T10:00», hora de España. */
+export const begun = (m, now) => `${m.starts}T${m.hour || '00:00'}` <= now;
+export const isLive = (m, now) => begun(m, now) && now.slice(0, 10) <= m.ends;
 
 /**
  * list: del más nuevo al más antiguo, { id, kind, live, pop }.
