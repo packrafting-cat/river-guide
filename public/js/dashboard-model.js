@@ -112,3 +112,44 @@ export function quality(index, audit, stations, alerts, snapshot, levels, full) 
   },'Frescura calculada por el servicio hidrológico; excluye referencias indirectas.',!!levels?.tramos);
   return {rows,issues:audit?select(audit.issues):null,review:audit?select(audit.review):null,missingTrack:audit?select(audit.missing):null};
 }
+
+/** Calidad de la capa importada: nunca convierte un cauce OSM en un track GPS ni una referencia en estación operativa. */
+export function importedQuality(index, snapshot) {
+  const flags = snapshot?.schema === 1 ? snapshot.sections : null;
+  const rows = [];
+  const point = p => Array.isArray(p) && p.length === 2 && p.every(v => number(v) != null);
+  const known = index.every(s => flags && Object.hasOwn(flags, s.id));
+  function add(label, eligible, pass, note='', available=true) {
+    const missing = available ? eligible.filter(s => !pass(s)) : null;
+    rows.push({label,total:eligible.length,count:missing===null?null:eligible.length-missing.length,missing,note});
+  }
+  const rivers = index.filter(s=>s.t==='river');
+  add('Trazado disponible',index,s=>!!s.tr,'Cauce cartográfico importado o reconstruido; no acredita un descenso.');
+  add('Embarque georreferenciado',index,s=>point(s.p),'Coordenada importada, no acceso verificado por Packrafting.cat.');
+  add('Desembarque georreferenciado',index,s=>point(s.e),'Coordenada importada, no acceso verificado por Packrafting.cat.');
+  add('Dificultad',rivers,s=>!!s.g,'Clasificación de RiverMap; no validación propia.');
+  add('Distancia documentada',index,s=>number(s.k)>0);
+  const detail = (label, eligible, field, note='') => add(label,eligible,s=>!!flags?.[s.id]?.[field],note,known);
+  detail('Trazado GPS (no OSM)',index,'gps','Solo registro GPS identificado; no se cuenta el cauce cartográfico.');
+  detail('GPX identificado',index,'gpx','Archivo/enlace identificado, no garantiza descarga.');
+  detail('KML identificado',index,'kml');
+  detail('Descripción',index,'description');
+  detail('Fotografía de ficha',index,'image');
+  detail('Galería o álbum',index,'gallery');
+  detail('Duración orientativa',index,'duration','Duración documentada; las estimaciones automáticas se cuentan aparte.');
+  detail('Duración estimada automáticamente',index,'estimated','Estimación por distancia/dificultad, no tiempo real.');
+  detail('Rangos de navegación documentados',rivers,'ranges','Umbrales importados; pueden corresponder a otro medidor. No implican alertas.');
+  detail('Enlace al medidor de RiverMap',rivers,'graph','Enlace al gráfico externo; no significa lectura por nuestra API.');
+  detail('Medidor oficial de referencia con API',rivers,'reference','Consulta bajo demanda; el rango de RiverMap puede corresponder a otro medidor.');
+  detail('Referencia oficial en el propio tramo',rivers,'directReference','Ubicación en el tramo; no confirma que sea la estación de los umbrales.');
+  return {rows,detailsAvailable:known};
+}
+/** Une los numeradores y denominadores de indicadores equivalentes, no las estaciones ni las auditorías. */
+export function compareQuality(ownRows, importedRows) {
+  const labels = ['Trazado disponible','Trazado GPS (no OSM)','GPX identificado','KML identificado','Descripción','Fotografía de ficha','Galería o álbum','Duración orientativa','Dificultad','Embarque georreferenciado','Desembarque georreferenciado','Rangos de navegación documentados'];
+  return labels.flatMap(label=>{
+    const own=ownRows.find(r=>r.label===label), imported=importedRows.find(r=>r.label===label);
+    if (!own || !imported) return [];
+    return [{label,own,imported,combined:{total:own.total+imported.total,count:own.count==null||imported.count==null?null:own.count+imported.count}}];
+  });
+}

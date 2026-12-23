@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {aggregate, eventFilter, catalogFilter, ranking, quality, descents, competitors} from '../public/js/dashboard-model.js';
-import {buildDashboardQuality} from './dashboard-quality.mjs';
+import {aggregate, eventFilter, catalogFilter, ranking, quality, importedQuality, compareQuality, descents, competitors} from '../public/js/dashboard-model.js';
+import {buildDashboardQuality,buildImportedDashboardQuality} from './dashboard-quality.mjs';
 const read=n=>JSON.parse(readFileSync(new URL('../public/data/'+n+'.json',import.meta.url)));
 const profiles=[{id:'owner',owner:1,socio:true},{id:'a',socio:true},{id:'b',role:'destacado'}];
 const index=[{id:'x',r:'Río X',c:'España',cs:['España','Catalunya'],rg:'Girona',cu:'Ter',ok:1,t:'river',k:5,tr:1},{id:'y',c:'Francia',r:'Río Y',t:'river',ok:1,k:3}];
@@ -51,4 +51,46 @@ test('consistencia con las instantáneas reales de GitHub',()=>{
  assert.equal(q.rows.find(x=>x.label==='Trazado disponible').count,audit.counts.track);
  assert.equal(q.issues.length,audit.issues.length);
  console.log('Snapshot:',{sections:a.sections,descents:a.descents,km:a.km,visits:a.visits,people:a.people,issues:q.issues.length});
+});
+
+test('RiverMap: indicadores externos, cauce OSM, rangos y referencias sin confundirlos con GPS',()=>{
+ const imported=[{id:'rm-1',t:'river',r:'Río X',c:'España',p:[42,1],e:[42.1,1],g:'II',k:1,tr:1},{id:'rm-2',t:'river',r:'Río Y',c:'Francia',p:[42,2],e:null,g:'III'}];
+ const flags=buildImportedDashboardQuality([{id:'rm-1',track:{matched:true},durationEst:{min:1},flow:{ranges:[{min:0}],references:[{api:true,id:'abc',direct:true}]},links:{rivermapGauge:'https://example.com'}},{id:'rm-2'}]);
+ const q=importedQuality(imported,flags), get=l=>q.rows.find(x=>x.label===l).count;
+ assert.equal(get('Trazado disponible'),1);assert.equal(get('Trazado GPS (no OSM)'),0);assert.equal(get('GPX identificado'),0);
+ assert.equal(get('Rangos de navegación documentados'),1);assert.equal(get('Medidor oficial de referencia con API'),1);assert.equal(get('Referencia oficial en el propio tramo'),1);
+ assert.equal(get('Duración estimada automáticamente'),1);assert.equal(get('Duración orientativa'),0);
+ assert.equal(importedQuality(catalogFilter(imported,{country:'Francia'}),flags).rows[0].total,1);
+ assert.equal(importedQuality(imported,null).rows.find(x=>x.label==='GPX identificado').count,null);
+ const combined=compareQuality(quality(index,null,null,null,null,null,true).rows,q.rows);
+ assert.deepEqual(combined.find(r=>r.label==='Trazado disponible').combined,{total:4,count:2});
+ assert.equal(combined.find(r=>r.label==='GPX identificado').combined.count,null);
+ assert.ok(!combined.some(r=>/estación|alertas/.test(r.label)));
+});
+test('RiverMap: índice publicado y fichas de catálogo propio no se mezclan por ID',()=>{
+ const own=read('index'),rm=read('rivermap').sections;
+ const ids=new Set(own.map(s=>s.id));
+ assert.ok(rm.length>0);assert.ok(rm.every(s=>/^rm-\d+$/.test(s.id)&&!ids.has(s.id)));
+ const q=importedQuality(rm,null);
+ assert.equal(q.rows[0].count,rm.filter(s=>s.tr).length);
+ console.log('RiverMap:',{sections:rm.length,tracks:q.rows[0].count});
+});
+
+test('instantánea RiverMap: lee solo fichas del índice publicado y no inventa detalles faltantes', async()=>{
+ const {mkdtemp,mkdir,writeFile,readFile,rm}=await import('node:fs/promises');
+ const {tmpdir}=await import('node:os');const {join}=await import('node:path');
+ const {writeImportedDashboardQuality}=await import('./dashboard-rivermap.mjs');
+ const root=await mkdtemp(join(tmpdir(),'rg-quality-'));
+ try{
+   assert.equal(await writeImportedDashboardQuality(root),null);
+   await mkdir(join(root,'data/rivermap'),{recursive:true});
+   const sections=[{id:'rm-1',t:'river'},{id:'rm-2',t:'river'}];
+   await writeFile(join(root,'data/rivermap.json'),JSON.stringify({sections}));
+   await writeFile(join(root,'data/rivermap/rm-1.json'),JSON.stringify({id:'rm-1',flow:{ranges:[{min:2}]},description:'no copiar'}));
+   await writeFile(join(root,'data/rivermap/rm-3.json'),JSON.stringify({id:'rm-3'}));
+   assert.deepEqual(await writeImportedDashboardQuality(root),{total:2,details:1});
+   const raw=await readFile(join(root,'data/dashboard-rivermap-quality.json'),'utf8'),s=JSON.parse(raw);
+   assert.deepEqual(Object.keys(s.sections),['rm-1']);assert.ok(!raw.includes('no copiar'));
+   assert.equal(importedQuality(sections,s).rows.find(r=>r.label==='Descripción').count,null);
+ } finally {await rm(root,{recursive:true,force:true});}
 });

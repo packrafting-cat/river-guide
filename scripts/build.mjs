@@ -7,6 +7,7 @@
  * En local no hace falta: `npm run dev` sirve public/ tal cual. Para probarla: node scripts/build.mjs <copia de public>
  */
 import { build, transform } from 'esbuild';
+import { writeImportedDashboardQuality } from './dashboard-rivermap.mjs';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -20,6 +21,7 @@ const STYLE_IN_JS = /(['"`])(\/css\/[\w-]+\.css)(?:\?[^'"`]*)?\1/g; // hojas que
 
 export async function buildSite(dir) {
   const root = path.resolve(dir), abs = (url) => path.join(root, url);
+  await writeImportedDashboardQuality(root);
   const pages = (await readdir(root, { recursive: true })).filter((f) => f.endsWith('.html')).map((f) => path.join(root, f));
   const html = new Map(await Promise.all(pages.map(async (f) => [f, await readFile(f, 'utf8')])));
 
