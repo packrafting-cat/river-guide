@@ -39,6 +39,10 @@
       "url": "https://www.canotier.com/fr/kayak-cevennes-2"
     }
   ],
+  "topo": {
+    "name": "Lot",
+    "url": null
+  },
   "grade": null,
   "gmin": null,
   "gmax": null,
@@ -48,7 +52,7 @@
   "rating": 0,
   "ratingWW": 0,
   "ratingScenery": 0,
-  "highlights": null,
+  "highlights": "Según el croquis de Dirk: WW II-III; los pasos de III están hacia los km 3 y 6 y entre los km 13 y 17.",
   "description": null,
   "year": null,
   "date": null,

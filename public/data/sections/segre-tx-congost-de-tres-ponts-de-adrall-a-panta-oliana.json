@@ -33,6 +33,10 @@
       "url": "https://upandunder.co.uk/rivers-publishing-white-water-pyrenees"
     }
   ],
+  "topo": {
+    "name": "Segre",
+    "url": null
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -42,7 +46,7 @@
   "rating": 0,
   "ratingWW": 0,
   "ratingScenery": 0,
-  "highlights": null,
+  "highlights": "Según el croquis de Dirk (jun 2021): 16 km de WW II-III de Adrall a Organyà. Mínimo 20 m³/s, óptimo 35 en la estación de Organyà.",
   "description": null,
   "year": null,
   "date": null,

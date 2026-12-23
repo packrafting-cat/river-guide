@@ -26,6 +26,10 @@
     "org": "Packrafting.cat",
     "id": "sergi-tur"
   },
+  "topo": {
+    "name": "Vjosa 3",
+    "url": null
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -35,7 +39,7 @@
   "rating": 3,
   "ratingWW": 1,
   "ratingScenery": 3,
-  "highlights": null,
+  "highlights": "Obras de la presa de Kalivaç: comprobar el estado antes de bajar (anotadas en el croquis de Dirk).",
   "description": null,
   "year": 2025,
   "date": "2025-10-10",

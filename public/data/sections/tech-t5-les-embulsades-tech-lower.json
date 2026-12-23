@@ -36,6 +36,10 @@
       "url": "https://upandunder.co.uk/rivers-publishing-white-water-pyrenees"
     }
   ],
+  "topo": {
+    "name": "Tech",
+    "url": null
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -45,7 +49,7 @@
   "rating": 0,
   "ratingWW": 0,
   "ratingScenery": 0,
-  "highlights": null,
+  "highlights": "Según el croquis de Dirk (abr 2026): 9 km de WW II-III(IV) de Amélie a Céret. Presa posiblemente no navegable por encima del embarque, porteo por la orilla izquierda; rápido de IV+ antes de La Farga, reconocer y portear por la derecha. Con unos 8 m³/s en Arles, caudal bajo pero bueno.",
   "description": null,
   "year": null,
   "date": null,

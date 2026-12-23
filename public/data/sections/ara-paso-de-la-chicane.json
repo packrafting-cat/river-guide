@@ -36,6 +36,10 @@
       "url": "https://upandunder.co.uk/rivers-publishing-white-water-pyrenees"
     }
   ],
+  "topo": {
+    "name": "Ara",
+    "url": null
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,

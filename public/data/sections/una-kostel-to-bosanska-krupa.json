@@ -31,6 +31,10 @@
     "org": "Packrafting.cat",
     "id": "sergi-tur"
   },
+  "topo": {
+    "name": "Una Kostela Krupa",
+    "url": null
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -40,7 +44,7 @@
   "rating": 3,
   "ratingWW": 2,
   "ratingScenery": 4,
-  "highlights": "Escalones de travertino y posibles obstáculos; confirmar el acceso bajo el azud de Kostela y salir en el punto de nuestra variante corta.",
+  "highlights": "Escalones de travertino y posibles obstáculos; confirmar el acceso bajo el azud de Kostela y salir en el punto de nuestra variante corta. Según el croquis de Dirk (may 2026): caudal bajo 20 m³/s, medio 30-70 y alto más de 90.",
   "description": "Variante corta propia de Kostela a la entrada de Bosanska Krupa (23,6 km). La guía externa describe también la prolongación aguas abajo; no confundir con el recorrido largo de 28,8 km.",
   "year": 2026,
   "date": "2026-05-19",

@@ -41,6 +41,10 @@
     "org": "Packrafting.cat",
     "id": "sergi-tur"
   },
+  "topo": {
+    "name": "Río Isábena 1",
+    "url": null
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -50,7 +54,7 @@
   "rating": 3,
   "ratingWW": 4,
   "ratingScenery": 3,
-  "highlights": "Algún que otro rebufo en antiguas presas o presas naturales",
+  "highlights": "Algún que otro rebufo en antiguas presas o presas naturales. Según el croquis de Dirk (feb 2026): 13 km de WW II-III sin pausa, con un salto de rebufo fuerte que se reconoce por la orilla derecha. La presa de Capella no se puede bajar: salir después del puente románico por la orilla izquierda y portear unos 400 m. Mínimo 13 m³/s en Capella.",
   "description": null,
   "year": 2026,
   "date": "2026-02-15",

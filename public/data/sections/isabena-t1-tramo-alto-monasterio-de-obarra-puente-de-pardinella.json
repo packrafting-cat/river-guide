@@ -36,6 +36,10 @@
       "url": "https://upandunder.co.uk/rivers-publishing-white-water-pyrenees"
     }
   ],
+  "topo": {
+    "name": "Río Isábena 1",
+    "url": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

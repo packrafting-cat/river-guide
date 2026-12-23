@@ -26,6 +26,10 @@
     "org": "Packrafting.cat",
     "id": "sergi-tur"
   },
+  "topo": {
+    "name": "Lukhunistskali Lower",
+    "url": null
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -35,7 +39,7 @@
   "rating": 0,
   "ratingWW": 0,
   "ratingScenery": 0,
-  "highlights": null,
+  "highlights": "Según el croquis de Dirk (jul 2025, poca agua): WW II+(III). Más abajo de la zona de picnic hay 3 km de IV+ que no hicieron: no pasarse la salida.",
   "description": null,
   "year": null,
   "date": null,

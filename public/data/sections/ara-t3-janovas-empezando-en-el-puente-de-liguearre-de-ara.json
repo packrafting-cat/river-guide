@@ -41,6 +41,10 @@
     "org": "Packrafting.cat",
     "id": "sergi-tur"
   },
+  "topo": {
+    "name": "Ara",
+    "url": null
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -50,7 +54,7 @@
   "rating": 4,
   "ratingWW": 4,
   "ratingScenery": 5,
-  "highlights": "Paso sifonado del puente sumergido de Janovas, porteo obligatorio",
+  "highlights": "Paso sifonado del puente sumergido de Janovas, porteo obligatorio. Según el croquis de Dirk (abr 2024), se portea por la orilla derecha; mínimo 20 m³/s, óptimo más de 25.",
   "description": null,
   "year": 2026,
   "date": "2026-04-25",

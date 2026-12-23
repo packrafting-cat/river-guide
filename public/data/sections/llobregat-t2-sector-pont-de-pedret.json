@@ -21,6 +21,10 @@
   "duration": null,
   "transport": "Raft+Bike",
   "extra": null,
+  "topo": {
+    "name": "Llobregat",
+    "url": null
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -30,7 +34,7 @@
   "rating": 4,
   "ratingWW": 3,
   "ratingScenery": 4,
-  "highlights": "Algún paso infranqueable y puente sifón que hay que portear",
+  "highlights": "Algún paso infranqueable y puente sifón que hay que portear. Según el croquis de Dirk (mar 2025): puente sifón en el km 1,5, porteo por la orilla derecha; caída de 4 m no navegable en el km 5,5, porteo por la izquierda. Más abajo queda poca agua. Mínimo 5 m³/s, bueno 7-15.",
   "description": null,
   "year": null,
   "date": null,

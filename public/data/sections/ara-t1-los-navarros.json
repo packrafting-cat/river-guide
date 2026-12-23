@@ -36,6 +36,10 @@
       "url": "https://upandunder.co.uk/rivers-publishing-white-water-pyrenees"
     }
   ],
+  "topo": {
+    "name": "Ara",
+    "url": null
+  },
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
@@ -45,7 +49,7 @@
   "rating": 0,
   "ratingWW": 0,
   "ratingScenery": 0,
-  "highlights": null,
+  "highlights": "Según el croquis de Dirk (abr 2024): 3 km de WW IV(V) entre el puente de los Navarros y Torla, con sifones en «La Pasarela» y el paso de «La Chicane».",
   "description": null,
   "year": null,
   "date": null,

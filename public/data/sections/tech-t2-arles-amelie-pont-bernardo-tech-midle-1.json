@@ -36,6 +36,10 @@
       "url": "https://upandunder.co.uk/rivers-publishing-white-water-pyrenees"
     }
   ],
+  "topo": {
+    "name": "Tech",
+    "url": null
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -45,7 +49,7 @@
   "rating": 0,
   "ratingWW": 0,
   "ratingScenery": 0,
-  "highlights": null,
+  "highlights": "Según el croquis de Dirk (ene 2026): 4,5 km de Arles a Amélie con pasos de hasta IV. Puente sifón en Arles, porteo por la orilla izquierda; rápido fuerte de IV- en el puente de la D115, reconocer por la derecha. Bajaron con 8 m³/s en Arles.",
   "description": null,
   "year": null,
   "date": null,

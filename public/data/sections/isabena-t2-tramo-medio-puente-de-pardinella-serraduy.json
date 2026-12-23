@@ -36,6 +36,10 @@
       "url": "https://upandunder.co.uk/rivers-publishing-white-water-pyrenees"
     }
   ],
+  "topo": {
+    "name": "Río Isábena 1",
+    "url": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,
@@ -45,7 +49,7 @@
   "rating": 0,
   "ratingWW": 0,
   "ratingScenery": 0,
-  "highlights": null,
+  "highlights": "Según el croquis de Dirk (nov 2024), que no bajó este sector: WW III-IV(V) con unos 20 m³/s; presa con rebufo antes de Serraduy y un rápido fuerte con pared en voladizo.",
   "description": null,
   "year": null,
   "date": null,

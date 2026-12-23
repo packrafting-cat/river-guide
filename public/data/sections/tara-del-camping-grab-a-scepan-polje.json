@@ -26,6 +26,10 @@
     "org": "Packrafting.cat",
     "id": "sergi-tur"
   },
+  "topo": {
+    "name": "Tara Canyon",
+    "url": null
+  },
   "grade": "III-IV",
   "gmin": 3,
   "gmax": 4,

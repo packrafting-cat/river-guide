@@ -21,6 +21,10 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "topo": {
+    "name": "Cardener",
+    "url": null
+  },
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
@@ -30,7 +34,7 @@
   "rating": 0,
   "ratingWW": 0,
   "ratingScenery": 0,
-  "highlights": "Algunos rápidos con sifón, estrecho con grandes vloques de piedra, posibles taponamientos de arboles, un tramo no realizado",
+  "highlights": "Algunos rápidos con sifón, estrecho con grandes vloques de piedra, posibles taponamientos de arboles, un tramo no realizado. Según el croquis de Dirk (mar 2026): WW III; los km 2 a 4 no los recomienda por la vegetación y los sifones, y hay puentes sifón en los km 0 y 4. Del km 4 al 10 no lo hicieron y hay presas en los km 6,2, 7 y 8,5. Óptimo 4-6 m³/s.",
   "description": null,
   "year": null,
   "date": null,

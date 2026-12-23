@@ -1,6 +1,6 @@
 {
  "pages": 4262,
- "missing": 3363,
+ "missing": 3376,
  "list": [
   {
    "t": "Menú",
@@ -265,6 +265,28 @@
     "it"
    ],
    "example": "/rios/bolgenach/engenlochschlucht-kommatobel-reute-stausee-rm177/"
+  },
+  {
+   "t": "Topo Dirk©",
+   "pages": 81,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/allier/p1-allier-superieur/"
+  },
+  {
+   "t": "Topo:",
+   "pages": 81,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/allier/p1-allier-superieur/"
   },
   {
    "t": "Luis Mora",
@@ -540,28 +562,6 @@
     "it"
    ],
    "example": "/libros/"
-  },
-  {
-   "t": "Topo Dirk©",
-   "pages": 24,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ara/broto-fiscal/"
-  },
-  {
-   "t": "Topo:",
-   "pages": 24,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ara/broto-fiscal/"
   },
   {
    "t": "Peter Knowles y Pete Bandtock",
@@ -1763,6 +1763,17 @@
    "example": "/libros/"
   },
   {
+   "t": "«Allier»",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/allier/p1-allier-superieur/"
+  },
+  {
    "t": "HCMR (Grecia)",
    "pages": 10,
    "langs": [
@@ -2599,6 +2610,17 @@
    "example": "/rios/ahansal/ahansal-integral/"
   },
   {
+   "t": "«Ara»",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ara/broto-fiscal/"
+  },
+  {
    "t": "Ausserferrera - Schmelzi",
    "pages": 8,
    "langs": [
@@ -3279,28 +3301,6 @@
     "it"
    ],
    "example": "/libros/"
-  },
-  {
-   "t": "Chievo - Ponte della Ferrovia",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/adige-etsch/chievo-ponte-della-ferrovia-rm3162/"
-  },
-  {
-   "t": "Forst (Lagundo - Marlengo)",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/adige-etsch/chievo-ponte-della-ferrovia-rm3162/"
   }
  ]
 }

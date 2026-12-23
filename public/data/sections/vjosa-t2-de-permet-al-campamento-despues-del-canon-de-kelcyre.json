@@ -26,6 +26,10 @@
     "org": "Packrafting.cat",
     "id": "sergi-tur"
   },
+  "topo": {
+    "name": "Vjosa 2",
+    "url": null
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -35,7 +39,7 @@
   "rating": 4,
   "ratingWW": 2,
   "ratingScenery": 4,
-  "highlights": null,
+  "highlights": "Según el croquis de Dirk: WW II(III), con algún III en el cañón de Këlcyrë.",
   "description": null,
   "year": 2025,
   "date": "2025-10-09",

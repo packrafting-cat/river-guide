@@ -21,6 +21,10 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "topo": {
+    "name": "Cardener",
+    "url": null
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -30,7 +34,7 @@
   "rating": 0,
   "ratingWW": 0,
   "ratingScenery": 0,
-  "highlights": null,
+  "highlights": "Según el croquis de Dirk (dic 2025): WW II+. Presa en el km 2 y después 1,5 km con poca agua y árboles; tapones de troncos con porteo fácil. 6 m³/s fue el mínimo.",
   "description": null,
   "year": null,
   "date": null,

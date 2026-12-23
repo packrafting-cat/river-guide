@@ -42,6 +42,10 @@
     "org": "Packrafting.cat",
     "id": "sergi-tur"
   },
+  "topo": {
+    "name": "Allier",
+    "url": null
+  },
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,

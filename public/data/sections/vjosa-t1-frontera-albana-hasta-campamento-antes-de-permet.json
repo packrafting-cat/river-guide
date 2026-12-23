@@ -26,6 +26,10 @@
     "org": "Packrafting.cat",
     "id": "sergi-tur"
   },
+  "topo": {
+    "name": "Vjosa 1",
+    "url": null
+  },
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
@@ -35,7 +39,7 @@
   "rating": 4,
   "ratingWW": 3,
   "ratingScenery": 4,
-  "highlights": null,
+  "highlights": "Según el croquis de Dirk: WW II-III con agua de lluvia; los III están entre Kaludh y Përmet.",
   "description": null,
   "year": 2025,
   "date": "2025-10-08",
