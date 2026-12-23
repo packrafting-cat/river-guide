@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tramos de RiverMap · administración · The River Guide</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <style>
+    :root { --ink: #1d2b33; --muted: #52636e; --brand: #0d4f6c; --line: #dde6ea; --verde: #2e7d32; --naranja: #b45309; --rojo: #b3261e; }
+    * { box-sizing: border-box; }
+    body { font: 15px/1.5 system-ui, sans-serif; margin: 0; background: #f4f6f7; color: var(--ink); }
+    header { background: var(--brand); color: #fff; padding: 12px 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    header img { width: 22px; height: 22px; border-radius: 4px; } header h1 { font-size: 18px; margin: 0; flex: 1; } header a { color: #cfe6f1; font-size: 14px; } #conn { min-height: 34px; padding: 3px 11px; font-size: 13px; background: #0a3f57; color: #fff; border-color: #3b7690; }
+    main { max-width: 900px; margin: 0 auto; padding: 12px 14px 150px; }
+    button, select, input { font: inherit; }
+    button { min-height: 40px; border: 1px solid #b9c8d0; background: #fff; color: var(--ink); border-radius: 9px; padding: 6px 13px; cursor: pointer; }
+    button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #4fb3d9; outline-offset: 1px; }
+    button.main { background: var(--verde); border-color: var(--verde); color: #fff; font-weight: 600; }
+    button:disabled { opacity: .5; cursor: default; }
+    .muted { color: var(--muted); font-size: 13.5px; }
+    .lights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+    .lights button { min-height: 66px; text-align: left; border-width: 2px; line-height: 1.25; padding: 8px 10px; }
+    .lights b { display: block; font-size: 22px; } .lights button[aria-pressed=true] { background: #e9f2f6; border-color: var(--brand); }
+    .dot { display: inline-block; width: 13px; height: 13px; border-radius: 50%; vertical-align: -1px; margin-right: 5px; }
+    .dot.verde { background: var(--verde); } .dot.naranja { background: #f08c00; } .dot.rojo { background: var(--rojo); }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 8px; } .tabs button { white-space: nowrap; border-radius: 999px; } .tabs button[aria-pressed=true] { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; } .filters select, .filters input { width: 100%; min-height: 42px; border: 1px solid #b9c8d0; border-radius: 9px; padding: 6px 9px; background: #fff; color: var(--ink); }
+    .batch { background: #e8f3ea; border: 1px solid #b7d8bb; border-radius: 11px; padding: 11px 13px; margin: 12px 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; } .batch[hidden] { display: none; } .batch p { margin: 0; flex: 1 1 260px; }
+    .it { background: #fff; border-radius: 11px; box-shadow: 0 1px 3px #0002; margin: 8px 0; display: grid; grid-template-columns: 46px 1fr; }
+    .it > label { display: grid; place-items: center; cursor: pointer; } .it > label input { width: 21px; height: 21px; }
+    .it details { min-width: 0; } .it summary { padding: 10px 12px 10px 0; cursor: pointer; list-style: none; } .it summary::-webkit-details-marker { display: none; }
+    .it .why { display: block; font-size: 13.5px; color: var(--muted); } .it .act { display: inline-block; font-size: 12.5px; background: #e3ebef; border-radius: 999px; padding: 1px 9px; margin-top: 3px; } .it .ban { background: #fdecea; color: #7a1c12; }
+    .body { padding: 0 12px 12px 0; } .body ul { margin: 6px 0; padding-left: 18px; } .map { height: 260px; border-radius: 9px; background: #dfe7ea; margin: 8px 0; }
+    .acts { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 8px; } .acts select { max-width: 100%; min-height: 40px; border-radius: 9px; border: 1px solid #b9c8d0; background: #fff; color: var(--ink); }
+    #bar { position: fixed; left: 0; right: 0; bottom: 0; background: #0b3d53; color: #fff; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); display: flex; gap: 7px; flex-wrap: wrap; align-items: center; z-index: 1000; } #bar b { margin-right: 4px; } #bar[hidden] { display: none; }
+    #say { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); background: #12232c; color: #fff; border-radius: 10px; padding: 9px 14px; z-index: 1100; max-width: 92vw; display: flex; gap: 10px; align-items: center; } #say[hidden] { display: none; } #say button { min-height: 34px; padding: 3px 10px; }
+    dialog { border: 0; border-radius: 14px; padding: 18px; width: min(480px, 92vw); color: var(--ink); } dialog::backdrop { background: #0007; } dialog h2 { margin: 0 0 6px; font-size: 19px; } dialog .acts { justify-content: flex-end; }
+    .warn { background: #fff8e1; border: 1px solid #f0d98a; border-radius: 9px; padding: 9px 12px; margin: 10px 0; }
+    a { color: #0d6b92; } .key { display: inline-block; width: 22px; border-top: 5px solid; vertical-align: 3px; margin-right: 4px; }
+    @media (max-width: 480px) { .lights b { font-size: 19px; } .lights button { font-size: 13.5px; } }
+  </style>
+</head>
+<body>
+  <header><img src="/img/fuentes/rivermap.png" alt=""><h1>Tramos de RiverMap</h1><button type="button" id="conn">…</button><a href="/admin/">← Administración</a></header>
+  <main>
+    <p class="muted" id="when">Cargando…</p>
+    <div id="notes"></div>
+    <div id="app" hidden>
+      <div class="lights" id="lights" role="group" aria-label="Semáforo"></div>
+      <div class="tabs" id="tabs" role="group" aria-label="Estado"></div>
+      <div class="filters">
+        <select id="f-country" aria-label="País"></select>
+        <select id="f-kind" aria-label="Relación con la guía"></select>
+        <input id="f-q" type="search" placeholder="Buscar río o tramo" aria-label="Buscar río o tramo">
+      </div>
+      <div class="batch" id="batch"></div>
+      <p class="muted"><span id="count"></span> <button type="button" id="all">Seleccionar todos</button></p>
+      <div id="list"></div>
+      <button type="button" id="more" hidden>Ver más</button>
+    </div>
+  </main>
+  <div id="bar" hidden></div>
+  <div id="say" role="status" hidden></div>
+  <dialog id="dlg" aria-labelledby="dlg-t"></dialog>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="/admin/rivermap/rivermap.js?v=1"></script>
+</body>
+</html>

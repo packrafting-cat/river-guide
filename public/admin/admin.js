@@ -18,6 +18,7 @@ const SECTIONS = [
     { href: '/admin/trazados/', t: 'Trazados y coordenadas', d: 'Tramos sin recorrido y embarques que no cuadran con el GPX', k: 'trazados', a: 'trazados' },
     { href: '/admin/medidores/', t: 'Medidores de caudal', d: 'Estaciones por tramo, enlaces genéricos y estaciones propuestas (Hub\'Eau)', k: 'medidores', a: 'hoja' },
     { href: '/admin/fuentes/', t: 'Fuentes externas', d: 'Eaux-Vives, whitewater.guide…: ríos que faltan y enlaces propuestos', k: 'externos', a: 'hoja' },
+    { href: '/admin/rivermap/', t: 'Tramos de RiverMap', d: 'Validar en lote los tramos de RiverMap, con semáforo de fiabilidad', k: 'rivermap', a: 'hoja' },
     { href: '/admin/companeros/', t: 'Compañeros de ruta', d: 'Lista de compañeros, quién fue en cada descenso, quién sale en la web y avatares', a: 'companeros' },
     { href: '/admin/estadisticas/', t: 'Estadísticas de visitas', d: 'Visitas, páginas y tramos más vistos, países y procedencia', k: 'stats', a: 'estadisticas' },
     { href: '/admin/accesos/', t: 'Accesos y dispositivos', d: 'Tus dispositivos y, si eres responsable, quién entra y con qué papel' },
@@ -100,6 +101,11 @@ async function load() {
   }
   const ext = await j('/data/externos.json', { cache: 'no-store' });
   if (ext?.at) stats.externos = { n: (ext.eauxvives?.proposals?.length || 0) + (ext.wwguide?.proposals?.length || 0), sub: `Eaux-Vives: ${ext.eauxvives?.missing?.length ?? '–'} ríos sin alta · ${ext.eauxvives?.proposals?.length ?? '–'} recorridos propuestos · whitewater.guide: ${ext.wwguide?.proposals?.length ?? '–'} propuestas` };
+  const rm = can('hoja') && await j('/api/rivermap/summary');
+  if (rm) {
+    const c = rm.counts, ok = (c.add || 0) + (c.same || 0) + (c.variant || 0);
+    stats.rivermap = { n: ok, sub: `${ok} validados · ${rm.pending} esperando a la hoja · ${c.later || 0} para más tarde · ${c.discard || 0} descartados` };
+  }
   if (aud?.gauges) stats.medidores = { n: aud.gauges.missing, sub: `${aud.gauges.withGauge} con medidor · ${aud.gauges.missing} sin medidor · ${(aud.gauges.generic?.length || 0) + (aud.gauges.unknown?.length || 0)} sin estación concreta` };
   if (aud) stats.trazados = { n: aud.counts.missing, sub: `${aud.counts.track} con trazado (${aud.counts.gps} GPS) · ${aud.counts.missing} sin trazado · ${aud.counts.issues} no cuadran` };
   if (st) {
