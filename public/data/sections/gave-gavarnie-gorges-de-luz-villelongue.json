@@ -59,15 +59,18 @@
   "videos": null,
   "links": {},
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 6.12,
+    "matched": true
+  },
   "page": "/rios/gave-gavarnie/gorges-de-luz-villelongue/",
   "engagement": null,
   "split": null,
   "profile": null,
   "durationEst": {
-    "min": 2,
-    "max": 3,
-    "text": "2–3 h",
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
     "basis": "distancia y dificultad"
   }
 }
