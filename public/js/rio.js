@@ -1,5 +1,6 @@
 // Página de un río (/rios/<río>/, backlog 99), y también de país, región y cuenca (56): mapa con todos los tramos coloreados por clase y
 // estado del caudal ahora de cada tramo (se monta al llegar a la vista, las estaciones se piden una vez).
+import './incrustado.js'; // mapas de Google: se cargan al pulsar
 import { mountFlowStatus } from './flow-live.js?v=10';
 
 const data = JSON.parse(document.getElementById('rio-data')?.textContent || '{}');

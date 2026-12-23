@@ -662,3 +662,6 @@ a.cm-btn { text-decoration: none; }
 .bd-chip .bd-palas svg { height: 14px; width: 5px; }
 [data-theme=dark] .bd-palas { color: #f0b35a; }
 .bd-palas .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Contenido de otras webs, antes de cargarlo */
+.emb { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; } .emb p { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 0 0 6px; } .emb .btn { min-height: 44px; }

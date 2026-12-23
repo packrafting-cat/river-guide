@@ -106,7 +106,7 @@ a.tr-d-date:hover { text-decoration: underline; }
 
 /* Debajo de las dos columnas: bloques a todo el ancho; los mapas incrustados, uno al lado del otro */
 .tr-full { margin-top: 0; }
-.tr-embeds { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+.tr-embeds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 16px; }
 .tr-embeds h3 { margin-top: 0; }
 .tr-embeds .tr-embed { height: 480px; }
 .tr-full #tracks .links, .tr-full #enlaces .links { margin-top: 4px; }

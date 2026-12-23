@@ -10,6 +10,7 @@ import { readFile, readdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointRows, pk2, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, loopBadge, riverMapNote } from '../public/js/tramo-info.js';
+import { embedHtml } from '../public/js/incrustado.js';
 import { loopToggleHtml } from '../public/js/track-draw.js';
 import { tramoPhotos } from '../public/js/gallery.js';
 import { engagementHtml } from '../public/js/engagement.js';
@@ -349,8 +350,8 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
             ${s.start ? `<p class="note wx-note">Datos: <span data-wx-src>Open-Meteo</span>. Puedes elegir la fuente por defecto en <a href="/ajustes/">Ajustes</a>. <a href="https://www.windy.com/${s.start[0].toFixed(3)}/${s.start[1].toFixed(3)}?${s.start[0].toFixed(3)},${s.start[1].toFixed(3)},10" target="_blank" rel="noopener">Abrir en Windy ↗</a></p>` : ''}
           </section>
           ${s.wikilocId || myMapsMid ? `<section id="mapas" class="tr-block"><h2>Mapas de Wikiloc y Google My Maps</h2>
-            <div class="tr-embeds">${s.wikilocId ? `<div><h3>Track en Wikiloc</h3><iframe class="tr-embed" loading="lazy" title="Track en Wikiloc" src="https://www.wikiloc.com/wikiloc/embedv2.do?id=${esc(s.wikilocId)}&amp;elevation=on&amp;images=on&amp;maptype=H" allowfullscreen></iframe></div>` : ''}
-            ${myMapsMid ? `<div><h3>Mapa en Google My Maps</h3><iframe class="tr-embed" loading="lazy" title="Mapa en Google My Maps" src="https://www.google.com/maps/d/embed?mid=${esc(myMapsMid)}" allowfullscreen></iframe></div>` : ''}</div>
+            <div class="tr-embeds">${s.wikilocId ? `<div><h3>Track en Wikiloc</h3>${embedHtml({ site: 'wikiloc', cls: 'tr-embed', title: 'Track en Wikiloc', src: `https://www.wikiloc.com/wikiloc/embedv2.do?id=${s.wikilocId}&elevation=on&images=on&maptype=H`, href: s.links?.wikiloc || `https://www.wikiloc.com/wikiloc/view.do?id=${s.wikilocId}` })}</div>` : ''}
+            ${myMapsMid ? `<div><h3>Mapa en Google My Maps</h3>${embedHtml({ site: 'google', cls: 'tr-embed', title: 'Mapa en Google My Maps', src: `https://www.google.com/maps/d/embed?mid=${myMapsMid}`, href: `https://www.google.com/maps/d/viewer?mid=${myMapsMid}` })}</div>` : ''}</div>
           </section>` : ''}
           ${(() => {
         if (!s.gallery?.length) return '';
@@ -565,7 +566,7 @@ function riverPage(name, list, t, site, days = []) {
       </section>` : ''}
 
       ${mmList.length ? `<section id="mymaps" class="tr-block"><h2>Google My Maps</h2>
-        <iframe class="tr-embed rio-embed" loading="lazy" title="Mapa en Google My Maps" src="https://www.google.com/maps/d/embed?mid=${esc(mmList[0].mid)}" allowfullscreen></iframe>
+        ${embedHtml({ site: 'google', cls: 'tr-embed rio-embed', title: 'Mapa en Google My Maps', src: `https://www.google.com/maps/d/embed?mid=${mmList[0].mid}`, href: mmList[0].url })}
         <p class="note">${mmList[0].secs.length === list.length ? 'Mapa de todo el río.' : `Mapa de ${esc(mmList[0].secs.map((s) => s.section).join(' · '))}.`} <a href="${esc(mmList[0].url)}" target="_blank" rel="noopener">Abrir en Google My Maps ↗</a></p>
         ${mmList.length > 1 ? `<p class="links">${mmList.slice(1).map((m) => `<a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">${srcIcon('myMaps')}${esc(m.secs.map((s) => s.section).join(' · '))}</a>`).join('')}</p>` : ''}
       </section>` : ''}
