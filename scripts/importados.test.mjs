@@ -55,3 +55,13 @@ test('la fuente y la licencia se citan donde salen los importados, y los textos 
   for (const k of ['~Además, {n} tramos importados de RiverMap', '~{n} tramos de RiverMap', '1 tramo de RiverMap', '~{n} ríos en {m} países', 'Solo tramos importados', 'Guía + RiverMap', 'Solo RiverMap', 'Más filtros y orden', 'Página del río →', 'No cuentan en estas cifras.']) assert.ok(keys.has(k), k);
   for (const r of ui3.filter((x) => /RiverMap/.test(x[0]))) assert.ok(r.length === 5 && r.every(Boolean), r[0]);
 });
+
+test('las cabeceras dicen el total y cuánto es de cada fuente', async () => {
+  const src = await readFile(new URL('./index-pages.mjs', import.meta.url), 'utf8') + await readFile(new URL('./section-pages.mjs', import.meta.url), 'utf8');
+  assert.equal(src.match(/de la guía y \$\{thousands\([^)]*\)\} importados de RiverMap\.<\/span>/g).length, 3); // ríos, tramos y países
+  const { makeTranslator } = await import('../public/js/i18n-core.js');
+  for (const l of ['en', 'ca', 'fr', 'it']) {
+    const t = makeTranslator(JSON.parse(await readFile(new URL(`../public/i18n/${l}.json`, import.meta.url), 'utf8')));
+    for (const x of ['1.116 ríos: 204 de la guía y 912 importados de RiverMap.', '2.261 tramos: 544 de la guía y 1.717 importados de RiverMap.', '33 países.', 'Incluye 3 tramos importados de RiverMap']) assert.notEqual(t.text(x), x, `${l}: ${x}`);
+  }
+});
