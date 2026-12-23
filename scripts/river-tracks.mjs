@@ -45,7 +45,7 @@ function nameMatches(tags, river) {
     if (!(k === 'name' || k.startsWith('name:') || k === 'alt_name' || k === 'official_name')) continue;
     for (const part of String(v).split(/[;/]/)) {
       const n = norm(part);
-      if (n && (n === r || n.includes(r) || r.includes(n))) return true;
+      if (n && (n === r || n.includes(r) || r.includes(n) || n.replace(/ /g, '') === r.replace(/ /g, ''))) return true;
     }
   }
   return false;
@@ -61,13 +61,15 @@ class Heap {
 
 /**
  * Busca el camino por el cauce. `osm` es la respuesta JSON de Overpass (ways con nodes + nodes).
- * Devuelve { coords, km, matched } o null.
+ * Devuelve { coords, km, matched, snap, named, down } o null: `snap` son los km de cada extremo al cauce, `named` la
+ * parte del recorrido por el río con ese nombre y `down` la parte aguas abajo (en OSM el cauce se dibuja en ese sentido).
  */
 export function routeAlongRiver(osm, start, end, river) {
   const nodes = new Map();
   for (const e of osm.elements) if (e.type === 'node') nodes.set(e.id, [e.lat, e.lon]);
   const adj = new Map();
   const named = new Set();
+  const edge = new Map(); // «a>b» → { match, down }
   const add = (a, b, w) => { if (!adj.has(a)) adj.set(a, []); adj.get(a).push([b, w]); };
   for (const e of osm.elements) {
     if (e.type !== 'way' || !e.nodes) continue;
@@ -79,6 +81,8 @@ export function routeAlongRiver(osm, start, end, river) {
       const w = dist(a, b);
       add(e.nodes[i - 1], e.nodes[i], w * factor);
       add(e.nodes[i], e.nodes[i - 1], w * factor);
+      edge.set(`${e.nodes[i - 1]}>${e.nodes[i]}`, { match, down: true });
+      if (!edge.get(`${e.nodes[i]}>${e.nodes[i - 1]}`)?.down) edge.set(`${e.nodes[i]}>${e.nodes[i - 1]}`, { match, down: false });
       if (match) { named.add(e.nodes[i - 1]); named.add(e.nodes[i]); }
     }
   }
@@ -119,7 +123,27 @@ export function routeAlongRiver(osm, start, end, river) {
   const coords = [start, ...ids.map((id) => nodes.get(id)), end];
   let km = 0;
   for (let i = 1; i < coords.length; i++) km += dist(coords[i - 1], coords[i]);
-  return { coords, km, matched };
+  let all = 0, byName = 0, down = 0;
+  for (let i = 1; i < ids.length; i++) {
+    const w = dist(nodes.get(ids[i - 1]), nodes.get(ids[i])), e = edge.get(`${ids[i - 1]}>${ids[i]}`);
+    all += w; if (e?.match) byName += w; if (e?.down) down += w;
+  }
+  return { coords, km, matched, snap: [ds, dt], named: all ? byName / all : 0, down: all ? down / all : 0 };
+}
+
+/**
+ * Motivo para no fiarse de un cauce calculado (o null si es fiable). Se usa con los tramos que nadie de la guía ha
+ * comprobado (RiverMap, desembarque sacado de un sitio de Google Maps): los que no pasan quedan en una lista para revisar.
+ */
+export function trackDoubt(res, start, end) {
+  if (!res) return 'sin camino por el cauce';
+  if (!res.matched || res.named < 0.7) return 'el cauce no lleva el nombre de ese río en OpenStreetMap';
+  const far = Math.max(...res.snap);
+  if (far > 0.5) return `el ${res.snap[0] === far ? 'embarque' : 'desembarque'} está a ${far.toFixed(1)} km del río`;
+  if (res.down < 0.8) return 'el recorrido va aguas arriba: embarque y desembarque pueden estar cambiados';
+  const span = dist(start, end);
+  if (res.km > span * 3 + 1) return `longitud no plausible (${res.km.toFixed(1)} km para ${span.toFixed(1)} km en línea recta)`;
+  return null;
 }
 
 /** Douglas-Peucker en metros (aproximación plana local). */
@@ -243,7 +267,7 @@ function simplifyWithEle(pts, tolM = 8) {
 /**
  * Actualiza los trazados. Devuelve Map id -> { km, matched } de los tramos con trazado.
  */
-export async function updateTracks(sections, { outDir, cacheFile, max = 60, delayMs = 5000, budgetMin = 12, gpxBase = '', log = console.log } = {}) {
+export async function updateTracks(sections, { outDir, cacheFile, max = 60, delayMs = 5000, budgetMin = 12, maxWaitH = 30, gpxBase = '', log = console.log } = {}) {
   await mkdir(outDir, { recursive: true });
   await mkdir(path.dirname(cacheFile), { recursive: true });
   const cache = existsSync(cacheFile) ? JSON.parse(await readFile(cacheFile, 'utf8')) : {};
@@ -257,7 +281,7 @@ export async function updateTracks(sections, { outDir, cacheFile, max = 60, dela
     const c = cache[s.id];
     if (!c || c.key !== keyOf(s)) return true;
     if (c.status === 'ok') return !existsSync(path.join(outDir, `${s.id}.json`));
-    const wait = Math.min(30, 2 ** (c.tries || 1)) * 3600e3; // 2h, 4h, 8h… máximo 30 h
+    const wait = Math.min(maxWaitH, 2 ** (c.tries || 1)) * 3600e3; // 2h, 4h, 8h… máximo 30 h
     return now - Date.parse(c.at) > wait;
   });
   let done = 0, ok = 0, fail = 0, down = 0;
@@ -313,6 +337,8 @@ export async function updateTracks(sections, { outDir, cacheFile, max = 60, dela
     }
     try {
       const res = routeAlongRiver(osm, s.start, s.end, s.river);
+      const doubt = s.strictTrack && trackDoubt(res, s.start, s.end);
+      if (doubt) throw new Error(doubt);
       const limit = Math.max(span * 4, (s.km || 0) * 1.8 + 3);
       if (!res || res.km > limit || res.km < span * 0.9) throw new Error(res ? `longitud no plausible (${res.km.toFixed(1)} km)` : 'sin camino por el cauce');
       const coords = simplify(res.coords);

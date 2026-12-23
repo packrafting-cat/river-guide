@@ -185,4 +185,11 @@ async function load() {
   dec = (await r.json()).decisions;
   render();
 }
-gate('hoja', load);
+/** Tramos publicados sin cauce y el motivo (los deja scripts/rivermap-cauces.mjs). */
+async function noPath() {
+  const l = await fetch('/data/rivermap-sin-cauce.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
+  if (!l.length) return;
+  $('#nopath').hidden = false; $('#nopath-n').textContent = l.length;
+  $('#nopath-l').innerHTML = l.map((x) => `<li><a href="/?t=${esc(x.id)}" target="_blank" rel="noopener"><b>${esc(x.r)}</b> · ${esc(x.s)}</a> (${esc(x.c)}): ${esc(x.why)} · <a href="https://rivermap.org/map/?inf=${Number(x.rm)}" target="_blank" rel="noopener">RiverMap</a></li>`).join('');
+}
+gate('hoja', () => { noPath(); return load(); });

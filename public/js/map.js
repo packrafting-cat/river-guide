@@ -160,7 +160,32 @@ function ensureTracksData() {
   tracksLoading ||= fetch('/data/tracks-all.json').then((r) => r.json()).catch(() => ({})).then((d) => (tracksData = d));
   return tracksLoading;
 }
+// Cauces de RiverMap (unos 1.700): fichero aparte (ODbL), que solo se pide con las dos capas activas. Se dibujan en un
+// lienzo (canvas) debajo de los nuestros, porque tantas líneas SVG frenarían el móvil, y solo se tocan los que cambian.
+map.createPane('rmTracks').style.zIndex = 390;
+const rmCanvas = L.canvas({ pane: 'rmTracks', padding: 0.2, tolerance: matchMedia('(pointer: coarse)').matches ? 10 : 4 });
+const rmLines = new Map();
+let rmTracksData = null, rmTracksLoading = null;
+function rmTrackLine(s, c) {
+  return L.polyline(c, { renderer: rmCanvas, pane: 'rmTracks', color: colorFor(s), weight: 3.5, opacity: 0.8 })
+    .bindTooltip(`<b>${esc(s.r)}</b><br>${esc(s.s)}${s.g ? ` · ${esc(s.g)}` : ''}${s.ban ? '<br>⛔ Posible prohibición: ver ficha' : ''}<br><small>Por el cauce (RiverMap y OpenStreetMap)</small>`, { sticky: true })
+    .on('click', () => openTramo(s.id));
+}
+function renderRmTracks() {
+  const on = map.hasLayer(tracksLayer) && map.hasLayer(riverMapLayer) && rmAll;
+  if (on && !rmTracksData) {
+    rmTracksLoading ||= fetch('/data/rivermap/trazados-mapa.json').then((r) => r.json()).then((j) => j.tracks || {}).catch(() => ({})).then((d) => { rmTracksData = d; renderRmTracks(); });
+    return;
+  }
+  const want = new Map(on ? rmFiltered().filter((s) => s.f && rmTracksData[s.id]).map((s) => [s.id, s]) : []);
+  for (const [id, line] of rmLines) if (!want.has(id) && map.hasLayer(line)) map.removeLayer(line);
+  for (const [id, s] of want) {
+    if (!rmLines.has(id)) rmLines.set(id, rmTrackLine(s, rmTracksData[id]));
+    if (!map.hasLayer(rmLines.get(id))) map.addLayer(rmLines.get(id));
+  }
+}
 function renderTracks(list) {
+  renderRmTracks();
   if (!tracksData) return;
   const showTracks = map.hasLayer(tracksLayer), showReturns = map.hasLayer(returnsLayer);
   tracksLayer.clearLayers();

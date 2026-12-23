@@ -38,7 +38,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
 
@@ -55,6 +55,13 @@ jobs:
           token_format: access_token
           access_token_scopes: https://www.googleapis.com/auth/spreadsheets.readonly,https://www.googleapis.com/auth/drive.metadata.readonly
 
+      # Tramos de RiverMap sin cauce: unos pocos por ejecución. Si no hay ninguno pendiente, no hace ninguna petición.
+      - name: Cauces de RiverMap que faltan (OpenStreetMap)
+        id: cauces
+        continue-on-error: true
+        timeout-minutes: 10
+        run: node scripts/rivermap-cauces.mjs --max=8
+
       - name: Leer hoja y regenerar JSON (solo lo que cambia)
         env:
           GOOGLE_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}
@@ -65,7 +72,7 @@ jobs:
           # Datos privados de /admin/companeros/ (se envían a la D1, no se escriben en el repositorio)
           FLOW_INGEST_TOKEN: ${{ secrets.FLOW_INGEST_TOKEN }}
           PUSH_BASE: ${{ vars.PUSH_BASE || 'https://kayak-whitewater-river-guide.packrafting.cat' }}
-        run: node scripts/sync-sheet.mjs ${{ inputs.force && '--force' || '' }}
+        run: node scripts/sync-sheet.mjs ${{ (inputs.force || steps.cauces.outputs.aplicar == 'true') && '--force' || '' }}
 
       - name: Traducir textos nuevos (DeepL)
         continue-on-error: true
