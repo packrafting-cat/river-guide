@@ -43,6 +43,9 @@ const json = (data, status) => new Response(JSON.stringify(data), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
 });
 
+/** El nombre se ve en la guía: sin la palabra «passkey» que a veces se añade al crear el acceso. */
+export const personName = (s) => s.replace(/(?:[\s·(–-]+pass-?key\)?)+$/i, '').trim();
+
 const ready = new WeakSet();
 export async function ensureAuth(db) {
   if (ready.has(db)) return;
@@ -56,6 +59,8 @@ export async function ensureAuth(db) {
     db.prepare('CREATE TABLE IF NOT EXISTS auth_sessions (hash TEXT PRIMARY KEY, user_id TEXT, credential_id TEXT, created INTEGER NOT NULL, verified INTEGER NOT NULL, expires INTEGER NOT NULL)'),
     db.prepare('CREATE INDEX IF NOT EXISTS auth_sessions_user ON auth_sessions(user_id)'),
     db.prepare('CREATE TABLE IF NOT EXISTS auth_challenges (hash TEXT PRIMARY KEY, kind TEXT NOT NULL, subject TEXT, expires INTEGER NOT NULL)'),
+    // Nombres guardados antes de personName().
+    db.prepare("UPDATE auth_users SET name = TRIM(SUBSTR(name, 1, LENGTH(name) - 8)) WHERE LOWER(name) LIKE '_% passkey'"),
   ]);
   ready.add(db);
 }

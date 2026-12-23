@@ -29,7 +29,7 @@
  *   DELETE /api/auth/users/<id>/devices/<id> quita un dispositivo perdido                        (responsable)
  */
 import {
-  AREAS, FRESH_SECONDS, ROLES, canRole, deny, ensureAuth, isAdminToken, now, openSession, random, renewSession, sameOrigin, sessionCookie, sha, whoami,
+  AREAS, FRESH_SECONDS, ROLES, canRole, deny, ensureAuth, isAdminToken, now, openSession, personName, random, renewSession, sameOrigin, sessionCookie, sha, whoami,
 } from '../../_lib/auth.js';
 import { ALGS, RP_NAME, mainOrigin, readClientData, relyingParty, verifyAssertion, verifyRegistration } from '../../_lib/webauthn.js';
 import { cleanCredit } from '../../_lib/credits.js';
@@ -165,7 +165,7 @@ async function signup(request, env, db, step, body, who) {
   if (!signupOpen(request, env)) return fail('Las cuentas todavía no están abiertas.', 403, 'closed');
   if (who?.id) return fail('Ya has entrado con una cuenta.', 409);
   if (step === 'options') {
-    const name = cleanCredit(body.name);
+    const name = personName(cleanCredit(body.name));
     if (!name) return fail('Pon un nombre o alias, sin enlaces ni teléfonos.');
     if (!await signupAllowed(db, request, now())) return fail('Se han creado muchas cuentas desde esta conexión. Prueba dentro de un rato.', 429);
     const user = { id: random(16), name };
@@ -259,7 +259,7 @@ async function recover(request, env, db, body, waitUntil) {
 async function account(request, db, who, body) {
   if (who.role !== 'user') return fail('Tu acceso también es de administración: se gestiona en /admin/accesos/.', 409);
   if (request.method === 'PUT') {
-    const name = cleanCredit(body.name);
+    const name = personName(cleanCredit(body.name));
     if (!name) return fail('Pon un nombre o alias, sin enlaces ni teléfonos.');
     await db.prepare('UPDATE auth_users SET name = ? WHERE id = ?').bind(name, who.id).run();
     return json({ ok: true, name });
@@ -307,7 +307,7 @@ async function users(request, db, who, [id, action, sub], body) {
       });
     }
     if (m !== 'POST') return fail('método no permitido', 405);
-    const name = clean(body.name, 60);
+    const name = personName(clean(body.name, 60));
     if (!name) return fail('Falta el nombre.');
     if (!STAFF.includes(body.role)) return fail('Papel no válido.');
     const uid = random(16);
@@ -320,7 +320,7 @@ async function users(request, db, who, [id, action, sub], body) {
   const LAST = 'Es la única persona responsable: antes da ese papel a otra.';
 
   if (m === 'PUT' && !action) {
-    const role = body.role ?? u.role, name = 'name' in body ? clean(body.name, 60) : u.name;
+    const role = body.role ?? u.role, name = 'name' in body ? personName(clean(body.name, 60)) : u.name;
     if (!STAFF.includes(role)) return fail('Papel no válido.');
     if (!name) return fail('Falta el nombre.');
     if (role !== 'owner' && await last()) return fail(LAST, 409);

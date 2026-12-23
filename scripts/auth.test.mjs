@@ -6,7 +6,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { onRequest as authApi } from '../functions/api/auth/[[path]].js';
 import { onRequest as community } from '../functions/api/community/[[path]].js';
 import { onRequest as propuestas } from '../functions/api/propuestas/[[path]].js';
-import { AREAS, COOKIE, canRole } from '../functions/_lib/auth.js';
+import { AREAS, COOKIE, canRole, ensureAuth, personName } from '../functions/_lib/auth.js';
 import { schema as pushSchema } from '../functions/_lib/push.js';
 import { relyingParty } from '../functions/_lib/webauthn.js';
 import { CAPS, compose, sendMail } from '../functions/_lib/mail.js';
@@ -331,6 +331,17 @@ test('ninguna página de /admin/ pide ni envía la clave por su cuenta', () => {
     if (!f.name.endsWith('.js') || f.name === 'session.js') continue;
     assert.ok(!/authorization|Bearer|\.token\b(?!,)/i.test(readFileSync(`${f.parentPath}/${f.name}`, 'utf8').replace(/c\.token|elements\.token/g, '')), `${f.parentPath}/${f.name}`);
   }
+});
+
+test('el nombre no lleva «passkey», ni al guardarlo ni en las cuentas que ya lo tenían', async () => {
+  for (const [a, b] of [['Ana Ruiz passkey', 'Ana Ruiz'], ['Ana (Passkey)', 'Ana'], ['Ana Ruiz', 'Ana Ruiz'], ['passkey', 'passkey']]) assert.equal(personName(a), b);
+  const { DB } = setup();
+  await ensureAuth(DB);
+  DB.sql.exec("INSERT INTO auth_users VALUES ('a', 'Ana Ruiz passkey', 'owner', 'active', 1, NULL), ('b', 'Leo', 'user', 'active', 1, NULL)");
+  await ensureAuth({ ...DB }); // otra instancia de la Function
+  assert.deepEqual(DB.sql.prepare('SELECT name FROM auth_users ORDER BY id').all().map((x) => x.name), ['Ana Ruiz', 'Leo']);
+  const env = setup(), nobody = browser(env), made = await nobody('users', 'POST', { name: 'Eva Mar passkey', role: 'editor' }, { headers: { authorization: `Bearer ${KEY}`, origin: null } });
+  assert.equal(made.j.name, 'Eva Mar');
 });
 
 // ------------------------------------------------------------------ cuentas públicas
