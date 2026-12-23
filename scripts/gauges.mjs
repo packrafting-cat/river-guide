@@ -126,8 +126,16 @@ export function applyGaugeReferences(sections, config) {
   }
 }
 
+/** Estación oficial cercana de un tramo importado de RiverMap (scripts/rivermap-gauges.json): nunca lleva rangos, colores ni avisos. `direct` = está en el propio tramo; si no, es orientativa. */
+export function applyRiverMapGauge(s, g) {
+  const st = g && gaugeStation(g.url);
+  const src = g?.src === 'ehyd' ? { src: 'ehyd', id: g.id, api: /^\d{6}$/.test(g.id), name: 'ehyd.gv.at (Austria)' } : st;
+  if (!src?.api || !src.id || src.src !== g.src || src.id !== g.id || !g.note || s.kind !== 'river') return;
+  (s.flow ||= {}).references = [{ ...src, url: g.url, label: g.label || null, note: g.note, ...(g.direct ? { direct: true } : { unconfirmed: true }) }];
+}
+
 /** Lista de estaciones con API para el recolector de caudales (/data/flow-stations.json). */
-export function flowStationList(sections) {
+export function flowStationList(sections, imported = []) {
   const map = new Map();
   for (const s of sections) {
     for (const st of [...(s.flow?.stations || []), ...(s.flow?.references || [])]) {
@@ -142,6 +150,12 @@ export function flowStationList(sections) {
       } else if (!e.tramos.includes(s.id)) e.tramos.push(s.id);
       map.set(k, e);
     }
+  }
+  // Referencias de los tramos importados de RiverMap: `lazy` = solo se consultan cuando alguien abre la ficha. Son cientos: el recolector
+  // horario no las lee, no cuentan como atrasadas y no salen en la capa de caudal.
+  for (const st of imported.flatMap((s) => s.flow?.references || [])) {
+    const k = `${st.src}:${st.id}`;
+    if (st.api && !map.has(k)) map.set(k, { src: st.src, id: st.id, name: st.label || null, url: st.url, tramos: [], lazy: true });
   }
   return [...map.values()].sort((a, b) => `${a.src}:${a.id}`.localeCompare(`${b.src}:${b.id}`));
 }

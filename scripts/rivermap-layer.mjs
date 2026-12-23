@@ -31,6 +31,12 @@ export function asRutas(r) {
 const n = (v) => { const t = String(v ?? '').trim().replace(',', '.'); return t !== '' && Number.isFinite(Number(t)) ? Number(t) : null; };
 const yes = (v) => /^(s|si|sí|x|1|true)$/i.test(String(v ?? '').trim());
 
+/** Gráfico público del medidor en RiverMap: H = nivel (cm), Q = caudal (m³/s). Solo es un enlace: la guía no lee esa lectura. */
+export function riverMapGraph(uuid, units) {
+  if (!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(uuid || '')) return null;
+  return `https://graph.rivermap.org/calibration/${uuid.toLowerCase()}${/cm/i.test(units || '') ? '.H' : /m³|m3/i.test(units || '') ? '.Q' : ''}`;
+}
+
 export function riverMapSection(r, tracks = {}) {
   const uuid = String(r.UUID || '').toLowerCase(), id = n(r.ID);
   const p = okPoint(n(r.Latitud), n(r.Longitud));
@@ -43,6 +49,6 @@ export function riverMapSection(r, tracks = {}) {
   const flow = f.u && [f.min, f.gmin, f.mid, f.gmax, f.max].some((v) => v !== null) ? f : null;
   return {
     id: `rm-${id}`, rm: id, uuid, r: r['Río'], s: r.Tramo || '', c: r['País'] || '', t: 'river', ty: r.Tipo || 'section', g: r.Dificultad || '', g0, g1, sp: r['Grados puntuales'] || '',
-    p, e, k: n(r.Km), flow, ind: yes(r['Medidor indirecto']) ? 1 : 0, ban: yes(r.Prohibido) ? 1 : 0, va: r['Variante de'] || '', d: r['Descripción'] || '', l: tracks[uuid] || null,
+    p, e, k: n(r.Km), flow, ind: yes(r['Medidor indirecto']) ? 1 : 0, ban: yes(r.Prohibido) ? 1 : 0, va: r['Variante de'] || '', d: r['Descripción'] || '', l: tracks[uuid] || null, graph: riverMapGraph(r['Estación UUID'], r.Unidades),
   };
 }
