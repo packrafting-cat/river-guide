@@ -1,5 +1,6 @@
 // Panel de estadísticas de visitas (tarea 75). Datos de /api/stats (Web Analytics + contador propio de fichas).
 import { api, gate } from '/admin/session.js?v=1';
+import { GROUPS, SOURCES, groupOf, nameOf, sourceOfHost } from '/js/origen-modelo.js?v=1';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -74,7 +75,50 @@ function setupHtml(r) {
     <br>Mientras tanto, «Tramos más vistos» ya funciona con el contador propio.</div>`;
 }
 
+const pct = (n, all) => (all ? `${Math.round((100 * n) / all)} %` : '');
+const chip = (src, n) => `<span class="src g-${groupOf(src)}">${esc(nameOf(src))} <b>${fmt(n)}</b></span>`;
+
+/** De dónde viene la gente: por grupos y por fuente. Lo de antes del contador propio sale de Web Analytics. */
+function renderSources(r, w) {
+  const own = r.sources || { visits: [], opened: [] }, el = $('#sources');
+  // Un contador recién estrenado diría menos de lo que hay: hasta que cubra el periodo, mandan los datos de Cloudflare.
+  const covers = own.first && own.first <= r.since, rows = new Map();
+  const at = (k) => rows.get(k) || rows.set(k, { k, n: 0, opened: 0, direct: 0 }).get(k);
+  const cf = !covers && w?.referers?.length;
+  if (cf) for (const x of w.referers) { const k = sourceOfHost(x.k); if (k !== 'guia') at(k).n += x.visits; } else for (const x of own.visits) at(x.src).n += x.n;
+  for (const x of own.opened) if (x.src !== 'guia') Object.assign(at(x.src), { opened: x.n, direct: x.direct });
+  const list = [...rows.values()].filter((x) => x.n || x.opened).sort((a, b) => b.n - a.n || b.opened - a.opened), all = list.reduce((n, x) => n + x.n, 0);
+  if (!list.length) { el.innerHTML = '<p class="muted">Todavía no hay datos en este periodo.</p>'; return; }
+  const groups = Object.keys(GROUPS).filter((g) => g !== 'guia').map((g) => [g, list.filter((x) => groupOf(x.k) === g).reduce((n, x) => n + x.n, 0)]);
+  el.innerHTML = `<div class="groups">${groups.map(([g, n]) => `<div class="g-${g}"><b>${fmt(n)}</b><span>${GROUPS[g]}</span><small>${pct(n, all) || '0 %'}</small></div>`).join('')}</div>
+    ${table(list.map((x) => ({ ...x, name: nameOf(x.k) })), [
+    { t: 'Fuente', k: 'name', html: (x) => `<span class="dot g-${groupOf(x.k)}"></span>${esc(x.name)} <span class="muted">${SOURCES[x.k] ? '' : 'web'}</span>` },
+    { t: 'Visitas', k: 'n' }, { t: 'Fichas abiertas', k: 'opened' }, { t: 'Directas a una ficha', k: 'direct' },
+  ], { max: 30 })}
+    <p class="muted">${cf ? `Las visitas de este periodo son de Cloudflare, que no siempre reconoce Instagram ni WhatsApp. ${own.first ? `El contador propio empezó el ${own.first.split('-').reverse().join('/')}.` : 'El contador propio aún no tiene datos.'} ` : ''}«Directo» incluye enlaces abiertos desde WhatsApp y otras apps que no dicen de dónde vienen.</p>`;
+}
+
+/** Tramos más vistos, con cómo se abren y de qué fuente llegan. */
+function renderTramos(r, t) {
+  const by = new Map();
+  for (const x of r.sources?.tramos || []) {
+    const c = by.get(x.id) || by.set(x.id, { fuera: 0, enMapa: 0, guia: 0, src: {} }).get(x.id);
+    c[x.how === 'mapa' ? 'enMapa' : x.how] += x.n; if (x.how === 'fuera') c.src[x.src] = (c.src[x.src] || 0) + x.n;
+  }
+  const only = $('#only').value;
+  const rows = (t?.top || []).map((x) => ({ fuera: 0, enMapa: 0, guia: 0, src: {}, ...x, ...by.get(x.id), name: names.get(x.id) || x.id }))
+    .map((x) => (only ? { ...x, picked: Object.entries(x.src).filter(([k]) => groupOf(k) === only).reduce((n, [, v]) => n + v, 0) } : x)).filter((x) => !only || x.picked);
+  if (only) rows.sort((a, b) => b.picked - a.picked);
+  $('#tramos').innerHTML = table(rows, [
+    { t: 'Tramo', k: 'name', html: (x) => `<a href="/?t=${encodeURIComponent(x.id)}" target="_blank" rel="noopener">${esc(x.name)}</a>${Object.keys(x.src).length ? `<div class="srcs">${Object.entries(x.src).filter(([k]) => !only || groupOf(k) === only).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, n]) => chip(k, n)).join('')}</div>` : ''}` },
+    ...(only ? [{ t: GROUPS[only], k: 'picked' }] : []), { t: 'Total', k: 'total' }, { t: 'Desde el mapa', k: 'enMapa' }, { t: 'Desde otra página', k: 'guia' }, { t: 'Enlace externo', k: 'fuera' },
+  ], { max: 50 });
+}
+
+let last = null;
+$('#only').addEventListener('change', () => { if (last) renderTramos(last, last.tramos?.error ? null : last.tramos); });
 function render(r) {
+  last = r;
   const w = r.web?.error ? null : r.web;
   const t = r.tramos?.error ? null : r.tramos;
   const sk = w?.skipped || [];
@@ -90,12 +134,10 @@ function render(r) {
   ].join('');
   $('#chart').innerHTML = chart(r.days, r.since, w, t);
 
-  $('#tramos').innerHTML = table((t?.top || []).map((x) => ({ ...x, name: names.get(x.id) || x.id })), [
-    { t: 'Tramo', k: 'name', html: (x) => `<a href="/?t=${encodeURIComponent(x.id)}" target="_blank" rel="noopener">${esc(x.name)}</a>` },
-    { t: 'Total', k: 'total' }, { t: 'Mapa', k: 'mapa' }, { t: 'Ficha completa', k: 'ficha' },
-  ], { max: 50 });
+  renderSources(r, w);
+  renderTramos(r, t);
 
-  if (!w) { for (const k of ['pages', 'referers', 'countries', 'devices']) $(`#${k}`).innerHTML = '<p class="muted">Necesita Web Analytics.</p>'; return; }
+  if (!w) { for (const k of ['pages', 'countries', 'devices']) $(`#${k}`).innerHTML = '<p class="muted">Necesita Web Analytics.</p>'; return; }
 
   // Páginas: se juntan los idiomas de la misma página y se muestran como columnas.
   const pages = new Map();
@@ -108,9 +150,6 @@ function render(r) {
   $('#pages').innerHTML = table([...pages.values()].sort((a, b) => b.views - a.views), [
     { t: 'Página', k: 'label', html: (x) => `<a href="${esc(x.base)}" target="_blank" rel="noopener">${esc(x.label)}</a>${Object.keys(x.langs).some((l) => l !== 'es') ? ` <span class="muted">(${Object.entries(x.langs).map(([l, n]) => `${l} ${n}`).join(' · ')})</span>` : ''}` },
     { t: 'Vistas', k: 'views' }, { t: 'Visitas', k: 'visits' },
-  ]);
-  $('#referers').innerHTML = table(w.referers.map((x) => ({ ...x, k: x.k || '(directo o sin procedencia)' })), [
-    { t: 'Desde', k: 'k' }, { t: 'Visitas', k: 'visits' }, { t: 'Vistas', k: 'views' },
   ]);
   $('#countries').innerHTML = table(w.countries, [{ t: 'País', k: 'k' }, { t: 'Visitas', k: 'visits' }, { t: 'Vistas', k: 'views' }]);
   $('#devices').innerHTML = table(w.devices.map((x) => ({ ...x, k: DEVICE[x.k] ?? x.k })), [{ t: 'Dispositivo', k: 'k' }, { t: 'Visitas', k: 'visits' }])

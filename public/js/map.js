@@ -8,7 +8,7 @@ import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml
 import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=12';
 import { layersReset, getSettings, setSettings, fmtDist } from './settings.js?v=3';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
-import { hit } from './hit.js';
+import { hit } from './hit.js?v=2';
 import { abreCapa, cierraCapa } from './atras.js';
 import { engagementHtml } from './engagement.js?v=1';
 import { basinHtml } from './basins.js?v=3';

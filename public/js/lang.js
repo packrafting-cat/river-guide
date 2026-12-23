@@ -1,6 +1,7 @@
 // Cabecera: selector de idioma (enlaza la misma página en los otros idiomas). El menú de hamburguesa está en menu.js.
 import './app-links.js';
 import './menu.js';
+import './origen.js?v=1'; // cuenta la visita y de dónde viene
 import { initMensajes } from './mensajes.js?v=2';
 import { initHeader } from './cabecera.js?v=1';
 import { initWelcome, openWelcome } from './bienvenida.js?v=3';
