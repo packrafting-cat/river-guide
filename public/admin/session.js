@@ -1,6 +1,7 @@
 // Entrada común a todas las páginas de /admin/. Cada página llama a gate('zona', cargar) y usa api() en vez de fetch().
 // La sesión va en una cookie que JavaScript no puede leer: aquí no se guarda ninguna clave.
 import { call, login, supported } from '/js/passkey.js?v=1';
+import { mountBar, paintBar } from './barra.js?v=1';
 
 const OLD = 'rg-fotos-v2'; // donde se guardaba antes la clave compartida (y donde el asistente de fotos guarda lo suyo)
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -12,6 +13,7 @@ export function forgetOldKey() {
   try { const s = JSON.parse(localStorage.getItem(OLD)); delete s.token; localStorage.setItem(OLD, JSON.stringify(s)); } catch { /* nada guardado */ }
 }
 
+const bar = mountBar(); // el menú de la cuenta va en la barra de arriba
 let area = null, onReady = () => {}, started = false, paint = true;
 
 const css = document.createElement('style');
@@ -28,11 +30,14 @@ css.textContent = `
   dialog.rg-menu { width: min(340px, calc(100vw - 32px)); box-sizing: border-box; border: 0; border-radius: 12px; padding: 18px; color: #1d2b33; font: 16px/1.5 system-ui, sans-serif; } .rg-menu p { margin: 0 0 14px; } .rg-menu::backdrop { background: #0b2230aa; }`;
 document.head.append(css);
 
+const logout = async () => { await call('logout', 'POST', {}); location.href = '/admin/'; };
 function status() {
+  if (bar) paintBar({ user: me.user, role: ROLE[me.user?.role], devices: can('accesos') ? 'Accesos y dispositivos' : 'Mis dispositivos', logout });
   const b = document.querySelector('#conn');
   if (!b || !paint) return;
   const u = me.user;
   b.classList.toggle('on', !!u); b.classList.toggle('off', !u);
+  b.style.display = u && bar ? 'none' : ''; // con sesión basta el menú de la barra
   b.textContent = u ? `● ${u.name || 'Emergencia'}` : '○ Sin entrar';
 }
 async function refresh() { Object.assign(me, await call('me')); status(); }
@@ -42,7 +47,7 @@ function card(html) {
   if (!el) {
     // Con la página ya abierta va por encima de todo, también de un formulario a medio rellenar.
     el = document.createElement(started ? 'dialog' : 'section'); el.id = 'rg-in'; el.className = 'rg-in';
-    if (started) { document.body.append(el); el.onclose = () => el.remove(); } else (document.querySelector('main') || document.body).before(el);
+    if (started) { document.body.append(el); el.onclose = () => el.remove(); } else { const main = document.querySelector('main'); if (main) main.before(el); else document.querySelector('header').after(el); }
   }
   el.innerHTML = html;
   if (started && !el.open) el.showModal();
@@ -95,7 +100,7 @@ function menu() {
     <a href="/admin/accesos/">${can('accesos') ? 'Accesos y dispositivos' : 'Mis dispositivos'}</a><button type="button" data-out>Cerrar sesión</button><button type="button" data-x>Seguir aquí</button>`;
   document.body.append(d);
   d.querySelector('[data-x]').onclick = () => d.close();
-  d.querySelector('[data-out]').onclick = async () => { try { await call('logout', 'POST', {}); location.href = '/admin/'; } catch (e) { d.querySelector('p').textContent = e.message; } };
+  d.querySelector('[data-out]').onclick = async () => { try { await logout(); } catch (e) { d.querySelector('p').textContent = e.message; } };
   d.onclose = () => d.remove();
   d.showModal();
 }
@@ -106,6 +111,9 @@ export async function gate(zone, ready, { conn = true } = {}) {
   document.querySelector('#conn')?.addEventListener('click', menu);
   try { await enter(); } catch (e) { card(`<h2>No se ha podido abrir</h2><p>${esc(e.message)}</p><button type="button" class="go">Reintentar</button>`).querySelector('button').onclick = () => location.reload(); }
 }
+
+/** Para las páginas que no piden entrar: solo el menú de la cuenta en la barra. */
+export const showAccount = () => refresh().catch(() => {});
 
 export function relock(note) { me.user = null; me.areas = []; status(); ask(note); }
 
