@@ -39,7 +39,7 @@ import { badgeExtras } from '../../_lib/references.js';
 import { spentBy } from '../../_lib/gifts.js';
 import { settle, awardsOf, catchUp, balance, badgesOf, sectionReader } from '../../_lib/awards.js';
 import { ensureHazards, normalizeHazard, addHazard, publicHazards, hazardList, HAZARD_STATUSES } from '../../_lib/hazards.js';
-import { normalizeDescent, resolveFlow, ensureDescents, nameKey } from '../../_lib/descents.js';
+import { normalizeDescent, withTexts, resolveFlow, ensureDescents, nameKey } from '../../_lib/descents.js';
 import { normalizeLists } from '../../_lib/companion-lists.js';
 import { normalizeProposal, photoProposalPatch, photoKinds, proposalKinds } from '../../_lib/companion-proposals.js';
 
@@ -479,6 +479,17 @@ async function admin(request, env, db, route) {
     const r = await db.prepare('UPDATE hazards SET status = ?, note = ?, updated = ? WHERE id = ? AND status = ?').bind(status, reason(status, note), now(), id, row.status).run();
     if (!r.meta.changes) return json({ error: 'El estado ha cambiado.' }, 409);
     return json({ ok: true, ...await award(request, env, db, 'hazard', id, status), notification: status === 'ok' && row.status === 'open' ? await notifyCommunityAccepted(db, row.cid, 'hazard') : null });
+  }
+  // Corregir los textos de un descenso, p. ej. un comentario escrito en la casilla de obstáculos. No cambia estado ni gotas.
+  const dt = route.match(/^admin\/descent\/(\d+)\/texts$/);
+  if (request.method === 'POST' && dt) {
+    const b = await body(request), id = Number(dt[1]);
+    const row = await db.prepare('SELECT data FROM descents WHERE id=?').bind(id).first();
+    if (!row) return json({ error: 'No encontrado' }, 404);
+    const old = row.data || '{}';
+    const r = await db.prepare("UPDATE descents SET data=?,updated=? WHERE id=? AND COALESCE(data,'{}')=?").bind(JSON.stringify(withTexts(JSON.parse(old), b)), now(), id, old).run();
+    if (!r.meta.changes) return json({ error: 'El descenso ha cambiado. Recarga la página.' }, 409);
+    return json({ ok: true });
   }
   const ds = route.match(/^admin\/descent\/(\d+)$/);
   if (request.method === 'POST' && ds) {
