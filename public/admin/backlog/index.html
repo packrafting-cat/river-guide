@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Backlog · administración · The River Guide</title>
+  <link rel="icon" href="/favicon.ico">
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { font: 15px/1.5 system-ui, sans-serif; margin: 0; background: #f4f6f7; color: #1d2b33; }
+    header { background: #0d4f6c; color: #fff; padding: 12px 20px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    header h1 { font-size: 18px; margin: 0; flex: 1; }
+    header a { color: #cfe8f2; }
+    main { max-width: 860px; margin: 0 auto; padding: 16px 16px 60px; }
+    button { font: inherit; border: 0; border-radius: 6px; padding: 9px 13px; cursor: pointer; background: #e3ebef; color: inherit; }
+    .on, .ok { background: #237045; color: #fff; } .off, .no { background: #b93426; color: #fff; }
+    :focus-visible { outline: 3px solid #19a7a0; outline-offset: 2px; }
+    input, textarea, select { font: inherit; font-size: 16px; width: 100%; padding: 9px 10px; border: 1px solid #9fb0ba; border-radius: 6px; background: #fff; color: inherit; }
+    label { display: block; margin: 0 0 12px; font-weight: 600; } label input, label textarea, label select { font-weight: 400; margin-top: 3px; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; } .bar input { flex: 1 1 200px; width: auto; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .tabs button[aria-pressed="true"] { background: #0d4f6c; color: #fff; }
+    .task { background: #fff; border-left: 5px solid #8aa0ac; border-radius: 6px; padding: 11px 14px; margin-bottom: 8px; }
+    .task.blocked { border-color: #b93426; } .task.doing { border-color: #d99a00; } .task.done { border-color: #237045; }
+    .task h2 { font-size: 16px; margin: 0; overflow-wrap: anywhere; }
+    .task p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 9px; }
+    .foot select { width: auto; padding: 7px 8px; font-size: 16px; } .foot small { color: #52626d; flex: 1 1 150px; }
+    .msg { padding: 9px 13px; border-radius: 6px; background: #dff1ee; margin: 0 0 12px; } .msg.err { background: #fbe3e0; }
+    .empty, .hint { color: #52626d; }
+    .lock { background: #fff; border-radius: 6px; padding: 24px; text-align: center; margin-top: 20px; }
+    dialog { width: min(620px, calc(100vw - 24px)); border: 0; border-radius: 10px; padding: 18px; color: inherit; } dialog::backdrop { background: #0b2230aa; }
+    dialog h2 { margin: 0 0 12px; font-size: 18px; } dialog textarea { min-height: 170px; }
+    .acts { display: flex; flex-wrap: wrap; gap: 8px; } .acts .no { margin-left: auto; }
+  </style>
+</head>
+<body>
+  <header><h1>Backlog · The River Guide</h1><a href="/admin/">← Admin</a><button type="button" id="conn" class="off">○ Sin conectar</button></header>
+  <main>
+    <p id="msg" class="msg" role="status" hidden></p>
+    <div id="lock" class="lock"><p>El backlog es solo para el equipo. Escribe la clave de administración (ADMIN_TOKEN) para verlo.</p><button type="button" id="unlock" class="on">Escribir la clave</button></div>
+    <div id="panel" hidden>
+      <div class="bar"><button type="button" id="new" class="ok">Añadir tarea</button><input type="search" id="q" placeholder="Buscar tareas" aria-label="Buscar tareas"></div>
+      <div class="tabs" id="tabs"></div>
+      <div id="list"></div>
+      <div class="bar" style="margin-top:20px"><button type="button" id="reload">Actualizar</button><button type="button" id="copy">Copiar en Markdown</button><button type="button" id="imp">Importar</button><button type="button" id="me">Tu nombre</button></div>
+    </div>
+  </main>
+  <dialog id="edit" aria-labelledby="et"><form id="ef">
+    <h2 id="et">Tarea</h2><p id="ee" class="msg err" role="alert" hidden></p>
+    <label>Título<input name="title" maxlength="200" required></label>
+    <label>Detalles<textarea name="body" maxlength="8000"></textarea></label>
+    <label>Estado<select name="status"></select></label>
+    <label>Responsable<input name="owner" maxlength="60" list="owners" autocomplete="off"></label><datalist id="owners"></datalist>
+    <div class="acts"><button class="ok">Guardar</button><button type="button" data-close>Cancelar</button><button type="button" id="del" class="no">Borrar</button></div>
+  </form></dialog>
+  <dialog id="import" aria-labelledby="it"><form id="if">
+    <h2 id="it">Importar tareas</h2><p id="ie" class="msg err" role="alert" hidden></p>
+    <p class="hint">Elige un archivo Markdown o pega el texto. Las tareas cuyo título ya está en el backlog no se repiten.</p>
+    <label>Archivo<input type="file" id="file" accept=".md,.txt,text/markdown,text/plain"></label>
+    <label>Texto<textarea id="text" placeholder="- [ ] **Título**: detalles"></textarea></label>
+    <div class="acts"><button class="ok">Importar</button><button type="button" data-close>Cancelar</button></div>
+  </form></dialog>
+  <script type="module" src="/admin/backlog/backlog.js?v=1"></script>
+</body>
+</html>
