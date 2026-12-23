@@ -613,9 +613,9 @@
     "src": "gpx"
   },
   "durationEst": {
-    "min": 17,
-    "max": 24,
-    "text": "17–24 h (varias jornadas)",
-    "basis": "pendiente media de 3,5 m/km y dificultad"
+    "min": 8.5,
+    "max": 12,
+    "text": "8,5–12 h (varias jornadas)",
+    "basis": "pendiente media de 3,6 m/km y dificultad"
   }
 }

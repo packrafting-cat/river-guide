@@ -168,9 +168,9 @@
     "src": "gpx"
   },
   "durationEst": {
-    "min": 6,
-    "max": 8.5,
-    "text": "6–8,5 h",
-    "basis": "pendiente media de 1,8 m/km y dificultad"
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "distancia y dificultad"
   }
 }
