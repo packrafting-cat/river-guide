@@ -200,7 +200,7 @@ function sectionsPage(list, rivers, t, site) {
 
 // 45/42/43 · Pestañas Calendario / Estadísticas y su hoja de estilos propia.
 const STATS_CSS = '<link rel="stylesheet" href="/css/estadisticas.css?v=1">';
-const STATS_TABS = (cur) => `<nav class="me-tabs" aria-label="Calendario y estadísticas"><a href="/calendario/?vista=descensos"${cur === 'calendario' ? ' aria-current="page"' : ''}>📅 Calendario</a><a href="/estadisticas/"${cur === 'estadisticas' ? ' aria-current="page"' : ''}>📊 Estadísticas</a></nav>`;
+const STATS_TABS = (cur) => `<nav class="me-tabs" aria-label="Calendario y estadísticas"><a href="/calendario/?vista=descensos"${cur === 'calendario' ? ' aria-current="page"' : ''}>📅 Calendario</a><a href="/estadisticas/"${cur === 'estadisticas' ? ' aria-current="page"' : ''}>📊 Estadísticas</a><a href="/estadisticas/globales/">🌍 Estadísticas globales</a></nav>`;
 
 /** /estadisticas/ (42 + 43): km personales y estadísticas de los descensos (de /data/calendar.json, columnas «#» y «Km1»). */
 function statsPage(t, site) {
