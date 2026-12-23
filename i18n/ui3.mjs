@@ -1629,4 +1629,5 @@ export default [
   ["~Ver los {n} descensos", "See all {n} descents", "Mostra els {n} descensos", "Voir les {n} descentes", "Vedi le {n} discese"],
   ["Aún no lo hemos bajado.", "We have not paddled it yet.", "Encara no l'hem baixat.", "Nous ne l'avons pas encore descendu.", "Non l'abbiamo ancora disceso."],
   ["No se han podido cargar los descensos. Inténtalo más tarde.", "The descents could not be loaded. Try again later.", "No s'han pogut carregar els descensos. Torna-ho a provar més tard.", "Impossible de charger les descentes. Réessayez plus tard.", "Impossibile caricare le discese. Riprova più tardi."],
+  ["Ver menos", "See less", "Mostra'n menys", "Voir moins", "Vedi meno"],
 ];

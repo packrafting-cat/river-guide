@@ -521,20 +521,41 @@ small.est { font-weight: 500; color: var(--muted); border-bottom: 1px dotted cur
 .fact-go { font: inherit; padding: 0; border: 0; background: none; color: var(--accent-ink); text-decoration: underline; cursor: pointer; }
 
 /* Descensos en la ficha del mapa (los de la página del tramo están en tramo.css) */
-.card-descents .tr-descents { list-style: none; margin: 0; padding: 0; font-size: 14px; }
-.card-descents .tr-descents li { padding: 10px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
-.card-descents .tr-descents li:first-child { padding-top: 0; border-top: 0; }
-.card-descents .tr-d-date { color: var(--ink); font-weight: 600; font-size: 15px; text-decoration: none; }
-.card-descents .tr-d-tag { font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--bg); color: var(--muted); }
-.card-descents .tr-dname { font-weight: 600; }
-.card-descents .tr-dl::after { content: ':'; }
-.card-descents :is(.tr-dfacts, .tr-albums) { display: flex; flex-wrap: wrap; gap: 2px 14px; }
-.card-descents .tr-albums a { font-weight: 600; text-decoration: none; padding: 3px 0; }
-.card-descents .tr-crew { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-.card-descents .cp-chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 2px; border-radius: 999px; background: var(--bg); color: var(--ink); text-decoration: none; font-size: 13px; }
-.card-descents .cp-av { width: 24px; height: 24px; flex: none; border-radius: 50%; object-fit: cover; background: #dfe7eb; }
-.card-descents .cp-ini { display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 11px; color: #0d4f6c; background: #d9ecf4; }
-.card-descents .tr-add { margin-top: 10px; }
+/* Jerarquía por peso y color antes que por tamaño: fecha y caudal en negrita, compañeros en color de texto y el resto en gris. */
+.cd-top { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 12px; margin: 16px 0 4px; }
+.cd-top h3 { margin: 0; }
+.cd-link { font: inherit; font-size: 13px; font-weight: 600; padding: 4px 0; border: 0; background: none; color: var(--accent-ink); cursor: pointer; }
+.cd-link:hover { text-decoration: underline; }
+.card-descents .tr-descents { list-style: none; margin: 0; padding: 0; font-size: 13px; line-height: 1.4; }
+.card-descents .tr-descents li { padding: 1px 0 1px 10px; margin: 0 0 10px; border-left: 3px solid var(--line); overflow-wrap: anywhere; }
+.card-descents .tr-descents li[data-cm] { border-left-color: var(--accent); }
+.card-descents .tr-descents p { margin: 0; line-height: inherit; }
+.cd-head { display: flex; align-items: baseline; gap: 0 8px; }
+.cd-head .tr-d-date { color: var(--ink); font-size: 14px; font-weight: 700; text-decoration: none; }
+.cd-head a.tr-d-date:hover { text-decoration: underline; }
+.cd-head .tr-d-tag { font-size: 11px; font-weight: 600; color: var(--accent-ink); }
+.cd-flow { margin-left: auto; white-space: nowrap; font-size: 14px; font-weight: 700; color: #1d6fa5; }
+[data-theme=dark] .cd-flow { color: #7cc0ea; }
+.card-descents .tr-crew { font-size: 13px; color: var(--ink); font-weight: 500; }
+.card-descents .tr-crew .cp-av, .card-descents li .tr-crew > .muted:first-child { display: none; }
+.card-descents .cp-chip { color: inherit; text-decoration: none; }
+.card-descents .cp-chip:hover { text-decoration: underline; }
+.card-descents .cp-chip:has(+ .cp-chip)::after { content: ', '; }
+.cd-meta, .cd-text { color: var(--muted); font-size: 12.5px; }
+.cd-meta > *:not(:first-child)::before { content: '·'; display: inline-block; margin: 0 5px; font-weight: 400; color: var(--muted); }
+.cd-meta b { font-weight: 600; }
+.cd-meta .tr-dl::after { content: ':'; }
+.cd-meta a { font-weight: 600; text-decoration: none; }
+.cd-head .cd-meta { margin-left: auto; text-align: right; }
+.card-descents .cd-hazard { color: #8a4b00; font-size: 12.5px; }
+[data-theme=dark] .card-descents .cd-hazard { color: #ffc27a; }
+.cd-text, .card-descents li .tr-crew { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.cd-text p { display: inline; }
+.cd-text .tr-dname { font-weight: 600; }
+.cd-text .tr-dl::after { content: ':'; }
+.cd-open .cd-text, .card-descents li.cd-open .tr-crew { display: block; }
+.cd-open .cd-text p { display: block; }
+.card-descents .cd-more { font-size: 12px; padding: 2px 0; }
 
 /* Cuenca: enlace al SAIH de la demarcación y cadena de afluentes (basins.js) */
 .basin-link small { color: inherit; font-size: inherit; font-weight: inherit; }
