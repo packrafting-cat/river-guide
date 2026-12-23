@@ -715,3 +715,21 @@ a.cm-btn { text-decoration: none; }
 
 /* Contenido de otras webs, antes de cargarlo */
 .emb { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; } .emb p { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 0 0 6px; } .emb .btn { min-height: 44px; }
+
+/* Modo oscuro en las páginas de la guía. Van con :root para mandar sobre las hojas que cargan después (guia, tramo, estadisticas…). */
+:root[data-theme=dark] :is(.src-card, .toplist a, .river, .push-cta, .cal-month, .cal-items li, .basin-cards a, .st-goal, .st-table, .st-months, .st-rec) { background: #172a35; }
+:root[data-theme=dark] :is(.az a, .tr-jump a, .sh:not([class*="sh-"]), .mat-bar button) { background: #20394a; color: var(--ink); border-color: #2f4d61; }
+:root[data-theme=dark] .mat-bar button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #04201e; }
+:root[data-theme=dark] :is(.idx-search, .idx-tools select, .cal-head select, .cp-tools input, .cp-tools select) { background: #0f1c24; color: var(--ink); border-color: #3a5361; }
+:root[data-theme=dark] .idx-search input { background: transparent; }
+:root[data-theme=dark] :is(.az-group h2, .cal-mhead, .st .sect h2, .st-rec b, .river-map, .cal-items time) { color: var(--ink); }
+:root[data-theme=dark] :is(.st-table thead th, .country-head:hover, .cal-items li.is-vis) { background: #20394a; }
+:root[data-theme=dark] :is(.st-goal-bar, .st-bar, .st-col) { background: #0f1c24; }
+:root[data-theme=dark] .wa-box { background: #14352a; border-color: #2f6b4c; }
+:root[data-theme=dark] .tr-extra { background: #13242e; }
+:root[data-theme=dark] .tr-others li.cur a { background: #174a48; }
+:root[data-theme=dark] .flow span.good { background: #12403d; color: #8fe3dc; }
+:root[data-theme=dark] .draft-note { color: #ffd28a; }
+:root[data-theme=dark] :is(.pt-desc, .tr-plegend) { color: var(--muted); }
+:root[data-theme=dark] :is(.src-card, .toplist a, .cal-month, .st-table, .st-months, .st-rec) { box-shadow: 0 0 0 1px var(--line); }
+:root[data-theme=dark] .st-table :is(th, td) { border-color: var(--line); }
