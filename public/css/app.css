@@ -636,8 +636,8 @@ a.cm-btn { text-decoration: none; }
 .rm-pin { width: 22px; height: 22px; box-sizing: border-box; border: 3px solid #78909c; border-radius: 6px; background: #fff url(/img/fuentes/rivermap.png) center / 14px no-repeat; box-shadow: 0 1px 3px #0006; }
 .rm-pin.ban::after { content: '⛔'; position: absolute; right: -8px; top: -9px; font-size: 12px; line-height: 1; }
 .rm-pop { font-size: 13.5px; line-height: 1.45; }
-.rm-pop .rm-tag { display: inline-flex; gap: 5px; align-items: center; background: #e6f1f5; color: #12303d; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
-.rm-pop .rm-ban { background: #fdecea; color: #7a1c12; border-left: 4px solid #c62828; padding: 6px 8px; margin: 6px 0; border-radius: 4px; }
+:is(.rm-pop, .rm-note) .rm-tag { display: inline-flex; gap: 5px; align-items: center; background: #e6f1f5; color: #12303d; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+.rm-ban { background: #fdecea; color: #7a1c12; border-left: 4px solid #c62828; padding: 6px 8px; margin: 6px 0; border-radius: 4px; }
 .rm-pop p { margin: 5px 0; }
 /* Avisos de peligro de la ficha */
 .cm-btn[data-danger] { background: #fff4e5; border-color: #d98a1f; color: #6b3d00; }
@@ -653,6 +653,7 @@ a.cm-btn { text-decoration: none; }
 [data-theme=dark] .cm-fix select { background: #0f1c24; color: var(--ink); }
 [data-theme=dark] .cm-btn[data-danger] { background: #3d2a10; border-color: #d98a1f; color: #ffd9a3; }
 @media (max-width: 720px) { .legend .legend-rm { display: none; } }
+.rm-note { margin: 8px 0; font-size: 14px; } .rm-note .rm-tag { text-decoration: none; margin: 0 4px 0 0; }
 
 /* Insignias */
 .bd-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }

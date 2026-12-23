@@ -82,6 +82,12 @@ async function tramo(env, request, sid) {
     const list = r.ok ? await r.json() : [];
     indexCache = { at: Date.now(), map: new Map(list.map((s) => [s.id, s])) };
   }
+  // Tramos importados de RiverMap: van en su propio fichero.
+  if (/^rm-\d+$/.test(sid) && !indexCache.map.has(sid)) {
+    const r = await env.ASSETS.fetch(new URL(`/data/rivermap/${sid}.json`, request.url)).catch(() => null);
+    const d = r?.ok ? await r.json().catch(() => null) : null;
+    if (d?.id === sid) indexCache.map.set(sid, { id: sid, r: d.river, s: d.section, c: d.country });
+  }
   return indexCache.map.get(sid) || null;
 }
 

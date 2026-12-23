@@ -55,7 +55,7 @@ import { applyPoints, project, distKm } from './points.mjs';
 import { fixEndNames } from './alt-points.mjs';
 import { descentInfo, dropCopiedNotes } from './descent-info.mjs';
 import { findIssues } from './sheet-issues.mjs';
-import { riverMapSection, RIVERMAP_SOURCE } from './rivermap-layer.mjs';
+import { asRutas, riverMapSection, RIVERMAP_SOURCE } from './rivermap-layer.mjs';
 import { hasActionsOIDC, ingestPost, waitForIngest } from './ingest-oidc.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -688,7 +688,8 @@ async function main() {
   // Antes de writeAll: /material/ se genera con las páginas índice a partir de material.json.
   if (rows) await writeGear(sections);
   if (rows) await writeExtras(sections);
-  if (rows) { await writeExternalLayers(); await writeRiverMap(rows); }
+  if (rows) await writeExternalLayers();
+  const imported = await riverMapSections(rows);
   await writeAll(sections, prevMeta, sourceModified, metaFile);
   await writeIfChanged(path.join(OUT, 'dashboard-quality.json'), buildDashboardQuality(sections));
   if (Object.keys(rawCoords).length) {
@@ -711,7 +712,7 @@ async function main() {
   } else console.log('Auditoría: hoja sin leer, se conserva la anterior.');
   if (rows) { await writeCalendar(); await writePhotoPicks(); await writeExpeditions(sections); await writeSources(sections, rows); await writeCompanions(sections); await writeSheetIssues(rows, sections); }
 
-  const pages = await buildSitePages(sections, { publicDir: path.join(ROOT, 'public'), cacheDir: CACHE, site: SITE, baseline: '2026-12-16T00:00:00.000Z' });
+  const pages = await buildSitePages(sections, { publicDir: path.join(ROOT, 'public'), cacheDir: CACHE, site: SITE, baseline: '2026-12-16T00:00:00.000Z', imported });
   console.log(`Páginas para compartir actualizadas: ${pages.written}; tramos nuevos: ${pages.fresh.length ? pages.fresh.join(', ') : 'ninguno'}.`);
   const announce = await pendingAnnouncements(sections, CACHE);
   if (announce) console.log(`Avisos pendientes: ${announce.ids.join(', ')}`);
@@ -1273,27 +1274,53 @@ async function writeExternalLayers() {
 
 // ------------------------------------------------ tramos importados de RiverMap (pestaña «RiverMap»)
 /**
- * Tramos validados en /admin/rivermap/ (los escribe en la hoja scripts/apps-script/importar-rivermap.gs). Van en un fichero
- * y una capa propios, con su licencia (ODbL), sin mezclarse con los nuestros. No tienen ficha ni generan avisos.
- * Si un tramo pasa a «Rutas» con su Rivermap UUID, deja de salir aquí.
+ * Tramos validados en /admin/rivermap/ (los pasa a la hoja scripts/apps-script/importar-rivermap.gs). La hoja es la única fuente.
+ * Cada fila con Publicar = s tiene la misma ficha que las nuestras, pero en ficheros aparte (/data/rivermap/, licencia ODbL): no cuentan
+ * en las estadísticas ni en las auditorías y nunca generan avisos. Si un tramo pasa a «Rutas» con su Rivermap UUID y Map = 1, deja de salir aquí.
  */
-async function writeRiverMap(rows) {
-  if (!TOKEN) return;
+async function riverMapSections(rows) {
+  const dir = path.join(OUT, 'rivermap'), tdir = path.join(dir, 'tracks');
+  const ids = async () => (existsSync(dir) ? (await readdir(dir)).filter((f) => /^rm-\d+\.json$/.test(f)) : []);
+  const saved = async () => Promise.all((await ids()).sort().map(async (f) => JSON.parse(await readFile(path.join(dir, f), 'utf8'))));
+  if (!rows || !TOKEN) return saved();
   try {
     const tab = await readTab(TOKEN, 'RiverMap');
-    if (!tab.length) { console.log('RiverMap: pestaña sin crear o vacía; no se cambia nada.'); return; }
+    if (!tab.length) { console.log('RiverMap: pestaña sin crear o vacía; no se cambia nada.'); return saved(); }
     const H = (rows[0] || []).map((h) => clean(h)), iu = H.indexOf('Rivermap UUID'), im = H.indexOf('Map');
     const ours = new Set(iu < 0 ? [] : rows.slice(1).filter((r) => clean(r[im] || '') === '1').map((r) => clean(r[iu] || '').toLowerCase()).filter(Boolean));
     let tracks = {};
     try { tracks = JSON.parse(await readFile(path.join(OUT, 'rivermap-trazados.json'), 'utf8')).paths || {}; } catch { /* sin trazados */ }
-    const seen = new Set();
-    const list = tab.map((r) => riverMapSection(r, tracks)).filter((x) => x && !ours.has(x.uuid) && !seen.has(x.uuid) && seen.add(x.uuid));
-    // «off»: están en la hoja pero no deben salir (Publicar = n o ya son nuestros); el mapa los quita también de lo validado en el panel.
-    const on = new Set(list.map((x) => x.uuid));
-    const off = [...new Set([...tab.map((r) => String(r.UUID || '').toLowerCase()), ...ours])].filter((u) => u && !on.has(u));
-    await writeIfChanged(path.join(OUT, 'rivermap.json'), { source: RIVERMAP_SOURCE, sections: list, off });
-    console.log(`RiverMap: ${list.length} tramos en la capa.`);
-  } catch (e) { console.log(`RiverMap: ${e.message}`); }
+    await mkdir(tdir, { recursive: true });
+    const seen = new Set(), sections = [], layer = [];
+    for (const [i, r] of tab.entries()) {
+      const x = riverMapSection(r, tracks);
+      if (!x || ours.has(x.uuid) || seen.has(x.uuid)) continue;
+      const s = buildSection(asRutas(r), x.id, i + 2);
+      if (!s) continue;
+      seen.add(x.uuid);
+      const line = x.l;
+      Object.assign(s, { source: { sheet: 'RiverMap', row: i + 2 }, author: undefined, countries: null, split: null, profile: null, points: [], rating: null, ratingWW: null, ratingScenery: null, done: false,
+        track: line?.length > 1 ? { km: x.k, matched: true } : null,
+        page: `/rios/${slugify(s.river) || 'rio'}/${[slugify(r.Tramo).slice(0, 60).replace(/-+$/, ''), `rm${x.rm}`].filter(Boolean).join('-')}/`,
+        rivermap: { id: x.rm, type: x.ty, spots: x.sp || null, ban: !!x.ban, indirect: !!x.ind, date: clean(r['Fecha del extracto']) || null } });
+      if (x.ty === 'slalom') s.slalom = true;
+      s.durationEst = estimateDuration(s, null, null);
+      sections.push(s);
+      layer.push({ id: x.id, rm: x.rm, uuid: x.uuid, f: 1, r: s.river, s: s.section, c: s.country, t: 'river', g: s.grade, g0: s.gmin, g1: s.gmax, p: s.start, e: s.end, k: s.km, nr: 1, ...(x.ban ? { ban: 1 } : {}), ...(s.track ? { tr: 1 } : {}) });
+      await writeIfChanged(path.join(dir, `${x.id}.json`), s);
+      const tf = path.join(tdir, `${x.id}.json`);
+      if (s.track) await writeText(tf, JSON.stringify({ id: x.id, km: x.k, matched: true, source: 'OpenStreetMap', coords: line }) + '\n');
+      else if (existsSync(tf)) await unlink(tf);
+    }
+    for (const f of await ids()) if (!sections.some((s) => `${s.id}.json` === f)) { await unlink(path.join(dir, f)); if (existsSync(path.join(tdir, f))) await unlink(path.join(tdir, f)); }
+    await writeText(path.join(OUT, 'rivermap.json'), `{"source":${JSON.stringify(RIVERMAP_SOURCE)},\n"sections":[\n${layer.map((x) => JSON.stringify(x)).join(',\n')}\n]}\n`);
+    console.log(`RiverMap: ${sections.length} fichas (${sections.filter((s) => s.track).length} con trazado).`);
+    return sections;
+  } catch (e) { console.log(`RiverMap: ${e.message}`); return saved(); }
+}
+async function writeText(file, text) {
+  if (existsSync(file) && await readFile(file, 'utf8') === text) return;
+  await writeFile(file, text);
 }
 
 // ------------------------------------------------ fuentes (pestaña «Fuentes»)

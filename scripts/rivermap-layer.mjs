@@ -7,6 +7,27 @@ export const RIVERMAP_SOURCE = {
   attribution: 'RiverMap, con datos de Riverzone y Jonathan Riddell; trazados © colaboradores de OpenStreetMap',
   note: 'Este fichero deriva del extracto ODbL de RiverMap y se ofrece con la misma licencia (ODbL 1.0).',
 };
+/** «Nombre (A - B)» o «A - B» → [A, B]; si no está claro, vacío. */
+export function endsOf(section) {
+  const t = String(section || '').match(/\(([^()]+)\)\s*$/)?.[1] || String(section || '');
+  const p = t.split(/\s+[-–]\s+/).map((x) => x.trim()).filter(Boolean);
+  return p.length === 2 ? p : ['', ''];
+}
+/** Texto que genera el panel al importar: la ficha ya lo dice con sus propios avisos, así que ahí no se repite. */
+const AUTO = [/⚠️ Posible prohibición:.*?navegarlo\.\s*/, /Tramo importado de RiverMap: Packrafting\.cat aún no lo ha bajado ni comprobado\.\s*/, /El medidor de referencia es indirecto: está lejos del tramo o en otro río\.\s*/];
+export const ownText = (d) => AUTO.reduce((t, re) => t.replace(re, ''), String(d || '')).trim();
+
+/** Fila de la pestaña «RiverMap» con los nombres de columna de «Rutas»: así su ficha sale del mismo código que las nuestras. */
+export function asRutas(r) {
+  const [a, b] = endsOf(r.Tramo), u = r.Unidades ? (v) => v || '' : () => ''; // sin unidades no se publica ningún número
+  const m = {
+    'Río': r['Río'], Tramo: r.Tramo || 'Tramo sin nombre', 'País': r['País'], Inicio: a, Fin: b, km: r.Km,
+    Latitud_inicio: r.Latitud, Longitud_inicio: r.Longitud, LatitudFin: r.LatitudFin, LongitudFin: r.LongitudFin,
+    'Rivermap Level': r.Dificultad, 'Rivermap Min': u(r['Mín']), Good: u(r.Medio), 'Rivermap Good Min': u(r['Bueno mín']), 'Rivermap Good Max': u(r['Bueno máx']), 'Rivermap Max': u(r['Máx']), 'Rivermap Units': r.Unidades,
+    riverMapUrl: `https://rivermap.org/map/?inf=${r.ID}`, custom_excerpt: ownText(r['Descripción']), Map: '1',
+  };
+  return (k) => m[k] || '';
+}
 const n = (v) => { const t = String(v ?? '').trim().replace(',', '.'); return t !== '' && Number.isFinite(Number(t)) ? Number(t) : null; };
 const yes = (v) => /^(s|si|sí|x|1|true)$/i.test(String(v ?? '').trim());
 

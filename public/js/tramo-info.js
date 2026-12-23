@@ -304,3 +304,15 @@ export function topoHtml(t, s) {
   return `📘 <b>Disponible</b>${t.name ? ` <small>«${esc(t.name)}»</small>` : ''} · ${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">Ver topo ↗</a> · ` : ''}<a href="${TOPOS_DIRK.order}" target="_blank" rel="noopener">Pídelo ↗</a> <small>(donativo para Packrafting.cat · <a href="${TOPOS_DIRK.info}">qué son</a>)</small>`;
 }
 
+
+/** Distintivo de los tramos importados de RiverMap y, si lo señalan como prohibido, su aviso. */
+export function riverMapNote(s) {
+  const r = s.rivermap;
+  if (!r) return '';
+  const e = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const kind = { slalom: 'Canal de eslalon', playspot: 'Punto de juego', drop: 'Salto' }[r.type];
+  const spots = r.spots && `<span>Pasos concretos:</span> ${e(String(r.spots).replace(/^\(+|\)+$/g, ''))}`;
+  return `<p class="rm-note"><a class="rm-tag" href="https://rivermap.org/map/?inf=${Number(r.id)}" target="_blank" rel="noopener"><img class="rm-ico" src="/img/fuentes/rivermap.png" alt="" width="14" height="14"> <span>Tramo de RiverMap</span> ↗</a>${kind ? ` <span>${kind}</span>` : ''}${spots ? ` ${spots}` : ''}</p>${r.ban
+    ? '<div class="rm-ban"><b>⛔ Posible prohibición.</b> <span>RiverMap señala este tramo como prohibido o ilegal. Comprueba la normativa vigente antes de ir: puede no estar permitido navegarlo.</span></div>' : ''}${r.indirect
+    ? '<p class="note">El medidor de referencia de RiverMap es indirecto: está lejos del tramo o en otro río.</p>' : ''}`;
+}

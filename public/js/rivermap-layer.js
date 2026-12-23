@@ -32,8 +32,9 @@ export function popupHtml(s, source) {
 let paths = null;
 const trackOf = async (uuid) => { paths ||= fetch('/data/rivermap-trazados.json').then((r) => r.json()).then((j) => j.paths || {}).catch(() => ({})); return (await paths)[uuid]; };
 /** Marcador cuadrado con el icono de RiverMap; al abrirlo se dibuja su trazado en la capa. */
-export function riverMapMarker(L, s, { source, layer }) {
+export function riverMapMarker(L, s, { source, layer, open }) {
   const m = L.marker(s.p, { icon: L.divIcon({ className: '', html: `<div class="rm-pin${s.ban ? ' ban' : ''}" style="border-color:${colorFor(s)}"></div>`, iconSize: [22, 22] }), title: `${s.r} · ${s.s} (RiverMap)`, alt: `RiverMap: ${s.r}` });
+  if (s.f) return m.on('click', () => open(s.id)); // con ficha: la misma que las nuestras
   m.bindPopup(() => popupHtml(s, source), { maxWidth: 300, maxHeight: Math.max(220, innerHeight - 330), autoPanPaddingTopLeft: [10, 125], autoPanPaddingBottomRight: [10, 60] });
   let line = null;
   m.on('popupopen', async () => {

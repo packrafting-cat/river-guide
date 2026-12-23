@@ -67,10 +67,10 @@ export function communityBar(d) {
     <button type="button" class="cm-btn${go ? ' is-on' : ''}" data-go aria-pressed="${go}" title="Guardar en tu lista de ríos donde quieres ir (en este navegador)">${goLabel(go)}</button>
     <button type="button" class="cm-btn" data-follow aria-pressed="false" title="Recibir un aviso cuando este tramo cambie">🔔 <span>Seguir</span></button>
     ${flowWatchable(d) ? `<button type="button" class="cm-btn" data-flowalert aria-pressed="false" title="Recibir un aviso cuando el caudal entre en su punto (nivel ideal según la fuente del rango)">🌊 <span>Aviso de caudal</span></button>` : ''}
-    <a class="cm-btn" href="/editar/?t=${encodeURIComponent(d.id)}" title="Corrige o completa la ficha directamente sobre ella">✏️ <span>Editar la ficha</span></a>
+    ${/^rm-/.test(d.id) ? '' : `<a class="cm-btn" href="/editar/?t=${encodeURIComponent(d.id)}" title="Corrige o completa la ficha directamente sobre ella">✏️ <span>Editar la ficha</span></a>`}
     <button type="button" class="cm-btn" data-fix title="¿Algo no cuadra? Propón una corrección">✎ <span>Proponer corrección</span></button>
     <button type="button" class="cm-btn" data-danger title="¿Has visto un árbol cruzado u otro peligro? Avisa a los demás">⚠️ <span>Avisar de un peligro</span></button>
-    ${published(d) ? '' : `<button type="button" class="cm-btn" data-want aria-pressed="false" title="Vota para que escribamos antes el artículo de este tramo">♥ <span>Quiero el artículo</span> <b class="cm-n"></b></button>`}
+    ${published(d) || /^rm-/.test(d.id) ? '' : `<button type="button" class="cm-btn" data-want aria-pressed="false" title="Vota para que escribamos antes el artículo de este tramo">♥ <span>Quiero el artículo</span> <b class="cm-n"></b></button>`}
   </div>`;
 }
 
