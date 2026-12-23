@@ -85,6 +85,8 @@ Pruebas: `node --test scripts/auth.test.mjs`.
 
 `scripts/flow-ranges.mjs` decide si cada rango es caudal (m³/s) o nivel. Usa la unidad de la celda (`0,6m`, `40cm`, `25 m³/s`), la de la columna «Rivermap Units» o la del extracto de RiverMap. Si whitewater.guide o RiverApp no la dicen, se comparan con las demás fuentes de la fila, y si no se puede saber **no se usan**: el registro de la sincronización los lista. Para activarlos, escribe la unidad en una de las celdas. El rango de Packrafting.cat (columnas «Caudal Min/Max» y «Caudal Ideal Min/Max») manda en la ficha, el mapa y los avisos si tiene mínimo, ideal y máximo; las demás fuentes se pueden elegir en la ficha. Pruebas: `node --test scripts/flow-ranges.test.mjs`.
 
+**Medidor de cada rango**: un rango solo vale en su medidor. `scripts/rivermap-stations.json` dice qué estación usa cada rango de RiverMap y `scripts/range-gauge.mjs` la pone delante de la de la hoja, que sigue visible sin color. Si no se puede leer, el rango no se usa. El registro de la sincronización lista los cambios y los que faltan por comprobar: para añadir uno, abre `https://graph.rivermap.org/calibration/<UUID>` y copia su estación. Pruebas: `node --test scripts/range-gauge.test.mjs`.
+
 ## Resumen diario de lo pendiente
 
 Una vez al día, desde las 8 de Madrid, los dispositivos con «Avisos en este dispositivo» activado en `/admin/comunidad/` reciben cuántas cosas esperan revisión y desde cuándo. Si no hay nada, no se envía. Lo decide `functions/_lib/digest.js` cuando alguien llama a `POST /api/push/digest`: lo hacen `flow-collect.yml`, `sync-data.yml` y el Worker `flow-cron`. Sin el Worker activado, la hora depende de GitHub y puede retrasarse. Pruebas: `node --test scripts/digest.test.mjs`.

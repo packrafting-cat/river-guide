@@ -93,7 +93,7 @@ export function gaugeStations(cell, label) {
 }
 // Nombre de las estaciones del Sava, para distinguirlas en el desplegable cuando un tramo tiene más de una.
 const VODA_BA = {
-  2010: 'HS Martin Brod', 2020: 'HS Kulen Vakuf', 2060: 'HS Bosanska Otoka', 2110: 'HS Drvar', 2120: 'HS Rmanj Manastir',
+  2010: 'HS Martin Brod', 2020: 'HS Kulen Vakuf', 2031: 'HS Bihać', 2060: 'HS Bosanska Otoka', 2110: 'HS Drvar', 2120: 'HS Rmanj Manastir',
   2310: 'HS Ključ', 2320: 'HS Sanski Most', 3020: 'HS Daljan', 4220: 'HS Visoko (Fojnica)', 4410: 'HS Olovo', 4411: 'HS Bioštica',
   4420: 'HS Maoča', 5010: 'HS Goražde', 5101: 'HS Prača', 9017: 'HS Hrustovo', 9018: 'HS Sanica',
 };

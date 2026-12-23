@@ -56,6 +56,7 @@ import { fixEndNames } from './alt-points.mjs';
 import { descentInfo, dropCopiedNotes } from './descent-info.mjs';
 import { findIssues } from './sheet-issues.mjs';
 import { flowRanges } from './flow-ranges.mjs';
+import { matchRangeGauge } from './range-gauge.mjs';
 import { asRutas, riverMapSection, RIVERMAP_SOURCE } from './rivermap-layer.mjs';
 import { computedTracks, writeRiverMapTracksLayer } from './rivermap-cauces.mjs';
 import { hasActionsOIDC, ingestPost, waitForIngest } from './ingest-oidc.mjs';
@@ -67,8 +68,12 @@ const TRACKS = path.join(OUT, 'tracks');
 const CACHE = path.join(ROOT, 'data-cache');
 // Resultados de las auditorías externas (scripts/external, Action «Auditorías externas»).
 /** Unidad de los rangos de RiverMap según su extracto oficial, para las filas en que la hoja no la dice. */
-const RM_UNITS = new Map((() => { try { return JSON.parse(readFileSync(path.join(ROOT, 'public', 'data', 'rivermap-candidatos.json'), 'utf8')).sections; } catch { return []; } })()
-  .filter((x) => x.flow?.units).map((x) => [String(x.id), x.flow.units]));
+const RM_SECTIONS = (() => { try { return JSON.parse(readFileSync(path.join(ROOT, 'public', 'data', 'rivermap-candidatos.json'), 'utf8')).sections; } catch { return []; } })();
+const RM_UNITS = new Map(RM_SECTIONS.filter((x) => x.flow?.units).map((x) => [String(x.id), x.flow.units]));
+/** Medidor de cada rango de RiverMap: tramo → UUID de la estación → nombre y página oficial (scripts/range-gauge.mjs). */
+const RM_STATION = new Map(RM_SECTIONS.filter((x) => x.station).map((x) => [String(x.id), x.station]));
+const RM_GAUGES = JSON.parse(readFileSync(path.join(ROOT, 'scripts', 'rivermap-stations.json'), 'utf8')).estaciones;
+const GAUGE_LOG = [];
 /** Tramos con rangos de whitewater.guide o RiverApp que no se usan porque no se sabe su unidad. */
 const DOUBTFUL = [];
 const readExt = (f) => { try { return JSON.parse(readFileSync(path.join(CACHE, 'external', f), 'utf8')); } catch { return null; } };
@@ -371,8 +376,9 @@ function buildSection(get, id, sourceRow) {
   };
   // Rangos de navegación por fuente (estado del tramo según el caudal actual). Cada uno en su magnitud:
   // caudal (q, m³/s) o nivel (h, m). min = mínimo navegable · ideal = [gmin, gmax] · max = máximo recomendado.
+  const rmId = clean(get('Rivermap ID')) || String(get('riverMapUrl') || '').match(/[?&]inf=(\d+)/)?.[1] || '';
   const { ranges, units, doubtful } = flowRanges({
-    rmUnits: RM_UNITS.get(clean(get('Rivermap ID'))) || RM_UNITS.get(String(get('riverMapUrl') || '').match(/[?&]inf=(\d+)/)?.[1]),
+    rmUnits: RM_UNITS.get(rmId),
     rivermap: [get('Rivermap Min'), clean(get('Rivermap Good Min')) && clean(get('Rivermap Good Max')) ? `${get('Rivermap Good Min')}-${get('Rivermap Good Max')}` : get('Good'), get('Rivermap Max'), rmUnits],
     ww: [get('min'), get('opt'), get('max')],
     riverapp: [get('Low'), get('Med'), get('High')],
@@ -396,6 +402,10 @@ function buildSection(get, id, sourceRow) {
     flow.ranges = flow.ranges.filter((x) => x.on === 'q' || x.src === 'Packrafting.cat'); // el nuestro se pone para el medidor en directo
     if (!flow.ranges.length) delete flow.ranges;
   }
+  const rmStation = RM_STATION.get(rmId) || clean(get('Rivermap Station UUID'));
+  const matched = matchRangeGauge(flow, RM_GAUGES[rmStation]);
+  if (matched && matched !== 'mismo') GAUGE_LOG.push(`${river} · ${section}: ${matched === 'cambiado' ? `se lee ${RM_GAUGES[rmStation].name}, el medidor de su rango` : `rango sin usar, es de ${RM_GAUGES[rmStation].name}`}`);
+  else if (!matched && flow.ranges?.some((x) => x.src === 'Rivermap') && flow.stations?.some((x) => x.api)) GAUGE_LOG.push(`${river} · ${section}: medidor de su rango sin comprobar`);
 
   return {
     id,
@@ -679,6 +689,7 @@ async function main() {
   if (gaugeSuggest && acaSuggest.length) gaugeSuggest.push(...acaSuggest);
   const arsoSuggest = await suggestArsoGauges(sections, path.join(CACHE, 'arso-stations.json')).catch((e) => { console.warn(`Sugerencias de medidores ARSO: ${e.message}`); return []; });
   if (gaugeSuggest && arsoSuggest.length) gaugeSuggest.push(...arsoSuggest);
+  if (GAUGE_LOG.length) console.log(`Medidores de los rangos de RiverMap (${GAUGE_LOG.length}):\n - ${GAUGE_LOG.join('\n - ')}`);
   if (DOUBTFUL.length) console.log(`Rangos de caudal sin unidad clara, que no se usan (${DOUBTFUL.length}):\n - ${DOUBTFUL.join('\n - ')}`);
   // Sin leer la hoja no hay valores originales ni sitios de Google Maps (J/K): se conserva la auditoría anterior.
   if (Object.keys(rawCoords).length || !existsSync(path.join(OUT, 'auditoria.json'))) {
