@@ -3,6 +3,7 @@
  * cada petición necesita la zona «backlog» (_lib/auth.js). Datos en D1 (tabla backlog).
  *
  *   GET    /api/backlog         → { tasks: [{ id, title, body, status, owner, by, created, updated, rev }] }
+ *   GET    /api/backlog/md      → todo el backlog en texto Markdown, para leerlo con una IA
  *   POST   /api/backlog         → crea { title, body?, status?, owner?, by? }
  *   POST   /api/backlog/import  → { text, by? } en Markdown; no repite títulos que ya están
  *   PUT    /api/backlog/<id>    → cambia los campos enviados; «rev» es la versión leída (409 si otra persona la cambió)
@@ -10,6 +11,7 @@
  */
 import { deny, whoami } from '../../_lib/auth.js';
 import { parseBacklog } from '../../_lib/backlog-import.js';
+import { toMarkdown } from '../../../public/admin/backlog/markdown.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
@@ -32,8 +34,9 @@ export async function onRequest({ request, env, params }) {
   const m = request.method;
   const get = (id) => db.prepare('SELECT * FROM backlog WHERE id = ?').bind(id).first();
   if (path.length > 1) return json({ error: 'no existe' }, 404);
-  if (m === 'GET' && !key) {
+  if (m === 'GET' && (!key || key === 'md')) {
     const { results } = await db.prepare('SELECT * FROM backlog ORDER BY id').all();
+    if (key === 'md') return new Response(toMarkdown(results), { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
     return json({ tasks: results });
   }
 

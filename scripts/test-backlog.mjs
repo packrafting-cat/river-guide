@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { onRequest } from '../functions/api/backlog/[[path]].js';
 import { parseBacklog } from '../functions/_lib/backlog-import.js';
+import { toHtml } from '../public/admin/backlog/markdown.js';
 
 function d1() {
   const sql = new DatabaseSync(':memory:');
@@ -52,4 +53,18 @@ test('importar Markdown sin repetir', async () => {
   assert.deepEqual((await call(e, 'POST', 'import', { text })).j, { added: 4, skipped: 0 });
   assert.deepEqual((await call(e, 'POST', 'import', { text })).j, { added: 0, skipped: 4 });
   assert.equal((await call(e, 'POST', 'import', { text: 'nada' })).s, 400);
+});
+
+test('documento Markdown: se lee con acceso, se puede reimportar igual y no deja pasar HTML', async () => {
+  const e = env();
+  const tasks = [['Uno', 'falta `CLAVE_X`', 'blocked'], ['Dos', '- a\n- b\n**Luego**\n1. c', 'todo'], ['Tres', '', 'doing'], ['Cuatro <img src=x onerror=1>', 'ver https://a.es/x, y [b](https://b.es)', 'done']];
+  for (const [title, body, status] of tasks) await call(e, 'POST', '', { title, body, status });
+  const get = (tok) => onRequest({ env: e, params: { path: ['md'] }, request: new Request('https://t.example/api/backlog/md', { headers: tok ? { authorization: `Bearer ${tok}` } : {} }) });
+  assert.equal((await get('')).status, 401);
+  const r = await get('secreto-de-prueba'), md = await r.text();
+  assert.match(r.headers.get('content-type'), /^text\/plain/); assert.equal(r.headers.get('cache-control'), 'no-store');
+  assert.deepEqual(parseBacklog(md).map((t) => [t.title, t.body, t.status]), [tasks[0], tasks[2], tasks[1], tasks[3]]);
+  const html = toHtml(md);
+  assert.ok(!html.includes('<img')); assert.match(html, /<ul><li>a<\/li><li>b<\/li><\/ul><p><b>Luego<\/b><\/p><ol><li>c<\/li><\/ol>/);
+  assert.match(html, /<a href="https:\/\/a\.es\/x"[^>]*>https:\/\/a\.es\/x<\/a>,/);
 });
