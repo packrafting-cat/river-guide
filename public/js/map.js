@@ -11,7 +11,7 @@ import { communityBar, communityBlock, supportBlock, bindCommunity } from './com
 import { hit } from './hit.js';
 import { engagementHtml } from './engagement.js?v=1';
 import { basinHtml } from './basins.js?v=2';
-import { riverMapMarker, searchKey } from './rivermap-layer.js?v=4';
+import { riverMapMarker, searchKey } from './rivermap-layer.js?v=5';
 import { placePath, countryList, regionIsCountry } from './places.js';
 import { FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=5';
 
@@ -95,12 +95,48 @@ const Locate = L.Control.extend({
 new Locate().addTo(map);
 map.on('locationfound', (e) => L.circleMarker(e.latlng, { radius: 7, color: '#fff', weight: 2, fillColor: '#1a73e8', fillOpacity: 1 }).addTo(map));
 
+// Lienzo (canvas) único para los puntos y los trazados: con miles de elementos SVG o HTML, cada zoom y cada
+// desplazamiento se nota. Tiene que ser uno solo: dos lienzos superpuestos se taparían los clics.
+map.createPane('lienzo').style.zIndex = 390;
+const CANVAS = { pane: 'lienzo', renderer: L.canvas({ pane: 'lienzo', padding: 0.1, tolerance: matchMedia('(pointer: coarse)').matches ? 10 : 3 }) };
+/** Línea que solo se proyecta cuando está a la vista: Leaflet recalcula todas en cada zoom, y son más de 2.000. */
+let view = null;
+const viewBounds = () => { if (!view) { view = map.getBounds().pad(0.3); queueMicrotask(() => { view = null; }); } return view; }; // una vez por repintado
+const Line = L.Polyline.extend({
+  _reset() { this._stale = true; this._update(); },
+  _update() {
+    if (!this._map) return;
+    if (this._stale) {
+      if (!viewBounds().intersects(this.getBounds())) { this._parts = []; this._pxBounds = null; return; }
+      // De lejos (hasta el zoom 7, unos 850 m por píxel) basta un trazo con error de menos de 400 m: no se distingue y cuesta mucho menos.
+      const full = this._latlngs;
+      if (this._map.getZoom() <= 7) this._latlngs = this._far ||= L.LineUtil.simplify(full.map((ll) => Object.assign(L.point(ll.lng * 0.7, ll.lat), { ll })), 0.0035).map((p) => p.ll);
+      this._project(); this._stale = false;
+      this._latlngs = full;
+    }
+    L.Polyline.prototype._update.call(this);
+  },
+});
+/** Deja en el mapa justo las líneas de `want` (id → línea), sin tocar las que ya están. Devuelve si ha añadido alguna. */
+function syncLines(lines, want) {
+  let added = false;
+  for (const [id, line] of lines) if (!want.has(id) && map.hasLayer(line)) map.removeLayer(line);
+  for (const id of want) if (!map.hasLayer(lines.get(id))) { map.addLayer(lines.get(id)); added = true; }
+  return added;
+}
+/** Orden en el lienzo, de abajo arriba: cauces de RiverMap, trazados propios, caudal y puntos. */
+function arrangeLines() {
+  flowLayer.eachLayer((l) => l.bringToBack());
+  for (const lines of [trackLines, rmLines]) for (const l of lines.values()) if (map.hasLayer(l)) l.bringToBack();
+}
+
 // Puntos de inicio. Con «Agrupar» activado (ajuste guardado en el navegador), cuando el mapa está alejado
 // los tramos muy cercanos se juntan en un círculo con el número de tramos; si no, se ven todos los puntos.
 let clusterOn = SET.cluster !== false;
 const cluster = L.markerClusterGroup({
   showCoverageOnHover: false,
-  maxClusterRadius: 45,
+  animate: false, // con más de 2.000 tramos, la animación de los círculos frenaba cada zoom
+  maxClusterRadius: 60,
   disableClusteringAtZoom: 11,
   iconCreateFunction: (c) => {
     const n = c.getChildCount();
@@ -113,11 +149,16 @@ const plainPoints = L.layerGroup();
 // «pointsLayer» dice si se ven los puntos (de las dos fuentes) y «riverMapLayer», si se incluyen los tramos de RiverMap.
 const pointsLayer = L.layerGroup();
 const sharedPoints = L.layerGroup([clusterOn ? cluster : plainPoints]).addTo(map);
+let shown = [];
 function fillPoints(list, rm = []) {
-  cluster.clearLayers();
-  plainPoints.clearLayers();
   // Sin «Puntos de inicio» no sale ninguno, sea de la fuente que sea: quedan los trazados, que también abren la ficha.
   const ms = map.hasLayer(pointsLayer) ? list.map((s) => markers.get(s.id)).filter(Boolean).concat(rm.map((s) => s.m)) : [];
+  // Si son los mismos que ya se ven (p. ej. al cambiar otra capa), no se rehace nada.
+  const target = clusterOn ? cluster : plainPoints;
+  if (shown.target === target && shown.length === ms.length && ms.every((m, i) => m === shown[i])) return;
+  shown = ms; shown.target = target;
+  cluster.clearLayers();
+  plainPoints.clearLayers();
   if (clusterOn) cluster.addLayers(ms); else ms.forEach((m) => plainPoints.addLayer(m));
 }
 /** Activa o desactiva la agrupación al momento y guarda la preferencia para las próximas visitas. */
@@ -140,7 +181,7 @@ let tracksData = null;
 const trackLines = new Map();
 const returnLines = new Map();
 function trackLine(s, t) {
-  const line = L.polyline(t.c, { color: colorFor(s), weight: 4, opacity: s.ok ? 0.9 : 0.55, dashArray: t.g ? null : '7 6' });
+  const line = new Line(t.c, { ...CANVAS, color: colorFor(s), weight: 4, opacity: s.ok ? 0.9 : 0.55, dashArray: t.g ? null : '7 6' });
   const kind = t.g ? 'Track GPS' : 'Por el cauce (OpenStreetMap)';
   line.bindTooltip(`<b>${esc(s.r)}</b><br>${esc(s.s)}${s.g ? ` · ${esc(s.g)}` : ''}<br><small>${t.v ? `${kind} · ↻ ruta circular: solo el tramo por el río` : kind}</small>`, { sticky: true });
   line.on('click', () => openTramo(s.id));
@@ -161,14 +202,11 @@ function ensureTracksData() {
   tracksLoading ||= fetch('/data/tracks-all.json').then((r) => r.json()).catch(() => ({})).then((d) => (tracksData = d));
   return tracksLoading;
 }
-// Cauces de RiverMap (unos 1.700): fichero aparte (ODbL), que solo se pide con las dos capas activas. Se dibujan en un
-// lienzo (canvas) debajo de los nuestros, porque tantas líneas SVG frenarían el móvil, y solo se tocan los que cambian.
-map.createPane('rmTracks').style.zIndex = 390;
-const rmCanvas = L.canvas({ pane: 'rmTracks', padding: 0.2, tolerance: matchMedia('(pointer: coarse)').matches ? 10 : 4 });
+// Cauces de RiverMap (unos 1.700): fichero aparte (ODbL), que solo se pide con las dos capas activas.
 const rmLines = new Map();
 let rmTracksData = null, rmTracksLoading = null;
 function rmTrackLine(s, c) {
-  return L.polyline(c, { renderer: rmCanvas, pane: 'rmTracks', color: colorFor(s), weight: 3.5, opacity: 0.8 })
+  return new Line(c, { ...CANVAS, color: colorFor(s), weight: 3.5, opacity: 0.8 })
     .bindTooltip(`<b>${esc(s.r)}</b><br>${esc(s.s)}${s.g ? ` · ${esc(s.g)}` : ''}${s.ban ? '<br>⛔ Posible prohibición: ver ficha' : ''}<br><small>Por el cauce (RiverMap y OpenStreetMap)</small>`, { sticky: true })
     .on('click', () => openTramo(s.id));
 }
@@ -178,28 +216,22 @@ function renderRmTracks() {
     rmTracksLoading ||= fetch('/data/rivermap/trazados-mapa.json').then((r) => r.json()).then((j) => j.tracks || {}).catch(() => ({})).then((d) => { rmTracksData = d; renderRmTracks(); });
     return;
   }
-  const want = new Map(on ? rmFiltered().filter((s) => s.f && rmTracksData[s.id]).map((s) => [s.id, s]) : []);
-  for (const [id, line] of rmLines) if (!want.has(id) && map.hasLayer(line)) map.removeLayer(line);
-  for (const [id, s] of want) {
-    if (!rmLines.has(id)) rmLines.set(id, rmTrackLine(s, rmTracksData[id]));
-    if (!map.hasLayer(rmLines.get(id))) map.addLayer(rmLines.get(id));
-  }
+  const list = on ? rmFiltered().filter((s) => s.f && rmTracksData[s.id]) : [];
+  for (const s of list) if (!rmLines.has(s.id)) rmLines.set(s.id, rmTrackLine(s, rmTracksData[s.id]));
+  if (syncLines(rmLines, new Set(list.map((s) => s.id)))) arrangeLines();
 }
 function renderTracks(list) {
   renderRmTracks();
   if (!tracksData) return;
   const showTracks = map.hasLayer(tracksLayer), showReturns = map.hasLayer(returnsLayer);
-  tracksLayer.clearLayers();
+  const own = showTracks ? list.filter((s) => tracksData[s.id]) : [];
+  for (const s of own) if (!trackLines.has(s.id)) trackLines.set(s.id, trackLine(s, tracksData[s.id]));
+  if (syncLines(trackLines, new Set(own.map((s) => s.id)))) arrangeLines();
   returnsLayer.clearLayers();
-  if (!showTracks && !showReturns) return;
+  if (!showReturns) return;
   for (const s of list) {
     const t = tracksData[s.id];
-    if (!t) continue;
-    if (showTracks) {
-      if (!trackLines.has(s.id)) trackLines.set(s.id, trackLine(s, t));
-      tracksLayer.addLayer(trackLines.get(s.id));
-    }
-    if (showReturns && t.v) {
+    if (t?.v) {
       if (!returnLines.has(s.id)) returnLines.set(s.id, returnLine(s, t));
       returnsLayer.addLayer(returnLines.get(s.id));
     }
@@ -216,10 +248,11 @@ function renderFlow(list) {
   items.sort((a, b) => noData(b.l) - noData(a.l));
   for (const { s, l } of items) {
     const grey = noData(l);
-    L.polyline(tracksData[s.id].c, { color: flowInfo(l).color, weight: grey ? 3.5 : 5.5, opacity: grey ? 0.8 : 0.95, dashArray: grey ? '5 6' : null })
+    new Line(tracksData[s.id].c, { ...CANVAS, color: flowInfo(l).color, weight: grey ? 3.5 : 5.5, opacity: grey ? 0.8 : 0.95, dashArray: grey ? '5 6' : null })
       .bindTooltip(() => `<b>${esc(s.r)}</b><br>${esc(s.s)}${s.g ? ` · ${esc(s.g)}` : ''}${flowTipHtml(s)}`, { sticky: true })
       .on('click', () => openTramo(s.id)).addTo(flowLayer);
   }
+  arrangeLines();
 }
 /** Niveles nuevos: se repinta la capa y, si hay filtro de caudal, también los puntos. */
 const onLevels = () => (state.flow.size ? render() : renderFlow(filtered()));
@@ -252,7 +285,7 @@ async function ensureRiverMap() {
   const file = await get('/data/rivermap.json'), fresh = file?.sections?.length ? null : await get('/api/rivermap/capa');
   const d = { source: file?.source || fresh?.source };
   rmLinks = fresh?.links || {}; // tramos nuestros enlazados con RiverMap en el panel: su ficha lo cita como fuente
-  rmAll = [...(file?.sections || []), ...(fresh?.sections || [])].map((s) => ({ ...s, _q: searchKey(s), m: riverMapMarker(L, s, { source: d.source, layer: rmTracks, open: openTramo }) }));
+  rmAll = [...(file?.sections || []), ...(fresh?.sections || [])].map((s) => ({ ...s, _q: searchKey(s), m: riverMapMarker(L, s, { source: d.source, layer: rmTracks, open: openTramo, canvas: CANVAS }) }));
 }
 /** Filtros que tienen sentido para RiverMap. Los de datos propios (artículo, valoración, región…) los dejan fuera. */
 function rmFiltered() {
@@ -373,8 +406,8 @@ async function openTramo(id) {
 function markerFor(s) {
   // Tramo de guía aún no realizado: anillo del color de la dificultad con el centro blanco.
   const m = L.circleMarker(s.p, s.nr
-    ? { radius: 7, weight: 3.5, color: colorFor(s), fillColor: '#fff', fillOpacity: s.ok ? 0.95 : 0.6, dashArray: s.ok ? null : '3 3' }
-    : { radius: 8, weight: 2, color: '#fff', fillColor: colorFor(s), fillOpacity: s.ok ? 0.95 : 0.55, dashArray: s.ok ? null : '2 3' });
+    ? { ...CANVAS, radius: 7, weight: 3.5, color: colorFor(s), fillColor: '#fff', fillOpacity: s.ok ? 0.95 : 0.6, dashArray: s.ok ? null : '3 3' }
+    : { ...CANVAS, radius: 8, weight: 2, color: '#fff', fillColor: colorFor(s), fillOpacity: s.ok ? 0.95 : 0.55, dashArray: s.ok ? null : '2 3' });
   m.bindTooltip(`<b>${esc(s.r)}</b><br>${esc(s.s)}${s.g ? ` · ${esc(s.g)}` : ''}${s.nr ? '<br>🧭 Tramo de guía: aún no lo hemos bajado' : ''}${s.va ? `<br>↔ ${s.va} ${s.va === 1 ? 'variante' : 'variantes'}` : ''}${s.hz ? '<br>⚠️ Rápidos y peligros: ver ficha' : ''}`, { direction: 'top', offset: [0, -6] });
   m.on('click', () => openTramo(s.id));
   return m;

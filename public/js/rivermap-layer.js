@@ -34,8 +34,10 @@ const trackOf = async (uuid) => { paths ||= fetch('/data/rivermap-trazados.json'
 /** Lado de la zona que responde al toque: el punto es pequeño, pero con el dedo hace falta más margen. */
 const HIT = globalThis.matchMedia?.('(pointer: coarse)').matches ? 26 : 16;
 /** Punto pequeño del color de la dificultad, con borde oscuro (los nuestros son mayores y con borde blanco); al abrirlo se dibuja su trazado en la capa. */
-export function riverMapMarker(L, s, { source, layer, open }) {
-  const m = L.marker(s.p, { icon: L.divIcon({ className: '', html: `<div class="rm-pin${s.ban ? ' ban' : ''}"><i style="background:${colorFor(s)}"></i></div>`, iconSize: [HIT, HIT] }), title: `${s.r} · ${s.s} (RiverMap)`, alt: `RiverMap: ${s.r}` });
+export function riverMapMarker(L, s, { source, layer, open, canvas }) {
+  // Son más de 1.700: se dibujan en el lienzo del mapa. Como elementos HTML frenaban cada zoom. Los prohibidos (unos pocos) siguen en HTML, por su señal.
+  const m = canvas && !s.ban ? L.circleMarker(s.p, { ...canvas, radius: 4.75, weight: 1.5, color: '#12303d', fillColor: colorFor(s), fillOpacity: 1 })
+    .bindTooltip(() => `<b>${esc(s.r)}</b><br>${esc(s.s)}${s.g ? ` · ${esc(s.g)}` : ''}<br><small>RiverMap</small>`, { direction: 'top', offset: [0, -4] }) : L.marker(s.p, { icon: L.divIcon({ className: '', html: `<div class="rm-pin${s.ban ? ' ban' : ''}"><i style="background:${colorFor(s)}"></i></div>`, iconSize: [HIT, HIT] }), title: `${s.r} · ${s.s} (RiverMap)`, alt: `RiverMap: ${s.r}` });
   if (s.f) return m.on('click', () => open(s.id)); // con ficha: la misma que las nuestras
   m.bindPopup(() => popupHtml(s, source), { maxWidth: 300, maxHeight: Math.max(220, innerHeight - 330), autoPanPaddingTopLeft: [10, 125], autoPanPaddingBottomRight: [10, 60] });
   let line = null;
