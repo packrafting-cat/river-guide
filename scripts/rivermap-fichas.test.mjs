@@ -41,3 +41,11 @@ test('los créditos citan RiverMap y la licencia ODbL', () => {
   const h = creditsHtml({ rivermap: { id: 7, date: '2026-12-21' }, links: {}, flow: {}, source: { row: 2 } });
   assert.match(h, /Riverzone/); assert.match(h, /Jonathan Riddell/); assert.match(h, /ODbL/);
 });
+
+test('en un tramo de RiverMap no se ofrece editar la ficha ni pedir el artículo', async () => {
+  globalThis.localStorage ||= { getItem: () => null, setItem() {} };
+  const { communityBar } = await import('../public/js/comunidad.js');
+  const rm = communityBar({ id: 'rm-7', flow: {}, links: {} }), own = communityBar({ id: 'ara-x', flow: {}, links: {} });
+  assert.doesNotMatch(rm, /\/editar\/|data-want/); assert.match(rm, /data-fix/);
+  assert.match(own, /\/editar\//); assert.match(own, /data-want/);
+});
