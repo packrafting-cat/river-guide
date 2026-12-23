@@ -1,6 +1,7 @@
 // Cabecera: selector de idioma (enlaza la misma página en los otros idiomas) y menú de hamburguesa en móvil.
 import './app-links.js';
 import { initMensajes } from './mensajes.js?v=2';
+import { initHeader } from './cabecera.js?v=1';
 import { initWelcome, openWelcome } from './bienvenida.js?v=1';
 // La dirección con la que se abrió la página: el mapa reescribe la suya y quitaría ?bienvenida=1.
 const opened = new URL(performance.getEntriesByType('navigation')[0]?.name || location.href);
@@ -59,6 +60,9 @@ if (box) {
   menu.addEventListener('click', (e) => { const a = e.target.closest('[data-lang]'); if (a) { try { localStorage.setItem('rg-lang', a.dataset.lang); } catch { /* nada */ } } });
 }
 
-// Mensajes destacados y campana (después del menú: la campana se coloca junto a su botón).
+// Café, idioma, campana y cuenta a la derecha (después del menú y del selector de idioma).
+initHeader();
+
+// Mensajes destacados y campana.
 // La invitación a la bienvenida espera a los mensajes: nunca salen los dos a la vez.
 initWelcome(opened, initMensajes());

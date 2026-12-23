@@ -90,6 +90,17 @@
         "gmin": 20,
         "gmax": 37.5
       }
+    ],
+    "references": [
+      {
+        "src": "augas-galicia",
+        "id": "30544",
+        "api": true,
+        "name": "Augas de Galicia",
+        "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30544",
+        "label": "Ulla",
+        "note": "Mide en Santiso, aguas arriba, a unos 900 m en línea recta del embarque."
+      }
     ]
   },
   "profileRef": null,

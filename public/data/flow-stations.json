@@ -229,27 +229,75 @@
   },
   {
     "src": "augas-galicia",
+    "id": "30440",
+    "name": "Sor",
+    "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30440",
+    "tramos": [],
+    "referenceTramos": [
+      "sor-t0-rego-de-santar",
+      "sor-t1-ambosores",
+      "sor-t2-clasic"
+    ]
+  },
+  {
+    "src": "augas-galicia",
+    "id": "30441",
+    "name": "Sor-Baixo",
+    "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30441",
+    "tramos": [],
+    "referenceTramos": [
+      "sor-t3-clasic-lower",
+      "sor-t4-school-run"
+    ]
+  },
+  {
+    "src": "augas-galicia",
+    "id": "30544",
+    "name": "Ulla",
+    "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30544",
+    "tramos": [],
+    "referenceTramos": [
+      "ulla-mitico"
+    ]
+  },
+  {
+    "src": "augas-galicia",
     "id": "30546",
-    "name": "Arnego_Ulla",
-    "url": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30546",
+    "name": "Arnego-Ulla",
+    "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30546",
     "tramos": [
-      "arnego-tramo-clasico",
       "arnego-bajo-arnego",
       "arnego-2-ultimos-tramos-clasico-y-bajo-arnego"
+    ],
+    "referenceTramos": [
+      "arnego-tramo-clasico"
     ]
   },
   {
     "src": "augas-galicia",
     "id": "30552",
     "name": "Deza",
-    "url": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30552",
+    "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30552",
     "tramos": [
+      "deza-t5-bajo-deza"
+    ],
+    "referenceTramos": [
+      "deza-de-cernadela-al-puente-de-forjados-brey-s-l-tramo-interesante-del-bajo-deza",
       "deza-tres-tramos-superiores-t1-t2-y-t3-train-section-upper-section-y-el-clasico-",
       "deza-t1-train-section",
       "deza-t2-alto-deza",
       "deza-t3-clasico-clase-iii",
-      "deza-t5-bajo-deza",
       "deza-t4-canon-del-deza-clasico-clase-iv"
+    ]
+  },
+  {
+    "src": "augas-galicia",
+    "id": "30554",
+    "name": "Ulla-Teo",
+    "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30554",
+    "tramos": [],
+    "referenceTramos": [
+      "ulla-t3-tramo-bajo-ulla-tramo-comercial-des-del-area-del-xirimbao"
     ]
   },
   {
@@ -2581,6 +2629,7 @@
       "gyronde-durance-ruta-completa-porteando-el-infranqueable",
       "durance-t4-gorge-de-prelles-prelles-l-argentiere",
       "durance-slalom-l-argentiere-la-bessee",
+      "durance-t6-la-roche-de-rame-saint-crepin",
       "gyronde-st-antoine-a-vallouise"
     ]
   },
@@ -2606,7 +2655,6 @@
     "tramos": [
       "durance-clasico-confluencia-gil-a-embrun",
       "durance-t5-l-argentiere-la-roche-de-rame",
-      "durance-t6-la-roche-de-rame-saint-crepin",
       "durance-t7-saint-crepin-saint-clement",
       "durance-slalom-st-clement",
       "durance-t8-saint-clement-le-rabioux",

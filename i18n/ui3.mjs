@@ -1532,4 +1532,15 @@ export default [
   ["Cambiar mi top 5", "Change my top 5", "Canvia el meu top 5", "Modifier mon top 5", "Modifica la mia top 5"],
   ["🙌 Participa: qué puedes hacer hoy", "🙌 Take part: what you can do today", "🙌 Participa: què pots fer avui", "🙌 Participez : que faire aujourd'hui", "🙌 Partecipa: cosa puoi fare oggi"],
   ["Tus ríos preferidos se guardan en tu cuenta y cuentan, sin tu nombre, en el top de la comunidad. Solo salen en tu ficha pública si lo pides, y puedes retirarlos cuando quieras.", "Your favourite rivers are stored in your account and count, without your name, towards the community top. They only appear on your public profile if you ask, and you can withdraw them at any time.", "Els teus rius preferits es guarden al teu compte i compten, sense el teu nom, al top de la comunitat. Només surten a la teva fitxa pública si ho demanes, i pots retirar-los quan vulguis.", "Vos rivières préférées sont enregistrées dans votre compte et comptent, sans votre nom, dans le top de la communauté. Elles n'apparaissent sur votre fiche publique que si vous le demandez, et vous pouvez les retirer à tout moment.", "I tuoi fiumi preferiti sono salvati nel tuo account e contano, senza il tuo nome, nella top della comunità. Compaiono nella tua scheda pubblica solo se lo chiedi e puoi ritirarli quando vuoi."],
+
+  // Cuenta en la cabecera (js/cabecera.js)
+  ["Entrar", "Sign in", "Entra", "Connexion", "Accedi"],
+  ["Tu cuenta", "Your account", "El teu compte", "Votre compte", "Il tuo account"],
+  ["Notificaciones push", "Push notifications", "Notificacions push", "Notifications push", "Notifiche push"],
+  ["Cerrar sesión", "Sign out", "Tanca la sessió", "Se déconnecter", "Esci"],
+  ["Entrar en la guía", "Sign in to the guide", "Entra a la guia", "Se connecter au guide", "Accedi alla guida"],
+  ["Con la huella, la cara o el PIN de tu dispositivo. Sin contraseña.", "With your device's fingerprint, face or PIN. No password.", "Amb l'empremta, la cara o el PIN del teu dispositiu. Sense contrasenya.", "Avec l'empreinte, le visage ou le code PIN de votre appareil. Sans mot de passe.", "Con l'impronta, il volto o il PIN del tuo dispositivo. Senza password."],
+  ["¿Es tu primera vez?", "New here?", "És la primera vegada?", "Première fois ?", "È la prima volta?"],
+  ["Abrir Mi guía sin cuenta", "Open My guide without an account", "Obre La meva guia sense compte", "Ouvrir Mon guide sans compte", "Apri La mia guida senza account"],
+  ["Las passkeys no funcionan en esta dirección.", "Passkeys don't work at this address.", "Les passkeys no funcionen en aquesta adreça.", "Les passkeys ne fonctionnent pas à cette adresse.", "Le passkey non funzionano a questo indirizzo."],
 ];

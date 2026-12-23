@@ -762,6 +762,17 @@
    "example": "/rios/argenbach/"
   },
   {
+   "t": "Augas de Galicia",
+   "pages": 17,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
+  },
+  {
    "t": "Tom Martin y Duwain Whitis",
    "pages": 17,
    "langs": [
@@ -1794,17 +1805,6 @@
     "it"
    ],
    "example": "/rios/ara/broto-fiscal/"
-  },
-  {
-   "t": "Augas de Galicia",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
   },
   {
    "t": "AVP Sava (Bosnia) · con gráfica en la ficha · 1 tramo con medidor propio",

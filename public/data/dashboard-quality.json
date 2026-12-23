@@ -2260,7 +2260,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": true,
+      "gauge": false,
       "ranges": false
     },
     "deza-t1-train-section": {
@@ -2273,7 +2273,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": true,
+      "gauge": false,
       "ranges": false
     },
     "deza-t2-alto-deza": {
@@ -2286,7 +2286,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": true,
+      "gauge": false,
       "ranges": false
     },
     "deza-t3-clasico-clase-iii": {
@@ -2299,7 +2299,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": true,
+      "gauge": false,
       "ranges": false
     },
     "lor-tramo-alto": {
@@ -2325,7 +2325,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": true,
+      "gauge": false,
       "ranges": true
     },
     "arnego-bajo-arnego": {
@@ -2390,7 +2390,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": true,
+      "gauge": false,
       "ranges": true
     },
     "jerte-alto-jerte": {

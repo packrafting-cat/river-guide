@@ -79,6 +79,18 @@
         "gmin": 15,
         "gmax": 25
       }
+    ],
+    "references": [
+      {
+        "src": "augas-galicia",
+        "id": "30440",
+        "api": true,
+        "name": "Augas de Galicia",
+        "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30440",
+        "label": "Sor",
+        "note": "La estación está cerca del final de este tramo.",
+        "direct": true
+      }
     ]
   },
   "profileRef": null,

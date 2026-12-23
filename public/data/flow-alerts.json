@@ -264,26 +264,6 @@
     ]
   },
   {
-    "id": "arnego-tramo-clasico",
-    "river": "Arnego",
-    "section": "Tramo clásico",
-    "grade": "III-IV",
-    "url": "/rios/arnego/tramo-clasico/",
-    "stations": [
-      "augas-galicia:30546"
-    ],
-    "ranges": [
-      {
-        "src": "whitewater.guide",
-        "on": "q",
-        "min": 10,
-        "gmin": 15,
-        "gmax": 25,
-        "max": 30
-      }
-    ]
-  },
-  {
     "id": "aude-t4-gorges-de-saint-georges",
     "river": "Aude",
     "section": "T4 Gorges de Saint Georges",
@@ -780,26 +760,6 @@
     ]
   },
   {
-    "id": "deza-t4-canon-del-deza-clasico-clase-iv",
-    "river": "Deza",
-    "section": "T4 Canón del Deza. Clásico clase IV",
-    "grade": "IV",
-    "url": "/rios/deza/t4-canon-del-deza-clasico-clase-iv/",
-    "stations": [
-      "augas-galicia:30552"
-    ],
-    "ranges": [
-      {
-        "src": "whitewater.guide",
-        "on": "q",
-        "min": 12,
-        "gmin": 17.5,
-        "gmax": 36.5,
-        "max": 50
-      }
-    ]
-  },
-  {
     "id": "doubs-presa-grobois-a-saint-hippolyte",
     "river": "Doubs",
     "section": "Presa Grobois a Saint- Hippolyte",
@@ -1066,7 +1026,7 @@
     "grade": "II-III",
     "url": "/rios/durance/t6-la-roche-de-rame-saint-crepin/",
     "stations": [
-      "hubeau:X031001001"
+      "hubeau:X013001001"
     ],
     "ranges": [
       {

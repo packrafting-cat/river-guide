@@ -22,7 +22,7 @@ const SOURCES = [
   // Guadalquivir: enlace a su página de tiempo real con el punto tras «#» (p. ej. EmbalJA.aspx#E01 → «EmbalJA:E01»).
   ['saih-guadalquivir', 'SAIH Guadalquivir', true, /chguadalquivir\.es\/saih/, /saih\/([A-Za-z]+\.aspx#[A-Z]\d{2,3})/],
   ['saih-jucar', 'SAIH Júcar', false, /saih\.chj\.es/, /aforos\/(\d+)/],
-  // Galicia-Costa: JSON de MeteoGalicia con clave (METEOGALICIA_KEY, secreto de Cloudflare Pages; flow-galicia.js). Activo desde el 23/12/2026.
+  // Galicia-Costa: JSON de MeteoGalicia con clave (METEOGALICIA_KEY en Cloudflare Pages, flow-meteogalicia.js).
   ['augas-galicia', 'Augas de Galicia', true, /meteogalicia\.gal/, /(?:Nest|idEst)=(\d+)/i],
   ['arso', 'ARSO (Eslovenia)', true, /arso\.gov\.si/, /\/(H\d{4})_/i],
   ['smhi', 'SMHI (Suecia)', true, /smhi\.se/, /stationid=(\d+)/i],
@@ -119,11 +119,26 @@ export function applyGaugeReferences(sections, config) {
     for (const ref of refs) {
       const st = gaugeStations(ref.url, ref.label)[0];
       if (!st?.api || !st.id || !ref.label?.trim() || !ref.note?.trim()) throw new Error(`Referencia de caudal inválida: ${s.id}`);
-      if ([...own, ...out].some(x => x.src === st.src && x.id === st.id)) continue;
-      out.push({ ...st, note: ref.note, ...(ref.sourceSection ? { sourceSection: ref.sourceSection } : {}) });
+      const same = x => x.src === st.src && x.id === st.id;
+      if (out.some(same)) continue;
+      if (own.some(same)) {
+        if (!ref.replacesOwn) continue;
+        dropOwnStation(s.flow, same);
+      }
+      out.push({ ...st, note: ref.note, ...(ref.direct ? { direct: true } : {}), ...(ref.sourceSection ? { sourceSection: ref.sourceSection } : {}) });
     }
     if (out.length) (s.flow ||= {}).references = out;
   }
+}
+
+/** `replacesOwn`: el medidor de la hoja está fuera del tramo y pasa a orientativo (sin rangos, colores ni avisos). */
+function dropOwnStation(flow, same) {
+  const rest = stationsForFlow(flow).filter(x => !same(x));
+  delete flow.station;
+  if (rest.length) { flow.stations = rest; flow.gauge = rest[0].label || null; flow.gaugeUrl = rest[0].url; return; }
+  delete flow.stations;
+  flow.gauge = null;
+  flow.gaugeUrl = null;
 }
 
 /** Estación oficial cercana de un tramo importado de RiverMap (scripts/rivermap-gauges.json): nunca lleva rangos, colores ni avisos. `direct` = está en el propio tramo; si no, es orientativa. */

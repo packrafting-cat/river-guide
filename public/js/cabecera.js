@@ -1,0 +1,170 @@
+// Zona derecha de la cabecera: café, idioma, «?», campana y cuenta. En pantallas estrechas, café, idioma y «Cómo funciona» van en el menú.
+// Se monta aquí porque las páginas son estáticas. Sin sesión: «Entrar». Con sesión: foto o iniciales, con su menú.
+import { getMe } from './me.js';
+import { openPush } from './push.js?v=3';
+import { photoOf, initials, needsCheck } from './cabecera-modelo.js';
+
+const FLAG = 'rg-con-cuenta', NAME = 'rg-cuenta', SEEN = 'rg-cuenta-vista', PHOTO = 'rg-foto';
+const read = (s, k) => { try { return s().getItem(k); } catch { return null; } };
+const write = (s, k, v) => { try { if (v === null) s().removeItem(k); else s().setItem(k, v); } catch { /* sin almacenamiento */ } };
+const local = () => localStorage, session = () => sessionStorage;
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+const onMine = /^(\/(en|ca|fr|it))?\/mi\//.test(location.pathname);
+
+let name = read(local, FLAG) ? read(local, NAME) || '' : '';
+let status = null; // última respuesta de /api/auth/me: dice si se pueden abrir cuentas
+
+/** Foto pública de la ficha que esta persona ha dicho que es suya. Hoy no hay fotos propias de la cuenta. */
+async function photo() {
+  const id = getMe();
+  if (!id) return '';
+  let c = null;
+  try { c = JSON.parse(read(session, PHOTO)); } catch { /* vacío */ }
+  if (c?.id === id && Date.now() - c.at < 6e5) return c.url;
+  const get = (u) => fetch(u, { cache: 'no-store' }).then((r) => { if (!r.ok) throw Error(r.status); return r.json(); });
+  try {
+    const url = photoOf(id, ...await Promise.all([get('/data/companeros.json'), get('/api/companions/public-photos')]));
+    write(session, PHOTO, JSON.stringify({ id, url, at: Date.now() }));
+    return url;
+  } catch { return ''; }
+}
+
+function face() {
+  const f = el('span', 'acct-face'), i = el('span', '', initials(name));
+  i.translate = false; f.setAttribute('aria-hidden', 'true'); f.append(i);
+  photo().then((url) => {
+    if (!url) return;
+    const img = el('img'); img.alt = ''; img.referrerPolicy = 'no-referrer';
+    img.onload = () => f.replaceChildren(img); img.src = url;
+  });
+  return f;
+}
+
+function signDialog() {
+  const d = el('dialog', 'push-dialog acct-dialog');
+  d.setAttribute('aria-labelledby', 'acct-t');
+  d.innerHTML = `<form method="dialog" class="pd-close"><button aria-label="Cerrar">×</button></form>
+    <h2 id="acct-t">Entrar en la guía</h2>
+    <p class="pd-text">Con la huella, la cara o el PIN de tu dispositivo. Sin contraseña.</p>
+    <div data-ways><button type="button" class="btn primary" data-login>Ya tengo cuenta: entrar</button>
+    <form class="acct-new" data-new novalidate><h3>¿Es tu primera vez?</h3><label>Nombre o alias<input name="name" maxlength="40" autocomplete="nickname"></label><button class="btn">Crear mi cuenta</button></form></div>
+    <p class="pd-msg" role="status"></p>
+    <p class="acct-more"><a href="/mi/">Abrir Mi guía sin cuenta</a><a href="/mi/#cuenta" data-lost>He perdido mi dispositivo</a></p>`;
+  const $ = (s) => d.querySelector(s), msg = $('.pd-msg'), buttons = d.querySelectorAll('[data-ways] button');
+  const key = import('./passkey.js?v=1');
+  const act = (fn) => async (e) => {
+    e.preventDefault(); msg.textContent = '';
+    buttons.forEach((b) => { b.disabled = true; });
+    try { await fn(await key); } catch (x) { msg.textContent = x.code === 'unknown' ? 'Esta passkey no es de ninguna cuenta de la guía.' : x.message; }
+    buttons.forEach((b) => { b.disabled = false; });
+  };
+  $('[data-login]').onclick = act(async (k) => {
+    await k.login(); await check();
+    d.close();
+    if (onMine) location.reload(); // «Mi guía» se pinta entera con los datos de la cuenta
+  });
+  $('[data-new]').onsubmit = act(async (k) => {
+    const v = d.querySelector('input').value.trim();
+    if (!v) { d.querySelector('input').focus(); throw new Error('Pon un nombre o alias.'); }
+    await k.signup(v, k.deviceName()); await check();
+    d.close();
+    // Allí se unen las aportaciones de este navegador y se añade el email de recuperación.
+    if (onMine) location.reload(); else location.href = window.rgPath?.('/mi/#cuenta') || '/mi/#cuenta';
+  });
+  const allow = () => {
+    if (!status) return;
+    $('[data-new]').hidden = !status.signup;
+    if (!status.passkeys) { $('[data-ways]').hidden = true; msg.textContent = 'Las passkeys no funcionan en esta dirección.'; }
+  };
+  allow(); if (!status) check().then(allow);
+  key.then((k) => { if (!k.supported()) { $('[data-ways]').hidden = true; msg.textContent = 'Este navegador no puede usar passkeys. Abre la guía en Chrome, Safari, Edge o Firefox, con el bloqueo de pantalla activado.'; } }).catch(() => {});
+  d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('a')) d.close(); });
+  d.onclose = () => d.remove();
+  document.body.append(d); d.showModal(); $('[data-login]').focus();
+}
+
+let box, bar;
+const shut = (focus) => {
+  const b = box?.querySelector('[aria-expanded="true"]');
+  if (!b) return;
+  b.setAttribute('aria-expanded', 'false'); box.querySelector('.acct-menu').hidden = true; bar.classList.remove('acct-open');
+  if (focus) b.focus();
+};
+
+async function logout(b) {
+  b.disabled = true;
+  try {
+    const { call } = await import('./passkey.js?v=1');
+    await call('logout', 'POST', {});
+  } catch (x) { b.disabled = false; box.querySelector('.acct-msg').textContent = x.message; return; }
+  write(local, 'rg-linked', null); write(session, 'rg-mios', null);
+  apply(null);
+  if (onMine) location.reload(); else box.querySelector('button').focus();
+}
+
+function paint() {
+  bar.classList.remove('acct-open');
+  if (!name) {
+    const b = el('button', 'acct-in', 'Entrar'); b.type = 'button'; b.setAttribute('aria-haspopup', 'dialog');
+    b.onclick = () => { closeNav(); signDialog(); };
+    box.replaceChildren(b);
+    return;
+  }
+  const b = el('button', 'acct-me'), menu = el('div', 'acct-menu'), who = el('p', 'acct-who');
+  b.type = 'button'; b.title = 'Tu cuenta'; b.setAttribute('aria-label', 'Tu cuenta'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'acct-menu');
+  b.append(face());
+  menu.id = 'acct-menu'; menu.hidden = true;
+  const n = el('b', '', name); n.translate = false; who.append(el('span', '', 'Has entrado como'), ' ', n);
+  const mine = el('a', '', 'Mi guía'); mine.href = window.rgPath?.('/mi/') || '/mi/';
+  const push = el('button', '', 'Notificaciones push'), out = el('button', 'acct-out', 'Cerrar sesión'), msg = el('p', 'acct-msg');
+  push.type = out.type = 'button'; msg.setAttribute('role', 'status');
+  push.onclick = () => { shut(true); openPush(); };
+  out.onclick = () => logout(out);
+  const how = el('a', '', 'Cómo funciona'); how.href = '/?bienvenida=1';
+  how.onclick = (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); shut(true); import('./bienvenida.js?v=1').then((m) => m.openWelcome()); };
+  menu.append(who, mine, push, how, out, msg);
+  b.onclick = () => {
+    const open = menu.hidden;
+    if (open) closeNav();
+    menu.hidden = !open; b.setAttribute('aria-expanded', String(open)); bar.classList.toggle('acct-open', open);
+  };
+  box.replaceChildren(b, menu);
+}
+const closeNav = () => { if (bar.classList.contains('nav-open')) bar.querySelector('.nav-toggle').click(); };
+
+/** account: { name } o null. */
+function apply(account) {
+  write(local, FLAG, account ? '1' : null); write(local, NAME, account ? account.name : null); write(session, SEEN, String(Date.now()));
+  const next = account?.name || '';
+  if (next !== name) { name = next; paint(); }
+}
+async function check() {
+  try {
+    const { call } = await import('./passkey.js?v=1');
+    status = await call('me'); apply(status.account);
+  } catch { /* sin conexión: se queda como estaba */ }
+}
+
+export function initHeader() {
+  bar = document.querySelector('.topbar');
+  const nav = bar?.querySelector('.mainnav'), toggle = bar?.querySelector('.nav-toggle');
+  if (!nav || !toggle) return;
+  const wide = matchMedia('(min-width: 1641px)'), end = el('div', 'nav-end');
+  const [coffee, lang, how, bell] = ['.nav-coffee', '.lang-sw', '.nav-how', '.nav-bell'].map((s) => nav.querySelector(s));
+  box = el('div', 'acct');
+  const place = () => {
+    const extra = [coffee, lang, how].filter(Boolean);
+    if (wide.matches) { end.prepend(...extra); bar.append(end); } else { nav.append(...extra.reverse()); bar.insertBefore(end, toggle); }
+  };
+  if (bell) end.append(bell);
+  end.append(box);
+  place(); paint(); wide.addEventListener('change', () => { shut(); place(); });
+  toggle.addEventListener('click', () => shut());
+  document.addEventListener('click', (e) => { if (!box.contains(e.target)) shut(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(true); });
+  // Otra ficha elegida en «Mi guía»: puede cambiar la foto.
+  document.addEventListener('rg:me', () => paint());
+  // «Mi guía» ya pregunta por la sesión y avisa aquí (js/cuenta.js).
+  document.addEventListener('rg:cuenta', (e) => apply(e.detail));
+  if (!onMine && needsCheck({ flag: !!read(local, FLAG), name, seen: Number(read(session, SEEN)) || 0, now: Date.now() })) check();
+}

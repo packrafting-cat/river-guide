@@ -19,6 +19,8 @@ let state = null, notice = '', good = false, show = !!confirmCode;
 const CONFIRMED = 'Email confirmado. Ya puedes recuperar tu cuenta con él.';
 const me = async () => {
   state = await call('me').catch(() => null);
+  // La cabecera enseña la cuenta (js/cabecera.js).
+  if (state) document.dispatchEvent(new CustomEvent('rg:cuenta', { detail: state.account || null }));
   // Para que la campana sepa que aquí hay cuenta (js/mensajes.js).
   try { if (state?.account) localStorage.setItem('rg-con-cuenta', '1'); else if (state) localStorage.removeItem('rg-con-cuenta'); } catch { /* sin almacenamiento */ }
 };

@@ -188,8 +188,8 @@
   "t": "2026-12-23T12:44:22.445Z"
  },
  "arnego-tramo-clasico": {
-  "h": "800a1fae0119fe9e",
-  "t": "2026-12-23T12:44:22.445Z"
+  "h": "df70833d6b82fc7f",
+  "t": "2026-12-23T15:33:56.019Z"
  },
  "aude-puicheric-tourozelle": {
   "h": "91bd0e8fa7f66425",
@@ -349,7 +349,7 @@
  },
  "cinca-fraga-aiguabarreig": {
   "h": "a515a7ace0869ab2",
-  "t": "2026-12-23T14:57:13.456Z"
+  "t": "2026-12-23T15:35:30.881Z"
  },
  "cinca-osso-de-cinca-a-fraga": {
   "h": "e6b63a6eed896e6a",
@@ -472,32 +472,32 @@
   "t": "2026-12-22T03:12:41.377Z"
  },
  "deza-de-cernadela-al-puente-de-forjados-brey-s-l-tramo-interesante-del-bajo-deza": {
-  "h": "ddc9710e5aa161e8",
-  "t": "2026-12-22T03:12:41.377Z"
+  "h": "2ce068d7a08bcbdb",
+  "t": "2026-12-23T15:33:56.019Z"
  },
  "deza-t1-train-section": {
-  "h": "812ae8027a11f585",
-  "t": "2026-12-23T12:44:22.445Z"
+  "h": "9c4db26f79226cdd",
+  "t": "2026-12-23T15:33:56.019Z"
  },
  "deza-t2-alto-deza": {
-  "h": "09884d4100629343",
-  "t": "2026-12-23T12:44:22.445Z"
+  "h": "6c1234faa0aced95",
+  "t": "2026-12-23T15:33:56.019Z"
  },
  "deza-t3-clasico-clase-iii": {
-  "h": "84515d288c4a1183",
-  "t": "2026-12-23T12:44:22.445Z"
+  "h": "66c75d9abca990e4",
+  "t": "2026-12-23T15:33:56.019Z"
  },
  "deza-t4-canon-del-deza-clasico-clase-iv": {
-  "h": "1cae44f7800aafc3",
-  "t": "2026-12-23T12:44:22.445Z"
+  "h": "4ad60e43d8af1406",
+  "t": "2026-12-23T15:33:56.019Z"
  },
  "deza-t5-bajo-deza": {
   "h": "afdead0f5230923c",
   "t": "2026-12-23T12:44:22.445Z"
  },
  "deza-tres-tramos-superiores-t1-t2-y-t3-train-section-upper-section-y-el-clasico-": {
-  "h": "7384c04443930752",
-  "t": "2026-12-23T12:44:22.445Z"
+  "h": "7a976370ceb03d00",
+  "t": "2026-12-23T15:33:56.019Z"
  },
  "dochart-falls-of-dochart": {
   "h": "0bf3ebbede031359",
@@ -624,8 +624,8 @@
   "t": "2026-12-23T11:49:05.280Z"
  },
  "durance-t6-la-roche-de-rame-saint-crepin": {
-  "h": "307913c4423a6943",
-  "t": "2026-12-23T11:49:05.280Z"
+  "h": "f63d6159ff9e01ff",
+  "t": "2026-12-23T15:33:56.019Z"
  },
  "durance-t7-saint-crepin-saint-clement": {
   "h": "91581e7d5ca7de69",
@@ -1393,7 +1393,7 @@
  },
  "noguera-pallaresa-clasico-de-llavorsi-a-sort": {
   "h": "dd22838d7328ab6a",
-  "t": "2026-12-23T14:57:13.456Z"
+  "t": "2026-12-23T15:35:30.881Z"
  },
  "noguera-pallaresa-de-llavorsi-a-montardit": {
   "h": "0ad848cf2d8e037d",
@@ -1405,7 +1405,7 @@
  },
  "noguera-pallaresa-gerri-de-la-sal-a-congost-collegats": {
   "h": "c0a52b36c6c84730",
-  "t": "2026-12-23T14:57:13.456Z"
+  "t": "2026-12-23T15:35:30.881Z"
  },
  "noguera-pallaresa-llavorsi-collegats": {
   "h": "a3575dd54827f59a",
@@ -1780,24 +1780,24 @@
   "t": "2026-12-22T05:16:42.277Z"
  },
  "sor-t0-rego-de-santar": {
-  "h": "1d6955619f2f22cb",
-  "t": "2026-12-22T21:38:49.375Z"
+  "h": "37570b6f5ad09a74",
+  "t": "2026-12-23T15:33:56.019Z"
  },
  "sor-t1-ambosores": {
-  "h": "0809df56aff769ab",
-  "t": "2026-12-21T18:37:02.831Z"
+  "h": "b8e531aaba716009",
+  "t": "2026-12-23T15:33:56.019Z"
  },
  "sor-t2-clasic": {
-  "h": "dfe922626b3c95cc",
-  "t": "2026-12-21T18:37:02.831Z"
+  "h": "88d0a4f7c0df95cb",
+  "t": "2026-12-23T15:33:56.019Z"
  },
  "sor-t3-clasic-lower": {
-  "h": "c5a96a16121288da",
-  "t": "2026-12-21T18:37:02.831Z"
+  "h": "1a18a0d6889ae075",
+  "t": "2026-12-23T15:33:56.019Z"
  },
  "sor-t4-school-run": {
-  "h": "75800bda3e6fc5b2",
-  "t": "2026-12-21T18:37:02.831Z"
+  "h": "cf104a2bb7b52b09",
+  "t": "2026-12-23T15:33:56.019Z"
  },
  "sorba-y-ronda-tramo-corto-alrededor-del-pueblo-de-rassa": {
   "h": "db1b3446d3ce6613",
@@ -1949,7 +1949,7 @@
  },
  "ter-parc-aigues-braves-la-pilastra-slalom-saltter": {
   "h": "6c41a5b4dbafe16d",
-  "t": "2026-12-23T14:57:13.456Z"
+  "t": "2026-12-23T15:35:30.881Z"
  },
  "ter-tx-de-ripoll-a-montesquiu": {
   "h": "d213acd5292063a8",
@@ -2032,12 +2032,12 @@
   "t": "2026-12-21T18:37:02.831Z"
  },
  "ulla-mitico": {
-  "h": "22f8113c1cfae508",
-  "t": "2026-12-22T20:00:01.768Z"
+  "h": "383e00893bb29c4e",
+  "t": "2026-12-23T15:33:56.019Z"
  },
  "ulla-t3-tramo-bajo-ulla-tramo-comercial-des-del-area-del-xirimbao": {
-  "h": "e681e4801acb0cc0",
-  "t": "2026-12-23T12:44:22.445Z"
+  "h": "52ae46f821ce62d0",
+  "t": "2026-12-23T15:33:56.019Z"
  },
  "una-kostel-to-bosanska-krupa": {
   "h": "d9c472918d08bc14",

@@ -54,8 +54,8 @@ function localToUtc(str, tz) {
 }
 
 import { dhmz } from './flow-dhmz.js';
-import { augasGalicia } from './flow-galicia.js';
 import { smhi, syke, nve } from './flow-nordic.js';
+import { augasGalicia } from './flow-meteogalicia.js';
 
 export const SOURCES = {
   // ------------------------------------------------------------------ Francia
@@ -289,7 +289,7 @@ export const SOURCES = {
     },
   },
   // ------------------------------------------------------------------ España · Galicia-Costa (Augas de Galicia / MeteoGalicia)
-  'augas-galicia': augasGalicia,
+  'augas-galicia': augasGalicia, // flow-meteogalicia.js (clave en METEOGALICIA_KEY)
   // ------------------------------------------------------------------ España · Confederación Hidrográfica del Ebro
   'saih-ebro': {
     name: 'SAIH Ebro', country: 'España',
