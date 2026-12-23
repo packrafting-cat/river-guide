@@ -1636,4 +1636,5 @@ export default [
   ["Material", "Gear", "Material", "Matériel", "Attrezzatura"],
   ["Administrar", "Manage the guide", "Administrar", "Administrer", "Amministra"],
   ["Más apartados", "More sections", "Més apartats", "Autres rubriques", "Altre sezioni"],
+  ["Ver menos", "See less", "Mostra'n menys", "Voir moins", "Vedi meno"],
 ];
