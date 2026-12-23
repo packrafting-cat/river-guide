@@ -122,3 +122,12 @@ test('insignia del reto: solo rangos aprobados entre sus fechas, y sin niveles',
   assert.deepEqual([b('2026-12-22').level, b('2026-12-23').level, b('2027-03-31').level, b('2027-04-01').level], [0, 1, 1, 0]);
   assert.equal(b('2027-01-10').next, null);
 });
+test('aviso de caducidad: dos meses antes', async () => {
+  const { expiresSoon } = await import('../public/js/gotas.js');
+  const e = '2028-12-23T10:00:00.000Z', t = (d) => Date.parse(`${d}T12:00:00Z`);
+  assert.deepEqual([expiresSoon(e, t('2028-10-22')), expiresSoon(e, t('2028-10-23')), expiresSoon(null)], [false, true, false]);
+});
+test('/gotas/ dice los números de las reglas', async () => {
+  const { dropsBody } = await import('./drops-page.mjs'), html = dropsBody();
+  for (const x of ['hasta 25', '100 gotas al mes', 'tras 24 meses', '1.000, 5.000 y 10.000', 'cada tres meses', '3 · 10 · 30']) assert.ok(html.includes(x), x);
+});

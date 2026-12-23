@@ -76,3 +76,9 @@
 .pd-grid section { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; } .pd-grid h2 { font-size: 18px; margin: 0 0 6px; }
 .pd-grid ol { list-style: none; margin: 0; padding: 0; } .pd-grid li { display: flex; gap: 8px; align-items: baseline; padding: 6px 0; } .pd-grid li a { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 #conozco .btn { min-height: 44px; } #conozco input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
+
+/* /mi/ · índice de la página */
+.mi-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; } .mi-jump a { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-weight: 600; }
+#mi [id] { scroll-margin-top: 70px; }
+.gt-soon { padding: 12px 14px; }
+.prv .bd-list { padding: 0; } .prv .gt-list { padding: 0; } .prv .gt-list li, .prv .bd-list li { margin: 0; } .prv ol { padding-left: 22px; }
