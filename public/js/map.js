@@ -4,14 +4,14 @@ import { CONFIG, GRADES, KINDS, gradeColor, colorFor, realImage, heroPlaceholder
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
 import { openGallery, tramoPhotos } from './gallery.js?v=2';
 import { toggleHazard } from './hazard.js';
-import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge, riverMapNote } from './tramo-info.js?v=20';
+import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge, riverMapNote } from './tramo-info.js?v=21';
 import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=12';
 import { layersReset, getSettings, setSettings, fmtDist } from './settings.js?v=3';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
 import { hit } from './hit.js';
 import { abreCapa, cierraCapa } from './atras.js';
 import { engagementHtml } from './engagement.js?v=1';
-import { basinHtml } from './basins.js?v=2';
+import { basinHtml } from './basins.js?v=3';
 import { riverMapMarker, searchKey } from './rivermap-layer.js?v=6';
 import { riverMapUrl, riverMapLink } from './rivermap-enlace.js';
 import { placePath, countryList, regionIsCountry } from './places.js';
@@ -723,6 +723,7 @@ function detailHtml(d) {
     d.ratingScenery && ['Paisaje', `<span class="stars">${stars(d.ratingScenery)}</span>`],
     trackFact(d, fmtDist),
     (d.basin || d.basinChain) && ['Cuenca', basinHtml(d.basin, d.basinChain)],
+    ['Descensos', '<span data-descents-fact>…</span>'],
   ].filter(Boolean);
   const f = d.flow;
   const live = hasLiveFlow(d);
@@ -768,6 +769,11 @@ function detailHtml(d) {
       ${d.highlights || d.points?.length ? `<section class="block"><h3>Rápidos y puntos de interés${keyPoints(d.points).length ? ` <small>${keyPoints(d.points).length}</small>` : ''}</h3>${d.highlights ? `<p>${esc(d.highlights)}</p>` : ''}${pointsListHtml(d.points, { more: d.page ? `<a href="${esc(d.page)}#puntos">Ver los ${d.points?.length} puntos con su PK →</a>` : '' })}</section>` : ''}
       ${extraHtml(d)}
       ${flow}
+      <section class="block card-descents" data-card-descents><h3>Nuestros descensos <small></small></h3>
+        <p class="note" data-descents-msg>Cargando…</p>
+        <ul class="tr-descents" data-descents hidden></ul>
+        <p class="tr-add"><button type="button" class="btn" data-add-descent>+ Añadir un descenso</button></p>
+      </section>
       ${d.videos?.length ? `<section class="block"><h3>Vídeos (${d.videos.length})</h3>${videosHtml(d.videos)}</section>` : ''}
       ${links ? `<div class="links">${links}</div>${draftNote}` : ''}
       ${SET.hide.comunidad ? '' : communityBlock(d)}
@@ -825,6 +831,7 @@ async function select(id, { fly = true, first = false } = {}) {
     body.querySelector('[data-hero-img]')?.addEventListener('error', (ev) => { ev.target.closest('.hero-wrap')?.replaceWith(Object.assign(document.createElement('div'), { innerHTML: heroPlaceholder() }).firstElementChild); }, { once: true });
     body.querySelector('[data-gallery]')?.addEventListener('click', () => openGallery(galleryItems(d), 0, { albums: d.albums || [] }));
     bindCommunity(body, d);
+    import('./descensos.js?v=3').then((m) => m.mountCardDescents(body, d)).catch(() => {});
     mountFlow(body.querySelector('[data-flow-live]'), d);
     mountFlowStatus(body.querySelector('[data-flow-status]'), d);
     // Migas de pan: filtran el mapa por país, región o zona sin recargar la página.

@@ -41,7 +41,7 @@ async function loadCommunity(list, sid) {
   }
   if (list.children.length) list.hidden = false;
   if (list.querySelector('[data-cm]')) {
-    const n = list.closest('section')?.querySelector('h2 small');
+    const n = list.closest('section')?.querySelector(':is(h2, h3) small');
     if (n) n.textContent = list.children.length;
   }
 }
@@ -84,4 +84,44 @@ export function mountDescents(d) {
   if (!list || !d.id) return;
   document.querySelector('[data-add-descent]')?.addEventListener('click', () => openForm(d));
   loadCommunity(list, d.id);
+}
+
+const CARD_MAX = 3; // descensos a la vista en la ficha del mapa; el resto, con un botón
+
+/**
+ * Descensos en la ficha del mapa. Los de la hoja se leen de la página completa del tramo (d.page), que ya los
+ * lleva escritos: así las dos fichas dicen siempre lo mismo. Los de la comunidad se añaden después, como allí.
+ */
+export async function mountCardDescents(root, d) {
+  const box = root.querySelector('[data-card-descents]');
+  if (!box) return;
+  const list = box.querySelector('[data-descents]'), msg = box.querySelector('[data-descents-msg]'), fact = root.querySelector('[data-descents-fact]');
+  box.querySelector('[data-add-descent]').addEventListener('click', () => openForm({ ...d, title: `${d.river} · ${d.section}` }));
+  const html = d.page ? await fetch(d.page).then((r) => (r.ok ? r.text() : null)).catch(() => null) : null;
+  const src = html && new DOMParser().parseFromString(html, 'text/html').querySelector('#descensos');
+  if (src) {
+    list.append(...(src.querySelector('[data-descents]')?.children || []));
+    const rest = src.querySelector(':scope > .tr-crew'); // compañeros sin fecha
+    if (rest) list.after(rest);
+  }
+  await loadCommunity(list, d.id);
+  const rows = [...list.children], n = rows.length;
+  list.hidden = !n;
+  if (!n) {
+    msg.textContent = !src ? 'No se han podido cargar los descensos. Inténtalo más tarde.' : src.querySelector('.tr-none')?.textContent || 'Aún no lo hemos bajado.';
+    if (fact) fact.textContent = src ? '0' : '—';
+    return;
+  }
+  msg.remove();
+  box.querySelector('h3 small').textContent = n;
+  if (fact) {
+    const last = rows[0].querySelector('.tr-d-date')?.textContent.trim();
+    fact.innerHTML = `<button type="button" class="fact-go" title="Ver los descensos">${n}</button>${last ? `<span class="fact-sub">Último descenso</span><span class="fact-note">${esc(last)}</span>` : ''}`;
+    fact.querySelector('button').addEventListener('click', () => box.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }
+  if (n <= CARD_MAX) return;
+  for (const li of rows.slice(CARD_MAX)) li.hidden = true;
+  const more = Object.assign(document.createElement('button'), { type: 'button', className: 'btn', textContent: `Ver los ${n} descensos` });
+  more.addEventListener('click', () => { for (const li of rows) li.hidden = false; more.remove(); });
+  box.querySelector('.tr-add').prepend(more, ' ');
 }
