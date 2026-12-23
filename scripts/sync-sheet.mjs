@@ -379,7 +379,8 @@ function buildSection(get, id, sourceRow) {
     sheet: [get('Caudal\nMin') || get('Caudal Min'), get('Caudal\nMax') || get('Caudal Max'), get('Caudal Ideal Min'), get('Caudal Ideal Max')],
   });
   if (ranges.length) flow.ranges = ranges;
-  flow.units = units || rmUnits;
+  // m³/s es lo que se entiende sin unidad: no se rellena, para no avisar de un cambio a quien sigue el tramo.
+  if (!rmUnits && units && units !== 'm³/s') flow.units = units;
   if (doubtful.length) DOUBTFUL.push(`${river} · ${section}: ${doubtful.join(', ')}`);
   // Fuente y código de la estación del medidor (para el caudal en tiempo real, backlog 72).
   // Desnivel y pendientes que vienen en la hoja (copiados de RiverApp): para comparar con los del GPX.
