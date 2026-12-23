@@ -66,3 +66,10 @@ test('los enlaces a tramos van a su página, no al mapa: la app instalada de Riv
   }
   for (const u of ['https://maps.app.goo.gl/abc?inf=3', 'https://rivermap.org/', null]) { assert.equal(riverMapLink(u), u); assert.equal(riverMapId(u), null); }
 });
+
+test('la X de RiverMap sale como aviso, aparte de los grados de los pasos', () => {
+  const h = (spots) => riverMapNote({ rivermap: { id: 7, spots } });
+  assert.match(h('(X)'), /Un paso marcado con una X/); assert.doesNotMatch(h('(X)'), /Pasos concretos/);
+  assert.match(h('(V+,X,X)'), /Pasos concretos:<\/span> V\+/); assert.match(h('(V+,X,X)'), /2 pasos marcados con una X/);
+  assert.doesNotMatch(h('(V)'), /marcado/); assert.doesNotMatch(h(null), /marcado|Pasos concretos/);
+});

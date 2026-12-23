@@ -1682,4 +1682,7 @@ export default [
   ["Ver gráfico y medidor", "See chart and gauge", "Mostra el gràfic i l'estació", "Voir le graphique et la station", "Vedi grafico e stazione"],
   ["Ver rango y medidor", "See range and gauge", "Mostra el rang i l'estació", "Voir la plage et la station", "Vedi intervallo e stazione"],
   ["Es de una ruta más larga:", "It belongs to a longer route:", "És d'una ruta més llarga:", "Il provient d'un parcours plus long :", "È di un percorso più lungo:"],
+  ["⚠️ Un paso marcado con una X.", "⚠️ One spot marked with an X.", "⚠️ Un pas marcat amb una X.", "⚠️ Un passage marqué d'un X.", "⚠️ Un passaggio segnato con una X."],
+  ["~⚠️ {n} pasos marcados con una X.", "⚠️ {n} spots marked with an X.", "⚠️ {n} passos marcats amb una X.", "⚠️ {n} passages marqués d'un X.", "⚠️ {n} passaggi segnati con una X."],
+  ["En las guías suele ser un paso infranqueable, que hay que portear. RiverMap no dice dónde está: localízalo antes de embarcar.", "In guidebooks this usually means an unrunnable spot that must be portaged. RiverMap does not say where it is: locate it before you put in.", "A les guies sol ser un pas infranquejable, que cal portejar. RiverMap no diu on és: localitza'l abans d'embarcar.", "Dans les guides, c'est en général un passage infranchissable, à portager. RiverMap ne dit pas où il se trouve : repérez-le avant d'embarquer.", "Nelle guide di solito indica un passaggio non navigabile, da trasbordare. RiverMap non dice dove si trova: individualo prima di imbarcarti."],
 ];
