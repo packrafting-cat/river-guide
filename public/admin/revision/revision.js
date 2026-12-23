@@ -1,7 +1,7 @@
 // Bandeja de revisión: todo lo pendiente en una lista, por importancia. Usa las mismas API que /admin/comunidad/ y /admin/propuestas/.
 import { reviewQueue, LEVELS, REASONS, TARGET_DAYS } from '/js/review-checks.js?v=1';
 import { HAZARD } from '/js/hazards.js?v=1';
-import { LABELS } from '/js/ficha-editable.js?v=13';
+import { LABELS } from '/js/ficha-editable.js?v=14';
 import { api as request, gate } from '/admin/session.js?v=1';
 
 const $ = (s) => document.querySelector(s);

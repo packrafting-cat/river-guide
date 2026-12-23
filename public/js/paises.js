@@ -1,6 +1,6 @@
 // Selectores de país y de río: desplegable que se filtra al escribir (sin acentos y en cualquiera de los idiomas de la
 // guía). Se guarda siempre el nombre en castellano, que es el de la hoja, y se enseña en el idioma de la página.
-import { loadIndex, riverKey, riverNames, searchRivers, similarRivers } from './tramo-existente.js?v=4';
+import { loadIndex, riverKey, riverKeys, riverNames, searchRivers, similarRivers } from './tramo-existente.js?v=5';
 
 const CODES = 'AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FO FR GA GB GD GE GF GH GL GM GN GQ GR GT GW GY HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KI KM KN KP KR KW KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MH MK ML MM MN MR MT MU MV MW MX MY MZ NA NC NE NG NI NL NO NP NR NZ OM PA PE PF PG PH PK PL PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VN VU WS XK YE ZA ZM ZW'.split(' ');
 const LANGS = ['es', 'en', 'ca', 'fr', 'it'];
@@ -138,7 +138,7 @@ export function riverPicker(el, { onPick }) {
       if (!names.length) return [];
       const text = t.trim(), k = riverKey(text), hits = searchRivers(names, text);
       const rows = (hits.length ? hits : similarRivers(names, text)).map((n) => ({ text: n.r, note: [countryLabel(n.c), `${n.n} ${n.n === 1 ? 'tramo' : 'tramos'}`].filter(Boolean).join(' · '), value: n }));
-      if (k && !names.some((n) => n.k === k)) rows.push({ text, label: `➕ ${text}`, note: 'río nuevo en la guía', isNew: true });
+      if (k && !names.some((n) => n.k === k || riverKeys(n.r).has(k))) rows.push({ text, label: `➕ ${text}`, note: 'río nuevo en la guía', isNew: true });
       return rows;
     } });
   loadIndex().then((index) => { names = riverNames(index); cb.refresh(); });

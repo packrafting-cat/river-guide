@@ -1,6 +1,6 @@
 // ¿Hay ya una fila de la hoja para esta propuesta? Se mira en los datos de la última sincronización:
 // las fichas de la guía (index.json) y las filas con algo por corregir (/api/hoja). Solo avisa, nunca bloquea.
-import { findSections, riverKey } from './tramo-existente.js?v=4';
+import { findSections, riverKey } from './tramo-existente.js?v=5';
 
 /** Mismo tramo por el nombre: igual, o uno empieza por el otro («T1 El Inefable» y «T1 El Inefable. Navalosa…»). */
 function sameName(a, b) {
