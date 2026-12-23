@@ -1,6 +1,6 @@
 // /compras/: los socios proponen compras conjuntas y cada organizador gestiona las suyas. Se entra con la cuenta de la guía.
 import { call, login, supported } from '/js/passkey.js?v=1';
-import { start } from '/js/compras-gestion.js?v=7';
+import { start } from '/js/compras-gestion.js?v=8';
 import { mountCommunityNotices } from '/js/community-notices.js';
 import { cid } from '/js/comunidad.js?v=6';
 

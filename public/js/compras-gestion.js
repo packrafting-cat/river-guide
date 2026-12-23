@@ -69,9 +69,10 @@ function buyForm(b) {
   <div class="acts"><button class="ok">${b.id ? 'Guardar' : all ? 'Crear la compra' : 'Enviar la propuesta'}</button>${b.status === 'rejected' ? '<button type="submit" value="resend">Guardar y volver a proponerla</button>' : ''}</div></form>`;
 }
 const things = (n, one, many) => `${n} ${n === 1 ? one : many}`;
-const itemRow = (x, locked) => `<tr><td><b>${esc(x.what)}</b>${x.variant ? `<br>${esc(x.variant)}` : ''}${x.note ? `<br><span class="meta">${esc(x.note)}</span>` : ''}${x.ref?.name || x.ref?.sku ? `<br><span class="meta">En la tienda: ${esc([x.ref.name, x.ref.sku].filter(Boolean).join(' · '))}</span>` : ''}${x.url ? `<br><a href="${esc(x.url)}" target="_blank" rel="noopener">Ver el producto ↗</a>` : ''}
-    ${locked ? '' : `<span class="acts"><button type="button" data-item="${x.id}" aria-label="Cambiar ${esc(x.what)}">Cambiar</button><button type="button" data-drop="${x.id}" aria-label="Quitar ${esc(x.what)}">Quitar</button></span>`}</td>
-  <td class="num">${x.qty}</td><td class="num wide">${x.price == null ? '—' : euros(x.price)}</td><td class="num">${x.price == null ? '<span class="meta">Sin precio</span>' : `<b>${euros(x.price * x.qty)}</b>${x.qty > 1 ? `<small class="phone">${euros(x.price)} c/u</small>` : ''}`}</td></tr>`;
+/** Un producto en una línea: cantidad, qué es, importe y botones. El precio por unidad solo sale si hay más de una. */
+const itemRow = (x, locked) => `<li><span class="who-what">${x.qty} × <b>${esc(x.what)}</b>${x.variant ? ` · ${esc(x.variant)}` : ''}${x.url ? ` · <a href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="Ver el producto: ${esc(x.what)}">Ver ↗</a>` : ''}${x.note ? `<small>${esc(x.note)}</small>` : ''}${x.ref?.name || x.ref?.sku ? `<small>En la tienda: ${esc([x.ref.name, x.ref.sku].filter(Boolean).join(' · '))}</small>` : ''}</span>
+  <span class="num">${x.price == null ? '<span class="meta">Sin precio</span>' : `<b>${euros(x.price * x.qty)}</b>${x.qty > 1 ? `<small>${euros(x.price)} c/u</small>` : ''}`}</span>
+  ${locked ? '' : `<span class="who-acts"><button type="button" data-item="${x.id}" aria-label="Cambiar ${esc(x.what)}" title="Cambiar"><i aria-hidden="true">✎</i><span>Cambiar</span></button><button type="button" data-drop="${x.id}" aria-label="Quitar ${esc(x.what)}" title="Quitar"><i aria-hidden="true">✕</i><span>Quitar</span></button></span>`}</li>`;
 /** Los pedidos por persona, con su pago y su entrega, y los totales de la compra. */
 function orders({ people, items, buy }) {
   const who = people.filter((p) => items.some((x) => x.member === p.id)).sort((a, b) => (a.companion === CLUB) - (b.companion === CLUB));
@@ -82,11 +83,13 @@ function orders({ people, items, buy }) {
   const gap = (k) => `Falta el precio de ${things(k, 'producto', 'productos')}`;
   const block = (p) => {
     const isClub = p.companion === CLUB, e = sum.each[p.id], tags = [isClub && 'Asociación', p.hidden && 'No enseña su nombre', p.donate && 'Dona su descuento'].filter(Boolean);
-    return `<article class="item who${p.paid ? ' live' : ''}"><header class="who-head">${face({ who: p.name, avatar: p.avatar, club: isClub })}<span><b>${esc(p.name)}</b>${tags.map((t) => ` <span class="tag">${t}</span>`).join('')}</span><span class="who-due">${e.sum ? `<b>${euros(e.total)}</b>` : '<b>—</b>'}<small>le toca pagar</small></span></header>
-      <table><thead><tr><th scope="col">Producto</th><th scope="col" class="num">Cant.</th><th scope="col" class="num wide">Precio</th><th scope="col" class="num">Importe</th></tr></thead><tbody>${items.filter((x) => x.member === p.id).map((x) => itemRow(x, isClub && !all)).join('')}</tbody></table>
-      <p class="meta">Productos ${euros(e.sum)}${e.discount == null ? '' : ` · descuento ${p.donate ? 'donado' : e.discount ? `−${euros(e.discount)}` : euros(0)}`}${e.shipping == null ? '' : ` · portes ${euros(e.shipping)}`}${e.missing ? ` · <span class="late">${gap(e.missing)}</span>` : ''}</p>
-      <div class="who-foot"><label>Pago<select data-pay="${p.id}">${opts({ '': 'No ha pagado', ...PAYMENTS }, p.paid)}</select>${p.paid_at ? `<small>Marcado el ${date(p.paid_at)}</small>` : ''}</label>
-      <button type="button" class="${p.delivered_at ? 'ok' : ''}" data-deliver="${p.id}" data-on="${p.delivered_at ? '' : '1'}" aria-pressed="${!!p.delivered_at}">${p.delivered_at ? `✓ Entregado el ${date(p.delivered_at)}` : 'Marcar como entregado'}</button></div></article>`;
+    // El desglose solo aporta algo si hay descuento, portes o precios que faltan: si no, es el mismo importe del total.
+    const parts = [e.discount != null && `descuento ${p.donate ? 'donado' : e.discount ? `−${euros(e.discount)}` : euros(0)}`, e.shipping != null && `portes ${euros(e.shipping)}`, e.missing && `<span class="late">${gap(e.missing)}</span>`].filter(Boolean);
+    const info = [parts.length && `Productos ${euros(e.sum)} · ${parts.join(' · ')}`, p.paid && `Pago: ${esc(PAYMENTS[p.paid] || p.paid)}${p.paid_at ? `, marcado el ${date(p.paid_at)}` : ''}`].filter(Boolean).join(' · ');
+    return `<article class="item who${p.paid ? ' live' : ''}"><header class="who-head">${face({ who: p.name, avatar: p.avatar, club: isClub })}<span class="who-name"><b>${esc(p.name)}</b>${tags.map((t) => ` <span class="tag">${t}</span>`).join('')}</span>
+      <span class="who-set"><select data-pay="${p.id}" aria-label="Pago de ${esc(p.name)}">${opts({ '': 'No ha pagado', ...PAYMENTS }, p.paid)}</select><button type="button" class="${p.delivered_at ? 'ok' : ''}" data-deliver="${p.id}" data-on="${p.delivered_at ? '' : '1'}" aria-pressed="${!!p.delivered_at}">${p.delivered_at ? `✓ Entregado el ${date(p.delivered_at)}` : 'Marcar como entregado'}</button></span>
+      <span class="who-due">${e.sum ? `<b>${euros(e.total)}</b>` : '<b>—</b>'}<small>le toca pagar</small></span></header>
+      ${info ? `<p class="who-info">${info}</p>` : ''}<ul>${items.filter((x) => x.member === p.id).map((x) => itemRow(x, isClub && !all)).join('')}</ul></article>`;
   };
   const wait = 'por confirmar', line = (t, v, c = '') => `<div${c ? ` class="${c}"` : ''}><dt>${t}</dt><dd>${v}</dd></div>`;
   return `<div class="kpis"><div><b>${n - (club ? 1 : 0)}</b>${n - (club ? 1 : 0) === 1 ? 'persona' : 'personas'}${club ? ' + asociación' : ''}</div><div><b>${sum.units}</b>${sum.units === 1 ? 'producto' : 'productos'}</div><div><b>${paid.length} de ${n}</b>han pagado</div><div><b>${given} de ${n}</b>entregados</div></div>
