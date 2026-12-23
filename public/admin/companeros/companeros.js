@@ -1,4 +1,5 @@
 import { filterCompanions } from './filters.js';
+import { api, gate, me } from '/admin/session.js?v=1';
 // /admin/companeros/: repasar la lista de compañeros (pestaña «Compañeros» de la hoja) y quién fue en cada descenso
 // (columna «Compañeros lista» de «Rutas»). Lee /api/companions/data (lo deja la sincronización) y guarda las decisiones
 // en /api/companions/decisions; al acabar, «Instrucciones para la IA» las convierte en cambios para la hoja.
@@ -8,10 +9,6 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 const nameKey = (s) => norm(s).replace(/[^a-z ]/g, '').replace(/([a-km-z])\1+/g, '$1').replace(/\s+/g, ' ').trim();
 const slugify = (s) => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const KEY = 'rg-fotos-v2';
-let token = (() => { try { return JSON.parse(localStorage.getItem(KEY))?.token || ''; } catch { return ''; } })();
-const saveToken = (t) => { try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); s.token = t; localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* nada */ } };
-const auth = () => ({ authorization: `Bearer ${token}` });
 const fmtDate = (d) => (d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '');
 const avatarUrl = (u, px = 96) => (u ? (/googleusercontent\.com/.test(u) ? `${u.replace(/=[^/=]*$/, '')}=w${px}-h${px}-p` : u) : '');
 
@@ -22,13 +19,9 @@ let PHOTOS = {};
 
 // ------------------------------------------------------------------ carga
 async function load() {
-  if (!token) { askToken(); return; }
   const [d, k, p] = await Promise.all([
-    fetch('/api/companions/data', { headers: auth() }),
-    fetch('/api/companions/decisions', { headers: auth() }),
-    fetch('/api/companions/photos', { headers: auth() }),
+    api('/api/companions/data'), api('/api/companions/decisions'), api('/api/companions/photos'),
   ]);
-  if (d.status === 401) { $('#err').textContent = 'La clave no es correcta.'; askToken(); return; }
   if (!d.ok) { $('#err').textContent = `No se pudieron leer los datos (${d.status}).`; return; }
   DATA = await d.json();
   if (p.ok) PHOTOS = await p.json();
@@ -38,17 +31,13 @@ async function load() {
   $('#app').hidden = false; $('#bar').hidden = false;
   renderAll();
 }
-function askToken() {
-  const t = prompt('Clave de administración (la variable ADMIN_TOKEN de Cloudflare):', token || '');
-  if (t) { token = t.trim(); saveToken(token); load(); }
-}
 
 let saveTimer = null;
 function save() {
   clearTimeout(saveTimer);
   $('#saved').textContent = 'Guardando…';
   saveTimer = setTimeout(async () => {
-    const r = await fetch('/api/companions/decisions', { method: 'PUT', headers: { ...auth(), 'content-type': 'application/json' }, body: JSON.stringify(DEC) }).catch(() => null);
+    const r = await api('/api/companions/decisions', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify(DEC) }).catch(() => null);
     $('#saved').textContent = r?.ok ? 'Guardado ✓' : 'No se pudo guardar';
   }, 500);
   updateBar();
@@ -276,6 +265,6 @@ $('#ia').addEventListener('click', () => { $('#ia-text').value = instructions();
 $('#ia-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#ia-text').value); $('#ia-copy').textContent = 'Copiado ✓'; } catch { $('#ia-text').select(); } });
 $('#clear').addEventListener('click', () => { if (confirm('¿Vaciar las decisiones? Hazlo solo cuando ya estén en la hoja.')) { DEC = { comp: {}, rows: {} }; save(); renderAll(); } });
 
-window.addEventListener('focus', async () => { if (!token || !DATA.companions.length) return; try { const r = await fetch('/api/companions/photos',{headers:auth(),cache:'no-store'}); if (r.ok) { PHOTOS=await r.json(); if (!document.activeElement?.matches('input,select,textarea')) renderComp(); } } catch {} });
-load();
+window.addEventListener('focus', async () => { if (!me.user || !DATA.companions.length) return; try { const r = await api('/api/companions/photos'); if (r.ok) { PHOTOS=await r.json(); if (!document.activeElement?.matches('input,select,textarea')) renderComp(); } } catch {} });
+gate('companeros', load);
 

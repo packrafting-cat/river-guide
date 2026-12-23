@@ -12,7 +12,7 @@
  *   POST /api/push/flow-alerts  → (GitHub Actions, OIDC) mira el caudal de los tramos con aviso por caudal y
  *                                  prepara el mensaje de los que acaban de entrar «en su punto».
  *                                  Devuelve { alerts: [{ sid, messageId, title }] }; ?dry=1 no guarda nada.
- *   POST /api/push/admin        → { endpoint } marca el dispositivo del administrador (ADMIN_TOKEN)
+ *   POST /api/push/admin        → { endpoint } marca el dispositivo de alguien del equipo (zona «avisos»)
  *   POST /api/push/notify       → envía un aviso. Solo GitHub Actions del repo, con token OIDC.
  *                                  Cuerpo: { message: {title, body, url}, topic? } o { messageId, cursor, topic? }.
  *                                  Con topic (id de tramo) solo llega a quien sigue ese tramo;
@@ -25,7 +25,8 @@
  * Configuración en Cloudflare Pages: un binding D1 llamado DB. Nada más (sin secretos).
  */
 
-import { enc, fromB64u, schema, vapid, saveMessage, pushTo, isAdmin } from '../../_lib/push.js';
+import { enc, fromB64u, schema, vapid, saveMessage, pushTo } from '../../_lib/push.js';
+import { allowed, deny } from '../../_lib/auth.js';
 import { flowAlerts, flowNow } from '../../_lib/flow-alerts.js';
 
 const OIDC_ISSUER = 'https://token.actions.githubusercontent.com';
@@ -118,9 +119,11 @@ async function follow(request, env, db) {
 
 /** Marca este dispositivo como el del administrador (recibe avisos de correcciones y comentarios). */
 async function adminDevice(request, env, db) {
-  if (!isAdmin(request, env)) return json({ error: 'no autorizado' }, 401);
+  const no = await deny(request, env, 'avisos');
+  if (no) return no;
+  const who = await allowed(request, env, 'avisos');
   const { endpoint, on = true } = await request.json();
-  const r = await db.prepare('UPDATE subs SET admin = ? WHERE endpoint = ?').bind(on ? 1 : 0, endpoint || '').run();
+  const r = await db.prepare('UPDATE subs SET admin = ?, admin_user = ? WHERE endpoint = ?').bind(on ? 1 : 0, on ? who.id : null, endpoint || '').run();
   if (!r.meta.changes) return json({ error: 'activa primero los avisos en este dispositivo' }, 400);
   return json({ ok: true, admin: !!on });
 }

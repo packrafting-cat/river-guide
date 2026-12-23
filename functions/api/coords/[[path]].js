@@ -9,12 +9,14 @@
  *   POST   /api/coords/applied     → { ids: [...] } marca como aplicadas en la hoja
  *   DELETE /api/coords/<id>        → borra la decisión (vuelve a «sin decidir»)
  *
- * Todo requiere ADMIN_TOKEN. Tabla `coord_fixes` en la D1 (binding DB).
+ * Todo requiere la zona «trazados» (_lib/auth.js). Tabla `coord_fixes` en la D1 (binding DB).
  *
  * action: start | end | both | invert | keep (la hoja está bien) | loop (solo marcar ruta circular) | manual | alts (solo puntos alternativos)
  * alts: embarques y desembarques alternativos [{ type: putin|takeout, name, p: [lat, lon] }] → filas nuevas de la pestaña «Puntos» (124)
  * status: pendiente (por aplicar en la hoja) | aplicado | ok (no hay que tocar la hoja)
  */
+import { deny } from '../../_lib/auth.js';
+
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
 });
@@ -29,14 +31,6 @@ async function ensure(db) {
   // Tablas creadas antes de la 124: sin la columna «alts».
   const { results } = await db.prepare('PRAGMA table_info(coord_fixes)').all();
   if (!results.some((c) => c.name === 'alts')) await db.prepare('ALTER TABLE coord_fixes ADD COLUMN alts TEXT').run();
-}
-
-function authorized(request, env) {
-  const tok = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
-  if (!env.ADMIN_TOKEN || !tok || tok.length !== env.ADMIN_TOKEN.length) return false;
-  return crypto.subtle.timingSafeEqual
-    ? crypto.subtle.timingSafeEqual(new TextEncoder().encode(tok), new TextEncoder().encode(env.ADMIN_TOKEN))
-    : tok === env.ADMIN_TOKEN;
 }
 
 const point = (p) => (Array.isArray(p) && p.length === 2 && p.every((x) => Number.isFinite(Number(x)))
@@ -68,8 +62,8 @@ function cells(id, f) {
 export async function onRequest({ request, env, params }) {
   const db = env.DB;
   if (!db) return json({ error: 'falta la base de datos D1 (binding DB)' }, 500);
-  if (!env.ADMIN_TOKEN) return json({ error: 'Falta la variable ADMIN_TOKEN en Cloudflare' }, 503);
-  if (!authorized(request, env)) return json({ error: 'no autorizado' }, 401);
+  const no = await deny(request, env, 'trazados');
+  if (no) return no;
   await ensure(db);
   const key = (params.path || [])[0] || '';
   const m = request.method;

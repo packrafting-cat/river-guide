@@ -1,12 +1,10 @@
 // Panel de moderación: comentarios pendientes y correcciones propuestas.
 import { pushState, enable } from '/js/push.js?v=3';
+import { api as request, gate } from '/admin/session.js?v=1';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const KEY = 'rg-fotos-v2';
-let token = (() => { try { return JSON.parse(localStorage.getItem(KEY))?.token || ''; } catch { return ''; } })();
-const saveToken = (t) => { try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); s.token = t; localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* nada */ } };
-const api = (path, opts = {}) => fetch(`/api/community/${path}`, { ...opts, headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json', ...(opts.headers || {}) } });
+const api = (path, opts = {}) => request(`/api/community/${path}`, { ...opts, headers: { 'content-type': 'application/json', ...(opts.headers || {}) } });
 let names = new Map();
 const date = (s) => (s || '').slice(0, 16).replace('T', ' ');
 const tramo = (sid) => { const s = names.get(sid); return `<b>${esc(s ? `${s.r} · ${s.s}` : sid)}</b>`; };
@@ -69,12 +67,6 @@ window.rgPreviewCover=async(id,b)=>{
   catch(e){alert(e.message);b.disabled=false;}
 };
 
-function setConn(ok) { const b = $('#conn'); b.className = ok ? 'on' : 'off'; b.textContent = ok ? '● Conectado' : '○ Sin conectar'; }
-$('#conn').addEventListener('click', async () => {
-  const t = prompt('Clave de administración (la variable ADMIN_TOKEN de Cloudflare):', token || '');
-  if (t == null) return;
-  token = t.trim(); saveToken(token); load();
-});
 
 async function setStatus(kind, id, status) {
   if(kind==='companion'&&status==='done'&&!confirm('¿Confirmas que has revisado la propuesta, incluida la identidad y los permisos?'))return;
@@ -97,8 +89,7 @@ window.rgSet = setStatus;
 async function load() {
   const all = $('#showAll').checked;
   const r = await api(all ? 'admin?all=1' : 'admin').catch(() => null);
-  if (!r || !r.ok) { setConn(false); return; }
-  setConn(true);
+  if (!r || !r.ok) { $('#moderation-result').textContent = 'No se han podido leer los datos. Recarga la página.'; return; }
   const d = await r.json();
   $('#tR').textContent = d.totals.ratings; $('#tC').textContent = d.totals.comments; $('#tV').textContent = d.totals.votes;
   $('#comments').innerHTML = d.comments.length ? d.comments.map((c) => `<div class="item"><div class="meta">${tramo(c.sid)} · ${date(c.date)} · <span class="stars">${'★'.repeat(c.stars)}${'☆'.repeat(5 - c.stars)}</span> · ${esc(c.name || 'Anónimo')}${goto(c.sid)}</div><p>${esc(c.text)}</p>
@@ -125,7 +116,7 @@ $('#dev').addEventListener('click', async () => {
     let st = await pushState();
     if (!st.subscribed) { await enable(false); st = await pushState(); }
     const on = !st.admin;
-    const r = await fetch('/api/push/admin', { method: 'POST', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: JSON.stringify({ endpoint: st.endpoint, on }) });
+    const r = await request('/api/push/admin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ endpoint: st.endpoint, on }) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.error || 'error');
     paintDev(on);
@@ -133,7 +124,7 @@ $('#dev').addEventListener('click', async () => {
 });
 function paintDev(on) { const b = $('#dev'); b.className = on ? 'on' : ''; b.textContent = on ? '🔔 Avisos activados aquí' : '🔔 Avisos en este dispositivo'; }
 
-fetch('/data/index.json').then((r) => r.json()).then((list) => { names = new Map(list.map((s) => [s.id, { r: s.r, s: s.s }])); load(); }).catch(load);
+fetch('/data/index.json').then((r) => r.json()).then((list) => { names = new Map(list.map((s) => [s.id, { r: s.r, s: s.s }])); }).catch(() => {}).then(() => gate('comunidad', load));
 pushState().then((st) => paintDev(!!st.admin)).catch(() => {});
 
 

@@ -3,12 +3,13 @@
  * Solo se guarda lo mínimo: las URL directas de Google Fotos (lh3…, sin sufijo de tamaño).
  *
  *   GET    /api/picks          → { picks: { <clave>: { row, feature, gallery[], updated } } }  (público)
- *   PUT    /api/picks/<clave>  → guarda { row, feature, gallery[] }        (requiere ADMIN_TOKEN)
- *   DELETE /api/picks/<clave>  → borra (deshacer)                          (requiere ADMIN_TOKEN)
+ *   PUT    /api/picks/<clave>  → guarda { row, feature, gallery[] }        (requiere la zona «fotos»)
+ *   DELETE /api/picks/<clave>  → borra (deshacer)                          (requiere la zona «fotos»)
  *
  * <clave> es el id fijo del tramo o «fila-N» si la fila no tiene id.
- * ADMIN_TOKEN: variable secreta del proyecto de Cloudflare Pages (Settings → Variables and Secrets).
  */
+import { deny } from '../../_lib/auth.js';
+
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
 });
@@ -18,13 +19,6 @@ async function ensure(db) {
   await db.prepare('CREATE TABLE IF NOT EXISTS picks (key TEXT PRIMARY KEY, row INTEGER, feature TEXT, gallery TEXT, updated TEXT)').run();
   // «force»: la destacada elegida sustituye también a una imagen propia de la hoja.
   try { await db.prepare('ALTER TABLE picks ADD COLUMN force INTEGER DEFAULT 0').run(); } catch { /* ya existe */ }
-}
-
-function authorized(request, env) {
-  const tok = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
-  return env.ADMIN_TOKEN && tok && tok.length === env.ADMIN_TOKEN.length && crypto.subtle.timingSafeEqual
-    ? crypto.subtle.timingSafeEqual(new TextEncoder().encode(tok), new TextEncoder().encode(env.ADMIN_TOKEN))
-    : !!env.ADMIN_TOKEN && tok === env.ADMIN_TOKEN;
 }
 
 export async function onRequest({ request, env, params }) {
@@ -41,12 +35,11 @@ export async function onRequest({ request, env, params }) {
     return json({ picks });
   }
   if (m === 'GET' && key === 'auth') {
-    if (!env.ADMIN_TOKEN) return json({ ok: false, error: 'Falta la variable ADMIN_TOKEN en Cloudflare' }, 503);
-    return json({ ok: authorized(request, env) }, authorized(request, env) ? 200 : 401);
+    return await deny(request, env, 'fotos') || json({ ok: true });
   }
   if (!/^[a-z0-9-]{1,120}$/.test(key)) return json({ error: 'clave no válida' }, 400);
-  if (!env.ADMIN_TOKEN) return json({ error: 'Falta la variable ADMIN_TOKEN en Cloudflare' }, 503);
-  if (!authorized(request, env)) return json({ error: 'no autorizado' }, 401);
+  const no = await deny(request, env, 'fotos');
+  if (no) return no;
 
   if (m === 'PUT') {
     let body;

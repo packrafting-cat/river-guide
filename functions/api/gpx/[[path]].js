@@ -6,13 +6,15 @@
  *   GET  /api/gpx/<id>.json      → { id, name, pts: [[lat, lon, ele|null], …] }       (público)
  *   GET  /api/gpx/<id>.gpx       → el track como archivo GPX                          (público)
  *   GET  /api/gpx/<id>.kml       → el track como KML para Google Earth                (público)
- *   PUT  /api/gpx/<id>           → cuerpo: texto GPX                    (requiere ADMIN_TOKEN)
- *   DELETE /api/gpx/<id>         → borra                                (requiere ADMIN_TOKEN)
+ *   PUT  /api/gpx/<id>           → cuerpo: texto GPX                    (requiere la zona «gpx»)
+ *   DELETE /api/gpx/<id>         → borra                                (requiere la zona «gpx»)
  *
  * Los «p<n>» (rutas aportadas en /proponer/) solo son públicos cuando la propuesta está aprobada o en la hoja,
  * y entonces sin horas ni datos del aparato. Antes, solo para un administrador o para su autor (cabecera
  * «x-proposal-key» con la clave de la propuesta); a los demás se les responde 404, como si no existiera.
  */
+import { allowed, deny } from '../../_lib/auth.js';
+
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
 });
@@ -24,14 +26,6 @@ async function ensure(db) {
   try { await db.prepare('ALTER TABLE gpx ADD COLUMN raw TEXT').run(); } catch { /* ya existe */ }
 }
 const RAW_MAX = 1.5e6;
-
-function authorized(request, env) {
-  const tok = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
-  if (!env.ADMIN_TOKEN || !tok || tok.length !== env.ADMIN_TOKEN.length) return false;
-  return crypto.subtle.timingSafeEqual
-    ? crypto.subtle.timingSafeEqual(new TextEncoder().encode(tok), new TextEncoder().encode(env.ADMIN_TOKEN))
-    : tok === env.ADMIN_TOKEN;
-}
 
 const R = 6371;
 const rad = (d) => (d * Math.PI) / 180;
@@ -102,7 +96,7 @@ const sha = async (s) => [...new Uint8Array(await crypto.subtle.digest('SHA-256'
 /** Quién pide un «p<n>»: 'full' (administrador o autor), 'public' (ya aprobada) o null (no se enseña). */
 async function access(db, request, env, wid) {
   if (!isProposal(wid)) return 'public';
-  if (authorized(request, env)) return 'full';
+  if (await allowed(request, env, 'propuestas')) return 'full';
   const p = await db.prepare('SELECT status, keyhash FROM proposals WHERE id = ?').bind(Number(wid.slice(1))).first().catch(() => null);
   if (!p) return null;
   const key = request.headers.get('x-proposal-key');
@@ -120,7 +114,7 @@ export async function onRequest({ request, env, params }) {
   if (m === 'GET' && !raw) {
     const { results } = await db.prepare('SELECT wid, n, km, updated FROM gpx').all();
     const gpx = {};
-    const open = authorized(request, env) ? null : new Set(((await db.prepare(`SELECT id FROM proposals WHERE status IN ${PUBLIC}`).all().catch(() => null))?.results || []).map((p) => `p${p.id}`));
+    const open = await allowed(request, env, 'propuestas') ? null : new Set(((await db.prepare(`SELECT id FROM proposals WHERE status IN ${PUBLIC}`).all().catch(() => null))?.results || []).map((p) => `p${p.id}`));
     for (const r of results) if (!open || !isProposal(r.wid) || open.has(r.wid)) gpx[r.wid] = { n: r.n, km: r.km, updated: r.updated };
     return json({ gpx });
   }
@@ -155,8 +149,8 @@ export async function onRequest({ request, env, params }) {
     return json({ id: wid, name: r.name, pts });
   }
 
-  if (!env.ADMIN_TOKEN) return json({ error: 'Falta la variable ADMIN_TOKEN en Cloudflare' }, 503);
-  if (!authorized(request, env)) return json({ error: 'no autorizado' }, 401);
+  const no = await deny(request, env, 'gpx');
+  if (no) return no;
 
   if (m === 'PUT') {
     const text = await request.text();

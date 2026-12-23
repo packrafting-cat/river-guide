@@ -1,11 +1,12 @@
-// Backlog compartido del equipo. Los datos solo llegan con la clave de administración (la misma de todo /admin/).
+// Backlog compartido del equipo. Los datos solo llegan a quien ha entrado (session.js).
+import { api as request, gate, me } from '/admin/session.js?v=1';
+
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const KEY = 'rg-fotos-v2', ME = 'rg-admin-nombre';
+const ME = 'rg-admin-nombre';
 const ls = (k) => { try { return localStorage.getItem(k) || ''; } catch { return ''; } };
 const put = (k, v) => { try { localStorage.setItem(k, v); } catch { /* sin almacenamiento */ } };
-const store = () => { try { return JSON.parse(ls(KEY)) || {}; } catch { return {}; } };
-let token = store().token || '', tasks = [], tab = 'open', editing = null;
+let tasks = [], tab = 'open', editing = null;
 const ST = { blocked: 'Bloqueada', todo: 'Pendiente', doing: 'En curso', done: 'Hecha' };
 const TABS = { open: 'Abiertas', doing: 'En curso', todo: 'Pendientes', blocked: 'Bloqueadas', done: 'Hechas' };
 const ORDER = ['doing', 'blocked', 'todo', 'done'];
@@ -14,10 +15,10 @@ function say(text, err) { const m = $('#msg'); m.textContent = text || ''; m.cla
 async function api(path = '', method = 'GET', body) {
   let r;
   try {
-    r = await fetch(`/api/backlog${path}`, { method, headers: { authorization: `Bearer ${token}`, ...(body ? { 'content-type': 'application/json' } : {}) }, body: body && JSON.stringify({ ...body, by: ls(ME) }) });
+    r = await request(`/api/backlog${path}`, { method, headers: body ? { 'content-type': 'application/json' } : {}, body: body && JSON.stringify({ ...body, by: ls(ME) }) });
   } catch { throw Object.assign(new Error('Sin conexión. No se ha guardado nada: vuelve a intentarlo.'), { status: 0 }); }
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw Object.assign(new Error(j.error || `Error ${r.status}`), { status: r.status, task: j.task });
+  if (!r.ok) throw Object.assign(new Error(r.status === 401 ? 'La sesión había terminado y no se ha guardado. Pulsa Guardar otra vez.' : j.error || `Error ${r.status}`), { status: r.status, task: j.task });
   return j;
 }
 
@@ -47,23 +48,10 @@ function render() {
     || `<p class="empty">${!tasks.length ? 'El backlog está vacío. Añade una tarea o importa un archivo Markdown.' : q ? 'Ninguna tarea coincide con la búsqueda.' : 'No hay tareas en este estado.'}</p>`;
   $('#owners').innerHTML = [...new Set(tasks.map((t) => t.owner).filter(Boolean))].map((o) => `<option value="${esc(o)}">`).join('');
 }
-function connected(ok) {
-  $('#conn').className = ok ? 'on' : 'off'; $('#conn').textContent = ok ? '● Conectado' : '○ Sin conectar';
-  $('#lock').hidden = ok; $('#panel').hidden = !ok;
-  if (!ok) { tasks = []; $('#list').innerHTML = ''; }
-}
 async function load() {
-  if (!token) return connected(false);
-  try { tasks = (await api()).tasks; connected(true); render(); } catch (e) {
-    if (e.status === 401) { connected(false); say('La clave no es correcta.', true); } else say(e.message, true);
-  }
+  try { tasks = (await api()).tasks; $('#panel').hidden = false; $('#me').hidden = !!me.user.id; render(); } catch (e) { say(e.message, true); }
 }
 const swap = (t) => { tasks = tasks.map((x) => (x.id === t.id ? t : x)); };
-function askKey() {
-  const t = prompt('Clave de administración (la variable ADMIN_TOKEN de Cloudflare):', '');
-  if (t == null || !t.trim()) return;
-  token = t.trim(); put(KEY, JSON.stringify({ ...store(), token })); say(''); load();
-}
 function askName() {
   const n = prompt('Tu nombre, para que el equipo sepa quién cambia cada tarea:', ls(ME));
   if (n != null) { put(ME, n.trim().slice(0, 60)); if (n.trim()) say(`Tus cambios saldrán como «${n.trim().slice(0, 60)}».`); }
@@ -116,7 +104,6 @@ $('#q').addEventListener('input', render);
 $('#new').addEventListener('click', () => open());
 $('#reload').addEventListener('click', () => { say(''); load(); });
 $('#me').addEventListener('click', askName);
-$('#conn').addEventListener('click', askKey); $('#unlock').addEventListener('click', askKey);
 $('#copy').addEventListener('click', async () => {
   const H = { doing: 'En curso', blocked: 'Bloqueado', todo: 'Pendiente', done: 'Hecho' };
   const md = `# Backlog River Guide\n\n${ORDER.map((s) => { const l = tasks.filter((t) => t.status === s); return l.length ? `## ${H[s]}\n\n${l.map((t) => `- [${s === 'done' ? 'x' : ' '}] **${t.title}**${t.body ? `: ${t.body.replace(/\n+/g, '\n  ')}` : ''}${t.owner ? `\n  Responsable: ${t.owner}` : ''}`).join('\n')}\n` : ''; }).filter(Boolean).join('\n')}`;
@@ -131,4 +118,4 @@ $('#if').addEventListener('submit', async (ev) => {
     $('#import').close(); await load(); say(`${r.added} tareas importadas${r.skipped ? ` · ${r.skipped} ya estaban` : ''}.`);
   } catch (e) { fail($('#ie'), e.message); } finally { if (b) b.disabled = false; }
 });
-load();
+gate('backlog', load);

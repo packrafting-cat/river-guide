@@ -2,22 +2,17 @@
  * Errores de la hoja · datos privados para /admin/hoja/ (tarea 123). No escribe en la hoja.
  *
  *   POST   /api/hoja/data        la sincronización deja aquí la lista. OIDC del workflow sync-data.yml (o ADMIN_TOKEN).
- *   GET    /api/hoja             → { data, marks }                              Requiere ADMIN_TOKEN.
- *   GET    /api/hoja/summary     → { total, counts, updated } (portada)         Requiere ADMIN_TOKEN.
- *   PUT    /api/hoja/marks/<key> { mark: 'luego' | 'no-tramo', note }           Requiere ADMIN_TOKEN.
- *   DELETE /api/hoja/marks/<key> quita la marca                                 Requiere ADMIN_TOKEN.
+ *   GET    /api/hoja             → { data, marks }                              Zona «hoja».
+ *   GET    /api/hoja/summary     → { total, counts, updated } (portada)         Zona «hoja».
+ *   PUT    /api/hoja/marks/<key> { mark: 'luego' | 'no-tramo', note }           Zona «hoja».
+ *   DELETE /api/hoja/marks/<key> quita la marca                                 Zona «hoja».
  */
+import { allowed, deny } from '../../_lib/auth.js';
 import { inspectIngestOIDC } from '../../_lib/ingest-oidc.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
 });
-function isAdmin(request, env) {
-  const a = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '').trim(), b = String(env.ADMIN_TOKEN || '').trim();
-  if (!a || !b || a.length !== b.length) return false;
-  const x = new TextEncoder().encode(a), y = new TextEncoder().encode(b);
-  return crypto.subtle.timingSafeEqual ? crypto.subtle.timingSafeEqual(x, y) : a === b;
-}
 const MARKS = new Set(['luego', 'no-tramo']);
 
 async function ensure(db) {
@@ -32,7 +27,7 @@ export async function onRequest({ request, env, params }) {
   const m = request.method;
 
   if (m === 'POST' && area === 'data') {
-    const admin = isAdmin(request, env);
+    const admin = await allowed(request, env, 'hoja');
     const reason = admin ? null : await inspectIngestOIDC(request, 'hoja', { env });
     if (reason !== null) return json({ error: 'no autorizado', reason }, 401);
     const text = await request.text();
@@ -49,8 +44,8 @@ export async function onRequest({ request, env, params }) {
     return json({ ok: true, auth, rows: data.rows.length });
   }
 
-  if (!env.ADMIN_TOKEN) return json({ error: 'Falta la variable ADMIN_TOKEN en Cloudflare' }, 503);
-  if (!isAdmin(request, env)) return json({ error: 'no autorizado' }, 401);
+  const no = await deny(request, env, 'hoja');
+  if (no) return no;
   await ensure(db);
 
   if (m === 'GET' && (!area || area === 'summary')) {

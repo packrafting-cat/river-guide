@@ -13,7 +13,6 @@
     main { max-width: 1000px; margin: 0 auto; padding: 16px 20px 40px; }
     button { font: inherit; border: 0; border-radius: 6px; padding: 7px 12px; cursor: pointer; background: #e3ebef; }
     .on { background: #2e8b57; color: #fff; } .off { background: #c0392b; color: #fff; }
-    .lock { background: #fff; border-radius: 10px; padding: 24px; text-align: center; box-shadow: 0 1px 3px #0002; margin-top: 30px; }
     h2 { font-size: 16px; margin: 22px 0 8px; color: #0d4f6c; }
     .grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
     .card { display: block; background: #fff; border-radius: 10px; padding: 12px 14px; box-shadow: 0 1px 3px #0002; color: inherit; text-decoration: none; }
@@ -24,28 +23,16 @@
     .card .n.alert { color: #c0392b; }
     .ext b::after { content: ' ↗'; font-weight: 400; }
     .meta { color: #5b6b76; font-size: 13px; }
-    .hint { text-align: left; max-width: 640px; margin: 18px auto 0; background: #fff8e1; border: 1px solid #f0d98a; border-radius: 8px; padding: 10px 14px; font-size: 13.5px; }
-    .hint code { background: #f3ead0; padding: 0 4px; border-radius: 4px; }
-    .foot-hint { margin-top: 26px; }
+    .hint { text-align: left; max-width: 640px; margin: 0 0 4px; background: #fff8e1; border: 1px solid #f0d98a; border-radius: 8px; padding: 10px 14px; font-size: 13.5px; }
+    [hidden] { display: none !important; }
   </style>
 </head>
 <body>
-  <header><h1>Administración · The River Guide</h1><button type="button" id="conn" class="off">○ Sin conectar</button></header>
+  <header><h1>Administración · The River Guide</h1><button type="button" id="conn" class="off">○ Sin entrar</button></header>
   <main>
-    <div id="lock" class="lock">
-      <p>Esta página es solo para administración. Escribe la clave de administración (ADMIN_TOKEN) para continuar.</p>
-      <button type="button" id="unlock" class="on">Escribir la clave</button>
-      <p id="err" class="meta"></p>
-      <div class="hint">
-        <b>¿Dónde está la clave?</b> Es la variable secreta <code>ADMIN_TOKEN</code> del proyecto de Cloudflare Pages de la River Guide:
-        <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener">dash.cloudflare.com</a> → Workers &amp; Pages → el proyecto de la River Guide → Settings → Variables and Secrets.
-        Cloudflare no deja volver a verla una vez guardada: guárdala en tu gestor de contraseñas. Si la pierdes, crea allí un valor nuevo (Edit → nuevo valor → Save), espera a que se despliegue y escríbelo aquí.
-        Cada navegador la recuerda una vez escrita, y sirve para todas las páginas de administración (fotos, GPX y comunidad).
-      </div>
-    </div>
+    <p id="second" class="hint" hidden><b>Solo tienes un dispositivo.</b> <a href="/admin/accesos/">Añade otro</a> para poder entrar si lo pierdes.</p>
     <div id="panel" hidden></div>
-    <p class="meta foot-hint" id="keyhint" hidden>🔑 Recordatorio: la clave de administración es la variable secreta <code>ADMIN_TOKEN</code> de Cloudflare Pages (proyecto de la River Guide → Settings → Variables and Secrets). Cloudflare no la muestra una vez guardada: tenla en tu gestor de contraseñas.</p>
   </main>
-  <script type="module" src="/admin/admin.js?v=12"></script>
+  <script type="module" src="/admin/admin.js?v=13"></script>
 </body>
 </html>

@@ -2,6 +2,8 @@
 // todas las fotos visibles (por defecto: fotos recomendadas, sin vídeos). Ctrl+clic quita o
 // vuelve a poner una foto en la galería. Se guarda al instante en el servidor (D1) y se pasa al
 // siguiente tramo, que ya está precargado.
+import { api as request, gate, me } from '/admin/session.js?v=1';
+
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const KEY = 'rg-fotos-v2';
@@ -11,7 +13,7 @@ const THUMB = '=w400-h300-c';
 const store = (() => {
   let s;
   try { s = JSON.parse(localStorage.getItem(KEY)); } catch { /* nada */ }
-  return { picks: {}, skipped: {}, history: [], outbox: {}, onlyPhotos: true, onlyGood: true, token: '', ...(s || {}) };
+  return { picks: {}, skipped: {}, history: [], outbox: {}, onlyPhotos: true, onlyGood: true, ...(s || {}) };
 })();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* sin almacenamiento */ } };
 const good = (p) => !p.v && p.w >= 1200 && p.w / p.h >= 1.3;
@@ -43,16 +45,16 @@ function toast(text, ms = 1800) {
 }
 
 // --------------------------------------------------------------- servidor
-const api = (path, opts = {}) => fetch(`/api/picks${path}`, {
-  ...opts, headers: { 'content-type': 'application/json', authorization: `Bearer ${store.token}`, ...(opts.headers || {}) },
+const api = (path, opts = {}) => request(`/api/picks${path}`, {
+  ...opts, headers: { 'content-type': 'application/json', ...(opts.headers || {}) },
 });
 async function flush() {
-  if (!store.token) { setConn(false); return; }
+  if (!me.user) { setConn(false); return; }
   for (const [k, job] of Object.entries(store.outbox)) {
     try {
       const r = job.del ? await api(`/${k}`, { method: 'DELETE' }) : await api(`/${k}`, { method: 'PUT', body: JSON.stringify(job) });
       if (r.ok) { delete store.outbox[k]; save(); }
-      else if (r.status === 401 || r.status === 503) { setConn(false, (await r.json().catch(() => ({}))).error); return; }
+      else if ([401, 403, 503].includes(r.status)) { setConn(false, (await r.json().catch(() => ({}))).error); return; }
     } catch { setConn(false, 'Sin conexión: se reintentará'); return; }
   }
   setConn(true);
@@ -61,17 +63,8 @@ function setConn(ok, why) {
   const n = Object.keys(store.outbox).length;
   const el = $('#conn');
   el.className = `conn ${ok ? 'ok' : 'off'}`;
-  el.textContent = ok ? (n ? `Guardando… (${n})` : '● Guardado en el servidor') : `○ Sin conectar${n ? ` · ${n} por guardar` : ''}`;
-  el.title = why || (ok ? 'Las elecciones se guardan al momento' : 'Pulsa para introducir la clave de administración');
-}
-async function connect() {
-  const t = prompt('Clave de administración (la variable ADMIN_TOKEN de Cloudflare):', store.token || '');
-  if (t == null) return;
-  store.token = t.trim();
-  save();
-  const r = await api('/auth').catch(() => null);
-  if (r?.ok) { toast('Conectado: las elecciones se guardan en el servidor.'); flush(); }
-  else { setConn(false, (await r?.json().catch(() => ({})))?.error || 'Clave incorrecta'); toast('Clave incorrecta o falta ADMIN_TOKEN en Cloudflare', 3000); }
+  el.textContent = ok ? (n ? `Guardando… (${n})` : '● Guardado en el servidor') : `○ Sin entrar${n ? ` · ${n} por guardar` : ''}`;
+  el.title = why || (ok ? 'Las elecciones se guardan al momento' : 'Pulsa para entrar');
 }
 
 // --------------------------------------------------------------- pantalla
@@ -217,7 +210,6 @@ $('#onlyGood').addEventListener('change', (e) => { store.onlyGood = e.target.che
 $('#keep').addEventListener('click', () => pick(null));
 $('#skip').addEventListener('click', skip);
 $('#undo').addEventListener('click', undo);
-$('#conn').addEventListener('click', connect);
 document.addEventListener('keydown', (e) => {
   if (e.target.closest('input, textarea')) return;
   if (e.key === 'Escape') $('#zoom').hidden = true;
@@ -244,6 +236,6 @@ setInterval(() => { if (Object.keys(store.outbox).length) flush(); }, 15000);
     $('#grid').innerHTML = '<p class="msg">No se ha podido cargar la lista de tramos.</p>';
     return;
   }
-  flush();
   show();
+  gate('fotos', flush, { conn: false });
 })();

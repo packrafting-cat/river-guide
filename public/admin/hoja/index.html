@@ -43,13 +43,9 @@
   </style>
 </head>
 <body>
-  <header><h1>Errores de la hoja</h1><a href="/admin/">← Administración</a></header>
+  <header><h1>Errores de la hoja</h1><a href="/admin/">← Administración</a><button type="button" id="conn">○ Sin entrar</button></header>
   <main>
-    <div id="lock" class="lock" hidden>
-      <p>Esta página es solo para administración.</p>
-      <button type="button" id="unlock" class="main">Escribir la clave</button>
-      <p id="err" class="muted" role="alert"></p>
-    </div>
+    <p id="err" class="muted" role="alert"></p>
     <div id="panel" hidden>
       <p id="info" class="muted"></p>
       <details id="auto" class="it" hidden><summary></summary><div class="body"></div></details>
@@ -77,6 +73,6 @@
     </div>
   </main>
   <div id="msg" role="status" hidden></div>
-  <script type="module" src="/admin/hoja/hoja.js?v=3"></script>
+  <script type="module" src="/admin/hoja/hoja.js?v=4"></script>
 </body>
 </html>

@@ -20,6 +20,7 @@
  * sincronización lo usa como track cuando la columna GPX de la hoja apunta ahí.
  */
 import { cleanCredit, creditColumn } from '../../_lib/credits.js';
+import { allowed, deny } from '../../_lib/auth.js';
 import { normalizeDescent, ensureDescents } from '../../_lib/descents.js';
 import { notifyAdmins, schema, saveMessage, pushTo } from '../../_lib/push.js';
 import { parseGpx, simplifyPts, trackName } from '../../_lib/gpxlib.js';
@@ -41,12 +42,6 @@ const MIN_TEXT = 40;
 const USES = ['abrir', 'gpx', 'guiado', 'texto', 'blanco', 'descenso', 'audio', 'enviada-gpx', 'enviada-sin-gpx'];
 const SYNC_WORKFLOW = 'https://github.com/packrafting-cat/river-guide/actions/workflows/sync-data.yml';
 const SYNC_DISPATCH = 'https://api.github.com/repos/packrafting-cat/river-guide/actions/workflows/sync-data.yml/dispatches';
-
-function authorized(request, env) {
-  const tok = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
-  if (!env.ADMIN_TOKEN || !tok || tok.length !== env.ADMIN_TOKEN.length) return false;
-  return crypto.subtle.timingSafeEqual ? crypto.subtle.timingSafeEqual(enc.encode(tok), enc.encode(env.ADMIN_TOKEN)) : tok === env.ADMIN_TOKEN;
-}
 
 let ready = false;
 async function ensure(db) {
@@ -147,11 +142,11 @@ function view(r, admin) {
 }
 
 async function canEdit(db, request, env, id, url) {
-  if (authorized(request, env)) return { admin: true };
+  // Con la clave de la propuesta actúa como autor, aunque en ese navegador haya también una sesión del equipo.
   const key = url.searchParams.get('key') || '';
-  if (!key) return null;
-  const r = await db.prepare('SELECT keyhash FROM proposals WHERE id = ?').bind(id).first();
-  return r && r.keyhash === await sha(`rg-prop:${key}`) ? { admin: false } : null;
+  const r = key && await db.prepare('SELECT keyhash FROM proposals WHERE id = ?').bind(id).first();
+  if (r && r.keyhash === await sha(`rg-prop:${key}`)) return { admin: false };
+  return await allowed(request, env, 'propuestas') ? { admin: true } : null;
 }
 
 // ---------- IA (Workers AI, binding «AI»; si no está configurado, se dice y ya) ----------
@@ -182,7 +177,7 @@ function parseAiJson(t) {
 /** Límite por hora compartido por la ayuda de texto y el audio. Devuelve la respuesta de error o null. */
 async function aiGate(request, env, db) {
   if (!env.AI) return json({ error: 'La ayuda con IA no está disponible ahora mismo.', code: 'no-ai' }, 501);
-  const admin = authorized(request, env);
+  const admin = await allowed(request, env, 'propuestas');
   const iph = await ipHash(request);
   if (!admin) {
     const since = Date.now() - 3600e3;
@@ -247,7 +242,8 @@ async function aiFill(request, env, db) {
 }
 
 async function syncGuide(request, env, db) {
-  if (!authorized(request, env)) return json({ error: 'No autorizado' }, 401);
+  const no = await deny(request, env, 'sincronizar');
+  if (no) return no;
   if (request.method === 'GET') return json({ configured: !!env.GITHUB_SYNC_TOKEN, workflow: SYNC_WORKFLOW });
   if (request.method !== 'POST') return json({ error: 'Método no permitido' }, 405);
   if (!env.GITHUB_SYNC_TOKEN) return json({ error: 'La sincronización directa aún no está configurada.', code: 'not-configured', workflow: SYNC_WORKFLOW }, 503);
@@ -288,7 +284,8 @@ export async function onRequest({ request, env, params }) {
     return new Response(null, { status: 204 });
   }
   if (parts[0] === 'uso' && m === 'GET') {
-    if (!authorized(request, env)) return json({ error: 'No autorizado' }, 401);
+    const no = await deny(request, env, 'propuestas');
+    if (no) return no;
     const { results } = await db.prepare('SELECT e, SUM(n) AS n FROM proposal_use WHERE day >= ? GROUP BY e').bind(new Date(Date.now() - 30 * 86400e3).toISOString().slice(0, 10)).all();
     return json({ days: 30, use: Object.fromEntries(results.map((x) => [x.e, x.n])) });
   }
@@ -308,7 +305,7 @@ export async function onRequest({ request, env, params }) {
     }
     const iph = await ipHash(request);
     const recent = await db.prepare('SELECT COUNT(*) AS n FROM proposals WHERE iph = ? AND created > ?').bind(iph, new Date(Date.now() - 3600e3).toISOString()).first();
-    if (!authorized(request, env) && (recent?.n || 0) >= 10) return json({ error: 'Demasiadas propuestas en poco tiempo. Prueba más tarde.' }, 429);
+    if ((recent?.n || 0) >= 10 && !await allowed(request, env, 'propuestas')) return json({ error: 'Demasiadas propuestas en poco tiempo. Prueba más tarde.' }, 429);
     const key = hex(crypto.getRandomValues(new Uint8Array(16)));
     const fields = cleanFields(b.fields);
     if (!edit && !hasGpx) {
@@ -337,7 +334,8 @@ export async function onRequest({ request, env, params }) {
 
   // Lista (admin)
   if (!parts.length && m === 'GET') {
-    if (!authorized(request, env)) return json({ error: 'No autorizado' }, 401);
+    const no = await deny(request, env, 'propuestas');
+    if (no) return no;
     const { results } = await db.prepare("SELECT p.*, (SELECT COUNT(*) FROM gpx g WHERE g.wid = 'p' || p.id) AS hasGpx FROM proposals p ORDER BY p.id DESC LIMIT 300").all();
     return json({ proposals: results.map((r) => view(r, true)) });
   }
@@ -370,7 +368,8 @@ export async function onRequest({ request, env, params }) {
   }
 
   if (parts[1] === 'status' && m === 'POST') {
-    if (!authorized(request, env)) return json({ error: 'No autorizado' }, 401);
+    const no = await deny(request, env, 'propuestas');
+    if (no) return no;
     const b = await request.json().catch(() => ({}));
     if (!STATUSES.includes(b.status)) return json({ error: 'Estado no válido' }, 400);
     const previous = await db.prepare('SELECT id, status, kind, name, fields FROM proposals WHERE id = ?').bind(id).first();
@@ -401,7 +400,8 @@ export async function onRequest({ request, env, params }) {
   }
 
   if (m === 'DELETE') {
-    if (!authorized(request, env)) return json({ error: 'No autorizado' }, 401);
+    const no = await deny(request, env, 'propuestas');
+    if (no) return no;
     await schema(db);
     await db.batch([db.prepare('DELETE FROM proposals WHERE id = ?').bind(id), db.prepare('DELETE FROM gpx WHERE wid = ?').bind(`p${id}`), db.prepare('DELETE FROM proposal_subs WHERE proposal_id = ?').bind(id)]);
     return json({ ok: true });

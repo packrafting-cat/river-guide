@@ -15,7 +15,7 @@
  *   POST /api/community/hazard             → { sid, cid, kind, place, day, text?, credit? } aviso de peligro: se publica al momento como «sin confirmar»
  *   GET  /api/community/hazards/<id>       → { hazards: [{ kind, place, text, day, confirmed }] }
  *   GET  /api/community/mine?cid=          → valoraciones, votos y correcciones de ese navegador
- * Administración (Authorization: Bearer ADMIN_TOKEN):
+ * Administración (zona «comunidad», _lib/auth.js):
  *   GET  /api/community/admin              → comentarios pendientes y correcciones abiertas
  *   GET  /api/community/admin/new?since=   → correcciones y comentarios creados después de «since»
  *   POST /api/community/admin/comment/<n>  → { status: 'ok' | 'rejected' }
@@ -31,8 +31,9 @@
  * solo lo ve el administrador.
  */
 import { noticePreference, notifyCommunityAccepted } from '../../_lib/community-notices.js';
-import { notifyAdmins, isAdmin } from '../../_lib/push.js';
 import { cleanCredit, creditColumn, creditKinds, setCredit, tramoCredits } from '../../_lib/credits.js';
+import { notifyAdmins } from '../../_lib/push.js';
+import { deny } from '../../_lib/auth.js';
 import { ensureHazards, normalizeHazard, addHazard, publicHazards, hazardList, HAZARD_STATUSES } from '../../_lib/hazards.js';
 import { normalizeDescent, resolveFlow, ensureDescents, nameKey } from '../../_lib/descents.js';
 import { normalizeLists } from '../../_lib/companion-lists.js';
@@ -505,7 +506,8 @@ export async function onRequest({ request, env, params }) {
     if (m === 'POST' && route === 'companion-proposal') return companionProposal(request, env, db);
     if (m === 'POST' && route === 'correction') return correction(request, env, db);
     if (route === 'admin' || route.startsWith('admin/')) {
-      if (!isAdmin(request, env)) return json({ error: 'no autorizado' }, 401);
+      const no = await deny(request, env, 'comunidad');
+      if (no) return no;
       return admin(request, env, db, route);
     }
     return json({ error: 'no encontrado' }, 404);

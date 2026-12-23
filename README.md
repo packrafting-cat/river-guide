@@ -59,9 +59,30 @@ Navegador: Leaflet carga index.json una vez y filtra/busca en el cliente.
 
 La lista de cada ficha sale de `public/data/calendar.json`: fecha, compañeros con permiso (`p`), número de los demás (`po`) y álbumes de fotos (`f`, solo si la fila tiene artículo). El botón «Añadir un descenso» (`public/js/descensos.js`) guarda en la D1 (tabla `descents`) la fecha y, si se quiere, compañeros y álbumes; sale en la lista al publicarlo en `/admin/comunidad/`. No suma en el calendario ni en las estadísticas, que solo cuentan la hoja.
 
+## Acceso a /admin/ (passkeys)
+
+Cada persona entra con su passkey (huella, cara o PIN) y tiene un papel. No hay clave compartida.
+
+| Papel | Puede |
+|---|---|
+| Moderador | Comunidad, propuestas, backlog y avisos en su móvil |
+| Editor | Todas las herramientas y lanzar la sincronización |
+| Responsable | Lo anterior y dar, cambiar o retirar accesos en `/admin/accesos/` |
+
+- **Alta**: la persona responsable crea un enlace de un solo uso (3 días; 1 hora para el segundo dispositivo). El código va detrás de `#`, así que no llega a los registros del servidor. Cada persona tiene dos dispositivos como máximo.
+- **Primera vez, o si se pierden los dos dispositivos**: `/admin/` → «Acceso de emergencia» con `ADMIN_TOKEN` (una hora) → `/admin/accesos/`.
+- **Retirar**: borra sus passkeys, sesiones, enlaces y avisos de moderación; la siguiente petición ya falla. Siempre queda una persona responsable.
+- **Sesión**: 30 días, en una cookie `HttpOnly`. Para cambiar accesos se vuelve a pedir la passkey si hace más de 10 minutos que no se usa.
+- **`ADMIN_TOKEN`** queda para los procesos automáticos (`Authorization: Bearer …`, p. ej. los Apps Script) y para emergencias. Los workflows de GitHub usan OIDC y no pasan por aquí.
+- **Dominio**: las passkeys están ligadas a `packrafting.cat` y solo se aceptan desde la guía. Si la guía cambia de subdominio, añade la dirección nueva en la variable `AUTH_ORIGINS` de Cloudflare Pages (`https://…`, separadas por comas) y siguen valiendo. En las vistas previas (`*.river-guide.pages.dev`) y en `localhost` las passkeys son propias de esa dirección, solo para probar.
+
+Código: `functions/_lib/auth.js` es el **único** sitio que comprueba el acceso (papeles en `ROLES`, zonas en `AREAS`). Una función nueva empieza con `const no = await deny(request, env, 'zona'); if (no) return no;`, siempre con `await`. `functions/_lib/webauthn.js` verifica las firmas, `functions/api/auth/` es la API y `public/js/passkey.js` la parte del navegador; ninguno de los tres depende de `/admin/`, salvo los enlaces de alta. En el panel, cada página llama a `gate('zona', cargar)` de `public/admin/session.js`. Los usuarios públicos serían filas de `auth_users` con el papel `user`, que no abre ninguna zona; faltaría su propio registro. Tablas `auth_*` en D1: se crean solas y guardan un nombre, sin email; de enlaces y sesiones solo la huella.
+
+Pruebas: `node --test scripts/auth.test.mjs`.
+
 ## Backlog del equipo (/admin/backlog/)
 
-Tareas compartidas entre los desarrolladores, en la D1 (tabla `backlog`). Este repositorio es público: **no guardes aquí el contenido del backlog**. La API (`functions/api/backlog/[[path]].js`) pide `ADMIN_TOKEN` también para leer. Cada tarea lleva un número de versión, así que dos personas no se pisan los cambios. Admite importar y copiar en Markdown. Pruebas: `node --test scripts/test-backlog.mjs`.
+Tareas compartidas entre los desarrolladores, en la D1 (tabla `backlog`). Este repositorio es público: **no guardes aquí el contenido del backlog**. La API (`functions/api/backlog/[[path]].js`) pide haber entrado también para leer. Cada tarea lleva un número de versión, así que dos personas no se pisan los cambios. Admite importar y copiar en Markdown. Pruebas: `node --test scripts/test-backlog.mjs`.
 
 ## Errores de la hoja (/admin/hoja/)
 
@@ -119,7 +140,7 @@ Prueba en [Actions → Sincronizar datos de la hoja → Run workflow](https://gi
 
 **Aportar una ruta sin GPX (`/proponer/`)**: cuatro entradas a la misma ficha editable: con el GPX, paso a paso (`public/js/ruta-asistente.js`), con texto o audio, o ficha en blanco. El embarque y el desembarque se marcan en el mapa (`public/js/point-picker.js`) y se avisa si el río o el tramo ya están en la guía (`public/js/tramo-existente.js`). Sin GPX hacen falta el río y, además, los dos puntos o un texto. `/api/puntos` sugiere embarques y desembarques de whitewater.guide (solo tramos con licencia Creative Commons sin «ND»; las regiones CC BY-NC obligan a revisar esto si la guía pasa a ser comercial). El rango ideal de caudal va a las columnas opcionales «Caudal Ideal Min» y «Caudal Ideal Max». El texto y el audio usan Workers AI (binding `AI` en Cloudflare Pages); el audio no se guarda. `proposal_use` (D1) cuenta qué opción se usa, sin identificar a nadie.
 
-**Forzar sincronización desde `/admin/propuestas/`**: el botón invoca `POST /api/propuestas/sync` (solo con `ADMIN_TOKEN`). Para habilitarlo, añade en Cloudflare Pages, Settings → Variables and Secrets, el secreto `GITHUB_SYNC_TOKEN`: un token de GitHub de acceso limitado al repositorio `packrafting-cat/river-guide`, con Actions: Read and write (y Metadata: Read). No debe incluirse en JavaScript público ni compartirse por chat. Sin el secreto, el botón indica cómo lanzar `Run workflow` manualmente con `force` marcado en `main`. El flujo solo sincroniza filas ya incorporadas a la hoja; no importa automáticamente propuestas aprobadas.
+**Forzar sincronización desde `/admin/propuestas/`**: el botón invoca `POST /api/propuestas/sync` (papel de editor o `ADMIN_TOKEN`). Para habilitarlo, añade en Cloudflare Pages, Settings → Variables and Secrets, el secreto `GITHUB_SYNC_TOKEN`: un token de GitHub de acceso limitado al repositorio `packrafting-cat/river-guide`, con Actions: Read and write (y Metadata: Read). No debe incluirse en JavaScript público ni compartirse por chat. Sin el secreto, el botón indica cómo lanzar `Run workflow` manualmente con `force` marcado en `main`. El flujo solo sincroniza filas ya incorporadas a la hoja; no importa automáticamente propuestas aprobadas.
 
 ### 2. Cloudflare Pages
 1. [Cloudflare → Workers & Pages → Create → Pages → Connect to Git](https://dash.cloudflare.com/?to=/:account/pages/new) y elige `packrafting-cat/river-guide`.

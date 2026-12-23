@@ -23,7 +23,7 @@ export async function schema(db) {
   // follows.flow = 1: además de los cambios de la ficha, avisar cuando el tramo «está en su punto» (54).
   // flow_alerts: último estado de caudal visto por tramo y cuándo se avisó por última vez.
   await db.prepare('CREATE TABLE IF NOT EXISTS flow_alerts (sid TEXT PRIMARY KEY, level TEXT, t INTEGER, notified INTEGER)').run();
-  for (const sql of ['ALTER TABLE subs ADD COLUMN general INTEGER DEFAULT 1', 'ALTER TABLE subs ADD COLUMN admin INTEGER DEFAULT 0', 'ALTER TABLE follows ADD COLUMN flow INTEGER DEFAULT 0']) {
+  for (const sql of ['ALTER TABLE subs ADD COLUMN general INTEGER DEFAULT 1', 'ALTER TABLE subs ADD COLUMN admin INTEGER DEFAULT 0', 'ALTER TABLE subs ADD COLUMN admin_user TEXT', 'ALTER TABLE follows ADD COLUMN flow INTEGER DEFAULT 0']) {
     try { await db.prepare(sql).run(); } catch { /* ya existe */ }
   }
   schemaReady = true;
@@ -86,12 +86,4 @@ export async function notifyAdmins(db, m) {
   return pushTo(db, results.map((r) => r.endpoint), mid, { targeted: true });
 }
 
-/** Comprueba la clave de administración (Authorization: Bearer ADMIN_TOKEN). */
-export function isAdmin(request, env) {
-  const tok = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
-  if (!env.ADMIN_TOKEN || !tok || tok.length !== env.ADMIN_TOKEN.length) return false;
-  return crypto.subtle.timingSafeEqual
-    ? crypto.subtle.timingSafeEqual(new TextEncoder().encode(tok), new TextEncoder().encode(env.ADMIN_TOKEN))
-    : tok === env.ADMIN_TOKEN;
-}
 

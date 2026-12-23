@@ -13,9 +13,9 @@
  *     sin identificador: solo día, tramo, vía y número de aperturas.
  *
  *   POST /api/stats/hit        → { id, via: 'mapa' | 'ficha' }   (público)
- *   GET  /api/stats?days=30    → { web, tramos, config }         (Authorization: Bearer ADMIN_TOKEN)
+ *   GET  /api/stats?days=30    → { web, tramos, config }         (zona «estadisticas»)
  */
-import { isAdmin } from '../../_lib/push.js';
+import { deny } from '../../_lib/auth.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
@@ -136,8 +136,8 @@ export async function onRequest({ request, env, params }) {
     return hit(request, env);
   }
   if (path !== '' || request.method !== 'GET') return json({ error: 'no encontrado' }, 404);
-  if (!env.ADMIN_TOKEN) return json({ error: 'Falta la variable ADMIN_TOKEN en Cloudflare' }, 503);
-  if (!isAdmin(request, env)) return json({ error: 'clave incorrecta' }, 401);
+  const no = await deny(request, env, 'estadisticas');
+  if (no) return no;
   const days = Math.min(Math.max(parseInt(new URL(request.url).searchParams.get('days'), 10) || 30, 1), 366);
   const until = new Date();
   const since = new Date(until.getTime() - days * 864e5);
