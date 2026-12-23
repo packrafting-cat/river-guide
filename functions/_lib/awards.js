@@ -32,6 +32,7 @@ export const BADGES = [
   { id: 'mamapato', steps: [3, 10, 30], count: (r, x) => x.led },
   { id: 'patito', steps: [1], count: (r, x) => x.followed },
   { id: 'niveles', steps: [1], count: (r) => r.filter((a) => a.cat === 'range' && during(a.sent || a.at)).length },
+  { id: 'jurado', steps: [1], count: (r, x) => x.jury || 0 },
   { id: 'pionero', steps: [1], count: (r, x) => x.pionero || 0 },
   { id: 'honor', steps: [1], count: (r, x) => x.honor || 0 },
 ];

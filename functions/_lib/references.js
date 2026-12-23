@@ -7,6 +7,7 @@
  */
 import { accountId } from './accounts.js';
 import { duckCounts } from './ducks.js';
+import { juryOf } from './favorites.js';
 
 export const KNOWS = { days: 3, months: 24 };
 export const HONORS = { pionero: { max: 50 }, honor: { max: null }, socio: { max: null } };
@@ -47,6 +48,7 @@ export async function whoKnows(db, sid, now) {
 export async function badgeExtras(db, ids) {
   const out = await duckCounts(db, ids), uids = ids.filter((x) => x.startsWith('u:')).map((x) => x.slice(2));
   if (uids.length) for (const r of (await db.prepare(`SELECT uid, kind FROM ref_honors WHERE uid IN (${uids.map(() => '?')})`).bind(...uids).all().catch(() => ({ results: [] }))).results) out[accountId(r.uid)][r.kind] = 1;
+  for (const x of await juryOf(db, ids)) out[x].jury = 1;
   return out;
 }
 

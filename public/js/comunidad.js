@@ -105,7 +105,7 @@ export function supportBlock({ heading = 'h3' } = {}) {
       <a class="btn" href="${SUPPORT.member}" target="_blank" rel="noopener">🛶 Hazte socio</a>
       <a class="btn wa-btn" href="${SUPPORT.whatsapp}" target="_blank" rel="noopener">💬 Unirme al WhatsApp</a>
       <a class="btn" href="${SUPPORT.whatsappInfo}" target="_blank" rel="noopener">Comunidad de WhatsApp: qué es</a>
-      <a class="btn" href="/borradores/">♥ Vota los próximos artículos</a>
+      <a class="btn" href="/participa/#pa-articulos">♥ Vota los próximos artículos</a>
       <a class="btn" href="${SUPPORT.instagram}" target="_blank" rel="noopener">✉️ Contacto</a>
     </div>
   </section>`;

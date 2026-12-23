@@ -34,6 +34,7 @@ export const SECTIONS = [
     'Si apuntas una salida acompañada, guardamos el tramo, el día y quién la confirma. Tu nombre lo ven quien abre el enlace y las personas de esa salida.',
     'Si quieres que te pregunten por los tramos que conoces, publicamos tu nombre o alias y la web o el Instagram que elijas. Puedes dejar de aparecer cuando quieras.',
     'Si eres socio de la asociación, lo anotamos en tu cuenta para aplicarte su precio en los regalos.',
+    'Tus ríos preferidos se guardan en tu cuenta y cuentan, sin tu nombre, en el top de la comunidad. Solo salen en tu ficha pública si lo pides, y puedes retirarlos cuando quieras.',
     'Puedes borrar la cuenta desde «Mi guía». Lo que aportaste se queda en la guía sin tu nombre.',
   ]],
   ['Compañeros de ruta', [
