@@ -145,9 +145,9 @@ function panel(list, failed, { fresh, focus, onRead }) {
     d.append(bar);
   }
   if (list.length) d.append(all, ul);
-  const foot = el('div', 'mz-foot'), b = el('button', 'btn', '🔔 Elegir notificaciones'); b.type = 'button';
+  const foot = el('div', 'mz-foot'), b = el('button', 'btn', '🔔 Elegir notificaciones push'); b.type = 'button';
   b.onclick = () => { d.close(); openPush(); };
-  foot.append(el('p', 'pd-small', 'Recibe también notificaciones en este dispositivo, aunque la web esté cerrada.'), b);
+  foot.append(el('p', 'pd-small', 'Las notificaciones push te llegan a este dispositivo aunque no tengas la web abierta.'), b);
   d.append(foot);
   d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('a')) d.close(); });
   d.onclose = () => d.remove();
@@ -159,11 +159,11 @@ export async function initMensajes() {
   const from = arrival();
   const bar = document.querySelector('.topbar'), bell = bar?.querySelector('.nav-bell');
   if (!bell || window.self !== window.top) return;
-  const nav = bell.parentNode, narrow = matchMedia('(max-width: 1500px)');
+  const narrow = matchMedia('(max-width: 1640px)');
   bell.title = 'Novedades y avisos'; bell.setAttribute('aria-label', 'Novedades y avisos');
   const num = el('b', 'mz-num'); num.hidden = true; num.setAttribute('aria-hidden', 'true'); bell.append(num);
-  // Con el menú de hamburguesa, la campana sale de él: así se ve siempre el número de mensajes sin leer.
-  const place = () => (narrow.matches ? bar.insertBefore(bell, bar.querySelector('.nav-toggle')) : nav.append(bell));
+  // Siempre fuera del menú, a la vista: junto al botón del menú o, si el menú está desplegado, al final.
+  const place = () => (narrow.matches ? bar.insertBefore(bell, bar.querySelector('.nav-toggle')) : bar.append(bell));
   place(); narrow.addEventListener('change', place);
 
   let start; const ready = new Promise((done) => { start = done; });

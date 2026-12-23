@@ -40,6 +40,9 @@ a { color: var(--accent-ink); }
 .mainnav a { color: #d6e6ee; text-decoration: none; font-size: 14px; padding: 7px 10px; border-radius: 8px; white-space: nowrap; }
 .mainnav a:hover, .mainnav a[aria-current] { color: #fff; background: rgba(255,255,255,.1); }
 
+/* Sin sitio para el nombre junto al menú desplegado, queda solo el emblema. */
+@media (max-width: 1919px) { .topbar .brand-text { display: none; } }
+
 /* ---------- avisos ---------- */
 .nav-me { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: #d6e6ee !important; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 6px 10px; margin-left: 4px; text-decoration: none; white-space: nowrap; }
 .nav-me:hover { background: rgba(255,255,255,.1); color: #fff !important; }
@@ -418,7 +421,7 @@ small.est { font-weight: 500; color: var(--muted); border-bottom: 1px dotted cur
 .topbar.nav-open .nav-toggle .l1 { transform: translateY(6px) rotate(45deg); }
 .topbar.nav-open .nav-toggle .l2 { opacity: 0; }
 .topbar.nav-open .nav-toggle .l3 { transform: translateY(-6px) rotate(-45deg); }
-@media (max-width: 1500px) {
+@media (max-width: 1640px) {
   .nav-toggle { display: inline-flex; }
   .topbar .brand-text { display: none; }
   .mainnav {
@@ -441,12 +444,12 @@ small.est { font-weight: 500; color: var(--muted); border-bottom: 1px dotted cur
 }
 
 /* ---------- Nada más ancho que la pantalla en móvil ---------- */
-@media (max-width: 1500px) {
+@media (max-width: 1640px) {
   html, body { overflow-x: clip; }
 }
 /* Botones de la ficha del mapa: que bajen de línea en vez de salirse */
 .to-page-row { display: flex; flex-wrap: wrap; gap: 8px; }
-@media (max-width: 1500px) {
+@media (max-width: 1640px) {
   .mainnav .lang-sw { display: block; position: static; }
   .mainnav .lang-menu a { color: #d6e6ee !important; border: 1px solid rgba(255,255,255,.25); padding: 8px 12px; font-size: 15px; }
   .mainnav .lang-menu a[aria-current] { background: rgba(255,255,255,.15); color: #fff !important; }
