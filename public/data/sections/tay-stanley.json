@@ -70,19 +70,19 @@
     "min": "?",
     "good": "0-200",
     "max": "270",
-    "units": null,
+    "units": "cm",
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
+        "on": "h",
         "min": null,
         "gmin": 0,
-        "gmax": 200,
-        "max": 270
+        "gmax": 2,
+        "max": 2.7
       },
       {
         "src": "whitewater.guide",
-        "on": "q",
+        "on": "h",
         "min": null,
         "max": 2,
         "gmin": 1,
@@ -90,7 +90,7 @@
       },
       {
         "src": "RiverApp",
-        "on": "q",
+        "on": "h",
         "min": 0.01,
         "max": 2,
         "gmin": 0.505,

@@ -56,7 +56,14 @@
     "sheet": "Rutas",
     "row": 393
   },
-  "flow": null,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": "cm"
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,

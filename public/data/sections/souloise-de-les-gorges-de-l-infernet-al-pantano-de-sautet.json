@@ -78,7 +78,7 @@
     "min": "100cm",
     "good": "115-150cm",
     "max": "160cm",
-    "units": null,
+    "units": "cm",
     "station": {
       "src": "rivermap",
       "id": "c3dd3350-f3c3-55d3-a9e4-76059ff42f3a",

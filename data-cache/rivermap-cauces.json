@@ -38,8 +38,8 @@
   "key": "429a2d313515",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-23T09:45:23.183Z"
+  "tries": 2,
+  "at": "2026-12-23T11:48:25.637Z"
  },
  "rm-1403": {
   "key": "0326f0930c7e",
@@ -97,6 +97,13 @@
   "tries": 1,
   "at": "2026-12-23T10:24:48.877Z"
  },
+ "rm-5043": {
+  "key": "b1b346ec6b7a",
+  "status": "fail",
+  "error": "el cauce no lleva el nombre de ese río en OpenStreetMap",
+  "tries": 1,
+  "at": "2026-12-23T11:48:31.626Z"
+ },
  "rm-5091": {
   "key": "5caab16b89b4",
   "status": "fail",
@@ -117,6 +124,13 @@
   "km": 6.1,
   "matched": true,
   "at": "2026-12-23T11:29:16.205Z"
+ },
+ "rm-5251": {
+  "key": "030ef3fd7e9b",
+  "status": "ok",
+  "km": 11.65,
+  "matched": true,
+  "at": "2026-12-23T11:48:37.542Z"
  },
  "rm-703": {
   "key": "42036c6e8a7d",

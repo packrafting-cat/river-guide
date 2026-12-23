@@ -63,23 +63,23 @@
     "min": "15",
     "good": "20-50",
     "max": "70",
-    "units": null,
+    "units": "cm",
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
-        "min": 15,
-        "gmin": 20,
-        "gmax": 50,
-        "max": 70
+        "on": "h",
+        "min": 0.15,
+        "gmin": 0.2,
+        "gmax": 0.5,
+        "max": 0.7
       },
       {
         "src": "RiverApp",
-        "on": "q",
-        "min": 10,
+        "on": "h",
+        "min": 0.1,
         "max": null,
-        "gmin": 22.5,
-        "gmax": 35
+        "gmin": 0.225,
+        "gmax": 0.35
       }
     ],
     "station": {

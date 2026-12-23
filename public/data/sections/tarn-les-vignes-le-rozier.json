@@ -92,6 +92,14 @@
         "gmin": 50,
         "gmax": 50,
         "max": 150
+      },
+      {
+        "src": "RiverApp",
+        "on": "h",
+        "min": 0.45,
+        "max": 1.2,
+        "gmin": 0.625,
+        "gmax": 1
       }
     ],
     "station": {

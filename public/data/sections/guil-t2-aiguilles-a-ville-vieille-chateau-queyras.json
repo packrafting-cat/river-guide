@@ -90,15 +90,15 @@
       },
       {
         "src": "whitewater.guide",
-        "on": "q",
-        "min": 45,
-        "max": 90,
-        "gmin": 60,
-        "gmax": 82.5
+        "on": "h",
+        "min": 0.45,
+        "max": 0.9,
+        "gmin": 0.6,
+        "gmax": 0.825
       },
       {
         "src": "RiverApp",
-        "on": "q",
+        "on": "h",
         "min": 0.45,
         "max": 0.9,
         "gmin": 0.6,

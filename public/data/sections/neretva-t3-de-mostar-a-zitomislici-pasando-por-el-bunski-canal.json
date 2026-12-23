@@ -63,15 +63,15 @@
     "min": "150",
     "good": "200-450",
     "max": "600",
-    "units": null,
+    "units": "cm",
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
-        "min": 150,
-        "gmin": 200,
-        "gmax": 450,
-        "max": 600
+        "on": "h",
+        "min": 1.5,
+        "gmin": 2,
+        "gmax": 4.5,
+        "max": 6
       }
     ],
     "station": {

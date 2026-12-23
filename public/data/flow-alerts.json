@@ -343,51 +343,11 @@
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
-        "min": 10,
-        "gmin": 30,
-        "gmax": 60,
-        "max": 80
-      }
-    ]
-  },
-  {
-    "id": "cabe-t1-alto-cabe",
-    "river": "Cabe",
-    "section": "T1 Alto Cabe",
-    "grade": "IV",
-    "url": "/rios/cabe/t1-alto-cabe/",
-    "stations": [
-      "saih-minosil:A033"
-    ],
-    "ranges": [
-      {
-        "src": "whitewater.guide",
-        "on": "q",
-        "min": 0.65,
-        "gmin": 0.725,
-        "gmax": 0.925,
-        "max": 1.05
-      }
-    ]
-  },
-  {
-    "id": "cabe-t2-bajo-cabe",
-    "river": "Cabe",
-    "section": "T2 Bajo Cabe",
-    "grade": "III-IV",
-    "url": "/rios/cabe/t2-bajo-cabe/",
-    "stations": [
-      "saih-minosil:A033"
-    ],
-    "ranges": [
-      {
-        "src": "whitewater.guide",
-        "on": "q",
-        "min": 0.65,
-        "gmin": 0.725,
-        "gmax": 0.91,
-        "max": 1.02
+        "on": "h",
+        "min": 0.1,
+        "gmin": 0.3,
+        "gmax": 0.6,
+        "max": 0.8
       }
     ]
   },
@@ -800,26 +760,6 @@
     ]
   },
   {
-    "id": "drac-blanc-tramo-clasico",
-    "river": "Drac Blanc",
-    "section": "Tramo clásico",
-    "grade": "III-IV",
-    "url": "/rios/drac-blanc/tramo-clasico/",
-    "stations": [
-      "hubeau:W201502001"
-    ],
-    "ranges": [
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 1.2,
-        "gmin": 1.275,
-        "gmax": 1.525,
-        "max": 1.7
-      }
-    ]
-  },
-  {
     "id": "drac-clasico-mekong-camping-rives-du-drac-a-pont-guinguette",
     "river": "Drac",
     "section": "Clasico Mekong Camping Rives du Drac a Pont Guinguette",
@@ -996,34 +936,6 @@
         "gmin": 135,
         "gmax": 135,
         "max": 150
-      },
-      {
-        "src": "whitewater.guide",
-        "on": "q",
-        "min": 0.3,
-        "gmin": 0.35,
-        "gmax": 0.6,
-        "max": 0.8
-      }
-    ]
-  },
-  {
-    "id": "durance-t5-l-argentiere-la-roche-de-rame",
-    "river": "Durance",
-    "section": "T5 L'Argentière - La Roche de Rame",
-    "grade": "II-III",
-    "url": "/rios/durance/t5-l-argentiere-la-roche-de-rame/",
-    "stations": [
-      "hubeau:X031001001"
-    ],
-    "ranges": [
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 0.3,
-        "gmin": 0.65,
-        "gmax": 1.25,
-        "max": 1.5
       }
     ]
   },
@@ -1044,14 +956,6 @@
         "gmin": 40,
         "gmax": 40,
         "max": null
-      },
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 0.3,
-        "gmin": 0.65,
-        "gmax": 1.25,
-        "max": 1.5
       }
     ]
   },
@@ -1072,14 +976,6 @@
         "gmin": 80,
         "gmax": 80,
         "max": 250
-      },
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 0.3,
-        "gmin": 0.65,
-        "gmax": 1.25,
-        "max": 1.5
       }
     ]
   },
@@ -1179,7 +1075,7 @@
       },
       {
         "src": "whitewater.guide",
-        "on": "q",
+        "on": "h",
         "min": 0.3,
         "gmin": 0.41,
         "gmax": 0.585,
@@ -1187,7 +1083,7 @@
       },
       {
         "src": "RiverApp",
-        "on": "q",
+        "on": "h",
         "min": 0.3,
         "gmin": 0.41,
         "gmax": 0.585,
@@ -1207,15 +1103,15 @@
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
-        "min": 30,
-        "gmin": 40,
-        "gmax": 65,
-        "max": 75
+        "on": "h",
+        "min": 0.3,
+        "gmin": 0.4,
+        "gmax": 0.65,
+        "max": 0.75
       },
       {
         "src": "whitewater.guide",
-        "on": "q",
+        "on": "h",
         "min": 0.3,
         "gmin": 0.41,
         "gmax": 0.585,
@@ -1223,27 +1119,7 @@
       },
       {
         "src": "RiverApp",
-        "on": "q",
-        "min": 0.3,
-        "gmin": 0.41,
-        "gmax": 0.585,
-        "max": 0.65
-      }
-    ]
-  },
-  {
-    "id": "etive-t4-lower-entero-hasta-el-mar",
-    "river": "Etive",
-    "section": "T4 Lower. Entero hasta el mar",
-    "grade": "II",
-    "url": "/rios/etive/t4-lower-entero-hasta-el-mar/",
-    "stations": [
-      "sepa:133131"
-    ],
-    "ranges": [
-      {
-        "src": "whitewater.guide",
-        "on": "q",
+        "on": "h",
         "min": 0.3,
         "gmin": 0.41,
         "gmax": 0.585,
@@ -1383,10 +1259,10 @@
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
-        "min": 20,
-        "gmin": 30,
-        "gmax": 70,
+        "on": "h",
+        "min": 0.2,
+        "gmin": 0.3,
+        "gmax": 0.7,
         "max": null
       }
     ]
@@ -1402,48 +1278,12 @@
     ],
     "ranges": [
       {
-        "src": "whitewater.guide",
-        "on": "q",
-        "min": 10,
-        "gmin": 20,
-        "gmax": 40,
-        "max": 50
-      },
-      {
         "src": "RiverApp",
         "on": "h",
         "min": 0.4,
         "gmin": 0.475,
         "gmax": 0.775,
         "max": 1
-      }
-    ]
-  },
-  {
-    "id": "guil-t1-de-abries-a-aiguilles",
-    "river": "Guil",
-    "section": "T1 De Abriés a Aiguilles",
-    "grade": "III-IV",
-    "url": "/rios/guil/t1-de-abries-a-aiguilles/",
-    "stations": [
-      "hubeau:X023000202"
-    ],
-    "ranges": [
-      {
-        "src": "whitewater.guide",
-        "on": "q",
-        "min": 50,
-        "gmin": 65,
-        "gmax": 95,
-        "max": 110
-      },
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 0.35,
-        "gmin": 0.425,
-        "gmax": 0.65,
-        "max": 0.8
       }
     ]
   },
@@ -1467,15 +1307,15 @@
       },
       {
         "src": "whitewater.guide",
-        "on": "q",
-        "min": 45,
-        "gmin": 60,
-        "gmax": 82.5,
-        "max": 90
+        "on": "h",
+        "min": 0.45,
+        "gmin": 0.6,
+        "gmax": 0.825,
+        "max": 0.9
       },
       {
         "src": "RiverApp",
-        "on": "q",
+        "on": "h",
         "min": 0.45,
         "gmin": 0.6,
         "gmax": 0.825,
@@ -1503,15 +1343,15 @@
       },
       {
         "src": "whitewater.guide",
-        "on": "q",
-        "min": 30,
-        "gmin": 40,
-        "gmax": 60,
-        "max": 70
+        "on": "h",
+        "min": 0.3,
+        "gmin": 0.4,
+        "gmax": 0.6,
+        "max": 0.7
       },
       {
         "src": "RiverApp",
-        "on": "q",
+        "on": "h",
         "min": 0.3,
         "gmin": 0.4,
         "gmax": 0.6,
@@ -1539,15 +1379,15 @@
       },
       {
         "src": "whitewater.guide",
-        "on": "q",
-        "min": 30,
-        "gmin": 40,
-        "gmax": 65,
-        "max": 80
+        "on": "h",
+        "min": 0.3,
+        "gmin": 0.4,
+        "gmax": 0.65,
+        "max": 0.8
       },
       {
         "src": "RiverApp",
-        "on": "q",
+        "on": "h",
         "min": 0.3,
         "gmin": 0.4,
         "gmax": 0.65,
@@ -1566,16 +1406,24 @@
     ],
     "ranges": [
       {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.3,
+        "gmin": 0.35,
+        "gmax": 0.8,
+        "max": null
+      },
+      {
         "src": "whitewater.guide",
-        "on": "q",
-        "min": 25,
-        "gmin": 40,
-        "gmax": 67.5,
-        "max": 80
+        "on": "h",
+        "min": 0.25,
+        "gmin": 0.4,
+        "gmax": 0.675,
+        "max": 0.8
       },
       {
         "src": "RiverApp",
-        "on": "q",
+        "on": "h",
         "min": 0.3,
         "gmin": 0.4,
         "gmax": 0.65,
@@ -1600,22 +1448,6 @@
         "gmin": 95,
         "gmax": 170,
         "max": 200
-      },
-      {
-        "src": "whitewater.guide",
-        "on": "q",
-        "min": 30,
-        "gmin": 45,
-        "gmax": 85,
-        "max": 110
-      },
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 0.3,
-        "gmin": 0.45,
-        "gmax": 0.85,
-        "max": 1.1
       }
     ]
   },
@@ -1928,66 +1760,6 @@
     ]
   },
   {
-    "id": "lor-tramo-alto",
-    "river": "Lor",
-    "section": "Tramo Alto",
-    "grade": "III",
-    "url": "/rios/lor/tramo-alto/",
-    "stations": [
-      "saih-minosil:A031"
-    ],
-    "ranges": [
-      {
-        "src": "whitewater.guide",
-        "on": "q",
-        "min": 0.6,
-        "gmin": 0.775,
-        "gmax": 1.1,
-        "max": 1.25
-      }
-    ]
-  },
-  {
-    "id": "lor-tramo-bajo-iv-continuado-confluencia-rio-sil",
-    "river": "Lor",
-    "section": "Tramo Bajo (IV continuado) - Confluencia rio Sil",
-    "grade": "III-IV",
-    "url": "/rios/lor/tramo-bajo-iv-continuado-confluencia-rio-sil/",
-    "stations": [
-      "saih-minosil:A031"
-    ],
-    "ranges": [
-      {
-        "src": "whitewater.guide",
-        "on": "q",
-        "min": 0.6,
-        "gmin": 0.775,
-        "gmax": 1.125,
-        "max": 1.3
-      }
-    ]
-  },
-  {
-    "id": "lor-tramo-medio-area-decreativa-de-froxan-a-pension-pacita-c-b",
-    "river": "Lor",
-    "section": "Tramo Medio: Area decreativa de Froxan a Pensión Pacita C.B.",
-    "grade": "III-IV",
-    "url": "/rios/lor/tramo-medio-area-decreativa-de-froxan-a-pension-pacita-c-b/",
-    "stations": [
-      "saih-minosil:A031"
-    ],
-    "ranges": [
-      {
-        "src": "whitewater.guide",
-        "on": "q",
-        "min": 0.6,
-        "gmin": 0.775,
-        "gmax": 1.125,
-        "max": 1.3
-      }
-    ]
-  },
-  {
     "id": "neste-d-aure-st-lary-soulan-a-arreau",
     "river": "Neste d’Aure",
     "section": "St Lary Soulan a Arreau",
@@ -2091,11 +1863,11 @@
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
-        "min": 30,
-        "gmin": 50,
-        "gmax": 150,
-        "max": 450
+        "on": "h",
+        "min": 0.3,
+        "gmin": 0.5,
+        "gmax": 1.5,
+        "max": 4.5
       }
     ]
   },
@@ -2111,11 +1883,11 @@
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
-        "min": 30,
-        "gmin": 50,
-        "gmax": 150,
-        "max": 450
+        "on": "h",
+        "min": 0.3,
+        "gmin": 0.5,
+        "gmax": 1.5,
+        "max": 4.5
       }
     ]
   },
@@ -2131,11 +1903,11 @@
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
-        "min": 30,
-        "gmin": 50,
-        "gmax": 150,
-        "max": 150
+        "on": "h",
+        "min": 0.3,
+        "gmin": 0.5,
+        "gmax": 1.5,
+        "max": 1.5
       }
     ]
   },
@@ -2776,6 +2548,14 @@
         "gmin": 50,
         "gmax": 50,
         "max": 150
+      },
+      {
+        "src": "RiverApp",
+        "on": "h",
+        "min": 0.45,
+        "gmin": 0.625,
+        "gmax": 1,
+        "max": 1.2
       }
     ]
   },
@@ -2851,15 +2631,15 @@
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
+        "on": "h",
         "min": null,
         "gmin": 0,
-        "gmax": 150,
-        "max": 200
+        "gmax": 1.5,
+        "max": 2
       },
       {
         "src": "whitewater.guide",
-        "on": "q",
+        "on": "h",
         "min": 0,
         "gmin": 0.5,
         "gmax": 1.25,
@@ -2867,7 +2647,7 @@
       },
       {
         "src": "RiverApp",
-        "on": "q",
+        "on": "h",
         "min": 0.05,
         "gmin": 0.525,
         "gmax": 1.25,
@@ -2887,15 +2667,15 @@
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
+        "on": "h",
         "min": null,
         "gmin": 0,
-        "gmax": 150,
-        "max": 200
+        "gmax": 1.5,
+        "max": 2
       },
       {
         "src": "whitewater.guide",
-        "on": "q",
+        "on": "h",
         "min": 0,
         "gmin": 0.5,
         "gmax": 1.25,
@@ -2903,7 +2683,7 @@
       },
       {
         "src": "RiverApp",
-        "on": "q",
+        "on": "h",
         "min": 0.05,
         "gmin": 0.525,
         "gmax": 1.25,
@@ -2943,15 +2723,15 @@
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
+        "on": "h",
         "min": null,
         "gmin": 0,
-        "gmax": 200,
-        "max": 270
+        "gmax": 2,
+        "max": 2.7
       },
       {
         "src": "whitewater.guide",
-        "on": "q",
+        "on": "h",
         "min": null,
         "gmin": 1,
         "gmax": 1.5,
@@ -2959,91 +2739,11 @@
       },
       {
         "src": "RiverApp",
-        "on": "q",
+        "on": "h",
         "min": 0.01,
         "gmin": 0.505,
         "gmax": 1.5,
         "max": 2
-      }
-    ]
-  },
-  {
-    "id": "tech-t1-alto-tech",
-    "river": "Tech",
-    "section": "T1 Alto Tech",
-    "grade": "IV",
-    "url": "/rios/tech/t1-alto-tech/",
-    "stations": [
-      "hubeau:Y023401001"
-    ],
-    "ranges": [
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 0.8,
-        "gmin": null,
-        "gmax": null,
-        "max": 1.4
-      }
-    ]
-  },
-  {
-    "id": "tech-t2-arles-amelie-pont-bernardo-tech-midle-1",
-    "river": "Tech",
-    "section": "T2- Arles-Amèlie (pont Bernardo). Tech Midle 1",
-    "grade": "III",
-    "url": "/rios/tech/t2-arles-amelie-pont-bernardo-tech-midle-1/",
-    "stations": [
-      "hubeau:Y024401001"
-    ],
-    "ranges": [
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 0.8,
-        "gmin": null,
-        "gmax": null,
-        "max": 1.4
-      }
-    ]
-  },
-  {
-    "id": "tech-t3-centre-pont-bernardo-amelie-tech-midle-2",
-    "river": "Tech",
-    "section": "T3 - Centre pont Bernardo-Amélie. Tech Midle 2",
-    "grade": "II-III (3+)",
-    "url": "/rios/tech/t3-centre-pont-bernardo-amelie-tech-midle-2/",
-    "stations": [
-      "hubeau:Y024404001"
-    ],
-    "ranges": [
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 0.8,
-        "gmin": null,
-        "gmax": null,
-        "max": 1.4
-      }
-    ]
-  },
-  {
-    "id": "tech-t5-les-embulsades-tech-lower",
-    "river": "Tech",
-    "section": "T5 - Les embulsades. Tech Lower",
-    "grade": "III",
-    "url": "/rios/tech/t5-les-embulsades-tech-lower/",
-    "stations": [
-      "hubeau:Y026401001"
-    ],
-    "ranges": [
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 0.8,
-        "gmin": null,
-        "gmax": null,
-        "max": 1.4
       }
     ]
   },
@@ -3247,19 +2947,11 @@
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
-        "min": 20,
-        "gmin": 30,
-        "gmax": 70,
-        "max": 90
-      },
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 80,
-        "gmin": null,
-        "gmax": null,
-        "max": null
+        "on": "h",
+        "min": 0.2,
+        "gmin": 0.3,
+        "gmax": 0.7,
+        "max": 0.9
       }
     ]
   },
@@ -3275,39 +2967,19 @@
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
-        "min": 15,
-        "gmin": 20,
-        "gmax": 50,
-        "max": 70
+        "on": "h",
+        "min": 0.15,
+        "gmin": 0.2,
+        "gmax": 0.5,
+        "max": 0.7
       },
       {
         "src": "RiverApp",
-        "on": "q",
-        "min": 10,
-        "gmin": 22.5,
-        "gmax": 35,
-        "max": null
-      }
-    ]
-  },
-  {
-    "id": "var-gorges-daluis",
-    "river": "Var",
-    "section": "Gorges Daluis",
-    "grade": "III-IV",
-    "url": "/rios/var/gorges-daluis/",
-    "stations": [
-      "hubeau:Y600203601"
-    ],
-    "ranges": [
-      {
-        "src": "RiverApp",
-        "on": "q",
+        "on": "h",
         "min": 0.1,
-        "gmin": 0.175,
-        "gmax": 0.3,
-        "max": 0.35
+        "gmin": 0.225,
+        "gmax": 0.35,
+        "max": null
       }
     ]
   },

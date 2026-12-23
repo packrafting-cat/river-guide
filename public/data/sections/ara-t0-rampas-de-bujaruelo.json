@@ -82,14 +82,6 @@
         "max": 30,
         "gmin": 15,
         "gmax": 24
-      },
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 1.6,
-        "max": null,
-        "gmin": 1.8,
-        "gmax": 2
       }
     ]
   },

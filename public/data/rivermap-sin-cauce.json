@@ -173,22 +173,6 @@
    43.0046,
    -1.1434
   ],
-  "why": "pendiente de calcular"
- },
- {
-  "id": "rm-5251",
-  "rm": 5251,
-  "r": "Waldaist",
-  "s": "Weitersfelden - Schwaighof",
-  "c": "Austria",
-  "p": [
-   48.4716,
-   14.7218
-  ],
-  "e": [
-   48.4227,
-   14.6878
-  ],
-  "why": "pendiente de calcular"
+  "why": "el cauce no lleva el nombre de ese río en OpenStreetMap"
  }
 ]

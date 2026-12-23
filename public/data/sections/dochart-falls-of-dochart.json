@@ -70,15 +70,15 @@
     "min": "40",
     "good": "50-80",
     "max": "100",
-    "units": null,
+    "units": "cm",
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
-        "min": 40,
-        "gmin": 50,
-        "gmax": 80,
-        "max": 100
+        "on": "h",
+        "min": 0.4,
+        "gmin": 0.5,
+        "gmax": 0.8,
+        "max": 1
       }
     ]
   },

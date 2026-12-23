@@ -76,14 +76,14 @@
     "min": "20",
     "good": "30-70",
     "max": null,
-    "units": null,
+    "units": "cm",
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
-        "min": 20,
-        "gmin": 30,
-        "gmax": 70,
+        "on": "h",
+        "min": 0.2,
+        "gmin": 0.3,
+        "gmax": 0.7,
         "max": null
       }
     ],

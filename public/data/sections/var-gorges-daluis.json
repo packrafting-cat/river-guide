@@ -72,16 +72,6 @@
     "good": null,
     "max": null,
     "units": null,
-    "ranges": [
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 0.1,
-        "max": 0.35,
-        "gmin": 0.175,
-        "gmax": 0.3
-      }
-    ],
     "station": {
       "src": "hubeau",
       "id": "Y600203601",

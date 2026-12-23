@@ -75,16 +75,6 @@
     "good": null,
     "max": null,
     "units": null,
-    "ranges": [
-      {
-        "src": "whitewater.guide",
-        "on": "q",
-        "min": 0.3,
-        "max": 0.65,
-        "gmin": 0.41,
-        "gmax": 0.585
-      }
-    ],
     "station": {
       "src": "sepa",
       "id": "133131",

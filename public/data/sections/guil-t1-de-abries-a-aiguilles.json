@@ -74,24 +74,6 @@
     "good": null,
     "max": null,
     "units": null,
-    "ranges": [
-      {
-        "src": "whitewater.guide",
-        "on": "q",
-        "min": 50,
-        "max": 110,
-        "gmin": 65,
-        "gmax": 95
-      },
-      {
-        "src": "RiverApp",
-        "on": "q",
-        "min": 0.35,
-        "max": 0.8,
-        "gmin": 0.425,
-        "gmax": 0.65
-      }
-    ],
     "station": {
       "src": "hubeau",
       "id": "X023000202",

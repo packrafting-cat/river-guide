@@ -69,14 +69,6 @@
     "units": "cm",
     "ranges": [
       {
-        "src": "whitewater.guide",
-        "on": "q",
-        "min": 10,
-        "max": 50,
-        "gmin": 20,
-        "gmax": 40
-      },
-      {
         "src": "RiverApp",
         "on": "h",
         "min": 0.4,

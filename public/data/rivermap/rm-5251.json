@@ -92,7 +92,10 @@
   "split": null,
   "profile": null,
   "points": [],
-  "track": null,
+  "track": {
+    "km": 11.65,
+    "matched": true
+  },
   "page": "/rios/waldaist/weitersfelden-schwaighof-rm5251/",
   "rivermap": {
     "id": 5251,

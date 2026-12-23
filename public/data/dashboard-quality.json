@@ -948,7 +948,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": true
+      "ranges": false
     },
     "soca-t0-upper-soca-gorge": {
       "gps": true,
@@ -1663,7 +1663,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": true
+      "ranges": false
     },
     "lor-tramo-bajo-iv-continuado-confluencia-rio-sil": {
       "gps": true,
@@ -1676,7 +1676,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": true
+      "ranges": false
     },
     "ahansal-gite-catedral-tilloguite": {
       "gps": true,
@@ -1806,7 +1806,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": true
+      "ranges": false
     },
     "souloise-de-les-gorges-de-l-infernet-al-pantano-de-sautet": {
       "gps": true,
@@ -2313,7 +2313,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": true
+      "ranges": false
     },
     "arnego-tramo-clasico": {
       "gps": true,
@@ -4172,7 +4172,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": true
+      "ranges": false
     },
     "gandara-tramo-0": {
       "gps": false,
@@ -4510,7 +4510,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": true
+      "ranges": false
     },
     "cabe-t2-bajo-cabe": {
       "gps": true,
@@ -4523,7 +4523,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": true
+      "ranges": false
     },
     "sil-canon-de-sobradelo-en-el-rio-sil": {
       "gps": true,
@@ -4575,7 +4575,7 @@
       "grade": true,
       "source": true,
       "gauge": false,
-      "ranges": true
+      "ranges": false
     },
     "paiva-t3-sex-up-5-kmcl-iv": {
       "gps": false,
@@ -4718,7 +4718,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": true
+      "ranges": false
     },
     "tech-t2-arles-amelie-pont-bernardo-tech-midle-1": {
       "gps": false,
@@ -4731,7 +4731,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": true
+      "ranges": false
     },
     "tech-t3-centre-pont-bernardo-amelie-tech-midle-2": {
       "gps": false,
@@ -4744,7 +4744,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": true
+      "ranges": false
     },
     "tech-t5-les-embulsades-tech-lower": {
       "gps": false,
@@ -4757,7 +4757,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": true
+      "ranges": false
     },
     "neste-du-louron-t1-adervielle-centrale-d-avajan": {
       "gps": false,
@@ -5238,7 +5238,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": true
+      "ranges": false
     },
     "durance-t6-la-roche-de-rame-saint-crepin": {
       "gps": false,
@@ -5693,7 +5693,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": true
+      "ranges": false
     },
     "guil-t2-aiguilles-a-ville-vieille-chateau-queyras": {
       "gps": true,
@@ -6148,7 +6148,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": true
+      "ranges": false
     },
     "ter-kab-sprint-giant-slalom": {
       "gps": true,
