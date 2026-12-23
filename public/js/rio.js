@@ -32,7 +32,7 @@ if (el && window.L && secs.length) {
   const allTracks = many ? fetch('/data/tracks-all.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})) : null;
   const trackOf = (s) => (many
     ? allTracks.then((all) => (all[s.id]?.c ? { coords: all[s.id].c } : null))
-    : fetch(`/data/tracks/${encodeURIComponent(s.id)}.json`).then((r) => (r.ok ? r.json() : null)));
+    : fetch(`/data/${/^rm-/.test(s.id) ? 'rivermap/' : ''}tracks/${encodeURIComponent(s.id)}.json`).then((r) => (r.ok ? r.json() : null)));
   for (const s of secs) {
     bounds.extend(s.s);
     if (s.e) bounds.extend(s.e);

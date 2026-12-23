@@ -4,14 +4,14 @@ import { CONFIG, GRADES, KINDS, gradeColor, colorFor, realImage, heroPlaceholder
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
 import { openGallery, tramoPhotos } from './gallery.js?v=2';
 import { toggleHazard } from './hazard.js';
-import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge } from './tramo-info.js?v=18';
+import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge, riverMapNote } from './tramo-info.js?v=18';
 import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=10';
 import { getSettings, setSettings, fmtDist } from './settings.js?v=3';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
 import { hit } from './hit.js';
 import { engagementHtml } from './engagement.js?v=1';
 import { basinHtml } from './basins.js?v=2';
-import { riverMapMarker, searchKey } from './rivermap-layer.js?v=2';
+import { riverMapMarker, searchKey } from './rivermap-layer.js?v=3';
 import { placePath, countryList, regionIsCountry } from './places.js';
 import { FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=5';
 
@@ -221,12 +221,12 @@ const rmTracks = L.layerGroup().addTo(riverMapLayer);
 let rmAll = null, rmLinks = {}, booting = true;
 async function ensureRiverMap() {
   if (rmAll) return;
-  // Lo que ya está en la hoja manda; lo recién validado en /admin/rivermap/ se añade mientras no haya pasado por ella.
+  // La hoja es la única fuente (/data/rivermap.json). Solo mientras su pestaña no exista, se enseña lo validado en el panel.
   const get = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const [file, fresh] = await Promise.all([get('/data/rivermap.json'), get('/api/rivermap/capa')]);
-  const d = { source: file?.source || fresh?.source }, known = new Set([...(file?.sections || []).map((s) => s.uuid), ...(file?.off || [])]);
+  const file = await get('/data/rivermap.json'), fresh = file?.sections?.length ? null : await get('/api/rivermap/capa');
+  const d = { source: file?.source || fresh?.source };
   rmLinks = fresh?.links || {}; // tramos nuestros enlazados con RiverMap en el panel: su ficha lo cita como fuente
-  rmAll = [...(file?.sections || []), ...(fresh?.sections || []).filter((s) => !known.has(s.uuid))].map((s) => ({ ...s, _q: searchKey(s), m: riverMapMarker(L, s, { source: d.source, layer: rmTracks }) }));
+  rmAll = [...(file?.sections || []), ...(fresh?.sections || [])].map((s) => ({ ...s, _q: searchKey(s), m: riverMapMarker(L, s, { source: d.source, layer: rmTracks, open: openTramo }) }));
 }
 /** Filtros que tienen sentido para RiverMap. Los de datos propios (artículo, valoración, región…) los dejan fuera. */
 function rmFiltered() {
@@ -325,6 +325,7 @@ const slugify = (v) => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]
 const areaRiver = (a) => { const k = slugify(a); return k && all.some((x) => slugify(x.r) === k) ? k : ''; };
 
 /** Pulsar un tramo: panel lateral o ficha completa, según los ajustes. */
+const findTramo = (id) => all.find((x) => x.id === id) || (rmAll || []).find((x) => x.id === id && x.f);
 async function openTramo(id) {
   if (SET.click === 'page') {
     const d = await loadSection(id).catch(() => null);
@@ -529,7 +530,7 @@ function bindSearch() {
     results.hidden = false;
   };
   const pick = (i) => { const s = current[i]; if (!s) return; results.hidden = true;
-    if (s.rm) { map.setView(s.p, 12); s.m.openPopup(); return; }
+    if (s.rm && !s.f) { map.setView(s.p, 12); s.m.openPopup(); return; }
     select(s.id, { fly: true }); };
 
   let t;
@@ -604,8 +605,10 @@ function pointLinks(p) {
   return `<span class="pt-links"><a href="${gmapsPoint(p)}" target="_blank" rel="noopener" class="mini">${ICON.pin}Ver en Google Maps</a><a href="${gmapsRoute(p)}" target="_blank" rel="noopener" class="mini">${ICON.route}Cómo llegar</a></span>`;
 }
 
+/** Los tramos de RiverMap no tienen página corta /t/: se comparte su ficha completa. */
+const shareUrl = (d) => (d.rivermap && d.page ? location.origin + d.page : CONFIG.shareUrl(d.id));
 function shareHtml(d) {
-  const url = CONFIG.shareUrl(d.id);
+  const url = shareUrl(d);
   const text = `${d.river} · ${d.section} — The River Guide by Packrafting.cat`;
   const u = encodeURIComponent(url), t = encodeURIComponent(text);
   const nets = [
@@ -643,7 +646,7 @@ function detailHtml(d) {
   const live = hasLiveFlow(d);
   const flow = f && (f.min || f.good || f.max || f.gauge || live) ? `
     <section class="block"><h3>Caudal</h3>
-      ${f.min || f.good || f.max ? `<div class="flow">${f.min ? `<span><small>Mín.</small>${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small>${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small>${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div><p class="note">${f.references?.length ? `Rangos del medidor propio${f.gauge ? " (" + esc(f.gauge) + ")" : ""}; no aplicables a las estaciones orientativas.` : "Rango orientativo de Packrafting.cat."}</p>` : ''}
+      ${f.min || f.good || f.max ? `<div class="flow">${f.min ? `<span><small>Mín.</small>${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small>${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small>${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div><p class="note">${f.references?.length ? `Rangos del medidor propio${f.gauge ? " (" + esc(f.gauge) + ")" : ""}; no aplicables a las estaciones orientativas.` : (d.rivermap ? "Rango orientativo de RiverMap." : "Rango orientativo de Packrafting.cat.")}</p>` : ''}
       ${live ? '<div data-flow-live></div>' : f.gauge ? `<p>Medidor: ${f.gaugeUrl ? `<a href="${esc(f.gaugeUrl)}" target="_blank" rel="noopener">${esc(f.gauge)} ↗</a>` : esc(f.gauge)}</p>` : ''}
     </section>` : '';
   const draft = d.blogState === 'draft';
@@ -662,7 +665,7 @@ function detailHtml(d) {
         d.area && (areaRiver(d.area)
           ? `<a href="/rios/${areaRiver(d.area)}/" title="Río ${esc(d.area)}: todos sus tramos">${esc(d.area)}</a>`
           : `<a href="/?${new URLSearchParams({ q: d.area })}" data-crumb="area" title="Buscar «${esc(d.area)}»">${esc(d.area)}</a>`),
-      ].filter(Boolean).join(' › ')}${d.country ? ` <a class="crumb-page" href="${placePath(d.country, d.region)}" title="Página con todos los tramos de ${esc(d.region || d.country)}">Ver ${esc(d.region || d.country)} →</a>` : ''}</p>
+      ].filter(Boolean).join(' › ')}${d.country && !d.rivermap ? ` <a class="crumb-page" href="${placePath(d.country, d.region)}" title="Página con todos los tramos de ${esc(d.region || d.country)}">Ver ${esc(d.region || d.country)} →</a>` : ''}</p>
       <h2>${esc(d.river)}${d.kind ? ` <small class="route-kind">${esc((KIND_LABEL[d.kind] || 'Otro') + (d.craft === 'packraft-at' ? ' · aguas tranquilas' : ''))}</small>` : ''}</h2>
       <p class="subtitle">${esc(d.section)}</p>
       ${d.kind === 'river' ? '<div data-flow-status></div>' : ''}
@@ -670,6 +673,7 @@ function detailHtml(d) {
       ${d.page || d.gallery?.length || d.links?.blog ? `<p class="to-page-row">${d.links?.blog ? `<a class="btn primary blog-top${draft ? ' draft' : ''}" href="${esc(d.links.blog)}" target="_blank" rel="noopener">📖 Artículo en el blog${draft ? ' <small>· en construcción</small>' : ''}</a> ` : ''}${d.page ? `<a class="btn to-page" href="${esc(d.page)}">${ICON.expand}Ficha completa</a>` : ''}${d.gallery?.length && !SET.hide.galeria ? ` <button type="button" class="btn gallery-btn" data-mosaic>▦ Galería (${tramoPhotos(d).length})</button>` : ''}</p>` : ''}
       ${communityBar(d)}
       ${d.verified ? '' : '<p class="warn">Tramo pendiente de revisar por Packrafting.cat: datos orientativos.</p>'}
+      ${riverMapNote(d)}
       ${d.done === false ? '<p class="warn nr-warn">🧭 <b>Tramo de guía, aún no lo hemos bajado.</b> Datos de otras fuentes, sin comprobar en el río.</p>' : ''}
       ${d.variants?.length ? `<p class="variants-note">↔ ${d.variants.length} ${d.variants.length === 1 ? 'variante' : 'variantes'} con otros embarques o desembarques: ${d.variants.slice(0, 3).map((v) => esc(v.name)).join(' · ')}${d.variants.length > 3 ? '…' : ''}${d.page ? ` · <a href="${esc(d.page)}#variantes">ver variantes, GPX y perfiles →</a>` : ''}</p>` : ''}
       <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
@@ -689,14 +693,14 @@ function detailHtml(d) {
       ${d.spotify ? `<section class="block"><h3>🎵 Banda sonora</h3>${spotifyHtml(d.spotify)}</section>` : ''}
       ${d.books?.length ? `<section class="block biblio-block"><h3>Bibliografía <small>${d.books.length}</small></h3>${booksSectionHtml(d.books)}</section>` : ''}
       ${d.page || d.author || d.reviewed ? `<p class="source">${d.page ? `<a href="${esc(d.page)}#creditos">Fuentes y créditos de este tramo →</a>` : ''}${d.page && (d.author || d.reviewed) ? '<br>' : ''}${d.author ? `<span>Ruta aportada por</span> ${authorHtml(d.author)}` : ''}${d.author && d.reviewed ? ' · ' : ''}${d.reviewed ? `<span>Revisado por</span> ${reviewedHtml(d.reviewed)}` : ''}</p>` : ''}
-      ${d.source?.row ? `<p class="source">Origen de los datos: hoja de rutas de Packrafting.cat, pestaña «${esc(d.source.sheet)}», fila ${d.source.row}. <a href="https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=198795228&amp;range=A${d.source.row}" target="_blank" rel="noopener">Abrir fila</a> (solo editores)</p>` : ''}
-      <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
+      ${d.source?.row && !d.rivermap ? `<p class="source">Origen de los datos: hoja de rutas de Packrafting.cat, pestaña «${esc(d.source.sheet)}», fila ${d.source.row}. <a href="https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=198795228&amp;range=A${d.source.row}" target="_blank" rel="noopener">Abrir fila</a> (solo editores)</p>` : ''}
+      ${d.rivermap ? '<p class="disclaimer">Datos de RiverMap, que Packrafting.cat no ha comprobado en el río. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>' : '<p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>'}
       ${shareHtml(d)}
     </div>`;
 }
 
 async function select(id, { fly = true } = {}) {
-  const s = all.find((x) => x.id === id);
+  const s = findTramo(id);
   if (!s) return;
   state.selected = id; syncUrl();
   selectionLayer.clearLayers();
@@ -759,7 +763,7 @@ async function select(id, { fly = true } = {}) {
       b.querySelector('span').textContent = 'Enlace copiado ✓';
     });
     body.querySelector('[data-native]')?.addEventListener('click', () => {
-      navigator.share({ title: `${d.river} · ${d.section}`, text: 'The River Guide by Packrafting.cat', url: CONFIG.shareUrl(d.id) }).catch(() => {});
+      navigator.share({ title: `${d.river} · ${d.section}`, text: 'The River Guide by Packrafting.cat', url: shareUrl(d) }).catch(() => {});
     });
     selTrack = null;
     if (s.tr) drawTrack(s, fly);
@@ -863,14 +867,15 @@ function initialView() {
   applyFlowFilter();
   initialView();
   map.on('moveend', () => { try { localStorage.setItem('rg-view', JSON.stringify({ c: map.getCenter(), z: map.getZoom() })); } catch { /* nada */ } });
-  if (state.selected && !all.some((x) => x.id === state.selected)) {
+  if (/^rm-\d+$/.test(state.selected)) await ensureRiverMap();
+  else if (state.selected && !all.some((x) => x.id === state.selected)) {
     // Ficha unida a otra (descenso repetido del mismo tramo): se abre la que queda.
     const rep = await fetch('/data/repetidos.json').then((r) => r.json()).catch(() => ({}));
     if (rep[state.selected]) state.selected = rep[state.selected];
   }
   if (state.selected) {
-    const s = all.find((x) => x.id === state.selected);
-    if (s && !s.ok && !state.pending) { state.all = true; $('#f-all').checked = true; render(); }
+    const s = findTramo(state.selected);
+    if (s && !s.rm && !s.ok && !state.pending) { state.all = true; $('#f-all').checked = true; render(); }
     select(state.selected, { fly: true });
   }
 })();

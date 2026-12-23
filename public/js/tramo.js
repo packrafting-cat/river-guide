@@ -19,7 +19,7 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const fmt = (n, d = 0) => Number(n).toLocaleString('es-ES', { maximumFractionDigits: d, minimumFractionDigits: d });
 // Trazado por el cauce (si existe); lo usan el mapa, el perfil y el GPX.
 const trackPromise = data.track
-  ? fetch(`/data/tracks/${encodeURIComponent(data.id)}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+  ? fetch(`/data/${/^rm-/.test(data.id) ? 'rivermap/' : ''}tracks/${encodeURIComponent(data.id)}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
   : Promise.resolve(null);
 
 // Variantes del tramo (otros embarques y desembarques): su trazado se pide al usarlo.

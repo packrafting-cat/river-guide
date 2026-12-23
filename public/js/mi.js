@@ -31,7 +31,7 @@ const section = (id, title, n, inner, empty) => `<section class="mi-sec" id="${i
 
 const imgs = new Map();
 async function loadImages(ids) {
-  await Promise.all(ids.filter((id) => !imgs.has(id)).map((id) => fetch(`/data/sections/${encodeURIComponent(id)}.json`).then((r) => (r.ok ? r.json() : null)).then((d) => { imgs.set(id, d?.image || null); }).catch(() => imgs.set(id, null))));
+  await Promise.all(ids.filter((id) => !imgs.has(id)).map((id) => fetch(`/data/${/^rm-/.test(id) ? 'rivermap' : 'sections'}/${encodeURIComponent(id)}.json`).then((r) => (r.ok ? r.json() : null)).then((d) => { imgs.set(id, d?.image || null); }).catch(() => imgs.set(id, null))));
   for (const [id, im] of imgs) { const s = index.get(id); if (s) s.im = im; }
 }
 
@@ -177,6 +177,9 @@ async function render() {
 Promise.all([
   fetch('/data/index.json').then((r) => r.json()).then((list) => { index = new Map(list.map((s) => [s.id, s])); }).catch(() => {}),
   loadPeople(),
-]).finally(render);
+]).then(async () => {
+  // Favoritos y seguidos de RiverMap: solo se pide su lista si hay alguno.
+  if (/"rm-\d+"/.test(JSON.stringify(Object.values({ ...localStorage })))) for (const s of (await fetch('/data/rivermap.json').then((r) => r.json()).catch(() => ({}))).sections || []) index.set(s.id, s);
+}).finally(render);
 
 

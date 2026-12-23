@@ -1106,4 +1106,13 @@ export default [
   ["Qué tramos se ven", "Which sections to show", "Quins trams es veuen", "Quels tronçons afficher", "Quali tratti mostrare"],
   ["además de los de nuestra guía", "as well as those in our guide", "a més dels de la nostra guia", "en plus de ceux de notre guide", "oltre a quelli della nostra guida"],
   ["Tramo importado de RiverMap", "Section imported from RiverMap", "Tram importat de RiverMap", "Tronçon importé de RiverMap", "Tratto importato da RiverMap"],
+  ["Pasos concretos:", "Specific rapids:", "Passos concrets:", "Passages précis :", "Passaggi specifici:"],
+  ["El medidor de referencia de RiverMap es indirecto: está lejos del tramo o en otro río.", "RiverMap's reference gauge is indirect: it is far from the section or on another river.", "El mesurador de referència de RiverMap és indirecte: és lluny del tram o en un altre riu.", "La station de référence de RiverMap est indirecte : elle est loin du tronçon ou sur une autre rivière.", "La stazione di riferimento di RiverMap è indiretta: è lontana dal tratto o su un altro fiume."],
+  ["Canal de eslalon", "Slalom course", "Canal d'eslàlom", "Bassin de slalom", "Canale da slalom"],
+  ["Punto de juego", "Playspot", "Punt de joc", "Spot de playboating", "Playspot"],
+  ["Salto", "Drop", "Salt", "Chute", "Salto"],
+  ["Tramo sin nombre", "Unnamed section", "Tram sense nom", "Tronçon sans nom", "Tratto senza nome"],
+  ["Datos de RiverMap, que Packrafting.cat no ha comprobado en el río. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.", "Data from RiverMap, not checked on the river by Packrafting.cat. Rivers change: check flows and official sources, and assess your level before putting in.", "Dades de RiverMap, que Packrafting.cat no ha comprovat al riu. Els rius canvien: consulta cabals i fonts oficials, i valora el teu nivell abans d'embarcar.", "Données de RiverMap, que Packrafting.cat n'a pas vérifiées sur la rivière. Les rivières changent : consultez les débits et les sources officielles, et évaluez votre niveau avant d'embarquer.", "Dati di RiverMap, non verificati sul fiume da Packrafting.cat. I fiumi cambiano: consulta portate e fonti ufficiali e valuta il tuo livello prima di imbarcarti."],
+  ["Aún no lo hemos bajado: los datos son de RiverMap.", "We have not paddled it yet: the data comes from RiverMap.", "Encara no l'hem baixat: les dades són de RiverMap.", "Nous ne l'avons pas encore descendu : les données viennent de RiverMap.", "Non l'abbiamo ancora disceso: i dati sono di RiverMap."],
+  ["Rango orientativo de RiverMap.", "Indicative range from RiverMap.", "Rang orientatiu de RiverMap.", "Plage indicative de RiverMap.", "Intervallo indicativo di RiverMap."],
 ];
