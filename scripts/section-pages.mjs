@@ -15,7 +15,7 @@ import { loopToggleHtml } from '../public/js/track-draw.js';
 import { tramoPhotos } from '../public/js/gallery.js';
 import { engagementHtml } from '../public/js/engagement.js';
 import { basinHtml, basinName, basinPath, spanishBasin } from '../public/js/basins.js';
-import { placePath, placeMapHref, countryList, regionCountries, regionIsCountry, isInnerCountry } from '../public/js/places.js';
+import { importedByCountry, importedMapHref, placePath, placeMapHref, countryList, regionCountries, regionIsCountry, isInnerCountry } from '../public/js/places.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const slug = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
@@ -102,7 +102,7 @@ export function creditsHtml(s) {
 export const riverSlug = (s) => slug(s.river) || 'rio';
 // Ríos con página: si la columna Zona es un río (p. ej. «Ara»), el lugar enlaza a su página y no a una búsqueda.
 let RIVER_SLUGS = new Set();
-// Países con página. Los que solo tienen tramos de RiverMap no la tienen: se enlaza al mapa filtrado.
+// Países con página, también los que solo tienen tramos de RiverMap.
 let PLACES = new Set();
 const countryHref = (c) => (PLACES.has(placePath(c)) ? placePath(c) : placeMapHref(c));
 /** Ruta de la página completa: /rios/<río>/<tramo>/ (el tramo es el id fijo sin el prefijo del río). */
@@ -590,7 +590,7 @@ function riverPage(name, list, t, site, days = []) {
 }
 
 // Lista de tramos (misma tarjeta que la página del río).
-const tramoItems = (list) => list.map((x) => `<li><a href="${esc(x.page)}">${thumbImg(x)}<i class="gb" style="background:${colorFor(x)}">${esc(x.grade || '–')}</i><span><b>${esc(x.section)}</b><small>${esc([[x.region, x.country].filter(Boolean).join(', '), x.km && `${fmtKm(x.km)} km`].filter(Boolean).join(' · '))}</small></span>${x.blogState === 'published' ? '<span class="bm pub">blog</span>' : x.blogState === 'draft' ? '<span class="bm draft">en construcción</span>' : ''}</a></li>`).join('');
+const tramoItems = (list) => list.map((x) => `<li><a href="${esc(x.page)}">${thumbImg(x)}<i class="gb" style="background:${colorFor(x)}">${esc(x.grade || '–')}</i><span><b>${rmIcon(x)}${esc(x.section)}</b><small>${esc([[x.region, x.country].filter(Boolean).join(', '), x.km && `${fmtKm(x.km)} km`].filter(Boolean).join(' · '))}</small></span>${x.blogState === 'published' ? '<span class="bm pub">blog</span>' : x.blogState === 'draft' ? '<span class="bm draft">en construcción</span>' : ''}</a></li>`).join('');
 const heroPic = (img) => (img && /^https:\/\/lh3\./.test(img.image) ? { cls: ' hero-pic', style: ` style="--hero-img:url('${String(img.image).replace(/=[^=/]*$/, '')}=w1400-h900-c')"` } : { cls: '', style: '' });
 const mainCountry = (list) => {
   const c = new Map();
@@ -740,6 +740,16 @@ export function placeGroups(sections) {
 // Las regiones de Catalunya y Escocia repiten las de España y Reino Unido: se pueden visitar, pero no van a Google.
 export const placeIndexable = (g) => !(g.country && isInnerCountry(g.country)) && g.list.filter((s) => s.verified).length >= (g.country ? 2 : 1);
 
+/** Países que solo tienen tramos importados: su página los lista, con la fuente, sin mezclarlos con los nuestros. */
+export const importedPlaces = (sections, imported) => {
+  const own = new Set(placeGroups(sections).map((g) => g.path));
+  return placeGroups(imported).filter((g) => !own.has(g.path));
+};
+const RM_CREDIT = 'Datos: <a href="https://rivermap.org/" target="_blank" rel="noopener">RiverMap</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>), Riverzone y Jonathan Riddell.';
+const thousands = (n) => n.toLocaleString('es-ES', { useGrouping: 'always' });
+const rmCount = (n) => (n === 1 ? '1 tramo de RiverMap' : `${thousands(n)} tramos de RiverMap`);
+const RM_ICO = '<img class="rm-ico" src="/img/fuentes/rivermap.png" alt="" width="14" height="14">';
+
 function placeStats(list) {
   const km = list.reduce((a, s) => a + (s.km || 0), 0);
   const ww = list.filter((s) => !s.flatwater);
@@ -759,8 +769,8 @@ function placeStats(list) {
   ].filter(Boolean);
 }
 
-function placePage(g, parent, t, site) {
-  const isRegion = !!g.country;
+function placePage(g, parent, t, site, extra = 0) {
+  const isRegion = !!g.country, rm = g.list.every((s) => s.rivermap); // rm: país que solo tiene tramos importados
   const list = [...g.list];
   const rivers = byRiverOf(list);
   const where = isRegion ? `${g.name} (${g.country})` : g.name;
@@ -774,8 +784,8 @@ function placePage(g, parent, t, site) {
   const gradeTxt = (() => { const st = placeStats(list).find(([k]) => k === 'Aguas bravas'); return st ? ` de ${st[1].replace(/<small>.*$/, '').toLowerCase()}` : ''; })();
   return withMeta(t.head, {
     title: `Packraft y kayak en ${where}: ${plural(list.length, 'tramo', 'tramos')} · The River Guide`,
-    desc: `${plural(list.length, 'tramo', 'tramos')} de ${plural(rivers.length, 'río', 'ríos')} en ${where}${gradeTxt} documentados por Packrafting.cat: mapa, dificultad, distancia, embarques, caudal y crónicas.`,
-    url: `${site}${g.path}`, image: img ? ogImage(img, site) : `${site}/img/og-default.jpg`, noindex: !placeIndexable(g),
+    desc: `${plural(list.length, 'tramo', 'tramos')} de ${plural(rivers.length, 'río', 'ríos')} en ${where}${gradeTxt} ${rm ? 'con datos de RiverMap: mapa, dificultad, distancia y embarques' : 'documentados por Packrafting.cat: mapa, dificultad, distancia, embarques, caudal y crónicas'}.`,
+    url: `${site}${g.path}`, image: img ? ogImage(img, site) : `${site}/img/og-default.jpg`, noindex: !rm && !placeIndexable(g),
     extraHead: '\n  <link rel="stylesheet" href="/css/rio.css?v=1">' + crumbsLd(crumbs, site),
   }) + `
   <main class="tramo rio place">
@@ -783,14 +793,15 @@ function placePage(g, parent, t, site) {
       <p class="eyebrow"><a href="/paises/">Países</a>${isRegion ? ` › <a href="${parent.path}">${esc(parent.name)}</a>` : ''}</p>
       <h1>Packraft y kayak en ${esc(g.name)}</h1>
       <p class="lead">${isRegion ? `${esc(g.country)} · ` : ''}${plural(rivers.length, 'río', 'ríos')} · ${plural(list.length, 'tramo', 'tramos')}${regions.length > 1 ? ` · ${plural(regions.length, 'región', 'regiones')}` : ''}</p>
-      <div class="cta"><a class="btn primary big" href="${esc(placeMapHref(isRegion ? g.country : g.name, isRegion ? g.name : ''))}">Abrir en el mapa completo</a><a class="btn big ghost" href="#rios">Ver los tramos</a></div>
+      ${rm ? `<p class="place-rm">${RM_ICO} <span>Tramos importados de RiverMap, aún sin comprobar por nosotros.</span></p>` : extra ? `<p class="place-rm"><a href="${esc(importedMapHref(g.name))}">${RM_ICO} <span>${extra === 1 ? 'Además, 1 tramo importado de RiverMap' : `Además, ${thousands(extra)} tramos importados de RiverMap`}</span></a></p>` : ''}
+      <div class="cta"><a class="btn primary big" href="${esc(rm ? importedMapHref(g.name) : placeMapHref(isRegion ? g.country : g.name, isRegion ? g.name : ''))}">Abrir en el mapa completo</a><a class="btn big ghost" href="#rios">Ver los tramos</a></div>
     </div></section>
     <div class="wrap idx">
       <nav class="tr-crumbs" aria-label="Migas de pan">${crumbs.slice(0, -1).map(([hh, l]) => `<a href="${esc(hh)}">${esc(l)}</a>`).join('<span>›</span>')}<span>›</span><b>${esc(g.name)}</b></nav>
       <nav class="tr-jump" aria-label="En esta página">${nav.map(([hh, l]) => `<a href="${hh}">${l}</a>`).join('')}</nav>
       <dl class="facts tr-facts rio-stats">${placeStats(list).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
 
-      ${mapBlock(list, { title: `Mapa de ${esc(g.name)}`, note: `Cada tramo con el color de su clase. Toca un tramo para abrir su ficha, o <a href="${esc(placeMapHref(isRegion ? g.country : g.name, isRegion ? g.name : ''))}">abre el mapa completo</a> con el filtro de ${esc(g.name)} para usar capas, filtros y buscador.` })}
+      ${mapBlock(list, { title: `Mapa de ${esc(g.name)}`, note: `Cada tramo con el color de su clase. Toca un tramo para abrir su ficha, o <a href="${esc(rm ? importedMapHref(g.name) : placeMapHref(isRegion ? g.country : g.name, isRegion ? g.name : ''))}">abre el mapa completo</a> con el filtro de ${esc(g.name)} para usar capas, filtros y buscador.` })}
 
       ${regions.length > 1 ? `<section id="regiones" class="tr-block"><h2>Regiones <small>${regions.length}</small></h2>
         <ul class="basin-cards">${regions.map((r) => `<li><a href="${r.path}"><b>${esc(r.name)}</b><small>${plural(byRiverOf(r.list).length, 'río', 'ríos')} · ${plural(r.list.length, 'tramo', 'tramos')}</small></a></li>`).join('')}</ul>
@@ -809,7 +820,8 @@ function placePage(g, parent, t, site) {
         <ul class="basin-cards">${siblings.map((r) => `<li><a href="${r.path}"><b>${esc(r.name)}</b><small>${plural(r.list.length, 'tramo', 'tramos')}</small></a></li>`).join('')}</ul>
       </section>` : ''}
 
-      <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
+      <p class="disclaimer">${rm ? 'Tramos importados de RiverMap, que Packrafting.cat no ha comprobado en el río.' : 'Información basada en la experiencia de los socios de Packrafting.cat.'} Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>${rm ? `
+      <p class="note">${RM_CREDIT}</p>` : ''}
     </div>
   </main>
   ${mapScript(list)}
@@ -817,7 +829,9 @@ function placePage(g, parent, t, site) {
 }
 
 /** Índice /paises/: cada país con sus regiones. */
-function placesIndexPage(groups, t, site) {
+function placesIndexPage(groups, t, site, imported = [], extras = []) {
+  const rm = importedByCountry(imported);
+  const rmLine = (name) => (rm.has(name) ? `<p class="place-rm"><a href="${esc(importedMapHref(name))}">${RM_ICO} ${rmCount(rm.get(name).n)}</a></p>` : '');
   const total = new Set(groups.flatMap((g) => g.list.map((s) => s.id))).size;
   return withMeta(t.head, {
     title: 'Rutas de packraft y kayak por país y región · The River Guide',
@@ -832,7 +846,9 @@ function placesIndexPage(groups, t, site) {
       <p class="lead">${groups.length} países · ${total} tramos. También por <a href="/cuencas/">cuencas hidrográficas</a> y en el <a href="/rios/">índice de ríos</a>.</p>
     </div></section>
     <div class="wrap idx basin-index">
-      ${groups.sort((a, b) => b.list.length - a.list.length || coll.compare(a.name, b.name)).map((g) => `<h2><a href="${g.path}">${esc(g.name)}</a> <small>${plural(g.list.length, 'tramo', 'tramos')}</small></h2>${g.regions.size ? `<ul class="basin-cards">${[...g.regions.values()].sort((a, b) => b.list.length - a.list.length || coll.compare(a.name, b.name)).map((r) => `<li><a href="${r.path}"><b>${esc(r.name)}</b><small>${plural(r.list.length, 'tramo', 'tramos')}</small></a></li>`).join('')}</ul>` : ''}`).join('\n      ')}
+      ${groups.sort((a, b) => b.list.length - a.list.length || coll.compare(a.name, b.name)).map((g) => `<h2><a href="${g.path}">${esc(g.name)}</a> <small>${plural(g.list.length, 'tramo', 'tramos')}</small></h2>${rmLine(g.name)}${g.regions.size ? `<ul class="basin-cards">${[...g.regions.values()].sort((a, b) => b.list.length - a.list.length || coll.compare(a.name, b.name)).map((r) => `<li><a href="${r.path}"><b>${esc(r.name)}</b><small>${plural(r.list.length, 'tramo', 'tramos')}</small></a></li>`).join('')}</ul>` : ''}`).join('\n      ')}
+      ${extras.sort((a, b) => b.list.length - a.list.length).map((g) => `<h2><a href="${g.path}">${esc(g.name)}</a></h2>${rmLine(g.name)}`).join('\n      ')}
+      ${rm.size ? `<p class="note">${RM_CREDIT}</p>` : ''}
     </div>
   </main>
   ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '');
@@ -905,7 +921,7 @@ export async function buildSectionPages(sections, { publicDir, site, writeIfChan
     }
     return rows;
   };
-  PLACES = new Set(placeGroups(sections).map((g) => g.path));
+  PLACES = new Set([...placeGroups(sections), ...importedPlaces(sections, imported)].map((g) => g.path));
   RIVER_SLUGS = new Set([...sections, ...imported].map((x) => riverSlug(x)));
   const byRiver = new Map();
   for (const s of [...sections, ...imported]) {
@@ -943,14 +959,14 @@ export async function buildSectionPages(sections, { publicDir, site, writeIfChan
   const cu = path.join(publicDir, 'cuencas');
   if (existsSync(cu)) for (const d of await readdir(cu)) if (!keepB.has(d)) await rm(path.join(cu, d), { recursive: true, force: true });
   // 56 · Páginas de país y de región (con el mapa filtrado incrustado).
-  const places = placeGroups(sections);
+  const places = placeGroups(sections), extras = importedPlaces(sections, imported), rmBy = importedByCountry(imported);
   const pDir = path.join(publicDir, 'paises');
   const keepP = new Set([path.join(pDir, 'index.html')]);
-  if (await writeIfChanged(path.join(pDir, 'index.html'), placesIndexPage(places, t, site))) n++;
-  for (const g of places) {
+  if (await writeIfChanged(path.join(pDir, 'index.html'), placesIndexPage(places, t, site, imported, extras))) n++;
+  for (const g of [...places, ...extras]) {
     const f = path.join(publicDir, g.path, 'index.html');
     keepP.add(f);
-    if (await writeIfChanged(f, placePage(g, null, t, site))) n++;
+    if (await writeIfChanged(f, placePage(g, null, t, site, rmBy.get(g.name)?.n || 0))) n++;
     for (const r of g.regions.values()) {
       const fr = path.join(publicDir, r.path, 'index.html');
       keepP.add(fr);

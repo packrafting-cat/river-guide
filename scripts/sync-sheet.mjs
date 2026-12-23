@@ -40,8 +40,8 @@ import { gaugeStation, gaugeStations, flowStationList, flowAlertList, applyGauge
 import { suggestGauges } from './gauge-suggest.mjs';
 import { suggestAcaGauges } from './gauge-suggest-aca.mjs';
 import { suggestArsoGauges } from './gauge-suggest-arso.mjs';
-import { countriesOf } from './countries.mjs';
-import { countryList } from '../public/js/places.js';
+import { countriesAt, countriesOf } from './countries.mjs';
+import { countRivers, countryList } from '../public/js/places.js';
 import { riverProfile, profileStats } from '../public/js/profile-clean.js';
 import { gpsSplit as gpsSplitOf, sectionDuration, tracksLayerEntry } from './track-split.mjs';
 import { writeGradientStats } from './gradients.mjs';
@@ -1290,7 +1290,7 @@ async function riverMapSections(rows) {
       if (!s) continue;
       seen.add(x.uuid);
       const mine = x.l ? null : own[x.id], line = x.l || mine?.coords;
-      Object.assign(s, { source: { sheet: 'RiverMap', row: i + 2 }, author: undefined, countries: null, split: null, profile: null, points: [], rating: null, ratingWW: null, ratingScenery: null, done: false,
+      Object.assign(s, { source: { sheet: 'RiverMap', row: i + 2 }, author: undefined, countries: countriesAt(s.country, s.start), split: null, profile: null, points: [], rating: null, ratingWW: null, ratingScenery: null, done: false,
         track: line?.length > 1 ? { km: x.k ?? mine?.km ?? null, matched: true } : null,
         page: `/rios/${slugify(s.river) || 'rio'}/${[slugify(r.Tramo).slice(0, 60).replace(/-+$/, ''), `rm${x.rm}`].filter(Boolean).join('-')}/`,
         rivermap: { id: x.rm, type: x.ty, spots: x.sp || null, ban: !!x.ban, indirect: !!x.ind, date: clean(r['Fecha del extracto']) || null } });
@@ -1299,7 +1299,7 @@ async function riverMapSections(rows) {
       applyRiverMapGauge(s, gauges[x.id]);
       s.durationEst = estimateDuration(s, null, null);
       sections.push(s);
-      layer.push({ id: x.id, rm: x.rm, uuid: x.uuid, f: 1, r: s.river, s: s.section, c: s.country, t: 'river', g: s.grade, g0: s.gmin, g1: s.gmax, p: s.start, e: s.end, k: s.km, nr: 1, ...(x.ban ? { ban: 1 } : {}), ...(s.track ? { tr: 1 } : {}) });
+      layer.push({ id: x.id, rm: x.rm, uuid: x.uuid, f: 1, r: s.river, s: s.section, c: s.country, ...(s.countries ? { cs: s.countries } : {}), t: 'river', g: s.grade, g0: s.gmin, g1: s.gmax, p: s.start, e: s.end, k: s.km, nr: 1, ...(x.ban ? { ban: 1 } : {}), ...(s.track ? { tr: 1 } : {}) });
       await writeIfChanged(path.join(dir, `${x.id}.json`), s);
       const tf = path.join(tdir, `${x.id}.json`);
       if (s.track) await writeText(tf, JSON.stringify({ id: x.id, km: s.track.km, matched: true, source: 'OpenStreetMap', coords: line }) + '\n');
@@ -1863,7 +1863,7 @@ async function writeAll(sections, prevMeta, sourceModified, metaFile) {
     version: sha(JSON.stringify(index)),
     counts: {
       sections: sections.length,
-      rivers: new Set(sections.map((s) => `${s.country}|${s.river}`)).size,
+      rivers: countRivers(sections.filter((s) => s.verified).map((s) => s.river)),
       countries: new Set(sections.flatMap((s) => s.countries || [s.country]).filter(Boolean)).size,
       km: Math.round(sections.filter((s) => s.verified).reduce((a, s) => a + (s.km || 0), 0)),
     },

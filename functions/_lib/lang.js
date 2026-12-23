@@ -48,7 +48,7 @@ export async function onRequest({ request, env }) {
       element(e) {
         e.append(`<script>window.RG_LANG=${JSON.stringify(lang)}</script>`
           + `<link rel="preload" href="/i18n/${lang}.json" as="fetch" crossorigin>`
-          + `<script src="/js/i18n-runtime.js?v=1" defer></script>`
+          + `<script src="/js/i18n-runtime.js?v=2" defer></script>`
           + LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${alt(l)}">`).join('')
           + `<link rel="alternate" hreflang="x-default" href="${alt('es')}">`, { html: true });
       },

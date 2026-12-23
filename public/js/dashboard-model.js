@@ -1,4 +1,4 @@
-import { countryList, mainCountry } from './places.js';
+import { countRivers, countryList, importedByCountry, mainCountry } from './places.js';
 
 export const number = v => typeof v === 'number' && Number.isFinite(v) ? v : null;
 const distinct = list => [...new Set(list.filter(Boolean))];
@@ -41,7 +41,7 @@ export function aggregate(index, events, profiles) {
   const durations = active.filter(e => number(e.minutes) != null && e.minutes > 0);
   return {
     sections:index.length, verified:index.filter(s=>s.ok).length,
-    rivers:distinct(index.filter(s=>s.t==='river'&&s.r).map(riverKey)).length,
+    rivers:countRivers(index.filter(s=>s.ok).map(s=>s.r)), // los mismos que el índice Ríos A–Z
     countries:distinct(index.flatMap(countries)).length,
     regions:distinct(index.filter(s=>s.rg).map(s=>mainCountry(s.c,s.cs)+' · '+s.rg)).length,
     basins:distinct(index.map(s=>s.cu)).length,
@@ -57,6 +57,12 @@ export function aggregate(index, events, profiles) {
     people:distinct(active.flatMap(e=>publicParticipants(e,profiles))).length,
     participations:active.reduce((a,e)=>a+publicParticipants(e,profiles).length*descents(e),0)
   };
+}
+/** Tramos importados de RiverMap para la selección: cifra aparte, nunca sumada al catálogo. null si el filtro no les afecta. */
+export function importedSummary(list, f = {}) {
+  if (!list?.length || f.region || f.basin || f.river || f.kind && f.kind !== 'river') return null;
+  const sel = f.country ? list.filter(s => countries(s).includes(f.country)) : list;
+  return sel.length ? {sections:sel.length, rivers:countRivers(sel.map(s=>s.r)), countries:importedByCountry(sel).size} : null;
 }
 export function ranking(rows, keys, value = ()=>1) {
   const out = new Map();

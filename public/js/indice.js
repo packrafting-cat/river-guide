@@ -1,7 +1,9 @@
 // Índices de ríos (/rios/) y tramos (/tramos/): filtro en vivo, ordenar y agrupar.
 // La página llega ya ordenada por río y agrupada por inicial (HTML estático, bueno para SEO);
 // este script solo reorganiza los mismos elementos en el navegador.
-import { regionCountries } from './places.js';
+import { countryList, countRivers, regionCountries, riverSlugOf } from './places.js';
+import { colorFor } from './config.js';
+import { getSettings } from './settings.js';
 const favSet = () => { try { return new Set(JSON.parse(localStorage.getItem('rg-favs')) || []); } catch { return new Set(); } };
 const norm = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -14,7 +16,7 @@ const out = $('#idx-n');
 const empty = $('.idx-empty');
 const emptyText = empty?.textContent;
 const isRivers = !!$('details.river');
-const total = out ? out.textContent : '';
+let total = out ? out.textContent : '';
 const params = new URLSearchParams(location.search);
 
 // ------------------------------------------------------------- ordenar y agrupar
@@ -60,8 +62,12 @@ const RATING_KEYS = { val: 'v', paisaje: 'ps', ww: 'ww' };
 const starsOf = (el, k) => Math.round(num(el, RATING_KEYS[k]) || 0);
 const ratingGroup = (k) => (el) => { const n = starsOf(el, k); return n ? [5 - n, '★'.repeat(n) + '☆'.repeat(5 - n)] : [9, 'Sin valorar']; };
 const ratingSels = $$('select[data-rating]');
-const BLOG = { 1: [1, 'Con artículo en el blog'], 2: [2, 'Artículo en construcción'], 0: [3, 'Sin artículo todavía'] };
+const srcSel = $('#idx-src');
+const paisSel = $('#idx-pais');
+const big = (n) => n.toLocaleString('es-ES', { useGrouping: 'always' });
+const BLOG = { 1: [1, 'Con artículo en el blog'], 2: [2, 'Artículo en construcción'], 0: [3, 'Sin artículo todavía'], rm: [4, 'Importados de RiverMap'] };
 const countriesOf = (el) => (el.dataset.cs || el.dataset.c || 'Sin país').split('|');
+const sourcesOf = (el) => (el.dataset.src || 'guia').split(' ');
 const letter = (el) => { const l = el.dataset.r.charAt(0).toUpperCase(); return /[A-Z]/.test(l) ? l : '#'; };
 const GROUPS = {
   letra: (el) => { const l = letter(el); return [l, l]; },
@@ -145,38 +151,52 @@ function apply() {
   const fav = $('#idx-fav')?.value === '1';
   const cp = $('#idx-cp')?.value || '';
   const favs = fav ? favSet() : null;
+  const src = srcSel?.value || '', pais = paisSel?.value || '';
   const rated = ratingSels.filter((x) => x.value !== '').map((x) => [x.dataset.rating, Number(x.value)]);
   let n = 0;
   const seen = new Set(); // un tramo que sale en dos países cuenta una vez
   for (const el of $$('[data-q]')) {
     const ok = words.every((w) => el.dataset.q.includes(w)) && (img === '' || el.dataset.img === img) && (!fav || favs.has(el.dataset.id)) && (!cp || (el.dataset.cp || '').split(' ').includes(cp))
+      && (!src || sourcesOf(el).includes(src)) && (!pais || countriesOf(el).includes(pais))
       && rated.every(([k, min]) => (min ? starsOf(el, k) >= min : !starsOf(el, k)));
     el.hidden = !ok;
     const key = el.dataset.id || el;
     if (ok && !seen.has(key)) { seen.add(key); n++; }
     if (isRivers) el.open = words.length > 0 && ok && n <= 12;
   }
-  for (const g of $$('[data-group]')) g.hidden = !g.querySelector('[data-q]:not([hidden])');
+  for (const g of $$('[data-group]')) {
+    const shown = $$('[data-q]:not([hidden])', g).length, small = $('h2 small', g), jump = g.id && $(`.az a[href="#${g.id}"]`);
+    g.hidden = !shown;
+    if (small) small.textContent = big(shown);
+    if (jump) jump.hidden = !shown;
+  }
   if (empty) empty.hidden = n > 0;
-  if (out) out.textContent = words.length || img !== '' || fav || cp || rated.length ? `${n} de ${total}` : total;
+  if (out) out.textContent = words.length || img !== '' || fav || cp || src || pais || rated.length ? `${big(n)} de ${total}` : total;
   if (empty) empty.textContent = fav && !n ? 'Todavía no tienes favoritos: pulsa «☆ Favorito» en la ficha de un tramo para guardarlo aquí (se guardan en este navegador).' : emptyText;
   setParam('q', words.length ? input.value : '');
   setParam('fav', fav ? '1' : '');
   setParam('con', cp);
+  setParam('fuente', src);
+  setParam('pais', pais);
   for (const x of ratingSels) setParam(`min-${x.dataset.rating}`, x.value);
   setParam('imagen', img === '1' ? 'con' : img === '0' ? 'sin' : '');
 }
 
 // Favoritos (★ en la tarjeta) y datos de la comunidad (valoración media y votos) para ordenar.
-if (rows.length && !isRivers) {
+let community = null;
+function decorate(els) {
   const favs = favSet();
-  for (const el of rows) if (favs.has(el.dataset.id)) $('.tags', el)?.insertAdjacentHTML('afterbegin', '<span class="fav-mark" title="En tus favoritos">★</span>');
+  for (const el of els) {
+    const id = el.dataset.id, r = community?.r?.[id];
+    if (favs.has(id) && !$('.fav-mark', el)) $('.tags', el)?.insertAdjacentHTML('afterbegin', '<span class="fav-mark" title="En tus favoritos">★</span>');
+    if (r) el.dataset.cv = r[1];
+    if (community?.v?.[id]) el.dataset.vt = community.v[id];
+  }
+}
+if (rows.length && !isRivers) {
+  decorate(rows);
   fetch('/api/community/stats').then((r) => r.json()).then((st) => {
-    for (const el of rows) {
-      const r = st.r?.[el.dataset.id];
-      if (r) el.dataset.cv = r[1];
-      if (st.v?.[el.dataset.id]) el.dataset.vt = st.v[el.dataset.id];
-    }
+    community = st; decorate(rows);
     if (['com', 'votes'].includes(sortSel?.value)) regroup();
   }).catch(() => {});
 }
@@ -207,6 +227,73 @@ if (input) {
   if (q) input.value = q;
   if (q || ratingSels.some((x) => x.value) || imgSel?.value || favSel?.value) apply();
   input.addEventListener('input', apply);
+}
+
+// ------------------------------------------------------- fuente y país (tramos de RiverMap)
+// Los importados no van en el HTML: son más del triple que los nuestros y se añaden aquí, desde /data/rivermap.json.
+const kmText = (k) => (Math.round(k * 10) / 10).toString().replace('.', ',');
+const attr = (o) => Object.entries(o).map(([k, v]) => ` data-${k}="${esc(v ?? '')}"`).join('');
+const gradeTag = (s) => `<i class="gb" translate="no" style="background:${colorFor(s)}">${esc(s.g || '–')}</i>`;
+const RM_TAG = '<span class="bm rm">RiverMap</span>';
+const nodes = (html) => { const t = document.createElement('template'); t.innerHTML = html; return [...t.content.children]; };
+
+function importedSections(list) {
+  return nodes(list.map((s) => {
+    const cs = countryList(s.c, s.cs);
+    return `<li${attr({ id: s.id, src: 'rivermap', q: norm([s.r, s.s, ...cs, s.g].join(' ')), r: norm(`${s.r} ${s.s || ''}`), gx: s.g1, gn: s.g0, km: s.k, c: s.c, cs: cs.join('|'), rg: '', b: 'rm', img: 0 })}><a class="card" href="/?t=${s.id}"><span class="th th-rm"></span><span class="cb"><span class="nm" translate="no"><b>${esc(s.r)}</b> · ${esc(s.s)}</span><small>${esc(cs.join(', '))}${s.k ? `<span translate="no"> · ${kmText(s.k)} km</span>` : ''}</small><span class="tags">${gradeTag(s)}${RM_TAG}</span></span></a></li>`;
+  }).join(''));
+}
+/** Un río que ya está en la guía no se repite: sus tramos importados se añaden al final de su lista. */
+function importedRivers(list) {
+  const groups = new Map(), own = new Map(rows.map((el) => [riverSlugOf(el.dataset.r), el])), html = [];
+  for (const s of list) { const k = riverSlugOf(s.r); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(s); }
+  for (const [slugName, l] of groups) {
+    l.sort((a, b) => coll.compare(a.s || '', b.s || ''));
+    const cs = [...new Set(l.flatMap((s) => countryList(s.c, s.cs)))], km = l.reduce((a, s) => a + (s.k || 0), 0), el = own.get(slugName);
+    const items = l.map((s) => `<li><a href="/?t=${s.id}">${gradeTag(s)}<span translate="no">${esc(s.s)}${s.k ? ` <small>${kmText(s.k)} km</small>` : ''}</span>${RM_TAG}</a></li>`).join('');
+    const q = norm([l[0].r, ...cs, ...l.map((s) => s.s)].join(' '));
+    if (el) {
+      const all = [...new Set([...countriesOf(el), ...cs])];
+      Object.assign(el.dataset, { src: 'guia rivermap', cs: all.join('|'), q: `${el.dataset.q} ${q}` });
+      $('summary small', el).textContent = all.join(' · ');
+      $('summary', el).insertAdjacentHTML('beforeend', `<em class="rm-more">${l.length === 1 ? '1 tramo de RiverMap' : `${l.length} tramos de RiverMap`}</em>`);
+      $('ul', el).insertAdjacentHTML('beforeend', items);
+    } else {
+      html.push(`<details class="river"${attr({ src: 'rivermap', cs: cs.join('|'), r: norm(l[0].r), q })}><summary><b translate="no">${esc(l[0].r)}</b><small>${esc(cs.join(' · '))}</small><span>${l.length} ${l.length === 1 ? 'tramo' : 'tramos'}${km ? ` · ${kmText(km)} km` : ''}</span><em class="rm-more">RiverMap</em></summary><ul>${items}</ul><p class="river-links"><a class="river-map" href="/rios/${slugName}/">Página del río →</a><a class="river-map" href="/?${new URLSearchParams({ q: l[0].r })}">Verlo en el mapa →</a></p></details>`);
+    }
+  }
+  return nodes(html.join(''));
+}
+function fillCountries() {
+  const n = new Map(), want = paisSel.value || params.get('pais') || '';
+  for (const el of rows) for (const c of countriesOf(el)) n.set(c, (n.get(c) || 0) + 1);
+  n.delete('Sin país');
+  paisSel.replaceChildren(paisSel.options[0], ...[...n].sort((a, b) => coll.compare(a[0], b[0])).map(([c, k]) => new Option(`${c} (${big(k)})`, c)));
+  if (n.has(want)) paisSel.value = want;
+}
+let importing = null;
+/** Se piden una sola vez, y solo si se van a ver. Si falla, queda lo nuestro y se puede volver a intentar. */
+const addImported = () => (importing ||= fetch('/data/rivermap.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(({ sections }) => {
+  const els = isRivers ? importedRivers(sections) : importedSections(sections);
+  rows.push(...els);
+  if (!isRivers) decorate(els);
+  fillCountries();
+}).catch(() => { importing = null; }));
+
+if (srcSel && paisSel && rows.length) {
+  const count = () => { total = isRivers ? `${big(countRivers(rows.map((el) => el.dataset.r)))} ríos` : `${big(rows.length)} tramos`; };
+  const show = async () => { if (srcSel.value !== 'guia') await addImported(); count(); regroup(); };
+  const want = params.get('fuente') ?? (getSettings().rivermap ? '' : 'guia');
+  if ([...srcSel.options].some((o) => o.value === want)) srcSel.value = want;
+  fillCountries();
+  srcSel.addEventListener('change', show);
+  paisSel.addEventListener('change', apply);
+  show();
+  // En el móvil, el resto de filtros se abre con un botón.
+  const more = $('#idx-more'), box = $('#idx-tools');
+  const open = (on) => { box.classList.toggle('open', on); more.setAttribute('aria-expanded', String(on)); };
+  more.addEventListener('click', () => open(!box.classList.contains('open')));
+  if (['orden', 'grupo', 'imagen', 'fav', 'min-val', 'min-paisaje', 'min-ww'].some((k) => params.has(k))) open(true);
 }
 
 // ------------------------------------------------------------- filtro por compañero
