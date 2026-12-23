@@ -1638,6 +1638,8 @@ export default [
   ["Más apartados", "More sections", "Més apartats", "Autres rubriques", "Altre sezioni"],
   ["Ver menos", "See less", "Mostra'n menys", "Voir moins", "Vedi meno"],
   ["Dispositivos y recuperación", "Devices and recovery", "Dispositius i recuperació", "Appareils et récupération", "Dispositivi e recupero"],
+  ["General", "Overall", "General", "Général", "Generale"],
+  ["Artículo en construcción", "Article in progress", "Article en construcció", "Article en construction", "Articolo in costruzione"],
 
   // Actividad y gotas por los push
   ["Rastreador", "Tracker", "Rastrejador", "Pisteur", "Esploratore di fiumi"],
