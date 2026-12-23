@@ -83,15 +83,17 @@ export function mountDescents(d) {
   const list = document.querySelector('[data-descents]');
   if (!list || !d.id) return;
   document.querySelector('[data-add-descent]')?.addEventListener('click', () => openForm(d));
-  loadCommunity(list, d.id);
+  const box = list.closest('section');
+  box.classList.add('card-descents');
+  loadCommunity(list, d.id).finally(() => compactList(list, (more) => list.after(more)));
 }
 
-const CARD_MAX = 5; // descensos a la vista en la ficha del mapa; el resto, con un botón
+const CARD_MAX = 5; // descensos a la vista en las dos fichas; el resto, con un botón
 
 const div = (className, ...kids) => { const e = document.createElement('div'); e.className = className; e.append(...kids); return e; };
 
 /**
- * Descenso compacto para la ficha del mapa, con los mismos datos: fecha y caudal en la primera línea, compañeros en
+ * Descenso compacto para las dos fichas, con los mismos datos: fecha y caudal en la primera línea, compañeros en
  * la segunda, datos sueltos en una sola línea y los textos recortados a dos, que se abren con «Ver más». Los
  * obstáculos no se recortan nunca.
  */
@@ -165,11 +167,17 @@ export async function mountCardDescents(root, d) {
     fact.innerHTML = `<button type="button" class="fact-go" title="Ver los descensos">${n}</button>${last ? `<span class="fact-sub">Último descenso</span><span class="fact-note">${esc(last)}</span>` : ''}`;
     fact.querySelector('button').addEventListener('click', () => box.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }
+  compactList(list, (more) => box.append(more));
+}
+
+/** Pone todos los descensos en formato compacto y deja a la vista los últimos. */
+function compactList(list, place) {
+  const rows = [...list.children], n = rows.length;
   rows.forEach(compact);
   rows.slice(CARD_MAX).forEach((li) => { li.hidden = true; });
   rows.forEach(moreText);
   if (n <= CARD_MAX) return;
   const more = Object.assign(document.createElement('button'), { type: 'button', className: 'cd-link cd-all', textContent: `Ver los ${n} descensos` });
   more.addEventListener('click', () => { for (const li of rows) { li.hidden = false; moreText(li); } more.remove(); });
-  box.append(more);
+  place(more);
 }

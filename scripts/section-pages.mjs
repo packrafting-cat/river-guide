@@ -137,7 +137,7 @@ function withMeta(head, { title, desc, url, image, noindex, extraHead = '' }) {
     // Sin fijar la versión de guia.css: si cambia en /guia/index.html, las fichas no deben quedarse sin estilos.
     .replace(/<link rel="stylesheet" href="\/css\/guia\.css(?:\?v=\d+)?">/, (m) => `${m}
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=21">
+  <link rel="stylesheet" href="/css/tramo.css?v=22">
   <link rel="stylesheet" href="/css/flow.css?v=4">
   <link rel="stylesheet" href="/css/engagement.css?v=1">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
     .replace('<body class="page-guide">', '<body class="page-guide page-tramo">');
@@ -190,6 +190,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
     s.country && s.region && [placePath(s.country, s.region), s.region],
     [riverHref, s.river],
   ].filter(Boolean);
+  const rates = [['General', s.rating], ['Aguas bravas', s.ratingWW], ['Paisaje', s.ratingScenery]].filter(([, n]) => n);
   const facts = [
     s.grade && ['Dificultad', `<span class="grade" style="background:${colorFor(s)}">${esc(s.flatwater ? 'AT · aguas tranquilas' : s.grade)}</span>${s.engagement ? engagementHtml(s.engagement, s.links, '') : ''}`],
     s.split ? ['Distancia', splitHtml(s.split, (k) => `<span data-km="${k}">${fmtKm(k)} km</span>`)] : s.km && ['Distancia', `<span data-km="${s.km}">${fmtKm(s.km)} km</span>`],
@@ -200,12 +201,9 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
     s.topo && ['Topo Dirk©', topoHtml(s.topo, s)],
     s.slalom && ['Track', '<span class="loop-badge" title="Campo de slalom: se rema en circuito, con embarque y desembarque en el mismo sitio. La distancia y la duración son orientativas.">🏁 Campo de slalom</span>'],
     !s.slalom && s.track?.loop && ['Track', loopBadge(s) + loopToggleHtml(s.split)],
-    s.rating && ['Valoración', `<span class="stars">${stars(s.rating)}</span>`],
-    s.ratingWW && ['Aguas bravas', `<span class="stars">${stars(s.ratingWW)}</span>`],
-    s.ratingScenery && ['Paisaje', `<span class="stars">${stars(s.ratingScenery)}</span>`],
+    rates.length && ['Valoración', rates.map(([k, n]) => `<span class="fact-rate"><span>${k}</span> <span class="stars">${stars(n)}</span></span>`).join('')],
     (s.basin || s.basinChain) && ['Cuenca', basinHtml(s.basin, s.basinChain)],
-    ['Descensos', `${days.length}`],
-    days.length ? ['Último descenso', esc(fmtDate(days[0]))] : null,
+    ['Descensos', `<a href="#descensos">${days.length}</a>${days.length ? `<span class="fact-sub">Último descenso</span><span class="fact-note">${esc(fmtDate(days[0]))}</span>` : ''}`],
   ].filter(Boolean);
   const f = s.flow || {};
   const live = (f.stations || []).length > 0 || (f.references || []).length > 0 || !!f.gaugeUrl || !!s.links?.rivermap;
@@ -378,7 +376,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
           <section id="descensos" class="tr-block"><h2>Nuestros descensos <small>${days.length}</small></h2>
             ${rows.length ? '' : s.rivermap ? '<p class="tr-none">Aún no lo hemos bajado: los datos son de RiverMap.</p>' : '<p class="tr-none">Aún no lo hemos bajado: la información viene de otras fuentes y de nuestro reconocimiento del tramo.</p>'}
             <ul class="tr-descents" data-descents${rows.length ? '' : ' hidden'}>${rows.map((x) => descentHtml(x)).join('')}</ul>${restCrew(s, rows, crewOf(s))}
-            <p class="tr-add"><button type="button" class="btn primary" data-add-descent>+ Añadir un descenso</button></p>
+            <p class="tr-add"><button type="button" class="btn" data-add-descent>+ Añadir un descenso</button></p>
             <p class="tr-share-info">¿Has bajado este tramo o tienes información? <a href="mailto:info@packrafting.cat?subject=${encodeURIComponent(`Información del tramo ${s.river} · ${s.section}`)}" data-share-info>Compártela con nosotros →</a></p>
           </section>
           ${s.videos?.length ? `<section id="videos" class="tr-block"><h2>Vídeos (${s.videos.length})</h2>${videosHtml(s.videos)}</section>` : ''}
@@ -398,7 +396,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
   </main>
   <script type="application/json" id="tramo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=34"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=35"></script>');
 }
 
 const mainBasin = (list) => {

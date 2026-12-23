@@ -1676,4 +1676,5 @@ export default [
   ["Mostrar", "Show", "Mostra", "Afficher", "Mostra"],
   ["Ocultar la cabecera en esta visita", "Hide the header for this visit", "Amaga la capçalera en aquesta visita", "Masquer l'en-tête pendant cette visite", "Nascondi l'intestazione per questa visita"],
   ["Mostrar la cabecera", "Show the header", "Mostra la capçalera", "Afficher l'en-tête", "Mostra l'intestazione"],
+  ["Más en otras webs", "More on other sites", "Més en altres webs", "Plus sur d'autres sites", "Altro su altri siti"],
 ];
