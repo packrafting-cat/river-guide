@@ -38,7 +38,7 @@
     .g-redes { --g: #c13584; } .g-ia { --g: #6b4fbb; } .g-buscador { --g: #2378c8; } .g-nuestras { --g: #19a7a0; } .g-web { --g: #8a6d3b; } .g-directo { --g: #7b8a93; } .g-guia { --g: #b6c2c9; }
     .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--g); margin-right: 6px; }
     .srcs { display: flex; flex-wrap: wrap; gap: 4px; margin: 3px 0; } .src { font-size: 12px; padding: 0 7px; border-radius: 99px; border: 1px solid var(--g); color: #1d2b33; }
-    @media (max-width: 600px) { main { padding-inline: 10px; } .box { overflow-x: auto; } }
+    @media (max-width: 600px) { table { font-size: 13px; } th, td { padding-inline: 3px; } main { padding-inline: 10px; } .box { overflow-x: auto; } }
     svg text { font: 11px system-ui, sans-serif; fill: #5b6b76; }
     .legend { display: flex; gap: 14px; font-size: 13px; color: #5b6b76; margin-top: 4px; }
     .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
@@ -72,7 +72,7 @@
       <h2>De dónde vienen</h2>
       <div class="box" id="sources"></div>
       <div class="h2row"><h2>Tramos más vistos</h2><select id="only" aria-label="Filtrar por fuente"><option value="">Todas las fuentes</option><option value="redes">Redes y mensajería</option><option value="ia">IA</option><option value="buscador">Buscadores</option><option value="nuestras">Nuestras webs</option><option value="web">Otras webs</option><option value="directo">Directo</option></select></div>
-      <div class="box"><p class="muted">Una vez por tramo y sesión. «Enlace externo»: se llegó a la guía por esa ficha; debajo del nombre, desde dónde. Cómo se abren se mide desde el 23/12/2026; el total es anterior.</p><div id="tramos"></div></div>
+      <div class="box"><p class="muted">Una vez por tramo y sesión. Cómo se abre: tocando el <b>mapa</b>, desde <b>otra página</b> de la guía o por un <b>enlace</b> directo de fuera; debajo del nombre, desde dónde. Cómo se abren se mide desde el 23/12/2026; el total es anterior.</p><div id="tramos"></div></div>
       <div class="cols">
         <div><h2>Páginas más vistas</h2><div class="box" id="pages"></div></div>
         <div><h2>Países</h2><div class="box" id="countries"></div></div>

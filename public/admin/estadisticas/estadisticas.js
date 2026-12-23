@@ -11,11 +11,15 @@ const DEVICE = { desktop: 'Ordenador', mobile: 'Móvil', tablet: 'Tableta', smar
 const params = new URLSearchParams(location.search);
 if (params.get('dias')) $('#days').value = params.get('dias');
 
-let names = new Map();
+let names = new Map(), guide = 0;
 async function loadNames() {
   try {
     const idx = await fetch('/data/index.json').then((r) => r.json());
     names = new Map(idx.map((s) => [s.id, `${s.r} · ${s.s}`]));
+    // Los importados de RiverMap también se abren; no cuentan en «de N en la guía».
+    guide = names.size;
+    const rm = await fetch('/data/rivermap.json').then((r) => r.json());
+    for (const s of rm.sections || []) if (!names.has(s.id)) names.set(s.id, `${s.r} · ${s.s}`);
   } catch { /* sin nombres */ }
 }
 
@@ -93,7 +97,7 @@ function renderSources(r, w) {
   el.innerHTML = `<div class="groups">${groups.map(([g, n]) => `<div class="g-${g}"><b>${fmt(n)}</b><span>${GROUPS[g]}</span><small>${pct(n, all) || '0 %'}</small></div>`).join('')}</div>
     ${table(list.map((x) => ({ ...x, name: nameOf(x.k) })), [
     { t: 'Fuente', k: 'name', html: (x) => `<span class="dot g-${groupOf(x.k)}"></span>${esc(x.name)} <span class="muted">${SOURCES[x.k] ? '' : 'web'}</span>` },
-    { t: 'Visitas', k: 'n' }, { t: 'Fichas abiertas', k: 'opened' }, { t: 'Directas a una ficha', k: 'direct' },
+    { t: 'Visitas', k: 'n' }, { t: 'Fichas', k: 'opened' }, { t: 'Entran por ficha', k: 'direct' },
   ], { max: 30 })}
     <p class="muted">${cf ? `Las visitas de este periodo son de Cloudflare, que no siempre reconoce Instagram ni WhatsApp. ${own.first ? `El contador propio empezó el ${own.first.split('-').reverse().join('/')}.` : 'El contador propio aún no tiene datos.'} ` : ''}«Directo» incluye enlaces abiertos desde WhatsApp y otras apps que no dicen de dónde vienen.</p>`;
 }
@@ -111,7 +115,7 @@ function renderTramos(r, t) {
   if (only) rows.sort((a, b) => b.picked - a.picked);
   $('#tramos').innerHTML = table(rows, [
     { t: 'Tramo', k: 'name', html: (x) => `<a href="/?t=${encodeURIComponent(x.id)}" target="_blank" rel="noopener">${esc(x.name)}</a>${Object.keys(x.src).length ? `<div class="srcs">${Object.entries(x.src).filter(([k]) => !only || groupOf(k) === only).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, n]) => chip(k, n)).join('')}</div>` : ''}` },
-    ...(only ? [{ t: GROUPS[only], k: 'picked' }] : []), { t: 'Total', k: 'total' }, { t: 'Desde el mapa', k: 'enMapa' }, { t: 'Desde otra página', k: 'guia' }, { t: 'Enlace externo', k: 'fuera' },
+    ...(only ? [{ t: GROUPS[only], k: 'picked' }] : []), { t: 'Total', k: 'total' }, { t: 'Mapa', k: 'enMapa' }, { t: 'Otra página', k: 'guia' }, { t: 'Enlace', k: 'fuera' },
   ], { max: 50 });
 }
 
@@ -130,7 +134,7 @@ function render(r) {
     kpi(w?.totals.visits, 'Visitas', perDay(w?.totals.visits)),
     kpi(w?.totals.views, 'Páginas vistas', w?.totals.visits ? `${(w.totals.views / w.totals.visits).toFixed(1).replace('.', ',')} por visita` : ''),
     kpi(t?.total, 'Fichas de tramo abiertas', perDay(t?.total)),
-    kpi(t?.distinct, 'Tramos distintos vistos', names.size ? `de ${fmt(names.size)} en la guía` : ''),
+    kpi(t?.distinct, 'Tramos distintos vistos', guide ? `la guía tiene ${fmt(guide)}, más los de RiverMap` : ''),
   ].join('');
   $('#chart').innerHTML = chart(r.days, r.since, w, t);
 
