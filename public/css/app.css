@@ -26,7 +26,8 @@ a { color: var(--accent-ink); }
   padding: 0 14px; background: var(--deep); color: #fff;
   padding-top: env(safe-area-inset-top);
 }
-.brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; min-width: 0; }
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; min-width: 0; }
+.brand a { color: inherit; text-decoration: none; }
 @font-face { font-family: 'Graduate'; src: url('/fonts/graduate.woff2') format('woff2'); font-display: swap; }
 /* Solo el emblema del logo (la imagen alargada se recorta por la izquierda). */
 .brand-logo { display: block; width: 50px; height: 44px; overflow: hidden; flex: none; }
@@ -35,6 +36,10 @@ a { color: var(--accent-ink); }
 .brand-name { font-weight: 700; letter-spacing: .02em; white-space: nowrap; font-size: 16px; }
 .brand-by { font-weight: 400; font-size: 12px; color: #b9d3df; letter-spacing: .03em; }
 .brand-pc { font-family: 'Graduate', 'Rockwell', 'Roboto Slab', serif; text-transform: uppercase; font-size: 12.5px; color: #fff; letter-spacing: .04em; }
+/* Enlace a la web de la asociación, en otra pestaña. Donde no cabe el nombre, sigue en el menú (.nav-pc). */
+.brand .brand-pc { padding: 6px 2px; text-decoration: underline; text-decoration-color: rgba(159,227,221,.6); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.brand .brand-pc:hover { color: #9fe3dd; }
+.topbar .brand a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 4px; }
 .brand-tag { font-size: 11.5px; color: #9fe3dd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mainnav { display: flex; gap: 4px; }
 .mainnav a { color: #d6e6ee; text-decoration: none; font-size: 14px; padding: 7px 10px; border-radius: 8px; white-space: nowrap; }
@@ -90,8 +95,12 @@ a { color: var(--accent-ink); }
 @media (min-width: 1641px) and (max-width: 2159px) { .mainnav > a { padding-inline: 8px; } }
 @media (min-width: 1641px) and (max-width: 1759px) { .mainnav > a { padding-inline: 6px; } }
 
-/* Sin sitio para el nombre junto al menú desplegado, queda solo el emblema. */
-@media (max-width: 2119px) { .topbar .brand-text { display: none; } }
+/* El lema, solo en pantallas muy anchas. Sin sitio para el nombre (móvil, y francés con la barra justa), queda el emblema
+   y el enlace a Packrafting.cat vuelve al menú. */
+@media (max-width: 2119px) { .brand-tag { display: none; } }
+@media (min-width: 860px) { .mainnav .nav-pc { display: none; } }
+@media (max-width: 859px) { .topbar .brand-text { display: none; } }
+@media (min-width: 1641px) and (max-width: 1779px) { .topbar:lang(fr) .brand-text { display: none; } .topbar:lang(fr) .mainnav .nav-pc { display: block; } }
 
 /* ---------- avisos ---------- */
 .nav-me { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: #d6e6ee !important; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 6px 10px; margin-left: 4px; text-decoration: none; white-space: nowrap; }
@@ -264,7 +273,7 @@ body.detail-open .leaflet-right { right: 412px; }
 
 /* ---------- móvil ---------- */
 @media (max-width: 720px) {
-  .hide-sm, .brand-text { display: none; }
+  .hide-sm:not(.nav-pc), .brand-text { display: none; }
   .mainnav a { padding: 7px 8px; font-size: 13px; }
   .btn-filters span { display: none; }
   .drawer-left { left: 8px; right: 8px; width: auto; bottom: 8px; }
@@ -483,7 +492,6 @@ small.est { font-weight: 500; color: var(--muted); border-bottom: 1px dotted cur
 .topbar.nav-open .nav-toggle .l3 { transform: translateY(-6px) rotate(-45deg); }
 @media (max-width: 1640px) {
   .nav-toggle { display: inline-flex; }
-  .topbar .brand-text { display: none; }
   .mainnav {
     position: fixed; left: 0; right: 0; top: calc(var(--top) + env(safe-area-inset-top)); z-index: 1001;
     display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 2px 8px; padding: 8px 12px calc(16px + env(safe-area-inset-bottom));
@@ -494,7 +502,7 @@ small.est { font-weight: 500; color: var(--muted); border-bottom: 1px dotted cur
   .mainnav > * { grid-column: 1 / -1; }
   .mainnav > .nav-cta { grid-column: auto; margin: 4px 0; text-align: center; }
   .topbar.nav-open .mainnav { opacity: 1; visibility: visible; transform: none; }
-  .mainnav a, .mainnav .hide-sm { display: block; }
+  .mainnav a, .mainnav .hide-sm:not(.nav-pc) { display: block; }
   .mainnav a { font-size: 16px; padding: 12px 12px; border-radius: 10px; }
   .nav-app:not([hidden]) { display: block; width: 100%; padding: 12px; border: 0; border-radius: 10px; background: none; color: #d6e6ee; font: inherit; font-size: 16px; text-align: left; cursor: pointer; }
   .nav-app:hover { background: rgba(255,255,255,.1); color: #fff; }
