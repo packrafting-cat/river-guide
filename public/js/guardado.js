@@ -78,7 +78,7 @@ export function soon() { if (applying || !hasAccount()) return; clearTimeout(tim
 export function showOnMap(moved) {
   if (!moved.some((k) => MAP_KEYS.includes(k))) return;
   const s = getSettings(), on = (raw('rg-capa') || s.layers.join(',')).split(',');
-  document.dispatchEvent(new CustomEvent('rg:mapa', { detail: { base: s.base, rivermap: s.rivermap, cluster: !!s.cluster } }));
+  document.dispatchEvent(new CustomEvent('rg:mapa', { detail: { base: s.base, cluster: !!s.cluster } }));
   // Primero se ponen y luego se quitan, para no dejar el mapa vacío entre medias.
   for (const yes of [true, false]) for (const layer of ['puntos', 'trazados', 'caudales']) if (on.includes(layer) === yes) document.dispatchEvent(new CustomEvent('rg:mapa', { detail: { layer, on: yes } }));
 }

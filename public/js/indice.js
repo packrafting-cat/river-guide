@@ -3,7 +3,6 @@
 // en el navegador. Son más de 2.000 fichas: se pintan primero las que se ven y el resto por tandas, en los ratos libres.
 import { countryList, countRivers, regionCountries, riverSlugOf } from './places.js';
 import { gradeClass } from './config.js';
-import { getSettings } from './settings.js';
 const favSet = () => { try { return new Set(JSON.parse(localStorage.getItem('rg-favs')) || []); } catch { return new Set(); } };
 const norm = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -352,7 +351,7 @@ const addImported = () => (importing ||= Promise.all([
 if (managed && srcSel && paisSel) {
   const count = () => { total = isRivers ? `${big(countRivers(rows.map((el) => el.dataset.r)))} ríos` : `${big(rows.length)} tramos`; };
   const show = async () => { if (srcSel.value !== 'guia') await addImported(); count(); render(); };
-  const want = params.get('fuente') ?? (getSettings().rivermap ? '' : 'guia');
+  const want = params.get('fuente') ?? '';
   if ([...srcSel.options].some((o) => o.value === want)) srcSel.value = want;
   fillCountries();
   srcSel.addEventListener('change', show);

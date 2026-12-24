@@ -40,7 +40,8 @@ const state = {
   all: params.get('todos') === '1' || (!urlHasFilters && SET.showUnverified),
   pending: params.get('pendientes') === '1', // solo tramos pendientes de revisar (Map = 0)
   done: params.get('realizados') === '1', // solo tramos que hemos bajado (sin los de guía)
-  onlyRm: params.get('fuente') === 'rivermap', // solo los tramos importados de RiverMap
+  onlyRm: params.get('fuente') === 'rivermap', // filtro «Fuente»: solo los tramos importados de RiverMap
+  ownOnly: params.get('fuente') === 'guia', // filtro «Fuente»: solo los nuestros
   selected: params.get('t') || '',
   exp: params.get('exp') || '',
 };
@@ -60,10 +61,10 @@ function syncUrl() {
   if (state.all) p.set('todos', '1');
   if (state.pending) p.set('pendientes', '1');
   if (state.done) p.set('realizados', '1');
-  if (state.onlyRm) p.set('fuente', 'rivermap'); else if (!layersOn.has('rivermap')) p.set('fuente', 'guia');
+  if (state.onlyRm) p.set('fuente', 'rivermap'); else if (state.ownOnly) p.set('fuente', 'guia');
   if (state.selected) p.set('t', state.selected);
   if (state.exp) p.set('exp', state.exp);
-  const other = [...layersOn].filter((l) => l !== 'rivermap'); // RiverMap va en «fuente»
+  const other = [...layersOn];
   if ([...other].sort().join() !== [...DEFAULTS.layers].sort().join()) p.set('capa', other.join(',') || 'ninguna');
   const qs = p.toString();
   history.replaceState(history.state, '', qs ? `?${qs}` : location.pathname);
@@ -157,7 +158,7 @@ const cluster = L.markerClusterGroup({
 });
 const plainPoints = L.layerGroup();
 // Los tramos propios y los de RiverMap comparten grupo, para que cada círculo cuente todos los que hay debajo.
-// «pointsLayer» dice si se ven los puntos (de las dos fuentes) y «riverMapLayer», si se incluyen los tramos de RiverMap.
+// «pointsLayer» dice si se ven los puntos (de las dos fuentes) y los de RiverMap entran siempre, salvo con el filtro «Fuente» (state.ownOnly).
 const pointsLayer = L.layerGroup();
 const sharedPoints = L.layerGroup([clusterOn ? cluster : plainPoints]).addTo(map);
 // Hay una sola agrupación para «Puntos de inicio», «Trazados» y «Caudal actual»: basta con que una esté activa. Los
@@ -182,8 +183,7 @@ const spot = (s) => !!s.p && !map.hasLayer(pointsLayer);
 const hasFlowLine = (s) => flowReady() && (!!flowCoords(s) || spot(s) || (!!s.p && flowOf(s)?.v != null));
 /** Sale en «Trazados». Sin trazado, un punto con el color de la dificultad, salvo que ya lo ponga otra capa. */
 const hasTrack = (s, tracks) => !!tracks?.[s.id] || (!!tracks && spot(s) && !(map.hasLayer(flowLayer) && flowReady()));
-/** La capa de caudal enseña todas las fuentes, también con «Tramos de RiverMap» apagada. */
-const flowRm = () => (map.hasLayer(flowLayer) && flowReady() && rmAll ? rmFiltered().filter((s) => s.f) : []);
+const flowRm = () => (!state.ownOnly && map.hasLayer(flowLayer) && flowReady() && rmAll ? rmFiltered().filter((s) => s.f) : []);
 function fillPoints(list, rm = []) {
   // Sin «Puntos de inicio» no sale ninguno, sea de la fuente que sea: quedan los trazados, que también abren la ficha.
   const points = map.hasLayer(pointsLayer), tracks = map.hasLayer(tracksLayer), flow = map.hasLayer(flowLayer);
@@ -270,7 +270,7 @@ function ensureTracksData() {
   tracksLoading ||= fetch('/data/tracks-all.json').then((r) => r.json()).catch(() => ({})).then((d) => (tracksData = d));
   return tracksLoading;
 }
-// Cauces de RiverMap (unos 1.700): fichero aparte (ODbL), que solo se pide con «Tramos de RiverMap» y «Trazados» o «Caudal actual».
+// Cauces de RiverMap (unos 1.700): fichero aparte (ODbL), que solo se pide con «Trazados» o «Caudal actual».
 const rmLines = new Map();
 let rmTracksData = null, rmTracksLoading = null;
 function rmTrackLine(s, c) {
@@ -285,7 +285,7 @@ function rmTracksReady() {
   return !!rmTracksData;
 }
 function renderRmTracks() {
-  const on = map.hasLayer(tracksLayer) && map.hasLayer(riverMapLayer) && rmAll;
+  const on = map.hasLayer(tracksLayer) && !state.ownOnly && rmAll;
   if (on && !rmTracksReady()) return;
   const list = on ? rmFiltered().filter((s) => s.f && hasTrack(s, rmTracksData) && !grouped(s)) : [];
   for (const s of list) if (!rmLines.has(s.id)) rmLines.set(s.id, rmTrackLine(s, rmTracksData[s.id]));
@@ -350,14 +350,12 @@ async function showFlowLayer() {
 if (layersReset && params.get('capa') === 'puntos') params.delete('capa');
 const pref = (() => { try { return params.get('capa') || localStorage.getItem('rg-capa') || SET.layers.join(','); } catch { return params.get('capa') || SET.layers.join(','); } })();
 const layersOn = new Set(pref ? pref.split(',') : DEFAULTS.layers);
-// RiverMap se ve de entrada, salvo que se quite en Ajustes, en las capas o en el enlace (?fuente=guia).
-if (params.get('fuente') === 'guia' || (!params.has('fuente') && !SET.rivermap && !(params.get('capa') || '').includes('rivermap'))) layersOn.delete('rivermap');
-else layersOn.add('rivermap');
+layersOn.delete('rivermap'); // fue una capa hasta el 25/12/2026: ahora es solo el filtro «Fuente»
 // Las capas solo se guardan cuando las cambia la persona, no al ponerlas el propio mapa al abrirse: si no, un cambio
 // de las que vienen de entrada no llegaría a quien ya lo había visitado.
 let layersReady = false;
 function saveLayers() {
-  if (layersReady) try { localStorage.setItem('rg-capa', [...layersOn].filter((l) => l !== 'rivermap').join(',')); document.dispatchEvent(new Event('rg:capas')); } catch { /* sin almacenamiento */ }
+  if (layersReady) try { localStorage.setItem('rg-capa', [...layersOn].join(',')); document.dispatchEvent(new Event('rg:capas')); } catch { /* sin almacenamiento */ }
   syncUrl();
 }
 // Capas externas: tramos de guías de terceros (Sierra Ríos, Barrancas del Cobre) y estaciones de nivel/lluvia
@@ -368,7 +366,7 @@ const extLoaded = { guias: false, estaciones: false };
 // Tramos importados de RiverMap (pestaña «RiverMap»): marcador propio con su icono y los mismos filtros que la guía.
 const riverMapLayer = L.layerGroup();
 const rmTracks = L.layerGroup().addTo(riverMapLayer);
-let rmAll = null, rmLinks = {}, booting = true, rmLoading = null;
+let rmAll = null, rmLinks = {}, rmLoading = null;
 /** Al arrancar se pide desde dos sitios a la vez: se descarga y se monta una sola vez. */
 const ensureRiverMap = () => (rmLoading ||= loadRiverMap());
 async function loadRiverMap() {
@@ -387,26 +385,25 @@ function rmFiltered() {
 }
 function visibleRiverMap() {
   rmTracks.clearLayers();
-  return map.hasLayer(riverMapLayer) && rmAll ? rmFiltered() : [];
+  return !state.ownOnly && rmAll ? rmFiltered() : [];
 }
-/** Filtro «Fuente»: guía propia, guía + RiverMap o solo RiverMap. Va unido a la capa del selector. */
+/** Filtro «Fuente»: guía propia, guía + RiverMap o solo RiverMap. */
 async function setSource(v) {
-  state.onlyRm = v === 'rivermap';
-  if (v === 'guia') { if (map.hasLayer(riverMapLayer)) map.removeLayer(riverMapLayer); else render(); return; }
+  state.onlyRm = v === 'rivermap'; state.ownOnly = v === 'guia';
   await ensureRiverMap();
-  if (map.hasLayer(riverMapLayer)) render(); else map.addLayer(riverMapLayer); // «overlayadd» guarda la capa y repinta
+  refreshSelects(); render();
 }
 /** De quién son los tramos que se ven, al pie del mapa. La de RiverMap es obligatoria por su licencia (ODbL). */
 let credit = '';
 function syncCredit() {
   const own = !state.onlyRm && '<a href="https://www.packrafting.cat/">Packrafting.cat</a>';
-  const rm = (map.hasLayer(riverMapLayer) || map.hasLayer(flowLayer)) && '<a href="https://rivermap.org/">RiverMap</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>)';
+  const rm = !state.ownOnly && '<a href="https://rivermap.org/">RiverMap</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>)';
   const next = `Tramos: ${[own, rm].filter(Boolean).join(' · ')}`;
   if (next === credit) return;
   if (credit) map.attributionControl.removeAttribution(credit);
   map.attributionControl.addAttribution(credit = next);
 }
-const syncSource = () => { const el = $('#f-source'); if (el) el.value = state.onlyRm ? 'rivermap' : layersOn.has('rivermap') ? 'todas' : 'guia'; };
+const syncSource = () => { const el = $('#f-source'); if (el) el.value = state.onlyRm ? 'rivermap' : state.ownOnly ? 'guia' : 'todas'; };
 const extLink = (u, t) => (u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t));
 async function loadExternal(key) {
   if (extLoaded[key]) return;
@@ -438,12 +435,6 @@ async function loadExternal(key) {
   }
 }
 map.on('overlayadd overlayremove', async (e) => {
-  if (e.layer === riverMapLayer) {
-    if (e.type === 'overlayadd') { layersOn.add('rivermap'); await ensureRiverMap(); } else { layersOn.delete('rivermap'); state.onlyRm = false; }
-    if (!booting) { setSettings({ rivermap: layersOn.has('rivermap') }); saveLayers(); }
-    syncSource(); refreshSelects(); render();
-    return;
-  }
   const ext = e.layer === guidesLayer ? 'guias' : e.layer === stationsLayer ? 'estaciones' : null;
   if (ext) {
     if (e.type === 'overlayadd') { layersOn.add(ext); saveLayers(); await loadExternal(ext); } else { layersOn.delete(ext); saveLayers(); }
@@ -465,7 +456,7 @@ map.on('overlayadd overlayremove', async (e) => {
   }
 });
 const layersControl = L.control.layers(mains.named,
-  { 'Puntos de inicio': pointsLayer, 'Trazados (GPS o cauce)': tracksLayer, 'Caudal actual en el cauce': flowLayer, '<span title="En las rutas circulares, el trazado muestra solo el tramo por el río. Activa esta capa para ver también la aproximación y la vuelta fuera del agua (a pie, en bici…).">↻ Vueltas de las rutas circulares</span>': returnsLayer, '<img class="rm-ico" src="/img/fuentes/rivermap.png" alt=""> Tramos de RiverMap': riverMapLayer, 'Guías externas: Sierra Ríos (México)': guidesLayer, 'Estaciones: Mayan Whitewater': stationsLayer }, { position: 'topright' });
+  { 'Puntos de inicio': pointsLayer, 'Trazados (GPS o cauce)': tracksLayer, 'Caudal actual en el cauce': flowLayer, '<span title="En las rutas circulares, el trazado muestra solo el tramo por el río. Activa esta capa para ver también la aproximación y la vuelta fuera del agua (a pie, en bici…).">↻ Vueltas de las rutas circulares</span>': returnsLayer, 'Guías externas: Sierra Ríos (México)': guidesLayer, 'Estaciones: Mayan Whitewater': stationsLayer }, { position: 'topright' });
 // La lista del desplegable de fondos se abre fuera del panel: mientras tiene el foco, el panel no se cierra solo.
 const collapseLayers = layersControl.collapse;
 layersControl.collapse = function collapse() { return document.activeElement?.id === 'rg-base' ? this : collapseLayers.call(this); };
@@ -502,7 +493,7 @@ layersControl.addTo(map);
 }
 // Lo que se elige en la bienvenida (bienvenida-mapa.js) se ve al momento. Poner o quitar la capa basta: los avisos de Leaflet hacen el resto.
 const wished = []; // elegido antes de que el mapa acabe de abrirse
-function applyWish({ base, layer, on, rivermap, cluster: group }) {
+function applyWish({ base, layer, on, cluster: group }) {
   if (group !== undefined && group !== clusterOn) { setClustering(group); const b = $('.rg-cluster-opt input'); if (b) b.checked = group; }
   if (base && mains.byId[base] && !map.hasLayer(mains.byId[base])) {
     for (const l of Object.values(mains.byId)) map.removeLayer(l);
@@ -510,7 +501,6 @@ function applyWish({ base, layer, on, rivermap, cluster: group }) {
   }
   const set = (l, yes) => { if (l && map.hasLayer(l) !== yes) map[yes ? 'addLayer' : 'removeLayer'](l); };
   if (layer) set({ puntos: pointsLayer, trazados: tracksLayer, caudales: flowLayer }[layer], on);
-  if (rivermap !== undefined) set(riverMapLayer, rivermap);
 }
 document.addEventListener('rg:mapa', (e) => { if (layersReady) applyWish(e.detail); else wished.push(e.detail); });
 // Casilla «Agrupar…» al pie del selector de capas (fuera de las listas que Leaflet regenera).
@@ -579,7 +569,7 @@ function filtered() {
 }
 
 function activeFilterCount() {
-  return [state.country, state.region, state.basin, state.grades.size, state.kinds.size, state.flow.size, state.rating, state.blog, state.all || state.pending, state.done, state.onlyRm].filter(Boolean).length;
+  return [state.country, state.region, state.basin, state.grades.size, state.kinds.size, state.flow.size, state.rating, state.blog, state.all || state.pending, state.done, state.onlyRm || state.ownOnly].filter(Boolean).length;
 }
 
 let firstRender = true;
@@ -623,7 +613,7 @@ function countBy(list, key) {
 
 function refreshSelects() {
   const base = all.filter(byStatus);
-  const rm = layersOn.has('rivermap') && rmAll ? rmAll : [];
+  const rm = !state.ownOnly && rmAll ? rmAll : [];
   fillSelect($('#f-country'), countCountries(state.onlyRm ? rm : base.concat(rm)), state.country, 'Todos');
   fillSelect($('#f-region'), countBy(base.filter((s) => !state.country || inCountry(s, state.country)), 'rg'), state.region, 'Todas');
   fillSelect($('#f-basin'), countBy(base.filter((s) => !state.country || inCountry(s, state.country)), 'cu'), state.basin, 'Todas');
@@ -708,7 +698,7 @@ function bindFilters() {
     await applyFlowFilter();
   });
   $('#btn-reset').addEventListener('click', () => {
-    Object.assign(state, { q: '', country: '', region: '', basin: '', rating: 0, blog: false, all: false, pending: false, done: false, onlyRm: false });
+    Object.assign(state, { q: '', country: '', region: '', basin: '', rating: 0, blog: false, all: false, pending: false, done: false, onlyRm: false, ownOnly: false });
     syncSource();
     state.grades.clear(); state.kinds.clear(); state.flow.clear();
     $('#q').value = ''; $('#f-rating').value = '0'; $('#f-blog').checked = false; $('#f-all').checked = false; $('#f-pending').checked = false; $('#f-done').checked = false;
@@ -741,7 +731,7 @@ function bindSearch() {
     const q = input.value.trim();
     if (q.length < 2) { results.hidden = true; return; }
     current = (state.onlyRm ? [] : all.filter((s) => byStatus(s) && matches(s, q))).slice(0, 8);
-    if (map.hasLayer(riverMapLayer) && rmAll) current = current.concat(rmAll.filter((s) => matches(s, q))).slice(0, 8);
+    if (!state.ownOnly && rmAll) current = current.concat(rmAll.filter((s) => matches(s, q))).slice(0, 8);
     active = -1;
     results.innerHTML = current.length
       ? current.map((s, i) => `<li role="option" data-i="${i}"><i style="background:${colorFor(s)}"></i><span>${s.rm ? '<img class="rm-ico" src="/img/fuentes/rivermap.png" alt="RiverMap"> ' : ''}<b>${esc(s.r)}</b> · ${esc(s.s)}${s.hz ? ' <span title="Rápidos y peligros">⚠️</span>' : ''}<small>${esc([s.rg, s.c].filter(Boolean).join(', '))}${s.g ? ` · ${esc(s.g)}` : ''}</small></span></li>`).join('')
@@ -1106,7 +1096,8 @@ const wait = (ms) => new Promise((ok) => { setTimeout(ok, ms); });
   if (layersOn.has('puntos')) map.addLayer(pointsLayer);
   // Los de RiverMap llegan después y se añaden solos: no retrasan el mapa. Si solo se piden ellos, se esperan.
   if (state.onlyRm) await ensureRiverMap();
-  if (layersOn.has('rivermap')) { map.addLayer(riverMapLayer); ensureRiverMap().finally(() => { booting = false; }); } else booting = false;
+  map.addLayer(riverMapLayer);
+  if (!state.ownOnly) ensureRiverMap().then(() => { syncSource(); refreshSelects(); render(); });
   if (layersOn.has('guias')) { map.addLayer(guidesLayer); loadExternal('guias'); }
   if (layersOn.has('estaciones')) { map.addLayer(stationsLayer); loadExternal('estaciones'); }
   if (layersOn.has('trazados')) map.addLayer(tracksLayer);

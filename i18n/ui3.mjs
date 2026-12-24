@@ -1462,6 +1462,7 @@ export default [
   ["Mar y lagos", "Sea and lakes", "Mar i llacs", "Mer et lacs", "Mare e laghi", "Morze i jeziora"],
   ["Travesía por mar, lago o embalse: no depende del caudal", "Sea, lake or reservoir crossing: it does not depend on flow", "Travessia per mar, llac o embassament: no depèn del cabal", "Traversée en mer, lac ou retenue : ne dépend pas du débit", "Traversata in mare, lago o bacino: non dipende dalla portata", "Trasa po morzu, jeziorze lub zbiorniku: nie zależy od przepływu"],
   ["Sin trazado todavía", "No track yet", "Encara sense traçat", "Pas encore de tracé", "Ancora senza tracciato", "Jeszcze bez przebiegu"],
+  ["Con el mapa alejado", "When the map is zoomed out", "Amb el mapa allunyat", "Quand la carte est éloignée", "Con la mappa lontana", "Przy oddalonej mapie"],
   ["Enséñamela", "Show me", "Ensenya-me-la", "Montrez-moi", "Mostramela"],
   ["Ahora no", "Not now", "Ara no", "Pas maintenant", "Non ora"],
   ["Ríos contados por quienes los reman", "Rivers told by the people who paddle them", "Rius explicats per qui els rema", "Des rivières racontées par ceux qui les descendent", "Fiumi raccontati da chi li percorre"],

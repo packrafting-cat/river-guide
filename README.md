@@ -167,7 +167,7 @@ La ficha lo enseña en el gráfico (1 año, 3 años y Todo), nunca como valor ac
 
 ## Tramos de RiverMap en la capa de caudal
 
-La capa «Caudal actual en el cauce» enseña todos los cauces con todas las lecturas que haya, sean de la fuente que sean (Sergi, 24/12): también los tramos de RiverMap cuando su capa está apagada (`?fuente=guia`). Un tramo con lectura y sin cauce dibujado sale como un punto en el embarque. Los filtros de país, dificultad o río sí se respetan.
+La capa «Caudal actual en el cauce» enseña todos los cauces con todas las lecturas que haya, sean de la fuente que sean (Sergi, 24/12). «Tramos de RiverMap» dejó de ser una capa y un ajuste el 25/12/2026, por decisión de Sergi: salen siempre y, para ver solo los nuestros o solo los suyos, está el filtro «Fuente» (`?fuente=guia`, `?fuente=rivermap`), que como los demás no se recuerda. Todos los filtros valen para esta capa.
 
 **Tramos nuestros que están en RiverMap** (`applyOwnRiverMap`, `scripts/gauges.mjs`): su medidor se añade el último y cuenta si los de la hoja no dan una lectura reciente, solo con el rango de RiverMap. Las estaciones del SAIH Ebro que no leemos por otra vía se buscan solas en la lista de RiverMap. Ninguna de estas lecturas genera avisos.
 
