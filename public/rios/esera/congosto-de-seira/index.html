@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
   <link rel="stylesheet" href="/css/flow.css?v=4">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Guía","item":"https://kayak-whitewater-river-guide.packrafting.cat/guia/"},{"@type":"ListItem","position":2,"name":"España","item":"https://kayak-whitewater-river-guide.packrafting.cat/paises/espana/"},{"@type":"ListItem","position":3,"name":"Aragón","item":"https://kayak-whitewater-river-guide.packrafting.cat/paises/espana/aragon/"},{"@type":"ListItem","position":4,"name":"Ésera","item":"https://kayak-whitewater-river-guide.packrafting.cat/rios/esera/"},{"@type":"ListItem","position":5,"name":"Congosto de Seira","item":"https://kayak-whitewater-river-guide.packrafting.cat/rios/esera/congosto-de-seira/"}]}</script>
@@ -67,7 +67,7 @@
       <nav class="tr-crumbs" aria-label="Migas de pan"><a href="/guia/">Guía</a><span>›</span><a href="/paises/espana/">España</a><span>›</span><a href="/paises/espana/aragon/">Aragón</a><span>›</span><a href="/rios/esera/">Ésera</a><span>›</span><b>Congosto de Seira</b></nav>
       <header class="tr-head">
         <div>
-          <h1>Ésera <span>· Congosto de Seira</span> <small class="route-kind">Río</small></h1>
+          <h1><a class="tr-river" href="/rios/esera/">Ésera</a> <span class="tr-name">Congosto de Seira</span> <small class="route-kind">Río</small></h1>
           <p class="tr-place"><a href="/paises/espana/" title="Rutas de packraft y kayak en España">España</a><span class="sep">›</span><a href="/paises/espana/aragon/" title="Rutas de packraft y kayak en Aragón">Aragón</a><span class="sep">›</span><a href="/?q=Huesca" title="Ver en el mapa los tramos de «Huesca»">Huesca</a></p>
         </div>
         <div class="tr-actions">
@@ -77,9 +77,10 @@
           <a class="btn" href="#compartir">Compartir</a>
         </div>
         <div data-flow-status></div>
+        <dl class="tr-key"><div><dt>Dificultad</dt><dd><span class="grade gr-4">III-IV</span></dd></div><div><dt>Distancia</dt><dd><span data-km="9.6">9,6 km</span></dd></div><div><dt>Duración</dt><dd>4</dd></div></dl>
+        <div id="cm-bar-slot"></div>
       </header>
       
-      <div id="cm-bar-slot"></div>
       
       
       <p class="warn nr-warn">🧭 <b>Tramo de guía, aún no lo hemos bajado.</b> Los datos vienen de otras fuentes y no los hemos comprobado en el río: tómalos como orientativos.</p>
@@ -88,7 +89,7 @@
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
-            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade gr-4">III-IV</span></dd></div><div><dt>Distancia</dt><dd><span data-km="9.6">9,6 km</span></dd></div><div><dt>Duración</dt><dd>4</dd></div><div><dt>Transporte</dt><dd><span class="transport" title="Lanzadera con dos coches: uno en el desembarque y otro en el embarque."><span aria-hidden="true">🚗</span> Dos coches</span></dd></div><div><dt>Valoración</dt><dd><span class="fact-rate"><span>General</span> <span class="stars">★★★★★</span></span><span class="fact-rate"><span>Aguas bravas</span> <span class="stars">★★★★☆</span></span><span class="fact-rate"><span>Paisaje</span> <span class="stars">★★★★★</span></span></dd></div><div><dt>Cuenca</dt><dd><a class="basin-page" href="/cuencas/ebro/" title="Todos los tramos de la cuenca">Ebro</a> <a class="basin-link fact-sub" href="https://www.saihebro.com/" target="_blank" rel="noopener" title="Datos en tiempo real de la demarcación Ebro (ES091): Confederación Hidrográfica del Ebro"><small>SAIH Ebro ↗</small></a></dd></div><div><dt>Descensos</dt><dd><a href="#descensos">0</a></dd></div></dl>
+            <dl class="facts tr-facts"><div><dt>Transporte</dt><dd><span class="transport" title="Lanzadera con dos coches: uno en el desembarque y otro en el embarque."><span aria-hidden="true">🚗</span> Dos coches</span></dd></div><div><dt>Valoración</dt><dd><span class="fact-rate"><span>General</span> <span class="stars">★★★★★</span></span><span class="fact-rate"><span>Aguas bravas</span> <span class="stars">★★★★☆</span></span><span class="fact-rate"><span>Paisaje</span> <span class="stars">★★★★★</span></span></dd></div><div><dt>Cuenca</dt><dd><a class="basin-page" href="/cuencas/ebro/" title="Todos los tramos de la cuenca">Ebro</a> <a class="basin-link fact-sub" href="https://www.saihebro.com/" target="_blank" rel="noopener" title="Datos en tiempo real de la demarcación Ebro (ES091): Confederación Hidrográfica del Ebro"><small>SAIH Ebro ↗</small></a></dd></div><div><dt>Descensos</dt><dd><a href="#descensos">0</a></dd></div></dl>
             
           </section>
           <section id="puntos" class="tr-block"><h2>Rápidos, peligros y waypoints <small>7</small></h2>
@@ -217,7 +218,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=37"></script>
+  <script type="module" src="/js/tramo.js?v=38"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=3"></script>
 </body>
