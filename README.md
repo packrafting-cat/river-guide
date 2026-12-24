@@ -349,6 +349,15 @@ Sigue las instrucciones de `docs/apps-script.gs`: la hoja avisa a GitHub tras 3 
 - [ ] PWA con uso sin conexión
 - [ ] Normalizar regiones en la hoja (Occitania/Occitanie, Catalunya como país, Escocia…)
 
+## Correcciones, avisos de peligro y comentarios
+
+La web solo lee la hoja: aprobar algo no cambia una ficha. Por eso una **corrección** pasa por «Aceptar» (estado `accepted`: sale en «Aceptadas, falta aplicar», en /admin/ y en el resumen diario) y «Ya está aplicada» (`done`), cuando alguien ya ha cambiado la hoja; las gotas y el agradecimiento llegan entonces. Los botones están en `public/admin/correccion.js`, compartidos por /admin/revision/ y /admin/comunidad/. Desde ahí también se puede, sin tocar la hoja y sin cerrar la corrección:
+
+- **Publicar como aviso de peligro:** sale en la ficha al momento, «sin confirmar», como los del formulario de peligros.
+- **Dejar como comentario:** quien modera recorta el texto y se publica. El email no sale nunca.
+
+**Comentarios libres** (tabla `comments`, `functions/_lib/comentarios.js`): sin estrellas y varios por persona; se publican al aprobarlos y salen junto a los de las valoraciones. No cambian la media ni dan gotas. Prueba: `node --test scripts/correcciones.test.mjs`.
+
 ## Fotos subidas desde la guía
 Componente para cualquier página (`public/js/fotos.js`, estilos en `public/css/fotos.css`): `montarSubida(el, { ctx, alAcabar })` y `montarGaleria(el, { ctx })` o `{ mias: true }`. `ctx` dice a qué va la foto: `tramo:<id>`, `rio:<slug>`, `descenso:<id>`, `persona:<id>` o `calendario`, o `propuesta:<id>`, que pasa a `tramo:<sid>` al dar por añadida la ruta. Se prueba en `/admin/galeria/`.
 

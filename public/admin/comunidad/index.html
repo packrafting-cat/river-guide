@@ -35,6 +35,11 @@
       .cover-preview{display:block;max-width:min(100%,520px);max-height:320px;object-fit:contain;margin:.75rem 0;border-radius:6px;}
     .ds-fix { margin-top: 8px; } .ds-fix summary { cursor: pointer; font-size: 14px; } .ds-fix label { display: block; margin: 8px 0; font-weight: 600; font-size: 14px; }
     .ds-fix small { font-weight: 400; } .ds-fix textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 8px; margin-top: 4px; }
+    .fix-hazard { display: grid; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #dfe8ec; } .fix-hazard label { display: grid; gap: 4px; font-weight: 600; font-size: 14px; }
+    .fix-hazard input, .fix-hazard select, .fix-hazard textarea { width: 100%; box-sizing: border-box; min-height: 44px; font: inherit; font-size: 16px; font-weight: 400; padding: 8px 10px; border: 1px solid #b9c6cd; border-radius: 8px; background: #fff; color: inherit; }
+    .fix-hazard p { margin: 0; } .fix-msg { color: #b03426; } .fix-msg:empty { display: none; }
+    .fixbox .meta { margin: 4px 0; }
+    [hidden] { display: none !important; }
   </style>
 </head>
 <body><div id="rg-barra" style="height:52px;background:#0b2230"></div>
@@ -55,10 +60,11 @@
     <details><summary>Fotos revisadas y publicadas</summary><div id="coverClosed"></div></details>
     <p class="help">Al aprobar, la portada se actualiza automáticamente en las fichas vinculadas del calendario y expediciones. Comprueba el contenido, la autoría y el permiso antes de publicar. Puedes retirar una portada aprobada para recuperar la portada original o ilustrativa.</p>
     <h2>Correcciones y propuestas de cambios</h2><div id="corrections"></div>
+    <h2>Aceptadas, falta aplicar</h2><div id="accepted"></div>
     <h2>Correcciones y propuestas cerradas (últimas 30)</h2><div id="closed"></div>
-    <p class="help">Las correcciones de datos requieren actualizar la hoja y marcarlas como «Hecha». Las propuestas de fotos de compañeros se aplican al aprobarlas. Al confirmar una propuesta, se avisa de forma privada al autor si ha activado los avisos. El email (si lo dejaron) solo lo ves tú.</p>
+    <p class="help">Una corrección no cambia la guía sola: «Aceptar» la deja en «Aceptadas, falta aplicar» hasta que la pases a la hoja y pulses «Ya está aplicada». Si avisa de un peligro, publícalo como aviso: sale en la ficha al momento. Las propuestas de fotos de compañeros se aplican al aprobarlas. Al confirmar una propuesta, se avisa de forma privada al autor si ha activado los avisos. El email (si lo dejaron) solo lo ves tú.</p>
   </main>
-  <script type="module" src="/admin/comunidad/comunidad-admin.js?v=10"></script>
+  <script type="module" src="/admin/comunidad/comunidad-admin.js?v=11"></script>
 </body>
 </html>
 
