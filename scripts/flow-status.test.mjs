@@ -21,3 +21,22 @@ test('el medidor enlaza a su página y cada tope del rango lleva el color de su 
     assert.match(root.innerHTML, /fs-r vhigh">máx\. 150/);
   } finally { globalThis.fetch = old; }
 });
+
+test('versión reducida: valor, tendencia y rango sin textos; avisa si pasa del máximo', async () => {
+  const old = globalThis.fetch, t = Date.now(), ls = globalThis.localStorage;
+  globalThis.localStorage = { getItem: (k) => (k === 'rg-flow-compact' ? '1' : null), setItem() {} };
+  const mini = await import('../public/js/flow-live.js?reducido');
+  const run = async (q, id, when = t) => {
+    globalThis.fetch = async () => ({ json: async () => ({ last: { t: when, tq: when, q, h: null }, trend: { q: { dir: 'down', on: 'q' } }, series: [[t, q, null]], station: { name: 'x', url }, source: { staleHours: 6 } }) });
+    const root = { innerHTML: '', querySelector: () => null }, d = section(id);
+    d.flow.stations[0].id = id; await mini.mountFlowStatus(root, d); return root.innerHTML;
+  };
+  try {
+    const ok = await run(89, 'MINI1');
+    assert.match(ok, /fs-mini good/); assert.match(ok, /89 m³\/s/); assert.match(ok, />↘</);
+    assert.match(ok, /≥ 5,0</); assert.match(ok, />33–105</); assert.match(ok, /≤ 150</);
+    assert.doesNotMatch(ok, /⚠️|fs-desc/);
+    assert.match(await run(200, 'MINI2'), /fs-mini vhigh[\s\S]*⚠️/);
+    assert.match(await run(89, 'MINI3', t - 9 * 36e5), /stale[\s\S]*⚠️ hace 9 h/);
+  } finally { globalThis.fetch = old; globalThis.localStorage = ls; }
+});

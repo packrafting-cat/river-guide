@@ -1763,4 +1763,10 @@ export default [
   ["Gracias por mejorar la guía. Tenemos algo para ti.", "Thank you for improving the guide. We have something for you.", "Gràcies per millorar la guia. Tenim una cosa per a tu.", "Merci d'améliorer le guide. Nous avons quelque chose pour vous.", "Grazie per aver migliorato la guida. Abbiamo qualcosa per te."],
   ["🛶 ¡Lo que enviaste ya forma parte de la guía!", "🛶 What you sent is now part of the guide!", "🛶 El que vas enviar ja forma part de la guia!", "🛶 Votre contribution fait désormais partie du guide !", "🛶 Quello che hai inviato fa ora parte della guida!"],
   ["Gracias. Mira lo que has conseguido.", "Thank you. See what you have achieved.", "Gràcies. Mira què has aconseguit.", "Merci. Voyez ce que vous avez accompli.", "Grazie. Guarda cosa hai ottenuto."],
+  // Caudal reducido
+  ["Ver el caudal reducido", "Show compact flow", "Veure el cabal reduït", "Afficher le débit en version réduite", "Mostra la portata ridotta"],
+  ["Ver el caudal con detalle", "Show detailed flow", "Veure el cabal amb detall", "Afficher le débit en détail", "Mostra la portata in dettaglio"],
+  ["sube", "rising", "puja", "en hausse", "in aumento"],
+  ["baja", "falling", "baixa", "en baisse", "in calo"],
+  ["estable", "steady", "estable", "stable", "stabile"],
 ];
