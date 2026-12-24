@@ -130,6 +130,7 @@ Pruebas: `node --test scripts/auth.test.mjs scripts/compras.test.mjs scripts/fav
 - **Por la guía** (`functions/_lib/compras-falta.js`): a la cuenta con la que entró o a la enlazada a su ficha, en la campana y por push si lo tiene activado. Sin importes. No se repite a la misma persona en menos de 20 horas (`buy_nudges`).
 - **«Recordar solo»** (`buys.auto`, apagado por defecto): dos días antes de la fecha límite y, después, a los 3 días y cada semana, 3 veces como mucho, de 9 a 21 h.
 - **WhatsApp:** enlace `wa.me` con un mensaje que se puede cambiar antes. Lo envía la persona desde su WhatsApp; la guía solo apunta que se ha abierto. Con teléfono abre su chat; sin él, deja elegir.
+- **Cuentas `@packrafting.cat` de los socios** (`functions/_lib/cuentas-google.js`): se crean a mano en la consola de Google; en `/admin/socios/` solo se apunta cuál es la de cada uno, una a una o pegando «nombre, cuenta» por líneas. Cifradas con `EMAIL_SECRET` (`socios.gacc`) y sin repetir (`gidx`). «Bienvenida» prepara el mensaje en el idioma del socio para WhatsApp, para el correo propio o, si aún no ha aceptado la invitación, para enviarlo con Mailjet; a quien ya aceptó no, porque su email es el de recuperación y no se usa para nada más. El mensaje no lleva contraseña ni enlace para ponerla: eso lo envía Google. «No puedo entrar en ella», en «Mi guía», y «Soy socio y he olvidado mi cuenta», sin sesión, dejan la petición en `/admin/socios/` y avisan al equipo sin decir quién es. Sin sesión se responde lo mismo sea socio o no, y el recordatorio va al email que ya teníamos.
 - **Teléfonos:** de la hoja de altas, al pegar las filas en `/admin/socios/`. Cifrados con `EMAIL_SECRET` (`socios.tel`). Solo los recibe quien administra: un organizador que no lo sea nunca. A quien no tiene cuenta se le busca por el nombre de su ficha, y solo si no hay dudas.
 
 ## Caudal del SAIH Ebro: en directo e histórico
@@ -139,6 +140,10 @@ El servidor del SAIH Ebro no contesta a GitHub ni a Cloudflare. **11 estaciones 
 En las demás, o si nuestras lecturas tienen más de 3 h, el **valor de ahora** lo pide el navegador de quien abre la ficha (`public/js/saih-ebro-directo.js`), porque el SAIH permite leerlo desde otras webs: una consulta por ficha, guardada 5 minutos. Esa lectura no llega a nuestro servidor, así que los tramos que solo tienen esa vía no salen en la capa de caudal del mapa ni en los avisos. Si falla, la ficha se queda con el histórico y el enlace. El resumen diario desde 1997 (media, mínimo y máximo de caudal y nivel) se descarga a mano con usuario de https://www.saihebro.com/datos/historicos y se convierte con `node scripts/saih-ebro-historico.mjs <fichero>` en `public/data/caudal-historico/saih-ebro/<estación>.json`. Son ficheros estáticos: no gastan escrituras de la D1. Volver a lanzarlo con datos nuevos añade días y no borra nada.
 
 La ficha lo enseña en el gráfico (1 año, 3 años y Todo), nunca como valor actual, y sirve para proponer el caudal de un descenso pasado. Las fuentes que solo tienen histórico están en `HISTORY` (`public/js/flow-live.js`). Condiciones: citar «SAIH Ebro – Confederación Hidrográfica del Ebro» y la fecha de actualización, sin alterar los datos. Pruebas: `node --test scripts/flow-ebro.test.mjs scripts/saih-ebro-historico.test.mjs`.
+
+## Tramos de RiverMap en la capa de caudal
+
+La capa «Caudal actual en el cauce» y el filtro «Caudal ahora» incluyen los tramos de RiverMap si su capa está activa. Los que tienen una estación oficial en el tramo o cerca (`scripts/rivermap-gauges.json`) salen como «Orientativo», con su lectura y sin color de nivel, porque no está confirmado que el rango de RiverMap sea de esa estación; los demás, «Sin datos». Sus estaciones van marcadas `lazy` en `flow-stations.json`: el recolector las lee cada unas 3 h (`/api/flow/refresh?importados=1`), después de las de la hoja, y quien abre el mapa no las espera. Prueba: `node --test scripts/flow-writes.test.mjs scripts/rivermap-gauges.test.mjs`.
 
 ## Unidades de los rangos de caudal
 
@@ -213,6 +218,7 @@ Varias filas con el mismo tramo son una sola ficha con varios descensos. `script
 
 - **Cloudflare Web Analytics** (sin cookies): visitas, páginas, países, procedencia y dispositivos. Se activa en el proyecto de Pages → *Metrics* → *Web Analytics*. El panel lee sus datos con la API GraphQL desde `functions/api/stats/[[path]].js`, que necesita en *Settings → Variables and Secrets*: `CF_API_TOKEN` (token con el permiso *Account · Account Analytics · Read*), `CF_ACCOUNT_ID` y, opcional, `CF_WA_SITE_TAG` (si no, filtra por el dominio).
 - **Contador propio de fichas** en la D1 (tabla `tramo_views`: día, tramo, vía y número): Web Analytics no ve qué tramo se abre en el mapa (`?t=…`), así que `public/js/hit.js` avisa a `POST /api/stats/hit` al abrir una ficha en el mapa o una ficha completa. Sin IP, cookies ni identificadores; una vez por tramo y sesión.
+- **Visitas del equipo**, aparte y ocultas de entrada (interruptor «Incluir visitas del equipo»; pedido por Sergi, 24/12/2026). Es del equipo quien tiene la sesión abierta con un papel distinto de `user`, o un navegador marcado (`rg-equipo`, `public/js/equipo.js`): se marca al entrar en `/admin/` o con `?interno=1`, y se quita con `?interno=0`. Van a `team_tramo_views`, `team_visit_sources`, `team_tramo_sources` y `team_pages`, sin decir de quién son. En esos navegadores no se envía nada a Cloudflare. Sin el equipo tampoco se cuentan las páginas de `/admin/`. Una consulta nueva sobre esas tablas tiene que decidir si suma al equipo. Pruebas: `node --test scripts/equipo.test.mjs`.
 - Las búsquedas de Google están en Search Console (propiedad de dominio packrafting.cat).
 
 ## Desarrollo local
@@ -280,3 +286,15 @@ Sigue las instrucciones de `docs/apps-script.gs`: la hoja avisa a GitHub tras 3 
 - [x] Tramos de RiverMap: la Action «Auditorías externas» los descarga (ODbL) y cruza con la guía; se validan en `/admin/rivermap/`; `scripts/apps-script/importar-rivermap.gs` los pasa a la pestaña «RiverMap» de la hoja y la sincronización los publica en `/data/rivermap.json` (capa y filtro «Fuente de los tramos»)
 - [ ] PWA con uso sin conexión
 - [ ] Normalizar regiones en la hoja (Occitania/Occitanie, Catalunya como país, Escocia…)
+
+## Fotos subidas desde la guía
+Componente para cualquier página (`public/js/fotos.js`, estilos en `public/css/fotos.css`): `montarSubida(el, { ctx, alAcabar })` y `montarGaleria(el, { ctx })` o `{ mias: true }`. `ctx` dice a qué va la foto: `tramo:<id>`, `rio:<slug>`, `descenso:<id>`, `persona:<id>` o `calendario`. Se prueba en `/admin/galeria/`; todavía no está en ninguna página pública.
+
+- **Dónde van:** del navegador a Google Drive, sin pasar por Cloudflare; en la D1 (`fotos`) queda la referencia. Con cuenta `@packrafting.cat`, al Drive del socio, con su permiso, que dura una hora y no llega al servidor (`public/js/fotos-drive.js`). Sin ella, al Drive de la cuenta de la guía: el servidor abre la subida y comprueba después el archivo (`functions/_lib/fotos.js`).
+- **Permiso:** `drive.file`. La guía solo ve lo que se ha subido con ella.
+- **Dos archivos por foto:** el original, que no se comparte nunca, y una copia de 2.560 px sin ubicación ni datos de la cámara, que es la que se comparte por enlace y se enseña.
+- **Quién las ve:** públicas por defecto. Las de los socios, al momento; las demás, cuando el equipo las revisa. «Solo para mí» pide tener cuenta en la guía.
+- **Límites:** 400 fotos al día por cuenta y 60 sin cuenta; 60 MB por foto; JPG, PNG o WebP.
+- **Configurar:** en Google Cloud (`river-guide-517907`), cliente OAuth de tipo aplicación web, audiencia «Interna», con el dominio de la guía como origen de JavaScript y la API de Drive activa. En Cloudflare Pages, `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET` (secreto). Después, en `/admin/galeria/`, «Conectar la cuenta»; el permiso duradero se guarda cifrado con `EMAIL_SECRET`.
+- **Antes de ponerlo en una página pública:** añadirlo a `/privacidad/` y `dataNote` junto al botón.
+- **Prueba:** `node --test scripts/fotos.test.mjs`.

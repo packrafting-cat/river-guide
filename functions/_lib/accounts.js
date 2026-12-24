@@ -14,6 +14,7 @@ import { calFotosOnDelete } from './cal-fotos.js';
 import { favoritesOnDelete } from './favorites.js';
 import { activityOnDelete } from './activity.js';
 import { linksOnDelete } from './links.js';
+import { fotosOnDelete } from './fotos.js';
 
 export const validCid = (v) => /^[\w-]{16,64}$/.test(String(v || ''));
 const hex = async (s) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -182,6 +183,7 @@ export async function deleteAccount(db, uid, { all = false } = {}) {
   for (const q of giftsOnDelete) if (tables.has('gift_orders')) run.push(db.prepare(q).bind(uid));
   for (const q of activityOnDelete) if (tables.has('push_gotas')) run.push(db.prepare(q).bind(uid));
   for (const q of calFotosOnDelete) if (tables.has('cal_fotos')) run.push(db.prepare(q).bind(uid));
+  for (const q of fotosOnDelete) if (tables.has('fotos')) run.push(db.prepare(q).bind(id));
   for (const q of linksOnDelete) if (tables.has('account_fichas')) run.push(db.prepare(q).bind(uid));
   if (tables.has('socios')) run.push(db.prepare('DELETE FROM socios WHERE uid = ?').bind(uid));
   if (tables.has('avisos')) run.push(db.prepare('DELETE FROM avisos WHERE cid = ?').bind(id));

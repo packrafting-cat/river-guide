@@ -44,11 +44,12 @@ jobs:
         env:
           SITE: ${{ vars.PUSH_BASE || 'https://kayak-whitewater-river-guide.packrafting.cat' }}
         run: |
-          # Hasta que no quede ninguna atrasada (tope de 30 tandas y 8 minutos).
+          # Hasta que no quede ninguna atrasada (tope de 60 tandas y 8 minutos). Primero las de la
+          # hoja; con «importados», también las de los tramos de RiverMap, cada unas 3 h.
           fin=$((SECONDS + 480))
-          for i in $(seq 1 30); do
+          for i in $(seq 1 60); do
             [ "$SECONDS" -lt "$fin" ] || { echo "Tope de tiempo"; break; }
-            if curl -fsS --max-time 90 "$SITE/api/flow/refresh?max=8" -o refresh.json; then
+            if curl -fsS --max-time 90 "$SITE/api/flow/refresh?max=8&importados=1" -o refresh.json; then
               cat refresh.json; echo
               [ "$(python3 -c 'import json; print(json.load(open("refresh.json")).get("pending", 1))')" = 0 ] && break
             else

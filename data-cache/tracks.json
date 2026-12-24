@@ -712,8 +712,8 @@
   "key": "9256934547e4",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-24T11:49:13.101Z"
+  "tries": 2,
+  "at": "2026-12-24T15:57:24.083Z"
  },
  "cabe-t1-alto-cabe": {
   "key": "598eb9376c21",
@@ -895,8 +895,8 @@
   "key": "3068d5483426",
   "status": "fail",
   "error": "el recorrido va aguas arriba: embarque y desembarque pueden estar cambiados",
-  "tries": 2,
-  "at": "2026-12-24T11:05:16.009Z"
+  "tries": 3,
+  "at": "2026-12-24T15:59:52.305Z"
  },
  "chancala-cascada-welib-ha-chocolja": {
   "key": "d638c323466e",
@@ -1660,8 +1660,8 @@
   "key": "40ca9286a634",
   "status": "fail",
   "error": "el desembarque está a 0.8 km del río",
-  "tries": 1,
-  "at": "2026-12-24T13:36:51.226Z"
+  "tries": 2,
+  "at": "2026-12-24T16:04:27.037Z"
  },
  "escalon-amatan-cerro-blanco": {
   "key": "ba98bff94e26",
@@ -2403,6 +2403,20 @@
   "matched": true,
   "at": "2026-12-24T13:38:22.811Z"
  },
+ "jarama-s6-rio-lozoya-torremocha": {
+  "key": "f4fc2d91c990",
+  "status": "ok",
+  "km": 5.35,
+  "matched": true,
+  "at": "2026-12-24T16:04:32.753Z"
+ },
+ "jarama-s7-torremocha-puente-de-la-n-320": {
+  "key": "890fcc736fb8",
+  "status": "ok",
+  "km": 11.76,
+  "matched": true,
+  "at": "2026-12-24T16:04:38.518Z"
+ },
  "jarama-s8-puente-de-la-n-320-valdetorres-de-jarama": {
   "key": "1d8b327ecc4b",
   "status": "ok",
@@ -2410,12 +2424,26 @@
   "matched": true,
   "at": "2026-12-24T13:42:00.553Z"
  },
+ "jarama-s9-valdetorres-de-jarama-santo-domingo": {
+  "key": "26cb7bb264ba",
+  "status": "ok",
+  "km": 9.58,
+  "matched": true,
+  "at": "2026-12-24T16:04:44.126Z"
+ },
  "jarama-vado-de-matallana-embalse-de-el-vado": {
   "key": "72cdf506ce0b",
   "status": "fail",
   "error": "el desembarque está a 0.6 km del río",
   "tries": 2,
   "at": "2026-12-24T11:35:46.169Z"
+ },
+ "jaramilla-s2-penalba-de-la-sierra-matallana": {
+  "key": "aea11054da9d",
+  "status": "fail",
+  "error": "el desembarque está a 1.1 km del río",
+  "tries": 1,
+  "at": "2026-12-24T16:04:49.911Z"
  },
  "jatate-alto-santa-rita-las-tazas": {
   "key": "dcb810ba57e2",
@@ -2813,8 +2841,36 @@
   "key": "607056760b7d",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 3,
-  "at": "2026-12-24T07:36:55.629Z"
+  "tries": 4,
+  "at": "2026-12-24T15:56:35.206Z"
+ },
+ "lozoya-s1-la-angostura-las-presillas": {
+  "key": "0d37e87a1f52",
+  "status": "ok",
+  "km": 6.23,
+  "matched": true,
+  "at": "2026-12-24T16:04:55.615Z"
+ },
+ "lozoya-s2-las-presillas-embalse-de-pinilla": {
+  "key": "0a91cfa45495",
+  "status": "ok",
+  "km": 9.2,
+  "matched": true,
+  "at": "2026-12-24T16:05:01.384Z"
+ },
+ "lozoya-s3-presa-de-pinilla-embalse-de-riosequillo": {
+  "key": "ef611bbb5a1d",
+  "status": "ok",
+  "km": 8.76,
+  "matched": true,
+  "at": "2026-12-24T16:05:06.981Z"
+ },
+ "lozoya-s4-presa-de-riosequillo-buitrago": {
+  "key": "ebb2ba4015a0",
+  "status": "ok",
+  "km": 2.17,
+  "matched": true,
+  "at": "2026-12-24T16:05:12.556Z"
  },
  "lukhunistkali-tx-lower-lukhunistkali": {
   "key": "c42e9f577499",
@@ -3488,8 +3544,8 @@
   "key": "ec99e44d0886",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-24T13:16:43.735Z"
+  "tries": 2,
+  "at": "2026-12-24T16:00:43.373Z"
  },
  "nueva-palestina-principal-nueva-palestina-carretera-el-cacao": {
   "key": "f956cb88a746",
@@ -3623,8 +3679,8 @@
   "key": "ca18ee2451db",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-24T11:57:28.236Z"
+  "tries": 2,
+  "at": "2026-12-24T16:00:49.135Z"
  },
  "paxilha-medio-puente-de-la-carretera-pista": {
   "key": "ddeb719e4871",
@@ -3632,6 +3688,13 @@
   "km": 4.25,
   "matched": false,
   "at": "2026-12-24T08:56:02.771Z"
+ },
+ "pelayo-s1-guisando-puente-de-los-llanos": {
+  "key": "8434ab1c2d9b",
+  "status": "ok",
+  "km": 7.74,
+  "matched": false,
+  "at": "2026-12-24T16:06:49.222Z"
  },
  "perla-tramo-bajo": {
   "key": "b6108411b7f8",
@@ -4328,6 +4391,20 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:17:25.493Z"
  },
+ "sorbe-s2-zarzuela-de-galve-pozo-de-los-ramos": {
+  "key": "7c51047b1a98",
+  "status": "ok",
+  "km": 26.82,
+  "matched": true,
+  "at": "2026-12-24T16:06:55.002Z"
+ },
+ "sorbe-s4-belena-de-sorbe-rio-henares": {
+  "key": "8277a82e331e",
+  "status": "ok",
+  "km": 14.89,
+  "matched": true,
+  "at": "2026-12-24T16:07:48.015Z"
+ },
  "sorgue-t1-sorgue-superior": {
   "key": "2f6766a89288",
   "status": "ok",
@@ -4645,6 +4722,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:16:33.090Z"
  },
+ "tietar-s1-garganta-de-valdetejo-la-iglesuela": {
+  "key": "752c0599cb3f",
+  "status": "fail",
+  "error": "el embarque está a 0.6 km del río",
+  "tries": 1,
+  "at": "2026-12-24T16:08:34.492Z"
+ },
  "tormes-alto-tormes": {
   "key": "4927c8c7fb79",
   "status": "ok",
@@ -4672,8 +4756,8 @@
   "key": "0906f8b61cc5",
   "status": "fail",
   "error": "el desembarque está a 0.9 km del río",
-  "tries": 1,
-  "at": "2026-12-24T12:00:46.706Z"
+  "tries": 2,
+  "at": "2026-12-24T15:59:46.827Z"
  },
  "trevelez-cortijo-del-rascal-busquistar": {
   "key": "7ca4666eab06",

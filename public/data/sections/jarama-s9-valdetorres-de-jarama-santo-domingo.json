@@ -102,7 +102,10 @@
   "videos": null,
   "links": {},
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 9.58,
+    "matched": true
+  },
   "page": "/rios/jarama/s9-valdetorres-de-jarama-santo-domingo/",
   "engagement": null,
   "split": null,

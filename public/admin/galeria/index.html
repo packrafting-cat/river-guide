@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Fotos subidas · administración · The River Guide</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/css/app.css?v=42">
+  <link rel="stylesheet" href="/css/fotos.css?v=1">
+  <style>
+    main { max-width: 860px; margin: 0 auto; padding: 14px 14px 90px; }
+    .gh { background: #0d4f6c; color: #fff; padding: 10px 16px; display: flex; gap: 10px; align-items: center; } .gh h1 { font-size: 18px; margin: 0; flex: 1; } .gh a { color: #fff; }
+    .box { background: #fff; color: #1d2b33; border-radius: 10px; padding: 16px; margin: 16px 0; box-shadow: 0 1px 2px #0002; } .box h2 { margin: 0 0 8px; font-size: 17px; } .box p { margin: 0 0 8px; }
+    .pend { display: flex; gap: 8px; margin-top: 4px; } .pend button { flex: 1; min-height: 44px; } #msg { min-height: 24px; }
+  </style>
+</head>
+<body><div id="rg-barra" style="height:52px;background:#0b2230"></div>
+  <header class="gh"><h1>Fotos subidas</h1><a href="/admin/">Administración</a></header>
+  <main>
+    <p id="msg" role="status" aria-live="polite"></p>
+    <section class="box" id="cuenta" hidden><h2>Cuenta de la guía</h2><p id="cTxt"></p><button type="button" class="btn" id="cGo" hidden>Conectar la cuenta</button></section>
+    <section class="box"><h2>Por revisar</h2><div id="rev"></div></section>
+    <section class="box"><h2>Probar la subida</h2><p>Lo que subas aquí solo sale en esta página.</p><div id="sub"></div></section>
+    <section class="box"><h2>Galería de prueba</h2><div id="gal"></div></section>
+    <section class="box"><h2>Mis fotos</h2><div id="mias"></div></section>
+  </main>
+  <script type="module" src="/admin/galeria/galeria.js?v=1"></script>
+</body>
+</html>

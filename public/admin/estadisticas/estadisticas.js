@@ -11,6 +11,8 @@ const DEVICE = { desktop: 'Ordenador', mobile: 'Móvil', tablet: 'Tableta', smar
 const params = new URLSearchParams(location.search);
 if (params.get('dias')) $('#days').value = params.get('dias');
 
+$('#team').checked = params.get('equipo') === '1';
+
 let names = new Map(), guide = 0;
 async function loadNames() {
   try {
@@ -129,14 +131,22 @@ function render(r) {
   const skipped = sk.length ? `<div class="warn">Web Analytics no da datos de ${esc(sk[0].slice(0, 10))} a ${esc(sk[sk.length - 1].slice(11, 21))}: seguramente es más antiguo de lo que guarda Cloudflare. Las cifras son solo del resto del periodo.<br><span class="muted">${esc(sk[0].slice(23))}</span></div>` : '';
   $('#setup').innerHTML = setupHtml(r) + skipped + (r.tramos?.error ? `<div class="warn">${esc(r.tramos.error)}</div>` : '');
   const kpi = (n, label, sub = '') => `<div class="kpi"><b>${n == null ? '–' : fmt(n)}</b><small>${esc(label)}${sub ? `<br>${esc(sub)}` : ''}</small></div>`;
-  const perDay = (n) => (n == null ? '' : `${fmt(Math.round(n / r.days))} al día`);
+  // El día empieza a las 00:00 UTC, como en los contadores: la 1:00 en España, o las 2:00 en verano.
+  const start = new Date(`${r.since}T00:00:00Z`).toLocaleTimeString('es-ES', { hour: 'numeric', minute: '2-digit', timeZone: 'Europe/Madrid' });
+  const perDay = (n) => (n == null ? '' : !r.days ? `hoy, desde ${start.startsWith('1:') ? 'la' : 'las'} ${start}` : `${fmt(Math.round(n / r.days))} al día`);
   $('#kpis').innerHTML = [
     kpi(w?.totals.visits, 'Visitas', perDay(w?.totals.visits)),
     kpi(w?.totals.views, 'Páginas vistas', w?.totals.visits ? `${(w.totals.views / w.totals.visits).toFixed(1).replace('.', ',')} por visita` : ''),
     kpi(t?.total, 'Fichas de tramo abiertas', perDay(t?.total)),
     kpi(t?.distinct, 'Tramos distintos vistos', guide ? `la guía tiene ${fmt(guide)}, más los de RiverMap` : ''),
   ].join('');
-  $('#chart').innerHTML = chart(r.days, r.since, w, t);
+  $('#daily').hidden = !r.days; // un solo día no hace gráfico
+  if (r.days) $('#chart').innerHTML = chart(r.days, r.since, w, t);
+
+  const g = r.team, parts = g ? [[g.visits, 'visita', 'visitas'], [g.opened, 'ficha', 'fichas']].filter(([n]) => n).map(([n, one, many]) => `${fmt(n)} ${n === 1 ? one : many}`).join(' y ') : '';
+  $('#teamInfo').textContent = !g ? '' : [parts ? `${g.shown ? 'Incluidas' : 'Ocultas'}: ${parts}.` : 'Ninguna en este periodo.',
+    g.first && g.first > r.since ? `Se separan desde el ${g.first.split('-').reverse().join('/')}; las anteriores están mezcladas.` : '',
+    !g.shown && w?.admin ? 'Cloudflare no ha dejado quitar las páginas de /admin/.' : ''].filter(Boolean).join(' ');
 
   renderSources(r, w);
   renderTramos(r, t);
@@ -160,9 +170,12 @@ function render(r) {
     + table(w.browsers.map((x) => ({ ...x, k: x.k || 'Desconocido' })), [{ t: 'Navegador', k: 'k' }, { t: 'Visitas', k: 'visits' }], { max: 8 });
 }
 
+let asked = 0;
 async function load() {
   const days = $('#days').value;
-  const r = await api(`/api/stats?days=${days}`).catch(() => null);
+  const mine = ++asked;
+  const r = await api(`/api/stats?days=${days}${$('#team').checked ? '&team=1' : ''}`).catch(() => null);
+  if (mine !== asked) return; // ya se ha pedido otra cosa
   const ok = r?.ok;
   $('#panel').hidden = !ok; $('#err').textContent = '';
   if (!ok) {
@@ -172,8 +185,10 @@ async function load() {
   render(await r.json());
 }
 
-$('#days').addEventListener('change', () => {
-  const u = new URL(location.href); u.searchParams.set('dias', $('#days').value); history.replaceState(null, '', u);
+for (const s of ['#days', '#team']) $(s).addEventListener('change', () => {
+  const u = new URL(location.href); u.searchParams.set('dias', $('#days').value);
+  if ($('#team').checked) u.searchParams.set('equipo', '1'); else u.searchParams.delete('equipo');
+  history.replaceState(null, '', u);
   load();
 });
 loadNames().then(() => gate('estadisticas', load));
