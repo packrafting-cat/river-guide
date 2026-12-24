@@ -112,7 +112,14 @@ Un solo enlace, en D1 (`account_fichas`, `functions/_lib/links.js`): una ficha d
 - **Nunca** por el nombre que alguien escribe al abrir su cuenta o al elegirse en una compra: podría ser el de otra persona. Esas cuentas salen al final de `/admin/socios/` con una propuesta.
 - **A mano**, en `/admin/socios/`: elegir, cambiar o «No tiene ficha», que ya no se vuelve a poner solo. Enlazar no publica la ficha.
 
-En una compra conjunta, quien ha entrado con su cuenta y tiene su ficha enlazada no elige nombre, y vale en todos sus dispositivos. «Es esta persona», en el panel de la compra, une a quien entró suelto con su ficha; si ya estaba en la lista, junta las dos filas (`joinFicha` en `functions/_lib/compras.js`), y no lo hace si han entrado con cuentas distintas o los pagos no coinciden. Pedir acceso con un nombre que está libre en la lista lleva a elegirlo.
+En una compra conjunta, quien ha entrado con su cuenta y tiene su ficha enlazada no elige nombre, y vale en todos sus dispositivos. «Es esta persona», en el panel de la compra, une a quien entró suelto con su ficha; si ya estaba en la lista, junta las dos filas (`joinFicha` en `functions/_lib/compras.js`), y no lo hace si han entrado con cuentas distintas o los pagos no coinciden.
+
+Para que nadie salga dos veces en una compra, ni se pierda un pedido al arreglarlo:
+
+- **Pedir acceso** con un nombre parecido a uno libre de la lista (`alike` en `public/js/nombres-ficha.js`: erratas, iniciales, solo el nombre, apellido delante) pregunta antes «¿Eres Josep V.?». «No, soy otra persona» sigue adelante. `alike` solo sirve para preguntar, nunca para unir sin confirmación.
+- **En el panel**, una petición que se parece a alguien destaca «Es…» por delante de «Es otra persona: aprobar». También se pueden unir dos filas sin ficha (`joinMember`).
+- **Al unir** se conservan todos los navegadores con los que había entrado (`buy_keys`) y se guarda cómo estaban las dos filas (`buy_joins`). «Deshacer» (`undoJoin`) las separa: lo pedido después se queda en la fila conservada, y no lo hace si el pago o la entrega han cambiado. Una unión deshecha a mano no se repite sola.
+- **«Quitar»** a quien tiene pedidos o un pago lo archiva (`status = 'archived'`): fuera de la lista y de los totales, con «Recuperar» y «Borrar del todo». Una consulta nueva sobre `buy_items` tiene que dejar fuera a los archivados.
 
 Pruebas: `node --test scripts/auth.test.mjs scripts/compras.test.mjs scripts/favorites.test.mjs`.
 
