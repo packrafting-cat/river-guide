@@ -146,6 +146,21 @@ export function trackDoubt(res, start, end) {
   return null;
 }
 
+/**
+ * Lo mismo para los tramos importados de otra guía («Fuente de datos»). El nombre del río no se exige: en México y
+ * Centroamérica muchos cauces no lo tienen en OpenStreetMap. A cambio, la longitud tiene que cuadrar con la de su guía.
+ */
+export function importDoubt(res, start, end, km = null) {
+  if (!res) return 'sin camino por el cauce';
+  const far = Math.max(...res.snap);
+  if (far > 0.5) return `el ${res.snap[0] === far ? 'embarque' : 'desembarque'} está a ${far.toFixed(1)} km del río`;
+  if (res.down < 0.8) return 'el recorrido va aguas arriba: embarque y desembarque pueden estar cambiados';
+  const span = dist(start, end);
+  if (res.km > span * 3 + 1) return `longitud no plausible (${res.km.toFixed(1)} km para ${span.toFixed(1)} km en línea recta)`;
+  if (km && (res.km > km * 1.5 + 1 || res.km < km * 0.6 - 1)) return `longitud distinta de la de su guía (${res.km.toFixed(1)} km y ${km})`;
+  return null;
+}
+
 /** Douglas-Peucker en metros (aproximación plana local). */
 export function simplify(coords, tolM = 12) {
   if (coords.length < 3) return coords;
@@ -337,7 +352,7 @@ export async function updateTracks(sections, { outDir, cacheFile, max = 60, dela
     }
     try {
       const res = routeAlongRiver(osm, s.start, s.end, s.river);
-      const doubt = s.strictTrack && trackDoubt(res, s.start, s.end);
+      const doubt = s.strictTrack ? trackDoubt(res, s.start, s.end) : s.dataSource && importDoubt(res, s.start, s.end, s.km);
       if (doubt) throw new Error(doubt);
       const limit = Math.max(span * 4, (s.km || 0) * 1.8 + 3);
       if (!res || res.km > limit || res.km < span * 0.9) throw new Error(res ? `longitud no plausible (${res.km.toFixed(1)} km)` : 'sin camino por el cauce');
