@@ -8,7 +8,8 @@ import { pushState, setFollow } from './push.js?v=3';
 import { getMe, setMe, descentsOf } from './me.js';
 import { loadAccount, mountAccount } from './cuenta.js?v=5';
 import { mountActivity } from './actividad.js?v=1';
-import { mountPermission } from './conocen.js?v=1';
+import { mountPermission } from './conocen.js?v=2';
+import { mountAsks } from './preguntas.js?v=1';
 import { mountDucks } from './patos.js?v=2';
 import { mountGifts, mountRiver } from './regalos.js?v=1';
 import { gotasHtml } from './gotas.js?v=3';
@@ -124,6 +125,8 @@ function bindMe() {
   });
 }
 
+// El aviso de la campana lleva a /mi/#preguntas: si ya se está en esta página, no se recarga.
+addEventListener('hashchange', () => { const el = $('#preguntas'); if (location.hash === '#preguntas' && el) mountAsks(el).then(() => el.scrollIntoView({ block: 'start' })); });
 let goTo = /^#[a-z-]+$/.test(location.hash) ? location.hash.slice(1) : '';
 async function render(giftNote = '', duckNote = '') {
   const account = await loadAccount();
@@ -150,6 +153,7 @@ async function render(giftNote = '', duckNote = '') {
   await loadImages([...new Set([...favs, ...gos, ...follows, ...r.map((x) => x.sid), ...v.map((x) => x.sid), ...c.map((x) => x.sid), ...ds.map(x => x.sid), ...hz.map((x) => x.sid)])].slice(0, 120));
   $('#mi').innerHTML = `
     ${mine.gotas ? `<div class="mi-bar"><a class="btn primary" href="/participa/"><span class="mi-long">🙌 Participa: qué puedes hacer hoy</span><span class="mi-short">🙌 Participa</span></a><nav class="mi-jump" aria-label="En esta página">${[['gotas', 'Gotas'], ['insignias', 'Insignias'], ['regalos', 'Regalos'], ['patos', 'Salidas'], ['favoritos', 'Favoritos'], ['aportaciones-todas', 'Aportaciones']].map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav></div>` : ''}
+    <section class="mi-me" id="preguntas" hidden></section>
     <section class="mi-me" id="cuenta"></section>
     ${gotasHtml(mine.gotas, mine.badges, (id) => { const s = index.get(id); return s ? `${s.r} · ${s.s}` : id; })}
     ${mine.gotas ? '<section class="mi-me" id="actividad"></section><section class="mi-me" id="regalos"></section>' : ''}
@@ -180,7 +184,7 @@ async function render(giftNote = '', duckNote = '') {
   bindMe();
   mountCommunityNotices($('#mi-notices'), cid());
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
-  const parts = [];
+  const parts = [mountAsks($('#preguntas'))];
   if ($('#actividad')) parts.push(mountActivity($('#actividad')));
   if ($('#conozco')) parts.push(mountPermission($('#conozco'), { index }));
   const patos = $('#patos');

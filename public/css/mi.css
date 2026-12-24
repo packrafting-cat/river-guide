@@ -131,3 +131,11 @@
 @media (max-width: 480px) { .pa-kpis { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); } #pa-cifras { grid-template-columns: 1fr 1fr; } }
 #actividad-top li [translate=no] { flex: 1; min-width: 0; overflow-wrap: anywhere; } #actividad-top li > span:first-child { min-width: 1.4em; text-align: center; }
 #actividad { scroll-margin-top: 80px; }
+
+/* /mi/ · preguntas del equipo y «Juega en casa» */
+#preguntas { border-left: 4px solid var(--accent); } #preguntas p { margin: 6px 0; } #preguntas form + form { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 16px; }
+.mi-me .pq-ref { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+.pq-q { display: grid; gap: 5px; margin: 0 0 14px; } .pq-q > span { font-weight: 600; font-size: 15px; }
+.pq-q textarea, .pq-own input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); field-sizing: content; min-height: 44px; }
+.pq-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; } .pq-acts[hidden] { display: none; } .pq-acts .btn { min-height: 44px; }
+.pq-how { border: 0; padding: 0; margin: 10px 0; } .pq-how legend { font-weight: 600; padding: 0; } .pq-how label:not(.pq-own) { display: flex; gap: 8px; align-items: center; min-height: 40px; } .pq-own { display: grid; gap: 4px; font-size: 14px; } .pq-own[hidden] { display: none; }

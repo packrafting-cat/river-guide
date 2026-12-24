@@ -16,7 +16,8 @@ export const SECTIONS = [
   ]],
   ['Qué guardamos y para qué', [
     'Lo que envías: valoraciones, comentarios, correcciones, descensos, avisos de peligro, rutas, GPX y fotos. Sirve para mejorar la guía. Revisa que un GPX no empiece en tu casa.',
-    'Tu nombre o alias, si lo escribes. En los agradecimientos solo sale si marcas la casilla.',
+    'Tu nombre o alias, si lo escribes. Si aportas una ruta nueva, sale como autor en su ficha. En los demás agradecimientos solo sale si marcas la casilla.',
+    'Las preguntas que te hace el equipo sobre una ruta que has enviado y lo que respondes. Solo las ve el equipo y se borran al cabo de un año.',
     'Tu email, si lo escribes al enviar algo. Solo lo ve el equipo y solo lo usamos para preguntarte dudas.',
     'Los nombres de quienes te acompañaron en un descenso. Solo se publican los de quienes ya tienen ficha de compañero; los demás se cuentan sin nombrarlos.',
     'Si participas en una compra conjunta, guardamos tu nombre, lo que pides y si has pagado y recogido lo tuyo. Tu nombre y tu pedido los ven las demás personas de esa compra, salvo que elijas no enseñar tu nombre. Quien organiza la compra lo ve todo, y al proveedor le llega la lista sin nombres.',
@@ -38,7 +39,7 @@ export const SECTIONS = [
     'Si activas las notificaciones push con tu cuenta, guardamos que ya te hemos dado las gotas y una huella cifrada de ese dispositivo, para no darlas dos veces.',
     'Si canjeas gotas por un regalo, guardamos qué pediste y un código. No guardamos tu dirección: si pides que te lo enviemos, la usamos solo para eso.',
     'Si apuntas una salida acompañada, guardamos el tramo, el día y quién la confirma. Tu nombre lo ven quien abre el enlace y las personas de esa salida.',
-    'Si quieres que te pregunten por los tramos que conoces, publicamos tu nombre o alias y la web o el Instagram que elijas. Puedes dejar de aparecer cuando quieras.',
+    'Si nos das permiso para salir en «Juega en casa», publicamos en la ficha tu nombre o alias y, si lo eliges, tu web o tu Instagram. Puedes dejar de aparecer cuando quieras.',
     'Si eres socio de la asociación, lo anotamos en tu cuenta para aplicarte su precio en los regalos.',
     'Si eres socio, podemos enviarte una invitación con el email que diste a la asociación. Guardamos tu nombre, tu número de socio y tu email cifrado. Si no la aceptas, lo borramos 30 días después de que caduque.',
     'Tus ríos preferidos se guardan en tu cuenta y cuentan, sin tu nombre, en el top de la comunidad. Si tienes ficha pública, salen en ella cuando comprobamos que eres tú, y puedes retirarlos cuando quieras.',

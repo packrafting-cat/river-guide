@@ -864,8 +864,9 @@ function companionRow(get, s, row) {
     if (others > 0) s.companionsOthers = others;
   }
 }
-// ------------------------------------------------ expertos locales del río
+// ------------------------------------------------ «Juega en casa», por río y a mano
 /**
+ * En la web se llama «Juega en casa»; las columnas de la hoja conservan su nombre.
  * Columnas de «Compañeros»: «Experto en» (ríos separados por comas, como en la columna Río de «Rutas»),
  * «Por qué es referencia», «Cómo contactar» y «Permiso experto». Solo sale en la web quien tiene
  * Publicar = s y Permiso experto = s. Del contacto solo se publica una web o un @usuario de Instagram;

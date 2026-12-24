@@ -66,6 +66,14 @@ La lista de cada ficha sale de `public/data/calendar.json`: fecha, compañeros c
 
 Artículos de los blogs de compañeros, solo con título y enlace. Salen en la ficha del tramo (mapa y completa), en el apartado «Blog» del río y en la ficha de su autor (`public/js/cronicas.js`, `/data/cronicas.json`). Se leen de las columnas «Blog1», «blog2», «blog3» y, si existe, «Crónicas» (un enlace por línea). El autor se reconoce por la dirección del blog y necesita ficha pública. Para añadir un blog o corregir un título: `scripts/cronicas.json`. Los demás blogs de esas columnas no se publican. Pruebas: `node --test scripts/cronicas.test.mjs`.
 
+## Preguntar al autor de una propuesta y «Juega en casa»
+
+En `/admin/propuestas/`, «Preguntar al autor» sugiere preguntas según lo que falta o no cuadra (`public/admin/propuestas/preguntas-modelo.js`). A la persona le llega un aviso a la campana y responde una vez en `/mi/#preguntas`; cada respuesta se pasa a la ficha con un botón y hay que guardar. No es un chat: solo pregunta el equipo. Tabla `preguntas` en D1, que se borra al año.
+
+**«Juega en casa»** es a quién preguntar por un tramo (antes, «Experto local» y «Conoce este tramo»). Siempre con permiso y sin decir nada de la capacidad de nadie. Se entra por tres caminos: invitación al dar por añadida una ruta, con el visto bueno del equipo (`ref_home`); 3 días distintos en 24 meses (`ref_people`), y a mano por río, en las columnas «Experto en» y «Permiso experto» de «Compañeros». El contacto es Instagram, una web o info@packrafting.cat. El nombre de quien aporta una ruta nueva sale como «Ruta aportada por» al darla por añadida.
+
+Código: `functions/_lib/preguntas.js`, `functions/_lib/references.js` y `functions/api/preguntas/`. Pruebas: `node --test scripts/preguntas.test.mjs scripts/references.test.mjs`.
+
 ## Acceso a /admin/ (passkeys)
 
 Cada persona entra con su passkey (huella, cara o PIN) y tiene un papel. No hay clave compartida.

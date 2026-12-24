@@ -32,7 +32,7 @@ export async function setCredit(db, kind, id, credit) {
 }
 
 /**
- * → [{ name, kinds: ['correction', 'descent', 'proposal'], badges?: [{ id, level }] }], por orden de la primera aportación.
+ * → [{ name, kinds: ['correction', 'descent', 'proposal' (mejora), 'route' (aportó la ruta)], badges?: [{ id, level }] }], por orden de la primera aportación.
  * showBadges: las insignias de quien aportó con su cuenta. Nunca el saldo.
  */
 export async function tramoCredits(db, sid, showBadges = false) {
@@ -40,8 +40,8 @@ export async function tramoCredits(db, sid, showBadges = false) {
   for (const [kind, t] of Object.entries(TABLES)) {
     const ok = [t.ok].flat();
     try {
-      const { results } = await db.prepare(`SELECT credit, cid, ${t.at} AS at FROM ${t.table} WHERE sid = ? AND status IN (${ok.map(() => '?')}) AND credit <> '' ORDER BY id LIMIT 200`).bind(sid, ...ok).all();
-      rows.push(...results.map((x) => ({ ...x, kind })));
+      const { results } = await db.prepare(`SELECT credit, cid, ${t.at} AS at${kind === 'proposal' ? ', kind AS what' : ''} FROM ${t.table} WHERE sid = ? AND status IN (${ok.map(() => '?')}) AND credit <> '' ORDER BY id LIMIT 200`).bind(sid, ...ok).all();
+      rows.push(...results.map((x) => ({ ...x, kind: x.what && x.what !== 'edit' ? 'route' : kind })));
     } catch { /* la tabla de propuestas se crea con la primera */ }
   }
   const out = new Map();

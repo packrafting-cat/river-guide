@@ -844,6 +844,8 @@ a.cm-btn { text-decoration: none; }
 [data-theme=dark] .cr-field .cr-name input { background: #0f1c24; color: var(--ink); border-color: var(--line); }
 .cr-field small { display: block; margin-top: 6px; opacity: .8; }
 .cr-thanks { margin-top: 16px; }
+.cr-route { margin: 0 0 10px; }
+.kn-box small { display: block; margin: 6px 0 16px; }
 .cr-thanks h3 { font-size: 15px; margin: 0 0 6px; }
 .cr-thanks ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .cr-thanks li { overflow-wrap: anywhere; }

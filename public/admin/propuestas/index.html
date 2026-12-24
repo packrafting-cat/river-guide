@@ -46,6 +46,12 @@
     .msg { padding: 8px 12px; border-radius: 8px; background: #e9f6f5; margin-bottom: 10px; }
     .msg.err { background: #fdeeee; }
     textarea.out { width: 100%; min-height: 240px; font: 12px/1.4 ui-monospace, monospace; }
+    .aq-box { background: #fff; border-radius: 12px; padding: 14px 16px; margin-top: 18px; }
+    .aq-box h3 { font-size: 16px; margin: 0 0 8px; } .aq-box summary { cursor: pointer; padding: 6px 0; } .aq-box small { color: #5b6b76; }
+    .aq { border-left: 3px solid #19a7a0; padding: 2px 0 2px 12px; margin: 0 0 14px; } .aq p { margin: 4px 0; } .aq-head .tag { margin-left: 0; }
+    .aq-list { margin: 6px 0; } .aq-list dt { color: #5b6b76; font-size: 14px; } .aq-list dd { margin: 0 0 10px; font-weight: 600; white-space: pre-wrap; overflow-wrap: anywhere; } .aq-list dd button { font-weight: 400; font-size: 13px; }
+    .aq-row { display: flex; gap: 6px; align-items: start; margin: 6px 0; } .aq-row textarea { flex: 1; min-width: 0; font: inherit; border: 1px solid #c5d2d9; border-radius: 8px; padding: 7px 9px; resize: vertical; }
+    .aq-acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; } .aq-check { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
     label.chk { display: inline-flex; gap: 6px; align-items: center; color: #fff; font-size: 13px; }
   </style>
 </head>
@@ -63,6 +69,6 @@
     <section id="detail"><p class="empty">Elige una propuesta de la lista.</p></section>
   </main>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  <script type="module" src="/admin/propuestas/propuestas.js?v=20"></script>
+  <script type="module" src="/admin/propuestas/propuestas.js?v=21"></script>
 </body>
 </html>

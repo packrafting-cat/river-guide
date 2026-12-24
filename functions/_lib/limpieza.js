@@ -21,6 +21,7 @@ export async function sweep(db, now = Date.now()) {
   const run = (table, q, ...v) => (has.has(table) ? db.prepare(q).bind(...v).run().catch((e) => console.error(`limpieza ${table}:`, e?.message)) : null);
   for (const t of IP_TABLES) await run(t, `UPDATE ${t} SET ip = '' WHERE ip <> '' AND created < ?`, old);
   await run('proposals', 'UPDATE proposals SET iph = NULL WHERE iph IS NOT NULL AND created < ?', old);
+  await run('preguntas', 'DELETE FROM preguntas WHERE created < ?', new Date(now - 365 * 24 * HOUR).toISOString());
   await run('ai_use', 'DELETE FROM ai_use WHERE ts < ?', now - 24 * HOUR);
   // Lo contado sin haberlo activado (hasta el 24/12/2026 se contaba por defecto).
   for (const t of ['act_views', 'act_days']) await run(t, `DELETE FROM ${t} WHERE uid NOT IN (SELECT uid FROM act_people WHERE off = 0)`);

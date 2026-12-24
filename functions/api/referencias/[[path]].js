@@ -1,16 +1,16 @@
 /**
- * «Conoce este tramo» y reconocimientos de la asociación (_lib/references.js).
+ * «Juega en casa» y reconocimientos de la asociación (_lib/references.js).
  *
- *   GET  /api/referencias/tramo/<id>   → { people: [{ name, contact }] } a quién preguntar (público, con las cuentas abiertas)
- *   GET  /api/referencias              → { on, contact, sids } mi permiso y los tramos que conozco
- *   PUT  /api/referencias              { on, contact } da o retira el permiso
+ *   GET  /api/referencias/tramo/<id>   → { people: [{ name, contact }] } a quién preguntar (público, con las cuentas abiertas); contact '' = a través de Packrafting.cat
+ *   GET  /api/referencias              → { on, contact, sids, home } mi permiso, los tramos que bajo a menudo y aquellos en los que salgo por invitación
+ *   PUT  /api/referencias              { on, contact | via } da o retira el permiso; { home: <id> } deja de salir en ese tramo
  *   GET  /api/referencias/admin        → { people, max } todas las cuentas activas                     (zona «regalos»)
  *   POST /api/referencias/admin        { uid, kind: 'pionero' | 'honor' | 'socio', on }                (zona «regalos»)
  */
 import { deny, whoami } from '../../_lib/auth.js';
 import { signupOpen } from '../../_lib/accounts.js';
 import { contributors } from '../../_lib/awards.js';
-import { HONORS, cleanContact, ensureReferences, knownBy, setHonor, whoKnows } from '../../_lib/references.js';
+import { HONORS, cleanContact, ensureReferences, homeOf, knownBy, setHonor, whoKnows } from '../../_lib/references.js';
 
 const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers } });
 const fail = (error, status = 400) => json({ error }, status);
@@ -41,13 +41,14 @@ export async function onRequest({ request, env, params }) {
     if (!who?.id) return fail('Entra en tu cuenta.', 401);
     if (area) return fail('no encontrado', 404);
     if (m === 'PUT') {
+      if (typeof body.home === 'string') { await db.prepare('DELETE FROM ref_home WHERE uid = ? AND sid = ?').bind(who.id, body.home).run(); return json({ ok: true }); }
       if (!body.on) { await db.prepare('DELETE FROM ref_people WHERE uid = ?').bind(who.id).run(); return json({ ok: true }); }
-      const contact = cleanContact(body.contact);
-      if (!contact) return fail('Pon tu usuario de Instagram o la dirección de tu web. No publicamos emails ni teléfonos.');
+      const via = body.via === true, contact = via ? '' : cleanContact(body.contact);
+      if (!contact && !via) return fail('Pon tu usuario de Instagram o la dirección de tu web. No publicamos emails ni teléfonos.');
       await db.prepare('INSERT INTO ref_people (uid, contact, created) VALUES (?, ?, ?) ON CONFLICT(uid) DO UPDATE SET contact = excluded.contact').bind(who.id, contact, t).run();
       return json({ ok: true, contact });
     }
     const mine = await db.prepare('SELECT contact FROM ref_people WHERE uid = ?').bind(who.id).first();
-    return json({ on: !!mine, contact: mine?.contact || '', sids: await knownBy(db, who.id, t) });
+    return json({ on: !!mine, contact: mine?.contact || '', sids: await knownBy(db, who.id, t), home: await homeOf(db, who.id) });
   } catch (e) { console.error('referencias:', e?.message); return fail('No se ha podido completar. Inténtalo más tarde.', 500); }
 }

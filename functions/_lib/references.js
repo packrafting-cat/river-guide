@@ -1,7 +1,11 @@
 /**
  * Reconocimientos que no se ganan con gotas:
- *   - «Conoce este tramo»: quien lo ha bajado 3 días distintos en 24 meses (descensos aprobados) y quiere que le pregunten.
- *     Se calcula al leer: quien deja de bajarlo deja de salir. Nunca se dice cuántas veces.
+ *   - «Juega en casa»: a quién preguntar por un tramo. Siempre con su permiso, y se entra por dos caminos:
+ *       · ref_people: lo ha bajado 3 días distintos en 24 meses (descensos aprobados). Se calcula al leer: quien deja de bajarlo
+ *         deja de salir. Nunca se dice cuántas veces.
+ *       · ref_home: aportó la ruta, dijo que es su río de casa y el equipo lo aceptó (_lib/preguntas.js). No caduca.
+ *     contact '' = a través de Packrafting.cat. No es un título ni dice nada de la capacidad de nadie.
+ *     Los que se ponen a mano, por río, salen de la hoja (applyExperts en scripts/sync-sheet.mjs).
  *   - Pionero y Socio de honor: los concede la asociación en /admin/reconocimientos/. Ahí se marca también quién es socio,
  *     que no es una insignia: solo baja el precio de los regalos.
  */
@@ -18,6 +22,7 @@ export async function ensureReferences(db) {
   if (ready.has(db)) return;
   await db.batch([
     db.prepare('CREATE TABLE IF NOT EXISTS ref_people (uid TEXT PRIMARY KEY, contact TEXT NOT NULL, created TEXT NOT NULL)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS ref_home (uid TEXT NOT NULL, sid TEXT NOT NULL, contact TEXT NOT NULL, created TEXT NOT NULL, PRIMARY KEY (uid, sid))'),
     db.prepare('CREATE TABLE IF NOT EXISTS ref_honors (uid TEXT NOT NULL, kind TEXT NOT NULL, created TEXT NOT NULL, PRIMARY KEY (uid, kind))'),
   ]);
   ready.add(db);
@@ -38,10 +43,17 @@ const since = (now) => { const d = new Date(now); d.setUTCMonth(d.getUTCMonth() 
 const ENOUGH = `status = 'ok' AND length(date) = 10 AND date >= ? GROUP BY cid, sid HAVING COUNT(DISTINCT date) >= ${KNOWS.days}`;
 /** Tramos que conoce una cuenta. */
 export const knownBy = async (db, uid, now) => (await db.prepare(`SELECT sid FROM descents WHERE cid = ? AND ${ENOUGH} ORDER BY sid`).bind(accountId(uid), since(now)).all().catch(() => ({ results: [] }))).results.map((x) => x.sid);
-/** A quién preguntar por un tramo: solo quien ha dado permiso. */
+/** Tramos en los que sale por invitación. */
+export const homeOf = async (db, uid) => (await db.prepare('SELECT sid, contact FROM ref_home WHERE uid = ? ORDER BY sid').bind(uid).all()).results;
+/** Lo pone el equipo cuando la persona ha dicho que sí. → false si la cuenta ya no está. */
+export const setHome = async (db, uid, sid, contact, now) => !!(await db.prepare("INSERT INTO ref_home (uid, sid, contact, created) SELECT id, ?2, ?3, ?4 FROM auth_users WHERE id = ?1 AND status = 'active' ON CONFLICT(uid, sid) DO UPDATE SET contact = excluded.contact").bind(uid, sid, contact, now).run()).meta.changes;
+/** A quién preguntar por un tramo: solo quien ha dado permiso. Quien está por los dos caminos sale una vez. */
 export async function whoKnows(db, sid, now) {
-  const { results } = await db.prepare(`SELECT u.name, r.contact FROM (SELECT cid FROM descents WHERE sid = ? AND cid LIKE 'u:%' AND ${ENOUGH}) k
-    JOIN ref_people r ON 'u:' || r.uid = k.cid JOIN auth_users u ON u.id = r.uid AND u.status = 'active' ORDER BY r.created LIMIT 10`).bind(sid, since(now)).all().catch(() => ({ results: [] }));
+  const { results } = await db.prepare(`SELECT u.name, x.contact FROM (
+      SELECT uid, contact, created, 0 AS o FROM ref_home WHERE sid = ?1
+      UNION ALL SELECT r.uid, r.contact, r.created, 1 FROM ref_people r WHERE NOT EXISTS (SELECT 1 FROM ref_home h WHERE h.uid = r.uid AND h.sid = ?1)
+        AND 'u:' || r.uid IN (SELECT cid FROM descents WHERE sid = ?1 AND cid LIKE 'u:%' AND ${ENOUGH.replace('?', '?2')})
+    ) x JOIN auth_users u ON u.id = x.uid AND u.status = 'active' ORDER BY x.o, x.created LIMIT 10`).bind(sid, since(now)).all().catch((e) => { console.error('juega en casa:', e?.message); return { results: [] }; });
   return results;
 }
 

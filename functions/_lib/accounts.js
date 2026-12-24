@@ -40,7 +40,7 @@ export async function signupAllowed(db, request, t) {
 }
 
 /** Aportaciones con «cid». only: una por tramo y persona, así que al unir puede haber dos. */
-const TABLES = { ratings: { only: true }, votes: { only: true }, corrections: {}, descents: {}, hazards: {}, companion_proposals: {}, cover_proposals: {}, proposals: {}, community_notice_subs: { only: true, quiet: true }, avisos: { only: true, quiet: true } };
+const TABLES = { ratings: { only: true }, votes: { only: true }, corrections: {}, descents: {}, hazards: {}, companion_proposals: {}, cover_proposals: {}, proposals: {}, preguntas: { quiet: true }, community_notice_subs: { only: true, quiet: true }, avisos: { only: true, quiet: true } };
 export async function proposalOwner(db) {
   try { await db.prepare('ALTER TABLE proposals ADD COLUMN cid TEXT').run(); } catch { /* ya existe, o todavía no hay tabla */ }
 }
@@ -170,6 +170,8 @@ export async function deleteAccount(db, uid, { all = false } = {}) {
   if (names.has('cover_proposals')) run.push(db.prepare('UPDATE cover_proposals SET email = NULL, cid = NULL WHERE cid = ?').bind(id));
   for (const q of ducksOnDelete) if (tables.has('duck_outings')) run.push(db.prepare(q).bind(uid));
   for (const q of referencesOnDelete) if (tables.has('ref_people')) run.push(db.prepare(q).bind(uid));
+  if (tables.has('ref_home')) run.push(db.prepare('DELETE FROM ref_home WHERE uid = ?').bind(uid));
+  if (tables.has('preguntas')) run.push(db.prepare('DELETE FROM preguntas WHERE cid = ?').bind(id));
   for (const q of favoritesOnDelete) if (tables.has('top_picks')) run.push(db.prepare(q).bind(uid));
   for (const q of giftsOnDelete) if (tables.has('gift_orders')) run.push(db.prepare(q).bind(uid));
   for (const q of activityOnDelete) if (tables.has('push_gotas')) run.push(db.prepare(q).bind(uid));

@@ -141,7 +141,7 @@ function view(r, admin) {
   const v = { id: r.id, created: r.created, updated: r.updated, status: r.status, name: r.name,
     fields: JSON.parse(r.fields || '{}'), stats: JSON.parse(r.stats || 'null'), gpx: r.hasGpx === 0 ? null : `p${r.id}`, ai: !!r.ai,
     kind: r.kind || 'new', sid: r.sid || null, orig: JSON.parse(r.orig || '{}') };
-  if (admin) { v.email = r.email; v.note = r.note; v.credit = r.credit || ''; }
+  if (admin) { v.email = r.email; v.note = r.note; v.credit = r.credit || ''; v.from = !r.cid ? null : r.cid.startsWith('u:') ? 'account' : 'browser'; }
   else delete v.fields.privateNotes;
   return v;
 }
@@ -400,6 +400,8 @@ export async function onRequest({ request, env, params }) {
     }
     const descent = b.status === 'imported' && previous.status !== 'imported' && !b.ours ? await queueDescent(db, previous, b.sid).catch(() => false) : false;
     if (b.status === 'imported' && /^[a-z0-9-]{1,140}$/.test(b.sid || '')) await db.prepare('UPDATE proposals SET sid = ? WHERE id = ? AND sid IS NULL').bind(b.sid, id).run();
+    // En /proponer/ se avisa de que el nombre saldrá como autor de la ruta. Si después se ha quitado (''), no se vuelve a poner.
+    if (b.status === 'imported' && previous.kind !== 'edit') await db.prepare('UPDATE proposals SET credit = ? WHERE id = ? AND credit IS NULL').bind(cleanCredit(previous.name), id).run();
     let gotas = 0;
     try { gotas = await settle(db, 'proposal', id, b.status, sectionReader(env, request), { live: signupOpen(request, env) }); } catch (e) { console.error('gotas:', e?.message); gotas = null; }
     return json({ ok: true, notification, descent, gotas });
@@ -411,6 +413,7 @@ export async function onRequest({ request, env, params }) {
     await schema(db);
     await settle(db, 'proposal', id, 'rejected', null).catch(() => {});
     await db.batch([db.prepare('DELETE FROM proposals WHERE id = ?').bind(id), db.prepare('DELETE FROM gpx WHERE wid = ?').bind(`p${id}`), db.prepare('DELETE FROM proposal_subs WHERE proposal_id = ?').bind(id)]);
+    await db.prepare('DELETE FROM preguntas WHERE ref = ?').bind(id).run().catch(() => { /* aún no hay tabla */ });
     return json({ ok: true });
   }
 

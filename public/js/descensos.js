@@ -3,7 +3,7 @@ import { mountCommunityNotices } from './community-notices.js?v=1';
 // Descensos de la ficha de un tramo: añade a la lista los aportados por la comunidad (ya revisados) y
 // abre el formulario «Añadir un descenso» (el de js/descenso-form.js).
 import { cid } from './comunidad.js?v=6';
-import { creditHtml, mountCredit, readCredit } from './credits.js?v=1';
+import { creditHtml, mountCredit, readCredit } from './credits.js?v=2';
 import { mountDescentForm, sendDescent, dateHtml, flowText, durationText, isVideo, FEEL, CRAFT, esc } from './descenso-form.js?v=1';
 
 const API = '/api/community';

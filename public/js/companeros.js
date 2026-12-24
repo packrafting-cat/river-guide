@@ -228,7 +228,7 @@ function renderProfile(cur, people, cal, index) {
       <div class="cp-profile-av">${avatar(cur, 128, 'cp-av cp-big')}<button type="button" class="cp-av-edit" data-propose="avatar" title="${cur.avatar ? 'Proponer otra foto de perfil' : 'Proponer foto de perfil'}" aria-label="${cur.avatar ? 'Proponer otra foto de perfil' : 'Proponer foto de perfil'}">📷</button></div>
       <div class="cp-profile-main">
         <h2>${esc(cur.name)}</h2>
-        ${badges(cur) || cur.expert?.length ? `<p class="cp-badges">${badges(cur)}${cur.expert?.length ? `<span class="cp-badge cp-badge-expert">🧭 Experto local en ${cur.expert.map((r) => `<a href="${esc(riverHref(r))}">${esc(r)}</a>`).join(', ')}</span>` : ''}</p>` : ''}
+        ${badges(cur) || cur.expert?.length ? `<p class="cp-badges">${badges(cur)}${cur.expert?.length ? `<span class="cp-badge cp-badge-expert">🏡 Juega en casa: ${cur.expert.map((r) => `<a href="${esc(riverHref(r))}">${esc(r)}</a>`).join(', ')}</span>` : ''}</p>` : ''}
         ${cur.about ? `<p class="cp-about">${esc(cur.about)}</p>` : ''}
         ${cur.boats?.length ? `<p class="cp-boats">🛶 ${cur.boats.map((b) => (b.id ? `<a href="/material/#${encodeURIComponent(b.id)}">${esc(b.name)}</a>` : esc(b.name))).join(', ')}</p>` : ''}
         ${linksHTML(cur)}

@@ -1,4 +1,4 @@
-/** Podios, «Conoce este tramo» y reconocimientos. */
+/** Podios, «Juega en casa» y reconocimientos. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
@@ -46,7 +46,7 @@ function d1() {
   });
   return { sql, prepare: (q) => make(q), async batch(l) { const r = []; for (const s of l) r.push(await s.run()); return r; } };
 }
-test('conoce este tramo: 3 días en 24 meses, con permiso; y los reconocimientos', async () => {
+test('juega en casa, por descensos: 3 días en 24 meses, con permiso; y los reconocimientos', async () => {
   const env = { DB: d1(), ADMIN_TOKEN: 'fixture', ACCOUNTS: 'on' }, { sql } = env.DB, cookies = {};
   await ensureAuth(env.DB); await ensureDescents(env.DB); await ensureAwards(env.DB); for (const q of [...EMAIL_TABLES, 'ALTER TABLE descents ADD COLUMN credit TEXT']) sql.exec(q);
   for (const id of ['ana', 'leo']) {
@@ -60,7 +60,7 @@ test('conoce este tramo: 3 días en 24 meses, con permiso; y los reconocimientos
   const add = (cid, sid, date, status = 'ok') => sql.prepare("INSERT INTO descents (sid, date, companions, albums, status, created, cid) VALUES (?, ?, '[]', '[]', ?, '2026-01-01', ?)").run(sid, date, status, cid);
   for (const d of [ago(1), ago(40), ago(400)]) add('u:ana', 'a', d);
   for (const [d, s] of [[ago(1), 'ok'], [ago(1), 'ok'], [ago(2), 'ok'], [ago(3), 'open'], ['2026', 'ok'], [ago(900), 'ok']]) add('u:leo', 'a', d, s);
-  assert.deepEqual((await go('', 'ana')).j, { on: false, contact: '', sids: ['a'] }); assert.deepEqual((await go('', 'leo')).j.sids, []);
+  assert.deepEqual((await go('', 'ana')).j, { on: false, contact: '', sids: ['a'], home: [] }); assert.deepEqual((await go('', 'leo')).j.sids, []);
   assert.deepEqual((await go('tramo/a')).j.people, [], 'sin permiso no sale nadie');
   assert.equal((await go('', 'ana', 'PUT', { on: true, contact: 'ana@example.com' })).s, 400);
   for (const p of ['ana', 'leo']) assert.equal((await go('', p, 'PUT', { on: true, contact: `@${p}` })).s, 200);

@@ -7,6 +7,7 @@ import { existingHtml, newHtml, rmOf } from '/js/ruta-asistente.js?v=11';
 import { riverMapUrl } from '/js/rivermap-enlace.js';
 import { ownRange, rangeText, touchesRange } from '/js/rango.js?v=1';
 import { findInSheet, markQuestion } from '/js/propuesta-en-hoja.js?v=3';
+import { WAIT, askRefs, inviteHome, mountAsk } from './preguntas.js?v=1';
 import { api as request, can, gate } from '/admin/session.js?v=1';
 
 const $ = (s) => document.querySelector(s);
@@ -30,6 +31,7 @@ $('#detail').addEventListener('click', async (e) => {
 const ST = { pending: 'Pendiente', approved: 'Aprobada', rejected: 'Descartada', imported: 'En la hoja' };
 const preview = new URLSearchParams(location.search).get('vista') === 'ficha';
 if (preview) document.body.classList.add('proposal-preview');
+let refs = {}; // propuestas con preguntas: 'sent' o 'answered'
 let all = [], filter = 'pending', cur = null, ficha = null, base = null, sec = null;
 
 
@@ -37,6 +39,7 @@ async function load(selectId) {
   const r = await api('').catch(() => null);
   if (!r || !r.ok) { $('#list').innerHTML = '<p class="empty">No se han podido leer las propuestas. Recarga la página.</p>'; return; }
   all = (await r.json()).proposals;
+  refs = await askRefs();
   renderList(); renderUse();
   const want = selectId || Number(location.hash.slice(1));
   if (want && all.some((p) => p.id === want)) await open(want);
@@ -56,7 +59,7 @@ function renderList() {
   $('#tabs').innerHTML = Object.entries(ST).map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${filter === k}">${l} (${counts[k]})</button>`).join('') + `<button type="button" data-f="all" aria-pressed="${filter === 'all'}">Todas (${all.length})</button>`;
   const list = all.filter((p) => filter === 'all' || p.status === filter);
   $('#list').innerHTML = list.length ? list.map((p) => `<button type="button" class="li${cur?.id === p.id ? ' sel' : ''}" data-id="${p.id}"><b>${p.kind === 'edit' ? `✏️ Mejora: ${esc(p.sid)}` : esc([p.fields.river, p.fields.section].filter(Boolean).join(' · ') || `Propuesta ${p.id}`)}</b>
-    <small>#${p.id} · ${p.kind === 'edit' ? `${Object.keys(p.fields).filter((k) => k !== 'story' && k !== 'flowSource').length} cambios` : `${esc(p.fields.country || '¿país?')}${p.gpx ? '' : ' · sin GPX'}`} · ${esc(p.name || 'anónimo')} · ${esc(p.created.slice(0, 10))}</small><span class="tag t-${p.status}">${ST[p.status]}</span>${p.ai ? '<span class="tag">✨ IA</span>' : ''}</button>`).join('') : '<p class="empty">No hay propuestas aquí.</p>';
+    <small>#${p.id} · ${p.kind === 'edit' ? `${Object.keys(p.fields).filter((k) => k !== 'story' && k !== 'flowSource').length} cambios` : `${esc(p.fields.country || '¿país?')}${p.gpx ? '' : ' · sin GPX'}`} · ${esc(p.name || 'anónimo')} · ${esc(p.created.slice(0, 10))}</small><span class="tag t-${p.status}">${ST[p.status]}</span>${p.ai ? '<span class="tag">✨ IA</span>' : ''}${refs[p.id] ? `<span class="tag ${WAIT[refs[p.id]][1]}">${WAIT[refs[p.id]][0]}</span>` : ''}</button>`).join('') : '<p class="empty">No hay propuestas aquí.</p>';
 }
 $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; renderList(); } });
 $('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) open(Number(b.dataset.id)); });
@@ -148,6 +151,7 @@ async function open(id) {
     ${edit || preview ? '' : '<div id="dup"></div>'}
     <div id="ficha"></div>
     ${descentInfo(cur)}
+    ${preview ? '' : '<div id="asks"></div>'}
     <div class="acts">
       <span class="grow" id="meter"></span>
       <label class="chk" title="Si está marcado, la fila lleva fecha y cuenta como descenso y km de Packrafting.cat (calendario y estadísticas)"><input type="checkbox" id="ours"> Cuenta como descenso nuestro</label>
@@ -174,6 +178,7 @@ async function open(id) {
     d.innerHTML = h.join('');
     d.querySelectorAll('[data-river]').forEach((b) => { b.onclick = () => ficha.set({ river: b.dataset.river, country: b.dataset.country }); });
   });
+  if (!preview) mountAsk($('#asks'), { p: cur, ficha, say: msg, changed: async () => { refs = await askRefs(); renderList(); } });
   if (preview) {
     $('#ficha').querySelectorAll('[contenteditable]').forEach(el => el.setAttribute('contenteditable', 'false'));
     $('#ficha').querySelectorAll('input, select, textarea, .pf-star').forEach(el => { el.disabled = true; });
@@ -255,13 +260,14 @@ async function markImported() {
   if (confirm(q)) await status('imported');
 }
 async function status(s, note) {
+  const invite = s === 'imported' && !!$('#ask-home')?.checked;
   const r = await api(`/${cur.id}/status`, { method: 'POST', body: JSON.stringify({ status: s, note, ...(s === 'imported' && cur.kind !== 'edit' ? { sid: rowValues().id, ours: $('#ours').checked } : {}) }) });
   if (!r.ok) { msg('No se ha podido cambiar el estado.', true); return; }
   const data = await r.json().catch(() => ({}));
-  const id = cur.id;
+  const id = cur.id, asked = invite ? await inviteHome(id) : null;
   await load(id);
   const n = data.notification;
-  msg(`Estado: ${ST[s]}.${data.descent ? ' El descenso del autor queda por revisar en /admin/comunidad/.' : ''}${n ? n.error ? ' No se ha podido enviar el aviso.' : n.sent ? ` Aviso enviado a ${n.sent} dispositivo(s).${n.failed || n.gone ? ' Algunos dispositivos no han recibido el aviso.' : ''}` : n.failed || n.gone ? ' No se ha podido entregar el aviso.' : ' Sin avisos activados por el autor.' : ''}`);
+  msg(`Estado: ${ST[s]}.${data.descent ? ' El descenso del autor queda por revisar en /admin/comunidad/.' : ''}${n ? n.error ? ' No se ha podido enviar el aviso.' : n.sent ? ` Aviso enviado a ${n.sent} dispositivo(s).${n.failed || n.gone ? ' Algunos dispositivos no han recibido el aviso.' : ''}` : n.failed || n.gone ? ' No se ha podido entregar el aviso.' : ' Sin avisos activados por el autor.' : ''}${asked ? asked.error ? ` No se ha enviado la invitación: ${asked.error}` : ' Invitación a «Juega en casa» enviada.' : ''}`);
 }
 async function ai() {
   const b = $('#ai'); b.disabled = true; b.textContent = '✨ Pensando…';

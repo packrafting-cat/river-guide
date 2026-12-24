@@ -193,7 +193,7 @@ export function extraHtml(s, o = {}) {
   const near = [s.area, s.region].filter(Boolean).join(' ');
   const c = e.contact;
   const rows = [
-    ...(s.experts || []).map((x) => ['🧭', 'Experto local', expertHtml(x, s)]),
+    ...(s.experts || []).map((x) => ['🏡', 'Juega en casa', expertHtml(x, s)]),
     c && ['🤝', 'Club, guías o contacto local', c.url ? `<a href="${esc(c.url)}"${/^mailto:/.test(c.url) ? '' : ' target="_blank" rel="noopener"'}>${esc(c.name)}${/^mailto:/.test(c.url) ? '' : ' ↗'}</a>` : `<a href="https://www.google.com/search?q=${encodeURIComponent(`${c.name} ${near}`)}" target="_blank" rel="noopener" title="Buscar en la web">${esc(c.name)} ↗</a>`],
     e.stay && ['🏕️', 'Dónde dormir', placeLink(e.stay, near)],
     e.eat && ['🍽️', 'Dónde comer', placeLink(e.eat, near)],
@@ -209,13 +209,13 @@ export function extraHtml(s, o = {}) {
   </details>`;
 }
 
-// Experto local del río: packrafter o kayakista de referencia que ha dado permiso para salir aquí.
+// «Juega en casa»: packrafter o kayakista de la zona que ha dado permiso para que le pregunten por el río.
 const avatarSrc = (u, px) => (/googleusercontent\.com/.test(u) ? `${u.replace(/=[^/=]*$/, '')}=w${px}-h${px}-p` : u);
 function expertHtml(x, s) {
   const pic = x.avatar
     ? `<img class="ex-av" src="${esc(avatarSrc(x.avatar, 96))}" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">`
     : `<span class="ex-av ex-ini">${esc(x.name.charAt(0))}</span>`;
-  const subject = `The River Guide · contacto con ${x.name} (experto local, ${s.river})`;
+  const subject = `The River Guide · contacto con ${x.name} (juega en casa, ${s.river})`;
   const via = `mailto:info@packrafting.cat?subject=${encodeURIComponent(subject)}`;
   const contact = x.contact
     ? `<a href="${esc(x.contact.url)}" target="_blank" rel="noopener">${esc(x.contact.label)} ↗</a>`
