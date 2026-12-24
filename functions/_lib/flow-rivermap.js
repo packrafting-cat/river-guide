@@ -50,10 +50,10 @@ export function toPoints(readings) {
   return [...m.values()].sort((a, b) => a.t - b.t);
 }
 
-async function read(uuid, key, from, to) {
+async function ask(path, key) {
   let r;
   try {
-    r = await fetch(`${API}/${uuid}/readings?from=${stamp(from)}&to=${stamp(to)}`, {
+    r = await fetch(`${API}${path}`, {
       headers: { accept: 'application/json', 'x-key': key, 'user-agent': 'TheRiverGuide/1.0 (+https://kayak-whitewater-river-guide.packrafting.cat; info@packrafting.cat)' },
       redirect: 'manual', signal: AbortSignal.timeout(20000),
     });
@@ -65,18 +65,46 @@ async function read(uuid, key, from, to) {
   if (!r.ok) throw new Error(`RiverMap: HTTP ${r.status}`);
   let j = null;
   try { j = await r.json(); } catch { /* sin detalle: el mensaje original puede traer parte de la respuesta */ }
-  if (!j?.readings || typeof j.readings !== 'object') throw new Error('RiverMap: respuesta no válida');
-  return toPoints(j.readings);
+  if (!j || typeof j !== 'object') throw new Error('RiverMap: respuesta no válida');
+  return j;
+}
+async function read(uuid, key, from, to) {
+  const { readings } = await ask(`/${uuid}/readings?from=${stamp(from)}&to=${stamp(to)}`, key);
+  if (!readings || typeof readings !== 'object') throw new Error('RiverMap: respuesta no válida');
+  return toPoints(readings);
+}
+const needKey = (env) => { const key = keyOf(env); if (!key) throw new Error('Falta la clave de RiverMap (RIVERMAP_API_KEY)'); return key; };
+/** Estaciones activas, con sus fuentes. */
+export const readList = (env) => ask('', needKey(env));
+/** Última lectura de cada estación de `mine` en los últimos `mins` minutos, en una sola consulta: Map(uuid → { q, tq, h, th }). */
+export async function readAll(env, mins, mine) {
+  const { readings } = await ask(`/readings?from=${mins}`, needKey(env));
+  if (!readings || typeof readings !== 'object') throw new Error('RiverMap: respuesta no válida');
+  const out = new Map(), top = Date.now() + HOUR;
+  for (const [k, x] of Object.entries(readings)) {
+    const id = k.toLowerCase();
+    if (!Object.hasOwn(mine, id)) continue;
+    const p = { q: null, tq: null, h: null, th: null };
+    for (const y of toPoints({ m3s: x?.m3s?.slice?.(-3), cm: x?.cm?.slice?.(-3) })) {
+      if (y.t > top) continue;
+      if (y.q != null) { p.q = y.q; p.tq = y.t; }
+      if (y.h != null) { p.h = y.h; p.th = y.t; }
+    }
+    if (p.tq || p.th) out.set(id, p);
+  }
+  return out;
 }
 
 /** Lecturas desde `since`, con 12 h como mucho (dos consultas): cubre los huecos del recolector sin agotar el límite de la API. */
 export async function ebroFetch(id, since, env) {
   if (!hasEbro(id)) throw new Error(`RiverMap: la estación ${id} no está emparejada`);
-  const key = keyOf(env);
-  if (!key) throw new Error('Falta la clave de RiverMap (RIVERMAP_API_KEY)');
-  const now = Date.now(), from = Math.max(since || 0, now - 2 * WINDOW);
-  const points = await read(EBRO_UUID[id], key, Math.max(from, now - WINDOW), now);
+  return uuidFetch(EBRO_UUID[id], since, env);
+}
+/** Lo mismo con el UUID de la estación en RiverMap. */
+export async function uuidFetch(uuid, since, env) {
+  const key = needKey(env), now = Date.now(), from = Math.max(since || 0, now - 2 * WINDOW);
+  const points = await read(uuid, key, Math.max(from, now - WINDOW), now);
   // Si falla la parte antigua, lo reciente vale igual.
-  if (from < now - WINDOW) points.unshift(...await read(EBRO_UUID[id], key, from, now - WINDOW).catch(() => []));
+  if (from < now - WINDOW) points.unshift(...await read(uuid, key, from, now - WINDOW).catch(() => []));
   return { points };
 }

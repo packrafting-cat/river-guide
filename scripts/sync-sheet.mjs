@@ -36,7 +36,7 @@ import { autoRows, autoEnds, placeEnds, neededGpx } from './auto-coords.mjs';
 import { buildAudit } from './audit.mjs';
 import { isSlalom } from './slalom.mjs';
 import { resolveMapLinks } from './maplinks.mjs';
-import { gaugeStation, gaugeStations, flowStationList, flowAlertList, applyGaugeReferences, applyRiverMapGauge } from './gauges.mjs';
+import { gaugeStation, gaugeStations, flowStationList, flowAlertList, applyGaugeReferences, applyRiverMapGauge, applyRiverMapStation, riverMapGaugeMap } from './gauges.mjs';
 import { suggestGauges } from './gauge-suggest.mjs';
 import { suggestAcaGauges } from './gauge-suggest-aca.mjs';
 import { suggestArsoGauges } from './gauge-suggest-arso.mjs';
@@ -717,6 +717,7 @@ async function main() {
   }
   // Estaciones con API para el caudal en tiempo real: las lee /api/flow/refresh (recolector horario).
   await writeIfChanged(path.join(OUT, 'flow-stations.json'), flowStationList(sections, imported));
+  await writeText(path.join(OUT, 'rivermap-medidores.json'), `${JSON.stringify(riverMapGaugeMap(imported))}\n`);
   // 54 · Tramos que se pueden vigilar por caudal (estación con API + rango): los lee /api/push/flow-alerts.
   await writeIfChanged(path.join(OUT, 'flow-alerts.json'), flowAlertList(sections));
   const gaugeSuggest = await suggestGauges(sections, path.join(CACHE, 'gauge-suggest.json')).catch((e) => { console.warn(`Sugerencias de medidores: ${e.message}`); return null; });
@@ -1334,6 +1335,7 @@ async function riverMapSections(rows) {
       if (x.ty === 'slalom') s.slalom = true;
       if (x.graph) s.links = { ...s.links, rivermapGauge: x.graph };
       applyRiverMapGauge(s, gauges[x.id]);
+      applyRiverMapStation(s);
       s.durationEst = estimateDuration(s, null, null);
       sections.push(s);
       layer.push({ id: x.id, rm: x.rm, uuid: x.uuid, f: 1, r: s.river, s: s.section, c: s.country, ...(s.countries ? { cs: s.countries } : {}), t: 'river', g: s.grade, g0: s.gmin, g1: s.gmax, p: s.start, e: s.end, k: s.km, nr: 1, ...(x.ban ? { ban: 1 } : {}), ...(s.track ? { tr: 1 } : {}) });

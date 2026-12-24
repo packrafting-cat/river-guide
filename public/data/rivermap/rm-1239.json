@@ -62,6 +62,16 @@
         "gmax": null,
         "max": null
       }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "81c4810b-b9ba-4fe0-a649-bf3c5b4b186d",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/81c4810b-b9ba-4fe0-a649-bf3c5b4b186d"
+      }
     ]
   },
   "profileRef": null,
