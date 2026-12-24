@@ -432,6 +432,46 @@
     ]
   },
   {
+    "id": "cabe-t1-alto-cabe",
+    "river": "Cabe",
+    "section": "T1 Alto Cabe",
+    "grade": "IV",
+    "url": "/rios/cabe/t1-alto-cabe/",
+    "stations": [
+      "saih-minosil:A033"
+    ],
+    "ranges": [
+      {
+        "src": "Al sur del Pirineo",
+        "on": "h",
+        "min": 0.65,
+        "gmin": 0.8,
+        "gmax": 0.9,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "cabe-t2-bajo-cabe",
+    "river": "Cabe",
+    "section": "T2 Bajo Cabe",
+    "grade": "III-IV",
+    "url": "/rios/cabe/t2-bajo-cabe/",
+    "stations": [
+      "saih-minosil:A033"
+    ],
+    "ranges": [
+      {
+        "src": "Al sur del Pirineo",
+        "on": "h",
+        "min": 0.65,
+        "gmin": 0.8,
+        "gmax": 0.9,
+        "max": null
+      }
+    ]
+  },
+  {
     "id": "cetina-t2-tramo-inferior-despues-de-la-presa-hasta-omis",
     "river": "Cetina",
     "section": "T2 tramo inferior después de la presa hasta Omis",
@@ -2030,7 +2070,7 @@
     ],
     "ranges": [
       {
-        "src": "Packrafting.cat",
+        "src": "Al sur del Pirineo",
         "on": "q",
         "min": 4,
         "gmin": 6,

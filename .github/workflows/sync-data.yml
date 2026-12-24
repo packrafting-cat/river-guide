@@ -40,7 +40,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
+      # La rama tal como está al empezar: una ejecución que ha esperado en la cola traería la de cuando se pidió
+      # y volvería a anunciar tramos que la anterior ya había anunciado (pasó tres veces el 24/12/2026).
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-node@v4
         with:
