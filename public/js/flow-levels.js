@@ -3,9 +3,9 @@
 import { esc } from './data.js';
 import { fmtFlow, getSettings } from './settings.js?v=3';
 
-/** Niveles, de menos a más agua. Mismos colores que la ficha (css/flow.css); en marrón, con lectura pero sin agua suficiente; en morado, con lectura pero sin rango; en negro, sin nivel conocido ahora. */
+/** Niveles, de menos a más agua. Mismos colores que la ficha (css/flow.css); en gris claro (como RiverMap), con lectura pero sin agua suficiente; en morado, con lectura pero sin rango; en negro, sin nivel conocido ahora. */
 export const FLOW_LEVELS = [
-  { id: 'vlow', color: '#7a4a21', label: 'Bajo mínimos', title: 'Por debajo del mínimo: demasiado poca agua' },
+  { id: 'vlow', color: '#8a939b', label: 'Bajo mínimos', title: 'Por debajo del mínimo: demasiado poca agua' },
   { id: 'low', color: '#1f5fd6', label: 'En mínimos', title: 'Entre el mínimo y el nivel ideal' },
   { id: 'good', color: '#1f9d4c', label: 'Ideal', title: 'En su rango ideal o dentro del rango recomendado' },
   { id: 'high', color: '#e0a800', label: 'Alto', title: 'Entre el nivel ideal y el máximo' },
