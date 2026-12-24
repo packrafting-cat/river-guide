@@ -16,7 +16,7 @@ import { CTX, DRIVE_ID, MAX_ORIGINAL, MAX_WEB, TIPOS } from '../../public/js/fot
 
 const OAUTH = 'https://oauth2.googleapis.com/token', API = 'https://www.googleapis.com/drive/v3', UP = 'https://www.googleapis.com/upload/drive/v3';
 const DAY = 86400e3;
-export const LIMITE = { cuenta: 400, sin: 60 };
+export const LIMITE = { cuenta: 400, sin: 60, bytes: 100e9 }; // fotos al día, con cuenta y sin ella, y espacio de cada socio
 const no = (error, status = 400, code) => ({ error, status, code });
 const iso = (t = Date.now()) => new Date(t).toISOString();
 const plain = (v, n) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -26,12 +26,13 @@ export async function ensureFotos(db) {
   if (ready.has(db)) return;
   await db.batch([
     // quien: «u:<cuenta>» o la huella del navegador · estado: subiendo, rev (por revisar), ok, no · t: cuándo se hizo · ctx: a qué va (tramo:…, descenso:…)
-    db.prepare("CREATE TABLE IF NOT EXISTS fotos (id TEXT PRIMARY KEY, quien TEXT, casa TEXT NOT NULL, orig TEXT NOT NULL DEFAULT '', web TEXT NOT NULL DEFAULT '', w INTEGER NOT NULL, h INTEGER NOT NULL, t INTEGER, ctx TEXT NOT NULL, vis TEXT NOT NULL, estado TEXT NOT NULL, autor TEXT NOT NULL DEFAULT '', pie TEXT NOT NULL DEFAULT '', ip TEXT NOT NULL DEFAULT '', created TEXT NOT NULL)"),
+    db.prepare("CREATE TABLE IF NOT EXISTS fotos (id TEXT PRIMARY KEY, quien TEXT, casa TEXT NOT NULL, orig TEXT NOT NULL DEFAULT '', web TEXT NOT NULL DEFAULT '', w INTEGER NOT NULL, h INTEGER NOT NULL, t INTEGER, ctx TEXT NOT NULL, vis TEXT NOT NULL, estado TEXT NOT NULL, autor TEXT NOT NULL DEFAULT '', pie TEXT NOT NULL DEFAULT '', ip TEXT NOT NULL DEFAULT '', created TEXT NOT NULL, bytes INTEGER NOT NULL DEFAULT 0)"),
     db.prepare('CREATE INDEX IF NOT EXISTS fotos_ctx ON fotos (ctx, estado, vis)'), db.prepare('CREATE INDEX IF NOT EXISTS fotos_quien ON fotos (quien)'),
     db.prepare('CREATE TABLE IF NOT EXISTS fotos_app (id INTEGER PRIMARY KEY CHECK (id = 1), enc TEXT NOT NULL, address TEXT NOT NULL, folder TEXT NOT NULL, created INTEGER NOT NULL)'),
     db.prepare('CREATE TABLE IF NOT EXISTS fotos_socios (quien TEXT PRIMARY KEY, enc TEXT NOT NULL, address TEXT NOT NULL, folder TEXT NOT NULL, webfolder TEXT NOT NULL, created INTEGER NOT NULL)'),
     db.prepare(LLAVE_TABLE),
   ]);
+  try { await db.prepare('ALTER TABLE fotos ADD COLUMN bytes INTEGER NOT NULL DEFAULT 0').run(); } catch { /* ya existe */ }
   ready.add(db);
 }
 /** Al borrar la cuenta: fuera las privadas; las públicas se quedan sin nombre. Los archivos del Drive del socio son suyos y no se tocan. */
@@ -136,14 +137,16 @@ const leer = (x) => {
   return w > 0 && h > 0 && w < 40000 && h < 40000 ? { w, h, t, vis: x.vis === 'no' ? 'no' : 'si', pie: plain(x.pie, 200) } : null;
 };
 export const ipOf = async (request) => { const ip = request.headers.get('cf-connecting-ip'); return ip ? (await sha(`rg-fotos:${ip}`)).slice(0, 24) : ''; };
-async function cabe(db, { quien, cuenta, ip }, n) {
-  const desde = iso(Date.now() - DAY);
-  const r = cuenta ? await db.prepare('SELECT COUNT(*) AS n FROM fotos WHERE quien = ? AND created > ?').bind(quien, desde).first()
-    : await db.prepare("SELECT COUNT(*) AS n FROM fotos WHERE (quien = ?1 OR (ip <> '' AND ip = ?2)) AND created > ?3").bind(quien, ip, desde).first();
-  return r.n + n <= (cuenta ? LIMITE.cuenta : LIMITE.sin);
+/** Lo que ha subido en las últimas 24 horas y lo que ocupa en su Drive lo que sigue en la guía. */
+const gasto = (db, quien) => db.prepare("SELECT COALESCE(SUM(created > ?2), 0) AS hoy, COALESCE(SUM(CASE WHEN casa = 'socio' THEN bytes ELSE 0 END), 0) AS bytes FROM fotos WHERE quien = ?1").bind(quien, iso(Date.now() - DAY)).first();
+/** El motivo por el que no cabe, o null. */
+async function tope(db, { quien, cuenta, ip, casa }, bytes) {
+  const g = cuenta ? await gasto(db, quien) : { bytes: 0, hoy: (await db.prepare("SELECT COUNT(*) AS n FROM fotos WHERE (quien = ?1 OR (ip <> '' AND ip = ?2)) AND created > ?3").bind(quien, ip, iso(Date.now() - DAY)).first()).n };
+  if (g.hoy >= (cuenta ? LIMITE.cuenta : LIMITE.sin)) return no('Has llegado al límite de fotos de hoy. Sigue mañana.', 429);
+  return casa === 'socio' && g.bytes + bytes > LIMITE.bytes ? no('Has llenado tu espacio para fotos. Quita alguna en «Mi guía» o escríbenos.', 413, 'lleno') : null;
 }
-const insertar = (db, f) => db.prepare('INSERT INTO fotos (id, quien, casa, orig, web, w, h, t, ctx, vis, estado, autor, pie, ip, created) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
-  .bind(f.id, f.quien, f.casa, f.orig || '', f.web || '', f.w, f.h, f.t, f.ctx, f.vis, f.estado, f.autor || '', f.pie, f.ip || '', iso());
+const insertar = (db, f) => db.prepare('INSERT INTO fotos (id, quien, casa, orig, web, w, h, t, ctx, vis, estado, autor, pie, ip, created, bytes) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+  .bind(f.id, f.quien, f.casa, f.orig || '', f.web || '', f.w, f.h, f.t, f.ctx, f.vis, f.estado, f.autor || '', f.pie, f.ip || '', iso(), f.bytes);
 
 async function sesion(token, origin, folder, { name, type, size, id, parte }) {
   // Con Origin, Google deja que el navegador mande el archivo a esa dirección, que vale para este archivo y nada más.
@@ -159,13 +162,14 @@ export async function abrir(db, env, { quien, who, ip, origin, club }, b) {
   if (!TIPOS.includes(b.type) || !(size > 0)) return no('Solo se admiten fotos JPG, PNG o WebP.');
   if (size > MAX_ORIGINAL || !(web > 0 && web <= MAX_WEB)) return no('Esta foto pesa demasiado.', 413);
   if (f.vis === 'no' && !who?.id) return no('Para guardar fotos solo para ti, crea una cuenta en la guía.', 401);
-  if (!await cabe(db, { quien, cuenta: !!who?.id, ip }, 1)) return no('Has llegado al límite de fotos de hoy. Sigue mañana.', 429);
+  const lleno = await tope(db, { quien, cuenta: !!who?.id, ip, casa }, size + web);
+  if (lleno) return lleno;
   const k = await llave(db, env, casa === 'app' ? 'app' : quien);
   if (!k) return casa === 'app' ? no('Ahora no se pueden subir fotos.', 503, 'off') : no('Hay que volver a conectar tu cuenta del club.', 409, 'club');
   const id = random(12), ext = b.type.split('/')[1].replace('jpeg', 'jpg'), fecha = f.t ? iso(f.t).slice(0, 10) : 'sin-fecha';
   const base = `${fecha}_${b.ctx.replace(/[^\w-]+/g, '_').slice(0, 80)}_${id.slice(0, 6)}`;
   const [orig, copia] = await Promise.all([sesion(k.token, origin, k.folder, { name: `${base}.${ext}`, type: b.type, size, id, parte: 'o' }), sesion(k.token, origin, k.webfolder, { name: `${base}_web.jpg`, type: 'image/jpeg', size: web, id, parte: 'w' })]);
-  await insertar(db, { ...f, id, quien, casa, ctx: b.ctx, estado: 'subiendo', autor: who?.name || plain(b.autor, 60), ip: who?.id ? '' : ip }).run();
+  await insertar(db, { ...f, id, quien, casa, ctx: b.ctx, estado: 'subiendo', autor: who?.name || plain(b.autor, 60), ip: who?.id ? '' : ip, bytes: size + web }).run();
   return { id, orig, web: copia };
 }
 /** Los dos archivos han llegado: se comprueba con Google que son los de esta foto antes de darla por buena. */
@@ -201,7 +205,7 @@ export async function publicas(db, ctx) {
   return { fotos: (await db.prepare("SELECT * FROM fotos WHERE ctx = ? AND estado = 'ok' AND vis = 'si' ORDER BY COALESCE(t, 0) DESC, created DESC LIMIT 300").bind(ctx).all()).results.map(vista) };
 }
 const propia = (f) => ({ ...vista(f), src: f.vis === 'si' && f.estado === 'ok' ? src(f.web) : `/api/fotos/ver/${f.id}`, ctx: f.ctx, casa: f.casa, vis: f.vis, estado: f.estado });
-export const mias = async (db, quien) => ({ fotos: (await db.prepare("SELECT * FROM fotos WHERE quien = ? AND estado <> 'subiendo' ORDER BY created DESC LIMIT 500").bind(quien).all()).results.map(propia) });
+export const mias = async (db, quien) => ({ uso: (await gasto(db, quien)).bytes, max: LIMITE.bytes, fotos: (await db.prepare("SELECT * FROM fotos WHERE quien = ? AND estado <> 'subiendo' ORDER BY created DESC LIMIT 500").bind(quien).all()).results.map(propia) });
 const mia = (db, id, quien) => db.prepare("SELECT * FROM fotos WHERE id = ? AND quien = ? AND estado <> 'subiendo'").bind(id, quien).first();
 
 export async function cambiar(db, env, { quien, who, socio }, id, b) {
@@ -241,7 +245,8 @@ export async function ver(db, env, id, { quien, equipo }) {
   const token = await deFoto(db, env, f), r = token && await drive(token, `files/${f.web}?alt=media`, { raw: true });
   return r?.ok ? new Response(r.body, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'private, max-age=3600', 'x-content-type-options': 'nosniff' } }) : null;
 }
-export const pendientes = async (db) => ({ fotos: (await db.prepare("SELECT * FROM fotos WHERE estado = 'rev' AND vis = 'si' ORDER BY created LIMIT 200").all()).results.map((f) => ({ ...vista(f), src: `/api/fotos/ver/${f.id}`, ctx: f.ctx })) });
+/** Para el equipo: las que esperan revisión y las últimas publicadas, por si hay que retirar alguna. */
+export const pendientes = async (db) => ({ ultimas: (await db.prepare("SELECT * FROM fotos WHERE estado = 'ok' AND vis = 'si' AND ctx <> 'prueba' ORDER BY created DESC LIMIT 60").all()).results.map((f) => ({ ...vista(f), ctx: f.ctx })), fotos: (await db.prepare("SELECT * FROM fotos WHERE estado = 'rev' AND vis = 'si' ORDER BY created LIMIT 200").all()).results.map((f) => ({ ...vista(f), src: `/api/fotos/ver/${f.id}`, ctx: f.ctx })) });
 export async function revisar(db, env, id, si) {
   const f = await db.prepare("SELECT * FROM fotos WHERE id = ? AND estado = 'rev'").bind(id).first();
   if (!f) return no('Esta foto ya está revisada.', 404);

@@ -1,6 +1,6 @@
 // Fotos subidas desde la guía: revisar las de quien no es socio, conectar la cuenta de Google de la guía y probar el componente.
 import { api, can, gate, sensitive } from '/admin/session.js?v=1';
-import { montarGaleria, montarSubida } from '/js/fotos.js?v=4';
+import { montarGaleria, montarSubida } from '/js/fotos.js?v=5';
 import { pedirCodigo, preparar } from '/js/fotos-drive.js?v=2';
 
 const $ = (s) => document.querySelector(s), say = (t) => { $('#msg').textContent = t; };
@@ -11,7 +11,8 @@ async function get(path, method = 'GET', body) {
   return j;
 }
 async function pendientes() {
-  const { fotos } = await get('equipo');
+  const { fotos, ultimas = [] } = await get('equipo');
+  $('#ult').innerHTML = ultimas.length ? `<ul class="fgal-list">${ultimas.map((f) => `<li><a class="fgal-pic" href="${esc(f.src)}=w2048" target="_blank" rel="noopener"><img src="${esc(f.src)}=w400-h300-c" alt="" loading="lazy" referrerpolicy="no-referrer"></a><small>${esc([f.autor || 'Sin nombre', f.ctx].join(' · '))}</small><div class="pend"><button type="button" class="btn" data-ret="${esc(f.id)}">Retirar</button></div></li>`).join('')}</ul>` : '<p>Todavía no hay ninguna.</p>';
   $('#rev').innerHTML = fotos.length ? `<ul class="fgal-list">${fotos.map((f) => `<li><a class="fgal-pic" href="${esc(f.src)}" target="_blank" rel="noopener"><img src="${esc(f.src)}" alt="" loading="lazy"></a><small>${esc([f.autor || 'Sin nombre', f.ctx].join(' · '))}</small><div class="pend"><button type="button" class="btn" data-si="${esc(f.id)}">Publicar</button><button type="button" class="btn" data-no="${esc(f.id)}">Descartar</button></div></li>`).join('')}</ul>` : '<p>No hay ninguna.</p>';
 }
 $('#rev').onclick = async (e) => {
@@ -19,6 +20,11 @@ $('#rev').onclick = async (e) => {
   if ('no' in b.dataset && !confirm('¿Descartar esta foto? Irá a la papelera de Drive.')) return;
   b.disabled = true;
   try { await get(`equipo/${b.dataset.si || b.dataset.no}`, 'PUT', { si: 'si' in b.dataset }); await pendientes(); } catch (x) { say(x.message); b.disabled = false; }
+};
+$('#ult').onclick = async (e) => {
+  const b = e.target.closest('[data-ret]'); if (!b || !confirm('¿Retirar esta foto de la guía? Si es de un socio, seguirá en su Drive, sin compartir.')) return;
+  b.disabled = true;
+  try { await get(`equipo/${b.dataset.ret}`, 'DELETE', {}); await pendientes(); } catch (x) { say(x.message); b.disabled = false; }
 };
 async function cuenta() {
   const c = await get('cuenta');

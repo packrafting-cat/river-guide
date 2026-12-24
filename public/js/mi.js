@@ -14,6 +14,7 @@ import { thank } from './gracias.js?v=1';
 import { mountDucks } from './patos.js?v=2';
 import { mountGifts, mountRiver } from './regalos.js?v=1';
 import { gotasHtml } from './gotas.js?v=3';
+import { montarGaleria } from './fotos.js?v=5';
 import { HAZARD } from './hazards.js?v=1';
 import { profileWizard } from './companion-wizard.js';
 
@@ -126,6 +127,19 @@ function bindMe() {
   });
 }
 
+/** Las fotos que ha subido: verlas todas, esconderlas o quitarlas. Sin ninguna, solo sale a los socios, que son quienes pueden subirlas. */
+const mountMyPhotos = (el, member) => new Promise((ok) => {
+  el.innerHTML = '<h2>📷 Mis fotos</h2><div data-gal></div><p class="muted" data-uso hidden></p>';
+  const peso = (n) => { const g = n >= 1e9; return `${(n / (g ? 1e9 : 1e6)).toLocaleString(document.documentElement.lang || 'es', { maximumFractionDigits: 1 })} ${g ? 'GB' : 'MB'}`; }, uso = el.querySelector('[data-uso]');
+  const sitio = (ctx) => { const id = /^tramo:(.+)/.exec(ctx || '')?.[1], s = id && index.get(id); return s ? { t: `${s.r} · ${s.s}`, href: `/?t=${encodeURIComponent(id)}` } : null; };
+  montarGaleria(el.querySelector('[data-gal]'), { mias: true, max: 6, sitio, vacio: 'Todavía no has subido ninguna. Entra en la ficha de un tramo y pulsa «Añadir fotos».', alCargar: (r) => {
+    el.hidden = !member && !r.fotos.length; uso.hidden = !r.uso;
+    if (r.uso) uso.textContent = `Ocupan ${peso(r.uso)} de ${peso(r.max)}.`;
+    ok();
+  } });
+  setTimeout(ok, 6000);
+});
+
 // El aviso de la campana lleva a /mi/#preguntas: si ya se está en esta página, no se recarga.
 addEventListener('hashchange', () => { const el = $('#preguntas'); if (location.hash === '#preguntas' && el) mountAsks(el).then(() => el.scrollIntoView({ block: 'start' })); });
 // El aviso del «¡Gracias!» estando ya en esta página: se vuelve a pintar, porque el estado ha cambiado.
@@ -163,6 +177,7 @@ async function render(giftNote = '', duckNote = '') {
     ${mine.gotas ? '<section class="mi-me" id="actividad"></section><section class="mi-me" id="regalos"></section>' : ''}
     ${mine.gotas ? '<section class="mi-me" id="compras"><h2>🛒 Compras conjuntas</h2><p>Si eres socio, puedes proponer un pedido en grupo y gestionarlo.</p><p><a class="btn" href="/compras/">Mis compras conjuntas</a></p></section>' : ''}
     ${mine.gotas ? '<section class="mi-me" id="conozco"></section>' : ''}
+    <section class="mi-me" id="mis-fotos" hidden></section>
     <section class="mi-me" id="patos" hidden></section>
     <section class="mi-me" id="rio-comun" hidden></section>
     ${meSection()}
@@ -191,6 +206,7 @@ async function render(giftNote = '', duckNote = '') {
   const parts = [mountAsks($('#preguntas'))];
   if ($('#actividad')) parts.push(mountActivity($('#actividad')));
   if ($('#conozco')) parts.push(mountPermission($('#conozco'), { index }));
+  if (account) parts.push(mountMyPhotos($('#mis-fotos'), !!account.google));
   const patos = $('#patos');
   parts.push(mountDucks(patos, { index, account, note: duckNote, reload: (t) => render('', t).then(() => $('#patos')?.scrollIntoView({ block: 'start' })) }).then(() => { patos.hidden = false; }));
   const rio = $('#rio-comun'); parts.push(mountRiver(rio).then(() => { rio.hidden = false; }));
