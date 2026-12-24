@@ -11,6 +11,7 @@ import { accountId, contributionCounts } from './accounts.js';
 import { cleanCredit } from './credits.js';
 import { indexes, mask, normalizeEmail, open, seal } from './emails.js';
 import { compose, inviteText, mailLang, sendMail } from './mail.js';
+import { autoLink, ensureLinks, linksView, setFicha } from './links.js';
 import { ensureReferences, setHonor } from './references.js';
 
 export const INVITE_DAYS = 14;
@@ -21,7 +22,7 @@ export const BATCH = 20;
 const ready = new WeakSet();
 export async function ensureMembers(db) {
   if (ready.has(db)) return;
-  await ensureReferences(db);
+  await ensureReferences(db); await ensureLinks(db);
   await db.prepare('CREATE TABLE IF NOT EXISTS socios (id TEXT PRIMARY KEY, uid TEXT, name TEXT NOT NULL, number INTEGER, lang TEXT NOT NULL, paid INTEGER NOT NULL DEFAULT 0, enc TEXT NOT NULL, idx TEXT NOT NULL UNIQUE, created INTEGER NOT NULL, sent INTEGER, expires INTEGER, accepted INTEGER)').run();
   ready.add(db);
 }
@@ -54,7 +55,10 @@ async function settle(db, env, row, uid, t, withEmail = true) {
   if (row.paid) run.push(honor(db, uid, t));
   if (row.uid && row.uid !== uid) run.push(...dropGhost(db, row.uid));
   await db.batch(run);
+  await linkFichas(db);
 }
+/** Une la cuenta a su ficha de compañero si no hay dudas. Lo demás ya vale aunque esto falle. */
+const linkFichas = (db) => autoLink(db).catch((e) => console.error('fichas:', e?.message));
 const open1 = (db, uid) => db.prepare('SELECT * FROM socios WHERE uid = ? AND accepted IS NULL').bind(uid).first();
 /** Tras guardar la passkey con su invitación. */
 export async function memberJoined(db, env, uid, t, withEmail = true) {
@@ -99,7 +103,12 @@ export async function members({ request, env, db, path: [id, action], body, noti
   if (!id && m === 'GET') {
     await purgeMembers(db, t);
     const { results } = await db.prepare('SELECT s.*, EXISTS (SELECT 1 FROM auth_invites i WHERE i.user_id = s.uid AND i.shared = 1 AND i.used IS NULL AND i.expires > ?) AS shared FROM socios s ORDER BY number IS NULL, number, name').bind(t).all(), acc = results.some((r) => r.accepted) ? await accountsOf(db) : {};
-    return { data: { people: await Promise.all(results.map(async (r) => ({ ...await view(env, r, t), account: (r.accepted && acc[r.uid]) || null }))), days: INVITE_DAYS } };
+    const links = await linksView(db);
+    const people = await Promise.all(results.map(async (r) => {
+      const account = (r.accepted && acc[r.uid]) || null, ficha = account && links.of(r.uid);
+      return { ...await view(env, r, t), account, ficha, maybe: ficha ? [] : links.hits(r.name) }; // maybe: fichas libres con su nombre
+    }));
+    return { data: { people, fichas: links.fichas, others: links.others, days: INVITE_DAYS } };
   }
   if (!id && m === 'POST') {
     const list = Array.isArray(body.people) ? body.people : [];
@@ -127,9 +136,14 @@ export async function members({ request, env, db, path: [id, action], body, noti
         if (uid && g.paid) run.push(honor(db, uid, t));
         out.push({ name: g.name, result: uid ? 'account' : 'added' });
       }
-      if (run.length) await db.batch(run);
+      if (run.length) { await db.batch(run); await linkFichas(db); }
     }
     return { data: { results: out }, status: 201 };
+  }
+  if (id === 'enlace' && m === 'PUT') {
+    if (!action || !(body.companion === null || typeof body.companion === 'string')) return no('Elige una ficha.');
+    const r = await setFicha(db, action, body.companion);
+    return r.error ? r : { data: r };
   }
   const row = id && await db.prepare('SELECT * FROM socios WHERE id = ?').bind(id).first();
   if (!row) return no('Esa persona ya no está en la lista.', 404);

@@ -1,7 +1,7 @@
 // Barra de arriba de /admin/: lo principal del menú público, en versión reducida, y el menú de la cuenta.
 // Va en un shadow root porque cada página de administración tiene sus propios estilos para header, a y button.
 // La monta session.js; el hueco #rg-barra viene en el HTML para que la página no salte al cargar.
-import { MORE, photo } from '/js/cabecera.js?v=2';
+import { MORE, photo } from '/js/cabecera.js?v=3';
 import { initials } from '/js/cabecera-modelo.js';
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };

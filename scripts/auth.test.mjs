@@ -11,7 +11,8 @@ import { schema as pushSchema } from '../functions/_lib/push.js';
 import { relyingParty } from '../functions/_lib/webauthn.js';
 import { CAPS, compose, inviteText, sendMail } from '../functions/_lib/mail.js';
 import { purgeMembers } from '../functions/_lib/members.js';
-import { companionOf, groupOf } from '../public/admin/socios/cuentas.js';
+import { groupOf, unlinked } from '../public/admin/socios/cuentas.js';
+import { fichasFor } from '../public/js/nombres-ficha.js';
 import { readMembers } from '../public/admin/socios/leer.js';
 import { indexes, normalizeEmail, open as openEmail, seal } from '../functions/_lib/emails.js';
 
@@ -700,10 +701,44 @@ test('socios: el enlace para WhatsApp no gasta emails, convive con el del email 
   assert.equal((await b('register/join', 'POST', { invite: w })).s, 200); assert.equal((await b('me')).j.account.email, null); assert.equal(await ok(sent.at(-1).code), false);
   for (const x of ['es', 'en', 'ca', 'fr', 'it']) assert.match(inviteText(x, 'https://x/', 'Eva'), /Eva[\s\S]*\n\nhttps:\/\/x\/\n\n/);
 });
-test('socios: la ficha de compañero solo se une por nombre completo y único', () => {
-  const list = [{ id: 'eva', name: 'Eva Mar Soler' }, { id: 'leo', name: 'Leo' }, { id: 'a1', name: 'Ana Río' }, { id: 'a2', name: 'Ana Rio' }], id = (...x) => companionOf(...x, list)?.id ?? null;
-  assert.equal(id('EVA  mar Soler', 'Evita'), 'eva'); assert.equal(id('Otra Persona', 'Eva Mar Soler'), 'eva');
-  assert.equal(id('Leo', 'Leo'), null); assert.equal(id('Ana Río', 'Ana'), null); assert.equal(id('Nadie Más', undefined), null);
+// ------------------------------------------------------------------ enlace entre cuenta y ficha de compañero
+const sheet = (env, companions, comp = {}) => { for (const [k, v] of Object.entries({ data: { companions }, decisions: { comp } })) env.DB.sql.prepare('INSERT OR REPLACE INTO companions_admin VALUES (?, ?, ?)').run(k, JSON.stringify(v), ''); };
+const F = (id, name, more = {}) => ({ id, name, publish: true, ...more });
+test('fichas: nombre de pila y un apellido por lo menos; ni un nombre suelto ni otra persona', () => {
+  const list = [F('eva', 'Eva Mar'), F('leo', 'Leo'), F('ana', 'Ana R.'), F('pep', 'Pep', { variants: ['José Río'] }), F('mar', 'Mar Soler')], id = (n) => fichasFor(n, list).map((x) => x.id).join();
+  assert.equal(id('EVA  mar Soler'), 'eva'); assert.equal(id('José Río Mas'), 'pep'); assert.equal(id('Eva Soler'), '');
+  assert.equal(id('Leo Mar'), ''); assert.equal(id('Ana Ruiz'), ''); assert.equal(id(''), '');
+});
+test('fichas: al aceptar se enlaza sola si no hay dudas; si las hay, decide el equipo', async (t) => {
+  const sent = mailbox(t), env = mailSite(), { go } = await person(env, 'owner');
+  sheet(env, [F('eva-mar', 'Eva Mar'), F('luis-vila', 'Luis Vila'), F('oculta', 'Pau Mas', { publish: false })]);
+  const add = [eva, { ...eva, name: 'Luis Vila Pons', email: 'l1@example.com' }, { ...eva, name: 'Luis Vila Roca', email: 'l2@example.com' }, { ...eva, name: 'Pau Mas Gil', email: 'p@example.com' }];
+  await go('socios', 'POST', { people: add });
+  const list = async () => (await go('socios')).j, one = async (n) => (await list()).people.find((p) => p.name.startsWith(n));
+  assert.equal((await one('Eva')).maybe[0].id, 'eva-mar', 'antes de aceptar ya se sabe cuál será');
+  const codes = {}; for (const n of ['Eva', 'Luis Vila P', 'Pau']) { await go(`socios/${(await one(n)).id}/send`, 'POST', {}); codes[n] = sent.at(-1).code; }
+  const e = await accept(env, codes.Eva), l = await accept(env, codes['Luis Vila P']), p = await accept(env, codes.Pau);
+  assert.deepEqual([(await one('Eva')).ficha.id, (await one('Eva')).ficha.how], ['eva-mar', 'auto']);
+  assert.equal((await e.go('me')).j.account.ficha, 'eva-mar');
+  assert.equal((await one('Luis Vila P')).ficha, null, 'dos socios llevan a la misma ficha'); assert.equal((await l.go('me')).j.account.ficha, null);
+  assert.equal((await one('Pau')).ficha.public, false); assert.equal((await p.go('me')).j.account.ficha, null, 'una ficha sin publicar no sale del panel');
+  // A mano: una ficha no puede ser de dos cuentas; quitarla vale para siempre.
+  const uid = async (n) => (await one(n)).account.id, put = async (n, companion, as = go) => (await as(`socios/enlace/${await uid(n)}`, 'PUT', { companion })).s;
+  assert.equal(await put('Luis Vila P', 'eva-mar'), 409); assert.equal(await put('Luis Vila P', 'inventada'), 404); assert.equal(await put('Luis Vila P', 'luis-vila', e.go), 403);
+  assert.equal(await put('Luis Vila P', 'luis-vila'), 200); assert.equal((await l.go('me')).j.account.ficha, 'luis-vila');
+  assert.equal(await put('Eva', null), 200); assert.deepEqual((await one('Eva')).ficha, { off: true }); assert.equal((await e.go('me')).j.account.ficha, null);
+  // Al fusionar fichas, el enlace pasa a la que queda; retirada en el panel, deja de salir.
+  sheet(env, [F('luis-vila', 'Luis Vila'), F('luis-v', 'Luis V. Pons')], { 'luis-vila': { mergeInto: 'luis-v' } });
+  assert.equal((await one('Luis Vila P')).ficha.id, 'luis-v'); assert.equal((await l.go('me')).j.account.ficha, 'luis-v');
+  sheet(env, [F('luis-v', 'Luis V. Pons')], { 'luis-v': { publish: false } }); assert.equal((await l.go('me')).j.account.ficha, null);
+  await l.go('account', 'DELETE'); assert.equal(count(env, "account_fichas WHERE companion = 'luis-v'"), 0, 'al borrar la cuenta se va el enlace');
+});
+test('fichas: el nombre que alguien escribe al abrir su cuenta no enlaza nada; se propone aparte', async () => {
+  const env = mailSite(), { go } = await person(env, 'owner'); sheet(env, [F('eva-mar', 'Eva Mar')]);
+  const b = browser(env); await join(b, await device(), 'Eva Mar');
+  const u = (await go('socios')).j.others.find((x) => x.name === 'Eva Mar');
+  assert.equal(u.ficha, null); assert.deepEqual(u.maybe.map((x) => x.id), ['eva-mar']); assert.equal((await b('me')).j.account.ficha, null);
+  assert.ok(unlinked({ account: {}, ficha: null }) && !unlinked({ account: {}, ficha: { off: true } }) && !unlinked({ account: null }));
   assert.equal(groupOf({ state: 'sent', sent: 1 }), 'sent');
 });
 test('socios: lo pegado de la hoja se queda en nombre, email, número y pago', () => {

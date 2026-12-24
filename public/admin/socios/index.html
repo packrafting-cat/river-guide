@@ -44,8 +44,12 @@
     a { color: #0d5f82; }
     .who { display: flex; align-items: center; gap: 10px; }
     .face { width: 44px; height: 44px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #0d4f6c; color: #fff; font-size: 15px; font-weight: 700; object-fit: cover; }
-    .links { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 0; font-size: 15px; } .links a { display: inline-flex; align-items: center; min-height: 44px; }
     .live { border-left-color: #237046; }
+    .ficha { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 4px 0 0; } .ficha > span { flex: 1 1 160px; } .ficha small { color: #52626c; white-space: nowrap; }
+    .is-off > span { color: #8a5a00; font-weight: 600; } .is-off:has(.ok) > span { flex-basis: 100%; }
+    .other + .other { border-top: 1px solid #e3ebef; margin-top: 8px; padding-top: 8px; }
+    .acts .btn { padding-inline: 11px; }
+    .picks { max-height: 46dvh; overflow: auto; margin: 10px 0; } .picks button { width: 100%; justify-content: space-between; gap: 10px; background: none; border-bottom: 1px solid #e3ebef; border-radius: 0; text-align: left; } .picks b { font-weight: 500; } .picks small { color: #52626c; }
   </style>
 </head>
 <body><div id="rg-barra" style="height:52px;background:#0b2230"></div>
@@ -65,6 +69,7 @@
     </details>
     <div class="filters" id="filters"></div>
     <div id="list"></div>
+    <details class="box" id="others" hidden><summary></summary><p class="meta">El nombre lo ha escrito cada persona: comprueba que es ella antes de enlazar.</p><div id="othersList"></div></details>
   </main>
   <div class="bar" id="bar" hidden><button type="button" class="ok" id="go"></button></div>
   <dialog id="mail" aria-labelledby="mailT"><h2 id="mailT"></h2><dl><dt>Para</dt><dd id="mTo"></dd><dt>Asunto</dt><dd id="mSub"></dd></dl><iframe id="mBody" sandbox title="Vista previa del email"></iframe>
@@ -74,6 +79,9 @@
   <dialog id="wa" aria-labelledby="waT"><h2 id="waT"></h2><p>El enlace es solo para esta persona, sirve una vez y caduca en 14 días. No lo pegues en un grupo.</p>
     <label>Mensaje<textarea id="waText" rows="11" readonly></textarea></label><p id="waMsg" role="status" aria-live="polite"></p>
     <div class="acts"><button type="button" class="ok" id="waCopy">Copiar mensaje</button><button type="button" id="waClose">Cerrar</button></div></dialog>
-  <script type="module" src="/admin/socios/socios.js?v=3"></script>
+  <dialog id="fichas" aria-labelledby="fT"><h2 id="fT"></h2><p class="meta">Una ficha por cuenta. Enlazarla no la publica.</p>
+    <input type="search" id="fQ" placeholder="Buscar por nombre" aria-label="Buscar por nombre" autocomplete="off"><div class="picks" id="fList"></div>
+    <div class="acts"><button type="button" id="fNone">No tiene ficha</button><button type="button" id="fClose">Cerrar</button></div></dialog>
+  <script type="module" src="/admin/socios/socios.js?v=4"></script>
 </body>
 </html>

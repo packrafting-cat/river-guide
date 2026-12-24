@@ -1,6 +1,6 @@
 // Zona derecha de la cabecera: café, idioma, campana y cuenta. Sin sitio para la barra ancha, el idioma va en el menú; el café, solo en el móvil.
 // Se monta aquí porque las páginas son estáticas. Sin sesión: «Entrar». Con sesión: foto o iniciales, con su menú.
-import { getMe } from './me.js';
+import { getMe, meFromAccount } from './me.js?v=2';
 import { openPush } from './push.js?v=3';
 import { photoOf, initials, needsCheck } from './cabecera-modelo.js';
 
@@ -175,6 +175,7 @@ function apply(account) {
   const next = account?.name || '', team = account && !('staff' in account) ? staff : !!account?.staff, other = next !== name;
   write(local, STAFF, team ? '1' : null);
   if (other || team !== staff) { name = next; staff = team; const open = !!box.querySelector('[aria-expanded="true"]'); paint(); if (open && !other) box.querySelector('.acct-me')?.click(); }
+  if (!account || 'ficha' in account) meFromAccount(account?.ficha || null);
   if (other) document.dispatchEvent(new Event('rg:sesion'));
 }
 async function check() {

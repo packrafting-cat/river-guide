@@ -3,19 +3,21 @@ import { gate, sensitive } from '/admin/session.js?v=1';
 import { call } from '/js/passkey.js?v=1';
 import { readMembers } from './leer.js?v=1';
 import { initials, photoOf } from '/js/cabecera-modelo.js';
-import { companionOf, groupOf } from './cuentas.js?v=1';
+import { groupOf, unlinked } from './cuentas.js?v=2';
+import { nameWords } from '/js/nombres-ficha.js?v=1';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const day = (t) => new Date(t * 1000).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
 const say = (t) => { $('#msg').textContent = t; };
 const LANGS = { es: 'Castellano', ca: 'Catalán', en: 'Inglés', fr: 'Francés', it: 'Italiano' };
-const STATE = { new: 'Sin invitar', sent: 'Invitados', expired: 'Caducadas', joined: 'Han aceptado', had: 'Ya tenían cuenta' };
+const STATE = { new: 'Sin invitar', sent: 'Invitados', expired: 'Caducadas', joined: 'Han aceptado', had: 'Ya tenían cuenta', link: 'Sin ficha enlazada' };
+const inGroup = (p, k) => (k === 'link' ? unlinked(p) : groupOf(p) === k);
 const RESULT = { exists: 'ya estaba en la lista', repeated: 'email repetido', email: 'email mal escrito', name: 'nombre no válido' };
-let people = [], show = '', picked = new Set(), read = { people: [], skipped: [] }, queue = [], at = 0, busy = false, roster = [], photos = {}, asked = false;
+let people = [], show = '', picked = new Set(), read = { people: [], skipped: [] }, queue = [], at = 0, busy = false, roster = [], photos = {}, asked = false, fichas = [], others = [];
 
 async function load() {
-  people = (await call('socios')).people;
+  ({ people, fichas = [], others = [] } = await call('socios'));
   picked = new Set([...picked].filter((id) => people.some((p) => p.id === id && p.state !== 'accepted')));
   paint();
   if (!asked && people.some((p) => p.account)) { // fotos y fichas públicas: si fallan, quedan las iniciales
@@ -28,31 +30,43 @@ async function load() {
 /** Cuenta de quien ya la tiene: foto o iniciales, enlaces y lo que se sabe de ella. */
 function account(p) {
   const a = p.account;
-  if (!a) return { face: '', html: '' };
-  const c = companionOf(p.name, a.name, roster), url = c && photoOf(c.id, roster, photos);
+  if (!a) return { face: '', html: '', link: '' };
+  const c = p.ficha?.id ? p.ficha : null, url = c && photoOf(c.id, roster, photos);
   const facts = [a.name !== p.name && `En la guía: ${a.name}`, a.team && 'Equipo', a.n ? `${a.n} ${a.n === 1 ? 'aportación' : 'aportaciones'}` : 'Sin aportaciones', a.email ? 'Con email de recuperación' : 'Sin email de recuperación', p.paid && !a.member && 'Sin la marca de socio'].filter(Boolean);
   return {
     face: url ? `<img class="face" src="${esc(url)}" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer">` : `<span class="face" aria-hidden="true">${esc(initials(a.name))}</span>`,
-    html: `<p class="meta">${esc(facts.join(' · '))}</p><p class="links"><a href="/admin/accesos/#cuenta=${encodeURIComponent(a.id)}">Ver su cuenta</a>${c ? `<a href="/companeros/${esc(c.id)}/">Ficha de compañero: ${esc(c.name)}</a>` : ''}</p>`,
+    html: `<p class="meta">${esc(facts.join(' · '))}</p>${fichaLine(p, a.id, p.name)}`,
+    link: `<a class="btn" href="/admin/accesos/#cuenta=${encodeURIComponent(a.id)}" aria-label="Ver la cuenta de ${esc(p.name)}">Cuenta</a>`,
   };
+}
+/** Con qué ficha está enlazada una cuenta, o las que pueden ser la suya. */
+function fichaLine(p, uid, name) {
+  const f = p.ficha, pick = (t) => `<button type="button" data-choose="${esc(uid)}" data-name="${esc(name)}">${t}</button>`;
+  if (f?.off) return `<div class="ficha"><span>Sin ficha de compañero</span>${pick('Elegir ficha')}</div>`;
+  if (f && !f.gone) return `<div class="ficha is-on"><span>✓ Ficha: ${f.public ? `<a href="/companeros/${encodeURIComponent(f.id)}/">${esc(f.name)}</a>` : `<b>${esc(f.name)}</b> <small>sin publicar</small>`}</span>${pick('Cambiar')}</div>`;
+  return `<div class="ficha is-off"><span>${f ? 'Su ficha ya no existe' : 'Sin ficha enlazada'}${p.maybe.length ? '. ¿Es esta?' : ''}</span>${p.maybe.map((x) => `<button type="button" class="ok" data-link="${esc(uid)}" data-ficha="${esc(x.id)}">Es ${esc(x.name)}</button>`).join('')}${pick(p.maybe.length ? 'Otra' : 'Elegir ficha')}</div>`;
 }
 const refresh = () => load().catch((e) => say(e.message));
 
 function paint() {
   const n = (s) => people.filter((p) => groupOf(p) === s).length;
-  $('#sum').textContent = people.length ? `En la lista: ${people.length}. Con cuenta: ${n('joined') + n('had')}. Pendientes de aceptar: ${n('sent')}. Caducadas: ${n('expired')}. Sin invitar: ${n('new')}.` : 'Todavía no hay nadie en la lista. Añade a los socios desde la hoja de altas.';
-  if (show && !n(show)) show = '';
-  $('#filters').innerHTML = people.length ? [['', 'Todos', people.length], ...Object.entries(STATE).map(([k, t]) => [k, t, n(k)])].filter((x) => x[2]).map(([k, t, c]) => `<button type="button" data-f="${k}" aria-pressed="${k === show}">${t} (${c})</button>`).join('') + (people.some((p) => p.state === 'new') ? '<button type="button" data-all>Marcar los que están sin invitar</button>' : '') : '';
-  $('#list').innerHTML = people.filter((p) => !show || groupOf(p) === show).sort((a, b) => (show === 'joined' ? b.accepted - a.accepted : 0)).map((p) => {
+  $('#sum').textContent = people.length ? `En la lista: ${people.length}. Con cuenta: ${n('joined') + n('had')}. Pendientes de aceptar: ${n('sent')}. Caducadas: ${n('expired')}. Sin invitar: ${n('new')}. Con ficha enlazada: ${people.filter((p) => p.ficha?.id && !p.ficha.gone).length}.` : 'Todavía no hay nadie en la lista. Añade a los socios desde la hoja de altas.';
+  const size = (k) => people.filter((p) => inGroup(p, k)).length;
+  if (show && !size(show)) show = '';
+  $('#filters').innerHTML = people.length ? [['', 'Todos', people.length], ...Object.entries(STATE).map(([k, t]) => [k, t, size(k)])].filter((x) => x[2]).map(([k, t, c]) => `<button type="button" data-f="${k}" aria-pressed="${k === show}">${t} (${c})</button>`).join('') + (people.some((p) => p.state === 'new') ? '<button type="button" data-all>Marcar los que están sin invitar</button>' : '') : '';
+  $('#list').innerHTML = people.filter((p) => !show || inGroup(p, show)).sort((a, b) => (show === 'joined' ? b.accepted - a.accepted : 0)).map((p) => {
     const acc = account(p);
     const text = { new: 'Sin invitar', sent: `Invitado el ${day(p.sent)}. Puede aceptar hasta el ${day(p.expires || 0)}`, expired: `La invitación caducó el ${day(p.expires || 0)}`, accepted: groupOf(p) === 'joined' ? `Aceptó la invitación el ${day(p.accepted || 0)}` : `Ya tenía cuenta${p.account ? ` desde el ${day(p.account.created)}` : ''}` }[p.state];
     return `<article class="item ${p.state === 'accepted' ? 'live' : p.state === 'sent' ? 'sent' : ''}" data-id="${esc(p.id)}">
       ${p.state === 'accepted' ? `<div class="who">${acc.face}<b>${esc(p.name)}</b></div>` : `<label class="tick"><input type="checkbox" data-pick${picked.has(p.id) ? ' checked' : ''}> <b>${esc(p.name)}</b></label>`}
-      <p class="meta">${p.number ? `Socio ${p.number}` : 'Sin número de socio'}${p.email ? ` · ${esc(p.email)}` : ''}</p><p class="meta">${text}</p>${acc.html}
+      <p class="meta">${p.number ? `Socio ${p.number}` : 'Sin número de socio'}${p.email ? ` · ${esc(p.email)}` : ''}</p><p class="meta">${text}${p.state !== 'accepted' && p.maybe.length === 1 ? `. Tiene ficha: ${esc(p.maybe[0].name)}` : ''}</p>${acc.html}
       <div class="acts">${p.state === 'accepted' ? '' : `<button type="button" data-see>Ver el email</button><button type="button" data-wa>Copiar para WhatsApp</button>`}<button type="button" data-paid aria-pressed="${p.paid}" class="${p.paid ? 'ok' : ''}">${p.paid ? '✓ Cuota pagada' : 'Cuota sin pagar'}</button>
       ${p.state === 'accepted' ? '' : `<select data-lang aria-label="Idioma del email de ${esc(p.name)}" style="width:auto">${Object.entries(LANGS).map(([k, t]) => `<option value="${k}"${k === p.lang ? ' selected' : ''}>${t}</option>`).join('')}</select><button type="button" data-mail>Cambiar email</button>`}
-      <button type="button" data-del>Quitar</button></div></article>`;
+      ${acc.link}<button type="button" data-del>Quitar</button></div></article>`;
   }).join('');
+  $('#others').hidden = !others.length;
+  $('#others summary').textContent = `Cuentas que no están en la lista (${others.length})`;
+  $('#othersList').innerHTML = others.map((u) => `<div class="other"><b>${esc(u.name)}</b>${fichaLine(u, u.id, u.name)}</div>`).join('');
   bar();
 }
 function bar() {
@@ -88,6 +102,25 @@ $('#list').onclick = (e) => {
   }
   if ('del' in b.dataset && confirm(p.state === 'accepted' ? `¿Quitar a ${p.name} de esta lista? Su cuenta sigue funcionando.` : `¿Quitar a ${p.name} de la lista? Si tiene una invitación, dejará de valer.`)) change(b, () => sensitive(`socios/${p.id}`, 'DELETE'), `${p.name} ya no está en la lista.`);
 };
+
+// ---------------------------------------------------------------- ficha de compañero de cada cuenta
+let forUid = '';
+const link = (b, uid, companion) => change(b, () => sensitive(`socios/enlace/${uid}`, 'PUT', { companion }), companion ? 'Ficha enlazada.' : 'Queda sin ficha.');
+document.querySelector('main').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-link], [data-choose]');
+  if (!b) return;
+  if (b.dataset.link) { link(b, b.dataset.link, b.dataset.ficha); return; }
+  forUid = b.dataset.choose; $('#fT').textContent = `Ficha de ${b.dataset.name}`; $('#fQ').value = ''; paintFichas();
+  $('#fichas').showModal();
+});
+function paintFichas() {
+  const w = nameWords($('#fQ').value), list = fichas.filter((c) => w.every((x) => nameWords(c.name).join(' ').includes(x)));
+  $('#fList').innerHTML = list.map((c) => `<button type="button" data-pickf="${esc(c.id)}"${'of' in c ? ' disabled' : ''}><b>${esc(c.name)}</b><small>${'of' in c ? `De la cuenta ${esc(c.of)}` : c.public ? '' : 'Sin publicar'}</small></button>`).join('') || '<p class="empty">No hay ninguna ficha con ese nombre.</p>';
+}
+$('#fQ').oninput = paintFichas;
+$('#fList').onclick = (e) => { const b = e.target.closest('[data-pickf]'); if (b) { $('#fichas').close(); link(b, forUid, b.dataset.pickf); } };
+$('#fNone').onclick = (e) => { $('#fichas').close(); link(e.target, forUid, null); };
+$('#fClose').onclick = () => $('#fichas').close();
 
 // ---------------------------------------------------------------- añadir
 async function add(list) {

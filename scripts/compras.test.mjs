@@ -9,6 +9,7 @@ import { ensureAuth, openSession } from '../functions/_lib/auth.js';
 import { buyTick, buyVisit } from '../functions/_lib/compras-avisos.js';
 import { mine } from '../functions/_lib/avisos.js';
 import { schema as pushSchema } from '../functions/_lib/push.js';
+import { ensureLinks } from '../functions/_lib/links.js';
 import { deleteAccount } from '../functions/_lib/accounts.js';
 import { EMAIL_TABLES } from '../functions/_lib/emails.js';
 import { productLink } from '../functions/_lib/compras-tienda.js';
@@ -459,4 +460,63 @@ test('avisos: una visita a la guía lanza los que van con reloj, sin repetirlos 
   await ana('pedido', 'POST', { qty: 1, what: 'Casco' }); later(env, 1);
   await buyVisit(db, at('12:04')); assert.equal((await bell('olga')).length, 2, 'antes de cinco minutos no se vuelve a mirar');
   await buyVisit(db, at('12:05')); assert.equal((await bell('olga')).length, 3);
+});
+
+/** La compra de site() con sesiones de cuentas; fichas: { cuenta: ficha }. */
+async function withAccounts(fichas = {}) {
+  const x = await site(), { env, go, token } = x, { sql } = env.DB;
+  await ensureLinks(env.DB); await ensureAuth(env.DB);
+  sql.prepare("INSERT OR REPLACE INTO companions_admin VALUES ('data', ?, '')").run(JSON.stringify({ companions: [['ana', 'Ana Ruiz'], ['leo', 'Leo Vila'], ['pau', 'Pau Mas'], ['mar', 'Mar Gil']].map(([id, name]) => ({ id, name, publish: true })) }));
+  const user = async (id) => {
+    sql.prepare("INSERT INTO auth_users VALUES (?, ?, 'user', 'active', 1, NULL)").run(id, id);
+    sql.prepare("INSERT INTO auth_credentials (id, user_id, rp_id, public_key, alg, created) VALUES (?, ?, 'x', 'x', -7, 1)").run(`c-${id}`, id);
+    if (fichas[id]) sql.prepare("INSERT INTO account_fichas VALUES (?, ?, 'auto', '')").run(id, fichas[id]);
+    const cookie = (await openSession(env.DB, { userId: id, credentialId: `c-${id}`, role: 'user' })).split(';')[0];
+    return (path = '', method = 'GET', body, key) => go(`p/${token}/${path}`, method, body, { cookie, origin: SITE, ...(key ? { 'x-buy-key': key } : {}) });
+  };
+  const ficha = (id, companion) => x.admin(`persona/${id}`, 'POST', { action: 'ficha', companion }), row = async (name) => (await x.read()).people.find((p) => p.name === name);
+  return { ...x, user, ficha, row, sql };
+}
+test('con la ficha enlazada se entra sin elegir nombre, en cualquier dispositivo; no se puede coger el de otra cuenta', async () => {
+  const x = await withAccounts({ u1: 'ana', u2: 'ana2' }), u1 = await x.user('u1');
+  let { j } = await u1(); assert.deepEqual([j.me.name, j.me.status, j.me.sure], ['Ana R.', 'joined', true]);
+  assert.equal((await u1('pedido', 'POST', { qty: 1, what: 'Bolsa' })).s, 201); assert.equal((await u1()).j.items[0].mine, true);
+  assert.deepEqual((await x.as()()).j.people.find((p) => p.name === 'Ana R.').taken, true);
+  assert.equal((await x.as()('entrar', 'POST', { member: x.who.ana })).s, 409);
+  const u3 = await x.user('u3'); assert.equal((await u3()).j.me, null, 'una cuenta sin ficha tiene que elegir');
+  const { key } = (await u3('entrar', 'POST', { member: x.who.leo })).j; await u3('', 'GET', undefined, key);
+  assert.equal((await u3()).j.me.name, 'Leo V.', 'ya unida, vale sin la clave de aquel navegador'); assert.equal((await u3()).j.me.sure, undefined);
+  await x.admin(`compra/${x.id}`, 'PUT', { ...x.buy, status: 'closed' }); x.sql.exec("INSERT INTO account_fichas VALUES ('u9', 'pau', 'auto', '')"); const u9 = await x.user('u9');
+  assert.equal((await u9()).j.me, null, 'cerrada: no entra gente nueva');
+});
+test('quien entró suelto y tiene su ficha enlazada se une solo a su nombre, con sus pedidos', async () => {
+  const x = await withAccounts(), u1 = await x.user('u1');
+  x.sql.prepare("INSERT INTO buy_members (id, buy, name, status, keyhash, uid, created) VALUES (99, ?, 'ana ruiz', 'joined', 'h', 'u1', '')").run(x.id);
+  await u1('pedido', 'POST', { qty: 2, what: 'Bolsa' });
+  x.sql.exec("INSERT INTO account_fichas VALUES ('u1', 'ana', 'auto', '')");
+  const { j } = await u1(); assert.deepEqual([j.me.id, j.me.name, j.items.length, j.items[0].mine], [x.who.ana, 'Ana R.', 1, true]);
+  assert.equal((await x.read()).people.length, 3);
+});
+test('«Es esta persona»: junta las dos filas sin perder pedidos ni pago, o solo enlaza si no estaba', async () => {
+  const x = await withAccounts(), b = x.as((await x.as()('acceso', 'POST', { name: 'Anita' })).j.key), id = (await x.row('Anita')).id;
+  await x.admin(`persona/${id}`, 'POST', { action: 'approve' }); await b('pedido', 'POST', { qty: 1, what: 'Bolsa' }); await b('yo', 'PUT', { hidden: true, donate: true });
+  await x.admin(`persona/${id}`, 'POST', { action: 'pay', method: 'bizum' });
+  assert.equal((await x.ficha(id, 'nadie')).s, 400); assert.equal((await x.ficha(id, 'ana')).s, 200);
+  const { people, items } = await x.read(), ana = people.find((p) => p.companion === 'ana');
+  assert.deepEqual([people.length, ana.id, ana.name, ana.paid, ana.hidden, ana.donate, ana.linked, items[0].member], [3, x.who.ana, 'Ana Ruiz', 'bizum', 1, 1, 1, x.who.ana]);
+  assert.equal((await b()).j.me.name, 'Ana R.', 'su navegador sigue dentro');
+  // Pagos distintos: no se junta nada.
+  const c = x.as((await x.as()('acceso', 'POST', { name: 'Otra' })).j.key), other = (await x.row('Otra')).id;
+  await x.admin(`persona/${other}`, 'POST', { action: 'approve' }); await c('pedido', 'POST', { qty: 1, what: 'Remo' });
+  assert.equal((await x.ficha(other, 'ana')).s, 409); assert.equal((await x.read()).items.length, 2);
+  assert.equal((await x.ficha(other, 'mar')).s, 200); assert.equal((await x.row('Mar Gil')).companion, 'mar');
+  assert.equal((await x.ficha(other, 'leo')).s, 409, 'ya es de otra ficha');
+  await x.admin(`compra/${x.id}/gente`, 'POST', { people: [{ name: 'mar  gil' }] }); assert.equal((await x.read()).people.length, 5);
+});
+test('pedir acceso con un nombre que está libre en la lista lleva a elegirlo; proponer a quien ya entró suelto no lo repite', async () => {
+  const x = await withAccounts(), ask = (name) => x.as()('acceso', 'POST', { name });
+  const r = await ask('leo vila'); assert.equal(r.s, 409); assert.match(r.j.error, /«Leo V\.»/); assert.equal((await ask('Leo Vila Mas')).s, 409);
+  await x.enter('leo'); assert.equal((await ask('Leo Vila')).s, 201, 'ya elegido: se puede pedir'); assert.equal((await ask('Mar Gil')).s, 201);
+  await x.admin(`compra/${x.id}/gente`, 'POST', { people: [{ id: 'mar', name: 'Mar Gil' }] });
+  assert.deepEqual((await x.read()).people.filter((p) => p.name === 'Mar Gil').map((p) => [p.companion, p.status]), [['mar', 'pending']]);
 });

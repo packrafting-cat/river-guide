@@ -38,6 +38,7 @@
  *   DELETE /api/auth/socios/<id>             lo quita de la lista                                (responsable)
  *   GET    /api/auth/socios/<id>/preview     el email que recibiría, sin enviar nada             (responsable)
  *   POST   /api/auth/socios/<id>/send        le envía la invitación                              (responsable)
+ *   PUT    /api/auth/socios/enlace/<cuenta>  { companion } su ficha de compañero; null, ninguna  (responsable)
  *   POST   /api/auth/socios/<id>/link        { text, expires } mensaje con su enlace, para copiar (responsable)
  */
 import {
@@ -48,6 +49,7 @@ import { cleanCredit } from '../../_lib/credits.js';
 import { accountContents, deleteAccount, linkBrowser, publicAccounts, signupAllowed, signupOpen } from '../../_lib/accounts.js';
 import { EMAIL_TABLES, indexes, mask, normalizeEmail, open as openEmail, seal } from '../../_lib/emails.js';
 import { MAIL_TABLES, mailLang, mailReady, roomFor, sendMail, tryAllowed } from '../../_lib/mail.js';
+import { publicFichaOf } from '../../_lib/links.js';
 import { memberConfirmed, memberInvite, memberJoined, memberLink, members } from '../../_lib/members.js';
 import { notifyAdmins, schema as pushSchema } from '../../_lib/push.js';
 
@@ -443,7 +445,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
     const address = saved ? await openEmail(env, saved.enc, who.id).then(mask, () => '•••') : null; // sin su clave, al menos se puede quitar
     return json({
       user: who && who.role !== 'user' ? { id: who.id, name: who.name, role: who.role, via: who.via, devices: count, max: MAX_DEVICES } : null,
-      account: who?.id ? { name: who.name, staff: who.role !== 'user', devices: count, max: MAX_DEVICES, email: address } : null, mail, signup: signupOpen(request, env) && !!relyingParty(request, env),
+      account: who?.id ? { name: who.name, staff: who.role !== 'user', devices: count, max: MAX_DEVICES, email: address, ficha: await publicFichaOf(db, who.id) } : null, mail, signup: signupOpen(request, env) && !!relyingParty(request, env),
       areas: who ? Object.keys(AREAS).filter((a) => canRole(who.role, a)) : [],
       passkeys: !!relyingParty(request, env), site: `${mainOrigin}/admin/`,
     }, 200, renewed ? { 'set-cookie': renewed } : {});

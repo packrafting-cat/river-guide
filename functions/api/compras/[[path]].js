@@ -16,7 +16,8 @@
  *   GET y PUT …/compra/<id>        PUT con resend: true vuelve a proponer una compra no aprobada
  *   POST   …/compra/<id>/gente     { people: [{ id?, name }] }
  *   POST   …/compra/<id>/enlace    cambia el enlace: el anterior deja de funcionar
- *   POST   …/persona/<id>          { action: approve | reject | release | remove | pay | deliver, method?, on? }
+ *   POST   …/persona/<id>          { action: approve | reject | release | remove | pay | deliver | ficha, method?, on?, companion? }
+ *                                  ficha: es ese compañero; si ya estaba en la compra, se juntan las dos filas
  *   POST   …/pedido                { member, … } · PUT y DELETE …/pedido/<id>
  * Vista previa, para quien gestiona la compra, aunque sea un borrador:
  *   GET    /api/compras/vista/<id>  → { before, inside } lo que ve un invitado antes y después de decir quién es
@@ -25,10 +26,11 @@
  *   POST   …/compra/<id>/asociacion  un producto para la asociación; solo /admin/ lo añade, lo cambia o lo quita
  *   POST   …/compra/<id>/validar   { ok, note? } aprueba o no una compra propuesta
  */
+import { sameName } from '../../../public/js/nombres-ficha.js';
 import { canRole, deny, random, sha, whoami } from '../../_lib/auth.js';
 import { noteChange, tellOrganizer, tellPaid, tellStatus } from '../../_lib/compras-avisos.js';
 import { readProduct } from '../../_lib/compras-tienda.js';
-import { LIMITS, avatars, clean, companionNames, clubMember, ensureBuys, guestView, isOpen, isPayment, itemsWithRef, normalizeBuy, normalizeSupplier, organizers, saveItem, webUrl } from '../../_lib/compras.js';
+import { LIMITS, alreadyListed, avatars, clean, companionNames, clubMember, ensureBuys, fichaToAsk, guestView, isOpen, isPayment, itemsWithRef, joinFicha, memberOfAccount, normalizeBuy, normalizeSupplier, organizers, saveItem, webUrl } from '../../_lib/compras.js';
 import { CLUB } from '../../../public/js/compra-textos.js';
 import { isMember } from '../../_lib/references.js';
 import { notifyAdmins } from '../../_lib/push.js';
@@ -51,10 +53,11 @@ async function guest(request, env, db, [token, what, id], body) {
   if (!buy) return fail('Este enlace no funciona. Pide el nuevo a quien organiza la compra.', 404);
   if (buy.status === 'draft' || HELD.includes(buy.status)) return fail('Esta compra todavía no está abierta. Vuelve a probar cuando te avisen.', 403);
   const key = request.headers.get('x-buy-key') || '';
-  const me = /^[\w-]{43}$/.test(key) ? await db.prepare('SELECT * FROM buy_members WHERE buy = ? AND keyhash = ?').bind(buy.id, await sha(key)).first() : null;
+  let me = /^[\w-]{43}$/.test(key) ? await db.prepare('SELECT * FROM buy_members WHERE buy = ? AND keyhash = ?').bind(buy.id, await sha(key)).first() : null;
   const who = await whoami(request, env); // quien participa u organiza puede tener también su sesión abierta
   // La primera cuenta con la que se abre la compra queda unida a ese nombre, para avisarle.
   if (me && !me.uid && who?.id) { await db.prepare("UPDATE buy_members SET uid = ? WHERE id = ? AND COALESCE(uid, '') = ''").bind(who.id, me.id).run(); me.uid = who.id; }
+  if (who?.id) me = await memberOfAccount(db, buy, who.id, me);
   /** Lo que cambia en su pedido quien organiza no hace falta contárselo. */
   const changed = async (r, act) => { if (!r.error && who?.id !== buy.organizer) await noteChange(db, buy, me, act); return r; };
   if (m === 'GET' && !what) {
@@ -67,12 +70,14 @@ async function guest(request, env, db, [token, what, id], body) {
     const fresh = random(), hash = await sha(fresh);
     if (what === 'entrar') {
       // La condición va en el UPDATE: si dos personas eligen el mismo nombre a la vez, solo entra una.
-      const r = await db.prepare("UPDATE buy_members SET keyhash = ?, status = 'joined' WHERE id = ? AND buy = ? AND keyhash IS NULL AND status IN ('invited', 'joined') AND companion IS NOT ?").bind(hash, Number(body.member) || 0, buy.id, CLUB).run();
+      const r = await db.prepare("UPDATE buy_members SET keyhash = ?, status = 'joined' WHERE id = ? AND buy = ? AND keyhash IS NULL AND COALESCE(uid, '') = '' AND status IN ('invited', 'joined') AND companion IS NOT ?").bind(hash, Number(body.member) || 0, buy.id, CLUB).run();
       return r.meta.changes ? json({ key: fresh }) : fail('Ese nombre ya lo ha elegido otra persona. Si eres tú, avisa a quien organiza la compra para que lo libere.', 409);
     }
     const name = clean(body.name, 60);
     if (name.length < 2) return fail('Escribe tu nombre.');
-    const r = await db.prepare("INSERT INTO buy_members (buy, name, status, keyhash, created) SELECT ?1, ?2, 'pending', ?3, ?4 WHERE (SELECT COUNT(*) FROM buy_members WHERE buy = ?1 AND status = 'pending') < ?5 AND (SELECT COUNT(*) FROM buy_members WHERE buy = ?1) < ?6 RETURNING id").bind(buy.id, name, hash, new Date().toISOString(), LIMITS.pending, LIMITS.people).first();
+    const listed = await alreadyListed(db, buy, name);
+    if (listed) return fail(`Ya estás en la lista: elige «${listed}» aquí arriba.`, 409);
+    const r = await db.prepare("INSERT INTO buy_members (buy, name, status, keyhash, created, uid, companion) SELECT ?1, ?2, 'pending', ?3, ?4, ?7, ?8 WHERE (SELECT COUNT(*) FROM buy_members WHERE buy = ?1 AND status = 'pending') < ?5 AND (SELECT COUNT(*) FROM buy_members WHERE buy = ?1) < ?6 RETURNING id").bind(buy.id, name, hash, new Date().toISOString(), LIMITS.pending, LIMITS.people, who?.id || null, who?.id ? await fichaToAsk(db, buy, who.id) : null).first();
     if (!r) return fail('Hay demasiadas peticiones pendientes. Avisa a quien organiza la compra.', 429);
     await tellOrganizer(db, buy, `🛒 ${name} pide acceso`, buy.title, true);
     return json({ key: fresh }, 201);
@@ -111,7 +116,7 @@ async function manage(request, db, who, all, [kind, id, sub], body) {
       db.prepare(`SELECT b.*, s.name AS supplier_name, u.name AS organizer_name, (SELECT COUNT(*) FROM buy_members WHERE buy = b.id AND status = 'pending') AS pending, (SELECT COUNT(DISTINCT member) FROM buy_items WHERE buy = b.id) AS buyers, (SELECT COALESCE(SUM(qty), 0) FROM buy_items WHERE buy = b.id) AS units FROM buys b LEFT JOIN buy_suppliers s ON s.id = b.supplier LEFT JOIN auth_users u ON u.id = b.organizer ${all ? '' : 'WHERE b.organizer = ?'} ORDER BY b.status = 'proposed' DESC, b.id DESC`).bind(...(all ? [] : [who.id])).all(),
       all ? organizers(db) : null, all ? companionNames(db) : null, // sin ser administración, la página usa solo los compañeros publicados
     ]);
-    return json({ me: { id: who.id, name: who.name }, can: all || who.role !== 'user' || await isMember(db, who.id), suppliers: s.results, buys: b.results, ...(all ? { organizers: people, companions: names } : {}) });
+    return json({ me: { id: who.id, name: who.name }, can: all || who.role !== 'user' || await isMember(db, who.id), suppliers: s.results, buys: b.results, ...(all ? { organizers: people, companions: names.map(({ variants, public: p, ...c }) => c) } : {}) });
   }
   if (kind === 'proveedor' && all) {
     const s = normalizeSupplier(body);
@@ -128,7 +133,7 @@ async function manage(request, db, who, all, [kind, id, sub], body) {
     if (id && (!buy || !mine(buy))) return fail('No encontrada', 404);
     if (m === 'GET' && buy && !sub) {
       const [people, items, faces] = await Promise.all([
-        db.prepare("SELECT id, companion, name, status, hidden, donate, paid, paid_at, delivered_at, keyhash IS NOT NULL AS linked, created FROM buy_members WHERE buy = ? ORDER BY status = 'pending' DESC, name COLLATE NOCASE").bind(n).all(),
+        db.prepare("SELECT id, companion, name, status, hidden, donate, paid, paid_at, delivered_at, (keyhash IS NOT NULL OR COALESCE(uid, '') <> '') AS linked, created FROM buy_members WHERE buy = ? ORDER BY status = 'pending' DESC, name COLLATE NOCASE").bind(n).all(),
         shopOf(db, buy).then((web) => itemsWithRef(db, n, web)),
         avatars(db),
       ]);
@@ -181,6 +186,9 @@ async function manage(request, db, who, all, [kind, id, sub], body) {
       const list = (Array.isArray(body.people) ? body.people : []).slice(0, LIMITS.people).map((p) => ({ id: clean(p?.id, 80) || null, name: clean(p?.name, 60) })).filter((p) => p.name.length > 1 && p.id !== CLUB);
       if (!list.length) return fail('Elige al menos a una persona.');
       if ((await db.prepare('SELECT COUNT(*) AS n FROM buy_members WHERE buy = ?').bind(n).first()).n + list.length > LIMITS.people) return fail(`El máximo es de ${LIMITS.people} personas por compra.`, 409);
+      // Quien ya había entrado con ese mismo nombre, sin ficha, no se repite: se une a la suya.
+      const loose = (await db.prepare('SELECT id, name FROM buy_members WHERE buy = ? AND companion IS NULL').bind(n).all()).results;
+      for (const p of list.filter((x) => x.id)) { const same = loose.filter((x) => sameName(x.name, p.name)); if (same.length === 1) await joinFicha(db, same[0].id, p); }
       await db.batch(list.map((p) => db.prepare("INSERT OR IGNORE INTO buy_members (buy, companion, name, status, created) VALUES (?, ?, ?, 'invited', ?)").bind(n, p.id, p.name, t)));
       return json({ ok: true });
     }
@@ -198,6 +206,11 @@ async function manage(request, db, who, all, [kind, id, sub], body) {
     if (body.action === 'deliver') {
       await db.prepare('UPDATE buy_members SET delivered_at = ? WHERE id = ?').bind(body.on ? t : null, n).run();
       return json({ ok: true });
+    }
+    if (body.action === 'ficha') {
+      const f = (await companionNames(db)).find((c) => c.id === body.companion && (all || c.public));
+      if (!f || person.companion === CLUB) return fail('Elige una ficha de compañero.');
+      return done(await joinFicha(db, n, f));
     }
     const run = {
       approve: ["UPDATE buy_members SET status = 'joined' WHERE id = ? AND status IN ('pending', 'rejected')"],

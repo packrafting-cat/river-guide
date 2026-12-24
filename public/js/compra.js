@@ -35,6 +35,7 @@ const about = (b) => `<section class="bc-card"><h2>De qué va</h2><p class="bc-i
 
 const who = (d) => (d.buy.open ? `<section class="bc-card"><h2>¿Quién eres?</h2>
   <p>Elige tu nombre para ver los pedidos y añadir el tuyo. Este móvil u ordenador lo recordará.</p>
+  ${preview || document.querySelector('.acct-me') ? '' : '<p class="bc-muted">¿Tienes cuenta en la guía? <button type="button" class="btn-link" data-sign>Entra</button> y te reconoceremos en todos tus dispositivos.</p>'}
   ${d.people.length ? `<div class="bc-names">${d.people.map((p) => `<button type="button" class="btn" data-me="${p.id}"${p.taken ? ' disabled' : ''}><span>${esc(p.name)}${p.taken ? '<small>Ya elegido</small>' : ''}</span></button>`).join('')}</div>` : ''}
   <details${d.people.length ? '' : ' open'}><summary>No estoy en la lista, o mi nombre ya está elegido</summary>
     <form id="ask"><label>Tu nombre y apellido<input name="name" maxlength="60" autocomplete="name" required></label>${dataNote('compra')}<button class="btn primary">Pedir acceso</button></form></details></section>`
@@ -113,7 +114,7 @@ function inside(d) {
   ${bell(d)}
   <section class="bc-card"><h2>Tus opciones</h2><p class="bc-muted">Has entrado como <b>${esc(d.me.name)}</b></p>
     <label class="chk"><input type="checkbox" data-opt="hidden"${d.me.hidden ? ' checked' : ''}><span>No enseñar mi nombre a los demás. Quien organiza la compra sí lo verá.</span></label>
-    ${d.items.some((i) => i.mine) ? '' : `<p><button type="button" class="btn" data-leave>No soy ${esc(d.me.name)}</button></p>`}</section>`;
+    ${d.me.sure || d.items.some((i) => i.mine) ? '' : `<p><button type="button" class="btn" data-leave>No soy ${esc(d.me.name)}</button></p>`}</section>`;
 }
 
 function paint() {
@@ -204,5 +205,5 @@ async function start() {
 }
 addEventListener('hashchange', start);
 // Al entrar desde la cabecera, la compra se une a la cuenta. Con algo a medio escribir, no se repinta.
-document.addEventListener('rg:sesion', () => { if (data?.me && !preview && !$('#item [name=what]')?.value) load().catch(() => {}); });
+document.addEventListener('rg:sesion', () => { if (data && !preview && !$('#item [name=what]')?.value) load().catch(() => {}); });
 start();

@@ -13,6 +13,7 @@ import { referencesOnDelete } from './references.js';
 import { calFotosOnDelete } from './cal-fotos.js';
 import { favoritesOnDelete } from './favorites.js';
 import { activityOnDelete } from './activity.js';
+import { linksOnDelete } from './links.js';
 
 export const validCid = (v) => /^[\w-]{16,64}$/.test(String(v || ''));
 const hex = async (s) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -132,6 +133,7 @@ export async function accountContents(db, uid) {
   add(groups, 'Votos del calendario', await count('cal_votos', 'uid = ?'));
   add(kept, 'Fotos propuestas para el calendario y ya aceptadas', await count('cal_fotos', "uid = ? AND estado = 'si'"));
   add(groups, 'Fila en la lista de socios', await count('socios', 'uid = ?'));
+  add(groups, 'Enlace con su ficha de compañero (la ficha se queda)', await count('account_fichas', 'uid = ? AND companion IS NOT NULL'));
   add(kept, 'Regalos pedidos (los pendientes se cancelan)', await count('gift_orders', 'uid = ?'));
   add(kept, 'Salidas de Mamá Pato aprobadas', await count('duck_outings', "uid = ? AND status <> 'open'"));
   if (names.has('buy_members') && (await db.prepare('PRAGMA table_info(buy_members)').all()).results.some((c) => c.name === 'uid')) add(kept, 'Pedidos en compras conjuntas (siguen con el nombre que puso)', await count('buy_members', 'uid = ?'));
@@ -179,6 +181,7 @@ export async function deleteAccount(db, uid, { all = false } = {}) {
   for (const q of giftsOnDelete) if (tables.has('gift_orders')) run.push(db.prepare(q).bind(uid));
   for (const q of activityOnDelete) if (tables.has('push_gotas')) run.push(db.prepare(q).bind(uid));
   for (const q of calFotosOnDelete) if (tables.has('cal_fotos')) run.push(db.prepare(q).bind(uid));
+  for (const q of linksOnDelete) if (tables.has('account_fichas')) run.push(db.prepare(q).bind(uid));
   if (tables.has('socios')) run.push(db.prepare('DELETE FROM socios WHERE uid = ?').bind(uid));
   if (tables.has('avisos')) run.push(db.prepare('DELETE FROM avisos WHERE cid = ?').bind(id));
   if (tables.has('subs') && names.has('avisos')) run.push(db.prepare('UPDATE subs SET uid = NULL WHERE uid = ?').bind(uid));

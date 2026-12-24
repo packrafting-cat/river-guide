@@ -5,7 +5,7 @@ import { countryList } from './places.js';
 import { labels as companionLabels, publishLists } from './companion-proposals.js';
 import { cid, favorites, toggleFav, wishlist, toggleGo } from './comunidad.js?v=6';
 import { pushState, setFollow } from './push.js?v=3';
-import { getMe, setMe, descentsOf } from './me.js';
+import { getMe, setMe, meFromAccount, meIsLinked, descentsOf } from './me.js?v=2';
 import { loadAccount, mountAccount } from './cuenta.js?v=5';
 import { mountActivity } from './actividad.js?v=1';
 import { mountPermission } from './conocen.js?v=2';
@@ -96,12 +96,12 @@ function meSection() {
   return `<section class="mi-me" id="yo">
       <div class="mi-me-head">${av(cur, 72)}<div><h2>${esc(cur.name)}</h2>
         <p class="muted">${cur.socio || cur.role === 'socio' ? '🤝 Socio de Packrafting.cat · ' : ''}${cur.first ? `remando desde ${cur.first.slice(0, 4)}` : ''}${cur.last ? ` · último descenso el ${fmtDate(cur.last)}` : ''}</p>
-        <p class="mi-me-actions"><a class="btn" href="/companeros/${encodeURIComponent(cur.id)}/">Ver mi ficha pública</a> <button type="button" class="btn" data-me-wizard>✏️ ${cur.about || Object.keys(cur.links || {}).length ? 'Actualizar' : 'Completar'} mi ficha</button> <button type="button" class="btn-link" data-me-clear>No soy ${esc(cur.name.split(/\s+/)[0])}</button></p></div></div>
+        <p class="mi-me-actions"><a class="btn" href="/companeros/${encodeURIComponent(cur.id)}/">Ver mi ficha pública</a> <button type="button" class="btn" data-me-wizard>✏️ ${cur.about || Object.keys(cur.links || {}).length ? 'Actualizar' : 'Completar'} mi ficha</button> ${meIsLinked() ? '' : `<button type="button" class="btn-link" data-me-clear>No soy ${esc(cur.name.split(/\s+/)[0])}</button>`}</p></div></div>
       <dl class="mi-me-kpis">${kpis.map(([l, v]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>
       ${yDays.length ? `<p class="mi-me-year">${thisYear}: <b>${yDays.length}</b> descensos · <b>${fmtKm(yDays.reduce((t, e) => t + kmOf(e), 0))}</b> km · <b>${new Set(yDays.map((e) => plain(e.r))).size}</b> ríos</p>` : ''}
       <h3>🛶 Mi paddle log <small>${days.length}</small></h3>
       ${days.length ? years.map((y, i) => { const ds = days.filter((e) => e.d.startsWith(y)); return `<details class="mi-log"${i === 0 ? ' open' : ''}><summary><b>${y}</b> <small>${ds.length} descenso${ds.length > 1 ? 's' : ''} · ${fmtKm(ds.reduce((t, e) => t + kmOf(e), 0))} km</small></summary><ol>${ds.map(ride).join('')}</ol></details>`; }).join('') : '<p class="muted">Todavía no hay descensos con fecha a tu nombre.</p>'}
-      <p class="muted"><small>Calendario, mapa y «Lo más destacado» en <a href="/companeros/${encodeURIComponent(cur.id)}/">tu ficha</a>. ¿Falta algún descenso? <a href="/proponer/?descenso">Apórtalo aquí</a>. Lo de «quién eres» solo se guarda en este navegador.</small></p>
+      <p class="muted"><small>Calendario, mapa y «Lo más destacado» en <a href="/companeros/${encodeURIComponent(cur.id)}/">tu ficha</a>. ¿Falta algún descenso? <a href="/proponer/?descenso">Apórtalo aquí</a>.${meIsLinked() ? ' Tu cuenta está enlazada con esta ficha. Si no es la tuya, <a href="mailto:info@packrafting.cat">escríbenos</a>.' : ' Lo de «quién eres» solo se guarda en este navegador.'}</small></p>
     </section>`;
 }
 
@@ -130,6 +130,7 @@ addEventListener('hashchange', () => { const el = $('#preguntas'); if (location.
 let goTo = /^#[a-z-]+$/.test(location.hash) ? location.hash.slice(1) : '';
 async function render(giftNote = '', duckNote = '') {
   const account = await loadAccount();
+  if (account) meFromAccount(account.ficha || null);
   const favs = [...favorites()], gos = [...wishlist()];
   const [mine, st] = await Promise.all([
     fetch(`/api/community/mine?cid=${encodeURIComponent(cid())}`).then((r) => r.json()).catch(() => ({ ratings: [], votes: [], corrections: [] })),

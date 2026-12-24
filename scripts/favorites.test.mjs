@@ -188,3 +188,16 @@ test('al entrar se abre una categoría pendiente: antes las vacías que las que 
   assert.equal(nextCat({ ...all, paisaje: ['a', 'b'] }), 'paisaje');
   assert.equal(nextCat(all), 'rio');
 });
+
+test('con la cuenta enlazada a su ficha, el top 5 sale sin pedirlo; quitado, no vuelve', async () => {
+  const { go, com, sql, env } = await site('ana', 'leo'), { ensureLinks } = await import('../functions/_lib/links.js');
+  await ensureLinks(env.DB); sql.exec("INSERT INTO account_fichas VALUES ('ana', 'ana-rio', 'auto', '')");
+  await go('mios', 'ana', 'PUT', { cat: 'rio', items: ['ara'] });
+  assert.equal((await go('ficha/ana-rio')).j.picks, null, 'sin ficha pública no sale');
+  sql.prepare("INSERT INTO companions_admin VALUES ('data', ?, '')").run(JSON.stringify({ companions: [{ id: 'ana-rio', name: 'Ana Río', publish: true }] }));
+  assert.deepEqual((await go('ficha/ana-rio')).j.picks, { rio: ['ara'] }); assert.deepEqual((await go('mios', 'ana')).j.profile, { companion: 'ana-rio', status: 'ok' });
+  await com('companion-proposal', 'leo', 'POST', { id: 'ana-rio', kind: 'top5', permission: true, cid: 'x'.repeat(20) });
+  const { id } = sql.prepare("SELECT id FROM companion_proposals WHERE cid = 'u:leo'").get();
+  assert.equal((await com(`admin/companion/${id}`, 'admin', 'POST', { status: 'done' })).s, 409, 'esa ficha es de otra cuenta');
+  await go('ficha', 'ana', 'DELETE'); assert.equal((await go('ficha/ana-rio')).j.picks, null); assert.equal((await go('mios', 'ana')).j.profile, null);
+});

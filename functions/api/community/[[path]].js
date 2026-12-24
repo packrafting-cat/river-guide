@@ -30,6 +30,7 @@
  * resumida para limitar abusos y se borra antes de 7 días (_lib/limpieza.js). El email de una corrección es opcional y
  * solo lo ve el administrador.
  */
+import { autoLink, ownerOf } from '../../_lib/links.js';
 import { noticePreference, notifyCommunityAccepted } from '../../_lib/community-notices.js';
 import { cleanCredit, creditColumn, creditKinds, setCredit, tramoCredits } from '../../_lib/credits.js';
 import { notifyAdmins } from '../../_lib/push.js';
@@ -320,6 +321,7 @@ async function moderateCompanion(request,env,db,id) {
   const decisions=await db.prepare("SELECT body FROM companions_admin WHERE key='decisions'").first();
   const decision=decisions?JSON.parse(decisions.body).comp?.[proposal.companion]:null;
   if(decision?.publish===false||decision?.deleted||decision?.mergeInto)return json({error:'La ficha tiene una retirada o fusión pendiente en el panel.'},409);
+  if(isTop){const own=await ownerOf(db,proposal.companion);if(own&&`u:${own}`!==proposal.cid)return json({error:'Esa ficha ya está enlazada con otra cuenta. Míralo en /admin/socios/.'},409);}
   const key=(isTop?'top5:':isLists?'lists:':'photo:')+proposal.companion;
   const prev=await db.prepare('SELECT body FROM companions_admin WHERE key=?').bind(key).first();
   const current=prev?JSON.parse(prev.body):{};
@@ -333,6 +335,7 @@ async function moderateCompanion(request,env,db,id) {
     db.prepare("UPDATE companion_proposals SET status='done',updated=? WHERE id=? AND status='open' AND EXISTS (SELECT 1 FROM companions_admin WHERE key=? AND body=?)").bind(updated,id,key,desired)
   ]);
   if(!result[1]?.meta?.changes)return json({error:'La selección cambió mientras revisabas. Recarga e inténtalo de nuevo.'},409);
+  if(isTop)await autoLink(db).catch(e=>console.error('fichas:',e?.message)); // comprobada una vez, queda enlazada para todo
   return json({ok:true, notification:await notifyCommunityAccepted(db,proposal.cid,'companion')});
 }
 

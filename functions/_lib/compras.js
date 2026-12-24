@@ -3,7 +3,8 @@
  *
  * El enlace de una compra lo puede abrir cualquiera que lo tenga, así que hasta decir quién eres solo se ven la
  * presentación y los nombres abreviados. El primer navegador que elige un nombre se lo queda (se guarda la huella de su
- * clave); solo quien organiza puede liberarlo. Los teléfonos y las notas de proveedores no salen nunca de /admin/.
+ * clave); solo quien organiza puede liberarlo. Quien entra con su cuenta no tiene que elegir si esa cuenta ya está en la
+ * compra o tiene su ficha enlazada (links.js), y vale en todos sus dispositivos. Elegir un nombre aquí no enlaza la cuenta. Los teléfonos y las notas de proveedores no salen nunca de /admin/.
  *
  * Cada compra tiene una cuenta organizadora, que gestiona solo la suya. Los socios pueden proponer compras: no se abren
  * hasta que las valida quien administra. Lo que ha pagado cada persona solo lo ven ella y quien gestiona la compra.
@@ -14,6 +15,8 @@ import { ensureAuth, random } from './auth.js';
 import { reference } from './compras-tienda.js';
 import { publicPhotoSelections } from './companion-photos.js';
 import { ensureReferences } from './references.js';
+import { fichaOf } from './links.js';
+import { fichasFor, nameWords, sameName } from '../../public/js/nombres-ficha.js';
 import { CLUB, CLUB_NAME, PAYMENTS, STATUS, HIDDEN, accounts, cents, discountText, introFor, shippingText } from '../../public/js/compra-textos.js';
 
 export const LIMITS = { people: 200, pending: 30, items: 40 };
@@ -135,13 +138,13 @@ export function shortNames(people) {
 export async function guestView(db, buy, me, manage = '') {
   const supplier = await db.prepare('SELECT name, web FROM buy_suppliers WHERE id = ?').bind(buy.supplier).first();
   const organizer = (await db.prepare('SELECT name FROM auth_users WHERE id = ?').bind(buy.organizer).first())?.name || 'Packrafting.cat';
-  const people = (await db.prepare("SELECT id, companion, name, status, hidden, donate, paid, keyhash FROM buy_members WHERE buy = ? AND status IN ('invited', 'joined') ORDER BY name COLLATE NOCASE").bind(buy.id).all()).results;
+  const people = (await db.prepare("SELECT id, companion, name, status, hidden, donate, paid, keyhash, uid FROM buy_members WHERE buy = ? AND status IN ('invited', 'joined') ORDER BY name COLLATE NOCASE").bind(buy.id).all()).results;
   const names = shortNames(people), hidden = new Set(people.filter((p) => p.hidden).map((p) => p.id));
   const out = {
     buy: { title: buy.title, intro: buy.intro, status: buy.status, open: isOpen(buy), deadline: buy.deadline, shipping: shippingText(buy), discount: discountText(buy), supplier, organizer, ...(me?.status === 'joined' ? { payinfo: buy.payinfo } : {}) },
-    me: me && { id: me.id, name: names[me.id] || me.name, status: me.status, hidden: !!me.hidden, donate: !!me.donate, account: !!me.uid, ...(me.status === 'joined' ? { paid: me.paid, delivered: me.delivered_at } : {}) },
+    me: me && { id: me.id, name: names[me.id] || me.name, status: me.status, hidden: !!me.hidden, donate: !!me.donate, account: !!me.uid, ...(me.sure ? { sure: true } : {}), ...(me.status === 'joined' ? { paid: me.paid, delivered: me.delivered_at } : {}) },
   };
-  if (me?.status !== 'joined') return { ...out, people: people.filter((p) => p.companion !== CLUB).map((p) => ({ id: p.id, name: names[p.id], taken: !!p.keyhash })) };
+  if (me?.status !== 'joined') return { ...out, people: people.filter((p) => p.companion !== CLUB).map((p) => ({ id: p.id, name: names[p.id], taken: !!(p.keyhash || p.uid) })) };
   const { results } = await db.prepare('SELECT id, member, qty, what, variant, url, note, price FROM buy_items WHERE buy = ? ORDER BY (SELECT MIN(f.id) FROM buy_items f WHERE f.buy = buy_items.buy AND f.member = buy_items.member), id').bind(buy.id).all();
   const paid = Object.fromEntries(people.map((p) => [p.id, p.paid]));
   const club = people.find((p) => p.companion === CLUB)?.id, faces = await avatars(db), face = Object.fromEntries(people.map((p) => [p.id, faces[p.companion] || '']));
@@ -170,6 +173,65 @@ export async function itemsWithRef(db, buy, shop) {
 export async function clubMember(db, buy) {
   await db.prepare("INSERT OR IGNORE INTO buy_members (buy, companion, name, status, created) VALUES (?, ?, ?, 'joined', ?)").bind(buy, CLUB, CLUB_NAME, new Date().toISOString()).run();
   return (await db.prepare('SELECT id FROM buy_members WHERE buy = ? AND companion = ?').bind(buy, CLUB).first()).id;
+}
+
+/**
+ * Une una persona de la compra a su ficha de compañero. Si la ficha ya estaba en la compra, junta las dos filas: pedidos, pago,
+ * entrega y con qué entró; quien estaba pidiendo acceso entra, porque ya estaba invitado. No junta nada si se perdería información. → { ok, id } o { error, status }
+ */
+export async function joinFicha(db, id, ficha) {
+  const no = (error, status = 409) => ({ error, status });
+  const from = await db.prepare('SELECT * FROM buy_members WHERE id = ?').bind(id).first();
+  if (!from) return no('Esa persona ya no está en la compra.', 404);
+  if (from.companion) return from.companion === ficha.id ? { ok: true, id } : no('Esta persona ya está unida a otra ficha.');
+  const to = await db.prepare('SELECT * FROM buy_members WHERE buy = ? AND companion = ?').bind(from.buy, ficha.id).first();
+  if (!to) {
+    const r = await db.prepare('UPDATE OR IGNORE buy_members SET companion = ?, name = ? WHERE id = ? AND companion IS NULL').bind(ficha.id, ficha.name, id).run();
+    return r.meta.changes ? { ok: true, id } : no('Alguien lo ha cambiado a la vez. Recarga la página.');
+  }
+  if (from.uid && to.uid && from.uid !== to.uid) return no(`«${from.name}» y «${to.name}» han entrado con cuentas distintas: comprueba antes quién es cada una.`);
+  const has = async (x) => !!await db.prepare('SELECT 1 AS x FROM buy_items WHERE member = ? LIMIT 1').bind(x.id).first();
+  const real = []; for (const x of [to, from]) if (x.paid || await has(x)) real.push(x); // solo cuenta el pago de quien ha pedido o pagado
+  if (new Set(real.map((x) => x.paid || '')).size > 1) return no('Las dos filas tienen pagos distintos. Déjalas igual y vuelve a unirlas.');
+  const given = real.length && real.every((x) => x.delivered_at) ? real.map((x) => x.delivered_at).sort().at(-1) : null;
+  await db.batch([
+    db.prepare('UPDATE buy_items SET member = ? WHERE member = ?').bind(to.id, id),
+    db.prepare('DELETE FROM buy_members WHERE id = ?').bind(id),
+    db.prepare('UPDATE buy_members SET status = ?, keyhash = ?, uid = ?, hidden = ?, donate = ?, paid = ?, paid_at = ?, delivered_at = ? WHERE id = ?')
+      .bind(from.status === 'joined' || to.status === 'joined' || from.keyhash || from.uid ? 'joined' : to.status, from.keyhash || to.keyhash, from.uid || to.uid || null, from.hidden || to.hidden ? 1 : 0, from.donate || to.donate ? 1 : 0,
+        real[0]?.paid || '', real.map((x) => x.paid_at).filter(Boolean).sort()[0] || null, given, to.id),
+  ]);
+  return { ok: true, id: to.id };
+}
+
+const nameOfFicha = async (db, id) => (await companionNames(db)).find((c) => c.id === id) || null;
+/** Quién es en esta compra la cuenta que ha entrado. me: lo que dice la clave de su navegador, que va primero. → fila o null */
+export async function memberOfAccount(db, buy, uid, me) {
+  const read = (cond, ...v) => db.prepare(`SELECT * FROM buy_members WHERE buy = ? AND ${cond}`).bind(buy.id, ...v).first(), ficha = await fichaOf(db, uid);
+  if (!me) me = await read('uid = ? ORDER BY companion IS NULL LIMIT 1', uid);
+  if (me) {
+    // Entró sin estar unida a nadie, y ahora se sabe quién es: se une sola, si no hay nada que decidir.
+    if (ficha && !me.companion && me.uid === uid && me.status === 'joined') {
+      const f = await nameOfFicha(db, ficha), r = f && await joinFicha(db, me.id, f);
+      if (r?.ok) me = await read('id = ?', r.id);
+    }
+  } else if (ficha) {
+    // Su nombre está en la lista: entra con él, aunque ya lo eligiera antes sin cuenta. Con la compra cerrada, solo si ya participaba.
+    const r = await db.prepare(`UPDATE buy_members SET uid = ?1, status = 'joined' WHERE buy = ?2 AND companion = ?3 AND COALESCE(uid, '') = '' AND status IN ('invited', 'joined')${isOpen(buy) ? '' : ' AND (keyhash IS NOT NULL OR EXISTS (SELECT 1 FROM buy_items i WHERE i.member = buy_members.id))'}`).bind(uid, buy.id, ficha).run();
+    if (r.meta.changes) me = await read('uid = ?', uid);
+  }
+  return me ? { ...me, sure: !!ficha && me.companion === ficha } : null;
+}
+/** Ficha con la que pide acceso una cuenta enlazada, si no está ya en la compra. */
+export async function fichaToAsk(db, buy, uid) {
+  const id = await fichaOf(db, uid);
+  return id && !await db.prepare('SELECT 1 AS x FROM buy_members WHERE buy = ? AND companion = ?').bind(buy.id, id).first() ? id : null;
+}
+/** ¿El nombre de quien pide acceso ya está en la lista, sin elegir? → nombre abreviado o '' */
+export async function alreadyListed(db, buy, name) {
+  const { results } = await db.prepare("SELECT id, companion, name, status, keyhash, uid FROM buy_members WHERE buy = ? AND status IN ('invited', 'joined')").bind(buy.id).all();
+  const free = results.filter((p) => !p.keyhash && !p.uid && p.companion !== CLUB), hits = nameWords(name).length > 1 ? fichasFor(name, free).concat(free.filter((p) => sameName(p.name, name))) : [];
+  return new Set(hits).size === 1 ? shortNames(results)[hits[0].id] : '';
 }
 
 /** Añade o cambia un pedido. member: de quién es. */
@@ -205,5 +267,5 @@ export async function companionNames(db) {
   const [data, dec] = await Promise.all([stored(db, 'data'), stored(db, 'decisions')]), all = new Map();
   for (const c of data.companions || []) all.set(c.id, c);
   for (const [id, c] of Object.entries(dec.comp || {})) all.set(id, { ...(all.get(id) || { id }), ...c });
-  return [...all.values()].filter((c) => c.id && c.name && !c.mergeInto && !c.deleted).map((c) => ({ id: c.id, name: c.name })).sort((a, b) => a.name.localeCompare(b.name, 'es'));
+  return [...all.values()].filter((c) => c.id && c.name && !c.mergeInto && !c.deleted).map((c) => ({ id: c.id, name: c.name, variants: c.variants || [], public: c.publish === true })).sort((a, b) => a.name.localeCompare(b.name, 'es'));
 }

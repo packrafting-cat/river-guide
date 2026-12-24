@@ -1,13 +1,14 @@
 /**
  * Top 5 de cada persona por categoría, top de la comunidad y premios anuales. Hace falta cuenta. No da gotas.
  *
- * Que el top 5 salga en la ficha de un compañero lo aprueba el equipo una vez (propuesta «top5»), porque las cuentas no
- * están unidas a las fichas: se guarda qué cuenta es en companions_admin («top5:<compañero>» → { uid }). El uid no se publica.
+ * El top 5 sale en la ficha de la cuenta enlazada (links.js). Si no está enlazada, el equipo lo aprueba una vez (propuesta «top5»):
+ * se guarda qué cuenta es en companions_admin («top5:<compañero>» → { uid }) y desde entonces queda enlazada. El uid no se publica.
  * Por defecto se enseña siempre, también el que se eligió cuando era privado (Sergi, 23/12/2026): la página lo avisa y se
  * puede retirar. «top5-ver:<uid>» → { show: false } guarda quién ha pedido que no salga.
  */
 import { CATS, FIRST_AWARDS, SIZE, catOf, fits, rank, riverId } from '../../public/js/preferidos-modelo.js';
 import { photoId } from './companion-photos.js';
+import { ownerOf, publicFichaOf } from './links.js';
 
 const ready = new WeakSet();
 export async function ensureFavorites(db) {
@@ -99,16 +100,18 @@ export async function juryOf(db, ids) {
 export async function picksOfCompanion(db, id) {
   if (!photoId(id)) return null;
   const read = async (k) => { const r = await db.prepare('SELECT body FROM companions_admin WHERE key = ?').bind(k).first(); return r?.body ? JSON.parse(r.body) : null; };
-  const link = await read(`top5:${id}`);
-  if (!link?.uid || !await db.prepare("SELECT 1 AS x FROM auth_users WHERE id = ? AND status = 'active'").bind(link.uid).first()) return null;
+  const own = await ownerOf(db, id), uid = (own ? await showByDefault(db, own) && own : null) || (await read(`top5:${id}`))?.uid;
+  if (!uid || !await db.prepare("SELECT 1 AS x FROM auth_users WHERE id = ? AND status = 'active'").bind(uid).first()) return null;
   const [data, dec] = await Promise.all([read('data'), read('decisions')]), d = dec?.comp?.[id];
   if (!data?.companions?.some((c) => c.id === id && c.publish === true) || d?.publish === false || d?.deleted || d?.mergeInto) return null;
-  return picksOf(db, link.uid);
+  return picksOf(db, uid);
 }
 /** Ficha en la que sale mi top 5: { companion, status: 'ok' | 'open' } o null. */
 export async function profileOf(db, uid) {
   const ok = await db.prepare("SELECT key FROM companions_admin WHERE key LIKE 'top5:%' AND json_extract(body, '$.uid') = ?").bind(uid).first();
   if (ok) return { companion: ok.key.slice(5), status: 'ok' };
+  const ficha = await publicFichaOf(db, uid);
+  if (ficha && await showByDefault(db, uid)) return { companion: ficha, status: 'ok' };
   const open = await db.prepare("SELECT companion FROM companion_proposals WHERE cid = ? AND kind = 'top5' AND status = 'open' ORDER BY id DESC").bind(`u:${uid}`).first().catch(() => null);
   return open ? { companion: open.companion, status: 'open' } : null;
 }

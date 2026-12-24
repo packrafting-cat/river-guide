@@ -100,6 +100,18 @@ Código: `functions/_lib/auth.js` es el **único** sitio que comprueba el acceso
 
 Pruebas: `node --test scripts/auth.test.mjs`.
 
+## De quién es cada ficha: cuentas y compañeros
+
+Un solo enlace, en D1 (`account_fichas`, `functions/_lib/links.js`): una ficha de compañero por cuenta y al revés. Lo usan «Mi guía», la foto de la cabecera, el top 5 y las compras conjuntas; `/api/auth/me` dice cuál es (`account.ficha`), solo si es pública.
+
+- **Se pone solo** al aceptar la invitación de socio y al abrir `/admin/socios/`, si el nombre de la lista lleva a una única ficha y nadie más de la lista a esa misma. La regla está en `public/js/nombres-ficha.js`: mismo nombre de pila y todas las palabras de la ficha dentro del nombre, con un apellido por lo menos («Juan Mut Merchan» → «Juan Mut»). Un top 5 ya comprobado por el equipo también enlaza.
+- **Nunca** por el nombre que alguien escribe al abrir su cuenta o al elegirse en una compra: podría ser el de otra persona. Esas cuentas salen al final de `/admin/socios/` con una propuesta.
+- **A mano**, en `/admin/socios/`: elegir, cambiar o «No tiene ficha», que ya no se vuelve a poner solo. Enlazar no publica la ficha.
+
+En una compra conjunta, quien ha entrado con su cuenta y tiene su ficha enlazada no elige nombre, y vale en todos sus dispositivos. «Es esta persona», en el panel de la compra, une a quien entró suelto con su ficha; si ya estaba en la lista, junta las dos filas (`joinFicha` en `functions/_lib/compras.js`), y no lo hace si han entrado con cuentas distintas o los pagos no coinciden. Pedir acceso con un nombre que está libre en la lista lleva a elegirlo.
+
+Pruebas: `node --test scripts/auth.test.mjs scripts/compras.test.mjs scripts/favorites.test.mjs`.
+
 ## Caudal del SAIH Ebro: en directo e histórico
 
 El servidor del SAIH Ebro no contesta a GitHub ni a Cloudflare. El **valor de ahora** lo pide el navegador de quien abre la ficha (`public/js/saih-ebro-directo.js`), porque el SAIH permite leerlo desde otras webs: una consulta por ficha, guardada 5 minutos. No llega a nuestro servidor, así que esos tramos no salen en la capa de caudal del mapa ni en los avisos. Si falla, la ficha se queda con el histórico y el enlace. El resumen diario desde 1997 (media, mínimo y máximo de caudal y nivel) se descarga a mano con usuario de https://www.saihebro.com/datos/historicos y se convierte con `node scripts/saih-ebro-historico.mjs <fichero>` en `public/data/caudal-historico/saih-ebro/<estación>.json`. Son ficheros estáticos: no gastan escrituras de la D1. Volver a lanzarlo con datos nuevos añade días y no borra nada.
@@ -136,7 +148,7 @@ La derecha de la cabecera va escrita en el HTML de todas las páginas, con un sc
 
 **Cabecera azul de la guía y los apartados** (`public/js/portada.js`): «Ocultar» la deja en una línea con el título, el buscador y las pestañas. Vale para esa visita (`sessionStorage`, `rg-portada`) y para todos los apartados; el script de la cabecera la pliega antes de pintar.
 
-`public/js/cabecera.js` (reglas en `cabecera-modelo.js`) monta la derecha de la cabecera: café, idioma, campana y cuenta. Por debajo de 1.641 px, café e idioma van en el menú de hamburguesa; la campana y la cuenta se ven siempre. Sin sesión sale «Entrar» (entrar o crear cuenta con passkey, y «Mi guía» sin cuenta). Con sesión, un círculo con las iniciales del nombre de la cuenta, o la foto pública de la ficha de compañero que la persona ha elegido en «Mi guía» (`rg-me`). El nombre se guarda en el navegador (`rg-cuenta`) para pintarlo al momento; `/api/auth/me` lo confirma cada dos minutos con cuenta y cada media hora sin ella.
+`public/js/cabecera.js` (reglas en `cabecera-modelo.js`) monta la derecha de la cabecera: café, idioma, campana y cuenta. Por debajo de 1.641 px, café e idioma van en el menú de hamburguesa; la campana y la cuenta se ven siempre. Sin sesión sale «Entrar» (entrar o crear cuenta con passkey, y «Mi guía» sin cuenta). Con sesión, un círculo con las iniciales del nombre de la cuenta, o la foto pública de su ficha de compañero: la enlazada con la cuenta o, si no hay, la que ha elegido en «Mi guía» (`rg-me`). El nombre se guarda en el navegador (`rg-cuenta`) para pintarlo al momento; `/api/auth/me` lo confirma cada dos minutos con cuenta y cada media hora sin ella.
 
 ## La guía como app
 

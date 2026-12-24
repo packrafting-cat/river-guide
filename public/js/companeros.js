@@ -9,7 +9,7 @@ import { loadIndex, esc } from './data.js';
 import { countryList } from './places.js';
 import { companionPath, companionRoute, directoryResults } from './companion-directory.js';
 import { chroniclesHtml, latestHtml } from './cronicas.js';
-import { getMe, setMe, descentsOf } from './me.js';
+import { getMe, setMe, meIsLinked, descentsOf } from './me.js?v=2';
 import { CATS, riverId } from './preferidos-modelo.js?v=1';
 
 const box = document.getElementById('cp');
@@ -241,7 +241,7 @@ function renderProfile(cur, people, cal, index) {
         ${linksHTML(cur)}
         ${blog && safePhoto(blog.url) ? `<p class="cp-links"><a class="cp-link" href="${esc(safePhoto(blog.url))}" target="_blank" rel="noopener"><span>Leer su blog:</span> <b>${esc(blog.blog)}</b></a></p>` : ''}
         ${days.length ? `<p class="muted cp-since">Remando con Packrafting.cat desde ${MONTHS_L[Number(days.at(-1).d.slice(5, 7)) - 1]} de ${days.at(-1).d.slice(0, 4)}${countries.length ? ` · ${esc(countries.join(', '))}` : ''}</p>` : ''}
-        <p class="cp-actions"><button type="button" class="btn cp-btn-main" id="cp-share">↗ Compartir ficha</button>${getMe() === cur.id ? '<a class="btn" href="/mi/#yo">👤 Es mi ficha · Mi guía</a>' : `<button type="button" class="btn btn-ghost" data-soy-yo title="Se guarda solo en este navegador">🙋 Soy ${esc(fn)}</button>`}<button type="button" class="btn" data-wizard>✏️ ${hasCard ? 'Actualizar' : 'Completar'} ficha</button><button type="button" class="btn btn-ghost" data-propose="other">Proponer cambios</button></p>
+        <p class="cp-actions"><button type="button" class="btn cp-btn-main" id="cp-share">↗ Compartir ficha</button>${getMe() === cur.id ? '<a class="btn" href="/mi/#yo">👤 Es mi ficha · Mi guía</a>' : meIsLinked() ? '' : `<button type="button" class="btn btn-ghost" data-soy-yo title="Se guarda solo en este navegador">🙋 Soy ${esc(fn)}</button>`}<button type="button" class="btn" data-wizard>✏️ ${hasCard ? 'Actualizar' : 'Completar'} ficha</button><button type="button" class="btn btn-ghost" data-propose="other">Proponer cambios</button></p>
       </div>
       <dl class="cp-kpis">${kpis.map(([l, v]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>
     </section>
