@@ -82,7 +82,9 @@ const gRoute = (p) => `https://www.google.com/maps/dir/?api=1&destination=${p[0]
 let FUENTES = new Map();
 // Libros (/data/libros.json): completan las citas del tramo con autor, editorial, año, idioma, ISBN, portada y descripción.
 let LIBROS = new Map();
-const fullBooks = (list) => list.map((r) => { const b = LIBROS.get(r.id); if (!b) return r; const { tramos, ...meta } = b; return { ...meta, ...r }; });
+// Libros cuyo autor sale en /libros/ pero no en las fichas (decisión de Sergi, 24/12/2026).
+export const NO_AUTHOR = new Set(['sup-embalses-rios']);
+const fullBooks = (list) => list.map((r) => { const b = LIBROS.get(r.id); if (!b) return r; const { tramos, ...meta } = b; return { ...meta, ...r, ...(NO_AUTHOR.has(r.id) ? { author: null } : {}) }; });
 const LINK_SRC = { rivermap: 'rivermap', wwGuide: 'whitewater-guide', riverApp: 'riverapp', eauxVives: 'eaux-vives', eauxVivesSection: 'eaux-vives', kayakingSpain: 'kayaking-spain', kayakingSpainPdf: 'kayaking-spain', wikiloc: 'wikiloc', trailCode: 'trailcode', whitewaterGuidebook: 'whitewater-guidebook', bhWhiteWater: 'bh-white-water', mayanWhitewater: 'mayan-whitewater', myMaps: 'google-my-maps' };
 /** 53 · Fuentes y créditos de la ficha: de dónde sale cada dato, con su licencia cuando la conocemos. */
 export function creditsHtml(s) {

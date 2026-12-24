@@ -58,10 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/grijalva.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 31.65,
+    "matched": true
+  },
   "page": "/rios/cuilco-grijalva/amatenango-frontera-comalapa/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 5.5,
+    "max": 8,
+    "text": "5,5–8 h",
+    "basis": "distancia y dificultad"
+  }
 }
