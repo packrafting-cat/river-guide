@@ -388,6 +388,12 @@ test('el papel y el nombre no se pueden colar, y el reto vale una vez', async ()
   const login = await browser(env)('login/options', 'POST', {});
   assert.equal((await browser(env)('signup/verify', 'POST', { credential: await (await device()).create({ ...o.j.publicKey, challenge: login.j.publicKey.challenge }) })).s, 400, 'un reto de entrada no sirve');
 });
+test('desde la guía de inicio se crea sin alias: nombre provisional, que se puede cambiar', async () => {
+  const env = openSite(), go = browser(env), dev = await device(), o = await go('signup/options', 'POST', {});
+  assert.equal((await go('signup/verify', 'POST', { credential: await dev.create(o.j.publicKey) })).s, 201);
+  assert.match((await go('me')).j.account.name, /^Palista \d{4}$/);
+  assert.equal((await go('account', 'PUT', { name: 'Marta' })).s, 200); assert.equal((await go('me')).j.account.name, 'Marta');
+});
 test('segundo dispositivo de una cuenta pública', async () => {
   const env = openSite(), go = browser(env);
   await join(go, await device());

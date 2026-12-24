@@ -35,6 +35,11 @@ export function currentLayers(url, saved, settings) {
   const v = url ?? (saved || settings.join(','));
   return v === 'ninguna' ? [] : v.split(',').filter((l) => l && l !== 'rivermap');
 }
+/**
+ * Quien llega nuevo al mapa ve las capas de entrada aunque la dirección traiga otras: el navegador completa la última que
+ * recuerda (también en incógnito), y esa no la ha elegido esta persona. saved: «rg-capa»; seen: «rg-bienvenida».
+ */
+export const ignoreUrlLayers = (u, saved, seen) => isEntry(u) && saved === null && seen !== '1';
 /** Pone o quita una capa y respeta las demás, también las que no salen en la ficha. null si no quedaría ningún río a la vista. */
 export function toggleLayer(layers, id, on) {
   const next = layers.filter((l) => l !== id).concat(on ? [id] : []);

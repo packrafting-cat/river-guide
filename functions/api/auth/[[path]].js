@@ -210,7 +210,8 @@ async function signup(request, env, db, step, body, who) {
   if (!signupOpen(request, env)) return fail('Las cuentas todavía no están abiertas.', 403, 'closed');
   if (who?.id) return fail('Ya has entrado con una cuenta.', 409);
   if (step === 'options') {
-    const name = personName(cleanCredit(body.name));
+    // La guía de inicio no pide nombre: se pone uno provisional, que se cambia en «Mi guía».
+    const name = body.name === undefined ? `Palista ${1000 + (crypto.getRandomValues(new Uint16Array(1))[0] % 9000)}` : personName(cleanCredit(body.name));
     if (!name) return fail('Pon un nombre o alias, sin enlaces ni teléfonos.');
     if (!await signupAllowed(db, request, now())) return fail('Se han creado muchas cuentas desde esta conexión. Prueba dentro de un rato.', 429);
     const user = { id: random(16), name };
