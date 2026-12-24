@@ -6,8 +6,8 @@ export const TIPOS = { packrafters: 'Packrafters', paisajes: 'Paisajes' };
 export const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 export const MAX = { propias: 12, pie: 220, vista: 220, autor: 60, copias: 5, encuentro: 80 };
 export const ENTREGA = {
-  prisa: ['Sin prisa', 'Me lo dais cuando coincidamos en una salida o un encuentro'],
-  encuentro: ['Lo recojo en un encuentro', 'Elige cuál'],
+  prisa: ['Sin prisa', 'Me lo dais cuando coincidamos en una salida o una quedada'],
+  encuentro: ['Lo recojo en una quedada', ''],
   casa: ['En casa', 'Descargo el PDF y lo pido a una imprenta, que me lo envía'],
   solo: ['Solo participo', 'No necesito calendario de papel'],
 };
@@ -27,6 +27,6 @@ export function leerPedido(b) {
   if (!conjunta(p.entrega)) return { pedido: { ...p, paisajes: 0, packrafters: 0 } };
   if (p.paisajes === null || p.packrafters === null) return { error: `Como mucho, ${MAX.copias} de cada uno.` };
   if (!p.paisajes && !p.packrafters) return { error: 'Di cuántos quieres de cada calendario.' };
-  if (p.entrega === 'encuentro' && !p.encuentro) return { error: 'Elige en qué encuentro lo recoges.' };
+  if (p.entrega === 'encuentro' && !p.encuentro) return { error: 'Di en qué quedada lo recoges.' };
   return { pedido: p };
 }
