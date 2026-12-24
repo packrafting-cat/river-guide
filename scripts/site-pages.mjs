@@ -17,13 +17,14 @@ import { writeChallenge } from './challenge.mjs';
 import { riverAddedDates } from './river-recent.mjs';
 import { buildSectionPages, riverSlug, basinGroups, placeGroups, placeIndexable, importedPlaces } from './section-pages.mjs';
 import { basinPath } from '../public/js/basins.js';
+import { announcementTr } from './anuncio-idiomas.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const fmtKm = (k) => String(k).replace('.', ',');
 
-export function summary(s) {
+export function summary(s, tx = (x) => x) {
   const bits = [s.grade && `Grado ${s.grade}`, s.km && `${fmtKm(s.km)} km`, [s.region, s.country].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
-  const text = [bits, s.description].filter(Boolean).join('. ');
+  const text = [bits && tx(bits), s.description].filter(Boolean).join('. ');
   return text.length > 220 ? text.slice(0, 217).replace(/\s+\S*$/, '') + '…' : text;
 }
 
@@ -218,21 +219,22 @@ export async function buildSitePages(sections, { publicDir, cacheDir, site, base
  * Mensaje del aviso de tramos nuevos (también lo usa el aviso de ejemplo). Destino:
  *  - un solo tramo → su ficha · varios tramos → /tramos/ (lista de últimos tramos)
  *  - varios tramos, todos de ríos que no estaban en la guía → /rios/ (lista de últimos ríos)
- * `known`: tramos ya anunciados, para saber si el río es nuevo.
+ * `known`: tramos ya anunciados, para saber si el río es nuevo. `tr`: título y texto en los demás idiomas (anuncio-idiomas.mjs).
  */
 export function announcementMessage(fresh, known = null) {
   const name = (s) => `${s.river} · ${s.section}`;
   const list = (names) => names.slice(0, 3).join(', ') + (names.length > 3 ? ` y ${names.length - 3} más` : '');
-  if (fresh.length === 1) return { title: `Nuevo tramo: ${name(fresh[0])}`, body: summary(fresh[0]) || 'Nuevo tramo en The River Guide by Packrafting.cat', url: fresh[0].page || `/t/${fresh[0].id}/` };
+  const tr = (what) => announcementTr(what, summary);
+  if (fresh.length === 1) return { tr: tr({ type: 'section', name: name(fresh[0]), s: fresh[0] }), title: `Nuevo tramo: ${name(fresh[0])}`, body: summary(fresh[0]) || 'Nuevo tramo en The River Guide by Packrafting.cat', url: fresh[0].page || `/t/${fresh[0].id}/` };
   const key = (s) => String(s.river || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   const old = new Set((known || []).map(key));
   if (known && fresh.every((s) => !old.has(key(s)))) {
     const rivers = [...new Map(fresh.map((s) => [key(s), s.river])).values()];
     return rivers.length === 1
-      ? { title: `Nuevo río: ${rivers[0]}`, body: `${fresh.length} tramos: ${list(fresh.map((s) => s.section))}`, url: '/rios/' }
-      : { title: `${rivers.length} ríos nuevos en The River Guide`, body: list(rivers), url: '/rios/' };
+      ? { tr: tr({ type: 'river', n: fresh.length, name: rivers[0], names: fresh.map((s) => s.section) }), title: `Nuevo río: ${rivers[0]}`, body: `${fresh.length} tramos: ${list(fresh.map((s) => s.section))}`, url: '/rios/' }
+      : { tr: tr({ type: 'rivers', n: rivers.length, names: rivers }), title: `${rivers.length} ríos nuevos en The River Guide`, body: list(rivers), url: '/rios/' };
   }
-  return { title: `${fresh.length} tramos nuevos en The River Guide`, body: list(fresh.map(name)), url: '/tramos/' };
+  return { tr: tr({ type: 'sections', n: fresh.length, names: fresh.map(name) }), title: `${fresh.length} tramos nuevos en The River Guide`, body: list(fresh.map(name)), url: '/tramos/' };
 }
 
 export async function pendingAnnouncements(sections, cacheDir) {
