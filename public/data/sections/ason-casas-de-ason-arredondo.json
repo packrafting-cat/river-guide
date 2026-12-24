@@ -75,7 +75,10 @@
   "videos": null,
   "links": {},
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 4.17,
+    "matched": true
+  },
   "page": "/rios/ason/casas-de-ason-arredondo/",
   "engagement": null,
   "split": null,
