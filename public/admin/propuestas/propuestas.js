@@ -42,7 +42,10 @@ async function load(selectId) {
   refs = await askRefs();
   renderList(); renderUse();
   const want = selectId || Number(location.hash.slice(1));
-  if (want && all.some((p) => p.id === want)) await open(want);
+  if (!want || !all.some((p) => p.id === want)) return;
+  await open(want);
+  // En una columna la ficha queda debajo de la lista: al llegar con un enlace (#10), baja hasta ella.
+  if (!selectId && matchMedia('(max-width: 900px)').matches) $('#detail').scrollIntoView();
 }
 
 /** Qué opciones de /proponer/ se usan (últimos 30 días). */
