@@ -12,6 +12,7 @@ const SECTIONS = [
     { href: '/admin/mensajes/', t: 'Mensajes destacados', d: 'Novedades y avisos que salen flotando al entrar en la web', a: 'mensajes' },
     { href: '/admin/regalos/', t: 'Regalos y canjes', d: 'Qué se puede conseguir con gotas, cuánto cuesta y qué hay que entregar' },
     { href: '/admin/compras/', t: 'Compras conjuntas', d: 'Proveedores, pedidos del grupo y el enlace para que cada uno añada lo suyo', k: 'compras', a: 'compras' },
+    { href: '/admin/galeria/', t: 'Fotos subidas', d: 'Revisar las fotos que suben con la guía, la cuenta de Google donde se guardan y pruebas de subida', a: 'fotos' },
     { href: '/admin/socios/', t: 'Socios e invitaciones', d: 'Invitar a los socios por email, ver antes lo que recibirán y quién ha aceptado', a: 'accesos' },
     { href: '/admin/reconocimientos/', t: 'Reconocimientos', d: 'Marcar quién es socio y conceder Pionero y Socio de honor' },
     { href: '/admin/revision/', t: 'Bandeja de revisión', d: 'Todo lo que envía la comunidad, lo más importante primero', k: 'revision', a: 'comunidad' },
