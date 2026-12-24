@@ -4093,8 +4093,8 @@
     "name": "Pervis",
     "url": "https://visor.saichcantabrico.es/#estacion=1293",
     "tramos": [
-      "sella-arrudo-los-estayos",
       "sella-los-beyos-arrudo",
+      "sella-arrudo-los-estayos",
       "sella-los-estayos-cangas-de-onis"
     ]
   },

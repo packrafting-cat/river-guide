@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/tramo.css?v=24">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/flow.css?v=6">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -72,7 +72,7 @@
     </div></section>
     <div class="wrap idx">
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#tramos">Tramos</a><a href="#mapa">Mapa</a><a href="#blog">Blog</a><a href="#mymaps">My Maps</a><a href="#fuentes">Fuentes y medidores</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#tramos">Tramos</a><a href="#mapa">Mapa</a><a href="#caudal">Caudal ahora</a><a href="#blog">Blog</a><a href="#mymaps">My Maps</a><a href="#fuentes">Fuentes y medidores</a></nav>
       <dl class="facts tr-facts rio-stats"><div><dt>Tramos</dt><dd>3</dd></div><div><dt>Dificultad</dt><dd>Clase I a IV</dd></div><div><dt>Valoración media</dt><dd><span class="stars">★★★★☆</span></dd></div></dl>
       
 
@@ -86,7 +86,10 @@
         <p class="note">Cada tramo con el color de su clase: línea continua, track GPS o cauce; discontinua, solo embarque y desembarque. Toca un tramo para abrir su ficha.</p>
       </section>
 
-      
+      <section id="caudal" class="tr-block"><h2>Caudal ahora</h2>
+        <p class="note">Estado de navegación según el medidor propio y su rango. Las referencias orientativas solo muestran lecturas, sin valorar la navegación.</p>
+        <ul class="rio-flow"><li><a class="rio-flow-name" href="/rios/cares/t1-alto-cares/"><i class="gb gr-4">III-IV</i>T1 Alto Cares</a><div data-rio-flow="0"></div></li><li><a class="rio-flow-name" href="/rios/cares/t2-bajo-cares/"><i class="gb gr-3">III</i>T2 Bajo Cares</a><div data-rio-flow="1"></div></li><li><a class="rio-flow-name" href="/rios/cares/t3-cares-hasta-el-mar/"><i class="gb gr-2">I</i>T3 Cares hasta el mar</a><div data-rio-flow="2"></div></li></ul>
+      </section>
 
       
 
@@ -104,7 +107,7 @@
         <div class="links"><a class="btn" href="https://www.riverapp.net/en/river/6b1eb446a7bc9baa828d0df4" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/riverapp.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">RiverApp · río</a></div>
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/whitewater-guide.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">whitewater.guide</th><th><img class="src-ico" src="/img/fuentes/trailcode.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">The Trail Code</th></tr></thead>
           <tbody><tr><td><a href="/rios/cares/t1-alto-cares/">T1 Alto Cares</a></td><td><a href="https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/d2424d5a-b68b-11f0-b669-3bb5821238ff" target="_blank" rel="noopener" title="whitewater.guide · T1 Alto Cares">↗</a></td><td><a href="https://thetrailcode.com/rios/cares/aguas-abajo-de-la-presa-de-poncebos-a-las-arenas-de-cabrales" target="_blank" rel="noopener" title="The Trail Code · T1 Alto Cares">↗</a></td></tr><tr><td><a href="/rios/cares/t2-bajo-cares/">T2 Bajo Cares</a></td><td><a href="https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/ba340688-9371-11ef-9b60-5f39af6c480d" target="_blank" rel="noopener" title="whitewater.guide · T2 Bajo Cares">↗</a></td><td><span class="na">–</span></td></tr><tr><td><a href="/rios/cares/t3-cares-hasta-el-mar/">T3 Cares hasta el mar</a></td><td><span class="na">–</span></td><td><span class="na">–</span></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://visor.saichcantabrico.es/#estacion=1276" target="_blank" rel="noopener">Mier ↗</a><small>SAI Cantábrico · con gráfica en la ficha · 2 tramos con medidor propio</small></li><li><a href="https://visor.saichcantabrico.es/#estacion=1274" target="_blank" rel="noopener">Poncebos ↗</a><small>SAI Cantábrico · con gráfica en la ficha · 1 tramo con medidor propio</small></li><li><a href="https://visor.saichcantabrico.es/#estacion=1269" target="_blank" rel="noopener">Panes ↗</a><small>SAI Cantábrico · con gráfica en la ficha · 1 tramo con medidor propio</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -113,7 +116,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Cares","map":[{"id":"cares-t1-alto-cares","n":"T1 Alto Cares","p":"/rios/cares/t1-alto-cares/","g":"III-IV","c":"#e0671f","s":[43.266402,-4.832089],"e":[43.300223,-4.817566],"t":true,"k":null},{"id":"cares-t2-bajo-cares","n":"T2 Bajo Cares","p":"/rios/cares/t2-bajo-cares/","g":"III","c":"#2378c8","s":[43.298265,-4.795982],"e":[43.315412,-4.716843],"t":true,"k":null},{"id":"cares-t3-cares-hasta-el-mar","n":"T3 Cares hasta el mar","p":"/rios/cares/t3-cares-hasta-el-mar/","g":"I","c":"#2f9e5b","s":[43.315412,-4.716843],"e":null,"t":false,"k":null}],"flow":[]}</script>
+  <script type="application/json" id="rio-data">{"river":"Cares","map":[{"id":"cares-t1-alto-cares","n":"T1 Alto Cares","p":"/rios/cares/t1-alto-cares/","g":"III-IV","c":"#e0671f","s":[43.266402,-4.832089],"e":[43.300223,-4.817566],"t":true,"k":null},{"id":"cares-t2-bajo-cares","n":"T2 Bajo Cares","p":"/rios/cares/t2-bajo-cares/","g":"III","c":"#2378c8","s":[43.298265,-4.795982],"e":[43.315412,-4.716843],"t":true,"k":null},{"id":"cares-t3-cares-hasta-el-mar","n":"T3 Cares hasta el mar","p":"/rios/cares/t3-cares-hasta-el-mar/","g":"I","c":"#2f9e5b","s":[43.315412,-4.716843],"e":null,"t":false,"k":null}],"flow":[{"id":"cares-t1-alto-cares","kind":"river","grade":"III-IV","flow":{"gauge":null,"gaugeUrl":"https://visor.saichcantabrico.es/#estacion=1274","min":null,"good":null,"max":null,"units":null,"station":{"src":"saih-cantabrico","id":"1274","api":true},"stations":[{"src":"saih-cantabrico","id":"1274","api":true,"name":"SAI Cantábrico","url":"https://visor.saichcantabrico.es/#estacion=1274","label":"Poncebos"}]},"links":null},{"id":"cares-t2-bajo-cares","kind":"river","grade":"III","flow":{"gauge":null,"gaugeUrl":"https://visor.saichcantabrico.es/#estacion=1276","min":null,"good":null,"max":null,"units":null,"station":{"src":"saih-cantabrico","id":"1276","api":true},"stations":[{"src":"saih-cantabrico","id":"1276","api":true,"name":"SAI Cantábrico","url":"https://visor.saichcantabrico.es/#estacion=1276","label":"Mier"}]},"links":null},{"id":"cares-t3-cares-hasta-el-mar","kind":"river","grade":"I","flow":{"gauge":null,"gaugeUrl":"https://visor.saichcantabrico.es/#estacion=1276","min":null,"good":null,"max":null,"units":null,"station":{"src":"saih-cantabrico","id":"1276","api":true},"stations":[{"src":"saih-cantabrico","id":"1276","api":true,"name":"SAI Cantábrico","url":"https://visor.saichcantabrico.es/#estacion=1276","label":"Mier"},{"src":"saih-cantabrico","id":"1269","api":true,"name":"SAI Cantábrico","url":"https://visor.saichcantabrico.es/#estacion=1269","label":"Panes"}]},"links":null}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
