@@ -38,8 +38,8 @@
   "key": "429a2d313515",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 3,
-  "at": "2026-12-23T16:09:32.726Z"
+  "tries": 4,
+  "at": "2026-12-24T01:28:10.844Z"
  },
  "rm-1403": {
   "key": "0326f0930c7e",

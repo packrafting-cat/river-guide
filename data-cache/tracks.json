@@ -2183,8 +2183,8 @@
   "key": "607056760b7d",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-23T22:25:52.340Z"
+  "tries": 2,
+  "at": "2026-12-24T01:28:37.173Z"
  },
  "lukhunistkali-tx-lower-lukhunistkali": {
   "key": "c42e9f577499",
@@ -3663,8 +3663,8 @@
   "key": "496bd4553111",
   "status": "fail",
   "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
-  "tries": 8,
-  "at": "2026-12-22T18:20:53.183Z"
+  "tries": 9,
+  "at": "2026-12-24T01:28:35.567Z"
  },
  "ter-bescano-girona": {
   "key": "5930991ac898",
@@ -3772,8 +3772,8 @@
   "key": "73fec1442d3d",
   "status": "fail",
   "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
-  "tries": 8,
-  "at": "2026-12-22T18:20:52.398Z"
+  "tries": 9,
+  "at": "2026-12-24T01:28:34.793Z"
  },
  "ubaye-de-la-salida-de-la-gorga-de-st-paul-a-thuiles": {
   "key": "58b685e0bf5e",
