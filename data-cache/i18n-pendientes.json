@@ -1,10 +1,10 @@
 {
- "pages": 4300,
- "missing": 3384,
+ "pages": 4578,
+ "missing": 3389,
  "list": [
   {
    "t": "Menú",
-   "pages": 3727,
+   "pages": 3900,
    "langs": [
     "en",
     "ca",
@@ -26,7 +26,7 @@
   },
   {
    "t": "Lat / Lon",
-   "pages": 2288,
+   "pages": 2393,
    "langs": [
     "en",
     "ca",
@@ -37,7 +37,7 @@
   },
   {
    "t": "/fuentes/",
-   "pages": 2288,
+   "pages": 2393,
    "langs": [
     "en",
     "ca",
@@ -180,7 +180,7 @@
   },
   {
    "t": "ISBN",
-   "pages": 233,
+   "pages": 234,
    "langs": [
     "en",
     "ca",
@@ -672,6 +672,17 @@
     "it"
    ],
    "example": "/libros/"
+  },
+  {
+   "t": "· 1 tramo",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/berlin/"
   },
   {
    "t": "Rivermap · Upper",
@@ -2291,6 +2302,17 @@
    "example": "/cuencas/rodano/"
   },
   {
+   "t": "Mayan Whitewater Chiapas & Belize (2.ª ed.): A Guide to the Rivers",
+   "pages": 9,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
    "t": "Kayak Cévennes 2",
    "pages": 9,
    "langs": [
@@ -2599,7 +2621,7 @@
    "example": "/cuencas/rodano/"
   },
   {
-   "t": "Mayan Whitewater Chiapas & Belize (2.ª ed.): A Guide to the Rivers",
+   "t": "Greg Schwendinger y James «Rocky» Contos",
    "pages": 8,
    "langs": [
     "en",
@@ -2607,7 +2629,18 @@
     "fr",
     "it"
    ],
-   "example": "/libros/"
+   "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
+  },
+  {
+   "t": "Mayan White Water",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
   },
   {
    "t": "Rowild packraft Playlist Marruecos 2024",
@@ -3268,39 +3301,6 @@
     "it"
    ],
    "example": "/cuencas/galicia-costa/"
-  },
-  {
-   "t": "Oum Er-Rbia › El Abid › Ahansal",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/oum-er-rbia/"
-  },
-  {
-   "t": "Ródano › Drôme",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/rodano/"
-  },
-  {
-   "t": "Serchio › Lima",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/cuencas/serchio/"
   }
  ]
 }

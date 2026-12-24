@@ -54,5 +54,57 @@
       "josemi-fortea"
     ],
     "po": 0
+  },
+  {
+    "sid": "tarn-p8b-la-malene-pas-de-soucy",
+    "d": "2025-08-08",
+    "p": [
+      "angel-benedito"
+    ],
+    "po": 0
+  },
+  {
+    "sid": "tarn-les-vignes-le-rozier",
+    "d": "2025-08-09",
+    "p": [
+      "angel-benedito"
+    ],
+    "po": 0
+  },
+  {
+    "sid": "tajo-tramo-del-camping-al-salto-de-la-rata",
+    "d": "2025-07-08",
+    "p": [
+      "angel-benedito",
+      "josemi-fortea",
+      "virginie-simarro"
+    ],
+    "po": 0
+  },
+  {
+    "sid": "ara-t3-janovas",
+    "d": "2025-05-15",
+    "p": [
+      "angel-benedito"
+    ],
+    "po": 0
+  },
+  {
+    "sid": "bergantes-forcall-frontera-castello-teruel",
+    "d": "2025-03-08",
+    "p": [
+      "angel-benedito",
+      "sergi-tur",
+      "borja-ramos"
+    ],
+    "po": 0
+  },
+  {
+    "sid": "cinca-descenso-del-cinca",
+    "d": "2025-02-01",
+    "p": [
+      "angel-benedito"
+    ],
+    "po": 0
   }
 ]

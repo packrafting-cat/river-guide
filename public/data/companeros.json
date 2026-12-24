@@ -6,12 +6,12 @@
     "socio": true,
     "role": "socio",
     "owner": 1,
-    "descents": 423,
-    "days": 351,
+    "descents": 424,
+    "days": 352,
     "first": "2003-08-18",
     "last": "2026-12-20",
     "rivers": 134,
-    "km": 5118,
+    "km": 5142,
     "countries": [
       "España",
       "Catalunya",
@@ -90,12 +90,12 @@
     "avatar": null,
     "socio": true,
     "role": "socio",
-    "descents": 51,
-    "days": 47,
+    "descents": 57,
+    "days": 53,
     "first": "2024-12-06",
     "last": "2026-12-13",
-    "rivers": 26,
-    "km": 574,
+    "rivers": 30,
+    "km": 640,
     "countries": [
       "Francia",
       "España",
@@ -234,12 +234,12 @@
     "links": {
       "wikiloc": "https://www.wikiloc.com/wikiloc/user.do?id=749106"
     },
-    "descents": 31,
-    "days": 27,
+    "descents": 32,
+    "days": 28,
     "first": "2023-09-09",
     "last": "2026-08-18",
-    "rivers": 17,
-    "km": 533,
+    "rivers": 18,
+    "km": 556,
     "countries": [
       "España",
       "Marruecos",
@@ -534,6 +534,22 @@
     ]
   },
   {
+    "id": "josemi-fortea",
+    "name": "Josemi Fortea",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 14,
+    "days": 13,
+    "first": "2025-04-05",
+    "last": "2026-12-20",
+    "rivers": 7,
+    "km": 104,
+    "countries": [
+      "España"
+    ]
+  },
+  {
     "id": "miquel",
     "name": "Miquel",
     "avatar": null,
@@ -546,22 +562,6 @@
     "countries": [
       "España",
       "Marruecos"
-    ]
-  },
-  {
-    "id": "josemi-fortea",
-    "name": "Josemi Fortea",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "descents": 13,
-    "days": 12,
-    "first": "2025-04-05",
-    "last": "2026-12-20",
-    "rivers": 6,
-    "km": 101,
-    "countries": [
-      "España"
     ]
   },
   {
@@ -636,6 +636,22 @@
     "km": 132,
     "countries": [
       "India"
+    ]
+  },
+  {
+    "id": "virginie-simarro",
+    "name": "Virginie Simarro",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 10,
+    "days": 9,
+    "first": "2024-12-22",
+    "last": "2026-08-30",
+    "rivers": 4,
+    "km": 130,
+    "countries": [
+      "España"
     ]
   },
   {
@@ -723,22 +739,6 @@
     "km": 122,
     "countries": [
       "India"
-    ]
-  },
-  {
-    "id": "virginie-simarro",
-    "name": "Virginie Simarro",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "descents": 9,
-    "days": 8,
-    "first": "2024-12-22",
-    "last": "2026-08-30",
-    "rivers": 3,
-    "km": 127,
-    "countries": [
-      "España"
     ]
   },
   {
