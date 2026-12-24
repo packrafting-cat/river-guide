@@ -10,7 +10,7 @@ import { mountDescents } from './descensos.js?v=6';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
 import { riverProfile, gradeBucket } from './profile-clean.js?v=2';
 import { hit } from './hit.js?v=2';
-import { mountFlow, mountFlowStatus } from './flow-live.js?v=16';
+import { mountFlow, mountFlowStatus } from './flow-live.js?v=17';
 
 const data = JSON.parse(document.getElementById('tramo-data')?.textContent || '{}');
 hit(data.id, 'ficha');
