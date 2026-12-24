@@ -129,6 +129,14 @@
         "name": "ARSO (Eslovenia)",
         "url": "https://www.arso.gov.si/vode/podatki/amp/H8031_g_1.html",
         "label": "Kršovec"
+      },
+      {
+        "src": "rivermap",
+        "id": "832683cd-8b21-40cd-8035-4d7aadc950a0",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/832683cd-8b21-40cd-8035-4d7aadc950a0"
       }
     ]
   },

@@ -499,7 +499,12 @@ async function levels(db, env, request) {
     const l = lastFrom(r), near = (t) => t != null && t >= r.last_t - FRESH;
     return [r.key, { key: r.key, fetched: r.fetched, last_t: r.last_t, ...(near(l?.tq) ? { q: l.q, tq: l.tq } : { q: null, tq: null }), ...(near(l?.th) ? { h: l.h, th: l.th } : { h: null, th: null }) }];
   }));
-  const now = Date.now();
+  const now = Date.now(), red = await redNow(db, env);
+  // SAIH Ebro que solo nos llega por RiverMap: cuenta como una lectura más de esa estación.
+  for (const [sid, uuid] of Object.entries(red.eb || {})) {
+    const l = red.r.get(uuid), key = `saih-ebro:${sid}`;
+    if (l && l.t > (rows.get(key)?.last_t || 0)) rows.set(key, { key, fetched: now, last_t: l.t, q: l.q, tq: l.tq, h: l.h, th: l.th });
+  }
   // Estaciones de cada tramo: primero en el orden de la ficha (flow-alerts.json) y después el resto.
   const of = new Map([...alerts.values()].map((a) => [a.id, [...a.stations]]));
   const references = new Map();
@@ -529,13 +534,14 @@ async function levels(db, env, request) {
     const l = !j.fresh ? 'stale' : !j.level ? 'norange' : j.level === 'in' ? 'good' : j.level;
     tramos[id] = { l, on: j.on, v: j.v, t: j.t };
   }
-  // Tramos de RiverMap con el medidor de su rango. Si no tiene una lectura reciente, vale antes la de referencia.
-  const red = await redNow(db, env), gauges = red.r.size ? await redGauges(env, request) : {}, old = new Map();
+  // Tramos con el medidor de RiverMap. En los nuestros, solo si los de la hoja no dan una lectura reciente. En los importados, si no tiene una lectura reciente, vale antes la de referencia.
+  const gauges = red.r.size ? await redGauges(env, request) : {}, old = new Map();
   for (const [uuid, last] of red.r) {
     for (const [id, r] of Object.entries(gauges[uuid] || {})) {
       const j = judge(last, r ? [{ src: 'Rivermap', on: r[0], min: r[1], gmin: r[2], gmax: r[3], max: r[4] }] : []);
       if (!j) continue;
       const x = { l: !j.level ? 'norange' : j.level === 'in' ? 'good' : j.level, on: j.on, v: j.v, t: j.t };
+      if (tramos[id] && tramos[id].l !== 'stale') continue;
       if (now - j.t <= FRESH) tramos[id] = x; else old.set(id, { ...x, l: 'stale' });
     }
   }

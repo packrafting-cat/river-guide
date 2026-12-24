@@ -110,6 +110,14 @@
         "name": "SEPA (Escocia)",
         "url": "https://waterlevels.sepa.org.uk/Station/14937",
         "label": "Tay at Ballathie"
+      },
+      {
+        "src": "rivermap",
+        "id": "de9c3636-4628-57c5-a5a8-d401beab7676",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/de9c3636-4628-57c5-a5a8-d401beab7676"
       }
     ]
   },

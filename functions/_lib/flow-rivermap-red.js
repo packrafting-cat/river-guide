@@ -9,7 +9,7 @@
  * Los datos son de cada organismo, con su licencia (`licensingTerms`): sin saber de quién es una estación, no se enseña.
  * GET /api/flow/rivermap?fuentes=1 enseña esas condiciones para poder revisarlas; una fuente que no lo permita va a BLOCKED.
  */
-import { readAll, readList, uuidFetch } from './flow-rivermap.js';
+import { hasEbro, readAll, readList, uuidFetch } from './flow-rivermap.js';
 
 const MIN = 6e4, HOUR = 36e5, DAY = 24 * HOUR;
 export const RED_TTL = 25 * MIN;
@@ -50,26 +50,40 @@ export function plainTerms(md) {
 }
 
 /** { st: { uuid: [nombre, fuente, enlace] }, src: { id: { name, website, terms, cc } } }: solo las estaciones que usamos. */
-export function catalogue(list, mine) {
-  const st = {}, src = {}, all = new Map((list.sources || []).map((s) => [s.id, s]));
+export function catalogue(list, mine, ebro = []) {
+  const st = {}, src = {}, eb = {}, all = new Map((list.sources || []).map((s) => [s.id, s]));
   for (const s of list.stations || []) {
     const id = String(s.id || '').toLowerCase(), o = all.get(s.dataSourceId);
-    if (!Object.hasOwn(mine, id) || !o?.name) continue;
+    if (!o?.name) continue;
+    // Estaciones del SAIH Ebro de la hoja que no leemos por otra vía: se reconocen por el código de su enlace.
+    const links = `${JSON.stringify(s.sourceLinks || {})} ${typeof s.parserConfigs === 'string' ? s.parserConfigs : JSON.stringify(s.parserConfigs || '')}`;
+    const code = ebro.length && isUuid(id) && /saihebro/i.test(links) ? ebro.find((k) => new RegExp(`(?<![A-Za-z0-9])${k}(?!\\d)`).test(links)) : null;
+    if (code) eb[code] ||= id;
+    if (!Object.hasOwn(mine, id) && !code) continue;
     const l = s.sourceLinks?.en || Object.values(s.sourceLinks || {})[0];
     const river = s.river && (s.river.es || s.river.en || Object.values(s.river)[0]);
     st[id] = [[s.name, river].filter(Boolean).join(' · ').slice(0, 120), o.id, https(l?.flow) || https(l?.level)];
     src[o.id] ||= { name: String(o.name).slice(0, 160), short: String(o.shortName || '').slice(0, 60) || null, website: https(o.website), terms: String(o.licensingTerms || '').slice(0, 1500), cc: o.countryCode || null };
   }
-  return { st, src };
+  return { st, src, eb, n: Object.keys(mine).length };
+}
+
+/** Códigos del SAIH Ebro de la hoja que no están en EBRO_UUID. */
+async function ebroCodes(env, request) {
+  const r = await env.ASSETS.fetch(new URL('/data/flow-stations.json', request.url)).catch(() => null);
+  const l = r?.ok ? await r.json().catch(() => []) : [];
+  return l.filter((s) => s.src === 'saih-ebro' && /^[A-Z]\d{3}$/.test(s.id) && !hasEbro(s.id)).map((s) => s.id);
 }
 
 /** Pone al día la lista de estaciones (una vez por semana) o las lecturas. Nunca lanza. */
 export async function refreshRed(db, env, request) {
   if (!redReady(env)) return { off: true };
-  const mine = await redGauges(env, request), m = await meta(db, 'rm:cat2', 'rm:cat2-t', 'rm:now');
+  const gaugesNow = await redGauges(env, request), m = await meta(db, 'rm:cat2', 'rm:cat2-t', 'rm:now');
+  const cat = parse(m['rm:cat2']), mine = { ...gaugesNow, ...Object.fromEntries(Object.values(cat?.eb || {}).map((id) => [id, gaugesNow[id] || {}])) };
   try {
-    if ((!m['rm:cat2'] || Date.now() - Number(m['rm:cat2-t'] || 0) > CAT_TTL) && await claim(db, 'rm:cat2-try', CAT_RETRY)) {
-      const c = catalogue(await readList(env), mine);
+    // También si la lista de medidores ha cambiado desde la última vez.
+    if ((!cat || cat.n !== Object.keys(gaugesNow).length || Date.now() - Number(m['rm:cat2-t'] || 0) > CAT_TTL) && await claim(db, 'rm:cat2-try', CAT_RETRY)) {
+      const c = catalogue(await readList(env), gaugesNow, await ebroCodes(env, request));
       if (!Object.keys(c.st).length) throw new Error('RiverMap: la lista no trae ninguna de las estaciones');
       await save(db, 'rm:cat2', JSON.stringify(c));
       await save(db, 'rm:cat2-t', String(Date.now()));
@@ -102,7 +116,7 @@ export async function redNow(db, env) {
   const m = await meta(db, 'rm:cat2', 'rm:now', 'rm:try', 'rm:cat2-try'), cat = parse(m['rm:cat2']), x = parse(m['rm:now']), now = Date.now();
   const r = new Map();
   for (const [id, [q, tq, h, th]] of Object.entries(x?.r || {})) if (shown(cat, id)) r.set(id, { t: Math.max(tq || 0, th || 0), q, tq, h, th });
-  return { t: x?.t || null, late: cat ? now - Number(m['rm:try'] || 0) > RED_TTL : now - Number(m['rm:cat2-try'] || 0) > CAT_RETRY, r };
+  return { t: x?.t || null, late: cat ? now - Number(m['rm:try'] || 0) > RED_TTL : now - Number(m['rm:cat2-try'] || 0) > CAT_RETRY, r, eb: cat?.eb || {} };
 }
 /** Datos de una estación para su ficha, o null si no se puede enseñar. */
 export async function redStation(db, id) {

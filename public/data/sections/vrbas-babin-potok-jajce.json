@@ -74,6 +74,14 @@
         "name": "AVP Sava (Bosnia)",
         "url": "https://vodostaji.voda.ba/#3020",
         "label": "HS Daljan"
+      },
+      {
+        "src": "rivermap",
+        "id": "5cf56a29-73ab-3d61-9b52-bb672d72f9cb",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/5cf56a29-73ab-3d61-9b52-bb672d72f9cb"
       }
     ]
   },

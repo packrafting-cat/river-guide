@@ -6,7 +6,7 @@ import { openGallery, tramoPhotos } from './gallery.js?v=2';
 import { chroniclesHtml } from './cronicas.js';
 import { hazardBox, hazardInfo } from './peligros.js?v=1';
 import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge, riverMapNote } from './tramo-info.js?v=23';
-import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=17';
+import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=18';
 import { layersReset, getSettings, setSettings, fmtDist } from './settings.js?v=3';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
 import { hit } from './hit.js?v=2';
@@ -168,15 +168,21 @@ function ghost(s) {
 const grouped = (s) => clusterOn && clustered.get(s.id)?.__parent?._zoom >= map.getZoom();
 /** Cauce de un tramo para la capa de caudal, propio o de RiverMap. */
 const flowCoords = (s) => (s.rm ? rmTracksData?.[s.id] : tracksData?.[s.id]?.c);
-const hasFlowLine = (s) => s.t === 'river' && !!flowCoords(s) && flowReady();
+/** Sale en la capa si tiene cauce o, sin cauce dibujado, si hay una lectura que enseñar (un punto en el embarque). */
+const hasFlowLine = (s) => s.t === 'river' && flowReady() && (!!flowCoords(s) || (!!s.p && flowOf(s)?.v != null));
+/** La capa de caudal enseña todas las fuentes, también con «Tramos de RiverMap» apagada. */
+const flowRm = () => (map.hasLayer(flowLayer) && flowReady() && rmAll ? rmFiltered().filter((s) => s.f) : []);
 function fillPoints(list, rm = []) {
   // Sin «Puntos de inicio» no sale ninguno, sea de la fuente que sea: quedan los trazados, que también abren la ficha.
   const points = map.hasLayer(pointsLayer), tracks = map.hasLayer(tracksLayer), flow = map.hasLayer(flowLayer);
   let pairs = [];
-  if (points) pairs = list.map((s) => [s.id, markers.get(s.id)]).concat(rm.map((s) => [s.id, s.m])).filter(([, m]) => m);
+  if (points) {
+    pairs = list.map((s) => [s.id, markers.get(s.id)]).concat(rm.map((s) => [s.id, s.m])).filter(([, m]) => m);
+    if (clusterOn && !rm.length) pairs.push(...flowRm().filter((s) => s.p && hasFlowLine(s)).map((s) => [s.id, ghost(s)]));
+  }
   else if (clusterOn) {
     pairs = list.filter((s) => s.p && ((tracks && tracksData?.[s.id]) || (flow && hasFlowLine(s))))
-      .concat(rm.filter((s) => s.p && s.f && ((tracks && rmTracksData?.[s.id]) || (flow && hasFlowLine(s))))).map((s) => [s.id, ghost(s)]);
+      .concat((rm.length ? rm : flowRm()).filter((s) => s.p && s.f && ((tracks && rm.length && rmTracksData?.[s.id]) || (flow && hasFlowLine(s))))).map((s) => [s.id, ghost(s)]);
   }
   const ms = pairs.map(([, m]) => m);
   // Si son los mismos que ya se ven (p. ej. al cambiar otra capa), no se rehace nada.
@@ -283,19 +289,21 @@ function renderTracks(list) {
   }
 }
 // Capa «Caudal actual»: los mismos cauces, con el color del nivel de agua que llevan ahora (como en la ficha).
-// Los de RiverMap salen si su capa está activa, con el nivel según el medidor de su rango; si no hay lectura, la de una estación cercana, orientativa.
+// Todos los tramos de río y todas las lecturas, sean de la fuente que sean (Sergi, 24/12): también los de RiverMap con su capa apagada.
 const flowLayer = L.layerGroup();
 const flowLines = new Map(); // id → { line, l, grey }: se reutilizan mientras no cambie el nivel (son más de 2.000)
 function flowLine(s, l) {
   const grey = l === 'none' || l === 'stale' || l === 'reference'; // sin valorar: más finos, con trazo discontinuo y debajo
-  const line = new Line(flowCoords(s), { ...CANVAS, color: flowInfo(l).color, weight: grey ? 3.5 : 5.5, opacity: grey ? 0.8 : 0.95, dashArray: grey ? '5 6' : null })
+  const c = flowCoords(s);
+  const line = (c ? new Line(c, { ...CANVAS, color: flowInfo(l).color, weight: grey ? 3.5 : 5.5, opacity: grey ? 0.8 : 0.95, dashArray: grey ? '5 6' : null })
+    : L.circleMarker(s.p, { ...CANVAS, radius: 6, color: '#fff', weight: 1.5, fillColor: flowInfo(l).color, fillOpacity: 1 }))
     .bindTooltip(() => `<b>${esc(s.r)}</b><br>${esc(s.s)}${s.g ? ` · ${esc(s.g)}` : ''}${s.ban ? '<br>⛔ Posible prohibición: ver ficha' : ''}${flowTipHtml(s)}${s.rm ? '<br><small>RiverMap</small>' : ''}`, { sticky: true })
     .on('click', () => openTramo(s.id));
   return { line, l, grey };
 }
 function renderFlow(list) {
   const on = tracksData && flowReady() && map.hasLayer(flowLayer);
-  const rm = on && map.hasLayer(riverMapLayer) && rmAll && rmTracksReady() ? rmFiltered().filter((s) => s.f) : [];
+  const rm = on && rmAll && rmTracksReady() ? flowRm() : [];
   const want = new Map((on ? list.concat(rm) : []).filter((s) => hasFlowLine(s) && !grouped(s)).map((s) => [s.id, s]));
   for (const [id, x] of flowLines) {
     if (want.has(id) && flowOf(want.get(id)).l === x.l) continue;
@@ -313,8 +321,8 @@ function renderFlow(list) {
 /** Niveles nuevos: se repinta la capa y, si hay filtro de caudal, también los puntos. */
 const onLevels = () => (state.flow.size ? render() : paint());
 async function showFlowLayer() {
-  await Promise.all([ensureTracksData(), ensureLevels(onLevels)]);
-  paint();
+  await Promise.all([ensureTracksData(), ensureRiverMap(), ensureLevels(onLevels)]);
+  render(); // también el número de tramos
 }
 // La pestaña que quedó abierta en el móvil lleva las mismas capas antiguas en la dirección (?capa=puntos).
 if (layersReset && params.get('capa') === 'puntos') params.delete('capa');
@@ -370,7 +378,7 @@ async function setSource(v) {
 let credit = '';
 function syncCredit() {
   const own = !state.onlyRm && '<a href="https://www.packrafting.cat/">Packrafting.cat</a>';
-  const rm = map.hasLayer(riverMapLayer) && '<a href="https://rivermap.org/">RiverMap</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>)';
+  const rm = (map.hasLayer(riverMapLayer) || map.hasLayer(flowLayer)) && '<a href="https://rivermap.org/">RiverMap</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>)';
   const next = `Tramos: ${[own, rm].filter(Boolean).join(' · ')}`;
   if (next === credit) return;
   if (credit) map.attributionControl.removeAttribution(credit);
@@ -426,7 +434,7 @@ map.on('overlayadd overlayremove', async (e) => {
   if (e.layer === pointsLayer) { render(); return; }
   if (e.layer === flowLayer) {
     buildLegend();
-    if (e.type === 'overlayadd') await showFlowLayer(); else paint();
+    if (e.type === 'overlayadd') await showFlowLayer(); else render();
     return;
   }
   if (e.layer === tracksLayer || e.layer === returnsLayer) {
@@ -511,7 +519,7 @@ function render({ fit = false } = {}) {
   const list = filtered();
   const rm = visibleRiverMap();
   paint(list, rm);
-  $('#count').textContent = `${list.length + rm.length} tramos`;
+  $('#count').textContent = `${list.length + (rm.length || flowRm().length)} tramos`;
   const n = activeFilterCount();
   const badge = $('#filter-badge');
   badge.hidden = !n; badge.textContent = n;

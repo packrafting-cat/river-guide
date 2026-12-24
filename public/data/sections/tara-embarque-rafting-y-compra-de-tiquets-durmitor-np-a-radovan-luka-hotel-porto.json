@@ -81,6 +81,14 @@
         "name": "RiverApp",
         "url": "https://www.riverapp.net/en/station/647f50460c31075056bc77e6",
         "label": null
+      },
+      {
+        "src": "rivermap",
+        "id": "daae3d92-9bce-3edc-a36f-748e8a9876be",
+        "api": true,
+        "name": "Medidor de RiverMap (indirecto: lejos del tramo o en otro río)",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/daae3d92-9bce-3edc-a36f-748e8a9876be"
       }
     ]
   },

@@ -91,6 +91,14 @@
         "name": "Hub'Eau / Vigicrues (Francia)",
         "url": "https://www.vigicrues.gouv.fr/station/X001001002",
         "label": "Station Val-des-Prés (Durance)"
+      },
+      {
+        "src": "rivermap",
+        "id": "2704aeed-f06c-33c1-8ec1-3fc88afa34fb",
+        "api": true,
+        "name": "Medidor de RiverMap (indirecto: lejos del tramo o en otro río)",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/2704aeed-f06c-33c1-8ec1-3fc88afa34fb"
       }
     ]
   },
