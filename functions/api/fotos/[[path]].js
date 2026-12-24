@@ -63,7 +63,7 @@ export async function onRequest({ request, env, params }) {
       const address = yo.id && (await googleOf(db, env, yo.id))?.address;
       if (!address) return json({ error: 'Tu cuenta de la guía no tiene ninguna cuenta de @packrafting.cat.' }, 409);
       olvidar();
-      try { await tokenSocio(db, env, address); } catch (e) { return json({ error: `No funciona todavía (${e.paso || 'conexión'}): ${String(e.message).slice(0, 300)}` }, 409); }
+      try { await tokenSocio(db, env, address); } catch (e) { return json({ error: `No funciona todavía. ${String(e.message).slice(0, 300)}` }, 409); }
       return json({ ...(b.accion === 'activar' ? await activar(db, true) : await estadoLlave(db)), probada: address });
     }
     const who = await whoami(request, env), quien = await identity(request, env, m === 'GET' ? request.headers.get('x-rg-cid') : b.cid);
