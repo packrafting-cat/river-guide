@@ -7,6 +7,7 @@ import { onRequestGet as album } from '../functions/api/album.js';
 import { ensureAuth, openSession } from '../functions/_lib/auth.js';
 import { ensureReferences } from '../functions/_lib/references.js';
 import { calFotosOnDelete } from '../functions/_lib/cal-fotos.js';
+import { mine } from '../functions/_lib/avisos.js';
 import { comoEventos, faltas, leerMio } from '../public/js/calendario-mio-modelo.js';
 import { mes } from '../public/admin/calendario/modelo.js';
 import { leerPedido, mesDe, talla } from '../public/js/calendario-fotos-modelo.js';
@@ -33,7 +34,7 @@ async function sitio() {
     return { s: r.status, j: await r.json() };
   };
   const equipo = (n, x = {}) => go('equipo', 'edu', 'POST', { fotos: Array.from({ length: n }, (_, i) => foto(i + 1)), tipo: 'packrafters', estado: 'si', ...x });
-  return { sql, go, equipo };
+  return { sql, go, equipo, db: env.DB };
 }
 const propia = (n, x) => ({ fotos: [foto(n)], tipo: 'packrafters', autor: 'Ana Ruiz', permiso: true, ...x });
 
@@ -137,4 +138,12 @@ test('fechas propias: solo de 2027, con sitio antes que lo demás y sin quitar l
   const nz = { id: 'NZ', name: 'Packraft Meetup', country: 'NZ', start: '2027-01-08', end: '2027-01-09', status: 'confirmed', type: 'encuentro', discipline: 'packraft' };
   assert.deepEqual(mes(2027, 1, [nz, nz, ...comoEventos(fechas)].slice(1), {}).semanas[1].barras.map((x) => x.e.id), ['mio-0', 'NZ']);
   assert.deepEqual(faltas(pagina(1, { pie: '', permiso: false }), [250]), []); assert.equal(faltas(pagina(1), [100]).length, 1);
+});
+
+test('el aviso llega solo a la campana de los socios, una vez y cuando hay algo que ver', async () => {
+  const { go, equipo, db } = await sitio(), enviar = (clase, as = 'admin') => go('avisos', as, 'POST', { clase });
+  assert.equal((await enviar('votar', 'edu')).s, 403); assert.equal((await enviar('votar')).s, 400); assert.equal((await enviar('acabado')).s, 400); assert.equal((await enviar('otro')).s, 400);
+  await equipo(1); assert.equal((await enviar('votar')).j.socios, 2); assert.equal((await enviar('votar')).s, 409);
+  const [a] = await mine(db, ['u:ana']); assert.deepEqual([a.kind, a.url, a.read], ['calendario', '/calendario-2027/', false]);
+  assert.deepEqual([(await mine(db, ['u:leo'])).length, (await mine(db, ['u:eva'])).length, (await mine(db, ['u:edu'])).length], [1, 0, 0]); assert.ok((await go('avisos', 'admin')).j.votar);
 });
