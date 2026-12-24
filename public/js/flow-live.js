@@ -10,6 +10,8 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const KEY = 'rg-flow-src';           // fuente elegida por tramo (en este navegador)
 const RANGES = [[1, '24 h'], [7, '7 días'], [30, '30 días'], [90, '3 meses'], [365, '1 año'], [1095, '3 años'], ['all', 'Todo']];
 const DAYMS = 864e5;
+// Fuentes que la guía no puede leer en directo, pero con histórico oficial guardado (scripts/saih-ebro-historico.mjs).
+const HISTORY = new Set(['saih-ebro']);
 const fmtDate = (t) => new Date(t).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
 const cache = new Map();
 const SRC_NAME = { hubeau: "Hub'Eau · Vigicrues", usgs: 'USGS', sepa: 'SEPA', arso: 'ARSO', smhi: 'SMHI', ehyd: 'ehyd.gv.at', 'saih-ebro': 'SAIH Ebro', 'saih-jucar': 'SAIH Júcar', 'saih-minosil': 'SAIH Miño-Sil', 'saih-duero': 'SAIH Duero', 'saih-guadalquivir': 'SAIH Guadalquivir', 'augas-galicia': 'MeteoGalicia', aca: 'ACA', syke: 'SYKE', nve: 'NVE', riverapp: 'RiverApp', rivermap: 'Rivermap' };
@@ -67,8 +69,8 @@ function optionsFor(d) {
   // Fichas generadas antes de la lista de fuentes: se usa el medidor principal (flow.station).
   const stations = f.stations || (f.station?.id ? [{ ...f.station, url: f.gaugeUrl, name: SRC_NAME[f.station.src] || f.station.src, label: f.gauge && !/^https?:/i.test(f.gauge) ? f.gauge : null }] : []);
   const toOption = (s) => ({
-    key: s.api ? `${s.src}:${s.id}` : `link:${s.url}`, api: s.api, src: s.src, id: s.id, url: s.url, reference: !!s.reference, note: s.note, unconfirmed: !!s.unconfirmed, direct: !!s.direct,
-    label: `${s.label || s.name}${s.label ? ` · ${s.name}` : ''}${s.reference && !s.direct ? ' · Referencia orientativa' : ''}${s.api ? '' : ' (solo enlace)'}`,
+    key: s.api ? `${s.src}:${s.id}` : `link:${s.url}`, api: s.api, src: s.src, id: s.id, url: s.url, history: !s.api && !!s.id && HISTORY.has(s.src), reference: !!s.reference, note: s.note, unconfirmed: !!s.unconfirmed, direct: !!s.direct,
+    label: `${s.label || s.name}${s.label ? ` · ${s.name}` : ''}${s.reference && !s.direct ? ' · Referencia orientativa' : ''}${s.api ? '' : s.id && HISTORY.has(s.src) ? ' (histórico)' : ' (solo enlace)'}`,
   });
   const list = stations.map(toOption);
   if (!list.length && f.gaugeUrl) list.push({ key: `link:${f.gaugeUrl}`, api: false, url: f.gaugeUrl, label: `${f.gauge || 'Medidor'} (solo enlace)` });
@@ -89,12 +91,12 @@ export function mountFlow(el, d) {
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* nada */ }
   const st = {
-    opt: opts.find((o) => o.key === saved[d.id]) || opts.find((o) => o.api && !o.reference) || opts.find((o) => o.api) || opts[0],
+    opt: opts.find((o) => o.key === saved[d.id]) || opts.find((o) => o.api && !o.reference) || opts.find((o) => o.api) || opts.find((o) => o.history) || opts[0],
     days: 7, on: null,
   };
   // El rango es de la estación principal (la primera con datos abiertos): no sirve para las demás.
   const baseRange = rangeOf(d.flow || {});
-  const mainKey = opts.find((o) => o.api && !o.reference)?.key;
+  const mainKey = opts.find((o) => (o.api || o.history) && !o.reference)?.key;
   const referenceNote = o => o.direct ? `<p class="fl-msg">${esc(o.note || '')}</p>` : o.reference ? `<p class="fl-msg"><b>Medidor orientativo: ${o.unconfirmed ? 'sin confirmar para este tramo' : 'no mide el tramo'}.</b> ${esc(o.note || '')} No usar esta lectura para aplicar los rangos de navegación del tramo.</p>` : '';
 
   el.classList.add('fl');
@@ -117,11 +119,8 @@ export function mountFlow(el, d) {
 
   async function load() {
     const o = st.opt;
-    if (!o.api) {
-      body.innerHTML = `<p class="fl-msg">Esta fuente no ofrece datos abiertos que la guía pueda leer: consulta el valor actual en su web.</p>
-        <p><a class="btn" href="${esc(o.url)}" target="_blank" rel="noopener">Abrir ${esc(o.label.replace(/ \(solo enlace\)$/, ''))} ↗</a></p>`;
-      return;
-    }
+    if (!o.api && o.history) { await loadHistory(o); return; }
+    if (!o.api) { linkOnly(o); return; }
     const k = `${o.key}|${st.days}`;
     if (!cache.has(k)) {
       body.innerHTML = referenceNote(o) + '<p class="fl-msg">Cargando el caudal…</p>';
@@ -131,6 +130,40 @@ export function mountFlow(el, d) {
     if (st.opt !== o) return; // han cambiado de fuente mientras cargaba
     if (data.error && !data.last) cache.delete(k);
     render(o, data);
+  }
+
+  function linkOnly(o) {
+    body.innerHTML = `<p class="fl-msg">Esta fuente no ofrece datos abiertos que la guía pueda leer: consulta el valor actual en su web.</p>
+      <p><a class="btn" href="${esc(o.url)}" target="_blank" rel="noopener">Abrir ${esc(o.label.replace(/ \((?:solo enlace|histórico)\)$/, ''))} ↗</a></p>`;
+  }
+
+  /** Solo histórico: nunca se enseña como caudal actual (sin valor grande, estado ni tendencia). */
+  async function loadHistory(o) {
+    const days = st.days === 'all' || st.days >= 365 ? st.days : 365;
+    const k = `h|${o.src}:${o.id}|${days}`;
+    if (!cache.has(k)) {
+      body.innerHTML = '<p class="fl-msg">Cargando el histórico…</p>';
+      cache.set(k, fetch(`/api/flow/${encodeURIComponent(o.src)}/${encodeURIComponent(o.id)}?days=${days}`).then((r) => r.json()).catch(() => null));
+    }
+    const x = await cache.get(k);
+    if (st.opt !== o) return;
+    if (!x?.daily || !x.series?.length) { cache.delete(k); linkOnly(o); return; }
+    const hasQ = x.series.some((p) => p[1] != null), hasH = x.series.some((p) => p[2] != null);
+    const range = o.key === mainKey ? baseRange : null;
+    const on = st.on === 'h' && hasH ? 'h' : st.on === 'q' && hasQ ? 'q' : range?.on === 'h' && hasH ? 'h' : hasQ ? 'q' : 'h';
+    W = Math.max(300, Math.round(body.clientWidth || 600)); H = W > 900 ? 240 : W > 600 ? 200 : 170;
+    body.innerHTML = `<p class="fl-msg"><b>Sin caudal en directo.</b> <span>Histórico hasta el ${esc(fmtDate(x.daily.until))}.</span> <a href="${esc(o.url)}" target="_blank" rel="noopener">Ver el valor de ahora ↗</a></p>
+      <div class="fl-tools">
+        <div class="fl-seg" role="group" aria-label="Periodo">${RANGES.filter(([n]) => n === 'all' || n >= 365).map(([n, t]) => `<button type="button" data-days="${n}" aria-pressed="${n === days}">${t}</button>`).join('')}</div>
+        ${hasQ && hasH ? `<div class="fl-seg" role="group" aria-label="Magnitud"><button type="button" data-on="q" aria-pressed="${on === 'q'}">Caudal</button><button type="button" data-on="h" aria-pressed="${on === 'h'}">Nivel</button></div>` : ''}
+      </div>
+      ${chart(x.series, on, range?.on === on ? range : null, days, x.stats?.[on])}
+      ${statsHtml(x.stats?.[on], on, x)}
+      ${x.step > 1 ? `<p class="fl-note">Para que se lea bien, el gráfico muestra la media de cada ${x.step >= 28 ? 'mes' : 'semana'}; las estadísticas se calculan con los datos diarios.</p>` : ''}
+      <p class="fl-foot">Fuente: <a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(x.station?.name || o.label)} ↗</a> · <span>${esc(x.source?.credit || '')}</span>. <span>Datos provisionales, sin validar.</span></p>`;
+    body.querySelectorAll('[data-days]').forEach((b) => b.addEventListener('click', () => { st.days = b.dataset.days === 'all' ? 'all' : Number(b.dataset.days); load(); }));
+    body.querySelectorAll('[data-on]').forEach((b) => b.addEventListener('click', () => { st.on = b.dataset.on; load(); }));
+    bindChart(body.querySelector('.fl-chart'), x.series, on, x.step || 1);
   }
 
   function render(o, x) {
@@ -187,7 +220,7 @@ function statsHtml(s, on, x) {
   if (!s) return '';
   const f = on === 'q' ? fmtQ : fmtH;
   // Con medias diarias de la fuente oficial, los extremos de esa parte son medias del día, no picos.
-  const dailyPart = x.daily && (s.tmin < x.daily.until || s.tmax < x.daily.until);
+  const dailyPart = x.daily && !x.daily.extremes && (s.tmin < x.daily.until || s.tmax < x.daily.until);
   return `<dl class="fl-stats">
     <div class="min"><dt>Mínimo</dt><dd>${esc(f(s.min))}</dd><small>${esc(fmtDate(s.tmin))}</small></div>
     <div class="mean"><dt>Media</dt><dd>${esc(f(s.mean))}</dd><small title="Media de las medias diarias">en ${s.days.toLocaleString('es-ES')} días</small></div>
@@ -335,7 +368,7 @@ export async function mountFlowStatus(el, d) {
   const ranges = rangesOf(d.flow);
   const links = opts.filter((o) => !o.api);
   const ownLinks = links.filter(l => !/^river ?map · /i.test(l.label));
-  const linkHtml = (list) => (list.length ? `<span class="fs-links">${list.map((o) => `<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.label.replace(/ \(solo enlace\)$/, ''))} ↗</a>`).join(' · ')}</span>` : '');
+  const linkHtml = (list) => (list.length ? `<span class="fs-links">${list.map((o) => `<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.label.replace(/ \((?:solo enlace|histórico)\)$/, ''))} ↗</a>`).join(' · ')}</span>` : '');
 
   if (!api.length) {
     el.innerHTML = `<div class="fs-row"><span class="fs-dot none"></span><div><b>Sin información de caudal en tiempo real</b>

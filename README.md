@@ -90,6 +90,12 @@ Código: `functions/_lib/auth.js` es el **único** sitio que comprueba el acceso
 
 Pruebas: `node --test scripts/auth.test.mjs`.
 
+## Histórico del SAIH Ebro
+
+El servidor del SAIH Ebro no contesta a GitHub ni a Cloudflare, así que no hay caudal en directo. El resumen diario desde 1997 (media, mínimo y máximo de caudal y nivel) se descarga a mano con usuario de https://www.saihebro.com/datos/historicos y se convierte con `node scripts/saih-ebro-historico.mjs <fichero>` en `public/data/caudal-historico/saih-ebro/<estación>.json`. Son ficheros estáticos: no gastan escrituras de la D1. Volver a lanzarlo con datos nuevos añade días y no borra nada.
+
+La ficha lo enseña como «Sin caudal en directo. Histórico hasta el…» (1 año, 3 años y Todo), nunca como valor actual, y sirve para proponer el caudal de un descenso pasado. Las fuentes que solo tienen histórico están en `HISTORY` (`public/js/flow-live.js`). Condiciones: citar «SAIH Ebro – Confederación Hidrográfica del Ebro» y la fecha de actualización, sin alterar los datos. Pruebas: `node --test scripts/flow-ebro.test.mjs scripts/saih-ebro-historico.test.mjs`.
+
 ## Unidades de los rangos de caudal
 
 `scripts/flow-ranges.mjs` decide si cada rango es caudal (m³/s) o nivel. Usa la unidad de la celda (`0,6m`, `40cm`, `25 m³/s`), la de la columna «Rivermap Units» o la del extracto de RiverMap. Si whitewater.guide o RiverApp no la dicen, se comparan con las demás fuentes de la fila, y si no se puede saber **no se usan**: el registro de la sincronización los lista. Para activarlos, escribe la unidad en una de las celdas. El rango de Packrafting.cat (columnas «Caudal Min/Max» y «Caudal Ideal Min/Max») manda en la ficha, el mapa y los avisos si tiene mínimo, ideal y máximo; las demás fuentes se pueden elegir en la ficha. Pruebas: `node --test scripts/flow-ranges.test.mjs`.

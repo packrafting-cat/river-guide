@@ -2,6 +2,7 @@
 // histórico de la fuente (Hub'Eau y USGS, las dos con caudales diarios de hace décadas).
 import { SOURCES } from './flow-sources.js';
 import { readPoints } from './flow-store.js';
+import { ebroDays } from './flow-ebro.js';
 
 const DAY = 864e5, MIN = 6e4;
 const UA = { accept: 'application/json', 'user-agent': 'TheRiverGuide/1.0 (+https://kayak-whitewater-river-guide.packrafting.cat; info@packrafting.cat)' };
@@ -52,6 +53,13 @@ const REMOTE = {
     const v = num((j.features || []).find((x) => String(x.properties?.time).startsWith(day))?.properties?.value);
     return one(v == null || v < -999 ? null : v * 0.0283168);
   },
+  async 'saih-ebro'(id, day, env) {
+    const n = Number(day.replaceAll('-', '')), r = (await ebroDays(env, id)).find((x) => x[0] === n);
+    if (!r) return null;
+    const part = (v, min, max) => (v == null ? null : { v: r3(v), min: r3(min ?? v), max: r3(max ?? v), mean: true });
+    const q = part(r[1], r[2], r[3]), h = part(r[4], r[5], r[6]);
+    return q || h ? { ...(q ? { q } : {}), ...(h ? { h } : {}) } : null;
+  },
 };
 async function remote(src, id, day, t0, t1, at, env) {
   if (!Object.hasOwn(REMOTE, src)) return null;
@@ -61,7 +69,7 @@ async function remote(src, id, day, t0, t1, at, env) {
   if (hit) return hit.json();
   let out = null, failed = false;
   // El último mes: lecturas con hora. Más atrás (o si no hay), la media del día.
-  if (Date.now() - t0 < 28 * DAY) {
+  if (Date.now() - t0 < 28 * DAY && !SOURCES[src].pushed) {
     try { out = summarize((await SOURCES[src].fetch(id, t0, env)).points.filter((p) => p.t >= t0 && p.t < t1), at); } catch { failed = true; }
   }
   if (!out) { try { out = await REMOTE[src](id, day, env); } catch { failed = true; } }

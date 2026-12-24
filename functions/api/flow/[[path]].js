@@ -28,6 +28,7 @@ import { arpaPiemonte } from '../../_lib/flow-arpa.js';
 import { cfrToscana } from '../../_lib/flow-toscana.js';
 import { inspectIngestOIDC } from '../../_lib/ingest-oidc.js';
 import { dayFlow } from '../../_lib/flow-day.js';
+import { ebroDays, ebroTime } from '../../_lib/flow-ebro.js';
 import { judge } from '../../_lib/flow-alerts.js';
 import { ensureFlow, lastFrom, merge, readPoints, round, savePoints, stationRow, thin, unpack } from '../../_lib/flow-store.js';
 
@@ -197,6 +198,11 @@ const DAILY = {
     }
     return out.sort((a, b) => a[0] - b[0]);
   } },
+  // SAIH Ebro: resumen diario desde 1997, descargado a mano (scripts/saih-ebro-historico.mjs). Su servidor no nos contesta.
+  // Puntos [t, q, h, qmin, hmin, qmax, hmax]: trae los extremos reales de cada día.
+  'saih-ebro': { credit: 'SAIH Ebro', extremes: true, async get(sid, from, env) {
+    return (await ebroDays(env, sid)).map(([d, q, qmin, qmax, h, hmin, hmax]) => [ebroTime(d) + 12 * HOUR, q, h, qmin, hmin, qmax, hmax]).filter((p) => p[0] >= from);
+  } },
 };
 async function dailyBefore(src, sid, from, to, env) {
   const D = DAILY[src];
@@ -211,7 +217,7 @@ async function dailyBefore(src, sid, from, to, env) {
       if (!Array.isArray(pts)) pts = [];
       if (c && pts.length) await c.put(cacheKey, new Response(JSON.stringify(pts), { headers: { 'cache-control': 'public, max-age=43200', 'content-type': 'application/json' } }));
     }
-    return pts.filter((p) => p[0] >= from && p[0] < to - 6 * HOUR && p[1] != null);
+    return pts.filter((p) => p[0] >= from && p[0] < to - 6 * HOUR && (p[1] != null || p[2] != null));
   } catch { return []; }
 }
 
@@ -330,9 +336,11 @@ async function station(db, env, request, src, sid) {
     const to = series.length ? series[0][0] - (long ? 12 * HOUR : 0) : Date.now();
     const d = await dailyBefore(src, sid, all ? ALL_FROM : t0, to, env);
     if (d.length) {
-      series = [...d, ...series];
+      // Sin lecturas propias, el histórico acaba el último día de la fuente, no hoy.
+      const until = series.length ? to : d.at(-1)[0];
+      series = [...d.map((p) => p.slice(0, 3)), ...series];
       statPts = [...d, ...statPts];
-      daily = { from: d[0][0], until: to, n: d.length, credit: DAILY[src].credit };
+      daily = { from: d[0][0], until, n: d.length, credit: DAILY[src].credit, ...(DAILY[src].extremes ? { extremes: true } : {}) };
     }
   }
   const stats = statsFor(statPts, t0);
