@@ -321,6 +321,10 @@ function riverGuruLinks(article, pdf) {
 /** Valores admitidos en «Fuente de datos» (id de la pestaña «Fuentes»). Vacío = datos propios. */
 const DATA_SOURCES = new Set(['mayan-whitewater', 'sup-embalses-rios']);
 
+/** Cierre común de los tramos del libro «Rutas SUP en embalses y ríos»: no los hemos bajado y en el Tajo hace falta declaración responsable. */
+const BOOK_NOTE = 'Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.';
+const bookNote = (text, src) => (/^sup-embalses-rios$/i.test(src || '') ? [text, BOOK_NOTE].filter(Boolean).join(' ') : text);
+
 /** Lista blanca: lo único que se publica de cada fila. */
 function buildSection(get, id, sourceRow) {
   const pick = pickFor(id, sourceRow);
@@ -390,7 +394,7 @@ function buildSection(get, id, sourceRow) {
     sheet: [get('Caudal\nMin') || get('Caudal Min'), get('Caudal\nMax') || get('Caudal Max'), get('Caudal Ideal Min'), get('Caudal Ideal Max')],
   });
   // En un tramo sacado de un libro, el rango es del libro, no una recomendación nuestra.
-  if (clean(get('Fuente de datos')).toLowerCase() === 'sup-embalses-rios') for (const r of ranges) if (r.src === 'Packrafting.cat') r.src = 'SUP en embalses y ríos';
+  if (clean(get('Fuente de datos')).toLowerCase() === 'sup-embalses-rios') for (const r of ranges) if (r.src === 'Packrafting.cat') r.src = 'Rutas SUP en embalses y ríos';
   if (ranges.length) flow.ranges = ranges;
   // m³/s es lo que se entiende sin unidad: no se rellena, para no avisar de un cambio a quien sigue el tramo.
   if (!rmUnits && units && units !== 'm³/s') flow.units = units;
@@ -1722,7 +1726,7 @@ function calendarRow(get, s, row) {
     grade: s?.flatwater ? null : grade(get('river_class'), cat)?.label || null,
     putIn: clean(get('Inicio')).replace(/^https?:.*/, ''), takeOut: clean(get('Fin')).replace(/^https?:.*/, ''), transport: cleanTransport(get('Transporte')), duration: clean(get('Duración')) || null,
     rating: stars(get('VAL')), wikiloc: url(get('wikilocUrl')), blog: blogOk ? blog : null, blogState: pub ? 'published' : 'draft', videos: videoList(get),
-    description: clean(get('Descripción')), highlights: clean(get('Rapidos, peligros o otros sitios de interés principal')), notes: clean(get('Notas')),
+    description: bookNote(clean(get('Descripción')), clean(get('Fuente de datos'))), highlights: clean(get('Rapidos, peligros o otros sitios de interés principal')), notes: clean(get('Notas')),
   });
 }
 
