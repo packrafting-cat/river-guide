@@ -1,11 +1,11 @@
 /** /aviso-legal/: quién está detrás de la guía (artículo 10 de la LSSI). Los datos los usa también /privacidad/. Traducciones en i18n/privacidad.mjs. */
 export const OWNER = {
   name: 'ASOCIACIÓN PACKRAFTING CAT', nif: 'G24741274', rna: '632266', mail: 'info@packrafting.cat',
-  address: '', // PENDIENTE: domicilio de la asociación. Es obligatorio: no publicar esta página sin él (scripts/legal.test.mjs lo comprueba).
+  address: 'C/ Alcanyiz, 26, 4.º 2.ª, 43500 Tortosa (Tarragona)', // domicilio social: estatutos, art. 5, y Registro Nacional de Asociaciones
 };
 export const LEGAL_TITLE = 'Aviso legal', LEGAL_LEAD = 'Quién está detrás de The River Guide y en qué condiciones se usa.', LEGAL_DESC = 'Titular de The River Guide by Packrafting.cat, datos de contacto y condiciones de uso.';
 const mail = `<a href="mailto:${OWNER.mail}">${OWNER.mail}</a>`;
-/** Datos del titular. Sin domicilio no se inventa nada: la línea no sale. */
+/** Datos del titular. */
 export const ownerHtml = (o = OWNER, email = true) => `<ul><li translate="no">${o.name}</li><li>NIF ${o.nif}</li><li><span>Registro Nacional de Asociaciones:</span> ${o.rna}</li>${o.address ? `<li><span>Domicilio:</span> <span translate="no">${o.address}</span></li>` : ''}${email ? `<li><span>Email:</span> ${mail}</li>` : ''}</ul>`;
 const SECTIONS = [
   ['Uso de la guía', [

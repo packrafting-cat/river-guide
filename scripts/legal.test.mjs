@@ -51,10 +51,11 @@ test('todos los formularios que piden datos llevan el resumen', () => {
 });
 test('los textos están traducidos y el pie enlaza el aviso legal', async () => {
   const known = new Set(Object.keys(JSON.parse(read('public/i18n/fr.json'))));
-  const same = /^(NIF|ASOCIACIÓN|info@|\d|Email)/;
+  const same = /^(NIF|ASOCIACIÓN|C\/ |info@|\d|Email)/;
   for (const h of [legalMain(), privacyMain(), dataNote(), dataNote('ficha'), dataNote('compra')]) for (const t of h.split(/<[^>]+>/).map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean)) assert.ok(known.has(t) || same.test(t), `sin traducir: ${t}`);
   for (const p of ['guia', 'compra', 'compras', 'privacidad', 'aviso-legal']) assert.match(read(`public/${p}/index.html`), /href="\/aviso-legal\/"/, p);
 });
 test('el aviso legal lleva el domicilio de la asociación (obligatorio antes de publicar)', () => {
   assert.ok(OWNER.address, 'falta OWNER.address en scripts/legal-page.mjs');
+  for (const p of ['aviso-legal', 'privacidad']) assert.ok(read(`public/${p}/index.html`).includes(OWNER.address), p);
 });
