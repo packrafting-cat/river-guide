@@ -1,8 +1,10 @@
 // «Tu cuenta» en /mi/: crearla y entrar con passkey, unir lo enviado sin cuenta, dispositivos y borrado.
-import { call, deviceName, login, register, signup, supported } from './passkey.js?v=2';
+import * as passkey from './passkey.js?v=2';
+import { emailField, emailNote, showEmail, signupByEmail, takeNews } from './alta-email.js';
 import { cid } from './comunidad.js?v=6';
 import { getSettings } from './settings.js?v=3';
 
+const { call, deviceName, login, register, supported } = passkey;
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const day = (t) => new Date(t * 1000).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
 const saved = () => { try { return (JSON.parse(localStorage.getItem('rg-propuestas')) || []).map(({ id, key }) => ({ id, key })); } catch { return []; } };
@@ -62,6 +64,8 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
     if (b.isConnected) b.disabled = false;
   };
   const on = (s, fn) => { const b = $(s); if (b) b.onclick = act(b, fn); };
+  const news = a && !notice && takeNews(); // recién creada desde «Entrar»
+  if (news) { notice = news.text; good = news.ok; }
   const msg = `<p class="ac-msg${good ? ' is-good' : ''}" role="status" data-msg>${esc(notice)}</p>`; notice = ''; good = false;
   if (show) { show = false; setTimeout(() => el.scrollIntoView({ block: 'center' })); }
 
@@ -123,18 +127,17 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
   if (!a) {
     el.innerHTML = `<h2>👤 Tu cuenta</h2>
       <p>Con una cuenta tus aportaciones te siguen en cualquier dispositivo. Es opcional: puedes seguir usando la guía sin ella.</p>
-      <form class="ac-new"><label>Nombre o alias<input name="name" maxlength="40" autocomplete="nickname" value="${esc(getSettings().alias || '')}"></label><button class="btn primary">Crear mi cuenta</button></form>
+      <form class="ac-new" novalidate>${emailField}<button class="btn primary">Crear mi cuenta</button></form>${emailNote(getSettings().alias)}
       <p><button type="button" class="btn" data-login>Ya tengo cuenta: entrar</button></p>${msg}
       ${state.mail ? '<details><summary>He perdido mi dispositivo</summary><form class="ac-new" data-recover novalidate><label>Tu email de recuperación<input name="email" type="email" maxlength="120" autocomplete="email"></label><button class="btn">Enviarme un enlace</button></form></details><details><summary>Soy socio y he olvidado mi cuenta @packrafting.cat</summary><form class="ac-new" data-forgot novalidate><label>El email que diste a la asociación<input name="email" type="email" maxlength="120" autocomplete="email"></label><button class="btn">Recordarme mi cuenta</button></form></details>' : ''}
       <details><summary>Cómo funciona y qué guardamos</summary>
         <p>Entras con la huella, la cara o el PIN de tu dispositivo (una passkey). No hay contraseña y tu huella nunca sale del dispositivo.</p>
         <p>Guardamos tu nombre o alias, la clave pública de cada dispositivo y qué aportaciones son tuyas. ${state.mail ? 'El email es opcional: se guarda cifrado y solo sirve para recuperar la cuenta.' : 'No pedimos email.'} Puedes borrar la cuenta cuando quieras.</p><p><a href="/privacidad/">Política de privacidad</a></p></details>`;
+    showEmail(el, state.mail);
     const f = $('form');
     f.onsubmit = act(f.querySelector('button'), async () => {
-      const name = f.elements.name.value.trim();
-      if (!name) { f.elements.name.focus(); throw new Error('Pon un nombre o alias.'); }
-      await signup(name, deviceName());
-      await again('¡Cuenta creada!');
+      const r = await signupByEmail(passkey, f.elements.email, lang(), getSettings().alias);
+      await again(r.text, r.ok);
     });
     const rf = $('[data-recover]');
     if (rf) rf.onsubmit = act(rf.querySelector('button'), async () => {
