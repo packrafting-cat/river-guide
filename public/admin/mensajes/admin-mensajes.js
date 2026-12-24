@@ -4,7 +4,7 @@ import { KINDS, LANGS, LIMITS, begun, bodyError, plain, quiet, safeUrl } from '/
 import { card, entry } from '/js/mensajes.js?v=4';
 import { cropper } from './recorte.js?v=2';
 import { NETS } from './redes-modelo.js?v=1';
-import { openNets } from './redes.js?v=1';
+import { openNets } from './redes.js?v=2';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -65,8 +65,11 @@ async function sendPush(m) {
 function render() {
   $('#list').innerHTML = messages.map((m) => {
     const [cls, text] = state(m), left = LANGS.filter((l) => !m.tr[l]?.title);
-    return `<article class="item ${cls}"><h2>${KINDS[m.kind][0]} ${esc(m.title)}</h2><p>${text}${m.rev ? ` · Reactivado ${m.rev === 1 ? '1 vez' : `${m.rev} veces`}` : ''}</p>${m.push ? `<p>${m.push.done ? 'Enviado' : 'Envío a medias'} por push a ${devices(m.push.sent)}</p>` : ''}${Object.keys(m.redes).length ? `<p>En redes: ${Object.keys(NETS).filter((k) => m.redes[k]).map((k) => `${NETS[k].name} (${day(m.redes[k])})`).join(', ')}</p>` : ''}${left.length ? `<p class="hint">Sin traducir: ${left.map((l) => NAMES[l].toLowerCase()).join(', ')}</p>` : ''}
-      <div class="acts"><button type="button" data-edit="${m.id}" aria-label="Editar ${esc(m.title)}">Editar</button><button type="button" data-nets="${m.id}" aria-label="Preparar para redes ${esc(m.title)}">Preparar para redes</button>${pushable(m) ? `<button type="button" data-push="${m.id}"${busy ? ' disabled' : ''} aria-label="Enviar por push ${esc(m.title)}">${m.push ? 'Seguir el envío por push' : `Enviar por push a ${devices(audience[m.kind])}`}</button>` : ''}${floating(m) ? `<button type="button" data-again="${m.id}" aria-label="Volver a mostrar ${esc(m.title)}">Volver a mostrar a todos</button>` : ''}${m.status === 'published' ? `<button type="button" data-off="${m.id}" aria-label="${cls === 'soon' ? 'Cancelar la programación de' : 'Retirar'} ${esc(m.title)}">${cls === 'soon' ? 'Cancelar la programación' : 'Retirar de la web'}</button>` : ''}</div></article>`;
+    const nets = Object.keys(NETS).filter((k) => m.redes[k]).map((k) => `${NETS[k].name} (${day(m.redes[k])})`);
+    const more = [m.rev && `Reactivado ${m.rev === 1 ? '1 vez' : `${m.rev} veces`}`, m.push && `${m.push.done ? 'Enviado' : 'Envío a medias'} por push a ${devices(m.push.sent)}`, nets.length && `En redes: ${nets.join(', ')}`, left.length && `Sin traducir: ${left.map((l) => NAMES[l].toLowerCase()).join(', ')}`].filter(Boolean);
+    const b = (what, cls, label, text2) => `<button type="button" class="${cls}" data-${what}="${m.id}"${what === 'push' && busy ? ' disabled' : ''} aria-label="${label} ${esc(m.title)}">${text2}</button>`;
+    return `<article class="item ${cls}"><h2>${KINDS[m.kind][0]} ${esc(m.title)}</h2><p class="meta"><b>${text}</b></p>${more.length ? `<p class="meta">${more.join(' · ')}</p>` : ''}
+      <div class="acts">${b('edit', '', 'Editar', 'Editar')}${b('nets', '', 'Preparar para redes', 'Preparar para redes')}${pushable(m) ? b('push', 'soft', 'Enviar por push', m.push ? 'Seguir el envío por push' : `Enviar por push a ${devices(audience[m.kind])}`) : ''}${floating(m) ? b('again', 'soft', 'Volver a mostrar', 'Volver a mostrar a todos') : ''}${m.status === 'published' ? b('off', 'soft', cls === 'soon' ? 'Cancelar la programación de' : 'Retirar', cls === 'soon' ? 'Cancelar la programación' : 'Retirar de la web') : ''}</div></article>`;
   }).join('') || '<p class="hint">Todavía no hay mensajes.</p>';
 }
 function data(status) {

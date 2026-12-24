@@ -32,68 +32,78 @@ function draw(canvas, { photo, focus, move, shape, title }) {
 
 /** save(net, done) → apunta en qué red se ha publicado y devuelve el mensaje. */
 export async function openNets(m, { save, day }) {
-  const d = el('dialog', 'rd'), head = el('div', 'rd-head'), tabs = el('div', 'rd-tabs'), canvas = el('canvas'), info = el('p', 'hint'), msg = el('p', 'rd-msg');
-  const area = el('textarea'), count = el('small'), langs = el('div', 'rd-langs'), side = el('div', 'rd-text'), link = el('p', 'rd-link'), acts = el('div', 'acts'), done = el('p', 'rd-done');
   const has = tongues(m), state = Object.fromEntries(Object.entries(NETS).map(([k, n]) => [k, { langs: has.filter((l) => ['es', 'ca', 'en'].includes(l)), text: null, words: n.words, move: { x: 0, y: 0, z: 1 } }]));
   let net = 'instagram', photo = null, focus, file = null, turn = 0;
-  d.setAttribute('aria-labelledby', 'rd-t'); msg.setAttribute('role', 'status'); canvas.setAttribute('role', 'img'); area.rows = 9; area.setAttribute('aria-label', 'Texto de la publicación');
-  const h = el('h2', '', 'Preparar para redes'); h.id = 'rd-t';
-  const x = btn('rd-x', '×', () => d.close()); x.setAttribute('aria-label', 'Cerrar'); head.append(h, x);
-  tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', 'Red social');
-  const words = el('label', 'check'), wordsIn = el('input'); wordsIn.type = 'checkbox'; words.append(wordsIn, ' Título escrito en la imagen');
-  const frame = el('details'), sliders = {}; frame.append(el('summary', '', 'Ajustar el encuadre'));
-  for (const [k, name, min, max] of [['z', 'Zoom', 100, 300], ['x', 'Izquierda – derecha', -100, 100], ['y', 'Arriba – abajo', -100, 100]]) {
-    const l = el('label', '', name), i = el('input'); Object.assign(i, { type: 'range', min, max }); i.oninput = () => { state[net].move[k] = i.value / 100; image(); }; l.append(i); frame.append(l); sliders[k] = i;
-  }
+  const d = el('dialog', 'rd'), h = el('h2', '', 'Preparar para redes'), msg = el('p', 'rd-msg'), canvas = el('canvas');
+  h.id = 'rd-t'; d.setAttribute('aria-labelledby', 'rd-t'); msg.setAttribute('role', 'status'); canvas.setAttribute('role', 'img');
+  const group = (cls, label) => { const g = el('div', cls); g.setAttribute('role', 'group'); g.setAttribute('aria-label', label); return g; };
+  const tabs = group('rd-tabs', 'Red social'), langs = group('rd-chips', 'Idiomas'), look = group('rd-chips', 'Imagen');
+  const area = el('textarea'), count = el('span'), where = el('span'), under = el('p', 'rd-under'), story = el('p', 'rd-story'), text = el('div', 'rd-text');
+  area.rows = 10; area.setAttribute('aria-label', 'Texto de la publicación'); under.append(where, count); text.append(area, under, story);
+  const x = btn('rd-x', '×', () => d.close()); x.setAttribute('aria-label', 'Cerrar');
+
   const say = (t) => { msg.textContent = t; };
   const copy = async (t, ok) => { try { await navigator.clipboard.writeText(t); say(ok); } catch { area.select(); say('No se ha podido copiar: selecciona el texto y cópialo a mano.'); } };
-  const short = () => inLang(m, state[net].langs[0]).title;
+  const main = () => state[net].langs[0], url = () => netUrl(m, net, main());
 
+  // ---- imagen
+  const words = btn('', 'Título', () => { state[net].words = !state[net].words; paint(); }); words.title = 'Escribir el título en la imagen';
+  const frame = el('div', 'rd-frame'), sliders = {}, framing = btn('', 'Encuadre', () => { frame.hidden = !frame.hidden; framing.setAttribute('aria-expanded', String(!frame.hidden)); });
+  frame.hidden = true; framing.setAttribute('aria-expanded', 'false');
+  for (const [k, name, min, max] of [['z', 'Zoom', 100, 300], ['x', 'Horizontal', -100, 100], ['y', 'Vertical', -100, 100]]) {
+    const l = el('label', '', name), i = el('input'); Object.assign(i, { type: 'range', min, max }); i.oninput = () => { state[net].move[k] = i.value / 100; image(); }; l.append(i); frame.append(l); sliders[k] = i;
+  }
+  look.append(words, framing);
   function image() {
-    const s = state[net], n = ++turn; file = null; share.disabled = down.disabled = true;
+    const s = state[net], n = ++turn, title = inLang(m, main()).title; file = null; go.disabled = down.disabled = true;
     canvas.setAttribute('aria-label', `Imagen para ${NETS[net].name}`);
-    draw(canvas, { photo, focus, move: s.move, shape: NETS[net].shape, title: s.words || !photo ? short() : '' });
-    canvas.toBlob((b) => { if (n !== turn || !b) return; file = new File([b], `${slug(short())}-${net}.jpg`, { type: 'image/jpeg' }); down.disabled = false; share.disabled = false; share.hidden = !navigator.canShare?.({ files: [file] }); down.className = share.hidden ? 'ok' : ''; }, 'image/jpeg', 0.9);
+    draw(canvas, { photo, focus, move: s.move, shape: NETS[net].shape, title: s.words || !photo ? title : '' });
+    canvas.toBlob((b) => { if (n !== turn || !b) return; file = new File([b], `${slug(title)}-${net}.jpg`, { type: 'image/jpeg' }); go.disabled = down.disabled = false; }, 'image/jpeg', 0.9);
   }
-  function counter() {
-    const n = lengthOf(net, area.value), max = NETS[net].max; count.textContent = `${n} de ${max} caracteres`; count.className = n > max ? 'bad' : '';
-  }
-  function text() { const s = state[net]; s.text ??= netText(m, net, s.langs); area.value = s.text; counter(); }
-  function paint() {
-    const s = state[net], story = net === 'historia', one = net === 'x' || story;
-    for (const b of tabs.children) b.setAttribute('aria-pressed', String(b.dataset.net === net));
-    langs.replaceChildren(...has.map((l) => {
-      const lab = el('label', 'check'), i = el('input'); i.type = one ? 'radio' : 'checkbox'; i.name = 'rd-lang'; i.checked = one ? s.langs[0] === l : s.langs.includes(l);
-      i.onchange = () => { const next = one ? [l] : has.filter((k) => (k === l ? i.checked : s.langs.includes(k))); if (!next.length) { i.checked = true; return; } s.langs = next; s.text = null; paint(); };
-      lab.append(i, ` ${TONGUES[l]}`); return lab;
-    }));
-    langs.hidden = has.length < 2;
-    side.hidden = story; if (!story) text();
-    info.textContent = { instagram: 'Al compartir, el texto queda copiado: pégalo en Instagram. Pon el enlace en la biografía.', historia: 'Comparte la imagen como historia y añade el adhesivo «Enlace», mejor en la parte de arriba: la dirección queda copiada.', facebook: 'Al compartir, el texto queda copiado: pégalo en Facebook.', x: 'En X va un solo idioma y una idea.' }[net];
-    link.textContent = net === 'instagram' || story ? netUrl(m, net, s.langs[0]) : ''; link.hidden = !link.textContent; copyLink.hidden = link.hidden; copyText.hidden = story;
-    wordsIn.checked = s.words; words.hidden = frame.hidden = !photo;
-    for (const k of ['x', 'y', 'z']) sliders[k].value = s.move[k] * 100;
-    const at = m.redes?.[net]; done.textContent = at ? `✅ Publicado el ${day(at)}` : ''; mark.textContent = at ? 'Quitar la marca de publicado' : 'Marcar como publicado';
-    say(''); image();
-  }
-  const share = btn('ok', 'Compartir', () => {
+
+  // ---- acciones: una principal; las demás, como enlace
+  const canShare = !!navigator.canShare?.({ files: [new File([new Uint8Array(1)], 'a.jpg', { type: 'image/jpeg' })] });
+  const download = () => { if (!file) return; const a = el('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+  const toCopy = () => (net === 'historia' ? url() : area.value);
+  const go = btn('ok rd-main', canShare ? 'Compartir' : 'Descargar imagen', () => {
     if (!file) return;
+    if (!canShare) { download(); return; }
     // Sin esperar: el navegador solo deja compartir justo después de pulsar.
-    navigator.clipboard?.writeText(net === 'historia' ? netUrl(m, net, state[net].langs[0]) : area.value).then(() => say(net === 'historia' ? 'Enlace copiado.' : 'Texto copiado: pégalo en la publicación.'), () => {});
+    navigator.clipboard?.writeText(toCopy()).then(() => say(net === 'historia' ? 'Enlace copiado: pégalo en el adhesivo.' : 'Texto copiado: pégalo en la publicación.'), () => {});
     navigator.share({ files: [file] }).catch((e) => { if (e.name !== 'AbortError') say('No se ha podido compartir: descarga la imagen y copia el texto.'); });
   });
-  const down = btn('', 'Descargar imagen', () => { if (!file) return; const a = el('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
-  const copyText = btn('', 'Copiar texto', () => copy(area.value, 'Texto copiado.')), copyLink = btn('', 'Copiar enlace', () => copy(link.textContent, 'Enlace copiado.'));
-  const mark = btn('rd-mark', '', async () => { mark.disabled = true; try { m = { ...m, redes: (await save(net, !m.redes?.[net])).redes }; paint(); } catch (e) { say(e.message); } finally { mark.disabled = false; } });
-  share.hidden = true;
-  for (const [k, n] of Object.entries(NETS)) { const b = btn('', n.name, () => { net = k; paint(); }); b.dataset.net = k; tabs.append(b); }
+  const down = btn('rd-soft', 'Descargar', download); down.hidden = !canShare;
+  const copyText = btn('rd-soft', 'Copiar texto', () => copy(area.value, 'Texto copiado.')), copyLink = btn('rd-soft', 'Copiar enlace', () => copy(url(), 'Enlace copiado.'));
+  const mark = btn('rd-soft rd-mark', '', async () => { mark.disabled = true; try { m = { ...m, redes: (await save(net, !m.redes?.[net])).redes }; paint(); } catch (e) { say(e.message); } finally { mark.disabled = false; } });
+
+  function counter() { const n = lengthOf(net, area.value), max = NETS[net].max; count.textContent = `${n} / ${max}`; count.setAttribute('aria-label', `${n} de ${max} caracteres`); count.className = n > max ? 'bad' : ''; }
+  function paint() {
+    const s = state[net], isStory = net === 'historia', one = net === 'x' || isStory;
+    d.dataset.shape = NETS[net].shape;
+    for (const b of tabs.children) { b.setAttribute('aria-pressed', String(b.dataset.net === net)); b.textContent = `${NETS[b.dataset.net].name}${m.redes?.[b.dataset.net] ? ' ✓' : ''}`; }
+    langs.replaceChildren(...has.map((l) => {
+      const on = one ? s.langs[0] === l : s.langs.includes(l), b = btn('', TONGUES[l], () => {
+        const next = one ? [l] : has.filter((k) => (k === l ? !on : s.langs.includes(k)));
+        if (next.length) { s.langs = next; s.text = null; paint(); langs.querySelector(`[lang=${l}]`).focus(); }
+      });
+      b.lang = l; b.setAttribute('aria-pressed', String(on)); return b;
+    }));
+    langs.hidden = has.length < 2;
+    area.hidden = under.hidden = copyText.hidden = isStory; story.hidden = !isStory; copyLink.hidden = net === 'facebook' || net === 'x';
+    if (isStory) story.replaceChildren(el('b', '', 'Falta el adhesivo «Enlace»'), 'Ponlo tú en Instagram, mejor en la parte de arriba.');
+    else { s.text ??= netText(m, net, s.langs); area.value = s.text; where.textContent = net === 'instagram' ? 'El enlace va en la biografía' : ''; counter(); }
+    words.setAttribute('aria-pressed', String(s.words)); look.hidden = !photo; if (!photo) frame.hidden = true;
+    for (const k of ['x', 'y', 'z']) sliders[k].value = s.move[k] * 100;
+    const at = m.redes?.[net]; mark.textContent = at ? `✓ Publicado el ${day(at)}` : 'Marcar publicado'; mark.setAttribute('aria-pressed', String(!!at));
+    say(''); image();
+  }
+  for (const k of Object.keys(NETS)) { const b = btn('', '', () => { net = k; paint(); }); b.dataset.net = k; tabs.append(b); }
   area.oninput = () => { state[net].text = area.value; counter(); };
-  wordsIn.onchange = () => { state[net].words = wordsIn.checked; image(); };
-  acts.append(share, down, copyText, copyLink); side.append(area, count);
-  const pic = el('div', 'rd-pic'), rest = el('div', 'rd-rest'), cols = el('div', 'rd-cols');
-  pic.append(canvas, words, frame); rest.append(info, langs, side, link, acts, msg, done, mark); cols.append(pic, rest);
-  if (m.img) rest.append(el('p', 'hint', 'Si se reconoce a alguien en la foto, pídele permiso antes de publicarla en redes.'));
-  d.append(head, tabs, cols); d.onclose = () => d.remove(); document.body.append(d); d.showModal();
+
+  const head = el('div', 'rd-head'), cols = el('div', 'rd-cols'), pic = el('div', 'rd-pic'), opts = el('div', 'rd-opts'), foot = el('div', 'rd-foot'), row = el('div');
+  head.append(h, x); pic.append(canvas); if (m.img) pic.append(el('p', '', '¿Se reconoce a alguien? Pídele permiso.'));
+  opts.append(langs, look, frame); cols.append(pic, opts, text); row.append(go, down, copyText, copyLink, mark); foot.append(msg, row);
+  d.append(head, tabs, cols, foot); d.onclose = () => d.remove(); document.body.append(d); d.showModal();
   if (m.img) try {
     photo = await loadImg(`/api/mensajes/imagen/${m.img_src}`);
     const c = cropRect(photo.width, photo.height, m.crop); focus = { x: (c.sx + c.sw / 2) / photo.width, y: (c.sy + c.sh / 2) / photo.height };
