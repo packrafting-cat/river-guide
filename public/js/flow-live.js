@@ -77,7 +77,7 @@ function optionsFor(d) {
   const list = stations.map(toOption);
   if (!list.length && f.gaugeUrl) list.push({ key: `link:${f.gaugeUrl}`, api: false, url: f.gaugeUrl, label: `${f.gauge || 'Medidor'} (solo enlace)` });
   list.push(...(f.references || []).map(s => toOption({ ...s, reference: true })));
-  if (d.links?.rivermapGauge) list.push({ key: `link:${d.links.rivermapGauge}`, api: false, url: d.links.rivermapGauge, label: `RiverMap · nivel actual${d.rivermap?.indirect ? ' (medidor indirecto)' : ''} (solo enlace)` });
+  if (d.links?.rivermapGauge && !stations.some((s) => s.src === 'rivermap')) list.push({ key: `link:${d.links.rivermapGauge}`, api: false, url: d.links.rivermapGauge, label: `RiverMap · nivel actual${d.rivermap?.indirect ? ' (medidor indirecto)' : ''} (solo enlace)` });
   if (d.links?.rivermap && !list.some((o) => o.url === d.links.rivermap)) list.push({ key: `link:${d.links.rivermap}`, api: false, url: d.links.rivermap, label: 'Rivermap · tramo (solo enlace)' });
   return list;
 }
@@ -503,6 +503,7 @@ export async function mountFlowStatus(el, d) {
 
   const T = x.trend?.[on];
   const tr = T && T.dir ? (T.dir === 'up' ? '↗ sube' : T.dir === 'down' ? '↘ baja' : '→ estable') : '';
+  const stName = o.src === 'rivermap' ? x.station?.name || o.label : o.label;
   const gaugeUrl = x.station?.url || o.url; // la página de la estación que da esta lectura
   const bindToggle = () => el.querySelector('.fs-toggle')?.addEventListener('click', () => {
     compact = !compact;
@@ -541,7 +542,7 @@ export async function mountFlowStatus(el, d) {
           <div class="fs-top"><b class="fs-state">${o.direct ? 'Medido en el tramo' : o.reference ? 'Referencia orientativa' : L2 ? esc(L2.t) : r ? 'Máximo desconocido' : 'Sin rango recomendado'}</b><span class="fs-val" title="${on === 'q' ? 'Caudal' : 'Nivel'}">${esc(fmtV(v, on))}</span></div>
           ${L2 && r && !o.reference ? barHtml(r, v) : ''}
           <small class="fs-desc">${o.reference ? esc(o.note || 'La estación no mide este tramo.') + ' No determina la navegabilidad.' : L2 ? `${esc(L2.d)}${esc(gTxt)}.` : r ? 'No tenemos el máximo de este tramo: no sabemos si ahora lleva demasiada agua.' : other ? 'El rango de este tramo es de otra estación y no sirve para esta lectura.' : 'No tenemos rango de navegación para este tramo: valora el caudal con la fuente o con tu experiencia.'}</small>
-          ${stale ? `<small class="fs-warn">⚠️ Valor no actualizado: es del ${esc(new Date(t).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))} (${esc(ago(t))}).</small>` : `<small class="fs-time">${dayMean(x) ? esc(dayText(t)) : `${on === 'q' ? 'Caudal' : 'Nivel'} ${esc(ago(t))}`}${tr ? ` · <span class="fs-trend">${tr}</span>` : ''} · ${gaugeUrl ? `<a href="${esc(gaugeUrl)}" target="_blank" rel="noopener">${esc(o.label)} ↗</a>` : esc(o.label)}</small>`}
+          ${stale ? `<small class="fs-warn">⚠️ Valor no actualizado: es del ${esc(new Date(t).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))} (${esc(ago(t))}).</small>` : `<small class="fs-time">${dayMean(x) ? esc(dayText(t)) : `${on === 'q' ? 'Caudal' : 'Nivel'} ${esc(ago(t))}`}${tr ? ` · <span class="fs-trend">${tr}</span>` : ''} · ${gaugeUrl ? `<a href="${esc(gaugeUrl)}" target="_blank" rel="noopener">${esc(stName)} ↗</a>` : esc(stName)}${o.src === 'rivermap' && x.source?.credit ? ` · ${esc(x.source.credit)}` : ''}</small>`}
           ${r ? `<small class="fs-range">${rangeHtml(r)}</small>` : ''}
           ${!ranges.length && !o.reference && !/^rm-/.test(d.id) ? `<small><a href="/editar/?t=${encodeURIComponent(d.id)}#rango">¿Sabes con cuánta agua se baja? Pon su rango</a></small>` : ''}
           ${pick}

@@ -143,7 +143,12 @@ La ficha lo enseña en el gráfico (1 año, 3 años y Todo), nunca como valor ac
 
 ## Tramos de RiverMap en la capa de caudal
 
-La capa «Caudal actual en el cauce» y el filtro «Caudal ahora» incluyen los tramos de RiverMap si su capa está activa. Los que tienen una estación oficial en el tramo o cerca (`scripts/rivermap-gauges.json`) salen como «Orientativo», con su lectura y sin color de nivel, porque no está confirmado que el rango de RiverMap sea de esa estación; los demás, «Sin datos». Sus estaciones van marcadas `lazy` en `flow-stations.json`: el recolector las lee cada unas 3 h (`/api/flow/refresh?importados=1`), después de las de la hoja, y quien abre el mapa no las espera. Prueba: `node --test scripts/flow-writes.test.mjs scripts/rivermap-gauges.test.mjs`.
+La capa «Caudal actual en el cauce» y el filtro «Caudal ahora» incluyen los tramos de RiverMap si su capa está activa. Hay dos lecturas, por este orden:
+
+1. **El medidor para el que RiverMap dio el rango** (`functions/_lib/flow-rivermap-red.js`): con él sí hay nivel y colores, en el mapa y en la ficha. `/data/rivermap-medidores.json` (lo genera la sincronización) dice qué medidor y qué rango usa cada tramo. `GET /api/flow/rivermap` pide a la API de RiverMap todas las lecturas en una consulta, como mucho cada 25 min, y guarda la última de cada estación en una fila de `flow_meta`. La llaman el recolector y el mapa cuando toca. Un rango sin máximo ni ideal sale como «Sin rango». Estos tramos no generan avisos.
+2. **Una estación oficial cercana** (`scripts/rivermap-gauges.json`), si el medidor no da lectura: «Orientativo», sin nivel. Van marcadas `lazy` en `flow-stations.json` y se leen cada unas 3 h (`/api/flow/refresh?importados=1`).
+
+**Fuentes:** los datos son de cada organismo y con su licencia. La ficha enseña el nombre y las condiciones que da RiverMap; una estación sin fuente conocida no se enseña. `GET /api/flow/rivermap?fuentes=1` las lista todas, con cuántos tramos usan cada una. Si una no permite enseñar sus datos, se añade su UUID a `BLOCKED`. Pruebas: `node --test scripts/flow-rivermap-red.test.mjs scripts/flow-writes.test.mjs scripts/rivermap-gauges.test.mjs`.
 
 ## Unidades de los rangos de caudal
 

@@ -74,6 +74,16 @@
         "note": "Estación oficial del mismo río que está en este mismo tramo. No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
       }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "ac4f447a-accc-4c5e-9dc3-c0024ee8e02d",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/ac4f447a-accc-4c5e-9dc3-c0024ee8e02d"
+      }
     ]
   },
   "profileRef": null,

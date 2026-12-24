@@ -6,6 +6,7 @@
  *   GET /api/flow/refresh?max=8&importados=1        → lo mismo y, después, las de los tramos de RiverMap (las pide el recolector)
  *   GET /api/flow/day?t=<tramo>&d=AAAA-MM-DD[&h=HH:MM] → caudal de ese día en los medidores del tramo (descensos)
  *   GET /api/flow/levels                            → nivel actual de cada tramo, para el filtro y la capa del mapa
+ *   GET /api/flow/rivermap[?fuentes=1]              → pone al día los medidores de los tramos de RiverMap (o enseña sus fuentes y condiciones)
  *   GET /api/flow/status                            → estado de cada estación (última lectura, error)
  *   GET /api/flow/sources                           → fuentes con API, licencias y créditos
  *
@@ -30,10 +31,11 @@ import { cfrToscana } from '../../_lib/flow-toscana.js';
 import { inspectIngestOIDC } from '../../_lib/ingest-oidc.js';
 import { dayFlow } from '../../_lib/flow-day.js';
 import { ebroDays, ebroTime } from '../../_lib/flow-ebro.js';
+import { RED_TTL, isUuid, redGauges, redNow, redReady, redSource, redSources, redStation, refreshRed } from '../../_lib/flow-rivermap-red.js';
 import { judge } from '../../_lib/flow-alerts.js';
 import { ensureFlow, lastFrom, merge, readPoints, round, savePoints, stationRow, thin, unpack } from '../../_lib/flow-store.js';
 
-const SOURCES = { ...BASE_SOURCES, ehyd, 'arpa-piemonte': arpaPiemonte, 'cfr-toscana': cfrToscana };
+const SOURCES = { ...BASE_SOURCES, ehyd, 'arpa-piemonte': arpaPiemonte, 'cfr-toscana': cfrToscana, rivermap: redSource };
 const DAY = 864e5, HOUR = 36e5;
 const TTL = 20 * 60e3;            // como mucho una consulta a la fuente cada 20 min por estación
 /** ¿La lee este servidor? Las fuentes `pushed` no, salvo las estaciones que su `ready` dé por buenas (SAIH Ebro con la API de RiverMap). */
@@ -290,7 +292,10 @@ async function rollup(db) {
 
 async function station(db, env, request, src, sid) {
   const list = await stationList(env, request);
-  const info = list.get(`${src}:${sid}`);
+  // Medidores de RiverMap: solo los de sus tramos y si se sabe de qué organismo son los datos.
+  const mine = src === 'rivermap' && isUuid(sid) && redReady(env) ? (await redGauges(env, request))[sid] : null;
+  const red = mine && await redStation(db, sid);
+  const info = red ? { name: red.name, url: red.url, tramos: Object.keys(mine) } : list.get(`${src}:${sid}`);
   if (!SOURCES[src] || !info) return json({ error: 'Estación desconocida: no está en la hoja de Packrafting.cat' }, 404);
   const q = new URL(request.url).searchParams.get('days');
   const all = q === 'all';
@@ -362,7 +367,7 @@ async function station(db, env, request, src, sid) {
     if (step) series = coarsen(series, step);
   }
   const first = Math.min(saved?.t ?? Infinity, firstDay?.d ?? Infinity, daily?.from ?? Infinity, unpack(row?.buf)[0]?.t ?? Infinity, fresh[0]?.t ?? Infinity);
-  const S = SOURCES[src];
+  const S = red ? { ...SOURCES[src], ...red.source } : SOURCES[src];
   // Último valor de cada magnitud por separado: hay fuentes que publican el caudal con retraso respecto al
   // nivel (SEPA, unos 45 min), así que la lectura más reciente puede traer solo uno de los dos.
   let { q: vq = null, tq = null, h: vh = null, th = null } = lastFrom(row) || {};
@@ -524,6 +529,16 @@ async function levels(db, env, request) {
     const l = !j.fresh ? 'stale' : !j.level ? 'norange' : j.level === 'in' ? 'good' : j.level;
     tramos[id] = { l, on: j.on, v: j.v, t: j.t };
   }
+  // Tramos de RiverMap con el medidor de su rango. Si no tiene una lectura reciente, vale antes la de referencia.
+  const red = await redNow(db, env), gauges = red.r.size ? await redGauges(env, request) : {}, old = new Map();
+  for (const [uuid, last] of red.r) {
+    for (const [id, r] of Object.entries(gauges[uuid] || {})) {
+      const j = judge(last, r ? [{ src: 'Rivermap', on: r[0], min: r[1], gmin: r[2], gmax: r[3], max: r[4] }] : []);
+      if (!j) continue;
+      const x = { l: !j.level ? 'norange' : j.level === 'in' ? 'good' : j.level, on: j.on, v: j.v, t: j.t };
+      if (now - j.t <= FRESH) tramos[id] = x; else old.set(id, { ...x, l: 'stale' });
+    }
+  }
   // Una referencia nunca entra en judge con rangos ni sustituye una lectura directa disponible.
   for (const [id, refs] of references) {
     if (tramos[id]) continue;
@@ -534,7 +549,8 @@ async function levels(db, env, request) {
     }).filter(Boolean);
     tramos[id] = values.find(x => !x.stale) || values[0] || { l: 'reference', reference: refs[0].station };
   }
-  return json({ now, late, tramos }, 200, 'public, max-age=30');
+  for (const [id, x] of old) if (!tramos[id] || tramos[id].v == null || tramos[id].stale) tramos[id] = x;
+  return json({ now, late, ...(red.late ? { lateRm: true } : {}), tramos }, 200, 'public, max-age=30');
 }
 
 export async function onRequest({ request, env, params }) {
@@ -548,6 +564,9 @@ export async function onRequest({ request, env, params }) {
     await ensureFlow(env.DB);
     if (parts[0] === 'sources') return json(Object.fromEntries(Object.entries(SOURCES).map(([k, s]) => [k, { name: s.name, country: s.country, license: s.license, ...(s.licenseUrl ? { licenseUrl: s.licenseUrl, changes: s.changes } : {}), credit: s.credit, home: s.home }])), 200, 'public, max-age=3600');
     if (parts[0] === 'refresh') return await refreshAll(env.DB, env, request);
+    if (parts[0] === 'rivermap' && parts.length === 1) {
+      return new URL(request.url).searchParams.get('fuentes') ? json(await redSources(env.DB, env, request), 200, 'public, max-age=300') : json({ ...(await refreshRed(env.DB, env, request)), ttl: RED_TTL });
+    }
     if (parts[0] === 'levels') return await levels(env.DB, env, request);
     if (parts[0] === 'day') {
       const q = new URL(request.url).searchParams, sid = q.get('t') || '';
