@@ -50,7 +50,7 @@ test('capas: manda la dirección, luego lo guardado y luego los ajustes; cambiar
   assert.equal(toggleLayer(['puntos', 'vueltas'], 'puntos', false), null, 'sin ríos a la vista no se puede quedar');
 });
 
-test('los textos de las fichas están en los cuatro idiomas', async () => {
+test('los textos de las fichas están en todos los idiomas', async () => {
   const src = await readFile(new URL('../public/js/bienvenida.js', import.meta.url), 'utf8');
   const cards = src.slice(src.indexOf('const HELLO'), src.indexOf('/** ready'));
   const map = await readFile(new URL('../public/js/bienvenida-mapa.js', import.meta.url), 'utf8');
@@ -58,8 +58,8 @@ test('los textos de las fichas están en los cuatro idiomas', async () => {
   assert.ok(mapTexts.length > 14);
   const texts = [...cards.matchAll(/'([^'\n]*[a-záéíóú]{3}[^'\n]*)'/gi)].map((m) => m[1]).filter((t) => /^[¿🔎🛶👤\p{Lu}]|^(tramos|km de|países|descensos)/u.test(t) && !/^(Arrow|INPUT|PUT$|Responsable: Asoc)/.test(t));
   assert.ok(texts.length > 35);
-  for (const l of ['en', 'ca', 'fr', 'it']) {
+  for (const l of ['en', 'ca', 'fr', 'it', 'pl']) {
     const d = JSON.parse(await readFile(new URL(`../public/i18n/${l}.json`, import.meta.url), 'utf8'));
-    for (const t of [...texts, ...mapTexts]) assert.ok(d[t] || ui3.some((r) => r[0] === t && r[['en', 'ca', 'fr', 'it'].indexOf(l) + 1]), `${l}: ${t}`);
+    for (const t of [...texts, ...mapTexts]) assert.ok(d[t] || ui3.some((r) => r[0] === t && r[['en', 'ca', 'fr', 'it', 'pl'].indexOf(l) + 1]), `${l}: ${t}`);
   }
 });

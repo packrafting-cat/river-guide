@@ -9,7 +9,7 @@ const read = (s, k) => { try { return s().getItem(k); } catch { return null; } }
 const write = (s, k, v) => { try { if (v === null) s().removeItem(k); else s().setItem(k, v); } catch { /* sin almacenamiento */ } };
 const local = () => localStorage, session = () => sessionStorage;
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
-const onMine = /^(\/(en|ca|fr|it))?\/mi\//.test(location.pathname);
+const onMine = /^(\/(en|ca|fr|it|pl))?\/mi\//.test(location.pathname);
 
 /** Lo que no está en el menú principal. También lo usa la barra de /admin/ (admin/barra.js). */
 export const MORE = [['Estadísticas', '/estadisticas/'], ['Compañeros', '/companeros/'], ['Podios', '/podios/'], ['Gotas y regalos', '/gotas/'], ['Material', '/material/'], ['Compras conjuntas', '/compras/']];

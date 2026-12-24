@@ -9,6 +9,7 @@ import { setGoogle } from '../functions/_lib/cuentas-google.js';
 import { schema } from '../functions/_lib/push.js';
 import { ensureReferences } from '../functions/_lib/references.js';
 import { linkBrowser } from '../functions/_lib/accounts.js';
+import { onRequest as comunidad } from '../functions/api/community/[[path]].js';
 import { pendingWork } from '../functions/_lib/digest.js';
 import { forgetToken, fotosDePropuesta, fotosOnDelete } from '../functions/_lib/fotos.js';
 import { olvidar } from '../functions/_lib/google-socios.js';
@@ -58,6 +59,7 @@ async function sitio(t, { conectada = true } = {}) {
   if (conectada) assert.equal((await go('cuenta', 'olga', 'POST', { code: 'c' })).s, 200);
   const subir = async (as, x) => { const a = (await go('subir', as, 'POST', app(x))).j; return { a, fin: (y) => go(`subir/${a.id}`, as, 'POST', { orig: a.orig.split('/').pop(), web: a.web.split('/').pop(), ...y }) }; };
   const club = async (as = 'ana') => { sitio.cuenta = `${as}@packrafting.cat`; const x = await go('club', as, 'POST', { code: 'c' }); sitio.cuenta = ''; return x; };
+  go.cookie = cookie;
   return { club, sql, env, go, files, log, subir, web: (a) => files.get(a.web.split('/').pop()), orig: (a) => files.get(a.orig.split('/').pop()) };
 }
 
@@ -172,4 +174,25 @@ test('en un descenso anónimo, la foto tampoco lleva nombre', async (t) => {
   const { subir, sql, club } = await sitio(t); await club();
   for (const firma of ['', 'Ana R.', undefined]) await (await subir('ana', { firma })).fin();
   assert.deepEqual(sql.prepare('SELECT autor FROM fotos ORDER BY rowid').all().map((x) => x.autor), ['', 'Ana R.', 'ana']);
+});
+test('ficha de compañero: se comparte al aprobar la propuesta, y deja de estarlo al salir de la ficha', async (t) => {
+  const { go, club, subir, web, sql, env } = await sitio(t); await club();
+  env.ASSETS = { fetch: async () => Response.json([{ id: 'ana-r', name: 'Ana R.' }]) };
+  sql.exec("CREATE TABLE IF NOT EXISTS companions_admin (key TEXT PRIMARY KEY, body TEXT NOT NULL, updated TEXT NOT NULL); INSERT INTO companions_admin VALUES ('data', '{\"companions\":[{\"id\":\"ana-r\",\"publish\":true}]}', 'x')");
+  const com = async (path, as, b) => { const r = await comunidad({ env, params: { path: path.split('/') }, waitUntil() {}, request: new Request(`${SITE}/api/community/${path}`, { method: 'POST', headers: { origin: SITE, 'content-type': 'application/json', cookie: go.cookie[as] }, body: JSON.stringify(b) }) }); return { s: r.status, j: await r.json() }; };
+  const sube = async (as = 'ana') => { const x = await subir(as, { ctx: 'persona:ana-r' }); assert.equal((await x.fin()).j.estado, 'rev', 'también las de un socio'); return x.a; };
+  const pide = (kind, fotos, as = 'ana') => com('companion-proposal', as, { id: 'ana-r', kind, fotos, permission: true });
+  const lista = () => sql.prepare("SELECT id, status FROM companion_proposals ORDER BY id").all(), ficha = () => JSON.parse(sql.prepare("SELECT body FROM companions_admin WHERE key = 'photo:ana-r'").get().body);
+  const [a, b, c] = [await sube(), await sube(), await sube()];
+  assert.equal((await pide('add-photo', [a.id], 'leo')).s, 400, 'las de otra persona no valen'); assert.equal((await go('?ctx=persona:ana-r')).s, 404);
+  assert.equal((await pide('add-photo', [a.id, b.id])).s, 200); assert.equal((await pide('avatar', [c.id])).s, 200); assert.equal(lista().length, 3);
+  assert.equal((await go('equipo', 'edu')).j.fotos.length, 0, 'se revisan en comunidad'); assert.equal((await go(`ver/${a.id}`, 'edu')).s, 200); assert.equal((await go(`ver/${a.id}`, 'leo')).s, 404); assert.ok(!web(a).publica);
+  const [p1, p2, p3] = lista();
+  assert.equal((await com(`admin/companion/${p1.id}`, 'edu', { status: 'done' })).s, 200); assert.ok(web(a).publica); assert.equal(ficha().gallery.length, 1);
+  assert.equal((await com(`admin/companion/${p2.id}`, 'edu', { status: 'rejected' })).s, 200); assert.ok(!web(b).publica && !web(b).trashed, 'descartada: sigue en su Drive');
+  assert.equal((await com(`admin/companion/${p3.id}`, 'edu', { status: 'done' })).s, 200); assert.ok(web(c).publica && ficha().avatar.url.includes('/d/'));
+  const d = await sube(); await pide('avatar', [d.id]); await com(`admin/companion/${lista().at(-1).id}`, 'edu', { status: 'done' }); assert.ok(web(d).publica && !web(c).publica, 'el avatar anterior deja de compartirse');
+  assert.equal((await go(a.id, 'ana', 'DELETE', {})).s, 200); assert.equal(ficha().gallery.length, 0); assert.ok(ficha().avatar);
+  await go(d.id, 'ana', 'DELETE', {}); assert.equal(ficha().avatar, null);
+  const e = await sube(); await pide('add-photo', [e.id]); await go(e.id, 'ana', 'DELETE', {}); assert.equal(lista().at(-1).status, 'rejected');
 });

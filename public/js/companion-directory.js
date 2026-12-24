@@ -2,9 +2,9 @@
 export const normalizeName = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 const coll = new Intl.Collator('es', { sensitivity: 'base', numeric: true });
 export const validCompanionId = (id) => typeof id === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id);
-export const companionPath = (id, lang = 'es') => `${['en','ca','fr','it'].includes(lang) ? '/' + lang : ''}/companeros/${encodeURIComponent(id)}/`;
+export const companionPath = (id, lang = 'es') => `${['en','ca','fr','it','pl'].includes(lang) ? '/' + lang : ''}/companeros/${encodeURIComponent(id)}/`;
 export const companionRoute = (pathname) => {
-  const match = pathname.match(/^\/(?:(en|ca|fr|it)\/)?companeros(?:\/([^/]+))?\/?$/);
+  const match = pathname.match(/^\/(?:(en|ca|fr|it|pl)\/)?companeros(?:\/([^/]+))?\/?$/);
   return { lang: match?.[1] || 'es', id: match?.[2] || null, matches: !!match };
 };
 // La hoja no separa nombre y apellidos: última palabra y partículas contiguas;

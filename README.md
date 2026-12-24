@@ -51,12 +51,22 @@ Navegador: Leaflet carga index.json una vez y filtra/busca en el cliente.
 
 ## Traducción automática de los textos de la hoja (DeepL)
 
-`scripts/translate-auto.mjs` (en la Action, después de la sincronización) traduce al inglés, catalán, francés e italiano los textos de la hoja que no tienen traducción a mano en `i18n/content/`: descripción, rápidos y peligros, pie y texto alternativo de la foto, y nombre y descripción de las expediciones. Cada texto se traduce **una sola vez**: la caché `data-cache/translations.json` guarda las traducciones por huella del texto en castellano, y en cada sincronización solo se envían los nuevos o modificados. Después `scripts/build-i18n.mjs` los junta en `public/i18n/<idioma>.json`; las traducciones a mano mandan.
+`scripts/translate-auto.mjs` (en la Action, después de la sincronización) traduce al inglés, catalán, francés, italiano y polaco los textos de la hoja que no tienen traducción a mano en `i18n/content/`: descripción, rápidos y peligros, pie y texto alternativo de la foto, y nombre y descripción de las expediciones. Cada texto se traduce **una sola vez**: la caché `data-cache/translations.json` guarda las traducciones por huella del texto en castellano, y en cada sincronización solo se envían los nuevos o modificados. Después `scripts/build-i18n.mjs` los junta en `public/i18n/<idioma>.json`; las traducciones a mano mandan.
 
 - Clave: secreto de repositorio `DEEPL_API_KEY` (plan DeepL API Free, 500.000 caracteres al mes; las claves Free acaban en `:fx`). Sin clave no se traduce nada y esos textos salen en castellano.
 - Para corregir una traducción automática: añadir la buena en `i18n/content/` (manda sobre la caché).
 - Prueba sin gastar: `node scripts/translate-auto.mjs --dry`.
 - Textos de la interfaz: `i18n/ui.mjs`, `i18n/ui2.mjs` e `i18n/ui3.mjs` (repaso general de diciembre de 2026). Los patrones (`~`) se prueban en este orden: ui2, ui, ui3.
+
+## Polaco e idiomas nuevos
+
+- **Textos en polaco:** `i18n/pl/interfaz.json` (interfaz) e `i18n/pl/hoja.json` (descripciones, peligros, fotos y expediciones), por texto en castellano. Un texto nuevo en `i18n/ui3.mjs` necesita también el polaco: ahí o como sexta columna de la fila (lo vigila la prueba). Si cambia un texto de la hoja, sale en castellano hasta traducirlo.
+- **Primera versión hecha con IA** (24/12/2026): falta que la revise una persona nativa que reme, sobre todo los peligros.
+- **Plurales:** el polaco tiene tres formas. En la traducción se escribe `{n} {n:odcinek|odcinki|odcinków}` (1, 2–4 y el resto; `pluralForm` en `public/js/i18n-core.js`). Los meses de las fechas, en genitivo, los pone `scripts/build-i18n.mjs`.
+- **Glosario:** tramo = odcinek · embarque = miejsce startu · desembarque = miejsce zakończenia · porteo = przenoska · presa = zapora · azud = jaz · rebufo = odwój · sifón = syfon · rápido = bystrze · caudal = przepływ · nivel = stan wody · medidor = wodowskaz · lanzadera = przewózka · crecida = wezbranie.
+- **Sitemap:** `sitemap.xml` es un índice con un archivo por idioma (`sitemap-pl.xml`…). Los seis juntos pasarían de 25 MiB, el máximo por archivo de Cloudflare Pages.
+- **Añadir otro idioma:** carpeta en `functions/`, `LANGS` de `public/js/i18n-core.js` y buscar `|pl)` y `'pl'` en `functions/`, `public/js/`, `public/admin/` y `scripts/`.
+- Pruebas: `node --test scripts/polaco.test.mjs`.
 
 ## Descensos en la ficha
 
@@ -318,6 +328,7 @@ Componente para cualquier página (`public/js/fotos.js`, estilos en `public/css/
 
 - **Dónde sale:** en cada ficha de tramo (`public/js/tramo-fotos.js`), dentro de la galería o en su propio apartado. Las fotos las ve todo el mundo; el botón de subir, de momento, solo los socios (`esSocio`). Sin fotos y sin poder subirlas, no sale nada. En «Mi guía», «Mis fotos» sirve para esconderlas o quitarlas. En `/admin/galeria/`, «Últimas publicadas» sirve para retirar una.
 - **Candidatas del calendario** (`/calendario-2027/`, ctx `calendario`): la copia sube a 4.000 px (`LADO_CAL`) para imprimir en A3. No salen en ninguna galería; retirarlas allí deja de compartirlas, y quitarlas en «Mis fotos» las quita también de candidatas. Se puede seguir pegando un álbum de Google Fotos.
+- **Ficha de compañero** (avatar y galería, ctx `persona:<id>`, `functions/_lib/companion-subidas.js`): puede subir cualquiera y siempre espera revisión, con su propuesta, en `/admin/comunidad/`. Se comparte al aprobarla y deja de compartirse al salir de la ficha; quitarla en «Mis fotos» la saca de la ficha. Se puede seguir pegando un enlace.
 - **En el formulario de descenso** (`public/js/descenso-form.js`: ficha, «Añadir un descenso» y tramo nuevo) puede subir cualquiera, con `enForm: true`: se eligen con lo demás y se suben después de enviarlo (`subirFotos`). Las de quien no tiene cuenta `@packrafting.cat` ni es socio esperan revisión en `/admin/galeria/` y cuentan en el resumen diario. Queda un campo plegado para enlaces a álbumes y vídeos.
 - **Dónde van:** del navegador a Google Drive, sin pasar por Cloudflare; en la D1 (`fotos`) queda la referencia. El servidor abre la subida y comprueba después el archivo (`functions/_lib/fotos.js`). Con cuenta `@packrafting.cat`, va al Drive del socio; sin ella, al de la cuenta de la guía.
 - **Una sola pregunta:** el socio acepta una vez en la ventana de Google y el permiso duradero se guarda cifrado con `EMAIL_SECRET` (`fotos_socios`). «Desconectar» lo borra aquí y en Google; si Google deja de aceptarlo, se vuelve a pedir.

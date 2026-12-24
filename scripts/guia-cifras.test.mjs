@@ -62,9 +62,9 @@ test('Estadísticas y Calendario: la página y el generador tienen los mismos hu
   assert.equal(fillStats('<dl></dl>', days), null);
 });
 
-test('la fecha del pie sale entera en los cuatro idiomas', async () => {
+test('la fecha del pie sale entera en todos los idiomas', async () => {
   const { makeTranslator } = await import('../public/js/i18n-core.js');
-  for (const [l, want] of Object.entries({ en: 'Data updated on December 24, 2026.', ca: 'Dades actualitzades el 24 de desembre de 2026.', fr: 'Données mises à jour le 24 décembre 2026.', it: 'Dati aggiornati il 24 dicembre 2026.' })) {
+  for (const [l, want] of Object.entries({ en: 'Data updated on December 24, 2026.', ca: 'Dades actualitzades el 24 de desembre de 2026.', fr: 'Données mises à jour le 24 décembre 2026.', it: 'Dati aggiornati il 24 dicembre 2026.', pl: 'Dane zaktualizowano: 24 grudnia 2026.' })) {
     const dict = JSON.parse(await readFile(new URL(`../public/i18n/${l}.json`, import.meta.url), 'utf8'));
     assert.equal(makeTranslator(dict).text('Datos actualizados el 24 de diciembre de 2026.'), want);
   }

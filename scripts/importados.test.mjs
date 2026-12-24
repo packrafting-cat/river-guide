@@ -43,7 +43,7 @@ test('los países que solo tienen importados tienen página y van en el sitemap;
   const own = [s('a', 'Francia', { verified: true })], imported = [s('b', 'Francia', { rivermap: {} }), s('c', 'Chequia', { rivermap: {} })];
   assert.deepEqual(importedPlaces(own, imported).map((g) => g.path), ['/paises/chequia/']);
   const x = sitemap(own, 'https://x', {}, imported);
-  for (const l of ['', '/en', '/ca', '/fr', '/it']) assert.ok(x.includes(`<loc>https://x${l}/paises/chequia/</loc>`), l);
+  for (const l of ['', '/en', '/ca', '/fr', '/it', '/pl']) assert.ok(x.includes(`<loc>https://x${l}/paises/chequia/</loc>`), l);
   assert.equal(x.match(/<loc>https:\/\/x\/paises\/francia\/<\/loc>/g).length, 1);
   assert.doesNotMatch(x, /\/eventos\//);
 });
@@ -60,7 +60,7 @@ test('las cabeceras dicen el total y cuánto es de cada fuente', async () => {
   const src = await readFile(new URL('./index-pages.mjs', import.meta.url), 'utf8') + await readFile(new URL('./section-pages.mjs', import.meta.url), 'utf8');
   assert.equal(src.match(/de la guía y \$\{thousands\([^)]*\)\} importados de RiverMap\.<\/span>/g).length, 3); // ríos, tramos y países
   const { makeTranslator } = await import('../public/js/i18n-core.js');
-  for (const l of ['en', 'ca', 'fr', 'it']) {
+  for (const l of ['en', 'ca', 'fr', 'it', 'pl']) {
     const t = makeTranslator(JSON.parse(await readFile(new URL(`../public/i18n/${l}.json`, import.meta.url), 'utf8')));
     for (const x of ['1.116 ríos: 204 de la guía y 912 importados de RiverMap.', '2.261 tramos: 544 de la guía y 1.717 importados de RiverMap.', '33 países.', 'Incluye 3 tramos importados de RiverMap']) assert.notEqual(t.text(x), x, `${l}: ${x}`);
   }
