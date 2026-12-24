@@ -29,7 +29,7 @@ import { arpaPiemonte } from '../../_lib/flow-arpa.js';
 import { cfrToscana } from '../../_lib/flow-toscana.js';
 import { inspectIngestOIDC } from '../../_lib/ingest-oidc.js';
 import { dayFlow } from '../../_lib/flow-day.js';
-import { ebroDays, ebroTime } from '../../_lib/flow-ebro.js';
+import { ebroDays, ebroTime, savedDays } from '../../_lib/flow-ebro.js';
 import { judge } from '../../_lib/flow-alerts.js';
 import { ensureFlow, lastFrom, merge, readPoints, round, savePoints, stationRow, thin, unpack } from '../../_lib/flow-store.js';
 
@@ -208,6 +208,10 @@ const DAILY = {
   'saih-ebro': { credit: 'SAIH Ebro', extremes: true, async get(sid, from, env) {
     return (await ebroDays(env, sid)).map(([d, q, qmin, qmax, h, hmin, hmax]) => [ebroTime(d) + 12 * HOUR, q, h, qmin, hmin, qmax, hmax]).filter((p) => p[0] >= from);
   } },
+  // SAIH Júcar: medias diarias del Anuario de Aforos, hasta septiembre de 2022 (scripts/anuario-aforos-historico.mjs).
+  'saih-jucar': { credit: 'Anuario de Aforos, MITECO', async get(sid, from, env) {
+    return (await savedDays(env, 'saih-jucar', sid)).map(([d, q]) => [ebroTime(d) + 12 * HOUR, q, null]).filter((p) => p[0] >= from);
+  } },
 };
 async function dailyBefore(src, sid, from, to, env) {
   const D = DAILY[src];
@@ -342,13 +346,15 @@ async function station(db, env, request, src, sid) {
     const d = await dailyBefore(src, sid, all ? ALL_FROM : t0, to, env);
     if (d.length) {
       // Sin lecturas propias, el histórico acaba el último día de la fuente, no hoy.
-      const until = series.length ? to : d.at(-1)[0];
+      const end = d.at(-1)[0], until = series.length ? to : end;
+      // Meses o años sin nada entre el histórico y nuestras lecturas (Júcar): la ficha lo dice y corta la línea.
+      const gap = series.length && to - end > 60 * DAY;
       series = [...d.map((p) => p.slice(0, 3)), ...series];
       statPts = [...d, ...statPts];
-      daily = { from: d[0][0], until, n: d.length, credit: DAILY[src].credit, ...(DAILY[src].extremes ? { extremes: true } : {}) };
+      daily = { from: d[0][0], until: gap ? end : until, ...(gap ? { gapTo: to } : {}), n: d.length, credit: DAILY[src].credit, ...(DAILY[src].extremes ? { extremes: true } : {}) };
     }
   }
-  const stats = statsFor(statPts, t0);
+  const stats = statsFor(statPts, all ? ALL_FROM : t0);
   // La tendencia sale siempre de las lecturas de las últimas horas (en los rangos largos la serie es diaria).
   let recent = series;
   if (long || (days || 0) > 7) {

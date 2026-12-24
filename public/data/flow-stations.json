@@ -4281,6 +4281,64 @@
     ]
   },
   {
+    "src": "saih-jucar",
+    "id": "12962",
+    "name": "Salida de Contreras",
+    "url": "https://saih.chj.es/aforos/12962/chart",
+    "tramos": [
+      "cabriel-aldea-de-los-carceles-al-parking-del-tete",
+      "cabriel-contreras-presa-de-miralsol-a-puente-de-vadocanas",
+      "cabriel-salto-presa-despues-embalse-contreras-a-aldea-de-los-carceles"
+    ]
+  },
+  {
+    "src": "saih-jucar",
+    "id": "13670",
+    "name": "Zagra",
+    "url": "https://saih.chj.es/aforos/13670/chart",
+    "tramos": [
+      "turia-la-caballera-zagra"
+    ]
+  },
+  {
+    "src": "saih-jucar",
+    "id": "13917",
+    "name": "Vall d'Alba",
+    "url": "https://saih.chj.es/aforos/13917/chart",
+    "tramos": [
+      "rambla-de-la-viuda-t1-tramo-del-puente-de-la-viuda-en-la-barona-a-mas-de-flores-"
+    ]
+  },
+  {
+    "src": "saih-jucar",
+    "id": "16687",
+    "name": "Salida de Sichar",
+    "url": "https://saih.chj.es/aforos/16687/chart",
+    "tramos": [
+      "mijares-tramo-despues-embalse-sitjar"
+    ]
+  },
+  {
+    "src": "saih-jucar",
+    "id": "2725",
+    "name": "Los Cantos (entrada de Arenós)",
+    "url": "https://saih.chj.es/aforos/2725/chart",
+    "tramos": [
+      "mijares-caos-de-la-cola-del-pantano-de-arenoso",
+      "mijares-escalada-y-excursiones-por-el-mijares-montanejos",
+      "mijares-tramo-de-monzona-a-campos-arenoso-embalse"
+    ]
+  },
+  {
+    "src": "saih-jucar",
+    "id": "2726",
+    "name": "Salida de Arenós",
+    "url": "https://saih.chj.es/aforos/2726/chart",
+    "tramos": [
+      "mijares-clasico-el-chorro-estrecho-chillapajaros"
+    ]
+  },
+  {
     "src": "saih-minosil",
     "id": "A029",
     "name": "RÍO CABRERA PTE DOMINGO FLÓREZ A029 (1734)",

@@ -3,9 +3,6 @@
 name: Histórico del Anuario de Aforos
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/caudal-gota]
-    paths: [.github/workflows/anuario-aforos.yml, scripts/anuario-aforos-historico.mjs]
 permissions:
   contents: write
 jobs:

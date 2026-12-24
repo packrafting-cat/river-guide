@@ -1,0 +1,82 @@
+// SAIH Júcar: lecturas del Observatorio GOTA e histórico del Anuario de Aforos.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
+import { readFile } from 'node:fs/promises';
+import { onRequest } from '../functions/api/flow/[[path]].js';
+import { GOTA, gotaFetch, gotaRows } from '../functions/_lib/flow-gota.js';
+import { gaugeStations } from './gauges.mjs';
+import { parseDaily } from './anuario-aforos-historico.mjs';
+import { mountFlow } from '../public/js/flow-live.js';
+
+const HOUR = 36e5, T = Math.floor(Date.now() / 6e5) * 6e5;
+const chart = (unit, v, n = 280) => ({ dates: Array.from({ length: n }, (_, i) => new Date(T - (n - i) * 6e5).toISOString().replace('.000Z', '+00:00')), values: Array(n).fill(v), productUnits: unit });
+async function withFetch(fn, run) { const old = globalThis.fetch; globalThis.fetch = fn; try { return await run(); } finally { globalThis.fetch = old; } }
+const gota = async (u) => Response.json(String(u).includes('75e6-bddc') ? chart('m³/s', 5.4) : chart('m', 0.7));
+
+test('junta caudal y nivel, y pide como mucho 48 h', async () => {
+  const urls = [];
+  const { points } = await withFetch((u) => { urls.push(String(u)); return gota(u); }, () => gotaFetch('saih-jucar')('13670', Date.now() - 7 * 24 * HOUR));
+  assert.equal(points.length, 280);
+  assert.deepEqual([points[0].q, points[0].h], [5.4, 0.7]);
+  const q = new URL(urls[0]).searchParams;
+  assert.ok(Date.parse(q.get('to')) - Date.parse(q.get('from')) <= 48 * HOUR);
+});
+test('sin nivel vale igual; sin caudal, da error', async () => {
+  const only = (ok) => async (u) => (String(u).includes('75e6-bddc') === ok ? gota(u) : new Response('', { status: 403 }));
+  assert.equal((await withFetch(only(true), () => gotaFetch('saih-jucar')('13670', 0))).points[0].h, null);
+  await assert.rejects(withFetch(only(false), () => gotaFetch('saih-jucar')('13670', 0)), /HTTP 403/);
+  await assert.rejects(gotaFetch('saih-jucar')('1', 0), /no está emparejada/);
+});
+test('otra unidad u otra forma se rechaza; los valores vacíos o negativos no son caudal', () => {
+  assert.throws(() => gotaRows(chart('l/s', 1), 'm³/s'), /unidad/);
+  assert.throws(() => gotaRows({}, 'm³/s'), /no válida/);
+  assert.deepEqual(gotaRows({ dates: ['2026-12-24T16:00:00+00:00', '2026-12-24T16:10:00+00:00', '2026-12-24T16:20:00+00:00'], values: [null, -1, 0], productUnits: 'm³/s' }, 'm³/s'), [[Date.UTC(2026, 11, 24, 16, 20), 0]]);
+});
+test('solo las estaciones emparejadas tienen datos; las demás del Júcar siguen como enlace', () => {
+  const [a, b] = gaugeStations('https://saih.chj.es/aforos/13670/chart https://saih.chj.es/aforos/12901/chart', 'Aforo');
+  assert.deepEqual([a.api, a.label], [true, 'Zagra']);
+  assert.equal(b.api, false);
+});
+test('el Anuario: fechas, huecos, repetidos y estaciones ajenas', async () => {
+  const st = await parseDaily(['indroea;fecha;altura;caudal', '8018;02/01/1950;0.1;3.5', '8018;01/01/1950;0.1;3', '8018;03/01/1950;0.1;', '8018;02/01/1950;0.1;4', '9999;01/01/1950;1;1'], [8018]);
+  assert.deepEqual(st.get('8018').map((r) => r.slice(0, 2)), [[19500101, 3], [19500102, 4]]);
+  await assert.rejects(parseDaily(['a;b;c;d'], [8018]), /cabecera/);
+});
+
+function env() {
+  const sql = new DatabaseSync(':memory:');
+  const st = (q, a = []) => ({ bind: (...b) => st(q, b), run: async () => { const r = sql.prepare(q).run(...a); return { meta: { rows_written: Number(r.changes) } }; }, all: async () => ({ results: sql.prepare(q).all(...a) }), first: async () => sql.prepare(q).get(...a) || null });
+  return { DB: { prepare: (q) => st(q), batch: async (l) => { const o = []; for (const x of l) o.push(await x.run()); return o; } },
+    ASSETS: { fetch: async (u) => readFile(new URL(`../public${new URL(u).pathname}`, import.meta.url), 'utf8').then((x) => new Response(x, { headers: { 'content-type': 'application/json' } }), () => new Response('<html>', { headers: { 'content-type': 'text/html' } })) } };
+}
+const call = async (path, e) => (await onRequest({ request: new Request(`https://x/api/flow/${path}`), env: e, params: { path: path.split('?')[0].split('/') }, waitUntil() {} })).json();
+
+test('con los datos del repositorio: valor actual, histórico con su hueco, día pasado, mapa y ficha', async () => {
+  const e = env();
+  await withFetch(gota, async () => {
+    const x = await call('saih-jucar/13670?days=7', e);
+    assert.equal(x.last.q, 5.4);
+    assert.equal(x.stale, false);
+    const all = await call('saih-jucar/13670?days=all', e);
+    assert.equal(new Date(all.daily.from).getUTCFullYear(), 1946);
+    assert.equal(new Date(all.daily.until).toISOString().slice(0, 10), '2022-09-30');
+    assert.equal(all.stats.q.max, 107.2); // las estadísticas cuentan también lo anterior a 1970
+    assert.ok(all.daily.gapTo > Date.now() - 4 * 24 * HOUR);
+    const day = await call('day?t=turia-la-caballera-zagra&d=2020-05-01', e);
+    assert.ok(day.readings[0].q.v > 0 && day.readings[0].q.mean);
+    assert.equal((await call('levels', e)).tramos['turia-la-caballera-zagra'].l, 'low'); // 5,4 con mínimo 5 e ideal 8–10
+    const body = { innerHTML: '', clientWidth: 600, querySelectorAll: (s) => (s === '[data-days]' ? [{ dataset: { days: 'all' }, addEventListener: (_, f) => { all.pick ||= f; } }] : []), querySelector: () => null };
+    const root = { innerHTML: '', classList: { add() {} }, querySelector: (s) => (s === '.fl-body' ? body : null) };
+    globalThis.fetch = async () => ({ json: async () => all });
+    mountFlow(root, JSON.parse(await readFile(new URL('../public/data/sections/turia-la-caballera-zagra.json', import.meta.url), 'utf8')));
+    await new Promise((r) => setTimeout(r, 20));
+    all.pick(); // «Todo»
+    await new Promise((r) => setTimeout(r, 20));
+    assert.match(body.innerHTML, /sin datos hasta el/);
+    assert.ok((body.innerHTML.match(/class="line" d="([^"]+)"/)[1].match(/M/g) || []).length >= 2, 'la línea se corta en el hueco');
+  });
+});
+test('cada estación con código ROEA tiene su histórico guardado', async () => {
+  for (const [id, s] of Object.entries(GOTA['saih-jucar'])) if (s.roea) assert.ok(JSON.parse(await readFile(new URL(`../public/data/caudal-historico/saih-jucar/${id}.json`, import.meta.url), 'utf8')).days.length > 10000, id);
+});

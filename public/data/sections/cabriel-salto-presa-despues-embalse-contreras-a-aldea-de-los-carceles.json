@@ -69,16 +69,16 @@
     "station": {
       "src": "saih-jucar",
       "id": "12962",
-      "api": false
+      "api": true
     },
     "stations": [
       {
         "src": "saih-jucar",
         "id": "12962",
-        "api": false,
+        "api": true,
         "name": "SAIH Júcar",
         "url": "https://saih.chj.es/aforos/12962/chart",
-        "label": null
+        "label": "Salida de Contreras"
       }
     ]
   },
