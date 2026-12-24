@@ -7,8 +7,10 @@ import { MAX, texto } from '../../public/js/calendario-fotos-modelo.js';
 
 const MODELO = '@cf/google/gemma-4-26b-a4b-it';
 const PIDE = `Describe la foto en castellano, en una sola frase de 160 caracteres como mucho, para ayudar a escribir el pie de un calendario de packraft y kayak.
-Di solo lo que se ve con claridad: cuántas personas y qué hacen, la embarcación y su color (packraft: balsa hinchable de una o dos plazas; kayak: rígido), si llevan bicis, el agua (rápido, salto, remanso, lago) y el paisaje.
-Si se ve algún niño, dilo. No digas nombres, ni qué río o lugar puede ser, ni la edad, el origen o el aspecto físico de nadie, y no leas marcas. Sin valoraciones («espectacular», «impresionante») y sin empezar por «La foto» o «En la imagen».
+Di solo lo que se ve con claridad: cuántas personas y qué hacen (remar, saltar, esperar en la orilla, llevar el barco a cuestas), la embarcación y su color, si llevan bicis, el agua (rápido, salto, remanso, lago) y algún detalle concreto del paisaje. Cuenta también los barcos vacíos y a quien está al fondo.
+Las embarcaciones son casi siempre packrafts: balsas hinchables cortas, anchas, de tubos redondos y gruesos, a menudo con cubrebañeras. Escribe «packraft» aunque se parezca a un kayak o esté en tierra. Escribe «kayak» solo si es claramente de plástico rígido, estrecho y con aristas; nunca «balsa».
+Escribe siempre «persona» o «personas», nunca hombre ni mujer. Si se ve claramente algún niño, dilo. No digas nombres, ni qué río o lugar puede ser, ni la edad, el origen o el aspecto físico de nadie, y no leas marcas.
+Frase natural y directa: sin valoraciones («espectacular», «impresionante»), sin relleno («en un entorno de», «rodeado de vegetación») y sin empezar por «La foto» o «En la imagen».
 Responde solo con la frase.`;
 
 /** Respuesta del modelo → una frase limpia, o ''. */
