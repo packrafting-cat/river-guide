@@ -14,7 +14,7 @@ import { thank } from './gracias.js?v=1';
 import { mountDucks } from './patos.js?v=2';
 import { mountGifts, mountRiver } from './regalos.js?v=1';
 import { gotasHtml } from './gotas.js?v=3';
-import { montarGaleria } from './fotos.js?v=5';
+import { montarGaleria } from './fotos.js?v=6';
 import { HAZARD } from './hazards.js?v=1';
 import { profileWizard } from './companion-wizard.js';
 
@@ -206,7 +206,7 @@ async function render(giftNote = '', duckNote = '') {
   const parts = [mountAsks($('#preguntas'))];
   if ($('#actividad')) parts.push(mountActivity($('#actividad')));
   if ($('#conozco')) parts.push(mountPermission($('#conozco'), { index }));
-  if (account) parts.push(mountMyPhotos($('#mis-fotos'), !!account.google));
+  parts.push(mountMyPhotos($('#mis-fotos'), !!account?.google));
   const patos = $('#patos');
   parts.push(mountDucks(patos, { index, account, note: duckNote, reload: (t) => render('', t).then(() => $('#patos')?.scrollIntoView({ block: 'start' })) }).then(() => { patos.hidden = false; }));
   const rio = $('#rio-comun'); parts.push(mountRiver(rio).then(() => { rio.hidden = false; }));

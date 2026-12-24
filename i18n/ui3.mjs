@@ -1873,4 +1873,9 @@ export default [
   ["Todavía no has subido ninguna. Entra en la ficha de un tramo y pulsa «Añadir fotos».", "You have not uploaded any yet. Open a section's page and press “Add photos”.", "Encara no n'has pujat cap. Entra a la fitxa d'un tram i prem «Afegir fotos».", "Vous n'en avez pas encore envoyé. Ouvrez la page d'un tronçon et appuyez sur « Ajouter des photos ».", "Non ne hai ancora caricate. Apri la scheda di un tratto e premi «Aggiungi foto»."],
   ["~Ocupan {x} de {y}.", "They take up {x} of {y}.", "Ocupen {x} de {y}.", "Elles occupent {x} sur {y}.", "Occupano {x} su {y}."],
   ["Guardadas solo para ti. Están en «Mis fotos».", "Saved just for you. They are in “My photos”.", "Desades només per a tu. Són a «Les meves fotos».", "Enregistrées pour vous seul. Elles sont dans « Mes photos ».", "Salvate solo per te. Sono in «Le mie foto»."],
+  ["Fotos de la comunidad", "Community photos", "Fotos de la comunitat", "Photos de la communauté", "Foto della comunità"],
+  ["Fotos (opcional)", "Photos (optional)", "Fotos (opcional)", "Photos (facultatif)", "Foto (facoltativo)"],
+  ["¿Tienes un álbum o un vídeo? Pega el enlace", "Got an album or a video? Paste the link", "Tens un àlbum o un vídeo? Enganxa l'enllaç", "Vous avez un album ou une vidéo ? Collez le lien", "Hai un album o un video? Incolla il link"],
+  ["Enlaces a álbumes o vídeos", "Links to albums or videos", "Enllaços a àlbums o vídeos", "Liens vers des albums ou des vidéos", "Link ad album o video"],
+  ["Sube solo fotos tuyas o con permiso.", "Only upload photos that are yours or that you have permission to use.", "Puja només fotos teves o amb permís.", "N'envoyez que vos propres photos ou des photos autorisées.", "Carica solo foto tue o con permesso."],
 ];

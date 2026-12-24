@@ -169,7 +169,7 @@ export async function abrir(db, env, { quien, who, ip, origin, club }, b) {
   const id = random(12), ext = b.type.split('/')[1].replace('jpeg', 'jpg'), fecha = f.t ? iso(f.t).slice(0, 10) : 'sin-fecha';
   const base = `${fecha}_${b.ctx.replace(/[^\w-]+/g, '_').slice(0, 80)}_${id.slice(0, 6)}`;
   const [orig, copia] = await Promise.all([sesion(k.token, origin, k.folder, { name: `${base}.${ext}`, type: b.type, size, id, parte: 'o' }), sesion(k.token, origin, k.webfolder, { name: `${base}_web.jpg`, type: 'image/jpeg', size: web, id, parte: 'w' })]);
-  await insertar(db, { ...f, id, quien, casa, ctx: b.ctx, estado: 'subiendo', autor: who?.name || plain(b.autor, 60), ip: who?.id ? '' : ip, bytes: size + web }).run();
+  await insertar(db, { ...f, id, quien, casa, ctx: b.ctx, estado: 'subiendo', autor: typeof b.firma === 'string' ? plain(b.firma, 60) : who?.name || '', ip: who?.id ? '' : ip, bytes: size + web }).run();
   return { id, orig, web: copia };
 }
 /** Los dos archivos han llegado: se comprueba con Google que son los de esta foto antes de darla por buena. */
@@ -197,11 +197,14 @@ async function compartir(token, file, si) {
   if (!r.ok && r.status !== 404) throw new Error(`permiso ${r.status}`);
 }
 
+/** La ruta propuesta ya está en la guía: sus fotos pasan a la ficha del tramo. */
+export const fotosDePropuesta = (db, id, sid) => db.prepare('UPDATE fotos SET ctx = ? WHERE ctx = ?').bind(`tramo:${sid}`, `propuesta:${id}`).run().catch(() => {}); // sin tabla, no hay fotos
+
 // ------------------------------------------------------------------ ver, cambiar y quitar
 const src = (web) => `https://lh3.googleusercontent.com/d/${web}`;
 const vista = (f) => ({ id: f.id, src: src(f.web), w: f.w, h: f.h, t: f.t, pie: f.pie, autor: f.autor });
 export async function publicas(db, ctx) {
-  if (!CTX.test(ctx || '')) return no('no encontrado', 404);
+  if (!CTX.test(ctx || '') || /^propuesta:/.test(ctx)) return no('no encontrado', 404);
   return { fotos: (await db.prepare("SELECT * FROM fotos WHERE ctx = ? AND estado = 'ok' AND vis = 'si' ORDER BY COALESCE(t, 0) DESC, created DESC LIMIT 300").bind(ctx).all()).results.map(vista) };
 }
 const propia = (f) => ({ ...vista(f), src: f.vis === 'si' && f.estado === 'ok' ? src(f.web) : `/api/fotos/ver/${f.id}`, ctx: f.ctx, casa: f.casa, vis: f.vis, estado: f.estado });

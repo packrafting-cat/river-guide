@@ -60,8 +60,10 @@ export async function countOf(db, id) {
   if (!id) return 0;
   const list = (await present(db)).filter(([, o]) => !o.quiet);
   const n = await Promise.all(list.map(([t]) => db.prepare(`SELECT COUNT(*) AS n FROM ${t} WHERE cid = ?`).bind(id).first()));
-  return n.reduce((s, x) => s + x.n, 0);
+  const f = await hayFotos(db) ? (await db.prepare("SELECT COUNT(*) AS n FROM fotos WHERE quien = ? AND estado <> 'subiendo'").bind(id).first()).n : 0;
+  return n.reduce((s, x) => s + x.n, f);
 }
+const hayFotos = async (db) => !!await db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'fotos'").first();
 
 /** Une a la cuenta lo enviado desde un navegador. proposals: [{ id, key }], las rutas que guarda ese navegador con su clave. */
 export async function linkBrowser(db, uid, cid, proposals = []) {
@@ -73,6 +75,7 @@ export async function linkBrowser(db, uid, cid, proposals = []) {
       if (o.only) run.push(db.prepare(`DELETE FROM ${t} WHERE cid = ?`).bind(from));
     }
   }
+  if (from && await hayFotos(db)) run.push(db.prepare('UPDATE fotos SET quien = ? WHERE quien = ?').bind(to, from));
   if (list.some(([t]) => t === 'proposals')) {
     for (const p of (Array.isArray(proposals) ? proposals : []).slice(0, 50)) {
       const id = Number(p?.id);

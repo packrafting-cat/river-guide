@@ -16,6 +16,7 @@ export const SECTIONS = [
   ]],
   ['Qué guardamos y para qué', [
     'Lo que envías: valoraciones, comentarios, correcciones, descensos, avisos de peligro, rutas, GPX y fotos. Sirve para mejorar la guía. Revisa que un GPX no empiece en tu casa.',
+    'Si subes fotos sin tener cuenta @packrafting.cat, se guardan en el Drive de la guía. Salen cuando el equipo las revisa, y se ve una copia sin la ubicación ni los datos de la cámara. Los originales no se comparten.',
     'Tu nombre o alias, si lo escribes. Si aportas una ruta nueva, sale como autor en su ficha. En los demás agradecimientos solo sale si marcas la casilla.',
     'Las preguntas que te hace el equipo sobre una ruta que has enviado y lo que respondes. Solo las ve el equipo y se borran al cabo de un año.',
     'Tu email, si lo escribes al enviar algo. Solo lo ve el equipo y solo lo usamos para preguntarte dudas.',
