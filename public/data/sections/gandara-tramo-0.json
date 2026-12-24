@@ -44,7 +44,29 @@
     "sheet": "Rutas",
     "row": 472
   },
-  "flow": null,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": "https://visor.saichcantabrico.es/#estacion=1193",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "saih-cantabrico",
+      "id": "1193",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "saih-cantabrico",
+        "id": "1193",
+        "api": true,
+        "name": "SAI Cantábrico",
+        "url": "https://visor.saichcantabrico.es/#estacion=1193",
+        "label": "La Gándara"
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMVVsAI9RqLLuBe36GUCRqqzYBh7k-uVtduyfqc8-1oIH682zk4mD8T8r5YeYckGAf0MeguhdSyrXIg7_0w6ndXJZTDpxi_8mdqDA4j5cjkXVCgGIEC",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMVVsAI9RqLLuBe36GUCRqqzYBh7k-uVtduyfqc8-1oIH682zk4mD8T8r5YeYckGAf0MeguhdSyrXIg7_0w6ndXJZTDpxi_8mdqDA4j5cjkXVCgGIEC",
