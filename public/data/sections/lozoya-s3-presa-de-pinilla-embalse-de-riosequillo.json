@@ -24,10 +24,14 @@
   "books": [
     {
       "id": "sup-embalses-rios",
-      "title": "SUP en embalses y ríos",
+      "title": "Rutas SUP en embalses y ríos",
       "note": "sector 3, p. 532",
-      "author": "Jesús Barrón",
+      "publisher": "Autoedición",
+      "year": "2015",
       "lang": "Castellano",
+      "isbn": "9788460669968",
+      "cover": "/img/libros/sup-embalses-rios.jpg",
+      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
       "ours": true
     }
   ],
@@ -42,7 +46,7 @@
   "ratingWW": null,
   "ratingScenery": null,
   "highlights": "⚠️ El mapa de la fuente marca un paso de 5. El cañón se evita embarcando después del puente del Congosto. Cañón de Encabera, muy estrecho y con marmitas: reconocer; necesita más de 25 m³/s. Dos presas: porteo por la izquierda. Troncos al final.",
-  "description": "Época: con desembalse (abril y mayo). Caudal ideal según la fuente: 25 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 532), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "description": "El plato fuerte es el cañón de Encabera, muy estrecho y lleno de marmitas. Si no lo ves claro, puedes embarcar después del puente del Congosto y evitarlo. Son 8,65 km de grado III (4+) que solo funcionan con desembalse, normalmente en abril y mayo, con unos 25 m³/s.",
   "year": null,
   "date": null,
   "wikilocId": null,
@@ -64,7 +68,7 @@
     "units": null,
     "ranges": [
       {
-        "src": "SUP en embalses y ríos",
+        "src": "Rutas SUP en embalses y ríos",
         "on": "q",
         "min": 15,
         "gmin": 25,

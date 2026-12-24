@@ -24,10 +24,14 @@
   "books": [
     {
       "id": "sup-embalses-rios",
-      "title": "SUP en embalses y ríos",
+      "title": "Rutas SUP en embalses y ríos",
       "note": "sector 1, p. 524",
-      "author": "Jesús Barrón",
+      "publisher": "Autoedición",
+      "year": "2015",
       "lang": "Castellano",
+      "isbn": "9788460669968",
+      "cover": "/img/libros/sup-embalses-rios.jpg",
+      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
       "ours": true
     }
   ],
@@ -42,7 +46,7 @@
   "ratingWW": null,
   "ratingScenery": null,
   "highlights": "⛔ Zona del Parque Nacional de la Sierra de Guadarrama: comprueba si se puede navegar antes de ir. Paso de 4 bajo el puente al empezar. Presa del Pradillo: porteo por la izquierda. La Isla, paso estrecho y peligroso de 5: porteo por la izquierda. Valla de malla y chapa atravesada: salir antes.",
-  "description": "Época: primavera. Caudal ideal según la fuente: 15 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 524), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "description": "El Lozoya nace bravo: 6 km de grado IV al pie de Guadarrama, con un paso de 4 en el embarque y La Isla, un estrecho peligroso de 5 que se portea. Solo para palistas expertos, y solo si está permitido navegar. En primavera, con unos 15 m³/s.",
   "year": null,
   "date": null,
   "wikilocId": null,
@@ -64,7 +68,7 @@
     "units": null,
     "ranges": [
       {
-        "src": "SUP en embalses y ríos",
+        "src": "Rutas SUP en embalses y ríos",
         "on": "q",
         "min": null,
         "gmin": 15,

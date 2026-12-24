@@ -24,10 +24,14 @@
   "books": [
     {
       "id": "sup-embalses-rios",
-      "title": "SUP en embalses y ríos",
+      "title": "Rutas SUP en embalses y ríos",
       "note": "sector 1, p. 654",
-      "author": "Jesús Barrón",
+      "publisher": "Autoedición",
+      "year": "2015",
       "lang": "Castellano",
+      "isbn": "9788460669968",
+      "cover": "/img/libros/sup-embalses-rios.jpg",
+      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
       "ours": true
     }
   ],
@@ -42,7 +46,7 @@
   "ratingWW": null,
   "ratingScenery": null,
   "highlights": "Bloques de granito y dos eses de 3 en la segunda mitad. Troncos. Subidas repentinas a 60–70 m³/s.",
-  "description": "Época: octubre a abril, tras lluvias. Caudal ideal según la fuente: 12–15 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 654), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "description": "El Tiétar más bravo: 6,6 km de grado III entre bloques de granito, con dos eses de 3 en la segunda mitad. Sube muy rápido cuando llueve, así que mira el medidor justo antes de embarcar. De octubre a abril, tras lluvias, con 12–15 m³/s.",
   "year": null,
   "date": null,
   "wikilocId": null,
@@ -64,7 +68,7 @@
     "units": null,
     "ranges": [
       {
-        "src": "SUP en embalses y ríos",
+        "src": "Rutas SUP en embalses y ríos",
         "on": "q",
         "min": 12,
         "gmin": 12,

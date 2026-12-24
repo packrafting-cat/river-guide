@@ -24,10 +24,14 @@
   "books": [
     {
       "id": "sup-embalses-rios",
-      "title": "SUP en embalses y ríos",
+      "title": "Rutas SUP en embalses y ríos",
       "note": "sector 4, p. 320",
-      "author": "Jesús Barrón",
+      "publisher": "Autoedición",
+      "year": "2015",
       "lang": "Castellano",
+      "isbn": "9788460669968",
+      "cover": "/img/libros/sup-embalses-rios.jpg",
+      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
       "ours": true
     }
   ],
@@ -42,7 +46,7 @@
   "ratingWW": null,
   "ratingScenery": null,
   "highlights": "Presa pequeña al principio: se rodea por la orilla derecha. Otra represa de ramas, con paso por la derecha. Maleza en el cauce antes del final.",
-  "description": "Época: todo el año; mejor de octubre a junio. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 320), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "description": "Más de 10 km de grado II entre el puente de Montehermoso y Valrío. Un tramo para sumar kilómetros sin grandes sobresaltos, atentos a la presa del principio y a la maleza del final. Se puede hacer todo el año, pero luce más de octubre a junio.",
   "year": null,
   "date": null,
   "wikilocId": null,

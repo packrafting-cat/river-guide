@@ -24,10 +24,14 @@
   "books": [
     {
       "id": "sup-embalses-rios",
-      "title": "SUP en embalses y ríos",
+      "title": "Rutas SUP en embalses y ríos",
       "note": "sector 5, p. 374",
-      "author": "Jesús Barrón",
+      "publisher": "Autoedición",
+      "year": "2015",
       "lang": "Castellano",
+      "isbn": "9788460669968",
+      "cover": "/img/libros/sup-embalses-rios.jpg",
+      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
       "ours": true
     }
   ],
@@ -42,7 +46,7 @@
   "ratingWW": null,
   "ratingScenery": null,
   "highlights": "Garganta de unos 300 m de 4+ con cascadas y dos saltos: reconocer antes; con poca agua no se puede pasar. Pasos de 3+ al inicio. Crecidas repentinas de hasta 70 m³/s. Las salidas quedan lejos de los pueblos.",
-  "description": "Época: septiembre a abril. Caudal ideal según la fuente: 12–18 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 374), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "description": "Etapa larga y seria: 30 km por el Almonte, con pasos de 3+ al empezar y una garganta de unos 300 m de 4+ que pide bajarse a mirar. Las salidas quedan lejos de los pueblos, así que conviene madrugar o partirla en dos días. De septiembre a abril, con 12–18 m³/s.",
   "year": null,
   "date": null,
   "wikilocId": null,
@@ -64,7 +68,7 @@
     "units": null,
     "ranges": [
       {
-        "src": "SUP en embalses y ríos",
+        "src": "Rutas SUP en embalses y ríos",
         "on": "q",
         "min": 12,
         "gmin": 12,

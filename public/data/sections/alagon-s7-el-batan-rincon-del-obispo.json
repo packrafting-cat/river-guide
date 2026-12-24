@@ -24,10 +24,14 @@
   "books": [
     {
       "id": "sup-embalses-rios",
-      "title": "SUP en embalses y ríos",
+      "title": "Rutas SUP en embalses y ríos",
       "note": "sector 7, p. 328",
-      "author": "Jesús Barrón",
+      "publisher": "Autoedición",
+      "year": "2015",
       "lang": "Castellano",
+      "isbn": "9788460669968",
+      "cover": "/img/libros/sup-embalses-rios.jpg",
+      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
       "ours": true
     }
   ],
@@ -42,7 +46,7 @@
   "ratingWW": null,
   "ratingScenery": null,
   "highlights": "Un solo rápido, entre las bocas de los arroyos del Lugar y Grande. El resto, agua parada.",
-  "description": "Época: todo el año; mejor de octubre a junio. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 328), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "description": "11 km de aguas casi paradas entre El Batán y Rincón del Obispo, con un solo rápido. Buena opción para un primer día en el río o para un paseo largo con calma; toca remar. Todo el año; mejor de octubre a junio.",
   "year": null,
   "date": null,
   "wikilocId": null,

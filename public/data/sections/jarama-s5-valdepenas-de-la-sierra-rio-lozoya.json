@@ -24,10 +24,14 @@
   "books": [
     {
       "id": "sup-embalses-rios",
-      "title": "SUP en embalses y ríos",
+      "title": "Rutas SUP en embalses y ríos",
       "note": "sector 5, p. 486",
-      "author": "Jesús Barrón",
+      "publisher": "Autoedición",
+      "year": "2015",
       "lang": "Castellano",
+      "isbn": "9788460669968",
+      "cover": "/img/libros/sup-embalses-rios.jpg",
+      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
       "ours": true
     }
   ],
@@ -42,7 +46,7 @@
   "ratingWW": null,
   "ratingScenery": null,
   "highlights": "⚠️ No bajar con más de 4 m³/s: las ramas lo hacen peligroso. Azud roto de 0,5 m al empezar. Donde el río se divide, ir por la derecha. Ramas constantes: hay que bajarse a menudo. Todas las salidas, por la derecha.",
-  "description": "Época: con desembalse suave. Caudal ideal según la fuente: 4 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 486), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "description": "Aquí menos es más: con unos 4 m³/s es un descenso lento de 10,6 km entre ramas, en el que hay que bajarse a menudo; con más agua, las ramas lo hacen peligroso. Unas gafas de protección no sobran. Con desembalse suave de El Vado.",
   "year": null,
   "date": null,
   "wikilocId": null,
@@ -64,7 +68,7 @@
     "units": null,
     "ranges": [
       {
-        "src": "SUP en embalses y ríos",
+        "src": "Rutas SUP en embalses y ríos",
         "on": "q",
         "min": null,
         "gmin": 4,

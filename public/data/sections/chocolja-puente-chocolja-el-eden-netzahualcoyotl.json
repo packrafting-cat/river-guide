@@ -58,10 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/chocoljalow.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 35.23,
+    "matched": false
+  },
   "page": "/rios/chocolja/puente-chocolja-el-eden-netzahualcoyotl/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 6,
+    "max": 9,
+    "text": "6–9 h",
+    "basis": "distancia y dificultad"
+  }
 }

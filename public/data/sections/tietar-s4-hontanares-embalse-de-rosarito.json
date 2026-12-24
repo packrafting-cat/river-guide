@@ -24,10 +24,14 @@
   "books": [
     {
       "id": "sup-embalses-rios",
-      "title": "SUP en embalses y ríos",
+      "title": "Rutas SUP en embalses y ríos",
       "note": "sector 4, p. 662",
-      "author": "Jesús Barrón",
+      "publisher": "Autoedición",
+      "year": "2015",
       "lang": "Castellano",
+      "isbn": "9788460669968",
+      "cover": "/img/libros/sup-embalses-rios.jpg",
+      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
       "ours": true
     }
   ],
@@ -42,7 +46,7 @@
   "ratingWW": null,
   "ratingScenery": null,
   "highlights": "Estación AR-29, cuatro escalones: por el centro. Salto de 3 en un azud roto, pasada la junta con el Arenal. Llega a 120 m³/s con facilidad.",
-  "description": "Época: octubre a abril, tras lluvias o deshielo. Caudal ideal según la fuente: 40 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 662), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "description": "Jornada larga de 24,5 km hasta el embalse de Rosarito, con cuatro escalones en la estación de aforo y un salto de 3 en un azud roto, pasada la junta con el Arenal. El resto es grado II. De octubre a abril, tras lluvias o deshielo, con unos 40 m³/s.",
   "year": null,
   "date": null,
   "wikilocId": null,
@@ -64,7 +68,7 @@
     "units": null,
     "ranges": [
       {
-        "src": "SUP en embalses y ríos",
+        "src": "Rutas SUP en embalses y ríos",
         "on": "q",
         "min": 20,
         "gmin": 40,

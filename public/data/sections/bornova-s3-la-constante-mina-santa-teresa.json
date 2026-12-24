@@ -24,10 +24,14 @@
   "books": [
     {
       "id": "sup-embalses-rios",
-      "title": "SUP en embalses y ríos",
+      "title": "Rutas SUP en embalses y ríos",
       "note": "sector 3, p. 398",
-      "author": "Jesús Barrón",
+      "publisher": "Autoedición",
+      "year": "2015",
       "lang": "Castellano",
+      "isbn": "9788460669968",
+      "cover": "/img/libros/sup-embalses-rios.jpg",
+      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
       "ours": true
     }
   ],
@@ -42,7 +46,7 @@
   "ratingWW": null,
   "ratingScenery": null,
   "highlights": "Árboles cruzados. Restos de estructuras mineras y azudes, que se portean por la izquierda. La salida sube unos 250 m con fuerte pendiente.",
-  "description": "Época: octubre a abril, con lluvia o deshielo. Caudal ideal según la fuente: 12–15 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 398), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "description": "El Bornova pasa entre restos de minas y azudes antiguos, con 9 km de II+ y algún paso de 3. Guarda fuerzas para el final: la salida sube unos 250 m con fuerte pendiente. De octubre a abril, con lluvia o deshielo y 12–15 m³/s.",
   "year": null,
   "date": null,
   "wikilocId": null,
@@ -64,7 +68,7 @@
     "units": null,
     "ranges": [
       {
-        "src": "SUP en embalses y ríos",
+        "src": "Rutas SUP en embalses y ríos",
         "on": "q",
         "min": 12,
         "gmin": 12,

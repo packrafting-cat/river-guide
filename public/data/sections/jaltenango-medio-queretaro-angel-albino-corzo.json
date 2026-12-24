@@ -58,15 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/jaltenango.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 9.3,
+    "matched": false
+  },
   "page": "/rios/jaltenango/medio-queretaro-angel-albino-corzo/",
   "engagement": null,
   "split": null,
   "profile": null,
   "durationEst": {
-    "min": 2,
+    "min": 1.5,
     "max": 2.5,
-    "text": "2–2,5 h",
+    "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
   }
 }

@@ -24,10 +24,14 @@
   "books": [
     {
       "id": "sup-embalses-rios",
-      "title": "SUP en embalses y ríos",
+      "title": "Rutas SUP en embalses y ríos",
       "note": "sector 8, p. 494",
-      "author": "Jesús Barrón",
+      "publisher": "Autoedición",
+      "year": "2015",
       "lang": "Castellano",
+      "isbn": "9788460669968",
+      "cover": "/img/libros/sup-embalses-rios.jpg",
+      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
       "ours": true
     }
   ],
@@ -42,7 +46,7 @@
   "ratingWW": null,
   "ratingScenery": null,
   "highlights": "Roca en medio del primer rápido. Presa de 1 m hacia el km 2: se rodea por la derecha. Muchas presas de troncos en los tramos de bosque.",
-  "description": "Época: noviembre a mayo. Caudal ideal según la fuente: 12–20 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 494), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "description": "El Jarama atraviesa zonas de bosque donde los troncos forman presas a cada paso: 11,7 km de grado II (2+) más de maniobrar y salir a mirar que de rápidos. De noviembre a mayo, con 12–20 m³/s.",
   "year": null,
   "date": null,
   "wikilocId": null,
@@ -64,7 +68,7 @@
     "units": null,
     "ranges": [
       {
-        "src": "SUP en embalses y ríos",
+        "src": "Rutas SUP en embalses y ríos",
         "on": "q",
         "min": 12,
         "gmin": 12,

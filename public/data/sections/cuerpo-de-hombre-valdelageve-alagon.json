@@ -34,11 +34,15 @@
     },
     {
       "id": "sup-embalses-rios",
-      "title": "SUP en embalses y ríos",
+      "title": "Rutas SUP en embalses y ríos",
       "river": true,
       "note": "trata este río",
-      "author": "Jesús Barrón",
+      "publisher": "Autoedición",
+      "year": "2015",
       "lang": "Castellano",
+      "isbn": "9788460669968",
+      "cover": "/img/libros/sup-embalses-rios.jpg",
+      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
       "ours": true
     }
   ],
@@ -53,7 +57,7 @@
   "ratingWW": null,
   "ratingScenery": null,
   "highlights": "⛔ La fuente se contradice sobre la orilla de los porteos: reconoce cada paso desde tierra y decide allí. Tres infranqueables: un sifón y un caos de bloques seguidos, y otro a unos 2/3 del recorrido, escondido entre árboles. Paso estrecho de 5. Cascada de poco fondo. Por debajo de 10 m³/s hay más pasos que no se pueden hacer.",
-  "description": "Época: octubre a abril. Caudal ideal según la fuente: 10–12 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 418), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "description": "El tramo más serio del Cuerpo de Hombre: 10,7 km de grado IV con un paso de 5 y tres infranqueables, uno de ellos escondido entre árboles. Solo para palistas expertos, con tiempo para reconocer y portear: cuenta con más de cinco horas. De octubre a abril, con 10–12 m³/s.",
   "year": null,
   "date": null,
   "wikilocId": null,
@@ -75,7 +79,7 @@
     "units": null,
     "ranges": [
       {
-        "src": "SUP en embalses y ríos",
+        "src": "Rutas SUP en embalses y ríos",
         "on": "q",
         "min": 10,
         "gmin": 10,
@@ -109,7 +113,10 @@
   "videos": null,
   "links": {},
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 10.61,
+    "matched": true
+  },
   "page": "/rios/cuerpo-de-hombre/valdelageve-alagon/",
   "engagement": null,
   "split": null,

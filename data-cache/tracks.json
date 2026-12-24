@@ -238,6 +238,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:19:03.661Z"
  },
+ "almandro-medio-1": {
+  "key": "5163605ab75d",
+  "status": "ok",
+  "km": 27.17,
+  "matched": false,
+  "at": "2026-12-24T09:58:35.098Z"
+ },
  "almandro-medio-2": {
   "key": "32173b39baa1",
   "status": "ok",
@@ -258,6 +265,13 @@
   "km": 13.46,
   "matched": false,
   "at": "2026-12-24T08:57:39.627Z"
+ },
+ "almandro-puente-el-pozo-puente-tzajalchen": {
+  "key": "c0f4203ccf14",
+  "status": "ok",
+  "km": 10.98,
+  "matched": false,
+  "at": "2026-12-24T09:57:37.313Z"
  },
  "aoos-middle-aoos-de-palioseli-a-konitsa": {
   "key": "61671db6f78e",
@@ -538,6 +552,13 @@
   "matched": false,
   "at": "2026-12-24T08:48:21.451Z"
  },
+ "blanco-chiapas-san-caralampio-la-grandeza-rio-blanco": {
+  "key": "462536dc1faf",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 1,
+  "at": "2026-12-24T09:57:31.614Z"
+ },
  "bregava-de-do-a-stolac": {
   "key": "5548f4cfdf39",
   "status": "ok",
@@ -629,6 +650,13 @@
   "matched": false,
   "at": "2026-12-24T09:42:57.428Z"
  },
+ "cantela-lamaltzac-puente-de-san-ignacio": {
+  "key": "a7bd444e7a17",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 1,
+  "at": "2026-12-24T10:02:55.876Z"
+ },
  "cardener-t1-presa-llosa-de-cavall-a-olius": {
   "key": "b548cc5e2521",
   "status": "ok",
@@ -708,6 +736,13 @@
   "error": "sin camino por el cauce",
   "tries": 1,
   "at": "2026-12-24T09:38:43.165Z"
+ },
+ "chocolja-puente-chocolja-el-eden-netzahualcoyotl": {
+  "key": "aee78b55f5a4",
+  "status": "ok",
+  "km": 35.23,
+  "matched": false,
+  "at": "2026-12-24T10:03:47.004Z"
  },
  "cinca-congost-entremon": {
   "key": "5b65916b4237",
@@ -930,6 +965,20 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:17:56.641Z"
+ },
+ "cuerpo-de-hombre-valdelageve-alagon": {
+  "key": "47d047d21976",
+  "status": "ok",
+  "km": 10.61,
+  "matched": true,
+  "at": "2026-12-24T09:57:25.924Z"
+ },
+ "custepec-salitral-puente-poblazon": {
+  "key": "f928081bce60",
+  "status": "ok",
+  "km": 10.2,
+  "matched": false,
+  "at": "2026-12-24T10:06:13.898Z"
  },
  "dabar": {
   "key": "102c7d5bb602",
@@ -1962,6 +2011,13 @@
   "matched": true,
   "at": "2026-12-18T18:11:06.293Z"
  },
+ "jaltenango-medio-queretaro-angel-albino-corzo": {
+  "key": "fe99e979abe2",
+  "status": "ok",
+  "km": 9.3,
+  "matched": false,
+  "at": "2026-12-24T10:06:19.757Z"
+ },
  "jarama-puente-de-la-hiruela-vado-de-matallana": {
   "key": "aeb2c1e6ecb3",
   "status": "ok",
@@ -1976,12 +2032,12 @@
   "tries": 1,
   "at": "2026-12-24T09:24:16.906Z"
  },
- "jatate-valle-bajo-la-soledad-el-avellanal": {
-  "key": "0a86430199b1",
+ "jatate-cabecera-puente-petulton-balneario-jatate": {
+  "key": "3cc3e1b65b4d",
   "status": "ok",
-  "km": 54.78,
+  "km": 13.45,
   "matched": true,
-  "at": "2026-12-24T08:58:24.651Z"
+  "at": "2026-12-24T10:06:25.728Z"
  },
  "jatate-valle-bajo-la-soledad-el-avellanal": {
   "key": "0a86430199b1",
@@ -2134,12 +2190,26 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:15:53.763Z"
  },
+ "la-sierra-solosuchiapa-teapa": {
+  "key": "2afce0de03da",
+  "status": "ok",
+  "km": 23.69,
+  "matched": false,
+  "at": "2026-12-24T10:00:14.302Z"
+ },
  "la-venta-integral-canon-rio-la-venta": {
   "key": "ac808e6bc2e2",
   "status": "ok",
   "km": 61.27,
   "matched": true,
   "at": "2026-12-19T06:45:08.388Z"
+ },
+ "lacanja-lacanja-chansayab-quiringuicharo": {
+  "key": "ccb1684da609",
+  "status": "ok",
+  "km": 88.6,
+  "matched": false,
+  "at": "2026-12-24T10:06:31.923Z"
  },
  "lago-congost-de-fet": {
   "key": "f1fba6aa4a64",
@@ -3250,6 +3320,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:19:09.925Z"
+ },
+ "san-pedro-chiapas-la-competencia-rio-almandro": {
+  "key": "b168d12d6bb2",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 1,
+  "at": "2026-12-24T10:02:50.313Z"
  },
  "sana": {
   "key": "d12a49e49304",

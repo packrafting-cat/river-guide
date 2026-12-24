@@ -34,11 +34,15 @@
     },
     {
       "id": "sup-embalses-rios",
-      "title": "SUP en embalses y ríos",
+      "title": "Rutas SUP en embalses y ríos",
       "river": true,
       "note": "trata este río",
-      "author": "Jesús Barrón",
+      "publisher": "Autoedición",
+      "year": "2015",
       "lang": "Castellano",
+      "isbn": "9788460669968",
+      "cover": "/img/libros/sup-embalses-rios.jpg",
+      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
       "ours": true
     }
   ],
@@ -53,7 +57,7 @@
   "ratingWW": null,
   "ratingScenery": null,
   "highlights": "Tres saltos de unos 3 m (3+ a 4+) al empezar. Azud que se portea; la isla siguiente, por la izquierda. Salto de 4 en la garganta. Rampa con sifón y salto de poco fondo con rebufo peligroso: reconocer los dos.",
-  "description": "Época: septiembre a abril; tras lluvias, el agua dura pocas horas. Caudal ideal según la fuente: 5–6 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 382), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "description": "Corto e intenso: 4,3 km de grado IV que empiezan con tres saltos de unos 3 m y siguen con una garganta, una rampa con sifón y un salto de poco fondo. Solo para palistas expertos. Hay que ser rápidos: tras la lluvia, el agua dura pocas horas. De septiembre a abril, con 5–6 m³/s.",
   "year": null,
   "date": null,
   "wikilocId": null,
@@ -75,7 +79,7 @@
     "units": null,
     "ranges": [
       {
-        "src": "SUP en embalses y ríos",
+        "src": "Rutas SUP en embalses y ríos",
         "on": "q",
         "min": 5,
         "gmin": 5,

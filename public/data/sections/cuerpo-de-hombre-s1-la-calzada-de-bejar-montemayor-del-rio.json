@@ -24,10 +24,14 @@
   "books": [
     {
       "id": "sup-embalses-rios",
-      "title": "SUP en embalses y ríos",
+      "title": "Rutas SUP en embalses y ríos",
       "note": "sector 1, p. 412",
-      "author": "Jesús Barrón",
+      "publisher": "Autoedición",
+      "year": "2015",
       "lang": "Castellano",
+      "isbn": "9788460669968",
+      "cover": "/img/libros/sup-embalses-rios.jpg",
+      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
       "ours": true
     }
   ],
@@ -42,7 +46,7 @@
   "ratingWW": null,
   "ratingScenery": null,
   "highlights": "250 m de rápidos de 3 al empezar. Azud pequeño: porteo por la izquierda. Troncos y ramas.",
-  "description": "Época: octubre a abril. Caudal ideal según la fuente: 15–20 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 412), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "description": "Arranque con ganas: 250 m de rápidos de 3 nada más embarcar, y después 10 km de grado II hasta Montemayor del Río. Un tramo muy completo si llevas ya algo de experiencia en aguas bravas. De octubre a abril, con 15–20 m³/s.",
   "year": null,
   "date": null,
   "wikilocId": null,
@@ -64,7 +68,7 @@
     "units": null,
     "ranges": [
       {
-        "src": "SUP en embalses y ríos",
+        "src": "Rutas SUP en embalses y ríos",
         "on": "q",
         "min": 15,
         "gmin": 15,

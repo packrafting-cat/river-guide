@@ -58,10 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/lasierra.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 23.69,
+    "matched": false
+  },
   "page": "/rios/la-sierra/solosuchiapa-teapa/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 4,
+    "max": 6,
+    "text": "4–6 h",
+    "basis": "distancia y dificultad"
+  }
 }

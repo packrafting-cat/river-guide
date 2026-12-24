@@ -34,11 +34,15 @@
     },
     {
       "id": "sup-embalses-rios",
-      "title": "SUP en embalses y ríos",
+      "title": "Rutas SUP en embalses y ríos",
       "river": true,
       "note": "trata este río",
-      "author": "Jesús Barrón",
+      "publisher": "Autoedición",
+      "year": "2015",
       "lang": "Castellano",
+      "isbn": "9788460669968",
+      "cover": "/img/libros/sup-embalses-rios.jpg",
+      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
       "ours": true
     }
   ],
@@ -53,7 +57,7 @@
   "ratingWW": null,
   "ratingScenery": null,
   "highlights": "Rebufos fuertes en el cañón, sobre todo en el farallón rocoso. Troncos desde la junta con el Jaramilla. Zona aislada. Subida dura hasta el coche.",
-  "description": "Época: invierno y primavera. Caudal ideal según la fuente: 15 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 470), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "description": "El Jarama de montaña: 14,5 km de grado III (3+) por un cañón aislado, con rebufos fuertes junto al farallón rocoso. La aventura no acaba al desembarcar, porque queda una subida dura hasta el coche. Invierno y primavera, con unos 15 m³/s.",
   "year": null,
   "date": null,
   "wikilocId": null,
@@ -75,7 +79,7 @@
     "units": null,
     "ranges": [
       {
-        "src": "SUP en embalses y ríos",
+        "src": "Rutas SUP en embalses y ríos",
         "on": "q",
         "min": 10,
         "gmin": 15,

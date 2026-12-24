@@ -24,10 +24,14 @@
   "books": [
     {
       "id": "sup-embalses-rios",
-      "title": "SUP en embalses y ríos",
+      "title": "Rutas SUP en embalses y ríos",
       "note": "sector 1, p. 550",
-      "author": "Jesús Barrón",
+      "publisher": "Autoedición",
+      "year": "2015",
       "lang": "Castellano",
+      "isbn": "9788460669968",
+      "cover": "/img/libros/sup-embalses-rios.jpg",
+      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
       "ours": true
     }
   ],
@@ -42,7 +46,7 @@
   "ratingWW": null,
   "ratingScenery": null,
   "highlights": "Cañón muy técnico con saltos de 4: reconocer, sobre todo tras las pozas de La Teja y la charca Verde. Ya en el Arenal, curvas rápidas y salto en la presa antes del puente de Los Llanos. Troncos en el Arenal.",
-  "description": "Época: septiembre a abril; tras lluvias, el agua dura pocas horas. Caudal ideal según la fuente: 10–12 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 550), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "description": "Empieza en Guisando con un cañón muy técnico de 4 km, lleno de saltos de grado 4, y sigue por el Arenal hasta el puente de Los Llanos. Hay que estar muy atentos al tiempo: tras la lluvia, el agua dura pocas horas. De septiembre a abril, con 10–12 m³/s.",
   "year": null,
   "date": null,
   "wikilocId": null,
@@ -64,7 +68,7 @@
     "units": null,
     "ranges": [
       {
-        "src": "SUP en embalses y ríos",
+        "src": "Rutas SUP en embalses y ríos",
         "on": "q",
         "min": 10,
         "gmin": 10,

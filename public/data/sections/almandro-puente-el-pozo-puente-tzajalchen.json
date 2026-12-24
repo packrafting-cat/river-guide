@@ -58,7 +58,10 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/almandro-top.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 10.98,
+    "matched": false
+  },
   "page": "/rios/almandro/puente-el-pozo-puente-tzajalchen/",
   "engagement": null,
   "split": null,

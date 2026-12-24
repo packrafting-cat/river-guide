@@ -24,10 +24,14 @@
   "books": [
     {
       "id": "sup-embalses-rios",
-      "title": "SUP en embalses y ríos",
+      "title": "Rutas SUP en embalses y ríos",
       "note": "sector 6, p. 544",
-      "author": "Jesús Barrón",
+      "publisher": "Autoedición",
+      "year": "2015",
       "lang": "Castellano",
+      "isbn": "9788460669968",
+      "cover": "/img/libros/sup-embalses-rios.jpg",
+      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
       "ours": true
     }
   ],
@@ -42,7 +46,7 @@
   "ratingWW": null,
   "ratingScenery": null,
   "highlights": "Presa de la Parra: se rodea por la derecha. Paso de cubos de granito: rodearlo. Presa de Navalejos: solo se salta con agua alta. Cañón de Uceda con curvas rápidas y salida cerrada por el muro del Pontón: salir antes. Troncos. Sueltas de 25 a 60 m³/s.",
-  "description": "Época: todo el año; otoño y primavera con sueltas. Caudal ideal según la fuente: 12–15 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 544), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "description": "De la presa de El Atazar al Pontón de la Oliva, pasando por el cañón de Uceda. Es grado II (3), pero se complica entre presas, bloques y curvas rápidas, y hay que salir antes del muro del Pontón. Mejor en otoño y primavera, con 12–15 m³/s; las sueltas pueden subir a 25–60 m³/s.",
   "year": null,
   "date": null,
   "wikilocId": null,
@@ -64,7 +68,7 @@
     "units": null,
     "ranges": [
       {
-        "src": "SUP en embalses y ríos",
+        "src": "Rutas SUP en embalses y ríos",
         "on": "q",
         "min": 12,
         "gmin": 12,

@@ -58,15 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/almandro-middle.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 27.17,
+    "matched": false
+  },
   "page": "/rios/almandro/medio-1/",
   "engagement": null,
   "split": null,
   "profile": null,
   "durationEst": {
     "min": 5,
-    "max": 6.5,
-    "text": "5–6,5 h",
+    "max": 7,
+    "text": "5–7 h",
     "basis": "distancia y dificultad"
   }
 }

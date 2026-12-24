@@ -1,6 +1,6 @@
 {
  "pages": 4697,
- "missing": 3458,
+ "missing": 3457,
  "list": [
   {
    "t": "Menú",
@@ -48,7 +48,7 @@
   },
   {
    "t": "(ODbL)",
-   "pages": 1896,
+   "pages": 1911,
    "langs": [
     "en",
     "ca",
@@ -180,7 +180,7 @@
   },
   {
    "t": "ISBN",
-   "pages": 234,
+   "pages": 295,
    "langs": [
     "en",
     "ca",
@@ -322,7 +322,7 @@
    "example": "/rios/ayasse/cascate-serquere-hone-rm626/"
   },
   {
-   "t": "SUP en embalses y ríos",
+   "t": "Rutas SUP en embalses y ríos",
    "pages": 62,
    "langs": [
     "en",
@@ -333,7 +333,7 @@
    "example": "/libros/"
   },
   {
-   "t": "Guía de SUP en los embalses y los tramos navegables de la cuenca del Tajo, con coordenadas, dificultad, caudal y accesos de cada sector.",
+   "t": "Guía de SUP en los embalses y ríos de la cuenca del Tajo, con coordenadas, dificultad, caudal y accesos de cada sector. 684 páginas.",
    "pages": 62,
    "langs": [
     "en",
@@ -344,7 +344,7 @@
    "example": "/libros/"
   },
   {
-   "t": "Jesús Barrón",
+   "t": "Autoedición",
    "pages": 61,
    "langs": [
     "en",
@@ -367,17 +367,6 @@
   },
   {
    "t": "libro",
-   "pages": 52,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alagon/camping-francia-cabaloria/"
-  },
-  {
-   "t": ", de Jesús Barrón. Pensados para tabla de SUP; Packrafting.cat aún no los ha comprobado en el río.",
    "pages": 52,
    "langs": [
     "en",
@@ -3293,6 +3282,17 @@
   },
   {
    "t": "Claro - Bellinzona",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ticino/claro-bellinzona-rm127/"
+  },
+  {
+   "t": "Oberer 1 (Bedretto - Fontana)",
    "pages": 8,
    "langs": [
     "en",

@@ -24,10 +24,14 @@
   "books": [
     {
       "id": "sup-embalses-rios",
-      "title": "SUP en embalses y ríos",
+      "title": "Rutas SUP en embalses y ríos",
       "note": "sector 4, p. 402",
-      "author": "Jesús Barrón",
+      "publisher": "Autoedición",
+      "year": "2015",
       "lang": "Castellano",
+      "isbn": "9788460669968",
+      "cover": "/img/libros/sup-embalses-rios.jpg",
+      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
       "ours": true
     }
   ],
@@ -42,7 +46,7 @@
   "ratingWW": null,
   "ratingScenery": null,
   "highlights": "Según la fuente, solo se permite navegar desde 100 m por debajo de la presa. Tapones de vegetación y troncos cruzados. Agua muy fría en verano.",
-  "description": "Época: todo el año si sueltan agua; regadío a finales de primavera. Caudal ideal según la fuente: 20 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 402), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "description": "Tramo largo de grado II desde la presa de Alcorlo hasta el Henares: 14,5 km que dependen de que suelten agua. La vegetación y los troncos cruzados ponen la dificultad, y el agua baja muy fría incluso en verano. Mejor época, las sueltas de regadío de finales de primavera; caudal ideal, 20 m³/s.",
   "year": null,
   "date": null,
   "wikilocId": null,
@@ -64,7 +68,7 @@
     "units": null,
     "ranges": [
       {
-        "src": "SUP en embalses y ríos",
+        "src": "Rutas SUP en embalses y ríos",
         "on": "q",
         "min": 5,
         "gmin": 20,

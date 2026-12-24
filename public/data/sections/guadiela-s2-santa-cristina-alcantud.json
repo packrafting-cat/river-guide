@@ -24,10 +24,14 @@
   "books": [
     {
       "id": "sup-embalses-rios",
-      "title": "SUP en embalses y ríos",
+      "title": "Rutas SUP en embalses y ríos",
       "note": "sector 2, p. 452",
-      "author": "Jesús Barrón",
+      "publisher": "Autoedición",
+      "year": "2015",
       "lang": "Castellano",
+      "isbn": "9788460669968",
+      "cover": "/img/libros/sup-embalses-rios.jpg",
+      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
       "ours": true
     }
   ],
@@ -42,7 +46,7 @@
   "ratingWW": null,
   "ratingScenery": null,
   "highlights": "Según la fuente, solo se permite navegar desde 100 m por debajo de la central. Presa hacia el km 2,5: porteo por la derecha. Presa de la central de Toriles, dentro del cañón: porteo por la izquierda.",
-  "description": "Época: octubre a abril. Caudal ideal según la fuente: 15 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 452), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "description": "El Guadiela cruza un cañón a buen ritmo: 9 km de grado II con algún paso de 2+ y dos presas que obligan a portear. El fondo es de toba, así que mejor con agua de sobra. De octubre a abril; caudal ideal, 15 m³/s.",
   "year": null,
   "date": null,
   "wikilocId": null,
@@ -64,7 +68,7 @@
     "units": null,
     "ranges": [
       {
-        "src": "SUP en embalses y ríos",
+        "src": "Rutas SUP en embalses y ríos",
         "on": "q",
         "min": 8,
         "gmin": 15,

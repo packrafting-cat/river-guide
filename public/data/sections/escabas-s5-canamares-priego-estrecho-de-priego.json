@@ -24,10 +24,14 @@
   "books": [
     {
       "id": "sup-embalses-rios",
-      "title": "SUP en embalses y ríos",
+      "title": "Rutas SUP en embalses y ríos",
       "note": "sector 5, p. 438",
-      "author": "Jesús Barrón",
+      "publisher": "Autoedición",
+      "year": "2015",
       "lang": "Castellano",
+      "isbn": "9788460669968",
+      "cover": "/img/libros/sup-embalses-rios.jpg",
+      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
       "ours": true
     }
   ],
@@ -42,7 +46,7 @@
   "ratingWW": null,
   "ratingScenery": null,
   "highlights": "⚠️ No sabemos por dónde se portea el sifón: reconócelo desde tierra. Infranqueable: sifón fuerte pasado el puente del estrecho. Paredes verticales, salidas muy difíciles y troncos acumulados. Presa pequeña después: porteo por la derecha.",
-  "description": "Época: marzo a mayo. Caudal ideal según la fuente: 10–12 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 438), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "description": "El Estrecho de Priego es un cañón de paredes verticales con salidas muy difíciles. El grado general es II+ (3), pero engaña: hay un sifón infranqueable dentro. Solo para grupos que sepan parar a tiempo y leer el río desde tierra. De marzo a mayo, con 10–12 m³/s.",
   "year": null,
   "date": null,
   "wikilocId": null,
@@ -64,7 +68,7 @@
     "units": null,
     "ranges": [
       {
-        "src": "SUP en embalses y ríos",
+        "src": "Rutas SUP en embalses y ríos",
         "on": "q",
         "min": 10,
         "gmin": 10,

@@ -24,10 +24,14 @@
   "books": [
     {
       "id": "sup-embalses-rios",
-      "title": "SUP en embalses y ríos",
+      "title": "Rutas SUP en embalses y ríos",
       "note": "sector 6, p. 324",
-      "author": "Jesús Barrón",
+      "publisher": "Autoedición",
+      "year": "2015",
       "lang": "Castellano",
+      "isbn": "9788460669968",
+      "cover": "/img/libros/sup-embalses-rios.jpg",
+      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
       "ours": true
     }
   ],
@@ -42,7 +46,7 @@
   "ratingWW": null,
   "ratingScenery": null,
   "highlights": "Hacia el km 3, rápidos y dos azudes que se pueden portear por la izquierda. Pasos con vegetación.",
-  "description": "Época: todo el año; mejor de octubre a junio. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 324), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "description": "Tramo tranquilo con un poco de chispa: hacia el km 3 aparecen los rápidos y dos azudes que se pueden portear por la izquierda. Son 8 km de grado I-II, con algún paso de 2+. Todo el año; mejor de octubre a junio.",
   "year": null,
   "date": null,
   "wikilocId": null,

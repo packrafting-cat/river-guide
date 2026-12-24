@@ -58,10 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/lacanja.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 88.6,
+    "matched": false
+  },
   "page": "/rios/lacanja/lacanja-chansayab-quiringuicharo/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 15.5,
+    "max": 22,
+    "text": "15,5–22 h (varias jornadas)",
+    "basis": "distancia y dificultad"
+  }
 }

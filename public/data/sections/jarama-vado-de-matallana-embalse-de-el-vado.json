@@ -34,11 +34,15 @@
     },
     {
       "id": "sup-embalses-rios",
-      "title": "SUP en embalses y ríos",
+      "title": "Rutas SUP en embalses y ríos",
       "river": true,
       "note": "trata este río",
-      "author": "Jesús Barrón",
+      "publisher": "Autoedición",
+      "year": "2015",
       "lang": "Castellano",
+      "isbn": "9788460669968",
+      "cover": "/img/libros/sup-embalses-rios.jpg",
+      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
       "ours": true
     }
   ],
@@ -53,7 +57,7 @@
   "ratingWW": null,
   "ratingScenery": null,
   "highlights": "Precaución en la parte alta, aún encajonada. Las cascadas del Aljibe (grado 5) están en un afluente, no en el río.",
-  "description": "Época: invierno y primavera. Caudal ideal según la fuente: 15 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 474), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "description": "Después del tramo de La Hiruela, el Jarama afloja: 7,5 km de grado II (3), aún encajonado al principio y tranquilo al llegar al embalse de El Vado. Invierno y primavera, con unos 15 m³/s.",
   "year": null,
   "date": null,
   "wikilocId": null,
@@ -75,7 +79,7 @@
     "units": null,
     "ranges": [
       {
-        "src": "SUP en embalses y ríos",
+        "src": "Rutas SUP en embalses y ríos",
         "on": "q",
         "min": 10,
         "gmin": 15,

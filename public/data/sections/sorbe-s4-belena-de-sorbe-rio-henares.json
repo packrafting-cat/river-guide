@@ -24,10 +24,14 @@
   "books": [
     {
       "id": "sup-embalses-rios",
-      "title": "SUP en embalses y ríos",
+      "title": "Rutas SUP en embalses y ríos",
       "note": "sector 4, p. 562",
-      "author": "Jesús Barrón",
+      "publisher": "Autoedición",
+      "year": "2015",
       "lang": "Castellano",
+      "isbn": "9788460669968",
+      "cover": "/img/libros/sup-embalses-rios.jpg",
+      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
       "ours": true
     }
   ],
@@ -42,7 +46,7 @@
   "ratingWW": null,
   "ratingScenery": null,
   "highlights": "Según la fuente, solo se permite navegar desde 200 m por debajo del embalse. Azud tras el puente de la CM-1001: por la derecha. Represa de dos escalones, 500 m antes del final: solo con buen caudal. Troncos.",
-  "description": "Época: octubre a abril, con desembalse. Caudal ideal según la fuente: 15–20 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 562), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "description": "15 km de grado II entre la presa de Beleña y el Henares, con un paso de 3 en la represa de dos escalones, cerca del final. Depende del desembalse, de octubre a abril; caudal ideal, 15–20 m³/s.",
   "year": null,
   "date": null,
   "wikilocId": null,
@@ -64,7 +68,7 @@
     "units": null,
     "ranges": [
       {
-        "src": "SUP en embalses y ríos",
+        "src": "Rutas SUP en embalses y ríos",
         "on": "q",
         "min": 10,
         "gmin": 15,

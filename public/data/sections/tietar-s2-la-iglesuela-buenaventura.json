@@ -24,10 +24,14 @@
   "books": [
     {
       "id": "sup-embalses-rios",
-      "title": "SUP en embalses y ríos",
+      "title": "Rutas SUP en embalses y ríos",
       "note": "sector 2, p. 656",
-      "author": "Jesús Barrón",
+      "publisher": "Autoedición",
+      "year": "2015",
       "lang": "Castellano",
+      "isbn": "9788460669968",
+      "cover": "/img/libros/sup-embalses-rios.jpg",
+      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
       "ours": true
     }
   ],
@@ -42,7 +46,7 @@
   "ratingWW": null,
   "ratingScenery": null,
   "highlights": "Paso de 3 en los primeros 800 m. Troncos y ramas. Subidas repentinas a 60–70 m³/s.",
-  "description": "Época: octubre a abril, tras lluvias. Caudal ideal según la fuente: 35–40 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 656), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "description": "Un paso de 3 en los primeros 800 m y después 14 km de grado II para disfrutar del río. Con lluvia fuerte crece de golpe: vigila la previsión. De octubre a abril, tras lluvias, con 35–40 m³/s.",
   "year": null,
   "date": null,
   "wikilocId": null,
@@ -64,7 +68,7 @@
     "units": null,
     "ranges": [
       {
-        "src": "SUP en embalses y ríos",
+        "src": "Rutas SUP en embalses y ríos",
         "on": "q",
         "min": 15,
         "gmin": 35,

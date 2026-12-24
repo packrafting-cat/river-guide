@@ -58,15 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/jatate-wayupper.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 13.45,
+    "matched": true
+  },
   "page": "/rios/jatate/cabecera-puente-petulton-balneario-jatate/",
   "engagement": null,
   "split": null,
   "profile": null,
   "durationEst": {
     "min": 2.5,
-    "max": 3,
-    "text": "2,5–3 h",
+    "max": 3.5,
+    "text": "2,5–3,5 h",
     "basis": "distancia y dificultad"
   }
 }

@@ -24,10 +24,14 @@
   "books": [
     {
       "id": "sup-embalses-rios",
-      "title": "SUP en embalses y ríos",
+      "title": "Rutas SUP en embalses y ríos",
       "note": "sector 2, p. 560",
-      "author": "Jesús Barrón",
+      "publisher": "Autoedición",
+      "year": "2015",
       "lang": "Castellano",
+      "isbn": "9788460669968",
+      "cover": "/img/libros/sup-embalses-rios.jpg",
+      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
       "ours": true
     }
   ],
@@ -42,7 +46,7 @@
   "ratingWW": null,
   "ratingScenery": null,
   "highlights": "⛔ La fuente cita sifones sin decir dónde están: reconoce desde tierra todo lo que no veas claro. Cañón largo y aislado, con muy pocas salidas. Saltos, pozas, troncos y ramas. Sal 100 m antes del azud del Pozo de los Ramos.",
-  "description": "Época: octubre-noviembre y marzo-abril. Caudal ideal según la fuente: 10–14 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 560), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "description": "Casi 21 km de cañón largo y aislado, con saltos, pozas y muy pocas salidas. Es grado III (4), pero la soledad del tramo pesa tanto como la dificultad: ve en grupo, con tiempo y material de rescate. En otoño (octubre y noviembre) y primavera (marzo y abril), con 10–14 m³/s.",
   "year": null,
   "date": null,
   "wikilocId": null,
@@ -64,7 +68,7 @@
     "units": null,
     "ranges": [
       {
-        "src": "SUP en embalses y ríos",
+        "src": "Rutas SUP en embalses y ríos",
         "on": "q",
         "min": 10,
         "gmin": 10,

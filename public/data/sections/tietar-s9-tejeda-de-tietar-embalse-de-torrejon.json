@@ -24,10 +24,14 @@
   "books": [
     {
       "id": "sup-embalses-rios",
-      "title": "SUP en embalses y ríos",
+      "title": "Rutas SUP en embalses y ríos",
       "note": "sector 9, p. 680",
-      "author": "Jesús Barrón",
+      "publisher": "Autoedición",
+      "year": "2015",
       "lang": "Castellano",
+      "isbn": "9788460669968",
+      "cover": "/img/libros/sup-embalses-rios.jpg",
+      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
       "ours": true
     }
   ],
@@ -42,7 +46,7 @@
   "ratingWW": null,
   "ratingScenery": null,
   "highlights": "⚠️ Acaba en el límite del Parque Nacional de Monfragüe: no sigas río abajo sin permiso. Crecidas de hasta 900 m³/s.",
-  "description": "Época: octubre a abril. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 680), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "description": "El Tiétar llega a las puertas de Monfragüe: 12,5 km de grado I-II que terminan en la cola del embalse de Torrejón, justo en el límite del parque nacional. Un final tranquilo, con corriente notable entre 60 y 100 m³/s. De octubre a abril.",
   "year": null,
   "date": null,
   "wikilocId": null,
@@ -64,7 +68,7 @@
     "units": null,
     "ranges": [
       {
-        "src": "SUP en embalses y ríos",
+        "src": "Rutas SUP en embalses y ríos",
         "on": "q",
         "min": 15,
         "gmin": null,
