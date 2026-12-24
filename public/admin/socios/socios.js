@@ -2,9 +2,9 @@
 import { gate, sensitive } from '/admin/session.js?v=1';
 import { call } from '/js/passkey.js?v=1';
 import { readMembers } from './leer.js?v=2';
-import { phone, showPhone } from '/js/telefono.js?v=1';
+import { phone, showPhone, waLink } from '/js/telefono.js?v=1';
 import { initials, photoOf } from '/js/cabecera-modelo.js';
-import { groupOf, unlinked } from './cuentas.js?v=2';
+import { groupOf, readAccounts, unlinked } from './cuentas.js?v=3';
 import { nameWords } from '/js/nombres-ficha.js?v=2';
 
 const $ = (s) => document.querySelector(s);
@@ -12,8 +12,9 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const day = (t) => new Date(t * 1000).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
 const say = (t) => { $('#msg').textContent = t; };
 const LANGS = { es: 'Castellano', ca: 'Catalán', en: 'Inglés', fr: 'Francés', it: 'Italiano' };
-const STATE = { new: 'Sin invitar', sent: 'Invitados', expired: 'Caducadas', joined: 'Han aceptado', had: 'Ya tenían cuenta', link: 'Sin ficha enlazada' };
-const inGroup = (p, k) => (k === 'link' ? unlinked(p) : groupOf(p) === k);
+const STATE = { new: 'Sin invitar', sent: 'Invitados', expired: 'Caducadas', joined: 'Han aceptado', had: 'Ya tenían cuenta', link: 'Sin ficha enlazada', help: 'Piden ayuda', noacc: 'Sin cuenta @packrafting.cat', nowel: 'Sin bienvenida' };
+const EXTRA = { link: unlinked, help: (p) => !!p.help, noacc: (p) => !p.google, nowel: (p) => !!p.google && !p.welcomed };
+const inGroup = (p, k) => (EXTRA[k] ? EXTRA[k](p) : groupOf(p) === k);
 const RESULT = { exists: 'ya estaba en la lista', repeated: 'email repetido', email: 'email mal escrito', name: 'nombre no válido' };
 let people = [], show = '', picked = new Set(), read = { people: [], skipped: [] }, queue = [], at = 0, busy = false, roster = [], photos = {}, asked = false, fichas = [], others = [];
 
@@ -47,6 +48,11 @@ function fichaLine(p, uid, name) {
   if (f && !f.gone) return `<div class="ficha is-on"><span>✓ Ficha: ${f.public ? `<a href="/companeros/${encodeURIComponent(f.id)}/">${esc(f.name)}</a>` : `<b>${esc(f.name)}</b> <small>sin publicar</small>`}</span>${pick('Cambiar')}</div>`;
   return `<div class="ficha is-off"><span>${f ? 'Su ficha ya no existe' : 'Sin ficha enlazada'}${p.maybe.length ? '. ¿Es esta?' : ''}</span>${p.maybe.map((x) => `<button type="button" class="ok" data-link="${esc(uid)}" data-ficha="${esc(x.id)}">Es ${esc(x.name)}</button>`).join('')}${pick(p.maybe.length ? 'Otra' : 'Elegir ficha')}</div>`;
 }
+/** Su cuenta de Google de la asociación, si pide ayuda y si ya se le ha dado la bienvenida. */
+function googleLine(p) {
+  if (!p.google) return '<div class="ficha"><span>Sin cuenta @packrafting.cat</span><button type="button" data-goo>Apuntar cuenta</button></div>';
+  return `${p.help ? `<div class="help"><span><b>No puede entrar en su cuenta.</b> Lo pidió el ${day(p.help)}</span><button type="button" data-solved>Resuelto</button></div>` : ''}<div class="ficha"><span><b>${esc(p.google)}</b> <small>${p.welcomed ? `Bienvenida enviada el ${day(p.welcomed)}` : 'Sin bienvenida'}</small></span><button type="button" data-welcome>${p.welcomed ? 'Reenviar' : 'Bienvenida'}</button><button type="button" data-goo>Cambiar</button></div>`;
+}
 const refresh = () => load().catch((e) => say(e.message));
 
 function paint() {
@@ -60,7 +66,7 @@ function paint() {
     const text = { new: 'Sin invitar', sent: `Invitado el ${day(p.sent)}. Puede aceptar hasta el ${day(p.expires || 0)}`, expired: `La invitación caducó el ${day(p.expires || 0)}`, accepted: groupOf(p) === 'joined' ? `Aceptó la invitación el ${day(p.accepted || 0)}` : `Ya tenía cuenta${p.account ? ` desde el ${day(p.account.created)}` : ''}` }[p.state];
     return `<article class="item ${p.state === 'accepted' ? 'live' : p.state === 'sent' ? 'sent' : ''}" data-id="${esc(p.id)}">
       ${p.state === 'accepted' ? `<div class="who">${acc.face}<b>${esc(p.name)}</b></div>` : `<label class="tick"><input type="checkbox" data-pick${picked.has(p.id) ? ' checked' : ''}> <b>${esc(p.name)}</b></label>`}
-      <p class="meta">${p.number ? `Socio ${p.number}` : 'Sin número de socio'}${p.email ? ` · ${esc(p.email)}` : ''}${p.phone ? ` · <a href="tel:+${esc(p.phone)}">${esc(showPhone(p.phone))}</a>` : ''}</p><p class="meta">${text}${p.state !== 'accepted' && p.maybe.length === 1 ? `. Tiene ficha: ${esc(p.maybe[0].name)}` : ''}</p>${acc.html}
+      <p class="meta">${p.number ? `Socio ${p.number}` : 'Sin número de socio'}${p.email ? ` · ${esc(p.email)}` : ''}${p.phone ? ` · <a href="tel:+${esc(p.phone)}">${esc(showPhone(p.phone))}</a>` : ''}</p><p class="meta">${text}${p.state !== 'accepted' && p.maybe.length === 1 ? `. Tiene ficha: ${esc(p.maybe[0].name)}` : ''}</p>${acc.html}${googleLine(p)}
       <div class="acts">${p.state === 'accepted' ? '' : `<button type="button" data-see>Ver el email</button><button type="button" data-wa>Copiar para WhatsApp</button>`}<button type="button" data-paid aria-pressed="${p.paid}" class="${p.paid ? 'ok' : ''}">${p.paid ? '✓ Cuota pagada' : 'Cuota sin pagar'}</button>
       ${p.state === 'accepted' ? '' : `<select data-lang aria-label="Idioma del email de ${esc(p.name)}" style="width:auto">${Object.entries(LANGS).map(([k, t]) => `<option value="${k}"${k === p.lang ? ' selected' : ''}>${t}</option>`).join('')}</select><button type="button" data-mail>Cambiar email</button>`}
       <button type="button" data-tel>${p.phone ? 'Cambiar teléfono' : 'Añadir teléfono'}</button>${acc.link}<button type="button" data-del>Quitar</button></div></article>`;
@@ -96,6 +102,12 @@ $('#list').onclick = (e) => {
   const p = people.find((x) => x.id === b.closest('[data-id]').dataset.id);
   if ('see' in b.dataset) open([p]);
   if ('wa' in b.dataset) whatsapp(b, p);
+  if ('welcome' in b.dataset) welcome(b, p);
+  if ('solved' in b.dataset) change(b, () => sensitive(`socios/${p.id}/help`, 'DELETE'), 'Resuelto.');
+  if ('goo' in b.dataset) {
+    const v = prompt(`Cuenta de ${p.name} en @packrafting.cat. Tiene que existir ya en Google.${p.google ? ' Déjala vacía para quitarla de aquí.' : ''}`, p.google);
+    if (v !== null && v.trim() !== p.google) change(b, () => sensitive('socios/google', 'PUT', { accounts: [{ id: p.id, google: v.trim() }] }), v.trim() ? 'Cuenta apuntada.' : 'Cuenta quitada.');
+  }
   if ('paid' in b.dataset) change(b, () => sensitive(`socios/${p.id}`, 'PUT', { paid: !p.paid }), 'Guardado.');
   if ('mail' in b.dataset) {
     const email = prompt(`Email de ${p.name}${p.state === 'sent' ? '. La invitación que ya se le envió dejará de valer' : ''}`);
@@ -106,6 +118,44 @@ $('#list').onclick = (e) => {
     if (v !== null) change(b, () => sensitive(`socios/${p.id}`, 'PUT', { phone: v.trim() }), v.trim() ? 'Teléfono guardado.' : 'Teléfono borrado.');
   }
   if ('del' in b.dataset && confirm(p.state === 'accepted' ? `¿Quitar a ${p.name} de esta lista? Su cuenta sigue funcionando.` : `¿Quitar a ${p.name} de la lista? Si tiene una invitación, dejará de valer.`)) change(b, () => sensitive(`socios/${p.id}`, 'DELETE'), `${p.name} ya no está en la lista.`);
+};
+
+// ---------------------------------------------------------------- cuentas de @packrafting.cat
+let greet = null;
+/** Pide la passkey al abrir, para que después WhatsApp o el correo se abran sin esperas. */
+async function welcome(b, p) {
+  b.disabled = true; say('');
+  try {
+    const x = await sensitive(`socios/${p.id}/welcome`, 'POST', {});
+    greet = p; $('#gT').textContent = `Bienvenida a ${p.name}`; $('#gText').value = x.text; $('#gMsg').textContent = '';
+    $('#gWa').href = waLink(p.phone, x.text); $('#gWaTo').textContent = p.phone ? `Se abre su chat: ${showPhone(p.phone)}.` : 'No tenemos su teléfono: elige su chat en WhatsApp.';
+    $('#gMail').hidden = !x.mail; $('#gMail').textContent = `Enviar a ${p.email}`; $('#gMail').disabled = false;
+    $('#gOwn').hidden = x.mail; $('#gOwn').href = `mailto:?subject=${encodeURIComponent(x.subject)}&body=${encodeURIComponent(x.text)}`;
+    $('#goo').showModal();
+  } catch (e) { say(e.message); } finally { b.disabled = false; }
+}
+const sent = (via) => sensitive(`socios/${greet.id}/welcome`, 'POST', { via });
+const noted = (text) => { $('#gMsg').textContent = `${text} Queda apuntada como enviada.`; };
+for (const [s, text] of [['#gWa', 'WhatsApp abierto.'], ['#gOwn', 'Correo abierto: pon su dirección.']]) $(s).onclick = () => { sent('wa').then(() => noted(text)).catch((e) => { $('#gMsg').textContent = e.message; }); };
+$('#gCopy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('#gText').value); } catch { $('#gText').select(); $('#gMsg').textContent = 'No se ha podido copiar solo. El texto está seleccionado: cópialo a mano.'; return; }
+  sent('copy').then(() => noted('Copiado.')).catch((e) => { $('#gMsg').textContent = e.message; });
+};
+$('#gMail').onclick = async (e) => {
+  e.target.disabled = true;
+  try { await sent('mail'); noted('Email enviado.'); } catch (x) { $('#gMsg').textContent = x.message; e.target.disabled = false; }
+};
+$('#gClose').onclick = () => $('#goo').close();
+$('#goo').onclose = refresh;
+let bulk = { list: [] };
+$('#accs').oninput = () => {
+  bulk = readAccounts($('#accs').value, people);
+  const { list, same, bad } = bulk;
+  $('#accRead').innerHTML = `${list.length ? `<p><b>${list.length} para guardar${same ? `, ${same} ya ${same === 1 ? 'estaba' : 'estaban'}` : ''}.</b></p><ul>${list.map((x) => `<li>${esc(x.name)}: ${esc(x.google)}${x.was ? ` (antes, ${esc(x.was)})` : ''}</li>`).join('')}</ul>` : same ? `<p>${same === 1 ? 'Ya estaba guardada' : `Las ${same} ya estaban guardadas`}.</p>` : ''}${bad.length ? `<p>No se guardan:</p><ul>${bad.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${list.length ? '<button type="button" class="ok" data-save>Guardar cuentas</button>' : ''}`;
+};
+$('#accRead').onclick = (e) => {
+  const b = e.target.closest('[data-save]'), n = bulk.list.length;
+  if (b) change(b, async () => { await sensitive('socios/google', 'PUT', { accounts: bulk.list.map(({ id, google }) => ({ id, google })) }); $('#accs').value = ''; $('#accRead').innerHTML = ''; $('#accBox').open = false; }, `${n} ${n === 1 ? 'cuenta guardada' : 'cuentas guardadas'}.`);
 };
 
 // ---------------------------------------------------------------- ficha de compañero de cada cuenta
