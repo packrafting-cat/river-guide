@@ -58,7 +58,10 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/aguaazulmid.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 4.25,
+    "matched": false
+  },
   "page": "/rios/paxilha/medio-puente-de-la-carretera-pista/",
   "engagement": null,
   "split": null,

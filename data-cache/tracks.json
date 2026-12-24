@@ -231,6 +231,20 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:19:03.661Z"
  },
+ "almandro-medio-2": {
+  "key": "32173b39baa1",
+  "status": "ok",
+  "km": 31.41,
+  "matched": false,
+  "at": "2026-12-24T08:57:51.542Z"
+ },
+ "almandro-oxolotan-tapijulapa-tacotalpa": {
+  "key": "9306423fe92d",
+  "status": "ok",
+  "km": 13.46,
+  "matched": false,
+  "at": "2026-12-24T08:57:39.627Z"
+ },
  "aoos-middle-aoos-de-palioseli-a-konitsa": {
   "key": "61671db6f78e",
   "status": "ok",
@@ -501,7 +515,7 @@
   "status": "ok",
   "km": 41.49,
   "matched": false,
-  "at": "2026-12-24T08:33:21.666Z"
+  "at": "2026-12-24T08:48:21.451Z"
  },
  "bregava-de-do-a-stolac": {
   "key": "5548f4cfdf39",
@@ -615,6 +629,13 @@
   "matched": true,
   "at": "2026-12-17T16:36:51.735Z"
  },
+ "caves-branch-caves-branch-lodge-centro-de-visitantes": {
+  "key": "831c058322f8",
+  "status": "ok",
+  "km": 13.7,
+  "matched": true,
+  "at": "2026-12-24T08:52:00.800Z"
+ },
  "cehotina-vikoc-foca": {
   "key": "99133586c80a",
   "status": "ok",
@@ -645,6 +666,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:18:08.328Z"
+ },
+ "chacamax-babilonia-nututun": {
+  "key": "3068d5483426",
+  "status": "fail",
+  "error": "el recorrido va aguas arriba: embarque y desembarque pueden estar cambiados",
+  "tries": 1,
+  "at": "2026-12-24T08:58:30.282Z"
  },
  "cinca-congost-entremon": {
   "key": "5b65916b4237",
@@ -858,7 +886,7 @@
   "status": "ok",
   "km": 11.26,
   "matched": true,
-  "at": "2026-12-24T08:35:57.725Z"
+  "at": "2026-12-24T08:48:45.972Z"
  },
  "crna-reka-rio-negro-el-canon-del-crna-reka": {
   "key": "202427c9eb73",
@@ -1899,12 +1927,19 @@
   "matched": true,
   "at": "2026-12-18T18:11:06.293Z"
  },
+ "jatate-valle-bajo-la-soledad-el-avellanal": {
+  "key": "0a86430199b1",
+  "status": "ok",
+  "km": 54.78,
+  "matched": true,
+  "at": "2026-12-24T08:58:24.651Z"
+ },
  "jatate-valle-medio-alto": {
   "key": "13f51daf7925",
   "status": "ok",
   "km": 34.26,
   "matched": true,
-  "at": "2026-12-24T08:39:22.355Z"
+  "at": "2026-12-24T08:53:38.187Z"
  },
  "jerte-alto-jerte": {
   "key": "5719ff95d37f",
@@ -2243,7 +2278,7 @@
   "status": "ok",
   "km": 18.65,
   "matched": true,
-  "at": "2026-12-24T08:34:12.980Z"
+  "at": "2026-12-24T08:48:27.405Z"
  },
  "machakhela-t1-upper": {
   "key": "d7c70d6bd215",
@@ -2509,6 +2544,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:18:30.211Z"
+ },
+ "mopan-arenal-bullet-tree-falls": {
+  "key": "b21c2798e93b",
+  "status": "ok",
+  "km": 28.86,
+  "matched": true,
+  "at": "2026-12-24T08:48:40.053Z"
  },
  "moraca-lower": {
   "key": "e495dbe33a9a",
@@ -2918,6 +2960,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:15:23.688Z"
+ },
+ "paxilha-medio-puente-de-la-carretera-pista": {
+  "key": "ddeb719e4871",
+  "status": "ok",
+  "km": 4.25,
+  "matched": false,
+  "at": "2026-12-24T08:56:02.771Z"
  },
  "pindar-t1-upper-pindar": {
   "key": "e2d2c3898a72",
@@ -3336,19 +3385,12 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:15:25.276Z"
  },
- "shumulja-puente-agua-clara": {
-  "key": "d002b5416a42",
-  "status": "ok",
-  "km": 13.95,
-  "matched": false,
-  "at": "2026-12-24T08:42:26.402Z"
- },
  "sibun-tramo-bajo-caves-branch-mar": {
   "key": "f790736c4147",
   "status": "ok",
   "km": 111.67,
   "matched": true,
-  "at": "2026-12-24T08:34:20.073Z"
+  "at": "2026-12-24T08:48:34.051Z"
  },
  "sil-canon-de-sobradelo-en-el-rio-sil": {
   "key": "d563e5ad6849",
@@ -3829,7 +3871,7 @@
   "status": "ok",
   "km": 14.5,
   "matched": true,
-  "at": "2026-12-24T08:38:33.804Z"
+  "at": "2026-12-24T08:52:52.038Z"
  },
  "tummel-upper-tummel-dunalastair-dam-a-tummel-bridge-double-falls": {
   "key": "73fec1442d3d",
@@ -3843,7 +3885,7 @@
   "status": "ok",
   "km": 8.86,
   "matched": true,
-  "at": "2026-12-24T08:40:48.739Z"
+  "at": "2026-12-24T08:55:15.156Z"
  },
  "ubaye-de-la-salida-de-la-gorga-de-st-paul-a-thuiles": {
   "key": "58b685e0bf5e",
@@ -3977,7 +4019,7 @@
   "status": "ok",
   "km": 42.14,
   "matched": true,
-  "at": "2026-12-24T08:44:04.110Z"
+  "at": "2026-12-24T08:57:45.643Z"
  },
  "usumacinta-t1-paddle-from-frontera-to-yaxchilan-camp-tour-the-ruins-yaxchilan-cl": {
   "key": "22b2bf9dc44b",

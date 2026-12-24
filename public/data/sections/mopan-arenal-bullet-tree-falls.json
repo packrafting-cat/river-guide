@@ -58,10 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/belize/mopan.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 28.86,
+    "matched": true
+  },
   "page": "/rios/mopan/arenal-bullet-tree-falls/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 4.5,
+    "max": 6.5,
+    "text": "4,5–6,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

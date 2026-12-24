@@ -58,15 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/jatate-bv.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 54.78,
+    "matched": true
+  },
   "page": "/rios/jatate/valle-bajo-la-soledad-el-avellanal/",
   "engagement": null,
   "split": null,
   "profile": null,
   "durationEst": {
-    "min": 5.5,
-    "max": 8,
-    "text": "5,5–8 h",
+    "min": 8.5,
+    "max": 12,
+    "text": "8,5–12 h (varias jornadas)",
     "basis": "distancia y dificultad"
   }
 }
