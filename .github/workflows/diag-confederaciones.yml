@@ -35,3 +35,22 @@ jobs:
           probe voda-hr          https://hidro.voda.hr/
           probe riverlevels-uk   https://riverlevels.uk/
           probe bafu-ch          https://www.hydrodaten.admin.ch/
+          probe gota-ministerio  https://observatorioagua.miteco.es/hidrologia/
+      # Observatorio GOTA (Ministerio): serie de las últimas 3 h de Contreras (Cabriel), la misma petición que hace el adaptador.
+      - name: Serie de una estación en GOTA
+        if: ${{ !cancelled() }}
+        run: |
+          from=$(date -u -d '3 hours ago' +%Y-%m-%dT%H:%M:%SZ); to=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          curl -s --connect-timeout 15 --max-time 30 -A 'river-guide (packrafting.cat)' -w '\n%{http_code} %{time_total}s\n' \
+            "https://observatorioagua.miteco.es/api/Historical/chart/product/01928f80-65ec-75e6-bddc-6daa2b7c51f1/element/01961577-5a06-709f-9abd-c5c078c3002e?from=$from&to=$to"
+      # Anuario de Aforos (Ministerio): qué ficheros y columnas trae el histórico diario.
+      - name: Anuario de Aforos
+        if: ${{ !cancelled() }}
+        run: |
+          curl -sSL --connect-timeout 15 --max-time 300 -A 'river-guide (packrafting.cat)' -w '%{http_code} %{size_download} %{time_total}s\n' -o anuario.zip \
+            https://www.miteco.gob.es/content/dam/miteco/es/agua/temas/evaluacion-de-los-recursos-hidricos/sistema-informacion-anuario-aforos/Anuario-21-22-csv.zip
+          unzip -l anuario.zip | head -60
+          mkdir -p a && unzip -qo anuario.zip -d a
+          find a -type f -iname '*.csv' -print0 | while IFS= read -r -d '' f; do echo "== $f $(wc -l < "$f")"; head -c 600 "$f" | head -3; echo; done
+          echo '== estaciones de la demarcación del Júcar (8xxx)'
+          f=$(find a -type f -iname 'estaf.csv' | head -1); [ -n "$f" ] && iconv -f latin1 -t utf8 "$f" | grep -E '^"?8[0-9]{3}' | cut -c1-200
