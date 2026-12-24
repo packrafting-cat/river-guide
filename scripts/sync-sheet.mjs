@@ -459,7 +459,7 @@ function buildSection(get, id, sourceRow) {
     ratingWW: num(get('stars_whitewater')) ?? stars(get('WW')),
     ratingScenery: num(get('stars_paisaje')) ?? stars(get('Paisaje')),
     highlights: clean(get('Rapidos, peligros o otros sitios de interés principal')) || null,
-    description: clean(get('custom_excerpt')) || clean(get('Descripción')) || null,
+    description: bookNote(clean(get('custom_excerpt')) || clean(get('Descripción')), clean(get('Fuente de datos'))) || null,
     year: year ? Number(year) : null,
     date: parseDate(get('Dia')),
     wikilocId: wikilocId(get('wikiloc_id'), get('wikilocUrl')),
@@ -1726,7 +1726,7 @@ function calendarRow(get, s, row) {
     grade: s?.flatwater ? null : grade(get('river_class'), cat)?.label || null,
     putIn: clean(get('Inicio')).replace(/^https?:.*/, ''), takeOut: clean(get('Fin')).replace(/^https?:.*/, ''), transport: cleanTransport(get('Transporte')), duration: clean(get('Duración')) || null,
     rating: stars(get('VAL')), wikiloc: url(get('wikilocUrl')), blog: blogOk ? blog : null, blogState: pub ? 'published' : 'draft', videos: videoList(get),
-    description: bookNote(clean(get('Descripción')), clean(get('Fuente de datos'))), highlights: clean(get('Rapidos, peligros o otros sitios de interés principal')), notes: clean(get('Notas')),
+    description: clean(get('Descripción')), highlights: clean(get('Rapidos, peligros o otros sitios de interés principal')), notes: clean(get('Notas')),
   });
 }
 
