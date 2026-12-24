@@ -7060,6 +7060,19 @@
       "gauge": false,
       "ranges": false
     },
+    "alberche-el-inefable": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": true,
+      "grade": true,
+      "source": true,
+      "gauge": true,
+      "ranges": true
+    },
     "alberche-california": {
       "gps": true,
       "gpx": true,
@@ -7164,6 +7177,32 @@
       "gauge": true,
       "ranges": false
     },
+    "piqueras-presa-de-pajares-cruce-de-villoslada": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": true,
+      "grade": true,
+      "source": true,
+      "gauge": true,
+      "ranges": true
+    },
+    "cidacos-enciso-arnedillo": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": true,
+      "grade": true,
+      "source": true,
+      "gauge": false,
+      "ranges": true
+    },
     "alagon-camping-francia-cabaloria": {
       "gps": false,
       "gpx": false,
@@ -7189,6 +7228,32 @@
       "source": true,
       "gauge": true,
       "ranges": true
+    },
+    "solana-minicentral-zaburdon-puente-n-110": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": false,
+      "grade": true,
+      "source": true,
+      "gauge": true,
+      "ranges": false
+    },
+    "caballeros-navalguijo-la-maquina": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": true,
+      "grade": true,
+      "source": true,
+      "gauge": true,
+      "ranges": false
     },
     "arenal-puente-cantos-arenas-de-s-pedro": {
       "gps": false,
@@ -7228,6 +7293,110 @@
       "source": true,
       "gauge": true,
       "ranges": true
+    },
+    "castril-la-malena-puente-de-lezar": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": true,
+      "grade": true,
+      "source": true,
+      "gauge": false,
+      "ranges": true
+    },
+    "segura-canon-de-almadenes": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": true,
+      "grade": true,
+      "source": true,
+      "gauge": true,
+      "ranges": false
+    },
+    "genil-el-tejar-palenciana": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": true,
+      "grade": true,
+      "source": true,
+      "gauge": true,
+      "ranges": false
+    },
+    "trevelez-cortijo-del-rascal-busquistar": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": true,
+      "grade": true,
+      "source": true,
+      "gauge": true,
+      "ranges": false
+    },
+    "trevelez-central-del-duque-el-granadino": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": true,
+      "grade": true,
+      "source": true,
+      "gauge": false,
+      "ranges": false
+    },
+    "tormes-el-barco-de-avila-puente-congosto": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": false,
+      "grade": true,
+      "source": true,
+      "gauge": false,
+      "ranges": false
+    },
+    "cabriel-las-chorreras": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": true,
+      "grade": true,
+      "source": true,
+      "gauge": true,
+      "ranges": false
+    },
+    "cabriel-las-juntas-enguidanos": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": false,
+      "grade": true,
+      "source": true,
+      "gauge": true,
+      "ranges": false
     },
     "bellos-salida-canyon-cinca-escalona": {
       "gps": false,
@@ -9464,6 +9633,71 @@
       "source": true,
       "gauge": true,
       "ranges": true
+    },
+    "barbellido-minicentral-tormes": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": true,
+      "grade": true,
+      "source": true,
+      "gauge": true,
+      "ranges": false
+    },
+    "tajo-fuente-de-la-falaguera-puente-de-san-pedro": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": true,
+      "grade": true,
+      "source": true,
+      "gauge": true,
+      "ranges": false
+    },
+    "turia-la-caballera-zagra": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": true,
+      "grade": true,
+      "source": true,
+      "gauge": true,
+      "ranges": true
+    },
+    "tormes-puente-del-duque-puente-de-navalperal": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": false,
+      "grade": true,
+      "source": true,
+      "gauge": true,
+      "ranges": false
+    },
+    "alberche-venta-rasquilla-puente-de-navalosa": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": false,
+      "grade": true,
+      "source": true,
+      "gauge": true,
+      "ranges": false
     }
   }
 }

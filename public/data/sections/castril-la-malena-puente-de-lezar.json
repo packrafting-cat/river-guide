@@ -1,0 +1,97 @@
+{
+  "id": "castril-la-malena-puente-de-lezar",
+  "river": "Castril",
+  "section": "La Malena – puente de Lézar",
+  "country": "España",
+  "region": "Andalucía",
+  "area": null,
+  "basin": "Guadalquivir",
+  "basinChain": "Guadalquivir › Guadiana Menor › Castril",
+  "putIn": "Junta con el arroyo de la Malena; se llega a pie",
+  "takeOut": "Puente de Lézar, área recreativa",
+  "start": [
+    37.88203,
+    -2.75627
+  ],
+  "end": [
+    37.84611,
+    -2.77424
+  ],
+  "km": 5.3,
+  "duration": "2 h 30 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 243, p. 377",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
+    }
+  ],
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "dataSource": "al-sur-del-pirineo",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "⚠️ Espacio protegido: comprueba si se puede navegar. Charco del Francés: salto de 1,5 m con mala recepción y riesgo de empotramiento; reconocer. El Cantaral: 600 m de IV sostenido, con un salto y corriente contra roca a la izquierda; se portea por la izquierda. Ramas en todo el río. Orillas cerradas.",
+  "description": "Clásico andaluz de agua cristalina, entre olivos y sierras nevadas. Va de menos a más hasta El Cantaral, 600 m de grado IV que se ven enteros desde la pista, y termina suave. De diciembre a abril, con unos 10 m³/s. Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de un libro de 2013: antes de ir, comprueba si está permitido navegar y cómo está el río.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1009
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "5",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "Al sur del Pirineo",
+        "on": "q",
+        "min": 5,
+        "gmin": 10,
+        "gmax": 10,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": {
+    "km": 5.43,
+    "matched": true
+  },
+  "page": "/rios/castril/la-malena-puente-de-lezar/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

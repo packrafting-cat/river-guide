@@ -111,7 +111,8 @@
         "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A061-javierregay",
         "label": "A061 Javierregay"
       }
-    ]
+    ],
+    "rangeStation": "saih-ebro:A061"
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczONT9duOmxB2OlakATkTFSWqcHETUj21HFOCrbxxerec3CjSqj2rRg8QGMXN7js4Vwde1AZjadema6AMZsneGAwDiVi1_szb4BztIc86JPoZIaFMnoI",

@@ -382,8 +382,8 @@ export async function onRequest({ request, env, params }) {
     let notification = null;
     // No se repiten avisos al guardar el mismo estado. No incluimos datos privados ni la clave de edición.
     const messages = {
-      approved: ['¡Tu propuesta ha sido validada! 🛶', 'Gracias por contribuir a River Guide. Consulta el estado en Tus propuestas.'],
-      imported: ['Tu propuesta se ha incorporado a la hoja', 'Consulta el estado de tu aportación en Tus propuestas.'],
+      approved: ['🎉 ¡Hemos aprobado tu propuesta!', 'Gracias por mejorar la guía. Tenemos algo para ti.'],
+      imported: ['🛶 ¡Lo que enviaste ya forma parte de la guía!', 'Gracias. Mira lo que has conseguido.'],
       rejected: ['Tu propuesta ha sido revisada', 'Consulta el resultado en Tus propuestas.'],
     };
     if (previous.status !== b.status && messages[b.status]) {
@@ -392,7 +392,7 @@ export async function onRequest({ request, env, params }) {
         const { results } = await db.prepare('SELECT p.endpoint, s.kinds FROM proposal_subs p JOIN subs s ON s.endpoint = p.endpoint WHERE p.proposal_id = ? LIMIT 10').bind(id).all();
         if (results.length || previous.cid) {
           const [title, body] = messages[b.status];
-          const mid = await saveMessage(db, { title, body, url: '/proponer/' });
+          const mid = await saveMessage(db, { title, body, url: previous.cid && b.status !== 'rejected' ? '/mi/#gracias' : '/proponer/' });
           await record(db, previous.cid ? [previous.cid] : results.map(r => deviceId(r.endpoint)), mid, 'aportaciones');
           notification = await pushTo(db, results.filter(r => kindsOf(r.kinds).includes('aportaciones')).map(r => r.endpoint), mid, { targeted: true });
         } else notification = { sent: 0, gone: 0, failed: 0 };

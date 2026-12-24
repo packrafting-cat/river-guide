@@ -91,7 +91,8 @@
         "url": "http://www.saihebro.com/semobile/index.php?url=/tr/ficha/estacio:A070",
         "label": "A070 Urederra Eraul"
       }
-    ]
+    ],
+    "rangeStation": "saih-ebro:A070"
   },
   "profileRef": {
     "drop": 24.1,

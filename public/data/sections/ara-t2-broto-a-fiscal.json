@@ -112,13 +112,22 @@
     "stations": [
       {
         "src": "saih-ebro",
+        "id": "A040",
+        "api": false,
+        "name": "SAIH Ebro",
+        "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A040",
+        "label": "Ara en Boltaña"
+      },
+      {
+        "src": "saih-ebro",
         "id": "A383",
         "api": false,
         "name": "SAIH Ebro",
         "url": "https://www.saihebro.com/tiempo-real/grafica-senal-A383K17NRIO1-nivel-ara-en-broto-r",
         "label": "A383 Ara Broto"
       }
-    ]
+    ],
+    "rangeStation": "saih-ebro:A040"
   },
   "profileRef": {
     "drop": 208,

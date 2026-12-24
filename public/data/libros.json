@@ -716,11 +716,25 @@
         "note": "recorrido 153, p. 290"
       },
       {
+        "id": "alberche-el-inefable",
+        "r": "Alberche",
+        "s": "T1 El Inefable",
+        "page": "/rios/alberche/el-inefable/",
+        "note": "recorrido 180, p. 304"
+      },
+      {
         "id": "alberche-t3-puentearco-a-puentenueva-burgohondo-iii-3",
         "r": "Alberche",
         "s": "T3 Puentearco a PuenteNueva (Burgohondo) III (3+)",
         "page": "/rios/alberche/t3-puentearco-a-puentenueva-burgohondo-iii-3/",
         "note": "recorrido 183, p. 311"
+      },
+      {
+        "id": "alberche-venta-rasquilla-puente-de-navalosa",
+        "r": "Alberche",
+        "s": "Venta Rasquilla – puente de Navalosa",
+        "page": "/rios/alberche/venta-rasquilla-puente-de-navalosa/",
+        "note": "recorrido 179"
       },
       {
         "id": "arenal-puente-cantos-arenas-de-s-pedro",
@@ -735,6 +749,34 @@
         "s": "T1 Alto Cabe",
         "page": "/rios/cabe/t1-alto-cabe/",
         "note": "recorrido 10, p. 77"
+      },
+      {
+        "id": "cabriel-las-chorreras",
+        "r": "Cabriel",
+        "s": "Las Chorreras",
+        "page": "/rios/cabriel/las-chorreras/",
+        "note": "recorrido 224, p. 355"
+      },
+      {
+        "id": "cabriel-las-juntas-enguidanos",
+        "r": "Cabriel",
+        "s": "Las Juntas – Enguídanos",
+        "page": "/rios/cabriel/las-juntas-enguidanos/",
+        "note": "recorrido 225, p. 366"
+      },
+      {
+        "id": "castril-la-malena-puente-de-lezar",
+        "r": "Castril",
+        "s": "La Malena – puente de Lézar",
+        "page": "/rios/castril/la-malena-puente-de-lezar/",
+        "note": "recorrido 243, p. 377"
+      },
+      {
+        "id": "cidacos-enciso-arnedillo",
+        "r": "Cidacos",
+        "s": "Enciso – Arnedillo",
+        "page": "/rios/cidacos/enciso-arnedillo/",
+        "note": "recorrido 107, p. 219"
       },
       {
         "id": "cuerpo-de-hombre-valdelageve-alagon",
@@ -756,6 +798,34 @@
         "s": "T1 de Crémenes a Sabero",
         "page": "/rios/esla/t1-de-cremenes-a-sabero/",
         "note": "recorrido 36, p. 105"
+      },
+      {
+        "id": "barbellido-minicentral-tormes",
+        "r": "Garganta de Barbellido",
+        "s": "Minicentral – Tormes",
+        "page": "/rios/garganta-de-barbellido/barbellido-minicentral-tormes/",
+        "note": "recorrido 168, p. 287"
+      },
+      {
+        "id": "solana-minicentral-zaburdon-puente-n-110",
+        "r": "Garganta de la Solana",
+        "s": "Minicentral de Zaburdón – puente de la N-110",
+        "page": "/rios/garganta-de-la-solana/solana-minicentral-zaburdon-puente-n-110/",
+        "note": "recorrido 166, p. 292"
+      },
+      {
+        "id": "caballeros-navalguijo-la-maquina",
+        "r": "Garganta de los Caballeros",
+        "s": "Navalguijo – La Máquina",
+        "page": "/rios/garganta-de-los-caballeros/caballeros-navalguijo-la-maquina/",
+        "note": "recorrido 167, p. 285"
+      },
+      {
+        "id": "genil-el-tejar-palenciana",
+        "r": "Genil",
+        "s": "El Tejar – Palenciana",
+        "page": "/rios/genil/el-tejar-palenciana/",
+        "note": "recorrido 265, p. 397"
       },
       {
         "id": "jarama-puente-de-la-hiruela-vado-de-matallana",
@@ -786,6 +856,13 @@
         "note": "recorrido 94, p. 203"
       },
       {
+        "id": "piqueras-presa-de-pajares-cruce-de-villoslada",
+        "r": "Piqueras",
+        "s": "Presa de Pajares – cruce de Villoslada",
+        "page": "/rios/piqueras/presa-de-pajares-cruce-de-villoslada/",
+        "note": "recorrido 104, p. 215"
+      },
+      {
         "id": "saja-t1-de-pozo-del-amo-a-saja",
         "r": "Saja",
         "s": "T1 de Pozo del Amo a Saja",
@@ -805,6 +882,55 @@
         "s": "T3 de Correpoco a Renedo",
         "page": "/rios/saja/t3-de-correpoco-a-renedo/",
         "note": "recorrido 65, p. 174"
+      },
+      {
+        "id": "segura-canon-de-almadenes",
+        "r": "Segura",
+        "s": "Cañón de Almadenes",
+        "page": "/rios/segura/canon-de-almadenes/",
+        "note": "recorrido 248, p. 379"
+      },
+      {
+        "id": "tajo-fuente-de-la-falaguera-puente-de-san-pedro",
+        "r": "Tajo",
+        "s": "Fuente de la Falaguera – puente de San Pedro",
+        "page": "/rios/tajo/fuente-de-la-falaguera-puente-de-san-pedro/",
+        "note": "recorrido 205, p. 339"
+      },
+      {
+        "id": "tormes-el-barco-de-avila-puente-congosto",
+        "r": "Tormes",
+        "s": "El Barco de Ávila – Puente Congosto",
+        "page": "/rios/tormes/el-barco-de-avila-puente-congosto/",
+        "note": "recorrido 163, p. 291"
+      },
+      {
+        "id": "tormes-puente-del-duque-puente-de-navalperal",
+        "r": "Tormes",
+        "s": "Puente del Duque – puente de Navalperal",
+        "page": "/rios/tormes/puente-del-duque-puente-de-navalperal/",
+        "note": "recorrido 159, p. 291"
+      },
+      {
+        "id": "trevelez-central-del-duque-el-granadino",
+        "r": "Trevélez",
+        "s": "Central del Duque – El Granadino",
+        "page": "/rios/trevelez/central-del-duque-el-granadino/",
+        "note": "recorrido 272, p. 405"
+      },
+      {
+        "id": "trevelez-cortijo-del-rascal-busquistar",
+        "r": "Trevélez",
+        "s": "Cortijo del Rascal – Busquístar",
+        "page": "/rios/trevelez/cortijo-del-rascal-busquistar/",
+        "note": "recorrido 271, p. 403"
+      },
+      {
+        "id": "turia-la-caballera-zagra",
+        "r": "Turia",
+        "s": "La Caballera – Zagra",
+        "page": "/rios/turia/la-caballera-zagra/",
+        "note": "recorrido 233, p. 361"
       }
     ]
   },
@@ -3545,6 +3671,14 @@
         "note": "sector 8, p. 330"
       },
       {
+        "id": "alberche-el-inefable",
+        "r": "Alberche",
+        "s": "T1 El Inefable",
+        "page": "/rios/alberche/el-inefable/",
+        "note": null,
+        "byRiver": true
+      },
+      {
         "id": "alberche-california",
         "r": "Alberche",
         "s": "T2 California",
@@ -3573,6 +3707,14 @@
         "r": "Alberche",
         "s": "T5 Navaluenga - Embalse de Burguillo",
         "page": "/rios/alberche/navaluenga-embalse-de-el-burgillo/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "alberche-venta-rasquilla-puente-de-navalosa",
+        "r": "Alberche",
+        "s": "Venta Rasquilla – puente de Navalosa",
+        "page": "/rios/alberche/venta-rasquilla-puente-de-navalosa/",
         "note": null,
         "byRiver": true
       },
@@ -3854,6 +3996,14 @@
         "s": "S4 · Beleña de Sorbe – río Henares",
         "page": "/rios/sorbe/s4-belena-de-sorbe-rio-henares/",
         "note": "sector 4, p. 562"
+      },
+      {
+        "id": "tajo-fuente-de-la-falaguera-puente-de-san-pedro",
+        "r": "Tajo",
+        "s": "Fuente de la Falaguera – puente de San Pedro",
+        "page": "/rios/tajo/fuente-de-la-falaguera-puente-de-san-pedro/",
+        "note": null,
+        "byRiver": true
       },
       {
         "id": "tajo-tramo-de-las-gradas-alto-tajo",

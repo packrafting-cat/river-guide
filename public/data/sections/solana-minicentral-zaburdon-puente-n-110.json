@@ -1,0 +1,92 @@
+{
+  "id": "solana-minicentral-zaburdon-puente-n-110",
+  "river": "Garganta de la Solana",
+  "section": "Minicentral de Zaburdón – puente de la N-110",
+  "country": "España",
+  "region": "Castilla y León",
+  "area": null,
+  "basin": "Duero",
+  "basinChain": "Duero › Tormes › Aravalle › Garganta de la Solana",
+  "putIn": "Minicentral de Zaburdón",
+  "takeOut": "Puente de la N-110",
+  "start": [
+    40.31007,
+    -5.64805
+  ],
+  "end": [
+    40.32261,
+    -5.58923
+  ],
+  "km": 5.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 166, p. 292",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
+    }
+  ],
+  "grade": "III (4)",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "dataSource": "al-sur-del-pirineo",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Paso de 4 en un pequeño cañón, tras el primer puente. Río estrecho, con troncos atravesados. Los primeros 50 m de bajada al agua son delicados.",
+  "description": "Garganta estrecha y continua, con rampas y resaltes casi sin descanso y el paso más difícil en un pequeño cañón. Se baja cuando el Tormes va alto. Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de un libro de 2013: antes de ir, comprueba si está permitido navegar y cómo está el río.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 975
+  },
+  "flow": {
+    "gauge": "Marcas en el estribo derecho del puente de la N-110: nivel bueno, entre ellas",
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": {
+    "km": 6.09,
+    "matched": true
+  },
+  "page": "/rios/garganta-de-la-solana/solana-minicentral-zaburdon-puente-n-110/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "cabriel-las-juntas-enguidanos",
+  "river": "Cabriel",
+  "section": "Las Juntas – Enguídanos",
+  "country": "España",
+  "region": "Castilla-La Mancha",
+  "area": null,
+  "basin": "Júcar",
+  "basinChain": "Jucar › Cabriel",
+  "putIn": "Junta con el Guadazaón (CUV-5014)",
+  "takeOut": "Pista cerca de Enguídanos",
+  "start": [
+    39.69961,
+    -1.61488
+  ],
+  "end": [
+    39.67621,
+    -1.59877
+  ],
+  "km": 4.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 225, p. 366",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
+    }
+  ],
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "al-sur-del-pirineo",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Presa de la Playeta y su rebufo: se ve desde el camino.",
+  "description": "Tramo corto y sencillo de grado II, muy usado por las empresas de la zona. Depende de las sueltas de la central: pregunta el horario antes de ir. Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de un libro de 2013: antes de ir, comprueba si está permitido navegar y cómo está el río.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1054
+  },
+  "flow": {
+    "gauge": "Sueltas de la central Lucas de Urquijo",
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": {
+    "km": 4.4,
+    "matched": true
+  },
+  "page": "/rios/cabriel/las-juntas-enguidanos/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

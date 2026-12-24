@@ -3206,9 +3206,10 @@
   {
     "src": "saih-ebro",
     "id": "A040",
-    "name": "A040 Ara Boltana",
-    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A040-ara-boltana",
+    "name": "Ara en Boltaña",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A040",
     "tramos": [
+      "ara-t2-broto-a-fiscal",
       "ara-t3-janovas",
       "ara-t3-janovas-empezando-en-el-puente-de-liguearre-de-ara"
     ]
@@ -3297,7 +3298,8 @@
     "name": "A102 Collegats",
     "url": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A102",
     "tramos": [
-      "noguera-pallaresa-baro-collegats"
+      "noguera-pallaresa-baro-collegats",
+      "noguera-pallaresa-clasico-de-llavorsi-a-sort"
     ]
   },
   {
@@ -3345,6 +3347,15 @@
     "url": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A252",
     "tramos": [
       "noguera-pallaresa-clasico-de-llavorsi-a-sort"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A258",
+    "name": "Ésera en Campo",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A258",
+    "tramos": [
+      "esera-congosto-de-ventamillo"
     ]
   },
   {

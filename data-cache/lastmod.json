@@ -79,13 +79,21 @@
   "h": "1d4515cb55fb8362",
   "t": "2026-12-24T10:25:15.946Z"
  },
+ "alberche-el-inefable": {
+  "h": "c45249d05e9b0234",
+  "t": "2026-12-24T11:44:44.130Z"
+ },
  "alberche-navaluenga-embalse-de-el-burgillo": {
   "h": "9ca0570ce9842432",
   "t": "2026-12-24T10:25:15.946Z"
  },
  "alberche-t3-puentearco-a-puentenueva-burgohondo-iii-3": {
   "h": "876b4085b75d2550",
-  "t": "2026-12-24T11:29:55.862Z"
+  "t": "2026-12-24T11:44:46.296Z"
+ },
+ "alberche-venta-rasquilla-puente-de-navalosa": {
+  "h": "039e6a11b7e42929",
+  "t": "2026-12-24T11:44:44.130Z"
  },
  "allier-p1-allier-superieur": {
   "h": "2fc9a73e4797d9e4",
@@ -200,8 +208,8 @@
   "t": "2026-12-23T22:10:40.751Z"
  },
  "ara-t2-broto-a-fiscal": {
-  "h": "87c32acf95e28bcb",
-  "t": "2026-12-23T22:10:40.751Z"
+  "h": "67e7ce13355f2562",
+  "t": "2026-12-24T11:44:46.296Z"
  },
  "ara-t3-janovas": {
   "h": "69718c7611c36f9f",
@@ -228,8 +236,8 @@
   "t": "2026-12-22T05:12:18.527Z"
  },
  "aragon-subordan-puente-refugio-gabardito-puente-de-la-reina": {
-  "h": "c42b0289bea4004e",
-  "t": "2026-12-23T17:43:59.794Z"
+  "h": "e656e11bb41b4a41",
+  "t": "2026-12-24T11:44:46.296Z"
  },
  "ardeche-clasico-gorgas-ardeche": {
   "h": "282e6a32dd445a26",
@@ -307,6 +315,10 @@
   "h": "8c7a260cf0fa9680",
   "t": "2026-12-23T17:43:59.794Z"
  },
+ "barbellido-minicentral-tormes": {
+  "h": "834e1bb3a104666a",
+  "t": "2026-12-24T11:44:44.130Z"
+ },
  "bellos-salida-canyon-cinca-escalona": {
   "h": "1fc783d4aa615015",
   "t": "2026-12-23T22:58:21.229Z"
@@ -375,6 +387,10 @@
   "h": "26feddf59b99079d",
   "t": "2026-12-22T03:12:41.377Z"
  },
+ "caballeros-navalguijo-la-maquina": {
+  "h": "7616342f0cb51d75",
+  "t": "2026-12-24T11:44:44.130Z"
+ },
  "cabe-t1-alto-cabe": {
   "h": "b2393753e586271c",
   "t": "2026-12-23T11:49:05.280Z"
@@ -394,6 +410,14 @@
  "cabriel-contreras-presa-de-miralsol-a-puente-de-vadocanas": {
   "h": "91668c8124847438",
   "t": "2026-12-24T11:03:31.245Z"
+ },
+ "cabriel-las-chorreras": {
+  "h": "9557fe0476671b3a",
+  "t": "2026-12-24T11:44:44.130Z"
+ },
+ "cabriel-las-juntas-enguidanos": {
+  "h": "f9b78c05312b4ab5",
+  "t": "2026-12-24T11:44:44.130Z"
  },
  "cabriel-salto-presa-despues-embalse-contreras-a-aldea-de-los-carceles": {
   "h": "6028a206939da333",
@@ -443,6 +467,10 @@
   "h": "703c21b717046515",
   "t": "2026-12-21T18:37:02.831Z"
  },
+ "castril-la-malena-puente-de-lezar": {
+  "h": "53692b9f6aef83ca",
+  "t": "2026-12-24T11:44:44.130Z"
+ },
  "caves-branch-caves-branch-lodge-centro-de-visitantes": {
   "h": "fe851202918414b0",
   "t": "2026-12-24T09:15:38.273Z"
@@ -491,21 +519,25 @@
   "h": "1a0e620b64c282f5",
   "t": "2026-12-24T10:25:15.946Z"
  },
+ "cidacos-enciso-arnedillo": {
+  "h": "0e41a418f6c0b043",
+  "t": "2026-12-24T11:44:44.130Z"
+ },
  "cinca-congost-entremon": {
   "h": "f15465e54365862f",
   "t": "2026-12-22T03:12:41.377Z"
  },
  "cinca-congosto-de-las-devotas": {
-  "h": "3758fa831a875156",
-  "t": "2026-12-23T17:43:59.794Z"
+  "h": "e8fd53931643bf88",
+  "t": "2026-12-24T11:44:46.296Z"
  },
  "cinca-descenso-del-cinca": {
   "h": "92cc686dd4239615",
   "t": "2026-12-22T20:00:01.768Z"
  },
  "cinca-fraga-a-las-pasarelas-del-segre": {
-  "h": "5b8af33091aaafcb",
-  "t": "2026-12-23T17:43:59.794Z"
+  "h": "3c65b8805c10f4f1",
+  "t": "2026-12-24T11:44:46.296Z"
  },
  "cinca-fraga-aiguabarreig": {
   "h": "a09cf1113fe51a3c",
@@ -916,12 +948,12 @@
   "t": "2026-12-22T20:00:01.768Z"
  },
  "esera-congosto-de-seira": {
-  "h": "d8388ba5dc1c4ad2",
-  "t": "2026-12-23T17:43:59.794Z"
+  "h": "0651155af365ee1b",
+  "t": "2026-12-24T11:44:46.296Z"
  },
  "esera-congosto-de-ventamillo": {
-  "h": "9afd3e0797bdccb0",
-  "t": "2026-12-23T17:43:59.794Z"
+  "h": "2a08786f46c2ec55",
+  "t": "2026-12-24T11:44:46.296Z"
  },
  "esera-despues-de-piramides-a-besians": {
   "h": "7d991d7285fecb9d",
@@ -1008,16 +1040,16 @@
   "t": "2026-12-23T17:43:59.794Z"
  },
  "gallego-campo-eslalom-murillo": {
-  "h": "407ea20fab8b7f39",
-  "t": "2026-12-23T17:43:59.794Z"
+  "h": "a7055fab5f5349fa",
+  "t": "2026-12-24T11:44:46.296Z"
  },
  "gallego-clasico-presa-pantano-pena-murillo": {
   "h": "650292ead4c8f41f",
   "t": "2026-12-23T17:43:59.794Z"
  },
  "gallego-integral-entrada-en-el-rapido-de-la-tirolina-puente-metalico-santa-eulal": {
-  "h": "115b3395160c2267",
-  "t": "2026-12-23T17:43:59.794Z"
+  "h": "64aa381397e0a526",
+  "t": "2026-12-24T11:44:46.296Z"
  },
  "gallego-murillo-puente-santa-eulalia-gallego": {
   "h": "4f565e653405e1b8",
@@ -1095,6 +1127,10 @@
   "h": "d149524a667b46ba",
   "t": "2026-12-23T22:58:21.229Z"
  },
+ "genil-el-tejar-palenciana": {
+  "h": "ce6eb6ef5a48912f",
+  "t": "2026-12-24T11:44:44.130Z"
+ },
  "giffre-gorges-tines-sixt-fer-a-cheval-samoens": {
   "h": "eff5555e69389bf2",
   "t": "2026-12-23T17:43:59.794Z"
@@ -1133,7 +1169,7 @@
  },
  "guerrero-carretera-puente-guerrero": {
   "h": "172a405636efdd65",
-  "t": "2026-12-24T11:29:55.862Z"
+  "t": "2026-12-24T11:44:46.296Z"
  },
  "guil-t1-de-abries-a-aiguilles": {
   "h": "cb270b499faf0a9c",
@@ -1252,12 +1288,12 @@
   "t": "2026-12-23T22:10:40.751Z"
  },
  "isabena-t1-tramo-alto-monasterio-de-obarra-puente-de-pardinella": {
-  "h": "1d3a7662517f3594",
-  "t": "2026-12-23T22:10:40.751Z"
+  "h": "bc6d95fe92556264",
+  "t": "2026-12-24T11:44:46.296Z"
  },
  "isabena-t2-tramo-medio-puente-de-pardinella-serraduy": {
-  "h": "7ea9a4b353a8aa13",
-  "t": "2026-12-23T22:10:40.751Z"
+  "h": "9835993589dd108e",
+  "t": "2026-12-24T11:44:46.296Z"
  },
  "isabena-t3-tramo-bajo-de-la-colomina-a-torrelabad": {
   "h": "314c974ba1ff1112",
@@ -1864,12 +1900,12 @@
   "t": "2026-12-24T11:16:56.157Z"
  },
  "noguera-pallaresa-baro-collegats": {
-  "h": "dfe57c1c87827338",
-  "t": "2026-12-23T17:43:59.794Z"
+  "h": "766b6d399cf603e9",
+  "t": "2026-12-24T11:44:46.296Z"
  },
  "noguera-pallaresa-clasico-de-llavorsi-a-sort": {
-  "h": "709ab95dbb2bac33",
-  "t": "2026-12-24T11:03:31.245Z"
+  "h": "4e2039df910d0b5a",
+  "t": "2026-12-24T11:44:46.296Z"
  },
  "noguera-pallaresa-de-llavorsi-a-montardit": {
   "h": "0ad848cf2d8e037d",
@@ -2015,6 +2051,10 @@
   "h": "c689841da7253772",
   "t": "2026-12-22T20:01:59.742Z"
  },
+ "piqueras-presa-de-pajares-cruce-de-villoslada": {
+  "h": "1cf87ead37429569",
+  "t": "2026-12-24T11:44:44.130Z"
+ },
  "piscina-practicas-de-seguridad-en-la-piscina-de-onda": {
   "h": "7fb4fcf093a8f7d0",
   "t": "2026-12-21T18:37:02.831Z"
@@ -2128,8 +2168,8 @@
   "t": "2026-12-21T18:37:02.831Z"
  },
  "salazar-foz-de-arbayun": {
-  "h": "fee59413bfc70005",
-  "t": "2026-12-23T17:43:59.794Z"
+  "h": "f0ee840bb5c13c99",
+  "t": "2026-12-24T11:44:46.296Z"
  },
  "san-juan-integral-de-sand-island-near-bluff-utah-to-clay-hills": {
   "h": "4379d9da524d42f5",
@@ -2243,6 +2283,10 @@
   "h": "b24d98e200c3dccd",
   "t": "2026-12-23T10:20:31.928Z"
  },
+ "segura-canon-de-almadenes": {
+  "h": "9ebdfd7e546bd258",
+  "t": "2026-12-24T11:44:44.130Z"
+ },
  "sella-descenso-internacional-del-sella": {
   "h": "5bcd20aca7bbdec4",
   "t": "2026-12-22T03:12:41.377Z"
@@ -2355,6 +2399,10 @@
   "h": "37bc4e4a305a8a46",
   "t": "2026-12-24T11:03:31.245Z"
  },
+ "solana-minicentral-zaburdon-puente-n-110": {
+  "h": "ed553aa0b1a74fd4",
+  "t": "2026-12-24T11:44:44.130Z"
+ },
  "sor-t0-rego-de-santar": {
   "h": "6b5dc94826d7cae7",
   "t": "2026-12-23T15:59:44.294Z"
@@ -2414,6 +2462,10 @@
  "swasey-monkey-alto-sal-si-puedes-red-bank": {
   "h": "e4994546c500cea6",
   "t": "2026-12-24T09:43:15.355Z"
+ },
+ "tajo-fuente-de-la-falaguera-puente-de-san-pedro": {
+  "h": "8cc72ce5f569f597",
+  "t": "2026-12-24T11:44:44.130Z"
  },
  "tajo-tramo-de-las-gradas-alto-tajo": {
   "h": "fb2e12544f41bc86",
@@ -2607,9 +2659,25 @@
   "h": "ffb0f07fb7d73239",
   "t": "2026-12-22T20:01:59.742Z"
  },
+ "tormes-el-barco-de-avila-puente-congosto": {
+  "h": "9260e0010fb05787",
+  "t": "2026-12-24T11:44:44.130Z"
+ },
+ "tormes-puente-del-duque-puente-de-navalperal": {
+  "h": "7afc7b0261a243b0",
+  "t": "2026-12-24T11:44:44.130Z"
+ },
  "trent-slalom-park": {
   "h": "5afa31a6912e0e5c",
   "t": "2026-12-22T03:12:41.377Z"
+ },
+ "trevelez-central-del-duque-el-granadino": {
+  "h": "60711728ec384dfb",
+  "t": "2026-12-24T11:44:44.130Z"
+ },
+ "trevelez-cortijo-del-rascal-busquistar": {
+  "h": "318953eaae2e2518",
+  "t": "2026-12-24T11:44:44.130Z"
  },
  "tryweryn-lower-tryweryn-from-national-whitewater-center-to-bala": {
   "h": "9829a04fd3163258",
@@ -2642,6 +2710,10 @@
  "tummel-upper-tummel-dunalastair-dam-a-tummel-bridge-double-falls": {
   "h": "3f02bcff9ae2bccd",
   "t": "2026-12-21T18:37:02.831Z"
+ },
+ "turia-la-caballera-zagra": {
+  "h": "9cf7cc5600eb9f24",
+  "t": "2026-12-24T11:44:44.130Z"
  },
  "turia-tx-de-las-rinconadas-al-embalse-de-benageber": {
   "h": "68bb24972422fabd",
@@ -2744,8 +2816,8 @@
   "t": "2026-12-23T11:49:05.280Z"
  },
  "urederra-upper": {
-  "h": "8eeb053b3eeef6e8",
-  "t": "2026-12-23T17:43:59.794Z"
+  "h": "9b33e12f443f0ac5",
+  "t": "2026-12-24T11:44:46.296Z"
  },
  "usumacinta-alto-confluencia-lacantun-chixoy-frontera-corozal": {
   "h": "0d21de522696cc18",
@@ -2780,8 +2852,8 @@
   "t": "2026-12-23T17:43:59.794Z"
  },
  "veral-3er-puente-des-de-anso-a-aforo-foz-bienes": {
-  "h": "2b7f559448fe929e",
-  "t": "2026-12-23T17:43:59.794Z"
+  "h": "37ae27769e191933",
+  "t": "2026-12-24T11:44:46.296Z"
  },
  "verdon-eslalom-vinon-sur-verdon": {
   "h": "42b996f0c6601910",

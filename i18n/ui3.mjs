@@ -1749,4 +1749,18 @@ export default [
   ["🛶 Ruta aportada por", "🛶 Route contributed by", "🛶 Ruta aportada per", "🛶 Itinéraire proposé par", "🛶 Percorso proposto da"],
   ["Lo último de sus blogs", "Latest from their blogs", "Les últimes entrades dels seus blogs", "Derniers articles de leurs blogs", "Le novità dai loro blog"],
   ["Lo último de su blog", "Latest from their blog", "Les últimes entrades del seu blog", "Derniers articles de son blog", "Le novità dal suo blog"],
+  // «¡Gracias!» animado
+  ["~¡Gracias, {x}!", "Thank you, {x}!", "Gràcies, {x}!", "Merci, {x} !", "Grazie, {x}!"],
+  ["Tu ruta ya está en la guía.", "Your route is now in the guide.", "La teva ruta ja és a la guia.", "Votre itinéraire est dans le guide.", "Il tuo percorso è nella guida."],
+  ["Tu mejora ya está en la guía.", "Your improvement is now in the guide.", "La teva millora ja és a la guia.", "Votre amélioration est dans le guide.", "Il tuo miglioramento è nella guida."],
+  ["Hemos aprobado tu ruta. Pronto la verás en la guía.", "We have approved your route. You will see it in the guide soon.", "Hem aprovat la teva ruta. Aviat la veuràs a la guia.", "Nous avons approuvé votre itinéraire. Vous le verrez bientôt dans le guide.", "Abbiamo approvato il tuo percorso. Presto lo vedrai nella guida."],
+  ["Hemos aprobado tu mejora. Pronto la verás en la guía.", "We have approved your improvement. You will see it in the guide soon.", "Hem aprovat la teva millora. Aviat la veuràs a la guia.", "Nous avons approuvé votre amélioration. Vous la verrez bientôt dans le guide.", "Abbiamo approvato il tuo miglioramento. Presto lo vedrai nella guida."],
+  ["Quien baje el río después lo tendrá más fácil gracias a ti.", "Whoever paddles the river next will have it easier thanks to you.", "Qui baixi el riu després ho tindrà més fàcil gràcies a tu.", "Grâce à vous, ce sera plus facile pour ceux qui descendront la rivière ensuite.", "Grazie a te, chi scenderà il fiume dopo avrà vita più facile."],
+  ["Es el primer tramo de este río en la guía", "It is the first section of this river in the guide", "És el primer tram d'aquest riu a la guia", "C'est le premier tronçon de cette rivière dans le guide", "È il primo tratto di questo fiume nella guida"],
+  ["Responder las preguntas", "Answer the questions", "Respon les preguntes", "Répondre aux questions", "Rispondi alle domande"],
+  ["¡A remar!", "Let's paddle!", "A remar!", "À vos pagaies !", "Si pagaia!"],
+  ["🎉 ¡Hemos aprobado tu propuesta!", "🎉 We have approved your proposal!", "🎉 Hem aprovat la teva proposta!", "🎉 Nous avons approuvé votre proposition !", "🎉 Abbiamo approvato la tua proposta!"],
+  ["Gracias por mejorar la guía. Tenemos algo para ti.", "Thank you for improving the guide. We have something for you.", "Gràcies per millorar la guia. Tenim una cosa per a tu.", "Merci d'améliorer le guide. Nous avons quelque chose pour vous.", "Grazie per aver migliorato la guida. Abbiamo qualcosa per te."],
+  ["🛶 ¡Lo que enviaste ya forma parte de la guía!", "🛶 What you sent is now part of the guide!", "🛶 El que vas enviar ja forma part de la guia!", "🛶 Votre contribution fait désormais partie du guide !", "🛶 Quello che hai inviato fa ora parte della guida!"],
+  ["Gracias. Mira lo que has conseguido.", "Thank you. See what you have achieved.", "Gràcies. Mira què has aconseguit.", "Merci. Voyez ce que vous avez accompli.", "Grazie. Guarda cosa hai ottenuto."],
 ];

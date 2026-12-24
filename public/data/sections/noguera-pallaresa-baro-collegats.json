@@ -120,7 +120,8 @@
         "url": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A102",
         "label": "A102 Collegats"
       }
-    ]
+    ],
+    "rangeStation": "saih-ebro:A102"
   },
   "profileRef": {
     "drop": 72.1,

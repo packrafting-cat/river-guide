@@ -1,0 +1,89 @@
+{
+  "id": "tormes-puente-del-duque-puente-de-navalperal",
+  "river": "Tormes",
+  "section": "Puente del Duque – puente de Navalperal",
+  "country": "España",
+  "region": "Castilla y León",
+  "area": null,
+  "basin": "Duero",
+  "basinChain": "Duero › Tormes",
+  "putIn": "Puente del Duque",
+  "takeOut": "Puente de Navalperal",
+  "start": [
+    40.3386,
+    -5.17267
+  ],
+  "end": [
+    40.3482,
+    -5.28929
+  ],
+  "km": 11.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 159, p. 291",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
+    }
+  ],
+  "grade": "III (4)",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "dataSource": "al-sur-del-pirineo",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "El libro no detalla los peligros de este tramo.",
+  "description": "El Tormes más alto, solo para cuando baja de verdad: 11 km de grado III (4) con más de 100 m³/s en El Barco de Ávila. Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de un libro de 2013: antes de ir, comprueba si está permitido navegar y cómo está el río.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1254
+  },
+  "flow": {
+    "gauge": "Más de 100 m³/s en Barco de Ávila",
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/tormes/puente-del-duque-puente-de-navalperal/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

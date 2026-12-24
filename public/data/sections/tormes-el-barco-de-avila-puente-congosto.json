@@ -1,0 +1,87 @@
+{
+  "id": "tormes-el-barco-de-avila-puente-congosto",
+  "river": "Tormes",
+  "section": "El Barco de Ávila – Puente Congosto",
+  "country": "España",
+  "region": "Castilla y León",
+  "area": null,
+  "basin": "Duero",
+  "basinChain": "Duero › Tormes",
+  "putIn": "Aparcamiento junto al puente medieval de El Barco",
+  "takeOut": "Playa de Puente Congosto",
+  "start": [
+    40.35734,
+    -5.52752
+  ],
+  "end": [
+    40.48717,
+    -5.52272
+  ],
+  "km": 16.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 163, p. 291",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
+    }
+  ],
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "dataSource": "al-sur-del-pirineo",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Paso antes del molino de Navamorisca. Con mucho caudal, embarca más abajo de la presa y del aforo (40.36056, -5.52462).",
+  "description": "Etapa larga del Tormes, con tablas tranquilas y pequeños pasos de II-III. Se puede partir en El Barquillo, con 200 m de cuesta a pie, o entrar por Las Casillas para hacerla más corta. Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de un libro de 2013: antes de ir, comprueba si está permitido navegar y cómo está el río.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1043
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Tormes"
+  },
+  "countries": null,
+  "track": {
+    "km": 17.57,
+    "matched": true
+  },
+  "page": "/rios/tormes/el-barco-de-avila-puente-congosto/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 3,
+    "max": 4.5,
+    "text": "3–4,5 h",
+    "basis": "distancia y dificultad"
+  }
+}
