@@ -12,7 +12,6 @@ import { forgetToken, fotosOnDelete } from '../functions/_lib/fotos.js';
 import { CTX, fechaExif, paraVisor, reducir, siguiente } from '../public/js/fotos-modelo.js';
 
 const SITE = 'https://kayak-whitewater-river-guide.packrafting.cat', id = (n) => `DriveFile${String(n).padStart(24, '0')}`, CID = 'navegador-de-prueba-1234';
-const foto = (n = 1, x) => ({ orig: id(n * 2), web: id(n * 2 + 1), w: 4000, h: 3000, t: Date.UTC(2026, 4, 10), vis: 'si', ...x });
 const app = (x) => ({ ctx: 'tramo:x', type: 'image/jpeg', size: 5e6, web: 4e5, w: 4000, h: 3000, vis: 'si', ...x });
 
 async function sitio(t, { conectada = true } = {}) {
@@ -34,25 +33,27 @@ async function sitio(t, { conectada = true } = {}) {
   const files = new Map(), log = [], real = globalThis.fetch; let n = 100;
   globalThis.fetch = async (u, o = {}) => {
     const url = new URL(u), m = o.method || 'GET', b = typeof o.body === 'string' ? JSON.parse(o.body) : null; log.push(`${m} ${url.pathname}`);
-    if (url.hostname === 'oauth2.googleapis.com') return Response.json({ access_token: 'acceso', refresh_token: 'duradero', expires_in: 3600 });
+    if (url.pathname === '/revoke') return new Response('');
+    if (url.hostname === 'oauth2.googleapis.com') return sitio.caducado && String(o.body).includes('refresh_token=') ? Response.json({ error: 'invalid_grant' }, { status: 400 }) : Response.json({ access_token: 'acceso', refresh_token: sitio.sin ? undefined : 'duradero', expires_in: 3600 });
     assert.equal(o.headers.authorization, 'Bearer acceso');
     if (url.pathname.endsWith('/about')) return Response.json({ user: { emailAddress: sitio.cuenta || 'app@packrafting.cat' } });
     if (url.pathname.startsWith('/upload/')) { assert.equal(o.headers.origin, SITE); const f = id(++n); files.set(f, { appProperties: b.appProperties, mimeType: o.headers['x-upload-content-type'], size: o.headers['x-upload-content-length'], publica: false }); return new Response('', { headers: { location: `https://subida/${f}` } }); }
     const [, f, perm] = url.pathname.match(/files\/([\w-]+)(\/permissions)?/) || [];
-    if (!f) return Response.json({ id: id(1) });
+    if (!f) return Response.json(m === 'GET' ? { files: [] } : { id: id(1) });
     const x = files.get(f); if (!x) return new Response('', { status: 404 });
     if (perm) { x.publica = m === 'POST'; return m === 'POST' ? Response.json({ id: 'p' }) : new Response(null, { status: 204 }); }
     if (m === 'PATCH') { x.trashed = b.trashed; return Response.json({ id: f }); }
     return url.searchParams.get('alt') === 'media' ? new Response('jpeg') : Response.json(x);
   };
-  t.after(() => { globalThis.fetch = real; sitio.cuenta = ''; });
+  t.after(() => { globalThis.fetch = real; sitio.cuenta = ''; sitio.caducado = sitio.sin = false; });
   const go = async (path, as, method = 'GET', body, extra = {}) => {
     const [p, q] = path.split('?'), r = await onRequest({ env, params: { path: p.split('/').filter(Boolean) }, request: new Request(`${SITE}/api/fotos/${p}${q ? `?${q}` : ''}`, { method, headers: { origin: SITE, ...(as ? { cookie: cookie[as] } : { 'x-rg-cid': CID }), ...extra }, body: method === 'GET' ? undefined : JSON.stringify({ ...body, ...(as ? {} : { cid: CID }) }) }) });
     return { s: r.status, j: await r.clone().json().catch(() => null), r };
   };
   if (conectada) assert.equal((await go('cuenta', 'olga', 'POST', { code: 'c' })).s, 200);
-  const subir = async (as, x) => { const a = (await go('app', as, 'POST', app(x))).j; return { a, fin: (y) => go(`app/${a.id}`, as, 'POST', { orig: a.orig.split('/').pop(), web: a.web.split('/').pop(), ...y }) }; };
-  return { sql, env, go, files, log, subir, web: (a) => files.get(a.web.split('/').pop()), orig: (a) => files.get(a.orig.split('/').pop()) };
+  const subir = async (as, x) => { const a = (await go('subir', as, 'POST', app(x))).j; return { a, fin: (y) => go(`subir/${a.id}`, as, 'POST', { orig: a.orig.split('/').pop(), web: a.web.split('/').pop(), ...y }) }; };
+  const club = async (as = 'ana') => { sitio.cuenta = `${as}@packrafting.cat`; const x = await go('club', as, 'POST', { code: 'c' }); sitio.cuenta = ''; return x; };
+  return { club, sql, env, go, files, log, subir, web: (a) => files.get(a.web.split('/').pop()), orig: (a) => files.get(a.orig.split('/').pop()) };
 }
 
 test('modelo: fecha EXIF, medidas, reanudar y a qué va la foto', () => {
@@ -66,17 +67,25 @@ test('modelo: fecha EXIF, medidas, reanudar y a qué va la foto', () => {
   assert.ok(CTX.test('tramo:mijares-t1') && CTX.test('prueba')); assert.ok(!CTX.test('tramo:') && !CTX.test('otro:x') && !CTX.test('prueba:x'));
   assert.match(paraVisor({ src: 'https://lh3.googleusercontent.com/d/x' }).mosaic, /=w400/); assert.equal(paraVisor({ src: '/api/fotos/ver/x' }).src, '/api/fotos/ver/x');
 });
-test('un socio sube a su Drive: pública al momento, sin enseñar el original, y puede esconderla', async (t) => {
-  const { go, log } = await sitio(t); log.length = 0;
-  assert.deepEqual((await go('como', 'ana')).j, { client: 'cliente', casa: 'socio', google: 'ana@packrafting.cat', app: true, socio: false, cuenta: true });
-  const r = await go('socio', 'ana', 'POST', { ctx: 'tramo:x', fotos: [foto(1), foto(2, { vis: 'no' })] }); assert.equal(r.s, 200);
-  const l = (await go('?ctx=tramo:x')).j.fotos; assert.equal(l.length, 1); assert.equal(l[0].autor, 'ana'); assert.ok(l[0].src.endsWith(foto(1).web)); assert.ok(!JSON.stringify(l).includes(foto(1).orig));
-  assert.equal((await go('mias', 'ana')).j.fotos.length, 2); assert.equal((await go('mias', 'leo')).j.fotos.length, 0);
-  assert.equal((await go(l[0].id, 'leo', 'PUT', { vis: 'no' })).s, 404); assert.equal((await go(l[0].id, 'leo', 'DELETE', {})).s, 404);
-  assert.equal((await go(l[0].id, 'ana', 'PUT', { vis: 'no' })).s, 200); assert.equal((await go('?ctx=tramo:x')).j.fotos.length, 0);
-  assert.deepEqual(log, [], 'el servidor no toca el Drive del socio');
-  for (const x of [foto(1, { web: 'x' }), foto(1, { web: foto(1).orig }), foto(1, { w: 0 })]) assert.equal((await go('socio', 'ana', 'POST', { ctx: 'tramo:x', fotos: [x] })).s, 400);
-  assert.equal((await go('socio', 'leo', 'POST', { ctx: 'tramo:x', fotos: [foto(3)] })).s, 403); assert.equal((await go('socio', '', 'POST', { ctx: 'tramo:x', fotos: [foto(3)] })).s, 403);
+test('un socio da el permiso una vez: sube a su Drive, sale al momento y no se le vuelve a preguntar', async (t) => {
+  const { go, club, subir, web, orig, sql, log } = await sitio(t);
+  assert.deepEqual((await go('como', 'ana')).j, { client: 'cliente', casa: 'socio', google: 'ana@packrafting.cat', club: false, app: true, socio: false, cuenta: true });
+  sitio.cuenta = 'otra@gmail.com'; const mal = await go('club', 'ana', 'POST', { code: 'c' }); assert.equal(mal.s, 409); assert.match(mal.j.error, /otra@gmail\.com.*ana@packrafting\.cat/); assert.ok(log.includes('POST /revoke'));
+  sitio.sin = true; sitio.cuenta = 'ana@packrafting.cat'; assert.equal((await go('club', 'ana', 'POST', { code: 'c' })).j.code, 'repite'); sitio.sin = false;
+  assert.equal((await club('leo')).s, 403, 'sin cuenta del club'); assert.equal((await club()).s, 200); assert.equal((await go('como', 'ana')).j.club, true);
+  assert.ok(!JSON.stringify(sql.prepare('SELECT * FROM fotos_socios').all()).includes('duradero'), 'cifrado');
+  const { a, fin } = await subir('ana'); assert.equal((await fin()).j.estado, 'ok'); assert.equal(sql.prepare('SELECT casa FROM fotos').get().casa, 'socio'); assert.ok(web(a).publica && !orig(a).publica);
+  const l = (await go('?ctx=tramo:x')).j.fotos; assert.equal(l.length, 1); assert.equal(l[0].autor, 'ana'); assert.ok(!JSON.stringify([l, (await go('mias', 'ana')).j]).includes(a.orig.split('/').pop()), 'el original no se enseña');
+  assert.equal((await go(a.id, 'leo', 'PUT', { vis: 'no' })).s, 404); assert.equal((await go(a.id, 'leo', 'DELETE', {})).s, 404);
+  assert.equal((await go(a.id, 'ana', 'PUT', { vis: 'no' })).s, 200); assert.equal(web(a).publica, false); assert.equal((await go(`ver/${a.id}`, 'ana')).s, 200); assert.equal((await go(`ver/${a.id}`, 'edu')).s, 404);
+  assert.equal((await go(a.id, 'ana', 'PUT', { vis: 'si' })).j.estado, 'ok'); assert.equal((await go(`equipo/${a.id}`, 'edu', 'DELETE', {})).s, 200); assert.ok(!web(a).publica && !web(a).trashed, 'el equipo la retira, pero sigue en su Drive');
+  const b = await subir('ana', { casa: 'app' }); await b.fin(); assert.equal(sql.prepare("SELECT COUNT(*) AS n FROM fotos WHERE casa = 'app'").get().n, 1, '«Subir sin entrar»');
+});
+test('desconectar, permiso retirado en Google y cambio de cuenta', async (t) => {
+  const { go, club, subir, sql, log } = await sitio(t); await club(); const { fin } = await subir('ana'); await fin();
+  log.length = 0; assert.equal((await go('club', 'ana', 'DELETE', {})).s, 200); assert.ok(log.includes('POST /revoke')); assert.equal((await go('como', 'ana')).j.club, false); assert.equal((await go('?ctx=tramo:x')).j.fotos.length, 1, 'las fotos siguen');
+  await club(); forgetToken(); sitio.caducado = true; assert.equal((await go('subir', 'ana', 'POST', app())).j.code, 'club'); assert.equal((await go('como', 'ana')).j.club, false); sitio.caducado = false;
+  await club(); sql.exec("UPDATE fotos_socios SET address = 'vieja@packrafting.cat'"); assert.equal((await go('como', 'ana')).j.club, false);
 });
 test('sin cuenta de socio: al Drive de la guía, se revisa y solo se comparte la copia', async (t) => {
   const { go, subir, web, orig } = await sitio(t);
@@ -95,23 +104,23 @@ test('sin cuenta de socio: al Drive de la guía, se revisa y solo se comparte la
 });
 test('privadas: hace falta cuenta y, al hacerlas públicas, pasan por revisión', async (t) => {
   const { go, subir, web } = await sitio(t);
-  assert.equal((await go('app', '', 'POST', app({ vis: 'no' }))).s, 401);
+  assert.equal((await go('subir', '', 'POST', app({ vis: 'no' }))).s, 401);
   const { a, fin } = await subir('leo', { vis: 'no' }); assert.equal((await fin()).j.estado, 'ok'); assert.equal(web(a).publica, false);
   assert.equal((await go(`ver/${a.id}`, 'edu')).s, 404, 'ni el equipo'); assert.equal((await go(`ver/${a.id}`, 'leo')).s, 200); assert.equal((await go('equipo', 'edu')).j.fotos.length, 0);
   assert.equal((await go(a.id, 'leo', 'PUT', { vis: 'si' })).j.estado, 'rev'); assert.equal(web(a).publica, false); assert.equal((await go('?ctx=tramo:x')).j.fotos.length, 0); assert.equal((await go('equipo', 'edu')).j.fotos.length, 1);
 });
 test('límites, cuenta de la guía y borrado de la cuenta', async (t) => {
-  const { go, sql, env } = await sitio(t, { conectada: false });
-  assert.equal((await go('como')).j.casa, ''); assert.equal((await go('app', '', 'POST', app())).s, 503);
+  const { go, sql, env, club, subir } = await sitio(t, { conectada: false });
+  assert.equal((await go('como')).j.casa, ''); assert.equal((await go('subir', '', 'POST', app())).s, 503);
   assert.equal((await go('cuenta', 'edu')).s, 403); sitio.cuenta = 'alguien@gmail.com'; assert.equal((await go('cuenta', 'olga', 'POST', { code: 'c' })).s, 409); sitio.cuenta = '';
   assert.equal((await go('cuenta', 'olga', 'POST', { code: 'c' })).s, 200); assert.ok(!JSON.stringify(sql.prepare('SELECT * FROM fotos_app').all()).includes('duradero'), 'cifrado');
   sql.exec('UPDATE auth_sessions SET verified = 1'); assert.equal((await go('cuenta', 'olga', 'POST', { code: 'c' })).j.code, 'verify');
-  for (const x of [{ type: 'image/svg+xml' }, { type: 'image/heic' }, { ctx: 'x' }, { w: -1 }]) assert.equal((await go('app', '', 'POST', app(x))).s, 400); assert.equal((await go('app', '', 'POST', app({ size: 1e9 }))).s, 413);
-  let last; for (let i = 0; i < 61; i++) last = await go('app', '', 'POST', app(), { 'cf-connecting-ip': '192.0.2.1' }); assert.equal(last.s, 429);
-  await go('socio', 'ana', 'POST', { ctx: 'rio:x', fotos: [foto(1), foto(2, { vis: 'no' })] });
+  for (const x of [{ type: 'image/svg+xml' }, { type: 'image/heic' }, { ctx: 'x' }, { w: -1 }]) assert.equal((await go('subir', '', 'POST', app(x))).s, 400); assert.equal((await go('subir', '', 'POST', app({ size: 1e9 }))).s, 413);
+  let last; for (let i = 0; i < 61; i++) last = await go('subir', '', 'POST', app(), { 'cf-connecting-ip': '192.0.2.1' }); assert.equal(last.s, 429);
+  await club(); for (const vis of ['si', 'no']) await (await subir('ana', { ctx: 'rio:x', vis })).fin();
   for (const q of fotosOnDelete) await env.DB.prepare(q).bind('u:ana').run();
   const l = (await go('?ctx=rio:x')).j.fotos; assert.deepEqual([l.length, l[0].autor], [1, '']);
-  assert.equal((await onRequest({ env, params: { path: ['socio'] }, request: new Request(`${SITE}/api/fotos/socio`, { method: 'POST', headers: { origin: 'https://otra.web' }, body: '{}' }) })).status, 403);
+  assert.equal((await onRequest({ env, params: { path: ['subir'] }, request: new Request(`${SITE}/api/fotos/subir`, { method: 'POST', headers: { origin: 'https://otra.web' }, body: '{}' }) })).status, 403);
 });
 test('un socio puede subir sin entrar en Google: va al Drive de la guía y sale al momento', async (t) => {
   const { go, subir, web, sql, env } = await sitio(t); await ensureReferences(env.DB); sql.exec("INSERT INTO ref_honors VALUES ('ana', 'socio', '2026')");

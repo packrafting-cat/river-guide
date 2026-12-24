@@ -5,6 +5,7 @@
 .fsub-add { position: relative; display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; overflow: hidden; }
 .fsub-add input { position: absolute; inset: 0; opacity: 0; font-size: 0; cursor: pointer; } .fsub-add:focus-within { outline: 3px solid #e7a400; outline-offset: 2px; } .fsub-add.off { opacity: .5; }
 .fsub-note { flex: 1 1 200px; margin: 0; font-size: 13px; color: var(--muted, #52626c); overflow-wrap: anywhere; }
+.fsub-note .btn-link { padding: 4px 0; font-size: 13px; }
 .fsub-list, .fgal-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
 .fsub-item { position: relative; } .fsub-item img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; background: #8a9ca733; }
 .fsub-item progress { position: absolute; left: 6px; right: 6px; width: calc(100% - 12px); height: 6px; display: none; accent-color: #14919b; } .fsub-item.sube progress { display: block; bottom: 6px; }
@@ -20,7 +21,7 @@
 :root[data-theme="dark"] .fsub-club { background: #16343b; color: #d9eef0; } :root[data-theme="dark"] .fsub-club li::before { color: #5fd0d8; } :root[data-theme="dark"] .fsub-club .btn-link { color: #8fdde3; }
 .fsub-msg, .fgal-msg { margin: 8px 0 0; font-size: 14px; } .fsub-msg:empty, .fgal-msg:empty { display: none; }
 .fgal-pic { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: #8a9ca733; cursor: pointer; } .fgal-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.fgal-tag { position: absolute; left: 6px; bottom: 6px; padding: 2px 8px; border-radius: 6px; background: #0b2230d9; color: #fff; font-size: 13px; } .fgal-lock { display: grid; place-items: center; height: 100%; font-size: 14px; }
+.fgal-tag { position: absolute; left: 6px; bottom: 6px; padding: 2px 8px; border-radius: 6px; background: #0b2230d9; color: #fff; font-size: 13px; }
 .fgal-list:has(.fgal-acts) { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 .fgal-acts { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 8px; } .fgal-acts button { min-height: 44px; font-size: 13px; padding: 0; }
 .fgal-none { margin: 0; color: var(--muted, #52626c); }
