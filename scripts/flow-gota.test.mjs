@@ -46,9 +46,10 @@ test('Cantábrico: una estación que solo da nivel, y el Sella por debajo del m�
   const e = env();
   await withFetch(gota, async () => {
     assert.equal((await call('saih-cantabrico/1293?days=7', e)).last.q, 5.4);
+    await call('saih-cantabrico/1276?days=7', e);
     const l = (await call('levels', e)).tramos;
     assert.equal(l['sella-los-beyos-arrudo'].l, 'vlow'); // 5,4 con mínimo 20
-    assert.equal(l['sella-los-estayos-cangas-de-onis'].l, 'norange');
+    assert.equal(l['cares-t2-bajo-cares'].l, 'norange');
     const all = await call('saih-cantabrico/1276?days=all', e);
     assert.equal(new Date(all.daily.from).getUTCFullYear(), 1969);
     // Sobre el mínimo y sin máximo conocido, la ficha no puede decir «Dentro del rango».

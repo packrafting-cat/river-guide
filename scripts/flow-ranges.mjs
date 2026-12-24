@@ -81,3 +81,13 @@ export function flowRanges({ rivermap = [], rmUnits = null, ww = [], riverapp = 
   }
   return { ranges: out, units: unit === 'q' ? 'm³/s' : unit, doubtful };
 }
+
+/** Fuentes del rango que se escribe en las columnas «Caudal» de la hoja: es siempre para el medidor de esa fila. */
+const BOOK_RANGES = ['Al sur del Pirineo'];
+export const SHEET_SRC = ['Packrafting.cat', ...BOOK_RANGES];
+export const fromSheet = (r) => SHEET_SRC.includes(r?.src);
+/** «Najerilla en Mansilla: desde 10 m³/s (Al sur del Pirineo, 2013)» → 'Al sur del Pirineo': la celda Medidor acaba citando el libro del rango. */
+export function citedBook(gauge) {
+  const m = String(gauge ?? '').trim().match(/\(([^()]+?)(?:, *\d{4})?(?:, *p\. *\d+)?\)\.?$/);
+  return m ? BOOK_RANGES.find((b) => b.toLowerCase() === m[1].trim().toLowerCase()) || null : null;
+}
