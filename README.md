@@ -62,6 +62,10 @@ Navegador: Leaflet carga index.json una vez y filtra/busca en el cliente.
 
 La lista de cada ficha sale de `public/data/calendar.json`: fecha, compañeros con permiso (`p`), número de los demás (`po`) y álbumes de fotos (`f`, solo si la fila tiene artículo). El botón «Añadir un descenso» (`public/js/descensos.js`) guarda en la D1 (tabla `descents`) la fecha y, si se quiere, compañeros y álbumes; sale en la lista al publicarlo en `/admin/comunidad/`. No suma en el calendario ni en las estadísticas, que solo cuentan la hoja.
 
+## Crónicas de compañeros
+
+Artículos de los blogs de compañeros, solo con título y enlace. Salen en la ficha del tramo (mapa y completa), en el apartado «Blog» del río y en la ficha de su autor (`public/js/cronicas.js`, `/data/cronicas.json`). Se leen de las columnas «Blog1», «blog2», «blog3» y, si existe, «Crónicas» (un enlace por línea). El autor se reconoce por la dirección del blog y necesita ficha pública. Para añadir un blog o corregir un título: `scripts/cronicas.json`. Los demás blogs de esas columnas no se publican. Pruebas: `node --test scripts/cronicas.test.mjs`.
+
 ## Acceso a /admin/ (passkeys)
 
 Cada persona entra con su passkey (huella, cara o PIN) y tiene un papel. No hay clave compartida.

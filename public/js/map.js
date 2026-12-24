@@ -3,6 +3,7 @@ import { drawTrack as drawTrackParts, LAND_COLOR, loopToggleHtml, setLoopToggle 
 import { CONFIG, GRADES, KINDS, gradeColor, colorFor, gradeClass, realImage, heroPlaceholder } from './config.js?v=2';
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
 import { openGallery, tramoPhotos } from './gallery.js?v=2';
+import { chroniclesHtml } from './cronicas.js';
 import { hazardBox, hazardInfo } from './peligros.js?v=1';
 import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge, riverMapNote } from './tramo-info.js?v=23';
 import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=13';
@@ -823,6 +824,7 @@ function detailHtml(d) {
         <p class="note" data-descents-msg>Cargando…</p>
         <ul class="tr-descents" data-descents hidden></ul>
       </section>
+      ${d.chronicles?.length ? `<section class="block"><h3>Crónicas de compañeros</h3>${chroniclesHtml(d.chronicles, { max: 2 })}</section>` : ''}
       ${d.videos?.length ? `<section class="block"><h3>Vídeos (${d.videos.length})</h3>${videosHtml(d.videos)}</section>` : ''}
       ${links || draftNote ? `<section class="block"><h3>Más en otras webs</h3>${links ? `<div class="links">${links}</div>` : ''}${draftNote}</section>` : ''}
       ${SET.hide.comunidad ? '' : communityBlock(d)}

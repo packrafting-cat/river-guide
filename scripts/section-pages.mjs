@@ -6,6 +6,7 @@
  * a la otra con un botón. Los tramos sin verificar (Map ≠ 1) tienen página, pero «noindex».
  */
 import { compareSections } from './river-order.mjs';
+import { mergeChronicles } from './cronicas.mjs';
 import { descentInfoHtml } from './descent-info.mjs';
 import { readFile, readdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -15,6 +16,7 @@ import { gradeClass } from '../public/js/config.js';
 import { hazardBox, hazardInfo, hazardLine } from '../public/js/peligros.js';
 import { embedHtml } from '../public/js/incrustado.js';
 import { riverMapUrl } from '../public/js/rivermap-enlace.js';
+import { chroniclesHtml } from '../public/js/cronicas.js';
 import { loopToggleHtml } from '../public/js/track-draw.js';
 import { tramoPhotos } from '../public/js/gallery.js';
 import { engagementHtml } from '../public/js/engagement.js';
@@ -167,6 +169,12 @@ const fmtCoord = (p) => `${p[0].toFixed(5)}, ${p[1].toFixed(5)}`;
 const fmtDate = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 /** Compañero con su avatar (o inicial) y enlace a su ficha. */
+const avatarHtml = (c) => (c.avatar
+  ? `<img class="cp-av" src="${esc(/googleusercontent/.test(c.avatar) ? c.avatar.replace(/=[^/=]*$/, '') + '=w64-h64-p' : c.avatar)}" alt="" width="32" height="32" loading="lazy" referrerpolicy="no-referrer">`
+  : `<span class="cp-av cp-ini" aria-hidden="true">${esc(c.name.charAt(0))}</span>`);
+/** Avatares de quien firma las crónicas (los rellena buildSectionPages). */
+let PEOPLE = new Map();
+const cronAvatar = (id) => (PEOPLE.has(id) ? avatarHtml(PEOPLE.get(id)) : '');
 const crewChip = (c) => `<a class="cp-chip" href="/companeros/${encodeURIComponent(c.id)}/">${c.avatar
   ? `<img class="cp-av" src="${esc(/googleusercontent/.test(c.avatar) ? c.avatar.replace(/=[^/=]*$/, '') + '=w48-h48-p' : c.avatar)}" alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer">`
   : `<span class="cp-av cp-ini">${esc(c.name.charAt(0))}</span>`}${esc(c.name)}</a>`;
@@ -232,7 +240,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
   const myMapsMid = (s.links?.myMaps || '').match(/[?&]mid=([\w-]+)/)?.[1];
   const hz = hazardInfo(s);
   const nav = [['#informacion', 'Información'], hz && ['#peligros', hz.level === 'info' ? 'Rápidos' : '⚠️ Peligros'], ['#puntos', keyPoints(s.points).length ? `Rápidos y puntos (${keyPoints(s.points).length})` : 'Waypoints'], vars.length && ['#variantes', `↔ Variantes (${vars.length})`], ['#perfil', 'Perfil'], hasFlow && ['#caudal', 'Caudal'], ['#meteo', 'Meteo'],
-    (s.wikilocId || myMapsMid) && ['#mapas', 'Wikiloc y My Maps'], s.gallery?.length && ['#galeria', 'Galería'], ['#tracks', 'Tracks'], ['#descensos', 'Descensos'], s.videos?.length && ['#videos', 'Vídeos'], links && ['#enlaces', 'Enlaces'], siblings.length > 1 && ['#otros', 'Otros tramos'], ['#comunidad', 'Valoraciones'], s.spotify && ['#musica', '🎵 Música'], s.books?.length && ['#bibliografia', '📚 Bibliografía'], ['#creditos', 'Créditos'], ['#compartir', 'Compartir']].filter(Boolean);
+    (s.wikilocId || myMapsMid) && ['#mapas', 'Wikiloc y My Maps'], s.gallery?.length && ['#galeria', 'Galería'], ['#tracks', 'Tracks'], ['#descensos', 'Descensos'], s.chronicles?.length && ['#cronicas', 'Crónicas'], s.videos?.length && ['#videos', 'Vídeos'], links && ['#enlaces', 'Enlaces'], siblings.length > 1 && ['#otros', 'Otros tramos'], ['#comunidad', 'Valoraciones'], s.spotify && ['#musica', '🎵 Música'], s.books?.length && ['#bibliografia', '📚 Bibliografía'], ['#creditos', 'Créditos'], ['#compartir', 'Compartir']].filter(Boolean);
   const endKm = s.track?.km || s.km;
   const wps = [
     s.start && { pk: 0, type: 'Embarque', name: s.putIn, p: s.start },
@@ -387,7 +395,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
             <p class="tr-add"><button type="button" class="btn" data-add-descent>+ Añadir un descenso</button></p>
             <p class="tr-share-info">¿Has bajado este tramo o tienes información? <a href="mailto:info@packrafting.cat?subject=${encodeURIComponent(`Información del tramo ${s.river} · ${s.section}`)}" data-share-info>Compártela con nosotros →</a></p>
           </section>
-          ${s.videos?.length ? `<section id="videos" class="tr-block"><h2>Vídeos (${s.videos.length})</h2>${videosHtml(s.videos)}</section>` : ''}
+          ${s.chronicles?.length ? `<section id="cronicas" class="tr-block"><h2>Crónicas de compañeros</h2>${chroniclesHtml(s.chronicles, { avatar: cronAvatar })}</section>` : ''}${s.videos?.length ? `<section id="videos" class="tr-block"><h2>Vídeos (${s.videos.length})</h2>${videosHtml(s.videos)}</section>` : ''}
           ${links ? `<section id="enlaces" class="tr-block"><h2>Enlaces y fuentes</h2><div class="links">${links}</div>${draft ? '<p class="draft-note">⚠️ El artículo de este tramo todavía es un borrador: puede estar incompleto o cambiar.</p>' : ''}</section>` : ''}
           <div class="tr-community"><div id="cm-slot"></div><div id="cm-support-slot"></div></div>
           ${s.spotify ? `<section id="musica" class="tr-block"><h2>🎵 Banda sonora del tramo</h2>${spotifyHtml(s.spotify)}<p class="note">La canción que elegimos para este descenso${s.spotify.title ? `: <b>${esc(s.spotify.title)}</b>` : ''}.</p></section>` : ''}
@@ -502,6 +510,14 @@ function riverPage(name, list, t, site, days = []) {
   }
   const blogList = [...blogs.values()].sort((a, b) => Number(a.draft) - Number(b.draft) || b.secs.length - a.secs.length);
   const riverBlog = blogList.find((b) => !b.draft && b.secs.length > 1) || (blogList.length === 1 && !blogList[0].draft ? blogList[0] : null);
+  // Crónicas de compañeros: una por artículo, con los tramos de los que habla.
+  const chron = new Map();
+  for (const s of list) for (const c of s.chronicles || []) {
+    if (!chron.has(c.url)) chron.set(c.url, { ...c, secs: [] });
+    chron.get(c.url).secs.push(s.section);
+  }
+  const chronList = mergeChronicles([...chron.values()]);
+  const secsNote = (c) => (c.q ? '' : c.secs.length > 2 ? `${c.secs.length} tramos` : c.secs.join(' · '));
   const blogTitle = (u) => decodeURIComponent(u.replace(/\/+$/, '').split('/').pop() || u).replace(/[-_]+/g, ' ').replace(/^./, (c) => c.toUpperCase());
 
   // --- Google My Maps: el más repetido incrustado; los demás, enlace.
@@ -528,7 +544,7 @@ function riverPage(name, list, t, site, days = []) {
 
   const mapData = list.map((s) => ({ id: s.id, n: s.section, p: s.page, g: s.grade || null, c: colorFor(s), s: s.start || null, e: s.end || null, t: !!s.track, k: s.km || null }));
   const flowData = flowOrder.map((s) => ({ id: s.id, kind: s.kind, grade: s.grade || null, flow: s.flow || null, links: s.links?.rivermap ? { rivermap: s.links.rivermap } : null }));
-  const nav = [['#tramos', 'Tramos'], ['#mapa', 'Mapa'], flowList.length && ['#caudal', 'Caudal ahora'], dates.length && ['#temporada', 'Temporada'], blogList.length && ['#blog', 'Blog'], mmList.length && ['#mymaps', 'My Maps'], (riverLinks.length || usedCols.length || stList.length) && ['#fuentes', 'Fuentes y medidores'], vids.length && ['#videos', 'Vídeos']].filter(Boolean);
+  const nav = [['#tramos', 'Tramos'], ['#mapa', 'Mapa'], flowList.length && ['#caudal', 'Caudal ahora'], dates.length && ['#temporada', 'Temporada'], (blogList.length || chronList.length) && ['#blog', 'Blog'], mmList.length && ['#mymaps', 'My Maps'], (riverLinks.length || usedCols.length || stList.length) && ['#fuentes', 'Fuentes y medidores'], vids.length && ['#videos', 'Vídeos']].filter(Boolean);
 
   const nRm = list.filter((s) => s.rivermap).length;
   return withMeta(t.head, {
@@ -572,8 +588,8 @@ function riverPage(name, list, t, site, days = []) {
         <p class="note">${dates.length} día${dates.length > 1 ? 's' : ''} en el río entre ${esc(fmtDate(dates[0]))} y ${esc(fmtDate(dates.at(-1)))}. <a href="/calendario/?${new URLSearchParams({ q: name, ambito: 'todos' })}">Ver en el calendario →</a></p>
       </section>` : ''}
 
-      ${blogList.length ? `<section id="blog" class="tr-block"><h2>En el blog</h2>
-        <ul class="rio-blog">${blogList.map((b) => `<li><a href="${esc(b.url)}" target="_blank" rel="noopener"><b>${esc(blogTitle(b.url))}</b>${b.draft ? ' <span class="bm draft">en construcción</span>' : ''}<small>${b.secs.length > 1 && b.secs.length === list.length ? 'Todo el río' : esc(b.secs.map((s) => s.section).join(' · '))}</small></a></li>`).join('')}</ul>
+      ${blogList.length || chronList.length ? `<section id="blog" class="tr-block">${blogList.length ? `<h2>En el blog</h2>
+        <ul class="rio-blog">${blogList.map((b) => `<li><a href="${esc(b.url)}" target="_blank" rel="noopener"><b>${esc(blogTitle(b.url))}</b>${b.draft ? ' <span class="bm draft">en construcción</span>' : ''}<small>${b.secs.length > 1 && b.secs.length === list.length ? 'Todo el río' : esc(b.secs.map((s) => s.section).join(' · '))}</small></a></li>`).join('')}</ul>` : ''}${chronList.length ? `<h${blogList.length ? 3 : 2} id="cronicas">Crónicas de compañeros</h${blogList.length ? 3 : 2}>${chroniclesHtml(chronList, { avatar: cronAvatar, note: secsNote })}` : ''}
       </section>` : ''}
 
       ${mmList.length ? `<section id="mymaps" class="tr-block"><h2>Google My Maps</h2>
@@ -928,6 +944,7 @@ export async function buildSectionPages(sections, { publicDir, site, writeIfChan
   const byId = new Map();
   for (const e of calAll) if (e.id) { if (!byId.has(e.id)) byId.set(e.id, new Set()); byId.get(e.id).add(e); }
   const people = new Map((existsSync(path.join(publicDir, 'data', 'companeros.json')) ? JSON.parse(await readFile(path.join(publicDir, 'data', 'companeros.json'), 'utf8')) : []).map((c) => [c.id, c]));
+  PEOPLE = people;
   const crewOf = (x) => (x.companions || []).map((id) => people.get(id)).filter(Boolean);
   // Un elemento por día: compañeros («p»), los que no salen con nombre («po») y álbumes («f») de sus filas.
   const descentsOf = (x) => {

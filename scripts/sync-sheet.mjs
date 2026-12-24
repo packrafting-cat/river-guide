@@ -61,6 +61,7 @@ import { flowRanges } from './flow-ranges.mjs';
 import { matchRangeGauge } from './range-gauge.mjs';
 import { asRutas, riverMapSection, RIVERMAP_SOURCE } from './rivermap-layer.mjs';
 import { computedTracks, writeRiverMapTracksLayer } from './rivermap-cauces.mjs';
+import { chronicle, mergeChronicles, urlsIn, chronicleIndex } from './cronicas.mjs';
 import { hasActionsOIDC, ingestPost, waitForIngest } from './ingest-oidc.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -269,15 +270,26 @@ async function readSheet(token) {
   await addLinkColumn(token, values, 'Vídeos 3', '__vid3');
   await addLinkColumn(token, values, 'Eaux Vives Topo', '__ev1');
   await addLinkColumn(token, values, 'Eaux Vives Topo 2', '__ev2');
+  // Blogs de compañeros (scripts/cronicas.mjs).
+  for (const [c, l] of BLOG_COLS) await addLinkColumn(token, values, c, l, true);
   await addLinkColumn(token, values, 'Inicio', '__inicioLink');
   await addLinkColumn(token, values, 'Fin', '__finLink');
   return values;
 }
 
+/** Columnas con artículos de otros blogs → columna virtual con el enlace de la celda. */
+const BLOG_COLS = [['Blog1', '__blog1'], ['blog2', '__blog2'], ['blog3', '__blog3']];
+/** Crónicas de la fila: solo de blogs conocidos y de quien tiene ficha pública. «Crónicas» admite un enlace por línea. */
+function chroniclesOf(get) {
+  const list = mergeChronicles(urlsIn([...BLOG_COLS.map(([, l]) => get(l)), get('Crónicas')].join('\n')).map(chronicle));
+  const out = list.filter((c) => COMP.list.some((p) => p.id === c.a && p.publish));
+  return out.length ? out : undefined;
+}
+
 const colLetter = (i) => { let s = ''; for (i += 1; i > 0; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + ((i - 1) % 26)) + s; return s; };
 
-/** Añade una columna virtual con el enlace (hipervínculo de la celda) de una columna de la hoja. */
-async function addLinkColumn(token, values, name, as) {
+/** Añade una columna virtual con el enlace (hipervínculo de la celda) de una columna de la hoja; con `all`, todos, uno por línea. */
+async function addLinkColumn(token, values, name, as, all = false) {
   const ci = values[0].findIndex((h) => String(h).replace(/\s+/g, ' ').trim() === name);
   if (ci < 0) return;
   const L = colLetter(ci);
@@ -291,10 +303,11 @@ async function addLinkColumn(token, values, name, as) {
     for (let i = 1; i < values.length; i++) {
       const v = rows[i]?.values?.[0] || {};
       const link = v.hyperlink || (v.textFormatRuns || []).map((t) => t.format?.link?.uri).find(Boolean) || '';
+      const every = all ? [...new Set([v.hyperlink, ...(v.textFormatRuns || []).map((t) => t.format?.link?.uri)].filter(Boolean))].join('\n') : '';
       const plain = /^https?:\/\//.test(String(values[i][ci] || '').trim()) ? String(values[i][ci]).trim() : '';
       const row = values[i];
       while (row.length < values[0].length - 1) row.push('');
-      row.push(link || plain);
+      row.push(every || link || plain);
       if (link || plain) n++;
     }
     console.log(`Enlaces de «${name}»: ${n}.`);
@@ -492,6 +505,7 @@ function buildSection(get, id, sourceRow) {
     imageCaption: (hasPost || routeAuthor) ? clean(get('feature_image_caption')) || null : null,
     imageAlt: clean(get('feature_image_alt')) || null,
     videos: videoList(get),
+    chronicles: chroniclesOf(get),
     links: Object.fromEntries(Object.entries({
       blog: hasPost ? blogLink : null,
       wikiloc: url(get('wikilocUrl')),
@@ -582,7 +596,7 @@ async function main() {
     await loadWikilocGpx();
     await loadCommunity();
     // Las fotos elegidas y los GPX de Wikiloc cambian aparte de la hoja: si cambian, hay que regenerar.
-    picksHash = createHash('sha1').update(JSON.stringify([PICKS, WLGPX, COMMUNITY, 'route-contributions-v1', 'companions-oidc-v1'])).digest('hex').slice(0, 12);
+    picksHash = createHash('sha1').update(JSON.stringify([PICKS, WLGPX, COMMUNITY, 'route-contributions-v1', 'companions-oidc-v1', 'cronicas-v1'])).digest('hex').slice(0, 12);
     const privatePending = existsSync(path.join(CACHE, 'companions-ingest-pending.json'));
     if (!force && !privatePending && sourceModified && sourceModified === prevMeta.sourceModified && picksHash === prevMeta.picksHash) {
       console.log(`Sin cambios en la hoja desde ${sourceModified}: se reutilizan las fichas existentes.`);
@@ -1207,6 +1221,7 @@ async function writeCompanions(sections) {
   const pub = COMP.list.filter((c) => c.publish).map((c) => { const r = rowOf(c); return { id: c.id, name: c.name, avatar: c.avatar, socio: c.socio || undefined, role: roleOf(c, r), about: String(r['Qué aporta'] || '').trim().slice(0, 400) || undefined, links: linksOf(r), expert: expertIn(c), boats: boatsOf(c), ...(owner && c.id === owner.id ? { owner: 1 } : {}), ...stats(c.id) }; })
     .sort((a, b) => b.descents - a.descents || a.name.localeCompare(b.name, 'es'));
   await writeIfChanged(path.join(OUT, 'companeros.json'), pub);
+  await writeIfChanged(path.join(OUT, 'cronicas.json'), chronicleIndex(sections, pub));
   // Privado: todo, para /admin/companeros/ (no se escribe en el repositorio).
   const priv = {
     updated: new Date().toISOString(),
@@ -1537,6 +1552,9 @@ function mergeRepeats(sections) {
     if (pub.length) best.companions = pub;
     const others = Math.max(0, ...list.map((s) => s.companionsOthers || 0));
     if (others) best.companionsOthers = others;
+    // Crónicas de los blogs: las de todas las filas del grupo, sin repetir.
+    const chron = mergeChronicles(...list.map((s) => s.chronicles || []));
+    if (chron.length) best.chronicles = chron;
     best.repeats = list.length; // filas (descensos) de la hoja que forman la ficha
     best.done = list.some((s) => s.done);
     if (!best.variantOf) best.variantOf = list.find((s) => s.variantOf)?.variantOf;
