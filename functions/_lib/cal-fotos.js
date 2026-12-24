@@ -2,6 +2,9 @@
  * Fotos candidatas del calendario, votos, pies propuestos y pedidos de los socios (D1). Nada de esto va al repositorio, que es público.
  * Una foto propuesta por un socio no la ve nadie más hasta que el equipo la acepta.
  */
+import { accountId } from './accounts.js';
+import { record } from './avisos.js';
+import { saveMessage, schema } from './push.js';
 import { LH3, esAlbum, faltas, leerPagina, visibles } from '../../public/admin/calendario/paginas.js';
 import { MAX, MESES, TIPOS, mesDe, talla, texto } from '../../public/js/calendario-fotos-modelo.js';
 
@@ -148,3 +151,28 @@ export async function guardarPropio(db, uid, mio, v) {
   return r.meta.changes ? { v: v + 1 } : { error: 'Lo has cambiado en otro dispositivo. Recarga la página para ver lo último.', status: 409 };
 }
 export async function borrarPropio(db, uid) { await db.prepare('DELETE FROM cal_mio WHERE uid = ?').bind(uid).run(); return { ok: true }; }
+
+// ------------------------------------------------------------- avisar a los socios
+/** Van solo a la campana de las cuentas de socio, y cada uno se envía una vez. Los mensajes flotantes los vería todo el mundo. */
+const AVISOS = {
+  votar: { title: '📅 El calendario 2027 lo hacemos entre todos', body: 'Vota las fotos, propón las tuyas y cuéntanos quién sale, hasta el 6 de enero. El tuyo lo puedes pedir hasta el 7.', url: '/calendario-2027/' },
+  acabado: { title: '📅 Ya está el calendario 2027', body: 'Descárgalo tal cual o hazte el tuyo, con tus fotos y tus fechas.', url: '/calendario-2027/mio/' },
+};
+const socios = async (db) => (await db.prepare("SELECT DISTINCT r.uid FROM ref_honors r JOIN auth_users u ON u.id = r.uid AND u.status = 'active' WHERE r.kind IN ('socio', 'honor')").all().catch(() => ({ results: [] }))).results.map((r) => r.uid);
+export async function verAvisos(db) {
+  const [l, v, a] = await Promise.all([socios(db), ajuste(db, 'aviso:votar'), ajuste(db, 'aviso:acabado')]);
+  return { socios: l.length, votar: v || null, acabado: a || null, textos: AVISOS };
+}
+export async function avisar(db, clase, abierto) {
+  if (!Object.hasOwn(AVISOS, clase || '')) return { error: 'Ese aviso no existe.' };
+  if (clase === 'votar' && !abierto) return { error: 'El plazo para votar ya ha terminado.' };
+  if (clase === 'votar' && !await db.prepare("SELECT 1 AS x FROM cal_fotos WHERE estado = 'si' LIMIT 1").first()) return { error: 'Todavía no hay fotos aceptadas: los socios no tendrían nada que votar.' };
+  if (clase === 'acabado' && !(await Promise.all(Object.keys(TIPOS).map((t) => ajuste(db, `acabado:${t}`)))).some(Boolean)) return { error: 'Todavía no hay ningún calendario acabado.' };
+  const l = await socios(db);
+  if (!l.length) return { error: 'No hay ninguna cuenta de socio.' };
+  // Primero se reserva: si dos personas pulsan a la vez, sale una sola vez.
+  const at = new Date().toISOString(), r = await db.prepare('INSERT OR IGNORE INTO cal_ajustes (k, v) VALUES (?, ?)').bind(`aviso:${clase}`, at).run();
+  if (!r.meta.changes) return { error: 'Este aviso ya se envió.', status: 409 };
+  try { await schema(db); const mid = await saveMessage(db, AVISOS[clase]); await record(db, l.map(accountId), mid, 'calendario'); } catch (e) { await db.prepare('DELETE FROM cal_ajustes WHERE k = ?').bind(`aviso:${clase}`).run(); throw e; }
+  return { ok: true, socios: l.length, at };
+}

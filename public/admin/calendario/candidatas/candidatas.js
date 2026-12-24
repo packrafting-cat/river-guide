@@ -31,14 +31,16 @@ function pintarFotos() {
     <p class="nota">${l.length} ${l.length === 1 ? 'foto' : 'fotos'}${l.length ? ', de más a menos votadas' : ''}.</p><ul class="lista">${l.slice(0, tope).map(ficha).join('')}</ul>${l.length > tope ? '<p><button type="button" id="mas">Ver más</button></p>' : ''}`;
 }
 async function pintarPedidos() {
-  const { pedidos, pago } = await pedir('pedidos'), van = pedidos.filter((p) => conjunta(p.entrega)), suma = (k) => van.reduce((n, p) => n + p[k], 0), cuantos = (e) => pedidos.filter((p) => p.entrega === e).length;
+  const [{ pedidos, pago }, av] = await Promise.all([pedir('pedidos'), pedir('avisos')]), van = pedidos.filter((p) => conjunta(p.entrega)), suma = (k) => van.reduce((n, p) => n + p[k], 0), cuantos = (e) => pedidos.filter((p) => p.entrega === e).length;
   if (vista !== 'pedidos') return;
   $('#view').innerHTML = `<h2>Pedido conjunto: ${suma('packrafters')} de Packrafters y ${suma('paisajes')} de Paisajes</h2><p class="nota">Además, ${cuantos('casa')} lo piden a casa por su cuenta y ${cuantos('solo')} solo participan.</p>
     <div class="tabla"><table><thead><tr><th>Socio</th><th class="n">Packr.</th><th class="n">Pais.</th><th>Entrega</th><th>Dado</th></tr></thead><tbody>${van.map((p) => `<tr><td>${esc(p.de || '—')}</td><td class="n">${p.packrafters}</td><td class="n">${p.paisajes}</td><td>${esc(p.encuentro || ENTREGA[p.entrega][0])}</td><td><input type="checkbox" data-uid="${esc(p.uid)}"${p.entregado ? ' checked' : ''} aria-label="Entregado a ${esc(p.de)}"></td></tr>`).join('') || '<tr><td colspan="5">Todavía no hay ninguno.</td></tr>'}</tbody></table></div>
-    <form id="pago"><label>Cómo hacer la aportación <small>IBAN, Bizum y concepto. Solo lo ven los socios que han entrado.</small><textarea rows="4" maxlength="600">${esc(pago)}</textarea></label><p><button class="go">Guardar</button></p></form>`;
+    <form id="pago"><label>Cómo hacer la aportación <small>IBAN, Bizum y concepto. Solo lo ven los socios que han entrado.</small><textarea rows="4" maxlength="600">${esc(pago)}</textarea></label><p><button class="go">Guardar</button></p></form>
+    <h2>Avisar a los socios</h2><p class="nota">Sale solo en la campana de quien tiene cuenta de socio (ahora, ${av.socios}). No es un push ni un email: lo ven al entrar en la guía. Cada aviso se envía una sola vez.</p>
+    ${['votar', 'acabado'].map((k) => `<div class="aviso"><p><b>${esc(av.textos[k].title)}</b><br>${esc(av.textos[k].body)}</p>${av[k] ? `<p class="nota">✓ Enviado el ${new Date(av[k]).toLocaleString('es-ES', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}</p>` : `<button type="button" data-aviso="${k}">Enviar</button>`}</div>`).join('')}`;
 }
 async function pintar() {
-  $('#vistas').innerHTML = [['fotos', 'Fotos'], ...(can('compras') ? [['pedidos', 'Pedidos']] : [])].map(([k, t]) => `<button type="button" data-v="${k}" aria-pressed="${k === vista}">${t}</button>`).join('');
+  $('#vistas').innerHTML = [['fotos', 'Fotos'], ...(can('compras') ? [['pedidos', 'Pedidos y avisos']] : [])].map(([k, t]) => `<button type="button" data-v="${k}" aria-pressed="${k === vista}">${t}</button>`).join('');
   if (vista === 'fotos') pintarFotos(); else { try { await pintarPedidos(); } catch (e) { di(e.message, true); } }
 }
 const cambiar = async (id, b) => { try { await pedir('equipo', 'PUT', { ids: [id], ...b }); Object.assign(D.fotos.find((f) => f.id === id), b); di('✓ Guardado'); return true; } catch (e) { di(`No se ha guardado: ${e.message}`, true); return false; } };
@@ -46,6 +48,12 @@ const cambiar = async (id, b) => { try { await pedir('equipo', 'PUT', { ids: [id
 $('#vistas').onclick = (e) => { const b = e.target.closest('button'); if (b) { vista = b.dataset.v; di(''); pintar(); } };
 $('#view').addEventListener('click', async (e) => {
   const b = e.target.closest('button'), li = e.target.closest('.ficha'); if (!b) return;
+  if (b.dataset.aviso) {
+    if (!b.dataset.seguro) { b.dataset.seguro = 1; b.textContent = 'Toca otra vez para enviarlo'; setTimeout(() => { delete b.dataset.seguro; b.textContent = 'Enviar'; }, 5000); return; }
+    b.disabled = true;
+    try { const r = await pedir('avisos', 'POST', { clase: b.dataset.aviso }); await pintarPedidos(); di(`✓ Enviado a ${r.socios} ${r.socios === 1 ? 'cuenta' : 'cuentas'} de socio.`); } catch (x) { di(x.message, true); b.disabled = false; }
+    return;
+  }
   if (b.id === 'mas') { tope += LOTE; pintarFotos(); return; }
   if (!li) return;
   const id = Number(li.dataset.id);
