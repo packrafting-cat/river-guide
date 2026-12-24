@@ -1,7 +1,7 @@
 /**
  * Fotos subidas desde la guía. Aquí nunca está la imagen: los archivos van del navegador a Google Drive y en la D1 queda solo la referencia.
  *   casa «socio»: el Drive del socio (su cuenta @packrafting.cat). Sube con su propio permiso, que el servidor no ve ni guarda.
- *   casa «app»: el Drive de la cuenta de la guía, para quien no tiene cuenta de socio. El servidor abre la subida y el navegador manda el archivo.
+ *   casa «app»: el Drive de la cuenta de la guía, para quien no tiene cuenta de socio o prefiere no entrar en ella. El servidor abre la subida y el navegador manda el archivo.
  * De cada foto hay dos archivos: el original, que no se comparte nunca, y una copia para la web, sin ubicación ni otros datos de la cámara.
  * Públicas por defecto (vis «si»): se comparte por enlace solo la copia. Con vis «no» no se comparte ninguna y solo la ve quien la subió.
  */
@@ -103,7 +103,7 @@ async function sesion(token, origin, folder, { name, type, size, id, parte }) {
   if (!r.ok || !url) throw new Error(`subida ${r.status}`);
   return url;
 }
-/** Quien no tiene cuenta de socio: el servidor abre la subida al Drive de la guía. Lo público espera a que lo revise el equipo. */
+/** Quien no tiene cuenta de socio: el servidor abre la subida al Drive de la guía. Lo público espera a que lo revise el equipo, salvo si es de un socio. */
 export async function abrir(db, env, { quien, who, ip, origin }, b) {
   const f = leer(b), size = Math.round(Number(b.size)), web = Math.round(Number(b.web));
   if (!CTX.test(b.ctx || '') || !f) return no('Esta foto no es válida.');
@@ -119,7 +119,7 @@ export async function abrir(db, env, { quien, who, ip, origin }, b) {
   return { id, orig, web: copia };
 }
 /** Los dos archivos han llegado: se comprueba con Google que son los de esta foto antes de darla por buena. */
-export async function cerrar(db, env, { quien, who }, id, b) {
+export async function cerrar(db, env, { quien, who, socio }, id, b) {
   const f = await db.prepare("SELECT * FROM fotos WHERE id = ? AND quien = ? AND casa = 'app' AND estado = 'subiendo'").bind(id, quien).first();
   if (!f) return no('No encontramos esta foto.', 404);
   if (!DRIVE_ID.test(b.orig || '') || !DRIVE_ID.test(b.web || '')) return no('La subida no ha terminado bien.');
@@ -129,7 +129,7 @@ export async function cerrar(db, env, { quien, who }, id, b) {
     const x = await drive(token, `files/${file}?fields=size,mimeType,trashed,appProperties`).catch(() => null);
     if (!x || x.trashed || x.appProperties?.rg !== id || x.appProperties?.parte !== parte || !TIPOS.includes(x.mimeType) || !(Number(x.size) > 0 && Number(x.size) <= max)) return no('La subida no ha terminado bien.');
   }
-  const estado = f.vis === 'no' || (who && who.role !== 'user') ? 'ok' : 'rev';
+  const estado = f.vis === 'no' || socio || (who && who.role !== 'user') ? 'ok' : 'rev';
   await db.prepare('UPDATE fotos SET orig = ?, web = ?, estado = ? WHERE id = ?').bind(b.orig, b.web, estado, id).run();
   if (estado === 'ok' && f.vis === 'si') await compartir(token, b.web, true);
   return { id, estado };
@@ -152,13 +152,13 @@ const propia = (f) => ({ ...vista(f), src: f.vis === 'si' && f.estado === 'ok' ?
 export const mias = async (db, quien) => ({ fotos: (await db.prepare("SELECT * FROM fotos WHERE quien = ? AND estado <> 'subiendo' ORDER BY created DESC LIMIT 500").bind(quien).all()).results.map(propia) });
 const mia = (db, id, quien) => db.prepare("SELECT * FROM fotos WHERE id = ? AND quien = ? AND estado <> 'subiendo'").bind(id, quien).first();
 
-export async function cambiar(db, env, { quien, who }, id, b) {
+export async function cambiar(db, env, { quien, who, socio }, id, b) {
   const f = await mia(db, id, quien);
   if (!f) return no('Esta foto ya no está.', 404);
   const vis = ['si', 'no'].includes(b.vis) ? b.vis : f.vis, pie = b.pie === undefined ? f.pie : plain(b.pie, 200);
   // Al esconderla, primero deja de salir en la guía y después se quita el enlace; al enseñarla, al revés.
   // Una privada del Drive de la guía no la ha revisado nadie: al hacerla pública, pasa por el equipo.
-  const estado = f.casa === 'app' && f.vis === 'no' && vis === 'si' && !(who && who.role !== 'user') ? 'rev' : f.estado;
+  const estado = f.casa === 'app' && f.vis === 'no' && vis === 'si' && !socio && !(who && who.role !== 'user') ? 'rev' : f.estado;
   const guardar = () => db.prepare('UPDATE fotos SET vis = ?, pie = ?, estado = ? WHERE id = ?').bind(vis, pie, estado, id).run();
   if (vis === 'no') await guardar();
   if (vis !== f.vis && f.casa === 'app' && estado === 'ok') await compartir(await appToken(db, env), f.web, vis === 'si');

@@ -8,6 +8,7 @@
 import { MAX_ORIGINAL, MAX_WEB, TIPOS, fechaExif, paraVisor, reducir } from './fotos-modelo.js?v=1';
 import * as drive from './fotos-drive.js?v=1';
 import { openGallery } from './gallery.js?v=2';
+import { call } from './passkey.js?v=1';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 /** El mismo identificador que las demás aportaciones sin cuenta (comunidad.js). Se crea solo al subir algo. */
@@ -39,10 +40,17 @@ const fecha = async (f) => fechaExif(new Uint8Array(await f.slice(0, 256e3).arra
 
 /** Botón «Añadir fotos», miniaturas con su estado y «Subir». Móvil: abre la galería del teléfono, con selección múltiple. Ordenador: también arrastrando. */
 export function montarSubida(el, { ctx, alAcabar = () => {} }) {
-  let list = [], n = 0, busy = false, info = null, lock = null;
+  let list = [], n = 0, busy = false, info = null, lock = null, abierto = false;
   el.classList.add('fsub');
   el.innerHTML = `<div class="fsub-top"><label class="btn fsub-add">Añadir fotos<input type="file" accept="${TIPOS.join(',')}" multiple></label><p class="fsub-note" data-note></p></div>
     <ul class="fsub-list" hidden></ul>
+    <div class="fsub-club" hidden><p class="fsub-h">Guarda tus fotos en tu cuenta del club</p>
+      <p>Es gratis por ser socio y no gasta espacio de tu Google personal.</p>
+      <ul><li data-ven></li><li>Los originales se quedan en tu Drive, sin compartir.</li><li>La guía no puede ver tu correo ni tus otros archivos.</li></ul>
+      <p>Se abrirá una ventana de Google. Entra con <b data-dir></b> y acepta.</p>
+      <div class="fsub-acts"><button type="button" class="btn primary" data-club>Continuar</button><button type="button" class="btn" data-sin>Subir sin entrar</button></div>
+      <p class="fsub-alt">Sin entrar, se guardan en el espacio de la guía.</p>
+      <button type="button" class="btn-link" data-ayuda>No puedo entrar en mi cuenta</button></div>
     <div class="fsub-go" hidden><label class="fsub-priv"><input type="checkbox" data-priv> Solo para mí</label><button type="button" class="btn primary" data-go></button></div>
     <p class="fsub-msg" role="status" aria-live="polite"></p>`;
   const $ = (s) => el.querySelector(s), ul = $('.fsub-list'), input = $('input[type=file]'), go = $('[data-go]'), priv = $('[data-priv]');
@@ -50,12 +58,14 @@ export function montarSubida(el, { ctx, alAcabar = () => {} }) {
   const quedan = () => list.filter((x) => x.st !== 'ok');
   const nota = () => {
     if (!info) return;
-    $('[data-note]').textContent = !info.casa ? 'Ahora no se pueden subir fotos.' : info.casa === 'socio' ? `Se guardan en tu Drive (${info.google}) y se ven en la guía.` : 'Se ven en la guía cuando el equipo las revisa.';
+    $('[data-note]').textContent = !info.casa ? 'Ahora no se pueden subir fotos.' : info.casa === 'socio' || info.socio ? 'Se ven en la guía. Los originales no se comparten.' : 'Se ven en la guía cuando el equipo las revisa.';
     $('.fsub-priv').hidden = !info.cuenta; input.disabled = !info.casa || busy; $('.fsub-add').classList.toggle('off', input.disabled);
   };
   const pintar = () => {
     const q = quedan();
-    ul.hidden = !list.length; $('.fsub-go').hidden = !q.length && !busy;
+    if (!q.length) abierto = false;
+    ul.hidden = !list.length; $('.fsub-go').hidden = (!q.length && !busy) || abierto; $('.fsub-club').hidden = !abierto;
+    $('[data-ven]').textContent = priv.checked ? 'Has marcado «Solo para mí»: no se enseñan en la guía.' : 'En la guía se enseña una copia, sin la ubicación.';
     go.disabled = busy || !q.length; priv.disabled = busy;
     go.textContent = busy ? 'Subiendo…' : q.some((x) => x.st === 'mal') && q.every((x) => x.st === 'mal') ? 'Reintentar' : q.length === 1 ? 'Subir 1 foto' : `Subir ${q.length} fotos`;
     nota();
@@ -84,11 +94,11 @@ export function montarSubida(el, { ctx, alAcabar = () => {} }) {
   el.ondragleave = (e) => { if (!el.contains(e.relatedTarget)) el.classList.remove('over'); };
   el.ondrop = (e) => { e.preventDefault(); el.classList.remove('over'); if (!busy && info?.casa) anadir(e.dataTransfer.files); };
 
-  async function una(x, vis) {
+  async function una(x, vis, casa) {
     estado(x, 'sube');
     const bar = x.li.querySelector('progress'), { blob, w, h } = await copia(x.f), t = await fecha(x.f), all = x.f.size + blob.size, hecho = [0, 0];
     const av = (i, size) => (p) => { hecho[i] = p * size; bar.value = (hecho[0] + hecho[1]) / all; };
-    if (info.casa === 'socio') {
+    if (casa === 'socio') {
       x.web ||= await drive.mandar(await drive.abrirSubida(x.f.name.replace(/\.\w+$/, '') + ' (web).jpg', blob, 'web'), blob, av(0, blob.size)); hecho[0] = blob.size;
       x.orig ||= await drive.mandar(await drive.abrirSubida(x.f.name, x.f, 'orig'), x.f, av(1, x.f.size));
       if (vis === 'si') await drive.compartir(x.web);
@@ -103,19 +113,33 @@ export function montarSubida(el, { ctx, alAcabar = () => {} }) {
   const aviso = (e) => { e.preventDefault(); };
   const despierta = async () => { try { lock = await navigator.wakeLock?.request('screen'); } catch { /* el móvil no deja */ } };
   const alVolver = () => { if (busy && document.visibilityState === 'visible') despierta(); };
-  go.onclick = async () => {
+  // La explicación sale la primera vez y siempre que algo falle con Google; después, «Subir» va directo.
+  const visto = (v) => { try { return v ? localStorage.setItem('rg-fotos-club', '1') : localStorage.getItem('rg-fotos-club'); } catch { return ''; } };
+  const explicar = (si) => { abierto = si; $('[data-dir]').textContent = info.google; $('[data-sin]').hidden = $('.fsub-alt').hidden = !info.app; pintar(); };
+  const club = async () => {
     say('');
-    try { if (info.casa === 'socio') await drive.pedir(info); } catch (e) { say(e.message); return; }
+    try { await drive.preparar(); await drive.pedir(info); } catch (e) { explicar(true); say(e.message); return; }
+    visto(true); explicar(false); await todas('socio');
+  };
+  go.onclick = () => (info.casa !== 'socio' ? todas('app') : drive.conPermiso() || visto() ? club() : (say(''), explicar(true), $('[data-club]').focus()));
+  $('[data-club]').onclick = club;
+  $('[data-sin]').onclick = () => { explicar(false); return todas('app'); };
+  $('[data-ayuda]').onclick = async (e) => {
+    e.target.disabled = true;
+    try { await call('google', 'POST', {}); say(info.app ? 'Hemos avisado al equipo: te ayudarán a entrar. Mientras, puedes subirlas sin entrar.' : 'Hemos avisado al equipo: te ayudarán a entrar.'); } catch (x) { say(x.message); e.target.disabled = false; }
+  };
+  async function todas(casa) {
+    say('');
     busy = true; pintar(); addEventListener('beforeunload', aviso); document.addEventListener('visibilitychange', alVolver); despierta();
     const vis = info.cuenta && priv.checked ? 'no' : 'si', cola = quedan(); let bien = 0, stop = '';
     await Promise.all([0, 1].map(async () => {
-      for (let x; !stop && (x = cola.shift());) try { await una(x, vis); bien++; } catch (e) { estado(x, 'mal', e.message); if (e.code === 'token' || e.status === 429 || e.code === 'off') stop = e.message; }
+      for (let x; !stop && (x = cola.shift());) try { await una(x, vis, casa); bien++; } catch (e) { estado(x, 'mal', e.message); if (e.code === 'token' || e.status === 429 || e.code === 'off') stop = e.message; }
     }));
     busy = false; removeEventListener('beforeunload', aviso); document.removeEventListener('visibilitychange', alVolver); lock?.release?.().catch(() => {}); lock = null;
     const mal = list.filter((x) => x.st === 'mal').length;
-    say(stop || (mal ? `${mal === 1 ? 'Una foto no se ha subido' : `${mal} fotos no se han subido`}. Pulsa «Reintentar».` : info.casa === 'app' && vis === 'si' ? '¡Gracias! Se verán cuando el equipo las revise.' : bien === 1 ? 'Foto subida.' : 'Fotos subidas.'));
+    say(stop || (mal ? `${mal === 1 ? 'Una foto no se ha subido' : `${mal} fotos no se han subido`}. Pulsa «Reintentar».` : casa === 'app' && vis === 'si' && !info.socio ? '¡Gracias! Se verán cuando el equipo las revise.' : bien === 1 ? 'Foto subida.' : 'Fotos subidas.'));
     pintar(); if (bien) alAcabar();
-  };
+  }
   como().then((x) => { info = x; pintar(); }).catch((e) => say(e.message));
   return { anadir };
 }

@@ -7,6 +7,7 @@ import { ensureAuth, openSession } from '../functions/_lib/auth.js';
 import { ensureMembers } from '../functions/_lib/members.js';
 import { setGoogle } from '../functions/_lib/cuentas-google.js';
 import { schema } from '../functions/_lib/push.js';
+import { ensureReferences } from '../functions/_lib/references.js';
 import { forgetToken, fotosOnDelete } from '../functions/_lib/fotos.js';
 import { CTX, fechaExif, paraVisor, reducir, siguiente } from '../public/js/fotos-modelo.js';
 
@@ -67,7 +68,7 @@ test('modelo: fecha EXIF, medidas, reanudar y a qué va la foto', () => {
 });
 test('un socio sube a su Drive: pública al momento, sin enseñar el original, y puede esconderla', async (t) => {
   const { go, log } = await sitio(t); log.length = 0;
-  assert.deepEqual((await go('como', 'ana')).j, { client: 'cliente', casa: 'socio', google: 'ana@packrafting.cat', cuenta: true });
+  assert.deepEqual((await go('como', 'ana')).j, { client: 'cliente', casa: 'socio', google: 'ana@packrafting.cat', app: true, socio: false, cuenta: true });
   const r = await go('socio', 'ana', 'POST', { ctx: 'tramo:x', fotos: [foto(1), foto(2, { vis: 'no' })] }); assert.equal(r.s, 200);
   const l = (await go('?ctx=tramo:x')).j.fotos; assert.equal(l.length, 1); assert.equal(l[0].autor, 'ana'); assert.ok(l[0].src.endsWith(foto(1).web)); assert.ok(!JSON.stringify(l).includes(foto(1).orig));
   assert.equal((await go('mias', 'ana')).j.fotos.length, 2); assert.equal((await go('mias', 'leo')).j.fotos.length, 0);
@@ -111,4 +112,10 @@ test('límites, cuenta de la guía y borrado de la cuenta', async (t) => {
   for (const q of fotosOnDelete) await env.DB.prepare(q).bind('u:ana').run();
   const l = (await go('?ctx=rio:x')).j.fotos; assert.deepEqual([l.length, l[0].autor], [1, '']);
   assert.equal((await onRequest({ env, params: { path: ['socio'] }, request: new Request(`${SITE}/api/fotos/socio`, { method: 'POST', headers: { origin: 'https://otra.web' }, body: '{}' }) })).status, 403);
+});
+test('un socio puede subir sin entrar en Google: va al Drive de la guía y sale al momento', async (t) => {
+  const { go, subir, web, sql, env } = await sitio(t); await ensureReferences(env.DB); sql.exec("INSERT INTO ref_honors VALUES ('ana', 'socio', '2026')");
+  assert.equal((await go('como', 'ana')).j.socio, true); assert.equal((await go('como', 'leo')).j.socio, false);
+  const { a, fin } = await subir('ana'); assert.equal((await fin()).j.estado, 'ok'); assert.equal(web(a).publica, true); assert.equal((await go('?ctx=tramo:x')).j.fotos.length, 1);
+  await go(a.id, 'ana', 'PUT', { vis: 'no' }); assert.equal(web(a).publica, false); assert.equal((await go(a.id, 'ana', 'PUT', { vis: 'si' })).j.estado, 'ok'); assert.equal(web(a).publica, true);
 });
