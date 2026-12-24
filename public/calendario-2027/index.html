@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <script>try{var t=(JSON.parse(localStorage.getItem("rg-settings")||"{}").theme)||"light";if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Calendario 2027 · The River Guide by Packrafting.cat</title>
+  <meta name="description" content="Vota las fotos, propón las tuyas y pide el calendario de los socios.">
+  <meta name="theme-color" content="#0b2230">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The River Guide by Packrafting.cat">
+  <meta property="og:title" content="Calendario 2027 · Packrafting.cat">
+  <meta property="og:description" content="Vota las fotos, propón las tuyas y pide el calendario de los socios.">
+  <meta property="og:image" content="https://kayak-whitewater-river-guide.packrafting.cat/img/og-default.jpg">
+  <link rel="stylesheet" href="/css/app.css?v=42">
+  <link rel="stylesheet" href="/css/guia.css?v=5">
+  <link rel="stylesheet" href="/css/calendario-fotos.css?v=1">
+</head>
+<body class="page-guide page-index">
+  <header class="topbar">
+    <div class="brand">
+      <a class="brand-logo" href="/guia/" title="The River Guide by Packrafting.cat"><img src="https://storage.ghost.io/c/0c/a7/0ca797d5-9193-4d00-9009-692677964eb1/content/images/2024/11/LogoPackraftingCatAllargatBlanc.png" alt="The River Guide" height="44"></a>
+      <span class="brand-text"><span class="brand-name"><a href="/guia/">The River Guide</a> <span class="brand-by">by <a class="brand-pc" href="https://packrafting.cat" target="_blank" rel="noopener">Packrafting.cat</a></span></span><span class="brand-tag">Rutas de packraft y kayak contadas por quienes las reman</span></span>
+    </div>
+    <nav class="mainnav" id="mainnav" aria-label="Principal"><a href="/">Mapa</a><a href="/guia/">Guía y regiones</a><a href="/rios/" class="hide-sm">Ríos A–Z</a><a href="/calendario/" class="hide-sm">Calendario</a></nav>
+    <div class="nav-end"><button type="button" class="nav-bell" data-push title="Novedades y avisos" aria-label="Novedades y avisos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22zm7-6V11a7 7 0 00-5.5-6.84V3a1.5 1.5 0 00-3 0v1.16A7 7 0 005 11v5l-2 2v1h18v-1z"/></svg><b class="mz-num" aria-hidden="true" hidden></b></button><div class="acct"><button type="button" class="acct-in" aria-haspopup="dialog">Entrar</button></div></div>
+    <button type="button" class="nav-toggle" aria-controls="mainnav" aria-expanded="false" aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M3 6h18"/><path class="l2" d="M3 12h18"/><path class="l3" d="M3 18h18"/></svg></button>
+    <script>(function first() { try { const bar = document.querySelector('.topbar'), $ = (s) => bar.querySelector(s), get = (k) => localStorage.getItem(k); const lang = (location.pathname.match(/^\/(en|ca|fr|it)(\/|$)/) || [])[1], nav = $('.mainnav'), bell = $('.nav-bell'); if (sessionStorage.getItem('rg-portada') === '0') document.documentElement.classList.add('hero-min'); if (lang && $('.lang-btn')) $('.lang-btn').textContent = '🌐 ' + lang.toUpperCase(); if (!matchMedia('(min-width: 1641px)').matches) { ['.lang-sw', matchMedia('(min-width: 720px)').matches ? '' : '.nav-coffee'].forEach((s) => { if (s && $(s)) nav.append($(s)); }); bar.append(nav); } if (get('rg-con-cuenta') && get('rg-iniciales')) { const b = document.createElement('button'), f = document.createElement('span'), i = document.createElement('span'); b.type = 'button'; b.className = 'acct-me'; f.className = 'acct-face'; i.translate = false; i.textContent = get('rg-iniciales'); f.append(i); b.append(f); $('.acct').replaceChildren(b); const p = JSON.parse(sessionStorage.getItem('rg-foto') || '{}'); if (p.url && p.id === get('rg-me')) { const m = new Image(); m.alt = ''; m.referrerPolicy = 'no-referrer'; m.src = p.url; f.replaceChildren(m); } } const n = get('rg-sin-leer'); if (n) { $('.mz-num').textContent = n; $('.mz-num').hidden = false; } if (get('rg-push-on')) bell.classList.add('is-on'); } catch {} })()</script>
+  </header>
+  <section class="hero-guide hero-index"><div class="wrap">
+    <p class="eyebrow">Solo socios</p><h1>El calendario 2027, entre todos</h1><p class="lead">Vota las fotos, propón las tuyas y pide el calendario de los socios.</p>
+  </div></section>
+  <main class="wrap cf">
+    <p id="msg" role="status" aria-live="polite"></p>
+    <div id="view"></div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><p>The River Guide by Packrafting.cat · <a href="/privacidad/">Privacidad</a> · <a href="/aviso-legal/">Aviso legal</a> · <a href="mailto:info@packrafting.cat">info@packrafting.cat</a></p></div></footer>
+  <script type="module" src="/js/compra-cabecera.js"></script>
+  <script type="module" src="/js/calendario-fotos.js?v=1"></script>
+</body>
+</html>

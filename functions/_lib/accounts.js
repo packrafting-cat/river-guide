@@ -10,6 +10,7 @@ import { sha as shaB64, whoami } from './auth.js';
 import { giftsOnDelete } from './gifts.js';
 import { ducksOnDelete } from './ducks.js';
 import { referencesOnDelete } from './references.js';
+import { calFotosOnDelete } from './cal-fotos.js';
 import { favoritesOnDelete } from './favorites.js';
 import { activityOnDelete } from './activity.js';
 
@@ -128,6 +129,8 @@ export async function accountContents(db, uid) {
   const count = async (t, sql) => (names.has(t) ? (await db.prepare(`SELECT COUNT(*) AS n FROM ${t} WHERE ${sql}`).bind(uid).first()).n : 0);
   const add = (list, label, n) => { if (n) list.push({ label, n, items: [] }); };
   add(groups, 'Preferidos', await count('top_picks', 'uid = ?'));
+  add(groups, 'Votos del calendario', await count('cal_votos', 'uid = ?'));
+  add(kept, 'Fotos propuestas para el calendario y ya aceptadas', await count('cal_fotos', "uid = ? AND estado = 'si'"));
   add(groups, 'Fila en la lista de socios', await count('socios', 'uid = ?'));
   add(kept, 'Regalos pedidos (los pendientes se cancelan)', await count('gift_orders', 'uid = ?'));
   add(kept, 'Salidas de Mamá Pato aprobadas', await count('duck_outings', "uid = ? AND status <> 'open'"));
@@ -173,6 +176,7 @@ export async function deleteAccount(db, uid, { all = false } = {}) {
   for (const q of favoritesOnDelete) if (tables.has('top_picks')) run.push(db.prepare(q).bind(uid));
   for (const q of giftsOnDelete) if (tables.has('gift_orders')) run.push(db.prepare(q).bind(uid));
   for (const q of activityOnDelete) if (tables.has('push_gotas')) run.push(db.prepare(q).bind(uid));
+  for (const q of calFotosOnDelete) if (tables.has('cal_fotos')) run.push(db.prepare(q).bind(uid));
   if (tables.has('socios')) run.push(db.prepare('DELETE FROM socios WHERE uid = ?').bind(uid));
   if (tables.has('avisos')) run.push(db.prepare('DELETE FROM avisos WHERE cid = ?').bind(id));
   if (tables.has('subs') && names.has('avisos')) run.push(db.prepare('UPDATE subs SET uid = NULL WHERE uid = ?').bind(uid));

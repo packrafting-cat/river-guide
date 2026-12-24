@@ -12,3 +12,7 @@ node --test scripts/calendario-papel.test.mjs
 - **Eventos:** `public/data/eventos.json`. Entran los de Europa y los propios; los de fuera, solo si el mes tiene un evento o ninguno y son de packraft.
 - **Letra:** la más grande con la que cabe todo, de 12,5 a 7,8 pt (`LETRAS`). Lo que no cabe va al pie.
 - **Festivos:** `festivos-2027.json`. Sin `donde`, sale como nacional; así van también los de cinco comunidades o más. **Contrastar con el BOE antes de imprimir** (BOE-A-2026-21254).
+
+## Participación de los socios
+
+`/calendario-2027/` (solo socios y equipo): votar, proponer fotos desde un álbum de Google Fotos, escribir pies y decir cómo se quiere el calendario. `/admin/calendario/candidatas/`: revisar las fotos, ver los votos y, con la zona «compras», llevar los pedidos y la forma de pago. API: `functions/api/calfotos/`; reglas y plazos: `public/js/calendario-fotos-modelo.js`; pruebas: `node --test scripts/calendario-fotos.test.mjs`. Las fotos, los nombres y la forma de pago están solo en la D1.
