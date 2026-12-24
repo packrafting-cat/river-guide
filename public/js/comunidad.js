@@ -3,7 +3,7 @@ import { creditHtml, mountCredit, readCredit, mountCredits } from './credits.js?
 import { mountKnow } from './conocen.js?v=2';
 import { mountHazards, hazardDialog } from './hazards.js?v=1';
 import { mountCommunityNotices } from './community-notices.js?v=1';
-// Comunidad: favoritos y «Quiero ir» (en el navegador), valoraciones con comentario moderado, seguir un tramo
+// Comunidad: favoritos y «Quiero ir» (en el navegador y, con cuenta, en ella: guardado.js), valoraciones con comentario moderado, seguir un tramo
 // (avisos), proponer una corrección, votar artículos pendientes y apoyar a Packrafting.cat.
 import { setFollow, pushState, pushSupport } from './push.js?v=3';
 import { getSettings } from './settings.js?v=3';
@@ -66,8 +66,8 @@ const published = (d) => d.blogState === 'published';
 export function communityBar(d, { compact = false } = {}) {
   const fav = favorites().has(d.id), go = wishlist().has(d.id);
   return `<div class="cm-bar" data-cm="${esc(d.id)}">
-    <button type="button" class="cm-btn${fav ? ' is-on' : ''}" data-fav aria-pressed="${fav}" title="Guardar en tus favoritos (en este navegador)">${fav ? '★' : '☆'} <span>${fav ? 'En favoritos' : 'Favorito'}</span></button>
-    <button type="button" class="cm-btn${go ? ' is-on' : ''}" data-go aria-pressed="${go}" title="Guardar en tu lista de ríos donde quieres ir (en este navegador)">${goLabel(go)}</button>
+    <button type="button" class="cm-btn${fav ? ' is-on' : ''}" data-fav aria-pressed="${fav}" title="Guardar en tus favoritos">${fav ? '★' : '☆'} <span>${fav ? 'En favoritos' : 'Favorito'}</span></button>
+    <button type="button" class="cm-btn${go ? ' is-on' : ''}" data-go aria-pressed="${go}" title="Guardar en tu lista de ríos donde quieres ir">${goLabel(go)}</button>
     <button type="button" class="cm-btn" data-follow aria-pressed="false" title="Recibir un aviso cuando este tramo cambie">🔔 <span>Seguir</span></button>
     ${compact ? '<details class="cm-more"><summary class="cm-btn">Más</summary><div>' : ''}${flowWatchable(d) ? `<button type="button" class="cm-btn" data-flowalert aria-pressed="false" title="Recibir un aviso cuando el caudal entre en su punto (nivel ideal según la fuente del rango)">🌊 <span>Aviso de caudal</span></button>` : ''}
     ${/^rm-/.test(d.id) ? '' : `<a class="cm-btn" href="/editar/?t=${encodeURIComponent(d.id)}" title="Corrige o completa la ficha directamente sobre ella">✏️ <span>Editar la ficha</span></a>`}
@@ -219,8 +219,8 @@ async function bindFollow(btn, d, fbtn) {
   const paintFlow = (on) => { if (!fbtn) return; fbtn.classList.toggle('is-on', on); fbtn.setAttribute('aria-pressed', String(on)); fbtn.querySelector('span').textContent = on ? 'Aviso de caudal activo' : 'Aviso de caudal'; };
   pushState().then((st) => { paint((st.follows || []).includes(d.id)); paintFlow((st.flowFollows || []).includes(d.id)); }).catch(() => {});
   btn.addEventListener('click', async () => {
-    if (pushBlocked(support)) return;
     const on = !btn.classList.contains('is-on');
+    if (on && pushBlocked(support)) return; // con cuenta se puede dejar de seguir desde cualquier sitio
     btn.disabled = true;
     // Dejar de seguir quita también el aviso por caudal.
     try { await setFollow(d.id, on); paint(on); if (!on) paintFlow(false); } catch (e) { pushError(e); }

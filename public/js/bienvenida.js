@@ -51,6 +51,7 @@ function later(cls, fill) {
   return box;
 }
 
+let found = null; // lo que había en la cuenta al entrar
 let mapa; // bienvenida-mapa.js, cargado al abrir
 /** Ficha que elige algo del mapa. Si el módulo no llega, se manda a Ajustes. */
 const mapCard = (title, card) => ({ icon: '🗺️', title, art: () => mapa?.preview(), body: (_, art) => mapa?.[card](art) || [el('p', '', anchor('', 'Elígelo en Ajustes', '/ajustes/'))] });
@@ -71,11 +72,12 @@ const FIND = { icon: '🔎', title: 'Encuentra tu próximo río', body: () => [
     p('La guía orienta, pero decides tú: mira siempre el río antes de embarcar.', 'bv-note'),
   ] };
 const FINISH = { icon: '⭐', title: 'Todo listo', next: 'Ver el mapa', body: (go) => [
-    ...(hasAccount() ? [p('Ya has entrado en tu cuenta: lo que aportes desde aquí también será tuyo.')] : [account()]),
+    ...(hasAccount() ? [p(found?.map ? 'Ya tienes aquí tu mapa, como lo dejaste.' : 'Ya has entrado en tu cuenta: tu mapa y tus favoritos te seguirán en todos tus dispositivos.'),
+      ...(found?.n ? [el('p', '', anchor('', 'Ver mis ríos guardados', '/mi/#favoritos'))] : [])] : [account()]),
     el('div', 'bv-more', p('¿Quieres saber qué más puedes hacer?'), button('btn', 'Ver el tour de la app', go.tour)),
     p('Los dos recorridos están siempre en el menú de tu cuenta y en «Entrar».', 'bv-note'),
   ] };
-/** Quien entra desde un dispositivo nuevo ya conoce la guía: solo elige su mapa, que se guarda en cada navegador. */
+/** Quien entra desde un dispositivo nuevo ya conoce la guía: si su cuenta aún no tiene un mapa guardado, solo lo elige. */
 const START = () => [HELLO, LAYERS, BASE, FIND, FINISH], BACK = [HELLO, LAYERS, BASE, FINISH];
 const TOUR = [
   { icon: '🌊', title: 'Antes de bajar, abre la ficha', body: () => [
@@ -118,6 +120,14 @@ async function tellHeader(k) {
   document.dispatchEvent(new CustomEvent('rg:cuenta', { detail: me.account || null }));
   return me;
 }
+/** Trae lo guardado en la cuenta y lo enseña ya en el mapa. → { map, n } si tenía mapa elegido y cuántos ríos guardados */
+async function fromAccount() {
+  const [g, m] = await Promise.all([import('./guardado.js'), import('./guardado-modelo.js')]).catch(() => []);
+  const r = await g?.sync();
+  if (!r) return { map: false, n: 0 };
+  g.showOnMap(r.moved);
+  return { map: m.hasMap(r.doc), n: new Set([...m.idsOf(r.doc.favs), ...m.idsOf(r.doc.go), ...m.idsOf(r.doc.sig)]).size };
+}
 /** Botón que hace algo con la passkey y enseña el error, si lo hay. */
 function busy(b, msg, fn) {
   return async (e) => {
@@ -132,7 +142,7 @@ function signIn(go) {
   const lost = anchor('', 'No puedo entrar', '/mi/#cuenta'); lost.hidden = true;
   b.onclick = busy(b, msg, async (k) => {
     lost.hidden = false; // si falla, queda a la vista cómo recuperarla
-    await k.login(); await tellHeader(k); go.known();
+    await k.login(); await tellHeader(k); go.known(await fromAccount());
   });
   return el('div', 'bv-in', el('b', '', '¿No es tu primera vez?'), b, msg, lost);
 }
@@ -154,7 +164,7 @@ function account() {
       mail(me);
     });
     const link = anchor('', 'Privacidad', '/privacidad/'); link.target = '_blank'; link.rel = 'noopener';
-    box.replaceChildren(p('Crea tu cuenta gratis: tus descensos y aportaciones quedan a tu nombre y suman gotas. Sin contraseña: con la huella, la cara o el PIN.'), f, msg,
+    box.replaceChildren(p('Crea tu cuenta gratis: tu mapa, tus favoritos y tus descensos te siguen en todos tus dispositivos. Sin contraseña: con la huella, la cara o el PIN.'), f, msg,
       el('p', 'bv-note', el('b', '', '¿Eres socio de Packrafting.cat?'), ' ', el('span', '', 'Crea la cuenta y te reconoceremos por tu email.')),
       el('p', 'bv-note', el('span', '', 'Responsable: Asociación Packrafting.cat.'), ' ', link));
     // Sin passkeys o con las altas cerradas no se ofrece algo que no va a funcionar.
@@ -191,13 +201,14 @@ async function open(kind, start) {
   unpause();
   [mapa] = await Promise.all([kind === 'guia' ? import('./bienvenida-mapa.js').catch(() => null) : mapa, css()]);
   if (document.querySelector('.bv')) return;
+  found = null;
   let cards = SAVED[kind](), at = 0;
   const d = el('dialog', 'bv'), close = () => d.close(), from = document.activeElement;
   d.setAttribute('aria-labelledby', 'bv-t');
   const art = el('div', 'bv-art'), step = el('p', 'bv-step'), h = el('h2'), body = el('div', 'bv-body'), dots = el('div', 'bv-dots');
   h.id = 'bv-t'; h.tabIndex = -1; art.setAttribute('aria-hidden', 'true'); dots.setAttribute('aria-hidden', 'true');
   const skip = button('bv-skip', 'Saltar', close), later = button('btn', 'Ahora no', close), back = button('btn', 'Atrás', () => show(at - 1)), next = button('btn primary', 'Siguiente', () => (at === cards.length - 1 ? close() : show(at + 1)));
-  const go = { close, known: () => { cards = BACK; show(1); }, tour: () => { kind = 'tour'; cards = TOUR; show(0); } };
+  const go = { close, known: (got) => { found = got; cards = got.map ? [HELLO, FINISH] : BACK; show(1); }, tour: () => { kind = 'tour'; cards = TOUR; show(0); } };
   const paintArt = () => { const m = cards[at].art?.(); art.classList.toggle('has-map', !!m); art.replaceChildren(m || cards[at].icon); };
   function show(n) {
     at = n;

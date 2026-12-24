@@ -57,7 +57,7 @@ function render() {
   <section class="aj-card"><h2>🔔 Avisos</h2><div id="aj-push">Cargando…</div></section>
 
   <section class="aj-card"><h2>💾 Tus datos</h2>
-    <p>Todo (ajustes, favoritos, valoraciones y votos) se guarda solo en este navegador. Para pasarlo a otro dispositivo, copia tu código y pégalo allí.</p>
+    <p>${hasAccount() ? 'Tus ajustes, favoritos y tramos seguidos están en tu cuenta: los tendrás en cualquier dispositivo en el que entres.' : 'Todo (ajustes, favoritos, valoraciones y votos) se guarda solo en este navegador. Con una cuenta, tus ajustes y favoritos te siguen en todos tus dispositivos. Sin ella, copia tu código y pégalo en el otro.'}</p>
     <div class="aj-row"><button type="button" class="btn" id="aj-export">Copiar mi código</button> <button type="button" class="btn" id="aj-import">Pegar un código</button> <button type="button" class="btn" id="aj-reset">Restablecer ajustes</button> <button type="button" class="btn danger" id="aj-clear">Borrar todo</button></div>
     <p class="aj-msg" id="aj-msg" role="status"></p>
   </section>`;
@@ -110,6 +110,7 @@ function read(f) {
   };
 }
 
+const hasAccount = () => { try { return !!localStorage.getItem('rg-con-cuenta'); } catch { return false; } };
 function msg(t) { $('#aj-msg').textContent = t; }
 function flash() { const n = $('#aj-saved'); n.hidden = false; clearTimeout(flash.t); flash.t = setTimeout(() => { n.hidden = true; }, 1500); }
 
@@ -135,6 +136,7 @@ function bind() {
   };
   $('#aj-reset').onclick = () => { setSettings(DEFAULTS); try { localStorage.removeItem('rg-capa'); localStorage.removeItem('rg-view'); } catch { /* nada */ } render(); msg('Ajustes restablecidos.'); };
   $('#aj-clear').onclick = () => {
+    if (hasAccount()) { msg('Lo que ves está en tu cuenta. Para borrarlo solo de aquí, cierra antes la sesión en el menú de tu cuenta.'); return; }
     if (!confirm('¿Borrar todos tus datos de The River Guide en este navegador (ajustes, favoritos, valoraciones guardadas y votos)? No se puede deshacer.')) return;
     const n = clearData(); render(); msg(`Borrados ${n} datos de este navegador.`);
   };
