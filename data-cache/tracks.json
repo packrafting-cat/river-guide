@@ -819,7 +819,7 @@
   "status": "fail",
   "error": "sin camino por el cauce",
   "tries": 2,
-  "at": "2026-12-24T11:54:25.768Z"
+  "at": "2026-12-24T12:00:58.743Z"
  },
  "chavarria-chavarria-chicoasen": {
   "key": "424c765e6ba5",
@@ -2058,7 +2058,7 @@
   "status": "ok",
   "km": 9.86,
   "matched": false,
-  "at": "2026-12-24T11:54:31.552Z"
+  "at": "2026-12-24T12:01:04.787Z"
  },
  "huixtla-bajo-puente-el-material-puente-nuevo-milenio": {
   "key": "7fc6186d6205",
@@ -2497,7 +2497,7 @@
   "status": "ok",
   "km": 13.47,
   "matched": false,
-  "at": "2026-12-24T11:54:54.897Z"
+  "at": "2026-12-24T12:01:29.737Z"
  },
  "lima-t1-alta-superiore-ponte-sospeso-centrale-di-lucchio": {
   "key": "f6b51a8eb274",
@@ -3260,19 +3260,12 @@
   "matched": false,
   "at": "2026-12-24T11:26:03.015Z"
  },
- "nueva-palestina-alto-puente-porvenir-nueva-palestina": {
-  "key": "ec99e44d0886",
-  "status": "fail",
-  "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-24T11:56:34.293Z"
- },
  "nueva-palestina-principal-nueva-palestina-carretera-el-cacao": {
   "key": "f956cb88a746",
   "status": "ok",
   "km": 14.53,
   "matched": false,
-  "at": "2026-12-24T11:54:37.467Z"
+  "at": "2026-12-24T12:01:11.184Z"
  },
  "oca-ebro-rio-oca-desfiladero-de-la-horadada-rio-ebro-bikerafting-y-vuelta-por-la": {
   "key": "354a9d11530d",
@@ -3451,7 +3444,7 @@
   "status": "ok",
   "km": 6.48,
   "matched": true,
-  "at": "2026-12-24T11:46:42.613Z"
+  "at": "2026-12-24T12:00:34.499Z"
  },
  "piva-tramo-final-hasta-confluencia-con-el-rio-tara": {
   "key": "73ddc277e1c7",
@@ -3523,7 +3516,7 @@
   "status": "fail",
   "error": "sin camino por el cauce",
   "tries": 2,
-  "at": "2026-12-24T11:54:19.860Z"
+  "at": "2026-12-24T12:00:52.565Z"
  },
  "rambla-de-la-viuda-t1-tramo-del-puente-de-la-viuda-en-la-barona-a-mas-de-flores-": {
   "key": "33f17187f789",
@@ -3836,7 +3829,7 @@
   "status": "ok",
   "km": 4.26,
   "matched": true,
-  "at": "2026-12-24T11:50:56.058Z"
+  "at": "2026-12-24T12:00:40.511Z"
  },
  "sella-descenso-internacional-del-sella": {
   "key": "4154570cf3d5",
@@ -3936,7 +3929,7 @@
   "status": "ok",
   "km": 25.35,
   "matched": true,
-  "at": "2026-12-24T11:55:45.416Z"
+  "at": "2026-12-24T12:01:36.682Z"
  },
  "sibun-tramo-bajo-caves-branch-mar": {
   "key": "f790736c4147",
@@ -4428,7 +4421,7 @@
   "status": "fail",
   "error": "el desembarque está a 0.9 km del río",
   "tries": 1,
-  "at": "2026-12-24T11:52:36.171Z"
+  "at": "2026-12-24T12:00:46.706Z"
  },
  "trevelez-cortijo-del-rascal-busquistar": {
   "key": "7ca4666eab06",
@@ -4501,7 +4494,7 @@
   "status": "ok",
   "km": 10.01,
   "matched": true,
-  "at": "2026-12-24T11:54:43.221Z"
+  "at": "2026-12-24T12:01:17.367Z"
  },
  "tzaconeja-entre-canones": {
   "key": "1e35dd7dde09",
@@ -4529,7 +4522,7 @@
   "status": "ok",
   "km": 15.37,
   "matched": false,
-  "at": "2026-12-24T11:54:49.002Z"
+  "at": "2026-12-24T12:01:23.381Z"
  },
  "ubaye-de-la-salida-de-la-gorga-de-st-paul-a-thuiles": {
   "key": "58b685e0bf5e",
