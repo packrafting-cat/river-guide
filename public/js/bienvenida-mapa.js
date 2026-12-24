@@ -5,7 +5,7 @@
 import { getSettings, setSettings } from './settings.js?v=3';
 import { MAIN, mapName, tileUrl } from './fondos.js';
 import { GRADES } from './config.js';
-import { FLOW_LEVELS } from './flow-levels.js';
+import { FLOW_LEVELS, WATER } from './flow-levels.js';
 import { currentLayers, toggleLayer } from './bienvenida-modelo.js?v=3';
 
 const KEY = 'rg-capa'; // la misma que usan map.js y ajustes.js
@@ -54,7 +54,7 @@ const key = (list) => el('span', 'bv-key', ...list.map(([color, label]) => { con
 const LAYERS = [
   ['puntos', 'Puntos de inicio', 'Dónde empieza cada tramo, con el color de su dificultad.', () => key([1, 3, 4, 5].map((id) => { const g = GRADES.find((x) => x.id === id); return [g.color, g.label]; }))],
   ['trazados', 'Trazados (GPS o cauce)', 'El recorrido por el río, con el mismo color de dificultad.'],
-  ['caudales', 'Caudal actual en el cauce', 'El río pintado según el agua que lleva ahora.', () => key(['vlow', 'low', 'good', 'high', 'vhigh'].map((id) => { const l = FLOW_LEVELS.find((x) => x.id === id); return [l.color, l.label]; }))],
+  ['caudales', 'Caudal actual en el cauce', 'El río pintado según el agua que lleva ahora.', () => key(['vlow', 'low', 'good', 'high', 'vhigh'].map((id) => { const l = FLOW_LEVELS.find((x) => x.id === id); return [l.color, l.label]; }).concat([[WATER.color, WATER.label]]))],
 ];
 
 /** refresh: vuelve a pintar el mapa de ejemplo. */
