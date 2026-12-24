@@ -1,6 +1,6 @@
 {
  "pages": 4697,
- "missing": 3457,
+ "missing": 3490,
  "list": [
   {
    "t": "Menú",
@@ -48,7 +48,7 @@
   },
   {
    "t": "(ODbL)",
-   "pages": 1922,
+   "pages": 1914,
    "langs": [
     "en",
     "ca",
@@ -366,6 +366,17 @@
    "example": "/companeros/jules-galende/"
   },
   {
+   "t": "Carlos Izquierdo",
+   "pages": 54,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/carlos-izquierdo/"
+  },
+  {
    "t": "libro",
    "pages": 52,
    "langs": [
@@ -397,6 +408,17 @@
     "it"
    ],
    "example": "/companeros/angel-benedito/"
+  },
+  {
+   "t": "La vida es silbar",
+   "pages": 40,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ahansal/ahansal-integral/"
   },
   {
    "t": "Vanessa Boldú",
@@ -463,17 +485,6 @@
     "it"
    ],
    "example": "/companeros/borja-ramos/"
-  },
-  {
-   "t": "Carlos Izquierdo",
-   "pages": 33,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/companeros/carlos-izquierdo/"
   },
   {
    "t": "Standardstrecke",
@@ -675,6 +686,28 @@
   },
   {
    "t": "Curro",
+   "pages": 20,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alberche/burgohondo-navaluenga/"
+  },
+  {
+   "t": "Sobreescalada",
+   "pages": 20,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alberche/burgohondo-navaluenga/"
+  },
+  {
+   "t": "Curro González",
    "pages": 19,
    "langs": [
     "en",
@@ -2401,6 +2434,17 @@
    "example": "/libros/"
   },
   {
+   "t": "Marruecos en packraft. Ríos Ahansal y Melloul",
+   "pages": 9,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ahansal/ahansal-integral/"
+  },
+  {
    "t": "Rapid",
    "pages": 9,
    "langs": [
@@ -3193,6 +3237,17 @@
    "example": "/rios/isorno/bagni-di-cravegia-comologno-rm220/"
   },
   {
+   "t": "Soča river en packraft",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/koritnica/"
+  },
+  {
    "t": "Landquart",
    "pages": 8,
    "langs": [
@@ -3246,61 +3301,6 @@
     "it"
    ],
    "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
-  },
-  {
-   "t": "Mittlere (Au - Köfelser Brücke)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
-  },
-  {
-   "t": "Köfelser Strecke (Brücke - Umhausen)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
-  },
-  {
-   "t": "Wellerbrücke (Habichen - Oetz)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
-  },
-  {
-   "t": "Claro - Bellinzona",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ticino/claro-bellinzona-rm127/"
-  },
-  {
-   "t": "Oberer 1 (Bedretto - Fontana)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ticino/claro-bellinzona-rm127/"
   }
  ]
 }

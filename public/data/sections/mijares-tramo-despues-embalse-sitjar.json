@@ -105,6 +105,16 @@
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
+  "chronicles": [
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2021/06/la-presa-romana-del-rio-mijares-lo-loco.html",
+      "title": "La presa romana del rio mijares lo loco",
+      "y": 2021
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-kayak-en-el-rio-mijares-tramo-posterior-al-embalse-del-sitchar",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=17-FEflYeoNuna8bMQWh60ZeuYMUiicU",

@@ -16,6 +16,17 @@
       "a": "carlos-izquierdo",
       "n": "Carlos Izquierdo",
       "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2025/02/pioneros-del-descenso-del-rio-mijares.html",
+      "title": "Pioneros del descenso del rio mijares",
+      "y": 2025,
+      "secs": [
+        "mijares-tramo-de-monzona-a-campos-arenoso-embalse"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
       "url": "https://lavidaessilbar.blogspot.com/2025/03/rambla-de-la-viuda-nuestro-wadi.html",
       "title": "Rambla de la Viuda, nuestro wadi",
       "y": 2025,
@@ -31,13 +42,13 @@
       "title": "Marruecos en packraft. Ríos Ahansal y Melloul",
       "y": 2024,
       "secs": [
-        "ahansal-ahansal-integral",
-        "ahansal-gite-catedral-tilloguite-rapidos-ahansal-rio-dunachale",
         "ahansal-gite-catedral-tilloguite",
-        "ahansal-tiloguite-gorgas",
-        "ahansal-tramo-1-zahouit-ahansal-gite-catedrale",
         "melloul-puente-de-hierro-catedral",
-        "melloul-puente-hierro-ahansal-dunachale-tilouguite"
+        "ahansal-gite-catedral-tilloguite-rapidos-ahansal-rio-dunachale",
+        "ahansal-tramo-1-zahouit-ahansal-gite-catedrale",
+        "melloul-puente-hierro-ahansal-dunachale-tilouguite",
+        "ahansal-tiloguite-gorgas",
+        "ahansal-ahansal-integral"
       ]
     },
     {
@@ -51,6 +62,17 @@
         "tara-t2-desde-la-caseta-de-venta-de-tickets-del-parque-nacional-hasta-el-fin-de-",
         "tara-t3-desde-el-punto-de-final-del-parque-nacional-hasta-el-puente-de-la-fronte",
         "tara-tara-integral"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2024/10/rio-mijares-tramo-fantasma-en-las.html",
+      "title": "Rio mijares tramo fantasma en las",
+      "y": 2024,
+      "secs": [
+        "mijares-tramo-de-monzona-a-campos-arenoso-embalse"
       ]
     },
     {
@@ -72,11 +94,11 @@
       "title": "Soča river en packraft",
       "y": 2023,
       "secs": [
-        "koritnica-t1-fort-kluze-to-soca",
         "soca-t0-upper-soca-gorge",
+        "koritnica-t1-fort-kluze-to-soca",
+        "soca-t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom",
         "soca-t1-camping-liza-koritnica-sprenica-1",
         "soca-t2-sprenica-1-tronovo-1",
-        "soca-t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom",
         "soca-t6-kobarid-tolmin"
       ]
     },
@@ -99,12 +121,12 @@
       "title": "Packraft en el río Soca, Eslovenia",
       "y": 2023,
       "secs": [
+        "soca-t0-upper-soca-gorge",
         "koritnica-t1-fort-kluze-to-soca",
         "soca-t0-upper-soca-bunkerji-koritnica",
-        "soca-t0-upper-soca-gorge",
         "soca-t2-sprenica-1-tronovo-1",
-        "soca-t3-slalom-section-tronovo1-tronov2",
-        "soca-t5-otona-section-otona-puente-napoleon"
+        "soca-t5-otona-section-otona-puente-napoleon",
+        "soca-t3-slalom-section-tronovo1-tronov2"
       ]
     },
     {
@@ -116,17 +138,6 @@
       "y": 2023,
       "secs": [
         "mijares-escalada-y-excursiones-por-el-mijares-montanejos"
-      ]
-    },
-    {
-      "a": "curro",
-      "n": "Curro",
-      "b": "Sobreescalada",
-      "url": "https://sobreescalada.com/2023/10/22/packraft-en-el-rio-alberche-tramo-clasico/",
-      "title": "Packraft en el río Alberche, tramo clásico",
-      "y": 2023,
-      "secs": [
-        "alberche-t3-puentearco-a-puentenueva-burgohondo-iii-3"
       ]
     },
     {
@@ -148,8 +159,8 @@
       "title": "Packraft en el río Nive/Errobi, Francia",
       "y": 2023,
       "secs": [
-        "nive-irrobi-puente-de-noblia-paso-de-roland-campo-eslalom-itxassou",
         "nive-irrobi-st-jean-pied-de-port-a-puente-de-noblia",
+        "nive-irrobi-puente-de-noblia-paso-de-roland-campo-eslalom-itxassou",
         "nive-irrobi-stade-d-eaux-vives-itxassou"
       ]
     },
@@ -162,6 +173,39 @@
       "y": 2022,
       "secs": [
         "rambla-de-la-viuda-t1-tramo-del-puente-de-la-viuda-en-la-barona-a-mas-de-flores-"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2022/05/rio-mijares-tramo-invernalia.html",
+      "title": "Rio mijares tramo invernalia",
+      "y": 2022,
+      "secs": [
+        "mijares-invernalia"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2021/03/rio-mijares-tramo-de-montanejos-en.html",
+      "title": "Rio mijares tramo de montanejos en",
+      "y": 2021,
+      "secs": [
+        "mijares-clasico-el-chorro-estrecho-chillapajaros"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2021/06/la-presa-romana-del-rio-mijares-lo-loco.html",
+      "title": "La presa romana del rio mijares lo loco",
+      "y": 2021,
+      "secs": [
+        "mijares-tramo-despues-embalse-sitjar"
       ]
     },
     {
@@ -190,6 +234,28 @@
       "a": "carlos-izquierdo",
       "n": "Carlos Izquierdo",
       "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2020/02/rio-mijares-tramo-los-caballos-campo-de.html",
+      "title": "Rio mijares tramo los caballos campo de",
+      "y": 2020,
+      "secs": [
+        "mijares-escalada-y-excursiones-por-el-mijares-montanejos"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2020/11/rio-mijares-tramo-caballos-pantano.html",
+      "title": "Rio mijares tramo caballos pantano",
+      "y": 2020,
+      "secs": [
+        "mijares-escalada-y-excursiones-por-el-mijares-montanejos"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
       "url": "https://lavidaessilbar.blogspot.com/2019/07/rio-ardeche-2-dias-de-lo-mejor-y-lo-peor.html",
       "title": "Río Ardèche. 2 días de lo mejor y lo peor",
       "y": 2019,
@@ -205,8 +271,30 @@
       "title": "Río Cabriel",
       "y": 2019,
       "secs": [
-        "cabriel-contreras-presa-de-miralsol-a-puente-de-vadocanas",
-        "cabriel-salto-presa-despues-embalse-contreras-a-aldea-de-los-carceles"
+        "cabriel-salto-presa-despues-embalse-contreras-a-aldea-de-los-carceles",
+        "cabriel-contreras-presa-de-miralsol-a-puente-de-vadocanas"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2018/04/rio-mijares-tramo-invernalia.html",
+      "title": "Rio mijares tramo invernalia",
+      "y": 2018,
+      "secs": [
+        "mijares-invernalia"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2018/06/invernalia-en-el-mes-de-junio.html",
+      "title": "Invernalia en el mes de junio",
+      "y": 2018,
+      "secs": [
+        "mijares-invernalia"
       ]
     },
     {
@@ -224,12 +312,34 @@
       "a": "carlos-izquierdo",
       "n": "Carlos Izquierdo",
       "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2017/03/packtaft-en-el-rio-mijares-paso.html",
+      "title": "Packtaft en el rio mijares paso",
+      "y": 2017,
+      "secs": [
+        "mijares-invernalia"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
       "url": "https://lavidaessilbar.blogspot.com/2017/06/noguera-pallaresa-tramo-llavorsi-sort.html",
       "title": "Noguera Pallaresa, tramo Llavorsí - Sort",
       "y": 2017,
       "secs": [
         "noguera-pallaresa-clasico-de-llavorsi-a-sort",
         "noguera-pallaresa-sort-collegats"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2016/01/rio-mijares-el-paso-de-faster-pussycat.html",
+      "title": "Rio mijares el paso de faster pussycat",
+      "y": 2016,
+      "secs": [
+        "mijares-escalada-y-excursiones-por-el-mijares-montanejos"
       ]
     },
     {
@@ -280,11 +390,33 @@
       "a": "carlos-izquierdo",
       "n": "Carlos Izquierdo",
       "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2015/12/rio-mijares-tramo-ii.html",
+      "title": "Rio mijares tramo ii",
+      "y": 2015,
+      "secs": [
+        "mijares-escalada-y-excursiones-por-el-mijares-montanejos"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
       "url": "https://lavidaessilbar.blogspot.com/2014/07/lardeche-en-kayak.html",
       "title": "L'Ardèche en kayak",
       "y": 2014,
       "secs": [
         "ardeche-clasico-gorgas-ardeche"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2010/09/una-de-bravas-en-montanejos.html",
+      "title": "Una de bravas en montanejos",
+      "y": 2010,
+      "secs": [
+        "mijares-clasico-el-chorro-estrecho-chillapajaros"
       ]
     },
     {
