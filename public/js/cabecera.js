@@ -1,5 +1,6 @@
 // Zona derecha de la cabecera: café, idioma, campana y cuenta. Sin sitio para la barra ancha, el idioma va en el menú; el café, solo en el móvil.
 // Se monta aquí porque las páginas son estáticas. Sin sesión: «Entrar». Con sesión: foto o iniciales, con su menú.
+import { emailField, emailNote, keepNews, showEmail, signupByEmail } from './alta-email.js';
 import { getMe, meFromAccount } from './me.js?v=2';
 import { openPush } from './push.js?v=3';
 import { photoOf, initials, needsCheck } from './cabecera-modelo.js';
@@ -57,7 +58,7 @@ function signDialog() {
     <h2 id="acct-t">Entrar en la guía</h2>
     <p class="pd-text">Con la huella, la cara o el PIN de tu dispositivo. Sin contraseña.</p>
     <div data-ways><button type="button" class="btn primary" data-login>Ya tengo cuenta: entrar</button>
-    <form class="acct-new" data-new novalidate><h3>¿Es tu primera vez?</h3><label>Nombre o alias<input name="name" maxlength="40" autocomplete="nickname"></label><button class="btn">Crear mi cuenta</button></form></div>
+    <form class="acct-new" data-new novalidate><h3>¿Es tu primera vez?</h3>${emailField}<button class="btn">Crear mi cuenta</button>${emailNote()}</form></div>
     <p class="pd-msg" role="status"></p>
     <p class="acct-more"><a href="/mi/">Abrir Mi guía sin cuenta</a><a href="/mi/#cuenta" data-lost>He perdido mi dispositivo</a><a href="/?bienvenida=1" data-how>Guía de inicio</a><a href="/?tour=1" data-tour>Visita virtual</a></p>`;
   const $ = (s) => d.querySelector(s), msg = $('.pd-msg'), buttons = d.querySelectorAll('[data-ways] button');
@@ -75,16 +76,15 @@ function signDialog() {
     if (onMine) location.reload(); // «Mi guía» se pinta entera con los datos de la cuenta
   });
   $('[data-new]').onsubmit = act(async (k) => {
-    const v = d.querySelector('input').value.trim();
-    if (!v) { d.querySelector('input').focus(); throw new Error('Pon un nombre o alias.'); }
-    await k.signup(v, k.deviceName()); await check();
+    keepNews(await signupByEmail(k, d.querySelector('input'), document.documentElement.lang.slice(0, 2)));
+    await check();
     d.close();
-    // Allí se unen las aportaciones de este navegador y se añade el email de recuperación.
+    // Allí se dice qué ha pasado con el email y se unen las aportaciones de este navegador.
     if (onMine) location.reload(); else location.href = window.rgPath?.('/mi/#cuenta') || '/mi/#cuenta';
   });
   const allow = () => {
     if (!status) return;
-    $('[data-new]').hidden = !status.signup;
+    $('[data-new]').hidden = !status.signup; showEmail(d, status.mail);
     if (!status.passkeys) { $('[data-ways]').hidden = true; msg.textContent = 'Las passkeys no funcionan en esta dirección.'; }
   };
   allow(); if (!status) check().then(allow);

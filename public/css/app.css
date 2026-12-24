@@ -80,6 +80,7 @@ a { color: var(--accent-ink); }
 .acct-dialog [data-ways] > .btn, .acct-new .btn { width: 100%; min-height: 44px; font-size: 15px; }
 .acct-dialog [data-ways] > .btn { margin-top: 12px; }
 .acct-new { display: grid; gap: 8px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); } .acct-new[hidden], .acct-dialog [data-ways][hidden] { display: none; }
+.alta-note { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted, #52656f); } .ac-new + .alta-note { margin-top: 10px; } .alta-note + .alta-note { margin-top: 4px; } [data-mail-only][hidden] { display: none !important; }
 .acct-new h3 { margin: 0; font-size: 16px; } .acct-new label { display: grid; gap: 4px; font-size: 14px; }
 .acct-new input { min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 16px; }
 .acct-more { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 4px 0 0; } .acct-more a { padding: 10px 0; }

@@ -28,12 +28,22 @@ test('la sesión se comprueba de vez en cuando, no en cada página', () => {
 });
 
 test('los textos de la cabecera están en todos los idiomas', async () => {
-  const texts = ['Entrar', 'Tu cuenta', 'Mi guía', 'Ajustes', 'Más apartados', 'Estadísticas', 'Compañeros', 'Podios', 'Gotas y regalos', 'Compras conjuntas', 'Notificaciones push', 'Guía de inicio', 'Visita virtual', 'Cerrar sesión', 'Has entrado como', 'Entrar en la guía', 'Con la huella, la cara o el PIN de tu dispositivo. Sin contraseña.', 'Ya tengo cuenta: entrar', '¿Es tu primera vez?', 'Nombre o alias', 'Crear mi cuenta', 'Abrir Mi guía sin cuenta', 'He perdido mi dispositivo', 'Pon un nombre o alias.', 'Las passkeys no funcionan en esta dirección.'];
+  const texts = ['Entrar', 'Tu cuenta', 'Mi guía', 'Ajustes', 'Más apartados', 'Estadísticas', 'Compañeros', 'Podios', 'Gotas y regalos', 'Compras conjuntas', 'Notificaciones push', 'Guía de inicio', 'Visita virtual', 'Cerrar sesión', 'Has entrado como', 'Entrar en la guía', 'Con la huella, la cara o el PIN de tu dispositivo. Sin contraseña.', 'Ya tengo cuenta: entrar', '¿Es tu primera vez?', 'Crear mi cuenta', 'Abrir Mi guía sin cuenta', 'He perdido mi dispositivo', 'Las passkeys no funcionan en esta dirección.'];
   const src = await readFile(new URL('../public/js/cabecera.js', import.meta.url), 'utf8');
   for (const t of texts) assert.ok(src.includes(t), t);
   for (const l of ['en', 'ca', 'fr', 'it', 'pl']) {
     const d = JSON.parse(await readFile(new URL(`../public/i18n/${l}.json`, import.meta.url), 'utf8'));
     for (const t of texts) assert.ok((d.ui || d)[t] || d[t] || ui3.some((r) => r[0] === t && r[['en', 'ca', 'fr', 'it', 'pl'].indexOf(l) + 1]), `${l}: ${t}`); // igual que en castellano no se guarda
+  }
+});
+
+test('el alta con email está en todos los idiomas y no pregunta el alias', async () => {
+  const src = await readFile(new URL('../public/js/alta-email.js', import.meta.url), 'utf8');
+  const texts = [...src.matchAll(/<span>([^<$]+)<\/span>|<label[^>]*>([^<]+)<input|(?:text: |Error\()'([^']+)'/g)].map((m) => m[1] || m[2] || m[3]).filter((t) => !t.startsWith('Responsable')); // en catalán es igual: no se guarda
+  assert.ok(texts.length >= 7 && !texts.includes('Nombre o alias'));
+  for (const l of ['en', 'ca', 'fr', 'it', 'pl']) {
+    const d = JSON.parse(await readFile(new URL(`../public/i18n/${l}.json`, import.meta.url), 'utf8'));
+    for (const t of texts) assert.ok(d[t] || ui3.some((r) => r[0] === t), `${l}: ${t}`);
   }
 });
 
