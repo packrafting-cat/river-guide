@@ -44,7 +44,7 @@ export async function signupAllowed(db, request, t) {
 /** Aportaciones con «cid». only: una por tramo y persona, así que al unir puede haber dos. */
 const TABLES = { ratings: { only: true }, votes: { only: true }, corrections: {}, descents: {}, hazards: {}, companion_proposals: {}, cover_proposals: {}, proposals: {}, preguntas: { quiet: true }, community_notice_subs: { only: true, quiet: true }, avisos: { only: true, quiet: true } };
 export async function proposalOwner(db) {
-  try { await db.prepare('ALTER TABLE proposals ADD COLUMN cid TEXT').run(); } catch { /* ya existe, o todavía no hay tabla */ }
+  for (const c of ['cid', 'assigned']) try { await db.prepare(`ALTER TABLE proposals ADD COLUMN ${c} TEXT`).run(); } catch { /* ya existe, o todavía no hay tabla */ }
 }
 /** Las tablas se crean con la primera aportación de cada tipo: solo se tocan las que hay. */
 async function present(db) {
@@ -170,7 +170,7 @@ export async function deleteAccount(db, uid, { all = false } = {}) {
   set('corrections', "email = '', credit = '', ip = ''");
   set('descents', "credit = '', ip = ''");
   set('hazards', "credit = '', ip = ''");
-  set('proposals', "name = NULL, email = NULL, credit = NULL, iph = NULL");
+  set('proposals', "name = NULL, email = NULL, credit = NULL, iph = NULL, assigned = NULL");
   for (const t of ['companion_proposals', 'cover_proposals', 'votes', 'community_notice_subs']) if (names.has(t)) run.push(db.prepare(`DELETE FROM ${t} WHERE cid = ?${t === 'companion_proposals' || t === 'cover_proposals' ? " AND status IN ('open', 'pending')" : ''}`).bind(id));
   if (names.has('companion_proposals')) run.push(db.prepare('UPDATE companion_proposals SET name = NULL, email = NULL, cid = NULL WHERE cid = ?').bind(id));
   if (names.has('cover_proposals')) run.push(db.prepare('UPDATE cover_proposals SET email = NULL, cid = NULL WHERE cid = ?').bind(id));

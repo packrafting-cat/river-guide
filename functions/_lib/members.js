@@ -8,6 +8,7 @@
  */
 import { now, random, sha } from './auth.js';
 import { accountId, contributionCounts } from './accounts.js';
+import { claim } from './autor.js';
 import { cleanCredit } from './credits.js';
 import { indexes, mask, normalizeEmail, open, seal } from './emails.js';
 import { compose, inviteText, mailLang, sendMail } from './mail.js';
@@ -45,6 +46,7 @@ export async function purgeMembers(db, t = now()) {
 
 /** Deja la fila aceptada en la cuenta uid. Si la cuenta no tiene email y nadie más usa este, pasa a ser el de recuperación. */
 async function settle(db, env, row, uid, t, withEmail = true) {
+  await claim(db, row.id, uid).catch((e) => console.error('propuestas asignadas:', e?.message)); // no debe impedir la entrada
   const run = [db.prepare("UPDATE socios SET uid = ?, accepted = ?, enc = '' WHERE id = ?").bind(uid, t, row.id)];
   if (withEmail && row.enc) {
     const to = await open(env, row.enc, row.id), all = await indexes(env, to);
