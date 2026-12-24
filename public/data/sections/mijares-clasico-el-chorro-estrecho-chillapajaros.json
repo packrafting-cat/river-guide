@@ -21,6 +21,18 @@
   "duration": null,
   "transport": "Packraft Solo",
   "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 236, p. 363",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -54,12 +66,22 @@
     "row": 138
   },
   "flow": {
-    "gauge": null,
+    "gauge": "Salida de Arenós: desde 4 m³/s; bien, 6–8 (Al sur del Pirineo, 2013)",
     "gaugeUrl": "https://saih.chj.es/aforos/2726/chart",
-    "min": null,
+    "min": "4",
     "good": null,
     "max": null,
     "units": null,
+    "ranges": [
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 4,
+        "gmin": 6,
+        "gmax": 8,
+        "max": null
+      }
+    ],
     "station": {
       "src": "saih-jucar",
       "id": "2726",

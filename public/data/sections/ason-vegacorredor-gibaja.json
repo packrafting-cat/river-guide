@@ -90,7 +90,10 @@
   "videos": null,
   "links": {},
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 7.04,
+    "matched": true
+  },
   "page": "/rios/ason/vegacorredor-gibaja/",
   "engagement": null,
   "split": null,

@@ -48,7 +48,7 @@
   },
   {
    "t": "(ODbL)",
-   "pages": 2023,
+   "pages": 2027,
    "langs": [
     "en",
     "ca",
@@ -432,6 +432,28 @@
    "example": "/companeros/carlos-izquierdo/"
   },
   {
+   "t": "Al sur del Pirineo",
+   "pages": 44,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
+   "t": "Fernando Alonso y Mario Calvo",
+   "pages": 43,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alagon/camping-francia-cabaloria/"
+  },
+  {
    "t": "Miguel Ángel Hernandez",
    "pages": 42,
    "langs": [
@@ -443,17 +465,6 @@
    "example": "/companeros/miguel-angel-hernandez/"
   },
   {
-   "t": "Al sur del Pirineo",
-   "pages": 42,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/libros/"
-  },
-  {
    "t": "Ángel Benedito",
    "pages": 41,
    "langs": [
@@ -463,17 +474,6 @@
     "it"
    ],
    "example": "/companeros/angel-benedito/"
-  },
-  {
-   "t": "Fernando Alonso y Mario Calvo",
-   "pages": 41,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alagon/camping-francia-cabaloria/"
   },
   {
    "t": "Vanessa Boldú",
