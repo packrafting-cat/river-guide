@@ -15,6 +15,26 @@ export function examples(index, levels, max = 3) {
     .sort((a, b) => (b.c === 'España') - (a.c === 'España') || a.g1 - b.g1 || a.r.localeCompare(b.r, 'es'))
     .filter((s) => !rivers.has(s.r) && rivers.add(s.r)).slice(0, max);
 }
+/**
+ * La invitación sale en las primeras visitas: como mucho tres, un día cada una, hasta que se abre la guía o se dice «Ahora no».
+ * saved: lo guardado en «rg-bienvenida» («1» = ya está; «1:2026-12-24» = invitado una vez, ese día). Devuelve lo que hay
+ * que guardar al enseñarla, o null si no toca. Quien ya la vio antes de este cambio tiene «1» y no la vuelve a ver.
+ */
+export function inviteAgain(saved, today) {
+  if (!saved) return `1:${today}`;
+  const m = /^([1-3]):(.+)$/.exec(saved);
+  return m && Number(m[1]) < 3 && m[2] !== today ? `${Number(m[1]) + 1}:${today}` : null;
+}
+/** Capas puestas ahora, sin RiverMap, que va aparte: manda la dirección del mapa, luego lo último que se vio y luego los ajustes. */
+export function currentLayers(url, saved, settings) {
+  const v = url ?? (saved || settings.join(','));
+  return v === 'ninguna' ? [] : v.split(',').filter((l) => l && l !== 'rivermap');
+}
+/** Pone o quita una capa y respeta las demás, también las que no salen en la ficha. null si no quedaría ningún río a la vista. */
+export function toggleLayer(layers, id, on) {
+  const next = layers.filter((l) => l !== id).concat(on ? [id] : []);
+  return ['puntos', 'trazados', 'caudales'].some((l) => next.includes(l)) ? next : null;
+}
 /** Tramos con lectura reciente de su propio medidor. */
 export const liveCount = (levels) => Object.values(levels || {}).filter((v) => !['stale', 'reference', 'none'].includes(v.l)).length;
 /** Ficha guardada por la que seguir (0…total-1), o null si no hay ninguna o no vale. */

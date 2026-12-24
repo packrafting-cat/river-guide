@@ -1,12 +1,15 @@
-// Bienvenida: una invitación pequeña la primera vez que se abre el mapa y cinco fichas que se pueden saltar.
+// Bienvenida: una invitación pequeña en las primeras visitas al mapa y siete fichas que se pueden saltar. En dos de ellas
+// (bienvenida-mapa.js) se eligen las capas y el mapa de fondo.
 // «Cómo funciona» (menú de la cuenta y pie) y /?bienvenida=1 las abren cuando se quiera. Las cifras y los ríos son los de ahora.
 // Lo visto se guarda en este navegador (localStorage «rg-bienvenida»).
 // Los enlaces de las fichas no cortan la guía: en el navegador se abren en otra pestaña y, en la app instalada, que no tiene
 // pestañas, se abren en la misma ventana y queda un botón «Seguir con la guía» (sessionStorage «rg-bienvenida-paso»).
-import { asksWelcome, examples, isPlainMap, liveCount, resumeStep } from './bienvenida-modelo.js?v=2';
+import { asksWelcome, examples, isPlainMap, inviteAgain, liveCount, resumeStep } from './bienvenida-modelo.js?v=3';
 
 const KEY = 'rg-bienvenida';
-const seen = () => { try { return !!localStorage.getItem(KEY); } catch { return true; } };
+const today = () => new Date().toLocaleDateString('sv');
+/** Lo que hay que guardar si toca invitar hoy; null si no. */
+const turn = () => { try { return inviteAgain(localStorage.getItem(KEY), today()); } catch { return null; } };
 const remember = () => { try { localStorage.setItem(KEY, '1'); } catch { /* sin almacenamiento */ } };
 /** Ya ha entrado en este dispositivo (la misma señal que usa la cabecera): no se le pide que cree una cuenta. */
 const hasAccount = () => { try { return !!localStorage.getItem('rg-con-cuenta'); } catch { return false; } };
@@ -30,7 +33,7 @@ function detour(text, href) {
 }
 let styles;
 const css = () => (styles ||= new Promise((done) => {
-  const l = el('link'); l.rel = 'stylesheet'; l.href = '/css/bienvenida.css?v=2'; l.onload = l.onerror = done; document.head.append(l);
+  const l = el('link'); l.rel = 'stylesheet'; l.href = '/css/bienvenida.css?v=3'; l.onload = l.onerror = done; document.head.append(l);
 }));
 
 const get = (url) => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -47,13 +50,18 @@ function later(cls, fill) {
   return box;
 }
 
+let mapa; // bienvenida-mapa.js, cargado al abrir
+/** Ficha que elige algo del mapa. Si el módulo no llega, se manda a Ajustes. */
+const mapCard = (title, card) => ({ icon: '🗺️', title, art: () => mapa?.preview(), body: (_, art) => mapa?.[card](art) || [el('p', '', anchor('', 'Elígelo en Ajustes', '/ajustes/'))] });
 const CARDS = [
   { icon: '🛶', title: 'Ríos contados por quienes los reman', body: () => [
     p('Una guía de packraft y kayak gratuita, hecha por voluntarios de la asociación Packrafting.cat.'),
     later('bv-stats', ({ all, rm }) => all && [[all.verified, 'tramos revisados'], [all.catalogKm, 'km de río'], [all.countries, 'países'], [all.descents, 'descensos registrados'], [rm, 'tramos más, importados de RiverMap']]
       .filter(([n]) => n).map(([n, t]) => el('div', '', el('b', '', nf(n)), el('span', '', t)))),
   ] },
-  { icon: '🗺️', title: 'Encuentra tu próximo río', body: () => [
+  mapCard('¿Qué quieres ver en el mapa?', 'layersCard'),
+  mapCard('¿Sobre qué mapa?', 'baseCard'),
+  { icon: '🔎', title: 'Encuentra tu próximo río', body: () => [
     p('Busca por nombre o filtra por país, dificultad y caudal de ahora mismo.'),
     later('bv-live', ({ index, levels }) => {
       const n = liveCount(levels), ex = examples(index || [], levels);
@@ -95,7 +103,7 @@ let invite = null;
 export async function openWelcome(start = 0) {
   if (document.querySelector('.bv')) return;
   invite?.remove(); invite = null; remember(); unpause();
-  await css();
+  [mapa] = await Promise.all([import('./bienvenida-mapa.js').catch(() => null), css()]);
   if (document.querySelector('.bv')) return;
   const d = el('dialog', 'bv'), close = () => d.close(), from = document.activeElement;
   d.setAttribute('aria-labelledby', 'bv-t');
@@ -103,11 +111,12 @@ export async function openWelcome(start = 0) {
   h.id = 'bv-t'; h.tabIndex = -1; art.setAttribute('aria-hidden', 'true'); dots.setAttribute('aria-hidden', 'true');
   const skip = button('bv-skip', 'Saltar', close), back = button('btn', 'Atrás', () => show(at - 1)), next = button('btn primary', 'Siguiente', () => (at === CARDS.length - 1 ? close() : show(at + 1)));
   let at = 0;
+  const paintArt = () => { const m = CARDS[at].art?.(); art.classList.toggle('has-map', !!m); art.replaceChildren(m || CARDS[at].icon); };
   function show(n) {
     at = n;
     const c = CARDS[n], last = n === CARDS.length - 1;
-    art.textContent = c.icon; step.textContent = `${n + 1} de ${CARDS.length}`; h.textContent = c.title;
-    body.replaceChildren(...c.body(close)); body.scrollTop = 0;
+    paintArt(); step.textContent = `${n + 1} de ${CARDS.length}`; h.textContent = c.title;
+    body.replaceChildren(...c.body(close, paintArt)); body.scrollTop = 0;
     [...dots.children].forEach((x, i) => x.classList.toggle('on', i === n));
     back.hidden = !n; skip.hidden = last;
     next.textContent = last ? 'Cerrar' : 'Siguiente'; next.classList.toggle('primary', !last);
@@ -122,17 +131,18 @@ export async function openWelcome(start = 0) {
     if (a?.classList.contains('bv-detour')) pause(at);
     if (a || e.target === d) close();
   });
-  d.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' && at < CARDS.length - 1) show(at + 1); if (e.key === 'ArrowLeft' && at) show(at - 1); });
+  d.addEventListener('keydown', (e) => { if (e.target.type === 'radio') return; if (e.key === 'ArrowRight' && at < CARDS.length - 1) show(at + 1); if (e.key === 'ArrowLeft' && at) show(at - 1); });
   d.onclose = () => { document.documentElement.classList.remove('bv-open'); d.remove(); if (from?.isConnected && document.activeElement === document.body) from.focus(); };
   document.body.append(d); document.documentElement.classList.add('bv-open');
   d.showModal(); show(start);
 }
 
 function showInvite() {
-  if (invite || seen() || document.querySelector('dialog[open]')) return;
-  remember();
-  const close = () => { invite?.remove(); invite = null; };
-  invite = el('section', 'bv-invite', el('b', '', '¿Primera vez aquí?'), p('Te enseñamos la guía en un minuto.'), el('div', 'bv-acts', button('btn primary', 'Enséñamela', () => openWelcome()), button('btn', 'Ahora no', close)));
+  const next = turn();
+  if (invite || !next || document.querySelector('dialog[open]')) return;
+  try { localStorage.setItem(KEY, next); } catch { return; }
+  const close = () => { remember(); invite?.remove(); invite = null; };
+  invite = el('section', 'bv-invite', el('b', '', '¿Primera vez aquí?'), p('Elige cómo quieres ver el mapa y te enseñamos la guía.'), el('div', 'bv-acts', button('btn primary', 'Empezar', () => openWelcome()), button('btn', 'Ahora no', close)));
   invite.setAttribute('aria-label', 'Bienvenida');
   document.body.append(invite);
 }
@@ -155,7 +165,7 @@ export async function initWelcome(url, ready) {
   // Al volver atrás, el navegador puede enseñar la página guardada sin cargarla de nuevo.
   window.addEventListener('pageshow', (e) => { if (e.persisted) showResume(); });
   if (paused() !== null) { showResume(); return; }
-  if (!isPlainMap(url) || seen()) return;
+  if (!isPlainMap(url) || !turn()) return;
   await Promise.all([css(), Promise.resolve(ready).catch(() => {})]);
   // El flotante sale 1,2 s después de decidirse (mensajes.js).
   setTimeout(() => {

@@ -118,7 +118,7 @@ const shut = (focus) => {
 function openHow(e) {
   if (e.ctrlKey || e.metaKey || e.shiftKey) return;
   e.preventDefault(); shut(true);
-  import('./bienvenida.js?v=3').then((m) => m.openWelcome());
+  import('./bienvenida.js?v=4').then((m) => m.openWelcome());
 }
 
 async function logout(b) {

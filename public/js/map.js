@@ -485,6 +485,18 @@ layersControl.addTo(map);
     setSettings({ base: Object.keys(mains.byId).find((id) => mains.byId[id] === e.layer) || 'topo' });
   });
 }
+// Lo que se elige en la bienvenida (bienvenida-mapa.js) se ve al momento. Poner o quitar la capa basta: los avisos de Leaflet hacen el resto.
+const wished = []; // elegido antes de que el mapa acabe de abrirse
+function applyWish({ base, layer, on, rivermap }) {
+  if (base && mains.byId[base] && !map.hasLayer(mains.byId[base])) {
+    for (const l of Object.values(mains.byId)) map.removeLayer(l);
+    map.addLayer(mains.byId[base]); // «baselayerchange» quita el fondo del desplegable, si lo había
+  }
+  const set = (l, yes) => { if (l && map.hasLayer(l) !== yes) map[yes ? 'addLayer' : 'removeLayer'](l); };
+  if (layer) set({ puntos: pointsLayer, trazados: tracksLayer, caudales: flowLayer }[layer], on);
+  if (rivermap !== undefined) set(riverMapLayer, rivermap);
+}
+document.addEventListener('rg:mapa', (e) => { if (layersReady) applyWish(e.detail); else wished.push(e.detail); });
 // Casilla «Agrupar…» al pie del selector de capas (fuera de las listas que Leaflet regenera).
 {
   const sec = layersControl.getContainer().querySelector('.leaflet-control-layers-list');
@@ -1085,6 +1097,7 @@ const wait = (ms) => new Promise((ok) => { setTimeout(ok, ms); });
   if (layersOn.has('vueltas')) map.addLayer(returnsLayer);
   if (layersOn.has('caudales')) { map.addLayer(flowLayer); showFlowLayer(); }
   layersReady = true;
+  wished.splice(0).forEach(applyWish);
   if (layersOn.has('trazados') || layersOn.has('vueltas')) ensureTracksData().then(() => paint());
   buildChips();
   refreshSelects();

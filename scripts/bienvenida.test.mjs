@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { asksWelcome, examples, isPlainMap, liveCount, resumeStep } from '../public/js/bienvenida-modelo.js';
+import { asksWelcome, currentLayers, examples, inviteAgain, isPlainMap, liveCount, resumeStep, toggleLayer } from '../public/js/bienvenida-modelo.js';
 import ui3 from '../i18n/ui3.mjs';
 
 const u = (p) => new URL(p, 'https://x');
@@ -30,13 +30,35 @@ test('en la app se sigue por la ficha en la que se dejó', () => {
   for (const x of [null, undefined, '', '5', '-1', 'x', '12']) assert.equal(resumeStep(x, 5), null, String(x));
 });
 
+test('la invitación sale hasta tres días distintos, y nunca más si se ha abierto o rechazado', () => {
+  assert.equal(inviteAgain(null, 'd1'), '1:d1');
+  assert.equal(inviteAgain('1:d1', 'd1'), null);
+  assert.equal(inviteAgain('1:d1', 'd2'), '2:d2');
+  assert.equal(inviteAgain('2:d2', 'd3'), '3:d3');
+  assert.equal(inviteAgain('3:d3', 'd4'), null);
+  assert.equal(inviteAgain('1', 'd9'), null);
+});
+
+test('capas: manda la dirección, luego lo guardado y luego los ajustes; cambiar una respeta las demás', () => {
+  const def = ['puntos', 'trazados'];
+  assert.deepEqual(currentLayers(null, null, def), def);
+  assert.deepEqual(currentLayers(null, 'caudales,estaciones', def), ['caudales', 'estaciones']);
+  assert.deepEqual(currentLayers('ninguna', 'puntos', def), []);
+  assert.deepEqual(toggleLayer(['puntos', 'estaciones'], 'caudales', true), ['puntos', 'estaciones', 'caudales']);
+  assert.deepEqual(toggleLayer(['puntos', 'trazados'], 'puntos', false), ['trazados']);
+  assert.equal(toggleLayer(['puntos', 'vueltas'], 'puntos', false), null, 'sin ríos a la vista no se puede quedar');
+});
+
 test('los textos de las fichas están en los cuatro idiomas', async () => {
   const src = await readFile(new URL('../public/js/bienvenida.js', import.meta.url), 'utf8');
   const cards = src.slice(src.indexOf('const CARDS'), src.indexOf('/** ready'));
+  const map = await readFile(new URL('../public/js/bienvenida-mapa.js', import.meta.url), 'utf8');
+  const mapTexts = [...map.matchAll(/'([A-ZÁÉ][^'\n]*[a-záéíóú]{3}[^'\n]*)'/g)].map((m) => m[1]);
+  assert.ok(mapTexts.length > 14);
   const texts = [...cards.matchAll(/'([^'\n]*[a-záéíóú]{3}[^'\n]*)'/gi)].map((m) => m[1]).filter((t) => /^[¿🔎🛶👤\p{Lu}]|^(tramos|km de|países|descensos)/u.test(t) && !/^Arrow/.test(t));
   assert.ok(texts.length > 35);
   for (const l of ['en', 'ca', 'fr', 'it']) {
     const d = JSON.parse(await readFile(new URL(`../public/i18n/${l}.json`, import.meta.url), 'utf8'));
-    for (const t of texts) assert.ok(d[t] || ui3.some((r) => r[0] === t && r[['en', 'ca', 'fr', 'it'].indexOf(l) + 1]), `${l}: ${t}`);
+    for (const t of [...texts, ...mapTexts]) assert.ok(d[t] || ui3.some((r) => r[0] === t && r[['en', 'ca', 'fr', 'it'].indexOf(l) + 1]), `${l}: ${t}`);
   }
 });
