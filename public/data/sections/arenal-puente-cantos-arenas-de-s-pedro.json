@@ -109,7 +109,10 @@
   "videos": null,
   "links": {},
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 4.4,
+    "matched": true
+  },
   "page": "/rios/arenal/puente-cantos-arenas-de-s-pedro/",
   "engagement": null,
   "split": null,

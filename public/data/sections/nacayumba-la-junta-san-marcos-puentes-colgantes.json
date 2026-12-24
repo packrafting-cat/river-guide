@@ -58,10 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/nacayumba.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 15.05,
+    "matched": false
+  },
   "page": "/rios/nacayumba/la-junta-san-marcos-puentes-colgantes/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 2.5,
+    "max": 4,
+    "text": "2,5–4 h",
+    "basis": "distancia y dificultad"
+  }
 }

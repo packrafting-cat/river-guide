@@ -58,10 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/tzaconeja.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 22.99,
+    "matched": false
+  },
   "page": "/rios/perla/tramo-bajo/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 4,
+    "max": 5.5,
+    "text": "4–5,5 h",
+    "basis": "distancia y dificultad"
+  }
 }
