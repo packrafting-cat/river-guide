@@ -16,7 +16,7 @@ import { basinHtml } from './basins.js?v=3';
 import { riverMapMarker, searchKey } from './rivermap-layer.js?v=6';
 import { riverMapUrl, riverMapLink } from './rivermap-enlace.js';
 import { placePath, countryList, regionIsCountry } from './places.js';
-import { FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=6';
+import { FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=7';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -105,8 +105,16 @@ const CANVAS = { pane: 'lienzo', renderer: L.canvas({ pane: 'lienzo', padding: 0
 /** Línea que solo se proyecta cuando está a la vista: Leaflet recalcula todas en cada zoom, y son más de 2.000. */
 let view = null;
 const viewBounds = () => { if (!view) { view = map.getBounds().pad(0.3); queueMicrotask(() => { view = null; }); } return view; }; // una vez por repintado
+/** De lejos, trazo fino: con el grosor de cerca, los cauces de media Europa se tapan unos a otros. Desde el zoom 11, el grosor entero. */
+const thin = () => Math.min(1, Math.max(0.27, 1 - (11 - map.getZoom()) * 0.125));
 const Line = L.Polyline.extend({
-  _reset() { this._stale = true; this._update(); },
+  _reset() {
+    const k = thin(), o = this.options;
+    this._w ??= o.weight; this._dash ??= o.dashArray || '';
+    o.weight = this._w * k;
+    if (this._dash) o._dashArray = this._dash.split(' ').map((n) => Math.max(1.5, n * k)); // Leaflet la calcula una sola vez, al añadir la línea
+    this._stale = true; this._update();
+  },
   _update() {
     if (!this._map) return;
     if (this._stale) {
@@ -120,6 +128,10 @@ const Line = L.Polyline.extend({
     L.Polyline.prototype._update.call(this);
   },
 });
+/** Punto de un tramo sin cauce dibujado: también encoge de lejos. */
+const Dot = L.CircleMarker.extend({
+  _project() { const k = thin(); this._r ??= this._radius; this._radius = Math.max(2.5, this._r * k); this.options.weight = 1.5 * k; L.CircleMarker.prototype._project.call(this); },
+});
 /** Deja en el mapa justo las líneas de `want` (id → línea), sin tocar las que ya están. Devuelve si ha añadido alguna. */
 function syncLines(lines, want) {
   let added = false;
@@ -129,8 +141,9 @@ function syncLines(lines, want) {
 }
 /** Orden en el lienzo, de abajo arriba: cauces de RiverMap, trazados propios, caudal y puntos. */
 function arrangeLines() {
-  // Cada una pasa al fondo: las últimas en pasar, las que no tienen dato, quedan debajo de las demás.
-  for (const grey of [false, true]) for (const x of flowLines.values()) if (x.grey === grey && flowLayer.hasLayer(x.line)) x.line.bringToBack();
+  // Cada una pasa al fondo: abajo quedan las últimas. Encima, los ríos con agua; debajo, los que van bajo mínimos y los que no tienen dato.
+  const rank = (x) => (x.grey ? 3 : x.l === 'vlow' ? 2 : x.l === 'norange' ? 1 : 0);
+  for (const x of [...flowLines.values()].sort((a, b) => rank(a) - rank(b))) if (flowLayer.hasLayer(x.line)) x.line.bringToBack();
   for (const lines of [trackLines, rmLines]) for (const l of lines.values()) if (map.hasLayer(l)) l.bringToBack();
 }
 
@@ -296,7 +309,7 @@ function flowLine(s, l) {
   const grey = l === 'none' || l === 'stale' || l === 'reference'; // sin valorar: más finos, con trazo discontinuo y debajo
   const c = flowCoords(s);
   const line = (c ? new Line(c, { ...CANVAS, color: flowInfo(l).color, weight: grey ? 3.5 : 5.5, opacity: grey ? 0.8 : 0.95, dashArray: grey ? '5 6' : null })
-    : L.circleMarker(s.p, { ...CANVAS, radius: 6, color: '#fff', weight: 1.5, fillColor: flowInfo(l).color, fillOpacity: 1 }))
+    : new Dot(s.p, { ...CANVAS, radius: 6, color: '#fff', weight: 1.5, fillColor: flowInfo(l).color, fillOpacity: 1 }))
     .bindTooltip(() => `<b>${esc(s.r)}</b><br>${esc(s.s)}${s.g ? ` · ${esc(s.g)}` : ''}${s.ban ? '<br>⛔ Posible prohibición: ver ficha' : ''}${flowTipHtml(s)}${s.rm ? '<br><small>RiverMap</small>' : ''}`, { sticky: true })
     .on('click', () => openTramo(s.id));
   return { line, l, grey };
