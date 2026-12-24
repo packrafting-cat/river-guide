@@ -1,10 +1,11 @@
-// Bienvenida: una invitación pequeña en las primeras visitas al mapa y siete fichas que se pueden saltar. En dos de ellas
-// (bienvenida-mapa.js) se eligen las capas y el mapa de fondo.
-// «Cómo funciona» (menú de la cuenta y pie) y /?bienvenida=1 las abren cuando se quiera. Las cifras y los ríos son los de ahora.
-// Lo visto se guarda en este navegador (localStorage «rg-bienvenida»).
-// Los enlaces de las fichas no cortan la guía: en el navegador se abren en otra pestaña y, en la app instalada, que no tiene
+// Dos recorridos en fichas que se pueden saltar:
+//  · Guía de inicio (openWelcome): sale sola en un dispositivo nuevo, al abrir el mapa. Pregunta si ya se tiene cuenta, deja
+//    elegir el mapa (bienvenida-mapa.js), enseña qué ríos están en su punto y acaba ofreciendo la cuenta y el tour.
+//  · Tour de la app (openTour): qué se puede hacer con la guía. Nunca sale solo.
+// Las dos se abren desde el menú de la cuenta, y con /?bienvenida=1 y /?tour=1. Lo visto se guarda en este navegador (localStorage «rg-bienvenida»).
+// Los enlaces de las fichas no cortan el recorrido: en el navegador se abren en otra pestaña y, en la app instalada, que no tiene
 // pestañas, se abren en la misma ventana y queda un botón «Seguir con la guía» (sessionStorage «rg-bienvenida-paso»).
-import { asksWelcome, examples, isPlainMap, inviteAgain, liveCount, resumeStep } from './bienvenida-modelo.js?v=3';
+import { asksTour, asksWelcome, examples, isPlainMap, inviteAgain, liveCount, resumeStep } from './bienvenida-modelo.js?v=3';
 
 const KEY = 'rg-bienvenida';
 const today = () => new Date().toLocaleDateString('sv');
@@ -22,8 +23,8 @@ function anchor(cls, text, href) { const a = el('a', cls, text); a.href = href; 
 
 const STEP = 'rg-bienvenida-paso';
 const isApp = () => navigator.standalone === true || ['standalone', 'minimal-ui', 'fullscreen'].some((m) => matchMedia(`(display-mode: ${m})`).matches);
-const pause = (n) => { try { sessionStorage.setItem(STEP, String(n)); } catch { /* sin almacenamiento */ } };
-const paused = () => { try { return resumeStep(sessionStorage.getItem(STEP), CARDS.length); } catch { return null; } };
+const pause = (kind, n) => { try { sessionStorage.setItem(STEP, `${kind}:${n}`); } catch { /* sin almacenamiento */ } };
+const paused = () => { try { return resumeStep(sessionStorage.getItem(STEP)); } catch { return null; } };
 const unpause = () => { try { sessionStorage.removeItem(STEP); } catch { /* nada */ } };
 /** Enlace para mirar algo sin dejar la guía. */
 function detour(text, href) {
@@ -53,21 +54,35 @@ function later(cls, fill) {
 let mapa; // bienvenida-mapa.js, cargado al abrir
 /** Ficha que elige algo del mapa. Si el módulo no llega, se manda a Ajustes. */
 const mapCard = (title, card) => ({ icon: '🗺️', title, art: () => mapa?.preview(), body: (_, art) => mapa?.[card](art) || [el('p', '', anchor('', 'Elígelo en Ajustes', '/ajustes/'))] });
-const CARDS = [
-  { icon: '🛶', title: 'Ríos contados por quienes los reman', body: () => [
-    p('Una guía de packraft y kayak gratuita, hecha por voluntarios de la asociación Packrafting.cat.'),
+const HELLO = { icon: '🛶', title: 'Te damos la bienvenida', next: 'Empezar', body: (go) => [
+    p('La guía de ríos de packraft y kayak de Packrafting.cat: gratuita y hecha por quienes los reman.'),
+    ...(hasAccount() ? [] : [signIn(go)]),
     later('bv-stats', ({ all, rm }) => all && [[all.verified, 'tramos revisados'], [all.catalogKm, 'km de río'], [all.countries, 'países'], [all.descents, 'descensos registrados'], [rm, 'tramos más, importados de RiverMap']]
       .filter(([n]) => n).map(([n, t]) => el('div', '', el('b', '', nf(n)), el('span', '', t)))),
-  ] },
-  mapCard('¿Qué quieres ver en el mapa?', 'layersCard'),
-  mapCard('¿Sobre qué mapa?', 'baseCard'),
-  { icon: '🔎', title: 'Encuentra tu próximo río', body: () => [
+] };
+const LAYERS = mapCard('¿Qué quieres ver en el mapa?', 'layersCard'), BASE = mapCard('¿Sobre qué mapa?', 'baseCard');
+const FIND = { icon: '🔎', title: 'Encuentra tu próximo río', body: () => [
     p('Busca por nombre o filtra por país, dificultad y caudal de ahora mismo.'),
     later('bv-live', ({ index, levels }) => {
       const n = liveCount(levels), ex = examples(index || [], levels);
       return [...(n ? [el('p', 'bv-count', el('b', '', nf(n)), ' ', el('span', '', 'tramos con el caudal en directo'))] : []),
         ...(ex.length ? [p('En su nivel ideal ahora', 'bv-sub'), el('ul', 'bv-rivers', ...ex.map((s) => el('li', '', detour(`${s.r} · ${s.s}`, `/?t=${encodeURIComponent(s.id)}`), el('small', '', `${s.c} · ${s.g}`))))] : [])];
     }),
+    p('La guía orienta, pero decides tú: mira siempre el río antes de embarcar.', 'bv-note'),
+  ] };
+const FINISH = { icon: '⭐', title: 'Todo listo', next: 'Ver el mapa', body: (go) => [
+    ...(hasAccount() ? [p('Ya has entrado en tu cuenta: lo que aportes desde aquí también será tuyo.')] : [account()]),
+    el('div', 'bv-more', p('¿Quieres saber qué más puedes hacer?'), button('btn', 'Ver el tour de la app', go.tour)),
+    p('Los dos recorridos están siempre en el menú de tu cuenta y en «Entrar».', 'bv-note'),
+  ] };
+/** Quien entra desde un dispositivo nuevo ya conoce la guía: solo elige su mapa, que se guarda en cada navegador. */
+const START = () => [HELLO, LAYERS, BASE, FIND, FINISH], BACK = [HELLO, LAYERS, BASE, FINISH];
+const TOUR = [
+  { icon: '🌊', title: 'Antes de bajar, abre la ficha', body: () => [
+    p('Toca un punto o un río del mapa para ver:'),
+    list([['💧', 'Caudal', 'Cuánta agua lleva y si está en su rango, donde hay medidor.'],
+      ['⚠️', 'Dificultad y peligros', 'Presas, sifones, porteos y rápidos que conviene mirar antes.'],
+      ['📍', 'Cómo llegar', 'Dónde embarcar y dónde salir.']]),
     p('La guía orienta, pero decides tú: mira siempre el río antes de embarcar.', 'bv-note'),
   ] },
   { icon: '⭐', title: 'Hazla tuya', body: () => [
@@ -84,7 +99,7 @@ const CARDS = [
       ['🎁', 'Regalos', 'Canjea gotas cuando los haya.']]),
     el('p', '', detour('Cómo funcionan las gotas y los regalos →', '/gotas/')),
   ] },
-  { icon: '🧭', title: '¿Por dónde empiezas?', body: (close) => [
+  { icon: '🧭', title: '¿Por dónde empiezas?', body: ({ close }) => [
     hasAccount() ? p('Ya tienes cuenta: lo que aportes suma gotas y te sigue en todos tus dispositivos.')
       : p('Puedes usar la guía sin cuenta. Si la creas, tus aportaciones te siguen en todos tus dispositivos y suman gotas.'),
     el('div', 'bv-go', search(close), anchor('btn', '🛶 Añade un descenso', '/proponer/?descenso'), 
@@ -92,86 +107,152 @@ const CARDS = [
     p('Vuelve a verla cuando quieras: «Cómo funciona», en «Entrar», en el menú de tu cuenta o al pie de las páginas.', 'bv-note'),
   ] },
 ];
+
+// ------------------------------------------------------------------ cuenta
+const passkey = () => import('./passkey.js?v=1');
+const failed = (x) => (x.code === 'unknown' ? 'Esta passkey no es de ninguna cuenta de la guía.' : x.message);
+/** Avisa a la cabecera de quién ha entrado y devuelve la respuesta de /api/auth/me. */
+async function tellHeader(k) {
+  const me = await k.call('me');
+  try { if (me.account) localStorage.setItem('rg-con-cuenta', '1'); } catch { /* sin almacenamiento */ }
+  document.dispatchEvent(new CustomEvent('rg:cuenta', { detail: me.account || null }));
+  return me;
+}
+/** Botón que hace algo con la passkey y enseña el error, si lo hay. */
+function busy(b, msg, fn) {
+  return async (e) => {
+    e?.preventDefault(); b.disabled = true; msg.textContent = '';
+    try { await fn(await passkey()); } catch (x) { msg.textContent = failed(x); }
+    b.disabled = false;
+  };
+}
+const status = () => { const m = el('p', 'bv-warn'); m.setAttribute('role', 'status'); return m; };
+function signIn(go) {
+  const msg = status(), b = button('btn', 'Ya tengo cuenta: entrar');
+  const lost = anchor('', 'No puedo entrar', '/mi/#cuenta'); lost.hidden = true;
+  b.onclick = busy(b, msg, async (k) => {
+    lost.hidden = false; // si falla, queda a la vista cómo recuperarla
+    await k.login(); await tellHeader(k); go.known();
+  });
+  return el('div', 'bv-in', el('b', '', '¿No es tu primera vez?'), b, msg, lost);
+}
+function field(label, props) {
+  const i = Object.assign(el('input'), props);
+  return [el('label', '', el('span', '', label), i), i];
+}
+/** Crear la cuenta sin salir de la guía y, después, el email, que es opcional. */
+function account() {
+  const box = el('div', 'bv-acct');
+  const ask = () => {
+    const [l, i] = field('Nombre o alias', { name: 'name', maxLength: 40, autocomplete: 'nickname' }), b = el('button', 'btn primary', 'Crear mi cuenta'), msg = status(), f = el('form', '', l, b);
+    f.noValidate = true;
+    f.onsubmit = busy(b, msg, async (k) => {
+      const name = i.value.trim();
+      if (!name) { i.focus(); throw new Error('Pon un nombre o alias.'); }
+      await k.signup(name, k.deviceName());
+      const me = await tellHeader(k).catch(() => null); // la cuenta ya existe aunque falle esta consulta
+      mail(me);
+    });
+    const link = anchor('', 'Privacidad', '/privacidad/'); link.target = '_blank'; link.rel = 'noopener';
+    box.replaceChildren(p('Crea tu cuenta gratis: tus descensos y aportaciones quedan a tu nombre y suman gotas. Sin contraseña: con la huella, la cara o el PIN.'), f, msg,
+      el('p', 'bv-note', el('b', '', '¿Eres socio de Packrafting.cat?'), ' ', el('span', '', 'Crea la cuenta y te reconoceremos por tu email.')),
+      el('p', 'bv-note', el('span', '', 'Responsable: Asociación Packrafting.cat.'), ' ', link));
+    // Sin passkeys o con las altas cerradas no se ofrece algo que no va a funcionar.
+    passkey().then(async (k) => { if (!k.supported() || !(await k.call('me')).signup) box.replaceChildren(p('Puedes usar toda la guía sin cuenta.')); }).catch(() => {});
+  };
+  const mail = (me) => {
+    const done = el('p', 'bv-done', '¡Cuenta creada! La próxima vez este dispositivo te recordará.'); done.setAttribute('role', 'status');
+    if (!me?.mail || me.account?.email) { box.replaceChildren(done); return; }
+    const [l, i] = field('Email (opcional)', { name: 'email', type: 'email', maxLength: 120, autocomplete: 'email' }), b = el('button', 'btn primary', 'Guardar'), msg = status(), f = el('form', '', l, b);
+    f.noValidate = true;
+    f.onsubmit = busy(b, msg, async (k) => {
+      await k.call('email', 'PUT', { email: i.value, lang });
+      f.remove(); msg.textContent = 'Te hemos enviado un email: abre el enlace para confirmarlo. Mira también en el correo no deseado.';
+    });
+    box.replaceChildren(done, p('Añade tu email para no perder la cuenta si cambias de dispositivo. Si eres socio, pon el que diste a la asociación y te reconoceremos.'), f, msg,
+      p('Se guarda cifrado y no te enviaremos nada más.', 'bv-note'));
+    i.focus();
+  };
+  ask();
+  return box;
+}
 /** En el mapa, cierra y deja el cursor en el buscador; en otra página, lleva al mapa. */
 function search(close) {
   const q = document.querySelector('.page-map #q');
   return q ? button('btn primary', '🔎 Busca un río', () => { close(); q.focus(); }) : anchor('btn primary', '🔎 Busca un río', '/');
 }
 
-let invite = null;
-/** start: ficha por la que se empieza. */
-export async function openWelcome(start = 0) {
+const SAVED = { guia: START, tour: () => TOUR };
+export const openWelcome = (start = 0) => open('guia', start);
+export const openTour = (start = 0) => open('tour', start);
+
+async function open(kind, start) {
   if (document.querySelector('.bv')) return;
-  invite?.remove(); invite = null; remember(); unpause();
-  [mapa] = await Promise.all([import('./bienvenida-mapa.js').catch(() => null), css()]);
+  unpause();
+  [mapa] = await Promise.all([kind === 'guia' ? import('./bienvenida-mapa.js').catch(() => null) : mapa, css()]);
   if (document.querySelector('.bv')) return;
+  let cards = SAVED[kind](), at = 0;
   const d = el('dialog', 'bv'), close = () => d.close(), from = document.activeElement;
   d.setAttribute('aria-labelledby', 'bv-t');
-  const art = el('div', 'bv-art'), step = el('p', 'bv-step'), h = el('h2'), body = el('div', 'bv-body'), dots = el('div', 'bv-dots', ...CARDS.map(() => el('i')));
+  const art = el('div', 'bv-art'), step = el('p', 'bv-step'), h = el('h2'), body = el('div', 'bv-body'), dots = el('div', 'bv-dots');
   h.id = 'bv-t'; h.tabIndex = -1; art.setAttribute('aria-hidden', 'true'); dots.setAttribute('aria-hidden', 'true');
-  const skip = button('bv-skip', 'Saltar', close), back = button('btn', 'Atrás', () => show(at - 1)), next = button('btn primary', 'Siguiente', () => (at === CARDS.length - 1 ? close() : show(at + 1)));
-  let at = 0;
-  const paintArt = () => { const m = CARDS[at].art?.(); art.classList.toggle('has-map', !!m); art.replaceChildren(m || CARDS[at].icon); };
+  const skip = button('bv-skip', 'Saltar', close), later = button('btn', 'Ahora no', close), back = button('btn', 'Atrás', () => show(at - 1)), next = button('btn primary', 'Siguiente', () => (at === cards.length - 1 ? close() : show(at + 1)));
+  const go = { close, known: () => { cards = BACK; show(1); }, tour: () => { kind = 'tour'; cards = TOUR; show(0); } };
+  const paintArt = () => { const m = cards[at].art?.(); art.classList.toggle('has-map', !!m); art.replaceChildren(m || cards[at].icon); };
   function show(n) {
     at = n;
-    const c = CARDS[n], last = n === CARDS.length - 1;
-    paintArt(); step.textContent = `${n + 1} de ${CARDS.length}`; h.textContent = c.title;
-    body.replaceChildren(...c.body(close, paintArt)); body.scrollTop = 0;
-    [...dots.children].forEach((x, i) => x.classList.toggle('on', i === n));
-    back.hidden = !n; skip.hidden = last;
-    next.textContent = last ? 'Cerrar' : 'Siguiente'; next.classList.toggle('primary', !last);
+    const c = cards[n], last = n === cards.length - 1, hello = c === HELLO;
+    paintArt(); step.textContent = `${n + 1} de ${cards.length}`; h.textContent = c.title;
+    body.replaceChildren(...c.body(go, paintArt)); body.scrollTop = 0;
+    dots.replaceChildren(...cards.map((_, i) => el('i', i === n ? 'on' : '')));
+    later.hidden = !hello; back.hidden = !n; skip.hidden = last || hello;
+    next.textContent = c.next || (last ? 'Cerrar' : 'Siguiente'); next.classList.toggle('primary', !last);
     h.focus({ preventScroll: true });
   }
-  d.append(el('div', 'bv-head', step, skip), art, h, body, el('div', 'bv-foot', back, dots, next));
+  d.append(el('div', 'bv-head', step, skip), art, h, body, el('div', 'bv-foot', el('div', '', later, back), dots, next));
   // Los enlaces que abren otra pestaña dejan la guía donde está. Los demás navegan aquí: se cierra, para no encontrarla
   // abierta al volver atrás, y en la app se apunta por dónde iba.
   d.addEventListener('click', (e) => {
     const a = e.target.closest('a');
     if (a?.target === '_blank') return;
-    if (a?.classList.contains('bv-detour')) pause(at);
+    if (a?.classList.contains('bv-detour')) pause(kind, at);
     if (a || e.target === d) close();
   });
-  d.addEventListener('keydown', (e) => { if (e.target.type === 'radio') return; if (e.key === 'ArrowRight' && at < CARDS.length - 1) show(at + 1); if (e.key === 'ArrowLeft' && at) show(at - 1); });
-  d.onclose = () => { document.documentElement.classList.remove('bv-open'); d.remove(); if (from?.isConnected && document.activeElement === document.body) from.focus(); };
+  d.addEventListener('keydown', (e) => { if (e.target.tagName === 'INPUT') return; if (e.key === 'ArrowRight' && at < cards.length - 1) show(at + 1); if (e.key === 'ArrowLeft' && at) show(at - 1); });
+  // Cerrarla, con cualquier botón, es haberla visto. Si solo se recarga la página, vuelve a salir otro día (inviteAgain).
+  d.onclose = () => { remember(); document.documentElement.classList.remove('bv-open'); d.remove(); if (from?.isConnected && document.activeElement === document.body) from.focus(); };
   document.body.append(d); document.documentElement.classList.add('bv-open');
-  d.showModal(); show(start);
+  d.showModal(); show(Math.min(start, cards.length - 1));
 }
 
-function showInvite() {
+/** Primera vez en este dispositivo: se abre sola, salvo que ya se esté escribiendo o haya otra ventana abierta. */
+function firstTime() {
   const next = turn();
-  if (invite || !next || document.querySelector('dialog[open]')) return;
+  if (!next || hasAccount() || document.querySelector('dialog[open]') || document.activeElement?.matches('input, select, textarea')) return;
   try { localStorage.setItem(KEY, next); } catch { return; }
-  const close = () => { remember(); invite?.remove(); invite = null; };
-  invite = el('section', 'bv-invite', el('b', '', '¿Primera vez aquí?'), p('Elige cómo quieres ver el mapa y te enseñamos la guía.'), el('div', 'bv-acts', button('btn primary', 'Empezar', () => openWelcome()), button('btn', 'Ahora no', close)));
-  invite.setAttribute('aria-label', 'Bienvenida');
-  document.body.append(invite);
+  openWelcome();
 }
 
 /** En la app, en la página abierta desde una ficha y en las siguientes: vuelve a la guía por donde iba. */
 async function showResume() {
-  const n = paused();
-  if (n === null || document.querySelector('.bv, .bv-resume')) return;
+  const was = paused();
+  if (!was || document.querySelector('.bv, .bv-resume')) return;
   await css();
   const bar = el('section', 'bv-resume'), end = button('bv-end', '×', () => { unpause(); bar.remove(); });
   bar.setAttribute('aria-label', 'Bienvenida'); end.setAttribute('aria-label', 'Terminar la guía');
-  bar.append(button('bv-on', 'Seguir con la guía', () => { bar.remove(); openWelcome(n); }), end);
+  bar.append(button('bv-on', 'Seguir con la guía', () => { bar.remove(); open(was.kind, was.n); }), end);
   document.body.append(bar);
 }
 
-/** ready: cuando la campana ya ha decidido si sale un mensaje flotante. Si sale, la invitación espera a que se cierre. */
+/** ready: cuando la campana ya ha decidido si sale un mensaje flotante. Si sale, queda tapado hasta que se cierre la guía. */
 export async function initWelcome(url, ready) {
   if (window.self !== window.top) return;
   if (asksWelcome(url)) { openWelcome(); return; }
+  if (asksTour(url)) { openTour(); return; }
   // Al volver atrás, el navegador puede enseñar la página guardada sin cargarla de nuevo.
   window.addEventListener('pageshow', (e) => { if (e.persisted) showResume(); });
-  if (paused() !== null) { showResume(); return; }
+  if (paused()) { showResume(); return; }
   if (!isPlainMap(url) || !turn()) return;
-  await Promise.all([css(), Promise.resolve(ready).catch(() => {})]);
-  // El flotante sale 1,2 s después de decidirse (mensajes.js).
-  setTimeout(() => {
-    const busy = () => document.querySelector('.mz-card, dialog[open]');
-    if (!busy()) { showInvite(); return; }
-    const o = new MutationObserver(() => { if (!busy()) { o.disconnect(); setTimeout(() => { if (!busy()) showInvite(); }, 800); } });
-    o.observe(document.body, { childList: true });
-  }, 1600);
+  await Promise.resolve(ready).catch(() => {});
+  setTimeout(firstTime, 1200); // que se vea antes el mapa
 }
