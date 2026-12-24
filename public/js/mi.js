@@ -6,7 +6,7 @@ import { labels as companionLabels, publishLists } from './companion-proposals.j
 import { cid, favorites, toggleFav, wishlist, toggleGo } from './comunidad.js?v=6';
 import { pushState, setFollow } from './push.js?v=3';
 import { getMe, setMe, meFromAccount, meIsLinked, descentsOf } from './me.js?v=2';
-import { loadAccount, mountAccount } from './cuenta.js?v=6';
+import { loadAccount, mountAccount } from './cuenta.js?v=7';
 import { mountActivity } from './actividad.js?v=1';
 import { mountPermission } from './conocen.js?v=2';
 import { mountAsks } from './preguntas.js?v=1';
