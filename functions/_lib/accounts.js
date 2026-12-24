@@ -183,6 +183,7 @@ export async function deleteAccount(db, uid, { all = false } = {}) {
   for (const q of giftsOnDelete) if (tables.has('gift_orders')) run.push(db.prepare(q).bind(uid));
   for (const q of activityOnDelete) if (tables.has('push_gotas')) run.push(db.prepare(q).bind(uid));
   for (const q of calFotosOnDelete) if (tables.has('cal_fotos')) run.push(db.prepare(q).bind(uid));
+  if (tables.has('fotos_socios')) run.push(db.prepare('DELETE FROM fotos_socios WHERE quien = ?').bind(id));
   for (const q of fotosOnDelete) if (tables.has('fotos')) run.push(db.prepare(q).bind(id));
   for (const q of linksOnDelete) if (tables.has('account_fichas')) run.push(db.prepare(q).bind(uid));
   if (tables.has('socios')) run.push(db.prepare('DELETE FROM socios WHERE uid = ?').bind(uid));
