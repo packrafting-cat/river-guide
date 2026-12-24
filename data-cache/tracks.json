@@ -769,8 +769,8 @@
   "key": "3068d5483426",
   "status": "fail",
   "error": "el recorrido va aguas arriba: embarque y desembarque pueden estar cambiados",
-  "tries": 1,
-  "at": "2026-12-24T08:58:30.282Z"
+  "tries": 2,
+  "at": "2026-12-24T11:05:16.009Z"
  },
  "chancala-cascada-welib-ha-chocolja": {
   "key": "d638c323466e",
@@ -863,6 +863,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:18:28.664Z"
+ },
+ "coatan-union-roja-tapachula": {
+  "key": "481b53d992f0",
+  "status": "ok",
+  "km": 21.98,
+  "matched": true,
+  "at": "2026-12-24T11:13:06.181Z"
  },
  "colorado-integral-grand-canyon": {
   "key": "8dd0b7ed149d",
@@ -3284,7 +3291,7 @@
   "status": "ok",
   "km": 9.37,
   "matched": false,
-  "at": "2026-12-24T10:50:17.498Z"
+  "at": "2026-12-24T11:06:55.265Z"
  },
  "platanar-medio": {
   "key": "21869e9ac139",
