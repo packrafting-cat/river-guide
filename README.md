@@ -162,6 +162,10 @@ En los tramos de RiverMap hay dos lecturas, por este orden:
 
 **Fuentes:** los datos son de cada organismo y con su licencia. La ficha enseña el nombre y las condiciones que da RiverMap; una estación sin fuente conocida no se enseña. `GET /api/flow/rivermap?fuentes=1` las lista todas, con cuántos tramos usan cada una. Si una no permite enseñar sus datos, se añade su UUID a `BLOCKED`. Pruebas: `node --test scripts/flow-rivermap-red.test.mjs scripts/flow-writes.test.mjs scripts/rivermap-gauges.test.mjs`.
 
+## Mapas de fondo
+
+`public/js/fondos.js` los define todos. Cuatro principales (topográfico, topográfico claro de Esri, callejero y satélite) salen en los selectores del mapa general, de los tramos y de los ríos; los oficiales de cada país, solo en el desplegable «Más mapas…» del mapa general, con el de Esri debajo fuera de sus límites. «Intensidad del fondo» lo aclara. Las dos elecciones se guardan en el navegador (`base` y `fade` de `settings.js`). Un fondo nuevo necesita su atribución y, si lo sirve otra web, salir en /privacidad/.
+
 ## Unidades de los rangos de caudal
 
 `scripts/flow-ranges.mjs` decide si cada rango es caudal (m³/s) o nivel. Usa la unidad de la celda (`0,6m`, `40cm`, `25 m³/s`), la de la columna «Rivermap Units» o la del extracto de RiverMap. Si whitewater.guide o RiverApp no la dicen, se comparan con las demás fuentes de la fila, y si no se puede saber **no se usan**: el registro de la sincronización los lista. Para activarlos, escribe la unidad en una de las celdas. El rango de Packrafting.cat (columnas «Caudal Min/Max» y «Caudal Ideal Min/Max») manda en la ficha, el mapa y los avisos si tiene mínimo, ideal y máximo; las demás fuentes se pueden elegir en la ficha. Pruebas: `node --test scripts/flow-ranges.test.mjs`.

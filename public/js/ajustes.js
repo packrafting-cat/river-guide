@@ -17,7 +17,7 @@ function render() {
   box.innerHTML = `
   <form id="aj-form">
     <section class="aj-card"><h2>🗺️ Mapa</h2>
-      <h3>Tipo de mapa</h3><div class="aj-row">${radio('base', '', [['topo', 'Topográfico'], ['osm', 'Callejero'], ['sat', 'Satélite']], s.base)}</div>
+      <h3>Tipo de mapa</h3><div class="aj-row">${radio('base', '', [['topo', 'Topográfico'], ['esri', 'Topográfico claro (Esri)'], ['osm', 'Callejero'], ['sat', 'Satélite']], s.base)}</div>
       <h3>Capas que se ven al abrir</h3><div class="aj-row">${check('layer-puntos', 'Puntos de inicio', s.layers.includes('puntos'))}${check('layer-trazados', 'Trazados (GPS o cauce)', s.layers.includes('trazados'))}${check('layer-caudales', 'Caudal actual en el cauce', s.layers.includes('caudales'))}${check('layer-vueltas', '↻ Vueltas de las rutas circulares', s.layers.includes('vueltas'))}</div>
       <h3>Qué tramos se ven</h3><div class="aj-row aj-col">${check('rivermap', '<img src="/img/fuentes/rivermap.png" alt="" width="16" height="16"> Tramos de RiverMap', s.rivermap, 'además de los de nuestra guía')}
         ${check('cluster', 'Agrupar tramos cercanos en un número', s.cluster, 'con el mapa alejado')}</div>

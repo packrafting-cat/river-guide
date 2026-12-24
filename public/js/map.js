@@ -7,6 +7,7 @@ import { chroniclesHtml } from './cronicas.js';
 import { hazardBox, hazardInfo } from './peligros.js?v=1';
 import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge, riverMapNote } from './tramo-info.js?v=23';
 import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=18';
+import { MORE, baseLayer, mainLayers, mapName } from './fondos.js';
 import { layersReset, getSettings, setSettings, fmtDist } from './settings.js?v=3';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
 import { hit } from './hit.js?v=2';
@@ -16,7 +17,7 @@ import { basinHtml } from './basins.js?v=3';
 import { riverMapMarker, searchKey } from './rivermap-layer.js?v=6';
 import { riverMapUrl, riverMapLink } from './rivermap-enlace.js';
 import { placePath, countryList, regionIsCountry } from './places.js';
-import { FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=8';
+import { FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=9';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -69,17 +70,10 @@ function syncUrl() {
 }
 
 // ------------------------------------------------------------------ mapa
-const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-});
-const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
-  maxZoom: 17, attribution: '&copy; OpenStreetMap, SRTM | <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)',
-});
-const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-  maxZoom: 19, attribution: 'Imágenes &copy; Esri',
-});
-
-const map = L.map('map', { zoomControl: false, layers: [({ topo, osm, sat })[SET.base] || topo], worldCopyJump: true })
+const mains = mainLayers(L);
+/** Fondo del desplegable (mapas de cada país), si se ha elegido uno. */
+let extraBase = MORE.includes(SET.base) ? baseLayer(L, SET.base) : null;
+const map = L.map('map', { zoomControl: false, layers: [extraBase || mains.byId[SET.base] || mains.byId.topo], worldCopyJump: true })
   .setView(CONFIG.initialView.center, CONFIG.initialView.zoom);
 L.control.zoom({ position: 'bottomright' }).addTo(map);
 L.control.scale({ imperial: false, position: 'bottomright' }).addTo(map);
@@ -105,8 +99,8 @@ const CANVAS = { pane: 'lienzo', renderer: L.canvas({ pane: 'lienzo', padding: 0
 /** Línea que solo se proyecta cuando está a la vista: Leaflet recalcula todas en cada zoom, y son más de 2.000. */
 let view = null;
 const viewBounds = () => { if (!view) { view = map.getBounds().pad(0.3); queueMicrotask(() => { view = null; }); } return view; }; // una vez por repintado
-/** De lejos, trazo fino: con el grosor de cerca, los cauces de media Europa se tapan unos a otros. Desde el zoom 11, el grosor entero. */
-const thin = () => Math.min(1, Math.max(0.42, 1 - (11 - map.getZoom()) * 0.1));
+/** Grosor según el zoom, como en RiverMap (unos 6 px): entero desde el 8 y más fino de lejos, para que los cauces no se tapen. */
+const thin = () => ({ 7: 0.9, 6: 0.75, 5: 0.6 })[Math.round(map.getZoom())] || (map.getZoom() > 7 ? 1 : 0.45);
 const Line = L.Polyline.extend({
   _reset() {
     const k = thin(), o = this.options;
@@ -308,7 +302,7 @@ const flowLines = new Map(); // id → { line, l, grey }: se reutilizan mientras
 function flowLine(s, l) {
   const grey = l === 'none' || l === 'stale' || l === 'reference'; // sin valorar: más finos, con trazo discontinuo y debajo
   const c = flowCoords(s);
-  const line = (c ? new Line(c, { ...CANVAS, color: flowInfo(l).color, weight: grey ? 3.5 : 5.5, opacity: grey ? 0.8 : 0.95, dashArray: grey ? '5 6' : null })
+  const line = (c ? new Line(c, { ...CANVAS, color: flowInfo(l).color, weight: grey ? 4 : 6, opacity: grey ? 0.85 : 1, dashArray: grey ? '5 6' : null })
     : new Dot(s.p, { ...CANVAS, radius: 6, color: '#fff', weight: 1.5, fillColor: flowInfo(l).color, fillOpacity: 1 }))
     .bindTooltip(() => `<b>${esc(s.r)}</b><br>${esc(s.s)}${s.g ? ` · ${esc(s.g)}` : ''}${s.ban ? '<br>⛔ Posible prohibición: ver ficha' : ''}${flowTipHtml(s)}${s.rm ? '<br><small>RiverMap</small>' : ''}`, { sticky: true })
     .on('click', () => openTramo(s.id));
@@ -455,8 +449,42 @@ map.on('overlayadd overlayremove', async (e) => {
     paint();
   }
 });
-const layersControl = L.control.layers({ 'Topográfico': topo, 'Callejero (OSM)': osm, 'Satélite': sat },
-  { 'Puntos de inicio': pointsLayer, 'Trazados (GPS o cauce)': tracksLayer, 'Caudal actual en el cauce': flowLayer, '<span title="En las rutas circulares, el trazado muestra solo el tramo por el río. Activa esta capa para ver también la aproximación y la vuelta fuera del agua (a pie, en bici…).">↻ Vueltas de las rutas circulares</span>': returnsLayer, '<img class="rm-ico" src="/img/fuentes/rivermap.png" alt=""> Tramos de RiverMap': riverMapLayer, 'Guías externas: Sierra Ríos (México)': guidesLayer, 'Estaciones: Mayan Whitewater': stationsLayer }, { position: 'topright' }).addTo(map);
+const layersControl = L.control.layers(mains.named,
+  { 'Puntos de inicio': pointsLayer, 'Trazados (GPS o cauce)': tracksLayer, 'Caudal actual en el cauce': flowLayer, '<span title="En las rutas circulares, el trazado muestra solo el tramo por el río. Activa esta capa para ver también la aproximación y la vuelta fuera del agua (a pie, en bici…).">↻ Vueltas de las rutas circulares</span>': returnsLayer, '<img class="rm-ico" src="/img/fuentes/rivermap.png" alt=""> Tramos de RiverMap': riverMapLayer, 'Guías externas: Sierra Ríos (México)': guidesLayer, 'Estaciones: Mayan Whitewater': stationsLayer }, { position: 'topright' });
+// La lista del desplegable de fondos se abre fuera del panel: mientras tiene el foco, el panel no se cierra solo.
+const collapseLayers = layersControl.collapse;
+layersControl.collapse = function collapse() { return document.activeElement?.id === 'rg-base' ? this : collapseLayers.call(this); };
+layersControl.addTo(map);
+// Más fondos (desplegable) e intensidad del fondo, bajo los cuatro principales. Las dos cosas se recuerdan en este navegador.
+{
+  const box = L.DomUtil.create('div', 'rg-base-opt');
+  layersControl.getContainer().querySelector('.leaflet-control-layers-base').after(box);
+  box.innerHTML = `<select id="rg-base" aria-label="Más mapas de fondo"><option value="">Más mapas…</option>${MORE.map((id) => `<option value="${id}"${extraBase && id === SET.base ? ' selected' : ''}>${esc(mapName(id))}</option>`).join('')}</select>
+    <label title="Aclara el mapa de fondo para que destaquen los ríos"><span>Intensidad del fondo</span><input type="range" min="20" max="100" step="5" value="${SET.fade}"></label>`;
+  L.DomEvent.disableClickPropagation(box); L.DomEvent.disableScrollPropagation(box);
+  const sel = box.querySelector('select'), range = box.querySelector('input');
+  const fade = () => {
+    const v = Math.min(100, Math.max(20, Number(range.value) || 100));
+    map.getPane('tilePane').style.opacity = v / 100;
+    map.getContainer().style.background = v < 100 ? '#fff' : '';
+  };
+  fade();
+  range.addEventListener('input', fade);
+  range.addEventListener('change', () => setSettings({ fade: Number(range.value) }));
+  const dropExtra = () => { if (extraBase) map.removeLayer(extraBase); extraBase = null; };
+  sel.addEventListener('change', () => {
+    const id = sel.value;
+    dropExtra();
+    for (const l of Object.values(mains.byId)) map.removeLayer(l);
+    if (id) map.addLayer(extraBase = baseLayer(L, id)); else map.addLayer(mains.byId.topo);
+    setSettings({ base: id || 'topo' });
+    sel.blur();
+  });
+  map.on('baselayerchange', (e) => {
+    dropExtra(); sel.value = '';
+    setSettings({ base: Object.keys(mains.byId).find((id) => mains.byId[id] === e.layer) || 'topo' });
+  });
+}
 // Casilla «Agrupar…» al pie del selector de capas (fuera de las listas que Leaflet regenera).
 {
   const sec = layersControl.getContainer().querySelector('.leaflet-control-layers-list');

@@ -2,7 +2,8 @@
 const KEY = 'rg-settings';
 
 export const DEFAULTS = {
-  base: 'topo', // topo | osm | sat
+  base: 'topo', // id de fondos.js
+  fade: 100, // intensidad del mapa de fondo, de 20 a 100
   layers: ['puntos', 'trazados'], // puntos, trazados, vueltas
   rivermap: true, // ver también los tramos importados de RiverMap
   view: 'default', // default | last | location | place
