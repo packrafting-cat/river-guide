@@ -12,14 +12,14 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const day = (t) => new Date(t * 1000).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
 const say = (t) => { $('#msg').textContent = t; };
 const LANGS = { es: 'Castellano', ca: 'Catalán', en: 'Inglés', fr: 'Francés', it: 'Italiano', pl: 'Polaco' };
-const STATE = { new: 'Sin invitar', sent: 'Invitados', expired: 'Caducadas', joined: 'Han aceptado', had: 'Ya tenían cuenta', link: 'Sin ficha enlazada', help: 'Piden ayuda', noacc: 'Sin cuenta @packrafting.cat', nowel: 'Sin bienvenida' };
+const STATE = { new: 'Sin invitar', sent: 'Invitados sin aceptar', expired: 'Caducadas', joined: 'Han aceptado', had: 'Ya tenían cuenta', link: 'Sin ficha enlazada', help: 'Piden ayuda', noacc: 'Sin cuenta @packrafting.cat', nowel: 'Sin bienvenida' };
 const EXTRA = { link: unlinked, help: (p) => !!p.help, noacc: (p) => !p.google, nowel: (p) => !!p.google && !p.welcomed };
 const inGroup = (p, k) => (EXTRA[k] ? EXTRA[k](p) : groupOf(p) === k);
 const RESULT = { exists: 'ya estaba en la lista', repeated: 'email repetido', email: 'email mal escrito', name: 'nombre no válido' };
-let people = [], show = '', picked = new Set(), read = { people: [], skipped: [] }, queue = [], at = 0, busy = false, roster = [], photos = {}, asked = false, fichas = [], others = [];
+let people = [], show = '', picked = new Set(), read = { people: [], skipped: [] }, queue = [], at = 0, busy = false, roster = [], photos = {}, asked = false, fichas = [], others = [], plan = null;
 
 async function load() {
-  ({ people, fichas = [], others = [] } = await call('socios'));
+  ({ people, fichas = [], others = [], plan = null } = await call('socios'));
   picked = new Set([...picked].filter((id) => people.some((p) => p.id === id && p.state !== 'accepted')));
   paint();
   if (!asked && people.some((p) => p.account)) { // fotos y fichas públicas: si fallan, quedan las iniciales
@@ -60,7 +60,7 @@ function paint() {
   $('#sum').textContent = people.length ? `En la lista: ${people.length}. Con cuenta: ${n('joined') + n('had')}. Pendientes de aceptar: ${n('sent')}. Caducadas: ${n('expired')}. Sin invitar: ${n('new')}. Con ficha enlazada: ${people.filter((p) => p.ficha?.id && !p.ficha.gone).length}.` : 'Todavía no hay nadie en la lista. Añade a los socios desde la hoja de altas.';
   const size = (k) => people.filter((p) => inGroup(p, k)).length;
   if (show && !size(show)) show = '';
-  $('#filters').innerHTML = people.length ? [['', 'Todos', people.length], ...Object.entries(STATE).map(([k, t]) => [k, t, size(k)])].filter((x) => x[2]).map(([k, t, c]) => `<button type="button" data-f="${k}" aria-pressed="${k === show}">${t} (${c})</button>`).join('') + (people.some((p) => p.state === 'new') ? '<button type="button" data-all>Marcar los que están sin invitar</button>' : '') : '';
+  $('#filters').innerHTML = people.length ? [['', 'Todos', people.length], ...Object.entries(STATE).map(([k, t]) => [k, t, size(k)])].filter((x) => x[2]).map(([k, t, c]) => `<button type="button" data-f="${k}" aria-pressed="${k === show}">${t} (${c})</button>`).join('') + (people.some((p) => p.state === 'new') ? '<button type="button" data-all="new">Marcar los que están sin invitar</button>' : '') + (show === 'sent' ? `<button type="button" data-all="sent">Marcar a los ${size('sent')}</button>` : '') : '';
   $('#list').innerHTML = people.filter((p) => !show || inGroup(p, show)).sort((a, b) => (show === 'joined' ? b.accepted - a.accepted : 0)).map((p) => {
     const acc = account(p);
     const text = { new: 'Sin invitar', sent: `Invitado el ${day(p.sent)}. Puede aceptar hasta el ${day(p.expires || 0)}`, expired: `La invitación caducó el ${day(p.expires || 0)}`, accepted: groupOf(p) === 'joined' ? `Aceptó la invitación el ${day(p.accepted || 0)}` : `Ya tenía cuenta${p.account ? ` desde el ${day(p.account.created)}` : ''}` }[p.state];
@@ -71,11 +71,44 @@ function paint() {
       ${p.state === 'accepted' ? '' : `<select data-lang aria-label="Idioma del email de ${esc(p.name)}" style="width:auto">${Object.entries(LANGS).map(([k, t]) => `<option value="${k}"${k === p.lang ? ' selected' : ''}>${t}</option>`).join('')}</select><button type="button" data-mail>Cambiar email</button>`}
       <button type="button" data-tel>${p.phone ? 'Cambiar teléfono' : 'Añadir teléfono'}</button>${acc.link}<button type="button" data-del>Quitar</button></div></article>`;
   }).join('');
+  paintPlan();
   $('#others').hidden = !others.length;
   $('#others summary').textContent = `Cuentas que no están en la lista (${others.length})`;
   $('#othersList').innerHTML = others.map((u) => `<div class="other"><b>${esc(u.name)}</b>${fichaLine(u, u.id, u.name)}</div>`).join('');
   bar();
 }
+const PLAN = { wait: 'En espera', going: 'Sin confirmar', sent: 'Enviado', had: 'Ya tenía cuenta', failed: 'Sin enviar', late: 'No se envió a tiempo' };
+const clock = (t) => new Date(t * 1000).toLocaleString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+const planned = () => !!plan?.people.some((x) => x.state === 'wait');
+/** El envío programado: cuándo sale y a quién, o cómo ha ido. */
+function paintPlan() {
+  $('#plan').hidden = !plan;
+  if (!plan) return;
+  const n = (s) => plan.people.filter((x) => x.state === s).length, wait = n('wait'), all = plan.people.length, started = wait < all;
+  $('#planT').textContent = !started ? `Envío programado: ${clock(plan.at)}` : planned() ? `Enviando invitaciones: ${all - wait} de ${all}` : `Envío del ${clock(plan.at)}, terminado`;
+  $('#planN').textContent = !started ? `${all} ${all === 1 ? 'persona' : 'personas'}. Quien acepte antes no lo recibirá. Salen de dos en dos, cada 3 minutos.` : Object.entries(PLAN).filter(([k]) => n(k)).map(([k, t]) => `${t}: ${n(k)}`).join(' · ');
+  $('#planL').innerHTML = plan.people.map((x) => `<li>${esc(people.find((p) => p.id === x.id)?.name || 'Ya no está en la lista')}: ${PLAN[x.state].toLowerCase()}${x.note ? `. ${esc(x.note)}` : ''}</li>`).join('');
+  $('#planX').textContent = wait ? (started ? 'Parar los que faltan' : 'Cancelar el envío') : 'Quitar este aviso';
+}
+$('#planX').onclick = (e) => {
+  const wait = plan.people.some((x) => x.state === 'wait');
+  change(e.target, () => sensitive('socios/programado', wait ? 'DELETE' : 'PUT'), wait ? 'Envío cancelado.' : '');
+};
+/** Las próximas 12:00, en la hora de este dispositivo. */
+function noon() {
+  const d = new Date(); if (d.getHours() >= 12) d.setDate(d.getDate() + 1);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}T12:00`;
+}
+$('#later').onsubmit = async (e) => {
+  e.preventDefault();
+  const at = Math.floor(new Date($('#when').value).getTime() / 1000), b = $('#laterGo');
+  if (!at) { $('#mMsg').textContent = 'Elige el día y la hora.'; return; }
+  b.disabled = true; $('#mMsg').textContent = '';
+  try {
+    const r = await sensitive('socios/programado', 'POST', { ids: queue.map((p) => p.id), at });
+    picked.clear(); $('#mail').close(); await refresh(); say(`Programado para ${r.n} ${r.n === 1 ? 'persona' : 'personas'}: ${clock(r.at)}.`); $('#plan').scrollIntoView({ block: 'center' });
+  } catch (x) { $('#mMsg').textContent = x.message; } finally { b.disabled = false; }
+};
 function bar() {
   $('#bar').hidden = !picked.size;
   $('#go').textContent = `Ver ${picked.size === 1 ? 'el email' : `los ${picked.size} emails`} antes de enviar`;
@@ -88,7 +121,7 @@ const change = async (b, fn, ok) => {
 $('#filters').onclick = (e) => {
   const b = e.target.closest('button');
   if (!b) return;
-  if ('all' in b.dataset) people.forEach((p) => { if (p.state === 'new') picked.add(p.id); }); else show = b.dataset.f;
+  if ('all' in b.dataset) people.forEach((p) => { if (p.state === b.dataset.all) picked.add(p.id); }); else show = b.dataset.f;
   paint();
 };
 $('#list').onchange = (e) => {
@@ -209,6 +242,7 @@ async function open(list) {
   queue = list; at = 0; $('#mMsg').textContent = ''; $('#send').hidden = false;
   $('#mNav').hidden = list.length < 2;
   $('#send').textContent = list.length === 1 ? `Enviar a ${list[0].name}` : `Enviar a los ${list.length}`;
+  $('#later').hidden = false; $('#when').value = noon();
   $('#mail').showModal();
   await preview();
 }
@@ -250,6 +284,7 @@ $('#wa').onclose = () => { $('#waText').value = ''; refresh(); };
 $('#send').onclick = async () => {
   const again = queue.filter((p) => p.state === 'sent').length;
   if (!confirm(`Se ${queue.length === 1 ? 'enviará 1 email' : `enviarán ${queue.length} emails`}.${again ? ` ${again === 1 ? 'Uno ya tenía' : `${again} ya tenían`} una invitación. Si fue por email, ese enlace dejará de valer; el de WhatsApp sigue sirviendo.` : ''} ¿Enviar?`)) return;
+  $('#later').hidden = true;
   busy = true; for (const s of ['#send', '#close', '#prev', '#next']) $(s).disabled = true;
   let ok = 0, had = 0, stop = ''; const bad = [];
   for (const p of queue) {
