@@ -8,7 +8,9 @@ import { ensureMembers } from '../functions/_lib/members.js';
 import { setGoogle } from '../functions/_lib/cuentas-google.js';
 import { schema } from '../functions/_lib/push.js';
 import { ensureReferences } from '../functions/_lib/references.js';
-import { forgetToken, fotosOnDelete } from '../functions/_lib/fotos.js';
+import { linkBrowser } from '../functions/_lib/accounts.js';
+import { pendingWork } from '../functions/_lib/digest.js';
+import { forgetToken, fotosDePropuesta, fotosOnDelete } from '../functions/_lib/fotos.js';
 import { olvidar } from '../functions/_lib/google-socios.js';
 import { CTX, fechaExif, paraVisor, reducir, siguiente } from '../public/js/fotos-modelo.js';
 
@@ -155,4 +157,19 @@ test('el equipo ve las últimas publicadas, sin las privadas ni las de prueba', 
   const { go, club, subir } = await sitio(t); await club();
   for (const x of [{}, { vis: 'no' }, { ctx: 'prueba' }]) await (await subir('ana', x)).fin();
   const u = (await go('equipo', 'edu')).j.ultimas; assert.equal(u.length, 1); assert.equal(u[0].ctx, 'tramo:x');
+});
+test('fotos de una ruta propuesta: no se ven hasta que la ruta entra en la guía', async (t) => {
+  const { go, club, subir, env } = await sitio(t); await club(); await (await subir('ana', { ctx: 'propuesta:12' })).fin();
+  assert.equal((await go('?ctx=propuesta:12')).s, 404); assert.equal((await go('?ctx=tramo:nuevo')).j.fotos.length, 0);
+  await fotosDePropuesta(env.DB, 12, 'nuevo'); assert.equal((await go('?ctx=tramo:nuevo')).j.fotos.length, 1);
+});
+test('lo subido sin cuenta pasa a la cuenta al unirlo, y lo pendiente sale en el resumen diario', async (t) => {
+  const { go, subir, env } = await sitio(t); await (await subir('')).fin();
+  assert.equal((await pendingWork(env.DB)).find((x) => x.table === 'fotos').n, 1);
+  assert.equal((await go('mias', 'leo')).j.fotos.length, 0); await linkBrowser(env.DB, 'leo', CID); assert.equal((await go('mias', 'leo')).j.fotos.length, 1);
+});
+test('en un descenso anónimo, la foto tampoco lleva nombre', async (t) => {
+  const { subir, sql, club } = await sitio(t); await club();
+  for (const firma of ['', 'Ana R.', undefined]) await (await subir('ana', { firma })).fin();
+  assert.deepEqual(sql.prepare('SELECT autor FROM fotos ORDER BY rowid').all().map((x) => x.autor), ['', 'Ana R.', 'ana']);
 });

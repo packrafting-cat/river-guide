@@ -11,7 +11,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": false
     },
     "siurana-panta-de-siurana": {
@@ -1494,7 +1494,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "herault-tramo-superior-de-ganges-hasta-st-etienne-de-issenssac": {
       "gps": true,
@@ -1597,8 +1597,8 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
-      "ranges": false
+      "gauge": true,
+      "ranges": true
     },
     "sil-sobradelo-o-barco-de-valdeorras": {
       "gps": true,
@@ -4197,7 +4197,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": false
     },
     "gandara-tramo-1": {
@@ -4276,7 +4276,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "ebro-hoces-del-alto-ebro-y-rudron": {
       "gps": false,
@@ -4288,8 +4288,8 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
-      "ranges": false
+      "gauge": true,
+      "ranges": true
     },
     "ebro-desfiladero-de-los-hocinos": {
       "gps": false,
@@ -4418,7 +4418,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": false
     },
     "cares-t2-bajo-cares": {
@@ -4431,7 +4431,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": false
     },
     "cares-t3-cares-hasta-el-mar": {
@@ -4444,7 +4444,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": false
     },
     "sor-t0-rego-de-santar": {
@@ -5848,7 +5848,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": false
     },
     "aude-t1-escouloubre-usson": {
@@ -7396,7 +7396,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "tormes-el-barco-de-avila-puente-congosto": {
       "gps": false,
@@ -9814,7 +9814,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     }
   }
 }

@@ -1,9 +1,11 @@
 /** Fotos subidas desde la guía: reglas comunes al navegador y al servidor. */
 export const TIPOS = ['image/jpeg', 'image/png', 'image/webp'];
-export const MAX_ORIGINAL = 60e6, MAX_WEB = 5e6, LADO = 2560;
+export const MAX_ORIGINAL = 60e6, MAX_WEB = 9e6, LADO = 2560;
+/** Las del calendario se imprimen en A3: a página entera, 300 puntos por pulgada son 3.580 px. */
+export const LADO_CAL = 4000;
 export const DRIVE_ID = /^[\w-]{20,100}$/;
-/** A qué va la foto. «prueba» solo se usa en /admin/galeria/. */
-export const CTX = /^(?:prueba|calendario|(?:tramo|rio|descenso|persona):[\w./-]{1,120})$/;
+/** A qué va la foto. «prueba» solo se usa en /admin/galeria/; «propuesta» pasa a «tramo» cuando la ruta entra en la guía. */
+export const CTX = /^(?:prueba|calendario|(?:tramo|rio|descenso|persona|propuesta):[\w./-]{1,120})$/;
 
 /** Fecha en que se hizo, de los datos EXIF de un JPEG (hora de la cámara, guardada como UTC), o null. b: los primeros bytes. */
 export function fechaExif(b) {

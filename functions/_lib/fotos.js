@@ -12,7 +12,7 @@ import { accountId } from './accounts.js';
 import { googleOf } from './cuentas-google.js';
 import { open, seal } from './emails.js';
 import { LLAVE_TABLE, delegada, tokenSocio } from './google-socios.js';
-import { CTX, DRIVE_ID, MAX_ORIGINAL, MAX_WEB, TIPOS } from '../../public/js/fotos-modelo.js';
+import { CTX, DRIVE_ID, LADO_CAL, MAX_ORIGINAL, MAX_WEB, TIPOS, reducir } from '../../public/js/fotos-modelo.js';
 
 const OAUTH = 'https://oauth2.googleapis.com/token', API = 'https://www.googleapis.com/drive/v3', UP = 'https://www.googleapis.com/upload/drive/v3';
 const DAY = 86400e3;
@@ -36,7 +36,7 @@ export async function ensureFotos(db) {
   ready.add(db);
 }
 /** Al borrar la cuenta: fuera las privadas; las públicas se quedan sin nombre. Los archivos del Drive del socio son suyos y no se tocan. */
-export const fotosOnDelete = ["DELETE FROM fotos WHERE quien = ? AND (vis = 'no' OR estado <> 'ok')", "UPDATE fotos SET quien = NULL, autor = '', ip = '' WHERE quien = ?"];
+export const fotosOnDelete = ["DELETE FROM fotos WHERE quien = ? AND (vis = 'no' OR estado <> 'ok' OR ctx = 'calendario')", "UPDATE fotos SET quien = NULL, autor = '', ip = '' WHERE quien = ?"];
 
 // ------------------------------------------------------------------ cuentas de Google: la de la guía («app») y la de cada socio («u:…»)
 async function oauth(env, body) {
@@ -169,7 +169,7 @@ export async function abrir(db, env, { quien, who, ip, origin, club }, b) {
   const id = random(12), ext = b.type.split('/')[1].replace('jpeg', 'jpg'), fecha = f.t ? iso(f.t).slice(0, 10) : 'sin-fecha';
   const base = `${fecha}_${b.ctx.replace(/[^\w-]+/g, '_').slice(0, 80)}_${id.slice(0, 6)}`;
   const [orig, copia] = await Promise.all([sesion(k.token, origin, k.folder, { name: `${base}.${ext}`, type: b.type, size, id, parte: 'o' }), sesion(k.token, origin, k.webfolder, { name: `${base}_web.jpg`, type: 'image/jpeg', size: web, id, parte: 'w' })]);
-  await insertar(db, { ...f, id, quien, casa, ctx: b.ctx, estado: 'subiendo', autor: who?.name || plain(b.autor, 60), ip: who?.id ? '' : ip, bytes: size + web }).run();
+  await insertar(db, { ...f, id, quien, casa, ctx: b.ctx, estado: 'subiendo', autor: typeof b.firma === 'string' ? plain(b.firma, 60) : who?.name || '', ip: who?.id ? '' : ip, bytes: size + web }).run();
   return { id, orig, web: copia };
 }
 /** Los dos archivos han llegado: se comprueba con Google que son los de esta foto antes de darla por buena. */
@@ -197,11 +197,29 @@ async function compartir(token, file, si) {
   if (!r.ok && r.status !== 404) throw new Error(`permiso ${r.status}`);
 }
 
+/** La ruta propuesta ya está en la guía: sus fotos pasan a la ficha del tramo. */
+export const fotosDePropuesta = (db, id, sid) => db.prepare('UPDATE fotos SET ctx = ? WHERE ctx = ?').bind(`tramo:${sid}`, `propuesta:${id}`).run().catch(() => {}); // sin tabla, no hay fotos
+
+/** Las que un socio acaba de subir para el calendario, tal como las guarda cal_fotos. La copia tiene como mucho LADO_CAL de lado. */
+export async function paraCalendario(db, quien, ids) {
+  const l = (Array.isArray(ids) ? ids : []).filter((x) => typeof x === 'string').slice(0, 50);
+  const f = await Promise.all(l.map((id) => db.prepare("SELECT * FROM fotos WHERE id = ? AND quien = ? AND ctx = 'calendario' AND estado = 'ok'").bind(id, quien).first()));
+  // La cámara solo da segundos: sin el milisegundo de más, dos de una ráfaga parecerían la misma.
+  return f.filter(Boolean).map((x, i) => { const [w, h] = reducir(x.w, x.h, LADO_CAL); return { src: src(x.web), w, h, t: x.t && x.t + i }; });
+}
+/** Retirada del calendario: deja de estar compartida, pero sigue en el Drive de quien la subió. Si es de un álbum, no hay nada que hacer. */
+export async function dejarDeCompartir(db, env, quien, dir) {
+  const web = dir.split('/d/')[1], f = web && await db.prepare("SELECT * FROM fotos WHERE web = ? AND quien = ? AND ctx = 'calendario'").bind(web, quien).first();
+  if (!f) return;
+  await db.prepare("UPDATE fotos SET estado = 'no' WHERE id = ?").bind(f.id).run();
+  const token = await deFoto(db, env, f); if (token) await compartir(token, f.web, false);
+}
+
 // ------------------------------------------------------------------ ver, cambiar y quitar
 const src = (web) => `https://lh3.googleusercontent.com/d/${web}`;
 const vista = (f) => ({ id: f.id, src: src(f.web), w: f.w, h: f.h, t: f.t, pie: f.pie, autor: f.autor });
 export async function publicas(db, ctx) {
-  if (!CTX.test(ctx || '')) return no('no encontrado', 404);
+  if (!CTX.test(ctx || '') || /^(?:propuesta:|calendario$)/.test(ctx)) return no('no encontrado', 404);
   return { fotos: (await db.prepare("SELECT * FROM fotos WHERE ctx = ? AND estado = 'ok' AND vis = 'si' ORDER BY COALESCE(t, 0) DESC, created DESC LIMIT 300").bind(ctx).all()).results.map(vista) };
 }
 const propia = (f) => ({ ...vista(f), src: f.vis === 'si' && f.estado === 'ok' ? src(f.web) : `/api/fotos/ver/${f.id}`, ctx: f.ctx, casa: f.casa, vis: f.vis, estado: f.estado });
@@ -211,7 +229,7 @@ const mia = (db, id, quien) => db.prepare("SELECT * FROM fotos WHERE id = ? AND 
 export async function cambiar(db, env, { quien, who, socio }, id, b) {
   const f = await mia(db, id, quien);
   if (!f) return no('Esta foto ya no está.', 404);
-  const vis = ['si', 'no'].includes(b.vis) ? b.vis : f.vis, pie = b.pie === undefined ? f.pie : plain(b.pie, 200);
+  const vis = ['si', 'no'].includes(b.vis) && f.ctx !== 'calendario' ? b.vis : f.vis, pie = b.pie === undefined ? f.pie : plain(b.pie, 200);
   // Al esconderla, primero deja de salir en la guía y después se quita el enlace; al enseñarla, al revés.
   // Una privada del Drive de la guía no la ha revisado nadie: al hacerla pública, pasa por el equipo.
   const estado = f.casa === 'app' && f.vis === 'no' && vis === 'si' && !socio && !(who && who.role !== 'user') ? 'rev' : f.estado;
@@ -230,7 +248,7 @@ export async function quitar(db, env, quien, id) {
   if (!f) return no('Esta foto ya no está.', 404);
   await db.prepare('DELETE FROM fotos WHERE id = ?').bind(id).run();
   await papelera(db, env, f);
-  return { ok: true };
+  return { ok: true, ...(f.ctx === 'calendario' ? { calendario: src(f.web) } : {}) };
 }
 async function papelera(db, env, f) {
   const token = await deFoto(db, env, f);
@@ -246,7 +264,7 @@ export async function ver(db, env, id, { quien, equipo }) {
   return r?.ok ? new Response(r.body, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'private, max-age=3600', 'x-content-type-options': 'nosniff' } }) : null;
 }
 /** Para el equipo: las que esperan revisión y las últimas publicadas, por si hay que retirar alguna. */
-export const pendientes = async (db) => ({ ultimas: (await db.prepare("SELECT * FROM fotos WHERE estado = 'ok' AND vis = 'si' AND ctx <> 'prueba' ORDER BY created DESC LIMIT 60").all()).results.map((f) => ({ ...vista(f), ctx: f.ctx })), fotos: (await db.prepare("SELECT * FROM fotos WHERE estado = 'rev' AND vis = 'si' ORDER BY created LIMIT 200").all()).results.map((f) => ({ ...vista(f), src: `/api/fotos/ver/${f.id}`, ctx: f.ctx })) });
+export const pendientes = async (db) => ({ ultimas: (await db.prepare("SELECT * FROM fotos WHERE estado = 'ok' AND vis = 'si' AND ctx NOT IN ('prueba', 'calendario') ORDER BY created DESC LIMIT 60").all()).results.map((f) => ({ ...vista(f), ctx: f.ctx })), fotos: (await db.prepare("SELECT * FROM fotos WHERE estado = 'rev' AND vis = 'si' ORDER BY created LIMIT 200").all()).results.map((f) => ({ ...vista(f), src: `/api/fotos/ver/${f.id}`, ctx: f.ctx })) });
 export async function revisar(db, env, id, si) {
   const f = await db.prepare("SELECT * FROM fotos WHERE id = ? AND estado = 'rev'").bind(id).first();
   if (!f) return no('Esta foto ya está revisada.', 404);

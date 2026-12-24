@@ -61,7 +61,24 @@
     "sheet": "Rutas",
     "row": 481
   },
-  "flow": null,
+  "flow": {
+    "gauge": "Ebro en Arroyo: desde 15 m³/s; el Rudrón puede sumar agua. El rápido de clase 4 se pone potente por encima de 30 (Al sur del Pirineo, 2013)",
+    "gaugeUrl": null,
+    "min": "15",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 15,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPf7xqBHiCuJqbk6r0ZgzsM6X13-SxeU_k32zUgRW0wLlvR5CX8HZ2iqmptgtzLghyQO8xA8vQk4yLuS0I3FZzaf31j_Xt_Z_Qn00r1b73dAwTl-CHEhD1i64AnboUbzzkbpHELLnhdlX1dhutKUQ1guA=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPf7xqBHiCuJqbk6r0ZgzsM6X13-SxeU_k32zUgRW0wLlvR5CX8HZ2iqmptgtzLghyQO8xA8vQk4yLuS0I3FZzaf31j_Xt_Z_Qn00r1b73dAwTl-CHEhD1i64AnboUbzzkbpHELLnhdlX1dhutKUQ1guA=w2400-h2400-no-gm",

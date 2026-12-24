@@ -838,7 +838,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
     path: 'mi', title: 'Mi River Guide', desc: 'Tus favoritos, los tramos que sigues y tus aportaciones a la comunidad de The River Guide.',
     h1: 'Mi River Guide', lead: 'Tus favoritos, los tramos que sigues y todo lo que has aportado a la comunidad desde este navegador.', tabs: 'mi',
     body: '<div id="mi"><p class="loading">Cargando…</p></div>', script: '/js/mi.js?v=17',
-  }), pic(5)).replace('</head>', '  <link rel="stylesheet" href="/css/companeros.css?v=2">\n  <link rel="stylesheet" href="/css/mi.css?v=9">\n  <link rel="stylesheet" href="/css/fotos.css?v=4">\n</head>'))) n++;
+  }), pic(5)).replace('</head>', '  <link rel="stylesheet" href="/css/companeros.css?v=2">\n  <link rel="stylesheet" href="/css/mi.css?v=9">\n  <link rel="stylesheet" href="/css/fotos.css?v=5">\n</head>'))) n++;
   const expFile = path.join(publicDir, 'data', 'expediciones.json');
   const exps = await readFile(expFile, 'utf8').then(JSON.parse).catch(() => null);
   // Calendario al que suscribirse desde iPhone, Mac, Outlook… (los mismos eventos que /calendario/).
@@ -862,7 +862,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'proponer', 'index.html'), withPic(shellPage(tPr, site, {
     path: 'proponer', title: 'Aporta un descenso o un tramo', desc: 'Añade un descenso a un tramo de la guía o da de alta un tramo nuevo, con o sin GPX. Lo revisamos y lo publicamos en The River Guide.',
     h1: 'Aporta un descenso o un tramo', lead: 'Apunta un día de río en un tramo que ya está en la guía, o da de alta uno nuevo. Lo revisamos antes de publicarlo.',
-    body: '<div id="proponer"><p class="loading">Cargando…</p></div>', script: '/js/proponer.js?v=16',
+    body: '<div id="proponer"><p class="loading">Cargando…</p></div>', script: '/js/proponer.js?v=17',
   }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/propuesta.css?v=12">\n  <link rel="stylesheet" href="/css/app.css')
     .replace('<script type="module" src="/js/proponer.js', '<script src="/vendor/leaflet/leaflet.js"></script>\n  <script type="module" src="/js/proponer.js'), pic(10)))) n++;
   // Mejorar una ficha publicada (editor en sitio; se valida en /admin/propuestas/).

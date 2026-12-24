@@ -13,6 +13,7 @@
  */
 import { FRESH_SECONDS, allowed, deny, now, sameOrigin, whoami } from '../../_lib/auth.js';
 import { identity } from '../../_lib/accounts.js';
+import { retirarSrc } from '../../_lib/cal-fotos.js';
 import { googleOf } from '../../_lib/cuentas-google.js';
 import { activar, crearLlave, delegada, estadoLlave, olvidar, tokenSocio } from '../../_lib/google-socios.js';
 import { isMember } from '../../_lib/references.js';
@@ -87,7 +88,7 @@ export async function onRequest({ request, env, params }) {
     }
     if (m === 'POST' && que === 'subir') return dar(id ? await cerrar(db, env, { quien, who, socio }, id, b) : await abrir(db, env, { quien, who, ip: await ipOf(request), origin: url.origin, club: await conectado(db, quien, await google()) }, b));
     if (m === 'PUT' && que && !id) return dar(await cambiar(db, env, { quien, who, socio }, que, b));
-    if (m === 'DELETE' && que && !id) return dar(await quitar(db, env, quien, que));
+    if (m === 'DELETE' && que && !id) { const r = await quitar(db, env, quien, que); if (r.calendario && who?.id) await retirarSrc(db, who.id, r.calendario); return dar(r.error ? r : { ok: true }); }
     return json({ error: 'no encontrado' }, 404);
   } catch (e) {
     console.error('fotos:', e?.message);

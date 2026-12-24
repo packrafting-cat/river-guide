@@ -4,7 +4,7 @@
  */
 import { accountId } from './accounts.js';
 import { record } from './avisos.js';
-import { saveMessage, schema } from './push.js';
+import { notifyAdmins, saveMessage, schema } from './push.js';
 import { LH3, esAlbum, faltas, leerPagina, visibles } from '../../public/admin/calendario/paginas.js';
 import { MAX, MESES, TIPOS, mesDe, talla, texto } from '../../public/js/calendario-fotos-modelo.js';
 
@@ -87,7 +87,15 @@ export async function retirar(db, uid, id) {
   const f = await db.prepare('DELETE FROM cal_fotos WHERE id = ? AND uid = ? RETURNING src').bind(id, uid).first();
   if (!f) return { error: 'Esta foto ya no está.', status: 404 };
   await db.batch(['cal_votos', 'cal_pies'].map((t) => db.prepare(`DELETE FROM ${t} WHERE foto = ?`).bind(id)));
-  return { ok: true, fuera: await quitarDeAcabados(db, f.src) };
+  const fuera = await quitarDeAcabados(db, f.src);
+  if (fuera.length) await notifyAdmins(db, { title: '📅 Hay que cambiar una foto del calendario', body: `Han retirado una foto de ${fuera.map((t) => TIPOS[t]).join(' y ')}. Los socios no lo ven hasta que la cambiéis y lo deis por acabado.`, url: '/admin/calendario/' }).catch(() => {});
+  return { ok: true, src: f.src };
+}
+/** La ha borrado desde «Mis fotos»: también deja de ser candidata. */
+export async function retirarSrc(db, uid, src) {
+  await ensureCalFotos(db);
+  const f = await db.prepare('SELECT id FROM cal_fotos WHERE src = ? AND uid = ?').bind(src, uid).first();
+  if (f) await retirar(db, uid, f.id);
 }
 export async function guardarPedido(db, uid, p) {
   const r = await db.prepare(`INSERT INTO cal_pedidos (uid, paisajes, packrafters, entrega, encuentro, updated) VALUES (?1, ?2, ?3, ?4, ?5, ?6)

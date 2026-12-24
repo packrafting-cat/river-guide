@@ -7,6 +7,7 @@ import { onRequest } from '../functions/api/flow/[[path]].js';
 import { GOTA, gotaFetch, gotaRows } from '../functions/_lib/flow-gota.js';
 import { gaugeStations } from './gauges.mjs';
 import { parseDaily } from './anuario-aforos-historico.mjs';
+import { build, parseSai } from './sai-cantabrico-historico.mjs';
 import { mountFlow } from '../public/js/flow-live.js';
 
 const HOUR = 36e5, T = Math.floor(Date.now() / 6e5) * 6e5;
@@ -64,6 +65,28 @@ test('el Anuario: fechas, huecos, repetidos y estaciones ajenas', async () => {
   const st = await parseDaily(['indroea;fecha;altura;caudal', '8018;02/01/1950;0.1;3.5', '8018;01/01/1950;0.1;3', '8018;03/01/1950;0.1;', '8018;02/01/1950;0.1;4', '9999;01/01/1950;1;1'], [8018]);
   assert.deepEqual(st.get('8018').map((r) => r.slice(0, 2)), [[19500101, 3], [19500102, 4]]);
   await assert.rejects(parseDaily(['a;b;c;d'], [8018]), /cabecera/);
+});
+test('SAI Cantábrico: suma el día que falta, manda el Anuario y las que no tienen caudal guardan el nivel', () => {
+  const st = parseSai('### 1293_caudal_medio_diario.csv\nValor;Fecha\n9;2022-09-28\n5;2022-09-30\n6;2024-02-28\n7;2026-12-23\n### 1298_nivel_medio_diario.csv\nValor;Fecha\n0.5;2023-12-31\n');
+  const old = { credit: 'Anuario de Aforos · © M', days: [[20220929, 1, null, null, null, null, null], [20220930, 2, null, null, null, null, null]] };
+  const j = build(old, st['1293'], 20261223);
+  assert.deepEqual(j.days.map((r) => r.slice(0, 2)), [[20220929, 1], [20220930, 2], [20221001, 5], [20240229, 6]]);
+  assert.deepEqual([j.anuario, j.until], [20220930, 20240229]);
+  assert.deepEqual(build(j, st['1293'], 20261223), j); // repetirlo no cambia nada
+  assert.deepEqual(build(null, st['1298'], 20261223).days, [[20240101, null, null, null, 0.5, null, null]]);
+  assert.throws(() => parseSai('### otra.csv'), /bloque/);
+});
+test('Cantábrico con los datos del repositorio: sin hueco hasta hoy, y nivel donde no hay caudal', async () => {
+  const e = env();
+  await withFetch(gota, async () => {
+    const x = await call('saih-cantabrico/1293?days=all', e);
+    assert.equal(x.daily.credit, 'Anuario de Aforos, MITECO, y SAI Cantábrico');
+    assert.ok(x.stats.q.days > 5800);
+    const l = await call('saih-cantabrico/1298?days=all', e);
+    assert.equal(l.daily.credit, 'SAI Cantábrico');
+    assert.ok(l.stats.h.days > 2700);
+    assert.ok((await call('day?t=sella-los-beyos-arrudo&d=2024-12-09', e)).readings[0].q.v > 50);
+  });
 });
 
 function env() {

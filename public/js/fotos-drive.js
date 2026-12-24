@@ -2,7 +2,7 @@
  * Lo que el navegador hace con Google: abrir una vez la ventana del permiso y mandar los archivos.
  * El permiso (drive.file) solo deja ver y tocar lo que se ha subido con la guía, no el resto del Drive.
  */
-import { siguiente } from './fotos-modelo.js?v=1';
+import { siguiente } from './fotos-modelo.js?v=3';
 
 const SCOPE = 'https://www.googleapis.com/auth/drive.file';
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));

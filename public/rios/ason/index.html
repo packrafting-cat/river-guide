@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/tramo.css?v=24">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -72,7 +72,7 @@
     </div></section>
     <div class="wrap idx">
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#tramos">Tramos</a><a href="#mapa">Mapa</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#tramos">Tramos</a><a href="#mapa">Mapa</a><a href="#caudal">Caudal ahora</a><a href="#fuentes">Fuentes y medidores</a></nav>
       <dl class="facts tr-facts rio-stats"><div><dt>Tramos</dt><dd>2</dd></div><div><dt>Kilómetros</dt><dd><span data-km="14">14 km</span><small>suma de los tramos</small></dd></div><div><dt>Dificultad</dt><dd>Clase II a III</dd></div></dl>
       
 
@@ -86,7 +86,10 @@
         <p class="note">Cada tramo con el color de su clase: línea continua, track GPS o cauce; discontinua, solo embarque y desembarque. Toca un tramo para abrir su ficha.</p>
       </section>
 
-      
+      <section id="caudal" class="tr-block"><h2>Caudal ahora</h2>
+        <p class="note">Estado de navegación según el medidor propio y su rango. Las referencias orientativas solo muestran lecturas, sin valorar la navegación.</p>
+        <ul class="rio-flow"><li><a class="rio-flow-name" href="/rios/ason/vegacorredor-gibaja/"><i class="gb gr-2">II (3)</i>Vegacorredor – Gibaja</a><div data-rio-flow="0"></div></li></ul>
+      </section>
 
       
 
@@ -94,14 +97,19 @@
 
       
 
-      
+      <section id="fuentes" class="tr-block"><h2>Fuentes y medidores</h2>
+        
+        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://visor.saichcantabrico.es/#estacion=1201" target="_blank" rel="noopener">Ramales ↗</a><small>SAI Cantábrico · con gráfica en la ficha · 1 tramo con medidor propio</small></li></ul>
+        <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
+      </section>
 
       
 
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Asón","map":[{"id":"ason-casas-de-ason-arredondo","n":"Casas de Asón – Arredondo","p":"/rios/ason/casas-de-ason-arredondo/","g":"III (4)","c":"#2378c8","s":[43.23863,-3.60647],"e":[43.27101,-3.59848],"t":true,"k":5.5},{"id":"ason-vegacorredor-gibaja","n":"Vegacorredor – Gibaja","p":"/rios/ason/vegacorredor-gibaja/","g":"II (3)","c":"#2f9e5b","s":[43.26511,-3.48454],"e":[43.28239,-3.43551],"t":false,"k":8.5}],"flow":[]}</script>
+  <script type="application/json" id="rio-data">{"river":"Asón","map":[{"id":"ason-casas-de-ason-arredondo","n":"Casas de Asón – Arredondo","p":"/rios/ason/casas-de-ason-arredondo/","g":"III (4)","c":"#2378c8","s":[43.23863,-3.60647],"e":[43.27101,-3.59848],"t":true,"k":5.5},{"id":"ason-vegacorredor-gibaja","n":"Vegacorredor – Gibaja","p":"/rios/ason/vegacorredor-gibaja/","g":"II (3)","c":"#2f9e5b","s":[43.26511,-3.48454],"e":[43.28239,-3.43551],"t":true,"k":8.5}],"flow":[{"id":"ason-vegacorredor-gibaja","kind":"river","grade":"II (3)","flow":{"gauge":"Asón en Ampuero (Q105): entre 2,50 y 3,00 m","gaugeUrl":"https://visor.saichcantabrico.es/#estacion=1201","min":null,"good":null,"max":null,"units":null,"station":{"src":"saih-cantabrico","id":"1201","api":true},"stations":[{"src":"saih-cantabrico","id":"1201","api":true,"name":"SAI Cantábrico","url":"https://visor.saichcantabrico.es/#estacion=1201","label":"Ramales"}]},"links":null}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">

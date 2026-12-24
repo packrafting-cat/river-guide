@@ -176,6 +176,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:17:13.791Z"
  },
+ "alberche-venta-rasquilla-puente-de-navalosa": {
+  "key": "dc6cca9d2e67",
+  "status": "ok",
+  "km": 9.43,
+  "matched": true,
+  "at": "2026-12-24T18:06:20.343Z"
+ },
  "allier-p1-allier-superieur": {
   "key": "21b8221803ca",
   "status": "ok",
@@ -509,6 +516,13 @@
   "km": 4.17,
   "matched": true,
   "at": "2026-12-24T17:30:05.026Z"
+ },
+ "ason-vegacorredor-gibaja": {
+  "key": "2bfa3c8127da",
+  "status": "ok",
+  "km": 7.04,
+  "matched": true,
+  "at": "2026-12-24T18:07:17.412Z"
  },
  "aude-puicheric-tourozelle": {
   "key": "7cec6c6737a8",
@@ -1254,6 +1268,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:14:59.102Z"
+ },
+ "deva-desfiladero-de-la-hermida": {
+  "key": "360cdae6d7a0",
+  "status": "ok",
+  "km": 5.51,
+  "matched": true,
+  "at": "2026-12-24T18:07:23.151Z"
  },
  "deza-de-cernadela-al-puente-de-forjados-brey-s-l-tramo-interesante-del-bajo-deza": {
   "key": "33277ef79498",
@@ -2463,8 +2484,8 @@
   "key": "aea11054da9d",
   "status": "fail",
   "error": "el desembarque está a 1.1 km del río",
-  "tries": 1,
-  "at": "2026-12-24T16:04:49.911Z"
+  "tries": 2,
+  "at": "2026-12-24T18:06:14.628Z"
  },
  "jatate-alto-santa-rita-las-tazas": {
   "key": "dcb810ba57e2",
@@ -3111,8 +3132,8 @@
   "key": "6f1ba070a469",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 2,
-  "at": "2026-12-24T13:31:30.548Z"
+  "tries": 3,
+  "at": "2026-12-24T17:54:10.537Z"
  },
  "melloul-puente-de-hierro-catedral": {
   "key": "6f9530309c18",
@@ -4019,8 +4040,8 @@
   "key": "e1048ccbd8c6",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 2,
-  "at": "2026-12-24T13:32:16.087Z"
+  "tries": 3,
+  "at": "2026-12-24T18:05:19.145Z"
  },
  "santo-domingo-canones-bajos": {
   "key": "1e99c3762e10",
@@ -4706,8 +4727,8 @@
   "key": "5f85eb27b745",
   "status": "fail",
   "error": "el embarque está a 0.7 km del río",
-  "tries": 2,
-  "at": "2026-12-24T13:32:21.655Z"
+  "tries": 3,
+  "at": "2026-12-24T18:06:08.795Z"
  },
  "ter-bescano-girona": {
   "key": "5930991ac898",
@@ -4841,6 +4862,13 @@
   "km": 17.57,
   "matched": true,
   "at": "2026-12-24T11:52:42.055Z"
+ },
+ "tormes-navamediana-puente-de-bohoyo": {
+  "key": "0e0f55e5ac11",
+  "status": "ok",
+  "km": 3.39,
+  "matched": true,
+  "at": "2026-12-24T18:07:11.710Z"
  },
  "tormes-puente-del-duque-puente-de-navalperal": {
   "key": "8756b2313a4b",

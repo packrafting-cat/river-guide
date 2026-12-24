@@ -16,6 +16,7 @@ export const SECTIONS = [
   ]],
   ['Qué guardamos y para qué', [
     'Lo que envías: valoraciones, comentarios, correcciones, descensos, avisos de peligro, rutas, GPX y fotos. Sirve para mejorar la guía. Revisa que un GPX no empiece en tu casa.',
+    'Si subes fotos sin tener cuenta @packrafting.cat, se guardan en el Drive de la guía. Salen cuando el equipo las revisa, y se ve una copia sin la ubicación ni los datos de la cámara. Los originales no se comparten.',
     'Tu nombre o alias, si lo escribes. Si aportas una ruta nueva, sale como autor en su ficha. En los demás agradecimientos solo sale si marcas la casilla.',
     'Las preguntas que te hace el equipo sobre una ruta que has enviado y lo que respondes. Solo las ve el equipo y se borran al cabo de un año.',
     'Tu email, si lo escribes al enviar algo. Solo lo ve el equipo y solo lo usamos para preguntarte dudas.',
@@ -65,6 +66,7 @@ export const SECTIONS = [
     'Google guarda en Drive las fotos que subes y las cuentas @packrafting.cat.',
     'Los avisos te llegan a través del servicio de tu navegador: Google, Apple, Mozilla o Microsoft.',
     'Los mapas, el tiempo, el caudal del Ebro, las fotos, los vídeos y la música vienen de otras webs: OpenStreetMap, OpenTopoMap, Esri, Open-Meteo, Windy, SAIH Ebro, Google, Wikiloc, Spotify, YouTube, WordPress, Exposure y Ghost. Al cargarlos ven tu dirección IP. Los reproductores de Spotify, los mapas de Google y los tracks de Wikiloc, que pueden usar cookies, solo se cargan si los pulsas, y el tiempo de Windy solo si lo eliges.',
+    'Si eliges otro mapa de fondo en el desplegable, lo sirve el organismo de ese país (ICGC, IGN de España y de Francia, swisstopo, basemap.at, BKG o Kartverket), que ve tu dirección IP.',
     'Las rutas validadas se guardan también en una hoja de Google. No incluye emails de cuentas.',
   ]],
   ['Por qué podemos hacerlo y cuánto tiempo', [

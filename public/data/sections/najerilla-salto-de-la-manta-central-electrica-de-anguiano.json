@@ -73,7 +73,24 @@
     "sheet": "Rutas",
     "row": 151
   },
-  "flow": null,
+  "flow": {
+    "gauge": "Najerilla en Mansilla: desde 10 m³/s; bueno, 20 (Al sur del Pirineo, 2013)",
+    "gaugeUrl": null,
+    "min": "10",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 10,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,

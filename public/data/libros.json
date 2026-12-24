@@ -814,6 +814,13 @@
         "note": "recorrido 59, p. 147"
       },
       {
+        "id": "ebro-alto-ebro",
+        "r": "Ebro",
+        "s": "Alto Ebro",
+        "page": "/rios/ebro/alto-ebro/",
+        "note": "recorrido 86, p. 193"
+      },
+      {
         "id": "ebro-hoces-del-alto-ebro-y-rudron",
         "r": "Ebro",
         "s": "Hoces del Alto Ebro y Rudrón",
@@ -882,6 +889,13 @@
         "s": "Tramo dos aguas 8km",
         "page": "/rios/jucar/tramo-dos-aguas-8km/",
         "note": "recorrido 238, p. 368"
+      },
+      {
+        "id": "mijares-clasico-el-chorro-estrecho-chillapajaros",
+        "r": "Mijares",
+        "s": "Clásico- El chorro - Estrecho Chillapajaros",
+        "page": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/",
+        "note": "recorrido 236, p. 363"
       },
       {
         "id": "najerilla-salto-de-la-manta-central-electrica-de-anguiano",

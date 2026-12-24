@@ -64,6 +64,16 @@
     "good": null,
     "max": null,
     "units": null,
+    "ranges": [
+      {
+        "src": "Al sur del Pirineo",
+        "on": "q",
+        "min": 20,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ],
     "station": {
       "src": "saih-cantabrico",
       "id": "1293",
@@ -77,16 +87,6 @@
         "name": "SAI Cantábrico",
         "url": "https://visor.saichcantabrico.es/#estacion=1293",
         "label": "Pervis"
-      }
-    ],
-    "ranges": [
-      {
-        "src": "Al sur del Pirineo",
-        "on": "q",
-        "min": 20,
-        "gmin": null,
-        "gmax": null,
-        "max": null
       }
     ]
   },

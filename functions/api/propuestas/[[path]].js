@@ -21,6 +21,7 @@
  * El GPX se guarda en la tabla gpx con el id «p<número>» → /api/gpx/p<n>.gpx y .kml (público solo al aprobarla), y la
  * sincronización lo usa como track cuando la columna GPX de la hoja apunta ahí.
  */
+import { fotosDePropuesta } from '../../_lib/fotos.js';
 import { askFicha, checkRiver } from '../../_lib/ai-ficha.js';
 import { cleanCredit, creditColumn } from '../../_lib/credits.js';
 import { allowed, deny } from '../../_lib/auth.js';
@@ -413,6 +414,7 @@ export async function onRequest({ request, env, params }) {
       } catch { notification = { error: true }; }
     }
     const descent = b.status === 'imported' && previous.status !== 'imported' && !b.ours ? await queueDescent(db, previous, b.sid).catch(() => false) : false;
+    if (b.status === 'imported' && /^[a-z0-9-]{1,140}$/.test(b.sid || '')) await fotosDePropuesta(db, id, b.sid);
     if (b.status === 'imported' && /^[a-z0-9-]{1,140}$/.test(b.sid || '')) await db.prepare('UPDATE proposals SET sid = ? WHERE id = ? AND sid IS NULL').bind(b.sid, id).run();
     // En /proponer/ se avisa de que el nombre saldrá como autor de la ruta. Si después se ha quitado (''), no se vuelve a poner.
     if (b.status === 'imported' && previous.kind !== 'edit') await db.prepare('UPDATE proposals SET credit = ? WHERE id = ? AND credit IS NULL').bind(cleanCredit(previous.name), id).run();

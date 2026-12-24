@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/tramo.css?v=24">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -72,7 +72,7 @@
     </div></section>
     <div class="wrap idx">
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#tramos">Tramos</a><a href="#mapa">Mapa</a><a href="#blog">Blog</a><a href="#fuentes">Fuentes y medidores</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#tramos">Tramos</a><a href="#mapa">Mapa</a><a href="#caudal">Caudal ahora</a><a href="#blog">Blog</a><a href="#fuentes">Fuentes y medidores</a></nav>
       <dl class="facts tr-facts rio-stats"><div><dt>Tramos</dt><dd>1</dd></div><div><dt>Dificultad</dt><dd>Clase IV</dd></div></dl>
       
 
@@ -86,7 +86,10 @@
         <p class="note">Cada tramo con el color de su clase: línea continua, track GPS o cauce; discontinua, solo embarque y desembarque. Toca un tramo para abrir su ficha.</p>
       </section>
 
-      
+      <section id="caudal" class="tr-block"><h2>Caudal ahora</h2>
+        <p class="note">Estado de navegación según el medidor propio y su rango. Las referencias orientativas solo muestran lecturas, sin valorar la navegación.</p>
+        <ul class="rio-flow"><li><a class="rio-flow-name" href="/rios/ponga/de-cadenaba-a-santillan-confluencia-con-el-sella/"><i class="gb gr-4">IV</i>De Cadenaba a Santillan confluencia con el Sella</a><div data-rio-flow="0"></div></li></ul>
+      </section>
 
       
 
@@ -100,7 +103,7 @@
         <div class="links"><a class="btn" href="https://www.riverapp.net/en/river/6b229fd9b4c1f3fc579e3765" target="_blank" rel="noopener"><img class="src-ico" src="/img/fuentes/riverapp.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">RiverApp · río</a></div>
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/trailcode.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">The Trail Code</th><th><img class="src-ico" src="/img/fuentes/kayaking-spain.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Kayaking Spain</th></tr></thead>
           <tbody><tr><td><a href="/rios/ponga/de-cadenaba-a-santillan-confluencia-con-el-sella/">De Cadenaba a Santillan confluencia con el Sella</a></td><td><a href="https://thetrailcode.com/rios/ponga/cadenaba-a-la-confluencia-con-el-sella" target="_blank" rel="noopener" title="The Trail Code · De Cadenaba a Santillan confluencia con el Sella">↗</a></td><td><a href="https://www.kayakingspain.com/noticias/rio-ponga-cadenaba-santillan" target="_blank" rel="noopener" title="Kayaking Spain · De Cadenaba a Santillan confluencia con el Sella">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://visor.saichcantabrico.es/#estacion=1298" target="_blank" rel="noopener">Santillán ↗</a><small>SAI Cantábrico · con gráfica en la ficha · 1 tramo con medidor propio</small></li><li><a href="https://visor.saichcantabrico.es/#estacion=1296" target="_blank" rel="noopener">Sobrefoz ↗</a><small>SAI Cantábrico · con gráfica en la ficha · 1 tramo con medidor propio</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -109,7 +112,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Ponga","map":[{"id":"ponga-de-cadenaba-a-santillan-confluencia-con-el-sella","n":"De Cadenaba a Santillan confluencia con el Sella","p":"/rios/ponga/de-cadenaba-a-santillan-confluencia-con-el-sella/","g":"IV","c":"#e0671f","s":[43.20257,-5.186991],"e":[43.274459,-5.142972],"t":true,"k":null}],"flow":[]}</script>
+  <script type="application/json" id="rio-data">{"river":"Ponga","map":[{"id":"ponga-de-cadenaba-a-santillan-confluencia-con-el-sella","n":"De Cadenaba a Santillan confluencia con el Sella","p":"/rios/ponga/de-cadenaba-a-santillan-confluencia-con-el-sella/","g":"IV","c":"#e0671f","s":[43.20257,-5.186991],"e":[43.274459,-5.142972],"t":true,"k":null}],"flow":[{"id":"ponga-de-cadenaba-a-santillan-confluencia-con-el-sella","kind":"river","grade":"IV","flow":{"gauge":null,"gaugeUrl":"https://visor.saichcantabrico.es/#estacion=1298","min":null,"good":null,"max":null,"units":null,"station":{"src":"saih-cantabrico","id":"1298","api":true},"stations":[{"src":"saih-cantabrico","id":"1298","api":true,"name":"SAI Cantábrico","url":"https://visor.saichcantabrico.es/#estacion=1298","label":"Santillán"},{"src":"saih-cantabrico","id":"1296","api":true,"name":"SAI Cantábrico","url":"https://visor.saichcantabrico.es/#estacion=1296","label":"Sobrefoz"}]},"links":null}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">

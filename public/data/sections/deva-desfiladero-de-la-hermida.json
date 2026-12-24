@@ -58,12 +58,22 @@
     "row": 1260
   },
   "flow": {
-    "gauge": "Deva en Puente Llés: mínimo 0,50 m; muy bueno, 0,80–1,20 m",
+    "gauge": "Deva en Puente Llés: mínimo 0,50 m; muy bueno, 0,80–1,20 m (en caudal, unos 7,5 y 17–34 m³/s)",
     "gaugeUrl": "https://visor.saichcantabrico.es/#estacion=1268",
-    "min": null,
+    "min": "7,5",
     "good": null,
     "max": null,
     "units": null,
+    "ranges": [
+      {
+        "src": "Al sur del Pirineo",
+        "on": "q",
+        "min": 7.5,
+        "gmin": 17,
+        "gmax": 34,
+        "max": null
+      }
+    ],
     "station": {
       "src": "saih-cantabrico",
       "id": "1268",
@@ -90,7 +100,10 @@
   "videos": null,
   "links": {},
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 5.51,
+    "matched": true
+  },
   "page": "/rios/deva/desfiladero-de-la-hermida/",
   "engagement": null,
   "split": null,
