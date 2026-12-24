@@ -1865,4 +1865,12 @@ export default [
   ["Austria · foto aérea", "Austria · aerial photo", "Àustria · foto aèria", "Autriche · photo aérienne", "Austria · foto aerea"],
   ["Alemania · basemap.de", "Germany · basemap.de", "Alemanya · basemap.de", "Allemagne · basemap.de", "Germania · basemap.de"],
   ["Noruega · Kartverket", "Norway · Kartverket", "Noruega · Kartverket", "Norvège · Kartverket", "Norvegia · Kartverket"],
+  ["Se ven en la guía. Los originales se guardan en tu Drive del club, sin compartir.", "They are shown in the guide. The originals are kept in your club Drive, unshared.", "Es veuen a la guia. Els originals es guarden al teu Drive del club, sense compartir.", "Elles sont visibles dans le guide. Les originaux restent dans votre Drive du club, sans partage.", "Si vedono nella guida. Gli originali restano nel tuo Drive del club, senza condividerli."],
+  ["Has llenado tu espacio para fotos. Quita alguna en «Mi guía» o escríbenos.", "Your photo space is full. Remove some in “My guide” or write to us.", "Has omplert el teu espai per a fotos. Treu-ne alguna a «La meva guia» o escriu-nos.", "Votre espace photo est plein. Retirez-en dans « Mon guide » ou écrivez-nous.", "Hai riempito il tuo spazio per le foto. Togline qualcuna in «La mia guida» o scrivici."],
+  ["Fotos de los socios", "Members' photos", "Fotos dels socis", "Photos des membres", "Foto dei soci"],
+  ["Mis fotos", "My photos", "Les meves fotos", "Mes photos", "Le mie foto"],
+  ["📷 Mis fotos", "📷 My photos", "📷 Les meves fotos", "📷 Mes photos", "📷 Le mie foto"],
+  ["Todavía no has subido ninguna. Entra en la ficha de un tramo y pulsa «Añadir fotos».", "You have not uploaded any yet. Open a section's page and press “Add photos”.", "Encara no n'has pujat cap. Entra a la fitxa d'un tram i prem «Afegir fotos».", "Vous n'en avez pas encore envoyé. Ouvrez la page d'un tronçon et appuyez sur « Ajouter des photos ».", "Non ne hai ancora caricate. Apri la scheda di un tratto e premi «Aggiungi foto»."],
+  ["~Ocupan {x} de {y}.", "They take up {x} of {y}.", "Ocupen {x} de {y}.", "Elles occupent {x} sur {y}.", "Occupano {x} su {y}."],
+  ["Guardadas solo para ti. Están en «Mis fotos».", "Saved just for you. They are in “My photos”.", "Desades només per a tu. Són a «Les meves fotos».", "Enregistrées pour vous seul. Elles sont dans « Mes photos ».", "Salvate solo per te. Sono in «Le mie foto»."],
 ];

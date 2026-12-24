@@ -144,3 +144,15 @@ test('sin entrar en Google: la guía se identifica con su llave y actúa solo po
   const { a, fin } = await subir('ana'); assert.equal((await fin()).j.estado, 'ok'); assert.ok(web(a).publica && !orig(a).publica); assert.equal(sql.prepare('SELECT casa FROM fotos').get().casa, 'socio');
   olvidar(); sitio.roto = true; assert.equal((await go('subir', 'ana', 'POST', app())).j.code, 'club', 'si falla, se le pide a la persona');
 });
+test('espacio de cada socio: cuenta lo que sigue en la guía y avisa al llenarse', async (t) => {
+  const { go, club, subir, sql } = await sitio(t); await club();
+  const { a, fin } = await subir('ana'); await fin(); let m = (await go('mias', 'ana')).j; assert.equal(m.uso, 5.4e6); assert.equal(m.max, 100e9);
+  sql.exec('UPDATE fotos SET bytes = 99999000000'); const r = await go('subir', 'ana', 'POST', app()); assert.equal(r.s, 413); assert.equal(r.j.code, 'lleno');
+  assert.equal((await go('subir', 'ana', 'POST', app({ casa: 'app' }))).s, 200, 'el espacio de la guía no cuenta como suyo');
+  await go(a.id, 'ana', 'DELETE', {}); m = (await go('mias', 'ana')).j; assert.equal(m.uso, 0); assert.equal((await go('subir', 'ana', 'POST', app())).s, 200);
+});
+test('el equipo ve las últimas publicadas, sin las privadas ni las de prueba', async (t) => {
+  const { go, club, subir } = await sitio(t); await club();
+  for (const x of [{}, { vis: 'no' }, { ctx: 'prueba' }]) await (await subir('ana', x)).fin();
+  const u = (await go('equipo', 'edu')).j.ultimas; assert.equal(u.length, 1); assert.equal(u[0].ctx, 'tramo:x');
+});

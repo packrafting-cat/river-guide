@@ -26,3 +26,7 @@
 .fgal-acts { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 8px; } .fgal-acts button { min-height: 44px; font-size: 13px; padding: 0; }
 .fgal-none { margin: 0; color: var(--muted, #52626c); }
 @media (min-width: 720px) { .fgal-list { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); } }
+.fgal-list li[hidden] { display: none; } .fgal-mas { margin: 12px 0 0; } .fgal-mas .btn { min-height: 44px; }
+.fgal-sitio { display: block; margin-top: 4px; font-size: 13px; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fsub-datos { margin-top: 12px; }
+.tr-fotos > * + * { margin-top: 12px; } #galeria > .tr-fotos { margin-top: 16px; }

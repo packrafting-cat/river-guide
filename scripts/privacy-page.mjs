@@ -45,6 +45,9 @@ export const SECTIONS = [
     'Si eres socio, podemos enviarte una invitación con el email que diste a la asociación. Guardamos tu nombre, tu número de socio y tu email cifrado. Si no la aceptas, lo borramos 30 días después de que caduque.',
     'Si eres socio, podemos guardar también el teléfono que diste a la asociación, cifrado, para escribirte por WhatsApp sobre las compras conjuntas en las que participas y sobre tu cuenta de socio. Solo lo ve quien administra la guía y lo borramos si nos lo pides o si sales de la lista de socios.',
     'Si eres socio, podemos crearte una cuenta de Google de la asociación, @packrafting.cat. En la guía guardamos cuál es, cifrada, si te hemos dado la bienvenida y si pides ayuda para entrar. No guardamos la contraseña. Quien administra las cuentas de la asociación puede restablecer el acceso.',
+    'Si eres socio y subes fotos, los originales se guardan en el Drive de tu cuenta @packrafting.cat, sin compartir, o en el de la guía si aún no tienes esa cuenta. En la guía se ve una copia sin la ubicación ni los datos de la cámara, con tu nombre o alias. Las que marques «Solo para mí» no se publican.',
+    'Para guardar ahí tus fotos sin pedirte la contraseña, la guía tiene permiso en las cuentas @packrafting.cat, pero solo para los archivos que crea ella misma. No puede ver tu correo ni el resto de tu Drive.',
+    'De cada foto que subes guardamos a qué tramo va, cuándo se hizo, sus medidas y lo que ocupa. En «Mi guía» puedes esconderla o quitarla; al quitarla, va a la papelera de Drive. Si borras tu cuenta de la guía, las públicas se quedan sin tu nombre y los archivos siguen en tu Drive.',
     'Tus ríos preferidos se guardan en tu cuenta y cuentan, sin tu nombre, en el top de la comunidad. Si tienes ficha pública, salen en ella cuando comprobamos que eres tú, y puedes retirarlos cuando quieras.',
     'Puedes borrar la cuenta desde «Mi guía». Lo que aportaste se queda en la guía sin tu nombre.',
   ]],
@@ -59,6 +62,7 @@ export const SECTIONS = [
   ['Quién más interviene', [
     'Cloudflare, de Estados Unidos, aloja la guía y su base de datos.',
     'Mailjet, con servidores en la Unión Europea, envía los emails para confirmar una dirección, recuperar una cuenta, invitar a un socio o hablarle de su cuenta @packrafting.cat.',
+    'Google guarda en Drive las fotos que subes y las cuentas @packrafting.cat.',
     'Los avisos te llegan a través del servicio de tu navegador: Google, Apple, Mozilla o Microsoft.',
     'Los mapas, el tiempo, el caudal del Ebro, las fotos, los vídeos y la música vienen de otras webs: OpenStreetMap, OpenTopoMap, Esri, Open-Meteo, Windy, SAIH Ebro, Google, Wikiloc, Spotify, YouTube, WordPress, Exposure y Ghost. Al cargarlos ven tu dirección IP. Los reproductores de Spotify, los mapas de Google y los tracks de Wikiloc, que pueden usar cookies, solo se cargan si los pulsas, y el tiempo de Windy solo si lo eliges.',
     'Si eliges otro mapa de fondo en el desplegable, lo sirve el organismo de ese país (ICGC, IGN de España y de Francia, swisstopo, basemap.at, BKG o Kartverket), que ve tu dirección IP.',

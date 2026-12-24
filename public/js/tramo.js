@@ -11,6 +11,7 @@ import { mountDescents } from './descensos.js?v=6';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
 import { riverProfile, gradeBucket } from './profile-clean.js?v=2';
 import { hit } from './hit.js?v=2';
+import { mountTramoPhotos } from './tramo-fotos.js?v=1';
 import { mountFlow, mountFlowStatus } from './flow-live.js?v=18';
 
 const data = JSON.parse(document.getElementById('tramo-data')?.textContent || '{}');
@@ -730,6 +731,8 @@ if (head) {
 
 // Descensos de la comunidad y formulario «Añadir un descenso».
 mountDescents(data);
+// Fotos subidas por los socios.
+mountTramoPhotos(data);
 
 // Caudal en tiempo real (backlog 72).
 if (data.flow) mountFlow(document.querySelector('[data-flow-live]'), data);

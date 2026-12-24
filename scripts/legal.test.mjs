@@ -47,12 +47,12 @@ test('se borra la actividad contada sin haberla activado', async () => {
 });
 test('todos los formularios que piden datos llevan el resumen', () => {
   assert.match(dataNote('compra'), /Responsable.*borrarlos.*href="\/privacidad\/"/s);
-  for (const [f, n] of [['comunidad', 2], ['hazards', 1], ['cover-proposals', 1], ['descensos', 1], ['descenso-asistente', 1], ['companion-wizard', 1], ['companion-proposals', 2], ['form-envio', 1], ['compra', 1]]) assert.equal(read(`public/js/${f}.js`).split('dataNote(').length - 1, n, f);
+  for (const [f, n] of [['comunidad', 2], ['hazards', 1], ['cover-proposals', 1], ['descensos', 1], ['descenso-asistente', 1], ['companion-wizard', 1], ['companion-proposals', 2], ['form-envio', 1], ['compra', 1], ['fotos', 1]]) assert.equal(read(`public/js/${f}.js`).split('dataNote(').length - 1, n, f);
 });
 test('los textos están traducidos y el pie enlaza el aviso legal', async () => {
   const known = new Set(Object.keys(JSON.parse(read('public/i18n/fr.json'))));
   const same = /^(NIF|ASOCIACIÓN|C\/ |info@|\d|Email)/;
-  for (const h of [legalMain(), privacyMain(), dataNote(), dataNote('ficha'), dataNote('compra')]) for (const t of h.split(/<[^>]+>/).map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean)) assert.ok(known.has(t) || same.test(t), `sin traducir: ${t}`);
+  for (const h of [legalMain(), privacyMain(), dataNote(), dataNote('ficha'), dataNote('compra'), dataNote('fotos')]) for (const t of h.split(/<[^>]+>/).map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean)) assert.ok(known.has(t) || same.test(t), `sin traducir: ${t}`);
   for (const p of ['guia', 'compra', 'compras', 'privacidad', 'aviso-legal']) assert.match(read(`public/${p}/index.html`), /href="\/aviso-legal\/"/, p);
 });
 test('el aviso legal lleva el domicilio de la asociación (obligatorio antes de publicar)', () => {
