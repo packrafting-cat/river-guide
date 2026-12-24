@@ -62,7 +62,7 @@ function signDialog() {
     <p class="acct-more"><a href="/mi/">Abrir Mi guía sin cuenta</a><a href="/mi/#cuenta" data-lost>He perdido mi dispositivo</a><a href="/?bienvenida=1" data-how>Guía de inicio</a><a href="/?tour=1" data-tour>Visita virtual</a></p>`;
   const $ = (s) => d.querySelector(s), msg = $('.pd-msg'), buttons = d.querySelectorAll('[data-ways] button');
   $('[data-how]').onclick = openHow; $('[data-tour]').onclick = openTour;
-  const key = import('./passkey.js?v=1');
+  const key = import('./passkey.js?v=2');
   const act = (fn) => async (e) => {
     e.preventDefault(); msg.textContent = '';
     buttons.forEach((b) => { b.disabled = true; });
@@ -125,7 +125,7 @@ function walk(e, which) {
 async function logout(b) {
   b.disabled = true;
   try {
-    const { call } = await import('./passkey.js?v=1');
+    const { call } = await import('./passkey.js?v=2');
     await call('logout', 'POST', {});
   } catch (x) { b.disabled = false; box.querySelector('.acct-msg').textContent = x.message; return; }
   write(local, 'rg-sin-leer', null); write(local, 'rg-linked', null); write(session, 'rg-mios', null);
@@ -182,7 +182,7 @@ function apply(account) {
 }
 async function check() {
   try {
-    const { call } = await import('./passkey.js?v=1');
+    const { call } = await import('./passkey.js?v=2');
     status = await call('me'); apply(status.account);
   } catch { /* sin conexión: se queda como estaba */ }
 }

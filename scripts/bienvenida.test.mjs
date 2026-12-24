@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { asksTour, asksWelcome, currentLayers, examples, inviteAgain, isEntry, liveCount, resumeStep, toggleLayer } from '../public/js/bienvenida-modelo.js';
+import { aliasOf, asksTour, asksWelcome, currentLayers, examples, ignoreUrlLayers, inviteAgain, isEntry, liveCount, resumeStep, toggleLayer } from '../public/js/bienvenida-modelo.js';
 import ui3 from '../i18n/ui3.mjs';
 
 const u = (p) => new URL(p, 'https://x');
@@ -48,6 +48,18 @@ test('capas: manda la dirección, luego lo guardado y luego los ajustes; cambiar
   assert.deepEqual(toggleLayer(['puntos', 'estaciones'], 'caudales', true), ['puntos', 'estaciones', 'caudales']);
   assert.deepEqual(toggleLayer(['puntos', 'trazados'], 'puntos', false), ['trazados']);
   assert.equal(toggleLayer(['puntos', 'vueltas'], 'puntos', false), null, 'sin ríos a la vista no se puede quedar');
+});
+
+test('el alias sale de lo que va antes de la @', () => {
+  assert.equal(aliasOf('ana.garcia@example.com'), 'ana.garcia'); assert.equal(aliasOf('ana+rios@example.com'), 'ana'); assert.equal(aliasOf(''), undefined);
+});
+
+test('quien llega nuevo ve las capas de entrada aunque la dirección traiga otras', () => {
+  const old = u('/?capa=puntos,trazados');
+  assert.ok(ignoreUrlLayers(old, null, null)); assert.ok(ignoreUrlLayers(old, null, '1:2026-12-25'));
+  assert.ok(!ignoreUrlLayers(old, 'trazados', null), 'ya ha elegido capas');
+  assert.ok(!ignoreUrlLayers(old, null, '1'), 'ya conoce la guía');
+  assert.ok(!ignoreUrlLayers(u('/?capa=puntos&pais=Francia'), null, null), 'enlace a algo concreto');
 });
 
 test('los textos de las fichas están en todos los idiomas', async () => {

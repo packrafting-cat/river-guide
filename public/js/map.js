@@ -17,6 +17,7 @@ import { basinHtml } from './basins.js?v=3';
 import { riverMapMarker, searchKey } from './rivermap-layer.js?v=6';
 import { riverMapUrl, riverMapLink } from './rivermap-enlace.js';
 import { placePath, countryList, regionIsCountry } from './places.js';
+import { ignoreUrlLayers } from './bienvenida-modelo.js?v=4';
 import { WATER, paintOf, FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=9';
 
 const $ = (s) => document.querySelector(s);
@@ -340,14 +341,16 @@ function renderFlow(list) {
 }
 /** Niveles nuevos: se repinta la capa y, si hay filtro de caudal, también los puntos. */
 const onLevels = () => (state.flow.size ? render() : paint());
+let standIn = false; // los trazados están puestos solo porque no han llegado los caudales
 async function showFlowLayer() {
   await Promise.all([ensureTracksData(), ensureRiverMap(), ensureLevels(onLevels)]);
   // Si no llegan los caudales y es la única capa, el mapa saldría vacío: se enseñan los trazados, sin guardarlo como elección.
-  if (!flowReady() && !map.hasLayer(pointsLayer) && !map.hasLayer(tracksLayer)) { const was = layersReady; layersReady = false; map.addLayer(tracksLayer); layersReady = was; }
+  if (!flowReady() && !map.hasLayer(pointsLayer) && !map.hasLayer(tracksLayer)) { standIn = true; map.addLayer(tracksLayer); }
   render(); // también el número de tramos
 }
 // La pestaña que quedó abierta en el móvil lleva las mismas capas antiguas en la dirección (?capa=puntos).
 if (layersReset && params.get('capa') === 'puntos') params.delete('capa');
+try { if (ignoreUrlLayers(new URL(location.href), localStorage.getItem('rg-capa'), localStorage.getItem('rg-bienvenida'))) params.delete('capa'); } catch { /* sin almacenamiento */ }
 const pref = (() => { try { return params.get('capa') || localStorage.getItem('rg-capa') || SET.layers.join(','); } catch { return params.get('capa') || SET.layers.join(','); } })();
 const layersOn = new Set(pref ? pref.split(',') : DEFAULTS.layers);
 layersOn.delete('rivermap'); // fue una capa hasta el 25/12/2026: ahora es solo el filtro «Fuente»
@@ -442,6 +445,8 @@ map.on('overlayadd overlayremove', async (e) => {
   }
   const key = e.layer === pointsLayer ? 'puntos' : e.layer === tracksLayer ? 'trazados' : e.layer === returnsLayer ? 'vueltas' : e.layer === flowLayer ? 'caudales' : null;
   if (!key) return;
+  if (key === 'trazados' && e.type === 'overlayadd' && standIn) { await ensureTracksData(); paint(); return; }
+  if (key === 'trazados') standIn = false;
   if (e.type === 'overlayadd') layersOn.add(key); else layersOn.delete(key);
   saveLayers();
   if (e.layer === pointsLayer) { render(); return; }
@@ -500,6 +505,7 @@ function applyWish({ base, layer, on, cluster: group }) {
     map.addLayer(mains.byId[base]); // «baselayerchange» quita el fondo del desplegable, si lo había
   }
   const set = (l, yes) => { if (l && map.hasLayer(l) !== yes) map[yes ? 'addLayer' : 'removeLayer'](l); };
+  if (layer === 'trazados' && on && standIn) { standIn = false; layersOn.add(layer); saveLayers(); } // ya se veían: ahora son una elección
   if (layer) set({ puntos: pointsLayer, trazados: tracksLayer, caudales: flowLayer }[layer], on);
 }
 document.addEventListener('rg:mapa', (e) => { if (layersReady) applyWish(e.detail); else wished.push(e.detail); });

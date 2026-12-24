@@ -1,5 +1,5 @@
 // /calendario-2027/mio/: descargar los calendarios acabados o hacerse el propio a partir de uno. Solo lo ve quien lo hace.
-import { call } from '/js/passkey.js?v=1';
+import { call } from '/js/passkey.js?v=2';
 import { montarEditor } from '/admin/calendario/editor.js';
 import { MESES, TIPOS } from '/js/calendario-fotos-modelo.js';
 import { comoEventos, faltas, leerMio, nuevo } from '/js/calendario-mio-modelo.js';

@@ -62,9 +62,9 @@ async function create(o, path, extra) {
 export async function register(invite, options, label) {
   try { return await create(options.publicKey, 'register/verify', { invite, label }); } catch (e) { throw explain(e, true); }
 }
-/** Cuenta pública nueva. */
-export async function signup(name, label) {
-  try { return await create((await call('signup/options', 'POST', { name })).publicKey, 'signup/verify', { label }); } catch (e) { throw explain(e, true); }
+/** Cuenta pública nueva. Sin `name`, `alias` es solo una propuesta: si no vale, el servidor pone un nombre provisional. */
+export async function signup(name, label, alias) {
+  try { return await create((await call('signup/options', 'POST', { name, alias })).publicKey, 'signup/verify', { label }); } catch (e) { throw explain(e, true); }
 }
 
 /** Nombre sencillo para reconocer el dispositivo en la lista. */

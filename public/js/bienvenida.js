@@ -4,7 +4,7 @@
 // Las dos se abren desde el menú de la cuenta, y con /?bienvenida=1 y /?tour=1. Lo visto se guarda en este navegador (localStorage «rg-bienvenida»).
 // Los enlaces de las fichas no cortan el recorrido: en el navegador se abren en otra pestaña y, en la app instalada, que no tiene
 // pestañas, se abren en la misma ventana y queda un botón «Seguir con la guía» (sessionStorage «rg-bienvenida-paso»).
-import { asksTour, asksWelcome, examples, isEntry, inviteAgain, liveCount, resumeStep } from './bienvenida-modelo.js?v=4';
+import { asksTour, asksWelcome, examples, isEntry, inviteAgain, liveCount, resumeStep, aliasOf } from './bienvenida-modelo.js?v=4';
 
 const KEY = 'rg-bienvenida';
 const today = () => new Date().toLocaleDateString('sv');
@@ -79,7 +79,7 @@ const FINISH = { icon: '⭐', title: 'Todo listo', next: 'Ver el mapa', body: (g
 /** Quien entra desde un dispositivo nuevo ya conoce la guía: si su cuenta aún no tiene un mapa guardado, solo lo elige. */
 const START = () => [HELLO, LAYERS, BASE, FIND, FINISH], BACK = [HELLO, LAYERS, BASE, FINISH];
 // ------------------------------------------------------------------ cuenta
-const passkey = () => import('./passkey.js?v=1');
+const passkey = () => import('./passkey.js?v=2');
 const failed = (x) => (x.code === 'unknown' ? 'Esta passkey no es de ninguna cuenta de la guía.' : x.message);
 /** Avisa a la cabecera de quién ha entrado y devuelve la respuesta de /api/auth/me. */
 async function tellHeader(k) {
@@ -118,40 +118,39 @@ function field(label, props) {
   const i = Object.assign(el('input'), props);
   return [el('label', '', el('span', '', label), i), i];
 }
-/** Crear la cuenta sin salir de la guía y, después, el email, que es opcional. */
+/** Crear la cuenta sin salir de la guía. Solo se pide el email, y es opcional; el alias sale de él y se cambia en «Mi guía» (Sergi, 25/12/2026). */
 function account() {
   const box = el('div', 'bv-acct');
-  const ask = () => {
-    const [l, i] = field('Nombre o alias', { name: 'name', maxLength: 40, autocomplete: 'nickname' }), b = el('button', 'btn primary', 'Crear mi cuenta'), msg = status(), f = el('form', '', l, b);
-    f.noValidate = true;
-    f.onsubmit = busy(b, msg, async (k) => {
-      const name = i.value.trim();
-      if (!name) { i.focus(); throw new Error('Pon un nombre o alias.'); }
-      await k.signup(name, k.deviceName());
-      const me = await tellHeader(k).catch(() => null); // la cuenta ya existe aunque falle esta consulta
-      mail(me);
-    });
-    const link = anchor('', 'Privacidad', '/privacidad/'); link.target = '_blank'; link.rel = 'noopener';
-    box.replaceChildren(p('Crea tu cuenta gratis: tu mapa, tus favoritos y tus descensos te siguen en todos tus dispositivos. Sin contraseña: con la huella, la cara o el PIN.'), f, msg,
-      el('p', 'bv-note', el('b', '', '¿Eres socio de Packrafting.cat?'), ' ', el('span', '', 'Crea la cuenta y te reconoceremos por tu email.')),
-      el('p', 'bv-note', el('span', '', 'Responsable: Asociación Packrafting.cat.'), ' ', link));
-    // Sin passkeys o con las altas cerradas no se ofrece algo que no va a funcionar.
-    passkey().then(async (k) => { if (!k.supported() || !(await k.call('me')).signup) box.replaceChildren(p('Puedes usar toda la guía sin cuenta.')); }).catch(() => {});
-  };
-  const mail = (me) => {
-    const done = el('p', 'bv-done', '¡Cuenta creada! La próxima vez este dispositivo te recordará.'); done.setAttribute('role', 'status');
-    if (!me?.mail || me.account?.email) { box.replaceChildren(done); return; }
-    const [l, i] = field('Email (opcional)', { name: 'email', type: 'email', maxLength: 120, autocomplete: 'email' }), b = el('button', 'btn primary', 'Guardar'), msg = status(), f = el('form', '', l, b);
-    f.noValidate = true;
-    f.onsubmit = busy(b, msg, async (k) => {
-      await k.call('email', 'PUT', { email: i.value, lang });
-      f.remove(); msg.textContent = 'Te hemos enviado un email: abre el enlace para confirmarlo. Mira también en el correo no deseado.';
-    });
-    box.replaceChildren(done, p('Añade tu email para no perder la cuenta si cambias de dispositivo. Si eres socio, pon el que diste a la asociación y te reconoceremos.'), f, msg,
-      p('Se guarda cifrado y no te enviaremos nada más.', 'bv-note'));
-    i.focus();
-  };
-  ask();
+  const [l, i] = field('Email (opcional)', { name: 'email', type: 'email', maxLength: 120, autocomplete: 'email' }), b = el('button', 'btn primary', 'Crear mi cuenta'), msg = status(), f = el('form', '', l, b);
+  const why = p('Añade tu email para no perder la cuenta si cambias de dispositivo. Si eres socio, pon el que diste a la asociación y te reconoceremos.', 'bv-note');
+  const safe = el('span', '', 'Se guarda cifrado y no te enviaremos nada más.'), link = anchor('', 'Privacidad', '/privacidad/'); link.target = '_blank'; link.rel = 'noopener';
+  const alias = p('Si creas la cuenta solo con el email, tu alias es lo que va antes de la @. Puedes cambiarlo en «Mi guía».', 'bv-note');
+  let created = false;
+  f.noValidate = true;
+  f.onsubmit = busy(b, msg, async (k) => {
+    const email = l.hidden ? '' : i.value.trim();
+    // Se mira antes de crear la cuenta: después, una errata la dejaría sin forma de recuperarla.
+    if ((email && !i.checkValidity()) || (created && !email)) { i.focus(); throw new Error('Revisa el email: parece que no está bien escrito.'); }
+    if (!created) {
+      await k.signup(undefined, k.deviceName(), aliasOf(email));
+      created = true;
+      await tellHeader(k).catch(() => null); // la cuenta ya existe aunque falle esta consulta
+      const done = p('¡Cuenta creada! La próxima vez este dispositivo te recordará.', 'bv-done'); done.setAttribute('role', 'status');
+      box.firstChild.replaceWith(done);
+      b.textContent = 'Guardar'; // si falla el email, se reintenta solo el email
+    }
+    if (email) await k.call('email', 'PUT', { email, lang });
+    f.remove(); why.remove(); safe.remove(); if (!email) alias.remove();
+    if (email) msg.textContent = 'Te hemos enviado un email: abre el enlace para confirmarlo. Mira también en el correo no deseado.';
+  });
+  box.append(p('Crea tu cuenta gratis: tu mapa, tus favoritos y tus descensos te siguen en todos tus dispositivos. Sin contraseña: con la huella, la cara o el PIN.'), f, msg, why,
+    el('p', 'bv-note', safe, ' ', el('span', '', 'Responsable: Asociación Packrafting.cat.'), ' ', link), alias);
+  // Sin passkeys o con las altas cerradas no se ofrece algo que no va a funcionar. Sin envío de emails, no se pide.
+  passkey().then(async (k) => {
+    const me = k.supported() ? await k.call('me') : {};
+    if (!me.signup) box.replaceChildren(p('Puedes usar toda la guía sin cuenta.'));
+    else if (!me.mail) l.hidden = why.hidden = safe.hidden = alias.hidden = true;
+  }).catch(() => {});
   return box;
 }
 export const openWelcome = (start = 0) => open(start);

@@ -35,11 +35,18 @@ export function currentLayers(url, saved, settings) {
   const v = url ?? (saved || settings.join(','));
   return v === 'ninguna' ? [] : v.split(',').filter((l) => l && l !== 'rivermap');
 }
+/**
+ * Quien llega nuevo al mapa ve las capas de entrada aunque la dirección traiga otras: el navegador completa la última que
+ * recuerda (también en incógnito), y esa no la ha elegido esta persona. saved: «rg-capa»; seen: «rg-bienvenida».
+ */
+export const ignoreUrlLayers = (u, saved, seen) => isEntry(u) && saved === null && seen !== '1';
 /** Pone o quita una capa y respeta las demás, también las que no salen en la ficha. null si no quedaría ningún río a la vista. */
 export function toggleLayer(layers, id, on) {
   const next = layers.filter((l) => l !== id).concat(on ? [id] : []);
   return ['puntos', 'trazados', 'caudales'].some((l) => next.includes(l)) ? next : null;
 }
+/** Alias que se propone a partir del email: lo que va antes de la @, sin la etiqueta «+algo». */
+export const aliasOf = (email) => email.split('@')[0].split('+')[0] || undefined;
 /** Tramos con lectura reciente de su propio medidor. */
 export const liveCount = (levels) => Object.values(levels || {}).filter((v) => !['stale', 'reference', 'none'].includes(v.l)).length;
 /** Por dónde seguir en la guía de inicio: { n }, o null si no hay nada guardado o no vale. */

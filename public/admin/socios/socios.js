@@ -1,6 +1,6 @@
 // Invitar a los socios. Antes de enviar se ve en pantalla el email de cada uno: la vista previa no envía nada.
 import { gate, sensitive } from '/admin/session.js?v=1';
-import { call } from '/js/passkey.js?v=1';
+import { call } from '/js/passkey.js?v=2';
 import { readMembers } from './leer.js?v=2';
 import { phone, showPhone, waLink } from '/js/telefono.js?v=1';
 import { initials, photoOf } from '/js/cabecera-modelo.js';

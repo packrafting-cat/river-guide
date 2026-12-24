@@ -6,7 +6,7 @@ import { getSettings, setSettings } from './settings.js?v=3';
 import { MAIN, mapName, tileUrl } from './fondos.js';
 import { GRADES } from './config.js';
 import { FLOW_LEVELS, WATER } from './flow-levels.js';
-import { currentLayers, toggleLayer } from './bienvenida-modelo.js?v=3';
+import { currentLayers, toggleLayer } from './bienvenida-modelo.js?v=4';
 
 const KEY = 'rg-capa'; // la misma que usan map.js y ajustes.js
 const stored = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
