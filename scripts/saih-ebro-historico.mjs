@@ -38,6 +38,10 @@ export function parseCsv(csv, tipo) {
     const r = { d: Number(m[3] + m[2] + m[1]), v: num(f[c.v]), min: num(f[c.min]), max: num(f[c.max]) };
     // Un caudal negativo es un fallo del sensor: se deja sin dato (el nivel sí puede ser negativo).
     if (tipo === 'QRIO') for (const k of ['v', 'min', 'max']) if (r[k] < 0) r[k] = null;
+    // Hay días (Cinca en Fraga, 1997-2009) en que la media no cuadra con el mínimo y el máximo de la propia fuente:
+    // se conserva la media y los extremos quedan sin dato. Las diferencias de redondeo no cuentan.
+    const tol = tipo === 'QRIO' ? Math.max(0.05, 0.02 * r.v) : 0.02;
+    if (r.v != null && ((r.min != null && r.min > r.v + tol) || (r.max != null && r.max < r.v - tol))) { r.min = null; r.max = null; out.dudosos = (out.dudosos || 0) + 1; }
     if (r.v != null) out.push(r);
   }
   return out;
@@ -53,7 +57,9 @@ export function parseAll(text) {
   for (const { csv, m: [, id, tipo] } of tagged.sort((a, b) => Number(b.m[3]) - Number(a.m[3]))) {
     const days = st.get(id) || st.set(id, new Map()).get(id);
     const o = tipo === 'QRIO' ? 1 : 4;
-    for (const r of parseCsv(csv, tipo)) {
+    const list = parseCsv(csv, tipo);
+    if (list.dudosos) console.log(`${id} ${tipo}: ${list.dudosos} días con extremos que no cuadran con la media (sin mínimo ni máximo)`);
+    for (const r of list) {
       const row = days.get(r.d) || days.set(r.d, [r.d, null, null, null, null, null, null]).get(r.d);
       row[o] = r.v; row[o + 1] = r.min; row[o + 2] = r.max;
     }
@@ -74,8 +80,7 @@ async function main() {
     for (const [d, r] of days) { const o = all.get(d); all.set(d, o ? r.map((v, i) => v ?? o[i]) : r); }
     const rows = [...all.values()].sort((a, b) => a[0] - b[0]);
     const nq = rows.filter((r) => r[1] != null).length, nh = rows.filter((r) => r[4] != null).length;
-    const odd = rows.filter((r) => (r[1] != null && ((r[2] ?? r[1]) > r[1] || (r[3] ?? r[1]) < r[1])) || (r[4] != null && ((r[5] ?? r[4]) > r[4] || (r[6] ?? r[4]) < r[4]))).length;
-    console.log(`${id}: ${rows[0][0]}–${rows.at(-1)[0]}, ${nq} días con caudal, ${nh} con nivel${odd ? `, ${odd} raros` : ''}`);
+    console.log(`${id}: ${rows[0][0]}–${rows.at(-1)[0]}, ${nq} días con caudal, ${nh} con nivel`);
     if (process.argv.includes('--dry')) continue;
     await writeFile(p, JSON.stringify({ source: 'saih-ebro', credit: 'SAIH Ebro – Confederación Hidrográfica del Ebro', until: rows.at(-1)[0], days: rows }).replace(/\],\[/g, '],\n[') + '\n');
   }
