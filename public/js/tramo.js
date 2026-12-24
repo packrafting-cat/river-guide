@@ -36,8 +36,8 @@ let showVariantOnMap = null;
 // «Este tramo» y, opcionales, los puntos de inicio y los trazados de los demás tramos.
 const el = document.getElementById('tr-map');
 if (el && window.L && data.start) {
-  const mains = mainLayers(L), saved = getSettings().base;
-  const base = mains.byId[saved] || baseLayer(L, saved);
+  const mains = mainLayers(L), baseId = getSettings().base;
+  const base = mains.byId[baseId] || baseLayer(L, baseId);
   const map = L.map(el, { layers: [base], scrollWheelZoom: false, preferCanvas: true });
   L.control.scale({ imperial: getSettings().units?.dist === 'mi', metric: getSettings().units?.dist !== 'mi', position: 'bottomleft' }).addTo(map);
   const own = L.layerGroup().addTo(map);
@@ -45,7 +45,7 @@ if (el && window.L && data.start) {
   const otherTracks = L.layerGroup();
   L.control.layers(mains.named,
     { 'Este tramo': own, 'Puntos de inicio (otros tramos)': others, 'Trazados (otros tramos)': otherTracks }, { position: 'topright' }).addTo(map);
-  if (!mains.byId[saved]) map.on('baselayerchange', () => map.removeLayer(base)); // venía de un mapa del desplegable del mapa general
+  if (!mains.byId[baseId]) map.on('baselayerchange', () => map.removeLayer(base)); // venía de un mapa del desplegable del mapa general
 
   const pts = [data.start];
   let straightArrow = null;
