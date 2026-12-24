@@ -56,6 +56,7 @@ function localToUtc(str, tz) {
 import { dhmz } from './flow-dhmz.js';
 import { smhi, syke, nve } from './flow-nordic.js';
 import { augasGalicia } from './flow-meteogalicia.js';
+import { EBRO_TTL, ebroFetch, ebroReady } from './flow-rivermap.js';
 
 export const SOURCES = {
   // ------------------------------------------------------------------ Francia
@@ -294,38 +295,9 @@ export const SOURCES = {
   'saih-ebro': {
     name: 'SAIH Ebro', country: 'España',
     license: 'Open Data SAIH Ebro (Ley 37/2007 de reutilización de la información del sector público; datos en tiempo real sin validar)', credit: 'SAIH Ebro · Confederación Hidrográfica del Ebro', home: 'https://www.saihebro.com/',
-    // Su servidor no acepta peticiones desde Cloudflare: las lecturas las trae scripts/saih-ebro.mjs desde
-    // GitHub Actions (API Open Data con clave) y las guarda con POST /api/flow/ingest. `fetch` queda de reserva.
-    pushed: true,
+    // Su servidor no acepta peticiones desde Cloudflare. Las estaciones emparejadas se leen con la API de RiverMap
+    // (flow-rivermap.js, clave RIVERMAP_API_KEY): `ready` dice cuáles. Las demás quedan `pushed`: solo entran por /api/flow/ingest.
+    pushed: true, ready: ebroReady, ttl: EBRO_TTL, fetch: ebroFetch,
     page: (id) => `https://www.saihebro.com/tiempo-real/estacion-aforos-${id}`,
-    async fetch(id, since, env, meta) {
-      // Las mismas llamadas que hace su web (saihebro.com): valores actuales → códigos de las señales de
-      // caudal (QRIO) y nivel (NRIO); metadatos de la gráfica; serie cada 15 min (como mucho 7 días).
-      const B = 'https://www.saihebro.com/api';
-      const json = { 'content-type': 'application/json', referer: `https://www.saihebro.com/tiempo-real/estacion-aforos-${id}` };
-      let tags = meta?.tags;
-      if (!tags) {
-        const cur = await getJson(`${B}/ficha/procesarTablaValoresActuales?estacion=${encodeURIComponent(id)}`, { headers: json });
-        const html = String(cur.VALORES_ACTUALES || '');
-        const found = [...new Set(html.match(/[A-Z]\d{3}[A-Z0-9]*?(?:QRIO|NRIO)\d?/g) || [])];
-        tags = { q: found.find((t) => /QRIO/.test(t)) || null, h: found.find((t) => /NRIO/.test(t)) || null };
-        if (!tags.q && !tags.h) throw new Error(`SAIH Ebro: la estación ${id} no tiene señales de caudal ni de nivel`);
-      }
-      const first = tags.q || tags.h;
-      const m = await getJson(`${B}/grafica/getMetaDatosSenalesEstacion?tag=${encodeURIComponent(first)}&cambio_periodo=7`, { headers: json });
-      const want = [tags.q, tags.h].filter(Boolean);
-      // Desde la última lectura (hora local de España, «dd/mm/aaaa hh:mm»), sin pasar de los 7 días.
-      const from = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
-        .format(new Date(Math.max(since, Date.now() - 7 * DAY))).replace(',', '');
-      const body = {
-        ...m, fechaIni: from,
-        metaData: Object.fromEntries(Object.entries(m.metaData || {}).filter(([, v]) => want.includes(v.TAG))),
-        senalesSeleccionadas: want.join(','),
-      };
-      const g = await getJson(`${B}/datos-graficas/obtenerGraficaHistorica`, { method: 'POST', headers: json, body: JSON.stringify(body) });
-      // Las fechas vienen como la hora local de España escrita en milisegundos «UTC» (lo que espera Highcharts).
-      const rows = (tag) => (g[`${tag}|VALOR`]?.DATOS || []).map(([t, v]) => [localToUtc(new Date(t).toISOString().slice(0, 16), 'Europe/Madrid'), num(v)]);
-      return { points: merge(tags.q ? rows(tags.q) : [], tags.h ? rows(tags.h) : []), meta: { tags } };
-    },
   },
 };

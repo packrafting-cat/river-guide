@@ -11,8 +11,8 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const KEY = 'rg-flow-src';           // fuente elegida por tramo (en este navegador)
 const RANGES = [[1, '24 h'], [7, '7 días'], [30, '30 días'], [90, '3 meses'], [365, '1 año'], [1095, '3 años'], ['all', 'Todo']];
 const DAYMS = 864e5;
-// Fuentes que nuestro servidor no puede leer: el valor actual lo pide el navegador de la visita (saih-ebro-directo.js)
-// y el gráfico sale del histórico oficial guardado (scripts/saih-ebro-historico.mjs).
+// Fuentes que nuestro servidor solo lee en parte (functions/_lib/flow-rivermap.js). Con lecturas recientes nuestras, la ficha es la
+// normal; si no, el valor actual lo pide el navegador de la visita (saih-ebro-directo.js) y el gráfico sale del histórico guardado.
 const HISTORY = new Set(['saih-ebro']);
 const fmtDate = (t) => new Date(t).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
 const cache = new Map();
@@ -82,6 +82,17 @@ function optionsFor(d) {
   return list;
 }
 
+/** Lecturas recientes de nuestro servidor para una fuente de HISTORY, o null si no las tiene. */
+async function ownReadings(o, days) {
+  const k = `${o.src}:${o.id}|${days}`;
+  if (!cache.has(k)) cache.set(k, fetch(`/api/flow/${encodeURIComponent(o.src)}/${encodeURIComponent(o.id)}?days=${days}`).then((r) => r.json()).catch(() => null));
+  const x = await cache.get(k);
+  if (!x) cache.delete(k);
+  return x?.last && Date.now() - x.last.t < STALE_H * 36e5 ? x : null;
+}
+/** Valor actual de una fuente de HISTORY: el del navegador, que es el más reciente, o el guardado por la guía. */
+const historyNow = async (o) => (await ebroNow(o.id)) || ownReadings(o, 1);
+
 /** ¿Hay algo que mostrar en el bloque en vivo? */
 export const hasLiveFlow = (d) => optionsFor(d).length > 0;
 
@@ -121,7 +132,15 @@ export function mountFlow(el, d) {
 
   async function load() {
     const o = st.opt;
-    if (!o.api && o.history) { await loadHistory(o); return; }
+    if (!o.api && o.history) {
+      if (!cache.has(`${o.src}:${o.id}|${st.days}`)) body.innerHTML = '<p class="fl-msg">Cargando el caudal…</p>';
+      const x = await ownReadings(o, st.days);
+      if (st.opt !== o) return;
+      const live = el.querySelector('.fl-live');
+      if (live) live.hidden = !x;
+      if (x) render(o, x); else await loadHistory(o);
+      return;
+    }
     if (!o.api) { linkOnly(o); return; }
     const k = `${o.key}|${st.days}`;
     if (!cache.has(k)) {
@@ -137,6 +156,12 @@ export function mountFlow(el, d) {
   function linkOnly(o) {
     body.innerHTML = `<p class="fl-msg">Esta fuente no ofrece datos abiertos que la guía pueda leer: consulta el valor actual en su web.</p>
       <p><a class="btn" href="${esc(o.url)}" target="_blank" rel="noopener">Abrir ${esc(o.label.replace(/ \(solo enlace\)$/, ''))} ↗</a></p>`;
+  }
+
+  /** Rango de esta estación del SAIH Ebro, con la forma de rangeOf. */
+  function historyRange(o) {
+    const r = rangesFor(d, o)[0];
+    return r ? { on: r.on, min: r.min, max: r.max, good: r.gmin != null ? [r.gmin, r.gmax ?? r.gmin] : null } : null;
   }
 
   /** Valor leído por el navegador; '' si no hay dato de esa magnitud. */
@@ -167,11 +192,10 @@ export function mountFlow(el, d) {
       return;
     }
     const hasQ = x.series.some((p) => p[1] != null), hasH = x.series.some((p) => p[2] != null);
-    const rg = rangesFor(d, o)[0];
-    const range = rg ? { on: rg.on, min: rg.min, max: rg.max, good: rg.gmin != null ? [rg.gmin, rg.gmax ?? rg.gmin] : null } : null;
+    const range = historyRange(o);
     const on = st.on === 'h' && hasH ? 'h' : st.on === 'q' && hasQ ? 'q' : range?.on === 'h' && hasH ? 'h' : hasQ ? 'q' : 'h';
     W = Math.max(300, Math.round(body.clientWidth || 600)); H = W > 900 ? 240 : W > 600 ? 200 : 170;
-    const until = `<span>Histórico hasta el ${esc(fmtDate(x.daily.until))}.</span>`;
+    const until = `<span>Histórico hasta el ${esc(fmtDate(Math.max(x.daily.until, x.series.at(-1)[0])))}.</span>`;
     const value = now && nowHtml(now, on);
     body.innerHTML = `${value ? `${value}<p class="fl-note">${until}</p>` : `<p class="fl-msg"><b>Sin caudal en directo.</b> ${until} <a href="${esc(o.url)}" target="_blank" rel="noopener">Ver el valor de ahora ↗</a></p>`}
       <div class="fl-tools">
@@ -188,7 +212,7 @@ export function mountFlow(el, d) {
   }
 
   function render(o, x) {
-    const range = !o.reference && o.key === mainKey ? baseRange : null;
+    const range = o.history ? historyRange(o) : !o.reference && o.key === mainKey ? baseRange : null;
     const pageUrl = x.station?.url || o.url;
     const srcLink = `<a href="${esc(pageUrl)}" target="_blank" rel="noopener">${esc(x.station?.name || o.label)} ↗</a>`;
     if (!x.last) {
@@ -396,7 +420,7 @@ export async function mountFlowStatus(el, d) {
   const opts = optionsFor(d);
   // Las que lee el navegador (SAIH Ebro) cuentan como fuente si contestan; si no, se quedan en enlace.
   if (opts.some((o) => o.history)) el.innerHTML = '<div class="fs-row"><span class="fs-dot none"></span><div><b>Consultando el caudal…</b></div></div>';
-  const direct = new Set((await Promise.all(opts.filter((o) => o.history).map(async (o) => ((await ebroNow(o.id)) ? o : null)))).filter(Boolean));
+  const direct = new Set((await Promise.all(opts.filter((o) => o.history).map(async (o) => ((await historyNow(o)) ? o : null)))).filter(Boolean));
   const api = opts.filter((o) => o.api || direct.has(o));
   const ranges = rangesOf(d.flow);
   const links = opts.filter((o) => !o.api && !direct.has(o));
@@ -416,7 +440,7 @@ export async function mountFlowStatus(el, d) {
   const order = [...ownApi.filter(x => x.key === saved[d.id]), ...ownApi.filter(x => x.key !== saved[d.id]), ...orientativeApi];
   el.innerHTML = '<div class="fs-row"><span class="fs-dot none"></span><div><b>Consultando el caudal…</b></div></div>';
   const get = (o) => {
-    if (o.history) return ebroNow(o.id);
+    if (o.history) return historyNow(o);
     const k = `${o.key}|1`;
     if (!cache.has(k)) cache.set(k, fetch(`/api/flow/${encodeURIComponent(o.src)}/${encodeURIComponent(o.id)}?days=1`).then((r) => r.json()).catch(() => ({ error: 'No se ha podido conectar' })));
     return cache.get(k);
