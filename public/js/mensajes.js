@@ -1,6 +1,6 @@
 // Mensajes destacados: un flotante al entrar, y la campana de la cabecera para volver a leerlos.
 // Lo leído se guarda en este navegador (localStorage «rg-mensajes») y, con cuenta, también en ella. Se escriben en /admin/mensajes/.
-import { KINDS as WRITTEN, PERSONAL, SHAPES, closed, inLang, plan, readSome, safeUrl } from './mensajes-modelo.js?v=2';
+import { KINDS as WRITTEN, PERSONAL, SHAPES, closed, inLang, plan, readSome, rich, safeUrl } from './mensajes-modelo.js?v=3';
 import { deviceEndpoint, openPush } from './push.js?v=3';
 
 const KINDS = { ...WRITTEN, ...PERSONAL };
@@ -15,17 +15,25 @@ function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.
 function css() {
   return new Promise((done) => {
     if (document.querySelector('link[data-mensajes]')) return done();
-    const l = el('link'); l.rel = 'stylesheet'; l.href = '/css/mensajes.css?v=2'; l.dataset.mensajes = ''; l.onload = l.onerror = done;
+    const l = el('link'); l.rel = 'stylesheet'; l.href = '/css/mensajes.css?v=3'; l.dataset.mensajes = ''; l.onload = l.onerror = done;
     document.head.append(l);
   });
 }
-function link(m) {
-  const url = safeUrl(m.url);
-  if (!url) return null;
-  const a = el('a', 'btn primary', m.cta || 'Ver más');
+function anchor(cls, text, url) {
+  const a = el('a', cls, text);
   a.href = url;
   if (!url.startsWith('/')) { a.target = '_blank'; a.rel = 'noopener'; }
   return a;
+}
+function link(m) {
+  const url = safeUrl(m.url);
+  return url && anchor('btn primary', m.cta || 'Ver más', url);
+}
+/** El texto, con sus enlaces. */
+function text(m) {
+  const p = el('p', 'mz-body');
+  p.append(...rich(m.body).map((x) => (x.url ? anchor('', x.text, x.url) : x.text)));
+  return p;
 }
 function picture(m) {
   if (!m.img) return null;
@@ -42,13 +50,14 @@ export function card(m, { more = 0, onClose = () => {}, onList = () => {} } = {}
   x.type = 'button'; x.setAttribute('aria-label', 'Cerrar'); x.onclick = onClose;
   c.append(x, tag(m), el('h2', '', m.title));
   const pic = picture(m); if (pic) c.append(pic);
-  if (m.body) c.append(el('p', 'mz-body', m.body));
+  if (m.body) c.append(text(m));
   const a = link(m);
-  if (a) { a.addEventListener('click', onClose); acts.append(a); }
+  if (a) acts.append(a);
   const list = el('button', 'mz-list'); list.type = 'button'; list.onclick = onList;
   list.textContent = more ? (more === 1 ? 'Ver 1 mensaje más' : `Ver ${more} mensajes más`) : 'Leer más';
   list.hidden = !more;
   acts.append(list); c.append(acts);
+  for (const x of c.querySelectorAll('a')) x.addEventListener('click', onClose);
   return c;
 }
 /** En el móvil el texto se corta a tres líneas: si no cabe, «Leer más» abre la lista. */
@@ -107,7 +116,7 @@ export function entry(m, isNew) {
   head.append(k, el('h3', '', m.title)); box.append(head);
   // La imagen se pide al abrir la entrada, no al abrir la lista.
   if (m.img) box.addEventListener('toggle', () => { const pic = picture(m); if (pic) head.after(pic); }, { once: true });
-  if (m.body) box.append(el('p', 'mz-body', m.body));
+  if (m.body) box.append(text(m));
   const a = link(m); if (a) { a.className = 'mz-link'; box.append(a); }
   li.append(box);
   return li;
@@ -210,6 +219,8 @@ export async function initMensajes() {
   await Promise.all([styles, got]);
   if (failed) { start(); return; }
   now = plan(list, load());
+  // Reactivado: lo que la cuenta tenía apuntado como leído ya no vale.
+  if (now.back.length) try { sessionStorage.removeItem(CACHE); } catch { /* sin almacenamiento */ }
   // Lo que se acaba de abrir desde una notificación push ya está leído. En la portada no se ve cuál era: se abre la lista.
   const home = /^(\/(en|ca|fr|it))?\/$/.test(location.pathname) && !location.search && !location.hash;
   if (from && !home) await onRead([from]);

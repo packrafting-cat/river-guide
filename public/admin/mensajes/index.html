@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Mensajes destacados · administración · The River Guide</title>
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/css/mensajes.css?v=2" data-mensajes>
+  <link rel="stylesheet" href="/css/mensajes.css?v=3" data-mensajes>
   <style>
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
@@ -19,6 +19,7 @@
     :focus-visible { outline: 3px solid #19a7a0; outline-offset: 2px; }
     input, textarea, select { font: inherit; width: 100%; padding: 9px 10px; border: 1px solid #8a9ca7; border-radius: 6px; background: #fff; color: inherit; }
     label { display: block; margin: 0 0 12px; font-weight: 600; } label input, label textarea, label select { font-weight: 400; margin-top: 3px; } label small, .hint { color: #52626d; font-weight: 400; }
+    label small.bad { color: #b93426; font-weight: 600; }
     .check input { width: auto; margin: 0 4px 0 0; } .check small { display: block; }
     .first { margin: 4px 0 10px; } .file { margin: 0; position: relative; } .file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; } .file span { display: block; padding: 9px 13px; border-radius: 6px; background: #e3ebef; font-weight: 400; } .file:focus-within span { outline: 3px solid #19a7a0; outline-offset: 2px; }
     #image canvas { display: block; width: 100%; max-width: 480px; border-radius: 8px; cursor: grab; touch-action: none; margin: 0 0 10px; } #image canvas:active { cursor: grabbing; } #image .alt { margin-top: 12px; } input[type=range] { padding: 0; min-height: 32px; accent-color: #0d6f6a; }
@@ -38,12 +39,12 @@
   <main>
     <p id="msg" class="msg" role="status" hidden></p>
     <div id="panel" hidden>
-      <p class="hint">Cada visitante ve flotar un solo mensaje al entrar. Cuando lo cierra no vuelve a salir, y puede releerlo en la campana de la cabecera durante un año.</p>
+      <p class="hint">Cada visitante ve flotar un solo mensaje al entrar. Cuando lo cierra no vuelve a salir (salvo que pulses «Volver a mostrar a todos»), y puede releerlo en la campana de la cabecera durante un año.</p>
       <button type="button" id="new" class="ok">Escribir un mensaje</button>
       <form id="form" hidden novalidate>
         <h2 id="ft">Mensaje nuevo</h2>
         <label>Título<input name="title" maxlength="80"></label>
-        <label>Texto<textarea name="body" rows="4" maxlength="400"></textarea><small>En el móvil se ven tres líneas y un botón «Leer más».</small></label>
+        <label>Texto<textarea name="body" rows="4" maxlength="1200"></textarea><small>Para poner un enlace: <code>[Añadir un descenso](/proponer/?descenso)</code>. En el móvil se ven tres líneas y un botón «Leer más».</small> <small id="count"></small></label>
         <div class="two">
           <label>Tipo<select name="kind"></select><small>Si coinciden varios, «Importante» sale primero. Las correcciones solo salen en la campana y no suman al número.</small></label>
           <label>Dónde sale<select name="mode"><option value="flotante">Flotante y campana</option><option value="lista">Solo en la campana</option></select></label>
@@ -79,6 +80,6 @@
       <div id="list" style="margin-top:14px"></div>
     </div>
   </main>
-  <script type="module" src="/admin/mensajes/admin-mensajes.js?v=3"></script>
+  <script type="module" src="/admin/mensajes/admin-mensajes.js?v=4"></script>
 </body>
 </html>

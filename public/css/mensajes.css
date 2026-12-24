@@ -9,6 +9,7 @@
 .mz-kind { margin: 0 0 2px; font-size: 13px; color: #5b6b76; }
 .mz-card h2 { margin: 0; padding-right: 34px; font-size: 17px; line-height: 1.3; overflow-wrap: anywhere; }
 .mz-body { margin: 4px 0 0; font-size: 14.5px; line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; }
+.mz-body a { display: inline-block; padding: 3px 0; color: var(--accent-ink, #0d6f6a); font-weight: 600; } .mz-card .mz-body a { color: #0d6f6a; }
 .mz-img { display: block; width: 100%; height: auto; margin: 8px 0; border-radius: 10px; object-fit: cover; background: #dfe8ec; }
 .mz-x { position: absolute; top: 2px; right: 2px; width: 44px; height: 44px; border: 0; background: none; color: #5b6b76; font-size: 26px; line-height: 1; cursor: pointer; }
 .mz-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 10px; } .mz-acts:not(:has(> :not([hidden]))) { display: none; }
@@ -32,4 +33,4 @@
   .mz-card { left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); width: auto; }
   .mz-card .mz-body { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 }
-[data-theme=dark] .mz-card { background: #172a35; color: #e3edf2; } [data-theme=dark] :is(.mz-kind, .mz-x) { color: #9db0bb; } [data-theme=dark] .mz-list { color: #6fd3cc; }
+[data-theme=dark] .mz-card { background: #172a35; color: #e3edf2; } [data-theme=dark] :is(.mz-kind, .mz-x) { color: #9db0bb; } [data-theme=dark] :is(.mz-list, .mz-card .mz-body a) { color: #6fd3cc; }

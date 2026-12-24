@@ -7,6 +7,7 @@
  *   PUT    /api/mensajes/<id>    → guarda el mensaje entero
  *   DELETE /api/mensajes/<id>
  *   POST   /api/mensajes/<id>/push → envía el siguiente lote por push (zona «push»). { sent, done }; se repite hasta done
+ *   POST   /api/mensajes/<id>/reactivar → vuelve a flotar y a contar como sin leer, también para quien ya lo cerró. { message }
  *   POST   /api/mensajes/enviar  → abierto: envía el siguiente lote de los programados por push que ya han empezado
  *                                y, cuando no queda ninguno, los avisos de compras conjuntas que tocan. { pending }
  *   POST   /api/mensajes/imagen  → guarda un JPEG (?original=1: la foto sin recortar). { id }
@@ -23,7 +24,7 @@ import { buyTick, buyVisit } from '../../_lib/compras-avisos.js';
 import { ensureMensajes, stamp, today } from '../../_lib/mensajes.js';
 import { getImg, hasImg, isImg, saveImg, sweepImgs } from '../../_lib/mensajes-img.js';
 import { pushTo, saveMessage, schema } from '../../_lib/push.js';
-import { KINDS, LANGS, LIMITS, SHAPES, isLive, quiet, safeUrl } from '../../../public/js/mensajes-modelo.js';
+import { KINDS, LANGS, LIMITS, SHAPES, bodyError, isLive, plain, quiet, safeUrl } from '../../../public/js/mensajes-modelo.js';
 
 const json = (data, status = 200, cache = 'no-store') => new Response(JSON.stringify(data), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': cache },
@@ -31,13 +32,15 @@ const json = (data, status = 200, cache = 'no-store') => new Response(JSON.strin
 const clean = (s, max) => String(s ?? '').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim().slice(0, max);
 const isDay = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
 /** Sin push_cursor: es la dirección de avisos de alguien. */
-const parse = ({ push_mid, push_cursor, push_done, push_sent, push_auto, ...row }) => ({ ...row, hour: row.hour || '', crop: row.crop ? JSON.parse(row.crop) : null, autopush: !!push_auto, tr: JSON.parse(row.tr || '{}'), push: push_mid ? { done: push_done, sent: push_sent || 0 } : null });
+const parse = ({ push_mid, push_cursor, push_done, push_sent, push_auto, ...row }) => ({ ...row, hour: row.hour || '', rev: row.rev || 0, crop: row.crop ? JSON.parse(row.crop) : null, autopush: !!push_auto, tr: JSON.parse(row.tr || '{}'), push: push_mid ? { done: push_done, sent: push_sent || 0 } : null });
 
 /** Valida lo que llega del formulario → { m } o { error }. */
 function read(b) {
   const m = { kind: b.kind, mode: b.mode, status: b.status, starts: String(b.starts ?? ''), hour: String(b.hour ?? ''), ends: String(b.ends ?? '') };
   for (const k of ['title', 'body', 'cta', 'alt']) m[k] = clean(b[k], LIMITS[k]);
   if (!m.title) return { error: 'Falta el título.' };
+  const wrong = bodyError(m.body);
+  if (wrong) return { error: wrong };
   if (!Object.hasOwn(KINDS, m.kind) || !['flotante', 'lista'].includes(m.mode) || !['draft', 'published'].includes(m.status)) return { error: 'Hay una opción no válida.' };
   if (!isDay(m.starts) || !isDay(m.ends)) return { error: 'Revisa las fechas.' };
   if (m.hour && !/^([01]\d|2[0-3]):[0-5]\d$/.test(m.hour)) return { error: 'Revisa la hora.' };
@@ -56,6 +59,8 @@ function read(b) {
   for (const l of LANGS) {
     const t = {};
     for (const k of ['title', 'body', 'cta']) { const v = clean(b.tr?.[l]?.[k], LIMITS[k]); if (v) t[k] = v; }
+    const bad = bodyError(t.body);
+    if (bad) return { error: `Traducción (${l}): ${bad}` };
     if (Object.keys(t).length) tr[l] = t;
   }
   if (quiet(m.kind)) m.mode = 'lista';
@@ -79,7 +84,7 @@ async function sendPush(db, id, auto) {
     return json({ sent: 0, done: true });
   }
   if (!results.length && m.push_cursor == null) return json({ error: 'Nadie ha activado todavía este tipo de push.' }, 400);
-  const done = results.length < BATCH, mid = m.push_mid || await saveMessage(db, { title: m.title, body: m.body, url: m.url || '/', ref: `m${id}` });
+  const done = results.length < BATCH, mid = m.push_mid || await saveMessage(db, { title: m.title, body: plain(m.body), url: m.url || '/', ref: `m${id}` });
   const claim = await db.prepare("UPDATE mensajes SET push_mid = ?, push_cursor = ?, push_done = ? WHERE id = ? AND status = 'published' AND push_done IS NULL AND push_cursor IS ? RETURNING id")
     .bind(mid, results.at(-1)?.endpoint ?? m.push_cursor, done ? new Date().toISOString() : null, id, m.push_cursor).first();
   if (!claim) return json({ sent: m.push_sent || 0, done: false }); // otro proceso se ha quedado este lote: se sigue con el siguiente
@@ -101,10 +106,10 @@ export async function onRequest({ request, env, params, waitUntil }) {
   const db = env.DB, path = params.path || [], key = path[0] || '', method = request.method;
   const image = key === 'imagen' && path.length <= 2, cut = method === 'GET' && image && isImg(path[1] || '') && path[1][0] !== 's';
   const due = method === 'POST' && path.length === 1 && key === 'enviar';
-  const open = method === 'GET' && !path.length, own = path.length === 1 && ['mios', 'leidos'].includes(key), sending = path.length === 2 && path[1] === 'push';
+  const open = method === 'GET' && !path.length, own = path.length === 1 && ['mios', 'leidos'].includes(key), sending = path.length === 2 && path[1] === 'push', again = path.length === 2 && path[1] === 'reactivar';
   if (!open && !own && !cut && !due) { const no = await deny(request, env, sending ? 'push' : 'mensajes'); if (no) return no; }
   if (!db) return json({ error: 'falta la base de datos D1 (binding DB)' }, 500);
-  if (path.length > 1 && !sending && !image) return json({ error: 'no existe' }, 404);
+  if (path.length > 1 && !sending && !again && !image) return json({ error: 'no existe' }, 404);
   await ensureMensajes(db);
 
   if (image) {
@@ -142,7 +147,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
     waitUntil?.(sendDue(db).catch((e) => console.log('push programado:', e.message)).then(() => buyVisit(db)));
     const { results } = await db.prepare("SELECT * FROM mensajes WHERE status = 'published' AND starts || 'T' || COALESCE(NULLIF(hour, ''), '00:00') <= ? AND ends >= date(?, '-1 year') ORDER BY starts DESC, hour DESC, id DESC LIMIT 90").bind(now, day).all();
     // Cinco minutos en el navegador: lo pide cada página que se abre.
-    return json({ messages: results.map(parse).map((m) => ({ id: m.id, kind: m.kind, title: m.title, body: m.body, url: m.url, cta: m.cta, tr: m.tr, date: m.starts, live: isLive(m, now), pop: m.mode === 'flotante', ...(m.img && { img: { src: `/api/mensajes/imagen/${m.img}`, r: m.crop.r, alt: m.alt } }) })) }, 200, 'public, max-age=300');
+    return json({ messages: results.map(parse).map((m) => ({ id: m.id, kind: m.kind, title: m.title, body: m.body, url: m.url, cta: m.cta, tr: m.tr, date: m.starts, live: isLive(m, now), pop: m.mode === 'flotante', ...(m.rev && { rev: m.rev }), ...(m.img && { img: { src: `/api/mensajes/imagen/${m.img}`, r: m.crop.r, alt: m.alt } }) })) }, 200, 'public, max-age=300');
   }
   if (method === 'GET' && key === 'admin') {
     const { results } = await db.prepare('SELECT * FROM mensajes ORDER BY starts DESC, hour DESC, id DESC').all();
@@ -154,6 +159,15 @@ export async function onRequest({ request, env, params, waitUntil }) {
   }
   const id = /^\d{1,9}$/.test(key) ? Number(key) : null;
   if (sending) return method === 'POST' && id ? sendPush(db, id) : json({ error: 'no existe' }, 404);
+  if (again) {
+    if (method !== 'POST' || !id) return json({ error: 'no existe' }, 404);
+    const m = await db.prepare('SELECT * FROM mensajes WHERE id = ?').bind(id).first();
+    if (!m) return json({ error: 'El mensaje ya no existe.' }, 404);
+    if (m.status !== 'published' || m.mode !== 'flotante' || !isLive(m, stamp())) return json({ error: 'Solo se reactivan los mensajes que están flotando. Si ya ha terminado, cambia antes la fecha de fin.' }, 400);
+    const r = await db.prepare('UPDATE mensajes SET rev = COALESCE(rev, 0) + 1 WHERE id = ? RETURNING *').bind(id).first();
+    await db.prepare('DELETE FROM mensajes_leidos WHERE mid = ?').bind(id).run();
+    return json({ message: parse(r) });
+  }
   if (method === 'DELETE' && id) {
     const r = await db.prepare('DELETE FROM mensajes WHERE id = ? RETURNING id').bind(id).first();
     await sweepImgs(db);

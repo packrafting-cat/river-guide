@@ -11,8 +11,9 @@ export async function ensureMensajes(db) {
   await db.prepare('CREATE TABLE IF NOT EXISTS mensajes (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, mode TEXT NOT NULL, status TEXT NOT NULL, starts TEXT NOT NULL, ends TEXT NOT NULL, title TEXT NOT NULL, body TEXT, url TEXT, cta TEXT, tr TEXT, by TEXT, created TEXT, updated TEXT)').run();
   await db.prepare('CREATE TABLE IF NOT EXISTS mensajes_leidos (uid TEXT NOT NULL, mid INTEGER NOT NULL, PRIMARY KEY (uid, mid))').run();
   // Envío por push: mensaje enviado, por qué dispositivo va, cuándo acabó y a cuántos llegó.
+  // rev: veces que se ha reactivado (vuelve a flotar para todo el mundo).
   // hour: «10:00» o vacío (medianoche) · push_auto: sale por push al empezar · img: recortada, img_src: original, crop: su recorte.
-  for (const c of ['hour TEXT', 'push_auto INTEGER', 'img TEXT', 'img_src TEXT', 'crop TEXT', 'alt TEXT', 'push_mid INTEGER', 'push_cursor TEXT', 'push_done TEXT', 'push_sent INTEGER DEFAULT 0']) {
+  for (const c of ['hour TEXT', 'push_auto INTEGER', 'img TEXT', 'img_src TEXT', 'crop TEXT', 'alt TEXT', 'push_mid INTEGER', 'push_cursor TEXT', 'push_done TEXT', 'push_sent INTEGER DEFAULT 0', 'rev INTEGER DEFAULT 0']) {
     try { await db.prepare(`ALTER TABLE mensajes ADD COLUMN ${c}`).run(); } catch { /* ya existe */ }
   }
   ready.add(db);
