@@ -1,0 +1,92 @@
+{
+  "id": "escabas-s5-canamares-priego-estrecho-de-priego",
+  "river": "Escabas",
+  "section": "S5 · Cañamares – Priego (Estrecho de Priego)",
+  "country": "España",
+  "region": "Castilla-La Mancha",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Guadiela › Escabas",
+  "putIn": "Playa de Cañamares",
+  "takeOut": "Puente Allende, Priego",
+  "start": [
+    40.465867,
+    -2.226655
+  ],
+  "end": [
+    40.443922,
+    -2.311101
+  ],
+  "km": 9.5,
+  "duration": "3 h 30 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 5, p. 438",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "II (3, X)",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "⚠️ No sabemos por dónde se portea el sifón: reconócelo desde tierra. Infranqueable: sifón fuerte pasado el puente del estrecho. Paredes verticales, salidas muy difíciles y troncos acumulados. Presa pequeña después: porteo por la derecha.",
+  "description": "Época: marzo a mayo. Caudal ideal según la fuente: 10–12 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 438), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1218
+  },
+  "flow": {
+    "gauge": "ROEA 3045 Priego",
+    "gaugeUrl": null,
+    "min": "10",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": 10,
+        "gmin": 10,
+        "gmax": 12,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/escabas/s5-canamares-priego-estrecho-de-priego/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

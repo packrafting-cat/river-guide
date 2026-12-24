@@ -1,0 +1,97 @@
+{
+  "id": "escabas-s4-la-sernilla-canamares",
+  "river": "Escabas",
+  "section": "S4 · La Sernilla – Cañamares",
+  "country": "España",
+  "region": "Castilla-La Mancha",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Guadiela › Escabas",
+  "putIn": "La Sernilla",
+  "takeOut": "Playa de Cañamares",
+  "start": [
+    40.449196,
+    -2.158616
+  ],
+  "end": [
+    40.467724,
+    -2.223425
+  ],
+  "km": 9.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 4, p. 434",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "II (4)",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Cascadas seguidas de 3+ un kilómetro antes de las piscinas. Ramas y troncos desde los túneles de la carretera.",
+  "description": "Época: marzo a mayo. Caudal ideal según la fuente: 10–12 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 434), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1217
+  },
+  "flow": {
+    "gauge": "Escala en las piscinas de Cañamares (8–10 cm); ROEA 3045 Priego",
+    "gaugeUrl": null,
+    "min": "10",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": 10,
+        "gmin": 10,
+        "gmax": 12,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/escabas/s4-la-sernilla-canamares/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

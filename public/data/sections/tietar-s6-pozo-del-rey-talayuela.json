@@ -1,0 +1,92 @@
+{
+  "id": "tietar-s6-pozo-del-rey-talayuela",
+  "river": "Tiétar",
+  "section": "S6 · Pozo del Rey – Talayuela",
+  "country": "España",
+  "region": "Extremadura",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Tiétar",
+  "putIn": "Pozo del Rey",
+  "takeOut": "Puente de Talayuela",
+  "start": [
+    40.069122,
+    -5.464394
+  ],
+  "end": [
+    40.022352,
+    -5.612065
+  ],
+  "km": 15.8,
+  "duration": "4 h 25 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 6, p. 670",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "⚠️ El mapa de la fuente marca un paso de 3 al inicio, sin explicarlo. Crecidas de más de 700 m³/s. Pescadores en las orillas.",
+  "description": "Época: octubre a abril. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 670), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1245
+  },
+  "flow": {
+    "gauge": "Desembalse de Rosarito + AR-30, AR-31 y AR-32",
+    "gaugeUrl": null,
+    "min": "10",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": 10,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/tietar/s6-pozo-del-rey-talayuela/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

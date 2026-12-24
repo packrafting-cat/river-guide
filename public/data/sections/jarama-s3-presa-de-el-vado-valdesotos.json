@@ -1,0 +1,92 @@
+{
+  "id": "jarama-s3-presa-de-el-vado-valdesotos",
+  "river": "Jarama",
+  "section": "S3 · Presa de El Vado – Valdesotos",
+  "country": "España",
+  "region": "Castilla-La Mancha",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Jarama",
+  "putIn": "Base de la presa de El Vado",
+  "takeOut": "Puente de Valdesotos",
+  "start": [
+    40.997128,
+    -3.294611
+  ],
+  "end": [
+    40.947258,
+    -3.31245
+  ],
+  "km": 8.82,
+  "duration": "2 h 40 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 3, p. 478",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "III (3+)",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "⛔ Tramo no autorizado por la Confederación Hidrográfica del Tajo, según la fuente (2015). Comprueba la norma vigente antes de ir. Salto de 1 m sobre una vagoneta metálica a la entrada del cañón, con rebufo. Cauce de 2–3 m entre paredes. Troncos.",
+  "description": "Época: con lluvias o desembalse. Caudal ideal según la fuente: 12–15 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 478), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1224
+  },
+  "flow": {
+    "gauge": "Desembalse de El Vado",
+    "gaugeUrl": null,
+    "min": "12",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": 12,
+        "gmin": 12,
+        "gmax": 15,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/jarama/s3-presa-de-el-vado-valdesotos/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

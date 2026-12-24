@@ -1,0 +1,107 @@
+{
+  "id": "tietar-s2-la-iglesuela-buenaventura",
+  "river": "Tiétar",
+  "section": "S2 · La Iglesuela – Buenaventura",
+  "country": "España",
+  "region": "Castilla y León",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Tiétar",
+  "putIn": "Puente de La Iglesuela (CM-5006)",
+  "takeOut": "Puente de Buenaventura",
+  "start": [
+    40.25992,
+    -4.747359
+  ],
+  "end": [
+    40.204481,
+    -4.86385
+  ],
+  "km": 14.7,
+  "duration": "4 h 10 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 2, p. 656",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "II (3)",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Paso de 3 en los primeros 800 m. Troncos y ramas. Subidas repentinas a 60–70 m³/s.",
+  "description": "Época: octubre a abril, tras lluvias. Caudal ideal según la fuente: 35–40 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 656), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1241
+  },
+  "flow": {
+    "gauge": "AR-28 La Iglesuela",
+    "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR28#nav",
+    "min": "15",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": 15,
+        "gmin": 35,
+        "gmax": 40,
+        "max": null
+      }
+    ],
+    "station": {
+      "src": "saih-tajo",
+      "id": "AR28",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "saih-tajo",
+        "id": "AR28",
+        "api": false,
+        "name": "SAIH Tajo",
+        "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR28#nav",
+        "label": "AR-28 La Iglesuela"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/tietar/s2-la-iglesuela-buenaventura/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

@@ -1,0 +1,107 @@
+{
+  "id": "tietar-s3-buenaventura-hontanares",
+  "river": "Tiétar",
+  "section": "S3 · Buenaventura – Hontanares",
+  "country": "España",
+  "region": "Castilla y León",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Tiétar",
+  "putIn": "Puente de Buenaventura",
+  "takeOut": "Puente de Hontanares",
+  "start": [
+    40.204481,
+    -4.86385
+  ],
+  "end": [
+    40.158742,
+    -5.015418
+  ],
+  "km": 16.1,
+  "duration": "4 h 25 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 3, p. 660",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Algún tronco. Llega a 100 m³/s con facilidad.",
+  "description": "Época: octubre a abril, tras lluvias o deshielo. Caudal ideal según la fuente: 40–45 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 660), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1242
+  },
+  "flow": {
+    "gauge": "AR-29 Ramacastañas",
+    "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR29#nav",
+    "min": "20",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": 20,
+        "gmin": 40,
+        "gmax": 45,
+        "max": null
+      }
+    ],
+    "station": {
+      "src": "saih-tajo",
+      "id": "AR29",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "saih-tajo",
+        "id": "AR29",
+        "api": false,
+        "name": "SAIH Tajo",
+        "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR29#nav",
+        "label": "AR-29 Ramacastañas"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/tietar/s3-buenaventura-hontanares/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

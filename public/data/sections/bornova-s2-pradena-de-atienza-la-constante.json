@@ -1,0 +1,92 @@
+{
+  "id": "bornova-s2-pradena-de-atienza-la-constante",
+  "river": "Bornova",
+  "section": "S2 · Prádena de Atienza – La Constante",
+  "country": "España",
+  "region": "Castilla-La Mancha",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Jarama › Henares › Bornova",
+  "putIn": "Puente de Prádena de Atienza",
+  "takeOut": "Antes de la fábrica La Constante, orilla izquierda",
+  "start": [
+    41.183914,
+    -2.981723
+  ],
+  "end": [
+    41.134576,
+    -2.984807
+  ],
+  "km": 9.3,
+  "duration": "2 h 40 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 2, p. 396",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "II (3)",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Troncos frecuentes desde la junta con el Pelagallinas. Rápidos y cascadas de 3. Zona aislada.",
+  "description": "Época: octubre a abril, con lluvia o deshielo. Caudal ideal según la fuente: 10–12 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 396), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1210
+  },
+  "flow": {
+    "gauge": "Entrada al embalse de Alcorlo (E_09): 0,36 hm³/h",
+    "gaugeUrl": null,
+    "min": "10",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": 10,
+        "gmin": 10,
+        "gmax": 12,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/bornova/s2-pradena-de-atienza-la-constante/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

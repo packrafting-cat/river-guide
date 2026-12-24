@@ -1,0 +1,92 @@
+{
+  "id": "escabas-s3-molino-de-poyatos-la-sernilla",
+  "river": "Escabas",
+  "section": "S3 · Molino de Poyatos – La Sernilla",
+  "country": "España",
+  "region": "Castilla-La Mancha",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Guadiela › Escabas",
+  "putIn": "Azud del Molino de Poyatos",
+  "takeOut": "La Sernilla",
+  "start": [
+    40.412381,
+    -2.061238
+  ],
+  "end": [
+    40.449196,
+    -2.158616
+  ],
+  "km": 11.7,
+  "duration": "3 h 24 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 3, p. 430",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "II (4)",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Presas de los molinos: porteo por la derecha. Salidas fáciles a la carretera.",
+  "description": "Época: marzo a mayo. Caudal ideal según la fuente: 10–12 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 430), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1216
+  },
+  "flow": {
+    "gauge": "Escala en las piscinas de Cañamares (8–10 cm); ROEA 3045 Priego",
+    "gaugeUrl": null,
+    "min": "10",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": 10,
+        "gmin": 10,
+        "gmax": 12,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/escabas/s3-molino-de-poyatos-la-sernilla/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

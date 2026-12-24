@@ -1,0 +1,107 @@
+{
+  "id": "jarama-s7-torremocha-puente-de-la-n-320",
+  "river": "Jarama",
+  "section": "S7 · Torremocha – puente de la N-320",
+  "country": "España",
+  "region": "Madrid",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Jarama",
+  "putIn": "Antigua fábrica de harinas de Torremocha",
+  "takeOut": "Merendero junto al puente de la N-320",
+  "start": [
+    40.844935,
+    -3.470037
+  ],
+  "end": [
+    40.772147,
+    -3.516891
+  ],
+  "km": 11.4,
+  "duration": "3 h",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 7, p. 492",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "II (2+)",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Presa al empezar: porteo por la izquierda o embarcar debajo. Dos presas de troncos que hay que superar. Pozas con corriente contra la pared en Caraquiz.",
+  "description": "Época: noviembre a mayo. Caudal ideal según la fuente: 12–20 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 492), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1228
+  },
+  "flow": {
+    "gauge": "AR-16 Valdepeñas: 0,80–1,30 m",
+    "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR16#nav",
+    "min": "12",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": 12,
+        "gmin": 12,
+        "gmax": 20,
+        "max": null
+      }
+    ],
+    "station": {
+      "src": "saih-tajo",
+      "id": "AR16",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "saih-tajo",
+        "id": "AR16",
+        "api": false,
+        "name": "SAIH Tajo",
+        "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR16#nav",
+        "label": "AR-16 Valdepeñas: 0,80–1,30 m"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/jarama/s7-torremocha-puente-de-la-n-320/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

@@ -1,0 +1,92 @@
+{
+  "id": "tietar-s9-tejeda-de-tietar-embalse-de-torrejon",
+  "river": "Tiétar",
+  "section": "S9 · Tejeda de Tiétar – embalse de Torrejón",
+  "country": "España",
+  "region": "Extremadura",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Tiétar",
+  "putIn": "Tejeda de Tiétar",
+  "takeOut": "Cola del embalse de Torrejón-Tiétar (La Bazagona)",
+  "start": [
+    39.981874,
+    -5.811584
+  ],
+  "end": [
+    39.918684,
+    -5.915108
+  ],
+  "km": 12.5,
+  "duration": "3 h 30 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 9, p. 680",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "⚠️ Acaba en el límite del Parque Nacional de Monfragüe: no sigas río abajo sin permiso. Crecidas de hasta 900 m³/s.",
+  "description": "Época: octubre a abril. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 680), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1248
+  },
+  "flow": {
+    "gauge": "Desembalse de Rosarito + AR-30 a AR-33",
+    "gaugeUrl": null,
+    "min": "15",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": 15,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/tietar/s9-tejeda-de-tietar-embalse-de-torrejon/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

@@ -1,0 +1,107 @@
+{
+  "id": "jarama-s6-rio-lozoya-torremocha",
+  "river": "Jarama",
+  "section": "S6 · Río Lozoya – Torremocha",
+  "country": "España",
+  "region": "Madrid",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Jarama",
+  "putIn": "400 m antes de la junta con el Lozoya",
+  "takeOut": "Antigua fábrica de harinas de Torremocha, orilla derecha",
+  "start": [
+    40.870597,
+    -3.451847
+  ],
+  "end": [
+    40.844493,
+    -3.470163
+  ],
+  "km": 5.2,
+  "duration": "1 h 40 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 6, p. 488",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "II (2+)",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Presa de 5 m justo después de la salida: no pasarse el desembarque. Azud de Valdentales, por los ojos centrales. Arbolado muy cerrado en la junta con el Lozoya.",
+  "description": "Época: noviembre a mayo. Caudal ideal según la fuente: 12–20 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 488), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1227
+  },
+  "flow": {
+    "gauge": "AR-16 Valdepeñas: 0,80–1,30 m",
+    "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR16#nav",
+    "min": "12",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": 12,
+        "gmin": 12,
+        "gmax": 20,
+        "max": null
+      }
+    ],
+    "station": {
+      "src": "saih-tajo",
+      "id": "AR16",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "saih-tajo",
+        "id": "AR16",
+        "api": false,
+        "name": "SAIH Tajo",
+        "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR16#nav",
+        "label": "AR-16 Valdepeñas: 0,80–1,30 m"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/jarama/s6-rio-lozoya-torremocha/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

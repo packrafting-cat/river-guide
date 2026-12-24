@@ -1,0 +1,92 @@
+{
+  "id": "lozoya-s3-presa-de-pinilla-embalse-de-riosequillo",
+  "river": "Lozoya",
+  "section": "S3 · Presa de Pinilla – embalse de Riosequillo",
+  "country": "España",
+  "region": "Madrid",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Jarama › Lozoya",
+  "putIn": "200 m por debajo de la minicentral de Pinilla",
+  "takeOut": "Cola del embalse de Riosequillo",
+  "start": [
+    40.946234,
+    -3.7718
+  ],
+  "end": [
+    40.953258,
+    -3.694873
+  ],
+  "km": 8.65,
+  "duration": "2 h 30 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 3, p. 532",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "III (4+)",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "⚠️ El mapa de la fuente marca un paso de 5. El cañón se evita embarcando después del puente del Congosto. Cañón de Encabera, muy estrecho y con marmitas: reconocer; necesita más de 25 m³/s. Dos presas: porteo por la izquierda. Troncos al final.",
+  "description": "Época: con desembalse (abril y mayo). Caudal ideal según la fuente: 25 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 532), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1234
+  },
+  "flow": {
+    "gauge": "Estación 3196, base de la presa de Pinilla",
+    "gaugeUrl": null,
+    "min": "15",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": 15,
+        "gmin": 25,
+        "gmax": 25,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/lozoya/s3-presa-de-pinilla-embalse-de-riosequillo/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

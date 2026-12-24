@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <script>try{var t=(JSON.parse(localStorage.getItem("rg-settings")||"{}").theme)||"light";if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Río Tiétar en packraft y kayak · The River Guide</title>
+  <meta name="description" content="9 tramos del río Tiétar (España) documentados por Packrafting.cat: dificultad, distancia, embarques y crónicas.">
+  <meta name="theme-color" content="#0b2230">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="alternate" type="application/atom+xml" title="The River Guide · Nuevos tramos" href="/feed.xml">
+  <link rel="canonical" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/tietar/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="The River Guide by Packrafting.cat">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Río Tiétar en packraft y kayak · The River Guide">
+  <meta property="og:description" content="9 tramos del río Tiétar (España) documentados por Packrafting.cat: dificultad, distancia, embarques y crónicas.">
+  <meta property="og:url" content="https://kayak-whitewater-river-guide.packrafting.cat/rios/tietar/">
+  <meta property="og:image" content="https://kayak-whitewater-river-guide.packrafting.cat/img/og-default.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@packrafting_cat">
+  <meta name="twitter:title" content="Río Tiétar en packraft y kayak · The River Guide">
+  <meta name="twitter:description" content="9 tramos del río Tiétar (España) documentados por Packrafting.cat: dificultad, distancia, embarques y crónicas.">
+  <meta name="twitter:image" content="https://kayak-whitewater-river-guide.packrafting.cat/img/og-default.jpg">
+  <link rel="stylesheet" href="/css/app.css?v=42">
+  <link rel="stylesheet" href="/css/guia.css?v=5">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/css/tramo.css?v=23">
+  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/engagement.css?v=1">
+  <link rel="stylesheet" href="/css/rio.css?v=4">
+</head>
+<body class="page-guide page-tramo">
+  <header class="topbar">
+    <div class="brand">
+      <a class="brand-logo" href="/guia/" title="The River Guide by Packrafting.cat"><img src="https://storage.ghost.io/c/0c/a7/0ca797d5-9193-4d00-9009-692677964eb1/content/images/2024/11/LogoPackraftingCatAllargatBlanc.png" alt="The River Guide" height="44"></a>
+      <span class="brand-text"><span class="brand-name"><a href="/guia/">The River Guide</a> <span class="brand-by">by <a class="brand-pc" href="https://packrafting.cat" target="_blank" rel="noopener">Packrafting.cat</a></span></span><span class="brand-tag">Rutas de packraft y kayak contadas por quienes las reman</span></span>
+    </div>
+    <nav class="mainnav" id="mainnav" aria-label="Principal">
+      <a href="/">Mapa</a>
+      <a href="/guia/">Guía y regiones</a>
+      <a href="/rios/">Ríos A–Z</a>
+      <a href="/tramos/" class="hide-sm">Tramos</a>
+      <a href="/calendario/" class="hide-sm">Calendario y eventos</a>
+      <a href="/expediciones/" class="hide-sm">Expediciones</a>
+      <a href="/libros/" class="hide-sm">Libros</a>
+      <a href="/participa/" class="hide-sm nav-cta" title="Valora, elige tus ríos, vota y aporta">🙌 Participa</a>
+      <a href="/proponer/" class="hide-sm nav-cta" title="Aporta un descenso o un tramo">➕ Aporta</a>
+      <a href="https://blog.packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Blog</a>
+      <a href="https://packrafting.cat" target="_blank" rel="noopener" class="hide-sm nav-pc">Packrafting.cat</a>
+      <a class="nav-me" href="/mi/" title="Mi River Guide: favoritos, tramos que sigues y ajustes" aria-label="Mi River Guide">👤<span class="hide-sm"> Mi guía</span></a>
+    </nav>
+    <div class="nav-end"><a class="nav-coffee" href="https://buymeacoffee.com/packrafting" target="_blank" rel="noopener" title="Invítanos a un café: apoya The River Guide" aria-label="Invítanos a un café">☕<span class="hide-sm"> Invítanos a un café</span></a><span class="lang-sw" id="lang-sw"><button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" title="Idioma / Language">🌐 ES</button></span><button type="button" class="nav-bell" data-push title="Novedades y avisos" aria-label="Novedades y avisos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22zm7-6V11a7 7 0 00-5.5-6.84V3a1.5 1.5 0 00-3 0v1.16A7 7 0 005 11v5l-2 2v1h18v-1z"/></svg><b class="mz-num" aria-hidden="true" hidden></b></button><div class="acct"><button type="button" class="acct-in" aria-haspopup="dialog">Entrar</button></div></div>
+    <button type="button" class="nav-toggle" aria-controls="mainnav" aria-expanded="false" aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M3 6h18"/><path class="l2" d="M3 12h18"/><path class="l3" d="M3 18h18"/></svg></button>
+    <script>(function first() { try { const bar = document.querySelector('.topbar'), $ = (s) => bar.querySelector(s), get = (k) => localStorage.getItem(k); const lang = (location.pathname.match(/^\/(en|ca|fr|it)(\/|$)/) || [])[1], nav = $('.mainnav'), bell = $('.nav-bell'); if (sessionStorage.getItem('rg-portada') === '0') document.documentElement.classList.add('hero-min'); if (lang && $('.lang-btn')) $('.lang-btn').textContent = '🌐 ' + lang.toUpperCase(); if (!matchMedia('(min-width: 1641px)').matches) { ['.lang-sw', matchMedia('(min-width: 720px)').matches ? '' : '.nav-coffee'].forEach((s) => { if (s && $(s)) nav.append($(s)); }); bar.append(nav); } if (get('rg-con-cuenta') && get('rg-iniciales')) { const b = document.createElement('button'), f = document.createElement('span'), i = document.createElement('span'); b.type = 'button'; b.className = 'acct-me'; f.className = 'acct-face'; i.translate = false; i.textContent = get('rg-iniciales'); f.append(i); b.append(f); $('.acct').replaceChildren(b); const p = JSON.parse(sessionStorage.getItem('rg-foto') || '{}'); if (p.url && p.id === get('rg-me')) { const m = new Image(); m.alt = ''; m.referrerPolicy = 'no-referrer'; m.src = p.url; f.replaceChildren(m); } } const n = get('rg-sin-leer'); if (n) { $('.mz-num').textContent = n; $('.mz-num').hidden = false; } if (get('rg-push-on')) bell.classList.add('is-on'); } catch {} })()</script>
+  </header>
+
+  
+  <main class="tramo rio">
+    <section class="hero-guide hero-index"><div class="wrap">
+      <p class="eyebrow"><a href="/rios/">Índice de ríos</a></p>
+      <h1>Río Tiétar</h1>
+      <p class="lead"><a href="/paises/espana/">España</a> · 9 tramos · 126,4 km · cuenca: <a href="/cuencas/tajo/">Tajo</a></p>
+      <p class="basin-chain">Tajo › Tiétar</p>
+      
+      <div class="cta"><a class="btn primary big" href="/?q=Ti%C3%A9tar">Ver en el mapa</a></div>
+    </div></section>
+    <div class="wrap idx">
+      
+      <nav class="tr-jump" aria-label="En esta página"><a href="#tramos">Tramos</a><a href="#mapa">Mapa</a><a href="#caudal">Caudal ahora</a><a href="#fuentes">Fuentes y medidores</a></nav>
+      <dl class="facts tr-facts rio-stats"><div><dt>Tramos</dt><dd>9</dd></div><div><dt>Kilómetros</dt><dd><span data-km="126.4">126,4 km</span><small>suma de los tramos</small></dd></div><div><dt>Dificultad</dt><dd>Clase I a III</dd></div></dl>
+      
+
+      <section id="tramos" class="tr-block"><h2>Tramos <small>9</small></h2>
+        <ol class="sections tr-river-list"><li><a href="/rios/tietar/s1-garganta-de-valdetejo-la-iglesuela/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c';this.classList.add('th-logo')"><span class="tl"><b>S1 · Garganta de Valdetejo – La Iglesuela</b><small><i class="gb gr-3">III (3+)</i> <span class="tl-km">6,6 km</span> <span>Castilla y León</span></small></span></a></li><li><a href="/rios/tietar/s2-la-iglesuela-buenaventura/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c';this.classList.add('th-logo')"><span class="tl"><b>S2 · La Iglesuela – Buenaventura</b><small><i class="gb gr-2">II (3)</i> <span class="tl-km">14,7 km</span> <span>Castilla y León</span></small></span></a></li><li><a href="/rios/tietar/s3-buenaventura-hontanares/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c';this.classList.add('th-logo')"><span class="tl"><b>S3 · Buenaventura – Hontanares</b><small><i class="gb gr-2">II</i> <span class="tl-km">16,1 km</span> <span>Castilla y León</span></small></span></a></li><li><a href="/rios/tietar/s4-hontanares-embalse-de-rosarito/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c';this.classList.add('th-logo')"><span class="tl"><b>S4 · Hontanares – embalse de Rosarito</b><small><i class="gb gr-2">II (3)</i> <span class="tl-km">24,5 km</span> <span>Castilla y León</span></small></span></a></li><li><a href="/rios/tietar/s5-aldea-tudal-pozo-del-rey/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c';this.classList.add('th-logo')"><span class="tl"><b>S5 · Aldea Tudal – Pozo del Rey</b><small><i class="gb gr-2">II (2+)</i> <span class="tl-km">14,6 km</span> <span>Extremadura</span></small></span></a></li><li><a href="/rios/tietar/s6-pozo-del-rey-talayuela/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c';this.classList.add('th-logo')"><span class="tl"><b>S6 · Pozo del Rey – Talayuela</b><small><i class="gb gr-2">II</i> <span class="tl-km">15,8 km</span> <span>Extremadura</span></small></span></a></li><li><a href="/rios/tietar/s7-talayuela-jaraiz-de-la-vera/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c';this.classList.add('th-logo')"><span class="tl"><b>S7 · Talayuela – Jaraíz de la Vera</b><small><i class="gb gr-2">II</i> <span class="tl-km">10,2 km</span> <span>Extremadura</span></small></span></a></li><li><a href="/rios/tietar/s8-jaraiz-de-la-vera-tejeda-de-tietar/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c';this.classList.add('th-logo')"><span class="tl"><b>S8 · Jaraíz de la Vera – Tejeda de Tiétar</b><small><i class="gb gr-2">II</i> <span class="tl-km">11,4 km</span> <span>Extremadura</span></small></span></a></li><li><a href="/rios/tietar/s9-tejeda-de-tietar-embalse-de-torrejon/"><img class="th th-logo" src="https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c';this.classList.add('th-logo')"><span class="tl"><b>S9 · Tejeda de Tiétar – embalse de Torrejón</b><small><i class="gb gr-2">I-II</i> <span class="tl-km">12,5 km</span> <span>Extremadura</span></small></span></a></li></ol>
+      </section>
+
+      <section id="mapa" class="tr-block"><h2>Mapa del río</h2>
+        <div id="rio-map" class="tr-map rio-map" role="img" aria-label="Mapa con los tramos del río"></div>
+        <p class="rio-legend"><span><i style="background:#2f9e5b"></i>I-II</span><span><i style="background:#2378c8"></i>III</span><span><i class="dot"></i>Embarque</span></p>
+        <p class="note">Cada tramo con el color de su clase: línea continua, track GPS o cauce; discontinua, solo embarque y desembarque. Toca un tramo para abrir su ficha.</p>
+      </section>
+
+      <section id="caudal" class="tr-block"><h2>Caudal ahora</h2>
+        <p class="note">Estado de navegación según el medidor propio y su rango. Las referencias orientativas solo muestran lecturas, sin valorar la navegación.</p>
+        <ul class="rio-flow"><li><a class="rio-flow-name" href="/rios/tietar/s1-garganta-de-valdetejo-la-iglesuela/"><i class="gb gr-3">III (3+)</i>S1 · Garganta de Valdetejo – La Iglesuela</a><div data-rio-flow="0"></div></li><li><a class="rio-flow-name" href="/rios/tietar/s2-la-iglesuela-buenaventura/"><i class="gb gr-2">II (3)</i>S2 · La Iglesuela – Buenaventura</a><div data-rio-flow="1"></div></li><li><a class="rio-flow-name" href="/rios/tietar/s3-buenaventura-hontanares/"><i class="gb gr-2">II</i>S3 · Buenaventura – Hontanares</a><div data-rio-flow="2"></div></li><li><a class="rio-flow-name" href="/rios/tietar/s4-hontanares-embalse-de-rosarito/"><i class="gb gr-2">II (3)</i>S4 · Hontanares – embalse de Rosarito</a><div data-rio-flow="3"></div></li><li><a class="rio-flow-name" href="/rios/tietar/s5-aldea-tudal-pozo-del-rey/"><i class="gb gr-2">II (2+)</i>S5 · Aldea Tudal – Pozo del Rey</a><div data-rio-flow="4"></div></li><li><a class="rio-flow-name" href="/rios/tietar/s6-pozo-del-rey-talayuela/"><i class="gb gr-2">II</i>S6 · Pozo del Rey – Talayuela</a><div data-rio-flow="5"></div></li><li><a class="rio-flow-name" href="/rios/tietar/s7-talayuela-jaraiz-de-la-vera/"><i class="gb gr-2">II</i>S7 · Talayuela – Jaraíz de la Vera</a><div data-rio-flow="6"></div></li><li><a class="rio-flow-name" href="/rios/tietar/s8-jaraiz-de-la-vera-tejeda-de-tietar/"><i class="gb gr-2">II</i>S8 · Jaraíz de la Vera – Tejeda de Tiétar</a><div data-rio-flow="7"></div></li><li><a class="rio-flow-name" href="/rios/tietar/s9-tejeda-de-tietar-embalse-de-torrejon/"><i class="gb gr-2">I-II</i>S9 · Tejeda de Tiétar – embalse de Torrejón</a><div data-rio-flow="8"></div></li></ul>
+      </section>
+
+      
+
+      
+
+      
+
+      <section id="fuentes" class="tr-block"><h2>Fuentes y medidores</h2>
+        
+        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR28#nav" target="_blank" rel="noopener">AR-28 La Iglesuela ↗</a><small>SAIH Tajo · solo enlace · 2 tramos con medidor propio</small></li><li><a href="https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR29#nav" target="_blank" rel="noopener">AR-29 Ramacastañas ↗</a><small>SAIH Tajo · solo enlace · 2 tramos con medidor propio</small></li></ul>
+        <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
+      </section>
+
+      
+
+      <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
+    </div>
+  </main>
+  <script type="application/json" id="rio-data">{"river":"Tiétar","map":[{"id":"tietar-s1-garganta-de-valdetejo-la-iglesuela","n":"S1 · Garganta de Valdetejo – La Iglesuela","p":"/rios/tietar/s1-garganta-de-valdetejo-la-iglesuela/","g":"III (3+)","c":"#2378c8","s":[40.287613,-4.700687],"e":[40.25992,-4.747359],"t":false,"k":6.6},{"id":"tietar-s2-la-iglesuela-buenaventura","n":"S2 · La Iglesuela – Buenaventura","p":"/rios/tietar/s2-la-iglesuela-buenaventura/","g":"II (3)","c":"#2f9e5b","s":[40.25992,-4.747359],"e":[40.204481,-4.86385],"t":false,"k":14.7},{"id":"tietar-s3-buenaventura-hontanares","n":"S3 · Buenaventura – Hontanares","p":"/rios/tietar/s3-buenaventura-hontanares/","g":"II","c":"#2f9e5b","s":[40.204481,-4.86385],"e":[40.158742,-5.015418],"t":false,"k":16.1},{"id":"tietar-s4-hontanares-embalse-de-rosarito","n":"S4 · Hontanares – embalse de Rosarito","p":"/rios/tietar/s4-hontanares-embalse-de-rosarito/","g":"II (3)","c":"#2f9e5b","s":[40.158457,-5.018586],"e":[40.105154,-5.209593],"t":false,"k":24.5},{"id":"tietar-s5-aldea-tudal-pozo-del-rey","n":"S5 · Aldea Tudal – Pozo del Rey","p":"/rios/tietar/s5-aldea-tudal-pozo-del-rey/","g":"II (2+)","c":"#2f9e5b","s":[40.111388,-5.327239],"e":[40.069122,-5.464394],"t":false,"k":14.6},{"id":"tietar-s6-pozo-del-rey-talayuela","n":"S6 · Pozo del Rey – Talayuela","p":"/rios/tietar/s6-pozo-del-rey-talayuela/","g":"II","c":"#2f9e5b","s":[40.069122,-5.464394],"e":[40.022352,-5.612065],"t":false,"k":15.8},{"id":"tietar-s7-talayuela-jaraiz-de-la-vera","n":"S7 · Talayuela – Jaraíz de la Vera","p":"/rios/tietar/s7-talayuela-jaraiz-de-la-vera/","g":"II","c":"#2f9e5b","s":[40.022352,-5.612065],"e":[39.981385,-5.703305],"t":false,"k":10.2},{"id":"tietar-s8-jaraiz-de-la-vera-tejeda-de-tietar","n":"S8 · Jaraíz de la Vera – Tejeda de Tiétar","p":"/rios/tietar/s8-jaraiz-de-la-vera-tejeda-de-tietar/","g":"II","c":"#2f9e5b","s":[39.981385,-5.703305],"e":[39.981874,-5.811584],"t":false,"k":11.4},{"id":"tietar-s9-tejeda-de-tietar-embalse-de-torrejon","n":"S9 · Tejeda de Tiétar – embalse de Torrejón","p":"/rios/tietar/s9-tejeda-de-tietar-embalse-de-torrejon/","g":"I-II","c":"#2f9e5b","s":[39.981874,-5.811584],"e":[39.918684,-5.915108],"t":false,"k":12.5}],"flow":[{"id":"tietar-s1-garganta-de-valdetejo-la-iglesuela","kind":"river","grade":"III (3+)","flow":{"gauge":"AR-28 La Iglesuela","gaugeUrl":"https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR28#nav","min":"12","good":null,"max":null,"units":null,"ranges":[{"src":"SUP en embalses y ríos","on":"q","min":12,"gmin":12,"gmax":15,"max":null}],"station":{"src":"saih-tajo","id":"AR28","api":false},"stations":[{"src":"saih-tajo","id":"AR28","api":false,"name":"SAIH Tajo","url":"https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR28#nav","label":"AR-28 La Iglesuela"}]},"links":null},{"id":"tietar-s2-la-iglesuela-buenaventura","kind":"river","grade":"II (3)","flow":{"gauge":"AR-28 La Iglesuela","gaugeUrl":"https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR28#nav","min":"15","good":null,"max":null,"units":null,"ranges":[{"src":"SUP en embalses y ríos","on":"q","min":15,"gmin":35,"gmax":40,"max":null}],"station":{"src":"saih-tajo","id":"AR28","api":false},"stations":[{"src":"saih-tajo","id":"AR28","api":false,"name":"SAIH Tajo","url":"https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR28#nav","label":"AR-28 La Iglesuela"}]},"links":null},{"id":"tietar-s3-buenaventura-hontanares","kind":"river","grade":"II","flow":{"gauge":"AR-29 Ramacastañas","gaugeUrl":"https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR29#nav","min":"20","good":null,"max":null,"units":null,"ranges":[{"src":"SUP en embalses y ríos","on":"q","min":20,"gmin":40,"gmax":45,"max":null}],"station":{"src":"saih-tajo","id":"AR29","api":false},"stations":[{"src":"saih-tajo","id":"AR29","api":false,"name":"SAIH Tajo","url":"https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR29#nav","label":"AR-29 Ramacastañas"}]},"links":null},{"id":"tietar-s4-hontanares-embalse-de-rosarito","kind":"river","grade":"II (3)","flow":{"gauge":"AR-29 Ramacastañas + AR-34 Arenal","gaugeUrl":"https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR29#nav","min":"20","good":null,"max":null,"units":null,"ranges":[{"src":"SUP en embalses y ríos","on":"q","min":20,"gmin":40,"gmax":40,"max":null}],"station":{"src":"saih-tajo","id":"AR29","api":false},"stations":[{"src":"saih-tajo","id":"AR29","api":false,"name":"SAIH Tajo","url":"https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR29#nav","label":"AR-29 Ramacastañas + AR-34 Arenal"}]},"links":null},{"id":"tietar-s5-aldea-tudal-pozo-del-rey","kind":"river","grade":"II (2+)","flow":{"gauge":"Desembalse de Rosarito + AR-30 y AR-31","gaugeUrl":null,"min":"10","good":null,"max":null,"units":null,"ranges":[{"src":"SUP en embalses y ríos","on":"q","min":10,"gmin":null,"gmax":null,"max":null}]},"links":null},{"id":"tietar-s6-pozo-del-rey-talayuela","kind":"river","grade":"II","flow":{"gauge":"Desembalse de Rosarito + AR-30, AR-31 y AR-32","gaugeUrl":null,"min":"10","good":null,"max":null,"units":null,"ranges":[{"src":"SUP en embalses y ríos","on":"q","min":10,"gmin":null,"gmax":null,"max":null}]},"links":null},{"id":"tietar-s7-talayuela-jaraiz-de-la-vera","kind":"river","grade":"II","flow":{"gauge":"Desembalse de Rosarito + AR-30, AR-31 y AR-32","gaugeUrl":null,"min":"12","good":null,"max":null,"units":null,"ranges":[{"src":"SUP en embalses y ríos","on":"q","min":12,"gmin":null,"gmax":null,"max":null}]},"links":null},{"id":"tietar-s8-jaraiz-de-la-vera-tejeda-de-tietar","kind":"river","grade":"II","flow":{"gauge":"Desembalse de Rosarito + AR-30 a AR-33","gaugeUrl":null,"min":"15","good":null,"max":null,"units":null,"ranges":[{"src":"SUP en embalses y ríos","on":"q","min":15,"gmin":null,"gmax":null,"max":null}]},"links":null},{"id":"tietar-s9-tejeda-de-tietar-embalse-de-torrejon","kind":"river","grade":"I-II","flow":{"gauge":"Desembalse de Rosarito + AR-30 a AR-33","gaugeUrl":null,"min":"15","good":null,"max":null,"units":null,"ranges":[{"src":"SUP en embalses y ríos","on":"q","min":15,"gmin":null,"gmax":null,"max":null}]},"links":null}]}</script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <footer class="site-footer">
+    <div class="wrap foot-grid">
+      <div>
+        <img src="https://storage.ghost.io/c/0c/a7/0ca797d5-9193-4d00-9009-692677964eb1/content/images/2024/11/LogoPackraftingCatAllargatBlanc.png" alt="Packrafting.cat" height="30">
+        <p>The River Guide by Packrafting.cat</p>
+      </div>
+      <nav aria-label="Packrafting.cat">
+        <a href="/fuentes/">Fuentes</a>
+        <a href="/material/">Material</a>
+        <a href="/eventos/">Eventos</a>
+        <a href="/colaboradores/">Colaboradores</a>
+        <a href="/libros/">Libros</a>
+        <a href="/estadisticas/">Estadísticas</a>
+        <a href="/podios/">Podios del año</a>
+        <a href="/privacidad/">Privacidad</a>
+        <a href="/reto/">Reto: pon nivel a tu río</a>
+        <a href="https://packrafting.cat" target="_blank" rel="noopener">Web</a>
+        <a href="https://blog.packrafting.cat" target="_blank" rel="noopener">Blog</a>
+        <a href="/app-antigua/">App antigua (AppSheet)</a>
+        <a href="https://blog.packrafting.cat/comunidad-whatsapp-sobre-packraft" target="_blank" rel="noopener">Comunidad de WhatsApp</a>
+        <a href="https://chat.whatsapp.com/FMzUjIZKoBX3cNWxTMSUNy" target="_blank" rel="noopener">Unirse al grupo de WhatsApp</a>
+        <a href="https://blog.packrafting.cat/site/subscribe" target="_blank" rel="noopener">Newsletter</a>
+      </nav>
+      <nav aria-label="Redes sociales" class="social">
+        <a href="https://www.instagram.com/packrafting_cat/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@packrafting_cat" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.facebook.com/p/packraftingcat-61563360628362/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://es.wikiloc.com/wikiloc/user.do?id=82727" target="_blank" rel="noopener">Wikiloc</a>
+        <a href="https://github.com/packrafting-cat/river-guide" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <p class="wrap small" id="updated"></p>
+  </footer>
+
+  <script type="module" src="/js/rio.js?v=6"></script>
+  <script type="module" src="/js/push.js?v=3"></script>
+  <script type="module" src="/js/lang.js?v=3"></script>
+</body>
+</html>

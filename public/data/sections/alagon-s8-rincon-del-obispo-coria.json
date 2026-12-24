@@ -1,0 +1,97 @@
+{
+  "id": "alagon-s8-rincon-del-obispo-coria",
+  "river": "Alagón",
+  "section": "S8 · Rincón del Obispo – Coria",
+  "country": "España",
+  "region": "Extremadura",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Alagón",
+  "putIn": "Rincón del Obispo",
+  "takeOut": "Playa de Coria, orilla derecha",
+  "start": [
+    39.954731,
+    -6.467669
+  ],
+  "end": [
+    39.978037,
+    -6.535884
+  ],
+  "km": 8.6,
+  "duration": "2 h 45 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 8, p. 330",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "I",
+  "gmin": 1,
+  "gmax": 1,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "La fuente no señala ningún peligro.",
+  "description": "Época: todo el año; mejor de octubre a junio. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 330), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1206
+  },
+  "flow": {
+    "gauge": "AR-43 Jerte en Galisteo; AR-48 Las Monjas",
+    "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR43#nav",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "saih-tajo",
+      "id": "AR43",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "saih-tajo",
+        "id": "AR43",
+        "api": false,
+        "name": "SAIH Tajo",
+        "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR43#nav",
+        "label": "AR-43 Jerte en Galisteo; AR-48 Las Monjas"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/alagon/s8-rincon-del-obispo-coria/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

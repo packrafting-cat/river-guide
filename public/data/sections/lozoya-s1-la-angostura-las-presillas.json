@@ -1,0 +1,92 @@
+{
+  "id": "lozoya-s1-la-angostura-las-presillas",
+  "river": "Lozoya",
+  "section": "S1 · La Angostura – Las Presillas",
+  "country": "España",
+  "region": "Madrid",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Jarama › Lozoya",
+  "putIn": "Puente de la Angostura",
+  "takeOut": "Las Presillas de Rascafría",
+  "start": [
+    40.833761,
+    -3.901681
+  ],
+  "end": [
+    40.879689,
+    -3.877502
+  ],
+  "km": 6.21,
+  "duration": "1 h 50 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 1, p. 524",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "IV (5, X)",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "⛔ Zona del Parque Nacional de la Sierra de Guadarrama: comprueba si se puede navegar antes de ir. Paso de 4 bajo el puente al empezar. Presa del Pradillo: porteo por la izquierda. La Isla, paso estrecho y peligroso de 5: porteo por la izquierda. Valla de malla y chapa atravesada: salir antes.",
+  "description": "Época: primavera. Caudal ideal según la fuente: 15 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 524), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1232
+  },
+  "flow": {
+    "gauge": "Lámina sobre el paso de cemento de Las Presillas: 1 cm ≈ 1 m³/s",
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": null,
+        "gmin": 15,
+        "gmax": 15,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/lozoya/s1-la-angostura-las-presillas/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

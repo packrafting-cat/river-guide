@@ -1,0 +1,107 @@
+{
+  "id": "almonte-s5-aldea-del-obispo-molino-de-monroy",
+  "river": "Almonte",
+  "section": "S5 · Aldea del Obispo – Molino de Monroy",
+  "country": "España",
+  "region": "Extremadura",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Almonte",
+  "putIn": "Puente de la Aldea del Obispo",
+  "takeOut": "Molino de Monroy, orilla derecha",
+  "start": [
+    39.664669,
+    -5.940323
+  ],
+  "end": [
+    39.611909,
+    -6.21854
+  ],
+  "km": 30,
+  "duration": "6 h 40 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 5, p. 374",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "III (4+)",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Garganta de unos 300 m de 4+ con cascadas y dos saltos: reconocer antes; con poca agua no se puede pasar. Pasos de 3+ al inicio. Crecidas repentinas de hasta 70 m³/s. Las salidas quedan lejos de los pueblos.",
+  "description": "Época: septiembre a abril. Caudal ideal según la fuente: 12–18 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 374), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1208
+  },
+  "flow": {
+    "gauge": "AR-50 Almonte en Molino Buitrera",
+    "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR50#nav",
+    "min": "12",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": 12,
+        "gmin": 12,
+        "gmax": 18,
+        "max": null
+      }
+    ],
+    "station": {
+      "src": "saih-tajo",
+      "id": "AR50",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "saih-tajo",
+        "id": "AR50",
+        "api": false,
+        "name": "SAIH Tajo",
+        "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR50#nav",
+        "label": "AR-50 Almonte en Molino Buitrera"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/almonte/s5-aldea-del-obispo-molino-de-monroy/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

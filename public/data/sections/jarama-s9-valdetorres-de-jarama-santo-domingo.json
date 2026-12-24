@@ -1,0 +1,107 @@
+{
+  "id": "jarama-s9-valdetorres-de-jarama-santo-domingo",
+  "river": "Jarama",
+  "section": "S9 · Valdetorres de Jarama – Santo Domingo",
+  "country": "España",
+  "region": "Madrid",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Jarama",
+  "putIn": "Cerca de Valdetorres de Jarama",
+  "takeOut": "Orilla opuesta a Santo Domingo",
+  "start": [
+    40.701647,
+    -3.536752
+  ],
+  "end": [
+    40.637167,
+    -3.561681
+  ],
+  "km": 9.5,
+  "duration": "3 h",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 9, p. 498",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Más abajo de este tramo, el agua está muy contaminada. Muchas presas de troncos y vegetación en el cauce.",
+  "description": "Época: noviembre a abril. Caudal ideal según la fuente: 10–18 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 498), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1230
+  },
+  "flow": {
+    "gauge": "AR-16 Valdepeñas: 0,60–1,20 m",
+    "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR16#nav",
+    "min": "10",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": 10,
+        "gmin": 10,
+        "gmax": 18,
+        "max": null
+      }
+    ],
+    "station": {
+      "src": "saih-tajo",
+      "id": "AR16",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "saih-tajo",
+        "id": "AR16",
+        "api": false,
+        "name": "SAIH Tajo",
+        "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR16#nav",
+        "label": "AR-16 Valdepeñas: 0,60–1,20 m"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/jarama/s9-valdetorres-de-jarama-santo-domingo/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

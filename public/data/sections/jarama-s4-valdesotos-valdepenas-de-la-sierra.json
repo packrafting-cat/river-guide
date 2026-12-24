@@ -1,0 +1,92 @@
+{
+  "id": "jarama-s4-valdesotos-valdepenas-de-la-sierra",
+  "river": "Jarama",
+  "section": "S4 · Valdesotos – Valdepeñas de la Sierra",
+  "country": "España",
+  "region": "Castilla-La Mancha",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Jarama",
+  "putIn": "Puente de Valdesotos",
+  "takeOut": "Puente de Valdepeñas de la Sierra",
+  "start": [
+    40.947258,
+    -3.31245
+  ],
+  "end": [
+    40.885114,
+    -3.364857
+  ],
+  "km": 10.3,
+  "duration": "3 h 10 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 4, p. 482",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "II (3)",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Donde el río se divide, ir por la izquierda. Troncos y presas naturales, que se rodean por la derecha. Con más de 15 m³/s, corrientes contra la pared en varias pozas.",
+  "description": "Época: todo el año; mejor con lluvias o desembalse. Caudal ideal según la fuente: 12–15 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 482), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1225
+  },
+  "flow": {
+    "gauge": "Desembalse de El Vado",
+    "gaugeUrl": null,
+    "min": "9",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": 9,
+        "gmin": 12,
+        "gmax": 15,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/jarama/s4-valdesotos-valdepenas-de-la-sierra/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

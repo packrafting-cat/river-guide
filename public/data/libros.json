@@ -709,6 +709,13 @@
     "ours": true,
     "tramos": [
       {
+        "id": "alagon-camping-francia-cabaloria",
+        "r": "Alagón",
+        "s": "S3 · Sotoserrano – Cabaloria",
+        "page": "/rios/alagon/camping-francia-cabaloria/",
+        "note": "recorrido 153, p. 290"
+      },
+      {
         "id": "alberche-t3-puentearco-a-puentenueva-burgohondo-iii-3",
         "r": "Alberche",
         "s": "T3 Puentearco a PuenteNueva (Burgohondo) III (3+)",
@@ -716,11 +723,25 @@
         "note": "recorrido 183, p. 311"
       },
       {
+        "id": "arenal-puente-cantos-arenas-de-s-pedro",
+        "r": "Arenal",
+        "s": "S1 · Puente Canto – Arenas de San Pedro",
+        "page": "/rios/arenal/puente-cantos-arenas-de-s-pedro/",
+        "note": "recorrido 172, página ilegible"
+      },
+      {
         "id": "cabe-t1-alto-cabe",
         "r": "Cabe",
         "s": "T1 Alto Cabe",
         "page": "/rios/cabe/t1-alto-cabe/",
         "note": "recorrido 10, p. 77"
+      },
+      {
+        "id": "cuerpo-de-hombre-valdelageve-alagon",
+        "r": "Cuerpo de Hombre",
+        "s": "S3 · Valdelageve – estación AR-37",
+        "page": "/rios/cuerpo-de-hombre/valdelageve-alagon/",
+        "note": "recorrido 156, p. 290"
       },
       {
         "id": "ebro-hoces-del-alto-ebro-y-rudron",
@@ -735,6 +756,20 @@
         "s": "T1 de Crémenes a Sabero",
         "page": "/rios/esla/t1-de-cremenes-a-sabero/",
         "note": "recorrido 36, p. 105"
+      },
+      {
+        "id": "jarama-puente-de-la-hiruela-vado-de-matallana",
+        "r": "Jarama",
+        "s": "S1 · La Hiruela – Matallana",
+        "page": "/rios/jarama/puente-de-la-hiruela-vado-de-matallana/",
+        "note": "recorrido 190, p. 325"
+      },
+      {
+        "id": "jarama-vado-de-matallana-embalse-de-el-vado",
+        "r": "Jarama",
+        "s": "S2 · Matallana – embalse de El Vado",
+        "page": "/rios/jarama/vado-de-matallana-embalse-de-el-vado/",
+        "note": "recorrido 191, p. 328"
       },
       {
         "id": "jucar-tramo-dos-aguas-8km",
@@ -3451,5 +3486,462 @@
     "description": "Guía del río Wye para canoa, kayak y SUP por tramos, para hacer de un día o en travesías de 3 a 5 días. 2.ª edición.",
     "ours": false,
     "tramos": []
+  },
+  {
+    "id": "sup-embalses-rios",
+    "title": "SUP en embalses y ríos",
+    "author": "Jesús Barrón",
+    "publisher": null,
+    "year": null,
+    "lang": "Castellano",
+    "isbn": null,
+    "zone": "Cuenca del Tajo",
+    "url": null,
+    "cover": null,
+    "description": "Guía de SUP en los embalses y los tramos navegables de la cuenca del Tajo, con coordenadas, dificultad, caudal y accesos de cada sector.",
+    "ours": true,
+    "tramos": [
+      {
+        "id": "alagon-camping-francia-cabaloria",
+        "r": "Alagón",
+        "s": "S3 · Sotoserrano – Cabaloria",
+        "page": "/rios/alagon/camping-francia-cabaloria/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "alagon-s4-montehermoso-valrio",
+        "r": "Alagón",
+        "s": "S4 · Montehermoso – Valrío",
+        "page": "/rios/alagon/s4-montehermoso-valrio/",
+        "note": "sector 4, p. 320"
+      },
+      {
+        "id": "alagon-s5-valrio-arroyo-las-monjas",
+        "r": "Alagón",
+        "s": "S5 · Valrío – arroyo Las Monjas",
+        "page": "/rios/alagon/s5-valrio-arroyo-las-monjas/",
+        "note": "sector 5, p. 322"
+      },
+      {
+        "id": "alagon-s6-arroyo-las-monjas-el-batan",
+        "r": "Alagón",
+        "s": "S6 · Arroyo Las Monjas – El Batán",
+        "page": "/rios/alagon/s6-arroyo-las-monjas-el-batan/",
+        "note": "sector 6, p. 324"
+      },
+      {
+        "id": "alagon-s7-el-batan-rincon-del-obispo",
+        "r": "Alagón",
+        "s": "S7 · El Batán – Rincón del Obispo",
+        "page": "/rios/alagon/s7-el-batan-rincon-del-obispo/",
+        "note": "sector 7, p. 328"
+      },
+      {
+        "id": "alagon-s8-rincon-del-obispo-coria",
+        "r": "Alagón",
+        "s": "S8 · Rincón del Obispo – Coria",
+        "page": "/rios/alagon/s8-rincon-del-obispo-coria/",
+        "note": "sector 8, p. 330"
+      },
+      {
+        "id": "alberche-california",
+        "r": "Alberche",
+        "s": "T2 California",
+        "page": "/rios/alberche/california/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "alberche-t3-puentearco-a-puentenueva-burgohondo-iii-3",
+        "r": "Alberche",
+        "s": "T3 Puentearco a PuenteNueva (Burgohondo) III (3+)",
+        "page": "/rios/alberche/t3-puentearco-a-puentenueva-burgohondo-iii-3/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "alberche-burgohondo-navaluenga",
+        "r": "Alberche",
+        "s": "T4 Burgohondo - Navaluenga",
+        "page": "/rios/alberche/burgohondo-navaluenga/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "alberche-navaluenga-embalse-de-el-burgillo",
+        "r": "Alberche",
+        "s": "T5 Navaluenga - Embalse de Burguillo",
+        "page": "/rios/alberche/navaluenga-embalse-de-el-burgillo/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "almonte-s4-jaraicejo-aldea-del-obispo",
+        "r": "Almonte",
+        "s": "S4 · Jaraicejo – Aldea del Obispo",
+        "page": "/rios/almonte/s4-jaraicejo-aldea-del-obispo/",
+        "note": "sector 4, p. 372"
+      },
+      {
+        "id": "almonte-s5-aldea-del-obispo-molino-de-monroy",
+        "r": "Almonte",
+        "s": "S5 · Aldea del Obispo – Molino de Monroy",
+        "page": "/rios/almonte/s5-aldea-del-obispo-molino-de-monroy/",
+        "note": "sector 5, p. 374"
+      },
+      {
+        "id": "arenal-puente-cantos-arenas-de-s-pedro",
+        "r": "Arenal",
+        "s": "S1 · Puente Canto – Arenas de San Pedro",
+        "page": "/rios/arenal/puente-cantos-arenas-de-s-pedro/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "arenal-s2-arenas-de-san-pedro-rio-tietar",
+        "r": "Arenal",
+        "s": "S2 · Arenas de San Pedro – río Tiétar",
+        "page": "/rios/arenal/s2-arenas-de-san-pedro-rio-tietar/",
+        "note": "sector 2, p. 386"
+      },
+      {
+        "id": "bornova-s2-pradena-de-atienza-la-constante",
+        "r": "Bornova",
+        "s": "S2 · Prádena de Atienza – La Constante",
+        "page": "/rios/bornova/s2-pradena-de-atienza-la-constante/",
+        "note": "sector 2, p. 396"
+      },
+      {
+        "id": "bornova-s3-la-constante-mina-santa-teresa",
+        "r": "Bornova",
+        "s": "S3 · La Constante – Mina Santa Teresa",
+        "page": "/rios/bornova/s3-la-constante-mina-santa-teresa/",
+        "note": "sector 3, p. 398"
+      },
+      {
+        "id": "bornova-s4-presa-de-alcorlo-rio-henares",
+        "r": "Bornova",
+        "s": "S4 · Presa de Alcorlo – río Henares",
+        "page": "/rios/bornova/s4-presa-de-alcorlo-rio-henares/",
+        "note": "sector 4, p. 402"
+      },
+      {
+        "id": "cuerpo-de-hombre-s1-la-calzada-de-bejar-montemayor-del-rio",
+        "r": "Cuerpo de Hombre",
+        "s": "S1 · La Calzada de Béjar – Montemayor del Río",
+        "page": "/rios/cuerpo-de-hombre/s1-la-calzada-de-bejar-montemayor-del-rio/",
+        "note": "sector 1, p. 412"
+      },
+      {
+        "id": "cuerpo-de-hombre-s2-montemayor-del-rio-valdelageve",
+        "r": "Cuerpo de Hombre",
+        "s": "S2 · Montemayor del Río – Valdelageve",
+        "page": "/rios/cuerpo-de-hombre/s2-montemayor-del-rio-valdelageve/",
+        "note": "sector 2, p. 414"
+      },
+      {
+        "id": "cuerpo-de-hombre-valdelageve-alagon",
+        "r": "Cuerpo de Hombre",
+        "s": "S3 · Valdelageve – estación AR-37",
+        "page": "/rios/cuerpo-de-hombre/valdelageve-alagon/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "escabas-s2-lagunillos-molino-de-poyatos",
+        "r": "Escabas",
+        "s": "S2 · Lagunillos – Molino de Poyatos",
+        "page": "/rios/escabas/s2-lagunillos-molino-de-poyatos/",
+        "note": "sector 2, p. 428"
+      },
+      {
+        "id": "escabas-s3-molino-de-poyatos-la-sernilla",
+        "r": "Escabas",
+        "s": "S3 · Molino de Poyatos – La Sernilla",
+        "page": "/rios/escabas/s3-molino-de-poyatos-la-sernilla/",
+        "note": "sector 3, p. 430"
+      },
+      {
+        "id": "escabas-s4-la-sernilla-canamares",
+        "r": "Escabas",
+        "s": "S4 · La Sernilla – Cañamares",
+        "page": "/rios/escabas/s4-la-sernilla-canamares/",
+        "note": "sector 4, p. 434"
+      },
+      {
+        "id": "escabas-s5-canamares-priego-estrecho-de-priego",
+        "r": "Escabas",
+        "s": "S5 · Cañamares – Priego (Estrecho de Priego)",
+        "page": "/rios/escabas/s5-canamares-priego-estrecho-de-priego/",
+        "note": "sector 5, p. 438"
+      },
+      {
+        "id": "escabas-s6-priego-rio-guadiela",
+        "r": "Escabas",
+        "s": "S6 · Priego – río Guadiela",
+        "page": "/rios/escabas/s6-priego-rio-guadiela/",
+        "note": "sector 6, p. 442"
+      },
+      {
+        "id": "guadiela-s2-santa-cristina-alcantud",
+        "r": "Guadiela",
+        "s": "S2 · Santa Cristina – Alcantud",
+        "page": "/rios/guadiela/s2-santa-cristina-alcantud/",
+        "note": "sector 2, p. 452"
+      },
+      {
+        "id": "guadiela-s3-alcantud-la-ruidera",
+        "r": "Guadiela",
+        "s": "S3 · Alcantud – La Ruidera",
+        "page": "/rios/guadiela/s3-alcantud-la-ruidera/",
+        "note": "sector 3, p. 454"
+      },
+      {
+        "id": "guadiela-s4-la-ruidera-villar-del-infantado",
+        "r": "Guadiela",
+        "s": "S4 · La Ruidera – Villar del Infantado",
+        "page": "/rios/guadiela/s4-la-ruidera-villar-del-infantado/",
+        "note": "sector 4, p. 458"
+      },
+      {
+        "id": "guadiela-s5-villar-del-infantado-embalse-de-buendia",
+        "r": "Guadiela",
+        "s": "S5 · Villar del Infantado – embalse de Buendía",
+        "page": "/rios/guadiela/s5-villar-del-infantado-embalse-de-buendia/",
+        "note": "sector 5, p. 462"
+      },
+      {
+        "id": "jarama-puente-de-la-hiruela-vado-de-matallana",
+        "r": "Jarama",
+        "s": "S1 · La Hiruela – Matallana",
+        "page": "/rios/jarama/puente-de-la-hiruela-vado-de-matallana/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "jarama-vado-de-matallana-embalse-de-el-vado",
+        "r": "Jarama",
+        "s": "S2 · Matallana – embalse de El Vado",
+        "page": "/rios/jarama/vado-de-matallana-embalse-de-el-vado/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "jarama-s3-presa-de-el-vado-valdesotos",
+        "r": "Jarama",
+        "s": "S3 · Presa de El Vado – Valdesotos",
+        "page": "/rios/jarama/s3-presa-de-el-vado-valdesotos/",
+        "note": "sector 3, p. 478"
+      },
+      {
+        "id": "jarama-s4-valdesotos-valdepenas-de-la-sierra",
+        "r": "Jarama",
+        "s": "S4 · Valdesotos – Valdepeñas de la Sierra",
+        "page": "/rios/jarama/s4-valdesotos-valdepenas-de-la-sierra/",
+        "note": "sector 4, p. 482"
+      },
+      {
+        "id": "jarama-s5-valdepenas-de-la-sierra-rio-lozoya",
+        "r": "Jarama",
+        "s": "S5 · Valdepeñas de la Sierra – río Lozoya",
+        "page": "/rios/jarama/s5-valdepenas-de-la-sierra-rio-lozoya/",
+        "note": "sector 5, p. 486"
+      },
+      {
+        "id": "jarama-s6-rio-lozoya-torremocha",
+        "r": "Jarama",
+        "s": "S6 · Río Lozoya – Torremocha",
+        "page": "/rios/jarama/s6-rio-lozoya-torremocha/",
+        "note": "sector 6, p. 488"
+      },
+      {
+        "id": "jarama-s7-torremocha-puente-de-la-n-320",
+        "r": "Jarama",
+        "s": "S7 · Torremocha – puente de la N-320",
+        "page": "/rios/jarama/s7-torremocha-puente-de-la-n-320/",
+        "note": "sector 7, p. 492"
+      },
+      {
+        "id": "jarama-s8-puente-de-la-n-320-valdetorres-de-jarama",
+        "r": "Jarama",
+        "s": "S8 · Puente de la N-320 – Valdetorres de Jarama",
+        "page": "/rios/jarama/s8-puente-de-la-n-320-valdetorres-de-jarama/",
+        "note": "sector 8, p. 494"
+      },
+      {
+        "id": "jarama-s9-valdetorres-de-jarama-santo-domingo",
+        "r": "Jarama",
+        "s": "S9 · Valdetorres de Jarama – Santo Domingo",
+        "page": "/rios/jarama/s9-valdetorres-de-jarama-santo-domingo/",
+        "note": "sector 9, p. 498"
+      },
+      {
+        "id": "jaramilla-s2-penalba-de-la-sierra-matallana",
+        "r": "Jaramilla",
+        "s": "S2 · Peñalba de la Sierra – Matallana",
+        "page": "/rios/jaramilla/s2-penalba-de-la-sierra-matallana/",
+        "note": "sector 2, p. 502"
+      },
+      {
+        "id": "jerte-alto-jerte",
+        "r": "Jerte",
+        "s": "Alto Jerte",
+        "page": "/rios/jerte/alto-jerte/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "jerte-bajo-jerte",
+        "r": "Jerte",
+        "s": "Bajo Jerte",
+        "page": "/rios/jerte/bajo-jerte/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "lozoya-s1-la-angostura-las-presillas",
+        "r": "Lozoya",
+        "s": "S1 · La Angostura – Las Presillas",
+        "page": "/rios/lozoya/s1-la-angostura-las-presillas/",
+        "note": "sector 1, p. 524"
+      },
+      {
+        "id": "lozoya-s2-las-presillas-embalse-de-pinilla",
+        "r": "Lozoya",
+        "s": "S2 · Las Presillas – embalse de Pinilla",
+        "page": "/rios/lozoya/s2-las-presillas-embalse-de-pinilla/",
+        "note": "sector 2, p. 528"
+      },
+      {
+        "id": "lozoya-s3-presa-de-pinilla-embalse-de-riosequillo",
+        "r": "Lozoya",
+        "s": "S3 · Presa de Pinilla – embalse de Riosequillo",
+        "page": "/rios/lozoya/s3-presa-de-pinilla-embalse-de-riosequillo/",
+        "note": "sector 3, p. 532"
+      },
+      {
+        "id": "lozoya-s4-presa-de-riosequillo-buitrago",
+        "r": "Lozoya",
+        "s": "S4 · Presa de Riosequillo – Buitrago",
+        "page": "/rios/lozoya/s4-presa-de-riosequillo-buitrago/",
+        "note": "sector 4, p. 536"
+      },
+      {
+        "id": "lozoya-s6-presa-de-el-atazar-ponton-de-la-oliva",
+        "r": "Lozoya",
+        "s": "S6 · Presa de El Atazar – Pontón de la Oliva",
+        "page": "/rios/lozoya/s6-presa-de-el-atazar-ponton-de-la-oliva/",
+        "note": "sector 6, p. 544"
+      },
+      {
+        "id": "pelayo-s1-guisando-puente-de-los-llanos",
+        "r": "Pelayo",
+        "s": "S1 · Guisando – puente de Los Llanos",
+        "page": "/rios/pelayo/s1-guisando-puente-de-los-llanos/",
+        "note": "sector 1, p. 550"
+      },
+      {
+        "id": "sorbe-s2-zarzuela-de-galve-pozo-de-los-ramos",
+        "r": "Sorbe",
+        "s": "S2 · Zarzuela de Galve – Pozo de los Ramos",
+        "page": "/rios/sorbe/s2-zarzuela-de-galve-pozo-de-los-ramos/",
+        "note": "sector 2, p. 560"
+      },
+      {
+        "id": "sorbe-s4-belena-de-sorbe-rio-henares",
+        "r": "Sorbe",
+        "s": "S4 · Beleña de Sorbe – río Henares",
+        "page": "/rios/sorbe/s4-belena-de-sorbe-rio-henares/",
+        "note": "sector 4, p. 562"
+      },
+      {
+        "id": "tajo-tramo-de-las-gradas-alto-tajo",
+        "r": "Tajo",
+        "s": "Tramo de las Gradas Alto Tajo",
+        "page": "/rios/tajo/tramo-de-las-gradas-alto-tajo/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tajo-tramo-del-camping-al-salto-de-la-rata",
+        "r": "Tajo",
+        "s": "Tramo del Camping al Salto de la Rata",
+        "page": "/rios/tajo/tramo-del-camping-al-salto-de-la-rata/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tajo-tramo-fte-berro-al-puente-penalen",
+        "r": "Tajo",
+        "s": "Tramo Fte Berro al Puente Peñalen",
+        "page": "/rios/tajo/tramo-fte-berro-al-puente-penalen/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tietar-s1-garganta-de-valdetejo-la-iglesuela",
+        "r": "Tiétar",
+        "s": "S1 · Garganta de Valdetejo – La Iglesuela",
+        "page": "/rios/tietar/s1-garganta-de-valdetejo-la-iglesuela/",
+        "note": "sector 1, p. 654"
+      },
+      {
+        "id": "tietar-s2-la-iglesuela-buenaventura",
+        "r": "Tiétar",
+        "s": "S2 · La Iglesuela – Buenaventura",
+        "page": "/rios/tietar/s2-la-iglesuela-buenaventura/",
+        "note": "sector 2, p. 656"
+      },
+      {
+        "id": "tietar-s3-buenaventura-hontanares",
+        "r": "Tiétar",
+        "s": "S3 · Buenaventura – Hontanares",
+        "page": "/rios/tietar/s3-buenaventura-hontanares/",
+        "note": "sector 3, p. 660"
+      },
+      {
+        "id": "tietar-s4-hontanares-embalse-de-rosarito",
+        "r": "Tiétar",
+        "s": "S4 · Hontanares – embalse de Rosarito",
+        "page": "/rios/tietar/s4-hontanares-embalse-de-rosarito/",
+        "note": "sector 4, p. 662"
+      },
+      {
+        "id": "tietar-s5-aldea-tudal-pozo-del-rey",
+        "r": "Tiétar",
+        "s": "S5 · Aldea Tudal – Pozo del Rey",
+        "page": "/rios/tietar/s5-aldea-tudal-pozo-del-rey/",
+        "note": "sector 5, p. 666"
+      },
+      {
+        "id": "tietar-s6-pozo-del-rey-talayuela",
+        "r": "Tiétar",
+        "s": "S6 · Pozo del Rey – Talayuela",
+        "page": "/rios/tietar/s6-pozo-del-rey-talayuela/",
+        "note": "sector 6, p. 670"
+      },
+      {
+        "id": "tietar-s7-talayuela-jaraiz-de-la-vera",
+        "r": "Tiétar",
+        "s": "S7 · Talayuela – Jaraíz de la Vera",
+        "page": "/rios/tietar/s7-talayuela-jaraiz-de-la-vera/",
+        "note": "sector 7, p. 674"
+      },
+      {
+        "id": "tietar-s8-jaraiz-de-la-vera-tejeda-de-tietar",
+        "r": "Tiétar",
+        "s": "S8 · Jaraíz de la Vera – Tejeda de Tiétar",
+        "page": "/rios/tietar/s8-jaraiz-de-la-vera-tejeda-de-tietar/",
+        "note": "sector 8, p. 676"
+      },
+      {
+        "id": "tietar-s9-tejeda-de-tietar-embalse-de-torrejon",
+        "r": "Tiétar",
+        "s": "S9 · Tejeda de Tiétar – embalse de Torrejón",
+        "page": "/rios/tietar/s9-tejeda-de-tietar-embalse-de-torrejon/",
+        "note": "sector 9, p. 680"
+      }
+    ]
   }
 ]

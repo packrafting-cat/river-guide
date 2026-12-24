@@ -1,0 +1,121 @@
+{
+  "id": "alagon-camping-francia-cabaloria",
+  "river": "Alagón",
+  "section": "S3 · Sotoserrano – Cabaloria",
+  "country": "España",
+  "region": "Castilla y León",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Alagón",
+  "putIn": "Puentes de Sotoserrano",
+  "takeOut": "Puente de Cabaloria",
+  "start": [
+    40.431435,
+    -6.007149
+  ],
+  "end": [
+    40.403921,
+    -6.074302
+  ],
+  "km": 8.7,
+  "duration": "2 h 36 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 153, p. 290",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
+    },
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "river": true,
+      "note": "trata este río",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Rápidos de II y trenes de olas antes del puente de Riomalo.",
+  "description": "Época: octubre a abril. Caudal ideal según la fuente: 20–40 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 316), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 971
+  },
+  "flow": {
+    "gauge": "AR-35 Garcibuey + AR-6 Francia + AR-37 Cuerpo de Hombre",
+    "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR35#nav",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": null,
+        "gmin": 20,
+        "gmax": 40,
+        "max": null
+      }
+    ],
+    "station": {
+      "src": "saih-tajo",
+      "id": "AR35",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "saih-tajo",
+        "id": "AR35",
+        "api": false,
+        "name": "SAIH Tajo",
+        "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR35#nav",
+        "label": "AR-35 Garcibuey + AR-6 Francia + AR-37 Cuerpo de Hombre"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": {
+    "km": 8.82,
+    "matched": true
+  },
+  "page": "/rios/alagon/camping-francia-cabaloria/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

@@ -1,0 +1,107 @@
+{
+  "id": "tietar-s4-hontanares-embalse-de-rosarito",
+  "river": "Tiétar",
+  "section": "S4 · Hontanares – embalse de Rosarito",
+  "country": "España",
+  "region": "Castilla y León",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Tiétar",
+  "putIn": "Puente de Hontanares",
+  "takeOut": "Cola del embalse de Rosarito",
+  "start": [
+    40.158457,
+    -5.018586
+  ],
+  "end": [
+    40.105154,
+    -5.209593
+  ],
+  "km": 24.5,
+  "duration": "5 h 24 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 4, p. 662",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "II (3)",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Estación AR-29, cuatro escalones: por el centro. Salto de 3 en un azud roto, pasada la junta con el Arenal. Llega a 120 m³/s con facilidad.",
+  "description": "Época: octubre a abril, tras lluvias o deshielo. Caudal ideal según la fuente: 40 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 662), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1243
+  },
+  "flow": {
+    "gauge": "AR-29 Ramacastañas + AR-34 Arenal",
+    "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR29#nav",
+    "min": "20",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": 20,
+        "gmin": 40,
+        "gmax": 40,
+        "max": null
+      }
+    ],
+    "station": {
+      "src": "saih-tajo",
+      "id": "AR29",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "saih-tajo",
+        "id": "AR29",
+        "api": false,
+        "name": "SAIH Tajo",
+        "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR29#nav",
+        "label": "AR-29 Ramacastañas + AR-34 Arenal"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/tietar/s4-hontanares-embalse-de-rosarito/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

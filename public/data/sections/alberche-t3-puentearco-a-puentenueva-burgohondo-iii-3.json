@@ -36,6 +36,15 @@
       "lang": "Castellano",
       "cover": "/img/libros/al-sur-del-pirineo.jpg",
       "ours": true
+    },
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "river": true,
+      "note": "trata este río",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
     }
   ],
   "author": {

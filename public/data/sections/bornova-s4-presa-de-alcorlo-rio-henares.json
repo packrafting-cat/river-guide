@@ -1,0 +1,92 @@
+{
+  "id": "bornova-s4-presa-de-alcorlo-rio-henares",
+  "river": "Bornova",
+  "section": "S4 · Presa de Alcorlo – río Henares",
+  "country": "España",
+  "region": "Castilla-La Mancha",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Jarama › Henares › Bornova",
+  "putIn": "Presa de Alcorlo",
+  "takeOut": "Confluencia con el Henares",
+  "start": [
+    41.005208,
+    -3.024183
+  ],
+  "end": [
+    40.913633,
+    -2.971884
+  ],
+  "km": 14.5,
+  "duration": "4 h",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 4, p. 402",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Según la fuente, solo se permite navegar desde 100 m por debajo de la presa. Tapones de vegetación y troncos cruzados. Agua muy fría en verano.",
+  "description": "Época: todo el año si sueltan agua; regadío a finales de primavera. Caudal ideal según la fuente: 20 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 402), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1212
+  },
+  "flow": {
+    "gauge": "Desembalse de Alcorlo",
+    "gaugeUrl": null,
+    "min": "5",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": 5,
+        "gmin": 20,
+        "gmax": 20,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/bornova/s4-presa-de-alcorlo-rio-henares/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

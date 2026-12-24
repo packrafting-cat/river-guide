@@ -71,6 +71,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:16:23.678Z"
  },
+ "alagon-camping-francia-cabaloria": {
+  "key": "e269de3e75e6",
+  "status": "ok",
+  "km": 8.82,
+  "matched": true,
+  "at": "2026-12-24T09:03:21.399Z"
+ },
  "alaknanda-ganges-dia-1-wet-ganges-expedition-india": {
   "key": "e03cf689bfed",
   "status": "ok",
@@ -634,7 +641,7 @@
   "status": "ok",
   "km": 13.7,
   "matched": true,
-  "at": "2026-12-24T08:52:00.800Z"
+  "at": "2026-12-24T09:15:21.152Z"
  },
  "cehotina-vikoc-foca": {
   "key": "99133586c80a",
@@ -1927,12 +1934,12 @@
   "matched": true,
   "at": "2026-12-18T18:11:06.293Z"
  },
- "jatate-valle-bajo-la-soledad-el-avellanal": {
-  "key": "0a86430199b1",
-  "status": "ok",
-  "km": 54.78,
-  "matched": true,
-  "at": "2026-12-24T08:58:24.651Z"
+ "jarama-vado-de-matallana-embalse-de-el-vado": {
+  "key": "72cdf506ce0b",
+  "status": "fail",
+  "error": "el desembarque está a 0.6 km del río",
+  "tries": 1,
+  "at": "2026-12-24T09:12:15.001Z"
  },
  "jatate-valle-medio-alto": {
   "key": "13f51daf7925",

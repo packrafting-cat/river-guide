@@ -1,0 +1,92 @@
+{
+  "id": "sorbe-s2-zarzuela-de-galve-pozo-de-los-ramos",
+  "river": "Sorbe",
+  "section": "S2 · Zarzuela de Galve – Pozo de los Ramos",
+  "country": "España",
+  "region": "Castilla-La Mancha",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Jarama › Henares › Sorbe",
+  "putIn": "Puente de Zarzuela de Galve (GU-211)",
+  "takeOut": "Azud del Pozo de los Ramos",
+  "start": [
+    41.134783,
+    -3.193985
+  ],
+  "end": [
+    41.026256,
+    -3.200559
+  ],
+  "km": 20.8,
+  "duration": "4 h 50 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 2, p. 560",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "III (4)",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "⛔ La fuente cita sifones sin decir dónde están: reconoce desde tierra todo lo que no veas claro. Cañón largo y aislado, con muy pocas salidas. Saltos, pozas, troncos y ramas. Sal 100 m antes del azud del Pozo de los Ramos.",
+  "description": "Época: octubre-noviembre y marzo-abril. Caudal ideal según la fuente: 10–14 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 560), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1238
+  },
+  "flow": {
+    "gauge": "Embalse del Pozo de los Ramos (E_10)",
+    "gaugeUrl": null,
+    "min": "10",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": 10,
+        "gmin": 10,
+        "gmax": 14,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/sorbe/s2-zarzuela-de-galve-pozo-de-los-ramos/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

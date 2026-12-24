@@ -1,0 +1,118 @@
+{
+  "id": "arenal-puente-cantos-arenas-de-s-pedro",
+  "river": "Arenal",
+  "section": "S1 · Puente Canto – Arenas de San Pedro",
+  "country": "España",
+  "region": "Castilla y León",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Tiétar › Arenal",
+  "putIn": "Puente Canto",
+  "takeOut": "Piscinas de Arenas de San Pedro, orilla derecha",
+  "start": [
+    40.2478,
+    -5.09568
+  ],
+  "end": [
+    40.217201,
+    -5.095811
+  ],
+  "km": 4.3,
+  "duration": "2 h 40 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 172, página ilegible",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
+    },
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "river": true,
+      "note": "trata este río",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "IV (4+)",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Tres saltos de unos 3 m (3+ a 4+) al empezar. Azud que se portea; la isla siguiente, por la izquierda. Salto de 4 en la garganta. Rampa con sifón y salto de poco fondo con rebufo peligroso: reconocer los dos.",
+  "description": "Época: septiembre a abril; tras lluvias, el agua dura pocas horas. Caudal ideal según la fuente: 5–6 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 382), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 980
+  },
+  "flow": {
+    "gauge": "AR-34 Arenas de San Pedro",
+    "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR34#nav",
+    "min": "5",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": 5,
+        "gmin": 5,
+        "gmax": 6,
+        "max": null
+      }
+    ],
+    "station": {
+      "src": "saih-tajo",
+      "id": "AR34",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "saih-tajo",
+        "id": "AR34",
+        "api": false,
+        "name": "SAIH Tajo",
+        "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR34#nav",
+        "label": "AR-34 Arenas de San Pedro"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/arenal/puente-cantos-arenas-de-s-pedro/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

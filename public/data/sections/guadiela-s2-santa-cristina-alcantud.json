@@ -1,0 +1,92 @@
+{
+  "id": "guadiela-s2-santa-cristina-alcantud",
+  "river": "Guadiela",
+  "section": "S2 · Santa Cristina – Alcantud",
+  "country": "España",
+  "region": "Castilla-La Mancha",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Guadiela",
+  "putIn": "Central de Santa Cristina",
+  "takeOut": "Alcantud",
+  "start": [
+    40.550529,
+    -2.229844
+  ],
+  "end": [
+    40.531902,
+    -2.30078
+  ],
+  "km": 9.1,
+  "duration": "2 h 50 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 2, p. 452",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "II (2+)",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Según la fuente, solo se permite navegar desde 100 m por debajo de la central. Presa hacia el km 2,5: porteo por la derecha. Presa de la central de Toriles, dentro del cañón: porteo por la izquierda.",
+  "description": "Época: octubre a abril. Caudal ideal según la fuente: 15 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 452), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1220
+  },
+  "flow": {
+    "gauge": "Desembalse de Molino de Chincha (E_02); la AR-04 no sirve",
+    "gaugeUrl": null,
+    "min": "8",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": 8,
+        "gmin": 15,
+        "gmax": 15,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/guadiela/s2-santa-cristina-alcantud/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

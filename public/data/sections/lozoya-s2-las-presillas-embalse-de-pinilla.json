@@ -1,0 +1,92 @@
+{
+  "id": "lozoya-s2-las-presillas-embalse-de-pinilla",
+  "river": "Lozoya",
+  "section": "S2 · Las Presillas – embalse de Pinilla",
+  "country": "España",
+  "region": "Madrid",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Jarama › Lozoya",
+  "putIn": "Las Presillas de Rascafría",
+  "takeOut": "Cola del embalse de Pinilla",
+  "start": [
+    40.880634,
+    -3.882758
+  ],
+  "end": [
+    40.92061,
+    -3.818003
+  ],
+  "km": 8.97,
+  "duration": "2 h 40 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 2, p. 528",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "⚠️ La fuente habla de pasos de 5 o infranqueables en este tramo y el anterior, sin situarlos todos. Saltos pequeños y un azud de medio metro, por el centro. Troncos y ramas, sobre todo cerca del embalse. Salidas fáciles.",
+  "description": "Época: primavera. Caudal ideal según la fuente: 12–15 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 528), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1233
+  },
+  "flow": {
+    "gauge": "Lámina sobre el paso de cemento de Las Presillas: 1 cm ≈ 1 m³/s",
+    "gaugeUrl": null,
+    "min": "12",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": 12,
+        "gmin": 12,
+        "gmax": 15,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/lozoya/s2-las-presillas-embalse-de-pinilla/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

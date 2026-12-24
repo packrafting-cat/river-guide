@@ -1,0 +1,92 @@
+{
+  "id": "jarama-s5-valdepenas-de-la-sierra-rio-lozoya",
+  "river": "Jarama",
+  "section": "S5 · Valdepeñas de la Sierra – río Lozoya",
+  "country": "España",
+  "region": "Castilla-La Mancha",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Jarama",
+  "putIn": "Puente de Valdepeñas de la Sierra",
+  "takeOut": "400 m antes de la junta con el Lozoya",
+  "start": [
+    40.885114,
+    -3.364857
+  ],
+  "end": [
+    40.870597,
+    -3.451847
+  ],
+  "km": 10.6,
+  "duration": "4 h",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 5, p. 486",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "II (2+)",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "⚠️ No bajar con más de 4 m³/s: las ramas lo hacen peligroso. Azud roto de 0,5 m al empezar. Donde el río se divide, ir por la derecha. Ramas constantes: hay que bajarse a menudo. Todas las salidas, por la derecha.",
+  "description": "Época: con desembalse suave. Caudal ideal según la fuente: 4 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 486), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1226
+  },
+  "flow": {
+    "gauge": "Desembalse de El Vado; nivel de 0,5 m",
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": null,
+        "gmin": 4,
+        "gmax": 4,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/jarama/s5-valdepenas-de-la-sierra-rio-lozoya/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

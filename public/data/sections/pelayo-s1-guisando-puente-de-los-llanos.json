@@ -1,0 +1,107 @@
+{
+  "id": "pelayo-s1-guisando-puente-de-los-llanos",
+  "river": "Pelayo",
+  "section": "S1 · Guisando – puente de Los Llanos",
+  "country": "España",
+  "region": "Castilla y León",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Tiétar › Arenal › Pelayo",
+  "putIn": "Guisando",
+  "takeOut": "Puente de Los Llanos (río Arenal)",
+  "start": [
+    40.22073,
+    -5.136658
+  ],
+  "end": [
+    40.18458,
+    -5.088333
+  ],
+  "km": 7.5,
+  "duration": "3 h 30 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 1, p. 550",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Cañón muy técnico con saltos de 4: reconocer, sobre todo tras las pozas de La Teja y la charca Verde. Ya en el Arenal, curvas rápidas y salto en la presa antes del puente de Los Llanos. Troncos en el Arenal.",
+  "description": "Época: septiembre a abril; tras lluvias, el agua dura pocas horas. Caudal ideal según la fuente: 10–12 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 550), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1237
+  },
+  "flow": {
+    "gauge": "AR-34 Arenas de San Pedro",
+    "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR34#nav",
+    "min": "10",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": 10,
+        "gmin": 10,
+        "gmax": 12,
+        "max": null
+      }
+    ],
+    "station": {
+      "src": "saih-tajo",
+      "id": "AR34",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "saih-tajo",
+        "id": "AR34",
+        "api": false,
+        "name": "SAIH Tajo",
+        "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR34#nav",
+        "label": "AR-34 Arenas de San Pedro"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/pelayo/s1-guisando-puente-de-los-llanos/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

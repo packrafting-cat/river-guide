@@ -1,0 +1,107 @@
+{
+  "id": "guadiela-s4-la-ruidera-villar-del-infantado",
+  "river": "Guadiela",
+  "section": "S4 · La Ruidera – Villar del Infantado",
+  "country": "España",
+  "region": "Castilla-La Mancha",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Guadiela",
+  "putIn": "Debajo de La Ruidera",
+  "takeOut": "Puente de Villar del Infantado (N-320)",
+  "start": [
+    40.476227,
+    -2.383989
+  ],
+  "end": [
+    40.420349,
+    -2.478503
+  ],
+  "km": 13,
+  "duration": "4 h",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 4, p. 458",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "II (3)",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Según la fuente, solo se permite navegar desde 100 m por debajo de la presa. Salto de 1 m con rebufo y poco fondo, 100 m por encima del embarque. 17 escalones de medio metro. Presa de La Sartenilla al final: porteo por cualquier orilla.",
+  "description": "Época: todo el año con sueltas; mejor de enero a marzo. Caudal ideal según la fuente: 10 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 458), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1222
+  },
+  "flow": {
+    "gauge": "AR-04 Guadiela en La Ruidera",
+    "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR04#nav",
+    "min": "5",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": 5,
+        "gmin": 10,
+        "gmax": 10,
+        "max": null
+      }
+    ],
+    "station": {
+      "src": "saih-tajo",
+      "id": "AR04",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "saih-tajo",
+        "id": "AR04",
+        "api": false,
+        "name": "SAIH Tajo",
+        "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR04#nav",
+        "label": "AR-04 Guadiela en La Ruidera"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/guadiela/s4-la-ruidera-villar-del-infantado/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

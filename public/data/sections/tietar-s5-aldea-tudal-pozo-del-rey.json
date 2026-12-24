@@ -1,0 +1,92 @@
+{
+  "id": "tietar-s5-aldea-tudal-pozo-del-rey",
+  "river": "Tiétar",
+  "section": "S5 · Aldea Tudal – Pozo del Rey",
+  "country": "España",
+  "region": "Extremadura",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Tiétar",
+  "putIn": "Aldea Tudal, 200 m por debajo de la presa de Rosarito",
+  "takeOut": "Pozo del Rey",
+  "start": [
+    40.111388,
+    -5.327239
+  ],
+  "end": [
+    40.069122,
+    -5.464394
+  ],
+  "km": 14.6,
+  "duration": "4 h 10 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 5, p. 666",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "II (2+)",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Ramas y troncos con el agua baja. Crecidas de más de 500 m³/s.",
+  "description": "Época: octubre a abril. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 666), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1244
+  },
+  "flow": {
+    "gauge": "Desembalse de Rosarito + AR-30 y AR-31",
+    "gaugeUrl": null,
+    "min": "10",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": 10,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/tietar/s5-aldea-tudal-pozo-del-rey/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

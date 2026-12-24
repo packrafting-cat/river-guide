@@ -1,0 +1,107 @@
+{
+  "id": "almonte-s4-jaraicejo-aldea-del-obispo",
+  "river": "Almonte",
+  "section": "S4 · Jaraicejo – Aldea del Obispo",
+  "country": "España",
+  "region": "Extremadura",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Almonte",
+  "putIn": "Puente de Jaraicejo (N-V)",
+  "takeOut": "Puente de la Aldea del Obispo",
+  "start": [
+    39.64644,
+    -5.815908
+  ],
+  "end": [
+    39.664669,
+    -5.940323
+  ],
+  "km": 12.3,
+  "duration": "2 h 40 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 4, p. 372",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "II (3)",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Muchos pasos de 2+ y 3 entre zonas tranquilas.",
+  "description": "Época: septiembre a abril, con crecidas. Caudal ideal según la fuente: 40 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 372), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1207
+  },
+  "flow": {
+    "gauge": "AR-50 Almonte en Molino Buitrera",
+    "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR50#nav",
+    "min": "30",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": 30,
+        "gmin": 40,
+        "gmax": 40,
+        "max": null
+      }
+    ],
+    "station": {
+      "src": "saih-tajo",
+      "id": "AR50",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "saih-tajo",
+        "id": "AR50",
+        "api": false,
+        "name": "SAIH Tajo",
+        "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR50#nav",
+        "label": "AR-50 Almonte en Molino Buitrera"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/almonte/s4-jaraicejo-aldea-del-obispo/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

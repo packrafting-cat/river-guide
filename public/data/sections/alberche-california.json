@@ -25,6 +25,17 @@
       "name": "Freddy de Govin Kayak Gredos"
     }
   },
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "river": true,
+      "note": "trata este río",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
   "spotify": {
     "id": "4CkF2DeTV5JAggq5113vUK",
     "title": "Manel - Teresa Rampell"

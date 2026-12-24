@@ -1,0 +1,107 @@
+{
+  "id": "cuerpo-de-hombre-s2-montemayor-del-rio-valdelageve",
+  "river": "Cuerpo de Hombre",
+  "section": "S2 · Montemayor del Río – Valdelageve",
+  "country": "España",
+  "region": "Castilla y León",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Alagón › Cuerpo de Hombre",
+  "putIn": "Puente de Montemayor del Río",
+  "takeOut": "Minicentral de Valdelageve",
+  "start": [
+    40.34739,
+    -5.891408
+  ],
+  "end": [
+    40.355959,
+    -5.969219
+  ],
+  "km": 8.4,
+  "duration": "2 h 20 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 2, p. 414",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "II (3)",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Dos azudes en Montemayor, pasado el puente medieval: la corriente empuja contra el muro. Reconocer o portear por la derecha.",
+  "description": "Época: octubre a abril. Caudal ideal según la fuente: 20–30 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 414), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1214
+  },
+  "flow": {
+    "gauge": "AR-37 Los Cotos",
+    "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR37#nav",
+    "min": "20",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": 20,
+        "gmin": 20,
+        "gmax": 30,
+        "max": null
+      }
+    ],
+    "station": {
+      "src": "saih-tajo",
+      "id": "AR37",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "saih-tajo",
+        "id": "AR37",
+        "api": false,
+        "name": "SAIH Tajo",
+        "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR37#nav",
+        "label": "AR-37 Los Cotos"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/cuerpo-de-hombre/s2-montemayor-del-rio-valdelageve/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

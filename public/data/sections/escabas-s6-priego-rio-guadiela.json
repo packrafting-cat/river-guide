@@ -1,0 +1,92 @@
+{
+  "id": "escabas-s6-priego-rio-guadiela",
+  "river": "Escabas",
+  "section": "S6 · Priego – río Guadiela",
+  "country": "España",
+  "region": "Castilla-La Mancha",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Guadiela › Escabas",
+  "putIn": "Puente Allende, Priego",
+  "takeOut": "Antes de la junta con el Guadiela, orilla derecha",
+  "start": [
+    40.443922,
+    -2.311101
+  ],
+  "end": [
+    40.466852,
+    -2.390575
+  ],
+  "km": 11.9,
+  "duration": "3 h 40 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 6, p. 442",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "III (4)",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Cascada con troncos en el km 1: porteo por la derecha. Salto de 3 m en Los Batanes: reconocer o portear por la izquierda. Salto de 1,5 m con rebufo fuerte, 70 m antes del Guadiela.",
+  "description": "Época: marzo a mayo. Caudal ideal según la fuente: 10–12 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 442), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1219
+  },
+  "flow": {
+    "gauge": "ROEA 3045 Priego",
+    "gaugeUrl": null,
+    "min": "10",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": 10,
+        "gmin": 10,
+        "gmax": 12,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/escabas/s6-priego-rio-guadiela/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

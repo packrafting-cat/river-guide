@@ -1,0 +1,92 @@
+{
+  "id": "lozoya-s4-presa-de-riosequillo-buitrago",
+  "river": "Lozoya",
+  "section": "S4 · Presa de Riosequillo – Buitrago",
+  "country": "España",
+  "region": "Madrid",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Jarama › Lozoya",
+  "putIn": "Base de la presa de Riosequillo",
+  "takeOut": "Buitrago del Lozoya",
+  "start": [
+    40.985942,
+    -3.647764
+  ],
+  "end": [
+    40.996345,
+    -3.636555
+  ],
+  "km": 2.1,
+  "duration": "1 h",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 4, p. 536",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "II (2+)",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Ramas en los primeros 200 m. Paso de 2+ en un puente derruido.",
+  "description": "Época: con desembalse. Caudal ideal según la fuente: 10–13 m³/s. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 536), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1235
+  },
+  "flow": {
+    "gauge": "Desembalse de Riosequillo",
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": null,
+        "gmin": 10,
+        "gmax": 13,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/lozoya/s4-presa-de-riosequillo-buitrago/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

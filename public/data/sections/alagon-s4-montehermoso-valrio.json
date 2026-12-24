@@ -1,0 +1,97 @@
+{
+  "id": "alagon-s4-montehermoso-valrio",
+  "river": "Alagón",
+  "section": "S4 · Montehermoso – Valrío",
+  "country": "España",
+  "region": "Extremadura",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Alagón",
+  "putIn": "Puente de Montehermoso (EX-370)",
+  "takeOut": "Valrío",
+  "start": [
+    40.080132,
+    -6.291259
+  ],
+  "end": [
+    40.007749,
+    -6.327441
+  ],
+  "km": 10.6,
+  "duration": "3 h 15 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 4, p. 320",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Presa pequeña al principio: se rodea por la orilla derecha. Otra represa de ramas, con paso por la derecha. Maleza en el cauce antes del final.",
+  "description": "Época: todo el año; mejor de octubre a junio. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 320), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1202
+  },
+  "flow": {
+    "gauge": "AR-47 (solo nivel, no caudal)",
+    "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR47#nav",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "saih-tajo",
+      "id": "AR47",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "saih-tajo",
+        "id": "AR47",
+        "api": false,
+        "name": "SAIH Tajo",
+        "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR47#nav",
+        "label": "AR-47 (solo nivel, no caudal)"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/alagon/s4-montehermoso-valrio/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

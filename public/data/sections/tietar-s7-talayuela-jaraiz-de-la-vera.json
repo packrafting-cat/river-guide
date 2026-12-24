@@ -1,0 +1,92 @@
+{
+  "id": "tietar-s7-talayuela-jaraiz-de-la-vera",
+  "river": "Tiétar",
+  "section": "S7 · Talayuela – Jaraíz de la Vera",
+  "country": "España",
+  "region": "Extremadura",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Tiétar",
+  "putIn": "Puente de Talayuela",
+  "takeOut": "Puente de Jaraíz de la Vera",
+  "start": [
+    40.022352,
+    -5.612065
+  ],
+  "end": [
+    39.981385,
+    -5.703305
+  ],
+  "km": 10.2,
+  "duration": "3 h",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 7, p. 674",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "⚠️ El mapa de la fuente marca un paso de 3 junto al embarque, sin explicarlo. Ruinas del puente de Torreseca al empezar. Crecidas de más de 700 m³/s.",
+  "description": "Época: octubre a abril. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 674), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1246
+  },
+  "flow": {
+    "gauge": "Desembalse de Rosarito + AR-30, AR-31 y AR-32",
+    "gaugeUrl": null,
+    "min": "12",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "SUP en embalses y ríos",
+        "on": "q",
+        "min": 12,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/tietar/s7-talayuela-jaraiz-de-la-vera/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

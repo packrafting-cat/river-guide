@@ -1,0 +1,97 @@
+{
+  "id": "alagon-s6-arroyo-las-monjas-el-batan",
+  "river": "Alagón",
+  "section": "S6 · Arroyo Las Monjas – El Batán",
+  "country": "España",
+  "region": "Extremadura",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Alagón",
+  "putIn": "Arroyo Las Monjas",
+  "takeOut": "Puente El Batán",
+  "start": [
+    39.961311,
+    -6.286672
+  ],
+  "end": [
+    39.942108,
+    -6.364448
+  ],
+  "km": 8.1,
+  "duration": "2 h 40 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "sup-embalses-rios",
+      "title": "SUP en embalses y ríos",
+      "note": "sector 6, p. 324",
+      "author": "Jesús Barrón",
+      "lang": "Castellano",
+      "ours": true
+    }
+  ],
+  "grade": "I-II (2+)",
+  "gmin": 1,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "sup-embalses-rios",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Hacia el km 3, rápidos y dos azudes que se pueden portear por la izquierda. Pasos con vegetación.",
+  "description": "Época: todo el año; mejor de octubre a junio. Datos de «SUP en embalses y ríos», de Jesús Barrón (p. 324), pensados para tabla de SUP: Packrafting.cat aún no los ha comprobado en el río. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1204
+  },
+  "flow": {
+    "gauge": "AR-43 Jerte en Galisteo; AR-48 Las Monjas",
+    "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR43#nav",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "saih-tajo",
+      "id": "AR43",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "saih-tajo",
+        "id": "AR43",
+        "api": false,
+        "name": "SAIH Tajo",
+        "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR43#nav",
+        "label": "AR-43 Jerte en Galisteo; AR-48 Las Monjas"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/alagon/s6-arroyo-las-monjas-el-batan/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}
