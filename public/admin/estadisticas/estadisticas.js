@@ -11,6 +11,8 @@ const DEVICE = { desktop: 'Ordenador', mobile: 'Móvil', tablet: 'Tableta', smar
 const params = new URLSearchParams(location.search);
 if (params.get('dias')) $('#days').value = params.get('dias');
 
+$('#team').checked = params.get('equipo') === '1';
+
 let names = new Map(), guide = 0;
 async function loadNames() {
   try {
@@ -138,6 +140,11 @@ function render(r) {
   ].join('');
   $('#chart').innerHTML = chart(r.days, r.since, w, t);
 
+  const g = r.team, parts = g ? [[g.visits, 'visita', 'visitas'], [g.opened, 'ficha', 'fichas']].filter(([n]) => n).map(([n, one, many]) => `${fmt(n)} ${n === 1 ? one : many}`).join(' y ') : '';
+  $('#teamInfo').textContent = !g ? '' : [parts ? `${g.shown ? 'Incluidas' : 'Ocultas'}: ${parts}.` : 'Ninguna en este periodo.',
+    g.first && g.first > r.since ? `Se separan desde el ${g.first.split('-').reverse().join('/')}; las anteriores están mezcladas.` : '',
+    !g.shown && w?.admin ? 'Cloudflare no ha dejado quitar las páginas de /admin/.' : ''].filter(Boolean).join(' ');
+
   renderSources(r, w);
   renderTramos(r, t);
 
@@ -160,9 +167,12 @@ function render(r) {
     + table(w.browsers.map((x) => ({ ...x, k: x.k || 'Desconocido' })), [{ t: 'Navegador', k: 'k' }, { t: 'Visitas', k: 'visits' }], { max: 8 });
 }
 
+let asked = 0;
 async function load() {
   const days = $('#days').value;
-  const r = await api(`/api/stats?days=${days}`).catch(() => null);
+  const mine = ++asked;
+  const r = await api(`/api/stats?days=${days}${$('#team').checked ? '&team=1' : ''}`).catch(() => null);
+  if (mine !== asked) return; // ya se ha pedido otra cosa
   const ok = r?.ok;
   $('#panel').hidden = !ok; $('#err').textContent = '';
   if (!ok) {
@@ -172,8 +182,10 @@ async function load() {
   render(await r.json());
 }
 
-$('#days').addEventListener('change', () => {
-  const u = new URL(location.href); u.searchParams.set('dias', $('#days').value); history.replaceState(null, '', u);
+for (const s of ['#days', '#team']) $(s).addEventListener('change', () => {
+  const u = new URL(location.href); u.searchParams.set('dias', $('#days').value);
+  if ($('#team').checked) u.searchParams.set('equipo', '1'); else u.searchParams.delete('equipo');
+  history.replaceState(null, '', u);
   load();
 });
 loadNames().then(() => gate('estadisticas', load));
