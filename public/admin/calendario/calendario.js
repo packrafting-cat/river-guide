@@ -6,6 +6,7 @@ import { encaje, laminaMes, portada, resolucion } from './lamina.js';
 import { aSvg } from './svg.js';
 import { ANYOS, FORMAS, JUSTA, MAX_ZOOM, MINIMA, PIE, TIPOS, esAlbum, faltas, leerPagina, vacia, visibles } from './paginas.js';
 
+const SELLO = '/admin/calendario/sello.png', LADO = [1215, 1215]; // «See you in the river», de fondo en los meses
 const ANYO = ANYOS.at(-1), $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const nombre = (m) => (m ? MESES[m - 1] : 'Portada'), limitar = (n, a, b) => Math.min(b, Math.max(a, n));
@@ -23,15 +24,15 @@ function medir(s, z, negrita) {
 }
 function lamina(m) {
   const { p } = hoja(m), [, reparto] = FORMAS[p.forma], datos = { fotos: visibles(p), tipo: reparto, pie: p.pie };
-  return m ? laminaMes(mes(ANYO, m, eventos, festivos), datos, medir) : portada({ ...datos, titulo: `ASOCIACIÓN PACKRAFTING.CAT ${ANYO}` }, medir);
+  return m ? laminaMes(mes(ANYO, m, eventos, festivos), { ...datos, sello: SELLO }, medir) : portada({ ...datos, titulo: `ASOCIACIÓN PACKRAFTING.CAT ${ANYO}` }, medir);
 }
-const medidas = (p) => Object.fromEntries(p.fotos.filter(Boolean).map((f) => [f.src, [f.w, f.h]]));
+const medidas = (p) => ({ [SELLO]: LADO, ...Object.fromEntries(p.fotos.filter(Boolean).map((f) => [f.src, [f.w, f.h]])) });
 const puntos = (m, L = lamina(m)) => resolucion(L, medidas(hoja(m).p));
 
 // --------------------------------------------------------------- pantalla
 function pintarVista() {
   const { p } = hoja(), L = lamina(actual);
-  $('#vista').innerHTML = aSvg(L, medidas(p), (u) => `${u}=w1600`);
+  $('#vista').innerHTML = aSvg(L, medidas(p), (u) => (u === SELLO ? u : `${u}=w1600`));
   $('#vista').querySelectorAll('svg[data-i]').forEach((e) => { e.classList.add('foto'); });
   const r = puntos(actual, L), f = faltas(p, r.map((x) => x.ppp)), el = $('#faltas');
   el.className = `faltas${f.length ? '' : ' bien'}`; el.textContent = f.length ? `Le falta para imprenta: ${f.join(', ')}.` : 'Lista para imprenta.';
@@ -192,7 +193,7 @@ const bajar = (blob, name) => { const a = document.createElement('a'); a.href = 
 /** Las fotos de estas láminas, al tamaño que pide la imprenta (300 ppp) y nunca más grandes que la original. */
 async function traer(laminas, avisar) {
   const ancho = {};
-  for (const { m, L } of laminas) for (const e of L) if (e.t === 'img') { const [w, h] = medidas(hoja(m).p)[e.src], q = Math.ceil(Math.min(w, encaje(e, w, h).w / 25.4 * 300)); ancho[e.src] = Math.max(ancho[e.src] || 100, q); }
+  for (const { m, L } of laminas) for (const e of L) if (e.t === 'img' && e.src !== SELLO) { const [w, h] = medidas(hoja(m).p)[e.src], q = Math.ceil(Math.min(w, encaje(e, w, h).w / 25.4 * 300)); ancho[e.src] = Math.max(ancho[e.src] || 100, q); }
   const lista = Object.entries(ancho), out = {};
   for (const [i, [u, w]] of lista.entries()) {
     avisar(`Trayendo la foto ${i + 1} de ${lista.length}…`);
@@ -200,6 +201,7 @@ async function traer(laminas, avisar) {
     if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'No se ha podido traer una foto.');
     out[u] = await r.blob();
   }
+  if (laminas.some(({ L }) => L.some((e) => e.src === SELLO))) out[SELLO] = await (await fetch(SELLO)).blob();
   return out;
 }
 async function sacar(boton, hacer) {

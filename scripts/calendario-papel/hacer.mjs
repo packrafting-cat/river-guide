@@ -14,11 +14,11 @@ const eventos = conPais(json('../../public/data/eventos.json')), festivos = json
 const F = existsSync(aqui('fotos/fotos.json')) ? json('fotos/fotos.json') : {};
 const de = (m) => { const x = F[m] || { fotos: [null], pie: 'Foto por elegir' }; return { ...x, fotos: x.fotos.map((f) => (typeof f === 'string' ? { src: f } : f)) }; };
 const paginas = Array.from({ length: 13 }, (_, m) => (m
-  ? laminaMes(mes(ANYO, m, eventos, festivos), { ...de(m), sello: existsSync(aqui('fotos/sello.png')) && 'sello.png' }, medir)
+  ? laminaMes(mes(ANYO, m, eventos, festivos), { ...de(m), sello: 'sello.png' }, medir)
   : portada({ ...de(0), titulo: `ASOCIACIÓN PACKRAFTING.CAT ${ANYO}` }, medir)));
 const imagenes = {}, medidas = {}, tmp = await PDFDocument.create();
 for (const src of new Set(paginas.flat().filter((e) => e.t === 'img').map((e) => e.src))) {
-  const b = imagenes[src] = leer(`fotos/${src}`), im = src.endsWith('.png') ? await tmp.embedPng(b) : await tmp.embedJpg(b);
+  const b = imagenes[src] = leer(src === 'sello.png' ? '../../public/admin/calendario/sello.png' : `fotos/${src}`), im = src.endsWith('.png') ? await tmp.embedPng(b) : await tmp.embedJpg(b);
   medidas[src] = [im.width, im.height];
 }
 mkdirSync(aqui('salida/'), { recursive: true });
