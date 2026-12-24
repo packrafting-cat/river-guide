@@ -12,3 +12,6 @@ test('un día sin media no se guarda (no es un cero) y se rechaza otra unidad', 
   assert.deepEqual(parseCsv(`${H('m3/s')}27/01/1997;;;;;\n`, 'QRIO'), []);
   assert.throws(() => parseCsv(`${H('l/s')}27/01/1997;1;2;3;;\n`, 'QRIO'), /unidad/);
 });
+test('un mínimo de caudal negativo queda sin dato y no arrastra la media', () => {
+  assert.deepEqual(parseCsv(`${H('m3/s')}27/01/1997;-3;2;4;;\n`, 'QRIO'), [{ d: 19970127, v: 2, min: null, max: 4 }]);
+});

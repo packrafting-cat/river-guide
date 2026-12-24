@@ -36,6 +36,8 @@ export function parseCsv(csv, tipo) {
     const f = l.split(';'), m = f[c.d]?.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
     if (!m) continue;
     const r = { d: Number(m[3] + m[2] + m[1]), v: num(f[c.v]), min: num(f[c.min]), max: num(f[c.max]) };
+    // Un caudal negativo es un fallo del sensor: se deja sin dato (el nivel sí puede ser negativo).
+    if (tipo === 'QRIO') for (const k of ['v', 'min', 'max']) if (r[k] < 0) r[k] = null;
     if (r.v != null) out.push(r);
   }
   return out;
@@ -72,7 +74,7 @@ async function main() {
     for (const [d, r] of days) { const o = all.get(d); all.set(d, o ? r.map((v, i) => v ?? o[i]) : r); }
     const rows = [...all.values()].sort((a, b) => a[0] - b[0]);
     const nq = rows.filter((r) => r[1] != null).length, nh = rows.filter((r) => r[4] != null).length;
-    const odd = rows.filter((r) => (r[1] != null && (r[1] < 0 || r[2] > r[1] || r[3] < r[1])) || (r[4] != null && (r[5] > r[4] || r[6] < r[4]))).length;
+    const odd = rows.filter((r) => (r[1] != null && ((r[2] ?? r[1]) > r[1] || (r[3] ?? r[1]) < r[1])) || (r[4] != null && ((r[5] ?? r[4]) > r[4] || (r[6] ?? r[4]) < r[4]))).length;
     console.log(`${id}: ${rows[0][0]}–${rows.at(-1)[0]}, ${nq} días con caudal, ${nh} con nivel${odd ? `, ${odd} raros` : ''}`);
     if (process.argv.includes('--dry')) continue;
     await writeFile(p, JSON.stringify({ source: 'saih-ebro', credit: 'SAIH Ebro – Confederación Hidrográfica del Ebro', until: rows.at(-1)[0], days: rows }).replace(/\],\[/g, '],\n[') + '\n');
