@@ -60,7 +60,9 @@ export function card(m, { more = 0, onClose = () => {}, onList = () => {} } = {}
   for (const x of c.querySelectorAll('a')) x.addEventListener('click', onClose);
   return c;
 }
-/** El flotante al entrar: una línea con el título y «Leer más», que lo abre entero. Sin texto ni imagen que ampliar, su enlace. «Importante» sale entero. */
+/** Pantalla de móvil, también en horizontal: el flotante sale en una línea. En ordenador, entero. */
+const small = () => matchMedia('(max-width: 600px), (max-height: 500px)').matches;
+/** El flotante al entrar en el móvil: una línea con el título y «Leer más», que lo abre entero. Sin texto ni imagen que ampliar, su enlace. «Importante» sale entero. */
 export function strip(m, { onClose = () => {}, onOpen = () => {} } = {}) {
   if (m.kind === 'importante') return null;
   const c = el('section', `mz-card mz-strip mz-${m.kind}`), x = el('button', 'mz-x', '×'), [icon, name] = KINDS[m.kind] || KINDS.novedad, i = el('span', 'mz-ico', icon);
@@ -298,7 +300,7 @@ export async function initMensajes() {
     // Puede haberse leído mientras tanto, aquí o en otra pestaña.
     if ((load()?.r || []).includes(m.id) || document.querySelector('.mz-panel')) { spot.sync(false); return; }
     const onClose = () => { hide(); keep(closed(list, load() || now.state, m.id)); share([m.id]); };
-    box = strip(m, { onClose, onOpen: () => { hide(); keep(closed(list, load() || now.state)); spot.read(m); } }) || card(m, { more: pending().length - 1, onClose, onList: () => { hide(); keep(closed(list, load() || now.state)); openList(m.id); } });
+    box = (small() && strip(m, { onClose, onOpen: () => { hide(); keep(closed(list, load() || now.state)); spot.read(m); } })) || card(m, { more: pending().length - 1, onClose, onList: () => { hide(); keep(closed(list, load() || now.state)); openList(m.id); } });
     document.body.append(box); fit(box);
   }, 1200);
 }
