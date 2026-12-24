@@ -181,7 +181,7 @@
   "status": "ok",
   "km": 9.43,
   "matched": true,
-  "at": "2026-12-24T18:06:20.343Z"
+  "at": "2026-12-24T18:09:23.325Z"
  },
  "allier-p1-allier-superieur": {
   "key": "21b8221803ca",
@@ -522,7 +522,7 @@
   "status": "ok",
   "km": 7.04,
   "matched": true,
-  "at": "2026-12-24T18:07:17.412Z"
+  "at": "2026-12-24T18:09:35.368Z"
  },
  "aude-puicheric-tourozelle": {
   "key": "7cec6c6737a8",
@@ -1274,7 +1274,7 @@
   "status": "ok",
   "km": 5.51,
   "matched": true,
-  "at": "2026-12-24T18:07:23.151Z"
+  "at": "2026-12-24T18:09:41.723Z"
  },
  "deza-de-cernadela-al-puente-de-forjados-brey-s-l-tramo-interesante-del-bajo-deza": {
   "key": "33277ef79498",
@@ -2485,7 +2485,7 @@
   "status": "fail",
   "error": "el desembarque está a 1.1 km del río",
   "tries": 2,
-  "at": "2026-12-24T18:06:14.628Z"
+  "at": "2026-12-24T18:09:10.630Z"
  },
  "jatate-alto-santa-rita-las-tazas": {
   "key": "dcb810ba57e2",
@@ -4041,7 +4041,7 @@
   "status": "fail",
   "error": "sin camino por el cauce",
   "tries": 3,
-  "at": "2026-12-24T18:05:19.145Z"
+  "at": "2026-12-24T18:08:57.955Z"
  },
  "santo-domingo-canones-bajos": {
   "key": "1e99c3762e10",
@@ -4728,7 +4728,7 @@
   "status": "fail",
   "error": "el embarque está a 0.7 km del río",
   "tries": 3,
-  "at": "2026-12-24T18:06:08.795Z"
+  "at": "2026-12-24T18:09:04.120Z"
  },
  "ter-bescano-girona": {
   "key": "5930991ac898",
@@ -4789,8 +4789,8 @@
   "key": "752c0599cb3f",
   "status": "fail",
   "error": "el embarque está a 0.6 km del río",
-  "tries": 1,
-  "at": "2026-12-24T16:08:34.492Z"
+  "tries": 2,
+  "at": "2026-12-24T18:09:16.978Z"
  },
  "tietar-s2-la-iglesuela-buenaventura": {
   "key": "83427d249d2e",
@@ -4868,7 +4868,7 @@
   "status": "ok",
   "km": 3.39,
   "matched": true,
-  "at": "2026-12-24T18:07:11.710Z"
+  "at": "2026-12-24T18:09:29.276Z"
  },
  "tormes-puente-del-duque-puente-de-navalperal": {
   "key": "8756b2313a4b",
