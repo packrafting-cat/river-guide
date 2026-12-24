@@ -70,7 +70,7 @@
 .fs-pick { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; font-size: 13px; color: #46545e; }
 .fs-pick select { font: inherit; padding: 2px 6px; border-radius: 6px; border: 1px solid #cfd9df; background: #fff; }
 .fs-diff { font-size: 12px; background: #fff4d6; color: #8a5a00; border-radius: 999px; padding: 1px 7px; }
-.fs-row.vlow  { border-color: #d3d8dc; border-left-color: #8a939b; background: #f4f6f7; } .fs-dot.vlow  { background: #8a939b; }
+.fs-row.vlow  { border-color: #d3d8dc; border-left-color: #747d85; background: #f4f6f7; } .fs-dot.vlow  { background: #747d85; }
 .fs-row.low   { border-color: #b9cdf5; border-left-color: #1f5fd6; background: #edf3ff; } .fs-dot.low   { background: #1f5fd6; }
 .fs-row.good  { border-color: #b6e2c3; border-left-color: #1f9d4c; background: #ebf8ef; } .fs-dot.good  { background: #1f9d4c; }
 .fs-row.high  { border-color: #f1dc8c; border-left-color: #e0a800; background: #fff8dc; } .fs-dot.high  { background: #e0a800; }

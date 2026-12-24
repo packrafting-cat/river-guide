@@ -16,7 +16,7 @@ import { basinHtml } from './basins.js?v=3';
 import { riverMapMarker, searchKey } from './rivermap-layer.js?v=6';
 import { riverMapUrl, riverMapLink } from './rivermap-enlace.js';
 import { placePath, countryList, regionIsCountry } from './places.js';
-import { FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=7';
+import { FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=8';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -106,7 +106,7 @@ const CANVAS = { pane: 'lienzo', renderer: L.canvas({ pane: 'lienzo', padding: 0
 let view = null;
 const viewBounds = () => { if (!view) { view = map.getBounds().pad(0.3); queueMicrotask(() => { view = null; }); } return view; }; // una vez por repintado
 /** De lejos, trazo fino: con el grosor de cerca, los cauces de media Europa se tapan unos a otros. Desde el zoom 11, el grosor entero. */
-const thin = () => Math.min(1, Math.max(0.27, 1 - (11 - map.getZoom()) * 0.125));
+const thin = () => Math.min(1, Math.max(0.42, 1 - (11 - map.getZoom()) * 0.1));
 const Line = L.Polyline.extend({
   _reset() {
     const k = thin(), o = this.options;
