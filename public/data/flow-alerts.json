@@ -3116,6 +3116,26 @@
     ]
   },
   {
+    "id": "turia-la-caballera-zagra",
+    "river": "Turia",
+    "section": "La Caballera – Zagra",
+    "grade": "II (3)",
+    "url": "/rios/turia/la-caballera-zagra/",
+    "stations": [
+      "saih-jucar:13670"
+    ],
+    "ranges": [
+      {
+        "src": "Al sur del Pirineo",
+        "on": "q",
+        "min": 5,
+        "gmin": 8,
+        "gmax": 10,
+        "max": null
+      }
+    ]
+  },
+  {
     "id": "ubaye-t1-ubaye-sortie-des-gorges-de-st-paul-jausiers",
     "river": "Ubaye",
     "section": "T1 Ubaye. Sortie des gorges de St.Paul - Jausiers",

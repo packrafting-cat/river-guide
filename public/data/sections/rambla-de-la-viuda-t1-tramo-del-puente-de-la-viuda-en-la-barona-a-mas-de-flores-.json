@@ -59,16 +59,16 @@
     "station": {
       "src": "saih-jucar",
       "id": "13917",
-      "api": false
+      "api": true
     },
     "stations": [
       {
         "src": "saih-jucar",
         "id": "13917",
-        "api": false,
+        "api": true,
         "name": "SAIH Júcar",
         "url": "https://saih.chj.es/aforos/13917/chart",
-        "label": "MC VALL D'ALBA - CAUDAL RAMBLA DE LA VIUDA"
+        "label": "Vall d'Alba"
       }
     ]
   },

@@ -6,6 +6,7 @@
  *   gaugeStation('https://www.vigicrues.gouv.fr/station/X045401001')
  *     → { src: 'hubeau', id: 'X045401001', api: true, name: "Hub'Eau (Francia)" }
  */
+import { gotaStation } from '../functions/_lib/flow-gota.js';
 import { EBRO_UUID, hasEbro } from '../functions/_lib/flow-rivermap.js';
 
 const SOURCES = [
@@ -23,7 +24,8 @@ const SOURCES = [
   ['saih-duero', 'SAIH Duero', true, /saihduero\.es/, /risr\/([A-Z]{2}\d{3})/i],
   // Guadalquivir: enlace a su página de tiempo real con el punto tras «#» (p. ej. EmbalJA.aspx#E01 → «EmbalJA:E01»).
   ['saih-guadalquivir', 'SAIH Guadalquivir', true, /chguadalquivir\.es\/saih/, /saih\/([A-Za-z]+\.aspx#[A-Z]\d{2,3})/],
-  ['saih-jucar', 'SAIH Júcar', false, /saih\.chj\.es/, /aforos\/(\d+)/],
+  // Júcar: se lee con el Observatorio GOTA del Ministerio, y solo las estaciones emparejadas en flow-gota.js. Las demás, enlace.
+  ['saih-jucar', 'SAIH Júcar', (id) => !!gotaStation('saih-jucar', id), /saih\.chj\.es/, /aforos\/(\d+)/],
   // Galicia-Costa: JSON de MeteoGalicia con clave (METEOGALICIA_KEY en Cloudflare Pages, flow-meteogalicia.js).
   ['augas-galicia', 'Augas de Galicia', true, /meteogalicia\.gal/, /(?:Nest|idEst)=(\d+)/i],
   ['arso', 'ARSO (Eslovenia)', true, /arso\.gov\.si/, /\/(H\d{4})_/i],
@@ -67,7 +69,8 @@ export function gaugeStation(url) {
   for (const [src, name, api, host, code] of SOURCES) {
     if (!host.test(url)) continue;
     const m = url.match(code);
-    return m ? { src, id: m[1], api, name } : { src, id: null, api, name };
+    const open = typeof api === 'function' ? !!m && api(m[1]) : api;
+    return { src, id: m ? m[1] : null, api: open, name };
   }
   return null;
 }
@@ -87,7 +90,7 @@ export function gaugeStations(cell, label) {
     out.push({
       // La API de la ACA devuelve JSON: para «ver en la fuente original», su visor público.
       src: st?.src || 'web', id: st?.id || null, api: !!(st?.api && st?.id), name: st?.name || hostName(u), url: st?.src === 'aca' && st?.id ? ACA_VIEWER : u,
-      label: i === 0 && label && !/^https?:/i.test(label) ? label : (st?.src === 'voda-ba' && VODA_BA[st.id]) || (st?.src === 'dhmz' && DHMZ[st.id]) || null,
+      label: gotaStation(st?.src, st?.id)?.name || (i === 0 && label && !/^https?:/i.test(label) ? label : (st?.src === 'voda-ba' && VODA_BA[st.id]) || (st?.src === 'dhmz' && DHMZ[st.id]) || null),
     });
   }
   // Si hay sensor de la ACA con API, sobra el enlace genérico a su visor.

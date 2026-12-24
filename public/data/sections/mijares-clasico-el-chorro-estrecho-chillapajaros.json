@@ -63,16 +63,16 @@
     "station": {
       "src": "saih-jucar",
       "id": "2726",
-      "api": false
+      "api": true
     },
     "stations": [
       {
         "src": "saih-jucar",
         "id": "2726",
-        "api": false,
+        "api": true,
         "name": "SAIH Júcar",
         "url": "https://saih.chj.es/aforos/2726/chart",
-        "label": null
+        "label": "Salida de Arenós"
       }
     ]
   },
