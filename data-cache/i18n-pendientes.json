@@ -784,73 +784,7 @@
    "example": "/rios/inn/ardez-rm26/"
   },
   {
-   "t": "Bahnhof Landeck - Bahnhof Imst-Pitztal",
-   "pages": 17,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/inn/ardez-rm26/"
-  },
-  {
-   "t": "Brail Schlucht",
-   "pages": 17,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/inn/ardez-rm26/"
-  },
-  {
    "t": "Einmündung Suvrettabach - St. Moritz Bad",
-   "pages": 17,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/inn/ardez-rm26/"
-  },
-  {
-   "t": "Finstermünzer (Martina - Kajetansbrücke)",
-   "pages": 17,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/inn/ardez-rm26/"
-  },
-  {
-   "t": "Giarsun",
-   "pages": 17,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/inn/ardez-rm26/"
-  },
-  {
-   "t": "Kajetansbrücke - Tschuppbach",
-   "pages": 17,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/inn/ardez-rm26/"
-  },
-  {
-   "t": "Punt Nova - Susch",
    "pages": 17,
    "langs": [
     "en",
@@ -872,7 +806,40 @@
    "example": "/rios/inn/ardez-rm26/"
   },
   {
-   "t": "Scuol - Martina",
+   "t": "Brail Schlucht",
+   "pages": 17,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/inn/ardez-rm26/"
+  },
+  {
+   "t": "Punt Nova - Susch",
+   "pages": 17,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/inn/ardez-rm26/"
+  },
+  {
+   "t": "Suscher Strecke",
+   "pages": 17,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/inn/ardez-rm26/"
+  },
+  {
+   "t": "Giarsun",
    "pages": 17,
    "langs": [
     "en",
@@ -894,7 +861,29 @@
    "example": "/rios/inn/ardez-rm26/"
   },
   {
-   "t": "Suscher Strecke",
+   "t": "Scuol - Martina",
+   "pages": 17,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/inn/ardez-rm26/"
+  },
+  {
+   "t": "Finstermünzer (Martina - Kajetansbrücke)",
+   "pages": 17,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/inn/ardez-rm26/"
+  },
+  {
+   "t": "Kajetansbrücke - Tschuppbach",
    "pages": 17,
    "langs": [
     "en",
@@ -928,6 +917,17 @@
   },
   {
    "t": "Urgen - Landeck",
+   "pages": 17,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/inn/ardez-rm26/"
+  },
+  {
+   "t": "Bahnhof Landeck - Bahnhof Imst-Pitztal",
    "pages": 17,
    "langs": [
     "en",
@@ -1257,7 +1257,7 @@
    "example": "/rios/golo/bas-barchetta-casamozza-rm777/"
   },
   {
-   "t": "Francardo - Ponte Leccia",
+   "t": "Très haut (Maison forestière de Poppaghia - Passerelle)",
    "pages": 12,
    "langs": [
     "en",
@@ -1279,6 +1279,17 @@
    "example": "/rios/golo/bas-barchetta-casamozza-rm777/"
   },
   {
+   "t": "Section du lac (Ponte Altu - Ponte de Mazzola)",
+   "pages": 12,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/golo/bas-barchetta-casamozza-rm777/"
+  },
+  {
    "t": "Intermédiaire (Sous le Barrage de Calacuccia - Pont de Marze)",
    "pages": 12,
    "langs": [
@@ -1290,7 +1301,40 @@
    "example": "/rios/golo/bas-barchetta-casamozza-rm777/"
   },
   {
+   "t": "Scala di Santa Regina haute (Sous le barrage de Corscia - Ruines de Santa Regina)",
+   "pages": 12,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/golo/bas-barchetta-casamozza-rm777/"
+  },
+  {
+   "t": "Scala di Santa Regina basse (Ruines de Santa Regina - Ponte Castirla)",
+   "pages": 12,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/golo/bas-barchetta-casamozza-rm777/"
+  },
+  {
    "t": "Ponte Castirla - Francardo",
+   "pages": 12,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/golo/bas-barchetta-casamozza-rm777/"
+  },
+  {
+   "t": "Francardo - Ponte Leccia",
    "pages": 12,
    "langs": [
     "en",
@@ -1313,50 +1357,6 @@
   },
   {
    "t": "Ponte Novu - Barchetta",
-   "pages": 12,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/golo/bas-barchetta-casamozza-rm777/"
-  },
-  {
-   "t": "Scala di Santa Regina basse (Ruines de Santa Regina - Ponte Castirla)",
-   "pages": 12,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/golo/bas-barchetta-casamozza-rm777/"
-  },
-  {
-   "t": "Scala di Santa Regina haute (Sous le barrage de Corscia - Ruines de Santa Regina)",
-   "pages": 12,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/golo/bas-barchetta-casamozza-rm777/"
-  },
-  {
-   "t": "Section du lac (Ponte Altu - Ponte de Mazzola)",
-   "pages": 12,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/golo/bas-barchetta-casamozza-rm777/"
-  },
-  {
-   "t": "Très haut (Maison forestière de Poppaghia - Passerelle)",
    "pages": 12,
    "langs": [
     "en",
@@ -1400,7 +1400,7 @@
    "example": "/cuencas/rodano/"
   },
   {
-   "t": "Lothian",
+   "t": "Perthshire",
    "pages": 11,
    "langs": [
     "en",
@@ -1411,7 +1411,7 @@
    "example": "/rios/almond/"
   },
   {
-   "t": "Perthshire",
+   "t": "Lothian",
    "pages": 11,
    "langs": [
     "en",
@@ -1477,29 +1477,7 @@
    "example": "/rios/reuss/amsteg-autobahnrastplatz-erstfeld-rm35/"
   },
   {
-   "t": "Amsteg - Autobahnrastplatz",
-   "pages": 11,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/reuss/amsteg-autobahnrastplatz-erstfeld-rm35/"
-  },
-  {
-   "t": "Bremgarten - Mellingen",
-   "pages": 11,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/reuss/amsteg-autobahnrastplatz-erstfeld-rm35/"
-  },
-  {
-   "t": "Erstfeld - Seedorf",
+   "t": "Schöllenen Schlucht",
    "pages": 11,
    "langs": [
     "en",
@@ -1521,7 +1499,7 @@
    "example": "/rios/reuss/amsteg-autobahnrastplatz-erstfeld-rm35/"
   },
   {
-   "t": "Luzern - Unterlunkhofen",
+   "t": "Pfaffensprung - Meitschligen",
    "pages": 11,
    "langs": [
     "en",
@@ -1543,29 +1521,51 @@
    "example": "/rios/reuss/amsteg-autobahnrastplatz-erstfeld-rm35/"
   },
   {
+   "t": "Amsteg - Autobahnrastplatz",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/reuss/amsteg-autobahnrastplatz-erstfeld-rm35/"
+  },
+  {
+   "t": "Erstfeld - Seedorf",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/reuss/amsteg-autobahnrastplatz-erstfeld-rm35/"
+  },
+  {
+   "t": "Luzern - Unterlunkhofen",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/reuss/amsteg-autobahnrastplatz-erstfeld-rm35/"
+  },
+  {
+   "t": "Bremgarten - Mellingen",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/reuss/amsteg-autobahnrastplatz-erstfeld-rm35/"
+  },
+  {
    "t": "Mellingen - Gebenstorf",
-   "pages": 11,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/reuss/amsteg-autobahnrastplatz-erstfeld-rm35/"
-  },
-  {
-   "t": "Pfaffensprung - Meitschligen",
-   "pages": 11,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/reuss/amsteg-autobahnrastplatz-erstfeld-rm35/"
-  },
-  {
-   "t": "Schöllenen Schlucht",
    "pages": 11,
    "langs": [
     "en",
@@ -1587,40 +1587,7 @@
    "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
   },
   {
-   "t": "Disentis - Madernal",
-   "pages": 11,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
-  },
-  {
-   "t": "Ilanz - Versam",
-   "pages": 11,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
-  },
-  {
-   "t": "Madernal - Cumpadials",
-   "pages": 11,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
-  },
-  {
-   "t": "Rueun - Ilanz",
+   "t": "Tschamut - Rueras",
    "pages": 11,
    "langs": [
     "en",
@@ -1642,7 +1609,18 @@
    "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
   },
   {
-   "t": "Tavanasa - Rueun",
+   "t": "Disentis - Madernal",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
+  },
+  {
+   "t": "Madernal - Cumpadials",
    "pages": 11,
    "langs": [
     "en",
@@ -1664,7 +1642,29 @@
    "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
   },
   {
-   "t": "Tschamut - Rueras",
+   "t": "Tavanasa - Rueun",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
+  },
+  {
+   "t": "Rueun - Ilanz",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
+  },
+  {
+   "t": "Ilanz - Versam",
    "pages": 11,
    "langs": [
     "en",
@@ -1840,40 +1840,7 @@
    "example": "/rios/raundalselvi/bj-rke-rm5237/"
   },
   {
-   "t": "Marine",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/raundalselvi/bj-rke-rm5237/"
-  },
-  {
-   "t": "Melkejuvet",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/raundalselvi/bj-rke-rm5237/"
-  },
-  {
-   "t": "Playrun (Urland-meringen)",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/raundalselvi/bj-rke-rm5237/"
-  },
-  {
-   "t": "Rastalia",
+   "t": "Upper (Mjølfjell)",
    "pages": 10,
    "langs": [
     "en",
@@ -1906,7 +1873,29 @@
    "example": "/rios/raundalselvi/bj-rke-rm5237/"
   },
   {
-   "t": "Upper (Mjølfjell)",
+   "t": "Playrun (Urland-meringen)",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/raundalselvi/bj-rke-rm5237/"
+  },
+  {
+   "t": "Rastalia",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/raundalselvi/bj-rke-rm5237/"
+  },
+  {
+   "t": "Marine",
    "pages": 10,
    "langs": [
     "en",
@@ -1918,6 +1907,17 @@
   },
   {
    "t": "Vetle Helvete",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/raundalselvi/bj-rke-rm5237/"
+  },
+  {
+   "t": "Melkejuvet",
    "pages": 10,
    "langs": [
     "en",
@@ -1950,29 +1950,7 @@
    "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
   },
   {
-   "t": "Filet - Brig",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
-  },
-  {
-   "t": "Grengiols - Filet",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
-  },
-  {
-   "t": "Obere Rhoneschlucht",
+   "t": "Serpentinen - Gletsch-Oberwald",
    "pages": 10,
    "langs": [
     "en",
@@ -2005,18 +1983,7 @@
    "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
   },
   {
-   "t": "Serpentinen - Gletsch-Oberwald",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
-  },
-  {
-   "t": "Susten - Sierre",
+   "t": "Obere Rhoneschlucht",
    "pages": 10,
    "langs": [
     "en",
@@ -2038,6 +2005,39 @@
    "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
   },
   {
+   "t": "Grengiols - Filet",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
+  },
+  {
+   "t": "Filet - Brig",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
+  },
+  {
+   "t": "Susten - Sierre",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
+  },
+  {
    "t": "Ebnat-Kappel - Lichtensteig",
    "pages": 10,
    "langs": [
@@ -2049,29 +2049,7 @@
    "example": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/"
   },
   {
-   "t": "Obere (Bütschwil - Mühlau)",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/"
-  },
-  {
-   "t": "Obere (Mühlau - Schwarzenbach)",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/"
-  },
-  {
-   "t": "Oberste (Neu St.Johann - Ebnat-Kappel)",
+   "t": "Unterwasser - Starkenbach",
    "pages": 10,
    "langs": [
     "en",
@@ -2104,7 +2082,29 @@
    "example": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/"
   },
   {
-   "t": "Rohrerbrücke - Ellikon",
+   "t": "Oberste (Neu St.Johann - Ebnat-Kappel)",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/"
+  },
+  {
+   "t": "Obere (Bütschwil - Mühlau)",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/"
+  },
+  {
+   "t": "Obere (Mühlau - Schwarzenbach)",
    "pages": 10,
    "langs": [
     "en",
@@ -2126,7 +2126,7 @@
    "example": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/"
   },
   {
-   "t": "Unterwasser - Starkenbach",
+   "t": "Rohrerbrücke - Ellikon",
    "pages": 10,
    "langs": [
     "en",
@@ -2148,7 +2148,7 @@
    "example": "/rios/var/camping-entrevaux-puget-theniers-rm1481/"
   },
   {
-   "t": "Daluis - Camping Entrevaux",
+   "t": "Pont St.Roch - Entraunes",
    "pages": 10,
    "langs": [
     "en",
@@ -2170,7 +2170,7 @@
    "example": "/rios/var/camping-entrevaux-puget-theniers-rm1481/"
   },
   {
-   "t": "Malausséne - Confluence Tinée",
+   "t": "St.Martin-d'Entraunes - Guillaumes",
    "pages": 10,
    "langs": [
     "en",
@@ -2181,7 +2181,7 @@
    "example": "/rios/var/camping-entrevaux-puget-theniers-rm1481/"
   },
   {
-   "t": "Pont St.Roch - Entraunes",
+   "t": "Daluis - Camping Entrevaux",
    "pages": 10,
    "langs": [
     "en",
@@ -2203,7 +2203,7 @@
    "example": "/rios/var/camping-entrevaux-puget-theniers-rm1481/"
   },
   {
-   "t": "St.Martin-d'Entraunes - Guillaumes",
+   "t": "Touët-sur-Var - Malausséne",
    "pages": 10,
    "langs": [
     "en",
@@ -2214,7 +2214,7 @@
    "example": "/rios/var/camping-entrevaux-puget-theniers-rm1481/"
   },
   {
-   "t": "Touët-sur-Var - Malausséne",
+   "t": "Malausséne - Confluence Tinée",
    "pages": 10,
    "langs": [
     "en",
@@ -2357,28 +2357,6 @@
    "example": "/rios/isarco-eisack/campo-trens-freienfeld-mezzaselva-mittewald-rm686/"
   },
   {
-   "t": "Campodazzo/Atzwang - Cardano/Kardaun",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/isarco-eisack/campo-trens-freienfeld-mezzaselva-mittewald-rm686/"
-  },
-  {
-   "t": "Cardano/Kardaun - Bolzano Sud",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/isarco-eisack/campo-trens-freienfeld-mezzaselva-mittewald-rm686/"
-  },
-  {
    "t": "Colle Isarco/Gossensass - Campo Trens/Freienfeld",
    "pages": 9,
    "langs": [
@@ -2390,7 +2368,7 @@
    "example": "/rios/isarco-eisack/campo-trens-freienfeld-mezzaselva-mittewald-rm686/"
   },
   {
-   "t": "Colma/Kollmann - Campodazzo/Atzwang",
+   "t": "Mezzaselva/Mittewald - Fortezza/Franzensfeste",
    "pages": 9,
    "langs": [
     "en",
@@ -2423,7 +2401,29 @@
    "example": "/rios/isarco-eisack/campo-trens-freienfeld-mezzaselva-mittewald-rm686/"
   },
   {
-   "t": "Mezzaselva/Mittewald - Fortezza/Franzensfeste",
+   "t": "Colma/Kollmann - Campodazzo/Atzwang",
+   "pages": 9,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/isarco-eisack/campo-trens-freienfeld-mezzaselva-mittewald-rm686/"
+  },
+  {
+   "t": "Campodazzo/Atzwang - Cardano/Kardaun",
+   "pages": 9,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/isarco-eisack/campo-trens-freienfeld-mezzaselva-mittewald-rm686/"
+  },
+  {
+   "t": "Cardano/Kardaun - Bolzano Sud",
    "pages": 9,
    "langs": [
     "en",
@@ -2643,7 +2643,7 @@
    "example": "/rios/averser-rhein/ausserferrera-schmelzi-rm4996/"
   },
   {
-   "t": "Campsutt - Reno di Lei",
+   "t": "Cröt - Campsut",
    "pages": 8,
    "langs": [
     "en",
@@ -2654,7 +2654,7 @@
    "example": "/rios/averser-rhein/ausserferrera-schmelzi-rm4996/"
   },
   {
-   "t": "Cröt - Campsut",
+   "t": "Campsutt - Reno di Lei",
    "pages": 8,
    "langs": [
     "en",
@@ -2687,7 +2687,7 @@
    "example": "/rios/averser-rhein/ausserferrera-schmelzi-rm4996/"
   },
   {
-   "t": "Steinbruch - Stausee",
+   "t": "Wasserfall - Steinbruch",
    "pages": 8,
    "langs": [
     "en",
@@ -2698,7 +2698,7 @@
    "example": "/rios/averser-rhein/ausserferrera-schmelzi-rm4996/"
   },
   {
-   "t": "Wasserfall - Steinbruch",
+   "t": "Steinbruch - Stausee",
    "pages": 8,
    "langs": [
     "en",
@@ -2731,7 +2731,7 @@
    "example": "/rios/bregenzerach/au-bezau-rm1502/"
   },
   {
-   "t": "Dorener (Müselbach - Bozenau)",
+   "t": "Schwarzenbergschlucht (Hof - Wehr Egg)",
    "pages": 8,
    "langs": [
     "en",
@@ -2753,7 +2753,7 @@
    "example": "/rios/bregenzerach/au-bezau-rm1502/"
   },
   {
-   "t": "Kennelbacher (Bozenau - Kennelbach)",
+   "t": "Dorener (Müselbach - Bozenau)",
    "pages": 8,
    "langs": [
     "en",
@@ -2764,7 +2764,7 @@
    "example": "/rios/bregenzerach/au-bezau-rm1502/"
   },
   {
-   "t": "Schwarzenbergschlucht (Hof - Wehr Egg)",
+   "t": "Kennelbacher (Bozenau - Kennelbach)",
    "pages": 8,
    "langs": [
     "en",
@@ -2786,29 +2786,7 @@
    "example": "/rios/correze/bar-centrale-hydroelectrique-tulle-rm821/"
   },
   {
-   "t": "Corrèze (Pont Neuf) - Bar (Centrale hydroélectrique)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/correze/bar-centrale-hydroelectrique-tulle-rm821/"
-  },
-  {
    "t": "Ruines de Montamar - Pont de Lanour",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/correze/bar-centrale-hydroelectrique-tulle-rm821/"
-  },
-  {
-   "t": "Saint Yrieix Le Déjalat (Le saut du Loup) - Sarran (Pont de Rouffiat)",
    "pages": 8,
    "langs": [
     "en",
@@ -2830,7 +2808,29 @@
    "example": "/rios/correze/bar-centrale-hydroelectrique-tulle-rm821/"
   },
   {
+   "t": "Saint Yrieix Le Déjalat (Le saut du Loup) - Sarran (Pont de Rouffiat)",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/correze/bar-centrale-hydroelectrique-tulle-rm821/"
+  },
+  {
    "t": "Sarran (Pont de Rouffiat) - Corrèze (Camping)",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/correze/bar-centrale-hydroelectrique-tulle-rm821/"
+  },
+  {
+   "t": "Corrèze (Pont Neuf) - Bar (Centrale hydroélectrique)",
    "pages": 8,
    "langs": [
     "en",
@@ -2863,7 +2863,7 @@
    "example": "/rios/dee/grampian-drumoak-rm4951/"
   },
   {
-   "t": "Grampian Garthdee",
+   "t": "Grampian Top",
    "pages": 8,
    "langs": [
     "en",
@@ -2885,7 +2885,7 @@
    "example": "/rios/dee/grampian-drumoak-rm4951/"
   },
   {
-   "t": "Grampian Top",
+   "t": "Grampian Upper",
    "pages": 8,
    "langs": [
     "en",
@@ -2896,7 +2896,7 @@
    "example": "/rios/dee/grampian-drumoak-rm4951/"
   },
   {
-   "t": "Grampian Upper",
+   "t": "Grampian Garthdee",
    "pages": 8,
    "langs": [
     "en",
@@ -2940,7 +2940,7 @@
    "example": "/rios/eyrieux/belsentes-le-nassier-rm4969/"
   },
   {
-   "t": "Le Moulinon - Les Ollières sur Eyrieux",
+   "t": "Saint-Martin-de-Valamas – Le Cheylard",
    "pages": 8,
    "langs": [
     "en",
@@ -2952,6 +2952,17 @@
   },
   {
    "t": "Le Nassier - Saint-Sauveur-de-Montagut",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/eyrieux/belsentes-le-nassier-rm4969/"
+  },
+  {
+   "t": "Le Moulinon - Les Ollières sur Eyrieux",
    "pages": 8,
    "langs": [
     "en",
@@ -2984,17 +2995,6 @@
    "example": "/rios/eyrieux/belsentes-le-nassier-rm4969/"
   },
   {
-   "t": "Saint-Martin-de-Valamas – Le Cheylard",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/eyrieux/belsentes-le-nassier-rm4969/"
-  },
-  {
    "t": "Isarco/Eisack",
    "pages": 8,
    "langs": [
@@ -3017,28 +3017,6 @@
    "example": "/rios/isorno/bagni-di-cravegia-comologno-rm220/"
   },
   {
-   "t": "Bolle - Mosogno di Sotto",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/isorno/bagni-di-cravegia-comologno-rm220/"
-  },
-  {
-   "t": "Captazione dell'acqua - Loco",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/isorno/bagni-di-cravegia-comologno-rm220/"
-  },
-  {
    "t": "Comologno - Vocaglia",
    "pages": 8,
    "langs": [
@@ -3050,7 +3028,18 @@
    "example": "/rios/isorno/bagni-di-cravegia-comologno-rm220/"
   },
   {
-   "t": "Loco - Golino",
+   "t": "Vocaglia - Bolle",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/isorno/bagni-di-cravegia-comologno-rm220/"
+  },
+  {
+   "t": "Bolle - Mosogno di Sotto",
    "pages": 8,
    "langs": [
     "en",
@@ -3072,7 +3061,18 @@
    "example": "/rios/isorno/bagni-di-cravegia-comologno-rm220/"
   },
   {
-   "t": "Vocaglia - Bolle",
+   "t": "Captazione dell'acqua - Loco",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/isorno/bagni-di-cravegia-comologno-rm220/"
+  },
+  {
+   "t": "Loco - Golino",
    "pages": 8,
    "langs": [
     "en",
@@ -3105,29 +3105,29 @@
    "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
   },
   {
-   "t": "Bruggen - Astlehn",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
-  },
-  {
-   "t": "Köfelser Strecke (Brücke - Umhausen)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
-  },
-  {
    "t": "Kühtrain Schlucht",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
+  },
+  {
+   "t": "Obere (Sölden - Bruggen)",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
+  },
+  {
+   "t": "Bruggen - Astlehn",
    "pages": 8,
    "langs": [
     "en",
@@ -3149,7 +3149,7 @@
    "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
   },
   {
-   "t": "Obere (Sölden - Bruggen)",
+   "t": "Köfelser Strecke (Brücke - Umhausen)",
    "pages": 8,
    "langs": [
     "en",
@@ -3172,28 +3172,6 @@
   },
   {
    "t": "Claro - Bellinzona",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ticino/claro-bellinzona-rm127/"
-  },
-  {
-   "t": "E.W. Ritom - Rodi-Fiesso",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ticino/claro-bellinzona-rm127/"
-  },
-  {
-   "t": "Giornico - Bodio",
    "pages": 8,
    "langs": [
     "en",
@@ -3237,7 +3215,29 @@
    "example": "/rios/ticino/claro-bellinzona-rm127/"
   },
   {
+   "t": "E.W. Ritom - Rodi-Fiesso",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ticino/claro-bellinzona-rm127/"
+  },
+  {
    "t": "Ticinetto - Giornico",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ticino/claro-bellinzona-rm127/"
+  },
+  {
+   "t": "Giornico - Bodio",
    "pages": 8,
    "langs": [
     "en",
