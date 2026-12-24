@@ -33,7 +33,7 @@ async function loadCommunity(list, sid) {
     // Mismo día que uno de la lista: es el mismo descenso; se completan sus datos.
     const same = x.d.length === 10 && [...list.children].find((li) => li.dataset.d === x.d);
     if (same) {
-      const extra = details(x, new Set([...same.querySelectorAll('a.cp-chip')].map((a) => new URL(a.href).pathname.replace(/^\/(en|ca|fr|it)(?=\/)/, ''))));
+      const extra = details(x, new Set([...same.querySelectorAll('a.cp-chip')].map((a) => new URL(a.href).pathname.replace(/^\/(en|ca|fr|it|pl)(?=\/)/, ''))));
       if (extra) same.insertAdjacentHTML('beforeend', extra);
       continue;
     }

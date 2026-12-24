@@ -1,5 +1,5 @@
 // Traduce en el navegador lo que pinta el JavaScript (mapa, fichas, formularios…) en las páginas
-// /en/, /ca/, /fr/ e /it/. El HTML de la página ya llega traducido desde el servidor.
+// /en/, /ca/, /fr/, /it/ y /pl/. El HTML de la página ya llega traducido desde el servidor.
 (async () => {
   const lang = window.RG_LANG;
   if (!lang || lang === 'es') return;

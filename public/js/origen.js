@@ -22,7 +22,7 @@ export function send(path, data) {
 if (arrived) send('/api/stats/visit', { src: origin });
 
 const first = new URL(opened).searchParams.get('t');
-const before = (() => { try { const u = new URL(document.referrer); return u.host === location.host ? u.pathname.replace(/^\/(en|ca|fr|it)(?=\/)/, '') : ''; } catch { return ''; } })();
+const before = (() => { try { const u = new URL(document.referrer); return u.host === location.host ? u.pathname.replace(/^\/(en|ca|fr|it|pl)(?=\/)/, '') : ''; } catch { return ''; } })();
 /** Cómo se ha abierto una ficha: «fuera» (el enlace llevaba a ella), «mapa» o «guia» (otra página de la guía). */
 export function openedFrom(id, via) {
   if (via === 'mapa' && id !== first) return 'mapa';

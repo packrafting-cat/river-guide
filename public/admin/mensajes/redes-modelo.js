@@ -10,9 +10,9 @@ export const NETS = {
   x: { name: 'X', shape: 'wide', words: false, max: 280 },
 };
 export const SIZES = { post: [1080, 1350], story: [1080, 1920], wide: [1200, 675] };
-export const TONGUES = { es: 'Castellano', ca: 'Català', en: 'English', fr: 'Français', it: 'Italiano' };
+export const TONGUES = { es: 'Castellano', ca: 'Català', en: 'English', fr: 'Français', it: 'Italiano', pl: 'Polski' };
 export const TAGS = '#PackraftingCat #Packrafting #Kayak #AguasBravas';
-const BIO = { es: 'Enlace en la biografía', ca: 'Enllaç a la biografia', en: 'Link in bio', fr: 'Lien dans la bio', it: 'Link in bio' };
+const BIO = { es: 'Enlace en la biografía', ca: 'Enllaç a la biografia', en: 'Link in bio', fr: 'Lien dans la bio', it: 'Link in bio', pl: 'Link w bio' };
 
 /** Idiomas en los que está escrito el mensaje: castellano y los traducidos. */
 export const tongues = (m) => Object.keys(TONGUES).filter((l) => l === 'es' || (m.tr?.[l]?.title && (m.tr[l].body || !m.body)));

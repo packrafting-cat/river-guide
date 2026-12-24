@@ -494,7 +494,7 @@ async function showRecentRivers() {
   if (!listBox || !isRivers || !/^\/(?:[a-z]{2}\/)?rios\/?$/.test(location.pathname)) return;
   const full = params.get('ultimos') === '1';
   const base = location.pathname.endsWith('/') ? location.pathname : location.pathname + '/';
-  const locale = { es: 'es-ES', en: 'en-GB', ca: 'ca-ES', fr: 'fr-FR', it: 'it-IT' };
+  const locale = { es: 'es-ES', en: 'en-GB', ca: 'ca-ES', fr: 'fr-FR', it: 'it-IT', pl: 'pl-PL' };
   const lang = document.documentElement.lang.split('-')[0];
   const translations = {
     es: ['Últimos ríos añadidos', 'Ver todos los ríos', 'Ver todos los ríos añadidos', 'Cargando novedades…', 'No se han podido consultar los últimos ríos.', 'No hay altas de ríos registradas todavía.', 'Nuevo río'],
@@ -502,6 +502,7 @@ async function showRecentRivers() {
     ca: ['Últims rius afegits', 'Veure tots els rius', 'Veure tots els rius afegits', 'Carregant novetats…', 'No s’han pogut consultar els últims rius.', 'Encara no hi ha altes de rius registrades.', 'Nou riu'],
     fr: ['Dernières rivières ajoutées', 'Voir toutes les rivières', 'Voir toutes les rivières ajoutées', 'Chargement…', 'Impossible de charger les dernières rivières.', 'Aucune nouvelle rivière enregistrée.', 'Nouvelle rivière'],
     it: ['Ultimi fiumi aggiunti', 'Vedi tutti i fiumi', 'Vedi tutti i fiumi aggiunti', 'Caricamento…', 'Impossibile caricare gli ultimi fiumi.', 'Nessun nuovo fiume registrato.', 'Nuovo fiume'],
+    pl: ['Ostatnio dodane rzeki', 'Zobacz wszystkie rzeki', 'Zobacz wszystkie dodane rzeki', 'Wczytywanie…', 'Nie udało się wczytać ostatnio dodanych rzek.', 'Nie ma jeszcze zapisanych nowych rzek.', 'Nowa rzeka'],
   };
   const labels = translations[lang] || translations.es;
   const section = $('#idx-recent');

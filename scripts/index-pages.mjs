@@ -299,7 +299,7 @@ function calendarPage(t, site) {
           const box = document.getElementById("cal-sub");
           const action = document.getElementById("cal-sub-toggle");
           const key = "rg-calendar-sub-collapsed";
-          const labels = { es: ["Mostrar", "Ocultar"], ca: ["Mostra", "Amaga"], en: ["Show", "Hide"], fr: ["Afficher", "Masquer"], it: ["Mostra", "Nascondi"] };
+          const labels = { es: ["Mostrar", "Ocultar"], ca: ["Mostra", "Amaga"], en: ["Show", "Hide"], fr: ["Afficher", "Masquer"], it: ["Mostra", "Nascondi"], pl: ["Pokaż", "Ukryj"] };
           const words = labels[document.documentElement.lang] || labels.es;
           try { box.open = localStorage.getItem(key) !== "1"; } catch { /* storage unavailable */ }
           const update = () => { action.textContent = words[box.open ? 1 : 0]; };

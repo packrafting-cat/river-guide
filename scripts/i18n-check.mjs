@@ -18,8 +18,8 @@ import { makeTranslator } from '../public/js/i18n-core.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = path.join(ROOT, 'public');
-const LANGS = ['en', 'ca', 'fr', 'it'];
-const SKIP_DIRS = new Set(['admin', 'data', 'i18n', 'js', 'css', 'img', 'vendor', 'en', 'ca', 'fr', 'it']);
+const LANGS = ['en', 'ca', 'fr', 'it', 'pl'];
+const SKIP_DIRS = new Set(['admin', 'data', 'i18n', 'js', 'css', 'img', 'vendor', 'en', 'ca', 'fr', 'it', 'pl']);
 
 async function* pages(dir) {
   for (const e of await readdir(dir, { withFileTypes: true })) {

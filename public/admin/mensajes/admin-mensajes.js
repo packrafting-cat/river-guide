@@ -8,7 +8,7 @@ import { openNets } from './redes.js?v=3';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const NAMES = { ca: 'Catalán', en: 'Inglés', fr: 'Francés', it: 'Italiano' };
+const NAMES = { ca: 'Catalán', en: 'Inglés', fr: 'Francés', it: 'Italiano', pl: 'Polaco' };
 const FIELDS = ['title', 'body', 'kind', 'mode', 'starts', 'hour', 'ends', 'url', 'cta', 'alt'];
 const f = $('#form').elements;
 let messages = [], today = '', now = '', editing = null, audience = {}, busy = false;
