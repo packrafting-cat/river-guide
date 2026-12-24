@@ -15,9 +15,10 @@
  *   PUT    /api/calfotos/equipo         { ids, estado?, mes?, tipo?, autor?, pie?, antes? }
  * Pedidos y forma de pago (zona «compras»):
  *   GET    /api/calfotos/pedidos · PUT { uid, entregado } · PUT { pago }
+ *   GET    /api/calfotos/avisos → { socios, votar, acabado, textos } · POST { clase } lo deja en la campana de las cuentas de socio, una sola vez
  */
 import { allowed, deny, whoami } from '../../_lib/auth.js';
-import { acabado, acabar, anadirFotos, borrarPropio, cambiarFotos, ensureCalFotos, entregar, guardarPago, guardarPedido, guardarPropio, leerPropio, pedidos, proponerPie, reabrir, retirar, vistaEquipo, vistaSocio, votar } from '../../_lib/cal-fotos.js';
+import { acabado, acabar, anadirFotos, avisar, borrarPropio, cambiarFotos, ensureCalFotos, entregar, guardarPago, guardarPedido, guardarPropio, leerPropio, pedidos, proponerPie, reabrir, retirar, verAvisos, vistaEquipo, vistaSocio, votar } from '../../_lib/cal-fotos.js';
 import { traerFoto } from '../../_lib/laminas.js';
 import { today } from '../../_lib/mensajes.js';
 import { isMember } from '../../_lib/references.js';
@@ -37,11 +38,12 @@ export async function onRequest({ request, env, params }) {
     if (t.length > 300_000) return json({ error: 'demasiado grande' }, 413);
     try { b = JSON.parse(t) || {}; } catch { return json({ error: 'JSON no válido' }, 400); }
   }
-  if (que === 'equipo' || que === 'pedidos') {
+  if (que === 'equipo' || que === 'pedidos' || que === 'avisos') {
     const no = await deny(request, env, que === 'equipo' ? 'calendario' : 'compras');
     if (no) return no;
     if (id !== undefined) return json({ error: 'no encontrado' }, 404);
     await ensureCalFotos(db);
+    if (que === 'avisos') return m === 'GET' ? json(await verAvisos(db)) : m === 'POST' ? dar(await avisar(db, b.clase, today() <= CIERRE)) : json({ error: 'método no permitido' }, 405);
     if (que === 'equipo') {
       if (m === 'GET') return json(await vistaEquipo(db));
       if (m === 'POST') return dar(await anadirFotos(db, b.fotos, { tipo: b.tipo, album: b.album, autor: b.autor, estado: b.estado === 'si' ? 'si' : 'nueva' }));
