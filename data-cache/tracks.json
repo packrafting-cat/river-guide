@@ -585,6 +585,13 @@
   "matched": true,
   "at": "2026-12-22T20:01:49.290Z"
  },
+ "barbellido-minicentral-tormes": {
+  "key": "992fb1817ffc",
+  "status": "ok",
+  "km": 4.06,
+  "matched": true,
+  "at": "2026-12-24T16:42:39.330Z"
+ },
  "bellos-salida-canyon-cinca-escalona": {
   "key": "9e2da6d14c8e",
   "status": "ok",
@@ -888,8 +895,8 @@
   "key": "33e4edefb8cf",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-24T12:15:56.533Z"
+  "tries": 2,
+  "at": "2026-12-24T16:35:59.263Z"
  },
  "chacamax-babilonia-nututun": {
   "key": "3068d5483426",
@@ -2872,6 +2879,13 @@
   "matched": true,
   "at": "2026-12-24T16:05:12.556Z"
  },
+ "lozoya-s6-presa-de-el-atazar-ponton-de-la-oliva": {
+  "key": "df91dfa8255f",
+  "status": "ok",
+  "km": 10.9,
+  "matched": true,
+  "at": "2026-12-24T16:37:27.694Z"
+ },
  "lukhunistkali-tx-lower-lukhunistkali": {
   "key": "c42e9f577499",
   "status": "ok",
@@ -3809,8 +3823,8 @@
   "key": "6aa4a6823735",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 2,
-  "at": "2026-12-24T12:00:52.565Z"
+  "tries": 3,
+  "at": "2026-12-24T16:31:26.436Z"
  },
  "rambla-de-la-viuda-t1-tramo-del-puente-de-la-viuda-en-la-barona-a-mas-de-flores-": {
   "key": "33f17187f789",
@@ -3993,6 +4007,13 @@
   "error": "sin camino por el cauce",
   "tries": 2,
   "at": "2026-12-24T13:32:16.087Z"
+ },
+ "santo-domingo-canones-bajos": {
+  "key": "1e99c3762e10",
+  "status": "ok",
+  "km": 56.48,
+  "matched": false,
+  "at": "2026-12-24T16:36:48.954Z"
  },
  "santo-domingo-de-chocolja-nueva-zamaria-chocoljaito": {
   "key": "5209b1e83681",
@@ -4728,6 +4749,55 @@
   "error": "el embarque está a 0.6 km del río",
   "tries": 1,
   "at": "2026-12-24T16:08:34.492Z"
+ },
+ "tietar-s2-la-iglesuela-buenaventura": {
+  "key": "83427d249d2e",
+  "status": "ok",
+  "km": 14.51,
+  "matched": true,
+  "at": "2026-12-24T16:38:27.232Z"
+ },
+ "tietar-s3-buenaventura-hontanares": {
+  "key": "6cf2068c193d",
+  "status": "ok",
+  "km": 16.98,
+  "matched": true,
+  "at": "2026-12-24T16:38:55.005Z"
+ },
+ "tietar-s4-hontanares-embalse-de-rosarito": {
+  "key": "db6a94dd2b4c",
+  "status": "ok",
+  "km": 25.26,
+  "matched": true,
+  "at": "2026-12-24T16:39:40.804Z"
+ },
+ "tietar-s5-aldea-tudal-pozo-del-rey": {
+  "key": "302c68acab97",
+  "status": "ok",
+  "km": 14.7,
+  "matched": true,
+  "at": "2026-12-24T16:39:46.797Z"
+ },
+ "tietar-s6-pozo-del-rey-talayuela": {
+  "key": "5d5fc25c9806",
+  "status": "ok",
+  "km": 16.09,
+  "matched": true,
+  "at": "2026-12-24T16:39:52.792Z"
+ },
+ "tietar-s7-talayuela-jaraiz-de-la-vera": {
+  "key": "3f1ee362c305",
+  "status": "ok",
+  "km": 10.5,
+  "matched": true,
+  "at": "2026-12-24T16:39:58.763Z"
+ },
+ "tietar-s9-tejeda-de-tietar-embalse-de-torrejon": {
+  "key": "5813efac2836",
+  "status": "ok",
+  "km": 12.37,
+  "matched": true,
+  "at": "2026-12-24T16:41:36.248Z"
  },
  "tormes-alto-tormes": {
   "key": "4927c8c7fb79",

@@ -37,6 +37,12 @@
 .mz-all { display: block; margin-top: 8px; color: var(--accent-ink, #0d6f6a); } .mz-all[hidden] { display: none; }
 .mz-link { display: inline-block; padding: 8px 0 2px; font-size: 14.5px; font-weight: 600; }
 .mz-foot { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line, #e2e8ec); } .mz-foot .btn { margin-top: 8px; min-height: 40px; }
+/* Al entrar, una línea: lo que se ha venido a mirar queda a la vista. */
+.mz-strip { display: flex; align-items: center; gap: 10px; width: min(460px, calc(100vw - 32px)); padding: 6px 48px 6px 14px; overflow: visible; }
+.mz-strip .mz-ico { flex: none; font-size: 17px; line-height: 1; }
+.mz-strip h2 { flex: 1; min-width: 0; padding: 0; font-size: 14px; font-weight: 600; line-height: 1.35; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.mz-strip .mz-list { flex: none; display: inline-flex; align-items: center; min-height: 44px; max-width: 45%; font-size: 14px; font-weight: 600; }
+.mz-strip .mz-x { top: 50%; margin-top: -22px; }
 @media (max-width: 600px) {
   .mz-card { left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); width: auto; }
   .mz-corner { left: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); }

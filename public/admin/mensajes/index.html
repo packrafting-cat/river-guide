@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Mensajes destacados · administración · The River Guide</title>
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/css/mensajes.css?v=4" data-mensajes>
+  <link rel="stylesheet" href="/css/mensajes.css?v=5" data-mensajes>
   <style>
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
@@ -47,7 +47,7 @@
     @media (max-width: 640px) { .rd { width: 100vw; height: 100dvh; border-radius: 0; } .rd[open] { display: flex; flex-direction: column; } .rd > .rd-cols { flex: 1; overflow-y: auto; gap: 16px; padding-top: 12px; grid-template: "pic opts" auto "text text" 1fr / 44% minmax(0, 1fr); align-content: start; } .rd[data-shape=wide] > .rd-cols { grid-template: "pic" auto "opts" auto "text" 1fr / minmax(0, 1fr); } .rd-tabs { justify-content: space-between; } .rd-frame label { grid-template-columns: 1fr; } .rd-frame input { min-height: 32px; } }
     /* Lista: lo que más se usa, con fondo; lo demás, como enlace. */
     .item .soft { background: none; color: #0d6f6a; padding: 9px 8px; } .item button { min-height: 44px; } .item .meta { font-size: 14px; color: #52626d; } .item.live .meta b { color: #1b5a37; } .item.soon .meta b { color: #7a5600; } .item .meta b { font-weight: 600; }
-    #preview { margin: 4px 0 14px; } #preview .mz-card { position: relative; left: auto; right: auto; bottom: auto; width: min(360px, 100%); animation: none; }
+    #preview { margin: 4px 0 14px; } #preview .mz-card { position: relative; left: auto; right: auto; bottom: auto; width: min(360px, 100%); animation: none; } #preview .mz-card + .mz-card { margin-top: 10px; }
   </style>
 </head>
 <body><div id="rg-barra" style="height:52px;background:#0b2230"></div>
@@ -89,13 +89,13 @@
         </fieldset>
         <details><summary>Traducciones (opcional)</summary><p class="hint">Lo que dejes vacío sale en castellano.</p><div id="tr"></div></details>
         <label id="pushbox" class="check"><input type="checkbox" name="push"> Enviar también por push<small></small></label>
-        <div class="views"><div><p class="hint">Vista previa: flotante</p><div id="preview"></div></div><div><p class="hint">Vista previa: en la campana</p><ul id="inbell" class="mz-items"></ul></div></div>
+        <div class="views"><div><p class="hint">Vista previa: flotante al entrar y abierto con «Leer más»</p><div id="preview"></div></div><div><p class="hint">Vista previa: en la campana</p><ul id="inbell" class="mz-items"></ul></div></div>
         <p id="err" class="msg err" role="alert" hidden></p>
         <div class="acts"><button class="ok" id="go" value="published">Publicar</button><button value="draft">Guardar como borrador</button><button type="button" id="cancel">Cancelar</button><button type="button" id="del" class="no">Borrar</button></div>
       </form>
       <div id="list" style="margin-top:14px"></div>
     </div>
   </main>
-  <script type="module" src="/admin/mensajes/admin-mensajes.js?v=7"></script>
+  <script type="module" src="/admin/mensajes/admin-mensajes.js?v=8"></script>
 </body>
 </html>
