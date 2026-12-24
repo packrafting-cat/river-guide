@@ -40,20 +40,20 @@
   "t": "2026-12-24T10:48:52.650Z"
  },
  "alagon-s4-montehermoso-valrio": {
-  "h": "683c603c83c18bec",
-  "t": "2026-12-24T10:48:52.650Z"
+  "h": "5f1b029af51cc2a0",
+  "t": "2026-12-24T12:24:25.313Z"
  },
  "alagon-s5-valrio-arroyo-las-monjas": {
-  "h": "936ff53b49af9337",
-  "t": "2026-12-24T10:48:52.650Z"
+  "h": "48619f8ce1c7879b",
+  "t": "2026-12-24T12:24:25.313Z"
  },
  "alagon-s6-arroyo-las-monjas-el-batan": {
   "h": "0b212bd13182dc65",
   "t": "2026-12-24T10:48:52.650Z"
  },
  "alagon-s7-el-batan-rincon-del-obispo": {
-  "h": "b8967c9cc47833e6",
-  "t": "2026-12-24T10:48:52.650Z"
+  "h": "e345ecd61a5d2bd0",
+  "t": "2026-12-24T12:24:25.313Z"
  },
  "alagon-s8-rincon-del-obispo-coria": {
   "h": "b4b1905f30107708",
@@ -90,10 +90,6 @@
  "alberche-t3-puentearco-a-puentenueva-burgohondo-iii-3": {
   "h": "876b4085b75d2550",
   "t": "2026-12-24T11:44:46.296Z"
- },
- "alberche-venta-rasquilla-puente-de-navalosa": {
-  "h": "039e6a11b7e42929",
-  "t": "2026-12-24T11:44:44.130Z"
  },
  "alberche-venta-rasquilla-puente-de-navalosa": {
   "h": "039e6a11b7e42929",
@@ -180,8 +176,8 @@
   "t": "2026-12-24T10:25:15.946Z"
  },
  "almonte-s4-jaraicejo-aldea-del-obispo": {
-  "h": "670cc3d9f9314851",
-  "t": "2026-12-24T10:48:52.650Z"
+  "h": "c642a411cc96dd0e",
+  "t": "2026-12-24T12:24:25.313Z"
  },
  "almonte-s5-aldea-del-obispo-molino-de-monroy": {
   "h": "e6ffe42140b79eb5",
@@ -403,6 +399,10 @@
   "h": "13ca7a6e6488b367",
   "t": "2026-12-23T11:49:05.280Z"
  },
+ "cabrera-canteras-de-odollo-puente-de-llamas": {
+  "h": "a1f68096eb0dc165",
+  "t": "2026-12-24T12:24:22.758Z"
+ },
  "cabrera-llamas-de-cabrera-pombriego": {
   "h": "c5e6cd3f1a1368fa",
   "t": "2026-12-22T03:12:41.377Z"
@@ -516,8 +516,8 @@
   "t": "2026-12-24T11:59:19.691Z"
  },
  "chocolja-alto-chocoljaito-puente-chocolja": {
-  "h": "c19551dd4eda0520",
-  "t": "2026-12-24T09:01:18.074Z"
+  "h": "32a0d5ca8ca701d2",
+  "t": "2026-12-24T12:24:25.313Z"
  },
  "chocolja-puente-chocolja-el-eden-netzahualcoyotl": {
   "h": "1a0e620b64c282f5",
@@ -1240,16 +1240,16 @@
   "t": "2026-12-24T09:01:18.074Z"
  },
  "huehuetan-alto-puente-alemania": {
-  "h": "c3fb7555bf79e044",
-  "t": "2026-12-24T09:01:18.074Z"
+  "h": "75b81cce87cb92a3",
+  "t": "2026-12-24T12:24:25.313Z"
  },
  "huehuetan-bajo-hasta-huehuetan": {
   "h": "41259e52d19b1909",
   "t": "2026-12-24T12:10:55.626Z"
  },
  "huixtla-alto-y-medio-la-verbena-puente-huixtla-el-material": {
-  "h": "72ad56d47669053a",
-  "t": "2026-12-24T09:01:18.074Z"
+  "h": "aecae0b051c68e59",
+  "t": "2026-12-24T12:24:25.313Z"
  },
  "huixtla-bajo-puente-el-material-puente-nuevo-milenio": {
   "h": "b627f6084a3edffa",
@@ -1406,6 +1406,10 @@
  "jerte-bajo-jerte": {
   "h": "af88f6c526633e95",
   "t": "2026-12-24T10:25:15.946Z"
+ },
+ "jucar-cortados-de-villalba": {
+  "h": "16a23c7f03816d2e",
+  "t": "2026-12-24T12:24:22.758Z"
  },
  "jucar-tramo-dos-aguas-8km": {
   "h": "28c0695728f95dd3",
@@ -2404,8 +2408,8 @@
   "t": "2026-12-24T11:03:31.245Z"
  },
  "solana-minicentral-zaburdon-puente-n-110": {
-  "h": "1d1824193345e80a",
-  "t": "2026-12-24T11:59:18.048Z"
+  "h": "ed553aa0b1a74fd4",
+  "t": "2026-12-24T12:24:25.313Z"
  },
  "sor-t0-rego-de-santar": {
   "h": "6b5dc94826d7cae7",
@@ -2667,6 +2671,10 @@
   "h": "9260e0010fb05787",
   "t": "2026-12-24T11:59:18.048Z"
  },
+ "tormes-navamediana-puente-de-bohoyo": {
+  "h": "825c1927b16ad663",
+  "t": "2026-12-24T12:24:22.758Z"
+ },
  "tormes-puente-del-duque-puente-de-navalperal": {
   "h": "7afc7b0261a243b0",
   "t": "2026-12-24T11:59:18.048Z"
@@ -2728,12 +2736,12 @@
   "t": "2026-12-24T12:10:55.626Z"
  },
  "tzaconeja-canon-bajo": {
-  "h": "84c635af3f97c88d",
-  "t": "2026-12-24T09:01:18.074Z"
+  "h": "a4720ced9554240a",
+  "t": "2026-12-24T12:24:25.313Z"
  },
  "tzaconeja-canon-medio": {
-  "h": "1dc1b58d20224d00",
-  "t": "2026-12-24T09:01:18.074Z"
+  "h": "c017a691561d684d",
+  "t": "2026-12-24T12:24:25.313Z"
  },
  "tzaconeja-entre-canones": {
   "h": "44fe006309ee1cac",

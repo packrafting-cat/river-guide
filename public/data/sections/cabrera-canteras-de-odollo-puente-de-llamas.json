@@ -1,0 +1,89 @@
+{
+  "id": "cabrera-canteras-de-odollo-puente-de-llamas",
+  "river": "Cabrera",
+  "section": "Canteras de Odollo – puente de Llamas",
+  "country": "España",
+  "region": "León",
+  "area": "Cabrera",
+  "basin": "Miño-Sil",
+  "basinChain": "Miño › Sil › Cabrera",
+  "putIn": "Canteras de Odollo; pista de bajada, unos 45 min a pie",
+  "takeOut": "Puente de la LE-164, cerca de Llamas de Cabrera",
+  "start": [
+    42.35438,
+    -6.61665
+  ],
+  "end": [
+    42.40223,
+    -6.64138
+  ],
+  "km": 6.4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 17, p. 83",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
+    }
+  ],
+  "grade": "III (4+)",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "dataSource": "al-sur-del-pirineo",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "El Encadenado (4+): tres desniveles seguidos, con una roca sumergida en el primero; portearlo es difícil. Antes, El Estrechón y La Rampa. Ramas en la primera parte. Cañón con muy pocas salidas.",
+  "description": "El río clásico del Bierzo: un cañón profundo de cuarcitas con rápidos asequibles y seguidos, y El Encadenado como plato fuerte. Se puede hacer solo la segunda mitad entrando por el Silván (42.37786, -6.63753), a 20 minutos a pie. Acaba donde empieza el tramo de Llamas a Pombriego. Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de un libro de 2013: antes de ir, comprueba si está permitido navegar y cómo está el río.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1256
+  },
+  "flow": {
+    "gauge": "En Puente de Domingo Flórez (SAIH): mínimo 0,50 m; recomendado, 0,90–1,15 m",
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/cabrera/canteras-de-odollo-puente-de-llamas/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

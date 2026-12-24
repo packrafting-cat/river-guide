@@ -75,7 +75,10 @@
   "videos": null,
   "links": {},
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 6.09,
+    "matched": true
+  },
   "page": "/rios/garganta-de-la-solana/solana-minicentral-zaburdon-puente-n-110/",
   "engagement": null,
   "split": null,
