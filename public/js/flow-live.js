@@ -62,7 +62,8 @@ function status(v, r) {
     if (v > r.good[1]) return ['fair-high', 'Alto: entre el óptimo y el máximo'];
     return ['good', 'En el rango óptimo'];
   }
-  return ['good', 'Dentro del rango orientativo'];
+  // Sin máximo conocido no se dice que esté bien: podría ir en crecida (igual que levelOf).
+  return r.max == null ? null : ['good', 'Dentro del rango orientativo'];
 }
 
 /** Opciones del desplegable: estaciones de la hoja (con datos o solo enlace) y la página del tramo en Rivermap. */

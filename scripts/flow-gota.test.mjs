@@ -48,6 +48,16 @@ test('Cantábrico: una estación que solo da nivel, y el Sella por debajo del m�
     const l = (await call('levels', e)).tramos;
     assert.equal(l['sella-los-beyos-arrudo'].l, 'vlow'); // 5,4 con mínimo 20
     assert.equal(l['sella-los-estayos-cangas-de-onis'].l, 'norange');
+    const all = await call('saih-cantabrico/1276?days=all', e);
+    assert.equal(new Date(all.daily.from).getUTCFullYear(), 1969);
+    // Sobre el mínimo y sin máximo conocido, la ficha no puede decir «Dentro del rango».
+    const body = { innerHTML: '', clientWidth: 600, querySelectorAll: () => [], querySelector: () => null };
+    const root = { innerHTML: '', classList: { add() {} }, querySelector: (s) => (s === '.fl-body' ? body : null) };
+    globalThis.fetch = async () => ({ json: async () => ({ ...all, last: { ...all.last, q: 60 } }) });
+    mountFlow(root, JSON.parse(await readFile(new URL('../public/data/sections/sella-los-beyos-arrudo.json', import.meta.url), 'utf8')));
+    await new Promise((r) => setTimeout(r, 20));
+    assert.match(body.innerHTML, /60/);
+    assert.doesNotMatch(body.innerHTML, /Dentro del rango/);
   });
 });
 test('el Anuario: fechas, huecos, repetidos y estaciones ajenas', async () => {
