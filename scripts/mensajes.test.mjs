@@ -130,6 +130,24 @@ test('redes: se apunta dónde está publicado, no sale en público y editar no l
   assert.deepEqual((await msgs('1/redes', { net: 'x', done: false }, { token })).message.redes, { instagram: today() });
   assert.ok(!('redes' in (await msgs('')).messages[0]));
 });
+test('redes: se deja listo, se lista con su imagen, y al publicarlo o borrarlo desaparece', async () => {
+  const { sql, env, msgs } = await world(), token = TOKEN; await msgs('', msg({ url: '/reto/' }), { token });
+  const jpg = (n, size = 500e3) => { const b = new Uint8Array(size).fill(n); b.set([0xff, 0xd8, 0xff]); return b; };
+  const raw = (path, o = {}) => onRequest({ request: new Request(`https://x/api/mensajes/${path}`, { headers: { authorization: `Bearer ${TOKEN}` }, ...o }), env, params: { path: path.split('?')[0].split('/') } });
+  assert.equal((await raw('imagen', { method: 'POST', body: jpg(1) })).status, 400); // la de la web sigue en 400 KB
+  const { id: img } = await (await raw('imagen?red=1', { method: 'POST', body: jpg(1) })).json(), body = { net: 'instagram', text: 'Hola\n\n#río', img, langs: ['ca', 'zz', 'ca'], words: true, move: { x: 9, y: 0, z: 2 } };
+  assert.ok((await msgs('1/lista', body)).s >= 401); assert.ok((await msgs('listas', undefined)).s >= 401);
+  for (const o of [{ net: 'otra' }, { text: '' }, { text: 'x'.repeat(2201) }, { langs: [] }, { img: 'f'.repeat(32) }, { net: 'x', text: 'x'.repeat(281) }]) assert.equal((await msgs('1/lista', { ...body, ...o }, { token })).s, 400, JSON.stringify(o));
+  const { message } = await msgs('1/lista', body, { token }), saved = message.listas.instagram;
+  assert.deepEqual([saved.text, saved.langs, saved.move], ['Hola\n\n#río', ['ca'], { x: 1, y: 0, z: 2 }]); assert.match(saved.link, /\/ca\/reto\/\?utm_source=instagram$/);
+  const { ready } = await msgs('listas', undefined, { token }); assert.equal(ready.length, 1); assert.equal(ready[0].image, `https://x/api/mensajes/imagen/${img}.jpg`);
+  const pic = await onRequest({ request: new Request(ready[0].image), env, params: { path: ['imagen', `${img}.jpg`] } }); assert.deepEqual([pic.status, pic.headers.get('content-type')], [200, 'image/jpeg']);
+  sql.prepare("UPDATE mensajes_img SET created = '2026-01-01'").run(); await msgs('1', msg({ title: 'Otro' }), { token, method: 'PUT' });
+  assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM mensajes_img').get().n, 1); // en uso: no se borra
+  assert.ok(!JSON.stringify(await msgs('')).includes(img)); // no sale en la lista pública
+  assert.ok((await msgs('1/redes', { net: 'instagram', done: true }, { token })).message.listas.instagram); assert.equal((await msgs('listas', undefined, { token })).ready.length, 0);
+  await msgs('1', undefined, { token, method: 'DELETE' }); assert.deepEqual([sql.prepare('SELECT COUNT(*) AS n FROM mensajes_redes').get().n, sql.prepare('SELECT COUNT(*) AS n FROM mensajes_img').get().n], [0, 0]);
+});
 test('abrir una descuenta solo esa', () => {
   const list = [M(3), M(2), M(1)];
   assert.deepEqual(plan(list, readSome({ r: [], f: [] }, [2])).unread, [3, 1]);

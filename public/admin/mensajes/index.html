@@ -39,7 +39,8 @@
     .rd canvas { display: block; width: 100%; border-radius: 8px; } .rd-pic p { margin: 8px 0 0; font-size: 13px; line-height: 1.4; color: #52626d; }
     .rd-chips { display: flex; flex-wrap: wrap; gap: 8px; } .rd-chips button { min-height: 44px; padding: 4px 12px; border-radius: 999px; background: #eef2f4; color: #40515c; font-size: 14px; } .rd-chips [aria-pressed=true], .rd-chips [aria-expanded=true] { background: #d3ebe8; color: #0a4f4b; font-weight: 600; }
     .rd-chips [aria-pressed=true]::before { content: '✓ '; } .rd-frame { display: grid; gap: 4px; flex-basis: 100%; } .rd-frame label { display: grid; grid-template-columns: 88px 1fr; align-items: center; margin: 0; font-size: 14px; font-weight: 400; } .rd-frame input { margin: 0; min-height: 44px; }
-    .rd textarea { display: block; font-size: 16px; line-height: 1.5; border-color: #c3ced5; resize: vertical; } .rd-under { display: flex; justify-content: space-between; gap: 12px; margin: 4px 0 0; font-size: 13px; color: #52626d; } .rd-under .bad { color: #b93426; font-weight: 600; }
+    .rd textarea { display: block; font-size: 16px; line-height: 1.5; border-color: #c3ced5; resize: vertical; } .rd-under { display: flex; justify-content: space-between; gap: 12px; margin: 4px 0 0; font-size: 13px; color: #52626d; } .rd-under { align-items: center; white-space: nowrap; } .rd-under button:first-child { margin-left: -8px; } .rd-under span { margin-left: auto; } .rd-under button { min-height: 44px; font-size: 14px; } .rd button:disabled { opacity: 1; color: #52626d; cursor: default; } .rd .rd-main:disabled { color: #fff; opacity: .6; } .rd-story button { display: block; padding-left: 0; }
+    .rd-under .bad { color: #b93426; font-weight: 600; }
     .rd-story { margin: 0; line-height: 1.5; } .rd-story b { display: block; font-size: 16px; }
     .rd-foot { position: sticky; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)) !important; background: #fff; box-shadow: 0 -4px 16px rgba(10, 30, 45, .1); } .rd-foot > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .rd-foot button { min-height: 44px; } .rd-main { font-weight: 600; } .rd-soft { background: none; color: #0d6f6a; padding: 9px 8px; } .rd-mark { margin-left: auto; }
     .rd-msg { margin: 0 0 8px; font-size: 14px; color: #0a4f4b; } .rd-msg:empty { display: none; }
@@ -95,6 +96,6 @@
       <div id="list" style="margin-top:14px"></div>
     </div>
   </main>
-  <script type="module" src="/admin/mensajes/admin-mensajes.js?v=6"></script>
+  <script type="module" src="/admin/mensajes/admin-mensajes.js?v=7"></script>
 </body>
 </html>

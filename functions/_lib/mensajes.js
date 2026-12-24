@@ -10,6 +10,8 @@ export async function ensureMensajes(db) {
   if (ready.has(db)) return;
   await db.prepare('CREATE TABLE IF NOT EXISTS mensajes (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, mode TEXT NOT NULL, status TEXT NOT NULL, starts TEXT NOT NULL, ends TEXT NOT NULL, title TEXT NOT NULL, body TEXT, url TEXT, cta TEXT, tr TEXT, by TEXT, created TEXT, updated TEXT)').run();
   await db.prepare('CREATE TABLE IF NOT EXISTS mensajes_leidos (uid TEXT NOT NULL, mid INTEGER NOT NULL, PRIMARY KEY (uid, mid))').run();
+  // Lo que se deja listo para cada red («Preparar para redes»): el texto, la imagen pública y cómo se hizo (data).
+  await db.prepare('CREATE TABLE IF NOT EXISTS mensajes_redes (mid INTEGER NOT NULL, net TEXT NOT NULL, text TEXT NOT NULL, img TEXT NOT NULL, link TEXT NOT NULL, data TEXT NOT NULL, by TEXT, updated TEXT NOT NULL, PRIMARY KEY (mid, net))').run();
   // Envío por push: mensaje enviado, por qué dispositivo va, cuándo acabó y a cuántos llegó.
   // redes: { red: día en que se publicó allí }, apuntado a mano.
   // rev: veces que se ha reactivado (vuelve a flotar para todo el mundo).

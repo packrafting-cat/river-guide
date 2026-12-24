@@ -1,5 +1,5 @@
 /** Imágenes de los mensajes destacados, en la D1: la recortada (pública) y la original reducida («s…», solo administración, para cambiar el recorte). */
-const MAX = { p: 400e3, s: 1200e3 };
+const MAX = { p: 400e3, s: 1200e3, r: 900e3 }; // r: la que se deja lista para una red social, también pública
 export const isImg = (id) => /^s?[0-9a-f]{32}$/.test(id);
 
 const ready = new WeakSet();
@@ -9,8 +9,8 @@ async function ensure(db) {
   ready.add(db);
 }
 /** Solo JPEG: los genera el formulario al recortar, así que llegan ya sin la ubicación ni otros datos de la foto. → { id } o { error } */
-export async function saveImg(db, request, source) {
-  const max = source ? MAX.s : MAX.p;
+export async function saveImg(db, request, source, net) {
+  const max = source ? MAX.s : net ? MAX.r : MAX.p;
   if (Number(request.headers.get('content-length')) > max) return { error: 'La imagen pesa demasiado.' };
   const data = await request.arrayBuffer(), b = new Uint8Array(data);
   if (b.length > max) return { error: 'La imagen pesa demasiado.' };
@@ -33,5 +33,5 @@ export async function hasImg(db, id) {
 /** Las que ya no usa ningún mensaje, pasado un día (puede haber un formulario a medias). */
 export async function sweepImgs(db) {
   await ensure(db);
-  await db.prepare('DELETE FROM mensajes_img WHERE created < ? AND NOT EXISTS (SELECT 1 FROM mensajes m WHERE m.img = mensajes_img.id OR m.img_src = mensajes_img.id)').bind(new Date(Date.now() - 864e5).toISOString()).run();
+  await db.prepare('DELETE FROM mensajes_img WHERE created < ? AND NOT EXISTS (SELECT 1 FROM mensajes m WHERE m.img = mensajes_img.id OR m.img_src = mensajes_img.id) AND NOT EXISTS (SELECT 1 FROM mensajes_redes r WHERE r.img = mensajes_img.id)').bind(new Date(Date.now() - 864e5).toISOString()).run();
 }
