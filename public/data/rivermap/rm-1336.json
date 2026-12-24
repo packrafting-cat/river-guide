@@ -74,6 +74,16 @@
         "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
         "direct": true
       }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "a0b92d80-ec17-3098-87b8-0f3bc982914a",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/a0b92d80-ec17-3098-87b8-0f3bc982914a"
+      }
     ]
   },
   "profileRef": null,

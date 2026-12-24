@@ -6,7 +6,7 @@ import { openGallery, tramoPhotos } from './gallery.js?v=2';
 import { chroniclesHtml } from './cronicas.js';
 import { hazardBox, hazardInfo } from './peligros.js?v=1';
 import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge, riverMapNote } from './tramo-info.js?v=23';
-import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=15';
+import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=16';
 import { layersReset, getSettings, setSettings, fmtDist } from './settings.js?v=3';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
 import { hit } from './hit.js?v=2';
@@ -16,7 +16,7 @@ import { basinHtml } from './basins.js?v=3';
 import { riverMapMarker, searchKey } from './rivermap-layer.js?v=6';
 import { riverMapUrl, riverMapLink } from './rivermap-enlace.js';
 import { placePath, countryList, regionIsCountry } from './places.js';
-import { FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=5';
+import { FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=6';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -283,7 +283,7 @@ function renderTracks(list) {
   }
 }
 // Capa «Caudal actual»: los mismos cauces, con el color del nivel de agua que llevan ahora (como en la ficha).
-// Los de RiverMap salen si su capa está activa: casi todos sin dato u orientativos, porque su rango es de otra estación o no se ha confirmado.
+// Los de RiverMap salen si su capa está activa, con el nivel según el medidor de su rango; si no hay lectura, la de una estación cercana, orientativa.
 const flowLayer = L.layerGroup();
 const flowLines = new Map(); // id → { line, l, grey }: se reutilizan mientras no cambie el nivel (son más de 2.000)
 function flowLine(s, l) {
