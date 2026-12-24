@@ -155,7 +155,7 @@ function account() {
   return box;
 }
 export const openWelcome = (start = 0) => open(start);
-export const openTour = () => { remember(); return import('./visita.js?v=1').then((m) => m.startVisit()); };
+export const openTour = () => { remember(); return import('./visita.js?v=2').then((m) => m.startVisit()); };
 
 async function open(start) {
   if (document.querySelector('.bv')) return;
@@ -225,7 +225,7 @@ const visiting = () => { try { return sessionStorage.getItem('rg-visita') !== nu
 export async function initWelcome(url) {
   if (window.self !== window.top) return;
   if (asksWelcome(url)) { openWelcome(); return; }
-  if (visiting() && (await import('./visita.js?v=1')).resumeVisit()) return;
+  if (visiting() && (await import('./visita.js?v=2')).resumeVisit()) return;
   if (asksTour(url)) { openTour(); return; }
   // Al volver atrás, el navegador puede enseñar la página guardada sin cargarla de nuevo.
   window.addEventListener('pageshow', (e) => { if (e.persisted) showResume(); });
