@@ -10,6 +10,8 @@ import { calFotosOnDelete } from '../functions/_lib/cal-fotos.js';
 import { mine } from '../functions/_lib/avisos.js';
 import { comoEventos, faltas, leerMio } from '../public/js/calendario-mio-modelo.js';
 import { mes } from '../public/admin/calendario/modelo.js';
+import { buscar } from '../public/admin/calendario/candidatas/personas.js';
+import { leerFrase } from '../functions/_lib/describir.js';
 import { leerPedido, mesDe, talla } from '../public/js/calendario-fotos-modelo.js';
 
 const SITE = 'https://kayak-whitewater-river-guide.packrafting.cat';
@@ -34,7 +36,7 @@ async function sitio() {
     return { s: r.status, j: await r.json() };
   };
   const equipo = (n, x = {}) => go('equipo', 'edu', 'POST', { fotos: Array.from({ length: n }, (_, i) => foto(i + 1)), tipo: 'packrafters', estado: 'si', ...x });
-  return { sql, go, equipo, db: env.DB };
+  return { sql, go, equipo, db: env.DB, env };
 }
 const propia = (n, x) => ({ fotos: [foto(n)], tipo: 'packrafters', autor: 'Ana Ruiz', permiso: true, ...x });
 
@@ -146,4 +148,32 @@ test('el aviso llega solo a la campana de los socios, una vez y cuando hay algo 
   await equipo(1); assert.equal((await enviar('votar')).j.socios, 2); assert.equal((await enviar('votar')).s, 409);
   const [a] = await mine(db, ['u:ana']); assert.deepEqual([a.kind, a.url, a.read], ['calendario', '/calendario-2027/', false]);
   assert.deepEqual([(await mine(db, ['u:leo'])).length, (await mine(db, ['u:eva'])).length, (await mine(db, ['u:edu'])).length], [1, 0, 0]); assert.ok((await go('avisos', 'admin')).j.votar);
+});
+
+test('la IA describe la foto para el equipo: no pisa lo escrito, y los socios no lo ven', async (t) => {
+  const { go, equipo, env } = await sitio(); await equipo(1);
+  assert.equal((await go('describir', 'ana', 'POST', { id: 1 })).s, 403); assert.equal((await go('describir', 'edu', 'POST', { id: 1 })).s, 501);
+  const visto = []; let dice = ' «Dos packrafts rojos en un rápido.» ';
+  env.AI = { run: async (_, x) => { visto.push(x.messages[0].content[1].image_url.url); if (!dice) throw new Error('cupo'); return { choices: [{ message: { content: dice } }] }; } };
+  t.mock.method(globalThis, 'fetch', async () => new Response('jpg', { headers: { 'content-type': 'image/jpeg' } }));
+  assert.deepEqual((await go('describir', 'edu', 'POST', { id: 1 })).j, { vista: 'Dos packrafts rojos en un rápido.' }); assert.equal(visto[0], `data:image/jpeg;base64,${btoa('jpg')}`);
+  await go('equipo', 'edu', 'PUT', { ids: [1], vista: 'La mía' }); assert.equal((await go('describir', 'edu', 'POST', { id: 1 })).j.vista, 'La mía'); assert.equal(visto.length, 1);
+  assert.equal((await go('describir', 'edu', 'POST', { id: 1, otra: true })).j.vista, 'Dos packrafts rojos en un rápido.');
+  dice = ''; assert.equal((await go('describir', 'edu', 'POST', { id: 1, otra: true })).s, 502); assert.equal((await go('equipo', 'edu')).j.fotos[0].vista, 'Dos packrafts rojos en un rápido.');
+  assert.equal((await go('describir', 'edu', 'POST', { id: 9 })).s, 404); assert.ok(!('vista' in (await go('', 'ana')).j.fotos[0]));
+  assert.ok(leerFrase({ response: 'palabra '.repeat(60) }).length <= 220); assert.equal(leerFrase({}), '');
+});
+test('la descripción se añade a una tabla que ya existía', async () => {
+  const { sql, go, equipo } = await sitio();
+  sql.exec("CREATE TABLE cal_fotos (id INTEGER PRIMARY KEY AUTOINCREMENT, src TEXT NOT NULL UNIQUE, w INTEGER NOT NULL, h INTEGER NOT NULL, t INTEGER, mes INTEGER NOT NULL, tipo TEXT NOT NULL, album TEXT NOT NULL DEFAULT '', autor TEXT NOT NULL DEFAULT '', pie TEXT NOT NULL DEFAULT '', antes TEXT NOT NULL DEFAULT '', estado TEXT NOT NULL, uid TEXT, created TEXT NOT NULL)");
+  await equipo(1); assert.equal((await go('equipo', 'edu')).j.fotos[0].vista, '');
+});
+test('de quién es la foto: cuentas, socios y compañeros, buscando por principio de palabra', async () => {
+  const { go, sql } = await sitio(); sql.exec("CREATE TABLE socios (id TEXT, uid TEXT, name TEXT, accepted TEXT); INSERT INTO socios VALUES ('s1', 'ana', 'ana', '2026')");
+  assert.equal((await go('personas', 'ana')).s, 403);
+  assert.deepEqual((await go('personas', 'edu')).j.personas.map((p) => p.name), ['ana', 'edu', 'eva', 'leo']);
+  assert.ok((await go('personas', 'edu')).j.personas.every((p) => !('socio' in p)), 'quién es socio, solo para responsables'); assert.ok((await go('personas', 'admin')).j.personas.some((p) => p.socio));
+  const l = [{ name: 'Andoni Put' }, { name: 'José Pérez', also: ['Pepe'] }, { name: 'Ana Ruiz' }], n = (...a) => buscar(l, ...a).map((p) => p.name);
+  assert.deepEqual(n('per jo'), ['José Pérez']); assert.deepEqual(n('pepe'), ['José Pérez']); assert.deepEqual(n('oni'), []); assert.deepEqual(n('an'), ['Ana Ruiz', 'Andoni Put']);
+  assert.deepEqual(n('', ['José Pérez', 'Rowild']), ['José Pérez', 'Rowild', 'Ana Ruiz', 'Andoni Put']);
 });

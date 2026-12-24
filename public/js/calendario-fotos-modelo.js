@@ -4,7 +4,7 @@ export const ANYO = 2027;
 export const CIERRE = '2027-01-06', PEDIDOS = '2027-01-07';
 export const TIPOS = { packrafters: 'Packrafters', paisajes: 'Paisajes' };
 export const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-export const MAX = { propias: 12, pie: 220, autor: 60, copias: 5, encuentro: 80 };
+export const MAX = { propias: 12, pie: 220, vista: 220, autor: 60, copias: 5, encuentro: 80 };
 export const ENTREGA = {
   prisa: ['Sin prisa', 'Me lo dais cuando coincidamos en una salida o un encuentro'],
   encuentro: ['Lo recojo en un encuentro', 'Elige cuál'],

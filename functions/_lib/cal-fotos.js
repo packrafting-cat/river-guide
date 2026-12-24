@@ -21,6 +21,8 @@ export async function ensureCalFotos(db) {
     db.prepare('CREATE TABLE IF NOT EXISTS cal_mio (uid TEXT PRIMARY KEY, data TEXT NOT NULL, v INTEGER NOT NULL, updated TEXT NOT NULL)'),
     db.prepare('CREATE TABLE IF NOT EXISTS cal_ajustes (k TEXT PRIMARY KEY, v TEXT NOT NULL)'),
   ]);
+  // vista: qué se ve en la foto, para el equipo (la escribe la IA, _lib/describir.js, o una persona). La columna llegó después que la tabla.
+  await db.prepare("ALTER TABLE cal_fotos ADD COLUMN vista TEXT NOT NULL DEFAULT ''").run().catch((e) => { if (!/duplicate column/i.test(String(e?.message || e))) throw e; });
   ready.add(db);
 }
 /** Al borrar la cuenta: fuera votos, pies, pedido y lo que no se llegó a aceptar. Las fotos aceptadas quedan sin nada que las una a la persona. */
@@ -85,12 +87,12 @@ export async function guardarPedido(db, uid, p) {
 // ------------------------------------------------------------- equipo
 export async function vistaEquipo(db) {
   const [f, p] = await Promise.all([
-    db.prepare('SELECT f.id, f.src, f.w, f.h, f.t, f.mes, f.tipo, f.album, f.autor, f.pie, f.antes, f.estado, u.name AS de, f.uid IS NOT NULL AS socio, (SELECT COUNT(*) FROM cal_votos v WHERE v.foto = f.id) AS votos FROM cal_fotos f LEFT JOIN auth_users u ON u.id = f.uid ORDER BY votos DESC, f.antes <> \'\', f.id').all(),
+    db.prepare('SELECT f.id, f.src, f.w, f.h, f.t, f.mes, f.tipo, f.album, f.autor, f.pie, f.vista, f.antes, f.estado, u.name AS de, f.uid IS NOT NULL AS socio, (SELECT COUNT(*) FROM cal_votos v WHERE v.foto = f.id) AS votos FROM cal_fotos f LEFT JOIN auth_users u ON u.id = f.uid ORDER BY votos DESC, f.antes <> \'\', f.id').all(),
     db.prepare('SELECT p.foto, p.texto, u.name AS de FROM cal_pies p LEFT JOIN auth_users u ON u.id = p.uid ORDER BY p.created').all(),
   ]);
   return { fotos: f.results, pies: p.results };
 }
-/** Cambia varias fotos a la vez: { estado, mes, tipo, autor, pie, antes }, solo lo que venga. */
+/** Cambia varias fotos a la vez: { estado, mes, tipo, autor, pie, vista, antes }, solo lo que venga. */
 export async function cambiarFotos(db, ids, b) {
   const l = (Array.isArray(ids) ? ids : []).filter((x) => Number.isInteger(x) && x > 0).slice(0, 400), set = [], v = [];
   const poner = (k, x) => { set.push(`${k} = ?`); v.push(x); };
@@ -99,6 +101,7 @@ export async function cambiarFotos(db, ids, b) {
   if (Object.hasOwn(TIPOS, b.tipo || '')) poner('tipo', b.tipo);
   if (typeof b.autor === 'string') poner('autor', texto(b.autor, MAX.autor));
   if (typeof b.pie === 'string') poner('pie', texto(b.pie, MAX.pie));
+  if (typeof b.vista === 'string') poner('vista', texto(b.vista, MAX.vista));
   if (typeof b.antes === 'string' && /^(20\d\d)?$/.test(b.antes)) poner('antes', b.antes);
   if (!l.length || !set.length) return { error: 'No hay nada que cambiar.' };
   for (let i = 0; i < l.length; i += 40) await db.batch(l.slice(i, i + 40).map((id) => db.prepare(`UPDATE cal_fotos SET ${set.join(', ')} WHERE id = ?`).bind(...v, id)));

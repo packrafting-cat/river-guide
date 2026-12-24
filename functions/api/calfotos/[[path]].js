@@ -12,13 +12,17 @@
  *   GET    /api/calfotos/acabado        → { paisajes: fecha o null, … } · PUT …/<tipo> { paginas, eventos, festivos } · DELETE …/<tipo>
  *   GET    /api/calfotos/equipo         → { fotos con votos y quién las propuso, pies }
  *   POST   /api/calfotos/equipo         { fotos, tipo, album, autor, estado } estado «si»: ya aceptadas; si no, por revisar
- *   PUT    /api/calfotos/equipo         { ids, estado?, mes?, tipo?, autor?, pie?, antes? }
+ *   PUT    /api/calfotos/equipo         { ids, estado?, mes?, tipo?, autor?, pie?, vista?, antes? }
+ *   GET    /api/calfotos/personas       → { personas: [{ name, also?, socio? }] } para «De quién es la foto». «socio», solo para responsables
+ *   POST   /api/calfotos/describir      { id, otra? } → { vista } la IA describe lo que se ve; otra: true cambia la que ya hay
  * Pedidos y forma de pago (zona «compras»):
  *   GET    /api/calfotos/pedidos · PUT { uid, entregado } · PUT { pago }
  *   GET    /api/calfotos/avisos → { socios, votar, acabado, textos } · POST { clase } lo deja en la campana de las cuentas de socio, una sola vez
  */
 import { allowed, deny, whoami } from '../../_lib/auth.js';
 import { acabado, acabar, anadirFotos, avisar, borrarPropio, cambiarFotos, ensureCalFotos, entregar, guardarPago, guardarPedido, guardarPropio, leerPropio, pedidos, proponerPie, reabrir, retirar, verAvisos, vistaEquipo, vistaSocio, votar } from '../../_lib/cal-fotos.js';
+import { people } from '../../_lib/autor.js';
+import { describir } from '../../_lib/describir.js';
 import { traerFoto } from '../../_lib/laminas.js';
 import { today } from '../../_lib/mensajes.js';
 import { isMember } from '../../_lib/references.js';
@@ -53,6 +57,16 @@ export async function onRequest({ request, env, params }) {
       if (m === 'PUT') return dar(typeof b.pago === 'string' ? await guardarPago(db, b.pago) : await entregar(db, b.uid, !!b.entregado));
     }
     return json({ error: 'método no permitido' }, 405);
+  }
+
+  if (que === 'personas' || que === 'describir') {
+    const no = await deny(request, env, 'calendario');
+    if (no) return no;
+    if (id !== undefined) return json({ error: 'no encontrado' }, 404);
+    if (m !== (que === 'personas' ? 'GET' : 'POST')) return json({ error: 'método no permitido' }, 405);
+    if (que === 'describir') { await ensureCalFotos(db); return dar(await describir(env, db, b.id, b.otra === true)); }
+    const boss = await allowed(request, env, 'accesos');
+    return json({ personas: (await people(db)).map((p) => ({ name: p.name, ...(p.also ? { also: p.also } : {}), ...(boss && p.socio ? { socio: true } : {}) })) });
   }
 
   if (que === 'acabado') {
