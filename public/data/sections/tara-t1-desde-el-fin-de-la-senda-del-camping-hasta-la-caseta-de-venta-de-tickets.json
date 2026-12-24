@@ -249,6 +249,16 @@
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
+  "chronicles": [
+    {
+      "a": "curro",
+      "n": "Curro",
+      "b": "Sobreescalada",
+      "url": "https://sobreescalada.com/2024/07/12/packrafting-tara-river-montenegro-el-canon-mas-largo-de-europa/",
+      "title": "Packrafting Tara river, Montenegro. El cañón más largo de Europa",
+      "y": 2024
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/t1-rio-tara-montenegro-canon-del-tara-de-camping-kapija-kanjona-ca-a-entrada-del-parque-nacional",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-river-tara-donja-dobrilovina-scepan-polje-tramos-t1-t2-y-t3-178565740",

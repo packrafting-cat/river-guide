@@ -908,3 +908,13 @@ a.cm-btn { text-decoration: none; }
 /* Resumen de privacidad de los formularios (js/aviso-datos.js) */
 .data-note { margin: 8px 0; font-size: 13px; line-height: 1.4; font-weight: 400; color: var(--muted); }
 .data-note a { color: inherit; text-decoration: underline; }
+
+/* Crónicas de compañeros (public/js/cronicas.js) */
+.cronicas { list-style: none; margin: 0; padding: 0; }
+.cronicas a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 0; color: inherit; text-decoration: none; }
+.cronicas .cp-av { width: 32px; height: 32px; flex: none; }
+.cr-t { min-width: 0; overflow-wrap: anywhere; line-height: 1.35; }
+.cr-t b { display: block; font-size: 14px; font-weight: 600; }
+.cr-t small { font-size: 13px; color: var(--muted, #5b6b76); }
+.cronicas a:hover b { text-decoration: underline; }
+.cr-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: 14px; font-weight: 600; }

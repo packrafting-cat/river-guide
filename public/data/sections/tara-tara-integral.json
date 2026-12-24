@@ -250,6 +250,16 @@
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
+  "chronicles": [
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2024/07/packraft-en-el-rio-tara-montenegro.html",
+      "title": "Packraft en el río Tara (Montenegro)",
+      "y": 2024
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packrafting-rio-tara-montenegro-parque-nacional-durmitor",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-tara-canyon-montenegro-sljivansko-scepan-polje-168229204",

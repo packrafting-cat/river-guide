@@ -8,12 +8,13 @@ import { gradeColor, gradeClass } from './config.js';
 import { loadIndex, esc } from './data.js';
 import { countryList } from './places.js';
 import { companionPath, companionRoute, directoryResults } from './companion-directory.js';
+import { chroniclesHtml } from './cronicas.js';
 import { getMe, setMe, descentsOf } from './me.js';
 import { CATS, riverId } from './preferidos-modelo.js?v=1';
 
 const box = document.getElementById('cp');
 /** Top 5 de la ficha abierta y los nombres para pintarlo. */
-let picks = {}, byTop = new Map(), riverNames = new Map(), tripNames = new Map();
+let chron = null, picks = {}, byTop = new Map(), riverNames = new Map(), tripNames = new Map();
 const params = new URLSearchParams(location.search);
 const route = companionRoute(location.pathname);
 const profileHref = (id) => companionPath(id, route.lang);
@@ -68,6 +69,7 @@ async function main() {
   ]);
   // Top 5 de la ficha abierta (/participa/), si su dueño ha querido enseñarlo.
   const getJson = (u) => fetch(u, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  chron = route.id ? await getJson('/data/cronicas.json') : null;
   picks = route.id ? (await getJson(`/api/preferidos/ficha/${encodeURIComponent(route.id)}`))?.picks || {} : {};
   byTop = new Map(index.map((s) => [s.id, s])); riverNames = new Map(index.map((s) => [riverId(s.r), s.r]));
   if (picks.expedicion?.length) for (const e of await getJson('/data/expediciones.json') || []) tripNames.set(e.id, e.name);
@@ -210,7 +212,12 @@ function renderProfile(cur, people, cal, index) {
   const topHTML = topCats.length ? `<section class="sect" id="cp-top"><h2>Su top 5</h2><div class="cp-lists">${topCats.map(([c, l]) => `<div class="cp-list-box"><h3><span>${c.title}</span></h3><ol>${l.map((x) => `<li><a href="${esc(topHref(c, x))}">${esc(topName(c, x))}</a></li>`).join('')}</ol></div>`).join('')}</div>${isMe ? '<p class="cp-more"><a class="btn" href="/participa/#pa-elige">Cambiar mi top 5</a></p>' : ''}</section>` : '';
   const hasLists = fav.length || go.length || isMe;
   const listsHTML = hasLists ? `<section class="sect" id="cp-listas"><h2>Sus listas de ríos</h2><div class="cp-lists">${listBox('★ Ríos favoritos', fav, 'Todavía no ha publicado esta lista.')}${listBox('📌 Ríos donde quiere ir', go, 'Todavía no ha publicado esta lista.')}</div>${isMe ? '<p class="cp-more"><button type="button" class="btn" data-publish-lists>📤 Publicar mis listas en mi ficha</button></p>' : ''}</section>` : '';
-  const jump = [topCats.length && ['cp-top', 'Top 5'], hasLists && ['cp-listas', 'Listas'], ['cp-mapa', 'Mapa'], ['cp-calendar', 'Calendario'], ['cp-crono', 'Cronología'], ['cp-rios', 'Ríos'], mates.size && ['cp-mates', 'Compañeros'], ['cp-galeria', 'Galería']].filter(Boolean);
+  // Su blog: botón y crónicas de la guía, por río (/data/cronicas.json).
+  const blog = chron?.authors?.find((a) => a.id === cur.id);
+  const mine = (chron?.items || []).filter((c) => c.a === cur.id);
+  const riversOf = (c) => [...new Set(c.secs.map((id) => byId.get(id)?.r).filter(Boolean))].join(', ');
+  const chronHTML = blog && mine.length ? `<section class="sect" id="cp-cronicas"><h2>Sus crónicas <small>${mine.length}</small></h2>${chroniclesHtml(mine, { max: 5, author: false, note: riversOf })}</section>` : '';
+  const jump = [chronHTML && ['cp-cronicas', 'Crónicas'], topCats.length && ['cp-top', 'Top 5'], hasLists && ['cp-listas', 'Listas'], ['cp-mapa', 'Mapa'], ['cp-calendar', 'Calendario'], ['cp-crono', 'Cronología'], ['cp-rios', 'Ríos'], mates.size && ['cp-mates', 'Compañeros'], ['cp-galeria', 'Galería']].filter(Boolean);
 
   box.innerHTML = `
     <details class="cp-others">
@@ -225,6 +232,7 @@ function renderProfile(cur, people, cal, index) {
         ${cur.about ? `<p class="cp-about">${esc(cur.about)}</p>` : ''}
         ${cur.boats?.length ? `<p class="cp-boats">🛶 ${cur.boats.map((b) => (b.id ? `<a href="/material/#${encodeURIComponent(b.id)}">${esc(b.name)}</a>` : esc(b.name))).join(', ')}</p>` : ''}
         ${linksHTML(cur)}
+        ${blog && safePhoto(blog.url) ? `<p class="cp-links"><a class="cp-link" href="${esc(safePhoto(blog.url))}" target="_blank" rel="noopener"><span>Leer su blog:</span> <b>${esc(blog.blog)}</b></a></p>` : ''}
         ${days.length ? `<p class="muted cp-since">Remando con Packrafting.cat desde ${MONTHS_L[Number(days.at(-1).d.slice(5, 7)) - 1]} de ${days.at(-1).d.slice(0, 4)}${countries.length ? ` · ${esc(countries.join(', '))}` : ''}</p>` : ''}
         <p class="cp-actions"><button type="button" class="btn cp-btn-main" id="cp-share">↗ Compartir ficha</button>${getMe() === cur.id ? '<a class="btn" href="/mi/#yo">👤 Es mi ficha · Mi guía</a>' : `<button type="button" class="btn btn-ghost" data-soy-yo title="Se guarda solo en este navegador">🙋 Soy ${esc(fn)}</button>`}<button type="button" class="btn" data-wizard>✏️ ${hasCard ? 'Actualizar' : 'Completar'} ficha</button><button type="button" class="btn btn-ghost" data-propose="other">Proponer cambios</button></p>
       </div>
@@ -233,6 +241,7 @@ function renderProfile(cur, people, cal, index) {
     ${hasCard ? '' : `<aside class="cp-nudge"><span aria-hidden="true">👋</span><p><b>¿Eres ${esc(fn)}?</b> Añade una presentación corta y tus redes (Instagram, Wikiloc, YouTube…) para que la gente que rema contigo te encuentre.</p><button type="button" class="btn cp-btn-main" data-wizard>Completar mi ficha</button></aside>`}
     ${hl.length ? `<section class="sect"><h2>Lo más destacado</h2><div class="cp-hl">${hl.map(([i, t, v, s]) => `<div class="cp-hl-item"><span class="cp-hl-ico" aria-hidden="true">${i}</span><span class="cp-hl-t">${t}</span><span class="cp-hl-v">${v}</span><span class="cp-hl-s">${s}</span></div>`).join('')}</div></section>` : ''}
     <nav class="cp-jump" aria-label="En esta ficha">${jump.map(([id, l]) => `<a href="#${id}">${l}</a>`).join('')}</nav>
+    ${chronHTML}
     ${topHTML}
     ${listsHTML}
     <section class="sect" id="cp-mapa"><h2>Mapa de sus tramos <small>${secs.length}</small></h2><div id="cp-map" class="cp-map"></div>${cur.owner ? '' : `<p class="cp-more"><a href="/tramos/?con=${encodeURIComponent(cur.id)}">Sus tramos en el índice →</a></p>`}</section>

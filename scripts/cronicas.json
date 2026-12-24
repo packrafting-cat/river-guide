@@ -1,0 +1,31 @@
+{
+  "autores": [
+    { "id": "carlos-izquierdo", "nombre": "Carlos Izquierdo", "blog": "La vida es silbar", "dominio": "lavidaessilbar.blogspot.com", "web": "https://lavidaessilbar.blogspot.com/" },
+    { "id": "curro", "nombre": "Curro", "blog": "Sobreescalada", "dominio": "sobreescalada.com", "web": "https://sobreescalada.com/" }
+  ],
+  "titulos": {
+    "lavidaessilbar.blogspot.com/2014/07/lardeche-en-kayak.html": "L'Ardèche en kayak",
+    "lavidaessilbar.blogspot.com/2015/03/rambla-de-la-viuda-en-kayak-tramo-la.html": "Rambla de la Viuda en kayak. Tramo La Barona - Mas de Flors",
+    "lavidaessilbar.blogspot.com/2016/05/vacaciones-en-kayak-con-la-familia-rio_10.html": "Vacaciones en kayak con la familia. Río Herault",
+    "lavidaessilbar.blogspot.com/2016/07/hoces-del-rio-cabriel.html": "Hoces del río Cabriel",
+    "lavidaessilbar.blogspot.com/2016/12/aguas-bravas-en-el-rio-mijares.html": "Aguas bravas en el río Mijares. Invernalia",
+    "lavidaessilbar.blogspot.com/2017/01/aguas-bravas-en-el-rio-mijares-tramo.html": "Aguas bravas en el río Mijares. Tramo Casa Bolea - Pantano Puebla de Arenoso (13 km)",
+    "lavidaessilbar.blogspot.com/2017/06/noguera-pallaresa-tramo-llavorsi-sort.html": "Noguera Pallaresa, tramo Llavorsí - Sort",
+    "lavidaessilbar.blogspot.com/2019/07/rio-ardeche-2-dias-de-lo-mejor-y-lo-peor.html": "Río Ardèche. 2 días de lo mejor y lo peor",
+    "lavidaessilbar.blogspot.com/2019/09/rio-cabriel.html": "Río Cabriel",
+    "lavidaessilbar.blogspot.com/2021/12/montanejos-35-m3s.html": "Montanejos a 3,5 m³/s",
+    "lavidaessilbar.blogspot.com/2022/03/flash-flood-en-la-rambla-de-la-viuda.html": "Flash-flood en la Rambla de la Viuda",
+    "lavidaessilbar.blogspot.com/2023/07/soca-river-en-packraft.html": "Soča river en packraft",
+    "lavidaessilbar.blogspot.com/2023/11/montanejos-1-de-noviembre-ultimo-dia-de.html": "Montanejos. 1 de noviembre, último día de la temporada",
+    "lavidaessilbar.blogspot.com/2024/04/marruecos-en-packraft-rios-ahansal-y.html": "Marruecos en packraft. Ríos Ahansal y Melloul",
+    "lavidaessilbar.blogspot.com/2024/07/packraft-en-el-rio-tara-montenegro.html": "Packraft en el río Tara (Montenegro)",
+    "lavidaessilbar.blogspot.com/2025/03/rambla-de-la-viuda-nuestro-wadi.html": "Rambla de la Viuda, nuestro wadi",
+    "sobreescalada.com/2021/03/02/packraft-en-el-alberche-de-picadas-al-limite-provincial/": "Packraft en el Alberche, de Picadas al límite provincial",
+    "sobreescalada.com/2023/07/10/packraft-en-el-rio-soca-eslovenia/": "Packraft en el río Soca, Eslovenia",
+    "sobreescalada.com/2023/08/20/packraft-en-el-rio-mijares-tramo-clasico-y-de-caballos-a-cola-de-embalse/": "Packraft en el río Mijares: tramo clásico y de Caballos a cola de embalse",
+    "sobreescalada.com/2023/10/22/packraft-en-el-rio-alberche-tramo-clasico/": "Packraft en el río Alberche, tramo clásico",
+    "sobreescalada.com/2023/11/22/foz-de-lumbier-packraft-en-el-rio-irati/": "Foz de Lumbier, packraft en el río Irati",
+    "sobreescalada.com/2023/11/30/packraft-en-el-rio-nive-errobi-francia/": "Packraft en el río Nive/Errobi, Francia",
+    "sobreescalada.com/2024/07/12/packrafting-tara-river-montenegro-el-canon-mas-largo-de-europa/": "Packrafting Tara river, Montenegro. El cañón más largo de Europa"
+  }
+}

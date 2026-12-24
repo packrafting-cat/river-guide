@@ -151,6 +151,24 @@
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
+  "chronicles": [
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2023/07/soca-river-en-packraft.html",
+      "title": "Soča river en packraft",
+      "y": 2023
+    },
+    {
+      "a": "curro",
+      "n": "Curro",
+      "b": "Sobreescalada",
+      "url": "https://sobreescalada.com/2023/07/10/packraft-en-el-rio-soca-eslovenia/",
+      "title": "Packraft en el río Soca, Eslovenia",
+      "y": 2023
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/rio-soca-packraft-de-sprenica1-a-tronovo1",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-soca-sprenica-1-tronovo1-180206198",

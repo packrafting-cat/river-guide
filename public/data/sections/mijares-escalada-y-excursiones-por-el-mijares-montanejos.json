@@ -67,6 +67,24 @@
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
+  "chronicles": [
+    {
+      "a": "curro",
+      "n": "Curro",
+      "b": "Sobreescalada",
+      "url": "https://sobreescalada.com/2023/08/20/packraft-en-el-rio-mijares-tramo-clasico-y-de-caballos-a-cola-de-embalse/",
+      "title": "Packraft en el río Mijares: tramo clásico y de Caballos a cola de embalse",
+      "y": 2023
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2017/01/aguas-bravas-en-el-rio-mijares-tramo.html",
+      "title": "Aguas bravas en el río Mijares. Tramo Casa Bolea - Pantano Puebla de Arenoso (13 km)",
+      "y": 2017
+    }
+  ],
   "links": {
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-mijares-millars-olba-puebla-de-arenoso-181094032",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=17-FEflYeoNuna8bMQWh60ZeuYMUiicU",

@@ -107,6 +107,16 @@
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
+  "chronicles": [
+    {
+      "a": "curro",
+      "n": "Curro",
+      "b": "Sobreescalada",
+      "url": "https://sobreescalada.com/2021/03/02/packraft-en-el-alberche-de-picadas-al-limite-provincial/",
+      "title": "Packraft en el Alberche, de Picadas al límite provincial",
+      "y": 2021
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/kayak-packraft-en-el-rio-alberche#section-6719699",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-kayak-hinchable-rio-alberche-t4-tramo-de-burgohondo-a-navaluenga-212399067",
