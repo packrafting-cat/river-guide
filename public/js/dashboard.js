@@ -1,3 +1,4 @@
+import './equipo-pagina.js?v=1';
 import { importedMapHref } from './places.js';
 import { countries, riverKey, catalogFilter, eventFilter, aggregate, ranking, quality, importedQuality, compareQuality, importedSummary, descents, competitors, number } from './dashboard-model.js';
 
