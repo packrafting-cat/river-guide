@@ -110,7 +110,7 @@ Un solo enlace, en D1 (`account_fichas`, `functions/_lib/links.js`): una ficha d
 - **Nunca** por el nombre que alguien escribe al abrir su cuenta o al elegirse en una compra: podría ser el de otra persona. Esas cuentas salen al final de `/admin/socios/` con una propuesta.
 - **A mano**, en `/admin/socios/`: elegir, cambiar o «No tiene ficha», que ya no se vuelve a poner solo. Enlazar no publica la ficha.
 
-En una compra conjunta, quien ha entrado con su cuenta y tiene su ficha enlazada no elige nombre, y vale en todos sus dispositivos. «Es esta persona», en el panel de la compra, une a quien entró suelto con su ficha; si ya estaba en la lista, junta las dos filas (`joinFicha` en `functions/_lib/compras.js`), y no lo hace si han entrado con cuentas distintas o los pagos no coinciden. Pedir acceso con un nombre que está libre en la lista lleva a elegirlo.
+En una compra conjunta, quien ha entrado con su cuenta y tiene su ficha enlazada no elige nombre, y vale en todos sus dispositivos. «Es esta persona», en el panel de la compra, une a quien entró suelto con su ficha; si ya estaba en la lista, junta las dos filas (`joinFicha` en `functions/_lib/compras.js`), y no lo hace si han entrado con cuentas distintas o los pagos no coinciden. Se puede deshacer durante 30 días («Deshacer la unión», `splitFicha`; tabla `buy_joins`), si no han cambiado el pago ni la entrega. «Quitar» no funciona con quien tiene productos o un pago apuntado. Pedir acceso con un nombre que está libre en la lista lleva a elegirlo, y con uno parecido la guía pregunta antes (`alike` en `public/js/nombres-ficha.js`).
 
 Pruebas: `node --test scripts/auth.test.mjs scripts/compras.test.mjs scripts/favorites.test.mjs`.
 

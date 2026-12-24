@@ -4,7 +4,7 @@ import { CLUB, DISCOUNT, PAYMENTS, SHIPPING, STATUS, accounts, euros, groupMessa
 import { face } from '/js/compra-cara.js?v=4';
 import { FOUND, lookUp } from '/js/compra-producto.js?v=2';
 import { linkField } from '/js/enlace-campo.js?v=1';
-import { fichasFor } from '/js/nombres-ficha.js?v=1';
+import { alike, fichasFor } from '/js/nombres-ficha.js?v=2';
 
 const $ = (s, el = document) => el.querySelector(s);
 const view = $('#view');
@@ -101,11 +101,11 @@ function orders({ people, items, buy }) {
 }
 const date = (s) => new Date(s).toLocaleDateString('es-ES', { day: 'numeric', month: 'numeric', year: 'numeric' });
 const profile = (c, text) => `<a href="/companeros/${encodeURIComponent(c.id)}/" target="_blank" rel="noopener">${text}</a>`;
-/** Fichas que pueden ser de alguien sin enlazar: las que casan con su nombre completo o, si no hay, las que comparten una palabra. */
+/** Fichas que pueden ser de alguien sin enlazar: las que casan con su nombre completo o, si no hay, las parecidas; primero, quien ya está en la compra. */
 function maybe(p) {
   if (p.companion) return [];
-  const sure = fichasFor(p.name, list.companions), words = plain(p.name).split(/\s+/).filter((w) => w.length > 2);
-  return (sure.length ? sure : list.companions.filter((x) => plain(x.name).split(/\s+/).some((w) => words.includes(w)))).slice(0, 3);
+  const sure = fichasFor(p.name, list.companions), here = (x) => cur.people.some((y) => y.companion === x.id);
+  return (sure.length ? sure : list.companions.filter((x) => alike(x.name, p.name)).sort((a, b) => here(b) - here(a))).slice(0, 3);
 }
 /** Quién es: enlace a su ficha si es pública y, si no está enlazada, a las que pueden ser la suya. */
 function whois(p) {
@@ -116,7 +116,7 @@ function whois(p) {
   return `<span class="late">Sin enlazar con su ficha.</span>${like.length ? ` ¿Es ${like.map(show).join(' o ')}?` : ''}`;
 }
 const personRow = (p, n) => `<div class="person"><span class="bc-who">${face({ who: p.name, avatar: p.avatar })}<span><b>${esc(p.name)}</b><small class="meta"> ${p.status === 'pending' ? '<span class="late">Pide acceso</span>' : p.status === 'rejected' ? 'No aprobada' : p.linked ? 'Ha entrado' : 'Aún no ha entrado'}${n ? ` · ${things(n, 'producto', 'productos')}` : ''}${p.paid ? ' · ha pagado' : ''}${p.hidden ? ' · no enseña su nombre' : ''}${p.donate ? ' · dona su descuento' : ''}</small><br><small class="meta">${whois(p)}</small></span></span>
-  <span class="acts">${maybe(p).map((x, i, l) => `<button type="button" class="ok" data-ficha="${esc(x.id)}" data-id="${p.id}">${l.length > 1 ? `Es ${esc(x.name)}` : 'Es esta persona'}</button>`).join('')}${p.companion || maybe(p).length || !['pending', 'joined'].includes(p.status) ? '' : `<select data-ficha-of="${p.id}" aria-label="Ficha de ${esc(p.name)}"><option value="">Enlazar con una ficha…</option>${list.companions.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select>`}${p.status === 'pending' || p.status === 'rejected' ? `<button type="button" class="ok" data-act="approve" data-id="${p.id}">Aprobar</button>` : ''}${p.status === 'pending' ? `<button type="button" data-act="reject" data-id="${p.id}">No aprobar</button>` : ''}${p.status === 'joined' && p.linked ? `<button type="button" data-act="release" data-id="${p.id}">Liberar el nombre</button>` : ''}<button type="button" data-act="remove" data-id="${p.id}">Quitar</button></span></div>`;
+  <span class="acts">${maybe(p).map((x, i, l) => `<button type="button" class="ok" data-ficha="${esc(x.id)}" data-id="${p.id}">${l.length > 1 ? `Es ${esc(x.name)}` : 'Es esta persona'}</button>`).join('')}${p.companion || maybe(p).length || !['pending', 'joined'].includes(p.status) ? '' : `<select data-ficha-of="${p.id}" aria-label="Ficha de ${esc(p.name)}"><option value="">Enlazar con una ficha…</option>${list.companions.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select>`}${p.status === 'pending' || p.status === 'rejected' ? `<button type="button"${maybe(p).length ? '' : ' class="ok"'} data-act="approve" data-id="${p.id}">Aprobar</button>` : ''}${p.status === 'pending' ? `<button type="button" data-act="reject" data-id="${p.id}">No aprobar</button>` : ''}${p.status === 'joined' && p.linked ? `<button type="button" data-act="release" data-id="${p.id}">Liberar el nombre</button>` : ''}${p.was ? `<button type="button" data-act="separar" data-id="${p.id}">Deshacer la unión</button>` : ''}<button type="button" data-act="remove" data-id="${p.id}">Quitar</button></span></div>`;
 const itemForm = (x = {}, club = false) => `<form class="item" id="item" data-id="${x.id || ''}" data-club="${club ? 1 : ''}"><b>${x.id ? 'Cambiar un pedido' : club ? 'Añadir un producto para la asociación' : 'Apuntar un pedido por otra persona'}</b>
   ${supplierOf(cur.buy.supplier)?.web ? `<a href="${esc(supplierOf(cur.buy.supplier).web)}" target="_blank" rel="noopener">Ver la tienda de ${esc(supplierOf(cur.buy.supplier).name)} ↗</a>` : ''}
   ${club ? '<p class="meta">Saldrá en la lista a nombre de Packrafting.cat. No cuenta al repartir los portes.</p>' : ''}${x.id || club ? '' : `<label>Para quién<select name="member" required><option value="">Elige…</option>${cur.people.filter((p) => ['invited', 'joined'].includes(p.status) && p.companion !== CLUB).map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></label>`}
@@ -208,7 +208,7 @@ async function act(path, method, body, ok, b) {
 /** «Es esta persona». Si su ficha ya estaba en la compra, avisa de que se juntan las dos filas. */
 function joinPerson(id, ficha, b) {
   const p = cur.people.find((x) => x.id === id), c = list.companions.find((x) => x.id === ficha), twin = cur.people.find((x) => x.companion === ficha);
-  const text = twin ? `«${p.name}» y «${twin.name}» quedarán en una sola persona, con sus pedidos y su pago. No se puede deshacer. ¿Seguir?` : `«${p.name}» quedará enlazado con la ficha de ${c.name} en esta compra. ¿Seguir?`;
+  const text = twin ? `«${p.name}» y «${twin.name}» quedarán en una sola persona, con sus pedidos y su pago. Podrás deshacerlo durante 30 días. ¿Seguir?` : `«${p.name}» quedará enlazado con la ficha de ${c.name} en esta compra. ¿Seguir?`;
   if (!confirm(text)) return false;
   act(`/persona/${id}`, 'POST', { action: 'ficha', companion: ficha }, twin ? 'Ya es una sola persona, con todo lo que había pedido.' : 'Enlazado con su ficha.', b);
   return true;
@@ -231,7 +231,8 @@ view.addEventListener('click', async (e) => {
   } else if (v.deliver) act(`/persona/${v.deliver}`, 'POST', { action: 'deliver', on: !!v.on }, v.on ? 'Marcado como entregado.' : 'Marcado como no entregado.', b);
   else if (v.ficha) joinPerson(Number(v.id), v.ficha, b);
   else if (v.act) {
-    const ask = { remove: '¿Quitar a esta persona, todo lo que ha pedido y si ha pagado?', release: 'Podrá volver a elegir el nombre desde otro móvil u ordenador. Sus pedidos se conservan. ¿Liberarlo?' }[v.act];
+    const p = cur.people.find((x) => x.id === Number(v.id));
+    const ask = { remove: `¿Quitar a ${p.name} de esta compra?`, separar: `Se deshará la unión con «${p.was}». Si eran dos personas en la lista, cada una recupera sus pedidos. Lo que se haya añadido después, revísalo. ¿Seguir?`, release: 'Podrá volver a elegir el nombre desde otro móvil u ordenador. Sus pedidos se conservan. ¿Liberarlo?' }[v.act];
     if (!ask || confirm(ask)) act(`/persona/${v.id}`, 'POST', { action: v.act }, 'Hecho.', b);
   } else if (b.id === 'invite') { const people = [...picked].map(([id, name]) => ({ id, name })); picked = new Map(); act(`/compra/${cur.buy.id}/gente`, 'POST', { people }, 'Personas añadidas.', b); }
   else if (b.id === 'byhand') act(`/compra/${cur.buy.id}/gente`, 'POST', { people: [{ name: $('#q').value }] }, 'Persona añadida.', b);

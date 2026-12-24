@@ -10,7 +10,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const links = (s) => esc(s).replace(/https?:\/\/[^\s<]+/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]} ↗</a>`);
 const app = $('#app');
-let preview = null, token = '', data = null, editing = null, note = null;
+let preview = null, token = '', data = null, editing = null, note = null, maybe = null;
 
 // Si el navegador no deja guardar nada, la clave dura lo que esté abierta la página.
 let memory = '';
@@ -33,7 +33,10 @@ const about = (b) => `<section class="bc-card"><h2>De qué va</h2><p class="bc-i
   <p><b>Recogida:</b> ${esc(PICKUP)}</p><p><b>Organiza:</b> ${esc(b.organizer)}</p>
   ${b.supplier?.web ? `<p><a href="${esc(b.supplier.web)}" target="_blank" rel="noopener">Ver la tienda de ${esc(b.supplier.name)} ↗</a></p>` : ''}</section>`;
 
-const who = (d) => (d.buy.open ? `<section class="bc-card"><h2>¿Quién eres?</h2>
+const which = (m) => `<section class="bc-card" id="maybe" tabindex="-1"><h2>${m.list.length > 1 ? '¿Eres alguna de estas personas?' : `¿Eres ${esc(m.list[0].name)}?`}</h2>
+  <p>Has escrito «${esc(m.name)}», y en la lista hay ${m.list.length > 1 ? 'nombres parecidos' : 'un nombre parecido'}.</p>
+  <div class="bc-acts">${m.list.map((p) => `<button type="button" class="btn primary" data-me="${p.id}">Sí, soy ${esc(p.name)}</button>`).join('')}<button type="button" class="btn" data-other>No, soy otra persona</button></div></section>`;
+const who = (d) => (d.buy.open && maybe ? which(maybe) : d.buy.open ? `<section class="bc-card"><h2>¿Quién eres?</h2>
   <p>Elige tu nombre para ver los pedidos y añadir el tuyo. Este móvil u ordenador lo recordará.</p>
   ${preview || document.querySelector('.acct-me') ? '' : '<p class="bc-muted">¿Tienes cuenta en la guía? <button type="button" class="btn-link" data-sign>Entra</button> y te reconoceremos en todos tus dispositivos.</p>'}
   ${d.people.length ? `<div class="bc-names">${d.people.map((p) => `<button type="button" class="btn" data-me="${p.id}"${p.taken ? ' disabled' : ''}><span>${esc(p.name)}${p.taken ? '<small>Ya elegido</small>' : ''}</span></button>`).join('')}</div>` : ''}
@@ -161,18 +164,26 @@ app.addEventListener('click', (e) => {
   if ('sign' in v) { const go = document.querySelector('.acct-in'); if (go) go.click(); else load(); return; }
   if (v.person) { const who = data.items.find((i) => i.person === Number(v.person)).who; run(() => call(`/persona/${v.person}`, 'POST', { action: 'pay', method: v.paid }, data.manage), v.paid ? `Pago de ${who} guardado: ${PAYMENTS[v.paid]}.` : `${who}: marcado como no pagado.`, b); return; }
   if ('donate' in v) { run(() => call('/yo', 'PUT', { hidden: data.me.hidden, donate: !!v.donate }), '', b).then((ok) => { if (ok) { $('.bc-gift').scrollIntoView({ block: 'center' }); $('.bc-gift button').focus({ preventScroll: true }); } }); return; }
-  if (v.me) run(async () => setKey((await call('/entrar', 'POST', { member: Number(v.me) })).key), 'Ya estás dentro.', b);
+  if (v.me) run(async () => { setKey((await call('/entrar', 'POST', { member: Number(v.me) })).key); maybe = null; }, 'Ya estás dentro.', b);
+  else if ('other' in v) ask(maybe.name, true, b);
   else if ('reload' in v) run(async () => {}, '', b);
   else if ('stop' in v) { editing = null; note = null; paint(); }
   else if (v.edit) { editing = Number(v.edit); note = null; paint(); $('#edit').scrollIntoView({ block: 'center' }); $('#item [name=what]').focus({ preventScroll: true }); }
   else if (v.del && confirm(data.items.find((i) => i.id === Number(v.del)).mine ? '¿Quitar este producto de tu pedido?' : `¿Quitar este producto del pedido de ${data.items.find((i) => i.id === Number(v.del)).who}?`)) run(async () => { await call(`/pedido/${v.del}`, 'DELETE', undefined, data.manage); if (editing === Number(v.del)) editing = null; }, 'Lo hemos quitado de la lista.', b);
   else if ('leave' in v) run(async () => { await call('/salir', 'POST', {}); setKey(''); }, 'Elige tu nombre.', b);
 });
+/** Pide acceso. Si en la lista hay nombres parecidos, antes pregunta si es alguno. */
+async function ask(name, sure, b) {
+  let r = null;
+  const ok = await run(async () => { r = await call('/acceso', 'POST', { name, sure }); maybe = r.maybe ? { name, list: r.maybe } : null; if (r.key) setKey(r.key); }, '', b);
+  if (!ok) return;
+  if (r.key) { note = { text: 'Hemos avisado a quien organiza la compra.' }; paint(); app.firstElementChild.scrollIntoView({ block: 'center' }); } else { const q = $('#maybe'); q?.scrollIntoView({ block: 'center' }); q?.focus({ preventScroll: true }); }
+}
 app.addEventListener('submit', (e) => {
   e.preventDefault();
   if (preview) return;
   const f = e.target, v = Object.fromEntries(new FormData(f)), b = $('button', f.querySelector('.bc-acts') || f);
-  if (f.id === 'ask') run(async () => setKey((await call('/acceso', 'POST', v)).key), 'Hemos avisado a quien organiza la compra.', b);
+  if (f.id === 'ask') ask(v.name, false, b);
   else run(async () => { await call(`/pedido${f.dataset.id ? `/${f.dataset.id}` : ''}`, f.dataset.id ? 'PUT' : 'POST', { ...v, qty: Number(v.qty) }, f.dataset.id ? data.manage : undefined); editing = null; }, f.dataset.id ? 'Cambios guardados.' : 'Añadido a la lista.', b);
 });
 app.addEventListener('change', async (e) => {
@@ -185,7 +196,7 @@ app.addEventListener('change', async (e) => {
 });
 
 async function start() {
-  token = location.hash.slice(1).replace(/[^\w-].*$/, ''); editing = null; note = null; memory = '';
+  token = location.hash.slice(1).replace(/[^\w-].*$/, ''); editing = null; note = null; memory = ''; maybe = null;
   preview = null;
   try {
     // /compra/#vista=<id>: solo para quien gestiona la compra, con su sesión abierta.

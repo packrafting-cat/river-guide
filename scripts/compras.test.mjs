@@ -13,6 +13,7 @@ import { ensureLinks } from '../functions/_lib/links.js';
 import { deleteAccount } from '../functions/_lib/accounts.js';
 import { EMAIL_TABLES } from '../functions/_lib/emails.js';
 import { productLink } from '../functions/_lib/compras-tienda.js';
+import { alike } from '../public/js/nombres-ficha.js';
 import { accounts, cents, grouped, groupMessage, supplierOrder } from '../public/js/compra-textos.js';
 
 const SITE = 'https://kayak-whitewater-river-guide.packrafting.cat';
@@ -126,8 +127,8 @@ test('quien no está en la lista pide acceso y no ve nada hasta que se aprueba',
   assert.equal((await nuria('pedido', 'POST', { qty: 1, what: 'x' })).s, 401);
   await admin(`persona/${p.id}`, 'POST', { action: 'approve' });
   assert.equal((await nuria('pedido', 'POST', { qty: 1, what: 'x' })).s, 201);
-  await admin(`persona/${p.id}`, 'POST', { action: 'remove' });
-  assert.equal((await read()).items.length, 0); assert.equal((await nuria()).j.me, null);
+  await nuria(`pedido/${(await read()).items[0].id}`, 'DELETE'); await admin(`persona/${p.id}`, 'POST', { action: 'remove' });
+  assert.equal((await nuria()).j.me, null);
 });
 test('administración: apunta pedidos por otros y puede cambiar el enlace', async () => {
   const { admin, who, read, id, go, token } = await site();
@@ -519,4 +520,33 @@ test('pedir acceso con un nombre que está libre en la lista lleva a elegirlo; p
   await x.enter('leo'); assert.equal((await ask('Leo Vila')).s, 201, 'ya elegido: se puede pedir'); assert.equal((await ask('Mar Gil')).s, 201);
   await x.admin(`compra/${x.id}/gente`, 'POST', { people: [{ id: 'mar', name: 'Mar Gil' }] });
   assert.deepEqual((await x.read()).people.filter((p) => p.name === 'Mar Gil').map((p) => [p.companion, p.status]), [['mar', 'pending']]);
+});
+
+test('nombres parecidos: se pregunta antes de pedir acceso, y se puede decir que no', async () => {
+  for (const n of ['Josep', 'Josep V.', 'Josep Vilela', 'Vilella Josep', 'Pep Vilella', 'Jospe Vilella']) assert.ok(alike(n, 'Josep Vilella'), n);
+  for (const n of ['Josep Mas', 'Pep', 'Pau de la Vila', '', 'Jordi Vilar']) assert.ok(!alike(n, 'Josep Vilella'), n);
+  assert.ok(!alike('Ana de Río', 'Leo de Mar'));
+  const { as, who, read } = await site(), ask = (name, sure) => as()('acceso', 'POST', { name, sure });
+  const r = await ask('Pepa Vila'); assert.deepEqual([r.s, r.j.key, r.j.maybe], [200, undefined, [{ id: who.leo, name: 'Leo V.' }]]); assert.equal((await read()).people.length, 3, 'preguntar no crea nada');
+  assert.equal((await ask('Pepa Vila', true)).s, 201); assert.equal((await ask('Nuria Gil')).s, 201);
+});
+test('«Quitar» no borra a quien tiene pedidos o un pago', async () => {
+  const { enter, admin, who, read } = await site(), ana = await enter('ana'), { id } = (await ana('pedido', 'POST', { qty: 1, what: 'Bolsa' })).j, act = (n, action, more) => admin(`persona/${who[n]}`, 'POST', { action, ...more });
+  assert.equal((await act('ana', 'remove')).s, 409); await ana(`pedido/${id}`, 'DELETE'); await act('ana', 'pay', { method: 'bizum' }); assert.equal((await act('ana', 'remove')).s, 409);
+  assert.equal((await read()).people.length, 3); await act('ana', 'pay', { method: '' }); assert.equal((await act('ana', 'remove')).s, 200); assert.equal((await read()).people.length, 2);
+});
+test('deshacer una unión: vuelven las dos filas con lo suyo, también tras seguir pidiendo', async () => {
+  const x = await withAccounts(), ana = await x.enter('ana'); await ana('pedido', 'POST', { qty: 1, what: 'De Ana' });
+  const b = x.as((await x.as()('acceso', 'POST', { name: 'Anita' })).j.key), id = (await x.row('Anita')).id, act = (n, action, more) => x.admin(`persona/${n}`, 'POST', { action, ...more });
+  await act(id, 'approve'); await b('pedido', 'POST', { qty: 1, what: 'De Anita' }); assert.equal((await act(id, 'separar')).s, 404);
+  assert.equal((await x.ficha(id, 'ana')).s, 200); assert.equal((await x.row('Ana Ruiz')).was, 'Anita'); await b('pedido', 'POST', { qty: 1, what: 'Después' });
+  await act(x.who.ana, 'pay', { method: 'bizum' }); assert.equal((await act(x.who.ana, 'separar')).s, 409); await act(x.who.ana, 'pay', { method: '' });
+  assert.equal((await act(x.who.ana, 'separar')).s, 200);
+  const { items } = await x.read(), of = (m) => items.filter((i) => i.member === m).map((i) => i.what).join();
+  assert.deepEqual([of(x.who.ana), of(id)], ['De Ana', 'De Anita,Después']); assert.equal((await ana()).j.me.name, 'Ana R.', 'su navegador vuelve a valer'); assert.equal((await b()).j.me.name, 'Anita');
+  assert.equal((await x.row('Ana Ruiz')).was, null); assert.equal((await act(x.who.ana, 'separar')).s, 404);
+  // Un enlace sin nadie con quien juntarse también se deshace. Al borrar la cuenta no queda su copia.
+  await x.ficha(id, 'mar'); await act(id, 'separar'); assert.equal((await x.row('Anita')).companion, null);
+  const u = await x.user('u1'); await u('', 'GET', undefined); x.sql.prepare("UPDATE buy_members SET uid = 'u1' WHERE id = ?").run(id); await x.ficha(id, 'mar');
+  x.sql.exec(EMAIL_TABLES?.join?.(';') || ''); await deleteAccount(x.env.DB, 'u1'); assert.equal(x.sql.prepare('SELECT COUNT(*) AS n FROM buy_joins').get().n, 0);
 });

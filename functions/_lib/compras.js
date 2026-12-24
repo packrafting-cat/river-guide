@@ -16,10 +16,11 @@ import { reference } from './compras-tienda.js';
 import { publicPhotoSelections } from './companion-photos.js';
 import { ensureReferences } from './references.js';
 import { fichaOf } from './links.js';
-import { fichasFor, nameWords, sameName } from '../../public/js/nombres-ficha.js';
+import { alike, fichasFor, nameWords, sameName } from '../../public/js/nombres-ficha.js';
 import { CLUB, CLUB_NAME, PAYMENTS, STATUS, HIDDEN, accounts, cents, discountText, introFor, shippingText } from '../../public/js/compra-textos.js';
 
 export const LIMITS = { people: 200, pending: 30, items: 40 };
+export const UNDO_DAYS = 30;
 
 const SUPPLIERS = [
   ['Current Raft', 'Tim Eggen', 'Alemania', 'https://currentraft.com/es/collections/all', 'current-raft@t-online.de', 'en'],
@@ -62,6 +63,8 @@ export async function ensureBuys(db) {
     db.prepare('CREATE INDEX IF NOT EXISTS buy_items_buy ON buy_items(buy)'),
     // Avisos (compras-avisos.js): cambios en los pedidos por contar, y lo ya avisado o cuándo se entró en un estado.
     db.prepare('CREATE TABLE IF NOT EXISTS buy_news (id INTEGER PRIMARY KEY AUTOINCREMENT, buy INTEGER NOT NULL, name TEXT NOT NULL, act TEXT NOT NULL, at TEXT NOT NULL)'),
+    // Cómo estaban las filas antes de unirlas, para poder deshacerlo durante UNDO_DAYS.
+    db.prepare('CREATE TABLE IF NOT EXISTS buy_joins (id INTEGER PRIMARY KEY AUTOINCREMENT, buy INTEGER NOT NULL, member INTEGER NOT NULL, body TEXT NOT NULL, at TEXT NOT NULL)'),
     db.prepare('CREATE TABLE IF NOT EXISTS buy_notices (buy INTEGER NOT NULL, what TEXT NOT NULL, at TEXT NOT NULL, PRIMARY KEY (buy, what))'),
     ...SUPPLIERS.map((s, i) => db.prepare('INSERT OR IGNORE INTO buy_suppliers (id, name, contact, country, web, email, lang, updated) VALUES (?, ?, ?, ?, ?, ?, ?, ?)').bind(i + 1, ...s, '')),
     ...BEFORE.map(([id, old]) => db.prepare('UPDATE buy_suppliers SET web = ? WHERE id = ? AND web IN (?, ?)').bind(SUPPLIERS[id - 1][3], id, old, `${old}/`)),
@@ -177,7 +180,7 @@ export async function clubMember(db, buy) {
 
 /**
  * Une una persona de la compra a su ficha de compañero. Si la ficha ya estaba en la compra, junta las dos filas: pedidos, pago,
- * entrega y con qué entró; quien estaba pidiendo acceso entra, porque ya estaba invitado. No junta nada si se perdería información. → { ok, id } o { error, status }
+ * entrega y con qué entró (se puede deshacer: splitFicha); quien estaba pidiendo acceso entra, porque ya estaba invitado. No junta nada si se perdería información. → { ok, id } o { error, status }
  */
 export async function joinFicha(db, id, ficha) {
   const no = (error, status = 409) => ({ error, status });
@@ -187,21 +190,58 @@ export async function joinFicha(db, id, ficha) {
   const to = await db.prepare('SELECT * FROM buy_members WHERE buy = ? AND companion = ?').bind(from.buy, ficha.id).first();
   if (!to) {
     const r = await db.prepare('UPDATE OR IGNORE buy_members SET companion = ?, name = ? WHERE id = ? AND companion IS NULL').bind(ficha.id, ficha.name, id).run();
-    return r.meta.changes ? { ok: true, id } : no('Alguien lo ha cambiado a la vez. Recarga la página.');
+    if (!r.meta.changes) return no('Alguien lo ha cambiado a la vez. Recarga la página.');
+    await keep(db, from.buy, id, { from }).run();
+    return { ok: true, id };
   }
   if (from.uid && to.uid && from.uid !== to.uid) return no(`«${from.name}» y «${to.name}» han entrado con cuentas distintas: comprueba antes quién es cada una.`);
   const has = async (x) => !!await db.prepare('SELECT 1 AS x FROM buy_items WHERE member = ? LIMIT 1').bind(x.id).first();
   const real = []; for (const x of [to, from]) if (x.paid || await has(x)) real.push(x); // solo cuenta el pago de quien ha pedido o pagado
   if (new Set(real.map((x) => x.paid || '')).size > 1) return no('Las dos filas tienen pagos distintos. Déjalas igual y vuelve a unirlas.');
   const given = real.length && real.every((x) => x.delivered_at) ? real.map((x) => x.delivered_at).sort().at(-1) : null;
+  const items = (await db.prepare('SELECT id FROM buy_items WHERE member IN (?, ?)').bind(id, to.id).all()).results.map((x) => x.id), hers = (await db.prepare('SELECT id FROM buy_items WHERE member = ?').bind(id).all()).results.map((x) => x.id);
+  const after = { keyhash: from.keyhash || to.keyhash || null, uid: from.uid || to.uid || null, paid: real[0]?.paid || '', delivered_at: given };
   await db.batch([
+    db.prepare('DELETE FROM buy_joins WHERE at < ?').bind(new Date(Date.now() - UNDO_DAYS * 864e5).toISOString()),
+    keep(db, from.buy, to.id, { from, to, items, hers, after }),
     db.prepare('UPDATE buy_items SET member = ? WHERE member = ?').bind(to.id, id),
     db.prepare('DELETE FROM buy_members WHERE id = ?').bind(id),
     db.prepare('UPDATE buy_members SET status = ?, keyhash = ?, uid = ?, hidden = ?, donate = ?, paid = ?, paid_at = ?, delivered_at = ? WHERE id = ?')
-      .bind(from.status === 'joined' || to.status === 'joined' || from.keyhash || from.uid ? 'joined' : to.status, from.keyhash || to.keyhash, from.uid || to.uid || null, from.hidden || to.hidden ? 1 : 0, from.donate || to.donate ? 1 : 0,
-        real[0]?.paid || '', real.map((x) => x.paid_at).filter(Boolean).sort()[0] || null, given, to.id),
+      .bind(from.status === 'joined' || to.status === 'joined' || from.keyhash || from.uid ? 'joined' : to.status, after.keyhash, after.uid, from.hidden || to.hidden ? 1 : 0, from.donate || to.donate ? 1 : 0,
+        after.paid, real.map((x) => x.paid_at).filter(Boolean).sort()[0] || null, given, to.id),
   ]);
   return { ok: true, id: to.id };
+}
+
+const keep = (db, buy, member, body) => db.prepare('INSERT INTO buy_joins (buy, member, body, at) VALUES (?, ?, ?, ?)').bind(buy, member, JSON.stringify(body), new Date().toISOString());
+const COLS = ['id', 'buy', 'companion', 'name', 'status', 'keyhash', 'hidden', 'donate', 'created', 'paid', 'paid_at', 'delivered_at', 'uid'];
+/** Deshace la última unión de una persona: vuelven las dos filas, cada una con sus pedidos. → { ok } o { error, status } */
+export async function splitFicha(db, id) {
+  const no = (error, status = 409) => ({ error, status });
+  const j = await db.prepare('SELECT id, body FROM buy_joins WHERE member = ? AND at >= ? ORDER BY id DESC LIMIT 1').bind(id, new Date(Date.now() - UNDO_DAYS * 864e5).toISOString()).first();
+  const cur = j && await db.prepare('SELECT * FROM buy_members WHERE id = ?').bind(id).first();
+  if (!cur) return no('Esta unión ya no se puede deshacer.', 404);
+  const { from, to, items, hers, after } = JSON.parse(j.body), gone = db.prepare('DELETE FROM buy_joins WHERE id = ?').bind(j.id);
+  if (!to) { await db.batch([db.prepare('UPDATE buy_members SET companion = NULL, name = ? WHERE id = ?').bind(from.name, id), gone]); return { ok: true }; }
+  // Lo que se cobró o se entregó después es de las dos: no se puede repartir solo.
+  if ((cur.paid || '') !== after.paid || !!cur.delivered_at !== !!after.delivered_at) return no('El pago o la entrega han cambiado desde que se unieron. Déjalos como estaban y vuelve a probar.');
+  // Quien entró después con su cuenta es quien tenía la clave. Si se liberó el nombre, no se devuelve ninguna.
+  const freed = after.keyhash && !cur.keyhash, back = { ...from, keyhash: freed ? null : from.keyhash, uid: freed ? null : from.uid || (from.keyhash && cur.uid !== to.uid ? cur.uid : null) };
+  // Lo pedido después se queda con quien sigue dentro: la fila que se había unido, si había entrado.
+  const now = (await db.prepare('SELECT id FROM buy_items WHERE member = ?').bind(id).all()).results.map((x) => x.id), move = now.filter((x) => hers.includes(x) || (!items.includes(x) && !!(back.keyhash || back.uid)));
+  await db.batch([
+    db.prepare(`INSERT INTO buy_members (${COLS.join(', ')}) VALUES (${COLS.map(() => '?').join(', ')})`).bind(...COLS.map((c) => back[c] ?? (c === 'paid' ? '' : null))),
+    ...move.map((x) => db.prepare('UPDATE buy_items SET member = ? WHERE id = ?').bind(from.id, x)),
+    db.prepare('UPDATE buy_members SET status = ?, keyhash = ?, uid = ?, hidden = ?, donate = ?, paid = ?, paid_at = ?, delivered_at = ? WHERE id = ?')
+      .bind(to.status, freed ? null : to.keyhash, freed ? null : to.uid || null, to.hidden, to.donate, to.paid || '', to.paid_at || null, to.delivered_at || null, id),
+    gone,
+  ]);
+  return { ok: true };
+}
+/** ¿Se puede quitar a alguien sin perder nada? → motivo o '' */
+export async function whyKeep(db, id) {
+  const p = await db.prepare('SELECT paid, (SELECT COUNT(*) FROM buy_items WHERE member = buy_members.id) AS n FROM buy_members WHERE id = ?').bind(id).first();
+  return p?.n ? 'No se puede quitar: tiene productos en su pedido. Quítaselos antes, uno a uno.' : p?.paid ? 'No se puede quitar: consta que ha pagado. Cambia antes su pago.' : '';
 }
 
 const nameOfFicha = async (db, id) => (await companionNames(db)).find((c) => c.id === id) || null;
@@ -227,11 +267,12 @@ export async function fichaToAsk(db, buy, uid) {
   const id = await fichaOf(db, uid);
   return id && !await db.prepare('SELECT 1 AS x FROM buy_members WHERE buy = ? AND companion = ?').bind(buy.id, id).first() ? id : null;
 }
-/** ¿El nombre de quien pide acceso ya está en la lista, sin elegir? → nombre abreviado o '' */
+/** ¿El nombre de quien pide acceso ya está en la lista, sin elegir? → { is: nombre abreviado o '', maybe: [{ id, name }] parecidos, para preguntar } */
 export async function alreadyListed(db, buy, name) {
   const { results } = await db.prepare("SELECT id, companion, name, status, keyhash, uid FROM buy_members WHERE buy = ? AND status IN ('invited', 'joined')").bind(buy.id).all();
   const free = results.filter((p) => !p.keyhash && !p.uid && p.companion !== CLUB), hits = nameWords(name).length > 1 ? fichasFor(name, free).concat(free.filter((p) => sameName(p.name, name))) : [];
-  return new Set(hits).size === 1 ? shortNames(results)[hits[0].id] : '';
+  const short = shortNames(results), one = new Set(hits).size === 1;
+  return { is: one ? short[hits[0].id] : '', maybe: one ? [] : free.filter((p) => alike(p.name, name)).slice(0, 4).map((p) => ({ id: p.id, name: short[p.id] })) };
 }
 
 /** Añade o cambia un pedido. member: de quién es. */
