@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="same-origin">
+  <title>Calendario en papel · administración · The River Guide</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/admin/calendario/calendario.css">
+</head>
+<body><div id="rg-barra" style="height:52px;background:#0b2230"></div>
+  <header>
+    <h1>Calendario en papel 2027</h1>
+    <div class="seg" id="tipos" role="group" aria-label="Qué calendario"></div>
+    <span id="estado" role="status"></span>
+    <button type="button" id="conn" class="off">○ Sin entrar</button>
+  </header>
+  <main hidden>
+    <nav id="meses" aria-label="Láminas"></nav>
+    <div class="cols">
+      <section class="hoja" aria-label="Vista previa">
+        <div id="vista"></div>
+        <p class="nota" id="ayuda">Arrastra la foto para encuadrarla.</p>
+      </section>
+      <section class="panel">
+        <p id="faltas" class="faltas"></p>
+        <div class="seg" id="formas" role="group" aria-label="Reparto de las fotos"></div>
+        <div id="huecos"></div>
+        <button type="button" id="elegir" class="ancho">Elegir foto</button>
+        <label>Pie de foto <small id="cuenta"></small><textarea id="pie" rows="3" placeholder="Quién, qué río y de quién es la foto"></textarea></label>
+        <label class="check"><input type="checkbox" id="permiso"> Tenemos permiso del autor y de quien se reconoce<small>Si sale algún menor, también el de sus tutores, por escrito.</small></label>
+        <div class="acts">
+          <button type="button" id="pdf" class="go">Descargar PDF</button>
+          <button type="button" id="jpg">JPG de esta lámina</button>
+        </div>
+        <p class="nota" id="salida" role="status"></p>
+      </section>
+    </div>
+  </main>
+  <dialog id="fotos" aria-labelledby="fotos-t">
+    <div class="d-top"><h2 id="fotos-t">Elegir foto</h2><button type="button" id="cerrar" aria-label="Cerrar">×</button></div>
+    <form id="abrir">
+      <label>Álbum <select id="album"></select></label>
+      <label id="otro" hidden>Enlace de Google Fotos <input id="enlace" type="url" inputmode="url" placeholder="https://photos.app.goo.gl/…"></label>
+      <button id="ver" hidden>Ver álbum</button>
+    </form>
+    <p class="nota" id="aviso" role="status"></p>
+    <div id="rejilla"></div>
+  </dialog>
+  <script type="module" src="/admin/calendario/calendario.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Calendario en papel
+
+El motor de láminas A3 está en `public/admin/calendario/` y lo comparten la pantalla de administración y este script. Lo normal es usar la pantalla (`/admin/calendario/`); el script sirve para sacar una muestra con fotos sueltas:
+
+```
+node scripts/calendario-papel/hacer.mjs          # deja el PDF en scripts/calendario-papel/salida/
+node --test scripts/calendario-papel.test.mjs
+```
+
+- **Motor:** `modelo.js` (semanas, festivos y qué eventos entran), `lamina.js` (posición de todo, en mm), y tres salidas de la misma lista: `svg.js` (pantalla), `pdf.js` (imprenta, con 3 mm de sangrado) y `lienzo.js` (JPG a 300 ppp).
+- **Fotos y pies:** en la D1 (tabla `laminas`), desde la pantalla. Para el script, en `fotos/` con `fotos/fotos.json` (`{ "1": { "fotos": ["enero.jpg"], "pie": "…" } }`; la portada es `"0"`). Este repositorio es público: **ni las fotos ni `salida/` se suben**.
+- **Eventos:** `public/data/eventos.json`. Entran los de Europa y los propios; los de fuera, solo si el mes tiene un evento o ninguno y son de packraft.
+- **Letra:** la más grande con la que cabe todo, de 12,5 a 7,8 pt (`LETRAS`). Lo que no cabe va al pie.
+- **Festivos:** `festivos-2027.json`. Sin `donde`, sale como nacional; así van también los de cinco comunidades o más. **Contrastar con el BOE antes de imprimir** (BOE-A-2026-21254).
