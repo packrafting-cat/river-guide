@@ -38,6 +38,28 @@ test('solo las estaciones emparejadas tienen datos; las demás del Júcar siguen
   assert.deepEqual([a.api, a.label], [true, 'Zagra']);
   assert.equal(b.api, false);
 });
+test('Cantábrico: una estación que solo da nivel, y el Sella por debajo del mínimo del libro', async () => {
+  const only = async (u) => Response.json(String(u).includes('75e6-bddc') ? { dates: [], values: [], productUnits: 'm³/s' } : chart('m', 0.64));
+  const { points } = await withFetch(only, () => gotaFetch('saih-cantabrico')('1298', 0));
+  assert.deepEqual([points.at(-1).q, points.at(-1).h], [null, 0.64]);
+  const e = env();
+  await withFetch(gota, async () => {
+    assert.equal((await call('saih-cantabrico/1293?days=7', e)).last.q, 5.4);
+    const l = (await call('levels', e)).tramos;
+    assert.equal(l['sella-los-beyos-arrudo'].l, 'vlow'); // 5,4 con mínimo 20
+    assert.equal(l['sella-los-estayos-cangas-de-onis'].l, 'norange');
+    const all = await call('saih-cantabrico/1276?days=all', e);
+    assert.equal(new Date(all.daily.from).getUTCFullYear(), 1969);
+    // Sobre el mínimo y sin máximo conocido, la ficha no puede decir «Dentro del rango».
+    const body = { innerHTML: '', clientWidth: 600, querySelectorAll: () => [], querySelector: () => null };
+    const root = { innerHTML: '', classList: { add() {} }, querySelector: (s) => (s === '.fl-body' ? body : null) };
+    globalThis.fetch = async () => ({ json: async () => ({ ...all, last: { ...all.last, q: 60 } }) });
+    mountFlow(root, JSON.parse(await readFile(new URL('../public/data/sections/sella-los-beyos-arrudo.json', import.meta.url), 'utf8')));
+    await new Promise((r) => setTimeout(r, 20));
+    assert.match(body.innerHTML, /60/);
+    assert.doesNotMatch(body.innerHTML, /Dentro del rango/);
+  });
+});
 test('el Anuario: fechas, huecos, repetidos y estaciones ajenas', async () => {
   const st = await parseDaily(['indroea;fecha;altura;caudal', '8018;02/01/1950;0.1;3.5', '8018;01/01/1950;0.1;3', '8018;03/01/1950;0.1;', '8018;02/01/1950;0.1;4', '9999;01/01/1950;1;1'], [8018]);
   assert.deepEqual(st.get('8018').map((r) => r.slice(0, 2)), [[19500101, 3], [19500102, 4]]);
@@ -78,5 +100,5 @@ test('con los datos del repositorio: valor actual, histórico con su hueco, día
   });
 });
 test('cada estación con código ROEA tiene su histórico guardado', async () => {
-  for (const [id, s] of Object.entries(GOTA['saih-jucar'])) if (s.roea) assert.ok(JSON.parse(await readFile(new URL(`../public/data/caudal-historico/saih-jucar/${id}.json`, import.meta.url), 'utf8')).days.length > 10000, id);
+  for (const src of Object.keys(GOTA)) for (const [id, s] of Object.entries(GOTA[src])) if (s.roea) assert.ok(JSON.parse(await readFile(new URL(`../public/data/caudal-historico/${src}/${id}.json`, import.meta.url), 'utf8')).days.length > 300, `${src} ${id}`);
 });

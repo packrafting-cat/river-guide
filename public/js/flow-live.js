@@ -16,7 +16,7 @@ const DAYMS = 864e5;
 const HISTORY = new Set(['saih-ebro']);
 const fmtDate = (t) => new Date(t).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
 const cache = new Map();
-const SRC_NAME = { hubeau: "Hub'Eau · Vigicrues", usgs: 'USGS', sepa: 'SEPA', arso: 'ARSO', smhi: 'SMHI', ehyd: 'ehyd.gv.at', 'saih-ebro': 'SAIH Ebro', 'saih-jucar': 'SAIH Júcar', 'saih-minosil': 'SAIH Miño-Sil', 'saih-duero': 'SAIH Duero', 'saih-guadalquivir': 'SAIH Guadalquivir', 'augas-galicia': 'MeteoGalicia', aca: 'ACA', syke: 'SYKE', nve: 'NVE', riverapp: 'RiverApp', rivermap: 'Rivermap' };
+const SRC_NAME = { hubeau: "Hub'Eau · Vigicrues", usgs: 'USGS', sepa: 'SEPA', arso: 'ARSO', smhi: 'SMHI', ehyd: 'ehyd.gv.at', 'saih-ebro': 'SAIH Ebro', 'saih-jucar': 'SAIH Júcar', 'saih-cantabrico': 'SAI Cantábrico', 'saih-minosil': 'SAIH Miño-Sil', 'saih-duero': 'SAIH Duero', 'saih-guadalquivir': 'SAIH Guadalquivir', 'augas-galicia': 'MeteoGalicia', aca: 'ACA', syke: 'SYKE', nve: 'NVE', riverapp: 'RiverApp', rivermap: 'Rivermap' };
 // Fuentes que solo dan la media diaria (SYKE): el valor vale más horas y se enseña el día, no la hora.
 const dayMean = (x) => x?.source?.step === 'day';
 const dayText = (t) => `Media diaria del ${new Date(t).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', timeZone: 'UTC' })}`;
@@ -62,7 +62,8 @@ function status(v, r) {
     if (v > r.good[1]) return ['fair-high', 'Alto: entre el óptimo y el máximo'];
     return ['good', 'En el rango óptimo'];
   }
-  return ['good', 'Dentro del rango orientativo'];
+  // Sin máximo conocido no se dice que esté bien: podría ir en crecida (igual que levelOf).
+  return r.max == null ? null : ['good', 'Dentro del rango orientativo'];
 }
 
 /** Opciones del desplegable: estaciones de la hoja (con datos o solo enlace) y la página del tramo en Rivermap. */

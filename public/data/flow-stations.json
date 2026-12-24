@@ -4013,6 +4013,119 @@
     ]
   },
   {
+    "src": "saih-cantabrico",
+    "id": "1193",
+    "name": "La Gándara",
+    "url": "https://visor.saichcantabrico.es/#estacion=1193",
+    "tramos": [
+      "gandara-tramo-0"
+    ]
+  },
+  {
+    "src": "saih-cantabrico",
+    "id": "1201",
+    "name": "Ramales",
+    "url": "https://visor.saichcantabrico.es/#estacion=1201",
+    "tramos": [
+      "ason-vegacorredor-gibaja"
+    ]
+  },
+  {
+    "src": "saih-cantabrico",
+    "id": "1247",
+    "name": "Fresneda",
+    "url": "https://visor.saichcantabrico.es/#estacion=1247",
+    "tramos": [
+      "saja-t1-de-pozo-del-amo-a-saja",
+      "saja-t2-canon-del-saja-de-saja-al-puente-hacia-los-tojos",
+      "saja-t3-de-correpoco-a-renedo"
+    ]
+  },
+  {
+    "src": "saih-cantabrico",
+    "id": "1268",
+    "name": "Puentellés",
+    "url": "https://visor.saichcantabrico.es/#estacion=1268",
+    "tramos": [
+      "deva-desfiladero-de-la-hermida"
+    ]
+  },
+  {
+    "src": "saih-cantabrico",
+    "id": "1269",
+    "name": "Panes",
+    "url": "https://visor.saichcantabrico.es/#estacion=1269",
+    "tramos": [
+      "cares-t3-cares-hasta-el-mar"
+    ]
+  },
+  {
+    "src": "saih-cantabrico",
+    "id": "1274",
+    "name": "Poncebos",
+    "url": "https://visor.saichcantabrico.es/#estacion=1274",
+    "tramos": [
+      "cares-t1-alto-cares"
+    ]
+  },
+  {
+    "src": "saih-cantabrico",
+    "id": "1276",
+    "name": "Mier",
+    "url": "https://visor.saichcantabrico.es/#estacion=1276",
+    "tramos": [
+      "cares-t2-bajo-cares",
+      "cares-t3-cares-hasta-el-mar"
+    ]
+  },
+  {
+    "src": "saih-cantabrico",
+    "id": "1292",
+    "name": "Arriondas",
+    "url": "https://visor.saichcantabrico.es/#estacion=1292",
+    "tramos": [
+      "sella-descenso-internacional-del-sella"
+    ]
+  },
+  {
+    "src": "saih-cantabrico",
+    "id": "1293",
+    "name": "Pervis",
+    "url": "https://visor.saichcantabrico.es/#estacion=1293",
+    "tramos": [
+      "sella-arrudo-los-estayos",
+      "sella-los-beyos-arrudo",
+      "sella-los-estayos-cangas-de-onis"
+    ]
+  },
+  {
+    "src": "saih-cantabrico",
+    "id": "1296",
+    "name": "Sobrefoz",
+    "url": "https://visor.saichcantabrico.es/#estacion=1296",
+    "tramos": [
+      "ponga-de-cadenaba-a-santillan-confluencia-con-el-sella"
+    ]
+  },
+  {
+    "src": "saih-cantabrico",
+    "id": "1298",
+    "name": "Santillán",
+    "url": "https://visor.saichcantabrico.es/#estacion=1298",
+    "tramos": [
+      "ponga-de-cadenaba-a-santillan-confluencia-con-el-sella"
+    ]
+  },
+  {
+    "src": "saih-cantabrico",
+    "id": "1299",
+    "name": "Santianes",
+    "url": "https://visor.saichcantabrico.es/#estacion=1299",
+    "tramos": [
+      "sella-los-estayos-cangas-de-onis"
+    ]
+  },
+  {
     "src": "saih-duero",
     "id": "EA011",
     "name": "Porma en la salida embalse de Porma",

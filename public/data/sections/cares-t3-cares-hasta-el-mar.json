@@ -41,7 +41,37 @@
     "sheet": "Rutas",
     "row": 495
   },
-  "flow": null,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": "https://visor.saichcantabrico.es/#estacion=1276",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "saih-cantabrico",
+      "id": "1276",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "saih-cantabrico",
+        "id": "1276",
+        "api": true,
+        "name": "SAI Cantábrico",
+        "url": "https://visor.saichcantabrico.es/#estacion=1276",
+        "label": "Mier"
+      },
+      {
+        "src": "saih-cantabrico",
+        "id": "1269",
+        "api": true,
+        "name": "SAI Cantábrico",
+        "url": "https://visor.saichcantabrico.es/#estacion=1269",
+        "label": "Panes"
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczP65lCrhZfalu9nKLKWhFQ_OpxijTTRUWX1kf_huGm1ZRkcpAldxiOeGn4WhOnHFCK2jiYBIh7cbZbfBt2bqYQraj-StV3hCNFF6qdFvIPY_uqY18H-",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczP65lCrhZfalu9nKLKWhFQ_OpxijTTRUWX1kf_huGm1ZRkcpAldxiOeGn4WhOnHFCK2jiYBIh7cbZbfBt2bqYQraj-StV3hCNFF6qdFvIPY_uqY18H-",

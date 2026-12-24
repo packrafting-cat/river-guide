@@ -59,11 +59,26 @@
   },
   "flow": {
     "gauge": "Deva en Puente Llés: mínimo 0,50 m; muy bueno, 0,80–1,20 m",
-    "gaugeUrl": null,
+    "gaugeUrl": "https://visor.saichcantabrico.es/#estacion=1268",
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "saih-cantabrico",
+      "id": "1268",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "saih-cantabrico",
+        "id": "1268",
+        "api": true,
+        "name": "SAI Cantábrico",
+        "url": "https://visor.saichcantabrico.es/#estacion=1268",
+        "label": "Puentellés"
+      }
+    ]
   },
   "profileRef": null,
   "image": null,

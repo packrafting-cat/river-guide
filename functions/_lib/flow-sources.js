@@ -300,6 +300,13 @@ export const SOURCES = {
     page: (id) => `https://saih.chj.es/aforos/${id}/chart`,
     fetch: gotaFetch('saih-jucar'),
   },
+  // ------------------------------------------------------------------ España · Confederación Hidrográfica del Cantábrico (flow-gota.js)
+  'saih-cantabrico': {
+    name: 'SAI Cantábrico', country: 'España',
+    license: 'Reutilización citando la fuente (Ley 37/2007); datos en tiempo real sin validar', credit: 'SAI CH Cantábrico, a través del Observatorio GOTA · MITECO', home: 'https://observatorioagua.miteco.es/hidrologia/',
+    page: (id) => `https://visor.saichcantabrico.es/#estacion=${id}`,
+    fetch: gotaFetch('saih-cantabrico'),
+  },
   // ------------------------------------------------------------------ España · Confederación Hidrográfica del Ebro
   'saih-ebro': {
     name: 'SAIH Ebro', country: 'España',

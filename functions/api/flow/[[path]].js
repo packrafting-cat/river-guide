@@ -210,10 +210,10 @@ const DAILY = {
   'saih-ebro': { credit: 'SAIH Ebro', extremes: true, async get(sid, from, env) {
     return (await ebroDays(env, sid)).map(([d, q, qmin, qmax, h, hmin, hmax]) => [ebroTime(d) + 12 * HOUR, q, h, qmin, hmin, qmax, hmax]).filter((p) => p[0] >= from);
   } },
-  // SAIH Júcar: medias diarias del Anuario de Aforos, hasta septiembre de 2022 (scripts/anuario-aforos-historico.mjs).
-  'saih-jucar': { credit: 'Anuario de Aforos, MITECO', async get(sid, from, env) {
-    return (await savedDays(env, 'saih-jucar', sid)).map(([d, q]) => [ebroTime(d) + 12 * HOUR, q, null]).filter((p) => p[0] >= from);
-  } },
+  // SAIH Júcar y Cantábrico: medias diarias del Anuario de Aforos, hasta septiembre de 2022 (scripts/anuario-aforos-historico.mjs).
+  ...Object.fromEntries(['saih-jucar', 'saih-cantabrico'].map((src) => [src, { credit: 'Anuario de Aforos, MITECO', async get(sid, from, env) {
+    return (await savedDays(env, src, sid)).map(([d, q]) => [ebroTime(d) + 12 * HOUR, q, null]).filter((p) => p[0] >= from);
+  } }])),
 };
 async function dailyBefore(src, sid, from, to, env) {
   const D = DAILY[src];

@@ -2,11 +2,12 @@
  * Caudales de los SAIH a través del Observatorio GOTA, el visor del Ministerio (MITECO) que reúne los de todas las confederaciones:
  * https://observatorioagua.miteco.es/hidrologia/
  *
- * Para las cuencas cuya web no podemos leer. La primera es el Júcar: saih.chj.es pide una comprobación del navegador, que no se esquiva.
+ * Para las cuencas cuya web no podemos leer. Júcar: saih.chj.es pide una comprobación del navegador, que no se esquiva.
+ * Cantábrico: su servicio de datos no admite peticiones de fuera de su web.
  * El código de la estación sigue siendo el del SAIH (el del enlace de la hoja); aquí se empareja con el identificador de GOTA.
  *
  * Es el servicio del propio visor, sin documentar: puede cambiar sin aviso. Da una lectura cada 10 min, con el retraso de cada cuenca
- * (Júcar, unos 35 min), y no deja pedir un mes seguido (HTTP 403): se piden como mucho 48 h y el resto lo va guardando la guía.
+ * (Júcar, unos 35 min; Cantábrico, entre 15 y 70), y no deja pedir un mes seguido (HTTP 403): se piden como mucho 48 h y el resto lo va guardando la guía.
  */
 const API = 'https://observatorioagua.miteco.es/api/Historical/chart/product';
 const FLOW = '01928f80-65ec-75e6-bddc-6daa2b7c51f1', LEVEL = '01928f80-65ec-7479-95cb-288f07921f44';
@@ -21,6 +22,21 @@ export const GOTA = {
     16687: { el: '01961577-59fb-7af5-bb4d-00794b5c8802', roea: 8119, name: 'Salida de Sichar' }, // Mijares
     13670: { el: '01961577-5967-79a3-b6b5-6c5946e44ab6', roea: 8018, name: 'Zagra' }, // Turia
     13917: { el: '01961577-5a37-7f09-8251-939a5c12496e', roea: null, name: "Vall d'Alba" }, // Rambla de la Viuda
+  },
+  // Cantábrico: el código es el número de la estación, el mismo en su visor, en GOTA y en el Anuario. Sin `roea`, solo dan nivel.
+  'saih-cantabrico': {
+    1193: { el: '01961577-4652-7664-b4f4-db3d2ee9f2ec', roea: null, name: 'La Gándara' }, // Gándara
+    1201: { el: '01961577-4657-75e3-8dae-1045af035e7b', roea: 1201, name: 'Ramales' }, // Asón
+    1247: { el: '01961577-4689-796f-a11b-11adfdc2762c', roea: null, name: 'Fresneda' }, // Saja
+    1268: { el: '01961577-469d-7863-bc5a-b7d9d3ac6c85', roea: 1268, name: 'Puentellés' }, // Deva
+    1269: { el: '01961577-469f-7f72-9acf-bd32a2e3c7b4', roea: null, name: 'Panes' }, // Deva, ya con el Cares
+    1274: { el: '01961577-46a4-70b2-8f44-d00a05729d3a', roea: 1274, name: 'Poncebos' }, // Cares
+    1276: { el: '01961577-46a6-763b-a001-e4cfc9564e3d', roea: 1276, name: 'Mier' }, // Cares
+    1292: { el: '01961577-46b5-791e-8e79-924a60924005', roea: 1292, name: 'Arriondas' }, // Sella, ya con el Piloña
+    1293: { el: '01961577-46b7-7585-9939-0700e795137a', roea: 1293, name: 'Pervis' }, // Sella
+    1296: { el: '01961577-46bb-7814-917c-5abd1ee35fa0', roea: 1296, name: 'Sobrefoz' }, // Ponga
+    1298: { el: '01961577-46be-7b0b-ad06-10b15c494b5d', roea: null, name: 'Santillán' }, // Ponga
+    1299: { el: '01961577-46c0-7e79-b09f-c5435b1ed8d8', roea: 1299, name: 'Santianes' }, // Sella
   },
 };
 export const gotaStation = (src, id) => (Object.hasOwn(GOTA, src) && Object.hasOwn(GOTA[src], id) ? GOTA[src][id] : null);

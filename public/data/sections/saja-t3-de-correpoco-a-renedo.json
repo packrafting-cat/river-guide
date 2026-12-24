@@ -58,24 +58,24 @@
   },
   "flow": {
     "gauge": "1247 Fresneda",
-    "gaugeUrl": "https://visor.saichcantabrico.es/",
+    "gaugeUrl": "https://visor.saichcantabrico.es/#estacion=1247",
     "min": null,
     "good": null,
     "max": null,
     "units": null,
     "station": {
       "src": "saih-cantabrico",
-      "id": null,
-      "api": false
+      "id": "1247",
+      "api": true
     },
     "stations": [
       {
         "src": "saih-cantabrico",
-        "id": null,
-        "api": false,
-        "name": "SAIH Cantábrico",
-        "url": "https://visor.saichcantabrico.es/",
-        "label": "1247 Fresneda"
+        "id": "1247",
+        "api": true,
+        "name": "SAI Cantábrico",
+        "url": "https://visor.saichcantabrico.es/#estacion=1247",
+        "label": "Fresneda"
       }
     ]
   },
