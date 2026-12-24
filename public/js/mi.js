@@ -10,6 +10,7 @@ import { loadAccount, mountAccount } from './cuenta.js?v=5';
 import { mountActivity } from './actividad.js?v=1';
 import { mountPermission } from './conocen.js?v=2';
 import { mountAsks } from './preguntas.js?v=1';
+import { thank } from './gracias.js?v=1';
 import { mountDucks } from './patos.js?v=2';
 import { mountGifts, mountRiver } from './regalos.js?v=1';
 import { gotasHtml } from './gotas.js?v=3';
@@ -127,6 +128,8 @@ function bindMe() {
 
 // El aviso de la campana lleva a /mi/#preguntas: si ya se está en esta página, no se recarga.
 addEventListener('hashchange', () => { const el = $('#preguntas'); if (location.hash === '#preguntas' && el) mountAsks(el).then(() => el.scrollIntoView({ block: 'start' })); });
+// El aviso del «¡Gracias!» estando ya en esta página: se vuelve a pintar, porque el estado ha cambiado.
+addEventListener('hashchange', () => { if (location.hash === '#gracias') { goTo = 'gracias'; render(); } });
 let goTo = /^#[a-z-]+$/.test(location.hash) ? location.hash.slice(1) : '';
 async function render(giftNote = '', duckNote = '') {
   const account = await loadAccount();
@@ -192,6 +195,9 @@ async function render(giftNote = '', duckNote = '') {
   const rio = $('#rio-comun'); parts.push(mountRiver(rio).then(() => { rio.hidden = false; }));
   if ($('#regalos')) parts.push(mountGifts($('#regalos'), (t) => render(t).then(() => $('#regalos')?.scrollIntoView({ block: 'start' })), giftNote));
   parts.push(mountAccount($('#cuenta'), { unlinked: mine.unlinked || 0, own: own.map((x) => x.id), reload: () => render() }));
+  const replay = goTo === 'gracias'; if (replay) goTo = '';
+  const thanks = () => thank(own.map((x) => ({ ...x, name: [x.river || index.get(x.sid)?.r, x.section || index.get(x.sid)?.s].filter(Boolean).join(' · ') })), { again: replay, who: account?.name, index, asks: !$('#preguntas').hidden });
+  parts[0].then(thanks);
   // Los avisos llevan a un apartado (/mi/#regalos): se salta cuando ya está todo pintado, y solo la primera vez.
   if (goTo) { const id = goTo; goTo = ''; Promise.allSettled(parts).then(() => document.getElementById(id)?.scrollIntoView({ block: 'start' })); }
   $('#mi').querySelectorAll('[data-unfav]').forEach((b) => { b.onclick = () => { toggleFav(b.dataset.unfav); render(); }; });

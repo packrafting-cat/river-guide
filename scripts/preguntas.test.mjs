@@ -114,3 +114,19 @@ test('sin cuenta no hay invitación; el nombre del autor sale en la ruta nueva y
   assert.deepEqual(await credits(), []);
   assert.equal((await go(`preguntas/admin/${id}`, 'admin', 'POST', { home: true })).s, 409);
 });
+
+test('gracias animado: una vez al aprobar y otra al publicar, y no con lo antiguo', async () => {
+  const { pick, firstOfRiver } = await import('../public/js/gracias.js'), now = Date.parse('2026-12-24T12:00:00Z');
+  const p = (id, status, updated, o) => ({ id, status, updated, ...o }), a = p(1, 'approved', '2026-12-24T10:00:00Z');
+  assert.equal(pick([a, p(2, 'pending', '2026-12-24T11:00:00Z'), p(3, 'rejected', '2026-12-24T11:00:00Z')], [], { now }).id, 1);
+  assert.equal(pick([a], ['1:approved'], { now }), null); assert.equal(pick([a], ['1:approved'], { now, again: true }).id, 1);
+  assert.equal(pick([{ ...a, status: 'imported' }], ['1:approved'], { now }).id, 1); assert.equal(pick([p(4, 'imported', '2026-10-01T10:00:00Z')], [], { now }), null);
+  const index = new Map([['a', { id: 'a', r: 'Génil' }], ['b', { id: 'b', r: 'Ter' }]]);
+  assert.deepEqual([firstOfRiver({ sid: 'a' }, index), firstOfRiver({ river: 'Genil' }, index), firstOfRiver({ river: 'Segre' }, index), firstOfRiver({ river: 'Segre', kind: 'edit' }, index)], [true, false, true, false]);
+});
+test('las gotas de cada propuesta llegan a su autora', async () => {
+  const { go, propose } = await world(), id = await propose('ana'), mine = async () => (await go('community/mine?cid=navegador-de-prueba-1', 'ana')).j.proposals[0];
+  assert.equal((await mine()).gotas, 0);
+  await go(`propuestas/${id}/status`, 'admin', 'POST', { status: 'imported', sid: SID });
+  assert.equal((await mine()).gotas, 40); assert.equal((await go('mensajes/mios', 'ana', 'POST', {})).j.items[0].url, '/mi/#gracias');
+});

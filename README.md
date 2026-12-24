@@ -76,6 +76,8 @@ En `/admin/propuestas/`, «Preguntar al autor» sugiere preguntas según lo que 
 
 Código: `functions/_lib/preguntas.js`, `functions/_lib/references.js` y `functions/api/preguntas/`. Pruebas: `node --test scripts/preguntas.test.mjs scripts/references.test.mjs`.
 
+**«¡Gracias!» animado** (`public/js/gracias.js`): en `/mi/`, una vez al aprobar una propuesta y otra al darla por añadida, con sus gotas. El aviso de la campana (`/mi/#gracias`) lo repite. Respeta «reducir movimiento».
+
 ## Acceso a /admin/ (passkeys)
 
 Cada persona entra con su passkey (huella, cara o PIN) y tiene un papel. No hay clave compartida.

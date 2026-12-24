@@ -428,9 +428,10 @@ async function mine(request, env, db) {
     account.gotas = { ...b, history: b.history.slice(0, 100) };
     account.badges = badgesOf(rows, (await badgeExtras(db, [hc]))[hc]);
     account.unlinked = await countOf(db, await browserId(cid));
-    account.proposals = (await db.prepare("SELECT id, status, kind, sid, fields, created AS date FROM proposals WHERE cid = ? ORDER BY id DESC LIMIT 100").bind(hc).all().catch(() => ({ results: [] }))).results.map(({ fields, ...x }) => {
+    account.proposals = (await db.prepare("SELECT id, status, kind, sid, fields, created AS date, updated FROM proposals WHERE cid = ? ORDER BY id DESC LIMIT 100").bind(hc).all().catch(() => ({ results: [] }))).results.map(({ fields, ...x }) => {
       let f = {}; try { f = JSON.parse(fields) || {}; } catch { /* nada */ }
-      return { ...x, river: f.river || '', section: f.section || '' };
+      const gotas = rows.filter((a) => a.kind === 'proposal' && a.ref === x.id).reduce((n, a) => n + a.points, 0);
+      return { ...x, river: f.river || '', section: f.section || '', gotas };
     });
   }
   return json({ ...account, ratings: r.results, votes: v.results, corrections: c.results, companionProposals:p.results, descents:d.results, hazards: hz.results, coverProposals:covers.results });
