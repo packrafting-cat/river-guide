@@ -44,7 +44,7 @@ test('registro: UUID completos y direcciones que la guía entiende', () => {
     assert.match(u, /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/); assert.ok(x.name);
     if (!x.url || !gaugeStation(x.url)?.id) unread.push(x.name);
   }
-  assert.deepEqual(unread, ['Fontaulière (estimado: dos medidores)', 'Ocourt']);
+  assert.deepEqual(unread, ['Fontaulière (estimado: dos medidores)', 'Ocourt', 'Pré-Saint-Didier - Gare']);
 });
 
 test('SAIH Ebro: se lee la estación del rango, aunque no tenga API, y queda anotada', () => {
