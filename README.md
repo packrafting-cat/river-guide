@@ -295,9 +295,11 @@ Sigue las instrucciones de `docs/apps-script.gs`: la hoja avisa a GitHub tras 3 
 ## Fotos subidas desde la guía
 Componente para cualquier página (`public/js/fotos.js`, estilos en `public/css/fotos.css`): `montarSubida(el, { ctx, alAcabar })` y `montarGaleria(el, { ctx })` o `{ mias: true }`. `ctx` dice a qué va la foto: `tramo:<id>`, `rio:<slug>`, `descenso:<id>`, `persona:<id>` o `calendario`. Se prueba en `/admin/galeria/`; todavía no está en ninguna página pública.
 
-- **Dónde van:** del navegador a Google Drive, sin pasar por Cloudflare; en la D1 (`fotos`) queda la referencia. Con cuenta `@packrafting.cat`, al Drive del socio, con su permiso, que dura una hora y no llega al servidor (`public/js/fotos-drive.js`). Sin ella, al Drive de la cuenta de la guía: el servidor abre la subida y comprueba después el archivo (`functions/_lib/fotos.js`).
+- **Dónde van:** del navegador a Google Drive, sin pasar por Cloudflare; en la D1 (`fotos`) queda la referencia. El servidor abre la subida y comprueba después el archivo (`functions/_lib/fotos.js`). Con cuenta `@packrafting.cat`, va al Drive del socio; sin ella, al de la cuenta de la guía.
+- **Una sola pregunta:** el socio acepta una vez en la ventana de Google y el permiso duradero se guarda cifrado con `EMAIL_SECRET` (`fotos_socios`). «Desconectar» lo borra aquí y en Google; si Google deja de aceptarlo, se vuelve a pedir.
 - **Permiso:** `drive.file`. La guía solo ve lo que se ha subido con ella.
 - **Dos archivos por foto:** el original, que no se comparte nunca, y una copia de 2.560 px sin ubicación ni datos de la cámara, que es la que se comparte por enlace y se enseña.
+- **Sin atascos:** la primera vez, un recuadro explica al socio qué cuenta usar y qué se ve; «Subir sin entrar» guarda las fotos en el Drive de la guía si Google falla o no recuerda la contraseña, y «No puedo entrar en mi cuenta» avisa al equipo.
 - **Quién las ve:** públicas por defecto. Las de los socios, al momento; las demás, cuando el equipo las revisa. «Solo para mí» pide tener cuenta en la guía.
 - **Límites:** 400 fotos al día por cuenta y 60 sin cuenta; 60 MB por foto; JPG, PNG o WebP.
 - **Configurar:** en Google Cloud (`river-guide-517907`), cliente OAuth de tipo aplicación web, audiencia «Interna», con el dominio de la guía como origen de JavaScript y la API de Drive activa. En Cloudflare Pages, `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET` (secreto). Después, en `/admin/galeria/`, «Conectar la cuenta»; el permiso duradero se guarda cifrado con `EMAIL_SECRET`.
