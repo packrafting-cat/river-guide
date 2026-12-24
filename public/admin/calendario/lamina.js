@@ -1,5 +1,5 @@
-// Lámina A3 vertical en milímetros → lista de elementos. La dibujan svg.mjs (pantalla) y pdf.mjs (imprenta).
-import { DIAS, MESES, discontinua } from './modelo.mjs';
+// Lámina A3 vertical en milímetros → lista de elementos. La dibujan svg.js (pantalla), pdf.js (imprenta) y lienzo.js (JPG).
+import { DIAS, MESES, discontinua } from './modelo.js';
 export const A3 = { w: 297, h: 420, sangrado: 3 };
 const C = { tinta: '#111111', gris: '#6b7280', linea: '#4b5563', rojo: '#d62828', autonomico: '#a13d3d', propio: '#0e7c86', barra: '#d5eef0', textoBarra: '#0b4a52' };
 
@@ -31,12 +31,20 @@ export function huecos(n, tipo, x, y, w, h, g = 1.4) {
   return [[x, y, w, k], [x, y + k + g, m, k], [x + m + g, y + k + g, m, k]];
 }
 function foto(L, fotos, tipo, ...caja) {
-  huecos(fotos.length, tipo, ...caja).forEach(([x, y, w, h], i) => L.push({ t: 'img', x, y, w, h, src: fotos[i].src, fx: fotos[i].fx ?? 0.5, fy: fotos[i].fy ?? 0.5 }));
+  huecos(fotos.length, tipo, ...caja).forEach(([x, y, w, h], i) => {
+    const f = fotos[i];
+    L.push(f?.src ? { t: 'img', x, y, w, h, i, src: f.src, fx: f.fx ?? 0.5, fy: f.fy ?? 0.5, fz: f.fz ?? 1 } : { t: 'rect', x, y, w, h, i, fill: '#dfe6ea' });
+  });
 }
-export function portada({ fotos, pie, titulo }, medir) {
+/** Dónde queda la imagen entera, en mm, para que llene su hueco. k: mm por píxel. */
+export function encaje(e, ancho, alto) {
+  const k = Math.max(e.w / ancho, e.h / alto) * (e.fz ?? 1), w = ancho * k, h = alto * k;
+  return { k, w, h, x: e.x - (w - e.w) * (e.fx ?? 0.5), y: e.y - (h - e.h) * (e.fy ?? 0.5) };
+}
+export function portada({ fotos, tipo = 'columnas', pie, titulo }, medir) {
   const L = [{ t: 'rect', x: -3, y: -3, w: A3.w + 6, h: A3.h + 6, fill: '#ffffff' }];
-  foto(L, fotos, 'columnas', 11, 17, 275, 343.75);
-  L.push({ t: 'texto', x: A3.w / 2, y: 368.5, s: 4.2, str: pie, fill: C.tinta, ancla: 'medio' });
+  foto(L, fotos, tipo, 11, 17, 275, 343.75);
+  L.push({ t: 'texto', x: A3.w / 2, y: 368.5, s: 4.2, str: cabe(medir, pie, 262, 4.2, 3).str, fill: C.tinta, ancla: 'medio' });
   const f = cabe(medir, titulo, 272, 14, 8, true);
   L.push({ t: 'texto', x: A3.w / 2, y: 393, s: f.s, str: f.str, fill: C.tinta, negrita: true, ancla: 'medio' });
   return L;
@@ -125,6 +133,5 @@ export function laminaMes(M, { fotos, tipo = 'columnas', pie, sello }, medir) {
 }
 /** Resolución real de cada foto en su hueco, para avisar antes de imprimir. */
 export const resolucion = (L, medidas) => L.filter((e) => e.t === 'img' && !e.opacidad).map((e) => {
-  const [w, h] = medidas[e.src], s = Math.max(e.w / w, e.h / h);
-  return { src: e.src, ppp: Math.round(25.4 / s) };
+  return { i: e.i, src: e.src, ppp: Math.round(25.4 / encaje(e, ...medidas[e.src]).k) };
 });

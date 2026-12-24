@@ -14,6 +14,9 @@ const fin = (e) => e.end || e.start;
 const EUROPA = 'AL AT BA BE BG BY CH CY CZ DE DK EE FI FO GB GG GI GR HR HU IE IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL RO RS SE SI SK SM UA VA XK'.split(' ');
 // Sin país en la hoja (pasan por varios): se mira el nombre.
 const AQUI = /galicia|portugal|pirine|españa|catalu/i;
+/** País que falta en la hoja de eventos (Sergi, 24/12/2026): la organizan en Polonia. Quitar cuando esté puesto allí. */
+const PAIS = { EV078: 'PL' };
+export const conPais = (eventos) => eventos.map((e) => (e.country || !PAIS[e.id] ? e : { ...e, country: PAIS[e.id] }));
 export const cerca = (e) => (['ES', 'AD', 'PT'].includes(e.country) || (!e.country && AQUI.test(e.name)) ? 0 : e.country === 'FR' ? 1 : EUROPA.includes(e.country) ? 2 : 9);
 /**
  * Papel (Sergi, 24/12/2026): nada de fuera de Europa y primero lo más cercano. Los propios van siempre.

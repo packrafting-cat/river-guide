@@ -1,0 +1,41 @@
+@font-face { font-family: "Open Sans"; font-weight: 400; src: url(/vendor/open-sans/open-sans-400.ttf); }
+@font-face { font-family: "Open Sans"; font-weight: 700; src: url(/vendor/open-sans/open-sans-700.ttf); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { font: 16px/1.5 system-ui, sans-serif; margin: 0; background: #f4f6f7; color: #1d2b33; }
+header { background: #0d4f6c; color: #fff; padding: 8px 16px; display: flex; gap: 8px 16px; align-items: center; flex-wrap: wrap; }
+h1 { font-size: 16px; margin: 0; }
+#estado { font-size: 13px; color: #cfe8f2; margin-left: auto; }
+main { max-width: 1180px; margin: 0 auto; padding: 0 16px 48px; }
+button, select, input, textarea { font: inherit; color: inherit; }
+button { border: 0; border-radius: 8px; min-height: 44px; padding: 8px 16px; background: #e3ebef; cursor: pointer; }
+button.go { background: #0d6f6a; color: #fff; font-weight: 600; } button:disabled { opacity: .55; cursor: wait; }
+:focus-visible { outline: 3px solid #19a7a0; outline-offset: 2px; }
+input:not([type=checkbox], [type=range]), textarea, select { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid #8a9ca7; border-radius: 8px; background: #fff; }
+label { display: block; font-weight: 600; font-size: 14px; } label textarea, label select, label input { display: block; margin-top: 4px; font-weight: 400; font-size: 16px; } small, .nota { font-size: 13px; font-weight: 400; color: #52626d; }
+.nota { margin: 8px 0 0; } .nota:empty { display: none; } .mal { color: #a32a1d; font-weight: 600; }
+
+.seg { display: flex; flex-wrap: wrap; gap: 4px; } .seg button { padding: 4px 12px; font-size: 14px; background: #eef2f4; color: #40515c; } .seg [aria-pressed=true] { background: #d3ebe8; color: #0a4f4b; font-weight: 600; }
+header .seg button { background: #ffffff1f; color: #fff; } header .seg [aria-pressed=true] { background: #fff; color: #0d4f6c; }
+
+/* Los meses: una tira que se desliza en el móvil. El estado va con signo, no solo con color. */
+#meses { display: flex; gap: 4px; overflow-x: auto; padding: 8px 0; position: sticky; top: 0; z-index: 2; background: #f4f6f7; }
+#meses button { flex: 1 0 auto; min-width: 56px; padding: 4px 8px; font-size: 14px; line-height: 1.3; background: none; color: #40515c; } #meses button b { display: block; font-size: 12px; font-weight: 400; color: #52626d; }
+#meses .lista b { color: #1b6b3c; font-weight: 600; } #meses [aria-current] { background: #fff; color: #1d2b33; font-weight: 600; box-shadow: inset 0 -3px #0d6f6a; }
+
+.cols { display: grid; gap: 16px 32px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 800px) { .cols { grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr); align-items: start; } .hoja { max-width: calc((100dvh - 150px) * .707); min-width: 420px; justify-self: center; width: 100%; } }
+#vista { background: #fff; box-shadow: 0 1px 4px #0b223033; line-height: 0; user-select: none; -webkit-user-select: none; } #vista svg { width: 100%; height: auto; }
+#vista [data-i] { cursor: pointer; } #vista svg [data-i].foto { cursor: grab; touch-action: none; } #vista [data-i].foto:active { cursor: grabbing; }
+.panel { display: grid; gap: 16px; } .panel > p { margin: 0; }
+.faltas { font-size: 14px; padding: 8px 12px; border-radius: 8px; background: #fdf3d8; color: #6b4a00; } .faltas.bien { background: #dff1e5; color: #1b5a34; }
+#huecos { display: grid; gap: 8px; } .hueco { display: grid; grid-template-columns: 64px minmax(0, 1fr) 44px; gap: 4px 12px; align-items: center; padding: 8px; border-radius: 8px; background: #fff; border: 2px solid transparent; } .hueco.sel { border-color: #0d6f6a; }
+.hueco .mini { width: 64px; height: 48px; padding: 0; min-height: 0; overflow: hidden; background: #dfe6ea; font-size: 13px; } .hueco img { display: block; width: 100%; height: 100%; object-fit: cover; } .hueco p { margin: 0; font-size: 13px; color: #52626d; } .hueco input { width: 100%; height: 28px; margin: 0; accent-color: #0d6f6a; } .hueco .fuera { padding: 0; background: none; color: #52626d; font-size: 20px; }
+.ancho { width: 100%; } .check { font-weight: 400; font-size: 16px; padding-left: 28px; } .check input { float: left; width: 18px; height: 18px; margin: 3px 0 0 -28px; accent-color: #0d6f6a; } .check small { display: block; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; } .acts button { flex: 1 1 auto; }
+
+dialog { width: min(920px, 100vw); max-width: none; height: min(860px, 100dvh); max-height: none; margin: auto; padding: 0 16px 16px; border: 0; border-radius: 12px; color: inherit; } dialog::backdrop { background: #0b2230b3; }
+.d-top { display: flex; align-items: center; justify-content: space-between; } h2 { font-size: 16px; margin: 0; } #cerrar { width: 44px; padding: 0; margin-right: -12px; font-size: 24px; background: none; }
+#abrir { display: grid; gap: 8px; } #rejilla { display: grid; gap: 4px; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); margin-top: 8px; }
+#rejilla button { position: relative; padding: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; background: #dfe6ea; } #rejilla img { display: block; width: 100%; height: 100%; object-fit: cover; } #rejilla span { position: absolute; left: 4px; bottom: 4px; padding: 0 6px; border-radius: 4px; background: #0b2230d9; color: #fff; font-size: 11px; line-height: 18px; }
+@media (min-width: 700px) { #rejilla { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); } }
