@@ -1,3 +1,4 @@
+import { dataNote } from './aviso-datos.js?v=1';
 import { mountCommunityNotices } from './community-notices.js?v=1';
 // Descensos de la ficha de un tramo: añade a la lista los aportados por la comunidad (ya revisados) y
 // abre el formulario «Añadir un descenso» (el de js/descenso-form.js).
@@ -58,6 +59,7 @@ function openForm(d) {
       <p class="cm-sub">Se publicará en la ficha cuando lo revisemos. Pon solo nombres de personas que estén de acuerdo en aparecer.</p>
       <input name="web" class="cm-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="cm-msg" role="alert"></p>
+      ${dataNote()}
       <div class="cm-actions"><button type="submit" class="btn primary">Enviar el descenso</button></div>
     </form>`;
   document.body.appendChild(dlg);

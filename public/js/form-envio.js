@@ -1,5 +1,6 @@
 // «Tus datos» y errores del formulario en /proponer/ y /editar/.
 // El nombre y el email solo se recuerdan si se marca la casilla, y solo en este navegador (rg-autor).
+import { dataNote } from '/js/aviso-datos.js?v=1';
 import { getMe } from '/js/me.js?v=1';
 
 const KEY = 'rg-autor';
@@ -15,7 +16,8 @@ export function contactHtml(nameLabel, contact = {}, editing = false) {
         <label>${nameLabel}<input id="cname" maxlength="80" autocomplete="name" value="${esc(name)}"></label>
         <label>Email (opcional, solo para dudas; no se publica)<input id="cmail" type="email" maxlength="120" autocomplete="email" value="${esc(email)}"></label>
       </div>
-      <label class="pp-check"><input type="checkbox" id="cremember"${saved.name || saved.email ? ' checked' : ''}> <span>Recordar mi nombre y mi email en este navegador para la próxima vez.</span></label>`;
+      <label class="pp-check"><input type="checkbox" id="cremember"${saved.name || saved.email ? ' checked' : ''}> <span>Recordar mi nombre y mi email en este navegador para la próxima vez.</span></label>
+      ${dataNote()}`;
 }
 /** Sin nombre todavía: el del compañero que se eligió en /mi/. Desmarcar la casilla borra lo recordado en el acto. */
 export async function mountContact(root) {

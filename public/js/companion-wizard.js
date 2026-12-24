@@ -1,3 +1,4 @@
+import { dataNote } from './aviso-datos.js?v=1';
 import { mountCommunityNotices } from './community-notices.js?v=1';
 // Asistente «Completa tu ficha»: guía en 4 pasos para que un compañero (o alguien del equipo) proponga
 // su presentación y sus redes. Se envía como propuesta «profile» a /api/community/companion-proposal y se
@@ -50,6 +51,7 @@ export function profileWizard(person) {
       <label class="cp-confirm"><input type="checkbox" name="permission"${st.permission ? ' checked' : ''}> ${st.who === 'self' ? 'Acepto que esta presentación y estos enlaces salgan en mi ficha pública.' : `${esc(fn)} está de acuerdo con que estos datos salgan en su ficha pública.`}</label>
       <label>Tu nombre o alias (opcional)<input name="name" maxlength="80" autocomplete="name" value="${esc(st.name)}"></label>
       <label>Tu email (opcional, solo para aclarar dudas; no se publica)<input name="email" type="email" maxlength="120" autocomplete="email" value="${esc(st.email)}"></label>
+      ${dataNote('ficha')}
       <input class="cp-honeypot" name="web_hp" tabindex="-1" aria-hidden="true" autocomplete="off">`;
   };
 

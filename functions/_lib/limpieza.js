@@ -1,0 +1,28 @@
+/**
+ * Limpieza de datos personales con plazo. La lanza POST /api/mensajes/enviar (mensajes-programados.yml, cada 15 minutos);
+ * aquí se hace como mucho una vez cada 6 horas. /privacidad/ dice estos plazos: si cambian, se cambian los dos.
+ */
+import { ensureActivity } from './activity.js';
+
+const HOUR = 3600e3, EVERY = 6 * HOUR;
+/** Se borra medio día antes de la semana prometida, para que el rato entre limpiezas no la pase. */
+const IP_AGE = 6.5 * 24 * HOUR;
+/** Tablas con la huella de la IP en «ip» y la fecha de envío en «created». */
+export const IP_TABLES = ['ratings', 'votes', 'corrections', 'companion_proposals', 'descents', 'cover_proposals', 'hazards'];
+
+/** → true si ha tocado limpiar. Un fallo en una tabla no deja las demás sin limpiar. */
+export async function sweep(db, now = Date.now()) {
+  await db.prepare('CREATE TABLE IF NOT EXISTS limpieza (id INTEGER PRIMARY KEY CHECK (id = 1), at INTEGER NOT NULL)').run();
+  const turn = await db.prepare('INSERT INTO limpieza (id, at) VALUES (1, ?1) ON CONFLICT(id) DO UPDATE SET at = ?1 WHERE at <= ?2').bind(now, now - EVERY).run();
+  if (!turn.meta.changes) return false;
+  await ensureActivity(db);
+  const { results } = await db.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all();
+  const has = new Set(results.map((x) => x.name)), old = new Date(now - IP_AGE).toISOString();
+  const run = (table, q, ...v) => (has.has(table) ? db.prepare(q).bind(...v).run().catch((e) => console.error(`limpieza ${table}:`, e?.message)) : null);
+  for (const t of IP_TABLES) await run(t, `UPDATE ${t} SET ip = '' WHERE ip <> '' AND created < ?`, old);
+  await run('proposals', 'UPDATE proposals SET iph = NULL WHERE iph IS NOT NULL AND created < ?', old);
+  await run('ai_use', 'DELETE FROM ai_use WHERE ts < ?', now - 24 * HOUR);
+  // Lo contado sin haberlo activado (hasta el 24/12/2026 se contaba por defecto).
+  for (const t of ['act_views', 'act_days']) await run(t, `DELETE FROM ${t} WHERE uid NOT IN (SELECT uid FROM act_people WHERE off = 0)`);
+  return true;
+}

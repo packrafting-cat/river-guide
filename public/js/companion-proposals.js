@@ -1,3 +1,4 @@
+import { dataNote } from './aviso-datos.js?v=1';
 import { mountCommunityNotices } from './community-notices.js?v=1';
 import { cid, favorites, wishlist } from './comunidad.js?v=6';
 const esc = v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[x]);
@@ -15,6 +16,7 @@ export function proposeCompanion(person, initial='avatar') {
   <label>Tu nombre o alias (opcional)<input name="name" maxlength="80" autocomplete="name"></label>
   <label>Tu email (opcional, solo para aclarar la propuesta)<input name="email" type="email" maxlength="120" autocomplete="email"></label>
   <input class="cp-honeypot" name="web" tabindex="-1" aria-hidden="true" autocomplete="off">
+  ${dataNote('ficha')}
   <button type="submit" class="btn cp-proposal-submit">Enviar propuesta</button><p class="cp-proposal-msg" role="status"></p></form>`;
   document.body.appendChild(d);d.addEventListener('close',()=>d.remove());d.showModal();
   const f=d.querySelector('#cp-proposal-form'),fields=f.elements;
@@ -47,6 +49,7 @@ export function publishLists(person) {
     <label class="cp-confirm"><input type="checkbox" name="go"${go.length ? ' checked' : ' disabled'}> <span><span>📌 Ríos donde quiero ir</span> <small>(${go.length})</small></span></label>
     <label class="cp-confirm"><input type="checkbox" name="permission" required> <span>Soy esta persona y acepto que estas listas salgan en mi ficha pública.</span></label>
     <input class="cp-honeypot" name="web" tabindex="-1" aria-hidden="true" autocomplete="off">
+    ${dataNote('ficha')}
     <button type="submit" class="btn cp-proposal-submit">Enviar para revisar</button><p class="cp-proposal-msg" role="status"></p></form>`;
   document.body.appendChild(d); d.addEventListener('close', () => d.remove()); d.showModal();
   const f = d.querySelector('[data-lists]'), x = f.elements;

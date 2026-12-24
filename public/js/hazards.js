@@ -1,4 +1,5 @@
 // Avisos de peligro: se ven en la ficha en cuanto se envían, como «sin confirmar», y el equipo los revisa después.
+import { dataNote } from './aviso-datos.js?v=1';
 import { creditHtml, mountCredit, readCredit } from './credits.js?v=1';
 import { mountCommunityNotices } from './community-notices.js?v=1';
 
@@ -35,6 +36,7 @@ export function hazardDialog(d, cid, onSent) {
       <input name="web" class="cm-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="cm-sub">Se publicará al momento como «sin confirmar» y lo revisaremos después. No pongas datos personales.</p>
       <p class="cm-msg" role="alert"></p>
+      ${dataNote()}
       <div class="cm-actions"><button type="submit" class="btn primary">Publicar el aviso</button></div>
     </form>`;
   document.body.appendChild(dlg);

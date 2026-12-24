@@ -13,6 +13,7 @@ import { gradeClass } from '../public/js/config.js';
 import { compareSections } from './river-order.mjs';
 import { TITLE as DR_TITLE, LEAD as DR_LEAD, DESC as DR_DESC, dropsBody } from './drops-page.mjs';
 import { TITLE as PRV_TITLE, LEAD as PRV_LEAD, DESC as PRV_DESC, privacyMain } from './privacy-page.mjs';
+import { LEGAL_DESC, LEGAL_LEAD, LEGAL_TITLE, legalMain } from './legal-page.mjs';
 import { countRivers, countryList } from '../public/js/places.js';
 import { buildCompanionPages } from './companion-pages.mjs';
 import { toIcs, expeditionEvents, FEED } from '../public/js/calendar-export.js';
@@ -772,17 +773,19 @@ export async function participatePage(publicDir, site) {
   }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=5">\n</head>');
 }
 
-export async function privacyPage(publicDir, site) {
-  const t = await template(publicDir, 'privacidad');
-  return meta(t.head, { title: `${PRV_TITLE} · The River Guide by Packrafting.cat`, desc: PRV_DESC, url: `${site}/privacidad/` }) + `<section class="hero-guide hero-index">
+const textPage = async (publicDir, site, { slug, title, lead, desc, main }) => {
+  const t = await template(publicDir, slug);
+  return meta(t.head, { title: `${title} · The River Guide by Packrafting.cat`, desc, url: `${site}/${slug}/` }) + `<section class="hero-guide hero-index">
     <div class="wrap">
       <p class="eyebrow">The River Guide by Packrafting.cat</p>
-      <h1>${PRV_TITLE}</h1>
-      <p class="lead">${PRV_LEAD}</p>
+      <h1>${title}</h1>
+      <p class="lead">${lead}</p>
     </div>
   </section>
-  ${privacyMain()}${t.foot}`;
-}
+  ${main}${t.foot}`;
+};
+export const privacyPage = (publicDir, site) => textPage(publicDir, site, { slug: 'privacidad', title: PRV_TITLE, lead: PRV_LEAD, desc: PRV_DESC, main: privacyMain() });
+export const legalPage = (publicDir, site) => textPage(publicDir, site, { slug: 'aviso-legal', title: LEGAL_TITLE, lead: LEGAL_LEAD, desc: LEGAL_DESC, main: legalMain() });
 
 let publicDirG = 'public';
 export async function buildIndexPages(sections, { publicDir, site, writeIfChanged, imported = [] }) {
@@ -816,6 +819,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'participa', 'index.html'), await participatePage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'reto', 'index.html'), await challengePage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'privacidad', 'index.html'), await privacyPage(publicDir, site))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'aviso-legal', 'index.html'), await legalPage(publicDir, site))) n++;
   const tAj = await template(publicDir, 'ajustes');
   if (await writeIfChanged(path.join(publicDir, 'ajustes', 'index.html'), withPic(shellPage(tAj, site, {
     path: 'ajustes', title: 'Ajustes', desc: 'Tus preferencias en The River Guide: mapa, fichas, unidades, tema, avisos y datos.',

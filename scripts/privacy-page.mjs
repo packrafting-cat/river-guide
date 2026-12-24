@@ -2,8 +2,10 @@
  * /privacidad/: qué datos trata la guía. Tiene que decir lo que hace el código: si se guarda algo nuevo, se cambia aquí
  * y se pone la fecha. Cada texto va entero en su etiqueta, sin negritas dentro, para que se traduzca (i18n/privacidad.mjs).
  */
-export const UPDATED = '23/12/2026';
-const MAIL = '<a href="mailto:info@packrafting.cat">info@packrafting.cat</a>';
+import { OWNER, ownerHtml } from './legal-page.mjs';
+
+export const UPDATED = '24/12/2026';
+const MAIL = `<a href="mailto:${OWNER.mail}">${OWNER.mail}</a>`;
 
 export const SECTIONS = [
   ['Lo esencial', [
@@ -23,7 +25,7 @@ export const SECTIONS = [
     'Si activas los avisos, la dirección técnica que da tu navegador para enviártelos y qué tramos sigues. Se borra al desactivarlos o cuando deja de funcionar.',
     'Los avisos personales de la campana, como los de un tramo que sigues o una aportación aceptada. Los guardamos tres meses, unidos a tu cuenta si has entrado con ella.',
     'Si dictas una ruta o pides ayuda a la IA, el audio y el texto se procesan en Cloudflare para rellenar el formulario. El audio no se guarda.',
-    'Cuántas veces se abre cada ficha y desde qué web o app llegan las visitas (por ejemplo, Instagram o Google), sin guardar quién lo hace si no has entrado en tu cuenta, y estadísticas de visitas de Cloudflare sin cookies.',
+    'Cuántas veces se abre cada ficha y desde qué web o app llegan las visitas (por ejemplo, Instagram o Google), sin guardar quién lo hace, salvo que actives «Contar mi actividad» en tu cuenta, y estadísticas de visitas de Cloudflare sin cookies.',
   ]],
   ['Si tienes una cuenta', [
     'Guardamos tu nombre o alias, la clave pública de cada dispositivo y qué aportaciones son tuyas. Tu huella o tu cara nunca salen de tu dispositivo, y no hay contraseña.',
@@ -31,7 +33,7 @@ export const SECTIONS = [
     'El email de recuperación es opcional. Se guarda cifrado y solo se usa para confirmar la dirección y para que recuperes la cuenta.',
     'Guardamos qué notificaciones de la campana has leído, para que no te salgan otra vez en tus otros dispositivos.',
     'Tus gotas solo las ves tú y el equipo de la guía. Tus insignias salen junto a tu nombre donde elegiste aparecer en los agradecimientos.',
-    'Con la sesión abierta, guardamos qué tramos distintos consultas y qué días entras, para tus insignias de actividad. No enseñamos a nadie qué has consultado. Puedes desactivarlo en «Mi guía», y entonces lo borramos.',
+    'Si activas «Contar mi actividad» en «Mi guía», guardamos qué tramos distintos consultas y qué días entras, para tus insignias. No enseñamos a nadie qué has consultado. Si lo desactivas, lo borramos.',
     'Solo sales en el top de los más activos si lo pides. Se ven tu nombre o alias y cuántos ríos, tramos y días llevas en el año.',
     'Si activas las notificaciones push con tu cuenta, guardamos que ya te hemos dado las gotas y una huella cifrada de ese dispositivo, para no darlas dos veces.',
     'Si canjeas gotas por un regalo, guardamos qué pediste y un código. No guardamos tu dirección: si pides que te lo enviemos, la usamos solo para eso.',
@@ -72,7 +74,7 @@ export const TITLE = 'Privacidad', LEAD = 'Qué datos guarda The River Guide, pa
 export const privacyMain = () => `<main class="wrap idx prv">
     <p class="muted"><span>Última actualización:</span> <span>${UPDATED}</span></p>
     ${SECTIONS.map(([h, items]) => `<section class="sect"><h2>${h}</h2><ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul></section>`).join('\n    ')}
-    <section class="sect"><h2>Quién es responsable</h2><p>ASOCIACIÓN PACKRAFTING CAT · NIF G24741274 · RNA 632266</p><p><span>Para cualquier cosa sobre tus datos:</span> ${MAIL}</p>
+    <section class="sect"><h2>Quién es responsable</h2>${ownerHtml(OWNER, false)}<p><span>Para cualquier cosa sobre tus datos:</span> ${MAIL}</p>
       <p><a href="https://www.aepd.es" target="_blank" rel="noopener">Agencia Española de Protección de Datos</a></p></section>
   </main>
 

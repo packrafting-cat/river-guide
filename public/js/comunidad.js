@@ -1,3 +1,4 @@
+import { dataNote } from './aviso-datos.js?v=1';
 import { creditHtml, mountCredit, readCredit, mountCredits } from './credits.js?v=1';
 import { mountKnow } from './conocen.js?v=1';
 import { mountHazards, hazardDialog } from './hazards.js?v=1';
@@ -89,6 +90,7 @@ export function communityBlock(d, { heading = 'h3' } = {}) {
       <textarea name="text" rows="3" maxlength="1000" placeholder="Comentario opcional: nivel de agua, fecha, consejos… (se publica cuando lo revisemos)"></textarea>
       <input name="name" maxlength="60" placeholder="Tu nombre o alias (opcional)">
       <input name="web" class="cm-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      ${dataNote()}
       <button type="submit" class="btn primary">Enviar valoración</button>
       <p class="cm-msg" role="status"></p>
     </form>
@@ -131,6 +133,7 @@ function correctionDialog(d) {
       <label>Tu email (opcional, solo para preguntarte detalles; no se publica)<input name="email" type="email" maxlength="120" autocomplete="email"></label>
       ${creditHtml()}
       <input name="web" class="cm-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      ${dataNote()}
       <div class="cm-actions"><button type="submit" class="btn primary">Enviar</button></div>
       <p class="cm-msg" role="status"></p>
     </form>`);

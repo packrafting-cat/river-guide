@@ -1,4 +1,5 @@
 // Página de invitados de una compra conjunta: /compra/#<enlace>. El enlace va tras la almohadilla para que no quede en registros.
+import { dataNote } from '/js/aviso-datos.js?v=1';
 import { DONATE, PAYMENTS, PICKUP, STATUS, STEPS, euros, longDay, percent, plainEuros } from '/js/compra-textos.js?v=5';
 import { face } from '/js/compra-cara.js?v=4';
 import { FOUND, lookUp } from '/js/compra-producto.js?v=2';
@@ -36,7 +37,7 @@ const who = (d) => (d.buy.open ? `<section class="bc-card"><h2>¿Quién eres?</h
   <p>Elige tu nombre para ver los pedidos y añadir el tuyo. Este móvil u ordenador lo recordará.</p>
   ${d.people.length ? `<div class="bc-names">${d.people.map((p) => `<button type="button" class="btn" data-me="${p.id}"${p.taken ? ' disabled' : ''}><span>${esc(p.name)}${p.taken ? '<small>Ya elegido</small>' : ''}</span></button>`).join('')}</div>` : ''}
   <details${d.people.length ? '' : ' open'}><summary>No estoy en la lista, o mi nombre ya está elegido</summary>
-    <form id="ask"><label>Tu nombre y apellido<input name="name" maxlength="60" autocomplete="name" required></label><button class="btn primary">Pedir acceso</button></form></details></section>`
+    <form id="ask"><label>Tu nombre y apellido<input name="name" maxlength="60" autocomplete="name" required></label>${dataNote('compra')}<button class="btn primary">Pedir acceso</button></form></details></section>`
   : '<section class="bc-card"><h2>Esta compra ya no admite más gente</h2><p>Si ya habías pedido algo, abre el enlace en el mismo móvil u ordenador que usaste entonces.</p></section>');
 
 /** Se abre en otra pestaña: lo que ya se ha escrito sigue aquí. */

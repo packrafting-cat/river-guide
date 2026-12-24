@@ -38,11 +38,16 @@ async function setup() {
     const r = await fn({ env, params: { path: path.split('/').filter(Boolean) }, request: new Request(`${SITE}/api/x/${path}`, { method, headers: { origin: SITE, 'user-agent': 'Firefox', ...(as ? { cookie: cookies[as] } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) }) });
     return { s: r.status, j: await r.json() };
   };
-  return { env, sql, go };
+  /** Contar es voluntario: sin esto no se apunta nada. */
+  const count = async (...uids) => { for (const u of uids) await go(actividad, '', u, 'PUT', { on: true, show: false }); };
+  return { env, sql, go, count };
 }
 
 test('se cuentan tramos y ríos distintos, solo con cuenta y de tramos que existen', async () => {
-  const { env, sql, go } = await setup();
+  const { env, sql, go, count } = await setup();
+  await go(stats, 'hit', 'ana', 'POST', { id: 'a1', via: 'ficha' }); await go(mensajes, 'mios', 'ana', 'POST', {});
+  assert.deepEqual((await activityOf(env.DB, ['ana'])).ana, { rios: 0, tramos: 0, dias: 0 }, 'por defecto no se cuenta');
+  sql.exec("DELETE FROM tramo_views"); await count('ana');
   for (const [id, as] of [['a1', 'ana'], ['a1', 'ana'], ['a2', 'ana'], ['rm-7', 'ana'], ['inventado', 'ana'], ['a1', null]]) assert.equal((await go(stats, 'hit', as, 'POST', { id, via: 'ficha' })).s, 200);
   await go(mensajes, 'mios', 'ana', 'POST', {}); await go(mensajes, 'mios', 'ana', 'POST', {});
   assert.deepEqual((await activityOf(env.DB, ['ana'])).ana, { rios: 2, tramos: 3, dias: 1 });
@@ -53,7 +58,7 @@ test('se cuentan tramos y ríos distintos, solo con cuenta y de tramos que exist
   assert.equal((await activityOf(env.DB, ['ana'])).ana.tramos, 3);
 });
 test('tope diario e insignias por niveles, sin gotas', async () => {
-  const { env } = await setup();
+  const { env, count } = await setup(); await count('ana');
   for (let i = 0; i < DAY_CAP + 5; i++) await seenSection(env.DB, 'ana', `t${i}`, async () => `Río ${i % 12}`, '2027-01-01');
   for (let i = 1; i <= 9; i++) await seenDay(env.DB, 'ana', `2027-01-0${i}`);
   const rows = (await awardsOf(env.DB, ['u:ana']))['u:ana'], b = Object.fromEntries(badgesOf(rows, (await badgeExtras(env.DB, ['u:ana']))['u:ana']).map((x) => [x.id, [x.level, x.n, x.next]]));
@@ -61,7 +66,9 @@ test('tope diario e insignias por niveles, sin gotas', async () => {
   assert.equal(balance(rows).total, 0);
 });
 test('top: solo quien acepta, con tres personas como mínimo, y sin quien administra', async () => {
-  const { env, go } = await setup(), d = today();
+  const { env, go, count } = await setup(), d = today();
+  assert.deepEqual((await go(actividad, '', 'ana')).j, { on: false, public: false, owner: false, name: 'ana' });
+  await count('ana', 'leo', 'mar', 'jefe');
   for (const [u, n] of [['ana', 3], ['leo', 3], ['mar', 1], ['jefe', 9]]) for (let i = 0; i < n; i++) await seenSection(env.DB, u, `t${i}`, async () => `R${i}`, d);
   assert.equal((await go(actividad, '', null)).s, 401);
   assert.deepEqual((await go(actividad, '', 'ana')).j, { on: true, public: false, owner: false, name: 'ana' });
@@ -88,7 +95,7 @@ test('push: 20 gotas una vez por cuenta y por dispositivo; nada sin cuenta ni a 
   assert.deepEqual([await total('ana'), await total('leo'), await total('jefe')], [20, 20, 0]);
   await go(push, 'unsubscribe', 'ana', 'POST', { endpoint: 'https://push.example/1' }); assert.equal(await total('ana'), 20, 'no se quitan al desactivar');
   assert.equal((await commonRiver(env.DB)).total, 0);
-  await seenDay(env.DB, 'ana'); await deleteAccount(env.DB, 'ana');
+  await go(actividad, '', 'ana', 'PUT', { on: true, show: false }); await seenDay(env.DB, 'ana'); await deleteAccount(env.DB, 'ana');
   for (const t of ['push_gotas', 'act_days', 'act_views', 'act_people']) assert.equal(sql.prepare(`SELECT COUNT(*) AS n FROM ${t} WHERE uid = 'ana'`).get().n, 0, t);
 });
 test('las gotas de los push no alargan la caducidad', () => {

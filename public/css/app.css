@@ -904,3 +904,7 @@ a.cm-btn { text-decoration: none; }
 :root[data-theme=dark] .st-table :is(th, td) { border-color: var(--line); }
 
 .rm-ban { font-size: 14px; line-height: 1.4; }
+
+/* Resumen de privacidad de los formularios (js/aviso-datos.js) */
+.data-note { margin: 8px 0; font-size: 13px; line-height: 1.4; font-weight: 400; color: var(--muted); }
+.data-note a { color: inherit; text-decoration: underline; }

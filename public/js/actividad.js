@@ -17,7 +17,7 @@ export async function mountActivityTop(el) {
 export async function mountActivity(el, note = '') {
   const d = await get('/api/actividad');
   if (!d) { el.remove(); return; }
-  el.innerHTML = `<h2>📊 Tu actividad</h2><p>Contamos qué tramos distintos consultas y qué días entras en la guía, para tus insignias. No da gotas, y no enseñamos a nadie qué has consultado.</p>
+  el.innerHTML = `<h2>📊 Tu actividad</h2><p>Si lo activas, contamos qué tramos distintos consultas y qué días entras en la guía, para tus insignias. No da gotas, y no enseñamos a nadie qué has consultado.</p>
     <div class="pd-topics"><label><input type="checkbox" name="on"${d.on ? ' checked' : ''}> <span>Contar mi actividad</span></label>
     ${d.owner ? '' : `<label><input type="checkbox" name="show"${d.public ? ' checked' : ''}${d.on ? '' : ' disabled'}> <span>Salir en el top de los más activos</span></label>`}</div>
     ${d.owner ? '<p class="muted">Quien administra la guía no compite.</p>' : `<p class="muted"><span>En el top se verán tus cifras y tu nombre en la guía:</span> <b translate="no">${esc(d.name)}</b></p>`}

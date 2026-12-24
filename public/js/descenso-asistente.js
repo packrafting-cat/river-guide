@@ -1,4 +1,5 @@
 // /proponer/ → «Añadir un descenso»: primero el río y el tramo (tienen que estar en la guía) y después el formulario.
+import { dataNote } from './aviso-datos.js?v=1';
 import { loadIndex, riverKey, riverNames, searchRivers, isRm, sectionHref } from './tramo-existente.js?v=5';
 import { rmTag } from './ruta-asistente.js?v=11';
 import { countryLabel } from './paises.js';
@@ -61,6 +62,7 @@ export async function descentScreen(root, { sid = '', onExit, onNew }) {
       ${creditHtml()}
       <p class="pp-note">Se publicará en la ficha cuando lo revisemos. Pon solo nombres de personas que estén de acuerdo en aparecer.</p>
       <p class="pp-msg err" role="alert" hidden></p>
+      ${dataNote()}
       <div class="pp-wiz-nav"><button type="button" class="pp-btn alt" data-back>Atrás</button><span class="grow"></span><button type="button" class="pp-btn" data-send>Enviar el descenso</button></div></section>`;
     const f = mountDescentForm(root.querySelector('[data-ds]'), { sid: s.id, onChange: () => { err.hidden = true; } });
     mountCredit(root);

@@ -27,7 +27,7 @@
  *
  * Privacidad: no se guardan IP ni datos de navegador. «cid» es un identificador aleatorio del
  * navegador (se guarda resumido con SHA-256) para que cada uno vote una vez; la IP solo se usa
- * resumida para limitar abusos y se borra a los 7 días. El email de una corrección es opcional y
+ * resumida para limitar abusos y se borra antes de 7 días (_lib/limpieza.js). El email de una corrección es opcional y
  * solo lo ve el administrador.
  */
 import { noticePreference, notifyCommunityAccepted } from '../../_lib/community-notices.js';
@@ -529,10 +529,6 @@ export async function onRequest({ request, env, params }) {
   const route = (params.path || []).join('/');
   const m = request.method;
   try {
-    if (Math.random() < 0.02) { // /privacidad/ dice este plazo
-      const old = new Date(Date.now() - 7 * 864e5).toISOString();
-      await db.batch(['ratings', 'votes', 'corrections', 'companion_proposals', 'descents', 'cover_proposals', 'hazards'].map((t) => db.prepare(`UPDATE ${t} SET ip = '' WHERE created < ? AND ip <> ''`).bind(old)));
-    }
     if(m==='GET'&&route==='covers')return listCovers(db);
     if(m==='POST'&&route==='cover-proposal')return addCover(request,env,db);
     const cover=route.match(/^cover-photo\/(\d+)$/);

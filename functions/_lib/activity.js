@@ -2,7 +2,8 @@
  * Uso de la guía con cuenta: insignias Rastreador, Lector y Habitual, el top de los más activos y las gotas por activar los push.
  *
  * act_views: cada tramo abierto, una vez al año por cuenta (repetir la ficha no suma). act_days: días en que se ha entrado.
- * act_people: «off» no cuenta nada (y borra lo contado); «public» sale en el top. Sin fila: se cuenta y no sale en el top.
+ * act_people: solo se cuenta a quien lo ha activado (off = 0); «public» sale en el top. Sin fila: no se cuenta nada.
+ * Desactivarlo borra lo contado.
  * La lista de tramos de una persona no la devuelve ninguna ruta, tampoco en administración. Sin cuenta no se guarda nada aquí.
  * La actividad no da gotas.
  */
@@ -32,7 +33,7 @@ export const activityOnDelete = ['act_views', 'act_days', 'act_people', 'push_go
 
 /** Día en España, AAAA-MM-DD. */
 export const today = (d = new Date()) => d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
-const ON = 'NOT EXISTS (SELECT 1 FROM act_people WHERE uid = ?1 AND off = 1)';
+const ON = 'EXISTS (SELECT 1 FROM act_people WHERE uid = ?1 AND off = 0)';
 
 export async function seenDay(db, uid, day = today()) {
   await ensureActivity(db);
@@ -70,7 +71,7 @@ export async function activityOf(db, uids) {
 export async function settingsOf(db, uid) {
   await ensureActivity(db);
   const r = await db.prepare('SELECT off, public FROM act_people WHERE uid = ?').bind(uid).first();
-  return { on: !r?.off, public: !!r?.public };
+  return { on: r?.off === 0, public: !!r?.public };
 }
 /** Dejar de contar borra lo contado y quita del top. */
 export async function saveSettings(db, uid, { on, show }) {
