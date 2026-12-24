@@ -953,7 +953,7 @@ async function select(id, { fly = true, first = false } = {}) {
     body.querySelector('[data-hero-img]')?.addEventListener('error', (ev) => { ev.target.closest('.hero-wrap')?.replaceWith(Object.assign(document.createElement('div'), { innerHTML: heroPlaceholder() }).firstElementChild); }, { once: true });
     body.querySelector('[data-gallery]')?.addEventListener('click', () => openGallery(galleryItems(d), 0, { albums: d.albums || [] }));
     bindCommunity(body, d);
-    import('./descensos.js?v=6').then((m) => m.mountCardDescents(body, d)).catch(() => {});
+    import('./descensos.js?v=7').then((m) => m.mountCardDescents(body, d)).catch(() => {});
     const more = body.querySelector('.flow-more'), openFlow = () => { if (more.open) { more.removeEventListener('toggle', openFlow); mountFlow(more.querySelector('[data-flow-live]'), d); } };
     if (more) { more.addEventListener('toggle', openFlow); openFlow(); }
     mountFlowStatus(body.querySelector('[data-flow-status]'), d);

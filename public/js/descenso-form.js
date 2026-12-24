@@ -71,7 +71,8 @@ export function mountDescentForm(root, { sid = null, value = {}, optional = fals
       <small>Tiempo en el río, con paradas y porteos y sin la lanzadera.</small>
       <div class="ds-chips" role="group" aria-label="Embarcación">${Object.entries(CRAFT).map(([k, t]) => `<button type="button" data-craft="${k}" aria-pressed="${(value.craft || []).includes(k)}">${t}</button>`).join('')}</div></fieldset>
     <label class="ds-f"><span>Notas del descenso (opcional)</span><textarea rows="3" maxlength="1500" data-d="notes" placeholder="Cómo fue, qué ambiente había, qué recomendarías…">${esc(value.notes || '')}</textarea></label>
-    <label class="ds-f"><span>Fotos y vídeos (opcional)</span><textarea rows="2" maxlength="5000" data-d="albums" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="Un enlace por línea: Google Fotos, YouTube, Instagram…">${esc(value.albums || '')}</textarea></label>
+    <div class="ds-f"><span class="ds-t">Fotos (opcional)</span><div data-fotos></div></div>
+    <details class="ds-url"${value.albums ? ' open' : ''}><summary>¿Tienes un álbum o un vídeo? Pega el enlace</summary><textarea rows="2" aria-label="Enlaces a álbumes o vídeos" maxlength="5000" data-d="albums" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="Un enlace por línea: Google Fotos, YouTube, Instagram…">${esc(value.albums || '')}</textarea></details>
   </div>`;
   const $ = (s) => root.querySelector(s), d = (k) => $(`[data-d="${k}"]`);
   const crewIn = $(`#ds-crew-${n}`), sug = $('[data-sug]'), hist = $('[data-hist]'), warn = $('[data-warn]');
@@ -211,7 +212,15 @@ export function mountDescentForm(root, { sid = null, value = {}, optional = fals
   });
   showMode(); lookup();
 
+  // ---------- Fotos: se eligen aquí y se suben después de enviar el descenso.
+  const caja = $('[data-fotos]');
+  let subida = null;
+  if (!document.querySelector('link[data-fotos-css]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/css/fotos.css?v=5'; l.dataset.fotosCss = ''; document.head.append(l); }
+  import('./fotos.js?v=6').then((m) => { subida = m.montarSubida(caja, { enForm: true }); }).catch(() => { caja.innerHTML = '<p>Ahora no se pueden subir fotos.</p>'; });
+
   return {
+    /** Sube las fotos elegidas. ctx: a qué van · donde: el hueco de la pantalla de «¡Gracias!», donde se ve cómo va · firma: el nombre con el que salen, o '' si no quiere salir. */
+    subirFotos(ctx, donde, firma) { if (!subida?.hay()) return; donde?.append(caja); subida.enviar(ctx, firma); },
     get() {
       flushName();
       const r = st.use && st.readings?.find((x) => x.key === st.use), date = readDate();

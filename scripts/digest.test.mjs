@@ -7,6 +7,7 @@ import { onRequest as push } from '../functions/api/push/[[path]].js';
 import { ensureDucks } from '../functions/_lib/ducks.js';
 import { ensureGifts } from '../functions/_lib/gifts.js';
 import { ensureBuys } from '../functions/_lib/compras.js';
+import { ensureFotos } from '../functions/_lib/fotos.js';
 import { onRequest as community } from '../functions/api/community/[[path]].js';
 import { onRequest as proposals } from '../functions/api/propuestas/[[path]].js';
 
@@ -88,7 +89,7 @@ test('las consultas valen con las tablas reales', async () => {
   const get = (fn, path) => fn({ request: new Request(`https://t.example/api/${path}`, { headers: { authorization: 'Bearer fixture' } }), env, params: { path: path.split('/').slice(1) } });
   assert.equal((await get(community, 'community/admin')).status, 200);
   assert.equal((await get(proposals, 'propuestas')).status, 200);
-  await ensureDucks(db); await ensureGifts(db); await ensureBuys(db);
+  await ensureDucks(db); await ensureGifts(db); await ensureBuys(db); await ensureFotos(db);
   const tables = new Set(db.sql.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all().map((x) => x.name));
   const src = readFileSync(new URL('../functions/_lib/digest.js', import.meta.url), 'utf8');
   for (const [, t] of src.matchAll(/table: '(\w+)'/g)) assert.ok(tables.has(t), `falta la tabla ${t}`);
