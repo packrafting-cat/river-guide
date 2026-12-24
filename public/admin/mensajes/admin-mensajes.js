@@ -1,7 +1,7 @@
 // Escribir y programar los mensajes destacados de la web.
 import { api as request, can, gate } from '/admin/session.js?v=1';
-import { KINDS, LANGS, LIMITS, begun, bodyError, plain, quiet, safeUrl } from '/js/mensajes-modelo.js?v=3';
-import { card, entry } from '/js/mensajes.js?v=3';
+import { KINDS, LANGS, LIMITS, begun, bodyError, plain, quiet, safeUrl } from '/js/mensajes-modelo.js?v=4';
+import { card, entry } from '/js/mensajes.js?v=4';
 import { cropper } from './recorte.js?v=2';
 
 const $ = (s) => document.querySelector(s);
