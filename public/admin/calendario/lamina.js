@@ -1,7 +1,7 @@
 // Lámina A3 vertical en milímetros → lista de elementos. La dibujan svg.js (pantalla), pdf.js (imprenta) y lienzo.js (JPG).
 import { DIAS, MESES, discontinua } from './modelo.js';
 export const A3 = { w: 297, h: 420, sangrado: 3 };
-const C = { tinta: '#111111', gris: '#6b7280', linea: '#4b5563', rojo: '#d62828', autonomico: '#a13d3d', propio: '#0e7c86', barra: '#d5eef0', textoBarra: '#0b4a52' };
+const C = { tinta: '#111111', gris: '#6b7280', linea: '#4b5563', rojo: '#d62828', autonomico: '#a13d3d', propio: '#0e7c86', mio: '#9a3412', barra: '#d5eef0', textoBarra: '#0b4a52' };
 
 /** Letra de eventos y festivos, en mm: 4,4 mm son 12,5 pt; 2,75 mm, 7,8 pt. */
 const LETRAS = [4.4, 4.1, 3.8, 3.5, 3.2, 2.95, 2.75];
@@ -116,7 +116,7 @@ export function laminaMes(M, { fotos, tipo = 'columnas', pie, sello }, medir) {
     sobran.forEach((x) => { if (!fuera.some((e) => e.id === x.id)) fuera.push(x); });
     for (const d of P.puestas) {
       const by = P.y0 + d.f * P.paso, bh = d.k * P.paso - 0.45, own = d.e.own && !d.est;
-      L.push({ t: 'rect', x: d.x, y: by, w: d.bw, h: bh, fill: d.est ? '#ffffff' : own ? C.propio : C.barra, ...(d.est ? { stroke: C.propio, g: 0.25, raya: 1 } : {}) });
+      L.push({ t: 'rect', x: d.x, y: by, w: d.bw, h: bh, fill: d.est ? '#ffffff' : d.e.mio ? C.mio : own ? C.propio : C.barra, ...(d.est ? { stroke: C.propio, g: 0.25, raya: 1 } : {}) });
       const una = d.k === 1 ? cabe(medir, d.str, d.bw - 2, P.z, 2.1) : null;
       let ls = una ? [una.str] : d.ls;
       if (ls.length > d.k) ls = [...ls.slice(0, d.k - 1), cabe(medir, ls.slice(d.k - 1).join(' '), d.bw - 2, P.z, P.z).str];

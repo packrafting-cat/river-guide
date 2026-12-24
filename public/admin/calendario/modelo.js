@@ -42,7 +42,7 @@ export function mes(anyo, m, eventos, festivos) {
   const ini = Date.UTC(anyo, m - 1, 1), ult = Date.UTC(anyo, m, 0);
   const toca = (e) => utc(e.start) <= ult && utc(fin(e)) >= ini, semanas = [];
   let papel = eventos.filter(enPapel);
-  if (papel.filter((e) => conBarra(e) && toca(e)).length < 2) papel = [...papel, ...eventos.filter((e) => relleno(e) && toca(e))];
+  if (papel.filter((e) => conBarra(e) && toca(e) && !e.mio).length < 2) papel = [...papel, ...eventos.filter((e) => relleno(e) && toca(e))];
   for (let l = ini - (new Date(ini).getUTCDay() + 6) % 7 * DAY; l <= ult; l += 7 * DAY) {
     const dias = DIAS.map((_, i) => {
       const t = l + i * DAY, f = iso(t);

@@ -35,6 +35,7 @@ async function entrar() {
   const ev = await fetch('/data/eventos.json').then((r) => r.json()).catch(() => []);
   encuentros = ev.filter((e) => e.own && e.country === 'ES' && e.start > '2027-01-20' && ['confirmed', 'estimated'].includes(e.status)).map((e) => `${e.name} (${dia(e.start)}${e.status === 'estimated' ? ', por confirmar' : ''})`.slice(0, MAX.encuentro));
   mes = primero(); pintar();
+  if (location.hash === '#pago') $('#pedido').scrollIntoView();
   return undefined;
 }
 
@@ -59,6 +60,7 @@ function pintarFotos() {
 function pintar() {
   const v = D.cierre.votos, p = D.cierre.pedidos;
   $('#view').innerHTML = `<p class="cf-plazo">${v ? `Puedes votar, proponer y cambiar de idea hasta el <b>${dia(CIERRE)}</b>. Los votos orientan; la selección final la hace el equipo.` : 'El plazo para votar ha terminado. ¡Gracias a todos!'}</p>
+    ${D.acabados.length ? '<p class="cf-acts"><a class="btn primary" href="/calendario-2027/mio/">📅 Descargar el calendario o hacerte el tuyo</a></p>' : ''}
     <section><div class="seg" id="tipos" role="group" aria-label="Qué calendario"></div><nav id="meses" class="cf-meses" aria-label="Meses"></nav><ul id="lista" class="cf-lista"></ul></section>
     <section class="cf-box" id="propias"></section><section class="cf-box" id="pedido"></section>`;
   pintarFotos(); pintarPropias(); pintarPedido(p);
@@ -135,7 +137,7 @@ function pintarPedido(abierto) {
     <form><fieldset${abierto ? '' : ' disabled'}><legend class="sr">Cómo lo quieres</legend>${Object.entries(ENTREGA).map(([k, [t, d]]) => `<label class="cf-op"><input type="radio" name="entrega" value="${k}"${k === p.entrega ? ' checked' : ''}><span><b>${t}</b><small>${d}</small></span></label>`).join('')}
       <label id="donde">Encuentro<select name="encuentro">${lugares.map((x) => `<option${x === p.encuentro ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
       <div class="cf-dos" id="cuantos">${n('paisajes')}${n('packrafters')}</div>
-      <div id="encasa"><p>Cuando esté acabado, podrás descargar aquí el PDF y enviarlo a la imprenta que quieras. Estas son una propuesta; no tenemos ningún acuerdo con ellas:</p><ul><li><a href="https://www.improset.es/calendarios-de-pared/81-calendario-personalizado.html" target="_blank" rel="noopener">Improset</a>, desde un calendario suelto</li><li><a href="https://www.onlineprinters.es/p/calendarios-pared-espiral-a3" target="_blank" rel="noopener">Onlineprinters</a>, desde 10 iguales</li></ul></div>
+      <div id="encasa"><p>${D.acabados.length ? '<a class="btn primary" href="/calendario-2027/mio/">Descargarlo o hacerte el tuyo</a></p><p>Envía el PDF a la imprenta que quieras.' : 'Cuando esté acabado, podrás descargar aquí el PDF, cambiar fotos y añadir tus fechas, y enviarlo a la imprenta que quieras.'} Estas son una propuesta; no tenemos ningún acuerdo con ellas:</p><ul><li><a href="https://www.improset.es/calendarios-de-pared/81-calendario-personalizado.html" target="_blank" rel="noopener">Improset</a>, desde un calendario suelto</li><li><a href="https://www.onlineprinters.es/p/calendarios-pared-espiral-a3" target="_blank" rel="noopener">Onlineprinters</a>, desde 10 iguales</li></ul></div>
       ${dataNote('calendario')}<button class="btn primary">${D.pedido ? 'Guardar cambios' : 'Guardar'}</button></fieldset></form>
     <div id="pago" class="cf-pago"><h3>Aporta lo que puedas</h3><p>La aportación cubre la imprenta y lo que sobra es para la asociación. Si ahora no te va bien, pídelo igual: nadie se queda sin calendario por dinero.</p>${D.pago ? `<p class="cf-datos">${esc(D.pago)}</p>` : ''}</div>`;
   const f = $('#pedido form'), ver = () => { const e = f.elements.entrega.value; $('#donde').hidden = e !== 'encuentro'; $('#cuantos').hidden = !conjunta(e); $('#encasa').hidden = e !== 'casa'; $('#pago').hidden = e === 'solo'; };

@@ -7,6 +7,8 @@ import { onRequestGet as album } from '../functions/api/album.js';
 import { ensureAuth, openSession } from '../functions/_lib/auth.js';
 import { ensureReferences } from '../functions/_lib/references.js';
 import { calFotosOnDelete } from '../functions/_lib/cal-fotos.js';
+import { comoEventos, faltas, leerMio } from '../public/js/calendario-mio-modelo.js';
+import { mes } from '../public/admin/calendario/modelo.js';
 import { leerPedido, mesDe, talla } from '../public/js/calendario-fotos-modelo.js';
 
 const SITE = 'https://kayak-whitewater-river-guide.packrafting.cat';
@@ -102,4 +104,37 @@ test('tamaño para imprimir, y mes y fecha desde el álbum', async (t) => {
   globalThis.caches = { default: { match: async () => null, put: async () => {} } }; t.mock.method(globalThis, 'fetch', async () => new Response(html));
   const r = await (await album({ request: new Request(`${SITE}/api/album?u=https://photos.app.goo.gl/abcde`), waitUntil: () => {} })).json();
   assert.deepEqual(r.photos.map((p) => p.t), [1726336775000, undefined]); assert.equal(mesDe(r.photos[0].t), 9);
+});
+
+const pagina = (n, x) => ({ forma: 'una', fotos: [{ src: src(n), w: 4000, h: 3000, fx: 0.5, fy: 0.5, fz: 1, album: 'https://photos.app.goo.gl/privado' }], pie: 'Pie', permiso: true, ...x });
+const entero = (x) => ({ paginas: { ...Object.fromEntries(Array.from({ length: 13 }, (_, m) => [m, pagina(m + 1)])), ...x }, eventos: [{ id: 'E1', name: 'Encuentro', start: '2027-05-08', end: '2027-05-09', country: 'ES', status: 'confirmed', secreto: 'no' }], festivos: {} });
+test('un calendario solo se da por acabado si no falta nada, y a los socios no les llega el álbum', async () => {
+  const { go } = await sitio();
+  assert.equal((await go('acabado/paisajes', 'ana', 'PUT', entero())).s, 403);
+  for (const x of [{ 5: pagina(6, { permiso: false }) }, { 5: pagina(6, { pie: '' }) }, { 5: pagina(6, { fotos: [] }) }, { 5: undefined }]) assert.equal((await go('acabado/paisajes', 'edu', 'PUT', entero(x))).s, 400);
+  assert.deepEqual((await go('mio', 'ana')).j, { acabados: {}, mio: null });
+  assert.equal((await go('acabado/paisajes', 'edu', 'PUT', entero())).s, 200); assert.equal((await go('mio', 'eva')).s, 403);
+  const { acabados } = (await go('mio', 'ana')).j; assert.deepEqual(Object.keys(acabados), ['paisajes']); assert.ok(!JSON.stringify(acabados).includes('privado')); assert.ok(!('secreto' in acabados.paisajes.eventos[0]));
+  assert.deepEqual((await go('', 'ana')).j.acabados, ['paisajes']); assert.ok((await go('acabado', 'edu')).j.paisajes);
+  await go('acabado/paisajes', 'edu', 'DELETE'); assert.deepEqual((await go('mio', 'ana')).j.acabados, {});
+});
+test('el personalizado solo lo ve su dueño, no se pisa desde otro dispositivo y se puede borrar', async () => {
+  const { go } = await sitio(), mio = { tipo: 'paisajes', titulo: 'El de Ana', paginas: { 3: pagina(50, { pie: '', permiso: false }) }, fechas: [{ dia: '2027-06-01', texto: 'Cumple de Leo' }], v: 0 };
+  assert.deepEqual((await go('mio', 'ana', 'PUT', mio)).j, { v: 1 }); assert.equal((await go('mio', 'ana', 'PUT', mio)).s, 409); assert.deepEqual((await go('mio', 'ana', 'PUT', { ...mio, v: 1 })).j, { v: 2 });
+  assert.equal((await go('mio', 'ana')).j.mio.titulo, 'El de Ana'); assert.equal((await go('mio', 'leo')).j.mio, null); assert.ok(!JSON.stringify((await go('equipo', 'edu')).j).includes('El de Ana'));
+  await go('mio', 'ana', 'DELETE'); assert.equal((await go('mio', 'ana')).j.mio, null);
+});
+test('retirar una foto que estaba en un calendario acabado lo quita a los socios', async () => {
+  const { go } = await sitio(); await go('propias', 'ana', 'POST', propia(4)); await go('equipo', 'edu', 'PUT', { ids: [1], estado: 'si' });
+  for (const t of ['paisajes', 'packrafters']) await go(`acabado/${t}`, 'edu', 'PUT', entero(t === 'packrafters' ? { 3: pagina(77) } : {}));
+  assert.equal((await go('propias/1', 'ana', 'DELETE')).s, 200); assert.deepEqual((await go('', 'leo')).j.acabados, ['packrafters']);
+});
+test('fechas propias: solo de 2027, con sitio antes que lo demás y sin quitar los encuentros de un mes vacío', () => {
+  const b = { tipo: 'paisajes', titulo: '', paginas: {} };
+  for (const f of [{ dia: '2026-05-01', texto: 'x' }, { dia: '2027-02-30', texto: 'x' }, { dia: '2027-05-02', fin: '2027-05-01', texto: 'x' }, { dia: '2027-05-02', texto: ' ' }]) assert.ok(leerMio({ ...b, fechas: [f] }).error);
+  assert.ok(leerMio({ ...b, fechas: [], paginas: { 13: pagina(1) } }).error); assert.ok(leerMio({ ...b, tipo: 'otro' }).error);
+  const { fechas } = leerMio({ ...b, fechas: [{ dia: '2027-01-08', fin: '2027-01-08', texto: 'Cumple' }] }).mio; assert.deepEqual(fechas, [{ dia: '2027-01-08', texto: 'Cumple' }]);
+  const nz = { id: 'NZ', name: 'Packraft Meetup', country: 'NZ', start: '2027-01-08', end: '2027-01-09', status: 'confirmed', type: 'encuentro', discipline: 'packraft' };
+  assert.deepEqual(mes(2027, 1, [nz, nz, ...comoEventos(fechas)].slice(1), {}).semanas[1].barras.map((x) => x.e.id), ['mio-0', 'NZ']);
+  assert.deepEqual(faltas(pagina(1, { pie: '', permiso: false }), [250]), []); assert.equal(faltas(pagina(1), [100]).length, 1);
 });

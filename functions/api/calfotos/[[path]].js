@@ -6,7 +6,10 @@
  *   POST   /api/calfotos/propias        { fotos: [{ src, w, h, t, mes }], tipo, album, autor, permiso: true }
  *   DELETE /api/calfotos/propias/<id>   la retira quien la propuso, también con el plazo cerrado
  *   PUT    /api/calfotos/pedido         { entrega, paisajes, packrafters, encuentro }
+ *   GET    /api/calfotos/mio            → { acabados: { tipo: { paginas, eventos, festivos, at } }, mio } · PUT { …, v } · DELETE
+ *   GET    /api/calfotos/foto?u=&w=     la foto en JPEG, para montar el PDF
  * Equipo (zona «calendario»):
+ *   GET    /api/calfotos/acabado        → { paisajes: fecha o null, … } · PUT …/<tipo> { paginas, eventos, festivos } · DELETE …/<tipo>
  *   GET    /api/calfotos/equipo         → { fotos con votos y quién las propuso, pies }
  *   POST   /api/calfotos/equipo         { fotos, tipo, album, autor, estado } estado «si»: ya aceptadas; si no, por revisar
  *   PUT    /api/calfotos/equipo         { ids, estado?, mes?, tipo?, autor?, pie?, antes? }
@@ -14,10 +17,13 @@
  *   GET    /api/calfotos/pedidos · PUT { uid, entregado } · PUT { pago }
  */
 import { allowed, deny, whoami } from '../../_lib/auth.js';
-import { anadirFotos, cambiarFotos, ensureCalFotos, entregar, guardarPago, guardarPedido, pedidos, proponerPie, retirar, vistaEquipo, vistaSocio, votar } from '../../_lib/cal-fotos.js';
+import { acabado, acabar, anadirFotos, borrarPropio, cambiarFotos, ensureCalFotos, entregar, guardarPago, guardarPedido, guardarPropio, leerPropio, pedidos, proponerPie, reabrir, retirar, vistaEquipo, vistaSocio, votar } from '../../_lib/cal-fotos.js';
+import { traerFoto } from '../../_lib/laminas.js';
 import { today } from '../../_lib/mensajes.js';
 import { isMember } from '../../_lib/references.js';
-import { CIERRE, PEDIDOS, leerPedido, texto } from '../../../public/js/calendario-fotos-modelo.js';
+import { notifyAdmins } from '../../_lib/push.js';
+import { leerMio } from '../../../public/js/calendario-mio-modelo.js';
+import { CIERRE, PEDIDOS, TIPOS, leerPedido, texto } from '../../../public/js/calendario-fotos-modelo.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const dar = (r) => (r.error ? json({ error: r.error }, r.status || 400) : json(r));
@@ -47,6 +53,15 @@ export async function onRequest({ request, env, params }) {
     return json({ error: 'método no permitido' }, 405);
   }
 
+  if (que === 'acabado') {
+    const no = await deny(request, env, 'calendario');
+    if (no) return no;
+    await ensureCalFotos(db);
+    if (m === 'GET' && id === undefined) return json(Object.fromEntries(await Promise.all(Object.keys(TIPOS).map(async (t) => [t, (await acabado(db, t))?.at || null]))));
+    if (!Object.hasOwn(TIPOS, id || '') || extra !== undefined) return json({ error: 'no encontrado' }, 404);
+    return m === 'PUT' ? dar(await acabar(db, id, b)) : m === 'DELETE' ? dar(await reabrir(db, id)) : json({ error: 'método no permitido' }, 405);
+  }
+
   const who = await whoami(request, env);
   if (!who?.id) return json({ error: 'Entra en tu cuenta.', code: 'entrar' }, 401);
   if (!await isMember(db, who.id) && !await allowed(request, env, 'calendario')) return json({ error: 'Esta página es para socios de Packrafting.cat.', code: 'socio' }, 403);
@@ -54,7 +69,20 @@ export async function onRequest({ request, env, params }) {
   const hoy = today(), n = /^\d{1,9}$/.test(id || '') ? Number(id) : null;
   if (extra !== undefined) return json({ error: 'no encontrado' }, 404);
   if (m === 'GET' && !que) return json({ ...await vistaSocio(db, who.id), cierre: { votos: hoy <= CIERRE, pedidos: hoy <= PEDIDOS } });
-  if (m === 'DELETE' && que === 'propias' && n) return dar(await retirar(db, who.id, n));
+  if (m === 'DELETE' && que === 'propias' && n) {
+    const r = await retirar(db, who.id, n);
+    if (r.fuera?.length) await notifyAdmins(db, { title: '📅 Hay que cambiar una foto del calendario', body: `Han retirado una foto de ${r.fuera.map((t) => TIPOS[t]).join(' y ')}. Los socios no lo ven hasta que la cambiéis y lo deis por acabado.`, url: '/admin/calendario/' }).catch(() => {});
+    return dar(r.error ? r : { ok: true });
+  }
+  if (que === 'foto' && m === 'GET' && !id) {
+    const q = new URL(request.url).searchParams, r = await traerFoto(q.get('u'), q.get('w'));
+    return r.error ? json({ error: r.error }, r.status) : new Response(r.body, { headers: { 'content-type': 'image/jpeg', 'x-content-type-options': 'nosniff', 'cache-control': 'private, max-age=3600' } });
+  }
+  if (que === 'mio' && !id) {
+    if (m === 'GET') { const l = await Promise.all(Object.keys(TIPOS).map(async (t) => [t, await acabado(db, t)])); return json({ acabados: Object.fromEntries(l.filter(([, a]) => a)), mio: await leerPropio(db, who.id) }); }
+    if (m === 'DELETE') return dar(await borrarPropio(db, who.id));
+    if (m === 'PUT') { const { mio: x, error } = leerMio(b); return error ? json({ error }, 400) : dar(await guardarPropio(db, who.id, x, Number.isInteger(b.v) && b.v > 0 ? b.v : 0)); }
+  }
   if (m === 'PUT' && que === 'pedido' && !id) {
     if (hoy > PEDIDOS) return json({ error: 'El pedido conjunto ya está cerrado. Escríbenos y miramos si queda alguno.' }, 409);
     const { pedido, error } = leerPedido(b);

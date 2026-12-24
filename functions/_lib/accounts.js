@@ -130,6 +130,7 @@ export async function accountContents(db, uid) {
   const add = (list, label, n) => { if (n) list.push({ label, n, items: [] }); };
   add(groups, 'Preferidos', await count('top_picks', 'uid = ?'));
   add(groups, 'Votos del calendario', await count('cal_votos', 'uid = ?'));
+  add(groups, 'Calendario personalizado', await count('cal_mio', 'uid = ?'));
   add(kept, 'Fotos propuestas para el calendario y ya aceptadas', await count('cal_fotos', "uid = ? AND estado = 'si'"));
   add(groups, 'Fila en la lista de socios', await count('socios', 'uid = ?'));
   add(kept, 'Regalos pedidos (los pendientes se cancelan)', await count('gift_orders', 'uid = ?'));

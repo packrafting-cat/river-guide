@@ -16,3 +16,7 @@ node --test scripts/calendario-papel.test.mjs
 ## Participación de los socios
 
 `/calendario-2027/` (solo socios y equipo): votar, proponer fotos desde un álbum de Google Fotos, escribir pies y decir cómo se quiere el calendario. `/admin/calendario/candidatas/`: revisar las fotos, ver los votos y, con la zona «compras», llevar los pedidos y la forma de pago. API: `functions/api/calfotos/`; reglas y plazos: `public/js/calendario-fotos-modelo.js`; pruebas: `node --test scripts/calendario-fotos.test.mjs`. Las fotos, los nombres y la forma de pago están solo en la D1.
+
+## Acabado y personalizado
+
+En `/admin/calendario/`, «Dar por acabado» guarda una copia (láminas, eventos y festivos) que los socios pueden descargar y personalizar en `/calendario-2027/mio/`: fotos, título y fechas propias. El editor es el mismo para los dos (`public/admin/calendario/editor.js`). De cada personalizado solo se guarda lo que cambia, y solo lo ve su dueño. Si un socio retira una foto que ya estaba en un calendario acabado, ese calendario deja de ofrecerse hasta que el equipo la cambie.
