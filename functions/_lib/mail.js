@@ -88,6 +88,15 @@ const INVITE = {
   it: ['Il tuo account da socio su The River Guide', 'Ciao {n},', ['Come socio di Packrafting.cat hai già pronto il tuo account su The River Guide, la nostra guida dei fiumi. Puoi salvare le tue discese, seguire i livelli dei tuoi fiumi e partecipare alla guida.', 'Devi solo accettare. Il telefono ti chiederà l’impronta, il volto o il PIN, e non c’è nessuna password da ricordare.'], 'Accetta l’invito', 'Il link è personale e scade tra 14 giorni. Se non vuoi l’account, non fare nulla: cancelleremo l’invito.'],
   pl: ['Twoje konto członka w The River Guide', 'Cześć, {n}!', ['Należysz do Packrafting.cat, więc Twoje konto w The River Guide, naszym przewodniku po rzekach, jest już gotowe. Możesz zapisywać swoje spływy, obserwować stany swoich rzek i współtworzyć przewodnik.', 'Wystarczy zaakceptować. Telefon poprosi o odcisk palca, twarz lub PIN i nie trzeba pamiętać żadnego hasła.'], 'Przyjmij zaproszenie', 'Link jest osobisty i wygasa za 14 dni. Jeśli nie chcesz konta, nic nie rób: usuniemy zaproszenie.'],
 };
+/** Al volver a invitar: [asunto, frase tras el saludo]. */
+const AGAIN = {
+  es: ['Recordatorio: {s}', 'Te lo recordamos por si se te pasó. Usa este enlace: sustituye al de los emails anteriores.'],
+  en: ['Reminder: {s}', 'This is a reminder in case you missed it. Please use this link: it replaces the one in earlier emails.'],
+  ca: ['Recordatori: {s}', 'T’ho recordem per si se’t va passar. Fes servir aquest enllaç: substitueix el dels correus anteriors.'],
+  fr: ['Rappel : {s}', 'Petit rappel, au cas où vous ne l’auriez pas vu. Utilisez ce lien : il remplace celui des e-mails précédents.'],
+  it: ['Promemoria: {s}', 'Te lo ricordiamo nel caso ti fosse sfuggito. Usa questo link: sostituisce quello delle email precedenti.'],
+  pl: ['Przypomnienie: {s}', 'Przypominamy na wypadek, gdyby wiadomość Ci umknęła. Użyj tego linku: zastępuje on link z poprzednich e-maili.'],
+};
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 /** La misma invitación, corta, para que una persona responsable la copie y la envíe por WhatsApp. */
@@ -129,7 +138,7 @@ export function googleText(kind, lang, url, { name = '', google = '' } = {}) {
   return { subject, text: [hello.replace('{n}', () => name), line.replace('{a}', () => google), ...text].filter(Boolean).join('\n\n') + `\n${url}` };
 }
 
-export function compose(kind, lang, url, { name = '', google = '' } = {}) {
+export function compose(kind, lang, url, { name = '', google = '', again = false } = {}) {
   if (GOOGLE[kind]) {
     const l = mailLang(lang), [subject, hello, line, text, button] = GOOGLE[kind][l], t = googleText(kind, l, url, { name, google });
     return {
@@ -138,7 +147,7 @@ export function compose(kind, lang, url, { name = '', google = '' } = {}) {
     };
   }
   if (kind === 'invite') {
-    const l = mailLang(lang), [subject, hello, text, button, foot] = INVITE[l], hi = hello.replace('{n}', () => name), small = 'font-size:14px;color:#52626c';
+    const l = mailLang(lang), [title, hello, body, button, foot] = INVITE[l], subject = again ? AGAIN[l][0].replace('{s}', () => title) : title, text = again ? [AGAIN[l][1], ...body] : body, hi = hello.replace('{n}', () => name), small = 'font-size:14px;color:#52626c';
     return {
       Subject: subject,
       TextPart: `${hi}\n\n${text.join('\n\n')}\n\n${button}: ${url}\n\n${foot}\n\nSergi, Packrafting.cat`,
