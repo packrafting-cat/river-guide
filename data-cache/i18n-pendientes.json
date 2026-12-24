@@ -1,10 +1,10 @@
 {
- "pages": 4754,
+ "pages": 4768,
  "missing": 3496,
  "list": [
   {
    "t": "Menú",
-   "pages": 4003,
+   "pages": 4011,
    "langs": [
     "en",
     "ca",
@@ -26,7 +26,7 @@
   },
   {
    "t": "Lat / Lon",
-   "pages": 2466,
+   "pages": 2472,
    "langs": [
     "en",
     "ca",
@@ -37,7 +37,7 @@
   },
   {
    "t": "/fuentes/",
-   "pages": 2466,
+   "pages": 2472,
    "langs": [
     "en",
     "ca",
@@ -48,7 +48,7 @@
   },
   {
    "t": "(ODbL)",
-   "pages": 1972,
+   "pages": 1976,
    "langs": [
     "en",
     "ca",
@@ -125,7 +125,7 @@
   },
   {
    "t": "Estado de navegación según el medidor propio y su rango. Las referencias orientativas solo muestran lecturas, sin valorar la navegación.",
-   "pages": 1075,
+   "pages": 1076,
    "langs": [
     "en",
     "ca",
@@ -289,6 +289,17 @@
    "example": "/rios/bolgenach/engenlochschlucht-kommatobel-reute-stausee-rm177/"
   },
   {
+   "t": "libro",
+   "pages": 78,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alagon/camping-francia-cabaloria/"
+  },
+  {
    "t": "Luis Mora",
    "pages": 75,
    "langs": [
@@ -309,17 +320,6 @@
     "it"
    ],
    "example": "/libros/"
-  },
-  {
-   "t": "libro",
-   "pages": 72,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alagon/camping-francia-cabaloria/"
   },
   {
    "t": "Peter Knowles e Ian Beecroft",
@@ -399,6 +399,17 @@
    "example": "/companeros/miguel-angel-hernandez/"
   },
   {
+   "t": "Al sur del Pirineo",
+   "pages": 42,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
    "t": "Ángel Benedito",
    "pages": 41,
    "langs": [
@@ -408,6 +419,17 @@
     "it"
    ],
    "example": "/companeros/angel-benedito/"
+  },
+  {
+   "t": "Fernando Alonso y Mario Calvo",
+   "pages": 41,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alagon/camping-francia-cabaloria/"
   },
   {
    "t": "Vanessa Boldú",
@@ -441,28 +463,6 @@
     "it"
    ],
    "example": "/companeros/dirk-howing/"
-  },
-  {
-   "t": "Al sur del Pirineo",
-   "pages": 36,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/libros/"
-  },
-  {
-   "t": "Fernando Alonso y Mario Calvo",
-   "pages": 35,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alagon/camping-francia-cabaloria/"
   },
   {
    "t": "BH White Water",
@@ -608,6 +608,17 @@
    "example": "/libros/"
   },
   {
+   "t": "(2013). Packrafting.cat aún no los ha comprobado en el río.",
+   "pages": 26,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alberche/venta-rasquilla-puente-de-navalosa/"
+  },
+  {
    "t": "Andrés Sio González",
    "pages": 26,
    "langs": [
@@ -716,17 +727,6 @@
     "it"
    ],
    "example": "/cuencas/rodano/"
-  },
-  {
-   "t": "(2013). Packrafting.cat aún no los ha comprobado en el río.",
-   "pages": 20,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alberche/venta-rasquilla-puente-de-navalosa/"
   },
   {
    "t": "Edu Porras",

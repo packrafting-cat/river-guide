@@ -267,6 +267,14 @@
   "h": "df70833d6b82fc7f",
   "t": "2026-12-23T15:33:56.019Z"
  },
+ "ason-casas-de-ason-arredondo": {
+  "h": "561cd8ba22b8b0b1",
+  "t": "2026-12-24T13:09:11.502Z"
+ },
+ "ason-vegacorredor-gibaja": {
+  "h": "7b77ad178a0ee582",
+  "t": "2026-12-24T13:09:11.502Z"
+ },
  "aude-puicheric-tourozelle": {
   "h": "91bd0e8fa7f66425",
   "t": "2026-12-22T03:12:41.377Z"
@@ -698,6 +706,10 @@
  "dee-tramo-superior-de-corwen-a-horseshoe-falls": {
   "h": "b8641e24c649d6a2",
   "t": "2026-12-22T03:12:41.377Z"
+ },
+ "deva-desfiladero-de-la-hermida": {
+  "h": "65f65faa1fd212d8",
+  "t": "2026-12-24T13:09:11.502Z"
  },
  "deza-de-cernadela-al-puente-de-forjados-brey-s-l-tramo-interesante-del-bajo-deza": {
   "h": "2ce068d7a08bcbdb",
@@ -1364,8 +1376,8 @@
   "t": "2026-12-24T10:48:52.650Z"
  },
  "jatate-alto-santa-rita-las-tazas": {
-  "h": "3cf2d5b29c854a31",
-  "t": "2026-12-24T09:01:18.074Z"
+  "h": "3b2a177fa05d03cc",
+  "t": "2026-12-24T13:09:13.174Z"
  },
  "jatate-cabecera-puente-petulton-balneario-jatate": {
   "h": "e008fe49ab91d770",
@@ -2295,9 +2307,21 @@
   "h": "2beb36d3ededfb02",
   "t": "2026-12-24T12:10:55.626Z"
  },
+ "sella-arrudo-los-estayos": {
+  "h": "41975764b661b512",
+  "t": "2026-12-24T13:09:11.502Z"
+ },
  "sella-descenso-internacional-del-sella": {
   "h": "5bcd20aca7bbdec4",
   "t": "2026-12-22T03:12:41.377Z"
+ },
+ "sella-los-beyos-arrudo": {
+  "h": "6d8d92fe5c1eb2db",
+  "t": "2026-12-24T13:09:11.502Z"
+ },
+ "sella-los-estayos-cangas-de-onis": {
+  "h": "89596537aca040da",
+  "t": "2026-12-24T13:09:11.502Z"
  },
  "senia-tramo-final-puente-nacional-a-sol-de-riu": {
   "h": "8c3de1bfdf2e4f2e",

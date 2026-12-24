@@ -745,8 +745,8 @@
   "key": "f364afb24a7f",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-24T10:38:23.408Z"
+  "tries": 2,
+  "at": "2026-12-24T13:03:33.507Z"
  },
  "cahoacan-manuel-lazos-tapachula": {
   "key": "d4ea3de5d361",
@@ -860,8 +860,8 @@
   "key": "424c765e6ba5",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-24T10:51:21.245Z"
+  "tries": 2,
+  "at": "2026-12-24T13:03:39.146Z"
  },
  "chiquito-chiapas-villa-del-rio-rio-negro-pueblo-viejo": {
   "key": "b0ec8b1c6ba0",
@@ -2092,8 +2092,8 @@
   "key": "b539f1cab7de",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-24T10:55:27.507Z"
+  "tries": 2,
+  "at": "2026-12-24T13:04:28.184Z"
  },
  "huehuetan-alto-puente-alemania": {
   "key": "5bb91815b081",
@@ -2262,6 +2262,13 @@
   "error": "el desembarque está a 0.6 km del río",
   "tries": 2,
   "at": "2026-12-24T11:35:46.169Z"
+ },
+ "jatate-alto-santa-rita-las-tazas": {
+  "key": "dcb810ba57e2",
+  "status": "ok",
+  "km": 23.12,
+  "matched": false,
+  "at": "2026-12-24T13:04:39.728Z"
  },
  "jatate-cabecera-puente-petulton-balneario-jatate": {
   "key": "3cc3e1b65b4d",
@@ -3323,6 +3330,13 @@
   "matched": false,
   "at": "2026-12-24T11:26:03.015Z"
  },
+ "nueva-palestina-alto-puente-porvenir-nueva-palestina": {
+  "key": "ec99e44d0886",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 1,
+  "at": "2026-12-24T13:04:33.797Z"
+ },
  "nueva-palestina-principal-nueva-palestina-carretera-el-cacao": {
   "key": "f956cb88a746",
   "status": "ok",
@@ -3724,8 +3738,8 @@
   "key": "b168d12d6bb2",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-24T10:19:13.854Z"
+  "tries": 2,
+  "at": "2026-12-24T12:58:51.526Z"
  },
  "sana": {
   "key": "d12a49e49304",
@@ -3894,6 +3908,13 @@
   "matched": true,
   "at": "2026-12-24T12:00:40.511Z"
  },
+ "sella-arrudo-los-estayos": {
+  "key": "61ca1f10ee4e",
+  "status": "ok",
+  "km": 9.66,
+  "matched": true,
+  "at": "2026-12-24T12:56:04.510Z"
+ },
  "sella-descenso-internacional-del-sella": {
   "key": "4154570cf3d5",
   "status": "ok",
@@ -3901,6 +3922,20 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:14:31.881Z"
+ },
+ "sella-los-beyos-arrudo": {
+  "key": "203a6aa393a3",
+  "status": "ok",
+  "km": 9.15,
+  "matched": true,
+  "at": "2026-12-24T12:55:58.725Z"
+ },
+ "sella-los-estayos-cangas-de-onis": {
+  "key": "7bb2ea9b11bc",
+  "status": "ok",
+  "km": 7.18,
+  "matched": true,
+  "at": "2026-12-24T12:57:13.355Z"
  },
  "senia-tramo-final-puente-nacional-a-sol-de-riu": {
   "key": "39ed3a6f7c29",

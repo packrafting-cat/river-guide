@@ -1,0 +1,92 @@
+{
+  "id": "sella-los-estayos-cangas-de-onis",
+  "river": "Sella",
+  "section": "Los Estayos – Cangas de Onís",
+  "country": "España",
+  "region": "Asturias",
+  "area": null,
+  "basin": "Cantábrico Occidental",
+  "basinChain": "Sella",
+  "putIn": "Junta con el Dobra (Los Estayos)",
+  "takeOut": "Coto El Golondroso, Cangas de Onís, orilla derecha",
+  "start": [
+    43.30714,
+    -5.13078
+  ],
+  "end": [
+    43.35701,
+    -5.13367
+  ],
+  "km": 6.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 56, p. 131",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
+    }
+  ],
+  "grade": "III (4+, 5)",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "dataSource": "al-sur-del-pirineo",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "⛔ Navegación prohibida todo el año en el sector de Caño en 2013, según la fuente. Comprueba la norma vigente antes de ir. Los Estayos (4), nada más embarcar. Presa de la Vara, de unos 2 m, seguida de un paso de 4: asegurar. Coto de Caño, de 4+ a 5: se portea entero por la izquierda. A su salida, salto con rebufo fuerte a la izquierda. El Golondroso (3+ o 4), al final.",
+  "description": "Poco más de 6 km con lo difícil al principio y al final: Los Estayos nada más embarcar, el sector de Caño a media bajada y El Golondroso justo antes de salir, ya en Cangas de Onís. Entre medias, el río afloja un par de kilómetros. Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de un libro de 2013: antes de ir, comprueba si está permitido navegar y cómo está el río.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1039
+  },
+  "flow": {
+    "gauge": "Sella en Pervis: como el tramo de arriba, desde 10 m³/s (1,00 m)",
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": {
+    "km": 7.18,
+    "matched": true
+  },
+  "page": "/rios/sella/los-estayos-cangas-de-onis/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

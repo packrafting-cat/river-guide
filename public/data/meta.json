@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-24T12:24:19.251Z",
-  "sourceModified": "2026-12-24T12:04:47.957Z",
+  "generatedAt": "2026-12-24T13:09:08.058Z",
+  "sourceModified": "2026-12-24T12:55:04.742Z",
   "picksHash": "a1a2697f82bd",
-  "version": "210b6c34de84e364",
+  "version": "028fb64b7a826ec5",
   "counts": {
-    "sections": 749,
-    "rivers": 296,
+    "sections": 755,
+    "rivers": 298,
     "countries": 32,
-    "km": 8840
+    "km": 8884
   },
   "hashes": {
     "sella-descenso-internacional-del-sella": "a6b9cb8606804d5f",
@@ -576,6 +576,9 @@
     "genil-el-tejar-palenciana": "c37536daf7dd75db",
     "trevelez-cortijo-del-rascal-busquistar": "6bb0846ae4ac048d",
     "trevelez-central-del-duque-el-granadino": "305df116c9a54c60",
+    "sella-los-beyos-arrudo": "c7e745f103946661",
+    "sella-arrudo-los-estayos": "4f9effb0b34d5440",
+    "sella-los-estayos-cangas-de-onis": "cfe07828c5b9cbe2",
     "tormes-el-barco-de-avila-puente-congosto": "00e4d7df29b1806c",
     "jucar-cortados-de-villalba": "aba510066f4365c2",
     "cabriel-las-chorreras": "2624aad4c96d4283",
@@ -700,7 +703,7 @@
     "chocolja-alto-chocoljaito-puente-chocolja": "dc59edcd9ebed3cd",
     "huehuetan-alto-puente-alemania": "c2a3beb01713c977",
     "huixtla-alto-y-medio-la-verbena-puente-huixtla-el-material": "09c0136b6772e857",
-    "jatate-alto-santa-rita-las-tazas": "955891e1551bce8b",
+    "jatate-alto-santa-rita-las-tazas": "8fb431361e163580",
     "chabajebal-puente-chavajebal-puente-mazantic": "762132829cca97f3",
     "santo-domingo-canones-bajos": "3ae79c597213da51",
     "tzaconeja-canon-bajo": "1dd45bcd03e8194b",
@@ -758,6 +761,9 @@
     "tormes-puente-del-duque-puente-de-navalperal": "0e3b0a365ac127e8",
     "alberche-venta-rasquilla-puente-de-navalosa": "7bb9b770199abd37",
     "cabrera-canteras-de-odollo-puente-de-llamas": "899b27ea3e538918",
-    "tormes-navamediana-puente-de-bohoyo": "ee4727f6ccaccf16"
+    "tormes-navamediana-puente-de-bohoyo": "ee4727f6ccaccf16",
+    "ason-casas-de-ason-arredondo": "4e07262b7973a447",
+    "ason-vegacorredor-gibaja": "432f4477afc58839",
+    "deva-desfiladero-de-la-hermida": "a2d0a120f44cb325"
   }
 }

@@ -1,0 +1,97 @@
+{
+  "id": "sella-arrudo-los-estayos",
+  "river": "Sella",
+  "section": "El Arrudo – Los Estayos",
+  "country": "España",
+  "region": "Asturias",
+  "area": null,
+  "basin": "Cantábrico Occidental",
+  "basinChain": "Sella",
+  "putIn": "Camporriondi, junto a la central del Dobra",
+  "takeOut": "Junta con el Dobra (Los Estayos)",
+  "start": [
+    43.25206,
+    -5.10922
+  ],
+  "end": [
+    43.30714,
+    -5.13078
+  ],
+  "km": 9.6,
+  "duration": "2 h",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 55, p. 129",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
+    }
+  ],
+  "grade": "III (4)",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "dataSource": "al-sur-del-pirineo",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "⛔ Por encima de la junta con el Ponga estaba prohibido salvo en verano en 2013, según la fuente. Comprueba la norma vigente antes de ir. El Arrudo (4), poco después de Camporriondi: corriente contra un gran bloque y troncos en el estrechamiento; reconócelo o embarca por debajo. Los Estayos (4), al final: corriente concentrada a la izquierda y poca visibilidad.",
+  "description": "Un río escuela: pasos marcados, zonas amplias para recuperar y la carretera siempre cerca. Termina en Los Estayos, donde se puede repetir la entrada del Dobra las veces que haga falta. Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de un libro de 2013: antes de ir, comprueba si está permitido navegar y cómo está el río.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1038
+  },
+  "flow": {
+    "gauge": "Sella en Pervis: desde 10 m³/s (1,00 m); bueno, 30 (1,30 m)",
+    "gaugeUrl": null,
+    "min": "10",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "Al sur del Pirineo",
+        "on": "q",
+        "min": 10,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": {
+    "km": 9.66,
+    "matched": true
+  },
+  "page": "/rios/sella/arrudo-los-estayos/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

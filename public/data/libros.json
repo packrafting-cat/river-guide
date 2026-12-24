@@ -744,6 +744,20 @@
         "note": "recorrido 172, página ilegible"
       },
       {
+        "id": "ason-casas-de-ason-arredondo",
+        "r": "Asón",
+        "s": "Casas de Asón – Arredondo",
+        "page": "/rios/ason/casas-de-ason-arredondo/",
+        "note": "recorrido 75, p. 163"
+      },
+      {
+        "id": "ason-vegacorredor-gibaja",
+        "r": "Asón",
+        "s": "Vegacorredor – Gibaja",
+        "page": "/rios/ason/vegacorredor-gibaja/",
+        "note": "recorrido 76, p. 165"
+      },
+      {
         "id": "cabe-t1-alto-cabe",
         "r": "Cabe",
         "s": "T1 Alto Cabe",
@@ -791,6 +805,13 @@
         "s": "S3 · Valdelageve – estación AR-37",
         "page": "/rios/cuerpo-de-hombre/valdelageve-alagon/",
         "note": "recorrido 156, p. 290"
+      },
+      {
+        "id": "deva-desfiladero-de-la-hermida",
+        "r": "Deva",
+        "s": "Desfiladero de La Hermida",
+        "page": "/rios/deva/desfiladero-de-la-hermida/",
+        "note": "recorrido 59, p. 147"
       },
       {
         "id": "ebro-hoces-del-alto-ebro-y-rudron",
@@ -903,6 +924,27 @@
         "s": "Cañón de Almadenes",
         "page": "/rios/segura/canon-de-almadenes/",
         "note": "recorrido 248, p. 379"
+      },
+      {
+        "id": "sella-arrudo-los-estayos",
+        "r": "Sella",
+        "s": "El Arrudo – Los Estayos",
+        "page": "/rios/sella/arrudo-los-estayos/",
+        "note": "recorrido 55, p. 129"
+      },
+      {
+        "id": "sella-los-beyos-arrudo",
+        "r": "Sella",
+        "s": "Los Beyos – El Arrudo",
+        "page": "/rios/sella/los-beyos-arrudo/",
+        "note": "recorrido 54, p. 127"
+      },
+      {
+        "id": "sella-los-estayos-cangas-de-onis",
+        "r": "Sella",
+        "s": "Los Estayos – Cangas de Onís",
+        "page": "/rios/sella/los-estayos-cangas-de-onis/",
+        "note": "recorrido 56, p. 131"
       },
       {
         "id": "tajo-fuente-de-la-falaguera-puente-de-san-pedro",
