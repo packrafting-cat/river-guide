@@ -57,7 +57,7 @@ import { applyPoints, project, distKm } from './points.mjs';
 import { fixEndNames } from './alt-points.mjs';
 import { descentInfo, dropCopiedNotes } from './descent-info.mjs';
 import { findIssues } from './sheet-issues.mjs';
-import { flowRanges } from './flow-ranges.mjs';
+import { citedBook, flowRanges, fromSheet } from './flow-ranges.mjs';
 import { matchRangeGauge } from './range-gauge.mjs';
 import { asRutas, riverMapSection, RIVERMAP_SOURCE } from './rivermap-layer.mjs';
 import { computedTracks, writeRiverMapTracksLayer } from './rivermap-cauces.mjs';
@@ -412,7 +412,8 @@ function buildSection(get, id, sourceRow) {
     sheet: [get('Caudal\nMin') || get('Caudal Min'), get('Caudal\nMax') || get('Caudal Max'), get('Caudal Ideal Min'), get('Caudal Ideal Max')],
   });
   // En un tramo sacado de un libro, el rango es del libro, no una recomendación nuestra.
-  const bookTitle = BOOK_TITLE[clean(get('Fuente de datos')).toLowerCase()];
+  // En uno nuestro, también si la celda Medidor acaba citando el libro: «… (Al sur del Pirineo, 2013)».
+  const bookTitle = BOOK_TITLE[clean(get('Fuente de datos')).toLowerCase()] || citedBook(flow.gauge);
   if (bookTitle) for (const r of ranges) if (r.src === 'Packrafting.cat') r.src = bookTitle;
   if (ranges.length) flow.ranges = ranges;
   // m³/s es lo que se entiende sin unidad: no se rellena, para no avisar de un cambio a quien sigue el tramo.
@@ -429,7 +430,7 @@ function buildSection(get, id, sourceRow) {
   if (stations.length) flow.stations = stations;
   // Un nivel solo vale en su escala. Si la del rango es la de RiverMap y en directo se lee otra, no se pueden comparar.
   if (flow.ranges && stations.some((x) => x.src === 'rivermap' && !x.api) && stations.some((x) => x.api)) {
-    flow.ranges = flow.ranges.filter((x) => x.on === 'q' || x.src === 'Packrafting.cat'); // el nuestro se pone para el medidor en directo
+    flow.ranges = flow.ranges.filter((x) => x.on === 'q' || fromSheet(x)); // el de la hoja se pone para el medidor en directo
     if (!flow.ranges.length) delete flow.ranges;
   }
   const rmStation = RM_STATION.get(rmId) || clean(get('Rivermap Station UUID'));
@@ -752,7 +753,7 @@ async function main() {
  * y fotos. Guarda la «huella» de cada tramo en data-cache/follow-fp.json.
  */
 /** Qué rango manda no es una novedad del tramo: la huella los ordena siempre igual. */
-const ownLast = (l) => [...l.filter((r) => r.src !== 'Packrafting.cat'), ...l.filter((r) => r.src === 'Packrafting.cat')];
+const ownLast = (l) => [...l.filter((r) => !fromSheet(r)), ...l.filter(fromSheet)];
 async function followUpdates(sections) {
   const file = path.join(CACHE, 'follow-fp.json');
   const prev = existsSync(file) ? JSON.parse(await readFile(file, 'utf8')) : null;

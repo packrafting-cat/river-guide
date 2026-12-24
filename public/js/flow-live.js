@@ -399,11 +399,12 @@ function rangesOf(f) {
   return r ? [{ src: 'Rivermap', on: r.on, min: r.min, gmin: r.good?.[0] ?? null, gmax: r.good?.[1] ?? null, max: r.max }] : [];
 }
 /**
- * SAIH Ebro: solo valen el rango de Packrafting.cat y el de RiverMap si es de esta misma estación (flow.rangeStation, que pone
+ * SAIH Ebro: solo valen el rango de la hoja (de Packrafting.cat o del libro que cita) y el de RiverMap si es de esta misma estación (flow.rangeStation, que pone
  * scripts/range-gauge.mjs). Los de otras guías no dicen de qué estación son: podrían dar por bueno un río en crecida.
  */
 // Con el medidor de RiverMap solo vale el rango de RiverMap, que es el que se dio para él.
-const rangesFor = (d, o) => (o.src === 'rivermap' ? rangesOf(d.flow).filter((r) => r.src === 'Rivermap') : !o.history ? rangesOf(d.flow) : (d.flow?.ranges || []).filter((r) => (r.src === 'Packrafting.cat' && d.flow.stations?.[0]?.id === o.id) || (r.src === 'Rivermap' && d.flow.rangeStation === `${o.src}:${o.id}`)));
+const SHEET_SRC = ['Packrafting.cat', 'Al sur del Pirineo']; // los mismos que en scripts/flow-ranges.mjs (lo comprueba la prueba)
+const rangesFor = (d, o) => (o.src === 'rivermap' ? rangesOf(d.flow).filter((r) => r.src === 'Rivermap') : !o.history ? rangesOf(d.flow) : (d.flow?.ranges || []).filter((r) => (SHEET_SRC.includes(r.src) && d.flow.stations?.[0]?.id === o.id) || (r.src === 'Rivermap' && d.flow.rangeStation === `${o.src}:${o.id}`)));
 const fmtV = (v, on) => (on === 'q' ? fmtQ(v) : fmtH(v));
 /** Partes del rango con el nivel al que corresponde cada una (mismos colores que LEVELS y el mapa). */
 const rangeParts = (r) => [

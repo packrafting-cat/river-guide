@@ -7,6 +7,7 @@
  *     → { src: 'hubeau', id: 'X045401001', api: true, name: "Hub'Eau (Francia)" }
  */
 import { gotaStation } from '../functions/_lib/flow-gota.js';
+import { fromSheet } from './flow-ranges.mjs';
 import { EBRO_UUID, hasEbro } from '../functions/_lib/flow-rivermap.js';
 
 const SOURCES = [
@@ -235,7 +236,7 @@ export function flowAlertList(sections) {
     const main = (s.flow?.stations || []).find((st) => st.id && st.src !== 'rivermap' && (st.api || (st.src === 'saih-ebro' && hasEbro(st.id))));
     const stations = main ? [`${main.src}:${main.id}`] : [];
     // SAIH Ebro: solo los rangos que son de esta estación (igual que rangesFor en public/js/flow-live.js).
-    const mine = (r) => main?.src !== 'saih-ebro' || (r.src === 'Packrafting.cat' && s.flow.stations[0].id === main.id) || (r.src === 'Rivermap' && s.flow.rangeStation === stations[0]);
+    const mine = (r) => main?.src !== 'saih-ebro' || (fromSheet(r) && s.flow.stations[0].id === main.id) || (r.src === 'Rivermap' && s.flow.rangeStation === stations[0]);
     const ranges = (s.flow?.ranges || []).filter(mine).map(({ src, on, min, gmin, gmax, max }) => ({ src, on, min, gmin, gmax, max }));
     if (!stations.length || !ranges.length) continue;
     out.push({ id: s.id, river: s.river, section: s.section || null, grade: s.grade || null, url: s.page || `/?t=${encodeURIComponent(s.id)}`, stations, ranges });

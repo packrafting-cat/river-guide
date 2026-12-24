@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { flowRanges, unitOf } from './flow-ranges.mjs';
+import { readFile } from 'node:fs/promises';
+import { SHEET_SRC, citedBook, flowRanges, unitOf } from './flow-ranges.mjs';
+import { flowAlertList } from './gauges.mjs';
 
 const by = (r) => Object.fromEntries(r.ranges.map((x) => [x.src, [x.on, x.min, x.gmin, x.gmax, x.max]]));
 
@@ -40,4 +42,16 @@ test('los caudales normales siguen igual', () => {
   assert.deepEqual(by(flowRanges({ sheet: ['7', '100', '300', '30'] })), { 'Packrafting.cat': ['q', 7, null, null, 100] }, 'un ideal que no cuadra no tira lo demás');
   assert.deepEqual(by(flowRanges({ riverapp: ['0.45m', '0.8', '1.2'] })), { RiverApp: ['h', 0.45, 0.625, 1, 1.2] }, 'la unidad de una celda vale para las tres');
   assert.deepEqual(flowRanges({}).ranges, []);
+});
+
+test('el rango es del libro si la celda Medidor acaba citándolo', () => {
+  for (const t of ['Najerilla en Mansilla: desde 10 m³/s; bueno, 20 (Al sur del Pirineo, 2013)', 'x (Al sur del Pirineo)', 'x (Al sur del Pirineo, 2013, p. 203).']) assert.equal(citedBook(t), 'Al sur del Pirineo', t);
+  for (const t of ['', null, 'Al sur del Pirineo', '(Al sur del Pirineo, 2013) y nuestra experiencia', 'Sella en Pervis (1,20 m)', 'x (Otro libro, 2013)']) assert.equal(citedBook(t), null, String(t));
+});
+test('en el SAIH Ebro, el rango del libro vale para el medidor de su fila, igual en los avisos y en la ficha', async () => {
+  const s = (src) => ({ id: 'x', river: 'Ebro', kind: 'river', flow: { stations: [{ src: 'saih-ebro', id: 'A040', api: false }], ranges: [{ src, on: 'q', min: 15, gmin: null, gmax: null, max: null }] } });
+  assert.equal(flowAlertList([s('Al sur del Pirineo')]).length, 1);
+  assert.equal(flowAlertList([s('RiverApp')]).length, 0);
+  const js = await readFile(new URL('../public/js/flow-live.js', import.meta.url), 'utf8');
+  assert.deepEqual(js.match(/SHEET_SRC = \[(.*?)\]/)[1].split(', ').map((x) => x.slice(1, -1)), SHEET_SRC);
 });

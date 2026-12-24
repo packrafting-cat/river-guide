@@ -4,6 +4,7 @@
  * avisos y el mapa. La de la hoja sigue en la ficha, sin color. Si la suya no se puede leer, su rango no se usa.
  */
 import { gaugeStations } from './gauges.mjs';
+import { fromSheet } from './flow-ranges.mjs';
 
 /** Se puede leer: con nuestra API o, el SAIH Ebro, desde el navegador (public/js/saih-ebro-directo.js). */
 const live = (x) => !!x?.id && (x.api || x.src === 'saih-ebro');
@@ -19,8 +20,8 @@ export function matchRangeGauge(flow, known) {
   if (!range || !first || !known) return null;
   const st = known.url ? gaugeStations(known.url, known.name)[0] : null;
   if (st?.id && same(st, first, range.on)) { note(flow, first); return 'mismo'; }
-  // El rango de Packrafting.cat se pone para el medidor de la hoja: ese no se mueve.
-  if (live(st) && !flow.ranges.some((r) => r.src === 'Packrafting.cat')) {
+  // El rango de la hoja (nuestro o de un libro) se pone para el medidor de la hoja: ese no se mueve.
+  if (live(st) && !flow.ranges.some(fromSheet)) {
     flow.stations = [stations.find((x) => x.src === st.src && x.id === st.id) || st, ...stations.filter((x) => !(x.src === st.src && x.id === st.id))];
     note(flow, st);
     return 'cambiado';
