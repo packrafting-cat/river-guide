@@ -58,7 +58,7 @@ import { fixEndNames } from './alt-points.mjs';
 import { descentInfo, dropCopiedNotes } from './descent-info.mjs';
 import { findIssues } from './sheet-issues.mjs';
 import { citedBook, flowRanges, fromSheet } from './flow-ranges.mjs';
-import { matchRangeGauge } from './range-gauge.mjs';
+import { extractRange, matchRangeGauge, useRiverMapGauge } from './range-gauge.mjs';
 import { asRutas, riverMapSection, RIVERMAP_SOURCE } from './rivermap-layer.mjs';
 import { computedTracks, writeRiverMapTracksLayer } from './rivermap-cauces.mjs';
 import { chronicle, mergeChronicles, urlsIn, chronicleIndex } from './cronicas.mjs';
@@ -392,21 +392,26 @@ function buildSection(get, id, sourceRow) {
   // Sin foto real (falta, es el logo/miniatura de relleno o es de la web antigua) → null: la app pinta el logo.
   const year = (clean(get('Dia')).match(/(19|20)\d{2}/) || [])[0];
 
-  const rmUnits = clean(get('Rivermap Units')) || null;
+  // Rango de RiverMap: el de la hoja o, si la fila está enlazada y no lo trae, el de su extracto.
+  const rmId = clean(get('Rivermap ID')) || String(get('riverMapUrl') || '').match(/[?&]inf=(\d+)/)?.[1] || '';
+  const goodRange = clean(get('Rivermap Good Min')) && clean(get('Rivermap Good Max')) ? `${get('Rivermap Good Min')}-${get('Rivermap Good Max')}` : get('Good');
+  const inSheet = [get('Rivermap Min'), goodRange, get('Rivermap Max')].some((v) => clean(v));
+  const fromExtract = inSheet ? null : extractRange(RM_BY_ID.get(rmId), start, end);
+  const [rmMin, rmGood, rmMax, rmUnit] = fromExtract || [get('Rivermap Min'), goodRange, get('Rivermap Max'), get('Rivermap Units')];
+  const rmUnits = clean(rmUnit) || null;
   const flow = {
     gauge: clean(get('Medidor')) || null,
     gaugeUrl: url(String(get('medidorUrl') || '').split(/[\s|]+|,(?=\s*https?:)/).find((u) => /^https?:\/\//i.test(u))),
-    min: clean(get('Rivermap Min')) || clean(get('Caudal\nMin')) || clean(get('Caudal Min')) || null,
-    good: clean(get('Good')) || null,
-    max: clean(get('Rivermap Max')) || clean(get('Caudal\nMax')) || clean(get('Caudal Max')) || null,
+    min: clean(rmMin) || clean(get('Caudal\nMin')) || clean(get('Caudal Min')) || null,
+    good: clean(get('Good')) || (fromExtract && clean(rmGood)) || null,
+    max: clean(rmMax) || clean(get('Caudal\nMax')) || clean(get('Caudal Max')) || null,
     units: rmUnits,
   };
   // Rangos de navegación por fuente (estado del tramo según el caudal actual). Cada uno en su magnitud:
   // caudal (q, m³/s) o nivel (h, m). min = mínimo navegable · ideal = [gmin, gmax] · max = máximo recomendado.
-  const rmId = clean(get('Rivermap ID')) || String(get('riverMapUrl') || '').match(/[?&]inf=(\d+)/)?.[1] || '';
   const { ranges, units, doubtful } = flowRanges({
     rmUnits: RM_UNITS.get(rmId),
-    rivermap: [get('Rivermap Min'), clean(get('Rivermap Good Min')) && clean(get('Rivermap Good Max')) ? `${get('Rivermap Good Min')}-${get('Rivermap Good Max')}` : get('Good'), get('Rivermap Max'), rmUnits],
+    rivermap: [rmMin, rmGood, rmMax, rmUnits],
     ww: [get('min'), get('opt'), get('max')],
     riverapp: [get('Low'), get('Med'), get('High')],
     sheet: [get('Caudal\nMin') || get('Caudal Min'), get('Caudal\nMax') || get('Caudal Max'), get('Caudal Ideal Min'), get('Caudal Ideal Max')],
@@ -428,14 +433,18 @@ function buildSection(get, id, sourceRow) {
   // Todas las fuentes del caudal en tiempo real (backlog 72): una o varias en medidorUrl.
   const stations = gaugeStations(get('medidorUrl'), flow.gauge);
   if (stations.length) flow.stations = stations;
-  // Un nivel solo vale en su escala. Si la del rango es la de RiverMap y en directo se lee otra, no se pueden comparar.
-  if (flow.ranges && stations.some((x) => x.src === 'rivermap' && !x.api) && stations.some((x) => x.api)) {
+  const rmStation = RM_STATION.get(rmId) || clean(get('Rivermap Station UUID'));
+  // Un nivel solo vale en su escala. Si la del rango es la de RiverMap y en directo se lee otra, no se pueden comparar: se lee la suya.
+  const otherScale = flow.ranges?.some((x) => x.src === 'Rivermap' && x.on === 'h') && stations.some((x) => x.src === 'rivermap' && !x.api) && stations.some((x) => x.api);
+  if (otherScale && useRiverMapGauge(flow, rmStation)) flow.ranges = flow.ranges.filter((x) => x.on === 'q' || x.src === 'Rivermap');
+  else if (flow.ranges && stations.some((x) => x.src === 'rivermap' && !x.api) && stations.some((x) => x.api)) {
     flow.ranges = flow.ranges.filter((x) => x.on === 'q' || fromSheet(x)); // el de la hoja se pone para el medidor en directo
     if (!flow.ranges.length) delete flow.ranges;
   }
-  const rmStation = RM_STATION.get(rmId) || clean(get('Rivermap Station UUID'));
-  const matched = matchRangeGauge(flow, RM_GAUGES[rmStation]);
-  if (matched && matched !== 'mismo') GAUGE_LOG.push(`${river} · ${section}: ${matched === 'cambiado' ? `se lee ${RM_GAUGES[rmStation].name}, el medidor de su rango` : `rango sin usar, es de ${RM_GAUGES[rmStation].name}`}`);
+  let matched = flow.rangeGauge ? 'rivermap' : matchRangeGauge(flow, RM_GAUGES[rmStation], rmStation);
+  // Rango del extracto sin medidor comprobado: no se aplica al de la hoja, se lee el suyo.
+  if (!matched && fromExtract && stations.some((x) => x.api) && useRiverMapGauge(flow, rmStation)) matched = 'rivermap';
+  if (matched && matched !== 'mismo') GAUGE_LOG.push(`${river} · ${section}: ${matched === 'cambiado' ? `se lee ${RM_GAUGES[rmStation].name}, el medidor de su rango` : matched === 'rivermap' ? 'su rango se lee con el medidor de RiverMap' : `rango sin usar, es de ${RM_GAUGES[rmStation].name}`}`);
   else if (!matched && flow.ranges?.some((x) => x.src === 'Rivermap') && flow.stations?.some((x) => x.api || x.src === 'saih-ebro')) GAUGE_LOG.push(`${river} · ${section}: medidor de su rango sin comprobar`);
 
   return {

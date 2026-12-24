@@ -1,5 +1,5 @@
 {
- "nota": "Medidor que usa RiverMap para el rango de sus tramos: UUID de la estación → nombre y página oficial, leídos en https://graph.rivermap.org/calibration/<UUID> el 23/12/2026 (Ebro, el 24/12). url null: sin estación única. Lo usa scripts/range-gauge.mjs.",
+ "nota": "Medidor que usa RiverMap para el rango de sus tramos: UUID de la estación → nombre y página oficial, leídos en https://graph.rivermap.org/calibration/<UUID> del 23 al 25/12/2026. url null: sin estación única. Lo usa scripts/range-gauge.mjs.",
  "estaciones": {
   "0424f985-c854-51d6-9a20-2e8bd7556dab": {
    "name": "Fontaulière (estimado: dos medidores)",
@@ -125,9 +125,17 @@
    "name": "Log Čezsoški",
    "url": "https://www.arso.gov.si/vode/podatki/amp/H8060_g_1.html"
   },
+  "8996f361-0537-4c28-8742-7d76cee9d502": {
+   "name": "Lumbreras",
+   "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A142"
+  },
   "8adcb954-9ac5-415f-bb6d-275462c735bc": {
    "name": "Prades [Pont amont Seuges]",
    "url": "https://www.vigicrues.gouv.fr/station/K224082001"
+  },
+  "8fcd45e5-6954-423b-9d34-d91e318dad85": {
+   "name": "Pré-Saint-Didier - Gare",
+   "url": null
   },
   "908eb32d-25a3-34ca-ac33-e16df3d1d65b": {
    "name": "Cessenon-sur-Orb [Réals]",
@@ -169,9 +177,21 @@
    "name": "Château-Ville-Vieille [Pont de la Chapelue]",
    "url": "https://www.hydro.eaufrance.fr/stationhydro/X023000202/fiche"
   },
+  "d0788f1f-5226-3d94-9261-df84c72359c0": {
+   "name": "Kal-Koritnica",
+   "url": "https://www.arso.gov.si/vode/podatki/amp/H8240_g_1.html"
+  },
+  "d1173935-ee68-3836-b009-3b40e2fbb152": {
+   "name": "Cinqueta Molino Gistain",
+   "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A171"
+  },
   "de9c3636-4628-57c5-a5a8-d401beab7676": {
    "name": "Ballathie",
    "url": "https://waterlevels.sepa.org.uk/Station/14937"
+  },
+  "dfd0d4ba-9c99-475b-b656-4db102fe0bf9": {
+   "name": "Bodešče",
+   "url": "https://www.arso.gov.si/vode/podatki/amp/H3250_g_1.html"
   },
   "e4e28ac5-f076-4fbd-8920-f27a3a490764": {
    "name": "Gállego en Santa Eulalia",
@@ -184,6 +204,10 @@
   "e6f53b75-11df-4645-918d-34b2925c9a0e": {
    "name": "Veral en Biniés",
    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A062"
+  },
+  "e7005e3b-c6b4-3372-ad53-8cb8f3182e4f": {
+   "name": "Dabar",
+   "url": "https://vodostaji.voda.ba/#9020"
   },
   "e72ac84f-70b0-3a35-b56e-2bbed7330feb": {
    "name": "Pont-de-Labeaume",
