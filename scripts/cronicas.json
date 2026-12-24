@@ -1,7 +1,7 @@
 {
   "autores": [
     { "id": "carlos-izquierdo", "nombre": "Carlos Izquierdo", "blog": "La vida es silbar", "dominio": "lavidaessilbar.blogspot.com", "web": "https://lavidaessilbar.blogspot.com/" },
-    { "id": "curro", "nombre": "Curro", "blog": "Sobreescalada", "dominio": "sobreescalada.com", "web": "https://sobreescalada.com/" }
+    { "id": "curro", "nombre": "Curro González", "blog": "Sobreescalada", "dominio": "sobreescalada.com", "web": "https://sobreescalada.com/" }
   ],
   "titulos": {
     "lavidaessilbar.blogspot.com/2014/07/lardeche-en-kayak.html": "L'Ardèche en kayak",
@@ -26,6 +26,20 @@
     "sobreescalada.com/2023/10/22/packraft-en-el-rio-alberche-tramo-clasico/": "Packraft en el río Alberche, tramo clásico",
     "sobreescalada.com/2023/11/22/foz-de-lumbier-packraft-en-el-rio-irati/": "Foz de Lumbier, packraft en el río Irati",
     "sobreescalada.com/2023/11/30/packraft-en-el-rio-nive-errobi-francia/": "Packraft en el río Nive/Errobi, Francia",
-    "sobreescalada.com/2024/07/12/packrafting-tara-river-montenegro-el-canon-mas-largo-de-europa/": "Packrafting Tara river, Montenegro. El cañón más largo de Europa"
+    "sobreescalada.com/2024/07/12/packrafting-tara-river-montenegro-el-canon-mas-largo-de-europa/": "Packrafting Tara river, Montenegro. El cañón más largo de Europa",
+    "lavidaessilbar.blogspot.com/2010/09/una-de-bravas-en-montanejos.html": "Una de bravas en Montanejos",
+    "lavidaessilbar.blogspot.com/2015/12/rio-mijares-tramo-ii.html": "Río Mijares. Tramo II",
+    "lavidaessilbar.blogspot.com/2016/01/rio-mijares-el-paso-de-faster-pussycat.html": "Río Mijares. El paso de Faster, pussycat! Kill! Kill!",
+    "lavidaessilbar.blogspot.com/2017/03/packtaft-en-el-rio-mijares-paso.html": "Packraft en el río Mijares. Paso Invernalia",
+    "lavidaessilbar.blogspot.com/2018/04/rio-mijares-tramo-invernalia.html": "Río Mijares. Tramo Invernalia",
+    "lavidaessilbar.blogspot.com/2018/06/invernalia-en-el-mes-de-junio.html": "Invernalia en el mes de junio",
+    "lavidaessilbar.blogspot.com/2020/02/rio-mijares-tramo-los-caballos-campo-de.html": "Río Mijares. Tramo «Los Caballos» - Campo de fútbol",
+    "lavidaessilbar.blogspot.com/2020/02/rio-mijares-tramo-puente-de-la-fonseca.html": "Río Mijares. Tramo puente de la Fonseca a la entrada del cañón de Casa Bolea",
+    "lavidaessilbar.blogspot.com/2020/11/rio-mijares-tramo-caballos-pantano.html": "Río Mijares. Tramo Caballos - pantano",
+    "lavidaessilbar.blogspot.com/2021/03/rio-mijares-tramo-de-montanejos-en.html": "Río Mijares. Tramo de Montanejos en packraft",
+    "lavidaessilbar.blogspot.com/2021/06/la-presa-romana-del-rio-mijares-lo-loco.html": "La presa romana del río Mijares a lo loco",
+    "lavidaessilbar.blogspot.com/2022/05/rio-mijares-tramo-invernalia.html": "Río Mijares - tramo Invernalia",
+    "lavidaessilbar.blogspot.com/2024/10/rio-mijares-tramo-fantasma-en-las.html": "Río Mijares. Tramo fantasma en las entrañas del pantano de la Puebla de Arenoso",
+    "lavidaessilbar.blogspot.com/2025/02/pioneros-del-descenso-del-rio-mijares.html": "Pioneros del descenso del río Mijares"
   }
 }
