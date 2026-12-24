@@ -14,6 +14,7 @@ import { indexes, mask, normalizeEmail, open, seal } from './emails.js';
 import { compose, inviteText, mailLang, sendMail } from './mail.js';
 import { autoLink, ensureLinks, linksView, setFicha } from './links.js';
 import { GOOGLE_COLUMNS, googleView, setGoogle, welcome } from './cuentas-google.js';
+import { cancel, clear, planOf, runDue, schedule } from './invitaciones-programadas.js';
 import { openPhone, phone, sealPhone } from './phones.js';
 import { ensureReferences, setHonor } from './references.js';
 
@@ -103,6 +104,38 @@ async function accountsOf(db) {
   return Object.fromEntries(results.map((u) => [u.id, { id: u.id, name: u.name, team: u.role !== 'user', created: u.created, email: !!u.email, member: !!u.member, n: n.get(accountId(u.id)) || 0 }]));
 }
 
+/** Lo que recibe por email. Si ya se le había invitado, dice que es un recordatorio. */
+const letterFor = (row) => ({ name: row.name.split(' ')[0], again: !!row.sent });
+/** Prepara el enlace personal y lo envía por email, o da el texto para WhatsApp (shared). → { ok } | { text, expires } | { account } | { error, status, code } */
+async function invite(db, env, row, { shared = 0, origin, t, notify }) {
+  const no = (error, status) => ({ error, status });
+  const to = await open(env, row.enc, row.id), all = await indexes(env, to);
+  const own = await db.prepare(`SELECT e.user_id FROM auth_emails e JOIN auth_users u ON u.id = e.user_id AND u.status = 'active' WHERE e.idx IN (${marks(all)})`).bind(...all).first();
+  if (own) { await settle(db, env, row, own.user_id, t, false); return { account: true }; }
+  const uid = row.uid || random(16), code = random(), hash = await sha(code), expires = t + INVITE_DAYS * 86400, url = `${origin}/mi/#socio=${code}`;
+  await db.batch([
+    db.prepare("INSERT OR IGNORE INTO auth_users (id, name, role, status, created) VALUES (?, ?, 'user', 'invited', ?)").bind(uid, row.name, t),
+    db.prepare('INSERT INTO auth_invites (hash, user_id, created, expires, recover, shared) VALUES (?, ?, ?, ?, 0, ?)').bind(hash, uid, t, expires, shared),
+    db.prepare('UPDATE socios SET uid = ? WHERE id = ?').bind(uid, row.id),
+  ]);
+  const r = shared ? 'sent' : await sendMail(db, env, { kind: 'invite', to, who: all[0], lang: row.lang, url, data: letterFor(row), t, notify });
+  if (r !== 'sent') { // el enlace anterior, si lo había, sigue valiendo
+    await db.prepare('DELETE FROM auth_invites WHERE hash = ?').bind(hash).run();
+    return r === 'full' ? { ...no('Hoy no se pueden enviar más emails. Sigue mañana.', 429), code: 'full' }
+      : r === 'address' ? no('Ya se le han enviado varias invitaciones en las últimas 24 horas.', 429) : no('No se ha podido enviar. Prueba dentro de un rato.', 502);
+  }
+  await db.batch([
+    db.prepare('DELETE FROM auth_invites WHERE user_id = ? AND hash <> ? AND shared = ?').bind(uid, hash, shared), // solo sustituye al del mismo tipo
+    db.prepare('UPDATE socios SET sent = ?, expires = ? WHERE id = ?').bind(t, expires, row.id),
+  ]);
+  return shared ? { text: inviteText(row.lang, url, letterFor(row).name), expires } : { ok: true };
+}
+/** Las invitaciones programadas que ya tocan. */
+export async function sendDue(db, env, notify, t = now()) {
+  await ensureMembers(db);
+  return runDue(db, { t, notify, send: async (row, origin) => { const r = await invite(db, env, row, { origin, t, notify }); return r.error ? r : r.account ? 'had' : 'sent'; } });
+}
+
 /** → { data, status } o { error, status } */
 export async function members({ request, env, db, path: [id, action], body, notify }) {
   const m = request.method, t = now(), no = (error, status = 400) => ({ error, status });
@@ -115,7 +148,7 @@ export async function members({ request, env, db, path: [id, action], body, noti
       const account = (r.accepted && acc[r.uid]) || null, ficha = account && links.of(r.uid);
       return { ...await view(env, r, t), account, ficha, maybe: ficha ? [] : links.hits(r.name) }; // maybe: fichas libres con su nombre
     }));
-    return { data: { people, fichas: links.fichas, others: links.others, days: INVITE_DAYS } };
+    return { data: { people, fichas: links.fichas, others: links.others, days: INVITE_DAYS, plan: await planOf(db) } };
   }
   if (!id && m === 'POST') {
     const list = Array.isArray(body.people) ? body.people : [];
@@ -157,9 +190,14 @@ export async function members({ request, env, db, path: [id, action], body, noti
     return r.error ? r : { data: r };
   }
   if (id === 'google' && !action && m === 'PUT') return setGoogle(db, env, body.accounts);
+  if (id === 'programado' && !action) {
+    if (m === 'POST') return schedule(db, body, new URL(request.url).origin, t);
+    if (m === 'DELETE') return cancel(db);
+    if (m === 'PUT') return clear(db);
+  }
   const row = id && await db.prepare('SELECT * FROM socios WHERE id = ?').bind(id).first();
   if (!row) return no('Esa persona ya no está en la lista.', 404);
-  const letter = (url) => compose('invite', row.lang, url, { name: row.name.split(' ')[0] });
+  const letter = (url) => compose('invite', row.lang, url, letterFor(row));
 
   // Lo mismo que se enviaría, con un enlace que no abre nada. No envía ni crea la cuenta.
   if (m === 'GET' && action === 'preview') {
@@ -169,27 +207,9 @@ export async function members({ request, env, db, path: [id, action], body, noti
   }
   if (m === 'POST' && (action === 'send' || action === 'link')) {
     if (row.accepted) return no('Ya ha aceptado.', 409);
-    const to = await open(env, row.enc, row.id), all = await indexes(env, to);
-    const own = await db.prepare(`SELECT e.user_id FROM auth_emails e JOIN auth_users u ON u.id = e.user_id AND u.status = 'active' WHERE e.idx IN (${marks(all)})`).bind(...all).first();
-    if (own) { await settle(db, env, row, own.user_id, t, false); return { data: { ok: true, account: true } }; }
-    const uid = row.uid || random(16), code = random(), hash = await sha(code), expires = t + INVITE_DAYS * 86400, shared = action === 'link' ? 1 : 0;
-    const url = `${new URL(request.url).origin}/mi/#socio=${code}`, first = row.name.split(' ')[0];
-    await db.batch([
-      db.prepare("INSERT OR IGNORE INTO auth_users (id, name, role, status, created) VALUES (?, ?, 'user', 'invited', ?)").bind(uid, row.name, t),
-      db.prepare('INSERT INTO auth_invites (hash, user_id, created, expires, recover, shared) VALUES (?, ?, ?, ?, 0, ?)').bind(hash, uid, t, expires, shared),
-      db.prepare('UPDATE socios SET uid = ? WHERE id = ?').bind(uid, id),
-    ]);
-    const r = shared ? 'sent' : await sendMail(db, env, { kind: 'invite', to, who: all[0], lang: row.lang, url, data: { name: first }, t, notify });
-    if (r !== 'sent') { // el enlace anterior, si lo había, sigue valiendo
-      await db.prepare('DELETE FROM auth_invites WHERE hash = ?').bind(hash).run();
-      return r === 'full' ? { ...no('Hoy no se pueden enviar más emails. Sigue mañana.', 429), code: 'full' }
-        : r === 'address' ? no('Ya se le han enviado varias invitaciones en las últimas 24 horas.', 429) : no('No se ha podido enviar. Prueba dentro de un rato.', 502);
-    }
-    await db.batch([
-      db.prepare('DELETE FROM auth_invites WHERE user_id = ? AND hash <> ? AND shared = ?').bind(uid, hash, shared), // solo sustituye al del mismo tipo
-      db.prepare('UPDATE socios SET sent = ?, expires = ? WHERE id = ?').bind(t, expires, id),
-    ]);
-    return { data: shared ? { text: inviteText(row.lang, url, first), expires } : { ok: true } };
+    const r = await invite(db, env, row, { shared: action === 'link' ? 1 : 0, origin: new URL(request.url).origin, t, notify });
+    if (r.account) return { data: { ok: true, account: true } };
+    return r.error ? r : { data: r.text ? { text: r.text, expires: r.expires } : { ok: true } };
   }
   if (m === 'POST' && action === 'welcome') return welcome(db, env, row, { via: body.via, origin: new URL(request.url).origin, t, notify });
   if (m === 'DELETE' && action === 'help') { await db.prepare('UPDATE socios SET ghelp = NULL WHERE id = ?').bind(id).run(); return { data: { ok: true } }; }

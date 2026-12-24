@@ -135,6 +135,16 @@ Para que nadie salga dos veces en una compra, ni se pierda un pedido al arreglar
 
 Pruebas: `node --test scripts/auth.test.mjs scripts/compras.test.mjs scripts/favorites.test.mjs`.
 
+## Invitaciones a socios programadas
+
+En `/admin/socios/`, «Programar envío» deja las invitaciones listas para una hora. Se confirma con la passkey y después no hace falta nadie delante (`functions/_lib/invitaciones-programadas.js`).
+
+- **Quién las envía:** el Worker `flow-cron`, al llamar cada 3 minutos a `/api/flow/refresh`. Salen de dos en dos, por el tope de consultas de D1. Sin el Worker dependen de la siguiente llamada de GitHub, que puede tardar horas; pasadas 3 no se envían.
+- **A quién:** a quien siga sin aceptar en ese momento. Nadie lo recibe dos veces por un mismo envío. Al terminar, aviso a los dispositivos de administración.
+- **Volver a invitar**, a mano o programado, añade al email que es un recordatorio y que el enlace sustituye a los anteriores.
+
+Pruebas: `node --test scripts/auth.test.mjs`.
+
 ## Compras conjuntas: quién falta y cómo avisarle
 
 `missing()` (`public/js/compra-textos.js`) dice qué le falta a cada persona según el estado; lo usan el panel y el servidor. **Abierta:** no ha entrado, no ha pedido o falta un precio. **Desde que se cierra:** no ha pagado, solo si ya están puestos los portes y el descuento. **Cuando llega:** no ha recogido. Quien organiza no sale.
