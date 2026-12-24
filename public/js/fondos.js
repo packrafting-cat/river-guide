@@ -29,6 +29,9 @@ export const MORE = Object.keys(MAPS).filter((id) => !MAIN.includes(id));
 export const mapName = (id) => MAPS[id][0];
 export const isMap = (id) => Object.hasOwn(MAPS, id);
 
+/** Dirección de una tesela suelta de uno de los cuatro principales (la muestra de la bienvenida). */
+export const tileUrl = (id, z, x, y) => MAPS[id][1].replace('{s}', 'a').replace('{z}', z).replace('{x}', x).replace('{y}', y);
+
 /** Capa de fondo de Leaflet; con un id desconocido, el topográfico. */
 export function baseLayer(L, id) {
   const [, url, maxZoom, attribution, bounds] = MAPS[isMap(id) ? id : 'topo'];

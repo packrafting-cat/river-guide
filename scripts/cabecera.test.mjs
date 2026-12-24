@@ -27,7 +27,7 @@ test('la sesión se comprueba de vez en cuando, no en cada página', () => {
 });
 
 test('los textos de la cabecera están en todos los idiomas', async () => {
-  const texts = ['Entrar', 'Tu cuenta', 'Mi guía', 'Ajustes', 'Más apartados', 'Estadísticas', 'Compañeros', 'Podios', 'Gotas y regalos', 'Compras conjuntas', 'Notificaciones push', 'Cómo funciona', 'Cerrar sesión', 'Has entrado como', 'Entrar en la guía', 'Con la huella, la cara o el PIN de tu dispositivo. Sin contraseña.', 'Ya tengo cuenta: entrar', '¿Es tu primera vez?', 'Nombre o alias', 'Crear mi cuenta', 'Abrir Mi guía sin cuenta', 'He perdido mi dispositivo', 'Pon un nombre o alias.', 'Las passkeys no funcionan en esta dirección.'];
+  const texts = ['Entrar', 'Tu cuenta', 'Mi guía', 'Ajustes', 'Más apartados', 'Estadísticas', 'Compañeros', 'Podios', 'Gotas y regalos', 'Compras conjuntas', 'Notificaciones push', 'Guía de inicio', 'Tour de la app', 'Cerrar sesión', 'Has entrado como', 'Entrar en la guía', 'Con la huella, la cara o el PIN de tu dispositivo. Sin contraseña.', 'Ya tengo cuenta: entrar', '¿Es tu primera vez?', 'Nombre o alias', 'Crear mi cuenta', 'Abrir Mi guía sin cuenta', 'He perdido mi dispositivo', 'Pon un nombre o alias.', 'Las passkeys no funcionan en esta dirección.'];
   const src = await readFile(new URL('../public/js/cabecera.js', import.meta.url), 'utf8');
   for (const t of texts) assert.ok(src.includes(t), t);
   for (const l of ['en', 'ca', 'fr', 'it', 'pl']) {
