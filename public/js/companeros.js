@@ -4,7 +4,7 @@
 import { proposeCompanion, publishLists } from './companion-proposals.js';
 import { profileWizard } from './companion-wizard.js';
 import { shareProfile } from './companion-share.js';
-import { gradeColor } from './config.js';
+import { gradeColor, gradeClass } from './config.js';
 import { loadIndex, esc } from './data.js';
 import { countryList } from './places.js';
 import { companionPath, companionRoute, directoryResults } from './companion-directory.js';
@@ -191,7 +191,7 @@ function renderProfile(cur, people, cal, index) {
     days.length && ['🌱', 'Primer descenso', sec(days.at(-1)), fmtDate(days.at(-1).d)],
     days.length && ['🛶', 'Último descenso', sec(days[0]), fmtDate(days[0].d)],
     longest && kmOf(longest) && ['📏', 'El más largo', sec(longest), `${fmtKm(kmOf(longest))} km`],
-    hardest && ['🌊', 'Agua más brava', sec(hardest), `<i class="gb" style="background:${gradeColor(hardest.g1)}">${esc(hardest.g || '')}</i>`],
+    hardest && ['🌊', 'Agua más brava', sec(hardest), `<i class="gb ${gradeClass(hardest)}">${esc(hardest.g || '')}</i>`],
     byYear[0] && years.length > 1 && ['📆', 'Su mejor año', `<a href="#cp-calendar" data-year="${byYear[0][0]}">${byYear[0][0]}</a>`, `${byYear[0][1].length} descensos · ${fmtKm(byYear[0][1].reduce((t, e) => t + kmOf(e), 0))} km`],
     topMates[0] && ['🧑‍🤝‍🧑', 'Compañero habitual', `<a href="${profileHref(topMates[0][0])}">${esc(pById.get(topMates[0][0]).name)}</a>`, `${topMates[0][1]} descensos juntos`],
   ].filter(Boolean);
@@ -272,7 +272,7 @@ function ride(e, cur, byId, pById, riverHref) {
   const image = safePhoto(e.im || s?.im);
   const href = s ? '/?t=' + encodeURIComponent(e.id) : null;
   return `<li class="cp-ride"><div class="cp-ride-photo">${image ? (href ? `<a href="${href}" tabindex="-1">` : '') + `<img src="${esc(photothumb(image, 360))}" alt="" loading="lazy" referrerpolicy="no-referrer">` + (href ? '</a>' : '') : '<span aria-hidden="true">≈</span>'}</div>
-    <div class="cp-ride-content"><div class="cp-ride-meta"><time datetime="${e.d}">${fmtDate(e.d)}</time>${e.c ? `<span>${esc(e.c)}</span>` : ''}${e.g ? `<i class="gb" style="background:${e.at ? '#4fb3d9' : gradeColor(e.g1)}">${esc(e.g)}</i>` : ''}${kmOf(e) ? `<span>${fmtKm(kmOf(e))} km</span>` : ''}</div>
+    <div class="cp-ride-content"><div class="cp-ride-meta"><time datetime="${e.d}">${fmtDate(e.d)}</time>${e.c ? `<span>${esc(e.c)}</span>` : ''}${e.g ? `<i class="gb ${gradeClass(e)}">${esc(e.g)}</i>` : ''}${kmOf(e) ? `<span>${fmtKm(kmOf(e))} km</span>` : ''}</div>
     <a class="cp-ride-river" href="${esc(riverHref(e.r))}">${esc(e.r)}</a>
     <div class="cp-ride-title">${href ? `<a href="${href}">${esc(e.s || e.r)}</a>` : esc(e.s || e.r)}</div>
     ${others.length ? `<div class="cp-ride-mates">Con ${others.map((o) => `<a href="${profileHref(o.id)}">${esc(o.name)}</a>`).join(', ')}</div>` : ''}

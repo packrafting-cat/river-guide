@@ -2,7 +2,7 @@
 // La página llega ya ordenada por río y agrupada por inicial (HTML estático, bueno para SEO); este script la reorganiza
 // en el navegador. Son más de 2.000 fichas: se pintan primero las que se ven y el resto por tandas, en los ratos libres.
 import { countryList, countRivers, regionCountries, riverSlugOf } from './places.js';
-import { colorFor } from './config.js';
+import { gradeClass } from './config.js';
 import { getSettings } from './settings.js';
 const favSet = () => { try { return new Set(JSON.parse(localStorage.getItem('rg-favs')) || []); } catch { return new Set(); } };
 const norm = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -296,7 +296,7 @@ if (managed && input) {
 // Sus elementos se crean al pintarlos (nodesOf); hasta entonces solo son datos.
 const kmText = (k) => (Math.round(k * 10) / 10).toString().replace('.', ',');
 const row = (o, html) => ({ dataset: Object.fromEntries(Object.entries(o).map(([k, v]) => [k, String(v ?? '')])), node: null, html });
-const gradeTag = (s) => `<i class="gb" translate="no" style="background:${colorFor(s)}">${esc(s.g || '–')}</i>`;
+const gradeTag = (s) => `<i class="gb ${gradeClass(s)}" translate="no">${esc(s.g || '–')}</i>`;
 const RM_TAG = '<span class="bm rm">RiverMap</span>';
 const nodes = (html) => { const t = document.createElement('template'); t.innerHTML = html; return [...t.content.children]; };
 

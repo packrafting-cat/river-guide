@@ -44,3 +44,19 @@
 .rio .tr-river-list { padding: 6px 0 0; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); }
 @media (max-width: 720px) { .rio .tr-river-list { grid-template-columns: minmax(0, 1fr); } }
 .rio .tr-river-list .bm { display: inline-block; margin-top: 4px; }
+/* Tramo en una lista: nombre arriba (dos líneas como mucho) y los datos en una línea */
+.rio .tr-river-list { gap: 6px 8px; }
+.rio .tr-river-list li a:has(.tl) { padding: 7px 10px; height: 100%; }
+.tl b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-size: 15px; font-weight: 600; line-height: 1.25; }
+.sections li .tl small { margin-top: 3px; font-size: 13px; line-height: 1.5; }
+.tl .gb { display: inline-block; min-width: 0; padding: 0 7px; margin-right: 3px; }
+.tl .tl-km { color: var(--ink); font-weight: 600; }
+.tl small > span { white-space: nowrap; }
+.tl small > span:not(.bm):has(+ span:not(.bm))::after { content: ' ·'; font-weight: 400; color: var(--muted); }
+.rio .tr-river-list .tl .bm { margin: 0 0 0 4px; padding: 0 7px; }
+.rio .basin-river :is(h2, h3) small { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 4px; }
+
+@media (max-width: 720px) {
+  .rio .tr-river-list li a:has(.tl) .th { width: 56px; height: 42px; }
+  .rio .tr-river-list .tl .bm.draft { display: none; } /* que falte el artículo no ayuda a elegir río; ocupa otra línea */
+}

@@ -240,6 +240,21 @@ a { color: var(--accent-ink); }
 .facts dt { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
 .facts dd { margin: 2px 0 0; font-weight: 600; }
 .grade { color: #fff; padding: 1px 8px; border-radius: 6px; font-size: 14px; }
+/* Etiquetas de dificultad (.gb en listas y .grade en fichas): mismo código de colores que el mapa, con fondo claro y
+   texto oscuro para que se lean (6:1 o más). La V+ sigue en negro: es la que más tiene que verse. Clase: gradeClass (config.js). */
+.gr-at { background: #dbf0f8; color: #14566f; }
+.gr-2 { background: #d9f1e2; color: #17603a; }
+.gr-3 { background: #dceafa; color: #174f88; }
+.gr-4 { background: #fde3d1; color: #8a3808; }
+.gr-5 { background: #1b1b1b; color: #fff; }
+.gr-0 { background: #e6ebee; color: #46535d; }
+.grade[class*="gr-"] { font-weight: 700; }
+[data-theme=dark] .gr-at { background: #134357; color: #b4e4f5; }
+[data-theme=dark] .gr-2 { background: #18442b; color: #aee8c4; }
+[data-theme=dark] .gr-3 { background: #1a3f66; color: #b9d8f9; }
+[data-theme=dark] .gr-4 { background: #5c3113; color: #ffcfae; }
+[data-theme=dark] .gr-5 { background: #000; box-shadow: inset 0 0 0 1px #9db0bb; }
+[data-theme=dark] .gr-0 { background: #30414c; color: #ccd6dc; }
 .stars { color: #f2a900; letter-spacing: 1px; }
 .block h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 16px 0 6px; }
 .block p { margin: 4px 0; line-height: 1.45; }
