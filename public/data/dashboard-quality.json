@@ -4523,7 +4523,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "cabe-t2-bajo-cabe": {
       "gps": true,
@@ -4536,7 +4536,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "sil-canon-de-sobradelo-en-el-rio-sil": {
       "gps": true,
