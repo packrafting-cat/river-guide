@@ -94,9 +94,9 @@
           <section id="puntos" class="tr-block"><h2>Rápidos, peligros y waypoints</h2>
             <div class="tr-table-wrap"><table class="tr-wps">
               <thead><tr><th>PK</th><th>Punto</th><th>Tipo</th><th>Lat / Lon</th></tr></thead>
-              <tbody><tr class="pt-row wp-start" data-ll="16.368336,-93.126295" tabindex="0" title="Ver en el mapa"><td class="wp-pk">0,00</td><td class="wp-name"><b>Inicio</b><small class="pt-desc">Ignacio Zaragoza</small></td><td class="wp-ico"><span class="wp-ic wp-in" title="Embarque" aria-label="Embarque">▶</span><small>Embarque</small></td><td class="wp-ll"><a class="mono" href="https://www.google.com/maps/search/?api=1&query=16.368336,-93.126295" target="_blank" rel="noopener" title="Abrir en Google Maps">16.36834, -93.12629</a><span class="wp-go"><a href="https://www.google.com/maps/dir/?api=1&destination=16.368336,-93.126295" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=16.368336,-93.126295&navigate=yes" target="_blank" rel="noopener">Waze</a></span></td></tr></tbody>
+              <tbody><tr class="pt-row wp-start" data-ll="16.368336,-93.126295" tabindex="0" title="Ver en el mapa"><td class="wp-pk">0,00</td><td class="wp-name"><b>Inicio</b><small class="pt-desc">Ignacio Zaragoza</small></td><td class="wp-ico"><span class="wp-ic wp-in" title="Embarque" aria-label="Embarque">▶</span><small>Embarque</small></td><td class="wp-ll"><a class="mono" href="https://www.google.com/maps/search/?api=1&query=16.368336,-93.126295" target="_blank" rel="noopener" title="Abrir en Google Maps">16.36834, -93.12629</a><span class="wp-go"><a href="https://www.google.com/maps/dir/?api=1&destination=16.368336,-93.126295" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=16.368336,-93.126295&navigate=yes" target="_blank" rel="noopener">Waze</a></span></td></tr><tr class="pt-row wp-end" data-ll="16.49285,-92.97767" tabindex="0" title="Ver en el mapa"><td class="wp-pk">26,94</td><td class="wp-name"><b>Fin</b><small class="pt-desc">Julián Grajales</small></td><td class="wp-ico"><span class="wp-ic wp-out" title="Desembarque" aria-label="Desembarque">🏁</span><small>Desembarque</small></td><td class="wp-ll"><a class="mono" href="https://www.google.com/maps/search/?api=1&query=16.49285,-92.97767" target="_blank" rel="noopener" title="Abrir en Google Maps">16.49285, -92.97767</a><span class="wp-go"><a href="https://www.google.com/maps/dir/?api=1&destination=16.49285,-92.97767" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=16.49285,-92.97767&navigate=yes" target="_blank" rel="noopener">Waze</a></span></td></tr></tbody>
             </table></div>
-            <p class="note">Falta la coordenada del desembarque en la hoja.</p>
+            
             <p class="note">Aún no tenemos rápidos ni peligros situados en este tramo. Los ríos cambian (crecidas, árboles caídos): <a href="mailto:info@packrafting.cat?subject=R%C3%A1pidos%20y%20peligros%20%C2%B7%20Santo%20Domingo%20(Grijalva)%20%C2%B7%20Ca%C3%B1%C3%B3n%3A%20Ignacio%20Zaragoza%20%E2%80%93%20Juli%C3%A1n%20Grajales">avísanos de cualquier cambio →</a></p>
           </section>
           
@@ -114,10 +114,10 @@
             <div id="tr-map" class="tr-map" role="img" aria-label="Mapa del tramo"></div>
             <ul class="tr-legend" aria-label="Leyenda del mapa">
               <li><i class="lg-dot" style="background:#2f9e5b"></i>Embarque</li>
+              <li><i class="lg-dot" style="background:#c0392b"></i>Desembarque</li>
+              <li><i class="lg-line"></i>Cauce (OpenStreetMap, orientativo)</li>
               
-              
-              
-              
+              <li><i class="lg-arrow" aria-hidden="true">➤</i>Sentido de la corriente</li>
             </ul>
             <p class="note"><a href="/?t=santo-domingo-grijalva-canon-ignacio-zaragoza-julian-grajales" data-to-map>Abrir en el mapa completo →</a></p>
           </section>
@@ -143,12 +143,12 @@
               
               
               
-              
-              
+              <button type="button" class="btn" data-gpx="track">Descargar GPX del cauce</button>
+              <button type="button" class="btn" data-gpx="track-kml" title="Descarga el KML; se abre con Google Earth (en el ordenador, Google Earth Pro; en Google Earth web: Proyectos → Abrir → Importar archivo KML)">Descargar KML del cauce</button>
               <button type="button" class="btn" data-gpx="points">Descargar GPX de embarque y desembarque</button>
               
             </div>
-            <p class="note"></p>
+            <p class="note">El GPX y el KML del cauce salen de OpenStreetMap y son orientativos. </p>
           </section>
           <section id="descensos" class="tr-block"><h2>Nuestros descensos <small>0</small></h2>
             <p class="tr-none">Aún no lo hemos bajado: la información viene de otras fuentes y de nuestro reconocimiento del tramo.</p>
@@ -161,7 +161,7 @@
           <div class="tr-community"><div id="cm-slot"></div><div id="cm-support-slot"></div></div>
           
           
-          <section id="creditos" class="tr-block tr-credits"><h2>Fuentes y créditos</h2><ul><li><b>Datos del tramo:</b> <a href="https://www.mayanwhitewater.com/rivers/chiapas/sd-grijalva.html" target="_blank" rel="noopener">Mayan Whitewater</a>, con permiso de su autor. Packrafting.cat aún no los ha comprobado en el río.</li><li><b>Meteo:</b> <a href="/fuentes/#open-meteo">Open-Meteo</a> <small>(CC BY 4.0)</small> y <a href="/fuentes/#windy">Windy</a>. <b>Perfil:</b> altitudes del GPS o de Open-Meteo (Copernicus DEM).</li><li><b>Mapas:</b> © colaboradores de OpenStreetMap (ODbL), OpenTopoMap (CC BY-SA) e imágenes de Esri.</li></ul><p class="note">Todas las fuentes que usa la guía, con sus licencias: <a href="/fuentes/">/fuentes/</a>.</p></section>
+          <section id="creditos" class="tr-block tr-credits"><h2>Fuentes y créditos</h2><ul><li><b>Datos del tramo:</b> <a href="https://www.mayanwhitewater.com/rivers/chiapas/sd-grijalva.html" target="_blank" rel="noopener">Mayan Whitewater</a>, con permiso de su autor. Packrafting.cat aún no los ha comprobado en el río.</li><li><b>Trazado:</b> cauce de <a href="/fuentes/#openstreetmap">OpenStreetMap</a> <small>(ODbL)</small> © colaboradores de OpenStreetMap.</li><li><b>Meteo:</b> <a href="/fuentes/#open-meteo">Open-Meteo</a> <small>(CC BY 4.0)</small> y <a href="/fuentes/#windy">Windy</a>. <b>Perfil:</b> altitudes del GPS o de Open-Meteo (Copernicus DEM).</li><li><b>Mapas:</b> © colaboradores de OpenStreetMap (ODbL), OpenTopoMap (CC BY-SA) e imágenes de Esri.</li></ul><p class="note">Todas las fuentes que usa la guía, con sus licencias: <a href="/fuentes/">/fuentes/</a>.</p></section>
       </div>
 
 
@@ -171,7 +171,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"santo-domingo-grijalva-canon-ignacio-zaragoza-julian-grajales","start":[16.368336,-93.126295],"end":null,"track":false,"loop":false,"kind":"river","flatwater":false,"gmin":2,"gmax":2,"grade":"II","profileRef":null,"color":"#2f9e5b","flow":null,"links":null,"image":null,"imageFull":null,"imageAlt":"Santo Domingo (Grijalva) · Cañón: Ignacio Zaragoza – Julián Grajales","imageCaption":null,"gallery":null,"albums":null,"highlights":"Porteos: uno de clase III.","blog":null,"draft":false,"blogState":null,"river":"Santo Domingo (Grijalva)","section":"Cañón: Ignacio Zaragoza – Julián Grajales","title":"Santo Domingo (Grijalva) · Cañón: Ignacio Zaragoza – Julián Grajales","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/santo-domingo-grijalva/canon-ignacio-zaragoza-julian-grajales/","km":27,"split":null,"points":[],"variants":[]}</script>
+  <script type="application/json" id="tramo-data">{"id":"santo-domingo-grijalva-canon-ignacio-zaragoza-julian-grajales","start":[16.368336,-93.126295],"end":[16.49285,-92.97767],"track":true,"loop":false,"kind":"river","flatwater":false,"gmin":2,"gmax":2,"grade":"II","profileRef":null,"color":"#2f9e5b","flow":null,"links":null,"image":null,"imageFull":null,"imageAlt":"Santo Domingo (Grijalva) · Cañón: Ignacio Zaragoza – Julián Grajales","imageCaption":null,"gallery":null,"albums":null,"highlights":"Porteos: uno de clase III.","blog":null,"draft":false,"blogState":null,"river":"Santo Domingo (Grijalva)","section":"Cañón: Ignacio Zaragoza – Julián Grajales","title":"Santo Domingo (Grijalva) · Cañón: Ignacio Zaragoza – Julián Grajales","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/santo-domingo-grijalva/canon-ignacio-zaragoza-julian-grajales/","km":26.94,"split":null,"points":[],"variants":[]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">

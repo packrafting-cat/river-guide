@@ -13,7 +13,10 @@
     16.596386,
     -90.65408
   ],
-  "end": null,
+  "end": [
+    16.82678,
+    -90.88034
+  ],
   "km": 42,
   "duration": null,
   "transport": null,
@@ -71,7 +74,10 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/usumacinta-upper.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 42.14,
+    "matched": true
+  },
   "page": "/rios/usumacinta/alto-confluencia-lacantun-chixoy-frontera-corozal/",
   "engagement": null,
   "split": null,

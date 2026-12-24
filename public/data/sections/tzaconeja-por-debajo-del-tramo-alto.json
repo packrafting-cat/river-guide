@@ -13,7 +13,10 @@
     16.687432,
     -92.01658
   ],
-  "end": null,
+  "end": [
+    16.70688,
+    -91.96428
+  ],
   "km": 0,
   "duration": null,
   "transport": null,
@@ -55,10 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/tzaconeja.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 8.86,
+    "matched": true
+  },
   "page": "/rios/tzaconeja/por-debajo-del-tramo-alto/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
 }

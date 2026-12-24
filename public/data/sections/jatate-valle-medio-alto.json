@@ -13,7 +13,10 @@
     16.863774,
     -91.7414
   ],
-  "end": null,
+  "end": [
+    16.72642,
+    -91.57804
+  ],
   "km": 0,
   "duration": null,
   "transport": null,
@@ -53,10 +56,18 @@
   "videos": null,
   "links": {},
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 34.26,
+    "matched": true
+  },
   "page": "/rios/jatate/valle-medio-alto/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 5.5,
+    "max": 7.5,
+    "text": "5,5–7,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

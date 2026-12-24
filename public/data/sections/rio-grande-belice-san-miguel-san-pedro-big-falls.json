@@ -13,7 +13,10 @@
     16.291904,
     -88.929144
   ],
-  "end": null,
+  "end": [
+    16.25563,
+    -88.88547
+  ],
   "km": 0,
   "duration": null,
   "transport": null,
@@ -55,10 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/belize/grande.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 15.17,
+    "matched": true
+  },
   "page": "/rios/rio-grande-belice/san-miguel-san-pedro-big-falls/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

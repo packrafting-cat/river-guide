@@ -13,7 +13,10 @@
     17.04734,
     -89.062129
   ],
-  "end": null,
+  "end": [
+    17.15957,
+    -89.06749
+  ],
   "km": 0,
   "duration": null,
   "transport": null,
@@ -55,10 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/belize/macal-lower.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 18.65,
+    "matched": true
+  },
   "page": "/rios/macal/black-rock-lodge-san-ignacio/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 3.5,
+    "max": 5,
+    "text": "3,5–5 h",
+    "basis": "distancia y dificultad"
+  }
 }

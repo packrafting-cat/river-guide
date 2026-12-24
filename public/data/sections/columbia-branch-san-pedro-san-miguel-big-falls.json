@@ -13,7 +13,10 @@
     16.271265,
     -88.951471
   ],
-  "end": null,
+  "end": [
+    16.26101,
+    -88.91442
+  ],
   "km": 0,
   "duration": null,
   "transport": null,
@@ -55,10 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/belize/grande.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 11.26,
+    "matched": true
+  },
   "page": "/rios/columbia-branch/san-pedro-san-miguel-big-falls/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

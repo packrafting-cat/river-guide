@@ -13,7 +13,10 @@
     17.133381,
     -92.634654
   ],
-  "end": null,
+  "end": [
+    17.18366,
+    -92.67242
+  ],
   "km": 8.5,
   "duration": null,
   "transport": null,

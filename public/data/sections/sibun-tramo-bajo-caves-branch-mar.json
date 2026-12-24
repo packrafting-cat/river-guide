@@ -13,7 +13,10 @@
     17.109583,
     -88.659539
   ],
-  "end": null,
+  "end": [
+    17.42643,
+    -88.2606
+  ],
   "km": 0,
   "duration": null,
   "transport": null,
@@ -55,10 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/belize/sibun-lower.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 111.67,
+    "matched": true
+  },
   "page": "/rios/sibun/tramo-bajo-caves-branch-mar/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 17.5,
+    "max": 24.5,
+    "text": "17,5–24,5 h (varias jornadas)",
+    "basis": "distancia y dificultad"
+  }
 }

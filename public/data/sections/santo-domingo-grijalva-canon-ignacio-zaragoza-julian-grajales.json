@@ -13,7 +13,10 @@
     16.368336,
     -93.126295
   ],
-  "end": null,
+  "end": [
+    16.49285,
+    -92.97767
+  ],
   "km": 27,
   "duration": null,
   "transport": null,
@@ -55,7 +58,10 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/sd-grijalva.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 26.94,
+    "matched": true
+  },
   "page": "/rios/santo-domingo-grijalva/canon-ignacio-zaragoza-julian-grajales/",
   "engagement": null,
   "split": null,

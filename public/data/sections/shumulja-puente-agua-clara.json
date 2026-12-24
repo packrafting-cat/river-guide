@@ -13,7 +13,10 @@
     17.27971,
     -92.155239
   ],
-  "end": null,
+  "end": [
+    17.26412,
+    -92.06142
+  ],
   "km": 14.5,
   "duration": null,
   "transport": null,
@@ -55,7 +58,10 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/shumulja.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 13.95,
+    "matched": false
+  },
   "page": "/rios/shumulja/puente-agua-clara/",
   "engagement": null,
   "split": null,

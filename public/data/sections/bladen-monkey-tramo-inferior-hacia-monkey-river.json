@@ -13,7 +13,10 @@
     16.470506,
     -88.646591
   ],
-  "end": null,
+  "end": [
+    16.36525,
+    -88.48503
+  ],
   "km": 0,
   "duration": null,
   "transport": null,
@@ -55,10 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/belize/monkey.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 41.49,
+    "matched": false
+  },
   "page": "/rios/bladen-monkey/tramo-inferior-hacia-monkey-river/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 8,
+    "max": 11,
+    "text": "8–11 h (varias jornadas)",
+    "basis": "distancia y dificultad"
+  }
 }

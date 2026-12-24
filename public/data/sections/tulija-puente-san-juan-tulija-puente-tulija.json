@@ -13,7 +13,10 @@
     17.241752,
     -91.969805
   ],
-  "end": null,
+  "end": [
+    17.27488,
+    -92.03478
+  ],
   "km": 14,
   "duration": null,
   "transport": null,
@@ -55,7 +58,10 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/tulija-lower.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 14.5,
+    "matched": true
+  },
   "page": "/rios/tulija/puente-san-juan-tulija-puente-tulija/",
   "engagement": null,
   "split": null,
