@@ -286,3 +286,15 @@ Sigue las instrucciones de `docs/apps-script.gs`: la hoja avisa a GitHub tras 3 
 - [x] Tramos de RiverMap: la Action «Auditorías externas» los descarga (ODbL) y cruza con la guía; se validan en `/admin/rivermap/`; `scripts/apps-script/importar-rivermap.gs` los pasa a la pestaña «RiverMap» de la hoja y la sincronización los publica en `/data/rivermap.json` (capa y filtro «Fuente de los tramos»)
 - [ ] PWA con uso sin conexión
 - [ ] Normalizar regiones en la hoja (Occitania/Occitanie, Catalunya como país, Escocia…)
+
+## Fotos subidas desde la guía
+Componente para cualquier página (`public/js/fotos.js`, estilos en `public/css/fotos.css`): `montarSubida(el, { ctx, alAcabar })` y `montarGaleria(el, { ctx })` o `{ mias: true }`. `ctx` dice a qué va la foto: `tramo:<id>`, `rio:<slug>`, `descenso:<id>`, `persona:<id>` o `calendario`. Se prueba en `/admin/galeria/`; todavía no está en ninguna página pública.
+
+- **Dónde van:** del navegador a Google Drive, sin pasar por Cloudflare; en la D1 (`fotos`) queda la referencia. Con cuenta `@packrafting.cat`, al Drive del socio, con su permiso, que dura una hora y no llega al servidor (`public/js/fotos-drive.js`). Sin ella, al Drive de la cuenta de la guía: el servidor abre la subida y comprueba después el archivo (`functions/_lib/fotos.js`).
+- **Permiso:** `drive.file`. La guía solo ve lo que se ha subido con ella.
+- **Dos archivos por foto:** el original, que no se comparte nunca, y una copia de 2.560 px sin ubicación ni datos de la cámara, que es la que se comparte por enlace y se enseña.
+- **Quién las ve:** públicas por defecto. Las de los socios, al momento; las demás, cuando el equipo las revisa. «Solo para mí» pide tener cuenta en la guía.
+- **Límites:** 400 fotos al día por cuenta y 60 sin cuenta; 60 MB por foto; JPG, PNG o WebP.
+- **Configurar:** en Google Cloud (`river-guide-517907`), cliente OAuth de tipo aplicación web, audiencia «Interna», con el dominio de la guía como origen de JavaScript y la API de Drive activa. En Cloudflare Pages, `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET` (secreto). Después, en `/admin/galeria/`, «Conectar la cuenta»; el permiso duradero se guarda cifrado con `EMAIL_SECRET`.
+- **Antes de ponerlo en una página pública:** añadirlo a `/privacidad/` y `dataNote` junto al botón.
+- **Prueba:** `node --test scripts/fotos.test.mjs`.

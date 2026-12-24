@@ -1,0 +1,70 @@
+/**
+ * Fotos subidas desde la guía (functions/_lib/fotos.js).
+ *   GET    /api/fotos?ctx=tramo:<id>       → { fotos } públicas
+ *   GET    /api/fotos/como                 → { client, casa: 'socio' | 'app' | '', google, cuenta } cómo puede subir quien pregunta
+ *   GET    /api/fotos/mias · /ver/<id>     las suyas (con cid si no hay cuenta) y la imagen de las que no son públicas
+ *   POST   /api/fotos/socio                { ctx, fotos: [{ orig, web, w, h, t, vis, pie }] } ya subidas a su Drive
+ *   POST   /api/fotos/app                  { ctx, type, size, web, w, h, t, vis, pie, cid } → { id, orig, web } direcciones de subida
+ *   POST   /api/fotos/app/<id>             { orig, web, cid } ya han llegado
+ *   PUT    /api/fotos/<id>                 { vis?, pie?, cid } · DELETE /api/fotos/<id> { cid }
+ * Equipo (zona «fotos»): GET /api/fotos/equipo por revisar · PUT /api/fotos/equipo/<id> { si } · DELETE /api/fotos/equipo/<id> la retira
+ * Responsable: GET · POST { code } /api/fotos/cuenta   la cuenta de Google de la guía
+ */
+import { FRESH_SECONDS, allowed, deny, now, sameOrigin, whoami } from '../../_lib/auth.js';
+import { identity } from '../../_lib/accounts.js';
+import { googleOf } from '../../_lib/cuentas-google.js';
+import { abrir, apuntar, cambiar, cerrar, conectar, cuentaApp, ensureFotos, ipOf, mias, pendientes, publicas, quitar, retirar, revisar, ver } from '../../_lib/fotos.js';
+
+const json = (data, status = 200, cache = 'no-store') => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': cache } });
+const dar = (r) => (r.error ? json({ error: r.error, code: r.code }, r.status || 400) : json(r));
+
+export async function onRequest({ request, env, params }) {
+  const db = env.DB, url = new URL(request.url), [que = '', id] = params.path || [], m = request.method;
+  if (!db) return json({ error: 'falta la base de datos D1 (binding DB)' }, 500);
+  if (!sameOrigin(request)) return json({ error: 'no autorizado' }, 403);
+  let b = {};
+  if (m !== 'GET') {
+    const t = await request.text();
+    if (t.length > 60_000) return json({ error: 'demasiado grande' }, 413);
+    try { b = JSON.parse(t || '{}') || {}; } catch { return json({ error: 'JSON no válido' }, 400); }
+  }
+  await ensureFotos(db);
+  try {
+    if (que === 'equipo') {
+      const stop = await deny(request, env, 'fotos');
+      if (stop) return stop;
+      if (m === 'GET' && !id) return json(await pendientes(db));
+      if (m === 'PUT' && id) return dar(await revisar(db, env, id, b.si === true));
+      if (m === 'DELETE' && id) return dar(await retirar(db, env, id));
+      return json({ error: 'no encontrado' }, 404);
+    }
+    if (que === 'cuenta') {
+      const stop = await deny(request, env, 'accesos');
+      if (stop) return stop;
+      if (m === 'GET') return json({ client: env.GOOGLE_CLIENT_ID || '', secret: !!env.GOOGLE_CLIENT_SECRET, address: await cuentaApp(db) });
+      if (m !== 'POST') return json({ error: 'método no permitido' }, 405);
+      if (now() - (await whoami(request, env)).verified > FRESH_SECONDS) return json({ error: 'Confirma que eres tú para hacer este cambio.', code: 'verify' }, 403);
+      return dar(await conectar(db, env, b.code));
+    }
+    const who = await whoami(request, env), quien = await identity(request, env, m === 'GET' ? request.headers.get('x-rg-cid') : b.cid);
+    if (m === 'GET') {
+      if (!que) return dar(await publicas(db, url.searchParams.get('ctx')));
+      if (que === 'como') {
+        const google = env.GOOGLE_CLIENT_ID && who?.id && env.EMAIL_SECRET ? await googleOf(db, env, who.id) : null, app = env.GOOGLE_CLIENT_SECRET && await cuentaApp(db);
+        return json({ client: env.GOOGLE_CLIENT_ID || '', casa: google ? 'socio' : app ? 'app' : '', google: google?.address || '', cuenta: !!who?.id });
+      }
+      if (que === 'mias') return json(quien ? await mias(db, quien) : { fotos: [] });
+      if (que === 'ver' && id) return await ver(db, env, id, { quien, equipo: !!await allowed(request, env, 'fotos') }) || json({ error: 'no encontrado' }, 404);
+      return json({ error: 'no encontrado' }, 404);
+    }
+    if (!quien) return json({ error: 'Recarga la página y vuelve a intentarlo.' }, 401);
+    if (m === 'POST' && que === 'socio') return who?.id && env.EMAIL_SECRET && await googleOf(db, env, who.id) ? dar(await apuntar(db, who, b)) : json({ error: 'Tu cuenta de la guía no tiene ninguna cuenta de @packrafting.cat. Escríbenos y lo miramos.' }, 403);
+    if (m === 'POST' && que === 'app') return dar(id ? await cerrar(db, env, { quien, who }, id, b) : await abrir(db, env, { quien, who, ip: await ipOf(request), origin: url.origin }, b));
+    if (m === 'PUT' && que && !id) return dar(await cambiar(db, env, { quien, who }, que, b));
+    if (m === 'DELETE' && que && !id) return dar(await quitar(db, env, quien, que));
+    return json({ error: 'no encontrado' }, 404);
+  } catch (e) {
+    console.error('fotos:', e?.message);
+    return json({ error: 'Google Drive no ha respondido. Prueba dentro de un rato.' }, 502);
+  }
+}

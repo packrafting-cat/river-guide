@@ -1,0 +1,162 @@
+/**
+ * Subir y ver fotos en cualquier página de la guía.
+ *   import { montarSubida, montarGaleria } from '/js/fotos.js?v=1';
+ *   const g = montarGaleria(el, { ctx: 'tramo:mijares-…' });      // o { mias: true }
+ *   montarSubida(el, { ctx: 'tramo:mijares-…', alAcabar: g.recargar });
+ * Los estilos están en /css/fotos.css. A dónde va cada archivo: functions/_lib/fotos.js.
+ */
+import { MAX_ORIGINAL, MAX_WEB, TIPOS, fechaExif, paraVisor, reducir } from './fotos-modelo.js?v=1';
+import * as drive from './fotos-drive.js?v=1';
+import { openGallery } from './gallery.js?v=2';
+
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+/** El mismo identificador que las demás aportaciones sin cuenta (comunidad.js). Se crea solo al subir algo. */
+function cid(crear) {
+  let id = ''; try { id = JSON.parse(localStorage.getItem('rg-cid')) || ''; } catch { /* sin almacenamiento */ }
+  if (!id && crear) { id = crypto.randomUUID(); try { localStorage.setItem('rg-cid', JSON.stringify(id)); } catch { /* solo para esta visita */ } }
+  return id;
+}
+async function api(path, method = 'GET', body) {
+  let r;
+  try { r = await fetch(`/api/fotos${path}`, { method, cache: 'no-store', headers: body ? { 'content-type': 'application/json' } : { 'x-rg-cid': cid() }, body: body && JSON.stringify({ ...body, cid: cid(method === 'POST') }) }); } catch { throw new Error('Sin conexión. Vuelve a intentarlo.'); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(j.error || 'No se ha podido guardar. Vuelve a intentarlo.'), { status: r.status, code: j.code });
+  return j;
+}
+let modo;
+const como = () => modo ||= api('/como').catch((e) => { modo = null; throw e; });
+
+/** La copia para la web: más pequeña y sin los datos de la cámara (ubicación, modelo…), porque se vuelve a dibujar. */
+async function copia(file) {
+  const img = await createImageBitmap(file, { imageOrientation: 'from-image' }), [w, h] = reducir(img.width, img.height), c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, w, h);
+  const size = { w: img.width, h: img.height }; img.close();
+  for (const q of [0.86, 0.7, 0.5]) { const blob = await new Promise((ok) => c.toBlob(ok, 'image/jpeg', q)); if (blob && blob.size <= MAX_WEB) { c.width = 0; return { blob, ...size }; } }
+  throw new Error('No se ha podido preparar esta foto.');
+}
+const fecha = async (f) => fechaExif(new Uint8Array(await f.slice(0, 256e3).arrayBuffer()));
+
+/** Botón «Añadir fotos», miniaturas con su estado y «Subir». Móvil: abre la galería del teléfono, con selección múltiple. Ordenador: también arrastrando. */
+export function montarSubida(el, { ctx, alAcabar = () => {} }) {
+  let list = [], n = 0, busy = false, info = null, lock = null;
+  el.classList.add('fsub');
+  el.innerHTML = `<div class="fsub-top"><label class="btn fsub-add">Añadir fotos<input type="file" accept="${TIPOS.join(',')}" multiple></label><p class="fsub-note" data-note></p></div>
+    <ul class="fsub-list" hidden></ul>
+    <div class="fsub-go" hidden><label class="fsub-priv"><input type="checkbox" data-priv> Solo para mí</label><button type="button" class="btn primary" data-go></button></div>
+    <p class="fsub-msg" role="status" aria-live="polite"></p>`;
+  const $ = (s) => el.querySelector(s), ul = $('.fsub-list'), input = $('input[type=file]'), go = $('[data-go]'), priv = $('[data-priv]');
+  const say = (t) => { $('.fsub-msg').textContent = t; };
+  const quedan = () => list.filter((x) => x.st !== 'ok');
+  const nota = () => {
+    if (!info) return;
+    $('[data-note]').textContent = !info.casa ? 'Ahora no se pueden subir fotos.' : info.casa === 'socio' ? `Se guardan en tu Drive (${info.google}) y se ven en la guía.` : 'Se ven en la guía cuando el equipo las revisa.';
+    $('.fsub-priv').hidden = !info.cuenta; input.disabled = !info.casa || busy; $('.fsub-add').classList.toggle('off', input.disabled);
+  };
+  const pintar = () => {
+    const q = quedan();
+    ul.hidden = !list.length; $('.fsub-go').hidden = !q.length && !busy;
+    go.disabled = busy || !q.length; priv.disabled = busy;
+    go.textContent = busy ? 'Subiendo…' : q.some((x) => x.st === 'mal') && q.every((x) => x.st === 'mal') ? 'Reintentar' : q.length === 1 ? 'Subir 1 foto' : `Subir ${q.length} fotos`;
+    nota();
+  };
+  const estado = (x, st, text = '') => {
+    x.st = st; x.li.className = `fsub-item ${st}`;
+    x.li.querySelector('.fsub-st').textContent = { ok: '✓', mal: '!' }[st] || '';
+    x.li.querySelector('.fsub-err').textContent = text; x.li.querySelector('[data-x]').hidden = st === 'sube' || st === 'ok';
+  };
+  const anadir = (files) => {
+    let malas = 0;
+    for (const f of files) {
+      if (!TIPOS.includes(f.type) || f.size > MAX_ORIGINAL) { malas++; continue; }
+      if (list.some((x) => x.f.name === f.name && x.f.size === f.size && x.f.lastModified === f.lastModified)) continue;
+      const x = { k: ++n, f, st: '', li: document.createElement('li'), url: URL.createObjectURL(f) };
+      x.li.innerHTML = `<img src="${x.url}" alt="${esc(f.name)}" loading="lazy" decoding="async"><span class="fsub-st" aria-hidden="true"></span><progress max="1" value="0" aria-label="${esc(f.name)}"></progress><button type="button" data-x aria-label="Quitar">×</button><span class="fsub-err"></span>`;
+      x.li.querySelector('[data-x]').onclick = () => { list = list.filter((y) => y !== x); URL.revokeObjectURL(x.url); x.li.remove(); pintar(); };
+      estado(x, ''); list.push(x); ul.append(x.li);
+    }
+    say(malas ? `${malas === 1 ? 'Hay una foto que no vale' : `Hay ${malas} fotos que no valen`}: solo JPG, PNG o WebP de hasta 60 MB.` : '');
+    if (list.length && info?.casa === 'socio') drive.preparar().catch((e) => say(e.message)); // antes de pulsar «Subir», para que Google no se bloquee
+    pintar();
+  };
+  input.onchange = () => { anadir(input.files); input.value = ''; };
+  el.ondragover = (e) => { if (!busy && [...e.dataTransfer.types].includes('Files')) { e.preventDefault(); el.classList.add('over'); } };
+  el.ondragleave = (e) => { if (!el.contains(e.relatedTarget)) el.classList.remove('over'); };
+  el.ondrop = (e) => { e.preventDefault(); el.classList.remove('over'); if (!busy && info?.casa) anadir(e.dataTransfer.files); };
+
+  async function una(x, vis) {
+    estado(x, 'sube');
+    const bar = x.li.querySelector('progress'), { blob, w, h } = await copia(x.f), t = await fecha(x.f), all = x.f.size + blob.size, hecho = [0, 0];
+    const av = (i, size) => (p) => { hecho[i] = p * size; bar.value = (hecho[0] + hecho[1]) / all; };
+    if (info.casa === 'socio') {
+      x.web ||= await drive.mandar(await drive.abrirSubida(x.f.name.replace(/\.\w+$/, '') + ' (web).jpg', blob, 'web'), blob, av(0, blob.size)); hecho[0] = blob.size;
+      x.orig ||= await drive.mandar(await drive.abrirSubida(x.f.name, x.f, 'orig'), x.f, av(1, x.f.size));
+      if (vis === 'si') await drive.compartir(x.web);
+      await api('/socio', 'POST', { ctx, fotos: [{ orig: x.orig, web: x.web, w, h, t, vis }] });
+    } else {
+      const s = await api('/app', 'POST', { ctx, type: x.f.type, size: x.f.size, web: blob.size, w, h, t, vis });
+      const web = await drive.mandar(s.web, blob, av(0, blob.size)), orig = await drive.mandar(s.orig, x.f, av(1, x.f.size));
+      await api(`/app/${s.id}`, 'POST', { orig, web });
+    }
+    estado(x, 'ok');
+  }
+  const aviso = (e) => { e.preventDefault(); };
+  const despierta = async () => { try { lock = await navigator.wakeLock?.request('screen'); } catch { /* el móvil no deja */ } };
+  const alVolver = () => { if (busy && document.visibilityState === 'visible') despierta(); };
+  go.onclick = async () => {
+    say('');
+    try { if (info.casa === 'socio') await drive.pedir(info); } catch (e) { say(e.message); return; }
+    busy = true; pintar(); addEventListener('beforeunload', aviso); document.addEventListener('visibilitychange', alVolver); despierta();
+    const vis = info.cuenta && priv.checked ? 'no' : 'si', cola = quedan(); let bien = 0, stop = '';
+    await Promise.all([0, 1].map(async () => {
+      for (let x; !stop && (x = cola.shift());) try { await una(x, vis); bien++; } catch (e) { estado(x, 'mal', e.message); if (e.code === 'token' || e.status === 429 || e.code === 'off') stop = e.message; }
+    }));
+    busy = false; removeEventListener('beforeunload', aviso); document.removeEventListener('visibilitychange', alVolver); lock?.release?.().catch(() => {}); lock = null;
+    const mal = list.filter((x) => x.st === 'mal').length;
+    say(stop || (mal ? `${mal === 1 ? 'Una foto no se ha subido' : `${mal} fotos no se han subido`}. Pulsa «Reintentar».` : info.casa === 'app' && vis === 'si' ? '¡Gracias! Se verán cuando el equipo las revise.' : bien === 1 ? 'Foto subida.' : 'Fotos subidas.'));
+    pintar(); if (bien) alAcabar();
+  };
+  como().then((x) => { info = x; pintar(); }).catch((e) => say(e.message));
+  return { anadir };
+}
+
+/** Mosaico de fotos. Al tocar una se abre el visor de siempre. mias: las de quien mira, con «Solo para mí» y «Quitar». */
+export function montarGaleria(el, { ctx = '', mias = false, vacio = '' } = {}) {
+  let fotos = [];
+  el.classList.add('fgal');
+  const say = (t) => { el.querySelector('.fgal-msg').textContent = t; };
+  const pintar = () => {
+    if (!fotos.length) { el.innerHTML = vacio ? `<p class="fgal-none">${esc(vacio)}</p>` : ''; return; }
+    el.innerHTML = `<ul class="fgal-list">${fotos.map((f, i) => {
+      const tag = !mias ? '' : f.vis === 'no' ? 'Solo para mí' : { rev: 'Por revisar', no: 'Retirada' }[f.estado] || '';
+      return `<li><button type="button" class="fgal-pic" data-i="${i}" aria-label="${esc(f.pie || `Foto ${i + 1}`)}">${f.src ? `<img src="${esc(paraVisor(f).mosaic)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : '<span class="fgal-lock">🔒 Ver</span>'}${tag ? `<span class="fgal-tag">${tag}</span>` : ''}</button>${mias ? `<div class="fgal-acts"><button type="button" class="btn-link" data-vis="${i}">${f.vis === 'si' ? 'Solo para mí' : 'Hacer pública'}</button><button type="button" class="btn-link" data-del="${i}">Quitar</button></div>` : ''}</li>`;
+    }).join('')}</ul><p class="fgal-msg" role="status" aria-live="polite"></p>`;
+  };
+  const recargar = async () => {
+    try { ({ fotos } = await api(mias ? '/mias' : `?ctx=${encodeURIComponent(ctx)}`)); pintar(); } catch (e) { el.innerHTML = `<p class="fgal-msg">${esc(e.message)}</p>`; }
+  };
+  const permiso = async (f) => { if (f.casa === 'socio') { const i = await como(); await drive.preparar(); await drive.pedir(i); } };
+  el.onclick = async (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const f = fotos[b.dataset.i ?? b.dataset.vis ?? b.dataset.del]; if (!f) return;
+    if ('i' in b.dataset && f.src) { const l = fotos.filter((x) => x.src); openGallery(l.map(paraVisor), l.indexOf(f)); return; }
+    if ('del' in b.dataset && !confirm(f.casa === 'socio' ? '¿Quitar esta foto de la guía? También irá a la papelera de tu Drive.' : '¿Quitar esta foto de la guía?')) return;
+    b.disabled = true; say('');
+    try {
+      await permiso(f);
+      if ('i' in b.dataset) { f.src = await drive.verPrivada(f.web); pintar(); openGallery([paraVisor(f)], 0); return; }
+      if ('vis' in b.dataset) {
+        const vis = f.vis === 'si' ? 'no' : 'si';
+        if (f.casa === 'socio' && vis === 'si') await drive.compartir(f.web);
+        await api(`/${f.id}`, 'PUT', { vis });
+        if (f.casa === 'socio' && vis === 'no') await drive.dejarDeCompartir(f.web);
+      } else {
+        await api(`/${f.id}`, 'DELETE', {});
+        if (f.casa === 'socio') for (const x of [f.web, f.orig]) await drive.aLaPapelera(x);
+      }
+      await recargar();
+    } catch (x) { say(x.message); b.disabled = false; }
+  };
+  recargar();
+  return { recargar };
+}
