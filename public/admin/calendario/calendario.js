@@ -148,42 +148,52 @@ $('#vista').onpointerup = () => {
 $('#vista').onpointercancel = () => { if (arrastre?.movido) cambio(); arrastre = null; };
 
 // --------------------------------------------------------------- elegir foto
-const OTRO = 'otro'; let abierto = 0;
+const OTRO = 'otro', VOTADAS = 'votadas'; let abierto = 0, candidatas = [];
 /** Los álbumes de las bajadas de ese mes (de cualquier año) y los que ya se han usado en estos calendarios. */
 function albumes() {
   const usados = [...new Set(Object.values(todo).flatMap((l) => Object.values(l).flatMap((h) => h.p.fotos.filter(Boolean).map((f) => f.album))).filter(Boolean))];
   const vistos = new Set(), delMes = descensos.filter((d) => esAlbum(d.f) && (!actual || Number(d.d.slice(5, 7)) === actual) && !vistos.has(d.f) && vistos.add(d.f));
   const op = (v, t) => `<option value="${esc(v)}">${esc(t)}</option>`, de = (u) => { const d = descensos.find((x) => x.f === u); return d ? `${d.r} · ${d.d.slice(0, 4)}` : `…${u.slice(-8)}`; };
-  return `${op('', 'Elige un álbum')}${op(OTRO, 'Pegar un enlace de Google Fotos')}
+  return `${op('', 'Elige un álbum')}${candidatasDe().length ? op(VOTADAS, `Candidatas de los socios (${candidatasDe().length})`) : ''}${op(OTRO, 'Pegar un enlace de Google Fotos')}
     ${usados.length ? `<optgroup label="Ya usados en el calendario">${usados.map((u) => op(u, de(u))).join('')}</optgroup>` : ''}
     <optgroup label="${actual ? `Bajadas de ${nombre(actual).toLowerCase()}` : 'Todas las bajadas'}">${delMes.map((d) => op(d.f, `${d.r}${d.s ? ` · ${d.s}` : ''} · ${d.d.slice(0, 4)}`)).join('')}</optgroup>`;
 }
-function abrirFotos() {
+/** Las aceptadas de este calendario y mes, de más a menos votadas. */
+const candidatasDe = () => candidatas.filter((f) => f.estado === 'si' && f.tipo === tipo && f.mes === actual);
+async function abrirFotos() {
+  try { const r = await api('/api/calfotos/equipo'); if (r.ok) candidatas = (await r.json()).fotos; } catch { /* sin candidatas, quedan los álbumes */ }
   const n = visibles(hoja().p).length;
   $('#fotos-t').textContent = `${nombre(actual)}${n > 1 ? ` · foto ${sel + 1}` : ''}`;
   $('#album').innerHTML = albumes(); $('#album').value = ''; $('#otro').hidden = $('#ver').hidden = true; $('#rejilla').innerHTML = ''; $('#aviso').textContent = '';
   $('#fotos').showModal();
+  if (candidatasDe().length) { $('#album').value = VOTADAS; verCandidatas(); }
 }
+const verCandidatas = () => { abierto++; enseñar(candidatasDe().map((f) => ({ u: f.src, w: f.w, h: f.h, id: f.id, votos: f.votos, antes: f.antes })), ''); };
 async function verAlbum(u) {
   const turno = ++abierto; $('#rejilla').innerHTML = ''; $('#aviso').textContent = 'Abriendo el álbum…';
   let a;
   try { a = await (await fetch(`/api/album?v=2&u=${encodeURIComponent(u)}`)).json(); } catch { a = { error: 'sin conexión' }; }
   if (turno !== abierto) return;
+  enseñar((a.photos || []).filter((f) => !f.v), u, a.error);
+}
+function enseñar(fotos, u, error) {
   // La resolución que daría cada una en el hueco elegido, sin zoom. Primero las que valen, en el orden del álbum.
   const el = lamina(actual).find((x) => x.i === sel), ppp = (f) => Math.round(25.4 / encaje({ ...el, fz: 1 }, f.w, f.h).k);
-  const l = (a.photos || []).filter((f) => !f.v).map((f) => ({ ...f, n: ppp(f) })), sirven = l.filter((f) => f.n >= MINIMA), resto = l.length - sirven.length;
-  $('#aviso').textContent = a.error ? `No se ha podido abrir: ${a.error}.` : !l.length ? 'El álbum no tiene fotos.' : `${sirven.length} de ${l.length} fotos tienen tamaño para este hueco.${resto ? ' Las demás no salen.' : ''}`;
-  $('#rejilla').innerHTML = sirven.map((f) => `<button type="button" data-u="${esc(f.u)}" data-w="${f.w}" data-h="${f.h}" aria-label="Foto de ${f.w} por ${f.h}"><img loading="lazy" src="${esc(f.u)}=w400-h300-c" alt="" referrerpolicy="no-referrer">${f.n < JUSTA ? '<span>justa</span>' : ''}</button>`).join('');
+  const l = fotos.map((f) => ({ ...f, n: ppp(f) })), sirven = l.filter((f) => f.n >= MINIMA), resto = l.length - sirven.length;
+  $('#aviso').textContent = error ? `No se ha podido abrir: ${error}.` : !l.length ? 'No hay fotos.' : `${sirven.length} de ${l.length} fotos tienen tamaño para este hueco.${resto ? ' Las demás no salen.' : ''}`;
+  $('#rejilla').innerHTML = sirven.map((f) => `<button type="button" data-u="${esc(f.u)}" data-w="${f.w}" data-h="${f.h}" data-id="${f.id || ''}" aria-label="Foto de ${f.w} por ${f.h}"><img loading="lazy" src="${esc(f.u)}=w400-h300-c" alt="" referrerpolicy="no-referrer">${f.votos != null || f.n < JUSTA ? `<span>${[f.votos != null && `♥ ${f.votos}`, f.antes && `ya en ${esc(f.antes)}`, f.n < JUSTA && 'justa'].filter(Boolean).join(' · ')}</span>` : ''}</button>`).join('');
   $('#rejilla').dataset.album = u;
 }
 $('#elegir').onclick = abrirFotos;
 $('#cerrar').onclick = () => $('#fotos').close();
-$('#album').onchange = (e) => { const u = e.target.value; $('#otro').hidden = $('#ver').hidden = u !== OTRO; if (u === OTRO) $('#enlace').focus(); else if (u) verAlbum(u); };
+$('#album').onchange = (e) => { const u = e.target.value; $('#otro').hidden = $('#ver').hidden = u !== OTRO; if (u === OTRO) $('#enlace').focus(); else if (u === VOTADAS) verCandidatas(); else if (u) verAlbum(u); };
 $('#abrir').onsubmit = (e) => { e.preventDefault(); const u = $('#enlace').value.trim(); if (esAlbum(u)) verAlbum(u); else $('#aviso').textContent = 'Pega el enlace para compartir de un álbum de Google Fotos.'; };
 $('#rejilla').onclick = (e) => {
   const b = e.target.closest('button'); if (!b) return;
   const { p } = hoja(); while (p.fotos.length <= sel) p.fotos.push(null);
   p.fotos[sel] = { src: b.dataset.u, w: Number(b.dataset.w), h: Number(b.dataset.h), fx: 0.5, fy: 0.5, fz: 1, album: $('#rejilla').dataset.album };
+  const c = candidatas.find((x) => x.id === Number(b.dataset.id));
+  if (c && !p.pie) p.pie = [c.pie, c.autor && `Foto: ${c.autor}`].filter(Boolean).join('. ').slice(0, PIE);
   p.permiso = false; // el permiso era de la foto anterior
   $('#fotos').close(); pintar(); cambio();
 };

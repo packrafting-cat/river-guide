@@ -1,7 +1,8 @@
 /**
  * GET /api/album?u=<enlace compartido de Google Fotos>
- * Devuelve las fotos de un álbum compartido públicamente: { title, photos: [{ u, w, h, v }] }.
+ * Devuelve las fotos de un álbum compartido públicamente: { title, photos: [{ u, w, h, t, v }] }.
  * «v»: 1 si es un vídeo (Google Fotos marca los vídeos con la clave 76647426 en sus datos).
+ * «t»: cuándo se hizo, en milisegundos y con la hora de allí (no siempre viene).
  * «u» es la URL directa de la imagen (lh3.googleusercontent.com), sin sufijo de tamaño.
  * Solo acepta enlaces de Google Fotos (no es un proxy abierto) y guarda la respuesta 12 h en caché.
  * Lo usa el asistente de imágenes destacadas (/admin/fotos/).
@@ -20,7 +21,7 @@ export async function onRequestGet({ request, waitUntil }) {
   if (target.protocol !== 'https:' || !OK_HOSTS.test(target.hostname)) return json({ error: 'solo enlaces de Google Fotos' }, 400);
 
   const cache = caches.default;
-  const key = new Request(`https://album-cache.local/v2/${encodeURIComponent(target.href)}`);
+  const key = new Request(`https://album-cache.local/v3/${encodeURIComponent(target.href)}`);
   const hit = await cache.match(key);
   if (hit) return hit;
 
@@ -39,8 +40,8 @@ export async function onRequestGet({ request, waitUntil }) {
     if (seen.has(base)) continue;
     seen.add(base);
     const end = i + 1 < all.length ? all[i + 1].index : m.index + 3000;
-    const video = html.slice(m.index, Math.min(end, m.index + 3000)).includes('"76647426":[');
-    photos.push({ u: base, w: Number(m[2]), h: Number(m[3]), ...(video ? { v: 1 } : {}) });
+    const rest = html.slice(m.index, Math.min(end, m.index + 3000)), video = rest.includes('"76647426":['), when = rest.match(/\],(\d{12,13}),"[^"]*",(-?\d{1,8}),\d{12,13}/);
+    photos.push({ u: base, w: Number(m[2]), h: Number(m[3]), ...(when ? { t: Number(when[1]) + Number(when[2]) } : {}), ...(video ? { v: 1 } : {}) });
     if (photos.length >= 400) break;
   }
   const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1]?.replace(/\s*-\s*Google (Fotos|Photos)\s*$/, '') || '';
