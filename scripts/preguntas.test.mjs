@@ -11,7 +11,10 @@ import { EMAIL_TABLES } from '../functions/_lib/emails.js';
 import { deleteAccount } from '../functions/_lib/accounts.js';
 import { ensureDescents } from '../functions/_lib/descents.js';
 import { creditColumn } from '../functions/_lib/credits.js';
+import { ensureMembers } from '../functions/_lib/members.js';
 import { sweep } from '../functions/_lib/limpieza.js';
+import { autoLink } from '../functions/_lib/links.js';
+import { claim } from '../functions/_lib/autor.js';
 import { hours, suggest } from '../public/admin/propuestas/preguntas-modelo.js';
 
 const SITE = 'https://kayak-whitewater-river-guide.packrafting.cat', SID = 'genil-isla-alta-palenciana';
@@ -47,6 +50,17 @@ async function world() {
   };
   const propose = async (as, name = 'Ana') => (await go('propuestas', as, 'POST', { fields: { river: 'Genil', section: 'Isla Alta – Palenciana', story: 'Un tramo largo y tranquilo, con rápidos al final.' }, contact: { name } })).j.id;
   return { env, sql, go, propose };
+}
+
+/** Ana es socia con cuenta; Pau, socio sin aceptar, y Eva solo tiene ficha de compañera. */
+async function assignWorld() {
+  const w = await world(), { sql } = w.env.DB; w.go.db = w.env.DB; await ensureMembers(w.env.DB);
+  const add = sql.prepare("INSERT INTO socios (id, uid, name, lang, enc, idx, created, accepted) VALUES (?, ?, ?, 'es', '', ?, 1, ?)");
+  add.run('s0', 'ana', 'Ana Pi Roca', 'x0', 1); add.run('s1', null, 'Pau Riu Font', 'x1', null);
+  sql.exec('CREATE TABLE IF NOT EXISTS companions_admin (key TEXT PRIMARY KEY, body TEXT, updated TEXT)');
+  sql.prepare("INSERT INTO companions_admin VALUES ('data', ?, '')").run(JSON.stringify({ companions: [['pau-riu', 'Pau Riu'], ['ana-pi', 'Ana Pi'], ['eva', 'Eva Sol']].map(([id, name]) => ({ id, name })) }));
+  await autoLink(w.env.DB);
+  return w;
 }
 
 test('preguntar: solo el equipo pregunta, solo su autora responde y una vez', async () => {
@@ -129,4 +143,43 @@ test('las gotas de cada propuesta llegan a su autora', async () => {
   assert.equal((await mine()).gotas, 0);
   await go(`propuestas/${id}/status`, 'admin', 'POST', { status: 'imported', sid: SID });
   assert.equal((await mine()).gotas, 40); assert.equal((await go('mensajes/mios', 'ana', 'POST', {})).j.items[0].url, '/mi/#gracias');
+});
+
+test('asignar el autor: la lista junta a cada persona y solo la ve una persona responsable', async () => {
+  const { go, propose, sql } = await assignWorld(), id = await propose(null, 'Pau');
+  const { people } = (await go('propuestas/personas', 'admin')).j;
+  assert.deepEqual(people, [
+    { key: 'u:ana', name: 'ana', state: 'account', socio: true, also: ['Ana Pi Roca', 'Ana Pi'] }, { key: 'c:eva', name: 'Eva Sol', state: 'none', socio: false },
+    { key: 'u:leo', name: 'leo', state: 'account', socio: false }, { key: 's:s1', name: 'Pau Riu Font', state: 'invited', socio: true, also: ['Pau Riu'] }]);
+  sql.exec("UPDATE auth_users SET role = 'editor' WHERE id = 'leo'"); // el equipo que no gestiona accesos ve la propuesta, pero no la lista
+  assert.equal((await go('propuestas', 'leo')).s, 200); assert.equal((await go('propuestas/personas', 'leo')).s, 403);
+  assert.equal((await go(`propuestas/${id}/autor`, 'leo', 'PUT', { key: 'u:leo' })).s, 403); assert.equal((await go(`propuestas/${id}/autor`, null, 'PUT', { key: 'u:leo' })).s, 401);
+});
+test('asignar a una cuenta: se le puede preguntar, son suyas las gotas y el descenso, y se puede cambiar o quitar', async () => {
+  const { go, propose, sql } = await assignWorld(), id = await propose(null, 'Marta'), put = (key) => go(`propuestas/${id}/autor`, 'admin', 'PUT', { key }), asks = async (who) => (await go('preguntas/mias', who)).j.asks.length;
+  sql.prepare('UPDATE proposals SET fields = json_set(fields, \'$.date\', \'2026-12-01\') WHERE id = ?').run(id);
+  assert.equal((await put('u:nadie')).s, 404); assert.equal((await go(`propuestas/${id}/autor`, 'admin', 'PUT', {})).s, 400);
+  await go(`propuestas/${id}/status`, 'admin', 'POST', { status: 'imported', sid: SID });
+  assert.deepEqual((await put('u:ana')).j, { by: { name: 'ana', state: 'account' }, canAssign: true, from: 'account' });
+  assert.equal(sql.prepare('SELECT cid FROM descents').get().cid, 'u:ana');
+  assert.equal((await go('community/mine?cid=navegador-de-prueba-1', 'ana')).j.proposals[0].gotas, 40);
+  assert.deepEqual((await go(`community/credits/${SID}`)).j.credits.map((x) => x.name), ['Marta'], 'el nombre público no cambia');
+  assert.equal((await go(`preguntas/admin/${id}`, 'admin', 'POST', { items: [{ q: 'hola' }] })).s, 201); assert.equal(await asks('ana'), 1);
+  await put('u:leo'); assert.deepEqual([await asks('ana'), await asks('leo')], [0, 0], 'lo preguntado a otra persona no se le pasa');
+  assert.deepEqual((await put(null)).j, { by: null, canAssign: true, from: null }); assert.equal(sql.prepare('SELECT cid FROM descents').get().cid, null);
+  await put('u:ana'); await deleteAccount(go.db, 'ana');
+  assert.equal(sql.prepare('SELECT assigned FROM proposals WHERE id = ?').get(id).assigned, null);
+  const own = await propose('leo'); assert.equal((await go(`propuestas/${own}/autor`, 'admin', 'PUT', { key: 'u:leo' })).s, 409, 'quien la envió con su cuenta no se cambia');
+});
+test('asignar a quien aún no tiene cuenta: el socio la recibe al aceptar, y desde un navegador se lleva sus preguntas', async () => {
+  const { go, propose, sql } = await assignWorld(), id = await propose(null, ''), put = (key) => go(`propuestas/${id}/autor`, 'admin', 'PUT', { key });
+  assert.deepEqual((await put('c:eva')).j, { by: { name: 'Eva Sol', state: 'none' }, canAssign: true, from: null });
+  assert.equal((await go(`preguntas/admin/${id}`, 'admin', 'POST', { items: [{ q: 'hola' }] })).s, 409);
+  assert.equal((await put('s:s1')).j.by.state, 'invited');
+  await claim(go.db, 's1', 'leo');
+  assert.deepEqual((({ by, from }) => ({ by, from }))((await go(`propuestas/${id}`, 'admin')).j), { by: { name: 'Pau Riu Font', state: 'account' }, from: 'account' });
+  const two = await propose(null); sql.prepare("UPDATE proposals SET cid = 'abc123' WHERE id = ?").run(two);
+  assert.equal((await go(`preguntas/admin/${two}`, 'admin', 'POST', { items: [{ q: 'hola' }] })).s, 201);
+  await go(`propuestas/${two}/autor`, 'admin', 'PUT', { key: 'u:ana' }); assert.equal((await go('preguntas/mias', 'ana')).j.asks.length, 1);
+  assert.equal((await go(`propuestas/${two}/autor`, 'admin', 'PUT', { key: null })).j.from, 'browser');
 });

@@ -7,7 +7,7 @@ import { existingHtml, newHtml, rmOf } from '/js/ruta-asistente.js?v=11';
 import { riverMapUrl } from '/js/rivermap-enlace.js';
 import { ownRange, rangeText, touchesRange } from '/js/rango.js?v=1';
 import { findInSheet, markQuestion } from '/js/propuesta-en-hoja.js?v=3';
-import { WAIT, askRefs, inviteHome, mountAsk } from './preguntas.js?v=1';
+import { WAIT, askRefs, inviteHome, mountAsk } from './preguntas.js?v=2';
 import { api as request, can, gate } from '/admin/session.js?v=1';
 
 const $ = (s) => document.querySelector(s);
@@ -32,6 +32,8 @@ const ST = { pending: 'Pendiente', approved: 'Aprobada', rejected: 'Descartada',
 const preview = new URLSearchParams(location.search).get('vista') === 'ficha';
 if (preview) document.body.classList.add('proposal-preview');
 let refs = {}; // propuestas con preguntas: 'sent' o 'answered'
+/** Quién la envió: a quien se le ha asignado o, si no, el nombre que puso. */
+const authorOf = (p) => p.by?.name || p.name || '';
 let all = [], filter = 'pending', cur = null, ficha = null, base = null, sec = null;
 
 
@@ -62,7 +64,7 @@ function renderList() {
   $('#tabs').innerHTML = Object.entries(ST).map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${filter === k}">${l} (${counts[k]})</button>`).join('') + `<button type="button" data-f="all" aria-pressed="${filter === 'all'}">Todas (${all.length})</button>`;
   const list = all.filter((p) => filter === 'all' || p.status === filter);
   $('#list').innerHTML = list.length ? list.map((p) => `<button type="button" class="li${cur?.id === p.id ? ' sel' : ''}" data-id="${p.id}"><b>${p.kind === 'edit' ? `✏️ Mejora: ${esc(p.sid)}` : esc([p.fields.river, p.fields.section].filter(Boolean).join(' · ') || `Propuesta ${p.id}`)}</b>
-    <small>#${p.id} · ${p.kind === 'edit' ? `${Object.keys(p.fields).filter((k) => k !== 'story' && k !== 'flowSource').length} cambios` : `${esc(p.fields.country || '¿país?')}${p.gpx ? '' : ' · sin GPX'}`} · ${esc(p.name || 'anónimo')} · ${esc(p.created.slice(0, 10))}</small><span class="tag t-${p.status}">${ST[p.status]}</span>${p.ai ? '<span class="tag">✨ IA</span>' : ''}${refs[p.id] ? `<span class="tag ${WAIT[refs[p.id]][1]}">${WAIT[refs[p.id]][0]}</span>` : ''}</button>`).join('') : '<p class="empty">No hay propuestas aquí.</p>';
+    <small>#${p.id} · ${p.kind === 'edit' ? `${Object.keys(p.fields).filter((k) => k !== 'story' && k !== 'flowSource').length} cambios` : `${esc(p.fields.country || '¿país?')}${p.gpx ? '' : ' · sin GPX'}`} · ${esc(authorOf(p) || 'anónimo')} · ${esc(p.created.slice(0, 10))}</small><span class="tag t-${p.status}">${ST[p.status]}</span>${p.ai ? '<span class="tag">✨ IA</span>' : ''}${refs[p.id] ? `<span class="tag ${WAIT[refs[p.id]][1]}">${WAIT[refs[p.id]][0]}</span>` : ''}</button>`).join('') : '<p class="empty">No hay propuestas aquí.</p>';
 }
 $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; renderList(); } });
 $('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) open(Number(b.dataset.id)); });
@@ -143,7 +145,7 @@ async function open(id) {
   $('#detail').innerHTML = `
     <p class="msg" id="msg" hidden></p>
     <div class="meta"><span><b>#${cur.id}</b> <span class="tag t-${cur.status}">${ST[cur.status]}</span></span>
-      <span>Autor: <b>${esc(cur.name || 'anónimo')}</b>${cur.email ? ` · <a href="mailto:${esc(cur.email)}">${esc(cur.email)}</a>` : ''}</span>
+      <span>Autor: <b data-author>${esc(authorOf(cur) || 'anónimo')}</b>${cur.email ? ` · <a href="mailto:${esc(cur.email)}">${esc(cur.email)}</a>` : ''}</span>
       <span>Enviada: ${esc(cur.created.slice(0, 16).replace('T', ' '))}</span>
       ${cur.gpx ? `<span>GPX${edit ? ' nuevo' : ''}: <a href="#" data-dl="${cur.gpx}.gpx">descargar</a> · <a href="#" data-dl="${cur.gpx}.kml">KML</a> · ${s.points || t.pts?.length || 0} puntos${s.creator ? ` · ${esc(s.creator)}` : ''}</span>` : edit ? '' : '<span><b class="no-gpx">Sin GPX</b>: comprueba el embarque y el desembarque en el mapa. El trazado se dibujará por el cauce.</span>'}
       ${edit ? `<span>Mejora de <a href="${esc(sec?.page || `/?t=${cur.sid}`)}" target="_blank" rel="noopener"><b>${esc(sec ? `${sec.river} · ${sec.section}` : cur.sid)}</b> ↗</a>${sec?.source?.row ? ` · fila ${sec.source.row} de «Rutas»` : ''}</span>` : ''}
@@ -181,7 +183,8 @@ async function open(id) {
     d.innerHTML = h.join('');
     d.querySelectorAll('[data-river]').forEach((b) => { b.onclick = () => ficha.set({ river: b.dataset.river, country: b.dataset.country }); });
   });
-  if (!preview) mountAsk($('#asks'), { p: cur, ficha, say: msg, changed: async () => { refs = await askRefs(); renderList(); } });
+  if (!preview) mountAsk($('#asks'), { p: cur, ficha, say: msg, changed: async () => { refs = await askRefs(); renderList(); },
+    assigned: (d) => { Object.assign(cur, d); Object.assign(all.find((p) => p.id === cur.id) || {}, d); $('[data-author]').textContent = authorOf(cur) || 'anónimo'; } });
   if (preview) {
     $('#ficha').querySelectorAll('[contenteditable]').forEach(el => el.setAttribute('contenteditable', 'false'));
     $('#ficha').querySelectorAll('input, select, textarea, .pf-star').forEach(el => { el.disabled = true; });
@@ -218,7 +221,7 @@ function rangeWarning() {
   const own = ownRange(sec?.flow), out = [];
   if (own) out.push(`Este tramo ya tiene un rango de Packrafting.cat (${rangeText(own)}). Si aplicas este en la hoja, lo sustituye.`);
   const others = all.filter((p) => p.id !== cur.id && p.sid === cur.sid && ['pending', 'approved'].includes(p.status) && touchesRange(p.fields));
-  if (others.length) out.push(`Hay más propuestas de rango para este tramo: ${others.map((p) => `#${p.id} (${p.name || 'anónimo'})`).join(', ')}. Solo puede quedar uno.`);
+  if (others.length) out.push(`Hay más propuestas de rango para este tramo: ${others.map((p) => `#${p.id} (${authorOf(p) || 'anónimo'})`).join(', ')}. Solo puede quedar uno.`);
   return out.join('\n');
 }
 function meter() {
@@ -300,13 +303,13 @@ function rowValues() {
   const id = slug(`${f.river || ''}-${f.section || ''}`);
   const water = f.water || 'river';
   const desc = [f.description, f.logistics ? `Logística: ${f.logistics}` : ''].filter(Boolean).join('\n\n');
-  const notes = [`Ruta aportada por ${cur.name || 'un colaborador'} desde /proponer/ (propuesta #${cur.id}, ${cur.created.slice(0, 10)}).`, f.pointsFrom ? `Embarque y desembarque tomados de ${f.pointsFrom}.` : '', !ours && f.date ? `Fecha del descenso: ${dmy(f.date)}.` : '', f.privateNotes || ''].filter(Boolean).join(' ');
+  const notes = [`Ruta aportada por ${authorOf(cur) || 'un colaborador'} desde /proponer/ (propuesta #${cur.id}, ${cur.created.slice(0, 10)}).`, f.pointsFrom ? `Embarque y desembarque tomados de ${f.pointsFrom}.` : '', !ours && f.date ? `Fecha del descenso: ${dmy(f.date)}.` : '', f.privateNotes || ''].filter(Boolean).join(' ');
   return {
     'Río': f.river, 'Tramo': f.section, 'Dia': ours && f.date?.length === 10 ? dmy(f.date) : '', 'País': f.country, 'Región 1': f.region, 'Región 2': f.area,
     'Cuenca Hidrográfica': f.basin, 'Inicio': f.putIn, 'Fin': f.takeOut, 'Ubicación': f.place || f.putIn, 'km': f.km, 'Duración': f.duration,
     'WW': starsTxt(f.ratingWW), 'Paisaje': starsTxt(f.ratingScenery), 'Rapidos, peligros o otros sitios de interés principal': f.highlights,
     'Transporte': f.transport, 'Dificultad': f.difficulty, 'river_class': f.difficulty, 'Caudal Min': f.flowMin, 'Caudal Ideal Min': f.flowGoodMin, 'Caudal Ideal Max': f.flowGoodMax, 'Caudal Max': f.flowMax, 'Medidor': f.gauge,
-    'Persona': cur.name || '', 'Notas': notes, 'Descripción': desc, 'New': '1', '#': ours ? '1' : '0', 'Km1': ours ? f.km : '0',
+    'Persona': authorOf(cur), 'Notas': notes, 'Descripción': desc, 'New': '1', '#': ours ? '1' : '0', 'Km1': ours ? f.km : '0',
     'Club o contacto local o posibles guías': f.localContact, 'Alojamiento recomendado': f.lodging, 'Donde comer?': f.food, 'Actividades complementarias': f.activities,
     'Riu': water === 'river' ? 's' : 'n', 'Lake': water === 'lake' ? 's' : 'n', 'Mar': water === 'sea' ? 's' : 'n', 'Publish': 'n',
     'Latitud_inicio': f.startLat, 'Longitud_inicio': f.startLon, 'LatitudFin': f.endLat, 'LongitudFin': f.endLon, 'Map': f.startLat && f.startLon ? '1' : '',
@@ -327,7 +330,7 @@ function editInstructions() {
   if (touchesRange(d) && ownRange(sec?.flow)) lines.push('- Ojo: este rango sustituye al que ya había de Packrafting.cat.');
   if (cur.gpx) lines.push(`- «GPX»: ${SITE}/api/gpx/${cur.gpx}.gpx y «KML»: ${SITE}/api/gpx/${cur.gpx}.kml (GPX nuevo aportado)`);
   return [
-    `Claude: aplica en la hoja de The River Guide la mejora aprobada #${cur.id} de la ficha «${sec ? `${sec.river} · ${sec.section}` : cur.sid}» (propuesta por ${cur.name || 'un colaborador'}).`,
+    `Claude: aplica en la hoja de The River Guide la mejora aprobada #${cur.id} de la ficha «${sec ? `${sec.river} · ${sec.section}` : cur.sid}» (propuesta por ${authorOf(cur) || 'un colaborador'}).`,
     `Hoja: https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit — pestaña «Rutas», fila con id «${cur.sid}» (columna «id»)${sec?.source?.row ? `, ahora la fila ${sec.source.row}` : ''}.`,
     'Reglas:',
     '- Cambia solo estas celdas, buscando la columna por su cabecera exacta (fila 1). Antes de escribir, comprueba que el valor actual coincide con el de la izquierda; si no coincide, no lo cambies y dímelo.',
@@ -344,7 +347,7 @@ function instructions() {
   const v = rowValues();
   const lines = Object.entries(v).filter(([, x]) => x !== '' && x != null).map(([k, x]) => `- «${k}»: ${String(x).replace(/\n/g, ' ⏎ ')}`);
   return [
-    `Claude: añade a la hoja de The River Guide la ruta aprobada #${cur.id} (aportada por ${cur.name || 'un colaborador'} en /proponer/).`,
+    `Claude: añade a la hoja de The River Guide la ruta aprobada #${cur.id} (aportada por ${authorOf(cur) || 'un colaborador'} en /proponer/).`,
     `Hoja: https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit — pestaña «Rutas».`,
     'Reglas:',
     `- Si ya hay una fila con id «${v.id}» (columna «id»), complétala: escribe solo en las celdas vacías y dime qué no coincide. Si no existe, añade una fila nueva al final.`,
