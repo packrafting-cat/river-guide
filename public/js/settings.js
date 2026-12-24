@@ -2,16 +2,15 @@
 const KEY = 'rg-settings';
 
 export const DEFAULTS = {
-  base: 'topo', // id de fondos.js
+  base: 'osm', // id de fondos.js · callejero y solo caudal de entrada: prueba de Sergi, 24/12/2026 (antes, topo con puntos y trazados)
   fade: 100, // intensidad del mapa de fondo, de 20 a 100
-  layers: ['puntos', 'trazados'], // puntos, trazados, vueltas
-  rivermap: true, // ver también los tramos importados de RiverMap
+  layers: ['caudales'], // puntos, trazados, caudales, vueltas
   view: 'default', // default | last | location | place
   place: { pais: '', region: '' },
   maxGrade: 0, // 0 = sin límite; 4 = ocultar V o más; 3 = ocultar IV o más
   onlyAT: false,
   showUnverified: false,
-  cluster: true,
+  cluster: false, // agrupar los tramos cercanos en un número con el mapa alejado
   click: 'panel', // panel | page
   boats: [], // ids de /data/material.json (Mis packrafts, en /ajustes/)
   weather: 'openmeteo', // openmeteo | windy (fuente de la previsión en la ficha)
@@ -88,11 +87,12 @@ export function fmtFlow(m3) {
 
 // ------------------------------------------------- exportar / importar
 const PRIVATE = ['rg-fotos-v2', 'rg-equipo']; // de administración: no se exporta ni se borra
+const SYNC = ['rg-guardado', 'rg-guardado-t']; // lo último que se supo de la cuenta (guardado.js): no sirve en otro navegador
 export function exportData() {
   const data = {};
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
-    if (k && k.startsWith('rg-') && !PRIVATE.includes(k)) data[k] = localStorage.getItem(k);
+    if (k && k.startsWith('rg-') && !PRIVATE.includes(k) && !SYNC.includes(k)) data[k] = localStorage.getItem(k);
   }
   return btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, data }))));
 }
@@ -100,7 +100,9 @@ export function importData(code) {
   const obj = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
   if (!obj || obj.v !== 1 || typeof obj.data !== 'object') throw new Error('código no válido');
   let n = 0;
-  for (const [k, v] of Object.entries(obj.data)) if (k.startsWith('rg-') && !PRIVATE.includes(k) && typeof v === 'string') { localStorage.setItem(k, v); n++; }
+  // Con cuenta, lo que trae el código se suma a lo guardado en ella: sin esto, lo que falte en el código se tomaría por quitado.
+  SYNC.forEach((k) => localStorage.removeItem(k));
+  for (const [k, v] of Object.entries(obj.data)) if (k.startsWith('rg-') && !PRIVATE.includes(k) && !SYNC.includes(k) && typeof v === 'string') { localStorage.setItem(k, v); n++; }
   return n;
 }
 export function clearData() {

@@ -83,12 +83,22 @@
     "row": 501
   },
   "flow": {
-    "gauge": "A022 Cabe Montforte de Lemos",
+    "gauge": "A033 Cabe en Monforte de Lemos: desde 0,65 m; ideal, 0,80–0,90 m (Al sur del Pirineo, 2013)",
     "gaugeUrl": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A033/area:HID",
-    "min": null,
+    "min": "0,65 m",
     "good": null,
     "max": null,
     "units": null,
+    "ranges": [
+      {
+        "src": "Al sur del Pirineo",
+        "on": "h",
+        "min": 0.65,
+        "gmin": 0.8,
+        "gmax": 0.9,
+        "max": null
+      }
+    ],
     "station": {
       "src": "saih-minosil",
       "id": "A033",
@@ -101,7 +111,7 @@
         "api": true,
         "name": "SAIH Miño-Sil",
         "url": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A033/area:HID",
-        "label": "A022 Cabe Montforte de Lemos"
+        "label": "A033 Cabe en Monforte de Lemos: desde 0,65 m; ideal, 0,80–0,90 m (Al sur del Pirineo, 2013)"
       }
     ]
   },

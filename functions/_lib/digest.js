@@ -13,9 +13,11 @@ const REVIEW = '/admin/revision/', COMMUNITY = '/admin/comunidad/';
 const SOURCES = [
   { table: 'hazards', where: "status = 'open'", at: 'created', one: 'aviso de peligro', many: 'avisos de peligro', url: REVIEW },
   { table: 'corrections', where: "status = 'open'", at: 'created', one: 'corrección', many: 'correcciones', url: REVIEW },
+  { table: 'corrections', where: "status = 'accepted'", at: 'created', one: 'corrección aceptada sin aplicar', many: 'correcciones aceptadas sin aplicar', url: REVIEW },
   { table: 'proposals', where: "status = 'pending'", at: 'created', one: 'propuesta de ruta', many: 'propuestas de ruta', url: REVIEW },
   { table: 'descents', where: "status = 'open'", at: 'created', one: 'descenso', many: 'descensos', url: REVIEW },
   { table: 'ratings', where: "status = 'pending'", at: 'COALESCE(updated, created)', one: 'comentario', many: 'comentarios', url: REVIEW },
+  { table: 'comments', where: "status = 'pending'", at: 'created', one: 'comentario libre', many: 'comentarios libres', url: REVIEW },
   // Hasta que alguien la confirma, una salida no se puede aprobar.
   { table: 'duck_outings', where: "status = 'open' AND EXISTS (SELECT 1 FROM duck_people p WHERE p.outing = duck_outings.id)", at: 'created', one: 'salida acompañada', many: 'salidas acompañadas', url: REVIEW },
   { table: 'cover_proposals', where: "status = 'open'", at: 'created', one: 'foto', many: 'fotos', url: COMMUNITY },

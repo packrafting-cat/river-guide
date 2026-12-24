@@ -1,12 +1,12 @@
 // Las dos fichas de la bienvenida en las que se elige el mapa: qué capas y qué fondo salen al entrar.
 // Se carga al abrir la bienvenida, no en cada página. Cada cambio se guarda en el momento, igual que en /ajustes/
-// (`base`, `layers` y `rivermap` de settings.js, y «rg-capa»), y el mapa, si está detrás, lo aplica al recibir «rg:mapa».
+// (`base` y `layers` de settings.js, y «rg-capa»), y el mapa, si está detrás, lo aplica al recibir «rg:mapa».
 // Si no se toca nada, no se guarda nada: así un cambio futuro de lo que viene de entrada llega también a esa persona.
 import { getSettings, setSettings } from './settings.js?v=3';
 import { MAIN, mapName, tileUrl } from './fondos.js';
 import { GRADES } from './config.js';
-import { FLOW_LEVELS } from './flow-levels.js';
-import { currentLayers, toggleLayer } from './bienvenida-modelo.js?v=3';
+import { FLOW_LEVELS, WATER } from './flow-levels.js';
+import { currentLayers, toggleLayer } from './bienvenida-modelo.js?v=4';
 
 const KEY = 'rg-capa'; // la misma que usan map.js y ajustes.js
 const stored = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
@@ -41,18 +41,20 @@ export function preview() {
   const s = getSettings(), on = new Set(layersNow()), base = MAIN.includes(s.base) ? s.base : 'esri';
   const line = (d, color, w) => `<path d="${d}" stroke="${color}" stroke-width="${w}"/>`;
   const dot = ([g, , d]) => { const [x, y] = d.slice(1).split(' '); return `<circle cx="${x}" cy="${y}" r="6.5" fill="${gradeColor(g)}" stroke="#fff" stroke-width="2"/>`; };
+  // Agrupados: tres tramos y el afluente pasan a ser un círculo con su número.
+  const group = s.cluster, seen = group ? RIVERS.slice(0, 2) : RIVERS;
   const stage = el('div', 'bv-stage', ...[0, 1, 2].map((i) => tile(base, TILE.x + i)));
-  stage.insertAdjacentHTML('beforeend', `<svg width="768" height="256" fill="none" stroke-linecap="round" stroke-linejoin="round">${on.has('trazados') ? RIVERS.map(([g, , d]) => line(d, gradeColor(g), 4)).join('') : ''}${on.has('caudales') ? RIVERS.map(([, l, d]) => line(d, flowColor(l), 6)).join('') : ''}${on.has('puntos') ? RIVERS.map(dot).join('') : ''}</svg>`);
+  stage.insertAdjacentHTML('beforeend', `<svg width="768" height="256" fill="none" stroke-linecap="round" stroke-linejoin="round">${on.has('trazados') ? seen.map(([g, , d]) => line(d, gradeColor(g), 4)).join('') : ''}${on.has('caudales') ? seen.map(([, l, d]) => line(d, flowColor(l), 6)).join('') : ''}${on.has('puntos') ? seen.map(dot).join('') : ''}${group ? '<circle cx="300" cy="138" r="17" fill="#12303d" stroke="#19a7a0" stroke-width="4"/><text x="300" y="143" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">4</text>' : ''}</svg>`);
   return el('div', 'bv-map', stage, el('span', 'bv-cr', '© OpenStreetMap · OpenTopoMap · Esri'), el('span', 'bv-eg', 'Ejemplo'));
 }
 
 // -------------------------------------------------------------------- capas
 const key = (list) => el('span', 'bv-key', ...list.map(([color, label]) => { const i = el('i'); i.style.background = color; return el('span', '', i, label); }));
+// Los tramos de RiverMap no se preguntan: salen en las tres, como los nuestros (Sergi, 24/12/2026).
 const LAYERS = [
   ['puntos', 'Puntos de inicio', 'Dónde empieza cada tramo, con el color de su dificultad.', () => key([1, 3, 4, 5].map((id) => { const g = GRADES.find((x) => x.id === id); return [g.color, g.label]; }))],
   ['trazados', 'Trazados (GPS o cauce)', 'El recorrido por el río, con el mismo color de dificultad.'],
-  ['caudales', 'Caudal actual en el cauce', 'El río pintado según el agua que lleva ahora.', () => key(['vlow', 'low', 'good', 'high', 'vhigh'].map((id) => { const l = FLOW_LEVELS.find((x) => x.id === id); return [l.color, l.label]; }))],
-  ['rivermap', 'Tramos de RiverMap', 'Más tramos de Europa, importados de esa guía. La capa de caudal los incluye siempre.'],
+  ['caudales', 'Caudal actual en el cauce', 'El río pintado según el agua que lleva ahora.', () => key(['vlow', 'low', 'good', 'high', 'vhigh'].map((id) => { const l = FLOW_LEVELS.find((x) => x.id === id); return [l.color, l.label]; }).concat([[WATER.color, WATER.label]]))],
 ];
 
 /** refresh: vuelve a pintar el mapa de ejemplo. */
@@ -60,12 +62,11 @@ export function layersCard(refresh) {
   const warn = el('p', 'bv-warn'); warn.setAttribute('role', 'status');
   const rows = LAYERS.map(([id, name, text, extra]) => {
     const box = el('input'); box.type = 'checkbox'; box.name = id;
-    box.checked = id === 'rivermap' ? getSettings().rivermap : layersNow().includes(id);
+    box.checked = layersNow().includes(id);
     box.onchange = () => {
       warn.textContent = '';
-      if (id === 'rivermap') { setSettings({ rivermap: box.checked }); tell({ rivermap: box.checked }); return; }
       const next = toggleLayer(layersNow(), id, box.checked);
-      if (!next) { box.checked = true; warn.textContent = 'Deja al menos una de las tres primeras: sin ellas no se ve ningún río.'; return; }
+      if (!next) { box.checked = true; warn.textContent = 'Deja al menos una: sin ellas no se ve ningún río.'; return; }
       try { localStorage.setItem(KEY, next.join(',')); } catch { /* sin almacenamiento */ }
       setSettings({ layers: next.filter((l) => ['puntos', 'trazados', 'caudales', 'vueltas'].includes(l)) });
       tell({ layer: id, on: box.checked });
@@ -73,7 +74,10 @@ export function layersCard(refresh) {
     };
     return el('label', 'bv-layer', box, el('span', '', el('b', '', name), el('span', '', text), ...(extra ? [extra()] : [])));
   });
-  return [el('div', 'bv-layers', ...rows), warn];
+  const box = el('input'); box.type = 'checkbox'; box.name = 'cluster'; box.checked = !!getSettings().cluster;
+  box.onchange = () => { setSettings({ cluster: box.checked }); tell({ cluster: box.checked }); refresh(); };
+  const group = el('label', 'bv-layer bv-group', box, el('span', '', el('b', '', 'Agrupar tramos cercanos en un número'), el('span', '', 'De lejos verás círculos en lugar de ríos. Al acercarte, se separan.')));
+  return [el('div', 'bv-layers', ...rows), warn, group];
 }
 
 // -------------------------------------------------------------------- fondo
@@ -86,5 +90,5 @@ export function baseCard(refresh) {
     return el('label', '', r, pic, el('b', '', mapName(id)), el('span', '', ABOUT[id]));
   }));
   group.setAttribute('role', 'radiogroup'); group.setAttribute('aria-labelledby', 'bv-t');
-  return [group, el('p', 'bv-note', 'Se guarda en este navegador. Cámbialo en Ajustes o en el botón de capas del mapa, donde hay más mapas.')];
+  return [group, el('p', 'bv-note', 'Se recuerda para la próxima vez. Cámbialo en Ajustes o en el botón de capas del mapa, donde hay más mapas.')];
 }

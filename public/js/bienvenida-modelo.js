@@ -1,7 +1,11 @@
 // Bienvenida: cuándo sale la guía de inicio y qué ríos se enseñan de ejemplo. Sin DOM: lo usan la web y las pruebas.
 
-/** Solo en el mapa y sin nada en la dirección: quien llega a un tramo o a una búsqueda concreta no se interrumpe. */
-export const isPlainMap = (u) => /^(\/(en|ca|fr|it|pl))?\/$/.test(u.pathname) && !u.search && !u.hash;
+/**
+ * Sale sola en el mapa y en la portada. Quien llega a un tramo, un país o una búsqueda concreta no se interrumpe. Las capas,
+ * la fuente y los demás filtros sí se admiten: el mapa los escribe en su dirección y el navegador la recuerda así.
+ */
+const CONCRETE = ['t', 'exp', 'q', 'pais', 'region', 'cuenca', 'leido'];
+export const isEntry = (u) => /^(\/(en|ca|fr|it|pl))?\/(guia\/)?$/.test(u.pathname) && !u.hash && !CONCRETE.some((k) => u.searchParams.has(k));
 /** ?bienvenida=1 abre las fichas directamente: sirve para compartir el enlace. */
 export const asksWelcome = (u) => u.searchParams.get('bienvenida') === '1';
 export const asksTour = (u) => u.searchParams.get('tour') === '1';
@@ -31,15 +35,22 @@ export function currentLayers(url, saved, settings) {
   const v = url ?? (saved || settings.join(','));
   return v === 'ninguna' ? [] : v.split(',').filter((l) => l && l !== 'rivermap');
 }
+/**
+ * Quien llega nuevo al mapa ve las capas de entrada aunque la dirección traiga otras: el navegador completa la última que
+ * recuerda (también en incógnito), y esa no la ha elegido esta persona. saved: «rg-capa»; seen: «rg-bienvenida».
+ */
+export const ignoreUrlLayers = (u, saved, seen) => isEntry(u) && saved === null && seen !== '1';
 /** Pone o quita una capa y respeta las demás, también las que no salen en la ficha. null si no quedaría ningún río a la vista. */
 export function toggleLayer(layers, id, on) {
   const next = layers.filter((l) => l !== id).concat(on ? [id] : []);
   return ['puntos', 'trazados', 'caudales'].some((l) => next.includes(l)) ? next : null;
 }
+/** Alias que se propone a partir del email: lo que va antes de la @, sin la etiqueta «+algo». */
+export const aliasOf = (email) => email.split('@')[0].split('+')[0] || undefined;
 /** Tramos con lectura reciente de su propio medidor. */
 export const liveCount = (levels) => Object.values(levels || {}).filter((v) => !['stale', 'reference', 'none'].includes(v.l)).length;
-/** Por dónde seguir: { kind: 'guia' | 'tour', n }, o null si no hay nada guardado o no vale. */
+/** Por dónde seguir en la guía de inicio: { n }, o null si no hay nada guardado o no vale. */
 export function resumeStep(saved) {
-  const m = /^(guia|tour):(\d)$/.exec(saved ?? '');
-  return m ? { kind: m[1], n: Number(m[2]) } : null;
+  const m = /^guia:(\d)$/.exec(saved ?? '');
+  return m ? { n: Number(m[1]) } : null;
 }

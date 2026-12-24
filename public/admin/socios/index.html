@@ -72,6 +72,7 @@
       <p>Una por línea: nombre y apellidos como salen en la lista, una coma y la cuenta. Antes tienen que existir en la <a href="https://admin.google.com/ac/users" target="_blank" rel="noopener">consola de Google</a>. Se guardan cifradas y no se avisa a nadie.</p>
       <label>Cuentas<textarea id="accs" rows="4" autocomplete="off" spellcheck="false" placeholder="Eva Mar Soler, evamar"></textarea></label><div id="accRead"></div>
     </details>
+    <section class="box" id="plan" aria-labelledby="planT" hidden><b id="planT"></b><p class="meta" id="planN"></p><details><summary>Ver a quién</summary><ul id="planL"></ul></details><div class="acts"><button type="button" id="planX"></button></div></section>
     <div class="filters" id="filters"></div>
     <div id="list"></div>
     <details class="box" id="others" hidden><summary></summary><p class="meta">El nombre lo ha escrito cada persona: comprueba que es ella antes de enlazar.</p><div id="othersList"></div></details>
@@ -80,7 +81,8 @@
   <dialog id="mail" aria-labelledby="mailT"><h2 id="mailT"></h2><dl><dt>Para</dt><dd id="mTo"></dd><dt>Asunto</dt><dd id="mSub"></dd></dl><iframe id="mBody" sandbox title="Vista previa del email"></iframe>
     <div class="acts" id="mNav"><button type="button" id="prev">← Anterior</button><button type="button" id="next">Siguiente →</button></div>
     <p id="mMsg" role="status" aria-live="polite"></p>
-    <div class="acts"><button type="button" class="ok" id="send"></button><button type="button" id="close">Cerrar</button></div></dialog>
+    <div class="acts"><button type="button" class="ok" id="send"></button><button type="button" id="close">Cerrar</button></div>
+    <form id="later" class="box"><label>O envíalo a una hora (la de este dispositivo)<input type="datetime-local" id="when" required></label><button id="laterGo">Programar envío</button></form></dialog>
   <dialog id="wa" aria-labelledby="waT"><h2 id="waT"></h2><p>El enlace es solo para esta persona, sirve una vez y caduca en 14 días. No lo pegues en un grupo.</p>
     <label>Mensaje<textarea id="waText" rows="11" readonly></textarea></label><p id="waMsg" role="status" aria-live="polite"></p>
     <div class="acts"><button type="button" class="ok" id="waCopy">Copiar mensaje</button><button type="button" id="waClose">Cerrar</button></div></dialog>
@@ -90,6 +92,6 @@
   <dialog id="fichas" aria-labelledby="fT"><h2 id="fT"></h2><p class="meta">Una ficha por cuenta. Enlazarla no la publica.</p>
     <input type="search" id="fQ" placeholder="Buscar por nombre" aria-label="Buscar por nombre" autocomplete="off"><div class="picks" id="fList"></div>
     <div class="acts"><button type="button" id="fNone">No tiene ficha</button><button type="button" id="fClose">Cerrar</button></div></dialog>
-  <script type="module" src="/admin/socios/socios.js?v=7"></script>
+  <script type="module" src="/admin/socios/socios.js?v=8"></script>
 </body>
 </html>

@@ -31,6 +31,7 @@ export const SECTIONS = [
   ]],
   ['Si tienes una cuenta', [
     'Guardamos tu nombre o alias, la clave pública de cada dispositivo y qué aportaciones son tuyas. Tu huella o tu cara nunca salen de tu dispositivo, y no hay contraseña.',
+    'Si creas la cuenta solo con el email, tu alias es lo que va antes de la @. Puedes cambiarlo en «Mi guía».',
     'Si abres una compra conjunta después de entrar en tu cuenta, la unimos a ella para avisarte de cómo va. Al borrar la cuenta, se separan.',
     'El email de recuperación es opcional. Se guarda cifrado y solo se usa para confirmar la dirección y para que recuperes la cuenta.',
     'Guardamos qué notificaciones de la campana has leído, para que no te salgan otra vez en tus otros dispositivos.',
@@ -49,6 +50,7 @@ export const SECTIONS = [
     'Si eres socio y subes fotos, los originales se guardan en el Drive de tu cuenta @packrafting.cat, sin compartir, o en el de la guía si aún no tienes esa cuenta. En la guía se ve una copia sin la ubicación ni los datos de la cámara, con tu nombre o alias. Las que marques «Solo para mí» no se publican.',
     'Para guardar ahí tus fotos sin pedirte la contraseña, la guía tiene permiso en las cuentas @packrafting.cat, pero solo para los archivos que crea ella misma. No puede ver tu correo ni el resto de tu Drive.',
     'De cada foto que subes guardamos a qué tramo va, cuándo se hizo, sus medidas y lo que ocupa. En «Mi guía» puedes esconderla o quitarla; al quitarla, va a la papelera de Drive. Si borras tu cuenta de la guía, las públicas se quedan sin tu nombre y los archivos siguen en tu Drive.',
+    'Tus favoritos, los ríos donde quieres ir, los tramos que sigues y tus ajustes se guardan cifrados en tu cuenta, para que los tengas en todos tus dispositivos. No los usamos para nada más y se borran con la cuenta.',
     'Tus ríos preferidos se guardan en tu cuenta y cuentan, sin tu nombre, en el top de la comunidad. Si tienes ficha pública, salen en ella cuando comprobamos que eres tú, y puedes retirarlos cuando quieras.',
     'Puedes borrar la cuenta desde «Mi guía». Lo que aportaste se queda en la guía sin tu nombre.',
   ]],
@@ -56,7 +58,7 @@ export const SECTIONS = [
     'Las fichas de compañeros, los descensos y las estadísticas muestran nombres de personas que han remado con Packrafting.cat. Si sales tú y no quieres, escríbenos y te quitamos.',
   ]],
   ['Lo que se queda en tu navegador', [
-    'Tus favoritos, listas, ajustes y borradores se guardan en tu dispositivo, no en nuestros servidores. Se borran al borrar los datos del navegador.',
+    'Sin cuenta, tus favoritos, listas y ajustes se guardan solo en tu dispositivo. Los borradores, siempre. Se borran al borrar los datos del navegador.',
     'Solo usamos una cookie propia, la que mantiene abierta tu sesión si tienes cuenta. Dura hasta un año y se quita al salir.',
     'Tu ubicación solo se usa si la pides en el mapa, y no nos llega.',
   ]],

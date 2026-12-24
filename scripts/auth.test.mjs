@@ -10,7 +10,9 @@ import { AREAS, COOKIE, canRole, ensureAuth, personName } from '../functions/_li
 import { schema as pushSchema } from '../functions/_lib/push.js';
 import { relyingParty } from '../functions/_lib/webauthn.js';
 import { CAPS, compose, inviteText, sendMail } from '../functions/_lib/mail.js';
-import { purgeMembers } from '../functions/_lib/members.js';
+import { purgeMembers, sendDue } from '../functions/_lib/members.js';
+import { LATE, due } from '../functions/_lib/invitaciones-programadas.js';
+import { onRequest as flow } from '../functions/api/flow/[[path]].js';
 import { googleAddress } from '../functions/_lib/cuentas-google.js';
 import { groupOf, readAccounts, unlinked } from '../public/admin/socios/cuentas.js';
 import { fichasFor } from '../public/js/nombres-ficha.js';
@@ -386,6 +388,15 @@ test('el papel y el nombre no se pueden colar, y el reto vale una vez', async ()
   const login = await browser(env)('login/options', 'POST', {});
   assert.equal((await browser(env)('signup/verify', 'POST', { credential: await (await device()).create({ ...o.j.publicKey, challenge: login.j.publicKey.challenge }) })).s, 400, 'un reto de entrada no sirve');
 });
+test('desde la guía de inicio se crea sin alias: nombre provisional, que se puede cambiar', async () => {
+  const env = openSite(), go = browser(env), dev = await device(), o = await go('signup/options', 'POST', {});
+  assert.equal((await go('signup/verify', 'POST', { credential: await dev.create(o.j.publicKey) })).s, 201);
+  assert.match((await go('me')).j.account.name, /^Palista \d{4}$/);
+  assert.equal((await go('account', 'PUT', { name: 'Marta' })).s, 200); assert.equal((await go('me')).j.account.name, 'Marta');
+  const named = async (alias) => (await browser(env)('signup/options', 'POST', { alias })).j.publicKey.user.name;
+  assert.equal(await named('ana.garcia'), 'ana.garcia');
+  for (const bad of ['600123456', '1234', 'a.com']) assert.match(await named(bad), /^Palista \d{4}$/, bad);
+});
 test('segundo dispositivo de una cuenta pública', async () => {
   const env = openSite(), go = browser(env);
   await join(go, await device());
@@ -681,6 +692,33 @@ test('socios: si falla el envío sigue valiendo el enlace anterior; cambiar el e
   assert.equal(count(env, 'socios') + count(env, "auth_users WHERE status = 'invited'") + count(env, 'auth_invites WHERE used IS NULL'), 0);
   assert.ok(!compose('invite', 'es', 'https://x/', { name: '<b>' }).HTMLPart.includes('<b>'));
   for (const l of ['es', 'en', 'ca', 'fr', 'it', 'pl']) assert.ok(compose('invite', l, 'https://x/', { name: 'Eva' }).TextPart.includes('https://x/'));
+});
+test('socios: envío programado a su hora, sin quien ya aceptó, una vez a cada uno y sin nadie delante', async (t) => {
+  const sent = mailbox(t), env = mailSite(), { go } = await person(env, 'owner'), { go: ed } = await person(env, 'editor'), t0 = Math.floor(Date.now() / 1000), at = t0 + 3600, notes = [];
+  const run = (when) => sendDue(env.DB, env, async (x) => { notes.push(x.body); }, when), tick = () => flow({ env, request: new Request(`${SITE}/api/flow/refresh?max=8`), params: { path: ['refresh'] } }).then((r) => r.json());
+  assert.equal(await due(env.DB), false, 'sin tabla tampoco falla');
+  await go('socios', 'POST', { people: [eva, ...['leo', 'pau', 'ona', 'mar'].map((x) => ({ ...eva, lang: 'es', name: `${x} Vila`, email: `${x}@example.com` }))] });
+  const list = async () => (await go('socios')).j, ids = (await list()).people.map((p) => p.id), who = async (n) => (await list()).people.find((p) => p.name.startsWith(n));
+  await go(`socios/${(await who('Eva')).id}/send`, 'POST', {}); await go(`socios/${(await who('leo')).id}/send`, 'POST', {});
+  const plan = (body, as = go) => as('socios/programado', 'POST', body);
+  assert.equal((await plan({ ids, at }, ed)).s, 403); assert.equal((await plan({ ids, at: t0 - 5 })).s, 400); assert.equal((await plan({ ids: [], at })).s, 400);
+  env.DB.sql.exec('UPDATE auth_sessions SET verified = verified - 3600'); assert.equal((await plan({ ids, at })).j.code, 'verify'); env.DB.sql.exec('UPDATE auth_sessions SET verified = verified + 3600');
+  assert.equal((await plan({ ids, at })).j.n, 5); assert.equal((await plan({ ids, at })).s, 409, 'uno cada vez');
+  assert.equal(await due(env.DB, at - 1), false); assert.equal(await run(at - 1), 0); assert.equal(sent.length, 2, 'antes de la hora no sale nada');
+  await accept(env, sent[0].code);
+  await Promise.all([run(at), run(at)]); await run(at + 180); await run(at + 360); await run(at + 540);
+  assert.deepEqual(sent.slice(2).map((x) => x.to).sort(), ['leo', 'mar', 'ona', 'pau'].map((x) => `${x}@example.com`));
+  const leo = sent.slice(2).find((x) => x.to.startsWith('leo')), ona = sent.find((x) => x.to.startsWith('ona'));
+  assert.match(leo.m.Subject, /^Recordatorio: /); assert.match(leo.m.TextPart, /sustituye al de los emails anteriores/); assert.ok(!/Recordatorio/.test(ona.m.Subject), 'la primera no es un recordatorio');
+  assert.ok(leo.m.TextPart.includes(`${SITE}/mi/#socio=`)); assert.equal((await accept(env, leo.code)).r.s, 201);
+  assert.deepEqual((await list()).plan.people.map((x) => x.state).sort(), ['had', 'sent', 'sent', 'sent', 'sent']); assert.deepEqual([...new Set(notes)], ['4 enviadas.']);
+  assert.equal(await due(env.DB, at + 900), false); assert.equal((await go('socios/programado', 'PUT', {})).s, 200); assert.equal((await list()).plan, null);
+
+  const two = [(await who('pau')).id, (await who('mar')).id], n = sent.length;
+  await plan({ ids: two, at }); assert.equal((await go('socios/programado', 'DELETE')).j.n, 2); assert.equal(await due(env.DB, at), false, 'cancelado');
+  await plan({ ids: two, at }); await run(at + LATE + 1); assert.equal(sent.length, n); assert.deepEqual((await list()).plan.people.map((x) => x.state), ['late', 'late']);
+  await plan({ ids: two, at }); env.DB.sql.exec(`UPDATE socios_prog SET at = ${t0 - 1}`);
+  assert.deepEqual(await tick(), { skipped: 'invitaciones', sent: 2 }, 'lo pide el Worker, sin sesión'); assert.equal(sent.length, n + 2);
 });
 test('socios: el enlace para WhatsApp no gasta emails, convive con el del email y no da por bueno el email', async (t) => {
   const sent = mailbox(t), env = mailSite(), { go } = await person(env, 'owner'), ed = (await person(env, 'editor')).go;

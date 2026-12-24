@@ -33,6 +33,9 @@ import { dayFlow } from '../../_lib/flow-day.js';
 import { ebroDays, ebroTime, savedDays } from '../../_lib/flow-ebro.js';
 import { gotaStation } from '../../_lib/flow-gota.js';
 import { RED_TTL, isUuid, redGauges, redNow, redReady, redSource, redSources, redStation, refreshRed } from '../../_lib/flow-rivermap-red.js';
+import { due } from '../../_lib/invitaciones-programadas.js';
+import { sendDue } from '../../_lib/members.js';
+import { notifyAdmins } from '../../_lib/push.js';
 import { judge } from '../../_lib/flow-alerts.js';
 import { ensureFlow, lastFrom, merge, readPoints, round, savePoints, stationRow, thin, unpack } from '../../_lib/flow-store.js';
 
@@ -577,6 +580,8 @@ export async function onRequest({ request, env, params }) {
   if (!env.DB) return json({ error: 'Falta la base de datos (binding DB)' }, 500);
   try {
     if (isIngest) return await ingest(env.DB, env, request);
+    // El Worker flow-cron llama aquí cada 3 minutos: si hay invitaciones a socios programadas para ahora, van primero.
+    if (parts[0] === 'refresh' && await due(env.DB)) return json({ skipped: 'invitaciones', sent: await sendDue(env.DB, env, (x) => notifyAdmins(env.DB, x)) });
     await ensureFlow(env.DB);
     if (parts[0] === 'sources') return json(Object.fromEntries(Object.entries(SOURCES).map(([k, s]) => [k, { name: s.name, country: s.country, license: s.license, ...(s.licenseUrl ? { licenseUrl: s.licenseUrl, changes: s.changes } : {}), credit: s.credit, home: s.home }])), 200, 'public, max-age=3600');
     if (parts[0] === 'refresh') return await refreshAll(env.DB, env, request);
