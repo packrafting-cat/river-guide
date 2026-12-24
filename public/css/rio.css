@@ -52,7 +52,7 @@
 .tl .gb { display: inline-block; min-width: 0; padding: 0 7px; margin-right: 3px; }
 .tl .tl-km { color: var(--ink); font-weight: 600; }
 .tl small > span { white-space: nowrap; }
-.tl small > span:not(.bm):has(+ span:not(.bm))::after { content: ' ·'; font-weight: 400; color: var(--muted); }
+.tl small:not(.tl-hz) > span:not(.bm):has(+ span:not(.bm))::after { content: ' ·'; font-weight: 400; color: var(--muted); }
 .rio .tr-river-list .tl .bm { margin: 0 0 0 4px; padding: 0 7px; }
 .rio .basin-river :is(h2, h3) small { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 4px; }
 

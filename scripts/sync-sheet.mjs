@@ -319,7 +319,7 @@ function riverGuruLinks(article, pdf) {
 }
 
 /** Valores admitidos en «Fuente de datos» (id de la pestaña «Fuentes»). Vacío = datos propios. */
-const DATA_SOURCES = new Set(['mayan-whitewater']);
+const DATA_SOURCES = new Set(['mayan-whitewater', 'sup-embalses-rios']);
 
 /** Lista blanca: lo único que se publica de cada fila. */
 function buildSection(get, id, sourceRow) {
@@ -389,6 +389,8 @@ function buildSection(get, id, sourceRow) {
     riverapp: [get('Low'), get('Med'), get('High')],
     sheet: [get('Caudal\nMin') || get('Caudal Min'), get('Caudal\nMax') || get('Caudal Max'), get('Caudal Ideal Min'), get('Caudal Ideal Max')],
   });
+  // En un tramo sacado de un libro, el rango es del libro, no una recomendación nuestra.
+  if (clean(get('Fuente de datos')).toLowerCase() === 'sup-embalses-rios') for (const r of ranges) if (r.src === 'Packrafting.cat') r.src = 'SUP en embalses y ríos';
   if (ranges.length) flow.ranges = ranges;
   // m³/s es lo que se entiende sin unidad: no se rellena, para no avisar de un cambio a quien sigue el tramo.
   if (!rmUnits && units && units !== 'm³/s') flow.units = units;

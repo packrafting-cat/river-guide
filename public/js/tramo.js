@@ -5,7 +5,6 @@ import { openGallery, tramoPhotos } from './gallery.js?v=2';
 import { flowArrows } from './flow-arrows.js?v=2';
 import { drawTrack, hasLandPart, loopToggleHtml, setLoopToggle } from './track-draw.js?v=3';
 import { CONFIG, colorFor } from './config.js';
-import { toggleHazard } from './hazard.js';
 import { getSettings, toTemp, fmtDist } from './settings.js?v=3';
 import { mountDescents } from './descensos.js?v=6';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
@@ -486,7 +485,7 @@ async function profile(trackP = trackPromise, ctx = data) {
   // Sin trazado por el cauce, una línea recta cruzaría montañas: solo se dan la altitud de
   // embarque y desembarque y la pendiente media con los km de la hoja.
   // Track GPS con altitud: perfil directo, sin pedir altitudes a nadie.
-  if (t?.ele?.length === t?.coords?.length && t.ele.filter((e) => e != null).length > 5) {
+  if (t?.ele && t.ele.length === t.coords?.length && t.ele.filter((e) => e != null).length > 5) {
     // GPX grabado aguas arriba (split.rev, ajuste manual en track-split.mjs): se recorre al revés para que
     // el perfil vaya del embarque al desembarque y el río sea la parte que baja.
     const rev = !!ctx.split?.rev;
@@ -619,7 +618,6 @@ function showWeather(src) {
 document.querySelectorAll('[data-wx]').forEach((b) => b.addEventListener('click', () => showWeather(b.dataset.wx)));
 if ($('#meteo')) showWeather(data.start && getSettings().weather === 'windy' ? 'windy' : 'openmeteo');
 
-document.querySelector('[data-hazard]')?.addEventListener('click', (e) => toggleHazard(e.currentTarget, { text: data.highlights, blog: data.blog, draft: data.draft }));
 
 // Trasladar el tipo al título en las fichas HTML generadas con la plantilla anterior.
 {
@@ -689,3 +687,5 @@ mountDescents(data);
 // Caudal en tiempo real (backlog 72).
 if (data.flow) mountFlow(document.querySelector('[data-flow-live]'), data);
 mountFlowStatus(document.querySelector('[data-flow-status]'), data);
+// Páginas aún sin regenerar: su botón de peligros lleva al texto, que está más abajo.
+document.querySelector('[data-hazard]')?.addEventListener('click', () => { location.hash = 'peligros'; });

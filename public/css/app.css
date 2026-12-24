@@ -342,18 +342,26 @@ body.detail-open .leaflet-right { right: 412px; }
 .lb-albums a:hover { background: rgba(255,255,255,.28); }
 @media (max-width: 600px) { .lb-albums { top: auto; bottom: 74px; max-width: 92%; } }
 
-/* Aviso de rápidos y peligros */
-.hz-btn { display: inline-flex; align-items: center; gap: 6px; margin: 2px 0 10px; padding: 5px 11px; border: 1px solid #f2b84b; background: #fff6dd; color: #6b4a00; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
-.title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.title-row .hz-btn { flex: none; margin: 4px 0 0; }
-.hz-btn:hover, .hz-btn[aria-expanded="true"] { background: #ffe7a6; }
-.hazard-pop { position: fixed; z-index: 4000; background: #fff; color: #1b2a31; border-radius: 12px; padding: 14px 16px 12px; box-shadow: 0 10px 34px rgba(0,0,0,.28); border-top: 4px solid #f2a900; font-size: 14px; line-height: 1.5; }
-.hazard-pop h4 { margin: 0 24px 6px 0; font-size: 14px; }
-.hazard-pop p { margin: 0 0 8px; }
-.hazard-pop .hz-note { font-size: 12px; color: #6b7c84; }
-.hazard-pop .hz-links { display: flex; flex-wrap: wrap; gap: 6px 14px; }
-.hazard-pop .hz-links a { font-weight: 700; font-size: 13px; color: #0f6f68; }
-.hazard-pop .hz-close { position: absolute; top: 6px; right: 8px; border: 0; background: none; font-size: 22px; line-height: 1; cursor: pointer; color: #6b7c84; }
+/* Peligros del tramo (js/peligros.js): rojo si es grave, ámbar si es un aviso. Siempre con título y etiquetas, no solo color */
+.hz-box { margin: 10px 0; padding: 10px 12px; border-left: 5px solid; border-radius: 10px; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+.hz-alert { background: #fdecea; color: #7a1c12; border-color: #c62828; }
+.hz-warn { background: #fff4e0; color: #6b3d00; border-color: #d98a1f; }
+.hz-head, .hz-box summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.hz-title { font-size: 15px; font-weight: 700; }
+.hz-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.hz-tags span { padding: 1px 8px; border-radius: 999px; background: #fff; border: 1px solid currentColor; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.hz-box p { margin: 6px 0 0; }
+.hz-box summary { min-height: 28px; cursor: pointer; list-style: none; position: relative; padding-right: 22px; }
+.hz-box summary::-webkit-details-marker { display: none; }
+.hz-box summary::after { content: '▾'; position: absolute; right: 2px; top: 4px; font-size: 16px; }
+.hz-box[open] summary::after { content: '▴'; }
+.hz-btn { border: 1px solid #f2b84b; background: #fff6dd; color: #6b4a00; font-weight: 700; } /* páginas aún sin regenerar */
+[data-theme=dark] .hz-alert { background: #3d1814; color: #ffd0c9; border-color: #ff6b5b; }
+[data-theme=dark] .hz-warn { background: #38270e; color: #ffdca3; border-color: #e9a53b; }
+[data-theme=dark] .hz-tags span { background: transparent; }
+.sections li .tl-hz { display: flex; flex-wrap: wrap; gap: 0 5px; margin-top: 2px; font-size: 13px; font-weight: 600; color: #a8261d; }
+.sections li .tl-hz > span:not(:first-child):not(:last-child)::after { content: ' ·'; }
+[data-theme=dark] .sections li .tl-hz { color: #ff9a8d; }
 
 /* ---------- comunidad: favoritos, seguir, corrección, votos, valoraciones, apoyo ---------- */
 .cm-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
