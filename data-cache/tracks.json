@@ -738,6 +738,13 @@
   "source": "gpx",
   "at": "2026-12-16T18:52:51.051Z"
  },
+ "cabrera-canteras-de-odollo-puente-de-llamas": {
+  "key": "dc6e0e8d8859",
+  "status": "ok",
+  "km": 6.7,
+  "matched": true,
+  "at": "2026-12-24T17:09:55.799Z"
+ },
  "cabrera-llamas-de-cabrera-pombriego": {
   "key": "f1d0232ebe77",
   "status": "ok",
@@ -815,8 +822,8 @@
   "key": "a7bd444e7a17",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 2,
-  "at": "2026-12-24T12:12:21.280Z"
+  "tries": 3,
+  "at": "2026-12-24T17:04:34.741Z"
  },
  "cardener-t1-presa-llosa-de-cavall-a-olius": {
   "key": "b548cc5e2521",
@@ -909,8 +916,8 @@
   "key": "d638c323466e",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 2,
-  "at": "2026-12-24T12:00:58.743Z"
+  "tries": 3,
+  "at": "2026-12-24T17:03:44.854Z"
  },
  "chavarria-chavarria-chicoasen": {
   "key": "424c765e6ba5",
@@ -2442,8 +2449,8 @@
   "key": "72cdf506ce0b",
   "status": "fail",
   "error": "el desembarque está a 0.6 km del río",
-  "tries": 2,
-  "at": "2026-12-24T11:35:46.169Z"
+  "tries": 3,
+  "at": "2026-12-24T17:03:38.883Z"
  },
  "jaramilla-s2-penalba-de-la-sierra-matallana": {
   "key": "aea11054da9d",
@@ -4792,6 +4799,13 @@
   "matched": true,
   "at": "2026-12-24T16:39:58.763Z"
  },
+ "tietar-s8-jaraiz-de-la-vera-tejeda-de-tietar": {
+  "key": "44da5f182b82",
+  "status": "ok",
+  "km": 11.56,
+  "matched": true,
+  "at": "2026-12-24T17:05:20.492Z"
+ },
  "tietar-s9-tejeda-de-tietar-embalse-de-torrejon": {
   "key": "5813efac2836",
   "status": "ok",
@@ -4813,6 +4827,13 @@
   "km": 17.57,
   "matched": true,
   "at": "2026-12-24T11:52:42.055Z"
+ },
+ "tormes-puente-del-duque-puente-de-navalperal": {
+  "key": "8756b2313a4b",
+  "status": "ok",
+  "km": 11.72,
+  "matched": true,
+  "at": "2026-12-24T17:07:44.307Z"
  },
  "trent-slalom-park": {
   "key": "42a29a0200f3",
@@ -4894,6 +4915,13 @@
   "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
   "tries": 9,
   "at": "2026-12-24T01:28:34.793Z"
+ },
+ "turia-la-caballera-zagra": {
+  "key": "7426fa9c8179",
+  "status": "ok",
+  "km": 4.64,
+  "matched": true,
+  "at": "2026-12-24T17:07:38.278Z"
  },
  "tzaconeja-alto-puente-naranjal-puente-de-la-carretera": {
   "key": "7bd7d6851faa",

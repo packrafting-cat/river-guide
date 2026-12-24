@@ -1,6 +1,6 @@
 {
  "pages": 4768,
- "missing": 3478,
+ "missing": 3491,
  "list": [
   {
    "t": "Menú",
@@ -48,7 +48,7 @@
   },
   {
    "t": "(ODbL)",
-   "pages": 2017,
+   "pages": 2021,
    "langs": [
     "en",
     "ca",
@@ -113,6 +113,17 @@
    "example": "/rios/aare/aareschlucht-rm109/"
   },
   {
+   "t": "Medidor de RiverMap",
+   "pages": 1654,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
    "t": "RiverMap.",
    "pages": 1309,
    "langs": [
@@ -126,6 +137,17 @@
   {
    "t": "Estado de navegación según el medidor propio y su rango. Las referencias orientativas solo muestran lecturas, sin valorar la navegación.",
    "pages": 1076,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aar/"
+  },
+  {
+   "t": "Medidor de RiverMap · con gráfica en la ficha · 1 tramo con medidor propio",
+   "pages": 607,
    "langs": [
     "en",
     "ca",
@@ -188,6 +210,17 @@
     "it"
    ],
    "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "Medidor de RiverMap · con gráfica en la ficha · 2 tramos con medidor propio",
+   "pages": 234,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aare/"
   },
   {
    "t": "Rivers Publishing",
@@ -298,6 +331,17 @@
     "it"
    ],
    "example": "/rios/alagon/camping-francia-cabaloria/"
+  },
+  {
+   "t": "Medidor de RiverMap · con gráfica en la ficha · 3 tramos con medidor propio",
+   "pages": 76,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/adour-de-lesponne/"
   },
   {
    "t": "Luis Mora",
@@ -520,6 +564,17 @@
    "example": "/rios/adour/bassin-de-slalom-de-bagneres-de-b-bassin-de-slalom-de-tarbes-rm1399/"
   },
   {
+   "t": "Medidor de RiverMap (indirecto: lejos del tramo o en otro río)",
+   "pages": 31,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/allier/p5-vieil-allier-pont-d-alleyras-monistrol/"
+  },
+  {
    "t": "Laia Vidal",
    "pages": 30,
    "langs": [
@@ -639,6 +694,17 @@
     "it"
    ],
    "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
+  },
+  {
+   "t": "Medidor de RiverMap · con gráfica en la ficha · 4 tramos con medidor propio",
+   "pages": 26,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aurino-ahr/"
   },
   {
    "t": "ehyd.gv.at (Austria) · con gráfica en la ficha · 0 tramo con medidor propio · 1 orientativo",
@@ -1112,6 +1178,17 @@
     "it"
    ],
    "example": "/libros/"
+  },
+  {
+   "t": "Medidor de RiverMap · con gráfica en la ficha · 5 tramos con medidor propio",
+   "pages": 15,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/albula/"
   },
   {
    "t": "Gorge",
@@ -3224,83 +3301,6 @@
     "it"
    ],
    "example": "/rios/isorno/bagni-di-cravegia-comologno-rm220/"
-  },
-  {
-   "t": "Loco - Golino",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/isorno/bagni-di-cravegia-comologno-rm220/"
-  },
-  {
-   "t": "Soča river en packraft",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/koritnica/"
-  },
-  {
-   "t": "Landquart",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/landquart/gulfia-serneus-rm4919/"
-  },
-  {
-   "t": "Achestürze (Tumpen - Habichen)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
-  },
-  {
-   "t": "Kühtrain Schlucht",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
-  },
-  {
-   "t": "Obere (Sölden - Bruggen)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
-  },
-  {
-   "t": "Bruggen - Astlehn",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
   }
  ]
 }

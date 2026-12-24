@@ -64,6 +64,16 @@
     "good": null,
     "max": null,
     "units": null,
+    "ranges": [
+      {
+        "src": "Al sur del Pirineo",
+        "on": "q",
+        "min": 5,
+        "gmin": 8,
+        "gmax": 10,
+        "max": null
+      }
+    ],
     "station": {
       "src": "saih-jucar",
       "id": "13670",
@@ -78,16 +88,6 @@
         "url": "https://saih.chj.es/aforos/13670/chart",
         "label": "Zagra"
       }
-    ],
-    "ranges": [
-      {
-        "src": "Al sur del Pirineo",
-        "on": "q",
-        "min": 5,
-        "gmin": 8,
-        "gmax": 10,
-        "max": null
-      }
     ]
   },
   "profileRef": null,
@@ -100,7 +100,10 @@
   "videos": null,
   "links": {},
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 4.64,
+    "matched": true
+  },
   "page": "/rios/turia/la-caballera-zagra/",
   "engagement": null,
   "split": null,

@@ -72,7 +72,7 @@
     </div></section>
     <div class="wrap idx">
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#tramos">Tramos</a><a href="#mapa">Mapa</a><a href="#caudal">Caudal ahora</a><a href="#blog">Blog</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#tramos">Tramos</a><a href="#mapa">Mapa</a><a href="#caudal">Caudal ahora</a><a href="#blog">Blog</a><a href="#fuentes">Fuentes y medidores</a></nav>
       <dl class="facts tr-facts rio-stats"><div><dt>Tramos</dt><dd>2</dd></div><div><dt>Kilómetros</dt><dd><span data-km="4.3">4,3 km</span><small>suma de los tramos</small></dd></div><div><dt>Dificultad</dt><dd>Clase II</dd></div></dl>
       
 
@@ -99,14 +99,19 @@
 
       
 
-      
+      <section id="fuentes" class="tr-block"><h2>Fuentes y medidores</h2>
+        
+        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://saih.chj.es/aforos/13670/chart" target="_blank" rel="noopener">Zagra ↗</a><small>SAIH Júcar · con gráfica en la ficha · 1 tramo con medidor propio</small></li></ul>
+        <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
+      </section>
 
       
 
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Turia","map":[{"id":"turia-tx-de-las-rinconadas-al-embalse-de-benageber","n":"TX de las Rinconadas al embalse de Benageber","p":"/rios/turia/tx-de-las-rinconadas-al-embalse-de-benageber/","g":null,"c":"#8a97a0","s":[39.952257,-1.219092],"e":null,"t":false,"k":null},{"id":"turia-la-caballera-zagra","n":"La Caballera – Zagra","p":"/rios/turia/la-caballera-zagra/","g":"II (3)","c":"#2f9e5b","s":[39.8669,-1.15796],"e":[39.8375,-1.14538],"t":false,"k":4.3}],"flow":[{"id":"turia-la-caballera-zagra","kind":"river","grade":"II (3)","flow":{"gauge":"Aforo de Zagra (ROEA 8116)","gaugeUrl":null,"min":"5","good":null,"max":null,"units":null,"ranges":[{"src":"Al sur del Pirineo","on":"q","min":5,"gmin":8,"gmax":10,"max":null}]},"links":null}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Turia","map":[{"id":"turia-tx-de-las-rinconadas-al-embalse-de-benageber","n":"TX de las Rinconadas al embalse de Benageber","p":"/rios/turia/tx-de-las-rinconadas-al-embalse-de-benageber/","g":null,"c":"#8a97a0","s":[39.952257,-1.219092],"e":null,"t":false,"k":null},{"id":"turia-la-caballera-zagra","n":"La Caballera – Zagra","p":"/rios/turia/la-caballera-zagra/","g":"II (3)","c":"#2f9e5b","s":[39.8669,-1.15796],"e":[39.8375,-1.14538],"t":true,"k":4.3}],"flow":[{"id":"turia-la-caballera-zagra","kind":"river","grade":"II (3)","flow":{"gauge":"Aforo de Zagra (ROEA 8116)","gaugeUrl":"https://saih.chj.es/aforos/13670/chart","min":"5","good":null,"max":null,"units":null,"ranges":[{"src":"Al sur del Pirineo","on":"q","min":5,"gmin":8,"gmax":10,"max":null}],"station":{"src":"saih-jucar","id":"13670","api":true},"stations":[{"src":"saih-jucar","id":"13670","api":true,"name":"SAIH Júcar","url":"https://saih.chj.es/aforos/13670/chart","label":"Zagra"}]},"links":null}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
