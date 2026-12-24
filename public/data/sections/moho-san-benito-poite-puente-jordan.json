@@ -58,10 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/belize/moho.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 18.41,
+    "matched": true
+  },
   "page": "/rios/moho/san-benito-poite-puente-jordan/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 3.5,
+    "max": 4.5,
+    "text": "3,5–4,5 h",
+    "basis": "distancia y dificultad"
+  }
 }
