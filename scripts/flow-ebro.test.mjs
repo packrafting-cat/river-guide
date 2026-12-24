@@ -95,3 +95,8 @@ test('con lectura del navegador, el resumen dice el estado y el bloque separa ah
     }
   } finally { globalThis.fetch = old; }
 });
+
+test('la página del tramo lleva la estación del rango (si no, no habría veredicto)', async () => {
+  const src = await (await import('node:fs/promises')).readFile(new URL('./section-pages.mjs', import.meta.url), 'utf8');
+  assert.match(src, /ranges: f\.ranges \|\| null, \.\.\.\(f\.rangeStation \? \{ rangeStation/);
+});
