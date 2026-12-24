@@ -1,6 +1,6 @@
-// Mensajes destacados: un flotante al entrar, y la campana de la cabecera para volver a leerlos.
+// Mensajes destacados: un flotante al entrar, un botón en su esquina para volver a leer los flotantes, y la campana de la cabecera para volver a leerlos.
 // Lo leído se guarda en este navegador (localStorage «rg-mensajes») y, con cuenta, también en ella. Se escriben en /admin/mensajes/.
-import { KINDS as WRITTEN, PERSONAL, SHAPES, closed, inLang, plan, readSome, rich, safeUrl } from './mensajes-modelo.js?v=3';
+import { KINDS as WRITTEN, PERSONAL, SHAPES, closed, floated, inLang, plan, readSome, rich, safeUrl } from './mensajes-modelo.js?v=4';
 import { deviceEndpoint, openPush } from './push.js?v=3';
 
 const KINDS = { ...WRITTEN, ...PERSONAL };
@@ -15,7 +15,7 @@ function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.
 function css() {
   return new Promise((done) => {
     if (document.querySelector('link[data-mensajes]')) return done();
-    const l = el('link'); l.rel = 'stylesheet'; l.href = '/css/mensajes.css?v=3'; l.dataset.mensajes = ''; l.onload = l.onerror = done;
+    const l = el('link'); l.rel = 'stylesheet'; l.href = '/css/mensajes.css?v=4'; l.dataset.mensajes = ''; l.onload = l.onerror = done;
     document.head.append(l);
   });
 }
@@ -64,6 +64,51 @@ export function card(m, { more = 0, onClose = () => {}, onList = () => {} } = {}
 export function fit(c) {
   const p = c.querySelector('.mz-body'), b = c.querySelector('.mz-list');
   if (p && b.hidden && p.scrollHeight > p.clientHeight + 2) b.hidden = false;
+}
+
+const ICON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/><path d="M8.5 9h7M8.5 12.5h4.5"/></svg>';
+/**
+ * El botón de la esquina: el historial de los flotantes y cada uno entero, en el mismo sitio donde salen.
+ * all(): los que hay · fresh(): ids sin leer · onRead(ids). → { sync(busy) }: se esconde mientras flota un mensaje (busy).
+ */
+function corner({ all, fresh, onRead }) {
+  const b = el('button', 'mz-corner'); b.type = 'button'; b.innerHTML = ICON; b.hidden = true;
+  b.setAttribute('aria-expanded', 'false'); document.body.append(b);
+  let view = null, busy = false;
+  const unread = () => { const ids = fresh(); return all().filter((m) => ids.includes(m.id)); };
+  const sync = (now = busy) => {
+    busy = now;
+    const n = unread().length, label = n ? 'Mensajes destacados: hay mensajes sin leer' : 'Mensajes destacados';
+    b.hidden = busy || !!view || !all().length; b.classList.toggle('has-new', !!n); b.title = label; b.setAttribute('aria-label', label);
+  };
+  const show = (next, focus) => {
+    view?.remove(); view = next; b.setAttribute('aria-expanded', String(!!view));
+    if (view) { view.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); }); document.body.append(view); view.querySelector(focus)?.focus({ preventScroll: true }); }
+    sync();
+  };
+  const close = () => { show(null); b.focus({ preventScroll: true }); };
+  const read = (m) => {
+    const c = card(m, { onClose: close });
+    c.classList.add('mz-full');
+    if (all().length > 1) { const back = el('button', 'mz-list mz-back', '← Todos los mensajes'); back.type = 'button'; back.onclick = () => history(m.id); c.querySelector('.mz-acts').append(back); }
+    show(c, '.mz-x'); onRead([m.id]);
+  };
+  const history = (id) => {
+    const c = el('section', 'mz-card mz-history'), x = el('button', 'mz-x', '×'), h = el('h2', '', 'Mensajes destacados'), ul = el('ul'), ids = unread().map((m) => m.id);
+    x.type = 'button'; x.setAttribute('aria-label', 'Cerrar'); x.onclick = close; c.setAttribute('aria-label', 'Mensajes destacados');
+    for (const m of all()) {
+      const li = el('li'), go = el('button'), words = el('span', 'mz-words'), k = tag(m), t = el('time', '', new Date(`${m.date}T12:00:00`).toLocaleDateString(lang, { day: 'numeric', month: 'short', year: 'numeric' }));
+      go.type = 'button'; go.dataset.id = m.id; go.onclick = () => read(m); t.dateTime = m.date;
+      const small = el('span', 'mz-kind'); small.append(...k.childNodes, ' · ', t);
+      if (ids.includes(m.id)) small.append(' ', el('b', 'mz-new', 'Sin leer'));
+      words.append(el('b', '', m.title), small);
+      const pic = picture(m); if (pic) { pic.alt = ''; pic.loading = 'lazy'; pic.style.aspectRatio = ''; go.append(pic); }
+      go.append(words); li.append(go); ul.append(li);
+    }
+    c.append(x, h, ul); show(c, id ? `[data-id="${id}"]` : '.mz-x');
+  };
+  b.onclick = () => { const l = all(); if (l.length === 1) read(l[0]); else history(); };
+  return { sync, hide: () => { if (view) show(null); } };
 }
 
 const cid = () => { try { return JSON.parse(localStorage.getItem('rg-cid')) || ''; } catch { return ''; } };
@@ -176,7 +221,7 @@ export async function initMensajes() {
   if (!num) { num = el('b', 'mz-num'); num.hidden = true; num.setAttribute('aria-hidden', 'true'); bell.append(num); }
 
   let start; const ready = new Promise((done) => { start = done; });
-  let list = [], own = [], failed = false, now = { show: null, state: { r: [], f: [] }, unread: [] }, box = null;
+  let list = [], own = [], failed = false, now = { show: null, state: { r: [], f: [] }, unread: [] }, box = null, spot = null;
   const pending = () => [...now.unread, ...own.filter((m) => !m.read).map((m) => m.id)];
   const dot = () => {
     const n = pending().length;
@@ -184,6 +229,7 @@ export async function initMensajes() {
     // La página siguiente lo enseña desde el principio (scripts/cabecera-html.mjs).
     try { if (n) localStorage.setItem('rg-sin-leer', num.textContent); else localStorage.removeItem('rg-sin-leer'); } catch { /* sin almacenamiento */ }
     bell.setAttribute('aria-label', n ? 'Novedades y avisos: hay mensajes sin leer' : 'Novedades y avisos');
+    spot?.sync();
   };
   // La campana se mueve una vez por visita y mensaje nuevo, no en cada página.
   const ring = () => {
@@ -195,7 +241,7 @@ export async function initMensajes() {
     bell.classList.add('ring'); setTimeout(() => bell.classList.remove('ring'), 2500);
   };
   const keep = (st) => { save(st); now = plan(list, st); dot(); };
-  const hide = () => { box?.remove(); box = null; };
+  const hide = () => { box?.remove(); box = null; spot?.hide(); spot?.sync(false); };
   /** Al leer algo: se descuenta aquí y se apunta en la cuenta o en el historial personal. */
   const onRead = (ids) => {
     for (const m of own) if (ids.includes(m.id)) m.read = true;
@@ -230,11 +276,14 @@ export async function initMensajes() {
   const canSave = save(now.state);
   dot(); ring();
   if (from && home) { openList(from); return; }
-  if (!canSave || !now.show || QUIET.test(location.pathname)) return;
-  const m = now.show;
+  if (QUIET.test(location.pathname)) return;
+  const m = canSave && now.show;
+  spot = corner({ all: () => floated(list), fresh: () => now.unread, onRead });
+  spot.sync(!!m);
+  if (!m) return;
   setTimeout(() => {
     // Puede haberse leído mientras tanto, aquí o en otra pestaña.
-    if ((load()?.r || []).includes(m.id) || document.querySelector('.mz-panel')) return;
+    if ((load()?.r || []).includes(m.id) || document.querySelector('.mz-panel')) { spot.sync(false); return; }
     box = card(m, { more: pending().length - 1, onClose: () => { hide(); keep(closed(list, load() || now.state, m.id)); share([m.id]); }, onList: () => { hide(); keep(closed(list, load() || now.state)); openList(m.id); } });
     document.body.append(box); fit(box);
   }, 1200);

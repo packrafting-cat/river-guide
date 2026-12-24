@@ -1,5 +1,5 @@
 // Recorte de la imagen de un mensaje: qué parte se queda, con qué zoom y con qué forma.
-import { SHAPES } from '/js/mensajes-modelo.js?v=3';
+import { SHAPES } from '/js/mensajes-modelo.js?v=4';
 import { cropRect } from './recorte-modelo.js?v=1';
 
 const WIDTH = 1000, SOURCE = 2000;

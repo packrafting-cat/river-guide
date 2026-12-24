@@ -62,6 +62,8 @@ export function plan(list, state) {
   if (!state) st.r = list.filter((m) => m !== show).map((m) => m.id);
   return { show, back, state: st, unread: list.filter((m) => m.live && !quiet(m.kind) && !st.r.includes(m.id)).map((m) => m.id) };
 }
+/** Los que flotan o han flotado, del más nuevo al más antiguo: los que se pueden volver a leer desde el botón de la esquina. */
+export const floated = (list) => list.filter((m) => m.pop && !quiet(m.kind));
 const add = (a, ids) => [...new Set([...a, ...ids])].slice(-300);
 /** Al cerrar el flotante (id) o al pasar a la lista (sin id): ese queda leído y los demás que esperaban ya no saltan; siguen con el punto en la campana. */
 export const closed = (list, st, id) => ({ ...st, r: add(st.r, id ? [id] : []), f: add(st.f, list.filter((m) => m.live && m.pop).map((m) => m.id)) });

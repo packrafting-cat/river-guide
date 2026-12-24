@@ -2,7 +2,7 @@
 import './menu.js';
 import './portada.js?v=1';
 import { initHeader } from './cabecera.js?v=2';
-import { initMensajes } from './mensajes.js?v=3';
+import { initMensajes } from './mensajes.js?v=4';
 
 const nav = document.querySelector('.mainnav');
 if (nav && !document.querySelector('.topbar .nav-bell')) {

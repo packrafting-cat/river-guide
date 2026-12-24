@@ -10,7 +10,7 @@ import { notifyCommunityAccepted } from '../functions/_lib/community-notices.js'
 import { EMAIL_TABLES } from '../functions/_lib/emails.js';
 import { browserId, deleteAccount } from '../functions/_lib/accounts.js';
 import { cropRect } from '../public/admin/mensajes/recorte-modelo.js';
-import { begun, bodyError, closed, inLang, plain, plan, readSome, rich, safeUrl } from '../public/js/mensajes-modelo.js';
+import { begun, bodyError, closed, floated, inLang, plain, plan, readSome, rich, safeUrl } from '../public/js/mensajes-modelo.js';
 
 const M = (id, o = {}) => ({ id, kind: 'novedad', live: true, pop: true, ...o });
 const ago = (d) => new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);
@@ -99,6 +99,9 @@ test('reactivar en la API: pide permiso, solo lo que flota, y olvida lo leído e
   const { messages } = await msgs(''); assert.deepEqual(messages.map((m) => m.rev), [undefined, 1]);
   await msgs('1', msg({ title: 'Otro' }), { token, method: 'PUT' }); assert.equal((await msgs('')).messages[1].rev, 1); // editar no lo cambia
   assert.equal((await msgs('', msg({ body: '[x](javascript:1)' }), { token })).s, 400);
+});
+test('historial de flotantes: también los terminados y los leídos, sin lo que solo sale en la campana', () => {
+  assert.deepEqual(floated([M(4), M(3, { pop: false }), M(2, { live: false }), M(1, { kind: 'correccion' })]).map((m) => m.id), [4, 2]);
 });
 test('abrir una descuenta solo esa', () => {
   const list = [M(3), M(2), M(1)];
