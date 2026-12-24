@@ -507,5 +507,14 @@
     "top": 20.5,
     "src": "gpx"
   },
-  "durationEst": null
+  "durationEst": null,
+  "experts": [
+    {
+      "id": "carlos-izquierdo",
+      "name": "Carlos Izquierdo",
+      "avatar": null,
+      "why": null,
+      "contact": null
+    }
+  ]
 }

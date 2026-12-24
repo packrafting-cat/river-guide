@@ -58,15 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/huehuetan.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 9.86,
+    "matched": false
+  },
   "page": "/rios/huehuetan/bajo-hasta-huehuetan/",
   "engagement": null,
   "split": null,
   "profile": null,
   "durationEst": {
-    "min": 2,
-    "max": 3,
-    "text": "2–3 h",
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
     "basis": "distancia y dificultad"
   }
 }

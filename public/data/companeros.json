@@ -150,6 +150,9 @@
     "socio": true,
     "role": "destacado",
     "about": "Conoce como nadie los ríos de Castellón y Teruel y el Isère, y nos ha guiado en muchos de ellos.",
+    "expert": [
+      "Mijares"
+    ],
     "descents": 37,
     "days": 28,
     "first": "2023-06-24",

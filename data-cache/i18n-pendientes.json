@@ -1,10 +1,10 @@
 {
- "pages": 4746,
+ "pages": 4747,
  "missing": 3495,
  "list": [
   {
    "t": "Menú",
-   "pages": 3998,
+   "pages": 3999,
    "langs": [
     "en",
     "ca",
@@ -48,7 +48,7 @@
   },
   {
    "t": "(ODbL)",
-   "pages": 1941,
+   "pages": 1961,
    "langs": [
     "en",
     "ca",
@@ -378,7 +378,7 @@
   },
   {
    "t": "Carlos Izquierdo",
-   "pages": 54,
+   "pages": 55,
    "langs": [
     "en",
     "ca",
@@ -694,17 +694,6 @@
     "it"
    ],
    "example": "/rios/bregenzerach/au-bezau-rm1502/"
-  },
-  {
-   "t": "Sobreescalada",
-   "pages": 21,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alberche/burgohondo-navaluenga/"
   },
   {
    "t": "Klamm",

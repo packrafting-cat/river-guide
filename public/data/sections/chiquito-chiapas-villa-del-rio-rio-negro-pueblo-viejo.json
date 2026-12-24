@@ -58,15 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/chiquito.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 23.57,
+    "matched": false
+  },
   "page": "/rios/chiquito-chiapas/villa-del-rio-rio-negro-pueblo-viejo/",
   "engagement": null,
   "split": null,
   "profile": null,
   "durationEst": {
-    "min": 8,
-    "max": 11.5,
-    "text": "8–11,5 h (varias jornadas)",
+    "min": 7.5,
+    "max": 10.5,
+    "text": "7,5–10,5 h (varias jornadas)",
     "basis": "distancia y dificultad"
   }
 }

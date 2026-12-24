@@ -123,7 +123,7 @@
   "status": "ok",
   "km": 2.63,
   "matched": true,
-  "at": "2026-12-24T11:31:08.710Z"
+  "at": "2026-12-24T11:46:07.612Z"
  },
  "alberche-navaluenga-embalse-de-el-burgillo": {
   "key": "ea338b2ace8c",
@@ -251,6 +251,13 @@
   "km": 28.74,
   "matched": false,
   "at": "2026-12-24T10:37:20.120Z"
+ },
+ "almandro-canon-de-travertino-tzajalchen-tzajalhucum": {
+  "key": "d0474b5bcf78",
+  "status": "ok",
+  "km": 7.41,
+  "matched": false,
+  "at": "2026-12-24T11:56:39.932Z"
  },
  "almandro-medio-1": {
   "key": "5163605ab75d",
@@ -629,7 +636,7 @@
   "status": "fail",
   "error": "sin camino por el cauce",
   "tries": 1,
-  "at": "2026-12-24T11:35:40.473Z"
+  "at": "2026-12-24T11:49:13.101Z"
  },
  "cabe-t1-alto-cabe": {
   "key": "598eb9376c21",
@@ -675,14 +682,14 @@
   "status": "ok",
   "km": 0.97,
   "matched": true,
-  "at": "2026-12-24T11:40:49.152Z"
+  "at": "2026-12-24T11:53:30.627Z"
  },
  "cabriel-las-juntas-enguidanos": {
   "key": "df6ba0c93fdd",
   "status": "ok",
   "km": 4.4,
   "matched": true,
-  "at": "2026-12-24T11:40:54.751Z"
+  "at": "2026-12-24T11:54:14.192Z"
  },
  "cabriel-salto-presa-despues-embalse-contreras-a-aldea-de-los-carceles": {
   "key": "aee4bddae814",
@@ -760,7 +767,7 @@
   "status": "ok",
   "km": 5.43,
   "matched": true,
-  "at": "2026-12-24T11:35:51.982Z"
+  "at": "2026-12-24T11:50:50.284Z"
  },
  "caves-branch-caves-branch-lodge-centro-de-visitantes": {
   "key": "831c058322f8",
@@ -811,8 +818,8 @@
   "key": "d638c323466e",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-24T09:38:43.165Z"
+  "tries": 2,
+  "at": "2026-12-24T11:54:25.768Z"
  },
  "chavarria-chavarria-chicoasen": {
   "key": "424c765e6ba5",
@@ -820,6 +827,13 @@
   "error": "sin camino por el cauce",
   "tries": 1,
   "at": "2026-12-24T10:51:21.245Z"
+ },
+ "chiquito-chiapas-villa-del-rio-rio-negro-pueblo-viejo": {
+  "key": "b0ec8b1c6ba0",
+  "status": "ok",
+  "km": 23.57,
+  "matched": false,
+  "at": "2026-12-24T11:57:34.155Z"
  },
  "chocolja-puente-chocolja-el-eden-netzahualcoyotl": {
   "key": "aee78b55f5a4",
@@ -833,7 +847,7 @@
   "status": "ok",
   "km": 10.51,
   "matched": true,
-  "at": "2026-12-24T11:34:47.379Z"
+  "at": "2026-12-24T11:46:48.461Z"
  },
  "cinca-congost-entremon": {
   "key": "5b65916b4237",
@@ -1509,6 +1523,13 @@
   "matched": true,
   "at": "2026-12-22T21:38:38.643Z"
  },
+ "escalon-amatan-cerro-blanco": {
+  "key": "ba98bff94e26",
+  "status": "ok",
+  "km": 6.96,
+  "matched": false,
+  "at": "2026-12-24T11:57:22.219Z"
+ },
  "esera-campo-base-rafting-esera": {
   "key": "26aa915c0e77",
   "status": "ok",
@@ -1861,7 +1882,7 @@
   "status": "ok",
   "km": 7.44,
   "matched": true,
-  "at": "2026-12-24T11:37:28.998Z"
+  "at": "2026-12-24T11:51:01.552Z"
  },
  "giffre-gorges-tines-sixt-fer-a-cheval-samoens": {
   "key": "789f43f71cba",
@@ -2031,6 +2052,13 @@
   "error": "sin camino por el cauce",
   "tries": 1,
   "at": "2026-12-24T10:55:27.507Z"
+ },
+ "huehuetan-bajo-hasta-huehuetan": {
+  "key": "48f2c20209e9",
+  "status": "ok",
+  "km": 9.86,
+  "matched": false,
+  "at": "2026-12-24T11:54:31.552Z"
  },
  "huixtla-bajo-puente-el-material-puente-nuevo-milenio": {
   "key": "7fc6186d6205",
@@ -2463,6 +2491,13 @@
   "km": 6.84,
   "matched": false,
   "at": "2026-12-24T10:29:00.307Z"
+ },
+ "las-escaleras-bajo-francisco-madera-reforma": {
+  "key": "4e1049fa309d",
+  "status": "ok",
+  "km": 13.47,
+  "matched": false,
+  "at": "2026-12-24T11:54:54.897Z"
  },
  "lima-t1-alta-superiore-ponte-sospeso-centrale-di-lucchio": {
   "key": "f6b51a8eb274",
@@ -3225,6 +3260,20 @@
   "matched": false,
   "at": "2026-12-24T11:26:03.015Z"
  },
+ "nueva-palestina-alto-puente-porvenir-nueva-palestina": {
+  "key": "ec99e44d0886",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 1,
+  "at": "2026-12-24T11:56:34.293Z"
+ },
+ "nueva-palestina-principal-nueva-palestina-carretera-el-cacao": {
+  "key": "f956cb88a746",
+  "status": "ok",
+  "km": 14.53,
+  "matched": false,
+  "at": "2026-12-24T11:54:37.467Z"
+ },
  "oca-ebro-rio-oca-desfiladero-de-la-horadada-rio-ebro-bikerafting-y-vuelta-por-la": {
   "key": "354a9d11530d",
   "status": "ok",
@@ -3346,6 +3395,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:15:23.688Z"
  },
+ "paxilha-alto-guadalupe-paxilha-puente-de-la-carretera": {
+  "key": "ca18ee2451db",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 1,
+  "at": "2026-12-24T11:57:28.236Z"
+ },
  "paxilha-medio-puente-de-la-carretera-pista": {
   "key": "ddeb719e4871",
   "status": "ok",
@@ -3389,6 +3445,13 @@
   "matched": true,
   "source": "gpx",
   "at": "2026-12-16T18:54:09.484Z"
+ },
+ "piqueras-presa-de-pajares-cruce-de-villoslada": {
+  "key": "755d226d6a84",
+  "status": "ok",
+  "km": 6.48,
+  "matched": true,
+  "at": "2026-12-24T11:46:42.613Z"
  },
  "piva-tramo-final-hasta-confluencia-con-el-rio-tara": {
   "key": "73ddc277e1c7",
@@ -3459,8 +3522,8 @@
   "key": "6aa4a6823735",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-24T09:38:37.097Z"
+  "tries": 2,
+  "at": "2026-12-24T11:54:19.860Z"
  },
  "rambla-de-la-viuda-t1-tramo-del-puente-de-la-viuda-en-la-barona-a-mas-de-flores-": {
   "key": "33f17187f789",
@@ -3768,6 +3831,13 @@
   "matched": true,
   "at": "2026-12-23T10:19:42.641Z"
  },
+ "segura-canon-de-almadenes": {
+  "key": "ad863f2af3a8",
+  "status": "ok",
+  "km": 4.26,
+  "matched": true,
+  "at": "2026-12-24T11:50:56.058Z"
+ },
  "sella-descenso-internacional-del-sella": {
   "key": "4154570cf3d5",
   "status": "ok",
@@ -3860,6 +3930,13 @@
   "km": 13.95,
   "matched": false,
   "at": "2026-12-24T09:34:31.117Z"
+ },
+ "sibun-alto-montanas-mayas-hummingbird-highway": {
+  "key": "64f58b679beb",
+  "status": "ok",
+  "km": 25.35,
+  "matched": true,
+  "at": "2026-12-24T11:55:45.416Z"
  },
  "sibun-tramo-bajo-caves-branch-mar": {
   "key": "f790736c4147",
@@ -4336,7 +4413,7 @@
   "status": "ok",
   "km": 17.57,
   "matched": true,
-  "at": "2026-12-24T11:40:43.744Z"
+  "at": "2026-12-24T11:52:42.055Z"
  },
  "trent-slalom-park": {
   "key": "42a29a0200f3",
@@ -4346,12 +4423,19 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:15:03.072Z"
  },
+ "trevelez-central-del-duque-el-granadino": {
+  "key": "0906f8b61cc5",
+  "status": "fail",
+  "error": "el desembarque está a 0.9 km del río",
+  "tries": 1,
+  "at": "2026-12-24T11:52:36.171Z"
+ },
  "trevelez-cortijo-del-rascal-busquistar": {
   "key": "7ca4666eab06",
   "status": "ok",
   "km": 4.33,
   "matched": true,
-  "at": "2026-12-24T11:37:34.708Z"
+  "at": "2026-12-24T11:51:46.649Z"
  },
  "tryweryn-lower-tryweryn-from-national-whitewater-center-to-bala": {
   "key": "bb4ee7aaf9b8",
@@ -4412,6 +4496,13 @@
   "tries": 9,
   "at": "2026-12-24T01:28:34.793Z"
  },
+ "tzaconeja-alto-puente-naranjal-puente-de-la-carretera": {
+  "key": "7bd7d6851faa",
+  "status": "ok",
+  "km": 10.01,
+  "matched": true,
+  "at": "2026-12-24T11:54:43.221Z"
+ },
  "tzaconeja-entre-canones": {
   "key": "1e35dd7dde09",
   "status": "ok",
@@ -4432,6 +4523,13 @@
   "km": 6.37,
   "matched": true,
   "at": "2026-12-24T09:38:54.849Z"
+ },
+ "tzim-bac-emilio-zapata-puente-sabines": {
+  "key": "067491f92b36",
+  "status": "ok",
+  "km": 15.37,
+  "matched": false,
+  "at": "2026-12-24T11:54:49.002Z"
  },
  "ubaye-de-la-salida-de-la-gorga-de-st-paul-a-thuiles": {
   "key": "58b685e0bf5e",

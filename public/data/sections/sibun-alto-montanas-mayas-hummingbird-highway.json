@@ -58,10 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/belize/sibun-upper.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 25.35,
+    "matched": true
+  },
   "page": "/rios/sibun/alto-montanas-mayas-hummingbird-highway/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 8,
+    "max": 11.5,
+    "text": "8–11,5 h (varias jornadas)",
+    "basis": "distancia y dificultad"
+  }
 }

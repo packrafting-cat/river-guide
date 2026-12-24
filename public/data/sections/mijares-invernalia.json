@@ -176,5 +176,14 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "pendiente media de 15,1 m/km y dificultad"
-  }
+  },
+  "experts": [
+    {
+      "id": "carlos-izquierdo",
+      "name": "Carlos Izquierdo",
+      "avatar": null,
+      "why": null,
+      "contact": null
+    }
+  ]
 }
