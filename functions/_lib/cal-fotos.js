@@ -31,13 +31,24 @@ export const calFotosOnDelete = ['DELETE FROM cal_votos WHERE uid = ?', 'DELETE 
 const ajuste = async (db, k) => (await db.prepare('SELECT v FROM cal_ajustes WHERE k = ?').bind(k).first())?.v || '';
 /** Lo que ve un socio: las aceptadas y las suyas. Sin álbum, sin quién las propuso y sin cuántos votos llevan. */
 export async function vistaSocio(db, uid) {
-  const [f, mio, pago, ...hechos] = await Promise.all([
+  const [f, mio, pago, antes, ...hechos] = await Promise.all([
     db.prepare(`SELECT f.id, f.src, f.w, f.h, f.mes, f.tipo, f.autor, f.pie, f.antes, f.estado, f.uid IS NOT NULL AND f.uid = ?1 AS mia, v.uid IS NOT NULL AS voto, COALESCE(p.texto, '') AS mipie
       FROM cal_fotos f LEFT JOIN cal_votos v ON v.foto = f.id AND v.uid = ?1 LEFT JOIN cal_pies p ON p.foto = f.id AND p.uid = ?1
       WHERE f.estado = 'si' OR f.uid = ?1 ORDER BY f.antes <> '', f.id`).bind(uid).all(),
-    db.prepare('SELECT paisajes, packrafters, entrega, encuentro, entregado FROM cal_pedidos WHERE uid = ?').bind(uid).first(), ajuste(db, 'pago'), ...Object.keys(TIPOS).map((t) => ajuste(db, `acabado:${t}`)),
+    db.prepare('SELECT paisajes, packrafters, entrega, encuentro, entregado FROM cal_pedidos WHERE uid = ?').bind(uid).first(), ajuste(db, 'pago'), anteriores(db), ...Object.keys(TIPOS).map((t) => ajuste(db, `acabado:${t}`)),
   ]);
-  return { fotos: f.results, pedido: mio || null, pago, acabados: Object.keys(TIPOS).filter((_, i) => hechos[i]) };
+  return { fotos: f.results, pedido: mio || null, pago, anteriores: antes, acabados: Object.keys(TIPOS).filter((_, i) => hechos[i]) };
+}
+/** Las láminas de otros años, para verlas al votar: { 2026: { paisajes: { mes: src } } }, con 0 = portada. Solo en la D1. */
+export async function anteriores(db) { return JSON.parse(await ajuste(db, 'anteriores') || '{}'); }
+export async function guardarAnteriores(db, b) {
+  const l = {};
+  for (const [a, tipos] of Object.entries(b || {})) for (const [t, meses] of Object.entries(tipos || {})) for (const [m, src] of Object.entries(meses || {})) {
+    if (!/^20\d\d$/.test(a) || !Object.hasOwn(TIPOS, t) || !/^(\d|1[0-2])$/.test(m) || typeof src !== 'string' || !LH3.test(src)) return { error: 'Hay una lámina que no vale.' };
+    ((l[a] ??= {})[t] ??= {})[m] = src;
+  }
+  await db.prepare("INSERT INTO cal_ajustes (k, v) VALUES ('anteriores', ?1) ON CONFLICT (k) DO UPDATE SET v = ?1").bind(JSON.stringify(l)).run();
+  return { ok: true };
 }
 export async function votar(db, uid, foto, si) {
   if (!si) { await db.prepare('DELETE FROM cal_votos WHERE foto = ? AND uid = ?').bind(foto, uid).run(); return { ok: true }; }

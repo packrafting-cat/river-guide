@@ -7359,6 +7359,45 @@
       "gauge": false,
       "ranges": false
     },
+    "sella-los-beyos-arrudo": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": false,
+      "grade": true,
+      "source": true,
+      "gauge": true,
+      "ranges": true
+    },
+    "sella-arrudo-los-estayos": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": true,
+      "grade": true,
+      "source": true,
+      "gauge": true,
+      "ranges": true
+    },
+    "sella-los-estayos-cangas-de-onis": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": false,
+      "grade": true,
+      "source": true,
+      "gauge": true,
+      "ranges": false
+    },
     "tormes-el-barco-de-avila-puente-congosto": {
       "gps": false,
       "gpx": false,
@@ -9726,6 +9765,45 @@
       "ranges": false
     },
     "tormes-navamediana-puente-de-bohoyo": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": false,
+      "grade": true,
+      "source": true,
+      "gauge": true,
+      "ranges": false
+    },
+    "ason-casas-de-ason-arredondo": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": true,
+      "grade": true,
+      "source": true,
+      "gauge": true,
+      "ranges": false
+    },
+    "ason-vegacorredor-gibaja": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": true,
+      "grade": true,
+      "source": true,
+      "gauge": true,
+      "ranges": false
+    },
+    "deva-desfiladero-de-la-hermida": {
       "gps": false,
       "gpx": false,
       "kml": false,

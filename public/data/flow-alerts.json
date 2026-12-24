@@ -152,6 +152,46 @@
     ]
   },
   {
+    "id": "ara-t2-broto-a-fiscal",
+    "river": "Ara",
+    "section": "T2 Broto a Fiscal",
+    "grade": "III-IV",
+    "url": "/rios/ara/t2-broto-a-fiscal/",
+    "stations": [
+      "saih-ebro:A040"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 20,
+        "gmin": 30,
+        "gmax": 90,
+        "max": 300
+      }
+    ]
+  },
+  {
+    "id": "aragon-subordan-puente-refugio-gabardito-puente-de-la-reina",
+    "river": "Aragón Subordán",
+    "section": "Puente refugio Gabardito - Puente de la Reina",
+    "grade": "III",
+    "url": "/rios/aragon-subordan/puente-refugio-gabardito-puente-de-la-reina/",
+    "stations": [
+      "saih-ebro:A061"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 15,
+        "gmin": 30,
+        "gmax": 60,
+        "max": null
+      }
+    ]
+  },
+  {
     "id": "ardeche-clasico-gorgas-ardeche",
     "river": "Ardèche",
     "section": "Clásico Gorgas Ardeche",
@@ -416,6 +456,46 @@
         "gmin": null,
         "gmax": null,
         "max": 100
+      }
+    ]
+  },
+  {
+    "id": "cinca-congosto-de-las-devotas",
+    "river": "Cinca",
+    "section": "Congosto de las Devotas",
+    "grade": "III-IV",
+    "url": "/rios/cinca/congosto-de-las-devotas/",
+    "stations": [
+      "saih-ebro:A172"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 15,
+        "gmin": 25,
+        "gmax": 45,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "cinca-fraga-a-las-pasarelas-del-segre",
+    "river": "Cinca",
+    "section": "Fraga a las pasarelas del Segre",
+    "grade": "II",
+    "url": "/rios/cinca/fraga-a-las-pasarelas-del-segre/",
+    "stations": [
+      "saih-ebro:A017"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.2,
+        "gmin": 1.3,
+        "gmax": 1.45,
+        "max": null
       }
     ]
   },
@@ -1096,6 +1176,26 @@
     ]
   },
   {
+    "id": "esera-congosto-de-ventamillo",
+    "river": "Ésera",
+    "section": "Congosto de ventamillo",
+    "grade": "V",
+    "url": "/rios/esera/congosto-de-ventamillo/",
+    "stations": [
+      "saih-ebro:A258"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 3,
+        "gmin": 5,
+        "gmax": 15,
+        "max": 25
+      }
+    ]
+  },
+  {
     "id": "etive-t1-upper",
     "river": "Etive",
     "section": "T1 Upper",
@@ -1284,6 +1384,46 @@
         "gmin": 25,
         "gmax": 60,
         "max": 80
+      }
+    ]
+  },
+  {
+    "id": "gallego-campo-eslalom-murillo",
+    "river": "Gállego",
+    "section": "Campo Eslalom Murillo",
+    "grade": "II-III",
+    "url": "/rios/gallego/campo-eslalom-murillo/",
+    "stations": [
+      "saih-ebro:A059"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 13,
+        "gmin": 35,
+        "gmax": 120,
+        "max": 200
+      }
+    ]
+  },
+  {
+    "id": "gallego-integral-entrada-en-el-rapido-de-la-tirolina-puente-metalico-santa-eulal",
+    "river": "Gállego",
+    "section": "Integral Entrada en el rápido de la tirolina - Puente metálico Santa Eulalia de Gállego",
+    "grade": "III-IV",
+    "url": "/rios/gallego/integral-entrada-en-el-rapido-de-la-tirolina-puente-metalico-santa-eulal/",
+    "stations": [
+      "saih-ebro:A059"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 13,
+        "gmin": 35,
+        "gmax": 120,
+        "max": 200
       }
     ]
   },
@@ -1560,6 +1700,46 @@
         "gmin": 2.275,
         "gmax": 3.5,
         "max": 4
+      }
+    ]
+  },
+  {
+    "id": "isabena-t1-tramo-alto-monasterio-de-obarra-puente-de-pardinella",
+    "river": "Isábena",
+    "section": "T1. Tramo alto. Monasterio de Obarra - Puente de Pardinella",
+    "grade": "III-IV",
+    "url": "/rios/isabena/t1-tramo-alto-monasterio-de-obarra-puente-de-pardinella/",
+    "stations": [
+      "saih-ebro:A047"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 14,
+        "gmin": 18,
+        "gmax": 26,
+        "max": 30
+      }
+    ]
+  },
+  {
+    "id": "isabena-t2-tramo-medio-puente-de-pardinella-serraduy",
+    "river": "Isábena",
+    "section": "T2. Tramo medio. Puente de Pardinella - Serraduy",
+    "grade": "III-IV",
+    "url": "/rios/isabena/t2-tramo-medio-puente-de-pardinella-serraduy/",
+    "stations": [
+      "saih-ebro:A047"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 14,
+        "gmin": 18,
+        "gmax": 26,
+        "max": 30
       }
     ]
   },
@@ -1952,6 +2132,46 @@
     ]
   },
   {
+    "id": "noguera-pallaresa-baro-collegats",
+    "river": "Noguera Pallaresa",
+    "section": "Baro-collegats",
+    "grade": "II-III",
+    "url": "/rios/noguera-pallaresa/baro-collegats/",
+    "stations": [
+      "saih-ebro:A102"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 20,
+        "gmax": 70,
+        "max": 200
+      }
+    ]
+  },
+  {
+    "id": "noguera-pallaresa-clasico-de-llavorsi-a-sort",
+    "river": "Noguera Pallaresa",
+    "section": "Clasico de Llavorsí a Sort",
+    "grade": "III-IV",
+    "url": "/rios/noguera-pallaresa/clasico-de-llavorsi-a-sort/",
+    "stations": [
+      "saih-ebro:A102"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 20,
+        "gmax": 70,
+        "max": 200
+      }
+    ]
+  },
+  {
     "id": "orb-t1-colombieres-tarassac",
     "river": "Orb",
     "section": "T1 - Colombières-Tarassac",
@@ -2080,6 +2300,34 @@
         "gmin": 13,
         "gmax": 50,
         "max": 80
+      }
+    ]
+  },
+  {
+    "id": "salazar-foz-de-arbayun",
+    "river": "Salazar",
+    "section": "Foz de Arbayun",
+    "grade": "IV",
+    "url": "/rios/salazar/foz-de-arbayun/",
+    "stations": [
+      "saih-ebro:A064"
+    ],
+    "ranges": [
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 10,
+        "gmin": 15,
+        "gmax": 45,
+        "max": 50
+      },
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 15,
+        "gmax": 45,
+        "max": null
       }
     ]
   },
@@ -3020,6 +3268,46 @@
         "gmin": 0.225,
         "gmax": 0.35,
         "max": null
+      }
+    ]
+  },
+  {
+    "id": "urederra-upper",
+    "river": "Urederra",
+    "section": "Upper",
+    "grade": "III-IV",
+    "url": "/rios/urederra/upper/",
+    "stations": [
+      "saih-ebro:A070"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.9,
+        "gmin": 1.2,
+        "gmax": 1.7,
+        "max": 1.8
+      }
+    ]
+  },
+  {
+    "id": "veral-3er-puente-des-de-anso-a-aforo-foz-bienes",
+    "river": "Veral",
+    "section": "3er Puente des de Ansó a Aforo Foz Bienés",
+    "grade": "III-IV",
+    "url": "/rios/veral/3er-puente-des-de-anso-a-aforo-foz-bienes/",
+    "stations": [
+      "saih-ebro:A062"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 4,
+        "gmin": 5,
+        "gmax": 7,
+        "max": 8
       }
     ]
   },

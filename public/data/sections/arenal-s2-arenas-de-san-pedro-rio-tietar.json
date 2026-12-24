@@ -102,7 +102,10 @@
   "videos": null,
   "links": {},
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 12.69,
+    "matched": true
+  },
   "page": "/rios/arenal/s2-arenas-de-san-pedro-rio-tietar/",
   "engagement": null,
   "split": null,

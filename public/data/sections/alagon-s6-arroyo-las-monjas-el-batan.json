@@ -92,7 +92,10 @@
   "videos": null,
   "links": {},
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 8.29,
+    "matched": true
+  },
   "page": "/rios/alagon/s6-arroyo-las-monjas-el-batan/",
   "engagement": null,
   "split": null,

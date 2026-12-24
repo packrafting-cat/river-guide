@@ -1,6 +1,6 @@
 /**
  * Participar en el calendario (/calendario-2027/). Solo socios y equipo.
- *   GET    /api/calfotos                → { fotos, pedido, pago, cierre }
+ *   GET    /api/calfotos                → { fotos, pedido, pago, anteriores, cierre }
  *   PUT    /api/calfotos/voto/<id>      { si }
  *   PUT    /api/calfotos/pie/<id>       { pie } vacío lo quita
  *   POST   /api/calfotos/propias        { fotos: [{ src, w, h, t, mes }], tipo, album, autor, permiso: true }
@@ -13,6 +13,7 @@
  *   GET    /api/calfotos/equipo         → { fotos con votos y quién las propuso, pies }
  *   POST   /api/calfotos/equipo         { fotos, tipo, album, autor, estado } estado «si»: ya aceptadas; si no, por revisar
  *   PUT    /api/calfotos/equipo         { ids, estado?, mes?, tipo?, autor?, pie?, vista?, antes? }
+ *   GET    /api/calfotos/anteriores     → { 2026: { paisajes: { mes: src } } } láminas de otros años, que ven los socios · PUT lo mismo, entero
  *   GET    /api/calfotos/personas       → { personas: [{ name, also?, socio? }] } para «De quién es la foto». «socio», solo para responsables
  *   POST   /api/calfotos/describir      { id, otra? } → { vista } la IA describe lo que se ve; otra: true cambia la que ya hay
  * Pedidos y forma de pago (zona «compras»):
@@ -20,7 +21,7 @@
  *   GET    /api/calfotos/avisos → { socios, votar, acabado, textos } · POST { clase } lo deja en la campana de las cuentas de socio, una sola vez
  */
 import { allowed, deny, whoami } from '../../_lib/auth.js';
-import { acabado, acabar, anadirFotos, avisar, borrarPropio, cambiarFotos, ensureCalFotos, entregar, guardarPago, guardarPedido, guardarPropio, leerPropio, pedidos, proponerPie, reabrir, retirar, verAvisos, vistaEquipo, vistaSocio, votar } from '../../_lib/cal-fotos.js';
+import { acabado, acabar, anadirFotos, anteriores, avisar, borrarPropio, cambiarFotos, ensureCalFotos, entregar, guardarAnteriores, guardarPago, guardarPedido, guardarPropio, leerPropio, pedidos, proponerPie, reabrir, retirar, verAvisos, vistaEquipo, vistaSocio, votar } from '../../_lib/cal-fotos.js';
 import { people } from '../../_lib/autor.js';
 import { describir } from '../../_lib/describir.js';
 import { traerFoto } from '../../_lib/laminas.js';
@@ -67,6 +68,14 @@ export async function onRequest({ request, env, params }) {
     if (que === 'describir') { await ensureCalFotos(db); return dar(await describir(env, db, b.id, b.otra === true)); }
     const boss = await allowed(request, env, 'accesos');
     return json({ personas: (await people(db)).map((p) => ({ name: p.name, ...(p.also ? { also: p.also } : {}), ...(boss && p.socio ? { socio: true } : {}) })) });
+  }
+
+  if (que === 'anteriores') {
+    const no = await deny(request, env, 'calendario');
+    if (no) return no;
+    if (id !== undefined) return json({ error: 'no encontrado' }, 404);
+    await ensureCalFotos(db);
+    return m === 'GET' ? json(await anteriores(db)) : m === 'PUT' ? dar(await guardarAnteriores(db, b)) : json({ error: 'método no permitido' }, 405);
   }
 
   if (que === 'acabado') {

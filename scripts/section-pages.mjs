@@ -148,7 +148,7 @@ function withMeta(head, { title, desc, url, image, noindex, extraHead = '' }) {
     // Sin fijar la versión de guia.css: si cambia en /guia/index.html, las fichas no deben quedarse sin estilos.
     .replace(/<link rel="stylesheet" href="\/css\/guia\.css(?:\?v=\d+)?">/, (m) => `${m}
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
   <link rel="stylesheet" href="/css/flow.css?v=4">
   <link rel="stylesheet" href="/css/engagement.css?v=1">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
     .replace('<body class="page-guide">', '<body class="page-guide page-tramo">');
@@ -227,6 +227,9 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
     (s.basin || s.basinChain) && ['Cuenca', basinHtml(s.basin, s.basinChain)],
     ['Descensos', `<a href="#descensos">${all.length}</a>${all.length ? `<span class="fact-sub">Último descenso</span><span class="fact-note">${esc(fmtDate(all[0]))}</span>` : ''}`],
   ].filter(Boolean);
+  // Lo que decide si se va: arriba, junto al caudal. El resto, en la tabla de «Información».
+  const key = facts.filter(([k]) => ['Dificultad', 'Distancia', 'Duración'].includes(k));
+  const factsHtml = (list) => list.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
   const f = s.flow || {};
   const live = (f.stations || []).length > 0 || (f.references || []).length > 0 || !!f.gaugeUrl || !!s.links?.rivermap;
   const hasFlow = f.min || f.good || f.max || f.gauge || live;
@@ -270,7 +273,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
       <nav class="tr-crumbs" aria-label="Migas de pan">${crumbs.map(([h, l]) => `<a href="${esc(h)}">${esc(l)}</a>`).join('<span>›</span>')}<span>›</span><b>${esc(s.section)}</b></nav>
       <header class="tr-head">
         <div>
-          <h1>${esc(s.river)} <span>· ${esc(s.section)}</span>${s.kind ? ` <small class="route-kind">${esc(KIND[s.kind] || 'Otro')}</small>` : ''}</h1>
+          <h1><a class="tr-river" href="${esc(riverHref)}">${esc(s.river)}</a> <span class="tr-name">${esc(s.section)}</span>${s.kind ? ` <small class="route-kind">${esc(KIND[s.kind] || 'Otro')}</small>` : ''}</h1>
           ${place ? `<p class="tr-place">${[
             countryList(s.country, s.countries).map((c) => `<a href="${countryHref(c)}" title="Rutas de packraft y kayak en ${esc(c)}">${esc(c)}</a>`).join(' · '),
             s.region && !regionIsCountry(s.region, countryList(s.country, s.countries)) && (s.country ? `<a href="${placePath(s.country, s.region)}" title="Rutas de packraft y kayak en ${esc(s.region)}">${esc(s.region)}</a>` : esc(s.region)),
@@ -286,9 +289,10 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
           <a class="btn" href="#compartir">Compartir</a>
         </div>
         ${s.kind === 'river' ? '<div data-flow-status></div>' : ''}
+        ${key.length ? `<dl class="tr-key">${factsHtml(key)}</dl>` : ''}
+        <div id="cm-bar-slot"></div>
       </header>
       ${hazardBox(s)}
-      <div id="cm-bar-slot"></div>
       ${s.verified ? '' : '<p class="warn">Tramo pendiente de revisar por Packrafting.cat: datos orientativos.</p>'}
       ${riverMapNote(s)}
       ${s.done === false ? '<p class="warn nr-warn">🧭 <b>Tramo de guía, aún no lo hemos bajado.</b> Los datos vienen de otras fuentes y no los hemos comprobado en el río: tómalos como orientativos.</p>' : ''}
@@ -297,7 +301,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
-            <dl class="facts tr-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+            <dl class="facts tr-facts">${factsHtml(facts.filter((x) => !key.includes(x)))}</dl>
             ${extraHtml(s, { open: true })}
           </section>
           <section id="puntos" class="tr-block"><h2>Rápidos, peligros y waypoints${s.points?.length ? ` <small>${s.points.length + wps.length}</small>` : ''}</h2>
@@ -419,7 +423,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
   </main>
   <script type="application/json" id="tramo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=37"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=38"></script>');
 }
 
 const mainBasin = (list) => {

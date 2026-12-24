@@ -1,0 +1,102 @@
+{
+  "id": "sella-los-beyos-arrudo",
+  "river": "Sella",
+  "section": "Los Beyos – El Arrudo",
+  "country": "España",
+  "region": "Asturias",
+  "area": null,
+  "basin": "Cantábrico Occidental",
+  "basinChain": "Sella",
+  "putIn": "Explanada 300 m por encima del puente de La Huera",
+  "takeOut": "Camporriondi, junto a la central del Dobra",
+  "start": [
+    43.18459,
+    -5.0763
+  ],
+  "end": [
+    43.25206,
+    -5.10922
+  ],
+  "km": 8.9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 54, p. 127",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
+    }
+  ],
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "dataSource": "al-sur-del-pirineo",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "⛔ Tramo prohibido todo el año en 2013, según la fuente. Comprueba la norma vigente antes de ir. Primer paso con un tronco empotrado: míralo desde la carretera. Paso en S con poca visibilidad. El Arrudo (4), pasado Camporriondi: corriente contra un gran bloque y troncos en el estrechamiento final. En el desfiladero es casi imposible salir del río.",
+  "description": "Un descenso técnico por el fondo del desfiladero de Los Beyos, uno de los paisajes más impresionantes de la Cordillera. Los bloques y troncos cambian a menudo. Para evitar la primera parte se puede entrar en el puente Pombayón (43.21920, -5.09215). Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de un libro de 2013: antes de ir, comprueba si está permitido navegar y cómo está el río.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1037
+  },
+  "flow": {
+    "gauge": "Sella en Pervis: desde 20 m³/s (1,20 m); más fuerte desde 30",
+    "gaugeUrl": null,
+    "min": "20",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "Al sur del Pirineo",
+        "on": "q",
+        "min": 20,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": {
+    "km": 9.15,
+    "matched": true
+  },
+  "page": "/rios/sella/los-beyos-arrudo/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

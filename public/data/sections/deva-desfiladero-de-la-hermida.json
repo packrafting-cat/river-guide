@@ -1,0 +1,89 @@
+{
+  "id": "deva-desfiladero-de-la-hermida",
+  "river": "Deva",
+  "section": "Desfiladero de La Hermida",
+  "country": "España",
+  "region": "Cantabria",
+  "area": null,
+  "basin": "Cantábrico Occidental",
+  "basinChain": "Deva",
+  "putIn": "Refugio de pescadores, 4 km por encima de La Hermida",
+  "takeOut": "Monumento al salmón, coto La Vide",
+  "start": [
+    43.23577,
+    -4.57917
+  ],
+  "end": [
+    43.26331,
+    -4.62157
+  ],
+  "km": 5.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 59, p. 147",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
+    }
+  ],
+  "grade": "III (5)",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "dataSource": "al-sur-del-pirineo",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "⛔ Prohibido todo el año por encima de La Hermida en 2013, según la fuente. Comprueba la norma vigente antes de ir. El Matadero (5): dos caídas estrechas con sifón; se portea por la izquierda. Las Lágrimas (4): la corriente empuja a la derecha. Los dos se ven desde la carretera.",
+  "description": "Bajada por el fondo del desfiladero de La Hermida, casi toda sencilla, con dos pasos mucho más duros que el resto. La carretera va siempre al lado. Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de un libro de 2013: antes de ir, comprueba si está permitido navegar y cómo está el río.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1260
+  },
+  "flow": {
+    "gauge": "Deva en Puente Llés: mínimo 0,50 m; muy bueno, 0,80–1,20 m",
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/deva/desfiladero-de-la-hermida/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -165,6 +165,10 @@ Tareas compartidas entre los desarrolladores, en la D1 (tabla `backlog`). Este r
 
 `public/js/bienvenida.js` (textos y fichas) y `bienvenida-modelo.js` (reglas, sin DOM). La primera vez que se abre el mapa sale una invitación pequeña, una sola vez por navegador (`rg-bienvenida`) y solo si la dirección no lleva nada más: un enlace a un tramo no se interrumpe. Si hay un mensaje flotante, la invitación espera a que se cierre. «Cómo funciona» (menú de la cuenta y pie) y `/?bienvenida=1` abren las cinco fichas cuando se quiera. Los enlaces para mirar algo a mitad de la guía (`detour()`) no la cortan: en el navegador se abren en otra pestaña; en la app instalada, en la misma ventana, y queda «Seguir con la guía» para volver a la misma ficha. Los botones de la última ficha sí la cierran. Las cifras y los ríos en su nivel ideal se calculan al abrirla, con los mismos datos que `/estadisticas/` y la capa de caudal. Traducciones en `i18n/ui3.mjs`. Prueba: `node --test scripts/bienvenida.test.mjs`.
 
+## Parte visible de la ficha de tramo
+
+Arriba va lo que decide si se baja: nombre, caudal con la barra de su rango, dificultad, distancia y duración, un botón principal y «Más». «Avisar de un peligro» queda siempre a la vista. Dificultad, distancia y duración no se repiten en la tabla de «Información». El HTML sale de `scripts/section-pages.mjs`; `public/js/tramo.js` ordena igual las fichas aún sin regenerar, reúne los botones y deja el índice en cuatro apartados y «Más» (menos, si no caben). Sin foto no hay cabecera. Estilos al final de `public/css/tramo.css`.
+
 ## Cabecera y cuenta
 
 La derecha de la cabecera va escrita en el HTML de todas las páginas, con un script corto que la completa antes de pintar con lo guardado en el navegador (`rg-iniciales`, `rg-foto`, `rg-sin-leer`, `rg-push-on`): así no parpadea al cambiar de página. Sale de `scripts/cabecera-html.mjs`; tras cambiarlo, `node scripts/cabecera-html.mjs` pone al día todas las páginas (se puede repetir). El estado de los push se vuelve a preguntar como mucho cada diez minutos.
