@@ -58,10 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/tzaconeja.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 11.84,
+    "matched": true
+  },
   "page": "/rios/tzaconeja/canon-medio/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 3.5,
+    "max": 5.5,
+    "text": "3,5–5,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

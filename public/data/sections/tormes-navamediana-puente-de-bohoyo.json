@@ -1,0 +1,89 @@
+{
+  "id": "tormes-navamediana-puente-de-bohoyo",
+  "river": "Tormes",
+  "section": "Navamediana – puente de Bohoyo",
+  "country": "España",
+  "region": "Castilla y León",
+  "area": null,
+  "basin": "Duero",
+  "basinChain": "Duero › Tormes",
+  "putIn": "Puente de la AV-P-542 a Navamediana",
+  "takeOut": "Puente de Bohoyo",
+  "start": [
+    40.32379,
+    -5.41036
+  ],
+  "end": [
+    40.32919,
+    -5.44128
+  ],
+  "km": 3.1,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 161, p. 283",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
+    }
+  ],
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "dataSource": "al-sur-del-pirineo",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Paso del puente de Bohoyo: rebufo por la izquierda con mucha agua. Por encima de 80 m³/s, los rebufos son grandes y retienen.",
+  "description": "La parte más divertida del clásico La Aliseda – Los Llanos: un Tormes ancho y sin complicaciones, con Los Toboganes para jugar en olas y rulos. Son unos 3 km de los 9,6 del recorrido completo. Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de un libro de 2013: antes de ir, comprueba si está permitido navegar y cómo está el río.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1257
+  },
+  "flow": {
+    "gauge": "Tormes en El Barco de Ávila: desde 20 m³/s; muy fuerte desde 80",
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/tormes/navamediana-puente-de-bohoyo/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

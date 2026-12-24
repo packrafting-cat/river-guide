@@ -1,10 +1,10 @@
 {
- "pages": 4747,
- "missing": 3495,
+ "pages": 4754,
+ "missing": 3496,
  "list": [
   {
    "t": "Menú",
-   "pages": 3999,
+   "pages": 4003,
    "langs": [
     "en",
     "ca",
@@ -26,7 +26,7 @@
   },
   {
    "t": "Lat / Lon",
-   "pages": 2463,
+   "pages": 2466,
    "langs": [
     "en",
     "ca",
@@ -37,7 +37,7 @@
   },
   {
    "t": "/fuentes/",
-   "pages": 2463,
+   "pages": 2466,
    "langs": [
     "en",
     "ca",
@@ -48,7 +48,7 @@
   },
   {
    "t": "(ODbL)",
-   "pages": 1959,
+   "pages": 1972,
    "langs": [
     "en",
     "ca",
@@ -311,6 +311,17 @@
    "example": "/libros/"
   },
   {
+   "t": "libro",
+   "pages": 72,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alagon/camping-francia-cabaloria/"
+  },
+  {
    "t": "Peter Knowles e Ian Beecroft",
    "pages": 71,
    "langs": [
@@ -320,17 +331,6 @@
     "it"
    ],
    "example": "/rios/ayasse/cascate-serquere-hone-rm626/"
-  },
-  {
-   "t": "libro",
-   "pages": 69,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alagon/camping-francia-cabaloria/"
   },
   {
    "t": "Rutas SUP en embalses y ríos",
@@ -443,6 +443,28 @@
    "example": "/companeros/dirk-howing/"
   },
   {
+   "t": "Al sur del Pirineo",
+   "pages": 36,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
+   "t": "Fernando Alonso y Mario Calvo",
+   "pages": 35,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alagon/camping-francia-cabaloria/"
+  },
+  {
    "t": "BH White Water",
    "pages": 35,
    "langs": [
@@ -476,17 +498,6 @@
    "example": "/companeros/borja-ramos/"
   },
   {
-   "t": "Al sur del Pirineo",
-   "pages": 33,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/libros/"
-  },
-  {
    "t": "Standardstrecke",
    "pages": 33,
    "langs": [
@@ -496,17 +507,6 @@
     "it"
    ],
    "example": "/rios/defereggenbach-schwarzach/"
-  },
-  {
-   "t": "Fernando Alonso y Mario Calvo",
-   "pages": 32,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alagon/camping-francia-cabaloria/"
   },
   {
    "t": "III+",
@@ -718,6 +718,17 @@
    "example": "/cuencas/rodano/"
   },
   {
+   "t": "(2013). Packrafting.cat aún no los ha comprobado en el río.",
+   "pages": 20,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alberche/venta-rasquilla-puente-de-navalosa/"
+  },
+  {
    "t": "Edu Porras",
    "pages": 18,
    "langs": [
@@ -815,17 +826,6 @@
     "it"
    ],
    "example": "/companeros/sam/"
-  },
-  {
-   "t": "(2013). Packrafting.cat aún no los ha comprobado en el río.",
-   "pages": 17,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alberche/venta-rasquilla-puente-de-navalosa/"
   },
   {
    "t": "Oberer",

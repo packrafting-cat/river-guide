@@ -1,0 +1,92 @@
+{
+  "id": "jucar-cortados-de-villalba",
+  "river": "Júcar",
+  "section": "Cortados de Villalba",
+  "country": "España",
+  "region": "Castilla-La Mancha",
+  "area": null,
+  "basin": "Júcar",
+  "basinChain": "Júcar",
+  "putIn": "Pista del p.k. 20,5 de la CM-2105",
+  "takeOut": "Puente de la carretera antigua, Villalba de la Sierra",
+  "start": [
+    40.24755,
+    -2.04985
+  ],
+  "end": [
+    40.23114,
+    -2.08738
+  ],
+  "km": 4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 219, p. 343",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
+    }
+  ],
+  "grade": "III (3+)",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "dataSource": "al-sur-del-pirineo",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "⚠️ Parque Natural de la Serranía de Cuenca: comprueba si se puede navegar. Salto de 3 m (40.24175, -2.06348): pegado a la izquierda, o porteo por la izquierda. Bajo el Ventano del Diablo, salto con una roca en la recepción: se portea por la derecha. Ya cerca de Villalba, grada bajo un puente con rebufo fuerte y un sifón poco visible a la izquierda: porteo por la derecha. Sauces dentro del cauce.",
+  "description": "Cañón espectacular bajo el Ventano del Diablo, con agua transparente, pozas muy profundas y un bonito salto de 3 m. Se puede acortar saliendo al final de la hoz (40.23713, -2.0743). Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de un libro de 2013: antes de ir, comprueba si está permitido navegar y cómo está el río.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1050
+  },
+  "flow": {
+    "gauge": "Sin aforo útil: se mira en el río. La parte final, solo si la central turbina con sus dos grupos",
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": {
+    "km": 4.29,
+    "matched": true
+  },
+  "page": "/rios/jucar/cortados-de-villalba/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

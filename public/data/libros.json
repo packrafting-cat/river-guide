@@ -751,6 +751,13 @@
         "note": "recorrido 10, p. 77"
       },
       {
+        "id": "cabrera-canteras-de-odollo-puente-de-llamas",
+        "r": "Cabrera",
+        "s": "Canteras de Odollo – puente de Llamas",
+        "page": "/rios/cabrera/canteras-de-odollo-puente-de-llamas/",
+        "note": "recorrido 17, p. 83"
+      },
+      {
         "id": "cabriel-las-chorreras",
         "r": "Cabriel",
         "s": "Las Chorreras",
@@ -842,6 +849,13 @@
         "note": "recorrido 191, p. 328"
       },
       {
+        "id": "jucar-cortados-de-villalba",
+        "r": "Júcar",
+        "s": "Cortados de Villalba",
+        "page": "/rios/jucar/cortados-de-villalba/",
+        "note": "recorrido 219, p. 343"
+      },
+      {
         "id": "jucar-tramo-dos-aguas-8km",
         "r": "Júcar",
         "s": "Tramo dos aguas 8km",
@@ -903,6 +917,13 @@
         "s": "El Barco de Ávila – Puente Congosto",
         "page": "/rios/tormes/el-barco-de-avila-puente-congosto/",
         "note": "recorrido 163, p. 291"
+      },
+      {
+        "id": "tormes-navamediana-puente-de-bohoyo",
+        "r": "Tormes",
+        "s": "Navamediana – puente de Bohoyo",
+        "page": "/rios/tormes/navamediana-puente-de-bohoyo/",
+        "note": "recorrido 161, p. 283"
       },
       {
         "id": "tormes-puente-del-duque-puente-de-navalperal",

@@ -7372,6 +7372,19 @@
       "gauge": false,
       "ranges": false
     },
+    "jucar-cortados-de-villalba": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": false,
+      "grade": true,
+      "source": true,
+      "gauge": true,
+      "ranges": false
+    },
     "cabriel-las-chorreras": {
       "gps": false,
       "gpx": false,
@@ -9687,6 +9700,32 @@
       "ranges": false
     },
     "alberche-venta-rasquilla-puente-de-navalosa": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": false,
+      "grade": true,
+      "source": true,
+      "gauge": true,
+      "ranges": false
+    },
+    "cabrera-canteras-de-odollo-puente-de-llamas": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": false,
+      "grade": true,
+      "source": true,
+      "gauge": true,
+      "ranges": false
+    },
+    "tormes-navamediana-puente-de-bohoyo": {
       "gps": false,
       "gpx": false,
       "kml": false,
