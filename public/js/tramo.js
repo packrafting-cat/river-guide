@@ -5,6 +5,7 @@ import { openGallery, tramoPhotos } from './gallery.js?v=2';
 import { flowArrows } from './flow-arrows.js?v=2';
 import { drawTrack, hasLandPart, loopToggleHtml, setLoopToggle } from './track-draw.js?v=3';
 import { CONFIG, colorFor } from './config.js';
+import { baseLayer, mainLayers } from './fondos.js';
 import { getSettings, toTemp, fmtDist } from './settings.js?v=3';
 import { mountDescents } from './descensos.js?v=6';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
@@ -36,23 +37,16 @@ let showVariantOnMap = null;
 // «Este tramo» y, opcionales, los puntos de inicio y los trazados de los demás tramos.
 const el = document.getElementById('tr-map');
 if (el && window.L && data.start) {
-  const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
-    maxZoom: 17, attribution: '&copy; OpenStreetMap, SRTM | <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)',
-  });
-  const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-  });
-  const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-    maxZoom: 19, attribution: 'Imágenes &copy; Esri',
-  });
-  const base = ({ topo, osm, sat })[getSettings().base] || topo;
+  const mains = mainLayers(L), baseId = getSettings().base;
+  const base = mains.byId[baseId] || baseLayer(L, baseId);
   const map = L.map(el, { layers: [base], scrollWheelZoom: false, preferCanvas: true });
   L.control.scale({ imperial: getSettings().units?.dist === 'mi', metric: getSettings().units?.dist !== 'mi', position: 'bottomleft' }).addTo(map);
   const own = L.layerGroup().addTo(map);
   const others = L.layerGroup();
   const otherTracks = L.layerGroup();
-  L.control.layers({ 'Topográfico': topo, 'Callejero (OSM)': osm, 'Satélite': sat },
+  L.control.layers(mains.named,
     { 'Este tramo': own, 'Puntos de inicio (otros tramos)': others, 'Trazados (otros tramos)': otherTracks }, { position: 'topright' }).addTo(map);
+  if (!mains.byId[baseId]) map.on('baselayerchange', () => map.removeLayer(base)); // venía de un mapa del desplegable del mapa general
 
   const pts = [data.start];
   let straightArrow = null;
