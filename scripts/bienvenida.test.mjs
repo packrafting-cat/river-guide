@@ -27,8 +27,8 @@ test('solo cuentan como en directo las lecturas recientes del propio medidor', (
 });
 
 test('en la app se sigue por la ficha en la que se dejó', () => {
-  assert.deepEqual(resumeStep('guia:3'), { kind: 'guia', n: 3 }); assert.deepEqual(resumeStep('tour:0'), { kind: 'tour', n: 0 });
-  for (const x of [null, undefined, '', '1', 'guia:-1', 'x:1', 'guia:12']) assert.equal(resumeStep(x), null, String(x));
+  assert.deepEqual(resumeStep('guia:3'), { n: 3 });
+  for (const x of [null, undefined, '', '1', 'guia:-1', 'x:1', 'guia:12', 'tour:0']) assert.equal(resumeStep(x), null, String(x));
 });
 
 test('la guía sale sola hasta tres días distintos, y nunca más si se ha cerrado', () => {

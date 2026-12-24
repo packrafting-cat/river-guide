@@ -38,8 +38,8 @@ export function toggleLayer(layers, id, on) {
 }
 /** Tramos con lectura reciente de su propio medidor. */
 export const liveCount = (levels) => Object.values(levels || {}).filter((v) => !['stale', 'reference', 'none'].includes(v.l)).length;
-/** Por dónde seguir: { kind: 'guia' | 'tour', n }, o null si no hay nada guardado o no vale. */
+/** Por dónde seguir en la guía de inicio: { n }, o null si no hay nada guardado o no vale. */
 export function resumeStep(saved) {
-  const m = /^(guia|tour):(\d)$/.exec(saved ?? '');
-  return m ? { kind: m[1], n: Number(m[2]) } : null;
+  const m = /^guia:(\d)$/.exec(saved ?? '');
+  return m ? { n: Number(m[1]) } : null;
 }
