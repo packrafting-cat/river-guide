@@ -158,6 +158,16 @@
   "imageCaption": null,
   "imageAlt": "Puente Arco en el río Alberche",
   "videos": null,
+  "chronicles": [
+    {
+      "a": "curro",
+      "n": "Curro González",
+      "b": "Sobreescalada",
+      "url": "https://sobreescalada.com/2023/10/22/packraft-en-el-rio-alberche-tramo-clasico/",
+      "title": "Packraft en el río Alberche, tramo clásico",
+      "y": 2023
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/kayak-packraft-en-el-rio-alberche#section-6719696",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-y-kayak-en-el-rio-alberche-t3-tramo-clasico-de-puentearco-a-puentenueva-burgohondo-bajondi-211859780",

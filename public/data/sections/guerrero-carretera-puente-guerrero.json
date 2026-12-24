@@ -58,15 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/guerrero.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 6.55,
+    "matched": false
+  },
   "page": "/rios/guerrero/carretera-puente-guerrero/",
   "engagement": null,
   "split": null,
   "profile": null,
   "durationEst": {
-    "min": 2,
-    "max": 2.5,
-    "text": "2–2,5 h",
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
     "basis": "distancia y dificultad"
   }
 }

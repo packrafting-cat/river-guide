@@ -58,7 +58,10 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/jatate.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 21.98,
+    "matched": true
+  },
   "page": "/rios/jatate/la-sultana-la-soledad/",
   "engagement": null,
   "split": null,

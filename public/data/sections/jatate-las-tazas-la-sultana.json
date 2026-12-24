@@ -58,15 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/jatate.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 13.19,
+    "matched": true
+  },
   "page": "/rios/jatate/las-tazas-la-sultana/",
   "engagement": null,
   "split": null,
   "profile": null,
   "durationEst": {
-    "min": 3.5,
+    "min": 3,
     "max": 4.5,
-    "text": "3,5–4,5 h",
+    "text": "3–4,5 h",
     "basis": "distancia y dificultad"
   }
 }

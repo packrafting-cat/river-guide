@@ -58,7 +58,10 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/lasierraupper.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 1.7,
+    "matched": false
+  },
   "page": "/rios/la-sierra/alto-ixhuatan-puente-de-madera/",
   "engagement": null,
   "split": null,

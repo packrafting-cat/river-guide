@@ -58,10 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/platanar.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 6.74,
+    "matched": false
+  },
   "page": "/rios/platanar/alto-nicapa/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
 }

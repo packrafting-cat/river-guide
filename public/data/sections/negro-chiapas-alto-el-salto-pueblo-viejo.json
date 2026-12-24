@@ -58,15 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/negroax-upper.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 41.09,
+    "matched": false
+  },
   "page": "/rios/negro-chiapas/alto-el-salto-pueblo-viejo/",
   "engagement": null,
   "split": null,
   "profile": null,
   "durationEst": {
-    "min": 11.5,
-    "max": 16.5,
-    "text": "11,5–16,5 h (varias jornadas)",
+    "min": 9.5,
+    "max": 13.5,
+    "text": "9,5–13,5 h (varias jornadas)",
     "basis": "distancia y dificultad"
   }
 }

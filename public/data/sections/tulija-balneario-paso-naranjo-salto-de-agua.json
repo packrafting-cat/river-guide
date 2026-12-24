@@ -58,10 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/saltodeagua.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 6.31,
+    "matched": true
+  },
   "page": "/rios/tulija/balneario-paso-naranjo-salto-de-agua/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
 }

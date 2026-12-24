@@ -58,10 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/tulija-upper.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 25.15,
+    "matched": true
+  },
   "page": "/rios/tulija/puente-san-jeronimo-puente-san-juan-tulija/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 6,
+    "max": 8.5,
+    "text": "6–8,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

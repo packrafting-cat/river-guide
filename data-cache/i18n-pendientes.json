@@ -1,6 +1,6 @@
 {
  "pages": 4697,
- "missing": 3482,
+ "missing": 3483,
  "list": [
   {
    "t": "Menú",
@@ -48,7 +48,7 @@
   },
   {
    "t": "(ODbL)",
-   "pages": 1924,
+   "pages": 1941,
    "langs": [
     "en",
     "ca",
@@ -531,6 +531,17 @@
    "example": "/companeros/oscar-perez/"
   },
   {
+   "t": "Curro González",
+   "pages": 29,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/curro/"
+  },
+  {
    "t": "Fredy",
    "pages": 29,
    "langs": [
@@ -540,17 +551,6 @@
     "it"
    ],
    "example": "/companeros/fredy/"
-  },
-  {
-   "t": "Curro González",
-   "pages": 28,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/companeros/curro/"
   },
   {
    "t": "Javi",
@@ -674,6 +674,17 @@
    "example": "/rios/bregenzerach/au-bezau-rm1502/"
   },
   {
+   "t": "Sobreescalada",
+   "pages": 21,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alberche/burgohondo-navaluenga/"
+  },
+  {
    "t": "Klamm",
    "pages": 21,
    "langs": [
@@ -694,17 +705,6 @@
     "it"
    ],
    "example": "/cuencas/rodano/"
-  },
-  {
-   "t": "Sobreescalada",
-   "pages": 20,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alberche/burgohondo-navaluenga/"
   },
   {
    "t": "Edu Porras",
