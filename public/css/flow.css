@@ -44,7 +44,7 @@
 .fl-units .k-low, .fl-units .k-high { background: rgba(231, 76, 60, .2); }
 .fl-note { font-size: 12px; color: var(--muted, #5b6b76); margin: 6px 0 0; }
 .fl-foot { font-size: 12px; color: var(--muted, #5b6b76); margin: 8px 0 0; }
-.fl-lic { white-space: nowrap; }
+.fl-lic { overflow-wrap: anywhere; } /* puede ser larga: en una línea se salía de la pantalla en el móvil */
 [data-theme=dark] .fl { background: #13242e; }
 [data-theme=dark] .fl-status { background: #12403d; color: #8fe3dc; }
 [data-theme=dark] .fl-status.low, [data-theme=dark] .fl-status.high { background: #4a1f1a; color: #ffb4a9; }
@@ -142,9 +142,15 @@
 :root[data-theme="dark"] .fs-toggle, :root[data-theme="dark"] .fs-lims { color: #b7c4cc; }
 :root[data-theme="dark"] .fs-toggle:hover { background: rgba(255,255,255,.08); }
 :root[data-theme="dark"] .fs-row .fs-warn { background: #4a3510; color: #ffd28a; }
-:root[data-theme="dark"] .fs-row.vlow .fs-state { color: #e3b88f; } :root[data-theme="dark"] .fs-row.low .fs-state { color: #8fb4ff; }
-:root[data-theme="dark"] .fs-row.good .fs-state { color: #7ddc9c; } :root[data-theme="dark"] .fs-row.high .fs-state { color: #f0cf5a; }
-:root[data-theme="dark"] .fs-row.vhigh .fs-state { color: #ffa79e; }
-/* Cabecera de la página del tramo: junto a los botones si quedan 380 px, ocupando solo lo que sobra; si no, en su propia línea. */
-.tr-head > .fs { flex: 1 1 380px; max-width: 660px; min-width: 0; margin: 0; }
-.tr-head > .fs:has(.fs-mini) { flex-basis: 300px; max-width: 420px; }
+
+/* Barra del rango (página del tramo): mismos colores que el estado. */
+.fs-bar { display: none; }
+.tr-head .fs-bar { position: relative; display: flex; height: 8px; margin: 14px 0 10px; }
+.fs-bar i { min-width: 0; flex: 0 0 0; }
+.fs-bar i.vlow { background: #d9c2ab; } .fs-bar i.low { background: #9dbbf2; } .fs-bar i.good { background: #1f9d4c; } .fs-bar i.high { background: #f0cf5a; } .fs-bar i.vhigh { background: #e58a82; }
+.fs-bar i:first-child { border-radius: 4px 0 0 4px; } .fs-bar i:last-of-type { border-radius: 0 4px 4px 0; }
+.fs-bar b { position: absolute; top: -5px; width: 4px; height: 18px; margin-left: -2px; border-radius: 2px; background: var(--ink, #0f1f2a); box-shadow: 0 0 0 2px #fff; }
+:root[data-theme="dark"] .fs-bar b { background: #fff; box-shadow: 0 0 0 2px #13242e; }
+/* El estado, legible también en oscuro. */
+:root[data-theme="dark"] .fs-row.vlow .fs-state { color: #e6bd95; } :root[data-theme="dark"] .fs-row.low .fs-state { color: #8fb4ff; } :root[data-theme="dark"] .fs-row.good .fs-state { color: #7ddc9c; }
+:root[data-theme="dark"] .fs-row.high .fs-state { color: #ffd28a; } :root[data-theme="dark"] .fs-row.vhigh .fs-state { color: #ffa79e; }

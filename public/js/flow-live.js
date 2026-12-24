@@ -424,6 +424,16 @@ const rangeMini = (r) => {
     r.max != null && ['vhigh', `≤ ${n(r.max)}`],
   ].filter(Boolean).map(([c, t]) => `<span class="fs-r ${c}">${esc(t)}</span>`).join(' · ');
 };
+/** Barra del rango con una marca en el valor de ahora. Es un dibujo de lo que ya dice el texto; solo se ve en la página del tramo. */
+const barHtml = (r, v) => {
+  if (r.gmin == null || (r.gmax ?? r.max) == null) return '';
+  const top = Math.max(r.max ?? r.gmax * 1.5, r.gmax ?? 0, r.gmin) * 1.1;
+  if (!(top > 0)) return '';
+  const steps = [['vlow', r.min ?? 0], ['low', r.gmin], ['good', r.gmax ?? r.max], ['high', r.max ?? top], ['vhigh', top]];
+  let from = 0;
+  const parts = steps.map(([c, to]) => { const w = Math.max(0, to - from); from = Math.max(from, to); return w ? `<i class="${c}" style="flex-grow:${+(w / top).toFixed(4)}"></i>` : ''; }).join('');
+  return `<div class="fs-bar" aria-hidden="true">${parts}<b style="left:${Math.min(100, Math.max(0, (v / top) * 100)).toFixed(1)}%"></b></div>`;
+};
 const toggleHtml = (on) => `<button type="button" class="fs-toggle" aria-expanded="${!on}" aria-label="${on ? 'Ver el caudal con detalle' : 'Ver el caudal reducido'}" title="${on ? 'Ver el caudal con detalle' : 'Ver el caudal reducido'}"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="${on ? 'M5 8l5 5 5-5' : 'M5 12l5-5 5 5'}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
 
 /** Resumen del estado de navegación en `el` (un <div data-flow-status>) para el tramo `d`. */
@@ -529,6 +539,7 @@ export async function mountFlowStatus(el, d) {
         <span class="fs-dot ${L2 ? L2.c : 'none'}"></span>
         <div class="fs-main">
           <div class="fs-top"><b class="fs-state">${o.direct ? 'Medido en el tramo' : o.reference ? 'Referencia orientativa' : L2 ? esc(L2.t) : r ? 'Máximo desconocido' : 'Sin rango recomendado'}</b><span class="fs-val" title="${on === 'q' ? 'Caudal' : 'Nivel'}">${esc(fmtV(v, on))}</span></div>
+          ${L2 && r && !o.reference ? barHtml(r, v) : ''}
           <small class="fs-desc">${o.reference ? esc(o.note || 'La estación no mide este tramo.') + ' No determina la navegabilidad.' : L2 ? `${esc(L2.d)}${esc(gTxt)}.` : r ? 'No tenemos el máximo de este tramo: no sabemos si ahora lleva demasiada agua.' : other ? 'El rango de este tramo es de otra estación y no sirve para esta lectura.' : 'No tenemos rango de navegación para este tramo: valora el caudal con la fuente o con tu experiencia.'}</small>
           ${stale ? `<small class="fs-warn">⚠️ Valor no actualizado: es del ${esc(new Date(t).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))} (${esc(ago(t))}).</small>` : `<small class="fs-time">${dayMean(x) ? esc(dayText(t)) : `${on === 'q' ? 'Caudal' : 'Nivel'} ${esc(ago(t))}`}${tr ? ` · <span class="fs-trend">${tr}</span>` : ''} · ${gaugeUrl ? `<a href="${esc(gaugeUrl)}" target="_blank" rel="noopener">${esc(o.label)} ↗</a>` : esc(o.label)}</small>`}
           ${r ? `<small class="fs-range">${rangeHtml(r)}</small>` : ''}

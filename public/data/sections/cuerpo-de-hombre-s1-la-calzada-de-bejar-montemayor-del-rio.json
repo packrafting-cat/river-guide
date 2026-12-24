@@ -102,7 +102,10 @@
   "videos": null,
   "links": {},
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 10.08,
+    "matched": true
+  },
   "page": "/rios/cuerpo-de-hombre/s1-la-calzada-de-bejar-montemayor-del-rio/",
   "engagement": null,
   "split": null,

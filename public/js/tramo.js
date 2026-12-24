@@ -10,7 +10,7 @@ import { mountDescents } from './descensos.js?v=6';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
 import { riverProfile, gradeBucket } from './profile-clean.js?v=2';
 import { hit } from './hit.js?v=2';
-import { mountFlow, mountFlowStatus } from './flow-live.js?v=14';
+import { mountFlow, mountFlowStatus } from './flow-live.js?v=15';
 
 const data = JSON.parse(document.getElementById('tramo-data')?.textContent || '{}');
 hit(data.id, 'ficha');
@@ -667,6 +667,46 @@ if ($('#meteo')) showWeather(data.start && getSettings().weather === 'windy' ? '
   if (SET.units.dist === 'mi') document.querySelectorAll('[data-km]').forEach((el) => { el.textContent = fmtDist(Number(el.dataset.km)); });
 }
 
+// Parte visible (24/12/2026): nombre, caudal, dificultad, km y duración, un botón principal y «Más». Las fichas HTML
+// generadas con la plantilla anterior se ordenan aquí; las nuevas ya llegan así (scripts/section-pages.mjs).
+const head = $('.tr-head');
+if (head) {
+  const h1 = head.querySelector('h1'), old = h1?.querySelector(':scope > span:not(.tr-name)');
+  if (old) {
+    const river = document.createElement('a');
+    river.className = 'tr-river'; river.textContent = h1.firstChild.textContent.trim();
+    river.href = document.querySelector('.tr-crumbs a:last-of-type')?.getAttribute('href') || '/rios/';
+    h1.firstChild.replaceWith(river, ' ');
+    old.className = 'tr-name'; old.textContent = old.textContent.replace(/^\s*·\s*/, '');
+  }
+  if (!head.querySelector('.tr-key')) {
+    const rows = [...document.querySelectorAll('#informacion .tr-facts > div')];
+    const key = [/^dif/i, /^dist/i, /^dur/i].map((re) => rows.find((x) => re.test(x.querySelector('dt')?.textContent.trim()))).filter(Boolean);
+    if (key.length) { const dl = document.createElement('dl'); dl.className = 'tr-key'; dl.append(...key); head.append(dl); }
+  }
+  const slot = document.getElementById('cm-bar-slot');
+  if (slot && !head.contains(slot)) head.append(slot);
+}
+// Índice de apartados: los cuatro que más se usan y el resto en «Más».
+{
+  const nav = $('.tr-jump');
+  const a = (h) => nav?.querySelector(`a[href="${h}"]`);
+  const first = nav ? [a('#informacion'), a('#peligros') || a('#puntos'), a('#caudal') || a('#perfil'), a('#galeria') || a('#descensos')].filter(Boolean) : [];
+  const rest = nav ? [...nav.querySelectorAll('a')].filter((x) => !first.includes(x)) : [];
+  if (rest.length > 1) {
+    const points = first.find((x) => x.hash === '#puntos' && /\(\d+\)/.test(x.textContent));
+    if (points) points.textContent = 'Rápidos';
+    const more = document.createElement('details'), box = document.createElement('div');
+    more.className = 'tr-more'; more.innerHTML = '<summary>Más</summary>';
+    box.append(...rest); more.append(box); nav.replaceChildren(...first, more); nav.classList.add('is-short');
+    // Pantalla estrecha o nombres largos: los que no caben pasan a «Más».
+    while (first.length > 1 && nav.scrollWidth > nav.clientWidth) box.prepend(first.pop());
+    const close = (e) => { if (!more.contains(e.target) || e.target.closest('a')) more.open = false; };
+    document.addEventListener('click', close);
+    more.addEventListener('keydown', (e) => { if (e.key === 'Escape' && more.open) { more.open = false; more.firstChild.focus(); } });
+  }
+}
+
 // Comunidad: favoritos, seguir, corrección, votos, valoraciones y apoyo.
 {
   const bar = document.getElementById('cm-bar-slot');
@@ -674,7 +714,20 @@ if ($('#meteo')) showWeather(data.start && getSettings().weather === 'windy' ? '
   const sup = document.getElementById('cm-support-slot');
   if (data.id && (bar || slot)) {
     const d = { ...data, river: data.river || '', section: data.section || '' };
-    if (bar) bar.outerHTML = communityBar(d);
+    if (bar) {
+      bar.outerHTML = communityBar(d, { compact: true });
+      const row = $('.cm-bar'), more = row.querySelector('.cm-more'), acts = $('.tr-actions');
+      const panel = more.querySelector('div'), danger = row.querySelector('[data-danger]');
+      row.classList.add('tr-bar');
+      panel.prepend(row.querySelector('[data-go]'), row.querySelector('[data-follow]'));
+      if (acts) {
+        const map = acts.querySelector('[data-to-map]'), share = acts.querySelector('a[href="#compartir"]');
+        if (map) row.prepend(map);
+        if (share) { share.className = 'cm-btn'; panel.append(share); }
+        danger.before(...acts.children); // galería y artículo
+        acts.remove();
+      }
+    }
     if (slot) slot.outerHTML = communityBlock(d, { heading: 'h2' }).replace('class="block cm-block"', 'class="tr-block cm-block"');
     if (sup) sup.outerHTML = supportBlock({ heading: 'h2' }).replace('class="block cm-support"', 'class="tr-block cm-support"');
     bindCommunity(document, d);
