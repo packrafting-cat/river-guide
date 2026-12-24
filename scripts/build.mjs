@@ -3,13 +3,14 @@
  *  - Une y minifica los módulos de /js/ y las hojas de /css/ en /b/, con la huella del contenido en el nombre.
  *    Como un nombre nunca cambia de contenido, el navegador los guarda un año (public/_headers).
  *  - Cambia las direcciones en todas las páginas.
- *  - Escribe en /guia/ las cifras y las listas, para que salgan sin esperar a los datos.
+ *  - Escribe en /guia/, /estadisticas/ y /calendario/ las cifras (y las listas de /guia/), para que salgan sin esperar a los datos.
  * Los originales se quedan en su sitio: los usan /admin/, las páginas traducidas y las pestañas ya abiertas.
  * En local no hace falta: `npm run dev` sirve public/ tal cual. Para probarla: node scripts/build.mjs <copia de public>
  */
 import { build, transform } from 'esbuild';
 import { writeImportedDashboardQuality } from './dashboard-rivermap.mjs';
 import { fillGuide } from '../public/js/guia-modelo.js';
+import { fillStats, fillCalendar } from '../public/js/cifras.js';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -27,16 +28,21 @@ export async function buildSite(dir) {
   const pages = (await readdir(root, { recursive: true })).filter((f) => f.endsWith('.html')).map((f) => path.join(root, f));
   const html = new Map(await Promise.all(pages.map(async (f) => [f, await readFile(f, 'utf8')])));
 
-  // Si algo falla, /guia/ sale con la silueta y las pide el navegador: no vale la pena parar el despliegue.
-  const guide = abs('guia/index.html');
-  if (html.has(guide)) {
+  // Si algo falla, la página sale con la silueta y las cifras las pide el navegador: no vale la pena parar el despliegue.
+  const read = async (f) => JSON.parse(await readFile(abs(`data/${f}.json`), 'utf8'));
+  const figures = {
+    guia: async (s) => { const [list, rm, meta] = await Promise.all(['index', 'rivermap', 'meta'].map(read)); return fillGuide(s, { list, rm: rm.sections, generatedAt: meta.generatedAt }); },
+    estadisticas: async (s) => fillStats(s, (await Promise.all(['calendar', 'descensos-aprox'].map(read))).flat()),
+    calendario: async (s) => fillCalendar(s, await read('calendar')),
+  };
+  for (const [name, fill] of Object.entries(figures)) {
+    const page = abs(`${name}/index.html`);
+    if (!html.has(page)) continue;
     try {
-      const read = async (f) => JSON.parse(await readFile(abs(`data/${f}.json`), 'utf8'));
-      const [list, rm, meta] = await Promise.all(['index', 'rivermap', 'meta'].map(read));
-      const filled = fillGuide(html.get(guide), { list, rm: rm.sections, generatedAt: meta.generatedAt });
+      const filled = await fill(html.get(page));
       if (!filled) throw new Error('falta algún hueco en la página');
-      html.set(guide, filled);
-    } catch (e) { console.warn(`/guia/ se publica sin las cifras escritas: ${e.message}`); }
+      html.set(page, filled);
+    } catch (e) { console.warn(`/${name}/ se publica sin las cifras escritas: ${e.message}`); }
   }
 
   await mkdir(abs(OUT), { recursive: true });

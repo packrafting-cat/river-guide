@@ -86,7 +86,7 @@ export function fmtFlow(m3) {
 }
 
 // ------------------------------------------------- exportar / importar
-const PRIVATE = ['rg-fotos-v2']; // clave de administración: nunca se exporta
+const PRIVATE = ['rg-fotos-v2', 'rg-equipo']; // de administración: no se exporta ni se borra
 export function exportData() {
   const data = {};
   for (let i = 0; i < localStorage.length; i++) {

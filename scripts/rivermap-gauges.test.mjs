@@ -28,10 +28,10 @@ const g = { src: 'hubeau', id: 'X031001001', url: 'https://www.vigicrues.gouv.fr
 const rm = () => ({ id: 'rm-1', kind: 'river', river: 'Durance', rivermap: { id: 1 }, links: { rivermapGauge: riverMapGraph('0780e190-0000-5000-8000-000000000000', 'm³/s') },
   flow: { units: 'm³/s', ranges: [{ src: 'Rivermap', on: 'q', min: 10, gmin: 20, gmax: 40, max: 80 }] } });
 
-test('entra como referencia, sin avisos, y el recolector horario no la consulta', () => {
+test('entra como referencia, sin avisos, y no cuenta como estación de la hoja', () => {
   const s = rm(); applyRiverMapGauge(s, g);
   assert.equal(s.flow.references[0].id, g.id); assert.equal(s.flow.stations, undefined);
-  assert.equal(flowStationList([], [s])[0].lazy, true);
+  assert.equal(flowStationList([], [s])[0].lazy, true); assert.deepEqual(flowStationList([], [s])[0].referenceTramos, ['rm-1']); // sale en la capa de caudal
   assert.deepEqual(flowAlertList([s]), []);
   const own = { id: 'x', flow: { stations: [{ src: 'hubeau', id: g.id, api: true, url: g.url }] } };
   assert.equal(flowStationList([own], [s]).length, 1); assert.equal(flowStationList([own], [s])[0].lazy, undefined);

@@ -1,6 +1,6 @@
 {
  "pages": 4768,
- "missing": 3496,
+ "missing": 3479,
  "list": [
   {
    "t": "Menú",
@@ -48,7 +48,7 @@
   },
   {
    "t": "(ODbL)",
-   "pages": 1997,
+   "pages": 2007,
    "langs": [
     "en",
     "ca",
@@ -1574,17 +1574,6 @@
     "it"
    ],
    "example": "/rios/defereggenbach-schwarzach/"
-  },
-  {
-   "t": "· Standardstrecke",
-   "pages": 11,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/defereggenbach-schwarzach/standardstrecke-rm659/"
   },
   {
    "t": "Golo",
@@ -3293,6 +3282,17 @@
   },
   {
    "t": "Obere (Sölden - Bruggen)",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
+  },
+  {
+   "t": "Bruggen - Astlehn",
    "pages": 8,
    "langs": [
     "en",

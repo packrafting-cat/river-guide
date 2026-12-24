@@ -221,6 +221,11 @@ function sectionsPage(list, rivers, t, site, imported) {
 const STATS_CSS = '<link rel="stylesheet" href="/css/estadisticas.css?v=1">';
 /** Botón de /companeros/ a los podios. companion-pages.mjs lo quita de la ficha de cada persona. */
 const PODIUM_LINK = '<p class="hero-links"><a class="btn big ghost" href="/podios/">🏅 Podios del año</a></p>';
+/** Va tras las cifras; usa solo comillas simples y ningún acento grave. */
+const WAIT = `<script>(() => { // Con filtros en la dirección, las cifras escritas no valen: silueta hasta que lleguen las buenas.
+        const p = new URLSearchParams(location.search); p.delete('vista'); if (![...p].length) return;
+        document.querySelectorAll('.stats5 dd span, #cal-title span').forEach((e) => { e.className = 'sk'; e.setAttribute('aria-hidden', 'true'); }); document.querySelector('.stats5').setAttribute('aria-busy', 'true');
+      })();</script>`;
 const STATS_TABS = (cur) => `<nav class="me-tabs" aria-label="Calendario y estadísticas"><a href="/calendario/?vista=descensos"${cur === 'calendario' ? ' aria-current="page"' : ''}>📅 Calendario</a><a href="/estadisticas/"${cur === 'estadisticas' ? ' aria-current="page"' : ''}>📊 Estadísticas</a><a href="/estadisticas/globales/">🌍 Estadísticas globales</a><a href="/podios/"${cur === 'podios' ? ' aria-current="page"' : ''}>🏅 Podios</a></nav>`;
 
 /** /estadisticas/ (42 + 43): km personales y estadísticas de los descensos (de /data/calendar.json, columnas «#» y «Km1»). */
@@ -235,13 +240,14 @@ function statsPage(t, site) {
       <h1>Estadísticas</h1>
       <p class="lead">Los km que hemos remado de verdad y los descensos que hemos hecho, año a año. Solo cuentan los descensos: los ríos que visitamos sin bajarlos no suman.</p>
       ${STATS_TABS('estadisticas')}
-      <dl class="stats stats5" id="st-head">
-        <div><dt>Km remados</dt><dd data-k="km">–</dd></div>
-        <div><dt>Descensos</dt><dd data-k="n">–</dd></div>
-        <div><dt>Días remados</dt><dd data-k="days">–</dd></div>
-        <div><dt>Ríos</dt><dd data-k="rivers">–</dd></div>
-        <div><dt>Países</dt><dd data-k="countries">–</dd></div>
+      <dl class="stats stats5" id="st-head" aria-busy="true">
+        <div><dt>Km remados</dt><dd data-k="km"><span class="sk" aria-hidden="true">0.000</span></dd></div>
+        <div><dt>Descensos</dt><dd data-k="n"><span class="sk" aria-hidden="true">000</span></dd></div>
+        <div><dt>Días remados</dt><dd data-k="days"><span class="sk" aria-hidden="true">000</span></dd></div>
+        <div><dt>Ríos</dt><dd data-k="rivers"><span class="sk" aria-hidden="true">000</span></dd></div>
+        <div><dt>Países</dt><dd data-k="countries"><span class="sk" aria-hidden="true">00</span></dd></div>
       </dl>
+      ${WAIT}
     </div>
   </section>
   <main class="wrap idx st">
@@ -324,21 +330,22 @@ function calendarPage(t, site) {
     </div>
     <div id="descents-panel" hidden>
       ${STATS_TABS('calendario')}
-      <dl class="stats stats5" id="cal-stats">
-        <div><dt>Días remados</dt><dd data-k="days">–</dd></div>
-        <div><dt>Descensos</dt><dd data-k="n">–</dd></div>
-        <div><dt>Km remados</dt><dd data-k="km">–</dd></div>
-        <div><dt>Ríos</dt><dd data-k="rivers">–</dd></div>
-        <div title="Ríos que visitamos sin bajarlos: no cuentan como descenso ni suman km"><dt>Visitas</dt><dd data-k="vis">–</dd></div>
+      <dl class="stats stats5" id="cal-stats" aria-busy="true">
+        <div><dt>Días remados</dt><dd data-k="days"><span class="sk" aria-hidden="true">00</span></dd></div>
+        <div><dt>Descensos</dt><dd data-k="n"><span class="sk" aria-hidden="true">000</span></dd></div>
+        <div><dt>Km remados</dt><dd data-k="km"><span class="sk" aria-hidden="true">0.000</span></dd></div>
+        <div><dt>Ríos</dt><dd data-k="rivers"><span class="sk" aria-hidden="true">000</span></dd></div>
+        <div title="Ríos que visitamos sin bajarlos: no cuentan como descenso ni suman km"><dt>Visitas</dt><dd data-k="vis"><span class="sk" aria-hidden="true">0</span></dd></div>
       </dl>
     <section class="sect cal-year" aria-label="Calendario anual">
       <div class="cal-head">
         <button type="button" class="btn" id="cal-prev" aria-label="Año anterior">‹</button>
-        <h2 id="cal-title">–</h2>
+        <h2 id="cal-title"><span class="sk" aria-hidden="true">0000</span></h2>
         <button type="button" class="btn" id="cal-next" aria-label="Año siguiente">›</button>
         <select id="cal-years" aria-label="Elegir año"></select>
         <span class="cal-legend"><i class="l1"></i>1 <i class="l2"></i>2 <i class="l3"></i>3 o más descensos <i class="vis"></i>visita</span>
       </div>
+      ${WAIT}
       <div class="cal-months" id="cal-months"></div>
     </section>
     <section class="sect cal-list" aria-label="Lista de descensos">
@@ -830,8 +837,8 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'mi', 'index.html'), withPic(shellPage(tMi, site, {
     path: 'mi', title: 'Mi River Guide', desc: 'Tus favoritos, los tramos que sigues y tus aportaciones a la comunidad de The River Guide.',
     h1: 'Mi River Guide', lead: 'Tus favoritos, los tramos que sigues y todo lo que has aportado a la comunidad desde este navegador.', tabs: 'mi',
-    body: '<div id="mi"><p class="loading">Cargando…</p></div>', script: '/js/mi.js?v=15',
-  }), pic(5)).replace('</head>', '  <link rel="stylesheet" href="/css/companeros.css?v=2">\n  <link rel="stylesheet" href="/css/mi.css?v=8">\n</head>'))) n++;
+    body: '<div id="mi"><p class="loading">Cargando…</p></div>', script: '/js/mi.js?v=16',
+  }), pic(5)).replace('</head>', '  <link rel="stylesheet" href="/css/companeros.css?v=2">\n  <link rel="stylesheet" href="/css/mi.css?v=9">\n</head>'))) n++;
   const expFile = path.join(publicDir, 'data', 'expediciones.json');
   const exps = await readFile(expFile, 'utf8').then(JSON.parse).catch(() => null);
   // Calendario al que suscribirse desde iPhone, Mac, Outlook… (los mismos eventos que /calendario/).

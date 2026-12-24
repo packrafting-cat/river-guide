@@ -125,7 +125,7 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
       <p>Con una cuenta tus aportaciones te siguen en cualquier dispositivo. Es opcional: puedes seguir usando la guía sin ella.</p>
       <form class="ac-new"><label>Nombre o alias<input name="name" maxlength="40" autocomplete="nickname" value="${esc(getSettings().alias || '')}"></label><button class="btn primary">Crear mi cuenta</button></form>
       <p><button type="button" class="btn" data-login>Ya tengo cuenta: entrar</button></p>${msg}
-      ${state.mail ? '<details><summary>He perdido mi dispositivo</summary><form class="ac-new" data-recover novalidate><label>Tu email de recuperación<input name="email" type="email" maxlength="120" autocomplete="email"></label><button class="btn">Enviarme un enlace</button></form></details>' : ''}
+      ${state.mail ? '<details><summary>He perdido mi dispositivo</summary><form class="ac-new" data-recover novalidate><label>Tu email de recuperación<input name="email" type="email" maxlength="120" autocomplete="email"></label><button class="btn">Enviarme un enlace</button></form></details><details><summary>Soy socio y he olvidado mi cuenta @packrafting.cat</summary><form class="ac-new" data-forgot novalidate><label>El email que diste a la asociación<input name="email" type="email" maxlength="120" autocomplete="email"></label><button class="btn">Recordarme mi cuenta</button></form></details>' : ''}
       <details><summary>Cómo funciona y qué guardamos</summary>
         <p>Entras con la huella, la cara o el PIN de tu dispositivo (una passkey). No hay contraseña y tu huella nunca sale del dispositivo.</p>
         <p>Guardamos tu nombre o alias, la clave pública de cada dispositivo y qué aportaciones son tuyas. ${state.mail ? 'El email es opcional: se guarda cifrado y solo sirve para recuperar la cuenta.' : 'No pedimos email.'} Puedes borrar la cuenta cuando quieras.</p><p><a href="/privacidad/">Política de privacidad</a></p></details>`;
@@ -141,6 +141,11 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
       await call('recover', 'POST', { email: rf.elements.email.value, lang: lang() });
       say('Si ese email tiene una cuenta, te llegará un enlace en unos minutos. Mira también en el correo no deseado.', false);
     });
+    const gf = $('[data-forgot]');
+    if (gf) gf.onsubmit = act(gf.querySelector('button'), async () => {
+      await call('google', 'POST', { email: gf.elements.email.value, lang: lang() });
+      say('Si ese email es de un socio con cuenta, le llegará cuál es en unos minutos y avisaremos al equipo. Mira también en el correo no deseado.', false);
+    });
     on('[data-login]', async () => { await login(); await again('Has entrado.'); });
     return;
   }
@@ -150,6 +155,7 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
   el.innerHTML = `<div class="ac-head"><div><h2>👤 Tu cuenta</h2><p>Has entrado como <b>${esc(a.name)}</b></p></div>
     <div class="ac-acts">${a.staff ? '' : '<button type="button" class="btn" data-rename>Cambiar el nombre</button>'}<button type="button" class="btn" data-logout>Salir</button></div></div>
     ${unlinked || saved().some((x) => !own.includes(x.id) && !tried().includes(x.id)) ? `<div class="ac-link"><p>En este navegador hay aportaciones enviadas sin cuenta. Únelas solo si son tuyas.</p><button type="button" class="btn primary" data-link>Unirlas a mi cuenta</button></div>` : ''}
+    ${a.google ? `<div class="ac-goo"><p><span>Tu cuenta de Packrafting.cat</span><br><b>${esc(a.google.address)}</b></p>${a.google.help ? '<p class="muted">Hemos avisado al equipo: te ayudarán a entrar.</p>' : '<button type="button" class="btn-link" data-google>No puedo entrar en ella</button>'}</div>` : ''}
     ${msg}
     ${a.staff ? '<p class="muted">Tu acceso también es de administración: tus dispositivos se gestionan en <a href="/admin/accesos/">Accesos</a>.</p>' : `<details data-manage><summary>Dispositivos y recuperación</summary><div data-devices></div>
     ${!state.mail ? '' : a.email ? `<h3>Email de recuperación</h3><p><span>${esc(a.email)}</span> <button type="button" class="btn-link" data-nomail>Quitar</button></p>` : '<h3>Email de recuperación</h3><p>Opcional. Si pierdes tus dispositivos, con él podrás volver a entrar. Se guarda cifrado y no te enviaremos nada más.</p><form class="ac-new" data-mail novalidate><label>Email<input name="email" type="email" maxlength="120" autocomplete="email"></label><button class="btn">Guardar</button></form>'}
@@ -163,6 +169,10 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
   on('[data-nomail]', async () => {
     if (!confirm('¿Quitar tu email de recuperación?')) return;
     await call('email', 'DELETE'); await again('Email quitado.');
+  });
+  on('[data-google]', async () => {
+    if (!confirm('¿Avisamos al equipo de que no puedes entrar en tu cuenta de Packrafting.cat?')) return;
+    await call('google', 'POST', {}); await again();
   });
   on('[data-logout]', async () => { await call('logout', 'POST', {}); tried(null); await again('Has salido de tu cuenta en este dispositivo.'); });
   on('[data-rename]', async () => {

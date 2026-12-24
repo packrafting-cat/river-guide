@@ -13,6 +13,7 @@ import { cleanCredit } from './credits.js';
 import { indexes, mask, normalizeEmail, open, seal } from './emails.js';
 import { compose, inviteText, mailLang, sendMail } from './mail.js';
 import { autoLink, ensureLinks, linksView, setFicha } from './links.js';
+import { GOOGLE_COLUMNS, googleView, setGoogle, welcome } from './cuentas-google.js';
 import { openPhone, phone, sealPhone } from './phones.js';
 import { ensureReferences, setHonor } from './references.js';
 
@@ -26,7 +27,7 @@ export async function ensureMembers(db) {
   if (ready.has(db)) return;
   await ensureReferences(db); await ensureLinks(db);
   await db.prepare('CREATE TABLE IF NOT EXISTS socios (id TEXT PRIMARY KEY, uid TEXT, name TEXT NOT NULL, number INTEGER, lang TEXT NOT NULL, paid INTEGER NOT NULL DEFAULT 0, enc TEXT NOT NULL, idx TEXT NOT NULL UNIQUE, created INTEGER NOT NULL, sent INTEGER, expires INTEGER, accepted INTEGER)').run();
-  try { await db.prepare('ALTER TABLE socios ADD COLUMN tel TEXT').run(); } catch { /* ya existe */ }
+  for (const c of ['tel TEXT', ...GOOGLE_COLUMNS]) try { await db.prepare(`ALTER TABLE socios ADD COLUMN ${c}`).run(); } catch { /* ya existe */ }
   ready.add(db);
 }
 
@@ -89,6 +90,7 @@ const view = async (env, r, t) => ({
   id: r.id, name: r.name, number: r.number, lang: r.lang, paid: !!r.paid, state: stateOf(r, t), sent: r.sent, expires: r.expires, accepted: r.accepted, shared: !!r.shared,
   phone: r.tel ? await openPhone(env, r.tel, r.id).catch(() => '') : '',
   email: r.enc ? await open(env, r.enc, r.id).then(mask, () => '•••') : '',
+  ...await googleView(env, r),
 });
 
 /** La cuenta de quien ya la tiene: { [uid]: { id, name, team, created, email, member, n } }. email: si tiene uno para recuperarla, nunca cuál. */
@@ -154,6 +156,7 @@ export async function members({ request, env, db, path: [id, action], body, noti
     const r = await setFicha(db, action, body.companion);
     return r.error ? r : { data: r };
   }
+  if (id === 'google' && !action && m === 'PUT') return setGoogle(db, env, body.accounts);
   const row = id && await db.prepare('SELECT * FROM socios WHERE id = ?').bind(id).first();
   if (!row) return no('Esa persona ya no está en la lista.', 404);
   const letter = (url) => compose('invite', row.lang, url, { name: row.name.split(' ')[0] });
@@ -188,6 +191,8 @@ export async function members({ request, env, db, path: [id, action], body, noti
     ]);
     return { data: shared ? { text: inviteText(row.lang, url, first), expires } : { ok: true } };
   }
+  if (m === 'POST' && action === 'welcome') return welcome(db, env, row, { via: body.via, origin: new URL(request.url).origin, t, notify });
+  if (m === 'DELETE' && action === 'help') { await db.prepare('UPDATE socios SET ghelp = NULL WHERE id = ?').bind(id).run(); return { data: { ok: true } }; }
   if (m === 'PUT' && !action) {
     const name = 'name' in body ? cleanCredit(body.name) : row.name, paid = 'paid' in body ? (body.paid === true ? 1 : 0) : row.paid;
     const lang = 'lang' in body ? mailLang(body.lang) : row.lang, num = 'number' in body ? number(body.number) : row.number;

@@ -2,6 +2,7 @@
 // La sesión va en una cookie que JavaScript no puede leer: aquí no se guarda ninguna clave.
 import { call, login, supported } from '/js/passkey.js?v=1';
 import { mountBar, paintBar } from './barra.js?v=1';
+import { markTeam } from '/js/equipo.js?v=1';
 
 const OLD = 'rg-fotos-v2'; // donde se guardaba antes la clave compartida (y donde el asistente de fotos guarda lo suyo)
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -40,7 +41,7 @@ function status() {
   b.style.display = u && bar ? 'none' : ''; // con sesión basta el menú de la barra
   b.textContent = u ? `● ${u.name || 'Emergencia'}` : '○ Sin entrar';
 }
-async function refresh() { Object.assign(me, await call('me')); status(); }
+async function refresh() { Object.assign(me, await call('me')); if (me.user) markTeam(); status(); } // sus visitas, aparte en las estadísticas
 
 function card(html) {
   let el = document.querySelector('#rg-in');

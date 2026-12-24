@@ -1,6 +1,7 @@
 /**
  * Emails automáticos con Mailjet. Solo los imprescindibles: confirmar una dirección, recuperar una cuenta
- * e invitar a un socio, que lo envía a mano una persona responsable desde /admin/socios/.
+ * invitar a un socio, darle la bienvenida a su cuenta de @packrafting.cat (los dos los envía a mano una persona responsable
+ * desde /admin/socios/) y recordarle cuál es, cuando lo pide.
  * Los envíos a mucha gente no van por aquí: se hacen desde info@packrafting.cat.
  *
  * El plan gratis da 200 emails al día y 6.000 al mes. Lo que se pasa de 200 queda en una cola de Mailjet y un enlace
@@ -13,7 +14,7 @@ export const CAPS = {
   /** Confirmar direcciones e invitar, juntos, no pueden gastar lo reservado para recuperar cuentas. */
   verifyDay: 100,
   /** Por dirección en 24 horas, cada tipo por su lado: confirmar no puede dejar a nadie sin recuperar su cuenta. */
-  address: { verify: 5, recover: 3, invite: 3 },
+  address: { verify: 5, recover: 3, invite: 3, gwelcome: 3, gremind: 3 },
   /** Por conexión. */
   ipHour: 10,
 };
@@ -98,7 +99,37 @@ export function inviteText(lang, url, name) {
   return `${hello.replace('{n}', () => name)} ${text}\n\n${url}\n\n${foot}`;
 }
 
-export function compose(kind, lang, url, { name = '' } = {}) {
+/** Cuenta de Google de la asociación. Bienvenida (por email o WhatsApp) y recordatorio (por email): [asunto, saludo, texto con {a}, párrafos, botón]. */
+const GOOGLE = {
+  gwelcome: {
+    es: ['Tu cuenta de Packrafting.cat', '¡Hola, {n}!', 'Ya tienes tu cuenta de socio: {a}', ['Es una cuenta de Google con correo y espacio en Drive para tus fotos del río.', 'Para estrenarla, busca en tu correo de siempre el mensaje de Google con el enlace para poner tu contraseña. Mira también en el correo no deseado.', 'La cuenta es de la asociación: quien la administra puede restablecer el acceso si lo pierdes.', 'Si no puedes entrar, pide ayuda en «Mi guía».'], 'Abrir Mi guía'],
+    en: ['Your Packrafting.cat account', 'Hi {n}!', 'Your member account is ready: {a}', ['It is a Google account with email and Drive space for your river photos.', 'To start using it, look in your usual inbox for the message from Google with the link to set your password. Check your spam folder too.', 'The account belongs to the association: its administrators can reset access if you lose it.', 'If you cannot sign in, ask for help in “My guide”.'], 'Open My guide'],
+    ca: ['El teu compte de Packrafting.cat', 'Hola, {n}!', 'Ja tens el teu compte de soci: {a}', ['És un compte de Google amb correu i espai al Drive per a les teves fotos del riu.', 'Per estrenar-lo, busca al teu correu de sempre el missatge de Google amb l’enllaç per posar la contrasenya. Mira també al correu brossa.', 'El compte és de l’associació: qui l’administra pot restablir l’accés si el perds.', 'Si no pots entrar, demana ajuda a «La meva guia».'], 'Obrir La meva guia'],
+    fr: ['Votre compte Packrafting.cat', 'Bonjour {n} !', 'Votre compte de membre est prêt : {a}', ['C’est un compte Google avec une messagerie et de l’espace sur Drive pour vos photos de rivière.', 'Pour commencer, cherchez dans votre messagerie habituelle le message de Google avec le lien pour choisir votre mot de passe. Regardez aussi dans les indésirables.', 'Le compte appartient à l’association : ses administrateurs peuvent rétablir l’accès si vous le perdez.', 'Si vous ne pouvez pas vous connecter, demandez de l’aide dans « Mon guide ».'], 'Ouvrir Mon guide'],
+    it: ['Il tuo account di Packrafting.cat', 'Ciao {n}!', 'Il tuo account da socio è pronto: {a}', ['È un account Google con posta e spazio su Drive per le tue foto del fiume.', 'Per iniziare, cerca nella tua posta abituale il messaggio di Google con il link per scegliere la password. Controlla anche nello spam.', 'L’account è dell’associazione: chi lo amministra può ripristinare l’accesso se lo perdi.', 'Se non riesci a entrare, chiedi aiuto in «La mia guida».'], 'Apri La mia guida'],
+  },
+  gremind: {
+    es: ['Cuál es tu cuenta de Packrafting.cat', '', 'Tu cuenta de socio es: {a}', ['Si recuerdas la contraseña, ya puedes entrar en Gmail o en Google Drive con ella.', 'Si no, espera un poco: hemos avisado a quien administra las cuentas para que te ayude a entrar.', 'Si no lo has pedido tú, ignora este email.'], 'Abrir Mi guía'],
+    en: ['Which is your Packrafting.cat account', '', 'Your member account is: {a}', ['If you remember the password, you can already use it to sign in to Gmail or Google Drive.', 'If not, wait a little: we have told the people who manage the accounts so they can help you sign in.', 'If you did not ask for this, ignore this email.'], 'Open My guide'],
+    ca: ['Quin és el teu compte de Packrafting.cat', '', 'El teu compte de soci és: {a}', ['Si recordes la contrasenya, ja pots entrar a Gmail o a Google Drive amb ell.', 'Si no, espera una mica: hem avisat qui administra els comptes perquè t’ajudi a entrar.', 'Si no ho has demanat tu, ignora aquest correu.'], 'Obrir La meva guia'],
+    fr: ['Quel est votre compte Packrafting.cat', '', 'Votre compte de membre est : {a}', ['Si vous vous souvenez du mot de passe, vous pouvez déjà vous connecter à Gmail ou à Google Drive avec ce compte.', 'Sinon, patientez un peu : nous avons prévenu les personnes qui gèrent les comptes pour qu’elles vous aident.', 'Si vous n’avez rien demandé, ignorez cet e-mail.'], 'Ouvrir Mon guide'],
+    it: ['Qual è il tuo account di Packrafting.cat', '', 'Il tuo account da socio è: {a}', ['Se ricordi la password, puoi già entrare in Gmail o in Google Drive con questo account.', 'Altrimenti aspetta un po’: abbiamo avvisato chi amministra gli account perché ti aiuti a entrare.', 'Se non l’hai chiesto tu, ignora questa email.'], 'Apri La mia guida'],
+  },
+};
+/** El mismo texto para copiar, WhatsApp o el correo de quien lo envía. → { subject, text } */
+export function googleText(kind, lang, url, { name = '', google = '' } = {}) {
+  const [subject, hello, line, text] = GOOGLE[kind][mailLang(lang)];
+  return { subject, text: [hello.replace('{n}', () => name), line.replace('{a}', () => google), ...text].filter(Boolean).join('\n\n') + `\n${url}` };
+}
+
+export function compose(kind, lang, url, { name = '', google = '' } = {}) {
+  if (GOOGLE[kind]) {
+    const l = mailLang(lang), [subject, hello, line, text, button] = GOOGLE[kind][l], t = googleText(kind, l, url, { name, google });
+    return {
+      Subject: subject, TextPart: `${t.text}\n\nPackrafting.cat`,
+      HTMLPart: `<div lang="${l}" style="font:16px/1.5 sans-serif;color:#1d2b33;max-width:520px">${hello ? `<p>${esc(hello.replace('{n}', () => name))}</p>` : ''}<p>${line.replace('{a}', () => `<b>${esc(google)}</b>`)}</p>${text.map((p) => `<p>${p}</p>`).join('')}<p><a href="${url}" style="display:inline-block;background:#0d5f82;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none">${button}</a></p><p>Packrafting.cat</p></div>`,
+    };
+  }
   if (kind === 'invite') {
     const l = mailLang(lang), [subject, hello, text, button, foot] = INVITE[l], hi = hello.replace('{n}', () => name), small = 'font-size:14px;color:#52626c';
     return {

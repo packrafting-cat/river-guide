@@ -1,6 +1,6 @@
 # Emails automáticos (Mailjet)
 
-Se envían tres: **confirmar la dirección**, **recuperar la cuenta** y **la invitación a un socio**, que solo sale cuando una persona responsable la envía desde `/admin/socios/`, donde antes se ve en pantalla. En esa misma página, «Copiar para WhatsApp» prepara la invitación como mensaje, sin enviar ningún email: ese enlace no confirma el email del socio, así que no se guarda en su cuenta. Los envíos a mucha gente se hacen aparte, desde info@packrafting.cat.
+Se envían cinco: **confirmar la dirección**, **recuperar la cuenta**, dos sobre la cuenta `@packrafting.cat` de un socio (**bienvenida**, que se envía a mano, y **recordatorio**, cuando lo pide) y **la invitación a un socio**, que solo sale cuando una persona responsable la envía desde `/admin/socios/`, donde antes se ve en pantalla. En esa misma página, «Copiar para WhatsApp» prepara la invitación como mensaje, sin enviar ningún email: ese enlace no confirma el email del socio, así que no se guarda en su cuenta. Los envíos a mucha gente se hacen aparte, desde info@packrafting.cat.
 
 ## Ponerlo en marcha
 
@@ -27,7 +27,7 @@ Las claves no se ponen en el repositorio (es público), ni en un chat, ni en una
 Están en `functions/_lib/mail.js` y quedan por debajo del plan gratis (200 al día, 6.000 al mes):
 
 - 150 al día y 4.500 al mes. De los 150, como mucho 100 son para confirmar direcciones e invitar: 50 quedan siempre para recuperar cuentas.
-- Por dirección, en 24 horas: 5 para confirmar, 3 para recuperar y 3 invitaciones, contados por separado y sin los que fallan. Además, 10 intentos por hora y conexión.
+- Por dirección, en 24 horas: 5 para confirmar, 3 para recuperar, 3 invitaciones, 3 bienvenidas y 3 recordatorios, contados por separado y sin los que fallan. Además, 10 intentos por hora y conexión.
 - Al llegar al 80 % del día se avisa a los dispositivos de administración. Al llegar al tope no se envía nada más, y se dice en pantalla.
 
 ## Cambiar la clave de cifrado
