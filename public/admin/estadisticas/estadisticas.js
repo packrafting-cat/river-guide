@@ -131,14 +131,17 @@ function render(r) {
   const skipped = sk.length ? `<div class="warn">Web Analytics no da datos de ${esc(sk[0].slice(0, 10))} a ${esc(sk[sk.length - 1].slice(11, 21))}: seguramente es más antiguo de lo que guarda Cloudflare. Las cifras son solo del resto del periodo.<br><span class="muted">${esc(sk[0].slice(23))}</span></div>` : '';
   $('#setup').innerHTML = setupHtml(r) + skipped + (r.tramos?.error ? `<div class="warn">${esc(r.tramos.error)}</div>` : '');
   const kpi = (n, label, sub = '') => `<div class="kpi"><b>${n == null ? '–' : fmt(n)}</b><small>${esc(label)}${sub ? `<br>${esc(sub)}` : ''}</small></div>`;
-  const perDay = (n) => (n == null ? '' : `${fmt(Math.round(n / r.days))} al día`);
+  // El día empieza a las 00:00 UTC, como en los contadores: la 1:00 en España, o las 2:00 en verano.
+  const start = new Date(`${r.since}T00:00:00Z`).toLocaleTimeString('es-ES', { hour: 'numeric', minute: '2-digit', timeZone: 'Europe/Madrid' });
+  const perDay = (n) => (n == null ? '' : !r.days ? `hoy, desde ${start.startsWith('1:') ? 'la' : 'las'} ${start}` : `${fmt(Math.round(n / r.days))} al día`);
   $('#kpis').innerHTML = [
     kpi(w?.totals.visits, 'Visitas', perDay(w?.totals.visits)),
     kpi(w?.totals.views, 'Páginas vistas', w?.totals.visits ? `${(w.totals.views / w.totals.visits).toFixed(1).replace('.', ',')} por visita` : ''),
     kpi(t?.total, 'Fichas de tramo abiertas', perDay(t?.total)),
     kpi(t?.distinct, 'Tramos distintos vistos', guide ? `la guía tiene ${fmt(guide)}, más los de RiverMap` : ''),
   ].join('');
-  $('#chart').innerHTML = chart(r.days, r.since, w, t);
+  $('#daily').hidden = !r.days; // un solo día no hace gráfico
+  if (r.days) $('#chart').innerHTML = chart(r.days, r.since, w, t);
 
   const g = r.team, parts = g ? [[g.visits, 'visita', 'visitas'], [g.opened, 'ficha', 'fichas']].filter(([n]) => n).map(([n, one, many]) => `${fmt(n)} ${n === 1 ? one : many}`).join(' y ') : '';
   $('#teamInfo').textContent = !g ? '' : [parts ? `${g.shown ? 'Incluidas' : 'Ocultas'}: ${parts}.` : 'Ninguna en este periodo.',

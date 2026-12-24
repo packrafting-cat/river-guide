@@ -69,3 +69,11 @@ test('se calla solo el medidor de Cloudflare', async () => {
   for (const u of ['/cdn-cgi/rum?', '/api/x']) { w.navigator.sendBeacon(u); await w.fetch(u); const x = new X(); x.open('POST', u); x.send(); }
   assert.deepEqual(out, ['beacon /api/x', 'fetch /api/x', 'xhr /api/x']);
 });
+test('«Hoy» empieza a las 00:00 UTC y no incluye lo de ayer', async () => {
+  const { sql, go, read } = setup(), today = new Date().toISOString().slice(0, 10);
+  await go('hit', { id: 'a', via: 'mapa' });
+  sql.prepare("INSERT INTO tramo_views VALUES (?, 'a', 'mapa', 9)").run(new Date(Date.now() - 864e5).toISOString().slice(0, 10));
+  const r = await read('days=0');
+  assert.equal(r.days, 0); assert.equal(r.since, today); assert.equal(r.tramos.total, 1);
+  assert.equal((await read('days=1')).tramos.total, 10); assert.equal((await read()).days, 30);
+});
