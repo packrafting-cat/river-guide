@@ -59,7 +59,7 @@ export function montarSubida(el, { ctx, alAcabar = () => {} }) {
   const nota = () => {
     if (!info) return;
     $('[data-note]').textContent = !info.casa ? 'Ahora no se pueden subir fotos.' : info.casa === 'socio' || info.socio ? 'Se ven en la guía. Los originales no se comparten.' : 'Se ven en la guía cuando el equipo las revisa.';
-    $('[data-en]').hidden = !info.club; $('[data-cta]').textContent = info.google; $('[data-fuera]').disabled = busy;
+    $('[data-en]').hidden = !info.club; $('[data-cta]').textContent = info.google; $('[data-fuera]').disabled = busy; $('[data-fuera]').hidden = info.directo;
     $('.fsub-priv').hidden = !info.cuenta; input.disabled = !info.casa || busy; $('.fsub-add').classList.toggle('off', input.disabled);
   };
   const pintar = () => {

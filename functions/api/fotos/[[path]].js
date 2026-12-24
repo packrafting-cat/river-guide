@@ -1,18 +1,20 @@
 /**
  * Fotos subidas desde la guía (functions/_lib/fotos.js).
  *   GET    /api/fotos?ctx=tramo:<id>       → { fotos } públicas
- *   GET    /api/fotos/como                 → { client, casa: 'socio' | 'app' | '', google, club, app, socio, cuenta } cómo puede subir quien pregunta
+ *   GET    /api/fotos/como                 → { client, casa: 'socio' | 'app' | '', google, club, directo, app, socio, cuenta } cómo puede subir quien pregunta
  *   GET    /api/fotos/mias · /ver/<id>     las suyas (con cid si no hay cuenta) y la imagen de las que no son públicas
  *   POST   /api/fotos/club                 { code } el socio da el permiso de su cuenta, una vez · DELETE lo quita
  *   POST   /api/fotos/subir                { ctx, type, size, web, w, h, t, vis, pie, casa?, cid } → { id, orig, web } direcciones de subida. casa «app»: al Drive de la guía
  *   POST   /api/fotos/subir/<id>           { orig, web, cid } ya han llegado
  *   PUT    /api/fotos/<id>                 { vis?, pie?, cid } · DELETE /api/fotos/<id> { cid }
  * Equipo (zona «fotos»): GET /api/fotos/equipo por revisar · PUT /api/fotos/equipo/<id> { si } · DELETE /api/fotos/equipo/<id> la retira
+ *              GET /api/fotos/llave · POST { accion: 'crear' | 'cambiar' | 'probar' | 'activar' | 'apagar' }   subir sin que el socio entre en Google
  * Responsable: GET · POST { code } /api/fotos/cuenta   la cuenta de Google de la guía
  */
 import { FRESH_SECONDS, allowed, deny, now, sameOrigin, whoami } from '../../_lib/auth.js';
 import { identity } from '../../_lib/accounts.js';
 import { googleOf } from '../../_lib/cuentas-google.js';
+import { activar, crearLlave, delegada, estadoLlave, olvidar, tokenSocio } from '../../_lib/google-socios.js';
 import { isMember } from '../../_lib/references.js';
 import { abrir, cambiar, cerrar, conectado, conectar, cuentaApp, desconectar, ensureFotos, ipOf, mias, pendientes, publicas, quitar, retirar, revisar, ver } from '../../_lib/fotos.js';
 
@@ -47,6 +49,23 @@ export async function onRequest({ request, env, params }) {
       if (now() - (await whoami(request, env)).verified > FRESH_SECONDS) return json({ error: 'Confirma que eres tú para hacer este cambio.', code: 'verify' }, 403);
       return dar(await conectar(db, env, b.code));
     }
+    if (que === 'llave') {
+      const stop = await deny(request, env, 'accesos');
+      if (stop) return stop;
+      if (m === 'GET') return json(await estadoLlave(db));
+      if (m !== 'POST') return json({ error: 'método no permitido' }, 405);
+      const yo = await whoami(request, env);
+      if (now() - yo.verified > FRESH_SECONDS) return json({ error: 'Confirma que eres tú para hacer este cambio.', code: 'verify' }, 403);
+      if (b.accion === 'crear' || b.accion === 'cambiar') return json(await crearLlave(db, env, b.accion === 'cambiar'));
+      if (b.accion === 'apagar') return json(await activar(db, false));
+      if (b.accion !== 'probar' && b.accion !== 'activar') return json({ error: 'no encontrado' }, 404);
+      // Solo con la cuenta de quien lo prueba. No se activa si no funciona.
+      const address = yo.id && (await googleOf(db, env, yo.id))?.address;
+      if (!address) return json({ error: 'Tu cuenta de la guía no tiene ninguna cuenta de @packrafting.cat.' }, 409);
+      olvidar();
+      try { await tokenSocio(db, env, address); } catch (e) { return json({ error: `No funciona todavía (${e.paso || 'conexión'}): ${String(e.message).slice(0, 300)}` }, 409); }
+      return json({ ...(b.accion === 'activar' ? await activar(db, true) : await estadoLlave(db)), probada: address });
+    }
     const who = await whoami(request, env), quien = await identity(request, env, m === 'GET' ? request.headers.get('x-rg-cid') : b.cid);
     const google = async () => (env.GOOGLE_CLIENT_SECRET && who?.id && env.EMAIL_SECRET ? (await googleOf(db, env, who.id))?.address || '' : '');
     const socio = !!who?.id && await isMember(db, who.id);
@@ -54,7 +73,7 @@ export async function onRequest({ request, env, params }) {
       if (!que) return dar(await publicas(db, url.searchParams.get('ctx')));
       if (que === 'como') {
         const address = await google(), app = env.GOOGLE_CLIENT_SECRET && await cuentaApp(db);
-        return json({ client: env.GOOGLE_CLIENT_ID || '', casa: address ? 'socio' : app ? 'app' : '', google: address, club: await conectado(db, quien, address), app: !!app, socio, cuenta: !!who?.id });
+        return json({ client: env.GOOGLE_CLIENT_ID || '', casa: address ? 'socio' : app ? 'app' : '', google: address, club: await conectado(db, quien, address), directo: !!address && await delegada(db), app: !!app, socio, cuenta: !!who?.id });
       }
       if (que === 'mias') return json(quien ? await mias(db, quien) : { fotos: [] });
       if (que === 'ver' && id) return await ver(db, env, id, { quien, equipo: !!await allowed(request, env, 'fotos') }) || json({ error: 'no encontrado' }, 404);

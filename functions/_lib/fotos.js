@@ -2,13 +2,16 @@
  * Fotos subidas desde la guía. Aquí nunca está la imagen: los archivos van del navegador a Google Drive y en la D1 queda solo la referencia.
  *   casa «socio»: el Drive del socio (su cuenta @packrafting.cat). Da el permiso una vez y se guarda cifrado hasta que lo quita; no se le vuelve a preguntar.
  *   casa «app»: el Drive de la cuenta de la guía, para quien no tiene cuenta de socio o prefiere no entrar en ella.
+ * Con la delegación activada (google-socios.js) el socio no da ningún permiso ni entra en Google: basta con haber entrado en la guía.
  * En las dos, el servidor abre la subida y el navegador manda el archivo a Google. El permiso (drive.file) solo alcanza a lo subido con la guía.
  * De cada foto hay dos archivos: el original, que no se comparte nunca, y una copia para la web, sin ubicación ni otros datos de la cámara.
  * Públicas por defecto (vis «si»): se comparte por enlace solo la copia. Con vis «no» no se comparte ninguna y solo la ve quien la subió.
  */
 import { now, random, sha } from './auth.js';
 import { accountId } from './accounts.js';
+import { googleOf } from './cuentas-google.js';
 import { open, seal } from './emails.js';
+import { LLAVE_TABLE, delegada, tokenSocio } from './google-socios.js';
 import { CTX, DRIVE_ID, MAX_ORIGINAL, MAX_WEB, TIPOS } from '../../public/js/fotos-modelo.js';
 
 const OAUTH = 'https://oauth2.googleapis.com/token', API = 'https://www.googleapis.com/drive/v3', UP = 'https://www.googleapis.com/upload/drive/v3';
@@ -27,6 +30,7 @@ export async function ensureFotos(db) {
     db.prepare('CREATE INDEX IF NOT EXISTS fotos_ctx ON fotos (ctx, estado, vis)'), db.prepare('CREATE INDEX IF NOT EXISTS fotos_quien ON fotos (quien)'),
     db.prepare('CREATE TABLE IF NOT EXISTS fotos_app (id INTEGER PRIMARY KEY CHECK (id = 1), enc TEXT NOT NULL, address TEXT NOT NULL, folder TEXT NOT NULL, created INTEGER NOT NULL)'),
     db.prepare('CREATE TABLE IF NOT EXISTS fotos_socios (quien TEXT PRIMARY KEY, enc TEXT NOT NULL, address TEXT NOT NULL, folder TEXT NOT NULL, webfolder TEXT NOT NULL, created INTEGER NOT NULL)'),
+    db.prepare(LLAVE_TABLE),
   ]);
   ready.add(db);
 }
@@ -47,8 +51,11 @@ const cached = new Map();
 export const forgetToken = () => cached.clear();
 /** → { token, folder, webfolder } o null si no está conectada. Si Google ya no acepta el permiso, se olvida y habrá que darlo otra vez. */
 async function llave(db, env, de) {
+  if (de !== 'app' && await delegada(db)) {
+    try { const k = await porDelegacion(db, env, de); if (k) return k; } catch (e) { console.error('fotos, delegación:', e.message); } // si falla, queda el permiso que hubiera dado la persona
+  }
   const row = await fila(db, de);
-  if (!row) return null;
+  if (!row?.enc) return null;
   let c = cached.get(row.enc);
   if (!c || c.until <= Date.now()) {
     try {
@@ -70,11 +77,22 @@ async function drive(token, path, { method = 'GET', body, raw } = {}) {
   if (!r.ok) throw new Error(`drive ${method} ${r.status}`);
   return r.status === 204 ? {} : r.json();
 }
+/** El Drive de quien ha entrado en la guía, sin que tenga que entrar en Google. Las carpetas se crean la primera vez. */
+async function porDelegacion(db, env, quien) {
+  const address = (await googleOf(db, env, quien.replace(/^u:/, '')))?.address;
+  if (!address) return null;
+  const token = await tokenSocio(db, env, address), row = await fila(db, quien);
+  if (row?.address === address) return { token, folder: row.folder, webfolder: row.webfolder };
+  const { folder, web } = await carpetas(token);
+  await db.prepare("INSERT INTO fotos_socios (quien, enc, address, folder, webfolder, created) VALUES (?1, '', ?2, ?3, ?4, ?5) ON CONFLICT (quien) DO UPDATE SET enc = '', address = ?2, folder = ?3, webfolder = ?4, created = ?5").bind(quien, address, folder, web, now()).run();
+  return { token, folder, webfolder: web };
+}
 const FOLDER = 'application/vnd.google-apps.folder';
 async function carpeta(token, name, rg, parent) {
   const q = `appProperties has { key='rg' and value='${rg}' } and mimeType='${FOLDER}' and trashed=false`, { files } = await drive(token, `files?fields=files(id)&pageSize=1&q=${encodeURIComponent(q)}`);
   return files[0]?.id || (await drive(token, 'files?fields=id', { method: 'POST', body: { name, mimeType: FOLDER, appProperties: { rg }, ...(parent ? { parents: [parent] } : {}) } })).id;
 }
+const carpetas = async (token) => { const folder = await carpeta(token, 'The River Guide', 'carpeta'); return { folder, web: await carpeta(token, 'Copias para la web', 'carpeta-web', folder) }; };
 /** Cambia el código de la ventana de Google por un permiso duradero, que se guarda cifrado. de: 'app' o la cuenta «u:…», que tiene que ser la suya (address). */
 export async function conectar(db, env, code, de = 'app', address = '') {
   if (typeof code !== 'string' || !code || code.length > 1000) return no('Falta el código de Google.');
@@ -92,18 +110,23 @@ export async function conectar(db, env, code, de = 'app', address = '') {
     const folder = await carpeta(j.access_token, 'The River Guide · fotos', 'carpeta-app');
     await db.prepare('INSERT INTO fotos_app (id, enc, address, folder, created) VALUES (1, ?1, ?2, ?3, ?4) ON CONFLICT (id) DO UPDATE SET enc = ?1, address = ?2, folder = ?3, created = ?4').bind(enc, mail, folder, now()).run();
   } else {
-    const folder = await carpeta(j.access_token, 'The River Guide', 'carpeta'), web = await carpeta(j.access_token, 'Copias para la web', 'carpeta-web', folder);
+    const { folder, web } = await carpetas(j.access_token);
     await db.prepare('INSERT INTO fotos_socios (quien, enc, address, folder, webfolder, created) VALUES (?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT (quien) DO UPDATE SET enc = ?2, address = ?3, folder = ?4, webfolder = ?5, created = ?6').bind(de, enc, mail, folder, web, now()).run();
   }
   return { ok: true, address: mail };
 }
 export const cuentaApp = async (db) => (await fila(db, 'app'))?.address || '';
 /** ¿Ha dado ya el permiso, y con la cuenta que consta ahora en la lista de socios? */
-export const conectado = async (db, quien, address) => !!address && (await fila(db, quien))?.address === address;
+export async function conectado(db, quien, address) {
+  if (!address) return false;
+  if (await delegada(db)) return true;
+  const row = await fila(db, quien);
+  return !!row?.enc && row.address === address;
+}
 /** Quita el permiso, también en Google. Las fotos siguen en su Drive y en la guía. */
 export async function desconectar(db, env, quien) {
   const row = await fila(db, quien);
-  if (row) { await db.prepare('DELETE FROM fotos_socios WHERE quien = ?').bind(quien).run(); await revocar(await open(env, row.enc, tied(quien)).catch(() => '')); }
+  if (row) { await db.prepare('DELETE FROM fotos_socios WHERE quien = ?').bind(quien).run(); if (row.enc) await revocar(await open(env, row.enc, tied(quien)).catch(() => '')); }
   return { ok: true };
 }
 

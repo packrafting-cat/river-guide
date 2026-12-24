@@ -21,11 +21,14 @@
   <main>
     <p id="msg" role="status" aria-live="polite"></p>
     <section class="box" id="cuenta" hidden><h2>Cuenta de la guía</h2><p id="cTxt"></p><button type="button" class="btn" id="cGo" hidden>Conectar la cuenta</button></section>
+    <section class="box" id="llave" hidden><h2>Socios sin entrar en Google</h2><p id="lTxt"></p>
+      <div class="pend" style="flex-wrap:wrap"><button type="button" class="btn" data-a="crear">Crear la llave</button><button type="button" class="btn" data-a="probar">Probar con mi cuenta</button><button type="button" class="btn" data-a="activar">Activar</button><button type="button" class="btn" data-a="apagar">Apagar</button></div>
+      <details id="lDet"><summary>Datos para Google Cloud</summary><p>Pégalo en Cloud Shell. No lleva nada secreto.</p><textarea id="lCmd" rows="8" readonly style="width:100%;font:13px/1.4 monospace"></textarea></details></section>
     <section class="box"><h2>Por revisar</h2><div id="rev"></div></section>
     <section class="box"><h2>Probar la subida</h2><p>Lo que subas aquí solo sale en esta página.</p><div id="sub"></div></section>
     <section class="box"><h2>Galería de prueba</h2><div id="gal"></div></section>
     <section class="box"><h2>Mis fotos</h2><div id="mias"></div></section>
   </main>
-  <script type="module" src="/admin/galeria/galeria.js?v=3"></script>
+  <script type="module" src="/admin/galeria/galeria.js?v=4"></script>
 </body>
 </html>
