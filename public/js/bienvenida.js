@@ -4,7 +4,7 @@
 // Las dos se abren desde el menú de la cuenta, y con /?bienvenida=1 y /?tour=1. Lo visto se guarda en este navegador (localStorage «rg-bienvenida»).
 // Los enlaces de las fichas no cortan el recorrido: en el navegador se abren en otra pestaña y, en la app instalada, que no tiene
 // pestañas, se abren en la misma ventana y queda un botón «Seguir con la guía» (sessionStorage «rg-bienvenida-paso»).
-import { asksTour, asksWelcome, examples, isPlainMap, inviteAgain, liveCount, resumeStep } from './bienvenida-modelo.js?v=4';
+import { asksTour, asksWelcome, examples, isEntry, inviteAgain, liveCount, resumeStep } from './bienvenida-modelo.js?v=4';
 
 const KEY = 'rg-bienvenida';
 const today = () => new Date().toLocaleDateString('sv');
@@ -168,7 +168,11 @@ async function open(start) {
   d.setAttribute('aria-labelledby', 'bv-t');
   const art = el('div', 'bv-art'), step = el('p', 'bv-step'), h = el('h2'), body = el('div', 'bv-body'), dots = el('div', 'bv-dots');
   h.id = 'bv-t'; h.tabIndex = -1; art.setAttribute('aria-hidden', 'true'); dots.setAttribute('aria-hidden', 'true');
-  const skip = button('bv-skip', 'Saltar', close), later = button('btn', 'Ahora no', close), back = button('btn', 'Atrás', () => show(at - 1)), next = button('btn primary', 'Siguiente', () => (at === cards.length - 1 ? close() : show(at + 1)));
+  const skip = button('bv-skip', 'Saltar', close), later = button('btn', 'Ahora no', close), back = button('btn', 'Atrás', () => show(at - 1)), next = button('btn primary', 'Siguiente', () => {
+    if (at < cards.length - 1) { show(at + 1); return; }
+    const map = cards[at] === FINISH && !document.querySelector('.page-map');
+    close(); if (map) location.href = window.rgPath?.('/') || '/'; // «Ver el mapa», desde otra página
+  });
   const go = { close, known: (got) => { found = got; cards = got.map ? [HELLO, FINISH] : BACK; show(1); }, tour: () => { d.close(); openTour(); } };
   const paintArt = () => { const m = cards[at].art?.(); art.classList.toggle('has-map', !!m); art.replaceChildren(m || cards[at].icon); };
   function show(n) {
@@ -217,8 +221,8 @@ async function showResume() {
 }
 
 const visiting = () => { try { return sessionStorage.getItem('rg-visita') !== null; } catch { return false; } };
-/** ready: cuando la campana ya ha decidido si sale un mensaje flotante. Si sale, queda tapado hasta que se cierre la guía. */
-export async function initWelcome(url, ready) {
+/** No espera a nada: si sale un mensaje flotante, queda tapado hasta que se cierre la guía. */
+export async function initWelcome(url) {
   if (window.self !== window.top) return;
   if (asksWelcome(url)) { openWelcome(); return; }
   if (visiting() && (await import('./visita.js?v=1')).resumeVisit()) return;
@@ -226,7 +230,6 @@ export async function initWelcome(url, ready) {
   // Al volver atrás, el navegador puede enseñar la página guardada sin cargarla de nuevo.
   window.addEventListener('pageshow', (e) => { if (e.persisted) showResume(); });
   if (paused()) { showResume(); return; }
-  if (!isPlainMap(url) || !turn()) return;
-  await Promise.resolve(ready).catch(() => {});
-  setTimeout(firstTime, 1200); // que se vea antes el mapa
+  if (!isEntry(url) || !turn()) return;
+  setTimeout(firstTime, 1500); // que se vea antes el mapa
 }

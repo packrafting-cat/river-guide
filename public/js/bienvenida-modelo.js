@@ -1,7 +1,11 @@
 // Bienvenida: cuándo sale la guía de inicio y qué ríos se enseñan de ejemplo. Sin DOM: lo usan la web y las pruebas.
 
-/** Solo en el mapa y sin nada en la dirección: quien llega a un tramo o a una búsqueda concreta no se interrumpe. */
-export const isPlainMap = (u) => /^(\/(en|ca|fr|it|pl))?\/$/.test(u.pathname) && !u.search && !u.hash;
+/**
+ * Sale sola en el mapa y en la portada. Quien llega a un tramo, un país o una búsqueda concreta no se interrumpe. Las capas,
+ * la fuente y los demás filtros sí se admiten: el mapa los escribe en su dirección y el navegador la recuerda así.
+ */
+const CONCRETE = ['t', 'exp', 'q', 'pais', 'region', 'cuenca', 'leido'];
+export const isEntry = (u) => /^(\/(en|ca|fr|it|pl))?\/(guia\/)?$/.test(u.pathname) && !u.hash && !CONCRETE.some((k) => u.searchParams.has(k));
 /** ?bienvenida=1 abre las fichas directamente: sirve para compartir el enlace. */
 export const asksWelcome = (u) => u.searchParams.get('bienvenida') === '1';
 export const asksTour = (u) => u.searchParams.get('tour') === '1';

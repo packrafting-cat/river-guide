@@ -2,13 +2,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { asksTour, asksWelcome, currentLayers, examples, inviteAgain, isPlainMap, liveCount, resumeStep, toggleLayer } from '../public/js/bienvenida-modelo.js';
+import { asksTour, asksWelcome, currentLayers, examples, inviteAgain, isEntry, liveCount, resumeStep, toggleLayer } from '../public/js/bienvenida-modelo.js';
 import ui3 from '../i18n/ui3.mjs';
 
 const u = (p) => new URL(p, 'https://x');
-test('la guía solo sale sola en el mapa, sin nada en la dirección', () => {
-  for (const p of ['/', '/en/', '/ca/']) assert.ok(isPlainMap(u(p)), p);
-  for (const p of ['/?t=sella', '/?pais=Francia', '/#x', '/guia/', '/en/guia/', '/?leido=m1']) assert.ok(!isPlainMap(u(p)), p);
+test('la guía sale sola en el mapa y en la portada, no sobre algo concreto', () => {
+  for (const p of ['/', '/en/', '/guia/', '/en/guia/', '/?fuente=guia', '/?capa=caudales', '/pl/?fuente=guia&capa=puntos']) assert.ok(isEntry(u(p)), p);
+  for (const p of ['/?t=sella', '/?pais=Francia', '/?q=ara', '/#x', '/rios/', '/?leido=m1']) assert.ok(!isEntry(u(p)), p);
   assert.ok(asksTour(u('/?tour=1')) && !asksTour(u('/?bienvenida=1')));
   assert.ok(asksWelcome(u('/fr/?bienvenida=1'))); assert.ok(!asksWelcome(u('/')));
 });
