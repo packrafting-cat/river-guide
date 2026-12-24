@@ -1,7 +1,9 @@
 {
   "autores": [
-    { "id": "carlos-izquierdo", "nombre": "Carlos Izquierdo", "blog": "La vida es silbar", "dominio": "lavidaessilbar.blogspot.com", "web": "https://lavidaessilbar.blogspot.com/" },
-    { "id": "curro", "nombre": "Curro González", "blog": "Sobreescalada", "dominio": "sobreescalada.com", "web": "https://sobreescalada.com/" }
+    { "id": "carlos-izquierdo", "nombre": "Carlos Izquierdo", "blog": "La vida es silbar", "dominio": "lavidaessilbar.blogspot.com", "web": "https://lavidaessilbar.blogspot.com/", "tipo": "blogger",
+      "feed": "https://lavidaessilbar.blogspot.com/feeds/posts/default?alt=json&max-results=60", "filtro": "packraft|kayak|rafting|piragua|aguas bravas|\\br[ií]os?\\b|rambla de la viuda|mijares", "excluye": "escalada|bici|brompton|penyagolosa|v[ií]a " },
+    { "id": "curro", "nombre": "Curro González", "blog": "Sobreescalada", "dominio": "sobreescalada.com", "web": "https://sobreescalada.com/", "tipo": "wordpress",
+      "feed": "https://sobreescalada.com/category/packraft/feed/" }
   ],
   "titulos": {
     "lavidaessilbar.blogspot.com/2014/07/lardeche-en-kayak.html": "L'Ardèche en kayak",

@@ -8,13 +8,13 @@ import { gradeColor, gradeClass } from './config.js';
 import { loadIndex, esc } from './data.js';
 import { countryList } from './places.js';
 import { companionPath, companionRoute, directoryResults } from './companion-directory.js';
-import { chroniclesHtml } from './cronicas.js';
+import { chroniclesHtml, latestHtml } from './cronicas.js';
 import { getMe, setMe, descentsOf } from './me.js';
 import { CATS, riverId } from './preferidos-modelo.js?v=1';
 
 const box = document.getElementById('cp');
 /** Top 5 de la ficha abierta y los nombres para pintarlo. */
-let chron = null, picks = {}, byTop = new Map(), riverNames = new Map(), tripNames = new Map();
+let chron = null, blogs = {}, picks = {}, byTop = new Map(), riverNames = new Map(), tripNames = new Map();
 const params = new URLSearchParams(location.search);
 const route = companionRoute(location.pathname);
 const profileHref = (id) => companionPath(id, route.lang);
@@ -69,6 +69,7 @@ async function main() {
   ]);
   // Top 5 de la ficha abierta (/participa/), si su dueño ha querido enseñarlo.
   const getJson = (u) => fetch(u, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  blogs = await getJson('/data/blogs.json') || {};
   chron = route.id ? await getJson('/data/cronicas.json') : null;
   picks = route.id ? (await getJson(`/api/preferidos/ficha/${encodeURIComponent(route.id)}`))?.picks || {} : {};
   byTop = new Map(index.map((s) => [s.id, s])); riverNames = new Map(index.map((s) => [riverId(s.r), s.r]));
@@ -142,10 +143,14 @@ function pickerTools(people, { compact = false } = {}) {
 function renderDirectory(people) {
   const tools = pickerTools(people);
   const socios = people.filter(isSocio).length;
+  // Alternando blogs, para que se vean todos aunque uno publique más.
+  const byBlog = people.map((p) => (blogs.latest || []).filter((x) => x.a === p.id));
+  const latest = byBlog.flatMap((l) => l.slice(0, 4).map((x, i) => [i, x])).sort((p, q) => p[0] - q[0]).map(([, x]) => x);
   const countries = new Set(people.flatMap((c) => c.countries || [])).size;
   const since = people.map((c) => c.first).filter(Boolean).sort()[0];
   box.innerHTML = `
     <dl class="cp-kpis cp-kpis-dir"><div><dt>Compañeros</dt><dd>${people.length}</dd></div><div><dt>Socios</dt><dd>${socios}</dd></div><div><dt>Países</dt><dd>${countries}</dd></div>${since ? `<div><dt>Remando desde</dt><dd>${since.slice(0, 4)}</dd></div>` : ''}</dl>
+    ${latest.length ? `<section class="cr-latest"><h2>Lo último de sus blogs</h2>${latestHtml(latest)}</section>` : ''}
     <div class="cp-directory">${tools.html}</div>
     ${ctaBlock()}`;
   tools.bind(box.querySelector('.cp-directory'));
@@ -216,7 +221,9 @@ function renderProfile(cur, people, cal, index) {
   const blog = chron?.authors?.find((a) => a.id === cur.id);
   const mine = (chron?.items || []).filter((c) => c.a === cur.id);
   const riversOf = (c) => [...new Set(c.secs.map((id) => byId.get(id)?.r).filter(Boolean))].join(', ');
-  const chronHTML = blog && mine.length ? `<section class="sect" id="cp-cronicas"><h2>Sus crónicas <small>${mine.length}</small></h2>${chroniclesHtml(mine, { max: 5, author: false, note: riversOf })}</section>` : '';
+  const chronHTML = blog && mine.length ? `<section class="sect" id="cp-cronicas"><h2>Sus crónicas <small>${mine.length}</small></h2>${chroniclesHtml(mine, { max: 6, author: false, thumbs: blogs.items, note: riversOf })}</section>` : '';
+  const last = (blogs.latest || []).filter((x) => x.a === cur.id && !mine.some((c) => c.url === x.url));
+  const lastHTML = last.length ? `<section class="sect" id="cp-blog"><h2>Lo último de su blog</h2>${latestHtml(last, { author: false })}</section>` : '';
   const jump = [chronHTML && ['cp-cronicas', 'Crónicas'], topCats.length && ['cp-top', 'Top 5'], hasLists && ['cp-listas', 'Listas'], ['cp-mapa', 'Mapa'], ['cp-calendar', 'Calendario'], ['cp-crono', 'Cronología'], ['cp-rios', 'Ríos'], mates.size && ['cp-mates', 'Compañeros'], ['cp-galeria', 'Galería']].filter(Boolean);
 
   box.innerHTML = `
@@ -241,6 +248,7 @@ function renderProfile(cur, people, cal, index) {
     ${hasCard ? '' : `<aside class="cp-nudge"><span aria-hidden="true">👋</span><p><b>¿Eres ${esc(fn)}?</b> Añade una presentación corta y tus redes (Instagram, Wikiloc, YouTube…) para que la gente que rema contigo te encuentre.</p><button type="button" class="btn cp-btn-main" data-wizard>Completar mi ficha</button></aside>`}
     ${hl.length ? `<section class="sect"><h2>Lo más destacado</h2><div class="cp-hl">${hl.map(([i, t, v, s]) => `<div class="cp-hl-item"><span class="cp-hl-ico" aria-hidden="true">${i}</span><span class="cp-hl-t">${t}</span><span class="cp-hl-v">${v}</span><span class="cp-hl-s">${s}</span></div>`).join('')}</div></section>` : ''}
     <nav class="cp-jump" aria-label="En esta ficha">${jump.map(([id, l]) => `<a href="#${id}">${l}</a>`).join('')}</nav>
+    ${lastHTML}
     ${chronHTML}
     ${topHTML}
     ${listsHTML}

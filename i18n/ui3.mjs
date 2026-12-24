@@ -1721,4 +1721,6 @@ export default [
   ["~Ver más crónicas ({n})", "See more trip reports ({n})", "Mostra més cròniques ({n})", "Voir plus de récits ({n})", "Vedi altri racconti ({n})"],
   ["~Todas sus entradas sobre «{x}»", "All their posts about “{x}”", "Totes les seves entrades sobre «{x}»", "Tous ses articles sur « {x} »", "Tutti i suoi articoli su «{x}»"],
   ["Leer su blog:", "Read their blog:", "Llegeix el seu blog:", "Lire son blog :", "Leggi il suo blog:"],
+  ["Lo último de sus blogs", "Latest from their blogs", "Les últimes entrades dels seus blogs", "Derniers articles de leurs blogs", "Le novità dai loro blog"],
+  ["Lo último de su blog", "Latest from their blog", "Les últimes entrades del seu blog", "Derniers articles de son blog", "Le novità dal suo blog"],
 ];
