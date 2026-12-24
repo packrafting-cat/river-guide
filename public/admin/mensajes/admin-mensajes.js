@@ -1,8 +1,8 @@
 // Escribir y programar los mensajes destacados de la web.
 import { api as request, can, gate } from '/admin/session.js?v=1';
-import { KINDS, LANGS, begun, quiet, safeUrl } from '/js/mensajes-modelo.js?v=2';
-import { card, entry } from '/js/mensajes.js?v=2';
-import { cropper } from './recorte.js?v=1';
+import { KINDS, LANGS, LIMITS, begun, bodyError, plain, quiet, safeUrl } from '/js/mensajes-modelo.js?v=3';
+import { card, entry } from '/js/mensajes.js?v=3';
+import { cropper } from './recorte.js?v=2';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -35,6 +35,8 @@ function state(m) {
   if (m.ends < today) return ['', `Terminó el ${day(m.ends)}: solo en la campana`];
   return ['live', `${m.mode === 'flotante' ? 'Flotando' : 'Solo en la campana'} hasta el ${day(m.ends)}`];
 }
+/** Se puede reactivar lo que está flotando. */
+const floating = (m) => m.mode === 'flotante' && state(m)[0] === 'live';
 const devices = (n) => (n === 1 ? '1 dispositivo' : `${n || 0} dispositivos`);
 /** Se puede enviar por push lo que ya se ve en la web y no se ha enviado del todo. Solo el responsable. */
 const pushable = (m) => can('push') && !quiet(m.kind) && !m.push?.done && state(m)[0] === 'live' && (m.push || audience[m.kind] > 0);
@@ -61,8 +63,8 @@ async function sendPush(m) {
 function render() {
   $('#list').innerHTML = messages.map((m) => {
     const [cls, text] = state(m), left = LANGS.filter((l) => !m.tr[l]?.title);
-    return `<article class="item ${cls}"><h2>${KINDS[m.kind][0]} ${esc(m.title)}</h2><p>${text}</p>${m.push ? `<p>${m.push.done ? 'Enviado' : 'Envío a medias'} por push a ${devices(m.push.sent)}</p>` : ''}${left.length ? `<p class="hint">Sin traducir: ${left.map((l) => NAMES[l].toLowerCase()).join(', ')}</p>` : ''}
-      <div class="acts"><button type="button" data-edit="${m.id}" aria-label="Editar ${esc(m.title)}">Editar</button>${pushable(m) ? `<button type="button" data-push="${m.id}"${busy ? ' disabled' : ''} aria-label="Enviar por push ${esc(m.title)}">${m.push ? 'Seguir el envío por push' : `Enviar por push a ${devices(audience[m.kind])}`}</button>` : ''}${m.status === 'published' ? `<button type="button" data-off="${m.id}" aria-label="${cls === 'soon' ? 'Cancelar la programación de' : 'Retirar'} ${esc(m.title)}">${cls === 'soon' ? 'Cancelar la programación' : 'Retirar de la web'}</button>` : ''}</div></article>`;
+    return `<article class="item ${cls}"><h2>${KINDS[m.kind][0]} ${esc(m.title)}</h2><p>${text}${m.rev ? ` · Reactivado ${m.rev === 1 ? '1 vez' : `${m.rev} veces`}` : ''}</p>${m.push ? `<p>${m.push.done ? 'Enviado' : 'Envío a medias'} por push a ${devices(m.push.sent)}</p>` : ''}${left.length ? `<p class="hint">Sin traducir: ${left.map((l) => NAMES[l].toLowerCase()).join(', ')}</p>` : ''}
+      <div class="acts"><button type="button" data-edit="${m.id}" aria-label="Editar ${esc(m.title)}">Editar</button>${pushable(m) ? `<button type="button" data-push="${m.id}"${busy ? ' disabled' : ''} aria-label="Enviar por push ${esc(m.title)}">${m.push ? 'Seguir el envío por push' : `Enviar por push a ${devices(audience[m.kind])}`}</button>` : ''}${floating(m) ? `<button type="button" data-again="${m.id}" aria-label="Volver a mostrar ${esc(m.title)}">Volver a mostrar a todos</button>` : ''}${m.status === 'published' ? `<button type="button" data-off="${m.id}" aria-label="${cls === 'soon' ? 'Cancelar la programación de' : 'Retirar'} ${esc(m.title)}">${cls === 'soon' ? 'Cancelar la programación' : 'Retirar de la web'}</button>` : ''}</div></article>`;
   }).join('') || '<p class="hint">Todavía no hay mensajes.</p>';
 }
 function data(status) {
@@ -77,6 +79,7 @@ function preview() {
   const why = !can('push') ? 'Solo lo puede enviar por push el responsable.' : quiet(m.kind) ? 'Las correcciones no se envían por push.' : editing?.push ? (editing.push.done ? 'Este mensaje ya se ha enviado por push.' : 'Este mensaje ya está saliendo por push.') : !n && !later ? `Nadie ha activado todavía las notificaciones de «${name}».` : '';
   f.push.disabled = !!why; if (why) f.push.checked = false;
   $('#pushbox small').textContent = why || `Llega solo a quien ha activado las notificaciones y ha marcado «${name}»: ahora, ${devices(n)}. ${later ? 'Sale a la hora programada, con unos minutos de margen, y puedes cancelarlo antes.' : 'Sale al publicarlo y no se puede deshacer.'} Sin marcar, el mensaje solo se ve en la web.`;
+  const wrong = bodyError(m.body); $('#count').textContent = wrong || `${plain(m.body).length} de ${LIMITS.text} caracteres, sin contar las direcciones.`; $('#count').classList.toggle('bad', !!wrong);
   f.mode.disabled = quiet(f.kind.value); if (f.mode.disabled) f.mode.value = 'lista';
   const pic = crop.preview(), shown = { ...m, title: m.title || 'Título del mensaje', url: safeUrl(m.url), date: m.starts || today, img: pic && { ...pic, alt: m.alt } };
   const li = entry(shown, false); li.firstChild.open = true;
@@ -102,7 +105,7 @@ async function load() {
 const fail = (e) => { $('#err').textContent = e.message; $('#err').hidden = false; $('#err').scrollIntoView({ block: 'nearest' }); };
 
 f.kind.innerHTML = Object.entries(KINDS).map(([k, [i, n]]) => `<option value="${k}">${i} ${n}</option>`).join('');
-$('#tr').innerHTML = LANGS.map((l) => `<fieldset lang="${l}"><legend lang="es">${NAMES[l]}</legend><label lang="es">Título<input lang="${l}" name="${l}-title" maxlength="80"></label><label lang="es">Texto<textarea lang="${l}" name="${l}-body" rows="3" maxlength="400"></textarea></label><label lang="es">Texto del botón<input lang="${l}" name="${l}-cta" maxlength="40"></label></fieldset>`).join('');
+$('#tr').innerHTML = LANGS.map((l) => `<fieldset lang="${l}"><legend lang="es">${NAMES[l]}</legend><label lang="es">Título<input lang="${l}" name="${l}-title" maxlength="80"></label><label lang="es">Texto<textarea lang="${l}" name="${l}-body" rows="3" maxlength="${LIMITS.body}"></textarea></label><label lang="es">Texto del botón<input lang="${l}" name="${l}-cta" maxlength="40"></label></fieldset>`).join('');
 const imgError = (t) => { $('#imgerr').textContent = t || ''; $('#imgerr').hidden = !t; };
 const crop = cropper($('#image'), () => preview());
 f.file.addEventListener('change', async () => {
@@ -130,8 +133,14 @@ $('#del').addEventListener('click', async () => {
   try { await api(`/${editing.id}`, 'DELETE'); close(); await load(); say('Mensaje borrado.'); } catch (e) { fail(e); }
 });
 $('#list').addEventListener('click', async (ev) => {
-  const e = ev.target.closest('[data-edit]'), o = ev.target.closest('[data-off]'), p = ev.target.closest('[data-push]');
+  const e = ev.target.closest('[data-edit]'), o = ev.target.closest('[data-off]'), p = ev.target.closest('[data-push]'), g = ev.target.closest('[data-again]');
   if (p) { const m = messages.find((x) => x.id === Number(p.dataset.push)); if (confirm(`¿Enviar «${m.title}» por push a ${devices(audience[m.kind])}? Sale al momento y no se puede deshacer.`)) sendPush(m); }
+  if (g) {
+    const m = messages.find((x) => x.id === Number(g.dataset.again));
+    if (!confirm(`¿Volver a mostrar «${m.title}» a todo el mundo, también a quien ya lo cerró? No se envía por push.`)) return;
+    g.disabled = true;
+    try { await api(`/${m.id}/reactivar`, 'POST', {}); await load(); say(`«${m.title}» volverá a flotar. Puede tardar cinco minutos en verse.`); } catch (x) { say(x.message, true); g.disabled = false; }
+  }
   if (e) open(messages.find((m) => m.id === Number(e.dataset.edit)));
   if (o) {
     const m = messages.find((x) => x.id === Number(o.dataset.off)); o.disabled = true;

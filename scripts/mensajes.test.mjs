@@ -10,7 +10,7 @@ import { notifyCommunityAccepted } from '../functions/_lib/community-notices.js'
 import { EMAIL_TABLES } from '../functions/_lib/emails.js';
 import { browserId, deleteAccount } from '../functions/_lib/accounts.js';
 import { cropRect } from '../public/admin/mensajes/recorte-modelo.js';
-import { begun, closed, inLang, plan, readSome, safeUrl } from '../public/js/mensajes-modelo.js';
+import { begun, bodyError, closed, inLang, plain, plan, readSome, rich, safeUrl } from '../public/js/mensajes-modelo.js';
 
 const M = (id, o = {}) => ({ id, kind: 'novedad', live: true, pop: true, ...o });
 const ago = (d) => new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);
@@ -72,6 +72,33 @@ test('las correcciones solo salen en la lista, y lo de hace más de un año ya n
   assert.equal((await go('', 'POST', msg({ kind: 'correccion' }))).message.mode, 'lista');
   await go('', 'POST', msg({ title: 'Vieja', starts: '2020-01-01', ends: '2020-02-01' }));
   assert.equal((await go('', 'GET', null, '')).messages.length, 1); assert.equal((await go('admin')).messages.length, 2);
+});
+test('enlaces en el texto: solo los seguros; el resto se queda como texto', () => {
+  const t = '🛶 [Añadir](/proponer/?descenso)\n[Mal](javascript:x) y [blog](https://a.es/b)';
+  assert.deepEqual(rich(t), [{ text: '🛶 ' }, { text: 'Añadir', url: '/proponer/?descenso' }, { text: '\n[Mal](javascript:x) y ' }, { text: 'blog', url: 'https://a.es/b' }]);
+  assert.equal(plain('Ve a [Participa](/participa/)!'), 'Ve a Participa!');
+  assert.ok(bodyError(t)); assert.ok(bodyError('[a] (/x/)')); assert.ok(bodyError('x'.repeat(401)));
+  assert.equal(bodyError(`${'x'.repeat(399)}[y](/${'z'.repeat(200)}/)`), ''); assert.equal(bodyError(undefined), '');
+});
+test('reactivar: vuelve a flotar una vez, también para quien ya lo cerró', () => {
+  const list = [M(5), M(4)], shut = closed(list, plan(list, { r: [4], f: [] }).state, 5), again = [M(5, { rev: 1 }), M(4)];
+  const p = plan(again, shut); assert.deepEqual([p.show.id, p.back, p.unread], [5, [5], [5]]);
+  const after = plan(again, readSome(closed(again, p.state, 5), [])); assert.deepEqual([after.show, after.back, after.unread], [null, [], []]);
+  assert.equal(plan([M(5, { rev: 2 }), M(4)], after.state).show.id, 5);
+  assert.deepEqual(plan(again, plan(again, null).state).back, []); // primera visita: no cuenta como reactivado
+});
+test('reactivar en la API: pide permiso, solo lo que flota, y olvida lo leído en las cuentas', async () => {
+  const { msgs, device } = await world(), token = TOKEN;
+  await msgs('', msg({ body: 'Mira [esto](/reto/)' }), { token }); await msgs('', msg({ mode: 'lista' }), { token });
+  const ana = await device('ana', 'a1');
+  await msgs('leidos', { ids: [1, 2] }, { cookie: ana });
+  assert.ok((await msgs('1/reactivar', {})).s >= 401); assert.ok((await msgs('1/reactivar', {}, { cookie: ana })).s >= 401);
+  assert.deepEqual([(await msgs('2/reactivar', {}, { token })).s, (await msgs('9/reactivar', {}, { token })).s], [400, 404]);
+  assert.equal((await msgs('1/reactivar', {}, { token })).message.rev, 1);
+  assert.deepEqual((await msgs('mios', {}, { cookie: ana })).read, [2]);
+  const { messages } = await msgs(''); assert.deepEqual(messages.map((m) => m.rev), [undefined, 1]);
+  await msgs('1', msg({ title: 'Otro' }), { token, method: 'PUT' }); assert.equal((await msgs('')).messages[1].rev, 1); // editar no lo cambia
+  assert.equal((await msgs('', msg({ body: '[x](javascript:1)' }), { token })).s, 400);
 });
 test('abrir una descuenta solo esa', () => {
   const list = [M(3), M(2), M(1)];
