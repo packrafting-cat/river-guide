@@ -550,7 +550,8 @@ async function levels(db, env, request) {
       const j = judge(last, r ? [{ src: 'Rivermap', on: r[0], min: r[1], gmin: r[2], gmax: r[3], max: r[4] }] : []);
       if (!j) continue;
       const x = { l: !j.level ? 'norange' : j.level === 'in' ? 'good' : j.level, on: j.on, v: j.v, t: j.t };
-      if (tramos[id] && tramos[id].l !== 'stale') continue;
+      // Su medidor manda si es el único con rango: el nuestro solo daría «sin rango».
+      if (tramos[id] && tramos[id].l !== 'stale' && !(tramos[id].l === 'norange' && j.level && now - j.t <= FRESH)) continue;
       if (now - j.t <= FRESH) tramos[id] = x; else old.set(id, { ...x, l: 'stale' });
     }
   }

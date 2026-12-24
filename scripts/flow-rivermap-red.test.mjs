@@ -47,6 +47,11 @@ test('primero la lista, después las lecturas; una consulta trae todas y los niv
   assert.equal(w.calls.length, 3); assert.match(w.calls[2], /from=90$/);
   w.now += 7 * HOUR; assert.equal((await w.get('levels')).tramos['rm-1'].l, 'stale');
 });
+test('en el mapa, el medidor de RiverMap con rango manda sobre una lectura nuestra sin rango', async (t) => {
+  const w = world(t); GAUGES[U(1)].esera = ['q', 5, 6, 8, 12]; t.after(() => { delete GAUGES[U(1)].esera; });
+  await w.get('rivermap'); await w.get('rivermap');
+  assert.equal((await w.get('levels')).tramos.esera.l, 'vhigh');
+});
 test('la ficha dice de quién es el dato y con qué licencia; un medidor ajeno no se sirve', async (t) => {
   const w = world(t);
   assert.ok((await w.get(`rivermap/${U(1)}`)).error); // aún no se sabe de quién es

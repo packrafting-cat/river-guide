@@ -162,7 +162,8 @@ export function applyRiverMapStation(s) {
   if (id && s.kind === 'river') (s.flow ||= {}).stations = [{ src: 'rivermap', id, api: true, name: 'Medidor de RiverMap', label: null, url: `https://graph.rivermap.org/calibration/${id}` }];
 }
 /**
- * Tramos nuestros que están en RiverMap: su medidor se añade el último, así que cuenta si los de la hoja no dan lectura. Su rango es
+ * Tramos nuestros que están en RiverMap: su medidor se añade el último, así que cuenta si los de la hoja no dan lectura; va el primero
+ * si el rango solo vale en él (`rangeGauge`, scripts/range-gauge.mjs). Su rango es
  * solo el de RiverMap. gaugeOf(id de RiverMap) → { station, indirect }. Se recalcula también al reutilizar fichas de disco.
  */
 export function applyOwnRiverMap(sections, gaugeOf) {
@@ -176,7 +177,7 @@ export function applyOwnRiverMap(sections, gaugeOf) {
     if (!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id)) continue;
     const eb = Object.keys(EBRO_UUID).find((k) => EBRO_UUID[k] === id);
     if (eb && s.flow?.stations?.some((x) => x.src === 'saih-ebro' && x.id === eb)) continue; // ya es la de la hoja
-    ((s.flow ||= {}).stations ||= stationsForFlow(s.flow)).push({ src: 'rivermap', id, api: true, name: g.indirect ? 'Medidor de RiverMap (indirecto: lejos del tramo o en otro río)' : 'Medidor de RiverMap', label: null, url: `https://graph.rivermap.org/calibration/${id}` });
+    ((s.flow ||= {}).stations ||= stationsForFlow(s.flow))[s.flow.rangeGauge === 'rivermap' ? 'unshift' : 'push']({ src: 'rivermap', id, api: true, name: g.indirect ? 'Medidor de RiverMap (indirecto: lejos del tramo o en otro río)' : 'Medidor de RiverMap', label: null, url: `https://graph.rivermap.org/calibration/${id}` });
   }
 }
 /** /data/rivermap-medidores.json: { <UUID>: { <tramo>: [magnitud, mín, ideal mín, ideal máx, máx] | null } }. */
@@ -236,7 +237,8 @@ export function flowAlertList(sections) {
     const main = (s.flow?.stations || []).find((st) => st.id && st.src !== 'rivermap' && (st.api || (st.src === 'saih-ebro' && hasEbro(st.id))));
     const stations = main ? [`${main.src}:${main.id}`] : [];
     // SAIH Ebro: solo los rangos que son de esta estación (igual que rangesFor en public/js/flow-live.js).
-    const mine = (r) => main?.src !== 'saih-ebro' || (fromSheet(r) && s.flow.stations[0].id === main.id) || (r.src === 'Rivermap' && s.flow.rangeStation === stations[0]);
+    // Un rango que solo vale en el medidor de RiverMap no se juzga con el nuestro.
+    const mine = (r) => !(r.src === 'Rivermap' && s.flow.rangeGauge === 'rivermap') && (main?.src !== 'saih-ebro' || (fromSheet(r) && s.flow.stations[0].id === main.id) || (r.src === 'Rivermap' && s.flow.rangeStation === stations[0]));
     const ranges = (s.flow?.ranges || []).filter(mine).map(({ src, on, min, gmin, gmax, max }) => ({ src, on, min, gmin, gmax, max }));
     if (!stations.length || !ranges.length) continue;
     out.push({ id: s.id, river: s.river, section: s.section || null, grade: s.grade || null, url: s.page || `/?t=${encodeURIComponent(s.id)}`, stations, ranges });
