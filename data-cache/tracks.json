@@ -92,12 +92,26 @@
   "matched": true,
   "at": "2026-12-24T12:19:09.102Z"
  },
+ "alagon-s6-arroyo-las-monjas-el-batan": {
+  "key": "6d2ddc2fbffa",
+  "status": "ok",
+  "km": 8.29,
+  "matched": true,
+  "at": "2026-12-24T13:19:55.620Z"
+ },
  "alagon-s7-el-batan-rincon-del-obispo": {
   "key": "8bdf97da7c6d",
   "status": "ok",
   "km": 10.8,
   "matched": true,
   "at": "2026-12-24T12:20:46.319Z"
+ },
+ "alagon-s8-rincon-del-obispo-coria": {
+  "key": "8686a81dd1a5",
+  "status": "ok",
+  "km": 8.77,
+  "matched": true,
+  "at": "2026-12-24T13:20:01.589Z"
  },
  "alaknanda-ganges-dia-1-wet-ganges-expedition-india": {
   "key": "e03cf689bfed",
@@ -322,6 +336,13 @@
   "matched": true,
   "at": "2026-12-24T12:24:09.992Z"
  },
+ "almonte-s5-aldea-del-obispo-molino-de-monroy": {
+  "key": "9a6bbd4718ec",
+  "status": "ok",
+  "km": 30.6,
+  "matched": true,
+  "at": "2026-12-24T13:20:07.719Z"
+ },
  "aoos-middle-aoos-de-palioseli-a-konitsa": {
   "key": "61671db6f78e",
   "status": "ok",
@@ -450,6 +471,13 @@
   "km": 4.4,
   "matched": true,
   "at": "2026-12-24T09:34:18.770Z"
+ },
+ "arenal-s2-arenas-de-san-pedro-rio-tietar": {
+  "key": "000ecef8a67c",
+  "status": "ok",
+  "km": 12.69,
+  "matched": true,
+  "at": "2026-12-24T13:20:13.566Z"
  },
  "arnego-2-ultimos-tramos-clasico-y-bajo-arnego": {
   "key": "b2d2f1dcdb76",
@@ -612,22 +640,43 @@
   "key": "462536dc1faf",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-24T10:14:25.660Z"
+  "tries": 2,
+  "at": "2026-12-24T13:12:18.926Z"
  },
  "bombana-alto": {
   "key": "0244975906d7",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-24T10:37:31.271Z"
+  "tries": 2,
+  "at": "2026-12-24T13:13:15.663Z"
  },
  "bombana-bajo": {
   "key": "1ac47d8a4935",
   "status": "fail",
   "error": "el embarque está a 1.3 km del río",
-  "tries": 1,
-  "at": "2026-12-24T10:38:17.365Z"
+  "tries": 2,
+  "at": "2026-12-24T13:13:21.217Z"
+ },
+ "bornova-s2-pradena-de-atienza-la-constante": {
+  "key": "55fa3eb7c897",
+  "status": "ok",
+  "km": 9.36,
+  "matched": true,
+  "at": "2026-12-24T13:20:19.532Z"
+ },
+ "bornova-s3-la-constante-mina-santa-teresa": {
+  "key": "a023d7747a2d",
+  "status": "ok",
+  "km": 9.14,
+  "matched": true,
+  "at": "2026-12-24T13:20:25.520Z"
+ },
+ "bornova-s4-presa-de-alcorlo-rio-henares": {
+  "key": "18e653a8b409",
+  "status": "ok",
+  "km": 14.39,
+  "matched": true,
+  "at": "2026-12-24T13:20:31.359Z"
  },
  "bregava-de-do-a-stolac": {
   "key": "5548f4cfdf39",
@@ -861,7 +910,7 @@
   "status": "fail",
   "error": "sin camino por el cauce",
   "tries": 2,
-  "at": "2026-12-24T13:03:39.146Z"
+  "at": "2026-12-24T13:16:32.632Z"
  },
  "chiquito-chiapas-villa-del-rio-rio-negro-pueblo-viejo": {
   "key": "b0ec8b1c6ba0",
@@ -1126,6 +1175,20 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:17:56.641Z"
+ },
+ "cuerpo-de-hombre-s1-la-calzada-de-bejar-montemayor-del-rio": {
+  "key": "d85a8032b8b3",
+  "status": "ok",
+  "km": 10.08,
+  "matched": true,
+  "at": "2026-12-24T13:20:37.203Z"
+ },
+ "cuerpo-de-hombre-s2-montemayor-del-rio-valdelageve": {
+  "key": "4829d61dab4e",
+  "status": "ok",
+  "km": 8.45,
+  "matched": true,
+  "at": "2026-12-24T13:20:42.896Z"
  },
  "cuerpo-de-hombre-valdelageve-alagon": {
   "key": "47d047d21976",
@@ -1564,6 +1627,27 @@
   "km": 12.66,
   "matched": true,
   "at": "2026-12-22T21:38:38.643Z"
+ },
+ "escabas-s2-lagunillos-molino-de-poyatos": {
+  "key": "764f59bc4a6a",
+  "status": "ok",
+  "km": 11.58,
+  "matched": true,
+  "at": "2026-12-24T13:20:49.087Z"
+ },
+ "escabas-s3-molino-de-poyatos-la-sernilla": {
+  "key": "9cbf5934dac5",
+  "status": "ok",
+  "km": 12.19,
+  "matched": true,
+  "at": "2026-12-24T13:21:37.549Z"
+ },
+ "escabas-s4-la-sernilla-canamares": {
+  "key": "5a5c19829825",
+  "status": "ok",
+  "km": 9.15,
+  "matched": true,
+  "at": "2026-12-24T13:21:43.692Z"
  },
  "escalon-amatan-cerro-blanco": {
   "key": "ba98bff94e26",
@@ -2093,7 +2177,7 @@
   "status": "fail",
   "error": "sin camino por el cauce",
   "tries": 2,
-  "at": "2026-12-24T13:04:28.184Z"
+  "at": "2026-12-24T13:16:38.045Z"
  },
  "huehuetan-alto-puente-alemania": {
   "key": "5bb91815b081",
@@ -2268,7 +2352,7 @@
   "status": "ok",
   "km": 23.12,
   "matched": false,
-  "at": "2026-12-24T13:04:39.728Z"
+  "at": "2026-12-24T13:17:41.501Z"
  },
  "jatate-cabecera-puente-petulton-balneario-jatate": {
   "key": "3cc3e1b65b4d",
@@ -3335,7 +3419,7 @@
   "status": "fail",
   "error": "sin camino por el cauce",
   "tries": 1,
-  "at": "2026-12-24T13:04:33.797Z"
+  "at": "2026-12-24T13:16:43.735Z"
  },
  "nueva-palestina-principal-nueva-palestina-carretera-el-cacao": {
   "key": "f956cb88a746",
@@ -3739,7 +3823,7 @@
   "status": "fail",
   "error": "sin camino por el cauce",
   "tries": 2,
-  "at": "2026-12-24T12:58:51.526Z"
+  "at": "2026-12-24T13:13:10.237Z"
  },
  "sana": {
   "key": "d12a49e49304",
@@ -3913,7 +3997,7 @@
   "status": "ok",
   "km": 9.66,
   "matched": true,
-  "at": "2026-12-24T12:56:04.510Z"
+  "at": "2026-12-24T13:12:07.397Z"
  },
  "sella-descenso-internacional-del-sella": {
   "key": "4154570cf3d5",
@@ -3923,19 +4007,12 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:14:31.881Z"
  },
- "sella-los-beyos-arrudo": {
-  "key": "203a6aa393a3",
-  "status": "ok",
-  "km": 9.15,
-  "matched": true,
-  "at": "2026-12-24T12:55:58.725Z"
- },
  "sella-los-estayos-cangas-de-onis": {
   "key": "7bb2ea9b11bc",
   "status": "ok",
   "km": 7.18,
   "matched": true,
-  "at": "2026-12-24T12:57:13.355Z"
+  "at": "2026-12-24T13:12:13.229Z"
  },
  "senia-tramo-final-puente-nacional-a-sol-de-riu": {
   "key": "39ed3a6f7c29",
