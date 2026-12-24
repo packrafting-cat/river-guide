@@ -15,7 +15,7 @@ function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.
 function css() {
   return new Promise((done) => {
     if (document.querySelector('link[data-mensajes]')) return done();
-    const l = el('link'); l.rel = 'stylesheet'; l.href = '/css/mensajes.css?v=4'; l.dataset.mensajes = ''; l.onload = l.onerror = done;
+    const l = el('link'); l.rel = 'stylesheet'; l.href = '/css/mensajes.css?v=5'; l.dataset.mensajes = ''; l.onload = l.onerror = done;
     document.head.append(l);
   });
 }
@@ -58,6 +58,19 @@ export function card(m, { more = 0, onClose = () => {}, onList = () => {} } = {}
   list.hidden = !more;
   acts.append(list); c.append(acts);
   for (const x of c.querySelectorAll('a')) x.addEventListener('click', onClose);
+  return c;
+}
+/** El flotante al entrar: una línea con el título y «Leer más», que lo abre entero. Sin texto ni imagen que ampliar, su enlace. «Importante» sale entero. */
+export function strip(m, { onClose = () => {}, onOpen = () => {} } = {}) {
+  if (m.kind === 'importante') return null;
+  const c = el('section', `mz-card mz-strip mz-${m.kind}`), x = el('button', 'mz-x', '×'), [icon, name] = KINDS[m.kind] || KINDS.novedad, i = el('span', 'mz-ico', icon);
+  c.setAttribute('aria-label', 'Mensaje destacado');
+  i.setAttribute('role', 'img'); i.setAttribute('aria-label', name); i.title = name;
+  x.type = 'button'; x.setAttribute('aria-label', 'Cerrar'); x.onclick = onClose;
+  c.append(i, el('h2', '', m.title));
+  if (m.body || m.img) { const b = el('button', 'mz-list', 'Leer más'); b.type = 'button'; b.onclick = onOpen; c.append(b); }
+  else { const a = link(m); if (a) { a.className = 'mz-list'; a.addEventListener('click', onClose); c.append(a); } }
+  c.append(x);
   return c;
 }
 /** En el móvil el texto se corta a tres líneas: si no cabe, «Leer más» abre la lista. */
@@ -108,7 +121,7 @@ function corner({ all, fresh, onRead }) {
     c.append(x, h, ul); show(c, id ? `[data-id="${id}"]` : '.mz-x');
   };
   b.onclick = () => { const l = all(); if (l.length === 1) read(l[0]); else history(); };
-  return { sync, hide: () => { if (view) show(null); } };
+  return { sync, read, hide: () => { if (view) show(null); } };
 }
 
 const cid = () => { try { return JSON.parse(localStorage.getItem('rg-cid')) || ''; } catch { return ''; } };
@@ -284,7 +297,8 @@ export async function initMensajes() {
   setTimeout(() => {
     // Puede haberse leído mientras tanto, aquí o en otra pestaña.
     if ((load()?.r || []).includes(m.id) || document.querySelector('.mz-panel')) { spot.sync(false); return; }
-    box = card(m, { more: pending().length - 1, onClose: () => { hide(); keep(closed(list, load() || now.state, m.id)); share([m.id]); }, onList: () => { hide(); keep(closed(list, load() || now.state)); openList(m.id); } });
+    const onClose = () => { hide(); keep(closed(list, load() || now.state, m.id)); share([m.id]); };
+    box = strip(m, { onClose, onOpen: () => { hide(); keep(closed(list, load() || now.state)); spot.read(m); } }) || card(m, { more: pending().length - 1, onClose, onList: () => { hide(); keep(closed(list, load() || now.state)); openList(m.id); } });
     document.body.append(box); fit(box);
   }, 1200);
 }

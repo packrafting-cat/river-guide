@@ -74,6 +74,16 @@
         "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 2,3 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
       }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "a9ae8e82-9716-5793-9cfd-b6d6f590d77d",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/a9ae8e82-9716-5793-9cfd-b6d6f590d77d"
+      }
     ]
   },
   "profileRef": null,

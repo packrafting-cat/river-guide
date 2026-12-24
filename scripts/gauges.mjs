@@ -154,6 +154,23 @@ export function applyRiverMapGauge(s, g) {
   (s.flow ||= {}).references = [{ ...src, url: g.url, label: g.label || null, note: g.note, ...(g.direct ? { direct: true } : { unconfirmed: true }) }];
 }
 
+/** El medidor para el que RiverMap dio el rango: con él sí hay nivel y colores (functions/_lib/flow-rivermap-red.js). Va delante de la referencia. */
+export function applyRiverMapStation(s) {
+  const id = s.links?.rivermapGauge?.match(/calibration\/([0-9a-f-]{36})/)?.[1];
+  if (id && s.kind === 'river') (s.flow ||= {}).stations = [{ src: 'rivermap', id, api: true, name: 'Medidor de RiverMap', label: null, url: `https://graph.rivermap.org/calibration/${id}` }];
+}
+/** /data/rivermap-medidores.json: { <UUID>: { <tramo>: [magnitud, mín, ideal mín, ideal máx, máx] | null } }. */
+export function riverMapGaugeMap(imported) {
+  const out = {};
+  for (const s of [...imported].sort((a, b) => a.id.localeCompare(b.id))) {
+    const st = s.flow?.stations?.find((x) => x.src === 'rivermap');
+    if (!st) continue;
+    const r = s.flow.ranges?.find((x) => x.src === 'Rivermap');
+    (out[st.id] ||= {})[s.id] = r ? [r.on, r.min, r.gmin, r.gmax, r.max].map((v) => v ?? null) : null;
+  }
+  return out;
+}
+
 /** Lista de estaciones con API para el recolector de caudales (/data/flow-stations.json). */
 export function flowStationList(sections, imported = []) {
   const map = new Map();

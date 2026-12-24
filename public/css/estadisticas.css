@@ -2,6 +2,8 @@
 .stats.stats5 { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 900px; }
 @media (max-width: 720px) { .stats.stats5 { grid-template-columns: repeat(2, 1fr); } }
 .hero-index .me-tabs { margin-top: 18px; }
+/* Mientras llegan los datos se guarda una pantalla de alto: lo de abajo no se ve bajar de golpe. */
+:is(#st-out, #cal-out):has(> .loading), #cal-months:empty { min-height: 100vh; }
 
 .day.vis, .cal-legend .vis { background: #fff; box-shadow: inset 0 0 0 2px #9fb8c4; }
 button.day.vis { color: #5b7380; }

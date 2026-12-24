@@ -56,10 +56,18 @@
   "videos": null,
   "links": {},
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 56.48,
+    "matched": false
+  },
   "page": "/rios/santo-domingo/canones-bajos/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 18,
+    "max": 25,
+    "text": "18–25 h (varias jornadas)",
+    "basis": "distancia y dificultad"
+  }
 }

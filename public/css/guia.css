@@ -48,14 +48,8 @@
 .country-rm + ul { border-top: 1px solid var(--line); }
 .hero-guide .lead a { color: inherit; }
 .stats dd small { display: block; font-size: 12px; font-weight: 500; color: #c9d9e1; }
-/* Silueta de una cifra que aún no ha llegado: es texto transparente, así que ocupa lo mismo que el dato y nada salta.
-   Late tres veces (menos de 5 s) mientras la caja tiene aria-busy; si la carga falla, se queda quieta y más tenue. */
-.sk { background: rgba(255,255,255,.22); color: transparent; user-select: none; clip-path: inset(14% 0 round 5px); }
-:not([aria-busy]) > div > dd .sk { background: rgba(255,255,255,.1); }
-@media (prefers-reduced-motion: no-preference) { [aria-busy] .sk { animation: sk 1.6s ease-in-out 3; } }
-@keyframes sk { 50% { opacity: .45; } }
-.stats-error { margin: 10px 0 0; font-size: 14px; color: #d6e6ee; }
-.stats-error button { min-height: 44px; padding: 0 6px; border: 0; background: none; color: #fff; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.stats-error { margin: 10px 0 0; font-size: 14px; }
+.stats-error button { min-height: 44px; padding: 0 6px; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
 .rm-credit { margin-top: 14px; font-size: 13px; color: var(--muted); }
 .country ul { list-style: none; margin: 0; padding: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
 .country li a { display: inline-block; font-size: 13px; padding: 5px 10px; border-radius: 999px; background: var(--bg); color: var(--ink); text-decoration: none; }

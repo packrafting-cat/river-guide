@@ -46,6 +46,8 @@ jobs:
         run: |
           # Hasta que no quede ninguna atrasada (tope de 60 tandas y 8 minutos). Primero las de la
           # hoja; con «importados», también las de los tramos de RiverMap, cada unas 3 h.
+          # Medidores de los tramos de RiverMap: una consulta para todos (la primera, si toca, renueva la lista de estaciones).
+          for i in 1 2; do curl -fsS --max-time 60 "$SITE/api/flow/rivermap" || true; echo; done
           fin=$((SECONDS + 480))
           for i in $(seq 1 60); do
             [ "$SECONDS" -lt "$fin" ] || { echo "Tope de tiempo"; break; }

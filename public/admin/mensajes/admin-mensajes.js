@@ -1,7 +1,7 @@
 // Escribir y programar los mensajes destacados de la web.
 import { api as request, can, gate } from '/admin/session.js?v=1';
 import { KINDS, LANGS, LIMITS, begun, bodyError, plain, quiet, safeUrl } from '/js/mensajes-modelo.js?v=4';
-import { card, entry } from '/js/mensajes.js?v=4';
+import { card, entry, strip } from '/js/mensajes.js?v=5';
 import { cropper } from './recorte.js?v=2';
 import { NETS } from './redes-modelo.js?v=1';
 import { openNets } from './redes.js?v=3';
@@ -89,7 +89,7 @@ function preview() {
   f.mode.disabled = quiet(f.kind.value); if (f.mode.disabled) f.mode.value = 'lista';
   const pic = crop.preview(), shown = { ...m, title: m.title || 'Título del mensaje', url: safeUrl(m.url), date: m.starts || today, img: pic && { ...pic, alt: m.alt } };
   const li = entry(shown, false); li.firstChild.open = true;
-  $('#preview').replaceChildren(quiet(m.kind) || f.mode.value === 'lista' ? Object.assign(document.createElement('p'), { textContent: 'Este mensaje no flota: solo sale en la campana.' }) : card(shown));
+  $('#preview').replaceChildren(quiet(m.kind) || f.mode.value === 'lista' ? Object.assign(document.createElement('p'), { textContent: 'Este mensaje no flota: solo sale en la campana.' }) : '', ...(quiet(m.kind) || f.mode.value === 'lista' ? [] : [strip(shown), card(shown)].filter(Boolean)));
   $('#inbell').replaceChildren(li);
 }
 function open(m) {

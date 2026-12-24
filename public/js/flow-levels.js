@@ -19,7 +19,8 @@ const BY_ID = new Map(FLOW_LEVELS.map((l) => [l.id, l]));
 
 let data = null;      // { tramos: { id: { l, on, v, t } }, late }
 let loading = null;
-const fetchLevels = () => fetch('/api/flow/levels').then((r) => (r.ok ? r.json() : null)).then((d) => (d?.tramos ? d : null)).catch(() => null);
+let bust = ''; // tras leer los medidores de RiverMap, para no repetir la respuesta guardada
+const fetchLevels = () => fetch(`/api/flow/levels${bust}`).then((r) => (r.ok ? r.json() : null)).then((d) => (d?.tramos ? d : null)).catch(() => null);
 
 export const flowReady = () => !!data;
 /** Nivel de un tramo del índice: { l, on, v, t }, o null si no es un río. */
@@ -37,10 +38,23 @@ export function ensureLevels(onChange) {
   loading ||= (async () => {
     data = await fetchLevels();
     if (!data) { loading = null; return false; }
+    if (data.lateRm) riverMap(onChange);
     catchUp(onChange);
     return true;
   })();
   return loading;
+}
+/** Medidores de los tramos de RiverMap: una consulta los trae todos (la primera vez hace falta otra, la de la lista de estaciones). */
+async function riverMap(onChange) {
+  for (let i = 0; i < 2; i++) {
+    const r = await fetch('/api/flow/rivermap').then((x) => x.json()).catch(() => null);
+    if (!r?.ok) return;
+    if (r.more) continue;
+    bust = `?rm=${Date.now()}`;
+    const d = await fetchLevels();
+    if (d) { data = d; onChange(); }
+    return;
+  }
 }
 async function catchUp(onChange) {
   let late = data.late || 0;

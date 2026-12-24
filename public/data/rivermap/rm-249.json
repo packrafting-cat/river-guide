@@ -52,7 +52,17 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": "cm"
+    "units": "cm",
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "77c00be6-716a-4426-836e-85c3023ca828",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/77c00be6-716a-4426-836e-85c3023ca828"
+      }
+    ]
   },
   "profileRef": null,
   "image": null,

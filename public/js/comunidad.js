@@ -55,7 +55,7 @@ export function communityStats() {
 }
 
 /** 54 · ¿Se puede vigilar el caudal de este tramo? (estación con datos en tiempo real y rango de navegación) */
-export const flowWatchable = (d) => (!d.kind || d.kind === 'river') && !!d.flow?.ranges?.length && !!d.flow?.stations?.some((st) => st.api);
+export const flowWatchable = (d) => (!d.kind || d.kind === 'river') && !!d.flow?.ranges?.length && !!d.flow?.stations?.some((st) => st.api && st.src !== 'rivermap') /* los avisos no leen los medidores de RiverMap */;
 
 const starsTxt = (n) => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n));
 const published = (d) => d.blogState === 'published';
