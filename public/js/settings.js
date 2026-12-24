@@ -5,7 +5,6 @@ export const DEFAULTS = {
   base: 'osm', // id de fondos.js · callejero y solo caudal de entrada: prueba de Sergi, 24/12/2026 (antes, topo con puntos y trazados)
   fade: 100, // intensidad del mapa de fondo, de 20 a 100
   layers: ['caudales'], // puntos, trazados, caudales, vueltas
-  rivermap: true, // ver también los tramos importados de RiverMap
   view: 'default', // default | last | location | place
   place: { pais: '', region: '' },
   maxGrade: 0, // 0 = sin límite; 4 = ocultar V o más; 3 = ocultar IV o más

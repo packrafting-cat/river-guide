@@ -15,7 +15,9 @@ export const FLOW_LEVELS = [
   { id: 'stale', color: '#000000', label: 'Lectura antigua', title: 'Tiene estación, pero sin lecturas en las últimas 6 horas' },
   { id: 'none', color: '#000000', label: 'Sin datos', title: 'Sin información de caudal en tiempo real' },
 ];
-const BY_ID = new Map(FLOW_LEVELS.map((l) => [l.id, l]));
+/** Mar y lagos: no tienen caudal, pero salen en la capa con su propio color. No es un nivel: no está en el filtro. */
+export const WATER = { id: 'water', color: '#a43dff', label: 'Mar y lagos', title: 'Travesía por mar, lago o embalse: no depende del caudal' };
+const BY_ID = new Map([...FLOW_LEVELS, WATER].map((l) => [l.id, l]));
 
 let data = null;      // { tramos: { id: { l, on, v, t } }, late }
 let loading = null;
@@ -28,6 +30,8 @@ export function flowOf(s) {
   if (s.t !== 'river') return null;
   return data?.tramos[s.id] || { l: 'none' };
 }
+/** Con qué se pinta un tramo en la capa: su nivel de caudal o, si no es un río, «water». */
+export const paintOf = (s) => flowOf(s)?.l || 'water';
 export const flowInfo = (l) => BY_ID.get(l) || BY_ID.get('none');
 
 /**
