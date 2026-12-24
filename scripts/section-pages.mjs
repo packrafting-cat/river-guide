@@ -231,6 +231,10 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
   const key = facts.filter(([k]) => ['Dificultad', 'Distancia', 'Duración'].includes(k));
   const factsHtml = (list) => list.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
   const f = s.flow || {};
+  // El rango de RiverMap puede ser de otra estación que la de la hoja (range-gauge.mjs la pone la primera): se nombra la que da el caudal.
+  const first = f.stations?.[0];
+  const moved = !!f.gauge && !!f.station?.id && !!first?.id && `${first.src}:${first.id}` !== `${f.station.src}:${f.station.id}`;
+  const gauge = moved ? { name: first.label || first.name, url: first.url } : { name: f.gauge, url: f.gaugeUrl };
   const live = (f.stations || []).length > 0 || (f.references || []).length > 0 || !!f.gaugeUrl || !!s.links?.rivermap;
   const hasFlow = f.min || f.good || f.max || f.gauge || live;
   const draft = s.blogState === 'draft';
@@ -365,8 +369,8 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
 
       <div class="tr-full">
       ${hasFlow ? `<section id="caudal" class="tr-block"><h2>Caudal</h2>
-        ${f.min || f.good || f.max ? `<div class="flow">${f.min ? `<span><small>Mín.</small>${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small>${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small>${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div><p class="note">${f.references?.length ? `Rangos del medidor ${s.rivermap ? "que usa RiverMap" : "propio"}${f.gauge ? " (" + esc(f.gauge) + ")" : ""}; no aplicables a ${s.rivermap ? "la estación oficial de esta ficha" : "las estaciones orientativas"}.` : (s.rivermap ? "Rango orientativo de RiverMap." : s.dataSource === "sup-embalses-rios" ? "Rango orientativo del libro «Rutas SUP en embalses y ríos»." : s.dataSource === "al-sur-del-pirineo" ? "Rango orientativo del libro «Al sur del Pirineo»." : "Rango orientativo de Packrafting.cat.")}</p>` : ''}
-        ${f.gauge ? `<p>Medidor: ${f.gaugeUrl ? `<a href="${esc(f.gaugeUrl)}" target="_blank" rel="noopener">${esc(f.gauge)} ↗</a>` : esc(f.gauge)}</p>` : ''}
+        ${f.min || f.good || f.max ? `<div class="flow">${f.min ? `<span><small>Mín.</small>${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small>${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small>${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div><p class="note">${f.references?.length ? `Rangos del medidor ${s.rivermap ? "que usa RiverMap" : "propio"}${f.gauge ? " (" + esc(f.gauge) + ")" : ""}; no aplicables a ${s.rivermap ? "la estación oficial de esta ficha" : "las estaciones orientativas"}.` : (s.rivermap || moved ? "Rango orientativo de RiverMap.": s.dataSource === "sup-embalses-rios" ? "Rango orientativo del libro «Rutas SUP en embalses y ríos»." : s.dataSource === "al-sur-del-pirineo" ? "Rango orientativo del libro «Al sur del Pirineo»." : "Rango orientativo de Packrafting.cat.")}</p>` : ''}
+        ${gauge.name ? `<p>Medidor: ${gauge.url ? `<a href="${esc(gauge.url)}" target="_blank" rel="noopener">${esc(gauge.name)} ↗</a>` : esc(gauge.name)}</p>` : ''}
         ${live ? '<div data-flow-live></div>' : ''}
       </section>` : ''}
       <section id="meteo" class="tr-block"><h2>Previsión meteorológica <small>en el embarque</small></h2>
