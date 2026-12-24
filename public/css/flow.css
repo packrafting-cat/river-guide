@@ -142,3 +142,9 @@
 :root[data-theme="dark"] .fs-toggle, :root[data-theme="dark"] .fs-lims { color: #b7c4cc; }
 :root[data-theme="dark"] .fs-toggle:hover { background: rgba(255,255,255,.08); }
 :root[data-theme="dark"] .fs-row .fs-warn { background: #4a3510; color: #ffd28a; }
+:root[data-theme="dark"] .fs-row.vlow .fs-state { color: #e3b88f; } :root[data-theme="dark"] .fs-row.low .fs-state { color: #8fb4ff; }
+:root[data-theme="dark"] .fs-row.good .fs-state { color: #7ddc9c; } :root[data-theme="dark"] .fs-row.high .fs-state { color: #f0cf5a; }
+:root[data-theme="dark"] .fs-row.vhigh .fs-state { color: #ffa79e; }
+/* Cabecera de la página del tramo: junto a los botones si quedan 380 px, ocupando solo lo que sobra; si no, en su propia línea. */
+.tr-head > .fs { flex: 1 1 380px; max-width: 660px; min-width: 0; margin: 0; }
+.tr-head > .fs:has(.fs-mini) { flex-basis: 300px; max-width: 420px; }
