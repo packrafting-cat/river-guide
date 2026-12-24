@@ -21,34 +21,23 @@ jobs:
         run: |
           curl -fsSL --retry 2 --connect-timeout 15 --max-time 300 -A 'river-guide (packrafting.cat)' -o "$RUNNER_TEMP/anuario.zip" \
             https://www.miteco.gob.es/content/dam/miteco/es/agua/temas/evaluacion-de-los-recursos-hidricos/sistema-informacion-anuario-aforos/Anuario-21-22-csv.zip
-          unzip -qo "$RUNNER_TEMP/anuario.zip" 'CANTABRICO/*' -d "$RUNNER_TEMP/a"
-          python3 - "$RUNNER_TEMP/a/CANTABRICO" <<'PY'
-          import csv,sys,collections
-          d=sys.argv[1]; W='1193 1196 1201 1247 1268 1269 1274 1276 1292 1293 1295 1296 1298 1299 1300'.split()
-          for r in csv.DictReader(open(d+'/estaf.csv',encoding='latin1'),delimiter=';'):
-              if r['indroea'] in W: print('ESTAF',r['indroea'],r['lugar'].strip(),'|',(r['comentario']or'').strip()[:80],'|',r['cod_saih'],r['longwgs84'],r['latwgs84'])
-          S=collections.defaultdict(list)
-          for r in csv.DictReader(open(d+'/afliq.csv',encoding='latin1'),delimiter=';'):
-              if r['indroea'] in W: S[r['indroea']].append((r['fecha'][:10],r['altura'],r['caudal']))
-          for k,v in S.items():
-              q=[x for x in v if x[2]]; h=[x for x in v if x[1]]
-              print('SERIE',k,v[0][0],v[-1][0],'q',len(q),(q or [('-',)])[0][0],(q or [('-',)])[-1][0],'h',len(h))
-              print('CHECK',k,[x for x in v if x[0] in('30/10/2010','31/10/2010','01/11/2010','02/11/2010','12/05/2021','13/05/2021','14/05/2021')])
-              y=collections.defaultdict(list)
-              for f,a,c in v:
-                  if a and c:
-                      y[f[6:]].append((float(a.replace(',','.')),float(c.replace(',','.'))))
-              if k in('1268','1293','1196','1201'):
-                  for yr in sorted(y)[-14:]:
-                      n=[a for a,c in y[yr] if 12<=c<=15]
-                      print('CURVA',k,yr,'altura con 12-15 m3/s:',round(sum(n)/len(n),2) if n else '-',len(n))
+          unzip -qo "$RUNNER_TEMP/anuario.zip" 'JUCAR/afliq.csv' 'CANTABRICO/afliq.csv' -d "$RUNNER_TEMP/a"
+          node scripts/anuario-aforos-historico.mjs "$RUNNER_TEMP/a/JUCAR/afliq.csv" --src saih-jucar
+          node scripts/anuario-aforos-historico.mjs "$RUNNER_TEMP/a/CANTABRICO/afliq.csv" --src saih-cantabrico
+          python3 - "$RUNNER_TEMP/a/CANTABRICO/afliq.csv" <<'PY'
+          import csv,sys,statistics as st
+          R=[(r['fecha'][6:10],float(r['altura']),float(r['caudal'])) for r in csv.DictReader(open(sys.argv[1],encoding='latin1'),delimiter=';') if r['indroea']=='1268' and r['altura'] and r['caudal']]
+          for a,b in((2009,2010),(2011,2013),(2018,2022)):
+              for h in(.5,.8,1.2):
+                  q=[c for y,x,c in R if a<=int(y)<=b and abs(x-h)<=.02]
+                  print('DEVA',a,b,h,'m =>',round(st.median(q),1) if q else '-','m3/s',len(q))
           PY
       - name: Guardar en la rama
-        if: false # pendiente
+        if: github.ref_name != 'main'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add public/data/caudal-historico/saih-jucar
+          git add public/data/caudal-historico/saih-jucar public/data/caudal-historico/saih-cantabrico
           git diff --cached --quiet && exit 0
-          git commit -m 'Histórico diario del Anuario de Aforos (Júcar)'
+          git commit -m 'Histórico diario del Anuario de Aforos (Júcar y Cantábrico)'
           git push origin "HEAD:$GITHUB_REF_NAME"
