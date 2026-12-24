@@ -11,7 +11,7 @@ const KEY = '11111111-2222-3333-4444-555555555555', MIN = 6e4, HOUR = 36e5;
 const U = (n) => `0000000${n}-0000-4000-8000-000000000000`, SRC = U(9), T0 = Date.UTC(2026, 11, 24, 12), sec = (t) => t / 1000;
 const GAUGES = { [U(1)]: { 'rm-1': ['q', 5, 10, 20, 40], 'rm-2': null }, [U(2)]: { 'rm-3': ['h', 0.6, 1.1, 1.1, 1.5] } };
 const LIST = { stations: [{ id: U(1).toUpperCase(), name: 'Embrun', river: { fr: 'Durance' }, dataSourceId: SRC, sourceLinks: { fr: { flow: 'https://org.example/embrun', level: null } } }, { id: U(2), name: 'Sin enlace', river: {}, dataSourceId: SRC, sourceLinks: {} }, { id: U(5), name: 'Ajena', dataSourceId: SRC }],
-  sources: [{ id: SRC, name: 'Organismo', website: 'https://org.example/', countryCode: 'FR', licensingTerms: 'Datos con licencia [Abierta](https://org.example/lic).' }] };
+  sources: [{ id: SRC, name: 'Organismo', shortName: 'ORG', website: 'https://org.example/', countryCode: 'FR', licensingTerms: 'Datos con licencia [Abierta](https://org.example/lic).' }] };
 
 function world(t, key = KEY) {
   const sql = new DatabaseSync(':memory:'), w = { now: T0, calls: [], q: 15, sql };
@@ -51,7 +51,7 @@ test('la ficha dice de quién es el dato y con qué licencia; un medidor ajeno n
   assert.ok((await w.get(`rivermap/${U(1)}`)).error); // aún no se sabe de quién es
   await w.get('rivermap');
   const x = await w.get(`rivermap/${U(1)}?days=1`);
-  assert.deepEqual([x.station.name, x.station.url, x.source.credit, x.source.licenseUrl, x.last.q], ['Embrun · Durance', 'https://org.example/embrun', 'Organismo', 'https://org.example/lic', 15]);
+  assert.deepEqual([x.station.name, x.station.url, x.source.credit, x.source.short, x.source.licenseUrl, x.last.q], ['Embrun · Durance', 'https://org.example/embrun', 'Organismo', 'ORG', 'https://org.example/lic', 15]);
   assert.match((await w.get(`rivermap/${U(2)}?days=1`)).station.url, /graph\.rivermap\.org/);
   assert.ok((await w.get(`rivermap/${U(5)}`)).error);
   const f = await w.get('rivermap?fuentes=1');
@@ -73,6 +73,7 @@ test('un fallo no borra lo leído ni enseña la clave, y sin clave no se consult
 test('catálogo: sin fuente conocida no entra, y los enlaces raros se quitan', () => {
   const c = catalogue({ stations: [{ id: U(1), name: 'X', dataSourceId: 'otra' }, { id: U(2), name: 'Y', dataSourceId: SRC, sourceLinks: { en: { flow: 'javascript:alert(1)' } } }], sources: LIST.sources }, GAUGES);
   assert.deepEqual(Object.keys(c.st), [U(2)]); assert.equal(c.st[U(2)][2], null);
+  assert.deepEqual(plainTerms('Bajo (LO 2.0)[ https://e.fr/lo.pdf], abierta'), { text: 'Bajo LO 2.0, abierta', link: 'https://e.fr/lo.pdf' });
   assert.deepEqual(plainTerms('Ver [**CC BY**](https://cc.org/by) *ya*'), { text: 'Ver CC BY ya', link: 'https://cc.org/by' });
 });
 test('la ficha del tramo da el nivel con el medidor de RiverMap, sin avisos ni lectura en bloque', async () => {

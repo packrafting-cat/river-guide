@@ -4,7 +4,7 @@
  * permite una cada 2 minutos y aquí se hace, como mucho, una cada 25.
  *
  * Qué estaciones interesan: /data/rivermap-medidores.json, { <UUID>: { <tramo>: [magnitud, mín, ideal mín, ideal máx, máx] | null } }.
- * Todo se guarda en dos filas de flow_meta: «rm:now» (última lectura de cada una) y «rm:cat» (nombre, enlace y fuente).
+ * Todo se guarda en dos filas de flow_meta: «rm:now» (última lectura de cada una) y «rm:cat2» (nombre, enlace y fuente).
  *
  * Los datos son de cada organismo, con su licencia (`licensingTerms`): sin saber de quién es una estación, no se enseña.
  * GET /api/flow/rivermap?fuentes=1 enseña esas condiciones para poder revisarlas; una fuente que no lo permita va a BLOCKED.
@@ -43,7 +43,8 @@ async function claim(db, k, ttl) {
 const https = (u) => (/^https?:\/\/[^\s"'<>]+$/.test(u || '') ? u : null);
 /** Texto llano de unas condiciones en Markdown, y su primer enlace. */
 export function plainTerms(md) {
-  const t = String(md || ''), link = https(t.match(/\]\((https?:[^)\s]+)\)/)?.[1] || t.match(/https?:[^\s)>\]]+/)?.[0]);
+  // En muchas, RiverMap escribe el enlace al revés: (texto)[dirección].
+  const t = String(md || '').replace(/\(([^()]+)\)\[\s*(https?:[^\]\s]+)\s*\]/g, '[$1]($2)'), link = https(t.match(/\]\((https?:[^)\s]+)\)/)?.[1] || t.match(/https?:[^\s)>\]]+/)?.[0]);
   const text = t.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*_`#>]/g, '').replace(/\s+/g, ' ').trim();
   return { text: text.length > 220 ? `${text.slice(0, 219)}…` : text, link };
 }
@@ -57,7 +58,7 @@ export function catalogue(list, mine) {
     const l = s.sourceLinks?.en || Object.values(s.sourceLinks || {})[0];
     const river = s.river && (s.river.es || s.river.en || Object.values(s.river)[0]);
     st[id] = [[s.name, river].filter(Boolean).join(' · ').slice(0, 120), o.id, https(l?.flow) || https(l?.level)];
-    src[o.id] ||= { name: String(o.name).slice(0, 160), website: https(o.website), terms: String(o.licensingTerms || '').slice(0, 1500), cc: o.countryCode || null };
+    src[o.id] ||= { name: String(o.name).slice(0, 160), short: String(o.shortName || '').slice(0, 60) || null, website: https(o.website), terms: String(o.licensingTerms || '').slice(0, 1500), cc: o.countryCode || null };
   }
   return { st, src };
 }
@@ -65,16 +66,16 @@ export function catalogue(list, mine) {
 /** Pone al día la lista de estaciones (una vez por semana) o las lecturas. Nunca lanza. */
 export async function refreshRed(db, env, request) {
   if (!redReady(env)) return { off: true };
-  const mine = await redGauges(env, request), m = await meta(db, 'rm:cat', 'rm:cat-t', 'rm:now');
+  const mine = await redGauges(env, request), m = await meta(db, 'rm:cat2', 'rm:cat2-t', 'rm:now');
   try {
-    if ((!m['rm:cat'] || Date.now() - Number(m['rm:cat-t'] || 0) > CAT_TTL) && await claim(db, 'rm:cat-try', CAT_RETRY)) {
+    if ((!m['rm:cat2'] || Date.now() - Number(m['rm:cat2-t'] || 0) > CAT_TTL) && await claim(db, 'rm:cat2-try', CAT_RETRY)) {
       const c = catalogue(await readList(env), mine);
       if (!Object.keys(c.st).length) throw new Error('RiverMap: la lista no trae ninguna de las estaciones');
-      await save(db, 'rm:cat', JSON.stringify(c));
-      await save(db, 'rm:cat-t', String(Date.now()));
+      await save(db, 'rm:cat2', JSON.stringify(c));
+      await save(db, 'rm:cat2-t', String(Date.now()));
       return { ok: true, stations: Object.keys(c.st).length, sources: Object.keys(c.src).length, more: true };
     }
-    if (!m['rm:cat']) return { skipped: true, waiting: 'Aún no hay lista de estaciones' };
+    if (!m['rm:cat2']) return { skipped: true, waiting: 'Aún no hay lista de estaciones' };
     if (!await claim(db, 'rm:try', RED_TTL)) return { skipped: true };
     const old = parse(m['rm:now']) || { t: 0, r: {} }, now = Date.now();
     // Solo lo que falta desde la última vez, con una hora de margen para las que publican tarde.
@@ -98,21 +99,21 @@ const shown = (cat, id) => { const s = cat?.st?.[id]; return s && cat.src[s[1]] 
 /** Última lectura de cada estación que se puede enseñar: { t, late, r: Map(uuid → { t, q, tq, h, th }) }. */
 export async function redNow(db, env) {
   if (!redReady(env)) return { late: false, r: new Map() };
-  const m = await meta(db, 'rm:cat', 'rm:now', 'rm:try', 'rm:cat-try'), cat = parse(m['rm:cat']), x = parse(m['rm:now']), now = Date.now();
+  const m = await meta(db, 'rm:cat2', 'rm:now', 'rm:try', 'rm:cat2-try'), cat = parse(m['rm:cat2']), x = parse(m['rm:now']), now = Date.now();
   const r = new Map();
   for (const [id, [q, tq, h, th]] of Object.entries(x?.r || {})) if (shown(cat, id)) r.set(id, { t: Math.max(tq || 0, th || 0), q, tq, h, th });
-  return { t: x?.t || null, late: cat ? now - Number(m['rm:try'] || 0) > RED_TTL : now - Number(m['rm:cat-try'] || 0) > CAT_RETRY, r };
+  return { t: x?.t || null, late: cat ? now - Number(m['rm:try'] || 0) > RED_TTL : now - Number(m['rm:cat2-try'] || 0) > CAT_RETRY, r };
 }
 /** Datos de una estación para su ficha, o null si no se puede enseñar. */
 export async function redStation(db, id) {
-  const cat = parse((await meta(db, 'rm:cat'))['rm:cat']), s = shown(cat, id);
+  const cat = parse((await meta(db, 'rm:cat2'))['rm:cat2']), s = shown(cat, id);
   if (!s) return null;
   const o = cat.src[s[1]], t = plainTerms(o.terms);
-  return { name: s[0], url: s[2] || graphUrl(id), source: { credit: o.name, home: o.website, license: t.text || 'Condiciones de la fuente', ...(t.link ? { licenseUrl: t.link } : {}) } };
+  return { name: s[0], url: s[2] || graphUrl(id), source: { credit: o.name, short: o.short || o.name, home: o.website, license: t.text || 'Condiciones de la fuente', ...(t.link ? { licenseUrl: t.link } : {}) } };
 }
 /** Fuentes con sus condiciones y cuántos tramos dependen de cada una. */
 export async function redSources(db, env, request) {
-  const m = await meta(db, 'rm:cat', 'rm:cat-t', 'rm:now', 'rm:err'), cat = parse(m['rm:cat']), mine = await redGauges(env, request), n = {}, sec = {};
+  const m = await meta(db, 'rm:cat2', 'rm:cat2-t', 'rm:now', 'rm:err'), cat = parse(m['rm:cat2']), mine = await redGauges(env, request), n = {}, sec = {};
   for (const [id, s] of Object.entries(cat?.st || {})) { n[s[1]] = (n[s[1]] || 0) + 1; sec[s[1]] = (sec[s[1]] || 0) + Object.keys(mine[id] || {}).length; }
   const x = parse(m['rm:now']);
   return { stations: Object.keys(mine).length, listed: Object.keys(cat?.st || {}).length, readings: Object.keys(x?.r || {}).length, read: x?.t || null, error: parse(m['rm:err']),

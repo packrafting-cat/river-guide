@@ -1,11 +1,11 @@
 /**
  * Fotos subidas desde la guía (functions/_lib/fotos.js).
  *   GET    /api/fotos?ctx=tramo:<id>       → { fotos } públicas
- *   GET    /api/fotos/como                 → { client, casa: 'socio' | 'app' | '', google, cuenta } cómo puede subir quien pregunta
+ *   GET    /api/fotos/como                 → { client, casa: 'socio' | 'app' | '', google, club, app, socio, cuenta } cómo puede subir quien pregunta
  *   GET    /api/fotos/mias · /ver/<id>     las suyas (con cid si no hay cuenta) y la imagen de las que no son públicas
- *   POST   /api/fotos/socio                { ctx, fotos: [{ orig, web, w, h, t, vis, pie }] } ya subidas a su Drive
- *   POST   /api/fotos/app                  { ctx, type, size, web, w, h, t, vis, pie, cid } → { id, orig, web } direcciones de subida
- *   POST   /api/fotos/app/<id>             { orig, web, cid } ya han llegado
+ *   POST   /api/fotos/club                 { code } el socio da el permiso de su cuenta, una vez · DELETE lo quita
+ *   POST   /api/fotos/subir                { ctx, type, size, web, w, h, t, vis, pie, casa?, cid } → { id, orig, web } direcciones de subida. casa «app»: al Drive de la guía
+ *   POST   /api/fotos/subir/<id>           { orig, web, cid } ya han llegado
  *   PUT    /api/fotos/<id>                 { vis?, pie?, cid } · DELETE /api/fotos/<id> { cid }
  * Equipo (zona «fotos»): GET /api/fotos/equipo por revisar · PUT /api/fotos/equipo/<id> { si } · DELETE /api/fotos/equipo/<id> la retira
  * Responsable: GET · POST { code } /api/fotos/cuenta   la cuenta de Google de la guía
@@ -13,7 +13,8 @@
 import { FRESH_SECONDS, allowed, deny, now, sameOrigin, whoami } from '../../_lib/auth.js';
 import { identity } from '../../_lib/accounts.js';
 import { googleOf } from '../../_lib/cuentas-google.js';
-import { abrir, apuntar, cambiar, cerrar, conectar, cuentaApp, ensureFotos, ipOf, mias, pendientes, publicas, quitar, retirar, revisar, ver } from '../../_lib/fotos.js';
+import { isMember } from '../../_lib/references.js';
+import { abrir, cambiar, cerrar, conectado, conectar, cuentaApp, desconectar, ensureFotos, ipOf, mias, pendientes, publicas, quitar, retirar, revisar, ver } from '../../_lib/fotos.js';
 
 const json = (data, status = 200, cache = 'no-store') => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': cache } });
 const dar = (r) => (r.error ? json({ error: r.error, code: r.code }, r.status || 400) : json(r));
@@ -47,20 +48,26 @@ export async function onRequest({ request, env, params }) {
       return dar(await conectar(db, env, b.code));
     }
     const who = await whoami(request, env), quien = await identity(request, env, m === 'GET' ? request.headers.get('x-rg-cid') : b.cid);
+    const google = async () => (env.GOOGLE_CLIENT_SECRET && who?.id && env.EMAIL_SECRET ? (await googleOf(db, env, who.id))?.address || '' : '');
+    const socio = !!who?.id && await isMember(db, who.id);
     if (m === 'GET') {
       if (!que) return dar(await publicas(db, url.searchParams.get('ctx')));
       if (que === 'como') {
-        const google = env.GOOGLE_CLIENT_ID && who?.id && env.EMAIL_SECRET ? await googleOf(db, env, who.id) : null, app = env.GOOGLE_CLIENT_SECRET && await cuentaApp(db);
-        return json({ client: env.GOOGLE_CLIENT_ID || '', casa: google ? 'socio' : app ? 'app' : '', google: google?.address || '', cuenta: !!who?.id });
+        const address = await google(), app = env.GOOGLE_CLIENT_SECRET && await cuentaApp(db);
+        return json({ client: env.GOOGLE_CLIENT_ID || '', casa: address ? 'socio' : app ? 'app' : '', google: address, club: await conectado(db, quien, address), app: !!app, socio, cuenta: !!who?.id });
       }
       if (que === 'mias') return json(quien ? await mias(db, quien) : { fotos: [] });
       if (que === 'ver' && id) return await ver(db, env, id, { quien, equipo: !!await allowed(request, env, 'fotos') }) || json({ error: 'no encontrado' }, 404);
       return json({ error: 'no encontrado' }, 404);
     }
     if (!quien) return json({ error: 'Recarga la página y vuelve a intentarlo.' }, 401);
-    if (m === 'POST' && que === 'socio') return who?.id && env.EMAIL_SECRET && await googleOf(db, env, who.id) ? dar(await apuntar(db, who, b)) : json({ error: 'Tu cuenta de la guía no tiene ninguna cuenta de @packrafting.cat. Escríbenos y lo miramos.' }, 403);
-    if (m === 'POST' && que === 'app') return dar(id ? await cerrar(db, env, { quien, who }, id, b) : await abrir(db, env, { quien, who, ip: await ipOf(request), origin: url.origin }, b));
-    if (m === 'PUT' && que && !id) return dar(await cambiar(db, env, { quien, who }, que, b));
+    if (que === 'club') {
+      const address = await google();
+      if (!address) return json({ error: 'Tu cuenta de la guía no tiene ninguna cuenta de @packrafting.cat. Escríbenos y lo miramos.' }, 403);
+      return m === 'POST' ? dar(await conectar(db, env, b.code, quien, address)) : m === 'DELETE' ? dar(await desconectar(db, env, quien)) : json({ error: 'método no permitido' }, 405);
+    }
+    if (m === 'POST' && que === 'subir') return dar(id ? await cerrar(db, env, { quien, who, socio }, id, b) : await abrir(db, env, { quien, who, ip: await ipOf(request), origin: url.origin, club: await conectado(db, quien, await google()) }, b));
+    if (m === 'PUT' && que && !id) return dar(await cambiar(db, env, { quien, who, socio }, que, b));
     if (m === 'DELETE' && que && !id) return dar(await quitar(db, env, quien, que));
     return json({ error: 'no encontrado' }, 404);
   } catch (e) {
