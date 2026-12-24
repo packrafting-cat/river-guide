@@ -51,7 +51,7 @@ function card(it, i) {
     ${it.checks.length ? `<ul class="checks">${it.checks.map((c) => `<li>${c.ok ? '✓' : '⚠️'} ${esc(c.text)}</li>`).join('')}</ul>` : ''}
     ${x.credit ? `<p class="meta">Quiere salir como <b>${esc(x.credit)}</b> en los agradecimientos.</p>` : ''}
     ${it.type === 'correction' ? '<label class="meta">Qué aporta <select data-cat><option value="correction">Una corrección (20 gotas)</option><option value="range">Un rango de caudal con su fuente (40)</option><option value="gpx">Un GPX o un acceso (20)</option></select></label>' : ''}
-    <div class="acts">${it.type === 'proposal' ? '<a class="btn" href="/admin/propuestas/">Abrir en Rutas propuestas</a>'
+    <div class="acts">${it.type === 'proposal' ? `<a class="btn" href="/admin/propuestas/#${encodeURIComponent(it.id)}">Abrir en Rutas propuestas</a>`
       : `<button type="button" class="ok" data-ok>${it.type === 'correction' ? 'Ya está corregido' : it.type === 'hazard' ? 'Confirmar' : it.type === 'outing' ? 'Aprobar' : 'Publicar'}</button><button type="button" class="no" data-no>${it.type === 'hazard' ? 'Retirar' : 'Descartar'}</button>${it.type === 'hazard' ? '<button type="button" data-gone>Ya no está</button>' : ''}${x.credit ? '<button type="button" data-anon>Quitar el nombre</button>' : ''}`}</div>
     <div class="reject" hidden></div>
   </article>`;
