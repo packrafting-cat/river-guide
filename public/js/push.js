@@ -14,8 +14,11 @@ function registration() {
 
 async function currentSub() {
   if (!supported) return null;
-  const reg = await registration();
-  return reg.pushManager.getSubscription();
+  // Sin esperar a que el service worker esté listo: en incógnito puede no estarlo nunca, y de esto dependen la campana y los
+  // mensajes. Quien aún no lo tiene registrado tampoco tiene avisos.
+  registration().catch(() => { regPromise = null; });
+  const reg = await navigator.serviceWorker.getRegistration();
+  return reg ? reg.pushManager.getSubscription() : null;
 }
 
 const post = (route, data) => fetch(`${API}/${route}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });

@@ -45,5 +45,5 @@ if (box) {
 initHeader();
 
 // Mensajes destacados y campana.
-// La invitación a la bienvenida espera a los mensajes: nunca salen los dos a la vez.
-initWelcome(opened, initMensajes());
+initMensajes();
+initWelcome(opened);
