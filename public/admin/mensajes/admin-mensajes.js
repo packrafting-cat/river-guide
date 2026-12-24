@@ -4,7 +4,7 @@ import { KINDS, LANGS, LIMITS, begun, bodyError, plain, quiet, safeUrl } from '/
 import { card, entry } from '/js/mensajes.js?v=4';
 import { cropper } from './recorte.js?v=2';
 import { NETS } from './redes-modelo.js?v=1';
-import { openNets } from './redes.js?v=2';
+import { openNets } from './redes.js?v=3';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -21,9 +21,9 @@ async function api(path = '', method = 'GET', body) {
   if (!r.ok) throw Error(r.status === 401 ? 'La sesión había terminado y no se ha guardado. Repite el cambio.' : j.error || `Error ${r.status}`);
   return j;
 }
-async function upload(blob, original) {
+async function upload(blob, original, net) {
   let r;
-  try { r = await request(`/api/mensajes/imagen${original ? '?original=1' : ''}`, { method: 'POST', headers: { 'content-type': 'image/jpeg' }, body: blob }); } catch { throw Error('Sin conexión. No se ha podido subir la imagen: vuelve a intentarlo.'); }
+  try { r = await request(`/api/mensajes/imagen${original ? '?original=1' : net ? '?red=1' : ''}`, { method: 'POST', headers: { 'content-type': 'image/jpeg' }, body: blob }); } catch { throw Error('Sin conexión. No se ha podido subir la imagen: vuelve a intentarlo.'); }
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw Error(r.status === 401 ? 'La sesión había terminado y no se ha guardado. Repite el cambio.' : j.error || 'No se ha podido subir la imagen.');
   return j.id;
@@ -66,7 +66,8 @@ function render() {
   $('#list').innerHTML = messages.map((m) => {
     const [cls, text] = state(m), left = LANGS.filter((l) => !m.tr[l]?.title);
     const nets = Object.keys(NETS).filter((k) => m.redes[k]).map((k) => `${NETS[k].name} (${day(m.redes[k])})`);
-    const more = [m.rev && `Reactivado ${m.rev === 1 ? '1 vez' : `${m.rev} veces`}`, m.push && `${m.push.done ? 'Enviado' : 'Envío a medias'} por push a ${devices(m.push.sent)}`, nets.length && `En redes: ${nets.join(', ')}`, left.length && `Sin traducir: ${left.map((l) => NAMES[l].toLowerCase()).join(', ')}`].filter(Boolean);
+    const listas = Object.keys(NETS).filter((k) => m.listas[k] && !m.redes[k]).map((k) => NETS[k].name);
+    const more = [m.rev && `Reactivado ${m.rev === 1 ? '1 vez' : `${m.rev} veces`}`, m.push && `${m.push.done ? 'Enviado' : 'Envío a medias'} por push a ${devices(m.push.sent)}`, listas.length && `Listo para: ${listas.join(', ')}`, nets.length && `En redes: ${nets.join(', ')}`, left.length && `Sin traducir: ${left.map((l) => NAMES[l].toLowerCase()).join(', ')}`].filter(Boolean);
     const b = (what, cls, label, text2) => `<button type="button" class="${cls}" data-${what}="${m.id}"${what === 'push' && busy ? ' disabled' : ''} aria-label="${label} ${esc(m.title)}">${text2}</button>`;
     return `<article class="item ${cls}"><h2>${KINDS[m.kind][0]} ${esc(m.title)}</h2><p class="meta"><b>${text}</b></p>${more.length ? `<p class="meta">${more.join(' · ')}</p>` : ''}
       <div class="acts">${b('edit', '', 'Editar', 'Editar')}${b('nets', '', 'Preparar para redes', 'Preparar para redes')}${pushable(m) ? b('push', 'soft', 'Enviar por push', m.push ? 'Seguir el envío por push' : `Enviar por push a ${devices(audience[m.kind])}`) : ''}${floating(m) ? b('again', 'soft', 'Volver a mostrar', 'Volver a mostrar a todos') : ''}${m.status === 'published' ? b('off', 'soft', cls === 'soon' ? 'Cancelar la programación de' : 'Retirar', cls === 'soon' ? 'Cancelar la programación' : 'Retirar de la web') : ''}</div></article>`;
@@ -141,7 +142,8 @@ $('#list').addEventListener('click', async (ev) => {
   const e = ev.target.closest('[data-edit]'), o = ev.target.closest('[data-off]'), p = ev.target.closest('[data-push]'), g = ev.target.closest('[data-again]'), r = ev.target.closest('[data-nets]');
   if (r) {
     const m = messages.find((x) => x.id === Number(r.dataset.nets));
-    openNets(m, { day, save: async (net, done) => { const { message } = await api(`/${m.id}/redes`, 'POST', { net, done }); messages = messages.map((x) => (x.id === message.id ? message : x)); render(); return message; } });
+    const post = async (path, body) => { const { message } = await api(`/${m.id}/${path}`, 'POST', body); messages = messages.map((x) => (x.id === message.id ? message : x)); render(); return message; };
+    openNets(m, { day, save: (net, done) => post('redes', { net, done }), keep: async (net, data, blob) => post('lista', { ...data, net, img: await upload(blob, false, true) }) });
   }
   if (p) { const m = messages.find((x) => x.id === Number(p.dataset.push)); if (confirm(`¿Enviar «${m.title}» por push a ${devices(audience[m.kind])}? Sale al momento y no se puede deshacer.`)) sendPush(m); }
   if (g) {

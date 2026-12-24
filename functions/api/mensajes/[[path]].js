@@ -9,6 +9,8 @@
  *   POST   /api/mensajes/<id>/push → envía el siguiente lote por push (zona «push»). { sent, done }; se repite hasta done
  *   POST   /api/mensajes/<id>/reactivar → vuelve a flotar y a contar como sin leer, también para quien ya lo cerró. { message }
  *   POST   /api/mensajes/<id>/redes → { net, done }: apunta (o quita) que ya está publicado en esa red. { message }
+ *   POST   /api/mensajes/<id>/lista → { net, text, img, langs, words, move }: deja guardado lo de esa red. { message }
+ *   GET    /api/mensajes/listas  → lo que está listo y sin publicar, con la dirección directa de cada imagen (para programarlo en Metricool)
  *   POST   /api/mensajes/enviar  → abierto: envía el siguiente lote de los programados por push que ya han empezado
  *                                y, cuando no queda ninguno, los avisos de compras conjuntas que tocan y la limpieza de datos (_lib/limpieza.js). { pending }
  *   POST   /api/mensajes/imagen  → guarda un JPEG (?original=1: la foto sin recortar). { id }
@@ -26,7 +28,7 @@ import { sweep } from '../../_lib/limpieza.js';
 import { ensureMensajes, stamp, today } from '../../_lib/mensajes.js';
 import { getImg, hasImg, isImg, saveImg, sweepImgs } from '../../_lib/mensajes-img.js';
 import { pushTo, saveMessage, schema } from '../../_lib/push.js';
-import { NETS } from '../../../public/admin/mensajes/redes-modelo.js';
+import { NETS, TONGUES, lengthOf, netUrl } from '../../../public/admin/mensajes/redes-modelo.js';
 import { KINDS, LANGS, LIMITS, SHAPES, bodyError, isLive, plain, quiet, safeUrl } from '../../../public/js/mensajes-modelo.js';
 
 const json = (data, status = 200, cache = 'no-store') => new Response(JSON.stringify(data), {
@@ -37,6 +39,12 @@ const isDay = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s
 /** Sin push_cursor: es la dirección de avisos de alguien. */
 const parse = ({ push_mid, push_cursor, push_done, push_sent, push_auto, ...row }) => ({ ...row, hour: row.hour || '', rev: row.rev || 0, redes: JSON.parse(row.redes || '{}'), crop: row.crop ? JSON.parse(row.crop) : null, autopush: !!push_auto, tr: JSON.parse(row.tr || '{}'), push: push_mid ? { done: push_done, sent: push_sent || 0 } : null });
 
+/** Lo que hay listo para redes, por mensaje → { 4: { instagram: { text, img, … } } }. */
+async function ready(db, id) {
+  const { results } = await db.prepare(`SELECT * FROM mensajes_redes${id ? ' WHERE mid = ?' : ''}`).bind(...(id ? [id] : [])).all(), all = {};
+  for (const r of results) (all[r.mid] ||= {})[r.net] = { text: r.text, img: r.img, link: r.link, updated: r.updated, ...JSON.parse(r.data) };
+  return all;
+}
 /** Valida lo que llega del formulario → { m } o { error }. */
 function read(b) {
   const m = { kind: b.kind, mode: b.mode, status: b.status, starts: String(b.starts ?? ''), hour: String(b.hour ?? ''), ends: String(b.ends ?? '') };
@@ -107,16 +115,17 @@ async function sendDue(db) {
 
 export async function onRequest({ request, env, params, waitUntil }) {
   const db = env.DB, path = params.path || [], key = path[0] || '', method = request.method;
+  if (key === 'imagen' && path[1]) path[1] = path[1].replace(/\.jpg$/, ''); // Metricool pide que la dirección acabe como un archivo
   const image = key === 'imagen' && path.length <= 2, cut = method === 'GET' && image && isImg(path[1] || '') && path[1][0] !== 's';
   const due = method === 'POST' && path.length === 1 && key === 'enviar';
-  const open = method === 'GET' && !path.length, own = path.length === 1 && ['mios', 'leidos'].includes(key), sending = path.length === 2 && path[1] === 'push', again = path.length === 2 && path[1] === 'reactivar', nets = path.length === 2 && path[1] === 'redes';
+  const open = method === 'GET' && !path.length, own = path.length === 1 && ['mios', 'leidos'].includes(key), sending = path.length === 2 && path[1] === 'push', again = path.length === 2 && path[1] === 'reactivar', nets = path.length === 2 && path[1] === 'redes', list = path.length === 2 && path[1] === 'lista';
   if (!open && !own && !cut && !due) { const no = await deny(request, env, sending ? 'push' : 'mensajes'); if (no) return no; }
   if (!db) return json({ error: 'falta la base de datos D1 (binding DB)' }, 500);
-  if (path.length > 1 && !sending && !again && !nets && !image) return json({ error: 'no existe' }, 404);
+  if (path.length > 1 && !sending && !again && !nets && !list && !image) return json({ error: 'no existe' }, 404);
   await ensureMensajes(db);
 
   if (image) {
-    if (method === 'POST' && path.length === 1) { const r = await saveImg(db, request, new URL(request.url).searchParams.has('original')); return json(r, r.error ? 400 : 201); }
+    if (method === 'POST' && path.length === 1) { const q = new URL(request.url).searchParams, r = await saveImg(db, request, q.has('original'), q.has('red')); return json(r, r.error ? 400 : 201); }
     const data = method === 'GET' && isImg(path[1] || '') && await getImg(db, path[1]);
     // El nombre sale del contenido: no cambia nunca.
     return data ? new Response(data, { headers: { 'content-type': 'image/jpeg', 'x-content-type-options': 'nosniff', 'cache-control': cut ? 'public, max-age=31536000, immutable' : 'private, no-store' } }) : json({ error: 'no existe' }, 404);
@@ -155,13 +164,34 @@ export async function onRequest({ request, env, params, waitUntil }) {
   if (method === 'GET' && key === 'admin') {
     const { results } = await db.prepare('SELECT * FROM mensajes ORDER BY starts DESC, hour DESC, id DESC').all();
     await schema(db);
+    const listas = await ready(db);
     // Cuántos dispositivos han elegido cada tipo de push.
     const subs = (await db.prepare('SELECT kinds, COUNT(*) AS n FROM subs WHERE kinds IS NOT NULL GROUP BY kinds').all()).results, audience = {};
     for (const s of subs) for (const k of s.kinds.split(',')) audience[k] = (audience[k] || 0) + s.n;
-    return json({ today: today(), now: stamp(), messages: results.map(parse), audience });
+    return json({ today: today(), now: stamp(), messages: results.map((r) => ({ ...parse(r), listas: listas[r.id] || {} })), audience });
+  }
+  if (method === 'GET' && key === 'listas') {
+    const { results } = await db.prepare("SELECT r.*, m.title, m.redes FROM mensajes_redes r JOIN mensajes m ON m.id = r.mid ORDER BY r.updated DESC").all(), site = new URL(request.url).origin;
+    return json({ ready: results.filter((r) => !JSON.parse(r.redes || '{}')[r.net]).map((r) => ({ id: r.mid, title: r.title, net: r.net, text: r.text, link: r.link, image: `${site}/api/mensajes/imagen/${r.img}.jpg`, updated: r.updated })) });
   }
   const id = /^\d{1,9}$/.test(key) ? Number(key) : null;
   if (sending) return method === 'POST' && id ? sendPush(db, id) : json({ error: 'no existe' }, 404);
+  if (list) {
+    if (method !== 'POST' || !id) return json({ error: 'no existe' }, 404);
+    const b = await request.json().catch(() => null) || {}, m = await db.prepare('SELECT * FROM mensajes WHERE id = ?').bind(id).first();
+    if (!m) return json({ error: 'El mensaje ya no existe.' }, 404);
+    if (!Object.hasOwn(NETS, b.net)) return json({ error: 'Esa red no está en la lista.' }, 400);
+    const text = b.net === 'historia' ? '' : clean(b.text, 9000), langs = (Array.isArray(b.langs) ? b.langs : []).filter((l, i, a) => Object.hasOwn(TONGUES, l) && a.indexOf(l) === i);
+    if (b.net !== 'historia' && !text) return json({ error: 'Falta el texto.' }, 400);
+    if (text && lengthOf(b.net, text) > NETS[b.net].max) return json({ error: `El texto es demasiado largo para ${NETS[b.net].name}.` }, 400);
+    if (!langs.length) return json({ error: 'Elige un idioma.' }, 400);
+    if (!isImg(b.img) || b.img[0] === 's' || !await hasImg(db, b.img)) return json({ error: 'La imagen no se ha guardado. Vuelve a intentarlo.' }, 400);
+    const near = (n, lo, hi, or) => (Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : or), data = { langs, words: !!b.words, move: { x: near(b.move?.x, -1, 1, 0), y: near(b.move?.y, -1, 1, 0), z: near(b.move?.z, 1, 3, 1) } };
+    await db.prepare('INSERT OR REPLACE INTO mensajes_redes (mid, net, text, img, link, data, by, updated) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+      .bind(id, b.net, text, b.img, netUrl(parse(m), b.net, langs[0]), JSON.stringify(data), (await whoami(request, env))?.name || '', new Date().toISOString()).run();
+    await sweepImgs(db);
+    return json({ message: { ...parse(m), listas: (await ready(db, id))[id] } });
+  }
   if (nets) {
     if (method !== 'POST' || !id) return json({ error: 'no existe' }, 404);
     const b = await request.json().catch(() => null) || {};
@@ -170,7 +200,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
     const r = b.done
       ? await db.prepare("UPDATE mensajes SET redes = json_set(COALESCE(redes, '{}'), '$.' || ?, ?) WHERE id = ? RETURNING *").bind(b.net, today(), id).first()
       : await db.prepare("UPDATE mensajes SET redes = json_remove(COALESCE(redes, '{}'), '$.' || ?) WHERE id = ? RETURNING *").bind(b.net, id).first();
-    return r ? json({ message: parse(r) }) : json({ error: 'El mensaje ya no existe.' }, 404);
+    return r ? json({ message: { ...parse(r), listas: (await ready(db, id))[id] || {} } }) : json({ error: 'El mensaje ya no existe.' }, 404);
   }
   if (again) {
     if (method !== 'POST' || !id) return json({ error: 'no existe' }, 404);
@@ -183,6 +213,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
   }
   if (method === 'DELETE' && id) {
     const r = await db.prepare('DELETE FROM mensajes WHERE id = ? RETURNING id').bind(id).first();
+    await db.prepare('DELETE FROM mensajes_redes WHERE mid = ?').bind(id).run();
     await sweepImgs(db);
     return r ? json({ ok: true }) : json({ error: 'El mensaje ya no existe.' }, 404);
   }
