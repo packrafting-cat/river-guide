@@ -1,6 +1,6 @@
 {
  "pages": 4300,
- "missing": 3383,
+ "missing": 3384,
  "list": [
   {
    "t": "Menú",
@@ -135,19 +135,8 @@
    "example": "/rios/aar/"
   },
   {
-   "t": "(Licence Ouverte (Etalab))",
-   "pages": 405,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/adour/bassin-de-slalom-de-bagneres-de-b-bassin-de-slalom-de-tarbes-rm1399/"
-  },
-  {
    "t": "Sergi Tur",
-   "pages": 398,
+   "pages": 412,
    "langs": [
     "en",
     "ca",
@@ -158,7 +147,7 @@
   },
   {
    "t": "· Packrafting.cat",
-   "pages": 397,
+   "pages": 411,
    "langs": [
     "en",
     "ca",
@@ -166,6 +155,17 @@
     "it"
    ],
    "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "(Licence Ouverte (Etalab))",
+   "pages": 405,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/adour/bassin-de-slalom-de-bagneres-de-b-bassin-de-slalom-de-tarbes-rm1399/"
   },
   {
    "t": "Rangos del medidor que usa RiverMap; no aplicables a la estación oficial de esta ficha.",
@@ -375,6 +375,17 @@
     "it"
    ],
    "example": "/companeros/chris-cuozzo/"
+  },
+  {
+   "t": "Dirk Howing",
+   "pages": 36,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/dirk-howing/"
   },
   {
    "t": "BH White Water",
@@ -595,17 +606,6 @@
     "it"
    ],
    "example": "/rios/bregenzerach/au-bezau-rm1502/"
-  },
-  {
-   "t": "Dirk Howing",
-   "pages": 22,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/companeros/dirk-howing/"
   },
   {
    "t": "Klamm",
@@ -969,6 +969,17 @@
     "it"
    ],
    "example": "/rios/albula/bellaluna-filisur-rm11/"
+  },
+  {
+   "t": "· revisada por",
+   "pages": 16,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/aveyron/compolibat-villefranche-de-rouergue/"
   },
   {
    "t": "Miquel",
@@ -3290,17 +3301,6 @@
     "it"
    ],
    "example": "/cuencas/serchio/"
-  },
-  {
-   "t": "e · Haut Allier (pp. 41–46)",
-   "pages": 7,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/libros/"
   }
  ]
 }

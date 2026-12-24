@@ -21,6 +21,22 @@
   "duration": null,
   "transport": null,
   "extra": null,
+  "author": {
+    "name": "Dirk Howing",
+    "id": "dirk-howing",
+    "avatar": null
+  },
+  "reviewed": {
+    "people": [
+      {
+        "name": "Sergi Tur",
+        "org": "Packrafting.cat",
+        "id": "sergi-tur"
+      }
+    ],
+    "anon": 0,
+    "date": "2026-12-23"
+  },
   "topo": {
     "name": "Gave de Pau",
     "url": null
@@ -41,7 +57,7 @@
   "wikilocId": null,
   "gpxId": null,
   "flatwater": false,
-  "verified": false,
+  "verified": true,
   "done": false,
   "blogState": null,
   "source": {
@@ -59,15 +75,18 @@
   "videos": null,
   "links": {},
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 6.12,
+    "matched": true
+  },
   "page": "/rios/gave-gavarnie/gorges-de-luz-villelongue/",
   "engagement": null,
   "split": null,
   "profile": null,
   "durationEst": {
-    "min": 2,
-    "max": 3,
-    "text": "2–3 h",
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
     "basis": "distancia y dificultad"
   }
 }

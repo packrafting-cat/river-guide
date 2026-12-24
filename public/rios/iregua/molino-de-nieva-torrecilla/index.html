@@ -33,7 +33,6 @@
   <link rel="stylesheet" href="/css/tramo.css?v=22">
   <link rel="stylesheet" href="/css/flow.css?v=4">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
-  <meta name="robots" content="noindex">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Guía","item":"https://kayak-whitewater-river-guide.packrafting.cat/guia/"},{"@type":"ListItem","position":2,"name":"España","item":"https://kayak-whitewater-river-guide.packrafting.cat/paises/espana/"},{"@type":"ListItem","position":3,"name":"La Rioja","item":"https://kayak-whitewater-river-guide.packrafting.cat/paises/espana/la-rioja/"},{"@type":"ListItem","position":4,"name":"Iregua","item":"https://kayak-whitewater-river-guide.packrafting.cat/rios/iregua/"},{"@type":"ListItem","position":5,"name":"Molino de Nieva - Torrecilla","item":"https://kayak-whitewater-river-guide.packrafting.cat/rios/iregua/molino-de-nieva-torrecilla/"}]}</script>
 </head>
 <body class="page-guide page-tramo">
@@ -81,7 +80,7 @@
         <div data-flow-status></div>
       </header>
       <div id="cm-bar-slot"></div>
-      <p class="warn">Tramo pendiente de revisar por Packrafting.cat: datos orientativos.</p>
+      
       
       <p class="warn nr-warn">🧭 <b>Tramo de guía, aún no lo hemos bajado.</b> Los datos vienen de otras fuentes y no los hemos comprobado en el río: tómalos como orientativos.</p>
       <nav class="tr-jump" aria-label="En esta página"><a href="#informacion">Información</a><a href="#peligros">⚠️ Peligros</a><a href="#puntos">Waypoints</a><a href="#perfil">Perfil</a><a href="#meteo">Meteo</a><a href="#tracks">Tracks</a><a href="#descensos">Descensos</a><a href="#otros">Otros tramos</a><a href="#comunidad">Valoraciones</a><a href="#creditos">Créditos</a><a href="#compartir">Compartir</a></nav>
@@ -116,8 +115,8 @@
             <ul class="tr-legend" aria-label="Leyenda del mapa">
               <li><i class="lg-dot" style="background:#2378c8"></i>Embarque</li>
               <li><i class="lg-dot" style="background:#c0392b"></i>Desembarque</li>
+              <li><i class="lg-line"></i>Cauce (OpenStreetMap, orientativo)</li>
               
-              <li><i class="lg-line lg-dash"></i>Línea recta de embarque a desembarque (no es el recorrido)</li>
               <li><i class="lg-arrow" aria-hidden="true">➤</i>Sentido de la corriente</li>
             </ul>
             <p class="note"><a href="/?t=iregua-molino-de-nieva-torrecilla" data-to-map>Abrir en el mapa completo →</a></p>
@@ -144,12 +143,12 @@
               
               
               
-              
-              
+              <button type="button" class="btn" data-gpx="track">Descargar GPX del cauce</button>
+              <button type="button" class="btn" data-gpx="track-kml" title="Descarga el KML; se abre con Google Earth (en el ordenador, Google Earth Pro; en Google Earth web: Proyectos → Abrir → Importar archivo KML)">Descargar KML del cauce</button>
               <button type="button" class="btn" data-gpx="points">Descargar GPX de embarque y desembarque</button>
               
             </div>
-            <p class="note"></p>
+            <p class="note">El GPX y el KML del cauce salen de OpenStreetMap y son orientativos. </p>
           </section>
           <section id="descensos" class="tr-block"><h2>Nuestros descensos <small>0</small></h2>
             <p class="tr-none">Aún no lo hemos bajado: la información viene de otras fuentes y de nuestro reconocimiento del tramo.</p>
@@ -162,7 +161,7 @@
           <div class="tr-community"><div id="cm-slot"></div><div id="cm-support-slot"></div></div>
           
           
-          <section id="creditos" class="tr-block tr-credits"><h2>Fuentes y créditos</h2><ul><li><b>Datos del tramo:</b> hoja de rutas de Packrafting.cat.</li><li><b>Topo:</b> <a href="/fuentes/#topos-dirk">Topos Dirk©</a>, de Dirk Höwing.</li><li><b>Meteo:</b> <a href="/fuentes/#open-meteo">Open-Meteo</a> <small>(CC BY 4.0)</small> y <a href="/fuentes/#windy">Windy</a>. <b>Perfil:</b> altitudes del GPS o de Open-Meteo (Copernicus DEM).</li><li><b>Mapas:</b> © colaboradores de OpenStreetMap (ODbL), OpenTopoMap (CC BY-SA) e imágenes de Esri.</li></ul><p class="note">Todas las fuentes que usa la guía, con sus licencias: <a href="/fuentes/">/fuentes/</a>.</p></section>
+          <section id="creditos" class="tr-block tr-credits"><h2>Fuentes y créditos</h2><ul><li><b>Datos del tramo:</b> hoja de rutas de Packrafting.cat · ruta aportada por <a href="/companeros/dirk-howing/">Dirk Howing</a> · revisada por <a href="/companeros/sergi-tur/">Sergi Tur</a> <small>· Packrafting.cat</small> <small>· <time datetime="2026-12-23">23/12/2026</time></small>.</li><li><b>Trazado:</b> cauce de <a href="/fuentes/#openstreetmap">OpenStreetMap</a> <small>(ODbL)</small> © colaboradores de OpenStreetMap.</li><li><b>Topo:</b> <a href="/fuentes/#topos-dirk">Topos Dirk©</a>, de Dirk Höwing.</li><li><b>Meteo:</b> <a href="/fuentes/#open-meteo">Open-Meteo</a> <small>(CC BY 4.0)</small> y <a href="/fuentes/#windy">Windy</a>. <b>Perfil:</b> altitudes del GPS o de Open-Meteo (Copernicus DEM).</li><li><b>Mapas:</b> © colaboradores de OpenStreetMap (ODbL), OpenTopoMap (CC BY-SA) e imágenes de Esri.</li></ul><p class="note">Todas las fuentes que usa la guía, con sus licencias: <a href="/fuentes/">/fuentes/</a>.</p></section>
       </div>
 
 
@@ -172,7 +171,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"iregua-molino-de-nieva-torrecilla","start":[42.21508,-2.62919],"end":[42.24889,-2.62959],"track":false,"loop":false,"kind":"river","flatwater":false,"gmin":2,"gmax":3,"grade":"II-III","profileRef":null,"color":"#2378c8","flow":null,"links":null,"image":null,"imageFull":null,"imageAlt":"Iregua · Molino de Nieva - Torrecilla","imageCaption":null,"gallery":null,"albums":null,"highlights":"Según el croquis de Dirk (mar 2024): WW II+(III), buena iniciación. Antes del final hay un escalón de 0,8 m y justo después una presa de unos 3 m: no pasarse la salida. Mínimo unos 8 m³/s; ellos bajaron con 11.","blog":null,"draft":false,"blogState":null,"river":"Iregua","section":"Molino de Nieva - Torrecilla","title":"Iregua · Molino de Nieva - Torrecilla","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/iregua/molino-de-nieva-torrecilla/","km":5.5,"split":null,"points":[],"variants":[]}</script>
+  <script type="application/json" id="tramo-data">{"id":"iregua-molino-de-nieva-torrecilla","start":[42.21508,-2.62919],"end":[42.24889,-2.62959],"track":true,"loop":false,"kind":"river","flatwater":false,"gmin":2,"gmax":3,"grade":"II-III","profileRef":null,"color":"#2378c8","flow":null,"links":null,"image":null,"imageFull":null,"imageAlt":"Iregua · Molino de Nieva - Torrecilla","imageCaption":null,"gallery":null,"albums":null,"highlights":"Según el croquis de Dirk (mar 2024): WW II+(III), buena iniciación. Antes del final hay un escalón de 0,8 m y justo después una presa de unos 3 m: no pasarse la salida. Mínimo unos 8 m³/s; ellos bajaron con 11.","blog":null,"draft":false,"blogState":null,"river":"Iregua","section":"Molino de Nieva - Torrecilla","title":"Iregua · Molino de Nieva - Torrecilla","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/iregua/molino-de-nieva-torrecilla/","km":5.5,"split":null,"points":[],"variants":[]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
