@@ -231,8 +231,9 @@ test('el aviso de tramos nuevos queda en la campana de todos; las pruebas no', a
   const { push, msgs, sub, oidc } = await world(), message = { title: 'Nuevo río: Sil', body: 'B', url: '/rios/sil/' };
   await sub(E(1), true);
   await push('notify', { message, history: false }, { token: oidc }); assert.equal((await msgs('')).messages.length, 0);
-  await push('notify', { message, history: true }, { token: oidc });
+  await push('notify', { message: { ...message, tr: { pl: { title: 'Nowa rzeka: Sil', body: 'P' }, xx: { title: 'no' }, fr: {} } }, history: true }, { token: oidc });
   const [m] = (await msgs('')).messages;
+  assert.deepEqual(m.tr, { pl: { title: 'Nowa rzeka: Sil', body: 'P' } }); // solo idiomas de la guía con título
   assert.deepEqual([m.kind, m.title, m.pop, m.live, (await push('latest')).ref], ['novedad', 'Nuevo río: Sil', false, true, `m${m.id}`]);
 });
 test('push desde administración: solo el responsable, solo a quien eligió ese tipo, por lotes y una vez', async () => {
