@@ -3,6 +3,7 @@
  *
  *   GET /api/flow/<fuente>/<estación>?days=1|7|30|90|365|1095|all  → { station, last, trend, series, stats, daily, … }  (público)
  *   GET /api/flow/refresh?max=8                     → pone al día las estaciones más atrasadas  (público, con freno)
+ *   GET /api/flow/refresh?max=8&importados=1        → lo mismo y, después, las de los tramos de RiverMap (las pide el recolector)
  *   GET /api/flow/day?t=<tramo>&d=AAAA-MM-DD[&h=HH:MM] → caudal de ese día en los medidores del tramo (descensos)
  *   GET /api/flow/levels                            → nivel actual de cada tramo, para el filtro y la capa del mapa
  *   GET /api/flow/status                            → estado de cada estación (última lectura, error)
@@ -38,6 +39,7 @@ const TTL = 20 * 60e3;            // como mucho una consulta a la fuente cada 20
 /** ¿La lee este servidor? Las fuentes `pushed` no, salvo las estaciones que su `ready` dé por buenas (SAIH Ebro con la API de RiverMap). */
 const reads = (src, sid, env) => !!SOURCES[src] && (!SOURCES[src].pushed || !!SOURCES[src].ready?.(sid, env));
 const ttlOf = (src) => SOURCES[src]?.ttl || TTL;
+const LAZY_TTL = 2.5 * HOUR;       // las `lazy` (tramos de RiverMap): con el recolector horario, una lectura cada 3 h
 const BACKFILL = 7 * DAY;         // la primera vez se piden los últimos 7 días (si la fuente los tiene)
 const DAY_ROWS = 40000;           // filas que el caudal puede escribir al día (UTC); el resto queda para las cuentas y lo demás
 const KEEP = 400 * DAY;           // lecturas guardadas (lo anterior queda en flow_daily, por días)
@@ -387,18 +389,19 @@ async function station(db, env, request, src, sid) {
  * consulta por estación cada 20 min (TTL).
  */
 async function refreshAll(db, env, request) {
-  const max = Math.min(Number(new URL(request.url).searchParams.get('max')) || 8, 8);
+  const q = new URL(request.url).searchParams, max = Math.min(Number(q.get('max')) || 8, 8);
+  const imported = q.get('importados') === '1'; // sin esto, quien abre el mapa no espera a las `lazy`
   const lastRun = await db.prepare("SELECT v FROM flow_meta WHERE k = 'refresh'").first();
   if (lastRun && Date.now() - Number(lastRun.v) < 3e3) return json({ skipped: 'Acaba de empezar otra tanda; espera unos segundos' });
-  const list = [...(await stationList(env, request)).values()].filter((s) => reads(s.src, s.id, env) && !s.lazy);
+  const list = [...(await stationList(env, request)).values()].filter((s) => reads(s.src, s.id, env) && (imported || !s.lazy));
   // `pending: 0` para que quien llama por tandas (el mapa, el recolector) no siga insistiendo.
   if (!await hasRoom(db)) return json({ stations: list.length, refreshed: 0, pending: 0, done: [], paused: `El caudal ya ha escrito hoy ${DAY_ROWS} filas: sigue a las 00:00 UTC` });
   let rows = written(await setMeta(db, 'refresh'));
   const { results } = await db.prepare('SELECT key, fetched FROM flow_stations').all();
   const byKey = new Map((results || []).map((r) => [r.key, r]));
   const late = list.map((s) => ({ s, row: byKey.get(`${s.src}:${s.id}`) }))
-    .filter(({ s, row }) => !row || Date.now() - (row.fetched || 0) > ttlOf(s.src))
-    .sort((a, b) => (a.row?.fetched || 0) - (b.row?.fetched || 0));
+    .filter(({ s, row }) => !row || Date.now() - (row.fetched || 0) > (s.lazy ? LAZY_TTL : ttlOf(s.src)))
+    .sort((a, b) => !!a.s.lazy - !!b.s.lazy || (a.row?.fetched || 0) - (b.row?.fetched || 0));
   const todo = late.slice(0, max);
   if (todo.length) {
     const { results: full } = await db.prepare(`SELECT * FROM flow_stations WHERE key IN (${todo.map(() => '?').join(', ')})`).bind(...todo.map(({ s }) => `${s.src}:${s.id}`)).all();
@@ -497,8 +500,7 @@ async function levels(db, env, request) {
   const references = new Map();
   let late = 0;
   for (const [key, s] of allowedList) {
-    if (s.lazy) continue; // solo se consulta al abrir la ficha
-    if (reads(s.src, s.id, env) && now - (rows.get(key)?.fetched || 0) > ttlOf(s.src)) late++;
+    if (!s.lazy && reads(s.src, s.id, env) && now - (rows.get(key)?.fetched || 0) > ttlOf(s.src)) late++;
     for (const id of s.referenceTramos || []) {
       if (!references.has(id)) references.set(id, []);
       references.get(id).push({ key, station: s.name || s.id });

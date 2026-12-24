@@ -7,7 +7,7 @@ import { readPoints, savePoints, thin } from '../functions/_lib/flow-store.js';
 import { flowNow } from '../functions/_lib/flow-alerts.js';
 
 const MIN = 6e4, HOUR = 36e5, DAY = 864e5;
-const LIST = [{ src: 'hubeau', id: 'A1', name: 'Propia', url: 'https://x/a', tramos: ['t1'] }, { src: 'hubeau', id: 'B1', name: 'Referencia', url: 'https://x/b', tramos: [], lazy: true }];
+const LIST = [{ src: 'hubeau', id: 'A1', name: 'Propia', url: 'https://x/a', tramos: ['t1'] }, { src: 'hubeau', id: 'B1', name: 'Referencia', url: 'https://x/b', tramos: [], referenceTramos: ['rm-1'], lazy: true }];
 
 function world(t, start = Date.UTC(2026, 11, 24, 8)) {
   const sql = new DatabaseSync(':memory:'), w = { now: start, blocked: false, asked: 0, writes: [], sql };
@@ -134,4 +134,20 @@ test('si la base de datos no deja escribir, la ficha enseña el caudal de la fue
   }
   assert.equal((await w.get('hubeau/B1?days=1')).s, 200); // nunca leída
   assert.equal((await w.get('refresh')).s, 500); // el recolector sí tiene que fallar a la vista
+});
+
+test('las `lazy` de RiverMap: solo con «importados», cada 3 h, y salen como orientativas sin contar como atrasadas', async (t) => {
+  const w = world(t);
+  assert.equal((await w.get('refresh')).stations, 1);
+  assert.equal((await w.get('levels')).late, 0);
+  w.now += 5 * MIN;
+  const r = await w.get('refresh?importados=1');
+  assert.deepEqual(r.done.map((x) => x.station), ['hubeau:B1']);
+  const x = await w.get('levels');
+  assert.equal(x.tramos['rm-1'].l, 'reference'); assert.ok(x.tramos['rm-1'].v > 0); assert.equal(x.tramos['rm-1'].stale, false);
+  w.now += HOUR;
+  assert.deepEqual((await w.get('refresh?importados=1')).done.map((y) => y.station), ['hubeau:A1']); // la otra aún vale
+  w.now += 2 * HOUR; w.writes = [];
+  assert.deepEqual((await w.get('refresh?importados=1')).done.map((y) => y.station), ['hubeau:A1', 'hubeau:B1']); // primero las de la hoja
+  assert.equal(count(w, 'flow_'), 2);
 });

@@ -168,11 +168,16 @@ export function flowStationList(sections, imported = []) {
       map.set(k, e);
     }
   }
-  // Referencias de los tramos importados de RiverMap: `lazy` = solo se consultan cuando alguien abre la ficha. Son cientos: el recolector
-  // horario no las lee, no cuentan como atrasadas y no salen en la capa de caudal.
-  for (const st of imported.flatMap((s) => s.flow?.references || [])) {
-    const k = `${st.src}:${st.id}`;
-    if (st.api && !map.has(k)) map.set(k, { src: st.src, id: st.id, name: st.label || null, url: st.url, tramos: [], lazy: true });
+  // Referencias de los tramos importados de RiverMap: `lazy` = son cientos, así que se leen cuando alguien abre la ficha
+  // y, para la capa de caudal, cada unas 3 h desde el recolector. No cuentan como atrasadas. En `referenceTramos`, como toda referencia, van sin rangos ni avisos.
+  for (const s of imported) {
+    for (const st of s.flow?.references || []) {
+      if (!st.api) continue;
+      const k = `${st.src}:${st.id}`;
+      if (!map.has(k)) map.set(k, { src: st.src, id: st.id, name: st.label || null, url: st.url, tramos: [], lazy: true });
+      const ids = (map.get(k).referenceTramos ||= []);
+      if (!ids.includes(s.id)) ids.push(s.id);
+    }
   }
   return [...map.values()].sort((a, b) => `${a.src}:${a.id}`.localeCompare(`${b.src}:${b.id}`));
 }
