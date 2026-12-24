@@ -61,10 +61,20 @@
   "flow": {
     "gauge": "https://www.saihduero.es/risr/EA085",
     "gaugeUrl": "https://www.saihduero.es/risr/EA085",
-    "min": null,
+    "min": "10",
     "good": null,
-    "max": null,
+    "max": "80",
     "units": null,
+    "ranges": [
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 10,
+        "gmin": 20,
+        "gmax": 40,
+        "max": 80
+      }
+    ],
     "station": {
       "src": "saih-duero",
       "id": "EA085",

@@ -1,6 +1,6 @@
 {
  "pages": 4768,
- "missing": 3494,
+ "missing": 3455,
  "list": [
   {
    "t": "Menú",
@@ -9,7 +9,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/ajustes/"
   },
@@ -20,7 +21,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/guia/"
   },
@@ -31,7 +33,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/aar/thun-berna/"
   },
@@ -42,7 +45,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/aar/thun-berna/"
   },
@@ -53,7 +57,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/aare/aareschlucht-rm109/"
   },
@@ -64,31 +69,10 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/guia/"
-  },
-  {
-   "t": ", con datos de Riverzone y Jonathan Riddell, con licencia",
-   "pages": 1717,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aare/aareschlucht-rm109/"
-  },
-  {
-   "t": "· extracto del 2026-12-21.",
-   "pages": 1717,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aare/aareschlucht-rm109/"
   },
   {
    "t": "Nuestro fichero derivado",
@@ -97,31 +81,10 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/aare/aareschlucht-rm109/"
-  },
-  {
-   "t": ", con la misma licencia.",
-   "pages": 1717,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aare/aareschlucht-rm109/"
-  },
-  {
-   "t": "Medidor de RiverMap",
-   "pages": 1654,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aar/thun-berna/"
   },
   {
    "t": "RiverMap.",
@@ -130,31 +93,10 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/aare/aareschlucht-rm109/"
-  },
-  {
-   "t": "Estado de navegación según el medidor propio y su rango. Las referencias orientativas solo muestran lecturas, sin valorar la navegación.",
-   "pages": 1081,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aar/"
-  },
-  {
-   "t": "Medidor de RiverMap · con gráfica en la ficha · 1 tramo con medidor propio",
-   "pages": 607,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aar/"
   },
   {
    "t": "Sergi Tur",
@@ -163,7 +105,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/sergi-tur/"
   },
@@ -174,7 +117,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/aar/thun-berna/"
   },
@@ -185,18 +129,8 @@
     "en",
     "ca",
     "fr",
-    "it"
-   ],
-   "example": "/rios/adour/bassin-de-slalom-de-bagneres-de-b-bassin-de-slalom-de-tarbes-rm1399/"
-  },
-  {
-   "t": "Rangos del medidor que usa RiverMap; no aplicables a la estación oficial de esta ficha.",
-   "pages": 319,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/adour/bassin-de-slalom-de-bagneres-de-b-bassin-de-slalom-de-tarbes-rm1399/"
   },
@@ -207,20 +141,10 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/aar/thun-berna/"
-  },
-  {
-   "t": "Medidor de RiverMap · con gráfica en la ficha · 2 tramos con medidor propio",
-   "pages": 234,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aare/"
   },
   {
    "t": "Rivers Publishing",
@@ -229,7 +153,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/aar/thun-berna/"
   },
@@ -240,7 +165,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/agua-azul-shumulja/"
   },
@@ -251,7 +177,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/libros/"
   },
@@ -262,7 +189,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/libros/"
   },
@@ -273,7 +201,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/ara/broto-fiscal/"
   },
@@ -284,7 +213,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/allier/p1-allier-superieur/"
   },
@@ -295,7 +225,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/allier/p1-allier-superieur/"
   },
@@ -306,7 +237,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/allier/p1-allier-superieur/"
   },
@@ -317,7 +249,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/bolgenach/engenlochschlucht-kommatobel-reute-stausee-rm177/"
   },
@@ -328,20 +261,10 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/alagon/camping-francia-cabaloria/"
-  },
-  {
-   "t": "Medidor de RiverMap · con gráfica en la ficha · 3 tramos con medidor propio",
-   "pages": 76,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/adour-de-lesponne/"
   },
   {
    "t": "Luis Mora",
@@ -350,7 +273,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/luis-mora/"
   },
@@ -361,7 +285,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/libros/"
   },
@@ -372,7 +297,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/ayasse/cascate-serquere-hone-rm626/"
   },
@@ -383,18 +309,8 @@
     "en",
     "ca",
     "fr",
-    "it"
-   ],
-   "example": "/libros/"
-  },
-  {
-   "t": "Guía de SUP en los embalses y ríos de la cuenca del Tajo, con coordenadas, dificultad, caudal y accesos de cada sector. 684 páginas.",
-   "pages": 65,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/libros/"
   },
@@ -405,7 +321,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/alagon/camping-francia-cabaloria/"
   },
@@ -416,7 +333,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/jules-galende/"
   },
@@ -427,7 +345,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/carlos-izquierdo/"
   },
@@ -438,7 +357,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/libros/"
   },
@@ -449,7 +369,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/alagon/camping-francia-cabaloria/"
   },
@@ -460,7 +381,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/miguel-angel-hernandez/"
   },
@@ -471,7 +393,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/angel-benedito/"
   },
@@ -482,7 +405,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/vanessa-boldu/"
   },
@@ -493,7 +417,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/chris-cuozzo/"
   },
@@ -504,7 +429,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/dirk-howing/"
   },
@@ -515,7 +441,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/biostica/biostica/"
   },
@@ -526,7 +453,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/ivan-casanovas/"
   },
@@ -537,7 +465,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/borja-ramos/"
   },
@@ -548,7 +477,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/defereggenbach-schwarzach/"
   },
@@ -559,20 +489,10 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/adour/bassin-de-slalom-de-bagneres-de-b-bassin-de-slalom-de-tarbes-rm1399/"
-  },
-  {
-   "t": "Medidor de RiverMap (indirecto: lejos del tramo o en otro río)",
-   "pages": 31,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/allier/p5-vieil-allier-pont-d-alleyras-monistrol/"
   },
   {
    "t": "Laia Vidal",
@@ -581,7 +501,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/laia-vidal/"
   },
@@ -592,7 +513,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/oscar-perez/"
   },
@@ -603,7 +525,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/ahansal/ahansal-integral/"
   },
@@ -614,7 +537,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/curro/"
   },
@@ -625,7 +549,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/fredy/"
   },
@@ -636,7 +561,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/javi/"
   },
@@ -647,7 +573,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/cesar-pasadas/"
   },
@@ -658,20 +585,10 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/libros/"
-  },
-  {
-   "t": "(2013). Packrafting.cat aún no los ha comprobado en el río.",
-   "pages": 26,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alberche/venta-rasquilla-puente-de-navalosa/"
   },
   {
    "t": "Andrés Sio González",
@@ -680,7 +597,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
   },
@@ -691,31 +609,10 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
-  },
-  {
-   "t": "Medidor de RiverMap · con gráfica en la ficha · 4 tramos con medidor propio",
-   "pages": 26,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/aurino-ahr/"
-  },
-  {
-   "t": "ehyd.gv.at (Austria) · con gráfica en la ficha · 0 tramo con medidor propio · 1 orientativo",
-   "pages": 25,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/braunaubach/"
   },
   {
    "t": "Edu Muñoz",
@@ -724,7 +621,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/edu-munoz/"
   },
@@ -735,7 +633,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/libros/"
   },
@@ -746,7 +645,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/aar/thun-berna/"
   },
@@ -757,7 +657,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/ardeche/astet-aleyrac-rm718/"
   },
@@ -768,7 +669,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/bregenzerach/au-bezau-rm1502/"
   },
@@ -779,7 +681,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/donnersbach/ausleitungsstrecke-rm4935/"
   },
@@ -790,7 +693,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/cuencas/rodano/"
   },
@@ -801,7 +705,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/edu-porras/"
   },
@@ -812,7 +717,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/nicolas/"
   },
@@ -823,7 +729,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/libros/"
   },
@@ -834,7 +741,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/berlin/"
   },
@@ -845,7 +753,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/braan/"
   },
@@ -856,7 +765,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/defereggenbach-schwarzach/"
   },
@@ -867,7 +777,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/donnersbach/ausleitungsstrecke-rm4935/"
   },
@@ -878,7 +789,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/mar/ampolla-far-del-fangar-mejilloneras-badia/"
   },
@@ -889,7 +801,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/sam/"
   },
@@ -900,7 +813,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/argenbach/"
   },
@@ -911,7 +825,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
   },
@@ -922,7 +837,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/colorado/integral-grand-canyon/"
   },
@@ -933,7 +849,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/colorado/integral-grand-canyon/"
   },
@@ -944,7 +861,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/inn/ardez-rm26/"
   },
@@ -955,7 +873,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/inn/ardez-rm26/"
   },
@@ -966,7 +885,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/inn/ardez-rm26/"
   },
@@ -977,7 +897,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/inn/ardez-rm26/"
   },
@@ -988,7 +909,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/inn/ardez-rm26/"
   },
@@ -999,7 +921,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/inn/ardez-rm26/"
   },
@@ -1010,7 +933,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/inn/ardez-rm26/"
   },
@@ -1021,7 +945,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/inn/ardez-rm26/"
   },
@@ -1032,7 +957,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/inn/ardez-rm26/"
   },
@@ -1043,7 +969,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/inn/ardez-rm26/"
   },
@@ -1054,7 +981,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/inn/ardez-rm26/"
   },
@@ -1065,7 +993,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/inn/ardez-rm26/"
   },
@@ -1076,7 +1005,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/inn/ardez-rm26/"
   },
@@ -1087,7 +1017,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/inn/ardez-rm26/"
   },
@@ -1098,7 +1029,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/inn/ardez-rm26/"
   },
@@ -1109,7 +1041,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/libros/"
   },
@@ -1120,7 +1053,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/libros/"
   },
@@ -1131,7 +1065,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/albula/bellaluna-filisur-rm11/"
   },
@@ -1142,7 +1077,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/aveyron/compolibat-villefranche-de-rouergue/"
   },
@@ -1153,7 +1089,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/miquel/"
   },
@@ -1164,7 +1101,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/cuencas/loira/"
   },
@@ -1175,20 +1113,10 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/libros/"
-  },
-  {
-   "t": "Medidor de RiverMap · con gráfica en la ficha · 5 tramos con medidor propio",
-   "pages": 15,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/albula/"
   },
   {
    "t": "Gorge",
@@ -1197,7 +1125,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/braan/gorge-rm4808/"
   },
@@ -1208,7 +1137,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/drac/clasico-mekong-camping-rives-du-drac-a-pont-guinguette/"
   },
@@ -1219,7 +1149,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/juan-mut/"
   },
@@ -1230,7 +1161,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/lluis-carbo/"
   },
@@ -1241,7 +1173,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/cuencas/ebro/"
   },
@@ -1252,7 +1185,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/libros/"
   },
@@ -1263,7 +1197,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/acheront/aqueronte-springs/"
   },
@@ -1274,7 +1209,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/alberche/burgohondo-navaluenga/"
   },
@@ -1285,7 +1221,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/ason/vegacorredor-gibaja/"
   },
@@ -1296,7 +1233,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/biostica/biostica/"
   },
@@ -1307,7 +1245,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/dochart/falls-of-dochart/"
   },
@@ -1318,7 +1257,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/alex-carmona/"
   },
@@ -1329,20 +1269,10 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/josep-vilella/"
-  },
-  {
-   "t": "ehyd.gv.at (Austria) · con gráfica en la ficha · 0 tramo con medidor propio · 2 orientativos",
-   "pages": 13,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/bregenzerach/"
   },
   {
    "t": "Scottish Canoe Association",
@@ -1351,7 +1281,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/dochart/falls-of-dochart/"
   },
@@ -1362,7 +1293,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/migui/"
   },
@@ -1373,7 +1305,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/raquel-linares/"
   },
@@ -1384,7 +1317,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/cuencas/ebro/"
   },
@@ -1395,7 +1329,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/paises/polonia/"
   },
@@ -1406,7 +1341,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/bialka/"
   },
@@ -1417,7 +1353,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/brandenberger-ache/"
   },
@@ -1428,7 +1365,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/cinca/alto-cinca-bielsa-salinas-rm5118/"
   },
@@ -1439,7 +1377,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/defereggenbach-schwarzach/"
   },
@@ -1450,7 +1389,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/golo/bas-barchetta-casamozza-rm777/"
   },
@@ -1461,7 +1401,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/golo/bas-barchetta-casamozza-rm777/"
   },
@@ -1472,7 +1413,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/golo/bas-barchetta-casamozza-rm777/"
   },
@@ -1483,7 +1425,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/golo/bas-barchetta-casamozza-rm777/"
   },
@@ -1494,7 +1437,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/golo/bas-barchetta-casamozza-rm777/"
   },
@@ -1505,7 +1449,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/golo/bas-barchetta-casamozza-rm777/"
   },
@@ -1516,7 +1461,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/golo/bas-barchetta-casamozza-rm777/"
   },
@@ -1527,7 +1473,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/golo/bas-barchetta-casamozza-rm777/"
   },
@@ -1538,7 +1485,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/golo/bas-barchetta-casamozza-rm777/"
   },
@@ -1549,7 +1497,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/golo/bas-barchetta-casamozza-rm777/"
   },
@@ -1560,7 +1509,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/golo/bas-barchetta-casamozza-rm777/"
   },
@@ -1571,7 +1521,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/ester/"
   },
@@ -1582,7 +1533,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/cuencas/ebro/"
   },
@@ -1593,7 +1545,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/cuencas/rodano/"
   },
@@ -1604,7 +1557,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/cuencas/tajo/"
   },
@@ -1615,7 +1569,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/cuencas/tajo/"
   },
@@ -1626,7 +1581,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/almond/"
   },
@@ -1637,7 +1593,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/almond/"
   },
@@ -1648,7 +1605,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/burbia/"
   },
@@ -1659,7 +1617,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/defereggenbach-schwarzach/"
   },
@@ -1670,7 +1629,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/golo/bas-barchetta-casamozza-rm777/"
   },
@@ -1681,7 +1641,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/reuss/amsteg-autobahnrastplatz-erstfeld-rm35/"
   },
@@ -1692,7 +1653,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/reuss/amsteg-autobahnrastplatz-erstfeld-rm35/"
   },
@@ -1703,7 +1665,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/reuss/amsteg-autobahnrastplatz-erstfeld-rm35/"
   },
@@ -1714,7 +1677,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/reuss/amsteg-autobahnrastplatz-erstfeld-rm35/"
   },
@@ -1725,7 +1689,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/reuss/amsteg-autobahnrastplatz-erstfeld-rm35/"
   },
@@ -1736,7 +1701,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/reuss/amsteg-autobahnrastplatz-erstfeld-rm35/"
   },
@@ -1747,7 +1713,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/reuss/amsteg-autobahnrastplatz-erstfeld-rm35/"
   },
@@ -1758,7 +1725,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/reuss/amsteg-autobahnrastplatz-erstfeld-rm35/"
   },
@@ -1769,7 +1737,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/reuss/amsteg-autobahnrastplatz-erstfeld-rm35/"
   },
@@ -1780,7 +1749,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/reuss/amsteg-autobahnrastplatz-erstfeld-rm35/"
   },
@@ -1791,7 +1761,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
   },
@@ -1802,7 +1773,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
   },
@@ -1813,7 +1785,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
   },
@@ -1824,7 +1797,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
   },
@@ -1835,7 +1809,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
   },
@@ -1846,7 +1821,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
   },
@@ -1857,7 +1833,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
   },
@@ -1868,7 +1845,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
   },
@@ -1879,7 +1857,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
   },
@@ -1890,7 +1869,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
   },
@@ -1901,7 +1881,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/andoni/"
   },
@@ -1912,7 +1893,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/javi-infantes/"
   },
@@ -1923,7 +1905,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/josemi-fortea/"
   },
@@ -1934,7 +1917,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/nuria/"
   },
@@ -1945,7 +1929,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/cuencas/garona/"
   },
@@ -1956,7 +1941,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/libros/"
   },
@@ -1967,7 +1953,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/libros/"
   },
@@ -1978,7 +1965,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/allier/p1-allier-superieur/"
   },
@@ -1989,7 +1977,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/aoos/middle-aoos-de-palioseli-a-konitsa/"
   },
@@ -2000,20 +1989,10 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/ara/broto-fiscal/"
-  },
-  {
-   "t": "AVP Sava (Bosnia) · con gráfica en la ficha · 1 tramo con medidor propio",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/biostica/"
   },
   {
    "t": "ACA (Catalunya)",
@@ -2022,7 +2001,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/cardener/t1-presa-llosa-de-cavall-a-olius/"
   },
@@ -2033,7 +2013,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/raundalselvi/bj-rke-rm5237/"
   },
@@ -2044,7 +2025,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/raundalselvi/bj-rke-rm5237/"
   },
@@ -2055,7 +2037,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/raundalselvi/bj-rke-rm5237/"
   },
@@ -2066,7 +2049,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/raundalselvi/bj-rke-rm5237/"
   },
@@ -2077,7 +2061,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/raundalselvi/bj-rke-rm5237/"
   },
@@ -2088,7 +2073,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/raundalselvi/bj-rke-rm5237/"
   },
@@ -2099,7 +2085,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/raundalselvi/bj-rke-rm5237/"
   },
@@ -2110,7 +2097,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/raundalselvi/bj-rke-rm5237/"
   },
@@ -2121,7 +2109,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/raundalselvi/bj-rke-rm5237/"
   },
@@ -2132,7 +2121,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/reuss/amsteg-autobahnrastplatz-erstfeld-rm35/"
   },
@@ -2143,7 +2133,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
   },
@@ -2154,7 +2145,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
   },
@@ -2165,7 +2157,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
   },
@@ -2176,7 +2169,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
   },
@@ -2187,7 +2181,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
   },
@@ -2198,7 +2193,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
   },
@@ -2209,7 +2205,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
   },
@@ -2220,7 +2217,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
   },
@@ -2231,7 +2229,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
   },
@@ -2242,7 +2241,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/"
   },
@@ -2253,7 +2253,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/"
   },
@@ -2264,7 +2265,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/"
   },
@@ -2275,7 +2277,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/"
   },
@@ -2286,7 +2289,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/"
   },
@@ -2297,7 +2301,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/"
   },
@@ -2308,7 +2313,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/"
   },
@@ -2319,7 +2325,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/"
   },
@@ -2330,7 +2337,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/"
   },
@@ -2341,7 +2349,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/var/camping-entrevaux-puget-theniers-rm1481/"
   },
@@ -2352,7 +2361,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/var/camping-entrevaux-puget-theniers-rm1481/"
   },
@@ -2363,7 +2373,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/var/camping-entrevaux-puget-theniers-rm1481/"
   },
@@ -2374,7 +2385,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/var/camping-entrevaux-puget-theniers-rm1481/"
   },
@@ -2385,7 +2397,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/var/camping-entrevaux-puget-theniers-rm1481/"
   },
@@ -2396,7 +2409,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/var/camping-entrevaux-puget-theniers-rm1481/"
   },
@@ -2407,7 +2421,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/var/camping-entrevaux-puget-theniers-rm1481/"
   },
@@ -2418,7 +2433,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/var/camping-entrevaux-puget-theniers-rm1481/"
   },
@@ -2429,7 +2445,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
   },
@@ -2440,7 +2457,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/el-holandes-errante/"
   },
@@ -2451,7 +2469,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/cuencas/danubio/"
   },
@@ -2462,7 +2481,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/cuencas/ljusnan/"
   },
@@ -2473,7 +2493,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/cuencas/po/"
   },
@@ -2484,7 +2505,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/cuencas/rodano/"
   },
@@ -2495,7 +2517,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/libros/"
   },
@@ -2506,7 +2529,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/libros/"
   },
@@ -2517,7 +2541,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/ahansal/ahansal-integral/"
   },
@@ -2528,7 +2553,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/colorado/integral-grand-canyon/"
   },
@@ -2539,7 +2565,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/dee/grampian-drumoak-rm4951/"
   },
@@ -2550,7 +2577,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/dee/grampian-drumoak-rm4951/"
   },
@@ -2561,7 +2589,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/isarco-eisack/campo-trens-freienfeld-mezzaselva-mittewald-rm686/"
   },
@@ -2572,7 +2601,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/isarco-eisack/campo-trens-freienfeld-mezzaselva-mittewald-rm686/"
   },
@@ -2583,7 +2613,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/isarco-eisack/campo-trens-freienfeld-mezzaselva-mittewald-rm686/"
   },
@@ -2594,7 +2625,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/isarco-eisack/campo-trens-freienfeld-mezzaselva-mittewald-rm686/"
   },
@@ -2605,7 +2637,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/isarco-eisack/campo-trens-freienfeld-mezzaselva-mittewald-rm686/"
   },
@@ -2616,7 +2649,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/isarco-eisack/campo-trens-freienfeld-mezzaselva-mittewald-rm686/"
   },
@@ -2627,7 +2661,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/isarco-eisack/campo-trens-freienfeld-mezzaselva-mittewald-rm686/"
   },
@@ -2638,7 +2673,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/isarco-eisack/campo-trens-freienfeld-mezzaselva-mittewald-rm686/"
   },
@@ -2649,7 +2685,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/raundalselvi/bj-rke-rm5237/"
   },
@@ -2660,7 +2697,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
   },
@@ -2671,7 +2709,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/ruetz/"
   },
@@ -2682,7 +2721,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/soca/t0-upper-soca-bunkerji-koritnica/"
   },
@@ -2693,7 +2733,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/soca/t0-upper-soca-bunkerji-koritnica/"
   },
@@ -2704,7 +2745,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/"
   },
@@ -2715,7 +2757,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/amit/"
   },
@@ -2726,7 +2769,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/cristina-truchi/"
   },
@@ -2737,7 +2781,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/grigori/"
   },
@@ -2748,7 +2793,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/jolly/"
   },
@@ -2759,7 +2805,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/jose-mijares/"
   },
@@ -2770,7 +2817,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/matau/"
   },
@@ -2781,7 +2829,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/companeros/thomas/"
   },
@@ -2792,7 +2841,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/cuencas/danubio/"
   },
@@ -2803,7 +2853,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/cuencas/jucar/"
   },
@@ -2814,7 +2865,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/cuencas/rodano/"
   },
@@ -2825,7 +2877,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/cuencas/tajo/"
   },
@@ -2836,7 +2889,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
   },
@@ -2847,7 +2901,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
   },
@@ -2858,7 +2913,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/ahansal/ahansal-integral/"
   },
@@ -2869,7 +2925,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/ara/broto-fiscal/"
   },
@@ -2880,7 +2937,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/averser-rhein/ausserferrera-schmelzi-rm4996/"
   },
@@ -2891,7 +2949,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/averser-rhein/ausserferrera-schmelzi-rm4996/"
   },
@@ -2902,7 +2961,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/averser-rhein/ausserferrera-schmelzi-rm4996/"
   },
@@ -2913,7 +2973,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/averser-rhein/ausserferrera-schmelzi-rm4996/"
   },
@@ -2924,7 +2985,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/averser-rhein/ausserferrera-schmelzi-rm4996/"
   },
@@ -2935,7 +2997,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/averser-rhein/ausserferrera-schmelzi-rm4996/"
   },
@@ -2946,7 +3009,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/averser-rhein/ausserferrera-schmelzi-rm4996/"
   },
@@ -2957,7 +3021,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/bregenzerach/au-bezau-rm1502/"
   },
@@ -2968,7 +3033,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/bregenzerach/au-bezau-rm1502/"
   },
@@ -2979,7 +3045,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/bregenzerach/au-bezau-rm1502/"
   },
@@ -2990,7 +3057,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/bregenzerach/au-bezau-rm1502/"
   },
@@ -3001,7 +3069,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/bregenzerach/au-bezau-rm1502/"
   },
@@ -3012,7 +3081,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/bregenzerach/au-bezau-rm1502/"
   },
@@ -3023,7 +3093,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/correze/bar-centrale-hydroelectrique-tulle-rm821/"
   },
@@ -3034,7 +3105,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/correze/bar-centrale-hydroelectrique-tulle-rm821/"
   },
@@ -3045,7 +3117,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/correze/bar-centrale-hydroelectrique-tulle-rm821/"
   },
@@ -3056,7 +3129,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/correze/bar-centrale-hydroelectrique-tulle-rm821/"
   },
@@ -3067,7 +3141,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/correze/bar-centrale-hydroelectrique-tulle-rm821/"
   },
@@ -3078,7 +3153,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/correze/bar-centrale-hydroelectrique-tulle-rm821/"
   },
@@ -3089,7 +3165,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/correze/bar-centrale-hydroelectrique-tulle-rm821/"
   },
@@ -3100,7 +3177,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/dee/grampian-drumoak-rm4951/"
   },
@@ -3111,7 +3189,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/dee/grampian-drumoak-rm4951/"
   },
@@ -3122,7 +3201,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/dee/grampian-drumoak-rm4951/"
   },
@@ -3133,7 +3213,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/dee/grampian-drumoak-rm4951/"
   },
@@ -3144,7 +3225,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/dee/grampian-drumoak-rm4951/"
   },
@@ -3155,7 +3237,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/drac/clasico-mekong-camping-rives-du-drac-a-pont-guinguette/"
   },
@@ -3166,7 +3249,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/eyrieux/belsentes-le-nassier-rm4969/"
   },
@@ -3177,7 +3261,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/eyrieux/belsentes-le-nassier-rm4969/"
   },
@@ -3188,7 +3273,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/eyrieux/belsentes-le-nassier-rm4969/"
   },
@@ -3199,7 +3285,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/eyrieux/belsentes-le-nassier-rm4969/"
   },
@@ -3210,7 +3297,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/eyrieux/belsentes-le-nassier-rm4969/"
   },
@@ -3221,7 +3309,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/eyrieux/belsentes-le-nassier-rm4969/"
   },
@@ -3232,7 +3321,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/eyrieux/belsentes-le-nassier-rm4969/"
   },
@@ -3243,7 +3333,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/isarco-eisack/campo-trens-freienfeld-mezzaselva-mittewald-rm686/"
   },
@@ -3254,7 +3345,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/isorno/bagni-di-cravegia-comologno-rm220/"
   },
@@ -3265,7 +3357,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/isorno/bagni-di-cravegia-comologno-rm220/"
   },
@@ -3276,7 +3369,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/isorno/bagni-di-cravegia-comologno-rm220/"
   },
@@ -3287,7 +3381,8 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/isorno/bagni-di-cravegia-comologno-rm220/"
   },
@@ -3298,9 +3393,214 @@
     "en",
     "ca",
     "fr",
-    "it"
+    "it",
+    "pl"
    ],
    "example": "/rios/isorno/bagni-di-cravegia-comologno-rm220/"
+  },
+  {
+   "t": "Captazione dell'acqua - Loco",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/isorno/bagni-di-cravegia-comologno-rm220/"
+  },
+  {
+   "t": "Loco - Golino",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/isorno/bagni-di-cravegia-comologno-rm220/"
+  },
+  {
+   "t": "Soča river en packraft",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/koritnica/"
+  },
+  {
+   "t": "Landquart",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/landquart/gulfia-serneus-rm4919/"
+  },
+  {
+   "t": "Achestürze (Tumpen - Habichen)",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
+  },
+  {
+   "t": "Kühtrain Schlucht",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
+  },
+  {
+   "t": "Obere (Sölden - Bruggen)",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
+  },
+  {
+   "t": "Bruggen - Astlehn",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
+  },
+  {
+   "t": "Mittlere (Au - Köfelser Brücke)",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
+  },
+  {
+   "t": "Köfelser Strecke (Brücke - Umhausen)",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
+  },
+  {
+   "t": "Wellerbrücke (Habichen - Oetz)",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
+  },
+  {
+   "t": "Claro - Bellinzona",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/ticino/claro-bellinzona-rm127/"
+  },
+  {
+   "t": "Oberer 1 (Bedretto - Fontana)",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/ticino/claro-bellinzona-rm127/"
+  },
+  {
+   "t": "Oberer 2 (Fontana - Airolo)",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/ticino/claro-bellinzona-rm127/"
+  },
+  {
+   "t": "Stalvedro - E.W. Ritom",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/ticino/claro-bellinzona-rm127/"
+  },
+  {
+   "t": "E.W. Ritom - Rodi-Fiesso",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/ticino/claro-bellinzona-rm127/"
+  },
+  {
+   "t": "Ticinetto - Giornico",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/ticino/claro-bellinzona-rm127/"
   }
  ]
 }
