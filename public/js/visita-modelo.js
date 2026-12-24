@@ -2,7 +2,8 @@
 
 /**
  * page: apartado al que se entra · show: lo que queda a la vista (varios selectores = lo que ocupan juntos) · open: lo que se
- * abre mientras dura el paso (filtros, capas, ficha, menu) · top: hasta dónde se baja la página · name: su enlace en el menú.
+ * abre mientras dura el paso (filtros, capas, ficha, menu) · top: hasta dónde se baja la página · name: su enlace en el menú
+ * party: el final, con la escena animada y cómo apoyar la guía; no señala nada.
  */
 export const STEPS = [
   { page: '/', show: ['#map'], title: 'El mapa', text: 'Cada línea o punto es un tramo de río. Acércate y toca uno para abrir su ficha.' },
@@ -19,7 +20,9 @@ export const STEPS = [
   { page: '/expediciones/', name: 1, title: 'Expediciones', text: 'Los viajes de packraft y kayak: los próximos, los que ya hemos hecho y la lista de deseos.' },
   { page: '/libros/', name: 1, title: 'Libros', text: 'Las guías en papel que usamos y en qué tramos aparece cada una.' },
   { page: '/participa/', name: 1, title: 'Participa', text: 'Valora un tramo, apunta un descenso o avisa de un peligro. Con tu cuenta, lo que se aprueba suma gotas.' },
-  { page: '/participa/', show: ['.acct-me, .acct-in'], title: 'Tu cuenta', text: 'Tus favoritos y los tramos que sigues, en todos tus dispositivos. Desde aquí puedes repetir la visita cuando quieras.' },
+  { page: '/proponer/', name: 1, title: 'Aporta', text: '¿Conoces un tramo que falta? Añádelo, con o sin GPX, o apunta un descenso a uno que ya está. Lo revisamos y lo publicamos.' },
+  { page: '/proponer/', show: ['.acct-me, .acct-in'], title: 'Tu cuenta', text: 'Tus favoritos y los tramos que sigues, en todos tus dispositivos. Desde aquí puedes repetir la visita cuando quieras.' },
+  { page: '/proponer/', show: [], party: 1, title: '¡Has hecho toda la visita!', text: 'Enhorabuena: ya conoces toda la guía. Como te puedes imaginar, es mucho trabajo. ¿Nos ayudas a mantenerla? Si aún no eres socio, puedes hacerte socio o invitarnos a un café.' },
 ];
 export const EXAMPLE = 'ter-packraft-al-riu-ter-del-pasteral-a-bonmati';
 

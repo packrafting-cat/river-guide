@@ -14,3 +14,6 @@
 .vs [hidden] { display: none; } .vs button:focus-visible { outline: 3px solid #19a7a0; outline-offset: 2px; }
 [data-theme=dark] .vs-card { background: #172a35; color: #e3edf2; } [data-theme=dark] :is(.vs-step, .vs-quit) { color: #a9bcc6; } [data-theme=dark] .vs-bar { background: #2b4250; } [data-theme=dark] .vs-bar i { background: #2ccdc4; }
 @media (prefers-reduced-motion: no-preference) { .vs-dim { animation: vs-in .2s; } .vs-card { transition: left .2s, top .2s; } @keyframes vs-in { from { opacity: 0; } } }
+.vs-party { max-height: calc(100dvh - 24px); overflow: hidden auto; } .vs-scene { position: relative; height: 170px; margin: -8px -16px 4px; border-radius: 16px 16px 0 0; overflow: hidden; }
+.vs-help { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; } .vs-help .btn { display: inline-flex; align-items: center; flex: 1 1 auto; justify-content: center; min-height: 44px; font-size: 15px; } .vs-help .btn.primary { background: #0d6f6a; border-color: #0d6f6a; color: #fff; } .vs-help .btn.coffee { background: #fd0; border-color: #e6c500; color: #2b2200; }
+@media (max-height: 480px) { .vs-scene { display: none; } }

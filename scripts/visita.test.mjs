@@ -8,7 +8,7 @@ import { EXAMPLE, STEPS, place, stepFor } from '../public/js/visita-modelo.js';
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 test('empieza en el mapa, recorre los apartados del menú en orden y cada página existe', () => {
   assert.equal(STEPS[0].page, '/');
-  assert.deepEqual([...new Set(STEPS.map((s) => s.page))], ['/', '/guia/', '/rios/', '/tramos/', '/calendario/', '/expediciones/', '/libros/', '/participa/']);
+  assert.deepEqual([...new Set(STEPS.map((s) => s.page))], ['/', '/guia/', '/rios/', '/tramos/', '/calendario/', '/expediciones/', '/libros/', '/participa/', '/proponer/']);
   for (const s of STEPS) assert.ok(existsSync(new URL(`../public${s.page}index.html`, import.meta.url)), s.page);
   assert.ok(existsSync(new URL(`../public/data/sections/${EXAMPLE}.json`, import.meta.url)), 'la ficha de ejemplo sigue en la guía');
   const map = read('public/index.html');
@@ -36,7 +36,13 @@ test('la ficha nunca se sale de la pantalla ni tapa lo señalado', () => {
   }
   assert.equal(place(null, { w: 366, h: 250 }, { w: 390, h: 844 }).hole, null);
 });
+test('acaba felicitando, sin señalar nada, con la escena de «¡Gracias!» y los enlaces de apoyo', async () => {
+  assert.ok(STEPS.at(-1).party && !STEPS.at(-1).show.length); assert.equal(STEPS.filter((s) => s.party).length, 1);
+  const { DROPS, SCENE } = await import('../public/js/gracias.js'), css = read('public/css/escena.css');
+  assert.ok(SCENE.includes('gx-trip') && DROPS.includes('gx-drops') && css.includes('@keyframes gx-drop') && css.includes('prefers-reduced-motion'));
+  assert.ok(read('public/mi/index.html').includes('/css/escena.css'), '/mi/ también la usa');
+});
 test('los textos están en todos los idiomas', () => {
-  const extra = ['Visita virtual', 'Empezar la visita virtual', 'Volver al mapa', 'Saltar', 'Cerrar', 'Atrás', 'Siguiente'];
+  const extra = ['Visita virtual', 'Empezar la visita virtual', 'Volver al mapa', 'Saltar', 'Cerrar', 'Atrás', 'Siguiente', '🛶 Hazte socio', '☕ Invítanos a un café'];
   for (const l of ['en', 'ca', 'fr', 'it', 'pl']) { const d = JSON.parse(read(`public/i18n/${l}.json`)); for (const t of [...extra, ...STEPS.flatMap((s) => [s.title, s.text])]) assert.ok(d[t] || ui3.some((r) => r[0] === t && r[['en', 'ca', 'fr', 'it', 'pl'].indexOf(l) + 1]), `${l}: ${t}`); }
 });
