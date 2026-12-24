@@ -2,6 +2,7 @@
 // Datos: /data/calendar.json (lo genera la sincronización a partir de la columna «Dia»).
 // 45 · Cifras reales: «n» = descensos (columna «#»), «kp» = km remados (columna «Km1»), «v» = visita sin descenso.
 import { gradeClass } from './config.js';
+import { yearFigures, yearsOf, figuresReady, figuresFailed } from './cifras.js';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const norm = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -83,15 +84,7 @@ function renderYear() {
   const byDay = new Map();
   for (const e of inYear) byDay.set(e.d, (byDay.get(e.d) || []).concat(e));
 
-  const done = inYear.filter((e) => !isVisit(e));
-  const stats = {
-    days: new Set(done.map((e) => e.d)).size,
-    n: done.reduce((a, e) => a + nOf(e), 0),
-    km: fmtKm(done.reduce((a, e) => a + kmOf(e), 0)),
-    rivers: new Set(done.filter((e) => nOf(e)).map((e) => norm(e.r))).size,
-    vis: inYear.length - done.length,
-  };
-  for (const [k, v] of Object.entries(stats)) { const el = document.querySelector(`#cal-stats [data-k="${k}"]`); if (el) el.textContent = v; }
+  for (const [k, v] of Object.entries(yearFigures(inYear))) { const el = document.querySelector(`#cal-stats [data-k="${k}"]`); if (el) el.textContent = v; }
 
   let html = '';
   for (let m = 0; m < 12; m++) {
@@ -193,9 +186,12 @@ async function init() {
     all = await res.json();
   } catch {
     $('#cal-out').innerHTML = '<p class="idx-empty">No se pudo cargar el calendario.</p>';
+    figuresFailed($('#cal-stats'), init);
+    $('#cal-months').textContent = ' '; // suelta el hueco reservado: el aviso de abajo queda a la vista
     return;
   }
-  years = [...new Set(all.map((e) => Number(e.d.slice(0, 4))))].sort((a, b) => a - b);
+  figuresReady($('#cal-stats'));
+  years = yearsOf(all);
   if (!years.length) { $('#cal-out').innerHTML = '<p class="idx-empty">Todavía no hay descensos con fecha.</p>'; return; }
   if (!st.year || !years.includes(st.year)) st.year = st.day ? Number(st.day.slice(0, 4)) : years[years.length - 1];
   if (st.year < years[0] || st.year > years[years.length - 1]) st.year = years[years.length - 1];

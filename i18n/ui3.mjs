@@ -908,7 +908,6 @@ export default [
   ["~Álbum completo {x} en Google Fotos ↗", "Full album {x} on Google Photos ↗", "Àlbum complet {x} a Google Fotos ↗", "Album complet {x} sur Google Photos ↗", "Album completo {x} su Google Foto ↗"],
   ["El archivo no es un GPX válido.", "The file is not a valid GPX.", "El fitxer no és un GPX vàlid.", "Le fichier n'est pas un GPX valide.", "Il file non è un GPX valido."],
   ["El GPX no tiene puntos de track.", "The GPX has no track points.", "El GPX no té punts de track.", "Le GPX ne contient pas de points de trace.", "Il GPX non ha punti traccia."],
-  ["~Datos actualizados el {x}.", "Data updated on {x}.", "Dades actualitzades el {x}.", "Données mises à jour le {x}.", "Dati aggiornati il {x}."],
   ["Leer más en el blog ↗", "Read more on the blog ↗", "Llegeix més al blog ↗", "En savoir plus sur le blog ↗", "Leggi di più sul blog ↗"],
   ["~Leer más en el blog {x} ↗", "Read more on the blog {x} ↗", "Llegeix més al blog {x} ↗", "En savoir plus sur le blog {x} ↗", "Leggi di più sul blog {x} ↗"],
   ["Preguntar a Packrafting.cat ↗", "Ask Packrafting.cat ↗", "Pregunta a Packrafting.cat ↗", "Demander à Packrafting.cat ↗", "Chiedi a Packrafting.cat ↗"],

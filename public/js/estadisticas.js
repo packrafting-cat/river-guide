@@ -2,6 +2,7 @@
 // país y dificultad. Datos: /data/calendar.json. Solo cuentan los descensos reales: «n» = columna «#»
 // (descensos de la fila) y «kp» = columna «Km1» (km remados). «cm» = aportado por la comunidad: cuenta 1 y los km
 // del tramo, pero no para el objetivo anual. /data/descensos-aprox.json trae los que no tienen día exacto. Las visitas sin descenso («v») no suman.
+import { nOf, kmOf, isDay, countriesOf, summary, statsFigures, figuresReady, figuresFailed } from './cifras.js';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const norm = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
@@ -12,15 +13,10 @@ const MONTHS_L = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio'
 const GOALS = { 2026: 2000 };
 const GRADES = [['1', 'I–II', '#2f9e5b'], ['3', 'III', '#2378c8'], ['4', 'IV', '#e0671f'], ['5', 'V o más', '#1b1b1b'], ['6', 'Aguas tranquilas', '#4fb3d9'], ['0', 'Sin grado', '#8a97a0']];
 const gradeKey = (e) => (e.at ? 6 : !e.g1 ? 0 : e.g1 <= 2 ? 1 : e.g1 >= 5 ? 5 : e.g1);
-const nOf = (e) => (e.v ? 0 : e.n ?? 1);
-const kmOf = (e) => (e.v ? 0 : e.kp ?? e.k ?? 0);
-const countriesOf = (e) => e.cs || String(e.c || '').split(/\s*,\s*/).filter(Boolean);
 const cal = (q) => `/calendario/?${new URLSearchParams(q)}`;
 
 const params = new URLSearchParams(location.search);
 const st = { year: params.get('año') || '', at: params.get('tipo') || '', who: params.get('quien') || '' };
-const isDay = (d) => d.length === 10;
-const dayCount = (l) => new Set(l.map((e) => e.d).filter(isDay)).size;
 let all = [];
 
 function save() {
@@ -29,17 +25,6 @@ function save() {
   if (st.at) p.set('tipo', st.at);
   if (st.who) p.set('quien', st.who);
   history.replaceState(null, '', p.toString() ? `?${p}` : location.pathname);
-}
-
-function summary(list) {
-  const done = list.filter((e) => !e.v);
-  return {
-    km: done.reduce((a, e) => a + kmOf(e), 0),
-    n: done.reduce((a, e) => a + nOf(e), 0),
-    days: dayCount(done),
-    rivers: new Set(done.filter(nOf).map((e) => norm(e.r))).size,
-    countries: new Set(done.filter(nOf).flatMap(countriesOf).filter(Boolean)).size,
-  };
 }
 
 /** Agrupa por una clave y suma km, descensos y días. */
@@ -89,7 +74,7 @@ function render() {
   if (st.at === 'at') list = list.filter((e) => e.at);
   if (st.at === 'ww') list = list.filter((e) => !e.at);
   const s = summary(list);
-  for (const [k, v] of Object.entries({ km: fmt(s.km), n: fmt(s.n), days: fmt(s.days), rivers: fmt(s.rivers), countries: fmt(s.countries) })) {
+  for (const [k, v] of Object.entries(statsFigures(list))) {
     const el = document.querySelector(`#st-head [data-k="${k}"]`);
     if (el) el.textContent = v;
   }
@@ -170,10 +155,11 @@ function render() {
 
 async function init() {
   try { all = await (await fetch('/data/calendar.json', { cache: 'no-store' })).json(); } catch {
-    $('#st-out').innerHTML = '<p class="idx-empty">No se pudieron cargar los datos.</p>'; return;
+    $('#st-out').innerHTML = '<p class="idx-empty">No se pudieron cargar los datos.</p>'; figuresFailed($('#st-head'), init); return;
   }
   const approx = await fetch('/data/descensos-aprox.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
   all = all.concat(approx);
+  figuresReady($('#st-head'));
   const years = [...new Set(all.filter((e) => !e.v && e.d).map((e) => e.d.slice(0, 4)))].sort().reverse();
   $('#st-year').innerHTML += years.map((y) => `<option>${y}</option>`).join('');
   if (st.year && !years.includes(st.year)) st.year = '';
