@@ -1,6 +1,7 @@
 // /calendario-2027/: los socios votan las fotos, proponen las suyas, completan los pies y piden su calendario.
 import { call, login, supported } from '/js/passkey.js?v=1';
 import { dataNote } from '/js/aviso-datos.js?v=1';
+import { montarSubida } from '/js/fotos.js?v=7';
 import { ANYO, CIERRE, ENTREGA, MAX, MESES, PEDIDOS, TIPOS, conjunta, mesDe, talla } from '/js/calendario-fotos-modelo.js';
 
 const $ = (s) => document.querySelector(s), esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -127,10 +128,30 @@ function pintarPropias() {
   const mias = D.fotos.filter((f) => f.mia), quedan = MAX.propias - mias.length, ESTADO = { nueva: 'Por revisar', si: 'Aceptada', no: 'No elegida' };
   $('#propias').innerHTML = `<h2>Propón tus fotos</h2><p>De packraft o de paisajes de río, mejor apaisadas y en tamaño original. Hasta ${MAX.propias} por persona.</p>
     ${mias.length ? `<ul class="cf-mias">${mias.map((f) => `<li>${img(f, 'w300-h220-c')}<span>${nombreMes(f.mes)} · ${ESTADO[f.estado]}</span><button type="button" class="btn-link" data-quitar="${f.id}">Retirar</button></li>`).join('')}</ul>` : ''}
-    ${!D.cierre.votos ? '' : quedan > 0 ? `<form id="alb"><label>Enlace de tu álbum de Google Fotos<input type="url" inputmode="url" placeholder="https://photos.app.goo.gl/…" required></label><p class="meta">En Google Fotos: abre el álbum, «Compartir», «Crear enlace» y pégalo aquí.</p><button class="btn primary">Ver mis fotos</button></form><div id="elige"></div>` : '<p class="meta">Ya has propuesto todas las que caben. Retira alguna para cambiarla.</p>'}`;
+    ${!D.cierre.votos ? '' : quedan > 0 ? `<div id="sube"></div><form id="datos" hidden>${campos()}</form>
+    <details class="cf-alb"><summary>¿Las tienes en un álbum de Google Fotos? Pega el enlace</summary><form id="alb"><label>Enlace de tu álbum de Google Fotos<input type="url" inputmode="url" placeholder="https://photos.app.goo.gl/…" required></label><p class="meta">En Google Fotos: abre el álbum, «Compartir», «Crear enlace» y pégalo aquí.</p><button class="btn">Ver mis fotos</button></form><div id="elige"></div></details>` : '<p class="meta">Ya has propuesto todas las que caben. Retira alguna para cambiarla.</p>'}`;
   $('#propias').querySelectorAll('[data-quitar]').forEach((b) => { b.onclick = async () => { b.disabled = true; try { await api(`/propias/${b.dataset.quitar}`, 'DELETE'); D.fotos = D.fotos.filter((f) => f.id !== Number(b.dataset.quitar)); pintarPropias(); pintarFotos(); avisar('Foto retirada.'); } catch (x) { avisar(x.message, true); b.disabled = false; } }; });
-  if ($('#alb')) $('#alb').onsubmit = abrir;
+  if (!$('#alb')) return;
+  $('#alb').onsubmit = abrir;
+  const datos = $('#datos'), boton = datos.querySelector('button');
+  const sub = montarSubida($('#sube'), { ctx: 'calendario', enForm: true, nota: 'Solo las veis tú y el equipo hasta que se aceptan.', max: quedan, vale: (w, h) => talla({ w, h }) !== 'no', noVale: 'Alguna foto es demasiado pequeña para imprimirla. Prueba con la original, no con la que llega por WhatsApp.',
+    alCambiar: (n) => { datos.hidden = !n; boton.textContent = `Proponer ${n} ${n === 1 ? 'foto' : 'fotos'}`; },
+    // Si alguna no ha subido, se quedan ella y sus datos para reintentarlo; las demás ya están propuestas.
+    alAcabar: async (l) => {
+      const f = datos.elements, m = f.mes.value;
+      try {
+        const r = await api('/propias', 'POST', { subidas: l.map((x) => x.id), ...(m === '' ? {} : { mes: Number(m) }), tipo: f.tipo.value, autor: f.autor.value, permiso: f.permiso.checked });
+        D = await api(); if (!sub.hay()) pintarPropias(); gracias(r);
+      } catch (x) { avisar(x.message, true); }
+    } });
+  datos.onsubmit = async (ev) => { ev.preventDefault(); if (!sub.hay()) return; datos.classList.add('enviando'); try { await sub.enviar('calendario', datos.elements.autor.value.trim()); } finally { datos.classList.remove('enviando'); } };
 }
+const gracias = (r) => avisar(r.nuevas ? `¡Gracias! ${r.nuevas === 1 ? 'Tu foto espera' : `Tus ${r.nuevas} fotos esperan`} la revisión del equipo.` : 'Esas fotos ya estaban propuestas.');
+const campos = () => `<div class="cf-dos"><label>Para qué calendario<select name="tipo">${Object.entries(TIPOS).map(([k, t]) => `<option value="${k}">${t}</option>`).join('')}</select></label>
+      <label>Mes<select name="mes"><option value="">El de cada foto</option>${MESES.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('')}<option value="0">Portada</option></select></label></div>
+      <label>¿De quién son las fotos?<input name="autor" maxlength="${MAX.autor}" required placeholder="Nombre y apellido de quien las hizo"></label>
+      <label class="check"><input type="checkbox" name="permiso" required> Quien las hizo y las personas que se reconocen están de acuerdo en que salgan en el calendario, impreso y en la web<small>Si sale algún menor, hace falta el permiso escrito de sus tutores.</small></label>
+      ${dataNote('calendario')}<button class="btn primary">Proponer</button>`;
 async function abrir(e) {
   e.preventDefault();
   const u = e.target.querySelector('input').value.trim(), z = $('#elige'); elegidas = new Map(); z.innerHTML = '<p>Abriendo el álbum…</p>';
@@ -140,11 +161,7 @@ async function abrir(e) {
   album = { u, l };
   z.innerHTML = `<p>Toca las que quieras proponer (hasta ${quedan}).${todas.length > l.length ? ` ${todas.length - l.length} no salen porque son pequeñas para imprimir.` : ''}</p>
     <div class="cf-rejilla">${l.map((f) => `<button type="button" data-i="${f.i}" aria-pressed="false" aria-label="Foto ${f.i + 1}">${img(f, 'w300-h220-c')}</button>`).join('')}</div>
-    <form id="manda" hidden><div class="cf-dos"><label>Para qué calendario<select name="tipo">${Object.entries(TIPOS).map(([k, t]) => `<option value="${k}">${t}</option>`).join('')}</select></label>
-      <label>Mes<select name="mes"><option value="">El de cada foto</option>${MESES.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('')}<option value="0">Portada</option></select></label></div>
-      <label>¿De quién son las fotos?<input name="autor" maxlength="${MAX.autor}" required placeholder="Nombre y apellido de quien las hizo"></label>
-      <label class="check"><input type="checkbox" name="permiso" required> Quien las hizo y las personas que se reconocen están de acuerdo en que salgan en el calendario, impreso y en la web<small>Si sale algún menor, hace falta el permiso escrito de sus tutores.</small></label>
-      ${dataNote('calendario')}<button class="btn primary">Proponer</button></form>`;
+    <form id="manda" hidden>${campos()}</form>`;
   z.querySelector('.cf-rejilla').onclick = (ev) => {
     const b = ev.target.closest('button'); if (!b) return;
     const f = l[Number(b.dataset.i)];
@@ -157,7 +174,7 @@ async function abrir(e) {
     if (b) b.disabled = true;
     try {
       const r = await api('/propias', 'POST', { fotos: l2, tipo: f.tipo.value, album: album.u, autor: f.autor.value, permiso: f.permiso.checked });
-      D = await api(); pintarPropias(); avisar(r.nuevas ? `¡Gracias! ${r.nuevas === 1 ? 'Tu foto espera' : `Tus ${r.nuevas} fotos esperan`} la revisión del equipo.` : 'Esas fotos ya estaban propuestas.');
+      D = await api(); pintarPropias(); gracias(r);
     } catch (x) { avisar(x.message, true); if (b) b.disabled = false; }
   };
 }

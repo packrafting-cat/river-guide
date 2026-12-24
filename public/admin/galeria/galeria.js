@@ -1,6 +1,6 @@
 // Fotos subidas desde la guía: revisar las de quien no es socio, conectar la cuenta de Google de la guía y probar el componente.
 import { api, can, gate, sensitive } from '/admin/session.js?v=1';
-import { montarGaleria, montarSubida } from '/js/fotos.js?v=6';
+import { montarGaleria, montarSubida } from '/js/fotos.js?v=7';
 import { pedirCodigo, preparar } from '/js/fotos-drive.js?v=2';
 
 const $ = (s) => document.querySelector(s), say = (t) => { $('#msg').textContent = t; };

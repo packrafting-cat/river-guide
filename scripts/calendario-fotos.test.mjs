@@ -6,7 +6,8 @@ import { onRequest } from '../functions/api/calfotos/[[path]].js';
 import { onRequestGet as album } from '../functions/api/album.js';
 import { ensureAuth, openSession } from '../functions/_lib/auth.js';
 import { ensureReferences } from '../functions/_lib/references.js';
-import { calFotosOnDelete } from '../functions/_lib/cal-fotos.js';
+import { calFotosOnDelete, retirarSrc } from '../functions/_lib/cal-fotos.js';
+import { ensureFotos, publicas } from '../functions/_lib/fotos.js';
 import { mine } from '../functions/_lib/avisos.js';
 import { comoEventos, faltas, leerMio } from '../public/js/calendario-mio-modelo.js';
 import { mes } from '../public/admin/calendario/modelo.js';
@@ -183,4 +184,14 @@ test('de quién es la foto: cuentas, socios y compañeros, buscando por principi
   const l = [{ name: 'Andoni Put' }, { name: 'José Pérez', also: ['Pepe'] }, { name: 'Ana Ruiz' }], n = (...a) => buscar(l, ...a).map((p) => p.name);
   assert.deepEqual(n('per jo'), ['José Pérez']); assert.deepEqual(n('pepe'), ['José Pérez']); assert.deepEqual(n('oni'), []); assert.deepEqual(n('an'), ['Ana Ruiz', 'Andoni Put']);
   assert.deepEqual(n('', ['José Pérez', 'Rowild']), ['José Pérez', 'Rowild', 'Ana Ruiz', 'Andoni Put']);
+});
+test('fotos subidas a la guía: solo las suyas, a tamaño de imprenta; al retirarlas o borrarlas dejan de ser candidatas', async () => {
+  const { go, sql, db, env } = await sitio(); await ensureFotos(db);
+  const sube = (id, quien, x = {}) => { const f = { ctx: 'calendario', estado: 'ok', w: 6000, h: 4000, ...x }; sql.prepare("INSERT INTO fotos (id, quien, casa, orig, web, w, h, t, ctx, vis, estado, created) VALUES (?, ?, 'socio', 'o', ?, ?, ?, ?, ?, 'si', ?, '2026-12-24')").run(id, `u:${quien}`, `ArchivoDeDrive${id.padStart(12, '0')}`, f.w, f.h, Date.parse('2026-05-10T12:00:00Z'), f.ctx, f.estado); };
+  sube('a', 'ana'); sube('b', 'ana', { w: 6001 }); sube('c', 'leo'); sube('d', 'ana', { ctx: 'tramo:x' }); sube('e', 'ana', { w: 900, h: 600 });
+  const r = await go('propias', 'ana', 'POST', { subidas: ['a', 'b', 'c', 'd', 'e'], tipo: 'paisajes', autor: 'Ana Ruiz', permiso: true }); assert.deepEqual([r.s, r.j.nuevas, r.j.fuera], [200, 2, 1]);
+  const l = (await go('', 'ana')).j.fotos; assert.deepEqual(l.map((f) => [f.mes, f.w, f.estado]), [[5, 4000, 'nueva'], [5, 4000, 'nueva']].slice(0, l.length)); assert.match(l[0].src, /\/d\/ArchivoDeDrive/);
+  assert.equal((await go('', 'leo')).j.fotos.length, 0, 'nadie más las ve'); assert.equal((await publicas(db, 'calendario')).status, 404);
+  assert.equal((await go(`propias/${l[0].id}`, 'ana', 'DELETE')).s, 200); assert.equal(sql.prepare("SELECT COUNT(*) AS n FROM fotos WHERE estado = 'no'").get().n, 1);
+  await retirarSrc(db, 'leo', l[1].src); assert.equal((await go('', 'ana')).j.fotos.length, 1); await retirarSrc(db, 'ana', l[1].src); assert.equal((await go('', 'ana')).j.fotos.length, 0);
 });
