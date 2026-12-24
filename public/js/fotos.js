@@ -8,7 +8,7 @@
 import { LADO, LADO_CAL, MAX_ORIGINAL, MAX_WEB, TIPOS, fechaExif, paraVisor, reducir } from './fotos-modelo.js?v=3';
 import * as drive from './fotos-drive.js?v=2';
 import { openGallery } from './gallery.js?v=2';
-import { call } from './passkey.js?v=1';
+import { call } from './passkey.js?v=2';
 import { dataNote } from './aviso-datos.js?v=1';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);

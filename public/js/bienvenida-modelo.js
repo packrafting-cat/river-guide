@@ -45,6 +45,8 @@ export function toggleLayer(layers, id, on) {
   const next = layers.filter((l) => l !== id).concat(on ? [id] : []);
   return ['puntos', 'trazados', 'caudales'].some((l) => next.includes(l)) ? next : null;
 }
+/** Alias que se propone a partir del email: lo que va antes de la @, sin la etiqueta «+algo». */
+export const aliasOf = (email) => email.split('@')[0].split('+')[0] || undefined;
 /** Tramos con lectura reciente de su propio medidor. */
 export const liveCount = (levels) => Object.values(levels || {}).filter((v) => !['stale', 'reference', 'none'].includes(v.l)).length;
 /** Por dónde seguir en la guía de inicio: { n }, o null si no hay nada guardado o no vale. */

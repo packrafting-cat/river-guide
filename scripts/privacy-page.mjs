@@ -31,6 +31,7 @@ export const SECTIONS = [
   ]],
   ['Si tienes una cuenta', [
     'Guardamos tu nombre o alias, la clave pública de cada dispositivo y qué aportaciones son tuyas. Tu huella o tu cara nunca salen de tu dispositivo, y no hay contraseña.',
+    'Si creas la cuenta solo con el email, tu alias es lo que va antes de la @. Puedes cambiarlo en «Mi guía».',
     'Si abres una compra conjunta después de entrar en tu cuenta, la unimos a ella para avisarte de cómo va. Al borrar la cuenta, se separan.',
     'El email de recuperación es opcional. Se guarda cifrado y solo se usa para confirmar la dirección y para que recuperes la cuenta.',
     'Guardamos qué notificaciones de la campana has leído, para que no te salgan otra vez en tus otros dispositivos.',

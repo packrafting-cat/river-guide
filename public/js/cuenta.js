@@ -1,5 +1,5 @@
 // «Tu cuenta» en /mi/: crearla y entrar con passkey, unir lo enviado sin cuenta, dispositivos y borrado.
-import { call, deviceName, login, register, signup, supported } from './passkey.js?v=1';
+import { call, deviceName, login, register, signup, supported } from './passkey.js?v=2';
 import { cid } from './comunidad.js?v=6';
 import { getSettings } from './settings.js?v=3';
 

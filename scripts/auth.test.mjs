@@ -393,6 +393,9 @@ test('desde la guía de inicio se crea sin alias: nombre provisional, que se pue
   assert.equal((await go('signup/verify', 'POST', { credential: await dev.create(o.j.publicKey) })).s, 201);
   assert.match((await go('me')).j.account.name, /^Palista \d{4}$/);
   assert.equal((await go('account', 'PUT', { name: 'Marta' })).s, 200); assert.equal((await go('me')).j.account.name, 'Marta');
+  const named = async (alias) => (await browser(env)('signup/options', 'POST', { alias })).j.publicKey.user.name;
+  assert.equal(await named('ana.garcia'), 'ana.garcia');
+  for (const bad of ['600123456', '1234', 'a.com']) assert.match(await named(bad), /^Palista \d{4}$/, bad);
 });
 test('segundo dispositivo de una cuenta pública', async () => {
   const env = openSite(), go = browser(env);
