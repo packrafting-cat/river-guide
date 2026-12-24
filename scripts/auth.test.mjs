@@ -11,7 +11,8 @@ import { schema as pushSchema } from '../functions/_lib/push.js';
 import { relyingParty } from '../functions/_lib/webauthn.js';
 import { CAPS, compose, inviteText, sendMail } from '../functions/_lib/mail.js';
 import { purgeMembers } from '../functions/_lib/members.js';
-import { groupOf, unlinked } from '../public/admin/socios/cuentas.js';
+import { googleAddress } from '../functions/_lib/cuentas-google.js';
+import { groupOf, readAccounts, unlinked } from '../public/admin/socios/cuentas.js';
 import { fichasFor } from '../public/js/nombres-ficha.js';
 import { readMembers } from '../public/admin/socios/leer.js';
 import { indexes, normalizeEmail, open as openEmail, seal } from '../functions/_lib/emails.js';
@@ -492,7 +493,7 @@ function mailbox(t, { status = 200 } = {}) {
   globalThis.fetch = async (url, o) => {
     assert.equal(url, 'https://api.mailjet.com/v3.1/send');
     const m = JSON.parse(o.body).Messages[0];
-    sent.push({ to: m.To[0].Email, m, code: m.TextPart.match(/#(?:correo|recuperar|socio)=([\w-]{43})/)[1], auth: o.headers.authorization });
+    sent.push({ to: m.To[0].Email, m, code: m.TextPart.match(/#(?:correo|recuperar|socio)=([\w-]{43})/)?.[1], auth: o.headers.authorization });
     return Response.json({ Messages: [{ Status: status === 200 ? 'success' : 'error' }] }, { status });
   };
   t.after(() => { globalThis.fetch = real; });
@@ -748,4 +749,52 @@ test('socios: lo pegado de la hoja se queda en nombre, email, teléfono, número
   assert.deepEqual(r.skipped, [{ name: 'Leo Mar', why: 'mismo email que Eva Mar' }, { name: 'Noa Sol', why: 'sin email' }]);
   assert.ok(!/12345678Z|Mayor/.test(JSON.stringify(r)));
   assert.deepEqual(readMembers('Eva Mar\teva@example.com\t7').people, [{ name: 'Eva Mar', email: 'eva@example.com', number: 7, paid: false, phone: '' }]);
+});
+
+// ------------------------------------------------------------------ cuentas de @packrafting.cat
+test('cuentas de socio: se apuntan cifradas y sin repetir, solo por la persona responsable', async (t) => {
+  mailbox(t); const env = mailSite(), { go } = await person(env, 'owner'), ed = (await person(env, 'editor')).go;
+  await go('socios', 'POST', { people: [eva, { ...eva, name: 'Leo Mar', email: 'leo@example.com' }] });
+  const list = async () => (await go('socios')).j.people, [e, l] = await list(), put = async (accounts, as = go) => (await as('socios/google', 'PUT', { accounts })).s;
+  assert.equal(await put([{ id: e.id, google: 'evamar' }], ed), 403);
+  for (const bad of ['eva@gmail.com', 'eva mar', '@packrafting.cat', 'eva@x.packrafting.cat', '-eva']) assert.equal(await put([{ id: e.id, google: bad }]), 400, bad);
+  assert.equal(await put([]), 400); assert.equal(await put([{ id: 'x', google: 'eva' }]), 404);
+  assert.equal(await put([{ id: e.id, google: 'evamar' }, { id: l.id, google: 'EvaMar@packrafting.cat' }]), 409); assert.equal((await list())[0].google, '', 'si una falla, no se guarda ninguna');
+  assert.equal(await put([{ id: e.id, google: 'EvaMar' }, { id: l.id, google: 'leo@packrafting.cat' }]), 200);
+  assert.deepEqual((await list()).map((p) => p.google), ['evamar@packrafting.cat', 'leo@packrafting.cat']); assert.ok(!/evamar@/i.test(dumpOf(env)));
+  assert.equal(await put([{ id: e.id, google: 'leo' }]), 409); assert.equal(await put([{ id: e.id, google: 'leo' }, { id: l.id, google: 'evamar' }]), 200, 'se pueden intercambiar');
+  assert.equal(await put([{ id: l.id, google: '' }]), 200); assert.equal((await list())[1].google, '');
+  assert.equal(googleAddress(' Eva '), 'eva@packrafting.cat');
+});
+test('cuentas de socio: bienvenida para copiar o por email, y nunca al email de recuperación', async (t) => {
+  const sent = mailbox(t), env = mailSite(), { go } = await person(env, 'owner'), ed = (await person(env, 'editor')).go;
+  await go('socios', 'POST', { people: [eva] }); let [p] = (await go('socios')).j.people; const hi = (body, as = go) => as(`socios/${p.id}/welcome`, 'POST', body);
+  assert.equal((await hi({})).s, 409, 'sin cuenta no hay nada que contar'); await go('socios/google', 'PUT', { accounts: [{ id: p.id, google: 'evamar' }] });
+  assert.equal((await hi({}, ed)).s, 403);
+  const x = (await hi({})).j; assert.match(x.text, /^Hola, Eva![\s\S]*evamar@packrafting\.cat[\s\S]*\/mi\/$/); assert.equal(x.mail, true); assert.equal(sent.length, 0);
+  assert.equal((await go('socios')).j.people[0].welcomed, null, 'verlo no es enviarlo');
+  assert.equal((await hi({ via: 'mail' })).s, 200); assert.equal(sent[0].to, 'eva@example.com'); assert.equal(sent[0].m.Subject, x.subject); assert.match(sent[0].m.HTMLPart, /<b>evamar@packrafting\.cat<\/b>/);
+  [p] = (await go('socios')).j.people; assert.ok(p.welcomed);
+  await go('socios/google', 'PUT', { accounts: [{ id: p.id, google: 'eva.mar' }] }); assert.equal((await go('socios')).j.people[0].welcomed, null, 'otra cuenta, otra bienvenida');
+  await go(`socios/${p.id}/send`, 'POST', {}); await accept(env, sent.at(-1).code); const n = sent.length;
+  assert.equal((await hi({})).j.mail, false); assert.equal((await hi({ via: 'mail' })).s, 409); assert.equal(sent.length, n); assert.equal((await hi({ via: 'wa' })).s, 200);
+  for (const k of ['gwelcome', 'gremind']) for (const l of ['es', 'en', 'ca', 'fr', 'it']) { const c = compose(k, l, 'https://x/', { name: '<b>E', google: 'eva@packrafting.cat' }); assert.match(c.TextPart, /eva@packrafting\.cat[\s\S]*https:\/\/x\//); assert.ok(!/<b>E|\{[na]\}/.test(c.HTMLPart)); }
+});
+test('cuentas de socio: pedir ayuda con sesión o con el email, sin descubrir quién es socio', async (t) => {
+  const sent = mailbox(t), env = mailSite(), { go } = await person(env, 'owner');
+  await go('socios', 'POST', { people: [eva, { ...eva, name: 'Leo Mar', email: 'leo@example.com' }] }); const one = async () => (await go('socios')).j.people.find((x) => x.name === eva.name), p = await one();
+  await go('socios/google', 'PUT', { accounts: [{ id: p.id, google: 'evamar' }] }); await go(`socios/${p.id}/send`, 'POST', {});
+  const ask = (email) => browser(env)('google', 'POST', { email, lang: 'fr' }), n = sent.length;
+  const yes = await ask(' EVA@example.com '), no = await ask('nadie@example.com'), without = await ask('leo@example.com'); assert.deepEqual(yes, no); assert.deepEqual(yes, without);
+  assert.equal(sent.length, n + 1); assert.equal(sent.at(-1).to, 'eva@example.com'); assert.match(sent.at(-1).m.TextPart, /evamar@packrafting\.cat/); assert.equal((await ask('x')).s, 400);
+  assert.ok((await one()).help); assert.equal((await go(`socios/${p.id}/help`, 'DELETE')).s, 200); assert.equal((await one()).help, null);
+  const e = await accept(env, sent[0].code), mine = async () => (await e.go('me')).j.account.google;
+  assert.deepEqual(await mine(), { address: 'evamar@packrafting.cat', help: false }); assert.equal((await e.go('google', 'POST', {})).s, 200); assert.equal((await mine()).help, true); assert.equal(sent.length, n + 1);
+  const b = browser(env); await join(b, await device(), 'Noa'); assert.equal((await b('google', 'POST', {})).s, 404); assert.equal((await b('me')).j.account.google, null);
+  let last; for (let i = 0; i < 12; i++) last = await browser(env)('google', 'POST', { email: 'a@example.com' }, { headers: { 'cf-connecting-ip': '192.0.2.9' } }); assert.equal(last.s, 429);
+});
+test('cuentas de socio: lo pegado se empareja por nombre completo', () => {
+  const people = [{ id: '1', name: 'Éva Mar Soler', google: '' }, { id: '2', name: 'Leo Mar', google: 'leo@packrafting.cat' }, { id: '3', name: 'Ana Sol', google: '' }, { id: '4', name: 'ana sol', google: '' }];
+  const r = readAccounts('eva mar soler, EvaMar\nLeo Mar\tleo@packrafting.cat\nAna Sol, ana\nEva, eva\nLeo Mar, leo@gmail.com\n\nEva Mar Soler, otra', people);
+  assert.deepEqual(r.list, [{ id: '1', name: 'Éva Mar Soler', google: 'evamar@packrafting.cat', was: '' }]); assert.equal(r.same, 1); assert.equal(r.bad.length, 4);
 });

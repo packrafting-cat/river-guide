@@ -49,6 +49,7 @@
     .is-off > span { color: #8a5a00; font-weight: 600; } .is-off:has(.ok) > span { flex-basis: 100%; }
     .other + .other { border-top: 1px solid #e3ebef; margin-top: 8px; padding-top: 8px; }
     .acts .btn { padding-inline: 11px; }
+    .help { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: #fff4cf; color: #5c4300; } .help > span { flex: 1 1 160px; }
     .picks { max-height: 46dvh; overflow: auto; margin: 10px 0; } .picks button { width: 100%; justify-content: space-between; gap: 10px; background: none; border-bottom: 1px solid #e3ebef; border-radius: 0; text-align: left; } .picks b { font-weight: 500; } .picks small { color: #52626c; }
   </style>
 </head>
@@ -67,6 +68,10 @@
       <form><label>Nombre<input name="name" maxlength="40" required autocomplete="off"></label><label>Email<input name="email" type="email" maxlength="120" required autocomplete="off"></label>
         <label>Número de socio<input name="number" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></label><label class="tick"><input type="checkbox" name="paid"> Ha pagado la cuota</label><button class="ok">Añadir</button></form>
     </details>
+    <details class="box" id="accBox"><summary>Apuntar cuentas @packrafting.cat</summary>
+      <p>Una por línea: nombre y apellidos como salen en la lista, una coma y la cuenta. Antes tienen que existir en la <a href="https://admin.google.com/ac/users" target="_blank" rel="noopener">consola de Google</a>. Se guardan cifradas y no se avisa a nadie.</p>
+      <label>Cuentas<textarea id="accs" rows="4" autocomplete="off" spellcheck="false" placeholder="Eva Mar Soler, evamar"></textarea></label><div id="accRead"></div>
+    </details>
     <div class="filters" id="filters"></div>
     <div id="list"></div>
     <details class="box" id="others" hidden><summary></summary><p class="meta">El nombre lo ha escrito cada persona: comprueba que es ella antes de enlazar.</p><div id="othersList"></div></details>
@@ -79,9 +84,12 @@
   <dialog id="wa" aria-labelledby="waT"><h2 id="waT"></h2><p>El enlace es solo para esta persona, sirve una vez y caduca en 14 días. No lo pegues en un grupo.</p>
     <label>Mensaje<textarea id="waText" rows="11" readonly></textarea></label><p id="waMsg" role="status" aria-live="polite"></p>
     <div class="acts"><button type="button" class="ok" id="waCopy">Copiar mensaje</button><button type="button" id="waClose">Cerrar</button></div></dialog>
+  <dialog id="goo" aria-labelledby="gT"><h2 id="gT"></h2><p>Antes, en la <a href="https://admin.google.com/ac/users" target="_blank" rel="noopener">consola de Google</a>, envíale el enlace para poner su contraseña. Este mensaje no lo lleva.</p>
+    <label>Mensaje<textarea id="gText" rows="11" readonly></textarea></label><p class="meta" id="gWaTo"></p><p id="gMsg" role="status" aria-live="polite"></p>
+    <div class="acts"><a class="btn ok" id="gWa" target="_blank" rel="noopener">Abrir WhatsApp</a><button type="button" id="gMail"></button><a class="btn" id="gOwn">Abrir en mi correo</a><button type="button" id="gCopy">Copiar</button><button type="button" id="gClose">Cerrar</button></div></dialog>
   <dialog id="fichas" aria-labelledby="fT"><h2 id="fT"></h2><p class="meta">Una ficha por cuenta. Enlazarla no la publica.</p>
     <input type="search" id="fQ" placeholder="Buscar por nombre" aria-label="Buscar por nombre" autocomplete="off"><div class="picks" id="fList"></div>
     <div class="acts"><button type="button" id="fNone">No tiene ficha</button><button type="button" id="fClose">Cerrar</button></div></dialog>
-  <script type="module" src="/admin/socios/socios.js?v=6"></script>
+  <script type="module" src="/admin/socios/socios.js?v=7"></script>
 </body>
 </html>

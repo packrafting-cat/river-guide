@@ -43,7 +43,8 @@ export const SECTIONS = [
     'Si eres socio de la asociación, lo anotamos en tu cuenta para aplicarte su precio en los regalos.',
     'Si eres socio y tienes ficha de compañero, enlazamos tu cuenta con ella para saber cuál es la tuya. Enlazarla no publica la ficha. Si no es la tuya, escríbenos y lo cambiamos.',
     'Si eres socio, podemos enviarte una invitación con el email que diste a la asociación. Guardamos tu nombre, tu número de socio y tu email cifrado. Si no la aceptas, lo borramos 30 días después de que caduque.',
-    'Si eres socio, podemos guardar también el teléfono que diste a la asociación, cifrado, para escribirte por WhatsApp sobre las compras conjuntas en las que participas. Solo lo ve quien administra la guía y lo borramos si nos lo pides o si sales de la lista de socios.',
+    'Si eres socio, podemos guardar también el teléfono que diste a la asociación, cifrado, para escribirte por WhatsApp sobre las compras conjuntas en las que participas y sobre tu cuenta de socio. Solo lo ve quien administra la guía y lo borramos si nos lo pides o si sales de la lista de socios.',
+    'Si eres socio, podemos crearte una cuenta de Google de la asociación, @packrafting.cat. En la guía guardamos cuál es, cifrada, si te hemos dado la bienvenida y si pides ayuda para entrar. No guardamos la contraseña. Quien administra las cuentas de la asociación puede restablecer el acceso.',
     'Tus ríos preferidos se guardan en tu cuenta y cuentan, sin tu nombre, en el top de la comunidad. Si tienes ficha pública, salen en ella cuando comprobamos que eres tú, y puedes retirarlos cuando quieras.',
     'Puedes borrar la cuenta desde «Mi guía». Lo que aportaste se queda en la guía sin tu nombre.',
   ]],
@@ -57,7 +58,7 @@ export const SECTIONS = [
   ]],
   ['Quién más interviene', [
     'Cloudflare, de Estados Unidos, aloja la guía y su base de datos.',
-    'Mailjet, con servidores en la Unión Europea, envía los emails para confirmar una dirección, recuperar una cuenta o invitar a un socio.',
+    'Mailjet, con servidores en la Unión Europea, envía los emails para confirmar una dirección, recuperar una cuenta, invitar a un socio o hablarle de su cuenta @packrafting.cat.',
     'Los avisos te llegan a través del servicio de tu navegador: Google, Apple, Mozilla o Microsoft.',
     'Los mapas, el tiempo, el caudal del Ebro, las fotos, los vídeos y la música vienen de otras webs: OpenStreetMap, OpenTopoMap, Esri, Open-Meteo, Windy, SAIH Ebro, Google, Wikiloc, Spotify, YouTube, WordPress, Exposure y Ghost. Al cargarlos ven tu dirección IP. Los reproductores de Spotify, los mapas de Google y los tracks de Wikiloc, que pueden usar cookies, solo se cargan si los pulsas, y el tiempo de Windy solo si lo eliges.',
     'Las rutas validadas se guardan también en una hoja de Google. No incluye emails de cuentas.',
