@@ -1,7 +1,7 @@
 // Bienvenida: cuándo sale la invitación y qué ríos se enseñan de ejemplo. Sin DOM: lo usan la web y las pruebas.
 
 /** Solo en el mapa y sin nada en la dirección: quien llega a un tramo o a una búsqueda concreta no se interrumpe. */
-export const isPlainMap = (u) => /^(\/(en|ca|fr|it))?\/$/.test(u.pathname) && !u.search && !u.hash;
+export const isPlainMap = (u) => /^(\/(en|ca|fr|it|pl))?\/$/.test(u.pathname) && !u.search && !u.hash;
 /** ?bienvenida=1 abre las fichas directamente: sirve para compartir el enlace. */
 export const asksWelcome = (u) => u.searchParams.get('bienvenida') === '1';
 

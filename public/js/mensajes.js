@@ -5,9 +5,9 @@ import { deviceEndpoint, openPush } from './push.js?v=3';
 
 const KINDS = { ...WRITTEN, ...PERSONAL };
 const KEY = 'rg-mensajes', CACHE = 'rg-mios';
-const lang = location.pathname.match(/^\/(en|ca|fr|it)(\/|$)/)?.[1] || 'es';
+const lang = location.pathname.match(/^\/(en|ca|fr|it|pl)(\/|$)/)?.[1] || 'es';
 // Formularios: el flotante taparía sus botones. La campana sí está.
-const QUIET = /^(\/(en|ca|fr|it))?\/(proponer|editar|compra|compras|privacidad)\//;
+const QUIET = /^(\/(en|ca|fr|it|pl))?\/(proponer|editar|compra|compras|privacidad)\//;
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
 const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch { return false; } };
 
@@ -283,7 +283,7 @@ export async function initMensajes() {
   // Reactivado: lo que la cuenta tenía apuntado como leído ya no vale.
   if (now.back.length) try { sessionStorage.removeItem(CACHE); } catch { /* sin almacenamiento */ }
   // Lo que se acaba de abrir desde una notificación push ya está leído. En la portada no se ve cuál era: se abre la lista.
-  const home = /^(\/(en|ca|fr|it))?\/$/.test(location.pathname) && !location.search && !location.hash;
+  const home = /^(\/(en|ca|fr|it|pl))?\/$/.test(location.pathname) && !location.search && !location.hash;
   if (from && !home) await onRead([from]);
   await merge();
   start();

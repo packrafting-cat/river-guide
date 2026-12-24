@@ -10,7 +10,7 @@ const params = new URLSearchParams(location.search);
 const legacy = ['año','dia','mes','q','ambito','pais','g','blog','orden','imagen','tipo'].some(k=>params.has(k));
 const views = ['proximos','calendario','descensos','historico'];
 const view = views.includes(params.get('vista')) ? params.get('vista') : legacy ? 'descensos' : 'proximos';
-const locale = location.pathname.match(/^\/(ca|en|fr|it)(\/|$)/)?.[1] || 'es';
+const locale = location.pathname.match(/^\/(ca|en|fr|it|pl)(\/|$)/)?.[1] || 'es';
 const dnames = new Intl.DisplayNames([locale],{type:'region'});
 const place = e => { try { return e.country && dnames.of(e.country) || ''; } catch { return e.country || ''; } };
 const iso = d => [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');

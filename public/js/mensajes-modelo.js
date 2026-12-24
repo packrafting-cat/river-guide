@@ -4,7 +4,7 @@ export const KINDS = { importante: ['📣', 'Importante'], novedad: ['✨', 'Nov
 export const PERSONAL = { tramos: ['🔔', 'Mis tramos'], aportaciones: ['🙌', 'Mis aportaciones'], compras: ['🛒', 'Compras conjuntas'], calendario: ['📅', 'Calendario de socios'] };
 /** Las correcciones se quedan en la lista: ni flotan ni suman al número de la campana. */
 export const quiet = (kind) => kind === 'correccion';
-export const LANGS = ['ca', 'en', 'fr', 'it'];
+export const LANGS = ['ca', 'en', 'fr', 'it', 'pl'];
 /** text: lo que se lee del texto, sin contar las direcciones de sus enlaces · body: todo lo que se escribe. */
 export const LIMITS = { title: 80, body: 1200, text: 400, cta: 40, url: 300, alt: 160 };
 /** Formas de la imagen: ancho entre alto y nombre. */

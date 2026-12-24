@@ -30,13 +30,13 @@ test('en la app se sigue por la ficha en la que se dejó', () => {
   for (const x of [null, undefined, '', '5', '-1', 'x', '12']) assert.equal(resumeStep(x, 5), null, String(x));
 });
 
-test('los textos de las fichas están en los cuatro idiomas', async () => {
+test('los textos de las fichas están en todos los idiomas', async () => {
   const src = await readFile(new URL('../public/js/bienvenida.js', import.meta.url), 'utf8');
   const cards = src.slice(src.indexOf('const CARDS'), src.indexOf('/** ready'));
   const texts = [...cards.matchAll(/'([^'\n]*[a-záéíóú]{3}[^'\n]*)'/gi)].map((m) => m[1]).filter((t) => /^[¿🔎🛶👤\p{Lu}]|^(tramos|km de|países|descensos)/u.test(t) && !/^Arrow/.test(t));
   assert.ok(texts.length > 35);
-  for (const l of ['en', 'ca', 'fr', 'it']) {
+  for (const l of ['en', 'ca', 'fr', 'it', 'pl']) {
     const d = JSON.parse(await readFile(new URL(`../public/i18n/${l}.json`, import.meta.url), 'utf8'));
-    for (const t of texts) assert.ok(d[t] || ui3.some((r) => r[0] === t && r[['en', 'ca', 'fr', 'it'].indexOf(l) + 1]), `${l}: ${t}`);
+    for (const t of texts) assert.ok(d[t] || ui3.some((r) => r[0] === t && r[['en', 'ca', 'fr', 'it', 'pl'].indexOf(l) + 1]), `${l}: ${t}`);
   }
 });

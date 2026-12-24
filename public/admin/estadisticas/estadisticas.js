@@ -5,7 +5,7 @@ import { GROUPS, SOURCES, groupOf, nameOf, sourceOfHost } from '/js/origen-model
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const fmt = (n) => Number(n || 0).toLocaleString('es-ES');
-const LANGS = ['en', 'ca', 'fr', 'it'];
+const LANGS = ['en', 'ca', 'fr', 'it', 'pl'];
 const DEVICE = { desktop: 'Ordenador', mobile: 'Móvil', tablet: 'Tableta', smarttv: 'Televisor', '': 'Desconocido' };
 
 const params = new URLSearchParams(location.search);

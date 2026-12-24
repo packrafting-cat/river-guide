@@ -11,7 +11,7 @@ const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const day = (t) => new Date(t * 1000).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
 const say = (t) => { $('#msg').textContent = t; };
-const LANGS = { es: 'Castellano', ca: 'Catalán', en: 'Inglés', fr: 'Francés', it: 'Italiano' };
+const LANGS = { es: 'Castellano', ca: 'Catalán', en: 'Inglés', fr: 'Francés', it: 'Italiano', pl: 'Polaco' };
 const STATE = { new: 'Sin invitar', sent: 'Invitados', expired: 'Caducadas', joined: 'Han aceptado', had: 'Ya tenían cuenta', link: 'Sin ficha enlazada', help: 'Piden ayuda', noacc: 'Sin cuenta @packrafting.cat', nowel: 'Sin bienvenida' };
 const EXTRA = { link: unlinked, help: (p) => !!p.help, noacc: (p) => !p.google, nowel: (p) => !!p.google && !p.welcomed };
 const inGroup = (p, k) => (EXTRA[k] ? EXTRA[k](p) : groupOf(p) === k);

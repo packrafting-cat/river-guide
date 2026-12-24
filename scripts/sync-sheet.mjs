@@ -1673,7 +1673,7 @@ async function writeRepeatRedirects(sections) {
     if (!s || from === to) continue;
     const oldPage = pagePath({ id: from, river });
     lines.push(`/t/${from}/ /t/${to}/ 301`);
-    if (oldPage !== s.page) for (const l of ['', '/ca', '/en', '/fr', '/it']) lines.push(`${l}${oldPage} ${l}${s.page} 301`);
+    if (oldPage !== s.page) for (const l of ['', '/ca', '/en', '/fr', '/it', '/pl']) lines.push(`${l}${oldPage} ${l}${s.page} 301`);
   }
   await writeIfChanged(path.join(OUT, 'repetidos.json'), Object.fromEntries([...REPEATS].filter(([f, v]) => byId.has(v.to) && f !== v.to).map(([f, v]) => [f, v.to])));
   // Si la ficha que queda era una fila repetida ya anunciada, el id que hereda no se anuncia como tramo nuevo.

@@ -1,5 +1,5 @@
 /**
- * Páginas en otros idiomas: /en/…, /ca/…, /fr/…, /it/… sirven la página en castellano traducida al
+ * Páginas en otros idiomas: /en/…, /ca/…, /fr/…, /it/…, /pl/… sirven la página en castellano traducida al
  * vuelo con HTMLRewriter y el diccionario /i18n/<idioma>.json (textos de la interfaz y de la hoja).
  * Lo que pinta el JavaScript lo traduce en el navegador /js/i18n-runtime.js con el mismo diccionario.
  */
@@ -20,7 +20,7 @@ async function dictFor(env, lang, url) {
 
 export async function onRequest({ request, env }) {
   const url = new URL(request.url);
-  const m = url.pathname.match(/^\/(en|ca|fr|it)(\/.*|$)/);
+  const m = url.pathname.match(/^\/(en|ca|fr|it|pl)(\/.*|$)/);
   if (!m) return env.ASSETS.fetch(request);
   const lang = m[1];
   const rest = m[2] || '/';
@@ -59,10 +59,12 @@ export async function onRequest({ request, env }) {
     .on('meta[name="description"], meta[property="og:title"], meta[property="og:description"], meta[name="twitter:title"], meta[name="twitter:description"]', {
       element(e) { const v = e.getAttribute('content'); if (v) e.setAttribute('content', tr.text(v)); },
     })
-    .on('meta[property="og:locale"]', { element(e) { e.setAttribute('content', { en: 'en_GB', ca: 'ca_ES', fr: 'fr_FR', it: 'it_IT' }[lang]); } })
+    .on('meta[property="og:locale"]', { element(e) { e.setAttribute('content', { en: 'en_GB', ca: 'ca_ES', fr: 'fr_FR', it: 'it_IT', pl: 'pl_PL' }[lang]); } })
     .on('[title], [placeholder], [aria-label], [alt]', {
       element(e) { for (const a of attrs) { const v = e.getAttribute(a); if (v) { const t = tr.text(v); if (t !== v) e.setAttribute(a, t); } } },
     })
+    // El idioma del botón de la cabecera, ya escrito: así no parpadea «ES» hasta que carga el JavaScript.
+    .on('.lang-btn', { element(e) { e.setInnerContent(`🌐 ${lang.toUpperCase()}`); } })
     .on('a[href]', { element(e) { const h = e.getAttribute('href'); const p = prefixPath(h, lang); if (p !== h) e.setAttribute('href', p); } })
     .on('script, style, textarea, code, pre', { element(e) { skip++; e.onEndTag(() => { skip--; }); } })
     .onDocument({

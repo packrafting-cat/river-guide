@@ -576,8 +576,8 @@ test('emails: si Mailjet falla se dice, y no se repite solo', async (t) => {
   const sent = mailbox(t, { status: 500 }), env = mailSite(), go = browser(env); await join(go, await device());
   assert.equal((await go('email', 'PUT', { email: 'x@example.com' })).s, 502); assert.equal(sent.length, 1);
 });
-test('emails: textos en cinco idiomas y cifrado con cambio de clave', async () => {
-  for (const l of ['es', 'en', 'ca', 'fr', 'it']) for (const k of ['verify', 'recover']) { const m = compose(k, l, 'https://x/'); assert.ok(m.TextPart.includes('https://x/') && m.HTMLPart.includes('href="https://x/"')); }
+test('emails: textos en seis idiomas y cifrado con cambio de clave', async () => {
+  for (const l of ['es', 'en', 'ca', 'fr', 'it', 'pl']) for (const k of ['verify', 'recover']) { const m = compose(k, l, 'https://x/'); assert.ok(m.TextPart.includes('https://x/') && m.HTMLPart.includes('href="https://x/"')); }
   assert.equal(compose('verify', 'zz', 'u').Subject, compose('verify', 'es', 'u').Subject);
   const e1 = { EMAIL_SECRET: SECRET }, e2 = { EMAIL_SECRET: `${SECRET},2:otra-frase-secreta-mucho-mas-nueva-y-larga` }, box = await seal(e1, 'a@b.es', 'u1');
   assert.equal(await openEmail(e2, box, 'u1'), 'a@b.es'); assert.match(await seal(e2, 'a@b.es', 'u1'), /^2\./);
@@ -680,7 +680,7 @@ test('socios: si falla el envío sigue valiendo el enlace anterior; cambiar el e
   await purgeMembers(env.DB, t0 + 40 * day); assert.equal(count(env, 'socios'), 1); await purgeMembers(env.DB, t0 + 45 * day);
   assert.equal(count(env, 'socios') + count(env, "auth_users WHERE status = 'invited'") + count(env, 'auth_invites WHERE used IS NULL'), 0);
   assert.ok(!compose('invite', 'es', 'https://x/', { name: '<b>' }).HTMLPart.includes('<b>'));
-  for (const l of ['es', 'en', 'ca', 'fr', 'it']) assert.ok(compose('invite', l, 'https://x/', { name: 'Eva' }).TextPart.includes('https://x/'));
+  for (const l of ['es', 'en', 'ca', 'fr', 'it', 'pl']) assert.ok(compose('invite', l, 'https://x/', { name: 'Eva' }).TextPart.includes('https://x/'));
 });
 test('socios: el enlace para WhatsApp no gasta emails, convive con el del email y no da por bueno el email', async (t) => {
   const sent = mailbox(t), env = mailSite(), { go } = await person(env, 'owner'), ed = (await person(env, 'editor')).go;
@@ -700,7 +700,7 @@ test('socios: el enlace para WhatsApp no gasta emails, convive con el del email 
   // Con la sesión abierta: se une, y tampoco se guarda el email. El otro enlace deja de valer.
   const b = browser(env); await join(b, await device(), 'Leo'); const w = code(await link(l.id)); await go(`socios/${l.id}/send`, 'POST', {});
   assert.equal((await b('register/join', 'POST', { invite: w })).s, 200); assert.equal((await b('me')).j.account.email, null); assert.equal(await ok(sent.at(-1).code), false);
-  for (const x of ['es', 'en', 'ca', 'fr', 'it']) assert.match(inviteText(x, 'https://x/', 'Eva'), /Eva[\s\S]*\n\nhttps:\/\/x\/\n\n/);
+  for (const x of ['es', 'en', 'ca', 'fr', 'it', 'pl']) assert.match(inviteText(x, 'https://x/', 'Eva'), /Eva[\s\S]*\n\nhttps:\/\/x\/\n\n/);
 });
 // ------------------------------------------------------------------ enlace entre cuenta y ficha de compañero
 const sheet = (env, companions, comp = {}) => { for (const [k, v] of Object.entries({ data: { companions }, decisions: { comp } })) env.DB.sql.prepare('INSERT OR REPLACE INTO companions_admin VALUES (?, ?, ?)').run(k, JSON.stringify(v), ''); };
@@ -778,7 +778,7 @@ test('cuentas de socio: bienvenida para copiar o por email, y nunca al email de 
   await go('socios/google', 'PUT', { accounts: [{ id: p.id, google: 'eva.mar' }] }); assert.equal((await go('socios')).j.people[0].welcomed, null, 'otra cuenta, otra bienvenida');
   await go(`socios/${p.id}/send`, 'POST', {}); await accept(env, sent.at(-1).code); const n = sent.length;
   assert.equal((await hi({})).j.mail, false); assert.equal((await hi({ via: 'mail' })).s, 409); assert.equal(sent.length, n); assert.equal((await hi({ via: 'wa' })).s, 200);
-  for (const k of ['gwelcome', 'gremind']) for (const l of ['es', 'en', 'ca', 'fr', 'it']) { const c = compose(k, l, 'https://x/', { name: '<b>E', google: 'eva@packrafting.cat' }); assert.match(c.TextPart, /eva@packrafting\.cat[\s\S]*https:\/\/x\//); assert.ok(!/<b>E|\{[na]\}/.test(c.HTMLPart)); }
+  for (const k of ['gwelcome', 'gremind']) for (const l of ['es', 'en', 'ca', 'fr', 'it', 'pl']) { const c = compose(k, l, 'https://x/', { name: '<b>E', google: 'eva@packrafting.cat' }); assert.match(c.TextPart, /eva@packrafting\.cat[\s\S]*https:\/\/x\//); assert.ok(!/<b>E|\{[na]\}/.test(c.HTMLPart)); }
 });
 test('cuentas de socio: pedir ayuda con sesión o con el email, sin descubrir quién es socio', async (t) => {
   const sent = mailbox(t), env = mailSite(), { go } = await person(env, 'owner');

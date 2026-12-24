@@ -9,8 +9,8 @@ const plain = (v) => String(v || '').normalize('NFD').replace(/\p{M}/gu, '').toL
 const point = (p) => (Array.isArray(p) && p.length > 1 && p.every((x) => Number.isFinite(Number(x))) ? p.map(Number) : null);
 const kmText = (n) => `${n.toLocaleString('es-ES', { maximumFractionDigits: 1 })} km`;
 
-/** Palabras que suelen avisar de un peligro, en los cinco idiomas de la guía. Al principio de palabra: «empresa» no es «presa». */
-const HAZARD = /(?<!\p{L})(peligr|perill|pericol|danger|hazard|arbol|arbre|alber[oi]|tree|tronco|strainer|sifon|siphon|syphon|presa|azud|weir|ferralla|cable|atrap|derrumb|despren|accident|ahog|drown|rappel)/u;
+/** Palabras que suelen avisar de un peligro, en los seis idiomas de la guía. Al principio de palabra: «empresa» no es «presa». */
+const HAZARD = /(?<!\p{L})(peligr|perill|pericol|danger|hazard|arbol|arbre|alber[oi]|tree|tronco|strainer|sifon|siphon|syphon|presa|azud|weir|ferralla|cable|atrap|derrumb|despren|accident|ahog|drown|rappel|niebezpiecz|zagroz|drzew|kłod|syfon|zapor|jazu?(?!\p{L})|odwoj|odwój|uton)/u;
 export const isHazard = (...t) => HAZARD.test(plain(t.join(' ')));
 
 export const LEVELS = ['Posible peligro', 'Correcciones y mejoras', 'Rutas nuevas', 'Descensos', 'Comentarios', 'Salidas acompañadas'];

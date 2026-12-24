@@ -325,7 +325,7 @@ async function gradientContext(box, grad, top) {
     <p class="note">${cg ? '<span>Punto naranja: este tramo. Caja: la mitad central de los tramos de su clase en la guía; línea: del 10 % al 90 %. Pendiente media en m/km.</span>' : '<span>Pendiente media en m/km.</span>'}
     ${ref?.grad ? ` <span>RiverApp: ${fmt(ref.grad, 1)} m/km de media${ref.top ? ` y ${fmt(ref.top, 1)} m/km de máxima` : ''}.</span>` : ''}
     <span>La pendiente orienta pero no lo decide todo: con mucho caudal (como el Colorado en el Grand Canyon) hay rápidos de clase III-IV con menos de 2 m/km, y un río suave puede tener un solo paso difícil.</span>
-    <a href="${(location.pathname.match(/^\/(en|ca|fr|it)\//)?.[0] || '/')}fuentes/#pendiente-y-dificultad">Cómo lo calculamos y fuentes →</a></p>`;
+    <a href="${(location.pathname.match(/^\/(en|ca|fr|it|pl)\//)?.[0] || '/')}fuentes/#pendiente-y-dificultad">Cómo lo calculamos y fuentes →</a></p>`;
   box.appendChild(div);
 }
 

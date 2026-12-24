@@ -117,7 +117,7 @@ ${items.map((s) => `  <entry>
 }
 
 /** Idiomas de la web: el castellano va sin prefijo (igual que public/js/i18n-core.js). */
-const SITEMAP_LANGS = ['es', 'en', 'ca', 'fr', 'it'];
+const SITEMAP_LANGS = ['es', 'en', 'ca', 'fr', 'it', 'pl'];
 
 /**
  * Fecha de última modificación de cada tramo para el sitemap: cambia cuando cambia el contenido
@@ -140,10 +140,12 @@ async function updateLastmod(sections, cacheFile, seen) {
 }
 
 /**
- * sitemap.xml con cada página en los cinco idiomas: una <url> por idioma y, en cada una, los
- * enlaces hreflang a todas las versiones (lo que recomienda Google para webs multiidioma).
+ * Cada página en los seis idiomas: una <url> por idioma y, en cada una, los enlaces hreflang a todas
+ * las versiones (lo que recomienda Google para webs multiidioma). langs: qué idiomas lleva el archivo.
+ * Va un archivo por idioma (sitemap-es.xml…) y sitemap.xml es el índice: Cloudflare Pages no admite
+ * archivos de más de 25 MiB y, con seis idiomas juntos, se pasaría.
  */
-export function sitemap(sections, site, lastmod, imported = []) {
+export function sitemap(sections, site, lastmod, imported = [], langs = SITEMAP_LANGS) {
   const verified = sections.filter((s) => s.verified);
   const day = (t) => (t ? t.slice(0, 10) : '');
   const newest = (list) => list.map((s) => lastmod[s.id]).filter(Boolean).sort().pop();
@@ -175,7 +177,7 @@ export function sitemap(sections, site, lastmod, imported = []) {
   const entry = ({ p, t }) => {
     const alts = SITEMAP_LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${esc(loc(l, p))}"/>`)
       .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${esc(loc('es', p))}"/>`).join('\n');
-    return SITEMAP_LANGS.map((l) => `  <url>\n    <loc>${esc(loc(l, p))}</loc>${t ? `\n    <lastmod>${day(t)}</lastmod>` : ''}\n${alts}\n  </url>`).join('\n');
+    return langs.map((l) => `  <url>\n    <loc>${esc(loc(l, p))}</loc>${t ? `\n    <lastmod>${day(t)}</lastmod>` : ''}\n${alts}\n  </url>`).join('\n');
   };
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -183,6 +185,12 @@ ${pages.map(entry).join('\n')}
 </urlset>
 `;
 }
+
+export const sitemapIndex = (site) => `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${SITEMAP_LANGS.map((l) => `  <sitemap><loc>${site}/sitemap-${l}.xml</loc></sitemap>`).join('\n')}
+</sitemapindex>
+`;
 
 export async function buildSitePages(sections, { publicDir, cacheDir, site, baseline, imported = [] }) {
   const { seen, fresh } = await updateSeen(sections, path.join(cacheDir, 'seen.json'), baseline);
@@ -197,7 +205,8 @@ export async function buildSitePages(sections, { publicDir, cacheDir, site, base
   await buildIndexPages(sections, { publicDir, site, writeIfChanged, imported });
   await buildSectionPages(sections, { publicDir, site, writeIfChanged, imported });
   const lastmod = await updateLastmod(sections, path.join(cacheDir, 'lastmod.json'), seen);
-  await writeIfChanged(path.join(publicDir, 'sitemap.xml'), sitemap(sections, site, lastmod, imported));
+  await writeIfChanged(path.join(publicDir, 'sitemap.xml'), sitemapIndex(site));
+  for (const l of SITEMAP_LANGS) await writeIfChanged(path.join(publicDir, `sitemap-${l}.xml`), sitemap(sections, site, lastmod, imported, [l]));
   return { written, fresh };
 }
 

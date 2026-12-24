@@ -23,4 +23,4 @@ export function stepsFor({ device, ua = '' }) {
 }
 
 /** Botón ‹ de la app: en el mapa no sale (es la primera pantalla, y su ficha y su menú ya tienen cierre). */
-export const showsBack = (path) => !/^\/((en|ca|fr|it)\/?)?$/.test(path);
+export const showsBack = (path) => !/^\/((en|ca|fr|it|pl)\/?)?$/.test(path);
