@@ -6,7 +6,7 @@ export const FORMAS = { una: [1, 'columnas', 'Una foto'], columnas: [2, 'columna
 export const PIE = 220, MAX_ZOOM = 4;
 /** Puntos por pulgada: por debajo de JUSTA se avisa; por debajo de MINIMA no va a imprenta. */
 export const JUSTA = 200, MINIMA = 150;
-export const LH3 = /^https:\/\/lh3\.googleusercontent\.com\/pw\/[\w-]{20,400}$/;
+export const LH3 = /^https:\/\/lh3\.googleusercontent\.com\/(?:pw\/[\w-]{20,400}|d\/[\w-]{20,100})$/; // pw: Google Fotos · d: subida desde la guía
 const ALBUM = /^https:\/\/(photos\.app\.goo\.gl\/\w{5,60}|photos\.google\.com\/share\/[\w-]{10,200}(\?key=[\w-]{5,200})?)$/;
 export const esAlbum = (v) => ALBUM.test(String(v ?? '').trim());
 export const vacia = () => ({ forma: 'una', fotos: [], pie: '', permiso: false });

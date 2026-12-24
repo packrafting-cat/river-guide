@@ -3,7 +3,7 @@
  *   GET    /api/calfotos                → { fotos, pedido, pago, anteriores, cierre }
  *   PUT    /api/calfotos/voto/<id>      { si }
  *   PUT    /api/calfotos/pie/<id>       { pie } vacío lo quita
- *   POST   /api/calfotos/propias        { fotos: [{ src, w, h, t, mes }], tipo, album, autor, permiso: true }
+ *   POST   /api/calfotos/propias        { fotos: [{ src, w, h, t, mes }], tipo, album, autor, permiso: true } · o { subidas: [ids de /api/fotos], mes?, tipo, autor, permiso }
  *   DELETE /api/calfotos/propias/<id>   la retira quien la propuso, también con el plazo cerrado
  *   PUT    /api/calfotos/pedido         { entrega, paisajes, packrafters, encuentro }
  *   GET    /api/calfotos/mio            → { acabados: { tipo: { paginas, eventos, festivos, at } }, mio } · PUT { …, v } · DELETE
@@ -27,7 +27,8 @@ import { describir } from '../../_lib/describir.js';
 import { traerFoto } from '../../_lib/laminas.js';
 import { today } from '../../_lib/mensajes.js';
 import { isMember } from '../../_lib/references.js';
-import { notifyAdmins } from '../../_lib/push.js';
+import { accountId } from '../../_lib/accounts.js';
+import { dejarDeCompartir, ensureFotos, paraCalendario } from '../../_lib/fotos.js';
 import { leerMio } from '../../../public/js/calendario-mio-modelo.js';
 import { CIERRE, PEDIDOS, TIPOS, leerPedido, texto } from '../../../public/js/calendario-fotos-modelo.js';
 
@@ -96,7 +97,7 @@ export async function onRequest({ request, env, params }) {
   if (m === 'GET' && !que) return json({ ...await vistaSocio(db, who.id), cierre: { votos: hoy <= CIERRE, pedidos: hoy <= PEDIDOS } });
   if (m === 'DELETE' && que === 'propias' && n) {
     const r = await retirar(db, who.id, n);
-    if (r.fuera?.length) await notifyAdmins(db, { title: '📅 Hay que cambiar una foto del calendario', body: `Han retirado una foto de ${r.fuera.map((t) => TIPOS[t]).join(' y ')}. Los socios no lo ven hasta que la cambiéis y lo deis por acabado.`, url: '/admin/calendario/' }).catch(() => {});
+    if (r.src) await dejarDeCompartir(db, env, accountId(who.id), r.src).catch((e) => console.error('fotos:', e.message));
     return dar(r.error ? r : { ok: true });
   }
   if (que === 'foto' && m === 'GET' && !id) {
@@ -120,5 +121,7 @@ export async function onRequest({ request, env, params }) {
   if (que === 'pie') return dar(await proponerPie(db, who.id, n, b.pie));
   if (b.permiso !== true) return json({ error: 'Confirma que tienes permiso para usar las fotos.' }, 400);
   if (!texto(b.autor, 60)) return json({ error: 'Di de quién son las fotos.' }, 400);
+  // subidas: ids de las que acaba de subir a la guía · fotos: elegidas de un álbum de Google Fotos.
+  if (b.subidas) { await ensureFotos(db); const m1 = Number.isInteger(b.mes) ? { mes: b.mes } : {}; b.fotos = (await paraCalendario(db, accountId(who.id), b.subidas)).map((f) => ({ ...f, ...m1 })); b.album = ''; }
   return dar(await anadirFotos(db, b.fotos, { tipo: b.tipo, album: b.album, autor: b.autor, uid: who.id }));
 }
