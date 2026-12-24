@@ -6,13 +6,15 @@
  *   gaugeStation('https://www.vigicrues.gouv.fr/station/X045401001')
  *     → { src: 'hubeau', id: 'X045401001', api: true, name: "Hub'Eau (Francia)" }
  */
+import { hasEbro } from '../functions/_lib/flow-rivermap.js';
+
 const SOURCES = [
   // [fuente, nombre, ¿API abierta?, regex de host, regex que captura el código]
   ['hubeau', "Hub'Eau / Vigicrues (Francia)", true, /vigicrues\.gouv\.fr|hydro\.eaufrance\.fr/, /(?:station|stationhydro)\/([A-Z]\d{9})/i],
   ['usgs', 'USGS (EE. UU.)', true, /waterdata\.usgs\.gov/, /USGS-(\d{8,15})/],
   ['sepa', 'SEPA (Escocia)', true, /sepa\.org\.uk/, /Station\/(\d+)/i],
-  // SAIH Ebro: su servidor rechaza las peticiones desde Cloudflare (HTTP 401/522), así que las lecturas las trae
-  // scripts/saih-ebro.mjs desde GitHub Actions con la API Open Data (clave SAIH_EBRO_API_KEY). Se pasa a true cuando el recolector traiga datos.
+  // SAIH Ebro: su servidor rechaza las peticiones desde Cloudflare. Sigue en false porque solo leemos una parte de las estaciones
+  // (flow-rivermap.js); la ficha usa esas lecturas si las hay y, si no, el navegador y el histórico (public/js/flow-live.js).
   ['saih-ebro', 'SAIH Ebro', false, /saihebro\.com/, /(?:estaci[oó]n?:|estacion-aforos-|grafica-senal-)([A-Z]\d{3})/i],
   // Miño-Sil: último nivel de la tabla resumen de su web (flow-sources.js, «saih-minosil»).
   ['saih-minosil', 'SAIH Miño-Sil', true, /chminosil\.es/, /estacion:([A-Z]\d{3})/i],
@@ -185,8 +187,11 @@ export function flowAlertList(sections) {
   for (const s of sections) {
     if (s.kind && s.kind !== 'river') continue;
     // Solo la estación principal: el rango no vale para las demás.
-    const stations = (s.flow?.stations || []).filter((st) => st.api && st.id).slice(0, 1).map((st) => `${st.src}:${st.id}`);
-    const ranges = (s.flow?.ranges || []).map(({ src, on, min, gmin, gmax, max }) => ({ src, on, min, gmin, gmax, max }));
+    const main = (s.flow?.stations || []).find((st) => st.id && (st.api || (st.src === 'saih-ebro' && hasEbro(st.id))));
+    const stations = main ? [`${main.src}:${main.id}`] : [];
+    // SAIH Ebro: solo los rangos que son de esta estación (igual que rangesFor en public/js/flow-live.js).
+    const mine = (r) => main?.src !== 'saih-ebro' || (r.src === 'Packrafting.cat' && s.flow.stations[0].id === main.id) || (r.src === 'Rivermap' && s.flow.rangeStation === stations[0]);
+    const ranges = (s.flow?.ranges || []).filter(mine).map(({ src, on, min, gmin, gmax, max }) => ({ src, on, min, gmin, gmax, max }));
     if (!stations.length || !ranges.length) continue;
     out.push({ id: s.id, river: s.river, section: s.section || null, grade: s.grade || null, url: s.page || `/?t=${encodeURIComponent(s.id)}`, stations, ranges });
   }

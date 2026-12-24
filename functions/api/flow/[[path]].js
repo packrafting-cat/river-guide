@@ -35,6 +35,9 @@ import { ensureFlow, lastFrom, merge, readPoints, round, savePoints, stationRow,
 const SOURCES = { ...BASE_SOURCES, ehyd, 'arpa-piemonte': arpaPiemonte, 'cfr-toscana': cfrToscana };
 const DAY = 864e5, HOUR = 36e5;
 const TTL = 20 * 60e3;            // como mucho una consulta a la fuente cada 20 min por estación
+/** ¿La lee este servidor? Las fuentes `pushed` no, salvo las estaciones que su `ready` dé por buenas (SAIH Ebro con la API de RiverMap). */
+const reads = (src, sid, env) => !!SOURCES[src] && (!SOURCES[src].pushed || !!SOURCES[src].ready?.(sid, env));
+const ttlOf = (src) => SOURCES[src]?.ttl || TTL;
 const BACKFILL = 7 * DAY;         // la primera vez se piden los últimos 7 días (si la fuente los tiene)
 const DAY_ROWS = 40000;           // filas que el caudal puede escribir al día (UTC); el resto queda para las cuentas y lo demás
 const KEEP = 400 * DAY;           // lecturas guardadas (lo anterior queda en flow_daily, por días)
@@ -296,7 +299,7 @@ async function station(db, env, request, src, sid) {
   let row = await stationRow(db, key);
   let note = null;
   let fresh = [];
-  if (!SOURCES[src].pushed && (!row || Date.now() - (row.fetched || 0) > TTL)) {
+  if (reads(src, sid, env) && (!row || Date.now() - (row.fetched || 0) > ttlOf(src))) {
     const r = await withTimeout(refresh(db, env, src, sid, row, { save: await hasRoom(db) }), 25000);
     if (!r.ok) note = r.error;
     fresh = r.points || []; // por si no se han podido guardar
@@ -387,14 +390,14 @@ async function refreshAll(db, env, request) {
   const max = Math.min(Number(new URL(request.url).searchParams.get('max')) || 8, 8);
   const lastRun = await db.prepare("SELECT v FROM flow_meta WHERE k = 'refresh'").first();
   if (lastRun && Date.now() - Number(lastRun.v) < 3e3) return json({ skipped: 'Acaba de empezar otra tanda; espera unos segundos' });
-  const list = [...(await stationList(env, request)).values()].filter((s) => SOURCES[s.src] && !SOURCES[s.src].pushed && !s.lazy);
+  const list = [...(await stationList(env, request)).values()].filter((s) => reads(s.src, s.id, env) && !s.lazy);
   // `pending: 0` para que quien llama por tandas (el mapa, el recolector) no siga insistiendo.
   if (!await hasRoom(db)) return json({ stations: list.length, refreshed: 0, pending: 0, done: [], paused: `El caudal ya ha escrito hoy ${DAY_ROWS} filas: sigue a las 00:00 UTC` });
   let rows = written(await setMeta(db, 'refresh'));
   const { results } = await db.prepare('SELECT key, fetched FROM flow_stations').all();
   const byKey = new Map((results || []).map((r) => [r.key, r]));
   const late = list.map((s) => ({ s, row: byKey.get(`${s.src}:${s.id}`) }))
-    .filter(({ row }) => !row || Date.now() - (row.fetched || 0) > TTL)
+    .filter(({ s, row }) => !row || Date.now() - (row.fetched || 0) > ttlOf(s.src))
     .sort((a, b) => (a.row?.fetched || 0) - (b.row?.fetched || 0));
   const todo = late.slice(0, max);
   if (todo.length) {
@@ -449,7 +452,8 @@ async function ingest(db, env, request) {
   }
   // Estaciones de la hoja sin datos en este envío: se apunta el motivo (si lo trae) para verlo en /status.
   for (const [sid, msg] of Object.entries(body.errors || {})) {
-    if (!list.has(`${src}:${sid}`)) continue;
+    // Si ya la leemos por otra vía, el fallo de este recolector no tapa sus lecturas.
+    if (!list.has(`${src}:${sid}`) || reads(src, sid, env)) continue;
     await saveError(db, src, sid, Date.now(), String(msg).slice(0, 280));
   }
   return json({ ok: true, auth: 'oidc', stations: Object.keys(out).length, out });
@@ -494,7 +498,7 @@ async function levels(db, env, request) {
   let late = 0;
   for (const [key, s] of allowedList) {
     if (s.lazy) continue; // solo se consulta al abrir la ficha
-    if (SOURCES[s.src] && !SOURCES[s.src].pushed && now - (rows.get(key)?.fetched || 0) > TTL) late++;
+    if (reads(s.src, s.id, env) && now - (rows.get(key)?.fetched || 0) > ttlOf(s.src)) late++;
     for (const id of s.referenceTramos || []) {
       if (!references.has(id)) references.set(id, []);
       references.get(id).push({ key, station: s.name || s.id });
