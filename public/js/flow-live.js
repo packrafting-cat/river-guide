@@ -5,12 +5,14 @@
 // Los datos salen de /api/flow/<fuente>/<estación> (functions/api/flow). Las fuentes sin API se muestran
 // solo como enlace.
 import { getSettings, fmtFlow } from './settings.js?v=3';
+import { ebroNow } from './saih-ebro-directo.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KEY = 'rg-flow-src';           // fuente elegida por tramo (en este navegador)
 const RANGES = [[1, '24 h'], [7, '7 días'], [30, '30 días'], [90, '3 meses'], [365, '1 año'], [1095, '3 años'], ['all', 'Todo']];
 const DAYMS = 864e5;
-// Fuentes que la guía no puede leer en directo, pero con histórico oficial guardado (scripts/saih-ebro-historico.mjs).
+// Fuentes que nuestro servidor no puede leer: el valor actual lo pide el navegador de la visita (saih-ebro-directo.js)
+// y el gráfico sale del histórico oficial guardado (scripts/saih-ebro-historico.mjs).
 const HISTORY = new Set(['saih-ebro']);
 const fmtDate = (t) => new Date(t).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
 const cache = new Map();
@@ -70,7 +72,7 @@ function optionsFor(d) {
   const stations = f.stations || (f.station?.id ? [{ ...f.station, url: f.gaugeUrl, name: SRC_NAME[f.station.src] || f.station.src, label: f.gauge && !/^https?:/i.test(f.gauge) ? f.gauge : null }] : []);
   const toOption = (s) => ({
     key: s.api ? `${s.src}:${s.id}` : `link:${s.url}`, api: s.api, src: s.src, id: s.id, url: s.url, history: !s.api && !!s.id && HISTORY.has(s.src), reference: !!s.reference, note: s.note, unconfirmed: !!s.unconfirmed, direct: !!s.direct,
-    label: `${s.label || s.name}${s.label ? ` · ${s.name}` : ''}${s.reference && !s.direct ? ' · Referencia orientativa' : ''}${s.api ? '' : s.id && HISTORY.has(s.src) ? ' (histórico)' : ' (solo enlace)'}`,
+    label: `${s.label || s.name}${s.label ? ` · ${s.name}` : ''}${s.reference && !s.direct ? ' · Referencia orientativa' : ''}${s.api || (s.id && HISTORY.has(s.src)) ? '' : ' (solo enlace)'}`,
   });
   const list = stations.map(toOption);
   if (!list.length && f.gaugeUrl) list.push({ key: `link:${f.gaugeUrl}`, api: false, url: f.gaugeUrl, label: `${f.gauge || 'Medidor'} (solo enlace)` });
@@ -134,10 +136,10 @@ export function mountFlow(el, d) {
 
   function linkOnly(o) {
     body.innerHTML = `<p class="fl-msg">Esta fuente no ofrece datos abiertos que la guía pueda leer: consulta el valor actual en su web.</p>
-      <p><a class="btn" href="${esc(o.url)}" target="_blank" rel="noopener">Abrir ${esc(o.label.replace(/ \((?:solo enlace|histórico)\)$/, ''))} ↗</a></p>`;
+      <p><a class="btn" href="${esc(o.url)}" target="_blank" rel="noopener">Abrir ${esc(o.label.replace(/ \(solo enlace\)$/, ''))} ↗</a></p>`;
   }
 
-  /** Solo histórico: nunca se enseña como caudal actual (sin valor grande, estado ni tendencia). */
+  /** Gráfico del histórico y, si el navegador consigue leerlo, el valor de ahora. El histórico nunca se enseña como caudal actual. */
   async function loadHistory(o) {
     const days = st.days === 'all' || st.days >= 365 ? st.days : 365;
     const k = `h|${o.src}:${o.id}|${days}`;
@@ -145,14 +147,20 @@ export function mountFlow(el, d) {
       body.innerHTML = '<p class="fl-msg">Cargando el histórico…</p>';
       cache.set(k, fetch(`/api/flow/${encodeURIComponent(o.src)}/${encodeURIComponent(o.id)}?days=${days}`).then((r) => r.json()).catch(() => null));
     }
-    const x = await cache.get(k);
+    const [x, now] = await Promise.all([cache.get(k), ebroNow(o.id)]);
     if (st.opt !== o) return;
     if (!x?.daily || !x.series?.length) { cache.delete(k); linkOnly(o); return; }
     const hasQ = x.series.some((p) => p[1] != null), hasH = x.series.some((p) => p[2] != null);
     const range = o.key === mainKey ? baseRange : null;
     const on = st.on === 'h' && hasH ? 'h' : st.on === 'q' && hasQ ? 'q' : range?.on === 'h' && hasH ? 'h' : hasQ ? 'q' : 'h';
     W = Math.max(300, Math.round(body.clientWidth || 600)); H = W > 900 ? 240 : W > 600 ? 200 : 170;
-    body.innerHTML = `<p class="fl-msg"><b>Sin caudal en directo.</b> <span>Histórico hasta el ${esc(fmtDate(x.daily.until))}.</span> <a href="${esc(o.url)}" target="_blank" rel="noopener">Ver el valor de ahora ↗</a></p>
+    const nv = now?.last[on], nt = now?.last[on === 'q' ? 'tq' : 'th'], nd = now?.trend[on]?.dir;
+    const until = `<span>Histórico hasta el ${esc(fmtDate(x.daily.until))}.</span>`;
+    const old = nt && Date.now() - nt > STALE_H * 36e5;
+    body.innerHTML = `${nv != null ? `<div class="fl-now">
+        <div class="fl-val"><strong>${on === 'q' ? fmtQ(nv) : fmtH(nv)}</strong>${nd && !old ? `<span class="fl-arrow ${nd}">${nd === 'up' ? '↗' : nd === 'down' ? '↘' : '→'}</span>` : ''}
+          <small>${on === 'q' ? 'caudal' : 'nivel'} · <span class="fl-time${old ? ' old' : ''}">${old ? '⚠️ Dato antiguo: ' : ''}${esc(ago(nt))} (${esc(clock(nt, Date.now() - nt > 20 * 36e5))})</span></small></div>
+      </div><p class="fl-note">${until}</p>` : `<p class="fl-msg"><b>Sin caudal en directo.</b> ${until} <a href="${esc(o.url)}" target="_blank" rel="noopener">Ver el valor de ahora ↗</a></p>`}
       <div class="fl-tools">
         <div class="fl-seg" role="group" aria-label="Periodo">${RANGES.filter(([n]) => n === 'all' || n >= 365).map(([n, t]) => `<button type="button" data-days="${n}" aria-pressed="${n === days}">${t}</button>`).join('')}</div>
         ${hasQ && hasH ? `<div class="fl-seg" role="group" aria-label="Magnitud"><button type="button" data-on="q" aria-pressed="${on === 'q'}">Caudal</button><button type="button" data-on="h" aria-pressed="${on === 'h'}">Nivel</button></div>` : ''}
@@ -368,11 +376,14 @@ export async function mountFlowStatus(el, d) {
   if (d.kind && d.kind !== 'river') { el.remove(); return; }
   el.className = 'fs';
   const opts = optionsFor(d);
-  const api = opts.filter((o) => o.api);
+  // Las que lee el navegador (SAIH Ebro) cuentan como fuente si contestan; si no, se quedan en enlace.
+  if (opts.some((o) => o.history)) el.innerHTML = '<div class="fs-row"><span class="fs-dot none"></span><div><b>Consultando el caudal…</b></div></div>';
+  const direct = new Set((await Promise.all(opts.filter((o) => o.history).map(async (o) => ((await ebroNow(o.id)) ? o : null)))).filter(Boolean));
+  const api = opts.filter((o) => o.api || direct.has(o));
   const ranges = rangesOf(d.flow);
-  const links = opts.filter((o) => !o.api);
+  const links = opts.filter((o) => !o.api && !direct.has(o));
   const ownLinks = links.filter(l => !/^river ?map · /i.test(l.label));
-  const linkHtml = (list) => (list.length ? `<span class="fs-links">${list.map((o) => `<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.label.replace(/ \((?:solo enlace|histórico)\)$/, ''))} ↗</a>`).join(' · ')}</span>` : '');
+  const linkHtml = (list) => (list.length ? `<span class="fs-links">${list.map((o) => `<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.label.replace(/ \(solo enlace\)$/, ''))} ↗</a>`).join(' · ')}</span>` : '');
 
   if (!api.length) {
     el.innerHTML = `<div class="fs-row"><span class="fs-dot none"></span><div><b>Sin información de caudal en tiempo real</b>
@@ -387,6 +398,7 @@ export async function mountFlowStatus(el, d) {
   const order = [...ownApi.filter(x => x.key === saved[d.id]), ...ownApi.filter(x => x.key !== saved[d.id]), ...orientativeApi];
   el.innerHTML = '<div class="fs-row"><span class="fs-dot none"></span><div><b>Consultando el caudal…</b></div></div>';
   const get = (o) => {
+    if (o.history) return ebroNow(o.id);
     const k = `${o.key}|1`;
     if (!cache.has(k)) cache.set(k, fetch(`/api/flow/${encodeURIComponent(o.src)}/${encodeURIComponent(o.id)}?days=1`).then((r) => r.json()).catch(() => ({ error: 'No se ha podido conectar' })));
     return cache.get(k);
