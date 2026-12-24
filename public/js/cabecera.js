@@ -59,7 +59,7 @@ function signDialog() {
     <div data-ways><button type="button" class="btn primary" data-login>Ya tengo cuenta: entrar</button>
     <form class="acct-new" data-new novalidate><h3>¿Es tu primera vez?</h3><label>Nombre o alias<input name="name" maxlength="40" autocomplete="nickname"></label><button class="btn">Crear mi cuenta</button></form></div>
     <p class="pd-msg" role="status"></p>
-    <p class="acct-more"><a href="/mi/">Abrir Mi guía sin cuenta</a><a href="/mi/#cuenta" data-lost>He perdido mi dispositivo</a><a href="/?bienvenida=1" data-how>Guía de inicio</a><a href="/?tour=1" data-tour>Tour de la app</a></p>`;
+    <p class="acct-more"><a href="/mi/">Abrir Mi guía sin cuenta</a><a href="/mi/#cuenta" data-lost>He perdido mi dispositivo</a><a href="/?bienvenida=1" data-how>Guía de inicio</a><a href="/?tour=1" data-tour>Visita virtual</a></p>`;
   const $ = (s) => d.querySelector(s), msg = $('.pd-msg'), buttons = d.querySelectorAll('[data-ways] button');
   $('[data-how]').onclick = openHow; $('[data-tour]').onclick = openTour;
   const key = import('./passkey.js?v=1');
@@ -114,12 +114,12 @@ const shut = (focus) => {
   if (focus) b.focus();
 };
 
-/** «Guía de inicio» y «Tour de la app», aquí mismo. En el mapa no hay pie: sin sesión se llega desde «Entrar». */
+/** «Guía de inicio» y «Visita virtual», aquí mismo. En el mapa no hay pie: sin sesión se llega desde «Entrar». */
 const openHow = (e) => walk(e, 'openWelcome'), openTour = (e) => walk(e, 'openTour');
 function walk(e, which) {
   if (e.ctrlKey || e.metaKey || e.shiftKey) return;
   e.preventDefault(); shut(true);
-  import('./bienvenida.js?v=4').then((m) => m[which]());
+  import('./bienvenida.js?v=5').then((m) => m[which]());
 }
 
 async function logout(b) {
@@ -157,7 +157,7 @@ function paint() {
   push.onclick = () => { shut(true); openPush(); };
   out.onclick = () => logout(out);
   const how = el('div', 'acct-two');
-  how.append(...[['Guía de inicio', '/?bienvenida=1', openHow], ['Tour de la app', '/?tour=1', openTour]].map(([t, h, fn]) => { const x = link(t, h); x.removeAttribute('aria-current'); x.onclick = fn; return x; }));
+  how.append(...[['Guía de inicio', '/?bienvenida=1', openHow], ['Visita virtual', '/?tour=1', openTour]].map(([t, h, fn]) => { const x = link(t, h); x.removeAttribute('aria-current'); x.onclick = fn; return x; }));
   menu.append(who, mine, more, push, how);
   if (staff) { const a = el('a', 'acct-admin', 'Administrar'); a.href = '/admin/'; menu.append(a); }
   menu.append(out, msg);
