@@ -101,3 +101,8 @@ test('tramo nuestro: el medidor de RiverMap va el último y solo con el rango de
     for (const x of [s, solo]) { const root = { innerHTML: '', querySelector: () => null }; await mountFlowStatus(root, x); assert.match(root.innerHTML, /Nivel ideal/); assert.doesNotMatch(root.innerHTML, /Rango según/); }
   } finally { globalThis.fetch = old; }
 });
+test('en el mapa, el medidor de RiverMap con rango manda sobre una lectura nuestra sin rango', async (t) => {
+  const w = world(t); w.now += 24 * HOUR; GAUGES[U(1)].esera = ['q', 5, 6, 8, 12]; t.after(() => { delete GAUGES[U(1)].esera; });
+  await w.get('rivermap'); await w.get('rivermap');
+  assert.equal((await w.get('levels')).tramos.esera.l, 'vhigh');
+});
