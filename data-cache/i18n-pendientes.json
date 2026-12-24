@@ -1,6 +1,6 @@
 {
  "pages": 4768,
- "missing": 3491,
+ "missing": 3494,
  "list": [
   {
    "t": "Menú",
@@ -136,7 +136,7 @@
   },
   {
    "t": "Estado de navegación según el medidor propio y su rango. Las referencias orientativas solo muestran lecturas, sin valorar la navegación.",
-   "pages": 1076,
+   "pages": 1081,
    "langs": [
     "en",
     "ca",
@@ -1277,6 +1277,17 @@
     "it"
    ],
    "example": "/rios/alberche/burgohondo-navaluenga/"
+  },
+  {
+   "t": "SAI Cantábrico",
+   "pages": 14,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ason/vegacorredor-gibaja/"
   },
   {
    "t": "AVP Sava (Bosnia)",
@@ -3282,17 +3293,6 @@
   },
   {
    "t": "Mosogno di Sotto - Captazione dell'acqua",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/isorno/bagni-di-cravegia-comologno-rm220/"
-  },
-  {
-   "t": "Captazione dell'acqua - Loco",
    "pages": 8,
    "langs": [
     "en",

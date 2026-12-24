@@ -11,7 +11,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": false
     },
     "siurana-panta-de-siurana": {
@@ -4197,7 +4197,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": false
     },
     "gandara-tramo-1": {
@@ -4418,7 +4418,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": false
     },
     "cares-t2-bajo-cares": {
@@ -4431,7 +4431,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": false
     },
     "cares-t3-cares-hasta-el-mar": {
@@ -4444,7 +4444,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": false
     },
     "sor-t0-rego-de-santar": {
@@ -5848,7 +5848,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": false
     },
     "aude-t1-escouloubre-usson": {
