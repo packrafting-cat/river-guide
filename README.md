@@ -171,9 +171,13 @@ En las demás, o si nuestras lecturas tienen más de 3 h, el **valor de ahora** 
 
 La ficha lo enseña en el gráfico (1 año, 3 años y Todo), nunca como valor actual, y sirve para proponer el caudal de un descenso pasado. Las fuentes que solo tienen histórico están en `HISTORY` (`public/js/flow-live.js`). Condiciones: citar «SAIH Ebro – Confederación Hidrográfica del Ebro» y la fecha de actualización, sin alterar los datos. Pruebas: `node --test scripts/flow-ebro.test.mjs scripts/saih-ebro-historico.test.mjs`.
 
+## Las capas no esconden tramos
+
+«Puntos de inicio», «Trazados» y «Caudal actual en el cauce» cambian cómo se ve cada tramo, no cuáles se ven (Sergi, 25/12/2026); para eso están los filtros. Lo que no tiene línea en una capa sale en ella como un punto en el embarque: en «Trazados», con el color de la dificultad; en caudal, con el de su nivel. Mar y lagos salen en la capa de caudal en violeta («Mar y lagos», `WATER` en `flow-levels.js`). Con los puntos de inicio puestos no se repite el punto (`spot` y `hasTrack` en `map.js`).
+
 ## Tramos de RiverMap en la capa de caudal
 
-La capa «Caudal actual en el cauce» enseña todos los cauces con todas las lecturas que haya, sean de la fuente que sean (Sergi, 24/12): también los tramos de RiverMap cuando su capa está apagada (`?fuente=guia`). Un tramo con lectura y sin cauce dibujado sale como un punto en el embarque. Los filtros de país, dificultad o río sí se respetan.
+La capa «Caudal actual en el cauce» enseña todos los cauces con todas las lecturas que haya, sean de la fuente que sean (Sergi, 24/12). «Tramos de RiverMap» dejó de ser una capa y un ajuste el 25/12/2026, por decisión de Sergi: salen siempre y, para ver solo los nuestros o solo los suyos, está el filtro «Fuente» (`?fuente=guia`, `?fuente=rivermap`), que como los demás no se recuerda. Todos los filtros valen para esta capa.
 
 **Tramos nuestros que están en RiverMap** (`applyOwnRiverMap`, `scripts/gauges.mjs`): su medidor se añade el último y cuenta si los de la hoja no dan una lectura reciente, solo con el rango de RiverMap. Las estaciones del SAIH Ebro que no leemos por otra vía se buscan solas en la lista de RiverMap. Ninguna de estas lecturas genera avisos.
 
