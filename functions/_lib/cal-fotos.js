@@ -2,8 +2,8 @@
  * Fotos candidatas del calendario, votos, pies propuestos y pedidos de los socios (D1). Nada de esto va al repositorio, que es público.
  * Una foto propuesta por un socio no la ve nadie más hasta que el equipo la acepta.
  */
-import { LH3, esAlbum } from '../../public/admin/calendario/paginas.js';
-import { MAX, TIPOS, mesDe, talla, texto } from '../../public/js/calendario-fotos-modelo.js';
+import { LH3, esAlbum, faltas, leerPagina, visibles } from '../../public/admin/calendario/paginas.js';
+import { MAX, MESES, TIPOS, mesDe, talla, texto } from '../../public/js/calendario-fotos-modelo.js';
 
 const ready = new WeakSet();
 export async function ensureCalFotos(db) {
@@ -14,23 +14,25 @@ export async function ensureCalFotos(db) {
     db.prepare('CREATE TABLE IF NOT EXISTS cal_votos (foto INTEGER NOT NULL, uid TEXT NOT NULL, PRIMARY KEY (foto, uid))'),
     db.prepare('CREATE TABLE IF NOT EXISTS cal_pies (foto INTEGER NOT NULL, uid TEXT NOT NULL, texto TEXT NOT NULL, created TEXT NOT NULL, PRIMARY KEY (foto, uid))'),
     db.prepare("CREATE TABLE IF NOT EXISTS cal_pedidos (uid TEXT PRIMARY KEY, paisajes INTEGER NOT NULL, packrafters INTEGER NOT NULL, entrega TEXT NOT NULL, encuentro TEXT NOT NULL DEFAULT '', entregado TEXT, updated TEXT NOT NULL)"),
+    // El personalizado de cada socio: solo lo ve esa persona.
+    db.prepare('CREATE TABLE IF NOT EXISTS cal_mio (uid TEXT PRIMARY KEY, data TEXT NOT NULL, v INTEGER NOT NULL, updated TEXT NOT NULL)'),
     db.prepare('CREATE TABLE IF NOT EXISTS cal_ajustes (k TEXT PRIMARY KEY, v TEXT NOT NULL)'),
   ]);
   ready.add(db);
 }
 /** Al borrar la cuenta: fuera votos, pies, pedido y lo que no se llegó a aceptar. Las fotos aceptadas quedan sin nada que las una a la persona. */
-export const calFotosOnDelete = ['DELETE FROM cal_votos WHERE uid = ?', 'DELETE FROM cal_pies WHERE uid = ?', 'DELETE FROM cal_pedidos WHERE uid = ?', "DELETE FROM cal_fotos WHERE uid = ? AND estado <> 'si'", 'UPDATE cal_fotos SET uid = NULL WHERE uid = ?'];
+export const calFotosOnDelete = ['DELETE FROM cal_votos WHERE uid = ?', 'DELETE FROM cal_pies WHERE uid = ?', 'DELETE FROM cal_pedidos WHERE uid = ?', 'DELETE FROM cal_mio WHERE uid = ?', "DELETE FROM cal_fotos WHERE uid = ? AND estado <> 'si'", 'UPDATE cal_fotos SET uid = NULL WHERE uid = ?'];
 
 const ajuste = async (db, k) => (await db.prepare('SELECT v FROM cal_ajustes WHERE k = ?').bind(k).first())?.v || '';
 /** Lo que ve un socio: las aceptadas y las suyas. Sin álbum, sin quién las propuso y sin cuántos votos llevan. */
 export async function vistaSocio(db, uid) {
-  const [f, mio, pago] = await Promise.all([
+  const [f, mio, pago, ...hechos] = await Promise.all([
     db.prepare(`SELECT f.id, f.src, f.w, f.h, f.mes, f.tipo, f.autor, f.pie, f.antes, f.estado, f.uid IS NOT NULL AND f.uid = ?1 AS mia, v.uid IS NOT NULL AS voto, COALESCE(p.texto, '') AS mipie
       FROM cal_fotos f LEFT JOIN cal_votos v ON v.foto = f.id AND v.uid = ?1 LEFT JOIN cal_pies p ON p.foto = f.id AND p.uid = ?1
       WHERE f.estado = 'si' OR f.uid = ?1 ORDER BY f.antes <> '', f.id`).bind(uid).all(),
-    db.prepare('SELECT paisajes, packrafters, entrega, encuentro, entregado FROM cal_pedidos WHERE uid = ?').bind(uid).first(), ajuste(db, 'pago'),
+    db.prepare('SELECT paisajes, packrafters, entrega, encuentro, entregado FROM cal_pedidos WHERE uid = ?').bind(uid).first(), ajuste(db, 'pago'), ...Object.keys(TIPOS).map((t) => ajuste(db, `acabado:${t}`)),
   ]);
-  return { fotos: f.results, pedido: mio || null, pago };
+  return { fotos: f.results, pedido: mio || null, pago, acabados: Object.keys(TIPOS).filter((_, i) => hechos[i]) };
 }
 export async function votar(db, uid, foto, si) {
   if (!si) { await db.prepare('DELETE FROM cal_votos WHERE foto = ? AND uid = ?').bind(foto, uid).run(); return { ok: true }; }
@@ -66,9 +68,10 @@ export async function anadirFotos(db, lista, { tipo, album, autor, uid = null, e
 }
 /** Un socio retira una foto suya, también si ya estaba aceptada: retirar el permiso siempre se puede. */
 export async function retirar(db, uid, id) {
-  const r = await db.prepare('DELETE FROM cal_fotos WHERE id = ? AND uid = ?').bind(id, uid).run();
-  if (r.meta.changes) await db.batch(['cal_votos', 'cal_pies'].map((t) => db.prepare(`DELETE FROM ${t} WHERE foto = ?`).bind(id)));
-  return r.meta.changes ? { ok: true } : { error: 'Esta foto ya no está.', status: 404 };
+  const f = await db.prepare('DELETE FROM cal_fotos WHERE id = ? AND uid = ? RETURNING src').bind(id, uid).first();
+  if (!f) return { error: 'Esta foto ya no está.', status: 404 };
+  await db.batch(['cal_votos', 'cal_pies'].map((t) => db.prepare(`DELETE FROM ${t} WHERE foto = ?`).bind(id)));
+  return { ok: true, fuera: await quitarDeAcabados(db, f.src) };
 }
 export async function guardarPedido(db, uid, p) {
   const r = await db.prepare(`INSERT INTO cal_pedidos (uid, paisajes, packrafters, entrega, encuentro, updated) VALUES (?1, ?2, ?3, ?4, ?5, ?6)
@@ -111,3 +114,37 @@ export async function guardarPago(db, v) {
   await db.prepare("INSERT INTO cal_ajustes (k, v) VALUES ('pago', ?1) ON CONFLICT (k) DO UPDATE SET v = ?1").bind(t).run();
   return { ok: true };
 }
+
+// ------------------------------------------------------------- calendarios acabados y personalizados
+/** Copia de un calendario común tal como se da por acabado: láminas, eventos y festivos. No cambia aunque luego se mueva una fecha. */
+export async function acabado(db, tipo) { const v = await ajuste(db, `acabado:${tipo}`); return v ? JSON.parse(v) : null; }
+export async function acabar(db, tipo, b) {
+  const paginas = {};
+  for (let m = 0; m <= 12; m++) {
+    const { pagina, error } = leerPagina(b.paginas?.[m]);
+    if (error) return { error };
+    if (faltas(pagina, []).length) return { error: `Falta algo en ${m ? MESES[m - 1].toLowerCase() : 'la portada'}.` };
+    // El álbum es privado de quien lo compartió: a los socios solo les llega la foto.
+    paginas[m] = { ...pagina, fotos: visibles(pagina).map(({ album: _, ...f }) => f) };
+  }
+  if (!Array.isArray(b.eventos) || b.eventos.length > 1000 || !b.festivos || typeof b.festivos !== 'object') return { error: 'Faltan los eventos o los festivos.' };
+  const eventos = b.eventos.map((e) => Object.fromEntries(['id', 'name', 'country', 'start', 'end', 'status', 'featured', 'type', 'discipline', 'own'].map((k) => [k, e?.[k] ?? null])));
+  const at = new Date().toISOString();
+  await db.prepare('INSERT INTO cal_ajustes (k, v) VALUES (?1, ?2) ON CONFLICT (k) DO UPDATE SET v = ?2').bind(`acabado:${tipo}`, JSON.stringify({ at, paginas, eventos, festivos: b.festivos })).run();
+  return { ok: true, at };
+}
+export async function reabrir(db, tipo) { await db.prepare('DELETE FROM cal_ajustes WHERE k = ?').bind(`acabado:${tipo}`).run(); return { ok: true, at: null }; }
+/** Alguien retira una foto que ya estaba en un calendario acabado: se deja de ofrecer hasta que el equipo la cambie. → los que se han quitado */
+export async function quitarDeAcabados(db, src) {
+  const fuera = [];
+  for (const t of Object.keys(TIPOS)) if (Object.values((await acabado(db, t))?.paginas || {}).some((p) => p.fotos.some((f) => f.src === src))) { await reabrir(db, t); fuera.push(t); }
+  return fuera;
+}
+export async function leerPropio(db, uid) { const r = await db.prepare('SELECT data, v FROM cal_mio WHERE uid = ?').bind(uid).first(); return r ? { ...JSON.parse(r.data), v: r.v } : null; }
+/** v: la versión que tenía delante (0: ninguna), por si lo tiene abierto en dos dispositivos. */
+export async function guardarPropio(db, uid, mio, v) {
+  const data = JSON.stringify(mio), at = new Date().toISOString();
+  const r = v ? await db.prepare('UPDATE cal_mio SET data = ?, v = v + 1, updated = ? WHERE uid = ? AND v = ?').bind(data, at, uid, v).run() : await db.prepare('INSERT OR IGNORE INTO cal_mio (uid, data, v, updated) VALUES (?, ?, 1, ?)').bind(uid, data, at).run();
+  return r.meta.changes ? { v: v + 1 } : { error: 'Lo has cambiado en otro dispositivo. Recarga la página para ver lo último.', status: 409 };
+}
+export async function borrarPropio(db, uid) { await db.prepare('DELETE FROM cal_mio WHERE uid = ?').bind(uid).run(); return { ok: true }; }
