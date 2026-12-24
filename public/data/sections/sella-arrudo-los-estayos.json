@@ -59,11 +59,26 @@
   },
   "flow": {
     "gauge": "Sella en Pervis: desde 10 m³/s (1,00 m); bueno, 30 (1,30 m)",
-    "gaugeUrl": null,
+    "gaugeUrl": "https://visor.saichcantabrico.es/#estacion=1293",
     "min": "10",
     "good": null,
     "max": null,
     "units": null,
+    "station": {
+      "src": "saih-cantabrico",
+      "id": "1293",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "saih-cantabrico",
+        "id": "1293",
+        "api": true,
+        "name": "SAI Cantábrico",
+        "url": "https://visor.saichcantabrico.es/#estacion=1293",
+        "label": "Pervis"
+      }
+    ],
     "ranges": [
       {
         "src": "Al sur del Pirineo",

@@ -3,9 +3,6 @@
 name: Histórico del Anuario de Aforos
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/caudal-cantabrico]
-    paths: [.github/workflows/anuario-aforos.yml]
 permissions:
   contents: write
 jobs:
@@ -24,14 +21,6 @@ jobs:
           unzip -qo "$RUNNER_TEMP/anuario.zip" 'JUCAR/afliq.csv' 'CANTABRICO/afliq.csv' -d "$RUNNER_TEMP/a"
           node scripts/anuario-aforos-historico.mjs "$RUNNER_TEMP/a/JUCAR/afliq.csv" --src saih-jucar
           node scripts/anuario-aforos-historico.mjs "$RUNNER_TEMP/a/CANTABRICO/afliq.csv" --src saih-cantabrico
-          python3 - "$RUNNER_TEMP/a/CANTABRICO/afliq.csv" <<'PY'
-          import csv,sys,statistics as st
-          R=[(r['fecha'][6:10],float(r['altura']),float(r['caudal'])) for r in csv.DictReader(open(sys.argv[1],encoding='latin1'),delimiter=';') if r['indroea']=='1268' and r['altura'] and r['caudal']]
-          for a,b in((2009,2010),(2011,2013),(2018,2022)):
-              for h in(.5,.8,1.2):
-                  q=[c for y,x,c in R if a<=int(y)<=b and abs(x-h)<=.02]
-                  print('DEVA',a,b,h,'m =>',round(st.median(q),1) if q else '-','m3/s',len(q))
-          PY
       - name: Guardar en la rama
         if: github.ref_name != 'main'
         run: |

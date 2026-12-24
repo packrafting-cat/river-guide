@@ -55,7 +55,29 @@
     "sheet": "Rutas",
     "row": 3
   },
-  "flow": null,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": "https://visor.saichcantabrico.es/#estacion=1292",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "saih-cantabrico",
+      "id": "1292",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "saih-cantabrico",
+        "id": "1292",
+        "api": true,
+        "name": "SAI Cantábrico",
+        "url": "https://visor.saichcantabrico.es/#estacion=1292",
+        "label": "Arriondas"
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPRBPDE5jw0FXWkAUHS0nBIOIWRyBFDZF4ZNCu7lCfGdHlDmDunX5_9cpSxgCHlvK21Hj0V5PqlN_1_rYQA94m7bt85FNSFwF0PAD4ovfXBC3bSafkr",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPRBPDE5jw0FXWkAUHS0nBIOIWRyBFDZF4ZNCu7lCfGdHlDmDunX5_9cpSxgCHlvK21Hj0V5PqlN_1_rYQA94m7bt85FNSFwF0PAD4ovfXBC3bSafkr",
