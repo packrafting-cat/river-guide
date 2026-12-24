@@ -13,6 +13,8 @@
  *   GET  /api/propuestas/uso             → totales de los últimos 30 días                         (admin)
  *   GET  /api/propuestas                 → lista                                                  (admin)
  *   POST /api/propuestas/<id>/status     → { status: pending|approved|rejected|imported, note }   (admin)
+ *   GET  /api/propuestas/personas        → { people } cuentas, socios y compañeros, para asignar     (zona «accesos»)
+ *   PUT  /api/propuestas/<id>/autor      → { key } asigna quién la envió; key null lo quita         (zona «accesos»)
  *   GET/POST /api/propuestas/sync       → estado de configuración / solicita regeneración (admin)
  *   DELETE /api/propuestas/<id>          → borra la propuesta y su GPX                            (admin)
  *
@@ -23,6 +25,7 @@ import { askFicha, checkRiver } from '../../_lib/ai-ficha.js';
 import { cleanCredit, creditColumn } from '../../_lib/credits.js';
 import { allowed, deny } from '../../_lib/auth.js';
 import { identity, proposalOwner, signupOpen } from '../../_lib/accounts.js';
+import { assign, authorView, people } from '../../_lib/autor.js';
 import { settle, sectionReader } from '../../_lib/awards.js';
 import { normalizeDescent, ensureDescents } from '../../_lib/descents.js';
 import { notifyAdmins, schema, saveMessage, pushTo } from '../../_lib/push.js';
@@ -141,7 +144,7 @@ function view(r, admin) {
   const v = { id: r.id, created: r.created, updated: r.updated, status: r.status, name: r.name,
     fields: JSON.parse(r.fields || '{}'), stats: JSON.parse(r.stats || 'null'), gpx: r.hasGpx === 0 ? null : `p${r.id}`, ai: !!r.ai,
     kind: r.kind || 'new', sid: r.sid || null, orig: JSON.parse(r.orig || '{}') };
-  if (admin) { v.email = r.email; v.note = r.note; v.credit = r.credit || ''; v.from = !r.cid ? null : r.cid.startsWith('u:') ? 'account' : 'browser'; }
+  if (admin) { v.email = r.email; v.note = r.note; v.credit = r.credit || ''; Object.assign(v, authorView(r)); }
   else delete v.fields.privateNotes;
   return v;
 }
@@ -291,6 +294,8 @@ export async function onRequest({ request, env, params }) {
     return json({ days: 30, use: Object.fromEntries(results.map((x) => [x.e, x.n])) });
   }
 
+  if (parts[0] === 'personas' && m === 'GET') return await deny(request, env, 'accesos') || json({ people: await people(db) });
+
   // Crear: ruta nueva (con GPX o sin él) o mejora de una ficha publicada (kind = edit, sid; el GPX es opcional)
   if (!parts.length && m === 'POST') {
     const b = await request.json().catch(() => null);
@@ -343,6 +348,15 @@ export async function onRequest({ request, env, params }) {
 
   const id = Number(parts[0]);
   if (!Number.isInteger(id) || id < 1) return json({ error: 'Propuesta no válida' }, 400);
+
+  if (parts[1] === 'autor' && m === 'PUT') {
+    const no = await deny(request, env, 'accesos');
+    if (no) return no;
+    const { key } = await request.json().catch(() => null) || {};
+    if (key !== null && typeof key !== 'string') return json({ error: 'Elige a una persona.' }, 400);
+    const r = await assign(db, id, key);
+    return r.error ? json({ error: r.error }, r.status) : json(authorView(r.row));
+  }
 
   // Solo quien posee la clave privada de la propuesta puede asociar sus avisos.
   if (parts[1] === 'avisos' && m === 'POST') {
