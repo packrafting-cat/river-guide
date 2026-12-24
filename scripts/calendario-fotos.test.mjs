@@ -79,7 +79,14 @@ test('los pies los propone el socio y los pone el equipo', async () => {
   assert.deepEqual((await go('equipo', 'edu')).j.pies, [{ foto: 1, texto: 'Leo en el Mijares', de: 'ana' }]);
   await go('equipo', 'edu', 'PUT', { ids: [1], pie: 'Leo en el Mijares' }); assert.equal((await go('', 'leo')).j.fotos[0].pie, 'Leo en el Mijares');
 });
-test('pedidos: sin prisa, en un encuentro, en casa o solo participar', async () => {
+test('láminas de otros años: las pone el equipo y las ven los socios', async () => {
+  const { go } = await sitio(), l = { 2026: { paisajes: { 0: src(1), 12: src(2) } } };
+  assert.deepEqual((await go('', 'ana')).j.anteriores, {});
+  assert.deepEqual([(await go('anteriores', 'ana', 'PUT', l)).s, (await go('anteriores', 'edu', 'PUT', l)).s], [403, 200]);
+  for (const x of [{ 26: l[2026] }, { 2026: { otro: { 1: src(1) } } }, { 2026: { paisajes: { 13: src(1) } } }, { 2026: { paisajes: { 1: 'https://malo.example/a.jpg' } } }]) assert.equal((await go('anteriores', 'edu', 'PUT', x)).s, 400);
+  assert.deepEqual((await go('', 'ana')).j.anteriores, l); assert.equal((await go('', 'eva')).s, 403);
+});
+test('pedidos: sin prisa, en una quedada, en casa o solo participar', async () => {
   assert.ok(leerPedido({ entrega: 'prisa', paisajes: 0, packrafters: 0 }).error); assert.ok(leerPedido({ entrega: 'encuentro', paisajes: 1, packrafters: 0 }).error); assert.ok(leerPedido({ entrega: 'prisa', paisajes: 9, packrafters: 0 }).error); assert.ok(leerPedido({ entrega: 'toString' }).error);
   assert.deepEqual(leerPedido({ entrega: 'solo', paisajes: 3, packrafters: 1 }).pedido, { entrega: 'solo', paisajes: 0, packrafters: 0, encuentro: '' });
   const { go } = await sitio();
