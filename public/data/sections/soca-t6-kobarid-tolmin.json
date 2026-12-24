@@ -91,6 +91,14 @@
         "name": "ARSO (Eslovenia)",
         "url": "https://www.arso.gov.si/vode/podatki/amp/H8080_g_1.html",
         "label": "Kobarid I"
+      },
+      {
+        "src": "rivermap",
+        "id": "306b24e5-50ed-4801-8304-833e745dcfdb",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/306b24e5-50ed-4801-8304-833e745dcfdb"
       }
     ]
   },

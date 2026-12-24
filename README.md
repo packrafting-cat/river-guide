@@ -151,7 +151,11 @@ La ficha lo enseña en el gráfico (1 año, 3 años y Todo), nunca como valor ac
 
 ## Tramos de RiverMap en la capa de caudal
 
-La capa «Caudal actual en el cauce» y el filtro «Caudal ahora» incluyen los tramos de RiverMap si su capa está activa. Hay dos lecturas, por este orden:
+La capa «Caudal actual en el cauce» enseña todos los cauces con todas las lecturas que haya, sean de la fuente que sean (Sergi, 24/12): también los tramos de RiverMap cuando su capa está apagada (`?fuente=guia`). Un tramo con lectura y sin cauce dibujado sale como un punto en el embarque. Los filtros de país, dificultad o río sí se respetan.
+
+**Tramos nuestros que están en RiverMap** (`applyOwnRiverMap`, `scripts/gauges.mjs`): su medidor se añade el último y cuenta si los de la hoja no dan una lectura reciente, solo con el rango de RiverMap. Las estaciones del SAIH Ebro que no leemos por otra vía se buscan solas en la lista de RiverMap. Ninguna de estas lecturas genera avisos.
+
+En los tramos de RiverMap hay dos lecturas, por este orden:
 
 1. **El medidor para el que RiverMap dio el rango** (`functions/_lib/flow-rivermap-red.js`): con él sí hay nivel y colores, en el mapa y en la ficha. `/data/rivermap-medidores.json` (lo genera la sincronización) dice qué medidor y qué rango usa cada tramo. `GET /api/flow/rivermap` pide a la API de RiverMap todas las lecturas en una consulta, como mucho cada 25 min, y guarda la última de cada estación en una fila de `flow_meta`. La llaman el recolector y el mapa cuando toca. Un rango sin máximo ni ideal sale como «Sin rango». Estos tramos no generan avisos.
 2. **Una estación oficial cercana** (`scripts/rivermap-gauges.json`), si el medidor no da lectura: «Orientativo», sin nivel. Van marcadas `lazy` en `flow-stations.json` y se leen cada unas 3 h (`/api/flow/refresh?importados=1`).

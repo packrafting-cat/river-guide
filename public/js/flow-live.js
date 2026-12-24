@@ -75,9 +75,9 @@ function optionsFor(d) {
     label: `${s.label || s.name}${s.label ? ` · ${s.name}` : ''}${s.reference && !s.direct ? ' · Referencia orientativa' : ''}${s.api || (s.id && HISTORY.has(s.src)) ? '' : ' (solo enlace)'}`,
   });
   const list = stations.map(toOption);
-  if (!list.length && f.gaugeUrl) list.push({ key: `link:${f.gaugeUrl}`, api: false, url: f.gaugeUrl, label: `${f.gauge || 'Medidor'} (solo enlace)` });
+  if (!list.some((o) => o.src !== 'rivermap' || !o.api) && f.gaugeUrl) list.push({ key: `link:${f.gaugeUrl}`, api: false, url: f.gaugeUrl, label: `${f.gauge || 'Medidor'} (solo enlace)` });
   list.push(...(f.references || []).map(s => toOption({ ...s, reference: true })));
-  if (d.links?.rivermapGauge && !stations.some((s) => s.src === 'rivermap')) list.push({ key: `link:${d.links.rivermapGauge}`, api: false, url: d.links.rivermapGauge, label: `RiverMap · nivel actual${d.rivermap?.indirect ? ' (medidor indirecto)' : ''} (solo enlace)` });
+  if (d.links?.rivermapGauge && !stations.some((s) => s.src === 'rivermap' && s.api)) list.push({ key: `link:${d.links.rivermapGauge}`, api: false, url: d.links.rivermapGauge, label: `RiverMap · nivel actual${d.rivermap?.indirect ? ' (medidor indirecto)' : ''} (solo enlace)` });
   if (d.links?.rivermap && !list.some((o) => o.url === d.links.rivermap)) list.push({ key: `link:${d.links.rivermap}`, api: false, url: d.links.rivermap, label: 'Rivermap · tramo (solo enlace)' });
   return list;
 }
@@ -212,7 +212,7 @@ export function mountFlow(el, d) {
   }
 
   function render(o, x) {
-    const range = o.history ? historyRange(o) : !o.reference && o.key === mainKey ? baseRange : null;
+    const range = o.history || o.src === 'rivermap' ? historyRange(o) : !o.reference && o.key === mainKey ? baseRange : null;
     const pageUrl = x.station?.url || o.url;
     const srcLink = `<a href="${esc(pageUrl)}" target="_blank" rel="noopener">${esc(x.station?.name || o.label)} ↗</a>`;
     if (!x.last) {
@@ -401,7 +401,8 @@ function rangesOf(f) {
  * SAIH Ebro: solo valen el rango de Packrafting.cat y el de RiverMap si es de esta misma estación (flow.rangeStation, que pone
  * scripts/range-gauge.mjs). Los de otras guías no dicen de qué estación son: podrían dar por bueno un río en crecida.
  */
-const rangesFor = (d, o) => (!o.history ? rangesOf(d.flow) : (d.flow?.ranges || []).filter((r) => (r.src === 'Packrafting.cat' && d.flow.stations?.[0]?.id === o.id) || (r.src === 'Rivermap' && d.flow.rangeStation === `${o.src}:${o.id}`)));
+// Con el medidor de RiverMap solo vale el rango de RiverMap, que es el que se dio para él.
+const rangesFor = (d, o) => (o.src === 'rivermap' ? rangesOf(d.flow).filter((r) => r.src === 'Rivermap') : !o.history ? rangesOf(d.flow) : (d.flow?.ranges || []).filter((r) => (r.src === 'Packrafting.cat' && d.flow.stations?.[0]?.id === o.id) || (r.src === 'Rivermap' && d.flow.rangeStation === `${o.src}:${o.id}`)));
 const fmtV = (v, on) => (on === 'q' ? fmtQ(v) : fmtH(v));
 /** Partes del rango con el nivel al que corresponde cada una (mismos colores que LEVELS y el mapa). */
 const rangeParts = (r) => [
@@ -487,7 +488,7 @@ export async function mountFlowStatus(el, d) {
   // Magnitud: caudal si hay (preferido), salvo que los rangos solo estén en nivel y haya nivel.
   // El rango solo vale para la estación principal; con otra se enseña el valor, sin estado.
   const mine = rangesFor(d, o);
-  const other = o.reference || (ranges.length > 0 && (o.key !== ownApi[0]?.key || !mine.length));
+  const other = o.reference || (ranges.length > 0 && ((o.key !== ownApi[0]?.key && o.src !== 'rivermap') || !mine.length));
   const own = other ? [] : mine;
   const qR = own.filter((r) => r.on === 'q'), hR = own.filter((r) => r.on === 'h');
   // Si el primero es el de Packrafting.cat, manda también en la magnitud (igual que judge de _lib/flow-alerts.js).

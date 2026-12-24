@@ -119,6 +119,14 @@
         "name": "Hub'Eau / Vigicrues (Francia)",
         "url": "https://www.vigicrues.gouv.fr/station/V428701202",
         "label": "Drome"
+      },
+      {
+        "src": "rivermap",
+        "id": "9d62201f-ad12-4924-8ff7-75c18ee0cd5e",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/9d62201f-ad12-4924-8ff7-75c18ee0cd5e"
       }
     ]
   },

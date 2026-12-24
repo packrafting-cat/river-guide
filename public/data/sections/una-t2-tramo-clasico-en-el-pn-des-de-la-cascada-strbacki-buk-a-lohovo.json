@@ -107,6 +107,14 @@
         "name": "AVP Sava (Bosnia)",
         "url": "https://vodostaji.voda.ba/#2020",
         "label": "HS Kulen Vakuf"
+      },
+      {
+        "src": "rivermap",
+        "id": "599fcf00-bd74-544a-b7ea-44f904ebe3ac",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/599fcf00-bd74-544a-b7ea-44f904ebe3ac"
       }
     ]
   },

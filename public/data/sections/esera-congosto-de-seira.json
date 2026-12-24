@@ -102,6 +102,14 @@
         "name": "SAIH Ebro",
         "url": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A145",
         "label": "SAIH Eriste"
+      },
+      {
+        "src": "rivermap",
+        "id": "51b126dd-bd83-4161-ac35-893292e01fb2",
+        "api": true,
+        "name": "Medidor de RiverMap (indirecto: lejos del tramo o en otro río)",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/51b126dd-bd83-4161-ac35-893292e01fb2"
       }
     ]
   },

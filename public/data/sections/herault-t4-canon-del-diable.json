@@ -116,6 +116,14 @@
         "name": "Hub'Eau / Vigicrues (Francia)",
         "url": "https://www.vigicrues.gouv.fr/station/Y214001002",
         "label": "Gignac"
+      },
+      {
+        "src": "rivermap",
+        "id": "27b75080-3319-39a3-b90f-54f8b4388f6b",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/27b75080-3319-39a3-b90f-54f8b4388f6b"
       }
     ]
   },

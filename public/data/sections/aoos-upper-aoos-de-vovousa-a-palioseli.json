@@ -76,6 +76,14 @@
         "name": "HCMR (Grecia)",
         "url": "https://hydro-stations.hcmr.gr/station/aoos-pal/realtime/",
         "label": "Aoos Pal Station - Aoos River"
+      },
+      {
+        "src": "rivermap",
+        "id": "f1ba7c6a-f0fc-3716-af90-5f2551523b56",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/f1ba7c6a-f0fc-3716-af90-5f2551523b56"
       }
     ]
   },

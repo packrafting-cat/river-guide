@@ -7,7 +7,7 @@ import path from 'node:path';
 import { readFile } from 'node:fs/promises';
 
 /** Los medidores orientativos no miden el tramo: con ellos un rango no sirve. */
-export const needsRange = (s) => s.verified && (!s.kind || s.kind === 'river') && !s.flow?.ranges?.length && !!s.flow?.stations?.some((x) => x.api && !x.reference);
+export const needsRange = (s) => s.verified && (!s.kind || s.kind === 'river') && !s.flow?.ranges?.length && !!s.flow?.stations?.some((x) => x.api && !x.reference && x.src !== 'rivermap');
 
 export function challengeData(sections, prev = {}) {
   const alive = new Set(sections.map((s) => s.id)), left = sections.filter(needsRange).map((s) => s.id).sort();

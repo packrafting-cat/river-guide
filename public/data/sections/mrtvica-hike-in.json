@@ -64,6 +64,14 @@
         "name": "RiverApp",
         "url": "https://www.riverapp.net/en/station/647f50490c31075056bc77ee",
         "label": "Mrtvica - Međuriječje"
+      },
+      {
+        "src": "rivermap",
+        "id": "b2236639-e76c-3a8c-84d6-c4a710a7f45b",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/b2236639-e76c-3a8c-84d6-c4a710a7f45b"
       }
     ]
   },
