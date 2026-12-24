@@ -860,6 +860,26 @@
     ]
   },
   {
+    "id": "deza-t5-bajo-deza",
+    "river": "Deza",
+    "section": "T5 Bajo Deza",
+    "grade": "III",
+    "url": "/rios/deza/t5-bajo-deza/",
+    "stations": [
+      "augas-galicia:30552"
+    ],
+    "ranges": [
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 15,
+        "gmin": 20,
+        "gmax": 50,
+        "max": 60
+      }
+    ]
+  },
+  {
     "id": "doubs-presa-grobois-a-saint-hippolyte",
     "river": "Doubs",
     "section": "Presa Grobois a Saint- Hippolyte",
@@ -3212,6 +3232,26 @@
         "gmin": 8,
         "gmax": 20,
         "max": 30
+      }
+    ]
+  },
+  {
+    "id": "tormes-alto-tormes",
+    "river": "Tormes",
+    "section": "Alto Tormes",
+    "grade": "III (IV)",
+    "url": "/rios/tormes/alto-tormes/",
+    "stations": [
+      "saih-duero:EA085"
+    ],
+    "ranges": [
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 10,
+        "gmin": 20,
+        "gmax": 40,
+        "max": 80
       }
     ]
   },

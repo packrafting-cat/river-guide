@@ -2365,7 +2365,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "ulla-mitico": {
       "gps": true,
@@ -2430,7 +2430,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "gallego-integral-entrada-en-el-rapido-de-la-tirolina-puente-metalico-santa-eulal": {
       "gps": true,

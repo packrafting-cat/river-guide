@@ -1702,8 +1702,8 @@
   "key": "40ca9286a634",
   "status": "fail",
   "error": "el desembarque está a 0.8 km del río",
-  "tries": 2,
-  "at": "2026-12-24T16:04:27.037Z"
+  "tries": 3,
+  "at": "2026-12-24T22:04:05.609Z"
  },
  "escalon-amatan-cerro-blanco": {
   "key": "ba98bff94e26",
@@ -3593,8 +3593,8 @@
   "key": "ec99e44d0886",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 2,
-  "at": "2026-12-24T16:00:43.373Z"
+  "tries": 3,
+  "at": "2026-12-24T22:02:22.672Z"
  },
  "nueva-palestina-principal-nueva-palestina-carretera-el-cacao": {
   "key": "f956cb88a746",
@@ -3728,8 +3728,8 @@
   "key": "ca18ee2451db",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 2,
-  "at": "2026-12-24T16:00:49.135Z"
+  "tries": 3,
+  "at": "2026-12-24T22:02:28.630Z"
  },
  "paxilha-medio-puente-de-la-carretera-pista": {
   "key": "ddeb719e4871",
@@ -4889,8 +4889,8 @@
   "key": "0906f8b61cc5",
   "status": "fail",
   "error": "el desembarque está a 0.9 km del río",
-  "tries": 2,
-  "at": "2026-12-24T15:59:46.827Z"
+  "tries": 3,
+  "at": "2026-12-24T22:02:17.070Z"
  },
  "trevelez-cortijo-del-rascal-busquistar": {
   "key": "7ca4666eab06",

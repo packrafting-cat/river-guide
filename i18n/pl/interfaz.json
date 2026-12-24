@@ -3385,6 +3385,7 @@
  "Si eliges otro mapa de fondo en el desplegable, lo sirve el organismo de ese país (ICGC, IGN de España y de Francia, swisstopo, basemap.at, BKG o Kartverket), que ve tu dirección IP.": "Jeśli wybierzesz z listy inną mapę podkładową, dostarcza ją instytucja danego kraju (ICGC, hiszpański i francuski IGN, swisstopo, basemap.at, BKG lub Kartverket), która widzi Twój adres IP.",
  "Si subes fotos sin tener cuenta @packrafting.cat, se guardan en el Drive de la guía. Salen cuando el equipo las revisa, y se ve una copia sin la ubicación ni los datos de la cámara. Los originales no se comparten.": "Jeśli przesyłasz zdjęcia bez konta @packrafting.cat, zapisujemy je na Dysku przewodnika. Pojawiają się po sprawdzeniu przez zespół, jako kopia bez lokalizacji i danych aparatu. Oryginałów nie udostępniamy.",
  "¿La foto ya está en internet? Pega el enlace": "Zdjęcie jest już w internecie? Wklej link",
+<<<<<<< HEAD
  "Las fotos son mías o tengo permiso, y quien sale en ellas está de acuerdo.": "Zdjęcia są moje lub mam zgodę, a osoby na nich widoczne się zgadzają.",
  "Se ven en la ficha cuando el equipo las revisa.": "Pojawiają się na karcie po sprawdzeniu przez zespół.",
  "Añade una foto o pega un enlace.": "Dodaj zdjęcie lub wklej link.",
@@ -3395,4 +3396,11 @@
  "Opcional. Si las tienes en un álbum, pega su enlace arriba, en «Enlaces».": "Opcjonalnie. Jeśli są w albumie, wklej link do niego powyżej, w sekcji „Linki”.",
  "Se ve cuando el equipo la revisa.": "Pojawia się po sprawdzeniu przez zespół.",
  "Tu calendario 2027": "Twój kalendarz 2027"
+=======
+ "Las fotos son mías o tengo permiso, y quien sale en ellas está de acuerdo.": "Zdjęcia są moje lub mam na nie zgodę, a osoby na nich widoczne się na to zgadzają.",
+ "Se ven en la ficha cuando el equipo las revisa.": "Pojawią się na karcie, gdy sprawdzi je zespół.",
+ "Añade una foto o pega un enlace.": "Dodaj zdjęcie lub wklej link.",
+ "No encontramos las fotos que has subido. Vuelve a elegirlas.": "Nie znaleźliśmy przesłanych zdjęć. Wybierz je ponownie.",
+ "Ya no caben más fotos.": "Nie zmieści się więcej zdjęć."
+>>>>>>> origin/main
 }
