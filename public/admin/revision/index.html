@@ -35,6 +35,9 @@
     .empty { color: #52626c; }
     #msg { min-height: 24px; }
     a { color: #0d5f82; }
+    .fix-hazard { display: grid; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #dfe8ec; } .fix-hazard label { display: grid; gap: 4px; font-weight: 600; font-size: 14px; }
+    .fix-hazard input, .fix-hazard select, .fix-hazard textarea { width: 100%; box-sizing: border-box; min-height: 44px; font: inherit; font-size: 16px; font-weight: 400; padding: 8px 10px; border: 1px solid #b9c6cd; border-radius: 8px; background: #fff; color: inherit; }
+    .fix-hazard p { margin: 0; } .fix-msg { color: #b03426; } .fix-msg:empty { display: none; }
   </style>
 </head>
 <body><div id="rg-barra" style="height:52px;background:#0b2230"></div>
@@ -45,10 +48,11 @@
     <p id="msg" role="status" aria-live="polite"></p>
     <div class="bulk" id="bulk" hidden><p></p><button type="button" class="ok">Publicar todo lo correcto</button></div>
     <div id="list"></div>
+    <section id="accepted" hidden></section>
     <p id="other" class="meta"></p>
     <details id="active" hidden><summary></summary><div></div></details>
     <details id="credits" hidden><summary>Agradecimientos publicados</summary><div></div></details>
   </main>
-  <script type="module" src="/admin/revision/revision.js?v=7"></script>
+  <script type="module" src="/admin/revision/revision.js?v=8"></script>
 </body>
 </html>

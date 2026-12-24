@@ -29,13 +29,23 @@ export function normalizeHazard(b, now = Date.now()) {
   return h;
 }
 
-/** Guarda el aviso. → { ok } o { error, status } */
+const SAME = "SELECT id FROM hazards WHERE sid = ? AND kind = ? AND place = ? AND day = ? AND status IN ('open', 'ok')";
+/** Guarda el aviso, «sin confirmar», si no está ya. → su id */
+export async function insertHazard(db, sid, h, { ip, cid, credit, at }) {
+  const find = () => db.prepare(SAME).bind(sid, h.kind, h.place, h.day).first();
+  const same = await find();
+  if (same) return same.id;
+  await db.prepare("INSERT INTO hazards (sid, kind, place, text, day, status, credit, created, ip, cid) VALUES (?, ?, ?, ?, ?, 'open', ?, ?, ?, ?)").bind(sid, h.kind, h.place, h.text, h.day, credit ?? '', at, ip, cid ?? '').run();
+  return (await find()).id;
+}
+
+/** El que envía una visita, con su tope diario. → { ok } o { error, status } */
 export async function addHazard(db, sid, h, { ip, cid, credit, at }) {
   const since = new Date(Date.parse(at) - 864e5).toISOString();
   const n = (await db.prepare('SELECT COUNT(*) AS n FROM hazards WHERE created > ? AND ((ip <> \'\' AND ip = ?) OR cid = ?)').bind(since, ip, cid).first()).n;
   if (n >= PER_DAY) return { error: 'Has enviado muchos avisos hoy. Prueba mañana.', status: 429 };
-  const same = await db.prepare("SELECT id FROM hazards WHERE sid = ? AND kind = ? AND place = ? AND day = ? AND status IN ('open', 'ok')").bind(sid, h.kind, h.place, h.day).first();
-  if (!same) await db.prepare("INSERT INTO hazards (sid, kind, place, text, day, status, credit, created, ip, cid) VALUES (?, ?, ?, ?, ?, 'open', ?, ?, ?, ?)").bind(sid, h.kind, h.place, h.text, h.day, credit, at, ip, cid).run();
+  const same = await db.prepare(SAME).bind(sid, h.kind, h.place, h.day).first();
+  if (!same) await insertHazard(db, sid, h, { ip, cid, credit, at });
   return { ok: true, repeated: !!same };
 }
 

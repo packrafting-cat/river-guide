@@ -43,7 +43,7 @@ export async function signupAllowed(db, request, t) {
 }
 
 /** Aportaciones con «cid». only: una por tramo y persona, así que al unir puede haber dos. */
-const TABLES = { ratings: { only: true }, votes: { only: true }, corrections: {}, descents: {}, hazards: {}, companion_proposals: {}, cover_proposals: {}, proposals: {}, preguntas: { quiet: true }, community_notice_subs: { only: true, quiet: true }, avisos: { only: true, quiet: true } };
+const TABLES = { ratings: { only: true }, votes: { only: true }, corrections: {}, descents: {}, hazards: {}, comments: {}, companion_proposals: {}, cover_proposals: {}, proposals: {}, preguntas: { quiet: true }, community_notice_subs: { only: true, quiet: true }, avisos: { only: true, quiet: true } };
 export async function proposalOwner(db) {
   for (const c of ['cid', 'assigned']) try { await db.prepare(`ALTER TABLE proposals ADD COLUMN ${c} TEXT`).run(); } catch { /* ya existe, o todavía no hay tabla */ }
 }
@@ -93,6 +93,7 @@ const CONTRIB = {
   ratings: { label: 'Valoraciones', sql: "sid AS title, stars || ' ★ ' || COALESCE(text, '') AS text, status, created" },
   votes: { label: 'Votos', sql: "sid AS title, '' AS text, '' AS status, created" },
   corrections: { label: 'Correcciones', award: 'correction', sql: 'sid AS title, text, status, created' },
+  comments: { label: 'Comentarios', sql: 'sid AS title, text, status, created' },
   descents: { label: 'Descensos', award: 'descent', sql: 'sid AS title, date AS text, status, created' },
   hazards: { label: 'Avisos de peligro', award: 'hazard', sql: 'sid AS title, COALESCE(text, place) AS text, status, created' },
   companion_proposals: { label: 'Cambios en fichas de compañeros', sql: 'label AS title, kind AS text, status, created' },
@@ -174,6 +175,7 @@ export async function deleteAccount(db, uid, { all = false } = {}) {
   set('corrections', "email = '', credit = '', ip = ''");
   set('descents', "credit = '', ip = ''");
   set('hazards', "credit = '', ip = ''");
+  set('comments', "name = '', ip = ''");
   set('proposals', "name = NULL, email = NULL, credit = NULL, iph = NULL, assigned = NULL");
   for (const t of ['companion_proposals', 'cover_proposals', 'votes', 'community_notice_subs']) if (names.has(t)) run.push(db.prepare(`DELETE FROM ${t} WHERE cid = ?${t === 'companion_proposals' || t === 'cover_proposals' ? " AND status IN ('open', 'pending')" : ''}`).bind(id));
   if (names.has('companion_proposals')) run.push(db.prepare('UPDATE companion_proposals SET name = NULL, email = NULL, cid = NULL WHERE cid = ?').bind(id));
