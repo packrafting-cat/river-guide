@@ -76,6 +76,16 @@
         "label": "Ponte di Campia",
         "note": "Estación indicada por Rivermap para este tramo. El CFR Toscana comunicó su desactivación temporal por lecturas anómalas el 16/02/2026; no se ha confirmado su reactivación. Lecturas solo orientativas: comprueba la fecha y la fuente oficial, sin aplicar los rangos de navegación."
       }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "65d8d4e2-4a34-42c0-a786-e1b04570910b",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/65d8d4e2-4a34-42c0-a786-e1b04570910b"
+      }
     ]
   },
   "profileRef": {

@@ -68,7 +68,18 @@
     "sheet": "Rutas",
     "row": 277
   },
-  "flow": null,
+  "flow": {
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "8fcd45e5-6954-423b-9d34-d91e318dad85",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/8fcd45e5-6954-423b-9d34-d91e318dad85"
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczP5Mtdcs8himCkYtL-xjOXcwmK8VN8xEglJIR8uqulliPu-2pra3dTFVnMvboVMdA8UH_PVc1SoW71OJPbtCIslof3J306b0D-VCegx93Z-TXciSvLl",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczP5Mtdcs8himCkYtL-xjOXcwmK8VN8xEglJIR8uqulliPu-2pra3dTFVnMvboVMdA8UH_PVc1SoW71OJPbtCIslof3J306b0D-VCegx93Z-TXciSvLl",

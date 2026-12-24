@@ -96,6 +96,14 @@
         "name": "RiverApp",
         "url": "https://www.riverapp.net/en/station/647f50490c31075056bc77f0",
         "label": null
+      },
+      {
+        "src": "rivermap",
+        "id": "c280b81a-f454-5b38-92d1-6c4e3a8ea17d",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/c280b81a-f454-5b38-92d1-6c4e3a8ea17d"
       }
     ]
   },

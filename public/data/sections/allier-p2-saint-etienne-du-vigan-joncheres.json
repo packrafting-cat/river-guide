@@ -102,6 +102,14 @@
         "name": "Hub'Eau / Vigicrues (Francia)",
         "url": "https://www.vigicrues.gouv.fr/station/K208082001",
         "label": "Naussac [La Valette]"
+      },
+      {
+        "src": "rivermap",
+        "id": "33e994c8-b2a4-4f5e-bb4f-56e15b61ea56",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/33e994c8-b2a4-4f5e-bb4f-56e15b61ea56"
       }
     ]
   },

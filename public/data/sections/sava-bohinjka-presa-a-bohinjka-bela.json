@@ -69,6 +69,14 @@
         "name": "ARSO (Eslovenia)",
         "url": "https://www.arso.gov.si/vode/podatki/amp/H3250_g_1.html",
         "label": "Bodešče"
+      },
+      {
+        "src": "rivermap",
+        "id": "dfd0d4ba-9c99-475b-b656-4db102fe0bf9",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/dfd0d4ba-9c99-475b-b656-4db102fe0bf9"
       }
     ]
   },

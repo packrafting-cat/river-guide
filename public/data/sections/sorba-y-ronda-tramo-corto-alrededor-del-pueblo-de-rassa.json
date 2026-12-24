@@ -60,7 +60,18 @@
     "sheet": "Rutas",
     "row": 269
   },
-  "flow": null,
+  "flow": {
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "7bf27503-7b0b-44ce-b810-03e19fa6c636",
+        "api": true,
+        "name": "Medidor de RiverMap (indirecto: lejos del tramo o en otro río)",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/7bf27503-7b0b-44ce-b810-03e19fa6c636"
+      }
+    ]
+  },
   "profileRef": {
     "drop": 75,
     "grad": 48,

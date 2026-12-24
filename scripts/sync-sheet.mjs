@@ -36,7 +36,7 @@ import { autoRows, autoEnds, placeEnds, neededGpx } from './auto-coords.mjs';
 import { buildAudit } from './audit.mjs';
 import { isSlalom } from './slalom.mjs';
 import { resolveMapLinks } from './maplinks.mjs';
-import { gaugeStation, gaugeStations, flowStationList, flowAlertList, applyGaugeReferences, applyRiverMapGauge, applyRiverMapStation, riverMapGaugeMap } from './gauges.mjs';
+import { gaugeStation, gaugeStations, flowStationList, flowAlertList, applyGaugeReferences, applyRiverMapGauge, applyRiverMapStation, applyOwnRiverMap, riverMapGaugeMap } from './gauges.mjs';
 import { suggestGauges } from './gauge-suggest.mjs';
 import { suggestAcaGauges } from './gauge-suggest-aca.mjs';
 import { suggestArsoGauges } from './gauge-suggest-arso.mjs';
@@ -74,6 +74,7 @@ const CACHE = path.join(ROOT, 'data-cache');
 const RM_SECTIONS = (() => { try { return JSON.parse(readFileSync(path.join(ROOT, 'public', 'data', 'rivermap-candidatos.json'), 'utf8')).sections; } catch { return []; } })();
 const RM_UNITS = new Map(RM_SECTIONS.filter((x) => x.flow?.units).map((x) => [String(x.id), x.flow.units]));
 /** Medidor de cada rango de RiverMap: tramo → UUID de la estación → nombre y página oficial (scripts/range-gauge.mjs). */
+const RM_BY_ID = new Map(RM_SECTIONS.filter((x) => x.station).map((x) => [String(x.id), x]));
 const RM_STATION = new Map(RM_SECTIONS.filter((x) => x.station).map((x) => [String(x.id), x.station]));
 const RM_GAUGES = JSON.parse(readFileSync(path.join(ROOT, 'scripts', 'rivermap-stations.json'), 'utf8')).estaciones;
 const GAUGE_LOG = [];
@@ -694,6 +695,7 @@ async function main() {
   if (rows) await addCommunity(sections);
   // Configuración editorial independiente de la hoja; nunca convierte una referencia en medidor propio.
   applyGaugeReferences(sections, JSON.parse(await readFile(path.join(ROOT, 'scripts', 'gauge-references.json'), 'utf8')));
+  applyOwnRiverMap(sections, (id) => RM_BY_ID.get(id));
   if (rows) await writeRepeatRedirects(sections);
   // Expertos locales del río (pestaña «Compañeros»): solo con la hoja leída (si no, se conservan los de las fichas).
   if (rows) applyExperts(sections);
@@ -717,7 +719,7 @@ async function main() {
   }
   // Estaciones con API para el caudal en tiempo real: las lee /api/flow/refresh (recolector horario).
   await writeIfChanged(path.join(OUT, 'flow-stations.json'), flowStationList(sections, imported));
-  await writeText(path.join(OUT, 'rivermap-medidores.json'), `${JSON.stringify(riverMapGaugeMap(imported))}\n`);
+  await writeText(path.join(OUT, 'rivermap-medidores.json'), `${JSON.stringify(riverMapGaugeMap([...sections, ...imported]))}\n`);
   // 54 · Tramos que se pueden vigilar por caudal (estación con API + rango): los lee /api/push/flow-alerts.
   await writeIfChanged(path.join(OUT, 'flow-alerts.json'), flowAlertList(sections));
   const gaugeSuggest = await suggestGauges(sections, path.join(CACHE, 'gauge-suggest.json')).catch((e) => { console.warn(`Sugerencias de medidores: ${e.message}`); return null; });

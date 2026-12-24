@@ -104,6 +104,14 @@
         "name": "Hub'Eau / Vigicrues (Francia)",
         "url": "https://www.vigicrues.gouv.fr/station/Q470101001",
         "label": "Station Argelès-Gazost (Gave de Pau)"
+      },
+      {
+        "src": "rivermap",
+        "id": "20dd6779-c965-4815-b464-492f406044a4",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/20dd6779-c965-4815-b464-492f406044a4"
       }
     ]
   },

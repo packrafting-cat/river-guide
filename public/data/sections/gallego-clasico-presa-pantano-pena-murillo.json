@@ -101,6 +101,16 @@
         "gmin": 31,
         "gmax": 625
       }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "e4e28ac5-f076-4fbd-8920-f27a3a490764",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/e4e28ac5-f076-4fbd-8920-f27a3a490764"
+      }
     ]
   },
   "profileRef": null,

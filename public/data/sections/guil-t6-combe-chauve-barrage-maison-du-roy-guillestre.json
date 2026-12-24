@@ -87,6 +87,14 @@
         "name": "Hub'Eau / Vigicrues (Francia)",
         "url": "https://www.hydro.eaufrance.fr/stationhydro/X023000202/fiche",
         "label": null
+      },
+      {
+        "src": "rivermap",
+        "id": "cce41949-6f23-3745-b6f7-07dc2512cfe8",
+        "api": true,
+        "name": "Medidor de RiverMap (indirecto: lejos del tramo o en otro río)",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/cce41949-6f23-3745-b6f7-07dc2512cfe8"
       }
     ]
   },

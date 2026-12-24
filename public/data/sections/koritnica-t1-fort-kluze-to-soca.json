@@ -81,6 +81,14 @@
         "name": "ARSO (Eslovenia)",
         "url": "https://www.arso.gov.si/vode/podatki/amp/H8240_g_1.html",
         "label": "Kal-Koritnica"
+      },
+      {
+        "src": "rivermap",
+        "id": "d0788f1f-5226-3d94-9261-df84c72359c0",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/d0788f1f-5226-3d94-9261-df84c72359c0"
       }
     ]
   },

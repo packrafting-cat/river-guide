@@ -121,6 +121,14 @@
         "name": "Hub'Eau / Vigicrues (Francia)",
         "url": "https://www.vigicrues.gouv.fr/station/O014402001",
         "label": "VigiCrues - Station Arreau-Aure (Neste)"
+      },
+      {
+        "src": "rivermap",
+        "id": "e65eef94-47db-4f5c-9729-9511adb9e33e",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/e65eef94-47db-4f5c-9729-9511adb9e33e"
       }
     ]
   },

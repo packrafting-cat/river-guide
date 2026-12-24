@@ -74,6 +74,14 @@
         "name": "AVP Sava (Bosnia)",
         "url": "https://vodostaji.voda.ba/#4220",
         "label": "HS Visoko (Fojnica)"
+      },
+      {
+        "src": "rivermap",
+        "id": "2bc4fbe2-2e31-3813-8673-3567e5f538a4",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/2bc4fbe2-2e31-3813-8673-3567e5f538a4"
       }
     ]
   },
