@@ -3383,5 +3383,11 @@
  "Sube solo fotos tuyas o con permiso.": "Przesyłaj tylko własne zdjęcia lub takie, na które masz zgodę.",
  "Calendario 2027": "Kalendarz 2027",
  "Si eliges otro mapa de fondo en el desplegable, lo sirve el organismo de ese país (ICGC, IGN de España y de Francia, swisstopo, basemap.at, BKG o Kartverket), que ve tu dirección IP.": "Jeśli wybierzesz z listy inną mapę podkładową, dostarcza ją instytucja danego kraju (ICGC, hiszpański i francuski IGN, swisstopo, basemap.at, BKG lub Kartverket), która widzi Twój adres IP.",
- "Si subes fotos sin tener cuenta @packrafting.cat, se guardan en el Drive de la guía. Salen cuando el equipo las revisa, y se ve una copia sin la ubicación ni los datos de la cámara. Los originales no se comparten.": "Jeśli przesyłasz zdjęcia bez konta @packrafting.cat, zapisujemy je na Dysku przewodnika. Pojawiają się po sprawdzeniu przez zespół, jako kopia bez lokalizacji i danych aparatu. Oryginałów nie udostępniamy."
+ "Si subes fotos sin tener cuenta @packrafting.cat, se guardan en el Drive de la guía. Salen cuando el equipo las revisa, y se ve una copia sin la ubicación ni los datos de la cámara. Los originales no se comparten.": "Jeśli przesyłasz zdjęcia bez konta @packrafting.cat, zapisujemy je na Dysku przewodnika. Pojawiają się po sprawdzeniu przez zespół, jako kopia bez lokalizacji i danych aparatu. Oryginałów nie udostępniamy.",
+ "¿La foto ya está en internet? Pega el enlace": "Zdjęcie jest już w internecie? Wklej link",
+ "Las fotos son mías o tengo permiso, y quien sale en ellas está de acuerdo.": "Zdjęcia są moje lub mam na nie zgodę, a osoby na nich widoczne się na to zgadzają.",
+ "Se ven en la ficha cuando el equipo las revisa.": "Pojawią się na karcie, gdy sprawdzi je zespół.",
+ "Añade una foto o pega un enlace.": "Dodaj zdjęcie lub wklej link.",
+ "No encontramos las fotos que has subido. Vuelve a elegirlas.": "Nie znaleźliśmy przesłanych zdjęć. Wybierz je ponownie.",
+ "Ya no caben más fotos.": "Nie zmieści się więcej zdjęć."
 }
