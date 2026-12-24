@@ -8,6 +8,7 @@
  *   DELETE /api/mensajes/<id>
  *   POST   /api/mensajes/<id>/push → envía el siguiente lote por push (zona «push»). { sent, done }; se repite hasta done
  *   POST   /api/mensajes/<id>/reactivar → vuelve a flotar y a contar como sin leer, también para quien ya lo cerró. { message }
+ *   POST   /api/mensajes/<id>/redes → { net, done }: apunta (o quita) que ya está publicado en esa red. { message }
  *   POST   /api/mensajes/enviar  → abierto: envía el siguiente lote de los programados por push que ya han empezado
  *                                y, cuando no queda ninguno, los avisos de compras conjuntas que tocan. { pending }
  *   POST   /api/mensajes/imagen  → guarda un JPEG (?original=1: la foto sin recortar). { id }
@@ -24,6 +25,7 @@ import { buyTick, buyVisit } from '../../_lib/compras-avisos.js';
 import { ensureMensajes, stamp, today } from '../../_lib/mensajes.js';
 import { getImg, hasImg, isImg, saveImg, sweepImgs } from '../../_lib/mensajes-img.js';
 import { pushTo, saveMessage, schema } from '../../_lib/push.js';
+import { NETS } from '../../../public/admin/mensajes/redes-modelo.js';
 import { KINDS, LANGS, LIMITS, SHAPES, bodyError, isLive, plain, quiet, safeUrl } from '../../../public/js/mensajes-modelo.js';
 
 const json = (data, status = 200, cache = 'no-store') => new Response(JSON.stringify(data), {
@@ -32,7 +34,7 @@ const json = (data, status = 200, cache = 'no-store') => new Response(JSON.strin
 const clean = (s, max) => String(s ?? '').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim().slice(0, max);
 const isDay = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
 /** Sin push_cursor: es la dirección de avisos de alguien. */
-const parse = ({ push_mid, push_cursor, push_done, push_sent, push_auto, ...row }) => ({ ...row, hour: row.hour || '', rev: row.rev || 0, crop: row.crop ? JSON.parse(row.crop) : null, autopush: !!push_auto, tr: JSON.parse(row.tr || '{}'), push: push_mid ? { done: push_done, sent: push_sent || 0 } : null });
+const parse = ({ push_mid, push_cursor, push_done, push_sent, push_auto, ...row }) => ({ ...row, hour: row.hour || '', rev: row.rev || 0, redes: JSON.parse(row.redes || '{}'), crop: row.crop ? JSON.parse(row.crop) : null, autopush: !!push_auto, tr: JSON.parse(row.tr || '{}'), push: push_mid ? { done: push_done, sent: push_sent || 0 } : null });
 
 /** Valida lo que llega del formulario → { m } o { error }. */
 function read(b) {
@@ -106,10 +108,10 @@ export async function onRequest({ request, env, params, waitUntil }) {
   const db = env.DB, path = params.path || [], key = path[0] || '', method = request.method;
   const image = key === 'imagen' && path.length <= 2, cut = method === 'GET' && image && isImg(path[1] || '') && path[1][0] !== 's';
   const due = method === 'POST' && path.length === 1 && key === 'enviar';
-  const open = method === 'GET' && !path.length, own = path.length === 1 && ['mios', 'leidos'].includes(key), sending = path.length === 2 && path[1] === 'push', again = path.length === 2 && path[1] === 'reactivar';
+  const open = method === 'GET' && !path.length, own = path.length === 1 && ['mios', 'leidos'].includes(key), sending = path.length === 2 && path[1] === 'push', again = path.length === 2 && path[1] === 'reactivar', nets = path.length === 2 && path[1] === 'redes';
   if (!open && !own && !cut && !due) { const no = await deny(request, env, sending ? 'push' : 'mensajes'); if (no) return no; }
   if (!db) return json({ error: 'falta la base de datos D1 (binding DB)' }, 500);
-  if (path.length > 1 && !sending && !again && !image) return json({ error: 'no existe' }, 404);
+  if (path.length > 1 && !sending && !again && !nets && !image) return json({ error: 'no existe' }, 404);
   await ensureMensajes(db);
 
   if (image) {
@@ -159,6 +161,16 @@ export async function onRequest({ request, env, params, waitUntil }) {
   }
   const id = /^\d{1,9}$/.test(key) ? Number(key) : null;
   if (sending) return method === 'POST' && id ? sendPush(db, id) : json({ error: 'no existe' }, 404);
+  if (nets) {
+    if (method !== 'POST' || !id) return json({ error: 'no existe' }, 404);
+    const b = await request.json().catch(() => null) || {};
+    if (!Object.hasOwn(NETS, b.net)) return json({ error: 'Esa red no está en la lista.' }, 400);
+    // En una sola orden: dos personas pueden marcar redes distintas a la vez.
+    const r = b.done
+      ? await db.prepare("UPDATE mensajes SET redes = json_set(COALESCE(redes, '{}'), '$.' || ?, ?) WHERE id = ? RETURNING *").bind(b.net, today(), id).first()
+      : await db.prepare("UPDATE mensajes SET redes = json_remove(COALESCE(redes, '{}'), '$.' || ?) WHERE id = ? RETURNING *").bind(b.net, id).first();
+    return r ? json({ message: parse(r) }) : json({ error: 'El mensaje ya no existe.' }, 404);
+  }
   if (again) {
     if (method !== 'POST' || !id) return json({ error: 'no existe' }, 404);
     const m = await db.prepare('SELECT * FROM mensajes WHERE id = ?').bind(id).first();

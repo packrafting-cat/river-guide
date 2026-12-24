@@ -3,6 +3,8 @@ import { api as request, can, gate } from '/admin/session.js?v=1';
 import { KINDS, LANGS, LIMITS, begun, bodyError, plain, quiet, safeUrl } from '/js/mensajes-modelo.js?v=4';
 import { card, entry } from '/js/mensajes.js?v=4';
 import { cropper } from './recorte.js?v=2';
+import { NETS } from './redes-modelo.js?v=1';
+import { openNets } from './redes.js?v=1';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -63,8 +65,8 @@ async function sendPush(m) {
 function render() {
   $('#list').innerHTML = messages.map((m) => {
     const [cls, text] = state(m), left = LANGS.filter((l) => !m.tr[l]?.title);
-    return `<article class="item ${cls}"><h2>${KINDS[m.kind][0]} ${esc(m.title)}</h2><p>${text}${m.rev ? ` · Reactivado ${m.rev === 1 ? '1 vez' : `${m.rev} veces`}` : ''}</p>${m.push ? `<p>${m.push.done ? 'Enviado' : 'Envío a medias'} por push a ${devices(m.push.sent)}</p>` : ''}${left.length ? `<p class="hint">Sin traducir: ${left.map((l) => NAMES[l].toLowerCase()).join(', ')}</p>` : ''}
-      <div class="acts"><button type="button" data-edit="${m.id}" aria-label="Editar ${esc(m.title)}">Editar</button>${pushable(m) ? `<button type="button" data-push="${m.id}"${busy ? ' disabled' : ''} aria-label="Enviar por push ${esc(m.title)}">${m.push ? 'Seguir el envío por push' : `Enviar por push a ${devices(audience[m.kind])}`}</button>` : ''}${floating(m) ? `<button type="button" data-again="${m.id}" aria-label="Volver a mostrar ${esc(m.title)}">Volver a mostrar a todos</button>` : ''}${m.status === 'published' ? `<button type="button" data-off="${m.id}" aria-label="${cls === 'soon' ? 'Cancelar la programación de' : 'Retirar'} ${esc(m.title)}">${cls === 'soon' ? 'Cancelar la programación' : 'Retirar de la web'}</button>` : ''}</div></article>`;
+    return `<article class="item ${cls}"><h2>${KINDS[m.kind][0]} ${esc(m.title)}</h2><p>${text}${m.rev ? ` · Reactivado ${m.rev === 1 ? '1 vez' : `${m.rev} veces`}` : ''}</p>${m.push ? `<p>${m.push.done ? 'Enviado' : 'Envío a medias'} por push a ${devices(m.push.sent)}</p>` : ''}${Object.keys(m.redes).length ? `<p>En redes: ${Object.keys(NETS).filter((k) => m.redes[k]).map((k) => `${NETS[k].name} (${day(m.redes[k])})`).join(', ')}</p>` : ''}${left.length ? `<p class="hint">Sin traducir: ${left.map((l) => NAMES[l].toLowerCase()).join(', ')}</p>` : ''}
+      <div class="acts"><button type="button" data-edit="${m.id}" aria-label="Editar ${esc(m.title)}">Editar</button><button type="button" data-nets="${m.id}" aria-label="Preparar para redes ${esc(m.title)}">Preparar para redes</button>${pushable(m) ? `<button type="button" data-push="${m.id}"${busy ? ' disabled' : ''} aria-label="Enviar por push ${esc(m.title)}">${m.push ? 'Seguir el envío por push' : `Enviar por push a ${devices(audience[m.kind])}`}</button>` : ''}${floating(m) ? `<button type="button" data-again="${m.id}" aria-label="Volver a mostrar ${esc(m.title)}">Volver a mostrar a todos</button>` : ''}${m.status === 'published' ? `<button type="button" data-off="${m.id}" aria-label="${cls === 'soon' ? 'Cancelar la programación de' : 'Retirar'} ${esc(m.title)}">${cls === 'soon' ? 'Cancelar la programación' : 'Retirar de la web'}</button>` : ''}</div></article>`;
   }).join('') || '<p class="hint">Todavía no hay mensajes.</p>';
 }
 function data(status) {
@@ -133,7 +135,11 @@ $('#del').addEventListener('click', async () => {
   try { await api(`/${editing.id}`, 'DELETE'); close(); await load(); say('Mensaje borrado.'); } catch (e) { fail(e); }
 });
 $('#list').addEventListener('click', async (ev) => {
-  const e = ev.target.closest('[data-edit]'), o = ev.target.closest('[data-off]'), p = ev.target.closest('[data-push]'), g = ev.target.closest('[data-again]');
+  const e = ev.target.closest('[data-edit]'), o = ev.target.closest('[data-off]'), p = ev.target.closest('[data-push]'), g = ev.target.closest('[data-again]'), r = ev.target.closest('[data-nets]');
+  if (r) {
+    const m = messages.find((x) => x.id === Number(r.dataset.nets));
+    openNets(m, { day, save: async (net, done) => { const { message } = await api(`/${m.id}/redes`, 'POST', { net, done }); messages = messages.map((x) => (x.id === message.id ? message : x)); render(); return message; } });
+  }
   if (p) { const m = messages.find((x) => x.id === Number(p.dataset.push)); if (confirm(`¿Enviar «${m.title}» por push a ${devices(audience[m.kind])}? Sale al momento y no se puede deshacer.`)) sendPush(m); }
   if (g) {
     const m = messages.find((x) => x.id === Number(g.dataset.again));
