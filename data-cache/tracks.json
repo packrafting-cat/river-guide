@@ -741,7 +741,7 @@
   "status": "fail",
   "error": "sin camino por el cauce",
   "tries": 3,
-  "at": "2026-12-24T22:41:11.748Z"
+  "at": "2026-12-24T22:45:56.687Z"
  },
  "cabe-t1-alto-cabe": {
   "key": "598eb9376c21",
@@ -2485,7 +2485,7 @@
   "status": "fail",
   "error": "el desembarque está a 1.1 km del río",
   "tries": 3,
-  "at": "2026-12-24T22:42:08.301Z"
+  "at": "2026-12-24T22:48:09.111Z"
  },
  "jatate-alto-santa-rita-las-tazas": {
   "key": "dcb810ba57e2",
@@ -4789,8 +4789,8 @@
   "key": "752c0599cb3f",
   "status": "fail",
   "error": "el embarque está a 0.6 km del río",
-  "tries": 2,
-  "at": "2026-12-24T18:09:16.978Z"
+  "tries": 3,
+  "at": "2026-12-24T22:48:58.429Z"
  },
  "tietar-s2-la-iglesuela-buenaventura": {
   "key": "83427d249d2e",

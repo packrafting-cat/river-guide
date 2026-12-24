@@ -34,6 +34,7 @@ import { allowed, deny, whoami } from '../../_lib/auth.js';
 import { flowAlerts, flowNow } from '../../_lib/flow-alerts.js';
 import { sendDigest } from '../../_lib/digest.js';
 import { PUSH_KINDS, deviceId, kindsOf, record, wantKind } from '../../_lib/avisos.js';
+import { followAll, followHere, followed } from '../../_lib/guardado.js';
 import { rewardPush } from '../../_lib/activity.js';
 import { addNews } from '../../_lib/mensajes.js';
 
@@ -79,7 +80,10 @@ async function subscribe(request, env, db) {
   // si ya existía, «general = true» la apunta también a los avisos generales.
   await db.prepare('INSERT INTO subs (endpoint, keys, created, general) VALUES (?, ?, ?, ?) ON CONFLICT(endpoint) DO UPDATE SET keys = excluded.keys, general = MAX(subs.general, excluded.general)')
     .bind(ep, JSON.stringify(subscription.keys || {}), new Date().toISOString(), general ? 1 : 0).run();
-  return json({ ok: true, gotas: await rewardPush(db, await whoami(request, env), ep) });
+  const who = await whoami(request, env);
+  // Con cuenta, este dispositivo empieza ya con los tramos que se siguen en los demás.
+  if (who?.id && env.EMAIL_SECRET) await followHere(db, env, who.id, ep).catch((e) => console.error('guardado:', e?.message));
+  return json({ ok: true, gotas: await rewardPush(db, who, ep) });
 }
 
 async function unsubscribe(request, db) {
@@ -96,13 +100,15 @@ async function unsubscribe(request, db) {
   return json({ ok: true });
 }
 
-async function state(request, db) {
-  const { endpoint } = await request.json();
+async function state(request, env, db) {
+  const { endpoint } = await request.json(), who = await whoami(request, env);
+  // La lista de la cuenta manda. Si no se puede leer, la de este dispositivo.
+  const own = who?.id && env.EMAIL_SECRET ? await (endpoint ? followHere(db, env, who.id, endpoint) : Promise.resolve()).then(() => followed(db, env, who.id)).catch((e) => { console.error('guardado:', e?.message); return null; }) : null;
   const sub = endpoint ? await db.prepare('SELECT general, admin, kinds FROM subs WHERE endpoint = ?').bind(endpoint).first() : null;
   const { results } = endpoint ? await db.prepare('SELECT sid, flow FROM follows WHERE endpoint = ?').bind(endpoint).all() : { results: [] };
   const p = endpoint ? await db.prepare('SELECT COUNT(*) AS n FROM proposal_subs WHERE endpoint = ?').bind(endpoint).first() : null;
   const c = endpoint ? await db.prepare('SELECT COUNT(*) AS n FROM community_notice_subs WHERE endpoint = ?').bind(endpoint).first() : null;
-  return json({ proposalCount: p?.n || 0, communityNoticeCount: c?.n || 0, subscribed: !!sub, general: !!(sub && sub.general), kinds: sub ? kindsOf(sub.kinds) : [], admin: !!(sub && sub.admin), follows: results.map((r) => r.sid), flowFollows: results.filter((r) => r.flow).map((r) => r.sid) });
+  return json({ proposalCount: p?.n || 0, communityNoticeCount: c?.n || 0, subscribed: !!sub, general: !!(sub && sub.general), kinds: sub ? kindsOf(sub.kinds) : [], admin: !!(sub && sub.admin), follows: results.map((r) => r.sid), flowFollows: results.filter((r) => r.flow).map((r) => r.sid), ...(own ? { ...own, account: true } : {}) });
 }
 
 async function prefs(request, env, db) {
@@ -116,9 +122,14 @@ async function prefs(request, env, db) {
 }
 
 async function follow(request, env, db) {
-  const { endpoint, sid, on, flow } = await request.json();
-  if (!endpoint || !/^[a-z0-9-]{1,140}$/.test(String(sid || ''))) return json({ error: 'datos no válidos' }, 400);
+  const { endpoint, sid, on, flow } = await request.json(), who = await whoami(request, env), uid = env.EMAIL_SECRET && who?.id;
+  if ((!endpoint && (on || !uid)) || !/^[a-z0-9-]{1,140}$/.test(String(sid || ''))) return json({ error: 'datos no válidos' }, 400);
+  if (!endpoint) { await followAll(db, env, uid, sid, false); return json({ ok: true, following: false, flow: false }); }
   const sub = await db.prepare('SELECT 1 FROM subs WHERE endpoint = ?').bind(endpoint).first();
+  // Antes de cambiar nada, lo que este dispositivo ya seguía pasa a la cuenta.
+  // Si la cuenta falla, seguir el tramo en este dispositivo tiene que funcionar igual; se igualan en la próxima visita.
+  const late = (e) => console.error('guardado:', e?.message);
+  if (sub && uid) await followHere(db, env, uid, endpoint).catch(late);
   if (!sub) return json({ error: 'primero hay que activar los avisos en este dispositivo' }, 400);
   if (on) {
     const n = (await db.prepare('SELECT COUNT(*) AS n FROM follows WHERE endpoint = ?').bind(endpoint).first()).n;
@@ -130,6 +141,7 @@ async function follow(request, env, db) {
   } else {
     await db.prepare('DELETE FROM follows WHERE endpoint = ? AND sid = ?').bind(endpoint, sid).run();
   }
+  if (uid) await followAll(db, env, uid, sid, !!on, flow).catch(late);
   // Al activar el aviso por caudal, cómo está el tramo ahora mismo (para decirlo en la ficha).
   let now = null;
   if (on && flow === true) now = await flowNow(db, env, request, sid).catch(() => null);
@@ -203,7 +215,7 @@ export async function onRequest(context) {
     if (m === 'GET' && route === 'latest') return latest(request, db);
     if (m === 'POST' && route === 'subscribe') return subscribe(request, env, db);
     if (m === 'POST' && route === 'unsubscribe') return unsubscribe(request, db);
-    if (m === 'POST' && route === 'state') return state(request, db);
+    if (m === 'POST' && route === 'state') return state(request, env, db);
     if (m === 'POST' && route === 'prefs') return prefs(request, env, db);
     if (m === 'POST' && route === 'follow') return follow(request, env, db);
     if (m === 'POST' && route === 'admin') return adminDevice(request, env, db);

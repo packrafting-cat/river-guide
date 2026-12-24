@@ -46,6 +46,7 @@
 .bv-layer input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: #0d6f6a; } .bv-layer b, .bv-layer > span > span { display: block; } .bv-layer > span > span { font-size: 14px; line-height: 1.4; }
 .bv-layer .bv-key { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; font-size: 13px; }
 .bv-key span { display: inline-flex; align-items: center; gap: 4px; } .bv-key i { width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(127, 145, 155, .8); }
+.bv-group { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line, #e2e8ec); }
 .bv-body .bv-warn { margin: 4px 0 0; font-size: 14px; font-weight: 600; } .bv-warn:empty { display: none; }
 .bv-bases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 4px 0 12px; }
 .bv-bases label { position: relative; padding: 6px 6px 8px; border: 2px solid var(--line, #e2e8ec); border-radius: 12px; cursor: pointer; } .bv-bases label:has(:checked) { border-color: #19a7a0; }

@@ -240,7 +240,7 @@ function showCount(n, f) {
   if (out) out.textContent = f.any ? `${big(n)} de ${total}` : total;
   if (!empty) return;
   empty.hidden = n > 0;
-  empty.textContent = f.fav && !n ? 'Todavía no tienes favoritos: pulsa «☆ Favorito» en la ficha de un tramo para guardarlo aquí (se guardan en este navegador).' : emptyText;
+  empty.textContent = f.fav && !n ? 'Todavía no tienes favoritos: pulsa «☆ Favorito» en la ficha de un tramo para guardarlo aquí.' : emptyText;
 }
 // Favoritos (★ en la tarjeta) y datos de la comunidad (valoración media y votos) para ordenar.
 let community = null;
