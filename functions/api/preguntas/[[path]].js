@@ -3,7 +3,7 @@
  *
  *   GET    /api/preguntas/mias?cid=…     → { asks } las mías sin responder
  *   POST   /api/preguntas/<id>           { cid, answers: [] } o { cid, choice, contact | via } → responde, una sola vez
- *   GET    /api/preguntas/admin          → { refs: { <propuesta>: 'sent' | 'answered' } }                (zona «propuestas»)
+ *   GET    /api/preguntas/admin          → { refs: { <propuesta>: 'sent' | 'held' | 'answered' } }                (zona «propuestas»)
  *   GET    /api/preguntas/admin/<ref>    → { asks } de una propuesta
  *   POST   /api/preguntas/admin/<ref>    { items: [{ q, field? }] } o { home: true } → envía
  *   PUT    /api/preguntas/admin/<id>     { publish?: boolean } da por revisada una respuesta; publish: la pone en «Juega en casa»
@@ -11,6 +11,7 @@
  */
 import { identity } from '../../_lib/accounts.js';
 import { deny } from '../../_lib/auth.js';
+import { awaited } from '../../_lib/autor.js';
 import { notifyAdmins } from '../../_lib/push.js';
 import { askView, cleanAnswers, cleanHome, cleanItems, ensureAsks, tellPerson } from '../../_lib/preguntas.js';
 import { ensureReferences, setHome } from '../../_lib/references.js';
@@ -51,22 +52,24 @@ export async function onRequest({ request, env, params }) {
 
 async function admin(db, m, key, body, t) {
   if (!key && m === 'GET') {
-    const { results } = await db.prepare("SELECT ref, MAX(status = 'answered') AS answered FROM preguntas WHERE status IN ('sent', 'answered') GROUP BY ref").all();
-    return json({ refs: Object.fromEntries(results.map((r) => [r.ref, r.answered ? 'answered' : 'sent'])) });
+    const { results } = await db.prepare("SELECT ref, MAX(status = 'answered') AS answered, MAX(cid LIKE 's:%') AS held FROM preguntas WHERE status IN ('sent', 'answered') GROUP BY ref").all();
+    return json({ refs: Object.fromEntries(results.map((r) => [r.ref, r.answered ? 'answered' : r.held ? 'held' : 'sent'])) });
   }
   if (!/^\d{1,9}$/.test(key)) return fail('no encontrado', 404);
   const id = Number(key);
   if (m === 'GET') return json({ asks: (await db.prepare('SELECT * FROM preguntas WHERE ref = ? ORDER BY id DESC').bind(id).all()).results.map(askView) });
   if (m === 'POST') {
-    const p = await db.prepare('SELECT id, cid, sid, kind, status, fields FROM proposals WHERE id = ?').bind(id).first();
+    const p = await db.prepare('SELECT * FROM proposals WHERE id = ?').bind(id).first();
     if (!p) return fail('La propuesta no existe.', 404);
+    const wait = !p.cid && await awaited(db, p), to = p.cid || wait;
     const home = body.home === true, items = home ? [] : cleanItems(body.items), { river, section } = names(p);
-    if (!p.cid) return fail('No sabemos a qué cuenta o navegador enviársela.', 409);
-    if (home && !p.cid.startsWith('u:')) return fail('Quien la envió no tiene cuenta, y para salir en «Juega en casa» hace falta.', 409);
+    if (!to) return fail('No sabemos a qué cuenta o navegador enviársela.', 409);
+    if (home && !to.startsWith('u:')) return fail('Quien la envió no tiene cuenta, y para salir en «Juega en casa» hace falta.', 409);
     if (home && (p.status !== 'imported' || !p.sid)) return fail('Primero marca la ruta como ya añadida.', 409);
     if (!items) return fail('Escribe al menos una pregunta.');
-    const r = await db.prepare("INSERT OR IGNORE INTO preguntas (cid, ref, kind, items, status, created) VALUES (?, ?, ?, ?, 'sent', ?) RETURNING id").bind(p.cid, id, home ? 'home' : 'ask', JSON.stringify(items), t).first();
+    const r = await db.prepare("INSERT OR IGNORE INTO preguntas (cid, ref, kind, items, status, created) VALUES (?, ?, ?, ?, 'sent', ?) RETURNING id").bind(to, id, home ? 'home' : 'ask', JSON.stringify(items), t).first();
     if (!r) return fail('Ya hay un mensaje esperando respuesta.', 409);
+    if (wait) return json({ id: r.id, held: true }, 201); // le llega al aceptar: claim, en _lib/autor.js
     const notification = await tellPerson(db, p.cid, home
       ? { title: '🏡 ¿Juegas en casa?', body: [river, section].filter(Boolean).join(' · '), url: '/mi/#preguntas' }
       : { title: '💬 Tenemos una pregunta sobre tu ruta', body: [river, section].filter(Boolean).join(' · '), url: '/mi/#preguntas' });

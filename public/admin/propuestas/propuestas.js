@@ -7,7 +7,7 @@ import { existingHtml, newHtml, rmOf } from '/js/ruta-asistente.js?v=11';
 import { riverMapUrl } from '/js/rivermap-enlace.js';
 import { ownRange, rangeText, touchesRange } from '/js/rango.js?v=1';
 import { findInSheet, markQuestion } from '/js/propuesta-en-hoja.js?v=3';
-import { WAIT, askRefs, inviteHome, mountAsk } from './preguntas.js?v=2';
+import { WAIT, askRefs, inviteHome, mountAsk } from './preguntas.js?v=3';
 import { api as request, can, gate } from '/admin/session.js?v=1';
 
 const $ = (s) => document.querySelector(s);

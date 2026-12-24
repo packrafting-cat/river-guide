@@ -183,3 +183,16 @@ test('asignar a quien aún no tiene cuenta: el socio la recibe al aceptar, y des
   await go(`propuestas/${two}/autor`, 'admin', 'PUT', { key: 'u:ana' }); assert.equal((await go('preguntas/mias', 'ana')).j.asks.length, 1);
   assert.equal((await go(`propuestas/${two}/autor`, 'admin', 'PUT', { key: null })).j.from, 'browser');
 });
+
+test('preguntas en espera: le llegan al socio al aceptar, y a nadie más si se cambia de persona', async () => {
+  const { go, propose } = await assignWorld(), put = (id, key) => go(`propuestas/${id}/autor`, 'admin', 'PUT', { key }), ask = (id) => go(`preguntas/admin/${id}`, 'admin', 'POST', { items: [{ q: '¿Cuánto se tarda?' }] }), asks = async (id) => (await go(`preguntas/admin/${id}`, 'admin')).j.asks;
+  const id = await propose(null), two = await propose(null);
+  for (const x of [id, two]) { await put(x, 's:s1'); const r = await ask(x); assert.deepEqual([r.s, r.j.held], [201, true]); }
+  assert.equal((await ask(id)).s, 409, 'una cada vez'); assert.equal((await asks(id))[0].held, true); assert.deepEqual((await go('preguntas/admin', 'admin')).j.refs, { [id]: 'held', [two]: 'held' });
+  assert.equal((await go(`preguntas/admin/${id}`, 'admin', 'POST', { home: true })).s, 409);
+  await put(two, 'u:ana'); assert.deepEqual(await asks(two), []); assert.equal((await go('preguntas/mias', 'ana')).j.asks.length, 0);
+  assert.equal((await go('preguntas/mias', 'leo')).j.asks.length, 0);
+  await claim(go.db, 's1', 'leo');
+  const [mine] = (await go('preguntas/mias', 'leo')).j.asks; assert.equal(mine.ref, id); assert.equal((await go('mensajes/mios', 'leo', 'POST', {})).j.items[0].url, '/mi/#preguntas');
+  assert.equal((await go(`preguntas/${mine.id}`, 'leo', 'POST', { answers: ['4 h'] })).s, 200); assert.equal((await asks(id))[0].status, 'answered');
+});

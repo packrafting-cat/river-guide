@@ -48,16 +48,26 @@ export function authorView(r) {
 }
 
 /** Cambia de quién es la propuesta y lo que cuelga de ella. → preguntas que se ha llevado consigo, o null si alguien la ha cambiado a la vez. */
-async function move(db, p, cid, assigned) {
+async function move(db, p, cid, assigned, accepted = false) {
   const r = await db.prepare('UPDATE proposals SET cid = ?, assigned = ? WHERE id = ? AND cid IS ? AND assigned IS ?').bind(cid, assigned && JSON.stringify(assigned), p.id, p.cid, p.assigned).run();
   if (!r.meta.changes) return null;
-  if (cid === p.cid) return 0;
   await ensureAsks(db); await ensureDescents(db);
+  // Lo que esperaba a un socio (cid = su clave «s:…») solo le llega a él: si se cambia de persona, se retira.
+  const old = parse(p.assigned)?.key;
+  if (!accepted && old?.startsWith('s:') && old !== assigned?.key) await db.prepare("DELETE FROM preguntas WHERE ref = ? AND cid = ? AND status = 'sent'").bind(p.id, old).run();
+  if (cid === p.cid) return 0;
   // Su descenso, si la ruta ya está en la hoja (queueDescent, en api/propuestas).
   await db.prepare('UPDATE descents SET cid = ? WHERE data LIKE ? AND cid IS ?').bind(cid, `{"proposal":${p.id},%`, p.cid).run();
   // Lo preguntado a una cuenta asignada por error se retira; lo que esperaba en un navegador pasa a la cuenta.
   if (p.cid?.startsWith('u:')) { await db.prepare("DELETE FROM preguntas WHERE ref = ? AND cid = ? AND status = 'sent'").bind(p.id, p.cid).run(); return 0; }
   return (await db.prepare("UPDATE preguntas SET cid = ? WHERE ref = ? AND status = 'sent'").bind(cid, p.id).run()).meta.changes;
+}
+
+const tellAsk = (db, cid) => tellPerson(db, cid, { title: '💬 Tenemos una pregunta sobre tu ruta', body: '', url: '/mi/#preguntas' });
+/** El socio sin aceptar al que se le ha asignado, si sigue invitado: sus preguntas esperan con esa clave. → 's:…' o null */
+export async function awaited(db, p) {
+  const key = parse(p.assigned)?.key;
+  return key?.startsWith('s:') && await db.prepare('SELECT 1 AS x FROM socios WHERE id = ? AND accepted IS NULL').bind(key.slice(2)).first().catch(() => null) ? key : null;
 }
 
 /** key: una de people(), o null para quitar lo asignado. → { row } o { error, status } */
@@ -75,14 +85,16 @@ export async function assign(db, id, key) {
   const cid = who?.state === 'account' ? who.key : prev;
   const n = await move(db, p, cid, who && { key: who.key, name: who.name, prev, at: new Date().toISOString() });
   if (n === null) return no('Alguien la acaba de cambiar. Recarga la página.', 409);
-  if (n && cid?.startsWith('u:')) await tellPerson(db, cid, { title: '💬 Tenemos una pregunta sobre tu ruta', body: '', url: '/mi/#preguntas' });
+  if (n && cid?.startsWith('u:')) await tellAsk(db, cid);
   return { row: await read() };
 }
 
-/** Un socio acepta la invitación: lo que se le había asignado pasa a su cuenta. */
+/** Un socio acepta la invitación: lo que se le había asignado pasa a su cuenta, con las preguntas que le esperaban. */
 export async function claim(db, member, uid) {
   if (!await db.prepare("SELECT 1 AS x FROM sqlite_master WHERE type = 'table' AND name = 'proposals'").first()) return;
   await proposalOwner(db);
   const { results } = await db.prepare("SELECT id, cid, assigned FROM proposals WHERE json_extract(assigned, '$.key') = ?").bind(`s:${member}`).all();
-  for (const p of results) await move(db, p, accountId(uid), { ...parse(p.assigned), key: accountId(uid) });
+  let n = 0;
+  for (const p of results) n += await move(db, p, accountId(uid), { ...parse(p.assigned), key: accountId(uid) }, true) || 0;
+  if (n) await tellAsk(db, accountId(uid));
 }
