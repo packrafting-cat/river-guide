@@ -779,6 +779,13 @@
   "tries": 1,
   "at": "2026-12-24T09:38:43.165Z"
  },
+ "chavarria-chavarria-chicoasen": {
+  "key": "424c765e6ba5",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 1,
+  "at": "2026-12-24T10:51:21.245Z"
+ },
  "chocolja-puente-chocolja-el-eden-netzahualcoyotl": {
   "key": "aee78b55f5a4",
   "status": "ok",
@@ -999,6 +1006,13 @@
   "km": 11.26,
   "matched": true,
   "at": "2026-12-24T08:48:45.972Z"
+ },
+ "corostic-san-antonio-las-palomas-rio-sactama-mebaton-chich": {
+  "key": "f474f04db722",
+  "status": "ok",
+  "km": 18.97,
+  "matched": false,
+  "at": "2026-12-24T10:53:00.040Z"
  },
  "crna-reka-rio-negro-el-canon-del-crna-reka": {
   "key": "202427c9eb73",
@@ -1948,6 +1962,20 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:16:07.956Z"
  },
+ "hondo-chiapas-puentes-de-ixtapa": {
+  "key": "b539f1cab7de",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 1,
+  "at": "2026-12-24T10:55:27.507Z"
+ },
+ "huixtla-bajo-puente-el-material-puente-nuevo-milenio": {
+  "key": "7fc6186d6205",
+  "status": "ok",
+  "km": 7.24,
+  "matched": true,
+  "at": "2026-12-24T10:55:22.163Z"
+ },
  "inn-immsterslucht": {
   "key": "0005bfa0ed4c",
   "status": "ok",
@@ -2059,6 +2087,13 @@
   "km": 5.02,
   "matched": true,
   "at": "2026-12-18T18:11:06.293Z"
+ },
+ "jaltenango-alto-salvador-urbina": {
+  "key": "2874bc3e9d5a",
+  "status": "ok",
+  "km": 8.06,
+  "matched": false,
+  "at": "2026-12-24T10:57:25.433Z"
  },
  "jaltenango-medio-queretaro-angel-albino-corzo": {
   "key": "fe99e979abe2",
@@ -2265,13 +2300,6 @@
   "status": "ok",
   "km": 24.8,
   "matched": true,
-  "at": "2026-12-24T10:23:26.968Z"
- },
- "lacantun-canon-colorado": {
-  "key": "a9d508d0f37c",
-  "status": "ok",
-  "km": 24.8,
-  "matched": true,
   "at": "2026-12-24T10:28:54.655Z"
  },
  "lago-congost-de-fet": {
@@ -2469,6 +2497,13 @@
   "source": "gpx",
   "at": "2026-12-16T18:51:47.900Z"
  },
+ "macal-alto-puente-guacamayo-presa-mollejon": {
+  "key": "f269a727d300",
+  "status": "ok",
+  "km": 14.11,
+  "matched": true,
+  "at": "2026-12-24T10:50:23.436Z"
+ },
  "macal-black-rock-lodge-san-ignacio": {
   "key": "d45d3f5c6e3f",
   "status": "ok",
@@ -2496,6 +2531,13 @@
   "km": 7.83,
   "matched": false,
   "at": "2026-12-19T01:24:30.748Z"
+ },
+ "magdalena-alto-puente-vicente-guerrero-el-naranjo-xochimilco": {
+  "key": "6b741adbb255",
+  "status": "ok",
+  "km": 24.04,
+  "matched": false,
+  "at": "2026-12-24T11:01:44.457Z"
  },
  "mala-rijeka-mala-rijeka": {
   "key": "8ac5f0b0c423",
@@ -2623,6 +2665,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:14:34.315Z"
+ },
+ "mazantic-puente-mazantic-santa-catarina": {
+  "key": "2e36b67dc9fc",
+  "status": "ok",
+  "km": 11.2,
+  "matched": false,
+  "at": "2026-12-24T10:50:11.823Z"
  },
  "melloul-puente-de-hierro-catedral": {
   "key": "6f9530309c18",
@@ -2809,6 +2858,13 @@
   "km": 3.9,
   "matched": true,
   "at": "2026-12-18T13:22:49.453Z"
+ },
+ "mullins-steadfast-coastal-highway": {
+  "key": "527fe8108e14",
+  "status": "ok",
+  "km": 23.34,
+  "matched": true,
+  "at": "2026-12-24T10:50:29.524Z"
  },
  "nacayumba-la-junta-san-marcos-puentes-colgantes": {
   "key": "f60101bace2e",
@@ -3222,6 +3278,13 @@
   "matched": true,
   "source": "gpx",
   "at": "2026-12-16T18:53:14.170Z"
+ },
+ "platanar-bajo": {
+  "key": "e9f69a46e31b",
+  "status": "ok",
+  "km": 9.37,
+  "matched": false,
+  "at": "2026-12-24T10:50:17.498Z"
  },
  "platanar-medio": {
   "key": "21869e9ac139",
