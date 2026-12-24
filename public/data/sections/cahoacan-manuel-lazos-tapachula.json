@@ -58,10 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/cahoacan.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 8.94,
+    "matched": false
+  },
   "page": "/rios/cahoacan/manuel-lazos-tapachula/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
 }
