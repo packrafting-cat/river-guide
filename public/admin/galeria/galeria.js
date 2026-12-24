@@ -1,6 +1,6 @@
 // Fotos subidas desde la guía: revisar las de quien no es socio, conectar la cuenta de Google de la guía y probar el componente.
 import { api, can, gate, sensitive } from '/admin/session.js?v=1';
-import { montarGaleria, montarSubida } from '/js/fotos.js?v=3';
+import { montarGaleria, montarSubida } from '/js/fotos.js?v=4';
 import { pedirCodigo, preparar } from '/js/fotos-drive.js?v=2';
 
 const $ = (s) => document.querySelector(s), say = (t) => { $('#msg').textContent = t; };
@@ -30,9 +30,29 @@ async function cuenta() {
     try { const code = await pedirCodigo(c.client); const r = await sensitive('../fotos/cuenta', 'POST', { code }); say(`Conectada: ${r.address}.`); await cuenta(); } catch (e) { say(e.message); }
   };
 }
+const comandos = (k) => `gcloud config set project river-guide-517907
+cat > guia.jwks <<'EOF'
+${JSON.stringify(k.jwks)}
+EOF
+gcloud iam service-accounts create ${k.account.split('@')[0]} --display-name="Fotos de los socios"
+gcloud iam workload-identity-pools create ${k.pool} --location=global --display-name="The River Guide"
+gcloud iam workload-identity-pools providers create-oidc ${k.provider} --location=global --workload-identity-pool=${k.pool} \\
+  --issuer-uri="${k.issuer}" --jwk-json-path=guia.jwks --attribute-mapping="google.subject=assertion.sub"
+gcloud iam service-accounts add-iam-policy-binding ${k.account} --role=roles/iam.serviceAccountTokenCreator --member="${k.principal}"
+gcloud iam service-accounts describe ${k.account} --format="value(oauth2ClientId)"`;
+function pintarLlave(k) {
+  $('#llave').hidden = false; $('#lDet').hidden = !k.hay; if (k.hay) $('#lCmd').value = comandos(k);
+  for (const b of document.querySelectorAll('#llave [data-a]')) b.hidden = { crear: k.hay, probar: !k.hay, activar: !k.hay || k.activa, apagar: !k.activa }[b.dataset.a];
+  $('#lTxt').textContent = k.activa ? 'Activado: los socios suben a su Drive con solo haber entrado en la guía.' : k.hay ? 'Apagado. Falta registrar la llave en Google Cloud y autorizarla en la consola de administración.' : 'Sin configurar: a los socios se les pide permiso en Google una vez.';
+}
+$('#llave').onclick = async (e) => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  b.disabled = true; say('');
+  try { const k = await sensitive('../fotos/llave', 'POST', { accion: b.dataset.a }); pintarLlave(k); say(k.probada ? `Funciona con ${k.probada}.` : 'Hecho.'); } catch (x) { say(x.message); } finally { b.disabled = false; }
+};
 let puesto = false;
 gate('fotos', async () => {
-  try { await pendientes(); if (can('accesos')) await cuenta(); } catch (e) { say(e.message); }
+  try { await pendientes(); if (can('accesos')) { await cuenta(); pintarLlave(await get('llave')); } } catch (e) { say(e.message); }
   if (puesto) return; puesto = true;
   const g = montarGaleria($('#gal'), { ctx: 'prueba', vacio: 'Todavía no hay fotos.' }), m = montarGaleria($('#mias'), { mias: true, vacio: 'Todavía no has subido ninguna.' });
   montarSubida($('#sub'), { ctx: 'prueba', alAcabar: () => { g.recargar(); m.recargar(); pendientes().catch(() => {}); } });
