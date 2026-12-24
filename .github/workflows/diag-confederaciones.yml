@@ -35,24 +35,4 @@ jobs:
           probe voda-hr          https://hidro.voda.hr/
           probe riverlevels-uk   https://riverlevels.uk/
           probe bafu-ch          https://www.hydrodaten.admin.ch/
-          probe gota-ministerio  https://observatorioagua.miteco.es/hidrologia/
-      # Observatorio GOTA (Ministerio): qué certificados manda su servidor (si falta el intermedio, curl y Node lo rechazan).
-      - name: Certificado de GOTA
-        if: ${{ !cancelled() }}
-        run: |
-          echo | openssl s_client -connect observatorioagua.miteco.es:443 -servername observatorioagua.miteco.es -showcerts 2>&1 | grep -E 's:|i:|Verify|verify|NotAfter|v:' || true
-          echo | openssl s_client -connect observatorioagua.miteco.es:443 -servername observatorioagua.miteco.es 2>/dev/null | openssl x509 -noout -subject -issuer -dates -ext authorityInfoAccess || true
-      # Anuario de Aforos (Ministerio): estaciones de una demarcación, con su código del SAIH y los años que tienen datos.
-      - name: Estaciones del Anuario de Aforos
-        if: ${{ !cancelled() }}
-        run: |
-          curl -sSL --connect-timeout 15 --max-time 300 -A 'river-guide (packrafting.cat)' -o anuario.zip \
-            https://www.miteco.gob.es/content/dam/miteco/es/agua/temas/evaluacion-de-los-recursos-hidricos/sistema-informacion-anuario-aforos/Anuario-21-22-csv.zip
-          unzip -qo anuario.zip 'JUCAR/*' -d a
-          python3 - <<'PY'
-          import csv
-          rd = lambda f: list(csv.DictReader(open(f'a/JUCAR/{f}.csv', encoding='latin1'), delimiter=';'))
-          for tabla, key, nombre in (('estaf', 'indroea', 'lugar'), ('embalse', 'ref_ceh', 'nom_embalse')):
-              for r in rd(tabla):
-                  print(tabla, r[key], r[nombre].strip(), '|', (r.get('comentario') or '').strip()[:60], '|', r['longwgs84'], r['latwgs84'], '|', (r.get('cod_saih') or '').strip())
-          PY
+          probe gota-ministerio  https://observatorioagua.miteco.es/hidrologia/  # falla en GitHub: su servidor no manda el certificado intermedio (Cloudflare sí entra)

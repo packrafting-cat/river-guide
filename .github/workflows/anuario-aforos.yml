@@ -1,0 +1,29 @@
+# Histórico diario del Anuario de Aforos del Ministerio (a mano, una vez al año como mucho). Deja los ficheros como «artifact»;
+# se revisan y se suben al repositorio aparte. Script: scripts/anuario-aforos-historico.mjs.
+name: Histórico del Anuario de Aforos
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/caudal-gota]
+    paths: [.github/workflows/anuario-aforos.yml, scripts/anuario-aforos-historico.mjs]
+permissions:
+  contents: read
+jobs:
+  historico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Descargar y convertir
+        run: |
+          curl -fsSL --retry 2 --connect-timeout 15 --max-time 300 -A 'river-guide (packrafting.cat)' -o "$RUNNER_TEMP/anuario.zip" \
+            https://www.miteco.gob.es/content/dam/miteco/es/agua/temas/evaluacion-de-los-recursos-hidricos/sistema-informacion-anuario-aforos/Anuario-21-22-csv.zip
+          unzip -qo "$RUNNER_TEMP/anuario.zip" 'JUCAR/afliq.csv' -d "$RUNNER_TEMP/a"
+          node scripts/anuario-aforos-historico.mjs "$RUNNER_TEMP/a/JUCAR/afliq.csv" --src saih-jucar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: caudal-historico
+          path: public/data/caudal-historico/saih-jucar
