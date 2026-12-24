@@ -6,7 +6,7 @@ const TAG = { account: ['Con cuenta', 't-approved'], invited: ['Sin aceptar la i
 const ORDER = ['account', 'invited', 'none'];
 const AFTER = {
   account: 'La verá en su «Mi guía», con las gotas si se añade a la guía, y podrás escribirle.',
-  invited: 'Todavía no ha aceptado la invitación. En cuanto la acepte, la ruta pasará a su cuenta y podrás escribirle.',
+  invited: 'Todavía no ha aceptado la invitación. En cuanto la acepte, la ruta pasará a su cuenta. Mientras tanto puedes dejarle preguntas preparadas.',
   none: 'No tiene cuenta: quedará apuntado quién es, pero no se le podrá escribir desde aquí.',
 };
 const tag = (s) => `<span class="tag ${TAG[s][1]}">${TAG[s][0]}</span>`;
@@ -25,7 +25,7 @@ export function authorHtml(p) {
   const boss = can('accesos'), pick = (label, open) => (boss ? `<details class="au-pick"${open ? ' open' : ''}><summary>${label}</summary>
     <input type="search" data-q placeholder="Buscar por nombre" aria-label="Buscar por nombre" autocomplete="off"><div class="au-list" data-people><p class="empty">Cargando…</p></div></details>` : '');
   if (p.by) return `<p class="au-who">Autor asignado: <b>${esc(p.by.name)}</b> ${tag(p.by.state)}${boss ? ' <button type="button" data-unassign>Quitar</button>' : ''}</p>
-    ${p.by.state === 'account' ? '' : `<small>${p.by.state === 'invited' ? 'Cuando acepte la invitación, la ruta pasará a su cuenta y podrás escribirle.' : 'No tiene cuenta: no se le puede escribir desde aquí.'}</small>`}${pick('Cambiar de persona', false)}`;
+    ${p.by.state === 'account' ? '' : `<small>${p.by.state === 'invited' ? 'Cuando acepte la invitación, la ruta pasará a su cuenta, con las preguntas que le dejes.' : 'No tiene cuenta: no se le puede escribir desde aquí.'}</small>`}${pick('Cambiar de persona', false)}`;
   if (!p.canAssign) return '';
   if (p.from) return pick('¿Sabes quién es? Asignar a una persona', false);
   return `<p class="empty">La envió sin cuenta y sin identificador: aquí no se le puede escribir.${boss ? '' : ' Si sabes quién es, una persona responsable puede asignársela.'}</p>${pick('¿Sabes quién es? Asígnasela', true)}`;
@@ -42,7 +42,7 @@ export function mountAuthor(el, { p, say, done }) {
   };
   const off = el.querySelector('[data-unassign]');
   if (off) off.onclick = async () => {
-    if (!confirm(`¿Quitar a ${p.by.name} como autor?${p.by.state === 'account' ? '\n\nDejará de ver la propuesta en su «Mi guía» y se retiran las preguntas sin responder.' : ''}`)) return;
+    if (!confirm(`¿Quitar a ${p.by.name} como autor?${p.by.state === 'account' ? '\n\nDejará de ver la propuesta en su «Mi guía» y se retiran las preguntas sin responder.' : p.by.state === 'invited' ? '\n\nSe retiran las preguntas que le hayas dejado preparadas.' : ''}`)) return;
     off.disabled = true; if (!await send(null, 'Autor quitado.')) off.disabled = false;
   };
   const box = el.querySelector('.au-pick'); if (!box) return;

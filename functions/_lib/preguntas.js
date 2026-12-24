@@ -4,7 +4,7 @@
  *   - «ask»: preguntas sobre la ruta. items: [{ q, field? }], field: apartado de la ficha al que se puede pasar la respuesta.
  *   - «home»: ¿es tu río de casa? La invitación a salir en «Juega en casa» (_lib/references.js). Necesita cuenta.
  * status: sent (sin responder) → answered → done (revisado o publicado). Retirar una pregunta la borra.
- * cid: de quién es la propuesta, como en las aportaciones (_lib/accounts.js). Se borran al año (_lib/limpieza.js).
+ * cid: de quién es la propuesta, como en las aportaciones (_lib/accounts.js), o «s:<socio>» si espera a que acepte la invitación (_lib/autor.js). Se borran al año (_lib/limpieza.js).
  */
 import { kindsOf, record } from './avisos.js';
 import { pushTo, saveMessage, schema } from './push.js';
@@ -47,7 +47,7 @@ export function cleanHome(b) {
   return contact ? { answer: { choice: 'yes', contact } } : { error: 'Pon tu usuario de Instagram o la dirección de tu web. No publicamos emails ni teléfonos.' };
 }
 
-export const askView = (r) => ({ id: r.id, ref: r.ref, kind: r.kind, items: JSON.parse(r.items), answer: JSON.parse(r.answer || 'null'), status: r.status, created: r.created, answered: r.answered });
+export const askView = (r) => ({ id: r.id, ref: r.ref, kind: r.kind, items: JSON.parse(r.items), answer: JSON.parse(r.answer || 'null'), status: r.status, ...(r.cid?.startsWith('s:') ? { held: true } : {}), created: r.created, answered: r.answered });
 
 /** Aviso a una persona: siempre queda en su campana y sale por push donde haya activado «aportaciones». Un fallo aquí no deshace nada. */
 export async function tellPerson(db, cid, m) {

@@ -1,6 +1,6 @@
 // «Preguntar al autor» y la invitación a «Juega en casa», dentro de una propuesta. API: functions/api/preguntas/.
 import { suggest } from './preguntas-modelo.js?v=1';
-import { authorHtml, mountAuthor } from './autor.js?v=1';
+import { authorHtml, mountAuthor } from './autor.js?v=2';
 import { api } from '/admin/session.js?v=1';
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const day = (s) => String(s || '').slice(0, 10).split('-').reverse().join('/');
@@ -12,7 +12,7 @@ const call = async (path, method, body) => {
   const r = await api(`/api/preguntas/admin${path}`, { method, headers: { 'content-type': 'application/json' }, ...(body ? { body: JSON.stringify(body) } : {}) }).catch(() => null);
   return r?.ok ? { ok: true, ...await r.json().catch(() => ({})) } : { error: (await r?.json().catch(() => null))?.error || 'No se ha podido completar.' };
 };
-export const WAIT = { sent: ['⏳ Esperando respuesta', 't-pending'], answered: ['💬 Ha respondido', 't-approved'] };
+export const WAIT = { sent: ['⏳ Esperando respuesta', 't-pending'], answered: ['💬 Ha respondido', 't-approved'], held: ['✉️ Le llegará al aceptar', 't-pending'] };
 export const askRefs = async () => (await call('', 'GET')).refs || {};
 export const inviteHome = (ref) => call(`/${ref}`, 'POST', { home: true });
 
@@ -23,7 +23,7 @@ export async function mountAsk(el, { p, ficha, say, changed, assigned }) {
   const asks = d.asks || [], waiting = (k) => asks.some((a) => a.kind === k && a.status === 'sent');
   const reload = async (t) => { await mountAsk(el, { p, ficha, say, changed, assigned }); changed(); if (t) say(t); };
   const one = (a) => {
-    const [label, cls] = WAIT[a.status] || ['✓ Revisada', ''];
+    const [label, cls] = WAIT[a.held && a.status === 'sent' ? 'held' : a.status] || ['✓ Revisada', ''];
     const head = `<p class="aq-head"><b>${a.kind === 'home' ? 'Invitación a «Juega en casa»' : 'Preguntas'}</b> <span class="tag ${cls}">${label}</span> <small>${day(a.answered || a.created)}</small></p>`;
     const acts = a.status === 'sent' ? '<button type="button" data-drop>Retirar</button>'
       : a.status === 'answered' ? (a.kind === 'home' && a.answer.choice === 'yes' ? '<button type="button" class="ok" data-publish>Publicar en la ficha</button> <button type="button" data-done>Ahora no</button>' : '<button type="button" data-done>✓ Revisada</button>') : '';
@@ -32,14 +32,15 @@ export async function mountAsk(el, { p, ficha, say, changed, assigned }) {
       : `<dl class="aq-list">${a.items.map((x, i) => `<dt>${esc(x.q)}</dt>${a.answer ? `<dd>${a.answer[i] ? `<span>${esc(a.answer[i])}</span>${a.status === 'answered' ? ` <button type="button" data-use="${i}">→ ${TO[x.field] || TO.privateNotes}</button>` : ''}` : '<i>Sin respuesta</i>'}</dd>` : ''}`).join('')}</dl>`;
     return `<article class="aq" data-id="${a.id}">${head}${inner}${acts ? `<p class="aq-acts">${acts}</p>` : ''}</article>`;
   };
+  const later = !p.from && p.by?.state === 'invited'; // las preguntas esperan a que acepte
   const canHome = p.kind !== 'edit' && p.from === 'account', homes = asks.filter((a) => a.kind === 'home');
   el.innerHTML = `<section class="aq-box"><h3>💬 Preguntar al autor</h3>
     ${d.error ? `<p class="msg err">${esc(d.error)}</p>` : ''}
     ${authorHtml(p)}
     ${asks.map(one).join('')}
-    ${!p.from ? '' : waiting('ask') ? '' : `<details${asks.length || p.status !== 'pending' ? '' : ' open'}><summary>Escribir preguntas</summary>
-      <div data-rows></div><p class="aq-acts"><button type="button" data-add>+ Otra pregunta</button><button type="button" class="ok" data-send>Enviar al autor</button></p>
-      <small>Le llega a la campana y responde en «Mi guía»${p.from === 'browser' ? ', solo en el navegador desde el que la envió, porque no tiene cuenta' : ''}. Quita las que no hagan falta.</small></details>`}
+    ${!p.from && !later ? '' : waiting('ask') ? '' : `<details${asks.length || p.status !== 'pending' ? '' : ' open'}><summary>Escribir preguntas</summary>
+      <div data-rows></div><p class="aq-acts"><button type="button" data-add>+ Otra pregunta</button><button type="button" class="ok" data-send>${later ? 'Dejar preparadas' : 'Enviar al autor'}</button></p>
+      <small>${later ? 'Le llegarán en cuanto acepte la invitación, y responderá' : 'Le llega a la campana y responde'} en «Mi guía»${p.from === 'browser' ? ', solo en el navegador desde el que la envió, porque no tiene cuenta' : ''}. Quita las que no hagan falta.</small></details>`}
     ${canHome && !homes.length ? (p.status === 'imported' ? '<p class="aq-acts"><button type="button" data-home>🏡 Preguntarle si juega en casa</button></p>' : '<label class="aq-check"><input type="checkbox" id="ask-home"> <span>🏡 Al marcarla como ya añadida, preguntarle si juega en casa</span></label>') : ''}
   </section>`;
   mountAuthor(el, { p, say, done: async (d, t) => { assigned(d); await reload(t); } });
@@ -54,7 +55,7 @@ export async function mountAsk(el, { p, ficha, say, changed, assigned }) {
       const items = [...rows.querySelectorAll('textarea')].map((t) => ({ q: t.value.trim(), field: t.dataset.field })).filter((x) => x.q);
       const r = await call(`/${p.id}`, 'POST', { items });
       if (r.error) { say(r.error, true); e.target.disabled = false; return; }
-      await reload(`Preguntas enviadas.${r.notification?.sent ? ' Le ha llegado también por push.' : ' Las verá en su campana cuando entre.'}`);
+      await reload(r.held ? 'Preguntas preparadas: le llegarán cuando acepte la invitación.' : `Preguntas enviadas.${r.notification?.sent ? ' Le ha llegado también por push.' : ' Las verá en su campana cuando entre.'}`);
     };
   }
   const home = el.querySelector('[data-home]');
