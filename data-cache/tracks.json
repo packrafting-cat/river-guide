@@ -1649,6 +1649,20 @@
   "matched": true,
   "at": "2026-12-24T13:21:43.692Z"
  },
+ "escabas-s5-canamares-priego-estrecho-de-priego": {
+  "key": "02d0a09f4259",
+  "status": "ok",
+  "km": 9.64,
+  "matched": true,
+  "at": "2026-12-24T13:36:05.904Z"
+ },
+ "escabas-s6-priego-rio-guadiela": {
+  "key": "40ca9286a634",
+  "status": "fail",
+  "error": "el desembarque está a 0.8 km del río",
+  "tries": 1,
+  "at": "2026-12-24T13:36:51.226Z"
+ },
  "escalon-amatan-cerro-blanco": {
   "key": "ba98bff94e26",
   "status": "ok",
@@ -2041,6 +2055,34 @@
   "matched": true,
   "at": "2026-12-19T06:41:44.477Z"
  },
+ "guadiela-s2-santa-cristina-alcantud": {
+  "key": "ef82c204895b",
+  "status": "ok",
+  "km": 9.44,
+  "matched": true,
+  "at": "2026-12-24T13:37:48.329Z"
+ },
+ "guadiela-s3-alcantud-la-ruidera": {
+  "key": "0e8fb9652bf3",
+  "status": "ok",
+  "km": 14.64,
+  "matched": true,
+  "at": "2026-12-24T13:37:54.097Z"
+ },
+ "guadiela-s4-la-ruidera-villar-del-infantado": {
+  "key": "b2185c074c53",
+  "status": "ok",
+  "km": 13.06,
+  "matched": true,
+  "at": "2026-12-24T13:37:59.876Z"
+ },
+ "guadiela-s5-villar-del-infantado-embalse-de-buendia": {
+  "key": "2e1ae78b8c64",
+  "status": "ok",
+  "km": 11.35,
+  "matched": true,
+  "at": "2026-12-24T13:38:05.550Z"
+ },
  "gudbrandsdalslagen-hunderfossen-section-lillehammer": {
   "key": "9b4d18e93141",
   "status": "ok",
@@ -2339,6 +2381,34 @@
   "km": 15.19,
   "matched": true,
   "at": "2026-12-24T09:47:48.428Z"
+ },
+ "jarama-s3-presa-de-el-vado-valdesotos": {
+  "key": "d348ecfe7ff2",
+  "status": "ok",
+  "km": 8.95,
+  "matched": true,
+  "at": "2026-12-24T13:38:11.233Z"
+ },
+ "jarama-s4-valdesotos-valdepenas-de-la-sierra": {
+  "key": "1d3ad410391e",
+  "status": "ok",
+  "km": 10.66,
+  "matched": true,
+  "at": "2026-12-24T13:38:17.030Z"
+ },
+ "jarama-s5-valdepenas-de-la-sierra-rio-lozoya": {
+  "key": "bb755a8dddc0",
+  "status": "ok",
+  "km": 11.26,
+  "matched": true,
+  "at": "2026-12-24T13:38:22.811Z"
+ },
+ "jarama-s8-puente-de-la-n-320-valdetorres-de-jarama": {
+  "key": "1d8b327ecc4b",
+  "status": "ok",
+  "km": 11.54,
+  "matched": true,
+  "at": "2026-12-24T13:42:00.553Z"
  },
  "jarama-vado-de-matallana-embalse-de-el-vado": {
   "key": "72cdf506ce0b",
@@ -2957,8 +3027,8 @@
   "key": "6f1ba070a469",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-24T11:24:57.175Z"
+  "tries": 2,
+  "at": "2026-12-24T13:31:30.548Z"
  },
  "melloul-puente-de-hierro-catedral": {
   "key": "6f9530309c18",
@@ -3858,8 +3928,8 @@
   "key": "e1048ccbd8c6",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-24T11:27:46.033Z"
+  "tries": 2,
+  "at": "2026-12-24T13:32:16.087Z"
  },
  "santo-domingo-de-chocolja-nueva-zamaria-chocoljaito": {
   "key": "5209b1e83681",
@@ -4006,6 +4076,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:14:31.881Z"
+ },
+ "sella-los-beyos-arrudo": {
+  "key": "203a6aa393a3",
+  "status": "ok",
+  "km": 9.15,
+  "matched": true,
+  "at": "2026-12-24T13:30:52.900Z"
  },
  "sella-los-estayos-cangas-de-onis": {
   "key": "7bb2ea9b11bc",
@@ -4510,8 +4587,8 @@
   "key": "5f85eb27b745",
   "status": "fail",
   "error": "el embarque está a 0.7 km del río",
-  "tries": 1,
-  "at": "2026-12-24T11:28:52.514Z"
+  "tries": 2,
+  "at": "2026-12-24T13:32:21.655Z"
  },
  "ter-bescano-girona": {
   "key": "5930991ac898",
