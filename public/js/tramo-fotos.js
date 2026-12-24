@@ -13,7 +13,7 @@ export function mountTramoPhotos({ id }) {
 async function poner(id, gal, at) {
   const ctx = `tramo:${id}`, r = await fetch(`/api/fotos?ctx=${encodeURIComponent(ctx)}`), { fotos = [] } = r.ok ? await r.json() : {};
   if (!fotos.length && !conCuenta()) return;
-  const m = await import('./fotos.js?v=6'), subir = conCuenta() && await m.esSocio();
+  const m = await import('./fotos.js?v=7'), subir = conCuenta() && await m.esSocio();
   if (!fotos.length && !subir) return;
   const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/css/fotos.css?v=5';
   await new Promise((ok) => { css.onload = css.onerror = ok; document.head.append(css); });

@@ -27,3 +27,4 @@
 .cf-pasa { display: flex; justify-content: center; gap: 8px; } .cf-pasa .btn { min-width: 56px; min-height: 44px; font-size: 16px; } .cf-datos { white-space: pre-line; font-weight: 600; overflow-wrap: anywhere; user-select: all; }
 .cf-grande { border: 0; padding: 0; background: none; max-width: 98vw; max-height: 98dvh; text-align: center; } .cf-grande::backdrop { background: #04121bf0; } .cf-grande img { display: block; max-width: 98vw; max-height: calc(98dvh - 60px); margin: 0 auto 12px; }
 #aportar { margin: 12px 0 0; } #aportar .btn-link { min-height: 44px; }
+#sube { margin: 12px 0; } #datos { margin-top: 12px; } #datos.enviando { opacity: .55; pointer-events: none; } .cf-alb { margin-top: 12px; } .cf-alb summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }

@@ -1878,4 +1878,5 @@ export default [
   ["¿Tienes un álbum o un vídeo? Pega el enlace", "Got an album or a video? Paste the link", "Tens un àlbum o un vídeo? Enganxa l'enllaç", "Vous avez un album ou une vidéo ? Collez le lien", "Hai un album o un video? Incolla il link"],
   ["Enlaces a álbumes o vídeos", "Links to albums or videos", "Enllaços a àlbums o vídeos", "Liens vers des albums ou des vidéos", "Link ad album o video"],
   ["Sube solo fotos tuyas o con permiso.", "Only upload photos that are yours or that you have permission to use.", "Puja només fotos teves o amb permís.", "N'envoyez que vos propres photos ou des photos autorisées.", "Carica solo foto tue o con permesso."],
+  ["Calendario 2027", "2027 calendar", "Calendari 2027", "Calendrier 2027", "Calendario 2027"],
 ];
