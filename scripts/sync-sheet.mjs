@@ -429,7 +429,7 @@ function buildSection(get, id, sourceRow) {
   const rmStation = RM_STATION.get(rmId) || clean(get('Rivermap Station UUID'));
   const matched = matchRangeGauge(flow, RM_GAUGES[rmStation]);
   if (matched && matched !== 'mismo') GAUGE_LOG.push(`${river} · ${section}: ${matched === 'cambiado' ? `se lee ${RM_GAUGES[rmStation].name}, el medidor de su rango` : `rango sin usar, es de ${RM_GAUGES[rmStation].name}`}`);
-  else if (!matched && flow.ranges?.some((x) => x.src === 'Rivermap') && flow.stations?.some((x) => x.api)) GAUGE_LOG.push(`${river} · ${section}: medidor de su rango sin comprobar`);
+  else if (!matched && flow.ranges?.some((x) => x.src === 'Rivermap') && flow.stations?.some((x) => x.api || x.src === 'saih-ebro')) GAUGE_LOG.push(`${river} · ${section}: medidor de su rango sin comprobar`);
 
   return {
     id,

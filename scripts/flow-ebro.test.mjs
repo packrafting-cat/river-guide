@@ -78,7 +78,7 @@ test('con lectura del navegador, el resumen dice el estado y el bloque separa ah
   try {
     const body = { innerHTML: '', clientWidth: 600, querySelectorAll: () => [], querySelector: () => null };
     const root = { innerHTML: '', classList: { add() {} }, querySelector: (s) => (s === '.fl-body' ? body : null) };
-    const d = { id: 'ara', kind: 'river', grade: 'III', flow: { stations: [{ src: 'saih-ebro', id: 'A040', api: false, name: 'SAIH Ebro', label: 'Boltaña', url: 'https://www.saihebro.com/x' }], ranges: [{ src: 'Rivermap', on: 'q', min: 5, gmin: 8, gmax: 20, max: 40 }] } };
+    const d = { id: 'ara', kind: 'river', grade: 'III', flow: { stations: [{ src: 'saih-ebro', id: 'A040', api: false, name: 'SAIH Ebro', label: 'Boltaña', url: 'https://www.saihebro.com/x' }], rangeStation: 'saih-ebro:A040', ranges: [{ src: 'Rivermap', on: 'q', min: 5, gmin: 8, gmax: 20, max: 40 }] } };
     mountFlow(root, d);
     await new Promise((r) => setTimeout(r, 5));
     assert.match(body.innerHTML, /12,5|13 m³\/s/);
@@ -87,5 +87,11 @@ test('con lectura del navegador, el resumen dice el estado y el bloque separa ah
     await mountFlowStatus(root, d);
     assert.match(root.innerHTML, /Nivel ideal/);
     assert.match(root.innerHTML, /↗ sube/);
+    // El rango es de otra estación, o de una guía que no dice cuál: hay valor, pero ningún veredicto.
+    for (const flow of [{ ...d.flow, rangeStation: 'saih-ebro:A102' }, { ...d.flow, rangeStation: undefined }, { ...d.flow, ranges: [{ ...d.flow.ranges[0], src: 'whitewater.guide' }] }]) {
+      await mountFlowStatus(root, { ...d, flow });
+      assert.match(root.innerHTML, /es de otra estación/);
+      assert.doesNotMatch(root.innerHTML, /Nivel ideal|fs-r /);
+    }
   } finally { globalThis.fetch = old; }
 });

@@ -139,6 +139,17 @@ export function mountFlow(el, d) {
       <p><a class="btn" href="${esc(o.url)}" target="_blank" rel="noopener">Abrir ${esc(o.label.replace(/ \(solo enlace\)$/, ''))} ↗</a></p>`;
   }
 
+  /** Valor leído por el navegador; '' si no hay dato de esa magnitud. */
+  function nowHtml(now, on) {
+    const v = now.last[on], t = now.last[on === 'q' ? 'tq' : 'th'], dir = now.trend[on]?.dir;
+    if (v == null) return '';
+    const old = Date.now() - t > STALE_H * 36e5;
+    return `<div class="fl-now">
+        <div class="fl-val"><strong>${on === 'q' ? fmtQ(v) : fmtH(v)}</strong>${dir && !old ? `<span class="fl-arrow ${dir}">${dir === 'up' ? '↗' : dir === 'down' ? '↘' : '→'}</span>` : ''}
+          <small>${on === 'q' ? 'caudal' : 'nivel'} · <span class="fl-time${old ? ' old' : ''}">${old ? '⚠️ Dato antiguo: ' : ''}${esc(ago(t))} (${esc(clock(t, Date.now() - t > 20 * 36e5))})</span></small></div>
+      </div>`;
+  }
+
   /** Gráfico del histórico y, si el navegador consigue leerlo, el valor de ahora. El histórico nunca se enseña como caudal actual. */
   async function loadHistory(o) {
     const days = st.days === 'all' || st.days >= 365 ? st.days : 365;
@@ -149,18 +160,20 @@ export function mountFlow(el, d) {
     }
     const [x, now] = await Promise.all([cache.get(k), ebroNow(o.id)]);
     if (st.opt !== o) return;
-    if (!x?.daily || !x.series?.length) { cache.delete(k); linkOnly(o); return; }
+    if (!x?.daily || !x.series?.length) { // estación sin histórico guardado
+      cache.delete(k);
+      if (now) body.innerHTML = nowHtml(now, now.last.q != null ? 'q' : 'h') + `<p class="fl-foot">Fuente: <a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.label)} ↗</a>. <span>Datos provisionales, sin validar.</span></p>`;
+      else linkOnly(o);
+      return;
+    }
     const hasQ = x.series.some((p) => p[1] != null), hasH = x.series.some((p) => p[2] != null);
-    const range = o.key === mainKey ? baseRange : null;
+    const rg = rangesFor(d, o)[0];
+    const range = rg ? { on: rg.on, min: rg.min, max: rg.max, good: rg.gmin != null ? [rg.gmin, rg.gmax ?? rg.gmin] : null } : null;
     const on = st.on === 'h' && hasH ? 'h' : st.on === 'q' && hasQ ? 'q' : range?.on === 'h' && hasH ? 'h' : hasQ ? 'q' : 'h';
     W = Math.max(300, Math.round(body.clientWidth || 600)); H = W > 900 ? 240 : W > 600 ? 200 : 170;
-    const nv = now?.last[on], nt = now?.last[on === 'q' ? 'tq' : 'th'], nd = now?.trend[on]?.dir;
     const until = `<span>Histórico hasta el ${esc(fmtDate(x.daily.until))}.</span>`;
-    const old = nt && Date.now() - nt > STALE_H * 36e5;
-    body.innerHTML = `${nv != null ? `<div class="fl-now">
-        <div class="fl-val"><strong>${on === 'q' ? fmtQ(nv) : fmtH(nv)}</strong>${nd && !old ? `<span class="fl-arrow ${nd}">${nd === 'up' ? '↗' : nd === 'down' ? '↘' : '→'}</span>` : ''}
-          <small>${on === 'q' ? 'caudal' : 'nivel'} · <span class="fl-time${old ? ' old' : ''}">${old ? '⚠️ Dato antiguo: ' : ''}${esc(ago(nt))} (${esc(clock(nt, Date.now() - nt > 20 * 36e5))})</span></small></div>
-      </div><p class="fl-note">${until}</p>` : `<p class="fl-msg"><b>Sin caudal en directo.</b> ${until} <a href="${esc(o.url)}" target="_blank" rel="noopener">Ver el valor de ahora ↗</a></p>`}
+    const value = now && nowHtml(now, on);
+    body.innerHTML = `${value ? `${value}<p class="fl-note">${until}</p>` : `<p class="fl-msg"><b>Sin caudal en directo.</b> ${until} <a href="${esc(o.url)}" target="_blank" rel="noopener">Ver el valor de ahora ↗</a></p>`}
       <div class="fl-tools">
         <div class="fl-seg" role="group" aria-label="Periodo">${RANGES.filter(([n]) => n === 'all' || n >= 365).map(([n, t]) => `<button type="button" data-days="${n}" aria-pressed="${n === days}">${t}</button>`).join('')}</div>
         ${hasQ && hasH ? `<div class="fl-seg" role="group" aria-label="Magnitud"><button type="button" data-on="q" aria-pressed="${on === 'q'}">Caudal</button><button type="button" data-on="h" aria-pressed="${on === 'h'}">Nivel</button></div>` : ''}
@@ -360,6 +373,11 @@ function rangesOf(f) {
   const r = rangeOf(f || {});
   return r ? [{ src: 'Rivermap', on: r.on, min: r.min, gmin: r.good?.[0] ?? null, gmax: r.good?.[1] ?? null, max: r.max }] : [];
 }
+/**
+ * SAIH Ebro: solo valen el rango de Packrafting.cat y el de RiverMap si es de esta misma estación (flow.rangeStation, que pone
+ * scripts/range-gauge.mjs). Los de otras guías no dicen de qué estación son: podrían dar por bueno un río en crecida.
+ */
+const rangesFor = (d, o) => (!o.history ? rangesOf(d.flow) : (d.flow?.ranges || []).filter((r) => (r.src === 'Packrafting.cat' && d.flow.stations?.[0]?.id === o.id) || (r.src === 'Rivermap' && d.flow.rangeStation === `${o.src}:${o.id}`)));
 const fmtV = (v, on) => (on === 'q' ? fmtQ(v) : fmtH(v));
 /** Partes del rango con el nivel al que corresponde cada una (mismos colores que LEVELS y el mapa). */
 const rangeParts = (r) => [
@@ -420,8 +438,9 @@ export async function mountFlowStatus(el, d) {
   }
   // Magnitud: caudal si hay (preferido), salvo que los rangos solo estén en nivel y haya nivel.
   // El rango solo vale para la estación principal; con otra se enseña el valor, sin estado.
-  const other = o.reference || (o.key !== ownApi[0]?.key && ranges.length > 0);
-  const own = other ? [] : ranges;
+  const mine = rangesFor(d, o);
+  const other = o.reference || (ranges.length > 0 && (o.key !== ownApi[0]?.key || !mine.length));
+  const own = other ? [] : mine;
   const qR = own.filter((r) => r.on === 'q'), hR = own.filter((r) => r.on === 'h');
   // Si el primero es el de Packrafting.cat, manda también en la magnitud (igual que judge de _lib/flow-alerts.js).
   const lead = own[0]?.src === 'Packrafting.cat' && L[own[0].on] != null ? own[0].on : null;

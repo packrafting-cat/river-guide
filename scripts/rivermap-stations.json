@@ -1,5 +1,5 @@
 {
- "nota": "Medidor que usa RiverMap para el rango de sus tramos: UUID de la estación → nombre y página oficial, leídos en https://graph.rivermap.org/calibration/<UUID> el 23/12/2026. url null: sin estación única. Lo usa scripts/range-gauge.mjs.",
+ "nota": "Medidor que usa RiverMap para el rango de sus tramos: UUID de la estación → nombre y página oficial, leídos en https://graph.rivermap.org/calibration/<UUID> el 23/12/2026 (Ebro, el 24/12). url null: sin estación única. Lo usa scripts/range-gauge.mjs.",
  "estaciones": {
   "0424f985-c854-51d6-9a20-2e8bd7556dab": {
    "name": "Fontaulière (estimado: dos medidores)",
@@ -37,13 +37,25 @@
    "name": "Argelès-Gazost",
    "url": "https://www.vigicrues.gouv.fr/station/Q470101001"
   },
+  "24055238-23ce-415e-b498-d72215606a74": {
+   "name": "Urederra en Eraul",
+   "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A070"
+  },
   "27b75080-3319-39a3-b90f-54f8b4388f6b": {
    "name": "Gignac [Aval]",
    "url": "https://www.vigicrues.gouv.fr/station/Y214001002"
   },
+  "29403a7b-f21b-440e-9508-0bc89b514e4c": {
+   "name": "Salazar en Aspurz",
+   "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A064"
+  },
   "2bc4fbe2-2e31-3813-8673-3567e5f538a4": {
    "name": "Visoko (Fojnica)",
    "url": "https://vodostaji.voda.ba/#4220"
+  },
+  "2edb807b-23fb-4f2d-be52-16268c7c9abe": {
+   "name": "Cinca en Fraga",
+   "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A017"
   },
   "306b24e5-50ed-4801-8304-833e745dcfdb": {
    "name": "Kobarid",
@@ -69,6 +81,10 @@
    "name": "Victoria Bridge",
    "url": "https://waterlevels.sepa.org.uk/Station/133131"
   },
+  "51b126dd-bd83-4161-ac35-893292e01fb2": {
+   "name": "Ésera en Campo",
+   "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A258"
+  },
   "599fcf00-bd74-544a-b7ea-44f904ebe3ac": {
    "name": "Bihać",
    "url": "https://vodostaji.voda.ba/#2031"
@@ -76,6 +92,14 @@
   "5cf56a29-73ab-3d61-9b52-bb672d72f9cb": {
    "name": "Daljan",
    "url": "https://vodostaji.voda.ba/#3020"
+  },
+  "5fd6831b-d1c1-4cf1-bb8d-23aab046a3d1": {
+   "name": "Noguera Pallaresa en Collegats",
+   "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A102"
+  },
+  "6971bf95-9d38-42a3-8008-f244aca96d26": {
+   "name": "Ara en Boltaña",
+   "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A040"
   },
   "6f2981ac-c765-5d0e-811d-e5b84dd36cd8": {
    "name": "Magerbach",
@@ -129,6 +153,14 @@
    "name": "Vieussan [Aval]",
    "url": "https://www.vigicrues.gouv.fr/station/Y255001002"
   },
+  "a7432404-72ac-4903-bb14-64008a10bd72": {
+   "name": "Isábena en Capella",
+   "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A047"
+  },
+  "b86579ce-f2e7-4509-a899-964b4600043a": {
+   "name": "Aragón Subordán en Javierregay",
+   "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A061"
+  },
   "bf4b8b77-7400-56f1-9aaa-59a825b6c40a": {
    "name": "Pitnacree",
    "url": "https://waterlevels.sepa.org.uk/Station/14935"
@@ -141,9 +173,17 @@
    "name": "Ballathie",
    "url": "https://waterlevels.sepa.org.uk/Station/14937"
   },
+  "e4e28ac5-f076-4fbd-8920-f27a3a490764": {
+   "name": "Gállego en Santa Eulalia",
+   "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A059"
+  },
   "e65eef94-47db-4f5c-9729-9511adb9e33e": {
    "name": "Arreau-Aure",
    "url": "https://www.vigicrues.gouv.fr/station/O014402001"
+  },
+  "e6f53b75-11df-4645-918d-34b2925c9a0e": {
+   "name": "Veral en Biniés",
+   "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A062"
   },
   "e72ac84f-70b0-3a35-b56e-2bbed7330feb": {
    "name": "Pont-de-Labeaume",
@@ -152,6 +192,10 @@
   "e8ce381f-a9b2-4644-8322-efb49d3a2b02": {
    "name": "Ponte di Lucchio",
    "url": "https://www.cfr.toscana.it/monitoraggio/dettaglio.php?id=TOS02004231&type=idro"
+  },
+  "eb5c3c93-a76c-4720-bff3-da41da4c946b": {
+   "name": "Cinca en Lafortunada",
+   "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A172"
   },
   "ed20e92f-ac89-343b-b521-7e4434fde62f": {
    "name": "Dingy-Saint-Clair",

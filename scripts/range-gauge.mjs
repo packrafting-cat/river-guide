@@ -5,18 +5,24 @@
  */
 import { gaugeStations } from './gauges.mjs';
 
+/** Se puede leer: con nuestra API o, el SAIH Ebro, desde el navegador (public/js/saih-ebro-directo.js). */
+const live = (x) => !!x?.id && (x.api || x.src === 'saih-ebro');
+/** El SAIH Ebro deja anotado de qué estación es el rango: la ficha solo lo aplica a esa. */
+const note = (flow, st) => { if (st.src === 'saih-ebro') flow.rangeStation = `${st.src}:${st.id}`; };
+
 /** Hub'Eau: varias estaciones de un mismo sitio (8 primeras cifras) dan el mismo caudal, pero no la misma altura. */
 const same = (a, b, on) => a.src === b.src && (a.id === b.id || (on === 'q' && a.src === 'hubeau' && a.id.slice(0, 8) === b.id.slice(0, 8)));
 
 /** Cambia flow. known: { name, url } del medidor de RiverMap → 'mismo' | 'cambiado' | 'sin-rango' | null (nada que comprobar). */
 export function matchRangeGauge(flow, known) {
-  const range = flow.ranges?.find((r) => r.src === 'Rivermap'), stations = flow.stations || [], first = stations.find((x) => x.api && x.id);
+  const range = flow.ranges?.find((r) => r.src === 'Rivermap'), stations = flow.stations || [], first = stations.find(live);
   if (!range || !first || !known) return null;
   const st = known.url ? gaugeStations(known.url, known.name)[0] : null;
-  if (st?.id && same(st, first, range.on)) return 'mismo';
+  if (st?.id && same(st, first, range.on)) { note(flow, first); return 'mismo'; }
   // El rango de Packrafting.cat se pone para el medidor de la hoja: ese no se mueve.
-  if (st?.api && st.id && !flow.ranges.some((r) => r.src === 'Packrafting.cat')) {
+  if (live(st) && !flow.ranges.some((r) => r.src === 'Packrafting.cat')) {
     flow.stations = [stations.find((x) => x.src === st.src && x.id === st.id) || st, ...stations.filter((x) => !(x.src === st.src && x.id === st.id))];
+    note(flow, st);
     return 'cambiado';
   }
   flow.ranges = flow.ranges.filter((r) => r !== range);
