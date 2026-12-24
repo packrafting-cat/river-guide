@@ -8,7 +8,7 @@ import { hazardBox, hazardInfo } from './peligros.js?v=1';
 import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge, riverMapNote } from './tramo-info.js?v=23';
 import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=18';
 import { MORE, baseLayer, mainLayers, mapName } from './fondos.js';
-import { layersReset, getSettings, setSettings, fmtDist } from './settings.js?v=3';
+import { DEFAULTS, layersReset, getSettings, setSettings, fmtDist } from './settings.js?v=3';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
 import { hit } from './hit.js?v=2';
 import { abreCapa, cierraCapa } from './atras.js';
@@ -64,7 +64,7 @@ function syncUrl() {
   if (state.selected) p.set('t', state.selected);
   if (state.exp) p.set('exp', state.exp);
   const other = [...layersOn].filter((l) => l !== 'rivermap'); // RiverMap va en «fuente»
-  if ([...other].sort().join() !== 'puntos,trazados') p.set('capa', other.join(',') || 'ninguna');
+  if ([...other].sort().join() !== [...DEFAULTS.layers].sort().join()) p.set('capa', other.join(',') || 'ninguna');
   const qs = p.toString();
   history.replaceState(history.state, '', qs ? `?${qs}` : location.pathname);
 }
@@ -143,7 +143,7 @@ function arrangeLines() {
 
 // Puntos de inicio. Con «Agrupar» activado (ajuste guardado en el navegador), cuando el mapa está alejado
 // los tramos muy cercanos se juntan en un círculo con el número de tramos; si no, se ve todo suelto.
-let clusterOn = SET.cluster !== false;
+let clusterOn = !!SET.cluster;
 const cluster = L.markerClusterGroup({
   showCoverageOnHover: false,
   animate: false, // con más de 2.000 tramos, la animación de los círculos frenaba cada zoom
@@ -329,12 +329,14 @@ function renderFlow(list) {
 const onLevels = () => (state.flow.size ? render() : paint());
 async function showFlowLayer() {
   await Promise.all([ensureTracksData(), ensureRiverMap(), ensureLevels(onLevels)]);
+  // Si no llegan los caudales y es la única capa, el mapa saldría vacío: se enseñan los trazados, sin guardarlo como elección.
+  if (!flowReady() && !map.hasLayer(pointsLayer) && !map.hasLayer(tracksLayer)) { const was = layersReady; layersReady = false; map.addLayer(tracksLayer); layersReady = was; }
   render(); // también el número de tramos
 }
 // La pestaña que quedó abierta en el móvil lleva las mismas capas antiguas en la dirección (?capa=puntos).
 if (layersReset && params.get('capa') === 'puntos') params.delete('capa');
 const pref = (() => { try { return params.get('capa') || localStorage.getItem('rg-capa') || SET.layers.join(','); } catch { return params.get('capa') || SET.layers.join(','); } })();
-const layersOn = new Set(pref ? pref.split(',') : ['puntos', 'trazados']);
+const layersOn = new Set(pref ? pref.split(',') : DEFAULTS.layers);
 // RiverMap se ve de entrada, salvo que se quite en Ajustes, en las capas o en el enlace (?fuente=guia).
 if (params.get('fuente') === 'guia' || (!params.has('fuente') && !SET.rivermap && !(params.get('capa') || '').includes('rivermap'))) layersOn.delete('rivermap');
 else layersOn.add('rivermap');
@@ -342,7 +344,7 @@ else layersOn.add('rivermap');
 // de las que vienen de entrada no llegaría a quien ya lo había visitado.
 let layersReady = false;
 function saveLayers() {
-  if (layersReady) try { localStorage.setItem('rg-capa', [...layersOn].filter((l) => l !== 'rivermap').join(',')); } catch { /* sin almacenamiento */ }
+  if (layersReady) try { localStorage.setItem('rg-capa', [...layersOn].filter((l) => l !== 'rivermap').join(',')); document.dispatchEvent(new Event('rg:capas')); } catch { /* sin almacenamiento */ }
   syncUrl();
 }
 // Capas externas: tramos de guías de terceros (Sierra Ríos, Barrancas del Cobre) y estaciones de nivel/lluvia
@@ -487,7 +489,8 @@ layersControl.addTo(map);
 }
 // Lo que se elige en la bienvenida (bienvenida-mapa.js) se ve al momento. Poner o quitar la capa basta: los avisos de Leaflet hacen el resto.
 const wished = []; // elegido antes de que el mapa acabe de abrirse
-function applyWish({ base, layer, on, rivermap }) {
+function applyWish({ base, layer, on, rivermap, cluster: group }) {
+  if (group !== undefined && group !== clusterOn) { setClustering(group); const b = $('.rg-cluster-opt input'); if (b) b.checked = group; }
   if (base && mains.byId[base] && !map.hasLayer(mains.byId[base])) {
     for (const l of Object.values(mains.byId)) map.removeLayer(l);
     map.addLayer(mains.byId[base]); // «baselayerchange» quita el fondo del desplegable, si lo había

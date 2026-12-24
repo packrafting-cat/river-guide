@@ -177,6 +177,7 @@ function apply(account) {
   write(local, STAFF, team ? '1' : null);
   if (other || team !== staff) { name = next; staff = team; const open = !!box.querySelector('[aria-expanded="true"]'); paint(); if (open && !other) box.querySelector('.acct-me')?.click(); }
   if (!account || 'ficha' in account) meFromAccount(account?.ficha || null);
+  if (account) import('./guardado.js').then((g) => { g.start(); if (other) g.sync(); }).catch(() => {});
   if (other) document.dispatchEvent(new Event('rg:sesion'));
 }
 async function check() {
@@ -211,6 +212,8 @@ export function initHeader() {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(true); });
   // Otra ficha elegida en «Mi guía»: puede cambiar la foto.
   document.addEventListener('rg:me', () => paint());
+  // Con cuenta, lo guardado en ella se pone al día sin esperar a preguntar por la sesión.
+  if (name) import('./guardado.js').then((g) => g.start()).catch(() => {});
   // «Mi guía» ya pregunta por la sesión y avisa aquí (js/cuenta.js).
   document.addEventListener('rg:cuenta', (e) => apply(e.detail));
   if (!onMine && needsCheck({ flag: !!read(local, FLAG), name, seen: Number(read(session, SEEN)) || 0, now: Date.now() })) check();

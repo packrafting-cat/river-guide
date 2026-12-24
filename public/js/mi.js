@@ -147,7 +147,11 @@ addEventListener('hashchange', () => { if (location.hash === '#gracias') { goTo 
 let goTo = /^#[a-z-]+$/.test(location.hash) ? location.hash.slice(1) : '';
 async function render(giftNote = '', duckNote = '') {
   const account = await loadAccount();
-  if (account) meFromAccount(account.ficha || null);
+  if (account) {
+    meFromAccount(account.ficha || null);
+    // Antes de pintar, lo guardado en la cuenta desde otros dispositivos. Sin conexión no se espera más de tres segundos.
+    await Promise.race([import('./guardado.js').then((g) => g.sync()).catch(() => null), new Promise((ok) => { setTimeout(ok, 3000); })]);
+  }
   const favs = [...favorites()], gos = [...wishlist()];
   const [mine, st] = await Promise.all([
     fetch(`/api/community/mine?cid=${encodeURIComponent(cid())}`).then((r) => r.json()).catch(() => ({ ratings: [], votes: [], corrections: [] })),
@@ -199,7 +203,7 @@ async function render(giftNote = '', duckNote = '') {
     ${section('peligros', '⚠️ Mis avisos de peligro', hz.length, `<ul class="mi-list">${hz.map((x) => card(x.sid, `<div>${hzTag(x.status)} <small>${date(x.day)}</small></div><p class="mi-text"><b>${HAZARD[x.kind] || HAZARD.other}</b> · <span>${esc(x.place)}</span></p>${why(x)}`)).join('')}</ul>`, 'No has avisado de ningún peligro.')}
     ${section('portadas','Mis fotos de eventos y expediciones',covers.length,`<ul class="mi-list mi-props">${covers.map(x=>`<li>${esc(x.label)} ${tag(x.status)} <small>${date(x.date)}</small></li>`).join('')}</ul>`,'Todavía no has propuesto portadas.')}
     ${section('aportaciones', '🛶 Mis rutas y mejoras de fichas', props.length, `<ul class="mi-list mi-props">${props.map((p) => `<li>${p.kind === 'edit' || p.key ? `<a href="${p.kind === 'edit' ? `/?t=${encodeURIComponent(p.sid || '')}` : `/proponer/?id=${p.id}&key=${encodeURIComponent(p.key)}`}">${esc(p.name || `Propuesta ${p.id}`)}</a>` : `<b>${esc(p.name || `Propuesta ${p.id}`)}</b>`} <span class="mi-tag ${PST[p.status]?.[1] || ''}">${esc(PST[p.status]?.[0] || p.status)}</span> <small>${date(p.date)}</small></li>`).join('')}</ul>`, 'Todavía no has aportado ninguna ruta. <a href="/proponer/">Aporta una ruta con tu GPX</a> o pulsa «✏️ Editar la ficha» en cualquier tramo.')}
-    ${mine.gotas ? '<p class="muted mi-note">Tus aportaciones, gotas e insignias están en tu cuenta. Los favoritos, las listas y los tramos que sigues se guardan solo en este navegador; para pasarlos a otro, copia tu código en <a href="/ajustes/">Ajustes → Tus datos</a>.</p>' : `<p class="muted mi-note">Esta página muestra lo que has hecho desde este navegador (y quién has dicho que eres). Para verlo en otro dispositivo, copia tu código en <a href="/ajustes/">Ajustes → Tus datos</a> y pégalo allí.</p>`}`;
+    ${mine.gotas ? '<p class="muted mi-note">Tus aportaciones, favoritos, listas, tramos que sigues y ajustes están en tu cuenta: los tendrás en cualquier dispositivo en el que entres.</p>' : `<p class="muted mi-note">Esta página muestra lo que has hecho desde este navegador (y quién has dicho que eres). Para verlo en otro dispositivo, copia tu código en <a href="/ajustes/">Ajustes → Tus datos</a> y pégalo allí.</p>`}`;
   bindMe();
   mountCommunityNotices($('#mi-notices'), cid());
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
