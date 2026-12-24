@@ -16,20 +16,28 @@ test('las páginas pasan a usar archivos con huella y no se toca nada más', { s
   for (const p of ['', 'tramos', 'rios']) { await mkdir(path.join(dir, p), { recursive: true }); await cp(path.join(pub, p, 'index.html'), path.join(dir, p, 'index.html')); }
   const r = await buildSite(dir);
   assert.equal(r.pages, 3);
-  const made = new Set((await readdir(path.join(dir, 'a'))).map((f) => `/a/${f}`));
+  const made = new Set((await readdir(path.join(dir, 'b'))).map((f) => `/b/${f}`));
   for (const p of ['', 'tramos', 'rios']) {
     const was = await readFile(path.join(pub, p, 'index.html'), 'utf8'), now = await readFile(path.join(dir, p, 'index.html'), 'utf8');
     assert.doesNotMatch(now, /type="module" src="\/js\/|rel="stylesheet" href="\/css\//);
-    for (const [, url] of now.matchAll(/"(\/a\/[^"]+)"/g)) assert.ok(made.has(url), url);
-    const same = (s) => s.replace(/"\/(?:a|js|css)\/[^"]+"/g, '""');
+    for (const [, url] of now.matchAll(/"(\/b\/[^"]+)"/g)) assert.ok(made.has(url), url);
+    const same = (s) => s.replace(/"\/(?:b|js|css)\/[^"]+"/g, '""');
     assert.equal(same(now), same(was));
   }
   // Cada archivo compilado solo pide otros que existen.
   for (const f of made) {
     if (!f.endsWith('.js')) continue;
     const code = await readFile(path.join(dir, f), 'utf8');
-    for (const [, ref] of code.matchAll(/(?:from|import)\s*\(?["'](\.\/[^"']+\.js)["']/g)) assert.ok(made.has(`/a/${ref.slice(2)}`), `${f} → ${ref}`);
-    for (const [url] of code.matchAll(/\/a\/[\w-]+\.css/g)) assert.ok(made.has(url), url);
+    for (const [, ref] of code.matchAll(/(?:from|import)\s*\(?["'](\.\/[^"']+\.js)["']/g)) assert.ok(made.has(`/b/${ref.slice(2)}`), `${f} → ${ref}`);
+    for (const [url] of code.matchAll(/\/b\/[\w-]+\.css/g)) assert.ok(made.has(url), url);
     assert.doesNotMatch(code, /["'`]\/(?:js|css)\/[\w-]+\.(?:js|css)/, f);
   }
+});
+
+test('un archivo compilado que aún no ha llegado es un 404 que no se guarda', async () => {
+  const { onRequest } = await import('../functions/b/[[path]].js');
+  const ask = (type, status = 200) => onRequest({ next: async () => new Response('x', { status, headers: { 'content-type': type, 'cache-control': 'public, max-age=31536000, immutable' } }) });
+  const bad = await ask('text/html; charset=utf-8'); assert.deepEqual([bad.status, bad.headers.get('cache-control')], [404, 'no-store']);
+  assert.equal((await ask('text/html', 404)).headers.get('cache-control'), 'no-store');
+  const ok = await ask('text/css'); assert.deepEqual([ok.status, ok.headers.get('cache-control')], [200, 'public, max-age=31536000, immutable']);
 });

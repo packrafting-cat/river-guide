@@ -201,7 +201,7 @@ Prueba en [Actions → Sincronizar datos de la hoja → Run workflow](https://gi
 
 ### 2. Cloudflare Pages
 1. [Cloudflare → Workers & Pages → Create → Pages → Connect to Git](https://dash.cloudflare.com/?to=/:account/pages/new) y elige `packrafting-cat/river-guide`.
-2. Framework preset: **None** · Build command: **`npm run build --if-present`** · Build output directory: **`public`**. La compilación (`scripts/build.mjs`) une y minifica el JavaScript y el CSS en `/a/`, con la huella en el nombre, y el navegador los guarda un año. Con la orden vacía la guía se publica igual, sin compilar. En local no hace falta.
+2. Framework preset: **None** · Build command: **`npm run build --if-present`** · Build output directory: **`public`**. La compilación (`scripts/build.mjs`) une y minifica el JavaScript y el CSS en `/b/`, con la huella en el nombre, y el navegador los guarda un año. Si se pide uno que aún no ha llegado, `functions/b/` responde 404 sin guardar. Con la orden vacía la guía se publica igual, sin compilar. En local no hace falta.
 3. Custom domains → `kayak-whitewater-river-guide.packrafting.cat`.
 
 ### 3. (Opcional) Actualización inmediata al editar la hoja

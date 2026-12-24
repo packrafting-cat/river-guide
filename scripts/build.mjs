@@ -1,6 +1,6 @@
 /**
  * Compilación para publicar: la lanza Cloudflare Pages en cada despliegue (`npm run build`), sobre su propia copia.
- *  - Une y minifica los módulos de /js/ y las hojas de /css/ en /a/, con la huella del contenido en el nombre.
+ *  - Une y minifica los módulos de /js/ y las hojas de /css/ en /b/, con la huella del contenido en el nombre.
  *    Como un nombre nunca cambia de contenido, el navegador los guarda un año (public/_headers).
  *  - Cambia las direcciones en todas las páginas.
  * Los originales se quedan en su sitio: los usan /admin/, las páginas traducidas y las pestañas ya abiertas.
@@ -13,7 +13,7 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const OUT = 'a'; // carpeta de lo compilado
+const OUT = 'b'; // carpeta de lo compilado; lo que falta lo contesta functions/b/ (antes era /a/, y hay navegadores con archivos malos guardados)
 const TARGET = ['es2022', 'safari16'];
 const SCRIPT = /(<script type="module" src=")(\/js\/[\w-]+\.js)(?:\?[^"]*)?(")/g;
 const STYLE = /(<link rel="stylesheet" href=")(\/css\/[\w-]+\.css)(?:\?[^"]*)?(")/g;
