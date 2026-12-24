@@ -47,7 +47,7 @@ import { gpsSplit as gpsSplitOf, sectionDuration, tracksLayerEntry } from './tra
 import { writeGradientStats } from './gradients.mjs';
 import { buildSitePages, pendingAnnouncements } from './site-pages.mjs';
 import { syncEvents } from './sync-events.mjs';
-import { pagePath, descentKey, riverSlug } from './section-pages.mjs';
+import { pagePath, descentKey, riverSlug, NO_AUTHOR } from './section-pages.mjs';
 import { buildRiverOrder } from './river-order.mjs';
 import { estimateDuration, cleanTransport, cleanExtra } from '../public/js/tramo-info.js';
 import { basinName } from '../public/js/basins.js';
@@ -1129,7 +1129,7 @@ async function writeExtras(sections) {
   for (const s of sections) for (const r of s.books || []) {
     const b = meta.get(r.id);
     if (!b) continue;
-    for (const k of ['author', 'publisher', 'year', 'lang', 'isbn', 'cover', 'url']) if (b[k]) r[k] = b[k]; else delete r[k];
+    for (const k of ['author', 'publisher', 'year', 'lang', 'isbn', 'cover', 'url']) if (b[k] && !(k === 'author' && NO_AUTHOR.has(r.id))) r[k] = b[k]; else delete r[k];
     if (b.ours) r.ours = true; else delete r.ours;
   }
   console.log(`Libros: ${books.map((b) => `${b.title} (${b.tramos.length} tramos)`).join(', ') || 'ninguno'}.`);
