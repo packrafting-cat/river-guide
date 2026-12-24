@@ -1054,6 +1054,16 @@ document.addEventListener('rg:adelante', () => {
   if (id && $('#detail').hidden) select(id);
 });
 document.addEventListener('rg:atras', () => { if (all.length) syncUrl(); });
+// La visita virtual abre una ficha de ejemplo y la cierra al seguir, sin dejar entrada en el historial.
+let visit = null; // { view, open }: la vista de antes y la ficha que se está abriendo
+const endVisit = ({ view }) => { if (!$('#detail').hidden) { hideDetail(); syncUrl(); } map.stop(); map.setView(...view, { animate: false }); };
+document.addEventListener('rg:visita', (e) => {
+  if (e.detail) { visit = { view: visit?.view || [map.getCenter(), map.getZoom()], open: select(e.detail, { fly: true, first: true }) }; return; }
+  if (!visit) return;
+  const was = visit; visit = null; endVisit(was);
+  // Si se pasa deprisa, la ficha acaba de abrirse después: se vuelve a dejar el mapa como estaba.
+  Promise.resolve(was.open).catch(() => {}).then(() => { if (!visit) endVisit(was); });
+});
 
 // ------------------------------------------------------------------ init
 /** Vista inicial según los ajustes (si el enlace no pide un tramo, filtros o una expedición). */

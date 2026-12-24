@@ -2,6 +2,7 @@
 import { reviewQueue, LEVELS, REASONS, TARGET_DAYS } from '/js/review-checks.js?v=1';
 import { HAZARD } from '/js/hazards.js?v=1';
 import { LABELS } from '/js/ficha-editable.js?v=14';
+import { STATE, bindCorrections, correctionActs } from '/admin/correccion.js?v=1';
 import { api as request, gate } from '/admin/session.js?v=1';
 
 const $ = (s) => document.querySelector(s);
@@ -10,13 +11,14 @@ const api = (path, body) => request(`/api/${path}`, { method: body ? 'POST' : 'G
 const https = (v) => { try { const u = new URL(v); return u.protocol === 'https:' && !u.username ? u.href : ''; } catch { return ''; } };
 const day = (d) => (d || '').slice(0, 10).split('-').reverse().join('/');
 
-const TYPE = { descent: 'Descenso', correction: 'Corrección', comment: 'Comentario', proposal: 'Propuesta', outing: 'Salida acompañada', hazard: 'Aviso de peligro, ya visible como «sin confirmar»' };
-const DONE = { descent: 'ok', comment: 'ok', outing: 'ok', correction: 'done', hazard: 'ok' };
-let names = new Map(), items = [], fixed = null;
+const TYPE = { descent: 'Descenso', correction: 'Corrección', comment: 'Comentario', note: 'Comentario sin estrellas', proposal: 'Propuesta', outing: 'Salida acompañada', hazard: 'Aviso de peligro, ya visible como «sin confirmar»' };
+const DONE = { descent: 'ok', comment: 'ok', note: 'ok', outing: 'ok', hazard: 'ok' };
+let names = new Map(), items = [], accepted = [], fixed = null;
 
 function summary(it) {
   const { x } = it;
   if (it.type === 'comment') return `${'★'.repeat(x.stars)}${'☆'.repeat(5 - x.stars)} · ${esc(x.name || 'Anónimo')}\n${esc(x.text)}`;
+  if (it.type === 'note') return `${esc(x.name || 'Anónimo')}\n${esc(x.text)}`;
   if (it.type === 'hazard') return `<b>${esc(HAZARD[x.kind] || HAZARD.other)}</b> · visto el ${esc(day(x.day))}\nDónde: ${esc(x.place)}${x.text ? `\n${esc(x.text)}` : ''}`;
   if (it.type === 'outing') return `<b>${esc(x.leader || 'Cuenta borrada')}</b> dice que acompañó a gente el ${esc(day(x.day))}.\nLo confirman (${x.people.length}): ${esc(x.people.join(', ') || 'nadie todavía')}`;
   if (it.type === 'correction') return esc(x.text);
@@ -50,9 +52,8 @@ function card(it, i) {
     <p class="text">${summary(it)}</p>
     ${it.checks.length ? `<ul class="checks">${it.checks.map((c) => `<li>${c.ok ? '✓' : '⚠️'} ${esc(c.text)}</li>`).join('')}</ul>` : ''}
     ${x.credit ? `<p class="meta">Quiere salir como <b>${esc(x.credit)}</b> en los agradecimientos.</p>` : ''}
-    ${it.type === 'correction' ? '<label class="meta">Qué aporta <select data-cat><option value="correction">Una corrección (20 gotas)</option><option value="range">Un rango de caudal con su fuente (40)</option><option value="gpx">Un GPX o un acceso (20)</option></select></label>' : ''}
-    <div class="acts">${it.type === 'proposal' ? `<a class="btn" href="/admin/propuestas/#${encodeURIComponent(it.id)}">Abrir en Rutas propuestas</a>`
-      : `<button type="button" class="ok" data-ok>${it.type === 'correction' ? 'Ya está corregido' : it.type === 'hazard' ? 'Confirmar' : it.type === 'outing' ? 'Aprobar' : 'Publicar'}</button><button type="button" class="no" data-no>${it.type === 'hazard' ? 'Retirar' : 'Descartar'}</button>${it.type === 'hazard' ? '<button type="button" data-gone>Ya no está</button>' : ''}${x.credit ? '<button type="button" data-anon>Quitar el nombre</button>' : ''}`}</div>
+    ${it.type === 'correction' ? `${correctionActs(x)}${x.credit ? '<div class="acts"><button type="button" data-anon>Quitar el nombre</button></div>' : ''}` : `<div class="acts">${it.type === 'proposal' ? `<a class="btn" href="/admin/propuestas/#${encodeURIComponent(it.id)}">Abrir en Rutas propuestas</a>`
+      : `<button type="button" class="ok" data-ok>${it.type === 'hazard' ? 'Confirmar' : it.type === 'outing' ? 'Aprobar' : 'Publicar'}</button><button type="button" class="no" data-no>${it.type === 'hazard' ? 'Retirar' : 'Descartar'}</button>${it.type === 'hazard' ? '<button type="button" data-gone>Ya no está</button>' : ''}${x.credit ? '<button type="button" data-anon>Quitar el nombre</button>' : ''}`}</div>`}
     <div class="reject" hidden></div>
   </article>`;
 }
@@ -71,19 +72,23 @@ const setStatus = async (it, status, note, cat) => {
   return false;
 };
 
+/** Pregunta el motivo de un descarte. */
+function askWhy(box) {
+  box.hidden = !box.hidden;
+  if (box.hidden) return;
+  box.innerHTML = `<label>Motivo (lo verá en Mi guía)<select><option value="">Sin motivo</option>${REASONS.map((r) => `<option>${esc(r)}</option>`).join('')}<option value="*">Escribir otro…</option></select></label><textarea rows="2" maxlength="300" aria-label="Otro motivo" hidden></textarea><button type="button" class="no" data-reject>Descartar</button>`;
+  const sel = box.querySelector('select'), ta = box.querySelector('textarea');
+  sel.onchange = () => { ta.hidden = sel.value !== '*'; if (!ta.hidden) ta.focus(); };
+  sel.focus();
+}
 $('#list').addEventListener('click', async (e) => {
   const b = e.target.closest('button'), el = e.target.closest('.item');
   if (!b || !el) return;
   const it = items[Number(el.dataset.i)], box = el.querySelector('.reject');
+  if (b.dataset.fix) return; // los de una corrección, en /admin/correccion.js
   if (b.hasAttribute('data-no')) {
     if (it.type === 'comment') { if (confirm('¿Descartar el comentario? Las estrellas siguen contando.')) act(b, it, 'rejected'); return; }
-    box.hidden = !box.hidden;
-    if (!box.hidden) {
-      box.innerHTML = `<label>Motivo (lo verá en Mi guía)<select><option value="">Sin motivo</option>${REASONS.map((r) => `<option>${esc(r)}</option>`).join('')}<option value="*">Escribir otro…</option></select></label><textarea rows="2" maxlength="300" aria-label="Otro motivo" hidden></textarea><button type="button" class="no" data-reject>Descartar</button>`;
-      const sel = box.querySelector('select'), ta = box.querySelector('textarea');
-      sel.onchange = () => { ta.hidden = sel.value !== '*'; if (!ta.hidden) ta.focus(); };
-      sel.focus();
-    }
+    askWhy(box);
   } else if (b.hasAttribute('data-reject')) {
     const v = box.querySelector('select').value;
     act(b, it, 'rejected', v === '*' ? box.querySelector('textarea').value : v);
@@ -96,6 +101,12 @@ async function act(b, it, status, note = '') {
   const cat = b.closest('.item')?.querySelector('[data-cat]')?.value;
   if (await setStatus(it, status, note, cat)) { say(status === 'rejected' ? 'Descartado.' : won ? `Guardado: +${won} gotas para quien lo envió.` : 'Guardado.'); await load(); } else b.disabled = false;
 }
+bindCorrections($('main'), {
+  find: (id) => accepted.find((c) => c.id === id) || items.find((x) => x.type === 'correction' && x.id === id)?.x,
+  post: (path, data) => api(`community/${path}`, data),
+  done: async (t) => { await load(); say(t); },
+  reject: (c, more, b) => askWhy(b.closest('.item').querySelector('.reject')),
+});
 async function uncredit(kind, id) {
   const r = await api(`community/admin/credit/${kind}/${id}`, { credit: '' }).catch(() => null);
   say(r?.ok ? 'Nombre quitado: la aportación queda como anónima.' : 'No se ha podido guardar.');
@@ -126,14 +137,17 @@ async function load() {
   const [index, calendar] = data;
   names = new Map(index.map((s) => [s.id, s]));
   items = reviewQueue({ community: c, proposals: p, outings: pat?.ok ? (await pat.json()).outings : [], index, calendar });
+  accepted = c.correctionsAccepted || [];
   const late = items.filter((x) => x.days > TARGET_DAYS).length, clean = items.filter((x) => x.clean).length;
-  $('#sum').innerHTML = items.length ? `<b>${items.length}</b> por revisar${late ? ` · <span class="late">${late} con más de ${TARGET_DAYS} días</span>` : ''}${pro?.ok ? '' : ' · no se han podido cargar las rutas propuestas'}` : 'No hay nada por revisar.';
+  $('#sum').innerHTML = items.length ? `<b>${items.length}</b> por revisar${late ? ` · <span class="late">${late} con más de ${TARGET_DAYS} días</span>` : ''}${pro?.ok ? '' : ' · no se han podido cargar las rutas propuestas'}` : accepted.length ? 'No hay nada nuevo por revisar.' : 'No hay nada por revisar.';
   $('#bulk').hidden = !clean;
   $('#bulk p').textContent = clean === 1 ? '1 aportación ha pasado todas las comprobaciones.' : `${clean} aportaciones han pasado todas las comprobaciones.`;
   $('#list').innerHTML = LEVELS.map((t, l) => {
     const g = items.map((x, i) => [x, i]).filter(([x]) => x.level === l);
     return g.length ? `<section><h2>${t} (${g.length})</h2>${g.map(([x, i]) => card(x, i)).join('')}</section>` : '';
   }).join('');
+  $('#accepted').hidden = !accepted.length;
+  $('#accepted').innerHTML = accepted.length ? `<h2>Aceptadas, falta aplicar (${accepted.length})</h2>${accepted.map((x) => { const s = names.get(x.sid); return `<article class="item"><a class="where" href="/?t=${encodeURIComponent(x.sid)}" target="_blank" rel="noopener">${esc(s ? `${s.r} · ${s.s}` : x.sid)}</a><p class="meta">Corrección ${STATE[x.status]} · ${esc(day(x.date))}${x.email ? ` · <a href="mailto:${esc(x.email)}">${esc(x.email)}</a>` : ''}</p><p class="text">${esc(x.text)}</p>${correctionActs(x)}</article>`; }).join('')}` : '';
   const photos = (c.coverProposals || []).length, people = (c.companionProposals || []).length;
   $('#other').innerHTML = photos + people ? `Aparte, en <a href="/admin/comunidad/">Comunidad</a> hay ${[photos ? `${photos} ${photos === 1 ? 'foto' : 'fotos'}` : '', people ? `${people} ${people === 1 ? 'propuesta' : 'propuestas'} de compañeros` : ''].filter(Boolean).join(' y ')} por revisar.` : '';
   const active = c.hazardsActive || [];

@@ -1,5 +1,6 @@
 // Panel de moderación: comentarios pendientes y correcciones propuestas.
 import { pushState, enable } from '/js/push.js?v=3';
+import { STATE, bindCorrections, correctionActs } from '/admin/correccion.js?v=1';
 import { api as request, gate } from '/admin/session.js?v=1';
 
 const $ = (s) => document.querySelector(s);
@@ -97,6 +98,15 @@ async function setStatus(kind, id, status) {
 }
 window.rgSet = setStatus;
 
+const noteItem = (c, closed = false) => `<div class="item"><div class="meta">${tramo(c.sid)} · ${date(c.date)} · ${esc(c.name || 'Anónimo')} · sin estrellas${c.correction ? ' · viene de una corrección' : ''}${closed ? ` <span class="tag ${c.status === 'ok' ? 'okk' : 'rej'}">${c.status === 'ok' ? 'publicado' : 'descartado'}</span>` : ''}${goto(c.sid)}</div><p>${esc(c.text)}</p>
+    <div class="acts">${c.status !== 'ok' ? `<button class="ok" onclick="rgSet('note', ${c.id}, 'ok')">Publicar</button>` : ''}${c.status !== 'rejected' ? `<button class="no" onclick="rgSet('note', ${c.id}, 'rejected')">${closed ? 'Retirar' : 'Descartar'}</button>` : ''}</div></div>`;
+let fixes = [];
+const fixItem = (c) => `<div class="item"><div class="meta">${tramo(c.sid)} · ${date(c.date)}${c.status === 'open' ? '' : ` · ${STATE[c.status]}`}${c.email ? ` · <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : ''}${goto(c.sid)}</div><p>${esc(c.text)}</p>${correctionActs(c)}</div>`;
+bindCorrections($('main'), {
+  find: (id) => fixes.find((c) => c.id === id), post: (path, data) => api(path, { method: 'POST', body: JSON.stringify(data) }),
+  done: async (t) => { await load(); $('#moderation-result').textContent = t; }, reject: (c) => setStatus('correction', c.id, 'rejected'),
+});
+
 async function load() {
   const all = $('#showAll').checked;
   const r = await api(all ? 'admin?all=1' : 'admin').catch(() => null);
@@ -108,16 +118,21 @@ async function load() {
   $('#reviewed').hidden = !all;
   $('#reviewed').innerHTML = !all ? '' : d.reviewed.length ? d.reviewed.map((c) => `<div class="item"><div class="meta">${tramo(c.sid)} · ${date(c.date)} · <span class="stars">${'★'.repeat(c.stars)}${'☆'.repeat(5 - c.stars)}</span> · ${esc(c.name || 'Anónimo')} <span class="tag ${c.status === 'ok' ? 'okk' : 'rej'}">${c.status === 'ok' ? 'publicado' : 'descartado'}</span>${goto(c.sid)}</div><p>${esc(c.text)}</p>
     <div class="acts">${c.status === 'ok' ? `<button class="no" onclick="rgSet('comment', ${c.id}, 'rejected')">Retirar</button>` : `<button class="ok" onclick="rgSet('comment', ${c.id}, 'ok')">Publicar</button>`}</div></div>`).join('') : '<p class="empty">Todavía no hay comentarios revisados.</p>';
+  if (d.notes?.length) $('#comments').innerHTML = `${d.comments.length ? $('#comments').innerHTML : ''}${d.notes.map((c) => noteItem(c)).join('')}`;
+  if (all && d.notesReviewed?.length) $('#reviewed').innerHTML = `${d.reviewed.length ? $('#reviewed').innerHTML : ''}${d.notesReviewed.map((c) => noteItem(c, true)).join('')}`;
   $('#descents').innerHTML = (d.descents || []).length ? d.descents.map((c) => descentItem(c)).join('') : '<p class="empty">No hay descensos pendientes.</p>';
   $('#descentsClosed').innerHTML = (d.descentsClosed || []).length ? d.descentsClosed.map((c) => descentItem(c, true)).join('') : '<p class="empty">Ninguno todavía.</p>';
   for(const url of previews)URL.revokeObjectURL(url);previews=[];
   $('#coverProposals').innerHTML=(d.coverProposals||[]).length?d.coverProposals.map(c=>coverItem(c)).join(''):'<p class="empty">No hay fotos pendientes.</p>';
   $('#coverClosed').innerHTML=(d.coverClosed||[]).length?d.coverClosed.map(c=>coverItem(c,true)).join(''):'<p class="empty">Todavía no hay fotos revisadas.</p>';
+  const waiting = d.correctionsAccepted || [];
+  fixes = [...d.corrections, ...waiting, ...d.closed];
+  $('#accepted').innerHTML = waiting.length ? waiting.map(fixItem).join('') : '<p class="empty">Nada por aplicar.</p>';
   // The same corrections queue combines route corrections and companion proposals.
   const queue=[...d.corrections,...(d.companionProposals||[])].sort((a,b)=>a.date.localeCompare(b.date));
-  $('#corrections').innerHTML=queue.length?queue.map(c=>c.type==='companion'?cpItem(c):`<div class="item"><div class="meta">${tramo(c.sid)} · ${date(c.date)}${c.email?` · <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:''}${goto(c.sid)}</div><p>${esc(c.text)}</p><div class="acts"><button class="ok" onclick="rgSet('correction', ${c.id}, 'done')">Hecha</button><button class="no" onclick="rgSet('correction', ${c.id}, 'rejected')">Descartar</button></div></div>`).join(''):'<p class="empty">No hay correcciones abiertas.</p>';
+  $('#corrections').innerHTML=queue.length?queue.map(c=>c.type==='companion'?cpItem(c):fixItem(c)).join(''):'<p class="empty">No hay correcciones abiertas.</p>';
   const closed=[...d.closed,...(d.companionClosed||[])].sort((a,b)=>(b.updated||b.date).localeCompare(a.updated||a.date)).slice(0,30);
-  $('#closed').innerHTML=closed.length?closed.map(c=>c.type==='companion'?cpItem(c,true):`<div class="item"><div class="meta">${tramo(c.sid)} · ${date(c.date)} · ${c.status==='done'?'✓ hecha':'✗ descartada'}${goto(c.sid)}</div><p>${esc(c.text)}</p><div class="acts"><button onclick="rgSet('correction', ${c.id}, 'open')">Reabrir</button></div></div>`).join(''):'<p class="empty">Ninguna todavía.</p>';
+  $('#closed').innerHTML=closed.length?closed.map(c=>c.type==='companion'?cpItem(c,true):fixItem(c)).join(''):'<p class="empty">Ninguna todavía.</p>';
 
 }
 

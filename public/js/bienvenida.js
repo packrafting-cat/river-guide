@@ -1,7 +1,6 @@
-// Dos recorridos en fichas que se pueden saltar:
-//  · Guía de inicio (openWelcome): sale sola en un dispositivo nuevo, al abrir el mapa. Pregunta si ya se tiene cuenta, deja
-//    elegir el mapa (bienvenida-mapa.js), enseña qué ríos están en su punto y acaba ofreciendo la cuenta y el tour.
-//  · Tour de la app (openTour): qué se puede hacer con la guía. Nunca sale solo.
+// Guía de inicio (openWelcome), en fichas que se pueden saltar: sale sola en un dispositivo nuevo, al abrir el mapa. Pregunta si ya se
+// tiene cuenta, deja elegir el mapa (bienvenida-mapa.js), enseña qué ríos están en su punto y acaba ofreciendo la cuenta y la
+// visita virtual (visita.js), que recorre la web de verdad y nunca sale sola.
 // Las dos se abren desde el menú de la cuenta, y con /?bienvenida=1 y /?tour=1. Lo visto se guarda en este navegador (localStorage «rg-bienvenida»).
 // Los enlaces de las fichas no cortan el recorrido: en el navegador se abren en otra pestaña y, en la app instalada, que no tiene
 // pestañas, se abren en la misma ventana y queda un botón «Seguir con la guía» (sessionStorage «rg-bienvenida-paso»).
@@ -23,7 +22,7 @@ function anchor(cls, text, href) { const a = el('a', cls, text); a.href = href; 
 
 const STEP = 'rg-bienvenida-paso';
 const isApp = () => navigator.standalone === true || ['standalone', 'minimal-ui', 'fullscreen'].some((m) => matchMedia(`(display-mode: ${m})`).matches);
-const pause = (kind, n) => { try { sessionStorage.setItem(STEP, `${kind}:${n}`); } catch { /* sin almacenamiento */ } };
+const pause = (n) => { try { sessionStorage.setItem(STEP, `guia:${n}`); } catch { /* sin almacenamiento */ } };
 const paused = () => { try { return resumeStep(sessionStorage.getItem(STEP)); } catch { return null; } };
 const unpause = () => { try { sessionStorage.removeItem(STEP); } catch { /* nada */ } };
 /** Enlace para mirar algo sin dejar la guía. */
@@ -74,42 +73,11 @@ const FIND = { icon: '🔎', title: 'Encuentra tu próximo río', body: () => [
 const FINISH = { icon: '⭐', title: 'Todo listo', next: 'Ver el mapa', body: (go) => [
     ...(hasAccount() ? [p(found?.map ? 'Ya tienes aquí tu mapa, como lo dejaste.' : 'Ya has entrado en tu cuenta: tu mapa y tus favoritos te seguirán en todos tus dispositivos.'),
       ...(found?.n ? [el('p', '', anchor('', 'Ver mis ríos guardados', '/mi/#favoritos'))] : [])] : [account()]),
-    el('div', 'bv-more', p('¿Quieres saber qué más puedes hacer?'), button('btn', 'Ver el tour de la app', go.tour)),
+    el('div', 'bv-more', p('¿Te enseñamos la web, apartado por apartado?'), button('btn', 'Empezar la visita virtual', go.tour)),
     p('Los dos recorridos están siempre en el menú de tu cuenta y en «Entrar».', 'bv-note'),
   ] };
 /** Quien entra desde un dispositivo nuevo ya conoce la guía: si su cuenta aún no tiene un mapa guardado, solo lo elige. */
 const START = () => [HELLO, LAYERS, BASE, FIND, FINISH], BACK = [HELLO, LAYERS, BASE, FINISH];
-const TOUR = [
-  { icon: '🌊', title: 'Antes de bajar, abre la ficha', body: () => [
-    p('Toca un punto o un río del mapa para ver:'),
-    list([['💧', 'Caudal', 'Cuánta agua lleva y si está en su rango, donde hay medidor.'],
-      ['⚠️', 'Dificultad y peligros', 'Presas, sifones, porteos y rápidos que conviene mirar antes.'],
-      ['📍', 'Cómo llegar', 'Dónde embarcar y dónde salir.']]),
-    p('La guía orienta, pero decides tú: mira siempre el río antes de embarcar.', 'bv-note'),
-  ] },
-  { icon: '⭐', title: 'Hazla tuya', body: () => [
-    list([['☆', 'Favoritos y «Quiero ir»', 'Guarda los ríos que te gustan y los que tienes pendientes.'],
-      ['🔔', 'Sigue un tramo', 'Te avisamos cuando cambie su ficha.'],
-      ['🌊', 'Aviso de caudal', 'En los tramos que lo permiten, te avisamos cuando el río esté en su punto.']]),
-    p('En iPhone y iPad, para recibir avisos añade antes la guía a la pantalla de inicio.', 'bv-note'),
-  ] },
-  { icon: '💧', title: 'Lo que sabes ayuda a todos', body: () => [
-    p('Avisa de un peligro, corrige un dato o apunta un descenso: quien vaya después irá mejor informado.'),
-    list([['💧', 'Gotas', 'Con cada aportación aprobada.'],
-      ['🏅', 'Insignias', 'Junto a tu nombre, si quieres.'],
-      ['🏆', 'Podios del año', 'Para quienes tienen ficha pública.'],
-      ['🎁', 'Regalos', 'Canjea gotas cuando los haya.']]),
-    el('p', '', detour('Cómo funcionan las gotas y los regalos →', '/gotas/')),
-  ] },
-  { icon: '🧭', title: '¿Por dónde empiezas?', body: ({ close }) => [
-    hasAccount() ? p('Ya tienes cuenta: lo que aportes suma gotas y te sigue en todos tus dispositivos.')
-      : p('Puedes usar la guía sin cuenta. Si la creas, tus aportaciones te siguen en todos tus dispositivos y suman gotas.'),
-    el('div', 'bv-go', search(close), anchor('btn', '🛶 Añade un descenso', '/proponer/?descenso'), 
-      hasAccount() ? anchor('btn', '🙌 Participa: qué puedes hacer hoy', '/participa/') : anchor('btn', '👤 Crea tu cuenta', '/mi/#cuenta')),
-    p('Vuelve a verla cuando quieras: «Cómo funciona», en «Entrar», en el menú de tu cuenta o al pie de las páginas.', 'bv-note'),
-  ] },
-];
-
 // ------------------------------------------------------------------ cuenta
 const passkey = () => import('./passkey.js?v=1');
 const failed = (x) => (x.code === 'unknown' ? 'Esta passkey no es de ninguna cuenta de la guía.' : x.message);
@@ -184,23 +152,16 @@ function account() {
   }).catch(() => {});
   return box;
 }
-/** En el mapa, cierra y deja el cursor en el buscador; en otra página, lleva al mapa. */
-function search(close) {
-  const q = document.querySelector('.page-map #q');
-  return q ? button('btn primary', '🔎 Busca un río', () => { close(); q.focus(); }) : anchor('btn primary', '🔎 Busca un río', '/');
-}
+export const openWelcome = (start = 0) => open(start);
+export const openTour = () => { remember(); return import('./visita.js?v=1').then((m) => m.startVisit()); };
 
-const SAVED = { guia: START, tour: () => TOUR };
-export const openWelcome = (start = 0) => open('guia', start);
-export const openTour = (start = 0) => open('tour', start);
-
-async function open(kind, start) {
+async function open(start) {
   if (document.querySelector('.bv')) return;
   unpause();
-  [mapa] = await Promise.all([kind === 'guia' ? import('./bienvenida-mapa.js').catch(() => null) : mapa, css()]);
+  [mapa] = await Promise.all([import('./bienvenida-mapa.js').catch(() => null), css()]);
   if (document.querySelector('.bv')) return;
   found = null;
-  let cards = SAVED[kind](), at = 0;
+  let cards = START(), at = 0;
   const d = el('dialog', 'bv'), close = () => d.close(), from = document.activeElement;
   d.setAttribute('aria-labelledby', 'bv-t');
   const art = el('div', 'bv-art'), step = el('p', 'bv-step'), h = el('h2'), body = el('div', 'bv-body'), dots = el('div', 'bv-dots');
@@ -210,7 +171,7 @@ async function open(kind, start) {
     const map = cards[at] === FINISH && !document.querySelector('.page-map');
     close(); if (map) location.href = window.rgPath?.('/') || '/'; // «Ver el mapa», desde otra página
   });
-  const go = { close, known: (got) => { found = got; cards = got.map ? [HELLO, FINISH] : BACK; show(1); }, tour: () => { kind = 'tour'; cards = TOUR; show(0); } };
+  const go = { close, known: (got) => { found = got; cards = got.map ? [HELLO, FINISH] : BACK; show(1); }, tour: () => { d.close(); openTour(); } };
   const paintArt = () => { const m = cards[at].art?.(); art.classList.toggle('has-map', !!m); art.replaceChildren(m || cards[at].icon); };
   function show(n) {
     at = n;
@@ -228,7 +189,7 @@ async function open(kind, start) {
   d.addEventListener('click', (e) => {
     const a = e.target.closest('a');
     if (a?.target === '_blank') return;
-    if (a?.classList.contains('bv-detour')) pause(kind, at);
+    if (a?.classList.contains('bv-detour')) pause(at);
     if (a || e.target === d) close();
   });
   d.addEventListener('keydown', (e) => { if (e.target.tagName === 'INPUT') return; if (e.key === 'ArrowRight' && at < cards.length - 1) show(at + 1); if (e.key === 'ArrowLeft' && at) show(at - 1); });
@@ -253,14 +214,16 @@ async function showResume() {
   await css();
   const bar = el('section', 'bv-resume'), end = button('bv-end', '×', () => { unpause(); bar.remove(); });
   bar.setAttribute('aria-label', 'Bienvenida'); end.setAttribute('aria-label', 'Terminar la guía');
-  bar.append(button('bv-on', 'Seguir con la guía', () => { bar.remove(); open(was.kind, was.n); }), end);
+  bar.append(button('bv-on', 'Seguir con la guía', () => { bar.remove(); open(was.n); }), end);
   document.body.append(bar);
 }
 
+const visiting = () => { try { return sessionStorage.getItem('rg-visita') !== null; } catch { return false; } };
 /** No espera a nada: si sale un mensaje flotante, queda tapado hasta que se cierre la guía. */
-export function initWelcome(url) {
+export async function initWelcome(url) {
   if (window.self !== window.top) return;
   if (asksWelcome(url)) { openWelcome(); return; }
+  if (visiting() && (await import('./visita.js?v=1')).resumeVisit()) return;
   if (asksTour(url)) { openTour(); return; }
   // Al volver atrás, el navegador puede enseñar la página guardada sin cargarla de nuevo.
   window.addEventListener('pageshow', (e) => { if (e.persisted) showResume(); });

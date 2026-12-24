@@ -82,7 +82,7 @@ const outing = (x, ctx) => ({ level: 5, checks: [
   ...(ctx.index.has(x.sid) ? [] : [{ ok: false, text: 'El tramo ya no está en la guía.' }]),
   ...(x.people.length ? [] : [{ ok: false, text: 'Nadie la ha confirmado todavía: espera antes de aprobarla.' }]),
 ], bulk: false });
-const RULES = { outing, hazard, descent, comment, correction, proposal };
+const RULES = { outing, hazard, descent, comment, note: comment, correction, proposal };
 
 /**
  * community: GET /api/community/admin · proposals: GET /api/propuestas · index: /data/index.json · calendar: [{ id, d }]
@@ -99,6 +99,7 @@ export function reviewQueue({ community = {}, proposals = [], outings = [], inde
     ...(community.descents || []).map((x) => ['descent', x]),
     ...(community.corrections || []).map((x) => ['correction', x]),
     ...(community.comments || []).map((x) => ['comment', x]),
+    ...(community.notes || []).map((x) => ['note', x]),
     ...outings.map((x) => ['outing', x]),
     ...proposals.filter((x) => x.status === 'pending').map((x) => ['proposal', { ...x, date: x.created }]),
   ];
