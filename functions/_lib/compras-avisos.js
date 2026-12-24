@@ -92,7 +92,7 @@ export const buyTick = quietly(async (db, now = new Date()) => {
   const news = (await db.prepare('SELECT buy, MIN(at) AS first FROM buy_news GROUP BY buy').all()).results;
   const since = Object.fromEntries((await db.prepare("SELECT buy, what, at FROM buy_notices WHERE what IN ('in:closed', 'in:received')").all()).results.map((r) => [`${r.buy} ${r.what}`, r.at]));
   const old = (buy, what) => { const at = since[`${buy.id} ${what}`]; return !!at && now - new Date(at) >= REMIND; };
-  const left = async (buy, cond) => (await db.prepare(`SELECT COUNT(*) AS n FROM buy_members p WHERE buy = ? AND companion IS NOT ? AND ${cond} AND EXISTS (SELECT 1 FROM buy_items i WHERE i.member = p.id)`).bind(buy.id, CLUB).first()).n;
+  const left = async (buy, cond) => (await db.prepare(`SELECT COUNT(*) AS n FROM buy_members p WHERE buy = ? AND status <> 'archived' AND companion IS NOT ? AND ${cond} AND EXISTS (SELECT 1 FROM buy_items i WHERE i.member = p.id)`).bind(buy.id, CLUB).first()).n;
   for (const buy of buys) {
     if (news.some((x) => x.buy === buy.id && now - new Date(x.first) >= WAIT)) {
       // Se borran al leerlos: si dos procesos coinciden, solo avisa uno.

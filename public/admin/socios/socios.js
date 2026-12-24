@@ -4,7 +4,7 @@ import { call } from '/js/passkey.js?v=1';
 import { readMembers } from './leer.js?v=1';
 import { initials, photoOf } from '/js/cabecera-modelo.js';
 import { groupOf, unlinked } from './cuentas.js?v=2';
-import { nameWords } from '/js/nombres-ficha.js?v=1';
+import { nameWords } from '/js/nombres-ficha.js?v=2';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);

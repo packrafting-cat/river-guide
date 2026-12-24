@@ -10,6 +10,7 @@ import { buyTick, buyVisit } from '../functions/_lib/compras-avisos.js';
 import { mine } from '../functions/_lib/avisos.js';
 import { schema as pushSchema } from '../functions/_lib/push.js';
 import { ensureLinks } from '../functions/_lib/links.js';
+import { alike } from '../public/js/nombres-ficha.js';
 import { deleteAccount } from '../functions/_lib/accounts.js';
 import { EMAIL_TABLES } from '../functions/_lib/emails.js';
 import { productLink } from '../functions/_lib/compras-tienda.js';
@@ -127,7 +128,7 @@ test('quien no está en la lista pide acceso y no ve nada hasta que se aprueba',
   await admin(`persona/${p.id}`, 'POST', { action: 'approve' });
   assert.equal((await nuria('pedido', 'POST', { qty: 1, what: 'x' })).s, 201);
   await admin(`persona/${p.id}`, 'POST', { action: 'remove' });
-  assert.equal((await read()).items.length, 0); assert.equal((await nuria()).j.me, null);
+  assert.equal((await read()).items.length, 0); assert.equal((await nuria()).j.me.status, 'archived', 'con un pedido no se borra');
 });
 test('administración: apunta pedidos por otros y puede cambiar el enlace', async () => {
   const { admin, who, read, id, go, token } = await site();
@@ -519,4 +520,75 @@ test('pedir acceso con un nombre que está libre en la lista lleva a elegirlo; p
   await x.enter('leo'); assert.equal((await ask('Leo Vila')).s, 201, 'ya elegido: se puede pedir'); assert.equal((await ask('Mar Gil')).s, 201);
   await x.admin(`compra/${x.id}/gente`, 'POST', { people: [{ id: 'mar', name: 'Mar Gil' }] });
   assert.deepEqual((await x.read()).people.filter((p) => p.name === 'Mar Gil').map((p) => [p.companion, p.status]), [['mar', 'pending']]);
+});
+
+test('nombres parecidos: erratas, iniciales, solo el nombre o al revés; no cualquiera que comparta el nombre de pila', () => {
+  for (const n of ['josep vilella', 'Josep', 'Josep V.', 'Josep Vilela', 'Vilella Josep', 'Pep Vilella', 'Josep Vilella Puig', 'Jospe Vilella']) assert.ok(alike(n, 'Josep Vilella') > 0, n);
+  for (const n of ['Josep Garcia', 'Ana Ruiz', 'Marta', 'J', '']) assert.equal(alike(n, 'Josep Vilella'), 0, n);
+  assert.ok(alike('Dani Velilla', 'Daniel Velilla')); assert.ok(alike('Luis Mora', 'Luis')); assert.equal(alike('Juan de la Cruz', 'Pere de la Torre'), 0);
+});
+test('un nombre parecido se pregunta antes de pedir acceso, sin crear otra fila; quien dice que no es, sigue', async () => {
+  const x = await withAccounts(), ask = (name, other) => x.as()('acceso', 'POST', { name, ...(other ? { other } : {}) });
+  for (const n of ['Leo', 'Leo V.', 'Vila Leo', 'Leo Vial']) { const r = await ask(n); assert.equal(r.s, 409, n); assert.deepEqual(r.j.like, [{ id: x.who.leo, name: 'Leo V.' }], n); }
+  assert.equal((await x.read()).people.length, 3);
+  assert.equal((await ask('Leo Vila', true)).s, 201); assert.equal((await x.read()).people.length, 4);
+});
+/** Dos navegadores: uno eligió «Ana R.» y otro entró suelto. Los dos han pedido. */
+async function twice() {
+  const x = await withAccounts(), a = await x.enter('ana'), b = x.as((await x.as()('acceso', 'POST', { name: 'Anita', other: true })).j.key), id = (await x.row('Anita')).id;
+  await x.admin(`persona/${id}`, 'POST', { action: 'approve' }); await a('pedido', 'POST', { qty: 1, what: 'Remo' }); await b('pedido', 'POST', { qty: 2, what: 'Bolsa', note: 'azul' });
+  const what = async () => (await x.read()).items.map((i) => [i.member, i.what, i.qty, i.note]), undo = () => x.admin(`persona/${x.who.ana}`, 'POST', { action: 'undo' });
+  return { ...x, a, b, loose: id, what, undo };
+}
+test('unir y deshacer: los dos navegadores siguen dentro y cada fila recupera lo suyo', async () => {
+  const x = await twice(), before = await x.what(), rows = () => x.sql.prepare('SELECT * FROM buy_members ORDER BY id').all(), old = rows();
+  assert.equal((await x.ficha(x.loose, 'ana')).s, 200);
+  for (const go of [x.a, x.b]) { const { j } = await go(); assert.deepEqual([j.me.id, j.items.filter((i) => i.mine).length], [x.who.ana, 2]); }
+  assert.equal((await x.row('Ana Ruiz')).joined.name, 'Anita');
+  assert.equal((await x.undo()).s, 200); assert.deepEqual(await x.what(), before); assert.deepEqual(rows(), old, 'las filas quedan igual');
+  assert.equal((await x.a()).j.me.id, x.who.ana); assert.equal((await x.b()).j.me.id, x.loose);
+  assert.equal((await x.undo()).s, 404, 'no hay más que deshacer');
+  // Se puede volver a unir. Lo pedido después se queda en la fila que se conserva.
+  await x.ficha(x.loose, 'ana'); await x.b('pedido', 'POST', { qty: 1, what: 'Casco' }); await x.undo();
+  assert.deepEqual((await x.what()).filter((i) => i[1] === 'Casco')[0][0], x.who.ana); assert.equal((await x.read()).items.length, 3);
+});
+test('deshacer no pisa un pago posterior ni devuelve un nombre liberado', async () => {
+  const x = await twice(); await x.ficha(x.loose, 'ana');
+  await x.admin(`persona/${x.who.ana}`, 'POST', { action: 'pay', method: 'bizum' }); assert.equal((await x.undo()).s, 409); assert.equal((await x.read()).items.length, 2);
+  await x.admin(`persona/${x.who.ana}`, 'POST', { action: 'pay', method: '' });
+  await x.admin(`persona/${x.who.ana}`, 'POST', { action: 'release' }); assert.equal((await x.a()).j.me, null); assert.equal((await x.b()).j.me, null, 'liberar vale para todos sus navegadores');
+  assert.equal((await x.undo()).s, 200); assert.equal((await x.b()).j.me, null); assert.equal((await x.read()).items.length, 2);
+});
+test('una unión deshecha a mano no se repite sola; enlazar con una ficha también se deshace', async () => {
+  const x = await withAccounts(), u1 = await x.user('u1');
+  x.sql.prepare("INSERT INTO buy_members (id, buy, name, status, keyhash, uid, created) VALUES (99, ?, 'ana ruiz', 'joined', 'h', 'u1', '')").run(x.id);
+  x.sql.exec("INSERT INTO account_fichas VALUES ('u1', 'ana', 'auto', '')");
+  assert.equal((await u1()).j.me.id, x.who.ana); assert.equal((await x.admin(`persona/${x.who.ana}`, 'POST', { action: 'undo' })).s, 200);
+  assert.equal((await u1()).j.me.id, 99); assert.equal((await x.read()).people.length, 4);
+  await x.ficha(99, 'mar'); assert.equal((await x.row('Mar Gil')).joined.link, true); await x.admin('persona/99', 'POST', { action: 'undo' });
+  assert.equal((await x.row('ana ruiz')).companion, null);
+});
+test('dos filas sueltas de la misma persona también se unen; quien pide acceso no entra por eso', async () => {
+  const x = await withAccounts(), ask = () => x.as()('acceso', 'POST', { name: 'Zoe Luz' }); await ask(); await ask();
+  const [p, q] = (await x.read()).people.filter((r) => r.name === 'Zoe Luz');
+  assert.equal((await x.admin(`persona/${q.id}`, 'POST', { action: 'join', with: p.id })).s, 200);
+  const left = (await x.read()).people.filter((r) => r.name === 'Zoe Luz'); assert.deepEqual(left.map((r) => r.status), ['pending']);
+  assert.equal((await x.admin(`persona/${p.id}`, 'POST', { action: 'join', with: p.id })).s, 404);
+});
+test('quitar a quien ha pedido o pagado lo archiva: fuera de los totales, y se recupera entero o se borra a propósito', async () => {
+  const x = await twice(), act = (action) => x.admin(`persona/${x.loose}`, 'POST', { action });
+  await x.admin(`persona/${x.loose}`, 'POST', { action: 'pay', method: 'bizum' });
+  assert.equal((await act('remove')).j.archived, true);
+  let r = await x.read(); assert.deepEqual([r.items.length, r.people.find((p) => p.id === x.loose).status, r.people.find((p) => p.id === x.loose).things], [1, 'archived', 1]);
+  assert.deepEqual((await x.a()).j.items.map((i) => i.what), ['Remo']); assert.equal((await x.admin()).j.buys.find((b) => b.id === x.id).units, 1);
+  assert.equal((await x.b()).j.me.status, 'archived'); assert.equal((await x.b('pedido', 'POST', { qty: 1, what: 'x' })).s, 401); assert.equal((await x.ficha(x.loose, 'ana')).s, 409);
+  await act('restore'); r = await x.read(); assert.deepEqual([r.items.length, r.people.find((p) => p.id === x.loose).paid], [2, 'bizum']); assert.equal((await x.b()).j.me.status, 'joined');
+  await act('purge'); assert.equal((await x.read()).items.length, 2, 'solo se borra lo archivado');
+  await act('remove'); await act('purge'); r = await x.read(); assert.deepEqual([r.items.length, r.people.length], [1, 3]);
+  assert.equal((await x.admin(`persona/${x.who.leo}`, 'POST', { action: 'remove' })).j.archived, false); assert.equal((await x.read()).people.length, 2);
+});
+test('quien está archivado y entra con su cuenta enlazada no sale otra vez en la lista', async () => {
+  const x = await withAccounts({ u1: 'ana' }), u1 = await x.user('u1');
+  await x.admin('pedido', 'POST', { member: x.who.ana, qty: 1, what: 'Remo' }); await x.admin(`persona/${x.who.ana}`, 'POST', { action: 'remove' });
+  assert.equal((await u1()).j.me.status, 'archived'); assert.equal((await u1('acceso', 'POST', { name: 'Ana Ruiz' })).s, 409);
 });
