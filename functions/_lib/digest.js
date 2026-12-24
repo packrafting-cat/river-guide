@@ -3,6 +3,7 @@
  * Lo piden los workflows de caudales y de la hoja, y el Worker flow-cron si está activado: el primero que llega a partir de
  * las 8 lo envía y los demás no hacen nada. Complementa los avisos que salen al llegar cada cosa.
  */
+import { SIN_PROPUESTA } from './fotos.js';
 import { purgeMembers } from './members.js';
 import { notifyAdmins, schema } from './push.js';
 
@@ -19,7 +20,7 @@ const SOURCES = [
   // Hasta que alguien la confirma, una salida no se puede aprobar.
   { table: 'duck_outings', where: "status = 'open' AND EXISTS (SELECT 1 FROM duck_people p WHERE p.outing = duck_outings.id)", at: 'created', one: 'salida acompañada', many: 'salidas acompañadas', url: REVIEW },
   { table: 'cover_proposals', where: "status = 'open'", at: 'created', one: 'foto', many: 'fotos', url: COMMUNITY },
-  { table: 'fotos', where: "estado = 'rev' AND vis = 'si' AND ctx NOT LIKE 'persona:%'", at: 'created', one: 'foto subida', many: 'fotos subidas', url: '/admin/galeria/' },
+  { table: 'fotos', where: `estado = 'rev' AND vis = 'si' AND ${SIN_PROPUESTA}`, at: 'created', one: 'foto subida', many: 'fotos subidas', url: '/admin/galeria/' },
   { table: 'companion_proposals', where: "status = 'open'", at: 'created', one: 'cambio de perfil', many: 'cambios de perfil', url: COMMUNITY },
   { table: 'gift_orders', where: "status = 'open'", at: 'created', one: 'regalo por preparar', many: 'regalos por preparar', url: '/admin/regalos/' },
   { table: 'buys', where: "status = 'proposed'", at: 'created', one: 'compra conjunta por validar', many: 'compras conjuntas por validar', url: '/admin/compras/' },

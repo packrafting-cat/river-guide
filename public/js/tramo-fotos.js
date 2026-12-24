@@ -13,10 +13,9 @@ export function mountTramoPhotos({ id }) {
 async function poner(id, gal, at) {
   const ctx = `tramo:${id}`, r = await fetch(`/api/fotos?ctx=${encodeURIComponent(ctx)}`), { fotos = [] } = r.ok ? await r.json() : {};
   if (!fotos.length && !conCuenta()) return;
-  const m = await import('./fotos.js?v=8'), subir = conCuenta() && await m.esSocio();
+  const m = await import('./fotos.js?v=9'), subir = conCuenta() && await m.esSocio();
   if (!fotos.length && !subir) return;
-  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/css/fotos.css?v=6';
-  await new Promise((ok) => { css.onload = css.onerror = ok; document.head.append(css); });
+  await m.estilos();
   const box = document.createElement('div'); box.className = 'tr-fotos';
   box.innerHTML = `${gal ? '<h3>Fotos de la comunidad</h3>' : ''}<div data-gal></div>${subir ? '<div data-sub></div><p class="note" data-mis hidden><a href="/mi/#mis-fotos">Mis fotos</a></p>' : ''}`;
   if (gal) gal.append(box);

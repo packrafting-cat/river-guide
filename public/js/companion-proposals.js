@@ -1,5 +1,5 @@
 import { dataNote } from './aviso-datos.js?v=1';
-import { montarSubida } from './fotos.js?v=8';
+import { montarSubida } from './fotos.js?v=9';
 import { mountCommunityNotices } from './community-notices.js?v=1';
 import { cid, favorites, wishlist } from './comunidad.js?v=6';
 const esc = v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[x]);
@@ -29,7 +29,6 @@ export function proposeCompanion(person, initial='avatar') {
     fields.text.required=!p&&k!=='remove-photo'&&k!=='remove-avatar';
     const note=d.querySelector('[data-privacy]');note.hidden=!privacy;note.textContent=k==='noindex'?'Las fichas ya incluyen una instrucción noindex para buscadores. Puedes solicitar que se mantenga esta preferencia. Google decide cuándo retira resultados ya indexados.':'La retirada completa se revisa manualmente para confirmar identidad y actualizar la lista de compañeros.';
   }
-  if(!document.querySelector('link[data-fotos-css]')){const l=document.createElement('link');l.rel='stylesheet';l.href='/css/fotos.css?v=6';l.dataset.fotosCss='';document.head.append(l);}
   let subidas=[]; // ya están en Drive; si falla el envío, no hay que volver a subirlas
   const sube=montarSubida(d.querySelector('[data-sube]'),{ctx:'persona:'+person.id,enForm:true,nota:'Se ven en la ficha cuando el equipo las revisa.',max:()=>fields.kind.value==='avatar'?1:6,alAcabar:l=>{subidas.push(...l.map(x=>x.id));}});
   fields.kind.onchange=paint;paint();
