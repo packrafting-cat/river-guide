@@ -20,8 +20,10 @@ export const cerca = (e) => (['ES', 'AD', 'PT'].includes(e.country) || (!e.count
  * De España, Portugal, Andorra y Francia, todo menos los cursos no destacados; del resto de Europa, solo lo destacado.
  */
 export const enPapel = (e) => !['cancelled', 'postponed'].includes(e.status) && (e.own || (cerca(e) < 9 && (e.featured || (cerca(e) < 2 && e.type !== 'curso'))));
-export const conBarra = (e) => ['confirmed', 'estimated'].includes(e.status);
-/** Para los meses que se quedarían vacíos (Sergi, 24/12/2026): de fuera de Europa, solo encuentros y citas propias de packraft. */
+/** Con raya discontinua: fecha estimada y, si son de aquí, también las que están por confirmar (Sergi, 24/12/2026). */
+export const discontinua = (e) => e.status === 'estimated' || (e.status === 'pending' && cerca(e) === 0);
+export const conBarra = (e) => e.status === 'confirmed' || discontinua(e);
+/** Para los meses con un evento o ninguno (Sergi, 24/12/2026): de fuera de Europa, solo encuentros y citas propias de packraft. */
 export const relleno = (e) => cerca(e) === 9 && conBarra(e) && e.type !== 'curso' && (e.discipline === 'packraft' || /packraft|meetup/i.test(e.name));
 /** Quién elige sitio primero: propios, cercanía, confirmados y destacados. */
 const orden = (e) => (e.own ? 0 : 1000) + cerca(e) * 100 + (e.status === 'confirmed' ? 0 : 10) + (e.featured ? 0 : 1);
@@ -37,7 +39,7 @@ export function mes(anyo, m, eventos, festivos) {
   const ini = Date.UTC(anyo, m - 1, 1), ult = Date.UTC(anyo, m, 0);
   const toca = (e) => utc(e.start) <= ult && utc(fin(e)) >= ini, semanas = [];
   let papel = eventos.filter(enPapel);
-  if (!papel.some((e) => conBarra(e) && toca(e))) papel = [...papel, ...eventos.filter((e) => relleno(e) && toca(e))];
+  if (papel.filter((e) => conBarra(e) && toca(e)).length < 2) papel = [...papel, ...eventos.filter((e) => relleno(e) && toca(e))];
   for (let l = ini - (new Date(ini).getUTCDay() + 6) % 7 * DAY; l <= ult; l += 7 * DAY) {
     const dias = DIAS.map((_, i) => {
       const t = l + i * DAY, f = iso(t);

@@ -14,17 +14,21 @@ test('en papel, solo Europa y lo propio', () => {
   assert.equal(enPapel(ev({ country: 'PL', featured: false })), false); assert.equal(enPapel(ev({ status: 'cancelled' })), false);
   assert.equal(cerca(ev({ country: null, name: 'Galicia y norte de Portugal' })), 0);
 });
-test('los de fuera de Europa solo entran en un mes vacío y si son de packraft', () => {
+test('los de fuera de Europa solo entran en un mes con un evento o ninguno y si son de packraft', () => {
   const nz = ev({ id: 'NZ', country: 'NZ' }), curso = ev({ id: 'C', country: 'NZ', type: 'curso' }), kayak = ev({ id: 'K', country: 'CL', discipline: 'kayak' });
   const ids = (l) => mes(2027, 5, l, {}).semanas.flatMap((s) => s.barras.map((b) => b.e.id));
-  assert.deepEqual(ids([nz, curso, kayak]), ['NZ']); assert.deepEqual(ids([nz, ev({})]), ['E1']);
+  assert.deepEqual(ids([nz, curso, kayak]), ['NZ']); assert.deepEqual(ids([nz, ev({})]).sort(), ['E1', 'NZ']); assert.deepEqual(ids([nz, ev({}), ev({ id: 'E2' })]), ['E1', 'E2']);
 });
 test('un evento a caballo de dos meses se corta en cada uno', () => {
   const M = mes(2027, 5, [ev({ start: '2027-04-29', end: '2027-05-02' })], {}), [b] = M.semanas[0].barras;
   assert.deepEqual([b.a, b.b], [5, 6]);
 });
-test('sin fecha cerrada va al pie, sin barra', () => {
-  const M = mes(2027, 5, [ev({ status: 'pending' })], {});
+test('por confirmar: raya discontinua si es de aquí', () => {
+  const r = lamina(mes(2027, 5, [ev({ status: 'pending' })], {})).filter((e) => e.t === 'rect' && e.raya);
+  assert.equal(r.length, 1);
+});
+test('por confirmar de fuera, o sin día concreto: al pie, sin barra', () => {
+  const M = mes(2027, 5, [ev({ status: 'pending', country: 'PL' })], {});
   assert.equal(M.pie.length, 1); assert.equal(M.semanas.flatMap((s) => s.barras).length, 0);
 });
 test('un festivo sin comunidad pinta el día de rojo; uno autonómico, no', () => {

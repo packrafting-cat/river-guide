@@ -1,5 +1,5 @@
 // Lámina A3 vertical en milímetros → lista de elementos. La dibujan svg.mjs (pantalla) y pdf.mjs (imprenta).
-import { DIAS, MESES } from './modelo.mjs';
+import { DIAS, MESES, discontinua } from './modelo.mjs';
 export const A3 = { w: 297, h: 420, sangrado: 3 };
 const C = { tinta: '#111111', gris: '#6b7280', linea: '#4b5563', rojo: '#d62828', autonomico: '#a13d3d', propio: '#0e7c86', barra: '#d5eef0', textoBarra: '#0b4a52' };
 
@@ -77,7 +77,7 @@ export function laminaMes(M, { fotos, tipo = 'columnas', pie, sello }, medir) {
       const libre = () => usadas.forEach((u, f) => fest.forEach((x, i) => { u[i] = f * paso < (x.length ? x.length * pf : i === 0 ? 2.8 : 0) - 0.2; }));
       const hueco = (b, k) => { for (let f = 0; f + k <= caben; f++) if (usadas.slice(f, f + k).every((u) => u.slice(b.a, b.b + 1).every((x) => !x))) return f; return -1; };
       const datos = S.barras.filter((b) => G.includes(b.a) && !sin.includes(b.e.id)).map((b) => {
-        const e = b.e, est = e.status === 'estimated', bw = (b.b - b.a + 1) * cw - (b.viene ? 0 : 0.9) - (b.sigue ? 0 : 0.9);
+        const e = b.e, est = discontinua(e), bw = (b.b - b.a + 1) * cw - (b.viene ? 0 : 0.9) - (b.sigue ? 0 : 0.9);
         const str = (est ? '≈\u00a0' : '') + e.name + (e.country && e.country !== 'ES' ? `\u00a0·\u00a0${e.country}` : ''), ls = lineas(medir, str, bw - 2, z);
         return { ...b, est, bw, str, ls, x: X + b.a * cw + (b.viene ? 0 : 0.9), entra: ls.every((t) => medir(t, z) <= bw - 2) };
       });
@@ -117,8 +117,8 @@ export function laminaMes(M, { fotos, tipo = 'columnas', pie, sello }, medir) {
     }
     }
   });
-  const hayEst = M.semanas.some((s) => s.barras.some((b) => b.e.status === 'estimated'));
-  const nota = [hayEst && '≈ Fecha estimada.', fuera.length && 'También: ' + fuera.map(corto).join(' · ') + '.', M.pie.length && 'Fechas por confirmar: ' + M.pie.map(corto).join(' · ') + '.', 'Cambios de última hora: kayak-whitewater-river-guide.packrafting.cat/calendario'].filter(Boolean).join('  ');
+  const hayEst = M.semanas.some((s) => s.barras.some((b) => discontinua(b.e)));
+  const nota = [hayEst && '≈ Fecha estimada o por confirmar.', fuera.length && 'También: ' + fuera.map(corto).join(' · ') + '.', M.pie.length && 'Fechas por confirmar: ' + M.pie.map(corto).join(' · ') + '.', 'Cambios de última hora: kayak-whitewater-river-guide.packrafting.cat/calendario'].filter(Boolean).join('  ');
   lineas(medir, nota, W, 2.75).slice(0, 2).forEach((str, i) => L.push({ t: 'texto', x: X, y: 410.4 + i * 3.6, s: 2.75, str, fill: C.gris }));
   L.fuera = fuera;
   return L;
