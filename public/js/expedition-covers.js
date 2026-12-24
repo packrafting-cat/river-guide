@@ -1,8 +1,12 @@
-import { approvedCovers,coverMarkup,bindCoverUI } from './cover-proposals.js?v=1';
+import { approvedCovers,coverMarkup,bindCoverUI } from './cover-proposals.js?v=2';
+import { recorta } from './recorte.js?v=1';
 import { expeditionCoverKey,expeditionCoverEvent } from './cover-model.js?v=1';
 const list=async url=>{try{const r=await fetch(url);return r.ok?await r.json():[]}catch{return []}};
 const main=document.querySelector('main.exp');
 if(main){
+  // Descripción y compañeros, recortados: la tarjeta enseña primero fecha, nombre y cifras.
+  main.querySelectorAll('.exp-body > p:not([class])').forEach(p=>recorta(p,3));
+  main.querySelectorAll('.exp-crew').forEach(p=>recorta(p,2));
   bindCoverUI(main);
   const [expeditions,events,approved]=await Promise.all([list('/data/expediciones.json'),list('/data/eventos.json'),approvedCovers()]);
   for(const card of main.querySelectorAll('.exp-card')){

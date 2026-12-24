@@ -1705,4 +1705,5 @@ export default [
   ["Crecidas", "Sudden rises", "Crescudes", "Crues", "Piene"],
   ["Saltos", "Drops", "Salts", "Chutes", "Salti"],
   [". Pensados para tabla de SUP; Packrafting.cat aún no los ha comprobado en el río.", ". Written for SUP boards; Packrafting.cat has not checked them on the river yet.", ". Pensades per a taula de SUP; Packrafting.cat encara no les ha comprovat al riu.", ". Conçues pour le SUP ; Packrafting.cat ne les a pas encore vérifiées sur la rivière.", ". Pensati per il SUP; Packrafting.cat non li ha ancora verificati sul fiume."],
+  ["Créditos de la foto", "Photo credits", "Crèdits de la foto", "Crédits de la photo", "Crediti della foto"],
 ];

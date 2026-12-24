@@ -1,5 +1,6 @@
 // Calendario y eventos: vistas independientes, sin tocar el registro de descensos.
-import { approvedCovers,coverMarkup,bindCoverUI } from './cover-proposals.js?v=1';
+import { recorta } from './recorte.js?v=1';
+import { approvedCovers,coverMarkup,bindCoverUI } from './cover-proposals.js?v=2';
 import { eventCoverKey,eventCoverEvent } from './cover-model.js?v=1';
 import { googleUrl, toIcs, isAddable, expeditionEvents } from './calendar-export.js?v=1';
 const $ = s => document.querySelector(s);
@@ -84,15 +85,16 @@ async function start(){
   function card(e){
     const children=all.filter(x=>x.parentId===e.id);
     return '<article class="event-card" id="featured-'+esc(e.id)+'">'+eventPhoto(e)+
-      '<div class="event-card-body"><p class="event-date">'+esc(period(e))+' · '+esc(place(e)||e.expedition?.countries?.join(', ')||'')+'</p><h3>'+esc(e.name)+'</h3>'+badge(e)+
-      (e.description?'<p>'+esc(e.description)+'</p>':'')+children.map(c=>'<p class="event-child"><b>'+esc(c.name)+'</b><br>'+esc(period(c))+'</p>').join('')+
-      '<div class="event-actions">'+link(e.registration||e.info||e.url,'Información del evento','btn primary')+' '+(e.expeditionId?link('/expediciones/#'+encodeURIComponent(e.expeditionId),'Ver expedición','btn'):'')+'</div>'+addTo(e)+'</div></article>';
+      '<div class="event-card-body"><div class="event-when"><p class="event-date">'+esc(period(e))+' · '+esc(place(e)||e.expedition?.countries?.join(', ')||'')+'</p>'+badge(e)+'</div><h3>'+esc(e.name)+'</h3>'+
+      (e.description?'<p class="event-desc">'+esc(e.description)+'</p>':'')+children.map(c=>'<p class="event-child"><b>'+esc(c.name)+'</b><br>'+esc(period(c))+'</p>').join('')+
+      '<div class="event-actions">'+link(e.registration||e.info||e.url,'Información del evento','btn primary')+' '+(e.expeditionId?link('/expediciones/#'+encodeURIComponent(e.expeditionId),'Ver expedición','btn'):'')+addTo(e)+'</div></div></article>';
   }
   if(view==='proximos'){
     const own=all.filter(e=>active(e)&&e.status==='confirmed'&&e.own&&!e.parentId).sort(dateSort).slice(0,3);
     const picks=all.filter(e=>active(e)&&e.status==='confirmed'&&!e.own&&e.featured&&!e.parentId).sort((a,b)=>(a.priority||99)-(b.priority||99)||dateSort(a,b)).slice(0,4);
     $('#events-featured').hidden=!own.length&&!picks.length;
     $('#events-featured').innerHTML=(own.length?'<h2>Próximas aventuras de Packrafting.cat</h2><div class="event-cards">'+own.map(card).join('')+'</div>':'')+(picks.length?'<h2>Otros eventos destacados</h2><div class="event-cards event-compact">'+picks.map(card).join('')+'</div>':'');
+    $('#events-featured').querySelectorAll('.event-desc').forEach(p=>recorta(p,3));
   }
   let month=unique.find(e=>e.start<=today&&(e.end||e.start)>=today)?.start.slice(0,7)||unique.find(e=>e.start>=today)?.start.slice(0,7)||today.slice(0,7);
   let picked='';
