@@ -3,7 +3,7 @@ import { drawTrack as drawTrackParts, LAND_COLOR, loopToggleHtml, setLoopToggle 
 import { CONFIG, GRADES, KINDS, gradeColor, colorFor, gradeClass, realImage, heroPlaceholder } from './config.js?v=2';
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
 import { openGallery, tramoPhotos } from './gallery.js?v=2';
-import { toggleHazard, placeHazard } from './hazard.js';
+import { hazardBox, hazardInfo } from './peligros.js?v=1';
 import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge, riverMapNote } from './tramo-info.js?v=23';
 import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=13';
 import { layersReset, getSettings, setSettings, fmtDist } from './settings.js?v=3';
@@ -802,7 +802,7 @@ function detailHtml(d) {
       <p class="subtitle">${esc(d.section)}</p>
       ${key.length ? `<dl class="keyline">${key.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
       ${d.kind === 'river' ? '<div data-flow-status></div>' : ''}
-      ${d.highlights ? `<button type="button" class="hz-btn" data-hazard aria-expanded="false" title="Rápidos, peligros y puntos de interés">⚠️ Rápidos y peligros</button>` : ''}
+      ${hazardBox(d, { compact: true })}
       ${d.page || d.gallery?.length || d.links?.blog ? `<p class="to-page-row">${d.page ? `<a class="btn primary to-page" href="${esc(d.page)}">${ICON.expand}Ficha completa</a>` : ''}${d.links?.blog ? ` <a class="btn blog-top${draft ? ' draft' : ''}" href="${esc(d.links.blog)}" target="_blank" rel="noopener" title="${draft ? 'Artículo en construcción' : 'Artículo en el blog'}">📖 Blog</a>` : ''}${d.gallery?.length && !SET.hide.galeria ? ` <button type="button" class="btn gallery-btn" data-mosaic>▦ Galería (${tramoPhotos(d).length})</button>` : ''}</p>` : ''}
       ${communityBar(d, { compact: true })}
       ${d.verified ? '' : '<p class="warn">Tramo pendiente de revisar por Packrafting.cat: datos orientativos.</p>'}
@@ -816,7 +816,7 @@ function detailHtml(d) {
         ${d.track ? `<p class="note">${d.track.source === 'gpx' ? 'La línea azul del mapa es el track GPS grabado durante el descenso.' : 'La línea azul del mapa sigue el cauce según OpenStreetMap; es orientativa.'}</p>` : ''}
       </section>
       ${d.description ? `<section class="block"><h3>Descripción</h3><p>${esc(d.description)}</p></section>` : ''}
-      ${d.highlights || d.points?.length ? `<section class="block"><h3>Rápidos y puntos de interés${keyPoints(d.points).length ? ` <small>${keyPoints(d.points).length}</small>` : ''}</h3>${d.highlights ? `<p>${esc(d.highlights)}</p>` : ''}${pointsListHtml(d.points, { more: d.page ? `<a href="${esc(d.page)}#puntos">Ver los ${d.points?.length} puntos con su PK →</a>` : '' })}</section>` : ''}
+      ${hazardInfo(d)?.level === 'info' || d.points?.length ? `<section class="block"><h3>Rápidos y puntos de interés${keyPoints(d.points).length ? ` <small>${keyPoints(d.points).length}</small>` : ''}</h3>${hazardInfo(d)?.level === 'info' ? `<p>${esc(d.highlights)}</p>` : ''}${pointsListHtml(d.points, { more: d.page ? `<a href="${esc(d.page)}#puntos">Ver los ${d.points?.length} puntos con su PK →</a>` : '' })}</section>` : ''}
       ${extraHtml(d)}
       ${flow}
       <section class="block card-descents" data-card-descents><div class="cd-top"><h3>Nuestros descensos <small></small></h3><button type="button" class="cd-link" data-add-descent>+ Añadir un descenso</button></div>
@@ -903,8 +903,6 @@ async function select(id, { fly = true, first = false } = {}) {
       refreshSelects();
       render({ fit: true });
     }));
-    placeHazard(body.querySelector('[data-hazard]'), body.querySelector('.detail-pad h2'));
-    body.querySelector('[data-hazard]')?.addEventListener('click', (e) => toggleHazard(e.currentTarget, { text: d.highlights, blog: d.links?.blog, draft: d.blogState === 'draft' }));
     body.querySelector('[data-mosaic]')?.addEventListener('click', () => openGallery(galleryItems(d), 0, { mosaic: true, albums: d.albums || [] }));
     body.querySelector('[data-copy]')?.addEventListener('click', async (e) => {
       const b = e.currentTarget;

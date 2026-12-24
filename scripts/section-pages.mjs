@@ -12,6 +12,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointRows, pk2, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, loopBadge, riverMapNote } from '../public/js/tramo-info.js';
 import { gradeClass } from '../public/js/config.js';
+import { hazardBox, hazardInfo, hazardLine } from '../public/js/peligros.js';
 import { embedHtml } from '../public/js/incrustado.js';
 import { riverMapUrl } from '../public/js/rivermap-enlace.js';
 import { loopToggleHtml } from '../public/js/track-draw.js';
@@ -88,6 +89,7 @@ export function creditsHtml(s) {
   const src = (id, fallback) => { const f = FUENTES.get(id); return f ? `<a href="/fuentes/#${esc(id)}">${esc(f.name)}</a>${lic(id)}` : esc(fallback || id); };
   if (s.rivermap) li.push(`<b>Datos del tramo:</b> <a href="${riverMapUrl(s.rivermap.id)}" target="_blank" rel="noopener">RiverMap</a>, con datos de Riverzone y Jonathan Riddell, con licencia <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>${s.rivermap.date ? ` · extracto del ${esc(s.rivermap.date)}` : ''}. <a href="/data/rivermap.json">Nuestro fichero derivado</a>, con la misma licencia.`);
   else if (s.dataSource === 'mayan-whitewater') li.push(`<b>Datos del tramo:</b> <a href="${esc(s.links?.mayanWhitewater || 'https://www.mayanwhitewater.com/')}" target="_blank" rel="noopener">Mayan Whitewater</a>, con permiso de su autor. Packrafting.cat aún no los ha comprobado en el río.`);
+  else if (s.dataSource === 'sup-embalses-rios') li.push('<b>Datos del tramo:</b> libro <a href="/libros/#sup-embalses-rios">SUP en embalses y ríos</a>, de Jesús Barrón. Pensados para tabla de SUP; Packrafting.cat aún no los ha comprobado en el río.');
   else li.push(`<b>Datos del tramo:</b> hoja de rutas de Packrafting.cat${s.author ? ` · ruta aportada por ${authorHtml(s.author)}` : ''}${s.reviewed ? ` · revisada por ${reviewedHtml(s.reviewed)}` : ''}.`);
   if (s.track) li.push(`<b>Trazado:</b> ${s.track.source === 'gpx' || s.links?.gpx ? `track GPS grabado en el descenso${s.links?.wikiloc ? ` (publicado en ${src('wikiloc', 'Wikiloc')})` : ''}` : `cauce de ${src('openstreetmap', 'OpenStreetMap')} © colaboradores de OpenStreetMap`}.`);
   if (s.points?.some((p) => p.src === 'gpx')) li.push('<b>Rápidos y puntos:</b> waypoints del track grabado; el PK lo calcula la guía sobre el trazado.');
@@ -141,7 +143,7 @@ function withMeta(head, { title, desc, url, image, noindex, extraHead = '' }) {
     // Sin fijar la versión de guia.css: si cambia en /guia/index.html, las fichas no deben quedarse sin estilos.
     .replace(/<link rel="stylesheet" href="\/css\/guia\.css(?:\?v=\d+)?">/, (m) => `${m}
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=22">
+  <link rel="stylesheet" href="/css/tramo.css?v=23">
   <link rel="stylesheet" href="/css/flow.css?v=4">
   <link rel="stylesheet" href="/css/engagement.css?v=1">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
     .replace('<body class="page-guide">', '<body class="page-guide page-tramo">');
@@ -228,7 +230,8 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
   };
   const vars = s.variants || [];
   const myMapsMid = (s.links?.myMaps || '').match(/[?&]mid=([\w-]+)/)?.[1];
-  const nav = [['#informacion', 'Información'], s.highlights && ['#peligros', '⚠️ Peligros'], ['#puntos', keyPoints(s.points).length ? `Rápidos y puntos (${keyPoints(s.points).length})` : 'Waypoints'], vars.length && ['#variantes', `↔ Variantes (${vars.length})`], ['#perfil', 'Perfil'], hasFlow && ['#caudal', 'Caudal'], ['#meteo', 'Meteo'],
+  const hz = hazardInfo(s);
+  const nav = [['#informacion', 'Información'], hz && ['#peligros', hz.level === 'info' ? 'Rápidos' : '⚠️ Peligros'], ['#puntos', keyPoints(s.points).length ? `Rápidos y puntos (${keyPoints(s.points).length})` : 'Waypoints'], vars.length && ['#variantes', `↔ Variantes (${vars.length})`], ['#perfil', 'Perfil'], hasFlow && ['#caudal', 'Caudal'], ['#meteo', 'Meteo'],
     (s.wikilocId || myMapsMid) && ['#mapas', 'Wikiloc y My Maps'], s.gallery?.length && ['#galeria', 'Galería'], ['#tracks', 'Tracks'], ['#descensos', 'Descensos'], s.videos?.length && ['#videos', 'Vídeos'], links && ['#enlaces', 'Enlaces'], siblings.length > 1 && ['#otros', 'Otros tramos'], ['#comunidad', 'Valoraciones'], s.spotify && ['#musica', '🎵 Música'], s.books?.length && ['#bibliografia', '📚 Bibliografía'], ['#creditos', 'Créditos'], ['#compartir', 'Compartir']].filter(Boolean);
   const endKm = s.track?.km || s.km;
   const wps = [
@@ -266,10 +269,10 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
           ${s.gallery?.length ? `<button type="button" class="btn gallery-btn" data-mosaic>▦ Galería (${s.gallery.length + (s.image && !s.gallery.includes(String(s.image).replace(/=[^/=]*$/, '')) ? 1 : 0)})</button>` : ''}
           ${s.links?.blog ? `<a class="btn ${draft ? 'draft' : ''}" href="${esc(s.links.blog)}" target="_blank" rel="noopener">📖 Artículo en el blog${draft ? ' <small>· en construcción</small>' : ''}</a>` : ''}
           <a class="btn" href="#compartir">Compartir</a>
-          ${s.highlights ? `<button type="button" class="btn hz-btn" data-hazard aria-expanded="false">⚠️ Rápidos y peligros</button>` : ''}
         </div>
         ${s.kind === 'river' ? '<div data-flow-status></div>' : ''}
       </header>
+      ${hazardBox(s)}
       <div id="cm-bar-slot"></div>
       ${s.verified ? '' : '<p class="warn">Tramo pendiente de revisar por Packrafting.cat: datos orientativos.</p>'}
       ${riverMapNote(s)}
@@ -314,7 +317,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
             </li>`).join('')}</ul>
           </section>` : ''}
           ${s.description ? `<section class="tr-block"><h2>Descripción</h2><p>${esc(s.description)}</p></section>` : ''}
-          ${s.highlights ? `<section id="peligros" class="tr-block tr-hazard"><h2>⚠️ Rápidos, peligros y puntos de interés</h2><p>${esc(s.highlights)}</p></section>` : ''}
+          ${hz?.level === 'info' ? `<section id="peligros" class="tr-block"><h2>Rápidos y puntos de interés</h2><p>${esc(s.highlights)}</p></section>` : ''}
           <section id="perfil" class="tr-block"><h2>Perfil altimétrico</h2>
             ${vars.some((v) => v.track) ? `<div class="tr-pvar" role="group" aria-label="Perfil de"><button type="button" class="chip" data-vprof="" aria-pressed="true">Este tramo</button>${vars.filter((v) => v.track).map((v) => `<button type="button" class="chip" data-vprof="${esc(v.id)}" aria-pressed="false">${esc(v.name)}</button>`).join('')}</div>` : ''}
             <div id="tr-profile" class="tr-profile"><p class="note">Calculando el perfil…</p></div>
@@ -401,7 +404,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
   </main>
   <script type="application/json" id="tramo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=36"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=37"></script>');
 }
 
 const mainBasin = (list) => {
@@ -532,7 +535,7 @@ function riverPage(name, list, t, site, days = []) {
     title: `${label} en packraft y kayak · The River Guide`,
     desc: `${list.length} tramo${list.length > 1 ? 's' : ''} del río ${name} (${countries.join(', ')}) ${nRm === list.length ? 'en The River Guide, con datos de RiverMap: dificultad, distancia y embarques.' : nRm ? 'en The River Guide, propios e importados de RiverMap: dificultad, distancia y embarques.' : 'documentados por Packrafting.cat: dificultad, distancia, embarques y crónicas.'}`,
     url, image: img ? ogImage(img, site) : `${site}/img/og-default.jpg`, noindex: !verified,
-    extraHead: '\n  <link rel="stylesheet" href="/css/rio.css?v=3">',
+    extraHead: '\n  <link rel="stylesheet" href="/css/rio.css?v=4">',
   }) + `
   <main class="tramo rio">
     <section class="hero-guide hero-index${h.cls}"${h.style}><div class="wrap">
@@ -608,7 +611,7 @@ export const tramoItems = (list, { hide = [], days } = {}) => list.map((x) => {
   const n = days?.get(x.id), where = [x.region, x.country].filter((v) => v && !hide.includes(v)).join(', ');
   const facts = [x.km && `<span class="tl-km">${fmtKm(x.km)} km</span>`, where && `<span>${esc(where)}</span>`, n && `<span>${n} descenso${n > 1 ? 's' : ''}</span>`, x.rating && `<span>★ ${x.rating}</span>`].filter(Boolean).join(' '); // el «·» lo pone rio.css
   const blog = x.blogState === 'published' ? ' <span class="bm pub">blog</span>' : x.blogState === 'draft' ? ' <span class="bm draft">en construcción</span>' : '';
-  return `<li><a href="${esc(x.page)}">${thumbImg(x)}<span class="tl"><b>${rmIcon(x)}${esc(x.section)}</b><small><i class="gb ${gradeClass(x)}">${esc(x.grade || '–')}</i> ${facts}${blog}</small></span></a></li>`;
+  return `<li><a href="${esc(x.page)}">${thumbImg(x)}<span class="tl"><b>${rmIcon(x)}${esc(x.section)}</b><small><i class="gb ${gradeClass(x)}">${esc(x.grade || '–')}</i> ${facts}${blog}</small>${hazardLine(x)}</span></a></li>`;
 }).join('');
 /** Título de un río en las páginas de cuenca, país y región, con el lugar común de sus tramos. */
 const riverHead = (tag, rl, hide) => {
@@ -658,7 +661,7 @@ function basinPage(name, list, t, site) {
     title: `${label}: rutas de packraft y kayak · The River Guide`,
     desc: `${list.length} tramo${list.length > 1 ? 's' : ''} en ${rivers.length} río${rivers.length > 1 ? 's' : ''} de la cuenca del ${name} (${countries.join(', ')}) documentados por Packrafting.cat${es ? `, con enlace a los datos en tiempo real del ${es.src}` : ''}.`,
     url, image: img ? ogImage(img, site) : `${site}/img/og-default.jpg`, noindex: !verified,
-    extraHead: '\n  <link rel="stylesheet" href="/css/rio.css?v=3">',
+    extraHead: '\n  <link rel="stylesheet" href="/css/rio.css?v=4">',
   }) + `
   <main class="tramo rio basin">
     <section class="hero-guide hero-index${h.cls}"${h.style}><div class="wrap">
@@ -812,7 +815,7 @@ function placePage(g, parent, t, site, extra = 0) {
     title: `Packraft y kayak en ${where}: ${plural(list.length, 'tramo', 'tramos')} · The River Guide`,
     desc: `${plural(list.length, 'tramo', 'tramos')} de ${plural(rivers.length, 'río', 'ríos')} en ${where}${gradeTxt} ${rm ? 'con datos de RiverMap: mapa, dificultad, distancia y embarques' : 'documentados por Packrafting.cat: mapa, dificultad, distancia, embarques, caudal y crónicas'}.`,
     url: `${site}${g.path}`, image: img ? ogImage(img, site) : `${site}/img/og-default.jpg`, noindex: !rm && !placeIndexable(g),
-    extraHead: '\n  <link rel="stylesheet" href="/css/rio.css?v=3">' + crumbsLd(crumbs, site),
+    extraHead: '\n  <link rel="stylesheet" href="/css/rio.css?v=4">' + crumbsLd(crumbs, site),
   }) + `
   <main class="tramo rio place">
     <section class="hero-guide hero-index${h.cls}"${h.style}><div class="wrap">
