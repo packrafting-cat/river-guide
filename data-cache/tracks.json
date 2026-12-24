@@ -76,7 +76,7 @@
   "status": "ok",
   "km": 8.82,
   "matched": true,
-  "at": "2026-12-24T09:03:21.399Z"
+  "at": "2026-12-24T09:17:05.500Z"
  },
  "alaknanda-ganges-dia-1-wet-ganges-expedition-india": {
   "key": "e03cf689bfed",
@@ -244,6 +244,13 @@
   "km": 31.41,
   "matched": false,
   "at": "2026-12-24T08:57:51.542Z"
+ },
+ "almandro-medio-3": {
+  "key": "f9166ae08eb1",
+  "status": "ok",
+  "km": 8.62,
+  "matched": false,
+  "at": "2026-12-24T09:26:15.664Z"
  },
  "almandro-oxolotan-tapijulapa-tacotalpa": {
   "key": "9306423fe92d",
@@ -680,6 +687,13 @@
   "error": "el recorrido va aguas arriba: embarque y desembarque pueden estar cambiados",
   "tries": 1,
   "at": "2026-12-24T08:58:30.282Z"
+ },
+ "chancala-cascada-welib-ha-chocolja": {
+  "key": "d638c323466e",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 1,
+  "at": "2026-12-24T09:29:04.393Z"
  },
  "cinca-congost-entremon": {
   "key": "5b65916b4237",
@@ -1939,7 +1953,14 @@
   "status": "fail",
   "error": "el desembarque está a 0.6 km del río",
   "tries": 1,
-  "at": "2026-12-24T09:12:15.001Z"
+  "at": "2026-12-24T09:24:16.906Z"
+ },
+ "jatate-valle-bajo-la-soledad-el-avellanal": {
+  "key": "0a86430199b1",
+  "status": "ok",
+  "km": 54.78,
+  "matched": true,
+  "at": "2026-12-24T08:58:24.651Z"
  },
  "jatate-valle-medio-alto": {
   "key": "13f51daf7925",
@@ -2551,6 +2572,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:18:30.211Z"
+ },
+ "moho-san-benito-poite-puente-jordan": {
+  "key": "fdfb2215c627",
+  "status": "ok",
+  "km": 18.41,
+  "matched": true,
+  "at": "2026-12-24T09:25:28.255Z"
  },
  "mopan-arenal-bullet-tree-falls": {
   "key": "b21c2798e93b",
@@ -3392,6 +3420,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:15:25.276Z"
  },
+ "shumulja-puente-agua-clara": {
+  "key": "d002b5416a42",
+  "status": "ok",
+  "km": 13.95,
+  "matched": false,
+  "at": "2026-12-24T09:24:22.781Z"
+ },
  "sibun-tramo-bajo-caves-branch-mar": {
   "key": "f790736c4147",
   "status": "ok",
@@ -3553,6 +3588,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:16:29.959Z"
  },
+ "south-stann-creek-cockscomb-basin-southern-highway": {
+  "key": "a3daf801d7f6",
+  "status": "ok",
+  "km": 13.07,
+  "matched": true,
+  "at": "2026-12-24T09:25:22.267Z"
+ },
  "supsa-t1-classic": {
   "key": "a26c34fcd68b",
   "status": "ok",
@@ -3560,6 +3602,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:18:55.891Z"
+ },
+ "swasey-monkey-alto-sal-si-puedes-red-bank": {
+  "key": "adcfc48bbb3a",
+  "status": "ok",
+  "km": 36.55,
+  "matched": false,
+  "at": "2026-12-24T09:25:16.224Z"
  },
  "tajo-tramo-de-las-gradas-alto-tajo": {
   "key": "132805ec5302",
@@ -3886,6 +3935,13 @@
   "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
   "tries": 9,
   "at": "2026-12-24T01:28:34.793Z"
+ },
+ "tzaconeja-entre-canones": {
+  "key": "1e35dd7dde09",
+  "status": "ok",
+  "km": 26.47,
+  "matched": true,
+  "at": "2026-12-24T09:24:28.681Z"
  },
  "tzaconeja-por-debajo-del-tramo-alto": {
   "key": "7527a3cd064f",

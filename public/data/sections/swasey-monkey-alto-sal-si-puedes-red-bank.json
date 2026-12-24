@@ -58,10 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/belize/swasey.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 36.55,
+    "matched": false
+  },
   "page": "/rios/swasey-monkey/alto-sal-si-puedes-red-bank/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 6.5,
+    "max": 9,
+    "text": "6,5–9 h",
+    "basis": "distancia y dificultad"
+  }
 }

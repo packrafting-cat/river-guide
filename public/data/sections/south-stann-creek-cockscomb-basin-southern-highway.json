@@ -58,15 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/belize/southstann.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 13.07,
+    "matched": true
+  },
   "page": "/rios/south-stann-creek/cockscomb-basin-southern-highway/",
   "engagement": null,
   "split": null,
   "profile": null,
   "durationEst": {
-    "min": 2,
-    "max": 3,
-    "text": "2–3 h",
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
     "basis": "distancia y dificultad"
   }
 }
