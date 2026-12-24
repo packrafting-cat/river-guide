@@ -103,7 +103,8 @@
         "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A172-cinca-lafortunada",
         "label": "A172 Cinca La fortunada"
       }
-    ]
+    ],
+    "rangeStation": "saih-ebro:A172"
   },
   "profileRef": null,
   "image": null,

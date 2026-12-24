@@ -115,7 +115,8 @@
         "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A062-veral-binies",
         "label": "A062 - Veral Bienés"
       }
-    ]
+    ],
+    "rangeStation": "saih-ebro:A062"
   },
   "profileRef": {
     "drop": 78,

@@ -118,6 +118,13 @@
   "source": "wikiloc",
   "at": "2026-12-22T21:27:09.878Z"
  },
+ "alberche-el-inefable": {
+  "key": "d02b89f75463",
+  "status": "ok",
+  "km": 2.63,
+  "matched": true,
+  "at": "2026-12-24T11:31:08.710Z"
+ },
  "alberche-navaluenga-embalse-de-el-burgillo": {
   "key": "ea338b2ace8c",
   "status": "ok",
@@ -617,6 +624,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:16:18.958Z"
  },
+ "caballeros-navalguijo-la-maquina": {
+  "key": "9256934547e4",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 1,
+  "at": "2026-12-24T11:35:40.473Z"
+ },
  "cabe-t1-alto-cabe": {
   "key": "598eb9376c21",
   "status": "ok",
@@ -655,6 +669,20 @@
   "km": 9.03,
   "matched": true,
   "at": "2026-12-21T18:06:42.954Z"
+ },
+ "cabriel-las-chorreras": {
+  "key": "c486638e5003",
+  "status": "ok",
+  "km": 0.97,
+  "matched": true,
+  "at": "2026-12-24T11:40:49.152Z"
+ },
+ "cabriel-las-juntas-enguidanos": {
+  "key": "df6ba0c93fdd",
+  "status": "ok",
+  "km": 4.4,
+  "matched": true,
+  "at": "2026-12-24T11:40:54.751Z"
  },
  "cabriel-salto-presa-despues-embalse-contreras-a-aldea-de-los-carceles": {
   "key": "aee4bddae814",
@@ -727,6 +755,13 @@
   "matched": true,
   "at": "2026-12-17T16:36:51.735Z"
  },
+ "castril-la-malena-puente-de-lezar": {
+  "key": "7498cd7ced3c",
+  "status": "ok",
+  "km": 5.43,
+  "matched": true,
+  "at": "2026-12-24T11:35:51.982Z"
+ },
  "caves-branch-caves-branch-lodge-centro-de-visitantes": {
   "key": "831c058322f8",
   "status": "ok",
@@ -792,6 +827,13 @@
   "km": 35.23,
   "matched": false,
   "at": "2026-12-24T10:20:51.065Z"
+ },
+ "cidacos-enciso-arnedillo": {
+  "key": "77474b3841a9",
+  "status": "ok",
+  "km": 10.51,
+  "matched": true,
+  "at": "2026-12-24T11:34:47.379Z"
  },
  "cinca-congost-entremon": {
   "key": "5b65916b4237",
@@ -1814,6 +1856,13 @@
   "matched": true,
   "at": "2026-12-23T22:33:23.621Z"
  },
+ "genil-el-tejar-palenciana": {
+  "key": "c6d17d3e46a3",
+  "status": "ok",
+  "km": 7.44,
+  "matched": true,
+  "at": "2026-12-24T11:37:28.998Z"
+ },
  "giffre-gorges-tines-sixt-fer-a-cheval-samoens": {
   "key": "789f43f71cba",
   "status": "ok",
@@ -1858,7 +1907,7 @@
   "status": "ok",
   "km": 6.55,
   "matched": false,
-  "at": "2026-12-24T11:22:27.885Z"
+  "at": "2026-12-24T11:41:00.380Z"
  },
  "guil-t1-de-abries-a-aiguilles": {
   "key": "c9192d4b7b2e",
@@ -2127,8 +2176,8 @@
   "key": "72cdf506ce0b",
   "status": "fail",
   "error": "el desembarque está a 0.6 km del río",
-  "tries": 1,
-  "at": "2026-12-24T09:24:16.906Z"
+  "tries": 2,
+  "at": "2026-12-24T11:35:46.169Z"
  },
  "jatate-cabecera-puente-petulton-balneario-jatate": {
   "key": "3cc3e1b65b4d",
@@ -3907,6 +3956,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:15:45.085Z"
  },
+ "solana-minicentral-zaburdon-puente-n-110": {
+  "key": "7f5dfe4f5c7d",
+  "status": "ok",
+  "km": 6.09,
+  "matched": true,
+  "at": "2026-12-24T11:35:34.743Z"
+ },
  "sor-t0-rego-de-santar": {
   "key": "0c9ea7a2136e",
   "status": "fail",
@@ -4275,6 +4331,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:17:09.878Z"
  },
+ "tormes-el-barco-de-avila-puente-congosto": {
+  "key": "6da9a985d669",
+  "status": "ok",
+  "km": 17.57,
+  "matched": true,
+  "at": "2026-12-24T11:40:43.744Z"
+ },
  "trent-slalom-park": {
   "key": "42a29a0200f3",
   "status": "ok",
@@ -4282,6 +4345,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:15:03.072Z"
+ },
+ "trevelez-cortijo-del-rascal-busquistar": {
+  "key": "7ca4666eab06",
+  "status": "ok",
+  "km": 4.33,
+  "matched": true,
+  "at": "2026-12-24T11:37:34.708Z"
  },
  "tryweryn-lower-tryweryn-from-national-whitewater-center-to-bala": {
   "key": "bb4ee7aaf9b8",

@@ -1,0 +1,87 @@
+{
+  "id": "trevelez-cortijo-del-rascal-busquistar",
+  "river": "Trevélez",
+  "section": "Cortijo del Rascal – Busquístar",
+  "country": "España",
+  "region": "Andalucía",
+  "area": null,
+  "basin": "Cuencas Mediterráneas Andaluzas",
+  "basinChain": "Guadalfeo › Trevélez",
+  "putIn": "Cortijo del Rascal; bajada a pie de 100 m de desnivel",
+  "takeOut": "Puente de la Colada de Busquístar, orilla derecha",
+  "start": [
+    36.95968,
+    -3.27233
+  ],
+  "end": [
+    36.93235,
+    -3.29005
+  ],
+  "km": 4.1,
+  "duration": "4–5 h",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 271, p. 403",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
+    }
+  ],
+  "grade": "IV (5)",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "dataSource": "al-sur-del-pirineo",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Paso de 5 con fuerte desnivel, donde se atascan troncos. Otro paso con recepción en roca. Cuenta con porteos. Garganta muy cerrada: salir en caso de apuro puede ser muy complicado.",
+  "description": "Garganta de la Alpujarra tan estrecha que a ratos se rema en penumbra. Pequeños saltos entre bloques, uno detrás de otro, y una salida que también cuenta: 120 m de subida hasta Busquístar. Solo para expertos, en mayo y junio. Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de un libro de 2013: antes de ir, comprueba si está permitido navegar y cómo está el río.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1035
+  },
+  "flow": {
+    "gauge": "Escala del puente de Trevélez: 0,40–0,45 m; desde 0,30 m",
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": {
+    "km": 4.33,
+    "matched": true
+  },
+  "page": "/rios/trevelez/cortijo-del-rascal-busquistar/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

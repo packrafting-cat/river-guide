@@ -97,13 +97,22 @@
     "stations": [
       {
         "src": "saih-ebro",
+        "id": "A258",
+        "api": false,
+        "name": "SAIH Ebro",
+        "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A258",
+        "label": "Ésera en Campo"
+      },
+      {
+        "src": "saih-ebro",
         "id": "A145",
         "api": false,
         "name": "SAIH Ebro",
         "url": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A145",
         "label": "SAIH Eriste"
       }
-    ]
+    ],
+    "rangeStation": "saih-ebro:A258"
   },
   "profileRef": null,
   "image": null,

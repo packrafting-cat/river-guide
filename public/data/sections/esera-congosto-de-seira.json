@@ -73,14 +73,6 @@
     "units": "m³/s",
     "ranges": [
       {
-        "src": "Rivermap",
-        "on": "q",
-        "min": 3,
-        "gmin": 5,
-        "gmax": 15,
-        "max": 25
-      },
-      {
         "src": "whitewater.guide",
         "on": "q",
         "min": 10,

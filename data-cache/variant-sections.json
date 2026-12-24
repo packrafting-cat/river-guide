@@ -687,13 +687,22 @@
       "stations": [
         {
           "src": "saih-ebro",
+          "id": "A102",
+          "api": false,
+          "name": "SAIH Ebro",
+          "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A102",
+          "label": "Noguera Pallaresa en Collegats"
+        },
+        {
+          "src": "saih-ebro",
           "id": "A252",
           "api": false,
           "name": "SAIH Ebro",
           "url": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A252",
           "label": "A252 Escaló"
         }
-      ]
+      ],
+      "rangeStation": "saih-ebro:A102"
     },
     "profileRef": {
       "drop": 72.1,
@@ -997,13 +1006,22 @@
       "stations": [
         {
           "src": "saih-ebro",
+          "id": "A102",
+          "api": false,
+          "name": "SAIH Ebro",
+          "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A102",
+          "label": "Noguera Pallaresa en Collegats"
+        },
+        {
+          "src": "saih-ebro",
           "id": "A252",
           "api": false,
           "name": "SAIH Ebro",
           "url": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A252",
           "label": "A252 Escaló"
         }
-      ]
+      ],
+      "rangeStation": "saih-ebro:A102"
     },
     "profileRef": {
       "drop": 107,
@@ -1199,13 +1217,22 @@
       "stations": [
         {
           "src": "saih-ebro",
+          "id": "A102",
+          "api": false,
+          "name": "SAIH Ebro",
+          "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A102",
+          "label": "Noguera Pallaresa en Collegats"
+        },
+        {
+          "src": "saih-ebro",
           "id": "A252",
           "api": false,
           "name": "SAIH Ebro",
           "url": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A252",
           "label": "A252 Escaló"
         }
-      ]
+      ],
+      "rangeStation": "saih-ebro:A102"
     },
     "profileRef": {
       "drop": 72.1,
@@ -1409,13 +1436,22 @@
       "stations": [
         {
           "src": "saih-ebro",
+          "id": "A102",
+          "api": false,
+          "name": "SAIH Ebro",
+          "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A102",
+          "label": "Noguera Pallaresa en Collegats"
+        },
+        {
+          "src": "saih-ebro",
           "id": "A252",
           "api": false,
           "name": "SAIH Ebro",
           "url": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A252",
           "label": "A252 Escaló"
         }
-      ]
+      ],
+      "rangeStation": "saih-ebro:A102"
     },
     "profileRef": {
       "drop": 72.1,

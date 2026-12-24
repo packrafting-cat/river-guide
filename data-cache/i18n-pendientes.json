@@ -1,10 +1,10 @@
 {
- "pages": 4697,
- "missing": 3483,
+ "pages": 4746,
+ "missing": 3495,
  "list": [
   {
    "t": "Menú",
-   "pages": 3967,
+   "pages": 3998,
    "langs": [
     "en",
     "ca",
@@ -26,7 +26,7 @@
   },
   {
    "t": "Lat / Lon",
-   "pages": 2445,
+   "pages": 2463,
    "langs": [
     "en",
     "ca",
@@ -37,7 +37,7 @@
   },
   {
    "t": "/fuentes/",
-   "pages": 2445,
+   "pages": 2463,
    "langs": [
     "en",
     "ca",
@@ -125,7 +125,7 @@
   },
   {
    "t": "Estado de navegación según el medidor propio y su rango. Las referencias orientativas solo muestran lecturas, sin valorar la navegación.",
-   "pages": 1071,
+   "pages": 1075,
    "langs": [
     "en",
     "ca",
@@ -180,7 +180,7 @@
   },
   {
    "t": "ISBN",
-   "pages": 295,
+   "pages": 298,
    "langs": [
     "en",
     "ca",
@@ -322,8 +322,19 @@
    "example": "/rios/ayasse/cascate-serquere-hone-rm626/"
   },
   {
+   "t": "libro",
+   "pages": 69,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alagon/camping-francia-cabaloria/"
+  },
+  {
    "t": "Rutas SUP en embalses y ríos",
-   "pages": 62,
+   "pages": 65,
    "langs": [
     "en",
     "ca",
@@ -334,7 +345,7 @@
   },
   {
    "t": "Guía de SUP en los embalses y ríos de la cuenca del Tajo, con coordenadas, dificultad, caudal y accesos de cada sector. 684 páginas.",
-   "pages": 62,
+   "pages": 65,
    "langs": [
     "en",
     "ca",
@@ -345,7 +356,7 @@
   },
   {
    "t": "Autoedición",
-   "pages": 61,
+   "pages": 64,
    "langs": [
     "en",
     "ca",
@@ -377,17 +388,6 @@
    "example": "/companeros/carlos-izquierdo/"
   },
   {
-   "t": "libro",
-   "pages": 52,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alagon/camping-francia-cabaloria/"
-  },
-  {
    "t": "Miguel Ángel Hernandez",
    "pages": 42,
    "langs": [
@@ -408,17 +408,6 @@
     "it"
    ],
    "example": "/companeros/angel-benedito/"
-  },
-  {
-   "t": "La vida es silbar",
-   "pages": 40,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/ahansal/ahansal-integral/"
   },
   {
    "t": "Vanessa Boldú",
@@ -487,6 +476,17 @@
    "example": "/companeros/borja-ramos/"
   },
   {
+   "t": "Al sur del Pirineo",
+   "pages": 33,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/libros/"
+  },
+  {
    "t": "Standardstrecke",
    "pages": 33,
    "langs": [
@@ -496,6 +496,17 @@
     "it"
    ],
    "example": "/rios/defereggenbach-schwarzach/"
+  },
+  {
+   "t": "Fernando Alonso y Mario Calvo",
+   "pages": 32,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alagon/camping-francia-cabaloria/"
   },
   {
    "t": "III+",
@@ -529,6 +540,17 @@
     "it"
    ],
    "example": "/companeros/oscar-perez/"
+  },
+  {
+   "t": "La vida es silbar",
+   "pages": 30,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/ahansal/ahansal-integral/"
   },
   {
    "t": "Curro González",
@@ -806,6 +828,17 @@
    "example": "/companeros/sam/"
   },
   {
+   "t": "(2013). Packrafting.cat aún no los ha comprobado en el río.",
+   "pages": 17,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/alberche/venta-rasquilla-puente-de-navalosa/"
+  },
+  {
    "t": "Oberer",
    "pages": 17,
    "langs": [
@@ -1081,17 +1114,6 @@
    "example": "/cuencas/loira/"
   },
   {
-   "t": "Al sur del Pirineo",
-   "pages": 15,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/libros/"
-  },
-  {
    "t": "GRECO · Kanuführer Band 2: Griechenland und Türkei / Wild Rivers of Greece and Turkey",
    "pages": 15,
    "langs": [
@@ -1180,7 +1202,7 @@
    "example": "/rios/acheront/aqueronte-springs/"
   },
   {
-   "t": "Fernando Alonso y Mario Calvo",
+   "t": "Sobreescalada",
    "pages": 14,
    "langs": [
     "en",
@@ -1188,7 +1210,7 @@
     "fr",
     "it"
    ],
-   "example": "/rios/alagon/camping-francia-cabaloria/"
+   "example": "/rios/alberche/burgohondo-navaluenga/"
   },
   {
    "t": "AVP Sava (Bosnia)",
@@ -2709,6 +2731,17 @@
    "example": "/cuencas/danubio/"
   },
   {
+   "t": "Jucar › Cabriel",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/cuencas/jucar/"
+  },
+  {
    "t": "Ródano › Durance › Verdon",
    "pages": 8,
    "langs": [
@@ -3271,28 +3304,6 @@
   },
   {
    "t": "Obere (Sölden - Bruggen)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
-  },
-  {
-   "t": "Bruggen - Astlehn",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
-  },
-  {
-   "t": "Mittlere (Au - Köfelser Brücke)",
    "pages": 8,
    "langs": [
     "en",

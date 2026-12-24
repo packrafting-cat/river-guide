@@ -1,0 +1,87 @@
+{
+  "id": "genil-el-tejar-palenciana",
+  "river": "Genil",
+  "section": "El Tejar – Palenciana",
+  "country": "España",
+  "region": "Andalucía",
+  "area": null,
+  "basin": "Guadalquivir",
+  "basinChain": "Guadalquivir › Genil",
+  "putIn": "Área recreativa de El Tejar",
+  "takeOut": "La Barca de Palenciana, orilla izquierda",
+  "start": [
+    37.24109,
+    -4.53705
+  ],
+  "end": [
+    37.25494,
+    -4.57813
+  ],
+  "km": 7.3,
+  "duration": "1 h",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 265, p. 397",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
+    }
+  ],
+  "grade": "II (3)",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "al-sur-del-pirineo",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Azud de hormigón abandonado en el desembarque, con un rebufo que retiene mucho: sal antes, por la izquierda. Un par de pasos con corriente contra roca.",
+  "description": "Aguas bravas de verano y con volumen: olas y rulos espaciados que aprovechan las sueltas de Iznájar. Tramo rápido, de una hora, para días de calor. De finales de primavera a septiembre. Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de un libro de 2013: antes de ir, comprueba si está permitido navegar y cómo está el río.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1029
+  },
+  "flow": {
+    "gauge": "Salida del embalse de Iznájar (E48): sueltas de unos 30 m³/s",
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": {
+    "km": 7.44,
+    "matched": true
+  },
+  "page": "/rios/genil/el-tejar-palenciana/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

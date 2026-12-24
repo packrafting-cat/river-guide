@@ -1,0 +1,94 @@
+{
+  "id": "piqueras-presa-de-pajares-cruce-de-villoslada",
+  "river": "Piqueras",
+  "section": "Presa de Pajares – cruce de Villoslada",
+  "country": "España",
+  "region": "La Rioja",
+  "area": null,
+  "basin": "Ebro",
+  "basinChain": "Ebro › Iregua › Piqueras",
+  "putIn": "Praderas bajo la presa de Pajares",
+  "takeOut": "Puente del cruce a Villoslada de Cameros",
+  "start": [
+    42.09085,
+    -2.61322
+  ],
+  "end": [
+    42.12425,
+    -2.65159
+  ],
+  "km": 6.3,
+  "duration": "2 h 30 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 104, p. 215",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
+    }
+  ],
+  "grade": "IV (5)",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "dataSource": "al-sur-del-pirineo",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Salto de 1,5 m seguido de La Rampa: para en la poza, a la derecha, y reconoce. Las Fuentes, paso de 5 (42.11739, -2.64416): para al ver el muro de piedra de la carretera. Ramas atravesadas y maleza.",
+  "description": "Un clásico: estrecho, con pendiente y siempre maniobrando entre bolos. Arranca en III para calentar, aprieta en La Rampa y Las Fuentes, y termina en el «kilómetro lanzado». En julio y agosto, con 6–8 m³/s. Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de un libro de 2013: antes de ir, comprueba si está permitido navegar y cómo está el río.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 927
+  },
+  "flow": {
+    "gauge": "Aforo de Pajares",
+    "gaugeUrl": null,
+    "min": "3,5",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "Al sur del Pirineo",
+        "on": "q",
+        "min": 3.5,
+        "gmin": 6,
+        "gmax": 8,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": null,
+  "page": "/rios/piqueras/presa-de-pajares-cruce-de-villoslada/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

@@ -1,0 +1,87 @@
+{
+  "id": "cabriel-las-chorreras",
+  "river": "Cabriel",
+  "section": "Las Chorreras",
+  "country": "España",
+  "region": "Castilla-La Mancha",
+  "area": null,
+  "basin": "Júcar",
+  "basinChain": "Jucar › Cabriel",
+  "putIn": "Presa de Villora",
+  "takeOut": "Chorreras bajas",
+  "start": [
+    39.71242,
+    -1.61733
+  ],
+  "end": [
+    39.70473,
+    -1.61812
+  ],
+  "km": 0.85,
+  "duration": "2 h",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 224, p. 355",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
+    }
+  ],
+  "grade": "V (X)",
+  "gmin": 5,
+  "gmax": 5,
+  "category": null,
+  "dataSource": "al-sur-del-pirineo",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "⚠️ Espacio protegido: comprueba si se puede navegar. Infranqueable: salto de 4 m con caída sobre roca. Gran sifón a la derecha tras el primer salto. Rampa de 7 m con entrada delicada. Rampa con rebufo y sifón en la base, a la izquierda. Más abajo, ramas: no se puede seguir.",
+  "description": "Menos de un kilómetro y 80 m de desnivel por una barrera de toba: saltos, rampas y toboganes. Casi nunca lleva agua, solo con el vaciado del embalse o en crecidas, y se puede mirar entero desde una senda por la derecha. Solo para expertos. Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de un libro de 2013: antes de ir, comprueba si está permitido navegar y cómo está el río.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1053
+  },
+  "flow": {
+    "gauge": "Sin aforo: unos 6 m³/s en las sueltas",
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": {
+    "km": 0.97,
+    "matched": true
+  },
+  "page": "/rios/cabriel/las-chorreras/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

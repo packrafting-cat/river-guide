@@ -1,0 +1,97 @@
+{
+  "id": "cidacos-enciso-arnedillo",
+  "river": "Cidacos",
+  "section": "Enciso – Arnedillo",
+  "country": "España",
+  "region": "La Rioja",
+  "area": null,
+  "basin": "Ebro",
+  "basinChain": "Ebro › Cidacos",
+  "putIn": "Explanada junto al puente de Enciso",
+  "takeOut": "Pozas termales de Arnedillo",
+  "start": [
+    42.14738,
+    -2.27059
+  ],
+  "end": [
+    42.20833,
+    -2.24044
+  ],
+  "km": 9.9,
+  "duration": "2 h 30 min",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 107, p. 219",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
+    }
+  ],
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "al-sur-del-pirineo",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Dos presas con posible rebufo y troncos acumulados. Árboles atravesados con aguas altas.",
+  "description": "Casi 10 km de II+ sin complicaciones, salvo las dos presas, y con premio: se desembarca en las pozas termales de Arnedillo. De diciembre a abril, tras lluvias fuertes, mejor desde 8 m³/s; con unos 20 sube un grado. Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de un libro de 2013: antes de ir, comprueba si está permitido navegar y cómo está el río.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 930
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "4",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "Al sur del Pirineo",
+        "on": "q",
+        "min": 4,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": {
+    "km": 10.51,
+    "matched": true
+  },
+  "page": "/rios/cidacos/enciso-arnedillo/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}
