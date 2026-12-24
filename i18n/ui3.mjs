@@ -1769,4 +1769,6 @@ export default [
   ["sube", "rising", "puja", "en hausse", "in aumento"],
   ["baja", "falling", "baixa", "en baisse", "in calo"],
   ["estable", "steady", "estable", "stable", "stabile"],
+  ["No se han podido cargar las cifras.", "The figures could not be loaded.", "No s'han pogut carregar les xifres.", "Impossible de charger les chiffres.", "Impossibile caricare i dati."],
+  ["Reintentar", "Try again", "Torna-ho a provar", "Réessayer", "Riprova"],
 ];
