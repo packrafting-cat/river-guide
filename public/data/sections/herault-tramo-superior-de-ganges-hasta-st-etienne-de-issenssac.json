@@ -179,6 +179,16 @@
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
+  "chronicles": [
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2016/05/vacaciones-en-kayak-con-la-familia-rio_10.html",
+      "title": "Vacaciones en kayak con la familia. Río Herault",
+      "y": 2016
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/herault-riviere-kayak-packraft",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packrafting-rio-herault-ganges-saint-ettiene-issensac-180564657",

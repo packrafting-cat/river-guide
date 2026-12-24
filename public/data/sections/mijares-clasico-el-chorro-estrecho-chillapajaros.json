@@ -107,6 +107,24 @@
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
+  "chronicles": [
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2023/11/montanejos-1-de-noviembre-ultimo-dia-de.html",
+      "title": "Montanejos. 1 de noviembre, último día de la temporada",
+      "y": 2023
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2021/12/montanejos-35-m3s.html",
+      "title": "Montanejos a 3,5 m³/s",
+      "y": 2021
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-mijares-tramo-clasico-kayak-hinchable-en-el-fabuloso-tramo-cercano-a-montanejos-del-ro-mijares-estrecho-de-chillapajaros-y-el-chorro",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-mijares-tramo-clasico-el-chorro-al-estrecho-de-chillapajaros-180611495?_gl=1*10zocq5*_gcl_au*MTk5ODQ5NjkyNy4xNzE3ODU4ODI5*_ga*MTMzNTMwNTQ0NC4xNjU2NTM0Mjg0*_ga_3L0VBYJNY2*MTcyMzQ1NTI5NS40LjEuMTcyMzQ1Njc1MC41MC4xLjkxNjI4MjA2OQ..",

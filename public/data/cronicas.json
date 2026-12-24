@@ -1,0 +1,301 @@
+{
+  "authors": [
+    {
+      "id": "carlos-izquierdo",
+      "blog": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/"
+    },
+    {
+      "id": "curro",
+      "blog": "Sobreescalada",
+      "url": "https://sobreescalada.com/"
+    }
+  ],
+  "items": [
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2025/03/rambla-de-la-viuda-nuestro-wadi.html",
+      "title": "Rambla de la Viuda, nuestro wadi",
+      "y": 2025,
+      "secs": [
+        "rambla-de-la-viuda-t1-tramo-del-puente-de-la-viuda-en-la-barona-a-mas-de-flores-"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2024/04/marruecos-en-packraft-rios-ahansal-y.html",
+      "title": "Marruecos en packraft. Ríos Ahansal y Melloul",
+      "y": 2024,
+      "secs": [
+        "ahansal-ahansal-integral",
+        "ahansal-gite-catedral-tilloguite-rapidos-ahansal-rio-dunachale",
+        "ahansal-gite-catedral-tilloguite",
+        "ahansal-tiloguite-gorgas",
+        "ahansal-tramo-1-zahouit-ahansal-gite-catedrale",
+        "melloul-puente-de-hierro-catedral",
+        "melloul-puente-hierro-ahansal-dunachale-tilouguite"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2024/07/packraft-en-el-rio-tara-montenegro.html",
+      "title": "Packraft en el río Tara (Montenegro)",
+      "y": 2024,
+      "secs": [
+        "tara-t2-desde-la-caseta-de-venta-de-tickets-del-parque-nacional-hasta-el-fin-de-",
+        "tara-t3-desde-el-punto-de-final-del-parque-nacional-hasta-el-puente-de-la-fronte",
+        "tara-tara-integral"
+      ]
+    },
+    {
+      "a": "curro",
+      "n": "Curro",
+      "b": "Sobreescalada",
+      "url": "https://sobreescalada.com/2024/07/12/packrafting-tara-river-montenegro-el-canon-mas-largo-de-europa/",
+      "title": "Packrafting Tara river, Montenegro. El cañón más largo de Europa",
+      "y": 2024,
+      "secs": [
+        "tara-t1-desde-el-fin-de-la-senda-del-camping-hasta-la-caseta-de-venta-de-tickets"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2023/07/soca-river-en-packraft.html",
+      "title": "Soča river en packraft",
+      "y": 2023,
+      "secs": [
+        "koritnica-t1-fort-kluze-to-soca",
+        "soca-t0-upper-soca-gorge",
+        "soca-t1-camping-liza-koritnica-sprenica-1",
+        "soca-t2-sprenica-1-tronovo-1",
+        "soca-t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom",
+        "soca-t6-kobarid-tolmin"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2023/11/montanejos-1-de-noviembre-ultimo-dia-de.html",
+      "title": "Montanejos. 1 de noviembre, último día de la temporada",
+      "y": 2023,
+      "secs": [
+        "mijares-clasico-el-chorro-estrecho-chillapajaros"
+      ]
+    },
+    {
+      "a": "curro",
+      "n": "Curro",
+      "b": "Sobreescalada",
+      "url": "https://sobreescalada.com/2023/07/10/packraft-en-el-rio-soca-eslovenia/",
+      "title": "Packraft en el río Soca, Eslovenia",
+      "y": 2023,
+      "secs": [
+        "koritnica-t1-fort-kluze-to-soca",
+        "soca-t0-upper-soca-bunkerji-koritnica",
+        "soca-t0-upper-soca-gorge",
+        "soca-t2-sprenica-1-tronovo-1",
+        "soca-t3-slalom-section-tronovo1-tronov2",
+        "soca-t5-otona-section-otona-puente-napoleon"
+      ]
+    },
+    {
+      "a": "curro",
+      "n": "Curro",
+      "b": "Sobreescalada",
+      "url": "https://sobreescalada.com/2023/08/20/packraft-en-el-rio-mijares-tramo-clasico-y-de-caballos-a-cola-de-embalse/",
+      "title": "Packraft en el río Mijares: tramo clásico y de Caballos a cola de embalse",
+      "y": 2023,
+      "secs": [
+        "mijares-escalada-y-excursiones-por-el-mijares-montanejos"
+      ]
+    },
+    {
+      "a": "curro",
+      "n": "Curro",
+      "b": "Sobreescalada",
+      "url": "https://sobreescalada.com/2023/10/22/packraft-en-el-rio-alberche-tramo-clasico/",
+      "title": "Packraft en el río Alberche, tramo clásico",
+      "y": 2023,
+      "secs": [
+        "alberche-t3-puentearco-a-puentenueva-burgohondo-iii-3"
+      ]
+    },
+    {
+      "a": "curro",
+      "n": "Curro",
+      "b": "Sobreescalada",
+      "url": "https://sobreescalada.com/2023/11/22/foz-de-lumbier-packraft-en-el-rio-irati/",
+      "title": "Foz de Lumbier, packraft en el río Irati",
+      "y": 2023,
+      "secs": [
+        "irati-foz-de-lumbier"
+      ]
+    },
+    {
+      "a": "curro",
+      "n": "Curro",
+      "b": "Sobreescalada",
+      "url": "https://sobreescalada.com/2023/11/30/packraft-en-el-rio-nive-errobi-francia/",
+      "title": "Packraft en el río Nive/Errobi, Francia",
+      "y": 2023,
+      "secs": [
+        "nive-irrobi-puente-de-noblia-paso-de-roland-campo-eslalom-itxassou",
+        "nive-irrobi-st-jean-pied-de-port-a-puente-de-noblia",
+        "nive-irrobi-stade-d-eaux-vives-itxassou"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2022/03/flash-flood-en-la-rambla-de-la-viuda.html",
+      "title": "Flash-flood en la Rambla de la Viuda",
+      "y": 2022,
+      "secs": [
+        "rambla-de-la-viuda-t1-tramo-del-puente-de-la-viuda-en-la-barona-a-mas-de-flores-"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2021/12/montanejos-35-m3s.html",
+      "title": "Montanejos a 3,5 m³/s",
+      "y": 2021,
+      "secs": [
+        "mijares-clasico-el-chorro-estrecho-chillapajaros"
+      ]
+    },
+    {
+      "a": "curro",
+      "n": "Curro",
+      "b": "Sobreescalada",
+      "url": "https://sobreescalada.com/2021/03/02/packraft-en-el-alberche-de-picadas-al-limite-provincial/",
+      "title": "Packraft en el Alberche, de Picadas al límite provincial",
+      "y": 2021,
+      "secs": [
+        "alberche-burgohondo-navaluenga"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2019/07/rio-ardeche-2-dias-de-lo-mejor-y-lo-peor.html",
+      "title": "Río Ardèche. 2 días de lo mejor y lo peor",
+      "y": 2019,
+      "secs": [
+        "ardeche-clasico-gorgas-ardeche"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2019/09/rio-cabriel.html",
+      "title": "Río Cabriel",
+      "y": 2019,
+      "secs": [
+        "cabriel-contreras-presa-de-miralsol-a-puente-de-vadocanas",
+        "cabriel-salto-presa-despues-embalse-contreras-a-aldea-de-los-carceles"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2017/01/aguas-bravas-en-el-rio-mijares-tramo.html",
+      "title": "Aguas bravas en el río Mijares. Tramo Casa Bolea - Pantano Puebla de Arenoso (13 km)",
+      "y": 2017,
+      "secs": [
+        "mijares-escalada-y-excursiones-por-el-mijares-montanejos"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2017/06/noguera-pallaresa-tramo-llavorsi-sort.html",
+      "title": "Noguera Pallaresa, tramo Llavorsí - Sort",
+      "y": 2017,
+      "secs": [
+        "noguera-pallaresa-clasico-de-llavorsi-a-sort",
+        "noguera-pallaresa-sort-collegats"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2016/05/vacaciones-en-kayak-con-la-familia-rio_10.html",
+      "title": "Vacaciones en kayak con la familia. Río Herault",
+      "y": 2016,
+      "secs": [
+        "herault-tramo-superior-de-ganges-hasta-st-etienne-de-issenssac"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2016/07/hoces-del-rio-cabriel.html",
+      "title": "Hoces del río Cabriel",
+      "y": 2016,
+      "secs": [
+        "cabriel-aldea-de-los-carceles-al-parking-del-tete"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2016/12/aguas-bravas-en-el-rio-mijares.html",
+      "title": "Aguas bravas en el río Mijares. Invernalia",
+      "y": 2016,
+      "secs": [
+        "mijares-invernalia"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2015/03/rambla-de-la-viuda-en-kayak-tramo-la.html",
+      "title": "Rambla de la Viuda en kayak. Tramo La Barona - Mas de Flors",
+      "y": 2015,
+      "secs": [
+        "rambla-de-la-viuda-t1-tramo-del-puente-de-la-viuda-en-la-barona-a-mas-de-flores-"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2014/07/lardeche-en-kayak.html",
+      "title": "L'Ardèche en kayak",
+      "y": 2014,
+      "secs": [
+        "ardeche-clasico-gorgas-ardeche"
+      ]
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/search?q=mijares",
+      "q": "mijares",
+      "secs": [
+        "mijares-tramo-de-monzona-a-campos-arenoso-embalse"
+      ]
+    }
+  ]
+}

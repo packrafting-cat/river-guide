@@ -126,6 +126,24 @@
       "title": "Youtube packraft Explorers"
     }
   ],
+  "chronicles": [
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2023/07/soca-river-en-packraft.html",
+      "title": "Soča river en packraft",
+      "y": 2023
+    },
+    {
+      "a": "curro",
+      "n": "Curro",
+      "b": "Sobreescalada",
+      "url": "https://sobreescalada.com/2023/07/10/packraft-en-el-rio-soca-eslovenia/",
+      "title": "Packraft en el río Soca, Eslovenia",
+      "y": 2023
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packrafting-rio-koritnica-valle-del-soca-bovec-triglav-national-park",
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packrafting-koritnica-afluente-del-soca-178505718",

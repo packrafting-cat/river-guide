@@ -165,6 +165,24 @@
       "title": "Packraft río Ardèche"
     }
   ],
+  "chronicles": [
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2019/07/rio-ardeche-2-dias-de-lo-mejor-y-lo-peor.html",
+      "title": "Río Ardèche. 2 días de lo mejor y lo peor",
+      "y": 2019
+    },
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2014/07/lardeche-en-kayak.html",
+      "title": "L'Ardèche en kayak",
+      "y": 2014
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/kayak-packraft-en-gorgas-rio-ardeche-free",
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-ardeche-integral-vallon-pont-darc-aigueze-177910642",

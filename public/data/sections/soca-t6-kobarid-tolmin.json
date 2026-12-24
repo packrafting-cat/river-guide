@@ -102,6 +102,16 @@
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
+  "chronicles": [
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2023/07/soca-river-en-packraft.html",
+      "title": "Soča river en packraft",
+      "y": 2023
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/rio-soca-packraft-calma-chicha-de-kobarid-a-tolmin",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-soca-river-kobarid-tolmin-180821724",

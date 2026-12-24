@@ -96,6 +96,16 @@
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
+  "chronicles": [
+    {
+      "a": "carlos-izquierdo",
+      "n": "Carlos Izquierdo",
+      "b": "La vida es silbar",
+      "url": "https://lavidaessilbar.blogspot.com/2016/12/aguas-bravas-en-el-rio-mijares.html",
+      "title": "Aguas bravas en el río Mijares. Invernalia",
+      "y": 2016
+    }
+  ],
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-ro-mijares-tramo-invernalia",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-riu-millars-mijares-tramo-invernalia-121567909",
