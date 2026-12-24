@@ -5,6 +5,7 @@
  * La vista principal sigue siendo el mapa con la ficha lateral (/?t=<id>); desde una se pasa
  * a la otra con un botón. Los tramos sin verificar (Map ≠ 1) tienen página, pero «noindex».
  */
+import { compareSections } from './river-order.mjs';
 import { descentInfoHtml } from './descent-info.mjs';
 import { readFile, readdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -424,7 +425,8 @@ function riverPage(name, list, t, site, days = []) {
   const url = `${site}/rios/${r}/`;
   const countries = [...new Set(list.flatMap((s) => countryList(s.country, s.countries)))];
   const km = list.reduce((a, s) => a + (s.km || 0), 0);
-  const img = list.find((s) => s.image && s.verified) || list.find((s) => s.image);
+  const named = [...list].sort((x, y) => coll.compare(x.section || '', y.section || '')); // la portada no depende del orden de los tramos
+  const img = named.find((s) => s.image && s.verified) || named.find((s) => s.image);
   const verified = list.some((s) => s.verified);
   const bn = mainBasin(list);
   const h = heroPic(img);
@@ -651,7 +653,7 @@ function basinPage(name, list, t, site) {
       ${mapBlock(list, { title: 'Mapa de la cuenca', note: `Cada tramo con el color de su clase. Toca un tramo para abrir su ficha, o <a href="/?${new URLSearchParams({ cuenca: name })}">abre el mapa completo</a> filtrado por esta cuenca.` })}
       <nav class="basin-rivers" aria-label="Ríos de la cuenca"><h2>Ríos</h2><ul>${rivers.map((rl) => `<li><a href="#r-${riverSlug(rl[0])}">${esc(rl[0].river)}</a> <small>${rl.length}</small></li>`).join('')}</ul></nav>
       ${rivers.map((rl) => {
-        rl.sort((a, b) => coll.compare(a.section || '', b.section || ''));
+        rl.sort(compareSections);
         const c = chainOf(rl);
         return `<section class="basin-river" id="r-${riverSlug(rl[0])}"><h2><a href="/rios/${riverSlug(rl[0])}/">${esc(rl[0].river)}</a></h2>${c ? `<p class="basin-chain">${esc(c)}</p>` : ''}<ol class="sections tr-river-list">${tramoItems(rl)}</ol></section>`;
       }).join('\n      ')}
@@ -813,7 +815,7 @@ function placePage(g, parent, t, site, extra = 0) {
 
       <section id="rios" class="tr-block"><h2>Ríos y tramos <small>${list.length}</small></h2>
         <nav class="basin-rivers" aria-label="Ríos"><ul>${rivers.map((rl) => `<li><a href="#r-${riverSlug(rl[0])}">${esc(rl[0].river)}</a> <small>${rl.length}</small></li>`).join('')}</ul></nav>
-        ${rivers.map((rl) => { rl.sort((a, b) => coll.compare(a.section || '', b.section || '')); return `<section class="basin-river" id="r-${riverSlug(rl[0])}"><h3><a href="/rios/${riverSlug(rl[0])}/">${esc(rl[0].river)}</a></h3><ol class="sections tr-river-list">${tramoItems(rl)}</ol></section>`; }).join('\n        ')}
+        ${rivers.map((rl) => { rl.sort(compareSections); return `<section class="basin-river" id="r-${riverSlug(rl[0])}"><h3><a href="/rios/${riverSlug(rl[0])}/">${esc(rl[0].river)}</a></h3><ol class="sections tr-river-list">${tramoItems(rl)}</ol></section>`; }).join('\n        ')}
       </section>
 
       ${basins.length ? `<section id="cuencas" class="tr-block"><h2>Cuencas hidrográficas</h2>
@@ -941,7 +943,7 @@ export async function buildSectionPages(sections, { publicDir, site, writeIfChan
   let n = 0;
   const keep = new Set(['index.html']);
   for (const [r, list] of byRiver) {
-    list.sort((a, b) => coll.compare(a.section || '', b.section || ''));
+    list.sort(compareSections);
     keep.add(r);
     if (await writeIfChanged(path.join(publicDir, 'rios', r, 'index.html'), riverPage(list[0].river, list, t, site, daysOf(list)))) n++;
     for (const s of list) if (await writeIfChanged(path.join(publicDir, s.page, 'index.html'), sectionPage(s, list, t, site, descentsOf(s), crewOf))) n++;

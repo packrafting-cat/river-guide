@@ -94,10 +94,15 @@ const slug = (s) => norm(s.replace(/★+☆*/, (x) => `estrellas-${x.replace(/�
 
 /** Comparar nombres con acentos es lento: se hace una vez y después se ordena por el puesto. */
 let ranked = 0;
+// Puesto de cada tramo en su río, de la fuente a la desembocadura (/data/orden-rios.json, scripts/river-order.mjs).
+// Los nuestros ya llegan en ese orden en el HTML; hace falta para mezclarlos con los importados.
+let riverPos = new Map();
+const inRiver = (a, b) => (riverPos.has(a) && riverPos.has(b) ? riverPos.get(a) - riverPos.get(b) : 0);
+rows.forEach((row, i) => riverPos.set(row.dataset.id, i));
 function rank() {
   if (ranked === rows.length) return;
   for (const row of rows) row.pos = null;
-  [...rows].sort((a, b) => coll.compare(a.dataset.r, b.dataset.r)).forEach((row, i) => { row.pos = i; });
+  [...rows].sort((a, b) => (a.dataset.rn && b.dataset.rn ? coll.compare(a.dataset.rn, b.dataset.rn) || inRiver(a.dataset.id, b.dataset.id) : 0) || coll.compare(a.dataset.r, b.dataset.r)).forEach((row, i) => { row.pos = i; });
   ranked = rows.length;
 }
 
@@ -298,24 +303,26 @@ const nodes = (html) => { const t = document.createElement('template'); t.innerH
 function importedSections(list) {
   return list.map((s) => {
     const cs = countryList(s.c, s.cs);
-    return row({ id: s.id, src: 'rivermap', q: norm([s.r, s.s, ...cs, s.g].join(' ')), r: norm(`${s.r} ${s.s || ''}`), gx: s.g1, gn: s.g0, km: s.k, c: s.c, cs: cs.join('|'), rg: '', b: 'rm', img: 0 }, `<li data-id="${esc(s.id)}"><a class="card" href="/?t=${s.id}"><span class="th th-rm"></span><span class="cb"><span class="nm" translate="no"><b>${esc(s.r)}</b> · ${esc(s.s)}</span><small>${esc(cs.join(', '))}${s.k ? `<span translate="no"> · ${kmText(s.k)} km</span>` : ''}</small><span class="tags">${gradeTag(s)}${RM_TAG}</span></span></a></li>`);
+    return row({ id: s.id, rn: norm(s.r), src: 'rivermap', q: norm([s.r, s.s, ...cs, s.g].join(' ')), r: norm(`${s.r} ${s.s || ''}`), gx: s.g1, gn: s.g0, km: s.k, c: s.c, cs: cs.join('|'), rg: '', b: 'rm', img: 0 }, `<li data-id="${esc(s.id)}"><a class="card" href="/?t=${s.id}"><span class="th th-rm"></span><span class="cb"><span class="nm" translate="no"><b>${esc(s.r)}</b> · ${esc(s.s)}</span><small>${esc(cs.join(', '))}${s.k ? `<span translate="no"> · ${kmText(s.k)} km</span>` : ''}</small><span class="tags">${gradeTag(s)}${RM_TAG}</span></span></a></li>`);
   });
 }
-/** Un río que ya está en la guía no se repite: sus tramos importados se añaden al final de su lista. */
+/** Un río que ya está en la guía no se repite: sus tramos importados se intercalan en su lista, en el orden del río. */
 function importedRivers(list) {
   const groups = new Map(), own = new Map(rows.map((x) => [riverSlugOf(x.dataset.r), x.node])), added = [];
   for (const s of list) { const k = riverSlugOf(s.r); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(s); }
   for (const [slugName, l] of groups) {
-    l.sort((a, b) => coll.compare(a.s || '', b.s || ''));
+    l.sort((a, b) => inRiver(a.id, b.id) || coll.compare(a.s || '', b.s || ''));
     const cs = [...new Set(l.flatMap((s) => countryList(s.c, s.cs)))], km = l.reduce((a, s) => a + (s.k || 0), 0), el = own.get(slugName);
-    const items = l.map((s) => `<li><a href="/?t=${s.id}">${gradeTag(s)}<span translate="no">${esc(s.s)}${s.k ? ` <small>${kmText(s.k)} km</small>` : ''}</span>${RM_TAG}</a></li>`).join('');
+    const items = l.map((s) => `<li data-id="${esc(s.id)}"><a href="/?t=${s.id}">${gradeTag(s)}<span translate="no">${esc(s.s)}${s.k ? ` <small>${kmText(s.k)} km</small>` : ''}</span>${RM_TAG}</a></li>`).join('');
     const q = norm([l[0].r, ...cs, ...l.map((s) => s.s)].join(' '));
     if (el) {
       const all = [...new Set([...countriesOf(el), ...cs])];
       Object.assign(el.dataset, { src: 'guia rivermap', cs: all.join('|'), q: `${el.dataset.q} ${q}` });
       $('summary small', el).textContent = all.join(' · ');
       $('summary', el).insertAdjacentHTML('beforeend', `<em class="rm-more">${l.length === 1 ? '1 tramo de RiverMap' : `${l.length} tramos de RiverMap`}</em>`);
-      $('ul', el).insertAdjacentHTML('beforeend', items);
+      const ul = $('ul', el);
+      ul.insertAdjacentHTML('beforeend', items);
+      ul.append(...[...ul.children].sort((a, b) => inRiver(a.dataset.id, b.dataset.id)));
     } else {
       added.push(row({ src: 'rivermap', cs: cs.join('|'), r: norm(l[0].r), q }, `<details class="river"><summary><b translate="no">${esc(l[0].r)}</b><small>${esc(cs.join(' · '))}</small><span>${l.length} ${l.length === 1 ? 'tramo' : 'tramos'}${km ? ` · ${kmText(km)} km` : ''}</span><em class="rm-more">RiverMap</em></summary><ul>${items}</ul><p class="river-links"><a class="river-map" href="/rios/${slugName}/">Página del río →</a><a class="river-map" href="/?${new URLSearchParams({ q: l[0].r })}">Verlo en el mapa →</a></p></details>`));
     }
@@ -331,7 +338,11 @@ function fillCountries() {
 }
 let importing = null;
 /** Se piden una sola vez, y solo si se van a ver. Si falla, queda lo nuestro y se puede volver a intentar. */
-const addImported = () => (importing ||= fetch('/data/rivermap.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(({ sections }) => {
+const addImported = () => (importing ||= Promise.all([
+  fetch('/data/rivermap.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+  fetch('/data/orden-rios.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})), // sin el orden, los importados van al final
+]).then(([{ sections }, order]) => {
+  if (Object.keys(order).length) riverPos = new Map(Object.values(order).flatMap((ids) => ids.map((id, i) => [id, i])));
   const added = isRivers ? importedRivers(sections) : importedSections(sections);
   rows.push(...added);
   if (!isRivers) decorate(added);
