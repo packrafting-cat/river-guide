@@ -13,6 +13,7 @@
  */
 import { FRESH_SECONDS, allowed, deny, now, sameOrigin, whoami } from '../../_lib/auth.js';
 import { identity } from '../../_lib/accounts.js';
+import { quitarDePersona } from '../../_lib/companion-subidas.js';
 import { retirarSrc } from '../../_lib/cal-fotos.js';
 import { googleOf } from '../../_lib/cuentas-google.js';
 import { activar, crearLlave, delegada, estadoLlave, olvidar, tokenSocio } from '../../_lib/google-socios.js';
@@ -77,7 +78,7 @@ export async function onRequest({ request, env, params }) {
         return json({ client: env.GOOGLE_CLIENT_ID || '', casa: address ? 'socio' : app ? 'app' : '', google: address, club: await conectado(db, quien, address), directo: !!address && await delegada(db), app: !!app, socio, cuenta: !!who?.id });
       }
       if (que === 'mias') return json(quien ? await mias(db, quien) : { fotos: [] });
-      if (que === 'ver' && id) return await ver(db, env, id, { quien, equipo: !!await allowed(request, env, 'fotos') }) || json({ error: 'no encontrado' }, 404);
+      if (que === 'ver' && id) return await ver(db, env, id, { quien, equipo: !!await allowed(request, env, 'fotos'), comunidad: !!await allowed(request, env, 'comunidad') }) || json({ error: 'no encontrado' }, 404);
       return json({ error: 'no encontrado' }, 404);
     }
     if (!quien) return json({ error: 'Recarga la página y vuelve a intentarlo.' }, 401);
@@ -88,7 +89,7 @@ export async function onRequest({ request, env, params }) {
     }
     if (m === 'POST' && que === 'subir') return dar(id ? await cerrar(db, env, { quien, who, socio }, id, b) : await abrir(db, env, { quien, who, ip: await ipOf(request), origin: url.origin, club: await conectado(db, quien, await google()) }, b));
     if (m === 'PUT' && que && !id) return dar(await cambiar(db, env, { quien, who, socio }, que, b));
-    if (m === 'DELETE' && que && !id) { const r = await quitar(db, env, quien, que); if (r.calendario && who?.id) await retirarSrc(db, who.id, r.calendario); return dar(r.error ? r : { ok: true }); }
+    if (m === 'DELETE' && que && !id) { const r = await quitar(db, env, quien, que); if (r.calendario && who?.id) await retirarSrc(db, who.id, r.calendario); if (r.persona) await quitarDePersona(db, r.persona, r.url, que); return dar(r.error ? r : { ok: true }); }
     return json({ error: 'no encontrado' }, 404);
   } catch (e) {
     console.error('fotos:', e?.message);

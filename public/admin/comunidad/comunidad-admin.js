@@ -30,7 +30,7 @@ function cpItem(c,closed=false){
  return `<div class="item cp-proposal-item"><div class="meta"><span class="tag">Compañero</span><b>${esc(c.label)}</b> · ${esc(cpKinds[c.kind]||c.kind)} · ${date(c.date)}${closed?`<span class="tag ${c.status==='done'?'okk':'rej'}">${c.status==='done'?'✓ aprobada / hecha':'descartada'}</span>`:''}<a class="goto" href="/companeros/${encodeURIComponent(c.companion)}/" target="_blank" rel="noopener">Abrir perfil ↗</a></div>
  ${c.name||c.email?`<p class="meta">Propuesta por ${esc(c.name||'Sin nombre')}${c.email?` · <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:''}</p>`:''}
  ${c.text?`<p>${esc(c.text)}</p>`:''}
- ${image?`<p><a href="${esc(image)}" target="_blank" rel="noopener noreferrer">Ver foto propuesta ↗</a> ${source?`· <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">Fuente ↗</a>`:''}</p>`:''}
+ ${c.payload?.foto&&!closed?`<p><a href="/api/fotos/ver/${esc(c.payload.foto)}" target="_blank" rel="noopener"><img class="cover-preview" src="/api/fotos/ver/${esc(c.payload.foto)}" alt="Foto propuesta" loading="lazy"></a></p>`:image?`<p><a href="${esc(image)}" target="_blank" rel="noopener noreferrer">Ver foto propuesta ↗</a> ${source?`· <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">Fuente ↗</a>`:''}</p>`:''}
  ${p?.title||p?.credit?`<p class="meta">${esc(p.title||'')} ${esc(p.credit||'')}</p>`:''}
  ${c.kind==='profile'&&c.payload?.profile?profileBlock(c.payload.profile):''}
  ${c.kind==='lists'&&c.payload?.lists?listsBlock(c.payload.lists):''}

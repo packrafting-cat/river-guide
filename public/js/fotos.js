@@ -42,9 +42,10 @@ async function copia(file, lado) {
 const fecha = async (f) => fechaExif(new Uint8Array(await f.slice(0, 256e3).arrayBuffer()));
 
 /** Botón «Añadir fotos», miniaturas con su estado y «Subir». Móvil: abre la galería del teléfono, con selección múltiple. Ordenador: también arrastrando. */
-/** nota: qué pasa con las fotos, si no es lo de siempre · vale(ancho, alto): si no, la foto se quita y sale el texto «noVale» · max: cuántas caben · alCambiar(cuántas hay) · alAcabar([{ id, w, h, t }]).
+/** nota: qué pasa con las fotos, si no es lo de siempre · vale(ancho, alto): si no, la foto se quita y sale el texto «noVale» · max: cuántas caben, un número o una función · alCambiar(cuántas hay) · alAcabar([{ id, w, h, t }]).
  * enForm: dentro de otro formulario. No tiene botón propio: las fotos se eligen y se mandan con enviar(ctx), cuando lo demás ya ha llegado. */
 export function montarSubida(el, { ctx, enForm = false, nota: texto = '', vale = null, noVale = '', max = Infinity, alCambiar = () => {}, alAcabar = () => {} }) {
+  const tope = () => (typeof max === 'function' ? max() : max);
   let espera = enForm, firma = null, list = [], n = 0, busy = false, info = null, lock = null, abierto = false;
   el.classList.add('fsub');
   el.innerHTML = `<div class="fsub-top"><label class="btn fsub-add">Añadir fotos<input type="file" accept="${TIPOS.join(',')}" multiple></label><p class="fsub-note"><span data-note></span> <span data-en hidden><span data-cta></span> <button type="button" class="btn-link" data-fuera>Desconectar</button></span></p></div>
@@ -89,7 +90,7 @@ export function montarSubida(el, { ctx, enForm = false, nota: texto = '', vale =
     for (const f of files) {
       if (!TIPOS.includes(f.type) || f.size > MAX_ORIGINAL) { malas++; continue; }
       if (list.some((x) => x.f.name === f.name && x.f.size === f.size && x.f.lastModified === f.lastModified)) continue;
-      if (quedan().length >= max) { sobran++; continue; }
+      if (quedan().length >= tope()) { sobran++; continue; }
       const x = { k: ++n, f, st: '', li: document.createElement('li'), url: URL.createObjectURL(f) };
       x.li.innerHTML = `<img src="${x.url}" alt="${esc(f.name)}" loading="lazy" decoding="async"><span class="fsub-st" aria-hidden="true"></span><progress max="1" value="0" aria-label="${esc(f.name)}"></progress><button type="button" data-x aria-label="Quitar">×</button><span class="fsub-err"></span>`;
       x.li.querySelector('[data-x]').onclick = () => { list = list.filter((y) => y !== x); URL.revokeObjectURL(x.url); x.li.remove(); pintar(); };
@@ -175,7 +176,7 @@ export function montarGaleria(el, { ctx = '', mias = false, vacio = '', max = In
     el.innerHTML = `<ul class="fgal-list">${ver.map((f, i) => {
       const s = sitio?.(f.ctx);
       const tag = !mias ? '' : f.vis === 'no' ? 'Solo para mí' : { rev: 'Por revisar', no: 'Retirada' }[f.estado] || '';
-      return `<li><button type="button" class="fgal-pic" data-i="${i}" aria-label="${esc(f.pie || `Foto ${i + 1}`)}"><img src="${esc(paraVisor(f).mosaic)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">${tag ? `<span class="fgal-tag">${tag}</span>` : ''}</button>${s ? `<a class="fgal-sitio" href="${esc(s.href)}">${esc(s.t)}</a>` : ''}${mias ? `<div class="fgal-acts">${f.ctx === 'calendario' ? '<span></span>' : `<button type="button" class="btn-link" data-vis="${i}">${f.vis === 'si' ? 'Solo para mí' : 'Hacer pública'}</button>`}<button type="button" class="btn-link" data-del="${i}">Quitar</button></div>` : ''}</li>`;
+      return `<li><button type="button" class="fgal-pic" data-i="${i}" aria-label="${esc(f.pie || `Foto ${i + 1}`)}"><img src="${esc(paraVisor(f).mosaic)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">${tag ? `<span class="fgal-tag">${tag}</span>` : ''}</button>${s ? `<a class="fgal-sitio" href="${esc(s.href)}">${esc(s.t)}</a>` : ''}${mias ? `<div class="fgal-acts">${/^(calendario$|persona:)/.test(f.ctx) ? '<span></span>' : `<button type="button" class="btn-link" data-vis="${i}">${f.vis === 'si' ? 'Solo para mí' : 'Hacer pública'}</button>`}<button type="button" class="btn-link" data-del="${i}">Quitar</button></div>` : ''}</li>`;
     }).join('')}</ul>${ver.length < fotos.length ? `<p class="fgal-mas"><button type="button" class="btn" data-mas>Ver más fotos (${fotos.length - ver.length})</button></p>` : ''}<p class="fgal-msg" role="status" aria-live="polite"></p>`;
   };
   const recargar = async () => {

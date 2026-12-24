@@ -42,6 +42,9 @@ import { settle, awardsOf, catchUp, balance, badgesOf, sectionReader } from '../
 import { ensureHazards, normalizeHazard, addHazard, publicHazards, hazardList, HAZARD_STATUSES } from '../../_lib/hazards.js';
 import { normalizeDescent, withTexts, resolveFlow, ensureDescents, nameKey } from '../../_lib/descents.js';
 import { normalizeLists } from '../../_lib/companion-lists.js';
+import { photoId } from '../../_lib/companion-photos.js';
+import { resolverPersona } from '../../_lib/fotos.js';
+import { soltarViejas, subidasPara } from '../../_lib/companion-subidas.js';
 import { normalizeProposal, photoProposalPatch, photoKinds, proposalKinds } from '../../_lib/companion-proposals.js';
 
 import { coverTarget } from '../../../public/js/cover-model.js';
@@ -272,6 +275,13 @@ async function publishedCompanion(env, request, id) {
 async function companionProposal(request,env,db) {
   const b=await body(request);
   if(b.web)return json({ok:true});
+  // fotos: las que acaba de subir a la guía, una propuesta por cada una. Si no, url, el enlace de una imagen.
+  let subidas=null;
+  if(Array.isArray(b.fotos)&&b.fotos.length&&photoId(b.id)&&['avatar','add-photo'].includes(b.kind)){
+    subidas=(await subidasPara(db,await identity(request,env,b.cid),b.id,b.fotos)).slice(0,b.kind==='avatar'?1:6);
+    if(!subidas.length)return json({error:'No encontramos las fotos que has subido. Vuelve a elegirlas.'},400);
+    b.url=subidas[0].url;b.source='';
+  }
   const p=normalizeProposal(b);
   if(p.error)return json({error:p.error},400);
   // Listas de ríos: se descartan los tramos que ya no están en la guía.
@@ -293,7 +303,8 @@ async function companionProposal(request,env,db) {
     await db.prepare("DELETE FROM companion_proposals WHERE cid=? AND kind='top5' AND status='open'").bind(cid).run();
   }
   // No proposal photo URLs are fetched by the server, nor are they sent to other visitors.
-  await db.prepare("INSERT INTO companion_proposals (companion,label,kind,payload,text,name,email,status,created,ip,cid) VALUES (?,?,?,?,?,?,?,'open',?,?,?)").bind(p.id,c.name,p.kind,JSON.stringify(p.data),p.text,p.name,p.email,now(),ip,cid).run();
+  const datos=subidas?subidas.map(({foto,url})=>({...p.data,photo:{...p.data.photo,url},foto})):[p.data];
+  await db.batch(datos.map(x=>db.prepare("INSERT INTO companion_proposals (companion,label,kind,payload,text,name,email,status,created,ip,cid) VALUES (?,?,?,?,?,?,?,'open',?,?,?)").bind(p.id,c.name,p.kind,JSON.stringify(x),p.text,p.name,p.email,now(),ip,cid)));
   await notifyAdmins(db,{title:`Propuesta de compañero · ${c.name}`,body:proposalKinds[p.kind],url:'/admin/comunidad/'}).catch(()=>{});
   return json({ok:true,pending:true});
 }
@@ -312,6 +323,7 @@ async function moderateCompanion(request,env,db,id) {
   if(status==='rejected'||!(isLists||isTop||photoKinds.has(proposal.kind))){
     const result = await db.prepare("UPDATE companion_proposals SET status=?,updated=? WHERE id=? AND status='open'").bind(status,now(),id).run();
     if (!result.meta.changes) return json({error:'La propuesta ya se ha revisado.'},409);
+    const {foto}=JSON.parse(proposal.payload);if(foto)await resolverPersona(db,env,foto,false);
     return json({ok:true, notification: status==='done' ? await notifyCommunityAccepted(db,proposal.cid,'companion') : null});
   }
   const c=await publishedCompanion(env,request,proposal.companion);
@@ -327,6 +339,9 @@ async function moderateCompanion(request,env,db,id) {
   const current=prev?JSON.parse(prev.body):{};
   let patch;
   try{const data=JSON.parse(proposal.payload);if(isTop&&!/^u:./.test(proposal.cid||''))throw Error('La propuesta no viene de una cuenta.');patch=isTop?{uid:proposal.cid.slice(2)}:isLists?normalizeLists(data.lists):photoProposalPatch(proposal.kind,data,current)}catch(e){return json({error:e.message},409)}
+  // La foto subida a la guía se comparte antes de ponerla en la ficha, para que no salga rota.
+  const {foto}=JSON.parse(proposal.payload);
+  if(foto){const r=await resolverPersona(db,env,foto,true);if(r.error)return json({error:r.error},r.status);}
   const desired=JSON.stringify({...current,...patch}),updated=now();
   // Compare-and-swap to avoid losing edits made in the photo selector while moderating.
   // Both statements form a single atomic D1 batch; only close when the new photo state is persisted.
@@ -335,6 +350,7 @@ async function moderateCompanion(request,env,db,id) {
     db.prepare("UPDATE companion_proposals SET status='done',updated=? WHERE id=? AND status='open' AND EXISTS (SELECT 1 FROM companions_admin WHERE key=? AND body=?)").bind(updated,id,key,desired)
   ]);
   if(!result[1]?.meta?.changes)return json({error:'La selección cambió mientras revisabas. Recarga e inténtalo de nuevo.'},409);
+  if(photoKinds.has(proposal.kind))await soltarViejas(db,env,current,{...current,...patch}).catch(e=>console.error('fotos:',e?.message));
   if(isTop)await autoLink(db).catch(e=>console.error('fichas:',e?.message)); // comprobada una vez, queda enlazada para todo
   return json({ok:true, notification:await notifyCommunityAccepted(db,proposal.cid,'companion')});
 }

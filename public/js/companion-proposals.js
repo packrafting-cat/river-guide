@@ -1,4 +1,5 @@
 import { dataNote } from './aviso-datos.js?v=1';
+import { montarSubida } from './fotos.js?v=8';
 import { mountCommunityNotices } from './community-notices.js?v=1';
 import { cid, favorites, wishlist } from './comunidad.js?v=6';
 const esc = v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[x]);
@@ -9,7 +10,7 @@ export function proposeCompanion(person, initial='avatar') {
   if(!options.some(([k])=>k===initial))initial='avatar';
   d.innerHTML=`<div class="cp-proposal-header"><h2>Proponer un cambio</h2><form method="dialog"><button aria-label="Cerrar">×</button></form></div><p class="cp-proposal-person">${esc(person.name)}</p><p class="muted">Revisaremos la propuesta antes de modificar la ficha.</p>
   <form id="cp-proposal-form"><label>¿Qué quieres cambiar?<select name="kind">${options.map(([k,l])=>`<option value="${k}"${k===initial?' selected':''}>${esc(l)}</option>`).join('')}</select></label>
-  <div data-photo-fields><label>Enlace directo de la imagen<input name="url" type="url" placeholder="https://…" maxlength="2048"></label><label>Fuente o álbum (opcional)<input name="source" type="url" placeholder="https://photos.app.goo.gl/…" maxlength="2048"></label><label>Pie de foto (opcional)<input name="title" maxlength="200"></label><label>Autor o crédito (opcional)<input name="credit" maxlength="200"></label><label class="cp-confirm"><input type="checkbox" name="permission"> Confirmo que dispongo de permiso para compartir esta imagen.</label></div>
+  <div data-photo-fields><div data-sube></div><details class="cp-url"><summary>¿La foto ya está en internet? Pega el enlace</summary><label>Enlace directo de la imagen<input name="url" type="url" placeholder="https://…" maxlength="2048"></label><label>Fuente o álbum (opcional)<input name="source" type="url" placeholder="https://photos.app.goo.gl/…" maxlength="2048"></label></details><label>Pie de foto (opcional)<input name="title" maxlength="200"></label><label>Autor o crédito (opcional)<input name="credit" maxlength="200"></label><label class="cp-confirm"><input type="checkbox" name="permission"> Las fotos son mías o tengo permiso, y quien sale en ellas está de acuerdo.</label></div>
   <div data-remove-fields hidden><label>Selecciona la foto que quieres retirar<select name="removeUrl">${(person.gallery||[]).map((p,i)=>`<option value="${esc(p.url)}">${esc(p.title||('Foto '+(i+1)))}</option>`).join('')}</select></label></div>
   <p data-privacy hidden class="cp-proposal-notice"></p>
   <label>Detalles<textarea name="text" rows="3" maxlength="2000" placeholder="Explica el cambio o el motivo…"></textarea></label>
@@ -22,16 +23,23 @@ export function proposeCompanion(person, initial='avatar') {
   const f=d.querySelector('#cp-proposal-form'),fields=f.elements;
   function paint(){
     const k=fields.kind.value,p=k==='avatar'||k==='add-photo',r=k==='remove-photo',privacy=k==='noindex'||k==='unpublish';
-    d.querySelector('[data-photo-fields]').hidden=!p;fields.url.required=p;fields.permission.required=p;
+    d.querySelector('[data-photo-fields]').hidden=!p;fields.permission.required=p;
     for(const n of ['url','source','title','credit','permission'])fields[n].disabled=!p;
     d.querySelector('[data-remove-fields]').hidden=!r;fields.removeUrl.disabled=!r;fields.removeUrl.required=r;
     fields.text.required=!p&&k!=='remove-photo'&&k!=='remove-avatar';
     const note=d.querySelector('[data-privacy]');note.hidden=!privacy;note.textContent=k==='noindex'?'Las fichas ya incluyen una instrucción noindex para buscadores. Puedes solicitar que se mantenga esta preferencia. Google decide cuándo retira resultados ya indexados.':'La retirada completa se revisa manualmente para confirmar identidad y actualizar la lista de compañeros.';
   }
+  if(!document.querySelector('link[data-fotos-css]')){const l=document.createElement('link');l.rel='stylesheet';l.href='/css/fotos.css?v=6';l.dataset.fotosCss='';document.head.append(l);}
+  let subidas=[]; // ya están en Drive; si falla el envío, no hay que volver a subirlas
+  const sube=montarSubida(d.querySelector('[data-sube]'),{ctx:'persona:'+person.id,enForm:true,nota:'Se ven en la ficha cuando el equipo las revisa.',max:()=>fields.kind.value==='avatar'?1:6,alAcabar:l=>{subidas.push(...l.map(x=>x.id));}});
   fields.kind.onchange=paint;paint();
   f.addEventListener('submit',async e=>{
-    e.preventDefault();const button=f.querySelector('[type=submit]'),msg=f.querySelector('[role=status]');button.disabled=true;msg.textContent='Enviando…';
+    e.preventDefault();const button=f.querySelector('[type=submit]'),msg=f.querySelector('.cp-proposal-msg'),k=fields.kind.value,foto=k==='avatar'||k==='add-photo';
+    if(foto&&!sube.hay()&&!subidas.length&&!fields.url.value.trim()){msg.textContent='Añade una foto o pega un enlace.';return;}
+    button.disabled=true;msg.textContent='Enviando…';
     const payload={id:person.id,kind:fields.kind.value,url:fields.kind.value==='remove-photo'?fields.removeUrl.value:fields.url.value,source:fields.source.value,title:fields.title.value,credit:fields.credit.value,permission:fields.permission.checked,text:fields.text.value,name:fields.name.value,email:fields.email.value,web:fields.web.value,cid:cid()};
+    if(foto&&sube.hay()){msg.textContent='';await sube.enviar('persona:'+person.id,fields.credit.value.trim());if(sube.hay()){button.disabled=false;return;}msg.textContent='Enviando…';}
+    if(foto&&subidas.length)payload.fotos=subidas;
     try{const r=await fetch('/api/community/companion-proposal',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)}),j=await r.json();if(!r.ok||!j.ok)throw Error(j.error||'No se pudo enviar.');
       f.innerHTML='<p class="cp-proposal-notice">¡Gracias! Tu propuesta está pendiente de revisión. Puedes consultar su estado en <a href="/mi/#companeros">Mi guía</a>.</p><button type="button" class="btn" data-close>Cerrar</button>';mountCommunityNotices(f, payload.cid);f.querySelector('[data-close]').onclick=()=>d.close();
     }catch(err){msg.textContent=err.message;button.disabled=false}

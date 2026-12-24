@@ -1879,4 +1879,10 @@ export default [
   ["Enlaces a álbumes o vídeos", "Links to albums or videos", "Enllaços a àlbums o vídeos", "Liens vers des albums ou des vidéos", "Link ad album o video"],
   ["Sube solo fotos tuyas o con permiso.", "Only upload photos that are yours or that you have permission to use.", "Puja només fotos teves o amb permís.", "N'envoyez que vos propres photos ou des photos autorisées.", "Carica solo foto tue o con permesso."],
   ["Calendario 2027", "2027 calendar", "Calendari 2027", "Calendrier 2027", "Calendario 2027"],
+  ["¿La foto ya está en internet? Pega el enlace", "Is the photo already online? Paste the link", "La foto ja és a internet? Enganxa l'enllaç", "La photo est déjà en ligne ? Collez le lien", "La foto è già su internet? Incolla il link"],
+  ["Las fotos son mías o tengo permiso, y quien sale en ellas está de acuerdo.", "The photos are mine or I have permission, and the people in them agree.", "Les fotos són meves o en tinc permís, i qui hi surt hi està d'acord.", "Les photos sont à moi ou j'ai l'autorisation, et les personnes qui y figurent sont d'accord.", "Le foto sono mie o ho il permesso, e chi vi compare è d'accordo."],
+  ["Se ven en la ficha cuando el equipo las revisa.", "They appear on the profile once the team has reviewed them.", "Es veuen a la fitxa quan l'equip les revisa.", "Elles apparaissent sur la fiche une fois vérifiées par l'équipe.", "Si vedono nella scheda quando il team le ha controllate."],
+  ["Añade una foto o pega un enlace.", "Add a photo or paste a link.", "Afegeix una foto o enganxa un enllaç.", "Ajoutez une photo ou collez un lien.", "Aggiungi una foto o incolla un link."],
+  ["No encontramos las fotos que has subido. Vuelve a elegirlas.", "We cannot find the photos you uploaded. Please choose them again.", "No trobem les fotos que has pujat. Torna-les a triar.", "Nous ne trouvons pas les photos envoyées. Choisissez-les à nouveau.", "Non troviamo le foto che hai caricato. Sceglile di nuovo."],
+  ["Ya no caben más fotos.", "No more photos fit.", "Ja no hi caben més fotos.", "Impossible d'ajouter plus de photos.", "Non ci stanno altre foto."],
 ];
