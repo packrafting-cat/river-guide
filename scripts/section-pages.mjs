@@ -11,6 +11,7 @@ import { readFile, readdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointRows, pk2, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, loopBadge, riverMapNote } from '../public/js/tramo-info.js';
+import { gradeClass } from '../public/js/config.js';
 import { embedHtml } from '../public/js/incrustado.js';
 import { riverMapUrl } from '../public/js/rivermap-enlace.js';
 import { loopToggleHtml } from '../public/js/track-draw.js';
@@ -196,7 +197,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
   ].filter(Boolean);
   const rates = [['General', s.rating], ['Aguas bravas', s.ratingWW], ['Paisaje', s.ratingScenery]].filter(([, n]) => n);
   const facts = [
-    s.grade && ['Dificultad', `<span class="grade" style="background:${colorFor(s)}">${esc(s.flatwater ? 'AT · aguas tranquilas' : s.grade)}</span>${s.engagement ? engagementHtml(s.engagement, s.links, '') : ''}`],
+    s.grade && ['Dificultad', `<span class="grade ${gradeClass(s)}">${esc(s.flatwater ? 'AT · aguas tranquilas' : s.grade)}</span>${s.engagement ? engagementHtml(s.engagement, s.links, '') : ''}`],
     s.split ? ['Distancia', splitHtml(s.split, (k) => `<span data-km="${k}">${fmtKm(k)} km</span>`)] : s.km && ['Distancia', `<span data-km="${s.km}">${fmtKm(s.km)} km</span>`],
     trackFact(s, (k) => `<span data-km="${k}">${fmtKm(k)} km</span>`),
     (s.duration || s.durationEst) && ['Duración', durationHtml(s)],
@@ -334,7 +335,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
             <p class="note">${s.track?.source === 'gpx' ? (s.split && s.split.mode !== 'canal' ? 'El track es el grabado durante el descenso. El mapa muestra solo el tramo por el río; con el botón «Ver en el mapa toda la ruta» de la ficha se añade la aproximación o la vuelta fuera del río (en naranja punteado). ' : 'El track es el grabado durante el descenso; si incluye aproximación o vuelta fuera del río (a pie, en bici…), esa parte va en naranja punteado. ') : ''}<a href="${mapHref}" data-to-map>Abrir en el mapa completo →</a></p>
           </section>
           <section id="otros" class="tr-block tr-others"><h2>Tramos del ${esc(s.river)} <small>${siblings.length}</small></h2>
-            <ol>${siblings.map((x) => `<li${x.id === s.id ? ' class="cur" aria-current="page"' : ''}><a href="${esc(x.page)}">${thumbImg(x)}<i class="gb" style="background:${colorFor(x)}">${esc(x.grade || '–')}</i><span>${rmIcon(x)}${esc(x.section)}${x.km ? ` <small>${fmtKm(x.km)} km</small>` : ''}</span></a></li>`).join('')}</ol>
+            <ol>${siblings.map((x) => `<li${x.id === s.id ? ' class="cur" aria-current="page"' : ''}><a href="${esc(x.page)}">${thumbImg(x)}<i class="gb ${gradeClass(x)}">${esc(x.grade || '–')}</i><span>${rmIcon(x)}${esc(x.section)}${x.km ? ` <small>${fmtKm(x.km)} km</small>` : ''}</span></a></li>`).join('')}</ol>
             <p><a href="${riverHref}">Página del río ${esc(s.river)} →</a></p>
           </section>
         </aside>
@@ -469,7 +470,8 @@ function riverPage(name, list, t, site, days = []) {
   // --- Tramos (con descensos de cada uno)
   const nDays = new Map();
   for (const x of days) nDays.set(x.id, (nDays.get(x.id) || 0) + 1);
-  const items = list.map((x) => `<li><a href="${esc(x.page)}">${thumbImg(x)}<i class="gb" style="background:${colorFor(x)}">${esc(x.grade || '–')}</i><span><b>${rmIcon(x)}${esc(x.section)}</b><small>${esc([[x.region, x.country].filter(Boolean).join(', '), x.km && `${fmtKm(x.km)} km`].filter(Boolean).join(' · '))}${nDays.get(x.id) ? ` · <span>${nDays.get(x.id)} descenso${nDays.get(x.id) > 1 ? 's' : ''}</span>` : ''}${x.rating ? ` · ${stars(x.rating)}` : ''}</small>${x.blogState === 'published' ? '<span class="bm pub">blog</span>' : x.blogState === 'draft' ? '<span class="bm draft">en construcción</span>' : ''}</span></a></li>`).join('');
+  const same = commonPlace(list);
+  const items = tramoItems(list, { hide: same, days: nDays });
 
   // --- Caudal ahora: tramos de río con estación, enlace de medidor, Rivermap o rango
   const flowList = list.filter((s) => s.kind === 'river' && (s.flow?.stations?.length || s.flow?.references?.length || s.flow?.gaugeUrl || s.links?.rivermap || s.flow?.ranges?.length));
@@ -530,7 +532,7 @@ function riverPage(name, list, t, site, days = []) {
     title: `${label} en packraft y kayak · The River Guide`,
     desc: `${list.length} tramo${list.length > 1 ? 's' : ''} del río ${name} (${countries.join(', ')}) ${nRm === list.length ? 'en The River Guide, con datos de RiverMap: dificultad, distancia y embarques.' : nRm ? 'en The River Guide, propios e importados de RiverMap: dificultad, distancia y embarques.' : 'documentados por Packrafting.cat: dificultad, distancia, embarques y crónicas.'}`,
     url, image: img ? ogImage(img, site) : `${site}/img/og-default.jpg`, noindex: !verified,
-    extraHead: '\n  <link rel="stylesheet" href="/css/rio.css?v=2">',
+    extraHead: '\n  <link rel="stylesheet" href="/css/rio.css?v=3">',
   }) + `
   <main class="tramo rio">
     <section class="hero-guide hero-index${h.cls}"${h.style}><div class="wrap">
@@ -547,7 +549,7 @@ function riverPage(name, list, t, site, days = []) {
       <dl class="facts tr-facts rio-stats">${stats.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
       ${(() => { const ex = [...new Map(list.flatMap((x) => x.experts || []).map((e) => [e.id, e])).values()]; return ex.length ? extraHtml({ experts: ex, river: name }, { open: true }) : ''; })()}
 
-      <section id="tramos" class="tr-block"><h2>Tramos <small>${list.length}</small></h2>
+      <section id="tramos" class="tr-block"><h2>Tramos <small>${list.length}</small>${same.some((v) => !countries.includes(v)) ? ` <small>${esc(same.filter((v) => !countries.includes(v)).join(', '))}</small>` : ''}</h2>
         <ol class="sections tr-river-list">${items}</ol>
       </section>
 
@@ -559,7 +561,7 @@ function riverPage(name, list, t, site, days = []) {
 
       ${flowList.length ? `<section id="caudal" class="tr-block"><h2>Caudal ahora</h2>
         <p class="note">Estado de navegación según el medidor propio y su rango. Las referencias orientativas solo muestran lecturas, sin valorar la navegación.</p>
-        <ul class="rio-flow">${flowOrder.map((s, i) => `<li><a class="rio-flow-name" href="${esc(s.page)}"><i class="gb" style="background:${colorFor(s)}">${esc(s.grade || '–')}</i>${esc(s.section)}</a><div data-rio-flow="${i}"></div></li>`).join('')}</ul>
+        <ul class="rio-flow">${flowOrder.map((s, i) => `<li><a class="rio-flow-name" href="${esc(s.page)}"><i class="gb ${gradeClass(s)}">${esc(s.grade || '–')}</i>${esc(s.section)}</a><div data-rio-flow="${i}"></div></li>`).join('')}</ul>
       </section>` : ''}
 
       ${dates.length ? `<section id="temporada" class="tr-block"><h2>Temporada <small>cuándo lo hemos bajado</small></h2>
@@ -595,8 +597,24 @@ function riverPage(name, list, t, site, days = []) {
   ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/rio.js?v=6"></script>');
 }
 
-// Lista de tramos (misma tarjeta que la página del río).
-const tramoItems = (list) => list.map((x) => `<li><a href="${esc(x.page)}">${thumbImg(x)}<i class="gb" style="background:${colorFor(x)}">${esc(x.grade || '–')}</i><span><b>${rmIcon(x)}${esc(x.section)}</b><small>${esc([[x.region, x.country].filter(Boolean).join(', '), x.km && `${fmtKm(x.km)} km`].filter(Boolean).join(' · '))}</small>${x.blogState === 'published' ? '<span class="bm pub">blog</span>' : x.blogState === 'draft' ? '<span class="bm draft">en construcción</span>' : ''}</span></a></li>`).join('');
+/** Lo que comparten todos los tramos de una lista (región, país): se dice una vez en el título y no en cada fila. */
+export const commonPlace = (list) => ['region', 'country'].map((k) => list[0]?.[k]).filter((v, i) => v && list.every((s) => s[['region', 'country'][i]] === v));
+/**
+ * Lista de tramos de las páginas de río, cuenca, país y región: el nombre arriba y, debajo, los datos en una línea
+ * (dificultad, km, lugar si no es el de la página, descensos, valoración y blog).
+ * `hide`: lugares que ya dice la página o el título · `days`: descensos por id de tramo.
+ */
+export const tramoItems = (list, { hide = [], days } = {}) => list.map((x) => {
+  const n = days?.get(x.id), where = [x.region, x.country].filter((v) => v && !hide.includes(v)).join(', ');
+  const facts = [x.km && `<span class="tl-km">${fmtKm(x.km)} km</span>`, where && `<span>${esc(where)}</span>`, n && `<span>${n} descenso${n > 1 ? 's' : ''}</span>`, x.rating && `<span>★ ${x.rating}</span>`].filter(Boolean).join(' '); // el «·» lo pone rio.css
+  const blog = x.blogState === 'published' ? ' <span class="bm pub">blog</span>' : x.blogState === 'draft' ? ' <span class="bm draft">en construcción</span>' : '';
+  return `<li><a href="${esc(x.page)}">${thumbImg(x)}<span class="tl"><b>${rmIcon(x)}${esc(x.section)}</b><small><i class="gb ${gradeClass(x)}">${esc(x.grade || '–')}</i> ${facts}${blog}</small></span></a></li>`;
+}).join('');
+/** Título de un río en las páginas de cuenca, país y región, con el lugar común de sus tramos. */
+const riverHead = (tag, rl, hide) => {
+  const p = commonPlace(rl).filter((v) => !hide.includes(v)).join(', ');
+  return `<${tag}><a href="/rios/${riverSlug(rl[0])}/">${esc(rl[0].river)}</a>${p ? ` <small>${esc(p)}</small>` : ''}</${tag}>`;
+};
 const heroPic = (img) => (img && /^https:\/\/lh3\./.test(img.image) ? { cls: ' hero-pic', style: ` style="--hero-img:url('${String(img.image).replace(/=[^=/]*$/, '')}=w1400-h900-c')"` } : { cls: '', style: '' });
 const mainCountry = (list) => {
   const c = new Map();
@@ -621,6 +639,7 @@ function basinPage(name, list, t, site) {
   }
   const rivers = [...byRiver.values()].sort((a, b) => b.length - a.length || coll.compare(a[0].river || '', b[0].river || ''));
   const h = heroPic(img);
+  const known = countries.length === 1 ? countries : []; // lo que ya dice la cabecera
   const chainOf = (rl) => {
     // La cadena más repetida entre los tramos del río (de la cuenca principal al afluente).
     // Se corta en el propio río: los arroyos que siguen son del embarque, no del río.
@@ -639,7 +658,7 @@ function basinPage(name, list, t, site) {
     title: `${label}: rutas de packraft y kayak · The River Guide`,
     desc: `${list.length} tramo${list.length > 1 ? 's' : ''} en ${rivers.length} río${rivers.length > 1 ? 's' : ''} de la cuenca del ${name} (${countries.join(', ')}) documentados por Packrafting.cat${es ? `, con enlace a los datos en tiempo real del ${es.src}` : ''}.`,
     url, image: img ? ogImage(img, site) : `${site}/img/og-default.jpg`, noindex: !verified,
-    extraHead: '\n  <link rel="stylesheet" href="/css/rio.css?v=2">',
+    extraHead: '\n  <link rel="stylesheet" href="/css/rio.css?v=3">',
   }) + `
   <main class="tramo rio basin">
     <section class="hero-guide hero-index${h.cls}"${h.style}><div class="wrap">
@@ -655,7 +674,7 @@ function basinPage(name, list, t, site) {
       ${rivers.map((rl) => {
         rl.sort(compareSections);
         const c = chainOf(rl);
-        return `<section class="basin-river" id="r-${riverSlug(rl[0])}"><h2><a href="/rios/${riverSlug(rl[0])}/">${esc(rl[0].river)}</a></h2>${c ? `<p class="basin-chain">${esc(c)}</p>` : ''}<ol class="sections tr-river-list">${tramoItems(rl)}</ol></section>`;
+        return `<section class="basin-river" id="r-${riverSlug(rl[0])}">${riverHead('h2', rl, known)}${c ? `<p class="basin-chain">${esc(c)}</p>` : ''}<ol class="sections tr-river-list">${tramoItems(rl, { hide: [...known, ...commonPlace(rl)] })}</ol></section>`;
       }).join('\n      ')}
     </div>
   </main>
@@ -782,6 +801,7 @@ function placePage(g, parent, t, site, extra = 0) {
   const where = isRegion ? `${g.name} (${g.country})` : g.name;
   const img = list.find((s) => s.image && s.verified) || list.find((s) => s.image);
   const h = heroPic(img);
+  const known = isRegion ? [g.name, g.country] : [g.name]; // lo que ya dice la página
   const crumbs = [['/guia/', 'Guía'], ['/paises/', 'Países'], isRegion && [parent.path, parent.name], [g.path, g.name]].filter(Boolean);
   const regions = isRegion ? [] : [...g.regions.values()].sort((a, b) => b.list.length - a.list.length || coll.compare(a.name, b.name));
   const basins = basinGroups(list).sort((a, b) => b[1].length - a[1].length);
@@ -792,7 +812,7 @@ function placePage(g, parent, t, site, extra = 0) {
     title: `Packraft y kayak en ${where}: ${plural(list.length, 'tramo', 'tramos')} · The River Guide`,
     desc: `${plural(list.length, 'tramo', 'tramos')} de ${plural(rivers.length, 'río', 'ríos')} en ${where}${gradeTxt} ${rm ? 'con datos de RiverMap: mapa, dificultad, distancia y embarques' : 'documentados por Packrafting.cat: mapa, dificultad, distancia, embarques, caudal y crónicas'}.`,
     url: `${site}${g.path}`, image: img ? ogImage(img, site) : `${site}/img/og-default.jpg`, noindex: !rm && !placeIndexable(g),
-    extraHead: '\n  <link rel="stylesheet" href="/css/rio.css?v=2">' + crumbsLd(crumbs, site),
+    extraHead: '\n  <link rel="stylesheet" href="/css/rio.css?v=3">' + crumbsLd(crumbs, site),
   }) + `
   <main class="tramo rio place">
     <section class="hero-guide hero-index${h.cls}"${h.style}><div class="wrap">
@@ -815,7 +835,7 @@ function placePage(g, parent, t, site, extra = 0) {
 
       <section id="rios" class="tr-block"><h2>Ríos y tramos <small>${list.length}</small></h2>
         <nav class="basin-rivers" aria-label="Ríos"><ul>${rivers.map((rl) => `<li><a href="#r-${riverSlug(rl[0])}">${esc(rl[0].river)}</a> <small>${rl.length}</small></li>`).join('')}</ul></nav>
-        ${rivers.map((rl) => { rl.sort(compareSections); return `<section class="basin-river" id="r-${riverSlug(rl[0])}"><h3><a href="/rios/${riverSlug(rl[0])}/">${esc(rl[0].river)}</a></h3><ol class="sections tr-river-list">${tramoItems(rl)}</ol></section>`; }).join('\n        ')}
+        ${rivers.map((rl) => { rl.sort(compareSections); return `<section class="basin-river" id="r-${riverSlug(rl[0])}">${riverHead('h3', rl, known)}<ol class="sections tr-river-list">${tramoItems(rl, { hide: [...known, ...commonPlace(rl)] })}</ol></section>`; }).join('\n        ')}
       </section>
 
       ${basins.length ? `<section id="cuencas" class="tr-block"><h2>Cuencas hidrográficas</h2>

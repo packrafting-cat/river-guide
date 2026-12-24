@@ -126,7 +126,8 @@
 .river li a > span:not(.bm):not(.th), .sections li a > span:not(.bm):not(.th) { flex: 1; min-width: 0; }
 .river li small { color: var(--muted); }
 .sections li small { display: block; color: var(--muted); font-size: 12px; }
-.gb { font-style: normal; color: #fff; font-size: 12px; font-weight: 700; padding: 3px 7px; border-radius: 6px; min-width: 46px; text-align: center; flex: none; }
+.gb:not([class*='gr-']) { color: #fff; } /* páginas aún sin regenerar: color en la propia etiqueta */
+.gb { font-style: normal; font-size: 12px; font-weight: 700; padding: 3px 7px; border-radius: 6px; min-width: 46px; text-align: center; flex: none; }
 .bm { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; flex: none; }
 .bm.rm { background: #e6eef7; color: #1d4f86; }
 .sections li a.card .th-rm { background: var(--bg) url(/img/fuentes/rivermap.png) center / 22px no-repeat; }

@@ -1,6 +1,7 @@
 // Calendario de descensos: año navegable (qué días se ha remado) + lista cronológica con filtros.
 // Datos: /data/calendar.json (lo genera la sincronización a partir de la columna «Dia»).
 // 45 · Cifras reales: «n» = descensos (columna «#»), «kp» = km remados (columna «Km1»), «v» = visita sin descenso.
+import { gradeClass } from './config.js';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const norm = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -8,14 +9,6 @@ const fmtKm = (k) => (Math.round(k * 10) / 10).toLocaleString('es-ES');
 const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const DOW = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-const AT = '#4fb3d9';
-function gradeColor(g) {
-  if (!g) return '#8a97a0';
-  if (g <= 2) return '#2f9e5b';
-  if (g === 3) return '#2378c8';
-  if (g === 4) return '#e0671f';
-  return '#1b1b1b';
-}
 const gradeKey = (e) => (e.at ? 6 : !e.g1 ? 0 : e.g1 <= 2 ? 1 : e.g1 >= 5 ? 5 : e.g1);
 const pad = (n) => String(n).padStart(2, '0');
 const iso = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
@@ -162,9 +155,8 @@ function renderList() {
     }
     const dt = new Date(`${e.d}T12:00:00`);
     const dayLabel = dt.toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric' });
-    const color = e.at ? AT : gradeColor(e.g1);
     const blog = e.u ? `<a class="bm ${e.b === 1 ? 'pub' : 'draft'}" href="${esc(e.u)}" target="_blank" rel="noopener">${e.b === 1 ? 'blog' : 'blog · en construcción'}</a>` : '';
-    const main = `<img class="th${e.im ? '' : ' th-logo'}" src="${esc(thumbOf(e))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${LOGO}=w160-h160-c';this.classList.add('th-logo')"><i class="gb" style="background:${color}">${esc(e.at ? 'AT' : e.g || '–')}</i><span><b>${esc(e.r)}</b>${e.s ? ` · ${esc(e.s)}` : ''}<small>${esc([[e.rg, e.c].filter(Boolean).join(', '), isVisit(e) ? '' : kmOf(e) ? `${fmtKm(kmOf(e))} km remados` : '', nOf(e) > 1 ? `${nOf(e)} descensos` : ''].filter(Boolean).join(' · '))}</small></span>${isVisit(e) ? '<em class="vis-tag" title="Fuimos al río, pero no lo bajamos: hay información de primera mano, pero no cuenta como descenso ni suma km">👀 Visita</em>' : ''}${e.cm ? '<em class="vis-tag" title="Descenso aportado por la comunidad">Comunidad</em>' : ''}`;
+    const main = `<img class="th${e.im ? '' : ' th-logo'}" src="${esc(thumbOf(e))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${LOGO}=w160-h160-c';this.classList.add('th-logo')"><i class="gb ${gradeClass(e)}">${esc(e.at ? 'AT' : e.g || '–')}</i><span><b>${esc(e.r)}</b>${e.s ? ` · ${esc(e.s)}` : ''}<small>${esc([[e.rg, e.c].filter(Boolean).join(', '), isVisit(e) ? '' : kmOf(e) ? `${fmtKm(kmOf(e))} km remados` : '', nOf(e) > 1 ? `${nOf(e)} descensos` : ''].filter(Boolean).join(' · '))}</small></span>${isVisit(e) ? '<em class="vis-tag" title="Fuimos al río, pero no lo bajamos: hay información de primera mano, pero no cuenta como descenso ni suma km">👀 Visita</em>' : ''}${e.cm ? '<em class="vis-tag" title="Descenso aportado por la comunidad">Comunidad</em>' : ''}`;
     html += `<li${isVisit(e) ? ' class="is-vis"' : ''}><time datetime="${e.d}">${esc(dayLabel)}</time>${e.id ? `<a class="cal-item" href="/?t=${encodeURIComponent(e.id)}">${main}</a>` : `<div class="cal-item">${main}</div>`}${blog}</li>`;
   }
   $('#cal-out').innerHTML = html + '</ol>';

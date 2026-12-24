@@ -9,6 +9,7 @@ import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { riverSlug } from './section-pages.mjs';
+import { gradeClass } from '../public/js/config.js';
 import { compareSections } from './river-order.mjs';
 import { TITLE as DR_TITLE, LEAD as DR_LEAD, DESC as DR_DESC, dropsBody } from './drops-page.mjs';
 import { TITLE as PRV_TITLE, LEAD as PRV_LEAD, DESC as PRV_DESC, privacyMain } from './privacy-page.mjs';
@@ -23,13 +24,6 @@ const fmtKm = (k) => (Math.round(k * 10) / 10).toString().replace('.', ',');
 const coll = new Intl.Collator('es', { sensitivity: 'base', numeric: true });
 const letterOf = (s) => { const l = norm(s).charAt(0).toUpperCase(); return /[A-Z]/.test(l) ? l : '#'; };
 
-function gradeColor(gmax) {
-  if (!gmax) return '#8a97a0';
-  if (gmax <= 2) return '#2f9e5b';
-  if (gmax === 3) return '#2378c8';
-  if (gmax === 4) return '#e0671f';
-  return '#1b1b1b';
-}
 // Logo de Packrafting.cat: miniatura de los tramos sin foto propia.
 export const LOGO = 'https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g';
 // Imagen destacada propia (no el logo ni la miniatura de relleno).
@@ -40,7 +34,7 @@ const thumbUrl = (u) => (/^https:\/\/lh3\.googleusercontent\.com\//.test(u) ? u.
 const thumb = (s) => (hasImg(s)
   ? `<img class="th" src="${esc(thumbUrl(s.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" width="64" height="48" onerror="this.onerror=null;this.src='${LOGO}=w160-h160-c';this.classList.add('th-logo')">`
   : `<img class="th th-logo" src="${LOGO}=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer" width="64" height="48">`);
-const badge = (s) => `<i class="gb" style="background:${s.flatwater ? '#4fb3d9' : gradeColor(s.gmax)}"${s.flatwater ? ' title="Aguas tranquilas"' : ''}>${esc(s.grade || '–')}</i>`;
+const badge = (s) => `<i class="gb ${gradeClass(s)}"${s.flatwater ? ' title="Aguas tranquilas"' : ''}>${esc(s.grade || '–')}</i>`;
 const blogMark = (s) => s.blogState === 'published' ? '<span class="bm pub" title="Con artículo en el blog">blog</span>'
   : s.blogState === 'draft' ? '<span class="bm draft" title="Artículo en construcción">en construcción</span>' : '';
 const tLink = (s) => `/?t=${encodeURIComponent(s.id)}`;

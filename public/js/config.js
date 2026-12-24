@@ -47,6 +47,12 @@ export function gradeColor(gmax) {
 export const AT_COLOR = '#4fb3d9';
 export const colorFor = (s) => (s.at || s.flatwater ? AT_COLOR : gradeColor(s.g1 ?? s.gmax));
 
+/** Clase CSS de la etiqueta de dificultad (.gb y .grade): fondo claro y texto oscuro del mismo color (app.css). */
+export const gradeClass = (s) => {
+  const g = s.g1 ?? s.gmax;
+  return `gr-${s.at || s.flatwater ? 'at' : !g ? 0 : g <= 2 ? 2 : g >= 5 ? 5 : g}`;
+};
+
 export const GRADES = [
   { id: 6, label: 'AT', title: 'Aguas tranquilas', test: (s) => !!s.at, color: AT_COLOR },
   { id: 1, label: 'I–II', test: (s) => !s.at && s.g1 && s.g1 <= 2, color: gradeColor(2) },
