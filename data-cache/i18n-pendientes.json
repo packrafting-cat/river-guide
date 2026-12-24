@@ -1,6 +1,6 @@
 {
  "pages": 4697,
- "missing": 3490,
+ "missing": 3482,
  "list": [
   {
    "t": "Menú",
@@ -48,7 +48,7 @@
   },
   {
    "t": "(ODbL)",
-   "pages": 1914,
+   "pages": 1924,
    "langs": [
     "en",
     "ca",
@@ -542,6 +542,17 @@
    "example": "/companeros/fredy/"
   },
   {
+   "t": "Curro González",
+   "pages": 28,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/companeros/curro/"
+  },
+  {
    "t": "Javi",
    "pages": 28,
    "langs": [
@@ -685,17 +696,6 @@
    "example": "/cuencas/rodano/"
   },
   {
-   "t": "Curro",
-   "pages": 20,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/rios/alberche/burgohondo-navaluenga/"
-  },
-  {
    "t": "Sobreescalada",
    "pages": 20,
    "langs": [
@@ -705,17 +705,6 @@
     "it"
    ],
    "example": "/rios/alberche/burgohondo-navaluenga/"
-  },
-  {
-   "t": "Curro González",
-   "pages": 19,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it"
-   ],
-   "example": "/companeros/curro/"
   },
   {
    "t": "Edu Porras",
@@ -3293,6 +3282,17 @@
   },
   {
    "t": "Bruggen - Astlehn",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it"
+   ],
+   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
+  },
+  {
+   "t": "Mittlere (Au - Köfelser Brücke)",
    "pages": 8,
    "langs": [
     "en",

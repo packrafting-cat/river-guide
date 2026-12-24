@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { onRequest } from '../functions/api/flow/[[path]].js';
+import { parseNow } from '../public/js/saih-ebro-directo.js';
 import { mountFlow, mountFlowStatus } from '../public/js/flow-live.js';
 
 const DAY = 864e5, d8 = (t) => Number(new Date(t).toISOString().slice(0, 10).replaceAll('-', ''));
@@ -51,5 +52,46 @@ test('la ficha enseña el histórico sin hacerlo pasar por caudal actual', async
     await mountFlowStatus(root, d);
     assert.match(root.innerHTML, /Sin información de caudal en tiempo real/);
     assert.doesNotMatch(root.innerHTML, /histórico\)/);
+  } finally { globalThis.fetch = old; }
+});
+
+// Filas con la forma real de la web del SAIH (24/12/2026).
+const p2 = (n) => String(n).padStart(2, '0');
+const stamp = (t) => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date(t)).map((x) => [x.type, x.value])); return `${p.day}/${p.month}/${p.year} ${p2(p.hour)}:${p.minute}`; };
+const row = (tag, val, t, dir) => `<tr> <td role='cell' aria-label='Señal X'><a href='/tiempo-real/grafica-senal-${tag}-x'>X</a></td> <td role='cell' aria-label='Valor ${val}'></td> <td role='cell' aria-label='Fecha ${stamp(t)}'></td> <td role='cell' aria-label='Tendencia ${dir}'></td></tr>`;
+const T0 = Math.floor((Date.now() - 20 * 6e4) / 6e4) * 6e4;
+test('valor actual del SAIH: coma decimal, miles, hora de España y tendencia', () => {
+  const x = parseNow(row('A059H17NRIO1', '0,90 m', T0, 'derecha') + row('A059H65QRIO1', '1.053,5 m³/s', T0, 'abajo') + row('A059H85PQUIN1', '0,0 l/m²', T0, 'derecha') + row('A172G66QRIO2', '9 m³/s', T0, 'arriba'));
+  assert.deepEqual(x.last, { t: T0, q: 1053.5, tq: T0, h: 0.9, th: T0 });
+  assert.equal(x.trend.q.dir, 'down');
+});
+test('valor actual: sin señal de río, con otra unidad, negativo o del futuro no se enseña nada', () => {
+  assert.equal(parseNow(row('E051Z01NEMBA1', '500 msnm', T0, 'derecha')), null);
+  assert.equal(parseNow(row('A059H65QRIO1', '28100 l/s', T0, 'derecha')), null);
+  assert.equal(parseNow(row('A059H65QRIO1', '-1 m³/s', T0, 'derecha')), null);
+  assert.equal(parseNow(row('A059H65QRIO1', '28,1 m³/s', Date.now() + 36e5 * 2, 'derecha')), null);
+  assert.equal(parseNow(undefined), null);
+});
+test('con lectura del navegador, el resumen dice el estado y el bloque separa ahora e histórico', async () => {
+  const old = globalThis.fetch, api = await call('saih-ebro/A047?days=365');
+  globalThis.fetch = async (u) => ({ ok: true, json: async () => (String(u).startsWith('https://www.saihebro.com/') ? { VALORES_ACTUALES: row('A040G65QRIO1', '12,5 m³/s', T0, 'arriba') } : api) });
+  try {
+    const body = { innerHTML: '', clientWidth: 600, querySelectorAll: () => [], querySelector: () => null };
+    const root = { innerHTML: '', classList: { add() {} }, querySelector: (s) => (s === '.fl-body' ? body : null) };
+    const d = { id: 'ara', kind: 'river', grade: 'III', flow: { stations: [{ src: 'saih-ebro', id: 'A040', api: false, name: 'SAIH Ebro', label: 'Boltaña', url: 'https://www.saihebro.com/x' }], rangeStation: 'saih-ebro:A040', ranges: [{ src: 'Rivermap', on: 'q', min: 5, gmin: 8, gmax: 20, max: 40 }] } };
+    mountFlow(root, d);
+    await new Promise((r) => setTimeout(r, 5));
+    assert.match(body.innerHTML, /12,5|13 m³\/s/);
+    assert.match(body.innerHTML, /Histórico hasta el/);
+    assert.doesNotMatch(body.innerHTML, /Sin caudal en directo/);
+    await mountFlowStatus(root, d);
+    assert.match(root.innerHTML, /Nivel ideal/);
+    assert.match(root.innerHTML, /↗ sube/);
+    // El rango es de otra estación, o de una guía que no dice cuál: hay valor, pero ningún veredicto.
+    for (const flow of [{ ...d.flow, rangeStation: 'saih-ebro:A102' }, { ...d.flow, rangeStation: undefined }, { ...d.flow, ranges: [{ ...d.flow.ranges[0], src: 'whitewater.guide' }] }]) {
+      await mountFlowStatus(root, { ...d, flow });
+      assert.match(root.innerHTML, /es de otra estación/);
+      assert.doesNotMatch(root.innerHTML, /Nivel ideal|fs-r /);
+    }
   } finally { globalThis.fetch = old; }
 });

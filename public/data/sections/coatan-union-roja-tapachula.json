@@ -58,10 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/coatan.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 21.98,
+    "matched": true
+  },
   "page": "/rios/coatan/union-roja-tapachula/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 5,
+    "max": 7.5,
+    "text": "5–7,5 h",
+    "basis": "distancia y dificultad"
+  }
 }

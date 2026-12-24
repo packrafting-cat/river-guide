@@ -98,11 +98,11 @@ Código: `functions/_lib/auth.js` es el **único** sitio que comprueba el acceso
 
 Pruebas: `node --test scripts/auth.test.mjs`.
 
-## Histórico del SAIH Ebro
+## Caudal del SAIH Ebro: en directo e histórico
 
-El servidor del SAIH Ebro no contesta a GitHub ni a Cloudflare, así que no hay caudal en directo. El resumen diario desde 1997 (media, mínimo y máximo de caudal y nivel) se descarga a mano con usuario de https://www.saihebro.com/datos/historicos y se convierte con `node scripts/saih-ebro-historico.mjs <fichero>` en `public/data/caudal-historico/saih-ebro/<estación>.json`. Son ficheros estáticos: no gastan escrituras de la D1. Volver a lanzarlo con datos nuevos añade días y no borra nada.
+El servidor del SAIH Ebro no contesta a GitHub ni a Cloudflare. El **valor de ahora** lo pide el navegador de quien abre la ficha (`public/js/saih-ebro-directo.js`), porque el SAIH permite leerlo desde otras webs: una consulta por ficha, guardada 5 minutos. No llega a nuestro servidor, así que esos tramos no salen en la capa de caudal del mapa ni en los avisos. Si falla, la ficha se queda con el histórico y el enlace. El resumen diario desde 1997 (media, mínimo y máximo de caudal y nivel) se descarga a mano con usuario de https://www.saihebro.com/datos/historicos y se convierte con `node scripts/saih-ebro-historico.mjs <fichero>` en `public/data/caudal-historico/saih-ebro/<estación>.json`. Son ficheros estáticos: no gastan escrituras de la D1. Volver a lanzarlo con datos nuevos añade días y no borra nada.
 
-La ficha lo enseña como «Sin caudal en directo. Histórico hasta el…» (1 año, 3 años y Todo), nunca como valor actual, y sirve para proponer el caudal de un descenso pasado. Las fuentes que solo tienen histórico están en `HISTORY` (`public/js/flow-live.js`). Condiciones: citar «SAIH Ebro – Confederación Hidrográfica del Ebro» y la fecha de actualización, sin alterar los datos. Pruebas: `node --test scripts/flow-ebro.test.mjs scripts/saih-ebro-historico.test.mjs`.
+La ficha lo enseña en el gráfico (1 año, 3 años y Todo), nunca como valor actual, y sirve para proponer el caudal de un descenso pasado. Las fuentes que solo tienen histórico están en `HISTORY` (`public/js/flow-live.js`). Condiciones: citar «SAIH Ebro – Confederación Hidrográfica del Ebro» y la fecha de actualización, sin alterar los datos. Pruebas: `node --test scripts/flow-ebro.test.mjs scripts/saih-ebro-historico.test.mjs`.
 
 ## Unidades de los rangos de caudal
 

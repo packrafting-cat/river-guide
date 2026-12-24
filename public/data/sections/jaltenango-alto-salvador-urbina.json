@@ -58,15 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/jaltenango.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 8.06,
+    "matched": false
+  },
   "page": "/rios/jaltenango/alto-salvador-urbina/",
   "engagement": null,
   "split": null,
   "profile": null,
   "durationEst": {
-    "min": 2.5,
-    "max": 3.5,
-    "text": "2,5–3,5 h",
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
     "basis": "distancia y dificultad"
   }
 }

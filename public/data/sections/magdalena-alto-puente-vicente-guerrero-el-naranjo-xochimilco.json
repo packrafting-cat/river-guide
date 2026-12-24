@@ -58,15 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/magdalena.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 24.04,
+    "matched": false
+  },
   "page": "/rios/magdalena/alto-puente-vicente-guerrero-el-naranjo-xochimilco/",
   "engagement": null,
   "split": null,
   "profile": null,
   "durationEst": {
-    "min": 5,
-    "max": 7,
-    "text": "5–7 h",
+    "min": 5.5,
+    "max": 8,
+    "text": "5,5–8 h",
     "basis": "distancia y dificultad"
   }
 }

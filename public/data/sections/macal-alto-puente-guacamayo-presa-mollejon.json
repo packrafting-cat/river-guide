@@ -58,15 +58,18 @@
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/belize/macal-upper.html"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 14.11,
+    "matched": true
+  },
   "page": "/rios/macal/alto-puente-guacamayo-presa-mollejon/",
   "engagement": null,
   "split": null,
   "profile": null,
   "durationEst": {
-    "min": 5,
-    "max": 7,
-    "text": "5–7 h",
+    "min": 4.5,
+    "max": 6.5,
+    "text": "4,5–6,5 h",
     "basis": "distancia y dificultad"
   }
 }

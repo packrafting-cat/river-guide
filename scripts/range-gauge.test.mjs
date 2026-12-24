@@ -46,3 +46,13 @@ test('registro: UUID completos y direcciones que la guía entiende', () => {
   }
   assert.deepEqual(unread, ['Fontaulière (estimado: dos medidores)', 'Ocourt']);
 });
+
+test('SAIH Ebro: se lee la estación del rango, aunque no tenga API, y queda anotada', () => {
+  const E = (id) => `https://www.saihebro.com/tiempo-real/estacion-aforos-${id}`;
+  const f = flow(E('A252'), rm());
+  assert.equal(matchRangeGauge(f, { name: 'Collegats', url: E('A102') }), 'cambiado');
+  assert.deepEqual([f.stations.map((x) => x.id), f.rangeStation], [['A102', 'A252'], 'saih-ebro:A102']);
+  const same = flow(E('A059'), rm());
+  assert.equal(matchRangeGauge(same, { name: 'Gállego', url: E('A059') }), 'mismo');
+  assert.equal(same.rangeStation, 'saih-ebro:A059');
+});
