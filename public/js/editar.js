@@ -4,6 +4,7 @@ import { mountFicha, sectionToFields, diffFields, otherRanges, LABELS } from '/j
 import { contactHtml, mountContact, rememberContact, formErrors, contactErrors } from '/js/form-envio.js?v=1';
 import { FLOW_KEYS, rangeError } from '/js/rango.js?v=1';
 import { creditHtml, mountCredit, readCredit } from '/js/credits.js?v=2';
+import { montarSubida } from '/js/fotos.js?v=9';
 import { readGpx, computeStats, thin } from '/js/gpx-stats.js?v=1';
 
 const $ = (s) => document.querySelector(s);
@@ -12,7 +13,7 @@ const root = $('#editar');
 const MINE = 'rg-propuestas';
 const remember = (p) => { try { const l = JSON.parse(localStorage.getItem(MINE)) || []; localStorage.setItem(MINE, JSON.stringify([p, ...l.filter((x) => x.id !== p.id)].slice(0, 50))); } catch { /* nada */ } };
 
-let sec = null, orig = {}, ficha = null, gpxText = null, stats = null;
+let sube = null, sec = null, orig = {}, ficha = null, gpxText = null, stats = null;
 const q = new URLSearchParams(location.search);
 const sid = q.get('t') || '';
 
@@ -39,6 +40,11 @@ async function start() {
       <p id="gpxinfo"></p>
     </section>
     <section class="pp-step">
+      <h2>¿Tienes fotos de este tramo?</h2>
+      <p>Opcional. Si las tienes en un álbum, pega su enlace arriba, en «Enlaces».</p>
+      <div id="fotos"></div>
+    </section>
+    <section class="pp-step">
       <h2>Tus datos</h2>
       ${contactHtml('Tu nombre o alias')}
       ${creditHtml()}
@@ -50,6 +56,7 @@ async function start() {
     storyTitle: '📝 Comentario para el equipo', storyPh: 'Explica qué has cambiado y por qué (cuándo lo bajaste, con qué caudal…). No se publica.',
     changed: (k, f) => k in diffFields({ [k]: orig[k] }, { [k]: f[k] }, [k]),
   });
+  sube = montarSubida($('#fotos'), { enForm: true, alCambiar: () => { if (sube) meter(); } });
   const drop = $('#drop'), input = $('#file');
   drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
   drop.addEventListener('dragleave', () => drop.classList.remove('over'));
@@ -62,9 +69,10 @@ async function start() {
 }
 
 function meter() {
+  if (!$('#meter')) return; // ya se ha enviado
   const c = changes();
-  const n = Object.keys(c).length + (gpxText ? 1 : 0);
-  $('#meter').textContent = n ? `${n} cambio${n > 1 ? 's' : ''}: ${[...Object.keys(c).map((k) => LABELS[k] || k), ...(gpxText ? ['GPX'] : [])].join(', ')}` : 'Sin cambios todavía.';
+  const fotos = !!sube?.hay(), n = Object.keys(c).length + (gpxText ? 1 : 0) + (fotos ? 1 : 0);
+  $('#meter').textContent = n ? `${n} cambio${n > 1 ? 's' : ''}: ${[...Object.keys(c).map((k) => LABELS[k] || k), ...(gpxText ? ['GPX'] : []), ...(fotos ? ['fotos'] : [])].join(', ')}` : 'Sin cambios todavía.';
 }
 
 async function loadGpx(file) {
@@ -95,23 +103,29 @@ root.addEventListener('input', () => errors.update());
 async function send() {
   const f = ficha.get();
   const c = changes();
-  if (!Object.keys(c).length && !gpxText) { say('No has cambiado nada todavía: pulsa sobre un apartado para editarlo.', true); return; }
+  const cambia = Object.keys(c).length || gpxText;
+  if (!cambia && !sube.hay()) { say('No has cambiado nada todavía: pulsa sobre un apartado para editarlo.', true); return; }
   say('');
   if (!errors.run()) return;
   for (const k of Object.keys(c)) if (!c[k]) c[k] = '(vacío)'; // borrado a propósito
   if (f.story) c.story = f.story;
   if (f.flowSource && FLOW_KEYS.some((k) => k in c)) c.flowSource = f.flowSource;
   const before = Object.fromEntries(Object.keys(c).filter((k) => k !== 'story' && k !== 'flowSource').map((k) => [k, orig[k] ?? '']));
-  const b = $('#send'); b.disabled = true;
+  const b = $('#send'), firma = readCredit(root) || '', vuelve = `<p><a class="pp-btn" href="${esc(sec.page || `/?t=${sid}`)}">Volver a la ficha</a> <a class="pp-btn alt" href="/mi/">Ver mis aportaciones</a></p>`; b.disabled = true;
+  // Las fotos se suben al terminar: no dependen de que se acepten los cambios.
+  const subir = () => { if (!sube.hay()) return; root.querySelector('[data-subida]').append(caja); sube.enviar(`tramo:${sid}`, firma); };
+  const caja = $('#fotos');
+  if (!cambia) { root.innerHTML = `<section class="pp-step pp-done"><h2>¡Gracias! 🛶</h2><p><b>${esc(sec.river)} · ${esc(sec.section)}</b></p><div data-subida></div>${vuelve}</section>`; subir(); root.scrollIntoView({ block: 'start' }); return; }
   try {
     const r = await fetch('/api/propuestas', { method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ kind: 'edit', sid, fields: c, orig: before, gpx: gpxText || undefined, stats: stats || undefined, credit: readCredit(root), contact: { name: $('#cname').value.trim(), email: $('#cmail').value.trim() } }) });
+      body: JSON.stringify({ kind: 'edit', sid, fields: c, orig: before, gpx: gpxText || undefined, stats: stats || undefined, credit: firma, contact: { name: $('#cname').value.trim(), email: $('#cmail').value.trim() } }) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { say(d.error || 'No se ha podido enviar. Inténtalo más tarde.', true); b.disabled = false; return; }
     rememberContact({ name: $('#cname').value.trim(), email: $('#cmail').value.trim() }, $('#cremember').checked);
     remember({ id: d.id, key: d.key, name: `Mejora: ${sec.river} · ${sec.section}`, date: new Date().toISOString(), kind: 'edit', sid });
     root.innerHTML = `<section class="pp-step pp-done"><h2>¡Gracias! 🛶</h2><p>Hemos recibido tu mejora de <b>${esc(sec.river)} · ${esc(sec.section)}</b> (${Object.keys(c).filter((k) => k !== 'story' && k !== 'flowSource').length + (gpxText ? 1 : 0)} cambios). La revisaremos y, si todo cuadra, la verás en la ficha.</p>
-      <p><a class="pp-btn" href="${esc(sec.page || `/?t=${sid}`)}">Volver a la ficha</a> <a class="pp-btn alt" href="/mi/">Ver mis aportaciones</a></p></section>`;
+      <div data-subida></div>${vuelve}</section>`;
+    subir();
   } catch { say('No se ha podido enviar. Inténtalo más tarde.', true); b.disabled = false; }
 }
 

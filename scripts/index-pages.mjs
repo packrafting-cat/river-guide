@@ -838,7 +838,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
     path: 'mi', title: 'Mi River Guide', desc: 'Tus favoritos, los tramos que sigues y tus aportaciones a la comunidad de The River Guide.',
     h1: 'Mi River Guide', lead: 'Tus favoritos, los tramos que sigues y todo lo que has aportado a la comunidad desde este navegador.', tabs: 'mi',
     body: '<div id="mi"><p class="loading">Cargando…</p></div>', script: '/js/mi.js?v=17',
-  }), pic(5)).replace('</head>', '  <link rel="stylesheet" href="/css/companeros.css?v=2">\n  <link rel="stylesheet" href="/css/mi.css?v=9">\n  <link rel="stylesheet" href="/css/fotos.css?v=6">\n</head>'))) n++;
+  }), pic(5)).replace('</head>', '  <link rel="stylesheet" href="/css/companeros.css?v=2">\n  <link rel="stylesheet" href="/css/mi.css?v=9">\n  <link rel="stylesheet" href="/css/fotos.css?v=7">\n</head>'))) n++;
   const expFile = path.join(publicDir, 'data', 'expediciones.json');
   const exps = await readFile(expFile, 'utf8').then(JSON.parse).catch(() => null);
   // Calendario al que suscribirse desde iPhone, Mac, Outlook… (los mismos eventos que /calendario/).
@@ -870,7 +870,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'editar', 'index.html'), shellPage(tEd, site, {
     path: 'editar', title: 'Mejora una ficha', desc: 'Corrige o completa la ficha de un tramo de The River Guide directamente sobre la ficha; revisamos los cambios antes de publicarlos.',
     h1: 'Mejora esta ficha', lead: 'Corrige o completa lo que sepas directamente sobre la ficha. Revisamos cada cambio antes de publicarlo.',
-    body: '<div id="editar"><p class="loading">Cargando…</p></div>', script: '/js/editar.js?v=12',
+    body: '<div id="editar"><p class="loading">Cargando…</p></div>', script: '/js/editar.js?v=13',
   }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/propuesta.css?v=12">\n  <link rel="stylesheet" href="/css/app.css')
     .replace('<script type="module" src="/js/editar.js', '<script src="/vendor/leaflet/leaflet.js"></script>\n  <script type="module" src="/js/editar.js'))) n++;
   const srcList = await readFile(path.join(publicDir, 'data', 'fuentes.json'), 'utf8').then(JSON.parse).catch(() => null);

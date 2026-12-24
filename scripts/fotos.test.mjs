@@ -196,3 +196,19 @@ test('ficha de compañero: se comparte al aprobar la propuesta, y deja de estarl
   await go(d.id, 'ana', 'DELETE', {}); assert.equal(ficha().avatar, null);
   const e = await sube(); await pide('add-photo', [e.id]); await go(e.id, 'ana', 'DELETE', {}); assert.equal(lista().at(-1).status, 'rejected');
 });
+test('portada de un evento: se revisa con su propuesta, y al sustituirla o quitarla deja de compartirse', async (t) => {
+  const { go, subir, web, sql, env } = await sitio(t);
+  const ev = [{ id: 'EV1', name: 'Encuentro', start: '2027-05-01' }]; env.ASSETS = { fetch: async (u) => Response.json(/eventos\.json/.test(String(u)) ? ev : []) };
+  const com = async (path, as, b, method = 'POST') => { const r = await comunidad({ env, params: { path: path.split('/') }, waitUntil() {}, request: new Request(`${SITE}/api/community/${path}`, { method, headers: { origin: SITE, 'content-type': 'application/json', ...(as ? { cookie: go.cookie[as] } : {}) }, ...(b ? { body: JSON.stringify(b) } : {}) }) }); return { s: r.status, j: await r.json() }; };
+  const sube = async (as) => { const x = await subir(as, { ctx: 'portada:event.EV1' }); assert.equal((await x.fin()).j.estado, 'rev'); return x.a; };
+  const pide = (foto, as) => com('cover-proposal', as, { key: 'event:EV1', foto, credit: 'Leo', permission: true, cid: CID });
+  const a = await sube('leo'), b = await sube(''), id = () => sql.prepare('SELECT MAX(id) AS n FROM cover_proposals').get().n, portada = async () => (await com('covers', '', null, 'GET')).j.covers['event:EV1'];
+  assert.equal((await pide(a.id, 'ana')).s, 400, 'la de otra persona no vale'); assert.equal((await pide(a.id, 'leo')).s, 200); assert.ok(!web(a).publica); assert.equal((await go('equipo', 'edu')).j.fotos.length, 0);
+  assert.equal((await com(`admin/cover/${id()}`, 'edu', { status: 'ok' })).s, 200); assert.ok(web(a).publica); assert.match((await portada()).url, /\/d\/.*=w1600$/);
+  assert.equal((await pide(b.id, '')).s, 200, 'también sin cuenta'); await com(`admin/cover/${id()}`, 'edu', { status: 'ok' }); assert.ok(web(b).publica && !web(a).publica, 'la sustituida deja de compartirse');
+  assert.equal((await go(b.id, '', 'DELETE', {})).s, 200); assert.equal(await portada(), undefined);
+});
+test('las del calendario propio no salen en ninguna galería', async (t) => {
+  const { go, club, subir } = await sitio(t); await club(); const { a, fin } = await subir('ana', { ctx: 'mio' }); assert.equal((await fin()).j.estado, 'ok');
+  assert.equal((await go('?ctx=mio')).s, 404); assert.equal((await go('equipo', 'edu')).j.ultimas.length, 0); await go(a.id, 'ana', 'PUT', { vis: 'no' }); assert.equal((await go('mias', 'ana')).j.fotos[0].vis, 'si');
+});

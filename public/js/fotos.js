@@ -3,9 +3,9 @@
  *   import { montarSubida, montarGaleria } from '/js/fotos.js?v=1';
  *   const g = montarGaleria(el, { ctx: 'tramo:mijares-…' });      // o { mias: true }
  *   montarSubida(el, { ctx: 'tramo:mijares-…', alAcabar: g.recargar });
- * Los estilos están en /css/fotos.css. A dónde va cada archivo: functions/_lib/fotos.js.
+ * Los estilos (/css/fotos.css) se cargan solos. A dónde va cada archivo: functions/_lib/fotos.js.
  */
-import { LADO, LADO_CAL, MAX_ORIGINAL, MAX_WEB, TIPOS, fechaExif, paraVisor, reducir } from './fotos-modelo.js?v=3';
+import { APARTE, DE_IMPRENTA, LADO, LADO_CAL, MAX_ORIGINAL, MAX_WEB, TIPOS, fechaExif, paraVisor, reducir } from './fotos-modelo.js?v=4';
 import * as drive from './fotos-drive.js?v=2';
 import { openGallery } from './gallery.js?v=2';
 import { call } from './passkey.js?v=1';
@@ -25,6 +25,12 @@ async function api(path, method = 'GET', body) {
   if (!r.ok) throw Object.assign(new Error(j.error || 'No se ha podido guardar. Vuelve a intentarlo.'), { status: r.status, code: j.code });
   return j;
 }
+let hoja;
+/** Se cumple cuando están los estilos. */
+export const estilos = () => hoja ||= new Promise((ok) => {
+  if ([...document.styleSheets].some((x) => /\/fotos[.-][^/]*css/.test(x.href || ''))) { ok(); return; }
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/css/fotos.css?v=7'; l.onload = l.onerror = ok; document.head.append(l);
+});
 let modo;
 const como = () => modo ||= api('/como').catch((e) => { modo = null; throw e; });
 /** ¿Es socio quien mira? De momento, las páginas públicas solo enseñan el botón de subir a los socios. */
@@ -46,8 +52,9 @@ const fecha = async (f) => fechaExif(new Uint8Array(await f.slice(0, 256e3).arra
  * enForm: dentro de otro formulario. No tiene botón propio: las fotos se eligen y se mandan con enviar(ctx), cuando lo demás ya ha llegado. */
 export function montarSubida(el, { ctx, enForm = false, nota: texto = '', vale = null, noVale = '', max = Infinity, alCambiar = () => {}, alAcabar = () => {} }) {
   const tope = () => (typeof max === 'function' ? max() : max);
+  const aparte = enForm || !!texto; // ya se explica fuera a dónde van: sin «Solo para mí» ni resumen de privacidad propio
   let espera = enForm, firma = null, list = [], n = 0, busy = false, info = null, lock = null, abierto = false;
-  el.classList.add('fsub');
+  estilos(); el.classList.add('fsub');
   el.innerHTML = `<div class="fsub-top"><label class="btn fsub-add">Añadir fotos<input type="file" accept="${TIPOS.join(',')}" multiple></label><p class="fsub-note"><span data-note></span> <span data-en hidden><span data-cta></span> <button type="button" class="btn-link" data-fuera>Desconectar</button></span></p></div>
     <ul class="fsub-list" hidden></ul>
     <div class="fsub-club" hidden><p class="fsub-h">Guarda tus fotos en tu cuenta del club</p>
@@ -68,13 +75,14 @@ export function montarSubida(el, { ctx, enForm = false, nota: texto = '', vale =
     if (!info) return;
     $('[data-note]').textContent = !info.casa ? 'Ahora no se pueden subir fotos.' : texto || (info.casa === 'socio' || info.socio ? info.directo ? 'Se ven en la guía. Los originales se guardan en tu Drive del club, sin compartir.' : 'Se ven en la guía. Los originales no se comparten.' : 'Se ven en la guía cuando el equipo las revisa.');
     $('[data-en]').hidden = !info.club || info.directo; $('[data-cta]').textContent = info.google; $('[data-fuera]').disabled = busy;
-    $('.fsub-priv').hidden = !info.cuenta || enForm; input.disabled = !info.casa || busy; $('.fsub-add').classList.toggle('off', input.disabled);
+    $('.fsub-priv').hidden = !info.cuenta || aparte; input.disabled = !info.casa || busy; $('.fsub-add').classList.toggle('off', input.disabled);
   };
   const pintar = () => {
     const q = quedan(); alCambiar(q.length);
     if (!q.length) abierto = false;
     ul.hidden = !list.length; $('.fsub-go').hidden = $('.fsub-datos').hidden = (!q.length && !busy) || abierto || espera;
-    if (enForm) { $('.fsub-datos').hidden = true; $('.fsub-mias').hidden = !q.length || !espera; $('.fsub-top').hidden = !espera; } $('.fsub-club').hidden = !abierto;
+    if (aparte) { $('.fsub-datos').hidden = true; $('.fsub-mias').hidden = !q.length || (enForm && !espera); }
+    if (enForm) $('.fsub-top').hidden = !espera; $('.fsub-club').hidden = !abierto;
     $('[data-ven]').textContent = priv.checked ? 'Has marcado «Solo para mí»: no se enseñan en la guía.' : 'En la guía se enseña una copia, sin la ubicación.';
     go.disabled = busy || !q.length; priv.disabled = busy;
     go.textContent = busy ? 'Subiendo…' : q.some((x) => x.st === 'mal') && q.every((x) => x.st === 'mal') ? 'Reintentar' : q.length === 1 ? 'Subir 1 foto' : `Subir ${q.length} fotos`;
@@ -108,7 +116,7 @@ export function montarSubida(el, { ctx, enForm = false, nota: texto = '', vale =
 
   async function una(x, vis, casa) {
     estado(x, 'sube');
-    const bar = x.li.querySelector('progress'), { blob, w, h } = await copia(x.f, ctx === 'calendario' ? LADO_CAL : LADO), t = await fecha(x.f), all = x.f.size + blob.size, hecho = [0, 0];
+    const bar = x.li.querySelector('progress'), { blob, w, h } = await copia(x.f, DE_IMPRENTA.test(ctx) ? LADO_CAL : LADO), t = await fecha(x.f), all = x.f.size + blob.size, hecho = [0, 0];
     const av = (i, size) => (p) => { hecho[i] = p * size; bar.value = (hecho[0] + hecho[1]) / all; };
     const s = await api('/subir', 'POST', { ctx, casa, type: x.f.type, size: x.f.size, web: blob.size, w, h, t, vis, ...(firma === null ? {} : { firma }) });
     const web = await drive.mandar(s.web, blob, av(0, blob.size)), orig = await drive.mandar(s.orig, x.f, av(1, x.f.size));
@@ -166,7 +174,7 @@ export function montarSubida(el, { ctx, enForm = false, nota: texto = '', vale =
  */
 export function montarGaleria(el, { ctx = '', mias = false, vacio = '', max = Infinity, fotos: dadas, sitio, alCargar = () => {} } = {}) {
   let fotos = dadas || [], todas = false;
-  el.classList.add('fgal');
+  estilos(); el.classList.add('fgal');
   // Una foto que ya no está en Drive (cuenta cerrada, borrada a mano) no deja un hueco roto.
   if (!mias) el.addEventListener('error', (e) => { const li = e.target.closest?.('li'); if (li) li.hidden = true; }, true);
   const say = (t) => { el.querySelector('.fgal-msg').textContent = t; };
@@ -176,7 +184,7 @@ export function montarGaleria(el, { ctx = '', mias = false, vacio = '', max = In
     el.innerHTML = `<ul class="fgal-list">${ver.map((f, i) => {
       const s = sitio?.(f.ctx);
       const tag = !mias ? '' : f.vis === 'no' ? 'Solo para mí' : { rev: 'Por revisar', no: 'Retirada' }[f.estado] || '';
-      return `<li><button type="button" class="fgal-pic" data-i="${i}" aria-label="${esc(f.pie || `Foto ${i + 1}`)}"><img src="${esc(paraVisor(f).mosaic)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">${tag ? `<span class="fgal-tag">${tag}</span>` : ''}</button>${s ? `<a class="fgal-sitio" href="${esc(s.href)}">${esc(s.t)}</a>` : ''}${mias ? `<div class="fgal-acts">${/^(calendario$|persona:)/.test(f.ctx) ? '<span></span>' : `<button type="button" class="btn-link" data-vis="${i}">${f.vis === 'si' ? 'Solo para mí' : 'Hacer pública'}</button>`}<button type="button" class="btn-link" data-del="${i}">Quitar</button></div>` : ''}</li>`;
+      return `<li><button type="button" class="fgal-pic" data-i="${i}" aria-label="${esc(f.pie || `Foto ${i + 1}`)}"><img src="${esc(paraVisor(f).mosaic)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">${tag ? `<span class="fgal-tag">${tag}</span>` : ''}</button>${s ? `<a class="fgal-sitio" href="${esc(s.href)}">${esc(s.t)}</a>` : ''}${mias ? `<div class="fgal-acts">${APARTE.test(f.ctx) && !f.ctx.startsWith('propuesta:') ? '<span></span>' : `<button type="button" class="btn-link" data-vis="${i}">${f.vis === 'si' ? 'Solo para mí' : 'Hacer pública'}</button>`}<button type="button" class="btn-link" data-del="${i}">Quitar</button></div>` : ''}</li>`;
     }).join('')}</ul>${ver.length < fotos.length ? `<p class="fgal-mas"><button type="button" class="btn" data-mas>Ver más fotos (${fotos.length - ver.length})</button></p>` : ''}<p class="fgal-msg" role="status" aria-live="polite"></p>`;
   };
   const recargar = async () => {

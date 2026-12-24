@@ -15,6 +15,7 @@ const nombre = (m) => (m ? MESES[m - 1] : 'Portada'), limitar = (n, a, b) => Mat
  * Monta el editor sobre los elementos de la página (los mismos id en /admin/calendario/ y en /calendario-2027/mio/).
  *   datos(tipo) → { eventos, festivos } · titulo(tipo) → el de la portada · faltas(página, ppp) → lo que le falta
  *   cargar(tipo) → { mes: { p, v } } · guardar(tipo, mes, hoja) → { v } o { choque: true }
+ *   subir(hueco, enseñar) → si está, se pueden subir fotos propias: enseñar([{ u, w, h }])
  *   candidatas() → fotos aceptadas · albumes({ tipo, mes, usados }) → <option> con más álbumes · fotoUrl(src, ancho) → de dónde sale la foto para imprimir
  */
 export function montarEditor(op) {
@@ -154,17 +155,17 @@ $('#vista').onpointerup = () => {
 $('#vista').onpointercancel = () => { if (arrastre?.movido) cambio(); arrastre = null; };
 
 // --------------------------------------------------------------- elegir foto
-const OTRO = 'otro', VOTADAS = 'votadas'; let abierto = 0, candidatas = [];
+const OTRO = 'otro', SUBIR = 'subir', VOTADAS = 'votadas'; let abierto = 0, candidatas = [];
 const usados = () => [...new Set(Object.values(todo).flatMap((l) => Object.values(l).flatMap((h) => h.p.fotos.filter(Boolean).map((f) => f.album))).filter(Boolean))];
 const opcion = (v, t) => `<option value="${esc(v)}">${esc(t)}</option>`;
-const albumes = () => `${opcion('', 'Elige de dónde')}${candidatasDe().length ? opcion(VOTADAS, `Candidatas de los socios (${candidatasDe().length})`) : ''}${opcion(OTRO, 'Pegar un enlace de Google Fotos')}${op.albumes({ tipo, mes: actual, usados: usados() })}`;
+const albumes = () => `${opcion('', 'Elige de dónde')}${candidatasDe().length ? opcion(VOTADAS, `Candidatas de los socios (${candidatasDe().length})`) : ''}${op.subir ? opcion(SUBIR, 'Subir fotos mías') : ''}${opcion(OTRO, 'Pegar un enlace de Google Fotos')}${op.albumes({ tipo, mes: actual, usados: usados() })}`;
 /** Las aceptadas de este calendario y mes, de más a menos votadas. */
 const candidatasDe = () => candidatas.filter((f) => f.estado === 'si' && f.tipo === tipo && f.mes === actual);
 async function abrirFotos() {
   try { candidatas = await op.candidatas(); } catch { /* sin candidatas, quedan los álbumes */ }
   const n = visibles(hoja().p).length;
   $('#fotos-t').textContent = `${nombre(actual)}${n > 1 ? ` · foto ${sel + 1}` : ''}`;
-  $('#album').innerHTML = albumes(); $('#album').value = ''; $('#otro').hidden = $('#ver').hidden = true; $('#rejilla').innerHTML = ''; $('#aviso').textContent = '';
+  $('#album').innerHTML = albumes(); $('#album').value = ''; $('#otro').hidden = $('#ver').hidden = true; if (op.subir) $('#sube').hidden = true; $('#rejilla').innerHTML = ''; $('#aviso').textContent = '';
   $('#fotos').showModal();
   if (candidatasDe().length) { $('#album').value = VOTADAS; verCandidatas(); }
 }
@@ -186,7 +187,7 @@ function enseñar(fotos, u, error) {
 }
 $('#elegir').onclick = abrirFotos;
 $('#cerrar').onclick = () => $('#fotos').close();
-$('#album').onchange = (e) => { const u = e.target.value; $('#otro').hidden = $('#ver').hidden = u !== OTRO; if (u === OTRO) $('#enlace').focus(); else if (u === VOTADAS) verCandidatas(); else if (u) verAlbum(u); };
+$('#album').onchange = (e) => { const u = e.target.value; $('#otro').hidden = $('#ver').hidden = u !== OTRO; if (op.subir) $('#sube').hidden = u !== SUBIR; if (op.subir && u === SUBIR) { abierto++; $('#rejilla').innerHTML = ''; $('#aviso').textContent = ''; op.subir($('#sube'), (l) => { if ($('#album').value === SUBIR) enseñar(l, ''); }); } else if (u === OTRO) $('#enlace').focus(); else if (u === VOTADAS) verCandidatas(); else if (u) verAlbum(u); };
 $('#abrir').onsubmit = (e) => { e.preventDefault(); const u = $('#enlace').value.trim(); if (esAlbum(u)) verAlbum(u); else $('#aviso').textContent = 'Pega el enlace para compartir de un álbum de Google Fotos.'; };
 $('#rejilla').onclick = (e) => {
   const b = e.target.closest('button'); if (!b) return;

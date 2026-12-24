@@ -1,6 +1,8 @@
 // /calendario-2027/mio/: descargar los calendarios acabados o hacerse el propio a partir de uno. Solo lo ve quien lo hace.
 import { call } from '/js/passkey.js?v=1';
 import { montarEditor } from '/admin/calendario/editor.js';
+import { montarSubida } from '/js/fotos.js?v=9';
+import { LADO_CAL, reducir } from '/js/fotos-modelo.js?v=4';
 import { MESES, TIPOS } from '/js/calendario-fotos-modelo.js';
 import { comoEventos, faltas, leerMio, nuevo } from '/js/calendario-mio-modelo.js';
 
@@ -26,6 +28,17 @@ function portadas() {
 }
 
 // ------------------------------------------------------------- editor
+/** Sus fotos para este calendario: las que ya subió y el botón para añadir más. */
+let subida = null;
+async function subir(hueco, ensenar) {
+  const ver = async () => {
+    const l = (await fetch('/api/fotos/mias', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({}))).fotos || [];
+    const mias = l.filter((f) => f.ctx === 'mio' && f.estado === 'ok').map((f) => { const [w, h] = reducir(f.w, f.h, LADO_CAL); return { u: f.src, w, h }; });
+    if (mias.length) ensenar(mias);
+  };
+  subida ||= montarSubida(hueco, { ctx: 'mio', nota: 'Solo salen en tu calendario. Se guardan en tu Drive del club.', alAcabar: ver });
+  await ver();
+}
 const comun = (m) => D.acabados[mio.tipo].paginas[m];
 const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 /** Solo se guardan las láminas distintas de la común: lo demás sigue al día si el equipo la corrige. */
@@ -52,6 +65,7 @@ async function abrir() {
     tipo: mio.tipo, datos: nuevas, titulo: () => mio.titulo || COMUN, faltas,
     cargar: async () => Object.fromEntries(Array.from({ length: 13 }, (_, m) => [m, { p: copia(mio.paginas[m] || comun(m)), v: 0 }])),
     async guardar(t, m, h) { const p = leerMio({ ...nuevo(t), paginas: { [m]: h.p } }); if (p.error) throw new Error(p.error); if (igual(p.mio.paginas[m], comun(m))) delete mio.paginas[m]; else mio.paginas[m] = p.mio.paginas[m]; $('#original').hidden = !mio.paginas[editor.mes]; await guardarYa(); return { v: 0 }; },
+    subir,
     candidatas: async () => (await api('')).fotos.filter((f) => f.estado === 'si'),
     albumes: ({ usados }) => (usados.length ? `<optgroup label="Tus álbumes">${usados.map((u) => `<option value="${esc(u)}">…${esc(u.slice(-8))}</option>`).join('')}</optgroup>` : ''),
     fotoUrl: (u, w) => `/api/calfotos/foto?u=${encodeURIComponent(u)}&w=${w}`,

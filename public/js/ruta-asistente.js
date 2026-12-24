@@ -225,7 +225,7 @@ export const STEPS = {
     html: (f) => `<div class="pp-form"><div class="wide tp-box"><b>Cómo llegar y volver</b><small>Puedes marcar varios</small>${transportPicker(f.transport, 'data-k="transport"')}</div>
       ${field('Duración', 'duration', f, 'placeholder="3 h"')}${field('Distancia (km)', 'km', f, 'inputmode="decimal"')}
       ${area('Aparcamiento, lanzadera, permisos…', 'logistics', f, 'Dónde dejar el coche, si hace falta permiso, transporte público…')}</div>` },
-  story: { title: 'Cuéntanos cómo es', help: 'Dos o tres frases bastan. Si tienes ruta de Wikiloc, fotos o vídeo, pega el enlace.', has: (f) => !!f.description,
+  story: { title: 'Cuéntanos cómo es', help: 'Dos o tres frases bastan. Si tienes ruta de Wikiloc, un álbum o un vídeo, pega el enlace. Las fotos las podrás subir al final.', has: (f) => !!f.description,
     html: (f) => `<div class="pp-form">${area('Descripción', 'description', f, 'El paisaje, el carácter del río, para quién es…')}${field('Wikiloc', 'wikilocUrl', f, 'type="url" placeholder="https://…"')}${field('Álbum de fotos', 'photosUrl', f, 'type="url" placeholder="https://…"')}${field('Vídeo', 'videoUrl', f, 'type="url" placeholder="https://…"')}</div>` },
 };
 

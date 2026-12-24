@@ -43,7 +43,7 @@ import { ensureHazards, normalizeHazard, addHazard, publicHazards, hazardList, H
 import { normalizeDescent, withTexts, resolveFlow, ensureDescents, nameKey } from '../../_lib/descents.js';
 import { normalizeLists } from '../../_lib/companion-lists.js';
 import { photoId } from '../../_lib/companion-photos.js';
-import { resolverPersona } from '../../_lib/fotos.js';
+import { ensureFotos, fotoPropuesta, resolverPropuesta, soltar } from '../../_lib/fotos.js';
 import { soltarViejas, subidasPara } from '../../_lib/companion-subidas.js';
 import { normalizeProposal, photoProposalPatch, photoKinds, proposalKinds } from '../../_lib/companion-proposals.js';
 
@@ -71,6 +71,7 @@ async function schema(db) {
   ]);
   await ensureDescents(db);
   await ensureHazards(db);
+  try { await db.prepare('ALTER TABLE cover_proposals ADD COLUMN foto TEXT').run(); } catch { /* ya existe */ }
   for (const c of ['feel', 'day']) try { await db.prepare(`ALTER TABLE ratings ADD COLUMN ${c} TEXT`).run(); } catch { /* ya existe */ }
   for (const c of ['scenery', 'ww']) try { await db.prepare(`ALTER TABLE ratings ADD COLUMN ${c} INTEGER`).run(); } catch { /* ya existe */ }
   try { await db.prepare('ALTER TABLE corrections ADD COLUMN cid TEXT').run(); } catch { /* ya existe */ }
@@ -323,7 +324,7 @@ async function moderateCompanion(request,env,db,id) {
   if(status==='rejected'||!(isLists||isTop||photoKinds.has(proposal.kind))){
     const result = await db.prepare("UPDATE companion_proposals SET status=?,updated=? WHERE id=? AND status='open'").bind(status,now(),id).run();
     if (!result.meta.changes) return json({error:'La propuesta ya se ha revisado.'},409);
-    const {foto}=JSON.parse(proposal.payload);if(foto)await resolverPersona(db,env,foto,false);
+    const {foto}=JSON.parse(proposal.payload);if(foto)await resolverPropuesta(db,env,foto,false);
     return json({ok:true, notification: status==='done' ? await notifyCommunityAccepted(db,proposal.cid,'companion') : null});
   }
   const c=await publishedCompanion(env,request,proposal.companion);
@@ -341,7 +342,7 @@ async function moderateCompanion(request,env,db,id) {
   try{const data=JSON.parse(proposal.payload);if(isTop&&!/^u:./.test(proposal.cid||''))throw Error('La propuesta no viene de una cuenta.');patch=isTop?{uid:proposal.cid.slice(2)}:isLists?normalizeLists(data.lists):photoProposalPatch(proposal.kind,data,current)}catch(e){return json({error:e.message},409)}
   // La foto subida a la guía se comparte antes de ponerla en la ficha, para que no salga rota.
   const {foto}=JSON.parse(proposal.payload);
-  if(foto){const r=await resolverPersona(db,env,foto,true);if(r.error)return json({error:r.error},r.status);}
+  if(foto){const r=await resolverPropuesta(db,env,foto,true);if(r.error)return json({error:r.error},r.status);}
   const desired=JSON.stringify({...current,...patch}),updated=now();
   // Compare-and-swap to avoid losing edits made in the photo selector while moderating.
   // Both statements form a single atomic D1 batch; only close when the new photo state is persisted.
@@ -370,10 +371,19 @@ async function coverBody(request){
   const bytes=new Uint8Array(size);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.byteLength;}
   try{return JSON.parse(new TextDecoder().decode(bytes));}catch{return null;}
 }
+const portadaCtx=key=>'portada:'+String(key||'').replace(':','.'); // «:» separa el uso de su clave
 async function addCover(request,env,db){
   const b=await coverBody(request);
   if(!b)return json({error:'La propuesta es demasiado grande o no es válida.'},400);
   if(b.web)return json({ok:true,pending:true});
+  // foto: la que acaba de subir a la guía. Si no, url, el enlace de una imagen (jpeg: páginas abiertas antes del 24/12/2026).
+  let foto='';
+  if(b.foto){
+    await ensureFotos(db);
+    const x=await fotoPropuesta(db,b.foto,{quien:await identity(request,env,b.cid),ctx:portadaCtx(b.key)});
+    if(!x)return json({error:'No encontramos las fotos que has subido. Vuelve a elegirlas.'},400);
+    foto=x.foto;b.url=x.url+'=w1600';b.jpeg='';
+  }
   const p=normalizeCoverProposal(b);if(p.error)return json({error:p.error},400);
   const target=await resolveCoverTarget(env,request,p.key);
   if(!target)return json({error:'El evento o expedición no está disponible.'},404);
@@ -382,8 +392,8 @@ async function addCover(request,env,db){
   const cid=await identity(request,env,p.cid);
   const pending=await db.prepare("SELECT COUNT(*) AS n FROM cover_proposals WHERE cid=? AND status='open'").bind(cid).first();
   if(pending.n>=5)return json({error:'Ya tienes cinco fotos pendientes de revisión.'},429);
-  await db.prepare("INSERT INTO cover_proposals (target,label,url,jpeg,credit,title,source,email,status,created,ip,cid) VALUES (?,?,?,?,?,?,?,?,'open',?,?,?)")
-    .bind(target.key,target.label,p.url,p.jpeg,p.credit,p.title,p.source,p.email,now(),ip,cid).run();
+  await db.prepare("INSERT INTO cover_proposals (target,label,url,jpeg,credit,title,source,email,status,created,ip,cid,foto) VALUES (?,?,?,?,?,?,?,?,'open',?,?,?,?)")
+    .bind(target.key,target.label,p.url,p.jpeg,p.credit,p.title,p.source,p.email,now(),ip,cid,foto).run();
   await notifyAdmins(db,{title:'Foto propuesta · '+target.label,body:'Nueva portada pendiente de revisar',url:'/admin/comunidad/'}).catch(()=>{});
   return json({ok:true,pending:true});
 }
@@ -393,7 +403,7 @@ async function listCovers(db){
   return json({covers});
 }
 async function coverList(db,open){
-  const {results}=await db.prepare("SELECT id,target,label,url,credit,title,source,email,status,created AS date,updated,CASE WHEN jpeg<>'' THEN 1 ELSE 0 END AS uploaded FROM cover_proposals WHERE status "+(open?"= 'open'":"<> 'open'")+" ORDER BY id "+(open?"ASC LIMIT 500":"DESC LIMIT 100")).all();
+  const {results}=await db.prepare("SELECT id,target,label,url,foto,credit,title,source,email,status,created AS date,updated,CASE WHEN jpeg<>'' THEN 1 ELSE 0 END AS uploaded FROM cover_proposals WHERE status "+(open?"= 'open'":"<> 'open'")+" ORDER BY id "+(open?"ASC LIMIT 500":"DESC LIMIT 100")).all();
   return results;
 }
 async function coverImage(db,id,admin=false){
@@ -410,19 +420,23 @@ async function award(request, env, db, kind, id, status, cat) {
 async function moderateCover(request,env,db,id){
   const {status}=await body(request);
   if(!['ok','rejected'].includes(status))return json({error:'Estado no válido.'},400);
-  const proposal=await db.prepare("SELECT target,status,cid FROM cover_proposals WHERE id=?").bind(id).first();
+  const proposal=await db.prepare("SELECT target,status,cid,foto FROM cover_proposals WHERE id=?").bind(id).first();
   if(!proposal||!['open','ok'].includes(proposal.status)||status==='ok'&&proposal.status!=='open')return json({error:'La propuesta ya se ha revisado o no existe.'},409);
   if(status==='rejected'){
     await db.prepare("UPDATE cover_proposals SET status='rejected',updated=? WHERE id=? AND status IN ('open','ok')").bind(now(),id).run();
+    if(proposal.foto)await resolverPropuesta(db,env,proposal.foto,false);
     return json({ok:true,...await award(request,env,db,'cover',id,status)});
   }
   if(!await resolveCoverTarget(env,request,proposal.target))return json({error:'El evento o expedición ya no es público.'},409);
+  if(proposal.foto){const r=await resolverPropuesta(db,env,proposal.foto,true);if(r.error)return json({error:r.error},r.status);}
+  const antes=(await db.prepare("SELECT url FROM cover_proposals WHERE target=? AND status='ok' AND foto<>''").bind(proposal.target).all()).results;
   // Una aprobación sustituye la anterior de forma atómica; la foto antigua queda en el histórico privado.
   const changed=await db.batch([
     db.prepare("UPDATE cover_proposals SET status='superseded',updated=? WHERE target=? AND status='ok' AND EXISTS (SELECT 1 FROM cover_proposals WHERE id=? AND status='open')").bind(now(),proposal.target,id),
     db.prepare("UPDATE cover_proposals SET status='ok',updated=? WHERE id=? AND status='open'").bind(now(),id)
   ]);
   if(!changed[1]?.meta?.changes)return json({error:'La propuesta cambió mientras la revisabas.'},409);
+  for(const x of antes)await soltar(db,env,x.url).catch(e=>console.error('fotos:',e?.message));
   return json({ok:true, ...await award(request,env,db,'cover',id,status), notification:await notifyCommunityAccepted(db,proposal.cid,'cover')});
 }
 
