@@ -23,7 +23,7 @@
  *   POST /api/stats/hit        → { id, via: 'mapa' | 'ficha', from: 'fuera' | 'mapa' | 'guia', src }   (público)
  *   POST /api/stats/visit      → { src }                         (público)
  *   POST /api/stats/page       → { path, visit }                 (solo equipo)
- *   GET  /api/stats?days=30&team=1 → { web, tramos, sources, team, config }         (zona «estadisticas»)
+ *   GET  /api/stats?days=30&team=1 (days=0: hoy) → { web, tramos, sources, team, config }         (zona «estadisticas»)
  */
 import { deny, whoami } from '../../_lib/auth.js';
 import { riverReader, seenSection } from '../../_lib/activity.js';
@@ -242,9 +242,10 @@ export async function onRequest({ request, env, params }) {
   const no = await deny(request, env, 'estadisticas');
   if (no) return no;
   const q = new URL(request.url).searchParams, withTeam = q.get('team') === '1';
-  const days = Math.min(Math.max(parseInt(q.get('days'), 10) || 30, 1), 366);
+  const asked = parseInt(q.get('days'), 10), days = Number.isNaN(asked) ? 30 : Math.min(Math.max(asked, 0), 366);
   const until = new Date();
-  const since = new Date(until.getTime() - days * 864e5);
+  // days=0: hoy. Los contadores propios van por día UTC, así que Cloudflare se pide desde la misma hora.
+  const since = days ? new Date(until.getTime() - days * 864e5) : new Date(`${day(until)}T00:00:00Z`);
   // Si Cloudflare no admite el filtro de /admin/, mejor las cifras con esas páginas que ninguna: el panel lo dice (web.admin).
   const cloud = async () => { const r = await web(env, since, until, !withTeam); return r.error && !withTeam && env.CF_API_TOKEN && env.CF_ACCOUNT_ID ? web(env, since, until, false) : r; };
   const [w, t, src, team] = await Promise.all([cloud(), tramos(env, day(since), withTeam), sources(env, day(since), withTeam), teamOf(env, day(since), withTeam)]);

@@ -54,6 +54,7 @@
     <a href="/estadisticas/globales/">Estadísticas globales</a>
     <a href="/admin/estadisticas/calidad/">Calidad de datos</a>
     <select id="days" aria-label="Periodo">
+      <option value="0">Hoy</option>
       <option value="7">Últimos 7 días</option>
       <option value="30" selected>Últimos 30 días</option>
       <option value="90">Últimos 90 días</option>
@@ -68,9 +69,9 @@
       <div id="setup"></div>
       <div class="team"><label><input type="checkbox" id="team" role="switch"> Incluir visitas del equipo</label><span class="muted" id="teamInfo" aria-live="polite"></span></div>
       <div class="kpis" id="kpis"></div>
-      <h2>Día a día</h2>
+      <div id="daily"><h2>Día a día</h2>
       <div class="box"><div id="chart"></div>
-        <div class="legend"><span><i style="background:#2378c8"></i>Visitas (Web Analytics)</span><span><i style="background:#e8862a"></i>Fichas de tramo abiertas</span></div></div>
+        <div class="legend"><span><i style="background:#2378c8"></i>Visitas (Web Analytics)</span><span><i style="background:#e8862a"></i>Fichas de tramo abiertas</span></div></div></div>
       <h2>De dónde vienen</h2>
       <div class="box" id="sources"></div>
       <div class="h2row"><h2>Tramos más vistos</h2><select id="only" aria-label="Filtrar por fuente"><option value="">Todas las fuentes</option><option value="redes">Redes y mensajería</option><option value="ia">IA</option><option value="buscador">Buscadores</option><option value="nuestras">Nuestras webs</option><option value="web">Otras webs</option><option value="directo">Directo</option></select></div>
@@ -103,6 +104,6 @@
       </div>
     </div>
   </main>
-  <script type="module" src="/admin/estadisticas/estadisticas.js?v=5"></script>
+  <script type="module" src="/admin/estadisticas/estadisticas.js?v=6"></script>
 </body>
 </html>
