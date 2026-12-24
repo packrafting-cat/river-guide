@@ -31,6 +31,7 @@ import { cfrToscana } from '../../_lib/flow-toscana.js';
 import { inspectIngestOIDC } from '../../_lib/ingest-oidc.js';
 import { dayFlow } from '../../_lib/flow-day.js';
 import { ebroDays, ebroTime, savedDays } from '../../_lib/flow-ebro.js';
+import { gotaStation } from '../../_lib/flow-gota.js';
 import { RED_TTL, isUuid, redGauges, redNow, redReady, redSource, redSources, redStation, refreshRed } from '../../_lib/flow-rivermap-red.js';
 import { judge } from '../../_lib/flow-alerts.js';
 import { ensureFlow, lastFrom, merge, readPoints, round, savePoints, stationRow, thin, unpack } from '../../_lib/flow-store.js';
@@ -210,16 +211,18 @@ const DAILY = {
   'saih-ebro': { credit: 'SAIH Ebro', extremes: true, async get(sid, from, env) {
     return (await ebroDays(env, sid)).map(([d, q, qmin, qmax, h, hmin, hmax]) => [ebroTime(d) + 12 * HOUR, q, h, qmin, hmin, qmax, hmax]).filter((p) => p[0] >= from);
   } },
-  // SAIH Júcar y Cantábrico: medias diarias del Anuario de Aforos, hasta septiembre de 2022 (scripts/anuario-aforos-historico.mjs).
-  ...Object.fromEntries(['saih-jucar', 'saih-cantabrico'].map((src) => [src, { credit: 'Anuario de Aforos, MITECO', async get(sid, from, env) {
-    return (await savedDays(env, src, sid)).map(([d, q]) => [ebroTime(d) + 12 * HOUR, q, null]).filter((p) => p[0] >= from);
+  // Medias diarias guardadas en la guía. Júcar: Anuario de Aforos, hasta septiembre de 2022 (scripts/anuario-aforos-historico.mjs).
+  // Cantábrico: lo mismo y, desde entonces, la descarga de su SAI (scripts/sai-cantabrico-historico.mjs); donde no hay caudal, nivel.
+  // `v` cambia cuando se añaden días, para no servir la copia guardada en la caché.
+  ...Object.fromEntries([['saih-jucar', () => 'Anuario de Aforos, MITECO', 1], ['saih-cantabrico', (sid) => (gotaStation('saih-cantabrico', sid)?.roea ? 'Anuario de Aforos, MITECO, y SAI Cantábrico' : 'SAI Cantábrico'), 2]].map(([src, credit, v]) => [src, { credit, v, async get(sid, from, env) {
+    return (await savedDays(env, src, sid)).map(([d, q, , , h]) => [ebroTime(d) + 12 * HOUR, q, h ?? null]).filter((p) => p[0] >= from);
   } }])),
 };
 async function dailyBefore(src, sid, from, to, env) {
   const D = DAILY[src];
   if (!D || to - from < 2 * DAY) return [];
   const c = typeof caches !== 'undefined' ? caches.default : null;
-  const cacheKey = `https://flow-daily.invalid/${src}/${encodeURIComponent(sid)}/${ymd(from)}`;
+  const cacheKey = `https://flow-daily.invalid/${src}/${encodeURIComponent(sid)}/${ymd(from)}${D.v ? `/${D.v}` : ''}`;
   try {
     const hit = c && await c.match(cacheKey);
     let pts = hit ? await hit.json() : null;
@@ -356,7 +359,7 @@ async function station(db, env, request, src, sid) {
       const gap = series.length && to - end > 60 * DAY;
       series = [...d.map((p) => p.slice(0, 3)), ...series];
       statPts = [...d, ...statPts];
-      daily = { from: d[0][0], until: gap ? end : until, ...(gap ? { gapTo: to } : {}), n: d.length, credit: DAILY[src].credit, ...(DAILY[src].extremes ? { extremes: true } : {}) };
+      daily = { from: d[0][0], until: gap ? end : until, ...(gap ? { gapTo: to } : {}), n: d.length, credit: typeof DAILY[src].credit === 'function' ? DAILY[src].credit(sid) : DAILY[src].credit, ...(DAILY[src].extremes ? { extremes: true } : {}) };
     }
   }
   const stats = statsFor(statPts, all ? ALL_FROM : t0);
