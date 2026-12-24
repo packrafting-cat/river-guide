@@ -9,6 +9,7 @@ import { onRequest as pushApi } from '../functions/api/push/[[path]].js';
 import { notifyCommunityAccepted } from '../functions/_lib/community-notices.js';
 import { EMAIL_TABLES } from '../functions/_lib/emails.js';
 import { browserId, deleteAccount } from '../functions/_lib/accounts.js';
+import { NETS, coverRect, netText, netUrl, tongues, xLength } from '../public/admin/mensajes/redes-modelo.js';
 import { cropRect } from '../public/admin/mensajes/recorte-modelo.js';
 import { begun, bodyError, closed, floated, inLang, plain, plan, readSome, rich, safeUrl } from '../public/js/mensajes-modelo.js';
 
@@ -102,6 +103,32 @@ test('reactivar en la API: pide permiso, solo lo que flota, y olvida lo leído e
 });
 test('historial de flotantes: también los terminados y los leídos, sin lo que solo sale en la campana', () => {
   assert.deepEqual(floated([M(4), M(3, { pop: false }), M(2, { live: false }), M(1, { kind: 'correccion' })]).map((m) => m.id), [4, 2]);
+});
+test('redes: texto, idiomas, enlaces con marca y longitudes', () => {
+  const m = msg({ title: '¡Feliz Navidad! 🎄', body: 'Entra y participa.\n\n🛶 [Añadir](/proponer/?descenso)', url: '/participa/#pa-elige', tr: { ca: { title: 'Bon Nadal!', body: 'Entra i participa.' }, fr: { title: 'Joyeux Noël' } } });
+  assert.deepEqual(tongues(m), ['es', 'ca']); // el francés está a medias
+  assert.equal(netUrl(m, 'x', 'ca'), 'https://kayak-whitewater-river-guide.packrafting.cat/ca/participa/?utm_source=x#pa-elige');
+  assert.match(netUrl({ url: '/proponer/?descenso' }, 'historia'), /proponer\/\?descenso&utm_source=instagram$/); assert.equal(netUrl({ url: 'https://a.es/b' }, 'x'), 'https://a.es/b');
+  const ig = netText(m, 'instagram', ['es', 'ca']); assert.match(ig, /^¡Feliz Navidad! 🎄\n\nEntra y participa\.\n\n🛶 Añadir\n\n👉 Enlace en la biografía\n\n🌍 Català\nBon Nadal!/); assert.match(ig, /#AguasBravas$/); assert.doesNotMatch(ig, /https?:|\]\(/);
+  assert.match(netText(m, 'facebook'), /👉 https:\S+utm_source=facebook/); assert.equal(netText(m, 'historia'), '');
+  assert.equal(xLength('Hola 👨‍👩‍👧 https://a.es/muy/larga/direccion?con=cosas'), 5 + 2 + 1 + 23);
+  for (const body of ['x'.repeat(150), 'x'.repeat(390)]) assert.ok(xLength(netText({ ...m, title: 'y'.repeat(80), body }, 'x')) <= NETS.x.max);
+});
+test('redes: la foto llena la imagen, sigue el recorte y no se sale', () => {
+  for (const [w, h] of [[2000, 1125], [900, 1600]]) for (const [a, b] of [[1080, 1350], [1080, 1920], [1200, 675]]) for (const f of [0, 0.4, 1]) for (const d of [-1, 0, 1]) for (const z of [1, 3]) {
+    const c = coverRect(w, h, a, b, { x: f, y: f }, { x: d, y: d, z });
+    assert.ok(Math.abs(c.sw / c.sh - a / b) < 1e-9 && c.sx >= -1e-6 && c.sy >= -1e-6 && c.sx + c.sw <= w + 1e-6 && c.sy + c.sh <= h + 1e-6);
+  }
+});
+test('redes: se apunta dónde está publicado, no sale en público y editar no lo borra', async () => {
+  const { msgs } = await world(), token = TOKEN; await msgs('', msg(), { token });
+  assert.ok((await msgs('1/redes', { net: 'x', done: true })).s >= 401);
+  assert.deepEqual([(await msgs('1/redes', { net: 'otra', done: true }, { token })).s, (await msgs('9/redes', { net: 'x', done: true }, { token })).s], [400, 404]);
+  await msgs('1/redes', { net: 'x', done: true }, { token });
+  assert.deepEqual((await msgs('1/redes', { net: 'instagram', done: true }, { token })).message.redes, { x: today(), instagram: today() });
+  await msgs('1', msg({ title: 'Otro' }), { token, method: 'PUT' });
+  assert.deepEqual((await msgs('1/redes', { net: 'x', done: false }, { token })).message.redes, { instagram: today() });
+  assert.ok(!('redes' in (await msgs('')).messages[0]));
 });
 test('abrir una descuenta solo esa', () => {
   const list = [M(3), M(2), M(1)];
