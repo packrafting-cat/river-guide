@@ -36,6 +36,7 @@ test('el caudal de un día pasado sale del histórico', async () => {
 test('la ficha enseña el histórico sin hacerlo pasar por caudal actual', async () => {
   const old = globalThis.fetch;
   const api = await call('saih-ebro/A047?days=365');
+  api.series.splice(100, 60); // hueco de dos meses
   globalThis.fetch = async () => ({ json: async () => api });
   try {
     const body = { innerHTML: '', clientWidth: 600, querySelectorAll: () => [], querySelector: () => null };
@@ -45,6 +46,7 @@ test('la ficha enseña el histórico sin hacerlo pasar por caudal actual', async
     await new Promise((r) => setTimeout(r, 5));
     assert.match(body.innerHTML, /Sin caudal en directo/);
     assert.match(body.innerHTML, /Histórico hasta el/);
+    assert.equal(body.innerHTML.match(/class="line" d="([^"]+)"/)[1].match(/M/g).length, 2); // no une el hueco
     assert.doesNotMatch(body.innerHTML, /fl-now|fl-val|fl-status|medias diarias: los picos/);
     await mountFlowStatus(root, d);
     assert.match(root.innerHTML, /Sin información de caudal en tiempo real/);

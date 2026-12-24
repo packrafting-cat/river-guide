@@ -157,7 +157,7 @@ export function mountFlow(el, d) {
         <div class="fl-seg" role="group" aria-label="Periodo">${RANGES.filter(([n]) => n === 'all' || n >= 365).map(([n, t]) => `<button type="button" data-days="${n}" aria-pressed="${n === days}">${t}</button>`).join('')}</div>
         ${hasQ && hasH ? `<div class="fl-seg" role="group" aria-label="Magnitud"><button type="button" data-on="q" aria-pressed="${on === 'q'}">Caudal</button><button type="button" data-on="h" aria-pressed="${on === 'h'}">Nivel</button></div>` : ''}
       </div>
-      ${chart(x.series, on, range?.on === on ? range : null, days, x.stats?.[on])}
+      ${chart(x.series, on, range?.on === on ? range : null, days, x.stats?.[on], Math.max(3, (x.step || 1) * 2.2) * DAYMS)}
       ${statsHtml(x.stats?.[on], on, x)}
       ${x.step > 1 ? `<p class="fl-note">Para que se lea bien, el gráfico muestra la media de cada ${x.step >= 28 ? 'mes' : 'semana'}; las estadísticas se calculan con los datos diarios.</p>` : ''}
       <p class="fl-foot">Fuente: <a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(x.station?.name || o.label)} ↗</a> · <span>${esc(x.source?.credit || '')}</span>. <span>Datos provisionales, sin validar.</span></p>`;
@@ -232,7 +232,7 @@ function statsHtml(s, on, x) {
 const P = { l: 44, r: 10, t: 10, b: 22 };
 let W = 600, H = 170; // se ajustan al ancho real del bloque en cada dibujo
 
-function chart(series, on, range, days, sts) {
+function chart(series, on, range, days, sts, gap = Infinity) {
   const i = on === 'q' ? 1 : 2;
   const pts = series.filter((p) => p[i] != null).map((p) => [p[0], conv(p[i], on)]);
   if (pts.length < 2) return '<p class="fl-note">Todavía no hay suficientes lecturas para dibujar el gráfico.</p>';
@@ -247,8 +247,12 @@ function chart(series, on, range, days, sts) {
   const x = (t) => P.l + ((t - t0) / (t1 - t0)) * (W - P.l - P.r);
   const y = (v) => P.t + (1 - (v - lo) / (hi - lo)) * (H - P.t - P.b);
   const clampY = (v) => Math.min(Math.max(y(v), P.t), H - P.b);
-  const line = pts.filter((p) => p[0] >= t0).map((p, k) => `${k ? 'L' : 'M'}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join('');
-  const area = `${line}L${x(pts.at(-1)[0]).toFixed(1)},${H - P.b}L${x(Math.max(pts.find((p) => p[0] >= t0)?.[0] ?? t0, t0)).toFixed(1)},${H - P.b}Z`;
+  // Huecos sin datos más largos que `gap`: la línea se corta, para no pintar un caudal que nadie midió.
+  const segs = [];
+  for (const p of pts) if (p[0] >= t0) { const g = segs.at(-1); if (g && p[0] - g.at(-1)[0] <= gap) g.push(p); else segs.push([p]); }
+  const trace = (g) => g.map((p, k) => `${k ? 'L' : 'M'}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join('');
+  const line = segs.map(trace).join('');
+  const area = segs.map((g) => `${trace(g)}L${x(g.at(-1)[0]).toFixed(1)},${H - P.b}L${x(g[0][0]).toFixed(1)},${H - P.b}Z`).join('');
   let zones = '';
   if (range) {
     const c = (v) => (v == null ? null : conv(v, on));
