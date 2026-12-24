@@ -1,4 +1,4 @@
-// Lee lo copiado de la hoja de altas de socios. Todo se queda en el navegador: solo se usan nombre, email, número y pago.
+// Lee lo copiado de la hoja de altas de socios. Todo se queda en el navegador: solo se usan nombre, email, teléfono, número y pago.
 /** Celdas de un texto separado por tabuladores, con las comillas que ponen las hojas de cálculo. */
 export function cells(text) {
   const rows = [[]]; let v = '', q = false;
@@ -13,8 +13,8 @@ export function cells(text) {
 }
 const yes = (v) => /^(1|s[ií]|x|ok|true|verdadero|pagado)$/i.test(v || '');
 /**
- * Filas enteras de la hoja (B nombre, C apellidos, E email, J número de socio, K pagado) o, más corto, «nombre, email, número».
- * → { people: [{ name, email, number, paid }], skipped: [{ name, why }] }
+ * Filas enteras de la hoja (B nombre, C apellidos, E email, F teléfono, J número de socio, K pagado) o, más corto, «nombre, email, número».
+ * → { people: [{ name, email, number, paid, phone }], skipped: [{ name, why }] }
  */
 export function readMembers(text) {
   const people = [], skipped = [], seen = new Map();
@@ -27,7 +27,7 @@ export function readMembers(text) {
     const num = Number(full ? r[9] : r[at + 1]), why = !name ? 'sin nombre' : !email ? 'sin email' : !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(email) ? 'email mal escrito' : seen.has(email) ? `mismo email que ${seen.get(email)}` : '';
     if (why) { skipped.push({ name: name || 'Sin nombre', why }); continue; }
     seen.set(email, name);
-    people.push({ name, email, number: Number.isInteger(num) && num > 0 ? num : null, paid: yes(full ? r[10] : r[at + 2]) });
+    people.push({ name, email, number: Number.isInteger(num) && num > 0 ? num : null, paid: yes(full ? r[10] : r[at + 2]), phone: full ? r[5] || '' : '' });
   }
   return { people, skipped };
 }

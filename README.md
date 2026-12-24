@@ -123,6 +123,15 @@ Para que nadie salga dos veces en una compra, ni se pierda un pedido al arreglar
 
 Pruebas: `node --test scripts/auth.test.mjs scripts/compras.test.mjs scripts/favorites.test.mjs`.
 
+## Compras conjuntas: quién falta y cómo avisarle
+
+`missing()` (`public/js/compra-textos.js`) dice qué le falta a cada persona según el estado; lo usan el panel y el servidor. **Abierta:** no ha entrado, no ha pedido o falta un precio. **Desde que se cierra:** no ha pagado, solo si ya están puestos los portes y el descuento. **Cuando llega:** no ha recogido. Quien organiza no sale.
+
+- **Por la guía** (`functions/_lib/compras-falta.js`): a la cuenta con la que entró o a la enlazada a su ficha, en la campana y por push si lo tiene activado. Sin importes. No se repite a la misma persona en menos de 20 horas (`buy_nudges`).
+- **«Recordar solo»** (`buys.auto`, apagado por defecto): dos días antes de la fecha límite y, después, a los 3 días y cada semana, 3 veces como mucho, de 9 a 21 h.
+- **WhatsApp:** enlace `wa.me` con un mensaje que se puede cambiar antes. Lo envía la persona desde su WhatsApp; la guía solo apunta que se ha abierto. Con teléfono abre su chat; sin él, deja elegir.
+- **Teléfonos:** de la hoja de altas, al pegar las filas en `/admin/socios/`. Cifrados con `EMAIL_SECRET` (`socios.tel`). Solo los recibe quien administra: un organizador que no lo sea nunca. A quien no tiene cuenta se le busca por el nombre de su ficha, y solo si no hay dudas.
+
 ## Caudal del SAIH Ebro: en directo e histórico
 
 El servidor del SAIH Ebro no contesta a GitHub ni a Cloudflare. El **valor de ahora** lo pide el navegador de quien abre la ficha (`public/js/saih-ebro-directo.js`), porque el SAIH permite leerlo desde otras webs: una consulta por ficha, guardada 5 minutos. No llega a nuestro servidor, así que esos tramos no salen en la capa de caudal del mapa ni en los avisos. Si falla, la ficha se queda con el histórico y el enlace. El resumen diario desde 1997 (media, mínimo y máximo de caudal y nivel) se descarga a mano con usuario de https://www.saihebro.com/datos/historicos y se convierte con `node scripts/saih-ebro-historico.mjs <fichero>` en `public/data/caudal-historico/saih-ebro/<estación>.json`. Son ficheros estáticos: no gastan escrituras de la D1. Volver a lanzarlo con datos nuevos añade días y no borra nada.

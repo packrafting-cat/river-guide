@@ -1,6 +1,7 @@
 // Gestión de compras conjuntas: compras, participantes, pedidos, pagos y entregas. #<id> abre una compra.
 // En /admin/compras/ salen todas (all); en /compras/, solo las que organiza la cuenta que ha entrado.
-import { CLUB, DISCOUNT, PAYMENTS, SHIPPING, STATUS, accounts, euros, groupMessage, introFor, linkOf, longDay, percent, plainEuros, supplierOrder } from '/js/compra-textos.js?v=5';
+import { CLUB, DISCOUNT, PAYMENTS, SHIPPING, STATUS, accounts, euros, NEEDS, groupMessage, introFor, linkOf, longDay, missing, percent, personMessage, plainEuros, priced, supplierOrder } from '/js/compra-textos.js?v=6';
+import { showPhone, waLink } from '/js/telefono.js?v=1';
 import { face } from '/js/compra-cara.js?v=4';
 import { FOUND, lookUp } from '/js/compra-producto.js?v=2';
 import { linkField } from '/js/enlace-campo.js?v=1';
@@ -166,10 +167,27 @@ function mails(lang) {
   }).join('');
 }
 
+/** Quién falta según el estado, con dos formas de avisarle. m: datos de la compra para los mensajes. */
+function lacking(m) {
+  const { buy: b, people, items } = cur;
+  if (['draft', 'cancelled', ...HELD].includes(b.status)) return '';
+  const who = new Map(people.map((p) => [p.id, p])), rows = missing(cur).map((x) => ({ ...x, p: who.get(x.id) })).filter((x) => !x.p.boss), can = rows.filter((x) => x.p.account);
+  const wait = b.status !== 'open' && !priced(b) && people.some((p) => !p.paid && items.some((i) => i.member === p.id));
+  if (!rows.length && !wait) return `<section><h2>Quién falta</h2><p class="meta">${b.status === 'open' && !b.open ? 'Ha terminado el plazo. Cambia el estado a «Cerrada».' : '✓ Nadie: está todo al día.'}</p></section>`;
+  const seen = (t) => [t?.app && `avisado por la guía el ${date(t.app)}`, t?.wa && `WhatsApp abierto el ${date(t.wa)}`].filter(Boolean).join(' · ');
+  const row = ({ p, ...x }) => { const text = personMessage(x, m); return `<div class="miss" data-id="${p.id}"><span class="miss-who"><b>${esc(p.name)}</b> <span class="late">${x.needs.map((k) => (k === 'pay' ? `${NEEDS.pay} (${euros(x.total)})` : NEEDS[k])).join(' · ')}</span><small class="meta">${[p.tel && `<a href="tel:+${esc(p.tel)}">${esc(showPhone(p.tel))}</a>`, !p.account && 'sin cuenta en la guía'].filter(Boolean).join(' · ')} <span data-told>${seen(p.told)}</span></small></span>
+    <span class="acts">${p.account ? `<button type="button" data-nudge="${p.id}" aria-label="Avisar por la guía a ${esc(p.name)}">Avisar</button>` : ''}<a class="btn" data-wa="${p.id}" href="${esc(waLink(p.tel, text))}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a ${esc(p.name)}">WhatsApp ↗</a></span>
+    <details><summary>Mensaje para ${esc(p.name)}</summary><textarea class="note" rows="8" data-text="${p.id}" aria-label="Mensaje para ${esc(p.name)}">${esc(text)}</textarea><div class="acts"><button type="button" data-copytext>Copiar</button></div></details></div>`; };
+  return `<section><h2>Quién falta${rows.length ? ` (${rows.length})` : ''}</h2>
+    ${wait ? '<p class="bulk">Para reclamar los pagos, pon antes los portes y el descuento en «Datos de la compra» (0 si no hay). Así cada mensaje lleva su importe.</p>' : ''}
+    ${rows.length ? `<div class="item">${can.length > 1 ? `<div class="acts"><button type="button" class="ok" data-nudge="${can.map((x) => x.id).join(',')}">Avisar a ${can.length} por la guía</button></div>` : ''}
+      <p class="meta">${rows.length > can.length ? `${rows.length - can.length === 1 ? 'Una persona no tiene cuenta en la guía: escríbele' : `${rows.length - can.length} no tienen cuenta en la guía: escríbeles`} por WhatsApp. ` : ''}${rows.some((x) => !x.p.tel) ? `WhatsApp te dejará elegir el chat si no tenemos el teléfono.${all ? ' Se añade en <a href="/admin/socios/">Socios</a>.' : ''}` : ''}</p>${rows.map(row).join('')}</div>` : ''}
+    <label class="chk miss-auto"><input type="checkbox" id="auto"${b.auto ? ' checked' : ''}><span><b>Recordar solo, por la guía</b><small class="meta">Con fecha límite, dos días antes. Después, a quien no haya pagado o recogido: a los 3 días y cada semana, 3 veces como mucho.</small></span></label></section>`;
+}
 function detail() {
   const { buy: b, people, items } = cur, s = supplierOf(b.supplier) || {};
   const active = people.filter((p) => p.status !== 'archived');
-  const { token } = b, link = linkOf(location.origin, token), m = { title: b.title, supplier: s.name, deadline: b.deadline, link };
+  const { token } = b, link = linkOf(location.origin, token), m = { title: b.title, supplier: s.name || 'un proveedor', deadline: b.deadline, link, payinfo: b.payinfo };
   const club = people.find((p) => p.companion === CLUB)?.id;
   const count = (id) => items.filter((x) => x.member === id).length;
   const kinds = { open: 'Mensaje para abrirla', remind: 'Recordatorio', closed: 'Mensaje de cierre', ordered: 'Pedido hecho al proveedor', shipped: 'El proveedor ha confirmado el envío', received: 'Ha llegado' };
@@ -182,6 +200,7 @@ function detail() {
   view.innerHTML = `<p><a href="#">← Todas las compras</a></p><h2>${esc(b.title)}</h2>
     ${state}${b.status === 'draft' ? '<p class="bulk">Es un borrador: el enlace no funciona hasta que cambies el estado a «Abierta».</p>' : ''}
     <p><a class="btn" href="/compra/#vista=${b.id}" target="_blank" rel="noopener">👁 Vista previa de lo que ven los invitados</a></p>
+    ${lacking(m)}
     <section><h2>Personas</h2>${people.length ? `<p class="meta">Han entrado ${people.filter((p) => p.linked && p.status === 'joined').length} de ${people.filter((p) => ['invited', 'joined'].includes(p.status) && p.id !== club).length}. Quien no está en la lista puede pedir acceso desde el enlace y sale aquí para que lo apruebes.</p>` : ''}<div class="item">${active.filter((p) => p.id !== club).map((p) => personRow(p, count(p.id))).join('') || '<p class="empty">Todavía no has propuesto a nadie.</p>'}</div>
       ${archived(people.filter((p) => p.status === 'archived'))}
       <details class="item"${people.length ? '' : ' open'}><summary>Proponer personas</summary><label>Buscar en compañeros<input id="q" class="search" type="search" autocomplete="off"></label><div class="pick" id="pick"></div>
@@ -225,7 +244,7 @@ async function act(path, method, body, ok, b) {
   if (b) b.disabled = true;
   const r = await call(path, method, body);
   if (b) b.disabled = false;
-  if (r) { const y = scrollY; say(ok); await open(); scrollTo(0, y); }
+  if (r) { const y = scrollY; say(typeof ok === 'function' ? ok(r) : ok); await open(); scrollTo(0, y); }
 }
 /** «Es esta persona». Si ya estaba en la compra, con ficha o sin ella (other), avisa de que se juntan las dos filas. */
 function joinPerson(id, ficha, b, other) {
@@ -246,6 +265,11 @@ view.addEventListener('click', async (e) => {
   else if ('close' in v) { $('#editor').innerHTML = ''; dirty = false; }
   else if ('intro' in v) { const f = $('#buy'); if (!f.elements.intro.value.trim() || confirm('¿Sustituir la presentación actual?')) { f.elements.intro.value = buyIntro(f); f.dataset.own = ''; dirty = true; } }
   else if ('copy' in v) { const t = b.closest('.acts').previousElementSibling.textContent; try { await navigator.clipboard.writeText(t); say('Copiado.'); } catch { getSelection().selectAllChildren(b.closest('.acts').previousElementSibling); say('Está seleccionado: cópialo desde el menú del navegador.'); } }
+  else if ('copytext' in v) { const t = b.closest('details').querySelector('textarea'); try { await navigator.clipboard.writeText(t.value); say('Copiado.'); } catch { t.select(); say('Está seleccionado: cópialo desde el menú del navegador.'); } }
+  else if (v.nudge) {
+    const ids = v.nudge.split(',').map(Number);
+    if (ids.length < 2 || confirm(`Se avisará a ${ids.length} personas, cada una con lo que le falta. ¿Enviar?`)) act(`/compra/${cur.buy.id}/avisar`, 'POST', { ids }, told, b);
+  }
   else if ('relink' in v) { if (confirm('El enlace actual dejará de funcionar y tendrás que enviar el nuevo. Quien ya había entrado tendrá que volver a elegir su nombre, y antes tendrás que liberárselo. ¿Cambiarlo?')) act(`/compra/${cur.buy.id}/enlace`, 'POST', {}, 'Enlace cambiado.', b); }
   else if ('ok' in v) {
     const note = v.ok ? '' : prompt('¿Por qué no se aprueba? Lo verá quien la propone.', '');
@@ -265,8 +289,23 @@ view.addEventListener('click', async (e) => {
   else if (v.item) { $('#editor').innerHTML = itemForm(cur.items.find((x) => x.id === Number(v.item))); $('#editor').scrollIntoView({ block: 'center' }); }
   else if (v.drop && confirm('¿Quitar este pedido?')) act(`/pedido/${v.drop}`, 'DELETE', null, 'Pedido quitado.', b);
 });
+/** Lo que ha pasado al avisar por la guía. */
+const told = ({ sent, recent, off }) => [sent ? `${sent === 1 ? 'Aviso enviado a una persona' : `Avisos enviados a ${sent} personas`}.` : 'No se ha enviado ningún aviso.', recent && `${recent === 1 ? 'A una ya se la ha' : `A ${recent} ya se les ha`} avisado hace menos de un día.`, off && `${off} sin cuenta en la guía.`].filter(Boolean).join(' ');
+view.addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-wa]');
+  if (!a) return;
+  // Solo se apunta que se ha abierto. No se repinta, para no perder un mensaje a medias.
+  request(`${base}/persona/${a.dataset.wa}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"action":"wa"}', keepalive: true }).then((r) => { if (r.ok) a.closest('.miss').querySelector('[data-told]').textContent = `WhatsApp abierto el ${date(new Date())}`; }).catch(() => {});
+});
+view.addEventListener('change', (e) => {
+  if (e.target.id !== 'auto') return;
+  const box = e.target; box.disabled = true;
+  call(`/compra/${cur.buy.id}/auto`, 'POST', { on: box.checked }).then((r) => { box.disabled = false; if (r) { cur.buy.auto = box.checked ? 1 : 0; say(box.checked ? 'Avisará sola a quien falte.' : 'Ya no avisará sola.'); } else box.checked = !box.checked; });
+});
 view.addEventListener('change', (e) => { const id = e.target.dataset.fichaOf; if (id && e.target.value && !joinPerson(Number(id), e.target.value, e.target)) e.target.value = ''; });
 view.addEventListener('input', (e) => {
+  if (e.target.dataset.text) { const a = e.target.closest('.miss').querySelector('a[data-wa]'), p = cur.people.find((x) => x.id === Number(e.target.dataset.text)); a.href = waLink(p.tel, e.target.value); return undefined; }
+  if (e.target.id === 'auto') return undefined;
   if (e.target.id === 'q') return pickList();
   if (e.target.closest('#pick')) { const c = list.companions.find((x) => x.id === e.target.value); if (e.target.checked) picked.set(c.id, c.name); else picked.delete(c.id); return pickList(); }
   if (e.target.dataset.fichaOf || e.target.dataset.pay || e.target.id === 'tongue' || e.target.closest('#state')) return undefined;

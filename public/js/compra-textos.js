@@ -73,6 +73,47 @@ export function groupMessage(kind, { title, supplier, deadline, link }) {
   return body.filter(Boolean).join('\n\n');
 }
 
+/** Lo que le puede faltar a alguien, en pocas palabras. */
+export const NEEDS = { join: 'No ha entrado', order: 'Ha entrado y no ha pedido', price: 'Falta el precio de algún producto', pay: 'No ha pagado', pick: 'No ha recogido su pedido' };
+/** ¿Se sabe ya lo que paga cada persona? Sin portes o descuento no se reclama ningún pago. */
+export const priced = (buy) => buy.ship_cents != null && buy.disc != null;
+/**
+ * Quién falta y qué le falta, según el estado. buy: con open (sigue admitiendo pedidos) · people: con linked (ha entrado).
+ * → [{ id, name, needs: [...], total }] total: lo que le toca pagar, en céntimos, si le falta el pago
+ */
+export function missing({ buy, people, items }) {
+  const club = people.find((p) => p.companion === CLUB)?.id, sum = accounts(items, buy, new Set(people.filter((p) => p.donate).map((p) => p.id)), club).each;
+  const open = buy.status === 'open' && buy.open, later = ['closed', 'ordered', 'shipped', 'received', 'done'].includes(buy.status), here = ['received', 'done'].includes(buy.status);
+  return people.filter((p) => p.id !== club && ['invited', 'joined'].includes(p.status)).map((p) => {
+    const e = sum[p.id], needs = [];
+    if (open && !e) needs.push(p.linked ? 'order' : 'join');
+    if (open && e?.missing) needs.push('price');
+    if (later && e && !p.paid && priced(buy) && !e.missing) needs.push('pay');
+    if (here && e && !p.delivered_at) needs.push('pick');
+    return { id: p.id, name: p.name, needs, total: needs.includes('pay') ? e.total : null };
+  }).filter((x) => x.needs.length);
+}
+/** Aviso dentro de la guía. Sin importes: puede salir en la pantalla del móvil. */
+export function nudgeText(needs, { title, deadline }) {
+  const until = deadline ? ` Hasta el ${longDay(deadline)}.` : '';
+  if (needs.includes('pay')) return { title: `💶 Falta tu pago: ${title}`, body: `${needs.includes('pick') ? 'Tu pedido ya ha llegado. ' : ''}Abre la compra para ver cuánto es y cómo pagar. Si ya has pagado, avisa a quien la organiza.` };
+  if (needs.includes('pick')) return { title: `📦 Tu pedido te espera: ${title}`, body: 'Ya ha llegado. Queda con quien organiza la compra para recogerlo.' };
+  if (needs.includes('price')) return { title: `🛒 Falta un precio: ${title}`, body: `Añade el precio de lo que has pedido y calcularemos bien el total.${until}` };
+  if (needs.includes('order')) return { title: `🛒 Aún no has pedido nada: ${title}`, body: `Si quieres algo, añádelo a la lista.${until}` };
+  return { title: `🛶 Compra conjunta: ${title}`, body: `Estás en la lista. Mira si te interesa algo y añádelo.${until}` };
+}
+/** Mensaje de WhatsApp para una sola persona. */
+export function personMessage({ name, needs, total }, { title, supplier, deadline, link, payinfo }) {
+  const has = (k) => needs.includes(k), until = deadline ? `📅 Hasta el ${longDay(deadline)}.` : '';
+  const first = name.split(' ')[0], out = [`Hola, ${first.charAt(0).toUpperCase()}${first.slice(1)} 👋`];
+  if (has('join')) out.push(`Estamos haciendo una compra conjunta a ${supplier}: *${title}*. Te he puesto en la lista por si quieres algo. Abre el enlace, elige tu nombre y añade lo tuyo:\n👉 ${link}`, until, 'Si esta vez no te interesa, no tienes que hacer nada.');
+  if (has('order')) out.push(`Has entrado en la compra conjunta *${title}*, pero todavía no has pedido nada. Si quieres algo, añádelo aquí:\n👉 ${link}`, until);
+  if (has('price')) out.push(`En tu pedido de *${title}* falta el precio de algún producto. ¿Lo puedes añadir? Así calculamos bien el total:\n👉 ${link}`, until);
+  if (has('pick')) out.push(`Ya ha llegado tu pedido de *${title}* 📦 ¿Cuándo te va bien recogerlo?`);
+  if (has('pay')) out.push(`${has('pick') ? 'También falta tu pago' : `Falta tu pago de la compra conjunta *${title}*`}: *${euros(total)}*.`, payinfo ? `Cómo pagar: ${payinfo}` : '', `Tu pedido:\n👉 ${link}`, 'Si ya lo has pagado, dímelo y lo apunto. ¡Gracias!');
+  return out.filter(Boolean).join('\n\n');
+}
+
 const norm = (s) => String(s || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
 /**
  * Junta lo que es igual y suma las cantidades. Sin nombres ni precios. Si la tienda reconoce el enlace (ref), manda su

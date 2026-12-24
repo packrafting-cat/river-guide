@@ -46,6 +46,7 @@ const ADDED = [
   "ALTER TABLE buys ADD COLUMN organizer TEXT NOT NULL DEFAULT ''", "ALTER TABLE buys ADD COLUMN payinfo TEXT NOT NULL DEFAULT ''", "ALTER TABLE buys ADD COLUMN review TEXT NOT NULL DEFAULT ''",
   "ALTER TABLE buy_members ADD COLUMN paid TEXT NOT NULL DEFAULT ''", "ALTER TABLE buy_members ADD COLUMN paid_at TEXT", 'ALTER TABLE buy_members ADD COLUMN delivered_at TEXT', 'ALTER TABLE buy_members ADD COLUMN uid TEXT', // cuenta con la que ha abierto la compra: para avisarle
   'ALTER TABLE buy_items ADD COLUMN price INTEGER', 'ALTER TABLE buy_items ADD COLUMN ref TEXT', 'ALTER TABLE buys ADD COLUMN ship_cents INTEGER', 'ALTER TABLE buys ADD COLUMN disc REAL', // céntimos y %
+  'ALTER TABLE buys ADD COLUMN auto INTEGER NOT NULL DEFAULT 0', // avisa sola a quien falta (compras-falta.js)
 ];
 /** Frase que llevaban las presentaciones hasta el 23/12/2026. */
 const OLD_LINE = '\n\nApuntarte no te compromete: te confirmaremos el precio final antes de hacer el pedido.';
@@ -67,6 +68,7 @@ export async function ensureBuys(db) {
     // Avisos (compras-avisos.js): cambios en los pedidos por contar, y lo ya avisado o cuándo se entró en un estado.
     db.prepare('CREATE TABLE IF NOT EXISTS buy_news (id INTEGER PRIMARY KEY AUTOINCREMENT, buy INTEGER NOT NULL, name TEXT NOT NULL, act TEXT NOT NULL, at TEXT NOT NULL)'),
     db.prepare('CREATE TABLE IF NOT EXISTS buy_notices (buy INTEGER NOT NULL, what TEXT NOT NULL, at TEXT NOT NULL, PRIMARY KEY (buy, what))'),
+    db.prepare('CREATE TABLE IF NOT EXISTS buy_nudges (id INTEGER PRIMARY KEY AUTOINCREMENT, buy INTEGER NOT NULL, member INTEGER NOT NULL, via TEXT NOT NULL, need TEXT NOT NULL, at TEXT NOT NULL)'),
     ...SUPPLIERS.map((s, i) => db.prepare('INSERT OR IGNORE INTO buy_suppliers (id, name, contact, country, web, email, lang, updated) VALUES (?, ?, ?, ?, ?, ?, ?, ?)').bind(i + 1, ...s, '')),
     ...BEFORE.map(([id, old]) => db.prepare('UPDATE buy_suppliers SET web = ? WHERE id = ? AND web IN (?, ?)').bind(SUPPLIERS[id - 1][3], id, old, `${old}/`)),
     db.prepare("INSERT OR IGNORE INTO buys (id, token, supplier, title, intro, created, updated) VALUES (1, ?, 1, ?, ?, '', '')").bind(random(18), FIRST.title, FIRST.intro),
@@ -237,6 +239,7 @@ async function joinRows(db, from, to) {
     db.prepare('INSERT INTO buy_joins (buy, kept, gone, name, items, body, at) SELECT buy, ?1, id, name, (SELECT json_group_array(i.id) FROM buy_items i WHERE i.member = ?2), ?3, ?4 FROM buy_members WHERE id = ?2').bind(to.id, id, body, new Date().toISOString()),
     db.prepare('UPDATE buy_items SET member = ? WHERE member = ?').bind(to.id, id),
     db.prepare('UPDATE buy_keys SET member = ? WHERE member = ?').bind(to.id, id),
+    db.prepare('UPDATE buy_nudges SET member = ? WHERE member = ?').bind(to.id, id),
     ...(from.keyhash && to.keyhash ? [db.prepare('INSERT OR IGNORE INTO buy_keys (keyhash, member) VALUES (?, ?)').bind(from.keyhash, to.id)] : []),
     db.prepare('DELETE FROM buy_members WHERE id = ?').bind(id),
     db.prepare('UPDATE buy_members SET status = ?, keyhash = ?, uid = ?, hidden = ?, donate = ?, paid = ?, paid_at = ?, delivered_at = ? WHERE id = ?').bind(...Object.values(now), to.id),
@@ -294,7 +297,7 @@ export const restoreMember = "UPDATE buy_members SET status = CASE WHEN keyhash 
 /** Borra del todo a alguien archivado, con sus pedidos y lo guardado para deshacer sus uniones. */
 export async function purgeMember(db, id) {
   const gone = "(SELECT id FROM buy_members WHERE id = ? AND status = 'archived')";
-  await db.batch(['DELETE FROM buy_items WHERE member IN', 'DELETE FROM buy_keys WHERE member IN', 'DELETE FROM buy_joins WHERE kept IN', 'DELETE FROM buy_members WHERE id IN'].map((q) => db.prepare(`${q} ${gone}`).bind(id)));
+  await db.batch(['DELETE FROM buy_items WHERE member IN', 'DELETE FROM buy_keys WHERE member IN', 'DELETE FROM buy_joins WHERE kept IN', 'DELETE FROM buy_nudges WHERE member IN', 'DELETE FROM buy_members WHERE id IN'].map((q) => db.prepare(`${q} ${gone}`).bind(id)));
   return { ok: true };
 }
 

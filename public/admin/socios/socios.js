@@ -1,7 +1,8 @@
 // Invitar a los socios. Antes de enviar se ve en pantalla el email de cada uno: la vista previa no envía nada.
 import { gate, sensitive } from '/admin/session.js?v=1';
 import { call } from '/js/passkey.js?v=1';
-import { readMembers } from './leer.js?v=1';
+import { readMembers } from './leer.js?v=2';
+import { phone, showPhone } from '/js/telefono.js?v=1';
 import { initials, photoOf } from '/js/cabecera-modelo.js';
 import { groupOf, unlinked } from './cuentas.js?v=2';
 import { nameWords } from '/js/nombres-ficha.js?v=2';
@@ -59,10 +60,10 @@ function paint() {
     const text = { new: 'Sin invitar', sent: `Invitado el ${day(p.sent)}. Puede aceptar hasta el ${day(p.expires || 0)}`, expired: `La invitación caducó el ${day(p.expires || 0)}`, accepted: groupOf(p) === 'joined' ? `Aceptó la invitación el ${day(p.accepted || 0)}` : `Ya tenía cuenta${p.account ? ` desde el ${day(p.account.created)}` : ''}` }[p.state];
     return `<article class="item ${p.state === 'accepted' ? 'live' : p.state === 'sent' ? 'sent' : ''}" data-id="${esc(p.id)}">
       ${p.state === 'accepted' ? `<div class="who">${acc.face}<b>${esc(p.name)}</b></div>` : `<label class="tick"><input type="checkbox" data-pick${picked.has(p.id) ? ' checked' : ''}> <b>${esc(p.name)}</b></label>`}
-      <p class="meta">${p.number ? `Socio ${p.number}` : 'Sin número de socio'}${p.email ? ` · ${esc(p.email)}` : ''}</p><p class="meta">${text}${p.state !== 'accepted' && p.maybe.length === 1 ? `. Tiene ficha: ${esc(p.maybe[0].name)}` : ''}</p>${acc.html}
+      <p class="meta">${p.number ? `Socio ${p.number}` : 'Sin número de socio'}${p.email ? ` · ${esc(p.email)}` : ''}${p.phone ? ` · <a href="tel:+${esc(p.phone)}">${esc(showPhone(p.phone))}</a>` : ''}</p><p class="meta">${text}${p.state !== 'accepted' && p.maybe.length === 1 ? `. Tiene ficha: ${esc(p.maybe[0].name)}` : ''}</p>${acc.html}
       <div class="acts">${p.state === 'accepted' ? '' : `<button type="button" data-see>Ver el email</button><button type="button" data-wa>Copiar para WhatsApp</button>`}<button type="button" data-paid aria-pressed="${p.paid}" class="${p.paid ? 'ok' : ''}">${p.paid ? '✓ Cuota pagada' : 'Cuota sin pagar'}</button>
       ${p.state === 'accepted' ? '' : `<select data-lang aria-label="Idioma del email de ${esc(p.name)}" style="width:auto">${Object.entries(LANGS).map(([k, t]) => `<option value="${k}"${k === p.lang ? ' selected' : ''}>${t}</option>`).join('')}</select><button type="button" data-mail>Cambiar email</button>`}
-      ${acc.link}<button type="button" data-del>Quitar</button></div></article>`;
+      <button type="button" data-tel>${p.phone ? 'Cambiar teléfono' : 'Añadir teléfono'}</button>${acc.link}<button type="button" data-del>Quitar</button></div></article>`;
   }).join('');
   $('#others').hidden = !others.length;
   $('#others summary').textContent = `Cuentas que no están en la lista (${others.length})`;
@@ -100,6 +101,10 @@ $('#list').onclick = (e) => {
     const email = prompt(`Email de ${p.name}${p.state === 'sent' ? '. La invitación que ya se le envió dejará de valer' : ''}`);
     if (email) change(b, () => sensitive(`socios/${p.id}`, 'PUT', { email }), 'Email cambiado.');
   }
+  if ('tel' in b.dataset) {
+    const v = prompt(`Teléfono de ${p.name}, para escribirle por WhatsApp. Déjalo vacío para borrarlo.`, showPhone(p.phone));
+    if (v !== null) change(b, () => sensitive(`socios/${p.id}`, 'PUT', { phone: v.trim() }), v.trim() ? 'Teléfono guardado.' : 'Teléfono borrado.');
+  }
   if ('del' in b.dataset && confirm(p.state === 'accepted' ? `¿Quitar a ${p.name} de esta lista? Su cuenta sigue funcionando.` : `¿Quitar a ${p.name} de la lista? Si tiene una invitación, dejará de valer.`)) change(b, () => sensitive(`socios/${p.id}`, 'DELETE'), `${p.name} ya no está en la lista.`);
 };
 
@@ -127,12 +132,12 @@ async function add(list) {
   const res = [];
   for (let i = 0; i < list.length; i += 20) res.push(...(await sensitive('socios', 'POST', { people: list.slice(i, i + 20) })).results);
   const n = (k) => res.filter((x) => x.result === k).length, bad = res.filter((x) => RESULT[x.result]);
-  return `${n('added') + n('account')} añadidos.${n('account') ? ` ${n('account')} ya tenían cuenta y no hace falta invitarlos.` : ''}${bad.length ? ` Sin añadir: ${bad.map((x) => `${x.name} (${RESULT[x.result]})`).join(', ')}.` : ''}`;
+  return `${n('added') + n('account')} añadidos.${n('phone') ? ` Teléfono guardado a ${n('phone')} que ya ${n('phone') === 1 ? 'estaba' : 'estaban'} en la lista.` : ''}${n('account') ? ` ${n('account')} ya tenían cuenta y no hace falta invitarlos.` : ''}${bad.length ? ` Sin añadir: ${bad.map((x) => `${x.name} (${RESULT[x.result]})`).join(', ')}.` : ''}`;
 }
 $('#rows').oninput = () => {
   read = readMembers($('#rows').value);
   const skip = read.skipped.length ? `<p>Se quedan fuera ${read.skipped.length}:</p><ul>${read.skipped.map((x) => `<li>${esc(x.name)}: ${esc(x.why)}</li>`).join('')}</ul>` : '';
-  $('#read').innerHTML = read.people.length ? `<p><b>${read.people.length} para añadir.</b> Desmarca a quien no quieras.</p>${read.people.map((p, i) => `<label class="tick"><input type="checkbox" checked data-r="${i}"> <span>${esc(p.name)}<br><small>${esc(p.email)} · ${p.number ? `socio ${p.number}` : 'sin número'} · ${p.paid ? 'pagado' : 'sin pagar'}</small></span></label>`).join('')}${skip}<div class="acts"><button type="button" class="ok" data-add>Añadir a la lista</button></div><p class="meta">Añadir no envía ningún email.</p>` : $('#rows').value.trim() ? `<p>No hay nadie que se pueda añadir. Copia las filas enteras de la hoja.</p>${skip}` : '';
+  $('#read').innerHTML = read.people.length ? `<p><b>${read.people.length} para añadir.</b> Desmarca a quien no quieras.</p>${read.people.map((p, i) => `<label class="tick"><input type="checkbox" checked data-r="${i}"> <span>${esc(p.name)}<br><small>${esc(p.email)} · ${p.number ? `socio ${p.number}` : 'sin número'} · ${p.paid ? 'pagado' : 'sin pagar'} · ${phone(p.phone) ? esc(showPhone(phone(p.phone))) : 'sin teléfono'}</small></span></label>`).join('')}${skip}<div class="acts"><button type="button" class="ok" data-add>Añadir a la lista</button></div><p class="meta">Añadir no envía ningún email.</p>` : $('#rows').value.trim() ? `<p>No hay nadie que se pueda añadir. Copia las filas enteras de la hoja.</p>${skip}` : '';
 };
 $('#read').onclick = (e) => {
   const b = e.target.closest('[data-add]');

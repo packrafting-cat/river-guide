@@ -19,6 +19,9 @@
  *   POST   …/persona/<id>          { action: approve | reject | release | remove | restore | purge | pay | deliver | ficha | join | undo, method?, on?, companion?, with? }
  *                                  ficha: es ese compañero; si ya estaba en la compra, se juntan las dos filas. join: es la persona «with» de la misma compra
  *                                  undo: deshace su última unión · remove: con pedidos o pago, archiva (restore la recupera, purge la borra)
+ *                                  wa: se ha abierto WhatsApp para escribirle
+ *   POST   …/compra/<id>/avisar    { ids } aviso por la guía a quien le falta algo → { sent, recent, off }
+ *   POST   …/compra/<id>/auto      { on } que avise sola
  *   POST   …/pedido                { member, … } · PUT y DELETE …/pedido/<id>
  * Vista previa, para quien gestiona la compra, aunque sea un borrador:
  *   GET    /api/compras/vista/<id>  → { before, inside } lo que ve un invitado antes y después de decir quién es
@@ -30,6 +33,7 @@
 import { sameName } from '../../../public/js/nombres-ficha.js';
 import { canRole, deny, random, sha, whoami } from '../../_lib/auth.js';
 import { noteChange, tellOrganizer, tellPaid, tellStatus } from '../../_lib/compras-avisos.js';
+import { contacts, noteNudge, nudge, nudgesOf } from '../../_lib/compras-falta.js';
 import { readProduct } from '../../_lib/compras-tienda.js';
 import { LIMITS, avatars, clean, companionNames, clubMember, ensureBuys, fichaToAsk, forgetKeys, guestView, isOpen, isPayment, itemsWithRef, joinFicha, joinMember, joinsOf, likeNames, memberByKey, memberOfAccount, normalizeBuy, normalizeSupplier, organizers, purgeMember, removeMember, restoreMember, saveItem, undoJoin, webUrl } from '../../_lib/compras.js';
 import { CLUB } from '../../../public/js/compra-textos.js';
@@ -110,7 +114,7 @@ async function guest(request, env, db, [token, what, id], body) {
 }
 
 /** who: la cuenta que ha entrado. all: gestiona todas las compras; si no, solo las que organiza. */
-async function manage(request, db, who, all, [kind, id, sub], body) {
+async function manage(request, env, db, who, all, [kind, id, sub], body) {
   const m = request.method, t = new Date().toISOString(), n = ID.test(id || '') ? Number(id) : null;
   const mine = (buy) => all || (!!buy && buy.organizer === who.id);
   if (m === 'GET' && !kind) {
@@ -135,13 +139,14 @@ async function manage(request, db, who, all, [kind, id, sub], body) {
     const buy = n && await db.prepare('SELECT * FROM buys WHERE id = ?').bind(n).first();
     if (id && (!buy || !mine(buy))) return fail('No encontrada', 404);
     if (m === 'GET' && buy && !sub) {
-      const [people, items, faces, joins] = await Promise.all([
-        db.prepare("SELECT id, companion, name, status, hidden, donate, paid, paid_at, delivered_at, (keyhash IS NOT NULL OR COALESCE(uid, '') <> '') AS linked, created, (SELECT COUNT(*) FROM buy_items WHERE member = buy_members.id) AS things FROM buy_members WHERE buy = ? ORDER BY status = 'pending' DESC, name COLLATE NOCASE").bind(n).all(),
+      const [people, items, faces, joins, told] = await Promise.all([
+        db.prepare("SELECT id, companion, name, status, hidden, donate, paid, paid_at, delivered_at, (keyhash IS NOT NULL OR COALESCE(uid, '') <> '') AS linked, created, uid, (SELECT COUNT(*) FROM buy_items WHERE member = buy_members.id) AS things FROM buy_members WHERE buy = ? ORDER BY status = 'pending' DESC, name COLLATE NOCASE").bind(n).all(),
         shopOf(db, buy).then((web) => itemsWithRef(db, n, web)),
         avatars(db),
-        joinsOf(db, n),
+        joinsOf(db, n), nudgesOf(db, n),
       ]);
-      return json({ buy: { ...buy, open: isOpen(buy) }, people: people.results.map((p) => ({ ...p, avatar: faces[p.companion] || '', ...(joins[p.id] ? { joined: joins[p.id] } : {}) })), items });
+      const reach = await contacts(db, people.results, all ? env : null); // el teléfono, solo para quien administra
+      return json({ buy: { ...buy, open: isOpen(buy) }, people: people.results.map(({ uid, ...p }) => ({ ...p, account: !!reach[p.id].uid, boss: !!buy.organizer && reach[p.id].uid === buy.organizer, told: told[p.id] || null, ...(all ? { tel: reach[p.id].tel } : {}), avatar: faces[p.companion] || '', ...(joins[p.id] ? { joined: joins[p.id] } : {}) })), items });
     }
     if ((m === 'POST' && !id) || (m === 'PUT' && buy && !sub)) {
       const fresh = !buy, propose = fresh ? !all : body.resend === true && buy.status === 'rejected';
@@ -186,6 +191,14 @@ async function manage(request, db, who, all, [kind, id, sub], body) {
       await db.prepare('UPDATE buys SET token = ?, updated = ? WHERE id = ?').bind(random(18), t, n).run();
       return json({ ok: true });
     }
+    if (m === 'POST' && buy && sub === 'avisar') {
+      if (['draft', ...HELD].includes(buy.status)) return fail('Esta compra todavía no está abierta.', 409);
+      return json(await nudge(db, { ...buy, open: isOpen(buy) }, (Array.isArray(body.ids) ? body.ids : []).map(Number).slice(0, LIMITS.people)));
+    }
+    if (m === 'POST' && buy && sub === 'auto') {
+      await db.prepare('UPDATE buys SET auto = ? WHERE id = ?').bind(body.on === true ? 1 : 0, n).run();
+      return json({ ok: true });
+    }
     if (m === 'POST' && buy && sub === 'gente') {
       const list = (Array.isArray(body.people) ? body.people : []).slice(0, LIMITS.people).map((p) => ({ id: clean(p?.id, 80) || null, name: clean(p?.name, 60) })).filter((p) => p.name.length > 1 && p.id !== CLUB);
       if (!list.length) return fail('Elige al menos a una persona.');
@@ -198,7 +211,7 @@ async function manage(request, db, who, all, [kind, id, sub], body) {
     }
   }
   if (kind === 'persona' && m === 'POST' && n) {
-    const person = await db.prepare('SELECT b.organizer, p.companion FROM buy_members p JOIN buys b ON b.id = p.buy WHERE p.id = ?').bind(n).first();
+    const person = await db.prepare('SELECT b.organizer, p.companion, p.buy FROM buy_members p JOIN buys b ON b.id = p.buy WHERE p.id = ?').bind(n).first();
     if (!person || !mine(person)) return fail('No encontrada', 404);
     if (person.companion === CLUB && !all && !['pay', 'deliver'].includes(body.action)) return fail(ONLY_ADMIN, 403);
     if (body.action === 'pay') {
@@ -216,6 +229,7 @@ async function manage(request, db, who, all, [kind, id, sub], body) {
       if (!f || person.companion === CLUB) return fail('Elige una ficha de compañero.');
       return done(await joinFicha(db, n, f));
     }
+    if (body.action === 'wa') { await noteNudge(db, person.buy, n, 'wa', ''); return json({ ok: true }); }
     if (body.action === 'join') return done(await joinMember(db, n, Number(body.with) || 0));
     if (body.action === 'undo') return done(await undoJoin(db, n));
     if (['remove', 'purge'].includes(body.action)) {
@@ -252,7 +266,7 @@ export async function onRequest({ request, env, params }) {
     await ensureBuys(db);
     let body = ['POST', 'PUT'].includes(request.method) ? await request.json().catch(() => null) : null;
     if (!body || typeof body !== 'object' || Array.isArray(body)) body = {};
-    if (area === 'admin') return await manage(request, db, await whoami(request, env), true, rest, body);
+    if (area === 'admin') return await manage(request, env, db, await whoami(request, env), true, rest, body);
     if (area === 'vista' && request.method === 'GET' && ID.test(rest[0] || '')) {
       const who = await whoami(request, env), buy = await db.prepare('SELECT * FROM buys WHERE id = ?').bind(Number(rest[0])).first();
       if (!who) return fail('Entra en tu cuenta para ver la vista previa.', 401);
@@ -262,7 +276,7 @@ export async function onRequest({ request, env, params }) {
     }
     if (area === 'mias') {
       const who = await whoami(request, env);
-      return who?.id ? await manage(request, db, who, false, rest, body) : fail('Entra en tu cuenta.', 401);
+      return who?.id ? await manage(request, env, db, who, false, rest, body) : fail('Entra en tu cuenta.', 401);
     }
     if (area === 'p') return await guest(request, env, db, rest, body);
     return fail('no encontrado', 404);

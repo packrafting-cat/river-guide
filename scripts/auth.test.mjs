@@ -741,11 +741,11 @@ test('fichas: el nombre que alguien escribe al abrir su cuenta no enlaza nada; s
   assert.ok(unlinked({ account: {}, ficha: null }) && !unlinked({ account: {}, ficha: { off: true } }) && !unlinked({ account: null }));
   assert.equal(groupOf({ state: 'sent', sent: 1 }), 'sent');
 });
-test('socios: lo pegado de la hoja se queda en nombre, email, número y pago', () => {
+test('socios: lo pegado de la hoja se queda en nombre, email, teléfono, número y pago', () => {
   const row = (n, a, e, num, paid) => ['1/1/2026', n, a, '12345678Z', e, '600000000', '"C/ Mayor, 1\n2.º ""B"""', 'Sí', '', num, paid, '30'].join('\t');
   const r = readMembers([['Marca temporal', 'NOMBRE', 'APELLIDOS', 'DNI', 'Correo', 'Teléfono', 'Dirección', 'Acepta', '', 'Socio', 'Pagado'].join('\t'), row('Eva', 'Mar', 'Eva@example.com', 7, 1), row('Leo', 'Mar', 'eva@example.com', 8, 1), row('Noa', 'Sol', '', '', 0), row('Pau', 'Riu', 'pau@example.com', '', 0)].join('\n'));
-  assert.deepEqual(r.people, [{ name: 'Eva Mar', email: 'eva@example.com', number: 7, paid: true }, { name: 'Pau Riu', email: 'pau@example.com', number: null, paid: false }]);
+  assert.deepEqual(r.people, [{ name: 'Eva Mar', email: 'eva@example.com', number: 7, paid: true, phone: '600000000' }, { name: 'Pau Riu', email: 'pau@example.com', number: null, paid: false, phone: '600000000' }]);
   assert.deepEqual(r.skipped, [{ name: 'Leo Mar', why: 'mismo email que Eva Mar' }, { name: 'Noa Sol', why: 'sin email' }]);
-  assert.ok(!/12345678Z|600000000|Mayor/.test(JSON.stringify(r)));
-  assert.deepEqual(readMembers('Eva Mar\teva@example.com\t7').people, [{ name: 'Eva Mar', email: 'eva@example.com', number: 7, paid: false }]);
+  assert.ok(!/12345678Z|Mayor/.test(JSON.stringify(r)));
+  assert.deepEqual(readMembers('Eva Mar\teva@example.com\t7').people, [{ name: 'Eva Mar', email: 'eva@example.com', number: 7, paid: false, phone: '' }]);
 });

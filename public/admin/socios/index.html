@@ -59,7 +59,7 @@
     <p id="sum"></p>
     <p id="msg" role="status" aria-live="polite"></p>
     <details class="box" id="paste"><summary>Añadir desde la hoja de altas</summary>
-      <p>Copia las filas enteras de la hoja y pégalas aquí. Solo se usan el nombre, el email, el número de socio y si ha pagado. El DNI, el teléfono y la dirección no salen de este dispositivo.</p>
+      <p>Copia las filas enteras de la hoja y pégalas aquí. Solo se usan el nombre, el email, el teléfono, el número de socio y si ha pagado. El DNI y la dirección no salen de este dispositivo. A quien ya está en la lista solo se le añade el teléfono, si no lo tiene.</p>
       <label>Filas copiadas<textarea id="rows" rows="4" autocomplete="off" spellcheck="false"></textarea></label>
       <div id="read"></div>
     </details>
@@ -82,6 +82,6 @@
   <dialog id="fichas" aria-labelledby="fT"><h2 id="fT"></h2><p class="meta">Una ficha por cuenta. Enlazarla no la publica.</p>
     <input type="search" id="fQ" placeholder="Buscar por nombre" aria-label="Buscar por nombre" autocomplete="off"><div class="picks" id="fList"></div>
     <div class="acts"><button type="button" id="fNone">No tiene ficha</button><button type="button" id="fClose">Cerrar</button></div></dialog>
-  <script type="module" src="/admin/socios/socios.js?v=5"></script>
+  <script type="module" src="/admin/socios/socios.js?v=6"></script>
 </body>
 </html>

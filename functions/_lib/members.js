@@ -1,10 +1,10 @@
 /**
- * Invitaciones a los socios (/admin/socios/). Se cargan de la hoja de altas, sin DNI, teléfono ni dirección, y cada uno recibe
+ * Invitaciones a los socios (/admin/socios/). Se cargan de la hoja de altas, sin DNI ni dirección, y cada uno recibe
  * un enlace personal: al aceptar guarda su passkey, y su email queda confirmado porque el enlace le ha llegado ahí.
  * Con el enlace para WhatsApp (shared) el email no queda confirmado, así que no se guarda en la cuenta. Los dos valen a la vez, hasta que se usa uno.
  *
  * socios.enc es el email cifrado (ligado a la fila) y se borra al aceptar: pasa a auth_emails. idx, su huella, se queda para
- * no invitarlo dos veces. uid es la cuenta: hasta que acepta, una con estado «invited», que no puede entrar.
+ * no invitarlo dos veces. tel, el teléfono cifrado, sirve para escribirle por WhatsApp desde las compras: se queda mientras siga en la lista. uid es la cuenta: hasta que acepta, una con estado «invited», que no puede entrar.
  */
 import { now, random, sha } from './auth.js';
 import { accountId, contributionCounts } from './accounts.js';
@@ -13,6 +13,7 @@ import { cleanCredit } from './credits.js';
 import { indexes, mask, normalizeEmail, open, seal } from './emails.js';
 import { compose, inviteText, mailLang, sendMail } from './mail.js';
 import { autoLink, ensureLinks, linksView, setFicha } from './links.js';
+import { openPhone, phone, sealPhone } from './phones.js';
 import { ensureReferences, setHonor } from './references.js';
 
 export const INVITE_DAYS = 14;
@@ -25,6 +26,7 @@ export async function ensureMembers(db) {
   if (ready.has(db)) return;
   await ensureReferences(db); await ensureLinks(db);
   await db.prepare('CREATE TABLE IF NOT EXISTS socios (id TEXT PRIMARY KEY, uid TEXT, name TEXT NOT NULL, number INTEGER, lang TEXT NOT NULL, paid INTEGER NOT NULL DEFAULT 0, enc TEXT NOT NULL, idx TEXT NOT NULL UNIQUE, created INTEGER NOT NULL, sent INTEGER, expires INTEGER, accepted INTEGER)').run();
+  try { await db.prepare('ALTER TABLE socios ADD COLUMN tel TEXT').run(); } catch { /* ya existe */ }
   ready.add(db);
 }
 
@@ -85,6 +87,7 @@ export const memberLink = (db, env, row, who, t, withEmail = true) => settle(db,
 
 const view = async (env, r, t) => ({
   id: r.id, name: r.name, number: r.number, lang: r.lang, paid: !!r.paid, state: stateOf(r, t), sent: r.sent, expires: r.expires, accepted: r.accepted, shared: !!r.shared,
+  phone: r.tel ? await openPhone(env, r.tel, r.id).catch(() => '') : '',
   email: r.enc ? await open(env, r.enc, r.id).then(mask, () => '•••') : '',
 });
 
@@ -121,20 +124,24 @@ export async function members({ request, env, db, path: [id, action], body, noti
       if (!name || !to) { out.push({ name: String(p?.name || '').slice(0, 60), result: name ? 'email' : 'name' }); continue; }
       const all = await indexes(env, to);
       if (good.some((g) => g.all[0] === all[0])) { out.push({ name, result: 'repeated' }); continue; }
-      good.push({ name, to, all, number: number(p.number), paid: p.paid === true ? 1 : 0, lang: mailLang(p.lang) });
+      good.push({ name, to, all, tel: phone(p.phone), number: number(p.number), paid: p.paid === true ? 1 : 0, lang: mailLang(p.lang) });
     }
     if (good.length) {
       const idx = good.flatMap((g) => g.all);
       const [had, accounts] = await Promise.all([
-        db.prepare(`SELECT idx FROM socios WHERE idx IN (${marks(idx)})`).bind(...idx).all(),
+        db.prepare(`SELECT id, idx, tel FROM socios WHERE idx IN (${marks(idx)})`).bind(...idx).all(),
         db.prepare(`SELECT e.idx, e.user_id FROM auth_emails e JOIN auth_users u ON u.id = e.user_id AND u.status = 'active' WHERE e.idx IN (${marks(idx)})`).bind(...idx).all(),
       ]);
       const run = [];
       for (const g of good) {
-        if (had.results.some((x) => g.all.includes(x.idx))) { out.push({ name: g.name, result: 'exists' }); continue; }
+        const old = had.results.find((x) => g.all.includes(x.idx));
+        if (old) { // ya estaba: solo se le añade el teléfono, si no lo tenía
+          if (g.tel && !old.tel) run.push(db.prepare('UPDATE socios SET tel = ? WHERE id = ?').bind(await sealPhone(env, g.tel, old.id), old.id));
+          out.push({ name: g.name, result: g.tel && !old.tel ? 'phone' : 'exists' }); continue;
+        }
         const uid = accounts.results.find((x) => g.all.includes(x.idx))?.user_id || null, rid = random(12);
-        run.push(db.prepare('INSERT INTO socios (id, uid, name, number, lang, paid, enc, idx, created, accepted) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
-          .bind(rid, uid, g.name, g.number, g.lang, g.paid, uid ? '' : await seal(env, g.to, rid), g.all[0], t, uid ? t : null));
+        run.push(db.prepare('INSERT INTO socios (id, uid, name, number, lang, paid, enc, idx, created, accepted, tel) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+          .bind(rid, uid, g.name, g.number, g.lang, g.paid, uid ? '' : await seal(env, g.to, rid), g.all[0], t, uid ? t : null, g.tel ? await sealPhone(env, g.tel, rid) : null));
         if (uid && g.paid) run.push(honor(db, uid, t));
         out.push({ name: g.name, result: uid ? 'account' : 'added' });
       }
@@ -193,6 +200,11 @@ export async function members({ request, env, db, path: [id, action], body, noti
       if (await db.prepare(`SELECT 1 AS x FROM socios WHERE id <> ? AND idx IN (${marks(all)})`).bind(id, ...all).first()) return no('Ese email ya es de otra persona de la lista.', 409);
       // El enlace que se envió a la otra dirección deja de valer.
       await db.batch([...(row.uid ? dropGhost(db, row.uid) : []), db.prepare('UPDATE socios SET enc = ?, idx = ?, uid = NULL, sent = NULL, expires = NULL WHERE id = ?').bind(await seal(env, to, id), all[0], id)]);
+    }
+    if ('phone' in body) {
+      const tel = phone(body.phone);
+      if (body.phone && !tel) return no('Revisa el teléfono. Si no es de España, pon el prefijo con +.');
+      await db.prepare('UPDATE socios SET tel = ? WHERE id = ?').bind(tel ? await sealPhone(env, tel, id) : null, id).run();
     }
     await db.prepare('UPDATE socios SET name = ?, number = ?, lang = ?, paid = ? WHERE id = ?').bind(name, num, lang, paid, id).run();
     if (row.accepted && row.uid && paid !== row.paid) await setHonor(db, row.uid, 'socio', !!paid, new Date(t * 1000).toISOString());

@@ -9,6 +9,7 @@
 import { accountId } from './accounts.js';
 import { kindsOf, record } from './avisos.js';
 import { ensureBuys, isOpen, today } from './compras.js';
+import { autoNudge } from './compras-falta.js';
 import { pushTo, saveMessage, schema } from './push.js';
 import { CLUB, longDay } from '../../public/js/compra-textos.js';
 
@@ -19,16 +20,19 @@ const marks = (l) => l.map(() => '?').join(', ');
 const quietly = (fn) => async (...a) => { try { return await fn(...a); } catch (e) { console.error('avisos de compras:', e?.message); return null; } };
 
 /** uids: cuentas · extra: dispositivos que ya reciben estos avisos por otro camino. */
-async function send(db, uids, m, extra = []) {
+async function send(db, uids, m, extra = [], max = MAX_PUSH) {
   await schema(db);
   const list = [...new Set(uids.filter(Boolean))].slice(0, 90);
   const devices = list.length ? (await db.prepare(`SELECT endpoint, kinds FROM subs WHERE uid IN (${marks(list)})`).bind(...list).all()).results.filter((s) => kindsOf(s.kinds).includes('compras')).map((s) => s.endpoint) : [];
-  const to = [...new Set([...devices, ...extra])].slice(0, MAX_PUSH);
+  const to = [...new Set([...devices, ...extra])].slice(0, max);
   if (!list.length && !to.length) return;
   const mid = await saveMessage(db, m);
   await record(db, list.map(accountId), mid, 'compras');
   await pushTo(db, to, mid, { targeted: true });
 }
+
+/** Un aviso a unas cuentas. A diferencia de los demás, si falla lo dice: quien lo pide espera saber si ha salido. */
+export const tell = (db, uids, m, max) => send(db, uids, m, [], max);
 
 /** direct: acceso y propuestas; llegan también a los dispositivos que ya los recibían antes de existir este tipo. */
 async function organizer(db, buy, title, body, direct = false) {
@@ -44,7 +48,7 @@ async function organizer(db, buy, title, body, direct = false) {
 export const tellOrganizer = quietly(organizer);
 
 /** Apunta un aviso para no repetirlo. → true solo la primera vez. */
-const once = async (db, buy, what) => (await db.prepare('INSERT OR IGNORE INTO buy_notices (buy, what, at) VALUES (?, ?, ?)').bind(buy, what, new Date().toISOString()).run()).meta.changes > 0;
+export const once = async (db, buy, what) => (await db.prepare('INSERT OR IGNORE INTO buy_notices (buy, what, at) VALUES (?, ?, ?)').bind(buy, what, new Date().toISOString()).run()).meta.changes > 0;
 
 const STAGES = {
   closed: ['✅ Compra cerrada', 'Ya no se pueden añadir ni cambiar productos. Estamos preparando el pedido.'],
@@ -90,10 +94,13 @@ export const buyTick = quietly(async (db, now = new Date()) => {
   await ensureBuys(db);
   const { results: buys } = await db.prepare("SELECT * FROM buys WHERE status IN ('open', 'closed', 'ordered', 'shipped', 'received', 'done')").all();
   const news = (await db.prepare('SELECT buy, MIN(at) AS first FROM buy_news GROUP BY buy').all()).results;
-  const since = Object.fromEntries((await db.prepare("SELECT buy, what, at FROM buy_notices WHERE what IN ('in:closed', 'in:received')").all()).results.map((r) => [`${r.buy} ${r.what}`, r.at]));
+  const since = Object.fromEntries((await db.prepare("SELECT buy, what, at FROM buy_notices WHERE what LIKE 'in:%'").all()).results.map((r) => [`${r.buy} ${r.what}`, r.at]));
   const old = (buy, what) => { const at = since[`${buy.id} ${what}`]; return !!at && now - new Date(at) >= REMIND; };
   const left = async (buy, cond) => (await db.prepare(`SELECT COUNT(*) AS n FROM buy_members p WHERE buy = ? AND status <> 'archived' AND companion IS NOT ? AND ${cond} AND EXISTS (SELECT 1 FROM buy_items i WHERE i.member = p.id)`).bind(buy.id, CLUB).first()).n;
   for (const buy of buys) {
+    const near = isOpen(buy) && !!buy.deadline && today(new Date(+now + 2 * 864e5)) >= buy.deadline;
+    // Si falla con una compra, las demás siguen.
+    await autoNudge(db, { ...buy, open: isOpen(buy) }, { since: since[`${buy.id} in:${buy.status}`], soon: near }, now).catch((e) => console.error('recordatorios:', e?.message));
     if (news.some((x) => x.buy === buy.id && now - new Date(x.first) >= WAIT)) {
       // Se borran al leerlos: si dos procesos coinciden, solo avisa uno.
       const rows = (await db.prepare('DELETE FROM buy_news WHERE buy = ? RETURNING name, act').bind(buy.id).all()).results;

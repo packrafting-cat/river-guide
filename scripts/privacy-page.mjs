@@ -43,6 +43,7 @@ export const SECTIONS = [
     'Si eres socio de la asociación, lo anotamos en tu cuenta para aplicarte su precio en los regalos.',
     'Si eres socio y tienes ficha de compañero, enlazamos tu cuenta con ella para saber cuál es la tuya. Enlazarla no publica la ficha. Si no es la tuya, escríbenos y lo cambiamos.',
     'Si eres socio, podemos enviarte una invitación con el email que diste a la asociación. Guardamos tu nombre, tu número de socio y tu email cifrado. Si no la aceptas, lo borramos 30 días después de que caduque.',
+    'Si eres socio, podemos guardar también el teléfono que diste a la asociación, cifrado, para escribirte por WhatsApp sobre las compras conjuntas en las que participas. Solo lo ve quien administra la guía y lo borramos si nos lo pides o si sales de la lista de socios.',
     'Tus ríos preferidos se guardan en tu cuenta y cuentan, sin tu nombre, en el top de la comunidad. Si tienes ficha pública, salen en ella cuando comprobamos que eres tú, y puedes retirarlos cuando quieras.',
     'Puedes borrar la cuenta desde «Mi guía». Lo que aportaste se queda en la guía sin tu nombre.',
   ]],

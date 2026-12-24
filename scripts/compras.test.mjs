@@ -14,7 +14,11 @@ import { alike } from '../public/js/nombres-ficha.js';
 import { deleteAccount } from '../functions/_lib/accounts.js';
 import { EMAIL_TABLES } from '../functions/_lib/emails.js';
 import { productLink } from '../functions/_lib/compras-tienda.js';
-import { accounts, cents, grouped, groupMessage, supplierOrder } from '../public/js/compra-textos.js';
+import { phone, showPhone, waLink } from '../public/js/telefono.js';
+import { sealPhone } from '../functions/_lib/phones.js';
+import { ensureMembers } from '../functions/_lib/members.js';
+import { nudge } from '../functions/_lib/compras-falta.js';
+import { accounts, cents, grouped, groupMessage, missing, personMessage, supplierOrder } from '../public/js/compra-textos.js';
 
 const SITE = 'https://kayak-whitewater-river-guide.packrafting.cat';
 function d1() {
@@ -329,7 +333,7 @@ test('portes: solo entre las personas; la asociación paga si es la única que p
 });
 test('avatares: solo de quien tiene ficha pública y enseña su nombre', async () => {
   const { env, enter } = await site(), { sql } = env.DB, url = 'https://img.example/ana.jpg';
-  sql.exec('CREATE TABLE companions_admin (key TEXT PRIMARY KEY, body TEXT, updated TEXT)');
+  sql.exec('CREATE TABLE IF NOT EXISTS companions_admin (key TEXT PRIMARY KEY, body TEXT, updated TEXT)');
   const put = (k, v) => sql.prepare('INSERT INTO companions_admin VALUES (?, ?, ?)').run(k, JSON.stringify(v), '');
   put('data', { companions: [{ id: 'ana', name: 'Ana Ruiz', publish: true }, { id: 'leo', name: 'Leo Vila', publish: false }] });
   for (const k of ['ana', 'leo']) put(`photo:${k}`, { avatar: { url: `https://img.example/${k}.jpg` } });
@@ -591,4 +595,61 @@ test('quien está archivado y entra con su cuenta enlazada no sale otra vez en l
   const x = await withAccounts({ u1: 'ana' }), u1 = await x.user('u1');
   await x.admin('pedido', 'POST', { member: x.who.ana, qty: 1, what: 'Remo' }); await x.admin(`persona/${x.who.ana}`, 'POST', { action: 'remove' });
   assert.equal((await u1()).j.me.status, 'archived'); assert.equal((await u1('acceso', 'POST', { name: 'Ana Ruiz' })).s, 409);
+});
+
+/* ---------- quién falta ---------- */
+const crowd = (...l) => l.map(([id, linked, x = {}]) => ({ id, name: `P${id} Mar`, status: linked ? 'joined' : 'invited', linked, paid: '', delivered_at: null, ...x }));
+test('quién falta depende del estado; no se reclama un pago sin saber el importe', () => {
+  const who = crowd([1, false], [2, true], [3, true], [4, true], [5, true, { paid: 'bizum' }], [6, true, { status: 'pending' }]), items = [{ member: 3, qty: 1, price: null }, { member: 4, qty: 1, price: 1000 }, { member: 5, qty: 1, price: 1000 }];
+  const of = (buy) => Object.fromEntries(missing({ buy: { ship_cents: 300, disc: 10, ...buy }, people: who, items }).map((x) => [x.id, x.needs.join('+')]));
+  assert.deepEqual(of({ status: 'open', open: true }), { 1: 'join', 2: 'order', 3: 'price' }); assert.deepEqual(of({ status: 'open', open: false }), {});
+  assert.deepEqual(of({ status: 'closed' }), { 4: 'pay' }); assert.deepEqual(of({ status: 'closed', ship_cents: null }), {}); assert.deepEqual(of({ status: 'shipped', disc: null }), {});
+  assert.deepEqual(of({ status: 'received' }), { 3: 'pick', 4: 'pay+pick', 5: 'pick' }); assert.deepEqual(of({ status: 'cancelled' }), {});
+  const x = missing({ buy: { status: 'received', ship_cents: 300, disc: 10 }, people: who, items }).find((p) => p.id === 4), t = personMessage(x, { title: 'Bolsas', supplier: 'S', link: 'L', payinfo: 'Bizum 1' });
+  assert.equal(x.total, 1000); assert.match(t, /^Hola, P4 👋/); assert.match(t, /10,00/); assert.match(t, /Bizum 1/); assert.doesNotMatch(t, /undefined|null/);
+});
+test('teléfonos: con y sin prefijo; el enlace lleva el mensaje', () => {
+  for (const v of ['600 11 22 33', '600.11.22.33', '+34 600112233', '0034600112233', '34600112233']) assert.equal(phone(v), '34600112233', v);
+  assert.equal(phone('+33 6 12 34 56 78'), '33612345678'); for (const v of ['', '123', 'no tengo', '12345678Z', null]) assert.equal(phone(v), '');
+  assert.equal(showPhone('34600112233'), '+34 600 11 22 33'); assert.equal(waLink('34600112233', 'Hola & ya'), 'https://wa.me/34600112233?text=Hola%20%26%20ya'); assert.match(waLink('', 'x'), /^https:\/\/wa\.me\/\?text=x$/);
+});
+/** Compra con cuentas: Ana tiene cuenta enlazada y Leo no. Organiza «jefe». */
+async function lackers() {
+  const x = await withAccounts({ u1: 'ana' }); await x.user('u1'); await x.user('jefe'); x.env.EMAIL_SECRET = '1:una-frase-secreta-de-prueba-muy-larga';
+  x.sql.prepare("UPDATE buys SET organizer = 'jefe' WHERE id = ?").run(x.id); await pushSchema(x.env.DB); await ensureMembers(x.env.DB);
+  const bell = async (uid) => (await mine(x.env.DB, uid)), call = (sub, body) => x.admin(`compra/${x.id}/${sub}`, 'POST', body), ids = Object.values(x.who);
+  return { ...x, bell, call, ids };
+}
+const notes = (x) => x.sql.prepare('SELECT member, via, need FROM buy_nudges ORDER BY id').all().map((r) => Object.values(r).join(' '));
+test('avisar por la guía: solo a quien le falta algo y tiene cuenta, y no dos veces seguidas', async () => {
+  const x = await lackers();
+  assert.deepEqual((await x.call('avisar', { ids: x.ids })).j, { sent: 1, recent: 0, off: 2 }); assert.deepEqual(notes(x), [`${x.who.ana} app join`]);
+  assert.deepEqual((await x.call('avisar', { ids: [x.who.ana] })).j, { sent: 0, recent: 1, off: 0 }); assert.ok((await x.row('Ana Ruiz')).told.app);
+  assert.equal((await x.row('Ana Ruiz')).account, true); assert.equal((await x.row('Leo Vila')).account, false); assert.equal((await x.row('Ana Ruiz')).uid, undefined);
+  await x.admin(`persona/${x.who.leo}`, 'POST', { action: 'wa' }); assert.ok((await x.row('Leo Vila')).told.wa);
+  await x.admin(`compra/${x.id}`, 'PUT', { ...x.buy, status: 'draft' }); assert.equal((await x.call('avisar', { ids: x.ids })).s, 409);
+});
+test('el teléfono sale cifrado de la lista de socios, solo para quien administra y solo si no hay dudas', async () => {
+  const x = await lackers(), add = async (id, uid, name, tel) => x.sql.prepare("INSERT INTO socios (id, uid, name, lang, enc, idx, created, accepted, tel) VALUES (?, ?, ?, 'es', '', ?, 1, ?, ?)").run(id, uid, name, id, uid ? 1 : null, await sealPhone(x.env, tel, id));
+  await add('s1', 'u1', 'Ana Ruiz Gil', '34600000001'); await add('s2', null, 'Leo Vila Pons', '34600000002'); await add('s3', null, 'Pau Mas Uno', '34600000003'); await add('s4', null, 'Pau Mas Dos', '34600000004');
+  assert.ok(!JSON.stringify(x.sql.prepare('SELECT * FROM socios').all()).includes('6000000'));
+  const tel = Object.fromEntries((await x.read()).people.map((p) => [p.companion, p.tel])); assert.deepEqual(tel, { ana: '34600000001', leo: '34600000002', pau: '' });
+  const cookie = (await openSession(x.env.DB, { userId: 'jefe', credentialId: 'c-jefe', role: 'user' })).split(';')[0], r = await x.go(`mias/compra/${x.id}`, 'GET', undefined, { cookie, origin: SITE });
+  assert.equal(r.s, 200); assert.doesNotMatch(JSON.stringify(r.j), /6000000|"tel"/);
+});
+test('recordar solo: apagado por defecto; a los tres días, cada semana y tres veces como mucho', async () => {
+  const x = await lackers(), db = x.env.DB, day = (n) => new Date(Date.parse('2027-02-01T11:00:00Z') + n * 864e5), auto = () => notes(x).filter((n) => n.includes('auto')).length;
+  await x.admin('pedido', 'POST', { member: x.who.ana, qty: 1, what: 'Remo', price: '10' }); await x.admin(`compra/${x.id}`, 'PUT', { ...x.buy, status: 'closed', ship: '3', disc: '0' });
+  x.sql.prepare("UPDATE buy_notices SET at = ? WHERE what = 'in:closed'").run(day(0).toISOString());
+  await buyTick(db, day(4)); assert.equal(auto(), 0, 'apagado'); await x.call('auto', { on: true });
+  await buyTick(db, day(2)); assert.equal(auto(), 0); await buyTick(db, day(4)); await buyTick(db, day(5)); assert.equal(auto(), 1);
+  await Promise.all([buyTick(db, day(11.1)), buyTick(db, day(11.1))]); assert.equal(auto(), 2, 'dos a la vez, un aviso');
+  for (const n of [19, 27, 35]) await buyTick(db, day(n)); assert.equal(auto(), 3);
+  await x.admin(`persona/${x.who.ana}`, 'POST', { action: 'pay', method: 'bizum' }); assert.deepEqual(missing(await x.read()), []);
+});
+test('recordar solo, abierta: una vez, dos días antes del cierre; quien organiza no recibe el suyo', async () => {
+  const x = await lackers(), db = x.env.DB; await x.call('auto', { on: true }); await x.admin(`compra/${x.id}`, 'PUT', { ...x.buy, deadline: today(new Date(Date.now() + 2 * 864e5)) });
+  const noon = new Date(`${today()}T11:00:00Z`); await buyTick(db, noon); await buyTick(db, new Date(+noon + 36e5)); assert.deepEqual(notes(x), [`${x.who.ana} auto join`]);
+  x.sql.prepare("UPDATE buys SET organizer = 'u1' WHERE id = ?").run(x.id); const buy = x.sql.prepare('SELECT * FROM buys WHERE id = ?').get(x.id);
+  assert.deepEqual(await nudge(db, { ...buy, open: true }, x.ids, new Date(+noon + 9 * 864e5)), { sent: 0, recent: 0, off: 2 });
 });

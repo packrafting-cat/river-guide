@@ -69,3 +69,6 @@ summary { cursor: pointer; padding: 10px 0; font-weight: 600; } button:disabled 
 #tongue { display: block; width: 100%; max-width: 320px; min-height: 44px; margin-top: 4px; padding: 8px 10px; border: 1px solid #b9c6cd; border-radius: 8px; background: #fff; }
 .person .bc-who { display: flex; align-items: center; gap: 12px; flex: 1 1 260px; min-width: 0; } .pick label a { margin-left: auto; font-weight: 400; font-size: 14px; padding: 10px 0; }
 button.link { display: inline; min-height: 0; margin: 0; padding: 12px 4px; background: none; border: 0; color: #0b5a78; font: inherit; text-decoration: underline; }
+.miss { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; border-top: 1px solid #e3eaed; padding: 8px 0 0; } .miss-who { flex: 1 1 240px; min-width: 0; } .miss-who .late { font-weight: 400; } .miss-who small { display: block; } .miss .acts { margin: 0; }
+.miss details { flex: 1 0 100%; } .miss summary { font-size: 14px; font-weight: 400; color: #0d5f82; padding: 10px 0; } .miss textarea { font-size: 16px; } .miss details[open] { padding-bottom: 10px; }
+.miss-auto { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; min-height: 44px; } .miss-auto input { flex: none; margin: 2px 0 0; } .miss-auto small { display: block; }
