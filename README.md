@@ -141,6 +141,10 @@ En las demás, o si nuestras lecturas tienen más de 3 h, el **valor de ahora** 
 
 La ficha lo enseña en el gráfico (1 año, 3 años y Todo), nunca como valor actual, y sirve para proponer el caudal de un descenso pasado. Las fuentes que solo tienen histórico están en `HISTORY` (`public/js/flow-live.js`). Condiciones: citar «SAIH Ebro – Confederación Hidrográfica del Ebro» y la fecha de actualización, sin alterar los datos. Pruebas: `node --test scripts/flow-ebro.test.mjs scripts/saih-ebro-historico.test.mjs`.
 
+## Tramos de RiverMap en la capa de caudal
+
+La capa «Caudal actual en el cauce» y el filtro «Caudal ahora» incluyen los tramos de RiverMap si su capa está activa. Los que tienen una estación oficial en el tramo o cerca (`scripts/rivermap-gauges.json`) salen como «Orientativo», con su lectura y sin color de nivel, porque no está confirmado que el rango de RiverMap sea de esa estación; los demás, «Sin datos». Sus estaciones van marcadas `lazy` en `flow-stations.json`: el recolector las lee cada unas 3 h (`/api/flow/refresh?importados=1`), después de las de la hoja, y quien abre el mapa no las espera. Prueba: `node --test scripts/flow-writes.test.mjs scripts/rivermap-gauges.test.mjs`.
+
 ## Unidades de los rangos de caudal
 
 `scripts/flow-ranges.mjs` decide si cada rango es caudal (m³/s) o nivel. Usa la unidad de la celda (`0,6m`, `40cm`, `25 m³/s`), la de la columna «Rivermap Units» o la del extracto de RiverMap. Si whitewater.guide o RiverApp no la dicen, se comparan con las demás fuentes de la fila, y si no se puede saber **no se usan**: el registro de la sincronización los lista. Para activarlos, escribe la unidad en una de las celdas. El rango de Packrafting.cat (columnas «Caudal Min/Max» y «Caudal Ideal Min/Max») manda en la ficha, el mapa y los avisos si tiene mínimo, ideal y máximo; las demás fuentes se pueden elegir en la ficha. Pruebas: `node --test scripts/flow-ranges.test.mjs`.
