@@ -38,4 +38,5 @@ test('la lista de tramos del río señala solo lo grave', () => {
 test('los tramos del libro de SUP dicen de dónde salen', () => {
   assert.match(creditsHtml({ links: {}, flow: {}, source: { row: 2 }, dataSource: 'sup-embalses-rios' }), /SUP en embalses y ríos.*aún no los ha comprobado/);
   assert.doesNotMatch(creditsHtml({ links: {}, flow: {}, source: { row: 2 }, dataSource: 'sup-embalses-rios' }), /, de /); // por decisión de Sergi, sin el nombre del autor
+  assert.match(creditsHtml({ links: {}, flow: {}, source: { row: 2 }, dataSource: 'al-sur-del-pirineo' }), /Al sur del Pirineo<\/a> \(2013\).*aún no los ha comprobado/);
 });

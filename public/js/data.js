@@ -21,6 +21,11 @@ export async function loadSection(id) {
     sectionCache.set(id, fetch(CONFIG.sectionUrl(id)).then((r) => {
       if (!r.ok) throw new Error('Tramo no encontrado');
       return r.json();
+    }).then(async (s) => {
+      // Miniaturas de las crónicas; si no llegan, la ficha sale igual.
+      if (!s.chronicles?.length) return s;
+      const { items = {} } = await fetch('/data/blogs.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+      return { ...s, chronicles: s.chronicles.map((c) => ({ ...c, ...items[c.url] })) };
     }));
   }
   return sectionCache.get(id);

@@ -1122,6 +1122,7 @@ export default [
   ["Tramo sin nombre", "Unnamed section", "Tram sense nom", "Tronçon sans nom", "Tratto senza nome"],
   ["Datos de RiverMap, que Packrafting.cat no ha comprobado en el río. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.", "Data from RiverMap, not checked on the river by Packrafting.cat. Rivers change: check flows and official sources, and assess your level before putting in.", "Dades de RiverMap, que Packrafting.cat no ha comprovat al riu. Els rius canvien: consulta cabals i fonts oficials, i valora el teu nivell abans d'embarcar.", "Données de RiverMap, que Packrafting.cat n'a pas vérifiées sur la rivière. Les rivières changent : consultez les débits et les sources officielles, et évaluez votre niveau avant d'embarquer.", "Dati di RiverMap, non verificati sul fiume da Packrafting.cat. I fiumi cambiano: consulta portate e fonti ufficiali e valuta il tuo livello prima di imbarcarti."],
   ["Aún no lo hemos bajado: los datos son de RiverMap.", "We have not paddled it yet: the data comes from RiverMap.", "Encara no l'hem baixat: les dades són de RiverMap.", "Nous ne l'avons pas encore descendu : les données viennent de RiverMap.", "Non l'abbiamo ancora disceso: i dati sono di RiverMap."],
+  ["Rango orientativo del libro «Al sur del Pirineo».", "Indicative range from the book «Al sur del Pirineo».", "Rang orientatiu del llibre «Al sur del Pirineo».", "Plage indicative du livre « Al sur del Pirineo ».", "Intervallo indicativo del libro «Al sur del Pirineo»."],
   ["Rango orientativo del libro «Rutas SUP en embalses y ríos».", "Indicative range from the book «Rutas SUP en embalses y ríos».", "Rang orientatiu del llibre «Rutas SUP en embalses y ríos».", "Plage indicative du livre « Rutas SUP en embalses y ríos ».", "Intervallo indicativo del libro «Rutas SUP en embalses y ríos»."],
   ["Rango orientativo de RiverMap.", "Indicative range from RiverMap.", "Rang orientatiu de RiverMap.", "Plage indicative de RiverMap.", "Intervallo indicativo di RiverMap."],
   ["Vigía", "Lookout", "Guaita", "Vigie", "Vedetta"],
@@ -1705,6 +1706,7 @@ export default [
   ["Crecidas", "Sudden rises", "Crescudes", "Crues", "Piene"],
   ["Saltos", "Drops", "Salts", "Chutes", "Salti"],
   [". Pensados para tabla de SUP; Packrafting.cat aún no los ha comprobado en el río.", ". Written for SUP boards; Packrafting.cat has not checked them on the river yet.", ". Pensades per a taula de SUP; Packrafting.cat encara no les ha comprovat al riu.", ". Conçues pour le SUP ; Packrafting.cat ne les a pas encore vérifiées sur la rivière.", ". Pensati per il SUP; Packrafting.cat non li ha ancora verificati sul fiume."],
+  [" (2013). Packrafting.cat aún no los ha comprobado en el río.", " (2013). Packrafting.cat has not checked them on the river yet.", " (2013). Packrafting.cat encara no les ha comprovat al riu.", " (2013). Packrafting.cat ne les a pas encore vérifiées sur la rivière.", " (2013). Packrafting.cat non li ha ancora verificati sul fiume."],
   ["Créditos de la foto", "Photo credits", "Crèdits de la foto", "Crédits de la photo", "Crediti della foto"],
   // Crónicas de compañeros
   ["Crónicas", "Trip reports", "Cròniques", "Récits", "Racconti"],
@@ -1743,4 +1745,6 @@ export default [
   ["Escribe al menos una respuesta.", "Write at least one answer.", "Escriu almenys una resposta.", "Écrivez au moins une réponse.", "Scrivi almeno una risposta."],
   ["Ya habías respondido.", "You had already answered.", "Ja havies respost.", "Vous aviez déjà répondu.", "Avevi già risposto."],
   ["🛶 Ruta aportada por", "🛶 Route contributed by", "🛶 Ruta aportada per", "🛶 Itinéraire proposé par", "🛶 Percorso proposto da"],
+  ["Lo último de sus blogs", "Latest from their blogs", "Les últimes entrades dels seus blogs", "Derniers articles de leurs blogs", "Le novità dai loro blog"],
+  ["Lo último de su blog", "Latest from their blog", "Les últimes entrades del seu blog", "Derniers articles de son blog", "Le novità dal suo blog"],
 ];

@@ -24,10 +24,6 @@
 .rio-months b { font-size: 12px; min-height: 16px; order: -1; }
 .rio-months small { font-size: 11px; color: var(--muted); margin-top: 4px; }
 
-.rio-blog { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
-.rio-blog a { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); text-decoration: none; }
-.rio-blog a:hover { border-color: var(--brand, #19a7a0); }
-.rio-blog small { display: block; color: var(--muted); margin-top: 3px; }
 .rio-embed { width: 100%; height: 460px; border: 0; border-radius: 12px; }
 @media (max-width: 700px) { .rio-embed { height: 360px; } }
 

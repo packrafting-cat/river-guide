@@ -62,6 +62,12 @@ jobs:
         timeout-minutes: 10
         run: node scripts/rivermap-cauces.mjs --max=8
 
+      # Miniaturas y últimas entradas de los blogs de compañeros. Si un blog no responde, se queda lo que había.
+      - name: Blogs de compañeros (feeds)
+        continue-on-error: true
+        timeout-minutes: 5
+        run: node scripts/blog-feeds.mjs
+
       - name: Leer hoja y regenerar JSON (solo lo que cambia)
         env:
           GOOGLE_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}

@@ -332,11 +332,15 @@ function riverGuruLinks(article, pdf) {
 }
 
 /** Valores admitidos en «Fuente de datos» (id de la pestaña «Fuentes»). Vacío = datos propios. */
-const DATA_SOURCES = new Set(['mayan-whitewater', 'sup-embalses-rios']);
+const DATA_SOURCES = new Set(['mayan-whitewater', 'sup-embalses-rios', 'al-sur-del-pirineo']);
 
-/** Cierre común de los tramos del libro «Rutas SUP en embalses y ríos»: no los hemos bajado y en el Tajo hace falta declaración responsable. */
-const BOOK_NOTE = 'Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.';
-const bookNote = (text, src) => (/^sup-embalses-rios$/i.test(src || '') ? [text, BOOK_NOTE].filter(Boolean).join(' ') : text);
+/** Cierre común de los tramos sacados de un libro: no los hemos comprobado; en el Tajo, además, hace falta declaración responsable. */
+const BOOK_TITLE = { 'sup-embalses-rios': 'Rutas SUP en embalses y ríos', 'al-sur-del-pirineo': 'Al sur del Pirineo' };
+const BOOK_NOTE = {
+  'sup-embalses-rios': 'Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.',
+  'al-sur-del-pirineo': 'Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de un libro de 2013: antes de ir, comprueba si está permitido navegar y cómo está el río.',
+};
+const bookNote = (text, src) => { const n = BOOK_NOTE[(src || '').toLowerCase()]; return n ? [text, n].filter(Boolean).join(' ') : text; };
 
 /** Lista blanca: lo único que se publica de cada fila. */
 function buildSection(get, id, sourceRow) {
@@ -407,7 +411,8 @@ function buildSection(get, id, sourceRow) {
     sheet: [get('Caudal\nMin') || get('Caudal Min'), get('Caudal\nMax') || get('Caudal Max'), get('Caudal Ideal Min'), get('Caudal Ideal Max')],
   });
   // En un tramo sacado de un libro, el rango es del libro, no una recomendación nuestra.
-  if (clean(get('Fuente de datos')).toLowerCase() === 'sup-embalses-rios') for (const r of ranges) if (r.src === 'Packrafting.cat') r.src = 'Rutas SUP en embalses y ríos';
+  const bookTitle = BOOK_TITLE[clean(get('Fuente de datos')).toLowerCase()];
+  if (bookTitle) for (const r of ranges) if (r.src === 'Packrafting.cat') r.src = bookTitle;
   if (ranges.length) flow.ranges = ranges;
   // m³/s es lo que se entiende sin unidad: no se rellena, para no avisar de un cambio a quien sigue el tramo.
   if (!rmUnits && units && units !== 'm³/s') flow.units = units;

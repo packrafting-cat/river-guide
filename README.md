@@ -66,6 +66,8 @@ La lista de cada ficha sale de `public/data/calendar.json`: fecha, compañeros c
 
 Artículos de los blogs de compañeros, solo con título y enlace. Salen en la ficha del tramo (mapa y completa), en el apartado «Blog» del río y en la ficha de su autor (`public/js/cronicas.js`, `/data/cronicas.json`). Se leen de las columnas «Blog1», «blog2», «blog3» y, si existe, «Crónicas» (un enlace por línea). El autor se reconoce por la dirección del blog y necesita ficha pública. Para añadir un blog o corregir un título: `scripts/cronicas.json`. Los demás blogs de esas columnas no se publican. Pruebas: `node --test scripts/cronicas.test.mjs`.
 
+**Miniaturas y «Lo último de sus blogs»** (`scripts/blog-feeds.mjs` → `/data/blogs.json`): se leen los feeds en cada sincronización y se guardan solo título, enlace, fecha y dirección de la miniatura; la foto se carga del blog de cada autor. El filtro de entradas de río está en `scripts/cronicas.json` (`filtro`, `excluye` o un feed por categoría). Nuestro blog solo da los 9 últimos artículos en su feed y contesta 403 a la lectura automática de sus páginas: los demás usan la foto de la ficha y el título sacado de la dirección. Pruebas: `node --test scripts/blog-feeds.test.mjs`.
+
 ## Preguntar al autor de una propuesta y «Juega en casa»
 
 En `/admin/propuestas/`, «Preguntar al autor» sugiere preguntas según lo que falta o no cuadra (`public/admin/propuestas/preguntas-modelo.js`). A la persona le llega un aviso a la campana y responde una vez en `/mi/#preguntas`; cada respuesta se pasa a la ficha con un botón y hay que guardar. No es un chat: solo pregunta el equipo. Tabla `preguntas` en D1, que se borra al año.

@@ -57,7 +57,7 @@ export const SECTIONS = [
     'Cloudflare, de Estados Unidos, aloja la guía y su base de datos.',
     'Mailjet, con servidores en la Unión Europea, envía los emails para confirmar una dirección, recuperar una cuenta o invitar a un socio.',
     'Los avisos te llegan a través del servicio de tu navegador: Google, Apple, Mozilla o Microsoft.',
-    'Los mapas, el tiempo, el caudal del Ebro, las fotos, los vídeos y la música vienen de otras webs: OpenStreetMap, OpenTopoMap, Esri, Open-Meteo, Windy, SAIH Ebro, Google, Wikiloc, Spotify, YouTube y Ghost. Al cargarlos ven tu dirección IP. Los reproductores de Spotify, los mapas de Google y los tracks de Wikiloc, que pueden usar cookies, solo se cargan si los pulsas, y el tiempo de Windy solo si lo eliges.',
+    'Los mapas, el tiempo, el caudal del Ebro, las fotos, los vídeos y la música vienen de otras webs: OpenStreetMap, OpenTopoMap, Esri, Open-Meteo, Windy, SAIH Ebro, Google, Wikiloc, Spotify, YouTube, WordPress, Exposure y Ghost. Al cargarlos ven tu dirección IP. Los reproductores de Spotify, los mapas de Google y los tracks de Wikiloc, que pueden usar cookies, solo se cargan si los pulsas, y el tiempo de Windy solo si lo eliges.',
     'Las rutas validadas se guardan también en una hoja de Google. No incluye emails de cuentas.',
   ]],
   ['Por qué podemos hacerlo y cuánto tiempo', [
