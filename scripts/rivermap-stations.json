@@ -13,6 +13,10 @@
    "name": "Ocourt",
    "url": "https://www.hydrodaten.admin.ch/de/2210.html"
   },
+  "0c051819-7be5-3614-b7cd-895cf518d298": {
+   "name": "Olovo (Krivaja)",
+   "url": "https://vodostaji.voda.ba/#4410"
+  },
   "0d9d4036-39a4-365a-aed6-8c989164e5c9": {
    "name": "Vallon-Pont-d'Arc",
    "url": "https://www.vigicrues.gouv.fr/station/V505401001"
@@ -32,6 +36,10 @@
   "1b80bb72-fb63-4a6a-b32d-8979275c6d2b": {
    "name": "Šentjakob",
    "url": "https://www.arso.gov.si/vode/podatki/amp/H3570_g_1.html"
+  },
+  "1eb55a8d-4501-3e1d-b672-129d203ce874": {
+   "name": "Saint-Pé-de-Bigorre",
+   "url": "https://www.hydro.eaufrance.fr/stationhydro/Q480101001/fiche"
   },
   "20dd6779-c965-4815-b464-492f406044a4": {
    "name": "Argelès-Gazost",
@@ -72,6 +80,10 @@
   "34b4337b-8111-44a7-bd10-d8ba2ad4690b": {
    "name": "Millau [HE]",
    "url": "https://www.vigicrues.gouv.fr/station/O340101002"
+  },
+  "38cbf186-5097-437d-9c7a-014ca36a61cb": {
+   "name": "Iregua en Villoslada",
+   "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A035"
   },
   "3d2d23e1-de6d-4d54-a91d-d41b5ab6a390": {
    "name": "Montricoux",
@@ -172,6 +184,10 @@
   "bf4b8b77-7400-56f1-9aaa-59a825b6c40a": {
    "name": "Pitnacree",
    "url": "https://waterlevels.sepa.org.uk/Station/14935"
+  },
+  "c3059651-9f73-3afc-9259-dfc16a1c56ec": {
+   "name": "Artiguelouve",
+   "url": "https://www.hydro.eaufrance.fr/stationhydro/Q523101001/fiche"
   },
   "cce41949-6f23-3745-b6f7-07dc2512cfe8": {
    "name": "Château-Ville-Vieille [Pont de la Chapelue]",

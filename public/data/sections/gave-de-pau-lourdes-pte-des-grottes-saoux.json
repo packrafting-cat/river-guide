@@ -79,7 +79,34 @@
     "sheet": "Rutas",
     "row": 1060
   },
-  "flow": null,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "30",
+    "good": "115",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.3,
+        "gmin": 0.5,
+        "gmax": 1.6,
+        "max": null
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "1eb55a8d-4501-3e1d-b672-129d203ce874",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/1eb55a8d-4501-3e1d-b672-129d203ce874"
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,
@@ -88,7 +115,9 @@
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
-  "links": {},
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1455"
+  },
   "countries": null,
   "track": {
     "km": 12.23,

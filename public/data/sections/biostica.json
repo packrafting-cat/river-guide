@@ -47,10 +47,20 @@
   "flow": {
     "gauge": "HS Bioštica",
     "gaugeUrl": "https://vodostaji.voda.ba/#4411",
-    "min": null,
+    "min": "30",
     "good": null,
-    "max": null,
-    "units": null,
+    "max": "110",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.3,
+        "gmin": 0.4,
+        "gmax": 1,
+        "max": 1.1
+      }
+    ],
     "station": {
       "src": "voda-ba",
       "id": "4411",
@@ -59,11 +69,27 @@
     "stations": [
       {
         "src": "voda-ba",
+        "id": "4410",
+        "api": true,
+        "name": "AVP Sava (Bosnia)",
+        "url": "https://vodostaji.voda.ba/#4410",
+        "label": "Olovo (Krivaja)"
+      },
+      {
+        "src": "voda-ba",
         "id": "4411",
         "api": true,
         "name": "AVP Sava (Bosnia)",
         "url": "https://vodostaji.voda.ba/#4411",
         "label": "HS Bioštica"
+      },
+      {
+        "src": "rivermap",
+        "id": "0c051819-7be5-3614-b7cd-895cf518d298",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/0c051819-7be5-3614-b7cd-895cf518d298"
       }
     ]
   },
@@ -76,6 +102,7 @@
   "imageAlt": null,
   "videos": null,
   "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=5169",
     "bhWhiteWater": "https://white-water.ba/rivers/biostica"
   },
   "countries": null,

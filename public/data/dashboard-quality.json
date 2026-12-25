@@ -1130,7 +1130,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "soca-t6-kobarid-tolmin": {
       "gps": true,
@@ -2468,8 +2468,8 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
-      "ranges": false
+      "gauge": true,
+      "ranges": true
     },
     "segre-d-artesa-de-segre-a-camarasa-pasant-pels-congosts-del-mu-i-de-camarasa": {
       "gps": true,
@@ -4939,7 +4939,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "ubaye-de-la-salida-de-la-gorga-de-st-paul-a-thuiles": {
       "gps": true,
@@ -5420,7 +5420,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "krivaja": {
       "gps": false,
@@ -5472,7 +5472,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "gyronde-st-antoine-a-vallouise": {
       "gps": false,
@@ -5809,8 +5809,8 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
-      "ranges": false
+      "gauge": true,
+      "ranges": true
     },
     "unac-t1-unac": {
       "gps": false,
@@ -7486,8 +7486,8 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
-      "ranges": false
+      "gauge": true,
+      "ranges": true
     },
     "iregua-molino-de-nieva-torrecilla": {
       "gps": false,
