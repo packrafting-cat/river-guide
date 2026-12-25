@@ -4,7 +4,7 @@ test('interfaz: buscador, ubicación GPS, permiso denegado, historial y filtros'
  const nodes=new Map();
  const get=id=>{if(!nodes.has(id))nodes.set(id,{textContent:'',innerHTML:'',value:({radius:'100',grade:'3',mode:'explore'})[id]||'',handlers:{},addEventListener(e,fn){this.handlers[e]=fn;}});return nodes.get(id);};
  get('map-show-other').checked=true;
- const store=new Map([['rg-me','ana'],['rg-cid',JSON.stringify('demo-navegador-123456')]]);
+ const store=new Map([['rg-me','ana'],['rg-settings', JSON.stringify({maxGrade:3})],['rg-cid',JSON.stringify('demo-navegador-123456')]]);
  globalThis.localStorage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
  globalThis.document={getElementById:get,querySelectorAll:()=>[],dispatchEvent(){},hidden:false};
  const drawn=[],fits=[];let circleRadius=0;
@@ -26,12 +26,16 @@ test('interfaz: buscador, ubicación GPS, permiso denegado, historial y filtros'
  try{
   await import('../public/js/remar-hoy.js');
   await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(get('grade-3').checked,true);assert.equal(get('grade-2').checked,false);assert.equal(get('mode-explore').checked,true);
   get('place').value='Tortosa';await get('search').handlers.submit({preventDefault(){}});
   assert.match(get('location').textContent,/Tortosa/);
   assert.match(get('results').innerHTML,/Por descubrir/);
   assert.ok(get('results').innerHTML.indexOf('Nuevo')<get('results').innerHTML.indexOf('Conocido'));
-  get('mode').value='familiar';get('mode').handlers.change();
+  get('mode-familiar').checked=true;get('mode-familiar').handlers.change();
+  assert.equal(get('mode-explore').checked,false);
   assert.ok(get('results').innerHTML.indexOf('Conocido')<get('results').innerHTML.indexOf('Nuevo'));
+  get('grade-1').checked=true;get('grade-1').handlers.change();assert.match(get('status').textContent,/0 opciones/);
+  get('grade-3').checked=true;get('grade-3').handlers.change();assert.match(get('status').textContent,/2 opciones/);
   get('gps').handlers.click();assert.match(get('location').textContent,/Mi ubicación/);
   denied=true;get('gps').handlers.click();assert.match(get('location').textContent,/No se pudo/);
   get('place').value='40.8, 0.5';await get('search').handlers.submit({preventDefault(){}});assert.match(get('location').textContent,/Coordenadas/);
@@ -59,6 +63,7 @@ test('interfaz: buscador, ubicación GPS, permiso denegado, historial y filtros'
   get('share-panel').hidden=true;get('share-toggle').handlers.click();
   assert.equal(get('share-panel').hidden,false);
   assert.match(get('share-url').value,/lat=40.80&lon=0.50/);
+  assert.match(get('share-url').value,/grado=3&modo=familiar/);
   assert.match(get('share-message').value,/2 tramos/);
   assert.match(get('share-wa').href,/^https:\/\/wa.me/);
   get('share-message').value='Quedada de kayak';get('share-message').handlers.input();
