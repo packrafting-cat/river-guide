@@ -348,7 +348,7 @@ let standIn = false; // los trazados están puestos solo porque no han llegado l
 async function showFlowLayer() {
   await Promise.all([ensureTracksData(), ensureRiverMap(), ensureLevels(onLevels)]);
   // Si no llegan los caudales y es la única capa, el mapa saldría vacío: se enseñan los trazados, sin guardarlo como elección.
-  if (!flowReady() && !map.hasLayer(pointsLayer) && !map.hasLayer(tracksLayer)) { standIn = true; map.addLayer(tracksLayer); }
+  if (!flowReady() && !map.hasLayer(pointsLayer) && !map.hasLayer(tracksLayer)) { standIn = true; map.addLayer(tracksLayer); buildLegend(); }
   render(); // también el número de tramos
 }
 // La pestaña que quedó abierta en el móvil lleva las mismas capas antiguas en la dirección (?capa=puntos).
@@ -662,7 +662,7 @@ const swatch = (l) => `<span title="${l.title || ''}"><i style="background:${l.c
  * los niveles de caudal o, sin esa capa, la dificultad.
  */
 function buildLegend() {
-  const flow = map.hasLayer(flowLayer);
+  const flow = map.hasLayer(flowLayer) && !standIn; // si no han llegado los caudales, el color es el de la dificultad
   $('#legend').innerHTML = (flow ? FLOW_LEVELS.slice(0, 5) : GRADES).map(swatch).join('') + '<button type="button" class="btn-link" id="legend-more">Todos los colores</button>';
   $('#legend-more').addEventListener('click', () => openPanel('capas', '#leyenda'));
   // Los que no dicen si hay poca o mucha agua se explican: en el móvil no se ve el «title».
