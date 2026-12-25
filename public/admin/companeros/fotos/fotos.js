@@ -27,7 +27,7 @@ async function load(){
 }
 function sidebar(){
  const q=norm($('#q').value),f=$('#filter').value;
- const list=people.filter(p=>{const c=effective(p),s=selected(p);return norm([c.name,p.id,...c.variants||[]].join(' ')).includes(q)&&(f==='all'||f==='noavatar'&&!s.avatar||f==='nogallery'&&!s.gallery.length||f==='published'&&c.publish||f==='unpublished'&&!c.publish)});
+ const list=people.filter(p=>{const c=effective(p),s=selected(p);return norm([c.name,p.id,...c.variants||[]].join(' ')).includes(q)&&(f==='all'||f==='noavatar'&&!s.avatar||f==='socios-noavatar'&&c.socio&&!s.avatar||f==='nogallery'&&!s.gallery.length||f==='published'&&c.publish||f==='unpublished'&&!c.publish)});
  $('#count').textContent=list.length+' de '+people.length;
  $('#people').innerHTML=list.map(p=>{const c=effective(p),s=selected(p);return '<button data-id="'+esc(p.id)+'" aria-current="'+(person.id===p.id)+'">'+(s.avatar?'<img loading="lazy" src="'+esc(preview(s.avatar.url,96))+'" alt="" referrerpolicy="no-referrer">':'<span class="initial">'+esc(c.name[0])+'</span>')+'<span>'+esc(c.name)+'<small>'+(p.descents||0)+' descensos · '+s.gallery.length+' fotos</small></span></button>'}).join('');
 }
