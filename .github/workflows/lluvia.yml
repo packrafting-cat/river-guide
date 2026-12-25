@@ -2,13 +2,15 @@ name: Mapas de lluvia
 
 # Capa de lluvia del mapa (scripts/lluvia/mapas.py). Cada hora añade la última hora de radar al histórico y rehace los mapas;
 # la previsión, cada 3 horas. Todo va a la rama «datos-lluvia», que siempre tiene un solo commit: así el repositorio no crece.
+# En una rama de pruebas («claude/lluvia…») no toca esa rama: deja los mapas en public/data/lluvia-prueba para su vista previa
+# (borrarlos antes de unirla).
 # «[CF-Pages-Skip]» evita que Cloudflare haga una vista previa de esa rama cada hora. La web la lee en functions/api/lluvia.
 on:
   schedule:
     - cron: '23 * * * *'
   workflow_dispatch:
   push:
-    branches: [claude/lluvia]
+    branches: ['claude/lluvia*']
     paths: ['scripts/lluvia/**', '.github/workflows/lluvia.yml']
 
 concurrency:
@@ -35,7 +37,14 @@ jobs:
           if git ls-remote --exit-code --heads "$URL" datos-lluvia >/dev/null; then git clone -q --depth 1 --branch datos-lluvia "$URL" ../datos
           else [ $? -eq 2 ] || exit 1; git init -q ../datos; git -C ../datos remote add origin "$URL"; fi
       - run: python3 scripts/lluvia/mapas.py ../datos
+      - name: Guardar para la vista previa
+        if: github.ref != 'refs/heads/main'
+        run: |
+          mkdir -p public/data/lluvia-prueba && cp ../datos/mapas/* public/data/lluvia-prueba/
+          git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse public/data/lluvia-prueba && git commit -qm 'data: mapas de lluvia de prueba' && git push -q
       - name: Guardar
+        if: github.ref == 'refs/heads/main'
         working-directory: ../datos
         run: |
           git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

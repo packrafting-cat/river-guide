@@ -53,8 +53,8 @@ class Lluvia(unittest.TestCase):
             self.assertEqual(len(have), m.HORAS); self.assertEqual(len(os.listdir(f'{d}/horas')), m.HORAS)
             self.assertEqual(sorted(os.listdir(f'{d}/dias'))[0], '20261201.npz'); self.assertEqual(len(os.listdir(f'{d}/dias')), 8)
             v = m.unpack(f'{d}/dias/20261201.npz'); self.assertEqual(v[0, 0], 12); self.assertTrue(np.isnan(v[0, 1]))
-            self.assertEqual([x['id'] for x in m.fallen(have, f'{d}/mapas')], ['c24', 'c72', 'c168'])
+            self.assertEqual([x['id'] for x in m.fallen(have, f'{d}/mapas')], [f'c{h}' for h in m.CAIDA])
             few = {t: p for t, p in have.items() if t > max(have) - timedelta(hours=60)}
-            self.assertEqual([x['id'] for x in m.fallen(few, f'{d}/mapas')], ['c24'], 'sin sus horas, la suma de 3 días no sale')
+            self.assertEqual([x['id'] for x in m.fallen(few, f'{d}/mapas')], ['c24', 'c48'], 'sin sus horas, la suma de 3 días no sale')
 
 if __name__ == '__main__': unittest.main()
