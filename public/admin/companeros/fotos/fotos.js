@@ -1,12 +1,12 @@
 import {editorial,portraitGuidance} from './editorial.js';
 import { api, gate } from '/admin/session.js?v=1';
 import { frame } from './encuadre.js?v=3';
-import { MAX_CANDIDATES, rankAlbums, toggle } from './albumes.js?v=1';
+import { FULL, MAX_CANDIDATES, daysOf, isDay, photosOn, sortDays, toggle } from './albumes.js?v=2';
 import { view } from './visor.js?v=1';
 const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[x]), norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const url=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}};
 const preview=(u,size=480)=> /^https:\/\/lh3\.googleusercontent\.com\//.test(u)?u.replace(/=[^/=]*$/,'')+'=w'+size:u;
-let data,decisions={},photos={},people=[],person,imported={},candidates=[],busy=false,albumGeneration=0,albums=[],showAll=false;
+let data,decisions={},photos={},people=[],person,imported={},candidates=[],busy=false,albumGeneration=0,days=[],taken=new Map(),showAll=false;
 function message(s,err=false){$('#status').textContent=s;$('#status').hidden=!s;$('#status').classList.toggle('error',err)}
 const read=async path=>{const r=await api('/api/companions/'+path);if(!r.ok)throw Error(r.status===401?'La sesión ha terminado.':'Error HTTP '+r.status);return r.json()};
 const effective=p=>({...p,...(decisions[p.id]||{})});
@@ -14,6 +14,7 @@ const selected=p=>{const s=photos[p.id]||{},c=effective(p);return {avatar:Object
 async function load(){
   try{
     [data,decisions,photos]=await Promise.all([read('data'),read('decisions'),read('photos')]); rowsDec=decisions.rows||{}; decisions=decisions.comp||{};
+    taken=new Map();for(const r of data.rows)if(isDay(r.d))for(const u of r.albums||[])taken.set(u,[...taken.get(u)||[],r.d]);
     people=data.companions.filter(p=>!effective(p).mergeInto&&!effective(p).deleted).sort((a,b)=>(b.descents||0)-(a.descents||0)||a.name.localeCompare(b.name,'es'));
     if(!people.length){message('No hay compañeros sincronizados.');return}
     const id=new URL(location.href).searchParams.get('c');person=people.find(p=>p.id===id)||people[0];$('#workspace').hidden=false;
@@ -33,11 +34,11 @@ function renderCurrent(){const s=selected(person);
  $('#current').innerHTML='<div class="selection"><div><h3>Avatar</h3>'+'<button class="av-pic" '+(s.avatar?'data-frame aria-label="Ajustar el encuadre del avatar"><img class="avatar-preview" src="'+esc(preview(s.avatar.url,240))+'" alt="" referrerpolicy="no-referrer">':'data-upload aria-label="Subir una foto para el avatar"><span class="avatar-preview">Sin foto</span>')+'</button><div class="av-acts"><button class="go" data-upload>Subir foto</button>'+(s.avatar?'<button data-frame>Ajustar encuadre</button><button data-remove-avatar>Quitar</button>':'')+'</div>'+'</div><div><h3>Galería · '+s.gallery.length+'/30</h3><div class="gallery">'+s.gallery.map((p,i)=>choiceCard(p,'<button data-gallery-avatar="'+i+'">Usar de avatar</button><button data-remove="'+i+'">Quitar</button>')).join('')+'</div>'+(s.gallery.length?'':'<p class="muted">Todavía no hay fotos destacadas.</p>')+'</div></div>';
 }
 const nameKey=s=>norm(s).replace(/[^a-z ]/g,'').replace(/([a-km-z])\1+/g,'$1').replace(/\s+/g,' ').trim();
-function albumsFor(p){
+function daysFor(p){
  const names=new Set([p.name,...p.variants||[],effective(p).name,...effective(p).variants||[]].map(nameKey)),ids=new Set([p.id,...data.companions.filter(c=>decisions[c.id]?.mergeInto===p.id).map(c=>c.id)]);
  const rows=[];
  for(const r of data.rows){const edited=rowsDec[r.row];const has=edited?edited.some(n=>names.has(nameKey(n))):r.ids?.some(id=>ids.has(id));if(has)rows.push({...r,people:(edited||r.ids||[]).length,albums:(r.albums||[]).filter(url)});}
- return rankAlbums(rows);
+ return daysOf(rows);
 }
 let rowsDec={};
 function render(){
@@ -45,31 +46,68 @@ function render(){
  renderCurrent();
  const p=editorial[person.id];$('#editorial').innerHTML=p?'<h3>Del artículo de Packrafting.cat</h3><p class="muted">'+esc(portraitGuidance[person.id]?.reason||'Candidata editorial. Confirma la identidad y los derechos.')+'</p><div class="photos">'+candidateCard(p)+'</div>':'';
  $('#imported').innerHTML=(imported[person.id]||[]).map(candidateCard).join('');$('#manuals').innerHTML='';
- renderMarked();albums=albumsFor(person);showAll=false;renderAlbums();if(albums[0])openAlbum(0);
+ renderMarked();days=sortDays(daysFor(person),$('#order').value);showAll=false;renderDays();loadDays(true);
 }
-const FIRST=8, day=d=>d?new Date(d+'T12:00:00Z').toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'}):'sin fecha';
-const tripName=x=>[x.r,x.s].filter(Boolean).join(' · ');
-const who=a=>a.people===1?'Solo esta persona':a.people+' personas'+(a.group?' · puede haber menores':'');
-function renderAlbums(){
- $('#album-status').textContent=albums.length?albums.length+(albums.length===1?' álbum':' álbumes')+'. Primero, los descensos con menos gente. Toca una foto para verla en grande y la ☆ para guardarla como candidata.':'Ninguno de sus descensos tiene álbum. Puedes añadir una foto por URL o pedírsela.';
- $('#albums').innerHTML=albums.map((a,i)=>'<section class="alb"'+(i>=FIRST&&!showAll?' hidden':'')+' data-i="'+i+'"><button class="alb-h" data-album="'+i+'" aria-expanded="false"><span><b>'+esc(tripName(a.trips[0])||'Descenso')+'</b><small>'+esc(day(a.trips[0].d))+' · '+who(a)+(a.trips.length>1?' · y '+(a.trips.length-1)+(a.trips.length===2?' descenso más':' descensos más'):'')+'</small></span><span class="alb-n"></span></button><div class="alb-b" hidden></div></section>').join('');
- const rest=albums.length-FIRST;$('#more').hidden=rest<=0||showAll;$('#more').textContent='Ver '+rest+' álbumes más';
+const FIRST=8, day=d=>isDay(d)?new Date(d+'T12:00:00Z').toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'}):d||'sin fecha';
+const plural=(n,one,many)=>n+' '+(n===1?one:many);
+const tripNames=x=>{let last='';return [...new Set(x.trips.map(t=>{const same=t.r&&t.r===last;last=t.r;return [same?'':t.r,t.s].filter(Boolean).join(' · ')}))].filter(Boolean).join(' + ')||'Descenso'};
+const who=x=>x.people===1?'Solo esta persona':x.people+' personas'+(x.group?' · puede haber menores':'');
+/** La lista completa de sus días en el río, con fotos o sin ellas. */
+function renderDays(){
+ const trips=days.reduce((n,x)=>n+x.trips.length,0);
+ $('#album-status').textContent=days.length?plural(trips,'descenso','descensos')+' en '+plural(days.length,'día','días')+'. En cada uno, solo las fotos hechas ese día. Toca una para verla en grande y la ☆ para guardarla como candidata.':'No tiene ningún descenso apuntado. Puedes añadir una foto por URL o pedírsela.';
+ $('#order-box').hidden=days.length<3;
+ $('#albums').innerHTML=days.map((x,i)=>'<section class="alb"'+(i>=FIRST&&!showAll?' hidden':'')+' data-i="'+i+'"><button class="alb-h" data-day="'+i+'" aria-expanded="false"><span><b>'+esc(tripNames(x))+'</b><small>'+esc(day(x.d))+' · '+who(x)+(x.trips.every(t=>t.v)?' · visita, sin remar':'')+'</small></span><span class="alb-n">'+(x.albums.length?'…':'sin álbum')+'</span></button><div class="alb-b" hidden></div></section>').join('');
+ const rest=days.length-FIRST;$('#more').hidden=rest<=0||showAll;$('#more').textContent=rest===1?'Ver 1 día más':'Ver '+rest+' días más';
 }
-$('#more').onclick=()=>{showAll=true;document.querySelectorAll('#albums .alb').forEach(x=>{x.hidden=false});$('#more').hidden=true};
-async function openAlbum(i,open){
- const a=albums[i],box=document.querySelector('#albums [data-i="'+i+'"]'),head=box.querySelector('.alb-h'),body=box.querySelector('.alb-b'),gen=albumGeneration;
+$('#more').onclick=()=>{showAll=true;document.querySelectorAll('#albums .alb').forEach(x=>{x.hidden=false});$('#more').hidden=true;loadDays()};
+$('#order').onchange=()=>{albumGeneration++;days=sortDays(days,$('#order').value);renderDays();loadDays()};
+const albumCache=new Map();
+function album(u){
+ if(!albumCache.has(u))albumCache.set(u,fetch('/api/album?u='+encodeURIComponent(u)).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw Error(j.error||'no se pudo abrir');return {url:u,cut:(j.photos||[]).length>=FULL,photos:(j.photos||[]).filter(p=>!p.v&&url(p.u))}}).catch(e=>{albumCache.delete(u);return {url:u,error:e.message,photos:[]}}));
+ return albumCache.get(u);
+}
+/** Lee los álbumes de un día y se queda con sus fotos. */
+async function loadDay(x){
+ if(x.parts&&!x.parts.some(p=>p.error))return;
+ const title=[tripNames(x),x.d].filter(Boolean).join(' · ');
+ x.parts=(await Promise.all(x.albums.map(album))).map(a=>({...a,...photosOn(a.photos,x.d,taken.get(a.url))}));
+ x.photos=x.parts.flatMap(a=>a.list.map(p=>({url:p.u,w:p.w,h:p.h,source:a.url,title,credit:''})));
+}
+const boxOf=x=>document.querySelector('#albums [data-i="'+days.indexOf(x)+'"]');
+const countText=x=>!x.albums.length?'sin álbum':x.photos.length?plural(x.photos.length,'foto','fotos'):x.parts.some(p=>p.error)?'álbum sin abrir':'sin fotos de ese día';
+/** Cuenta las fotos de los días a la vista, de cuatro en cuatro; con «open», abre el primero que tenga. */
+async function loadDays(open){
+ const gen=albumGeneration,queue=days.filter((x,i)=>(showAll||i<FIRST)&&x.albums.length),all=[...queue];
+ await Promise.all([0,1,2,3].map(async()=>{while(queue.length&&gen===albumGeneration){const x=queue.shift();await loadDay(x);if(gen===albumGeneration)boxOf(x).querySelector('.alb-n').textContent=countText(x)}}));
+ if(open&&gen===albumGeneration&&!document.querySelector('.alb-h[aria-expanded=true]')){const x=all.find(y=>y.photos.length);if(x)openDay(days.indexOf(x),true)}
+}
+const link=(u,t)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+t+' ↗</a>';
+function notes(x){
+ const own=new Set(days.map(y=>y.d)),out=[];
+ for(const a of x.parts){
+  if(a.error){out.push('No se ha podido leer un álbum: '+esc(a.error)+'. '+link(a.url,'Abrir el enlace'));continue}
+  if(a.undated)out.push('Las fotos de un álbum no llevan fecha: pueden ser de otro día. '+link(a.url,'Abrir en Google Fotos'));
+  if(a.near)out.push('Fotos con fecha del '+esc(day(a.near))+', no del '+esc(day(x.d))+'.');
+  if(a.list.length&&!a.undated)out.push(link(a.url,'Abrir el álbum en Google Fotos'));
+  const o=a.others.filter(y=>!own.has(y.d)),n=o.reduce((t,y)=>t+y.n,0);
+  if(n)out.push('Este tramo tiene también '+plural(n,'foto','fotos')+' de otros días ('+o.slice(0,3).map(y=>esc(day(y.d))).join(', ')+(o.length>3?'…':'')+'). '+link(a.url,'Ver álbum'));
+  if(a.cut)out.push('Google solo da las '+FULL+' primeras fotos de este álbum: puede haber más de ese día.');
+ }
+ const pages=[...new Map(x.trips.filter(t=>/^\/[^/]/.test(t.page)).map(t=>[t.page,t])).values()];
+ for(const t of pages)out.push(link(t.page,'Ficha: '+esc(t.s||t.r)));
+ return out.map(t=>'<p class="muted">'+t+'</p>').join('');
+}
+async function openDay(i,open){
+ const x=days[i],box=boxOf(x),head=box.querySelector('.alb-h'),body=box.querySelector('.alb-b'),gen=albumGeneration;
  open??=body.hidden;body.hidden=!open;head.setAttribute('aria-expanded',String(open));
- if(!open||a.photos||a.loading)return;
- a.loading=true;body.innerHTML='<p class="muted">Cargando fotos…</p>';
- try{
-  const r=await fetch('/api/album?u='+encodeURIComponent(a.url)),j=await r.json();if(!r.ok||j.error)throw Error(j.error||'No se pudo abrir');
-  a.photos=(j.photos||[]).filter(p=>!p.v&&url(p.u)).map(p=>({url:p.u,w:p.w,h:p.h,source:a.url,title:[tripName(a.trips[0]),a.trips[0].d].filter(Boolean).join(' · '),credit:''}));
-  if(gen!==albumGeneration)return;
-  head.querySelector('.alb-n').textContent=a.photos.length+' fotos';
-  body.innerHTML=(a.photos.length?'<div class="wall">'+a.photos.map((p,k)=>'<div class="shot" style="--r:'+((p.w/p.h)||1.33).toFixed(3)+'" data-u="'+esc(p.url)+'"><button class="shot-i" data-view="'+k+'" aria-label="Ver la foto '+(k+1)+' en grande"><img loading="lazy" src="'+esc(preview(p.url,400))+'" alt="" referrerpolicy="no-referrer"></button><button class="star" data-star="'+k+'"></button></div>').join('')+'</div>':'<p class="muted">No se han encontrado fotos.</p>')+'<a href="'+esc(a.url)+'" target="_blank" rel="noopener">Abrir en Google Fotos ↗</a>';
-  paintStars();
- }catch(e){if(gen===albumGeneration)body.innerHTML='<p class="muted">'+esc(e.message)+'. <a href="'+esc(a.url)+'" target="_blank" rel="noopener">Abrir en Google Fotos ↗</a></p>'}
- finally{a.loading=false}
+ if(!open||body.dataset.ready)return;
+ body.innerHTML='<p class="muted">Cargando fotos…</p>';
+ await loadDay(x);if(gen!==albumGeneration)return;
+ if(!x.parts.some(p=>p.error))body.dataset.ready='1';
+ head.querySelector('.alb-n').textContent=countText(x);
+ body.innerHTML=(x.photos.length?'<div class="wall">'+x.photos.map((p,k)=>'<div class="shot" style="--r:'+((p.w/p.h)||1.33).toFixed(3)+'" data-u="'+esc(p.url)+'"><button class="shot-i" data-view="'+k+'" aria-label="Ver la foto '+(k+1)+' en grande"><img loading="lazy" src="'+esc(preview(p.url,400))+'" alt="" referrerpolicy="no-referrer"></button><button class="star" data-star="'+k+'"></button></div>').join('')+'</div>':'<p>'+(x.albums.length?'No hay fotos de ese día en los álbumes de la hoja.':'Este descenso no tiene álbum en la hoja.')+'</p>')+notes(x);
+ paintStars();
 }
 const isMarked=p=>selected(person).marked.some(x=>x.url===p.url);
 function paintStars(){const on=new Set(selected(person).marked.map(p=>p.url));document.querySelectorAll('.shot').forEach(s=>{const y=on.has(s.dataset.u),b=s.querySelector('.star');s.classList.toggle('on',y);b.textContent=y?'★':'☆';b.setAttribute('aria-pressed',String(y));b.setAttribute('aria-label',y?'Quitar de candidatas':'Guardar como candidata')})}
@@ -90,8 +128,8 @@ function mark(p){
 }
 $('#albums').onclick=e=>{
  const b=e.target.closest('button');if(!b)return;
- if(b.dataset.album){openAlbum(Number(b.dataset.album));return}
- const a=albums[Number(b.closest('.alb').dataset.i)];
+ if(b.dataset.day){openDay(Number(b.dataset.day));return}
+ const a=days[Number(b.closest('.alb').dataset.i)];
  if(b.dataset.star)mark(a.photos[Number(b.dataset.star)]);
  if(b.dataset.view)view({list:a.photos,at:Number(b.dataset.view),src:p=>preview(p.url,1600),thumb:p=>preview(p.url,400),marked:isMarked,mark,use:setAvatar});
 };
