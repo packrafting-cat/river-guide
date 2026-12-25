@@ -1,7 +1,7 @@
 // Asistente de /proponer/ para quien no tiene GPX: una pregunta por pantalla (todas se pueden saltar
 // menos el río) y la pantalla «Cuéntalo con tus palabras» (texto o audio). Los dos acaban en la ficha editable.
 import { mountPicker } from '/js/point-picker.js?v=2';
-import { transportPicker, readMulti } from '/js/ficha-editable.js?v=15';
+import { transportPicker, readMulti } from '/js/ficha-editable.js?v=16';
 import { countryPicker, riverPicker, countryLabel, canonicalCountry } from '/js/paises.js?v=4';
 import { loadIndex, loadCandidates, findSections, countriesOf, riverKey, whatIsNew, isRm, sectionHref } from '/js/tramo-existente.js?v=5';
 import { riverMapUrl, riverMapId } from '/js/rivermap-enlace.js';

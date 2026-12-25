@@ -1,8 +1,8 @@
 // /proponer/: aportar una ruta nueva. Cuatro entradas que acaban en la misma ficha editable: con el GPX
 // (se calcula casi todo), paso a paso, contándolo por texto o audio (lo ordena la IA) o ficha en blanco.
 // La ficha se guarda en el navegador mientras se escribe y se envía para que Packrafting.cat la valide.
-import { readGpx, computeStats, thin, wikilocLink, guessRiver, placeNames } from '/js/gpx-stats.js?v=1';
-import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=15';
+import { readGpx, computeStats, thin, wikilocLink, guessRiver, placeNames } from '/js/gpx-stats.js?v=2';
+import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=16';
 import { runWizard, tellScreen, existingHtml, newHtml, rmButtons, missingSteps, pointsOf, today, flowError } from '/js/ruta-asistente.js?v=12';
 import { loadIndex, findSections, countriesOf, riverKey } from '/js/tramo-existente.js?v=5';
 import { mountSources, keepSource, setSource } from '/js/puntos-fuentes.js?v=4';
@@ -10,7 +10,7 @@ import { mountDescentForm } from '/js/descenso-form.js?v=2';
 import { descentScreen } from '/js/descenso-asistente.js?v=4';
 import { contactHtml, mountContact, readMail, rememberContact, formErrors, contactErrors } from '/js/form-envio.js?v=2';
 
-import { originOf } from '/js/origen-campos.js?v=1';
+import { originOf } from '/js/origen-campos.js?v=2';
 import { enable, pushState, pushSupport, invalidatePushState } from '/js/push.js?v=3';
 
 const $ = (s) => document.querySelector(s);
@@ -237,6 +237,7 @@ async function addGpx(file) {
     const text = await file.text();
     const g = readGpx(text), stats = computeStats(g);
     const cur = state.ficha.get(), calc = fieldsFromStats(stats, { wikilocUrl: wikilocLink(g) || '' });
+    if (state.told && state.told === cur.duration && stats.movingHours) delete cur.duration; // era a falta de horas en el otro GPX
     const f = { ...calc, ...cur, ...Object.fromEntries(['km', 'startLat', 'startLon', 'endLat', 'endLon'].map((k) => [k, calc[k]])) };
     delete f.loop; // lo dice el GPX nuevo
     filled(Object.fromEntries(Object.entries(calc).filter(([k, v]) => f[k] === v && cur[k] !== v)), 'gpx');
@@ -256,6 +257,7 @@ function editor(fields) {
     ${open ? `<p class="pp-msg">Pulsa sobre cualquier apartado para escribir o corregir. Lo que está en gris y cursiva está vacío.</p>
     <div class="pp-tools">${editing ? '' : '<button type="button" class="pp-btn alt" id="back">← Empezar de otra forma</button>'}<label class="pp-btn alt">📍 ${state.track.length ? 'Cambiar el GPX' : 'Añadir el GPX (opcional)'}<input type="file" id="gpx2" accept=".gpx,application/gpx+xml,application/xml,text/xml" class="pp-file"></label></div>` : ''}
     <div id="clock"></div>
+    <div id="notime"></div>
     <div id="dup" aria-live="polite"></div>
     <div id="srcs"></div>
     <div id="ficha"></div>
@@ -278,6 +280,7 @@ function editor(fields) {
   state.ficha = mountFicha($('#ficha'), { fields, stats: state.stats, track: state.track, pick: open, onChange: changed,
     storyPh: 'Cuéntanos la ruta con tus palabras y pulsa «✨ Ayúdame con la IA»: rellena lo que esté vacío. Esto no se publica tal cual.' });
   mountMine(fields, open);
+  if (open) askTime();
   meter(); aiCheck(); lockCountry(); duplicates(); sources(); lookAtRiver();
   $('#dup').addEventListener('click', (e) => { const b = e.target.closest('[data-river]'); if (b) state.ficha.set({ river: b.dataset.river, country: b.dataset.country }); });
   // Se cambia una copia y se pinta en la ficha, también lo que se queda vacío.
@@ -296,6 +299,20 @@ function editor(fields) {
   $('#send').addEventListener('click', send);
 }
 
+/** GPX sin horas (p. ej. el que da Suunto al exportar la ruta en vez de la actividad): se pregunta cuánto tardó y va a «Duración». */
+function askTime() {
+  const box = $('#notime');
+  if (!box || !state.stats || state.stats.movingHours || state.ficha.get().duration) return;
+  box.innerHTML = `<div class="pp-msg pp-time"><p><b>⏱️ Tu GPX no trae horas.</b> <span>¿Cuánto tardaste, más o menos?</span></p>
+    <div><label><span>Horas</span><input type="number" inputmode="numeric" min="0" max="99" data-h></label><label><span>Minutos</span><input type="number" inputmode="numeric" min="0" max="59" data-m></label></div>
+    <small>Suele pasar al exportar la ruta en vez de la actividad grabada. Si tienes la actividad, cambia el GPX y lo calculamos.</small></div>`;
+  const val = (k) => Math.max(0, Number(box.querySelector(k).value) || 0);
+  box.addEventListener('input', () => {
+    const t = Math.min(99 * 60, Math.round(val('[data-h]') * 60 + val('[data-m]'))), h = Math.floor(t / 60), m = t % 60;
+    state.told = [h && `${h} h`, m && `${m} min`].filter(Boolean).join(' ');
+    state.ficha.set({ duration: state.told });
+  });
+}
 /** El descenso de quien da de alta el tramo: la fecha va en «date» y el resto, junto, en «descent». */
 let mineForm = null, mineDate = '';
 function mountMine(f, open) {
