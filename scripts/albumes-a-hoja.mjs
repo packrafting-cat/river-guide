@@ -66,7 +66,7 @@ async function main() {
   if (process.argv.includes('--contar')) { if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `n=${n}\n`); console.log(`Álbumes por pasar a la hoja: ${n}.`); return; }
   if (!n) return;
   if (process.env.GITHUB_REF !== 'refs/heads/main') throw Error('Solo desde main');
-  const id = process.env.SHEET_ID; if (!/^[\w-]+$/.test(id || '') || !process.env.GOOGLE_ACCESS_TOKEN) throw Error('Falta la configuración de la hoja');
+  const id = process.env.SHEET_ID || '1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E'; /* la misma por defecto que sync-sheet.mjs */ if (!/^[\w-]+$/.test(id) || !process.env.GOOGLE_ACCESS_TOKEN) throw Error('Falta la configuración de la hoja');
   const api = async (path, init = {}) => {
     const r = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${id}${path}`, { ...init, headers: { authorization: `Bearer ${process.env.GOOGLE_ACCESS_TOKEN}`, 'content-type': 'application/json' }, redirect: 'error', signal: AbortSignal.timeout(60000) });
     if (!r.ok) throw Object.assign(Error(`Hoja: HTTP ${r.status}`), { status: r.status });
