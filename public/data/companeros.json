@@ -125,26 +125,6 @@
     ]
   },
   {
-    "id": "david-fabregat",
-    "name": "David Fabregat",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "descents": 46,
-    "days": 40,
-    "first": "2024-11-17",
-    "last": "2026-09-26",
-    "rivers": 16,
-    "km": 709,
-    "countries": [
-      "España",
-      "Catalunya",
-      "Eslovenia",
-      "Estados Unidos",
-      "Francia"
-    ]
-  },
-  {
     "id": "miguel-angel-hernandez",
     "name": "Miguel Ángel Hernandez",
     "avatar": null,
@@ -161,6 +141,26 @@
       "España",
       "Francia",
       "Montenegro"
+    ]
+  },
+  {
+    "id": "david-fabregat",
+    "name": "David Fabregat",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 44,
+    "days": 38,
+    "first": "2024-11-17",
+    "last": "2026-09-26",
+    "rivers": 16,
+    "km": 679,
+    "countries": [
+      "España",
+      "Catalunya",
+      "Eslovenia",
+      "Estados Unidos",
+      "Francia"
     ]
   },
   {
