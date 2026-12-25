@@ -675,15 +675,15 @@
   "key": "0244975906d7",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 3,
-  "at": "2026-12-24T17:20:11.836Z"
+  "tries": 4,
+  "at": "2026-12-25T09:06:15.906Z"
  },
  "bombana-bajo": {
   "key": "1ac47d8a4935",
   "status": "fail",
   "error": "el embarque está a 1.3 km del río",
-  "tries": 3,
-  "at": "2026-12-24T17:20:59.440Z"
+  "tries": 4,
+  "at": "2026-12-25T09:06:21.456Z"
  },
  "bornova-s2-pradena-de-atienza-la-constante": {
   "key": "55fa3eb7c897",
@@ -923,8 +923,8 @@
   "key": "33e4edefb8cf",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 3,
-  "at": "2026-12-24T22:42:02.055Z"
+  "tries": 4,
+  "at": "2026-12-25T09:12:16.843Z"
  },
  "chacamax-babilonia-nututun": {
   "key": "3068d5483426",
@@ -944,8 +944,8 @@
   "key": "424c765e6ba5",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 3,
-  "at": "2026-12-24T17:21:56.331Z"
+  "tries": 4,
+  "at": "2026-12-25T09:06:27.148Z"
  },
  "chiquito-chiapas-villa-del-rio-rio-negro-pueblo-viejo": {
   "key": "b0ec8b1c6ba0",
@@ -1702,8 +1702,8 @@
   "key": "40ca9286a634",
   "status": "fail",
   "error": "el desembarque está a 0.8 km del río",
-  "tries": 3,
-  "at": "2026-12-24T22:04:05.609Z"
+  "tries": 4,
+  "at": "2026-12-25T09:12:22.832Z"
  },
  "escalon-amatan-cerro-blanco": {
   "key": "ba98bff94e26",
@@ -2260,8 +2260,8 @@
   "key": "b539f1cab7de",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 3,
-  "at": "2026-12-24T17:22:53.970Z"
+  "tries": 4,
+  "at": "2026-12-25T09:06:32.569Z"
  },
  "huehuetan-alto-puente-alemania": {
   "key": "5bb91815b081",
@@ -2484,8 +2484,8 @@
   "key": "aea11054da9d",
   "status": "fail",
   "error": "el desembarque está a 1.1 km del río",
-  "tries": 3,
-  "at": "2026-12-24T22:48:09.111Z"
+  "tries": 4,
+  "at": "2026-12-25T09:12:28.947Z"
  },
  "jatate-alto-santa-rita-las-tazas": {
   "key": "dcb810ba57e2",
@@ -2883,8 +2883,8 @@
   "key": "607056760b7d",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 4,
-  "at": "2026-12-24T15:56:35.206Z"
+  "tries": 5,
+  "at": "2026-12-25T09:06:04.793Z"
  },
  "lozoya-s1-la-angostura-las-presillas": {
   "key": "0d37e87a1f52",
@@ -3593,8 +3593,8 @@
   "key": "ec99e44d0886",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 3,
-  "at": "2026-12-24T22:02:22.672Z"
+  "tries": 4,
+  "at": "2026-12-25T09:10:08.049Z"
  },
  "nueva-palestina-principal-nueva-palestina-carretera-el-cacao": {
   "key": "f956cb88a746",
@@ -3858,8 +3858,8 @@
   "key": "6aa4a6823735",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 3,
-  "at": "2026-12-24T16:31:26.436Z"
+  "tries": 4,
+  "at": "2026-12-25T09:06:10.490Z"
  },
  "rambla-de-la-viuda-t1-tramo-del-puente-de-la-viuda-en-la-barona-a-mas-de-flores-": {
   "key": "33f17187f789",
@@ -4040,8 +4040,8 @@
   "key": "e1048ccbd8c6",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 3,
-  "at": "2026-12-24T18:08:57.955Z"
+  "tries": 4,
+  "at": "2026-12-25T09:09:21.191Z"
  },
  "santo-domingo-canones-bajos": {
   "key": "1e99c3762e10",
@@ -4727,8 +4727,8 @@
   "key": "5f85eb27b745",
   "status": "fail",
   "error": "el embarque está a 0.7 km del río",
-  "tries": 3,
-  "at": "2026-12-24T18:09:04.120Z"
+  "tries": 4,
+  "at": "2026-12-25T09:09:27.013Z"
  },
  "ter-bescano-girona": {
   "key": "5930991ac898",
@@ -4789,8 +4789,8 @@
   "key": "752c0599cb3f",
   "status": "fail",
   "error": "el embarque está a 0.6 km del río",
-  "tries": 3,
-  "at": "2026-12-24T22:48:58.429Z"
+  "tries": 4,
+  "at": "2026-12-25T09:12:34.926Z"
  },
  "tietar-s2-la-iglesuela-buenaventura": {
   "key": "83427d249d2e",
