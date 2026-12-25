@@ -1,22 +1,25 @@
 import {editorial,portraitGuidance} from './editorial.js';
 import { api, gate } from '/admin/session.js?v=1';
 import { frame } from './encuadre.js?v=3';
-import { FULL, MAX_CANDIDATES, daysOf, googleDay, isDay, pendingAlbums, photosOn, sortDays, toggle, tripKey } from './albumes.js?v=3';
+import { FULL, MAX_CANDIDATES, daysOf, googleDay, isDay, lacking, pendingAlbums, photosOn, sortDays, toggle, tripKey } from './albumes.js?v=4';
 import { view } from './visor.js?v=1';
 const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[x]), norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const url=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}};
 const preview=(u,size=480)=> /^https:\/\/lh3\.googleusercontent\.com\//.test(u)?u.replace(/=[^/=]*$/,'')+'=w'+size:u;
-let data,fixes={},albumLog={},decisions={},photos={},people=[],person,imported={},candidates=[],busy=false,albumGeneration=0,days=[],taken=new Map(),showAll=false;
+// «?ver=sin-fotos»: la misma lista de días, pero con todos los descensos que no tienen fotos de su día.
+const ALL=new URL(location.href).searchParams.get('ver')==='sin-fotos';
+let data,none={},fixes={},albumLog={},decisions={},photos={},people=[],person,imported={},candidates=[],busy=false,albumGeneration=0,days=[],taken=new Map(),showAll=false;
 function message(s,err=false){$('#status').textContent=s;$('#status').hidden=!s;$('#status').classList.toggle('error',err)}
 const read=async path=>{const r=await api('/api/companions/'+path);if(!r.ok)throw Error(r.status===401?'La sesión ha terminado.':'Error HTTP '+r.status);return r.json()};
 const effective=p=>({...p,...(decisions[p.id]||{})});
 const selected=p=>{const s=photos[p.id]||{},c=effective(p);return {avatar:Object.hasOwn(s,'avatar')?s.avatar:(url(c.avatar)?{url:c.avatar,source:url(c.album)}:null),gallery:s.gallery||[],marked:s.candidates||[]}};
 async function load(){
   try{
-    [data,decisions,photos,fixes,albumLog]=await Promise.all([read('data'),read('decisions'),read('photos'),read('albumes'),read('albumes-log')]); rowsDec=decisions.rows||{}; decisions=decisions.comp||{};
+    [data,decisions,photos,fixes,albumLog,none]=await Promise.all([read('data'),read('decisions'),read('photos'),read('albumes'),read('albumes-log'),read('sin-fotos')]); rowsDec=decisions.rows||{}; decisions=decisions.comp||{};
     taken=new Map();for(const r of data.rows)if(isDay(r.d))for(const u of r.albums||[])taken.set(u,[...taken.get(u)||[],r.d]);
     people=data.companions.filter(p=>!effective(p).mergeInto&&!effective(p).deleted).sort((a,b)=>(b.descents||0)-(a.descents||0)||a.name.localeCompare(b.name,'es'));
     if(!people.length){message('No hay compañeros sincronizados.');return}
+    if(ALL){setupAll();return}
     const id=new URL(location.href).searchParams.get('c');person=people.find(p=>p.id===id)||people[0];$('#workspace').hidden=false;
     // Alguien recién añadido en el panel no está aquí hasta la siguiente sincronización: se avisa, para no poner su foto a otra persona.
     if(id&&person.id!==id)message('Esa persona todavía no está en la lista sincronizada. Se muestra '+effective(person).name+'.',true);else message('');render();
@@ -52,12 +55,13 @@ const FIRST=8, day=d=>isDay(d)?new Date(d+'T12:00:00Z').toLocaleDateString('es-E
 const plural=(n,one,many)=>n+' '+(n===1?one:many);
 const tripNames=x=>{let last='';return [...new Set(x.trips.map(t=>{const same=t.r&&t.r===last;last=t.r;return [same?'':t.r,t.s].filter(Boolean).join(' · ')}))].filter(Boolean).join(' + ')||'Descenso'};
 const who=x=>x.people===1?'Solo esta persona':x.people+' personas'+(x.group?' · puede haber menores':'');
+const section=(x,i,hide)=>'<section class="alb"'+(hide?' hidden':'')+' data-i="'+i+'"><button class="alb-h" data-day="'+i+'" aria-expanded="false"><span><b>'+esc(tripNames(x))+'</b><small>'+esc(day(x.d))+' · '+(x.names??who(x))+(x.trips.every(t=>t.v)?' · visita, sin remar':'')+'</small></span><span class="alb-n">'+(x.albums.length?'…':'sin álbum')+'</span></button><div class="alb-b" hidden></div></section>';
 /** La lista completa de sus días en el río, con fotos o sin ellas. */
 function renderDays(){
  const trips=days.reduce((n,x)=>n+x.trips.length,0);
  $('#album-status').textContent=days.length?plural(trips,'descenso','descensos')+' en '+plural(days.length,'día','días')+'. En cada uno, solo las fotos hechas ese día. Toca una para verla en grande y la ☆ para guardarla como candidata.':'No tiene ningún descenso apuntado. Puedes añadir una foto por URL o pedírsela.';
  $('#order-box').hidden=days.length<3;
- $('#albums').innerHTML=days.map((x,i)=>'<section class="alb"'+(i>=FIRST&&!showAll?' hidden':'')+' data-i="'+i+'"><button class="alb-h" data-day="'+i+'" aria-expanded="false"><span><b>'+esc(tripNames(x))+'</b><small>'+esc(day(x.d))+' · '+who(x)+(x.trips.every(t=>t.v)?' · visita, sin remar':'')+'</small></span><span class="alb-n">'+(x.albums.length?'…':'sin álbum')+'</span></button><div class="alb-b" hidden></div></section>').join('');
+ $('#albums').innerHTML=days.map((x,i)=>section(x,i,i>=FIRST&&!showAll)).join('');
  const rest=days.length-FIRST;$('#more').hidden=rest<=0||showAll;$('#more').textContent=rest===1?'Ver 1 día más':'Ver '+rest+' días más';
 }
 $('#more').onclick=()=>{showAll=true;document.querySelectorAll('#albums .alb').forEach(x=>{x.hidden=false});$('#more').hidden=true;loadDays()};
@@ -75,7 +79,7 @@ async function loadDay(x){
  x.photos=x.parts.flatMap(a=>a.list.map(p=>({url:p.u,w:p.w,h:p.h,source:a.url,title,credit:''})));
 }
 const boxOf=x=>document.querySelector('#albums [data-i="'+days.indexOf(x)+'"]');
-const countText=x=>!x.albums.length?'sin álbum':x.photos.length?plural(x.photos.length,'foto','fotos'):x.parts.some(p=>p.error)?'álbum sin abrir':'sin fotos de ese día';
+const countText=x=>x.none?'descartado':!x.albums.length?'sin álbum':x.photos.length?plural(x.photos.length,'foto','fotos'):x.parts.some(p=>p.error)?'álbum sin abrir':'sin fotos de ese día';
 /** Cuenta las fotos de los días a la vista, de cuatro en cuatro; con «open», abre el primero que tenga. */
 async function loadDays(open){
  const gen=albumGeneration,queue=days.filter((x,i)=>(showAll||i<FIRST)&&x.albums.length),all=[...queue];
@@ -85,7 +89,7 @@ async function loadDays(open){
 const link=(u,t)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+t+' ↗</a>';
 const rowsOf=x=>data.rows.filter(r=>r.d===x.d&&x.trips.some(t=>t.r===(r.r||'')&&t.s===(r.s||'')));
 /** Un día sin fotos: buscarlas en Google Fotos y poner su álbum. */
-const fixForm=x=>isDay(x.d)?'<a class="btn-go" href="'+esc(googleDay(x.d))+'" target="_blank" rel="noopener">Tus Google Fotos de ese día ↗</a><form class="fix" novalidate><label>Álbum de ese día<input name="u" type="url" inputmode="url" autocomplete="off" placeholder="https://photos.app.goo.gl/…"></label><button>Guardar álbum</button><p class="muted" role="status">En Google Fotos, crea el álbum, compártelo con un enlace y pégalo aquí.</p></form>':'';
+const fixForm=x=>isDay(x.d)?'<a class="btn-go" href="'+esc(googleDay(x.d))+'" target="_blank" rel="noopener">Tus Google Fotos de ese día ↗</a><form class="fix" novalidate><label>Álbum de ese día<input name="u" type="url" inputmode="url" autocomplete="off" placeholder="https://photos.app.goo.gl/…"></label><button>Guardar álbum</button><p class="muted" role="status">En Google Fotos, crea el álbum, compártelo con un enlace y pégalo aquí.</p></form>'+(ALL?(x.use||[]).map(u=>'<p>Otro descenso de ese día ya tiene álbum. <button type="button" data-same="'+esc(u)+'">Usar el mismo</button> '+link(u,'Verlo')+'</p>').join('')+'<p><button type="button" data-none>No hay fotos de ese día</button></p>':''):'';
 async function saveFix(x,link){
  for(const r of rowsOf(x)){
   const q=await api('/api/companions/albumes',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({key:tripKey(r),url:link})}),j=await q.json().catch(()=>({}));
@@ -108,7 +112,7 @@ $('#albums').onsubmit=async e=>{
    const on=photosOn(a.photos,x.d,taken.get(u));
    if(!on.list.length||on.undated){f.dataset.sure=u;b.textContent='Guardar igualmente';say((on.undated?'Sus fotos no llevan fecha':'No tiene fotos del '+day(x.d)+': son del '+on.others.slice(0,3).map(o=>day(o.d)).join(', ')+(on.others.length>3?'…':''))+(a.cut?'. Google solo da las '+FULL+' primeras, así que puede haberlas más adelante':'')+'.',true);return}
   }
-  await saveFix(x,u);message('Álbum guardado. Pasará a la hoja con la próxima sincronización, en una hora como mucho.');
+  await saveFix(x,u);if(ALL)tally();message('Álbum guardado. Pasará a la hoja con la próxima sincronización, en una hora como mucho.');
  }catch(err){say('No se ha guardado: '+err.message,true)}finally{b.disabled=false}
 };
 const WHY={permiso:'la sincronización no tiene permiso para escribir en ella',perder:'la fila tiene dos álbumes que no están en ninguna otra y se perdería uno. Hay que cambiarla a mano',fila:'no se encuentra la fila con ese río, tramo y fecha',formula:'la celda tiene una fórmula. Hay que cambiarla a mano',comprobar:'al comprobarlo, la fila no coincidía. Mírala en la hoja'};
@@ -138,11 +142,61 @@ async function openDay(i,open){
  await loadDay(x);if(gen!==albumGeneration)return;
  if(!x.parts.some(p=>p.error))body.dataset.ready='1';
  head.querySelector('.alb-n').textContent=countText(x);
+ if(ALL&&(x.none||x.photos.length)){box.classList.add('done');body.innerHTML=x.none?'<p class="muted">Descartado: no volverá a salir en esta lista. <button type="button" data-back>Deshacer</button></p>':'<div class="mini">'+x.photos.slice(0,12).map(p=>'<img loading="lazy" src="'+esc(preview(p.url,200))+'" alt="" referrerpolicy="no-referrer">').join('')+'</div>'+notes(x);return}
+ box.classList.remove('done');
  body.innerHTML=(x.photos.length?'<div class="wall">'+x.photos.map((p,k)=>'<div class="shot" style="--r:'+((p.w/p.h)||1.33).toFixed(3)+'" data-u="'+esc(p.url)+'"><button class="shot-i" data-view="'+k+'" aria-label="Ver la foto '+(k+1)+' en grande"><img loading="lazy" src="'+esc(preview(p.url,400))+'" alt="" referrerpolicy="no-referrer"></button><button class="star" data-star="'+k+'"></button></div>').join('')+'</div>':'<p>'+(x.albums.length?'No hay fotos de ese día en los álbumes de la hoja.':'Este descenso no tiene álbum en la hoja.')+'</p>'+fixForm(x))+notes(x);
  paintStars();
 }
+/** Descarta un día sin fotos, o lo devuelve a la lista. */
+async function setNone(x,on){
+ for(const r of rowsOf(x)){
+  const q=await api('/api/companions/sin-fotos',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({key:tripKey(r),on})}),j=await q.json().catch(()=>({}));
+  if(!q.ok||!j.ok)throw Error(j.error||'Error '+q.status);
+  if(on)none[tripKey(r)]=true;else delete none[tripKey(r)];
+ }
+ x.none=on;delete boxOf(x).querySelector('.alb-b').dataset.ready;await openDay(days.indexOf(x),true);if(ALL)tally();
+}
+let seen={n:0,all:0,out:0},year='',backMode=false;
+const left=()=>days.filter(x=>!x.none&&!(x.parts&&x.photos.length)).length;
+function tally(){
+ const l=left(),more=seen.n<seen.all;
+ if(backMode){$('#album-status').textContent=(more?'Mirando los álbumes: '+seen.n+' de '+seen.all+' días. ':'')+plural(days.length,'día descartado','días descartados')+' en '+year+'.';$('#more').hidden=more;$('#more').textContent='Volver a los que faltan';return}
+ $('#album-status').textContent=(more?'Mirando los álbumes: '+seen.n+' de '+seen.all+' días. ':'')+(l?plural(l,'día','días')+' sin fotos'+(more?' de momento':' de '+seen.all+' en '+year)+'.':more?'':'No queda ninguno pendiente en '+year+'.');
+ $('#more').hidden=!seen.out||more;$('#more').textContent='Ver '+plural(seen.out,'día descartado','días descartados');
+}
+function setupAll(){
+ document.body.classList.add('all');$('#workspace').hidden=false;message('');
+ $('h1').textContent='Descensos sin fotos de su día';document.title='Descensos sin fotos · Compañeros · Packrafting.cat';$('.source-area h3').hidden=true;
+ const years=[...new Set(allRows().map(r=>r.d.slice(0,4)))].sort().reverse();
+ $('#order-box').hidden=false;$('#order-box').innerHTML='Año <select id="year">'+years.map(y=>'<option>'+y+'</option>').join('')+'</select>';
+ $('#year').onchange=()=>scan($('#year').value);$('#more').onclick=()=>scan(year,!backMode);
+ scan(years[0]);
+}
+const allRows=()=>data.rows.filter(r=>isDay(r.d)&&!r.v);
+/** Repasa un año, del último día al primero, y va enseñando los que no tienen fotos. Los álbumes se leen de cuatro en cuatro. */
+async function scan(y,back){
+ const gen=++albumGeneration,by=new Map();year=y;backMode=!!back;days=[];$('#albums').innerHTML='';
+ for(const r of allRows())if(r.d.startsWith(y))by.set(r.d,[...by.get(r.d)||[],{...r,albums:[...new Set([fixes[tripKey(r)],...r.albums||[]])].filter(url)}]);
+ const dates=[...by.keys()].sort().reverse(),queue=[...new Set(dates.flatMap(d=>by.get(d).flatMap(r=>r.albums)))],names=new Map(data.companions.map(c=>[c.id,effective(c).name]));
+ seen={n:0,all:dates.length,out:0};tally();
+ for(let i=0;i<4;i++)(async()=>{while(queue.length&&gen===albumGeneration)await album(queue.shift())})();
+ for(const d of dates){
+  const rows=by.get(d),got=new Map(await Promise.all([...new Set(rows.flatMap(r=>r.albums))].map(async u=>[u,(await album(u)).photos])));
+  if(gen!==albumGeneration)return;
+  const {rows:bad,use}=lacking(rows,d,u=>got.get(u),{taken,settled:r=>!!fixes[tripKey(r)]||(albumLog[tripKey(r)]?.ok&&r.albums.includes(albumLog[tripKey(r)].url))}),out=bad.filter(r=>none[tripKey(r)]),show=back?out:bad.filter(r=>!none[tripKey(r)]);
+  seen.n++;if(out.length)seen.out++;
+  if(show.length){
+   const [x]=daysOf(show),n=[...new Set(show.flatMap(r=>rowsDec[r.row]||(r.ids||[]).map(id=>names.get(id))))].filter(Boolean);
+   x.use=use;x.none=!!back;x.names=n.length?esc(n.slice(0,3).join(', '))+(n.length>3?' y '+(n.length-3)+' más':''):'sin compañeros apuntados';
+   $('#albums').insertAdjacentHTML('beforeend',section(x,days.push(x)-1,false));
+   await loadDay(x);if(gen!==albumGeneration)return;
+   boxOf(x).querySelector('.alb-n').textContent=countText(x);
+  }
+  tally();
+ }
+}
 const isMarked=p=>selected(person).marked.some(x=>x.url===p.url);
-function paintStars(){const on=new Set(selected(person).marked.map(p=>p.url));document.querySelectorAll('.shot').forEach(s=>{const y=on.has(s.dataset.u),b=s.querySelector('.star');s.classList.toggle('on',y);b.textContent=y?'★':'☆';b.setAttribute('aria-pressed',String(y));b.setAttribute('aria-label',y?'Quitar de candidatas':'Guardar como candidata')})}
+function paintStars(){if(ALL)return;const on=new Set(selected(person).marked.map(p=>p.url));document.querySelectorAll('.shot').forEach(s=>{const y=on.has(s.dataset.u),b=s.querySelector('.star');s.classList.toggle('on',y);b.textContent=y?'★':'☆';b.setAttribute('aria-pressed',String(y));b.setAttribute('aria-label',y?'Quitar de candidatas':'Guardar como candidata')})}
 function renderMarked(){
  const m=selected(person).marked;
  $('#cands').innerHTML=m.length?'<h3>Candidatas · '+m.length+'</h3><p class="muted">Guardadas solo para administración. No se publican.</p><div class="photos">'+m.map((p,i)=>choiceCard(p,'<button class="go" data-marked-avatar="'+i+'">Usar de avatar</button><button data-marked-gallery="'+i+'">Añadir a galería</button><button data-unmark="'+i+'">Quitar</button>')).join('')+'</div>':'';
@@ -162,7 +216,9 @@ $('#albums').onclick=e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.day){openDay(Number(b.dataset.day));return}
  if(b.closest('.fix'))return;
- if(b.hasAttribute('data-unfix')){b.disabled=true;saveFix(days[Number(b.closest('.alb').dataset.i)],null).catch(e=>{b.disabled=false;message('No se ha deshecho: '+e.message,true)});return}
+ const x=days[Number(b.closest('.alb').dataset.i)],act=b.dataset.same?()=>saveFix(x,b.dataset.same):b.hasAttribute('data-none')?()=>setNone(x,true):b.hasAttribute('data-back')?()=>setNone(x,false):null;
+ if(act){b.disabled=true;act().then(()=>{if(ALL)tally()}).catch(e=>{b.disabled=false;message('No se ha guardado: '+e.message,true)});return}
+ if(b.hasAttribute('data-unfix')){b.disabled=true;saveFix(x,null).then(()=>{if(ALL)tally()}).catch(e=>{b.disabled=false;message('No se ha deshecho: '+e.message,true)});return}
  const a=days[Number(b.closest('.alb').dataset.i)];
  if(b.dataset.star)mark(a.photos[Number(b.dataset.star)]);
  if(b.dataset.view)view({list:a.photos,at:Number(b.dataset.view),src:p=>preview(p.url,1600),thumb:p=>preview(p.url,400),marked:isMarked,mark,use:setAvatar});
@@ -232,7 +288,7 @@ function addGallery(p){
 }
 $('#q').oninput=sidebar;$('#filter').onchange=sidebar;
 $('#people').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;person=people.find(p=>p.id===b.dataset.id);const u=new URL(location.href);u.searchParams.set('c',person.id);history.replaceState(null,'',u);render();};
-$('#detail').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;const s=selected(person);
+$('#detail').onclick=e=>{if(ALL)return;const b=e.target.closest('button');if(!b||busy)return;const s=selected(person);
  if(b.hasAttribute('data-photo')){const p=candidates[Number(b.dataset.photo)];if(!p)return;if(b.dataset.use==='avatar')setAvatar(p);
  else addGallery(p)}
  if(b.dataset.markedAvatar)setAvatar(s.marked[Number(b.dataset.markedAvatar)]);
