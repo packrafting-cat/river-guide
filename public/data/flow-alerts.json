@@ -3860,6 +3860,26 @@
     ]
   },
   {
+    "id": "tajo-fuente-de-la-falaguera-puente-de-san-pedro",
+    "river": "Tajo",
+    "section": "Fuente de la Falaguera – puente de San Pedro",
+    "grade": "III (4)",
+    "url": "/rios/tajo/fuente-de-la-falaguera-puente-de-san-pedro/",
+    "stations": [
+      "saih-tajo:31279"
+    ],
+    "ranges": [
+      {
+        "src": "Al sur del Pirineo",
+        "on": "q",
+        "min": 25,
+        "gmin": 35,
+        "gmax": 35,
+        "max": 60
+      }
+    ]
+  },
+  {
     "id": "tarn-les-vignes-le-rozier",
     "river": "Tarn",
     "section": "Les Vignes - Le rozier",
