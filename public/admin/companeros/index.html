@@ -53,6 +53,17 @@
     .grid button { padding: 0; border-radius: 8px; overflow: hidden; aspect-ratio: 1; background: #dfe7eb; }
     .grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .priv { background: #fff3d6; border-radius: 8px; padding: 8px 12px; font-size: 13.5px; }
+    #y3, #f3 { font: inherit; font-size: 14px; min-height: 36px; padding: 4px 8px; border: 1px solid #cfd9df; border-radius: 6px; background: #fff; color: #1d2b33; }
+    #t-miss { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    #t-miss li { background: #fff; border-radius: 10px; padding: 8px 12px; box-shadow: 0 1px 3px #0002; } #t-miss li.done { background: #eef7f1; }
+    #t-miss p { margin: 2px 0; max-width: none; }
+    .ms-head { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; } .ms-head a { color: inherit; }
+    .ms-edit, .ms-tips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
+    .ms-edit .chips { display: contents; }
+    #t-miss button { min-height: 32px; } #t-miss .chips input { font-size: 16px; min-height: 32px; box-sizing: border-box; }
+    #t-miss .ms-main { background: #0d6b92; color: #fff; font-weight: 600; } .ms-tips button { background: #e3f0f6; }
+    .ms-solo { color: #17603a; font-weight: 600; } .ms-solo button { margin-left: 6px; font-weight: 400; color: #1d2b33; }
+    @media (pointer: coarse) { #t-miss button, #t-miss .chips input, #y3, #f3 { min-height: 44px; } }
     textarea { width: 100%; min-height: 220px; font: 12.5px ui-monospace, monospace; }
   </style>
 </head>
@@ -66,6 +77,7 @@
       <div class="wrap2 tabs" role="tablist">
         <button type="button" data-tab="lista" aria-pressed="true">Compañeros</button>
         <button type="button" data-tab="filas" aria-pressed="false">Por descenso</button>
+        <button type="button" data-tab="faltan" aria-pressed="false">Faltan compañeros<span id="faltan-n"></span></button>
         <button type="button" data-tab="sueltos" aria-pressed="false">Nombres sin reconocer</button>
       </div>
       <section data-pane="lista">
@@ -87,6 +99,11 @@
           <select id="f2"><option value="review">Para revisar (texto raro)</option><option value="nolist">Sin «Compañeros lista»</option><option value="unknown">Con nombres sin reconocer</option><option value="">Todas</option></select></div>
         <div class="box"><table id="t-rows"></table></div>
       </section>
+      <section data-pane="faltan" hidden>
+        <p class="muted">Descensos sin nadie apuntado. Di si fuiste en solitario o añade a quien iba; las propuestas son de los días de alrededor.</p>
+        <div class="wrap2"><select id="y3" aria-label="Año"></select><select id="f3" aria-label="Estado"><option value="">Por completar</option><option value="done">Contestados</option></select></div>
+        <ul id="t-miss"></ul>
+      </section>
       <section data-pane="sueltos" hidden>
         <p class="muted">Nombres del texto libre que no están en la lista. Añádelos como compañero nuevo o di de quién son variante.</p>
         <div class="box"><table id="t-unk"></table></div>
@@ -99,7 +116,7 @@
     <div class="wrap2"><select id="av-album"></select><button type="button" id="av-load">Ver fotos</button> <span class="muted">o pega un enlace:</span> <input type="text" id="av-url" placeholder="https://lh3.googleusercontent.com/…" style="width:280px"> <button type="button" id="av-set">Usar</button> <button type="button" id="av-none">Quitar avatar</button></div>
     <p class="muted" id="av-msg"></p><div class="grid" id="av-grid"></div></dialog>
   <dialog id="dlg-ia"><form method="dialog" style="float:right"><button>×</button></form><h3>Instrucciones para la IA</h3><p class="muted">Cópialas y pégaselas a Claude: las aplicará en la hoja y lanzará la sincronización.</p><textarea id="ia-text" readonly></textarea><p><button type="button" id="ia-copy">Copiar</button></p></dialog>
-  <script type="module" src="/admin/companeros/companeros.js?v=6"></script>
+  <script type="module" src="/admin/companeros/companeros.js?v=7"></script>
 </body>
 </html>
 

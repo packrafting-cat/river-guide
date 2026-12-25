@@ -612,7 +612,7 @@ async function main() {
     await loadWikilocGpx();
     await loadCommunity();
     // Las fotos elegidas y los GPX de Wikiloc cambian aparte de la hoja: si cambian, hay que regenerar.
-    picksHash = createHash('sha1').update(JSON.stringify([PICKS, WLGPX, COMMUNITY, 'route-contributions-v1', 'companions-oidc-v1', 'cronicas-v1'])).digest('hex').slice(0, 12);
+    picksHash = createHash('sha1').update(JSON.stringify([PICKS, WLGPX, COMMUNITY, 'route-contributions-v1', 'companions-oidc-v2', 'cronicas-v1'])).digest('hex').slice(0, 12);
     const privatePending = existsSync(path.join(CACHE, 'companions-ingest-pending.json'));
     if (!force && !privatePending && sourceModified && sourceModified === prevMeta.sourceModified && picksHash === prevMeta.picksHash) {
       console.log(`Sin cambios en la hoja desde ${sourceModified}: se reutilizan las fichas existentes.`);
@@ -864,7 +864,9 @@ async function loadCompanions(token) {
 function companionRow(get, s, row) {
   const list = clean(get('Compañeros lista'));
   const text = clean(get('Compañeros'));
-  if (!list && !text) return;
+  // Sin nadie apuntado: solo va al panel, para completarlo («Faltan compañeros»). No cambia nada en la web.
+  const blank = !list && !text;
+  if (blank && !(parseDate(clean(get('Dia'))) && (num(get('#')) > 0 || num(get('Km1')) > 0))) return;
   const names = list ? list.split(/\s*,\s*/).filter(Boolean) : parseCompanions(text);
   const found = [], unknown = [];
   for (const n of names) { const c = COMP.find(n); if (c) { if (!found.includes(c)) found.push(c); } else unknown.push(n); }
@@ -876,7 +878,7 @@ function companionRow(get, s, row) {
     // Igual que el calendario: «#» = descensos de la fila y «Km1» = km remados; sin ninguno, visita (no suma).
     ...(() => { const n = Math.max(0, Math.round(num(get('#')) || 0)), kp = Math.max(0, num(get('Km1')) || 0); return n || kp ? { n: n || 1, kp } : { v: 1 }; })(),
   });
-  if (s) {
+  if (s && !blank) {
     s.companions = pub;
     const others = found.length - pub.length + unknown.length;
     if (others > 0) s.companionsOthers = others;
@@ -1268,7 +1270,7 @@ async function writeCompanions(sections) {
       console.error(`::error title=Compañeros D1 pendientes::${String(e.message).replace(/[\r\n]/g, ' ')}`);
     }
   } else console.log('Compañeros: ejecución local; no se envían datos privados.');
-  console.log(`Compañeros: ${pub.length} públicos; ${rows.length} filas con compañeros (${rows.filter((x) => x.list).length} con lista, ${rows.filter((x) => x.review).length} para revisar, ${new Set(rows.flatMap((x) => x.unknown)).size} nombres sin reconocer).`);
+  console.log(`Compañeros: ${pub.length} públicos; ${rows.filter((x) => x.list || x.text).length} filas con compañeros, ${rows.filter((x) => !x.list && !x.text).length} sin nadie (${rows.filter((x) => x.list).length} con lista, ${rows.filter((x) => x.review).length} para revisar, ${new Set(rows.flatMap((x) => x.unknown)).size} nombres sin reconocer).`);
 }
 
 // ------------------------------------------------ capas externas (pestañas «Sierra Ríos» y «Estaciones MWW»)
