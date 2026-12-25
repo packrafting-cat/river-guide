@@ -80,6 +80,7 @@ const RM_GAUGES = JSON.parse(readFileSync(path.join(ROOT, 'scripts', 'rivermap-s
 const GAUGE_LOG = [];
 /** Tramos con rangos de whitewater.guide o RiverApp que no se usan porque no se sabe su unidad. */
 const DOUBTFUL = [];
+const UNUSED = {}; // rangos de la hoja que la guía no usa (sin unidad o desordenados), para /caudales/
 const readExt = (f) => { try { return JSON.parse(readFileSync(path.join(CACHE, 'external', f), 'utf8')); } catch { return null; } };
 const EXT_EV = readExt('eauxvives.json');
 const EXT_WW = readExt('wwguide.json');
@@ -416,6 +417,10 @@ function buildSection(get, id, sourceRow) {
     riverapp: [get('Low'), get('Med'), get('High')],
     sheet: [get('Caudal\nMin') || get('Caudal Min'), get('Caudal\nMax') || get('Caudal Max'), get('Caudal Ideal Min'), get('Caudal Ideal Max')],
   });
+  for (const [src, v] of [['whitewater.guide', ['min', 'opt', 'max']], ['RiverApp', ['Low', 'Med', 'High']]]) {
+    const cells = v.map((k) => clean(get(k)));
+    if (!ranges.some((r) => r.src === src) && cells.some((x) => /[1-9]/.test(x))) (UNUSED[id] ||= []).push([src, cells.map((x) => x || '–').join(' / ')]);
+  }
   // En un tramo sacado de un libro, el rango es del libro, no una recomendación nuestra.
   // En uno nuestro, también si la celda Medidor acaba citando el libro: «… (Al sur del Pirineo, 2013)».
   const bookTitle = BOOK_TITLE[clean(get('Fuente de datos')).toLowerCase()] || citedBook(flow.gauge);
@@ -738,6 +743,7 @@ async function main() {
   const arsoSuggest = await suggestArsoGauges(sections, path.join(CACHE, 'arso-stations.json')).catch((e) => { console.warn(`Sugerencias de medidores ARSO: ${e.message}`); return []; });
   if (gaugeSuggest && arsoSuggest.length) gaugeSuggest.push(...arsoSuggest);
   if (GAUGE_LOG.length) console.log(`Medidores de los rangos de RiverMap (${GAUGE_LOG.length}):\n - ${GAUGE_LOG.join('\n - ')}`);
+  if (Object.keys(UNUSED).length) await writeText(path.join(OUT, 'rangos-dudosos.json'), `${JSON.stringify(UNUSED)}\n`);
   if (DOUBTFUL.length) console.log(`Rangos de caudal sin unidad clara, que no se usan (${DOUBTFUL.length}):\n - ${DOUBTFUL.join('\n - ')}`);
   // Sin leer la hoja no hay valores originales ni sitios de Google Maps (J/K): se conserva la auditoría anterior.
   if (Object.keys(rawCoords).length || !existsSync(path.join(OUT, 'auditoria.json'))) {

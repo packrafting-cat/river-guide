@@ -3389,5 +3389,8 @@
  "Se ven en la ficha cuando el equipo las revisa.": "Pojawią się na karcie, gdy sprawdzi je zespół.",
  "Añade una foto o pega un enlace.": "Dodaj zdjęcie lub wklej link.",
  "No encontramos las fotos que has subido. Vuelve a elegirlas.": "Nie znaleźliśmy przesłanych zdjęć. Wybierz je ponownie.",
- "Ya no caben más fotos.": "Nie zmieści się więcej zdjęć."
+ "Ya no caben más fotos.": "Nie zmieści się więcej zdjęć.",
+ "Leemos el medidor del tramo. Si no da un dato reciente y el tramo está en RiverMap, usamos el medidor de RiverMap.": "Odczytujemy wodowskaz odcinka. Jeśli nie ma świeżego odczytu, a odcinek jest w RiverMap, używamy wodowskazu RiverMap.",
+ "~Tramos importados de RiverMap: {n}": "~Odcinki zaimportowane z RiverMap: {n}",
+ "RiverMap tiene un rango para parte o todo el tramo": "RiverMap ma zakres dla całości lub części odcinka"
 }
