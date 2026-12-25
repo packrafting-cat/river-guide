@@ -117,6 +117,14 @@ def add_hours(arrays, need):
     total[seen < need] = np.nan
     return total
 
+def clean(mm, k=7):
+    """Quita ecos fijos (molinos, barcos, montes): puntos sueltos con mucha más lluvia que lo que tienen alrededor."""
+    p = k // 2; v = np.pad(mm, p, constant_values=np.nan); out = mm.copy()
+    for y, x in zip(*np.where(np.nan_to_num(mm) > 20)):
+        med = np.nanmedian(v[y:y + k, x:x + k])
+        if mm[y, x] > 3 * med + 10: out[y, x] = med
+    return out
+
 def classes(mm):
     """0 = nada que pintar, 1… = clase, SIN_RADAR = sin dato."""
     out = np.digitize(np.nan_to_num(mm, nan=0), [c[0] for c in CLASES]).astype(np.uint8)
@@ -224,7 +232,7 @@ def fallen(have, out):
     for hours in (24, 72, 168):
         use = [p for t, p in have.items() if end - timedelta(hours=hours) < t <= end]
         if len(use) < hours * .95: continue
-        mm = add_hours(map(unpack, use), math.ceil(hours * .8)); name = f'caida-{hours}.png'; png(mm, f'{out}/{name}')
+        mm = clean(add_hours(map(unpack, use), math.ceil(hours * .8))); name = f'caida-{hours}.png'; png(mm, f'{out}/{name}')
         maps.append({'id': f'c{hours}', 'tipo': 'caida', 'horas': hours, 'img': name, 'desde': iso(end - timedelta(hours=hours)), 'hasta': iso(end), 'max': round(float(np.nanmax(mm))), 'faltan': hours - len(use)})
     return maps
 

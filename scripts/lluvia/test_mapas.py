@@ -31,6 +31,9 @@ class Lluvia(unittest.TestCase):
         a = [np.array([[1, np.nan, np.nan]], np.float32)] * 6 + [np.array([[1, 2, np.nan]], np.float32)] * 18
         r = m.add_hours(a, 20); self.assertEqual(r[0, 0], 24); self.assertTrue(np.isnan(r[0, 1]) and np.isnan(r[0, 2]))
         self.assertTrue(np.isfinite(m.add_hours(a, 18)[0, 1]))
+    def test_ecos_falsos(self):
+        a = np.full((20, 20), 5, np.float32); a[4, 4] = 600; a[10:18, 10:18] = 60; r = m.clean(a)
+        self.assertEqual(r[4, 4], 5); self.assertEqual(r[14, 14], 60, 'una tormenta de verdad se queda')
     def test_colores_y_odim(self):
         self.assertEqual(m.classes(np.array([0, .9, 1, 4.9, 5, 200, np.nan])).tolist(), [0, 0, 1, 1, 2, len(m.CLASES), 255])
         import h5py
