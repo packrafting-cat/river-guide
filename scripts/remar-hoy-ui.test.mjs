@@ -31,5 +31,15 @@ test('interfaz: buscador, ubicación GPS, permiso denegado, historial y filtros'
   denied=true;get('gps').handlers.click();assert.match(get('location').textContent,/No se pudo/);
   get('place').value='40.8, 0.5';await get('search').handlers.submit({preventDefault(){}});assert.match(get('location').textContent,/Coordenadas/);
   await get('refresh').handlers.click();assert.match(get('status').textContent,/2 opciones/);
+  assert.match(get('results').innerHTML,/fs-dot good/);
+  assert.match(get('results').innerHTML,/target="_blank" rel="noopener">Ver ficha/);
+  get('share-panel').hidden=true;get('share-toggle').handlers.click();
+  assert.equal(get('share-panel').hidden,false);
+  assert.match(get('share-url').value,/lat=40.80&lon=0.50/);
+  assert.match(get('share-message').value,/2 tramos/);
+  assert.match(get('share-wa').href,/^https:\/\/wa.me/);
+  get('share-message').value='Quedada de kayak';get('share-message').handlers.input();
+  assert.match(decodeURIComponent(get('share-wa-web').href),/Quedada de kayak/);
+  get('share-close').handlers.click();assert.equal(get('share-panel').hidden,true);
  }finally{globalThis.setInterval=interval;}
 });
