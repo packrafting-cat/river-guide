@@ -41,5 +41,17 @@ class Lluvia(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             from PIL import Image
             m.png(np.array([[0, 6, np.nan]], np.float32), f'{t}/a.png'); p = Image.open(f'{t}/a.png').convert('RGBA'); self.assertEqual([p.getpixel((i, 0))[3] for i in range(3)], [0, 255, 48])
+    def test_historico(self):
+        t0 = datetime(2026, 12, 1, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as d:
+            for x in ('horas', 'dias', 'mapas'): os.mkdir(f'{d}/{x}')
+            for h in range(1, 8 * 24 + 6): m.pack(f'{d}/horas/{t0 + timedelta(hours=h):%Y%m%d%H}.npz', np.array([[.5, np.nan]], np.float32))
+            have = m.stored(d); m.keep_days(d, have)
+            self.assertEqual(len(have), m.HORAS); self.assertEqual(len(os.listdir(f'{d}/horas')), m.HORAS)
+            self.assertEqual(sorted(os.listdir(f'{d}/dias'))[0], '20261201.npz'); self.assertEqual(len(os.listdir(f'{d}/dias')), 8)
+            v = m.unpack(f'{d}/dias/20261201.npz'); self.assertEqual(v[0, 0], 12); self.assertTrue(np.isnan(v[0, 1]))
+            self.assertEqual([x['id'] for x in m.fallen(have, f'{d}/mapas')], ['c24', 'c72', 'c168'])
+            few = {t: p for t, p in have.items() if t > max(have) - timedelta(hours=60)}
+            self.assertEqual([x['id'] for x in m.fallen(few, f'{d}/mapas')], ['c24'], 'sin sus horas, la suma de 3 días no sale')
 
 if __name__ == '__main__': unittest.main()

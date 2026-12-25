@@ -1,11 +1,18 @@
 name: Mapas de lluvia
 
-# Capa de lluvia del mapa (scripts/lluvia/mapas.py). DE PRUEBA: solo se hace al subir cambios a la rama claude/lluvia y
-# guarda las imágenes en esa rama. Antes de publicarla hay que decidir cada cuánto se rehace y dónde se guarda.
+# Capa de lluvia del mapa (scripts/lluvia/mapas.py). Cada hora añade la última hora de radar al histórico y rehace los mapas;
+# la previsión, cada 3 horas. Todo va a la rama «datos-lluvia», que siempre tiene un solo commit: así el repositorio no crece.
+# «[CF-Pages-Skip]» evita que Cloudflare haga una vista previa de esa rama cada hora. La web la lee en functions/api/lluvia.
 on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
   push:
     branches: [claude/lluvia]
     paths: ['scripts/lluvia/**', '.github/workflows/lluvia.yml']
+
+concurrency:
+  group: lluvia
 
 permissions:
   contents: write
@@ -16,11 +23,21 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/lluvia }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install -q numpy pillow h5py omfiles pyproj
       - run: python3 -m unittest discover -s scripts/lluvia -p 'test_*.py'
-      - run: python3 scripts/lluvia/mapas.py public/data/lluvia
-      - run: |
+      # Si la rama existe pero no se puede bajar, se para aquí: seguir borraría el histórico.
+      - name: Histórico
+        env: { URL: 'https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}' }
+        run: |
+          if git ls-remote --exit-code --heads "$URL" datos-lluvia >/dev/null; then git clone -q --depth 1 --branch datos-lluvia "$URL" ../datos
+          else [ $? -eq 2 ] || exit 1; git init -q ../datos; git -C ../datos remote add origin "$URL"; fi
+      - run: python3 scripts/lluvia/mapas.py ../datos
+      - name: Guardar
+        working-directory: ../datos
+        run: |
           git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add public/data/lluvia && git commit -m 'data: mapas de lluvia (prueba)' && git push
+          git checkout -q --orphan nueva && git add -A && git commit -qm "[CF-Pages-Skip] Mapas de lluvia $(date -u +%FT%H:%MZ)"
+          git push -q --force origin nueva:datos-lluvia

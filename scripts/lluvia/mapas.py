@@ -3,20 +3,25 @@
 Mapas de lluvia acumulada para la capa del mapa (botón de la nube).
 
   Prevista: ECMWF IFS a 9 km, cada hora, de los datos abiertos de Open-Meteo en AWS (CC BY 4.0). Se suman 24 h, 3 y 7 días.
-  Caída:    lluvia por hora medida por la red europea de radares, EUMETNET OPERA (CC BY 4.0). Se suman las últimas 24 h y,
-            si están todas las horas, 3 días.
+  Caída:    lluvia por hora medida por la red europea de radares, EUMETNET OPERA (CC BY 4.0). El servidor solo guarda unas
+            40 horas, así que cada hora se añade a un histórico propio y de ahí salen las sumas de 24 h, 3 y 7 días: una
+            suma no sale hasta que están sus horas. (Hay un archivo desde 2012, openradar-archive, pero va con semanas de retraso.)
 
-Escribe en la carpeta de salida un PNG por mapa, ya en Mercator para ponerlo sobre el mapa, e index.json.
-Uso: python3 scripts/lluvia/mapas.py public/data/lluvia
+Carpeta de datos (rama «datos-lluvia», ver .github/workflows/lluvia.yml):
+  mapas/  un PNG por mapa, ya en Mercator para ponerlo sobre el mapa, e index.json
+  horas/  AAAAMMDDHH.npz, la hora que acaba entonces (UTC), 8 días · dias/ AAAAMMDD.npz, el total de cada día UTC
+Uso: python3 scripts/lluvia/mapas.py <carpeta de datos>
 Pruebas: python3 -m unittest discover -s scripts/lluvia -p "test_*.py"
 """
-import io, json, math, os, sys, time, urllib.error, urllib.request
+import glob, io, json, math, os, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 import numpy as np
 
 OM = 'https://openmeteo.s3.amazonaws.com/data_spatial/ecmwf_ifs'
-RADAR = ['https://s3.r1.cloud.eumetsat.int/openradar-24h', 'https://s3.waw3-1.cloudferro.com/openradar-archive']
+RADAR = 'https://s3.r1.cloud.eumetsat.int/openradar-24h'
+HORAS, DIAS = 8 * 24, 400                # lo que se guarda del radar: horas sueltas y totales por día
+TOPE = 150                               # mm en una hora: más que eso es un eco falso, no lluvia
 S, W, N, E = 27.0, -25.0, 71.5, 50.0     # de Marruecos a Laponia y al Cáucaso
 PX = 20                                  # píxeles por grado de longitud
 # Límite inferior de cada clase, en mm, y su color. Por debajo de 1 mm no se pinta.
@@ -169,33 +174,78 @@ def forecast(now, out, lats, lons):
             maps.append({'id': f'p{hours}', 'tipo': 'prevista', 'horas': hours, 'img': name, 'desde': iso(t0), 'hasta': iso(end), 'max': round(float(mm.max()))})
     return {'modelo': 'ECMWF IFS 9 km', 'pasada': iso(run)}, maps
 
-def fallen(now, out, lats, lons):
-    last = now.replace(minute=0, second=0, microsecond=0)
+# ------------------------------------------------------------------ histórico del radar, ya en nuestra rejilla
+def pack(path, mm):
+    """Décimas de milímetro en enteros de 16 bits; 65535 = sin radar."""
+    v = np.where(np.isfinite(mm), np.clip(np.round(np.nan_to_num(mm) * 10), 0, 65534), 65535).astype(np.uint16)
+    np.savez_compressed(path, mm=v)
+def unpack(path):
+    with np.load(path) as f: v = f['mm']
+    out = v.astype(np.float32) / 10; out[v == 65535] = np.nan
+    return out
+
+def stored(data):
+    """{hora: fichero} de lo guardado."""
+    return {datetime.strptime(os.path.basename(p)[:10], '%Y%m%d%H').replace(tzinfo=timezone.utc): p for p in glob.glob(f'{data}/horas/*.npz')}
+
+def keep_days(data, have):
+    """Total de cada día UTC que esté completo (la hora 00 es la última del día anterior) y limpieza de lo viejo."""
+    days = {}
+    for t, p in have.items(): days.setdefault((t - timedelta(hours=1)).date(), []).append(p)
+    for d, files in days.items():
+        path = f'{data}/dias/{d:%Y%m%d}.npz'
+        if len(files) == 24 and not os.path.exists(path): pack(path, add_hours(map(unpack, files), 20))
+    if have:
+        old = max(have) - timedelta(hours=HORAS)
+        for t in [t for t in have if t <= old]: os.remove(have.pop(t))
+    for p in sorted(glob.glob(f'{data}/dias/*.npz'))[:-DIAS]: os.remove(p)
+
+def fetch_radar(now, data, lats, lons):
+    last, have, samplers = now.replace(minute=0, second=0, microsecond=0), stored(data), {}
     def one(t):
-        for base in RADAR:
-            d = get(f'{base}/{t:%Y/%m/%d}/OPERA/COMP/OPERA@{t:%Y%m%dT%H%M}@0@ACRR.h5')
-            if d: return t, read_odim(d)
-        return t, None
-    with ThreadPoolExecutor(8) as pool: got = [x for x in pool.map(one, [last - timedelta(hours=h) for h in range(74)]) if x[1] is not None]
-    print('radar:', len(got), 'horas', *(iso(t) for t in (got[-1][0], got[0][0])) if got else ())
-    if not got: return []
-    end = got[0][0]; sample = radar_sampler(lats, lons, got[0][1].shape); maps = []
-    for hours in (24, 72):
-        use = [v for t, v in got if t > end - timedelta(hours=hours)]
-        if len(use) < hours * .9: continue
-        mm = sample(add_hours(use, math.ceil(hours * .8))); name = f'caida-{hours}.png'; png(mm, f'{out}/{name}')
-        maps.append({'id': f'c{hours}', 'tipo': 'caida', 'horas': hours, 'img': name, 'desde': iso(end - timedelta(hours=hours)), 'hasta': iso(end), 'max': round(float(np.nanmax(mm))), 'cobertura': round(float(np.isfinite(mm).mean()), 2)})
+        d = get(f'{RADAR}/{t:%Y/%m/%d}/OPERA/COMP/OPERA@{t:%Y%m%dT%H%M}@0@ACRR.h5')
+        try: return t, d and read_odim(d)
+        except (OSError, ValueError, KeyError) as e: print('::warning::radar', iso(t), repr(e)); return t, None
+    want = [t for t in (last - timedelta(hours=h) for h in range(48)) if t not in have]
+    with ThreadPoolExecutor(6) as pool:
+        for t, v in pool.map(one, want):
+            if v is None: continue
+            v[v > TOPE] = np.nan
+            if v.shape not in samplers: samplers[v.shape] = radar_sampler(lats, lons, v.shape)
+            have[t] = f'{data}/horas/{t:%Y%m%d%H}.npz'; pack(have[t], samplers[v.shape](v))
+    keep_days(data, have)
+    print('radar:', len(have), 'horas guardadas', *((iso(min(have)), iso(max(have))) if have else ()))
+    return have
+
+def fallen(have, out):
+    maps = []
+    if not have: return maps
+    end = max(have)
+    for hours in (24, 72, 168):
+        use = [p for t, p in have.items() if end - timedelta(hours=hours) < t <= end]
+        if len(use) < hours * .95: continue
+        mm = add_hours(map(unpack, use), math.ceil(hours * .8)); name = f'caida-{hours}.png'; png(mm, f'{out}/{name}')
+        maps.append({'id': f'c{hours}', 'tipo': 'caida', 'horas': hours, 'img': name, 'desde': iso(end - timedelta(hours=hours)), 'hasta': iso(end), 'max': round(float(np.nanmax(mm))), 'faltan': hours - len(use)})
     return maps
 
-def main(out):
-    os.makedirs(out, exist_ok=True); now = datetime.now(timezone.utc); lats, lons = grid(); info, maps = {}, []
-    # Si una de las dos fuentes falla, la otra se publica igual.
-    try: maps += fallen(now, out, lats, lons)
-    except Exception as e: print('::warning::radar:', repr(e))
-    try: info, m = forecast(now, out, lats, lons); maps += m
-    except Exception as e: print('::warning::previsión:', repr(e))
+def main(data):
+    out = f'{data}/mapas'; now = datetime.now(timezone.utc); lats, lons = grid(); maps = []
+    for d in ('mapas', 'horas', 'dias'): os.makedirs(f'{data}/{d}', exist_ok=True)
+    try:
+        with open(f'{out}/index.json') as f: old = json.load(f)
+    except (OSError, ValueError): old = {}
+    was = [m for m in old.get('mapas', []) if m['tipo'] == 'prevista']; info = {k: old[k] for k in ('modelo', 'pasada') if k in old}
+    # Si una de las dos fuentes falla, la otra sigue: de la previsión se conserva la última, que lleva su fecha.
+    try: maps += fallen(fetch_radar(now, data, lats, lons), out)
+    except Exception as e: print('::warning::radar:', repr(e)); maps += [m for m in old.get('mapas', []) if m['tipo'] == 'caida']
+    # La previsión se rehace cada 3 horas: es la parte que más tarda.
+    if was and now - parse(was[0]['desde']) < timedelta(hours=3): maps += was
+    else:
+        try: info, m = forecast(now, out, lats, lons); maps += m
+        except Exception as e: print('::warning::previsión:', repr(e)); maps += was
     if not maps: sys.exit('Sin mapas de lluvia')
     with open(f'{out}/index.json', 'w') as f: json.dump({'hecho': iso(now), 'limites': [[S, W], [N, E]], 'escala': CLASES, **info, 'mapas': maps}, f, ensure_ascii=False)
     for m in maps: print(m, os.path.getsize(f"{out}/{m['img']}") // 1024, 'KB')
+    print('datos:', sum(os.path.getsize(p) for p in glob.glob(f'{data}/*/*')) // 1024, 'KB')
 
-if __name__ == '__main__': main(sys.argv[1] if len(sys.argv) > 1 else 'public/data/lluvia')
+if __name__ == '__main__': main(sys.argv[1])
