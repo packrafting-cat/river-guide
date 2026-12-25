@@ -1,14 +1,16 @@
 import {editorial,portraitGuidance} from './editorial.js';
 import { api, gate } from '/admin/session.js?v=1';
 import { frame } from './encuadre.js?v=1';
+import { MAX_CANDIDATES, rankAlbums, toggle } from './albumes.js?v=1';
+import { view } from './visor.js?v=1';
 const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[x]), norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const url=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}};
 const preview=(u,size=480)=> /^https:\/\/lh3\.googleusercontent\.com\//.test(u)?u.replace(/=[^/=]*$/,'')+'=w'+size:u;
-let data,decisions={},photos={},people=[],person,imported={},candidates=[],busy=false,albumGeneration=0;
+let data,decisions={},photos={},people=[],person,imported={},candidates=[],busy=false,albumGeneration=0,albums=[],showAll=false;
 function message(s,err=false){$('#status').textContent=s;$('#status').hidden=!s;$('#status').classList.toggle('error',err)}
 const read=async path=>{const r=await api('/api/companions/'+path);if(!r.ok)throw Error(r.status===401?'La sesión ha terminado.':'Error HTTP '+r.status);return r.json()};
 const effective=p=>({...p,...(decisions[p.id]||{})});
-const selected=p=>{const s=photos[p.id]||{},c=effective(p);return {avatar:Object.hasOwn(s,'avatar')?s.avatar:(url(c.avatar)?{url:c.avatar,source:url(c.album)}:null),gallery:s.gallery||[]}};
+const selected=p=>{const s=photos[p.id]||{},c=effective(p);return {avatar:Object.hasOwn(s,'avatar')?s.avatar:(url(c.avatar)?{url:c.avatar,source:url(c.album)}:null),gallery:s.gallery||[],marked:s.candidates||[]}};
 async function load(){
   try{
     [data,decisions,photos]=await Promise.all([read('data'),read('decisions'),read('photos')]); rowsDec=decisions.rows||{}; decisions=decisions.comp||{};
@@ -33,31 +35,70 @@ function renderCurrent(){const s=selected(person);
 const nameKey=s=>norm(s).replace(/[^a-z ]/g,'').replace(/([a-km-z])\1+/g,'$1').replace(/\s+/g,' ').trim();
 function albumsFor(p){
  const names=new Set([p.name,...p.variants||[],effective(p).name,...effective(p).variants||[]].map(nameKey)),ids=new Set([p.id,...data.companions.filter(c=>decisions[c.id]?.mergeInto===p.id).map(c=>c.id)]);
- const result=new Map();
- for(const r of data.rows){const edited=rowsDec[r.row];const has=edited?edited.some(n=>names.has(nameKey(n))):r.ids?.some(id=>ids.has(id));if(!has)continue;
- for(const a of r.albums||[])if(url(a)&&!result.has(a))result.set(a,[r.r,r.s,r.d].filter(Boolean).join(' · '));}
- return result;
+ const rows=[];
+ for(const r of data.rows){const edited=rowsDec[r.row];const has=edited?edited.some(n=>names.has(nameKey(n))):r.ids?.some(id=>ids.has(id));if(has)rows.push({...r,people:(edited||r.ids||[]).length,albums:(r.albums||[]).filter(url)});}
+ return rankAlbums(rows);
 }
 let rowsDec={};
 function render(){
  albumGeneration++; candidates=[];const c=effective(person);sidebar();$('#name').textContent=c.name;$('#meta').textContent=(person.descents||0)+' descensos · '+(c.publish?'Publicado':'No publicado');$('#profile').hidden=!person.publish;$('#profile').href='/companeros/'+encodeURIComponent(person.id)+'/';$('#back').href='/admin/companeros/?c='+encodeURIComponent(person.id);
  renderCurrent();
- const a=albumsFor(person);$('#albums').innerHTML=a.size?[...a].map(([u,label])=>'<option value="'+esc(u)+'">'+esc(label)+'</option>').join(''):'<option value="">Sin álbumes vinculados</option>';
- $('#load').disabled=!a.size;$('#album-status').textContent=a.size+' álbumes distintos de sus descensos';$('#candidates').innerHTML='';setAlbumLink();
- const p=editorial[person.id];if(a.size)$('#load').click();$('#editorial').innerHTML=p?'<h3>Del artículo de Packrafting.cat</h3><p class="muted">'+esc(portraitGuidance[person.id]?.reason||'Candidata editorial. Confirma la identidad y los derechos.')+'</p><div class="photos">'+candidateCard(p)+'</div>':'';
- $('#imported').innerHTML=(imported[person.id]||[]).map(candidateCard).join('');
+ const p=editorial[person.id];$('#editorial').innerHTML=p?'<h3>Del artículo de Packrafting.cat</h3><p class="muted">'+esc(portraitGuidance[person.id]?.reason||'Candidata editorial. Confirma la identidad y los derechos.')+'</p><div class="photos">'+candidateCard(p)+'</div>':'';
+ $('#imported').innerHTML=(imported[person.id]||[]).map(candidateCard).join('');$('#manuals').innerHTML='';
+ renderMarked();albums=albumsFor(person);showAll=false;renderAlbums();if(albums[0])openAlbum(0);
 }
-function setAlbumLink(){const a=$('#albums').value;$('#open-album').hidden=!a;$('#open-album').href=a||'#'}
-$('#albums').onchange=()=>{albumGeneration++;setAlbumLink();$('#candidates').innerHTML='';$('#album-status').textContent='Selecciona «Ver fotos del álbum».';$('#load').disabled=!$('#albums').value};
-$('#load').onclick=async()=>{const a=$('#albums').value;if(!a)return;const gen=++albumGeneration;$('#load').disabled=true;$('#album-status').textContent='Cargando fotos…';
- try{const r=await fetch('/api/album?u='+encodeURIComponent(a));const j=await r.json();if(!r.ok||j.error)throw Error(j.error||'No se pudo abrir');if(gen!==albumGeneration)return;const list=(j.photos||[]).filter(p=>!p.v&&url(p.u));$('#album-status').textContent=list.length?list.length+' fotos. Revisa las caras y el encuadre.':'No se han encontrado fotos; abre el álbum original.';$('#candidates').innerHTML=list.map(p=>candidateCard({url:p.u,source:a,title:$('#albums').selectedOptions[0].textContent,credit:''})).join('')}
- catch(e){if(gen===albumGeneration)$('#album-status').textContent=e.message}
- finally{if(gen===albumGeneration)$('#load').disabled=false}
+const FIRST=8, day=d=>d?new Date(d+'T12:00:00Z').toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'}):'sin fecha';
+const tripName=x=>[x.r,x.s].filter(Boolean).join(' · ');
+const who=a=>a.people===1?'Solo esta persona':a.people+' personas'+(a.group?' · puede haber menores':'');
+function renderAlbums(){
+ $('#album-status').textContent=albums.length?albums.length+(albums.length===1?' álbum':' álbumes')+'. Primero, los descensos con menos gente. Toca una foto para verla en grande y la ☆ para guardarla como candidata.':'Ninguno de sus descensos tiene álbum. Puedes añadir una foto por URL o pedírsela.';
+ $('#albums').innerHTML=albums.map((a,i)=>'<section class="alb"'+(i>=FIRST&&!showAll?' hidden':'')+' data-i="'+i+'"><button class="alb-h" data-album="'+i+'" aria-expanded="false"><span><b>'+esc(tripName(a.trips[0])||'Descenso')+'</b><small>'+esc(day(a.trips[0].d))+' · '+who(a)+(a.trips.length>1?' · y '+(a.trips.length-1)+' descensos más':'')+'</small></span><span class="alb-n"></span></button><div class="alb-b" hidden></div></section>').join('');
+ const rest=albums.length-FIRST;$('#more').hidden=rest<=0||showAll;$('#more').textContent='Ver '+rest+' álbumes más';
+}
+$('#more').onclick=()=>{showAll=true;document.querySelectorAll('#albums .alb').forEach(x=>{x.hidden=false});$('#more').hidden=true};
+async function openAlbum(i,open){
+ const a=albums[i],box=document.querySelector('#albums [data-i="'+i+'"]'),head=box.querySelector('.alb-h'),body=box.querySelector('.alb-b'),gen=albumGeneration;
+ open??=body.hidden;body.hidden=!open;head.setAttribute('aria-expanded',String(open));
+ if(!open||a.photos||a.loading)return;
+ a.loading=true;body.innerHTML='<p class="muted">Cargando fotos…</p>';
+ try{
+  const r=await fetch('/api/album?u='+encodeURIComponent(a.url)),j=await r.json();if(!r.ok||j.error)throw Error(j.error||'No se pudo abrir');
+  a.photos=(j.photos||[]).filter(p=>!p.v&&url(p.u)).map(p=>({url:p.u,w:p.w,h:p.h,source:a.url,title:[tripName(a.trips[0]),a.trips[0].d].filter(Boolean).join(' · '),credit:''}));
+  if(gen!==albumGeneration)return;
+  head.querySelector('.alb-n').textContent=a.photos.length+' fotos';
+  body.innerHTML=(a.photos.length?'<div class="wall">'+a.photos.map((p,k)=>'<div class="shot" style="--r:'+((p.w/p.h)||1.33).toFixed(3)+'" data-u="'+esc(p.url)+'"><button class="shot-i" data-view="'+k+'" aria-label="Ver la foto '+(k+1)+' en grande"><img loading="lazy" src="'+esc(preview(p.url,400))+'" alt="" referrerpolicy="no-referrer"></button><button class="star" data-star="'+k+'"></button></div>').join('')+'</div>':'<p class="muted">No se han encontrado fotos.</p>')+'<a href="'+esc(a.url)+'" target="_blank" rel="noopener">Abrir en Google Fotos ↗</a>';
+  paintStars();
+ }catch(e){if(gen===albumGeneration)body.innerHTML='<p class="muted">'+esc(e.message)+'. <a href="'+esc(a.url)+'" target="_blank" rel="noopener">Abrir en Google Fotos ↗</a></p>'}
+ finally{a.loading=false}
+}
+const isMarked=p=>selected(person).marked.some(x=>x.url===p.url);
+function paintStars(){const on=new Set(selected(person).marked.map(p=>p.url));document.querySelectorAll('.shot').forEach(s=>{const y=on.has(s.dataset.u),b=s.querySelector('.star');s.classList.toggle('on',y);b.textContent=y?'★':'☆';b.setAttribute('aria-pressed',String(y));b.setAttribute('aria-label',y?'Quitar de candidatas':'Guardar como candidata')})}
+function renderMarked(){
+ const m=selected(person).marked;
+ $('#cands').innerHTML=m.length?'<h3>Candidatas · '+m.length+'</h3><p class="muted">Guardadas solo para administración. No se publican.</p><div class="photos">'+m.map((p,i)=>choiceCard(p,'<button class="go" data-marked-avatar="'+i+'">Usar de avatar</button><button data-marked-gallery="'+i+'">Añadir a galería</button><button data-unmark="'+i+'">Quitar</button>')).join('')+'</div>':'';
+}
+// Se pinta al momento y se guarda en orden: marcar varias seguidas no pierde ninguna.
+let saving=Promise.resolve();
+function mark(p){
+ const id=person.id,before=selected(person).marked,next=toggle(before,{url:p.url,source:p.source,title:p.title,credit:p.credit});
+ if(next.length>MAX_CANDIDATES){message('Caben hasta '+MAX_CANDIDATES+' candidatas. Quita alguna antes.',true);return}
+ photos[id]={...photos[id],candidates:next};renderMarked();paintStars();
+ saving=saving.then(async()=>{
+  try{const r=await api('/api/companions/photos',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({id,selection:{candidates:photos[id].candidates}})}),j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw Error(j.error||'Error '+r.status);message('Candidatas guardadas.')}
+  catch(e){message('No se han guardado las candidatas: '+e.message,true)}
+ });
+}
+$('#albums').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.album){openAlbum(Number(b.dataset.album));return}
+ const a=albums[Number(b.closest('.alb').dataset.i)];
+ if(b.dataset.star)mark(a.photos[Number(b.dataset.star)]);
+ if(b.dataset.view)view({list:a.photos,at:Number(b.dataset.view),src:p=>preview(p.url,1600),thumb:p=>preview(p.url,400),marked:isMarked,mark,use:setAvatar});
 };
 async function store(id,patch){
  const r=await api('/api/companions/photos',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({id,selection:patch})}),j=await r.json().catch(()=>({}));
  if(!r.ok||!j.ok)throw Error(j.error||'Error '+r.status);
- photos[id]=j.selection;sidebar();if(person.id===id)renderCurrent();
+ photos[id]={...j.selection,candidates:photos[id]?.candidates||j.selection.candidates||[]};sidebar();if(person.id===id)renderCurrent();
 }
 /** Abre el encuadre y guarda el recorte. La foto original y su encuadre quedan en la selección, para poder cambiarlo. */
 function setAvatar(p){
@@ -73,16 +114,25 @@ async function save(patch){
  try{await store(id,patch);message('Guardado.')}
  catch(e){message('No se guardó: '+e.message,true)}finally{busy=false}
 }
+function addGallery(p){
+ const s=selected(person);
+ if(s.gallery.some(x=>x.url===p.url)){message('La foto ya está en la galería.');return}
+ if(s.gallery.length>=30){message('La galería admite hasta 30 fotos.',true);return}
+ if(confirm('¿Añadir esta foto a la galería? Confirma identidad y permiso de publicación.'))save({gallery:[...s.gallery,p]});
+}
 $('#q').oninput=sidebar;$('#filter').onchange=sidebar;
 $('#people').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;person=people.find(p=>p.id===b.dataset.id);const u=new URL(location.href);u.searchParams.set('c',person.id);history.replaceState(null,'',u);render();};
 $('#detail').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;const s=selected(person);
  if(b.hasAttribute('data-photo')){const p=candidates[Number(b.dataset.photo)];if(!p)return;if(b.dataset.use==='avatar')setAvatar(p);
- else{if(s.gallery.some(x=>x.url===p.url)){message('La foto ya está en la galería.');return}if(s.gallery.length>=30){message('La galería admite hasta 30 fotos.',true);return}if(confirm('¿Añadir esta foto a la galería? Confirma identidad y permiso de publicación.'))save({gallery:[...s.gallery,p]})}}
+ else addGallery(p)}
+ if(b.dataset.markedAvatar)setAvatar(s.marked[Number(b.dataset.markedAvatar)]);
+ if(b.dataset.markedGallery)addGallery(s.marked[Number(b.dataset.markedGallery)]);
+ if(b.dataset.unmark)mark(s.marked[Number(b.dataset.unmark)]);
  if(b.hasAttribute('data-frame'))setAvatar(s.avatar);
  if(b.hasAttribute('data-gallery-avatar'))setAvatar(s.gallery[Number(b.dataset.galleryAvatar)]);
  if(b.hasAttribute('data-remove-avatar')){if(confirm('¿Quitar el avatar?'))save({avatar:null})}
  if(b.hasAttribute('data-remove'))save({gallery:s.gallery.filter((_,i)=>i!==Number(b.dataset.remove))});
 };
-$('#manual').onsubmit=e=>{e.preventDefault();const p=Object.fromEntries(new FormData(e.target));p.url=url(p.url);p.source=url(p.source);if(!p.url){message('Introduce una URL HTTPS válida.',true);return}$('#candidates').insertAdjacentHTML('afterbegin',candidateCard(p));e.target.reset();message('Candidata añadida. Elige si quieres usarla como avatar o galería.')};
+$('#manual').onsubmit=e=>{e.preventDefault();const p=Object.fromEntries(new FormData(e.target));p.url=url(p.url);p.source=url(p.source);if(!p.url){message('Introduce una URL HTTPS válida.',true);return}$('#manuals').insertAdjacentHTML('afterbegin',candidateCard(p));e.target.reset();message('Candidata añadida. Elige si quieres usarla como avatar o galería.')};
 $('#import').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;const j=JSON.parse(await f.text());if(j.version!==1||!j.selections)throw Error('Formato no reconocido');let n=0;for(const p of people){const s=j.selections[p.id];if(!s)continue;const list=[s.avatar,s.feature,...(Array.isArray(s.custom)?s.custom:[])].filter(x=>url(x?.url)).map(x=>({url:url(x.url),source:url(x.source),title:String(x.title||'Foto importada').slice(0,200),credit:String(x.credit||'').slice(0,200)}));if(list.length){imported[p.id]=list;n+=list.length}}$('#imported').innerHTML=(imported[person.id]||[]).map(candidateCard).join('');message(n+' candidatas recuperadas. Selecciónalas para guardarlas.')}catch(err){message('No se pudo importar: '+err.message,true)}};
 gate('companeros',load);

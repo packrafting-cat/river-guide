@@ -85,3 +85,12 @@ test('solo se traen fotos de los sitios conocidos', async (t) => {
 test('las páginas de administración no usan la clave antigua', () => {
   assert.ok(!/headers\(\)/.test(readFileSync(new URL('../public/admin/companeros/fotos/fotos.js', import.meta.url), 'utf8')));
 });
+test('las candidatas y el avatar se guardan por separado, sin pisarse', async () => {
+  const { go, put } = await setup(), p = { url: 'https://lh3.googleusercontent.com/pw/x' };
+  const save = async (selection) => (await (await go('photos', { method: 'PUT', body: JSON.stringify({ id: 'ana', selection }) })).json()).selection;
+  assert.equal((await save({ candidates: [p] })).candidates.length, 1);
+  const url = await put('ana', 1);
+  assert.deepEqual([(await save({ gallery: [p] })).avatar.url, (await save({ candidates: [] })).gallery.length], [url, 1]);
+  const s = await save({ avatar: null });
+  assert.equal(s.avatar, null); assert.equal(s.gallery.length, 1); assert.deepEqual(s.candidates, []);
+});
