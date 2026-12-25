@@ -13,7 +13,7 @@ test('interfaz: buscador, ubicación GPS, permiso denegado, historial y filtros'
  const point=[40.8,.5],sec=(id,r)=>({id,r,s:'Tramo',p:point,t:'river',g:'II',g1:2});
  const fixture={
   '/data/index.json':[sec('known','Conocido')],'/data/rivermap.json':{sections:[sec('new','Nuevo')]},
-  '/api/flow/levels':{tramos:{known:{l:'good',v:20,t:Date.now()},new:{l:'good',v:10,t:Date.now()}}},
+  '/api/flow/levels':{now:Date.now(),tramos:{known:{l:'good',on:'q',v:20,t:Date.now()},new:{l:'good',on:'q',v:10,t:Date.now()}}},
   '/api/auth/me':{account:{ficha:'ana'}},'/data/companeros.json':[{id:'ana',name:'Ana'}],'/data/calendar.json':[{id:'known',p:['ana']}]
  };
  globalThis.fetch=async url=>({ok:true,json:async()=>url.startsWith('/api/community/mine')?{descents:[]}:url.startsWith('https://nominatim')?[{lat:'40.8',lon:'.5',display_name:'Tortosa'}]:fixture[url]});
