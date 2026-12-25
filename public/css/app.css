@@ -171,6 +171,16 @@ a { color: var(--accent-ink); }
 .results li i { width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; flex: none; }
 .results small { display: block; color: var(--muted); font-size: 12px; }
 .results .empty { color: var(--muted); cursor: default; }
+/* Enlace a la página del país o la región con la que se filtra: justo debajo del buscador, a la vista */
+.place-link {
+  position: fixed; z-index: 1000; top: calc(var(--top) + 70px); left: 12px; max-width: min(420px, calc(100vw - 80px)); box-sizing: border-box;
+  display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px;
+  background: #fff; color: var(--accent-ink); border-radius: 999px; box-shadow: var(--shadow); font-size: 14px; font-weight: 600; line-height: 1.25; text-decoration: none;
+}
+.place-link[hidden] { display: none; }
+@media (min-width: 721px) { .drawer-left:not([hidden]) ~ .place-link { left: 344px; } } /* al lado de los filtros, no debajo */
+.place-link:hover { text-decoration: underline; }
+:root[data-theme=dark] .place-link { background: #172a35; }
 
 /* ---------- paneles ---------- */
 .drawer {

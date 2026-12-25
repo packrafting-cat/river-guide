@@ -2040,5 +2040,6 @@ export default [
   ["sin radar", "no radar", "sense radar", "sans radar", "senza radar", "brak radaru"],
   ["Mapa sin actualizar desde el", "Map not updated since", "Mapa sense actualitzar des del", "Carte non mise à jour depuis le", "Mappa non aggiornata da", "Mapa nieaktualizowana od"],
   ["No se ha podido cargar la lluvia. Inténtalo más tarde.", "The rain map could not be loaded. Try again later.", "No s'ha pogut carregar la pluja. Torna-ho a provar més tard.", "Impossible de charger la pluie. Réessayez plus tard.", "Impossibile caricare la pioggia. Riprova più tardi.", "Nie udało się wczytać mapy opadów. Spróbuj później."],
+  ["~Ver la ficha de {x}", "See the page: {x}", "Veure la fitxa: {x}", "Voir la fiche : {x}", "Vedi la scheda: {x}", "Zobacz kartę: {x}"],
   ["Intensidad", "Intensity", "Intensitat", "Intensité", "Intensità", "Intensywność"],
 ];

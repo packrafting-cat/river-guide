@@ -188,6 +188,9 @@ En los tramos de RiverMap hay dos lecturas, por este orden:
 
 **Fuentes:** los datos son de cada organismo y con su licencia. La ficha enseña el nombre y las condiciones que da RiverMap; una estación sin fuente conocida no se enseña. `GET /api/flow/rivermap?fuentes=1` las lista todas, con cuántos tramos usan cada una. Si una no permite enseñar sus datos, se añade su UUID a `BLOCKED`. Pruebas: `node --test scripts/flow-rivermap-red.test.mjs scripts/flow-writes.test.mjs scripts/rivermap-gauges.test.mjs`.
 
+## Del mapa a las páginas de país y región
+Con el mapa filtrado por un país o una región sale, debajo del buscador, «Ver la ficha de …», que lleva a su página de `/paises/` (`filterPlace`, en `public/js/places.js`). En la ficha que se abre en el mapa, las migas del país y de la región llevan también a esas páginas; la de la zona, que no tiene, sigue buscando en el mapa. El filtro por país está en «Filtros», y cada página de país tiene «Abrir en el mapa completo».
+
 ## Mapas de fondo
 
 `public/js/fondos.js` los define todos. Cuatro principales (topográfico, topográfico claro de Esri, callejero y satélite) salen en los selectores del mapa general, de los tramos y de los ríos; los oficiales de cada país, solo en el desplegable «Más mapas…» del mapa general, con el de Esri debajo fuera de sus límites. «Intensidad del fondo» lo aclara. Las dos elecciones se guardan en el navegador (`base` y `fade` de `settings.js`). Un fondo nuevo necesita su atribución y, si lo sirve otra web, salir en /privacidad/.
