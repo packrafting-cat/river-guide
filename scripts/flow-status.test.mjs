@@ -40,3 +40,19 @@ test('versión reducida: valor, tendencia y rango sin textos; avisa si pasa del 
     assert.match(await run(89, 'MINI3', t - 9 * 36e5), /stale[\s\S]*⚠️ hace 9 h/);
   } finally { globalThis.fetch = old; globalThis.localStorage = ls; }
 });
+
+test('la ficha del mapa sale reducida de entrada y no depende de lo elegido en la ficha completa', async () => {
+  const old = globalThis.fetch, t = Date.now(), ls = globalThis.localStorage;
+  globalThis.fetch = async () => ({ json: async () => ({ last: { t, tq: t, q: 89, h: null }, series: [[t, 89, null]], station: { name: 'x', url }, source: { staleHours: 6 } }) });
+  const run = async (store, tag) => {
+    globalThis.localStorage = { getItem: (k) => store[k] ?? null, setItem() {} };
+    const m = await import(`../public/js/flow-live.js?${tag}`), out = {};
+    for (const w of ['map', undefined]) { const root = { innerHTML: '', querySelector: () => null }; await m.mountFlowStatus(root, section('mapa-test'), w); out[w || 'page'] = /fs-mini/.test(root.innerHTML); }
+    return out;
+  };
+  try {
+    assert.deepEqual(await run({}, 'mapa1'), { map: true, page: false });
+    assert.deepEqual(await run({ 'rg-flow-compact': '0' }, 'mapa2'), { map: true, page: false });
+    assert.deepEqual(await run({ 'rg-flow-compact-mapa': '0', 'rg-flow-compact': '1' }, 'mapa3'), { map: false, page: true });
+  } finally { globalThis.fetch = old; globalThis.localStorage = ls; }
+});

@@ -441,9 +441,10 @@ const rangeText = (r) => rangeParts(r).map(([, t]) => t).join(' · ');
 const rangeHtml = (r) => rangeParts(r).map(([c, t]) => `<span class="fs-r ${c}">${esc(t)}</span>`).join(' · ');
 
 // Versión reducida (Sergi, 24/12): solo valor, tendencia y rango. La elección vale para todos los tramos, en este navegador.
-const CKEY = 'rg-flow-compact';
-let compact = false;
-try { compact = localStorage.getItem(CKEY) === '1'; } catch { /* sin almacenamiento */ }
+// La ficha del mapa va aparte y sale reducida de entrada (Sergi, 25/12); la ficha completa y la página del río, con detalle.
+const CKEY = { page: 'rg-flow-compact', map: 'rg-flow-compact-mapa' };
+const compact = { page: false, map: true };
+for (const w of ['page', 'map']) try { const c = localStorage.getItem(CKEY[w]); if (c) compact[w] = c === '1'; } catch { /* sin almacenamiento */ }
 /** Rango sin palabras: «≥ 10 · 20–70 · ≤ 200». Los signos dicen qué es cada tope también a quien no distingue los colores. */
 const rangeMini = (r) => {
   const n = (v) => fmtV(v, r.on).replace(/ \S+$/, '');
@@ -464,8 +465,8 @@ const barHtml = (r, v) => {
 };
 const toggleHtml = (on) => `<button type="button" class="fs-toggle" aria-expanded="${!on}" aria-label="${on ? 'Ver el caudal con detalle' : 'Ver el caudal reducido'}" title="${on ? 'Ver el caudal con detalle' : 'Ver el caudal reducido'}"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="${on ? 'M5 8l5 5 5-5' : 'M5 12l5-5 5 5'}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
 
-/** Resumen del estado de navegación en `el` (un <div data-flow-status>) para el tramo `d`. */
-export async function mountFlowStatus(el, d) {
+/** Resumen del estado de navegación en `el` (un <div data-flow-status>) para el tramo `d`; `where` es 'map' en la ficha del mapa. */
+export async function mountFlowStatus(el, d, where = 'page') {
   if (!el) return;
   if (d.kind && d.kind !== 'river') { el.remove(); return; }
   el.className = 'fs';
@@ -534,8 +535,8 @@ export async function mountFlowStatus(el, d) {
   const stName = o.src === 'rivermap' ? x.station?.name || o.label : o.label;
   const gaugeUrl = x.station?.url || o.url; // la página de la estación que da esta lectura
   const bindToggle = () => el.querySelector('.fs-toggle')?.addEventListener('click', () => {
-    compact = !compact;
-    try { localStorage.setItem(CKEY, compact ? '1' : '0'); } catch { /* nada */ }
+    compact[where] = !compact[where];
+    try { localStorage.setItem(CKEY[where], compact[where] ? '1' : '0'); } catch { /* nada */ }
     document.dispatchEvent(new CustomEvent('rg:flow-compact')); // en la página de un río hay varios: cambian todos
     el.querySelector('.fs-toggle')?.focus({ preventScroll: true });
   });
@@ -549,7 +550,7 @@ export async function mountFlowStatus(el, d) {
     const pick = usable.length > 1 ? `<span class="fs-pick"><label>Rango según <select>${usable.map((x) => `<option value="${esc(x.src)}"${x === r ? ' selected' : ''}>${esc(x.src)}</option>`).join('')}<option value="mix"${mix ? ' selected' : ''}>Combinado</option></select></label>${starHtml}${verdicts.size > 1 ? ' <span class="fs-diff" title="Las fuentes no coinciden en el estado para este valor">las fuentes no coinciden</span>' : ''}</span>` : '';
     // Solo se reduce una lectura con estado: sin rango o con una estación de referencia, el texto es lo que avisa.
     const canMini = !!L2 && !o.reference;
-    if (canMini && compact) {
+    if (canMini && compact[where]) {
       // Lo que afecta a la seguridad no se pierde: dato antiguo, río por encima del máximo o una fuente que lo da por encima.
       const risk = lv === 'vhigh' || verdicts.has('vhigh');
       const arrow = T?.dir ? (T.dir === 'up' ? '↗' : T.dir === 'down' ? '↘' : '→') : '';
