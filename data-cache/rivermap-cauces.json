@@ -87,8 +87,8 @@
   "key": "ce5ccc6b50c0",
   "status": "fail",
   "error": "el embarque está a 0.5 km del río",
-  "tries": 1,
-  "at": "2026-12-25T09:16:17.002Z"
+  "tries": 2,
+  "at": "2026-12-25T11:19:29.357Z"
  },
  "rm-4871": {
   "key": "bec8181c276b",
