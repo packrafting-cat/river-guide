@@ -18,6 +18,7 @@ import { photoId, normalizePhotoSelection, publicPhotoSelections } from '../../_
 import { fetchSource, readAvatar, saveAvatar, sweepAvatars } from '../../_lib/companion-avatars.js';
 import { publicLists } from '../../_lib/companion-lists.js';
 import { allowed, deny } from '../../_lib/auth.js';
+import { clearPublished, publishedHere, publishWithAvatar, settled, withdrawn } from '../../_lib/companion-publish.js';
 import { inspectIngestOIDC } from '../../_lib/ingest-oidc.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
@@ -32,7 +33,7 @@ export async function onRequest({ request, env, params }) {
   const db = env.DB;
   if (!db) return json({ error: 'falta la base de datos D1 (binding DB)' }, 500);
   const key = (params.path || [])[0] || '';
-  if (!['data', 'decisions', 'photos', 'public-photos', 'public-lists', 'avatar', 'source'].includes(key)) return json({ error: 'no encontrado' }, 404);
+  if (!['data', 'decisions', 'photos', 'public-photos', 'public-lists', 'avatar', 'source', 'publicar'].includes(key)) return json({ error: 'no encontrado' }, 404);
   const m = request.method;
 
   if (m === 'POST' && key === 'data') {
@@ -54,7 +55,16 @@ export async function onRequest({ request, env, params }) {
     // Confirmación de lo que quedó guardado en D1 sin devolver nombres, notas ni otros datos privados.
     const saved = await db.prepare('SELECT body, updated FROM companions_admin WHERE key = ?').bind('data').first();
     if (!saved || saved.body !== text) return json({ error: 'No se pudo confirmar la escritura' }, 500);
+    await clearPublished(db, settled(await publishedHere(db), data.companions));
     return json({ ok: true, auth, companions: data.companions.length, rows: data.rows.length, updated: saved.updated });
+  }
+  // Fichas publicadas al ponerles avatar: las lee la sincronización, que las trata como «Publicar = s».
+  if (key === 'publicar') {
+    if (m !== 'GET') return json({ error: 'método no permitido' }, 405);
+    const reason = await allowed(request, env, 'companeros') ? null : await inspectIngestOIDC(request, 'companions', { env });
+    if (reason) return json({ error: 'no autorizado', reason }, 401);
+    await ensure(db);
+    return json({ ok: true, ids: await publishedHere(db) });
   }
   // Only confirmed photos for companions from the published Sheet roster are exposed.
   // Never return private album URLs or notes from this endpoint.
@@ -122,7 +132,8 @@ export async function onRequest({ request, env, params }) {
       .bind(record, JSON.stringify(selection), new Date().toISOString(), ...keys.map((k) => JSON.stringify(selection[k]))).run();
     const saved = await read(record);
     if (Object.hasOwn(selection, 'avatar')) await sweepAvatars(db, id, saved.avatar);
-    return json({ok:true, selection:saved});
+    const published = selection.avatar ? await publishWithAvatar(db, id, data) : false;
+    return json({ok:true, selection:saved, published});
   }
 
   if (m === 'GET') {
@@ -132,9 +143,11 @@ export async function onRequest({ request, env, params }) {
   if (m === 'PUT' && key === 'decisions') {
     const text = await request.text();
     if (text.length > 1_000_000) return json({ error: 'demasiado grande' }, 413);
-    try { JSON.parse(text); } catch { return json({ error: 'JSON no válido' }, 400); }
+    let body;
+    try { body = JSON.parse(text); } catch { return json({ error: 'JSON no válido' }, 400); }
     await db.prepare('INSERT INTO companions_admin (key, body, updated) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET body = excluded.body, updated = excluded.updated')
       .bind('decisions', text, new Date().toISOString()).run();
+    await clearPublished(db, withdrawn(await publishedHere(db), body?.comp));
     return json({ ok: true });
   }
   return json({ error: 'método no permitido' }, 405);

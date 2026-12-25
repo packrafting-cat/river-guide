@@ -1,6 +1,6 @@
 import {editorial,portraitGuidance} from './editorial.js';
 import { api, gate } from '/admin/session.js?v=1';
-import { frame } from './encuadre.js?v=2';
+import { frame } from './encuadre.js?v=3';
 import { MAX_CANDIDATES, rankAlbums, toggle } from './albumes.js?v=1';
 import { view } from './visor.js?v=1';
 const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[x]), norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -41,7 +41,7 @@ function albumsFor(p){
 }
 let rowsDec={};
 function render(){
- albumGeneration++; candidates=[];const c=effective(person);sidebar();$('#name').textContent=c.name;$('#meta').textContent=(person.descents||0)+' descensos · '+(c.publish?'Publicado':'No publicado');$('#profile').hidden=!person.publish;$('#profile').href='/companeros/'+encodeURIComponent(person.id)+'/';$('#back').href='/admin/companeros/?c='+encodeURIComponent(person.id);
+ albumGeneration++; candidates=[];const c=effective(person);sidebar();$('#name').textContent=c.name;$('#meta').textContent=(person.descents||0)+' descensos · '+(c.publish?'Ficha pública':'Ficha sin publicar');renderNotice();$('#profile').hidden=!person.publish;$('#profile').href='/companeros/'+encodeURIComponent(person.id)+'/';$('#back').href='/admin/companeros/?c='+encodeURIComponent(person.id);
  renderCurrent();
  const p=editorial[person.id];$('#editorial').innerHTML=p?'<h3>Del artículo de Packrafting.cat</h3><p class="muted">'+esc(portraitGuidance[person.id]?.reason||'Candidata editorial. Confirma la identidad y los derechos.')+'</p><div class="photos">'+candidateCard(p)+'</div>':'';
  $('#imported').innerHTML=(imported[person.id]||[]).map(candidateCard).join('');$('#manuals').innerHTML='';
@@ -95,18 +95,23 @@ $('#albums').onclick=e=>{
  if(b.dataset.star)mark(a.photos[Number(b.dataset.star)]);
  if(b.dataset.view)view({list:a.photos,at:Number(b.dataset.view),src:p=>preview(p.url,1600),thumb:p=>preview(p.url,400),marked:isMarked,mark,use:setAvatar});
 };
+function renderNotice(){$('#notice').innerHTML=effective(person).publish?'Al guardar el avatar, sale en la web. Comprueba que es la persona correcta.':'<b>Al guardar el avatar se publica su ficha</b>, con su nombre y sus descensos. No hay que hacer nada más. Comprueba que es la persona correcta.'}
 async function store(id,patch){
  const r=await api('/api/companions/photos',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({id,selection:patch})}),j=await r.json().catch(()=>({}));
  if(!r.ok||!j.ok)throw Error(j.error||'Error '+r.status);
- photos[id]={...j.selection,candidates:photos[id]?.candidates||j.selection.candidates||[]};sidebar();if(person.id===id)renderCurrent();
+ photos[id]={...j.selection,candidates:photos[id]?.candidates||j.selection.candidates||[]};
+ if(j.published)decisions[id]={...decisions[id],publish:true};
+ sidebar();if(person.id===id){renderCurrent();if(j.published){$('#meta').textContent=(person.descents||0)+' descensos · Ficha pública';renderNotice()}}
+ return j;
 }
+const savedText=(name,j)=>'Avatar de '+name+' guardado.'+(j.published?' Su ficha saldrá en la web en la próxima actualización, en una hora como mucho.':'');
 /** Abre el encuadre y guarda el recorte. La foto original y su encuadre quedan en la selección, para poder cambiarlo. */
 function setAvatar(p){
  const id=person.id,name=effective(person).name,original=p.original||p.url,g=editorial[id]?.url===original?portraitGuidance[id]:null;
- frame({name,url:original,other:()=>pickFile(id),crop:p.crop||(g?{x:g.x/100,y:g.y/100,z:g.zoom/100}:null),save:async(jpeg,crop)=>{
+ frame({name,url:original,publishes:!effective(person).publish,other:()=>pickFile(id),crop:p.crop||(g?{x:g.x/100,y:g.y/100,z:g.zoom/100}:null),save:async(jpeg,crop)=>{
   const r=await api('/api/companions/avatar/'+encodeURIComponent(id),{method:'POST',headers:{'content-type':'image/jpeg'},body:jpeg}),j=await r.json().catch(()=>({}));
   if(!r.ok||!j.url)throw Error(j.error||'Error '+r.status);
-  await store(id,{avatar:{url:j.url,original,crop,source:p.source,title:p.title,credit:p.credit}});message('Avatar de '+name+' guardado.');
+  message(savedText(name,await store(id,{avatar:{url:j.url,original,crop,source:p.source,title:p.title,credit:p.credit}})));
  }});
 }
 async function save(patch){
@@ -137,9 +142,9 @@ async function uploadAvatar(id,f){
  let whole;message('Preparando la foto…');
  try{whole=await shrink(f);message('')}catch(e){document.querySelector('dialog.enc')?.close();message(e.message,true);return}
  const name=effective(p).name,local=URL.createObjectURL(whole),send=async(path,body)=>{const r=await api('/api/companions/avatar/'+encodeURIComponent(id)+path,{method:'POST',headers:{'content-type':'image/jpeg'},body}),j=await r.json().catch(()=>({}));if(!r.ok||!j.url)throw Error(j.error||'Error '+r.status);return j.url};
- frame({name,url:local,other:()=>pickFile(id),save:async(jpeg,crop)=>{
+ frame({name,url:local,publishes:!effective(p).publish,other:()=>pickFile(id),save:async(jpeg,crop)=>{
   const original=await send('?entera=1',whole),u=await send('',jpeg);
-  await store(id,{avatar:{url:u,original,crop,source:'',title:'',credit:''}});message('Avatar de '+name+' guardado.');
+  message(savedText(name,await store(id,{avatar:{url:u,original,crop,source:'',title:'',credit:''}})));
  }});
 }
 // En ordenador también se puede arrastrar la foto encima del avatar.

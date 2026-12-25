@@ -88,7 +88,7 @@ function renderAll() {
   const list = active();
   const unk = unknownNames();
   $('#kpis').innerHTML = [
-    [list.length, 'compañeros en la lista'], [list.filter((c) => c.publish).length, 'públicos (Publicar = s)'],
+    [list.length, 'compañeros en la lista'], [list.filter((c) => c.publish).length, 'públicos'],
     [list.filter((c) => c.socio).length, 'socios'], [DATA.rows.filter((r) => r.list || r.ids.length || r.unknown.length).length, 'descensos con compañeros'],
     [DATA.rows.filter((r) => r.review && !DEC.rows[r.row]).length, 'descensos para revisar'], [unk.length, 'nombres sin reconocer'],
     [missing().filter((r) => !closed(r)).length, 'descensos por completar'],
@@ -383,6 +383,9 @@ function instructions() {
   const merges = comp.filter(([, c]) => c.mergeInto);
   const dels = comp.filter(([, c]) => c.deleted && !c.new);
   if (news.length) { L.push('## Compañeros nuevos (añadir filas al final de «Compañeros»)'); for (const [id, c] of news) L.push(`- id ${id} · Nombre «${c.name}» · Variantes «${(c.variants || []).join('; ')}» · Socio ${c.socio ? 's' : ''} · Publicar ${c.publish ? 's' : 'n'}${c.avatar ? ` · Avatar ${c.avatar}` : ''}`); L.push(''); }
+  // Publicadas al ponerles avatar: la web ya las enseña; esto solo pone la hoja al día.
+  const here = DATA.companions.filter((o) => o.panel && DEC.comp[o.id]?.publish !== false);
+  if (here.length) { L.push('## Ya publicadas desde el panel (poner Publicar = s en «Compañeros»)'); for (const o of here) L.push(`- ${o.id}`); L.push(''); }
   if (edits.length) {
     L.push('## Cambios en compañeros existentes («Compañeros», fila con ese id)');
     for (const [id, c] of edits) {
