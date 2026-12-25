@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+test('interfaz: buscador, ubicación GPS, permiso denegado, historial y filtros',async()=>{
+ const nodes=new Map();
+ const get=id=>{if(!nodes.has(id))nodes.set(id,{textContent:'',innerHTML:'',value:({radius:'100',grade:'3',mode:'explore'})[id]||'',handlers:{},addEventListener(e,fn){this.handlers[e]=fn;}});return nodes.get(id);};
+ const store=new Map([['rg-me','ana'],['rg-cid',JSON.stringify('demo-navegador-123456')]]);
+ globalThis.localStorage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
+ globalThis.document={getElementById:get,querySelectorAll:()=>[],dispatchEvent(){},hidden:false};
+ globalThis.window={matchMedia:()=>({matches:false})};
+ globalThis.location={pathname:'/remar-hoy/',hash:'',origin:'https://example.test'};
+ let denied=false;
+ Object.defineProperty(globalThis.navigator,'geolocation',{configurable:true,value:{getCurrentPosition(ok,fail){if(denied)fail();else ok({coords:{latitude:40.8,longitude:.5}});}}});
+ const point=[40.8,.5],sec=(id,r)=>({id,r,s:'Tramo',p:point,t:'river',g:'II',g1:2});
+ const fixture={
+  '/data/index.json':[sec('known','Conocido')],'/data/rivermap.json':{sections:[sec('new','Nuevo')]},
+  '/api/flow/levels':{tramos:{known:{l:'good',v:20,t:Date.now()},new:{l:'good',v:10,t:Date.now()}}},
+  '/api/auth/me':{account:{ficha:'ana'}},'/data/companeros.json':[{id:'ana',name:'Ana'}],'/data/calendar.json':[{id:'known',p:['ana']}]
+ };
+ globalThis.fetch=async url=>({ok:true,json:async()=>url.startsWith('/api/community/mine')?{descents:[]}:url.startsWith('https://nominatim')?[{lat:'40.8',lon:'.5',display_name:'Tortosa'}]:fixture[url]});
+ const interval=globalThis.setInterval;globalThis.setInterval=()=>0;
+ try{
+  await import('../public/js/remar-hoy.js');
+  await new Promise(resolve=>setImmediate(resolve));
+  get('place').value='Tortosa';await get('search').handlers.submit({preventDefault(){}});
+  assert.match(get('location').textContent,/Tortosa/);
+  assert.match(get('results').innerHTML,/Por descubrir/);
+  assert.ok(get('results').innerHTML.indexOf('Nuevo')<get('results').innerHTML.indexOf('Conocido'));
+  get('mode').value='familiar';get('mode').handlers.change();
+  assert.ok(get('results').innerHTML.indexOf('Conocido')<get('results').innerHTML.indexOf('Nuevo'));
+  get('gps').handlers.click();assert.match(get('location').textContent,/Mi ubicación/);
+  denied=true;get('gps').handlers.click();assert.match(get('location').textContent,/No se pudo/);
+  get('place').value='40.8, 0.5';await get('search').handlers.submit({preventDefault(){}});assert.match(get('location').textContent,/Coordenadas/);
+  await get('refresh').handlers.click();assert.match(get('status').textContent,/2 opciones/);
+ }finally{globalThis.setInterval=interval;}
+});

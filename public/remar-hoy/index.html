@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Dónde puedo remar hoy? · The River Guide</title>
+<meta name="description" content="Encuentra tramos de río cercanos y consulta los caudales actuales y su dificultad.">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/css/app.css"><link rel="stylesheet" href="/css/guia.css"><link rel="stylesheet" href="/vendor/leaflet/leaflet.css"><link rel="stylesheet" href="/css/remar-hoy.css">
+<script>try{var t=(JSON.parse(localStorage.getItem('rg-settings')||'{}').theme)||'light';if(t==='auto')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="page-guide">
+<header class="rh-header"><a href="/guia/"><b>The River Guide</b> <small>by Packrafting.cat</small></a><nav aria-label="Principal"><a href="/">Mapa</a> <a href="/mi/">Mi guía</a></nav></header>
+<main class="wrap rh-main">
+<h1>¿Dónde puedo remar hoy?</h1>
+<p class="rh-intro">Descubre tramos cercanos con agua dentro del rango orientativo, según tu nivel y tus descensos.</p>
+<div class="rh-layout">
+<section class="rh-panel" aria-label="Ubicación y preferencias">
+<h2>¿Desde dónde sales?</h2>
+<button class="btn primary" id="gps" type="button">📍 Usar mi ubicación</button>
+<form id="search"><label for="place">Población o coordenadas</label><div class="rh-search"><input id="place" type="search" placeholder="Tortosa, Sort, Santiago…" maxlength="160" required><button class="btn" type="submit">Buscar</button></div></form>
+<p class="rh-muted">O toca el mapa. La posición GPS no se guarda. La búsqueda por nombre consulta OpenStreetMap.</p>
+<div id="map-hoy" aria-label="Mapa para seleccionar ubicación"></div>
+<p id="location" role="status">Selecciona un punto de partida.</p>
+<label for="radius">Radio (distancia en línea recta)</label><select id="radius"><option value="50">50 km</option><option value="100" selected>100 km</option><option value="200">200 km</option><option value="300">300 km</option></select>
+<label for="grade">Dificultad máxima habitual</label><select id="grade"><option value="2">Tranquilo · hasta II</option><option value="3" selected>Intermedio · hasta III</option><option value="4">Avanzado · hasta IV</option><option value="5">Experto · hasta V</option></select>
+<label for="mode">¿Qué te apetece?</label><select id="mode"><option value="explore">Descubrir nuevos tramos</option><option value="familiar">Volver a tramos conocidos</option><option value="neutral">Cualquier opción</option></select>
+<p id="personal" class="rh-muted"><a href="/mi/#yo">Configura tu perfil en Mi guía</a> para personalizar por historial.</p>
+<button type="button" class="btn" id="refresh">Actualizar caudales</button>
+</section>
+<section class="rh-results" aria-label="Resultados">
+<div class="rh-notice"><b>El caudal no garantiza que un tramo sea navegable.</b> Comprueba peligros, meteorología, desembalses, normativa y condiciones locales; elige una dificultad adecuada a todo el grupo.</div>
+<p id="status" role="status" aria-live="polite">Buscando datos de la guía…</p>
+<h2>Opciones dentro del rango</h2><div id="results"></div>
+<details id="other" hidden><summary id="other-title">Otros tramos cercanos · consultar condiciones</summary><div id="others"></div></details>
+</section></div>
+<p class="rh-muted rh-credit">Datos de la guía: Packrafting.cat y <a href="https://rivermap.org/">RiverMap</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>). Cartografía © OpenStreetMap.</p>
+</main><script src="/vendor/leaflet/leaflet.js"></script><script type="module" src="/js/remar-hoy.js"></script>
+</body></html>
