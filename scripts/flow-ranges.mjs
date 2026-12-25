@@ -50,7 +50,9 @@ export function flowRanges({ rivermap = [], rmUnits = null, ww = [], riverapp = 
   const unit = known([mn, good, mx]) || unitOf(`1 ${col || ''}`) || unitOf(`1 ${rmUnits || ''}`);
   {
     const u = unit || 'q', one = /^-?[\d.]+\s*(?:c?m)?$/i.test(text(good)); // «-25» es un nivel bajo cero; «20-70», un intervalo
-    const g = one ? [num(good)] : text(good).match(/\d+(?:\.\d+)?/g)?.map(Number);
+    // «-20-0» o «-80--60»: intervalos con niveles bajo cero. El guion que separa no es un signo.
+    const pair = text(good).match(/^(-?\d+(?:\.\d+)?)\s*[-–]\s*(-?\d+(?:\.\d+)?)/);
+    const g = one ? [num(good)] : pair ? [Number(pair[1]), Number(pair[2])] : text(good).match(/\d+(?:\.\d+)?/g)?.map(Number);
     // Un máximo de 0 es una celda vacía mal copiada.
     const r = { src: 'Rivermap', on: u === 'q' ? 'q' : 'h', min: put(num(mn), u), gmin: put(g?.[0] ?? null, u), gmax: put(g?.at(-1) ?? null, u), max: put(num(mx) || null, u) };
     if (top(r) != null && ordered(r)) out.push(r);
