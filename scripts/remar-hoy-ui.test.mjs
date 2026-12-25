@@ -50,6 +50,11 @@ test('interfaz: buscador, ubicación GPS, permiso denegado, historial y filtros'
   assert.equal(drawn.length,2);assert.equal(fits.at(-1),50000);
   get('radius').value='100';get('radius').handlers.change();
   assert.equal(drawn.length,3);assert.equal(fits.at(-1),100000);
+  get('radius-slider').value='73';get('radius-slider').handlers.change();
+  assert.equal(get('radius').value,'73');assert.equal(fits.at(-1),73000);
+  get('radius').value='420';get('radius').handlers.change();
+  assert.equal(get('radius-slider').value,'420');assert.equal(fits.at(-1),420000);
+  get('radius').value='100';get('radius').handlers.change();
   assert.match(get('results').innerHTML,/target="_blank" rel="noopener">Ver ficha/);
   get('share-panel').hidden=true;get('share-toggle').handlers.click();
   assert.equal(get('share-panel').hidden,false);

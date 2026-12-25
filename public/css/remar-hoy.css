@@ -11,7 +11,7 @@ html[data-theme=dark] .rh-page{--rh-surface:#192a34;--rh-good:#9ce3b9;--rh-good-
 .rh-panel h2,.rh-results h2,.rh-share-panel h2{margin:0 0 12px;font-size:1.16rem;letter-spacing:-.015em}
 .rh-panel label,.rh-share-panel label{display:block;font-weight:650;font-size:.88rem;margin:16px 0 6px}
 .rh-panel input,.rh-panel select,.rh-share-panel input,.rh-share-panel textarea{width:100%;min-width:0;padding:10px 12px;border:1px solid var(--rh-border);border-radius:8px;color:var(--ink);background:var(--rh-surface);font:inherit}
-.rh-search,.rh-share-input{display:flex;gap:8px}.rh-search input,.rh-share-input input{flex:1}
+.rh-radius-controls{display:flex;align-items:center;gap:10px}.rh-radius-controls input[type=range]{flex:1;min-width:0;padding:0;accent-color:#16734c;cursor:pointer}.rh-radius-number{display:flex;align-items:center;gap:5px;width:104px;flex:none}.rh-radius-number input{padding:9px 5px;text-align:right;font-variant-numeric:tabular-nums}.rh-radius-number span{font-size:.82rem;color:var(--muted)}.rh-radius-note{margin:5px 0 0}.rh-search,.rh-share-input{display:flex;gap:8px}.rh-search input,.rh-share-input input{flex:1}
 .rh-panel .btn,.rh-share-panel .btn,.rh-share-button{cursor:pointer;min-height:42px}
 .rh-gps,.rh-refresh{width:100%}.rh-share-button{white-space:nowrap}
 .rh-muted{font-size:.84rem;color:var(--muted);line-height:1.45}

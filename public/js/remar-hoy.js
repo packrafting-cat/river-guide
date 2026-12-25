@@ -1,4 +1,4 @@
-import { sharedSearch, searchLink, shareMessage } from './remar-hoy-share.js';
+import { sharedSearch, searchLink, shareMessage, validRadius, MAX_RADIUS } from './remar-hoy-share.js';
 import { CONFIG, realImage, heroPlaceholder } from './config.js';
 import { recommend, validPoint } from './remar-hoy-modelo.js';
 import { getSettings, fmtFlow, fmtDist } from './settings.js';
@@ -43,9 +43,17 @@ $('search').addEventListener('submit',async e=>{
     setPoint(coords,r.display_name,true,'place');
   }catch{if(token===sequence){const match=sections?.find(s=>[s.a,s.pi,s.r].some(n=>n&&norm(n)===norm(q))&&validPoint(s.p));if(match)setPoint(match.p,q+' (embarque de referencia de la guía)',true,'place');else $('location').textContent='No se encontró la ubicación. Prueba otra población, coordenadas o el mapa.';}}
 });
-for(const k of ['radius','grade','mode'])$(k).addEventListener('change',()=>{render();if(!$('share-panel').hidden)prepareShare();});
+let radiusKm=100,radiusTimer;
+function updateSearch(){render();if(!$('share-panel').hidden)prepareShare();}
+function setRadius(n){if(!validRadius(n))return false;radiusKm=n;$('radius').value=String(n);$('radius-slider').max=String(Math.min(MAX_RADIUS,Math.max(500,Math.ceil(n/100)*100)));$('radius-slider').value=String(n);return true;}
+function radiusChanged(id,commit){const n=Number($(id).value);clearTimeout(radiusTimer);if(!setRadius(n)){if(commit)setRadius(radiusKm);return;}if(commit)updateSearch();else radiusTimer=setTimeout(updateSearch,130);}
+for(const id of ['radius','radius-slider']){
+  $(id).addEventListener('input',()=>radiusChanged(id,false));
+  $(id).addEventListener('change',()=>radiusChanged(id,true));
+}
+for(const k of ['grade','mode'])$(k).addEventListener('change',updateSearch);
 $('refresh').addEventListener('click',refresh);
-const opts=()=>({point,radius:Number($('radius').value),grade:Number($('grade').value),mode:$('mode').value});
+const opts=()=>({point,radius:radiusKm,grade:Number($('grade').value),mode:$('mode').value});
 const tile=()=>L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'});
 function card(x,rank=0){
   const {s,km,flow,state,candidate,visited,wished,favorite}=x,href='/?t='+encodeURIComponent(s.id);
@@ -187,7 +195,7 @@ async function personalize(){
 }
 Promise.all([read('/data/index.json'),read('/data/rivermap.json')]).then(([a,b])=>{sections=[...a,...b.sections];render();}).catch(()=>{catalogError=true;render();});
 const shared=sharedSearch(location.search||'');if(shared){
-  $('radius').value=String(shared.radius);$('grade').value=String(shared.grade);$('mode').value=shared.mode;
+  setRadius(shared.radius);$('grade').value=String(shared.grade);$('mode').value=shared.mode;
   setPoint(shared.point,'Ubicación compartida (aproximada)');
 }
 refresh();personalize();
