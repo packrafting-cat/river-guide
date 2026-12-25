@@ -55,3 +55,11 @@ test('en el SAIH Ebro, el rango del libro vale para el medidor de su fila, igual
   const js = await readFile(new URL('../public/js/flow-live.js', import.meta.url), 'utf8');
   assert.deepEqual(js.match(/SHEET_SRC = \[(.*?)\]/)[1].split(', ').map((x) => x.slice(1, -1)), SHEET_SRC);
 });
+
+test('un ideal con niveles bajo cero conserva el signo', () => {
+  const r = (min, good) => flowRanges({ rivermap: [min, good, '', 'cm'] }).ranges[0];
+  assert.deepEqual([r('-35', '-20-0').gmin, r('-35', '-20-0').gmax], [-0.2, 0]);
+  assert.deepEqual([r('-90', '-80--60').gmin, r('-90', '-80--60').gmax], [-0.8, -0.6]);
+  assert.deepEqual([r('-30', '-10-20').gmin, r('-30', '-10-20').gmax], [-0.1, 0.2]);
+  assert.deepEqual([r('20', '40-80').gmin, r('20', '40-80').gmax], [0.4, 0.8]);
+});
