@@ -16,7 +16,8 @@ const CSS = `
   .logo { flex: none; width: 50px; height: 44px; margin-right: 6px; overflow: hidden; } .logo img { display: block; height: 44px; }
   nav { display: flex; gap: 2px; min-width: 0; } nav a { display: flex; align-items: center; min-height: 44px; padding: 0 9px; border-radius: 8px; white-space: nowrap; }
   nav a:hover { background: rgba(255,255,255,.1); color: #fff; }
-  .acct { position: relative; margin-left: auto; flex: none; }
+  .acct { position: relative; flex: none; } nav { margin-right: auto; }
+  .todo { flex: none; display: flex; align-items: center; min-height: 32px; margin: 0 8px; padding: 0 12px; border-radius: 999px; background: #ffd566; color: #2b2100; font-weight: 700; white-space: nowrap; } .todo[hidden] { display: none; }
   .me { display: block; width: 44px; height: 44px; padding: 2px; border: 0; background: none; cursor: pointer; border-radius: 50%; }
   .face { display: grid; place-items: center; width: 100%; height: 100%; overflow: hidden; border: 2px solid #9fe3dd; border-radius: 50%; background: #12364a; color: #fff; font: 700 14px system-ui, sans-serif; } .face img { width: 100%; height: 100%; object-fit: cover; }
   .menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 4000; width: min(300px, calc(100vw - 28px)); max-height: calc(100dvh - 72px); overflow-y: auto; padding: 6px; border-radius: 12px; background: #fff; box-shadow: 0 8px 28px rgba(0,0,0,.3); } .menu[hidden] { display: none; }
@@ -28,7 +29,7 @@ const CSS = `
   :focus-visible { outline: 3px solid #9fe3dd; outline-offset: -3px; } .menu :focus-visible { outline-color: #19a7a0; }
   @media (max-width: 760px) { .wide { display: none; } }`;
 
-let acct = null;
+let acct = null, todo = null;
 
 /** Monta la barra sin cuenta. Devuelve false si la página no tiene hueco. */
 export function mountBar() {
@@ -39,11 +40,22 @@ export function mountBar() {
   logo.href = '/guia/'; logo.title = 'The River Guide by Packrafting.cat';
   img.alt = 'The River Guide'; img.src = 'https://storage.ghost.io/c/0c/a7/0ca797d5-9193-4d00-9009-692677964eb1/content/images/2024/11/LogoPackraftingCatAllargatBlanc.png';
   logo.append(img); nav.setAttribute('aria-label', 'La guía'); nav.append(...NAV.map((x) => link(...x)));
-  acct = el('div', 'acct'); bar.append(logo, nav, acct); root.append(css, bar);
+  acct = el('div', 'acct'); todo = el('a', 'todo'); todo.hidden = true; bar.append(logo, nav, todo, acct); root.append(css, bar);
   const shut = (focus) => { const b = acct.querySelector('[aria-expanded="true"]'); if (!b) return; b.setAttribute('aria-expanded', 'false'); acct.querySelector('.menu').hidden = true; if (focus) b.focus(); };
   document.addEventListener('click', (e) => { if (!e.composedPath().includes(acct)) shut(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(true); });
   return true;
+}
+
+/** Cuánto espera revisión, en todas las páginas de /admin/ (functions/api/pendiente.js). */
+export async function paintPending() {
+  const d = todo && await fetch('/api/pendiente', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (!d) return;
+  todo.hidden = !d.total;
+  if (!d.total) return;
+  todo.textContent = `${d.total} por revisar`;
+  todo.title = d.items.map((x) => `${x.n} ${x.text}`).join(', ');
+  todo.href = d.items[0].url;
 }
 
 /** Pinta el menú de la cuenta. user: null sin sesión. logout: cierra la sesión. */

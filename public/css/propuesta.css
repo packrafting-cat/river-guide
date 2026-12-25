@@ -232,3 +232,6 @@ label.pp-btn, .pp-drop { position: relative; cursor: pointer; }
 .tp .tp-i, .pp-form .tp .tp-i { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; min-height: 44px; box-sizing: border-box; padding: 6px 12px; border: 1px solid #c9d5db; border-radius: 22px; background: #fff; color: #0f1f2a; font-size: 15px; font-weight: 400; cursor: pointer; }
 .tp .tp-i input, .pp-form .tp .tp-i input { width: 18px; height: 18px; min-height: 0; margin: 0; padding: 0; flex: none; }
 .tp .tp-i:has(input:checked) { border-color: #1565c0; background: #e7f1fb; font-weight: 600; }
+.pf-loop { display: inline-flex; align-items: center; gap: 8px; min-height: 28px; cursor: pointer; }
+.pf-loop input { width: 18px; height: 18px; margin: 0; flex: none; }
+.pf-facts > .pf-fact > small { color: #5b6b76; font-size: 13px; line-height: 1.3; }

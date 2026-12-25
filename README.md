@@ -212,6 +212,17 @@ Las listas de tramos de un río van de la fuente a la desembocadura. Lo calcula 
 
 Una vez al día, desde las 8 de Madrid, los dispositivos con «Avisos en este dispositivo» activado en `/admin/comunidad/` reciben cuántas cosas esperan revisión y desde cuándo. Si no hay nada, no se envía. Lo decide `functions/_lib/digest.js` cuando alguien llama a `POST /api/push/digest`: lo hacen `flow-collect.yml`, `sync-data.yml` y el Worker `flow-cron`. Sin el Worker activado, la hora depende de GitHub y puede retrasarse. Pruebas: `node --test scripts/digest.test.mjs`.
 
+«Avisos en este dispositivo» se activa también en `/admin/` y en `/admin/revision/` (`public/admin/avisos-equipo.js`), que dicen cuántos dispositivos del equipo los reciben. La barra de `/admin/` enseña siempre cuánto espera revisión: `GET /api/pendiente`, con la misma cuenta que el resumen y solo de las zonas del papel de cada persona (`area` en `SOURCES`). Una aportación de un tipo nuevo tiene que añadirse a `SOURCES`.
+
+## Revisar una propuesta (/admin/propuestas/)
+
+- **De dónde sale cada dato** (`public/js/origen-campos.js`): `/proponer/` apunta lo que se rellena solo (`filled`) y lo envía en `origin`: GPX, nombres del mapa, otra guía, IA o valor por defecto. Lo que cambia el autor es suyo, y lo que cambia el equipo, del equipo (`mergeOrigin`, en la API). En las propuestas anteriores al 25/12/2026 se deduce comparando con el GPX, y lo que no se puede saber se dice. `alertsOf` da los avisos: nombre del tramo vacío, embarque y desembarque iguales, km o puntos que no cuadran con el GPX…
+- **Ruta circular**: se marca sola si el GPX o los dos puntos empiezan y acaban a menos de 300 m, y el autor puede quitarla o ponerla. Va a la columna «Circular». En lagos, embalses y mar se dice que la vuelta es por el agua.
+- **Vista previa** (`/admin/propuestas/vista/?id=11`): la ficha completa como quedaría, con lo que haya sin guardar. Usa la plantilla de las fichas publicadas (`previewMain`, en `scripts/section-pages.mjs`) compilada para el navegador, así que no funciona con `npm run dev`: hay que compilar una copia con `node scripts/build.mjs`. Desde esa página no se cuenta ni se envía nada.
+- **Aviso al autor** (`functions/_lib/propuesta-avisos.js`): campana si tiene cuenta, push en los dispositivos donde lo tenga activado y email solo si lo pidió al enviarla (escribiendo uno en el formulario o marcando la casilla de su cuenta). Un email por propuesta, al aprobarla, en el idioma en que la envió. El panel dice antes de aprobar por dónde se va a enterar.
+
+Pruebas: `node --test scripts/origen-campos.test.mjs scripts/vista-propuesta.test.mjs scripts/propuesta-avisos.test.mjs`.
+
 ## Backlog del equipo (/admin/backlog/)
 
 Tareas compartidas entre los desarrolladores, en la D1 (tabla `backlog`). Este repositorio es público: **no guardes aquí el contenido del backlog**. La API (`functions/api/backlog/[[path]].js`) pide haber entrado también para leer. Cada tarea lleva un número de versión, así que dos personas no se pisan los cambios. Admite importar y copiar en Markdown. Pruebas: `node --test scripts/test-backlog.mjs`.

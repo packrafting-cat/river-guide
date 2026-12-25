@@ -42,8 +42,7 @@ import { suggestAcaGauges } from './gauge-suggest-aca.mjs';
 import { suggestArsoGauges } from './gauge-suggest-arso.mjs';
 import { countriesAt, countriesOf } from './countries.mjs';
 import { countRivers, countryList } from '../public/js/places.js';
-import { riverProfile, profileStats } from '../public/js/profile-clean.js';
-import { gpsSplit as gpsSplitOf, sectionDuration, tracksLayerEntry } from './track-split.mjs';
+import { gpsSplit as gpsSplitOf, sectionDuration, trackProfile, tracksLayerEntry } from './track-split.mjs';
 import { writeGradientStats } from './gradients.mjs';
 import { buildSitePages, pendingAnnouncements } from './site-pages.mjs';
 import { syncEvents } from './sync-events.mjs';
@@ -1452,21 +1451,7 @@ function isLoop(id) {
  */
 function gpsProfile(s) {
   if (!s.track || s.kind !== 'river') return null;
-  try {
-    const t = JSON.parse(readFileSync(path.join(TRACKS, `${s.id}.json`), 'utf8'));
-    if (t.source !== 'GPX' || !Array.isArray(t.ele) || t.ele.length !== t.coords.length) return null;
-    // GPX grabado aguas arriba (s.split.rev): se recorre al revés, como en el perfil de la ficha.
-    const rev = !!s.split?.rev;
-    const coords = rev ? [...t.coords].reverse() : t.coords, ele = rev ? [...t.ele].reverse() : t.ele;
-    const d = [], e = [];
-    let acc = 0;
-    coords.forEach((p, i) => { if (i) acc += haversineKm(coords[i - 1], p); if (ele[i] != null) { d.push(acc); e.push(ele[i]); } });
-    if (e.length < 10 || !(acc > 0.5)) return null;
-    const st = profileStats(riverProfile(d, e, { loop: !!s.track.loop }));
-    if (!st || st.km < 0.5) return null;
-    const r1 = (x) => (x == null ? null : Math.round(x * 10) / 10);
-    return { km: r1(st.km), drop: Math.round(st.drop), grad: r1(st.grad), top: r1(st.top), src: 'gpx' };
-  } catch { return null; }
+  try { return trackProfile(s, JSON.parse(readFileSync(path.join(TRACKS, `${s.id}.json`), 'utf8'))); } catch { return null; }
 }
 
 /** Rutas circulares y con aproximación (93): reparto del GPX entre el río y la parte en tierra (ver track-split.mjs). */

@@ -1,5 +1,6 @@
 // Portada de administración: enseña las herramientas que incluye el papel de cada persona (session.js).
 import { can, gate, me } from '/admin/session.js?v=1';
+import { mountTeamPush } from '/admin/avisos-equipo.js?v=1';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -64,6 +65,7 @@ async function load() {
   $('#second').hidden = !(me.user.id ? me.user.devices < me.user.max : true);
   if (!me.user.id) $('#second').innerHTML = '<b>Has entrado con el acceso de emergencia.</b> Dura una hora. <a href="/admin/accesos/">Crea o recupera tu passkey</a>';
   render({});
+  mountTeamPush($('#push'));
   const j = (u, o) => fetch(u, o).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const [com, gpx, wl, picks, meta, fotos, aud, st] = await Promise.all([
     can('comunidad') && j('/api/community/admin'), j('/api/gpx'), j('/data/wikiloc.json', { cache: 'no-store' }),

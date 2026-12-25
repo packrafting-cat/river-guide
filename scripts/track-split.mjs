@@ -1,6 +1,6 @@
 // Reparto de un GPX entre el río y la parte en tierra (rutas circulares y con aproximación, 93) y
 // entrada de la capa ligera de trazados (tracks-all.json). Lo usan sync-sheet.mjs y rebuild-splits.mjs.
-import { riverProfile } from '../public/js/profile-clean.js';
+import { profileStats, riverProfile } from '../public/js/profile-clean.js';
 import { splitCoords, hasLandPart, km as haversineKm } from '../public/js/split-coords.js';
 import { simplify } from './river-tracks.mjs';
 import { estimateDuration } from '../public/js/tramo-info.js';
@@ -121,6 +121,21 @@ export function sectionReach(s, t) {
   if (!(part > 0.3) || part >= 0.9 * whole || (s.km && Math.abs(part - s.km) >= Math.abs(whole - s.km))) return null;
   const e = t.ele?.length === t.coords.length ? t.ele : null, drop = e && e[a] != null && e[b] != null ? e[a] - e[b] : 0;
   return { km: Math.round(part * 10) / 10, grad: drop > 0 ? Math.round((drop / part) * 10) / 10 : null };
+}
+
+/** Desnivel y pendientes de un GPX con altitudes (solo la parte de río), o null. Lo usan sync-sheet.mjs y la vista previa de una propuesta. */
+export function trackProfile(s, t) {
+  if (!s.track || s.kind !== 'river' || t?.source !== 'GPX' || !Array.isArray(t.ele) || t.ele.length !== t.coords.length) return null;
+  // GPX grabado aguas arriba (s.split.rev): se recorre al revés, como en el perfil de la ficha.
+  const rev = !!s.split?.rev, coords = rev ? [...t.coords].reverse() : t.coords, ele = rev ? [...t.ele].reverse() : t.ele;
+  const d = [], e = [];
+  let acc = 0;
+  coords.forEach((p, i) => { if (i) acc += haversineKm(coords[i - 1], p); if (ele[i] != null) { d.push(acc); e.push(ele[i]); } });
+  if (e.length < 10 || !(acc > 0.5)) return null;
+  const st = profileStats(riverProfile(d, e, { loop: !!s.track.loop }));
+  if (!st || st.km < 0.5) return null;
+  const r1 = (x) => (x == null ? null : Math.round(x * 10) / 10);
+  return { km: r1(st.km), drop: Math.round(st.drop), grad: r1(st.grad), top: r1(st.top), src: 'gpx' };
 }
 
 /** Duración estimada de la ficha (null si la hoja ya la trae). */

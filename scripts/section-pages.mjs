@@ -431,6 +431,17 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
   ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=40"></script>');
 }
 
+/**
+ * El <main> de la ficha de una propuesta sin publicar (public/js/vista-propuesta.js, en el navegador). siblings: los demás tramos del río, con
+ * su página. sources: /data/fuentes.json. days: sus descensos (AAAA-MM-DD). Es la misma plantilla que las fichas publicadas: lo que cambie en ellas cambia también aquí.
+ */
+export function previewMain(s, siblings, { site, sources = [], places = [], days = [] } = {}) {
+  FUENTES = new Map(sources.map((x) => [x.id, x]));
+  PLACES = new Set(places);
+  s.page ||= pagePath(s);
+  return sectionPage(s, [...siblings, s], { head: '', foot: '' }, site, days.map((d) => ({ d, crew: [], others: 0, albums: [], info: [] })));
+}
+
 const mainBasin = (list) => {
   const c = new Map();
   for (const s of list) { const n = basinName(s.basin); if (n && !/^(mar|lago)\b/i.test(n)) c.set(n, (c.get(n) || 0) + 1); }

@@ -29,8 +29,11 @@ import { identity, proposalOwner, signupOpen } from '../../_lib/accounts.js';
 import { assign, authorView, people } from '../../_lib/autor.js';
 import { settle, sectionReader } from '../../_lib/awards.js';
 import { normalizeDescent, ensureDescents } from '../../_lib/descents.js';
-import { notifyAdmins, schema, saveMessage, pushTo } from '../../_lib/push.js';
-import { deviceId, kindsOf, record, wantKind } from '../../_lib/avisos.js';
+import { notifyAdmins, schema } from '../../_lib/push.js';
+import { wantKind } from '../../_lib/avisos.js';
+import { cleanMail, reach, tellAuthor } from '../../_lib/propuesta-avisos.js';
+import { ensureLinks } from '../../_lib/links.js';
+import { ORIGIN, SENT } from '../../../public/js/origen-campos.js';
 import { parseGpx, simplifyPts, trackName } from '../../_lib/gpxlib.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
@@ -62,7 +65,7 @@ async function ensure(db) {
     db.prepare('CREATE TABLE IF NOT EXISTS proposal_use (day TEXT, e TEXT, n INTEGER DEFAULT 0, PRIMARY KEY (day, e))'),
     db.prepare('CREATE TABLE IF NOT EXISTS proposal_sync (id INTEGER PRIMARY KEY, requested_at INTEGER NOT NULL)'),
   ]);
-  for (const sql of ['ALTER TABLE gpx ADD COLUMN raw TEXT', "ALTER TABLE proposals ADD COLUMN kind TEXT DEFAULT 'new'", 'ALTER TABLE proposals ADD COLUMN sid TEXT', 'ALTER TABLE proposals ADD COLUMN orig TEXT']) {
+  for (const sql of ['ALTER TABLE gpx ADD COLUMN raw TEXT', "ALTER TABLE proposals ADD COLUMN kind TEXT DEFAULT 'new'", 'ALTER TABLE proposals ADD COLUMN sid TEXT', 'ALTER TABLE proposals ADD COLUMN orig TEXT', 'ALTER TABLE proposals ADD COLUMN origin TEXT', 'ALTER TABLE proposals ADD COLUMN mail TEXT']) {
     try { await db.prepare(sql).run(); } catch { /* ya existe */ }
   }
   await creditColumn(db, 'proposals');
@@ -74,7 +77,7 @@ async function ensure(db) {
 const FIELDS = ['river', 'section', 'date', 'country', 'region', 'area', 'basin', 'putIn', 'takeOut', 'place', 'km', 'duration',
   'difficulty', 'category', 'transport', 'water', 'ratingWW', 'ratingScenery', 'description', 'highlights', 'logistics',
   'lodging', 'food', 'localContact', 'activities', 'gauge', 'flowMin', 'flowGoodMin', 'flowGoodMax', 'flowMax', 'flowSource', 'pointsFrom', 'sources', 'wikilocUrl', 'photosUrl', 'videoUrl',
-  'blogUrl', 'story', 'privateNotes', 'startLat', 'startLon', 'endLat', 'endLon', 'days', 'park', 'descent'];
+  'blogUrl', 'story', 'privateNotes', 'startLat', 'startLon', 'endLat', 'endLon', 'days', 'park', 'loop', 'descent'];
 /** Datos del descenso de quien aporta la ruta (JSON); la fecha va en «date». */
 function cleanDescent(v) {
   try {
@@ -110,6 +113,21 @@ function cleanFields(f) {
   }
   return out;
 }
+/** De dónde sale cada dato (public/js/origen-campos.js). Lo que no cambia conserva su origen; lo que toca el equipo queda como suyo. */
+function mergeOrigin(before, after, known, sent, admin) {
+  const out = {};
+  for (const [k, v] of Object.entries(after)) {
+    if (before[k] === v) { if (known[k]) out[k] = known[k]; continue; }
+    out[k] = admin ? (k === 'water' && v === 'river' && !before[k] ? 'defecto' : 'equipo') : SENT.includes(sent?.[k]) ? sent[k] : 'autor';
+  }
+  return out;
+}
+/** En una mejora, el nombre del tramo está en su ficha, no en lo enviado. */
+async function withRoute(env, url, p) {
+  if (p.kind !== 'edit' || !p.sid || !env.ASSETS) return p;
+  const s = await env.ASSETS.fetch(new URL(`/data/sections/${p.sid}.json`, url)).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  return s ? { ...p, route: `${s.river} · ${s.section}` } : p;
+}
 const coordOk = (v, max) => /^-?\d{1,3}(\.\d+)?$/.test(v || '') && Math.abs(Number(v)) <= max;
 const cleanStats = (s) => (s && typeof s === 'object' ? JSON.parse(JSON.stringify(s).slice(0, 20000)) : null);
 
@@ -144,8 +162,9 @@ function distKm(a, b) {
 function view(r, admin) {
   const v = { id: r.id, created: r.created, updated: r.updated, status: r.status, name: r.name,
     fields: JSON.parse(r.fields || '{}'), stats: JSON.parse(r.stats || 'null'), gpx: r.hasGpx === 0 ? null : `p${r.id}`, ai: !!r.ai,
-    kind: r.kind || 'new', sid: r.sid || null, orig: JSON.parse(r.orig || '{}') };
-  if (admin) { v.email = r.email; v.note = r.note; v.credit = r.credit || ''; Object.assign(v, authorView(r)); }
+    kind: r.kind || 'new', sid: r.sid || null, orig: JSON.parse(r.orig || '{}'), origin: JSON.parse(r.origin || 'null') };
+  if (v.origin) for (const k of Object.keys(v.origin)) if (!ORIGIN[v.origin[k]]) delete v.origin[k];
+  if (admin) { v.email = r.email; v.note = r.note; v.credit = r.credit || ''; Object.assign(v, authorView(r)); v.ficha = r.ficha || (JSON.parse(r.assigned || 'null')?.key || '').match(/^c:(.+)/)?.[1] || null; }
   else delete v.fields.privateNotes;
   return v;
 }
@@ -323,9 +342,11 @@ export async function onRequest({ request, env, params }) {
     if (edit && !Object.keys(fields).length && !hasGpx) return json({ error: 'No has cambiado nada.' }, 400);
     const name = String(b.contact?.name || '').slice(0, 80).trim() || null;
     const email = String(b.contact?.email || '').slice(0, 120).trim() || null;
-    const row = await db.prepare('INSERT INTO proposals (created, updated, status, keyhash, name, email, fields, stats, iph, ai, kind, sid, orig, credit, cid) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id')
+    const cid = await identity(request, env, null);
+    const row = await db.prepare('INSERT INTO proposals (created, updated, status, keyhash, name, email, fields, stats, iph, ai, kind, sid, orig, credit, cid, origin, mail) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id')
       .bind(now(), now(), 'pending', await sha(`rg-prop:${key}`), name, email, JSON.stringify(fields), JSON.stringify(cleanStats(b.stats)), iph, b.ai ? 1 : 0,
-        edit ? 'edit' : 'new', sid, edit ? JSON.stringify(cleanFields(b.orig)) : null, edit ? cleanCredit(b.credit) : null, await identity(request, env, null)).first();
+        edit ? 'edit' : 'new', sid, edit ? JSON.stringify(cleanFields(b.orig)) : null, edit ? cleanCredit(b.credit) : null, cid,
+        b.origin ? JSON.stringify(mergeOrigin({}, fields, {}, b.origin, false)) : null, cleanMail(b.mail, email, cid)).first();
     let g = null;
     if (hasGpx) {
       g = await storeGpx(db, `p${row.id}`, b.gpx, [fields.river, fields.section].filter(Boolean).join(' · ') || sid);
@@ -339,11 +360,12 @@ export async function onRequest({ request, env, params }) {
     return json({ id: row.id, key, gpx: g ? `p${row.id}` : null, km: g?.km ?? null });
   }
 
+  await ensureLinks(db); // la ficha de quien la envía, para enseñar su foto
   // Lista (admin)
   if (!parts.length && m === 'GET') {
     const no = await deny(request, env, 'propuestas');
     if (no) return no;
-    const { results } = await db.prepare("SELECT p.*, (SELECT COUNT(*) FROM gpx g WHERE g.wid = 'p' || p.id) AS hasGpx FROM proposals p ORDER BY p.id DESC LIMIT 300").all();
+    const { results } = await db.prepare("SELECT p.*, (SELECT COUNT(*) FROM gpx g WHERE g.wid = 'p' || p.id) AS hasGpx, (SELECT companion FROM account_fichas a WHERE 'u:' || a.uid = p.cid) AS ficha FROM proposals p ORDER BY p.id DESC LIMIT 300").all();
     return json({ proposals: results.map((r) => view(r, true)) });
   }
 
@@ -389,30 +411,14 @@ export async function onRequest({ request, env, params }) {
     if (no) return no;
     const b = await request.json().catch(() => ({}));
     if (!STATUSES.includes(b.status)) return json({ error: 'Estado no válido' }, 400);
-    const previous = await db.prepare('SELECT id, status, kind, name, fields, cid FROM proposals WHERE id = ?').bind(id).first();
+    const previous = await db.prepare('SELECT id, status, kind, sid, name, email, mail, fields, cid FROM proposals WHERE id = ?').bind(id).first();
     if (!previous) return json({ error: 'No existe' }, 404);
     const changed = await db.prepare('UPDATE proposals SET status = ?, note = ?, updated = ? WHERE id = ? AND status = ?')
       .bind(b.status, String(b.note || '').slice(0, 1000) || null, now(), id, previous.status).run();
     if (!changed.meta.changes) return json({ error: 'El estado ha cambiado. Recarga la propuesta.' }, 409);
     let notification = null;
-    // No se repiten avisos al guardar el mismo estado. No incluimos datos privados ni la clave de edición.
-    const messages = {
-      approved: ['🎉 ¡Hemos aprobado tu propuesta!', 'Gracias por mejorar la guía. Tenemos algo para ti.'],
-      imported: ['🛶 ¡Lo que enviaste ya forma parte de la guía!', 'Gracias. Mira lo que has conseguido.'],
-      rejected: ['Tu propuesta ha sido revisada', 'Consulta el resultado en Tus propuestas.'],
-    };
-    if (previous.status !== b.status && messages[b.status]) {
-      try {
-        await schema(db);
-        const { results } = await db.prepare('SELECT p.endpoint, s.kinds FROM proposal_subs p JOIN subs s ON s.endpoint = p.endpoint WHERE p.proposal_id = ? LIMIT 10').bind(id).all();
-        if (results.length || previous.cid) {
-          const [title, body] = messages[b.status];
-          const mid = await saveMessage(db, { title, body, url: previous.cid && b.status !== 'rejected' ? '/mi/#gracias' : '/proponer/' });
-          await record(db, previous.cid ? [previous.cid] : results.map(r => deviceId(r.endpoint)), mid, 'aportaciones');
-          notification = await pushTo(db, results.filter(r => kindsOf(r.kinds).includes('aportaciones')).map(r => r.endpoint), mid, { targeted: true });
-        } else notification = { sent: 0, gone: 0, failed: 0 };
-      } catch { notification = { error: true }; }
-    }
+    // No se repiten avisos al guardar el mismo estado.
+    if (previous.status !== b.status) notification = await tellAuthor(db, env, await withRoute(env, url, previous), b.status, url.origin);
     const descent = b.status === 'imported' && previous.status !== 'imported' && !b.ours ? await queueDescent(db, previous, b.sid).catch(() => false) : false;
     if (b.status === 'imported' && /^[a-z0-9-]{1,140}$/.test(b.sid || '')) await fotosDePropuesta(db, id, b.sid);
     if (b.status === 'imported' && /^[a-z0-9-]{1,140}$/.test(b.sid || '')) await db.prepare('UPDATE proposals SET sid = ? WHERE id = ? AND sid IS NULL').bind(b.sid, id).run();
@@ -435,10 +441,10 @@ export async function onRequest({ request, env, params }) {
 
   const who = await canEdit(db, request, env, id, url);
   if (!who) return json({ error: 'No autorizado' }, 401);
-  const r = await db.prepare("SELECT p.*, (SELECT COUNT(*) FROM gpx g WHERE g.wid = 'p' || p.id) AS hasGpx FROM proposals p WHERE p.id = ?").bind(id).first();
+  const r = await db.prepare("SELECT p.*, (SELECT COUNT(*) FROM gpx g WHERE g.wid = 'p' || p.id) AS hasGpx, (SELECT companion FROM account_fichas a WHERE 'u:' || a.uid = p.cid) AS ficha FROM proposals p WHERE p.id = ?").bind(id).first();
   if (!r) return json({ error: 'No existe' }, 404);
 
-  if (m === 'GET') return json(view(r, who.admin));
+  if (m === 'GET') return json({ ...view(r, who.admin), ...(who.admin ? { reach: await reach(db, env, r).catch(() => null) } : {}) });
 
   if (m === 'PUT') {
     if (!who.admin && r.status !== 'pending') return json({ error: 'Esta propuesta ya se ha revisado y no se puede cambiar.' }, 409);
@@ -449,8 +455,9 @@ export async function onRequest({ request, env, params }) {
     const prev = JSON.parse(r.fields || '{}');
     // El administrador puede sustituir todos los campos (replace); el autor solo añade o cambia.
     const fields = who.admin && b.replace ? cleanFields(b.fields || {}) : cleanFields({ ...prev, ...(b.fields || {}), ...(who.admin ? {} : { privateNotes: prev.privateNotes }) });
-    await db.prepare('UPDATE proposals SET fields = ?, updated = ?, name = COALESCE(?, name), email = COALESCE(?, email), ai = MAX(ai, ?) WHERE id = ?')
-      .bind(JSON.stringify(fields), now(), b.contact?.name || null, b.contact?.email || null, b.ai ? 1 : 0, id).run();
+    const known = JSON.parse(r.origin || 'null'), origin = known || b.origin || who.admin ? mergeOrigin(prev, fields, known || {}, b.origin, who.admin) : null;
+    await db.prepare('UPDATE proposals SET origin = ?, fields = ?, updated = ?, name = COALESCE(?, name), email = COALESCE(?, email), ai = MAX(ai, ?) WHERE id = ?')
+      .bind(origin && JSON.stringify(origin), JSON.stringify(fields), now(), b.contact?.name || null, b.contact?.email || null, b.ai ? 1 : 0, id).run();
     if (newGpx && b.stats) await db.prepare('UPDATE proposals SET stats = ? WHERE id = ?').bind(JSON.stringify(cleanStats(b.stats)), id).run();
     return json({ ok: true });
   }
