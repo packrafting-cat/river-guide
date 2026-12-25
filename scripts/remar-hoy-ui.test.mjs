@@ -12,7 +12,7 @@ test('interfaz: buscador, ubicación GPS, permiso denegado, historial y filtros'
  const L={map:id=>({setView(){return this},on(){},invalidateSize(){},fitBounds(bounds){if(id==='result-map')fits.push(bounds.radius)}}),tileLayer:layer,layerGroup(){return {items:drawn,addTo(){return this},clearLayers(){drawn.length=0}}},circle(p,o){circleRadius=o.radius;return layer()},circleMarker:layer,divIcon:o=>o,marker(p,o){return Object.assign(layer(),{o,p})}};
  globalThis.L=L;
  globalThis.window={matchMedia:()=>({matches:false}),L};
- globalThis.location={pathname:'/remar-hoy/',hash:'',origin:'https://example.test'};
+ globalThis.location={pathname:'/donde-remar-hoy/',hash:'',origin:'https://example.test'};
  let denied=false;
  Object.defineProperty(globalThis.navigator,'geolocation',{configurable:true,value:{getCurrentPosition(ok,fail){if(denied)fail();else ok({coords:{latitude:40.8,longitude:.5}});}}});
  const point=[40.8,.5],sec=(id,r)=>({id,r,s:'Tramo',p:point,t:'river',g:'II',g1:2});

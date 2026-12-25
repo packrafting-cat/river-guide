@@ -13,7 +13,7 @@ export function sharedSearch(query){
 // Redondea el origen de forma explícita; no incluye identidad, historial ni favoritos en la URL.
 export function searchLink(origin,{point,radius,grade,mode}){
   if(!validPoint(point))return '';
-  const u=new URL('/remar-hoy/',origin);
+  const u=new URL('/donde-remar-hoy/',origin);
   u.search=new URLSearchParams({lat:point[0].toFixed(2),lon:point[1].toFixed(2),radio:String(radius),grado:String(grade),modo:mode});
   return u.href;
 }
