@@ -6,7 +6,8 @@ import { openGallery, tramoPhotos } from './gallery.js?v=2';
 import { chroniclesHtml } from './cronicas.js';
 import { hazardBox, hazardInfo } from './peligros.js?v=1';
 import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge, riverMapNote } from './tramo-info.js?v=23';
-import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=18';
+import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=19';
+import { noteText, starButton } from './nota-caudal.js?v=1';
 import { MORE, baseLayer, mainLayers, mapName } from './fondos.js';
 import { DEFAULTS, layersReset, getSettings, setSettings, fmtDist } from './settings.js?v=3';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
@@ -646,10 +647,14 @@ new ResizeObserver(overLegend).observe($('#legend'));
 addEventListener('resize', overLegend);
 /** Leyenda: dificultad y, con la capa de caudal activada, también los niveles de agua. */
 function buildLegend() {
-  const flow = map.hasLayer(flowLayer) ? `<span class="legend-flow"><b>Caudal</b>${[...FLOW_LEVELS.filter((l) => l.id !== 'stale'), WATER].map((l) => `<span title="${l.title}"><i style="background:${l.color}"></i>${l.label}</span>`).join('')}</span>` : '';
+  const flow = map.hasLayer(flowLayer) ? `<span class="legend-flow"><span class="legend-t"><b>Caudal</b>${starButton}</span>${[...FLOW_LEVELS.filter((l) => l.id !== 'stale'), WATER].map((l) => `<span title="${l.title}"><i style="background:${l.color}"></i>${l.label}</span>`).join('')}</span>` : '';
   $('#legend').innerHTML = flow + '<span class="legend-grades">' + GRADES.map((g) => `<span><i style="background:${g.color}"></i>${g.label}</span>`).join('')
     + '<span title="Tramo de guía: aún no lo hemos bajado"><i class="nr-ring"></i>No realizado</span>'
-    + '<span class="legend-rm" title="Tramo importado de RiverMap"><i class="rm-dot"></i><img class="rm-ico" src="/img/fuentes/rivermap.png" alt=""> RiverMap</span></span>';
+    + '<span class="legend-rm" title="Tramo importado de RiverMap"><i class="rm-dot"></i><img class="rm-ico" src="/img/fuentes/rivermap.png" alt=""> RiverMap</span></span>' + (flow ? `<p class="fn-note" id="nota-caudal-mapa" hidden>${noteText}</p>` : '');
+  $('#legend .fn-star')?.addEventListener('click', (e) => {
+    const n = $('#nota-caudal-mapa'); n.hidden = !n.hidden;
+    e.currentTarget.setAttribute('aria-expanded', String(!n.hidden));
+  });
 }
 
 /** Filtro por caudal: carga los niveles la primera vez; si no llegan, lo dice en el panel. */

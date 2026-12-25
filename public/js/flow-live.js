@@ -4,6 +4,7 @@
 // (mín., máx. y media) y enlaces a la fuente.
 // Los datos salen de /api/flow/<fuente>/<estación> (functions/api/flow). Las fuentes sin API se muestran
 // solo como enlace.
+import { linkNote, starHtml } from './nota-caudal.js?v=1';
 import { getSettings, fmtFlow } from './settings.js?v=3';
 import { ebroNow } from './saih-ebro-directo.js';
 
@@ -521,7 +522,7 @@ export async function mountFlowStatus(el, d) {
     const gTxt = lv === 'low' && grade ? ` (aprox. ${shift(grade, -1)})` : lv === 'vhigh' && grade ? ` (aprox. ${shift(grade, +1)})` : lv === 'good' && grade ? ` (${grade})` : '';
     // ¿Las fuentes de rango dicen cosas distintas para este valor? Entonces se ofrece elegir.
     const verdicts = new Set(usable.map((x) => levelOf(v, x)));
-    const pick = usable.length > 1 ? `<label class="fs-pick">Rango según <select>${usable.map((x) => `<option${x === r ? ' selected' : ''}>${esc(x.src)}</option>`).join('')}</select>${verdicts.size > 1 ? ' <span class="fs-diff" title="Las fuentes no coinciden en el estado para este valor">las fuentes no coinciden</span>' : ''}</label>` : '';
+    const pick = usable.length > 1 ? `<span class="fs-pick"><label>Rango según <select>${usable.map((x) => `<option${x === r ? ' selected' : ''}>${esc(x.src)}</option>`).join('')}</select></label>${starHtml}${verdicts.size > 1 ? ' <span class="fs-diff" title="Las fuentes no coinciden en el estado para este valor">las fuentes no coinciden</span>' : ''}</span>` : '';
     // Solo se reduce una lectura con estado: sin rango o con una estación de referencia, el texto es lo que avisa.
     const canMini = !!L2 && !o.reference;
     if (canMini && compact) {
@@ -532,10 +533,10 @@ export async function mountFlowStatus(el, d) {
       <div class="fs-row fs-mini ${L2.c}${stale ? ' stale' : ''}">
         <span class="fs-dot ${L2.c}" role="img" aria-label="${esc(L2.t)}" title="${esc(L2.t)}"></span>
         <div class="fs-line"><span class="fs-now"><b class="fs-val">${esc(fmtV(v, on))}</b>${arrow ? `<span class="fs-trend" role="img" aria-label="${esc(tr.slice(2))}" title="${esc(tr.slice(2))}">${arrow}</span>` : ''}${risk ? `<span role="img" aria-label="${esc(LEVELS.vhigh.t)}" title="${esc(LEVELS.vhigh.t)}">⚠️</span>` : ''}</span>
-          <span class="fs-lims">${rangeMini(r)}</span>${stale ? `<small class="fs-warn">⚠️ ${esc(ago(t))}</small>` : ''}</div>
+          <span class="fs-lims">${rangeMini(r)}${starHtml}</span>${stale ? `<small class="fs-warn">⚠️ ${esc(ago(t))}</small>` : ''}</div>
         ${toggleHtml(true)}
       </div>`;
-      bindToggle();
+      bindToggle(); linkNote(el);
       return;
     }
     el.innerHTML = `
@@ -546,7 +547,7 @@ export async function mountFlowStatus(el, d) {
           ${L2 && r && !o.reference ? barHtml(r, v) : ''}
           <small class="fs-desc">${o.reference ? esc(o.note || 'La estación no mide este tramo.') + ' No determina la navegabilidad.' : L2 ? `${esc(L2.d)}${esc(gTxt)}.` : r ? 'No tenemos el máximo de este tramo: no sabemos si ahora lleva demasiada agua.' : other ? 'El rango de este tramo es de otra estación y no sirve para esta lectura.' : 'No tenemos rango de navegación para este tramo: valora el caudal con la fuente o con tu experiencia.'}</small>
           ${stale ? `<small class="fs-warn">⚠️ Valor no actualizado: es del ${esc(new Date(t).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))} (${esc(ago(t))}).</small>` : `<small class="fs-time">${dayMean(x) ? esc(dayText(t)) : `${on === 'q' ? 'Caudal' : 'Nivel'} ${esc(ago(t))}`}${tr ? ` · <span class="fs-trend">${tr}</span>` : ''} · ${gaugeUrl ? `<a href="${esc(gaugeUrl)}" target="_blank" rel="noopener">${esc(stName)} ↗</a>` : esc(stName)}${o.src === 'rivermap' && x.source?.credit ? ` · ${esc(x.source.short || x.source.credit)}` : ''}</small>`}
-          ${r ? `<small class="fs-range">${rangeHtml(r)}</small>` : ''}
+          ${r ? `<small class="fs-range">${rangeHtml(r)}${pick ? '' : ` <span class="fs-src"><span>según</span> <span>${esc(r.src)}</span>${starHtml}</span>`}</small>` : ''}
           ${!ranges.length && !o.reference && !/^rm-/.test(d.id) ? `<small><a href="/editar/?t=${encodeURIComponent(d.id)}#rango">¿Sabes con cuánta agua se baja? Pon su rango</a></small>` : ''}
           ${pick}
           ${o.reference && d.links?.rivermapGauge ? `<small>Medidor que usa RiverMap: ${linkHtml(links.filter((l) => l.url === d.links.rivermapGauge))}</small>` : ''}
@@ -554,7 +555,7 @@ export async function mountFlowStatus(el, d) {
         </div>
         ${canMini ? toggleHtml(false) : ''}
       </div>`;
-    bindToggle();
+    bindToggle(); linkNote(el);
     el.querySelector('select')?.addEventListener('change', (e) => {
       r = usable.find((x) => x.src === e.target.value) || r;
       try { rsaved[d.id] = r.src; localStorage.setItem(RKEY, JSON.stringify(rsaved)); } catch { /* nada */ }

@@ -14,6 +14,7 @@ import { compareSections } from './river-order.mjs';
 import { TITLE as DR_TITLE, LEAD as DR_LEAD, DESC as DR_DESC, dropsBody } from './drops-page.mjs';
 import { TITLE as PRV_TITLE, LEAD as PRV_LEAD, DESC as PRV_DESC, privacyMain } from './privacy-page.mjs';
 import { LEGAL_DESC, LEGAL_LEAD, LEGAL_TITLE, legalMain } from './legal-page.mjs';
+import { FLOW_DESC, FLOW_LEAD, FLOW_TITLE, flowData, flowMain } from './caudales-page.mjs';
 import { countRivers, countryList } from '../public/js/places.js';
 import { buildCompanionPages } from './companion-pages.mjs';
 import { toIcs, expeditionEvents, FEED } from '../public/js/calendar-export.js';
@@ -793,6 +794,7 @@ const textPage = async (publicDir, site, { slug, title, lead, desc, main }) => {
 };
 export const privacyPage = (publicDir, site) => textPage(publicDir, site, { slug: 'privacidad', title: PRV_TITLE, lead: PRV_LEAD, desc: PRV_DESC, main: privacyMain() });
 export const legalPage = (publicDir, site) => textPage(publicDir, site, { slug: 'aviso-legal', title: LEGAL_TITLE, lead: LEGAL_LEAD, desc: LEGAL_DESC, main: legalMain() });
+export const flowPage = async (publicDir, site, sections, imported) => (await textPage(publicDir, site, { slug: 'caudales', title: FLOW_TITLE, lead: FLOW_LEAD, desc: FLOW_DESC, main: flowMain(await flowData(publicDir, sections, imported)) })).replace('</head>', '  <link rel="stylesheet" href="/css/caudales.css?v=1">\n</head>');
 
 let publicDirG = 'public';
 export async function buildIndexPages(sections, { publicDir, site, writeIfChanged, imported = [] }) {
@@ -826,6 +828,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'participa', 'index.html'), await participatePage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'reto', 'index.html'), await challengePage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'privacidad', 'index.html'), await privacyPage(publicDir, site))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'caudales', 'index.html'), await flowPage(publicDir, site, sections, imported))) n++;
   if (await writeIfChanged(path.join(publicDir, 'aviso-legal', 'index.html'), await legalPage(publicDir, site))) n++;
   const tAj = await template(publicDir, 'ajustes');
   if (await writeIfChanged(path.join(publicDir, 'ajustes', 'index.html'), withPic(shellPage(tAj, site, {

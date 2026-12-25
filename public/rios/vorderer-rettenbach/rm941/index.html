@@ -89,13 +89,13 @@
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
-            <dl class="facts tr-facts"><div><dt>Descensos</dt><dd><a href="#descensos">0</a></dd></div></dl>
+            <dl class="facts tr-facts"><div><dt>Por el cauce</dt><dd><span data-km="7.73">7,7 km</span></dd></div><div><dt>Descensos</dt><dd><a href="#descensos">0</a></dd></div></dl>
             
           </section>
           <section id="puntos" class="tr-block"><h2>Rápidos, peligros y waypoints</h2>
             <div class="tr-table-wrap"><table class="tr-wps">
               <thead><tr><th>PK</th><th>Punto</th><th>Tipo</th><th>Lat / Lon</th></tr></thead>
-              <tbody><tr class="pt-row wp-start" data-ll="47.7787,14.2408" tabindex="0" title="Ver en el mapa"><td class="wp-pk">0,00</td><td class="wp-name"><b>Inicio</b></td><td class="wp-ico"><span class="wp-ic wp-in" title="Embarque" aria-label="Embarque">▶</span><small>Embarque</small></td><td class="wp-ll"><a class="mono" href="https://www.google.com/maps/search/?api=1&query=47.7787,14.2408" target="_blank" rel="noopener" title="Abrir en Google Maps">47.77870, 14.24080</a><span class="wp-go"><a href="https://www.google.com/maps/dir/?api=1&destination=47.7787,14.2408" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=47.7787,14.2408&navigate=yes" target="_blank" rel="noopener">Waze</a></span></td></tr><tr class="pt-row wp-end" data-ll="47.789,14.1628" tabindex="0" title="Ver en el mapa"><td class="wp-pk">—</td><td class="wp-name"><b>Fin</b></td><td class="wp-ico"><span class="wp-ic wp-out" title="Desembarque" aria-label="Desembarque">🏁</span><small>Desembarque</small></td><td class="wp-ll"><a class="mono" href="https://www.google.com/maps/search/?api=1&query=47.789,14.1628" target="_blank" rel="noopener" title="Abrir en Google Maps">47.78900, 14.16280</a><span class="wp-go"><a href="https://www.google.com/maps/dir/?api=1&destination=47.789,14.1628" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=47.789,14.1628&navigate=yes" target="_blank" rel="noopener">Waze</a></span></td></tr></tbody>
+              <tbody><tr class="pt-row wp-start" data-ll="47.7787,14.2408" tabindex="0" title="Ver en el mapa"><td class="wp-pk">0,00</td><td class="wp-name"><b>Inicio</b></td><td class="wp-ico"><span class="wp-ic wp-in" title="Embarque" aria-label="Embarque">▶</span><small>Embarque</small></td><td class="wp-ll"><a class="mono" href="https://www.google.com/maps/search/?api=1&query=47.7787,14.2408" target="_blank" rel="noopener" title="Abrir en Google Maps">47.77870, 14.24080</a><span class="wp-go"><a href="https://www.google.com/maps/dir/?api=1&destination=47.7787,14.2408" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=47.7787,14.2408&navigate=yes" target="_blank" rel="noopener">Waze</a></span></td></tr><tr class="pt-row wp-end" data-ll="47.789,14.1628" tabindex="0" title="Ver en el mapa"><td class="wp-pk">7,73</td><td class="wp-name"><b>Fin</b></td><td class="wp-ico"><span class="wp-ic wp-out" title="Desembarque" aria-label="Desembarque">🏁</span><small>Desembarque</small></td><td class="wp-ll"><a class="mono" href="https://www.google.com/maps/search/?api=1&query=47.789,14.1628" target="_blank" rel="noopener" title="Abrir en Google Maps">47.78900, 14.16280</a><span class="wp-go"><a href="https://www.google.com/maps/dir/?api=1&destination=47.789,14.1628" target="_blank" rel="noopener">Cómo llegar</a><a href="https://waze.com/ul?ll=47.789,14.1628&navigate=yes" target="_blank" rel="noopener">Waze</a></span></td></tr></tbody>
             </table></div>
             
             <p class="note">Aún no tenemos rápidos ni peligros situados en este tramo. Los ríos cambian (crecidas, árboles caídos): <a href="mailto:info@packrafting.cat?subject=R%C3%A1pidos%20y%20peligros%20%C2%B7%20Vorderer%20Rettenbach%20%C2%B7%20Tramo%20sin%20nombre">avísanos de cualquier cambio →</a></p>
@@ -116,8 +116,8 @@
             <ul class="tr-legend" aria-label="Leyenda del mapa">
               <li><i class="lg-dot" style="background:#e0671f"></i>Embarque</li>
               <li><i class="lg-dot" style="background:#c0392b"></i>Desembarque</li>
+              <li><i class="lg-line"></i>Cauce (OpenStreetMap, orientativo)</li>
               
-              <li><i class="lg-line lg-dash"></i>Línea recta de embarque a desembarque (no es el recorrido)</li>
               <li><i class="lg-arrow" aria-hidden="true">➤</i>Sentido de la corriente</li>
             </ul>
             <p class="note"><a href="/?t=rm-941" data-to-map>Abrir en el mapa completo →</a></p>
@@ -148,12 +148,12 @@
               
               
               
-              
-              
+              <button type="button" class="btn" data-gpx="track">Descargar GPX del cauce</button>
+              <button type="button" class="btn" data-gpx="track-kml" title="Descarga el KML; se abre con Google Earth (en el ordenador, Google Earth Pro; en Google Earth web: Proyectos → Abrir → Importar archivo KML)">Descargar KML del cauce</button>
               <button type="button" class="btn" data-gpx="points">Descargar GPX de embarque y desembarque</button>
               
             </div>
-            <p class="note"></p>
+            <p class="note">El GPX y el KML del cauce salen de OpenStreetMap y son orientativos. </p>
           </section>
           <section id="descensos" class="tr-block"><h2>Nuestros descensos <small>0</small></h2>
             <p class="tr-none">Aún no lo hemos bajado: los datos son de RiverMap.</p>
@@ -166,7 +166,7 @@
           <div class="tr-community"><div id="cm-slot"></div><div id="cm-support-slot"></div></div>
           
           
-          <section id="creditos" class="tr-block tr-credits"><h2>Fuentes y créditos</h2><ul><li><b>Datos del tramo:</b> <a href="https://rivermap.org/hinweise.php?id=941" target="_blank" rel="noopener">RiverMap</a>, con datos de Riverzone y Jonathan Riddell, con licencia <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a> · extracto del 2026-12-23. <a href="/data/rivermap.json">Nuestro fichero derivado</a>, con la misma licencia.</li><li><b>Información enlazada:</b> <a href="/fuentes/#rivermap">Rivermap</a>. Solo enlazamos: el contenido es de cada fuente.</li><li><b>Caudal:</b> <a href="https://graph.rivermap.org/calibration/4d7d75eb-4a5c-53a0-baaf-ec2f464d1342" target="_blank" rel="noopener">Medidor de RiverMap</a>. Valores en tiempo real sin validar.</li><li><b>Rangos de caudal:</b> RiverMap.</li><li><b>Meteo:</b> <a href="/fuentes/#open-meteo">Open-Meteo</a> <small>(CC BY 4.0)</small> y <a href="/fuentes/#windy">Windy</a>. <b>Perfil:</b> altitudes del GPS o de Open-Meteo (Copernicus DEM).</li><li><b>Mapas:</b> © colaboradores de OpenStreetMap (ODbL), OpenTopoMap (CC BY-SA) e imágenes de Esri.</li></ul><p class="note">Todas las fuentes que usa la guía, con sus licencias: <a href="/fuentes/">/fuentes/</a>.</p></section>
+          <section id="creditos" class="tr-block tr-credits"><h2>Fuentes y créditos</h2><ul><li><b>Datos del tramo:</b> <a href="https://rivermap.org/hinweise.php?id=941" target="_blank" rel="noopener">RiverMap</a>, con datos de Riverzone y Jonathan Riddell, con licencia <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a> · extracto del 2026-12-23. <a href="/data/rivermap.json">Nuestro fichero derivado</a>, con la misma licencia.</li><li><b>Trazado:</b> cauce de <a href="/fuentes/#openstreetmap">OpenStreetMap</a> <small>(ODbL)</small> © colaboradores de OpenStreetMap.</li><li><b>Información enlazada:</b> <a href="/fuentes/#rivermap">Rivermap</a>. Solo enlazamos: el contenido es de cada fuente.</li><li><b>Caudal:</b> <a href="https://graph.rivermap.org/calibration/4d7d75eb-4a5c-53a0-baaf-ec2f464d1342" target="_blank" rel="noopener">Medidor de RiverMap</a>. Valores en tiempo real sin validar.</li><li><b>Rangos de caudal:</b> RiverMap.</li><li><b>Meteo:</b> <a href="/fuentes/#open-meteo">Open-Meteo</a> <small>(CC BY 4.0)</small> y <a href="/fuentes/#windy">Windy</a>. <b>Perfil:</b> altitudes del GPS o de Open-Meteo (Copernicus DEM).</li><li><b>Mapas:</b> © colaboradores de OpenStreetMap (ODbL), OpenTopoMap (CC BY-SA) e imágenes de Esri.</li></ul><p class="note">Todas las fuentes que usa la guía, con sus licencias: <a href="/fuentes/">/fuentes/</a>.</p></section>
       </div>
 
 
@@ -176,7 +176,7 @@
       <p class="disclaimer">Datos de RiverMap, que Packrafting.cat no ha comprobado en el río. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"rm-941","start":[47.7787,14.2408],"end":[47.789,14.1628],"track":false,"loop":false,"kind":"river","flatwater":false,"gmin":3,"gmax":4,"grade":"III-IV","profileRef":null,"color":"#e0671f","flow":{"min":"30","good":"65","max":"85","units":"cm","gauge":null,"gaugeUrl":null,"stations":[{"src":"rivermap","id":"4d7d75eb-4a5c-53a0-baaf-ec2f464d1342","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/4d7d75eb-4a5c-53a0-baaf-ec2f464d1342"}],"station":null,"ranges":[{"src":"Rivermap","on":"h","min":0.3,"gmin":0.65,"gmax":0.65,"max":0.85}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=941"},"image":null,"imageFull":null,"imageAlt":"Vorderer Rettenbach · Tramo sin nombre","imageCaption":null,"gallery":null,"albums":null,"highlights":null,"blog":null,"draft":false,"blogState":null,"river":"Vorderer Rettenbach","section":"Tramo sin nombre","title":"Vorderer Rettenbach · Tramo sin nombre","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/vorderer-rettenbach/rm941/","km":null,"split":null,"points":[],"variants":[]}</script>
+  <script type="application/json" id="tramo-data">{"id":"rm-941","start":[47.7787,14.2408],"end":[47.789,14.1628],"track":true,"loop":false,"kind":"river","flatwater":false,"gmin":3,"gmax":4,"grade":"III-IV","profileRef":null,"color":"#e0671f","flow":{"min":"30","good":"65","max":"85","units":"cm","gauge":null,"gaugeUrl":null,"stations":[{"src":"rivermap","id":"4d7d75eb-4a5c-53a0-baaf-ec2f464d1342","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/4d7d75eb-4a5c-53a0-baaf-ec2f464d1342"}],"station":null,"ranges":[{"src":"Rivermap","on":"h","min":0.3,"gmin":0.475,"gmax":0.75,"max":0.85}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=941"},"image":null,"imageFull":null,"imageAlt":"Vorderer Rettenbach · Tramo sin nombre","imageCaption":null,"gallery":null,"albums":null,"highlights":null,"blog":null,"draft":false,"blogState":null,"river":"Vorderer Rettenbach","section":"Tramo sin nombre","title":"Vorderer Rettenbach · Tramo sin nombre","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/vorderer-rettenbach/rm941/","km":7.73,"split":null,"points":[],"variants":[]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -186,6 +186,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

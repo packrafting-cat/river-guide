@@ -61,9 +61,17 @@
         "src": "Rivermap",
         "on": "h",
         "min": -0.5,
-        "gmin": -0.25,
-        "gmax": -0.25,
+        "gmin": -0.375,
+        "gmax": 0.1,
         "max": null
+      },
+      {
+        "src": "RiverApp",
+        "on": "h",
+        "min": -0.5,
+        "max": 0.1,
+        "gmin": -0.375,
+        "gmax": -0.075
       }
     ],
     "references": [

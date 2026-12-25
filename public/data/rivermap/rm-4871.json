@@ -101,7 +101,10 @@
   "split": null,
   "profile": null,
   "points": [],
-  "track": null,
+  "track": {
+    "km": 10.72,
+    "matched": true
+  },
   "page": "/rios/tay/kenmore-rm4871/",
   "rivermap": {
     "id": 4871,

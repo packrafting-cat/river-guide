@@ -80,6 +80,7 @@ const RM_GAUGES = JSON.parse(readFileSync(path.join(ROOT, 'scripts', 'rivermap-s
 const GAUGE_LOG = [];
 /** Tramos con rangos de whitewater.guide o RiverApp que no se usan porque no se sabe su unidad. */
 const DOUBTFUL = [];
+const UNUSED = {}; // rangos de la hoja que la guía no usa (sin unidad o desordenados), para /caudales/
 const readExt = (f) => { try { return JSON.parse(readFileSync(path.join(CACHE, 'external', f), 'utf8')); } catch { return null; } };
 const EXT_EV = readExt('eauxvives.json');
 const EXT_WW = readExt('wwguide.json');
@@ -399,6 +400,10 @@ function buildSection(get, id, sourceRow) {
   const fromExtract = inSheet ? null : extractRange(RM_BY_ID.get(rmId), start, end);
   const [rmMin, rmGood, rmMax, rmUnit] = fromExtract || [get('Rivermap Min'), goodRange, get('Rivermap Max'), get('Rivermap Units')];
   const rmUnits = clean(rmUnit) || null;
+  // Con un solo valor ideal: los límites que dé RiverMap (hoja o, si es el mismo valor, su extracto). Sin ellos, flowRanges calcula la zona.
+  const rmFlow = RM_BY_ID.get(rmId)?.flow, rmOne = Number(String(rmGood ?? '').trim().replace(',', '.') || NaN);
+  const rmBand = [get('Rivermap Good Min'), get('Rivermap Good Max')].some((v) => clean(v)) ? [get('Rivermap Good Min'), get('Rivermap Good Max')]
+    : rmFlow && [rmFlow.mwMin, rmFlow.mw, rmFlow.mwMax].includes(rmOne) ? [rmFlow.mwMin, rmFlow.mwMax] : [];
   const flow = {
     gauge: clean(get('Medidor')) || null,
     gaugeUrl: url(String(get('medidorUrl') || '').split(/[\s|]+|,(?=\s*https?:)/).find((u) => /^https?:\/\//i.test(u))),
@@ -411,11 +416,15 @@ function buildSection(get, id, sourceRow) {
   // caudal (q, m³/s) o nivel (h, m). min = mínimo navegable · ideal = [gmin, gmax] · max = máximo recomendado.
   const { ranges, units, doubtful } = flowRanges({
     rmUnits: RM_UNITS.get(rmId),
-    rivermap: [rmMin, rmGood, rmMax, rmUnits],
+    rivermap: [rmMin, rmGood, rmMax, rmUnits], rmBand,
     ww: [get('min'), get('opt'), get('max')],
     riverapp: [get('Low'), get('Med'), get('High')],
     sheet: [get('Caudal\nMin') || get('Caudal Min'), get('Caudal\nMax') || get('Caudal Max'), get('Caudal Ideal Min'), get('Caudal Ideal Max')],
   });
+  for (const [src, v] of [['whitewater.guide', ['min', 'opt', 'max']], ['RiverApp', ['Low', 'Med', 'High']]]) {
+    const cells = v.map((k) => clean(get(k)));
+    if (!ranges.some((r) => r.src === src) && cells.some((x) => /[1-9]/.test(x))) (UNUSED[id] ||= []).push([src, cells.map((x) => x || '–').join(' / ')]);
+  }
   // En un tramo sacado de un libro, el rango es del libro, no una recomendación nuestra.
   // En uno nuestro, también si la celda Medidor acaba citando el libro: «… (Al sur del Pirineo, 2013)».
   const bookTitle = BOOK_TITLE[clean(get('Fuente de datos')).toLowerCase()] || citedBook(flow.gauge);
@@ -612,7 +621,7 @@ async function main() {
     await loadWikilocGpx();
     await loadCommunity();
     // Las fotos elegidas y los GPX de Wikiloc cambian aparte de la hoja: si cambian, hay que regenerar.
-    picksHash = createHash('sha1').update(JSON.stringify([PICKS, WLGPX, COMMUNITY, 'route-contributions-v1', 'companions-oidc-v1', 'cronicas-v1'])).digest('hex').slice(0, 12);
+    picksHash = createHash('sha1').update(JSON.stringify([PICKS, WLGPX, COMMUNITY, 'route-contributions-v1', 'companions-oidc-v2', 'cronicas-v1'])).digest('hex').slice(0, 12);
     const privatePending = existsSync(path.join(CACHE, 'companions-ingest-pending.json'));
     if (!force && !privatePending && sourceModified && sourceModified === prevMeta.sourceModified && picksHash === prevMeta.picksHash) {
       console.log(`Sin cambios en la hoja desde ${sourceModified}: se reutilizan las fichas existentes.`);
@@ -738,6 +747,7 @@ async function main() {
   const arsoSuggest = await suggestArsoGauges(sections, path.join(CACHE, 'arso-stations.json')).catch((e) => { console.warn(`Sugerencias de medidores ARSO: ${e.message}`); return []; });
   if (gaugeSuggest && arsoSuggest.length) gaugeSuggest.push(...arsoSuggest);
   if (GAUGE_LOG.length) console.log(`Medidores de los rangos de RiverMap (${GAUGE_LOG.length}):\n - ${GAUGE_LOG.join('\n - ')}`);
+  if (Object.keys(UNUSED).length) await writeText(path.join(OUT, 'rangos-dudosos.json'), `${JSON.stringify(UNUSED)}\n`);
   if (DOUBTFUL.length) console.log(`Rangos de caudal sin unidad clara, que no se usan (${DOUBTFUL.length}):\n - ${DOUBTFUL.join('\n - ')}`);
   // Sin leer la hoja no hay valores originales ni sitios de Google Maps (J/K): se conserva la auditoría anterior.
   if (Object.keys(rawCoords).length || !existsSync(path.join(OUT, 'auditoria.json'))) {
@@ -864,7 +874,9 @@ async function loadCompanions(token) {
 function companionRow(get, s, row) {
   const list = clean(get('Compañeros lista'));
   const text = clean(get('Compañeros'));
-  if (!list && !text) return;
+  // Sin nadie apuntado: solo va al panel, para completarlo («Faltan compañeros»). No cambia nada en la web.
+  const blank = !list && !text;
+  if (blank && !(parseDate(clean(get('Dia'))) && (num(get('#')) > 0 || num(get('Km1')) > 0))) return;
   const names = list ? list.split(/\s*,\s*/).filter(Boolean) : parseCompanions(text);
   const found = [], unknown = [];
   for (const n of names) { const c = COMP.find(n); if (c) { if (!found.includes(c)) found.push(c); } else unknown.push(n); }
@@ -876,7 +888,7 @@ function companionRow(get, s, row) {
     // Igual que el calendario: «#» = descensos de la fila y «Km1» = km remados; sin ninguno, visita (no suma).
     ...(() => { const n = Math.max(0, Math.round(num(get('#')) || 0)), kp = Math.max(0, num(get('Km1')) || 0); return n || kp ? { n: n || 1, kp } : { v: 1 }; })(),
   });
-  if (s) {
+  if (s && !blank) {
     s.companions = pub;
     const others = found.length - pub.length + unknown.length;
     if (others > 0) s.companionsOthers = others;
@@ -1268,7 +1280,7 @@ async function writeCompanions(sections) {
       console.error(`::error title=Compañeros D1 pendientes::${String(e.message).replace(/[\r\n]/g, ' ')}`);
     }
   } else console.log('Compañeros: ejecución local; no se envían datos privados.');
-  console.log(`Compañeros: ${pub.length} públicos; ${rows.length} filas con compañeros (${rows.filter((x) => x.list).length} con lista, ${rows.filter((x) => x.review).length} para revisar, ${new Set(rows.flatMap((x) => x.unknown)).size} nombres sin reconocer).`);
+  console.log(`Compañeros: ${pub.length} públicos; ${rows.filter((x) => x.list || x.text).length} filas con compañeros, ${rows.filter((x) => !x.list && !x.text).length} sin nadie (${rows.filter((x) => x.list).length} con lista, ${rows.filter((x) => x.review).length} para revisar, ${new Set(rows.flatMap((x) => x.unknown)).size} nombres sin reconocer).`);
 }
 
 // ------------------------------------------------ capas externas (pestañas «Sierra Ríos» y «Estaciones MWW»)

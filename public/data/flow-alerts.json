@@ -445,8 +445,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 36,
-        "gmin": 56,
-        "gmax": 56,
+        "gmin": 46,
+        "gmax": 68,
         "max": 80
       }
     ]
@@ -1133,7 +1133,7 @@
         "src": "Rivermap",
         "on": "q",
         "min": 10,
-        "gmin": 50,
+        "gmin": 30,
         "gmax": 50,
         "max": null
       }
@@ -1153,8 +1153,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 50,
-        "gmin": 120,
-        "gmax": 120,
+        "gmin": 85,
+        "gmax": 160,
         "max": 200
       }
     ]
@@ -1193,8 +1193,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 120,
-        "gmin": 135,
-        "gmax": 135,
+        "gmin": 127.5,
+        "gmax": 142.5,
         "max": 150
       }
     ]
@@ -1213,7 +1213,7 @@
         "src": "Rivermap",
         "on": "q",
         "min": 10,
-        "gmin": 40,
+        "gmin": 25,
         "gmax": 40,
         "max": null
       }
@@ -1233,8 +1233,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 22,
-        "gmin": 80,
-        "gmax": 80,
+        "gmin": 51,
+        "gmax": 165,
         "max": 250
       }
     ]
@@ -1253,8 +1253,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 22,
-        "gmin": 120,
-        "gmax": 120,
+        "gmin": 71,
+        "gmax": 210,
         "max": 300
       },
       {
@@ -1281,8 +1281,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 22,
-        "gmin": 80,
-        "gmax": 80,
+        "gmin": 51,
+        "gmax": 165,
         "max": 250
       },
       {
@@ -2581,8 +2581,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 15,
-        "gmin": 45,
-        "gmax": 45,
+        "gmin": 30,
+        "gmax": 67.5,
         "max": 90
       }
     ]
@@ -3093,8 +3093,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 10,
-        "gmin": 50,
-        "gmax": 50,
+        "gmin": 30,
+        "gmax": 100,
         "max": 150
       },
       {
@@ -3121,8 +3121,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 1.9,
-        "gmin": 2.15,
-        "gmax": 2.15,
+        "gmin": 2.025,
+        "gmax": 2.325,
         "max": 2.5
       }
     ]
@@ -3141,8 +3141,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 1.9,
-        "gmin": 2.15,
-        "gmax": 2.15,
+        "gmin": 2.025,
+        "gmax": 2.5,
         "max": null
       }
     ]
@@ -3161,8 +3161,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 1.9,
-        "gmin": 2.3,
-        "gmax": 2.3,
+        "gmin": 2.1,
+        "gmax": 3,
         "max": null
       }
     ]
@@ -3429,8 +3429,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 20,
-        "gmin": 40,
-        "gmax": 40,
+        "gmin": 30,
+        "gmax": 50,
         "max": 60
       }
     ]
@@ -3449,8 +3449,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 10,
-        "gmin": 30,
-        "gmax": 30,
+        "gmin": 20,
+        "gmax": 45,
         "max": 60
       }
     ]
@@ -3469,8 +3469,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 7,
-        "gmin": 25,
-        "gmax": 25,
+        "gmin": 16,
+        "gmax": 37.5,
         "max": 50
       }
     ]
@@ -3489,8 +3489,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 5,
-        "gmin": 20,
-        "gmax": 20,
+        "gmin": 12.5,
+        "gmax": 30,
         "max": 40
       }
     ]
@@ -3645,8 +3645,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 10,
-        "gmin": 20,
-        "gmax": 20,
+        "gmin": 15,
+        "gmax": 30,
         "max": 40
       }
     ]
@@ -3665,8 +3665,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 10,
-        "gmin": 20,
-        "gmax": 20,
+        "gmin": 15,
+        "gmax": 30,
         "max": 40
       }
     ]
@@ -3685,8 +3685,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 10,
-        "gmin": 20,
-        "gmax": 20,
+        "gmin": 15,
+        "gmax": 30,
         "max": 40
       }
     ]

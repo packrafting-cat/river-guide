@@ -120,9 +120,9 @@
     "kml": "https://drive.google.com/uc?export=download&id=1-jzTPkYGDvUBehHRc9UorMNFGL0b31nw"
   },
   "companions": [
-    "dirk-howing",
-    "nicolas"
+    "dirk-howing"
   ],
+  "companionsOthers": 1,
   "points": [
     {
       "type": "info",
