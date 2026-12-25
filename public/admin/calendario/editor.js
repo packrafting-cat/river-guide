@@ -18,7 +18,7 @@ const nombre = (m) => (m ? MESES[m - 1] : 'Portada'), limitar = (n, a, b) => Mat
  *   candidatas() → fotos aceptadas · albumes({ tipo, mes, usados }) → <option> con más álbumes · fotoUrl(src, ancho) → de dónde sale la foto para imprimir
  */
 export function montarEditor(op) {
-let tipo = op.tipo || 'paisajes', actual = 0, sel = 0;
+let tipo = op.tipo || 'paisajes', actual = op.mes || 0, sel = 0;
 /** Por calendario: { paisajes: { 0: { p: página, v: versión guardada, sucia } } } */
 const todo = {};
 const hoja = (m = actual, t = tipo) => (todo[t][m] ||= { p: vacia(), v: 0 });
@@ -63,7 +63,7 @@ function pintarPanel() {
   const { p } = hoja(), f = visibles(p);
   sel = Math.min(sel, f.length - 1);
   if ($('#tipos')) $('#tipos').innerHTML = Object.entries(TIPOS).map(([k, t]) => `<button type="button" data-t="${k}" aria-pressed="${k === tipo}">${t}</button>`).join('');
-  $('#formas').innerHTML = Object.entries(FORMAS).map(([k, [, , t]]) => `<button type="button" data-f="${k}" aria-pressed="${k === p.forma}">${t}</button>`).join('');
+  $('#formas').innerHTML = Object.entries(FORMAS).filter(([k]) => ['una', 'columnas', p.forma].includes(k)).map(([k, [, , t]]) => `<button type="button" data-f="${k}" aria-pressed="${k === p.forma}">${t}</button>`).join('');
   $('#huecos').innerHTML = f.map((x, i) => `<div class="hueco${i === sel && f.length > 1 ? ' sel' : ''}" data-h="${i}">
     <button type="button" class="mini" data-sel="${i}" aria-label="Elegir la foto ${i + 1}">${x ? `<img src="${esc(x.src)}=w200-h150-c" alt="" referrerpolicy="no-referrer">` : i + 1}</button>
     <div>${x ? `<input type="range" min="1" max="${MAX_ZOOM}" step="0.01" value="${x.fz}" aria-label="Zoom de la foto ${i + 1}"><p></p>` : '<p>Sin foto</p>'}</div>

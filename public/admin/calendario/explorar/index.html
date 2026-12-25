@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Fotos por descensos · Calendario 2027 · The River Guide</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/admin/calendario/calendario.css">
+  <link rel="stylesheet" href="/admin/companeros/fotos/visor.css?v=1">
+  <link rel="stylesheet" href="/admin/calendario/explorar/explorar.css">
+</head>
+<body><div id="rg-barra" style="height:52px;background:#0b2230"></div>
+  <header>
+    <h1>Fotos por descensos</h1>
+    <div class="seg" id="tipos" role="group" aria-label="Para qué calendario"></div>
+    <a href="/admin/calendario/">Montar láminas</a> <a href="/admin/calendario/candidatas/">Candidatas y votos</a>
+    <span id="estado" role="status"></span>
+    <button type="button" id="conn" class="off">○ Sin entrar</button>
+  </header>
+  <main hidden>
+    <nav id="meses" aria-label="Mes"></nav>
+    <div class="ex">
+      <section aria-label="Descensos">
+        <div class="filtros"><label>Fotos de <select id="anyo"></select></label><div class="seg" id="filtro" role="group" aria-label="Qué fotos enseñar"></div></div>
+        <p class="nota" id="cuantas"></p>
+        <div id="cand"></div>
+        <div id="dias"></div>
+      </section>
+      <aside id="mesa" aria-label="La lámina">
+        <div class="m-top"><b id="m-t"></b><div class="seg" id="reparto" role="group" aria-label="Reparto"></div></div>
+        <div id="m-v"></div>
+        <p class="nota" id="m-n" role="status"></p>
+        <div class="acts"><button type="button" id="usar" class="go">Poner en la lámina</button><a id="ver" class="b">Abrirla</a></div>
+      </aside>
+    </div>
+  </main>
+  <script type="module" src="/admin/calendario/explorar/explorar.js"></script>
+</body>
+</html>

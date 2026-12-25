@@ -391,6 +391,10 @@ La web solo lee la hoja: aprobar algo no cambia una ficha. Por eso una **correcc
 
 **Comentarios libres** (tabla `comments`, `functions/_lib/comentarios.js`): sin estrellas y varios por persona; se publican al aprobarlos y salen junto a los de las valoraciones. No cambian la media ni dan gotas. Prueba: `node --test scripts/correcciones.test.mjs`.
 
+## Calendario en papel: fotos por descensos (`/admin/calendario/explorar/`)
+
+Los descensos de cada mes, del año que se elija (de entrada, el anterior al del calendario), con las fotos de su álbum hechas ese día (`photosOn`, el mismo del selector de avatares). De entrada salen solo las que sirven para imprimir: 150 ppp o más en su hueco y al menos el 60 % de la foto a la vista (`uso` en `explorar-modelo.js`). Las horizontales van a «Una foto» y las verticales a «Dos al lado», los dos únicos repartos que se ofrecen; en el editor, los otros siguen solo en las láminas que ya los usen. ☆ guarda la foto como candidata «Por revisar»; «Poner en la lámina» la deja en su mes sin tocar el pie, con el permiso sin confirmar y sin pisar lo que haya cambiado otra persona. Las Google Fotos de cada uno se abren en otra pestaña (Google no deja enseñarlas dentro de otra web) y se traen pegando un enlace. Prueba: `node --test scripts/calendario-explorar.test.mjs`.
+
 ## Fotos subidas desde la guía
 Componente para cualquier página (`public/js/fotos.js`, estilos en `public/css/fotos.css`): `montarSubida(el, { ctx, alAcabar })` y `montarGaleria(el, { ctx })` o `{ mias: true }`. `ctx` dice a qué va la foto: `tramo:<id>`, `rio:<slug>`, `descenso:<id>`, `persona:<id>` o `calendario`, o `propuesta:<id>`, que pasa a `tramo:<sid>` al dar por añadida la ruta. Se prueba en `/admin/galeria/`.
 

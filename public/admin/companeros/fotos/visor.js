@@ -11,7 +11,8 @@ function paint() {
   const p = o.list[at], big = o.src(p);
   img.src = o.thumb(p); // la pequeña ya está cargada: se ve algo mientras llega la grande
   const full = new Image(); full.referrerPolicy = 'no-referrer'; full.onload = () => { if (o?.list[at] === p) img.src = big; }; full.src = big;
-  $('.vis-n').textContent = `${at + 1} de ${o.list.length}`;
+  $('.vis-n').textContent = [`${at + 1} de ${o.list.length}`, o.note?.(p)].filter(Boolean).join(' · ');
+  $('[data-use]').textContent = o.useText?.(p) || 'Usar de avatar';
   $('[data-step="-1"]').disabled = at === 0; $('[data-step="1"]').disabled = at === o.list.length - 1;
   star();
 }
@@ -29,5 +30,5 @@ let x0 = null;
 $('.vis-img').addEventListener('touchstart', (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
 $('.vis-img').addEventListener('touchend', (e) => { const dx = x0 === null ? 0 : e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); });
 d.addEventListener('close', () => { o = null; img.removeAttribute('src'); });
-/** list: fotos · at: por cuál empezar · src, thumb(p): direcciones · marked(p), mark(p): candidata · use(p): elegirla de avatar. */
+/** list: fotos · at: por cuál empezar · src, thumb(p): direcciones · marked(p), mark(p): candidata · use(p): elegirla · useText(p), note(p): el texto de ese botón y lo que se dice de la foto. */
 export function view(opts) { o = opts; at = opts.at; paint(); d.showModal(); }
