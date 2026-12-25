@@ -64,6 +64,7 @@ const REMOTE = {
   'saih-ebro': saved('saih-ebro'),
   'saih-jucar': saved('saih-jucar'),
   'saih-cantabrico': saved('saih-cantabrico'),
+  'saih-tajo': saved('saih-tajo'),
 };
 async function remote(src, id, day, t0, t1, at, env) {
   if (!Object.hasOwn(REMOTE, src)) return null;

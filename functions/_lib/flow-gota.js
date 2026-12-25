@@ -41,23 +41,23 @@ export const GOTA = {
   // Tajo: código AR del SAIH; las que no tienen, el número de GOTA. Los códigos unidos con «-» son la suma de caudales de varios ríos que se juntan
   // justo antes del tramo (el rango del libro se dio para esa suma): solo hay valor si todas las estaciones dan lectura a la misma hora.
   'saih-tajo': {
-    AR03: { el: '01961577-4f62-7eee-ae34-7c86dd0b8895', roea: null, name: 'Trillo' }, // Tajo
     AR04: { el: '01961577-4f63-75a7-823a-87f04c51dde5', roea: null, name: 'La Ruidera' }, // Guadiela
-    AR06: { el: '01961577-4f8a-7a66-a08d-6d6629a0c7cd', roea: null, name: 'Miranda del Castañar' }, // Francia
-    AR16: { el: '01961577-4f73-7ce8-b7af-1fa74feb55a5', roea: null, name: 'Valdepeñas de la Sierra' }, // Jarama
-    AR21: { el: '01961577-4f78-7f9d-aaa8-a10c7566f4a4', roea: null, name: 'Navaluenga' }, // Alberche
+    AR06: { el: '01961577-4f8a-7a66-a08d-6d6629a0c7cd', roea: 3218, name: 'Miranda del Castañar' }, // Francia
+    AR16: { el: '01961577-4f73-7ce8-b7af-1fa74feb55a5', roea: 3153, name: 'Valdepeñas de la Sierra' }, // Jarama
+    AR21: { el: '01961577-4f78-7f9d-aaa8-a10c7566f4a4', roea: 3231, name: 'Navaluenga' }, // Alberche
     AR28: { el: '01961577-4f5f-7bb1-b8e7-10a387d93475', roea: null, name: 'La Iglesuela' }, // Tiétar
-    AR29: { el: '01961577-4e65-7bbb-887d-db94f4bd27e1', roea: null, name: 'Ramacastañas' }, // Tiétar, antes del Arenal
+    AR29: { el: '01961577-4e65-7bbb-887d-db94f4bd27e1', roea: 3161, name: 'Ramacastañas' }, // Tiétar, antes del Arenal
     AR34: { el: '01961577-4f88-7fc4-a566-9e5deaa2236b', roea: null, name: 'Arenas de San Pedro' }, // Arenal
-    AR35: { el: '01961577-4e86-7d99-ad67-6f44369b260e', roea: null, name: 'Garcibuey' }, // Alagón
+    AR35: { el: '01961577-4e86-7d99-ad67-6f44369b260e', roea: 3182, name: 'Garcibuey' }, // Alagón
     AR37: { el: '01961577-4f5b-7d90-bded-af2d6d2a6dcf', roea: null, name: 'Los Cotos' }, // Cuerpo de Hombre
-    AR42: { el: '01961577-4f91-7b56-a968-2e330c8473fd', roea: null, name: 'El Torno' }, // Jerte
-    AR50: { el: '01961577-4f9e-729f-b3b8-ab0a6c07ab5e', roea: null, name: 'Molino Buitrera' }, // Almonte
-    29067: { el: '01961577-4dbe-7f3f-bbc7-58e8323c3862', roea: null, name: 'El Paular' }, // Lozoya
-    29461: { el: '01961577-5026-75c1-aa9a-61e4d443d745', roea: null, name: 'Galisteo' }, // Alagón
-    30243: { el: '01961577-4e02-7ec0-897c-9d24d014dddf', roea: null, name: 'Matallana' }, // Jarama
-    30628: { el: '01961577-4dfd-7753-8075-3d73b2e7b2e5', roea: null, name: 'Priego' }, // Escabas
-    39159: { el: '01961577-4f59-7c10-b778-5cc820198643', roea: null, name: 'Pozo del Rey' }, // Tiétar
+    AR42: { el: '01961577-4f91-7b56-a968-2e330c8473fd', roea: 3146, name: 'El Torno' }, // Jerte
+    AR50: { el: '01961577-4f9e-729f-b3b8-ab0a6c07ab5e', roea: 3168, name: 'Molino Buitrera' }, // Almonte
+    29067: { el: '01961577-4dbe-7f3f-bbc7-58e8323c3862', roea: 3002, name: 'El Paular' }, // Lozoya
+    29461: { el: '01961577-5026-75c1-aa9a-61e4d443d745', roea: 3940, name: 'Galisteo' }, // Alagón
+    30243: { el: '01961577-4e02-7ec0-897c-9d24d014dddf', roea: 3049, name: 'Matallana' }, // Jarama
+    30628: { el: '01961577-4dfd-7753-8075-3d73b2e7b2e5', roea: 3045, name: 'Priego' }, // Escabas
+    31279: { el: '01961577-4dc2-7d31-84c6-949bc03c0e82', roea: 3005, name: 'Trillo' }, // Tajo, muy aguas abajo del Alto Tajo
+    39159: { el: '01961577-4f59-7c10-b778-5cc820198643', roea: 3502, name: 'Pozo del Rey' }, // Tiétar
     'AR29-AR34': { sum: ['AR29', 'AR34'], roea: null, name: 'Tiétar en Ramacastañas + Arenal' },
     'AR35-AR06-AR37': { sum: ['AR35', 'AR06', 'AR37'], roea: null, name: 'Alagón + Francia + Cuerpo de Hombre' },
   },
