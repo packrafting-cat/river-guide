@@ -148,9 +148,9 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121567909.kml"
   },
   "companions": [
-    "carlos-izquierdo"
+    "carlos-izquierdo",
+    "jules-galende"
   ],
-  "companionsOthers": 1,
   "repeats": 2,
   "auto": {
     "start": "gpx"

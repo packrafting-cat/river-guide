@@ -162,7 +162,11 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121577575.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121577575.kml"
   },
-  "companions": [],
+  "companions": [
+    "luis-mora",
+    "jules-galende",
+    "laia-vidal"
+  ],
   "countries": [
     "España",
     "Catalunya"

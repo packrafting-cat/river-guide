@@ -204,16 +204,21 @@
     "kml": "https://drive.google.com/uc?export=download&id=1mEIt_s0n0WtrAqMa-TVtQDfY_WygF9H9"
   },
   "companions": [
+    "holt",
+    "chris",
+    "bryan",
+    "ramon",
     "cesar-pasadas",
     "laia-vidal",
     "luis-mora",
     "jules-galende",
+    "david-fabregat",
     "vanessa-boldu",
     "edu-munoz",
     "oscar-perez",
     "sergi-tur"
   ],
-  "companionsOthers": 7,
+  "companionsOthers": 2,
   "auto": {
     "start": "gpx"
   },

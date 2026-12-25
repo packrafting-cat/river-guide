@@ -106,9 +106,9 @@
     "trailCode": "https://thetrailcode.com/rios/segre/del-puente-de-servicio-bajo-la-presa-de-alos-al-pont-del"
   },
   "companions": [
-    "vanessa-boldu"
+    "vanessa-boldu",
+    "david-fabregat"
   ],
-  "companionsOthers": 1,
   "points": [
     {
       "type": "weir",

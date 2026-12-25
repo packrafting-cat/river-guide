@@ -140,9 +140,9 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/101057610.kml"
   },
   "companions": [
-    "juan-mut"
+    "juan-mut",
+    "daniel-velilla"
   ],
-  "companionsOthers": 1,
   "repeats": 2,
   "points": [
     {

@@ -118,7 +118,9 @@
     "wwGuide": "https://whitewater.guide/regions/499102d2-8ac1-11e9-9aed-7b9b5525d41e/sections/72c8e524-8c6b-11e9-9835-a3224181178c",
     "trailCode": "https://thetrailcode.com/rios/dee/horseshoe-falls-a-llangollen-town-falls"
   },
-  "companions": [],
+  "companions": [
+    "mark-owen"
+  ],
   "repeats": 2,
   "countries": null,
   "track": {

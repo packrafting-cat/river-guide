@@ -298,9 +298,10 @@
   "companions": [
     "carlos-izquierdo",
     "virginie-simarro",
-    "angel-benedito"
+    "angel-benedito",
+    "david-fabregat"
   ],
-  "companionsOthers": 2,
+  "companionsOthers": 1,
   "points": [
     {
       "type": "bridge",

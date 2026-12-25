@@ -106,7 +106,9 @@
     "wwGuide": "https://whitewater.guide/regions/499102d2-8ac1-11e9-9aed-7b9b5525d41e/sections/70bc767e-8c6b-11e9-9835-73f1a21a0a58",
     "trailCode": "https://thetrailcode.com/rios/tryweryn/del-national-white-water-centre-a-bala"
   },
-  "companions": [],
+  "companions": [
+    "mark-owen"
+  ],
   "countries": null,
   "track": {
     "km": 6.66,

@@ -159,6 +159,7 @@
     "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/7f34ba32-9a63-11f1-9177-c3a3cd27e548"
   },
   "companions": [],
+  "companionsOthers": 1,
   "points": [
     {
       "type": "weir",

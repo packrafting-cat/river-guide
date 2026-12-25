@@ -93,8 +93,9 @@
     "gpx": "https://drive.google.com/uc?export=download&id=1NZH_3DbaJAiHDGEpeSW7Z5dRw-qdWA2Z",
     "kml": "https://drive.google.com/uc?export=download&id=1dWvzDs-e4PPQ4IJh74HZXrMokoafXPWA"
   },
-  "companions": [],
-  "companionsOthers": 1,
+  "companions": [
+    "david-fabregat"
+  ],
   "countries": null,
   "track": {
     "km": 3.72,

@@ -248,9 +248,10 @@
     "kml": "https://drive.google.com/uc?export=download&id=1H6WiGDD_NJ-lMb8-7L87kBvp0Yx88B4p"
   },
   "companions": [
-    "dirk-howing"
+    "dirk-howing",
+    "xavi",
+    "romeu"
   ],
-  "companionsOthers": 2,
   "repeats": 3,
   "auto": {},
   "points": [

@@ -119,6 +119,10 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/286475822.kml",
     "trailCode": "https://thetrailcode.com/rios/guadalquivir/del-puente-de-los-agustines-al-puente-de-ortega"
   },
+  "companions": [
+    "josemi-fortea",
+    "angel-benedito"
+  ],
   "points": [
     {
       "type": "water",

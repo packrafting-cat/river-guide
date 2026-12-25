@@ -1,10 +1,10 @@
 {
- "pages": 5028,
- "missing": 3544,
+ "pages": 5057,
+ "missing": 3567,
  "list": [
   {
    "t": "Menú",
-   "pages": 4271,
+   "pages": 4300,
    "langs": [
     "en",
     "ca",
@@ -267,6 +267,18 @@
    "example": "/rios/alagon/camping-francia-cabaloria/"
   },
   {
+   "t": "Luis Mora",
+   "pages": 77,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/luis-mora/"
+  },
+  {
    "t": "White Water South Alps",
    "pages": 77,
    "langs": [
@@ -289,18 +301,6 @@
     "pl"
    ],
    "example": "/rios/ayasse/cascate-serquere-hone-rm626/"
-  },
-  {
-   "t": "Luis Mora",
-   "pages": 75,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/luis-mora/"
   },
   {
    "t": "Rutas SUP en embalses y ríos",
@@ -328,7 +328,7 @@
   },
   {
    "t": "Jules Galende",
-   "pages": 57,
+   "pages": 60,
    "langs": [
     "en",
     "ca",
@@ -340,7 +340,7 @@
   },
   {
    "t": "Carlos Izquierdo",
-   "pages": 55,
+   "pages": 56,
    "langs": [
     "en",
     "ca",
@@ -363,6 +363,18 @@
    "example": "/caudales/"
   },
   {
+   "t": "Ángel Benedito",
+   "pages": 45,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/angel-benedito/"
+  },
+  {
    "t": "Fernando Alonso y Mario Calvo",
    "pages": 43,
    "langs": [
@@ -373,6 +385,18 @@
     "pl"
    ],
    "example": "/rios/alagon/camping-francia-cabaloria/"
+  },
+  {
+   "t": "David Fabregat",
+   "pages": 42,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/david-fabregat/"
   },
   {
    "t": "Miguel Ángel Hernandez",
@@ -387,8 +411,8 @@
    "example": "/companeros/miguel-angel-hernandez/"
   },
   {
-   "t": "Ángel Benedito",
-   "pages": 41,
+   "t": "Dirk Howing",
+   "pages": 40,
    "langs": [
     "en",
     "ca",
@@ -396,11 +420,11 @@
     "it",
     "pl"
    ],
-   "example": "/companeros/angel-benedito/"
+   "example": "/companeros/dirk-howing/"
   },
   {
    "t": "Vanessa Boldú",
-   "pages": 39,
+   "pages": 40,
    "langs": [
     "en",
     "ca",
@@ -409,6 +433,18 @@
     "pl"
    ],
    "example": "/companeros/vanessa-boldu/"
+  },
+  {
+   "t": "Chris Cuozzo",
+   "pages": 37,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/chris-cuozzo/"
   },
   {
    "t": "Standardstrecke",
@@ -423,30 +459,6 @@
    "example": "/rios/defereggenbach-schwarzach/"
   },
   {
-   "t": "Chris Cuozzo",
-   "pages": 36,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/chris-cuozzo/"
-  },
-  {
-   "t": "Dirk Howing",
-   "pages": 36,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/dirk-howing/"
-  },
-  {
    "t": "BH White Water",
    "pages": 35,
    "langs": [
@@ -457,6 +469,18 @@
     "pl"
    ],
    "example": "/rios/biostica/biostica/"
+  },
+  {
+   "t": "Borja Ramos",
+   "pages": 34,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/borja-ramos/"
   },
   {
    "t": "Iván Casanovas",
@@ -483,8 +507,8 @@
    "example": "/rios/adour/bassin-de-slalom-de-bagneres-de-b-bassin-de-slalom-de-tarbes-rm1399/"
   },
   {
-   "t": "Borja Ramos",
-   "pages": 33,
+   "t": "Fredy",
+   "pages": 31,
    "langs": [
     "en",
     "ca",
@@ -492,11 +516,11 @@
     "it",
     "pl"
    ],
-   "example": "/companeros/borja-ramos/"
+   "example": "/companeros/fredy/"
   },
   {
    "t": "Laia Vidal",
-   "pages": 30,
+   "pages": 31,
    "langs": [
     "en",
     "ca",
@@ -541,18 +565,6 @@
     "pl"
    ],
    "example": "/companeros/curro/"
-  },
-  {
-   "t": "Fredy",
-   "pages": 29,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/fredy/"
   },
   {
    "t": "Javi",
@@ -613,6 +625,18 @@
     "pl"
    ],
    "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
+  },
+  {
+   "t": "Javi de Alicante",
+   "pages": 25,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/javi-de-alicante/"
   },
   {
    "t": "Henri Denis",
@@ -711,6 +735,18 @@
    "example": "/rios/berlin/"
   },
   {
+   "t": "Lluís Carbó",
+   "pages": 19,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/lluis-carbo/"
+  },
+  {
    "t": "Rivermap · Upper",
    "pages": 19,
    "langs": [
@@ -723,6 +759,30 @@
    "example": "/rios/braan/"
   },
   {
+   "t": "Bryan",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/bryan/"
+  },
+  {
+   "t": "Chris",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/chris/"
+  },
+  {
    "t": "Edu Porras",
    "pages": 18,
    "langs": [
@@ -733,6 +793,30 @@
     "pl"
    ],
    "example": "/companeros/edu-porras/"
+  },
+  {
+   "t": "Holt",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/holt/"
+  },
+  {
+   "t": "Ramon",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/ramon/"
   },
   {
    "t": "RiverMaps: Colorado River in the Grand Canyon (8.ª ed.)",
@@ -793,6 +877,30 @@
     "pl"
    ],
    "example": "/rios/mar/ampolla-far-del-fangar-mejilloneras-badia/"
+  },
+  {
+   "t": "Nicolas Izquierdo",
+   "pages": 17,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/nicolas/"
+  },
+  {
+   "t": "Raquel Linares",
+   "pages": 17,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/raquel-linares/"
   },
   {
    "t": "Sam",
@@ -1035,18 +1143,6 @@
    "example": "/rios/inn/ardez-rm26/"
   },
   {
-   "t": "Nicolas Izquierdo",
-   "pages": 16,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/nicolas/"
-  },
-  {
    "t": "Alpes-Dauphiné, guide Caskaboulons",
    "pages": 16,
    "langs": [
@@ -1105,6 +1201,30 @@
     "pl"
    ],
    "example": "/rios/dochart/falls-of-dochart/"
+  },
+  {
+   "t": "Alvaro",
+   "pages": 15,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/alvaro/"
+  },
+  {
+   "t": "Josep Vilella",
+   "pages": 15,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/josep-vilella/"
   },
   {
    "t": "Miquel",
@@ -1179,6 +1299,18 @@
    "example": "/rios/drac/clasico-mekong-camping-rives-du-drac-a-pont-guinguette/"
   },
   {
+   "t": "Andoni",
+   "pages": 14,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/andoni/"
+  },
+  {
    "t": "Juan Mut",
    "pages": 14,
    "langs": [
@@ -1189,18 +1321,6 @@
     "pl"
    ],
    "example": "/companeros/juan-mut/"
-  },
-  {
-   "t": "Lluís Carbó",
-   "pages": 14,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/lluis-carbo/"
   },
   {
    "t": "Ebro › Segre › Cinca › Esera",
@@ -1275,7 +1395,7 @@
    "example": "/companeros/alex-carmona/"
   },
   {
-   "t": "Josep Vilella",
+   "t": "Migui",
    "pages": 13,
    "langs": [
     "en",
@@ -1284,7 +1404,7 @@
     "it",
     "pl"
    ],
-   "example": "/companeros/josep-vilella/"
+   "example": "/companeros/migui/"
   },
   {
    "t": "Standard",
@@ -1299,7 +1419,7 @@
    "example": "/paises/polonia/"
   },
   {
-   "t": "Migui",
+   "t": "Ester",
    "pages": 12,
    "langs": [
     "en",
@@ -1308,19 +1428,7 @@
     "it",
     "pl"
    ],
-   "example": "/companeros/migui/"
-  },
-  {
-   "t": "Raquel Linares",
-   "pages": 12,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/raquel-linares/"
+   "example": "/companeros/ester/"
   },
   {
    "t": "Ebro › Segre › Cinca",
@@ -1527,7 +1635,7 @@
    "example": "/rios/golo/bas-barchetta-casamozza-rm777/"
   },
   {
-   "t": "Ester",
+   "t": "Javi infantes",
    "pages": 11,
    "langs": [
     "en",
@@ -1536,7 +1644,19 @@
     "it",
     "pl"
    ],
-   "example": "/companeros/ester/"
+   "example": "/companeros/javi-infantes/"
+  },
+  {
+   "t": "Josemi Fortea",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/josemi-fortea/"
   },
   {
    "t": "Ebro › Segre",
@@ -1909,42 +2029,6 @@
     "pl"
    ],
    "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
-  },
-  {
-   "t": "Andoni",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/andoni/"
-  },
-  {
-   "t": "Javi infantes",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/javi-infantes/"
-  },
-  {
-   "t": "Josemi Fortea",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/josemi-fortea/"
   },
   {
    "t": "Nuria Izquierdo",
@@ -2559,6 +2643,18 @@
    "example": "/companeros/el-holandes-errante/"
   },
   {
+   "t": "Romeu",
+   "pages": 9,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/romeu/"
+  },
+  {
    "t": "Danubio › Sava › Drina › Tara",
    "pages": 9,
    "langs": [
@@ -2943,6 +3039,18 @@
    "example": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/"
   },
   {
+   "t": "Abel",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/abel/"
+  },
+  {
    "t": "Amit",
    "pages": 8,
    "langs": [
@@ -2965,6 +3073,18 @@
     "pl"
    ],
    "example": "/companeros/cristina-truchi/"
+  },
+  {
+   "t": "Eagle",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/eagle/"
   },
   {
    "t": "Grigori",
@@ -3015,6 +3135,18 @@
    "example": "/companeros/matau/"
   },
   {
+   "t": "Naina",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/naina/"
+  },
+  {
    "t": "Thomas",
    "pages": 8,
    "langs": [
@@ -3025,6 +3157,18 @@
     "pl"
    ],
    "example": "/companeros/thomas/"
+  },
+  {
+   "t": "Xavi",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/xavi/"
   },
   {
    "t": "Danubio › Sava › Drina › Piva",
@@ -3457,150 +3601,6 @@
     "pl"
    ],
    "example": "/rios/eyrieux/belsentes-le-nassier-rm4969/"
-  },
-  {
-   "t": "Intres - Saint Martin de Valamas",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/eyrieux/belsentes-le-nassier-rm4969/"
-  },
-  {
-   "t": "Saint-Martin-de-Valamas – Le Cheylard",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/eyrieux/belsentes-le-nassier-rm4969/"
-  },
-  {
-   "t": "Le Nassier - Saint-Sauveur-de-Montagut",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/eyrieux/belsentes-le-nassier-rm4969/"
-  },
-  {
-   "t": "Le Moulinon - Les Ollières sur Eyrieux",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/eyrieux/belsentes-le-nassier-rm4969/"
-  },
-  {
-   "t": "Les Ollières sur Eyrieux - Pimpie",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/eyrieux/belsentes-le-nassier-rm4969/"
-  },
-  {
-   "t": "Pimpie - St Laurent du Pape",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/eyrieux/belsentes-le-nassier-rm4969/"
-  },
-  {
-   "t": "Isarco/Eisack",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/isarco-eisack/campo-trens-freienfeld-mezzaselva-mittewald-rm686/"
-  },
-  {
-   "t": "Durchbruchsschlucht (Bobojach - Gries)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/isel/durchbruchsschlucht-bobojach-gries-rm671/"
-  },
-  {
-   "t": "Hintere Isel",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/isel/durchbruchsschlucht-bobojach-gries-rm671/"
-  },
-  {
-   "t": "Virgenschlucht",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/isel/durchbruchsschlucht-bobojach-gries-rm671/"
-  },
-  {
-   "t": "PreKaterakt",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/isel/durchbruchsschlucht-bobojach-gries-rm671/"
-  },
-  {
-   "t": "Iselkatarakt",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/isel/durchbruchsschlucht-bobojach-gries-rm671/"
   }
  ]
 }

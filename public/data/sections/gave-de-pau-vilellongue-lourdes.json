@@ -156,7 +156,9 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/197381932.kml",
     "trailCode": "https://thetrailcode.com/rios/gave-de-pau/villelongue-a-lourdes"
   },
-  "companions": [],
+  "companions": [
+    "angel-benedito"
+  ],
   "points": [
     {
       "type": "info",

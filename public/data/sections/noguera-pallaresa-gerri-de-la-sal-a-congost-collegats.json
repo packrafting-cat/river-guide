@@ -173,8 +173,10 @@
     "daniel-velilla",
     "raul-colom",
     "carlos-izquierdo",
+    "david-fabregat",
     "laia-vidal",
     "renzo",
+    "david-casalprim",
     "cesar-uso",
     "manuel-barrachina",
     "ivan-casanovas",
@@ -264,7 +266,10 @@
       "track": true,
       "gps": true,
       "loop": false,
-      "days": [],
+      "days": [
+        "2025-08-06",
+        "2026-09-15"
+      ],
       "drop": 52,
       "grad": 5.8,
       "links": {
@@ -293,7 +298,9 @@
       "track": true,
       "gps": false,
       "loop": false,
-      "days": [],
+      "days": [
+        "2026-09-25"
+      ],
       "drop": null,
       "grad": null,
       "links": {
@@ -319,7 +326,9 @@
       "track": true,
       "gps": false,
       "loop": false,
-      "days": [],
+      "days": [
+        "2026-09-26"
+      ],
       "drop": null,
       "grad": null,
       "links": {

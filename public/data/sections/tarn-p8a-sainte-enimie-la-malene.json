@@ -332,6 +332,10 @@
     "kml": "https://drive.google.com/uc?export=download&id=1WmVH6fkGaOP4jlkik3dbCE-Rf3BNLDkF",
     "trailCode": "https://thetrailcode.com/rios/tarn/sainte-enimie-a-la-malene"
   },
+  "companions": [
+    "raquel-linares",
+    "dirk-howing"
+  ],
   "points": [
     {
       "type": "rapid",

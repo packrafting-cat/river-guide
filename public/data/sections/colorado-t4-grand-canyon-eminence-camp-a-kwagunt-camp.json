@@ -252,16 +252,21 @@
     "trailCode": "https://thetrailcode.com/rios/colorado/eminence-camp-a-kwagunt-camp"
   },
   "companions": [
+    "holt",
+    "chris",
+    "bryan",
+    "ramon",
     "cesar-pasadas",
     "laia-vidal",
     "luis-mora",
     "jules-galende",
+    "david-fabregat",
     "vanessa-boldu",
     "edu-munoz",
     "oscar-perez",
     "sergi-tur"
   ],
-  "companionsOthers": 7,
+  "companionsOthers": 2,
   "points": [
     {
       "type": "camp",

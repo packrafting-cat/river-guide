@@ -169,7 +169,11 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/192135007.kml",
     "trailCode": "https://thetrailcode.com/rios/ebro/garcia-a-benifallet"
   },
-  "companions": [],
+  "companions": [
+    "david-fabregat",
+    "cesar-uso",
+    "vanessa-boldu"
+  ],
   "points": [
     {
       "type": "info",

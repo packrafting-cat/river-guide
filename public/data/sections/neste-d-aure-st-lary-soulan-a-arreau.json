@@ -253,7 +253,9 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/197217874.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/197217874.kml"
   },
-  "companions": [],
+  "companions": [
+    "angel-benedito"
+  ],
   "auto": {
     "end": "gpx"
   },

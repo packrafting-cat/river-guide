@@ -117,9 +117,10 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182495557.kml"
   },
   "companions": [
-    "juan-mut"
+    "juan-mut",
+    "xavi",
+    "romeu"
   ],
-  "companionsOthers": 2,
   "points": [
     {
       "type": "info",

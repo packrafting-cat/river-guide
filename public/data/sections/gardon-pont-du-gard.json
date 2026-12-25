@@ -138,8 +138,9 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182869709.kml",
     "trailCode": "https://thetrailcode.com/rios/gardon/la-playa-de-collias-al-pont-du-gard"
   },
-  "companions": [],
-  "companionsOthers": 1,
+  "companions": [
+    "bego"
+  ],
   "points": [
     {
       "type": "bridge",

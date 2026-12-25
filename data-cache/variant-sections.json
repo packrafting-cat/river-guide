@@ -1074,7 +1074,9 @@
       "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/286732637.kml",
       "trailCode": "https://thetrailcode.com/rios/noguera-pallaresa/del-camping-de-llavorsi-al-campo-de-regatas-de-sort"
     },
-    "companions": [],
+    "companions": [
+      "cathy-o-dowd"
+    ],
     "repeats": 2,
     "variantOfId": "noguera-pallaresa-clasico-de-llavorsi-a-sort",
     "auto": {
@@ -1522,8 +1524,10 @@
       "daniel-velilla",
       "raul-colom",
       "carlos-izquierdo",
+      "david-fabregat",
       "laia-vidal",
       "renzo",
+      "david-casalprim",
       "cesar-uso",
       "manuel-barrachina",
       "ivan-casanovas",
@@ -1536,7 +1540,7 @@
       "diego-carmona",
       "jean-couderc"
     ],
-    "companionsOthers": 5,
+    "companionsOthers": 3,
     "variantOfId": "noguera-pallaresa-gerri-de-la-sal-a-congost-collegats",
     "countries": [
       "España",
