@@ -125,9 +125,9 @@
     "trailCode": "https://thetrailcode.com/rios/cinca/monzon-a-albalate-de-cinca"
   },
   "companions": [
-    "dirk-howing",
-    "nicolas"
+    "dirk-howing"
   ],
+  "companionsOthers": 1,
   "points": [
     {
       "type": "bridge",

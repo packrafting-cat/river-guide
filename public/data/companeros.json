@@ -399,23 +399,6 @@
     ]
   },
   {
-    "id": "nicolas",
-    "name": "Nicolas",
-    "avatar": null,
-    "descents": 20,
-    "days": 16,
-    "first": "2024-03-28",
-    "last": "2026-04-25",
-    "rivers": 9,
-    "km": 453,
-    "countries": [
-      "Marruecos",
-      "Montenegro",
-      "Finlandia",
-      "España"
-    ]
-  },
-  {
     "id": "sam",
     "name": "Sam",
     "avatar": null,
@@ -429,6 +412,22 @@
       "España",
       "Catalunya",
       "Francia"
+    ]
+  },
+  {
+    "id": "nicolas",
+    "name": "Nicolas",
+    "avatar": null,
+    "descents": 17,
+    "days": 14,
+    "first": "2024-03-28",
+    "last": "2025-07-18",
+    "rivers": 7,
+    "km": 413,
+    "countries": [
+      "Marruecos",
+      "Montenegro",
+      "Finlandia"
     ]
   },
   {

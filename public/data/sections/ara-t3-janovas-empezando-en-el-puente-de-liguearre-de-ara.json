@@ -127,12 +127,12 @@
   "companions": [
     "josep-vilella",
     "dirk-howing",
-    "nicolas",
     "angel-benedito",
     "josemi-fortea",
     "virginie-simarro",
     "vanessa-boldu"
   ],
+  "companionsOthers": 1,
   "points": [
     {
       "type": "bridge",
