@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { limits, mountFlow, spread } from '../public/js/flow-live.js';
 import { uuidFetch } from '../functions/_lib/flow-rivermap.js';
+import { redFetch } from '../functions/_lib/flow-rivermap-red.js';
 
 test('topes del rango, de abajo arriba; con un solo ideal, un solo rótulo', () => {
   assert.deepEqual(limits({ min: 6, gmin: 28, gmax: 125, max: 200 }), [[6, 'low', 'mín. '], [28, 'good', ''], [125, 'good', ''], [200, 'vhigh', 'máx. ']]);
@@ -51,5 +52,18 @@ test('RiverMap: la primera vez pide 3 días en trozos de 6 h; si falla uno antig
     assert.equal(asked.length, 12); assert.ok(points.length >= 11);
     asked.length = 0; await uuidFetch(id, Date.now() - 36e5, env, 72); assert.equal(asked.length, 1, 'después, solo lo que falta');
     asked.length = 0; await uuidFetch(id, null, env); assert.equal(asked.length, 2, 'el Ebro sigue con 12 h');
+  } finally { globalThis.fetch = old; }
+});
+
+test('RiverMap: dos fichas nuevas seguidas no agotan el límite de la clave', async () => {
+  const old = globalThis.fetch; let asked = 0, turn = 0;
+  globalThis.fetch = async () => { asked++; return { ok: true, status: 200, json: async () => ({ readings: { m3s: [] } }) }; };
+  const DB = { prepare: () => ({ bind: (k, now, limit) => ({ first: async () => (turn < limit ? ((turn = Number(now)), { k }) : null) }) }) };
+  const env = { RIVERMAP_API_KEY: '00000000-0000-0000-0000-000000000000', DB }, id = 'c22f7b73-a0e0-53f4-a302-7b8151102cbe';
+  try {
+    await redFetch(id, null, env); assert.equal(asked, 12);
+    asked = 0; await redFetch(id, null, env); assert.equal(asked, 2, 'sin turno, 12 h');
+    turn = 0; asked = 0; await redFetch(id, Date.now() - 36e5, env); assert.equal(asked, 1); assert.equal(turn, 0, 'una lectura normal no gasta el turno');
+    asked = 0; await redFetch(id, null, { ...env, DB: null }); assert.equal(asked, 2, 'sin base de datos');
   } finally { globalThis.fetch = old; }
 });
