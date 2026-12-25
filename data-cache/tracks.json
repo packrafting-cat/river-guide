@@ -3132,8 +3132,8 @@
   "key": "6f1ba070a469",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 3,
-  "at": "2026-12-24T17:54:10.537Z"
+  "tries": 4,
+  "at": "2026-12-25T09:17:34.388Z"
  },
  "melloul-puente-de-hierro-catedral": {
   "key": "6f9530309c18",
@@ -3728,8 +3728,8 @@
   "key": "ca18ee2451db",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 3,
-  "at": "2026-12-24T22:02:28.630Z"
+  "tries": 4,
+  "at": "2026-12-25T09:17:40.517Z"
  },
  "paxilha-medio-puente-de-la-carretera-pista": {
   "key": "ddeb719e4871",
@@ -4408,8 +4408,8 @@
   "key": "0c9ea7a2136e",
   "status": "fail",
   "error": "el cauce no lleva el nombre de ese río en OpenStreetMap",
-  "tries": 4,
-  "at": "2026-12-24T07:36:03.551Z"
+  "tries": 5,
+  "at": "2026-12-25T09:17:28.259Z"
  },
  "sor-t1-ambosores": {
   "key": "937aace078dc",
