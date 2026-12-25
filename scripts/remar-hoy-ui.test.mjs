@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 test('interfaz: buscador, ubicación GPS, permiso denegado, historial y filtros',async()=>{
  const nodes=new Map();
  const get=id=>{if(!nodes.has(id))nodes.set(id,{textContent:'',innerHTML:'',value:({radius:'100',grade:'3',mode:'explore'})[id]||'',handlers:{},addEventListener(e,fn){this.handlers[e]=fn;}});return nodes.get(id);};
- get('map-show-other').checked=true;
+ get('map-ideal-only').checked=false;
  const store=new Map([['rg-me','ana'],['rg-settings', JSON.stringify({maxGrade:3})],['rg-cid',JSON.stringify('demo-navegador-123456')]]);
  globalThis.localStorage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
  globalThis.document={getElementById:get,querySelectorAll:()=>[],dispatchEvent(){},hidden:false};
@@ -12,7 +12,7 @@ test('interfaz: buscador, ubicación GPS, permiso denegado, historial y filtros'
  const L={map:id=>({setView(){return this},on(){},invalidateSize(){},fitBounds(bounds){if(id==='result-map')fits.push(bounds.radius)}}),tileLayer:layer,layerGroup(){return {items:drawn,addTo(){return this},clearLayers(){drawn.length=0}}},circle(p,o){circleRadius=o.radius;return layer()},circleMarker:layer,divIcon:o=>o,marker(p,o){return Object.assign(layer(),{o,p})}};
  globalThis.L=L;
  globalThis.window={matchMedia:()=>({matches:false}),L};
- globalThis.location={pathname:'/remar-hoy/',hash:'',origin:'https://example.test'};
+ globalThis.location={pathname:'/donde-remar-hoy/',hash:'',origin:'https://example.test'};
  let denied=false;
  Object.defineProperty(globalThis.navigator,'geolocation',{configurable:true,value:{getCurrentPosition(ok,fail){if(denied)fail();else ok({coords:{latitude:40.8,longitude:.5}});}}});
  const point=[40.8,.5],sec=(id,r)=>({id,r,s:'Tramo',p:point,t:'river',g:'II',g1:2});
@@ -45,11 +45,12 @@ test('interfaz: buscador, ubicación GPS, permiso denegado, historial y filtros'
   assert.doesNotMatch(get('results').innerHTML,/>Sin foto del tramo</);
   assert.match(get('others').innerHTML,/O1/);
   assert.equal(drawn.length,3); assert.ok(drawn.some(m=>m.o.icon.html.includes('rh-map-other')));
-  get('map-show-other').checked=false;get('map-show-other').handlers.change();
+  get('map-ideal-only').checked=true;get('map-ideal-only').handlers.change();
   assert.equal(drawn.length,2);assert.ok(drawn.every(m=>!m.o.icon.html.includes('rh-map-other')));
-  get('map-show-other').checked=true;get('map-show-other').handlers.change();
+  get('map-ideal-only').checked=false;get('map-ideal-only').handlers.change();
   assert.equal(drawn.length,3);
   assert.equal(fits.at(-1),100000);
+  const priorFits=fits.length;get('map-reset').handlers.click();assert.equal(fits.length,priorFits+1);assert.equal(get('map-ideal-only').checked,false);
   get('radius').value='50';get('radius').handlers.change();
   assert.equal(drawn.length,2);assert.equal(fits.at(-1),50000);
   get('radius').value='100';get('radius').handlers.change();

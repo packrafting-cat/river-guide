@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Dónde puedo remar hoy? · The River Guide</title>
+<link rel="canonical" href="https://kayak-whitewater-river-guide.packrafting.cat/donde-remar-hoy/">
+<meta property="og:url" content="https://kayak-whitewater-river-guide.packrafting.cat/donde-remar-hoy/">
+<meta name="description" content="Encuentra tramos de río cercanos y consulta los caudales actuales y su dificultad.">
+<meta property="og:title" content="¿Dónde puedo remar hoy? · The River Guide"><meta property="og:description" content="Encuentra y comparte tramos cercanos con caudales recientes."><meta property="og:image" content="https://kayak-whitewater-river-guide.packrafting.cat/img/og-default.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/css/app.css"><link rel="stylesheet" href="/css/guia.css"><link rel="stylesheet" href="/vendor/leaflet/leaflet.css"><link rel="stylesheet" href="/css/flow.css"><link rel="stylesheet" href="/css/remar-hoy.css">
+<script>try{var t=(JSON.parse(localStorage.getItem('rg-settings')||'{}').theme)||'light';if(t==='auto')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="page-guide rh-page">
+<header class="rh-header"><a href="/guia/"><b>The River Guide</b> <small>by Packrafting.cat</small></a><nav aria-label="Principal"><a href="/">Mapa</a> <a href="/mi/">Mi guía</a></nav></header>
+<main class="wrap rh-main">
+<div class="rh-heading">
+<div><h1>¿Dónde puedo remar hoy?</h1><p class="rh-intro">Descubre tramos cercanos con lecturas en rango ideal, según tu nivel y tus descensos.</p></div>
+<button class="btn rh-share-button" id="share-toggle" type="button" aria-expanded="false" aria-controls="share-panel" disabled>↗ Compartir búsqueda</button>
+</div>
+<section id="share-panel" class="rh-share-panel" aria-label="Compartir búsqueda" hidden>
+<div class="rh-share-head"><div><h2>Compartir búsqueda</h2><p class="rh-muted">El enlace comparte la zona aproximada (redondeada a 0,01°) y los filtros, no tu perfil ni tu historial. Las condiciones se volverán a calcular al abrirlo.</p></div><button class="btn" type="button" id="share-close" aria-label="Cerrar compartir">Cerrar</button></div>
+<label for="share-url">Enlace a la búsqueda</label><div class="rh-share-input"><input id="share-url" readonly><button class="btn" id="copy-url" type="button">Copiar enlace</button></div>
+<label for="share-message">Mensaje propuesto (primeras 5 opciones de la consulta)</label><textarea id="share-message" rows="7"></textarea>
+<div class="rh-share-actions"><button class="btn primary" id="native-share" type="button" hidden>Compartir…</button><a class="btn rh-wa" id="share-wa" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="btn" id="share-wa-web" target="_blank" rel="noopener noreferrer">WhatsApp Web</a><a class="btn" id="share-tg" target="_blank" rel="noopener noreferrer">Telegram</a><a class="btn" id="share-fb" target="_blank" rel="noopener noreferrer">Facebook</a><button type="button" class="btn" id="copy-message">Copiar mensaje</button></div>
+<p id="share-status" class="rh-muted" role="status"></p>
+</section>
+<div class="rh-layout">
+<section class="rh-panel" aria-label="Ubicación y preferencias">
+<h2>¿Desde dónde sales?</h2>
+<button class="btn primary rh-gps" id="gps" type="button">📍 Usar mi ubicación</button>
+<form id="search"><label for="place">Población o coordenadas</label><div class="rh-search"><input id="place" type="search" placeholder="Tortosa, Sort, Santiago…" maxlength="160" required><button class="btn" type="submit">Buscar</button></div></form>
+<p class="rh-muted">O toca el mapa. La posición GPS no se guarda. La búsqueda por nombre consulta OpenStreetMap.</p>
+<div id="map-hoy" aria-label="Mapa para seleccionar ubicación"></div>
+<p id="location" role="status">Selecciona un punto de partida.</p>
+<div class="rh-divider"></div>
+<h2>Preferencias</h2>
+<label for="radius">Radio (distancia en línea recta)</label><div class="rh-radius-controls"><input type="range" id="radius-slider" min="1" max="500" step="1" value="100" aria-label="Radio de búsqueda en kilómetros"><div class="rh-radius-number"><input type="number" id="radius" min="1" max="5000" step="1" value="100" inputmode="numeric" aria-label="Radio exacto en kilómetros"><span>km</span></div></div><p class="rh-muted rh-radius-note">Desliza la barra o escribe entre 1 y 5.000 km.</p>
+<fieldset class="rh-choices" id="grade"><legend>¿Qué dificultad te apetece?</legend>
+<p class="rh-muted rh-choice-hint">Elige la dificultad máxima adecuada para todo el grupo.</p>
+<label class="rh-choice" for="grade-1"><input type="radio" name="grade" id="grade-1" value="1"><span class="rh-choice-icon" aria-hidden="true">🌿</span><span class="rh-choice-copy"><strong>Paseo y paisaje</strong><small>Hasta grado I</small></span></label>
+<label class="rh-choice" for="grade-2"><input type="radio" name="grade" id="grade-2" value="2" checked><span class="rh-choice-icon" aria-hidden="true">😎</span><span class="rh-choice-copy"><strong>Hoy estoy de tranquis</strong><small>Hasta grado II</small></span></label>
+<label class="rh-choice" for="grade-3"><input type="radio" name="grade" id="grade-3" value="3"><span class="rh-choice-icon" aria-hidden="true">🌊</span><span class="rh-choice-copy"><strong>¡Un poco de acción!</strong><small>Hasta grado III</small></span></label>
+<label class="rh-choice" for="grade-4"><input type="radio" name="grade" id="grade-4" value="4"><span class="rh-choice-icon" aria-hidden="true">🌶️</span><span class="rh-choice-copy"><strong>¡Me apetece algo spicy!</strong><small>Hasta grado IV</small></span></label>
+<label class="rh-choice" for="grade-5"><input type="radio" name="grade" id="grade-5" value="5"><span class="rh-choice-icon" aria-hidden="true">🔥</span><span class="rh-choice-copy"><strong>Hoy remamos con pros</strong><small>Hasta grado V · nivel experto</small></span></label>
+</fieldset>
+<fieldset class="rh-choices" id="mode"><legend>¿Qué plan llevas hoy?</legend>
+<label class="rh-choice" for="mode-explore"><input type="radio" name="mode" id="mode-explore" value="explore" checked><span class="rh-choice-icon" aria-hidden="true">🧭</span><span class="rh-choice-copy"><strong>Hoy estoy en modo explorador</strong><small>Priorizar tramos no remados</small></span></label>
+<label class="rh-choice" for="mode-familiar"><input type="radio" name="mode" id="mode-familiar" value="familiar"><span class="rh-choice-icon" aria-hidden="true">❤️</span><span class="rh-choice-copy"><strong>Prefiero mi zona de confort</strong><small>Priorizar tramos conocidos</small></span></label>
+<label class="rh-choice" for="mode-neutral"><input type="radio" name="mode" id="mode-neutral" value="neutral"><span class="rh-choice-icon" aria-hidden="true">🎲</span><span class="rh-choice-copy"><strong>¡Sorpréndeme!</strong><small>Cualquier opción</small></span></label>
+</fieldset>
+<p id="personal" class="rh-muted"><a href="/mi/#yo">Configura tu perfil en Mi guía</a> para personalizar por historial.</p>
+<button type="button" class="btn rh-refresh" id="refresh">Actualizar caudales</button>
+</section>
+<section class="rh-results" aria-label="Resultados">
+<div class="rh-notice"><b>El caudal no garantiza que un tramo sea navegable.</b> Comprueba peligros, meteorología, desembalses, normativa y condiciones locales; elige una dificultad adecuada a todo el grupo.</div>
+<div class="rh-result-head"><div><h2 id="result-heading">Opciones en rango ideal</h2><p id="status" role="status" aria-live="polite">Buscando datos de la guía…</p></div></div>
+<section class="rh-map-panel" id="result-map-panel" aria-label="Mapa de propuestas" hidden>
+<div class="rh-map-heading"><h3>Mapa de propuestas</h3><button class="btn" id="map-reset" type="button">Ver radio completo</button></div>
+<div class="rh-map-options"><label for="map-ideal-only"><input type="checkbox" id="map-ideal-only"> Mostrar solo los ideales <span id="map-ideal-count"></span></label><span id="map-visible-count" class="rh-muted" role="status"></span></div>
+<div id="result-map" aria-label="Mapa con los embarques de los tramos visibles en la búsqueda"></div>
+<div class="rh-map-legend"><span><i class="rh-origin-dot"></i> Punto de partida</span><span><i class="rh-result-dot">1</i> Opción en rango ideal</span><span><i class="rh-result-dot rh-map-other">O1</i> Otro tramo · consultar condiciones</span><span><i class="rh-map-radius"></i> Radio de búsqueda</span></div>
+</section>
+<div id="results"></div>
+<details id="other" open hidden><summary id="other-title">Otros tramos cercanos · consultar condiciones</summary><div id="others"></div></details>
+</section></div>
+<p class="rh-muted rh-credit">Datos de la guía: Packrafting.cat y <a href="https://rivermap.org/">RiverMap</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>). Cartografía © OpenStreetMap.</p>
+</main><script src="/vendor/leaflet/leaflet.js"></script><script type="module" src="/js/remar-hoy.js"></script>
+</body></html>
