@@ -66,6 +66,8 @@ a { color: var(--accent-ink); }
 .acct-menu { position: absolute; right: 0; top: calc(100% + 8px); display: flex; flex-direction: column; width: max-content; min-width: 280px; max-width: min(320px, calc(100vw - 24px)); padding: 6px; border-radius: 12px; background: #fff; color: #0f1f2a; box-shadow: var(--shadow); }
 .acct-menu[hidden] { display: none; }
 .acct-menu { max-height: calc(100dvh - 72px); overflow-y: auto; }
+/* En el móvil el botón del menú queda a su derecha: de lado a lado, para que no se salga por la izquierda */
+@media (max-width: 480px) { .acct-menu { position: fixed; left: 12px; right: 12px; top: calc(var(--top) + env(safe-area-inset-top) + 4px); width: auto; max-width: none; } }
 .acct-two { display: grid; grid-template-columns: 1fr 1fr; }
 .acct-more-links { margin: 4px 0; padding: 4px 0; border-block: 1px solid var(--line); } .acct-menu .acct-more-links a { min-height: 40px; font-size: 14px; color: var(--muted, #52656f); }
 .acct-menu .acct-two:first-of-type a { font-weight: 600; } .acct-menu a[aria-current] { text-decoration: underline; text-underline-offset: 3px; }

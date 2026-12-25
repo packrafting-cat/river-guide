@@ -119,7 +119,7 @@ const openHow = (e) => walk(e, 'openWelcome'), openTour = (e) => walk(e, 'openTo
 function walk(e, which) {
   if (e.ctrlKey || e.metaKey || e.shiftKey) return;
   e.preventDefault(); shut(true);
-  import('./bienvenida.js?v=6').then((m) => m[which]());
+  import('./bienvenida.js?v=7').then((m) => m[which]());
 }
 
 async function logout(b) {
@@ -133,20 +133,12 @@ async function logout(b) {
   if (onMine) location.reload(); else box.querySelector('button').focus();
 }
 
-function paint() {
-  write(local, LETTERS, name ? initials(name) : null);
-  bar.classList.remove('acct-open');
-  if (!name) {
-    const old = box.querySelector('.acct-in'), b = old || el('button', 'acct-in', 'Entrar'); b.type = 'button'; b.setAttribute('aria-haspopup', 'dialog');
-    b.onclick = () => { closeNav(); signDialog(); };
-    if (!old) box.replaceChildren(b);
-    return;
-  }
-  const b = el('button', 'acct-me'), menu = el('div', 'acct-menu'), who = el('p', 'acct-who');
-  b.type = 'button'; b.title = 'Tu cuenta'; b.setAttribute('aria-label', 'Tu cuenta'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'acct-menu');
-  b.append(face());
+/** El menú de la cuenta, cerrado. Sin sesión solo lo enseña la visita virtual, como muestra. */
+let touring = false;
+function accountMenu() {
+  const menu = el('div', 'acct-menu'), who = el('p', 'acct-who');
   menu.id = 'acct-menu'; menu.hidden = true;
-  const n = el('b', '', name); n.translate = false; who.append(el('span', '', 'Has entrado como'), ' ', n);
+  if (name) { const n = el('b', '', name); n.translate = false; who.append(el('span', '', 'Has entrado como'), ' ', n); } else who.textContent = 'Así es el menú cuando entras';
   const link = (text, href, cls) => { const a = el('a', cls, text); a.href = window.rgPath?.(href) || href; if (location.pathname === a.pathname) a.setAttribute('aria-current', 'page'); return a; };
   const mine = el('div', 'acct-two'), more = el('div', 'acct-two acct-more-links');
   mine.append(...[['Mi guía', '/mi/', ICONS.guide], ['Ajustes', '/ajustes/', ICONS.cog]].map(([t, h, d]) => { const x = link(t, h); x.prepend(icon(d)); x.style.gap = '8px'; return x; }));
@@ -160,13 +152,30 @@ function paint() {
   how.append(...[['Guía de inicio', '/?bienvenida=1', openHow], ['Visita virtual', '/?tour=1', openTour]].map(([t, h, fn]) => { const x = link(t, h); x.removeAttribute('aria-current'); x.onclick = fn; return x; }));
   menu.append(who, mine, more, push, how);
   if (staff) { const a = el('a', 'acct-admin', 'Administrar'); a.href = '/admin/'; menu.append(a); }
-  menu.append(out, msg);
+  if (name) menu.append(out, msg);
+  return menu;
+}
+
+function paint() {
+  write(local, LETTERS, name ? initials(name) : null);
+  bar.classList.remove('acct-open');
+  if (!name) {
+    const old = box.querySelector('.acct-in'), b = old || el('button', 'acct-in', 'Entrar'); b.type = 'button'; b.setAttribute('aria-haspopup', 'dialog');
+    b.onclick = () => { closeNav(); signDialog(); };
+    if (!old || box.children.length > 1) box.replaceChildren(b);
+    if (touring) { const m = accountMenu(); m.hidden = false; box.append(m); bar.classList.add('acct-open'); }
+    return;
+  }
+  const b = el('button', 'acct-me'), menu = accountMenu();
+  b.type = 'button'; b.title = 'Tu cuenta'; b.setAttribute('aria-label', 'Tu cuenta'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'acct-menu');
+  b.append(face());
   b.onclick = () => {
     const open = menu.hidden;
     if (open) closeNav();
     menu.hidden = !open; b.setAttribute('aria-expanded', String(open)); bar.classList.toggle('acct-open', open);
   };
   box.replaceChildren(b, menu);
+  if (touring) b.click();
 }
 const closeNav = () => { if (bar.classList.contains('nav-open')) bar.querySelector('.nav-toggle').click(); };
 
@@ -210,6 +219,8 @@ export function initHeader() {
   toggle.addEventListener('click', () => shut());
   document.addEventListener('click', (e) => { if (!box.contains(e.target)) shut(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(true); });
+  // La visita virtual enseña este menú abierto (visita.js).
+  document.addEventListener('rg:visita-cuenta', (e) => { touring = e.detail; shut(); paint(); });
   // Otra ficha elegida en «Mi guía»: puede cambiar la foto.
   document.addEventListener('rg:me', () => paint());
   // Con cuenta, lo guardado en ella se pone al día sin esperar a preguntar por la sesión.

@@ -42,7 +42,13 @@ test('acaba felicitando, sin señalar nada, con la escena de «¡Gracias!» y lo
   assert.ok(SCENE.includes('gx-trip') && DROPS.includes('gx-drops') && css.includes('@keyframes gx-drop') && css.includes('prefers-reduced-motion'));
   assert.ok(read('public/mi/index.html').includes('/css/escena.css'), '/mi/ también la usa');
 });
+test('antes del final: la cuenta con su menú abierto, el blog y la web de la asociación', () => {
+  const [cuenta, blog, web] = STEPS.slice(-4, -1), page = read('public/proponer/index.html'), head = read('public/js/cabecera.js');
+  assert.ok(cuenta.open === 'cuenta' && cuenta.show.includes('.acct-menu') && head.includes("'rg:visita-cuenta'") && read('public/js/visita.js').includes("'rg:visita-cuenta'"));
+  assert.equal(blog.out[1], 'https://blog.packrafting.cat'); assert.equal(web.out[1], 'https://packrafting.cat');
+  assert.ok(page.includes(`<a href="${blog.out[1]}"`) && page.includes('class="brand-pc"') && page.includes('nav-pc"'), 'los enlaces siguen en la cabecera');
+});
 test('los textos están en todos los idiomas', () => {
   const extra = ['Visita virtual', 'Empezar la visita virtual', 'Volver al mapa', 'Saltar', 'Cerrar', 'Atrás', 'Siguiente', '🛶 Hazte socio', '☕ Invítanos a un café'];
-  for (const l of ['en', 'ca', 'fr', 'it', 'pl']) { const d = JSON.parse(read(`public/i18n/${l}.json`)); for (const t of [...extra, ...STEPS.flatMap((s) => [s.title, s.text])]) assert.ok(d[t] || ui3.some((r) => r[0] === t && r[['en', 'ca', 'fr', 'it', 'pl'].indexOf(l) + 1]), `${l}: ${t}`); }
+  for (const l of ['en', 'ca', 'fr', 'it', 'pl']) { const d = JSON.parse(read(`public/i18n/${l}.json`)); for (const t of [...extra, 'Así es el menú cuando entras', ...STEPS.flatMap((s) => [s.title, s.text, ...(s.out ? [s.out[0]] : [])]).filter((t) => t !== 'Packrafting.cat')]) assert.ok(d[t] || ui3.some((r) => r[0] === t && r[['en', 'ca', 'fr', 'it', 'pl'].indexOf(l) + 1]), `${l}: ${t}`); }
 });

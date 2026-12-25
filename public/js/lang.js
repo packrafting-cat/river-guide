@@ -4,8 +4,8 @@ import './menu.js';
 import './portada.js?v=1';
 import './origen.js?v=1'; // cuenta la visita y de dónde viene
 import { initMensajes } from './mensajes.js?v=5';
-import { initHeader } from './cabecera.js?v=5';
-import { initWelcome, openWelcome } from './bienvenida.js?v=6';
+import { initHeader } from './cabecera.js?v=6';
+import { initWelcome, openWelcome } from './bienvenida.js?v=7';
 // La dirección con la que se abrió la página: el mapa reescribe la suya y quitaría ?bienvenida=1.
 const opened = new URL(performance.getEntriesByType('navigation')[0]?.name || location.href);
 
