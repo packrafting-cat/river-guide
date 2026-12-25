@@ -36,6 +36,8 @@ test('interfaz: buscador, ubicación GPS, permiso denegado, historial y filtros'
   get('place').value='40.8, 0.5';await get('search').handlers.submit({preventDefault(){}});assert.match(get('location').textContent,/Coordenadas/);
   await get('refresh').handlers.click();assert.match(get('status').textContent,/2 opciones/);
   assert.match(get('results').innerHTML,/fs-dot good/);
+  assert.match(get('results').innerHTML,/rh-cover-placeholder/);
+  assert.doesNotMatch(get('results').innerHTML,/>Sin foto del tramo</);
   assert.match(get('others').innerHTML,/O1/);
   assert.equal(drawn.length,3); assert.ok(drawn.some(m=>m.o.icon.html.includes('rh-map-other')));
   assert.equal(fits.at(-1),100000);

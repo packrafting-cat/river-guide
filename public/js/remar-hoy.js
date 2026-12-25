@@ -1,5 +1,5 @@
 import { sharedSearch, searchLink, shareMessage } from './remar-hoy-share.js';
-import { CONFIG, realImage } from './config.js';
+import { CONFIG, realImage, heroPlaceholder } from './config.js';
 import { recommend, validPoint } from './remar-hoy-modelo.js';
 import { getSettings, fmtFlow, fmtDist } from './settings.js';
 import { esc, norm } from './data.js';
@@ -54,7 +54,7 @@ function card(x,rank=0){
   const when=number?new Date(flow.t).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
   const color=['good','low','high','vlow','vhigh'].includes(state)?state:'none';
   const tags=[candidate&&visited===false?'Por descubrir':visited===true?'Ya remado':'',wished?'Quiero ir':favorite?'Favorito':''].filter(Boolean).map(t=>'<span class="rh-tag">'+esc(t)+'</span>').join('');
-  return '<article id="rh-'+esc(s.id)+'" class="rh-card '+(candidate?'eligible':'')+'"><div class="rh-cover" data-photo="'+esc(s.id)+'"><span>Sin foto del tramo</span>'+(rank?'<span class="rh-rank'+(candidate?'':' rh-rank-other')+'">'+rank+'</span>':'')+'</div><div class="rh-card-body"><h3><a href="'+href+'" target="_blank" rel="noopener"><span class="rh-river">'+esc(s.r)+'</span> <span class="rh-section">· '+esc(s.s)+'</span></a></h3><p class="rh-place">'+esc([s.rg,s.c].filter(Boolean).join(', '))+'</p><div class="rh-meta"><span><b>'+esc(fmtDist(km,0))+'</b> al embarque</span><span>Grado <b>'+esc(s.g||'sin confirmar')+'</b></span>'+(s.k?'<span><b>'+esc(fmtDist(s.k))+'</b> de río</span>':'')+'</div><div class="fs-row rh-state '+color+'"><span class="fs-dot '+color+'" aria-hidden="true"></span><div class="rh-flow-body"><span class="rh-state-label">'+esc(labels[state])+'</span>'+(number?'<span class="rh-flow">'+esc(value)+'</span> <span class="rh-time">'+esc(when)+'</span>':'')+'</div></div>'+(tags?'<div class="rh-tags">'+tags+'</div>':'')+(s.ok===0?'<p class="rh-warning">Ficha pendiente de revisar.</p>':'')+(s.hz?'<p class="rh-warning">⚠️ Consulta los peligros de la ficha.</p>':'')+'</div><div class="rh-actions"><a class="btn" href="'+href+'" target="_blank" rel="noopener">Ver ficha ↗</a>'+(rank?'<button type="button" class="rh-map-link" data-map-id="'+esc(s.id)+'">Ver en mapa</button>':'')+'</div></article>';
+  return '<article id="rh-'+esc(s.id)+'" class="rh-card '+(candidate?'eligible':'')+'"><div class="rh-cover" data-photo="'+esc(s.id)+'">'+heroPlaceholder('rh-cover-placeholder')+(rank?'<span class="rh-rank'+(candidate?'':' rh-rank-other')+'">'+rank+'</span>':'')+'</div><div class="rh-card-body"><h3><a href="'+href+'" target="_blank" rel="noopener"><span class="rh-river">'+esc(s.r)+'</span> <span class="rh-section">· '+esc(s.s)+'</span></a></h3><p class="rh-place">'+esc([s.rg,s.c].filter(Boolean).join(', '))+'</p><div class="rh-meta"><span><b>'+esc(fmtDist(km,0))+'</b> al embarque</span><span>Grado <b>'+esc(s.g||'sin confirmar')+'</b></span>'+(s.k?'<span><b>'+esc(fmtDist(s.k))+'</b> de río</span>':'')+'</div><div class="fs-row rh-state '+color+'"><span class="fs-dot '+color+'" aria-hidden="true"></span><div class="rh-flow-body"><span class="rh-state-label">'+esc(labels[state])+'</span>'+(number?'<span class="rh-flow">'+esc(value)+'</span> <span class="rh-time">'+esc(when)+'</span>':'')+'</div></div>'+(tags?'<div class="rh-tags">'+tags+'</div>':'')+(s.ok===0?'<p class="rh-warning">Ficha pendiente de revisar.</p>':'')+(s.hz?'<p class="rh-warning">⚠️ Consulta los peligros de la ficha.</p>':'')+'</div><div class="rh-actions"><a class="btn" href="'+href+'" target="_blank" rel="noopener">Ver ficha ↗</a>'+(rank?'<button type="button" class="rh-map-link" data-map-id="'+esc(s.id)+'">Ver en mapa</button>':'')+'</div></article>';
 }
 function imageOf(id){
   if(!photoCache.has(id))photoCache.set(id,fetch(CONFIG.sectionUrl(id)).then(r=>r.ok?r.json():null).then(d=>{
@@ -69,8 +69,8 @@ function photos(){
   const load=async el=>{
     const url=await imageOf(el.dataset.photo);
     if(!url||!el.isConnected)return;
-    const img=document.createElement('img');img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
-    img.addEventListener('load',()=>{if(el.isConnected)el.querySelector('span')?.setAttribute('hidden','');});
+    const img=document.createElement('img');img.className='rh-photo';img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
+    img.addEventListener('load',()=>{if(el.isConnected){img.classList.add('loaded');el.querySelector('.rh-cover-placeholder')?.setAttribute('hidden','');}});
     img.addEventListener('error',()=>img.remove());img.src=url;el.append(img);
   };
   if(typeof IntersectionObserver!=='undefined'){
