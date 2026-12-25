@@ -67,10 +67,20 @@
   "flow": {
     "gauge": "A017 Cinca en Fraga",
     "gaugeUrl": "https://www.saihebro.com/tiempo-real/estacion-aforos-A017-cinca-fraga",
-    "min": null,
-    "good": null,
+    "min": "120",
+    "good": "130-145",
     "max": null,
-    "units": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.2,
+        "gmin": 1.3,
+        "gmax": 1.45,
+        "max": null
+      }
+    ],
     "station": {
       "src": "saih-ebro",
       "id": "A017",
@@ -85,7 +95,8 @@
         "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A017-cinca-fraga",
         "label": "A017 Cinca en Fraga"
       }
-    ]
+    ],
+    "rangeStation": "saih-ebro:A017"
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPMkC49PJLSUkRWQh_HG976x5BgAvftsEg41ek-lV3o5vuLe4UBHBO4VFOYi9AS_Ujm-DRjKe3xiXLpVYtrtB7Jg2kWxgLzPO4HlK41DKWJ4TYyC-FW",

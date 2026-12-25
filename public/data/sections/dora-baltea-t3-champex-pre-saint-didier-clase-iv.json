@@ -69,6 +69,22 @@
     "row": 277
   },
   "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": "25",
+    "max": "40",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 15,
+        "gmax": 35,
+        "max": 40
+      }
+    ],
     "stations": [
       {
         "src": "rivermap",
@@ -161,7 +177,7 @@
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-y-kayak-en-la-dora-baltea",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1OhovkhrY7_9X0OE8fK-1PU-yqBvkrbA",
-    "rivermap": "https://rivermap.org/hinweise.php?id=622",
+    "rivermap": "https://rivermap.org/hinweise.php?id=427",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/dora-baltea",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/dora-baltea/parcours:948",
     "photos": "https://photos.app.goo.gl/3j58xoP4oZWgo75T9",

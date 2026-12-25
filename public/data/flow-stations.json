@@ -3256,15 +3256,6 @@
   },
   {
     "src": "hubeau",
-    "id": "W201631001",
-    "name": null,
-    "url": "https://www.hydro.eaufrance.fr/stationhydro/W201631001/fiche",
-    "tramos": [
-      "severaisse-clasico-le-bourg-a-puente-antes-presa"
-    ]
-  },
-  {
-    "src": "hubeau",
     "id": "W202203001",
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/W202203001/fiche",
@@ -3357,33 +3348,6 @@
   },
   {
     "src": "hubeau",
-    "id": "X001001013",
-    "name": null,
-    "url": "https://www.vigicrues.gouv.fr/station/X001001013",
-    "tramos": [
-      "durance-t10-pont-de-rochebrune-tallard"
-    ]
-  },
-  {
-    "src": "hubeau",
-    "id": "X001001014",
-    "name": null,
-    "url": "https://www.vigicrues.gouv.fr/station/X001001014",
-    "tramos": [
-      "durance-t11-la-saulce-monetier-allemont"
-    ]
-  },
-  {
-    "src": "hubeau",
-    "id": "X001001015",
-    "name": null,
-    "url": "https://www.vigicrues.gouv.fr/station/X001001015",
-    "tramos": [
-      "durance-t12-monetier-allemont-sisteron"
-    ]
-  },
-  {
-    "src": "hubeau",
     "id": "X001501002",
     "name": "La Guisane au Monêtier-les-Bains [Le Casset] - Pisciculture",
     "url": "https://www.vigicrues.gouv.fr/station/X001501002",
@@ -3452,20 +3416,10 @@
   },
   {
     "src": "hubeau",
-    "id": "X041541001",
-    "name": null,
-    "url": "https://www.hydro.eaufrance.fr/stationhydro/X041541001/fiche",
-    "tramos": [
-      "ubaye-salida-de-las-gorges-de-saint-paul-a-les-thuiles-siguiente-rapido-mekong-p"
-    ]
-  },
-  {
-    "src": "hubeau",
     "id": "X043401001",
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/X043401001/fiche",
     "tramos": [
-      "ubaye-de-la-salida-de-la-gorga-de-st-paul-a-thuiles",
       "ubaye-t0-gorges-de-st-paul",
       "ubaye-t1-ubaye-sortie-des-gorges-de-st-paul-jausiers",
       "ubaye-t2-ubaye-jausiers-les-thuiles",
@@ -3480,11 +3434,13 @@
     "url": "https://www.vigicrues.gouv.fr/station/X045401001",
     "tramos": [
       "ubaye-tramo-clasico-de-le-martinet-le-lauzet",
+      "ubaye-de-la-salida-de-la-gorga-de-st-paul-a-thuiles",
       "ubaye-t1-ubaye-sortie-des-gorges-de-st-paul-jausiers",
       "ubaye-t3-ubaye-les-thuiles-la-fresquiere",
       "ubaye-t4-ubaye-ex-infrans-la-fresquiere-le-martinet",
       "ubaye-t6-ubaye-infrans-du-bas-le-lauzet-le-lac",
-      "bachelard-t1-bajo-bachelard"
+      "bachelard-t1-bajo-bachelard",
+      "ubaye-salida-de-las-gorges-de-saint-paul-a-les-thuiles-siguiente-rapido-mekong-p"
     ]
   },
   {

@@ -478,12 +478,12 @@
     "id": "sam",
     "name": "Sam",
     "avatar": null,
-    "descents": 20,
-    "days": 17,
+    "descents": 19,
+    "days": 16,
     "first": "2022-05-29",
-    "last": "2026-08-30",
+    "last": "2025-04-06",
     "rivers": 11,
-    "km": 169,
+    "km": 160,
     "countries": [
       "España",
       "Catalunya",
@@ -522,24 +522,6 @@
       "Marruecos",
       "Montenegro",
       "Finlandia"
-    ]
-  },
-  {
-    "id": "josep-vilella",
-    "name": "Josep Vilella",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "descents": 17,
-    "days": 14,
-    "first": "2023-04-02",
-    "last": "2026-09-15",
-    "rivers": 9,
-    "km": 193,
-    "countries": [
-      "España",
-      "Catalunya",
-      "Francia"
     ]
   },
   {
@@ -585,6 +567,24 @@
     ]
   },
   {
+    "id": "josep-vilella",
+    "name": "Josep Vilella",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 16,
+    "days": 13,
+    "first": "2023-04-02",
+    "last": "2026-09-15",
+    "rivers": 9,
+    "km": 184,
+    "countries": [
+      "España",
+      "Catalunya",
+      "Francia"
+    ]
+  },
+  {
     "id": "ramon",
     "name": "Ramon",
     "avatar": null,
@@ -596,24 +596,6 @@
     "km": 363,
     "countries": [
       "Estados Unidos"
-    ]
-  },
-  {
-    "id": "alex-carmona",
-    "name": "Alex Carmona",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "descents": 15,
-    "days": 13,
-    "first": "2024-05-01",
-    "last": "2026-09-27",
-    "rivers": 9,
-    "km": 195,
-    "countries": [
-      "España",
-      "Francia",
-      "Catalunya"
     ]
   },
   {
@@ -632,19 +614,21 @@
     ]
   },
   {
-    "id": "josemi-fortea",
-    "name": "Josemi Fortea",
+    "id": "alex-carmona",
+    "name": "Alex Carmona",
     "avatar": null,
     "socio": true,
     "role": "socio",
-    "descents": 15,
-    "days": 13,
-    "first": "2025-04-05",
-    "last": "2026-12-20",
-    "rivers": 7,
-    "km": 114,
+    "descents": 14,
+    "days": 12,
+    "first": "2024-05-01",
+    "last": "2026-09-27",
+    "rivers": 9,
+    "km": 186,
     "countries": [
-      "España"
+      "España",
+      "Francia",
+      "Catalunya"
     ]
   },
   {
@@ -666,18 +650,19 @@
     ]
   },
   {
-    "id": "migui",
-    "name": "Migui",
+    "id": "josemi-fortea",
+    "name": "Josemi Fortea",
     "avatar": null,
+    "socio": true,
+    "role": "socio",
     "descents": 14,
-    "days": 11,
+    "days": 12,
     "first": "2025-04-05",
-    "last": "2026-11-20",
+    "last": "2026-12-20",
     "rivers": 7,
-    "km": 167,
+    "km": 105,
     "countries": [
-      "España",
-      "India"
+      "España"
     ]
   },
   {
@@ -693,6 +678,21 @@
     "countries": [
       "España",
       "Marruecos"
+    ]
+  },
+  {
+    "id": "migui",
+    "name": "Migui",
+    "avatar": null,
+    "descents": 13,
+    "days": 10,
+    "first": "2025-04-05",
+    "last": "2026-11-20",
+    "rivers": 7,
+    "km": 158,
+    "countries": [
+      "España",
+      "India"
     ]
   },
   {

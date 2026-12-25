@@ -76,10 +76,20 @@
   "flow": {
     "gauge": "Fraga",
     "gaugeUrl": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A017",
-    "min": null,
-    "good": null,
+    "min": "120",
+    "good": "130-145",
     "max": null,
-    "units": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.2,
+        "gmin": 1.3,
+        "gmax": 1.45,
+        "max": null
+      }
+    ],
     "station": {
       "src": "saih-ebro",
       "id": "A017",
@@ -94,7 +104,8 @@
         "url": "http://www.saihebro.com/saihebro/index.php?url=/datos/ficha/estacion:A017",
         "label": "Fraga"
       }
-    ]
+    ],
+    "rangeStation": "saih-ebro:A017"
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczN7k0J1na2GgSLoML78TH3VZNskfpwwXHxubYdzDe5HDQeYk8kZPsTGh2gYTdyUBgNBpcWSh4iJyWcvLuGYBy9PnNHpMCgowPymw80slSQ7ctOxFliE",

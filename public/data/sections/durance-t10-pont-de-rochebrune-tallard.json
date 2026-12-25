@@ -67,29 +67,7 @@
     "sheet": "Rutas",
     "row": 569
   },
-  "flow": {
-    "gauge": null,
-    "gaugeUrl": "https://www.vigicrues.gouv.fr/station/X001001013",
-    "min": null,
-    "good": null,
-    "max": null,
-    "units": null,
-    "station": {
-      "src": "hubeau",
-      "id": "X001001013",
-      "api": true
-    },
-    "stations": [
-      {
-        "src": "hubeau",
-        "id": "X001001013",
-        "api": true,
-        "name": "Hub'Eau / Vigicrues (Francia)",
-        "url": "https://www.vigicrues.gouv.fr/station/X001001013",
-        "label": null
-      }
-    ]
-  },
+  "flow": null,
   "profileRef": null,
   "image": null,
   "imageFull": null,
