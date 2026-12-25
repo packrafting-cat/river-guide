@@ -248,7 +248,7 @@ def main(data):
     try: maps += fallen(fetch_radar(now, data, lats, lons), out)
     except Exception as e: print('::warning::radar:', repr(e)); maps += [m for m in old.get('mapas', []) if m['tipo'] == 'caida']
     # La previsión se rehace cada 3 horas: es la parte que más tarda.
-    if was and now - parse(was[0]['desde']) < timedelta(hours=3): maps += was
+    if len(was) == len(PREVISTA) and now - parse(was[0]['desde']) < timedelta(hours=3): maps += was
     else:
         try: info, m = forecast(now, out, lats, lons); maps += m
         except Exception as e: print('::warning::previsión:', repr(e)); maps += was
