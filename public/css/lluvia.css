@@ -25,3 +25,4 @@
 }
 [data-theme=dark] .rain-btn:not([aria-expanded=true]), [data-theme=dark] .rain-bar { background: #172a35; color: var(--ink); }
 [data-theme=dark] .rain-g button { background: #0f1c24; border-color: #3a5361; } [data-theme=dark] .rain-g button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #04201e; }
+.rain-when a { color: var(--accent-ink); }

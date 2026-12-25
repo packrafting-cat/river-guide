@@ -5,6 +5,11 @@ const CREDIT = {
   prevista: 'Lluvia prevista: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a> (ECMWF, CC BY 4.0)',
   caida: 'Radar: <a href="https://eumetnet.eu/" target="_blank" rel="noopener">EUMETNET OPERA</a> (CC BY 4.0)',
 };
+// También en la tira: en el móvil, la leyenda tapa los créditos del mapa.
+const SOURCE = {
+  prevista: '<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>',
+  caida: '<a href="https://eumetnet.eu/" target="_blank" rel="noopener">EUMETNET</a>',
+};
 const CLOUD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a4.500 4.500 0 01-.4-9A6 6 0 0118 7.200 4 4 0 0117.500 15z"/><path class="drops" d="M8 17.500l-1 3M12.500 17.500l-1 3M17 17.500l-1 3"/></svg>';
 const when = (iso) => new Date(iso).toLocaleString(window.RG_LANG || 'es', { weekday: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 const label = (h) => (h < 48 ? `${h} h` : `${h / 24} días`);
@@ -32,6 +37,7 @@ export function initRain(L, map) {
     const text = bar.querySelector('.rain-when'), late = Date.now() - Date.parse(info.hecho) > 12 * 36e5;
     text.innerHTML = `<span>${m.tipo === 'caida' ? 'Medida por radar hasta el' : 'Prevista hasta el'}</span> <b>${when(m.hasta)}</b>`
       + (m.tipo === 'caida' ? ' · <span class="rain-gap"><i></i><span>sin radar</span></span>' : '')
+      + ` · ${SOURCE[m.tipo]}`
       + (late ? ` · <strong>Mapa sin actualizar desde el</strong> <b>${when(info.hecho)}</b>` : '');
   }
   function build() {
