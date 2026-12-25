@@ -1,6 +1,6 @@
 // «¿Quieres remar cerca de aquí?»: se toca un sitio vacío del mapa (o se pide en Filtros) y salen los tramos cercanos que ahora
 // están en su rango ideal. El cálculo es el de /remar-hoy/ (remar-hoy-modelo.js): las dos cosas dicen siempre lo mismo.
-import { recommend, validPoint } from './remar-hoy-modelo.js';
+import { recommend, validPoint, distance } from './remar-hoy-modelo.js';
 import { searchLink } from './remar-hoy-share.js';
 import { ensureLevels, flowInfo, flowOf, flowReady } from './flow-levels.js?v=11';
 import { getSettings, fmtDist, fmtFlow } from './settings.js?v=3';
@@ -8,7 +8,7 @@ import { favorites, wishlist } from './comunidad.js?v=6';
 import { abreCapa, cierraCapa } from './atras.js';
 import { esc } from './data.js';
 
-const RADII = [50, 100, 200, 300, 500], SHOW = 5;
+const RADII = [50, 100, 200, 300, 500], SHOW = 5, ASK = 200; // ASK: km; más lejos de cualquier río no se pregunta
 const GRADES = [[1, 'Hasta I'], [2, 'Hasta II'], [3, 'Hasta III'], [4, 'Hasta IV'], [5, 'Hasta V']];
 const KEY = 'rg-cerca'; // { radius, grade } de la última vez, en este navegador
 const phone = () => window.innerWidth < 720;
@@ -37,9 +37,11 @@ export function initNear(L, map, { sections, open, closeFilters }) {
     // Se espera por si es un doble toque (zoom) o el tramo tocado avisa después.
     timer = setTimeout(() => { if (Date.now() - busy > 600) at(e.latlng.wrap()); }, 280);
   });
-  function at(ll) {
+  async function at(ll) {
     if (picking) { pick(false); show([ll.lat, ll.lng]); return; }
     if (!box.hidden) { show([ll.lat, ll.lng], false); return; } // con el panel abierto, tocar mueve el punto
+    const mine = timer, all = await sections();
+    if (mine !== timer || picking || !box.hidden || !all.some((s) => s.t === 'river' && validPoint(s.p) && distance([ll.lat, ll.lng], s.p) <= ASK)) return;
     const el = document.createElement('div');
     el.className = 'near-ask'; el.innerHTML = '<p>¿Quieres remar cerca de aquí?</p><button type="button" class="btn primary">Ver qué hay hoy</button>';
     el.querySelector('button').addEventListener('click', () => { map.closePopup(ask); show([ll.lat, ll.lng]); });
