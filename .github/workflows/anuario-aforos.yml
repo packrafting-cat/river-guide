@@ -3,6 +3,9 @@
 name: Histórico del Anuario de Aforos
 on:
   workflow_dispatch:
+  push:
+    branches: [claude/caudal-tajo]
+    paths: [.github/workflows/anuario-aforos.yml]
 permissions:
   contents: write
 jobs:
@@ -18,11 +21,23 @@ jobs:
         run: |
           curl -fsSL --retry 2 --connect-timeout 15 --max-time 300 -A 'river-guide (packrafting.cat)' -o "$RUNNER_TEMP/anuario.zip" \
             https://www.miteco.gob.es/content/dam/miteco/es/agua/temas/evaluacion-de-los-recursos-hidricos/sistema-informacion-anuario-aforos/Anuario-21-22-csv.zip
-          unzip -qo "$RUNNER_TEMP/anuario.zip" 'JUCAR/afliq.csv' 'CANTABRICO/afliq.csv' -d "$RUNNER_TEMP/a"
-          node scripts/anuario-aforos-historico.mjs "$RUNNER_TEMP/a/JUCAR/afliq.csv" --src saih-jucar
-          node scripts/anuario-aforos-historico.mjs "$RUNNER_TEMP/a/CANTABRICO/afliq.csv" --src saih-cantabrico
+          unzip -qo "$RUNNER_TEMP/anuario.zip" 'TAJO/estaf.csv' 'TAJO/afliq.csv' -d "$RUNNER_TEMP/a"
+          python3 - "$RUNNER_TEMP/a/TAJO" <<'PY'
+          import csv,sys,re,collections
+          d=sys.argv[1]
+          W=re.compile('trillo|ruidera|miranda|valdepe|navaluenga|iglesuela|ramacasta|arenas de san|garcibuey|cotos|sotoserrano|torno|buitrera|monroy|paular|galisteo|matallana|priego|pozo del rey|rocha|tietar|talayuela',re.I)
+          keep=set()
+          for r in csv.DictReader(open(d+'/estaf.csv',encoding='latin1'),delimiter=';'):
+              if W.search(r['lugar'] or ''):
+                  keep.add(r['indroea']); print('ESTAF',r['indroea'],r['lugar'].strip(),'|',r['cod_saih'],r['longwgs84'],r['latwgs84'],(r['comentario'] or '')[:60])
+          S=collections.defaultdict(list)
+          for r in csv.DictReader(open(d+'/afliq.csv',encoding='latin1'),delimiter=';'):
+              if r['indroea'] in keep and r['caudal']: S[r['indroea']].append((r['fecha'][:10],float(r['caudal'].replace(',','.'))))
+          for k,v in S.items():
+              q=sorted(x for _,x in v); print('SERIE',k,v[0][0],v[-1][0],len(v),'p50',q[len(q)//2],'p90',q[int(len(q)*.9)],'max',q[-1])
+          PY
       - name: Guardar en la rama
-        if: github.ref_name != 'main'
+        if: false # consulta
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
