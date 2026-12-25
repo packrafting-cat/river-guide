@@ -2,9 +2,9 @@
 """
 Mapas de lluvia acumulada para la capa del mapa (botón de la nube).
 
-  Prevista: ECMWF IFS a 9 km, cada hora, de los datos abiertos de Open-Meteo en AWS (CC BY 4.0). Se suman 24 h, 3 y 7 días.
+  Prevista: ECMWF IFS a 9 km, de los datos abiertos de Open-Meteo en AWS (CC BY 4.0). Un mapa por cada número de días, de 1 a 10.
   Caída:    lluvia por hora medida por la red europea de radares, EUMETNET OPERA (CC BY 4.0). El servidor solo guarda unas
-            40 horas, así que cada hora se añade a un histórico propio y de ahí salen las sumas de 24 h, 3 y 7 días: una
+            40 horas, así que cada hora se añade a un histórico propio y de ahí salen las sumas de 1 a 7 días: una
             suma no sale hasta que están sus horas. (Hay un archivo desde 2012, openradar-archive, pero va con semanas de retraso.)
 
 Carpeta de datos (rama «datos-lluvia», ver .github/workflows/lluvia.yml):
@@ -21,6 +21,7 @@ import numpy as np
 OM = 'https://openmeteo.s3.amazonaws.com/data_spatial/ecmwf_ifs'
 RADAR = 'https://s3.r1.cloud.eumetsat.int/openradar-24h'
 HORAS, DIAS = 8 * 24, 400                # lo que se guarda del radar: horas sueltas y totales por día
+PREVISTA, CAIDA = range(24, 241, 24), range(24, 169, 24)  # horas de cada mapa
 TOPE = 150                               # mm en una hora: más que eso es un eco falso, no lluvia
 S, W, N, E = 27.0, -25.0, 71.5, 50.0     # de Marruecos a Laponia y al Cáucaso
 PX = 20                                  # píxeles por grado de longitud
@@ -173,9 +174,9 @@ def forecast(now, out, lats, lons):
             except Exception:
                 if i == 2: raise
                 time.sleep(3 * (i + 1))
-    t0, use, _ = steps(valid, now, 168); maps, total, done = [], np.zeros(b - a, np.float32), 0
+    t0, use, _ = steps(valid, now, PREVISTA[-1]); maps, total, done = [], np.zeros(b - a, np.float32), 0
     with ThreadPoolExecutor(8) as pool:
-        for hours in (24, 72, 168):
+        for hours in PREVISTA:
             _, want, end = steps(valid, now, hours)
             for v in pool.map(one, want[done:]): total += v
             done = len(want); name = f'prevista-{hours}.png'; mm = sample(total); png(mm, f'{out}/{name}')
@@ -229,7 +230,7 @@ def fallen(have, out):
     maps = []
     if not have: return maps
     end = max(have)
-    for hours in (24, 72, 168):
+    for hours in CAIDA:
         use = [p for t, p in have.items() if end - timedelta(hours=hours) < t <= end]
         if len(use) < hours * .95: continue
         mm = clean(add_hours(map(unpack, use), math.ceil(hours * .8))); name = f'caida-{hours}.png'; png(mm, f'{out}/{name}')
@@ -247,7 +248,7 @@ def main(data):
     try: maps += fallen(fetch_radar(now, data, lats, lons), out)
     except Exception as e: print('::warning::radar:', repr(e)); maps += [m for m in old.get('mapas', []) if m['tipo'] == 'caida']
     # La previsión se rehace cada 3 horas: es la parte que más tarda.
-    if was and now - parse(was[0]['desde']) < timedelta(hours=3): maps += was
+    if len(was) == len(PREVISTA) and now - parse(was[0]['desde']) < timedelta(hours=3): maps += was
     else:
         try: info, m = forecast(now, out, lats, lons); maps += m
         except Exception as e: print('::warning::previsión:', repr(e)); maps += was
