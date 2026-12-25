@@ -115,7 +115,7 @@
 
 /* Mapa: capa «Caudal actual en el cauce» (globo y leyenda) */
 .flow-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
-.legend .legend-flow { display: flex; flex-wrap: wrap; gap: 7px 10px; flex-basis: 100%; }
+.legend .legend-flow { display: flex; flex-wrap: wrap; gap: 7px 10px; }
 [data-theme=dark] [data-flow="none"] i, [data-theme=dark] [data-flow="stale"] i { box-shadow: 0 0 0 1px #9db0bb; }
 .flow-help { list-style: none; margin: 8px 0 0; padding: 0; font-size: 12px; font-weight: 400; line-height: 1.35; }
 .flow-help li { display: flex; gap: 6px; margin-top: 3px; }
