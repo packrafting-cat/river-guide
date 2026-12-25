@@ -59,12 +59,15 @@
     .ms-more { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; font-size: 13.5px; } .ms-more input { width: 18px; height: 18px; margin: 0; }
     #t-miss p { margin: 2px 0; max-width: none; }
     .ms-head { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; } .ms-head a { color: inherit; }
+    .ms-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; font-size: 14px; } .ms-links a { font-weight: 600; }
+    .ms-ctx { list-style: none; margin: 6px 0; padding: 0 0 0 10px; border-left: 3px solid #cfd9df; font-size: 13.5px; } .ms-ctx li { margin: 3px 0; } #t-miss .ms-ctx li { background: none; box-shadow: none; padding: 0; border-radius: 0; }
+    .ms-ctx b { font-weight: 600; } .ms-ctx a { color: inherit; text-decoration-color: #9fb3be; text-underline-offset: 2px; } .ms-who { color: #17603a; font-weight: 600; }
     .ms-edit, .ms-tips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
     .ms-edit .chips { display: contents; }
     #t-miss button { min-height: 32px; } #t-miss .chips input { font-size: 16px; min-height: 32px; box-sizing: border-box; }
     #t-miss .ms-main { background: #0d6b92; color: #fff; font-weight: 600; } .ms-tips button { background: #e3f0f6; }
     .ms-solo { color: #17603a; font-weight: 600; } .ms-solo button { margin-left: 6px; font-weight: 400; color: #1d2b33; }
-    @media (pointer: coarse) { #t-miss button, #t-miss .chips input, .ms-more, #y3, #f3 { min-height: 44px; } }
+    @media (pointer: coarse) { #t-miss button, #t-miss .chips input, .ms-more, #y3, #f3 { min-height: 44px; } .ms-links a { padding: 10px 0; } .ms-ctx li { padding: 3px 0 !important; } }
     #pick { position: fixed; z-index: 30; box-sizing: border-box; margin: 0; padding: 4px; list-style: none; overflow: auto; background: #fff; border: 1px solid #cfd9df; border-radius: 8px; box-shadow: 0 6px 24px #0003; font-size: 15px; }
     #pick[hidden] { display: none; } #pick li { padding: 7px 9px; border-radius: 6px; cursor: pointer; } #pick li[aria-selected=true], #pick li:hover { background: #dcedf5; }
     #pick small { color: #5b6b76; } #pick .new { color: #0d5a7c; border-top: 1px solid #e3ebef; border-radius: 0 0 6px 6px; }
@@ -120,7 +123,7 @@
     <div class="wrap2"><select id="av-album"></select><button type="button" id="av-load">Ver fotos</button> <span class="muted">o pega un enlace:</span> <input type="text" id="av-url" placeholder="https://lh3.googleusercontent.com/…" style="width:280px"> <button type="button" id="av-set">Usar</button> <button type="button" id="av-none">Quitar avatar</button></div>
     <p class="muted" id="av-msg"></p><div class="grid" id="av-grid"></div></dialog>
   <dialog id="dlg-ia"><form method="dialog" style="float:right"><button>×</button></form><h3>Instrucciones para la IA</h3><p class="muted">Cópialas y pégaselas a Claude: las aplicará en la hoja y lanzará la sincronización.</p><textarea id="ia-text" readonly></textarea><p><button type="button" id="ia-copy">Copiar</button></p></dialog>
-  <script type="module" src="/admin/companeros/companeros.js?v=9"></script>
+  <script type="module" src="/admin/companeros/companeros.js?v=10"></script>
 </body>
 </html>
 
