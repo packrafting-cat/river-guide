@@ -17,7 +17,7 @@ test('RiverMap: vale la unidad de la hoja y, si falta, la de su extracto', () =>
   assert.equal(etive.units, 'cm');
   assert.deepEqual(by(flowRanges({ rivermap: ['100cm', '115-150cm', '160cm', ''] })).Rivermap, ['h', 1, 1.15, 1.5, 1.6]);
   assert.deepEqual(by(flowRanges({ rivermap: ['?', '0-150', '200', 'cm'] })).Rivermap, ['h', null, 0, 1.5, 2]);
-  assert.deepEqual(by(flowRanges({ rivermap: ['-50', '-25', '', 'cm'] })).Rivermap, ['h', -0.5, -0.25, -0.25, null], 'niveles bajo cero');
+  assert.deepEqual(by(flowRanges({ rivermap: ['-50', '-25', '', 'cm'] })).Rivermap, ['h', -0.5, -0.375, -0.25, null], 'niveles bajo cero');
   assert.deepEqual(by(flowRanges({ rivermap: ['30', '35-80', '0', 'cm'] })).Rivermap, ['h', 0.3, 0.35, 0.8, null], 'un máximo de 0 no es un máximo');
 });
 
