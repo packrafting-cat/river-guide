@@ -59,7 +59,7 @@
         "on": "h",
         "min": null,
         "gmin": 0.33,
-        "gmax": 0.33,
+        "gmax": 0.4,
         "max": null
       }
     ],
