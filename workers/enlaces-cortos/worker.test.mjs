@@ -38,3 +38,11 @@ test('sin lista, Rebrandly contesta como hoy', async () => {
   const w = await load(async (r) => { if (isList(r)) return new Response('', { status: 500 }); return rebrandly(links.tarn); });
   assert.deepEqual(await get(w, '/tarn'), [302, links.tarn]);
 });
+
+test('si la guía no se puede leer desde el Worker, usa la copia de GitHub', async () => {
+  const w = await load(async (r) => {
+    assert.ok(isList(r), 'no debe preguntar a Rebrandly');
+    return r.includes('github') ? list() : new Response('', { status: 522 });
+  });
+  assert.deepEqual(await get(w, '/tarn'), [302, links.tarn]);
+});
