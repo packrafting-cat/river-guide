@@ -4,7 +4,7 @@
  */
 import { OWNER, ownerHtml } from './legal-page.mjs';
 
-export const UPDATED = '24/12/2026';
+export const UPDATED = '25/12/2026';
 const MAIL = `<a href="mailto:${OWNER.mail}">${OWNER.mail}</a>`;
 
 export const SECTIONS = [
@@ -53,6 +53,15 @@ export const SECTIONS = [
     'Tus favoritos, los ríos donde quieres ir, los tramos que sigues y tus ajustes se guardan cifrados en tu cuenta, para que los tengas en todos tus dispositivos. No los usamos para nada más y se borran con la cuenta.',
     'Tus ríos preferidos se guardan en tu cuenta y cuentan, sin tu nombre, en el top de la comunidad. Si tienes ficha pública, salen en ella cuando comprobamos que eres tú, y puedes retirarlos cuando quieras.',
     'Puedes borrar la cuenta desde «Mi guía». Lo que aportaste se queda en la guía sin tu nombre.',
+  ]],
+  ['Socios de la asociación', [
+    'Aunque aún no tengas cuenta en la guía, los datos de tu alta en Packrafting.cat pueden usarse para preparar tu acceso a los servicios de la asociación y comprobar tu condición de socio.',
+    'La fuente es la hoja privada de altas de la asociación en Google Sheets, alimentada por el formulario de inscripción y las anotaciones administrativas. La cuenta técnica de la guía tiene permiso de lectura en esa hoja, pero la sincronización solo solicita nombre, apellidos, email, número de socio y estado de pago; no solicita ni copia el DNI, la dirección postal ni el teléfono mediante este proceso.',
+    'GitHub Actions ejecuta la sincronización y envía esos datos a la base de datos de la guía en Cloudflare, donde se guarda una copia cifrada para revisión. No se escriben los datos de los socios en el repositorio de código ni se muestran en los mensajes de la sincronización.',
+    'La copia se sustituye en cada sincronización correcta y deja de ofrecerse para importar altas pasados siete días. Si la sincronización falla, la última copia cifrada permanece hasta que se sustituya.',
+    'Solo las personas responsables de administrar los accesos pueden revisar la lista. Una persona responsable decide a quién incorporar y a quién enviar una invitación. La sincronización no crea cuentas, no concede accesos ni envía invitaciones automáticamente.',
+    'Los datos necesarios para gestionar tu condición de socio se tratan para ejecutar la relación asociativa (artículo 6.1.b del RGPD). Para invitarte a la guía, el interés legítimo de la asociación es facilitar el acceso voluntario a sus servicios (artículo 6.1.f); puedes oponerte. La publicación de tu ficha de socio requiere tu consentimiento (artículo 6.1.a).',
+    'Si no aceptas una invitación, la entrada pendiente se elimina en la limpieza de la lista una vez transcurridos treinta días desde su caducidad; si no se llega a enviar, después de noventa días. El registro de socios de la asociación es independiente de tu cuenta de la guía. Para corregir tus datos de alta, oponerte a la sincronización o solicitar la baja de la asociación, escríbenos a info@packrafting.cat.',
   ]],
   ['Compañeros de ruta', [
     'Las fichas de compañeros, los descensos y las estadísticas muestran nombres de personas que han remado con Packrafting.cat. Si sales tú y no quieres, escríbenos y te quitamos.',
