@@ -2,6 +2,8 @@
 // Los datos salen de /api/flow/levels: mismas estaciones, rangos y criterio que el estado de cada ficha.
 import { esc } from './data.js';
 import { fmtFlow, getSettings } from './settings.js?v=3';
+import { SOURCES, viewBy } from './rango-modelo.js?v=1';
+import { pickFor } from './rango-segun.js?v=1';
 
 /** Niveles, de menos a más agua. Mismos colores que la ficha (css/flow.css); en gris (como RiverMap), con lectura pero sin agua suficiente; en azul apagado, con lectura pero sin rango; en negro, sin nivel conocido ahora. */
 export const FLOW_LEVELS = [
@@ -25,10 +27,11 @@ let bust = ''; // tras leer los medidores de RiverMap, para no repetir la respue
 const fetchLevels = () => fetch(`/api/flow/levels${bust}`).then((r) => (r.ok ? r.json() : null)).then((d) => (d?.tramos ? d : null)).catch(() => null);
 
 export const flowReady = () => !!data;
-/** Nivel de un tramo del índice: { l, on, v, t }, o null si no es un río. */
+/** Nivel de un tramo del índice según la fuente elegida: { l, on, v, t, s }, o null si no es un río. */
 export function flowOf(s) {
   if (s.t !== 'river') return null;
-  return data?.tramos[s.id] || { l: 'none' };
+  const x = data?.tramos[s.id];
+  return x ? viewBy(x, pickFor(s.id)) : { l: 'none' };
 }
 /** Con qué se pinta un tramo en la capa: su nivel de caudal o, si no es un río, «water». */
 export const paintOf = (s) => flowOf(s)?.l || 'water';
@@ -75,6 +78,8 @@ async function catchUp(onChange) {
   }
 }
 
+/** Nombre de una fuente como la enseñan el mapa y la ficha. */
+export const sourceName = (s) => SOURCES.find(([k]) => k === s)?.[1] || s;
 const nf = (n) => Number(n).toLocaleString('es-ES', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
 const fmtLevel = (h) => (getSettings().units.flow === 'cfs' ? `${nf(h * 3.28084)} ft` : `${nf(h)} m`);
 /** Línea para el globo de la capa: punto de color, nivel, valor y hora. */
@@ -84,5 +89,7 @@ export function flowTipHtml(s) {
   const i = flowInfo(x.l);
   const val = x.v == null ? '' : ` <b>${esc(x.on === 'q' ? fmtFlow(x.v) : fmtLevel(x.v))}</b>`;
   const when = x.t ? ` <small>${esc(new Date(x.t).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))}</small>` : '';
-  return `<br><i class="flow-dot" style="background:${i.color}"></i> <span>${esc(i.title)}${x.reference ? ` · ${esc(x.reference)}` : ""}${x.stale ? " · Dato antiguo" : ""}</span>${val || when ? `<br>${val}${when}` : ''}`;
+  const who = x.no ? `<br><small><span>Sin rango de</span> <span>${esc(sourceName(x.no))}</span></small>`
+    : x.s && x.l !== 'stale' ? `<br><small><span>según</span> <span>${esc(sourceName(x.s))}</span>${x.d ? ' · <span>las fuentes no coinciden</span>' : ''}</small>` : '';
+  return `<br><i class="flow-dot" style="background:${i.color}"></i> <span>${esc(i.title)}${x.reference ? ` · ${esc(x.reference)}` : ""}${x.stale ? " · Dato antiguo" : ""}</span>${val || when ? `<br>${val}${when}` : ''}${who}`;
 }

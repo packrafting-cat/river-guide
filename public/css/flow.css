@@ -167,3 +167,10 @@ main .fn-note { margin-bottom: 24px; } .tramo .disclaimer:has(+ .fn-note) { padd
 .legend .fn-note { width: 0; min-width: 100%; box-sizing: border-box; margin: 0; }
 .legend .fn-note span { display: inline; } .legend .fn-note a, .fn-note a { color: inherit; }
 [data-theme=dark] .fn-star { color: #7fd0c7; } [data-theme=dark] .fn-note { color: #b7c4cc; }
+/* Leyenda: fuente del rango de la capa de caudal */
+.legend .lg-pick { position: relative; display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px; font-weight: 500; cursor: pointer; }
+.legend .lg-pick i { width: auto; height: auto; border: 0; border-radius: 0; box-shadow: none; font-style: normal; font-size: 10px; }
+.lg-pick select { position: absolute; inset: -9px 0; width: 100%; height: calc(100% + 18px); opacity: 0; font-size: 16px; cursor: pointer; }
+.lg-pick:focus-within { outline: 2px solid var(--accent, #19a7a0); outline-offset: 1px; }
+[data-theme=dark] .legend .lg-pick { border-color: #4a5d68; }
+@media (min-width: 721px) { body.detail-open .legend { max-width: calc(100vw - 490px); } } /* sin meterse bajo la ficha ni tapar el zoom */
