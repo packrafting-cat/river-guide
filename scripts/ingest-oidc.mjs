@@ -19,6 +19,12 @@ export async function ingestPost(url, audience, payload) {
   if (!r.ok || !result?.ok || result.auth !== 'oidc') throw Error('Ingestión OIDC: HTTP ' + r.status + (result?.error ? ' (' + String(result.error).slice(0, 100) + (typeof result.reason === 'string' && /^[a-z-]+$/.test(result.reason) ? '; ' + result.reason : '') + ')' : ''));
   return result;
 }
+export async function ingestGet(url, audience) {
+  const r = await fetch(url, { headers: { authorization: 'Bearer ' + await oidcToken(audience) }, redirect: 'error', signal: AbortSignal.timeout(30000) });
+  const result = await r.json().catch(() => null);
+  if (!r.ok || !result?.ok) throw Error('Lectura OIDC: HTTP ' + r.status);
+  return result;
+}
 /** La sonda autenticada no escribe datos; valida también que la versión de Pages está desplegada. */
 export async function waitForIngest(url, audience) {
   const attempts = process.env.GITHUB_EVENT_NAME === 'workflow_dispatch' ? 12 : 1;
