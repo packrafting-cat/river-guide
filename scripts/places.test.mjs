@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { countryList, regionCountries, regionIsCountry, mainCountry } from '../public/js/places.js';
+import { existsSync, readFileSync } from 'node:fs';
+import { countryList, filterPlace, regionCountries, regionIsCountry, mainCountry } from '../public/js/places.js';
 import { countriesOf } from './countries.mjs';
 import { placeGroups, placeIndexable } from './section-pages.mjs';
 import { riverNames } from '../public/js/tramo-existente.js';
@@ -40,4 +41,19 @@ test('el Ter es un solo río en el buscador de /proponer/', () => {
   assert.equal(mainCountry('Catalunya', ['Catalunya', 'España']), 'España');
   const n = riverNames([{ r: 'Ter', c: 'España', cs: ['España', 'Catalunya'] }, { r: 'Ter', c: 'Catalunya', cs: ['Catalunya', 'España'] }]);
   assert.deepEqual(n.map((x) => [x.r, x.c, x.n]), [['Ter', 'España', 2]]);
+});
+
+test('mapa filtrado por país o región: el enlace lleva siempre a una página que existe', () => {
+  const read = (f) => JSON.parse(readFileSync(new URL(`../public/data/${f}.json`, import.meta.url), 'utf8'));
+  const list = read('index').concat(read('rivermap').sections);
+  const countriesIn = (s) => s.cs || (s.c ? [s.c] : []);
+  const picks = new Map([['', '']].concat(list.flatMap((s) => ['', ...countriesIn(s)].flatMap((c) => [[c, ''], [c, s.rg || '']]))).map((x) => [x.join('|'), x]));
+  for (const [country, region] of picks.values()) {
+    const place = filterPlace(list, country, region);
+    if (!country && !region) { assert.equal(place, null); continue; }
+    assert.ok(place && existsSync(new URL(`../public${place.href}index.html`, import.meta.url)), `${country} / ${region}: ${place?.href}`);
+  }
+  assert.deepEqual(filterPlace(list, 'Georgia', ''), { name: 'Georgia', href: '/paises/georgia/' });
+  assert.deepEqual(filterPlace(list, 'Catalunya', 'Cataluña'), { name: 'Catalunya', href: '/paises/catalunya/' });
+  assert.equal(filterPlace(list, 'Atlántida', ''), null);
 });

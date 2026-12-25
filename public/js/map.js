@@ -18,7 +18,7 @@ import { engagementHtml } from './engagement.js?v=1';
 import { basinHtml } from './basins.js?v=3';
 import { riverMapMarker, searchKey } from './rivermap-layer.js?v=6';
 import { riverMapUrl, riverMapLink } from './rivermap-enlace.js';
-import { placePath, countryList, regionIsCountry } from './places.js';
+import { placePath, countryList, filterPlace, regionIsCountry } from './places.js';
 import { ignoreUrlLayers } from './bienvenida-modelo.js?v=4';
 import { WATER, paintOf, FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=11';
 import { SOURCES, rangeInBlock } from './rango-modelo.js?v=2';
@@ -583,9 +583,19 @@ function activeFilterCount() {
   return [state.country, state.region, state.basin, state.grades.size, state.kinds.size, state.flow.size, state.rating, state.blog, state.all || state.pending, state.done, state.onlyRm || state.ownOnly].filter(Boolean).length;
 }
 
+/** Con el mapa filtrado por un lugar, el enlace a su página, que cuenta más que el mapa. */
+function syncPlaceLink() {
+  const a = $('#place-link'), place = filterPlace(rmAll ? all.concat(rmAll) : all, state.country, state.region);
+  a.hidden = !place;
+  if (!place) return;
+  a.setAttribute('href', place.href);
+  a.firstElementChild.textContent = `Ver la ficha de ${place.name}`;
+}
+
 let firstRender = true;
 function render({ fit = false } = {}) {
   syncCredit();
+  syncPlaceLink();
   const list = filtered();
   const rm = visibleRiverMap();
   paint(list, rm);
@@ -911,12 +921,12 @@ function detailHtml(d) {
     ${realImage(d.image) ? `<button type="button" class="hero-wrap" data-gallery title="Ver la foto en grande" style="--hero-bg:url('${esc(heroSrc(d.image))}')"><img class="hero" src="${esc(heroSrc(d.image))}" alt="${esc(d.imageAlt || `${d.river} – ${d.section}`)}" fetchpriority="high" referrerpolicy="no-referrer" data-hero-img><span class="hero-zoom" aria-hidden="true">⤢</span></button>` : heroPlaceholder()}
     <div class="detail-pad">
       <p class="crumbs">${[
-        countryList(d.country, d.countries).map((c) => `<a href="${placePath(c)}" data-crumb="pais" data-pais="${esc(c)}" title="Filtrar el mapa por ${esc(c)}">${esc(c)}</a>`).join(' · '),
-        d.country && d.region && !regionIsCountry(d.region, countryList(d.country, d.countries)) && `<a href="${placePath(d.country, d.region)}" data-crumb="region" title="Filtrar el mapa por ${esc(d.region)}">${esc(d.region)}</a>`,
+        countryList(d.country, d.countries).map((c) => `<a href="${placePath(c)}" title="Página con todos los tramos de ${esc(c)}">${esc(c)}</a>`).join(' · '),
+        d.country && d.region && !regionIsCountry(d.region, countryList(d.country, d.countries)) && `<a href="${placePath(d.country, d.region)}" title="Página con todos los tramos de ${esc(d.region)}">${esc(d.region)}</a>`,
         d.area && (areaRiver(d.area)
           ? `<a href="/rios/${areaRiver(d.area)}/" title="Río ${esc(d.area)}: todos sus tramos">${esc(d.area)}</a>`
           : `<a href="/?${new URLSearchParams({ q: d.area })}" data-crumb="area" title="Buscar «${esc(d.area)}»">${esc(d.area)}</a>`),
-      ].filter(Boolean).join(' › ')}${d.country && !d.rivermap ? ` <a class="crumb-page" href="${placePath(d.country, d.region)}" title="Página con todos los tramos de ${esc(d.region || d.country)}">Ver ${esc(d.region || d.country)} →</a>` : ''}</p>
+      ].filter(Boolean).join(' › ')}</p>
       <h2>${esc(d.river)}${d.kind ? ` <small class="route-kind">${esc((KIND_LABEL[d.kind] || 'Otro') + (d.craft === 'packraft-at' ? ' · aguas tranquilas' : ''))}</small>` : ''}</h2>
       <p class="subtitle">${esc(d.section)}</p>
       ${key.length ? `<dl class="keyline">${key.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
@@ -1010,19 +1020,18 @@ async function select(id, { fly = true, first = false } = {}) {
     const more = body.querySelector('.flow-more'), openFlow = () => { if (more.open) { more.removeEventListener('toggle', openFlow); mountFlow(more.querySelector('[data-flow-live]'), d); } };
     if (more) { more.addEventListener('toggle', openFlow); openFlow(); }
     mountFlowStatus(body.querySelector('[data-flow-status]'), d, 'map');
-    // Migas de pan: filtran el mapa por país, región o zona sin recargar la página.
-    body.querySelectorAll('[data-crumb]').forEach((a) => a.addEventListener('click', (e) => {
+    // Migas de pan: el país y la región llevan a su página; la zona no tiene, así que se busca en el mapa sin recargar.
+    body.querySelector('[data-crumb="area"]')?.addEventListener('click', (e) => {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
-      const k = a.dataset.crumb;
-      state.country = a.dataset.pais || d.country || '';
-      state.region = k === 'region' || k === 'area' ? d.region || '' : '';
-      state.q = k === 'area' ? d.area : '';
+      state.country = d.country || '';
+      state.region = d.region || '';
+      state.q = d.area;
       $('#q').value = state.q;
       closeDetail();
       refreshSelects();
       render({ fit: true });
-    }));
+    });
     body.querySelector('[data-mosaic]')?.addEventListener('click', () => openGallery(galleryItems(d), 0, { mosaic: true, albums: d.albums || [] }));
     body.querySelector('[data-copy]')?.addEventListener('click', async (e) => {
       const b = e.currentTarget;

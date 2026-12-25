@@ -39,6 +39,17 @@ export function regionCountries(country, countries, region) {
   if (!region || !country) return [];
   return isBorder(country) ? [country] : countryList(country, countries).filter((c) => !PARENT[slug(c)] || !same(c, region));
 }
+/** Página del lugar con el que se filtra el mapa: { name, href } o null. `list`: tramos del índice.
+ *  La región solo tiene página en los países a los que pertenece; si el elegido no es uno de ellos, vale la del país. */
+export function filterPlace(list, country, region) {
+  const here = list.filter((s) => !country || countryListAll(s).includes(country));
+  const s = region && here.find((x) => x.rg === region);
+  const owners = s ? regionCountries(s.c, s.cs, region) : [];
+  const owner = country ? owners.find((c) => c === country) : owners[0];
+  if (owner) return { name: region, href: placePath(owner, region) };
+  return country && here.length ? { name: country, href: placePath(country) } : null;
+}
+const countryListAll = (s) => [s.c, ...(s.cs || [])];
 /** ¿La región es en realidad uno de sus países? («Cataluña» en un tramo de Catalunya): no hace falta repetirla. */
 export const regionIsCountry = (region, list) => list.some((c) => PARENT[slug(c)] && same(c, region));
 /** Catalunya y Escocia: sus páginas de región repiten las de España y Reino Unido. */
