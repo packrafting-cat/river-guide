@@ -77,7 +77,9 @@ test('solo se traen fotos de los sitios conocidos', async (t) => {
   for (const u of ['http://lh3.googleusercontent.com/a', 'https://127.0.0.1/a', 'https://lh3.googleusercontent.com.malo.test/a', 'https://yo@lh3.googleusercontent.com/a', 'no']) assert.equal((await fetchSource(u)).status, 400, u);
   assert.equal(asked.length, 0);
   assert.equal((await fetchSource('https://lh3.googleusercontent.com/pw/abc=w200')).type, 'image/jpeg');
-  assert.equal(asked[0], 'https://lh3.googleusercontent.com/pw/abc=w1600-h1600');
+  assert.equal(asked[0], 'https://lh3.googleusercontent.com/pw/abc=w4096-h4096');
+  await fetchSource('https://exposure.accelerator.net/a/original.jpg;resize(1400,_).jpg?auto=webp');
+  assert.equal(asked[1], 'https://exposure.accelerator.net/a/original.jpg?auto=webp', 'sin ampliar');
   assert.equal((await fetchSource('https://exposure.accelerator.net/html')).status, 502);
 });
 test('las páginas de administración no usan la clave antigua', () => {
