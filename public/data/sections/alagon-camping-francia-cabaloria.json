@@ -72,7 +72,7 @@
   },
   "flow": {
     "gauge": "AR-35 Garcibuey + AR-6 Francia + AR-37 Cuerpo de Hombre",
-    "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR35#nav",
+    "gaugeUrl": "https://saihtajo.chtajo.es/#estacion=AR35-AR06-AR37",
     "min": null,
     "good": null,
     "max": null,
@@ -89,17 +89,17 @@
     ],
     "station": {
       "src": "saih-tajo",
-      "id": "AR35",
-      "api": false
+      "id": "AR35-AR06-AR37",
+      "api": true
     },
     "stations": [
       {
         "src": "saih-tajo",
-        "id": "AR35",
-        "api": false,
+        "id": "AR35-AR06-AR37",
+        "api": true,
         "name": "SAIH Tajo",
-        "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR35#nav",
-        "label": "AR-35 Garcibuey + AR-6 Francia + AR-37 Cuerpo de Hombre"
+        "url": "https://saihtajo.chtajo.es/#estacion=AR35-AR06-AR37",
+        "label": "Alagón + Francia + Cuerpo de Hombre"
       }
     ]
   },

@@ -215,10 +215,10 @@ const DAILY = {
   'saih-ebro': { credit: 'SAIH Ebro', extremes: true, async get(sid, from, env) {
     return (await ebroDays(env, sid)).map(([d, q, qmin, qmax, h, hmin, hmax]) => [ebroTime(d) + 12 * HOUR, q, h, qmin, hmin, qmax, hmax]).filter((p) => p[0] >= from);
   } },
-  // Medias diarias guardadas en la guía. Júcar: Anuario de Aforos, hasta septiembre de 2022 (scripts/anuario-aforos-historico.mjs).
+  // Medias diarias guardadas en la guía. Júcar y Tajo: Anuario de Aforos, hasta septiembre de 2022 (scripts/anuario-aforos-historico.mjs).
   // Cantábrico: lo mismo y, desde entonces, la descarga de su SAI (scripts/sai-cantabrico-historico.mjs); donde no hay caudal, nivel.
   // `v` cambia cuando se añaden días, para no servir la copia guardada en la caché.
-  ...Object.fromEntries([['saih-jucar', () => 'Anuario de Aforos, MITECO', 1], ['saih-cantabrico', (sid) => (gotaStation('saih-cantabrico', sid)?.roea ? 'Anuario de Aforos, MITECO, y SAI Cantábrico' : 'SAI Cantábrico'), 2]].map(([src, credit, v]) => [src, { credit, v, async get(sid, from, env) {
+  ...Object.fromEntries([['saih-jucar', () => 'Anuario de Aforos, MITECO', 1], ['saih-tajo', () => 'Anuario de Aforos, MITECO', 1], ['saih-cantabrico', (sid) => (gotaStation('saih-cantabrico', sid)?.roea ? 'Anuario de Aforos, MITECO, y SAI Cantábrico' : 'SAI Cantábrico'), 2]].map(([src, credit, v]) => [src, { credit, v, async get(sid, from, env) {
     return (await savedDays(env, src, sid)).map(([d, q, , , h]) => [ebroTime(d) + 12 * HOUR, q, h ?? null]).filter((p) => p[0] >= from);
   } }])),
 };

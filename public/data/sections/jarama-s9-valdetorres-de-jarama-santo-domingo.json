@@ -79,16 +79,16 @@
     "station": {
       "src": "saih-tajo",
       "id": "AR16",
-      "api": false
+      "api": true
     },
     "stations": [
       {
         "src": "saih-tajo",
         "id": "AR16",
-        "api": false,
+        "api": true,
         "name": "SAIH Tajo",
         "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR16#nav",
-        "label": "AR-16 Valdepeñas: 0,60–1,20 m"
+        "label": "Valdepeñas de la Sierra"
       }
     ]
   },

@@ -72,7 +72,7 @@
   },
   "flow": {
     "gauge": "Escala en el puente de Matallana: 60 cm mínimo, 80 cm bien",
-    "gaugeUrl": null,
+    "gaugeUrl": "https://saihtajo.chtajo.es/#estacion=30243",
     "min": "10",
     "good": null,
     "max": null,
@@ -85,6 +85,21 @@
         "gmin": 15,
         "gmax": 15,
         "max": null
+      }
+    ],
+    "station": {
+      "src": "saih-tajo",
+      "id": "30243",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "saih-tajo",
+        "id": "30243",
+        "api": true,
+        "name": "SAIH Tajo",
+        "url": "https://saihtajo.chtajo.es/#estacion=30243",
+        "label": "Matallana"
       }
     ]
   },

@@ -72,11 +72,26 @@
   },
   "flow": {
     "gauge": "La Rocha: mínimo 10, medio 15 y alto 25 m³/s. Trillo: 25, 35 y 60",
-    "gaugeUrl": null,
+    "gaugeUrl": "https://saihtajo.chtajo.es/#estacion=31279",
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "saih-tajo",
+      "id": "31279",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "saih-tajo",
+        "id": "31279",
+        "api": true,
+        "name": "SAIH Tajo",
+        "url": "https://saihtajo.chtajo.es/#estacion=31279",
+        "label": "Trillo"
+      }
+    ]
   },
   "profileRef": null,
   "image": null,

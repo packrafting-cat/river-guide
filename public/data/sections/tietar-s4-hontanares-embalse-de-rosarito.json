@@ -61,7 +61,7 @@
   },
   "flow": {
     "gauge": "AR-29 Ramacastañas + AR-34 Arenal",
-    "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR29#nav",
+    "gaugeUrl": "https://saihtajo.chtajo.es/#estacion=AR29-AR34",
     "min": "20",
     "good": null,
     "max": null,
@@ -78,17 +78,17 @@
     ],
     "station": {
       "src": "saih-tajo",
-      "id": "AR29",
-      "api": false
+      "id": "AR29-AR34",
+      "api": true
     },
     "stations": [
       {
         "src": "saih-tajo",
-        "id": "AR29",
-        "api": false,
+        "id": "AR29-AR34",
+        "api": true,
         "name": "SAIH Tajo",
-        "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR29#nav",
-        "label": "AR-29 Ramacastañas + AR-34 Arenal"
+        "url": "https://saihtajo.chtajo.es/#estacion=AR29-AR34",
+        "label": "Tiétar en Ramacastañas + Arenal"
       }
     ]
   },

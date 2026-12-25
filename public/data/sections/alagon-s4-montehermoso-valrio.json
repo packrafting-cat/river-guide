@@ -61,24 +61,24 @@
   },
   "flow": {
     "gauge": "AR-47 (solo nivel, no caudal)",
-    "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR47#nav",
+    "gaugeUrl": "https://saihtajo.chtajo.es/#estacion=29461",
     "min": null,
     "good": null,
     "max": null,
     "units": null,
     "station": {
       "src": "saih-tajo",
-      "id": "AR47",
-      "api": false
+      "id": "29461",
+      "api": true
     },
     "stations": [
       {
         "src": "saih-tajo",
-        "id": "AR47",
-        "api": false,
+        "id": "29461",
+        "api": true,
         "name": "SAIH Tajo",
-        "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR47#nav",
-        "label": "AR-47 (solo nivel, no caudal)"
+        "url": "https://saihtajo.chtajo.es/#estacion=29461",
+        "label": "Galisteo"
       }
     ]
   },

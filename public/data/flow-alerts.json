@@ -1,5 +1,125 @@
 [
   {
+    "id": "alagon-camping-francia-cabaloria",
+    "river": "Alagón",
+    "section": "S3 · Sotoserrano – Cabaloria",
+    "grade": "II",
+    "url": "/rios/alagon/camping-francia-cabaloria/",
+    "stations": [
+      "saih-tajo:AR35-AR06-AR37"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": null,
+        "gmin": 20,
+        "gmax": 40,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "alberche-burgohondo-navaluenga",
+    "river": "Alberche",
+    "section": "T4 Burgohondo - Navaluenga",
+    "grade": "II",
+    "url": "/rios/alberche/burgohondo-navaluenga/",
+    "stations": [
+      "saih-tajo:AR21"
+    ],
+    "ranges": [
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 15,
+        "gmin": null,
+        "gmax": null,
+        "max": 100
+      }
+    ]
+  },
+  {
+    "id": "alberche-california",
+    "river": "Alberche",
+    "section": "T2 California",
+    "grade": "IV (5, X)",
+    "url": "/rios/alberche/california/",
+    "stations": [
+      "saih-tajo:AR21"
+    ],
+    "ranges": [
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 7,
+        "gmin": null,
+        "gmax": null,
+        "max": 20
+      }
+    ]
+  },
+  {
+    "id": "alberche-el-inefable",
+    "river": "Alberche",
+    "section": "T1 El Inefable",
+    "grade": "V (P, X)",
+    "url": "/rios/alberche/el-inefable/",
+    "stations": [
+      "saih-tajo:AR21"
+    ],
+    "ranges": [
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 8,
+        "gmin": null,
+        "gmax": null,
+        "max": 10
+      }
+    ]
+  },
+  {
+    "id": "alberche-navaluenga-embalse-de-el-burgillo",
+    "river": "Alberche",
+    "section": "T5 Navaluenga - Embalse de Burguillo",
+    "grade": "II",
+    "url": "/rios/alberche/navaluenga-embalse-de-el-burgillo/",
+    "stations": [
+      "saih-tajo:AR21"
+    ],
+    "ranges": [
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 15,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "alberche-t3-puentearco-a-puentenueva-burgohondo-iii-3",
+    "river": "Alberche",
+    "section": "T3 Puentearco a PuenteNueva (Burgohondo) III (3+)",
+    "grade": "III-IV",
+    "url": "/rios/alberche/t3-puentearco-a-puentenueva-burgohondo-iii-3/",
+    "stations": [
+      "saih-tajo:AR21"
+    ],
+    "ranges": [
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 15,
+        "gmin": null,
+        "gmax": null,
+        "max": 60
+      }
+    ]
+  },
+  {
     "id": "allier-p1-allier-superieur",
     "river": "Allier",
     "section": "P1 – Allier Supérieur",
@@ -152,6 +272,46 @@
     ]
   },
   {
+    "id": "almonte-s4-jaraicejo-aldea-del-obispo",
+    "river": "Almonte",
+    "section": "S4 · Jaraicejo – Aldea del Obispo",
+    "grade": "II (3)",
+    "url": "/rios/almonte/s4-jaraicejo-aldea-del-obispo/",
+    "stations": [
+      "saih-tajo:AR50"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": 30,
+        "gmin": 40,
+        "gmax": 40,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "almonte-s5-aldea-del-obispo-molino-de-monroy",
+    "river": "Almonte",
+    "section": "S5 · Aldea del Obispo – Molino de Monroy",
+    "grade": "III (4+)",
+    "url": "/rios/almonte/s5-aldea-del-obispo-molino-de-monroy/",
+    "stations": [
+      "saih-tajo:AR50"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": 12,
+        "gmin": 12,
+        "gmax": 18,
+        "max": null
+      }
+    ]
+  },
+  {
     "id": "ara-t2-broto-a-fiscal",
     "river": "Ara",
     "section": "T2 Broto a Fiscal",
@@ -260,6 +420,46 @@
         "gmin": null,
         "gmax": null,
         "max": 80
+      }
+    ]
+  },
+  {
+    "id": "arenal-puente-cantos-arenas-de-s-pedro",
+    "river": "Arenal",
+    "section": "S1 · Puente Canto – Arenas de San Pedro",
+    "grade": "IV (4+)",
+    "url": "/rios/arenal/puente-cantos-arenas-de-s-pedro/",
+    "stations": [
+      "saih-tajo:AR34"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": 5,
+        "gmin": 5,
+        "gmax": 6,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "arenal-s2-arenas-de-san-pedro-rio-tietar",
+    "river": "Arenal",
+    "section": "S2 · Arenas de San Pedro – río Tiétar",
+    "grade": "III (4)",
+    "url": "/rios/arenal/s2-arenas-de-san-pedro-rio-tietar/",
+    "stations": [
+      "saih-tajo:AR34"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": null,
+        "gmin": 10,
+        "gmax": 10,
+        "max": null
       }
     ]
   },
@@ -920,6 +1120,66 @@
     ]
   },
   {
+    "id": "cuerpo-de-hombre-s1-la-calzada-de-bejar-montemayor-del-rio",
+    "river": "Cuerpo de Hombre",
+    "section": "S1 · La Calzada de Béjar – Montemayor del Río",
+    "grade": "II (3)",
+    "url": "/rios/cuerpo-de-hombre/s1-la-calzada-de-bejar-montemayor-del-rio/",
+    "stations": [
+      "saih-tajo:AR37"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": 15,
+        "gmin": 15,
+        "gmax": 20,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "cuerpo-de-hombre-s2-montemayor-del-rio-valdelageve",
+    "river": "Cuerpo de Hombre",
+    "section": "S2 · Montemayor del Río – Valdelageve",
+    "grade": "II (3)",
+    "url": "/rios/cuerpo-de-hombre/s2-montemayor-del-rio-valdelageve/",
+    "stations": [
+      "saih-tajo:AR37"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": 20,
+        "gmin": 20,
+        "gmax": 30,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "cuerpo-de-hombre-valdelageve-alagon",
+    "river": "Cuerpo de Hombre",
+    "section": "S3 · Valdelageve – estación AR-37",
+    "grade": "IV (5, X)",
+    "url": "/rios/cuerpo-de-hombre/valdelageve-alagon/",
+    "stations": [
+      "saih-tajo:AR37"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": 10,
+        "gmin": 10,
+        "gmax": 12,
+        "max": null
+      }
+    ]
+  },
+  {
     "id": "dabar",
     "river": "Dabar",
     "section": "Nacimiento del Dabar – acceso final",
@@ -1316,6 +1576,106 @@
     ]
   },
   {
+    "id": "escabas-s2-lagunillos-molino-de-poyatos",
+    "river": "Escabas",
+    "section": "S2 · Lagunillos – Molino de Poyatos",
+    "grade": "III (4+)",
+    "url": "/rios/escabas/s2-lagunillos-molino-de-poyatos/",
+    "stations": [
+      "saih-tajo:30628"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": 10,
+        "gmin": 10,
+        "gmax": 12,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "escabas-s3-molino-de-poyatos-la-sernilla",
+    "river": "Escabas",
+    "section": "S3 · Molino de Poyatos – La Sernilla",
+    "grade": "II (4)",
+    "url": "/rios/escabas/s3-molino-de-poyatos-la-sernilla/",
+    "stations": [
+      "saih-tajo:30628"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": 10,
+        "gmin": 10,
+        "gmax": 12,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "escabas-s4-la-sernilla-canamares",
+    "river": "Escabas",
+    "section": "S4 · La Sernilla – Cañamares",
+    "grade": "II (4)",
+    "url": "/rios/escabas/s4-la-sernilla-canamares/",
+    "stations": [
+      "saih-tajo:30628"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": 10,
+        "gmin": 10,
+        "gmax": 12,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "escabas-s5-canamares-priego-estrecho-de-priego",
+    "river": "Escabas",
+    "section": "S5 · Cañamares – Priego (Estrecho de Priego)",
+    "grade": "II (3, X)",
+    "url": "/rios/escabas/s5-canamares-priego-estrecho-de-priego/",
+    "stations": [
+      "saih-tajo:30628"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": 10,
+        "gmin": 10,
+        "gmax": 12,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "escabas-s6-priego-rio-guadiela",
+    "river": "Escabas",
+    "section": "S6 · Priego – río Guadiela",
+    "grade": "III (4)",
+    "url": "/rios/escabas/s6-priego-rio-guadiela/",
+    "stations": [
+      "saih-tajo:30628"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": 10,
+        "gmin": 10,
+        "gmax": 12,
+        "max": null
+      }
+    ]
+  },
+  {
     "id": "esera-congosto-de-ventamillo",
     "river": "Ésera",
     "section": "Congosto de ventamillo",
@@ -1624,6 +1984,46 @@
         "gmin": 0.475,
         "gmax": 0.775,
         "max": 1
+      }
+    ]
+  },
+  {
+    "id": "guadiela-s4-la-ruidera-villar-del-infantado",
+    "river": "Guadiela",
+    "section": "S4 · La Ruidera – Villar del Infantado",
+    "grade": "II (3)",
+    "url": "/rios/guadiela/s4-la-ruidera-villar-del-infantado/",
+    "stations": [
+      "saih-tajo:AR04"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": 5,
+        "gmin": 10,
+        "gmax": 10,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "guadiela-s5-villar-del-infantado-embalse-de-buendia",
+    "river": "Guadiela",
+    "section": "S5 · Villar del Infantado – embalse de Buendía",
+    "grade": "I (2)",
+    "url": "/rios/guadiela/s5-villar-del-infantado-embalse-de-buendia/",
+    "stations": [
+      "saih-tajo:AR04"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": 10,
+        "gmin": 15,
+        "gmax": 20,
+        "max": null
       }
     ]
   },
@@ -1960,6 +2360,126 @@
     ]
   },
   {
+    "id": "jarama-puente-de-la-hiruela-vado-de-matallana",
+    "river": "Jarama",
+    "section": "S1 · La Hiruela – Matallana",
+    "grade": "III (3+)",
+    "url": "/rios/jarama/puente-de-la-hiruela-vado-de-matallana/",
+    "stations": [
+      "saih-tajo:30243"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": 10,
+        "gmin": 15,
+        "gmax": 15,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "jarama-s6-rio-lozoya-torremocha",
+    "river": "Jarama",
+    "section": "S6 · Río Lozoya – Torremocha",
+    "grade": "II (2+)",
+    "url": "/rios/jarama/s6-rio-lozoya-torremocha/",
+    "stations": [
+      "saih-tajo:AR16"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": 12,
+        "gmin": 12,
+        "gmax": 20,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "jarama-s7-torremocha-puente-de-la-n-320",
+    "river": "Jarama",
+    "section": "S7 · Torremocha – puente de la N-320",
+    "grade": "II (2+)",
+    "url": "/rios/jarama/s7-torremocha-puente-de-la-n-320/",
+    "stations": [
+      "saih-tajo:AR16"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": 12,
+        "gmin": 12,
+        "gmax": 20,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "jarama-s8-puente-de-la-n-320-valdetorres-de-jarama",
+    "river": "Jarama",
+    "section": "S8 · Puente de la N-320 – Valdetorres de Jarama",
+    "grade": "II (2+)",
+    "url": "/rios/jarama/s8-puente-de-la-n-320-valdetorres-de-jarama/",
+    "stations": [
+      "saih-tajo:AR16"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": 12,
+        "gmin": 12,
+        "gmax": 20,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "jarama-s9-valdetorres-de-jarama-santo-domingo",
+    "river": "Jarama",
+    "section": "S9 · Valdetorres de Jarama – Santo Domingo",
+    "grade": "II",
+    "url": "/rios/jarama/s9-valdetorres-de-jarama-santo-domingo/",
+    "stations": [
+      "saih-tajo:AR16"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": 10,
+        "gmin": 10,
+        "gmax": 18,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "jarama-vado-de-matallana-embalse-de-el-vado",
+    "river": "Jarama",
+    "section": "S2 · Matallana – embalse de El Vado",
+    "grade": "II (3)",
+    "url": "/rios/jarama/vado-de-matallana-embalse-de-el-vado/",
+    "stations": [
+      "saih-tajo:30243"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": 10,
+        "gmin": 15,
+        "gmax": 15,
+        "max": null
+      }
+    ]
+  },
+  {
     "id": "koritnica-t1-fort-kluze-to-soca",
     "river": "Koritnica",
     "section": "T1 Fort Kluze to Soca",
@@ -2156,6 +2676,46 @@
         "gmin": 8.5,
         "gmax": 31,
         "max": 50
+      }
+    ]
+  },
+  {
+    "id": "lozoya-s1-la-angostura-las-presillas",
+    "river": "Lozoya",
+    "section": "S1 · La Angostura – Las Presillas",
+    "grade": "IV (5, X)",
+    "url": "/rios/lozoya/s1-la-angostura-las-presillas/",
+    "stations": [
+      "saih-tajo:29067"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": null,
+        "gmin": 15,
+        "gmax": 15,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "lozoya-s2-las-presillas-embalse-de-pinilla",
+    "river": "Lozoya",
+    "section": "S2 · Las Presillas – embalse de Pinilla",
+    "grade": "III",
+    "url": "/rios/lozoya/s2-las-presillas-embalse-de-pinilla/",
+    "stations": [
+      "saih-tajo:29067"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": 12,
+        "gmin": 12,
+        "gmax": 15,
+        "max": null
       }
     ]
   },
@@ -2520,6 +3080,26 @@
         "gmin": 20,
         "gmax": 90,
         "max": 250
+      }
+    ]
+  },
+  {
+    "id": "pelayo-s1-guisando-puente-de-los-llanos",
+    "river": "Pelayo",
+    "section": "S1 · Guisando – puente de Los Llanos",
+    "grade": "IV",
+    "url": "/rios/pelayo/s1-guisando-puente-de-los-llanos/",
+    "stations": [
+      "saih-tajo:AR34"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": 10,
+        "gmin": 10,
+        "gmax": 12,
+        "max": null
       }
     ]
   },
@@ -3432,6 +4012,126 @@
         "gmin": 8,
         "gmax": 20,
         "max": 30
+      }
+    ]
+  },
+  {
+    "id": "tietar-s1-garganta-de-valdetejo-la-iglesuela",
+    "river": "Tiétar",
+    "section": "S1 · Garganta de Valdetejo – La Iglesuela",
+    "grade": "III (3+)",
+    "url": "/rios/tietar/s1-garganta-de-valdetejo-la-iglesuela/",
+    "stations": [
+      "saih-tajo:AR28"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": 12,
+        "gmin": 12,
+        "gmax": 15,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "tietar-s2-la-iglesuela-buenaventura",
+    "river": "Tiétar",
+    "section": "S2 · La Iglesuela – Buenaventura",
+    "grade": "II (3)",
+    "url": "/rios/tietar/s2-la-iglesuela-buenaventura/",
+    "stations": [
+      "saih-tajo:AR28"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": 15,
+        "gmin": 35,
+        "gmax": 40,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "tietar-s3-buenaventura-hontanares",
+    "river": "Tiétar",
+    "section": "S3 · Buenaventura – Hontanares",
+    "grade": "II",
+    "url": "/rios/tietar/s3-buenaventura-hontanares/",
+    "stations": [
+      "saih-tajo:AR29"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": 20,
+        "gmin": 40,
+        "gmax": 45,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "tietar-s4-hontanares-embalse-de-rosarito",
+    "river": "Tiétar",
+    "section": "S4 · Hontanares – embalse de Rosarito",
+    "grade": "II (3)",
+    "url": "/rios/tietar/s4-hontanares-embalse-de-rosarito/",
+    "stations": [
+      "saih-tajo:AR29-AR34"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": 20,
+        "gmin": 40,
+        "gmax": 40,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "tietar-s5-aldea-tudal-pozo-del-rey",
+    "river": "Tiétar",
+    "section": "S5 · Aldea Tudal – Pozo del Rey",
+    "grade": "II (2+)",
+    "url": "/rios/tietar/s5-aldea-tudal-pozo-del-rey/",
+    "stations": [
+      "saih-tajo:39159"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": 10,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "tietar-s6-pozo-del-rey-talayuela",
+    "river": "Tiétar",
+    "section": "S6 · Pozo del Rey – Talayuela",
+    "grade": "II",
+    "url": "/rios/tietar/s6-pozo-del-rey-talayuela/",
+    "stations": [
+      "saih-tajo:39159"
+    ],
+    "ranges": [
+      {
+        "src": "Rutas SUP en embalses y ríos",
+        "on": "q",
+        "min": 10,
+        "gmin": null,
+        "gmax": null,
+        "max": null
       }
     ]
   },

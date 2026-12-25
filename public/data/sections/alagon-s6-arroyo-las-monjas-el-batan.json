@@ -61,24 +61,24 @@
   },
   "flow": {
     "gauge": "AR-43 Jerte en Galisteo; AR-48 Las Monjas",
-    "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR43#nav",
+    "gaugeUrl": "https://saihtajo.chtajo.es/#estacion=29461",
     "min": null,
     "good": null,
     "max": null,
     "units": null,
     "station": {
       "src": "saih-tajo",
-      "id": "AR43",
-      "api": false
+      "id": "29461",
+      "api": true
     },
     "stations": [
       {
         "src": "saih-tajo",
-        "id": "AR43",
-        "api": false,
+        "id": "29461",
+        "api": true,
         "name": "SAIH Tajo",
-        "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR43#nav",
-        "label": "AR-43 Jerte en Galisteo; AR-48 Las Monjas"
+        "url": "https://saihtajo.chtajo.es/#estacion=29461",
+        "label": "Galisteo"
       }
     ]
   },

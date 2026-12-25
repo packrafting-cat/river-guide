@@ -4513,6 +4513,189 @@
     ]
   },
   {
+    "src": "saih-tajo",
+    "id": "29067",
+    "name": "El Paular",
+    "url": "https://saihtajo.chtajo.es/#estacion=29067",
+    "tramos": [
+      "lozoya-s1-la-angostura-las-presillas",
+      "lozoya-s2-las-presillas-embalse-de-pinilla"
+    ]
+  },
+  {
+    "src": "saih-tajo",
+    "id": "29461",
+    "name": "Galisteo",
+    "url": "https://saihtajo.chtajo.es/#estacion=29461",
+    "tramos": [
+      "alagon-s4-montehermoso-valrio",
+      "alagon-s5-valrio-arroyo-las-monjas",
+      "alagon-s6-arroyo-las-monjas-el-batan",
+      "alagon-s7-el-batan-rincon-del-obispo",
+      "alagon-s8-rincon-del-obispo-coria"
+    ]
+  },
+  {
+    "src": "saih-tajo",
+    "id": "30243",
+    "name": "Matallana",
+    "url": "https://saihtajo.chtajo.es/#estacion=30243",
+    "tramos": [
+      "jarama-puente-de-la-hiruela-vado-de-matallana",
+      "jarama-vado-de-matallana-embalse-de-el-vado"
+    ]
+  },
+  {
+    "src": "saih-tajo",
+    "id": "30628",
+    "name": "Priego",
+    "url": "https://saihtajo.chtajo.es/#estacion=30628",
+    "tramos": [
+      "escabas-s2-lagunillos-molino-de-poyatos",
+      "escabas-s3-molino-de-poyatos-la-sernilla",
+      "escabas-s4-la-sernilla-canamares",
+      "escabas-s5-canamares-priego-estrecho-de-priego",
+      "escabas-s6-priego-rio-guadiela"
+    ]
+  },
+  {
+    "src": "saih-tajo",
+    "id": "31279",
+    "name": "Trillo",
+    "url": "https://saihtajo.chtajo.es/#estacion=31279",
+    "tramos": [
+      "tajo-fuente-de-la-falaguera-puente-de-san-pedro",
+      "tajo-tramo-de-las-gradas-alto-tajo",
+      "tajo-tramo-del-camping-al-salto-de-la-rata",
+      "tajo-tramo-fte-berro-al-puente-penalen"
+    ]
+  },
+  {
+    "src": "saih-tajo",
+    "id": "39159",
+    "name": "Pozo del Rey",
+    "url": "https://saihtajo.chtajo.es/#estacion=39159",
+    "tramos": [
+      "tietar-s5-aldea-tudal-pozo-del-rey",
+      "tietar-s6-pozo-del-rey-talayuela"
+    ]
+  },
+  {
+    "src": "saih-tajo",
+    "id": "AR04",
+    "name": "La Ruidera",
+    "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR04#nav",
+    "tramos": [
+      "guadiela-s4-la-ruidera-villar-del-infantado",
+      "guadiela-s5-villar-del-infantado-embalse-de-buendia"
+    ]
+  },
+  {
+    "src": "saih-tajo",
+    "id": "AR16",
+    "name": "Valdepeñas de la Sierra",
+    "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR16#nav",
+    "tramos": [
+      "jarama-s6-rio-lozoya-torremocha",
+      "jarama-s7-torremocha-puente-de-la-n-320",
+      "jarama-s8-puente-de-la-n-320-valdetorres-de-jarama",
+      "jarama-s9-valdetorres-de-jarama-santo-domingo"
+    ]
+  },
+  {
+    "src": "saih-tajo",
+    "id": "AR21",
+    "name": "Navaluenga",
+    "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR21#nav",
+    "tramos": [
+      "alberche-burgohondo-navaluenga",
+      "alberche-california",
+      "alberche-el-inefable",
+      "alberche-navaluenga-embalse-de-el-burgillo",
+      "alberche-t3-puentearco-a-puentenueva-burgohondo-iii-3",
+      "alberche-venta-rasquilla-puente-de-navalosa"
+    ]
+  },
+  {
+    "src": "saih-tajo",
+    "id": "AR28",
+    "name": "La Iglesuela",
+    "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR28#nav",
+    "tramos": [
+      "tietar-s1-garganta-de-valdetejo-la-iglesuela",
+      "tietar-s2-la-iglesuela-buenaventura"
+    ]
+  },
+  {
+    "src": "saih-tajo",
+    "id": "AR29",
+    "name": "Ramacastañas",
+    "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR29#nav",
+    "tramos": [
+      "tietar-s3-buenaventura-hontanares"
+    ]
+  },
+  {
+    "src": "saih-tajo",
+    "id": "AR29-AR34",
+    "name": "Tiétar en Ramacastañas + Arenal",
+    "url": "https://saihtajo.chtajo.es/#estacion=AR29-AR34",
+    "tramos": [
+      "tietar-s4-hontanares-embalse-de-rosarito"
+    ]
+  },
+  {
+    "src": "saih-tajo",
+    "id": "AR34",
+    "name": "Arenas de San Pedro",
+    "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR34#nav",
+    "tramos": [
+      "arenal-puente-cantos-arenas-de-s-pedro",
+      "arenal-s2-arenas-de-san-pedro-rio-tietar",
+      "pelayo-s1-guisando-puente-de-los-llanos"
+    ]
+  },
+  {
+    "src": "saih-tajo",
+    "id": "AR35-AR06-AR37",
+    "name": "Alagón + Francia + Cuerpo de Hombre",
+    "url": "https://saihtajo.chtajo.es/#estacion=AR35-AR06-AR37",
+    "tramos": [
+      "alagon-camping-francia-cabaloria"
+    ]
+  },
+  {
+    "src": "saih-tajo",
+    "id": "AR37",
+    "name": "Los Cotos",
+    "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR37#nav",
+    "tramos": [
+      "cuerpo-de-hombre-s1-la-calzada-de-bejar-montemayor-del-rio",
+      "cuerpo-de-hombre-s2-montemayor-del-rio-valdelageve",
+      "cuerpo-de-hombre-valdelageve-alagon"
+    ]
+  },
+  {
+    "src": "saih-tajo",
+    "id": "AR42",
+    "name": "El Torno",
+    "url": "https://saihtajo.chtajo.es/#estacion=AR42",
+    "tramos": [
+      "jerte-alto-jerte",
+      "jerte-bajo-jerte"
+    ]
+  },
+  {
+    "src": "saih-tajo",
+    "id": "AR50",
+    "name": "Molino Buitrera",
+    "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR50#nav",
+    "tramos": [
+      "almonte-s4-jaraicejo-aldea-del-obispo",
+      "almonte-s5-aldea-del-obispo-molino-de-monroy"
+    ]
+  },
+  {
     "src": "sepa",
     "id": "133060",
     "name": "Auchendrane",

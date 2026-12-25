@@ -79,16 +79,16 @@
     "station": {
       "src": "saih-tajo",
       "id": "AR34",
-      "api": false
+      "api": true
     },
     "stations": [
       {
         "src": "saih-tajo",
         "id": "AR34",
-        "api": false,
+        "api": true,
         "name": "SAIH Tajo",
         "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR34#nav",
-        "label": "AR-34 Arenas de San Pedro"
+        "label": "Arenas de San Pedro"
       }
     ]
   },
