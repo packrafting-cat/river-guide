@@ -1,0 +1,115 @@
+{
+  "id": "rm-4843",
+  "river": "Kelvin",
+  "section": "Tramo sin nombre",
+  "country": "Reino Unido",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    55.8905,
+    -4.3018
+  ],
+  "end": [
+    55.8654,
+    -4.3073
+  ],
+  "km": 5.4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1809
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "50",
+    "good": "80",
+    "max": "160",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.5,
+        "gmin": 0.6,
+        "gmax": 1.2,
+        "max": 1.6
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "6fa6a496-a6f2-55e2-b4a4-ebe11ba16cf7",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/6fa6a496-a6f2-55e2-b4a4-ebe11ba16cf7"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=4843",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/6fa6a496-a6f2-55e2-b4a4-ebe11ba16cf7.H"
+  },
+  "countries": [
+    "Reino Unido",
+    "Escocia"
+  ],
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5.4,
+    "matched": true
+  },
+  "page": "/rios/kelvin/rm4843/",
+  "rivermap": {
+    "id": 4843,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

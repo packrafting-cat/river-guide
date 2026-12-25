@@ -1,0 +1,120 @@
+{
+  "id": "rm-1363",
+  "river": "Tarn",
+  "section": "Trébas - Courris",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Trébas",
+  "takeOut": "Courris",
+  "start": [
+    43.9413,
+    2.4826
+  ],
+  "end": [
+    43.9421,
+    2.399
+  ],
+  "km": 10.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "kayak-cevennes",
+      "title": "Kayak Cévennes",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1807
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "-60",
+    "good": "-30",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": -0.6,
+        "gmin": -0.3,
+        "gmax": -0.3,
+        "max": null
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "e883f951-2e5f-4649-8a97-99c09cbcd67d",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/e883f951-2e5f-4649-8a97-99c09cbcd67d"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1363",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/e883f951-2e5f-4649-8a97-99c09cbcd67d.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 10.6,
+    "matched": true
+  },
+  "page": "/rios/tarn/trebas-courris-rm1363/",
+  "rivermap": {
+    "id": 1363,
+    "type": "section",
+    "spots": "(II+)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

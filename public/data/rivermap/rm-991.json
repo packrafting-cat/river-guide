@@ -1,0 +1,112 @@
+{
+  "id": "rm-991",
+  "river": "Halbammer",
+  "section": "Tramo sin nombre",
+  "country": "Alemania",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    47.6316,
+    10.9675
+  ],
+  "end": [
+    47.6467,
+    10.9694
+  ],
+  "km": 2.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1775
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "8",
+    "good": "15",
+    "max": "23",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 8,
+        "gmin": 15,
+        "gmax": 15,
+        "max": 23
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "0bbc6dd7-2ab3-5a4d-a356-32a0e739a11c",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/0bbc6dd7-2ab3-5a4d-a356-32a0e739a11c"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=991",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/0bbc6dd7-2ab3-5a4d-a356-32a0e739a11c.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 2.2,
+    "matched": true
+  },
+  "page": "/rios/halbammer/rm991/",
+  "rivermap": {
+    "id": 991,
+    "type": "section",
+    "spots": "(X)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "id": "rm-5187",
+  "river": "Zakopianka",
+  "section": "Zakopane",
+  "country": "Polonia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    49.3117,
+    19.966
+  ],
+  "end": [
+    49.3402,
+    20.0023
+  ],
+  "km": 4.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1848
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "4",
+    "good": "9",
+    "max": "15",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 4,
+        "gmin": 6,
+        "gmax": 12,
+        "max": 15
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "45110770-1b8f-3cda-86f7-3d933ebdcca1",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/45110770-1b8f-3cda-86f7-3d933ebdcca1"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=5187",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/45110770-1b8f-3cda-86f7-3d933ebdcca1.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4.8,
+    "matched": true
+  },
+  "page": "/rios/zakopianka/zakopane-rm5187/",
+  "rivermap": {
+    "id": 5187,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

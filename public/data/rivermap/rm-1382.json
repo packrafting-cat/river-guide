@@ -1,0 +1,112 @@
+{
+  "id": "rm-1382",
+  "river": "Steinbach/Leiterbach",
+  "section": "Tramo sin nombre",
+  "country": "Alemania",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    47.6438,
+    8.126
+  ],
+  "end": [
+    47.6253,
+    8.0919
+  ],
+  "km": 3.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1754
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "90",
+    "good": "110",
+    "max": "150",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.9,
+        "gmin": 1.1,
+        "gmax": 1.1,
+        "max": 1.5
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "3abf948a-35e9-5a29-bec7-06a6addf61f2",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/3abf948a-35e9-5a29-bec7-06a6addf61f2"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1382",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/3abf948a-35e9-5a29-bec7-06a6addf61f2.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.8,
+    "matched": true
+  },
+  "page": "/rios/steinbach-leiterbach/rm1382/",
+  "rivermap": {
+    "id": 1382,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

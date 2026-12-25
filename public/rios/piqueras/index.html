@@ -72,7 +72,7 @@
     </div></section>
     <div class="wrap idx">
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#tramos">Tramos</a><a href="#mapa">Mapa</a><a href="#caudal">Caudal ahora</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#tramos">Tramos</a><a href="#mapa">Mapa</a><a href="#caudal">Caudal ahora</a><a href="#fuentes">Fuentes y medidores</a></nav>
       <dl class="facts tr-facts rio-stats"><div><dt>Tramos</dt><dd>1</dd></div><div><dt>Kilómetros</dt><dd><span data-km="6.3">6,3 km</span><small>suma de los tramos</small></dd></div><div><dt>Dificultad</dt><dd>Clase IV</dd></div></dl>
       
 
@@ -97,14 +97,20 @@
 
       
 
-      
+      <section id="fuentes" class="tr-block"><h2>Fuentes y medidores</h2>
+        
+        <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
+          <tbody><tr><td><a href="/rios/piqueras/presa-de-pajares-cruce-de-villoslada/">Presa de Pajares – cruce de Villoslada</a></td><td><a href="https://rivermap.org/hinweise.php?id=1494" target="_blank" rel="noopener" title="Rivermap · Presa de Pajares – cruce de Villoslada">↗</a></td></tr></tbody></table></div>
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://graph.rivermap.org/calibration/8996f361-0537-4c28-8742-7d76cee9d502" target="_blank" rel="noopener">8996f361-0537-4c28-8742-7d76cee9d502 ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 1 tramo con medidor propio</small></li></ul>
+        <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
+      </section>
 
       
 
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Piqueras","map":[{"id":"piqueras-presa-de-pajares-cruce-de-villoslada","n":"Presa de Pajares – cruce de Villoslada","p":"/rios/piqueras/presa-de-pajares-cruce-de-villoslada/","g":"IV (5)","c":"#e0671f","s":[42.09085,-2.61322],"e":[42.12425,-2.65159],"t":true,"k":6.3}],"flow":[{"id":"piqueras-presa-de-pajares-cruce-de-villoslada","kind":"river","grade":"IV (5)","flow":{"gauge":"Aforo de Pajares","gaugeUrl":null,"min":"3,5","good":null,"max":null,"units":null,"ranges":[{"src":"Al sur del Pirineo","on":"q","min":3.5,"gmin":6,"gmax":8,"max":null}]},"links":null}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Piqueras","map":[{"id":"piqueras-presa-de-pajares-cruce-de-villoslada","n":"Presa de Pajares – cruce de Villoslada","p":"/rios/piqueras/presa-de-pajares-cruce-de-villoslada/","g":"IV (5)","c":"#e0671f","s":[42.09085,-2.61322],"e":[42.12425,-2.65159],"t":true,"k":6.3}],"flow":[{"id":"piqueras-presa-de-pajares-cruce-de-villoslada","kind":"river","grade":"IV (5)","flow":{"gauge":"Aforo de Pajares","gaugeUrl":null,"min":"4","good":"6","max":"12","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":4,"gmin":5,"gmax":9,"max":12},{"src":"Al sur del Pirineo","on":"q","min":3.5,"gmin":6,"gmax":8,"max":null}],"stations":[{"src":"rivermap","id":"8996f361-0537-4c28-8742-7d76cee9d502","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/8996f361-0537-4c28-8742-7d76cee9d502"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=1494"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">

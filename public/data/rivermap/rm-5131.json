@@ -1,0 +1,112 @@
+{
+  "id": "rm-5131",
+  "river": "Kvačianka",
+  "section": "Kvačianska dolina / Illegal",
+  "country": "Eslovaquia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    49.2071,
+    19.5488
+  ],
+  "end": [
+    49.1787,
+    19.5417
+  ],
+  "km": 3.9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1743
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "130",
+    "good": "145",
+    "max": "155",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.3,
+        "gmin": 1.35,
+        "gmax": 1.5,
+        "max": 1.55
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "84720044-d7a8-3840-b703-5dd0c852f9d5",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/84720044-d7a8-3840-b703-5dd0c852f9d5"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=5131",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/84720044-d7a8-3840-b703-5dd0c852f9d5.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.9,
+    "matched": true
+  },
+  "page": "/rios/kvacianka/kvacianska-dolina-illegal-rm5131/",
+  "rivermap": {
+    "id": 5131,
+    "type": "section",
+    "spots": null,
+    "ban": true,
+    "indirect": false,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

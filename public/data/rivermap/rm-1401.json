@@ -1,0 +1,112 @@
+{
+  "id": "rm-1401",
+  "river": "Limana",
+  "section": "Tramo sin nombre",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    46.0705,
+    12.1835
+  ],
+  "end": [
+    46.0841,
+    12.1513
+  ],
+  "km": 3.4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1808
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "250",
+    "good": "300",
+    "max": "350",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 2.5,
+        "gmin": 3,
+        "gmax": 3,
+        "max": 3.5
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "ad757f15-4120-43f1-a8f9-ad6fe462cf23",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/ad757f15-4120-43f1-a8f9-ad6fe462cf23"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1401",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/ad757f15-4120-43f1-a8f9-ad6fe462cf23.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.4,
+    "matched": true
+  },
+  "page": "/rios/limana/rm1401/",
+  "rivermap": {
+    "id": 1401,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -82,10 +82,20 @@
   "flow": {
     "gauge": "Station Argelès-Gazost (Gave de Pau)",
     "gaugeUrl": "https://www.vigicrues.gouv.fr/station/Q470101001",
-    "min": null,
-    "good": null,
+    "min": "20",
+    "good": "45",
     "max": null,
-    "units": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.2,
+        "gmin": 0.3,
+        "gmax": 0.7,
+        "max": null
+      }
+    ],
     "station": {
       "src": "hubeau",
       "id": "Q470101001",
@@ -99,6 +109,14 @@
         "name": "Hub'Eau / Vigicrues (Francia)",
         "url": "https://www.vigicrues.gouv.fr/station/Q470101001",
         "label": "Station Argelès-Gazost (Gave de Pau)"
+      },
+      {
+        "src": "rivermap",
+        "id": "20dd6779-c965-4815-b464-492f406044a4",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/20dd6779-c965-4815-b464-492f406044a4"
       }
     ]
   },
@@ -111,7 +129,8 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "blog": "https://blog.packrafting.cat/packraft-gave-de-pau"
+    "blog": "https://blog.packrafting.cat/packraft-gave-de-pau",
+    "rivermap": "https://rivermap.org/hinweise.php?id=5031"
   },
   "countries": null,
   "track": {

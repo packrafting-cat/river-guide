@@ -59,10 +59,20 @@
   "flow": {
     "gauge": null,
     "gaugeUrl": null,
-    "min": null,
-    "good": null,
+    "min": "80",
+    "good": "100",
     "max": null,
     "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.8,
+        "gmin": 0.9,
+        "gmax": 1.1,
+        "max": null
+      }
+    ],
     "stations": [
       {
         "src": "rivermap",

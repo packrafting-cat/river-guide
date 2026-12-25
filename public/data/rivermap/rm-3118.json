@@ -1,0 +1,112 @@
+{
+  "id": "rm-3118",
+  "river": "Brembo di Mezzoldo",
+  "section": "Tramo sin nombre",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    45.9888,
+    9.6717
+  ],
+  "end": [
+    45.9722,
+    9.6495
+  ],
+  "km": 3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1857
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "50",
+    "good": null,
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.5,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "e7fcc394-94a2-4c98-b936-c5aa9d13289e",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/e7fcc394-94a2-4c98-b936-c5aa9d13289e"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=3118",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/e7fcc394-94a2-4c98-b936-c5aa9d13289e.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3,
+    "matched": true
+  },
+  "page": "/rios/brembo-di-mezzoldo/rm3118/",
+  "rivermap": {
+    "id": 3118,
+    "type": "section",
+    "spots": "(X)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,10 +1,10 @@
 {
- "pages": 4768,
- "missing": 3455,
+ "pages": 5028,
+ "missing": 3545,
  "list": [
   {
    "t": "Menú",
-   "pages": 4011,
+   "pages": 4271,
    "langs": [
     "en",
     "ca",
@@ -16,7 +16,7 @@
   },
   {
    "t": "RiverMap",
-   "pages": 2730,
+   "pages": 3026,
    "langs": [
     "en",
     "ca",
@@ -28,7 +28,7 @@
   },
   {
    "t": "Lat / Lon",
-   "pages": 2472,
+   "pages": 2622,
    "langs": [
     "en",
     "ca",
@@ -40,7 +40,7 @@
   },
   {
    "t": "/fuentes/",
-   "pages": 2472,
+   "pages": 2622,
    "langs": [
     "en",
     "ca",
@@ -52,7 +52,7 @@
   },
   {
    "t": "(ODbL)",
-   "pages": 2027,
+   "pages": 2174,
    "langs": [
     "en",
     "ca",
@@ -64,7 +64,7 @@
   },
   {
    "t": "ODbL 1.0",
-   "pages": 1724,
+   "pages": 1874,
    "langs": [
     "en",
     "ca",
@@ -76,7 +76,7 @@
   },
   {
    "t": "Nuestro fichero derivado",
-   "pages": 1717,
+   "pages": 1867,
    "langs": [
     "en",
     "ca",
@@ -88,7 +88,7 @@
   },
   {
    "t": "RiverMap.",
-   "pages": 1309,
+   "pages": 1459,
    "langs": [
     "en",
     "ca",
@@ -136,7 +136,7 @@
   },
   {
    "t": "ISBN",
-   "pages": 298,
+   "pages": 307,
    "langs": [
     "en",
     "ca",
@@ -148,7 +148,7 @@
   },
   {
    "t": "Rivers Publishing",
-   "pages": 192,
+   "pages": 199,
    "langs": [
     "en",
     "ca",
@@ -172,7 +172,7 @@
   },
   {
    "t": "White Water Pyrenees",
-   "pages": 99,
+   "pages": 101,
    "langs": [
     "en",
     "ca",
@@ -181,6 +181,18 @@
     "pl"
    ],
    "example": "/libros/"
+  },
+  {
+   "t": "Patrick Santal (Association Rivières Sauvages)",
+   "pages": 100,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/ara/broto-fiscal/"
   },
   {
    "t": "Rivières nature en France",
@@ -193,18 +205,6 @@
     "pl"
    ],
    "example": "/libros/"
-  },
-  {
-   "t": "Patrick Santal (Association Rivières Sauvages)",
-   "pages": 98,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/ara/broto-fiscal/"
   },
   {
    "t": "Laurent Nicolet",
@@ -267,20 +267,8 @@
    "example": "/rios/alagon/camping-francia-cabaloria/"
   },
   {
-   "t": "Luis Mora",
-   "pages": 75,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/luis-mora/"
-  },
-  {
    "t": "White Water South Alps",
-   "pages": 72,
+   "pages": 77,
    "langs": [
     "en",
     "ca",
@@ -292,7 +280,7 @@
   },
   {
    "t": "Peter Knowles e Ian Beecroft",
-   "pages": 71,
+   "pages": 76,
    "langs": [
     "en",
     "ca",
@@ -301,6 +289,18 @@
     "pl"
    ],
    "example": "/rios/ayasse/cascate-serquere-hone-rm626/"
+  },
+  {
+   "t": "Luis Mora",
+   "pages": 75,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/luis-mora/"
   },
   {
    "t": "Rutas SUP en embalses y ríos",
@@ -411,6 +411,18 @@
    "example": "/companeros/vanessa-boldu/"
   },
   {
+   "t": "Standardstrecke",
+   "pages": 37,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/defereggenbach-schwarzach/"
+  },
+  {
    "t": "Chris Cuozzo",
    "pages": 36,
    "langs": [
@@ -433,6 +445,18 @@
     "pl"
    ],
    "example": "/companeros/dirk-howing/"
+  },
+  {
+   "t": "III+",
+   "pages": 35,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/adour/bassin-de-slalom-de-bagneres-de-b-bassin-de-slalom-de-tarbes-rm1399/"
   },
   {
    "t": "BH White Water",
@@ -469,30 +493,6 @@
     "pl"
    ],
    "example": "/companeros/borja-ramos/"
-  },
-  {
-   "t": "Standardstrecke",
-   "pages": 33,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/defereggenbach-schwarzach/"
-  },
-  {
-   "t": "III+",
-   "pages": 31,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/adour/bassin-de-slalom-de-bagneres-de-b-bassin-de-slalom-de-tarbes-rm1399/"
   },
   {
    "t": "Laia Vidal",
@@ -615,6 +615,18 @@
    "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
   },
   {
+   "t": "Henri Denis",
+   "pages": 25,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/ardeche/astet-aleyrac-rm718/"
+  },
+  {
    "t": "Edu Muñoz",
    "pages": 24,
    "langs": [
@@ -649,18 +661,6 @@
     "pl"
    ],
    "example": "/rios/aar/thun-berna/"
-  },
-  {
-   "t": "Henri Denis",
-   "pages": 23,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/ardeche/astet-aleyrac-rm718/"
   },
   {
    "t": "Obere",
@@ -699,6 +699,30 @@
    "example": "/cuencas/rodano/"
   },
   {
+   "t": "· 1 tramo",
+   "pages": 20,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/berlin/"
+  },
+  {
+   "t": "Rivermap · Upper",
+   "pages": 19,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/braan/"
+  },
+  {
    "t": "Edu Porras",
    "pages": 18,
    "langs": [
@@ -735,7 +759,7 @@
    "example": "/libros/"
   },
   {
-   "t": "· 1 tramo",
+   "t": "Kayak Cévennes",
    "pages": 18,
    "langs": [
     "en",
@@ -744,19 +768,7 @@
     "it",
     "pl"
    ],
-   "example": "/rios/berlin/"
-  },
-  {
-   "t": "Rivermap · Upper",
-   "pages": 18,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/braan/"
+   "example": "/libros/"
   },
   {
    "t": "Wasserfallstrecke",
@@ -1047,7 +1059,7 @@
    "example": "/libros/"
   },
   {
-   "t": "Kayak Cévennes",
+   "t": "Scottish White Water: The SCA Guidebook",
    "pages": 16,
    "langs": [
     "en",
@@ -1081,6 +1093,18 @@
     "pl"
    ],
    "example": "/rios/aveyron/compolibat-villefranche-de-rouergue/"
+  },
+  {
+   "t": "Pesda Press",
+   "pages": 16,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/dochart/falls-of-dochart/"
   },
   {
    "t": "Miquel",
@@ -1131,6 +1155,18 @@
    "example": "/rios/braan/gorge-rm4808/"
   },
   {
+   "t": "Scottish Canoe Association",
+   "pages": 15,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/dochart/falls-of-dochart/"
+  },
+  {
    "t": "Stéphane Roux, Lionel Fine y Jérôme Guerry",
    "pages": 15,
    "langs": [
@@ -1177,18 +1213,6 @@
     "pl"
    ],
    "example": "/cuencas/ebro/"
-  },
-  {
-   "t": "Scottish White Water: The SCA Guidebook",
-   "pages": 14,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/libros/"
   },
   {
    "t": "Franz Bettinger",
@@ -1239,18 +1263,6 @@
    "example": "/rios/biostica/biostica/"
   },
   {
-   "t": "Pesda Press",
-   "pages": 14,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/dochart/falls-of-dochart/"
-  },
-  {
    "t": "Alex Carmona",
    "pages": 13,
    "langs": [
@@ -1275,7 +1287,7 @@
    "example": "/companeros/josep-vilella/"
   },
   {
-   "t": "Scottish Canoe Association",
+   "t": "Standard",
    "pages": 13,
    "langs": [
     "en",
@@ -1284,7 +1296,7 @@
     "it",
     "pl"
    ],
-   "example": "/rios/dochart/falls-of-dochart/"
+   "example": "/paises/polonia/"
   },
   {
    "t": "Migui",
@@ -1321,18 +1333,6 @@
     "pl"
    ],
    "example": "/cuencas/ebro/"
-  },
-  {
-   "t": "Standard",
-   "pages": 12,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/paises/polonia/"
   },
   {
    "t": "Rivermap · Lower",
@@ -1372,6 +1372,18 @@
   },
   {
    "t": "Unterer",
+   "pages": 12,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/defereggenbach-schwarzach/"
+  },
+  {
+   "t": "Rivermap · Standardstrecke",
    "pages": 12,
    "langs": [
     "en",
@@ -1575,6 +1587,18 @@
    "example": "/cuencas/tajo/"
   },
   {
+   "t": "(Prohibited!)",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/chequia/"
+  },
+  {
    "t": "Perthshire",
    "pages": 11,
    "langs": [
@@ -1609,18 +1633,6 @@
     "pl"
    ],
    "example": "/rios/burbia/"
-  },
-  {
-   "t": "Rivermap · Standardstrecke",
-   "pages": 11,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/defereggenbach-schwarzach/"
   },
   {
    "t": "Golo",
@@ -1753,6 +1765,30 @@
     "pl"
    ],
    "example": "/rios/reuss/amsteg-autobahnrastplatz-erstfeld-rm35/"
+  },
+  {
+   "t": "Trébas - Courris",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/tarn/"
+  },
+  {
+   "t": "Marsal - Les Avalats",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/tarn/"
   },
   {
    "t": "Cumpadials - Trun",
@@ -2235,6 +2271,66 @@
    "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
   },
   {
+   "t": "Alagna - Balma",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/sesia/alagna-balma-rm223/"
+  },
+  {
+   "t": "Balma - Buzzo",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/sesia/alagna-balma-rm223/"
+  },
+  {
+   "t": "Buzzo - Otra",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/sesia/alagna-balma-rm223/"
+  },
+  {
+   "t": "Mollia - Piode",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/sesia/alagna-balma-rm223/"
+  },
+  {
+   "t": "Gole (Scopetta - Balmuccia)",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/sesia/alagna-balma-rm223/"
+  },
+  {
    "t": "Ebnat-Kappel - Lichtensteig",
    "pages": 10,
    "langs": [
@@ -2679,6 +2775,102 @@
    "example": "/rios/isarco-eisack/campo-trens-freienfeld-mezzaselva-mittewald-rm686/"
   },
   {
+   "t": "Achestürze (Tumpen - Habichen)",
+   "pages": 9,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
+  },
+  {
+   "t": "Kühtrain Schlucht",
+   "pages": 9,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
+  },
+  {
+   "t": "Obere (Sölden - Bruggen)",
+   "pages": 9,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
+  },
+  {
+   "t": "Bruggen - Astlehn",
+   "pages": 9,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
+  },
+  {
+   "t": "Mittlere (Au - Köfelser Brücke)",
+   "pages": 9,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
+  },
+  {
+   "t": "Köfelser Strecke (Brücke - Umhausen)",
+   "pages": 9,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
+  },
+  {
+   "t": "Wellerbrücke (Habichen - Oetz)",
+   "pages": 9,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
+  },
+  {
+   "t": "Untere (Oetz - Haiming)",
+   "pages": 9,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
+  },
+  {
    "t": "Raundalselvi",
    "pages": 9,
    "langs": [
@@ -2917,6 +3109,18 @@
     "pl"
    ],
    "example": "/rios/ahansal/ahansal-integral/"
+  },
+  {
+   "t": "Untere",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/ammer/"
   },
   {
    "t": "«Ara»",
@@ -3339,7 +3543,7 @@
    "example": "/rios/isarco-eisack/campo-trens-freienfeld-mezzaselva-mittewald-rm686/"
   },
   {
-   "t": "Bagni di Cravegia - Comologno",
+   "t": "Durchbruchsschlucht (Bobojach - Gries)",
    "pages": 8,
    "langs": [
     "en",
@@ -3348,10 +3552,10 @@
     "it",
     "pl"
    ],
-   "example": "/rios/isorno/bagni-di-cravegia-comologno-rm220/"
+   "example": "/rios/isel/durchbruchsschlucht-bobojach-gries-rm671/"
   },
   {
-   "t": "Comologno - Vocaglia",
+   "t": "Hintere Isel",
    "pages": 8,
    "langs": [
     "en",
@@ -3360,10 +3564,10 @@
     "it",
     "pl"
    ],
-   "example": "/rios/isorno/bagni-di-cravegia-comologno-rm220/"
+   "example": "/rios/isel/durchbruchsschlucht-bobojach-gries-rm671/"
   },
   {
-   "t": "Vocaglia - Bolle",
+   "t": "Virgenschlucht",
    "pages": 8,
    "langs": [
     "en",
@@ -3372,10 +3576,10 @@
     "it",
     "pl"
    ],
-   "example": "/rios/isorno/bagni-di-cravegia-comologno-rm220/"
+   "example": "/rios/isel/durchbruchsschlucht-bobojach-gries-rm671/"
   },
   {
-   "t": "Bolle - Mosogno di Sotto",
+   "t": "PreKaterakt",
    "pages": 8,
    "langs": [
     "en",
@@ -3384,10 +3588,10 @@
     "it",
     "pl"
    ],
-   "example": "/rios/isorno/bagni-di-cravegia-comologno-rm220/"
+   "example": "/rios/isel/durchbruchsschlucht-bobojach-gries-rm671/"
   },
   {
-   "t": "Mosogno di Sotto - Captazione dell'acqua",
+   "t": "Iselkatarakt",
    "pages": 8,
    "langs": [
     "en",
@@ -3396,211 +3600,7 @@
     "it",
     "pl"
    ],
-   "example": "/rios/isorno/bagni-di-cravegia-comologno-rm220/"
-  },
-  {
-   "t": "Captazione dell'acqua - Loco",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/isorno/bagni-di-cravegia-comologno-rm220/"
-  },
-  {
-   "t": "Loco - Golino",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/isorno/bagni-di-cravegia-comologno-rm220/"
-  },
-  {
-   "t": "Soča river en packraft",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/koritnica/"
-  },
-  {
-   "t": "Landquart",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/landquart/gulfia-serneus-rm4919/"
-  },
-  {
-   "t": "Achestürze (Tumpen - Habichen)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
-  },
-  {
-   "t": "Kühtrain Schlucht",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
-  },
-  {
-   "t": "Obere (Sölden - Bruggen)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
-  },
-  {
-   "t": "Bruggen - Astlehn",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
-  },
-  {
-   "t": "Mittlere (Au - Köfelser Brücke)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
-  },
-  {
-   "t": "Köfelser Strecke (Brücke - Umhausen)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
-  },
-  {
-   "t": "Wellerbrücke (Habichen - Oetz)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
-  },
-  {
-   "t": "Claro - Bellinzona",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/ticino/claro-bellinzona-rm127/"
-  },
-  {
-   "t": "Oberer 1 (Bedretto - Fontana)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/ticino/claro-bellinzona-rm127/"
-  },
-  {
-   "t": "Oberer 2 (Fontana - Airolo)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/ticino/claro-bellinzona-rm127/"
-  },
-  {
-   "t": "Stalvedro - E.W. Ritom",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/ticino/claro-bellinzona-rm127/"
-  },
-  {
-   "t": "E.W. Ritom - Rodi-Fiesso",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/ticino/claro-bellinzona-rm127/"
-  },
-  {
-   "t": "Ticinetto - Giornico",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/ticino/claro-bellinzona-rm127/"
+   "example": "/rios/isel/durchbruchsschlucht-bobojach-gries-rm671/"
   }
  ]
 }

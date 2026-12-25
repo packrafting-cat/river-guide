@@ -1,0 +1,112 @@
+{
+  "id": "rm-3122",
+  "river": "Mella",
+  "section": "Tramo sin nombre",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    45.7897,
+    10.2695
+  ],
+  "end": [
+    45.7239,
+    10.2318
+  ],
+  "km": 9.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1759
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "-75",
+    "good": "-55",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": -0.75,
+        "gmin": -0.55,
+        "gmax": -0.55,
+        "max": null
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "8f56513f-13eb-4ac1-ba25-596b7e1d30f0",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/8f56513f-13eb-4ac1-ba25-596b7e1d30f0"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=3122",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/8f56513f-13eb-4ac1-ba25-596b7e1d30f0.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 9.3,
+    "matched": true
+  },
+  "page": "/rios/mella/rm3122/",
+  "rivermap": {
+    "id": 3122,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

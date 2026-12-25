@@ -62,16 +62,34 @@
   "flow": {
     "gauge": null,
     "gaugeUrl": "https://www.hydro.eaufrance.fr/stationhydro/X043401001/fiche",
-    "min": null,
-    "good": null,
-    "max": null,
-    "units": null,
+    "min": "36",
+    "good": "56",
+    "max": "80",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 36,
+        "gmin": 56,
+        "gmax": 56,
+        "max": 80
+      }
+    ],
     "station": {
       "src": "hubeau",
       "id": "X043401001",
       "api": true
     },
     "stations": [
+      {
+        "src": "hubeau",
+        "id": "X045401001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.vigicrues.gouv.fr/station/X045401001",
+        "label": "Le Lauzet-Ubaye [Roche-Rousse]"
+      },
       {
         "src": "hubeau",
         "id": "X043401001",

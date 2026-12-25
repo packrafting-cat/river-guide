@@ -1,0 +1,115 @@
+{
+  "id": "rm-4943",
+  "river": "Annan",
+  "section": "Tramo sin nombre",
+  "country": "Reino Unido",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    55.1557,
+    -3.4095
+  ],
+  "end": [
+    54.9865,
+    -3.266
+  ],
+  "km": 34,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "I",
+  "gmin": 1,
+  "gmax": 1,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1828
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": null,
+    "good": "100",
+    "max": "170",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": null,
+        "gmin": 0.6,
+        "gmax": 1.46,
+        "max": 1.7
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "4d5f3988-4673-451f-a484-dcaa2b5877a9",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/4d5f3988-4673-451f-a484-dcaa2b5877a9"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=4943",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/4d5f3988-4673-451f-a484-dcaa2b5877a9.H"
+  },
+  "countries": [
+    "Reino Unido",
+    "Escocia"
+  ],
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 34,
+    "matched": true
+  },
+  "page": "/rios/annan/rm4943/",
+  "rivermap": {
+    "id": 4943,
+    "type": "section",
+    "spots": "(II)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 6.5,
+    "max": 9,
+    "text": "6,5–9 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "id": "rm-3003",
+  "river": "Bidente di Pietrapazza",
+  "section": "Tramo sin nombre",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    43.8882,
+    11.901
+  ],
+  "end": [
+    43.9458,
+    11.9081
+  ],
+  "km": 9.4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1796
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "70",
+    "good": "95",
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.7,
+        "gmin": 0.95,
+        "gmax": 0.95,
+        "max": null
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "797ba55d-5d58-486e-91f1-a6f1df55a6aa",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/797ba55d-5d58-486e-91f1-a6f1df55a6aa"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=3003",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/797ba55d-5d58-486e-91f1-a6f1df55a6aa.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 9.4,
+    "matched": true
+  },
+  "page": "/rios/bidente-di-pietrapazza/rm3003/",
+  "rivermap": {
+    "id": 3003,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -3473,7 +3473,8 @@
       "ubaye-t1-ubaye-sortie-des-gorges-de-st-paul-jausiers",
       "ubaye-t3-ubaye-les-thuiles-la-fresquiere",
       "ubaye-t4-ubaye-ex-infrans-la-fresquiere-le-martinet",
-      "ubaye-t6-ubaye-infrans-du-bas-le-lauzet-le-lac"
+      "ubaye-t6-ubaye-infrans-du-bas-le-lauzet-le-lac",
+      "bachelard-t1-bajo-bachelard"
     ]
   },
   {
@@ -5226,6 +5227,15 @@
     "url": "https://vodostaji.voda.ba/#9018",
     "tramos": [
       "sanica-sanica-donja-salesevici"
+    ]
+  },
+  {
+    "src": "voda-ba",
+    "id": "9020",
+    "name": "Dabar",
+    "url": "https://vodostaji.voda.ba/#9020",
+    "tramos": [
+      "dabar"
     ]
   }
 ]

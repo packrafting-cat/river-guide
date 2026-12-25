@@ -1,0 +1,112 @@
+{
+  "id": "rm-1571",
+  "river": "Arga",
+  "section": "Eugui-Zubiri",
+  "country": "España",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    42.9699,
+    -1.515
+  ],
+  "end": [
+    42.9365,
+    -1.5025
+  ],
+  "km": 6.1,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1785
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "4",
+    "good": "12",
+    "max": "20",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 4,
+        "gmin": 6,
+        "gmax": 16,
+        "max": 20
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "00b08b6a-ac22-48ed-8b10-5b8be2b4ca31",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/00b08b6a-ac22-48ed-8b10-5b8be2b4ca31"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1571",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/00b08b6a-ac22-48ed-8b10-5b8be2b4ca31.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 6.1,
+    "matched": true
+  },
+  "page": "/rios/arga/eugui-zubiri-rm1571/",
+  "rivermap": {
+    "id": 1571,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

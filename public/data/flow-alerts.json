@@ -432,6 +432,26 @@
     ]
   },
   {
+    "id": "bachelard-t1-bajo-bachelard",
+    "river": "Bachelard",
+    "section": "T1 Bajo Bachelard",
+    "grade": "III-IV",
+    "url": "/rios/bachelard/t1-bajo-bachelard/",
+    "stations": [
+      "hubeau:X045401001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 36,
+        "gmin": 56,
+        "gmax": 56,
+        "max": 80
+      }
+    ]
+  },
+  {
     "id": "cabe-t1-alto-cabe",
     "river": "Cabe",
     "section": "T1 Alto Cabe",
@@ -876,6 +896,26 @@
         "gmin": 283,
         "gmax": 565.5,
         "max": 707
+      }
+    ]
+  },
+  {
+    "id": "dabar",
+    "river": "Dabar",
+    "section": "Nacimiento del Dabar – acceso final",
+    "grade": "II-III",
+    "url": "/rios/dabar/dabar/",
+    "stations": [
+      "voda-ba:9020"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0,
+        "gmin": 0.15,
+        "gmax": 1.75,
+        "max": 2.5
       }
     ]
   },
@@ -1528,6 +1568,26 @@
     ]
   },
   {
+    "id": "gave-de-pau-villelongue-argeles-gazost",
+    "river": "Gave de Pau",
+    "section": "Villelongue – Argelès-Gazost",
+    "grade": "II-III",
+    "url": "/rios/gave-de-pau/villelongue-argeles-gazost/",
+    "stations": [
+      "hubeau:Q470101001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.2,
+        "gmin": 0.3,
+        "gmax": 0.7,
+        "max": null
+      }
+    ]
+  },
+  {
     "id": "giffre-gorges-tines-sixt-fer-a-cheval-samoens",
     "river": "Giffre",
     "section": "Gorges Tines - Sixt Fer a cheval - Samoens",
@@ -1876,6 +1936,26 @@
         "gmin": 20,
         "gmax": 45,
         "max": 60
+      }
+    ]
+  },
+  {
+    "id": "koritnica-t1-fort-kluze-to-soca",
+    "river": "Koritnica",
+    "section": "T1 Fort Kluze to Soca",
+    "grade": "III-IV",
+    "url": "/rios/koritnica/t1-fort-kluze-to-soca/",
+    "stations": [
+      "arso:H8240"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 5,
+        "gmin": 8,
+        "gmax": 20,
+        "max": 25
       }
     ]
   },
@@ -2484,6 +2564,26 @@
         "gmin": 2.2,
         "gmax": 2.55,
         "max": 2.65
+      }
+    ]
+  },
+  {
+    "id": "sava-bohinjka-presa-a-bohinjka-bela",
+    "river": "Sava Bohinjka",
+    "section": "Presa a Bohinjka Bela",
+    "grade": "III",
+    "url": "/rios/sava-bohinjka/presa-a-bohinjka-bela/",
+    "stations": [
+      "arso:H3250"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 15,
+        "gmin": 45,
+        "gmax": 45,
+        "max": 90
       }
     ]
   },

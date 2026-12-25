@@ -1,0 +1,112 @@
+{
+  "id": "rm-670",
+  "river": "Isel",
+  "section": "Virgenschlucht",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    46.9967,
+    12.4564
+  ],
+  "end": [
+    46.9944,
+    12.4828
+  ],
+  "km": 2.1,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1730
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "75",
+    "good": "85",
+    "max": "90",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.75,
+        "gmin": 0.85,
+        "gmax": 0.85,
+        "max": 0.9
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "02c82bff-ce2b-5883-9273-a2d4f54e92c0",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/02c82bff-ce2b-5883-9273-a2d4f54e92c0"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=670",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/02c82bff-ce2b-5883-9273-a2d4f54e92c0.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 2.1,
+    "matched": true
+  },
+  "page": "/rios/isel/virgenschlucht-rm670/",
+  "rivermap": {
+    "id": 670,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -47,10 +47,20 @@
   "flow": {
     "gauge": "HS Sanski Most (indirecto, Sana)",
     "gaugeUrl": "https://vodostaji.voda.ba/#2320",
-    "min": null,
+    "min": "0",
     "good": null,
-    "max": null,
-    "units": null,
+    "max": "250",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0,
+        "gmin": 0.15,
+        "gmax": 1.75,
+        "max": 2.5
+      }
+    ],
     "station": {
       "src": "voda-ba",
       "id": "2320",
@@ -59,11 +69,27 @@
     "stations": [
       {
         "src": "voda-ba",
+        "id": "9020",
+        "api": true,
+        "name": "AVP Sava (Bosnia)",
+        "url": "https://vodostaji.voda.ba/#9020",
+        "label": "Dabar"
+      },
+      {
+        "src": "voda-ba",
         "id": "2320",
         "api": true,
         "name": "AVP Sava (Bosnia)",
         "url": "https://vodostaji.voda.ba/#2320",
         "label": "HS Sanski Most (indirecto, Sana)"
+      },
+      {
+        "src": "rivermap",
+        "id": "e7005e3b-c6b4-3372-ad53-8cb8f3182e4f",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/e7005e3b-c6b4-3372-ad53-8cb8f3182e4f"
       }
     ]
   },
@@ -76,6 +102,7 @@
   "imageAlt": null,
   "videos": null,
   "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=5171",
     "bhWhiteWater": "https://white-water.ba/rivers/dabar"
   },
   "countries": null,

@@ -1,0 +1,112 @@
+{
+  "id": "rm-995",
+  "river": "Isar",
+  "section": "Isarburg (Sylvensteinspeicher - Arzbach)",
+  "country": "Alemania",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Sylvensteinspeicher",
+  "takeOut": "Arzbach",
+  "start": [
+    47.5909,
+    11.548
+  ],
+  "end": [
+    47.7112,
+    11.5605
+  ],
+  "km": 17.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1736
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": "45",
+    "max": "150",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 45,
+        "gmax": 45,
+        "max": 150
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "a72b9160-b198-5a3e-9486-5ab3cb71b4d1",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/a72b9160-b198-5a3e-9486-5ab3cb71b4d1"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=995",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/a72b9160-b198-5a3e-9486-5ab3cb71b4d1.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 17.2,
+    "matched": true
+  },
+  "page": "/rios/isar/isarburg-sylvensteinspeicher-arzbach-rm995/",
+  "rivermap": {
+    "id": 995,
+    "type": "section",
+    "spots": "(III)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 2.5,
+    "max": 4,
+    "text": "2,5–4 h",
+    "basis": "distancia y dificultad"
+  }
+}

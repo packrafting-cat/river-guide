@@ -1,0 +1,112 @@
+{
+  "id": "rm-1165",
+  "river": "Mumlava",
+  "section": "(Prohibited!)",
+  "country": "Chequia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    50.7654,
+    15.5059
+  ],
+  "end": [
+    50.769,
+    15.438
+  ],
+  "km": 5.8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1815
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "8",
+    "good": "12",
+    "max": "15",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 8,
+        "gmin": 12,
+        "gmax": 12,
+        "max": 15
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "f3a57172-3058-40fb-b6fe-68689a31eca7",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/f3a57172-3058-40fb-b6fe-68689a31eca7"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1165",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/f3a57172-3058-40fb-b6fe-68689a31eca7.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 5.8,
+    "matched": true
+  },
+  "page": "/rios/mumlava/prohibited-rm1165/",
+  "rivermap": {
+    "id": 1165,
+    "type": "section",
+    "spots": null,
+    "ban": true,
+    "indirect": true,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

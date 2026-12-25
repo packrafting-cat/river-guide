@@ -1,0 +1,112 @@
+{
+  "id": "rm-728",
+  "river": "Savica",
+  "section": "Tramo sin nombre",
+  "country": "Eslovenia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    46.2895,
+    13.8073
+  ],
+  "end": [
+    46.2832,
+    13.8342
+  ],
+  "km": 2.9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V-VI",
+  "gmin": 5,
+  "gmax": 6,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1839
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "75",
+    "good": "150",
+    "max": "200",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 75,
+        "gmin": 150,
+        "gmax": 150,
+        "max": 200
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "dfd0d4ba-9c99-475b-b656-4db102fe0bf9",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/dfd0d4ba-9c99-475b-b656-4db102fe0bf9"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=728",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/dfd0d4ba-9c99-475b-b656-4db102fe0bf9.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 2.9,
+    "matched": true
+  },
+  "page": "/rios/savica/rm728/",
+  "rivermap": {
+    "id": 728,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

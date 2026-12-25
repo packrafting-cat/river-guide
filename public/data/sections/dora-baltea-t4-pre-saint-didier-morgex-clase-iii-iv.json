@@ -69,6 +69,22 @@
     "row": 278
   },
   "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "15",
+    "good": "30",
+    "max": "50",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 15,
+        "gmin": 25,
+        "gmax": 40,
+        "max": 50
+      }
+    ],
     "stations": [
       {
         "src": "rivermap",

@@ -26,9 +26,9 @@
     "org": "Packrafting.cat",
     "id": "sergi-tur"
   },
-  "grade": null,
-  "gmin": null,
-  "gmax": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
   "category": null,
   "kind": "river",
   "craft": "packraft",
@@ -52,10 +52,20 @@
   "flow": {
     "gauge": "Bodešče",
     "gaugeUrl": "https://www.arso.gov.si/vode/podatki/amp/H3250_g_1.html",
-    "min": null,
-    "good": null,
-    "max": null,
-    "units": null,
+    "min": "15",
+    "good": "45",
+    "max": "90",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 15,
+        "gmin": 45,
+        "gmax": 45,
+        "max": 90
+      }
+    ],
     "station": {
       "src": "arso",
       "id": "H3250",

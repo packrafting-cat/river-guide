@@ -610,7 +610,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "aar-thun-berna": {
       "gps": true,
@@ -727,7 +727,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "fontauliere-ardeche-todo-ruta-domingo": {
       "gps": true,
@@ -987,7 +987,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "soca-t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom": {
       "gps": true,
@@ -1819,7 +1819,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "drac-clasico-mekong-camping-rives-du-drac-a-pont-guinguette": {
       "gps": true,
@@ -2690,7 +2690,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "dora-baltea-t5-morgex-le-champs-clase-iv": {
       "gps": false,
@@ -2703,7 +2703,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "dora-baltea-t6-inferno-canyon-runaz-leverogne-clase-iv-v": {
       "gps": false,
@@ -2830,10 +2830,10 @@
       "image": true,
       "gallery": true,
       "duration": false,
-      "grade": false,
+      "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "mreznica-lower-mrzenica": {
       "gps": true,
@@ -3665,7 +3665,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "cinqueta-t2-el-clasico": {
       "gps": false,
@@ -5043,7 +5043,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "ebro-primaveral-del-ebre-2026-kayak-espada-millars": {
       "gps": false,
@@ -5459,7 +5459,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "ousse-campo-eslalom-de-pau": {
       "gps": false,
@@ -7472,9 +7472,9 @@
       "gallery": false,
       "duration": false,
       "grade": true,
-      "source": false,
-      "gauge": false,
-      "ranges": false
+      "source": true,
+      "gauge": true,
+      "ranges": true
     },
     "gave-de-pau-lourdes-pte-des-grottes-saoux": {
       "gps": false,
@@ -7617,7 +7617,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "kura-mtkvari-vardzia-khertvisi": {
       "gps": false,
