@@ -61,6 +61,7 @@ const REMOTE = {
     const v = num((j.features || []).find((x) => String(x.properties?.time).startsWith(day))?.properties?.value);
     return one(v == null || v < -999 ? null : v * 0.0283168);
   },
+  'augas-galicia': saved('augas-galicia'),
   'saih-ebro': saved('saih-ebro'),
   'saih-jucar': saved('saih-jucar'),
   'saih-cantabrico': saved('saih-cantabrico'),
@@ -77,6 +78,19 @@ async function remote(src, id, day, t0, t1, at, env) {
   if (Date.now() - t0 < 28 * DAY && !SOURCES[src].pushed) {
     try { out = summarize((await SOURCES[src].fetch(id, t0, env)).points.filter((p) => p.t >= t0 && p.t < t1), at); } catch { failed = true; }
   }
+  // Las lecturas detalladas recuperadas para descensos concretos se consultan solo si se indica hora.
+  // Sin hora, mantenemos el resumen diario oficial (no una estimación a partir de lecturas parciales).
+  if (!out && src === 'augas-galicia' && at != null && /^\d{5,6}$/.test(id)) {
+    try {
+      const r = await env.ASSETS.fetch(new URL(`https://assets.local/data/caudal-historico/augas-galicia/${id}-observations.json`));
+      if (r.ok && /json/.test(r.headers.get('content-type') || '')) {
+        const j = await r.json();
+        const pts = (j.points || []).filter(([t]) => t >= t0 && t < t1).map(([t,q,h]) => ({t,q,h}));
+        const detail = summarize(pts, at);
+        if (detail?.q?.at != null || detail?.h?.at != null) out = detail;
+      }
+    } catch { /* el resumen diario sigue disponible */ }
+  }
   if (!out) { try { out = await REMOTE[src](id, day, env); } catch { failed = true; } }
   if (c && (out || !failed)) await c.put(key, new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json', 'cache-control': `public, max-age=${Date.now() - t1 > 60 * DAY ? 2592000 : 3600}` } }));
   return out;
@@ -91,8 +105,8 @@ export async function dayFlow({ db, env, request, sid, day, time = '' }) {
   const [list, sec] = await Promise.all([asset('/data/flow-stations.json'), asset(`/data/sections/${sid}.json`)]);
   const own = sec?.flow?.stations || [], refs = sec?.flow?.references || [];
   const find = (l, s) => l.find((x) => x.src === s.src && String(x.id) === String(s.id));
-  const mine = (Array.isArray(list) ? list : []).filter((s) => (s.tramos || []).includes(sid) || find(own, s))
-    .map((s) => { const o = find(own, s), f = find(refs, s); return { s, reference: !!(o?.reference || (!o && f)), label: (o || f)?.label, i: o ? own.indexOf(o) : 99 }; })
+  const mine = (Array.isArray(list) ? list : []).filter((s) => (s.tramos || []).includes(sid) || find(own, s) || (s.referenceTramos || []).includes(sid) || find(refs, s))
+    .map((s) => { const o = find(own, s), f = find(refs, s); return { s, reference: !!(o?.reference || (!o && (f || (s.referenceTramos || []).includes(sid)))), label: (o || f)?.label, i: o ? own.indexOf(o) : 99 }; })
     .sort((a, b) => a.reference - b.reference || a.i - b.i).slice(0, 4);
   if (!mine.length) return { stations: 0, readings: [] };
   const tz = tzOf(sec?.country);

@@ -215,6 +215,11 @@ const DAILY = {
   'saih-ebro': { credit: 'SAIH Ebro', extremes: true, async get(sid, from, env) {
     return (await ebroDays(env, sid)).map(([d, q, qmin, qmax, h, hmin, hmax]) => [ebroTime(d) + 12 * HOUR, q, h, qmin, hmin, qmax, hmax]).filter((p) => p[0] >= from);
   } },
+  // Augas de Galicia: resúmenes históricos UTC descargados del portal oficial.
+  // Caudal medio, mínimo y máximo; nivel medio en metros, sin extremos de nivel cuando no constan.
+  'augas-galicia': { credit: 'Augas de Galicia · MeteoGalicia (Xunta de Galicia)', v: 1, extremes: true, extremesBy: { q: true, h: false }, async get(sid, from, env) {
+    return (await savedDays(env, 'augas-galicia', sid)).map(([d, q, qmin, qmax, h, hmin, hmax]) => [ebroTime(d) + 12 * HOUR, q, h, qmin, hmin, qmax, hmax]).filter((p) => p[0] >= from);
+  } },
   // Medias diarias guardadas en la guía. Júcar y Tajo: Anuario de Aforos, hasta septiembre de 2022 (scripts/anuario-aforos-historico.mjs).
   // Cantábrico: lo mismo y, desde entonces, la descarga de su SAI (scripts/sai-cantabrico-historico.mjs); donde no hay caudal, nivel.
   // `v` cambia cuando se añaden días, para no servir la copia guardada en la caché.
@@ -353,8 +358,8 @@ async function station(db, env, request, src, sid) {
     series = statPts.map((p) => [p[0], p[1], p[2]]);
   }
   let daily = null;
-  if (all || days > 30) {
-    const to = series.length ? series[0][0] - (long ? 12 * HOUR : 0) : Date.now();
+  if (all || days > 30 || (src === 'augas-galicia' && days >= 7)) {
+    const to = series.length ? (src === 'augas-galicia' ? Math.floor(series[0][0] / DAY) * DAY : series[0][0] - (long ? 12 * HOUR : 0)) : Date.now();
     const d = await dailyBefore(src, sid, all ? ALL_FROM : t0, to, env);
     if (d.length) {
       // Sin lecturas propias, el histórico acaba el último día de la fuente, no hoy.
@@ -363,7 +368,7 @@ async function station(db, env, request, src, sid) {
       const gap = series.length && to - end > 60 * DAY;
       series = [...d.map((p) => p.slice(0, 3)), ...series];
       statPts = [...d, ...statPts];
-      daily = { from: d[0][0], until: gap ? end : until, ...(gap ? { gapTo: to } : {}), n: d.length, credit: typeof DAILY[src].credit === 'function' ? DAILY[src].credit(sid) : DAILY[src].credit, ...(DAILY[src].extremes ? { extremes: true } : {}) };
+      daily = { from: d[0][0], until: gap ? end : until, ...(gap ? { gapTo: to } : {}), n: d.length, credit: typeof DAILY[src].credit === 'function' ? DAILY[src].credit(sid) : DAILY[src].credit, ...(DAILY[src].extremes ? { extremes: true } : {}), ...(DAILY[src].extremesBy ? { extremesBy: DAILY[src].extremesBy } : {}) };
     }
   }
   const stats = statsFor(statPts, all ? ALL_FROM : t0);
@@ -390,7 +395,7 @@ async function station(db, env, request, src, sid) {
   }
   const last = tq || th ? { t: Math.max(tq || 0, th || 0), q: vq, tq, h: vh, th } : null;
   return json({
-    station: { src, id: sid, name: info.name, url: info.url || S.page(sid), tramos: info.tramos?.length || 0 },
+    station: { src, id: sid, name: info.name, url: src === 'augas-galicia' ? S.page(sid) : info.url || S.page(sid), tramos: info.tramos?.length || 0 },
     source: { name: S.name, country: S.country, license: S.license, ...(S.licenseUrl ? { licenseUrl: S.licenseUrl, changes: S.changes } : {}), credit: S.credit, ...(S.short ? { short: S.short } : {}), home: S.home, ...(S.step ? { step: S.step } : {}), ...(S.staleHours ? { staleHours: S.staleHours } : {}) },
     last, trend: { q: trend(recent, 1), h: trend(recent, 2) }, stale: last ? Date.now() - last.t > freshMs(src) : null,
     series, days: all ? 'all' : days, stats, step: step ? step / DAY : long ? 1 : null,

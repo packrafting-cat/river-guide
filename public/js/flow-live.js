@@ -181,7 +181,7 @@ export function mountFlow(el, d) {
       body.innerHTML = '<p class="fl-msg">Cargando el histórico…</p>';
       cache.set(k, fetch(`/api/flow/${encodeURIComponent(o.src)}/${encodeURIComponent(o.id)}?days=${days}`).then((r) => r.json()).catch(() => null));
     }
-    const [x, now] = await Promise.all([cache.get(k), ebroNow(o.id)]);
+    const [x, now] = await Promise.all([cache.get(k), o.src === 'saih-ebro' ? ebroNow(o.id) : null]);
     if (st.opt !== o) return;
     if (!x?.daily || !x.series?.length) { // estación sin histórico guardado
       cache.delete(k);
@@ -196,7 +196,8 @@ export function mountFlow(el, d) {
     W = Math.max(300, Math.round(body.clientWidth || 600)); H = W > 900 ? 240 : W > 600 ? 200 : 170;
     const until = `<span>Histórico hasta el ${esc(fmtDate(Math.max(x.daily.until, x.series.at(-1)[0])))}.</span>`;
     const value = now && nowHtml(now, on);
-    show(`${value ? `${value}<p class="fl-note">${until}</p>` : `<p class="fl-msg"><b>Sin caudal en directo.</b> ${until} <a href="${esc(o.url)}" target="_blank" rel="noopener">Ver el valor de ahora ↗</a></p>`}
+    const historyUrl = x.station?.url || o.url;
+    show(referenceNote(o) + `${value ? `${value}<p class="fl-note">${until}</p>` : `<p class="fl-msg"><b>Sin caudal en directo.</b> ${until} <a href="${esc(historyUrl)}" target="_blank" rel="noopener">Ver el valor de ahora ↗</a></p>`}
       <div class="fl-tools">
         <div class="fl-seg" role="group" aria-label="Periodo">${RANGES.filter(([n]) => n === 'all' || n >= 365).map(([n, t]) => `<button type="button" data-days="${n}" aria-pressed="${n === days}">${t}</button>`).join('')}</div>
         ${hasQ && hasH ? `<div class="fl-seg" role="group" aria-label="Magnitud"><button type="button" data-on="q" aria-pressed="${on === 'q'}">Caudal</button><button type="button" data-on="h" aria-pressed="${on === 'h'}">Nivel</button></div>` : ''}
@@ -204,7 +205,7 @@ export function mountFlow(el, d) {
       ${chart(x.series, on, range, days, x.stats?.[on], Math.max(3, (x.step || 1) * 2.2) * DAYMS)}
       ${statsHtml(x.stats?.[on], on, x)}
       ${x.step > 1 ? `<p class="fl-note">Para que se lea bien, el gráfico muestra la media de cada ${x.step >= 28 ? 'mes' : 'semana'}; las estadísticas se calculan con los datos diarios.</p>` : ''}
-      <p class="fl-foot">Fuente: <a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(x.station?.name || o.label)} ↗</a> · <span>${esc(x.source?.credit || '')}</span>. <span>Datos provisionales, sin validar.</span></p>`);
+      <p class="fl-foot">Fuente: <a href="${esc(historyUrl)}" target="_blank" rel="noopener">${esc(x.station?.name || o.label)} ↗</a> · <span>${esc(x.source?.credit || '')}</span>. <span>Datos provisionales, sin validar.</span></p>`);
     body.querySelectorAll('[data-days]').forEach((b) => b.addEventListener('click', () => { st.days = b.dataset.days === 'all' ? 'all' : Number(b.dataset.days); load(); }));
     body.querySelectorAll('[data-on]').forEach((b) => b.addEventListener('click', () => { st.on = b.dataset.on; load(); }));
     bindChart(body.querySelector('.fl-chart'), x.series, on, x.step || 1);
@@ -216,6 +217,7 @@ export function mountFlow(el, d) {
     const pageUrl = x.station?.url || o.url;
     const srcLink = `<a href="${esc(pageUrl)}" target="_blank" rel="noopener">${esc(x.station?.name || o.label)} ↗</a>`;
     if (!x.last) {
+      if (x.daily && x.series?.length) { loadHistory(o); return; }
       show(referenceNote(o) + `<p class="fl-msg">Ahora mismo no hay datos de esta estación${x.error ? ` <small>(${esc(x.error)})</small>` : ''}.</p><p class="fl-foot">Fuente: ${srcLink}</p>`);
       return;
     }
@@ -271,7 +273,7 @@ function statsHtml(s, on, x) {
   if (!s) return '';
   const f = on === 'q' ? fmtQ : fmtH;
   // Con medias diarias de la fuente oficial, los extremos de esa parte son medias del día, no picos.
-  const dailyPart = x.daily && !x.daily.extremes && (s.tmin < x.daily.until || s.tmax < x.daily.until);
+  const dailyPart = x.daily && !(x.daily.extremesBy ? x.daily.extremesBy[on] : x.daily.extremes) && (s.tmin < x.daily.until || s.tmax < x.daily.until);
   return `<dl class="fl-stats">
     <div class="min"><dt>Mínimo</dt><dd>${esc(f(s.min))}</dd><small>${esc(fmtDate(s.tmin))}</small></div>
     <div class="mean"><dt>Media</dt><dd>${esc(f(s.mean))}</dd><small title="Media de las medias diarias">en ${s.days.toLocaleString('es-ES')} días</small></div>
