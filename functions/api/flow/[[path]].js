@@ -37,6 +37,7 @@ import { due } from '../../_lib/invitaciones-programadas.js';
 import { sendDue } from '../../_lib/members.js';
 import { notifyAdmins } from '../../_lib/push.js';
 import { judge } from '../../_lib/flow-alerts.js';
+import { bySource } from '../../../public/js/rango-modelo.js';
 import { ensureFlow, lastFrom, merge, readPoints, round, savePoints, stationRow, thin, unpack } from '../../_lib/flow-store.js';
 
 const SOURCES = { ...BASE_SOURCES, ehyd, 'arpa-piemonte': arpaPiemonte, 'cfr-toscana': cfrToscana, rivermap: redSource };
@@ -538,13 +539,14 @@ async function levels(db, env, request) {
     const a = alerts.get(id);
     const js = keys.map((k) => rows.get(k)).filter((r) => r?.last_t)
       .map((r) => {
-        const x = judge({ t: r.last_t, q: r.q, tq: r.tq, h: r.h, th: r.th }, a?.stations.includes(r.key) ? a.ranges : []);
-        return x && { ...x, fresh: now - x.t <= freshMs(r.key.split(':')[0]) };
+        const last = { t: r.last_t, q: r.q, tq: r.tq, h: r.h, th: r.th }, ranges = a?.stations.includes(r.key) ? a.ranges : [];
+        const x = judge(last, ranges);
+        return x && { ...x, by: bySource(last, ranges, x), fresh: now - x.t <= freshMs(r.key.split(':')[0]) };
       }).filter(Boolean);
     if (!js.length) continue;
     const j = js.find((x) => x.fresh) || js[0];
     const l = !j.fresh ? 'stale' : !j.level ? 'norange' : j.level === 'in' ? 'good' : j.level;
-    tramos[id] = { l, on: j.on, v: j.v, t: j.t };
+    tramos[id] = { l, on: j.on, v: j.v, t: j.t, ...j.by }; // s, a, m y d: qué fuente manda y qué dicen las demás
   }
   // Tramos con el medidor de RiverMap. En los nuestros, solo si los de la hoja no dan una lectura reciente. En los importados, si no tiene una lectura reciente, vale antes la de referencia.
   const gauges = red.r.size ? await redGauges(env, request) : {}, old = new Map();
@@ -552,7 +554,7 @@ async function levels(db, env, request) {
     for (const [id, r] of Object.entries(gauges[uuid] || {})) {
       const j = judge(last, r ? [{ src: 'Rivermap', on: r[0], min: r[1], gmin: r[2], gmax: r[3], max: r[4] }] : []);
       if (!j) continue;
-      const x = { l: !j.level ? 'norange' : j.level === 'in' ? 'good' : j.level, on: j.on, v: j.v, t: j.t };
+      const x = { l: !j.level ? 'norange' : j.level === 'in' ? 'good' : j.level, on: j.on, v: j.v, t: j.t, ...(j.r ? { s: 'Rivermap' } : {}) };
       // Su medidor manda si es el único con rango: el nuestro solo daría «sin rango».
       if (tramos[id] && tramos[id].l !== 'stale' && !(tramos[id].l === 'norange' && j.level && now - j.t <= FRESH)) continue;
       if (now - j.t <= FRESH) tramos[id] = x; else old.set(id, { ...x, l: 'stale' });

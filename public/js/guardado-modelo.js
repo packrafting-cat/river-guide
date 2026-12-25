@@ -7,8 +7,8 @@
 // De cada cosa manda el cambio más reciente. Así, dos dispositivos que cambian cosas distintas no se pisan.
 export const LISTS = ['favs', 'go', 'sig', 'cau'];
 /** Ajustes que viajan. El alias no: es un nombre y la cuenta ya tiene el suyo. «capa» son las capas puestas en el mapa. */
-export const KEYS = ['base', 'fade', 'layers', 'view', 'place', 'maxGrade', 'onlyAT', 'showUnverified', 'cluster', 'click', 'boats', 'weather', 'hide', 'units', 'theme', 'capa'];
-export const MAP_KEYS = ['base', 'layers', 'capa', 'cluster'];
+export const KEYS = ['base', 'fade', 'layers', 'view', 'place', 'maxGrade', 'onlyAT', 'showUnverified', 'cluster', 'click', 'boats', 'rango', 'weather', 'hide', 'units', 'theme', 'capa'];
+export const MAP_KEYS = ['base', 'layers', 'capa', 'cluster', 'rango'];
 const MAX = 600, MAX_VALUE = 1500, FORGET = 365 * 864e5;
 const isId = (x) => /^[a-z0-9-]{1,140}$/.test(x);
 const obj = (x) => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});

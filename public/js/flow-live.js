@@ -5,6 +5,8 @@
 // Los datos salen de /api/flow/<fuente>/<estación> (functions/api/flow). Las fuentes sin API se muestran
 // solo como enlace.
 import { linkNote, starHtml } from './nota-caudal.js?v=1';
+import { levelOf, mixLevel, pickRange } from './rango-modelo.js?v=1';
+import { pickFor, setFor } from './rango-segun.js?v=1';
 import { getSettings, fmtFlow } from './settings.js?v=3';
 import { ebroNow } from './saih-ebro-directo.js';
 
@@ -369,7 +371,6 @@ function bindChart(box, series, on, step) {
 // Lo más importante de la ficha: ¿hay agua para navegarlo ahora? Valor actual (o el último, con aviso si es
 // antiguo), estado según el rango de navegación (colores como Rivermap) y cómo cambia la dificultad.
 // Si hay rangos de varias fuentes que no coinciden, se puede elegir cuál usar.
-const RKEY = 'rg-flow-range';
 const STALE_H = 3; // a partir de 3 h sin lecturas, el valor ya no es «actual»
 const staleH = (x) => x?.source?.staleHours || STALE_H;
 const LEVELS = {
@@ -382,17 +383,6 @@ const LEVELS = {
 };
 /** Grado con un paso menos o más: «IV» → «IV−» / «IV+», «III-IV» → «III-IV−». */
 const shift = (g, dir) => (g ? `${String(g).replace(/[+−-]$/, '')}${dir < 0 ? '−' : '+'}` : '');
-function levelOf(v, r) {
-  if (v == null || !r) return null;
-  if (r.min != null && v < r.min) return 'vlow';
-  if (r.max != null && v > r.max) return 'vhigh';
-  if (r.gmin != null && v < r.gmin) return 'low';
-  if (r.gmax != null && v > r.gmax) return 'high';
-  // Sin ningún tope conocido no se puede decir que esté bien: podría ir en crecida.
-  if (r.max == null && r.gmax == null) return null;
-  if (r.gmin != null || r.gmax != null) return 'good';
-  return 'in';
-}
 /** Rangos del tramo: los de cada fuente (flow.ranges) o, en fichas antiguas, el combinado de la hoja. */
 function rangesOf(f) {
   if (f?.ranges?.length) return f.ranges;
@@ -501,9 +491,9 @@ export async function mountFlowStatus(el, d) {
   const t = (on === 'q' ? L.tq : L.th) || L.t;
   const stale = Date.now() - t > staleH(x) * 36e5;
   const usable = on === 'q' ? qR : hR;
-  let rsaved = {};
-  try { rsaved = JSON.parse(localStorage.getItem(RKEY)) || {}; } catch { /* nada */ }
-  let r = usable.find((x) => x.src === rsaved[d.id]) || usable[0] || null;
+  // Lo elegido en esta ficha o en la capa del mapa; si esa fuente no da rango aquí, el primero.
+  const chosen = () => pickRange(usable, pickFor(d.id)) || usable[0] || null;
+  let r = chosen();
 
   const T = x.trend?.[on];
   const tr = T && T.dir ? (T.dir === 'up' ? '↗ sube' : T.dir === 'down' ? '↘ baja' : '→ estable') : '';
@@ -516,13 +506,13 @@ export async function mountFlowStatus(el, d) {
     el.querySelector('.fs-toggle')?.focus({ preventScroll: true });
   });
   const draw = () => {
-    const lv = levelOf(v, r);
+    const mix = r?.src === 'Combinado', lv = mix ? mixLevel(v, usable) : levelOf(v, r);
     const L2 = lv ? LEVELS[lv] : null;
     const grade = d.grade || d.g || '';
     const gTxt = lv === 'low' && grade ? ` (aprox. ${shift(grade, -1)})` : lv === 'vhigh' && grade ? ` (aprox. ${shift(grade, +1)})` : lv === 'good' && grade ? ` (${grade})` : '';
     // ¿Las fuentes de rango dicen cosas distintas para este valor? Entonces se ofrece elegir.
     const verdicts = new Set(usable.map((x) => levelOf(v, x)));
-    const pick = usable.length > 1 ? `<span class="fs-pick"><label>Rango según <select>${usable.map((x) => `<option${x === r ? ' selected' : ''}>${esc(x.src)}</option>`).join('')}</select></label>${starHtml}${verdicts.size > 1 ? ' <span class="fs-diff" title="Las fuentes no coinciden en el estado para este valor">las fuentes no coinciden</span>' : ''}</span>` : '';
+    const pick = usable.length > 1 ? `<span class="fs-pick"><label>Rango según <select>${usable.map((x) => `<option value="${esc(x.src)}"${x === r ? ' selected' : ''}>${esc(x.src)}</option>`).join('')}<option value="mix"${mix ? ' selected' : ''}>Combinado</option></select></label>${starHtml}${verdicts.size > 1 ? ' <span class="fs-diff" title="Las fuentes no coinciden en el estado para este valor">las fuentes no coinciden</span>' : ''}</span>` : '';
     // Solo se reduce una lectura con estado: sin rango o con una estación de referencia, el texto es lo que avisa.
     const canMini = !!L2 && !o.reference;
     if (canMini && compact) {
@@ -557,13 +547,15 @@ export async function mountFlowStatus(el, d) {
       </div>`;
     bindToggle(); linkNote(el);
     el.querySelector('select')?.addEventListener('change', (e) => {
-      r = usable.find((x) => x.src === e.target.value) || r;
-      try { rsaved[d.id] = r.src; localStorage.setItem(RKEY, JSON.stringify(rsaved)); } catch { /* nada */ }
-      draw();
+      setFor(d.id, e.target.value); // «rg:rango»: se vuelve a pintar aquí y en el mapa
+      el.querySelector('select')?.focus({ preventScroll: true });
     });
   };
   draw();
   if (typeof document === 'undefined') return;
+  document.addEventListener('rg:rango', function sync() {
+    if (el.isConnected) { r = chosen(); draw(); } else document.removeEventListener('rg:rango', sync);
+  });
   document.addEventListener('rg:flow-compact', function sync() {
     if (el.isConnected) draw(); else document.removeEventListener('rg:flow-compact', sync); // ficha del mapa ya cerrada
   });
