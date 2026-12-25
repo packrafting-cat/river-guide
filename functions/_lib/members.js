@@ -6,6 +6,7 @@
  * socios.enc es el email cifrado (ligado a la fila) y se borra al aceptar: pasa a auth_emails. idx, su huella, se queda para
  * no invitarlo dos veces. tel, el teléfono cifrado, sirve para escribirle por WhatsApp desde las compras: se queda mientras siga en la lista. uid es la cuenta: hasta que acepta, una con estado «invited», que no puede entrar.
  */
+import { memberSheetReview } from './member-sheet.js';
 import { now, random, sha } from './auth.js';
 import { accountId, contributionCounts } from './accounts.js';
 import { claim } from './autor.js';
@@ -140,6 +141,10 @@ export async function sendDue(db, env, notify, t = now()) {
 export async function members({ request, env, db, path: [id, action], body, notify }) {
   const m = request.method, t = now(), no = (error, status = 400) => ({ error, status });
   await ensureMembers(db);
+  if (id === 'hoja' && !action && m === 'GET') {
+    try { return { data: await memberSheetReview(db, env) }; }
+    catch { return no('No se pudo leer la revisión de altas.', 503); }
+  }
   if (!id && m === 'GET') {
     await purgeMembers(db, t);
     const { results } = await db.prepare('SELECT s.*, EXISTS (SELECT 1 FROM auth_invites i WHERE i.user_id = s.uid AND i.shared = 1 AND i.used IS NULL AND i.expires > ?) AS shared FROM socios s ORDER BY number IS NULL, number, name').bind(t).all(), acc = results.some((r) => r.accepted) ? await accountsOf(db) : {};

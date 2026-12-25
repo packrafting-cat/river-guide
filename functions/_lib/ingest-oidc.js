@@ -9,6 +9,7 @@ const REPO_ID = '1498882121';
 const REF = 'refs/heads/main';
 const SCOPES = {
   companions: { aud: 'river-guide-companions', workflow: 'sync-data.yml', events: ['schedule', 'workflow_dispatch', 'repository_dispatch'] },
+  memberSheet: { aud: 'river-guide-member-sheet', workflow: 'sync-data.yml', events: ['schedule', 'workflow_dispatch', 'repository_dispatch'] },
   hoja: { aud: 'river-guide-hoja', workflow: 'sync-data.yml', events: ['schedule', 'workflow_dispatch', 'repository_dispatch'] },
   saih: { aud: 'river-guide-saih-ebro', workflow: 'flow-collect.yml', events: ['schedule', 'workflow_dispatch'] },
 };
