@@ -2,7 +2,7 @@
 // estado del caudal ahora de cada tramo (se monta al llegar a la vista, las estaciones se piden una vez).
 import './incrustado.js'; // mapas de Google: se cargan al pulsar
 import { mainLayers } from './fondos.js';
-import { mountFlowStatus } from './flow-live.js?v=20';
+import { mountFlowStatus } from './flow-live.js?v=21';
 
 const data = JSON.parse(document.getElementById('rio-data')?.textContent || '{}');
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);

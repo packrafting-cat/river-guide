@@ -12,7 +12,7 @@ import { ebroNow } from './saih-ebro-directo.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KEY = 'rg-flow-src';           // fuente elegida por tramo (en este navegador)
-const RANGES = [[1, '24 h'], [7, '7 días'], [30, '30 días'], [90, '3 meses'], [365, '1 año'], [1095, '3 años'], ['all', 'Todo']];
+const RANGES = [[1, '24 h'], [3, '3 días'], [7, '7 días'], [30, '30 días'], [90, '3 meses'], [365, '1 año'], [1095, '3 años'], ['all', 'Todo']];
 const DAYMS = 864e5;
 // Fuentes que nuestro servidor solo lee en parte (functions/_lib/flow-rivermap.js). Con lecturas recientes nuestras, la ficha es la
 // normal; si no, el valor actual lo pide el navegador de la visita (saih-ebro-directo.js) y el gráfico sale del histórico guardado.
@@ -56,17 +56,11 @@ function rangeOf(flow) {
   const s = (v) => (v == null ? null : v * k);
   return { on, min: s(min), max: s(max), good: g ? [s(g[0]), s(g.at(-1))] : null };
 }
-function status(v, r) {
-  if (v == null || !r) return null;
-  if (r.min != null && v < r.min) return ['low', 'Por debajo del mínimo'];
-  if (r.max != null && v > r.max) return ['high', 'Por encima del máximo'];
-  if (r.good) {
-    if (v < r.good[0]) return ['fair', 'Justo: entre el mínimo y el óptimo'];
-    if (v > r.good[1]) return ['fair-high', 'Alto: entre el óptimo y el máximo'];
-    return ['good', 'En el rango óptimo'];
-  }
-  // Sin máximo conocido no se dice que esté bien: podría ir en crecida (igual que levelOf).
-  return r.max == null ? null : ['good', 'Dentro del rango orientativo'];
+/** Estado de una lectura en el bloque «Caudal»: el mismo nivel y el mismo texto que el resumen de arriba. */
+const TONE = { vlow: 'low', low: 'fair', good: 'good', in: 'good', high: 'fair-high', vhigh: 'high' };
+function status(v, r, all) {
+  const l = r?.src === 'Combinado' ? mixLevel(v, all) : levelOf(v, r);
+  return l ? [TONE[l], LEVELS[l].t, l] : null;
 }
 
 /** Opciones del desplegable: estaciones de la hoja (con datos o solo enlace) y la página del tramo en Rivermap. */
@@ -109,10 +103,9 @@ export function mountFlow(el, d) {
   try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* nada */ }
   const st = {
     opt: opts.find((o) => o.key === saved[d.id]) || opts.find((o) => o.api && !o.reference) || opts.find((o) => o.api) || opts.find((o) => o.history) || opts[0],
-    days: 7, on: null,
+    days: 3, on: null, x: null,
   };
   // El rango es de la estación principal (la primera con datos abiertos): no sirve para las demás.
-  const baseRange = rangeOf(d.flow || {});
   const mainKey = opts.find((o) => (o.api || o.history) && !o.reference)?.key;
   const referenceNote = o => o.direct ? `<p class="fl-msg">${esc(o.note || '')}</p>` : o.reference ? `<p class="fl-msg"><b>Medidor orientativo: ${o.unconfirmed ? 'sin confirmar para este tramo' : 'no mide el tramo'}.</b> ${esc(o.note || '')} No usar esta lectura para aplicar los rangos de navegación del tramo.</p>` : '';
 
@@ -162,11 +155,9 @@ export function mountFlow(el, d) {
       <p><a class="btn" href="${esc(o.url)}" target="_blank" rel="noopener">Abrir ${esc(o.label.replace(/ \(solo enlace\)$/, ''))} ↗</a></p>`;
   }
 
-  /** Rango de esta estación del SAIH Ebro, con la forma de rangeOf. */
-  function historyRange(o) {
-    const r = rangesFor(d, o)[0];
-    return r ? { on: r.on, min: r.min, max: r.max, good: r.gmin != null ? [r.gmin, r.gmax ?? r.gmin] : null } : null;
-  }
+  /** Rangos que valen para esta estación, y el elegido en «Rango según» (o el primero) para una magnitud. */
+  const rangesHere = (o) => (o.history || o.src === 'rivermap' || (!o.reference && o.key === mainKey) ? rangesFor(d, o) : []);
+  const rangeHere = (o, on) => { const l = rangesHere(o).filter((r) => r.on === on); return pickRange(l, pickFor(d.id)) || l[0] || null; };
 
   /** Valor leído por el navegador; '' si no hay dato de esa magnitud. */
   function nowHtml(now, on) {
@@ -196,8 +187,9 @@ export function mountFlow(el, d) {
       return;
     }
     const hasQ = x.series.some((p) => p[1] != null), hasH = x.series.some((p) => p[2] != null);
-    const range = historyRange(o);
-    const on = st.on === 'h' && hasH ? 'h' : st.on === 'q' && hasQ ? 'q' : range?.on === 'h' && hasH ? 'h' : hasQ ? 'q' : 'h';
+    const first = rangesHere(o)[0];
+    const on = st.on === 'h' && hasH ? 'h' : st.on === 'q' && hasQ ? 'q' : first?.on === 'h' && hasH ? 'h' : hasQ ? 'q' : 'h';
+    const range = rangeHere(o, on);
     W = Math.max(300, Math.round(body.clientWidth || 600)); H = W > 900 ? 240 : W > 600 ? 200 : 170;
     const until = `<span>Histórico hasta el ${esc(fmtDate(Math.max(x.daily.until, x.series.at(-1)[0])))}.</span>`;
     const value = now && nowHtml(now, on);
@@ -206,7 +198,7 @@ export function mountFlow(el, d) {
         <div class="fl-seg" role="group" aria-label="Periodo">${RANGES.filter(([n]) => n === 'all' || n >= 365).map(([n, t]) => `<button type="button" data-days="${n}" aria-pressed="${n === days}">${t}</button>`).join('')}</div>
         ${hasQ && hasH ? `<div class="fl-seg" role="group" aria-label="Magnitud"><button type="button" data-on="q" aria-pressed="${on === 'q'}">Caudal</button><button type="button" data-on="h" aria-pressed="${on === 'h'}">Nivel</button></div>` : ''}
       </div>
-      ${chart(x.series, on, range?.on === on ? range : null, days, x.stats?.[on], Math.max(3, (x.step || 1) * 2.2) * DAYMS)}
+      ${chart(x.series, on, range, days, x.stats?.[on], Math.max(3, (x.step || 1) * 2.2) * DAYMS)}
       ${statsHtml(x.stats?.[on], on, x)}
       ${x.step > 1 ? `<p class="fl-note">Para que se lea bien, el gráfico muestra la media de cada ${x.step >= 28 ? 'mes' : 'semana'}; las estadísticas se calculan con los datos diarios.</p>` : ''}
       <p class="fl-foot">Fuente: <a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(x.station?.name || o.label)} ↗</a> · <span>${esc(x.source?.credit || '')}</span>. <span>Datos provisionales, sin validar.</span></p>`;
@@ -216,7 +208,8 @@ export function mountFlow(el, d) {
   }
 
   function render(o, x) {
-    const range = o.history || o.src === 'rivermap' ? historyRange(o) : !o.reference && o.key === mainKey ? baseRange : null;
+    const first = rangesHere(o)[0];
+    st.x = [o, x];
     const pageUrl = x.station?.url || o.url;
     const srcLink = `<a href="${esc(pageUrl)}" target="_blank" rel="noopener">${esc(x.station?.name || o.label)} ↗</a>`;
     if (!x.last) {
@@ -225,8 +218,8 @@ export function mountFlow(el, d) {
     }
     const L = x.last;
     const hasQ = x.series.some((p) => p[1] != null), hasH = x.series.some((p) => p[2] != null);
-    st.on ||= range?.on === 'h' && hasH ? 'h' : range?.on === 'q' && hasQ ? 'q' : hasQ || L.q != null ? 'q' : 'h';
-    const main = st.on === 'q' ? L.q : L.h;
+    st.on ||= first?.on === 'h' && hasH ? 'h' : first?.on === 'q' && hasQ ? 'q' : hasQ || L.q != null ? 'q' : 'h';
+    const main = st.on === 'q' ? L.q : L.h, range = rangeHere(o, st.on);
     // Tendencia y hora de la magnitud que se está viendo (caudal o nivel), cada una con su última lectura.
     const tr = x.trend && ('q' in x.trend || 'h' in x.trend) && !('dir' in x.trend) ? x.trend[st.on] : x.trend?.on === st.on ? x.trend : null;
     const tMain = (st.on === 'q' ? L.tq : L.th) || L.t;
@@ -234,7 +227,7 @@ export function mountFlow(el, d) {
     const arrow = !tr ? '' : tr.dir === 'up' ? '↗' : tr.dir === 'down' ? '↘' : '→';
     const trText = !tr ? '' : tr.dir === 'flat' ? `estable en las últimas ${nf(tr.hours, 0)} h`
       : `${tr.dir === 'up' ? 'subiendo' : 'bajando'} ${tr.on === 'q' ? (tr.pct != null ? `${tr.pct > 0 ? '+' : ''}${tr.pct} %` : fmtQ(Math.abs(tr.delta))) : `${tr.delta > 0 ? '+' : '−'}${cfs() ? nf(Math.abs(tr.delta) * 3.28084, 2) + ' ft' : Math.round(Math.abs(tr.delta) * 100) + ' cm'}`} en ${nf(tr.hours, 0)} h`;
-    const stt = range && range.on === st.on ? status(main, range) : null;
+    const stt = range && status(main, range, rangesHere(o).filter((r) => r.on === st.on));
     body.innerHTML = referenceNote(o) + `
       <div class="fl-now">
         <div class="fl-val"><strong>${st.on === 'q' ? fmtQ(L.q) : fmtH(L.h)}</strong>${arrow ? `<span class="fl-arrow ${esc(tr.dir)}" title="${esc(trText)}">${arrow}</span>` : ''}
@@ -249,7 +242,7 @@ export function mountFlow(el, d) {
         <div class="fl-seg" role="group" aria-label="Periodo">${RANGES.map(([n, t]) => `<button type="button" data-days="${n}" aria-pressed="${n === st.days}">${t}</button>`).join('')}</div>
         ${hasQ && hasH ? `<div class="fl-seg" role="group" aria-label="Magnitud"><button type="button" data-on="q" aria-pressed="${st.on === 'q'}">Caudal</button><button type="button" data-on="h" aria-pressed="${st.on === 'h'}">Nivel</button></div>` : ''}
       </div>
-      ${(W = Math.max(300, Math.round(body.clientWidth || 600)), H = W > 900 ? 240 : W > 600 ? 200 : 170, chart(x.series, st.on, range && range.on === st.on ? range : null, st.days, x.stats?.[st.on], x.daily ? Math.max(x.daily.gapTo ? 3 : 30, (x.step || 1) * 2.2) * DAYMS : Infinity))}
+      ${(W = Math.max(300, Math.round(body.clientWidth || 600)), H = W > 900 ? 240 : W > 600 ? 200 : 170, chart(x.series, st.on, range, st.days, x.stats?.[st.on], x.daily ? Math.max(x.daily.gapTo ? 3 : 30, (x.step || 1) * 2.2) * DAYMS : Infinity, stt?.[2]))}
       ${statsHtml(x.stats?.[st.on], st.on, x)}
       ${x.daily ? `<p class="fl-note">Hasta el ${esc(new Date(x.daily.until).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }))}, medias diarias (${esc(x.daily.credit || 'fuente oficial')}); ${x.daily.gapTo ? `sin datos hasta el ${esc(new Date(x.daily.gapTo).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }))}, cuando la guía empezó a guardar lecturas` : 'desde entonces, las lecturas que guarda la guía'}.</p>`
         : x.since && (st.days === 'all' || Date.now() - x.since < st.days * DAYMS * 0.9) ? `<p class="fl-note">Histórico disponible desde el ${esc(new Date(x.since).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }))}: la guía va guardando las lecturas (las de cada 30 min durante 400 días y, después, el resumen de cada día).</p>` : ''}
@@ -262,6 +255,12 @@ export function mountFlow(el, d) {
   }
 
   load();
+  // Al cambiar «Rango según», las líneas y la barra de colores cambian con él.
+  if (typeof document !== 'undefined') document.addEventListener('rg:rango', function sync() {
+    if (!el.isConnected) document.removeEventListener('rg:rango', sync);
+    else if (st.x && st.x[0] === st.opt) render(...st.x);
+    else load();
+  });
 }
 
 /** Mínimo, media y máximo del periodo que se ve, con la fecha de los extremos (49). */
@@ -279,21 +278,42 @@ function statsHtml(s, on, x) {
 
 // ------------------------------------------------------------------ gráfico (SVG, sin librerías)
 const P = { l: 44, r: 10, t: 10, b: 22 };
+const SIDE = 70; // margen derecho, como poco, con la barra de colores y los nombres de los topes
 let W = 600, H = 170; // se ajustan al ancho real del bloque en cada dibujo
 
-function chart(series, on, range, days, sts, gap = Infinity) {
+const COLOR = { vlow: '#4d4d4d', low: '#1040ff', good: '#00ff4c', high: '#ffe600', vhigh: '#ff0000' }; // los del mapa (flow-levels.js)
+/** Topes del rango, de abajo arriba: [valor, nivel del texto, rótulo]. */
+export function limits(r) {
+  if (!r) return [];
+  const one = r.gmin != null && (r.gmax == null || r.gmax === r.gmin);
+  return [[r.min, 'low', 'mín. '], [r.gmin, 'good', one ? 'ideal ' : ''], [one ? null : r.gmax, 'good', ''], [r.max, 'vhigh', 'máx. ']].filter(([v]) => v != null);
+}
+/** Alturas de los rótulos: cada uno junto a su línea, separados al menos `gap` y sin salirse. */
+export function spread(ys, gap, top, bottom) {
+  const out = ys.map((y) => Math.min(Math.max(y, top), bottom)); // de abajo (y mayor) arriba
+  for (let k = 1; k < out.length; k++) out[k] = Math.min(out[k], out[k - 1] - gap);
+  if (out.length && out.at(-1) < top) { out[out.length - 1] = top; for (let k = out.length - 2; k >= 0; k--) out[k] = Math.max(out[k], out[k + 1] + gap); }
+  return out;
+}
+
+function chart(series, on, range, days, sts, gap = Infinity, level = null) {
   const i = on === 'q' ? 1 : 2;
   const pts = series.filter((p) => p[i] != null).map((p) => [p[0], conv(p[i], on)]);
   if (pts.length < 2) return '<p class="fl-note">Todavía no hay suficientes lecturas para dibujar el gráfico.</p>';
   const t0 = days === 'all' ? pts[0][0] : Date.now() - days * DAYMS, t1 = Math.max(Date.now(), pts.at(-1)[0]);
   const span = (t1 - t0) / DAYMS;
   let lo = Math.min(...pts.map((p) => p[1])), hi = Math.max(...pts.map((p) => p[1]));
-  const bands = range ? [range.min, range.max, ...(range.good || [])].filter((v) => v != null).map((v) => conv(v, on)) : [];
-  // El rango orientativo se ve si está cerca de los valores (no aplasta el gráfico si está muy lejos).
-  for (const b of bands) if (b <= hi * 2.5 && b >= lo / 2.5) { lo = Math.min(lo, b); hi = Math.max(hi, b); }
+  const lims = limits(range).map(([v, c, t]) => [conv(v, on), c, t]);
+  // Mínimo e ideal se ven siempre, aunque el río vaya muy por debajo o muy por encima. Un máximo lejano aplastaría la curva: se anota arriba.
+  const top = Math.max(hi, ...lims.filter(([, c]) => c !== 'vhigh').map(([v]) => v));
+  const far = lims.length > 1 && lims.at(-1)[1] === 'vhigh' && top > 0 && lims.at(-1)[0] > top * 2.5;
+  for (const [v] of far ? lims.slice(0, -1) : lims) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+  const num = (v) => Number(v).toLocaleString('es-ES', { maximumFractionDigits: on === 'h' ? 2 : Math.abs(v) < 30 ? 1 : 0 });
+  const names = lims.map(([v, c, t], n) => `${t}${num(v)}${far && n === lims.length - 1 ? ' ↑' : ''}`);
+  const R = lims.length ? Math.max(SIDE, 20 + 6.3 * Math.max(...names.map((t) => t.length))) : P.r;
   const pad = (hi - lo) * 0.08 || Math.abs(hi) * 0.1 || 1;
   lo = Math.max(on === 'q' ? 0 : -Infinity, lo - pad); hi += pad;
-  const x = (t) => P.l + ((t - t0) / (t1 - t0)) * (W - P.l - P.r);
+  const x = (t) => P.l + ((t - t0) / (t1 - t0)) * (W - P.l - R);
   const y = (v) => P.t + (1 - (v - lo) / (hi - lo)) * (H - P.t - P.b);
   const clampY = (v) => Math.min(Math.max(y(v), P.t), H - P.b);
   // Huecos sin datos más largos que `gap`: la línea se corta, para no pintar un caudal que nadie midió.
@@ -302,38 +322,52 @@ function chart(series, on, range, days, sts, gap = Infinity) {
   const trace = (g) => g.map((p, k) => `${k ? 'L' : 'M'}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join('');
   const line = segs.map(trace).join('');
   const area = segs.map((g) => `${trace(g)}L${x(g.at(-1)[0]).toFixed(1)},${H - P.b}L${x(g[0][0]).toFixed(1)},${H - P.b}Z`).join('');
-  let zones = '';
-  if (range) {
-    const c = (v) => (v == null ? null : conv(v, on));
-    const [mn, mx] = [c(range.min), c(range.max)];
-    const g = range.good ? range.good.map(c) : null;
-    if (mn != null) zones += `<rect class="z-low" x="${P.l}" width="${W - P.l - P.r}" y="${clampY(mn)}" height="${Math.max(H - P.b - clampY(mn), 0)}"/>`;
-    if (mx != null) zones += `<rect class="z-high" x="${P.l}" width="${W - P.l - P.r}" y="${P.t}" height="${Math.max(clampY(mx) - P.t, 0)}"/>`;
-    if (g) zones += `<rect class="z-good" x="${P.l}" width="${W - P.l - P.r}" y="${clampY(g[1])}" height="${Math.max(clampY(g[0]) - clampY(g[1]), 1)}"/>`;
+  // Franja ideal, una línea por tope y, a la derecha, la barra con los colores del mapa.
+  let zones = '', side = '';
+  if (lims.length) {
+    const c = (v) => (v == null ? null : conv(v, on)), base = H - P.b, bx = W - R + 5;
+    if (range.gmin != null && range.gmax != null) zones += `<rect class="z-good" x="${P.l}" width="${W - P.l - R}" y="${clampY(c(range.gmax)).toFixed(1)}" height="${Math.max(clampY(c(range.gmin)) - clampY(c(range.gmax)), 1).toFixed(1)}"/>`;
+    for (const [v, k] of far ? lims.slice(0, -1) : lims) zones += `<line class="lim ${k}" x1="${P.l}" x2="${bx + 6}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/>`;
+    // Cada trozo de la barra lleva el color que daría una lectura a esa altura.
+    const cuts = [base, ...lims.map(([v]) => clampY(v)), P.t], back = (v) => v / conv(1, on);
+    for (let k = 1; k < cuts.length; k++) {
+      const h = cuts[k - 1] - cuts[k], l = h > 0.5 && levelOf(back(lo + ((base - (cuts[k] + cuts[k - 1]) / 2) / (base - P.t)) * (hi - lo)), range);
+      if (l) side += `<rect x="${bx}" width="6" y="${cuts[k].toFixed(1)}" height="${h.toFixed(1)}" fill="${COLOR[l === 'in' ? 'good' : l]}"/>`;
+    }
+    const tags = lims.map(([v, k], n) => [far && k === 'vhigh' ? P.t : clampY(v), k, names[n]]);
+    // «ideal» va en medio de su franja, si cabe entre los dos topes.
+    const g = tags.findIndex(([, k]) => k === 'good');
+    if (range.gmin != null && range.gmax != null && range.gmax !== range.gmin && tags[g][0] - tags[g + 1][0] >= 24) tags.splice(g + 1, 0, [(tags[g][0] + tags[g + 1][0]) / 2, 'good', 'ideal']);
+    else if (range.gmin != null && range.gmax != null && range.gmax !== range.gmin) tags.splice(g, 2, [(tags[g][0] + tags[g + 1][0]) / 2, 'good', `${num(c(range.gmin))}–${num(c(range.gmax))}`]);
+    const at = spread(tags.map(([v]) => v), 12, P.t, base);
+    side += tags.map(([, k, t], n) => `<text class="tag ${k}" x="${bx + 10}" y="${(at[n] + 3.5).toFixed(1)}">${esc(t)}</text>`).join('');
   }
   // Media del periodo (línea discontinua) y puntos de mínimo y máximo.
   let marks = '';
   if (sts) {
     const m = conv(sts.mean, on);
-    if (m >= lo && m <= hi) marks += `<line class="mean" x1="${P.l}" x2="${W - P.r}" y1="${y(m).toFixed(1)}" y2="${y(m).toFixed(1)}"/>`;
+    if (m >= lo && m <= hi) marks += `<line class="mean" x1="${P.l}" x2="${W - R}" y1="${y(m).toFixed(1)}" y2="${y(m).toFixed(1)}"/>`;
     for (const [t, v, c] of [[sts.tmin, sts.min, 'min'], [sts.tmax, sts.max, 'max']]) {
       const cv = conv(v, on);
       if (t >= t0 && t <= t1) marks += `<circle class="ext ${c}" r="3.5" cx="${x(t).toFixed(1)}" cy="${clampY(cv).toFixed(1)}"/>`;
     }
   }
-  const ticksY = [lo, (lo + hi) / 2, hi].map((v) => `<text x="${P.l - 6}" y="${y(v) + 4}" text-anchor="end">${nf(v, Math.abs(hi - lo) < 3 ? 2 : Math.abs(hi) < 30 ? 1 : 0)}</text><line x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}"/>`).join('');
-  const nT = Math.max(3, Math.min(span <= 1.1 ? Math.round(W / 90) : span <= 7.5 ? Math.round(span) : Math.round(W / 110), 12));
-  const ticksX = Array.from({ length: nT + 1 }, (_, k) => t0 + ((t1 - t0) * k) / nT).slice(1, -1)
-    .map((t) => `<text x="${x(t)}" y="${H - 6}" text-anchor="middle">${esc(span <= 1.1 ? clock(t) : new Date(t).toLocaleDateString('es-ES', span > 2000 ? { year: 'numeric' } : span > 120 ? { month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' }))}</text>`).join('');
-  return `<div class="fl-chart" data-t0="${t0}" data-t1="${t1}" data-lo="${lo}" data-hi="${hi}">
-    <svg viewBox="0 0 ${W} ${H}" style="height:${H}px" role="img" aria-label="${on === 'q' ? 'Caudal' : 'Nivel'} ${days === 'all' ? 'de todo el histórico' : `de los últimos ${days} días`}">
-      <g class="grid">${ticksY}</g>${zones}
-      <path class="area" d="${area}"/><path class="line" d="${line}"/>${marks}
-      <g class="ax">${ticksX}</g>
+  const ticksY = [lo, (lo + hi) / 2, hi].map((v) => `<text x="${P.l - 6}" y="${y(v) + 4}" text-anchor="end">${nf(v, Math.abs(hi - lo) < 3 ? 2 : Math.abs(hi) < 30 ? 1 : 0)}</text><line x1="${P.l}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/>`).join('');
+  // Hasta una semana, una marca en cada medianoche: así se ve a qué hora del día sube y baja el agua.
+  let when = [];
+  if (span > 1.1 && span <= 7.5) { const m = new Date(t0); m.setHours(24, 0, 0, 0); for (; m.getTime() < t1; m.setDate(m.getDate() + 1)) when.push(m.getTime()); }
+  else { const nT = Math.max(3, Math.min(span <= 1.1 ? Math.round(W / 90) : Math.round(W / 110), 12)); when = Array.from({ length: nT + 1 }, (_, k) => t0 + ((t1 - t0) * k) / nT).slice(1, -1); }
+  const days7 = span > 1.1 && span <= 7.5, skip = days7 && (W - P.l - R) / span < 38 ? 2 : 1;
+  const ticksX = when.map((t, k) => `${days7 ? `<line class="day" x1="${x(t).toFixed(1)}" x2="${x(t).toFixed(1)}" y1="${P.t}" y2="${H - P.b}"/>` : ''}${k % skip ? '' : `<text x="${x(t).toFixed(1)}" y="${H - 6}" text-anchor="middle">${esc(span <= 1.1 ? clock(t) : new Date(t).toLocaleDateString('es-ES', span > 2000 ? { year: 'numeric' } : span > 120 ? { month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' }))}</text>`}`).join('');
+  const last = pts.at(-1), now = level && last[0] >= t0 ? `<circle class="now" r="4.5" cx="${x(last[0]).toFixed(1)}" cy="${clampY(last[1]).toFixed(1)}" fill="${COLOR[level === 'in' ? 'good' : level]}"/>` : '';
+  return `<div class="fl-chart" data-t0="${t0}" data-t1="${t1}" data-lo="${lo}" data-hi="${hi}" data-r="${R}">
+    <svg viewBox="0 0 ${W} ${H}" style="height:${H}px" role="img" aria-label="${on === 'q' ? 'Caudal' : 'Nivel'} ${days === 'all' ? 'de todo el histórico' : `de los últimos ${days} días`}${range ? `; ${esc(rangeText(range))}` : ''}">
+      <g class="grid">${ticksY}</g><g class="ax">${ticksX}</g>${zones}
+      <path class="area" d="${area}"/><path class="line" d="${line}"/>${marks}${now}${side}
       <line class="cur" x1="0" x2="0" y1="${P.t}" y2="${H - P.b}" visibility="hidden"/><circle class="dot" r="4" visibility="hidden"/>
     </svg>
     <div class="fl-tip" hidden></div>
-    <p class="fl-units">${on === 'q' ? qUnit() : cfs() ? 'ft' : 'm'}${range ? ' · <i class="k-good"></i> óptimo <i class="k-low"></i> bajo <i class="k-high"></i> alto' : ''}${sts ? ' · <i class="k-mean"></i> media' : ''}</p>
+    <p class="fl-units">${on === 'q' ? qUnit() : cfs() ? 'ft' : 'm'}${range ? ` · <span>Rango según</span> <span>${esc(range.src)}</span>` : ''}${sts ? ' · <i class="k-mean"></i> media' : ''}</p>
   </div>`;
 }
 
@@ -341,18 +375,18 @@ function bindChart(box, series, on, step) {
   if (!box) return;
   const svg = box.querySelector('svg'), tip = box.querySelector('.fl-tip');
   const cur = svg.querySelector('.cur'), dot = svg.querySelector('.dot');
-  const t0 = +box.dataset.t0, t1 = +box.dataset.t1, lo = +box.dataset.lo, hi = +box.dataset.hi;
+  const t0 = +box.dataset.t0, t1 = +box.dataset.t1, lo = +box.dataset.lo, hi = +box.dataset.hi, R = +box.dataset.r;
   const i = on === 'q' ? 1 : 2;
   const pts = series.filter((p) => p[i] != null && p[0] >= t0);
   const move = (ev) => {
     const r = svg.getBoundingClientRect();
     const cx = ((ev.touches?.[0]?.clientX ?? ev.clientX) - r.left) / r.width * W;
-    const t = t0 + ((cx - P.l) / (W - P.l - P.r)) * (t1 - t0);
+    const t = t0 + ((cx - P.l) / (W - P.l - R)) * (t1 - t0);
     let best = pts[0];
     for (const p of pts) if (Math.abs(p[0] - t) < Math.abs(best[0] - t)) best = p;
     if (!best) return;
     const v = conv(best[i], on);
-    const px = P.l + ((best[0] - t0) / (t1 - t0)) * (W - P.l - P.r);
+    const px = P.l + ((best[0] - t0) / (t1 - t0)) * (W - P.l - R);
     const py = P.t + (1 - (v - lo) / (hi - lo)) * (H - P.t - P.b);
     cur.setAttribute('x1', px); cur.setAttribute('x2', px); cur.setAttribute('visibility', 'visible');
     dot.setAttribute('cx', px); dot.setAttribute('cy', py); dot.setAttribute('visibility', 'visible');

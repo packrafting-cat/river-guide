@@ -100,11 +100,12 @@ export async function ebroFetch(id, since, env) {
   if (!hasEbro(id)) throw new Error(`RiverMap: la estación ${id} no está emparejada`);
   return uuidFetch(EBRO_UUID[id], since, env);
 }
-/** Lo mismo con el UUID de la estación en RiverMap. */
-export async function uuidFetch(uuid, since, env) {
-  const key = needKey(env), now = Date.now(), from = Math.max(since || 0, now - 2 * WINDOW);
-  const points = await read(uuid, key, Math.max(from, now - WINDOW), now);
-  // Si falla la parte antigua, lo reciente vale igual.
-  if (from < now - WINDOW) points.unshift(...await read(uuid, key, from, now - WINDOW).catch(() => []));
-  return { points };
+/** Lo mismo con el UUID de la estación en RiverMap. `max`: horas que se recuperan como mucho; cada 6 h son una consulta. */
+export async function uuidFetch(uuid, since, env, max = 12) {
+  const key = needKey(env), now = Date.now(), from = Math.max(since || 0, now - max * HOUR);
+  const points = await read(uuid, key, Math.max(from, now - WINDOW), now), old = [];
+  for (let to = now - WINDOW; to > from; to -= WINDOW) old.unshift([Math.max(from, to - WINDOW), to]);
+  // Si falla una parte antigua, lo demás vale igual.
+  const parts = await Promise.all(old.map(([a, b]) => read(uuid, key, a, b).catch(() => [])));
+  return { points: [...parts.flat(), ...points] };
 }

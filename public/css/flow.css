@@ -33,15 +33,20 @@
 .fl-chart text { font-size: 10px; fill: var(--muted, #5b6b76); }
 .fl-chart .line { fill: none; stroke: var(--accent-ink, #0d6f6a); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .fl-chart .area { fill: var(--accent, #19a7a0); opacity: .12; }
-.fl-chart .z-good { fill: #19a7a0; opacity: .16; }
-.fl-chart .z-low, .fl-chart .z-high { fill: #e74c3c; opacity: .07; }
+.fl-chart .z-good { fill: #1fae55; opacity: .13; }
+.fl-chart .lim { stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.fl-chart .lim.low { stroke: #1648a8; } .fl-chart .lim.good { stroke: #1a8f45; } .fl-chart .lim.vhigh { stroke: #c0271c; }
+.fl-chart .tag { font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.fl-chart .tag.low { fill: #1648a8; } .fl-chart .tag.good { fill: #147a39; } .fl-chart .tag.vhigh { fill: #a8261d; }
+[data-theme=dark] .fl-chart .lim.low { stroke: #8fb4ff; } [data-theme=dark] .fl-chart .lim.good { stroke: #7ddc9c; } [data-theme=dark] .fl-chart .lim.vhigh { stroke: #ffa79e; }
+[data-theme=dark] .fl-chart .tag.low { fill: #8fb4ff; } [data-theme=dark] .fl-chart .tag.good { fill: #7ddc9c; } [data-theme=dark] .fl-chart .tag.vhigh { fill: #ffa79e; }
+.fl-chart .day { stroke: var(--line, #e2e8ec); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.fl-chart .now { stroke: var(--ink, #0f1f2a); stroke-width: 1.5; }
 .fl-chart .cur { stroke: var(--muted, #5b6b76); stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
 .fl-chart .dot { fill: var(--accent-ink, #0d6f6a); stroke: #fff; stroke-width: 2; }
 .fl-tip { position: absolute; top: 0; transform: translateX(-50%); background: var(--deep, #0b2230); color: #fff; font-size: 12px; padding: 3px 8px; border-radius: 6px; white-space: nowrap; pointer-events: none; }
 .fl-units { margin: 2px 0 0; font-size: 11px; color: var(--muted, #5b6b76); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .fl-units i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-left: 6px; }
-.fl-units .k-good { background: rgba(25, 167, 160, .35); }
-.fl-units .k-low, .fl-units .k-high { background: rgba(231, 76, 60, .2); }
 .fl-note { font-size: 12px; color: var(--muted, #5b6b76); margin: 6px 0 0; }
 .fl-foot { font-size: 12px; color: var(--muted, #5b6b76); margin: 8px 0 0; }
 .fl-lic { overflow-wrap: anywhere; } /* puede ser larga: en una línea se salía de la pantalla en el móvil */
