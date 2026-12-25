@@ -14,6 +14,7 @@ import { communityBar, communityBlock, supportBlock, bindCommunity } from './com
 import { hit } from './hit.js?v=2';
 import { abreCapa, cierraCapa } from './atras.js';
 import { initRain } from './lluvia.js?v=3';
+import { initNear } from './remar-cerca.js?v=1';
 import { engagementHtml } from './engagement.js?v=1';
 import { basinHtml } from './basins.js?v=3';
 import { riverMapMarker, searchKey } from './rivermap-layer.js?v=6';
@@ -102,6 +103,12 @@ map.on('locationfound', (e) => L.circleMarker(e.latlng, { radius: 7, color: '#ff
 // desplazamiento se nota. Tiene que ser uno solo: dos lienzos superpuestos se taparían los clics.
 map.createPane('lienzo').style.zIndex = 390;
 initRain(L, map);
+let allLoaded; const allReady = new Promise((ok) => { allLoaded = ok; });
+const near = initNear(L, map, {
+  sections: async () => { await Promise.all([allReady, ensureRiverMap()]); return all.concat(rmAll || []); },
+  open: (s) => { if (s.rm && !s.f) { map.setView(s.p, 12); s.m.openPopup(); } else select(s.id, { fly: true }); },
+  closeFilters: () => toggleDrawer('filters', false),
+});
 const CANVAS = { pane: 'lienzo', renderer: L.canvas({ pane: 'lienzo', padding: 0.1, tolerance: matchMedia('(pointer: coarse)').matches ? 10 : 3 }) };
 /** Línea que solo se proyecta cuando está a la vista: Leaflet recalcula todas en cada zoom, y son más de 2.000. */
 let view = null;
@@ -542,6 +549,8 @@ const areaRiver = (a) => { const k = slugify(a); return k && all.some((x) => slu
 /** Pulsar un tramo: panel lateral o ficha completa, según los ajustes. */
 const findTramo = (id) => all.find((x) => x.id === id) || (rmAll || []).find((x) => x.id === id && x.f);
 async function openTramo(id) {
+  near.touched();
+  if (near.takes(findTramo(id))) return;
   if (SET.click === 'page') {
     const d = await loadSection(id).catch(() => null);
     if (d?.page) { location.href = window.rgPath ? window.rgPath(d.page) : d.page; return; }
@@ -1121,6 +1130,7 @@ const wait = (ms) => new Promise((ok) => { setTimeout(ok, ms); });
 (async function init() {
   try {
     all = await loadIndex();
+    allLoaded();
   } catch (e) {
     $('#count').textContent = 'Error cargando datos';
     console.error(e);
