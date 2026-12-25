@@ -36721,26 +36721,6 @@
       "basin": null,
       "page": "/rios/leo/rm3014/"
     },
-    "rm-5172": {
-      "gps": false,
-      "gpx": false,
-      "kml": false,
-      "description": false,
-      "image": false,
-      "gallery": false,
-      "duration": false,
-      "grade": true,
-      "source": true,
-      "gauge": true,
-      "ranges": true,
-      "estimated": true,
-      "graph": true,
-      "reference": false,
-      "directReference": false,
-      "region": null,
-      "basin": null,
-      "page": "/rios/krivaja/odovjak-maoca-rm5172/"
-    },
     "rm-728": {
       "gps": false,
       "gpx": false,

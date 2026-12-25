@@ -1,10 +1,10 @@
 {
- "pages": 5029,
- "missing": 3546,
+ "pages": 5028,
+ "missing": 3545,
  "list": [
   {
    "t": "Menú",
-   "pages": 4272,
+   "pages": 4271,
    "langs": [
     "en",
     "ca",
@@ -16,7 +16,7 @@
   },
   {
    "t": "RiverMap",
-   "pages": 3027,
+   "pages": 3024,
    "langs": [
     "en",
     "ca",
@@ -28,7 +28,7 @@
   },
   {
    "t": "Lat / Lon",
-   "pages": 2622,
+   "pages": 2621,
    "langs": [
     "en",
     "ca",
@@ -40,7 +40,7 @@
   },
   {
    "t": "/fuentes/",
-   "pages": 2622,
+   "pages": 2621,
    "langs": [
     "en",
     "ca",
@@ -52,7 +52,7 @@
   },
   {
    "t": "(ODbL)",
-   "pages": 2176,
+   "pages": 2175,
    "langs": [
     "en",
     "ca",
@@ -64,7 +64,7 @@
   },
   {
    "t": "ODbL 1.0",
-   "pages": 1874,
+   "pages": 1873,
    "langs": [
     "en",
     "ca",
@@ -76,7 +76,7 @@
   },
   {
    "t": "Nuestro fichero derivado",
-   "pages": 1867,
+   "pages": 1866,
    "langs": [
     "en",
     "ca",
@@ -88,7 +88,7 @@
   },
   {
    "t": "RiverMap.",
-   "pages": 1459,
+   "pages": 1458,
    "langs": [
     "en",
     "ca",
@@ -447,18 +447,6 @@
    "example": "/companeros/dirk-howing/"
   },
   {
-   "t": "III+",
-   "pages": 35,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/adour/bassin-de-slalom-de-bagneres-de-b-bassin-de-slalom-de-tarbes-rm1399/"
-  },
-  {
    "t": "BH White Water",
    "pages": 35,
    "langs": [
@@ -481,6 +469,18 @@
     "pl"
    ],
    "example": "/companeros/ivan-casanovas/"
+  },
+  {
+   "t": "III+",
+   "pages": 34,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/adour/bassin-de-slalom-de-bagneres-de-b-bassin-de-slalom-de-tarbes-rm1399/"
   },
   {
    "t": "Borja Ramos",
