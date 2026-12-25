@@ -9,6 +9,8 @@
  *   GET  /api/companions/photos     avatar y galería elegidos por compañero; PUT los guarda. Zona «companeros».
  *   GET  /api/companions/albumes    álbum correcto de un descenso, puesto en el panel: { «fecha|río|tramo»: enlace }.
  *                                   PUT { key, url } guarda uno (url null lo quita). Zona «companeros».
+ *   GET  /api/companions/albumes-hoja  los que faltan por pasar a la hoja; POST { results } apunta cómo ha ido (sync-data.yml).
+ *   GET  /api/companions/albumes-log   qué se pasó, cuándo y qué había antes. Zona «companeros».
  *   POST /api/companions/avatar/<id>          guarda el avatar ya recortado (JPEG) → { url }. Zona «companeros».
  *   GET  /api/companions/avatar/<id>/<huella> la imagen: pública solo si es el avatar actual de una ficha publicada.
  *   GET  /api/companions/source?u=  trae una foto de Google Fotos o del blog para recortarla. Zona «companeros».
@@ -23,6 +25,7 @@ import { allowed, deny } from '../../_lib/auth.js';
 import { clearPublished, publishedHere, publishWithAvatar, settled, withdrawn } from '../../_lib/companion-publish.js';
 import { inspectIngestOIDC } from '../../_lib/ingest-oidc.js';
 
+const tripKey = (r) => [r.d, r.r, r.s].map((v) => v || '').join('|'); // la misma que en public/admin/companeros/fotos/albumes.js
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
 });
@@ -35,7 +38,7 @@ export async function onRequest({ request, env, params }) {
   const db = env.DB;
   if (!db) return json({ error: 'falta la base de datos D1 (binding DB)' }, 500);
   const key = (params.path || [])[0] || '';
-  if (!['data', 'decisions', 'photos', 'public-photos', 'public-lists', 'avatar', 'source', 'publicar', 'albumes'].includes(key)) return json({ error: 'no encontrado' }, 404);
+  if (!['data', 'decisions', 'photos', 'public-photos', 'public-lists', 'avatar', 'source', 'publicar', 'albumes', 'albumes-hoja', 'albumes-log'].includes(key)) return json({ error: 'no encontrado' }, 404);
   const m = request.method;
 
   if (m === 'POST' && key === 'data') {
@@ -58,6 +61,9 @@ export async function onRequest({ request, env, params }) {
     const saved = await db.prepare('SELECT body, updated FROM companions_admin WHERE key = ?').bind('data').first();
     if (!saved || saved.body !== text) return json({ error: 'No se pudo confirmar la escritura' }, 500);
     await clearPublished(db, settled(await publishedHere(db), data.companions));
+    // Álbum que la hoja ya tiene: vuelve a mandar la hoja, y cambiarlo allí después no se deshace desde aquí.
+    const has = new Set(data.rows.flatMap((r) => (r.albums || []).map((u) => tripKey(r) + ' ' + u)));
+    for (const x of (await db.prepare("SELECT key, body FROM companions_admin WHERE key LIKE 'album:%'").all()).results || []) if (has.has(x.key.slice(6) + ' ' + JSON.parse(x.body))) await db.prepare('DELETE FROM companions_admin WHERE key = ? AND body = ?').bind(x.key, x.body).run();
     return json({ ok: true, auth, companions: data.companions.length, rows: data.rows.length, updated: saved.updated });
   }
   // Fichas publicadas al ponerles avatar: las lee la sincronización, que las trata como «Publicar = s».
@@ -79,6 +85,24 @@ export async function onRequest({ request, env, params }) {
     return Object.fromEntries((rows.results || []).map(x => [x.key.slice(prefix.length), JSON.parse(x.body)]));
   };
   const photos = () => byPrefix('photo:');
+  // Lo usa la sincronización para escribir en la hoja (scripts/albumes-a-hoja.mjs).
+  if (key === 'albumes-hoja') {
+    if (m !== 'GET' && m !== 'POST') return json({ error: 'método no permitido' }, 405);
+    const admin = !!await allowed(request, env, 'companeros'), reason = admin ? null : await inspectIngestOIDC(request, 'companions', { env });
+    if (reason) return json({ error: 'no autorizado', reason }, 401);
+    await ensure(db);
+    const [albums, log] = await Promise.all([byPrefix('album:'), byPrefix('albumlog:')]);
+    if (m === 'GET') return json({ ok: true, albums: Object.fromEntries(Object.entries(albums).filter(([k, u]) => !(log[k]?.ok && log[k].url === u))) });
+    const b = await request.json().catch(() => null);
+    if (!Array.isArray(b?.results) || b.results.length > 2000) return json({ error: 'resultado no válido' }, 400);
+    const at = new Date().toISOString(), two = (v) => (Array.isArray(v) ? v.slice(0, 2).map(photoURL) : undefined);
+    for (const x of b.results) {
+      if (!albums[x?.key] || albums[x.key] !== x.url) continue; // cambiado o deshecho mientras tanto
+      await db.prepare('INSERT INTO companions_admin (key, body, updated) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET body = excluded.body, updated = excluded.updated')
+        .bind('albumlog:' + x.key, JSON.stringify({ at, url: x.url, ok: x.ok === true, row: Number(x.row) || undefined, before: two(x.before), after: two(x.after), problem: x.ok === true ? undefined : String(x.problem || '').slice(0, 20) }), at).run();
+    }
+    return json({ ok: true, auth: admin ? 'admin' : 'oidc' });
+  }
   if (key === 'public-lists') {
     if (m !== 'GET') return json({ error: 'método no permitido' }, 405);
     await ensure(db);
@@ -116,6 +140,7 @@ export async function onRequest({ request, env, params }) {
     return r.error ? json({ error: r.error }, r.status) : json({ ok: true, url: r.url });
   }
 
+  if (key === 'albumes-log') return m === 'GET' ? json(await byPrefix('albumlog:')) : json({ error: 'método no permitido' }, 405);
   // Cada álbum, en su registro: dos pestañas abiertas no se pisan, como pasaría dentro de «decisions».
   if (key === 'albumes') {
     if (m === 'GET') return json(await byPrefix('album:'));
@@ -124,7 +149,8 @@ export async function onRequest({ request, env, params }) {
     if (!/^\d{4}-\d\d-\d\d\|/.test(k) || k.length > 400 || (u !== null && !/^https:\/\/photos\.(app\.goo\.gl|google\.com)\/./.test(u))) return json({ error: 'álbum no válido' }, 400);
     if (u === null) await db.prepare('DELETE FROM companions_admin WHERE key = ?').bind('album:' + k).run();
     else {
-      if (!(await read('data')).rows?.some((r) => [r.d, r.r, r.s].map((v) => v || '').join('|') === k)) return json({ error: 'descenso no encontrado' }, 404);
+      if (!(await read('data')).rows?.some((r) => tripKey(r) === k)) return json({ error: 'descenso no encontrado' }, 404);
+      await db.prepare('DELETE FROM companions_admin WHERE key = ?').bind('albumlog:' + k).run();
       await db.prepare('INSERT INTO companions_admin (key, body, updated) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET body = excluded.body, updated = excluded.updated').bind('album:' + k, JSON.stringify(u), new Date().toISOString()).run();
     }
     return json({ ok: true });

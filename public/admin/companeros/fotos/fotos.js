@@ -6,14 +6,14 @@ import { view } from './visor.js?v=1';
 const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[x]), norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const url=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}};
 const preview=(u,size=480)=> /^https:\/\/lh3\.googleusercontent\.com\//.test(u)?u.replace(/=[^/=]*$/,'')+'=w'+size:u;
-let data,fixes={},decisions={},photos={},people=[],person,imported={},candidates=[],busy=false,albumGeneration=0,days=[],taken=new Map(),showAll=false;
+let data,fixes={},albumLog={},decisions={},photos={},people=[],person,imported={},candidates=[],busy=false,albumGeneration=0,days=[],taken=new Map(),showAll=false;
 function message(s,err=false){$('#status').textContent=s;$('#status').hidden=!s;$('#status').classList.toggle('error',err)}
 const read=async path=>{const r=await api('/api/companions/'+path);if(!r.ok)throw Error(r.status===401?'La sesión ha terminado.':'Error HTTP '+r.status);return r.json()};
 const effective=p=>({...p,...(decisions[p.id]||{})});
 const selected=p=>{const s=photos[p.id]||{},c=effective(p);return {avatar:Object.hasOwn(s,'avatar')?s.avatar:(url(c.avatar)?{url:c.avatar,source:url(c.album)}:null),gallery:s.gallery||[],marked:s.candidates||[]}};
 async function load(){
   try{
-    [data,decisions,photos,fixes]=await Promise.all([read('data'),read('decisions'),read('photos'),read('albumes')]); rowsDec=decisions.rows||{}; decisions=decisions.comp||{};
+    [data,decisions,photos,fixes,albumLog]=await Promise.all([read('data'),read('decisions'),read('photos'),read('albumes'),read('albumes-log')]); rowsDec=decisions.rows||{}; decisions=decisions.comp||{};
     taken=new Map();for(const r of data.rows)if(isDay(r.d))for(const u of r.albums||[])taken.set(u,[...taken.get(u)||[],r.d]);
     people=data.companions.filter(p=>!effective(p).mergeInto&&!effective(p).deleted).sort((a,b)=>(b.descents||0)-(a.descents||0)||a.name.localeCompare(b.name,'es'));
     if(!people.length){message('No hay compañeros sincronizados.');return}
@@ -90,7 +90,7 @@ async function saveFix(x,link){
  for(const r of rowsOf(x)){
   const q=await api('/api/companions/albumes',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({key:tripKey(r),url:link})}),j=await q.json().catch(()=>({}));
   if(!q.ok||!j.ok)throw Error(j.error||'Error '+q.status);
-  if(link)fixes[tripKey(r)]=link;else delete fixes[tripKey(r)];
+  delete albumLog[tripKey(r)];if(link)fixes[tripKey(r)]=link;else delete fixes[tripKey(r)];
  }
  x.albums=[...new Set(rowsOf(x).flatMap(r=>[fixes[tripKey(r)],...r.albums||[]]))].filter(url);x.parts=null;
  const i=days.indexOf(x);if(i<0)return;
@@ -108,12 +108,15 @@ $('#albums').onsubmit=async e=>{
    const on=photosOn(a.photos,x.d,taken.get(u));
    if(!on.list.length||on.undated){f.dataset.sure=u;b.textContent='Guardar igualmente';say((on.undated?'Sus fotos no llevan fecha':'No tiene fotos del '+day(x.d)+': son del '+on.others.slice(0,3).map(o=>day(o.d)).join(', ')+(on.others.length>3?'…':''))+(a.cut?'. Google solo da las '+FULL+' primeras, así que puede haberlas más adelante':'')+'.',true);return}
   }
-  await saveFix(x,u);message('Álbum guardado. Queda pendiente de pasar a la hoja.');
+  await saveFix(x,u);message('Álbum guardado. Pasará a la hoja con la próxima sincronización, en una hora como mucho.');
  }catch(err){say('No se ha guardado: '+err.message,true)}finally{b.disabled=false}
 };
+const WHY={permiso:'la sincronización no tiene permiso para escribir en ella',perder:'la fila tiene dos álbumes que no están en ninguna otra y se perdería uno. Hay que cambiarla a mano',fila:'no se encuentra la fila con ese río, tramo y fecha',formula:'la celda tiene una fórmula. Hay que cambiarla a mano',comprobar:'al comprobarlo, la fila no coincidía. Mírala en la hoja'};
 function notes(x){
  const own=new Set(days.map(y=>y.d)),out=[];
- if(pendingAlbums(rowsOf(x),fixes).length)out.push('Álbum puesto desde el panel, pendiente de pasar a la hoja. <button type="button" data-unfix>Deshacer</button>');
+ const logs=rowsOf(x).map(r=>albumLog[tripKey(r)]).filter(Boolean),l=logs.find(y=>!y.ok)||logs[0],when=l&&esc(new Date(l.at).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}));
+ if(l?.ok)out.push('Álbum pasado a la hoja el '+when+(l.row?', fila '+l.row:'')+'.'+((l.before||[]).some(url)?' Antes: '+l.before.filter(url).map((u,i)=>link(u,'álbum '+(i+1))).join(' · '):''));
+ else if(pendingAlbums(rowsOf(x),fixes).length)out.push((l?'<span class="bad">Álbum guardado aquí, pero sin pasar a la hoja ('+when+'): '+esc(WHY[l.problem]||'ha fallado')+'.</span>':'Álbum puesto desde el panel: pasará a la hoja en una hora como mucho.')+' <button type="button" data-unfix>Deshacer</button>');
  for(const a of x.parts){
   if(a.error){out.push('No se ha podido leer un álbum: '+esc(a.error)+'. '+link(a.url,'Abrir el enlace'));continue}
   if(a.undated)out.push('Las fotos de un álbum no llevan fecha: pueden ser de otro día. '+link(a.url,'Abrir en Google Fotos'));
