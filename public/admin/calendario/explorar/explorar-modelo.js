@@ -15,14 +15,33 @@ export function cabe(f, forma, m = 1) {
   const [w, h] = huecos(REPARTOS[forma][0], forma, 0, 0, ...(m ? HUECO.mes : HUECO.portada))[0].slice(2), r = f.w / f.h, s = w / h;
   return { ppp: Math.round(25.4 / Math.max(w / f.w, h / f.h)), queda: Math.min(r / s, s / r) };
 }
+/** Anchos de pantalla de móvil. Una foto de cámara tan alargada tiene otros (1472, 1840…). */
+const PANTALLAS = new Set([720, 750, 828, 1080, 1125, 1170, 1179, 1206, 1242, 1284, 1290, 1320, 1440]);
+/** Parece una captura de pantalla: el ancho justo de una pantalla y su misma forma alargada. */
+export const captura = (f) => PANTALLAS.has(Math.min(f.w, f.h)) && Math.max(f.w, f.h) / Math.min(f.w, f.h) >= 1.9;
 /** Para qué sirve: { forma: 'una' | 'columnas' | '', ppp, queda, justa, corta, motivo }. Gana el reparto que menos recorta. */
 export function uso(f, m = 1) {
+  if (captura(f)) return { forma: '', ppp: 0, queda: 0, motivo: 'captura' };
   const l = Object.keys(REPARTOS).map((forma) => ({ forma, ...cabe(f, forma, m) })).sort((a, b) => b.queda - a.queda);
   const x = l.find((y) => y.ppp >= MINIMA && y.queda >= QUEDA);
   return x ? { ...x, justa: x.ppp < JUSTA, corta: x.queda < CORTA } : { forma: '', ppp: l[0].ppp, queda: l[0].queda, motivo: l[0].ppp < MINIMA ? 'pequeña' : 'muy alargada' };
 }
 export const FILTROS = { sirven: 'Las que sirven', una: 'Horizontales', columnas: 'Verticales', todas: 'Todas' };
-export const pasa = (u, filtro) => filtro === 'todas' || (filtro === 'sirven' ? !!u.forma : u.forma === filtro);
+/** recorte: enseñar también las que pierden más de un 25 %. Con «Todas» no se esconde nada. */
+export const pasa = (u, filtro, recorte = false) => filtro === 'todas' || ((filtro === 'sirven' ? !!u.forma : u.forma === filtro) && (recorte || !u.corta));
+
+/** Casi iguales: de la misma cámara, con SEGUIDAS segundos o menos entre una y otra y sin pasar de RAFAGA en total. */
+export const SEGUIDAS = 4, RAFAGA = 15;
+/** Fotos → grupos, en el orden de la primera de cada uno. Sin hora no se agrupan. */
+export function agrupar(fotos) {
+  const orden = new Map(fotos.map((f, i) => [f, i])), out = [], abiertos = new Map();
+  for (const f of [...fotos].sort((a, b) => (a.t ?? 0) - (b.t ?? 0) || orden.get(a) - orden.get(b))) {
+    const k = `${f.w}x${f.h}`, g = f.t == null ? null : abiertos.get(k);
+    if (g && f.t - g.at(-1).t <= SEGUIDAS * 1000 && f.t - g[0].t <= RAFAGA * 1000) { g.push(f); continue; }
+    const n = [f]; out.push(n); if (f.t != null) abiertos.set(k, n);
+  }
+  return out.sort((a, b) => Math.min(...a.map((f) => orden.get(f))) - Math.min(...b.map((f) => orden.get(f))));
+}
 
 /** Une el calendario público (solo lleva álbum si hay artículo) con las filas privadas del panel, que los llevan todos. */
 export function filas(publico, privadas, nombres = new Map()) {

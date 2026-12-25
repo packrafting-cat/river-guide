@@ -6,14 +6,14 @@ import { FULL, googleDay, photosOn } from '/admin/companeros/fotos/albumes.js?v=
 import { view } from '/admin/companeros/fotos/visor.js?v=2';
 import { MESES } from '../modelo.js';
 import { ANYOS, esAlbum, vacia, visibles } from '../paginas.js';
-import { FILTROS, REPARTOS, anyos, cabe, delMes, filas, misma, pasa, poner, uso } from './explorar-modelo.js';
+import { FILTROS, REPARTOS, agrupar, anyos, cabe, delMes, filas, misma, pasa, poner, uso } from './explorar-modelo.js?v=2';
 
 const ANYO = ANYOS.at(-1), $ = (s) => document.querySelector(s), esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const nombre = (m) => (m ? MESES[m - 1] : 'Portada'), plural = (n, a, b) => `${n} ${n === 1 ? a : b}`, di = (t) => { $('#estado').textContent = t; };
 const fecha = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
 const guardado = (() => { try { return JSON.parse(localStorage.getItem('rg-cal-explorar')) || {}; } catch { return {}; } })();
 let rows = [], cands = [], laminas = {}, dias = [], turno = 0;
-let tipo = Object.hasOwn(TIPOS, guardado.tipo || '') ? guardado.tipo : 'packrafters', mes = guardado.mes >= 0 && guardado.mes <= 12 ? guardado.mes : 1, anyo = '', filtro = 'sirven', mesa = { forma: 'una', fotos: [] };
+let tipo = Object.hasOwn(TIPOS, guardado.tipo || '') ? guardado.tipo : 'packrafters', mes = guardado.mes >= 0 && guardado.mes <= 12 ? guardado.mes : 1, anyo = '', filtro = 'sirven', recorte = false, mesa = { forma: 'una', fotos: [] };
 const taken = new Map(), cache = new Map();
 async function pedir(path, method = 'GET', body) {
   const r = await api(path, { method, ...(body ? { headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {}) }), j = await r.json().catch(() => ({}));
@@ -39,17 +39,26 @@ async function leer(x) {
 const de = (f) => cands.find((c) => c.tipo === tipo && misma(c, f)), activa = (f) => { const c = de(f); return !!c && c.estado !== 'no'; };
 const enMesa = (f) => mesa.fotos.some((x) => x && misma(x, f));
 const nota = (f) => [de(f)?.antes && `ya en ${de(f).antes}`, !f.uso.forma ? f.uso.motivo : f.uso.justa ? 'justa' : f.uso.corta && 'recorte'].filter(Boolean).join(' · ');
-const foto = (f, k) => `<div class="ft${enMesa(f) ? ' on' : ''}${f.uso.forma ? '' : ' no'}" data-k="${k}" style="--r:${Math.min(3, f.w / f.h || 1).toFixed(3)}"><button type="button" data-ver aria-label="Ver en grande la foto ${k + 1}"><img loading="lazy" src="${esc(f.src)}=h320" alt="" referrerpolicy="no-referrer"></button><button type="button" class="est" data-est aria-pressed="${activa(f)}" aria-label="Candidata para ${nombre(mes)}">${activa(f) ? '★' : '☆'}</button>${nota(f) ? `<i>${esc(nota(f))}</i>` : ''}</div>`;
+const foto = (f, k, l, mas = '') => `<div class="ft${enMesa(f) ? ' on' : ''}${f.uso.forma ? '' : ' no'}" data-k="${k}" style="--r:${Math.min(3, f.w / f.h || 1).toFixed(3)}"><button type="button" data-ver aria-label="Ver en grande la foto ${k + 1}"><img loading="lazy" src="${esc(f.src)}=h320" alt="" referrerpolicy="no-referrer"></button><button type="button" class="est" data-est aria-pressed="${activa(f)}" aria-label="Candidata para ${nombre(mes)}">${activa(f) ? '★' : '☆'}</button>${nota(f) ? `<i>${esc(nota(f))}</i>` : ''}${mas}</div>`;
 
 // --------------------------------------------------------------- descensos
 const titulo = (x) => { let antes = ''; return x.trips.map((t) => { const igual = t.r === antes; antes = t.r; return [igual ? '' : t.r, t.s].filter(Boolean).join(' · '); }).join(' + '); };
-const lista = (x) => x.fotos.filter((f) => pasa(f.uso, filtro));
-const cuenta = (x) => (!x.fotos ? (x.albums.length ? '…' : 'sin álbum') : !x.fotos.length ? (x.albums.length ? 'sin fotos de ese día' : 'sin álbum') : `${lista(x).length} de ${x.fotos.length}`);
+const lista = (x) => x.fotos.filter((f) => pasa(f.uso, filtro, recorte));
+/** Lo que se ve: una de cada grupo de casi iguales (la elegida, si la hay; si no, la del medio) o todas si se ha abierto. */
+function muro(x) {
+  return agrupar(lista(x)).map((g) => {
+    const k = g[0].src, si = x.abiertos?.has(k), una = g.find((f) => enMesa(f) || activa(f)) || g[Math.floor(g.length / 2)];
+    const boton = g.length > 1 ? `<button type="button" class="mas" data-g="${esc(k)}" aria-expanded="${!!si}" aria-label="${si ? 'Recoger' : 'Ver'} las ${g.length} casi iguales">${si ? '−' : `+${g.length - 1}`}</button>` : '';
+    return (si ? g : [una]).map((f, i) => foto(f, x.fotos.indexOf(f), null, i ? '' : boton)).join('');
+  }).join('');
+}
+const conRecorte = (x) => x.fotos.filter((f) => f.uso.corta && pasa(f.uso, filtro, true)).length;
+const cuenta = (x) => (!x.fotos ? (x.albums.length ? '…' : 'sin álbum') : !x.fotos.length ? (x.albums.length ? 'sin fotos de ese día' : 'sin álbum') : `${agrupar(lista(x)).length} de ${x.fotos.length}`);
 function cuerpo(x) {
   const l = lista(x), otras = x.partes.flatMap((a) => a.others), otrasN = otras.reduce((n, o) => n + o.n, 0), i = dias.indexOf(x);
   return `<div class="op">${x.albums.map((u, n) => `<a class="b" href="${esc(u)}" target="_blank" rel="noopener">Álbum${x.albums.length > 1 ? ` ${n + 1}` : ''} en Google Fotos ↗</a>`).join('')}<a class="b" href="${esc(googleDay(x.d))}" target="_blank" rel="noopener">Tus Google Fotos de ese día ↗</a><button type="button" data-traer aria-pressed="${!!x.traer}">Traer de tus fotos</button>${otrasN ? `<button type="button" data-todas aria-pressed="${!!x.todas}">${x.todas ? 'Solo las de ese día' : `Ver también ${otrasN} de otros días`}</button>` : ''}</div>
     ${x.traer ? `<form class="traer" data-i="${i}" novalidate><input type="url" name="u" aria-label="Enlace de tus fotos" placeholder="https://photos.app.goo.gl/…"><button>Traerlas</button><p class="nota" role="status">En tus Google Fotos, marca las que te gusten, «Compartir», «Crear enlace», y pégalo aquí. No hace falta hacer un álbum.</p></form>` : ''}
-    ${l.length ? `<div class="muro">${l.map((f) => foto(f, x.fotos.indexOf(f))).join('')}</div>` : `<p>${x.fotos.length ? 'Ninguna pasa el filtro. Prueba con «Todas».' : x.albums.length ? 'Su álbum no tiene fotos de ese día.' : 'Este descenso no tiene álbum.'}</p>`}
+    ${l.length ? `<div class="muro">${muro(x)}</div>` : `<p>${x.fotos.length ? (conRecorte(x) ? `Aquí solo hay ${plural(conRecorte(x), 'foto', 'fotos')} que se recortan bastante. <button type="button" data-recorte>Verlas</button>` : 'Ninguna pasa el filtro. Prueba con «Todas».') : x.albums.length ? 'Su álbum no tiene fotos de ese día.' : 'Este descenso no tiene álbum.'}</p>`}
     ${x.partes.some((a) => a.error) ? '<p class="mal">Hay un álbum que no se ha podido abrir.</p>' : ''}${x.partes.some((a) => a.near) ? '<p class="nota">Son fotos del día de antes o de después: puede que la fecha de la hoja baile.</p>' : ''}${x.partes.some((a) => a.corto) ? `<p class="nota">Google solo da las ${FULL} primeras fotos del álbum. Para ver el resto, ábrelo.</p>` : ''}`;
 }
 const caja = (x) => $(`.dia[data-i="${dias.indexOf(x)}"]`);
@@ -59,8 +68,9 @@ function repintar(x) {
   if (!c.querySelector('.dia-b').hidden && x.fotos) c.querySelector('.dia-b').innerHTML = cuerpo(x);
 }
 function resumen() {
-  const con = dias.filter((x) => x.fotos), n = con.reduce((s, x) => s + lista(x).length, 0), t = con.reduce((s, x) => s + x.fotos.length, 0), faltan = dias.some((x) => !x.fotos);
-  $('#cuantas').textContent = !dias.length ? (mes ? `Ningún descenso en ${nombre(mes).toLowerCase()} de ${anyo}. Prueba con otro año.` : '') : `${plural(dias.length, 'día', 'días')} en el agua${!mes ? ` en ${anyo}. Abre uno para ver sus fotos.` : faltan ? '. Leyendo los álbumes…' : `. ${n} de ${t} fotos ${{ sirven: 'tienen tamaño y forma para imprimirlas', una: 'sirven para una sola foto', columnas: 'sirven para poner dos al lado', todas: 'a la vista' }[filtro]}.`}`;
+  const con = dias.filter((x) => x.fotos), n = con.reduce((s, x) => s + agrupar(lista(x)).length, 0), l = con.reduce((s, x) => s + lista(x).length, 0), r = con.reduce((s, x) => s + conRecorte(x), 0), t = con.reduce((s, x) => s + x.fotos.length, 0), faltan = dias.some((x) => !x.fotos);
+  $('#cuantas').textContent = !dias.length ? (mes ? `Ningún descenso en ${nombre(mes).toLowerCase()} de ${anyo}. Prueba con otro año.` : '') : `${plural(dias.length, 'día', 'días')} en el agua${!mes ? ` en ${anyo}. Abre uno para ver sus fotos.` : faltan ? '. Leyendo los álbumes…' : `. ${plural(n, 'foto', 'fotos')} para mirar, de ${t}${l > n ? `; ${l - n} casi iguales, detrás de otra` : ''}.`}`;
+  $('#recorte').hidden = filtro === 'todas' || !r; $('#recorte').textContent = `Con recorte (${r})`; $('#recorte').setAttribute('aria-pressed', recorte);
 }
 async function pintarDias() {
   const yo = ++turno;
@@ -147,6 +157,8 @@ function pintarTipos() { $('#tipos').innerHTML = Object.entries(TIPOS).map(([k, 
 const limpiar = () => { mesa = { forma: 'una', fotos: [] }; seguro = 0; };
 $('#meses').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; mes = Number(b.dataset.m); limpiar(); recordar(); pintarMesa(); pintarDias(); };
 $('#tipos').onclick = async (e) => { const b = e.target.closest('button'); if (!b || b.dataset.t === tipo) return; tipo = b.dataset.t; limpiar(); recordar(); pintarTipos(); try { if (!laminas[tipo]) await cargarLaminas(tipo); } catch (x) { di(x.message); } pintarMesa(); refrescar(); };
+const verRecorte = (v) => { recorte = v; dias.forEach(repintar); resumen(); };
+$('#recorte').onclick = () => verRecorte(!recorte);
 $('#filtro').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; filtro = b.dataset.f; pintarTipos(); dias.forEach(repintar); resumen(); };
 $('#anyo').onchange = (e) => { anyo = e.target.value; pintarDias(); };
 function enGrande(l, at) {
@@ -157,6 +169,8 @@ $('#dias').onclick = async (e) => {
   const b = e.target.closest('button'); if (!b || b.closest('form')) return;
   const x = dias[b.closest('.dia').dataset.i], c = b.closest('.ft');
   if (b.classList.contains('dia-h')) { abrir(x); return; }
+  if (b.hasAttribute('data-recorte')) { verRecorte(true); return; }
+  if (b.dataset.g) { const s = x.abiertos ||= new Set(); if (!s.delete(b.dataset.g)) s.add(b.dataset.g); repintar(x); return; }
   if (b.hasAttribute('data-traer')) { x.traer = !x.traer; repintar(x); if (x.traer) caja(x).querySelector('.traer input').focus(); return; }
   if (b.hasAttribute('data-todas')) { x.todas = !x.todas; await leer(x); repintar(x); resumen(); return; }
   if (c) { const f = x.fotos[c.dataset.k], l = lista(x); if (b.hasAttribute('data-est')) estrella(f); else enGrande(l, l.indexOf(f)); }

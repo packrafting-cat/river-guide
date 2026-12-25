@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { anyos, cabe, delMes, filas, misma, pasa, poner, uso } from '../public/admin/calendario/explorar/explorar-modelo.js';
+import { agrupar, anyos, captura, cabe, delMes, filas, misma, pasa, poner, uso } from '../public/admin/calendario/explorar/explorar-modelo.js';
 import { leerPagina } from '../public/admin/calendario/paginas.js';
 
 test('para qué sirve cada foto: horizontal, vertical, pequeña o demasiado alargada', () => {
@@ -16,6 +16,7 @@ test('para qué sirve cada foto: horizontal, vertical, pequeña o demasiado alar
 test('filtros', () => {
   const l = [[4000, 3000], [3000, 4000], [800, 600]].map(([w, h]) => uso({ w, h })), n = (f) => l.filter((u) => pasa(u, f)).length;
   assert.deepEqual(['sirven', 'una', 'columnas', 'todas'].map(n), [2, 1, 1, 3]);
+  const larga = uso({ w: 1472, h: 3264 }); assert.deepEqual([pasa(larga, 'sirven'), pasa(larga, 'sirven', true), pasa(larga, 'una', true), pasa(larga, 'todas')], [false, true, false, true]);
 });
 test('descensos del mes: sin visitas, un elemento por día, y los álbumes privados mandan', () => {
   const pub = [{ d: '2026-01-14', r: 'A', s: 'T1', f: ['x'], p: ['ana'], id: 'a' }, { d: '2026-01-14', r: 'A', s: 'T2' }, { d: '2026-01-20', r: 'V', v: 1 }, { d: '2025-01-03', r: 'B' }, { d: '2026-02', r: 'C' }], n = new Map([['ana', 'Ana'], ['leo', 'Leo']]);
@@ -34,3 +35,14 @@ test('probar en la lámina: la vertical abre dos al lado, la horizontal una, y t
   const src = 'https://lh3.googleusercontent.com/pw/' + 'a'.repeat(30); assert.ok(leerPagina({ forma: 'columnas', fotos: [{ src, w: 3000, h: 4000, fx: 0.5, fy: 0.5, fz: 1 }], pie: '' }).pagina);
 });
 test('la misma foto en otro álbum', () => { assert.ok(misma({ src: 'a', t: 5, w: 2, h: 3 }, { src: 'b', t: 5, w: 2, h: 3 })); assert.ok(!misma({ src: 'a', w: 2, h: 3 }, { src: 'b', w: 2, h: 3 })); });
+test('capturas de pantalla: fuera; las fotos alargadas de cámara, no', () => {
+  assert.ok(captura({ w: 1080, h: 2340 }) && captura({ w: 2532, h: 1170 })); assert.equal(uso({ w: 1440, h: 3088 }).motivo, 'captura');
+  for (const [w, h] of [[1472, 3264], [1840, 4080], [1080, 1920], [1440, 1920]]) assert.ok(!captura({ w, h }), `${w}x${h}`);
+});
+test('casi iguales: seguidas, de la misma cámara y sin pasar de la ráfaga', () => {
+  const f = (s, w = 4000) => ({ t: s * 1000, w, h: 3000, s }), v = (l) => agrupar(l).map((g) => g.map((x) => x.s));
+  assert.deepEqual(v([f(0), f(3), f(6), f(20), f(21, 3000), f(23)]), [[0, 3, 6], [20, 23], [21]]);
+  assert.deepEqual(v([0, 4, 8, 12, 16, 20].map((s) => f(s))), [[0, 4, 8, 12], [16, 20]]);
+  assert.deepEqual(v([f(50), f(1), f(52)]), [[50, 52], [1]], 'sigue el orden del álbum');
+  assert.equal(agrupar([{ w: 1, h: 1 }, { w: 1, h: 1 }]).length, 2, 'sin hora no se agrupan');
+});
