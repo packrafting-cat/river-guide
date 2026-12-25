@@ -13,7 +13,7 @@ import { DEFAULTS, layersReset, getSettings, setSettings, fmtDist } from './sett
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
 import { hit } from './hit.js?v=2';
 import { abreCapa, cierraCapa } from './atras.js';
-import { initRain } from './lluvia.js?v=2';
+import { initRain } from './lluvia.js?v=3';
 import { engagementHtml } from './engagement.js?v=1';
 import { basinHtml } from './basins.js?v=3';
 import { riverMapMarker, searchKey } from './rivermap-layer.js?v=6';

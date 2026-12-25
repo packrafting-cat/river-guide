@@ -24,6 +24,9 @@ export function initRain(L, map) {
   btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'rain-bar');
   bar.id = 'rain-bar'; bar.className = 'rain-bar'; bar.hidden = true; bar.setAttribute('aria-label', 'Lluvia');
   document.querySelector('.searchbox').after(btn, bar);
+  // Lo que va debajo de la tira (el botón de capas y «Ver la ficha de…») se coloca según lo que ocupe en cada pantalla e idioma.
+  const place = () => document.documentElement.style.setProperty('--rain-bottom', `${Math.ceil(bar.getBoundingClientRect().bottom)}px`);
+  new ResizeObserver(() => { if (!bar.hidden) place(); }).observe(bar);
   let info = null, layer = null, layers = [], credit = '', strength = saved();
 
   const setCredit = (next) => {
