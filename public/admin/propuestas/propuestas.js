@@ -1,13 +1,13 @@
 // Validación de rutas aportadas por colaboradores: revisar y editar la ficha, aprobar o descartar y
 // pasar la fila a la hoja de rutas (instrucciones para Claude o fila para pegar).
-import { mountFicha, LABELS, sectionToFields, diffFields, FIELD_HEADERS, sheetValue, otherRanges } from '/js/ficha-editable.js?v=15';
-import { thin } from '/js/gpx-stats.js?v=1';
+import { mountFicha, LABELS, sectionToFields, diffFields, FIELD_HEADERS, sheetValue, otherRanges } from '/js/ficha-editable.js?v=16';
+import { thin } from '/js/gpx-stats.js?v=2';
 import { sourceList } from '/js/puntos-fuentes.js?v=4';
 import { existingHtml, newHtml, rmOf } from '/js/ruta-asistente.js?v=12';
 import { riverMapUrl } from '/js/rivermap-enlace.js';
 import { ownRange, rangeText, touchesRange } from '/js/rango.js?v=1';
 import { findInSheet, markQuestion } from '/js/propuesta-en-hoja.js?v=3';
-import { ORIGIN, alertsOf, isLoop, originOf, originView, shown } from '/js/origen-campos.js?v=1';
+import { ORIGIN, alertsOf, isLoop, originOf, originView, shown } from '/js/origen-campos.js?v=2';
 import { initials, photoOf } from '/js/cabecera-modelo.js';
 import { WAIT, askRefs, inviteHome, mountAsk } from './preguntas.js?v=3';
 import { api as request, can, gate } from '/admin/session.js?v=1';

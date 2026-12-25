@@ -3,8 +3,8 @@
 // tramo.js. Usa archivos de scripts/: solo funciona compilada (node scripts/build.mjs), no con «npm run dev».
 import { pagePath, previewMain } from '../../scripts/section-pages.mjs';
 import { sectionOf } from './propuesta-seccion.js?v=1';
-import { sectionToFields } from './ficha-editable.js?v=15';
-import { thin } from './gpx-stats.js?v=1';
+import { sectionToFields } from './ficha-editable.js?v=16';
+import { thin } from './gpx-stats.js?v=2';
 
 const SITE = 'https://kayak-whitewater-river-guide.packrafting.cat';
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);

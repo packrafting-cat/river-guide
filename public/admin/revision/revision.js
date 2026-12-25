@@ -1,8 +1,8 @@
 // Bandeja de revisión: todo lo pendiente en una lista, por importancia. Usa las mismas API que /admin/comunidad/ y /admin/propuestas/.
 import { reviewQueue, LEVELS, REASONS, TARGET_DAYS } from '/js/review-checks.js?v=1';
-import { shown } from '/js/origen-campos.js?v=1';
+import { shown } from '/js/origen-campos.js?v=2';
 import { HAZARD } from '/js/hazards.js?v=1';
-import { LABELS } from '/js/ficha-editable.js?v=15';
+import { LABELS } from '/js/ficha-editable.js?v=16';
 import { STATE, bindCorrections, correctionActs } from '/admin/correccion.js?v=1';
 import { api as request, gate } from '/admin/session.js?v=1';
 import { mountTeamPush } from '/admin/avisos-equipo.js?v=1';

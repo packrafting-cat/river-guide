@@ -3,6 +3,7 @@
 // Con pick = true, el embarque y el desembarque se marcan en el mapa (rutas sin GPX).
 import { mountPicker } from '/js/point-picker.js?v=2';
 import { sourceList } from '/js/puntos-fuentes.js?v=4';
+import { durationText } from '/js/gpx-stats.js?v=2';
 import { TRANSPORT, splitTransport } from '/js/tramo-info.js?v=24';
 import { countryPicker, countryLabel, canonicalCountry } from '/js/paises.js?v=4';
 import { ownFields, ownRange, rangeText } from '/js/rango.js?v=1';
@@ -197,7 +198,7 @@ export function fieldsFromStats(stats, extra = {}) {
     km: String(stats.km).replace('.', ','),
     startLat: String(stats.start[0]), startLon: String(stats.start[1]), endLat: String(stats.end[0]), endLon: String(stats.end[1]),
     date: stats.dateStart || '',
-    duration: days > 1 ? `${days} días` : stats.movingHours ? `${Math.max(1, Math.round(stats.movingHours))} h` : '',
+    duration: days > 1 ? `${days} días` : durationText(stats.movingHours),
     transport: days > 1 ? 'Packraft MultiDay' : '',
     days: days > 1 ? String(days) : '',
     ...extra,

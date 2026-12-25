@@ -1,6 +1,8 @@
 // De dónde sale cada dato de una propuesta: lo que ha escrito el autor, lo que se ha rellenado solo y lo que ha cambiado el equipo.
 // /proponer/ lo apunta al enviar y /admin/propuestas/ lo enseña, con los avisos de lo que conviene mirar. Sin DOM: scripts/origen-campos.test.mjs.
 
+import { durationText } from './gpx-stats.js';
+
 /** Clave → [icono, qué significa]. En este orden se enseñan. */
 export const ORIGIN = {
   autor: ['✍️', 'Lo ha escrito el autor'],
@@ -49,7 +51,7 @@ export function inferOrigin({ fields = {}, stats = null, ai = false }) {
     else if (k === 'km' && s.km != null && num(v) === s.km) out[k] = 'gpx';
     else if (k === 'date' && s.dateStart && v === s.dateStart) out[k] = 'gpx';
     else if (k === 'loop' && s.loop && v === 's') out[k] = 'gpx';
-    else if (k === 'duration' && s.movingHours && v === `${Math.max(1, Math.round(s.movingHours))} h`) out[k] = 'gpx';
+    else if (k === 'duration' && s.movingHours && [durationText(s.movingHours), `${Math.max(1, Math.round(s.movingHours))} h`].includes(v)) out[k] = 'gpx';
     else if (k === 'water' && v === 'river') out[k] = 'duda';
     else if ((k === 'river' || PLACES.includes(k)) && located) out[k] = 'duda';
     else if (ai && !['ratingWW', 'ratingScenery'].includes(k)) out[k] = 'duda';
@@ -95,7 +97,7 @@ export function alertsOf({ fields: f = {}, stats: s = null, gpx = null }) {
   if (f.date && s?.dateStart && f.date !== s.dateStart) warn(`La fecha no es la del GPX (${s.dateStart.split('-').reverse().join('/')}).`);
   if (s?.speed > 12) warn(`Va a ${text(s.speed)} km/h de media: el GPX puede incluir un trozo en coche.`);
   if (flat && f.difficulty && !/^AT/.test(f.difficulty)) info(`En lagos, embalses y mar la guía pone «AT» (aguas tranquilas) en vez de la dificultad «${f.difficulty}».`);
-  if (gpx && s && !s.movingHours && !f.duration) info('El GPX no trae horas: la duración de la ficha será una estimación.');
+  if (gpx && s && !s.movingHours && !f.duration) info('El GPX no trae horas: la duración de la ficha será una estimación. Puedes preguntar al autor cuánto tardó.');
   if (!gpx && a && b && !flat) info('Sin GPX: el trazado se dibujará por el cauce.');
   return [...out.filter((x) => x.level === 'warn'), ...out.filter((x) => x.level === 'info')];
 }

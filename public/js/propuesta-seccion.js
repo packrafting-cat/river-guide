@@ -2,8 +2,8 @@
 // Sigue lo que hacen rowValues (admin/propuestas) y buildSection (scripts/sync-sheet.mjs) al pasarla por la hoja. Sin DOM: scripts/vista-propuesta.test.mjs.
 import { flowRanges } from '../../scripts/flow-ranges.mjs';
 import { gpsSplit, sectionDuration, trackProfile } from '../../scripts/track-split.mjs';
-import { distKm } from './gpx-stats.js?v=1';
-import { isLoop } from './origen-campos.js?v=1';
+import { distKm } from './gpx-stats.js?v=2';
+import { isLoop } from './origen-campos.js?v=2';
 
 const num = (v) => { const n = Number(String(v ?? '').replace(',', '.')); return String(v ?? '').trim() && Number.isFinite(n) ? n : null; };
 const point = (a, b) => { const p = [num(a), num(b)]; return p.includes(null) ? null : p; };
