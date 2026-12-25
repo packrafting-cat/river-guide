@@ -60,6 +60,7 @@ import { citedBook, flowRanges, fromSheet } from './flow-ranges.mjs';
 import { extractRange, matchRangeGauge, useRiverMapGauge } from './range-gauge.mjs';
 import { asRutas, riverMapSection, RIVERMAP_SOURCE } from './rivermap-layer.mjs';
 import { computedTracks, writeRiverMapTracksLayer } from './rivermap-cauces.mjs';
+import { shortLinks } from './enlaces-cortos.mjs';
 import { chronicle, mergeChronicles, urlsIn, chronicleIndex } from './cronicas.mjs';
 import { hasActionsOIDC, ingestGet, ingestPost, waitForIngest } from './ingest-oidc.mjs';
 
@@ -630,6 +631,7 @@ async function main() {
       await loadCompanions(token);
       await loadGear(token);
       await loadExtras(token);
+      await writeShortLinks(token);
     }
   }
 
@@ -1156,6 +1158,17 @@ async function localCover(b) {
     console.log(`Portada de «${b.title}»: no se pudo descargar (${e.message}); se enlaza la URL original.`);
     return b.cover;
   }
+}
+/** Pestaña «Enlaces cortos» → data/enlaces-cortos.json. Si no se puede leer o está vacía, se queda la lista anterior. */
+async function writeShortLinks(token) {
+  try {
+    const { links, issues } = shortLinks(await readTab(token, 'Enlaces cortos'));
+    const n = Object.keys(links).length;
+    for (const x of issues) console.log(`Enlaces cortos: ${x}.`);
+    if (!n) { console.log('Enlaces cortos: ninguno; se conserva la lista anterior.'); return; }
+    await writeIfChanged(path.join(OUT, 'enlaces-cortos.json'), { links });
+    console.log(`Enlaces cortos: ${n}.`);
+  } catch (e) { console.log(`Enlaces cortos: ${e.message}`); }
 }
 async function writeExtras(sections) {
   await writeIfChanged(path.join(OUT, 'colaboradores.json'), COLABS);
