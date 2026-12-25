@@ -8,7 +8,7 @@
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/admin/calendario/calendario.css">
   <link rel="stylesheet" href="/admin/companeros/fotos/visor.css?v=1">
-  <link rel="stylesheet" href="/admin/calendario/explorar/explorar.css">
+  <link rel="stylesheet" href="/admin/calendario/explorar/explorar.css?v=2">
 </head>
 <body><div id="rg-barra" style="height:52px;background:#0b2230"></div>
   <header>
@@ -22,7 +22,7 @@
     <nav id="meses" aria-label="Mes"></nav>
     <div class="ex">
       <section aria-label="Descensos">
-        <div class="filtros"><label>Fotos de <select id="anyo"></select></label><div class="seg" id="filtro" role="group" aria-label="Qué fotos enseñar"></div></div>
+        <div class="filtros"><label>Fotos de <select id="anyo"></select></label><div class="seg" id="filtro" role="group" aria-label="Qué fotos enseñar"></div><div class="seg"><button type="button" id="recorte" aria-pressed="false" hidden></button></div></div>
         <p class="nota" id="cuantas"></p>
         <div id="cand"></div>
         <div id="dias"></div>
@@ -35,6 +35,6 @@
       </aside>
     </div>
   </main>
-  <script type="module" src="/admin/calendario/explorar/explorar.js"></script>
+  <script type="module" src="/admin/calendario/explorar/explorar.js?v=2"></script>
 </body>
 </html>

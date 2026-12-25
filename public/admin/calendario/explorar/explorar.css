@@ -19,3 +19,4 @@
 @media (max-width: 700px) { .muro { --h: 116px; } }
 @media (max-width: 899px) { #mesa { grid-template-columns: 112px minmax(0, 1fr); } #mesa .seg button { min-height: 36px; padding: 2px 10px; font-size: 13px; } #mesa .m-top b { font-size: 13px; } #mesa .nota { font-size: 12px; line-height: 1.35; } #mesa .acts { flex-wrap: nowrap; } #ver { flex: 0 0 auto; } main { padding-bottom: 0 !important; } .hojita.portada { max-width: 72px; } }
 @media (max-width: 700px) { .op .b, .op button { padding: 4px 10px; font-size: 13px; } }
+.ft .mas { position: absolute; right: 0; bottom: 0; min-width: 44px; padding: 0 8px; border-radius: 4px 0 0; background: #0d6f6af2; color: #fff; font-size: 14px; font-weight: 700; } .dia-b p button { min-height: 36px; padding: 2px 12px; font-size: 14px; }
