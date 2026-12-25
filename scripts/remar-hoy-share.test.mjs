@@ -7,7 +7,10 @@ test('URL redondea coordenadas, restaura filtros y no exporta historial',()=>{
  assert.doesNotMatch(url,/secret|Ana|12345/);
  assert.equal(sharedSearch('?lat=91&lon=2'),null);
  assert.equal(sharedSearch('?lat=&lon=2'),null);
- assert.deepEqual(sharedSearch('?lat=0&lon=0&radio=1&grado=20&modo=bogus'),{point:[0,0],radius:100,grade:2,mode:'explore'});
+ assert.equal(sharedSearch('?lat=0&lon=0&radio=73').radius,73);
+ assert.equal(sharedSearch('?lat=0&lon=0&radio=420').radius,420);
+ assert.equal(sharedSearch('?lat=0&lon=0&radio=5001').radius,100);
+ assert.deepEqual(sharedSearch('?lat=0&lon=0&radio=0&grado=20&modo=bogus'),{point:[0,0],radius:100,grade:2,mode:'explore'});
 });
 test('mensaje recoge hasta cinco opciones, consulta y enlace, sin datos personales',()=>{
  const rows=Array.from({length:6},(_,i)=>({s:{r:'Río '+i,s:'Tramo',g:'II'},km:10,flow:{v:20,on:'q'},visited:false}));
