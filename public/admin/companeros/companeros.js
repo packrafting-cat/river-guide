@@ -1,5 +1,5 @@
 import { filterCompanions, searchPeople } from './filters.js?v=2';
-import { isMissing, soloText, suggest } from './faltan.js';
+import { around, isMissing, isSolo, soloText, suggest } from './faltan.js?v=2';
 import { api, gate, me } from '/admin/session.js?v=1';
 // /admin/companeros/: repasar la lista de compañeros (pestaña «Compañeros» de la hoja) y quién fue en cada descenso
 // (columna «Compañeros lista» de «Rutas»). Lee /api/companions/data (lo deja la sincronización) y guarda las decisiones
@@ -148,6 +148,28 @@ const closed = (r) => answered(r) && !more(r); // contestado del todo
 const visit = new Set(); // contestados en esta visita: no desaparecen de la lista mientras se trabaja
 const undoRow = (n) => { delete DEC.rows[n]; delete DEC.solo[n]; delete DEC.refs[n]; if (!DATA.rows.find((r) => r.row === Number(n))?.list) delete DEC.more[refOf(n)]; save(); renderRowsKeep(); };
 let shown = [];
+// Enlaces de un descenso, siempre en otra pestaña: su ficha (o, si no tiene, ese día en el calendario) y sus álbumes.
+const out = (href, html, label) => `<a href="${esc(href)}" target="_blank" rel="noopener"${label ? ` aria-label="${esc(label)}"` : ''}>${html}</a>`;
+const pageOf = (r) => r.page || `/calendario/?dia=${r.d}`;
+const albumsOf = (r) => [...new Set(r.albums || [])];
+const fullName = (r) => `${r.r}${r.s ? ` · ${r.s}` : ''}`;
+function linksHtml(r) {
+  const a = albumsOf(r);
+  return `<p class="ms-links">${out(pageOf(r), r.page ? 'Ver el descenso ↗' : 'Ver en el calendario ↗')}${a.map((u, i) => out(u, `📷 Fotos${a.length > 1 ? ` ${i + 1}` : ''} ↗`)).join('') || '<span class="muted">Sin álbum de fotos</span>'}</p>`;
+}
+const short = (s) => { const v = String(s || '').replace(/\s*\(.*$/, '').trim(); return v.length > 28 ? `${v.slice(0, 26).trimEnd()}…` : v; };
+/** Una línea por día: con quién, cuándo y qué ríos (con enlace y fotos). */
+function dayHtml(label, g, who) {
+  if (!g) return '';
+  const people = [...new Set(g.rows.flatMap((x) => who(x).names))], solo = !people.length && g.rows.some((x) => who(x).solo);
+  const when = !g.gap ? '' : `${fmtDate(g.d)}${g.gap === 1 ? '' : ` (${g.gap} días ${label.toLowerCase()})`}`;
+  if (g.gap === 1) label = label === 'Antes' ? 'El día antes' : 'El día después';
+  // Agrupado por río, sin repetir tramo y con el nombre corto; el entero, al pasar por encima o al abrirlo.
+  const rivers = new Map();
+  for (const x of g.rows) { const m = rivers.get(x.r) || rivers.set(x.r, new Map()).get(x.r), old = m.get(x.s); if (!old || (old.v && !x.v)) m.set(x.s, { ...x, albums: x.albums?.length ? x.albums : old?.albums }); }
+  const list = [...rivers].map(([river, m]) => `${esc(river)}${[...m.values()].slice(0, 3).map((x, i) => `${i ? ', ' : ' '}<a href="${esc(pageOf(x))}" target="_blank" rel="noopener" title="${esc(fullName(x))}">${esc(short(x.s) || 'ver')}</a>${x.v ? ' (visita)' : ''}${albumsOf(x)[0] ? ` ${out(albumsOf(x)[0], '📷', `Fotos de ${fullName(x)}`)}` : ''}`).join('')}${m.size > 3 ? ` y ${m.size - 3} más` : ''}`).join(' · ');
+  return `<li><b>${label}</b> ${people.length ? `<span class="ms-who">con ${esc(people.join(', '))}</span>` : `<span class="muted">${solo ? 'en solitario' : 'sin apuntar'}</span>`}<span class="muted">${when ? ` · ${when}` : ''} · ${list}</span></li>`;
+}
 function renderMissing() {
   const all = missing(), left = all.filter((r) => !closed(r)), sel = $('#f3'), yearSel = $('#y3'), y = yearSel.value;
   $('#faltan-n').textContent = left.length ? ` (${left.length})` : '';
@@ -156,14 +178,16 @@ function renderMissing() {
   yearSel.value = years.includes(y) ? y : '';
   const find = finder(), own = people(), ids = new Set(own.map((c) => c.id));
   const namesOf = (x) => (DEC.solo[x.row] ? [] : rowList(x) || x.ids.map((id) => DATA.companions.find((c) => c.id === id)?.name)).map((n) => n && find(n)).filter((c) => c && ids.has(c.id)).map((c) => c.name);
+  const who = (x) => ({ names: namesOf(x), solo: !!DEC.solo[x.row] || (!rowList(x)?.length && isSolo(x.text)) });
   shown = all.filter((r) => (!yearSel.value || r.d.startsWith(yearSel.value)) && (!sel.value || (sel.value === 'done' ? closed(r) : !closed(r) || visit.has(r.row))));
   $('#t-miss').innerHTML = shown.map((r, i) => {
-    const names = rowList(r) || [], half = more(r), solo = !!DEC.solo[r.row], prev = shown[i - 1];
+    const names = rowList(r) || [], half = more(r), solo = !!DEC.solo[r.row], ctx = around(r, DATA.rows), prev = shown[i - 1];
     const tips = solo ? [] : suggest(r, DATA.rows, own, namesOf).filter((n) => !names.includes(n));
-    const title = `${esc(r.r)}${r.s ? ` · ${esc(r.s)}` : ''}`;
     return `<li data-row="${r.row}"${half ? ' class="half"' : closed(r) ? ' class="done"' : ''}>
-      <div class="ms-head"><b>${r.page ? `<a href="${esc(r.page)}" target="_blank" rel="noopener">${title}</a>` : title}</b><span class="muted">${fmtDate(r.d)}${r.kp ? ` · ${r.kp.toLocaleString('es-ES')} km` : ''} · fila ${r.row}</span></div>
+      <div class="ms-head"><b>${esc(fullName(r))}</b><span class="muted">${fmtDate(r.d)}${r.kp ? ` · ${r.kp.toLocaleString('es-ES')} km` : ''} · fila ${r.row}</span></div>
+      ${linksHtml(r)}
       ${r.text ? `<p class="orig">En la hoja: «${esc(r.text)}»</p>` : ''}
+      <ul class="ms-ctx">${ctx.loose ? '<li><b>Salida suelta</b> <span class="muted">sin nada en los 3 días de antes ni de después</span></li>' : ''}${dayHtml('Mismo día', ctx.same, who)}${dayHtml('Antes', ctx.prev, who)}${dayHtml('Después', ctx.next, who)}</ul>
       ${solo ? '<p class="ms-solo">✓ En solitario <button type="button" data-undo>Deshacer</button></p>' : `<div class="ms-edit">
         ${names.length ? '' : '<button type="button" class="ms-main" data-solo>En solitario</button>'}${chipsHtml(names, find)}
         ${names.length ? `${moreBox(half)}${DEC.rows[r.row] ? '<button type="button" data-undo>Deshacer</button>' : ''}` : prev && answered(prev) ? '<button type="button" data-same>Igual que el de arriba</button>' : ''}</div>

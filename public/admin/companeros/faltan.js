@@ -32,3 +32,15 @@ export function suggest(r, rows, people, namesOf, max = 8) {
   for (const [n] of [...near].sort((a, b) => a[1] - b[1])) if (!out.includes(n)) out.push(n);
   return out.slice(0, max);
 }
+
+/**
+ * Qué se hizo alrededor de un descenso: los otros del mismo día y los del día anterior y posterior con algún descenso,
+ * con los días que los separan. «loose»: suelto, sin nada en los TRIP días de antes ni de después. Cuentan también las visitas.
+ */
+const TRIP = 3;
+export function around(r, rows) {
+  const dated = rows.filter((x) => x.d && x.row !== r.row), days = [...new Set(dated.map((x) => x.d))].sort();
+  const group = (d) => (d ? { d, gap: Math.round(Math.abs(Date.parse(d) - Date.parse(r.d)) / DAY), rows: dated.filter((x) => x.d === d).sort((a, b) => a.row - b.row) } : null);
+  const prev = group(days.filter((d) => d < r.d).at(-1)), next = group(days.find((d) => d > r.d)), same = days.includes(r.d) ? group(r.d) : null;
+  return { same, prev, next, loose: !same && !(prev?.gap <= TRIP) && !(next?.gap <= TRIP) };
+}
