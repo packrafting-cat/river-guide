@@ -64,6 +64,10 @@
     #t-miss .ms-main { background: #0d6b92; color: #fff; font-weight: 600; } .ms-tips button { background: #e3f0f6; }
     .ms-solo { color: #17603a; font-weight: 600; } .ms-solo button { margin-left: 6px; font-weight: 400; color: #1d2b33; }
     @media (pointer: coarse) { #t-miss button, #t-miss .chips input, #y3, #f3 { min-height: 44px; } }
+    #pick { position: fixed; z-index: 30; box-sizing: border-box; margin: 0; padding: 4px; list-style: none; overflow: auto; background: #fff; border: 1px solid #cfd9df; border-radius: 8px; box-shadow: 0 6px 24px #0003; font-size: 15px; }
+    #pick[hidden] { display: none; } #pick li { padding: 7px 9px; border-radius: 6px; cursor: pointer; } #pick li[aria-selected=true], #pick li:hover { background: #dcedf5; }
+    #pick small { color: #5b6b76; } #pick .new { color: #0d5a7c; border-top: 1px solid #e3ebef; border-radius: 0 0 6px 6px; }
+    @media (pointer: coarse) { #pick li { padding: 11px 10px; } }
     textarea { width: 100%; min-height: 220px; font: 12.5px ui-monospace, monospace; }
   </style>
 </head>
@@ -109,14 +113,13 @@
         <div class="box"><table id="t-unk"></table></div>
       </section>
     </div>
-    <datalist id="names"></datalist>
   </main>
   <div class="bar" id="bar" hidden><span id="nchg">Sin cambios</span><button type="button" id="ia">🤖 Instrucciones para la IA</button><button type="button" id="clear">Vaciar (ya están en la hoja)</button><span class="muted" style="color:#cfe6f1" id="saved"></span></div>
   <dialog id="dlg-av"><form method="dialog" style="float:right"><button>×</button></form><h3 id="av-title">Avatar</h3>
     <div class="wrap2"><select id="av-album"></select><button type="button" id="av-load">Ver fotos</button> <span class="muted">o pega un enlace:</span> <input type="text" id="av-url" placeholder="https://lh3.googleusercontent.com/…" style="width:280px"> <button type="button" id="av-set">Usar</button> <button type="button" id="av-none">Quitar avatar</button></div>
     <p class="muted" id="av-msg"></p><div class="grid" id="av-grid"></div></dialog>
   <dialog id="dlg-ia"><form method="dialog" style="float:right"><button>×</button></form><h3>Instrucciones para la IA</h3><p class="muted">Cópialas y pégaselas a Claude: las aplicará en la hoja y lanzará la sincronización.</p><textarea id="ia-text" readonly></textarea><p><button type="button" id="ia-copy">Copiar</button></p></dialog>
-  <script type="module" src="/admin/companeros/companeros.js?v=7"></script>
+  <script type="module" src="/admin/companeros/companeros.js?v=8"></script>
 </body>
 </html>
 
