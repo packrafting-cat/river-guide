@@ -1,6 +1,6 @@
 {
  "pages": 5029,
- "missing": 3545,
+ "missing": 3546,
  "list": [
   {
    "t": "Menú",
@@ -1035,7 +1035,7 @@
    "example": "/rios/inn/ardez-rm26/"
   },
   {
-   "t": "Nicolas",
+   "t": "Nicolas Izquierdo",
    "pages": 16,
    "langs": [
     "en",
@@ -1947,7 +1947,7 @@
    "example": "/companeros/josemi-fortea/"
   },
   {
-   "t": "Nuria",
+   "t": "Nuria Izquierdo",
    "pages": 10,
    "langs": [
     "en",
@@ -2547,7 +2547,7 @@
    "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
   },
   {
-   "t": "El holandes errante",
+   "t": "Max",
    "pages": 9,
    "langs": [
     "en",
