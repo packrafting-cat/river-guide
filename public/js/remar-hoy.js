@@ -15,7 +15,11 @@ let point=null, sections=null, levels=null, history=null, catalogError=false, se
 const labels={good:'Dentro del rango · ideal',low:'En mínimos · consultar',high:'Caudal alto · consultar',vlow:'Bajo mínimos',vhigh:'Por encima del máximo',norange:'Sin rango de navegación',stale:'Lectura antigua',reference:'Medidor orientativo',conflict:'Rangos discrepantes',none:'Sin datos actuales'};
 let map, marker, resultMap, resultOrigin, resultDots, resultRange, resultPins=new Map(), boundsKey='';
 const photoCache=new Map();let photoObserver;
-const settings=getSettings();if(Number.isInteger(settings.maxGrade)&&settings.maxGrade>=1&&settings.maxGrade<=5)$('grade').value=String(settings.maxGrade);
+const choices={grade:['1','2','3','4','5'],mode:['explore','familiar','neutral']};
+const defaultChoice={grade:'2',mode:'explore'};
+function setChoice(group,value){const selected=choices[group].includes(String(value))?String(value):defaultChoice[group];for(const v of choices[group])$(group+'-'+v).checked=v===selected;}
+function getChoice(group){return choices[group].find(v=>$(group+'-'+v).checked)||defaultChoice[group];}
+const settings=getSettings();setChoice('grade',settings.maxGrade);setChoice('mode','explore');
 if(window.L){
   map=L.map('map-hoy',{scrollWheelZoom:false}).setView([41.3,-1],5);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
@@ -51,9 +55,9 @@ for(const id of ['radius','radius-slider']){
   $(id).addEventListener('input',()=>radiusChanged(id,false));
   $(id).addEventListener('change',()=>radiusChanged(id,true));
 }
-for(const k of ['grade','mode'])$(k).addEventListener('change',updateSearch);
+for(const [group,values] of Object.entries(choices))for(const value of values)$(group+'-'+value).addEventListener('change',()=>{if($(group+'-'+value).checked){setChoice(group,value);updateSearch();}});
 $('refresh').addEventListener('click',refresh);
-const opts=()=>({point,radius:radiusKm,grade:Number($('grade').value),mode:$('mode').value});
+const opts=()=>({point,radius:radiusKm,grade:Number(getChoice('grade')),mode:getChoice('mode')});
 const tile=()=>L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'});
 function card(x,rank=0){
   const {s,km,flow,state,candidate,visited,wished,favorite}=x,href='/?t='+encodeURIComponent(s.id);
@@ -195,7 +199,7 @@ async function personalize(){
 }
 Promise.all([read('/data/index.json'),read('/data/rivermap.json')]).then(([a,b])=>{sections=[...a,...b.sections];render();}).catch(()=>{catalogError=true;render();});
 const shared=sharedSearch(location.search||'');if(shared){
-  setRadius(shared.radius);$('grade').value=String(shared.grade);$('mode').value=shared.mode;
+  setRadius(shared.radius);setChoice('grade',shared.grade);setChoice('mode',shared.mode);
   setPoint(shared.point,'Ubicación compartida (aproximada)');
 }
 refresh();personalize();
