@@ -58,7 +58,7 @@
         "src": "Rivermap",
         "on": "q",
         "min": 20,
-        "gmin": 55,
+        "gmin": 37.5,
         "gmax": 55,
         "max": null
       }
@@ -73,6 +73,16 @@
         "label": "La Semine à Saint-Germain-de-Joux [Les Marionnettes]",
         "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 3 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "e5db740f-ad94-334e-9669-13eb3a4b377e",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/e5db740f-ad94-334e-9669-13eb3a4b377e"
       }
     ]
   },

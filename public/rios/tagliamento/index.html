@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -101,7 +101,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/tagliamento/portis-ospedaletto-rm3161/">Portis - Ospedaletto</a></td><td><a href="https://rivermap.org/hinweise.php?id=3161" target="_blank" rel="noopener" title="Rivermap · Portis - Ospedaletto">↗</a></td></tr><tr><td><a href="/rios/tagliamento/cimano-pinzano-rm4953/">Cimano - Pinzano</a></td><td><a href="https://rivermap.org/hinweise.php?id=4953" target="_blank" rel="noopener" title="Rivermap · Cimano - Pinzano">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://graph.rivermap.org/calibration/131bea38-88e9-448e-b3ab-8d50c4c8f1ac" target="_blank" rel="noopener">131bea38-88e9-448e-b3ab-8d50c4c8f1ac ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 2 tramos con medidor propio</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -110,7 +110,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Tagliamento","map":[{"id":"rm-3161","n":"Portis - Ospedaletto","p":"/rios/tagliamento/portis-ospedaletto-rm3161/","g":"I-II","c":"#2f9e5b","s":[46.3573,13.1304],"e":[46.3019,13.119],"t":true,"k":7.5},{"id":"rm-4953","n":"Cimano - Pinzano","p":"/rios/tagliamento/cimano-pinzano-rm4953/","g":"I-II","c":"#2f9e5b","s":[46.2108,13.024],"e":[46.1845,12.9572],"t":true,"k":6.5}],"flow":[{"id":"rm-3161","kind":"river","grade":"I-II","flow":{"gauge":null,"gaugeUrl":null,"min":"0","good":"60","max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0,"gmin":0.3,"gmax":1,"max":null}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=3161"}},{"id":"rm-4953","kind":"river","grade":"I-II","flow":{"gauge":null,"gaugeUrl":null,"min":"0","good":"50","max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0,"gmin":0.3,"gmax":1,"max":null}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=4953"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Tagliamento","map":[{"id":"rm-3161","n":"Portis - Ospedaletto","p":"/rios/tagliamento/portis-ospedaletto-rm3161/","g":"I-II","c":"#2f9e5b","s":[46.3573,13.1304],"e":[46.3019,13.119],"t":true,"k":7.5},{"id":"rm-4953","n":"Cimano - Pinzano","p":"/rios/tagliamento/cimano-pinzano-rm4953/","g":"I-II","c":"#2f9e5b","s":[46.2108,13.024],"e":[46.1845,12.9572],"t":true,"k":6.5}],"flow":[{"id":"rm-3161","kind":"river","grade":"I-II","flow":{"gauge":null,"gaugeUrl":null,"min":"0","good":"60","max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0,"gmin":0.3,"gmax":1,"max":null}],"stations":[{"src":"rivermap","id":"131bea38-88e9-448e-b3ab-8d50c4c8f1ac","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/131bea38-88e9-448e-b3ab-8d50c4c8f1ac"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=3161"}},{"id":"rm-4953","kind":"river","grade":"I-II","flow":{"gauge":null,"gaugeUrl":null,"min":"0","good":"50","max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0,"gmin":0.3,"gmax":1,"max":null}],"stations":[{"src":"rivermap","id":"131bea38-88e9-448e-b3ab-8d50c4c8f1ac","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/131bea38-88e9-448e-b3ab-8d50c4c8f1ac"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=4953"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -120,6 +120,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

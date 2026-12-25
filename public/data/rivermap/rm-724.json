@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 70,
-        "gmin": 150,
-        "gmax": 150,
+        "gmin": 110,
+        "gmax": 175,
         "max": 200
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Podroteja I",
         "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
         "direct": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "8b00a08b-2910-4a1d-aa31-31ba720f7023",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/8b00a08b-2910-4a1d-aa31-31ba720f7023"
       }
     ]
   },

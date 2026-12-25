@@ -1,4 +1,6 @@
 /** Tabla de los mensajes destacados (/api/mensajes) y alta automática de lo que se envía por push a todo el mundo. */
+import { LANGS } from '../../public/js/mensajes-modelo.js';
+
 /** El día en España: los mensajes empiezan y acaban a medianoche de aquí, no en UTC. */
 export const today = (d = new Date()) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid' }).format(d);
 
@@ -22,11 +24,12 @@ export async function ensureMensajes(db) {
   ready.add(db);
 }
 
-/** El aviso de tramos nuevos queda también en la campana de todo el mundo, sin flotar. → id */
-export async function addNews(db, { title, body, url }) {
+/** El aviso de tramos nuevos queda también en la campana de todo el mundo, sin flotar. tr: { ca: { title, body }, … }. → id */
+export async function addNews(db, { title, body, url, tr }) {
   await ensureMensajes(db);
-  const at = new Date().toISOString(), day = today();
-  const r = await db.prepare("INSERT INTO mensajes (kind, mode, status, starts, ends, title, body, url, cta, tr, by, created, updated) VALUES ('novedad', 'lista', 'published', ?, date(?, '+14 days'), ?, ?, ?, '', '{}', 'sincronización', ?, ?) RETURNING id")
-    .bind(day, day, String(title || '').slice(0, 120), String(body || '').slice(0, 300), String(url || ''), at, at).first();
+  const at = new Date().toISOString(), day = today(), other = {};
+  for (const l of LANGS) if (tr?.[l]?.title) other[l] = { title: String(tr[l].title).slice(0, 120), body: String(tr[l].body || '').slice(0, 300) };
+  const r = await db.prepare("INSERT INTO mensajes (kind, mode, status, starts, ends, title, body, url, cta, tr, by, created, updated) VALUES ('novedad', 'lista', 'published', ?, date(?, '+14 days'), ?, ?, ?, '', ?, 'sincronización', ?, ?) RETURNING id")
+    .bind(day, day, String(title || '').slice(0, 120), String(body || '').slice(0, 300), String(url || ''), JSON.stringify(other), at, at).first();
   return r.id;
 }

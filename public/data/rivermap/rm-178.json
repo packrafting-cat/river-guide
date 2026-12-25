@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 7,
-        "gmin": 11,
-        "gmax": 11,
+        "gmin": 9,
+        "gmax": 13,
         "max": 15
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Hittisau (VKW)",
         "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 2,5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "28e90b7c-bd6d-5d63-9f23-e077ba1b46cd",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/28e90b7c-bd6d-5d63-9f23-e077ba1b46cd"
       }
     ]
   },

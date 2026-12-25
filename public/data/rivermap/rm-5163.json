@@ -1,0 +1,112 @@
+{
+  "id": "rm-5163",
+  "river": "Langenbach",
+  "section": "Tramo sin nombre",
+  "country": "Alemania",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    48.588,
+    8.2797
+  ],
+  "end": [
+    48.588,
+    8.3174
+  ],
+  "km": 3.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1853
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "8",
+    "good": "14",
+    "max": null,
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 8,
+        "gmin": 11,
+        "gmax": 14,
+        "max": null
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "1cb01c71-c45c-5e04-bbed-4f33c6659bcb",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/1cb01c71-c45c-5e04-bbed-4f33c6659bcb"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=5163",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/1cb01c71-c45c-5e04-bbed-4f33c6659bcb.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.2,
+    "matched": true
+  },
+  "page": "/rios/langenbach/rm5163/",
+  "rivermap": {
+    "id": 5163,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

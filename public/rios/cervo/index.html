@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -101,7 +101,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/cervo/rosazza-albergo-asmara-rm1152/">Rosazza - Albergo Asmara</a></td><td><a href="https://rivermap.org/hinweise.php?id=1152" target="_blank" rel="noopener" title="Rivermap · Rosazza - Albergo Asmara">↗</a></td></tr><tr><td><a href="/rios/cervo/gole-quittengo-miagliano-rm1153/">Gole (Quittengo - Miagliano)</a></td><td><a href="https://rivermap.org/hinweise.php?id=1153" target="_blank" rel="noopener" title="Rivermap · Gole (Quittengo - Miagliano)">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://graph.rivermap.org/calibration/b1621ab8-54a0-4920-b09f-a9159a6cc589" target="_blank" rel="noopener">b1621ab8-54a0-4920-b09f-a9159a6cc589 ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 2 tramos con medidor propio</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -110,7 +110,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Cervo","map":[{"id":"rm-1152","n":"Rosazza - Albergo Asmara","p":"/rios/cervo/rosazza-albergo-asmara-rm1152/","g":"IV","c":"#e0671f","s":[45.6771,7.977],"e":[45.6567,8.0072],"t":true,"k":3.6},{"id":"rm-1153","n":"Gole (Quittengo - Miagliano)","p":"/rios/cervo/gole-quittengo-miagliano-rm1153/","g":"IV","c":"#e0671f","s":[45.6465,8.0177],"e":[45.6217,8.0424],"t":true,"k":3.9}],"flow":[{"id":"rm-1152","kind":"river","grade":"IV","flow":null,"links":{"rivermap":"https://rivermap.org/hinweise.php?id=1152"}},{"id":"rm-1153","kind":"river","grade":"IV","flow":null,"links":{"rivermap":"https://rivermap.org/hinweise.php?id=1153"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Cervo","map":[{"id":"rm-1152","n":"Rosazza - Albergo Asmara","p":"/rios/cervo/rosazza-albergo-asmara-rm1152/","g":"IV","c":"#e0671f","s":[45.6771,7.977],"e":[45.6567,8.0072],"t":true,"k":3.6},{"id":"rm-1153","n":"Gole (Quittengo - Miagliano)","p":"/rios/cervo/gole-quittengo-miagliano-rm1153/","g":"IV","c":"#e0671f","s":[45.6465,8.0177],"e":[45.6217,8.0424],"t":true,"k":3.9}],"flow":[{"id":"rm-1152","kind":"river","grade":"IV","flow":{"stations":[{"src":"rivermap","id":"b1621ab8-54a0-4920-b09f-a9159a6cc589","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/b1621ab8-54a0-4920-b09f-a9159a6cc589"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=1152"}},{"id":"rm-1153","kind":"river","grade":"IV","flow":{"stations":[{"src":"rivermap","id":"b1621ab8-54a0-4920-b09f-a9159a6cc589","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/b1621ab8-54a0-4920-b09f-a9159a6cc589"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=1153"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -120,6 +120,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

@@ -1,0 +1,115 @@
+{
+  "id": "rm-4945",
+  "river": "Deveron",
+  "section": "Tramo sin nombre",
+  "country": "Reino Unido",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    57.4549,
+    -2.81
+  ],
+  "end": [
+    57.6631,
+    -2.5129
+  ],
+  "km": 57.4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1786
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "30",
+    "good": "70",
+    "max": "100",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.3,
+        "gmin": 0.5,
+        "gmax": 0.8,
+        "max": 1
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "1b7c1343-59e3-4077-ba19-228b28f3b72e",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/1b7c1343-59e3-4077-ba19-228b28f3b72e"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=4945",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/1b7c1343-59e3-4077-ba19-228b28f3b72e.H"
+  },
+  "countries": [
+    "Reino Unido",
+    "Escocia"
+  ],
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 57.4,
+    "matched": true
+  },
+  "page": "/rios/deveron/rm4945/",
+  "rivermap": {
+    "id": 4945,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 9,
+    "max": 12.5,
+    "text": "9–12,5 h (varias jornadas)",
+    "basis": "distancia y dificultad"
+  }
+}

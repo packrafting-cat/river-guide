@@ -58,7 +58,7 @@
         "src": "Rivermap",
         "on": "h",
         "min": 1.7,
-        "gmin": 2.3,
+        "gmin": 2,
         "gmax": 2.3,
         "max": null
       }
@@ -73,6 +73,16 @@
         "label": "L'Eyrieux à Beauvène [Pont de Chervil]",
         "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
         "direct": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "431abecd-23f0-413a-a248-3720145c28da",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/431abecd-23f0-413a-a248-3720145c28da"
       }
     ]
   },

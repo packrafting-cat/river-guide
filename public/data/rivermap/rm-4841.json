@@ -1,0 +1,115 @@
+{
+  "id": "rm-4841",
+  "river": "Helmsdale",
+  "section": "Tramo sin nombre",
+  "country": "Reino Unido",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    58.2019,
+    -3.8939
+  ],
+  "end": [
+    58.1541,
+    -3.8284
+  ],
+  "km": 8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1729
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "90",
+    "good": "120",
+    "max": "200",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.9,
+        "gmin": 1,
+        "gmax": 1.5,
+        "max": 2
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "20160609-e1e4-510a-9541-3cca59e08e57",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/20160609-e1e4-510a-9541-3cca59e08e57"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=4841",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/20160609-e1e4-510a-9541-3cca59e08e57.H"
+  },
+  "countries": [
+    "Reino Unido",
+    "Escocia"
+  ],
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 8,
+    "matched": true
+  },
+  "page": "/rios/helmsdale/rm4841/",
+  "rivermap": {
+    "id": 4841,
+    "type": "section",
+    "spots": "(IV+)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

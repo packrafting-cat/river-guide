@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 15,
-        "gmin": 35,
-        "gmax": 35,
+        "gmin": 25,
+        "gmax": 45,
         "max": 55
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Mellau",
         "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 3,4 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "7478ed2a-0b47-5de8-ad68-d04beebc8873",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/7478ed2a-0b47-5de8-ad68-d04beebc8873"
       }
     ]
   },

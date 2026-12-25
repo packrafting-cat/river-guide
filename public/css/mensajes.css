@@ -2,7 +2,7 @@
 @media (prefers-reduced-motion: no-preference) { .nav-bell.ring svg { transform-origin: 50% 10%; animation: mz-ring .8s ease-in-out .6s 2; } }
 @keyframes mz-ring { 0%, 100% { transform: none; } 15% { transform: rotate(18deg); } 35% { transform: rotate(-16deg); } 55% { transform: rotate(10deg); } 75% { transform: rotate(-6deg); } }
 .mz-card { position: fixed; z-index: 998; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: min(360px, calc(100vw - 32px)); padding: 12px 14px 14px; background: #fff; color: #0f1f2a; border-radius: 14px; border-top: 4px solid #19a7a0; box-shadow: 0 8px 30px rgba(10, 30, 45, .28); animation: mz-in .25s ease-out; max-height: calc(100dvh - 90px); overflow-y: auto; }
-.page-map .mz-card { bottom: calc(64px + env(safe-area-inset-bottom)); max-height: calc(100dvh - var(--top, 52px) - 140px - env(safe-area-inset-bottom)); } /* sin meterse bajo el buscador */
+.page-map .mz-card { bottom: calc(var(--over-legend, 64px) + env(safe-area-inset-bottom)); max-height: calc(100dvh - var(--top, 52px) - 76px - var(--over-legend, 64px) - env(safe-area-inset-bottom)); } /* sin meterse bajo el buscador */
 .mz-card.mz-importante { border-top-color: #ff7a2f; } .mz-card.mz-evento { border-top-color: #2378c8; }
 @keyframes mz-in { from { opacity: 0; transform: translateY(12px); } }
 @media (prefers-reduced-motion: reduce) { .mz-card { animation: none; } }
@@ -17,7 +17,7 @@
 .mz-list { min-height: 40px; padding: 4px 2px; border: 0; background: none; font: inherit; font-size: 14.5px; color: #0d6f6a; text-decoration: underline; cursor: pointer; } .mz-list[hidden] { display: none; }
 .mz-card :focus-visible, .mz-panel :focus-visible { outline: 3px solid #19a7a0; outline-offset: 2px; }
 .mz-corner { position: fixed; z-index: 997; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #0d6f6a; box-shadow: 0 2px 10px rgba(10, 30, 45, .28); cursor: pointer; } .mz-corner[hidden] { display: none; }
-.page-map .mz-corner { bottom: calc(64px + env(safe-area-inset-bottom)); } body:has(.bv-invite) .mz-corner { display: none; }
+.page-map .mz-corner { bottom: calc(var(--over-legend, 64px) + env(safe-area-inset-bottom)); } body:has(.bv-invite) .mz-corner { display: none; }
 .mz-corner.has-new::after { content: ''; position: absolute; top: 1px; right: 1px; width: 11px; height: 11px; border: 2px solid #fff; border-radius: 50%; background: #c2410c; }
 .mz-corner:focus-visible { outline: 3px solid #19a7a0; outline-offset: 2px; }
 .mz-history { padding-bottom: 6px; } .mz-history ul { list-style: none; margin: 8px 0 0; padding: 0; }
@@ -37,10 +37,16 @@
 .mz-all { display: block; margin-top: 8px; color: var(--accent-ink, #0d6f6a); } .mz-all[hidden] { display: none; }
 .mz-link { display: inline-block; padding: 8px 0 2px; font-size: 14.5px; font-weight: 600; }
 .mz-foot { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line, #e2e8ec); } .mz-foot .btn { margin-top: 8px; min-height: 40px; }
+/* Al entrar, una línea: lo que se ha venido a mirar queda a la vista. */
+.mz-strip { display: flex; align-items: center; gap: 10px; width: min(460px, calc(100vw - 32px)); padding: 6px 48px 6px 14px; overflow: visible; }
+.mz-strip .mz-ico { flex: none; font-size: 17px; line-height: 1; }
+.mz-strip h2 { flex: 1; min-width: 0; padding: 0; font-size: 14px; font-weight: 600; line-height: 1.35; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.mz-strip .mz-list { flex: none; display: inline-flex; align-items: center; min-height: 44px; max-width: 45%; font-size: 14px; font-weight: 600; }
+.mz-strip .mz-x { top: 50%; margin-top: -22px; }
 @media (max-width: 600px) {
   .mz-card { left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); width: auto; }
   .mz-corner { left: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); }
-  .page-map .mz-corner { bottom: calc(118px + env(safe-area-inset-bottom)); } /* por encima de los créditos del mapa */
+  .page-map .mz-corner { bottom: calc(max(118px, var(--over-legend, 0px)) + env(safe-area-inset-bottom)); } /* por encima de los créditos del mapa */
   body.detail-open .mz-corner { display: none; }
   .mz-card:not(.mz-full) .mz-body { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 }

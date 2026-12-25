@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 2,
-        "gmin": 2.1,
-        "gmax": 2.1,
+        "gmin": 2.05,
+        "gmax": 2.15,
         "max": 2.2
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Leopoldschlag",
         "note": "Estación oficial del mismo río que está cerca del tramo (a unos 4,5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "b3cf5bc7-df94-5e81-b9a2-0a8742db0d60",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/b3cf5bc7-df94-5e81-b9a2-0a8742db0d60"
       }
     ]
   },

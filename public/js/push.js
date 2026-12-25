@@ -14,8 +14,11 @@ function registration() {
 
 async function currentSub() {
   if (!supported) return null;
-  const reg = await registration();
-  return reg.pushManager.getSubscription();
+  // Sin esperar a que el service worker esté listo: en incógnito puede no estarlo nunca, y de esto dependen la campana y los
+  // mensajes. Quien aún no lo tiene registrado tampoco tiene avisos.
+  registration().catch(() => { regPromise = null; });
+  const reg = await navigator.serviceWorker.getRegistration();
+  return reg ? reg.pushManager.getSubscription() : null;
 }
 
 const post = (route, data) => fetch(`${API}/${route}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
@@ -50,11 +53,19 @@ async function disable() {
 }
 
 let stateCache = null;
+/** Sin avisos en este dispositivo, los tramos que se siguen según la cuenta. */
+let ofAcct = null;
+async function ofAccount() {
+  if (ofAcct) return ofAcct;
+  try { if (!localStorage.getItem('rg-con-cuenta')) return {}; } catch { return {}; }
+  const s = await post('state', {}).then((r) => r.json()).catch(() => ({}));
+  return s.account ? (ofAcct = { follows: s.follows, flowFollows: s.flowFollows, account: true }) : {};
+}
 /** Estado de los avisos de este dispositivo: { subscribed, general, kinds[], admin, follows[], flowFollows[] }. */
 export async function pushState() {
   if (stateCache) return stateCache;
   const sub = await currentSub().catch(() => null);
-  if (!sub) return { subscribed: false, general: false, kinds: [], admin: false, follows: [], flowFollows: [], supported };
+  if (!sub) return { subscribed: false, general: false, kinds: [], admin: false, follows: [], flowFollows: [], ...await ofAccount(), supported };
   stateCache = await post('state', { endpoint: sub.endpoint }).then((r) => r.json()).catch(() => ({ subscribed: true, general: true, follows: [], flowFollows: [] }));
   stateCache.endpoint = sub.endpoint;
   return stateCache;
@@ -65,6 +76,12 @@ export async function pushState() {
  * flow (opcional): true/false activa o quita el aviso por caudal «está en su punto» (54); activarlo sigue el tramo.
  */
 export async function setFollow(sid, on, flow) {
+  // Dejar de seguir con cuenta no necesita avisos en este dispositivo.
+  if (!on && !await currentSub().catch(() => null) && (await pushState()).account) {
+    const r = await post('follow', { sid, on: false }); if (!r.ok) throw new Error('server');
+    ofAcct = null;
+    return false;
+  }
   if (!supported || (isIOS && !standalone)) throw new Error('unsupported');
   let sub = await currentSub().catch(() => null);
   if (!sub && on) sub = await enable(false);
@@ -79,7 +96,7 @@ export async function setFollow(sid, on, flow) {
   return typeof flow === 'boolean' ? j : on;
 }
 
-export function invalidatePushState() { stateCache = null; }
+export function invalidatePushState() { stateCache = null; ofAcct = null; }
 
 export const pushSupport = () => (isIOS && !standalone ? 'ios' : supported ? 'ok' : 'no');
 
@@ -130,7 +147,7 @@ export async function pushSettings(box) {
       boxes.forEach((x) => { x.disabled = false; }); e.target.focus(); updateButtons();
     };
     btn.onclick = async () => {
-      if (st.follows?.length && !confirm('También dejarás de seguir tus tramos en este dispositivo. ¿Continuar?')) return;
+      if (st.follows?.length && !st.account && !confirm('También dejarás de seguir tus tramos en este dispositivo. ¿Continuar?')) return;
       btn.disabled = true;
       try { await disable(); await pushSettings(box); } catch { btn.disabled = false; msg.textContent = 'No se ha podido cambiar ahora mismo.'; }
       updateButtons();

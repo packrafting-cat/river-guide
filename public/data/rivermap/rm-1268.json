@@ -1,0 +1,112 @@
+{
+  "id": "rm-1268",
+  "river": "Bialka",
+  "section": "Upper (Prohibited!)",
+  "country": "Polonia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    49.2665,
+    20.1178
+  ],
+  "end": [
+    49.3193,
+    20.1514
+  ],
+  "km": 7.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1733
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "190",
+    "good": "210",
+    "max": "240",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.9,
+        "gmin": 2,
+        "gmax": 2.25,
+        "max": 2.4
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "dc5da0d3-fe26-5431-b0ec-b0dec4e0af1d",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/dc5da0d3-fe26-5431-b0ec-b0dec4e0af1d"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1268",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/dc5da0d3-fe26-5431-b0ec-b0dec4e0af1d.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7.7,
+    "matched": true
+  },
+  "page": "/rios/bialka/upper-prohibited-rm1268/",
+  "rivermap": {
+    "id": 1268,
+    "type": "section",
+    "spots": "(IV)",
+    "ban": true,
+    "indirect": false,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

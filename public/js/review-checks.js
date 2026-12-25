@@ -9,8 +9,8 @@ const plain = (v) => String(v || '').normalize('NFD').replace(/\p{M}/gu, '').toL
 const point = (p) => (Array.isArray(p) && p.length > 1 && p.every((x) => Number.isFinite(Number(x))) ? p.map(Number) : null);
 const kmText = (n) => `${n.toLocaleString('es-ES', { maximumFractionDigits: 1 })} km`;
 
-/** Palabras que suelen avisar de un peligro, en los cinco idiomas de la guía. Al principio de palabra: «empresa» no es «presa». */
-const HAZARD = /(?<!\p{L})(peligr|perill|pericol|danger|hazard|arbol|arbre|alber[oi]|tree|tronco|strainer|sifon|siphon|syphon|presa|azud|weir|ferralla|cable|atrap|derrumb|despren|accident|ahog|drown|rappel)/u;
+/** Palabras que suelen avisar de un peligro, en los seis idiomas de la guía. Al principio de palabra: «empresa» no es «presa». */
+const HAZARD = /(?<!\p{L})(peligr|perill|pericol|danger|hazard|arbol|arbre|alber[oi]|tree|tronco|strainer|sifon|siphon|syphon|presa|azud|weir|ferralla|cable|atrap|derrumb|despren|accident|ahog|drown|rappel|niebezpiecz|zagroz|drzew|kłod|syfon|zapor|jazu?(?!\p{L})|odwoj|odwój|uton)/u;
 export const isHazard = (...t) => HAZARD.test(plain(t.join(' ')));
 
 export const LEVELS = ['Posible peligro', 'Correcciones y mejoras', 'Rutas nuevas', 'Descensos', 'Comentarios', 'Salidas acompañadas'];
@@ -82,7 +82,7 @@ const outing = (x, ctx) => ({ level: 5, checks: [
   ...(ctx.index.has(x.sid) ? [] : [{ ok: false, text: 'El tramo ya no está en la guía.' }]),
   ...(x.people.length ? [] : [{ ok: false, text: 'Nadie la ha confirmado todavía: espera antes de aprobarla.' }]),
 ], bulk: false });
-const RULES = { outing, hazard, descent, comment, correction, proposal };
+const RULES = { outing, hazard, descent, comment, note: comment, correction, proposal };
 
 /**
  * community: GET /api/community/admin · proposals: GET /api/propuestas · index: /data/index.json · calendar: [{ id, d }]
@@ -99,6 +99,7 @@ export function reviewQueue({ community = {}, proposals = [], outings = [], inde
     ...(community.descents || []).map((x) => ['descent', x]),
     ...(community.corrections || []).map((x) => ['correction', x]),
     ...(community.comments || []).map((x) => ['comment', x]),
+    ...(community.notes || []).map((x) => ['note', x]),
     ...outings.map((x) => ['outing', x]),
     ...proposals.filter((x) => x.status === 'pending').map((x) => ['proposal', { ...x, date: x.created }]),
   ];

@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 0.3,
-        "gmin": 0.7,
-        "gmax": 0.7,
+        "gmin": 0.5,
+        "gmax": 0.9,
         "max": 1.1
       }
     ],
@@ -73,6 +73,16 @@
         "label": "La Corrèze à Tulle [Pont des soldats]",
         "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 0,4 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "b6d3592e-0f10-4a78-a9b6-48f5733bd4bd",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/b6d3592e-0f10-4a78-a9b6-48f5733bd4bd"
       }
     ]
   },

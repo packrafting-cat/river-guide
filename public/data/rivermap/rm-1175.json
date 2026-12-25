@@ -1,0 +1,112 @@
+{
+  "id": "rm-1175",
+  "river": "Vydra",
+  "section": "(Prohibited!)",
+  "country": "Chequia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    49.06,
+    13.5114
+  ],
+  "end": [
+    49.1097,
+    13.4921
+  ],
+  "km": 7.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1731
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "12",
+    "good": "16",
+    "max": "20",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 12,
+        "gmin": 14,
+        "gmax": 18,
+        "max": 20
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "b864a33a-085a-4ffe-81dd-ee8359635740",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/b864a33a-085a-4ffe-81dd-ee8359635740"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1175",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/b864a33a-085a-4ffe-81dd-ee8359635740.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7.2,
+    "matched": true
+  },
+  "page": "/rios/vydra/prohibited-rm1175/",
+  "rivermap": {
+    "id": 1175,
+    "type": "section",
+    "spots": null,
+    "ban": true,
+    "indirect": true,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 2.5,
+    "max": 3,
+    "text": "2,5–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

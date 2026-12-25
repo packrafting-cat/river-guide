@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -101,7 +101,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/valser-rhein/oberer-brucke-lunschania-rm48/">Oberer (Brücke - Lunschania)</a></td><td><a href="https://rivermap.org/hinweise.php?id=48" target="_blank" rel="noopener" title="Rivermap · Oberer (Brücke - Lunschania)">↗</a></td></tr><tr><td><a href="/rios/valser-rhein/unterer-lunschania-uors-rm49/">Unterer (Lunschania - Uors)</a></td><td><a href="https://rivermap.org/hinweise.php?id=49" target="_blank" rel="noopener" title="Rivermap · Unterer (Lunschania - Uors)">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://graph.rivermap.org/calibration/f6eebdac-643d-3edd-b023-176bb3124bae" target="_blank" rel="noopener">f6eebdac-643d-3edd-b023-176bb3124bae ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 2 tramos con medidor propio</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -110,7 +110,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Valser Rhein","map":[{"id":"rm-48","n":"Oberer (Brücke - Lunschania)","p":"/rios/valser-rhein/oberer-brucke-lunschania-rm48/","g":"IV-V","c":"#1b1b1b","s":[46.6432,9.1856],"e":[46.6601,9.1879],"t":true,"k":2},{"id":"rm-49","n":"Unterer (Lunschania - Uors)","p":"/rios/valser-rhein/unterer-lunschania-uors-rm49/","g":"IV","c":"#e0671f","s":[46.6642,9.1832],"e":[46.7016,9.182],"t":true,"k":4.8}],"flow":[{"id":"rm-48","kind":"river","grade":"IV-V","flow":{"gauge":null,"gaugeUrl":null,"min":"60","good":null,"max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0.6,"gmin":0.65,"gmax":0.8,"max":null}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=48"}},{"id":"rm-49","kind":"river","grade":"IV","flow":{"gauge":null,"gaugeUrl":null,"min":"51","good":null,"max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0.51,"gmin":0.56,"gmax":0.78,"max":null}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=49"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Valser Rhein","map":[{"id":"rm-48","n":"Oberer (Brücke - Lunschania)","p":"/rios/valser-rhein/oberer-brucke-lunschania-rm48/","g":"IV-V","c":"#1b1b1b","s":[46.6432,9.1856],"e":[46.6601,9.1879],"t":true,"k":2},{"id":"rm-49","n":"Unterer (Lunschania - Uors)","p":"/rios/valser-rhein/unterer-lunschania-uors-rm49/","g":"IV","c":"#e0671f","s":[46.6642,9.1832],"e":[46.7016,9.182],"t":true,"k":4.8}],"flow":[{"id":"rm-48","kind":"river","grade":"IV-V","flow":{"gauge":null,"gaugeUrl":null,"min":"60","good":null,"max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0.6,"gmin":0.65,"gmax":0.8,"max":null}],"stations":[{"src":"rivermap","id":"f6eebdac-643d-3edd-b023-176bb3124bae","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/f6eebdac-643d-3edd-b023-176bb3124bae"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=48"}},{"id":"rm-49","kind":"river","grade":"IV","flow":{"gauge":null,"gaugeUrl":null,"min":"51","good":null,"max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0.51,"gmin":0.56,"gmax":0.78,"max":null}],"stations":[{"src":"rivermap","id":"f6eebdac-643d-3edd-b023-176bb3124bae","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/f6eebdac-643d-3edd-b023-176bb3124bae"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=49"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -120,6 +120,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

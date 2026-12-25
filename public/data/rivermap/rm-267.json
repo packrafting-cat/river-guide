@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 0.45,
-        "gmin": 0.65,
-        "gmax": 0.65,
+        "gmin": 0.55,
+        "gmax": 0.79,
         "max": 0.93
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Huben",
         "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 2,3 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "2ddca27e-287e-54fa-80a8-7438ef8347d9",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/2ddca27e-287e-54fa-80a8-7438ef8347d9"
       }
     ]
   },

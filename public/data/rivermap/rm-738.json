@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 30,
-        "gmin": 60,
-        "gmax": 60,
+        "gmin": 45,
+        "gmax": 80,
         "max": 100
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Podhom",
         "note": "Estación oficial del mismo río que está en este mismo tramo. No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "dfd0d4ba-9c99-475b-b656-4db102fe0bf9",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/dfd0d4ba-9c99-475b-b656-4db102fe0bf9"
       }
     ]
   },

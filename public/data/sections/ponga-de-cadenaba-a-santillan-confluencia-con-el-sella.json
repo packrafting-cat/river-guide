@@ -44,7 +44,37 @@
     "sheet": "Rutas",
     "row": 628
   },
-  "flow": null,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": "https://visor.saichcantabrico.es/#estacion=1298",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "saih-cantabrico",
+      "id": "1298",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "saih-cantabrico",
+        "id": "1298",
+        "api": true,
+        "name": "SAI Cantábrico",
+        "url": "https://visor.saichcantabrico.es/#estacion=1298",
+        "label": "Santillán"
+      },
+      {
+        "src": "saih-cantabrico",
+        "id": "1296",
+        "api": true,
+        "name": "SAI Cantábrico",
+        "url": "https://visor.saichcantabrico.es/#estacion=1296",
+        "label": "Sobrefoz"
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,

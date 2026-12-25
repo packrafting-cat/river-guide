@@ -60,11 +60,19 @@
   "flow": {
     "gauge": "Aforo de Pajares",
     "gaugeUrl": null,
-    "min": "3,5",
-    "good": null,
-    "max": null,
-    "units": null,
+    "min": "4",
+    "good": "6",
+    "max": "12",
+    "units": "m³/s",
     "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 4,
+        "gmin": 5,
+        "gmax": 9,
+        "max": 12
+      },
       {
         "src": "Al sur del Pirineo",
         "on": "q",
@@ -72,6 +80,16 @@
         "gmin": 6,
         "gmax": 8,
         "max": null
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "8996f361-0537-4c28-8742-7d76cee9d502",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/8996f361-0537-4c28-8742-7d76cee9d502"
       }
     ]
   },
@@ -83,7 +101,9 @@
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
-  "links": {},
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1494"
+  },
   "countries": null,
   "track": {
     "km": 6.48,

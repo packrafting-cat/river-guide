@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -101,7 +101,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/fildrich/schwenden-zwischenfluh-rm97/">Schwenden - Zwischenflüh</a></td><td><a href="https://rivermap.org/hinweise.php?id=97" target="_blank" rel="noopener" title="Rivermap · Schwenden - Zwischenflüh">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://graph.rivermap.org/calibration/1766e275-48bb-5045-8d30-85d0137f39de" target="_blank" rel="noopener">1766e275-48bb-5045-8d30-85d0137f39de ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 1 tramo con medidor propio</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -110,7 +110,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Fildrich","map":[{"id":"rm-97","n":"Schwenden - Zwischenflüh","p":"/rios/fildrich/schwenden-zwischenfluh-rm97/","g":"III-IV","c":"#e0671f","s":[46.5767,7.4869],"e":[46.6112,7.5262],"t":true,"k":5.4}],"flow":[{"id":"rm-97","kind":"river","grade":"III-IV","flow":{"gauge":null,"gaugeUrl":null,"min":"6","good":"8","max":"11","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":6,"gmin":8,"gmax":8,"max":11}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=97"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Fildrich","map":[{"id":"rm-97","n":"Schwenden - Zwischenflüh","p":"/rios/fildrich/schwenden-zwischenfluh-rm97/","g":"III-IV","c":"#e0671f","s":[46.5767,7.4869],"e":[46.6112,7.5262],"t":true,"k":5.4}],"flow":[{"id":"rm-97","kind":"river","grade":"III-IV","flow":{"gauge":null,"gaugeUrl":null,"min":"6","good":"8","max":"11","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":6,"gmin":7,"gmax":9.5,"max":11}],"stations":[{"src":"rivermap","id":"1766e275-48bb-5045-8d30-85d0137f39de","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/1766e275-48bb-5045-8d30-85d0137f39de"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=97"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -120,6 +120,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

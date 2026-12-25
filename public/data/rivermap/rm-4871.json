@@ -1,0 +1,118 @@
+{
+  "id": "rm-4871",
+  "river": "Tay",
+  "section": "Kenmore",
+  "country": "Reino Unido",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    56.5835,
+    -3.9968
+  ],
+  "end": [
+    56.6202,
+    -3.8736
+  ],
+  "km": null,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "scottish-white-water",
+      "title": "Scottish White Water: The SCA Guidebook",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1780
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "30",
+    "good": "70",
+    "max": "150",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.3,
+        "gmin": 0.5,
+        "gmax": 1,
+        "max": 1.5
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "60cf0430-2017-5245-ad61-6a29718f4418",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/60cf0430-2017-5245-ad61-6a29718f4418"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=4871",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/60cf0430-2017-5245-ad61-6a29718f4418.H"
+  },
+  "countries": [
+    "Reino Unido",
+    "Escocia"
+  ],
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 10.72,
+    "matched": true
+  },
+  "page": "/rios/tay/kenmore-rm4871/",
+  "rivermap": {
+    "id": 4871,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-23"
+  },
+  "durationEst": null
+}

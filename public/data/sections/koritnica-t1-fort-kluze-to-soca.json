@@ -64,10 +64,20 @@
   "flow": {
     "gauge": "Kal-Koritnica",
     "gaugeUrl": "https://www.arso.gov.si/vode/podatki/amp/H8240_g_1.html",
-    "min": null,
-    "good": null,
-    "max": null,
-    "units": null,
+    "min": "5",
+    "good": "15",
+    "max": "25",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 5,
+        "gmin": 8,
+        "gmax": 20,
+        "max": 25
+      }
+    ],
     "station": {
       "src": "arso",
       "id": "H8240",
@@ -81,6 +91,14 @@
         "name": "ARSO (Eslovenia)",
         "url": "https://www.arso.gov.si/vode/podatki/amp/H8240_g_1.html",
         "label": "Kal-Koritnica"
+      },
+      {
+        "src": "rivermap",
+        "id": "d0788f1f-5226-3d94-9261-df84c72359c0",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/d0788f1f-5226-3d94-9261-df84c72359c0"
       }
     ]
   },

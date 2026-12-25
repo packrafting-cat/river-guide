@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 6,
-        "gmin": 10,
-        "gmax": 10,
+        "gmin": 8,
+        "gmax": 12.5,
         "max": 15
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Le ruisseau Grande Rhue à Égliseneuve-d'Entraigues",
         "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 3,2 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "5fb9fb28-0684-3036-bb81-90b7076024b9",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/5fb9fb28-0684-3036-bb81-90b7076024b9"
       }
     ]
   },

@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -101,7 +101,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/riviere-d-ay/pont-de-la-d221-sarras-rm796/">Pont de la D221 - Sarras</a></td><td><a href="https://rivermap.org/hinweise.php?id=796" target="_blank" rel="noopener" title="Rivermap · Pont de la D221 - Sarras">↗</a></td></tr></tbody></table></div>
-        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://www.vigicrues.gouv.fr/station/V353000101" target="_blank" rel="noopener">L&#39;Ay à Ardoix [Pont de Rau] ↗</a><small>Hub&#39;Eau / Vigicrues (Francia) · con gráfica en la ficha · 0 tramo con medidor propio · 1 orientativo</small></li></ul>
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://graph.rivermap.org/calibration/f2d56ab0-3d51-3db2-b0b2-889a1c9622a9" target="_blank" rel="noopener">f2d56ab0-3d51-3db2-b0b2-889a1c9622a9 ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 1 tramo con medidor propio</small></li><li><a href="https://www.vigicrues.gouv.fr/station/V353000101" target="_blank" rel="noopener">L&#39;Ay à Ardoix [Pont de Rau] ↗</a><small>Hub&#39;Eau / Vigicrues (Francia) · con gráfica en la ficha · 0 tramo con medidor propio · 1 orientativo</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -110,7 +110,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Rivière d'Ay","map":[{"id":"rm-796","n":"Pont de la D221 - Sarras","p":"/rios/riviere-d-ay/pont-de-la-d221-sarras-rm796/","g":"IV-V","c":"#1b1b1b","s":[45.1912,4.7707],"e":[45.1917,4.7931],"t":true,"k":2.1}],"flow":[{"id":"rm-796","kind":"river","grade":"IV-V","flow":{"gauge":null,"gaugeUrl":null,"min":"2,5","good":"5","max":"8","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":2.5,"gmin":5,"gmax":5,"max":8}],"references":[{"src":"hubeau","id":"V353000101","api":true,"name":"Hub'Eau / Vigicrues (Francia)","url":"https://www.vigicrues.gouv.fr/station/V353000101","label":"L'Ay à Ardoix [Pont de Rau]","note":"Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.","direct":true}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=796"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Rivière d'Ay","map":[{"id":"rm-796","n":"Pont de la D221 - Sarras","p":"/rios/riviere-d-ay/pont-de-la-d221-sarras-rm796/","g":"IV-V","c":"#1b1b1b","s":[45.1912,4.7707],"e":[45.1917,4.7931],"t":true,"k":2.1}],"flow":[{"id":"rm-796","kind":"river","grade":"IV-V","flow":{"gauge":null,"gaugeUrl":null,"min":"2,5","good":"5","max":"8","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":2.5,"gmin":3.75,"gmax":6.5,"max":8}],"references":[{"src":"hubeau","id":"V353000101","api":true,"name":"Hub'Eau / Vigicrues (Francia)","url":"https://www.vigicrues.gouv.fr/station/V353000101","label":"L'Ay à Ardoix [Pont de Rau]","note":"Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.","direct":true}],"stations":[{"src":"rivermap","id":"f2d56ab0-3d51-3db2-b0b2-889a1c9622a9","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/f2d56ab0-3d51-3db2-b0b2-889a1c9622a9"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=796"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -120,6 +120,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

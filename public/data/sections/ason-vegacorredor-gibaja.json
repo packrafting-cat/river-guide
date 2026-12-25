@@ -59,11 +59,26 @@
   },
   "flow": {
     "gauge": "Asón en Ampuero (Q105): entre 2,50 y 3,00 m",
-    "gaugeUrl": null,
+    "gaugeUrl": "https://visor.saichcantabrico.es/#estacion=1201",
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "saih-cantabrico",
+      "id": "1201",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "saih-cantabrico",
+        "id": "1201",
+        "api": true,
+        "name": "SAI Cantábrico",
+        "url": "https://visor.saichcantabrico.es/#estacion=1201",
+        "label": "Ramales"
+      }
+    ]
   },
   "profileRef": null,
   "image": null,
@@ -75,7 +90,10 @@
   "videos": null,
   "links": {},
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 7.04,
+    "matched": true
+  },
   "page": "/rios/ason/vegacorredor-gibaja/",
   "engagement": null,
   "split": null,

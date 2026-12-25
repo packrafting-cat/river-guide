@@ -1,0 +1,115 @@
+{
+  "id": "rm-4839",
+  "river": "Girvan",
+  "section": "Tramo sin nombre",
+  "country": "Reino Unido",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    55.3122,
+    -4.5587
+  ],
+  "end": [
+    55.337,
+    -4.6126
+  ],
+  "km": 8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1722
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "60",
+    "good": "120",
+    "max": "180",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.6,
+        "gmin": 0.75,
+        "gmax": 1.5,
+        "max": 1.8
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "dd611f58-c440-5574-949f-ab359af0a091",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/dd611f58-c440-5574-949f-ab359af0a091"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=4839",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/dd611f58-c440-5574-949f-ab359af0a091.H"
+  },
+  "countries": [
+    "Reino Unido",
+    "Escocia"
+  ],
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 8,
+    "matched": true
+  },
+  "page": "/rios/girvan/rm4839/",
+  "rivermap": {
+    "id": 4839,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

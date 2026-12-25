@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 0.6,
-        "gmin": 0.65,
-        "gmax": 0.65,
+        "gmin": 0.625,
+        "gmax": 0.7,
         "max": 0.75
       }
     ],
@@ -73,6 +73,16 @@
         "label": "In der Au",
         "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
         "direct": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "8f522dc7-dec1-5156-8734-2da520b88009",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/8f522dc7-dec1-5156-8734-2da520b88009"
       }
     ]
   },

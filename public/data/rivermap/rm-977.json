@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 6,
-        "gmin": 25,
-        "gmax": 25,
+        "gmin": 15.5,
+        "gmax": 37.5,
         "max": 50
       }
     ],
@@ -73,6 +73,16 @@
         "label": "L'Albarine à Saint-Rambert-en-Bugey",
         "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
         "direct": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "7715d01f-994e-4236-a372-38619d1731f5",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/7715d01f-994e-4236-a372-38619d1731f5"
       }
     ]
   },

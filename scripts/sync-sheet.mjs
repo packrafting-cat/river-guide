@@ -36,7 +36,7 @@ import { autoRows, autoEnds, placeEnds, neededGpx } from './auto-coords.mjs';
 import { buildAudit } from './audit.mjs';
 import { isSlalom } from './slalom.mjs';
 import { resolveMapLinks } from './maplinks.mjs';
-import { gaugeStation, gaugeStations, flowStationList, flowAlertList, applyGaugeReferences, applyRiverMapGauge } from './gauges.mjs';
+import { gaugeStation, gaugeStations, flowStationList, flowAlertList, applyGaugeReferences, applyRiverMapGauge, applyRiverMapStation, applyOwnRiverMap, riverMapGaugeMap } from './gauges.mjs';
 import { suggestGauges } from './gauge-suggest.mjs';
 import { suggestAcaGauges } from './gauge-suggest-aca.mjs';
 import { suggestArsoGauges } from './gauge-suggest-arso.mjs';
@@ -57,8 +57,8 @@ import { applyPoints, project, distKm } from './points.mjs';
 import { fixEndNames } from './alt-points.mjs';
 import { descentInfo, dropCopiedNotes } from './descent-info.mjs';
 import { findIssues } from './sheet-issues.mjs';
-import { flowRanges } from './flow-ranges.mjs';
-import { matchRangeGauge } from './range-gauge.mjs';
+import { citedBook, flowRanges, fromSheet } from './flow-ranges.mjs';
+import { extractRange, matchRangeGauge, useRiverMapGauge } from './range-gauge.mjs';
 import { asRutas, riverMapSection, RIVERMAP_SOURCE } from './rivermap-layer.mjs';
 import { computedTracks, writeRiverMapTracksLayer } from './rivermap-cauces.mjs';
 import { chronicle, mergeChronicles, urlsIn, chronicleIndex } from './cronicas.mjs';
@@ -74,11 +74,13 @@ const CACHE = path.join(ROOT, 'data-cache');
 const RM_SECTIONS = (() => { try { return JSON.parse(readFileSync(path.join(ROOT, 'public', 'data', 'rivermap-candidatos.json'), 'utf8')).sections; } catch { return []; } })();
 const RM_UNITS = new Map(RM_SECTIONS.filter((x) => x.flow?.units).map((x) => [String(x.id), x.flow.units]));
 /** Medidor de cada rango de RiverMap: tramo → UUID de la estación → nombre y página oficial (scripts/range-gauge.mjs). */
+const RM_BY_ID = new Map(RM_SECTIONS.filter((x) => x.station).map((x) => [String(x.id), x]));
 const RM_STATION = new Map(RM_SECTIONS.filter((x) => x.station).map((x) => [String(x.id), x.station]));
 const RM_GAUGES = JSON.parse(readFileSync(path.join(ROOT, 'scripts', 'rivermap-stations.json'), 'utf8')).estaciones;
 const GAUGE_LOG = [];
 /** Tramos con rangos de whitewater.guide o RiverApp que no se usan porque no se sabe su unidad. */
 const DOUBTFUL = [];
+const UNUSED = {}; // rangos de la hoja que la guía no usa (sin unidad o desordenados), para /caudales/
 const readExt = (f) => { try { return JSON.parse(readFileSync(path.join(CACHE, 'external', f), 'utf8')); } catch { return null; } };
 const EXT_EV = readExt('eauxvives.json');
 const EXT_WW = readExt('wwguide.json');
@@ -391,27 +393,41 @@ function buildSection(get, id, sourceRow) {
   // Sin foto real (falta, es el logo/miniatura de relleno o es de la web antigua) → null: la app pinta el logo.
   const year = (clean(get('Dia')).match(/(19|20)\d{2}/) || [])[0];
 
-  const rmUnits = clean(get('Rivermap Units')) || null;
+  // Rango de RiverMap: el de la hoja o, si la fila está enlazada y no lo trae, el de su extracto.
+  const rmId = clean(get('Rivermap ID')) || String(get('riverMapUrl') || '').match(/[?&]inf=(\d+)/)?.[1] || '';
+  const goodRange = clean(get('Rivermap Good Min')) && clean(get('Rivermap Good Max')) ? `${get('Rivermap Good Min')}-${get('Rivermap Good Max')}` : get('Good');
+  const inSheet = [get('Rivermap Min'), goodRange, get('Rivermap Max')].some((v) => clean(v));
+  const fromExtract = inSheet ? null : extractRange(RM_BY_ID.get(rmId), start, end);
+  const [rmMin, rmGood, rmMax, rmUnit] = fromExtract || [get('Rivermap Min'), goodRange, get('Rivermap Max'), get('Rivermap Units')];
+  const rmUnits = clean(rmUnit) || null;
+  // Con un solo valor ideal: los límites que dé RiverMap (hoja o, si es el mismo valor, su extracto). Sin ellos, flowRanges calcula la zona.
+  const rmFlow = RM_BY_ID.get(rmId)?.flow, rmOne = Number(String(rmGood ?? '').trim().replace(',', '.') || NaN);
+  const rmBand = [get('Rivermap Good Min'), get('Rivermap Good Max')].some((v) => clean(v)) ? [get('Rivermap Good Min'), get('Rivermap Good Max')]
+    : rmFlow && [rmFlow.mwMin, rmFlow.mw, rmFlow.mwMax].includes(rmOne) ? [rmFlow.mwMin, rmFlow.mwMax] : [];
   const flow = {
     gauge: clean(get('Medidor')) || null,
     gaugeUrl: url(String(get('medidorUrl') || '').split(/[\s|]+|,(?=\s*https?:)/).find((u) => /^https?:\/\//i.test(u))),
-    min: clean(get('Rivermap Min')) || clean(get('Caudal\nMin')) || clean(get('Caudal Min')) || null,
-    good: clean(get('Good')) || null,
-    max: clean(get('Rivermap Max')) || clean(get('Caudal\nMax')) || clean(get('Caudal Max')) || null,
+    min: clean(rmMin) || clean(get('Caudal\nMin')) || clean(get('Caudal Min')) || null,
+    good: clean(get('Good')) || (fromExtract && clean(rmGood)) || null,
+    max: clean(rmMax) || clean(get('Caudal\nMax')) || clean(get('Caudal Max')) || null,
     units: rmUnits,
   };
   // Rangos de navegación por fuente (estado del tramo según el caudal actual). Cada uno en su magnitud:
   // caudal (q, m³/s) o nivel (h, m). min = mínimo navegable · ideal = [gmin, gmax] · max = máximo recomendado.
-  const rmId = clean(get('Rivermap ID')) || String(get('riverMapUrl') || '').match(/[?&]inf=(\d+)/)?.[1] || '';
   const { ranges, units, doubtful } = flowRanges({
     rmUnits: RM_UNITS.get(rmId),
-    rivermap: [get('Rivermap Min'), clean(get('Rivermap Good Min')) && clean(get('Rivermap Good Max')) ? `${get('Rivermap Good Min')}-${get('Rivermap Good Max')}` : get('Good'), get('Rivermap Max'), rmUnits],
+    rivermap: [rmMin, rmGood, rmMax, rmUnits], rmBand,
     ww: [get('min'), get('opt'), get('max')],
     riverapp: [get('Low'), get('Med'), get('High')],
     sheet: [get('Caudal\nMin') || get('Caudal Min'), get('Caudal\nMax') || get('Caudal Max'), get('Caudal Ideal Min'), get('Caudal Ideal Max')],
   });
+  for (const [src, v] of [['whitewater.guide', ['min', 'opt', 'max']], ['RiverApp', ['Low', 'Med', 'High']]]) {
+    const cells = v.map((k) => clean(get(k)));
+    if (!ranges.some((r) => r.src === src) && cells.some((x) => /[1-9]/.test(x))) (UNUSED[id] ||= []).push([src, cells.map((x) => x || '–').join(' / ')]);
+  }
   // En un tramo sacado de un libro, el rango es del libro, no una recomendación nuestra.
-  const bookTitle = BOOK_TITLE[clean(get('Fuente de datos')).toLowerCase()];
+  // En uno nuestro, también si la celda Medidor acaba citando el libro: «… (Al sur del Pirineo, 2013)».
+  const bookTitle = BOOK_TITLE[clean(get('Fuente de datos')).toLowerCase()] || citedBook(flow.gauge);
   if (bookTitle) for (const r of ranges) if (r.src === 'Packrafting.cat') r.src = bookTitle;
   if (ranges.length) flow.ranges = ranges;
   // m³/s es lo que se entiende sin unidad: no se rellena, para no avisar de un cambio a quien sigue el tramo.
@@ -426,14 +442,18 @@ function buildSection(get, id, sourceRow) {
   // Todas las fuentes del caudal en tiempo real (backlog 72): una o varias en medidorUrl.
   const stations = gaugeStations(get('medidorUrl'), flow.gauge);
   if (stations.length) flow.stations = stations;
-  // Un nivel solo vale en su escala. Si la del rango es la de RiverMap y en directo se lee otra, no se pueden comparar.
-  if (flow.ranges && stations.some((x) => x.src === 'rivermap' && !x.api) && stations.some((x) => x.api)) {
-    flow.ranges = flow.ranges.filter((x) => x.on === 'q' || x.src === 'Packrafting.cat'); // el nuestro se pone para el medidor en directo
+  const rmStation = RM_STATION.get(rmId) || clean(get('Rivermap Station UUID'));
+  // Un nivel solo vale en su escala. Si la del rango es la de RiverMap y en directo se lee otra, no se pueden comparar: se lee la suya.
+  const otherScale = flow.ranges?.some((x) => x.src === 'Rivermap' && x.on === 'h') && stations.some((x) => x.src === 'rivermap' && !x.api) && stations.some((x) => x.api);
+  if (otherScale && useRiverMapGauge(flow, rmStation)) flow.ranges = flow.ranges.filter((x) => x.on === 'q' || x.src === 'Rivermap');
+  else if (flow.ranges && stations.some((x) => x.src === 'rivermap' && !x.api) && stations.some((x) => x.api)) {
+    flow.ranges = flow.ranges.filter((x) => x.on === 'q' || fromSheet(x)); // el de la hoja se pone para el medidor en directo
     if (!flow.ranges.length) delete flow.ranges;
   }
-  const rmStation = RM_STATION.get(rmId) || clean(get('Rivermap Station UUID'));
-  const matched = matchRangeGauge(flow, RM_GAUGES[rmStation]);
-  if (matched && matched !== 'mismo') GAUGE_LOG.push(`${river} · ${section}: ${matched === 'cambiado' ? `se lee ${RM_GAUGES[rmStation].name}, el medidor de su rango` : `rango sin usar, es de ${RM_GAUGES[rmStation].name}`}`);
+  let matched = flow.rangeGauge ? 'rivermap' : matchRangeGauge(flow, RM_GAUGES[rmStation], rmStation);
+  // Rango del extracto sin medidor comprobado: no se aplica al de la hoja, se lee el suyo.
+  if (!matched && fromExtract && stations.some((x) => x.api) && useRiverMapGauge(flow, rmStation)) matched = 'rivermap';
+  if (matched && matched !== 'mismo') GAUGE_LOG.push(`${river} · ${section}: ${matched === 'cambiado' ? `se lee ${RM_GAUGES[rmStation].name}, el medidor de su rango` : matched === 'rivermap' ? 'su rango se lee con el medidor de RiverMap' : `rango sin usar, es de ${RM_GAUGES[rmStation].name}`}`);
   else if (!matched && flow.ranges?.some((x) => x.src === 'Rivermap') && flow.stations?.some((x) => x.api || x.src === 'saih-ebro')) GAUGE_LOG.push(`${river} · ${section}: medidor de su rango sin comprobar`);
 
   return {
@@ -601,7 +621,7 @@ async function main() {
     await loadWikilocGpx();
     await loadCommunity();
     // Las fotos elegidas y los GPX de Wikiloc cambian aparte de la hoja: si cambian, hay que regenerar.
-    picksHash = createHash('sha1').update(JSON.stringify([PICKS, WLGPX, COMMUNITY, 'route-contributions-v1', 'companions-oidc-v1', 'cronicas-v1'])).digest('hex').slice(0, 12);
+    picksHash = createHash('sha1').update(JSON.stringify([PICKS, WLGPX, COMMUNITY, 'route-contributions-v1', 'companions-oidc-v2', 'cronicas-v1'])).digest('hex').slice(0, 12);
     const privatePending = existsSync(path.join(CACHE, 'companions-ingest-pending.json'));
     if (!force && !privatePending && sourceModified && sourceModified === prevMeta.sourceModified && picksHash === prevMeta.picksHash) {
       console.log(`Sin cambios en la hoja desde ${sourceModified}: se reutilizan las fichas existentes.`);
@@ -694,6 +714,7 @@ async function main() {
   if (rows) await addCommunity(sections);
   // Configuración editorial independiente de la hoja; nunca convierte una referencia en medidor propio.
   applyGaugeReferences(sections, JSON.parse(await readFile(path.join(ROOT, 'scripts', 'gauge-references.json'), 'utf8')));
+  applyOwnRiverMap(sections, (id) => RM_BY_ID.get(id));
   if (rows) await writeRepeatRedirects(sections);
   // Expertos locales del río (pestaña «Compañeros»): solo con la hoja leída (si no, se conservan los de las fichas).
   if (rows) applyExperts(sections);
@@ -717,6 +738,7 @@ async function main() {
   }
   // Estaciones con API para el caudal en tiempo real: las lee /api/flow/refresh (recolector horario).
   await writeIfChanged(path.join(OUT, 'flow-stations.json'), flowStationList(sections, imported));
+  await writeText(path.join(OUT, 'rivermap-medidores.json'), `${JSON.stringify(riverMapGaugeMap([...sections, ...imported]))}\n`);
   // 54 · Tramos que se pueden vigilar por caudal (estación con API + rango): los lee /api/push/flow-alerts.
   await writeIfChanged(path.join(OUT, 'flow-alerts.json'), flowAlertList(sections));
   const gaugeSuggest = await suggestGauges(sections, path.join(CACHE, 'gauge-suggest.json')).catch((e) => { console.warn(`Sugerencias de medidores: ${e.message}`); return null; });
@@ -725,6 +747,7 @@ async function main() {
   const arsoSuggest = await suggestArsoGauges(sections, path.join(CACHE, 'arso-stations.json')).catch((e) => { console.warn(`Sugerencias de medidores ARSO: ${e.message}`); return []; });
   if (gaugeSuggest && arsoSuggest.length) gaugeSuggest.push(...arsoSuggest);
   if (GAUGE_LOG.length) console.log(`Medidores de los rangos de RiverMap (${GAUGE_LOG.length}):\n - ${GAUGE_LOG.join('\n - ')}`);
+  if (Object.keys(UNUSED).length) await writeText(path.join(OUT, 'rangos-dudosos.json'), `${JSON.stringify(UNUSED)}\n`);
   if (DOUBTFUL.length) console.log(`Rangos de caudal sin unidad clara, que no se usan (${DOUBTFUL.length}):\n - ${DOUBTFUL.join('\n - ')}`);
   // Sin leer la hoja no hay valores originales ni sitios de Google Maps (J/K): se conserva la auditoría anterior.
   if (Object.keys(rawCoords).length || !existsSync(path.join(OUT, 'auditoria.json'))) {
@@ -749,7 +772,7 @@ async function main() {
  * y fotos. Guarda la «huella» de cada tramo en data-cache/follow-fp.json.
  */
 /** Qué rango manda no es una novedad del tramo: la huella los ordena siempre igual. */
-const ownLast = (l) => [...l.filter((r) => r.src !== 'Packrafting.cat'), ...l.filter((r) => r.src === 'Packrafting.cat')];
+const ownLast = (l) => [...l.filter((r) => !fromSheet(r)), ...l.filter(fromSheet)];
 async function followUpdates(sections) {
   const file = path.join(CACHE, 'follow-fp.json');
   const prev = existsSync(file) ? JSON.parse(await readFile(file, 'utf8')) : null;
@@ -851,7 +874,9 @@ async function loadCompanions(token) {
 function companionRow(get, s, row) {
   const list = clean(get('Compañeros lista'));
   const text = clean(get('Compañeros'));
-  if (!list && !text) return;
+  // Sin nadie apuntado: solo va al panel, para completarlo («Faltan compañeros»). No cambia nada en la web.
+  const blank = !list && !text;
+  if (blank && !(parseDate(clean(get('Dia'))) && (num(get('#')) > 0 || num(get('Km1')) > 0))) return;
   const names = list ? list.split(/\s*,\s*/).filter(Boolean) : parseCompanions(text);
   const found = [], unknown = [];
   for (const n of names) { const c = COMP.find(n); if (c) { if (!found.includes(c)) found.push(c); } else unknown.push(n); }
@@ -863,7 +888,7 @@ function companionRow(get, s, row) {
     // Igual que el calendario: «#» = descensos de la fila y «Km1» = km remados; sin ninguno, visita (no suma).
     ...(() => { const n = Math.max(0, Math.round(num(get('#')) || 0)), kp = Math.max(0, num(get('Km1')) || 0); return n || kp ? { n: n || 1, kp } : { v: 1 }; })(),
   });
-  if (s) {
+  if (s && !blank) {
     s.companions = pub;
     const others = found.length - pub.length + unknown.length;
     if (others > 0) s.companionsOthers = others;
@@ -1255,7 +1280,7 @@ async function writeCompanions(sections) {
       console.error(`::error title=Compañeros D1 pendientes::${String(e.message).replace(/[\r\n]/g, ' ')}`);
     }
   } else console.log('Compañeros: ejecución local; no se envían datos privados.');
-  console.log(`Compañeros: ${pub.length} públicos; ${rows.length} filas con compañeros (${rows.filter((x) => x.list).length} con lista, ${rows.filter((x) => x.review).length} para revisar, ${new Set(rows.flatMap((x) => x.unknown)).size} nombres sin reconocer).`);
+  console.log(`Compañeros: ${pub.length} públicos; ${rows.filter((x) => x.list || x.text).length} filas con compañeros, ${rows.filter((x) => !x.list && !x.text).length} sin nadie (${rows.filter((x) => x.list).length} con lista, ${rows.filter((x) => x.review).length} para revisar, ${new Set(rows.flatMap((x) => x.unknown)).size} nombres sin reconocer).`);
 }
 
 // ------------------------------------------------ capas externas (pestañas «Sierra Ríos» y «Estaciones MWW»)
@@ -1334,6 +1359,7 @@ async function riverMapSections(rows) {
       if (x.ty === 'slalom') s.slalom = true;
       if (x.graph) s.links = { ...s.links, rivermapGauge: x.graph };
       applyRiverMapGauge(s, gauges[x.id]);
+      applyRiverMapStation(s);
       s.durationEst = estimateDuration(s, null, null);
       sections.push(s);
       layer.push({ id: x.id, rm: x.rm, uuid: x.uuid, f: 1, r: s.river, s: s.section, c: s.country, ...(s.countries ? { cs: s.countries } : {}), t: 'river', g: s.grade, g0: s.gmin, g1: s.gmax, p: s.start, e: s.end, k: s.km, nr: 1, ...(x.ban ? { ban: 1 } : {}), ...(s.track ? { tr: 1 } : {}) });
@@ -1669,7 +1695,7 @@ async function writeRepeatRedirects(sections) {
     if (!s || from === to) continue;
     const oldPage = pagePath({ id: from, river });
     lines.push(`/t/${from}/ /t/${to}/ 301`);
-    if (oldPage !== s.page) for (const l of ['', '/ca', '/en', '/fr', '/it']) lines.push(`${l}${oldPage} ${l}${s.page} 301`);
+    if (oldPage !== s.page) for (const l of ['', '/ca', '/en', '/fr', '/it', '/pl']) lines.push(`${l}${oldPage} ${l}${s.page} 301`);
   }
   await writeIfChanged(path.join(OUT, 'repetidos.json'), Object.fromEntries([...REPEATS].filter(([f, v]) => byId.has(v.to) && f !== v.to).map(([f, v]) => [f, v.to])));
   // Si la ficha que queda era una fila repetida ya anunciada, el id que hereda no se anuncia como tramo nuevo.

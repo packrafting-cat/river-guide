@@ -1,0 +1,120 @@
+{
+  "id": "rm-229",
+  "river": "Sesia",
+  "section": "Gole (Scopetta - Balmuccia)",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Scopetta",
+  "takeOut": "Balmuccia",
+  "start": [
+    45.8051,
+    8.1247
+  ],
+  "end": [
+    45.8174,
+    8.1433
+  ],
+  "km": 2.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "white-water-south-alps",
+      "title": "White Water South Alps",
+      "river": true,
+      "note": "trata este río"
+    }
+  ],
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1803
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "5",
+    "good": "40",
+    "max": "70",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.05,
+        "gmin": 0.2,
+        "gmax": 0.55,
+        "max": 0.7
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "7bf27503-7b0b-44ce-b810-03e19fa6c636",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/7bf27503-7b0b-44ce-b810-03e19fa6c636"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=229",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/7bf27503-7b0b-44ce-b810-03e19fa6c636.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 2.3,
+    "matched": true
+  },
+  "page": "/rios/sesia/gole-scopetta-balmuccia-rm229/",
+  "rivermap": {
+    "id": 229,
+    "type": "section",
+    "spots": "(X)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 2.9,
-        "gmin": 3.3,
-        "gmax": 3.3,
+        "gmin": 3.1,
+        "gmax": 3.65,
         "max": 4
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Innsbruck-Reichenau",
         "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 2,9 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "c2f6bb23-390f-517f-a7f2-bd985a5df689",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/c2f6bb23-390f-517f-a7f2-bd985a5df689"
       }
     ]
   },

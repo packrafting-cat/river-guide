@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 1.6,
-        "gmin": 2,
-        "gmax": 2,
+        "gmin": 1.8,
+        "gmax": 2.25,
         "max": 2.5
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Le Golo à Omessa - Francardo2",
         "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
         "direct": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "d937ce95-2c28-46fb-bb07-cdf462fc813d",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/d937ce95-2c28-46fb-bb07-cdf462fc813d"
       }
     ]
   },

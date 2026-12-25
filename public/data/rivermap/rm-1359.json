@@ -1,0 +1,112 @@
+{
+  "id": "rm-1359",
+  "river": "Urula",
+  "section": "Tramo sin nombre",
+  "country": "Noruega",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    60.5445,
+    9.8309
+  ],
+  "end": [
+    60.554,
+    9.9276
+  ],
+  "km": 6.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1800
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "8",
+    "good": "15",
+    "max": "22",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 8,
+        "gmin": 11.5,
+        "gmax": 18.5,
+        "max": 22
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "f02aab02-43d7-5071-a9f5-95f936bb34ad",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/f02aab02-43d7-5071-a9f5-95f936bb34ad"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1359",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/f02aab02-43d7-5071-a9f5-95f936bb34ad.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 6.2,
+    "matched": true
+  },
+  "page": "/rios/urula/rm1359/",
+  "rivermap": {
+    "id": 1359,
+    "type": "section",
+    "spots": "(V,X)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

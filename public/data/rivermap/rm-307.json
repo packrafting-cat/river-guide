@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 9,
-        "gmin": 16,
-        "gmax": 16,
+        "gmin": 12.5,
+        "gmax": 23,
         "max": 30
       }
     ],
@@ -73,6 +73,16 @@
         "label": "La Dranse de Morzine à la Baume [Pont de Couvaloup]",
         "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
         "direct": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "15b3b20d-5c8e-3a17-bcd3-09973dd28764",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/15b3b20d-5c8e-3a17-bcd3-09973dd28764"
       }
     ]
   },

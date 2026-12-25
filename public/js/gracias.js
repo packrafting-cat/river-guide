@@ -20,7 +20,7 @@ export function firstOfRiver(p, index) {
 }
 
 const WAVE = (y, h) => `M0 ${y} ${Array.from({ length: 8 }, (_, i) => `q25 ${i % 2 ? h : -h} 50 0 t50 0`).join(' ')} V200 H0Z`;
-const SCENE = `<svg class="gx-scene" viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+export const SCENE = `<svg class="gx-scene" viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <defs><linearGradient id="gx-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d4f6c"/><stop offset="1" stop-color="#7fd1c7"/></linearGradient></defs>
   <rect width="400" height="190" fill="url(#gx-sky)"/><circle class="gx-sun" cx="312" cy="62" r="24" fill="#ffd65c"/>
   <path d="M0 122 58 66l34 30 50-58 62 70 44-36 60 50 48-32 44 34v66H0Z" fill="#155e63"/><path d="M0 138l70-34 76 30 80-38 74 36 100-30v90H0Z" fill="#1d7a72"/>
@@ -33,7 +33,7 @@ const SCENE = `<svg class="gx-scene" viewBox="0 0 400 190" preserveAspectRatio="
   </g></g>
   <path class="gx-w gx-w2" d="${WAVE(148, 8)}" fill="#1a8ea3"/><path class="gx-w gx-w3" d="${WAVE(166, 7)}" fill="#0f7189"/>
 </svg>`;
-const DROPS = `<div class="gx-drops" aria-hidden="true">${Array.from({ length: 22 }, (_, i) => `<i style="--x:${Math.round(Math.cos((i / 21) * Math.PI) * (90 + (i * 37) % 80))}px;--y:${-70 - (i * 53) % 90}px;--s:${8 + (i * 5) % 9}px;--d:${(i * 41) % 260}ms"></i>`).join('')}</div>`;
+export const DROPS = `<div class="gx-drops" aria-hidden="true">${Array.from({ length: 22 }, (_, i) => `<i style="--x:${Math.round(Math.cos((i / 21) * Math.PI) * (90 + (i * 37) % 80))}px;--y:${-70 - (i * 53) % 90}px;--s:${8 + (i * 5) % 9}px;--d:${(i * 41) % 260}ms"></i>`).join('')}</div>`;
 
 /** p: { name, status, kind, sid, gotas }; who: nombre de la cuenta; asks: hay preguntas sin responder. */
 export function celebrate(p, { who = '', index, asks = false } = {}) {

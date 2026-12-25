@@ -84,7 +84,7 @@
         "src": "Rivermap",
         "on": "q",
         "min": 10,
-        "gmin": 40,
+        "gmin": 25,
         "gmax": 40,
         "max": null
       }
@@ -102,6 +102,14 @@
         "name": "Hub'Eau / Vigicrues (Francia)",
         "url": "https://www.vigicrues.gouv.fr/station/X013001001",
         "label": "Estació d'Argentière-la-Bessee (Durance)"
+      },
+      {
+        "src": "rivermap",
+        "id": "0e1ba0be-6899-386d-8db3-120863fccda4",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/0e1ba0be-6899-386d-8db3-120863fccda4"
       }
     ]
   },

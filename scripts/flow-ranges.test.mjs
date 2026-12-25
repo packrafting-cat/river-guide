@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { flowRanges, unitOf } from './flow-ranges.mjs';
+import { readFile } from 'node:fs/promises';
+import { SHEET_SRC, citedBook, flowRanges, unitOf } from './flow-ranges.mjs';
+import { flowAlertList } from './gauges.mjs';
 
 const by = (r) => Object.fromEntries(r.ranges.map((x) => [x.src, [x.on, x.min, x.gmin, x.gmax, x.max]]));
 
@@ -15,7 +17,7 @@ test('RiverMap: vale la unidad de la hoja y, si falta, la de su extracto', () =>
   assert.equal(etive.units, 'cm');
   assert.deepEqual(by(flowRanges({ rivermap: ['100cm', '115-150cm', '160cm', ''] })).Rivermap, ['h', 1, 1.15, 1.5, 1.6]);
   assert.deepEqual(by(flowRanges({ rivermap: ['?', '0-150', '200', 'cm'] })).Rivermap, ['h', null, 0, 1.5, 2]);
-  assert.deepEqual(by(flowRanges({ rivermap: ['-50', '-25', '', 'cm'] })).Rivermap, ['h', -0.5, -0.25, -0.25, null], 'niveles bajo cero');
+  assert.deepEqual(by(flowRanges({ rivermap: ['-50', '-25', '', 'cm'] })).Rivermap, ['h', -0.5, -0.375, -0.25, null], 'niveles bajo cero');
   assert.deepEqual(by(flowRanges({ rivermap: ['30', '35-80', '0', 'cm'] })).Rivermap, ['h', 0.3, 0.35, 0.8, null], 'un máximo de 0 no es un máximo');
 });
 
@@ -40,4 +42,35 @@ test('los caudales normales siguen igual', () => {
   assert.deepEqual(by(flowRanges({ sheet: ['7', '100', '300', '30'] })), { 'Packrafting.cat': ['q', 7, null, null, 100] }, 'un ideal que no cuadra no tira lo demás');
   assert.deepEqual(by(flowRanges({ riverapp: ['0.45m', '0.8', '1.2'] })), { RiverApp: ['h', 0.45, 0.625, 1, 1.2] }, 'la unidad de una celda vale para las tres');
   assert.deepEqual(flowRanges({}).ranges, []);
+});
+
+test('el rango es del libro si la celda Medidor acaba citándolo', () => {
+  for (const t of ['Najerilla en Mansilla: desde 10 m³/s; bueno, 20 (Al sur del Pirineo, 2013)', 'x (Al sur del Pirineo)', 'x (Al sur del Pirineo, 2013, p. 203).']) assert.equal(citedBook(t), 'Al sur del Pirineo', t);
+  for (const t of ['', null, 'Al sur del Pirineo', '(Al sur del Pirineo, 2013) y nuestra experiencia', 'Sella en Pervis (1,20 m)', 'x (Otro libro, 2013)']) assert.equal(citedBook(t), null, String(t));
+});
+test('en el SAIH Ebro, el rango del libro vale para el medidor de su fila, igual en los avisos y en la ficha', async () => {
+  const s = (src) => ({ id: 'x', river: 'Ebro', kind: 'river', flow: { stations: [{ src: 'saih-ebro', id: 'A040', api: false }], ranges: [{ src, on: 'q', min: 15, gmin: null, gmax: null, max: null }] } });
+  assert.equal(flowAlertList([s('Al sur del Pirineo')]).length, 1);
+  assert.equal(flowAlertList([s('RiverApp')]).length, 0);
+  const js = await readFile(new URL('../public/js/flow-live.js', import.meta.url), 'utf8');
+  assert.deepEqual(js.match(/SHEET_SRC = \[(.*?)\]/)[1].split(', ').map((x) => x.slice(1, -1)), SHEET_SRC);
+});
+
+test('un ideal con niveles bajo cero conserva el signo', () => {
+  const r = (min, good) => flowRanges({ rivermap: [min, good, '', 'cm'] }).ranges[0];
+  assert.deepEqual([r('-35', '-20-0').gmin, r('-35', '-20-0').gmax], [-0.2, 0]);
+  assert.deepEqual([r('-90', '-80--60').gmin, r('-90', '-80--60').gmax], [-0.8, -0.6]);
+  assert.deepEqual([r('-30', '-10-20').gmin, r('-30', '-10-20').gmax], [-0.1, 0.2]);
+  assert.deepEqual([r('20', '40-80').gmin, r('20', '40-80').gmax], [0.4, 0.8]);
+});
+
+test('RiverMap con un solo valor medio: la zona ideal es la que enseña su web', () => {
+  const r = (rivermap, rmBand) => by(flowRanges({ rivermap, rmBand })).Rivermap;
+  assert.deepEqual(r(['6', '50', '200', 'm³/s']), ['q', 6, 28, 125, 200], 'Sarine: allí, 28–130, redondeado');
+  assert.deepEqual(r(['7', '20', '', 'm³/s'], ['', '40']), ['q', 7, 13.5, 40, null], 'Allier: manda el límite que da');
+  assert.deepEqual(r(['4', '6', '', 'm³/s'], [6, null]), ['q', 4, 6, 6, null], 'Aude: 6 ya es el inicio del ideal');
+  assert.deepEqual(r(['10', '40', '', 'm³/s']), ['q', 10, 25, 40, null], 'sin máximo no se inventa: por encima del valor medio, alto');
+  assert.deepEqual(r(['', '40', '', 'm³/s']), ['q', null, 40, 40, null]);
+  assert.deepEqual(r(['5', '12', '25', 'm³/s'], ['30', '']), ['q', 5, 8.5, 18.5, 25].map((v, i) => (i === 2 || i === 3 ? 12 : v)), 'un límite que no cuadra no tira el rango');
+  assert.deepEqual(r(['10', '20-70', '200', 'm³/s']), ['q', 10, 20, 70, 200], 'con intervalo, sin cambios');
 });

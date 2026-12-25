@@ -73,7 +73,39 @@
     "sheet": "Rutas",
     "row": 151
   },
-  "flow": null,
+  "flow": {
+    "gauge": "Najerilla en Mansilla: desde 10 m³/s; bueno, 20 (Al sur del Pirineo, 2013)",
+    "gaugeUrl": "https://www.saihebro.com/tiempo-real/estacion-aforos-A034-najerilla-mansilla",
+    "min": "10",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "Al sur del Pirineo",
+        "on": "q",
+        "min": 10,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ],
+    "station": {
+      "src": "saih-ebro",
+      "id": "A034",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "saih-ebro",
+        "id": "A034",
+        "api": false,
+        "name": "SAIH Ebro",
+        "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A034-najerilla-mansilla",
+        "label": "Najerilla en Mansilla: desde 10 m³/s; bueno, 20 (Al sur del Pirineo, 2013)"
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,

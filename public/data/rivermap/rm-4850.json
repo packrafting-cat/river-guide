@@ -1,0 +1,115 @@
+{
+  "id": "rm-4850",
+  "river": "Lugar Water",
+  "section": "Tramo sin nombre",
+  "country": "Reino Unido",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    55.4661,
+    -4.2255
+  ],
+  "end": [
+    55.499,
+    -4.3913
+  ],
+  "km": 19,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1742
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "70",
+    "good": "90",
+    "max": "160",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.7,
+        "gmin": 0.8,
+        "gmax": 1,
+        "max": 1.6
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "cd037375-e1dd-49b1-947a-b7dca42c2609",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/cd037375-e1dd-49b1-947a-b7dca42c2609"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=4850",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/cd037375-e1dd-49b1-947a-b7dca42c2609.H"
+  },
+  "countries": [
+    "Reino Unido",
+    "Escocia"
+  ],
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 19,
+    "matched": true
+  },
+  "page": "/rios/lugar-water/rm4850/",
+  "rivermap": {
+    "id": 4850,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 3.5,
+    "max": 4.5,
+    "text": "3,5–4,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -68,7 +68,34 @@
     "sheet": "Rutas",
     "row": 279
   },
-  "flow": null,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "20",
+    "good": "37",
+    "max": "60",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 20,
+        "gmin": 30,
+        "gmax": 45,
+        "max": 60
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "8fcd45e5-6954-423b-9d34-d91e318dad85",
+        "api": true,
+        "name": "Medidor de RiverMap (indirecto: lejos del tramo o en otro río)",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/8fcd45e5-6954-423b-9d34-d91e318dad85"
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOQ0oAzj-ln-VZxDpCzwnORWocN8aMG8ZT7dwWXE4xbK_iuFu8e-Bx8vYd1Q85YJ_VoSXZkQydNrJhkMmQ33Qv2yy7G45hiFhrzGujqVE_8sfdhq1BU",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOQ0oAzj-ln-VZxDpCzwnORWocN8aMG8ZT7dwWXE4xbK_iuFu8e-Bx8vYd1Q85YJ_VoSXZkQydNrJhkMmQ33Qv2yy7G45hiFhrzGujqVE_8sfdhq1BU",

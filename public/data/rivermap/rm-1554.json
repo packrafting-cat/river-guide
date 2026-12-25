@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 1.75,
-        "gmin": 2.1,
-        "gmax": 2.1,
+        "gmin": 1.925,
+        "gmax": 2.3,
         "max": 2.5
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Zwettl (Bahnbrücke)",
         "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 3,9 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "a1ca40f7-76ed-4b6b-9b19-b37f8071d36c",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/a1ca40f7-76ed-4b6b-9b19-b37f8071d36c"
       }
     ]
   },

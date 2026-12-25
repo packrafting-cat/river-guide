@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -101,7 +101,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/sele/ponte-oliveto-confluenza-tanagro-rm3178/">Ponte Oliveto - Confluenza Tanagro</a></td><td><a href="https://rivermap.org/hinweise.php?id=3178" target="_blank" rel="noopener" title="Rivermap · Ponte Oliveto - Confluenza Tanagro">↗</a></td></tr><tr><td><a href="/rios/sele/confluenza-tanagro-artificiale-rm5066/">Confluenza Tanagro - Artificiale</a></td><td><a href="https://rivermap.org/hinweise.php?id=5066" target="_blank" rel="noopener" title="Rivermap · Confluenza Tanagro - Artificiale">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://graph.rivermap.org/calibration/ed3abe3e-4677-4149-bbcf-29c002ba75bf" target="_blank" rel="noopener">ed3abe3e-4677-4149-bbcf-29c002ba75bf ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 1 tramo con medidor propio</small></li><li><a href="https://graph.rivermap.org/calibration/0c70820a-8981-43be-a944-e6000b7bfbbe" target="_blank" rel="noopener">0c70820a-8981-43be-a944-e6000b7bfbbe ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 1 tramo con medidor propio</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -110,7 +110,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Sele","map":[{"id":"rm-3178","n":"Ponte Oliveto - Confluenza Tanagro","p":"/rios/sele/ponte-oliveto-confluenza-tanagro-rm3178/","g":"III","c":"#2378c8","s":[40.6905,15.2506],"e":[40.6342,15.2326],"t":true,"k":8},{"id":"rm-5066","n":"Confluenza Tanagro - Artificiale","p":"/rios/sele/confluenza-tanagro-artificiale-rm5066/","g":"II","c":"#2f9e5b","s":[40.6342,15.2326],"e":[40.6248,15.1987],"t":true,"k":4.3}],"flow":[{"id":"rm-3178","kind":"river","grade":"III","flow":null,"links":{"rivermap":"https://rivermap.org/hinweise.php?id=3178"}},{"id":"rm-5066","kind":"river","grade":"II","flow":{"gauge":null,"gaugeUrl":null,"min":"40","good":"55","max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0.4,"gmin":0.55,"gmax":0.55,"max":null}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=5066"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Sele","map":[{"id":"rm-3178","n":"Ponte Oliveto - Confluenza Tanagro","p":"/rios/sele/ponte-oliveto-confluenza-tanagro-rm3178/","g":"III","c":"#2378c8","s":[40.6905,15.2506],"e":[40.6342,15.2326],"t":true,"k":8},{"id":"rm-5066","n":"Confluenza Tanagro - Artificiale","p":"/rios/sele/confluenza-tanagro-artificiale-rm5066/","g":"II","c":"#2f9e5b","s":[40.6342,15.2326],"e":[40.6248,15.1987],"t":true,"k":4.3}],"flow":[{"id":"rm-3178","kind":"river","grade":"III","flow":{"stations":[{"src":"rivermap","id":"ed3abe3e-4677-4149-bbcf-29c002ba75bf","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/ed3abe3e-4677-4149-bbcf-29c002ba75bf"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=3178"}},{"id":"rm-5066","kind":"river","grade":"II","flow":{"gauge":null,"gaugeUrl":null,"min":"40","good":"55","max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0.4,"gmin":0.475,"gmax":0.75,"max":null}],"stations":[{"src":"rivermap","id":"0c70820a-8981-43be-a944-e6000b7bfbbe","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/0c70820a-8981-43be-a944-e6000b7bfbbe"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=5066"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -120,6 +120,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 2,
-        "gmin": 8,
-        "gmax": 8,
+        "gmin": 5,
+        "gmax": 11,
         "max": 14
       }
     ],
@@ -73,6 +73,16 @@
         "label": "La Bienne à Morez",
         "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 4,4 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "2fe31ef5-5f25-3e5b-80ae-8606c096b403",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/2fe31ef5-5f25-3e5b-80ae-8606c096b403"
       }
     ]
   },

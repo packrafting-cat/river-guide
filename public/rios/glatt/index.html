@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -101,7 +101,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/glatt/oberglatt-oberburen-rm89/">Oberglatt - Oberbüren</a></td><td><a href="https://rivermap.org/hinweise.php?id=89" target="_blank" rel="noopener" title="Rivermap · Oberglatt - Oberbüren">↗</a></td></tr><tr><td><a href="/rios/glatt/glattfelden-rhein-rm4931/">Glattfelden - Rhein</a></td><td><a href="https://rivermap.org/hinweise.php?id=4931" target="_blank" rel="noopener" title="Rivermap · Glattfelden - Rhein">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://graph.rivermap.org/calibration/fd66bc68-16d3-573d-9682-0ce9ddd71e34" target="_blank" rel="noopener">fd66bc68-16d3-573d-9682-0ce9ddd71e34 ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 1 tramo con medidor propio</small></li><li><a href="https://graph.rivermap.org/calibration/f0892012-eead-5b46-a4d1-241e8cc3dde8" target="_blank" rel="noopener">f0892012-eead-5b46-a4d1-241e8cc3dde8 ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 1 tramo con medidor propio</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -110,7 +110,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Glatt","map":[{"id":"rm-89","n":"Oberglatt - Oberbüren","p":"/rios/glatt/oberglatt-oberburen-rm89/","g":"I","c":"#2f9e5b","s":[47.411,9.2162],"e":[47.4454,9.1529],"t":true,"k":11},{"id":"rm-4931","n":"Glattfelden - Rhein","p":"/rios/glatt/glattfelden-rhein-rm4931/","g":"II","c":"#2f9e5b","s":[47.5507,8.5066],"e":[47.5738,8.4706],"t":true,"k":3.9}],"flow":[{"id":"rm-89","kind":"river","grade":"I","flow":{"gauge":null,"gaugeUrl":null,"min":"6","good":"12","max":null,"units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":6,"gmin":12,"gmax":12,"max":null}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=89"}},{"id":"rm-4931","kind":"river","grade":"II","flow":{"gauge":null,"gaugeUrl":null,"min":"10","good":null,"max":null,"units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":10,"gmin":15,"gmax":25,"max":null}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=4931"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Glatt","map":[{"id":"rm-89","n":"Oberglatt - Oberbüren","p":"/rios/glatt/oberglatt-oberburen-rm89/","g":"I","c":"#2f9e5b","s":[47.411,9.2162],"e":[47.4454,9.1529],"t":true,"k":11},{"id":"rm-4931","n":"Glattfelden - Rhein","p":"/rios/glatt/glattfelden-rhein-rm4931/","g":"II","c":"#2f9e5b","s":[47.5507,8.5066],"e":[47.5738,8.4706],"t":true,"k":3.9}],"flow":[{"id":"rm-89","kind":"river","grade":"I","flow":{"gauge":null,"gaugeUrl":null,"min":"6","good":"12","max":null,"units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":6,"gmin":9,"gmax":12,"max":null}],"stations":[{"src":"rivermap","id":"fd66bc68-16d3-573d-9682-0ce9ddd71e34","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/fd66bc68-16d3-573d-9682-0ce9ddd71e34"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=89"}},{"id":"rm-4931","kind":"river","grade":"II","flow":{"gauge":null,"gaugeUrl":null,"min":"10","good":null,"max":null,"units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":10,"gmin":15,"gmax":25,"max":null}],"stations":[{"src":"rivermap","id":"f0892012-eead-5b46-a4d1-241e8cc3dde8","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/f0892012-eead-5b46-a4d1-241e8cc3dde8"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=4931"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -120,6 +120,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

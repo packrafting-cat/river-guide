@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Guía","item":"https://kayak-whitewater-river-guide.packrafting.cat/guia/"},{"@type":"ListItem","position":2,"name":"México","item":"https://kayak-whitewater-river-guide.packrafting.cat/paises/mexico/"},{"@type":"ListItem","position":3,"name":"Chiapas","item":"https://kayak-whitewater-river-guide.packrafting.cat/paises/mexico/chiapas/"},{"@type":"ListItem","position":4,"name":"Pichucalco","item":"https://kayak-whitewater-river-guide.packrafting.cat/rios/pichucalco/"},{"@type":"ListItem","position":5,"name":"Balneario Río Blanco – Puente Pichucalco","item":"https://kayak-whitewater-river-guide.packrafting.cat/rios/pichucalco/balneario-rio-blanco-puente-pichucalco/"}]}</script>
 </head>
@@ -67,7 +67,7 @@
       <nav class="tr-crumbs" aria-label="Migas de pan"><a href="/guia/">Guía</a><span>›</span><a href="/paises/mexico/">México</a><span>›</span><a href="/paises/mexico/chiapas/">Chiapas</a><span>›</span><a href="/rios/pichucalco/">Pichucalco</a><span>›</span><b>Balneario Río Blanco – Puente Pichucalco</b></nav>
       <header class="tr-head">
         <div>
-          <h1>Pichucalco <span>· Balneario Río Blanco – Puente Pichucalco</span> <small class="route-kind">Río</small></h1>
+          <h1><a class="tr-river" href="/rios/pichucalco/">Pichucalco</a> <span class="tr-name">Balneario Río Blanco – Puente Pichucalco</span> <small class="route-kind">Río</small></h1>
           <p class="tr-place"><a href="/paises/mexico/" title="Rutas de packraft y kayak en México">México</a><span class="sep">›</span><a href="/paises/mexico/chiapas/" title="Rutas de packraft y kayak en Chiapas">Chiapas</a></p>
         </div>
         <div class="tr-actions">
@@ -77,9 +77,10 @@
           <a class="btn" href="#compartir">Compartir</a>
         </div>
         <div data-flow-status></div>
+        <dl class="tr-key"><div><dt>Dificultad</dt><dd><span class="grade gr-3">II-III</span></dd></div><div><dt>Distancia</dt><dd><span data-km="14">14 km</span></dd></div><div><dt>Duración</dt><dd>≈ 2,5–3,5 h <small class="est" title="Estimación automática del tiempo en el agua (sin lanzadera) a partir de distancia y dificultad. Depende mucho del caudal y del grupo.">estimada</small></dd></div></dl>
+        <div id="cm-bar-slot"></div>
       </header>
       
-      <div id="cm-bar-slot"></div>
       
       
       <p class="warn nr-warn">🧭 <b>Tramo de guía, aún no lo hemos bajado.</b> Los datos vienen de otras fuentes y no los hemos comprobado en el río: tómalos como orientativos.</p>
@@ -88,7 +89,7 @@
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
-            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade gr-3">II-III</span></dd></div><div><dt>Distancia</dt><dd><span data-km="14">14 km</span></dd></div><div><dt>Duración</dt><dd>≈ 2,5–3,5 h <small class="est" title="Estimación automática del tiempo en el agua (sin lanzadera) a partir de distancia y dificultad. Depende mucho del caudal y del grupo.">estimada</small></dd></div><div><dt>Cuenca</dt><dd><a class="basin-page" href="/cuencas/grijalva-usumacinta/" title="Todos los tramos de la cuenca">Grijalva-Usumacinta</a></dd></div><div><dt>Descensos</dt><dd><a href="#descensos">0</a></dd></div></dl>
+            <dl class="facts tr-facts"><div><dt>Cuenca</dt><dd><a class="basin-page" href="/cuencas/grijalva-usumacinta/" title="Todos los tramos de la cuenca">Grijalva-Usumacinta</a></dd></div><div><dt>Descensos</dt><dd><a href="#descensos">0</a></dd></div></dl>
             
           </section>
           <section id="puntos" class="tr-block"><h2>Rápidos, peligros y waypoints</h2>
@@ -181,6 +182,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>
@@ -208,7 +210,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=37"></script>
+  <script type="module" src="/js/tramo.js?v=40"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=3"></script>
 </body>

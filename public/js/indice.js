@@ -3,7 +3,6 @@
 // en el navegador. Son más de 2.000 fichas: se pintan primero las que se ven y el resto por tandas, en los ratos libres.
 import { countryList, countRivers, regionCountries, riverSlugOf } from './places.js';
 import { gradeClass } from './config.js';
-import { getSettings } from './settings.js';
 const favSet = () => { try { return new Set(JSON.parse(localStorage.getItem('rg-favs')) || []); } catch { return new Set(); } };
 const norm = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -240,7 +239,7 @@ function showCount(n, f) {
   if (out) out.textContent = f.any ? `${big(n)} de ${total}` : total;
   if (!empty) return;
   empty.hidden = n > 0;
-  empty.textContent = f.fav && !n ? 'Todavía no tienes favoritos: pulsa «☆ Favorito» en la ficha de un tramo para guardarlo aquí (se guardan en este navegador).' : emptyText;
+  empty.textContent = f.fav && !n ? 'Todavía no tienes favoritos: pulsa «☆ Favorito» en la ficha de un tramo para guardarlo aquí.' : emptyText;
 }
 // Favoritos (★ en la tarjeta) y datos de la comunidad (valoración media y votos) para ordenar.
 let community = null;
@@ -352,7 +351,7 @@ const addImported = () => (importing ||= Promise.all([
 if (managed && srcSel && paisSel) {
   const count = () => { total = isRivers ? `${big(countRivers(rows.map((el) => el.dataset.r)))} ríos` : `${big(rows.length)} tramos`; };
   const show = async () => { if (srcSel.value !== 'guia') await addImported(); count(); render(); };
-  const want = params.get('fuente') ?? (getSettings().rivermap ? '' : 'guia');
+  const want = params.get('fuente') ?? '';
   if ([...srcSel.options].some((o) => o.value === want)) srcSel.value = want;
   fillCountries();
   srcSel.addEventListener('change', show);
@@ -494,7 +493,7 @@ async function showRecentRivers() {
   if (!listBox || !isRivers || !/^\/(?:[a-z]{2}\/)?rios\/?$/.test(location.pathname)) return;
   const full = params.get('ultimos') === '1';
   const base = location.pathname.endsWith('/') ? location.pathname : location.pathname + '/';
-  const locale = { es: 'es-ES', en: 'en-GB', ca: 'ca-ES', fr: 'fr-FR', it: 'it-IT' };
+  const locale = { es: 'es-ES', en: 'en-GB', ca: 'ca-ES', fr: 'fr-FR', it: 'it-IT', pl: 'pl-PL' };
   const lang = document.documentElement.lang.split('-')[0];
   const translations = {
     es: ['Últimos ríos añadidos', 'Ver todos los ríos', 'Ver todos los ríos añadidos', 'Cargando novedades…', 'No se han podido consultar los últimos ríos.', 'No hay altas de ríos registradas todavía.', 'Nuevo río'],
@@ -502,6 +501,7 @@ async function showRecentRivers() {
     ca: ['Últims rius afegits', 'Veure tots els rius', 'Veure tots els rius afegits', 'Carregant novetats…', 'No s’han pogut consultar els últims rius.', 'Encara no hi ha altes de rius registrades.', 'Nou riu'],
     fr: ['Dernières rivières ajoutées', 'Voir toutes les rivières', 'Voir toutes les rivières ajoutées', 'Chargement…', 'Impossible de charger les dernières rivières.', 'Aucune nouvelle rivière enregistrée.', 'Nouvelle rivière'],
     it: ['Ultimi fiumi aggiunti', 'Vedi tutti i fiumi', 'Vedi tutti i fiumi aggiunti', 'Caricamento…', 'Impossibile caricare gli ultimi fiumi.', 'Nessun nuovo fiume registrato.', 'Nuovo fiume'],
+    pl: ['Ostatnio dodane rzeki', 'Zobacz wszystkie rzeki', 'Zobacz wszystkie dodane rzeki', 'Wczytywanie…', 'Nie udało się wczytać ostatnio dodanych rzek.', 'Nie ma jeszcze zapisanych nowych rzek.', 'Nowa rzeka'],
   };
   const labels = translations[lang] || translations.es;
   const section = $('#idx-recent');

@@ -74,12 +74,30 @@
     "good": "24-95",
     "max": "150",
     "units": null,
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 4,
+        "gmin": 24,
+        "gmax": 95,
+        "max": 150
+      }
+    ],
     "station": {
       "src": "hubeau",
       "id": "U214201001",
       "api": true
     },
     "stations": [
+      {
+        "src": "rivermap",
+        "id": "07aa3fb8-4a39-58ad-bf4e-acddaca0602a",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/07aa3fb8-4a39-58ad-bf4e-acddaca0602a"
+      },
       {
         "src": "hubeau",
         "id": "U214201001",
@@ -88,7 +106,8 @@
         "url": "https://www.hydro.eaufrance.fr/stationhydro/U214201001/fiche",
         "label": null
       }
-    ]
+    ],
+    "rangeGauge": "rivermap"
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPHhwYT3PwjHptbmHWhVy3134VUb8nJGXjYsoK6j8u10oEcWQx96-fCOqUpd8kBMp3ynax1tgoW0JvgL8oejBkRsWPdxRNrbwr0Ta6PzVJ2_ZLhTyV_",

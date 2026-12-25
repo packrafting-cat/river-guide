@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 4,
-        "gmin": 10,
-        "gmax": 10,
+        "gmin": 7,
+        "gmax": 12.5,
         "max": 15
       }
     ],
@@ -73,6 +73,16 @@
         "label": "La Dordogne à Saint-Sauves-d'Auvergne",
         "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
         "direct": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "0a2dc1d5-9e23-39d1-9e14-fa09b2e55201",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/0a2dc1d5-9e23-39d1-9e14-fa09b2e55201"
       }
     ]
   },

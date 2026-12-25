@@ -48,6 +48,8 @@
 .country-rm + ul { border-top: 1px solid var(--line); }
 .hero-guide .lead a { color: inherit; }
 .stats dd small { display: block; font-size: 12px; font-weight: 500; color: #c9d9e1; }
+.stats-error { margin: 10px 0 0; font-size: 14px; }
+.stats-error button { min-height: 44px; padding: 0 6px; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
 .rm-credit { margin-top: 14px; font-size: 13px; color: var(--muted); }
 .country ul { list-style: none; margin: 0; padding: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
 .country li a { display: inline-block; font-size: 13px; padding: 5px 10px; border-radius: 999px; background: var(--bg); color: var(--ink); text-decoration: none; }
@@ -86,12 +88,18 @@
 
 /* Índices de ríos y tramos */
 .hero-guide { position: relative; }
-.hero-index { padding: 44px 0 28px; }
+.hero-index { padding: 20px 0; }
+/* También en ordenador: el título no compite con el contenido, y los filtros quedan a la vista. */
+.hero-index .eyebrow:not(:has(a)) { display: none; } /* repite el nombre de la barra de arriba; si es un enlace, se queda */
+.hero-index h1 { font-size: 34px; line-height: 1.15; margin: 0 0 6px; }
+.hero-index .eyebrow:has(a) + h1 { margin-top: 4px; }
+.hero-index .lead { font-size: 15px; line-height: 1.45; }
+.hero-index.hero-pic .lead { max-width: 760px; }
+.hero-index .idx-search, .hero-index .cta { margin-top: 14px; }
 /* En el móvil, cabecera baja: el contenido es lo primero. La portada /guia/ no cambia (no es .hero-index). */
 @media (max-width: 720px) {
   .hero-index { padding: 14px 0; }
   .hero-index .eyebrow { font-size: 11px; line-height: 22px; padding-right: 100px; } /* sitio para «Ocultar» */
-  .hero-index .eyebrow:not(:has(a)) { display: none; } /* repite el nombre de la barra de arriba; si es un enlace, se queda */
   .hero-index h1 { font-size: 26px; line-height: 1.2; margin: 0 0 4px; letter-spacing: -.01em; }
   .hero-index .eyebrow:not(:has(a)) + h1, .hero-index .wrap > h1:first-child { padding-right: 100px; }
   .hero-index .eyebrow:has(a) + h1 { margin-top: 6px; }

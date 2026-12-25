@@ -1,0 +1,112 @@
+{
+  "id": "rm-1314",
+  "river": "Oriège",
+  "section": "Forges d'Orlu - Orgeix (Lac de Campauleil)",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    42.6865,
+    1.9174
+  ],
+  "end": [
+    42.71,
+    1.8567
+  ],
+  "km": 6.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1755
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "100",
+    "good": null,
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "85426976-0e71-4334-b42a-18e0e7dbc181",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/85426976-0e71-4334-b42a-18e0e7dbc181"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1314",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/85426976-0e71-4334-b42a-18e0e7dbc181.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 6.3,
+    "matched": true
+  },
+  "page": "/rios/oriege/forges-d-orlu-orgeix-lac-de-campauleil-rm1314/",
+  "rivermap": {
+    "id": 1314,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

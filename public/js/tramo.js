@@ -5,12 +5,14 @@ import { openGallery, tramoPhotos } from './gallery.js?v=2';
 import { flowArrows } from './flow-arrows.js?v=2';
 import { drawTrack, hasLandPart, loopToggleHtml, setLoopToggle } from './track-draw.js?v=3';
 import { CONFIG, colorFor } from './config.js';
+import { baseLayer, mainLayers } from './fondos.js';
 import { getSettings, toTemp, fmtDist } from './settings.js?v=3';
-import { mountDescents } from './descensos.js?v=6';
+import { mountDescents } from './descensos.js?v=7';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
 import { riverProfile, gradeBucket } from './profile-clean.js?v=2';
 import { hit } from './hit.js?v=2';
-import { mountFlow, mountFlowStatus } from './flow-live.js?v=14';
+import { mountTramoPhotos } from './tramo-fotos.js?v=2';
+import { mountFlow, mountFlowStatus } from './flow-live.js?v=19';
 
 const data = JSON.parse(document.getElementById('tramo-data')?.textContent || '{}');
 hit(data.id, 'ficha');
@@ -35,23 +37,16 @@ let showVariantOnMap = null;
 // «Este tramo» y, opcionales, los puntos de inicio y los trazados de los demás tramos.
 const el = document.getElementById('tr-map');
 if (el && window.L && data.start) {
-  const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
-    maxZoom: 17, attribution: '&copy; OpenStreetMap, SRTM | <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)',
-  });
-  const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-  });
-  const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-    maxZoom: 19, attribution: 'Imágenes &copy; Esri',
-  });
-  const base = ({ topo, osm, sat })[getSettings().base] || topo;
+  const mains = mainLayers(L), baseId = getSettings().base;
+  const base = mains.byId[baseId] || baseLayer(L, baseId);
   const map = L.map(el, { layers: [base], scrollWheelZoom: false, preferCanvas: true });
   L.control.scale({ imperial: getSettings().units?.dist === 'mi', metric: getSettings().units?.dist !== 'mi', position: 'bottomleft' }).addTo(map);
   const own = L.layerGroup().addTo(map);
   const others = L.layerGroup();
   const otherTracks = L.layerGroup();
-  L.control.layers({ 'Topográfico': topo, 'Callejero (OSM)': osm, 'Satélite': sat },
+  L.control.layers(mains.named,
     { 'Este tramo': own, 'Puntos de inicio (otros tramos)': others, 'Trazados (otros tramos)': otherTracks }, { position: 'topright' }).addTo(map);
+  if (!mains.byId[baseId]) map.on('baselayerchange', () => map.removeLayer(base)); // venía de un mapa del desplegable del mapa general
 
   const pts = [data.start];
   let straightArrow = null;
@@ -330,7 +325,7 @@ async function gradientContext(box, grad, top) {
     <p class="note">${cg ? '<span>Punto naranja: este tramo. Caja: la mitad central de los tramos de su clase en la guía; línea: del 10 % al 90 %. Pendiente media en m/km.</span>' : '<span>Pendiente media en m/km.</span>'}
     ${ref?.grad ? ` <span>RiverApp: ${fmt(ref.grad, 1)} m/km de media${ref.top ? ` y ${fmt(ref.top, 1)} m/km de máxima` : ''}.</span>` : ''}
     <span>La pendiente orienta pero no lo decide todo: con mucho caudal (como el Colorado en el Grand Canyon) hay rápidos de clase III-IV con menos de 2 m/km, y un río suave puede tener un solo paso difícil.</span>
-    <a href="${(location.pathname.match(/^\/(en|ca|fr|it)\//)?.[0] || '/')}fuentes/#pendiente-y-dificultad">Cómo lo calculamos y fuentes →</a></p>`;
+    <a href="${(location.pathname.match(/^\/(en|ca|fr|it|pl)\//)?.[0] || '/')}fuentes/#pendiente-y-dificultad">Cómo lo calculamos y fuentes →</a></p>`;
   box.appendChild(div);
 }
 
@@ -667,6 +662,46 @@ if ($('#meteo')) showWeather(data.start && getSettings().weather === 'windy' ? '
   if (SET.units.dist === 'mi') document.querySelectorAll('[data-km]').forEach((el) => { el.textContent = fmtDist(Number(el.dataset.km)); });
 }
 
+// Parte visible (24/12/2026): nombre, caudal, dificultad, km y duración, un botón principal y «Más». Las fichas HTML
+// generadas con la plantilla anterior se ordenan aquí; las nuevas ya llegan así (scripts/section-pages.mjs).
+const head = $('.tr-head');
+if (head) {
+  const h1 = head.querySelector('h1'), old = h1?.querySelector(':scope > span:not(.tr-name)');
+  if (old) {
+    const river = document.createElement('a');
+    river.className = 'tr-river'; river.textContent = h1.firstChild.textContent.trim();
+    river.href = document.querySelector('.tr-crumbs a:last-of-type')?.getAttribute('href') || '/rios/';
+    h1.firstChild.replaceWith(river, ' ');
+    old.className = 'tr-name'; old.textContent = old.textContent.replace(/^\s*·\s*/, '');
+  }
+  if (!head.querySelector('.tr-key')) {
+    const rows = [...document.querySelectorAll('#informacion .tr-facts > div')];
+    const key = [/^dif/i, /^dist/i, /^dur/i].map((re) => rows.find((x) => re.test(x.querySelector('dt')?.textContent.trim()))).filter(Boolean);
+    if (key.length) { const dl = document.createElement('dl'); dl.className = 'tr-key'; dl.append(...key); head.append(dl); }
+  }
+  const slot = document.getElementById('cm-bar-slot');
+  if (slot && !head.contains(slot)) head.append(slot);
+}
+// Índice de apartados: los cuatro que más se usan y el resto en «Más».
+{
+  const nav = $('.tr-jump');
+  const a = (h) => nav?.querySelector(`a[href="${h}"]`);
+  const first = nav ? [a('#informacion'), a('#peligros') || a('#puntos'), a('#caudal') || a('#perfil'), a('#galeria') || a('#descensos')].filter(Boolean) : [];
+  const rest = nav ? [...nav.querySelectorAll('a')].filter((x) => !first.includes(x)) : [];
+  if (rest.length > 1) {
+    const points = first.find((x) => x.hash === '#puntos' && /\(\d+\)/.test(x.textContent));
+    if (points) points.textContent = 'Rápidos';
+    const more = document.createElement('details'), box = document.createElement('div');
+    more.className = 'tr-more'; more.innerHTML = '<summary>Más</summary>';
+    box.append(...rest); more.append(box); nav.replaceChildren(...first, more); nav.classList.add('is-short');
+    // Pantalla estrecha o nombres largos: los que no caben pasan a «Más».
+    while (first.length > 1 && nav.scrollWidth > nav.clientWidth) box.prepend(first.pop());
+    const close = (e) => { if (!more.contains(e.target) || e.target.closest('a')) more.open = false; };
+    document.addEventListener('click', close);
+    more.addEventListener('keydown', (e) => { if (e.key === 'Escape' && more.open) { more.open = false; more.firstChild.focus(); } });
+  }
+}
+
 // Comunidad: favoritos, seguir, corrección, votos, valoraciones y apoyo.
 {
   const bar = document.getElementById('cm-bar-slot');
@@ -674,7 +709,20 @@ if ($('#meteo')) showWeather(data.start && getSettings().weather === 'windy' ? '
   const sup = document.getElementById('cm-support-slot');
   if (data.id && (bar || slot)) {
     const d = { ...data, river: data.river || '', section: data.section || '' };
-    if (bar) bar.outerHTML = communityBar(d);
+    if (bar) {
+      bar.outerHTML = communityBar(d, { compact: true });
+      const row = $('.cm-bar'), more = row.querySelector('.cm-more'), acts = $('.tr-actions');
+      const panel = more.querySelector('div'), danger = row.querySelector('[data-danger]');
+      row.classList.add('tr-bar');
+      panel.prepend(row.querySelector('[data-go]'), row.querySelector('[data-follow]'));
+      if (acts) {
+        const map = acts.querySelector('[data-to-map]'), share = acts.querySelector('a[href="#compartir"]');
+        if (map) row.prepend(map);
+        if (share) { share.className = 'cm-btn'; panel.append(share); }
+        danger.before(...acts.children); // galería y artículo
+        acts.remove();
+      }
+    }
     if (slot) slot.outerHTML = communityBlock(d, { heading: 'h2' }).replace('class="block cm-block"', 'class="tr-block cm-block"');
     if (sup) sup.outerHTML = supportBlock({ heading: 'h2' }).replace('class="block cm-support"', 'class="tr-block cm-support"');
     bindCommunity(document, d);
@@ -683,6 +731,8 @@ if ($('#meteo')) showWeather(data.start && getSettings().weather === 'windy' ? '
 
 // Descensos de la comunidad y formulario «Añadir un descenso».
 mountDescents(data);
+// Fotos subidas por los socios.
+mountTramoPhotos(data);
 
 // Caudal en tiempo real (backlog 72).
 if (data.flow) mountFlow(document.querySelector('[data-flow-live]'), data);

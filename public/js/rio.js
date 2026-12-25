@@ -1,7 +1,8 @@
 // Página de un río (/rios/<río>/, backlog 99), y también de país, región y cuenca (56): mapa con todos los tramos coloreados por clase y
 // estado del caudal ahora de cada tramo (se monta al llegar a la vista, las estaciones se piden una vez).
 import './incrustado.js'; // mapas de Google: se cargan al pulsar
-import { mountFlowStatus } from './flow-live.js?v=14';
+import { mainLayers } from './fondos.js';
+import { mountFlowStatus } from './flow-live.js?v=19';
 
 const data = JSON.parse(document.getElementById('rio-data')?.textContent || '{}');
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -10,17 +11,9 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const el = document.getElementById('rio-map');
 const secs = (data.map || []).filter((s) => s.s);
 if (el && window.L && secs.length) {
-  const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
-    maxZoom: 17, attribution: '&copy; OpenStreetMap, SRTM | <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)',
-  });
-  const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-  });
-  const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-    maxZoom: 19, attribution: 'Imágenes &copy; Esri',
-  });
-  const map = L.map(el, { layers: [topo], scrollWheelZoom: false });
-  L.control.layers({ 'Topográfico': topo, 'Callejero (OSM)': osm, 'Satélite': sat }, null, { position: 'topright' }).addTo(map);
+  const mains = mainLayers(L);
+  const map = L.map(el, { layers: [mains.byId.topo], scrollWheelZoom: false });
+  L.control.layers(mains.named, null, { position: 'topright' }).addTo(map);
   map.on('focus click', () => map.scrollWheelZoom.enable());
   map.on('blur mouseout', () => map.scrollWheelZoom.disable());
   const bounds = L.latLngBounds([]);

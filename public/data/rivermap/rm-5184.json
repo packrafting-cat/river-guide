@@ -1,0 +1,112 @@
+{
+  "id": "rm-5184",
+  "river": "Nasiczniański Potok",
+  "section": "Kaskady Nasiczańkie",
+  "country": "Polonia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    49.1729,
+    22.5976
+  ],
+  "end": [
+    49.2021,
+    22.6223
+  ],
+  "km": 4.4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1741
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "200",
+    "good": "210",
+    "max": "220",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 2,
+        "gmin": 2.05,
+        "gmax": 2.15,
+        "max": 2.2
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "b643ce6b-b734-3d57-b2c9-0d2e9523c055",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/b643ce6b-b734-3d57-b2c9-0d2e9523c055"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=5184",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/b643ce6b-b734-3d57-b2c9-0d2e9523c055.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4.4,
+    "matched": true
+  },
+  "page": "/rios/nasicznianski-potok/kaskady-nasiczankie-rm5184/",
+  "rivermap": {
+    "id": 5184,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

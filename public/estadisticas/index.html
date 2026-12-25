@@ -62,13 +62,17 @@
       <h1>Estadísticas</h1>
       <p class="lead">Los km que hemos remado de verdad y los descensos que hemos hecho, año a año. Solo cuentan los descensos: los ríos que visitamos sin bajarlos no suman.</p>
       <nav class="me-tabs" aria-label="Calendario y estadísticas"><a href="/calendario/?vista=descensos">📅 Calendario</a><a href="/estadisticas/" aria-current="page">📊 Estadísticas</a><a href="/estadisticas/globales/">🌍 Estadísticas globales</a><a href="/podios/">🏅 Podios</a></nav>
-      <dl class="stats stats5" id="st-head">
-        <div><dt>Km remados</dt><dd data-k="km">–</dd></div>
-        <div><dt>Descensos</dt><dd data-k="n">–</dd></div>
-        <div><dt>Días remados</dt><dd data-k="days">–</dd></div>
-        <div><dt>Ríos</dt><dd data-k="rivers">–</dd></div>
-        <div><dt>Países</dt><dd data-k="countries">–</dd></div>
+      <dl class="stats stats5" id="st-head" aria-busy="true">
+        <div><dt>Km remados</dt><dd data-k="km"><span class="sk" aria-hidden="true">0.000</span></dd></div>
+        <div><dt>Descensos</dt><dd data-k="n"><span class="sk" aria-hidden="true">000</span></dd></div>
+        <div><dt>Días remados</dt><dd data-k="days"><span class="sk" aria-hidden="true">000</span></dd></div>
+        <div><dt>Ríos</dt><dd data-k="rivers"><span class="sk" aria-hidden="true">000</span></dd></div>
+        <div><dt>Países</dt><dd data-k="countries"><span class="sk" aria-hidden="true">00</span></dd></div>
       </dl>
+      <script>(() => { // Con filtros en la dirección, las cifras escritas no valen: silueta hasta que lleguen las buenas.
+        const p = new URLSearchParams(location.search); p.delete('vista'); if (![...p].length) return;
+        document.querySelectorAll('.stats5 dd span, #cal-title span').forEach((e) => { e.className = 'sk'; e.setAttribute('aria-hidden', 'true'); }); document.querySelector('.stats5').setAttribute('aria-busy', 'true');
+      })();</script>
     </div>
   </section>
   <main class="wrap idx st">
@@ -88,6 +92,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

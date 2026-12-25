@@ -87,12 +87,30 @@
     "good": "18-25",
     "max": "30",
     "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 15,
+        "gmin": 18,
+        "gmax": 25,
+        "max": 30
+      }
+    ],
     "station": {
       "src": "hubeau",
       "id": "V500403001",
       "api": true
     },
     "stations": [
+      {
+        "src": "rivermap",
+        "id": "0424f985-c854-51d6-9a20-2e8bd7556dab",
+        "api": true,
+        "name": "Medidor de RiverMap (indirecto: lejos del tramo o en otro río)",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/0424f985-c854-51d6-9a20-2e8bd7556dab"
+      },
       {
         "src": "hubeau",
         "id": "V500403001",
@@ -101,7 +119,8 @@
         "url": "https://www.hydro.eaufrance.fr/stationhydro/V500403001/fiche",
         "label": null
       }
-    ]
+    ],
+    "rangeGauge": "rivermap"
   },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPA3eJ8xmSDdTsRT66b6GbL1i750fqVia_3QtsPubpeYf_Oq1Mwkt7OghAAbM59REHjmyGUx7CDMqfMAnie9amz7eEHzQuuIqWWq8HTrbLVsUBU8KIC",

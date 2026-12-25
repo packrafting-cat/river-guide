@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 8,
-        "gmin": 21.5,
-        "gmax": 21.5,
+        "gmin": 14.75,
+        "gmax": 28.25,
         "max": 35
       }
     ],
@@ -73,6 +73,16 @@
         "label": "La Saine à Syam",
         "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 1,7 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "7416000d-640a-4542-b196-0c8cddad09bd",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/7416000d-640a-4542-b196-0c8cddad09bd"
       }
     ]
   },

@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 0.63,
-        "gmin": 0.8,
-        "gmax": 0.8,
+        "gmin": 0.715,
+        "gmax": 0.9,
         "max": 1
       }
     ],
@@ -73,6 +73,16 @@
         "label": "La Dourbie à Dourbies [Le Mazet]",
         "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
         "direct": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "71e660cb-a688-4f37-b30b-6b2b27698a68",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/71e660cb-a688-4f37-b30b-6b2b27698a68"
       }
     ]
   },

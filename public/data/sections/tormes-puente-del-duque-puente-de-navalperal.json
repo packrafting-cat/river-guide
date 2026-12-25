@@ -75,7 +75,10 @@
   "videos": null,
   "links": {},
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 11.72,
+    "matched": true
+  },
   "page": "/rios/tormes/puente-del-duque-puente-de-navalperal/",
   "engagement": null,
   "split": null,

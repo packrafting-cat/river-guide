@@ -58,7 +58,7 @@
         "src": "Rivermap",
         "on": "h",
         "min": 1,
-        "gmin": 1.7,
+        "gmin": 1.35,
         "gmax": 1.7,
         "max": null
       }
@@ -73,6 +73,16 @@
         "label": "Scharnitz (Weidach)",
         "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
         "direct": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "64168a89-755a-5ff2-866e-6c58e3fab1d7",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/64168a89-755a-5ff2-866e-6c58e3fab1d7"
       }
     ]
   },

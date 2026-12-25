@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -101,7 +101,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/toulourenc/st-leger-du-ventoux-malaucene-les-championnes-rm1110/">St Leger du Ventoux - Malaucène (Les Championnes)</a></td><td><a href="https://rivermap.org/hinweise.php?id=1110" target="_blank" rel="noopener" title="Rivermap · St Leger du Ventoux - Malaucène (Les Championnes)">↗</a></td></tr></tbody></table></div>
-        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://www.vigicrues.gouv.fr/station/V603501001" target="_blank" rel="noopener">Le Toulourenc à Malaucène [Veaux] ↗</a><small>Hub&#39;Eau / Vigicrues (Francia) · con gráfica en la ficha · 0 tramo con medidor propio · 1 orientativo</small></li></ul>
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://graph.rivermap.org/calibration/c75a3954-aca8-381e-86f4-7ffb0e843b75" target="_blank" rel="noopener">c75a3954-aca8-381e-86f4-7ffb0e843b75 ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 1 tramo con medidor propio</small></li><li><a href="https://www.vigicrues.gouv.fr/station/V603501001" target="_blank" rel="noopener">Le Toulourenc à Malaucène [Veaux] ↗</a><small>Hub&#39;Eau / Vigicrues (Francia) · con gráfica en la ficha · 0 tramo con medidor propio · 1 orientativo</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -110,7 +110,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Toulourenc","map":[{"id":"rm-1110","n":"St Leger du Ventoux - Malaucène (Les Championnes)","p":"/rios/toulourenc/st-leger-du-ventoux-malaucene-les-championnes-rm1110/","g":"II-III","c":"#2378c8","s":[44.2093,5.2786],"e":[44.2217,5.1744],"t":true,"k":10.3}],"flow":[{"id":"rm-1110","kind":"river","grade":"II-III","flow":{"gauge":null,"gaugeUrl":null,"min":"75","good":"80","max":"90","units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0.75,"gmin":0.8,"gmax":0.8,"max":0.9}],"references":[{"src":"hubeau","id":"V603501001","api":true,"name":"Hub'Eau / Vigicrues (Francia)","url":"https://www.vigicrues.gouv.fr/station/V603501001","label":"Le Toulourenc à Malaucène [Veaux]","note":"Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.","direct":true}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=1110"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Toulourenc","map":[{"id":"rm-1110","n":"St Leger du Ventoux - Malaucène (Les Championnes)","p":"/rios/toulourenc/st-leger-du-ventoux-malaucene-les-championnes-rm1110/","g":"II-III","c":"#2378c8","s":[44.2093,5.2786],"e":[44.2217,5.1744],"t":true,"k":10.3}],"flow":[{"id":"rm-1110","kind":"river","grade":"II-III","flow":{"gauge":null,"gaugeUrl":null,"min":"75","good":"80","max":"90","units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0.75,"gmin":0.775,"gmax":0.85,"max":0.9}],"references":[{"src":"hubeau","id":"V603501001","api":true,"name":"Hub'Eau / Vigicrues (Francia)","url":"https://www.vigicrues.gouv.fr/station/V603501001","label":"Le Toulourenc à Malaucène [Veaux]","note":"Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.","direct":true}],"stations":[{"src":"rivermap","id":"c75a3954-aca8-381e-86f4-7ffb0e843b75","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/c75a3954-aca8-381e-86f4-7ffb0e843b75"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=1110"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -120,6 +120,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

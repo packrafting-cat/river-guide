@@ -56,6 +56,7 @@ function localToUtc(str, tz) {
 import { dhmz } from './flow-dhmz.js';
 import { smhi, syke, nve } from './flow-nordic.js';
 import { augasGalicia } from './flow-meteogalicia.js';
+import { gotaFetch } from './flow-gota.js';
 import { EBRO_TTL, ebroFetch, ebroReady } from './flow-rivermap.js';
 
 export const SOURCES = {
@@ -291,6 +292,21 @@ export const SOURCES = {
   },
   // ------------------------------------------------------------------ España · Galicia-Costa (Augas de Galicia / MeteoGalicia)
   'augas-galicia': augasGalicia, // flow-meteogalicia.js (clave en METEOGALICIA_KEY)
+  // ------------------------------------------------------------------ España · Confederación Hidrográfica del Júcar
+  // Su web no se puede leer desde un servidor: las lecturas salen del Observatorio GOTA del Ministerio (flow-gota.js).
+  'saih-jucar': {
+    name: 'SAIH Júcar', country: 'España',
+    license: 'Reutilización citando la fuente (Ley 37/2007); datos en tiempo real sin validar', credit: 'SAIH Júcar (CHJ), a través del Observatorio GOTA · MITECO', home: 'https://observatorioagua.miteco.es/hidrologia/',
+    page: (id) => `https://saih.chj.es/aforos/${id}/chart`,
+    fetch: gotaFetch('saih-jucar'),
+  },
+  // ------------------------------------------------------------------ España · Confederación Hidrográfica del Cantábrico (flow-gota.js)
+  'saih-cantabrico': {
+    name: 'SAI Cantábrico', country: 'España',
+    license: 'Reutilización citando la fuente (Ley 37/2007); datos en tiempo real sin validar', credit: 'SAI CH Cantábrico, a través del Observatorio GOTA · MITECO', home: 'https://observatorioagua.miteco.es/hidrologia/',
+    page: (id) => `https://visor.saichcantabrico.es/#estacion=${id}`,
+    fetch: gotaFetch('saih-cantabrico'),
+  },
   // ------------------------------------------------------------------ España · Confederación Hidrográfica del Ebro
   'saih-ebro': {
     name: 'SAIH Ebro', country: 'España',

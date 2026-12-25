@@ -15,7 +15,7 @@ node --test scripts/calendario-papel.test.mjs
 
 ## Participación de los socios
 
-`/calendario-2027/` (solo socios y equipo): votar, proponer fotos desde un álbum de Google Fotos, escribir pies y decir cómo se quiere el calendario. `/admin/calendario/candidatas/`: revisar las fotos, ver los votos y, con la zona «compras», llevar los pedidos y la forma de pago. API: `functions/api/calfotos/`; reglas y plazos: `public/js/calendario-fotos-modelo.js`; pruebas: `node --test scripts/calendario-fotos.test.mjs`. Las fotos, los nombres y la forma de pago están solo en la D1.
+`/calendario-2027/` (solo socios y equipo): votar, proponer fotos desde un álbum de Google Fotos, escribir pies y decir cómo se quiere el calendario. `/admin/calendario/candidatas/`: revisar las fotos, ver los votos y, con la zona «compras», llevar los pedidos y la forma de pago. API: `functions/api/calfotos/`; reglas y plazos: `public/js/calendario-fotos-modelo.js`; pruebas: `node --test scripts/calendario-fotos.test.mjs`. Las fotos, los nombres, la forma de pago y las láminas de otros años (`/api/calfotos/anteriores`) están solo en la D1.
 
 ## Acabado y personalizado
 

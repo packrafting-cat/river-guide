@@ -95,6 +95,14 @@
         "name": "CFR Toscana",
         "url": "https://www.cfr.toscana.it/monitoraggio/dettaglio.php?id=TOS02004231&type=idro",
         "label": "Ponte di Lucchio"
+      },
+      {
+        "src": "rivermap",
+        "id": "e8ce381f-a9b2-4644-8322-efb49d3a2b02",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/e8ce381f-a9b2-4644-8322-efb49d3a2b02"
       }
     ]
   },

@@ -40,19 +40,27 @@ function threePoints(src, [a, o, z], u) {
 }
 
 /**
- * rivermap: [min, ideal «20-70», max, unidad de la hoja] · rmUnits: unidad del extracto oficial · ww, riverapp: [min, óptimo, max]
+ * rivermap: [min, ideal «20-70» o valor medio «50», max, unidad de la hoja] · rmBand: [ideal mín, ideal máx] que dé RiverMap, si solo hay valor medio · rmUnits: unidad del extracto oficial · ww, riverapp: [min, óptimo, max]
  * sheet: [min, max, ideal min, ideal max]. El primero de `ranges` es el que manda en la ficha, el mapa y los avisos.
  * → { ranges, units (de RiverMap: 'm³/s', 'cm', 'm' o null), doubtful: [fuentes sin unidad clara] }
  */
-export function flowRanges({ rivermap = [], rmUnits = null, ww = [], riverapp = [], sheet = [] }) {
+export function flowRanges({ rivermap = [], rmBand = [], rmUnits = null, ww = [], riverapp = [], sheet = [] }) {
   const out = [], doubtful = [];
   const [mn, good, mx, col] = rivermap;
   const unit = known([mn, good, mx]) || unitOf(`1 ${col || ''}`) || unitOf(`1 ${rmUnits || ''}`);
   {
     const u = unit || 'q', one = /^-?[\d.]+\s*(?:c?m)?$/i.test(text(good)); // «-25» es un nivel bajo cero; «20-70», un intervalo
-    const g = one ? [num(good)] : text(good).match(/\d+(?:\.\d+)?/g)?.map(Number);
+    // «-20-0» o «-80--60»: intervalos con niveles bajo cero. El guion que separa no es un signo.
+    const pair = text(good).match(/^(-?\d+(?:\.\d+)?)\s*[-–]\s*(-?\d+(?:\.\d+)?)/);
+    const g = one ? [num(good)] : pair ? [Number(pair[1]), Number(pair[2])] : text(good).match(/\d+(?:\.\d+)?/g)?.map(Number);
     // Un máximo de 0 es una celda vacía mal copiada.
-    const r = { src: 'Rivermap', on: u === 'q' ? 'q' : 'h', min: put(num(mn), u), gmin: put(g?.[0] ?? null, u), gmax: put(g?.at(-1) ?? null, u), max: put(num(mx) || null, u) };
+    let r = { src: 'Rivermap', on: u === 'q' ? 'q' : 'h', min: put(num(mn), u), gmin: put(g?.[0] ?? null, u), gmax: put(g?.at(-1) ?? null, u), max: put(num(mx) || null, u) };
+    // Solo un valor medio: la zona ideal es la que enseña RiverMap. El límite que dé, y si falta, medio camino hasta el mínimo o el máximo.
+    if (one && r.gmin != null) {
+      const v = r.gmin, mid = (x) => (x == null ? v : +((x + v) / 2).toFixed(4)), [lo, hi] = rmBand.map((x) => put(num(x), u));
+      const z = { ...r, gmin: lo ?? mid(r.min), gmax: hi ?? mid(r.max) };
+      if (ordered(z)) r = z;
+    }
     if (top(r) != null && ordered(r)) out.push(r);
   }
   const sources = [['whitewater.guide', ww], ['RiverApp', riverapp]].map(([src, v]) => ({ src, v, u: known(v) })).filter((s) => s.v.some((x) => num(x) != null));
@@ -80,4 +88,14 @@ export function flowRanges({ rivermap = [], rmUnits = null, ww = [], riverapp = 
     if (top(r) != null && ordered(r)) out[[r.min, r.gmin, r.gmax, r.max].every((x) => x != null) ? 'unshift' : 'push'](r);
   }
   return { ranges: out, units: unit === 'q' ? 'm³/s' : unit, doubtful };
+}
+
+/** Fuentes del rango que se escribe en las columnas «Caudal» de la hoja: es siempre para el medidor de esa fila. */
+const BOOK_RANGES = ['Al sur del Pirineo'];
+export const SHEET_SRC = ['Packrafting.cat', ...BOOK_RANGES];
+export const fromSheet = (r) => SHEET_SRC.includes(r?.src);
+/** «Najerilla en Mansilla: desde 10 m³/s (Al sur del Pirineo, 2013)» → 'Al sur del Pirineo': la celda Medidor acaba citando el libro del rango. */
+export function citedBook(gauge) {
+  const m = String(gauge ?? '').trim().match(/\(([^()]+?)(?:, *\d{4})?(?:, *p\. *\d+)?\)\.?$/);
+  return m ? BOOK_RANGES.find((b) => b.toLowerCase() === m[1].trim().toLowerCase()) || null : null;
 }

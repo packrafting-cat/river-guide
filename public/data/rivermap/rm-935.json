@@ -1,0 +1,112 @@
+{
+  "id": "rm-935",
+  "river": "Vorderer Rinnbach",
+  "section": "Tramo sin nombre",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    47.8465,
+    13.9026
+  ],
+  "end": [
+    47.8454,
+    13.9482
+  ],
+  "km": 3.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1847
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "160",
+    "good": "175",
+    "max": "200",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.6,
+        "gmin": 1.675,
+        "gmax": 1.875,
+        "max": 2
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "3e32b6f0-e576-5c25-a063-bd75a5f33a71",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/3e32b6f0-e576-5c25-a063-bd75a5f33a71"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=935",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/3e32b6f0-e576-5c25-a063-bd75a5f33a71.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 3.7,
+    "matched": true
+  },
+  "page": "/rios/vorderer-rinnbach/rm935/",
+  "rivermap": {
+    "id": 935,
+    "type": "section",
+    "spots": "(IV+)",
+    "ban": false,
+    "indirect": true,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

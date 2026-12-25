@@ -3,23 +3,26 @@
 import { esc } from './data.js';
 import { fmtFlow, getSettings } from './settings.js?v=3';
 
-/** Niveles, de menos a más agua. Mismos colores que la ficha (css/flow.css); en marrón, con lectura pero sin agua suficiente; en morado, con lectura pero sin rango; en negro, sin nivel conocido ahora. */
+/** Niveles, de menos a más agua. Mismos colores que la ficha (css/flow.css); en gris (como RiverMap), con lectura pero sin agua suficiente; en azul apagado, con lectura pero sin rango; en negro, sin nivel conocido ahora. */
 export const FLOW_LEVELS = [
-  { id: 'vlow', color: '#7a4a21', label: 'Bajo mínimos', title: 'Por debajo del mínimo: demasiado poca agua' },
-  { id: 'low', color: '#1f5fd6', label: 'En mínimos', title: 'Entre el mínimo y el nivel ideal' },
-  { id: 'good', color: '#1f9d4c', label: 'Ideal', title: 'En su rango ideal o dentro del rango recomendado' },
-  { id: 'high', color: '#e0a800', label: 'Alto', title: 'Entre el nivel ideal y el máximo' },
-  { id: 'vhigh', color: '#d0352a', label: 'Pasado', title: 'Por encima del máximo recomendado' },
-  { id: 'norange', color: '#8e24aa', label: 'Sin rango', title: 'Hay lectura, pero falta el rango de navegación para valorarla' },
+  { id: 'vlow', color: '#4d4d4d', label: 'Bajo mínimos', title: 'Por debajo del mínimo: demasiado poca agua' },
+  { id: 'low', color: '#1040ff', label: 'En mínimos', title: 'Entre el mínimo y el nivel ideal' },
+  { id: 'good', color: '#00ff4c', label: 'Ideal', title: 'En su rango ideal o dentro del rango recomendado' },
+  { id: 'high', color: '#ffe600', label: 'Alto', title: 'Entre el nivel ideal y el máximo' },
+  { id: 'vhigh', color: '#ff0000', label: 'Pasado', title: 'Por encima del máximo recomendado' },
+  { id: 'norange', color: '#6ea3cf', label: 'Sin rango', title: 'Hay lectura, pero falta el rango de navegación para valorarla' },
   { id: 'reference', color: '#60758a', label: 'Orientativo', title: 'Medidor de referencia: no indica el estado de navegación del tramo' },
   { id: 'stale', color: '#000000', label: 'Lectura antigua', title: 'Tiene estación, pero sin lecturas en las últimas 6 horas' },
   { id: 'none', color: '#000000', label: 'Sin datos', title: 'Sin información de caudal en tiempo real' },
 ];
-const BY_ID = new Map(FLOW_LEVELS.map((l) => [l.id, l]));
+/** Mar y lagos: no tienen caudal, pero salen en la capa con su propio color. No es un nivel: no está en el filtro. */
+export const WATER = { id: 'water', color: '#a43dff', label: 'Mar y lagos', title: 'Travesía por mar, lago o embalse: no depende del caudal' };
+const BY_ID = new Map([...FLOW_LEVELS, WATER].map((l) => [l.id, l]));
 
 let data = null;      // { tramos: { id: { l, on, v, t } }, late }
 let loading = null;
-const fetchLevels = () => fetch('/api/flow/levels').then((r) => (r.ok ? r.json() : null)).then((d) => (d?.tramos ? d : null)).catch(() => null);
+let bust = ''; // tras leer los medidores de RiverMap, para no repetir la respuesta guardada
+const fetchLevels = () => fetch(`/api/flow/levels${bust}`).then((r) => (r.ok ? r.json() : null)).then((d) => (d?.tramos ? d : null)).catch(() => null);
 
 export const flowReady = () => !!data;
 /** Nivel de un tramo del índice: { l, on, v, t }, o null si no es un río. */
@@ -27,6 +30,8 @@ export function flowOf(s) {
   if (s.t !== 'river') return null;
   return data?.tramos[s.id] || { l: 'none' };
 }
+/** Con qué se pinta un tramo en la capa: su nivel de caudal o, si no es un río, «water». */
+export const paintOf = (s) => flowOf(s)?.l || 'water';
 export const flowInfo = (l) => BY_ID.get(l) || BY_ID.get('none');
 
 /**
@@ -37,10 +42,23 @@ export function ensureLevels(onChange) {
   loading ||= (async () => {
     data = await fetchLevels();
     if (!data) { loading = null; return false; }
+    if (data.lateRm) riverMap(onChange);
     catchUp(onChange);
     return true;
   })();
   return loading;
+}
+/** Medidores de los tramos de RiverMap: una consulta los trae todos (la primera vez hace falta otra, la de la lista de estaciones). */
+async function riverMap(onChange) {
+  for (let i = 0; i < 2; i++) {
+    const r = await fetch('/api/flow/rivermap').then((x) => x.json()).catch(() => null);
+    if (!r?.ok) return;
+    if (r.more) continue;
+    bust = `?rm=${Date.now()}`;
+    const d = await fetchLevels();
+    if (d) { data = d; onChange(); }
+    return;
+  }
 }
 async function catchUp(onChange) {
   let late = data.late || 0;

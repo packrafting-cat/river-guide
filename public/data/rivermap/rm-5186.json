@@ -1,0 +1,112 @@
+{
+  "id": "rm-5186",
+  "river": "Wetlina",
+  "section": "Sine Wiry",
+  "country": "Polonia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    49.2032,
+    22.4274
+  ],
+  "end": [
+    49.2771,
+    22.4091
+  ],
+  "km": 15.7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1868
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "310",
+    "good": "330",
+    "max": "350",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 3.1,
+        "gmin": 3.2,
+        "gmax": 3.4,
+        "max": 3.5
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "5faa51a5-a937-369e-95ea-af792b7021da",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/5faa51a5-a937-369e-95ea-af792b7021da"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=5186",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/5faa51a5-a937-369e-95ea-af792b7021da.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 15.7,
+    "matched": true
+  },
+  "page": "/rios/wetlina/sine-wiry-rm5186/",
+  "rivermap": {
+    "id": 5186,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 3,
+    "max": 4,
+    "text": "3–4 h",
+    "basis": "distancia y dificultad"
+  }
+}

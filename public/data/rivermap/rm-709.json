@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 7,
-        "gmin": 10,
-        "gmax": 10,
+        "gmin": 8.5,
+        "gmax": 12.5,
         "max": 15
       }
     ],
@@ -73,6 +73,16 @@
         "label": "La Semène à Saint-Didier-en-Velay - Le Crouzet",
         "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 2,6 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "6ccdb88b-9c5e-43c9-a348-9a29223a9d36",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/6ccdb88b-9c5e-43c9-a348-9a29223a9d36"
       }
     ]
   },

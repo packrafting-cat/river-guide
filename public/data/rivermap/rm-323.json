@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 10,
-        "gmin": 20,
-        "gmax": 20,
+        "gmin": 15,
+        "gmax": 30,
         "max": 40
       }
     ],
@@ -73,6 +73,16 @@
         "label": "La Menoge à Bonne [Pont D 198]",
         "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
         "direct": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "6d225bc7-2ed8-3187-bec5-37e6a41aa165",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/6d225bc7-2ed8-3187-bec5-37e6a41aa165"
       }
     ]
   },

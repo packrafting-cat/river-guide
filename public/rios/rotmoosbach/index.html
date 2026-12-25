@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -101,7 +101,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/rotmoosbach/durradmer-schlucht-rm949/">Dürradmer Schlucht</a></td><td><a href="https://rivermap.org/hinweise.php?id=949" target="_blank" rel="noopener" title="Rivermap · Dürradmer Schlucht">↗</a></td></tr><tr><td><a href="/rios/rotmoosbach/unterer-rm950/">Unterer</a></td><td><a href="https://rivermap.org/hinweise.php?id=950" target="_blank" rel="noopener" title="Rivermap · Unterer">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://graph.rivermap.org/calibration/d781f272-2f6d-5b01-b414-bfa827a61e08" target="_blank" rel="noopener">d781f272-2f6d-5b01-b414-bfa827a61e08 ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 2 tramos con medidor propio</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -110,7 +110,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Rotmoosbach","map":[{"id":"rm-949","n":"Dürradmer Schlucht","p":"/rios/rotmoosbach/durradmer-schlucht-rm949/","g":"IV-V","c":"#1b1b1b","s":[47.7194,15.1607],"e":[47.6866,15.161],"t":true,"k":4.2},{"id":"rm-950","n":"Unterer","p":"/rios/rotmoosbach/unterer-rm950/","g":"III","c":"#2378c8","s":[47.6866,15.161],"e":[47.6696,15.172],"t":true,"k":2.3}],"flow":[{"id":"rm-949","kind":"river","grade":"IV-V","flow":{"gauge":null,"gaugeUrl":null,"min":"215","good":"225","max":"240","units":"cm","ranges":[{"src":"Rivermap","on":"h","min":2.15,"gmin":2.25,"gmax":2.25,"max":2.4}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=949"}},{"id":"rm-950","kind":"river","grade":"III","flow":{"gauge":null,"gaugeUrl":null,"min":"215","good":"225","max":"240","units":"cm","ranges":[{"src":"Rivermap","on":"h","min":2.15,"gmin":2.25,"gmax":2.25,"max":2.4}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=950"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Rotmoosbach","map":[{"id":"rm-949","n":"Dürradmer Schlucht","p":"/rios/rotmoosbach/durradmer-schlucht-rm949/","g":"IV-V","c":"#1b1b1b","s":[47.7194,15.1607],"e":[47.6866,15.161],"t":true,"k":4.2},{"id":"rm-950","n":"Unterer","p":"/rios/rotmoosbach/unterer-rm950/","g":"III","c":"#2378c8","s":[47.6866,15.161],"e":[47.6696,15.172],"t":true,"k":2.3}],"flow":[{"id":"rm-949","kind":"river","grade":"IV-V","flow":{"gauge":null,"gaugeUrl":null,"min":"215","good":"225","max":"240","units":"cm","ranges":[{"src":"Rivermap","on":"h","min":2.15,"gmin":2.2,"gmax":2.325,"max":2.4}],"stations":[{"src":"rivermap","id":"d781f272-2f6d-5b01-b414-bfa827a61e08","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/d781f272-2f6d-5b01-b414-bfa827a61e08"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=949"}},{"id":"rm-950","kind":"river","grade":"III","flow":{"gauge":null,"gaugeUrl":null,"min":"215","good":"225","max":"240","units":"cm","ranges":[{"src":"Rivermap","on":"h","min":2.15,"gmin":2.2,"gmax":2.325,"max":2.4}],"stations":[{"src":"rivermap","id":"d781f272-2f6d-5b01-b414-bfa827a61e08","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/d781f272-2f6d-5b01-b414-bfa827a61e08"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=950"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -120,6 +120,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

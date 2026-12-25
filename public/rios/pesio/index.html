@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -101,7 +101,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/pesio/sentiero-nel-parco-certosa-pesio-rm3291/">Sentiero nel Parco - Certosa Pesio</a></td><td><a href="https://rivermap.org/hinweise.php?id=3291" target="_blank" rel="noopener" title="Rivermap · Sentiero nel Parco - Certosa Pesio">↗</a></td></tr><tr><td><a href="/rios/pesio/certosa-pesio-vigna-rm3292/">Certosa Pesio - Vigna</a></td><td><a href="https://rivermap.org/hinweise.php?id=3292" target="_blank" rel="noopener" title="Rivermap · Certosa Pesio - Vigna">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://graph.rivermap.org/calibration/39220bba-974b-4776-96c2-17fb30b12180" target="_blank" rel="noopener">39220bba-974b-4776-96c2-17fb30b12180 ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 2 tramos con medidor propio</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -110,7 +110,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Pesio","map":[{"id":"rm-3291","n":"Sentiero nel Parco - Certosa Pesio","p":"/rios/pesio/sentiero-nel-parco-certosa-pesio-rm3291/","g":"IV-V","c":"#1b1b1b","s":[44.2215,7.6629],"e":[44.2402,7.6608],"t":true,"k":2.3},{"id":"rm-3292","n":"Certosa Pesio - Vigna","p":"/rios/pesio/certosa-pesio-vigna-rm3292/","g":"IV","c":"#e0671f","s":[44.2399,7.6613],"e":[44.2942,7.6731],"t":true,"k":6.7}],"flow":[{"id":"rm-3291","kind":"river","grade":"IV-V","flow":{"gauge":null,"gaugeUrl":null,"min":"105","good":"120","max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":1.05,"gmin":1.2,"gmax":1.2,"max":null}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=3291"}},{"id":"rm-3292","kind":"river","grade":"IV","flow":{"gauge":null,"gaugeUrl":null,"min":"105","good":"120","max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":1.05,"gmin":1.2,"gmax":1.2,"max":null}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=3292"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Pesio","map":[{"id":"rm-3291","n":"Sentiero nel Parco - Certosa Pesio","p":"/rios/pesio/sentiero-nel-parco-certosa-pesio-rm3291/","g":"IV-V","c":"#1b1b1b","s":[44.2215,7.6629],"e":[44.2402,7.6608],"t":true,"k":2.3},{"id":"rm-3292","n":"Certosa Pesio - Vigna","p":"/rios/pesio/certosa-pesio-vigna-rm3292/","g":"IV","c":"#e0671f","s":[44.2399,7.6613],"e":[44.2942,7.6731],"t":true,"k":6.7}],"flow":[{"id":"rm-3291","kind":"river","grade":"IV-V","flow":{"gauge":null,"gaugeUrl":null,"min":"105","good":"120","max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":1.05,"gmin":1.125,"gmax":1.35,"max":null}],"stations":[{"src":"rivermap","id":"39220bba-974b-4776-96c2-17fb30b12180","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/39220bba-974b-4776-96c2-17fb30b12180"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=3291"}},{"id":"rm-3292","kind":"river","grade":"IV","flow":{"gauge":null,"gaugeUrl":null,"min":"105","good":"120","max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":1.05,"gmin":1.125,"gmax":1.35,"max":null}],"stations":[{"src":"rivermap","id":"39220bba-974b-4776-96c2-17fb30b12180","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/39220bba-974b-4776-96c2-17fb30b12180"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=3292"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -120,6 +120,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

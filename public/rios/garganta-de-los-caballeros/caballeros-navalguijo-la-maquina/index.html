@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Guía","item":"https://kayak-whitewater-river-guide.packrafting.cat/guia/"},{"@type":"ListItem","position":2,"name":"España","item":"https://kayak-whitewater-river-guide.packrafting.cat/paises/espana/"},{"@type":"ListItem","position":3,"name":"Castilla y León","item":"https://kayak-whitewater-river-guide.packrafting.cat/paises/espana/castilla-y-leon/"},{"@type":"ListItem","position":4,"name":"Garganta de los Caballeros","item":"https://kayak-whitewater-river-guide.packrafting.cat/rios/garganta-de-los-caballeros/"},{"@type":"ListItem","position":5,"name":"Navalguijo – La Máquina","item":"https://kayak-whitewater-river-guide.packrafting.cat/rios/garganta-de-los-caballeros/caballeros-navalguijo-la-maquina/"}]}</script>
 </head>
@@ -67,7 +67,7 @@
       <nav class="tr-crumbs" aria-label="Migas de pan"><a href="/guia/">Guía</a><span>›</span><a href="/paises/espana/">España</a><span>›</span><a href="/paises/espana/castilla-y-leon/">Castilla y León</a><span>›</span><a href="/rios/garganta-de-los-caballeros/">Garganta de los Caballeros</a><span>›</span><b>Navalguijo – La Máquina</b></nav>
       <header class="tr-head">
         <div>
-          <h1>Garganta de los Caballeros <span>· Navalguijo – La Máquina</span> <small class="route-kind">Río</small></h1>
+          <h1><a class="tr-river" href="/rios/garganta-de-los-caballeros/">Garganta de los Caballeros</a> <span class="tr-name">Navalguijo – La Máquina</span> <small class="route-kind">Río</small></h1>
           <p class="tr-place"><a href="/paises/espana/" title="Rutas de packraft y kayak en España">España</a><span class="sep">›</span><a href="/paises/espana/castilla-y-leon/" title="Rutas de packraft y kayak en Castilla y León">Castilla y León</a></p>
         </div>
         <div class="tr-actions">
@@ -77,9 +77,10 @@
           <a class="btn" href="#compartir">Compartir</a>
         </div>
         <div data-flow-status></div>
+        <dl class="tr-key"><div><dt>Dificultad</dt><dd><span class="grade gr-3">III (4, 5)</span></dd></div><div><dt>Distancia</dt><dd><span data-km="9.7">9,7 km</span></dd></div><div><dt>Duración</dt><dd>3 h</dd></div></dl>
+        <div id="cm-bar-slot"></div>
       </header>
       <section class="hz-box hz-warn" id="peligros" aria-label="Peligros del tramo"><div class="hz-head"><b class="hz-title">⚠️ Rápidos y peligros</b><span class="hz-tags"><span>Presas</span><span>Rebufos</span></span></div><p>El Tornillo (4), rebufo que retiene: reconocer y asegurar siempre; se evita pegado a la derecha. Ya en el Tormes, varias presas: las dos primeras, justo tras la confluencia. Antes de La Máquina, el brazo central se mete en una rampa de 5.</p></section>
-      <div id="cm-bar-slot"></div>
       
       
       <p class="warn nr-warn">🧭 <b>Tramo de guía, aún no lo hemos bajado.</b> Los datos vienen de otras fuentes y no los hemos comprobado en el río: tómalos como orientativos.</p>
@@ -88,7 +89,7 @@
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
-            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade gr-3">III (4, 5)</span></dd></div><div><dt>Distancia</dt><dd><span data-km="9.7">9,7 km</span></dd></div><div><dt>Duración</dt><dd>3 h</dd></div><div><dt>Cuenca</dt><dd><a class="basin-page" href="/cuencas/duero/" title="Todos los tramos de la cuenca">Duero</a> <a class="basin-link fact-sub" href="https://www.saihduero.es/risr/datos-tiempo-real" target="_blank" rel="noopener" title="Datos en tiempo real de la demarcación Duero (ES020): Confederación Hidrográfica del Duero"><small>SAIH Duero ↗</small></a><span class="basin-chain fact-note" title="Del río principal al afluente">Duero › Tormes › Garganta de los Caballeros</span></dd></div><div><dt>Descensos</dt><dd><a href="#descensos">0</a></dd></div></dl>
+            <dl class="facts tr-facts"><div><dt>Cuenca</dt><dd><a class="basin-page" href="/cuencas/duero/" title="Todos los tramos de la cuenca">Duero</a> <a class="basin-link fact-sub" href="https://www.saihduero.es/risr/datos-tiempo-real" target="_blank" rel="noopener" title="Datos en tiempo real de la demarcación Duero (ES020): Confederación Hidrográfica del Duero"><small>SAIH Duero ↗</small></a><span class="basin-chain fact-note" title="Del río principal al afluente">Duero › Tormes › Garganta de los Caballeros</span></dd></div><div><dt>Descensos</dt><dd><a href="#descensos">0</a></dd></div></dl>
             
           </section>
           <section id="puntos" class="tr-block"><h2>Rápidos, peligros y waypoints</h2>
@@ -187,6 +188,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>
@@ -214,7 +216,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=37"></script>
+  <script type="module" src="/js/tramo.js?v=40"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=3"></script>
 </body>

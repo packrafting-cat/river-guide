@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 1,
-        "gmin": 1.25,
-        "gmax": 1.25,
+        "gmin": 1.125,
+        "gmax": 1.375,
         "max": 1.5
       }
     ],
@@ -73,6 +73,16 @@
         "label": "La Montane à Eyrein [Pont du Geai]",
         "note": "Estación oficial del mismo río que está cerca del tramo (a unos 6,5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "5381b8a2-aeba-4662-8406-750655d23590",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/5381b8a2-aeba-4662-8406-750655d23590"
       }
     ]
   },

@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 8,
-        "gmin": 11,
-        "gmax": 11,
+        "gmin": 9.5,
+        "gmax": 12.5,
         "max": 14
       }
     ],
@@ -73,6 +73,16 @@
         "label": "La Savoureuse à Giromagny",
         "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
         "direct": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "a9970b64-30b1-4d55-adc3-a5806759a1fa",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/a9970b64-30b1-4d55-adc3-a5806759a1fa"
       }
     ]
   },

@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -101,7 +101,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/vezere-de-perols/pont-entre-perols-et-coudert-retenue-de-viam-rm878/">Pont entre Pérols et Coudert - Retenue de Viam</a></td><td><a href="https://rivermap.org/hinweise.php?id=878" target="_blank" rel="noopener" title="Rivermap · Pont entre Pérols et Coudert - Retenue de Viam">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://graph.rivermap.org/calibration/b6d3592e-0f10-4a78-a9b6-48f5733bd4bd" target="_blank" rel="noopener">b6d3592e-0f10-4a78-a9b6-48f5733bd4bd ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 1 tramo con medidor propio</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -110,7 +110,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Vézère de Pérols","map":[{"id":"rm-878","n":"Pont entre Pérols et Coudert - Retenue de Viam","p":"/rios/vezere-de-perols/pont-entre-perols-et-coudert-retenue-de-viam-rm878/","g":"II-III","c":"#2378c8","s":[45.5942,1.9743],"e":[45.607,1.8979],"t":true,"k":14.3}],"flow":[{"id":"rm-878","kind":"river","grade":"II-III","flow":{"gauge":null,"gaugeUrl":null,"min":"50","good":"80","max":"110","units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0.5,"gmin":0.8,"gmax":0.8,"max":1.1}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=878"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Vézère de Pérols","map":[{"id":"rm-878","n":"Pont entre Pérols et Coudert - Retenue de Viam","p":"/rios/vezere-de-perols/pont-entre-perols-et-coudert-retenue-de-viam-rm878/","g":"II-III","c":"#2378c8","s":[45.5942,1.9743],"e":[45.607,1.8979],"t":true,"k":14.3}],"flow":[{"id":"rm-878","kind":"river","grade":"II-III","flow":{"gauge":null,"gaugeUrl":null,"min":"50","good":"80","max":"110","units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0.5,"gmin":0.65,"gmax":0.95,"max":1.1}],"stations":[{"src":"rivermap","id":"b6d3592e-0f10-4a78-a9b6-48f5733bd4bd","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/b6d3592e-0f10-4a78-a9b6-48f5733bd4bd"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=878"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -120,6 +120,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

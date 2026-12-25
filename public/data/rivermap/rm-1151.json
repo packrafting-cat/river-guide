@@ -66,8 +66,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 5,
-        "gmin": 12,
-        "gmax": 12,
+        "gmin": 8.5,
+        "gmax": 15.5,
         "max": 19
       }
     ],
@@ -81,6 +81,16 @@
         "label": "Viehhofen",
         "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 1 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "e0d275f9-d0a8-4a1b-abf7-c59fbae06876",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/e0d275f9-d0a8-4a1b-abf7-c59fbae06876"
       }
     ]
   },

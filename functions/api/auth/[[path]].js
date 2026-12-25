@@ -39,6 +39,10 @@
  *   GET    /api/auth/socios/<id>/preview     el email que recibiría, sin enviar nada             (responsable)
  *   POST   /api/auth/socios/<id>/send        le envía la invitación                              (responsable)
  *   PUT    /api/auth/socios/enlace/<cuenta>  { companion } su ficha de compañero; null, ninguna  (responsable)
+ *   PUT    /api/auth/socios/google          { accounts: [{ id, google }] } su cuenta de @packrafting.cat; vacía, se quita (responsable)
+ *   POST   /api/auth/socios/<id>/welcome    { via? } → { subject, text, mail }. Con via (wa, copy, mail), la da por enviada o la envía (responsable)
+ *   DELETE /api/auth/socios/<id>/help       ya puede entrar en su cuenta                         (responsable)
+ *   POST   /api/auth/google                  { email?, lang } no puedo entrar en mi cuenta de @packrafting.cat. Sin sesión, responde igual sea socio o no
  *   POST   /api/auth/socios/<id>/link        { text, expires } mensaje con su enlace, para copiar (responsable)
  */
 import {
@@ -50,7 +54,8 @@ import { accountContents, deleteAccount, linkBrowser, publicAccounts, signupAllo
 import { EMAIL_TABLES, indexes, mask, normalizeEmail, open as openEmail, seal } from '../../_lib/emails.js';
 import { MAIL_TABLES, mailLang, mailReady, roomFor, sendMail, tryAllowed } from '../../_lib/mail.js';
 import { publicFichaOf } from '../../_lib/links.js';
-import { memberConfirmed, memberInvite, memberJoined, memberLink, members } from '../../_lib/members.js';
+import { askByEmail, askMine, googleOf } from '../../_lib/cuentas-google.js';
+import { ensureMembers, memberConfirmed, memberInvite, memberJoined, memberLink, members } from '../../_lib/members.js';
 import { notifyAdmins, schema as pushSchema } from '../../_lib/push.js';
 
 const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), {
@@ -205,7 +210,9 @@ async function signup(request, env, db, step, body, who) {
   if (!signupOpen(request, env)) return fail('Las cuentas todavía no están abiertas.', 403, 'closed');
   if (who?.id) return fail('Ya has entrado con una cuenta.', 409);
   if (step === 'options') {
-    const name = personName(cleanCredit(body.name));
+    // La guía de inicio no pide nombre: propone como alias lo que va antes de la @ del email. Si no hay email o no vale
+    // como nombre (un teléfono, solo cifras…), se pone uno provisional. Se cambia en «Mi guía».
+    const name = personName(cleanCredit(body.name ?? body.alias)) || (body.name === undefined ? `Palista ${1000 + (crypto.getRandomValues(new Uint16Array(1))[0] % 9000)}` : '');
     if (!name) return fail('Pon un nombre o alias, sin enlaces ni teléfonos.');
     if (!await signupAllowed(db, request, now())) return fail('Se han creado muchas cuentas desde esta conexión. Prueba dentro de un rato.', 429);
     const user = { id: random(16), name };
@@ -293,6 +300,20 @@ async function recover(request, env, db, body, waitUntil) {
     const { url } = await invite(db, request, u.id, 'recover', u.role);
     await sendMail(db, env, { kind: 'recover', to, who: all[0], lang: mailLang(body.lang), url, t, notify: (x) => notifyAdmins(db, x) });
   })().catch((e) => console.error('recuperar:', e?.message)));
+  return json({ ok: true });
+}
+
+/** «No puedo entrar en mi cuenta de @packrafting.cat». Con sesión, sin escribir nada; sin ella, con el email que dio a la asociación. */
+async function googleHelp(request, env, db, who, body, waitUntil) {
+  if (!mailReady(env)) return fail('El email todavía no está disponible.', 503, 'mail');
+  const t = now(), notify = (x) => notifyAdmins(db, x);
+  await ensureMembers(db);
+  if (who?.id) return await askMine(db, who.id, t, notify) ? json({ ok: true }) : fail('Tu cuenta de la guía no tiene ninguna cuenta de @packrafting.cat. Escríbenos y lo miramos.', 404);
+  const to = normalizeEmail(body.email);
+  if (!to) return fail('Revisa el email: parece que no está bien escrito.');
+  if (!await tryAllowed(db, await mailIp(request), t)) return fail('Demasiados intentos. Prueba dentro de una hora.', 429);
+  if (!await roomFor(db, 'gremind', t)) return fail(NO_MAIL, 429, 'full');
+  waitUntil(askByEmail(db, env, { to, lang: mailLang(body.lang), url: `${new URL(request.url).origin}/mi/`, t, notify }).catch((e) => console.error('cuenta de socio:', e?.message)));
   return json({ ok: true });
 }
 
@@ -445,7 +466,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
     const address = saved ? await openEmail(env, saved.enc, who.id).then(mask, () => '•••') : null; // sin su clave, al menos se puede quitar
     return json({
       user: who && who.role !== 'user' ? { id: who.id, name: who.name, role: who.role, via: who.via, devices: count, max: MAX_DEVICES } : null,
-      account: who?.id ? { name: who.name, staff: who.role !== 'user', devices: count, max: MAX_DEVICES, email: address, ficha: await publicFichaOf(db, who.id) } : null, mail, signup: signupOpen(request, env) && !!relyingParty(request, env),
+      account: who?.id ? { name: who.name, staff: who.role !== 'user', devices: count, max: MAX_DEVICES, email: address, ficha: await publicFichaOf(db, who.id), google: mail ? await googleOf(db, env, who.id) : null } : null, mail, signup: signupOpen(request, env) && !!relyingParty(request, env),
       areas: who ? Object.keys(AREAS).filter((a) => canRole(who.role, a)) : [],
       passkeys: !!relyingParty(request, env), site: `${mainOrigin}/admin/`,
     }, 200, renewed ? { 'set-cookie': renewed } : {});
@@ -462,6 +483,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
   }
   if (area === 'email') return email(request, env, db, who, rest[0], body);
   if (area === 'recover' && m === 'POST') return recover(request, env, db, body, waitUntil);
+  if (area === 'google' && m === 'POST') return googleHelp(request, env, db, who, body, waitUntil);
   if (area === 'account') {
     if (!who?.id) return fail('Entra con tu passkey.', 401);
     if (m === 'DELETE' && now() - who.verified > FRESH_SECONDS) return fail('Confirma que eres tú para hacer este cambio.', 403, 'verify');

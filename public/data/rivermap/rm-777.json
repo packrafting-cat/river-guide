@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 1,
-        "gmin": 1.5,
-        "gmax": 1.5,
+        "gmin": 1.25,
+        "gmax": 1.7,
         "max": 1.9
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Le Golo à Volpajola - Barchetta",
         "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
         "direct": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "94e4b494-fc48-4297-a642-53ea221e8bd2",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/94e4b494-fc48-4297-a642-53ea221e8bd2"
       }
     ]
   },

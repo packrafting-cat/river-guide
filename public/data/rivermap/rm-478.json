@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 4,
-        "gmin": 5,
-        "gmax": 5,
+        "gmin": 4.5,
+        "gmax": 5.75,
         "max": 6.5
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Laterns",
         "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
         "direct": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "772ab7bb-a8d9-5b88-80bf-911d94c8611d",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/772ab7bb-a8d9-5b88-80bf-911d94c8611d"
       }
     ]
   },

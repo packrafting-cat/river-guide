@@ -66,8 +66,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 0.55,
-        "gmin": 0.66,
-        "gmax": 0.66,
+        "gmin": 0.605,
+        "gmax": 0.73,
         "max": 0.8
       }
     ],
@@ -81,6 +81,16 @@
         "label": "Le Lot à Bagnols-les-Bains",
         "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 0,4 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "1c1a089e-029c-4e6f-b9a0-b93ee833e161",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/1c1a089e-029c-4e6f-b9a0-b93ee833e161"
       }
     ]
   },

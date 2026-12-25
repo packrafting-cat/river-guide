@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 10,
-        "gmin": 25,
-        "gmax": 25,
+        "gmin": 17.5,
+        "gmax": 52.5,
         "max": 80
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Le Doubs à Fournet-Blancheroche [La Rasse] - La Rasse",
         "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 2,1 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "976273cc-99bd-5e34-981c-796087563088",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/976273cc-99bd-5e34-981c-796087563088"
       }
     ]
   },

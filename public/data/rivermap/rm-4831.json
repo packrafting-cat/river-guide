@@ -1,0 +1,115 @@
+{
+  "id": "rm-4831",
+  "river": "Feshie",
+  "section": "Tramo sin nombre",
+  "country": "Reino Unido",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    57.0631,
+    -3.8969
+  ],
+  "end": [
+    57.1182,
+    -3.9018
+  ],
+  "km": 7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1801
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "65",
+    "good": "100",
+    "max": "170",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.65,
+        "gmin": 0.7,
+        "gmax": 1.3,
+        "max": 1.7
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "6d6665f6-df62-5697-b267-6a83486c61b3",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/6d6665f6-df62-5697-b267-6a83486c61b3"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=4831",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/6d6665f6-df62-5697-b267-6a83486c61b3.H"
+  },
+  "countries": [
+    "Reino Unido",
+    "Escocia"
+  ],
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 7,
+    "matched": true
+  },
+  "page": "/rios/feshie/rm4831/",
+  "rivermap": {
+    "id": 4831,
+    "type": "section",
+    "spots": "(III+)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

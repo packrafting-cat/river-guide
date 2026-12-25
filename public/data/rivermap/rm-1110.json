@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 0.75,
-        "gmin": 0.8,
-        "gmax": 0.8,
+        "gmin": 0.775,
+        "gmax": 0.85,
         "max": 0.9
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Le Toulourenc à Malaucène [Veaux]",
         "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
         "direct": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "c75a3954-aca8-381e-86f4-7ffb0e843b75",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/c75a3954-aca8-381e-86f4-7ffb0e843b75"
       }
     ]
   },

@@ -6,8 +6,8 @@ import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=14'
 import { runWizard, tellScreen, existingHtml, newHtml, rmButtons, missingSteps, pointsOf, today, flowError } from '/js/ruta-asistente.js?v=11';
 import { loadIndex, findSections, countriesOf, riverKey } from '/js/tramo-existente.js?v=5';
 import { mountSources, keepSource, setSource } from '/js/puntos-fuentes.js?v=4';
-import { mountDescentForm } from '/js/descenso-form.js?v=1';
-import { descentScreen } from '/js/descenso-asistente.js?v=3';
+import { mountDescentForm } from '/js/descenso-form.js?v=2';
+import { descentScreen } from '/js/descenso-asistente.js?v=4';
 import { contactHtml, mountContact, rememberContact, formErrors, contactErrors } from '/js/form-envio.js?v=1';
 
 import { enable, pushState, pushSupport, invalidatePushState } from '/js/push.js?v=3';
@@ -446,15 +446,16 @@ async function send() {
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { say(d.error || 'No se ha podido enviar. Inténtalo más tarde.', true); b.disabled = false; return; }
     rememberContact(contact, $('#cremember').checked, !!state.id);
-    if (state.id) { state.gpxNew = false; say('✓ Cambios guardados.'); b.disabled = false; return; }
+    if (state.id) { state.gpxNew = false; say('✓ Cambios guardados.'); b.disabled = false; mineForm?.subirFotos(`propuesta:${state.id}`); return; }
     dropDraft();
     const name = [f.river, f.section].filter(Boolean).join(' · ');
     remember({ id: d.id, key: d.key, name, date: new Date().toISOString() });
     const link = `${location.origin}/proponer/?id=${d.id}&key=${d.key}`;
-    root.innerHTML = `<section class="pp-step pp-done"><h2>¡Gracias! 🛶</h2><p>Hemos recibido <b>${esc(name || 'tu ruta')}</b>. La revisaremos y, cuando esté validada, aparecerá en The River Guide.</p>
+    root.innerHTML = `<section class="pp-step pp-done"><h2>¡Gracias! 🛶</h2><p>Hemos recibido <b>${esc(name || 'tu ruta')}</b>. La revisaremos y, cuando esté validada, aparecerá en The River Guide.</p><div data-subida></div>
       <p>Guarda este enlace para ver o seguir editando tu propuesta mientras está en revisión:</p><code>${esc(link)}</code>
       <div id="pp-confirm">${proposalRow({ id: d.id, key: d.key })}</div>
       <p><button type="button" class="pp-btn" id="copy">Copiar el enlace</button> <a class="pp-btn alt" href="/proponer/">Aportar otra ruta</a></p></section>`;
+    mineForm?.subirFotos(`propuesta:${d.id}`, $('[data-subida]'));
     mountProposal($('#pp-confirm .pp-proposal'), { id: d.id, key: d.key });
     $('#copy').addEventListener('click', () => navigator.clipboard?.writeText(link).then(() => { $('#copy').textContent = '✓ Copiado'; }));
   } catch { say('No se ha podido enviar. Inténtalo más tarde.', true); b.disabled = false; }

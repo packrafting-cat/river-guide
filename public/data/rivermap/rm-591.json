@@ -46,7 +46,18 @@
     "sheet": "RiverMap",
     "row": 459
   },
-  "flow": null,
+  "flow": {
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "93160723-e642-3a56-b5f2-542699a16831",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/93160723-e642-3a56-b5f2-542699a16831"
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,

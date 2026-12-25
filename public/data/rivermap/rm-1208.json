@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 8,
-        "gmin": 24,
-        "gmax": 24,
+        "gmin": 16,
+        "gmax": 32,
         "max": 40
       }
     ],
@@ -73,6 +73,16 @@
         "label": "L'Alagnon à Joursac [Le Vialard]",
         "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
         "direct": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "c8d310b7-c526-4294-99f2-1dfb1ac5fac8",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/c8d310b7-c526-4294-99f2-1dfb1ac5fac8"
       }
     ]
   },

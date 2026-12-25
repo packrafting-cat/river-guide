@@ -8,7 +8,7 @@ const HOUR = 3600e3, EVERY = 6 * HOUR;
 /** Se borra medio día antes de la semana prometida, para que el rato entre limpiezas no la pase. */
 const IP_AGE = 6.5 * 24 * HOUR;
 /** Tablas con la huella de la IP en «ip» y la fecha de envío en «created». */
-export const IP_TABLES = ['ratings', 'votes', 'corrections', 'companion_proposals', 'descents', 'cover_proposals', 'hazards'];
+export const IP_TABLES = ['ratings', 'votes', 'corrections', 'companion_proposals', 'descents', 'cover_proposals', 'hazards', 'comments', 'fotos'];
 
 /** → true si ha tocado limpiar. Un fallo en una tabla no deja las demás sin limpiar. */
 export async function sweep(db, now = Date.now()) {
@@ -22,6 +22,7 @@ export async function sweep(db, now = Date.now()) {
   for (const t of IP_TABLES) await run(t, `UPDATE ${t} SET ip = '' WHERE ip <> '' AND created < ?`, old);
   await run('proposals', 'UPDATE proposals SET iph = NULL WHERE iph IS NOT NULL AND created < ?', old);
   await run('preguntas', 'DELETE FROM preguntas WHERE created < ?', new Date(now - 365 * 24 * HOUR).toISOString());
+  await run('fotos', "DELETE FROM fotos WHERE estado = 'subiendo' AND created < ?", new Date(now - 2 * 24 * HOUR).toISOString());
   await run('ai_use', 'DELETE FROM ai_use WHERE ts < ?', now - 24 * HOUR);
   // Lo contado sin haberlo activado (hasta el 24/12/2026 se contaba por defecto).
   for (const t of ['act_views', 'act_days']) await run(t, `DELETE FROM ${t} WHERE uid NOT IN (SELECT uid FROM act_people WHERE off = 0)`);

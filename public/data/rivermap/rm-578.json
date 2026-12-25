@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 1.25,
-        "gmin": 1.7,
-        "gmax": 1.7,
+        "gmin": 1.475,
+        "gmax": 2,
         "max": 2.3
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Le Tavignano à Antisanti - Pont du Faïo",
         "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
         "direct": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "b0c23e94-04e0-4842-88f4-7ed0e6ee1c25",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/b0c23e94-04e0-4842-88f4-7ed0e6ee1c25"
       }
     ]
   },

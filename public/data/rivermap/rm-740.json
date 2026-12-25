@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 0.58,
-        "gmin": 0.74,
-        "gmax": 0.74,
+        "gmin": 0.66,
+        "gmax": 0.82,
         "max": 0.9
       }
     ],
@@ -73,6 +73,16 @@
         "label": "La Dourbie à Dourbies [Le Mazet]",
         "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 1,4 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "71e660cb-a688-4f37-b30b-6b2b27698a68",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/71e660cb-a688-4f37-b30b-6b2b27698a68"
       }
     ]
   },

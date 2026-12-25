@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 6,
-        "gmin": 10,
-        "gmax": 10,
+        "gmin": 8,
+        "gmax": 11.5,
         "max": 13
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Thal (Martinsbrücke)",
         "note": "Estación oficial del mismo río que está cerca del tramo (a unos 1,8 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "ea175c7f-d3e1-5abb-a6dc-b702d8b7eb1c",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/ea175c7f-d3e1-5abb-a6dc-b702d8b7eb1c"
       }
     ]
   },

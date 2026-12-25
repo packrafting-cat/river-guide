@@ -59,11 +59,44 @@
   },
   "flow": {
     "gauge": "Sella en Pervis: como el tramo de arriba, desde 10 m³/s (1,00 m)",
-    "gaugeUrl": null,
-    "min": null,
+    "gaugeUrl": "https://visor.saichcantabrico.es/#estacion=1293",
+    "min": "10",
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "ranges": [
+      {
+        "src": "Al sur del Pirineo",
+        "on": "q",
+        "min": 10,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ],
+    "station": {
+      "src": "saih-cantabrico",
+      "id": "1293",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "saih-cantabrico",
+        "id": "1293",
+        "api": true,
+        "name": "SAI Cantábrico",
+        "url": "https://visor.saichcantabrico.es/#estacion=1293",
+        "label": "Pervis"
+      },
+      {
+        "src": "saih-cantabrico",
+        "id": "1299",
+        "api": true,
+        "name": "SAI Cantábrico",
+        "url": "https://visor.saichcantabrico.es/#estacion=1299",
+        "label": "Santianes"
+      }
+    ]
   },
   "profileRef": null,
   "image": null,

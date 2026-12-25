@@ -3,11 +3,11 @@
 import { loadIndex, riverKey, riverKeys, riverNames, searchRivers, similarRivers } from './tramo-existente.js?v=5';
 
 const CODES = 'AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FO FR GA GB GD GE GF GH GL GM GN GQ GR GT GW GY HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KI KM KN KP KR KW KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MH MK ML MM MN MR MT MU MV MW MX MY MZ NA NC NE NG NI NL NO NP NR NZ OM PA PE PF PG PH PK PL PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VN VU WS XK YE ZA ZM ZW'.split(' ');
-const LANGS = ['es', 'en', 'ca', 'fr', 'it'];
+const LANGS = ['es', 'en', 'ca', 'fr', 'it', 'pl'];
 // Otros nombres que la gente escribe.
 const ALIAS = { US: 'EEUU, EE. UU., USA, Norteamérica', GB: 'UK, Inglaterra, England, Gales, Wales, Gran Bretaña, Great Britain', NL: 'Holanda, Holland', CZ: 'República Checa, Czech Republic', BA: 'Bosnia', MK: 'Macedonia', MM: 'Birmania', CI: 'Costa de Marfil', TR: 'Turquía, Turkey' };
 // En la guía, Catalunya y Escocia también son países.
-const OWN = [['Catalunya', 'Catalonia', 'Catalunya', 'Catalogne', 'Catalogna', 'Cataluña'], ['Escocia', 'Scotland', 'Escòcia', 'Écosse', 'Scozia']];
+const OWN = [['Catalunya', 'Catalonia', 'Catalunya', 'Catalogne', 'Catalogna', 'Katalonia', 'Cataluña'], ['Escocia', 'Scotland', 'Escòcia', 'Écosse', 'Scozia', 'Szkocja']];
 // Los que más salen en la guía, primero mientras no se escribe nada.
 const FIRST = ['España', 'Francia', 'Catalunya', 'Italia', 'Portugal', 'Reino Unido', 'Escocia', 'Suiza', 'Austria', 'Eslovenia', 'Georgia', 'Montenegro', 'Bosnia y Herzegovina', 'Grecia', 'Noruega', 'Suecia', 'Marruecos', 'Estados Unidos'];
 
@@ -15,12 +15,12 @@ const key = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, 
 const lang = () => Math.max(0, LANGS.indexOf(globalThis.RG_LANG || 'es'));
 
 let list = null;
-/** [{ es, names: [es, en, ca, fr, it], keys }] */
+/** [{ es, names: [es, en, ca, fr, it, pl], keys }] */
 export function countries() {
   if (list) return list;
   const dn = LANGS.map((l) => { try { return new Intl.DisplayNames([l], { type: 'region' }); } catch { return null; } });
   const all = CODES.map((c) => { const names = dn.map((d) => d?.of(c) || c); return { es: names[0], names, more: (ALIAS[c] || '').split(', ').filter(Boolean) }; });
-  for (const [es, en, ca, fr, it, ...more] of OWN) all.push({ es, names: [es, en, ca, fr, it], more });
+  for (const [es, en, ca, fr, it, pl, ...more] of OWN) all.push({ es, names: [es, en, ca, fr, it, pl], more });
   list = all.map((c) => ({ ...c, keys: [...new Set([...c.names, ...c.more].map(key))] }));
   return list;
 }

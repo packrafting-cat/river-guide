@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 9,
-        "gmin": 12,
-        "gmax": 12,
+        "gmin": 10.5,
+        "gmax": 13.5,
         "max": 15
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Schwanberg",
         "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 2 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "b4cf9671-5c8c-5735-b9d9-ecb2c3f8e3d4",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/b4cf9671-5c8c-5735-b9d9-ecb2c3f8e3d4"
       }
     ]
   },

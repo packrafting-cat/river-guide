@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -101,7 +101,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/saussbach/saussbachschlucht-vorfahrt-zur-wolfsteiner-ohe-rm1055/">Saussbachschlucht (Vorfahrt zur Wolfsteiner Ohe)</a></td><td><a href="https://rivermap.org/hinweise.php?id=1055" target="_blank" rel="noopener" title="Rivermap · Saussbachschlucht (Vorfahrt zur Wolfsteiner Ohe)">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://graph.rivermap.org/calibration/cda681f3-651a-55f2-8643-613359ad3507" target="_blank" rel="noopener">cda681f3-651a-55f2-8643-613359ad3507 ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 1 tramo con medidor propio</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -110,7 +110,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Saussbach","map":[{"id":"rm-1055","n":"Saussbachschlucht (Vorfahrt zur Wolfsteiner Ohe)","p":"/rios/saussbach/saussbachschlucht-vorfahrt-zur-wolfsteiner-ohe-rm1055/","g":"III-IV","c":"#e0671f","s":[48.8105,13.5349],"e":[48.8191,13.518],"t":true,"k":2}],"flow":[{"id":"rm-1055","kind":"river","grade":"III-IV","flow":{"gauge":null,"gaugeUrl":null,"min":"5,5","good":"7,5","max":"10,5","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":5.5,"gmin":7.5,"gmax":7.5,"max":10.5}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=1055"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Saussbach","map":[{"id":"rm-1055","n":"Saussbachschlucht (Vorfahrt zur Wolfsteiner Ohe)","p":"/rios/saussbach/saussbachschlucht-vorfahrt-zur-wolfsteiner-ohe-rm1055/","g":"III-IV","c":"#e0671f","s":[48.8105,13.5349],"e":[48.8191,13.518],"t":true,"k":2}],"flow":[{"id":"rm-1055","kind":"river","grade":"III-IV","flow":{"gauge":null,"gaugeUrl":null,"min":"5,5","good":"7,5","max":"10,5","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":5.5,"gmin":6.5,"gmax":9,"max":10.5}],"stations":[{"src":"rivermap","id":"cda681f3-651a-55f2-8643-613359ad3507","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/cda681f3-651a-55f2-8643-613359ad3507"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=1055"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -120,6 +120,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

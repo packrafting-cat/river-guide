@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 1.45,
-        "gmin": 1.6,
-        "gmax": 1.6,
+        "gmin": 1.525,
+        "gmax": 1.65,
         "max": 1.7
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Puig",
         "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 3,9 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "a68cc788-92e9-513a-bcb9-94391d24dfd4",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/a68cc788-92e9-513a-bcb9-94391d24dfd4"
       }
     ]
   },

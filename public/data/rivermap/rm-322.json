@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 5,
-        "gmin": 10,
-        "gmax": 10,
+        "gmin": 7.5,
+        "gmax": 12.5,
         "max": 15
       }
     ],
@@ -73,6 +73,16 @@
         "label": "La Menoge à Bonne [Pont D 198]",
         "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 2,8 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "6d225bc7-2ed8-3187-bec5-37e6a41aa165",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/6d225bc7-2ed8-3187-bec5-37e6a41aa165"
       }
     ]
   },

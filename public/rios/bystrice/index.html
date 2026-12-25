@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -101,7 +101,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/bystrice/pstruzi-hroznetin-rm1312/">Pstruží - Hroznětín</a></td><td><a href="https://rivermap.org/hinweise.php?id=1312" target="_blank" rel="noopener" title="Rivermap · Pstruží - Hroznětín">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://graph.rivermap.org/calibration/a2ccee28-4f8a-4f88-982b-daba3e0e8934" target="_blank" rel="noopener">a2ccee28-4f8a-4f88-982b-daba3e0e8934 ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 1 tramo con medidor propio</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -110,7 +110,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Bystřice","map":[{"id":"rm-1312","n":"Pstruží - Hroznětín","p":"/rios/bystrice/pstruzi-hroznetin-rm1312/","g":"III","c":"#2378c8","s":[50.3453,12.8245],"e":[50.3145,12.8601],"t":true,"k":5.4}],"flow":[{"id":"rm-1312","kind":"river","grade":"III","flow":{"gauge":null,"gaugeUrl":null,"min":"7","good":"10","max":"15","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":7,"gmin":10,"gmax":10,"max":15}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=1312"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Bystřice","map":[{"id":"rm-1312","n":"Pstruží - Hroznětín","p":"/rios/bystrice/pstruzi-hroznetin-rm1312/","g":"III","c":"#2378c8","s":[50.3453,12.8245],"e":[50.3145,12.8601],"t":true,"k":5.4}],"flow":[{"id":"rm-1312","kind":"river","grade":"III","flow":{"gauge":null,"gaugeUrl":null,"min":"7","good":"10","max":"15","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":7,"gmin":8.5,"gmax":12.5,"max":15}],"stations":[{"src":"rivermap","id":"a2ccee28-4f8a-4f88-982b-daba3e0e8934","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/a2ccee28-4f8a-4f88-982b-daba3e0e8934"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=1312"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -120,6 +120,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

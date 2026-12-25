@@ -39,10 +39,10 @@ test('los dos manifiestos son la misma app y solo cambia la ventana', async () =
   assert.deepEqual({ ...a, display: '' }, { ...b, display: '' });
 });
 
-test('los textos están en los cuatro idiomas', async () => {
+test('los textos están en todos los idiomas', async () => {
   const texts = ['Instalar la app', 'Compartir esta página', 'Recargar', 'Volver', 'Enlace copiado ✓', 'Es esta misma web, con su icono y sin la barra del navegador. No ocupa casi nada y se actualiza sola.',
     ...Object.values(UA).flatMap((ua) => stepsFor({ device: deviceOf({ ua }), ua }))];
-  for (const l of ['en', 'ca', 'fr', 'it']) {
+  for (const l of ['en', 'ca', 'fr', 'it', 'pl']) {
     const d = JSON.parse(await readFile(new URL(`../public/i18n/${l}.json`, import.meta.url)));
     for (const t of texts) assert.ok(d[t], `${l}: ${t}`);
   }

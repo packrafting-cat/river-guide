@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 6.5,
-        "gmin": 12,
-        "gmax": 12,
+        "gmin": 9.25,
+        "gmax": 16,
         "max": 20
       }
     ],
@@ -73,6 +73,16 @@
         "label": "La Loire à Goudet",
         "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
         "direct": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "9661d71f-b98c-4c81-b5b8-9f142d3d654d",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/9661d71f-b98c-4c81-b5b8-9f142d3d654d"
       }
     ]
   },

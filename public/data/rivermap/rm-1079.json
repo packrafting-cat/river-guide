@@ -58,7 +58,7 @@
         "src": "Rivermap",
         "on": "h",
         "min": 0.45,
-        "gmin": 0.7,
+        "gmin": 0.575,
         "gmax": 0.7,
         "max": null
       }
@@ -73,6 +73,16 @@
         "label": "Le Viaur à Saint-Just-sur-Viaur [Le Cambon]",
         "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 4,1 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "37a23f03-4331-4675-9ecf-f6be5b16bf9e",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/37a23f03-4331-4675-9ecf-f6be5b16bf9e"
       }
     ]
   },

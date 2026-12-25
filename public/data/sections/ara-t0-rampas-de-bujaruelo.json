@@ -87,6 +87,16 @@
         "gmin": 15,
         "gmax": 24
       }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "6971bf95-9d38-42a3-8008-f244aca96d26",
+        "api": true,
+        "name": "Medidor de RiverMap (indirecto: lejos del tramo o en otro río)",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/6971bf95-9d38-42a3-8008-f244aca96d26"
+      }
     ]
   },
   "profileRef": {

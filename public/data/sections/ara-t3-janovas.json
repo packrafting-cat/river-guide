@@ -125,12 +125,12 @@
   "companions": [
     "josep-vilella",
     "dirk-howing",
-    "nicolas",
     "angel-benedito",
     "josemi-fortea",
     "virginie-simarro",
     "vanessa-boldu"
   ],
+  "companionsOthers": 1,
   "countries": null,
   "track": {
     "km": 20.56,

@@ -110,6 +110,14 @@
         "name": "ehyd.gv.at (Austria)",
         "url": "https://hydro.tirol.gv.at/#/Wasserstand?station=202036",
         "label": "Landeck-Bruggen"
+      },
+      {
+        "src": "rivermap",
+        "id": "778e8279-48fa-57f8-ac35-e4fef0ebf9b8",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/778e8279-48fa-57f8-ac35-e4fef0ebf9b8"
       }
     ]
   },

@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -101,7 +101,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/taverone/comano-crespiano-rm3100/">Comano - Crespiano</a></td><td><a href="https://rivermap.org/hinweise.php?id=3100" target="_blank" rel="noopener" title="Rivermap · Comano - Crespiano">↗</a></td></tr><tr><td><a href="/rios/taverone/bivio-di-comano-licciana-nardi-rm3101/">Bivio di Comano - Licciana Nardi</a></td><td><a href="https://rivermap.org/hinweise.php?id=3101" target="_blank" rel="noopener" title="Rivermap · Bivio di Comano - Licciana Nardi">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://graph.rivermap.org/calibration/651c3272-0d9b-409d-986c-7e121a2bd9a9" target="_blank" rel="noopener">651c3272-0d9b-409d-986c-7e121a2bd9a9 ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 1 tramo con medidor propio</small></li><li><a href="https://graph.rivermap.org/calibration/9c01dc44-52d7-4e47-86d9-b2270f695c89" target="_blank" rel="noopener">9c01dc44-52d7-4e47-86d9-b2270f695c89 ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 1 tramo con medidor propio</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -110,7 +110,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Taverone","map":[{"id":"rm-3100","n":"Comano - Crespiano","p":"/rios/taverone/comano-crespiano-rm3100/","g":"III-IV","c":"#e0671f","s":[44.2909,10.1385],"e":[44.2874,10.1014],"t":true,"k":3.5},{"id":"rm-3101","n":"Bivio di Comano - Licciana Nardi","p":"/rios/taverone/bivio-di-comano-licciana-nardi-rm3101/","g":"IV","c":"#e0671f","s":[44.2846,10.0784],"e":[44.2647,10.041],"t":true,"k":4.1}],"flow":[{"id":"rm-3100","kind":"river","grade":"III-IV","flow":{"gauge":null,"gaugeUrl":null,"min":"80","good":"100","max":"120","units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0.8,"gmin":0.9,"gmax":1.1,"max":1.2}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=3100"}},{"id":"rm-3101","kind":"river","grade":"IV","flow":{"gauge":null,"gaugeUrl":null,"min":"160","good":"180","max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":1.6,"gmin":1.8,"gmax":1.8,"max":null}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=3101"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Taverone","map":[{"id":"rm-3100","n":"Comano - Crespiano","p":"/rios/taverone/comano-crespiano-rm3100/","g":"III-IV","c":"#e0671f","s":[44.2909,10.1385],"e":[44.2874,10.1014],"t":true,"k":3.5},{"id":"rm-3101","n":"Bivio di Comano - Licciana Nardi","p":"/rios/taverone/bivio-di-comano-licciana-nardi-rm3101/","g":"IV","c":"#e0671f","s":[44.2846,10.0784],"e":[44.2647,10.041],"t":true,"k":4.1}],"flow":[{"id":"rm-3100","kind":"river","grade":"III-IV","flow":{"gauge":null,"gaugeUrl":null,"min":"80","good":"100","max":"120","units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0.8,"gmin":0.9,"gmax":1.1,"max":1.2}],"stations":[{"src":"rivermap","id":"651c3272-0d9b-409d-986c-7e121a2bd9a9","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/651c3272-0d9b-409d-986c-7e121a2bd9a9"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=3100"}},{"id":"rm-3101","kind":"river","grade":"IV","flow":{"gauge":null,"gaugeUrl":null,"min":"160","good":"180","max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":1.6,"gmin":1.7,"gmax":2,"max":null}],"stations":[{"src":"rivermap","id":"9c01dc44-52d7-4e47-86d9-b2270f695c89","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/9c01dc44-52d7-4e47-86d9-b2270f695c89"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=3101"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -120,6 +120,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

@@ -3,8 +3,10 @@
  *
  *   GET /api/flow/<fuente>/<estación>?days=1|7|30|90|365|1095|all  → { station, last, trend, series, stats, daily, … }  (público)
  *   GET /api/flow/refresh?max=8                     → pone al día las estaciones más atrasadas  (público, con freno)
+ *   GET /api/flow/refresh?max=8&importados=1        → lo mismo y, después, las de los tramos de RiverMap (las pide el recolector)
  *   GET /api/flow/day?t=<tramo>&d=AAAA-MM-DD[&h=HH:MM] → caudal de ese día en los medidores del tramo (descensos)
  *   GET /api/flow/levels                            → nivel actual de cada tramo, para el filtro y la capa del mapa
+ *   GET /api/flow/rivermap[?fuentes=1]              → pone al día los medidores de los tramos de RiverMap (o enseña sus fuentes y condiciones)
  *   GET /api/flow/status                            → estado de cada estación (última lectura, error)
  *   GET /api/flow/sources                           → fuentes con API, licencias y créditos
  *
@@ -28,16 +30,22 @@ import { arpaPiemonte } from '../../_lib/flow-arpa.js';
 import { cfrToscana } from '../../_lib/flow-toscana.js';
 import { inspectIngestOIDC } from '../../_lib/ingest-oidc.js';
 import { dayFlow } from '../../_lib/flow-day.js';
-import { ebroDays, ebroTime } from '../../_lib/flow-ebro.js';
+import { ebroDays, ebroTime, savedDays } from '../../_lib/flow-ebro.js';
+import { gotaStation } from '../../_lib/flow-gota.js';
+import { RED_TTL, isUuid, redGauges, redNow, redReady, redSource, redSources, redStation, refreshRed } from '../../_lib/flow-rivermap-red.js';
+import { due } from '../../_lib/invitaciones-programadas.js';
+import { sendDue } from '../../_lib/members.js';
+import { notifyAdmins } from '../../_lib/push.js';
 import { judge } from '../../_lib/flow-alerts.js';
 import { ensureFlow, lastFrom, merge, readPoints, round, savePoints, stationRow, thin, unpack } from '../../_lib/flow-store.js';
 
-const SOURCES = { ...BASE_SOURCES, ehyd, 'arpa-piemonte': arpaPiemonte, 'cfr-toscana': cfrToscana };
+const SOURCES = { ...BASE_SOURCES, ehyd, 'arpa-piemonte': arpaPiemonte, 'cfr-toscana': cfrToscana, rivermap: redSource };
 const DAY = 864e5, HOUR = 36e5;
 const TTL = 20 * 60e3;            // como mucho una consulta a la fuente cada 20 min por estación
 /** ¿La lee este servidor? Las fuentes `pushed` no, salvo las estaciones que su `ready` dé por buenas (SAIH Ebro con la API de RiverMap). */
 const reads = (src, sid, env) => !!SOURCES[src] && (!SOURCES[src].pushed || !!SOURCES[src].ready?.(sid, env));
 const ttlOf = (src) => SOURCES[src]?.ttl || TTL;
+const LAZY_TTL = 2.5 * HOUR;       // las `lazy` (tramos de RiverMap): con el recolector horario, una lectura cada 3 h
 const BACKFILL = 7 * DAY;         // la primera vez se piden los últimos 7 días (si la fuente los tiene)
 const DAY_ROWS = 40000;           // filas que el caudal puede escribir al día (UTC); el resto queda para las cuentas y lo demás
 const KEEP = 400 * DAY;           // lecturas guardadas (lo anterior queda en flow_daily, por días)
@@ -206,12 +214,18 @@ const DAILY = {
   'saih-ebro': { credit: 'SAIH Ebro', extremes: true, async get(sid, from, env) {
     return (await ebroDays(env, sid)).map(([d, q, qmin, qmax, h, hmin, hmax]) => [ebroTime(d) + 12 * HOUR, q, h, qmin, hmin, qmax, hmax]).filter((p) => p[0] >= from);
   } },
+  // Medias diarias guardadas en la guía. Júcar: Anuario de Aforos, hasta septiembre de 2022 (scripts/anuario-aforos-historico.mjs).
+  // Cantábrico: lo mismo y, desde entonces, la descarga de su SAI (scripts/sai-cantabrico-historico.mjs); donde no hay caudal, nivel.
+  // `v` cambia cuando se añaden días, para no servir la copia guardada en la caché.
+  ...Object.fromEntries([['saih-jucar', () => 'Anuario de Aforos, MITECO', 1], ['saih-cantabrico', (sid) => (gotaStation('saih-cantabrico', sid)?.roea ? 'Anuario de Aforos, MITECO, y SAI Cantábrico' : 'SAI Cantábrico'), 2]].map(([src, credit, v]) => [src, { credit, v, async get(sid, from, env) {
+    return (await savedDays(env, src, sid)).map(([d, q, , , h]) => [ebroTime(d) + 12 * HOUR, q, h ?? null]).filter((p) => p[0] >= from);
+  } }])),
 };
 async function dailyBefore(src, sid, from, to, env) {
   const D = DAILY[src];
   if (!D || to - from < 2 * DAY) return [];
   const c = typeof caches !== 'undefined' ? caches.default : null;
-  const cacheKey = `https://flow-daily.invalid/${src}/${encodeURIComponent(sid)}/${ymd(from)}`;
+  const cacheKey = `https://flow-daily.invalid/${src}/${encodeURIComponent(sid)}/${ymd(from)}${D.v ? `/${D.v}` : ''}`;
   try {
     const hit = c && await c.match(cacheKey);
     let pts = hit ? await hit.json() : null;
@@ -288,7 +302,10 @@ async function rollup(db) {
 
 async function station(db, env, request, src, sid) {
   const list = await stationList(env, request);
-  const info = list.get(`${src}:${sid}`);
+  // Medidores de RiverMap: solo los de sus tramos y si se sabe de qué organismo son los datos.
+  const mine = src === 'rivermap' && isUuid(sid) && redReady(env) ? (await redGauges(env, request))[sid] : null;
+  const red = mine && await redStation(db, sid);
+  const info = red ? { name: red.name, url: red.url, tramos: Object.keys(mine) } : list.get(`${src}:${sid}`);
   if (!SOURCES[src] || !info) return json({ error: 'Estación desconocida: no está en la hoja de Packrafting.cat' }, 404);
   const q = new URL(request.url).searchParams.get('days');
   const all = q === 'all';
@@ -340,13 +357,15 @@ async function station(db, env, request, src, sid) {
     const d = await dailyBefore(src, sid, all ? ALL_FROM : t0, to, env);
     if (d.length) {
       // Sin lecturas propias, el histórico acaba el último día de la fuente, no hoy.
-      const until = series.length ? to : d.at(-1)[0];
+      const end = d.at(-1)[0], until = series.length ? to : end;
+      // Meses o años sin nada entre el histórico y nuestras lecturas (Júcar): la ficha lo dice y corta la línea.
+      const gap = series.length && to - end > 60 * DAY;
       series = [...d.map((p) => p.slice(0, 3)), ...series];
       statPts = [...d, ...statPts];
-      daily = { from: d[0][0], until, n: d.length, credit: DAILY[src].credit, ...(DAILY[src].extremes ? { extremes: true } : {}) };
+      daily = { from: d[0][0], until: gap ? end : until, ...(gap ? { gapTo: to } : {}), n: d.length, credit: typeof DAILY[src].credit === 'function' ? DAILY[src].credit(sid) : DAILY[src].credit, ...(DAILY[src].extremes ? { extremes: true } : {}) };
     }
   }
-  const stats = statsFor(statPts, t0);
+  const stats = statsFor(statPts, all ? ALL_FROM : t0);
   // La tendencia sale siempre de las lecturas de las últimas horas (en los rangos largos la serie es diaria).
   let recent = series;
   if (long || (days || 0) > 7) {
@@ -360,7 +379,7 @@ async function station(db, env, request, src, sid) {
     if (step) series = coarsen(series, step);
   }
   const first = Math.min(saved?.t ?? Infinity, firstDay?.d ?? Infinity, daily?.from ?? Infinity, unpack(row?.buf)[0]?.t ?? Infinity, fresh[0]?.t ?? Infinity);
-  const S = SOURCES[src];
+  const S = red ? { ...SOURCES[src], ...red.source } : SOURCES[src];
   // Último valor de cada magnitud por separado: hay fuentes que publican el caudal con retraso respecto al
   // nivel (SEPA, unos 45 min), así que la lectura más reciente puede traer solo uno de los dos.
   let { q: vq = null, tq = null, h: vh = null, th = null } = lastFrom(row) || {};
@@ -371,7 +390,7 @@ async function station(db, env, request, src, sid) {
   const last = tq || th ? { t: Math.max(tq || 0, th || 0), q: vq, tq, h: vh, th } : null;
   return json({
     station: { src, id: sid, name: info.name, url: info.url || S.page(sid), tramos: info.tramos?.length || 0 },
-    source: { name: S.name, country: S.country, license: S.license, ...(S.licenseUrl ? { licenseUrl: S.licenseUrl, changes: S.changes } : {}), credit: S.credit, home: S.home, ...(S.step ? { step: S.step } : {}), ...(S.staleHours ? { staleHours: S.staleHours } : {}) },
+    source: { name: S.name, country: S.country, license: S.license, ...(S.licenseUrl ? { licenseUrl: S.licenseUrl, changes: S.changes } : {}), credit: S.credit, ...(S.short ? { short: S.short } : {}), home: S.home, ...(S.step ? { step: S.step } : {}), ...(S.staleHours ? { staleHours: S.staleHours } : {}) },
     last, trend: { q: trend(recent, 1), h: trend(recent, 2) }, stale: last ? Date.now() - last.t > freshMs(src) : null,
     series, days: all ? 'all' : days, stats, step: step ? step / DAY : long ? 1 : null,
     since: Number.isFinite(first) ? first : null,
@@ -387,18 +406,19 @@ async function station(db, env, request, src, sid) {
  * consulta por estación cada 20 min (TTL).
  */
 async function refreshAll(db, env, request) {
-  const max = Math.min(Number(new URL(request.url).searchParams.get('max')) || 8, 8);
+  const q = new URL(request.url).searchParams, max = Math.min(Number(q.get('max')) || 8, 8);
+  const imported = q.get('importados') === '1'; // sin esto, quien abre el mapa no espera a las `lazy`
   const lastRun = await db.prepare("SELECT v FROM flow_meta WHERE k = 'refresh'").first();
   if (lastRun && Date.now() - Number(lastRun.v) < 3e3) return json({ skipped: 'Acaba de empezar otra tanda; espera unos segundos' });
-  const list = [...(await stationList(env, request)).values()].filter((s) => reads(s.src, s.id, env) && !s.lazy);
+  const list = [...(await stationList(env, request)).values()].filter((s) => reads(s.src, s.id, env) && (imported || !s.lazy));
   // `pending: 0` para que quien llama por tandas (el mapa, el recolector) no siga insistiendo.
   if (!await hasRoom(db)) return json({ stations: list.length, refreshed: 0, pending: 0, done: [], paused: `El caudal ya ha escrito hoy ${DAY_ROWS} filas: sigue a las 00:00 UTC` });
   let rows = written(await setMeta(db, 'refresh'));
   const { results } = await db.prepare('SELECT key, fetched FROM flow_stations').all();
   const byKey = new Map((results || []).map((r) => [r.key, r]));
   const late = list.map((s) => ({ s, row: byKey.get(`${s.src}:${s.id}`) }))
-    .filter(({ s, row }) => !row || Date.now() - (row.fetched || 0) > ttlOf(s.src))
-    .sort((a, b) => (a.row?.fetched || 0) - (b.row?.fetched || 0));
+    .filter(({ s, row }) => !row || Date.now() - (row.fetched || 0) > (s.lazy ? LAZY_TTL : ttlOf(s.src)))
+    .sort((a, b) => !!a.s.lazy - !!b.s.lazy || (a.row?.fetched || 0) - (b.row?.fetched || 0));
   const todo = late.slice(0, max);
   if (todo.length) {
     const { results: full } = await db.prepare(`SELECT * FROM flow_stations WHERE key IN (${todo.map(() => '?').join(', ')})`).bind(...todo.map(({ s }) => `${s.src}:${s.id}`)).all();
@@ -491,14 +511,18 @@ async function levels(db, env, request) {
     const l = lastFrom(r), near = (t) => t != null && t >= r.last_t - FRESH;
     return [r.key, { key: r.key, fetched: r.fetched, last_t: r.last_t, ...(near(l?.tq) ? { q: l.q, tq: l.tq } : { q: null, tq: null }), ...(near(l?.th) ? { h: l.h, th: l.th } : { h: null, th: null }) }];
   }));
-  const now = Date.now();
+  const now = Date.now(), red = await redNow(db, env);
+  // SAIH Ebro que solo nos llega por RiverMap: cuenta como una lectura más de esa estación.
+  for (const [sid, uuid] of Object.entries(red.eb || {})) {
+    const l = red.r.get(uuid), key = `saih-ebro:${sid}`;
+    if (l && l.t > (rows.get(key)?.last_t || 0)) rows.set(key, { key, fetched: now, last_t: l.t, q: l.q, tq: l.tq, h: l.h, th: l.th });
+  }
   // Estaciones de cada tramo: primero en el orden de la ficha (flow-alerts.json) y después el resto.
   const of = new Map([...alerts.values()].map((a) => [a.id, [...a.stations]]));
   const references = new Map();
   let late = 0;
   for (const [key, s] of allowedList) {
-    if (s.lazy) continue; // solo se consulta al abrir la ficha
-    if (reads(s.src, s.id, env) && now - (rows.get(key)?.fetched || 0) > ttlOf(s.src)) late++;
+    if (!s.lazy && reads(s.src, s.id, env) && now - (rows.get(key)?.fetched || 0) > ttlOf(s.src)) late++;
     for (const id of s.referenceTramos || []) {
       if (!references.has(id)) references.set(id, []);
       references.get(id).push({ key, station: s.name || s.id });
@@ -522,6 +546,18 @@ async function levels(db, env, request) {
     const l = !j.fresh ? 'stale' : !j.level ? 'norange' : j.level === 'in' ? 'good' : j.level;
     tramos[id] = { l, on: j.on, v: j.v, t: j.t };
   }
+  // Tramos con el medidor de RiverMap. En los nuestros, solo si los de la hoja no dan una lectura reciente. En los importados, si no tiene una lectura reciente, vale antes la de referencia.
+  const gauges = red.r.size ? await redGauges(env, request) : {}, old = new Map();
+  for (const [uuid, last] of red.r) {
+    for (const [id, r] of Object.entries(gauges[uuid] || {})) {
+      const j = judge(last, r ? [{ src: 'Rivermap', on: r[0], min: r[1], gmin: r[2], gmax: r[3], max: r[4] }] : []);
+      if (!j) continue;
+      const x = { l: !j.level ? 'norange' : j.level === 'in' ? 'good' : j.level, on: j.on, v: j.v, t: j.t };
+      // Su medidor manda si es el único con rango: el nuestro solo daría «sin rango».
+      if (tramos[id] && tramos[id].l !== 'stale' && !(tramos[id].l === 'norange' && j.level && now - j.t <= FRESH)) continue;
+      if (now - j.t <= FRESH) tramos[id] = x; else old.set(id, { ...x, l: 'stale' });
+    }
+  }
   // Una referencia nunca entra en judge con rangos ni sustituye una lectura directa disponible.
   for (const [id, refs] of references) {
     if (tramos[id]) continue;
@@ -532,7 +568,8 @@ async function levels(db, env, request) {
     }).filter(Boolean);
     tramos[id] = values.find(x => !x.stale) || values[0] || { l: 'reference', reference: refs[0].station };
   }
-  return json({ now, late, tramos }, 200, 'public, max-age=30');
+  for (const [id, x] of old) if (!tramos[id] || tramos[id].v == null || tramos[id].stale) tramos[id] = x;
+  return json({ now, late, ...(red.late ? { lateRm: true } : {}), tramos }, 200, 'public, max-age=30');
 }
 
 export async function onRequest({ request, env, params }) {
@@ -543,9 +580,14 @@ export async function onRequest({ request, env, params }) {
   if (!env.DB) return json({ error: 'Falta la base de datos (binding DB)' }, 500);
   try {
     if (isIngest) return await ingest(env.DB, env, request);
+    // El Worker flow-cron llama aquí cada 3 minutos: si hay invitaciones a socios programadas para ahora, van primero.
+    if (parts[0] === 'refresh' && await due(env.DB)) return json({ skipped: 'invitaciones', sent: await sendDue(env.DB, env, (x) => notifyAdmins(env.DB, x)) });
     await ensureFlow(env.DB);
     if (parts[0] === 'sources') return json(Object.fromEntries(Object.entries(SOURCES).map(([k, s]) => [k, { name: s.name, country: s.country, license: s.license, ...(s.licenseUrl ? { licenseUrl: s.licenseUrl, changes: s.changes } : {}), credit: s.credit, home: s.home }])), 200, 'public, max-age=3600');
     if (parts[0] === 'refresh') return await refreshAll(env.DB, env, request);
+    if (parts[0] === 'rivermap' && parts.length === 1) {
+      return new URL(request.url).searchParams.get('fuentes') ? json(await redSources(env.DB, env, request), 200, 'public, max-age=300') : json({ ...(await refreshRed(env.DB, env, request)), ttl: RED_TTL });
+    }
     if (parts[0] === 'levels') return await levels(env.DB, env, request);
     if (parts[0] === 'day') {
       const q = new URL(request.url).searchParams, sid = q.get('t') || '';

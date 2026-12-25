@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 0.6,
-        "gmin": 0.8,
-        "gmax": 0.8,
+        "gmin": 0.7,
+        "gmax": 0.875,
         "max": 0.95
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Golling",
         "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 2,4 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "cba91b0d-de56-55e0-b74c-e21c7dbd1e95",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/cba91b0d-de56-55e0-b74c-e21c7dbd1e95"
       }
     ]
   },

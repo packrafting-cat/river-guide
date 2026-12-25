@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 6,
-        "gmin": 9,
-        "gmax": 9,
+        "gmin": 7.5,
+        "gmax": 10.5,
         "max": 12
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Hopfreben",
         "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
         "direct": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "53f753c8-a9a8-551f-b290-b3a3f0ae661c",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/53f753c8-a9a8-551f-b290-b3a3f0ae661c"
       }
     ]
   },

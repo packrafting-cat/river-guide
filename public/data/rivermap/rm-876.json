@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 20,
-        "gmin": 40,
-        "gmax": 40,
+        "gmin": 30,
+        "gmax": 50,
         "max": 60
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Le Duzon à Saint-Barthélemy-le-Plain [SMBVD]",
         "note": "Estación oficial del mismo río que está en este mismo tramo. No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "4bb60491-b9ef-3945-9339-4bb34fc7bff3",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/4bb60491-b9ef-3945-9339-4bb34fc7bff3"
       }
     ]
   },

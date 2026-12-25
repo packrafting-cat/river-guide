@@ -4,6 +4,7 @@
 // (mín., máx. y media) y enlaces a la fuente.
 // Los datos salen de /api/flow/<fuente>/<estación> (functions/api/flow). Las fuentes sin API se muestran
 // solo como enlace.
+import { linkNote, starHtml } from './nota-caudal.js?v=1';
 import { getSettings, fmtFlow } from './settings.js?v=3';
 import { ebroNow } from './saih-ebro-directo.js';
 
@@ -16,7 +17,7 @@ const DAYMS = 864e5;
 const HISTORY = new Set(['saih-ebro']);
 const fmtDate = (t) => new Date(t).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
 const cache = new Map();
-const SRC_NAME = { hubeau: "Hub'Eau · Vigicrues", usgs: 'USGS', sepa: 'SEPA', arso: 'ARSO', smhi: 'SMHI', ehyd: 'ehyd.gv.at', 'saih-ebro': 'SAIH Ebro', 'saih-jucar': 'SAIH Júcar', 'saih-minosil': 'SAIH Miño-Sil', 'saih-duero': 'SAIH Duero', 'saih-guadalquivir': 'SAIH Guadalquivir', 'augas-galicia': 'MeteoGalicia', aca: 'ACA', syke: 'SYKE', nve: 'NVE', riverapp: 'RiverApp', rivermap: 'Rivermap' };
+const SRC_NAME = { hubeau: "Hub'Eau · Vigicrues", usgs: 'USGS', sepa: 'SEPA', arso: 'ARSO', smhi: 'SMHI', ehyd: 'ehyd.gv.at', 'saih-ebro': 'SAIH Ebro', 'saih-jucar': 'SAIH Júcar', 'saih-cantabrico': 'SAI Cantábrico', 'saih-minosil': 'SAIH Miño-Sil', 'saih-duero': 'SAIH Duero', 'saih-guadalquivir': 'SAIH Guadalquivir', 'augas-galicia': 'MeteoGalicia', aca: 'ACA', syke: 'SYKE', nve: 'NVE', riverapp: 'RiverApp', rivermap: 'Rivermap' };
 // Fuentes que solo dan la media diaria (SYKE): el valor vale más horas y se enseña el día, no la hora.
 const dayMean = (x) => x?.source?.step === 'day';
 const dayText = (t) => `Media diaria del ${new Date(t).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', timeZone: 'UTC' })}`;
@@ -62,7 +63,8 @@ function status(v, r) {
     if (v > r.good[1]) return ['fair-high', 'Alto: entre el óptimo y el máximo'];
     return ['good', 'En el rango óptimo'];
   }
-  return ['good', 'Dentro del rango orientativo'];
+  // Sin máximo conocido no se dice que esté bien: podría ir en crecida (igual que levelOf).
+  return r.max == null ? null : ['good', 'Dentro del rango orientativo'];
 }
 
 /** Opciones del desplegable: estaciones de la hoja (con datos o solo enlace) y la página del tramo en Rivermap. */
@@ -75,9 +77,9 @@ function optionsFor(d) {
     label: `${s.label || s.name}${s.label ? ` · ${s.name}` : ''}${s.reference && !s.direct ? ' · Referencia orientativa' : ''}${s.api || (s.id && HISTORY.has(s.src)) ? '' : ' (solo enlace)'}`,
   });
   const list = stations.map(toOption);
-  if (!list.length && f.gaugeUrl) list.push({ key: `link:${f.gaugeUrl}`, api: false, url: f.gaugeUrl, label: `${f.gauge || 'Medidor'} (solo enlace)` });
+  if (!list.some((o) => o.src !== 'rivermap' || !o.api) && f.gaugeUrl) list.push({ key: `link:${f.gaugeUrl}`, api: false, url: f.gaugeUrl, label: `${f.gauge || 'Medidor'} (solo enlace)` });
   list.push(...(f.references || []).map(s => toOption({ ...s, reference: true })));
-  if (d.links?.rivermapGauge) list.push({ key: `link:${d.links.rivermapGauge}`, api: false, url: d.links.rivermapGauge, label: `RiverMap · nivel actual${d.rivermap?.indirect ? ' (medidor indirecto)' : ''} (solo enlace)` });
+  if (d.links?.rivermapGauge && !stations.some((s) => s.src === 'rivermap' && s.api)) list.push({ key: `link:${d.links.rivermapGauge}`, api: false, url: d.links.rivermapGauge, label: `RiverMap · nivel actual${d.rivermap?.indirect ? ' (medidor indirecto)' : ''} (solo enlace)` });
   if (d.links?.rivermap && !list.some((o) => o.url === d.links.rivermap)) list.push({ key: `link:${d.links.rivermap}`, api: false, url: d.links.rivermap, label: 'Rivermap · tramo (solo enlace)' });
   return list;
 }
@@ -212,7 +214,7 @@ export function mountFlow(el, d) {
   }
 
   function render(o, x) {
-    const range = o.history ? historyRange(o) : !o.reference && o.key === mainKey ? baseRange : null;
+    const range = o.history || o.src === 'rivermap' ? historyRange(o) : !o.reference && o.key === mainKey ? baseRange : null;
     const pageUrl = x.station?.url || o.url;
     const srcLink = `<a href="${esc(pageUrl)}" target="_blank" rel="noopener">${esc(x.station?.name || o.label)} ↗</a>`;
     if (!x.last) {
@@ -245,9 +247,9 @@ export function mountFlow(el, d) {
         <div class="fl-seg" role="group" aria-label="Periodo">${RANGES.map(([n, t]) => `<button type="button" data-days="${n}" aria-pressed="${n === st.days}">${t}</button>`).join('')}</div>
         ${hasQ && hasH ? `<div class="fl-seg" role="group" aria-label="Magnitud"><button type="button" data-on="q" aria-pressed="${st.on === 'q'}">Caudal</button><button type="button" data-on="h" aria-pressed="${st.on === 'h'}">Nivel</button></div>` : ''}
       </div>
-      ${(W = Math.max(300, Math.round(body.clientWidth || 600)), H = W > 900 ? 240 : W > 600 ? 200 : 170, chart(x.series, st.on, range && range.on === st.on ? range : null, st.days, x.stats?.[st.on]))}
+      ${(W = Math.max(300, Math.round(body.clientWidth || 600)), H = W > 900 ? 240 : W > 600 ? 200 : 170, chart(x.series, st.on, range && range.on === st.on ? range : null, st.days, x.stats?.[st.on], x.daily ? Math.max(x.daily.gapTo ? 3 : 30, (x.step || 1) * 2.2) * DAYMS : Infinity))}
       ${statsHtml(x.stats?.[st.on], st.on, x)}
-      ${x.daily ? `<p class="fl-note">Hasta el ${esc(new Date(x.daily.until).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }))}, medias diarias (${esc(x.daily.credit || 'fuente oficial')}); desde entonces, las lecturas que guarda la guía.</p>`
+      ${x.daily ? `<p class="fl-note">Hasta el ${esc(new Date(x.daily.until).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }))}, medias diarias (${esc(x.daily.credit || 'fuente oficial')}); ${x.daily.gapTo ? `sin datos hasta el ${esc(new Date(x.daily.gapTo).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }))}, cuando la guía empezó a guardar lecturas` : 'desde entonces, las lecturas que guarda la guía'}.</p>`
         : x.since && (st.days === 'all' || Date.now() - x.since < st.days * DAYMS * 0.9) ? `<p class="fl-note">Histórico disponible desde el ${esc(new Date(x.since).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }))}: la guía va guardando las lecturas (las de cada 30 min durante 400 días y, después, el resumen de cada día).</p>` : ''}
       ${x.step && x.step > 1 ? `<p class="fl-note">Para que se lea bien, el gráfico muestra la media de cada ${x.step >= 28 ? 'mes' : 'semana'}; las estadísticas se calculan con los datos diarios.</p>` : ''}
       <p class="fl-foot">Fuente: ${srcLink} · Datos de ${x.source?.home ? `<a href="${esc(x.source.home)}" target="_blank" rel="noopener">${esc(x.source.credit)}</a>` : esc(x.source?.credit || '')}${x.source?.license ? ` <span class="fl-lic">(${x.source.licenseUrl ? `<a href="${esc(x.source.licenseUrl)}" target="_blank" rel="noopener license">${esc(x.source.license)}</a>` : esc(x.source.license)})</span>${x.source.changes ? `. <span>${esc(x.source.changes.replace(/\.$/, ''))}</span>` : ''}` : ''}.
@@ -398,10 +400,12 @@ function rangesOf(f) {
   return r ? [{ src: 'Rivermap', on: r.on, min: r.min, gmin: r.good?.[0] ?? null, gmax: r.good?.[1] ?? null, max: r.max }] : [];
 }
 /**
- * SAIH Ebro: solo valen el rango de Packrafting.cat y el de RiverMap si es de esta misma estación (flow.rangeStation, que pone
+ * SAIH Ebro: solo valen el rango de la hoja (de Packrafting.cat o del libro que cita) y el de RiverMap si es de esta misma estación (flow.rangeStation, que pone
  * scripts/range-gauge.mjs). Los de otras guías no dicen de qué estación son: podrían dar por bueno un río en crecida.
  */
-const rangesFor = (d, o) => (!o.history ? rangesOf(d.flow) : (d.flow?.ranges || []).filter((r) => (r.src === 'Packrafting.cat' && d.flow.stations?.[0]?.id === o.id) || (r.src === 'Rivermap' && d.flow.rangeStation === `${o.src}:${o.id}`)));
+// Con el medidor de RiverMap solo vale el rango de RiverMap, que es el que se dio para él.
+const SHEET_SRC = ['Packrafting.cat', 'Al sur del Pirineo']; // los mismos que en scripts/flow-ranges.mjs (lo comprueba la prueba)
+const rangesFor = (d, o) => (o.src === 'rivermap' ? rangesOf(d.flow).filter((r) => r.src === 'Rivermap') : !o.history ? rangesOf(d.flow) : (d.flow?.ranges || []).filter((r) => (SHEET_SRC.includes(r.src) && d.flow.stations?.[0]?.id === o.id) || (r.src === 'Rivermap' && d.flow.rangeStation === `${o.src}:${o.id}`)));
 const fmtV = (v, on) => (on === 'q' ? fmtQ(v) : fmtH(v));
 /** Partes del rango con el nivel al que corresponde cada una (mismos colores que LEVELS y el mapa). */
 const rangeParts = (r) => [
@@ -423,6 +427,16 @@ const rangeMini = (r) => {
     r.gmin != null && ['good', r.gmin === r.gmax || r.gmax == null ? n(r.gmin) : `${n(r.gmin)}–${n(r.gmax)}`],
     r.max != null && ['vhigh', `≤ ${n(r.max)}`],
   ].filter(Boolean).map(([c, t]) => `<span class="fs-r ${c}">${esc(t)}</span>`).join(' · ');
+};
+/** Barra del rango con una marca en el valor de ahora. Es un dibujo de lo que ya dice el texto; solo se ve en la página del tramo. */
+const barHtml = (r, v) => {
+  if (r.gmin == null || (r.gmax ?? r.max) == null) return '';
+  const top = Math.max(r.max ?? r.gmax * 1.5, r.gmax ?? 0, r.gmin) * 1.1;
+  if (!(top > 0)) return '';
+  const steps = [['vlow', r.min ?? 0], ['low', r.gmin], ['good', r.gmax ?? r.max], ['high', r.max ?? top], ['vhigh', top]];
+  let from = 0;
+  const parts = steps.map(([c, to]) => { const w = Math.max(0, to - from); from = Math.max(from, to); return w ? `<i class="${c}" style="flex-grow:${+(w / top).toFixed(4)}"></i>` : ''; }).join('');
+  return `<div class="fs-bar" aria-hidden="true">${parts}<b style="left:${Math.min(100, Math.max(0, (v / top) * 100)).toFixed(1)}%"></b></div>`;
 };
 const toggleHtml = (on) => `<button type="button" class="fs-toggle" aria-expanded="${!on}" aria-label="${on ? 'Ver el caudal con detalle' : 'Ver el caudal reducido'}" title="${on ? 'Ver el caudal con detalle' : 'Ver el caudal reducido'}"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="${on ? 'M5 8l5 5 5-5' : 'M5 12l5-5 5 5'}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
 
@@ -477,7 +491,7 @@ export async function mountFlowStatus(el, d) {
   // Magnitud: caudal si hay (preferido), salvo que los rangos solo estén en nivel y haya nivel.
   // El rango solo vale para la estación principal; con otra se enseña el valor, sin estado.
   const mine = rangesFor(d, o);
-  const other = o.reference || (ranges.length > 0 && (o.key !== ownApi[0]?.key || !mine.length));
+  const other = o.reference || (ranges.length > 0 && ((o.key !== ownApi[0]?.key && o.src !== 'rivermap') || !mine.length));
   const own = other ? [] : mine;
   const qR = own.filter((r) => r.on === 'q'), hR = own.filter((r) => r.on === 'h');
   // Si el primero es el de Packrafting.cat, manda también en la magnitud (igual que judge de _lib/flow-alerts.js).
@@ -493,6 +507,7 @@ export async function mountFlowStatus(el, d) {
 
   const T = x.trend?.[on];
   const tr = T && T.dir ? (T.dir === 'up' ? '↗ sube' : T.dir === 'down' ? '↘ baja' : '→ estable') : '';
+  const stName = o.src === 'rivermap' ? x.station?.name || o.label : o.label;
   const gaugeUrl = x.station?.url || o.url; // la página de la estación que da esta lectura
   const bindToggle = () => el.querySelector('.fs-toggle')?.addEventListener('click', () => {
     compact = !compact;
@@ -507,7 +522,7 @@ export async function mountFlowStatus(el, d) {
     const gTxt = lv === 'low' && grade ? ` (aprox. ${shift(grade, -1)})` : lv === 'vhigh' && grade ? ` (aprox. ${shift(grade, +1)})` : lv === 'good' && grade ? ` (${grade})` : '';
     // ¿Las fuentes de rango dicen cosas distintas para este valor? Entonces se ofrece elegir.
     const verdicts = new Set(usable.map((x) => levelOf(v, x)));
-    const pick = usable.length > 1 ? `<label class="fs-pick">Rango según <select>${usable.map((x) => `<option${x === r ? ' selected' : ''}>${esc(x.src)}</option>`).join('')}</select>${verdicts.size > 1 ? ' <span class="fs-diff" title="Las fuentes no coinciden en el estado para este valor">las fuentes no coinciden</span>' : ''}</label>` : '';
+    const pick = usable.length > 1 ? `<span class="fs-pick"><label>Rango según <select>${usable.map((x) => `<option${x === r ? ' selected' : ''}>${esc(x.src)}</option>`).join('')}</select></label>${starHtml}${verdicts.size > 1 ? ' <span class="fs-diff" title="Las fuentes no coinciden en el estado para este valor">las fuentes no coinciden</span>' : ''}</span>` : '';
     // Solo se reduce una lectura con estado: sin rango o con una estación de referencia, el texto es lo que avisa.
     const canMini = !!L2 && !o.reference;
     if (canMini && compact) {
@@ -518,10 +533,10 @@ export async function mountFlowStatus(el, d) {
       <div class="fs-row fs-mini ${L2.c}${stale ? ' stale' : ''}">
         <span class="fs-dot ${L2.c}" role="img" aria-label="${esc(L2.t)}" title="${esc(L2.t)}"></span>
         <div class="fs-line"><span class="fs-now"><b class="fs-val">${esc(fmtV(v, on))}</b>${arrow ? `<span class="fs-trend" role="img" aria-label="${esc(tr.slice(2))}" title="${esc(tr.slice(2))}">${arrow}</span>` : ''}${risk ? `<span role="img" aria-label="${esc(LEVELS.vhigh.t)}" title="${esc(LEVELS.vhigh.t)}">⚠️</span>` : ''}</span>
-          <span class="fs-lims">${rangeMini(r)}</span>${stale ? `<small class="fs-warn">⚠️ ${esc(ago(t))}</small>` : ''}</div>
+          <span class="fs-lims">${rangeMini(r)}${starHtml}</span>${stale ? `<small class="fs-warn">⚠️ ${esc(ago(t))}</small>` : ''}</div>
         ${toggleHtml(true)}
       </div>`;
-      bindToggle();
+      bindToggle(); linkNote(el);
       return;
     }
     el.innerHTML = `
@@ -529,9 +544,10 @@ export async function mountFlowStatus(el, d) {
         <span class="fs-dot ${L2 ? L2.c : 'none'}"></span>
         <div class="fs-main">
           <div class="fs-top"><b class="fs-state">${o.direct ? 'Medido en el tramo' : o.reference ? 'Referencia orientativa' : L2 ? esc(L2.t) : r ? 'Máximo desconocido' : 'Sin rango recomendado'}</b><span class="fs-val" title="${on === 'q' ? 'Caudal' : 'Nivel'}">${esc(fmtV(v, on))}</span></div>
+          ${L2 && r && !o.reference ? barHtml(r, v) : ''}
           <small class="fs-desc">${o.reference ? esc(o.note || 'La estación no mide este tramo.') + ' No determina la navegabilidad.' : L2 ? `${esc(L2.d)}${esc(gTxt)}.` : r ? 'No tenemos el máximo de este tramo: no sabemos si ahora lleva demasiada agua.' : other ? 'El rango de este tramo es de otra estación y no sirve para esta lectura.' : 'No tenemos rango de navegación para este tramo: valora el caudal con la fuente o con tu experiencia.'}</small>
-          ${stale ? `<small class="fs-warn">⚠️ Valor no actualizado: es del ${esc(new Date(t).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))} (${esc(ago(t))}).</small>` : `<small class="fs-time">${dayMean(x) ? esc(dayText(t)) : `${on === 'q' ? 'Caudal' : 'Nivel'} ${esc(ago(t))}`}${tr ? ` · <span class="fs-trend">${tr}</span>` : ''} · ${gaugeUrl ? `<a href="${esc(gaugeUrl)}" target="_blank" rel="noopener">${esc(o.label)} ↗</a>` : esc(o.label)}</small>`}
-          ${r ? `<small class="fs-range">${rangeHtml(r)}</small>` : ''}
+          ${stale ? `<small class="fs-warn">⚠️ Valor no actualizado: es del ${esc(new Date(t).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))} (${esc(ago(t))}).</small>` : `<small class="fs-time">${dayMean(x) ? esc(dayText(t)) : `${on === 'q' ? 'Caudal' : 'Nivel'} ${esc(ago(t))}`}${tr ? ` · <span class="fs-trend">${tr}</span>` : ''} · ${gaugeUrl ? `<a href="${esc(gaugeUrl)}" target="_blank" rel="noopener">${esc(stName)} ↗</a>` : esc(stName)}${o.src === 'rivermap' && x.source?.credit ? ` · ${esc(x.source.short || x.source.credit)}` : ''}</small>`}
+          ${r ? `<small class="fs-range">${rangeHtml(r)}${pick ? '' : ` <span class="fs-src"><span>según</span> <span>${esc(r.src)}</span>${starHtml}</span>`}</small>` : ''}
           ${!ranges.length && !o.reference && !/^rm-/.test(d.id) ? `<small><a href="/editar/?t=${encodeURIComponent(d.id)}#rango">¿Sabes con cuánta agua se baja? Pon su rango</a></small>` : ''}
           ${pick}
           ${o.reference && d.links?.rivermapGauge ? `<small>Medidor que usa RiverMap: ${linkHtml(links.filter((l) => l.url === d.links.rivermapGauge))}</small>` : ''}
@@ -539,7 +555,7 @@ export async function mountFlowStatus(el, d) {
         </div>
         ${canMini ? toggleHtml(false) : ''}
       </div>`;
-    bindToggle();
+    bindToggle(); linkNote(el);
     el.querySelector('select')?.addEventListener('change', (e) => {
       r = usable.find((x) => x.src === e.target.value) || r;
       try { rsaved[d.id] = r.src; localStorage.setItem(RKEY, JSON.stringify(rsaved)); } catch { /* nada */ }

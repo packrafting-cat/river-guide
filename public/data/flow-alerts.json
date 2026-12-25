@@ -432,6 +432,66 @@
     ]
   },
   {
+    "id": "bachelard-t1-bajo-bachelard",
+    "river": "Bachelard",
+    "section": "T1 Bajo Bachelard",
+    "grade": "III-IV",
+    "url": "/rios/bachelard/t1-bajo-bachelard/",
+    "stations": [
+      "hubeau:X045401001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 36,
+        "gmin": 46,
+        "gmax": 68,
+        "max": 80
+      }
+    ]
+  },
+  {
+    "id": "cabe-t1-alto-cabe",
+    "river": "Cabe",
+    "section": "T1 Alto Cabe",
+    "grade": "IV",
+    "url": "/rios/cabe/t1-alto-cabe/",
+    "stations": [
+      "saih-minosil:A033"
+    ],
+    "ranges": [
+      {
+        "src": "Al sur del Pirineo",
+        "on": "h",
+        "min": 0.65,
+        "gmin": 0.8,
+        "gmax": 0.9,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "cabe-t2-bajo-cabe",
+    "river": "Cabe",
+    "section": "T2 Bajo Cabe",
+    "grade": "III-IV",
+    "url": "/rios/cabe/t2-bajo-cabe/",
+    "stations": [
+      "saih-minosil:A033"
+    ],
+    "ranges": [
+      {
+        "src": "Al sur del Pirineo",
+        "on": "h",
+        "min": 0.65,
+        "gmin": 0.8,
+        "gmax": 0.9,
+        "max": null
+      }
+    ]
+  },
+  {
     "id": "cetina-t2-tramo-inferior-despues-de-la-presa-hasta-omis",
     "river": "Cetina",
     "section": "T2 tramo inferior después de la presa hasta Omis",
@@ -840,6 +900,66 @@
     ]
   },
   {
+    "id": "dabar",
+    "river": "Dabar",
+    "section": "Nacimiento del Dabar – acceso final",
+    "grade": "II-III",
+    "url": "/rios/dabar/dabar/",
+    "stations": [
+      "voda-ba:9020"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0,
+        "gmin": 0.15,
+        "gmax": 1.75,
+        "max": 2.5
+      }
+    ]
+  },
+  {
+    "id": "deva-desfiladero-de-la-hermida",
+    "river": "Deva",
+    "section": "Desfiladero de La Hermida",
+    "grade": "III (5)",
+    "url": "/rios/deva/desfiladero-de-la-hermida/",
+    "stations": [
+      "saih-cantabrico:1268"
+    ],
+    "ranges": [
+      {
+        "src": "Al sur del Pirineo",
+        "on": "q",
+        "min": 7.5,
+        "gmin": 17,
+        "gmax": 34,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "deza-t5-bajo-deza",
+    "river": "Deza",
+    "section": "T5 Bajo Deza",
+    "grade": "III",
+    "url": "/rios/deza/t5-bajo-deza/",
+    "stations": [
+      "augas-galicia:30552"
+    ],
+    "ranges": [
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 15,
+        "gmin": 20,
+        "gmax": 50,
+        "max": 60
+      }
+    ]
+  },
+  {
     "id": "doubs-presa-grobois-a-saint-hippolyte",
     "river": "Doubs",
     "section": "Presa Grobois a Saint- Hippolyte",
@@ -1013,7 +1133,7 @@
         "src": "Rivermap",
         "on": "q",
         "min": 10,
-        "gmin": 50,
+        "gmin": 30,
         "gmax": 50,
         "max": null
       }
@@ -1033,8 +1153,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 50,
-        "gmin": 120,
-        "gmax": 120,
+        "gmin": 85,
+        "gmax": 160,
         "max": 200
       }
     ]
@@ -1073,8 +1193,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 120,
-        "gmin": 135,
-        "gmax": 135,
+        "gmin": 127.5,
+        "gmax": 142.5,
         "max": 150
       }
     ]
@@ -1093,7 +1213,7 @@
         "src": "Rivermap",
         "on": "q",
         "min": 10,
-        "gmin": 40,
+        "gmin": 25,
         "gmax": 40,
         "max": null
       }
@@ -1113,8 +1233,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 22,
-        "gmin": 80,
-        "gmax": 80,
+        "gmin": 51,
+        "gmax": 165,
         "max": 250
       }
     ]
@@ -1133,8 +1253,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 22,
-        "gmin": 120,
-        "gmax": 120,
+        "gmin": 71,
+        "gmax": 210,
         "max": 300
       },
       {
@@ -1161,8 +1281,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 22,
-        "gmin": 80,
-        "gmax": 80,
+        "gmin": 51,
+        "gmax": 165,
         "max": 250
       },
       {
@@ -1341,7 +1461,7 @@
         "src": "Rivermap",
         "on": "h",
         "min": -0.15,
-        "gmin": 0.1,
+        "gmin": -0.1,
         "gmax": 0.25,
         "max": null
       }
@@ -1361,7 +1481,7 @@
         "src": "Rivermap",
         "on": "h",
         "min": -0.1,
-        "gmin": 0.05,
+        "gmin": -0.05,
         "gmax": 0.25,
         "max": null
       }
@@ -1433,6 +1553,26 @@
     "section": "Vilellongue - Lourdes",
     "grade": "III",
     "url": "/rios/gave-de-pau/vilellongue-lourdes/",
+    "stations": [
+      "hubeau:Q470101001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.2,
+        "gmin": 0.3,
+        "gmax": 0.7,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "gave-de-pau-villelongue-argeles-gazost",
+    "river": "Gave de Pau",
+    "section": "Villelongue – Argelès-Gazost",
+    "grade": "II-III",
+    "url": "/rios/gave-de-pau/villelongue-argeles-gazost/",
     "stations": [
       "hubeau:Q470101001"
     ],
@@ -1800,6 +1940,26 @@
     ]
   },
   {
+    "id": "koritnica-t1-fort-kluze-to-soca",
+    "river": "Koritnica",
+    "section": "T1 Fort Kluze to Soca",
+    "grade": "III-IV",
+    "url": "/rios/koritnica/t1-fort-kluze-to-soca/",
+    "stations": [
+      "arso:H8240"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 5,
+        "gmin": 8,
+        "gmax": 20,
+        "max": 25
+      }
+    ]
+  },
+  {
     "id": "krivaja",
     "river": "Krivaja",
     "section": "Olovo – desembarque del GPX BH White Water",
@@ -1976,6 +2136,26 @@
         "gmin": 8.5,
         "gmax": 31,
         "max": 50
+      }
+    ]
+  },
+  {
+    "id": "mijares-clasico-el-chorro-estrecho-chillapajaros",
+    "river": "Mijares",
+    "section": "Clásico- El chorro - Estrecho Chillapajaros",
+    "grade": "III-IV",
+    "url": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/",
+    "stations": [
+      "saih-jucar:2726"
+    ],
+    "ranges": [
+      {
+        "src": "Al sur del Pirineo",
+        "on": "q",
+        "min": 4,
+        "gmin": 6,
+        "gmax": 8,
+        "max": null
       }
     ]
   },
@@ -2388,6 +2568,26 @@
     ]
   },
   {
+    "id": "sava-bohinjka-presa-a-bohinjka-bela",
+    "river": "Sava Bohinjka",
+    "section": "Presa a Bohinjka Bela",
+    "grade": "III",
+    "url": "/rios/sava-bohinjka/presa-a-bohinjka-bela/",
+    "stations": [
+      "arso:H3250"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 15,
+        "gmin": 30,
+        "gmax": 67.5,
+        "max": 90
+      }
+    ]
+  },
+  {
     "id": "sava-camp-eslalom-de-lbjiana-tacen-whitewater-course",
     "river": "Sava",
     "section": "Camp Eslalom de Lbjiana. Tacen Whitewater Course",
@@ -2404,6 +2604,66 @@
         "gmin": 50,
         "gmax": 95,
         "max": 120
+      }
+    ]
+  },
+  {
+    "id": "sella-arrudo-los-estayos",
+    "river": "Sella",
+    "section": "El Arrudo – Los Estayos",
+    "grade": "III (4)",
+    "url": "/rios/sella/arrudo-los-estayos/",
+    "stations": [
+      "saih-cantabrico:1293"
+    ],
+    "ranges": [
+      {
+        "src": "Al sur del Pirineo",
+        "on": "q",
+        "min": 10,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "sella-los-beyos-arrudo",
+    "river": "Sella",
+    "section": "Los Beyos – El Arrudo",
+    "grade": "IV",
+    "url": "/rios/sella/los-beyos-arrudo/",
+    "stations": [
+      "saih-cantabrico:1293"
+    ],
+    "ranges": [
+      {
+        "src": "Al sur del Pirineo",
+        "on": "q",
+        "min": 20,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "sella-los-estayos-cangas-de-onis",
+    "river": "Sella",
+    "section": "Los Estayos – Cangas de Onís",
+    "grade": "III (4+, 5)",
+    "url": "/rios/sella/los-estayos-cangas-de-onis/",
+    "stations": [
+      "saih-cantabrico:1293"
+    ],
+    "ranges": [
+      {
+        "src": "Al sur del Pirineo",
+        "on": "q",
+        "min": 10,
+        "gmin": null,
+        "gmax": null,
+        "max": null
       }
     ]
   },
@@ -2833,8 +3093,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 10,
-        "gmin": 50,
-        "gmax": 50,
+        "gmin": 30,
+        "gmax": 100,
         "max": 150
       },
       {
@@ -2861,8 +3121,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 1.9,
-        "gmin": 2.15,
-        "gmax": 2.15,
+        "gmin": 2.025,
+        "gmax": 2.325,
         "max": 2.5
       }
     ]
@@ -2881,8 +3141,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 1.9,
-        "gmin": 2.15,
-        "gmax": 2.15,
+        "gmin": 2.025,
+        "gmax": 2.5,
         "max": null
       }
     ]
@@ -2901,8 +3161,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 1.9,
-        "gmin": 2.3,
-        "gmax": 2.3,
+        "gmin": 2.1,
+        "gmax": 3,
         "max": null
       }
     ]
@@ -3116,6 +3376,46 @@
     ]
   },
   {
+    "id": "tormes-alto-tormes",
+    "river": "Tormes",
+    "section": "Alto Tormes",
+    "grade": "III (IV)",
+    "url": "/rios/tormes/alto-tormes/",
+    "stations": [
+      "saih-duero:EA085"
+    ],
+    "ranges": [
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 10,
+        "gmin": 20,
+        "gmax": 40,
+        "max": 80
+      }
+    ]
+  },
+  {
+    "id": "turia-la-caballera-zagra",
+    "river": "Turia",
+    "section": "La Caballera – Zagra",
+    "grade": "II (3)",
+    "url": "/rios/turia/la-caballera-zagra/",
+    "stations": [
+      "saih-jucar:13670"
+    ],
+    "ranges": [
+      {
+        "src": "Al sur del Pirineo",
+        "on": "q",
+        "min": 5,
+        "gmin": 8,
+        "gmax": 10,
+        "max": null
+      }
+    ]
+  },
+  {
     "id": "ubaye-t1-ubaye-sortie-des-gorges-de-st-paul-jausiers",
     "river": "Ubaye",
     "section": "T1 Ubaye. Sortie des gorges de St.Paul - Jausiers",
@@ -3129,8 +3429,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 20,
-        "gmin": 40,
-        "gmax": 40,
+        "gmin": 30,
+        "gmax": 50,
         "max": 60
       }
     ]
@@ -3149,8 +3449,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 10,
-        "gmin": 30,
-        "gmax": 30,
+        "gmin": 20,
+        "gmax": 45,
         "max": 60
       }
     ]
@@ -3169,8 +3469,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 7,
-        "gmin": 25,
-        "gmax": 25,
+        "gmin": 16,
+        "gmax": 37.5,
         "max": 50
       }
     ]
@@ -3189,8 +3489,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 5,
-        "gmin": 20,
-        "gmax": 20,
+        "gmin": 12.5,
+        "gmax": 30,
         "max": 40
       }
     ]
@@ -3345,8 +3645,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 10,
-        "gmin": 20,
-        "gmax": 20,
+        "gmin": 15,
+        "gmax": 30,
         "max": 40
       }
     ]
@@ -3365,8 +3665,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 10,
-        "gmin": 20,
-        "gmax": 20,
+        "gmin": 15,
+        "gmax": 30,
         "max": 40
       }
     ]
@@ -3385,8 +3685,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 10,
-        "gmin": 20,
-        "gmax": 20,
+        "gmin": 15,
+        "gmax": 30,
         "max": 40
       }
     ]

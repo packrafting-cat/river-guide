@@ -117,6 +117,14 @@
         "name": "ARPA Piemonte",
         "url": "https://webgis.arpa.piemonte.it/bancadatimeteo/php/meteo.php?CODTOT=002025900",
         "label": "Campertogno"
+      },
+      {
+        "src": "rivermap",
+        "id": "7bf27503-7b0b-44ce-b810-03e19fa6c636",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/7bf27503-7b0b-44ce-b810-03e19fa6c636"
       }
     ]
   },

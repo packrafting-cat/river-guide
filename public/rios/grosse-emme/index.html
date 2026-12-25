@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -101,7 +101,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/grosse-emme/bumbach-rabeli-rm4958/">Bumbach - Räbeli</a></td><td><a href="https://rivermap.org/hinweise.php?id=4958" target="_blank" rel="noopener" title="Rivermap · Bumbach - Räbeli">↗</a></td></tr><tr><td><a href="/rios/grosse-emme/rabeli-sorbach-rm98/">Räbeli - Sorbach</a></td><td><a href="https://rivermap.org/hinweise.php?id=98" target="_blank" rel="noopener" title="Rivermap · Räbeli - Sorbach">↗</a></td></tr><tr><td><a href="/rios/grosse-emme/sorbach-heidbuhl-rm4959/">Sorbach - Heidbühl</a></td><td><a href="https://rivermap.org/hinweise.php?id=4959" target="_blank" rel="noopener" title="Rivermap · Sorbach - Heidbühl">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://graph.rivermap.org/calibration/f1346453-9ff8-5f10-af89-0a3d32cb10db" target="_blank" rel="noopener">f1346453-9ff8-5f10-af89-0a3d32cb10db ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 3 tramos con medidor propio</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -110,7 +110,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Grosse Emme","map":[{"id":"rm-4958","n":"Bumbach - Räbeli","p":"/rios/grosse-emme/bumbach-rabeli-rm4958/","g":"III-IV","c":"#e0671f","s":[46.8133,7.8929],"e":[46.8207,7.8446],"t":true,"k":4.4},{"id":"rm-98","n":"Räbeli - Sorbach","p":"/rios/grosse-emme/rabeli-sorbach-rm98/","g":"III","c":"#2378c8","s":[46.8207,7.8446],"e":[46.8571,7.8095],"t":true,"k":6.7},{"id":"rm-4959","n":"Sorbach - Heidbühl","p":"/rios/grosse-emme/sorbach-heidbuhl-rm4959/","g":"II","c":"#2f9e5b","s":[46.8571,7.8095],"e":[46.8704,7.8075],"t":true,"k":2.1}],"flow":[{"id":"rm-4958","kind":"river","grade":"III-IV","flow":{"gauge":null,"gaugeUrl":null,"min":"7","good":null,"max":"30","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":7,"gmin":10,"gmax":20,"max":30}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=4958"}},{"id":"rm-98","kind":"river","grade":"III","flow":{"gauge":null,"gaugeUrl":null,"min":"5","good":"12","max":"30","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":5,"gmin":12,"gmax":12,"max":30}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=98"}},{"id":"rm-4959","kind":"river","grade":"II","flow":{"gauge":null,"gaugeUrl":null,"min":"7","good":null,"max":"30","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":7,"gmin":12,"gmax":22,"max":30}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=4959"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Grosse Emme","map":[{"id":"rm-4958","n":"Bumbach - Räbeli","p":"/rios/grosse-emme/bumbach-rabeli-rm4958/","g":"III-IV","c":"#e0671f","s":[46.8133,7.8929],"e":[46.8207,7.8446],"t":true,"k":4.4},{"id":"rm-98","n":"Räbeli - Sorbach","p":"/rios/grosse-emme/rabeli-sorbach-rm98/","g":"III","c":"#2378c8","s":[46.8207,7.8446],"e":[46.8571,7.8095],"t":true,"k":6.7},{"id":"rm-4959","n":"Sorbach - Heidbühl","p":"/rios/grosse-emme/sorbach-heidbuhl-rm4959/","g":"II","c":"#2f9e5b","s":[46.8571,7.8095],"e":[46.8704,7.8075],"t":true,"k":2.1}],"flow":[{"id":"rm-4958","kind":"river","grade":"III-IV","flow":{"gauge":null,"gaugeUrl":null,"min":"7","good":null,"max":"30","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":7,"gmin":10,"gmax":20,"max":30}],"stations":[{"src":"rivermap","id":"f1346453-9ff8-5f10-af89-0a3d32cb10db","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/f1346453-9ff8-5f10-af89-0a3d32cb10db"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=4958"}},{"id":"rm-98","kind":"river","grade":"III","flow":{"gauge":null,"gaugeUrl":null,"min":"5","good":"12","max":"30","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":5,"gmin":8.5,"gmax":21,"max":30}],"stations":[{"src":"rivermap","id":"f1346453-9ff8-5f10-af89-0a3d32cb10db","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/f1346453-9ff8-5f10-af89-0a3d32cb10db"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=98"}},{"id":"rm-4959","kind":"river","grade":"II","flow":{"gauge":null,"gaugeUrl":null,"min":"7","good":null,"max":"30","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":7,"gmin":12,"gmax":22,"max":30}],"stations":[{"src":"rivermap","id":"f1346453-9ff8-5f10-af89-0a3d32cb10db","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/f1346453-9ff8-5f10-af89-0a3d32cb10db"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=4959"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -120,6 +120,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

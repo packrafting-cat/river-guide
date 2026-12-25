@@ -84,8 +84,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 22,
-        "gmin": 120,
-        "gmax": 120,
+        "gmin": 71,
+        "gmax": 210,
         "max": 300
       },
       {
@@ -110,6 +110,14 @@
         "name": "Hub'Eau / Vigicrues (Francia)",
         "url": "https://www.vigicrues.gouv.fr/station/X031001001",
         "label": "Station Embrun [La Clapière] (Durance)"
+      },
+      {
+        "src": "rivermap",
+        "id": "0780e190-1ac1-4dd2-8ae0-875cfb4af86c",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/0780e190-1ac1-4dd2-8ae0-875cfb4af86c"
       }
     ]
   },

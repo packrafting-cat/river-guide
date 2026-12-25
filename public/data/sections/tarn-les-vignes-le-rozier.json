@@ -89,8 +89,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 10,
-        "gmin": 50,
-        "gmax": 50,
+        "gmin": 30,
+        "gmax": 100,
         "max": 150
       },
       {
@@ -139,6 +139,14 @@
         "name": "Hub'Eau / Vigicrues (Francia)",
         "url": "https://www.hydro.eaufrance.fr/stationhydro/O314101101/fiche",
         "label": null
+      },
+      {
+        "src": "rivermap",
+        "id": "34b4337b-8111-44a7-bd10-d8ba2ad4690b",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/34b4337b-8111-44a7-bd10-d8ba2ad4690b"
       }
     ]
   },

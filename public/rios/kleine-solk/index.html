@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -101,7 +101,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/kleine-solk/sagschneider-stausee-rm4956/">Sagschneider - Stausee</a></td><td><a href="https://rivermap.org/hinweise.php?id=4956" target="_blank" rel="noopener" title="Rivermap · Sagschneider - Stausee">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://graph.rivermap.org/calibration/9e15bb26-1289-46f9-8c45-b5225ff43db8" target="_blank" rel="noopener">9e15bb26-1289-46f9-8c45-b5225ff43db8 ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 1 tramo con medidor propio</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -110,7 +110,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Kleine Sölk","map":[{"id":"rm-4956","n":"Sagschneider - Stausee","p":"/rios/kleine-solk/sagschneider-stausee-rm4956/","g":"III","c":"#2378c8","s":[47.344,13.9261],"e":[47.3742,13.9338],"t":true,"k":3.6}],"flow":[{"id":"rm-4956","kind":"river","grade":"III","flow":null,"links":{"rivermap":"https://rivermap.org/hinweise.php?id=4956"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Kleine Sölk","map":[{"id":"rm-4956","n":"Sagschneider - Stausee","p":"/rios/kleine-solk/sagschneider-stausee-rm4956/","g":"III","c":"#2378c8","s":[47.344,13.9261],"e":[47.3742,13.9338],"t":true,"k":3.6}],"flow":[{"id":"rm-4956","kind":"river","grade":"III","flow":{"stations":[{"src":"rivermap","id":"9e15bb26-1289-46f9-8c45-b5225ff43db8","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/9e15bb26-1289-46f9-8c45-b5225ff43db8"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=4956"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -120,6 +120,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

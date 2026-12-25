@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -101,7 +101,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/sarine/hauterive-pont-de-perolles-rm24/">Hauterive - Pont de Perolles</a></td><td><a href="https://rivermap.org/hinweise.php?id=24" target="_blank" rel="noopener" title="Rivermap · Hauterive - Pont de Perolles">↗</a></td></tr><tr><td><a href="/rios/sarine/maigrauge-rm4926/">Maigrauge</a></td><td><a href="https://rivermap.org/hinweise.php?id=4926" target="_blank" rel="noopener" title="Rivermap · Maigrauge">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://graph.rivermap.org/calibration/c22f7b73-a0e0-53f4-a302-7b8151102cbe" target="_blank" rel="noopener">c22f7b73-a0e0-53f4-a302-7b8151102cbe ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 2 tramos con medidor propio</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -110,7 +110,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Sarine","map":[{"id":"rm-24","n":"Hauterive - Pont de Perolles","p":"/rios/sarine/hauterive-pont-de-perolles-rm24/","g":"I-II","c":"#2f9e5b","s":[46.7689,7.1191],"e":[46.7888,7.1558],"t":true,"k":6.6},{"id":"rm-4926","n":"Maigrauge","p":"/rios/sarine/maigrauge-rm4926/","g":"I-II","c":"#2f9e5b","s":[46.799,7.1633],"e":[46.8117,7.1608],"t":true,"k":3.2}],"flow":[{"id":"rm-24","kind":"river","grade":"I-II","flow":{"gauge":null,"gaugeUrl":null,"min":"6","good":"50","max":"200","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":6,"gmin":50,"gmax":50,"max":200}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=24"}},{"id":"rm-4926","kind":"river","grade":"I-II","flow":{"gauge":null,"gaugeUrl":null,"min":"5","good":"85","max":null,"units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":5,"gmin":65,"gmax":105,"max":null}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=4926"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Sarine","map":[{"id":"rm-24","n":"Hauterive - Pont de Perolles","p":"/rios/sarine/hauterive-pont-de-perolles-rm24/","g":"I-II","c":"#2f9e5b","s":[46.7689,7.1191],"e":[46.7888,7.1558],"t":true,"k":6.6},{"id":"rm-4926","n":"Maigrauge","p":"/rios/sarine/maigrauge-rm4926/","g":"I-II","c":"#2f9e5b","s":[46.799,7.1633],"e":[46.8117,7.1608],"t":true,"k":3.2}],"flow":[{"id":"rm-24","kind":"river","grade":"I-II","flow":{"gauge":null,"gaugeUrl":null,"min":"6","good":"50","max":"200","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":6,"gmin":28,"gmax":125,"max":200}],"stations":[{"src":"rivermap","id":"c22f7b73-a0e0-53f4-a302-7b8151102cbe","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/c22f7b73-a0e0-53f4-a302-7b8151102cbe"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=24"}},{"id":"rm-4926","kind":"river","grade":"I-II","flow":{"gauge":null,"gaugeUrl":null,"min":"5","good":"85","max":null,"units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":5,"gmin":65,"gmax":105,"max":null}],"stations":[{"src":"rivermap","id":"c22f7b73-a0e0-53f4-a302-7b8151102cbe","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/c22f7b73-a0e0-53f4-a302-7b8151102cbe"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=4926"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -120,6 +120,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

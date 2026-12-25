@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -101,7 +101,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/knehyne/knehyne-gorge-rm1546/">Kněhyně gorge</a></td><td><a href="https://rivermap.org/hinweise.php?id=1546" target="_blank" rel="noopener" title="Rivermap · Kněhyně gorge">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://graph.rivermap.org/calibration/3fabe884-b11a-4be5-9f5d-edb37d90b61b" target="_blank" rel="noopener">3fabe884-b11a-4be5-9f5d-edb37d90b61b ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 1 tramo con medidor propio</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -110,7 +110,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Kněhyně","map":[{"id":"rm-1546","n":"Kněhyně gorge","p":"/rios/knehyne/knehyne-gorge-rm1546/","g":"III","c":"#2378c8","s":[49.4431,18.2633],"e":[49.4379,18.2655],"t":true,"k":0.6}],"flow":[{"id":"rm-1546","kind":"river","grade":"III","flow":{"gauge":null,"gaugeUrl":null,"min":"12","good":"20","max":"25","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":12,"gmin":20,"gmax":20,"max":25}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=1546"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Kněhyně","map":[{"id":"rm-1546","n":"Kněhyně gorge","p":"/rios/knehyne/knehyne-gorge-rm1546/","g":"III","c":"#2378c8","s":[49.4431,18.2633],"e":[49.4379,18.2655],"t":true,"k":0.6}],"flow":[{"id":"rm-1546","kind":"river","grade":"III","flow":{"gauge":null,"gaugeUrl":null,"min":"12","good":"20","max":"25","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":12,"gmin":16,"gmax":22.5,"max":25}],"stations":[{"src":"rivermap","id":"3fabe884-b11a-4be5-9f5d-edb37d90b61b","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/3fabe884-b11a-4be5-9f5d-edb37d90b61b"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=1546"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -120,6 +120,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

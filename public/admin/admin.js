@@ -12,6 +12,7 @@ const SECTIONS = [
     { href: '/admin/mensajes/', t: 'Mensajes destacados', d: 'Novedades y avisos que salen flotando al entrar en la web', a: 'mensajes' },
     { href: '/admin/regalos/', t: 'Regalos y canjes', d: 'Qué se puede conseguir con gotas, cuánto cuesta y qué hay que entregar' },
     { href: '/admin/compras/', t: 'Compras conjuntas', d: 'Proveedores, pedidos del grupo y el enlace para que cada uno añada lo suyo', k: 'compras', a: 'compras' },
+    { href: '/admin/galeria/', t: 'Fotos subidas', d: 'Revisar las fotos que suben con la guía, la cuenta de Google donde se guardan y pruebas de subida', a: 'fotos' },
     { href: '/admin/socios/', t: 'Socios e invitaciones', d: 'Invitar a los socios por email, ver antes lo que recibirán y quién ha aceptado', a: 'accesos' },
     { href: '/admin/reconocimientos/', t: 'Reconocimientos', d: 'Marcar quién es socio y conceder Pionero y Socio de honor' },
     { href: '/admin/revision/', t: 'Bandeja de revisión', d: 'Todo lo que envía la comunidad, lo más importante primero', k: 'revision', a: 'comunidad' },
@@ -84,15 +85,15 @@ async function load() {
   }
   if (hoja?.total != null) stats.hoja = { n: hoja.total, sub: `${hoja.auto ? `${hoja.auto} corregidas solas · ` : ''}${(hoja.counts['sin-inicio'] || 0) + (hoja.counts['inicio-roto'] || 0)} sin embarque (no salen en la web) · ${hoja.counts['sin-fin'] || 0} sin desembarque` };
   if (com) {
-    const p = com.comments.length + com.corrections.length + (com.descents || []).length;
-    stats.comunidad = { n: p, alert: p > 0, sub: `${com.comments.length} comentarios y ${com.corrections.length} correcciones y ${(com.descents || []).length} descensos pendientes · ${com.totals.ratings} valoraciones · ${com.totals.votes} votos` };
+    const fix = (com.correctionsAccepted || []).length, p = com.comments.length + (com.notes || []).length + com.corrections.length + fix + (com.descents || []).length;
+    stats.comunidad = { n: p, alert: p > 0, sub: `${com.comments.length + (com.notes || []).length} comentarios y ${com.corrections.length} correcciones${fix ? ` (y ${fix} por aplicar)` : ''} y ${(com.descents || []).length} descensos pendientes · ${com.totals.ratings} valoraciones · ${com.totals.votes} votos` };
   }
   if (props) {
     const by = (st) => props.proposals.filter((x) => x.status === st).length;
     stats.propuestas = { n: by('pending'), alert: by('pending') > 0, sub: `${by('pending')} por revisar · ${by('approved')} aprobadas sin pasar a la hoja · ${by('imported')} en la hoja` };
   }
   if (com && props) {
-    const n = (com.hazards || []).length + com.comments.length + com.corrections.length + (com.descents || []).length + props.proposals.filter((x) => x.status === 'pending').length;
+    const n = (com.hazards || []).length + com.comments.length + (com.notes || []).length + com.corrections.length + (com.correctionsAccepted || []).length + (com.descents || []).length + props.proposals.filter((x) => x.status === 'pending').length;
     stats.revision = { n, alert: n > 0, sub: n ? 'por revisar' : 'todo revisado' };
   }
   if (gpx && wl) {

@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -101,7 +101,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/prunelli/bas-pont-d103-vers-eccica-pont-d203-vers-palmente-rm863/">Bas (Pont D103 vers Eccica - Pont D203 vers Palmente)</a></td><td><a href="https://rivermap.org/hinweise.php?id=863" target="_blank" rel="noopener" title="Rivermap · Bas (Pont D103 vers Eccica - Pont D203 vers Palmente)">↗</a></td></tr></tbody></table></div>
-        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://www.vigicrues.gouv.fr/station/Y842000201" target="_blank" rel="noopener">Le Prunelli à Cauro - Pont de l&#39;Auberge ↗</a><small>Hub&#39;Eau / Vigicrues (Francia) · con gráfica en la ficha · 0 tramo con medidor propio · 1 orientativo</small></li></ul>
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://graph.rivermap.org/calibration/925f165f-ea3f-3aa1-9f6f-379512789e8f" target="_blank" rel="noopener">925f165f-ea3f-3aa1-9f6f-379512789e8f ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 1 tramo con medidor propio</small></li><li><a href="https://www.vigicrues.gouv.fr/station/Y842000201" target="_blank" rel="noopener">Le Prunelli à Cauro - Pont de l&#39;Auberge ↗</a><small>Hub&#39;Eau / Vigicrues (Francia) · con gráfica en la ficha · 0 tramo con medidor propio · 1 orientativo</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -110,7 +110,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Prunelli","map":[{"id":"rm-863","n":"Bas (Pont D103 vers Eccica - Pont D203 vers Palmente)","p":"/rios/prunelli/bas-pont-d103-vers-eccica-pont-d203-vers-palmente-rm863/","g":"III-IV","c":"#e0671f","s":[41.9326,8.9149],"e":[41.9285,8.8702],"t":true,"k":4.8}],"flow":[{"id":"rm-863","kind":"river","grade":"III-IV","flow":{"gauge":null,"gaugeUrl":null,"min":"75","good":"90","max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0.75,"gmin":0.9,"gmax":0.9,"max":null}],"references":[{"src":"hubeau","id":"Y842000201","api":true,"name":"Hub'Eau / Vigicrues (Francia)","url":"https://www.vigicrues.gouv.fr/station/Y842000201","label":"Le Prunelli à Cauro - Pont de l'Auberge","note":"Estación oficial del mismo río que parece estar aguas abajo (a unos 3,3 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.","unconfirmed":true}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=863"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Prunelli","map":[{"id":"rm-863","n":"Bas (Pont D103 vers Eccica - Pont D203 vers Palmente)","p":"/rios/prunelli/bas-pont-d103-vers-eccica-pont-d203-vers-palmente-rm863/","g":"III-IV","c":"#e0671f","s":[41.9326,8.9149],"e":[41.9285,8.8702],"t":true,"k":4.8}],"flow":[{"id":"rm-863","kind":"river","grade":"III-IV","flow":{"gauge":null,"gaugeUrl":null,"min":"75","good":"90","max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0.75,"gmin":0.825,"gmax":1.1,"max":null}],"references":[{"src":"hubeau","id":"Y842000201","api":true,"name":"Hub'Eau / Vigicrues (Francia)","url":"https://www.vigicrues.gouv.fr/station/Y842000201","label":"Le Prunelli à Cauro - Pont de l'Auberge","note":"Estación oficial del mismo río que parece estar aguas abajo (a unos 3,3 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.","unconfirmed":true}],"stations":[{"src":"rivermap","id":"925f165f-ea3f-3aa1-9f6f-379512789e8f","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/925f165f-ea3f-3aa1-9f6f-379512789e8f"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=863"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -120,6 +120,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

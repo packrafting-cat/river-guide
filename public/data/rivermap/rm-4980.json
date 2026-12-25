@@ -58,9 +58,19 @@
         "src": "Rivermap",
         "on": "h",
         "min": 0.25,
-        "gmin": 0.4,
-        "gmax": 0.4,
+        "gmin": 0.325,
+        "gmax": 0.575,
         "max": 0.75
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "36a1b6c1-8160-5686-873e-3122c9e4579f",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/36a1b6c1-8160-5686-873e-3122c9e4579f"
       }
     ]
   },

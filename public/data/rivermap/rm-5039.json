@@ -1,0 +1,112 @@
+{
+  "id": "rm-5039",
+  "river": "Nive",
+  "section": "Itxassou - Cambo",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Itxassou",
+  "takeOut": "Cambo",
+  "start": [
+    43.3272,
+    -1.3903
+  ],
+  "end": [
+    43.3563,
+    -1.3908
+  ],
+  "km": 4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1778
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "30",
+    "good": "100",
+    "max": "450",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.3,
+        "gmin": 0.5,
+        "gmax": 1.5,
+        "max": 4.5
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "0dd8075a-2443-36af-866d-b786fd6e7670",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/0dd8075a-2443-36af-866d-b786fd6e7670"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=5039",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/0dd8075a-2443-36af-866d-b786fd6e7670.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 4,
+    "matched": true
+  },
+  "page": "/rios/nive/itxassou-cambo-rm5039/",
+  "rivermap": {
+    "id": 5039,
+    "type": "section",
+    "spots": "(III)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

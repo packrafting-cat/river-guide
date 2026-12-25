@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 0.5,
-        "gmin": 0.7,
-        "gmax": 0.7,
+        "gmin": 0.6,
+        "gmax": 0.8,
         "max": 0.9
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Le Vidourle à Saint-Hippolyte-du-Fort",
         "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 3,3 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "25af3ad8-ba46-48ba-b694-14e45dd1439b",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/25af3ad8-ba46-48ba-b694-14e45dd1439b"
       }
     ]
   },

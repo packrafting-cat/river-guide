@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 2,
-        "gmin": 4,
-        "gmax": 4,
+        "gmin": 3,
+        "gmax": 5,
         "max": 6
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Le Doubs à Labergement-Sainte-Marie",
         "note": "Estación oficial del mismo río que está cerca del tramo (a unos 0,9 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "d8e47790-40ad-4dfe-af00-25132be06200",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/d8e47790-40ad-4dfe-af00-25132be06200"
       }
     ]
   },

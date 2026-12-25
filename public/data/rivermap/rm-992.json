@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 1.15,
-        "gmin": 1.35,
-        "gmax": 1.35,
+        "gmin": 1.25,
+        "gmax": 1.475,
         "max": 1.6
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Scharnitz (Weidach)",
         "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 0,5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "4373167f-ed88-57cc-9f53-e1f7035eb562",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/4373167f-ed88-57cc-9f53-e1f7035eb562"
       }
     ]
   },

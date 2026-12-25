@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 6,
-        "gmin": 10,
-        "gmax": 10,
+        "gmin": 8,
+        "gmax": 15,
         "max": 20
       }
     ],
@@ -73,6 +73,16 @@
         "label": "L'Angillon à Champagnole",
         "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
         "direct": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "d511e1fe-7200-3a54-a746-da885d3e0bc7",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/d511e1fe-7200-3a54-a746-da885d3e0bc7"
       }
     ]
   },

@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -101,7 +101,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/tilt/marble-lodge-rm4876/">Marble Lodge</a></td><td><a href="https://rivermap.org/hinweise.php?id=4876" target="_blank" rel="noopener" title="Rivermap · Marble Lodge">↗</a></td></tr></tbody></table></div>
-        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://waterlevels.sepa.org.uk/Station/14959" target="_blank" rel="noopener">Marble Lodge ↗</a><small>SEPA (Escocia) · con gráfica en la ficha · 0 tramo con medidor propio · 1 orientativo</small></li></ul>
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://graph.rivermap.org/calibration/b8baf626-159b-509c-be77-4f0987dcf33d" target="_blank" rel="noopener">b8baf626-159b-509c-be77-4f0987dcf33d ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 1 tramo con medidor propio</small></li><li><a href="https://waterlevels.sepa.org.uk/Station/14959" target="_blank" rel="noopener">Marble Lodge ↗</a><small>SEPA (Escocia) · con gráfica en la ficha · 0 tramo con medidor propio · 1 orientativo</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -110,7 +110,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Tilt","map":[{"id":"rm-4876","n":"Marble Lodge","p":"/rios/tilt/marble-lodge-rm4876/","g":"IV","c":"#e0671f","s":[56.8246,-3.8023],"e":[56.7742,-3.8432],"t":true,"k":7.7}],"flow":[{"id":"rm-4876","kind":"river","grade":"IV","flow":{"gauge":null,"gaugeUrl":null,"min":"35","good":"60","max":"120","units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0.35,"gmin":0.4,"gmax":1,"max":1.2}],"references":[{"src":"sepa","id":"14959","api":true,"name":"SEPA (Escocia)","url":"https://waterlevels.sepa.org.uk/Station/14959","label":"Marble Lodge","note":"Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.","direct":true}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=4876"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Tilt","map":[{"id":"rm-4876","n":"Marble Lodge","p":"/rios/tilt/marble-lodge-rm4876/","g":"IV","c":"#e0671f","s":[56.8246,-3.8023],"e":[56.7742,-3.8432],"t":true,"k":7.7}],"flow":[{"id":"rm-4876","kind":"river","grade":"IV","flow":{"gauge":null,"gaugeUrl":null,"min":"35","good":"60","max":"120","units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0.35,"gmin":0.4,"gmax":1,"max":1.2}],"references":[{"src":"sepa","id":"14959","api":true,"name":"SEPA (Escocia)","url":"https://waterlevels.sepa.org.uk/Station/14959","label":"Marble Lodge","note":"Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.","direct":true}],"stations":[{"src":"rivermap","id":"b8baf626-159b-509c-be77-4f0987dcf33d","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/b8baf626-159b-509c-be77-4f0987dcf33d"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=4876"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -120,6 +120,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

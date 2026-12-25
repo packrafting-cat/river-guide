@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 1.8,
-        "gmin": 2,
-        "gmax": 2,
+        "gmin": 1.9,
+        "gmax": 2.075,
         "max": 2.15
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Tumpen",
         "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 2,4 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "7fc9dec9-583c-5615-91dd-71aaecfdf0d0",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/7fc9dec9-583c-5615-91dd-71aaecfdf0d0"
       }
     ]
   },

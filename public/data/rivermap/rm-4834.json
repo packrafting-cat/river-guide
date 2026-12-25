@@ -74,6 +74,16 @@
         "note": "Estación oficial del mismo río que está cerca del tramo (a unos 5,5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
       }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "115be799-cd1d-56a5-83e7-897e2930f27e",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/115be799-cd1d-56a5-83e7-897e2930f27e"
+      }
     ]
   },
   "profileRef": null,

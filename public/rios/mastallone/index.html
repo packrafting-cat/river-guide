@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -101,7 +101,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/mastallone/fobello-grassura-rm242/">Fobello - Grassura</a></td><td><a href="https://rivermap.org/hinweise.php?id=242" target="_blank" rel="noopener" title="Rivermap · Fobello - Grassura">↗</a></td></tr><tr><td><a href="/rios/mastallone/grassura-bocciolaro-rm243/">Grassura - Bocciolaro</a></td><td><a href="https://rivermap.org/hinweise.php?id=243" target="_blank" rel="noopener" title="Rivermap · Grassura - Bocciolaro">↗</a></td></tr><tr><td><a href="/rios/mastallone/bocciolaro-varallo-rm244/">Bocciolaro - Varallo</a></td><td><a href="https://rivermap.org/hinweise.php?id=244" target="_blank" rel="noopener" title="Rivermap · Bocciolaro - Varallo">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://graph.rivermap.org/calibration/e55f9d86-2490-4b48-8fb6-52fc2ad52a70" target="_blank" rel="noopener">e55f9d86-2490-4b48-8fb6-52fc2ad52a70 ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 3 tramos con medidor propio</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -110,7 +110,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Mastallone","map":[{"id":"rm-242","n":"Fobello - Grassura","p":"/rios/mastallone/fobello-grassura-rm242/","g":"IV-V","c":"#1b1b1b","s":[45.8901,8.1557],"e":[45.8556,8.1839],"t":true,"k":6.5},{"id":"rm-243","n":"Grassura - Bocciolaro","p":"/rios/mastallone/grassura-bocciolaro-rm243/","g":"III-IV","c":"#e0671f","s":[45.8556,8.1839],"e":[45.8535,8.2367],"t":true,"k":5.7},{"id":"rm-244","n":"Bocciolaro - Varallo","p":"/rios/mastallone/bocciolaro-varallo-rm244/","g":"IV-V","c":"#1b1b1b","s":[45.8535,8.2367],"e":[45.8208,8.2507],"t":true,"k":5.4}],"flow":[{"id":"rm-242","kind":"river","grade":"IV-V","flow":null,"links":{"rivermap":"https://rivermap.org/hinweise.php?id=242"}},{"id":"rm-243","kind":"river","grade":"III-IV","flow":null,"links":{"rivermap":"https://rivermap.org/hinweise.php?id=243"}},{"id":"rm-244","kind":"river","grade":"IV-V","flow":{"gauge":null,"gaugeUrl":null,"min":"90","good":null,"max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0.9,"gmin":1,"gmax":1.4,"max":null}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=244"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Mastallone","map":[{"id":"rm-242","n":"Fobello - Grassura","p":"/rios/mastallone/fobello-grassura-rm242/","g":"IV-V","c":"#1b1b1b","s":[45.8901,8.1557],"e":[45.8556,8.1839],"t":true,"k":6.5},{"id":"rm-243","n":"Grassura - Bocciolaro","p":"/rios/mastallone/grassura-bocciolaro-rm243/","g":"III-IV","c":"#e0671f","s":[45.8556,8.1839],"e":[45.8535,8.2367],"t":true,"k":5.7},{"id":"rm-244","n":"Bocciolaro - Varallo","p":"/rios/mastallone/bocciolaro-varallo-rm244/","g":"IV-V","c":"#1b1b1b","s":[45.8535,8.2367],"e":[45.8208,8.2507],"t":true,"k":5.4}],"flow":[{"id":"rm-242","kind":"river","grade":"IV-V","flow":{"stations":[{"src":"rivermap","id":"e55f9d86-2490-4b48-8fb6-52fc2ad52a70","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/e55f9d86-2490-4b48-8fb6-52fc2ad52a70"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=242"}},{"id":"rm-243","kind":"river","grade":"III-IV","flow":{"stations":[{"src":"rivermap","id":"e55f9d86-2490-4b48-8fb6-52fc2ad52a70","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/e55f9d86-2490-4b48-8fb6-52fc2ad52a70"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=243"}},{"id":"rm-244","kind":"river","grade":"IV-V","flow":{"gauge":null,"gaugeUrl":null,"min":"90","good":null,"max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0.9,"gmin":1,"gmax":1.4,"max":null}],"stations":[{"src":"rivermap","id":"e55f9d86-2490-4b48-8fb6-52fc2ad52a70","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/e55f9d86-2490-4b48-8fb6-52fc2ad52a70"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=244"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -120,6 +120,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

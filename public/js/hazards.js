@@ -20,7 +20,8 @@ export async function mountHazards(bar, sid) {
     <p>${esc(x.place)}</p>${x.text ? `<p>${esc(x.text)}</p>` : ''}<small>Visto el ${day(x.day)}</small></li>`).join('')}</ul>${open ? '<small>Los avisos sin confirmar los envían otras personas y todavía no los hemos comprobado. Mira siempre el río antes de bajar.</small>' : ''}</section>`);
 }
 
-export function hazardDialog(d, cid, onSent) {
+/** `text`: lo que ya había escrito en «Proponer una corrección», para no perderlo. */
+export function hazardDialog(d, cid, onSent, text = '') {
   const now = new Date(), min = new Date(now); min.setFullYear(min.getFullYear() - 1);
   const dlg = document.createElement('dialog');
   dlg.className = 'cm-dialog';
@@ -43,6 +44,7 @@ export function hazardDialog(d, cid, onSent) {
   dlg.addEventListener('close', () => dlg.remove());
   const f = dlg.querySelector('.cm-fix'), el = f.elements;
   mountCredit(f);
+  el.text.value = text.slice(0, 400);
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     const msg = f.querySelector('.cm-msg'), btn = f.querySelector('[type=submit]');

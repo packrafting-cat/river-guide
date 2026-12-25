@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 8,
-        "gmin": 21.5,
-        "gmax": 21.5,
+        "gmin": 14.75,
+        "gmax": 28.25,
         "max": 35
       }
     ],
@@ -73,6 +73,16 @@
         "label": "La Saine à Foncine-le-Bas",
         "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
         "direct": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "7416000d-640a-4542-b196-0c8cddad09bd",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/7416000d-640a-4542-b196-0c8cddad09bd"
       }
     ]
   },

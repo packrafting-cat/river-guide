@@ -61,7 +61,39 @@
     "sheet": "Rutas",
     "row": 481
   },
-  "flow": null,
+  "flow": {
+    "gauge": "Ebro en Arroyo: desde 15 m³/s; el Rudrón puede sumar agua. El rápido de clase 4 se pone potente por encima de 30 (Al sur del Pirineo, 2013)",
+    "gaugeUrl": "https://www.saihebro.com/tiempo-real/estacion-aforos-A026-ebro-arroyo",
+    "min": "15",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "Al sur del Pirineo",
+        "on": "q",
+        "min": 15,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ],
+    "station": {
+      "src": "saih-ebro",
+      "id": "A026",
+      "api": false
+    },
+    "stations": [
+      {
+        "src": "saih-ebro",
+        "id": "A026",
+        "api": false,
+        "name": "SAIH Ebro",
+        "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A026-ebro-arroyo",
+        "label": "Ebro en Arroyo: desde 15 m³/s; el Rudrón puede sumar agua. El rápido de clase 4 se pone potente por encima de 30 (Al sur del Pirineo, 2013)"
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczPf7xqBHiCuJqbk6r0ZgzsM6X13-SxeU_k32zUgRW0wLlvR5CX8HZ2iqmptgtzLghyQO8xA8vQk4yLuS0I3FZzaf31j_Xt_Z_Qn00r1b73dAwTl-CHEhD1i64AnboUbzzkbpHELLnhdlX1dhutKUQ1guA=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPf7xqBHiCuJqbk6r0ZgzsM6X13-SxeU_k32zUgRW0wLlvR5CX8HZ2iqmptgtzLghyQO8xA8vQk4yLuS0I3FZzaf31j_Xt_Z_Qn00r1b73dAwTl-CHEhD1i64AnboUbzzkbpHELLnhdlX1dhutKUQ1guA=w2400-h2400-no-gm",

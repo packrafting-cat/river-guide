@@ -1,6 +1,7 @@
 /**
  * Emails automáticos con Mailjet. Solo los imprescindibles: confirmar una dirección, recuperar una cuenta
- * e invitar a un socio, que lo envía a mano una persona responsable desde /admin/socios/.
+ * invitar a un socio, darle la bienvenida a su cuenta de @packrafting.cat (los dos los envía a mano una persona responsable
+ * desde /admin/socios/) y recordarle cuál es, cuando lo pide.
  * Los envíos a mucha gente no van por aquí: se hacen desde info@packrafting.cat.
  *
  * El plan gratis da 200 emails al día y 6.000 al mes. Lo que se pasa de 200 queda en una cola de Mailjet y un enlace
@@ -13,7 +14,7 @@ export const CAPS = {
   /** Confirmar direcciones e invitar, juntos, no pueden gastar lo reservado para recuperar cuentas. */
   verifyDay: 100,
   /** Por dirección en 24 horas, cada tipo por su lado: confirmar no puede dejar a nadie sin recuperar su cuenta. */
-  address: { verify: 5, recover: 3, invite: 3 },
+  address: { verify: 5, recover: 3, invite: 3, gwelcome: 3, gremind: 3 },
   /** Por conexión. */
   ipHour: 10,
 };
@@ -60,6 +61,7 @@ const TEXT = {
     ca: ['Confirma el teu correu', 'Prem el botó per poder recuperar el teu compte de The River Guide amb aquest correu. L’enllaç val 24 hores.', 'Confirmar el meu correu'],
     fr: ['Confirmez votre e-mail', 'Appuyez sur le bouton pour pouvoir récupérer votre compte The River Guide avec cet e-mail. Le lien est valable 24 heures.', 'Confirmer mon e-mail'],
     it: ['Conferma la tua email', 'Premi il pulsante per poter recuperare il tuo account di The River Guide con questa email. Il link vale 24 ore.', 'Conferma la mia email'],
+    pl: ['Potwierdź swój e-mail', 'Naciśnij przycisk, aby móc odzyskać swoje konto The River Guide za pomocą tego e-maila. Link jest ważny 24 godziny.', 'Potwierdź mój e-mail'],
   },
   recover: {
     es: ['Recupera tu cuenta', 'Abre este enlace en el dispositivo con el que quieras entrar en The River Guide. Vale 30 minutos y una sola vez. Al terminar, los dispositivos anteriores dejarán de tener acceso.', 'Recuperar mi cuenta'],
@@ -67,11 +69,13 @@ const TEXT = {
     ca: ['Recupera el teu compte', 'Obre aquest enllaç al dispositiu amb què vulguis entrar a The River Guide. Val 30 minuts i un sol cop. En acabar, els dispositius anteriors deixaran de tenir accés.', 'Recuperar el meu compte'],
     fr: ['Récupérez votre compte', 'Ouvrez ce lien sur l’appareil avec lequel vous voulez vous connecter à The River Guide. Il est valable 30 minutes et une seule fois. Ensuite, vos anciens appareils n’auront plus accès.', 'Récupérer mon compte'],
     it: ['Recupera il tuo account', 'Apri questo link sul dispositivo con cui vuoi accedere a The River Guide. Vale 30 minuti e una sola volta. Al termine, i dispositivi precedenti non avranno più accesso.', 'Recupera il mio account'],
+    pl: ['Odzyskaj swoje konto', 'Otwórz ten link na urządzeniu, na którym chcesz logować się do The River Guide. Działa przez 30 minut i tylko raz. Potem poprzednie urządzenia stracą dostęp.', 'Odzyskaj moje konto'],
   },
 };
 const IGNORE = {
   es: 'Si no lo has pedido tú, ignora este email: no pasará nada.', en: 'If you did not ask for this, ignore this email: nothing will happen.',
   ca: 'Si no ho has demanat tu, ignora aquest correu: no passarà res.', fr: 'Si vous n’avez rien demandé, ignorez cet e-mail : il ne se passera rien.', it: 'Se non l’hai chiesto tu, ignora questa email: non succederà nulla.',
+  pl: 'Jeśli to nie Ty o to prosisz, zignoruj tego e-maila: nic się nie stanie.',
 };
 export const mailLang = (l) => (Object.hasOwn(IGNORE, l) ? l : 'es');
 
@@ -82,6 +86,16 @@ const INVITE = {
   ca: ['El teu compte de soci a The River Guide', 'Hola, {n}:', ['Com a soci de Packrafting.cat ja tens a punt el teu compte a The River Guide, la nostra guia de rius. Hi pots guardar els teus descensos, seguir els nivells dels teus rius i participar en la guia.', 'Només has d’acceptar. El mòbil et demanarà l’empremta, la cara o el PIN, i no hi ha cap contrasenya per recordar.'], 'Acceptar la invitació', 'L’enllaç és personal i caduca en 14 dies. Si no vols el compte, no facis res: esborrarem la invitació.'],
   fr: ['Votre compte de membre sur The River Guide', 'Bonjour {n},', ['En tant que membre de Packrafting.cat, votre compte sur The River Guide, notre guide des rivières, est prêt. Il vous permet d’enregistrer vos descentes, de suivre les niveaux de vos rivières et de participer au guide.', 'Il suffit d’accepter. Votre téléphone vous demandera votre empreinte, votre visage ou votre code, et il n’y a aucun mot de passe à retenir.'], 'Accepter l’invitation', 'Le lien est personnel et expire dans 14 jours. Si vous ne voulez pas de compte, ne faites rien : nous supprimerons l’invitation.'],
   it: ['Il tuo account da socio su The River Guide', 'Ciao {n},', ['Come socio di Packrafting.cat hai già pronto il tuo account su The River Guide, la nostra guida dei fiumi. Puoi salvare le tue discese, seguire i livelli dei tuoi fiumi e partecipare alla guida.', 'Devi solo accettare. Il telefono ti chiederà l’impronta, il volto o il PIN, e non c’è nessuna password da ricordare.'], 'Accetta l’invito', 'Il link è personale e scade tra 14 giorni. Se non vuoi l’account, non fare nulla: cancelleremo l’invito.'],
+  pl: ['Twoje konto członka w The River Guide', 'Cześć, {n}!', ['Należysz do Packrafting.cat, więc Twoje konto w The River Guide, naszym przewodniku po rzekach, jest już gotowe. Możesz zapisywać swoje spływy, obserwować stany swoich rzek i współtworzyć przewodnik.', 'Wystarczy zaakceptować. Telefon poprosi o odcisk palca, twarz lub PIN i nie trzeba pamiętać żadnego hasła.'], 'Przyjmij zaproszenie', 'Link jest osobisty i wygasa za 14 dni. Jeśli nie chcesz konta, nic nie rób: usuniemy zaproszenie.'],
+};
+/** Al volver a invitar: [asunto, frase tras el saludo]. */
+const AGAIN = {
+  es: ['Recordatorio: {s}', 'Te lo recordamos por si se te pasó. Usa este enlace: sustituye al de los emails anteriores.'],
+  en: ['Reminder: {s}', 'This is a reminder in case you missed it. Please use this link: it replaces the one in earlier emails.'],
+  ca: ['Recordatori: {s}', 'T’ho recordem per si se’t va passar. Fes servir aquest enllaç: substitueix el dels correus anteriors.'],
+  fr: ['Rappel : {s}', 'Petit rappel, au cas où vous ne l’auriez pas vu. Utilisez ce lien : il remplace celui des e-mails précédents.'],
+  it: ['Promemoria: {s}', 'Te lo ricordiamo nel caso ti fosse sfuggito. Usa questo link: sostituisce quello delle email precedenti.'],
+  pl: ['Przypomnienie: {s}', 'Przypominamy na wypadek, gdyby wiadomość Ci umknęła. Użyj tego linku: zastępuje on link z poprzednich e-maili.'],
 };
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -92,15 +106,48 @@ const SHARE = {
   ca: ['Hola, {n}!', 'Ja tens a punt el teu compte de soci a The River Guide, la guia de rius de Packrafting.cat. Per activar-lo, obre aquest enllaç al mòbil i accepta amb l’empremta, la cara o el PIN. No hi ha contrasenya:', 'És personal, així que no el reenviïs. Caduca en 14 dies.'],
   fr: ['Bonjour {n} !', 'Votre compte de membre sur The River Guide, le guide des rivières de Packrafting.cat, est prêt. Pour l’activer, ouvrez ce lien sur votre téléphone et acceptez avec votre empreinte, votre visage ou votre code. Il n’y a pas de mot de passe :', 'Il est personnel, ne le transférez pas. Il expire dans 14 jours.'],
   it: ['Ciao {n}!', 'Il tuo account da socio su The River Guide, la guida dei fiumi di Packrafting.cat, è pronto. Per attivarlo, apri questo link sul telefono e accetta con l’impronta, il volto o il PIN. Non c’è nessuna password:', 'È personale, quindi non inoltrarlo. Scade tra 14 giorni.'],
+  pl: ['Cześć, {n}!', 'Twoje konto członka w The River Guide, przewodniku po rzekach Packrafting.cat, jest gotowe. Aby je aktywować, otwórz ten link w telefonie i zaakceptuj odciskiem palca, twarzą lub PIN-em. Nie ma hasła:', 'Link jest osobisty, więc nie przesyłaj go dalej. Wygasa za 14 dni.'],
 };
 export function inviteText(lang, url, name) {
   const [hello, text, foot] = SHARE[mailLang(lang)];
   return `${hello.replace('{n}', () => name)} ${text}\n\n${url}\n\n${foot}`;
 }
 
-export function compose(kind, lang, url, { name = '' } = {}) {
+/** Cuenta de Google de la asociación. Bienvenida (por email o WhatsApp) y recordatorio (por email): [asunto, saludo, texto con {a}, párrafos, botón]. */
+const GOOGLE = {
+  gwelcome: {
+    es: ['Tu cuenta de Packrafting.cat', '¡Hola, {n}!', 'Ya tienes tu cuenta de socio: {a}', ['Es una cuenta de Google con correo y espacio en Drive para tus fotos del río.', 'Para subir fotos no necesitas contraseña: entra en «Mi guía», abre la ficha de un tramo y pulsa «Añadir fotos».', 'Los demás ven una copia sin la ubicación. Los originales se quedan en tu Drive, sin compartir. Y si marcas «Solo para mí», la foto no sale en la guía.', 'Si quieres usar también el correo o abrir tu Drive, busca en tu correo de siempre el mensaje de Google con el enlace para poner tu contraseña. Mira también en el correo no deseado.', 'La cuenta es de la asociación: quien la administra puede restablecer el acceso si lo pierdes.', 'Si no puedes entrar, pide ayuda en «Mi guía».'], 'Abrir Mi guía'],
+    en: ['Your Packrafting.cat account', 'Hi {n}!', 'Your member account is ready: {a}', ['It is a Google account with email and Drive space for your river photos.', 'You do not need a password to upload photos: go to “My guide”, open a section’s page and press “Add photos”.', 'Others see a copy without the location. The originals stay in your Drive, unshared. And if you tick “Only for me”, the photo is not shown in the guide.', 'If you also want to use the email or open your Drive, look in your usual inbox for the message from Google with the link to set your password. Check your spam folder too.', 'The account belongs to the association: its administrators can reset access if you lose it.', 'If you cannot sign in, ask for help in “My guide”.'], 'Open My guide'],
+    ca: ['El teu compte de Packrafting.cat', 'Hola, {n}!', 'Ja tens el teu compte de soci: {a}', ['És un compte de Google amb correu i espai al Drive per a les teves fotos del riu.', 'Per pujar fotos no et cal contrasenya: entra a «La meva guia», obre la fitxa d’un tram i prem «Afegir fotos».', 'Els altres veuen una còpia sense la ubicació. Els originals es queden al teu Drive, sense compartir. I si marques «Només per a mi», la foto no surt a la guia.', 'Si també vols fer servir el correu o obrir el teu Drive, busca al teu correu de sempre el missatge de Google amb l’enllaç per posar la contrasenya. Mira també al correu brossa.', 'El compte és de l’associació: qui l’administra pot restablir l’accés si el perds.', 'Si no pots entrar, demana ajuda a «La meva guia».'], 'Obrir La meva guia'],
+    fr: ['Votre compte Packrafting.cat', 'Bonjour {n} !', 'Votre compte de membre est prêt : {a}', ['C’est un compte Google avec une messagerie et de l’espace sur Drive pour vos photos de rivière.', 'Pas besoin de mot de passe pour envoyer des photos : allez dans « Mon guide », ouvrez la page d’un tronçon et appuyez sur « Ajouter des photos ».', 'Les autres voient une copie sans la position. Les originaux restent dans votre Drive, sans partage. Et si vous cochez « Seulement pour moi », la photo n’apparaît pas dans le guide.', 'Si vous voulez aussi utiliser la messagerie ou ouvrir votre Drive, cherchez dans votre messagerie habituelle le message de Google avec le lien pour choisir votre mot de passe. Regardez aussi dans les indésirables.', 'Le compte appartient à l’association : ses administrateurs peuvent rétablir l’accès si vous le perdez.', 'Si vous ne pouvez pas vous connecter, demandez de l’aide dans « Mon guide ».'], 'Ouvrir Mon guide'],
+    it: ['Il tuo account di Packrafting.cat', 'Ciao {n}!', 'Il tuo account da socio è pronto: {a}', ['È un account Google con posta e spazio su Drive per le tue foto del fiume.', 'Per caricare foto non serve la password: entra in «La mia guida», apri la scheda di un tratto e premi «Aggiungi foto».', 'Gli altri vedono una copia senza la posizione. Gli originali restano nel tuo Drive, senza condividerli. E se segni «Solo per me», la foto non appare nella guida.', 'Se vuoi usare anche la posta o aprire il tuo Drive, cerca nella tua posta abituale il messaggio di Google con il link per scegliere la password. Controlla anche nello spam.', 'L’account è dell’associazione: chi lo amministra può ripristinare l’accesso se lo perdi.', 'Se non riesci a entrare, chiedi aiuto in «La mia guida».'], 'Apri La mia guida'],
+    pl: ['Twoje konto Packrafting.cat', 'Cześć, {n}!', 'Twoje konto członka jest gotowe: {a}', ['To konto Google z pocztą i miejscem na Dysku na Twoje zdjęcia z rzeki.', 'Do przesyłania zdjęć nie potrzebujesz hasła: wejdź w „Mój przewodnik”, otwórz kartę odcinka i naciśnij „Dodaj zdjęcia”.', 'Inni widzą kopię bez lokalizacji. Oryginały zostają na Twoim Dysku, bez udostępniania. A jeśli zaznaczysz „Tylko dla mnie”, zdjęcie nie pojawi się w przewodniku.', 'Jeśli chcesz też korzystać z poczty lub otworzyć swój Dysk, poszukaj w swojej zwykłej skrzynce wiadomości od Google z linkiem do ustawienia hasła. Zajrzyj też do spamu.', 'Konto należy do stowarzyszenia: jego administratorzy mogą przywrócić dostęp, jeśli go stracisz.', 'Jeśli nie możesz się zalogować, poproś o pomoc w „Mój przewodnik”.'], 'Otwórz Mój przewodnik'],
+  },
+  gremind: {
+    es: ['Cuál es tu cuenta de Packrafting.cat', '', 'Tu cuenta de socio es: {a}', ['Si recuerdas la contraseña, ya puedes entrar en Gmail o en Google Drive con ella.', 'Si no, espera un poco: hemos avisado a quien administra las cuentas para que te ayude a entrar.', 'Si no lo has pedido tú, ignora este email.'], 'Abrir Mi guía'],
+    en: ['Which is your Packrafting.cat account', '', 'Your member account is: {a}', ['If you remember the password, you can already use it to sign in to Gmail or Google Drive.', 'If not, wait a little: we have told the people who manage the accounts so they can help you sign in.', 'If you did not ask for this, ignore this email.'], 'Open My guide'],
+    ca: ['Quin és el teu compte de Packrafting.cat', '', 'El teu compte de soci és: {a}', ['Si recordes la contrasenya, ja pots entrar a Gmail o a Google Drive amb ell.', 'Si no, espera una mica: hem avisat qui administra els comptes perquè t’ajudi a entrar.', 'Si no ho has demanat tu, ignora aquest correu.'], 'Obrir La meva guia'],
+    fr: ['Quel est votre compte Packrafting.cat', '', 'Votre compte de membre est : {a}', ['Si vous vous souvenez du mot de passe, vous pouvez déjà vous connecter à Gmail ou à Google Drive avec ce compte.', 'Sinon, patientez un peu : nous avons prévenu les personnes qui gèrent les comptes pour qu’elles vous aident.', 'Si vous n’avez rien demandé, ignorez cet e-mail.'], 'Ouvrir Mon guide'],
+    it: ['Qual è il tuo account di Packrafting.cat', '', 'Il tuo account da socio è: {a}', ['Se ricordi la password, puoi già entrare in Gmail o in Google Drive con questo account.', 'Altrimenti aspetta un po’: abbiamo avvisato chi amministra gli account perché ti aiuti a entrare.', 'Se non l’hai chiesto tu, ignora questa email.'], 'Apri La mia guida'],
+    pl: ['Jakie jest Twoje konto Packrafting.cat', '', 'Twoje konto członka to: {a}', ['Jeśli pamiętasz hasło, możesz już zalogować się nim do Gmaila lub Dysku Google.', 'Jeśli nie, poczekaj chwilę: powiadomiliśmy osoby zarządzające kontami, żeby pomogły Ci się zalogować.', 'Jeśli to nie Ty o to prosisz, zignoruj tego e-maila.'], 'Otwórz Mój przewodnik'],
+  },
+};
+/** El mismo texto para copiar, WhatsApp o el correo de quien lo envía. → { subject, text } */
+export function googleText(kind, lang, url, { name = '', google = '' } = {}) {
+  const [subject, hello, line, text] = GOOGLE[kind][mailLang(lang)];
+  return { subject, text: [hello.replace('{n}', () => name), line.replace('{a}', () => google), ...text].filter(Boolean).join('\n\n') + `\n${url}` };
+}
+
+export function compose(kind, lang, url, { name = '', google = '', again = false } = {}) {
+  if (GOOGLE[kind]) {
+    const l = mailLang(lang), [subject, hello, line, text, button] = GOOGLE[kind][l], t = googleText(kind, l, url, { name, google });
+    return {
+      Subject: subject, TextPart: `${t.text}\n\nPackrafting.cat`,
+      HTMLPart: `<div lang="${l}" style="font:16px/1.5 sans-serif;color:#1d2b33;max-width:520px">${hello ? `<p>${esc(hello.replace('{n}', () => name))}</p>` : ''}<p>${line.replace('{a}', () => `<b>${esc(google)}</b>`)}</p>${text.map((p) => `<p>${p}</p>`).join('')}<p><a href="${url}" style="display:inline-block;background:#0d5f82;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none">${button}</a></p><p>Packrafting.cat</p></div>`,
+    };
+  }
   if (kind === 'invite') {
-    const l = mailLang(lang), [subject, hello, text, button, foot] = INVITE[l], hi = hello.replace('{n}', () => name), small = 'font-size:14px;color:#52626c';
+    const l = mailLang(lang), [title, hello, body, button, foot] = INVITE[l], subject = again ? AGAIN[l][0].replace('{s}', () => title) : title, text = again ? [AGAIN[l][1], ...body] : body, hi = hello.replace('{n}', () => name), small = 'font-size:14px;color:#52626c';
     return {
       Subject: subject,
       TextPart: `${hi}\n\n${text.join('\n\n')}\n\n${button}: ${url}\n\n${foot}\n\nSergi, Packrafting.cat`,

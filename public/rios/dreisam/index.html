@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -101,7 +101,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/dreisam/kirchzarten-sandfangwehr-rm156/">Kirchzarten - Sandfangwehr</a></td><td><a href="https://rivermap.org/hinweise.php?id=156" target="_blank" rel="noopener" title="Rivermap · Kirchzarten - Sandfangwehr">↗</a></td></tr><tr><td><a href="/rios/dreisam/sandfangwehr-lehner-brucke-rm157/">Sandfangwehr - Lehner Brücke</a></td><td><a href="https://rivermap.org/hinweise.php?id=157" target="_blank" rel="noopener" title="Rivermap · Sandfangwehr - Lehner Brücke">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://graph.rivermap.org/calibration/c6252d3e-fd75-40f6-b094-43b7f34a0aba" target="_blank" rel="noopener">c6252d3e-fd75-40f6-b094-43b7f34a0aba ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 2 tramos con medidor propio</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -110,7 +110,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Dreisam","map":[{"id":"rm-156","n":"Kirchzarten - Sandfangwehr","p":"/rios/dreisam/kirchzarten-sandfangwehr-rm156/","g":"III","c":"#2378c8","s":[47.9747,7.9609],"e":[47.9919,7.8807],"t":true,"k":6.8},{"id":"rm-157","n":"Sandfangwehr - Lehner Brücke","p":"/rios/dreisam/sandfangwehr-lehner-brucke-rm157/","g":"II-III","c":"#2378c8","s":[47.9917,7.8798],"e":[48.0458,7.7779],"t":true,"k":11}],"flow":[{"id":"rm-156","kind":"river","grade":"III","flow":{"gauge":null,"gaugeUrl":null,"min":"70","good":null,"max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0.7,"gmin":0.8,"gmax":1,"max":null}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=156"}},{"id":"rm-157","kind":"river","grade":"II-III","flow":{"gauge":null,"gaugeUrl":null,"min":"70","good":null,"max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0.7,"gmin":0.8,"gmax":1,"max":null}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=157"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Dreisam","map":[{"id":"rm-156","n":"Kirchzarten - Sandfangwehr","p":"/rios/dreisam/kirchzarten-sandfangwehr-rm156/","g":"III","c":"#2378c8","s":[47.9747,7.9609],"e":[47.9919,7.8807],"t":true,"k":6.8},{"id":"rm-157","n":"Sandfangwehr - Lehner Brücke","p":"/rios/dreisam/sandfangwehr-lehner-brucke-rm157/","g":"II-III","c":"#2378c8","s":[47.9917,7.8798],"e":[48.0458,7.7779],"t":true,"k":11}],"flow":[{"id":"rm-156","kind":"river","grade":"III","flow":{"gauge":null,"gaugeUrl":null,"min":"70","good":null,"max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0.7,"gmin":0.8,"gmax":1,"max":null}],"stations":[{"src":"rivermap","id":"c6252d3e-fd75-40f6-b094-43b7f34a0aba","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/c6252d3e-fd75-40f6-b094-43b7f34a0aba"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=156"}},{"id":"rm-157","kind":"river","grade":"II-III","flow":{"gauge":null,"gaugeUrl":null,"min":"70","good":null,"max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0.7,"gmin":0.8,"gmax":1,"max":null}],"stations":[{"src":"rivermap","id":"c6252d3e-fd75-40f6-b094-43b7f34a0aba","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/c6252d3e-fd75-40f6-b094-43b7f34a0aba"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=157"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -120,6 +120,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

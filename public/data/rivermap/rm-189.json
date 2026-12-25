@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 4,
-        "gmin": 12,
-        "gmax": 12,
+        "gmin": 8,
+        "gmax": 16,
         "max": 20
       }
     ],
@@ -73,6 +73,16 @@
         "label": "La Valserine à Lélex [Niaizet]",
         "note": "Estación oficial del mismo río que está cerca del tramo (a unos 0,5 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "846d19c8-1921-326c-ae20-f6b3e268b279",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/846d19c8-1921-326c-ae20-f6b3e268b279"
       }
     ]
   },

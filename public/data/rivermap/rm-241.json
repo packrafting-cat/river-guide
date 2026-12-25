@@ -54,7 +54,18 @@
     "sheet": "RiverMap",
     "row": 286
   },
-  "flow": null,
+  "flow": {
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "7bf27503-7b0b-44ce-b810-03e19fa6c636",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/7bf27503-7b0b-44ce-b810-03e19fa6c636"
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczM7W3BI7mXfgsf42AUOYNXGg20QIpmCKcqujQGSGgRyh-ulOsfA4hNXKAMPx3d9WY9SowwjjWVjLldwatpJEW_8XZevsBLxwNWMTLhGxQmR6zSl3MYj",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczM7W3BI7mXfgsf42AUOYNXGg20QIpmCKcqujQGSGgRyh-ulOsfA4hNXKAMPx3d9WY9SowwjjWVjLldwatpJEW_8XZevsBLxwNWMTLhGxQmR6zSl3MYj",

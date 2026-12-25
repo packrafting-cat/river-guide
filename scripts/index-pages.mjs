@@ -14,6 +14,7 @@ import { compareSections } from './river-order.mjs';
 import { TITLE as DR_TITLE, LEAD as DR_LEAD, DESC as DR_DESC, dropsBody } from './drops-page.mjs';
 import { TITLE as PRV_TITLE, LEAD as PRV_LEAD, DESC as PRV_DESC, privacyMain } from './privacy-page.mjs';
 import { LEGAL_DESC, LEGAL_LEAD, LEGAL_TITLE, legalMain } from './legal-page.mjs';
+import { FLOW_DESC, FLOW_LEAD, FLOW_TITLE, flowData, flowMain } from './caudales-page.mjs';
 import { countRivers, countryList } from '../public/js/places.js';
 import { buildCompanionPages } from './companion-pages.mjs';
 import { toIcs, expeditionEvents, FEED } from '../public/js/calendar-export.js';
@@ -221,6 +222,11 @@ function sectionsPage(list, rivers, t, site, imported) {
 const STATS_CSS = '<link rel="stylesheet" href="/css/estadisticas.css?v=1">';
 /** Botón de /companeros/ a los podios. companion-pages.mjs lo quita de la ficha de cada persona. */
 const PODIUM_LINK = '<p class="hero-links"><a class="btn big ghost" href="/podios/">🏅 Podios del año</a></p>';
+/** Va tras las cifras; usa solo comillas simples y ningún acento grave. */
+const WAIT = `<script>(() => { // Con filtros en la dirección, las cifras escritas no valen: silueta hasta que lleguen las buenas.
+        const p = new URLSearchParams(location.search); p.delete('vista'); if (![...p].length) return;
+        document.querySelectorAll('.stats5 dd span, #cal-title span').forEach((e) => { e.className = 'sk'; e.setAttribute('aria-hidden', 'true'); }); document.querySelector('.stats5').setAttribute('aria-busy', 'true');
+      })();</script>`;
 const STATS_TABS = (cur) => `<nav class="me-tabs" aria-label="Calendario y estadísticas"><a href="/calendario/?vista=descensos"${cur === 'calendario' ? ' aria-current="page"' : ''}>📅 Calendario</a><a href="/estadisticas/"${cur === 'estadisticas' ? ' aria-current="page"' : ''}>📊 Estadísticas</a><a href="/estadisticas/globales/">🌍 Estadísticas globales</a><a href="/podios/"${cur === 'podios' ? ' aria-current="page"' : ''}>🏅 Podios</a></nav>`;
 
 /** /estadisticas/ (42 + 43): km personales y estadísticas de los descensos (de /data/calendar.json, columnas «#» y «Km1»). */
@@ -235,13 +241,14 @@ function statsPage(t, site) {
       <h1>Estadísticas</h1>
       <p class="lead">Los km que hemos remado de verdad y los descensos que hemos hecho, año a año. Solo cuentan los descensos: los ríos que visitamos sin bajarlos no suman.</p>
       ${STATS_TABS('estadisticas')}
-      <dl class="stats stats5" id="st-head">
-        <div><dt>Km remados</dt><dd data-k="km">–</dd></div>
-        <div><dt>Descensos</dt><dd data-k="n">–</dd></div>
-        <div><dt>Días remados</dt><dd data-k="days">–</dd></div>
-        <div><dt>Ríos</dt><dd data-k="rivers">–</dd></div>
-        <div><dt>Países</dt><dd data-k="countries">–</dd></div>
+      <dl class="stats stats5" id="st-head" aria-busy="true">
+        <div><dt>Km remados</dt><dd data-k="km"><span class="sk" aria-hidden="true">0.000</span></dd></div>
+        <div><dt>Descensos</dt><dd data-k="n"><span class="sk" aria-hidden="true">000</span></dd></div>
+        <div><dt>Días remados</dt><dd data-k="days"><span class="sk" aria-hidden="true">000</span></dd></div>
+        <div><dt>Ríos</dt><dd data-k="rivers"><span class="sk" aria-hidden="true">000</span></dd></div>
+        <div><dt>Países</dt><dd data-k="countries"><span class="sk" aria-hidden="true">00</span></dd></div>
       </dl>
+      ${WAIT}
     </div>
   </section>
   <main class="wrap idx st">
@@ -293,7 +300,7 @@ function calendarPage(t, site) {
           const box = document.getElementById("cal-sub");
           const action = document.getElementById("cal-sub-toggle");
           const key = "rg-calendar-sub-collapsed";
-          const labels = { es: ["Mostrar", "Ocultar"], ca: ["Mostra", "Amaga"], en: ["Show", "Hide"], fr: ["Afficher", "Masquer"], it: ["Mostra", "Nascondi"] };
+          const labels = { es: ["Mostrar", "Ocultar"], ca: ["Mostra", "Amaga"], en: ["Show", "Hide"], fr: ["Afficher", "Masquer"], it: ["Mostra", "Nascondi"], pl: ["Pokaż", "Ukryj"] };
           const words = labels[document.documentElement.lang] || labels.es;
           try { box.open = localStorage.getItem(key) !== "1"; } catch { /* storage unavailable */ }
           const update = () => { action.textContent = words[box.open ? 1 : 0]; };
@@ -324,21 +331,22 @@ function calendarPage(t, site) {
     </div>
     <div id="descents-panel" hidden>
       ${STATS_TABS('calendario')}
-      <dl class="stats stats5" id="cal-stats">
-        <div><dt>Días remados</dt><dd data-k="days">–</dd></div>
-        <div><dt>Descensos</dt><dd data-k="n">–</dd></div>
-        <div><dt>Km remados</dt><dd data-k="km">–</dd></div>
-        <div><dt>Ríos</dt><dd data-k="rivers">–</dd></div>
-        <div title="Ríos que visitamos sin bajarlos: no cuentan como descenso ni suman km"><dt>Visitas</dt><dd data-k="vis">–</dd></div>
+      <dl class="stats stats5" id="cal-stats" aria-busy="true">
+        <div><dt>Días remados</dt><dd data-k="days"><span class="sk" aria-hidden="true">00</span></dd></div>
+        <div><dt>Descensos</dt><dd data-k="n"><span class="sk" aria-hidden="true">000</span></dd></div>
+        <div><dt>Km remados</dt><dd data-k="km"><span class="sk" aria-hidden="true">0.000</span></dd></div>
+        <div><dt>Ríos</dt><dd data-k="rivers"><span class="sk" aria-hidden="true">000</span></dd></div>
+        <div title="Ríos que visitamos sin bajarlos: no cuentan como descenso ni suman km"><dt>Visitas</dt><dd data-k="vis"><span class="sk" aria-hidden="true">0</span></dd></div>
       </dl>
     <section class="sect cal-year" aria-label="Calendario anual">
       <div class="cal-head">
         <button type="button" class="btn" id="cal-prev" aria-label="Año anterior">‹</button>
-        <h2 id="cal-title">–</h2>
+        <h2 id="cal-title"><span class="sk" aria-hidden="true">0000</span></h2>
         <button type="button" class="btn" id="cal-next" aria-label="Año siguiente">›</button>
         <select id="cal-years" aria-label="Elegir año"></select>
         <span class="cal-legend"><i class="l1"></i>1 <i class="l2"></i>2 <i class="l3"></i>3 o más descensos <i class="vis"></i>visita</span>
       </div>
+      ${WAIT}
       <div class="cal-months" id="cal-months"></div>
     </section>
     <section class="sect cal-list" aria-label="Lista de descensos">
@@ -786,6 +794,7 @@ const textPage = async (publicDir, site, { slug, title, lead, desc, main }) => {
 };
 export const privacyPage = (publicDir, site) => textPage(publicDir, site, { slug: 'privacidad', title: PRV_TITLE, lead: PRV_LEAD, desc: PRV_DESC, main: privacyMain() });
 export const legalPage = (publicDir, site) => textPage(publicDir, site, { slug: 'aviso-legal', title: LEGAL_TITLE, lead: LEGAL_LEAD, desc: LEGAL_DESC, main: legalMain() });
+export const flowPage = async (publicDir, site, sections, imported) => (await textPage(publicDir, site, { slug: 'caudales', title: FLOW_TITLE, lead: FLOW_LEAD, desc: FLOW_DESC, main: flowMain(await flowData(publicDir, sections, imported)) })).replace('</head>', '  <link rel="stylesheet" href="/css/caudales.css?v=1">\n</head>');
 
 let publicDirG = 'public';
 export async function buildIndexPages(sections, { publicDir, site, writeIfChanged, imported = [] }) {
@@ -819,19 +828,20 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'participa', 'index.html'), await participatePage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'reto', 'index.html'), await challengePage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'privacidad', 'index.html'), await privacyPage(publicDir, site))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'caudales', 'index.html'), await flowPage(publicDir, site, sections, imported))) n++;
   if (await writeIfChanged(path.join(publicDir, 'aviso-legal', 'index.html'), await legalPage(publicDir, site))) n++;
   const tAj = await template(publicDir, 'ajustes');
   if (await writeIfChanged(path.join(publicDir, 'ajustes', 'index.html'), withPic(shellPage(tAj, site, {
     path: 'ajustes', title: 'Ajustes', desc: 'Tus preferencias en The River Guide: mapa, fichas, unidades, tema, avisos y datos.',
-    h1: 'Ajustes', lead: 'Elige cómo quieres ver The River Guide. Se guarda en este navegador, sin cuenta ni datos personales.', tabs: 'ajustes',
+    h1: 'Ajustes', lead: 'Elige cómo quieres ver The River Guide.', tabs: 'ajustes',
     body: '<p class="aj-saved" id="aj-saved" hidden>✓ Guardado</p><div id="ajustes"><p class="loading">Cargando…</p></div>', script: '/js/ajustes.js?v=6',
   }), pic(4)))) n++;
   const tMi = await template(publicDir, 'mi');
   if (await writeIfChanged(path.join(publicDir, 'mi', 'index.html'), withPic(shellPage(tMi, site, {
     path: 'mi', title: 'Mi River Guide', desc: 'Tus favoritos, los tramos que sigues y tus aportaciones a la comunidad de The River Guide.',
     h1: 'Mi River Guide', lead: 'Tus favoritos, los tramos que sigues y todo lo que has aportado a la comunidad desde este navegador.', tabs: 'mi',
-    body: '<div id="mi"><p class="loading">Cargando…</p></div>', script: '/js/mi.js?v=15',
-  }), pic(5)).replace('</head>', '  <link rel="stylesheet" href="/css/companeros.css?v=2">\n  <link rel="stylesheet" href="/css/mi.css?v=8">\n</head>'))) n++;
+    body: '<div id="mi"><p class="loading">Cargando…</p></div>', script: '/js/mi.js?v=17',
+  }), pic(5)).replace('</head>', '  <link rel="stylesheet" href="/css/companeros.css?v=2">\n  <link rel="stylesheet" href="/css/mi.css?v=10">\n  <link rel="stylesheet" href="/css/escena.css?v=1">\n  <link rel="stylesheet" href="/css/fotos.css?v=6">\n</head>'))) n++;
   const expFile = path.join(publicDir, 'data', 'expediciones.json');
   const exps = await readFile(expFile, 'utf8').then(JSON.parse).catch(() => null);
   // Calendario al que suscribirse desde iPhone, Mac, Outlook… (los mismos eventos que /calendario/).
@@ -847,7 +857,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'companeros', 'index.html'), withPic(shellPage(tCp, site, {
     path: 'companeros', title: 'Compañeros de ruta', desc: 'Los compañeros con los que hemos remado: sus ríos, sus descensos y el mapa de sus tramos.',
     h1: 'Compañeros de ruta', lead: 'Las personas con las que hemos bajado ríos: socios, colaboradores y compañeros de viaje. Entra en cada ficha para ver su mapa de tramos, su calendario y su cronología. Solo salen quienes han aceptado aparecer.',
-    body: '<div id="cp"><p class="loading">Cargando…</p></div>', script: '/js/companeros.js?v=9', extra: PODIUM_LINK,
+    body: '<div id="cp"><p class="loading">Cargando…</p></div>', script: '/js/companeros.js?v=10', extra: PODIUM_LINK,
   }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/app.css'), pic(9)).replace('</head>', '  <link rel="stylesheet" href="/css/companeros.css?v=2">\n</head>'))) n++;
   n += await buildCompanionPages({ publicDir, site, writeIfChanged });
   // Aportar una ruta (con o sin GPX, ficha editable). Se publica solo tras la validación en /admin/propuestas/.
@@ -855,7 +865,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'proponer', 'index.html'), withPic(shellPage(tPr, site, {
     path: 'proponer', title: 'Aporta un descenso o un tramo', desc: 'Añade un descenso a un tramo de la guía o da de alta un tramo nuevo, con o sin GPX. Lo revisamos y lo publicamos en The River Guide.',
     h1: 'Aporta un descenso o un tramo', lead: 'Apunta un día de río en un tramo que ya está en la guía, o da de alta uno nuevo. Lo revisamos antes de publicarlo.',
-    body: '<div id="proponer"><p class="loading">Cargando…</p></div>', script: '/js/proponer.js?v=16',
+    body: '<div id="proponer"><p class="loading">Cargando…</p></div>', script: '/js/proponer.js?v=17',
   }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/propuesta.css?v=12">\n  <link rel="stylesheet" href="/css/app.css')
     .replace('<script type="module" src="/js/proponer.js', '<script src="/vendor/leaflet/leaflet.js"></script>\n  <script type="module" src="/js/proponer.js'), pic(10)))) n++;
   // Mejorar una ficha publicada (editor en sitio; se valida en /admin/propuestas/).

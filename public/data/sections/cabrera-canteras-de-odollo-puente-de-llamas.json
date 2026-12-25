@@ -75,7 +75,10 @@
   "videos": null,
   "links": {},
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 6.7,
+    "matched": true
+  },
   "page": "/rios/cabrera/canteras-de-odollo-puente-de-llamas/",
   "engagement": null,
   "split": null,

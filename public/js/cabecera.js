@@ -1,5 +1,6 @@
 // Zona derecha de la cabecera: café, idioma, campana y cuenta. Sin sitio para la barra ancha, el idioma va en el menú; el café, solo en el móvil.
 // Se monta aquí porque las páginas son estáticas. Sin sesión: «Entrar». Con sesión: foto o iniciales, con su menú.
+import { emailField, emailNote, keepNews, showEmail, signupByEmail } from './alta-email.js';
 import { getMe, meFromAccount } from './me.js?v=2';
 import { openPush } from './push.js?v=3';
 import { photoOf, initials, needsCheck } from './cabecera-modelo.js';
@@ -9,7 +10,7 @@ const read = (s, k) => { try { return s().getItem(k); } catch { return null; } }
 const write = (s, k, v) => { try { if (v === null) s().removeItem(k); else s().setItem(k, v); } catch { /* sin almacenamiento */ } };
 const local = () => localStorage, session = () => sessionStorage;
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
-const onMine = /^(\/(en|ca|fr|it))?\/mi\//.test(location.pathname);
+const onMine = /^(\/(en|ca|fr|it|pl))?\/mi\//.test(location.pathname);
 
 /** Lo que no está en el menú principal. También lo usa la barra de /admin/ (admin/barra.js). */
 export const MORE = [['Estadísticas', '/estadisticas/'], ['Compañeros', '/companeros/'], ['Podios', '/podios/'], ['Gotas y regalos', '/gotas/'], ['Material', '/material/'], ['Compras conjuntas', '/compras/']];
@@ -57,12 +58,12 @@ function signDialog() {
     <h2 id="acct-t">Entrar en la guía</h2>
     <p class="pd-text">Con la huella, la cara o el PIN de tu dispositivo. Sin contraseña.</p>
     <div data-ways><button type="button" class="btn primary" data-login>Ya tengo cuenta: entrar</button>
-    <form class="acct-new" data-new novalidate><h3>¿Es tu primera vez?</h3><label>Nombre o alias<input name="name" maxlength="40" autocomplete="nickname"></label><button class="btn">Crear mi cuenta</button></form></div>
+    <form class="acct-new" data-new novalidate><h3>¿Es tu primera vez?</h3>${emailField}<button class="btn">Crear mi cuenta</button>${emailNote()}</form></div>
     <p class="pd-msg" role="status"></p>
-    <p class="acct-more"><a href="/mi/">Abrir Mi guía sin cuenta</a><a href="/mi/#cuenta" data-lost>He perdido mi dispositivo</a><a href="/?bienvenida=1" data-how>Cómo funciona</a></p>`;
+    <p class="acct-more"><a href="/mi/">Abrir Mi guía sin cuenta</a><a href="/mi/#cuenta" data-lost>He perdido mi dispositivo</a><a href="/?bienvenida=1" data-how>Guía de inicio</a><a href="/?tour=1" data-tour>Visita virtual</a></p>`;
   const $ = (s) => d.querySelector(s), msg = $('.pd-msg'), buttons = d.querySelectorAll('[data-ways] button');
-  $('[data-how]').onclick = openHow;
-  const key = import('./passkey.js?v=1');
+  $('[data-how]').onclick = openHow; $('[data-tour]').onclick = openTour;
+  const key = import('./passkey.js?v=2');
   const act = (fn) => async (e) => {
     e.preventDefault(); msg.textContent = '';
     buttons.forEach((b) => { b.disabled = true; });
@@ -75,16 +76,15 @@ function signDialog() {
     if (onMine) location.reload(); // «Mi guía» se pinta entera con los datos de la cuenta
   });
   $('[data-new]').onsubmit = act(async (k) => {
-    const v = d.querySelector('input').value.trim();
-    if (!v) { d.querySelector('input').focus(); throw new Error('Pon un nombre o alias.'); }
-    await k.signup(v, k.deviceName()); await check();
+    keepNews(await signupByEmail(k, d.querySelector('input'), document.documentElement.lang.slice(0, 2)));
+    await check();
     d.close();
-    // Allí se unen las aportaciones de este navegador y se añade el email de recuperación.
+    // Allí se dice qué ha pasado con el email y se unen las aportaciones de este navegador.
     if (onMine) location.reload(); else location.href = window.rgPath?.('/mi/#cuenta') || '/mi/#cuenta';
   });
   const allow = () => {
     if (!status) return;
-    $('[data-new]').hidden = !status.signup;
+    $('[data-new]').hidden = !status.signup; showEmail(d, status.mail);
     if (!status.passkeys) { $('[data-ways]').hidden = true; msg.textContent = 'Las passkeys no funcionan en esta dirección.'; }
   };
   allow(); if (!status) check().then(allow);
@@ -114,17 +114,18 @@ const shut = (focus) => {
   if (focus) b.focus();
 };
 
-/** «Cómo funciona»: abre la bienvenida aquí mismo. En el mapa no hay pie: sin sesión se llega desde «Entrar». */
-function openHow(e) {
+/** «Guía de inicio» y «Visita virtual», aquí mismo. En el mapa no hay pie: sin sesión se llega desde «Entrar». */
+const openHow = (e) => walk(e, 'openWelcome'), openTour = (e) => walk(e, 'openTour');
+function walk(e, which) {
   if (e.ctrlKey || e.metaKey || e.shiftKey) return;
   e.preventDefault(); shut(true);
-  import('./bienvenida.js?v=3').then((m) => m.openWelcome());
+  import('./bienvenida.js?v=7').then((m) => m[which]());
 }
 
 async function logout(b) {
   b.disabled = true;
   try {
-    const { call } = await import('./passkey.js?v=1');
+    const { call } = await import('./passkey.js?v=2');
     await call('logout', 'POST', {});
   } catch (x) { b.disabled = false; box.querySelector('.acct-msg').textContent = x.message; return; }
   write(local, 'rg-sin-leer', null); write(local, 'rg-linked', null); write(session, 'rg-mios', null);
@@ -132,20 +133,12 @@ async function logout(b) {
   if (onMine) location.reload(); else box.querySelector('button').focus();
 }
 
-function paint() {
-  write(local, LETTERS, name ? initials(name) : null);
-  bar.classList.remove('acct-open');
-  if (!name) {
-    const old = box.querySelector('.acct-in'), b = old || el('button', 'acct-in', 'Entrar'); b.type = 'button'; b.setAttribute('aria-haspopup', 'dialog');
-    b.onclick = () => { closeNav(); signDialog(); };
-    if (!old) box.replaceChildren(b);
-    return;
-  }
-  const b = el('button', 'acct-me'), menu = el('div', 'acct-menu'), who = el('p', 'acct-who');
-  b.type = 'button'; b.title = 'Tu cuenta'; b.setAttribute('aria-label', 'Tu cuenta'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'acct-menu');
-  b.append(face());
+/** El menú de la cuenta, cerrado. Sin sesión solo lo enseña la visita virtual, como muestra. */
+let touring = false;
+function accountMenu() {
+  const menu = el('div', 'acct-menu'), who = el('p', 'acct-who');
   menu.id = 'acct-menu'; menu.hidden = true;
-  const n = el('b', '', name); n.translate = false; who.append(el('span', '', 'Has entrado como'), ' ', n);
+  if (name) { const n = el('b', '', name); n.translate = false; who.append(el('span', '', 'Has entrado como'), ' ', n); } else who.textContent = 'Así es el menú cuando entras';
   const link = (text, href, cls) => { const a = el('a', cls, text); a.href = window.rgPath?.(href) || href; if (location.pathname === a.pathname) a.setAttribute('aria-current', 'page'); return a; };
   const mine = el('div', 'acct-two'), more = el('div', 'acct-two acct-more-links');
   mine.append(...[['Mi guía', '/mi/', ICONS.guide], ['Ajustes', '/ajustes/', ICONS.cog]].map(([t, h, d]) => { const x = link(t, h); x.prepend(icon(d)); x.style.gap = '8px'; return x; }));
@@ -155,17 +148,34 @@ function paint() {
   push.type = out.type = 'button'; msg.setAttribute('role', 'status');
   push.onclick = () => { shut(true); openPush(); };
   out.onclick = () => logout(out);
-  const how = el('a', '', 'Cómo funciona'); how.href = '/?bienvenida=1';
-  how.onclick = openHow;
+  const how = el('div', 'acct-two');
+  how.append(...[['Guía de inicio', '/?bienvenida=1', openHow], ['Visita virtual', '/?tour=1', openTour]].map(([t, h, fn]) => { const x = link(t, h); x.removeAttribute('aria-current'); x.onclick = fn; return x; }));
   menu.append(who, mine, more, push, how);
   if (staff) { const a = el('a', 'acct-admin', 'Administrar'); a.href = '/admin/'; menu.append(a); }
-  menu.append(out, msg);
+  if (name) menu.append(out, msg);
+  return menu;
+}
+
+function paint() {
+  write(local, LETTERS, name ? initials(name) : null);
+  bar.classList.remove('acct-open');
+  if (!name) {
+    const old = box.querySelector('.acct-in'), b = old || el('button', 'acct-in', 'Entrar'); b.type = 'button'; b.setAttribute('aria-haspopup', 'dialog');
+    b.onclick = () => { closeNav(); signDialog(); };
+    if (!old || box.children.length > 1) box.replaceChildren(b);
+    if (touring) { const m = accountMenu(); m.hidden = false; box.append(m); bar.classList.add('acct-open'); }
+    return;
+  }
+  const b = el('button', 'acct-me'), menu = accountMenu();
+  b.type = 'button'; b.title = 'Tu cuenta'; b.setAttribute('aria-label', 'Tu cuenta'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'acct-menu');
+  b.append(face());
   b.onclick = () => {
     const open = menu.hidden;
     if (open) closeNav();
     menu.hidden = !open; b.setAttribute('aria-expanded', String(open)); bar.classList.toggle('acct-open', open);
   };
   box.replaceChildren(b, menu);
+  if (touring) b.click();
 }
 const closeNav = () => { if (bar.classList.contains('nav-open')) bar.querySelector('.nav-toggle').click(); };
 
@@ -176,11 +186,12 @@ function apply(account) {
   write(local, STAFF, team ? '1' : null);
   if (other || team !== staff) { name = next; staff = team; const open = !!box.querySelector('[aria-expanded="true"]'); paint(); if (open && !other) box.querySelector('.acct-me')?.click(); }
   if (!account || 'ficha' in account) meFromAccount(account?.ficha || null);
+  if (account) import('./guardado.js').then((g) => { g.start(); if (other) g.sync(); }).catch(() => {});
   if (other) document.dispatchEvent(new Event('rg:sesion'));
 }
 async function check() {
   try {
-    const { call } = await import('./passkey.js?v=1');
+    const { call } = await import('./passkey.js?v=2');
     status = await call('me'); apply(status.account);
   } catch { /* sin conexión: se queda como estaba */ }
 }
@@ -208,8 +219,12 @@ export function initHeader() {
   toggle.addEventListener('click', () => shut());
   document.addEventListener('click', (e) => { if (!box.contains(e.target)) shut(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(true); });
+  // La visita virtual enseña este menú abierto (visita.js).
+  document.addEventListener('rg:visita-cuenta', (e) => { touring = e.detail; shut(); paint(); });
   // Otra ficha elegida en «Mi guía»: puede cambiar la foto.
   document.addEventListener('rg:me', () => paint());
+  // Con cuenta, lo guardado en ella se pone al día sin esperar a preguntar por la sesión.
+  if (name) import('./guardado.js').then((g) => g.start()).catch(() => {});
   // «Mi guía» ya pregunta por la sesión y avisa aquí (js/cuenta.js).
   document.addEventListener('rg:cuenta', (e) => apply(e.detail));
   if (!onMine && needsCheck({ flag: !!read(local, FLAG), name, seen: Number(read(session, SEEN)) || 0, now: Date.now() })) check();

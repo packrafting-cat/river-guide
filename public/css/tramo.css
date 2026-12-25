@@ -243,3 +243,61 @@
 .tr-pvar .chip[aria-pressed="true"] { background: #7b3fa0; border-color: #7b3fa0; color: #fff; }
 /* 🧭 Tramo de guía aún no realizado */
 .warn.nr-warn { background: #eef4fb; color: #1d4e7a; border-left: 4px solid #2f6fae; }
+
+/* ---------- Parte visible de la ficha (24/12/2026) ---------- */
+/* Sin foto no hay cabecera: el logo empujaba hacia abajo lo que se viene a mirar. */
+.page-tramo .tr-hero-empty { display: none; }
+.tr-hero img { max-height: min(42vh, 420px); }
+.tr-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; padding: 4px 0 16px; }
+.tr-head h1 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.15; }
+.tr-head h1 .tr-river { display: block; width: fit-content; margin-bottom: 2px; font-size: 18px; line-height: 1.35; font-weight: 700; letter-spacing: 0; color: var(--accent-ink); text-decoration: none; }
+.tr-head h1 .tr-river:hover { text-decoration: underline; }
+.tr-head h1 .tr-name { color: var(--ink); font-weight: 700; }
+.tr-head h1 .route-kind { font-size: 14px; }
+.tr-place { margin-top: 4px; font-size: 14px; }
+.tr-head .fs { margin: 0; }
+.tr-head .fs:empty { display: none; }
+.tr-key { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.tr-key > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; flex: 1 1 0; min-width: 88px; padding: 10px 12px; border-radius: 8px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.tr-key > div:has(.split) { flex: 2 1 180px; }
+.tr-key dt { font-size: 12px; color: var(--muted); }
+.tr-key dd { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 700; overflow-wrap: break-word; }
+.tr-key dd .grade { font-size: 16px; }
+.tr-key dd small, .tr-key .split-land { font-size: 12px; font-weight: 500; }
+.tr-bar { margin: 0; gap: 8px; align-items: center; }
+.tr-bar > :is(.btn, .cm-btn), .tr-bar .cm-more > summary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 14px; border-radius: 9px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.tr-bar > :is(.btn, .cm-btn) { gap: 5px; }
+.tr-bar .cm-more::details-content { display: contents; }
+.tr-bar .cm-more > div { order: 9; flex: 1 0 100%; }
+.tr-bar .cm-more .cm-btn { min-height: 40px; }
+/* Índice corto: cuatro apartados y «Más» */
+.tr-jump.is-short { gap: 4px 20px; overflow: visible; padding: 0; }
+.tr-jump.is-short > a, .tr-more > summary { display: flex; align-items: center; min-height: 44px; padding: 0; border-radius: 0; background: none; border-bottom: 3px solid transparent; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.tr-jump.is-short > a:hover, .tr-more > summary:hover { background: none; color: var(--accent-ink); border-bottom-color: var(--accent); }
+.tr-more { position: relative; flex: none; }
+.tr-more > summary { list-style: none; gap: 5px; } .tr-more > summary::-webkit-details-marker { display: none; }
+.tr-more > summary::after { content: '▾'; } .tr-more[open] > summary::after { content: '▴'; }
+.tr-more > div { position: absolute; right: 0; top: calc(100% + 4px); width: 220px; max-height: min(60vh, 440px); overflow-y: auto; padding: 6px; border-radius: 10px; background: #fff; box-shadow: var(--shadow); }
+.tr-more > div a { display: block; padding: 10px 12px; border-radius: 6px; background: none; font-size: 14px; }
+@media (min-width: 861px) {
+  /* A la derecha del nombre, el caudal: todo cabe en la primera pantalla. */
+  .tr-head:has(.fs:not(:empty)) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 24px; }
+  .tr-head .fs { grid-column: 2; grid-row: 1 / span 4; }
+  .tr-key { max-width: 560px; }
+  .tr-more > div { right: auto; left: 0; }
+}
+@media (max-width: 860px) {
+  .tr-crumbs { display: none; } /* el río y el lugar ya son enlaces en el título */
+  .tr-head { padding-top: 16px; }
+  .tr-hero img { max-height: 28vh; }
+  .tr-bar > .btn.primary { flex: 1 1 auto; } .tr-bar > .gallery-btn { display: none; }
+  .tr-bar > :is(.btn:not(.primary), [data-danger]) { padding: 8px 10px; font-size: 13px; }
+  .tr-key .est { display: none; } /* el «≈» ya lo dice */
+  .tr-jump.is-short { column-gap: 14px; justify-content: space-between; }
+  /* Mapa, información y, después, los otros tramos del río. */
+  .tr-grid { gap: 0; } .tr-grid > :is(.tr-main, .tr-side) { display: contents; }
+  .tr-grid .tr-block { min-width: 0; } #mapa { order: -1; } .tr-side .tr-others { order: 1; }
+}
+:root[data-theme=dark] :is(.tr-key > div, .tr-more > div) { background: #13242e; }
+:root[data-theme=dark] .tr-jump.is-short a { background: none; border-bottom-color: transparent; }
+:root[data-theme=dark] .tr-jump.is-short > a:hover { border-bottom-color: var(--accent); }

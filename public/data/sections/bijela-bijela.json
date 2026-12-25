@@ -79,6 +79,14 @@
         "name": "RiverApp",
         "url": "https://www.riverapp.net/en/station/647f504b0c31075056bc77f6",
         "label": "Bijela - Gornja Bijela"
+      },
+      {
+        "src": "rivermap",
+        "id": "038e5c24-5bc9-36aa-a5b7-3706185808e5",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/038e5c24-5bc9-36aa-a5b7-3706185808e5"
       }
     ]
   },

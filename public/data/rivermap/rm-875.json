@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 0.7,
-        "gmin": 0.85,
-        "gmax": 0.85,
+        "gmin": 0.75,
+        "gmax": 0.925,
         "max": 1
       }
     ],
@@ -73,6 +73,16 @@
         "label": "La Loire à Usclades-et-Rieutord - Rieutord - DREAL CVL",
         "note": "Estación oficial del mismo río que está en este mismo tramo. No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "5a446c5c-7cbd-3d00-8cfe-4ea7d60153c6",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/5a446c5c-7cbd-3d00-8cfe-4ea7d60153c6"
       }
     ]
   },

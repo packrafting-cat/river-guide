@@ -205,6 +205,7 @@
     "trailCode": "https://thetrailcode.com/rios/tay/grandtully-a-dunkeld"
   },
   "companions": [],
+  "companionsOthers": 3,
   "points": [
     {
       "type": "rapid",

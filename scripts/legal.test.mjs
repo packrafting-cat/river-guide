@@ -23,7 +23,7 @@ const DAY = 864e5, NOW = Date.parse('2026-12-24T10:00:00Z'), ago = (d) => new Da
 
 test('la huella de la IP se borra antes de 7 días y lo demás no se toca', async () => {
   const db = d1(), { sql } = db;
-  for (const t of IP_TABLES.filter((x) => x !== 'hazards')) { // una tabla que aún no existe no para la limpieza
+  for (const t of IP_TABLES.filter((x) => !['hazards', 'comments'].includes(x))) { // una tabla que aún no existe no para la limpieza
     sql.exec(`CREATE TABLE ${t} (id INTEGER, created TEXT, ip TEXT)`);
     sql.prepare(`INSERT INTO ${t} VALUES (1, ?, 'vieja'), (2, ?, 'nueva')`).run(ago(7), ago(1));
   }
@@ -31,7 +31,7 @@ test('la huella de la IP se borra antes de 7 días y lo demás no se toca', asyn
   sql.prepare("INSERT INTO proposals VALUES (1, ?, 'vieja'), (2, ?, 'nueva')").run(ago(7), ago(1));
   sql.prepare("INSERT INTO ai_use VALUES ('vieja', ?), ('nueva', ?)").run(NOW - 2 * DAY, NOW - 3600e3);
   assert.equal(await sweep(db, NOW), true);
-  for (const t of IP_TABLES.filter((x) => x !== 'hazards')) assert.deepEqual(sql.prepare(`SELECT ip FROM ${t} ORDER BY id`).all().map((x) => x.ip), ['', 'nueva'], t);
+  for (const t of IP_TABLES.filter((x) => !['hazards', 'comments'].includes(x))) assert.deepEqual(sql.prepare(`SELECT ip FROM ${t} ORDER BY id`).all().map((x) => x.ip), ['', 'nueva'], t);
   assert.deepEqual(sql.prepare('SELECT iph FROM proposals ORDER BY id').all().map((x) => x.iph), [null, 'nueva']);
   assert.deepEqual(sql.prepare('SELECT iph FROM ai_use').all().map((x) => x.iph), ['nueva']);
   assert.equal(await sweep(db, NOW + 3600e3), false, 'como mucho una vez cada 6 horas');
@@ -47,12 +47,12 @@ test('se borra la actividad contada sin haberla activado', async () => {
 });
 test('todos los formularios que piden datos llevan el resumen', () => {
   assert.match(dataNote('compra'), /Responsable.*borrarlos.*href="\/privacidad\/"/s);
-  for (const [f, n] of [['comunidad', 2], ['hazards', 1], ['cover-proposals', 1], ['descensos', 1], ['descenso-asistente', 1], ['companion-wizard', 1], ['companion-proposals', 2], ['form-envio', 1], ['compra', 1]]) assert.equal(read(`public/js/${f}.js`).split('dataNote(').length - 1, n, f);
+  for (const [f, n] of [['comunidad', 3], ['hazards', 1], ['cover-proposals', 1], ['descensos', 1], ['descenso-asistente', 1], ['companion-wizard', 1], ['companion-proposals', 2], ['form-envio', 1], ['compra', 1], ['fotos', 1]]) assert.equal(read(`public/js/${f}.js`).split('dataNote(').length - 1, n, f);
 });
 test('los textos están traducidos y el pie enlaza el aviso legal', async () => {
   const known = new Set(Object.keys(JSON.parse(read('public/i18n/fr.json'))));
   const same = /^(NIF|ASOCIACIÓN|C\/ |info@|\d|Email)/;
-  for (const h of [legalMain(), privacyMain(), dataNote(), dataNote('ficha'), dataNote('compra')]) for (const t of h.split(/<[^>]+>/).map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean)) assert.ok(known.has(t) || same.test(t), `sin traducir: ${t}`);
+  for (const h of [legalMain(), privacyMain(), dataNote(), dataNote('ficha'), dataNote('compra'), dataNote('fotos')]) for (const t of h.split(/<[^>]+>/).map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean)) assert.ok(known.has(t) || same.test(t), `sin traducir: ${t}`);
   for (const p of ['guia', 'compra', 'compras', 'privacidad', 'aviso-legal']) assert.match(read(`public/${p}/index.html`), /href="\/aviso-legal\/"/, p);
 });
 test('el aviso legal lleva el domicilio de la asociación (obligatorio antes de publicar)', () => {

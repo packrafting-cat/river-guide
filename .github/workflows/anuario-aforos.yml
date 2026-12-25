@@ -1,0 +1,32 @@
+# Histórico diario del Anuario de Aforos del Ministerio (a mano, una vez al año como mucho). Se lanza desde una rama y deja en ella
+# los ficheros, para revisarlos antes de publicar; en main no escribe nada. Script: scripts/anuario-aforos-historico.mjs.
+name: Histórico del Anuario de Aforos
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  historico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Descargar y convertir
+        run: |
+          curl -fsSL --retry 2 --connect-timeout 15 --max-time 300 -A 'river-guide (packrafting.cat)' -o "$RUNNER_TEMP/anuario.zip" \
+            https://www.miteco.gob.es/content/dam/miteco/es/agua/temas/evaluacion-de-los-recursos-hidricos/sistema-informacion-anuario-aforos/Anuario-21-22-csv.zip
+          unzip -qo "$RUNNER_TEMP/anuario.zip" 'JUCAR/afliq.csv' 'CANTABRICO/afliq.csv' -d "$RUNNER_TEMP/a"
+          node scripts/anuario-aforos-historico.mjs "$RUNNER_TEMP/a/JUCAR/afliq.csv" --src saih-jucar
+          node scripts/anuario-aforos-historico.mjs "$RUNNER_TEMP/a/CANTABRICO/afliq.csv" --src saih-cantabrico
+      - name: Guardar en la rama
+        if: github.ref_name != 'main'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/data/caudal-historico/saih-jucar public/data/caudal-historico/saih-cantabrico
+          git diff --cached --quiet && exit 0
+          git commit -m 'Histórico diario del Anuario de Aforos (Júcar y Cantábrico)'
+          git push origin "HEAD:$GITHUB_REF_NAME"

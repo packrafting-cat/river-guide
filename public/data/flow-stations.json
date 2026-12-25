@@ -100,7 +100,11 @@
     "name": "Podhom",
     "url": "https://www.arso.gov.si/vode/podatki/amp/H3180_g_1.html",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-738",
+      "rm-739"
+    ]
   },
   {
     "src": "arso",
@@ -135,7 +139,10 @@
     "name": "Preska",
     "url": "https://www.arso.gov.si/vode/podatki/amp/H4050_g_1.html",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-723"
+    ]
   },
   {
     "src": "arso",
@@ -143,7 +150,11 @@
     "name": "Petrina",
     "url": "https://www.arso.gov.si/vode/podatki/amp/H4820_g_1.html",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-733",
+      "rm-734"
+    ]
   },
   {
     "src": "arso",
@@ -151,7 +162,11 @@
     "name": "Solčava I",
     "url": "https://www.arso.gov.si/vode/podatki/amp/H6020_g_1.html",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-731",
+      "rm-730"
+    ]
   },
   {
     "src": "arso",
@@ -159,7 +174,10 @@
     "name": "Nazarje",
     "url": "https://www.arso.gov.si/vode/podatki/amp/H6060_g_1.html",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-732"
+    ]
   },
   {
     "src": "arso",
@@ -167,7 +185,12 @@
     "name": "Podbukovje I",
     "url": "https://www.arso.gov.si/vode/podatki/amp/H7029_g_1.html",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-736",
+      "rm-735",
+      "rm-737"
+    ]
   },
   {
     "src": "arso",
@@ -221,7 +244,10 @@
     "name": "Žaga",
     "url": "https://www.arso.gov.si/vode/podatki/amp/H8270_g_1.html",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-562"
+    ]
   },
   {
     "src": "arso",
@@ -229,7 +255,10 @@
     "name": "Podroteja I",
     "url": "https://www.arso.gov.si/vode/podatki/amp/H8350_g_1.html",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-724"
+    ]
   },
   {
     "src": "augas-galicia",
@@ -392,7 +421,13 @@
     "name": "Laterns",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-168",
+      "rm-169",
+      "rm-475",
+      "rm-478"
+    ]
   },
   {
     "src": "ehyd",
@@ -400,7 +435,11 @@
     "name": "Hopfreben",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-172",
+      "rm-477"
+    ]
   },
   {
     "src": "ehyd",
@@ -408,7 +447,10 @@
     "name": "Au",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1502"
+    ]
   },
   {
     "src": "ehyd",
@@ -416,7 +458,10 @@
     "name": "Mellau",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-173"
+    ]
   },
   {
     "src": "ehyd",
@@ -424,7 +469,10 @@
     "name": "Schönenbach (Hengstig)",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-171"
+    ]
   },
   {
     "src": "ehyd",
@@ -432,7 +480,10 @@
     "name": "Thal (Martinsbrücke)",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-165"
+    ]
   },
   {
     "src": "ehyd",
@@ -440,7 +491,10 @@
     "name": "Kennelbach",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-176"
+    ]
   },
   {
     "src": "ehyd",
@@ -448,7 +502,10 @@
     "name": "Lech (Tannbergbrücke)",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-182"
+    ]
   },
   {
     "src": "ehyd",
@@ -456,7 +513,12 @@
     "name": "Hittisau (VKW)",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-178",
+      "rm-177",
+      "rm-978"
+    ]
   },
   {
     "src": "ehyd",
@@ -464,7 +526,11 @@
     "name": "Steeg",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-183",
+      "rm-474"
+    ]
   },
   {
     "src": "ehyd",
@@ -472,7 +538,11 @@
     "name": "Scharnitz (Weidach)",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-993",
+      "rm-992"
+    ]
   },
   {
     "src": "ehyd",
@@ -480,7 +550,10 @@
     "name": "Kajetansbrücke",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-471"
+    ]
   },
   {
     "src": "ehyd",
@@ -488,7 +561,10 @@
     "name": "Prutz",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-257"
+    ]
   },
   {
     "src": "ehyd",
@@ -496,7 +572,12 @@
     "name": "Perjen",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-258",
+      "rm-259",
+      "rm-473"
+    ]
   },
   {
     "src": "ehyd",
@@ -504,7 +585,11 @@
     "name": "Huben",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-267",
+      "rm-472"
+    ]
   },
   {
     "src": "ehyd",
@@ -512,7 +597,13 @@
     "name": "Tumpen",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-269",
+      "rm-270",
+      "rm-272",
+      "rm-271"
+    ]
   },
   {
     "src": "ehyd",
@@ -529,7 +620,10 @@
     "name": "Puig",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-526"
+    ]
   },
   {
     "src": "ehyd",
@@ -537,7 +631,10 @@
     "name": "Innsbruck-Reichenau",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-527"
+    ]
   },
   {
     "src": "ehyd",
@@ -545,7 +642,12 @@
     "name": "Mariathal",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-517",
+      "rm-518",
+      "rm-516"
+    ]
   },
   {
     "src": "ehyd",
@@ -553,7 +655,11 @@
     "name": "Hörbrunn",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-521",
+      "rm-520"
+    ]
   },
   {
     "src": "ehyd",
@@ -561,7 +667,10 @@
     "name": "Kitzbühel (Bahnhofsbrücke)",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1085"
+    ]
   },
   {
     "src": "ehyd",
@@ -578,7 +687,11 @@
     "name": "Klamm",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-998",
+      "rm-999"
+    ]
   },
   {
     "src": "ehyd",
@@ -586,7 +699,12 @@
     "name": "Krössbach",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-654",
+      "rm-530",
+      "rm-528"
+    ]
   },
   {
     "src": "ehyd",
@@ -594,7 +712,10 @@
     "name": "Schwaighofbrücke",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-908"
+    ]
   },
   {
     "src": "ehyd",
@@ -602,7 +723,10 @@
     "name": "Obergäu",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-545"
+    ]
   },
   {
     "src": "ehyd",
@@ -610,7 +734,10 @@
     "name": "Golling",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-546"
+    ]
   },
   {
     "src": "ehyd",
@@ -618,7 +745,10 @@
     "name": "Viehhofen",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1151"
+    ]
   },
   {
     "src": "ehyd",
@@ -635,7 +765,10 @@
     "name": "Wallnerau",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-909"
+    ]
   },
   {
     "src": "ehyd",
@@ -643,7 +776,11 @@
     "name": "Kendlbruck",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4988",
+      "rm-4990"
+    ]
   },
   {
     "src": "ehyd",
@@ -651,7 +788,10 @@
     "name": "Teufelmühle",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1066"
+    ]
   },
   {
     "src": "ehyd",
@@ -659,7 +799,10 @@
     "name": "Kniewas",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-928"
+    ]
   },
   {
     "src": "ehyd",
@@ -667,7 +810,11 @@
     "name": "Klaus an der Pyhrnbahn",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-929",
+      "rm-930"
+    ]
   },
   {
     "src": "ehyd",
@@ -675,7 +822,11 @@
     "name": "Molln",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-938",
+      "rm-937"
+    ]
   },
   {
     "src": "ehyd",
@@ -683,7 +834,10 @@
     "name": "Haid",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1071"
+    ]
   },
   {
     "src": "ehyd",
@@ -691,7 +845,10 @@
     "name": "Leopoldschlag",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1488"
+    ]
   },
   {
     "src": "ehyd",
@@ -699,7 +856,10 @@
     "name": "Zwettl an der Rodl",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1068"
+    ]
   },
   {
     "src": "ehyd",
@@ -707,7 +867,11 @@
     "name": "Weitersfelden",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1475",
+      "rm-5251"
+    ]
   },
   {
     "src": "ehyd",
@@ -715,7 +879,10 @@
     "name": "Zwettl (Bahnbrücke)",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1554"
+    ]
   },
   {
     "src": "ehyd",
@@ -723,7 +890,10 @@
     "name": "Ehrendorf",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1555"
+    ]
   },
   {
     "src": "ehyd",
@@ -731,7 +901,10 @@
     "name": "Hoheneich",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1556"
+    ]
   },
   {
     "src": "ehyd",
@@ -739,7 +912,10 @@
     "name": "Schladming",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-942"
+    ]
   },
   {
     "src": "ehyd",
@@ -747,7 +923,11 @@
     "name": "Admont",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-552",
+      "rm-553"
+    ]
   },
   {
     "src": "ehyd",
@@ -755,7 +935,10 @@
     "name": "Gestüthof",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4989"
+    ]
   },
   {
     "src": "ehyd",
@@ -763,7 +946,10 @@
     "name": "Schwanberg",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1027"
+    ]
   },
   {
     "src": "ehyd",
@@ -771,7 +957,10 @@
     "name": "Rabland",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-664"
+    ]
   },
   {
     "src": "ehyd",
@@ -779,7 +968,10 @@
     "name": "Sandriesen",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1037"
+    ]
   },
   {
     "src": "ehyd",
@@ -787,7 +979,11 @@
     "name": "Mauthen",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-665",
+      "rm-666"
+    ]
   },
   {
     "src": "ehyd",
@@ -795,7 +991,10 @@
     "name": "Miklauzhof",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1088"
+    ]
   },
   {
     "src": "ehyd",
@@ -803,7 +1002,10 @@
     "name": "Maitratten-Gnesau",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1039"
+    ]
   },
   {
     "src": "ehyd",
@@ -811,7 +1013,10 @@
     "name": "Weitensfeld-Ost",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1087"
+    ]
   },
   {
     "src": "ehyd",
@@ -819,7 +1024,11 @@
     "name": "In der Au",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-525",
+      "rm-524"
+    ]
   },
   {
     "src": "ehyd",
@@ -827,7 +1036,10 @@
     "name": "Lienz-Falkensteinsteg",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-663"
+    ]
   },
   {
     "src": "ehyd",
@@ -835,7 +1047,11 @@
     "name": "Bozenau",
     "url": "https://ehyd.gv.at",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-175",
+      "rm-174"
+    ]
   },
   {
     "src": "hubeau",
@@ -843,7 +1059,10 @@
     "name": "L'Ill à Altkirch",
     "url": "https://www.vigicrues.gouv.fr/station/A105003001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-434"
+    ]
   },
   {
     "src": "hubeau",
@@ -851,7 +1070,10 @@
     "name": "La Fecht à Muhlbach-sur-Munster",
     "url": "https://www.vigicrues.gouv.fr/station/A201010001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-440"
+    ]
   },
   {
     "src": "hubeau",
@@ -859,7 +1081,10 @@
     "name": "La Weiss à Kaysersberg",
     "url": "https://www.vigicrues.gouv.fr/station/A212020001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-443"
+    ]
   },
   {
     "src": "hubeau",
@@ -867,7 +1092,10 @@
     "name": "Le Giessen à Sélestat - Pont RD1083",
     "url": "https://www.vigicrues.gouv.fr/station/A235020001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-444"
+    ]
   },
   {
     "src": "hubeau",
@@ -875,7 +1103,10 @@
     "name": "La Moselle à Rupt-sur-Moselle",
     "url": "https://www.vigicrues.gouv.fr/station/A405062001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-437"
+    ]
   },
   {
     "src": "hubeau",
@@ -883,7 +1114,10 @@
     "name": "La Moselotte à Vagney [Zainvillers]",
     "url": "https://www.vigicrues.gouv.fr/station/A414020201",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-438"
+    ]
   },
   {
     "src": "hubeau",
@@ -891,7 +1125,10 @@
     "name": "La Cleurie à Cleurie",
     "url": "https://www.vigicrues.gouv.fr/station/A417301001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-441"
+    ]
   },
   {
     "src": "hubeau",
@@ -899,7 +1136,11 @@
     "name": "La Cure à Marigny-l'Église [Crottefou]",
     "url": "https://www.vigicrues.gouv.fr/station/H212202001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-564",
+      "rm-5147"
+    ]
   },
   {
     "src": "hubeau",
@@ -907,7 +1148,10 @@
     "name": "La Loire à Usclades-et-Rieutord - Rieutord - DREAL CVL",
     "url": "https://www.vigicrues.gouv.fr/station/K001872301",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-875"
+    ]
   },
   {
     "src": "hubeau",
@@ -915,7 +1159,10 @@
     "name": "La Loire à Issarlès - Pont de La Borie (Amont) - DREAL CVL",
     "url": "https://www.vigicrues.gouv.fr/station/K003002010",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-5220"
+    ]
   },
   {
     "src": "hubeau",
@@ -923,7 +1170,11 @@
     "name": "La Loire à Goudet",
     "url": "https://www.vigicrues.gouv.fr/station/K010002010",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1434",
+      "rm-4915"
+    ]
   },
   {
     "src": "hubeau",
@@ -931,7 +1182,10 @@
     "name": "La Gazeille à Chadron - Colempce Bas",
     "url": "https://www.vigicrues.gouv.fr/station/K011403001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-874"
+    ]
   },
   {
     "src": "hubeau",
@@ -939,7 +1193,10 @@
     "name": "La Gagne à Saint-Germain-Laprade - Les Pandraux",
     "url": "https://www.vigicrues.gouv.fr/station/K021401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-5215"
+    ]
   },
   {
     "src": "hubeau",
@@ -947,7 +1204,10 @@
     "name": "La Dunières à Sainte-Sigolène - Vaubarlet",
     "url": "https://www.vigicrues.gouv.fr/station/K045401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-973"
+    ]
   },
   {
     "src": "hubeau",
@@ -955,7 +1215,10 @@
     "name": "L'Ance à Beauzac - Bérard",
     "url": "https://www.vigicrues.gouv.fr/station/K054301001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1042"
+    ]
   },
   {
     "src": "hubeau",
@@ -963,7 +1226,10 @@
     "name": "La Loire à Bas-en-Basset",
     "url": "https://www.vigicrues.gouv.fr/station/K055001010",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1041"
+    ]
   },
   {
     "src": "hubeau",
@@ -971,7 +1237,11 @@
     "name": "La Semène à Saint-Didier-en-Velay - Le Crouzet",
     "url": "https://www.vigicrues.gouv.fr/station/K056752001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-709",
+      "rm-4970"
+    ]
   },
   {
     "src": "hubeau",
@@ -979,7 +1249,10 @@
     "name": "La Loire à Saint-Just-Saint-Rambert - Barrage de Grangent",
     "url": "https://www.vigicrues.gouv.fr/station/K060001001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1328"
+    ]
   },
   {
     "src": "hubeau",
@@ -987,7 +1260,10 @@
     "name": "La Coise à Saint-Médard-en-Forez - Moulin Brûlé",
     "url": "https://www.vigicrues.gouv.fr/station/K067331001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-839"
+    ]
   },
   {
     "src": "hubeau",
@@ -995,7 +1271,10 @@
     "name": "L'Aix à Saint-Germain-Laval",
     "url": "https://www.vigicrues.gouv.fr/station/K081302001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-918"
+    ]
   },
   {
     "src": "hubeau",
@@ -1014,7 +1293,10 @@
     "name": "Le Chapeauroux à Pierrefiche - Pont de Baves",
     "url": "https://www.vigicrues.gouv.fr/station/K212301002",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1215"
+    ]
   },
   {
     "src": "hubeau",
@@ -1022,7 +1304,10 @@
     "name": "Le Chapeauroux à Saint-Bonnet-de-Montauroux",
     "url": "https://www.vigicrues.gouv.fr/station/K217302001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1214"
+    ]
   },
   {
     "src": "hubeau",
@@ -1071,7 +1356,10 @@
     "name": "L'Allanche à Joursac [Pont du Vernet]",
     "url": "https://www.vigicrues.gouv.fr/station/K251401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1210"
+    ]
   },
   {
     "src": "hubeau",
@@ -1079,7 +1367,11 @@
     "name": "L'Alagnon à Joursac [Le Vialard]",
     "url": "https://www.vigicrues.gouv.fr/station/K252301001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1209",
+      "rm-1208"
+    ]
   },
   {
     "src": "hubeau",
@@ -1087,7 +1379,10 @@
     "name": "La Couze Pavin à Saint-Floret",
     "url": "https://www.vigicrues.gouv.fr/station/K265401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-892"
+    ]
   },
   {
     "src": "hubeau",
@@ -1104,7 +1399,10 @@
     "name": "La Dore à Saint-Gervais-sous-Meymont [Maison du Parc/Giroux-Dore]",
     "url": "https://www.vigicrues.gouv.fr/station/K287191001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1043"
+    ]
   },
   {
     "src": "hubeau",
@@ -1112,7 +1410,10 @@
     "name": "La Voueize à Gouzon",
     "url": "https://www.vigicrues.gouv.fr/station/K514311001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-849"
+    ]
   },
   {
     "src": "hubeau",
@@ -1120,7 +1421,10 @@
     "name": "La Vienne à Peyrelevade [La Rigole du Diable] - EDF",
     "url": "https://www.vigicrues.gouv.fr/station/L001061101",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1337"
+    ]
   },
   {
     "src": "hubeau",
@@ -1128,7 +1432,11 @@
     "name": "La Vienne à Eymoutiers",
     "url": "https://www.vigicrues.gouv.fr/station/L005063001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-880",
+      "rm-1338"
+    ]
   },
   {
     "src": "hubeau",
@@ -1146,7 +1454,10 @@
     "name": "La Rozeille à Moutier-Rozeille [Aubusson]",
     "url": "https://www.vigicrues.gouv.fr/station/L403301001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-847"
+    ]
   },
   {
     "src": "hubeau",
@@ -1154,7 +1465,10 @@
     "name": "La Brame à Oradour-Saint-Genest",
     "url": "https://www.vigicrues.gouv.fr/station/L532301001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-845"
+    ]
   },
   {
     "src": "hubeau",
@@ -1190,7 +1504,10 @@
     "name": "Le Salat à Soueix-Rogalle [Kercabanac]",
     "url": "https://www.vigicrues.gouv.fr/station/O036251001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1327"
+    ]
   },
   {
     "src": "hubeau",
@@ -1198,7 +1515,10 @@
     "name": "Le Salat à Soueix-Rogalle [Brousset]",
     "url": "https://www.vigicrues.gouv.fr/station/O036252001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1326"
+    ]
   },
   {
     "src": "hubeau",
@@ -1206,7 +1526,10 @@
     "name": "L'Arac à Soulan [Freychet]",
     "url": "https://www.vigicrues.gouv.fr/station/O038401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1320"
+    ]
   },
   {
     "src": "hubeau",
@@ -1214,7 +1537,10 @@
     "name": "Le Lez à Engomer [Balaguères]",
     "url": "https://www.vigicrues.gouv.fr/station/O048401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-5212"
+    ]
   },
   {
     "src": "hubeau",
@@ -1222,7 +1548,11 @@
     "name": "Le Vicdessos à Vicdessos",
     "url": "https://www.vigicrues.gouv.fr/station/O114462001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1315",
+      "rm-1316"
+    ]
   },
   {
     "src": "hubeau",
@@ -1260,7 +1590,11 @@
     "name": "Le Tarnon à Vebron",
     "url": "https://www.vigicrues.gouv.fr/station/O306404001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-712",
+      "rm-1435"
+    ]
   },
   {
     "src": "hubeau",
@@ -1268,7 +1602,10 @@
     "name": "La Mimente à Florac",
     "url": "https://www.vigicrues.gouv.fr/station/O308432001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-5205"
+    ]
   },
   {
     "src": "hubeau",
@@ -1276,7 +1613,10 @@
     "name": "La Mimente à Cassagnas",
     "url": "https://www.vigicrues.gouv.fr/station/O308435001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-5204"
+    ]
   },
   {
     "src": "hubeau",
@@ -1342,7 +1682,11 @@
     "name": "La Dourbie à Dourbies [Le Mazet]",
     "url": "https://www.vigicrues.gouv.fr/station/O331401002",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-720",
+      "rm-740"
+    ]
   },
   {
     "src": "hubeau",
@@ -1359,7 +1703,11 @@
     "name": "Le Rance à Saint-Sernin-sur-Rance",
     "url": "https://www.vigicrues.gouv.fr/station/O375401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1005",
+      "rm-1004"
+    ]
   },
   {
     "src": "hubeau",
@@ -1367,7 +1715,10 @@
     "name": "L'Agout à Brassac",
     "url": "https://www.vigicrues.gouv.fr/station/O415251001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1006"
+    ]
   },
   {
     "src": "hubeau",
@@ -1375,7 +1726,10 @@
     "name": "Le Dadou à Rayssac [Saint-Jean-de-Jeanne]",
     "url": "https://www.vigicrues.gouv.fr/station/O470403001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1081"
+    ]
   },
   {
     "src": "hubeau",
@@ -1392,7 +1746,10 @@
     "name": "L'Alzou à Villefranche-de-Rouergue [Barrage Cabal]",
     "url": "https://www.vigicrues.gouv.fr/station/O522401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1082"
+    ]
   },
   {
     "src": "hubeau",
@@ -1400,7 +1757,10 @@
     "name": "Le Céor à Saint-Just-sur-Viaur - Castelpers",
     "url": "https://www.vigicrues.gouv.fr/station/O542402003",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1003"
+    ]
   },
   {
     "src": "hubeau",
@@ -1408,7 +1768,10 @@
     "name": "Le Viaur à Saint-Just-sur-Viaur [Le Cambon]",
     "url": "https://www.vigicrues.gouv.fr/station/O548293002",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1079"
+    ]
   },
   {
     "src": "hubeau",
@@ -1434,7 +1797,10 @@
     "name": "Le Lot à Bagnols-les-Bains",
     "url": "https://www.vigicrues.gouv.fr/station/O700151002",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-722"
+    ]
   },
   {
     "src": "hubeau",
@@ -1451,7 +1817,10 @@
     "name": "La Dordogne à Saint-Sauves-d'Auvergne",
     "url": "https://www.vigicrues.gouv.fr/station/P001001001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-833"
+    ]
   },
   {
     "src": "hubeau",
@@ -1459,7 +1828,10 @@
     "name": "Le Burande à la Tour-d'Auvergne",
     "url": "https://www.vigicrues.gouv.fr/station/P011501001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-893"
+    ]
   },
   {
     "src": "hubeau",
@@ -1467,7 +1839,10 @@
     "name": "Le ruisseau Grande Rhue à Égliseneuve-d'Entraigues",
     "url": "https://www.vigicrues.gouv.fr/station/P021251001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-886"
+    ]
   },
   {
     "src": "hubeau",
@@ -1475,7 +1850,11 @@
     "name": "Le ruisseau Grande Rhue à Condat",
     "url": "https://www.vigicrues.gouv.fr/station/P027251002",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-895",
+      "rm-894"
+    ]
   },
   {
     "src": "hubeau",
@@ -1483,7 +1862,12 @@
     "name": "La Santoire à Ségur-les-Villas [La Carrière]",
     "url": "https://www.vigicrues.gouv.fr/station/P030401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-889",
+      "rm-888",
+      "rm-887"
+    ]
   },
   {
     "src": "hubeau",
@@ -1491,7 +1875,11 @@
     "name": "La Petite Rhue à Marchastel [Pont de la Rodde]",
     "url": "https://www.vigicrues.gouv.fr/station/P052401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-921",
+      "rm-920"
+    ]
   },
   {
     "src": "hubeau",
@@ -1499,7 +1887,10 @@
     "name": "La Véronne à Riom-ès-Montagnes",
     "url": "https://www.vigicrues.gouv.fr/station/P055501001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-922"
+    ]
   },
   {
     "src": "hubeau",
@@ -1507,7 +1898,12 @@
     "name": "La Diège à Chaveroche",
     "url": "https://www.vigicrues.gouv.fr/station/P071401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-826",
+      "rm-828",
+      "rm-827"
+    ]
   },
   {
     "src": "hubeau",
@@ -1515,7 +1911,10 @@
     "name": "Le Mars à Bassignac [Vendes] - DREAL CVL",
     "url": "https://www.vigicrues.gouv.fr/station/P088501001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-885"
+    ]
   },
   {
     "src": "hubeau",
@@ -1523,7 +1922,10 @@
     "name": "Le Mars au Falgoux",
     "url": "https://www.vigicrues.gouv.fr/station/P088502001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-884"
+    ]
   },
   {
     "src": "hubeau",
@@ -1531,7 +1933,10 @@
     "name": "La Maronne à Sainte-Eulalie",
     "url": "https://www.vigicrues.gouv.fr/station/P142251001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-925"
+    ]
   },
   {
     "src": "hubeau",
@@ -1539,7 +1944,10 @@
     "name": "La Bertrande à Saint-Illide - Nouvelle échelle",
     "url": "https://www.vigicrues.gouv.fr/station/P145401002",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-924"
+    ]
   },
   {
     "src": "hubeau",
@@ -1547,7 +1955,10 @@
     "name": "La Maronne à Argentat [Basteyroux]",
     "url": "https://www.vigicrues.gouv.fr/station/P159251001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-927"
+    ]
   },
   {
     "src": "hubeau",
@@ -1555,7 +1966,10 @@
     "name": "La Cère à Vic-sur-Cère [Comblat-le-Pont]",
     "url": "https://www.vigicrues.gouv.fr/station/P171291001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-969"
+    ]
   },
   {
     "src": "hubeau",
@@ -1563,7 +1977,10 @@
     "name": "L'Authre à Ytrac [Le Vert]",
     "url": "https://www.vigicrues.gouv.fr/station/P183401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-968"
+    ]
   },
   {
     "src": "hubeau",
@@ -1571,7 +1988,11 @@
     "name": "La Cère à Laroquebrou [Nèpes]",
     "url": "https://www.vigicrues.gouv.fr/station/P190291001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-970",
+      "rm-972"
+    ]
   },
   {
     "src": "hubeau",
@@ -1579,7 +2000,10 @@
     "name": "La Cère à Gagnac-sur-Cère [Brugale]",
     "url": "https://www.vigicrues.gouv.fr/station/P194291001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-971"
+    ]
   },
   {
     "src": "hubeau",
@@ -1596,7 +2020,11 @@
     "name": "La Vézère à Lestards [Monceaux]",
     "url": "https://www.vigicrues.gouv.fr/station/P303101001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-843",
+      "rm-988"
+    ]
   },
   {
     "src": "hubeau",
@@ -1604,7 +2032,10 @@
     "name": "La Brézou à Vigeois [Pont de Bleygeat]",
     "url": "https://www.vigicrues.gouv.fr/station/P319431001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-831"
+    ]
   },
   {
     "src": "hubeau",
@@ -1612,7 +2043,10 @@
     "name": "La Vézère à Voutezac [Le Saillant]",
     "url": "https://www.vigicrues.gouv.fr/station/P320101001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-844"
+    ]
   },
   {
     "src": "hubeau",
@@ -1620,7 +2054,10 @@
     "name": "La Loyre à Voutezac [Pont de l'Aumonerie]",
     "url": "https://www.vigicrues.gouv.fr/station/P323401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-832"
+    ]
   },
   {
     "src": "hubeau",
@@ -1628,7 +2065,12 @@
     "name": "La Corrèze à Saint-Yrieix-le-Déjalat [Pont de Lanour]",
     "url": "https://www.vigicrues.gouv.fr/station/P332251001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-819",
+      "rm-818",
+      "rm-1084"
+    ]
   },
   {
     "src": "hubeau",
@@ -1636,7 +2078,11 @@
     "name": "La Corrèze à Corrèze",
     "url": "https://www.vigicrues.gouv.fr/station/P335252001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-801",
+      "rm-820"
+    ]
   },
   {
     "src": "hubeau",
@@ -1644,7 +2090,11 @@
     "name": "La Corrèze à Tulle [Pont des soldats]",
     "url": "https://www.vigicrues.gouv.fr/station/P350251001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-821",
+      "rm-837"
+    ]
   },
   {
     "src": "hubeau",
@@ -1652,7 +2102,12 @@
     "name": "La Montane à Eyrein [Pont du Geai]",
     "url": "https://www.vigicrues.gouv.fr/station/P361401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-802",
+      "rm-803",
+      "rm-840"
+    ]
   },
   {
     "src": "hubeau",
@@ -1660,7 +2115,10 @@
     "name": "La Saint-Bonnette [La Montane] à Laguenne",
     "url": "https://www.vigicrues.gouv.fr/station/P367401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-842"
+    ]
   },
   {
     "src": "hubeau",
@@ -1677,7 +2135,10 @@
     "name": "L'Auvézère à Cherveix-Cubas",
     "url": "https://www.vigicrues.gouv.fr/station/P634251001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-881"
+    ]
   },
   {
     "src": "hubeau",
@@ -1685,7 +2146,10 @@
     "name": "L'Adour [Adour seul] à Asté [Pont d'Asté]",
     "url": "https://www.vigicrues.gouv.fr/station/Q010001001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1398"
+    ]
   },
   {
     "src": "hubeau",
@@ -1693,7 +2157,10 @@
     "name": "L'Adour à Tarbes",
     "url": "https://www.vigicrues.gouv.fr/station/Q012006002",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1399"
+    ]
   },
   {
     "src": "hubeau",
@@ -1711,7 +2178,10 @@
     "name": "L'Ouzom à Asson",
     "url": "https://www.vigicrues.gouv.fr/station/Q485000101",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1461"
+    ]
   },
   {
     "src": "hubeau",
@@ -1728,7 +2198,11 @@
     "name": "Le Gave d'Aspe à Osse-en-Aspe [Bedous]",
     "url": "https://www.vigicrues.gouv.fr/station/Q633252001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-5005",
+      "rm-5004"
+    ]
   },
   {
     "src": "hubeau",
@@ -1736,7 +2210,11 @@
     "name": "Le Gave d'Oloron à Oloron-Sainte-Marie [Pont SNCF]",
     "url": "https://www.vigicrues.gouv.fr/station/Q700291001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-5008",
+      "rm-5010"
+    ]
   },
   {
     "src": "hubeau",
@@ -1744,7 +2222,10 @@
     "name": "Le Saison à Licq-Athérey [Pont de Licq]",
     "url": "https://www.vigicrues.gouv.fr/station/Q724252001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-5015"
+    ]
   },
   {
     "src": "hubeau",
@@ -1752,7 +2233,10 @@
     "name": "Le Gave d'Oloron à Escos",
     "url": "https://www.vigicrues.gouv.fr/station/Q741291001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-5007"
+    ]
   },
   {
     "src": "hubeau",
@@ -1771,7 +2255,10 @@
     "name": "La Nive des Aldudes à Saint-Étienne-de-Baïgorry",
     "url": "https://www.vigicrues.gouv.fr/station/Q916461001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-5042"
+    ]
   },
   {
     "src": "hubeau",
@@ -1788,7 +2275,10 @@
     "name": "La Sémouse à Saint-Loup-sur-Semouse",
     "url": "https://www.vigicrues.gouv.fr/station/U044431001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-985"
+    ]
   },
   {
     "src": "hubeau",
@@ -1796,7 +2286,10 @@
     "name": "L'Ognon à Servance [Fourguenons]",
     "url": "https://www.vigicrues.gouv.fr/station/U100401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-436"
+    ]
   },
   {
     "src": "hubeau",
@@ -1804,7 +2297,12 @@
     "name": "Le Rahin à Plancher-Bas",
     "url": "https://www.vigicrues.gouv.fr/station/U102501001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-435",
+      "rm-981",
+      "rm-980"
+    ]
   },
   {
     "src": "hubeau",
@@ -1812,7 +2310,10 @@
     "name": "Le Doubs à Labergement-Sainte-Marie",
     "url": "https://www.vigicrues.gouv.fr/station/U201201001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-291"
+    ]
   },
   {
     "src": "hubeau",
@@ -1820,7 +2321,10 @@
     "name": "Le Doubs à Ville-du-Pont - Spey",
     "url": "https://www.vigicrues.gouv.fr/station/U210201002",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-448"
+    ]
   },
   {
     "src": "hubeau",
@@ -1828,7 +2332,10 @@
     "name": "Le Doubs à Fournet-Blancheroche [La Rasse] - La Rasse",
     "url": "https://www.vigicrues.gouv.fr/station/U211201001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-292"
+    ]
   },
   {
     "src": "hubeau",
@@ -1845,7 +2352,10 @@
     "name": "Le Dessoubre à Rosureux",
     "url": "https://www.vigicrues.gouv.fr/station/U221501501",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-987"
+    ]
   },
   {
     "src": "hubeau",
@@ -1862,7 +2372,10 @@
     "name": "La Savoureuse à Giromagny",
     "url": "https://www.vigicrues.gouv.fr/station/U234502001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-982"
+    ]
   },
   {
     "src": "hubeau",
@@ -1870,7 +2383,10 @@
     "name": "Le Cusancin à Baume-les-Dames - La Lavenne",
     "url": "https://www.vigicrues.gouv.fr/station/U242526002",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-449"
+    ]
   },
   {
     "src": "hubeau",
@@ -1878,7 +2394,10 @@
     "name": "La Loue à Vuillafans",
     "url": "https://www.vigicrues.gouv.fr/station/U260403001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-294"
+    ]
   },
   {
     "src": "hubeau",
@@ -1886,7 +2405,10 @@
     "name": "La Loue [source canal] à Ouhans",
     "url": "https://www.vigicrues.gouv.fr/station/U260406001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-293"
+    ]
   },
   {
     "src": "hubeau",
@@ -1894,7 +2416,10 @@
     "name": "Le Lison [source] à Nans-sous-Sainte-Anne",
     "url": "https://www.vigicrues.gouv.fr/station/U261582002",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-447"
+    ]
   },
   {
     "src": "hubeau",
@@ -1902,7 +2427,10 @@
     "name": "La Seille à Voiteur [aval]",
     "url": "https://www.vigicrues.gouv.fr/station/U340403001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-300"
+    ]
   },
   {
     "src": "hubeau",
@@ -1910,7 +2438,10 @@
     "name": "Le Bon Nant à Saint-Gervais-les-Bains",
     "url": "https://www.vigicrues.gouv.fr/station/V002000201",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-318"
+    ]
   },
   {
     "src": "hubeau",
@@ -1918,7 +2449,10 @@
     "name": "L'Arve à Passy - Pont de la Carabote",
     "url": "https://www.vigicrues.gouv.fr/station/V003201201",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-5148"
+    ]
   },
   {
     "src": "hubeau",
@@ -1927,6 +2461,9 @@
     "url": "https://www.vigicrues.gouv.fr/station/V012000202",
     "tramos": [
       "giffre-gorges-tines-sixt-fer-a-cheval-samoens"
+    ],
+    "referenceTramos": [
+      "rm-454"
     ]
   },
   {
@@ -1935,7 +2472,10 @@
     "name": "Le Giffre à Mieussy - DREAL",
     "url": "https://www.vigicrues.gouv.fr/station/V014000202",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-455"
+    ]
   },
   {
     "src": "hubeau",
@@ -1943,7 +2483,10 @@
     "name": "Le Giffre à Marignier [Plan séraphin]",
     "url": "https://www.vigicrues.gouv.fr/station/V015401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-456"
+    ]
   },
   {
     "src": "hubeau",
@@ -1951,7 +2494,11 @@
     "name": "Le Risse à Saint-Jeoire [Pont du Risse] - 2",
     "url": "https://www.vigicrues.gouv.fr/station/V015501002",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-320",
+      "rm-457"
+    ]
   },
   {
     "src": "hubeau",
@@ -1959,7 +2506,11 @@
     "name": "Le Borne à Saint-Jean-de-Sixt",
     "url": "https://www.vigicrues.gouv.fr/station/V020542001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-316",
+      "rm-453"
+    ]
   },
   {
     "src": "hubeau",
@@ -1967,7 +2518,11 @@
     "name": "La Menoge à Bonne [Pont D 198]",
     "url": "https://www.vigicrues.gouv.fr/station/V023502001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-322",
+      "rm-323"
+    ]
   },
   {
     "src": "hubeau",
@@ -1975,7 +2530,11 @@
     "name": "La Dranse de Morzine à la Baume [Pont de Couvaloup]",
     "url": "https://www.vigicrues.gouv.fr/station/V032501001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-307",
+      "rm-306"
+    ]
   },
   {
     "src": "hubeau",
@@ -1983,7 +2542,11 @@
     "name": "La Dranse à Reyvroz [Bioge]",
     "url": "https://www.vigicrues.gouv.fr/station/V033401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-301",
+      "rm-302"
+    ]
   },
   {
     "src": "hubeau",
@@ -1991,7 +2554,12 @@
     "name": "La Valserine à Lélex [Niaizet]",
     "url": "https://www.vigicrues.gouv.fr/station/V101501001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-187",
+      "rm-188",
+      "rm-189"
+    ]
   },
   {
     "src": "hubeau",
@@ -1999,7 +2567,11 @@
     "name": "La Valserine à Chézery-Forens [Chézery]",
     "url": "https://www.vigicrues.gouv.fr/station/V101503001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-191",
+      "rm-190"
+    ]
   },
   {
     "src": "hubeau",
@@ -2007,7 +2579,10 @@
     "name": "La Semine à Châtillon-en-Michaille [Coz]",
     "url": "https://www.vigicrues.gouv.fr/station/V101581001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-194"
+    ]
   },
   {
     "src": "hubeau",
@@ -2015,7 +2590,11 @@
     "name": "La Semine à Saint-Germain-de-Joux [Les Marionnettes]",
     "url": "https://www.vigicrues.gouv.fr/station/V101582001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-192",
+      "rm-193"
+    ]
   },
   {
     "src": "hubeau",
@@ -2023,7 +2602,10 @@
     "name": "Les Usses à Musièges [Pont des Douattes]",
     "url": "https://www.vigicrues.gouv.fr/station/V111401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-321"
+    ]
   },
   {
     "src": "hubeau",
@@ -2042,7 +2624,11 @@
     "name": "Le Chéran à Allèves [La Charniaz]",
     "url": "https://www.vigicrues.gouv.fr/station/V125501001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-308",
+      "rm-309"
+    ]
   },
   {
     "src": "hubeau",
@@ -2059,7 +2645,10 @@
     "name": "Le Guiers Vif à Saint-Christophe-sur-Guiers [Pont Saint-Martin]",
     "url": "https://www.vigicrues.gouv.fr/station/V151501001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-337"
+    ]
   },
   {
     "src": "hubeau",
@@ -2067,7 +2656,10 @@
     "name": "L'Ain à Bourg-de-Sirod",
     "url": "https://www.vigicrues.gouv.fr/station/V201201001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-201"
+    ]
   },
   {
     "src": "hubeau",
@@ -2075,7 +2667,11 @@
     "name": "La Saine à Foncine-le-Bas",
     "url": "https://www.vigicrues.gouv.fr/station/V202401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-198",
+      "rm-197"
+    ]
   },
   {
     "src": "hubeau",
@@ -2083,7 +2679,10 @@
     "name": "La Saine à Syam",
     "url": "https://www.vigicrues.gouv.fr/station/V203041001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-199"
+    ]
   },
   {
     "src": "hubeau",
@@ -2091,7 +2690,10 @@
     "name": "La Lemme à Fort-du-Plasne [Pont-de-Lemme]",
     "url": "https://www.vigicrues.gouv.fr/station/V203501001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-298"
+    ]
   },
   {
     "src": "hubeau",
@@ -2099,7 +2701,11 @@
     "name": "L'Angillon à Champagnole",
     "url": "https://www.vigicrues.gouv.fr/station/V211401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-297",
+      "rm-296"
+    ]
   },
   {
     "src": "hubeau",
@@ -2107,7 +2713,11 @@
     "name": "La Bienne à Morez",
     "url": "https://www.vigicrues.gouv.fr/station/V241403001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-195",
+      "rm-1144"
+    ]
   },
   {
     "src": "hubeau",
@@ -2115,7 +2725,10 @@
     "name": "Le Tacon à Saint-Claude",
     "url": "https://www.vigicrues.gouv.fr/station/V242056001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-446"
+    ]
   },
   {
     "src": "hubeau",
@@ -2123,7 +2736,10 @@
     "name": "L'Oignin à Maillat [Pontet]",
     "url": "https://www.vigicrues.gouv.fr/station/V251501002",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-445"
+    ]
   },
   {
     "src": "hubeau",
@@ -2131,7 +2747,10 @@
     "name": "L'Albarine à Saint-Rambert-en-Bugey",
     "url": "https://www.vigicrues.gouv.fr/station/V292401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-977"
+    ]
   },
   {
     "src": "hubeau",
@@ -2139,7 +2758,10 @@
     "name": "L'Ain à Chazey-sur-Ain",
     "url": "https://www.vigicrues.gouv.fr/station/V294201001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4995"
+    ]
   },
   {
     "src": "hubeau",
@@ -2147,7 +2769,10 @@
     "name": "La Cance à Sarras",
     "url": "https://www.vigicrues.gouv.fr/station/V352401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-5151"
+    ]
   },
   {
     "src": "hubeau",
@@ -2155,7 +2780,10 @@
     "name": "L'Ay à Ardoix [Pont de Rau]",
     "url": "https://www.vigicrues.gouv.fr/station/V353000101",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-796"
+    ]
   },
   {
     "src": "hubeau",
@@ -2163,7 +2791,10 @@
     "name": "La Galaure à Saint-Uze",
     "url": "https://www.vigicrues.gouv.fr/station/V361401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1336"
+    ]
   },
   {
     "src": "hubeau",
@@ -2171,7 +2802,10 @@
     "name": "Le Doux à Lamastre",
     "url": "https://www.vigicrues.gouv.fr/station/V371402001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-5152"
+    ]
   },
   {
     "src": "hubeau",
@@ -2179,7 +2813,10 @@
     "name": "Le Doux à Colombier-le-Vieux",
     "url": "https://www.vigicrues.gouv.fr/station/V372401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-873"
+    ]
   },
   {
     "src": "hubeau",
@@ -2187,7 +2824,10 @@
     "name": "Le Duzon à Saint-Barthélemy-le-Plain [SMBVD]",
     "url": "https://www.vigicrues.gouv.fr/station/V374401301",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-876"
+    ]
   },
   {
     "src": "hubeau",
@@ -2195,7 +2835,11 @@
     "name": "L'Eyrieux à Saint-Martin-de-Valamas - La Condamine",
     "url": "https://www.vigicrues.gouv.fr/station/V412401101",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4968",
+      "rm-4914"
+    ]
   },
   {
     "src": "hubeau",
@@ -2203,7 +2847,12 @@
     "name": "La Glueyre à Gluiras [Tisonèche]",
     "url": "https://www.vigicrues.gouv.fr/station/V414521001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-711",
+      "rm-4972",
+      "rm-5213"
+    ]
   },
   {
     "src": "hubeau",
@@ -2211,7 +2860,11 @@
     "name": "L'Eyrieux à Beauvène [Pont de Chervil]",
     "url": "https://www.vigicrues.gouv.fr/station/V414521101",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-742",
+      "rm-4969"
+    ]
   },
   {
     "src": "hubeau",
@@ -2219,7 +2872,11 @@
     "name": "L'Eyrieux aux Ollières-sur-Eyrieux",
     "url": "https://www.vigicrues.gouv.fr/station/V415401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-812",
+      "rm-813"
+    ]
   },
   {
     "src": "hubeau",
@@ -2227,7 +2884,10 @@
     "name": "L'Eyrieux à Saint-Fortunat-sur-Eyrieux [Pontpierre]",
     "url": "https://www.vigicrues.gouv.fr/station/V417402101",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-5153"
+    ]
   },
   {
     "src": "hubeau",
@@ -2245,7 +2905,10 @@
     "name": "Le Bès à Châtillon-en-Diois",
     "url": "https://www.vigicrues.gouv.fr/station/V422501001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-853"
+    ]
   },
   {
     "src": "hubeau",
@@ -2275,6 +2938,9 @@
     "url": "https://www.hydro.eaufrance.fr/stationhydro/V500403001/fiche",
     "tramos": [
       "fontauliere-ardeche-presa-la-fontoliere-a-ardeche-chateau-ventadour"
+    ],
+    "referenceTramos": [
+      "rm-1009"
     ]
   },
   {
@@ -2283,7 +2949,10 @@
     "name": "L'Ardèche à Vogüé",
     "url": "https://www.vigicrues.gouv.fr/station/V501401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1334"
+    ]
   },
   {
     "src": "hubeau",
@@ -2300,7 +2969,10 @@
     "name": "La Volane à Vals-les-Bains",
     "url": "https://www.vigicrues.gouv.fr/station/V501521001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-719"
+    ]
   },
   {
     "src": "hubeau",
@@ -2308,7 +2980,12 @@
     "name": "La Baume à Rosières",
     "url": "https://www.vigicrues.gouv.fr/station/V503502001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-717",
+      "rm-805",
+      "rm-804"
+    ]
   },
   {
     "src": "hubeau",
@@ -2316,7 +2993,10 @@
     "name": "L'Altier à Altier [La Goulette]",
     "url": "https://www.vigicrues.gouv.fr/station/V504661001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1254"
+    ]
   },
   {
     "src": "hubeau",
@@ -2324,7 +3004,11 @@
     "name": "La Borne à Saint-Laurent-les-Bains [Pont de Nicoulaud] - EDF",
     "url": "https://www.vigicrues.gouv.fr/station/V504881501",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-975",
+      "rm-5217"
+    ]
   },
   {
     "src": "hubeau",
@@ -2352,7 +3036,10 @@
     "name": "La Cèze à Gaujac [Barrage de Sénéchas]",
     "url": "https://www.vigicrues.gouv.fr/station/V540402501",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1258"
+    ]
   },
   {
     "src": "hubeau",
@@ -2360,7 +3047,10 @@
     "name": "Le Luech à Chambon [chamboredon]",
     "url": "https://www.vigicrues.gouv.fr/station/V541000401",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1257"
+    ]
   },
   {
     "src": "hubeau",
@@ -2368,7 +3058,10 @@
     "name": "Le Toulourenc à Malaucène [Veaux]",
     "url": "https://www.vigicrues.gouv.fr/station/V603501001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1110"
+    ]
   },
   {
     "src": "hubeau",
@@ -2394,7 +3087,10 @@
     "name": "Le Gardon de Saint-Jean à Saint-Jean-du-Gard [Bâtiment communal]",
     "url": "https://www.vigicrues.gouv.fr/station/V713501701",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-741"
+    ]
   },
   {
     "src": "hubeau",
@@ -2402,7 +3098,10 @@
     "name": "Le Gardon de Saint-Jean à Saumane",
     "url": "https://www.vigicrues.gouv.fr/station/V713503501",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-5216"
+    ]
   },
   {
     "src": "hubeau",
@@ -2410,7 +3109,11 @@
     "name": "Le Gardon d'Alès à Sainte-Cécile-d'Andorge [Barrage de Sainte-Cécile-d'Andorge]",
     "url": "https://www.vigicrues.gouv.fr/station/V715503501",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1255",
+      "rm-5219"
+    ]
   },
   {
     "src": "hubeau",
@@ -2436,7 +3139,10 @@
     "name": "L'Isère à Séez [Malgovert] - DREAL",
     "url": "https://www.vigicrues.gouv.fr/station/W002000102",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-465"
+    ]
   },
   {
     "src": "hubeau",
@@ -2455,6 +3161,9 @@
     "tramos": [
       "isere-clasico-bourg-de-saint-maurice-aime",
       "isere-campo-slalom-bourg-de-sant-maurice"
+    ],
+    "referenceTramos": [
+      "rm-327"
     ]
   },
   {
@@ -2463,7 +3172,11 @@
     "name": "Le Doron de Bozel à Moûtiers [Ponserand] - DREAL",
     "url": "https://www.vigicrues.gouv.fr/station/W024401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-328",
+      "rm-329"
+    ]
   },
   {
     "src": "hubeau",
@@ -2471,7 +3184,10 @@
     "name": "L'Arc à Bessans - DREAL",
     "url": "https://www.vigicrues.gouv.fr/station/W100000102",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-5128"
+    ]
   },
   {
     "src": "hubeau",
@@ -2479,7 +3195,12 @@
     "name": "L'Arc à Lanslebourg-Mont-Cenis",
     "url": "https://www.vigicrues.gouv.fr/station/W101401002",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-333",
+      "rm-5127",
+      "rm-5126"
+    ]
   },
   {
     "src": "hubeau",
@@ -2487,7 +3208,10 @@
     "name": "L'Arc à Bramans - EDF",
     "url": "https://www.vigicrues.gouv.fr/station/W102000201",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-332"
+    ]
   },
   {
     "src": "hubeau",
@@ -2495,7 +3219,10 @@
     "name": "L'Arc à Orelle [aval Pont des Chèvres] - DREAL",
     "url": "https://www.vigicrues.gouv.fr/station/W103000101",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-5105"
+    ]
   },
   {
     "src": "hubeau",
@@ -2503,7 +3230,10 @@
     "name": "Le Bréda à Pontcharra",
     "url": "https://www.vigicrues.gouv.fr/station/W114402001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-345"
+    ]
   },
   {
     "src": "hubeau",
@@ -2548,7 +3278,12 @@
     "name": "La Romanche à Mizoën [Chambon amont] - EDF",
     "url": "https://www.vigicrues.gouv.fr/station/W271000101",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-384",
+      "rm-383",
+      "rm-385"
+    ]
   },
   {
     "src": "hubeau",
@@ -2556,7 +3291,13 @@
     "name": "Le Vénéon à Saint-Christophe-en-Oisans [Les Etages] - DREAL",
     "url": "https://www.vigicrues.gouv.fr/station/W273000102",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-353",
+      "rm-352",
+      "rm-351",
+      "rm-1002"
+    ]
   },
   {
     "src": "hubeau",
@@ -2564,7 +3305,12 @@
     "name": "La Romanche à Notre-Dame-de-Mésage",
     "url": "https://www.vigicrues.gouv.fr/station/W276721401",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-348",
+      "rm-349",
+      "rm-350"
+    ]
   },
   {
     "src": "hubeau",
@@ -2572,7 +3318,11 @@
     "name": "La Gresse à Gresse-en-Vercors [Pont Jacquet]",
     "url": "https://www.vigicrues.gouv.fr/station/W280402001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-341",
+      "rm-340"
+    ]
   },
   {
     "src": "hubeau",
@@ -2580,7 +3330,10 @@
     "name": "La Bourne à Saint-Just-de-Claix [Pont de Manne] - EDF",
     "url": "https://www.vigicrues.gouv.fr/station/W334000101",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1353"
+    ]
   },
   {
     "src": "hubeau",
@@ -2625,7 +3378,11 @@
     "name": "La Guisane au Monêtier-les-Bains [Le Casset] - Pisciculture",
     "url": "https://www.vigicrues.gouv.fr/station/X001501002",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-361",
+      "rm-362"
+    ]
   },
   {
     "src": "hubeau",
@@ -2716,7 +3473,8 @@
       "ubaye-t1-ubaye-sortie-des-gorges-de-st-paul-jausiers",
       "ubaye-t3-ubaye-les-thuiles-la-fresquiere",
       "ubaye-t4-ubaye-ex-infrans-la-fresquiere-le-martinet",
-      "ubaye-t6-ubaye-infrans-du-bas-le-lauzet-le-lac"
+      "ubaye-t6-ubaye-infrans-du-bas-le-lauzet-le-lac",
+      "bachelard-t1-bajo-bachelard"
     ]
   },
   {
@@ -2734,7 +3492,11 @@
     "name": "La Méouge à Châteauneuf-de-Chabre [Pommet - EDF]",
     "url": "https://www.vigicrues.gouv.fr/station/X105000302",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1104",
+      "rm-1105"
+    ]
   },
   {
     "src": "hubeau",
@@ -2742,7 +3504,11 @@
     "name": "Le Bès à la Javie [Esclangon-Péroure]",
     "url": "https://www.vigicrues.gouv.fr/station/X122501001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1441",
+      "rm-1440"
+    ]
   },
   {
     "src": "hubeau",
@@ -2750,7 +3516,10 @@
     "name": "L'Issole à Saint-André-les-Alpes [Mourefrey] - DREAL",
     "url": "https://www.vigicrues.gouv.fr/station/X211401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-410"
+    ]
   },
   {
     "src": "hubeau",
@@ -2836,7 +3605,10 @@
     "name": "La Vis à Rogues - Madières",
     "url": "https://www.vigicrues.gouv.fr/station/Y203002101",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-721"
+    ]
   },
   {
     "src": "hubeau",
@@ -2844,7 +3616,10 @@
     "name": "L'Hérault à Ganges",
     "url": "https://www.vigicrues.gouv.fr/station/Y210001001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1216"
+    ]
   },
   {
     "src": "hubeau",
@@ -2892,7 +3667,10 @@
     "name": "Le Vidourle à Saint-Hippolyte-du-Fort",
     "url": "https://www.vigicrues.gouv.fr/station/Y340403001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1253"
+    ]
   },
   {
     "src": "hubeau",
@@ -2900,7 +3678,10 @@
     "name": "La Siagne à Callian [Ajustadoux]",
     "url": "https://www.vigicrues.gouv.fr/station/Y551404001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-422"
+    ]
   },
   {
     "src": "hubeau",
@@ -2908,7 +3689,10 @@
     "name": "Le Loup à Tourrettes-sur-Loup [Les Vallettes]",
     "url": "https://www.vigicrues.gouv.fr/station/Y561501001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-416"
+    ]
   },
   {
     "src": "hubeau",
@@ -2916,7 +3700,10 @@
     "name": "Le Loup à Villeneuve-Loubet [Moulin du Loup]",
     "url": "https://www.vigicrues.gouv.fr/station/Y561503001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1480"
+    ]
   },
   {
     "src": "hubeau",
@@ -2924,7 +3711,11 @@
     "name": "Le Loup à Roquefort-les-Pins [Pont RD 6]",
     "url": "https://www.vigicrues.gouv.fr/station/Y561621601",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-417",
+      "rm-418"
+    ]
   },
   {
     "src": "hubeau",
@@ -2932,7 +3723,12 @@
     "name": "Le Var à Villeneuve-d'Entraunes [Pont d'Enaux]",
     "url": "https://www.vigicrues.gouv.fr/station/Y600203001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-400",
+      "rm-402",
+      "rm-401"
+    ]
   },
   {
     "src": "hubeau",
@@ -2949,7 +3745,12 @@
     "name": "Le Var à Entrevaux [Pont-levis]",
     "url": "https://www.vigicrues.gouv.fr/station/Y604201001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-405",
+      "rm-1481",
+      "rm-1482"
+    ]
   },
   {
     "src": "hubeau",
@@ -2957,7 +3758,11 @@
     "name": "Le Var à Malaussène [Pont Auguste Dubois]",
     "url": "https://www.vigicrues.gouv.fr/station/Y612501201",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-403",
+      "rm-1483"
+    ]
   },
   {
     "src": "hubeau",
@@ -2965,7 +3770,11 @@
     "name": "La Tinée à Saint-Sauveur-sur-Tinée - Route Chapelle Sainte-Blaise",
     "url": "https://www.vigicrues.gouv.fr/station/Y622401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-425",
+      "rm-424"
+    ]
   },
   {
     "src": "hubeau",
@@ -2973,7 +3782,12 @@
     "name": "La Vésubie à Utelle [Pont du Cros]",
     "url": "https://www.vigicrues.gouv.fr/station/Y633404001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-408",
+      "rm-409",
+      "rm-773"
+    ]
   },
   {
     "src": "hubeau",
@@ -2981,7 +3795,11 @@
     "name": "L'Esteron à Sigale [Pont du Coude]",
     "url": "https://www.vigicrues.gouv.fr/station/Y642401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-411",
+      "rm-412"
+    ]
   },
   {
     "src": "hubeau",
@@ -2989,7 +3807,10 @@
     "name": "L'Esteron au Broc [La Clave]",
     "url": "https://www.vigicrues.gouv.fr/station/Y643401001",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-413"
+    ]
   },
   {
     "src": "hubeau",
@@ -2997,7 +3818,11 @@
     "name": "La Roya à Fontan [Village]",
     "url": "https://www.vigicrues.gouv.fr/station/Y661405101",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-419",
+      "rm-420"
+    ]
   },
   {
     "src": "hubeau",
@@ -3005,7 +3830,10 @@
     "name": "La Roya à Breil-sur-Roya - EDF",
     "url": "https://www.vigicrues.gouv.fr/station/Y662000301",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-421"
+    ]
   },
   {
     "src": "hubeau",
@@ -3013,7 +3841,14 @@
     "name": "Le Golo à Albertacce",
     "url": "https://www.vigicrues.gouv.fr/station/Y700000201",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-586",
+      "rm-587",
+      "rm-585",
+      "rm-588",
+      "rm-584"
+    ]
   },
   {
     "src": "hubeau",
@@ -3021,7 +3856,12 @@
     "name": "Le Golo à Omessa - Francardo2",
     "url": "https://www.vigicrues.gouv.fr/station/Y702000201",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-590",
+      "rm-589",
+      "rm-1093"
+    ]
   },
   {
     "src": "hubeau",
@@ -3029,7 +3869,10 @@
     "name": "Le Golo à Morosaglia - Ponte Leccia - RT 20",
     "url": "https://www.vigicrues.gouv.fr/station/Y702000401",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1095"
+    ]
   },
   {
     "src": "hubeau",
@@ -3037,7 +3880,10 @@
     "name": "L'Asco à Morosaglia - Ponte-Leccia",
     "url": "https://www.vigicrues.gouv.fr/station/Y711000201",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-583"
+    ]
   },
   {
     "src": "hubeau",
@@ -3045,7 +3891,11 @@
     "name": "Le Golo à Volpajola - Barchetta",
     "url": "https://www.vigicrues.gouv.fr/station/Y721000101",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-777",
+      "rm-1096"
+    ]
   },
   {
     "src": "hubeau",
@@ -3053,7 +3903,10 @@
     "name": "Le Fango à Galéria",
     "url": "https://www.vigicrues.gouv.fr/station/Y781000101",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-799"
+    ]
   },
   {
     "src": "hubeau",
@@ -3061,7 +3914,10 @@
     "name": "La Gravona à Peri",
     "url": "https://www.vigicrues.gouv.fr/station/Y830000101",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-861"
+    ]
   },
   {
     "src": "hubeau",
@@ -3069,7 +3925,10 @@
     "name": "Le Prunelli à Cauro - Pont de l'Auberge",
     "url": "https://www.vigicrues.gouv.fr/station/Y842000201",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-863"
+    ]
   },
   {
     "src": "hubeau",
@@ -3077,7 +3936,12 @@
     "name": "Le Taravo à Zigliara [Pont d'Abra]",
     "url": "https://www.vigicrues.gouv.fr/station/Y862000101",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-595",
+      "rm-597",
+      "rm-596"
+    ]
   },
   {
     "src": "hubeau",
@@ -3085,7 +3949,11 @@
     "name": "La Restonica à Corte",
     "url": "https://www.vigicrues.gouv.fr/station/Y900000101",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-862",
+      "rm-871"
+    ]
   },
   {
     "src": "hubeau",
@@ -3093,7 +3961,12 @@
     "name": "Le Vecchio à Venaco - Pont de Noceta",
     "url": "https://www.vigicrues.gouv.fr/station/Y902000101",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-576",
+      "rm-577",
+      "rm-575"
+    ]
   },
   {
     "src": "hubeau",
@@ -3101,7 +3974,10 @@
     "name": "Le Tavignano à Piedicorte-di-Gaggio - Pont Laricio",
     "url": "https://www.vigicrues.gouv.fr/station/Y910000201",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-1094"
+    ]
   },
   {
     "src": "hubeau",
@@ -3109,7 +3985,10 @@
     "name": "Le Tavignano à Antisanti - Pont du Faïo",
     "url": "https://www.vigicrues.gouv.fr/station/Y911000201",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-578"
+    ]
   },
   {
     "src": "hubeau",
@@ -3117,7 +3996,11 @@
     "name": "Le Travo à Solaro - Pont RD545",
     "url": "https://www.vigicrues.gouv.fr/station/Y951000101",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-581",
+      "rm-797"
+    ]
   },
   {
     "src": "hubeau",
@@ -3125,7 +4008,123 @@
     "name": "La Solenzara à Sari-Solenzara [Canniciu] - Canniciu",
     "url": "https://www.vigicrues.gouv.fr/station/Y960000102",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-798"
+    ]
+  },
+  {
+    "src": "saih-cantabrico",
+    "id": "1193",
+    "name": "La Gándara",
+    "url": "https://visor.saichcantabrico.es/#estacion=1193",
+    "tramos": [
+      "gandara-tramo-0"
+    ]
+  },
+  {
+    "src": "saih-cantabrico",
+    "id": "1201",
+    "name": "Ramales",
+    "url": "https://visor.saichcantabrico.es/#estacion=1201",
+    "tramos": [
+      "ason-vegacorredor-gibaja"
+    ]
+  },
+  {
+    "src": "saih-cantabrico",
+    "id": "1247",
+    "name": "Fresneda",
+    "url": "https://visor.saichcantabrico.es/#estacion=1247",
+    "tramos": [
+      "saja-t1-de-pozo-del-amo-a-saja",
+      "saja-t2-canon-del-saja-de-saja-al-puente-hacia-los-tojos",
+      "saja-t3-de-correpoco-a-renedo"
+    ]
+  },
+  {
+    "src": "saih-cantabrico",
+    "id": "1268",
+    "name": "Puentellés",
+    "url": "https://visor.saichcantabrico.es/#estacion=1268",
+    "tramos": [
+      "deva-desfiladero-de-la-hermida"
+    ]
+  },
+  {
+    "src": "saih-cantabrico",
+    "id": "1269",
+    "name": "Panes",
+    "url": "https://visor.saichcantabrico.es/#estacion=1269",
+    "tramos": [
+      "cares-t3-cares-hasta-el-mar"
+    ]
+  },
+  {
+    "src": "saih-cantabrico",
+    "id": "1274",
+    "name": "Poncebos",
+    "url": "https://visor.saichcantabrico.es/#estacion=1274",
+    "tramos": [
+      "cares-t1-alto-cares"
+    ]
+  },
+  {
+    "src": "saih-cantabrico",
+    "id": "1276",
+    "name": "Mier",
+    "url": "https://visor.saichcantabrico.es/#estacion=1276",
+    "tramos": [
+      "cares-t2-bajo-cares",
+      "cares-t3-cares-hasta-el-mar"
+    ]
+  },
+  {
+    "src": "saih-cantabrico",
+    "id": "1292",
+    "name": "Arriondas",
+    "url": "https://visor.saichcantabrico.es/#estacion=1292",
+    "tramos": [
+      "sella-descenso-internacional-del-sella"
+    ]
+  },
+  {
+    "src": "saih-cantabrico",
+    "id": "1293",
+    "name": "Pervis",
+    "url": "https://visor.saichcantabrico.es/#estacion=1293",
+    "tramos": [
+      "sella-los-beyos-arrudo",
+      "sella-arrudo-los-estayos",
+      "sella-los-estayos-cangas-de-onis"
+    ]
+  },
+  {
+    "src": "saih-cantabrico",
+    "id": "1296",
+    "name": "Sobrefoz",
+    "url": "https://visor.saichcantabrico.es/#estacion=1296",
+    "tramos": [
+      "ponga-de-cadenaba-a-santillan-confluencia-con-el-sella"
+    ]
+  },
+  {
+    "src": "saih-cantabrico",
+    "id": "1298",
+    "name": "Santillán",
+    "url": "https://visor.saichcantabrico.es/#estacion=1298",
+    "tramos": [
+      "ponga-de-cadenaba-a-santillan-confluencia-con-el-sella"
+    ]
+  },
+  {
+    "src": "saih-cantabrico",
+    "id": "1299",
+    "name": "Santianes",
+    "url": "https://visor.saichcantabrico.es/#estacion=1299",
+    "tramos": [
+      "sella-los-estayos-cangas-de-onis"
+    ]
   },
   {
     "src": "saih-duero",
@@ -3188,10 +4187,11 @@
   {
     "src": "saih-ebro",
     "id": "A026",
-    "name": "A026 Ebro Arroyo",
+    "name": "A026 Ebro Arroyo: desde 15 m³/s; ideal, 30–50 (Al sur del Pirineo, 2013)",
     "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A026-ebro-arroyo",
     "tramos": [
-      "ebro-alto-ebro"
+      "ebro-alto-ebro",
+      "ebro-hoces-del-alto-ebro-y-rudron"
     ]
   },
   {
@@ -3201,6 +4201,15 @@
     "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A027-ebro-tortosa",
     "tramos": [
       "ebro-club-de-rem-a-pont-del-tren-sobre-l-ebre-parc-de-la-pedrera"
+    ]
+  },
+  {
+    "src": "saih-ebro",
+    "id": "A034",
+    "name": "Najerilla en Mansilla: desde 10 m³/s; bueno, 20 (Al sur del Pirineo, 2013)",
+    "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A034-najerilla-mansilla",
+    "tramos": [
+      "najerilla-salto-de-la-manta-central-electrica-de-anguiano"
     ]
   },
   {
@@ -3396,6 +4405,64 @@
     ]
   },
   {
+    "src": "saih-jucar",
+    "id": "12962",
+    "name": "Salida de Contreras",
+    "url": "https://saih.chj.es/aforos/12962/chart",
+    "tramos": [
+      "cabriel-salto-presa-despues-embalse-contreras-a-aldea-de-los-carceles",
+      "cabriel-aldea-de-los-carceles-al-parking-del-tete",
+      "cabriel-contreras-presa-de-miralsol-a-puente-de-vadocanas"
+    ]
+  },
+  {
+    "src": "saih-jucar",
+    "id": "13670",
+    "name": "Zagra",
+    "url": "https://saih.chj.es/aforos/13670/chart",
+    "tramos": [
+      "turia-la-caballera-zagra"
+    ]
+  },
+  {
+    "src": "saih-jucar",
+    "id": "13917",
+    "name": "Vall d'Alba",
+    "url": "https://saih.chj.es/aforos/13917/chart",
+    "tramos": [
+      "rambla-de-la-viuda-t1-tramo-del-puente-de-la-viuda-en-la-barona-a-mas-de-flores-"
+    ]
+  },
+  {
+    "src": "saih-jucar",
+    "id": "16687",
+    "name": "Salida de Sichar",
+    "url": "https://saih.chj.es/aforos/16687/chart",
+    "tramos": [
+      "mijares-tramo-despues-embalse-sitjar"
+    ]
+  },
+  {
+    "src": "saih-jucar",
+    "id": "2725",
+    "name": "Los Cantos (entrada de Arenós)",
+    "url": "https://saih.chj.es/aforos/2725/chart",
+    "tramos": [
+      "mijares-caos-de-la-cola-del-pantano-de-arenoso",
+      "mijares-escalada-y-excursiones-por-el-mijares-montanejos",
+      "mijares-tramo-de-monzona-a-campos-arenoso-embalse"
+    ]
+  },
+  {
+    "src": "saih-jucar",
+    "id": "2726",
+    "name": "Salida de Arenós",
+    "url": "https://saih.chj.es/aforos/2726/chart",
+    "tramos": [
+      "mijares-clasico-el-chorro-estrecho-chillapajaros"
+    ]
+  },
+  {
     "src": "saih-minosil",
     "id": "A029",
     "name": "RÍO CABRERA PTE DOMINGO FLÓREZ A029 (1734)",
@@ -3428,7 +4495,7 @@
   {
     "src": "saih-minosil",
     "id": "A033",
-    "name": "A022 Cabe Montforte de Lemos",
+    "name": "A033 Cabe en Monforte de Lemos: desde 0,65 m; ideal, 0,80–0,90 m (Al sur del Pirineo, 2013)",
     "url": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A033/area:HID",
     "tramos": [
       "cabe-t1-alto-cabe",
@@ -3441,7 +4508,10 @@
     "name": "Auchendrane",
     "url": "https://waterlevels.sepa.org.uk/Station/133060",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4822"
+    ]
   },
   {
     "src": "sepa",
@@ -3449,7 +4519,10 @@
     "name": "Fairholm",
     "url": "https://waterlevels.sepa.org.uk/Station/133084",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4800"
+    ]
   },
   {
     "src": "sepa",
@@ -3457,7 +4530,10 @@
     "name": "Glen Orchy",
     "url": "https://waterlevels.sepa.org.uk/Station/133087",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4862"
+    ]
   },
   {
     "src": "sepa",
@@ -3465,7 +4541,10 @@
     "name": "Glenfalloch",
     "url": "https://waterlevels.sepa.org.uk/Station/133089",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4829"
+    ]
   },
   {
     "src": "sepa",
@@ -3473,7 +4552,10 @@
     "name": "Hazelbank",
     "url": "https://waterlevels.sepa.org.uk/Station/133094",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4813"
+    ]
   },
   {
     "src": "sepa",
@@ -3481,7 +4563,10 @@
     "name": "Inverlochy",
     "url": "https://waterlevels.sepa.org.uk/Station/133097",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4849"
+    ]
   },
   {
     "src": "sepa",
@@ -3502,7 +4587,10 @@
     "name": "Drumlanrig",
     "url": "https://waterlevels.sepa.org.uk/Station/133154",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4858"
+    ]
   },
   {
     "src": "sepa",
@@ -3510,7 +4598,11 @@
     "name": "Minnoch Bridge",
     "url": "https://waterlevels.sepa.org.uk/Station/133168",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4883",
+      "rm-4884"
+    ]
   },
   {
     "src": "sepa",
@@ -3518,7 +4610,10 @@
     "name": "Murrayfield",
     "url": "https://waterlevels.sepa.org.uk/Station/14868",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4882"
+    ]
   },
   {
     "src": "sepa",
@@ -3526,7 +4621,10 @@
     "name": "Almondell",
     "url": "https://waterlevels.sepa.org.uk/Station/14869",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4797"
+    ]
   },
   {
     "src": "sepa",
@@ -3534,7 +4632,10 @@
     "name": "Dalmore",
     "url": "https://waterlevels.sepa.org.uk/Station/14873",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4859"
+    ]
   },
   {
     "src": "sepa",
@@ -3542,7 +4643,10 @@
     "name": "Colinton",
     "url": "https://waterlevels.sepa.org.uk/Station/14880",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4950"
+    ]
   },
   {
     "src": "sepa",
@@ -3550,7 +4654,10 @@
     "name": "Polmonthill",
     "url": "https://waterlevels.sepa.org.uk/Station/14884",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4801"
+    ]
   },
   {
     "src": "sepa",
@@ -3558,7 +4665,10 @@
     "name": "Gella Bridge",
     "url": "https://waterlevels.sepa.org.uk/Station/14916",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4866"
+    ]
   },
   {
     "src": "sepa",
@@ -3586,7 +4696,10 @@
     "name": "Moar",
     "url": "https://waterlevels.sepa.org.uk/Station/14949",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-5181"
+    ]
   },
   {
     "src": "sepa",
@@ -3594,7 +4707,10 @@
     "name": "Newton Bridge",
     "url": "https://waterlevels.sepa.org.uk/Station/14953",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4798"
+    ]
   },
   {
     "src": "sepa",
@@ -3602,7 +4718,10 @@
     "name": "Craighall (Perth)",
     "url": "https://waterlevels.sepa.org.uk/Station/14956",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4825"
+    ]
   },
   {
     "src": "sepa",
@@ -3610,7 +4729,10 @@
     "name": "Killiecrankie",
     "url": "https://waterlevels.sepa.org.uk/Station/14958",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4838"
+    ]
   },
   {
     "src": "sepa",
@@ -3618,7 +4740,10 @@
     "name": "Marble Lodge",
     "url": "https://waterlevels.sepa.org.uk/Station/14959",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4876"
+    ]
   },
   {
     "src": "sepa",
@@ -3626,7 +4751,10 @@
     "name": "Dalnamein",
     "url": "https://waterlevels.sepa.org.uk/Station/14960",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-5123"
+    ]
   },
   {
     "src": "sepa",
@@ -3634,7 +4762,10 @@
     "name": "Brockhoperig",
     "url": "https://waterlevels.sepa.org.uk/Station/14987",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4827"
+    ]
   },
   {
     "src": "sepa",
@@ -3642,7 +4773,10 @@
     "name": "Lindean",
     "url": "https://waterlevels.sepa.org.uk/Station/14990",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4826"
+    ]
   },
   {
     "src": "sepa",
@@ -3650,7 +4784,10 @@
     "name": "Sprouston",
     "url": "https://waterlevels.sepa.org.uk/Station/15012",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4879"
+    ]
   },
   {
     "src": "sepa",
@@ -3658,7 +4795,10 @@
     "name": "Alford",
     "url": "https://waterlevels.sepa.org.uk/Station/234170",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4946"
+    ]
   },
   {
     "src": "sepa",
@@ -3666,7 +4806,10 @@
     "name": "Camisky",
     "url": "https://waterlevels.sepa.org.uk/Station/234178",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4848"
+    ]
   },
   {
     "src": "sepa",
@@ -3674,7 +4817,10 @@
     "name": "Craigard",
     "url": "https://waterlevels.sepa.org.uk/Station/234189",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4837"
+    ]
   },
   {
     "src": "sepa",
@@ -3682,7 +4828,10 @@
     "name": "Delnashaugh",
     "url": "https://waterlevels.sepa.org.uk/Station/234198",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4802"
+    ]
   },
   {
     "src": "sepa",
@@ -3690,7 +4839,11 @@
     "name": "Garve",
     "url": "https://waterlevels.sepa.org.uk/Station/234225",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4805",
+      "rm-5141"
+    ]
   },
   {
     "src": "sepa",
@@ -3698,7 +4851,10 @@
     "name": "Mar Lodge",
     "url": "https://waterlevels.sepa.org.uk/Station/234274",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4818"
+    ]
   },
   {
     "src": "sepa",
@@ -3706,7 +4862,10 @@
     "name": "Park",
     "url": "https://waterlevels.sepa.org.uk/Station/234291",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4951"
+    ]
   },
   {
     "src": "sepa",
@@ -3714,7 +4873,10 @@
     "name": "Parkhill",
     "url": "https://waterlevels.sepa.org.uk/Station/234292",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4821"
+    ]
   },
   {
     "src": "sepa",
@@ -3722,7 +4884,11 @@
     "name": "Sgodachail",
     "url": "https://waterlevels.sepa.org.uk/Station/234305",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4811",
+      "rm-5120"
+    ]
   },
   {
     "src": "sepa",
@@ -3730,7 +4896,11 @@
     "name": "Woodend",
     "url": "https://waterlevels.sepa.org.uk/Station/234333",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4817",
+      "rm-4944"
+    ]
   },
   {
     "src": "sepa",
@@ -3738,7 +4908,10 @@
     "name": "Garthdee",
     "url": "https://waterlevels.sepa.org.uk/Station/368014",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4952"
+    ]
   },
   {
     "src": "sepa",
@@ -3746,7 +4919,10 @@
     "name": "Waterside Perth",
     "url": "https://waterlevels.sepa.org.uk/Station/369554",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-5124"
+    ]
   },
   {
     "src": "sepa",
@@ -3754,7 +4930,10 @@
     "name": "Inveriscandye",
     "url": "https://waterlevels.sepa.org.uk/Station/371579",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4860"
+    ]
   },
   {
     "src": "sepa",
@@ -3762,7 +4941,10 @@
     "name": "Boleside",
     "url": "https://waterlevels.sepa.org.uk/Station/533744",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4878"
+    ]
   },
   {
     "src": "sepa",
@@ -3770,7 +4952,15 @@
     "name": "Logie Bridge",
     "url": "https://waterlevels.sepa.org.uk/Station/567430",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4834",
+      "rm-4893",
+      "rm-4835",
+      "rm-4833",
+      "rm-4832",
+      "rm-5125"
+    ]
   },
   {
     "src": "sepa",
@@ -3778,7 +4968,11 @@
     "name": "Hermitage",
     "url": "https://waterlevels.sepa.org.uk/Station/8402",
     "tramos": [],
-    "lazy": true
+    "lazy": true,
+    "referenceTramos": [
+      "rm-4808",
+      "rm-4809"
+    ]
   },
   {
     "src": "smhi",
@@ -4033,6 +5227,15 @@
     "url": "https://vodostaji.voda.ba/#9018",
     "tramos": [
       "sanica-sanica-donja-salesevici"
+    ]
+  },
+  {
+    "src": "voda-ba",
+    "id": "9020",
+    "name": "Dabar",
+    "url": "https://vodostaji.voda.ba/#9020",
+    "tramos": [
+      "dabar"
     ]
   }
 ]

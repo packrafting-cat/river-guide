@@ -68,7 +68,34 @@
     "sheet": "Rutas",
     "row": 278
   },
-  "flow": null,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "15",
+    "good": "30",
+    "max": "50",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 15,
+        "gmin": 25,
+        "gmax": 40,
+        "max": 50
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "8fcd45e5-6954-423b-9d34-d91e318dad85",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/8fcd45e5-6954-423b-9d34-d91e318dad85"
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczM7e_S4P5oVu0phTS-A3t-Egb2nMbX2ytdTG3aGY4u3ZBkgl6Jvw35PeHeY-y8i_Pb3x-7WqBlSBdjHE1EK8HZyHxxejlOhrq4s3ahfd-m1PuZkkbH3",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczM7e_S4P5oVu0phTS-A3t-Egb2nMbX2ytdTG3aGY4u3ZBkgl6Jvw35PeHeY-y8i_Pb3x-7WqBlSBdjHE1EK8HZyHxxejlOhrq4s3ahfd-m1PuZkkbH3",

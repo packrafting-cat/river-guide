@@ -1,0 +1,112 @@
+{
+  "id": "rm-357",
+  "river": "La Bonne",
+  "section": "Valbonnais - Pont de la N85",
+  "country": "Francia",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Valbonnais",
+  "takeOut": "Pont de la N85",
+  "start": [
+    44.8907,
+    5.9084
+  ],
+  "end": [
+    44.9015,
+    5.8198
+  ],
+  "km": 8.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1862
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "1",
+    "good": "5",
+    "max": "10",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 1,
+        "gmin": 3,
+        "gmax": 7.5,
+        "max": 10
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "28e844ea-1655-3752-bf64-0dae60f2db9c",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/28e844ea-1655-3752-bf64-0dae60f2db9c"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=357",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/28e844ea-1655-3752-bf64-0dae60f2db9c.Q"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 8.5,
+    "matched": true
+  },
+  "page": "/rios/la-bonne/valbonnais-pont-de-la-n85-rm357/",
+  "rivermap": {
+    "id": 357,
+    "type": "section",
+    "spots": "(IV,V)",
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

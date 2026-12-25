@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 1.65,
-        "gmin": 1.8,
-        "gmax": 1.8,
+        "gmin": 1.725,
+        "gmax": 1.85,
         "max": 1.9
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Weitersfelden",
         "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 6,9 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "7be54328-2d42-543a-afa1-1a31237beb05",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/7be54328-2d42-543a-afa1-1a31237beb05"
       }
     ]
   },

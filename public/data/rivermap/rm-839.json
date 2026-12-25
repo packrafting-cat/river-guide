@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 5,
-        "gmin": 8,
-        "gmax": 8,
+        "gmin": 6.5,
+        "gmax": 11,
         "max": 14
       }
     ],
@@ -73,6 +73,16 @@
         "label": "La Coise à Saint-Médard-en-Forez - Moulin Brûlé",
         "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
         "direct": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "e81c339a-feba-41d8-b4c0-9be6d683ba6a",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/e81c339a-feba-41d8-b4c0-9be6d683ba6a"
       }
     ]
   },

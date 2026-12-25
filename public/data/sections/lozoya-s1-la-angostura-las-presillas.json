@@ -87,7 +87,10 @@
   "videos": null,
   "links": {},
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 6.23,
+    "matched": true
+  },
   "page": "/rios/lozoya/s1-la-angostura-las-presillas/",
   "engagement": null,
   "split": null,

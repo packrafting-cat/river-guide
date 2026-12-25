@@ -1,6 +1,6 @@
 // Mis dispositivos y, para la persona responsable, quién entra en /admin/ y con qué papel.
 import { can, forgetOldKey, gate, me, oldKey, ROLE, sensitive } from '/admin/session.js?v=1';
-import { call } from '/js/passkey.js?v=1';
+import { call } from '/js/passkey.js?v=2';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);

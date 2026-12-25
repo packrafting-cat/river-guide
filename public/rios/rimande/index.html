@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -101,7 +101,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/rimande/rimande-confluence-eyrieux-rm4916/">Rimande - confluence Eyrieux</a></td><td><a href="https://rivermap.org/hinweise.php?id=4916" target="_blank" rel="noopener" title="Rivermap · Rimande - confluence Eyrieux">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://graph.rivermap.org/calibration/4e9eb73a-61cc-3a9f-83a3-65e1048c588d" target="_blank" rel="noopener">4e9eb73a-61cc-3a9f-83a3-65e1048c588d ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 1 tramo con medidor propio</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -110,7 +110,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Rimande","map":[{"id":"rm-4916","n":"Rimande - confluence Eyrieux","p":"/rios/rimande/rimande-confluence-eyrieux-rm4916/","g":"IV","c":"#e0671f","s":[44.9681,4.3073],"e":[44.9648,4.3508],"t":true,"k":4.3}],"flow":[{"id":"rm-4916","kind":"river","grade":"IV","flow":{"gauge":null,"gaugeUrl":null,"min":"22","good":null,"max":null,"units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":22,"gmin":null,"gmax":null,"max":null}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=4916"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Rimande","map":[{"id":"rm-4916","n":"Rimande - confluence Eyrieux","p":"/rios/rimande/rimande-confluence-eyrieux-rm4916/","g":"IV","c":"#e0671f","s":[44.9681,4.3073],"e":[44.9648,4.3508],"t":true,"k":4.3}],"flow":[{"id":"rm-4916","kind":"river","grade":"IV","flow":{"gauge":null,"gaugeUrl":null,"min":"22","good":null,"max":null,"units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":22,"gmin":null,"gmax":null,"max":null}],"stations":[{"src":"rivermap","id":"4e9eb73a-61cc-3a9f-83a3-65e1048c588d","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/4e9eb73a-61cc-3a9f-83a3-65e1048c588d"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=4916"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -120,6 +120,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

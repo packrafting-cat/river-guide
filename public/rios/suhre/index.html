@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -101,7 +101,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/suhre/suhr-rm1553/">Suhr</a></td><td><a href="https://rivermap.org/hinweise.php?id=1553" target="_blank" rel="noopener" title="Rivermap · Suhr">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://graph.rivermap.org/calibration/d5a4cf14-e62c-4fcd-b963-3cd6a1c075de" target="_blank" rel="noopener">d5a4cf14-e62c-4fcd-b963-3cd6a1c075de ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 1 tramo con medidor propio</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -110,7 +110,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Suhre","map":[{"id":"rm-1553","n":"Suhr","p":"/rios/suhre/suhr-rm1553/","g":"II","c":"#2f9e5b","s":[47.3706,8.0731],"e":[47.4051,8.066],"t":true,"k":5}],"flow":[{"id":"rm-1553","kind":"river","grade":"II","flow":{"gauge":null,"gaugeUrl":null,"min":"4","good":"5,5","max":null,"units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":4,"gmin":5.5,"gmax":5.5,"max":null}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=1553"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Suhre","map":[{"id":"rm-1553","n":"Suhr","p":"/rios/suhre/suhr-rm1553/","g":"II","c":"#2f9e5b","s":[47.3706,8.0731],"e":[47.4051,8.066],"t":true,"k":5}],"flow":[{"id":"rm-1553","kind":"river","grade":"II","flow":{"gauge":null,"gaugeUrl":null,"min":"4","good":"5,5","max":null,"units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":4,"gmin":4.75,"gmax":7,"max":null}],"stations":[{"src":"rivermap","id":"d5a4cf14-e62c-4fcd-b963-3cd6a1c075de","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/d5a4cf14-e62c-4fcd-b963-3cd6a1c075de"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=1553"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -120,6 +120,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

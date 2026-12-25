@@ -59,16 +59,16 @@
     "station": {
       "src": "saih-jucar",
       "id": "16687",
-      "api": false
+      "api": true
     },
     "stations": [
       {
         "src": "saih-jucar",
         "id": "16687",
-        "api": false,
+        "api": true,
         "name": "SAIH Júcar",
         "url": "https://saih.chj.es/aforos/16687/chart",
-        "label": "EMBALSE DE SICHAR - CAUDAL SALIDA RÍO MIJARES Seleccionar fechas: 18/09/2026 - 19/09/2026"
+        "label": "Salida de Sichar"
       }
     ]
   },

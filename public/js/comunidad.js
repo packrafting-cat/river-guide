@@ -3,7 +3,7 @@ import { creditHtml, mountCredit, readCredit, mountCredits } from './credits.js?
 import { mountKnow } from './conocen.js?v=2';
 import { mountHazards, hazardDialog } from './hazards.js?v=1';
 import { mountCommunityNotices } from './community-notices.js?v=1';
-// Comunidad: favoritos y «Quiero ir» (en el navegador), valoraciones con comentario moderado, seguir un tramo
+// Comunidad: favoritos y «Quiero ir» (en el navegador y, con cuenta, en ella: guardado.js), valoraciones con comentario moderado, seguir un tramo
 // (avisos), proponer una corrección, votar artículos pendientes y apoyar a Packrafting.cat.
 import { setFollow, pushState, pushSupport } from './push.js?v=3';
 import { getSettings } from './settings.js?v=3';
@@ -55,7 +55,7 @@ export function communityStats() {
 }
 
 /** 54 · ¿Se puede vigilar el caudal de este tramo? (estación con datos en tiempo real y rango de navegación) */
-export const flowWatchable = (d) => (!d.kind || d.kind === 'river') && !!d.flow?.ranges?.length && !!d.flow?.stations?.some((st) => st.api);
+export const flowWatchable = (d) => (!d.kind || d.kind === 'river') && !!d.flow?.ranges?.length && !!d.flow?.stations?.some((st) => st.api && st.src !== 'rivermap') /* los avisos no leen los medidores de RiverMap */;
 
 const starsTxt = (n) => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n));
 const published = (d) => d.blogState === 'published';
@@ -66,8 +66,8 @@ const published = (d) => d.blogState === 'published';
 export function communityBar(d, { compact = false } = {}) {
   const fav = favorites().has(d.id), go = wishlist().has(d.id);
   return `<div class="cm-bar" data-cm="${esc(d.id)}">
-    <button type="button" class="cm-btn${fav ? ' is-on' : ''}" data-fav aria-pressed="${fav}" title="Guardar en tus favoritos (en este navegador)">${fav ? '★' : '☆'} <span>${fav ? 'En favoritos' : 'Favorito'}</span></button>
-    <button type="button" class="cm-btn${go ? ' is-on' : ''}" data-go aria-pressed="${go}" title="Guardar en tu lista de ríos donde quieres ir (en este navegador)">${goLabel(go)}</button>
+    <button type="button" class="cm-btn${fav ? ' is-on' : ''}" data-fav aria-pressed="${fav}" title="Guardar en tus favoritos">${fav ? '★' : '☆'} <span>${fav ? 'En favoritos' : 'Favorito'}</span></button>
+    <button type="button" class="cm-btn${go ? ' is-on' : ''}" data-go aria-pressed="${go}" title="Guardar en tu lista de ríos donde quieres ir">${goLabel(go)}</button>
     <button type="button" class="cm-btn" data-follow aria-pressed="false" title="Recibir un aviso cuando este tramo cambie">🔔 <span>Seguir</span></button>
     ${compact ? '<details class="cm-more"><summary class="cm-btn">Más</summary><div>' : ''}${flowWatchable(d) ? `<button type="button" class="cm-btn" data-flowalert aria-pressed="false" title="Recibir un aviso cuando el caudal entre en su punto (nivel ideal según la fuente del rango)">🌊 <span>Aviso de caudal</span></button>` : ''}
     ${/^rm-/.test(d.id) ? '' : `<a class="cm-btn" href="/editar/?t=${encodeURIComponent(d.id)}" title="Corrige o completa la ficha directamente sobre ella">✏️ <span>Editar la ficha</span></a>`}
@@ -81,7 +81,7 @@ export function communityBar(d, { compact = false } = {}) {
 export function communityBlock(d, { heading = 'h3' } = {}) {
   const H = heading;
   return `<section class="block cm-block" id="comunidad" data-cm-block="${esc(d.id)}">
-    <${H}>Valoraciones de la comunidad</${H}>
+    <${H}>Valoraciones y comentarios</${H}>
     <p class="cm-summary">Cargando…</p>
     <div class="cm-comments"></div>
     <form class="cm-form" novalidate>
@@ -94,6 +94,15 @@ export function communityBlock(d, { heading = 'h3' } = {}) {
       <button type="submit" class="btn primary">Enviar valoración</button>
       <p class="cm-msg" role="status"></p>
     </form>
+    <details class="cm-free"><summary>💬 Dejar un comentario</summary><form class="cm-fix" novalidate>
+      <label>Tu comentario<textarea name="text" rows="4" maxlength="1500" placeholder="Una duda, un consejo, cómo está el río, dónde comer…"></textarea></label>
+      <label>Tu nombre o alias (opcional)<input name="name" maxlength="60" autocomplete="nickname"></label>
+      <input name="web" class="cm-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="cm-sub">No hace falta haber bajado el tramo ni poner estrellas. Se publica cuando lo revisemos.</p>
+      ${dataNote()}
+      <button type="submit" class="btn">Enviar comentario</button>
+      <p class="cm-msg" role="status"></p>
+    </form></details>
   </section>`;
 }
 
@@ -125,12 +134,14 @@ function dialog(title, inner) {
   return d;
 }
 
-function correctionDialog(d) {
+function correctionDialog(d, onHazard) {
   const dlg = dialog(`Proponer una corrección · ${d.river}`, `
     <p class="cm-sub">${esc(d.section)}</p>
+    <p class="hz-note">¿Es un peligro, como un árbol cruzado o un sifón? <button type="button" class="btn-link" data-hazard>Avisa aquí</button> y se verá en la ficha al momento.</p>
     <form class="cm-fix" novalidate>
-      <label>¿Qué hay que corregir o añadir?<textarea name="text" rows="6" maxlength="3000" required placeholder="Por ejemplo: el desembarque está 300 m más abajo, junto al puente; hay un árbol atravesado en el km 4 (fecha)…"></textarea></label>
+      <label>¿Qué hay que corregir o añadir?<textarea name="text" rows="6" maxlength="3000" required placeholder="Por ejemplo: el desembarque está 300 m más abajo, junto al puente; se puede aparcar en el merendero…"></textarea></label>
       <label>Tu email (opcional, solo para preguntarte detalles; no se publica)<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+      <p class="cm-sub">Si sirve a los demás, podemos publicar también tu texto como comentario en la ficha.</p>
       ${creditHtml()}
       <input name="web" class="cm-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       ${dataNote()}
@@ -139,6 +150,7 @@ function correctionDialog(d) {
     </form>`);
   const f = dlg.querySelector('form.cm-fix');
   mountCredit(f);
+  dlg.querySelector('[data-hazard]').onclick = () => { const t = f.text?.value || ''; dlg.close(); onHazard(t); };
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     const msg = f.querySelector('.cm-msg');
@@ -162,8 +174,25 @@ async function loadBlock(block, d) {
   sum.innerHTML = info.n
     ? `<span class="stars">${starsTxt(info.avg)}</span> <b>${String(info.avg).replace('.', ',')}</b> de 5 · ${info.n} valoración${info.n > 1 ? 'es' : ''}`
     : 'Todavía nadie lo ha valorado. ¡Sé el primero!';
-  block.querySelector('.cm-comments').innerHTML = info.comments.map((c) => `<blockquote class="cm-comment"><p>${esc(c.text).replace(/\n/g, '<br>')}</p><footer><span class="stars">${starsTxt(c.stars)}</span> ${esc(c.name || 'Anónimo')} · ${esc(c.date.split('-').reverse().join('/'))}</footer></blockquote>`).join('');
+  block.querySelector('.cm-comments').innerHTML = info.comments.map((c) => `<blockquote class="cm-comment"><p>${esc(c.text).replace(/\n/g, '<br>')}</p><footer>${c.stars ? `<span class="stars">${starsTxt(c.stars)}</span> ` : ''}${esc(c.name || 'Anónimo')} · ${esc(c.date.split('-').reverse().join('/'))}</footer></blockquote>`).join('');
   return info;
+}
+
+/** Comentario libre, sin estrellas. Se pueden dejar varios. */
+function bindFree(block, d) {
+  const f = block.querySelector('.cm-free form'), msg = f.querySelector('.cm-msg'), btn = f.querySelector('[type=submit]');
+  f.elements.name.value = getSettings().alias || '';
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const text = f.elements.text.value.trim();
+    if (text.length < 3) { msg.textContent = 'Escribe tu comentario.'; f.elements.text.focus(); return; }
+    btn.disabled = true; msg.textContent = 'Enviando…';
+    const r = await fetch(`${API}/comment`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sid: d.id, cid: cid(), text, name: f.elements.name.value, web: f.elements.web.value }) }).catch(() => null);
+    const j = r ? await r.json().catch(() => ({})) : {};
+    btn.disabled = false;
+    if (r?.ok) { f.elements.text.value = ''; msg.textContent = '¡Gracias! Tu comentario se publicará cuando lo revisemos.'; }
+    else msg.textContent = j.error || 'No se ha podido enviar. Inténtalo más tarde.';
+  });
 }
 
 function bindForm(block, d) {
@@ -219,8 +248,8 @@ async function bindFollow(btn, d, fbtn) {
   const paintFlow = (on) => { if (!fbtn) return; fbtn.classList.toggle('is-on', on); fbtn.setAttribute('aria-pressed', String(on)); fbtn.querySelector('span').textContent = on ? 'Aviso de caudal activo' : 'Aviso de caudal'; };
   pushState().then((st) => { paint((st.follows || []).includes(d.id)); paintFlow((st.flowFollows || []).includes(d.id)); }).catch(() => {});
   btn.addEventListener('click', async () => {
-    if (pushBlocked(support)) return;
     const on = !btn.classList.contains('is-on');
+    if (on && pushBlocked(support)) return; // con cuenta se puede dejar de seguir desde cualquier sitio
     btn.disabled = true;
     // Dejar de seguir quita también el aviso por caudal.
     try { await setFollow(d.id, on); paint(on); if (!on) paintFlow(false); } catch (e) { pushError(e); }
@@ -274,14 +303,15 @@ export function bindCommunity(root, d) {
       go.innerHTML = goLabel(on);
     });
     const fl = bar.querySelector('[data-follow]'); if (fl) bindFollow(fl, d, bar.querySelector('[data-flowalert]'));
-    bar.querySelector('[data-fix]')?.addEventListener('click', () => correctionDialog(d));
+    const danger = (text) => hazardDialog(d, cid(), () => mountHazards(bar, d.id), text);
+    bar.querySelector('[data-fix]')?.addEventListener('click', () => correctionDialog(d, danger));
     mountHazards(bar, d.id);
-    bar.querySelector('[data-danger]')?.addEventListener('click', () => hazardDialog(d, cid(), () => mountHazards(bar, d.id)));
+    bar.querySelector('[data-danger]')?.addEventListener('click', () => danger());
     const w = bar.querySelector('[data-want]'); if (w) bindWant(w, d);
   }
   // Si se edita desde «Mi River Guide» (#comunidad), se lleva la vista al formulario.
   const block = root.querySelector(`[data-cm-block="${CSS.escape(d.id)}"]`);
   if (block) mountCredits(block, d.id).then(() => mountKnow(block, d.id));
-  if (block) { bindForm(block, d); loadBlock(block, d); }
+  if (block) { bindForm(block, d); bindFree(block, d); loadBlock(block, d); }
 }
 

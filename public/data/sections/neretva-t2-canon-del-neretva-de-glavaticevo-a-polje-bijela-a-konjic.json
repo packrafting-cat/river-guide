@@ -92,6 +92,14 @@
         "name": "AVP Jadransko more (Bosnia)",
         "url": "https://avpjm.jadran.ba/vodomjerne_stanice/1/Mostar",
         "label": "Hidrološka postaja Mostar"
+      },
+      {
+        "src": "rivermap",
+        "id": "89a71833-e155-3244-a5b2-62e860187347",
+        "api": true,
+        "name": "Medidor de RiverMap (indirecto: lejos del tramo o en otro río)",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/89a71833-e155-3244-a5b2-62e860187347"
       }
     ]
   },

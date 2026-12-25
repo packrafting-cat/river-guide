@@ -4,7 +4,7 @@ import { mountCommunityNotices } from './community-notices.js?v=1';
 // abre el formulario «Añadir un descenso» (el de js/descenso-form.js).
 import { cid } from './comunidad.js?v=6';
 import { creditHtml, mountCredit, readCredit } from './credits.js?v=2';
-import { mountDescentForm, sendDescent, dateHtml, flowText, durationText, isVideo, FEEL, CRAFT, esc } from './descenso-form.js?v=1';
+import { mountDescentForm, sendDescent, dateHtml, flowText, durationText, isVideo, FEEL, CRAFT, esc } from './descenso-form.js?v=2';
 
 const API = '/api/community';
 
@@ -33,7 +33,7 @@ async function loadCommunity(list, sid) {
     // Mismo día que uno de la lista: es el mismo descenso; se completan sus datos.
     const same = x.d.length === 10 && [...list.children].find((li) => li.dataset.d === x.d);
     if (same) {
-      const extra = details(x, new Set([...same.querySelectorAll('a.cp-chip')].map((a) => new URL(a.href).pathname.replace(/^\/(en|ca|fr|it)(?=\/)/, ''))));
+      const extra = details(x, new Set([...same.querySelectorAll('a.cp-chip')].map((a) => new URL(a.href).pathname.replace(/^\/(en|ca|fr|it|pl)(?=\/)/, ''))));
       if (extra) same.insertAdjacentHTML('beforeend', extra);
       continue;
     }
@@ -71,9 +71,10 @@ function openForm(d) {
     const msg = f.querySelector('.cm-msg'), btn = f.querySelector('[type=submit]'), bad = form.check();
     if (bad) { msg.textContent = bad.text; bad.el.focus(); return; }
     btn.disabled = true; msg.textContent = 'Enviando…';
-    const r = await sendDescent(d.id, { ...form.get(), credit: readCredit(f) }, cid(), f.elements.web.value);
+    const credit = readCredit(f), r = await sendDescent(d.id, { ...form.get(), credit }, cid(), f.elements.web.value);
     if (r.ok) {
-      f.innerHTML = '<p class="cm-ok">¡Gracias! Hemos recibido el descenso y lo publicaremos cuando lo revisemos.</p><div class="cm-actions"><button type="button" class="btn" data-close>Cerrar</button></div>';
+      f.innerHTML = '<p class="cm-ok">¡Gracias! Hemos recibido el descenso y lo publicaremos cuando lo revisemos.</p><div data-subida></div><div class="cm-actions"><button type="button" class="btn" data-close>Cerrar</button></div>';
+      form.subirFotos(`tramo:${d.id}`, f.querySelector('[data-subida]'), credit || '');
       mountCommunityNotices(f, cid());
       f.querySelector('[data-close]').onclick = () => dlg.close();
     } else { msg.textContent = r.error; btn.disabled = false; }

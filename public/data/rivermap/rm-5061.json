@@ -1,0 +1,112 @@
+{
+  "id": "rm-5061",
+  "river": "Waldaist",
+  "section": "Untere (Schafflmühle - Hohensteg)",
+  "country": "Austria",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Schafflmühle",
+  "takeOut": "Hohensteg",
+  "start": [
+    48.3986,
+    14.6112
+  ],
+  "end": [
+    48.3215,
+    14.566
+  ],
+  "km": 12.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1811
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "155",
+    "good": "175",
+    "max": "200",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.55,
+        "gmin": 1.65,
+        "gmax": 1.85,
+        "max": 2
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "d592b872-a84e-37c5-9d1d-fe2365940581",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/d592b872-a84e-37c5-9d1d-fe2365940581"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=5061",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/d592b872-a84e-37c5-9d1d-fe2365940581.H"
+  },
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 12.3,
+    "matched": true
+  },
+  "page": "/rios/waldaist/untere-schafflmuhle-hohensteg-rm5061/",
+  "rivermap": {
+    "id": 5061,
+    "type": "section",
+    "spots": null,
+    "ban": false,
+    "indirect": false,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

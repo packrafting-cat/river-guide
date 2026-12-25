@@ -58,7 +58,7 @@
         "src": "Rivermap",
         "on": "q",
         "min": 12,
-        "gmin": 15,
+        "gmin": 13.5,
         "gmax": 15,
         "max": null
       }
@@ -73,6 +73,16 @@
         "label": "La Sémouse à Saint-Loup-sur-Semouse",
         "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 8 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "96cee258-54a7-32fe-aded-bb3a1857f34c",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/96cee258-54a7-32fe-aded-bb3a1857f34c"
       }
     ]
   },

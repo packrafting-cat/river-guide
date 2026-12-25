@@ -43,6 +43,7 @@
     .legend { display: flex; gap: 14px; font-size: 13px; color: #5b6b76; margin-top: 4px; }
     .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
     a { color: #0d6b92; }
+    .team { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin: 0 0 8px; } .team label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; cursor: pointer; } .team input { width: 20px; height: 20px; margin: 0; accent-color: #0d4f6c; }
     details summary { cursor: pointer; font-weight: 600; color: #0d4f6c; }
   </style>
 </head>
@@ -53,6 +54,7 @@
     <a href="/estadisticas/globales/">Estadísticas globales</a>
     <a href="/admin/estadisticas/calidad/">Calidad de datos</a>
     <select id="days" aria-label="Periodo">
+      <option value="0">Hoy</option>
       <option value="7">Últimos 7 días</option>
       <option value="30" selected>Últimos 30 días</option>
       <option value="90">Últimos 90 días</option>
@@ -65,10 +67,11 @@
     <p id="err" class="muted" role="alert"></p>
     <div id="panel" hidden>
       <div id="setup"></div>
+      <div class="team"><label><input type="checkbox" id="team" role="switch"> Incluir visitas del equipo</label><span class="muted" id="teamInfo" aria-live="polite"></span></div>
       <div class="kpis" id="kpis"></div>
-      <h2>Día a día</h2>
+      <div id="daily"><h2>Día a día</h2>
       <div class="box"><div id="chart"></div>
-        <div class="legend"><span><i style="background:#2378c8"></i>Visitas (Web Analytics)</span><span><i style="background:#e8862a"></i>Fichas de tramo abiertas</span></div></div>
+        <div class="legend"><span><i style="background:#2378c8"></i>Visitas (Web Analytics)</span><span><i style="background:#e8862a"></i>Fichas de tramo abiertas</span></div></div></div>
       <h2>De dónde vienen</h2>
       <div class="box" id="sources"></div>
       <div class="h2row"><h2>Tramos más vistos</h2><select id="only" aria-label="Filtrar por fuente"><option value="">Todas las fuentes</option><option value="redes">Redes y mensajería</option><option value="ia">IA</option><option value="buscador">Buscadores</option><option value="nuestras">Nuestras webs</option><option value="web">Otras webs</option><option value="directo">Directo</option></select></div>
@@ -95,11 +98,12 @@
           <p><b>Tramos más vistos</b> sale de un contador propio en la base de datos D1 (tabla <code>tramo_views</code>): solo guarda día, tramo, vía (mapa o ficha completa) y número de aperturas. Sin IP, sin cookies y sin identificador. Funciona sin configurar nada.</p>
           <p><b>De dónde vienen</b> sale de un contador propio (tablas <code>visit_sources</code> y <code>tramo_sources</code>). Mira la etiqueta del enlace, la página anterior y la app en la que se abre; guarda solo el nombre de la fuente. Límites: WhatsApp y muchas apps no dicen nada y salen como «Directo», y las respuestas con IA de Google cuentan como Google. Aquí no salen las veces que una IA lee la guía para responder, solo la gente que llega desde ella.</p>
           <p>Para no perder ninguna, añade la etiqueta al enlace que compartas: <code>?utm_source=instagram</code>, <code>?utm_source=whatsapp</code>… (o <code>&amp;utm_source=…</code> si ya lleva «?»).</p>
+          <p><b>Visitas del equipo.</b> Se cuentan aparte las de quien tiene la sesión de administración abierta y las de los navegadores marcados. Un navegador se marca solo al entrar en /admin/ y sigue marcado aunque la sesión caduque. Donde no inicias sesión, como dentro de Instagram, abre una vez <a href="/guia/?interno=1"><code>/guia/?interno=1</code></a>; con <code>?interno=0</code> se quita. No se guarda de quién es cada visita. En esos navegadores no se mide con Cloudflare: sus páginas las apunta un contador propio, sin el navegador. Lo anterior no se puede separar.</p>
           <p>Web Analytics cuenta solo navegadores reales que ejecutan JavaScript y puede muestrear con mucho tráfico; las cifras son orientativas.</p>
         </details>
       </div>
     </div>
   </main>
-  <script type="module" src="/admin/estadisticas/estadisticas.js?v=4"></script>
+  <script type="module" src="/admin/estadisticas/estadisticas.js?v=6"></script>
 </body>
 </html>

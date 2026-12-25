@@ -2,7 +2,7 @@
 // histórico de la fuente (Hub'Eau y USGS, las dos con caudales diarios de hace décadas).
 import { SOURCES } from './flow-sources.js';
 import { readPoints } from './flow-store.js';
-import { ebroDays } from './flow-ebro.js';
+import { savedDays } from './flow-ebro.js';
 
 const DAY = 864e5, MIN = 6e4;
 const UA = { accept: 'application/json', 'user-agent': 'TheRiverGuide/1.0 (+https://kayak-whitewater-river-guide.packrafting.cat; info@packrafting.cat)' };
@@ -39,6 +39,14 @@ async function getJson(url) {
   if (!r.ok && r.status !== 206) throw new Error(`HTTP ${r.status}`);
   return r.json();
 }
+/** Día del histórico guardado en la guía (SAIH Ebro y Júcar). */
+const saved = (src) => async (id, day, env) => {
+  const n = Number(day.replaceAll('-', '')), r = (await savedDays(env, src, id)).find((x) => x[0] === n);
+  if (!r) return null;
+  const part = (v, min, max) => (v == null ? null : { v: r3(v), min: r3(min ?? v), max: r3(max ?? v), mean: true });
+  const q = part(r[1], r[2], r[3]), h = part(r[4], r[5], r[6]);
+  return q || h ? { ...(q ? { q } : {}), ...(h ? { h } : {}) } : null;
+};
 const one = (v) => (v == null ? null : { q: { v: r3(v), min: r3(v), max: r3(v), mean: true } });
 /** Caudal medio de ese día publicado por la fuente. */
 const REMOTE = {
@@ -53,13 +61,9 @@ const REMOTE = {
     const v = num((j.features || []).find((x) => String(x.properties?.time).startsWith(day))?.properties?.value);
     return one(v == null || v < -999 ? null : v * 0.0283168);
   },
-  async 'saih-ebro'(id, day, env) {
-    const n = Number(day.replaceAll('-', '')), r = (await ebroDays(env, id)).find((x) => x[0] === n);
-    if (!r) return null;
-    const part = (v, min, max) => (v == null ? null : { v: r3(v), min: r3(min ?? v), max: r3(max ?? v), mean: true });
-    const q = part(r[1], r[2], r[3]), h = part(r[4], r[5], r[6]);
-    return q || h ? { ...(q ? { q } : {}), ...(h ? { h } : {}) } : null;
-  },
+  'saih-ebro': saved('saih-ebro'),
+  'saih-jucar': saved('saih-jucar'),
+  'saih-cantabrico': saved('saih-cantabrico'),
 };
 async function remote(src, id, day, t0, t1, at, env) {
   if (!Object.hasOwn(REMOTE, src)) return null;

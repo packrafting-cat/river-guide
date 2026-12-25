@@ -53,7 +53,29 @@
     "sheet": "Rutas",
     "row": 67
   },
-  "flow": null,
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": "https://saih.chj.es/aforos/2725/chart",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "station": {
+      "src": "saih-jucar",
+      "id": "2725",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "saih-jucar",
+        "id": "2725",
+        "api": true,
+        "name": "SAIH Júcar",
+        "url": "https://saih.chj.es/aforos/2725/chart",
+        "label": "Los Cantos (entrada de Arenós)"
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMDNPOpo7Rn2-t5KdnCOqUTO7AVRPrN-Xlv8zdqXNTPi7T95VZ2uQ3jy94ykCwmkbRDn8fgggjh_k01BmZT7Xw9IDM-OjDEWECXXVg43Du6th5WJ4Wi",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMDNPOpo7Rn2-t5KdnCOqUTO7AVRPrN-Xlv8zdqXNTPi7T95VZ2uQ3jy94ykCwmkbRDn8fgggjh_k01BmZT7Xw9IDM-OjDEWECXXVg43Du6th5WJ4Wi",

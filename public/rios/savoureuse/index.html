@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -101,7 +101,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/savoureuse/malvaux-giromagny-rm982/">Malvaux - Giromagny</a></td><td><a href="https://rivermap.org/hinweise.php?id=982" target="_blank" rel="noopener" title="Rivermap · Malvaux - Giromagny">↗</a></td></tr></tbody></table></div>
-        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://www.vigicrues.gouv.fr/station/U234502001" target="_blank" rel="noopener">La Savoureuse à Giromagny ↗</a><small>Hub&#39;Eau / Vigicrues (Francia) · con gráfica en la ficha · 0 tramo con medidor propio · 1 orientativo</small></li></ul>
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://graph.rivermap.org/calibration/a9970b64-30b1-4d55-adc3-a5806759a1fa" target="_blank" rel="noopener">a9970b64-30b1-4d55-adc3-a5806759a1fa ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 1 tramo con medidor propio</small></li><li><a href="https://www.vigicrues.gouv.fr/station/U234502001" target="_blank" rel="noopener">La Savoureuse à Giromagny ↗</a><small>Hub&#39;Eau / Vigicrues (Francia) · con gráfica en la ficha · 0 tramo con medidor propio · 1 orientativo</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -110,7 +110,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Savoureuse","map":[{"id":"rm-982","n":"Malvaux - Giromagny","p":"/rios/savoureuse/malvaux-giromagny-rm982/","g":"III","c":"#2378c8","s":[47.7777,6.8336],"e":[47.7387,6.8309],"t":true,"k":5.5}],"flow":[{"id":"rm-982","kind":"river","grade":"III","flow":{"gauge":null,"gaugeUrl":null,"min":"8","good":"11","max":"14","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":8,"gmin":11,"gmax":11,"max":14}],"references":[{"src":"hubeau","id":"U234502001","api":true,"name":"Hub'Eau / Vigicrues (Francia)","url":"https://www.vigicrues.gouv.fr/station/U234502001","label":"La Savoureuse à Giromagny","note":"Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.","direct":true}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=982"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Savoureuse","map":[{"id":"rm-982","n":"Malvaux - Giromagny","p":"/rios/savoureuse/malvaux-giromagny-rm982/","g":"III","c":"#2378c8","s":[47.7777,6.8336],"e":[47.7387,6.8309],"t":true,"k":5.5}],"flow":[{"id":"rm-982","kind":"river","grade":"III","flow":{"gauge":null,"gaugeUrl":null,"min":"8","good":"11","max":"14","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":8,"gmin":9.5,"gmax":12.5,"max":14}],"references":[{"src":"hubeau","id":"U234502001","api":true,"name":"Hub'Eau / Vigicrues (Francia)","url":"https://www.vigicrues.gouv.fr/station/U234502001","label":"La Savoureuse à Giromagny","note":"Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.","direct":true}],"stations":[{"src":"rivermap","id":"a9970b64-30b1-4d55-adc3-a5806759a1fa","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/a9970b64-30b1-4d55-adc3-a5806759a1fa"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=982"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -120,6 +120,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

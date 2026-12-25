@@ -15,13 +15,13 @@ export const ENGAGEMENT_LEVELS = {
 
 /**
  * eng = { v: 'E1', src: 'Eaux-Vives' }; links = links del tramo (eauxVivesSection / eauxVives).
- * lang: 'en' para enlazar la explicación en inglés; si no, la francesa (Eaux-Vives no la tiene en castellano).
+ * lang: 'en' y 'pl' para enlazar la explicación en inglés; si no, la francesa (Eaux-Vives no la tiene en castellano).
  */
 export function engagementHtml(eng, links = {}, lang = '') {
   const v = String(eng?.v || '').toUpperCase().match(/E[1-4]/)?.[0];
   if (!v) return '';
   const run = links?.eauxVivesSection || links?.eauxVives || '';
-  const scale = `https://www.eauxvives.org/${lang === 'en' ? 'en' : 'fr'}/rivieres/cotation`;
+  const scale = `https://www.eauxvives.org/${lang === 'en' || lang === 'pl' ? 'en' : 'fr'}/rivieres/cotation`;
   return ` <span class="eng eng-${v[1]}" tabindex="0">(<b>${v}</b>)<span class="eng-pop" role="tooltip">`
     + `<strong>Compromiso ${v}</strong>`
     + `<span>${esc(ENGAGEMENT_LEVELS[v])}</span>`

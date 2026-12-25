@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 0.4,
-        "gmin": 0.8,
-        "gmax": 0.8,
+        "gmin": 0.6,
+        "gmax": 1.15,
         "max": 1.5
       }
     ],
@@ -73,6 +73,16 @@
         "label": "La Corrèze à Saint-Yrieix-le-Déjalat [Pont de Lanour]",
         "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 1,4 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "b6d3592e-0f10-4a78-a9b6-48f5733bd4bd",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/b6d3592e-0f10-4a78-a9b6-48f5733bd4bd"
       }
     ]
   },

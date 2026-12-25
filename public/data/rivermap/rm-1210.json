@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 10,
-        "gmin": 18,
-        "gmax": 18,
+        "gmin": 14,
+        "gmax": 21.5,
         "max": 25
       }
     ],
@@ -73,6 +73,16 @@
         "label": "L'Allanche à Joursac [Pont du Vernet]",
         "note": "Estación oficial del mismo río que está en este mismo tramo. No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "b53b8af3-65cc-4265-946e-2ab2dade129e",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/b53b8af3-65cc-4265-946e-2ab2dade129e"
       }
     ]
   },

@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -101,7 +101,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/chisone/porte-porte-rm3264/">Porte - Porte</a></td><td><a href="https://rivermap.org/hinweise.php?id=3264" target="_blank" rel="noopener" title="Rivermap · Porte - Porte">↗</a></td></tr><tr><td><a href="/rios/chisone/chilometro-didattico-porte-san-martino-rm4940/">Chilometro didattico (Porte - San Martino)</a></td><td><a href="https://rivermap.org/hinweise.php?id=4940" target="_blank" rel="noopener" title="Rivermap · Chilometro didattico (Porte - San Martino)">↗</a></td></tr></tbody></table></div>
-        
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://graph.rivermap.org/calibration/5f229549-501c-4df3-880a-926dd87eed81" target="_blank" rel="noopener">5f229549-501c-4df3-880a-926dd87eed81 ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 2 tramos con medidor propio</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -110,7 +110,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Chisone","map":[{"id":"rm-3264","n":"Porte - Porte","p":"/rios/chisone/porte-porte-rm3264/","g":"III","c":"#2378c8","s":[44.8908,7.2569],"e":[44.8858,7.2719],"t":true,"k":1.3},{"id":"rm-4940","n":"Chilometro didattico (Porte - San Martino)","p":"/rios/chisone/chilometro-didattico-porte-san-martino-rm4940/","g":"II-III","c":"#2378c8","s":[44.8858,7.2719],"e":[44.8848,7.2849],"t":true,"k":1}],"flow":[{"id":"rm-3264","kind":"river","grade":"III","flow":{"gauge":null,"gaugeUrl":null,"min":"-20","good":null,"max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":-0.2,"gmin":null,"gmax":null,"max":null}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=3264"}},{"id":"rm-4940","kind":"river","grade":"II-III","flow":{"gauge":null,"gaugeUrl":null,"min":"-30","good":"-10","max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":-0.3,"gmin":-0.1,"gmax":-0.1,"max":null}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=4940"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Chisone","map":[{"id":"rm-3264","n":"Porte - Porte","p":"/rios/chisone/porte-porte-rm3264/","g":"III","c":"#2378c8","s":[44.8908,7.2569],"e":[44.8858,7.2719],"t":true,"k":1.3},{"id":"rm-4940","n":"Chilometro didattico (Porte - San Martino)","p":"/rios/chisone/chilometro-didattico-porte-san-martino-rm4940/","g":"II-III","c":"#2378c8","s":[44.8858,7.2719],"e":[44.8848,7.2849],"t":true,"k":1}],"flow":[{"id":"rm-3264","kind":"river","grade":"III","flow":{"gauge":null,"gaugeUrl":null,"min":"-20","good":null,"max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":-0.2,"gmin":null,"gmax":null,"max":null}],"stations":[{"src":"rivermap","id":"5f229549-501c-4df3-880a-926dd87eed81","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/5f229549-501c-4df3-880a-926dd87eed81"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=3264"}},{"id":"rm-4940","kind":"river","grade":"II-III","flow":{"gauge":null,"gaugeUrl":null,"min":"-30","good":"-10","max":null,"units":"cm","ranges":[{"src":"Rivermap","on":"h","min":-0.3,"gmin":-0.2,"gmax":0.3,"max":null}],"stations":[{"src":"rivermap","id":"5f229549-501c-4df3-880a-926dd87eed81","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/5f229549-501c-4df3-880a-926dd87eed81"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=4940"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -120,6 +120,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

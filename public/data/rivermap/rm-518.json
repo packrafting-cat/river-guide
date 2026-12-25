@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 0.4,
-        "gmin": 0.65,
-        "gmax": 0.65,
+        "gmin": 0.525,
+        "gmax": 0.775,
         "max": 0.9
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Mariathal",
         "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
         "direct": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "e095f4d0-e074-5092-856c-3cd9d6e79113",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/e095f4d0-e074-5092-856c-3cd9d6e79113"
       }
     ]
   },

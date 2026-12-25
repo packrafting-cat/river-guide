@@ -35,3 +35,4 @@ jobs:
           probe voda-hr          https://hidro.voda.hr/
           probe riverlevels-uk   https://riverlevels.uk/
           probe bafu-ch          https://www.hydrodaten.admin.ch/
+          probe gota-ministerio  https://observatorioagua.miteco.es/hidrologia/  # falla en GitHub: su servidor no manda el certificado intermedio (Cloudflare sí entra)

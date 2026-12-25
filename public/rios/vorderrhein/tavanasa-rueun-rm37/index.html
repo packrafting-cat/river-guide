@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Guía","item":"https://kayak-whitewater-river-guide.packrafting.cat/guia/"},{"@type":"ListItem","position":2,"name":"Suiza","item":"https://kayak-whitewater-river-guide.packrafting.cat/paises/suiza/"},{"@type":"ListItem","position":3,"name":"Vorderrhein","item":"https://kayak-whitewater-river-guide.packrafting.cat/rios/vorderrhein/"},{"@type":"ListItem","position":4,"name":"Tavanasa - Rueun","item":"https://kayak-whitewater-river-guide.packrafting.cat/rios/vorderrhein/tavanasa-rueun-rm37/"}]}</script>
 </head>
@@ -67,7 +67,7 @@
       <nav class="tr-crumbs" aria-label="Migas de pan"><a href="/guia/">Guía</a><span>›</span><a href="/paises/suiza/">Suiza</a><span>›</span><a href="/rios/vorderrhein/">Vorderrhein</a><span>›</span><b>Tavanasa - Rueun</b></nav>
       <header class="tr-head">
         <div>
-          <h1>Vorderrhein <span>· Tavanasa - Rueun</span> <small class="route-kind">Río</small></h1>
+          <h1><a class="tr-river" href="/rios/vorderrhein/">Vorderrhein</a> <span class="tr-name">Tavanasa - Rueun</span> <small class="route-kind">Río</small></h1>
           <p class="tr-place"><a href="/paises/suiza/" title="Rutas de packraft y kayak en Suiza">Suiza</a></p>
         </div>
         <div class="tr-actions">
@@ -77,9 +77,10 @@
           <a class="btn" href="#compartir">Compartir</a>
         </div>
         <div data-flow-status></div>
+        <dl class="tr-key"><div><dt>Dificultad</dt><dd><span class="grade gr-3">II-III</span></dd></div><div><dt>Distancia</dt><dd><span data-km="7.4">7,4 km</span></dd></div><div><dt>Duración</dt><dd>≈ 1,5–2 h <small class="est" title="Estimación automática del tiempo en el agua (sin lanzadera) a partir de distancia y dificultad. Depende mucho del caudal y del grupo.">estimada</small></dd></div></dl>
+        <div id="cm-bar-slot"></div>
       </header>
       
-      <div id="cm-bar-slot"></div>
       
       <p class="rm-note"><a class="rm-tag" href="https://rivermap.org/hinweise.php?id=37" target="_blank" rel="noopener"><img class="rm-ico" src="/img/fuentes/rivermap.png" alt="" width="14" height="14"> <span>Tramo de RiverMap</span> ↗</a></p><p class="note">El medidor de referencia de RiverMap es indirecto: está lejos del tramo o en otro río.</p>
       <p class="warn nr-warn">🧭 <b>Tramo de guía, aún no lo hemos bajado.</b> Los datos vienen de otras fuentes y no los hemos comprobado en el río: tómalos como orientativos.</p>
@@ -88,7 +89,7 @@
       <div class="tr-grid">
         <div class="tr-main">
           <section id="informacion" class="tr-block">
-            <dl class="facts tr-facts"><div><dt>Dificultad</dt><dd><span class="grade gr-3">II-III</span></dd></div><div><dt>Distancia</dt><dd><span data-km="7.4">7,4 km</span></dd></div><div><dt>Duración</dt><dd>≈ 1,5–2 h <small class="est" title="Estimación automática del tiempo en el agua (sin lanzadera) a partir de distancia y dificultad. Depende mucho del caudal y del grupo.">estimada</small></dd></div><div><dt>Descensos</dt><dd><a href="#descensos">0</a></dd></div></dl>
+            <dl class="facts tr-facts"><div><dt>Descensos</dt><dd><a href="#descensos">0</a></dd></div></dl>
             
           </section>
           <section id="puntos" class="tr-block"><h2>Rápidos, peligros y waypoints</h2>
@@ -165,7 +166,7 @@
           <div class="tr-community"><div id="cm-slot"></div><div id="cm-support-slot"></div></div>
           
           
-          <section id="creditos" class="tr-block tr-credits"><h2>Fuentes y créditos</h2><ul><li><b>Datos del tramo:</b> <a href="https://rivermap.org/hinweise.php?id=37" target="_blank" rel="noopener">RiverMap</a>, con datos de Riverzone y Jonathan Riddell, con licencia <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a> · extracto del 2026-12-21. <a href="/data/rivermap.json">Nuestro fichero derivado</a>, con la misma licencia.</li><li><b>Trazado:</b> cauce de <a href="/fuentes/#openstreetmap">OpenStreetMap</a> <small>(ODbL)</small> © colaboradores de OpenStreetMap.</li><li><b>Información enlazada:</b> <a href="/fuentes/#rivermap">Rivermap</a>. Solo enlazamos: el contenido es de cada fuente.</li><li><b>Rangos de caudal:</b> RiverMap.</li><li><b>Meteo:</b> <a href="/fuentes/#open-meteo">Open-Meteo</a> <small>(CC BY 4.0)</small> y <a href="/fuentes/#windy">Windy</a>. <b>Perfil:</b> altitudes del GPS o de Open-Meteo (Copernicus DEM).</li><li><b>Mapas:</b> © colaboradores de OpenStreetMap (ODbL), OpenTopoMap (CC BY-SA) e imágenes de Esri.</li></ul><p class="note">Todas las fuentes que usa la guía, con sus licencias: <a href="/fuentes/">/fuentes/</a>.</p></section>
+          <section id="creditos" class="tr-block tr-credits"><h2>Fuentes y créditos</h2><ul><li><b>Datos del tramo:</b> <a href="https://rivermap.org/hinweise.php?id=37" target="_blank" rel="noopener">RiverMap</a>, con datos de Riverzone y Jonathan Riddell, con licencia <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a> · extracto del 2026-12-21. <a href="/data/rivermap.json">Nuestro fichero derivado</a>, con la misma licencia.</li><li><b>Trazado:</b> cauce de <a href="/fuentes/#openstreetmap">OpenStreetMap</a> <small>(ODbL)</small> © colaboradores de OpenStreetMap.</li><li><b>Información enlazada:</b> <a href="/fuentes/#rivermap">Rivermap</a>. Solo enlazamos: el contenido es de cada fuente.</li><li><b>Caudal:</b> <a href="https://graph.rivermap.org/calibration/a49789f9-5d04-5f2e-8521-53b5d4c3cbf7" target="_blank" rel="noopener">Medidor de RiverMap</a>. Valores en tiempo real sin validar.</li><li><b>Rangos de caudal:</b> RiverMap.</li><li><b>Meteo:</b> <a href="/fuentes/#open-meteo">Open-Meteo</a> <small>(CC BY 4.0)</small> y <a href="/fuentes/#windy">Windy</a>. <b>Perfil:</b> altitudes del GPS o de Open-Meteo (Copernicus DEM).</li><li><b>Mapas:</b> © colaboradores de OpenStreetMap (ODbL), OpenTopoMap (CC BY-SA) e imágenes de Esri.</li></ul><p class="note">Todas las fuentes que usa la guía, con sus licencias: <a href="/fuentes/">/fuentes/</a>.</p></section>
       </div>
 
 
@@ -175,7 +176,7 @@
       <p class="disclaimer">Datos de RiverMap, que Packrafting.cat no ha comprobado en el río. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="tramo-data">{"id":"rm-37","start":[46.755,9.0608],"end":[46.7741,9.147],"track":true,"loop":false,"kind":"river","flatwater":false,"gmin":2,"gmax":3,"grade":"II-III","profileRef":null,"color":"#2378c8","flow":{"min":"40","good":"70","max":"130","units":"m³/s","gauge":null,"gaugeUrl":null,"stations":null,"station":null,"ranges":[{"src":"Rivermap","on":"q","min":40,"gmin":70,"gmax":70,"max":130}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=37"},"image":null,"imageFull":null,"imageAlt":"Vorderrhein · Tavanasa - Rueun","imageCaption":null,"gallery":null,"albums":null,"highlights":null,"blog":null,"draft":false,"blogState":null,"river":"Vorderrhein","section":"Tavanasa - Rueun","title":"Vorderrhein · Tavanasa - Rueun","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/vorderrhein/tavanasa-rueun-rm37/","km":7.4,"split":null,"points":[],"variants":[]}</script>
+  <script type="application/json" id="tramo-data">{"id":"rm-37","start":[46.755,9.0608],"end":[46.7741,9.147],"track":true,"loop":false,"kind":"river","flatwater":false,"gmin":2,"gmax":3,"grade":"II-III","profileRef":null,"color":"#2378c8","flow":{"min":"40","good":"70","max":"130","units":"m³/s","gauge":null,"gaugeUrl":null,"stations":[{"src":"rivermap","id":"a49789f9-5d04-5f2e-8521-53b5d4c3cbf7","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/a49789f9-5d04-5f2e-8521-53b5d4c3cbf7"}],"station":null,"ranges":[{"src":"Rivermap","on":"q","min":40,"gmin":55,"gmax":100,"max":130}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=37"},"image":null,"imageFull":null,"imageAlt":"Vorderrhein · Tavanasa - Rueun","imageCaption":null,"gallery":null,"albums":null,"highlights":null,"blog":null,"draft":false,"blogState":null,"river":"Vorderrhein","section":"Tavanasa - Rueun","title":"Vorderrhein · Tavanasa - Rueun","url":"https://kayak-whitewater-river-guide.packrafting.cat/rios/vorderrhein/tavanasa-rueun-rm37/","km":7.4,"split":null,"points":[],"variants":[]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -185,6 +186,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>
@@ -212,7 +214,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/tramo.js?v=37"></script>
+  <script type="module" src="/js/tramo.js?v=40"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=3"></script>
 </body>

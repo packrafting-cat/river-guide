@@ -3,6 +3,7 @@
 // - Textos: descripción, «rápidos y peligros», pie y texto alternativo de la foto de cada tramo
 //   (public/data/sections/*.json) y nombre y descripción de las expediciones (public/data/expediciones.json).
 // - Las traducciones a mano (i18n/content-src.json + i18n/content/*.mjs) mandan: esos textos no se envían.
+// - El polaco a mano está en i18n/pl/hoja.json, por texto en castellano: lo que hay ahí tampoco se envía.
 // - Caché en data-cache/translations.json, por huella del texto en castellano: cada texto se traduce una
 //   sola vez. En una sincronización normal no se envía nada. Si cambia el texto, cambia la huella y se
 //   vuelve a traducir solo ese.
@@ -17,7 +18,7 @@ import { pathToFileURL } from 'node:url';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const CACHE = path.join(root, 'data-cache/translations.json');
-const LANGS = { en: 'EN-GB', ca: 'CA', fr: 'FR', it: 'IT' };
+const LANGS = { en: 'EN-GB', ca: 'CA', fr: 'FR', it: 'IT', pl: 'PL' };
 const MAX_CHARS = Number(process.env.TRANSLATE_MAX_CHARS || 60000); // por ejecución (texto en castellano)
 const DRY = process.argv.includes('--dry');
 const KEY = process.env.DEEPL_API_KEY || '';
@@ -39,14 +40,15 @@ async function texts() {
   return out;
 }
 
-/** Textos con traducción hecha a mano (completa en los 4 idiomas). */
+/** Textos con traducción hecha a mano: idioma → textos. */
 async function manual() {
   const src = await readJson(path.join(root, 'i18n/content-src.json'), {});
-  const done = new Set();
+  const done = Object.fromEntries(Object.keys(LANGS).map((l) => [l, new Set()]));
   for (const f of (await readdir(path.join(root, 'i18n/content'))).filter((x) => x.endsWith('.mjs'))) {
     const m = (await import(pathToFileURL(path.join(root, 'i18n/content', f)).href)).default;
-    for (const [id, tr] of Object.entries(m)) if (src[id] && tr.filter(Boolean).length === 4) done.add(norm(src[id]));
+    for (const [id, tr] of Object.entries(m)) if (src[id]) ['en', 'ca', 'fr', 'it'].forEach((l, i) => { if (tr[i]) done[l].add(norm(src[id])); });
   }
+  for (const [es, pl] of Object.entries(await readJson(path.join(root, 'i18n/pl/hoja.json'), {}))) if (pl) done.pl.add(norm(es));
   return done;
 }
 
@@ -66,8 +68,9 @@ async function main() {
   const cache = await readJson(CACHE, {});
   const all = await texts();
   const hand = await manual();
-  const wanted = [...all].filter((t) => !hand.has(t));
-  const missing = wanted.filter((t) => !cache[hash(t)] || Object.keys(LANGS).some((l) => !cache[hash(t)][l]));
+  const need = (t) => Object.keys(LANGS).filter((l) => !hand[l].has(t)); // idiomas que no están a mano
+  const wanted = [...all].filter((t) => need(t).length);
+  const missing = wanted.filter((t) => need(t).some((l) => !cache[hash(t)]?.[l]));
   console.log(`Textos: ${all.size} · a mano: ${all.size - wanted.length} · automáticos en caché: ${wanted.length - missing.length} · por traducir: ${missing.length}`);
 
   // Se quitan de la caché los textos que ya no existen o que ya tienen traducción a mano.
@@ -81,17 +84,21 @@ async function main() {
   if (batch.length < missing.length) console.log(`Límite de ${MAX_CHARS} caracteres: se traducen ${batch.length} ahora y el resto en la próxima ejecución.`);
 
   if (batch.length && !KEY) { console.log('Sin DEEPL_API_KEY: no se traduce nada (los textos siguen en castellano).'); batch = []; }
-  if (batch.length && DRY) { console.log(`--dry: se enviarían ${batch.length} textos (${chars} caracteres × 4 idiomas).`); batch = []; }
+  if (batch.length && DRY) { console.log(`--dry: se enviarían ${batch.length} textos (${chars} caracteres por idioma).`); batch = []; }
 
   let done = 0;
   try {
     for (let i = 0; i < batch.length; i += 40) {
       const part = batch.slice(i, i + 40);
       const res = {};
-      for (const [l, target] of Object.entries(LANGS)) res[l] = await deepl(part, target);
-      part.forEach((t, j) => {
-        cache[hash(t)] = { es: t, ...Object.fromEntries(Object.keys(LANGS).map((l) => [l, res[l][j]])), at: new Date().toISOString().slice(0, 10) };
-      });
+      for (const [l, target] of Object.entries(LANGS)) {
+        const list = part.filter((t) => need(t).includes(l) && !cache[hash(t)]?.[l]); // solo lo que falta en ese idioma
+        if (list.length) { const out = await deepl(list, target); res[l] = new Map(list.map((t, j) => [t, out[j]])); }
+      }
+      for (const t of part) {
+        const now = Object.fromEntries(Object.entries(res).filter(([, m]) => m.has(t)).map(([l, m]) => [l, m.get(t)]));
+        cache[hash(t)] = { ...cache[hash(t)], es: t, ...now, at: new Date().toISOString().slice(0, 10) };
+      }
       done += part.length;
     }
   } catch (e) {

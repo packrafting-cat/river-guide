@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=23">
-  <link rel="stylesheet" href="/css/flow.css?v=4">
+  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/flow.css?v=7">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -101,7 +101,7 @@
         
         <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
           <tbody><tr><td><a href="/rios/subersach/wasserholzer-sibratsgfall-lingenau-rm171/">Wasserhölzer (Sibratsgfäll - Lingenau)</a></td><td><a href="https://rivermap.org/hinweise.php?id=171" target="_blank" rel="noopener" title="Rivermap · Wasserhölzer (Sibratsgfäll - Lingenau)">↗</a></td></tr></tbody></table></div>
-        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://ehyd.gv.at" target="_blank" rel="noopener">Schönenbach (Hengstig) ↗</a><small>ehyd.gv.at (Austria) · con gráfica en la ficha · 0 tramo con medidor propio · 1 orientativo</small></li></ul>
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://graph.rivermap.org/calibration/69d73235-1eaa-5b63-9f93-b5a527721d6e" target="_blank" rel="noopener">69d73235-1eaa-5b63-9f93-b5a527721d6e ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 1 tramo con medidor propio</small></li><li><a href="https://ehyd.gv.at" target="_blank" rel="noopener">Schönenbach (Hengstig) ↗</a><small>ehyd.gv.at (Austria) · con gráfica en la ficha · 0 tramo con medidor propio · 1 orientativo</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -110,7 +110,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Subersach","map":[{"id":"rm-171","n":"Wasserhölzer (Sibratsgfäll - Lingenau)","p":"/rios/subersach/wasserholzer-sibratsgfall-lingenau-rm171/","g":"IV","c":"#e0671f","s":[47.4187,10.0411],"e":[47.4462,9.9284],"t":true,"k":11.2}],"flow":[{"id":"rm-171","kind":"river","grade":"IV","flow":{"gauge":null,"gaugeUrl":null,"min":"7","good":"11","max":"15","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":7,"gmin":11,"gmax":11,"max":15}],"references":[{"src":"ehyd","id":"200287","api":true,"name":"ehyd.gv.at (Austria)","url":"https://ehyd.gv.at","label":"Schönenbach (Hengstig)","note":"Estación oficial del mismo río que está cerca del tramo (a unos 3,6 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.","unconfirmed":true}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=171"}}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Subersach","map":[{"id":"rm-171","n":"Wasserhölzer (Sibratsgfäll - Lingenau)","p":"/rios/subersach/wasserholzer-sibratsgfall-lingenau-rm171/","g":"IV","c":"#e0671f","s":[47.4187,10.0411],"e":[47.4462,9.9284],"t":true,"k":11.2}],"flow":[{"id":"rm-171","kind":"river","grade":"IV","flow":{"gauge":null,"gaugeUrl":null,"min":"7","good":"11","max":"15","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":7,"gmin":9,"gmax":13,"max":15}],"references":[{"src":"ehyd","id":"200287","api":true,"name":"ehyd.gv.at (Austria)","url":"https://ehyd.gv.at","label":"Schönenbach (Hengstig)","note":"Estación oficial del mismo río que está cerca del tramo (a unos 3,6 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.","unconfirmed":true}],"stations":[{"src":"rivermap","id":"69d73235-1eaa-5b63-9f93-b5a527721d6e","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/69d73235-1eaa-5b63-9f93-b5a527721d6e"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=171"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -120,6 +120,7 @@
       </div>
       <nav aria-label="Packrafting.cat">
         <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
         <a href="/material/">Material</a>
         <a href="/eventos/">Eventos</a>
         <a href="/colaboradores/">Colaboradores</a>

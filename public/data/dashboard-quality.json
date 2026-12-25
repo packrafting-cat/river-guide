@@ -11,7 +11,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": false
     },
     "siurana-panta-de-siurana": {
@@ -323,7 +323,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "ter-parc-aigues-braves-la-pilastra-slalom-saltter": {
@@ -401,7 +401,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "esera-despues-piramides-perrarua": {
@@ -414,7 +414,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "noguera-pallaresa-baro-collegats": {
@@ -610,7 +610,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "aar-thun-berna": {
       "gps": true,
@@ -622,7 +622,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "giffre-gorges-tines-sixt-fer-a-cheval-samoens": {
@@ -727,7 +727,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "fontauliere-ardeche-todo-ruta-domingo": {
       "gps": true,
@@ -791,7 +791,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": false
     },
     "mijares-invernalia": {
@@ -856,7 +856,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "segre-aiguabarreig-cinca-segre-a-mequinensa": {
@@ -987,7 +987,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "soca-t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom": {
       "gps": true,
@@ -1012,7 +1012,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "ara-torla-broto": {
@@ -1025,7 +1025,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "ara-broto-fiscal": {
@@ -1038,7 +1038,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "esera-campo-base-rafting-esera": {
@@ -1051,7 +1051,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "sava-kranjska-gora-dovje": {
@@ -1428,7 +1428,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": false
     },
     "noguera-pallaresa-sort-collegats": {
@@ -1441,7 +1441,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "noguera-pallaresa-llavorsi-collegats": {
@@ -1454,7 +1454,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "cabriel-salto-presa-despues-embalse-contreras-a-aldea-de-los-carceles": {
@@ -1494,7 +1494,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "herault-tramo-superior-de-ganges-hasta-st-etienne-de-issenssac": {
       "gps": true,
@@ -1532,7 +1532,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "nive-irrobi-st-jean-pied-de-port-a-puente-de-noblia": {
@@ -1584,7 +1584,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "najerilla-salto-de-la-manta-central-electrica-de-anguiano": {
@@ -1597,8 +1597,8 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
-      "ranges": false
+      "gauge": true,
+      "ranges": true
     },
     "sil-sobradelo-o-barco-de-valdeorras": {
       "gps": true,
@@ -1792,7 +1792,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "drac-blanc-tramo-clasico": {
@@ -1819,7 +1819,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "drac-clasico-mekong-camping-rives-du-drac-a-pont-guinguette": {
       "gps": true,
@@ -2104,7 +2104,7 @@
       "duration": true,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": false
     },
     "bergantes-forcall-frontera-castello-teruel": {
@@ -2365,7 +2365,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "ulla-mitico": {
       "gps": true,
@@ -2430,7 +2430,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "gallego-integral-entrada-en-el-rapido-de-la-tirolina-puente-metalico-santa-eulal": {
       "gps": true,
@@ -2546,7 +2546,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "sermenza-canon-del-sermenza-a-rapido-de-balmuccia": {
@@ -2559,7 +2559,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "egua-ferrate-a-salto-del-cilindro": {
@@ -2572,7 +2572,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "sorba-y-ronda-tramo-corto-alrededor-del-pueblo-de-rassa": {
@@ -2585,7 +2585,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": false
     },
     "sesia-alpine-sprint": {
@@ -2624,7 +2624,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "ayasse-pontboset-frontiere": {
@@ -2637,7 +2637,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "dora-baltea-t1-courmayeur-ponte-di-legno-clase-v": {
@@ -2650,7 +2650,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "dora-baltea-t2-ponte-di-legno-champex-clase-iv-v": {
@@ -2663,7 +2663,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "dora-baltea-t3-champex-pre-saint-didier-clase-iv": {
@@ -2676,7 +2676,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": false
     },
     "dora-baltea-t4-pre-saint-didier-morgex-clase-iii-iv": {
@@ -2689,8 +2689,8 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
-      "ranges": false
+      "gauge": true,
+      "ranges": true
     },
     "dora-baltea-t5-morgex-le-champs-clase-iv": {
       "gps": false,
@@ -2702,8 +2702,8 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
-      "ranges": false
+      "gauge": true,
+      "ranges": true
     },
     "dora-baltea-t6-inferno-canyon-runaz-leverogne-clase-iv-v": {
       "gps": false,
@@ -2715,7 +2715,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "dora-baltea-t7-leverogne-chavonne-clase-iii-iv-iv": {
@@ -2728,7 +2728,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "ubaye-tramo-clasico-de-le-martinet-le-lauzet": {
@@ -2793,7 +2793,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "saalach-integral-con-porteo-de-la-devil-s-gorge-de-euring-a-schneizlreuth": {
@@ -2830,10 +2830,10 @@
       "image": true,
       "gallery": true,
       "duration": false,
-      "grade": false,
+      "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "mreznica-lower-mrzenica": {
       "gps": true,
@@ -3417,7 +3417,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "serchio-t2-campia-borgo-a-mozzano": {
@@ -3612,7 +3612,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "gallego-campo-eslalom-murillo": {
@@ -3664,8 +3664,8 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
-      "ranges": false
+      "gauge": true,
+      "ranges": true
     },
     "cinqueta-t2-el-clasico": {
       "gps": false,
@@ -4197,7 +4197,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": false
     },
     "gandara-tramo-1": {
@@ -4276,7 +4276,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "ebro-hoces-del-alto-ebro-y-rudron": {
       "gps": false,
@@ -4288,8 +4288,8 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
-      "ranges": false
+      "gauge": true,
+      "ranges": true
     },
     "ebro-desfiladero-de-los-hocinos": {
       "gps": false,
@@ -4418,7 +4418,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": false
     },
     "cares-t2-bajo-cares": {
@@ -4431,7 +4431,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": false
     },
     "cares-t3-cares-hasta-el-mar": {
@@ -4444,7 +4444,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": false
     },
     "sor-t0-rego-de-santar": {
@@ -4523,7 +4523,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "cabe-t2-bajo-cabe": {
       "gps": true,
@@ -4536,7 +4536,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "sil-canon-de-sobradelo-en-el-rio-sil": {
       "gps": true,
@@ -4665,7 +4665,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "ara-t1-los-navarros": {
@@ -4678,7 +4678,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "ara-paso-de-la-chicane": {
@@ -4691,7 +4691,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "ara-t2-broto-a-fiscal": {
@@ -5043,7 +5043,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "ebro-primaveral-del-ebre-2026-kayak-espada-millars": {
       "gps": false,
@@ -5459,7 +5459,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "ousse-campo-eslalom-de-pau": {
       "gps": false,
@@ -5848,7 +5848,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": false
     },
     "aude-t1-escouloubre-usson": {
@@ -6017,7 +6017,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "dochart-falls-of-dochart": {
@@ -6030,7 +6030,7 @@
       "duration": false,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "tay-edradinate-to-grandtully": {
@@ -7122,7 +7122,7 @@
       "duration": true,
       "grade": true,
       "source": true,
-      "gauge": false,
+      "gauge": true,
       "ranges": true
     },
     "esera-congosto-de-ventamillo": {
@@ -7396,7 +7396,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "tormes-el-barco-de-avila-puente-congosto": {
       "gps": false,
@@ -7472,9 +7472,9 @@
       "gallery": false,
       "duration": false,
       "grade": true,
-      "source": false,
-      "gauge": false,
-      "ranges": false
+      "source": true,
+      "gauge": true,
+      "ranges": true
     },
     "gave-de-pau-lourdes-pte-des-grottes-saoux": {
       "gps": false,
@@ -7617,7 +7617,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "kura-mtkvari-vardzia-khertvisi": {
       "gps": false,
@@ -9814,7 +9814,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     }
   }
 }

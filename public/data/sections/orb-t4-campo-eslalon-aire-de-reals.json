@@ -109,6 +109,14 @@
         "name": "Hub'Eau / Vigicrues (Francia)",
         "url": "https://www.vigicrues.gouv.fr/station/Y255001002",
         "label": "Vieussan"
+      },
+      {
+        "src": "rivermap",
+        "id": "908eb32d-25a3-34ca-ac33-e16df3d1d65b",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/908eb32d-25a3-34ca-ac33-e16df3d1d65b"
       }
     ]
   },

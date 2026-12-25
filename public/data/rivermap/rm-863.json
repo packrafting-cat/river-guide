@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 0.75,
-        "gmin": 0.9,
-        "gmax": 0.9,
+        "gmin": 0.825,
+        "gmax": 1.1,
         "max": null
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Le Prunelli à Cauro - Pont de l'Auberge",
         "note": "Estación oficial del mismo río que parece estar aguas abajo (a unos 3,3 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "925f165f-ea3f-3aa1-9f6f-379512789e8f",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/925f165f-ea3f-3aa1-9f6f-379512789e8f"
       }
     ]
   },

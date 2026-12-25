@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 1.35,
-        "gmin": 1.6,
-        "gmax": 1.6,
+        "gmin": 1.475,
+        "gmax": 1.9,
         "max": 2.2
       }
     ],
@@ -73,6 +73,16 @@
         "label": "La Corrèze à Corrèze",
         "note": "Estación oficial del mismo río que parece estar aguas arriba (a unos 1 km en línea recta). No se ha confirmado que sea la que usa RiverMap: puede haber presas, centrales o afluentes entre medias.",
         "unconfirmed": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "2c9400bf-8691-41dd-b6c0-27b740a84d95",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/2c9400bf-8691-41dd-b6c0-27b740a84d95"
       }
     ]
   },

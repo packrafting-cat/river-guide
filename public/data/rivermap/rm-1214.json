@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 6,
-        "gmin": 12,
-        "gmax": 12,
+        "gmin": 9,
+        "gmax": 15,
         "max": 18
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Le Chapeauroux à Saint-Bonnet-de-Montauroux",
         "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
         "direct": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "c6018333-4bc0-4af3-b23f-fad34a396e23",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/c6018333-4bc0-4af3-b23f-fad34a396e23"
       }
     ]
   },

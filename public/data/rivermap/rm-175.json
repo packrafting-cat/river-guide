@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 12,
-        "gmin": 30,
-        "gmax": 30,
+        "gmin": 21,
+        "gmax": 40,
         "max": 50
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Bozenau",
         "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
         "direct": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "7478ed2a-0b47-5de8-ad68-d04beebc8873",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/7478ed2a-0b47-5de8-ad68-d04beebc8873"
       }
     ]
   },

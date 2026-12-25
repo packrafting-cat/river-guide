@@ -21,6 +21,18 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 86, p. 193",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -50,12 +62,22 @@
     "row": 480
   },
   "flow": {
-    "gauge": "A026 Ebro Arroyo",
+    "gauge": "A026 Ebro Arroyo: desde 15 m³/s; ideal, 30–50 (Al sur del Pirineo, 2013)",
     "gaugeUrl": "https://www.saihebro.com/tiempo-real/estacion-aforos-A026-ebro-arroyo",
-    "min": null,
+    "min": "15",
     "good": null,
     "max": null,
     "units": null,
+    "ranges": [
+      {
+        "src": "Al sur del Pirineo",
+        "on": "q",
+        "min": 15,
+        "gmin": 30,
+        "gmax": 50,
+        "max": null
+      }
+    ],
     "station": {
       "src": "saih-ebro",
       "id": "A026",
@@ -68,7 +90,7 @@
         "api": false,
         "name": "SAIH Ebro",
         "url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A026-ebro-arroyo",
-        "label": "A026 Ebro Arroyo"
+        "label": "A026 Ebro Arroyo: desde 15 m³/s; ideal, 30–50 (Al sur del Pirineo, 2013)"
       }
     ]
   },

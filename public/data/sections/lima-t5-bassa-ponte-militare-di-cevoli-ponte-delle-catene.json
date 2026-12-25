@@ -95,6 +95,14 @@
         "name": "Adafruit IO (medidor particular)",
         "url": "https://io.adafruit.com/sebi1967/dashboards/idrometro-lima",
         "label": "Casabasciana"
+      },
+      {
+        "src": "rivermap",
+        "id": "02ad9144-c4b7-4c5e-8c51-6d90326ac30f",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/02ad9144-c4b7-4c5e-8c51-6d90326ac30f"
       }
     ],
     "references": [

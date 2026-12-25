@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 6,
-        "gmin": 10,
-        "gmax": 10,
+        "gmin": 8,
+        "gmax": 12.5,
         "max": 15
       }
     ],
@@ -73,6 +73,16 @@
         "label": "L'Aix à Saint-Germain-Laval",
         "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
         "direct": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "a461da86-9fed-4959-8ac0-a45e5188647c",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/a461da86-9fed-4959-8ac0-a45e5188647c"
       }
     ]
   },

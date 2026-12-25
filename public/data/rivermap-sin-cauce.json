@@ -174,5 +174,21 @@
    -1.1434
   ],
   "why": "el cauce no lleva el nombre de ese río en OpenStreetMap"
+ },
+ {
+  "id": "rm-4842",
+  "rm": 4842,
+  "r": "Inver",
+  "s": "Tramo sin nombre",
+  "c": "Reino Unido",
+  "p": [
+   58.1647,
+   -5.2065
+  ],
+  "e": [
+   58.1557,
+   -5.2366
+  ],
+  "why": "el embarque está a 0.5 km del río"
  }
 ]

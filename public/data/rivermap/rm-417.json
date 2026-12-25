@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "h",
         "min": 0.7,
-        "gmin": 1,
-        "gmax": 1,
+        "gmin": 0.85,
+        "gmax": 1.2,
         "max": 1.4
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Le Loup à Roquefort-les-Pins [Pont RD 6]",
         "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
         "direct": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "0f241190-f682-4c2e-b327-e353a3025c02",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/0f241190-f682-4c2e-b327-e353a3025c02"
       }
     ]
   },

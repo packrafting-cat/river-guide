@@ -58,8 +58,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 15,
-        "gmin": 30,
-        "gmax": 30,
+        "gmin": 22.5,
+        "gmax": 37.5,
         "max": 45
       }
     ],
@@ -73,6 +73,16 @@
         "label": "Au",
         "note": "Estación oficial situada en este tramo. No valoramos el nivel porque los rangos de RiverMap podrían ser de otra estación.",
         "direct": true
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "fea1a89f-d99d-5d2f-bd7c-b2dc11d82570",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/fea1a89f-d99d-5d2f-bd7c-b2dc11d82570"
       }
     ]
   },
