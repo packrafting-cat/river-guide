@@ -59,6 +59,17 @@ jobs:
           token_format: access_token
           access_token_scopes: https://www.googleapis.com/auth/spreadsheets.readonly,https://www.googleapis.com/auth/drive.metadata.readonly
 
+      # Altas privadas: solo prepara una bandeja cifrada, sin altas efectivas ni envíos.
+      - name: Preparar altas de socios para revisión
+        if: ${{ github.ref == 'refs/heads/main' && vars.MEMBERS_SHEET_ID != '' }}
+        continue-on-error: true
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}
+          MEMBERS_SHEET_ID: ${{ vars.MEMBERS_SHEET_ID }}
+          MEMBERS_SHEET_TAB: ${{ vars.MEMBERS_SHEET_TAB }}
+          PUSH_BASE: ${{ vars.PUSH_BASE || 'https://kayak-whitewater-river-guide.packrafting.cat' }}
+        run: node scripts/sync-members.mjs
+
       # Tramos de RiverMap sin cauce: unos pocos por ejecución. Si no hay ninguno pendiente, no hace ninguna petición.
       - name: Cauces de RiverMap que faltan (OpenStreetMap)
         id: cauces
