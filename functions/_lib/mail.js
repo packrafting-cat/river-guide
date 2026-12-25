@@ -1,7 +1,7 @@
 /**
  * Emails automáticos con Mailjet. Solo los imprescindibles: confirmar una dirección, recuperar una cuenta
  * invitar a un socio, darle la bienvenida a su cuenta de @packrafting.cat (los dos los envía a mano una persona responsable
- * desde /admin/socios/) y recordarle cuál es, cuando lo pide.
+ * desde /admin/socios/), recordarle cuál es, cuando lo pide, y decirle a quien lo pidió que su propuesta está aprobada.
  * Los envíos a mucha gente no van por aquí: se hacen desde info@packrafting.cat.
  *
  * El plan gratis da 200 emails al día y 6.000 al mes. Lo que se pasa de 200 queda en una cola de Mailjet y un enlace
@@ -14,7 +14,7 @@ export const CAPS = {
   /** Confirmar direcciones e invitar, juntos, no pueden gastar lo reservado para recuperar cuentas. */
   verifyDay: 100,
   /** Por dirección en 24 horas, cada tipo por su lado: confirmar no puede dejar a nadie sin recuperar su cuenta. */
-  address: { verify: 5, recover: 3, invite: 3, gwelcome: 3, gremind: 3 },
+  address: { verify: 5, recover: 3, invite: 3, gwelcome: 3, gremind: 3, approved: 5 },
   /** Por conexión. */
   ipHour: 10,
 };
@@ -138,7 +138,26 @@ export function googleText(kind, lang, url, { name = '', google = '' } = {}) {
   return { subject, text: [hello.replace('{n}', () => name), line.replace('{a}', () => google), ...text].filter(Boolean).join('\n\n') + `\n${url}` };
 }
 
-export function compose(kind, lang, url, { name = '', google = '', again = false } = {}) {
+/** Propuesta aprobada: [asunto, saludo, saludo sin nombre, ruta nueva, mejora, qué pasa ahora, botón, por qué llega]. {r}: la ruta. */
+const APPROVED = {
+  es: ['Hemos aprobado tu propuesta', 'Hola, {n}:', 'Hola:', 'Hemos revisado la ruta que nos enviaste, {r}, y está aprobada. Gracias por compartirla.', 'Hemos revisado los cambios que propusiste para {r} y están aprobados. Gracias por tomarte el tiempo.', 'Ahora la pasamos a la guía. Puede tardar unos días en verse.', 'Ver mis aportaciones', 'Te escribimos porque pediste que te avisáramos al enviar la propuesta. No habrá más emails sobre ella.'],
+  en: ['We have approved your proposal', 'Hi {n},', 'Hi,', 'We have reviewed the route you sent us, {r}, and it is approved. Thank you for sharing it.', 'We have reviewed the changes you suggested for {r} and they are approved. Thank you for taking the time.', 'We are now adding it to the guide. It may take a few days to appear.', 'See my contributions', 'We are writing because you asked to be told when you sent the proposal. There will be no more emails about it.'],
+  ca: ['Hem aprovat la teva proposta', 'Hola, {n}:', 'Hola:', 'Hem revisat la ruta que ens vas enviar, {r}, i està aprovada. Gràcies per compartir-la.', 'Hem revisat els canvis que vas proposar per a {r} i estan aprovats. Gràcies per dedicar-hi temps.', 'Ara la passem a la guia. Pot trigar uns dies a veure’s.', 'Veure les meves aportacions', 'T’escrivim perquè vas demanar que t’aviséssim en enviar la proposta. No hi haurà més correus sobre ella.'],
+  fr: ['Nous avons approuvé votre proposition', 'Bonjour {n},', 'Bonjour,', 'Nous avons vérifié l’itinéraire que vous nous avez envoyé, {r}, et il est approuvé. Merci de l’avoir partagé.', 'Nous avons vérifié les modifications proposées pour {r} et elles sont approuvées. Merci d’avoir pris le temps.', 'Nous l’ajoutons maintenant au guide. L’affichage peut prendre quelques jours.', 'Voir mes contributions', 'Nous vous écrivons parce que vous avez demandé à être prévenu en envoyant la proposition. Il n’y aura pas d’autre e-mail à ce sujet.'],
+  it: ['Abbiamo approvato la tua proposta', 'Ciao {n},', 'Ciao,', 'Abbiamo controllato il percorso che ci hai inviato, {r}, ed è approvato. Grazie per averlo condiviso.', 'Abbiamo controllato le modifiche che hai proposto per {r} e sono approvate. Grazie per il tempo dedicato.', 'Ora la aggiungiamo alla guida. Potrebbero volerci alcuni giorni prima che si veda.', 'Vedi i miei contributi', 'Ti scriviamo perché hai chiesto di essere avvisato quando hai inviato la proposta. Non ci saranno altre email al riguardo.'],
+  pl: ['Zatwierdziliśmy Twoją propozycję', 'Cześć, {n}!', 'Cześć!', 'Sprawdziliśmy trasę, którą nam przysłano: {r}. Jest zatwierdzona. Dziękujemy za podzielenie się nią.', 'Sprawdziliśmy zmiany zaproponowane dla: {r}. Są zatwierdzone. Dziękujemy za poświęcony czas.', 'Teraz dodajemy ją do przewodnika. Może pojawić się dopiero za kilka dni.', 'Zobacz mój wkład', 'Piszemy, bo przy wysyłaniu propozycji poproszono nas o powiadomienie. Nie wyślemy więcej e-maili w tej sprawie.'],
+};
+
+export function compose(kind, lang, url, { name = '', google = '', again = false, route = '', edit = false } = {}) {
+  if (kind === 'approved') {
+    const l = mailLang(lang), [subject, hello, plain, fresh, better, next, button, foot] = APPROVED[l], hi = name ? hello.replace('{n}', () => name) : plain;
+    const line = (wrap) => (edit ? better : fresh).replace('{r}', () => wrap(route || 'The River Guide'));
+    return {
+      Subject: `${subject} · The River Guide`,
+      TextPart: `${hi}\n\n${line((r) => `«${r}»`)}\n\n${next}\n\n${button}: ${url}\n\n${foot}\n\nPackrafting.cat`,
+      HTMLPart: `<div lang="${l}" style="font:16px/1.5 sans-serif;color:#1d2b33;max-width:520px"><p>${esc(hi)}</p><p>${line((r) => `<b>${esc(r)}</b>`)}</p><p>${next}</p><p><a href="${url}" style="display:inline-block;background:#0d5f82;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none">${button}</a></p><p style="font-size:14px;color:#52626c">${foot}</p><p>Packrafting.cat</p></div>`,
+    };
+  }
   if (GOOGLE[kind]) {
     const l = mailLang(lang), [subject, hello, line, text, button] = GOOGLE[kind][l], t = googleText(kind, l, url, { name, google });
     return {

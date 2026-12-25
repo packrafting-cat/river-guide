@@ -71,7 +71,8 @@ export function flowMain(a) {
       <li>Leemos el medidor del tramo. Si no da un dato reciente y el tramo está en RiverMap, usamos el medidor de RiverMap.</li>
       <li><span>Comparamos esa lectura con un solo rango, y de ahí sale el color:</span><ul class="cq-levels">${FLOW_LEVELS.filter((l) => ['vlow', 'low', 'good', 'high', 'vhigh', 'norange'].includes(l.id)).map((l) => `<li><i style="background:${l.color}"></i><span><b>${l.label}</b>: <span>${l.title}</span></span></li>`).join('')}</ul></li>
       <li><span>Si hay varios rangos, usamos el primero de esta lista que sirva para esa lectura:</span><ol><li>Packrafting.cat o un libro, si tiene mínimo, ideal y máximo</li><li>RiverMap</li><li>whitewater.guide</li><li>RiverApp</li><li>Packrafting.cat o un libro, si está incompleto</li></ol></li>
-      <li>«Rango según», en la ficha, deja ver los demás. Solo cambia la ficha: el mapa y los avisos siguen usando el primero.</li>
+      <li><span>Con «Rango según» puedes elegir otra fuente: en la leyenda del mapa, para todos los tramos; en una ficha, solo para ese. Los avisos siguen usando el primero.</span></li>
+      <li id="combinado"><span>«Combinado» mezcla los rangos de un tramo: con tres o más, el valor central; con dos parecidos, la media; si no se parecen, el de la fuente que va primero en la lista. Si alguna fuente lo da por pasado, sale como mínimo «Alto».</span></li>
       <li>Si una fuente da un solo valor ideal, calculamos la zona: a medio camino entre ese valor y su mínimo y su máximo.</li></ol>
       <p><b>Es orientativo: comprueba el río antes de entrar.</b></p></section>
     <section class="sect" id="cuantos"><h2>Cuántos tramos tienen rango</h2>${bar('Tramos de la guía', a.ours)}${bar('Tramos importados de RiverMap', a.imported)}

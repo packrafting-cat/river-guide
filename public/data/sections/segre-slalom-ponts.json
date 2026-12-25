@@ -99,12 +99,15 @@
   },
   "companions": [
     "sam",
+    "otica",
+    "dolca",
     "elena",
     "juan-mut",
     "vanessa-boldu",
+    "david-fabregat",
     "marta-breto"
   ],
-  "companionsOthers": 3,
+  "companionsOthers": 1,
   "repeats": 5,
   "countries": [
     "España",

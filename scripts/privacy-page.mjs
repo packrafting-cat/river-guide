@@ -4,7 +4,7 @@
  */
 import { OWNER, ownerHtml } from './legal-page.mjs';
 
-export const UPDATED = '24/12/2026';
+export const UPDATED = '25/12/2026';
 const MAIL = `<a href="mailto:${OWNER.mail}">${OWNER.mail}</a>`;
 
 export const SECTIONS = [
@@ -19,7 +19,7 @@ export const SECTIONS = [
     'Si subes fotos sin tener cuenta @packrafting.cat, se guardan en el Drive de la guía. Salen cuando el equipo las revisa, y se ve una copia sin la ubicación ni los datos de la cámara. Los originales no se comparten.',
     'Tu nombre o alias, si lo escribes. Si aportas una ruta nueva, sale como autor en su ficha. En los demás agradecimientos solo sale si marcas la casilla.',
     'Las preguntas que te hace el equipo sobre una ruta que has enviado y lo que respondes. Solo las ve el equipo y se borran al cabo de un año.',
-    'Tu email, si lo escribes al enviar algo. Solo lo ve el equipo y solo lo usamos para preguntarte dudas.',
+    'Tu email, si lo escribes al enviar algo. Solo lo ve el equipo. Lo usamos para preguntarte dudas y, si el formulario lo dice, para avisarte cuando aprobemos tu propuesta.',
     'Los nombres de quienes te acompañaron en un descenso. Solo se publican los de quienes ya tienen ficha de compañero; los demás se cuentan sin nombrarlos.',
     'Si participas en una compra conjunta, guardamos tu nombre, lo que pides y si has pagado y recogido lo tuyo. Tu nombre y tu pedido los ven las demás personas de esa compra, salvo que elijas no enseñar tu nombre. Quien organiza la compra lo ve todo, y al proveedor le llega la lista sin nombres.',
     'Un identificador al azar de tu navegador, guardado cifrado, para que puedas ver tus aportaciones en «Mi guía».',
@@ -33,7 +33,7 @@ export const SECTIONS = [
     'Guardamos tu nombre o alias, la clave pública de cada dispositivo y qué aportaciones son tuyas. Tu huella o tu cara nunca salen de tu dispositivo, y no hay contraseña.',
     'Si creas la cuenta solo con el email, tu alias es lo que va antes de la @. Puedes cambiarlo en «Mi guía».',
     'Si abres una compra conjunta después de entrar en tu cuenta, la unimos a ella para avisarte de cómo va. Al borrar la cuenta, se separan.',
-    'El email de recuperación es opcional. Se guarda cifrado y solo se usa para confirmar la dirección y para que recuperes la cuenta.',
+    'El email de recuperación es opcional. Se guarda cifrado y solo se usa para confirmar la dirección, para que recuperes la cuenta y, si marcas la casilla al enviar una propuesta, para avisarte cuando se apruebe.',
     'Guardamos qué notificaciones de la campana has leído, para que no te salgan otra vez en tus otros dispositivos.',
     'Tus gotas solo las ves tú y el equipo de la guía. Tus insignias salen junto a tu nombre donde elegiste aparecer en los agradecimientos.',
     'Si activas «Contar mi actividad» en «Mi guía», guardamos qué tramos distintos consultas y qué días entras, para tus insignias. No enseñamos a nadie qué has consultado. Si lo desactivas, lo borramos.',
@@ -54,6 +54,15 @@ export const SECTIONS = [
     'Tus ríos preferidos se guardan en tu cuenta y cuentan, sin tu nombre, en el top de la comunidad. Si tienes ficha pública, salen en ella cuando comprobamos que eres tú, y puedes retirarlos cuando quieras.',
     'Puedes borrar la cuenta desde «Mi guía». Lo que aportaste se queda en la guía sin tu nombre.',
   ]],
+  ['Socios de la asociación', [
+    'Aunque aún no tengas cuenta en la guía, los datos de tu alta en Packrafting.cat pueden usarse para preparar tu acceso a los servicios de la asociación y comprobar tu condición de socio.',
+    'La fuente es la hoja privada de altas de la asociación en Google Sheets, alimentada por el formulario de inscripción y las anotaciones administrativas. La cuenta técnica de la guía tiene permiso de lectura en esa hoja, pero la sincronización solo solicita nombre, apellidos, email, número de socio y estado de pago; no solicita ni copia el DNI, la dirección postal ni el teléfono mediante este proceso.',
+    'GitHub Actions ejecuta la sincronización y envía esos datos a la base de datos de la guía en Cloudflare, donde se guarda una copia cifrada para revisión. No se escriben los datos de los socios en el repositorio de código ni se muestran en los mensajes de la sincronización.',
+    'La copia se sustituye en cada sincronización correcta y deja de ofrecerse para importar altas pasados siete días. Si la sincronización falla, la última copia cifrada permanece hasta que se sustituya.',
+    'Solo las personas responsables de administrar los accesos pueden revisar la lista. Una persona responsable decide a quién incorporar y a quién enviar una invitación. La sincronización no crea cuentas, no concede accesos ni envía invitaciones automáticamente.',
+    'Los datos necesarios para gestionar tu condición de socio se tratan para ejecutar la relación asociativa (artículo 6.1.b del RGPD). Para invitarte a la guía, el interés legítimo de la asociación es facilitar el acceso voluntario a sus servicios (artículo 6.1.f); puedes oponerte. La publicación de tu ficha de socio requiere tu consentimiento (artículo 6.1.a).',
+    'Si no aceptas una invitación, la entrada pendiente se elimina en la limpieza de la lista una vez transcurridos treinta días desde su caducidad; si no se llega a enviar, después de noventa días. El registro de socios de la asociación es independiente de tu cuenta de la guía. Para corregir tus datos de alta, oponerte a la sincronización o solicitar la baja de la asociación, escríbenos a info@packrafting.cat.',
+  ]],
   ['Compañeros de ruta', [
     'Las fichas de compañeros, los descensos y las estadísticas muestran nombres de personas que han remado con Packrafting.cat. Si sales tú y no quieres, escríbenos y te quitamos.',
   ]],
@@ -64,7 +73,7 @@ export const SECTIONS = [
   ]],
   ['Quién más interviene', [
     'Cloudflare, de Estados Unidos, aloja la guía y su base de datos.',
-    'Mailjet, con servidores en la Unión Europea, envía los emails para confirmar una dirección, recuperar una cuenta, invitar a un socio o hablarle de su cuenta @packrafting.cat.',
+    'Mailjet, con servidores en la Unión Europea, envía los emails para confirmar una dirección, recuperar una cuenta, avisar de que una propuesta está aprobada, invitar a un socio o hablarle de su cuenta @packrafting.cat.',
     'Google guarda en Drive las fotos que subes y las cuentas @packrafting.cat.',
     'Los avisos te llegan a través del servicio de tu navegador: Google, Apple, Mozilla o Microsoft.',
     'Los mapas, el tiempo, el caudal del Ebro, las fotos, los vídeos y la música vienen de otras webs: OpenStreetMap, OpenTopoMap, Esri, Open-Meteo, Windy, SAIH Ebro, Google, Wikiloc, Spotify, YouTube, WordPress, Exposure y Ghost. Al cargarlos ven tu dirección IP. Los reproductores de Spotify, los mapas de Google y los tracks de Wikiloc, que pueden usar cookies, solo se cargan si los pulsas, y el tiempo de Windy solo si lo eliges.',

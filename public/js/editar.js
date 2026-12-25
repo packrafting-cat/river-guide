@@ -1,10 +1,10 @@
 // /editar/?t=<id>: mejorar una ficha publicada editándola en sitio. Se ve cómo queda, lo cambiado se
 // marca en amarillo y se envía como propuesta de mejora; no cambia nada hasta que Packrafting.cat la valida.
-import { mountFicha, sectionToFields, diffFields, otherRanges, LABELS } from '/js/ficha-editable.js?v=14';
-import { contactHtml, mountContact, rememberContact, formErrors, contactErrors } from '/js/form-envio.js?v=1';
+import { mountFicha, sectionToFields, diffFields, otherRanges, LABELS } from '/js/ficha-editable.js?v=16';
+import { contactHtml, mountContact, readMail, rememberContact, formErrors, contactErrors } from '/js/form-envio.js?v=2';
 import { FLOW_KEYS, rangeError } from '/js/rango.js?v=1';
 import { creditHtml, mountCredit, readCredit } from '/js/credits.js?v=2';
-import { readGpx, computeStats, thin } from '/js/gpx-stats.js?v=1';
+import { readGpx, computeStats, durationText, thin } from '/js/gpx-stats.js?v=2';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -40,7 +40,7 @@ async function start() {
     </section>
     <section class="pp-step">
       <h2>Tus datos</h2>
-      ${contactHtml('Tu nombre o alias')}
+      ${contactHtml('Tu nombre o alias', {}, false, true)}
       ${creditHtml()}
       <label class="pp-check"><input type="checkbox" id="consent"> <span>Acepto que Packrafting.cat revise mis cambios y los use en The River Guide. Mi email no se publica.</span></label>
     </section>
@@ -74,7 +74,8 @@ async function loadGpx(file) {
     stats = computeStats(g);
     gpxText = text;
     $('#gpxinfo').innerHTML = `✓ <b>${esc(file.name)}</b>: ${stats.km} km${stats.ele ? `, de ${stats.ele.start} m a ${stats.ele.end} m` : ''}. Lo revisaremos junto con tus cambios.`;
-    ficha.set({ startLat: String(stats.start[0]), startLon: String(stats.start[1]), endLat: String(stats.end[0]), endLon: String(stats.end[1]) });
+    ficha.set({ startLat: String(stats.start[0]), startLon: String(stats.start[1]), endLat: String(stats.end[0]), endLon: String(stats.end[1]), ...(stats.loop ? { loop: 's' } : {}),
+      ...(!ficha.get().duration && stats.movingHours && !(stats.days?.length > 1) ? { duration: durationText(stats.movingHours) } : {}) });
     meter();
   } catch (e) { $('#gpxinfo').textContent = e.message || 'No se ha podido leer el GPX.'; }
 }
@@ -105,7 +106,7 @@ async function send() {
   const b = $('#send'); b.disabled = true;
   try {
     const r = await fetch('/api/propuestas', { method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ kind: 'edit', sid, fields: c, orig: before, gpx: gpxText || undefined, stats: stats || undefined, credit: readCredit(root), contact: { name: $('#cname').value.trim(), email: $('#cmail').value.trim() } }) });
+      body: JSON.stringify({ kind: 'edit', sid, fields: c, orig: before, gpx: gpxText || undefined, stats: stats || undefined, credit: readCredit(root), mail: readMail(root), contact: { name: $('#cname').value.trim(), email: $('#cmail').value.trim() } }) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { say(d.error || 'No se ha podido enviar. Inténtalo más tarde.', true); b.disabled = false; return; }
     rememberContact({ name: $('#cname').value.trim(), email: $('#cmail').value.trim() }, $('#cremember').checked);

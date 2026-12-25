@@ -1,5 +1,6 @@
+import { pendingAlbums, sheetAlbums } from './fotos/albumes.js?v=3';
 import { filterCompanions, searchPeople } from './filters.js?v=2';
-import { isMissing, soloText, suggest } from './faltan.js';
+import { around, isMissing, isSolo, soloText, suggest } from './faltan.js?v=2';
 import { api, gate, me } from '/admin/session.js?v=1';
 // /admin/companeros/: repasar la lista de compañeros (pestaña «Compañeros» de la hoja) y quién fue en cada descenso
 // (columna «Compañeros lista» de «Rutas»). Lee /api/companions/data (lo deja la sincronización) y guarda las decisiones
@@ -16,18 +17,22 @@ const avatarUrl = (u, px = 96) => (u ? (/googleusercontent\.com/.test(u) ? `${u.
 let DATA = { companions: [], rows: [] };
 // Decisiones: comp[id] = { name, variants[], publish, socio, avatar, album, mergeInto, new: true } · rows[row] = [nombres]
 // solo[row] = true (en solitario) · refs[row] = qué descenso era esa fila al decidirlo, por si la hoja cambia de orden.
-const EMPTY = () => ({ comp: {}, rows: {}, solo: {}, refs: {} });
+// more[descenso] = true: falta añadir a más gente. Va por río, tramo y fecha, y sigue ahí aunque lo demás ya esté en la hoja.
+let FIXES = {}; // álbumes puestos en /admin/companeros/fotos/: { «fecha|río|tramo»: enlace }
+const toSheet = () => pendingAlbums(DATA.rows, FIXES);
+const EMPTY = () => ({ comp: {}, rows: {}, solo: {}, refs: {}, more: {} });
 let DEC = EMPTY();
 let PHOTOS = {};
 
 // ------------------------------------------------------------------ carga
 async function load() {
-  const [d, k, p] = await Promise.all([
-    api('/api/companions/data'), api('/api/companions/decisions'), api('/api/companions/photos'),
+  const [d, k, p, a] = await Promise.all([
+    api('/api/companions/data'), api('/api/companions/decisions'), api('/api/companions/photos'), api('/api/companions/albumes'),
   ]);
   if (!d.ok) { $('#err').textContent = `No se pudieron leer los datos (${d.status}).`; return; }
   DATA = await d.json();
   if (p.ok) PHOTOS = await p.json();
+  if (a.ok) FIXES = await a.json();
   if (k.ok) { const j = await k.json(); DEC = { ...EMPTY(), ...j }; }
   if (!DATA.companions.length) $('#err').textContent = 'Todavía no hay datos: aparecen después de la siguiente sincronización de la hoja.';
   else $('#err').textContent = `Datos de la sincronización del ${new Date(DATA.updated).toLocaleString('es-ES')}.`;
@@ -87,10 +92,10 @@ function renderAll() {
   const list = active();
   const unk = unknownNames();
   $('#kpis').innerHTML = [
-    [list.length, 'compañeros en la lista'], [list.filter((c) => c.publish).length, 'públicos (Publicar = s)'],
+    [list.length, 'compañeros en la lista'], [list.filter((c) => c.publish).length, 'públicos'],
     [list.filter((c) => c.socio).length, 'socios'], [DATA.rows.filter((r) => r.list || r.ids.length || r.unknown.length).length, 'descensos con compañeros'],
     [DATA.rows.filter((r) => r.review && !DEC.rows[r.row]).length, 'descensos para revisar'], [unk.length, 'nombres sin reconocer'],
-    [missing().filter((r) => !answered(r)).length, 'descensos sin compañeros'],
+    [missing().filter((r) => !closed(r)).length, 'descensos por completar'],
   ].map(([n, t]) => `<div class="kpi"><b>${n}</b><small>${t}</small></div>`).join('');
   renderComp(); renderRows(); renderMissing(); renderUnknown(); updateBar();
 }
@@ -132,43 +137,70 @@ function renderRows() {
     const names = rowList(r) || [...r.ids.map((id) => DATA.companions.find((c) => c.id === id)?.name).filter(Boolean), ...r.unknown];
     return `<tr data-row="${r.row}"${DEC.rows[r.row] ? ' class="changed"' : ''}><td class="muted">${r.row}</td>
       <td>${r.page ? `<a href="${esc(r.page)}" target="_blank" rel="noopener">${esc(r.r)} · ${esc(r.s)}</a>` : `${esc(r.r)} · ${esc(r.s)}`}<br><span class="muted">${fmtDate(r.d)}</span></td>
-      <td class="orig">${esc(r.text)}</td><td>${chipsHtml(names, find)}</td>
+      <td class="orig">${esc(r.text)}</td><td>${chipsHtml(names, find)}${names.length ? `<br>${moreBox(more(r))}` : ''}</td>
       <td>${DEC.rows[r.row] ? '<button type="button" data-undo>Deshacer</button>' : '<button type="button" data-ok title="Dar por buena la propuesta">✓ Bien</button>'}</td></tr>`;
   }).join('')}`;
 }
 
 // ------------------------------------------------------------------ descensos sin compañeros
 const people = () => active().filter((c) => c.id !== 'sergi-tur'); // la hoja es su registro: él va en todos
-const missing = () => { const p = people(); return DATA.rows.filter((r) => isMissing(r, p)).sort((a, b) => b.d.localeCompare(a.d) || b.row - a.row); };
-const answered = (r) => !!DEC.solo[r.row] || !!DEC.rows[r.row]?.length;
+const missing = () => { const p = people(); return DATA.rows.filter((r) => isMissing(r, p) || more(r) || visit.has(r.row)).sort((a, b) => b.d.localeCompare(a.d) || b.row - a.row); };
+const moreBox = (on) => `<label class="ms-more"><input type="checkbox" data-more${on ? ' checked' : ''}> Pendiente de añadir más compañeros</label>`;
+const more = (r) => !!DEC.more[refOf(r.row)];
+const answered = (r) => !!DEC.solo[r.row] || !!rowList(r)?.length;
+const closed = (r) => answered(r) && !more(r); // contestado del todo
 const visit = new Set(); // contestados en esta visita: no desaparecen de la lista mientras se trabaja
-const undoRow = (n) => { delete DEC.rows[n]; delete DEC.solo[n]; delete DEC.refs[n]; save(); renderRowsKeep(); };
+const undoRow = (n) => { delete DEC.rows[n]; delete DEC.solo[n]; delete DEC.refs[n]; if (!DATA.rows.find((r) => r.row === Number(n))?.list) delete DEC.more[refOf(n)]; save(); renderRowsKeep(); };
 let shown = [];
+// Enlaces de un descenso, siempre en otra pestaña: su ficha (o, si no tiene, ese día en el calendario) y sus álbumes.
+const out = (href, html, label) => `<a href="${esc(href)}" target="_blank" rel="noopener"${label ? ` aria-label="${esc(label)}"` : ''}>${html}</a>`;
+const pageOf = (r) => r.page || `/calendario/?dia=${r.d}`;
+const albumsOf = (r) => [...new Set(r.albums || [])];
+const fullName = (r) => `${r.r}${r.s ? ` · ${r.s}` : ''}`;
+function linksHtml(r) {
+  const a = albumsOf(r);
+  return `<p class="ms-links">${out(pageOf(r), r.page ? 'Ver el descenso ↗' : 'Ver en el calendario ↗')}${a.map((u, i) => out(u, `📷 Fotos${a.length > 1 ? ` ${i + 1}` : ''} ↗`)).join('') || '<span class="muted">Sin álbum de fotos</span>'}</p>`;
+}
+const short = (s) => { const v = String(s || '').replace(/\s*\(.*$/, '').trim(); return v.length > 28 ? `${v.slice(0, 26).trimEnd()}…` : v; };
+/** Una línea por día: con quién, cuándo y qué ríos (con enlace y fotos). */
+function dayHtml(label, g, who) {
+  if (!g) return '';
+  const people = [...new Set(g.rows.flatMap((x) => who(x).names))], solo = !people.length && g.rows.some((x) => who(x).solo);
+  const when = !g.gap ? '' : `${fmtDate(g.d)}${g.gap === 1 ? '' : ` (${g.gap} días ${label.toLowerCase()})`}`;
+  if (g.gap === 1) label = label === 'Antes' ? 'El día antes' : 'El día después';
+  // Agrupado por río, sin repetir tramo y con el nombre corto; el entero, al pasar por encima o al abrirlo.
+  const rivers = new Map();
+  for (const x of g.rows) { const m = rivers.get(x.r) || rivers.set(x.r, new Map()).get(x.r), old = m.get(x.s); if (!old || (old.v && !x.v)) m.set(x.s, { ...x, albums: x.albums?.length ? x.albums : old?.albums }); }
+  const list = [...rivers].map(([river, m]) => `${esc(river)}${[...m.values()].slice(0, 3).map((x, i) => `${i ? ', ' : ' '}<a href="${esc(pageOf(x))}" target="_blank" rel="noopener" title="${esc(fullName(x))}">${esc(short(x.s) || 'ver')}</a>${x.v ? ' (visita)' : ''}${albumsOf(x)[0] ? ` ${out(albumsOf(x)[0], '📷', `Fotos de ${fullName(x)}`)}` : ''}`).join('')}${m.size > 3 ? ` y ${m.size - 3} más` : ''}`).join(' · ');
+  return `<li><b>${label}</b> ${people.length ? `<span class="ms-who">con ${esc(people.join(', '))}</span>` : `<span class="muted">${solo ? 'en solitario' : 'sin apuntar'}</span>`}<span class="muted">${when ? ` · ${when}` : ''} · ${list}</span></li>`;
+}
 function renderMissing() {
-  const all = missing(), left = all.filter((r) => !answered(r)), sel = $('#f3'), yearSel = $('#y3'), y = yearSel.value;
+  const all = missing(), left = all.filter((r) => !closed(r)), sel = $('#f3'), yearSel = $('#y3'), y = yearSel.value;
   $('#faltan-n').textContent = left.length ? ` (${left.length})` : '';
   const years = [...new Set(all.map((r) => r.d.slice(0, 4)))];
   yearSel.innerHTML = `<option value="">Todos los años</option>${years.map((v) => `<option value="${v}">${v} (${left.filter((r) => r.d.startsWith(v)).length})</option>`).join('')}`;
   yearSel.value = years.includes(y) ? y : '';
   const find = finder(), own = people(), ids = new Set(own.map((c) => c.id));
   const namesOf = (x) => (DEC.solo[x.row] ? [] : rowList(x) || x.ids.map((id) => DATA.companions.find((c) => c.id === id)?.name)).map((n) => n && find(n)).filter((c) => c && ids.has(c.id)).map((c) => c.name);
-  shown = all.filter((r) => (!yearSel.value || r.d.startsWith(yearSel.value)) && (sel.value === 'done' ? answered(r) : !answered(r) || visit.has(r.row)));
+  const who = (x) => ({ names: namesOf(x), solo: !!DEC.solo[x.row] || (!rowList(x)?.length && isSolo(x.text)) });
+  shown = all.filter((r) => (!yearSel.value || r.d.startsWith(yearSel.value)) && (!sel.value || (sel.value === 'done' ? closed(r) : !closed(r) || visit.has(r.row))));
   $('#t-miss').innerHTML = shown.map((r, i) => {
-    const names = DEC.rows[r.row] || [], solo = !!DEC.solo[r.row], prev = shown[i - 1];
+    const names = rowList(r) || [], half = more(r), solo = !!DEC.solo[r.row], ctx = around(r, DATA.rows), prev = shown[i - 1];
     const tips = solo ? [] : suggest(r, DATA.rows, own, namesOf).filter((n) => !names.includes(n));
-    const title = `${esc(r.r)}${r.s ? ` · ${esc(r.s)}` : ''}`;
-    return `<li data-row="${r.row}"${answered(r) ? ' class="done"' : ''}>
-      <div class="ms-head"><b>${r.page ? `<a href="${esc(r.page)}" target="_blank" rel="noopener">${title}</a>` : title}</b><span class="muted">${fmtDate(r.d)}${r.kp ? ` · ${r.kp.toLocaleString('es-ES')} km` : ''} · fila ${r.row}</span></div>
+    return `<li data-row="${r.row}"${half ? ' class="half"' : closed(r) ? ' class="done"' : ''}>
+      <div class="ms-head"><b>${esc(fullName(r))}</b><span class="muted">${fmtDate(r.d)}${r.kp ? ` · ${r.kp.toLocaleString('es-ES')} km` : ''} · fila ${r.row}</span></div>
+      ${linksHtml(r)}
       ${r.text ? `<p class="orig">En la hoja: «${esc(r.text)}»</p>` : ''}
+      <ul class="ms-ctx">${ctx.loose ? '<li><b>Salida suelta</b> <span class="muted">sin nada en los 3 días de antes ni de después</span></li>' : ''}${dayHtml('Mismo día', ctx.same, who)}${dayHtml('Antes', ctx.prev, who)}${dayHtml('Después', ctx.next, who)}</ul>
       ${solo ? '<p class="ms-solo">✓ En solitario <button type="button" data-undo>Deshacer</button></p>' : `<div class="ms-edit">
         ${names.length ? '' : '<button type="button" class="ms-main" data-solo>En solitario</button>'}${chipsHtml(names, find)}
-        ${names.length ? '<button type="button" data-undo>Deshacer</button>' : prev && answered(prev) ? '<button type="button" data-same>Igual que el de arriba</button>' : ''}</div>
+        ${names.length ? `${moreBox(half)}${DEC.rows[r.row] ? '<button type="button" data-undo>Deshacer</button>' : ''}` : prev && answered(prev) ? '<button type="button" data-same>Igual que el de arriba</button>' : ''}</div>
         ${tips.length ? `<div class="ms-tips"><span class="muted">¿Iba…?</span> ${tips.map((n) => `<button type="button" data-tip="${esc(n)}">+ ${esc(n)}</button>`).join('')}</div>` : ''}`}
     </li>`;
-  }).join('') || `<li class="muted">${sel.value === 'done' ? 'Todavía no has contestado ninguno.' : 'No falta ninguno. 🎉'}</li>`;
+  }).join('') || `<li class="muted">${sel.value === 'done' ? 'Todavía no hay ninguno contestado del todo.' : 'No falta ninguno. 🎉'}</li>`;
 }
-const setSolo = (n) => { DEC.solo[n] = true; DEC.refs[n] = refOf(n); delete DEC.rows[n]; visit.add(Number(n)); save(); renderRowsKeep(); };
-const setNames = (li, names) => { if (!names.length) { undoRow(li.dataset.row); return; } visit.add(Number(li.dataset.row)); commitRow(li, names); };
+const setSolo = (n) => { DEC.solo[n] = true; DEC.refs[n] = refOf(n); delete DEC.rows[n]; delete DEC.more[refOf(n)]; visit.add(Number(n)); save(); renderRowsKeep(); };
+const setNames = (li, names) => { if (!names.length && !DATA.rows.find((r) => r.row === Number(li.dataset.row))?.list) { undoRow(li.dataset.row); return; } visit.add(Number(li.dataset.row)); commitRow(li, names); };
 
 function unknownNames() {
   const find = finder(), m = new Map();
@@ -268,9 +300,15 @@ $('#t-miss').addEventListener('click', (e) => {
   else if (b.matches('[data-undo]')) undoRow(n);
   else if (b.matches('[data-tip]')) setNames(li, [...rowNames(li), b.dataset.tip]);
   else if (b.matches('[data-rm]')) { const x = b.closest('.chip').dataset.n; setNames(li, rowNames(li).filter((v) => v !== x)); }
-  else if (b.matches('[data-same]')) { const p = shown[shown.findIndex((r) => r.row === Number(n)) - 1]; if (DEC.solo[p.row]) setSolo(n); else setNames(li, [...DEC.rows[p.row]]); }
+  else if (b.matches('[data-same]')) { const p = shown[shown.findIndex((r) => r.row === Number(n)) - 1]; if (DEC.solo[p.row]) setSolo(n); else setNames(li, [...rowList(p)]); }
   // Al repintar se pierde el foco: vuelve al mismo descenso, para seguir con el teclado.
   $(`#t-miss li[data-row="${n}"] ${DEC.rows[n] ? '[data-add]' : 'button'}`)?.focus({ preventScroll: true });
+});
+for (const box of ['#t-miss', '#t-rows']) $(box).addEventListener('change', (e) => {
+  if (!e.target.matches('[data-more]')) return;
+  const n = e.target.closest('[data-row]').dataset.row, ref = refOf(n);
+  if (e.target.checked) DEC.more[ref] = true; else delete DEC.more[ref];
+  visit.add(Number(n)); save(); renderRowsKeep(); $(`${box} [data-row="${n}"] [data-more]`)?.focus({ preventScroll: true });
 });
 $('#t-miss').addEventListener('elegido', (e) => {
   const li = e.target.closest('li[data-row]'); if (!li || !e.target.matches('[data-add]') || !e.target.value.trim()) return;
@@ -335,7 +373,7 @@ $('#av-set').addEventListener('click', () => { const u = $('#av-url').value.trim
 $('#av-none').addEventListener('click', () => { setComp(avFor, { avatar: '', album: '' }); $('#dlg-av').close(); renderAll(); });
 
 // ------------------------------------------------------------------ instrucciones para la IA
-function nChanges() { return Object.keys(DEC.comp).length + Object.keys(DEC.rows).length + Object.keys(DEC.solo).length; }
+function nChanges() { return Object.keys(DEC.comp).length + Object.keys(DEC.rows).length + Object.keys(DEC.solo).length + toSheet().length; }
 function updateBar() { const n = nChanges(); $('#nchg').textContent = n ? `${n} cambios pendientes de pasar a la hoja` : 'Sin cambios'; }
 function instructions() {
   const L = [];
@@ -349,6 +387,9 @@ function instructions() {
   const merges = comp.filter(([, c]) => c.mergeInto);
   const dels = comp.filter(([, c]) => c.deleted && !c.new);
   if (news.length) { L.push('## Compañeros nuevos (añadir filas al final de «Compañeros»)'); for (const [id, c] of news) L.push(`- id ${id} · Nombre «${c.name}» · Variantes «${(c.variants || []).join('; ')}» · Socio ${c.socio ? 's' : ''} · Publicar ${c.publish ? 's' : 'n'}${c.avatar ? ` · Avatar ${c.avatar}` : ''}`); L.push(''); }
+  // Publicadas al ponerles avatar: la web ya las enseña; esto solo pone la hoja al día.
+  const here = DATA.companions.filter((o) => o.panel && DEC.comp[o.id]?.publish !== false);
+  if (here.length) { L.push('## Ya publicadas desde el panel (poner Publicar = s en «Compañeros»)'); for (const o of here) L.push(`- ${o.id}`); L.push(''); }
   if (edits.length) {
     L.push('## Cambios en compañeros existentes («Compañeros», fila con ese id)');
     for (const [id, c] of edits) {
@@ -381,12 +422,18 @@ function instructions() {
   if (solo.length) {
     L.push('## En solitario (escribir el valor en la columna de texto libre «Compañeros» de «Rutas» y dejar vacía «Compañeros lista»)');
     for (const row of solo.sort((a, b) => a - b)) L.push(`- fila ${row} (${DEC.refs[row]}): ${soloText(DATA.rows.find((r) => r.row === Number(row))?.text)}`);
+    L.push('');
+  }
+  const albums = toSheet();
+  if (albums.length) {
+    L.push('## Álbum del día («Rutas», columnas «photosUrl» y «photos2Url» de la fila del descenso; no toques las demás filas del tramo)');
+    for (const { row, url } of albums) { const x = sheetAlbums(row, url, DATA.rows); L.push(`- fila ${row.row} (${refOf(row.row)}): photosUrl → ${x.first} · photos2Url → ${x.second || '(vacío)'}${x.lost.length ? ` · ojo, no está en ninguna otra fila: ${x.lost.join(' , ')} (pregunta antes de quitarlo)` : ''}`); }
   }
   return L.join('\n');
 }
 $('#ia').addEventListener('click', () => { $('#ia-text').value = instructions(); $('#dlg-ia').showModal(); });
 $('#ia-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#ia-text').value); $('#ia-copy').textContent = 'Copiado ✓'; } catch { $('#ia-text').select(); } });
-$('#clear').addEventListener('click', () => { if (confirm('¿Vaciar las decisiones? Hazlo solo cuando ya estén en la hoja.')) { DEC = EMPTY(); save(); renderAll(); } });
+$('#clear').addEventListener('click', () => { if (confirm('¿Vaciar las decisiones? Hazlo solo cuando ya estén en la hoja.')) { DEC = { ...EMPTY(), more: DEC.more }; save(); renderAll(); } });
 
 window.addEventListener('focus', async () => { if (!me.user || !DATA.companions.length) return; try { const r = await api('/api/companions/photos'); if (r.ok) { PHOTOS=await r.json(); if (!document.activeElement?.matches('input,select,textarea')) renderComp(); } } catch {} });
 gate('companeros', load);

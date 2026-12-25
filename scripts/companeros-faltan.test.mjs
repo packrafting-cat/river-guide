@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { isMissing, isSolo, mentioned, soloText, suggest } from '../public/admin/companeros/faltan.js';
+import { around, isMissing, isSolo, mentioned, soloText, suggest } from '../public/admin/companeros/faltan.js';
 import { searchPeople } from '../public/admin/companeros/filters.js';
 
 const people = [{ id: 'a', name: 'Ana Río', variants: ['Ana'] }, { id: 'b', name: 'Bru', variants: [] }];
@@ -42,4 +42,12 @@ test('buscador de «+ añadir»: sin acentos, por variantes y sin los ya puestos
   assert.deepEqual(names('max', ['Max']), ['Maxim']);
   assert.deepEqual(names('zzz'), []);
   assert.equal(names('').length, 5);
+});
+test('contexto: mismo día, antes y después, o salida suelta', () => {
+  const r = row({ row: 5, d: '2026-05-10' }), at = (n, d) => row({ row: n, d });
+  const c = around(r, [r, at(1, '2026-05-01'), at(2, '2026-05-09'), at(3, '2026-05-09'), at(4, '2026-05-10'), at(6, '2026-06-01'), at(7, null)]);
+  assert.deepEqual([c.same.rows.map((x) => x.row), c.prev.rows.map((x) => x.row), c.prev.gap, c.next.gap, c.loose], [[4], [2, 3], 1, 22, false]);
+  const s = around(r, [r, at(1, '2026-05-01'), at(6, '2026-06-01')]);
+  assert.deepEqual([s.same, s.prev.gap, s.next.gap, s.loose], [null, 9, 22, true]);
+  assert.deepEqual(around(r, [r]), { same: null, prev: null, next: null, loose: true });
 });

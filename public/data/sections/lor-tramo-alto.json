@@ -81,6 +81,16 @@
     "good": null,
     "max": null,
     "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.6,
+        "max": 1.25,
+        "gmin": 0.775,
+        "gmax": 1.1
+      }
+    ],
     "station": {
       "src": "saih-minosil",
       "id": "A031",
@@ -164,11 +174,12 @@
   "companions": [
     "luis-mora",
     "ivan-casanovas",
+    "david-fabregat",
     "jules-galende",
     "miguel-angel-hernandez",
-    "chris-cuozzo"
+    "chris-cuozzo",
+    "javi-de-alicante"
   ],
-  "companionsOthers": 2,
   "auto": {
     "end": "gpx"
   },

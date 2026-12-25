@@ -211,6 +211,30 @@ $('#fNone').onclick = (e) => { $('#fichas').close(); link(e.target, forUid, null
 $('#fClose').onclick = () => $('#fichas').close();
 
 // ---------------------------------------------------------------- añadir
+let sheetPeople = [];
+async function loadSheetReview() {
+  const b = $('#sheetLoad'), target = $('#sheetPending');
+  b.disabled = true; target.textContent = 'Consultando…'; sheetPeople = [];
+  try {
+    const r = await call('socios/hoja');
+    sheetPeople = r.people || [];
+    const updated = r.updated ? new Date(r.updated).toLocaleString('es-ES') : null;
+    if (!updated) { target.textContent = 'Todavía no hay una sincronización de altas configurada.'; return; }
+    if (r.stale) { target.textContent = 'La sincronización de altas está desactualizada. Última: ' + updated; return; }
+    target.innerHTML = '<p class="meta">Última sincronización: ' + esc(updated) + '</p>' +
+      (sheetPeople.length ? sheetPeople.map((p, i) => '<label class="tick"><input type="checkbox" data-sheet-row="' + i + '"><span>' + esc(p.name) + '<br><small>' + esc(p.email) + ' · ' + (p.number ? 'socio ' + esc(p.number) : 'sin número') + ' · ' + (p.paid ? 'cuota marcada como pagada en la hoja' : 'cuota pendiente de comprobar') + '</small></span></label>').join('') + '<div class="acts"><button type="button" class="ok" id="sheetAdd">Añadir seleccionados</button></div>' : '<p>No hay altas nuevas pendientes.</p>');
+  } catch { target.textContent = 'No se han podido consultar las altas.'; }
+  finally { b.disabled = false; }
+}
+$('#sheetLoad').onclick = loadSheetReview;
+$('#sheetPending').onclick = (e) => {
+  const b = e.target.closest('#sheetAdd');
+  if (!b) return;
+  const list = [...$('#sheetPending').querySelectorAll('[data-sheet-row]:checked')].map(x => sheetPeople[Number(x.dataset.sheetRow)]).filter(Boolean);
+  if (!list.length) { say('Marca al menos a una persona.'); return; }
+  let text = '';
+  change(b, async () => { text = await add(list); await loadSheetReview(); }, '').then(() => { if (text) say(text); });
+};
 async function add(list) {
   const res = [];
   for (let i = 0; i < list.length; i += 20) res.push(...(await sensitive('socios', 'POST', { people: list.slice(i, i + 20) })).results);

@@ -267,7 +267,9 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/295076273.kml",
     "trailCode": "https://thetrailcode.com/rios/rioni/chrebalo-al-puente-del-sharaula"
   },
-  "companions": [],
+  "companions": [
+    "lluis-carbo"
+  ],
   "countries": null,
   "track": {
     "km": 14.08,

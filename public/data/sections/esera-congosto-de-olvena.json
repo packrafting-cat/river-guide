@@ -131,9 +131,9 @@
     "trailCode": "https://thetrailcode.com/rios/esera/la-central-de-san-jose-al-area-de-los-cinco-caballos"
   },
   "companions": [
-    "angel-benedito"
+    "angel-benedito",
+    "david-fabregat"
   ],
-  "companionsOthers": 1,
   "auto": {
     "start": "gpx"
   },

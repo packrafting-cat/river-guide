@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync, sign } from 'node:crypto';
 import { verifyIngestOIDC, inspectIngestOIDC } from '../functions/_lib/ingest-oidc.js';
+import { onRequest as memberImport } from '../functions/api/socios-import.js';
 import { onRequest as companions } from '../functions/api/companions/[[path]].js';
 
 const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
@@ -26,6 +27,10 @@ const check = (token, scope = 'companions') => verifyIngestOIDC(req(token), scop
 test('permite solo workflow y audiencia exactos', async () => {
   assert.equal(await check(jwt()), true);
   assert.equal(await check(jwt(), 'saih'), false);
+  assert.equal(await check(jwt(), 'memberSheet'), false);
+  assert.equal(await check(jwt({ aud: 'river-guide-member-sheet' }), 'memberSheet'), true);
+  assert.equal(await check(jwt({ aud: 'river-guide-member-sheet', ref: 'refs/heads/dev' }), 'memberSheet'), false);
+  assert.equal(await check(jwt({ aud: 'river-guide-member-sheet', event_name: 'pull_request' }), 'memberSheet'), false);
   assert.equal(await check(jwt({ aud: 'river-guide-saih-ebro', workflow_ref: 'packrafting-cat/river-guide/.github/workflows/flow-collect.yml@refs/heads/main' }), 'saih'), true);
 });
 test('rechaza tokens de otros repositorios, ramas, workflows y PR', async () => {
@@ -69,4 +74,27 @@ test('usa emisor y JWKS de la configuración existente de Pages, sin confiar en 
   assert.equal(await inspectIngestOIDC(req(jwt()), 'companions', options), 'issuer');
   assert.equal(await inspectIngestOIDC(req(jwt({iss:env.OIDC_ISSUER, repository_id:'0'})), 'companions', options), 'repository-id');
   assert.equal(await inspectIngestOIDC(req(jwt({iss:env.OIDC_ISSUER, workflow_ref:'x'})), 'companions', options), 'workflow-ref');
+});
+
+test('endpoint de altas: token limitado, sonda y escritura cifrada; no expone la bandeja', async (t) => {
+  t.mock.method(globalThis, 'fetch', fetcher);
+  let saved;
+  const db = { prepare(sql) { return { run: async()=>({}), bind(...params) {
+    return { run:async()=>{if(sql.startsWith('INSERT')) saved={enc:params[1],updated:params[2]};}, first:async()=>saved };
+  }}; }};
+  const env = { DB: db, EMAIL_SECRET:'1:secret-only-for-the-test-12345678901234567890', ADMIN_TOKEN:'test-admin' };
+  const ctx=(token,body={},method='POST')=>({request:req(token,body,method),env});
+  const token=jwt({aud:'river-guide-member-sheet'});
+  assert.equal((await memberImport(ctx(jwt(),{probe:true}))).status,401);
+  assert.equal((await memberImport(ctx('test-admin',{probe:true}))).status,401);
+  assert.equal((await memberImport(ctx(token,{probe:true}))).status,200);
+  assert.equal(saved,undefined);
+  const x={name:'Example Person',email:'fixture@example.test',paid:false,number:null};
+  const res=await memberImport(ctx(token,{people:[x]}));
+  assert.equal(res.status,200); assert.equal((await res.json()).count,1);
+  assert.ok(saved.enc && !saved.enc.includes(x.email) && !saved.enc.includes(x.name));
+  assert.equal((await memberImport(ctx(token,{},'GET'))).status,405);
+  const previous=saved.enc;
+  assert.equal((await memberImport(ctx(token,{people:[]}))).status,400);
+  assert.equal(saved.enc,previous);
 });

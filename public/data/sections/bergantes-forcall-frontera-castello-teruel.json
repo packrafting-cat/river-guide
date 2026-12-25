@@ -19,7 +19,9 @@
   "transport": "Dos coches",
   "extra": null,
   "author": {
-    "name": null
+    "name": "David Fabregat",
+    "id": "david-fabregat",
+    "avatar": null
   },
   "spotify": {
     "id": "0HHIbFhmTXsIzz2VUmkH96",
@@ -160,10 +162,11 @@
     "trailCode": "https://thetrailcode.com/rios/bergantes/forcall-a-la-poza-de-las-dos-rocas"
   },
   "companions": [
+    "david-fabregat",
     "luis-mora",
-    "carlos-izquierdo"
+    "carlos-izquierdo",
+    "diego-kersting"
   ],
-  "companionsOthers": 2,
   "repeats": 4,
   "countries": null,
   "track": {

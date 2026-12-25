@@ -54,7 +54,7 @@ test('el avatar se guarda, se ve si la ficha es pública y el anterior se borra'
 test('sin ficha pública, o con la retirada pendiente, solo lo ve administración', async () => {
   const a = await setup(), ivo = await a.put('ivo', 1);
   assert.equal(await a.see(ivo), 404); assert.equal(await a.see(ivo, true), 200);
-  for (const d of [{ publish: false }, { deleted: true }, { mergeInto: 'ivo' }]) { const s = await setup({ ana: d }), u = await s.put('ana', 1); assert.equal(await s.see(u), 404); }
+  for (const d of [{ publish: false }, { deleted: true }, { mergeInto: 'ivo' }]) { const s = await setup(), u = await s.put('ana', 1); await s.go('decisions', { method: 'PUT', body: JSON.stringify({ comp: { ana: d } }) }); assert.equal(await s.see(u), 404); }
   const ok = await setup({ ana: { name: 'Ana B.' } }); assert.equal(await ok.see(await ok.put('ana', 1)), 200);
 });
 test('no entra lo que no es un JPEG ni un compañero desconocido', async () => {
@@ -77,9 +77,33 @@ test('solo se traen fotos de los sitios conocidos', async (t) => {
   for (const u of ['http://lh3.googleusercontent.com/a', 'https://127.0.0.1/a', 'https://lh3.googleusercontent.com.malo.test/a', 'https://yo@lh3.googleusercontent.com/a', 'no']) assert.equal((await fetchSource(u)).status, 400, u);
   assert.equal(asked.length, 0);
   assert.equal((await fetchSource('https://lh3.googleusercontent.com/pw/abc=w200')).type, 'image/jpeg');
-  assert.equal(asked[0], 'https://lh3.googleusercontent.com/pw/abc=w1600-h1600');
+  assert.equal(asked[0], 'https://lh3.googleusercontent.com/pw/abc=w4096-h4096');
+  await fetchSource('https://exposure.accelerator.net/a/original.jpg;resize(1400,_).jpg?auto=webp');
+  assert.equal(asked[1], 'https://exposure.accelerator.net/a/original.jpg?auto=webp', 'sin ampliar');
   assert.equal((await fetchSource('https://exposure.accelerator.net/html')).status, 502);
 });
 test('las páginas de administración no usan la clave antigua', () => {
   assert.ok(!/headers\(\)/.test(readFileSync(new URL('../public/admin/companeros/fotos/fotos.js', import.meta.url), 'utf8')));
+});
+test('las candidatas y el avatar se guardan por separado, sin pisarse', async () => {
+  const { go, put } = await setup(), p = { url: 'https://lh3.googleusercontent.com/pw/x' };
+  const save = async (selection) => (await (await go('photos', { method: 'PUT', body: JSON.stringify({ id: 'ana', selection }) })).json()).selection;
+  assert.equal((await save({ candidates: [p] })).candidates.length, 1);
+  const url = await put('ana', 1);
+  assert.deepEqual([(await save({ gallery: [p] })).avatar.url, (await save({ candidates: [] })).gallery.length], [url, 1]);
+  const s = await save({ avatar: null });
+  assert.equal(s.avatar, null); assert.equal(s.gallery.length, 1); assert.deepEqual(s.candidates, []);
+});
+test('foto subida: la entera es privada, se conserva para reencuadrar y se borra al cambiar de avatar', async () => {
+  const { env, go, put, see } = await setup(), up = async (q, n, size = 400) => { const b = new Uint8Array(size).fill(n); b.set([0xff, 0xd8, 0xff]); return go(`avatar/ana${q}`, { method: 'POST', body: b }); };
+  // El ayudante «go» quita la consulta de la ruta, pero la petición la lleva.
+  const original = (await (await up('?entera=1', 7, 900e3)).json()).url, url = (await (await up('', 8)).json()).url;
+  assert.equal((await up('', 9, 900e3)).status, 413, 'el recorte sigue con su tope');
+  const r = await (await go('photos', { method: 'PUT', body: JSON.stringify({ id: 'ana', selection: { avatar: { url, original, crop: { x: 0, y: 0.5, z: 2 } } } }) })).json();
+  assert.equal(r.selection.avatar.original, original);
+  assert.deepEqual([await see(url), await see(original), await see(original, true)], [200, 404, 200]);
+  assert.ok(!JSON.stringify(await (await go('public-photos', { admin: false })).json()).includes(original));
+  await put('ana', 1);
+  assert.equal(await see(original, true), 404);
+  assert.equal(env.DB.sql.prepare('SELECT count(*) n FROM companion_avatars').get().n, 1);
 });

@@ -79,16 +79,16 @@
     "station": {
       "src": "saih-tajo",
       "id": "AR04",
-      "api": false
+      "api": true
     },
     "stations": [
       {
         "src": "saih-tajo",
         "id": "AR04",
-        "api": false,
+        "api": true,
         "name": "SAIH Tajo",
         "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR04#nav",
-        "label": "AR-04 Guadiela en La Ruidera"
+        "label": "La Ruidera"
       }
     ]
   },

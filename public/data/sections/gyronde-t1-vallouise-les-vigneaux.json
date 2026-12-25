@@ -151,6 +151,7 @@
   "companions": [
     "kim-saemen"
   ],
+  "companionsOthers": 1,
   "points": [
     {
       "type": "bridge",

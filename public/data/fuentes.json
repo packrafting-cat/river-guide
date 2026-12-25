@@ -120,6 +120,21 @@
     "order": 8
   },
   {
+    "id": "whitewater-journal",
+    "name": "Whitewater Journal",
+    "type": "App y web",
+    "coverage": "Alpes, Alemania, Francia, Italia y otros países de Europa",
+    "web": "https://www.whitewater-journal.com/",
+    "flow": true,
+    "api": "",
+    "license": "Sin licencia de reutilización indicada: solo enlazamos",
+    "price": "Gratis con anuncios + suscripción",
+    "logo": null,
+    "description": "Diario de descensos para kayakistas (en alemán): apuntas tus bajadas y el bote, y consultas tramos y niveles de los ríos.",
+    "tramos": 0,
+    "order": 8
+  },
+  {
     "id": "wikiloc",
     "name": "Wikiloc",
     "type": "Web de tracks",

@@ -3,7 +3,8 @@
 // Con pick = true, el embarque y el desembarque se marcan en el mapa (rutas sin GPX).
 import { mountPicker } from '/js/point-picker.js?v=2';
 import { sourceList } from '/js/puntos-fuentes.js?v=4';
-import { TRANSPORT, splitTransport } from '/js/tramo-info.js?v=23';
+import { durationText } from '/js/gpx-stats.js?v=2';
+import { TRANSPORT, splitTransport } from '/js/tramo-info.js?v=24';
 import { countryPicker, countryLabel, canonicalCountry } from '/js/paises.js?v=4';
 import { ownFields, ownRange, rangeText } from '/js/rango.js?v=1';
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -71,6 +72,10 @@ const sourcesHtml = (f) => sourceList(f).map((x) => `<li><a href="${esc(x.url)}"
 /** Pinta la ficha en root. Devuelve { get() → campos, set(campos), completeness() }. */
 export function mountFicha(root, { fields = {}, stats = null, track = [], admin = false, onChange = () => {}, storyTitle = '📝 Texto original de quien aporta la ruta', storyPh = 'Cuéntanos la ruta con tus palabras: la IA puede convertirlo en la ficha. Esto no se publica tal cual.', changed = null, pick = false, center = null, ranges = [] } = {}) {
   const f = { ...fields };
+  // Circular: lo que diga la ficha y, en una ruta nueva sin decirlo, lo que se ve en el GPX o en los puntos (menos de 300 m).
+  const ends = [f.startLat, f.startLon, f.endLat, f.endLon].map((v) => (v ? Number(v) : NaN));
+  const near = ends.every(Number.isFinite) && Math.hypot(ends[2] - ends[0], (ends[3] - ends[1]) * Math.cos((ends[0] * Math.PI) / 180)) * 111.2 < 0.3;
+  const loop = f.loop ? f.loop === 's' : !changed && (stats ? !!stats.loop : near);
   const days = stats?.days?.length > 1 ? stats.days : null;
   root.innerHTML = `<article class="pf">
     <p class="pf-crumbs">${editable('country', countryLabel(f.country), 'País')} › ${editable('region', f.region, 'Región')} › ${editable('area', f.area, 'Zona o comarca')}</p>
@@ -78,6 +83,7 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
     <div class="pf-facts">
       <label><span>Dificultad</span>${select('difficulty', f.difficulty, GRADES, 'Elige…')}</label>
       <label><span>Distancia</span><span class="pf-num">${editable('km', f.km, 'km')} km</span></label>
+      <div class="pf-fact"><span>Recorrido</span><label class="pf-loop"><input type="checkbox" data-f="loop"${loop ? ' checked data-was' : ''}> <span>↻ Ruta circular</span></label><small>Empieza y acaba casi en el mismo sitio.</small></div>
       <label><span>Duración</span>${editable('duration', f.duration, 'p. ej. 3 h o 3 días')}</label>
       <div class="pf-fact pf-wide"><span>Lanzadera / logística</span><small>Puedes marcar varios</small>${transportPicker(f.transport, 'data-f="transport"')}</div>
       <label><span>Agua</span>${select('water', f.water || 'river', WATER, 'Elige…')}</label>
@@ -112,7 +118,8 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
 
   const read = () => {
     root.querySelectorAll('[data-f]').forEach((el) => {
-      const v = 'multi' in el.dataset ? readMulti(el) : el.matches('input, select') ? el.value : el.textContent.replace(/\u00a0/g, ' ').trim();
+      // «n» solo si se ha quitado: sin marcar y sin haberlo estado, no se dice nada.
+      const v = el.type === 'checkbox' ? (el.checked ? 's' : 'was' in el.dataset ? 'n' : '') : 'multi' in el.dataset ? readMulti(el) : el.matches('input, select') ? el.value : el.textContent.replace(/\u00a0/g, ' ').trim();
       if (v) f[el.dataset.f] = el.dataset.f === 'country' ? canonicalCountry(v) : v; else delete f[el.dataset.f];
     });
     return f;
@@ -168,7 +175,7 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
   setTimeout(mark, 0);
   return {
     get: read,
-    set(nf) { Object.assign(f, nf); for (const [k, v] of Object.entries(nf)) { const el = root.querySelector(`[data-f="${k}"]`); if (!el) continue; if ('multi' in el.dataset) { el.outerHTML = transportPicker(v, `data-f="${k}"`); f[k] = splitTransport(v).join(', '); } else if (el.matches('input, select')) { if (el.tagName === 'SELECT' && v && ![...el.options].some((o) => o.value === v)) el.add(new Option(v, v)); el.value = v; } else el.textContent = k === 'country' ? countryLabel(v) : v; }
+    set(nf) { Object.assign(f, nf); for (const [k, v] of Object.entries(nf)) { const el = root.querySelector(`[data-f="${k}"]`); if (!el) continue; if (el.type === 'checkbox') { el.checked = v === 's'; if (v) el.dataset.was = ''; } else if ('multi' in el.dataset) { el.outerHTML = transportPicker(v, `data-f="${k}"`); f[k] = splitTransport(v).join(', '); } else if (el.matches('input, select')) { if (el.tagName === 'SELECT' && v && ![...el.options].some((o) => o.value === v)) el.add(new Option(v, v)); el.value = v; } else el.textContent = k === 'country' ? countryLabel(v) : v; }
       root.querySelectorAll('[data-stars]').forEach((box) => { if (box.dataset.stars in nf) paintStars(box); });
       if ('sources' in nf) { const b = root.querySelector('#pf-sources'); b.hidden = !nf.sources; b.querySelector('ul').innerHTML = sourcesHtml(f); }
       if (['startLat', 'startLon', 'endLat', 'endLon'].some((k) => k in nf)) { showCoords(); picker?.set({ start: pointOf('start'), end: pointOf('end') }); }
@@ -176,7 +183,8 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
     lookAt: (p) => picker?.lookAt(p),
     access: (l) => picker?.access(l),
     completeness() {
-      const need = ['river', 'section', 'country', 'region', 'difficulty', 'km', 'transport', 'putIn', 'takeOut', 'description', 'highlights'];
+      const need = ['river', 'section', 'country', 'region', 'difficulty', 'km', 'transport', 'putIn', 'takeOut', 'description', 'highlights']
+        .filter((k) => k !== 'transport' || !(f.loop === 's' && ['lake', 'sea'].includes(f.water))); // una vuelta por el agua no lleva lanzadera
       const ok = need.filter((k) => f[k]);
       return { ok: ok.length, total: need.length, missing: need.filter((k) => !f[k]) };
     },
@@ -190,7 +198,7 @@ export function fieldsFromStats(stats, extra = {}) {
     km: String(stats.km).replace('.', ','),
     startLat: String(stats.start[0]), startLon: String(stats.start[1]), endLat: String(stats.end[0]), endLon: String(stats.end[1]),
     date: stats.dateStart || '',
-    duration: days > 1 ? `${days} días` : stats.movingHours ? `${Math.max(1, Math.round(stats.movingHours))} h` : '',
+    duration: days > 1 ? `${days} días` : durationText(stats.movingHours),
     transport: days > 1 ? 'Packraft MultiDay' : '',
     days: days > 1 ? String(days) : '',
     ...extra,
@@ -198,7 +206,7 @@ export function fieldsFromStats(stats, extra = {}) {
 }
 
 /** Nombres legibles de los campos (para avisos de lo que falta). */
-export const LABELS = { park: 'furgo', localContact: 'contacto local', lodging: 'dónde dormir', food: 'dónde comer', activities: 'actividades', gauge: 'medidor', flowMin: 'caudal mínimo', flowGoodMin: 'caudal ideal desde', flowGoodMax: 'caudal ideal hasta', pointsFrom: 'origen de los puntos', sources: 'fuentes', flowMax: 'caudal máximo', flowSource: 'fuente del rango', wikilocUrl: 'Wikiloc', photosUrl: 'fotos', videoUrl: 'vídeo', blogUrl: 'blog', duration: 'duración', basin: 'cuenca', area: 'zona', ratingWW: 'aguas bravas', ratingScenery: 'paisaje', water: 'agua', startLat: 'latitud del embarque', startLon: 'longitud del embarque', endLat: 'latitud del desembarque', endLon: 'longitud del desembarque', river: 'río', section: 'nombre del tramo', country: 'país', region: 'región', difficulty: 'dificultad', km: 'distancia', category: 'tipo de ruta', transport: 'logística', putIn: 'embarque', takeOut: 'desembarque', description: 'descripción', highlights: 'rápidos y peligros' };
+export const LABELS = { park: 'furgo', localContact: 'contacto local', lodging: 'dónde dormir', food: 'dónde comer', activities: 'actividades', gauge: 'medidor', flowMin: 'caudal mínimo', flowGoodMin: 'caudal ideal desde', flowGoodMax: 'caudal ideal hasta', pointsFrom: 'origen de los puntos', sources: 'fuentes', flowMax: 'caudal máximo', flowSource: 'fuente del rango', wikilocUrl: 'Wikiloc', photosUrl: 'fotos', videoUrl: 'vídeo', blogUrl: 'blog', duration: 'duración', basin: 'cuenca', area: 'zona', ratingWW: 'aguas bravas', ratingScenery: 'paisaje', water: 'agua', startLat: 'latitud del embarque', startLon: 'longitud del embarque', endLat: 'latitud del desembarque', endLon: 'longitud del desembarque', loop: 'ruta circular', river: 'río', section: 'nombre del tramo', country: 'país', region: 'región', difficulty: 'dificultad', km: 'distancia', category: 'tipo de ruta', transport: 'logística', putIn: 'embarque', takeOut: 'desembarque', description: 'descripción', highlights: 'rápidos y peligros' };
 
 /** Rangos de las demás fuentes, para enseñarlos junto al formulario. */
 export const otherRanges = (s) => (s?.flow?.ranges || []).filter((r) => r !== ownRange(s.flow));
@@ -217,6 +225,7 @@ export function sectionToFields(s) {
     gauge: fl.gauge, ...ownFields(fl),
     wikilocUrl: l.wikiloc, photosUrl: l.photos, videoUrl: (s.videos || [])[0]?.url || l.video, blogUrl: l.blog,
     startLat: s.start?.[0] != null ? String(s.start[0]) : '', startLon: s.start?.[1] != null ? String(s.start[1]) : '',
+    loop: s.track?.loop ? 's' : '',
     endLat: s.end?.[0] != null ? String(s.end[0]) : '', endLon: s.end?.[1] != null ? String(s.end[1]) : '',
   };
   for (const k of Object.keys(f)) if (f[k] == null || f[k] === '' || typeof f[k] === 'object') delete f[k];
@@ -226,7 +235,7 @@ export function sectionToFields(s) {
 /** Cabecera de la pestaña «Rutas» que corresponde a cada campo (para pasar los cambios a la hoja). */
 export const FIELD_HEADERS = {
   river: 'Río', section: 'Tramo', country: 'País', region: 'Región 1', area: 'Región 2', basin: 'Cuenca Hidrográfica',
-  putIn: 'Inicio', takeOut: 'Fin', place: 'Ubicación', km: 'km', duration: 'Duración', difficulty: 'river_class', category: 'Categoría',
+  putIn: 'Inicio', takeOut: 'Fin', loop: 'Circular', place: 'Ubicación', km: 'km', duration: 'Duración', difficulty: 'river_class', category: 'Categoría',
   transport: 'Transporte', ratingWW: 'WW', ratingScenery: 'Paisaje', highlights: 'Rapidos, peligros o otros sitios de interés principal',
   description: 'Descripción', lodging: 'Alojamiento recomendado', food: 'Donde comer?', activities: 'Actividades complementarias',
   park: 'Park4Night', localContact: 'Club o contacto local o posibles guías', gauge: 'Medidor', flowMin: 'Caudal Min', flowGoodMin: 'Caudal Ideal Min', flowGoodMax: 'Caudal Ideal Max', flowMax: 'Caudal Max',

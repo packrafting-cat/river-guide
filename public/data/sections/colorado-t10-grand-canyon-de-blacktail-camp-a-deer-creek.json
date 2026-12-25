@@ -193,16 +193,21 @@
     "kml": "https://drive.google.com/uc?export=download&id=1UN5cSZkrCP7nZS_uN3JCyv4ORou8lYB0"
   },
   "companions": [
+    "holt",
+    "chris",
+    "bryan",
+    "ramon",
     "cesar-pasadas",
     "laia-vidal",
     "luis-mora",
     "jules-galende",
+    "david-fabregat",
     "vanessa-boldu",
     "edu-munoz",
     "oscar-perez",
     "sergi-tur"
   ],
-  "companionsOthers": 7,
+  "companionsOthers": 2,
   "points": [
     {
       "type": "camp",

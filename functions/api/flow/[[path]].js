@@ -37,6 +37,7 @@ import { due } from '../../_lib/invitaciones-programadas.js';
 import { sendDue } from '../../_lib/members.js';
 import { notifyAdmins } from '../../_lib/push.js';
 import { judge } from '../../_lib/flow-alerts.js';
+import { bySource } from '../../../public/js/rango-modelo.js';
 import { ensureFlow, lastFrom, merge, readPoints, round, savePoints, stationRow, thin, unpack } from '../../_lib/flow-store.js';
 
 const SOURCES = { ...BASE_SOURCES, ehyd, 'arpa-piemonte': arpaPiemonte, 'cfr-toscana': cfrToscana, rivermap: redSource };
@@ -214,10 +215,15 @@ const DAILY = {
   'saih-ebro': { credit: 'SAIH Ebro', extremes: true, async get(sid, from, env) {
     return (await ebroDays(env, sid)).map(([d, q, qmin, qmax, h, hmin, hmax]) => [ebroTime(d) + 12 * HOUR, q, h, qmin, hmin, qmax, hmax]).filter((p) => p[0] >= from);
   } },
-  // Medias diarias guardadas en la guía. Júcar: Anuario de Aforos, hasta septiembre de 2022 (scripts/anuario-aforos-historico.mjs).
+  // Augas de Galicia: resúmenes históricos UTC descargados del portal oficial.
+  // Caudal medio, mínimo y máximo; nivel medio en metros, sin extremos de nivel cuando no constan.
+  'augas-galicia': { credit: 'Augas de Galicia · MeteoGalicia (Xunta de Galicia)', v: 1, extremes: true, extremesBy: { q: true, h: false }, async get(sid, from, env) {
+    return (await savedDays(env, 'augas-galicia', sid)).map(([d, q, qmin, qmax, h, hmin, hmax]) => [ebroTime(d) + 12 * HOUR, q, h, qmin, hmin, qmax, hmax]).filter((p) => p[0] >= from);
+  } },
+  // Medias diarias guardadas en la guía. Júcar y Tajo: Anuario de Aforos, hasta septiembre de 2022 (scripts/anuario-aforos-historico.mjs).
   // Cantábrico: lo mismo y, desde entonces, la descarga de su SAI (scripts/sai-cantabrico-historico.mjs); donde no hay caudal, nivel.
   // `v` cambia cuando se añaden días, para no servir la copia guardada en la caché.
-  ...Object.fromEntries([['saih-jucar', () => 'Anuario de Aforos, MITECO', 1], ['saih-cantabrico', (sid) => (gotaStation('saih-cantabrico', sid)?.roea ? 'Anuario de Aforos, MITECO, y SAI Cantábrico' : 'SAI Cantábrico'), 2]].map(([src, credit, v]) => [src, { credit, v, async get(sid, from, env) {
+  ...Object.fromEntries([['saih-jucar', () => 'Anuario de Aforos, MITECO', 1], ['saih-tajo', () => 'Anuario de Aforos, MITECO', 1], ['saih-cantabrico', (sid) => (gotaStation('saih-cantabrico', sid)?.roea ? 'Anuario de Aforos, MITECO, y SAI Cantábrico' : 'SAI Cantábrico'), 2]].map(([src, credit, v]) => [src, { credit, v, async get(sid, from, env) {
     return (await savedDays(env, src, sid)).map(([d, q, , , h]) => [ebroTime(d) + 12 * HOUR, q, h ?? null]).filter((p) => p[0] >= from);
   } }])),
 };
@@ -352,8 +358,8 @@ async function station(db, env, request, src, sid) {
     series = statPts.map((p) => [p[0], p[1], p[2]]);
   }
   let daily = null;
-  if (all || days > 30) {
-    const to = series.length ? series[0][0] - (long ? 12 * HOUR : 0) : Date.now();
+  if (all || days > 30 || (src === 'augas-galicia' && days >= 7)) {
+    const to = series.length ? (src === 'augas-galicia' ? Math.floor(series[0][0] / DAY) * DAY : series[0][0] - (long ? 12 * HOUR : 0)) : Date.now();
     const d = await dailyBefore(src, sid, all ? ALL_FROM : t0, to, env);
     if (d.length) {
       // Sin lecturas propias, el histórico acaba el último día de la fuente, no hoy.
@@ -362,7 +368,7 @@ async function station(db, env, request, src, sid) {
       const gap = series.length && to - end > 60 * DAY;
       series = [...d.map((p) => p.slice(0, 3)), ...series];
       statPts = [...d, ...statPts];
-      daily = { from: d[0][0], until: gap ? end : until, ...(gap ? { gapTo: to } : {}), n: d.length, credit: typeof DAILY[src].credit === 'function' ? DAILY[src].credit(sid) : DAILY[src].credit, ...(DAILY[src].extremes ? { extremes: true } : {}) };
+      daily = { from: d[0][0], until: gap ? end : until, ...(gap ? { gapTo: to } : {}), n: d.length, credit: typeof DAILY[src].credit === 'function' ? DAILY[src].credit(sid) : DAILY[src].credit, ...(DAILY[src].extremes ? { extremes: true } : {}), ...(DAILY[src].extremesBy ? { extremesBy: DAILY[src].extremesBy } : {}) };
     }
   }
   const stats = statsFor(statPts, all ? ALL_FROM : t0);
@@ -389,7 +395,7 @@ async function station(db, env, request, src, sid) {
   }
   const last = tq || th ? { t: Math.max(tq || 0, th || 0), q: vq, tq, h: vh, th } : null;
   return json({
-    station: { src, id: sid, name: info.name, url: info.url || S.page(sid), tramos: info.tramos?.length || 0 },
+    station: { src, id: sid, name: info.name, url: src === 'augas-galicia' ? S.page(sid) : info.url || S.page(sid), tramos: info.tramos?.length || 0 },
     source: { name: S.name, country: S.country, license: S.license, ...(S.licenseUrl ? { licenseUrl: S.licenseUrl, changes: S.changes } : {}), credit: S.credit, ...(S.short ? { short: S.short } : {}), home: S.home, ...(S.step ? { step: S.step } : {}), ...(S.staleHours ? { staleHours: S.staleHours } : {}) },
     last, trend: { q: trend(recent, 1), h: trend(recent, 2) }, stale: last ? Date.now() - last.t > freshMs(src) : null,
     series, days: all ? 'all' : days, stats, step: step ? step / DAY : long ? 1 : null,
@@ -538,13 +544,14 @@ async function levels(db, env, request) {
     const a = alerts.get(id);
     const js = keys.map((k) => rows.get(k)).filter((r) => r?.last_t)
       .map((r) => {
-        const x = judge({ t: r.last_t, q: r.q, tq: r.tq, h: r.h, th: r.th }, a?.stations.includes(r.key) ? a.ranges : []);
-        return x && { ...x, fresh: now - x.t <= freshMs(r.key.split(':')[0]) };
+        const last = { t: r.last_t, q: r.q, tq: r.tq, h: r.h, th: r.th }, ranges = a?.stations.includes(r.key) ? a.ranges : [];
+        const x = judge(last, ranges);
+        return x && { ...x, by: bySource(last, ranges, x), fresh: now - x.t <= freshMs(r.key.split(':')[0]) };
       }).filter(Boolean);
     if (!js.length) continue;
     const j = js.find((x) => x.fresh) || js[0];
     const l = !j.fresh ? 'stale' : !j.level ? 'norange' : j.level === 'in' ? 'good' : j.level;
-    tramos[id] = { l, on: j.on, v: j.v, t: j.t };
+    tramos[id] = { l, on: j.on, v: j.v, t: j.t, ...j.by }; // s, a, m y d: qué fuente manda y qué dicen las demás
   }
   // Tramos con el medidor de RiverMap. En los nuestros, solo si los de la hoja no dan una lectura reciente. En los importados, si no tiene una lectura reciente, vale antes la de referencia.
   const gauges = red.r.size ? await redGauges(env, request) : {}, old = new Map();
@@ -552,7 +559,7 @@ async function levels(db, env, request) {
     for (const [id, r] of Object.entries(gauges[uuid] || {})) {
       const j = judge(last, r ? [{ src: 'Rivermap', on: r[0], min: r[1], gmin: r[2], gmax: r[3], max: r[4] }] : []);
       if (!j) continue;
-      const x = { l: !j.level ? 'norange' : j.level === 'in' ? 'good' : j.level, on: j.on, v: j.v, t: j.t };
+      const x = { l: !j.level ? 'norange' : j.level === 'in' ? 'good' : j.level, on: j.on, v: j.v, t: j.t, ...(j.r ? { s: 'Rivermap' } : {}) };
       // Su medidor manda si es el único con rango: el nuestro solo daría «sin rango».
       if (tramos[id] && tramos[id].l !== 'stale' && !(tramos[id].l === 'norange' && j.level && now - j.t <= FRESH)) continue;
       if (now - j.t <= FRESH) tramos[id] = x; else old.set(id, { ...x, l: 'stale' });

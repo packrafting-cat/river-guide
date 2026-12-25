@@ -79,16 +79,16 @@
     "station": {
       "src": "saih-tajo",
       "id": "AR28",
-      "api": false
+      "api": true
     },
     "stations": [
       {
         "src": "saih-tajo",
         "id": "AR28",
-        "api": false,
+        "api": true,
         "name": "SAIH Tajo",
         "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR28#nav",
-        "label": "AR-28 La Iglesuela"
+        "label": "La Iglesuela"
       }
     ]
   },

@@ -114,7 +114,9 @@
     "kml": "https://drive.google.com/uc?export=download&id=1j_WU57zVtnMYjbE3vwEdQ0t5nrAbSTWI",
     "trailCode": "https://thetrailcode.com/rios/ter/la-pilastra-a-fontajau"
   },
-  "companions": [],
+  "companions": [
+    "romeu"
+  ],
   "countries": [
     "España",
     "Catalunya"

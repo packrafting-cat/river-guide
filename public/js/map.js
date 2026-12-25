@@ -5,8 +5,8 @@ import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.j
 import { openGallery, tramoPhotos } from './gallery.js?v=2';
 import { chroniclesHtml } from './cronicas.js';
 import { hazardBox, hazardInfo } from './peligros.js?v=1';
-import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge, riverMapNote } from './tramo-info.js?v=23';
-import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=19';
+import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge, riverMapNote } from './tramo-info.js?v=24';
+import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=23';
 import { noteText, starButton } from './nota-caudal.js?v=1';
 import { MORE, baseLayer, mainLayers, mapName } from './fondos.js';
 import { DEFAULTS, layersReset, getSettings, setSettings, fmtDist } from './settings.js?v=3';
@@ -19,7 +19,9 @@ import { riverMapMarker, searchKey } from './rivermap-layer.js?v=6';
 import { riverMapUrl, riverMapLink } from './rivermap-enlace.js';
 import { placePath, countryList, regionIsCountry } from './places.js';
 import { ignoreUrlLayers } from './bienvenida-modelo.js?v=4';
-import { WATER, paintOf, FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=9';
+import { WATER, paintOf, FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=11';
+import { SOURCES, rangeInBlock } from './rango-modelo.js?v=2';
+import { mainPick, setMain } from './rango-segun.js?v=2';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -645,12 +647,25 @@ function overLegend() {
 }
 new ResizeObserver(overLegend).observe($('#legend'));
 addEventListener('resize', overLegend);
+/** «Rango según»: con qué fuente se colorea la capa. El desplegable va encima, transparente y a 16 px, para que iOS no haga zoom. */
+function pickHtml() {
+  const now = mainPick();
+  return `<label class="lg-pick"><span>según</span> <b>${SOURCES.find(([k]) => k === now)[1]}</b><i aria-hidden="true">▾</i><select id="lg-rango" aria-label="Rango según">${SOURCES.map(([k, t]) => `<option value="${k}"${k === now ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`;
+}
+document.addEventListener('rg:rango', () => {
+  if (!flowReady()) return;
+  const open = $('#nota-caudal-mapa')?.hidden === false, focus = document.activeElement?.id === 'lg-rango';
+  buildLegend(); onLevels();
+  if (open) $('#legend .fn-star')?.click();
+  if (focus) $('#lg-rango')?.focus({ preventScroll: true });
+});
 /** Leyenda: dificultad y, con la capa de caudal activada, también los niveles de agua. */
 function buildLegend() {
-  const flow = map.hasLayer(flowLayer) ? `<span class="legend-flow"><span class="legend-t"><b>Caudal</b>${starButton}</span>${[...FLOW_LEVELS.filter((l) => l.id !== 'stale'), WATER].map((l) => `<span title="${l.title}"><i style="background:${l.color}"></i>${l.label}</span>`).join('')}</span>` : '';
+  const flow = map.hasLayer(flowLayer) ? `<span class="legend-flow"><span class="legend-t"><b>Caudal</b>${starButton}${pickHtml()}</span>${[...FLOW_LEVELS.filter((l) => l.id !== 'stale'), WATER].map((l) => `<span title="${l.title}"><i style="background:${l.color}"></i>${l.label}</span>`).join('')}</span>` : '';
   $('#legend').innerHTML = flow + '<span class="legend-grades">' + GRADES.map((g) => `<span><i style="background:${g.color}"></i>${g.label}</span>`).join('')
     + '<span title="Tramo de guía: aún no lo hemos bajado"><i class="nr-ring"></i>No realizado</span>'
     + '<span class="legend-rm" title="Tramo importado de RiverMap"><i class="rm-dot"></i><img class="rm-ico" src="/img/fuentes/rivermap.png" alt=""> RiverMap</span></span>' + (flow ? `<p class="fn-note" id="nota-caudal-mapa" hidden>${noteText}</p>` : '');
+  $('#lg-rango')?.addEventListener('change', (e) => setMain(e.target.value));
   $('#legend .fn-star')?.addEventListener('click', (e) => {
     const n = $('#nota-caudal-mapa'); n.hidden = !n.hidden;
     e.currentTarget.setAttribute('aria-expanded', String(!n.hidden));
@@ -881,7 +896,7 @@ function detailHtml(d) {
   // Plegado: el valor de ahora y el rango ya salen arriba (data-flow-status). Se carga al abrirlo.
   const flow = f && (f.min || f.good || f.max || f.gauge || live) ? `
     <details class="block flow-more"${d.kind === 'river' ? '' : ' open'}><summary><h3>Caudal</h3> <span class="cd-link">${f.stations?.length ? 'Ver gráfico y medidor' : 'Ver rango y medidor'}</span></summary>
-      ${f.min || f.good || f.max ? `<div class="flow flow-line">${f.min ? `<span><small>Mín.</small> ${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small> ${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small> ${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div><p class="note">${f.references?.length ? `Rangos del medidor ${d.rivermap ? "que usa RiverMap" : "propio"}${f.gauge ? " (" + esc(f.gauge) + ")" : ""}; no aplicables a ${d.rivermap ? "la estación oficial de esta ficha" : "las estaciones orientativas"}.` : (d.rivermap ? "Rango orientativo de RiverMap." : d.dataSource === "sup-embalses-rios" ? "Rango orientativo del libro «Rutas SUP en embalses y ríos»." : d.dataSource === "al-sur-del-pirineo" ? "Rango orientativo del libro «Al sur del Pirineo»." : "Rango orientativo de Packrafting.cat.")}</p>` : ''}
+      ${(f.min || f.good || f.max) && !rangeInBlock(f) ? `<div class="flow flow-line">${f.min ? `<span><small>Mín.</small> ${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small> ${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small> ${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div><p class="note">${f.references?.length ? `Rangos del medidor ${d.rivermap ? "que usa RiverMap" : "propio"}${f.gauge ? " (" + esc(f.gauge) + ")" : ""}; no aplicables a ${d.rivermap ? "la estación oficial de esta ficha" : "las estaciones orientativas"}.` : (d.rivermap ? "Rango orientativo de RiverMap." : d.dataSource === "sup-embalses-rios" ? "Rango orientativo del libro «Rutas SUP en embalses y ríos»." : d.dataSource === "al-sur-del-pirineo" ? "Rango orientativo del libro «Al sur del Pirineo»." : "Rango orientativo de Packrafting.cat.")}</p>` : ''}
       ${live ? '<div data-flow-live></div>' : f.gauge ? `<p>Medidor: ${f.gaugeUrl ? `<a href="${esc(f.gaugeUrl)}" target="_blank" rel="noopener">${esc(f.gauge)} ↗</a>` : esc(f.gauge)}</p>` : ''}
     </details>` : '';
   const draft = d.blogState === 'draft';
@@ -992,7 +1007,7 @@ async function select(id, { fly = true, first = false } = {}) {
     import('./descensos.js?v=7').then((m) => m.mountCardDescents(body, d)).catch(() => {});
     const more = body.querySelector('.flow-more'), openFlow = () => { if (more.open) { more.removeEventListener('toggle', openFlow); mountFlow(more.querySelector('[data-flow-live]'), d); } };
     if (more) { more.addEventListener('toggle', openFlow); openFlow(); }
-    mountFlowStatus(body.querySelector('[data-flow-status]'), d);
+    mountFlowStatus(body.querySelector('[data-flow-status]'), d, 'map');
     // Migas de pan: filtran el mapa por país, región o zona sin recargar la página.
     body.querySelectorAll('[data-crumb]').forEach((a) => a.addEventListener('click', (e) => {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;

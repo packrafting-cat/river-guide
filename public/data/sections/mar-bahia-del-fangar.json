@@ -104,9 +104,9 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178490807.kml"
   },
   "companions": [
-    "sam"
+    "sam",
+    "dolca"
   ],
-  "companionsOthers": 1,
   "countries": [
     "España",
     "Catalunya"

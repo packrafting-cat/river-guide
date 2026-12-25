@@ -50,7 +50,8 @@ const SOURCES = [
   ['rivermap', 'Rivermap', false, /rivermap\.(org|ch)/, /uuid=([0-9a-f-]{36})/i],
   ['riverlevels-uk', 'riverlevels.uk', false, /riverlevels\.uk/, /riverlevels\.uk\/([a-z0-9-]+)/i],
   // Fuentes que aparecen en la hoja (17/12). Algunas solo dan un mapa o una portada: sin código de estación.
-  ['saih-tajo', 'SAIH Tajo', false, /saihtajo\.chtajo\.es/, /estacion:([A-Z]{2}\d{2,3})/i],
+  // Tajo: como el Júcar (flow-gota.js). «estacion:AR21» o, en los enlaces nuevos, «#estacion=AR21», «#estacion=30628» o una suma, «#estacion=AR29-AR34».
+  ['saih-tajo', 'SAIH Tajo', (id) => !!gotaStation('saih-tajo', id), /saihtajo\.chtajo\.es/, /estacion[:=]([A-Z]{2}\d{2}(?:-[A-Z]{2}\d{2})*|\d{5})/i],
   // Cantábrico: como el Júcar (flow-gota.js). Su visor no tiene dirección por estación: el código va detrás de «#estacion=».
   ['saih-cantabrico', 'SAI Cantábrico', (id) => !!gotaStation('saih-cantabrico', id), /saichcantabrico\.es/, /estacion[=:/]([A-Z0-9]+)/i],
   // ACA: API REST abierta (plataforma Sentilo). El enlace es el de la API del sensor de caudal:

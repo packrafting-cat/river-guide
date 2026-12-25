@@ -67,10 +67,20 @@
   "flow": {
     "gauge": null,
     "gaugeUrl": "https://www.hydro.eaufrance.fr/stationhydro/Q515000201/fiche",
-    "min": null,
-    "good": null,
-    "max": null,
-    "units": null,
+    "min": "10",
+    "good": "45",
+    "max": "250",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 20,
+        "gmax": 90,
+        "max": 250
+      }
+    ],
     "station": {
       "src": "hubeau",
       "id": "Q515000201",
@@ -79,11 +89,27 @@
     "stations": [
       {
         "src": "hubeau",
+        "id": "Q523101001",
+        "api": true,
+        "name": "Hub'Eau / Vigicrues (Francia)",
+        "url": "https://www.hydro.eaufrance.fr/stationhydro/Q523101001/fiche",
+        "label": "Artiguelouve"
+      },
+      {
+        "src": "hubeau",
         "id": "Q515000201",
         "api": true,
         "name": "Hub'Eau / Vigicrues (Francia)",
         "url": "https://www.hydro.eaufrance.fr/stationhydro/Q515000201/fiche",
         "label": null
+      },
+      {
+        "src": "rivermap",
+        "id": "c3059651-9f73-3afc-9259-dfc16a1c56ec",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/c3059651-9f73-3afc-9259-dfc16a1c56ec"
       }
     ]
   },
@@ -103,6 +129,7 @@
   "videos": null,
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-campo-eslalom-pau-rio-ousse",
+    "rivermap": "https://rivermap.org/hinweise.php?id=5026",
     "photos": "https://photos.app.goo.gl/VeuBFnvMmPE4QH4g6"
   },
   "countries": null,

@@ -1,12 +1,14 @@
 // Validación de rutas aportadas por colaboradores: revisar y editar la ficha, aprobar o descartar y
 // pasar la fila a la hoja de rutas (instrucciones para Claude o fila para pegar).
-import { mountFicha, LABELS, sectionToFields, diffFields, FIELD_HEADERS, sheetValue, otherRanges } from '/js/ficha-editable.js?v=14';
-import { thin } from '/js/gpx-stats.js?v=1';
+import { mountFicha, LABELS, sectionToFields, diffFields, FIELD_HEADERS, sheetValue, otherRanges } from '/js/ficha-editable.js?v=16';
+import { thin } from '/js/gpx-stats.js?v=2';
 import { sourceList } from '/js/puntos-fuentes.js?v=4';
-import { existingHtml, newHtml, rmOf } from '/js/ruta-asistente.js?v=11';
+import { existingHtml, newHtml, rmOf } from '/js/ruta-asistente.js?v=12';
 import { riverMapUrl } from '/js/rivermap-enlace.js';
 import { ownRange, rangeText, touchesRange } from '/js/rango.js?v=1';
 import { findInSheet, markQuestion } from '/js/propuesta-en-hoja.js?v=3';
+import { ORIGIN, alertsOf, isLoop, originOf, originView, shown } from '/js/origen-campos.js?v=2';
+import { initials, photoOf } from '/js/cabecera-modelo.js';
 import { WAIT, askRefs, inviteHome, mountAsk } from './preguntas.js?v=3';
 import { api as request, can, gate } from '/admin/session.js?v=1';
 
@@ -29,9 +31,18 @@ $('#detail').addEventListener('click', async (e) => {
   link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 60e3);
 });
 const ST = { pending: 'Pendiente', approved: 'Aprobada', rejected: 'Descartada', imported: 'En la hoja' };
-const preview = new URLSearchParams(location.search).get('vista') === 'ficha';
-if (preview) document.body.classList.add('proposal-preview');
 let refs = {}; // propuestas con preguntas: 'sent' o 'answered'
+/** Fotos públicas de los compañeros; quien no tiene sale con sus iniciales. */
+const faces = Promise.all(['/data/companeros.json', '/api/companions/public-photos'].map((u) => fetch(u).then((x) => (x.ok ? x.json() : null)).catch(() => null)));
+async function paintFaces(root) {
+  const [roster, photos] = await faces;
+  for (const el of root.querySelectorAll('[data-face]:not(:empty)')) {
+    const url = el.dataset.face && photoOf(el.dataset.face, roster || [], photos || {});
+    if (!url || el.querySelector('img')) continue;
+    const i = new Image(); i.alt = ''; i.referrerPolicy = 'no-referrer'; i.onload = () => el.replaceChildren(i); i.src = url;
+  }
+}
+const faceHtml = (p) => `<span class="face" data-face="${esc(p.ficha || '')}" aria-hidden="true">${esc(initials(authorOf(p) || '?'))}</span>`;
 /** Quién la envió: a quien se le ha asignado o, si no, el nombre que puso. */
 const authorOf = (p) => p.by?.name || p.name || '';
 let all = [], filter = 'pending', cur = null, ficha = null, base = null, sec = null;
@@ -63,8 +74,9 @@ function renderList() {
   const counts = Object.fromEntries(Object.keys(ST).map((k) => [k, all.filter((p) => p.status === k).length]));
   $('#tabs').innerHTML = Object.entries(ST).map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${filter === k}">${l} (${counts[k]})</button>`).join('') + `<button type="button" data-f="all" aria-pressed="${filter === 'all'}">Todas (${all.length})</button>`;
   const list = all.filter((p) => filter === 'all' || p.status === filter);
-  $('#list').innerHTML = list.length ? list.map((p) => `<button type="button" class="li${cur?.id === p.id ? ' sel' : ''}" data-id="${p.id}"><b>${p.kind === 'edit' ? `✏️ Mejora: ${esc(p.sid)}` : esc([p.fields.river, p.fields.section].filter(Boolean).join(' · ') || `Propuesta ${p.id}`)}</b>
+  $('#list').innerHTML = list.length ? list.map((p) => `<button type="button" class="li${cur?.id === p.id ? ' sel' : ''}" data-id="${p.id}">${faceHtml(p)}<b>${p.kind === 'edit' ? `✏️ Mejora: ${esc(p.sid)}` : esc([p.fields.river, p.fields.section].filter(Boolean).join(' · ') || `Propuesta ${p.id}`)}</b>
     <small>#${p.id} · ${p.kind === 'edit' ? `${Object.keys(p.fields).filter((k) => k !== 'story' && k !== 'flowSource').length} cambios` : `${esc(p.fields.country || '¿país?')}${p.gpx ? '' : ' · sin GPX'}`} · ${esc(authorOf(p) || 'anónimo')} · ${esc(p.created.slice(0, 10))}</small><span class="tag t-${p.status}">${ST[p.status]}</span>${p.ai ? '<span class="tag">✨ IA</span>' : ''}${refs[p.id] ? `<span class="tag ${WAIT[refs[p.id]][1]}">${WAIT[refs[p.id]][0]}</span>` : ''}</button>`).join('') : '<p class="empty">No hay propuestas aquí.</p>';
+  paintFaces($('#list'));
 }
 $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; renderList(); } });
 $('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) open(Number(b.dataset.id)); });
@@ -94,8 +106,7 @@ async function renderPublicLink(p) {
   if (cur?.id !== p.id || !box.isConnected) return;
   if (href) box.innerHTML = `<a class="route-open" href="${esc(href)}" target="_blank" rel="noopener noreferrer">↗ Abrir ficha completa de la ruta</a>`;
   else {
-    box.innerHTML = `<div><a class="route-open" href="/admin/propuestas/?vista=ficha#${p.id}" target="_blank" rel="noopener noreferrer">↗ Vista previa de la ficha completa</a>
-      <small>La ficha pública todavía no está disponible. ${p.status === 'imported' ? 'Puedes lanzar la sincronización de la guía.' : 'Primero incorpora la ruta a la hoja «Rutas»; sincronizar por sí solo no añade una propuesta.'}</small>
+    box.innerHTML = `<div><small>La ficha pública todavía no está disponible. ${p.status === 'imported' ? 'Puedes lanzar la sincronización de la guía.' : 'Primero incorpora la ruta a la hoja «Rutas»; sincronizar por sí solo no añade una propuesta.'}</small>
       <div class="sync-actions"><button type="button" class="sync-force" data-sync>⟳ Forzar sincronización</button>
       <button type="button" data-check>Comprobar publicación</button>
       <a href="${SYNC_WORKFLOW}" target="_blank" rel="noopener noreferrer">GitHub Actions (manual) ↗</a></div>
@@ -145,21 +156,24 @@ async function open(id) {
   $('#detail').innerHTML = `
     <p class="msg" id="msg" hidden></p>
     <div class="meta"><span><b>#${cur.id}</b> <span class="tag t-${cur.status}">${ST[cur.status]}</span></span>
-      <span>Autor: <b data-author>${esc(authorOf(cur) || 'anónimo')}</b>${cur.email ? ` · <a href="mailto:${esc(cur.email)}">${esc(cur.email)}</a>` : ''}</span>
-      <span>Enviada: ${esc(cur.created.slice(0, 16).replace('T', ' '))}</span>
+      <span class="who">${faceHtml(cur)}<span>Autor: ${cur.ficha ? `<a href="/companeros/${encodeURIComponent(cur.ficha)}/" target="_blank" rel="noopener"><b data-author>${esc(authorOf(cur) || 'anónimo')}</b></a>` : `<b data-author>${esc(authorOf(cur) || 'anónimo')}</b>`}${cur.email ? ` · <a href="mailto:${esc(cur.email)}">${esc(cur.email)}</a>` : ''}</span></span>
+      <span>Enviada: ${esc(new Date(cur.created).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' }))}</span>
+      ${!edit && isLoop(cur.fields, s) ? '<span class="tag loop">↻ Ruta circular</span>' : ''}
       ${cur.gpx ? `<span>GPX${edit ? ' nuevo' : ''}: <a href="#" data-dl="${cur.gpx}.gpx">descargar</a> · <a href="#" data-dl="${cur.gpx}.kml">KML</a> · ${s.points || t.pts?.length || 0} puntos${s.creator ? ` · ${esc(s.creator)}` : ''}</span>` : edit ? '' : '<span><b class="no-gpx">Sin GPX</b>: comprueba el embarque y el desembarque en el mapa. El trazado se dibujará por el cauce.</span>'}
       ${edit ? `<span>Mejora de <a href="${esc(sec?.page || `/?t=${cur.sid}`)}" target="_blank" rel="noopener"><b>${esc(sec ? `${sec.river} · ${sec.section}` : cur.sid)}</b> ↗</a>${sec?.source?.row ? ` · fila ${sec.source.row} de «Rutas»` : ''}</span>` : ''}
       ${cur.fields.pointsFrom ? `<span>Puntos tomados de: ${esc(cur.fields.pointsFrom)}</span>` : ''}
+      ${reachHtml(cur)}
       ${cur.note ? `<span>Nota: ${esc(cur.note)}</span>` : ''}</div>
-    ${!preview && ['approved','imported'].includes(cur.status) ? '<div id="public-route" class="public-route"><small>Buscando la ficha pública…</small></div>' : ''}
+    ${['approved','imported'].includes(cur.status) ? '<div id="public-route" class="public-route"><small>Buscando la ficha pública…</small></div>' : ''}
     ${edit ? `<h3>Cambios propuestos</h3><div id="range"></div><div id="diff"></div>` : ''}
-    ${edit || preview ? '' : '<div id="dup"></div>'}
+    ${edit ? '' : '<div id="dup"></div><details class="org" id="org" open></details>'}
     <div id="ficha"></div>
     ${descentInfo(cur)}
-    ${preview ? '' : '<div id="asks"></div>'}
+    <div id="asks"></div>
     <div class="acts">
       <span class="grow" id="meter"></span>
       <label class="chk" title="Si está marcado, la fila lleva fecha y cuenta como descenso y km de Packrafting.cat (calendario y estadísticas)"><input type="checkbox" id="ours"> Cuenta como descenso nuestro</label>
+      <a class="see" id="see" href="/admin/propuestas/vista/?id=${cur.id}" target="_blank">👁 Ver cómo quedaría ↗</a>
       <button type="button" id="save">💾 Guardar</button>
       <button type="button" class="ai" id="ai">✨ IA</button>
       <button type="button" class="ok" id="approve">✓ Aprobar</button>
@@ -173,29 +187,29 @@ async function open(id) {
     <div id="out"></div>`;
   const startFields = edit ? { ...base, ...cur.fields } : cur.fields;
   for (const [k, v] of Object.entries(startFields)) if (v === '(vacío)') delete startFields[k];
-  ficha = mountFicha($('#ficha'), { fields: startFields, stats: cur.stats, track: thin(t.pts || []), admin: true, pick: !edit && !preview, onChange: () => { if (ficha) meter(); },
+  ficha = mountFicha($('#ficha'), { fields: startFields, stats: cur.stats, track: thin(t.pts || []), admin: true, pick: !edit, onChange: () => { if (ficha) meter(); },
     ...(edit ? { ranges: otherRanges(sec), storyTitle: '📝 Comentario de quien propone la mejora', storyPh: '', changed: (k, f) => k in diffFields({ [k]: base[k] }, { [k]: f[k] }, [k]) } : {}) });
   if (edit) $('#ours').closest('label').style.display = 'none';
   meter();
-  if (!edit && !preview) Promise.all([newHtml(cur.fields), existingHtml(cur.fields, { admin: true })]).then((h) => {
+  if (!edit) Promise.all([newHtml(cur.fields), existingHtml(cur.fields, { admin: true })]).then((h) => {
     const d = $('#dup');
     if (!d || cur?.id !== id) return;
     d.innerHTML = h.join('');
     d.querySelectorAll('[data-river]').forEach((b) => { b.onclick = () => ficha.set({ river: b.dataset.river, country: b.dataset.country }); });
   });
-  if (!preview) mountAsk($('#asks'), { p: cur, ficha, say: msg, changed: async () => { refs = await askRefs(); renderList(); },
+  mountAsk($('#asks'), { p: cur, ficha, say: msg, changed: async () => { refs = await askRefs(); renderList(); },
     assigned: (d) => { Object.assign(cur, d); Object.assign(all.find((p) => p.id === cur.id) || {}, d); $('[data-author]').textContent = authorOf(cur) || 'anónimo'; } });
-  if (preview) {
-    $('#ficha').querySelectorAll('[contenteditable]').forEach(el => el.setAttribute('contenteditable', 'false'));
-    $('#ficha').querySelectorAll('input, select, textarea, .pf-star').forEach(el => { el.disabled = true; });
-  } else if (['approved','imported'].includes(cur.status)) renderPublicLink(cur);
+  paintFaces($('#detail'));
+  // Lo que haya sin guardar también se ve en la vista previa: se deja en este navegador y lo lee la pestaña nueva.
+  $('#see').onclick = () => { try { localStorage.setItem(`rg-vista-${cur.id}`, JSON.stringify({ at: Date.now(), ours: $('#ours').checked, fields: ficha.get() })); } catch { /* se verá lo guardado */ } };
+  if (['approved','imported'].includes(cur.status)) renderPublicLink(cur);
   $('#save').onclick = save;
   $('#ai').onclick = ai;
-  $('#approve').onclick = async () => { const w = rangeWarning(); if (w && !confirm(`${w}\n\n¿Aprobar de todos modos?`)) return; if (await save()) { await status('approved'); showInstructions(); } };
+  $('#approve').onclick = async () => { const w = rangeWarning(); if (w && !confirm(`${w}\n\n¿Aprobar de todos modos?`)) return; if (await save()) { const done = await status('approved'); if (done) showInstructions(done); } };
   $('#reject').onclick = async () => { const note = prompt('Motivo (opcional, solo para ti):', ''); if (note !== null) status('rejected', note); };
   $('#imported').onclick = markImported;
   if ($('#reopen')) $('#reopen').onclick = () => status('pending');
-  $('#copy').onclick = showInstructions;
+  $('#copy').onclick = () => showInstructions();
   $('#tsv').onclick = () => copy(tsv(), 'Lista «columna → valor» copiada.');
   $('#del').onclick = async () => { if (confirm('¿Borrar la propuesta y su GPX? No se puede deshacer.')) { await api(`/${cur.id}`, { method: 'DELETE' }); cur = null; $('#detail').innerHTML = '<p class="empty">Borrada.</p>'; load(); } };
 }
@@ -209,11 +223,45 @@ function descentInfo(p) {
   const rows = [['Fecha', dmy(p.fields.date) || 'sin indicar'], ['Compañeros', (d.companions || []).join(', ')], ['Caudal', d.flow ? `${d.flow.v} ${d.flow.on === 'h' ? 'm' : 'm³/s'}` : ''], ['Sensación', feel], ...[['Porteos', d.portage === 'no' ? 'no hubo' : d.portage ? String(d.portages || 'sí') : ''], ['Obstáculos', d.hazards], ['Duración', d.minutes ? `${Math.floor(d.minutes / 60)} h ${d.minutes % 60} min` : ''], ['Embarcación', (d.craft || []).join(', ')]], ['Notas', d.notes], ['Fotos y vídeos', d.albums]].filter(([, v]) => v);
   return `<section class="pf-block"><h3>🛶 Descenso de quien aporta el tramo</h3><p>${rows.map(([k, v]) => `<b>${k}:</b> ${esc(v)}`).join('<br>')}</p><p><small>Al pulsar «Marcar como ya añadida» pasa a /admin/comunidad/ para publicarlo, salvo que marques «Cuenta como descenso nuestro».</small></p></section>`;
 }
+/** Cómo se enterará de que se ha aprobado (_lib/propuesta-avisos.js). */
+function reachHtml(p) {
+  const x = p.reach;
+  if (!x) return '';
+  if (!x.bell && x.mail === 'no') return '<span class="reach">⚠️ No se le puede avisar: la envió sin cuenta, sin pedir avisos ni email.</span>';
+  const mail = { yes: 'email al aprobarla', sent: 'email ya enviado', no: 'sin email (no lo pidió)' }[x.mail];
+  return `<span class="reach">Le avisa: ${[x.bell && '🔔 campana', x.push ? `push en ${x.push} ${x.push === 1 ? 'dispositivo' : 'dispositivos'}` : 'sin push (no lo tiene activado)', mail].filter(Boolean).join(' · ')}</span>`;
+}
+/** Qué hay que mirar y de dónde sale cada dato (solo rutas nuevas). Lo que se cambia aquí pasa a ser del equipo. */
+function renderOrigin() {
+  const box = $('#org');
+  if (!box || !ficha) return;
+  const now = Object.fromEntries(Object.entries(ficha.get()).filter(([k]) => !k.startsWith('_')));
+  const known = originView(cur), was = cur.fields, map = {}, same = (a, b) => String(a ?? '').trim() === String(b ?? '').trim();
+  for (const k of Object.keys(originOf(now))) map[k] = same(was[k], now[k]) ? known[k] || 'duda' : was[k] == null && k === 'loop' && cur.stats?.loop ? 'gpx' : was[k] == null && k === 'water' ? 'defecto' : 'equipo';
+  // Latitud y longitud van juntas.
+  const label = (k) => ({ startLat: 'punto de embarque', endLat: 'punto de desembarque', putIn: 'nombre del embarque', takeOut: 'nombre del desembarque' }[k] || LABELS[k] || (k === 'date' ? 'fecha' : k));
+  const groups = Object.entries(ORIGIN).map(([id, [icon, what]]) => [icon, what, Object.keys(map).filter((k) => map[k] === id && !/Lon$/.test(k)).map(label)]).filter(([, , l]) => l.length);
+  const alerts = alertsOf({ fields: now, stats: cur.stats, gpx: cur.gpx }), warn = alerts.filter((a) => a.level === 'warn').length;
+  box.innerHTML = `<summary>Qué mirar y de dónde sale cada dato${warn ? ` <span class="tag t-pending">${warn} por revisar</span>` : ''}</summary>
+    ${alerts.length ? `<ul class="org-al">${alerts.map((a) => `<li class="${a.level}"><span aria-hidden="true">${a.level === 'warn' ? '⚠️' : 'ℹ️'}</span> ${esc(a.text)}</li>`).join('')}</ul>` : ''}
+    <dl>${groups.map(([icon, what, list]) => `<div><dt><span aria-hidden="true">${icon}</span> ${esc(what)}</dt><dd>${esc(list.join(', '))}</dd></div>`).join('')}</dl>
+    ${cur.origin ? '' : '<p>Se envió antes de que la guía apuntara el origen: se deduce comparando con el GPX.</p>'}`;
+  // El mismo icono, junto a cada apartado de la ficha.
+  $('#ficha').querySelectorAll('.org-i').forEach((e) => e.remove());
+  for (const el of $('#ficha').querySelectorAll('[data-f], [data-stars]')) {
+    const o = ORIGIN[map[el.dataset.f || el.dataset.stars]];
+    if (!o) continue;
+    const host = el.closest('label:not(.pf-loop), .pf-fact, .pf-block, .pf-points > div'), i = document.createElement('span');
+    i.className = 'org-i'; i.textContent = o[0]; i.title = o[1]; i.setAttribute('role', 'img'); i.setAttribute('aria-label', o[1]);
+    const head = host?.querySelector(':scope > span, :scope > h3, :scope > b');
+    if (head) { if (!head.querySelector('.org-i')) head.append(i); } else el.after(i);
+  }
+}
 function renderDiff() {
   const el = $('#diff');
   if (!el) return;
   const d = diffFields(base, ficha.get());
-  el.innerHTML = Object.keys(d).length ? `<table class="pf-diff"><thead><tr><th>Apartado</th><th>Ahora en la guía</th><th>Propuesto</th></tr></thead><tbody>${Object.keys(d).map((k) => `<tr><td>${esc(LABELS[k] || k)}</td><td class="old">${esc(base[k] || '—')}</td><td class="new">${esc(d[k] || '(vacío)')}</td></tr>`).join('')}</tbody></table>` : '<p class="empty">Sin diferencias con la ficha publicada.</p>';
+  el.innerHTML = Object.keys(d).length ? `<table class="pf-diff"><thead><tr><th>Apartado</th><th>Ahora en la guía</th><th>Propuesto</th></tr></thead><tbody>${Object.keys(d).map((k) => `<tr><td>${esc(LABELS[k] || k)}</td><td class="old">${esc(shown(k, base[k]) || '—')}</td><td class="new">${esc(shown(k, d[k]) || '(vacío)')}</td></tr>`).join('')}</tbody></table>` : '<p class="empty">Sin diferencias con la ficha publicada.</p>';
 }
 /** Solo cabe un rango de Packrafting.cat por tramo: avisa si ya lo hay o si alguien más ha propuesto otro. */
 function rangeWarning() {
@@ -226,6 +274,7 @@ function rangeWarning() {
 }
 function meter() {
   renderDiff();
+  renderOrigin();
   const w = rangeWarning();
   if ($('#range')) $('#range').innerHTML = w ? `<p class="msg err">⚠️ ${esc(w).replace(/\n/g, '<br>')}</p>` : '';
   if (cur?.kind === 'edit') { const n = Object.keys(diffFields(base, ficha.get())).length + (cur.gpx ? 1 : 0); $('#meter').textContent = `${n} cambio${n === 1 ? '' : 's'} respecto a la ficha publicada`; return; }
@@ -245,6 +294,8 @@ async function save() {
   }
   const r = await api(`/${cur.id}`, { method: 'PUT', body: JSON.stringify({ fields, replace: cur.kind === 'edit' }) });
   if (!r.ok) { msg('No se ha podido guardar.', true); return false; }
+  const now = await api(`/${cur.id}`).then((x) => (x.ok ? x.json() : null)).catch(() => null);
+  if (now) { cur.fields = now.fields; cur.origin = now.origin; renderOrigin(); }
   msg('✓ Guardado.');
   return true;
 }
@@ -265,6 +316,13 @@ async function markImported() {
   b.disabled = false;
   if (confirm(q)) await status('imported');
 }
+/** Qué le ha llegado al autor. */
+function toldText(n) {
+  if (!n) return '';
+  if (n.error) return ' No se ha podido avisar al autor.';
+  const mail = { sent: 'Email enviado.', failed: 'El email ha fallado.', full: 'Sin email: hoy se ha llegado al tope de envíos.', address: 'Sin email: ya ha recibido varios hoy.' }[n.mail];
+  return ` ${n.bell ? 'Aviso dejado en la campana del autor' : 'El autor no tiene cuenta ni avisos'}${n.sent ? ` y push en ${n.sent} dispositivo(s)` : n.failed || n.gone ? '; el push no ha llegado' : ''}.${mail ? ` ${mail}` : ''}`;
+}
 async function status(s, note) {
   const invite = s === 'imported' && !!$('#ask-home')?.checked;
   const r = await api(`/${cur.id}/status`, { method: 'POST', body: JSON.stringify({ status: s, note, ...(s === 'imported' && cur.kind !== 'edit' ? { sid: rowValues().id, ours: $('#ours').checked } : {}) }) });
@@ -273,7 +331,9 @@ async function status(s, note) {
   const id = cur.id, asked = invite ? await inviteHome(id) : null;
   await load(id);
   const n = data.notification;
-  msg(`Estado: ${ST[s]}.${data.descent ? ' El descenso del autor queda por revisar en /admin/comunidad/.' : ''}${n ? n.error ? ' No se ha podido enviar el aviso.' : n.sent ? ` Aviso enviado a ${n.sent} dispositivo(s).${n.failed || n.gone ? ' Algunos dispositivos no han recibido el aviso.' : ''}` : n.failed || n.gone ? ' No se ha podido entregar el aviso.' : ' Sin avisos activados por el autor.' : ''}${asked ? asked.error ? ` No se ha enviado la invitación: ${asked.error}` : ' Invitación a «Juega en casa» enviada.' : ''}`);
+  const said = `Estado: ${ST[s]}.${data.descent ? ' El descenso del autor queda por revisar en /admin/comunidad/.' : ''}${toldText(n)}${asked ? asked.error ? ` No se ha enviado la invitación: ${asked.error}` : ' Invitación a «Juega en casa» enviada.' : ''}`;
+  msg(said);
+  return said;
 }
 async function ai() {
   const b = $('#ai'); b.disabled = true; b.textContent = '✨ Pensando…';
@@ -313,7 +373,7 @@ function rowValues() {
     'Club o contacto local o posibles guías': f.localContact, 'Alojamiento recomendado': f.lodging, 'Donde comer?': f.food, 'Actividades complementarias': f.activities,
     'Riu': water === 'river' ? 's' : 'n', 'Lake': water === 'lake' ? 's' : 'n', 'Mar': water === 'sea' ? 's' : 'n', 'Publish': 'n',
     'Latitud_inicio': f.startLat, 'Longitud_inicio': f.startLon, 'LatitudFin': f.endLat, 'LongitudFin': f.endLon, 'Map': f.startLat && f.startLon ? '1' : '',
-    'wwGuideUrl': srcUrl(f, 'whitewater.guide'), 'eauxVivesUrl': srcUrl(f, 'eauxvives.org'), 'trailCodeUrl': srcUrl(f, 'thetrailcode.com'), 'wikilocUrl': f.wikilocUrl, 'photosUrl': f.photosUrl, 'videoUrl': f.videoUrl, 'GPX': cur.gpx ? `${SITE}/api/gpx/${cur.gpx}.gpx` : '', 'KML': cur.gpx ? `${SITE}/api/gpx/${cur.gpx}.kml` : '',
+    'wwGuideUrl': srcUrl(f, 'whitewater.guide'), 'eauxVivesUrl': srcUrl(f, 'eauxvives.org'), 'trailCodeUrl': srcUrl(f, 'thetrailcode.com'), 'wikilocUrl': f.wikilocUrl, 'photosUrl': f.photosUrl, 'videoUrl': f.videoUrl, 'Circular': f.loop === 's' || (f.loop === 'n' && cur.stats?.loop) ? f.loop : '', 'GPX': cur.gpx ? `${SITE}/api/gpx/${cur.gpx}.gpx` : '', 'KML': cur.gpx ? `${SITE}/api/gpx/${cur.gpx}.kml` : '',
     'Section': f.section, 'River': f.river, 'id': id,
   };
 }
@@ -366,11 +426,11 @@ function tsv() {
   // Orden de las columnas A…: solo las de la lista (el resto vacías). Útil si no se usa a Claude.
   return Object.entries(rowValues()).map(([k, v]) => `${k}\t${String(v ?? '').replace(/\s*\n\s*/g, ' ')}`).join('\n');
 }
-function showInstructions() {
+function showInstructions(before = '') {
   const t = instructions();
   $('#out').innerHTML = `<h3>Instrucciones para Claude</h3><textarea class="out" readonly>${esc(t)}</textarea>`;
-  copy(t, 'Instrucciones copiadas: pégaselas a Claude para que añada la fila a la hoja.');
+  copy(t, 'Instrucciones copiadas: pégaselas a Claude para que añada la fila a la hoja.', before);
 }
-function copy(t, ok) { navigator.clipboard?.writeText(t).then(() => msg(ok), () => msg('Copia el texto de abajo a mano.')); }
+function copy(t, ok, before = '') { const say = (x) => msg(`${before} ${x}`.trim()); navigator.clipboard?.writeText(t).then(() => say(ok), () => say('Copia el texto de abajo a mano.')); }
 
 gate('propuestas', () => load());

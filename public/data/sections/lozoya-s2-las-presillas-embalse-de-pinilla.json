@@ -61,7 +61,7 @@
   },
   "flow": {
     "gauge": "Lámina sobre el paso de cemento de Las Presillas: 1 cm ≈ 1 m³/s",
-    "gaugeUrl": null,
+    "gaugeUrl": "https://saihtajo.chtajo.es/#estacion=29067",
     "min": "12",
     "good": null,
     "max": null,
@@ -74,6 +74,21 @@
         "gmin": 12,
         "gmax": 15,
         "max": null
+      }
+    ],
+    "station": {
+      "src": "saih-tajo",
+      "id": "29067",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "saih-tajo",
+        "id": "29067",
+        "api": true,
+        "name": "SAIH Tajo",
+        "url": "https://saihtajo.chtajo.es/#estacion=29067",
+        "label": "El Paular"
       }
     ]
   },

@@ -6,12 +6,12 @@
     "socio": true,
     "role": "socio",
     "owner": 1,
-    "descents": 424,
+    "descents": 423,
     "days": 352,
     "first": "2003-08-18",
     "last": "2026-12-20",
     "rivers": 134,
-    "km": 5142,
+    "km": 5131,
     "countries": [
       "España",
       "Catalunya",
@@ -47,34 +47,53 @@
     "avatar": null,
     "socio": true,
     "role": "socio",
-    "descents": 84,
-    "days": 62,
+    "descents": 91,
+    "days": 66,
     "first": "2022-05-29",
     "last": "2026-09-27",
     "rivers": 30,
-    "km": 1201,
+    "km": 1255,
     "countries": [
       "España",
       "Catalunya",
       "Eslovenia",
       "Marruecos",
       "Francia",
-      "Estados Unidos",
       "Bosnia y Herzegovina",
+      "Estados Unidos",
       "Montenegro",
       "Italia"
+    ]
+  },
+  {
+    "id": "angel-benedito",
+    "name": "Ángel Benedito",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 64,
+    "days": 60,
+    "first": "2024-12-06",
+    "last": "2026-12-13",
+    "rivers": 33,
+    "km": 720,
+    "countries": [
+      "Francia",
+      "España",
+      "Catalunya",
+      "Eslovenia"
     ]
   },
   {
     "id": "jules-galende",
     "name": "Jules Galende",
     "avatar": null,
-    "descents": 60,
-    "days": 46,
+    "descents": 63,
+    "days": 48,
     "first": "2022-05-29",
     "last": "2026-02-02",
-    "rivers": 23,
-    "km": 881,
+    "rivers": 24,
+    "km": 891,
     "countries": [
       "España",
       "Catalunya",
@@ -85,36 +104,17 @@
     ]
   },
   {
-    "id": "angel-benedito",
-    "name": "Ángel Benedito",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "descents": 57,
-    "days": 53,
-    "first": "2024-12-06",
-    "last": "2026-12-13",
-    "rivers": 30,
-    "km": 640,
-    "countries": [
-      "Francia",
-      "España",
-      "Eslovenia",
-      "Catalunya"
-    ]
-  },
-  {
     "id": "vanessa-boldu",
     "name": "Vanessa Boldú",
     "avatar": null,
     "socio": true,
     "role": "socio",
-    "descents": 46,
-    "days": 38,
-    "first": "2025-05-16",
+    "descents": 51,
+    "days": 43,
+    "first": "2024-11-17",
     "last": "2026-11-15",
-    "rivers": 14,
-    "km": 659,
+    "rivers": 16,
+    "km": 725,
     "countries": [
       "España",
       "Catalunya",
@@ -130,17 +130,58 @@
     "avatar": null,
     "socio": true,
     "role": "socio",
-    "descents": 44,
-    "days": 32,
+    "descents": 46,
+    "days": 34,
     "first": "2023-06-21",
-    "last": "2026-06-30",
-    "rivers": 19,
-    "km": 518,
+    "last": "2026-07-02",
+    "rivers": 20,
+    "km": 531,
     "countries": [
       "Eslovenia",
       "España",
       "Francia",
       "Montenegro"
+    ]
+  },
+  {
+    "id": "david-fabregat",
+    "name": "David Fabregat",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 44,
+    "days": 38,
+    "first": "2024-11-17",
+    "last": "2026-09-26",
+    "rivers": 16,
+    "km": 679,
+    "countries": [
+      "España",
+      "Catalunya",
+      "Eslovenia",
+      "Estados Unidos",
+      "Francia"
+    ]
+  },
+  {
+    "id": "dirk-howing",
+    "name": "Dirk Howing",
+    "avatar": null,
+    "socio": true,
+    "role": "destacado",
+    "about": "Autor de las Topos Dirk©: croquis de muchos ríos del Pirineo y alrededores que comparte con la comunidad.",
+    "descents": 41,
+    "days": 29,
+    "first": "2025-08-06",
+    "last": "2026-12-20",
+    "rivers": 12,
+    "km": 492,
+    "countries": [
+      "Bosnia y Herzegovina",
+      "España",
+      "Catalunya",
+      "Montenegro",
+      "Francia"
     ]
   },
   {
@@ -153,15 +194,15 @@
     "expert": [
       "Mijares"
     ],
-    "descents": 37,
-    "days": 28,
-    "first": "2023-06-24",
+    "descents": 40,
+    "days": 31,
+    "first": "2022-12-17",
     "last": "2026-09-27",
     "rivers": 13,
-    "km": 559,
+    "km": 586,
     "countries": [
-      "Eslovenia",
       "España",
+      "Eslovenia",
       "Marruecos",
       "Montenegro",
       "Finlandia",
@@ -172,15 +213,14 @@
     "id": "chris-cuozzo",
     "name": "Chris Cuozzo",
     "avatar": null,
-    "socio": true,
     "role": "honor",
     "about": "Fundador de WET (Whitewater Expedition Travel): Valsesia 2025, India y el Ganges 2026.",
-    "descents": 34,
-    "days": 22,
+    "descents": 36,
+    "days": 24,
     "first": "2024-06-03",
     "last": "2026-11-20",
-    "rivers": 17,
-    "km": 310,
+    "rivers": 18,
+    "km": 322,
     "countries": [
       "España",
       "Italia",
@@ -189,24 +229,31 @@
     ]
   },
   {
-    "id": "dirk-howing",
-    "name": "Dirk Howing",
+    "id": "borja-ramos",
+    "name": "Borja Ramos",
     "avatar": null,
     "socio": true,
-    "role": "destacado",
-    "about": "Autor de las Topos Dirk©: croquis de muchos ríos del Pirineo y alrededores que comparte con la comunidad.",
-    "descents": 33,
-    "days": 24,
-    "first": "2025-08-06",
-    "last": "2026-12-20",
-    "rivers": 11,
-    "km": 386,
+    "role": "socio",
+    "links": {
+      "wikiloc": "https://www.wikiloc.com/wikiloc/user.do?id=749106"
+    },
+    "descents": 35,
+    "days": 31,
+    "first": "2023-09-09",
+    "last": "2026-08-18",
+    "rivers": 19,
+    "km": 593,
     "countries": [
       "España",
-      "Catalunya",
+      "Marruecos",
+      "Finlandia",
+      "Eslovenia",
+      "Croacia",
       "Bosnia y Herzegovina",
       "Montenegro",
-      "Francia"
+      "Albania",
+      "Grecia",
+      "Brasil"
     ]
   },
   {
@@ -229,48 +276,40 @@
     ]
   },
   {
-    "id": "borja-ramos",
-    "name": "Borja Ramos",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "links": {
-      "wikiloc": "https://www.wikiloc.com/wikiloc/user.do?id=749106"
-    },
-    "descents": 32,
-    "days": 28,
-    "first": "2023-09-09",
-    "last": "2026-08-18",
-    "rivers": 18,
-    "km": 556,
-    "countries": [
-      "España",
-      "Marruecos",
-      "Finlandia",
-      "Eslovenia",
-      "Croacia",
-      "Bosnia y Herzegovina",
-      "Montenegro",
-      "Albania",
-      "Grecia",
-      "Brasil"
-    ]
-  },
-  {
     "id": "javi",
     "name": "Javi",
     "avatar": null,
-    "descents": 30,
-    "days": 24,
+    "descents": 32,
+    "days": 25,
     "first": "2022-05-29",
     "last": "2026-11-15",
     "rivers": 16,
-    "km": 359,
+    "km": 367,
     "countries": [
       "España",
       "Catalunya",
       "Eslovenia",
       "Francia",
+      "India"
+    ]
+  },
+  {
+    "id": "fredy",
+    "name": "Fredy",
+    "avatar": null,
+    "role": "honor",
+    "about": "Nos abre las puertas de Govin Kayak (Galicia y Gredos) y de Rafting Ésera: el Galicia Packraft Tour, los descensos en Gredos y el Ésera.",
+    "descents": 31,
+    "days": 24,
+    "first": "2024-06-03",
+    "last": "2026-11-20",
+    "rivers": 18,
+    "km": 265,
+    "countries": [
+      "España",
+      "Italia",
+      "Francia",
+      "Catalunya",
       "India"
     ]
   },
@@ -280,36 +319,17 @@
     "avatar": null,
     "socio": true,
     "role": "socio",
-    "descents": 29,
-    "days": 24,
-    "first": "2025-04-24",
+    "descents": 30,
+    "days": 25,
+    "first": "2022-06-25",
     "last": "2026-09-27",
     "rivers": 8,
-    "km": 470,
+    "km": 478,
     "countries": [
       "España",
       "Catalunya",
       "Eslovenia",
       "Estados Unidos"
-    ]
-  },
-  {
-    "id": "fredy",
-    "name": "Fredy",
-    "avatar": null,
-    "role": "honor",
-    "about": "Nos abre las puertas de Govin Kayak (Galicia y Gredos) y de Rafting Ésera: el Galicia Packraft Tour, los descensos en Gredos y el Ésera.",
-    "descents": 28,
-    "days": 21,
-    "first": "2024-06-03",
-    "last": "2026-11-20",
-    "rivers": 16,
-    "km": 233,
-    "countries": [
-      "España",
-      "Italia",
-      "Francia",
-      "India"
     ]
   },
   {
@@ -367,6 +387,43 @@
     ]
   },
   {
+    "id": "lluis-carbo",
+    "name": "Lluís Carbó",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 25,
+    "days": 22,
+    "first": "2026-06-29",
+    "last": "2026-10-31",
+    "rivers": 12,
+    "km": 269,
+    "countries": [
+      "España",
+      "Catalunya",
+      "Georgia"
+    ]
+  },
+  {
+    "id": "raquel-linares",
+    "name": "Raquel Linares",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 24,
+    "days": 19,
+    "first": "2026-07-02",
+    "last": "2026-12-13",
+    "rivers": 10,
+    "km": 290,
+    "countries": [
+      "España",
+      "Catalunya",
+      "India",
+      "Francia"
+    ]
+  },
+  {
     "id": "curro",
     "name": "Curro González",
     "avatar": null,
@@ -399,67 +456,31 @@
     ]
   },
   {
-    "id": "sam",
-    "name": "Sam",
+    "id": "javi-de-alicante",
+    "name": "Javi de Alicante",
     "avatar": null,
     "descents": 20,
-    "days": 17,
-    "first": "2022-05-29",
-    "last": "2026-08-30",
-    "rivers": 11,
-    "km": 169,
+    "days": 12,
+    "first": "2024-06-03",
+    "last": "2025-06-21",
+    "rivers": 10,
+    "km": 150,
     "countries": [
       "España",
-      "Catalunya",
+      "Italia",
       "Francia"
     ]
   },
   {
-    "id": "nicolas",
-    "name": "Nicolas Izquierdo",
+    "id": "sam",
+    "name": "Sam",
     "avatar": null,
-    "descents": 17,
-    "days": 14,
-    "first": "2024-03-28",
-    "last": "2025-07-18",
-    "rivers": 7,
-    "km": 413,
-    "countries": [
-      "Marruecos",
-      "Montenegro",
-      "Finlandia"
-    ]
-  },
-  {
-    "id": "raquel-linares",
-    "name": "Raquel Linares",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "descents": 17,
-    "days": 13,
-    "first": "2026-08-28",
-    "last": "2026-12-13",
-    "rivers": 7,
-    "km": 218,
-    "countries": [
-      "España",
-      "Catalunya",
-      "India"
-    ]
-  },
-  {
-    "id": "josep-vilella",
-    "name": "Josep Vilella",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "descents": 16,
-    "days": 13,
-    "first": "2023-04-02",
-    "last": "2026-09-15",
-    "rivers": 8,
-    "km": 164,
+    "descents": 19,
+    "days": 16,
+    "first": "2022-05-29",
+    "last": "2025-04-06",
+    "rivers": 11,
+    "km": 160,
     "countries": [
       "España",
       "Catalunya",
@@ -472,12 +493,12 @@
     "avatar": null,
     "socio": true,
     "role": "socio",
-    "descents": 16,
-    "days": 14,
+    "descents": 18,
+    "days": 16,
     "first": "2021-05-15",
     "last": "2026-12-13",
     "rivers": 7,
-    "km": 210,
+    "km": 232,
     "countries": [
       "España",
       "Catalunya",
@@ -485,21 +506,108 @@
     ]
   },
   {
-    "id": "lluis-carbo",
-    "name": "Lluís Carbó",
+    "id": "nicolas",
+    "name": "Nicolas Izquierdo",
+    "avatar": null,
+    "descents": 18,
+    "days": 15,
+    "first": "2024-03-28",
+    "last": "2025-07-19",
+    "rivers": 7,
+    "km": 436,
+    "countries": [
+      "Marruecos",
+      "Montenegro",
+      "Finlandia"
+    ]
+  },
+  {
+    "id": "bryan",
+    "name": "Bryan",
+    "avatar": null,
+    "descents": 16,
+    "days": 15,
+    "first": "2026-01-14",
+    "last": "2026-02-02",
+    "rivers": 1,
+    "km": 363,
+    "countries": [
+      "Estados Unidos"
+    ]
+  },
+  {
+    "id": "chris",
+    "name": "Chris",
+    "avatar": null,
+    "descents": 16,
+    "days": 15,
+    "first": "2026-01-14",
+    "last": "2026-02-02",
+    "rivers": 1,
+    "km": 363,
+    "countries": [
+      "Estados Unidos"
+    ]
+  },
+  {
+    "id": "holt",
+    "name": "Holt",
+    "avatar": null,
+    "descents": 16,
+    "days": 15,
+    "first": "2026-01-14",
+    "last": "2026-02-02",
+    "rivers": 1,
+    "km": 363,
+    "countries": [
+      "Estados Unidos"
+    ]
+  },
+  {
+    "id": "josep-vilella",
+    "name": "Josep Vilella",
     "avatar": null,
     "socio": true,
     "role": "socio",
     "descents": 16,
     "days": 13,
-    "first": "2026-06-29",
-    "last": "2026-10-30",
+    "first": "2023-04-02",
+    "last": "2026-09-15",
     "rivers": 9,
     "km": 184,
     "countries": [
       "España",
       "Catalunya",
-      "Georgia"
+      "Francia"
+    ]
+  },
+  {
+    "id": "ramon",
+    "name": "Ramon",
+    "avatar": null,
+    "descents": 16,
+    "days": 15,
+    "first": "2026-01-14",
+    "last": "2026-02-02",
+    "rivers": 1,
+    "km": 363,
+    "countries": [
+      "Estados Unidos"
+    ]
+  },
+  {
+    "id": "ester",
+    "name": "Ester",
+    "avatar": null,
+    "descents": 15,
+    "days": 12,
+    "first": "2026-07-04",
+    "last": "2026-11-20",
+    "rivers": 7,
+    "km": 232,
+    "countries": [
+      "España",
+      "India"
     ]
   },
   {
@@ -508,12 +616,12 @@
     "avatar": null,
     "socio": true,
     "role": "socio",
-    "descents": 15,
-    "days": 13,
+    "descents": 14,
+    "days": 12,
     "first": "2024-05-01",
     "last": "2026-09-27",
     "rivers": 9,
-    "km": 195,
+    "km": 186,
     "countries": [
       "España",
       "Francia",
@@ -521,34 +629,19 @@
     ]
   },
   {
-    "id": "ester",
-    "name": "Ester",
+    "id": "andoni",
+    "name": "Andoni",
     "avatar": null,
     "descents": 14,
-    "days": 11,
-    "first": "2026-07-04",
+    "days": 10,
+    "first": "2025-07-06",
     "last": "2026-11-20",
-    "rivers": 6,
-    "km": 224,
+    "rivers": 9,
+    "km": 165,
     "countries": [
-      "España",
+      "Austria",
+      "Alemania",
       "India"
-    ]
-  },
-  {
-    "id": "josemi-fortea",
-    "name": "Josemi Fortea",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "descents": 14,
-    "days": 13,
-    "first": "2025-04-05",
-    "last": "2026-12-20",
-    "rivers": 7,
-    "km": 104,
-    "countries": [
-      "España"
     ]
   },
   {
@@ -567,6 +660,22 @@
     ]
   },
   {
+    "id": "josemi-fortea",
+    "name": "Josemi Fortea",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 13,
+    "days": 12,
+    "first": "2025-04-05",
+    "last": "2026-12-20",
+    "rivers": 7,
+    "km": 94,
+    "countries": [
+      "España"
+    ]
+  },
+  {
     "id": "migui",
     "name": "Migui",
     "avatar": null,
@@ -574,8 +683,8 @@
     "days": 10,
     "first": "2025-04-05",
     "last": "2026-11-20",
-    "rivers": 6,
-    "km": 159,
+    "rivers": 7,
+    "km": 158,
     "countries": [
       "España",
       "India"
@@ -597,6 +706,20 @@
     ]
   },
   {
+    "id": "javi-infantes",
+    "name": "Javi infantes",
+    "avatar": null,
+    "descents": 11,
+    "days": 8,
+    "first": "2026-11-09",
+    "last": "2026-11-20",
+    "rivers": 6,
+    "km": 140,
+    "countries": [
+      "India"
+    ]
+  },
+  {
     "id": "el-holandes-errante",
     "name": "Max",
     "avatar": null,
@@ -611,33 +734,20 @@
     ]
   },
   {
-    "id": "andoni",
-    "name": "Andoni",
+    "id": "daniel-velilla",
+    "name": "Daniel Velilla",
     "avatar": null,
     "socio": true,
     "role": "socio",
     "descents": 10,
-    "days": 7,
-    "first": "2026-11-09",
-    "last": "2026-11-20",
-    "rivers": 5,
-    "km": 132,
+    "days": 9,
+    "first": "2026-03-20",
+    "last": "2026-12-13",
+    "rivers": 4,
+    "km": 120,
     "countries": [
-      "India"
-    ]
-  },
-  {
-    "id": "javi-infantes",
-    "name": "Javi infantes",
-    "avatar": null,
-    "descents": 10,
-    "days": 7,
-    "first": "2026-11-09",
-    "last": "2026-11-20",
-    "rivers": 5,
-    "km": 132,
-    "countries": [
-      "India"
+      "España",
+      "Catalunya"
     ]
   },
   {
@@ -654,6 +764,22 @@
     "km": 130,
     "countries": [
       "España"
+    ]
+  },
+  {
+    "id": "alvaro",
+    "name": "Alvaro",
+    "avatar": null,
+    "descents": 9,
+    "days": 7,
+    "first": "2024-06-03",
+    "last": "2026-11-20",
+    "rivers": 7,
+    "km": 45,
+    "countries": [
+      "Italia",
+      "Francia",
+      "India"
     ]
   },
   {
@@ -685,20 +811,17 @@
     ]
   },
   {
-    "id": "daniel-velilla",
-    "name": "Daniel Velilla",
+    "id": "eagle",
+    "name": "Eagle",
     "avatar": null,
-    "socio": true,
-    "role": "socio",
     "descents": 9,
-    "days": 8,
-    "first": "2026-03-20",
-    "last": "2026-09-27",
-    "rivers": 3,
-    "km": 100,
+    "days": 6,
+    "first": "2026-11-09",
+    "last": "2026-11-15",
+    "rivers": 4,
+    "km": 122,
     "countries": [
-      "España",
-      "Catalunya"
+      "India"
     ]
   },
   {
@@ -730,6 +853,20 @@
     ]
   },
   {
+    "id": "naina",
+    "name": "Naina",
+    "avatar": null,
+    "descents": 9,
+    "days": 6,
+    "first": "2026-11-09",
+    "last": "2026-11-15",
+    "rivers": 4,
+    "km": 122,
+    "countries": [
+      "India"
+    ]
+  },
+  {
     "id": "thomas",
     "name": "Thomas",
     "avatar": null,
@@ -741,6 +878,25 @@
     "km": 122,
     "countries": [
       "India"
+    ]
+  },
+  {
+    "id": "romeu",
+    "name": "Romeu",
+    "avatar": null,
+    "descents": 8,
+    "days": 8,
+    "first": "2021-05-30",
+    "last": "2026-08-24",
+    "rivers": 6,
+    "km": 60,
+    "countries": [
+      "Francia",
+      "España",
+      "Catalunya",
+      "Reino Unido",
+      "Escocia",
+      "Finlandia"
     ]
   },
   {
@@ -778,11 +934,42 @@
     ]
   },
   {
+    "id": "xavi",
+    "name": "Xavi",
+    "avatar": null,
+    "descents": 7,
+    "days": 7,
+    "first": "2021-05-30",
+    "last": "2026-08-24",
+    "rivers": 5,
+    "km": 59,
+    "countries": [
+      "Francia",
+      "España",
+      "Catalunya",
+      "Reino Unido",
+      "Escocia",
+      "Finlandia"
+    ]
+  },
+  {
+    "id": "abel",
+    "name": "Abel",
+    "avatar": null,
+    "descents": 6,
+    "days": 4,
+    "first": "2025-04-24",
+    "last": "2026-06-07",
+    "rivers": 3,
+    "km": 36,
+    "countries": [
+      "España"
+    ]
+  },
+  {
     "id": "grigori",
     "name": "Grigori",
     "avatar": null,
-    "socio": true,
-    "role": "socio",
     "descents": 6,
     "days": 5,
     "first": "2025-07-31",
@@ -827,7 +1014,7 @@
   },
   {
     "id": "renzo",
-    "name": "Renzo",
+    "name": "Renzo Debaere",
     "avatar": null,
     "socio": true,
     "role": "socio",
@@ -849,12 +1036,76 @@
     "avatar": null,
     "socio": true,
     "role": "socio",
+    "descents": 5,
+    "days": 4,
+    "first": "2026-07-04",
+    "last": "2026-10-09",
+    "rivers": 2,
+    "km": 94,
+    "countries": [
+      "España",
+      "Catalunya"
+    ]
+  },
+  {
+    "id": "diego-kersting",
+    "name": "Diego Kersting",
+    "avatar": null,
+    "descents": 4,
+    "days": 4,
+    "first": "2026-03-13",
+    "last": "2026-03-22",
+    "rivers": 2,
+    "km": 21,
+    "countries": [
+      "España"
+    ]
+  },
+  {
+    "id": "kim-saemen",
+    "name": "Kim Saemen",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 4,
+    "days": 4,
+    "first": "2024-10-04",
+    "last": "2026-05-17",
+    "rivers": 3,
+    "km": 53,
+    "countries": [
+      "España",
+      "Catalunya",
+      "Francia"
+    ]
+  },
+  {
+    "id": "bego",
+    "name": "Bego",
+    "avatar": null,
     "descents": 3,
     "days": 3,
-    "first": "2026-07-04",
-    "last": "2026-07-07",
+    "first": "2021-07-22",
+    "last": "2025-07-17",
+    "rivers": 3,
+    "km": 27,
+    "countries": [
+      "Francia",
+      "Finlandia"
+    ]
+  },
+  {
+    "id": "cesar-uso",
+    "name": "Cesar Uso",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 3,
+    "days": 2,
+    "first": "2024-11-17",
+    "last": "2026-09-26",
     "rivers": 2,
-    "km": 61,
+    "km": 52,
     "countries": [
       "España",
       "Catalunya"
@@ -889,6 +1140,21 @@
     "last": "2026-09-27",
     "rivers": 1,
     "km": 37,
+    "countries": [
+      "España",
+      "Catalunya"
+    ]
+  },
+  {
+    "id": "dolca",
+    "name": "Dolça",
+    "avatar": null,
+    "descents": 3,
+    "days": 3,
+    "first": "2022-05-29",
+    "last": "2022-10-16",
+    "rivers": 3,
+    "km": 3,
     "countries": [
       "España",
       "Catalunya"
@@ -944,8 +1210,22 @@
     ]
   },
   {
-    "id": "cesar-uso",
-    "name": "Cesar Uso",
+    "id": "mark-owen",
+    "name": "Mark Owen",
+    "avatar": null,
+    "descents": 3,
+    "days": 2,
+    "first": "2022-08-06",
+    "last": "2022-08-07",
+    "rivers": 2,
+    "km": 16,
+    "countries": [
+      "Reino Unido"
+    ]
+  },
+  {
+    "id": "david-casalprim",
+    "name": "David Casalprim",
     "avatar": null,
     "socio": true,
     "role": "socio",
@@ -961,21 +1241,32 @@
     ]
   },
   {
-    "id": "kim-saemen",
-    "name": "Kim Saemen",
+    "id": "jorge-de-gecko",
+    "name": "Jorge de Gecko",
     "avatar": null,
-    "socio": true,
-    "role": "socio",
     "descents": 2,
     "days": 2,
-    "first": "2024-10-04",
-    "last": "2025-05-29",
+    "first": "2025-03-18",
+    "last": "2025-04-24",
+    "rivers": 1,
+    "km": 9,
+    "countries": [
+      "España"
+    ]
+  },
+  {
+    "id": "juanjo",
+    "name": "Juanjo",
+    "avatar": null,
+    "descents": 2,
+    "days": 2,
+    "first": "2021-05-29",
+    "last": "2024-10-04",
     "rivers": 2,
-    "km": 27,
+    "km": 31,
     "countries": [
       "España",
-      "Catalunya",
-      "Francia"
+      "Catalunya"
     ]
   },
   {
@@ -990,6 +1281,21 @@
     "last": "2026-09-26",
     "rivers": 1,
     "km": 22,
+    "countries": [
+      "España",
+      "Catalunya"
+    ]
+  },
+  {
+    "id": "otica",
+    "name": "Otica",
+    "avatar": null,
+    "descents": 2,
+    "days": 2,
+    "first": "2022-08-13",
+    "last": "2023-04-09",
+    "rivers": 1,
+    "km": 2,
     "countries": [
       "España",
       "Catalunya"
@@ -1013,6 +1319,34 @@
     ]
   },
   {
+    "id": "david-meneses",
+    "name": "David Meneses",
+    "avatar": null,
+    "descents": 1,
+    "days": 1,
+    "first": "2025-04-25",
+    "last": "2025-04-25",
+    "rivers": 1,
+    "km": 4,
+    "countries": [
+      "España"
+    ]
+  },
+  {
+    "id": "elena-alarcon",
+    "name": "Elena Alarcon",
+    "avatar": null,
+    "descents": 1,
+    "days": 1,
+    "first": "2023-10-22",
+    "last": "2023-10-22",
+    "rivers": 1,
+    "km": 4,
+    "countries": [
+      "España"
+    ]
+  },
+  {
     "id": "antonio-jose-osuna",
     "name": "Antonio José Osuna",
     "avatar": null,
@@ -1027,9 +1361,61 @@
     "countries": []
   },
   {
+    "id": "caj-koskinen",
+    "name": "Caj Koskinen",
+    "avatar": null,
+    "descents": 0,
+    "days": 0,
+    "first": null,
+    "last": null,
+    "rivers": 0,
+    "km": 0,
+    "countries": []
+  },
+  {
+    "id": "chrif-abdoo",
+    "name": "Chrif Abdoo",
+    "avatar": null,
+    "descents": 0,
+    "days": 0,
+    "first": null,
+    "last": null,
+    "rivers": 0,
+    "km": 0,
+    "countries": []
+  },
+  {
     "id": "daniele",
     "name": "Daniele",
     "avatar": null,
+    "descents": 0,
+    "days": 0,
+    "first": null,
+    "last": null,
+    "rivers": 0,
+    "km": 0,
+    "countries": []
+  },
+  {
+    "id": "diego-santos",
+    "name": "Diego Santos",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 0,
+    "days": 0,
+    "first": null,
+    "last": null,
+    "rivers": 0,
+    "km": 0,
+    "countries": []
+  },
+  {
+    "id": "gustavo-palacios",
+    "name": "Gustavo Palacios",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
     "descents": 0,
     "days": 0,
     "first": null,
@@ -1053,8 +1439,46 @@
     "countries": []
   },
   {
+    "id": "martyn-long",
+    "name": "Martyn Long",
+    "avatar": null,
+    "descents": 0,
+    "days": 0,
+    "first": null,
+    "last": null,
+    "rivers": 0,
+    "km": 0,
+    "countries": []
+  },
+  {
+    "id": "rosa-bernades",
+    "name": "Rosa Bernades",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 0,
+    "days": 0,
+    "first": null,
+    "last": null,
+    "rivers": 0,
+    "km": 0,
+    "countries": []
+  },
+  {
     "id": "valentina-de-rockonda",
     "name": "Valentina de Rockonda",
+    "avatar": null,
+    "descents": 0,
+    "days": 0,
+    "first": null,
+    "last": null,
+    "rivers": 0,
+    "km": 0,
+    "countries": []
+  },
+  {
+    "id": "yvette-sprado",
+    "name": "Yvette Sprado",
     "avatar": null,
     "socio": true,
     "role": "socio",

@@ -13,6 +13,7 @@ export const DEFAULTS = {
   cluster: false, // agrupar los tramos cercanos en un número con el mapa alejado
   click: 'panel', // panel | page
   boats: [], // ids de /data/material.json (Mis packrafts, en /ajustes/)
+  rango: 'auto', // fuente del rango en la capa de caudal (rango-modelo.js)
   weather: 'openmeteo', // openmeteo | windy (fuente de la previsión en la ficha)
   hide: { meteo: false, perfil: false, galeria: false, comunidad: false, apoyo: false },
   units: { dist: 'km', temp: 'c', flow: 'm3' },

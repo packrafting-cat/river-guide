@@ -97,9 +97,9 @@ test('la ficha usa las lecturas de la guía si son recientes, con el rango de su
     });
   };
   const now = await show('A040', mk(T0));
-  assert.match(now.chart, /En el rango óptimo/); assert.match(now.chart, /data-days="1"/); assert.equal(now.live, true);
+  assert.match(now.chart, /Nivel ideal/); assert.match(now.chart, /data-days="1"/); assert.equal(now.live, true);
   assert.match(now.status, /Nivel ideal/);
   const old = await show('A059', mk(T0 - 10 * HOUR));
-  assert.doesNotMatch(old.chart, /En el rango óptimo/); assert.equal(old.live, false);
+  assert.doesNotMatch(old.chart, /Nivel ideal/); assert.equal(old.live, false);
   assert.match(old.status, /Sin información de caudal en tiempo real/);
 });

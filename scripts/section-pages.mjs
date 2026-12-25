@@ -15,6 +15,7 @@ import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml
 import { gradeClass } from '../public/js/config.js';
 import { hazardBox, hazardInfo, hazardLine } from '../public/js/peligros.js';
 import { embedHtml } from '../public/js/incrustado.js';
+import { rangeInBlock } from '../public/js/rango-modelo.js';
 import { riverMapUrl } from '../public/js/rivermap-enlace.js';
 import { articleHtml, chroniclesHtml } from '../public/js/cronicas.js';
 import { loopToggleHtml } from '../public/js/track-draw.js';
@@ -149,7 +150,7 @@ function withMeta(head, { title, desc, url, image, noindex, extraHead = '' }) {
     .replace(/<link rel="stylesheet" href="\/css\/guia\.css(?:\?v=\d+)?">/, (m) => `${m}
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/tramo.css?v=24">
-  <link rel="stylesheet" href="/css/flow.css?v=7">
+  <link rel="stylesheet" href="/css/flow.css?v=8">
   <link rel="stylesheet" href="/css/engagement.css?v=1">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
     .replace('<body class="page-guide">', '<body class="page-guide page-tramo">');
 }
@@ -369,7 +370,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
 
       <div class="tr-full">
       ${hasFlow ? `<section id="caudal" class="tr-block"><h2>Caudal</h2>
-        ${f.min || f.good || f.max ? `<div class="flow">${f.min ? `<span><small>Mín.</small>${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small>${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small>${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div><p class="note">${f.references?.length ? `Rangos del medidor ${s.rivermap ? "que usa RiverMap" : "propio"}${f.gauge ? " (" + esc(f.gauge) + ")" : ""}; no aplicables a ${s.rivermap ? "la estación oficial de esta ficha" : "las estaciones orientativas"}.` : (s.rivermap || moved ? "Rango orientativo de RiverMap.": s.dataSource === "sup-embalses-rios" ? "Rango orientativo del libro «Rutas SUP en embalses y ríos»." : s.dataSource === "al-sur-del-pirineo" ? "Rango orientativo del libro «Al sur del Pirineo»." : "Rango orientativo de Packrafting.cat.")}</p>` : ''}
+        ${f.min || f.good || f.max ? ((row) => (rangeInBlock(f) ? `<noscript>${row}</noscript>` : row))(`<div class="flow">${f.min ? `<span><small>Mín.</small>${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small>${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small>${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div><p class="note">${f.references?.length ? `Rangos del medidor ${s.rivermap ? "que usa RiverMap" : "propio"}${f.gauge ? " (" + esc(f.gauge) + ")" : ""}; no aplicables a ${s.rivermap ? "la estación oficial de esta ficha" : "las estaciones orientativas"}.` : (s.rivermap || moved ? "Rango orientativo de RiverMap.": s.dataSource === "sup-embalses-rios" ? "Rango orientativo del libro «Rutas SUP en embalses y ríos»." : s.dataSource === "al-sur-del-pirineo" ? "Rango orientativo del libro «Al sur del Pirineo»." : "Rango orientativo de Packrafting.cat.")}</p>`) : ''}
         ${gauge.name ? `<p>Medidor: ${gauge.url ? `<a href="${esc(gauge.url)}" target="_blank" rel="noopener">${esc(gauge.name)} ↗</a>` : esc(gauge.name)}</p>` : ''}
         ${live ? '<div data-flow-live></div>' : ''}
       </section>` : ''}
@@ -428,6 +429,17 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
   <script type="application/json" id="tramo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=40"></script>');
+}
+
+/**
+ * El <main> de la ficha de una propuesta sin publicar (public/js/vista-propuesta.js, en el navegador). siblings: los demás tramos del río, con
+ * su página. sources: /data/fuentes.json. days: sus descensos (AAAA-MM-DD). Es la misma plantilla que las fichas publicadas: lo que cambie en ellas cambia también aquí.
+ */
+export function previewMain(s, siblings, { site, sources = [], places = [], days = [] } = {}) {
+  FUENTES = new Map(sources.map((x) => [x.id, x]));
+  PLACES = new Set(places);
+  s.page ||= pagePath(s);
+  return sectionPage(s, [...siblings, s], { head: '', foot: '' }, site, days.map((d) => ({ d, crew: [], others: 0, albums: [], info: [] })));
 }
 
 const mainBasin = (list) => {

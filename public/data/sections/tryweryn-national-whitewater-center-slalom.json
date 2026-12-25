@@ -99,7 +99,9 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179965691.kml",
     "trailCode": "https://thetrailcode.com/rios/tryweryn/la-presa-de-llyn-celyn-al-centro-de-aguas-bravas"
   },
-  "companions": [],
+  "companions": [
+    "mark-owen"
+  ],
   "points": [
     {
       "type": "bridge",

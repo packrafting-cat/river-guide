@@ -186,7 +186,10 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/200486315.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/200486315.kml"
   },
-  "companions": [],
+  "companions": [
+    "david-fabregat",
+    "angel-benedito"
+  ],
   "points": [
     {
       "type": "info",

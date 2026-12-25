@@ -55,15 +55,22 @@ export async function buildSite(dir) {
   }
   const need = (map, url, where) => { if (!map.has(url)) throw new Error(`${where}: no existe ${url}`); return map.get(url); };
 
+  // Lo que se compila puede ser una copia de public/: scripts/ es siempre el de aquí, y desde scripts/ se vuelve a la copia.
+  const HERE = import.meta.dirname, PUBLIC = path.join(HERE, '../public') + path.sep, NEXT = path.join(root, '../scripts') + path.sep;
+  const place = (f) => (f.startsWith(NEXT) ? path.join(HERE, f.slice(NEXT.length)) : f.startsWith(PUBLIC) ? path.join(root, f.slice(PUBLIC.length)) : f);
   const entries = [...new Set([...html.values()].flatMap((s) => [...s.matchAll(SCRIPT)].map((m) => m[2])))];
   const { metafile } = await build({
     entryPoints: entries.map(abs), outdir: abs(OUT), entryNames: '[name]-[hash]', chunkNames: 'c-[hash]',
-    bundle: true, splitting: true, format: 'esm', minify: true, target: TARGET, metafile: true, absWorkingDir: root, logLevel: 'warning',
+    bundle: true, splitting: true, format: 'esm', minify: true, target: TARGET, metafile: true, define: { 'process.env': '{}' }, absWorkingDir: root, logLevel: 'warning',
     plugins: [{
       name: 'guia',
       setup(b) {
         // «./x.js?v=3» y «/js/x.js» son el mismo archivo: así cada módulo entra una sola vez.
-        b.onResolve({ filter: /^\.{0,2}\// }, (a) => (a.kind === 'entry-point' ? null : { path: a.path.startsWith('/') ? abs(a.path.split('?')[0]) : path.resolve(a.resolveDir, a.path.split('?')[0]) }));
+        b.onResolve({ filter: /^\.{0,2}\// }, (a) => (a.kind === 'entry-point' ? null : { path: place(a.path.startsWith('/') ? abs(a.path.split('?')[0]) : path.resolve(a.resolveDir, a.path.split('?')[0])) }));
+        // La vista previa de una propuesta usa la plantilla de scripts/section-pages.mjs, que además lee archivos. En el navegador no se
+        // llama a nada de eso: basta con que los módulos de Node existan. cronicas.mjs sí lee su configuración al cargarse.
+        b.onResolve({ filter: /^node:/ }, (a) => ({ path: a.path, namespace: 'node-vacio' }));
+        b.onLoad({ filter: /.*/, namespace: 'node-vacio' }, () => ({ loader: 'js', contents: "module.exports = { readFileSync: () => '{\"autores\":[],\"titulos\":{}}' };" }));
         b.onLoad({ filter: /\.js$/ }, async (a) => ({ loader: 'js', contents: (await readFile(a.path, 'utf8')).replace(STYLE_IN_JS, (_, q, url) => q + need(css, url, path.basename(a.path)) + q) }));
       },
     }],

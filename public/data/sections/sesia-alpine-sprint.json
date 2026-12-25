@@ -187,9 +187,10 @@
   },
   "companions": [
     "fredy",
-    "chris-cuozzo"
+    "chris-cuozzo",
+    "javi-de-alicante",
+    "alvaro"
   ],
-  "companionsOthers": 2,
   "points": [
     {
       "type": "bridge",

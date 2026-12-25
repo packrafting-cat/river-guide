@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="/css/guia.css?v=5">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/tramo.css?v=24">
-  <link rel="stylesheet" href="/css/flow.css?v=7">
+  <link rel="stylesheet" href="/css/flow.css?v=8">
   <link rel="stylesheet" href="/css/engagement.css?v=1">
   <link rel="stylesheet" href="/css/rio.css?v=4">
 </head>
@@ -99,9 +99,9 @@
 
       <section id="fuentes" class="tr-block"><h2>Fuentes y medidores</h2>
         
-        <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/bh-white-water.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">BH White Water</th></tr></thead>
-          <tbody><tr><td><a href="/rios/biostica/biostica/">Žunovi – Olovo</a></td><td><a href="https://white-water.ba/rivers/biostica" target="_blank" rel="noopener" title="BH White Water · Žunovi – Olovo">↗</a></td></tr></tbody></table></div>
-        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://vodostaji.voda.ba/#4411" target="_blank" rel="noopener">HS Bioštica ↗</a><small>AVP Sava (Bosnia) · con gráfica en la ficha · 1 tramo con medidor propio</small></li></ul>
+        <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th><th><img class="src-ico" src="/img/fuentes/bh-white-water.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">BH White Water</th></tr></thead>
+          <tbody><tr><td><a href="/rios/biostica/biostica/">Žunovi – Olovo</a></td><td><a href="https://rivermap.org/hinweise.php?id=5169" target="_blank" rel="noopener" title="Rivermap · Žunovi – Olovo">↗</a></td><td><a href="https://white-water.ba/rivers/biostica" target="_blank" rel="noopener" title="BH White Water · Žunovi – Olovo">↗</a></td></tr></tbody></table></div>
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://vodostaji.voda.ba/#4410" target="_blank" rel="noopener">Olovo (Krivaja) ↗</a><small>AVP Sava (Bosnia) · con gráfica en la ficha · 1 tramo con medidor propio</small></li><li><a href="https://vodostaji.voda.ba/#4411" target="_blank" rel="noopener">HS Bioštica ↗</a><small>AVP Sava (Bosnia) · con gráfica en la ficha · 1 tramo con medidor propio</small></li><li><a href="https://graph.rivermap.org/calibration/0c051819-7be5-3614-b7cd-895cf518d298" target="_blank" rel="noopener">0c051819-7be5-3614-b7cd-895cf518d298 ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 1 tramo con medidor propio</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -110,7 +110,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Bioštica","map":[{"id":"biostica","n":"Žunovi – Olovo","p":"/rios/biostica/biostica/","g":"II-IV","c":"#e0671f","s":[44.055124,18.646476],"e":[44.126022,18.575887],"t":true,"k":13}],"flow":[{"id":"biostica","kind":"river","grade":"II-IV","flow":{"gauge":"HS Bioštica","gaugeUrl":"https://vodostaji.voda.ba/#4411","min":null,"good":null,"max":null,"units":null,"station":{"src":"voda-ba","id":"4411","api":true},"stations":[{"src":"voda-ba","id":"4411","api":true,"name":"AVP Sava (Bosnia)","url":"https://vodostaji.voda.ba/#4411","label":"HS Bioštica"}]},"links":null}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Bioštica","map":[{"id":"biostica","n":"Žunovi – Olovo","p":"/rios/biostica/biostica/","g":"II-IV","c":"#e0671f","s":[44.055124,18.646476],"e":[44.126022,18.575887],"t":true,"k":13}],"flow":[{"id":"biostica","kind":"river","grade":"II-IV","flow":{"gauge":"HS Bioštica","gaugeUrl":"https://vodostaji.voda.ba/#4411","min":"30","good":null,"max":"110","units":"cm","ranges":[{"src":"Rivermap","on":"h","min":0.3,"gmin":0.4,"gmax":1,"max":1.1}],"station":{"src":"voda-ba","id":"4411","api":true},"stations":[{"src":"voda-ba","id":"4410","api":true,"name":"AVP Sava (Bosnia)","url":"https://vodostaji.voda.ba/#4410","label":"Olovo (Krivaja)"},{"src":"voda-ba","id":"4411","api":true,"name":"AVP Sava (Bosnia)","url":"https://vodostaji.voda.ba/#4411","label":"HS Bioštica"},{"src":"rivermap","id":"0c051819-7be5-3614-b7cd-895cf518d298","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/0c051819-7be5-3614-b7cd-895cf518d298"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=5169"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">

@@ -61,7 +61,7 @@
   },
   "flow": {
     "gauge": "ROEA 3045 Priego",
-    "gaugeUrl": null,
+    "gaugeUrl": "https://saihtajo.chtajo.es/#estacion=30628",
     "min": "10",
     "good": null,
     "max": null,
@@ -74,6 +74,21 @@
         "gmin": 10,
         "gmax": 12,
         "max": null
+      }
+    ],
+    "station": {
+      "src": "saih-tajo",
+      "id": "30628",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "saih-tajo",
+        "id": "30628",
+        "api": true,
+        "name": "SAIH Tajo",
+        "url": "https://saihtajo.chtajo.es/#estacion=30628",
+        "label": "Priego"
       }
     ]
   },

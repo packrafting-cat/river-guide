@@ -1,15 +1,16 @@
 // /proponer/: aportar una ruta nueva. Cuatro entradas que acaban en la misma ficha editable: con el GPX
 // (se calcula casi todo), paso a paso, contándolo por texto o audio (lo ordena la IA) o ficha en blanco.
 // La ficha se guarda en el navegador mientras se escribe y se envía para que Packrafting.cat la valide.
-import { readGpx, computeStats, thin, wikilocLink, guessRiver, placeNames } from '/js/gpx-stats.js?v=1';
-import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=14';
-import { runWizard, tellScreen, existingHtml, newHtml, rmButtons, missingSteps, pointsOf, today, flowError } from '/js/ruta-asistente.js?v=11';
+import { readGpx, computeStats, thin, wikilocLink, guessRiver, placeNames } from '/js/gpx-stats.js?v=2';
+import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=16';
+import { runWizard, tellScreen, existingHtml, newHtml, rmButtons, missingSteps, pointsOf, today, flowError } from '/js/ruta-asistente.js?v=12';
 import { loadIndex, findSections, countriesOf, riverKey } from '/js/tramo-existente.js?v=5';
 import { mountSources, keepSource, setSource } from '/js/puntos-fuentes.js?v=4';
 import { mountDescentForm } from '/js/descenso-form.js?v=2';
 import { descentScreen } from '/js/descenso-asistente.js?v=4';
-import { contactHtml, mountContact, rememberContact, formErrors, contactErrors } from '/js/form-envio.js?v=1';
+import { contactHtml, mountContact, readMail, rememberContact, formErrors, contactErrors } from '/js/form-envio.js?v=2';
 
+import { originOf } from '/js/origen-campos.js?v=2';
 import { enable, pushState, pushSupport, invalidatePushState } from '/js/push.js?v=3';
 
 const $ = (s) => document.querySelector(s);
@@ -19,8 +20,15 @@ const MINE = 'rg-propuestas';
 const mine = () => { try { return JSON.parse(localStorage.getItem(MINE)) || []; } catch { return []; } };
 const remember = (p) => { try { localStorage.setItem(MINE, JSON.stringify([p, ...mine().filter((x) => x.id !== p.id)].slice(0, 50))); } catch { /* nada */ } };
 
-const fresh = () => ({ gpxText: null, gpxNew: false, stats: null, track: [], ficha: null, usedAi: false, aiSafety: [], contact: {}, id: null, key: null, status: 'pending' });
+const fresh = () => ({ gpxText: null, gpxNew: false, stats: null, track: [], ficha: null, usedAi: false, aiSafety: [], auto: {}, contact: {}, id: null, key: null, status: 'pending' });
 let state = fresh();
+/** Apunta lo que se rellena solo y de dónde sale: al revisar la ruta se distingue de lo que ha escrito el autor. */
+const filled = (values, s) => { for (const [k, v] of Object.entries(values)) if (v) state.auto[k] = { v, s }; };
+/** Lo que se envía. Lo cambiado después por el autor cuenta como suyo; el agua sale puesta en «Río» sin que nadie lo elija. */
+function origins(f) {
+  const ext = Object.fromEntries(Object.entries(f._ext?.put || {}).map(([k, v]) => [k, { v, s: 'guia' }]));
+  return originOf(f, { water: { v: 'river', s: 'defecto' }, ...(state.stats?.loop ? { loop: { v: 's', s: 'gpx' } } : {}), ...ext, ...state.auto });
+}
 
 // ---------- Borrador en este navegador (solo rutas nuevas sin enviar) ----------
 const DRAFT = 'rg-propuesta-borrador';
@@ -31,7 +39,7 @@ function saveDraft(fields, now = false) {
   if (state.id) return;
   clearTimeout(draftTimer);
   const put = () => {
-    const d = { fields, contact: state.contact, usedAi: state.usedAi, aiSafety: state.aiSafety, gpx: state.gpxText, date: new Date().toISOString() };
+    const d = { fields, contact: state.contact, usedAi: state.usedAi, aiSafety: state.aiSafety, auto: state.auto, gpx: state.gpxText, date: new Date().toISOString() };
     // Un GPX muy grande puede no caber: se guarda al menos lo escrito.
     for (const x of [d, { ...d, gpx: null }]) { try { localStorage.setItem(DRAFT, JSON.stringify(x)); return; } catch { /* sin sitio */ } }
   };
@@ -168,7 +176,7 @@ function tell(text) {
     } });
 }
 function resume(d) {
-  state = { ...fresh(), usedAi: !!d.usedAi, aiSafety: d.aiSafety || [], contact: d.contact || {} };
+  state = { ...fresh(), usedAi: !!d.usedAi, aiSafety: d.aiSafety || [], auto: d.auto || {}, contact: d.contact || {} };
   if (d.gpx) { try { const g = readGpx(d.gpx); Object.assign(state, { gpxText: d.gpx, stats: computeStats(g), track: thin(g.pts) }); } catch { /* sin GPX */ } }
   const f = d.fields || {};
   editor(f); addPlaces(f); top();
@@ -187,11 +195,16 @@ function addPlaces(f) {
     const add = Object.fromEntries(Object.entries(pl).filter(([k, v]) => v && !cur[k]));
     if (!cur.section && (cur.putIn || add.putIn) && (cur.takeOut || add.takeOut)) add.section = `${cur.putIn || add.putIn} – ${cur.takeOut || add.takeOut}`;
     if (!Object.keys(add).length) return;
+    filled(add, 'mapa');
     Object.assign(f, add);
     if (state.ficha) state.ficha.set(add);
   });
 }
-function sectionName(f) { if (!f.section && f.putIn && f.takeOut) f.section = `${f.putIn} – ${f.takeOut}`; }
+function sectionName(f) {
+  if (f.section || !f.putIn || !f.takeOut) return;
+  f.section = `${f.putIn} – ${f.takeOut}`;
+  if (state.auto.putIn?.s === 'mapa' && state.auto.takeOut?.s === 'mapa') filled({ section: f.section }, 'mapa');
+}
 
 function say(t, err = false) {
   const m = $('#msg') || $('#msg2');
@@ -211,6 +224,7 @@ async function load(file) {
       river: guessRiver(g.name), story: [g.name, g.desc].filter(Boolean).join('\n\n'),
       wikilocUrl: wikilocLink(g) || '',
     });
+    filled(fields, 'gpx');
     editor(fields);
     saveDraft(fields, true);
     addPlaces(fields);
@@ -223,7 +237,10 @@ async function addGpx(file) {
     const text = await file.text();
     const g = readGpx(text), stats = computeStats(g);
     const cur = state.ficha.get(), calc = fieldsFromStats(stats, { wikilocUrl: wikilocLink(g) || '' });
+    if (state.told && state.told === cur.duration && stats.movingHours) delete cur.duration; // era a falta de horas en el otro GPX
     const f = { ...calc, ...cur, ...Object.fromEntries(['km', 'startLat', 'startLon', 'endLat', 'endLon'].map((k) => [k, calc[k]])) };
+    delete f.loop; // lo dice el GPX nuevo
+    filled(Object.fromEntries(Object.entries(calc).filter(([k, v]) => f[k] === v && cur[k] !== v)), 'gpx');
     Object.assign(state, { gpxText: text, gpxNew: true, stats, track: thin(g.pts) });
     editor(f); saveDraft(f, true); addPlaces(f);
     say('GPX añadido. Hemos actualizado la distancia y los puntos.');
@@ -240,6 +257,7 @@ function editor(fields) {
     ${open ? `<p class="pp-msg">Pulsa sobre cualquier apartado para escribir o corregir. Lo que está en gris y cursiva está vacío.</p>
     <div class="pp-tools">${editing ? '' : '<button type="button" class="pp-btn alt" id="back">← Empezar de otra forma</button>'}<label class="pp-btn alt">📍 ${state.track.length ? 'Cambiar el GPX' : 'Añadir el GPX (opcional)'}<input type="file" id="gpx2" accept=".gpx,application/gpx+xml,application/xml,text/xml" class="pp-file"></label></div>` : ''}
     <div id="clock"></div>
+    <div id="notime"></div>
     <div id="dup" aria-live="polite"></div>
     <div id="srcs"></div>
     <div id="ficha"></div>
@@ -250,7 +268,7 @@ function editor(fields) {
     </section>
     <section class="pp-step">
       <h2>Tus datos</h2>
-      ${contactHtml('Tu nombre o alias (saldrá como autor de la ruta)', state.contact, editing)}
+      ${contactHtml('Tu nombre o alias (saldrá como autor de la ruta)', state.contact, editing, true)}
       ${editing ? '' : `<label class="pp-check"><input type="checkbox" id="consent"> <span>Acepto que Packrafting.cat revise, edite y publique esta ruta en The River Guide. Mi email no se publica.</span></label>`}
     </section>
     <div id="aicheck"></div>
@@ -262,6 +280,7 @@ function editor(fields) {
   state.ficha = mountFicha($('#ficha'), { fields, stats: state.stats, track: state.track, pick: open, onChange: changed,
     storyPh: 'Cuéntanos la ruta con tus palabras y pulsa «✨ Ayúdame con la IA»: rellena lo que esté vacío. Esto no se publica tal cual.' });
   mountMine(fields, open);
+  if (open) askTime();
   meter(); aiCheck(); lockCountry(); duplicates(); sources(); lookAtRiver();
   $('#dup').addEventListener('click', (e) => { const b = e.target.closest('[data-river]'); if (b) state.ficha.set({ river: b.dataset.river, country: b.dataset.country }); });
   // Se cambia una copia y se pinta en la ficha, también lo que se queda vacío.
@@ -280,6 +299,20 @@ function editor(fields) {
   $('#send').addEventListener('click', send);
 }
 
+/** GPX sin horas (p. ej. el que da Suunto al exportar la ruta en vez de la actividad): se pregunta cuánto tardó y va a «Duración». */
+function askTime() {
+  const box = $('#notime');
+  if (!box || !state.stats || state.stats.movingHours || state.ficha.get().duration) return;
+  box.innerHTML = `<div class="pp-msg pp-time"><p><b>⏱️ Tu GPX no trae horas.</b> <span>¿Cuánto tardaste, más o menos?</span></p>
+    <div><label><span>Horas</span><input type="number" inputmode="numeric" min="0" max="99" data-h></label><label><span>Minutos</span><input type="number" inputmode="numeric" min="0" max="59" data-m></label></div>
+    <small>Suele pasar al exportar la ruta en vez de la actividad grabada. Si tienes la actividad, cambia el GPX y lo calculamos.</small></div>`;
+  const val = (k) => Math.max(0, Number(box.querySelector(k).value) || 0);
+  box.addEventListener('input', () => {
+    const t = Math.min(99 * 60, Math.round(val('[data-h]') * 60 + val('[data-m]'))), h = Math.floor(t / 60), m = t % 60;
+    state.told = [h && `${h} h`, m && `${m} min`].filter(Boolean).join(' ');
+    state.ficha.set({ duration: state.told });
+  });
+}
 /** El descenso de quien da de alta el tramo: la fecha va en «date» y el resto, junto, en «descent». */
 let mineForm = null, mineDate = '';
 function mountMine(f, open) {
@@ -334,7 +367,7 @@ async function lockCountry() {
     lockedTo = ''; box.innerHTML = ''; return;
   }
   lockedTo = list[0];
-  if (f.country !== list[0]) state.ficha.set({ country: list[0] });
+  if (f.country !== list[0]) { filled({ country: list[0] }, 'guia'); state.ficha.set({ country: list[0] }); }
   if (box.innerHTML) return;
   box.innerHTML = '<p class="pp-msg pp-lock"><span>🔒 Este río ya está en la guía y su país no se cambia.</span> <button type="button" class="pp-link">Es otro río, en otro país</button></p>';
   box.querySelector('button').onclick = async () => { state.ficha.get()._other = riverKey(state.ficha.get().river); await lockCountry(); $('#ficha [data-f="country"]').focus(); };
@@ -352,7 +385,9 @@ function sources() {
   mountSources(box, f, state.ficha, (x) => {
     const src = { sources: f.sources }; setSource(src, x.source, picked?.source);
     picked = x;
-    state.ficha.set({ sources: src.sources, startLat: String(x.start[0]), startLon: String(x.start[1]), endLat: String(x.end[0]), endLon: String(x.end[1]), pointsFrom: x.from });
+    const ends = { startLat: String(x.start[0]), startLon: String(x.start[1]), endLat: String(x.end[0]), endLon: String(x.end[1]) };
+    filled(ends, 'guia');
+    state.ficha.set({ sources: src.sources, ...ends, pointsFrom: x.from });
     $('#pf-pick').scrollIntoView({ block: 'center', behavior: 'smooth' });
   });
 }
@@ -399,6 +434,7 @@ function applyAi(f, fields) {
   const add = Object.fromEntries(Object.entries(fields).filter(([k, v]) => v && !f[k] && k !== 'story' && !/(Lat|Lon)$/.test(k)));
   if (add.date && !(/^\d{4}-\d{2}-\d{2}$/.test(add.date) && add.date <= today())) delete add.date;
   Object.assign(f, add);
+  filled(add, 'ia');
   if (Object.keys(add).length) state.usedAi = true;
   state.aiSafety = [...new Set([...state.aiSafety, ...SAFETY.filter((k) => add[k])])];
   return add;
@@ -441,8 +477,8 @@ async function send() {
   const b = $('#send'); b.disabled = true;
   try {
     let r;
-    if (state.id) r = await fetch(`/api/propuestas/${state.id}?key=${encodeURIComponent(state.key)}`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ fields: f, contact, ai: state.usedAi, ...(state.gpxNew ? { gpx: state.gpxText, stats: state.stats } : {}) }) });
-    else r = await fetch('/api/propuestas', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ gpx: state.gpxText || undefined, fields: f, stats: state.stats || undefined, contact, ai: state.usedAi }) });
+    if (state.id) r = await fetch(`/api/propuestas/${state.id}?key=${encodeURIComponent(state.key)}`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ fields: f, origin: origins(f), contact, ai: state.usedAi, ...(state.gpxNew ? { gpx: state.gpxText, stats: state.stats } : {}) }) });
+    else r = await fetch('/api/propuestas', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ gpx: state.gpxText || undefined, fields: f, origin: origins(f), stats: state.stats || undefined, contact, mail: readMail(root), ai: state.usedAi }) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { say(d.error || 'No se ha podido enviar. Inténtalo más tarde.', true); b.disabled = false; return; }
     rememberContact(contact, $('#cremember').checked, !!state.id);
@@ -469,6 +505,7 @@ async function openExisting(id, key) {
   remember({ id: p.id, key, name: mine().find(x => x.id === p.id)?.name || [p.fields.river, p.fields.section].filter(Boolean).join(' · ') || `Propuesta ${p.id}`, date: p.created, kind: p.kind, sid: p.sid });
   const t = p.gpx ? await fetch(`/api/gpx/${p.gpx}.json`, { headers: { 'x-proposal-key': key } }).then((x) => (x.ok ? x.json() : { pts: [] })).catch(() => ({ pts: [] })) : { pts: [] };
   state = { ...fresh(), id, key, status: p.status, contact: { name: p.name || '' }, stats: p.stats, track: thin(t.pts || []) };
+  for (const [k, s] of Object.entries(p.origin || {})) if (s !== 'autor') filled({ [k]: p.fields[k] }, s);
   editor(p.fields);
 }
 

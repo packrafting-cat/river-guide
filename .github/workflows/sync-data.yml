@@ -59,6 +59,46 @@ jobs:
           token_format: access_token
           access_token_scopes: https://www.googleapis.com/auth/spreadsheets.readonly,https://www.googleapis.com/auth/drive.metadata.readonly
 
+      # Altas privadas: solo prepara una bandeja cifrada, sin altas efectivas ni envíos.
+      - name: Preparar altas de socios para revisión
+        if: ${{ github.ref == 'refs/heads/main' && vars.MEMBERS_SHEET_ID != '' }}
+        continue-on-error: true
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}
+          MEMBERS_SHEET_ID: ${{ vars.MEMBERS_SHEET_ID }}
+          MEMBERS_SHEET_TAB: ${{ vars.MEMBERS_SHEET_TAB }}
+          PUSH_BASE: ${{ vars.PUSH_BASE || 'https://kayak-whitewater-river-guide.packrafting.cat' }}
+        run: node scripts/sync-members.mjs
+
+      # Álbumes puestos en /admin/companeros/fotos/ → columnas de fotos de su fila. Es lo único que se escribe en la
+      # hoja, y el permiso de escritura solo se pide si hay alguno. Va antes de leerla, para que salgan ya en la web.
+      - name: Álbumes por pasar a la hoja
+        id: albumes
+        if: ${{ github.ref == 'refs/heads/main' }}
+        continue-on-error: true
+        env:
+          PUSH_BASE: ${{ vars.PUSH_BASE || 'https://kayak-whitewater-river-guide.packrafting.cat' }}
+        run: node scripts/albumes-a-hoja.mjs --contar
+      - id: gescribir
+        if: ${{ steps.albumes.outputs.n > 0 }}
+        continue-on-error: true
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/99458022832/locations/global/workloadIdentityPools/github/providers/river-guide
+          service_account: river-guide-sync@river-guide-517907.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/spreadsheets
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Pasar álbumes a la hoja
+        if: ${{ steps.albumes.outputs.n > 0 && steps.gescribir.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.gescribir.outputs.access_token }}
+          SHEET_ID: ${{ vars.SHEET_ID }}
+          PUSH_BASE: ${{ vars.PUSH_BASE || 'https://kayak-whitewater-river-guide.packrafting.cat' }}
+        run: node scripts/albumes-a-hoja.mjs
+
       # Tramos de RiverMap sin cauce: unos pocos por ejecución. Si no hay ninguno pendiente, no hace ninguna petición.
       - name: Cauces de RiverMap que faltan (OpenStreetMap)
         id: cauces

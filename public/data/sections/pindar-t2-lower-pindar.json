@@ -111,7 +111,16 @@
     "kml": "https://drive.google.com/uc?export=download&id=1oWgRa0Uzr-97omvcbrlcosKlAys40tfF",
     "trailCode": "https://thetrailcode.com/rios/pindar/raghav-a-karnaprayag"
   },
-  "companions": [],
+  "companions": [
+    "chris-cuozzo",
+    "fredy",
+    "ester",
+    "javi-infantes",
+    "migui",
+    "andoni",
+    "alvaro"
+  ],
+  "companionsOthers": 1,
   "points": [
     {
       "type": "rapid",

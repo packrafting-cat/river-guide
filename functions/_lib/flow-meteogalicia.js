@@ -84,8 +84,8 @@ export const augasGalicia = {
   credit: 'MeteoGalicia y Augas de Galicia (Xunta de Galicia)', home: 'https://servizos.meteogalicia.gal/mgafos/estacions/estacions.action?request_locale=es',
   license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/deed.es',
   // CC BY-SA pide decir qué se ha cambiado y mantener la licencia en lo derivado.
-  changes: 'La guía guarda una lectura cada 30 min y calcula medias y tendencias. Esta serie se comparte con la misma licencia.',
-  page: (id) => `https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=${id}`,
+  changes: 'La guía guarda una lectura cada 30 min, calcula medias y tendencias e incorpora los resúmenes históricos oficiales (excluye valores no válidos). Esta serie se comparte con la misma licencia.',
+  page: (id) => `https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=${NEW_CODE[id] || id}`,
   async fetch(id, since, env) {
     const key = String(env?.METEOGALICIA_KEY || '').trim();
     if (!key) throw new Error('Falta la clave de MeteoGalicia (METEOGALICIA_KEY)');

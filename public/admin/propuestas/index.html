@@ -7,7 +7,7 @@
   <title>Rutas propuestas · administración · The River Guide</title>
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/propuesta.css?v=12">
+  <link rel="stylesheet" href="/css/propuesta.css?v=14">
   <style>
     body { font: 15px/1.5 system-ui, sans-serif; margin: 0; background: #f4f6f7; color: #1d2b33; }
     header { background: #0d4f6c; color: #fff; padding: 12px 20px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
@@ -39,8 +39,15 @@
     .sync-force:disabled { opacity:.6; cursor:wait; }
     .sync-actions a { font-size:13px; font-weight:600; color:#0d4f6c; }
     .public-route small { display:block; margin-top:6px; color:#3e5a5d; }
-    .proposal-preview main { display:block; max-width:1100px; }
-    .proposal-preview aside, .proposal-preview .acts, .proposal-preview #out { display:none; }
+    .face { display: inline-grid; place-items: center; flex: none; width: 36px; height: 36px; overflow: hidden; border-radius: 50%; background: #12364a; color: #fff; font-size: 13px; font-weight: 700; } .face img { width: 100%; height: 100%; object-fit: cover; }
+    .li .face { float: right; margin: 0 0 4px 8px; } .who { display: inline-flex; align-items: center; gap: 8px; } .meta { align-items: center; } .reach { flex-basis: 100%; color: #40515c; } .meta .tag { margin-left: 0; } .loop { background: #d9f0ee; }
+    .see { display: inline-block; padding: 6px 11px; border-radius: 6px; border: 1px solid #9fe3dd; color: #fff; text-decoration: none; } .see:hover { background: #ffffff1f; }
+    .org { background: #fff; border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; font-size: 14px; } .org summary { cursor: pointer; font-weight: 700; } .org p { margin: 8px 0 0; color: #5b6b76; }
+    .org-al { list-style: none; margin: 8px 0 12px; padding: 0; } .org-al li { padding: 3px 0; } .org-al .warn { font-weight: 600; } .org-al .info { color: #40515c; }
+    .org dl { margin: 8px 0 0; display: grid; gap: 6px; } .org dt { color: #5b6b76; } .org dd { margin: 0; }
+    @media (min-width: 700px) { .org dl > div { display: grid; grid-template-columns: 270px 1fr; gap: 12px; } }
+    .org-i { font-size: 12px; margin-left: 5px; font-weight: 400; } #detail { min-width: 0; }
+    @media (max-width: 700px) { .acts { flex-wrap: nowrap; overflow-x: auto; font-size: 14px; } .acts > * { flex: none; min-height: 44px; } .acts .grow { flex: none; width: 130px; min-width: 0; font-size: 12px; } .see { display: inline-flex; align-items: center; order: -4; } #save { order: -3; } #approve { order: -2; } #reject { order: -1; } }
     .no-gpx { background:#fff1c2; padding:1px 7px; border-radius:999px; }
     .empty { color: #5b6b76; font-style: italic; }
     .msg { padding: 8px 12px; border-radius: 8px; background: #e9f6f5; margin-bottom: 10px; }
@@ -74,6 +81,6 @@
     <section id="detail"><p class="empty">Elige una propuesta de la lista.</p></section>
   </main>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  <script type="module" src="/admin/propuestas/propuestas.js?v=23"></script>
+  <script type="module" src="/admin/propuestas/propuestas.js?v=25"></script>
 </body>
 </html>

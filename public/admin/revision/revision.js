@@ -1,9 +1,11 @@
 // Bandeja de revisión: todo lo pendiente en una lista, por importancia. Usa las mismas API que /admin/comunidad/ y /admin/propuestas/.
 import { reviewQueue, LEVELS, REASONS, TARGET_DAYS } from '/js/review-checks.js?v=1';
+import { shown } from '/js/origen-campos.js?v=2';
 import { HAZARD } from '/js/hazards.js?v=1';
-import { LABELS } from '/js/ficha-editable.js?v=14';
+import { LABELS } from '/js/ficha-editable.js?v=16';
 import { STATE, bindCorrections, correctionActs } from '/admin/correccion.js?v=1';
 import { api as request, gate } from '/admin/session.js?v=1';
+import { mountTeamPush } from '/admin/avisos-equipo.js?v=1';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -24,7 +26,7 @@ function summary(it) {
   if (it.type === 'correction') return esc(x.text);
   if (it.type === 'proposal') {
     const f = Object.entries(x.fields || {}).filter(([k, v]) => v && typeof v !== 'object' && k !== 'privateNotes');
-    return x.kind === 'edit' ? f.map(([k, v]) => `<b>${esc(LABELS[k] || k)}:</b> ${x.orig?.[k] ? `<s>${esc(String(x.orig[k]).slice(0, 200))}</s> → ` : ''}${esc(String(v).slice(0, 400))}`).join('\n') : esc(String(x.fields?.description || '').slice(0, 400));
+    return x.kind === 'edit' ? f.map(([k, v]) => `<b>${esc(LABELS[k] || k)}:</b> ${x.orig?.[k] ? `<s>${esc(String(shown(k, x.orig[k])).slice(0, 200))}</s> → ` : ''}${esc(String(shown(k, v)).slice(0, 400))}`).join('\n') : esc(String(x.fields?.description || '').slice(0, 400));
   }
   const e = x.extra || {}, unit = (f) => (f.on === 'h' ? 'm' : 'm³/s');
   const feel = { low: 'poca agua', ok: 'en su punto', high: 'mucha agua' }[e.feel];
@@ -158,4 +160,4 @@ async function load() {
   $('#credits').hidden = !pub.length;
   $('#credits div').innerHTML = pub.map(([k, x]) => `<div class="item"><b>${esc(x.credit)}</b><p class="meta">${k === 'hazard' ? 'Aviso de peligro' : TYPE[k]} · ${esc(names.get(x.sid) ? `${names.get(x.sid).r} · ${names.get(x.sid).s}` : x.sid)}</p><div class="acts"><button type="button" data-kind="${k}" data-id="${esc(x.id)}">Quitar el nombre</button></div></div>`).join('');
 }
-gate('comunidad', load);
+gate('comunidad', () => { mountTeamPush($('#push')); return load(); });

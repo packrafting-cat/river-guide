@@ -74,10 +74,20 @@
   "flow": {
     "gauge": "Kobarid I",
     "gaugeUrl": "https://www.arso.gov.si/vode/podatki/amp/H8080_g_1.html",
-    "min": null,
-    "good": null,
-    "max": null,
-    "units": null,
+    "min": "7",
+    "good": "40",
+    "max": "150",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 7,
+        "gmin": 20,
+        "gmax": 70,
+        "max": 150
+      }
+    ],
     "station": {
       "src": "arso",
       "id": "H8080",

@@ -324,6 +324,10 @@
     "kml": "https://drive.google.com/uc?export=download&id=1nXjY2KRb11V6EN6c_CiFIUr9BDMIRGAA",
     "trailCode": "https://thetrailcode.com/rios/tarn/pont-du-tarn-en-florac-a-sainte-enimie"
   },
+  "companions": [
+    "raquel-linares",
+    "dirk-howing"
+  ],
   "points": [
     {
       "type": "info",

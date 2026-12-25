@@ -113,9 +113,11 @@
     "wwGuide": "https://whitewater.guide/regions/b4640ffc-86ef-11ea-af76-abe1ed0c045a/sections/0f4044e2-dc38-11eb-8009-2392f2c932d6"
   },
   "companions": [
-    "sergi-tur"
+    "bego",
+    "sergi-tur",
+    "romeu",
+    "xavi"
   ],
-  "companionsOthers": 3,
   "repeats": 2,
   "points": [
     {

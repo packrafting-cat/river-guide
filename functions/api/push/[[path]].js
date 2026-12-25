@@ -15,6 +15,7 @@
  *                                  Devuelve { alerts: [{ sid, messageId, title }] }; ?dry=1 no guarda nada.
  *   POST /api/push/digest       → resumen diario de lo que espera revisión. Lo puede pedir cualquiera: solo sale una
  *                                  vez al día, a los dispositivos de administración, y la respuesta no dice qué hay
+ *   GET  /api/push/admin        → { devices } cuántos dispositivos del equipo reciben avisos (zona «avisos»)
  *   POST /api/push/admin        → { endpoint } marca el dispositivo de alguien del equipo (zona «avisos»)
  *   POST /api/push/notify       → envía un aviso. Solo GitHub Actions del repo, con token OIDC.
  *                                  Cuerpo: { message: {title, body, url}, topic? } o { messageId, cursor, topic? }.
@@ -219,6 +220,7 @@ export async function onRequest(context) {
     if (m === 'POST' && route === 'prefs') return prefs(request, env, db);
     if (m === 'POST' && route === 'follow') return follow(request, env, db);
     if (m === 'POST' && route === 'admin') return adminDevice(request, env, db);
+    if (m === 'GET' && route === 'admin') return await deny(request, env, 'avisos') || json({ devices: (await db.prepare('SELECT COUNT(*) AS n FROM subs WHERE admin = 1').first()).n });
     if (m === 'POST' && route === 'notify') return notify(request, env, db);
     if (m === 'POST' && route === 'flow-alerts') {
       const err = await verifyGitHub(request, env);

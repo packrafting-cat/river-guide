@@ -42,8 +42,7 @@ import { suggestAcaGauges } from './gauge-suggest-aca.mjs';
 import { suggestArsoGauges } from './gauge-suggest-arso.mjs';
 import { countriesAt, countriesOf } from './countries.mjs';
 import { countRivers, countryList } from '../public/js/places.js';
-import { riverProfile, profileStats } from '../public/js/profile-clean.js';
-import { gpsSplit as gpsSplitOf, sectionDuration, tracksLayerEntry } from './track-split.mjs';
+import { gpsSplit as gpsSplitOf, sectionDuration, trackProfile, tracksLayerEntry } from './track-split.mjs';
 import { writeGradientStats } from './gradients.mjs';
 import { buildSitePages, pendingAnnouncements } from './site-pages.mjs';
 import { syncEvents } from './sync-events.mjs';
@@ -52,7 +51,7 @@ import { buildRiverOrder } from './river-order.mjs';
 import { estimateDuration, cleanTransport, cleanExtra } from '../public/js/tramo-info.js';
 import { basinName } from '../public/js/basins.js';
 import { riverMapLink } from '../public/js/rivermap-enlace.js';
-import { parseCompanions, needsReview, companionIndex, nameKey, norm as normName } from './companions.mjs';
+import { parseCompanions, needsReview, companionIndex, applyPanel, nameKey, norm as normName } from './companions.mjs';
 import { applyPoints, project, distKm } from './points.mjs';
 import { fixEndNames } from './alt-points.mjs';
 import { descentInfo, dropCopiedNotes } from './descent-info.mjs';
@@ -63,7 +62,7 @@ import { asRutas, riverMapSection, RIVERMAP_SOURCE } from './rivermap-layer.mjs'
 import { computedTracks, writeRiverMapTracksLayer } from './rivermap-cauces.mjs';
 import { shortLinks } from './enlaces-cortos.mjs';
 import { chronicle, mergeChronicles, urlsIn, chronicleIndex } from './cronicas.mjs';
-import { hasActionsOIDC, ingestPost, waitForIngest } from './ingest-oidc.mjs';
+import { hasActionsOIDC, ingestGet, ingestPost, waitForIngest } from './ingest-oidc.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'public', 'data');
@@ -621,8 +620,9 @@ async function main() {
     await loadPicks();
     await loadWikilocGpx();
     await loadCommunity();
+    await loadPanelPublished();
     // Las fotos elegidas y los GPX de Wikiloc cambian aparte de la hoja: si cambian, hay que regenerar.
-    picksHash = createHash('sha1').update(JSON.stringify([PICKS, WLGPX, COMMUNITY, 'route-contributions-v1', 'companions-oidc-v2', 'cronicas-v1'])).digest('hex').slice(0, 12);
+    picksHash = createHash('sha1').update(JSON.stringify([PICKS, WLGPX, COMMUNITY, 'route-contributions-v1', 'companions-oidc-v2', 'cronicas-v1', ...(PANEL.length ? [PANEL] : [])])).digest('hex').slice(0, 12);
     const privatePending = existsSync(path.join(CACHE, 'companions-ingest-pending.json'));
     if (!force && !privatePending && sourceModified && sourceModified === prevMeta.sourceModified && picksHash === prevMeta.picksHash) {
       console.log(`Sin cambios en la hoja desde ${sourceModified}: se reutilizan las fichas existentes.`);
@@ -861,6 +861,18 @@ async function writeExpeditions(sections) {
 let COMP = companionIndex([]);
 let COMP_ROWS = [];
 const ROWCOMP = new Map(); // fila → { ids, pub, unknown, … }
+// Publicadas en /admin/companeros/fotos/ al ponerles avatar. Si no se puede leer, vale la última lista: así un fallo no quita fichas.
+let PANEL = [];
+async function loadPanelPublished() {
+  const file = path.join(CACHE, 'companions-panel.json');
+  if (existsSync(file)) PANEL = JSON.parse(await readFile(file, 'utf8'));
+  if (!hasActionsOIDC()) return;
+  try {
+    const base = (process.env.PUSH_BASE || SITE).replace(/\/$/, '');
+    PANEL = (await ingestGet(`${base}/api/companions/publicar`, 'river-guide-companions')).ids.filter((x) => /^[a-z0-9-]+$/.test(x)).sort();
+    if (PANEL.length || existsSync(file)) await writeIfChanged(file, PANEL);
+  } catch (e) { console.warn(`Compañeros publicados desde el panel: ${e.message}; se usa la última lista.`); }
+}
 async function loadCompanions(token) {
   try {
     const r = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent('Compañeros')}?valueRenderOption=FORMATTED_VALUE`, { headers: { authorization: `Bearer ${token}` } });
@@ -868,7 +880,7 @@ async function loadCompanions(token) {
     const rows = (await r.json()).values || [];
     const H = (rows[0] || []).map((h) => clean(h));
     COMP_ROWS = rows.slice(1).map((row, i) => ({ ...Object.fromEntries(H.map((h, j) => [h, clean(row[j] || '')])), __row: i + 2 }));
-    COMP = companionIndex(COMP_ROWS);
+    COMP = applyPanel(companionIndex(COMP_ROWS), PANEL);
     if (!COMP.list.length) throw Error('lista vacía; no se sustituirán los datos anteriores');
     console.log(`Compañeros: ${COMP.list.length} en la lista, ${COMP.list.filter((c) => c.publish).length} públicos.`);
   } catch (e) { throw Error(`Compañeros: ${e.message}`); }
@@ -1271,7 +1283,7 @@ async function writeCompanions(sections) {
     updated: new Date().toISOString(),
     companions: COMP_ROWS.filter((r) => r.Nombre).map((r) => {
       const c = COMP.find(r.Nombre);
-      return { row: r.__row, id: c?.id, name: r.Nombre, variants: c?.variants || [], socio: c?.socio || false, publish: c?.publish || false, avatar: c?.avatar || null, album: c?.album || null, notes: r['Notas privadas'] || '', ...stats(c?.id) };
+      return { row: r.__row, id: c?.id, name: r.Nombre, variants: c?.variants || [], socio: c?.socio || false, publish: c?.publish || false, ...(c?.panel ? { panel: true } : {}), avatar: c?.avatar || null, album: c?.album || null, notes: r['Notas privadas'] || '', ...stats(c?.id) };
     }),
     rows: rows.map((x) => ({ ...x, pub: undefined, grade: byId.get(x.id)?.grade || null, page: byId.get(x.id)?.page || null })),
   };
@@ -1452,21 +1464,7 @@ function isLoop(id) {
  */
 function gpsProfile(s) {
   if (!s.track || s.kind !== 'river') return null;
-  try {
-    const t = JSON.parse(readFileSync(path.join(TRACKS, `${s.id}.json`), 'utf8'));
-    if (t.source !== 'GPX' || !Array.isArray(t.ele) || t.ele.length !== t.coords.length) return null;
-    // GPX grabado aguas arriba (s.split.rev): se recorre al revés, como en el perfil de la ficha.
-    const rev = !!s.split?.rev;
-    const coords = rev ? [...t.coords].reverse() : t.coords, ele = rev ? [...t.ele].reverse() : t.ele;
-    const d = [], e = [];
-    let acc = 0;
-    coords.forEach((p, i) => { if (i) acc += haversineKm(coords[i - 1], p); if (ele[i] != null) { d.push(acc); e.push(ele[i]); } });
-    if (e.length < 10 || !(acc > 0.5)) return null;
-    const st = profileStats(riverProfile(d, e, { loop: !!s.track.loop }));
-    if (!st || st.km < 0.5) return null;
-    const r1 = (x) => (x == null ? null : Math.round(x * 10) / 10);
-    return { km: r1(st.km), drop: Math.round(st.drop), grad: r1(st.grad), top: r1(st.top), src: 'gpx' };
-  } catch { return null; }
+  try { return trackProfile(s, JSON.parse(readFileSync(path.join(TRACKS, `${s.id}.json`), 'utf8'))); } catch { return null; }
 }
 
 /** Rutas circulares y con aproximación (93): reparto del GPX entre el río y la parte en tierra (ver track-split.mjs). */

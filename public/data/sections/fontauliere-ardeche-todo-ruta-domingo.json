@@ -158,6 +158,7 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177952865.kml"
   },
   "companions": [],
+  "companionsOthers": 1,
   "points": [
     {
       "type": "info",

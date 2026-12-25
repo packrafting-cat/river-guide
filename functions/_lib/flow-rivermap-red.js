@@ -134,8 +134,17 @@ export async function redSources(db, env, request) {
     sources: Object.entries(cat?.src || {}).map(([id, o]) => ({ id, ...o, stations: n[id], tramos: sec[id], blocked: BLOCKED.has(id) })).sort((a, b) => b.tramos - a.tramos) };
 }
 
-/** Fuente «rivermap» para la ficha de un tramo: las 12 últimas horas de su estación. */
+/**
+ * Lecturas de una estación para su ficha. La primera vez recupera 3 días (12 consultas), pero solo una estación cada 20 s: la API admite
+ * unas 20 consultas seguidas para toda la clave, y de ella salen también las del SAIH Ebro. Si no hay turno, 12 horas (2 consultas).
+ */
+export async function redFetch(id, since, env) {
+  const long = (!since || Date.now() - since > 12 * HOUR) && !!env?.DB && await claim(env.DB, 'rm:3d', 20e3).catch(() => false);
+  return uuidFetch(id, since, env, long ? 72 : 12);
+}
+
+/** Fuente «rivermap» para la ficha de un tramo. */
 export const redSource = {
   name: 'RiverMap', country: 'Europa', license: 'Condiciones de cada fuente', credit: 'La fuente de cada estación, leída con la API de RiverMap', home: 'https://rivermap.org/',
-  ttl: 20 * MIN, page: graphUrl, fetch: uuidFetch,
+  ttl: 20 * MIN, page: graphUrl, fetch: redFetch,
 };

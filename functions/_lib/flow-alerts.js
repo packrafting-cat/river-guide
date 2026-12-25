@@ -16,23 +16,13 @@
  *   · lecturas de hace más de 3 h no cuentan (ni para avisar ni para cambiar el estado).
  */
 import { lastFrom, readPoints, stationRow } from './flow-store.js';
+import { levelOf } from '../../public/js/rango-modelo.js';
 const HOUR = 36e5;
 export const STALE = 3 * HOUR;
 export const COOLDOWN = 12 * HOUR;
 const IN = new Set(['good', 'in']);
 
-/** Mismo criterio que levelOf de public/js/flow-live.js. */
-export function levelOf(v, r) {
-  if (v == null || !r) return null;
-  if (r.min != null && v < r.min) return 'vlow';
-  if (r.max != null && v > r.max) return 'vhigh';
-  if (r.gmin != null && v < r.gmin) return 'low';
-  if (r.gmax != null && v > r.gmax) return 'high';
-  // Sin ningún tope conocido no se puede decir que esté bien: podría ir en crecida.
-  if (r.max == null && r.gmax == null) return null;
-  if (r.gmin != null || r.gmax != null) return 'good';
-  return 'in';
-}
+export { levelOf };
 export const isIn = (lv) => IN.has(lv);
 
 const nf = (n) => Number(n).toLocaleString('es-ES', { maximumFractionDigits: n < 10 ? 2 : n < 100 ? 1 : 0 });

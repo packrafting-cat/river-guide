@@ -110,6 +110,7 @@
       "chris-cuozzo",
       "fredy",
       "andoni",
+      "alvaro",
       "javi-infantes",
       "migui",
       "ester",
@@ -119,7 +120,9 @@
       "cristina-truchi",
       "thomas",
       "jolly",
+      "eagle",
       "matau",
+      "naina",
       "amit"
     ],
     "blog": null,
@@ -485,7 +488,12 @@
     "km": 193,
     "companions": [
       "luis-mora",
-      "dirk-howing"
+      "javi",
+      "abel",
+      "dirk-howing",
+      "david-fabregat",
+      "josep-vilella",
+      "kim-saemen"
     ],
     "blog": null,
     "description": "Écrins, el Una, el Durmitor (Tara, Piva, Komarnica), la Valsesia y el Guil.",
@@ -703,7 +711,8 @@
     "companions": [
       "daniel-velilla",
       "angel-benedito",
-      "josemi-fortea"
+      "josemi-fortea",
+      "diego-kersting"
     ],
     "blog": "https://blog.packrafting.cat/1r-encuentro-aguas-bravas-alto-mijares#section-6949490",
     "description": "Salida de club al segundo encuentro de aguas bravas del Mijares, en Montanejos, con el tramo clásico del Chorro al estrecho de Chillapajaros.",
@@ -739,10 +748,15 @@
     "descents": 16,
     "km": 363,
     "companions": [
+      "holt",
+      "chris",
+      "bryan",
+      "ramon",
       "cesar-pasadas",
       "laia-vidal",
       "luis-mora",
       "jules-galende",
+      "david-fabregat",
       "vanessa-boldu",
       "edu-munoz",
       "oscar-perez",
@@ -1373,6 +1387,7 @@
     "descents": 4,
     "km": 26,
     "companions": [
+      "andoni",
       "vanessa-boldu"
     ],
     "blog": null,
@@ -1450,6 +1465,8 @@
     "companions": [
       "fredy",
       "chris-cuozzo",
+      "javi-de-alicante",
+      "alvaro",
       "kim-saemen"
     ],
     "blog": null,
@@ -1574,7 +1591,10 @@
       "laia-vidal",
       "angel-benedito",
       "ivan-casanovas",
-      "josemi-fortea"
+      "abel",
+      "david-meneses",
+      "josemi-fortea",
+      "jorge-de-gecko"
     ],
     "blog": "https://blog.packrafting.cat/packraft-de-aguas-bravas-en-la-sierra-de-gredos",
     "description": "Packrafting Gredos Tour 2025: tres días de aguas bravas en el Jerte, el Alberche y el Tormes con Govin Kayak Gredos (guía: Fredy).",
@@ -1647,7 +1667,9 @@
       "ivan-casanovas",
       "jules-galende",
       "miguel-angel-hernandez",
-      "chris-cuozzo"
+      "chris-cuozzo",
+      "javi-de-alicante",
+      "david-fabregat"
     ],
     "blog": null,
     "description": "Semana de ríos gallegos: Deza, Lor, Arnego y Ulla.",
@@ -1980,7 +2002,9 @@
     "km": 18,
     "companions": [
       "fredy",
-      "chris-cuozzo"
+      "chris-cuozzo",
+      "javi-de-alicante",
+      "alvaro"
     ],
     "blog": null,
     "description": "Descensos en Valsesia, en los ríos Sesia y Sermenza.",
@@ -2702,7 +2726,9 @@
     "days": 4,
     "descents": 5,
     "km": 41,
-    "companions": [],
+    "companions": [
+      "mark-owen"
+    ],
     "blog": null,
     "description": "Ríos de aguas bravas clásicos del norte de Gales.",
     "image": "https://lh3.googleusercontent.com/pw/AP1GczMkuXSoGzZX39OTVIn0d1Nwwqv8JqjzciWux2doMs6tok2Up-PfUyAEbw1s6u4Re39Ki_DsLIVND64uHnQVM56-zhQUuw2pKz3R_HBOOSvxwpx78y8q-SNWnR1N3p_oCOAzE8JQHWsr-NZl0LVznYI=w1600-h1600-no-gm",

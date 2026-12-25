@@ -79,16 +79,16 @@
     "station": {
       "src": "saih-tajo",
       "id": "AR50",
-      "api": false
+      "api": true
     },
     "stations": [
       {
         "src": "saih-tajo",
         "id": "AR50",
-        "api": false,
+        "api": true,
         "name": "SAIH Tajo",
         "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR50#nav",
-        "label": "AR-50 Almonte en Molino Buitrera"
+        "label": "Molino Buitrera"
       }
     ]
   },

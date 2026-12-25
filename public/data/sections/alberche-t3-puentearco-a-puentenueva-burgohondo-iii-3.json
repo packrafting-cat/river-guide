@@ -103,16 +103,16 @@
     "station": {
       "src": "saih-tajo",
       "id": "AR21",
-      "api": false
+      "api": true
     },
     "stations": [
       {
         "src": "saih-tajo",
         "id": "AR21",
-        "api": false,
+        "api": true,
         "name": "SAIH Tajo",
         "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR21#nav",
-        "label": "Estación AR21 Alberche en Navaluenga"
+        "label": "Navaluenga"
       }
     ]
   },
@@ -185,10 +185,11 @@
     "ivan-casanovas",
     "angel-benedito",
     "laia-vidal",
+    "abel",
+    "david-meneses",
     "josemi-fortea",
     "chris-cuozzo"
   ],
-  "companionsOthers": 2,
   "points": [
     {
       "type": "bridge",

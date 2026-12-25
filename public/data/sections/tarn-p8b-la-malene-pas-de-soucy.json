@@ -332,6 +332,10 @@
     "kml": "https://drive.google.com/uc?export=download&id=1CnlAQiT2_F2aXxqZSfa7voB7W_nIIFRr",
     "trailCode": "https://thetrailcode.com/rios/tarn/la-malene-al-desembarcadero-anterior-al-pas-de-soucy"
   },
+  "companions": [
+    "raquel-linares",
+    "dirk-howing"
+  ],
   "points": [
     {
       "type": "info",
