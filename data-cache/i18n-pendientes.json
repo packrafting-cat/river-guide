@@ -1,10 +1,10 @@
 {
- "pages": 5028,
+ "pages": 5029,
  "missing": 3545,
  "list": [
   {
    "t": "Menú",
-   "pages": 4271,
+   "pages": 4272,
    "langs": [
     "en",
     "ca",
@@ -16,7 +16,7 @@
   },
   {
    "t": "RiverMap",
-   "pages": 3026,
+   "pages": 3027,
    "langs": [
     "en",
     "ca",
@@ -24,7 +24,7 @@
     "it",
     "pl"
    ],
-   "example": "/guia/"
+   "example": "/caudales/"
   },
   {
    "t": "Lat / Lon",
@@ -304,7 +304,7 @@
   },
   {
    "t": "Rutas SUP en embalses y ríos",
-   "pages": 65,
+   "pages": 66,
    "langs": [
     "en",
     "ca",
@@ -312,7 +312,7 @@
     "it",
     "pl"
    ],
-   "example": "/libros/"
+   "example": "/caudales/"
   },
   {
    "t": "Autoedición",
@@ -352,7 +352,7 @@
   },
   {
    "t": "Al sur del Pirineo",
-   "pages": 44,
+   "pages": 45,
    "langs": [
     "en",
     "ca",
@@ -360,7 +360,7 @@
     "it",
     "pl"
    ],
-   "example": "/libros/"
+   "example": "/caudales/"
   },
   {
    "t": "Fernando Alonso y Mario Calvo",
