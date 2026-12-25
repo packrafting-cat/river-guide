@@ -6,12 +6,12 @@
     "socio": true,
     "role": "socio",
     "owner": 1,
-    "descents": 424,
+    "descents": 423,
     "days": 352,
     "first": "2003-08-18",
     "last": "2026-12-20",
     "rivers": 134,
-    "km": 5142,
+    "km": 5131,
     "countries": [
       "España",
       "Catalunya",
@@ -71,12 +71,12 @@
     "avatar": null,
     "socio": true,
     "role": "socio",
-    "descents": 65,
+    "descents": 64,
     "days": 60,
     "first": "2024-12-06",
     "last": "2026-12-13",
     "rivers": 33,
-    "km": 730,
+    "km": 720,
     "countries": [
       "Francia",
       "España",
@@ -650,22 +650,6 @@
     ]
   },
   {
-    "id": "josemi-fortea",
-    "name": "Josemi Fortea",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "descents": 14,
-    "days": 12,
-    "first": "2025-04-05",
-    "last": "2026-12-20",
-    "rivers": 7,
-    "km": 105,
-    "countries": [
-      "España"
-    ]
-  },
-  {
     "id": "miquel",
     "name": "Miquel",
     "avatar": null,
@@ -678,6 +662,22 @@
     "countries": [
       "España",
       "Marruecos"
+    ]
+  },
+  {
+    "id": "josemi-fortea",
+    "name": "Josemi Fortea",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 13,
+    "days": 12,
+    "first": "2025-04-05",
+    "last": "2026-12-20",
+    "rivers": 7,
+    "km": 94,
+    "countries": [
+      "España"
     ]
   },
   {
