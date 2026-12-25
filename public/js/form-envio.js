@@ -8,21 +8,41 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const read = (k) => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } };
 
 /** Campos de nombre y email. Orden: lo ya escrito, lo recordado y el alias de Ajustes. */
-export function contactHtml(nameLabel, contact = {}, editing = false) {
+/** mail: al enviarlo se avisa también por email cuando se aprueba (_lib/propuesta-avisos.js). Quien tiene cuenta y no escribe ninguno puede pedirlo al de su cuenta. */
+export function contactHtml(nameLabel, contact = {}, editing = false, mail = false) {
   const saved = read(KEY);
   const name = contact.name ?? (saved.name || read('rg-settings').alias || '');
   const email = contact.email ?? (editing ? '' : saved.email || '');
   return `<div class="pp-form">
         <label>${nameLabel}<input id="cname" maxlength="80" autocomplete="name" value="${esc(name)}"></label>
-        <label>Email (opcional, solo para dudas; no se publica)<input id="cmail" type="email" maxlength="120" autocomplete="email" value="${esc(email)}"></label>
+        <label>${mail && !editing ? 'Email (opcional, para avisarte cuando se apruebe y para dudas; no se publica)' : 'Email (opcional, solo para dudas; no se publica)'}<input id="cmail" type="email" maxlength="120" autocomplete="email" value="${esc(email)}"></label>
       </div>
+      ${mail && !editing ? '<label class="pp-check" id="cmailbox" hidden><input type="checkbox" id="cmailacct"> <span>Avisadme por email cuando se apruebe, en la dirección de mi cuenta.</span></label>' : ''}
       <label class="pp-check"><input type="checkbox" id="cremember"${saved.name || saved.email ? ' checked' : ''}> <span>Recordar mi nombre y mi email en este navegador para la próxima vez.</span></label>
       ${dataNote()}`;
+}
+/** La casilla sale solo con una cuenta que tenga email y sin otro escrito a mano. */
+async function mailBox(root) {
+  const box = root.querySelector('#cmailbox'), mail = root.querySelector('#cmail');
+  let has = false;
+  try { has = !!box && !!localStorage.getItem('rg-con-cuenta'); } catch { /* sin almacenamiento */ }
+  if (!has) return;
+  const me = await fetch('/api/auth/me', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (!me?.account?.email) return;
+  const show = () => { box.hidden = !!mail.value.trim(); };
+  mail.addEventListener('input', show); show();
+}
+/** Permiso para avisar por email, con el idioma en que se está leyendo la página. */
+export function readMail(root) {
+  const typed = !!root.querySelector('#cmail')?.value.trim(), box = root.querySelector('#cmailbox');
+  const to = typed ? 'form' : box && !box.hidden && root.querySelector('#cmailacct').checked ? 'account' : null;
+  return to ? { to, lang: document.documentElement.lang.slice(0, 2) || 'es' } : null;
 }
 /** Sin nombre todavía: el del compañero que se eligió en /mi/. Desmarcar la casilla borra lo recordado en el acto. */
 export async function mountContact(root) {
   const input = root.querySelector('#cname'), box = root.querySelector('#cremember');
   box.addEventListener('change', () => { if (!box.checked) try { localStorage.removeItem(KEY); } catch { /* nada */ } });
+  mailBox(root);
   const id = getMe();
   if (!id || input.value) return;
   let touched = false;

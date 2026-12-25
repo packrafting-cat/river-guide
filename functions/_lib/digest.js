@@ -9,22 +9,22 @@ import { notifyAdmins, schema } from './push.js';
 /** Horas de Madrid en las que se puede enviar. */
 export const HOURS = [8, 21];
 const REVIEW = '/admin/revision/', COMMUNITY = '/admin/comunidad/';
-/** Por importancia. at: fecha de llegada. */
+/** Por importancia. at: fecha de llegada · area: quién lo puede revisar (AREAS, en auth.js). */
 const SOURCES = [
-  { table: 'hazards', where: "status = 'open'", at: 'created', one: 'aviso de peligro', many: 'avisos de peligro', url: REVIEW },
-  { table: 'corrections', where: "status = 'open'", at: 'created', one: 'corrección', many: 'correcciones', url: REVIEW },
-  { table: 'corrections', where: "status = 'accepted'", at: 'created', one: 'corrección aceptada sin aplicar', many: 'correcciones aceptadas sin aplicar', url: REVIEW },
-  { table: 'proposals', where: "status = 'pending'", at: 'created', one: 'propuesta de ruta', many: 'propuestas de ruta', url: REVIEW },
-  { table: 'descents', where: "status = 'open'", at: 'created', one: 'descenso', many: 'descensos', url: REVIEW },
-  { table: 'ratings', where: "status = 'pending'", at: 'COALESCE(updated, created)', one: 'comentario', many: 'comentarios', url: REVIEW },
-  { table: 'comments', where: "status = 'pending'", at: 'created', one: 'comentario libre', many: 'comentarios libres', url: REVIEW },
+  { table: 'hazards', area: 'comunidad', where: "status = 'open'", at: 'created', one: 'aviso de peligro', many: 'avisos de peligro', url: REVIEW },
+  { table: 'corrections', area: 'comunidad', where: "status = 'open'", at: 'created', one: 'corrección', many: 'correcciones', url: REVIEW },
+  { table: 'corrections', area: 'comunidad', where: "status = 'accepted'", at: 'created', one: 'corrección aceptada sin aplicar', many: 'correcciones aceptadas sin aplicar', url: REVIEW },
+  { table: 'proposals', area: 'propuestas', where: "status = 'pending'", at: 'created', one: 'propuesta de ruta', many: 'propuestas de ruta', url: REVIEW },
+  { table: 'descents', area: 'comunidad', where: "status = 'open'", at: 'created', one: 'descenso', many: 'descensos', url: REVIEW },
+  { table: 'ratings', area: 'comunidad', where: "status = 'pending'", at: 'COALESCE(updated, created)', one: 'comentario', many: 'comentarios', url: REVIEW },
+  { table: 'comments', area: 'comunidad', where: "status = 'pending'", at: 'created', one: 'comentario libre', many: 'comentarios libres', url: REVIEW },
   // Hasta que alguien la confirma, una salida no se puede aprobar.
-  { table: 'duck_outings', where: "status = 'open' AND EXISTS (SELECT 1 FROM duck_people p WHERE p.outing = duck_outings.id)", at: 'created', one: 'salida acompañada', many: 'salidas acompañadas', url: REVIEW },
-  { table: 'cover_proposals', where: "status = 'open'", at: 'created', one: 'foto', many: 'fotos', url: COMMUNITY },
-  { table: 'fotos', where: "estado = 'rev' AND vis = 'si' AND ctx NOT LIKE 'persona:%'", at: 'created', one: 'foto subida', many: 'fotos subidas', url: '/admin/galeria/' },
-  { table: 'companion_proposals', where: "status = 'open'", at: 'created', one: 'cambio de perfil', many: 'cambios de perfil', url: COMMUNITY },
-  { table: 'gift_orders', where: "status = 'open'", at: 'created', one: 'regalo por preparar', many: 'regalos por preparar', url: '/admin/regalos/' },
-  { table: 'buys', where: "status = 'proposed'", at: 'created', one: 'compra conjunta por validar', many: 'compras conjuntas por validar', url: '/admin/compras/' },
+  { table: 'duck_outings', area: 'comunidad', where: "status = 'open' AND EXISTS (SELECT 1 FROM duck_people p WHERE p.outing = duck_outings.id)", at: 'created', one: 'salida acompañada', many: 'salidas acompañadas', url: REVIEW },
+  { table: 'cover_proposals', area: 'comunidad', where: "status = 'open'", at: 'created', one: 'foto', many: 'fotos', url: COMMUNITY },
+  { table: 'fotos', area: 'fotos', where: "estado = 'rev' AND vis = 'si' AND ctx NOT LIKE 'persona:%'", at: 'created', one: 'foto subida', many: 'fotos subidas', url: '/admin/galeria/' },
+  { table: 'companion_proposals', area: 'comunidad', where: "status = 'open'", at: 'created', one: 'cambio de perfil', many: 'cambios de perfil', url: COMMUNITY },
+  { table: 'gift_orders', area: 'regalos', where: "status = 'open'", at: 'created', one: 'regalo por preparar', many: 'regalos por preparar', url: '/admin/regalos/' },
+  { table: 'buys', area: 'compras', where: "status = 'proposed'", at: 'created', one: 'compra conjunta por validar', many: 'compras conjuntas por validar', url: '/admin/compras/' },
 ];
 
 /** → [{ one, many, url, n, oldest }], solo lo que tiene algo pendiente. */
