@@ -2,7 +2,7 @@
 import './equipo-pagina.js?v=1';
 import './menu.js';
 import './portada.js?v=1';
-import { initHeader } from './cabecera.js?v=5';
+import { initHeader } from './cabecera.js?v=6';
 import { initMensajes } from './mensajes.js?v=5';
 
 const nav = document.querySelector('.mainnav');

@@ -2,8 +2,8 @@
 
 /**
  * page: apartado al que se entra · show: lo que queda a la vista (varios selectores = lo que ocupan juntos) · open: lo que se
- * abre mientras dura el paso (filtros, capas, ficha, menu) · top: hasta dónde se baja la página · name: su enlace en el menú
- * party: el final, con la escena animada y cómo apoyar la guía; no señala nada.
+ * abre mientras dura el paso (filtros, capas, ficha, menu, web, cuenta) · top: hasta dónde se baja la página · name: su enlace en el menú
+ * out: botón que abre otra web en otra pestaña · party: el final, con la escena animada y cómo apoyar la guía; no señala nada.
  */
 export const STEPS = [
   { page: '/', show: ['#map'], title: 'El mapa', text: 'Cada línea o punto es un tramo de río. Acércate y toca uno para abrir su ficha.' },
@@ -21,7 +21,9 @@ export const STEPS = [
   { page: '/libros/', name: 1, title: 'Libros', text: 'Las guías en papel que usamos y en qué tramos aparece cada una.' },
   { page: '/participa/', name: 1, title: 'Participa', text: 'Valora un tramo, apunta un descenso o avisa de un peligro. Con tu cuenta, lo que se aprueba suma gotas.' },
   { page: '/proponer/', name: 1, title: 'Aporta', text: '¿Conoces un tramo que falta? Añádelo, con o sin GPX, o apunta un descenso a uno que ya está. Lo revisamos y lo publicamos.' },
-  { page: '/proponer/', show: ['.acct-me, .acct-in'], title: 'Tu cuenta', text: 'Tus favoritos y los tramos que sigues, en todos tus dispositivos. Desde aquí puedes repetir la visita cuando quieras.' },
+  { page: '/proponer/', show: ['.acct-me, .acct-in', '.acct-menu'], open: 'cuenta', title: 'Tu cuenta', text: 'Este menú reúne lo tuyo y lo que no está en el menú principal: «Mi guía», con tus favoritos y los tramos que sigues, los ajustes, estadísticas, compañeros, podios, gotas y regalos, material y compras conjuntas. Aquí activas también las notificaciones y repites esta visita.' },
+  { page: '/proponer/', show: ['.mainnav a[href="https://blog.packrafting.cat"]'], open: 'menu', title: 'El blog', text: 'Te invitamos a visitar nuestro blog. Aquí encuentras textos escritos con mucho amor sobre ríos, material, formación y mucho más.', out: ['Visitar el blog', 'https://blog.packrafting.cat'] },
+  { page: '/proponer/', show: ['.brand-pc', '.mainnav .nav-pc'], open: 'web', title: 'Packrafting.cat', text: 'Te invitamos a visitar la web de nuestra asociación: packrafting.cat.', out: ['Visitar packrafting.cat', 'https://packrafting.cat'] },
   { page: '/proponer/', show: [], party: 1, title: '¡Has hecho toda la visita!', text: 'Enhorabuena: ya conoces toda la guía. Como te puedes imaginar, es mucho trabajo. ¿Nos ayudas a mantenerla? Si aún no eres socio, puedes hacerte socio o invitarnos a un café.' },
 ];
 export const EXAMPLE = 'ter-packraft-al-riu-ter-del-pasteral-a-bonmati';

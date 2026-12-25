@@ -1,7 +1,7 @@
 // Visita virtual: recorre la web de verdad, apartado por apartado. Lo que se explica queda a la vista y el resto, oscurecido.
 // Los pasos están en visita-modelo.js. Al entrar en otra página, el paso va en sessionStorage «rg-visita» y allí se sigue.
 // Abre los filtros, las capas, la ficha y el menú sin pasar por sus botones: así no deja entradas en el historial.
-import { EXAMPLE, STEPS, place, stepFor } from './visita-modelo.js?v=2';
+import { EXAMPLE, STEPS, place, stepFor } from './visita-modelo.js?v=3';
 
 const KEY = 'rg-visita';
 const save = (n) => { try { if (n === null) sessionStorage.removeItem(KEY); else sessionStorage.setItem(KEY, String(n)); } catch { /* sin almacenamiento */ } };
@@ -19,6 +19,8 @@ const OPEN = {
   capas() { const c = $('.leaflet-control-layers'), cls = 'leaflet-control-layers-expanded', was = c.classList.contains(cls); c.classList.add(cls); return () => c.classList.toggle(cls, was); },
   ficha() { document.dispatchEvent(new CustomEvent('rg:visita', { detail: EXAMPLE })); return () => document.dispatchEvent(new CustomEvent('rg:visita', { detail: null })); },
   menu() { if (matchMedia('(min-width: 1641px)').matches) return null; const b = $('.topbar'), was = b.classList.contains('nav-open'); b.classList.add('nav-open'); return () => b.classList.toggle('nav-open', was); },
+  web() { return seen($('.brand-pc')) ? null : OPEN.menu(); }, // el enlace va en el nombre de la izquierda; donde no cabe, en el menú
+  cuenta() { const tell = (on) => document.dispatchEvent(new CustomEvent('rg:visita-cuenta', { detail: on })); tell(true); return () => tell(false); }, // lo abre cabecera.js
 };
 const seen = (e) => { const r = e?.getBoundingClientRect(); return r && r.width && r.height && getComputedStyle(e).visibility !== 'hidden' ? r : null; };
 const box = (list) => {
@@ -41,10 +43,13 @@ const link = (page) => {
 let styles;
 const css = () => (styles ||= new Promise((done) => { const l = el('link'); l.rel = 'stylesheet'; l.href = '/css/visita.css?v=2'; l.onload = l.onerror = done; document.head.append(l); }));
 
+/** Enlace a otra web, en otra pestaña: la visita sigue en esta. */
+const out = (cls, text, href) => { const a = el('a', cls, text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
+
 /** El final: el remero que llega y cómo apoyar la guía. */
 async function party() {
   const [{ DROPS, SCENE }, { SUPPORT }] = await Promise.all([import('./gracias.js?v=1'), import('./comunidad.js?v=6'), new Promise((done) => { const l = el('link'); l.rel = 'stylesheet'; l.href = '/css/escena.css?v=1'; l.onload = l.onerror = done; document.head.append(l); })]);
-  const scene = el('div', 'vs-scene'), acts = el('div', 'vs-help'), out = (cls, text, href) => { const a = el('a', cls, text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
+  const scene = el('div', 'vs-scene'), acts = el('div', 'vs-help');
   scene.innerHTML = SCENE + DROPS; acts.append(out('btn primary', '🛶 Hazte socio', SUPPORT.member), out('btn coffee', '☕ Invítanos a un café', SUPPORT.coffee));
   return { scene, acts };
 }
@@ -99,6 +104,7 @@ async function visit(start) {
     try { undo = s.open ? OPEN[s.open]() : null; } catch { undo = null; } // si falta algo, la ficha se explica igual, en el centro
     if (!s.show) scrollTo({ top: Math.max(0, ($(s.top || '.hero-guide h1')?.getBoundingClientRect().top || 0) + scrollY - ($('.topbar')?.offsetHeight || 0) - 20), behavior: 'instant' });
     card.querySelectorAll('.vs-scene, .vs-help').forEach((e) => e.remove()); card.classList.toggle('vs-party', !!s.party); next.classList.toggle('primary', !end);
+    if (s.out) { const acts = el('div', 'vs-help'); acts.append(out('btn', ...s.out)); foot.before(acts); s.show.map($).find((e) => e?.getClientRects().length)?.scrollIntoView({ block: 'nearest', behavior: 'instant' }); } // el menú puede no caber entero
     if (s.party) party().then(({ scene, acts }) => { if (at !== n || card.querySelector('.vs-help')) return; card.prepend(scene); foot.before(acts); draw(); }).catch(() => {}); // sin la escena, queda el texto
     draw(); h.focus({ preventScroll: true });
   }
