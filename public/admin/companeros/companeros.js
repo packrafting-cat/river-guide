@@ -1,4 +1,4 @@
-import { filterCompanions } from './filters.js';
+import { filterCompanions, searchPeople } from './filters.js?v=2';
 import { isMissing, soloText, suggest } from './faltan.js';
 import { api, gate, me } from '/admin/session.js?v=1';
 // /admin/companeros/: repasar la lista de compañeros (pestaña «Compañeros» de la hoja) y quién fue en cada descenso
@@ -85,7 +85,6 @@ const rowList = (r) => DEC.rows[r.row] || (r.list ? r.list.split(/\s*,\s*/).filt
 // ------------------------------------------------------------------ pintar
 function renderAll() {
   const list = active();
-  $('#names').innerHTML = list.map((c) => `<option value="${esc(c.name)}">`).join('');
   const unk = unknownNames();
   $('#kpis').innerHTML = [
     [list.length, 'compañeros en la lista'], [list.filter((c) => c.publish).length, 'públicos (Publicar = s)'],
@@ -117,7 +116,7 @@ function renderComp() {
 }
 
 function chipsHtml(names, find) {
-  return `<span class="chips">${names.map((n) => { const c = find(n); return `<span class="chip${!c ? ' unk' : c.publish ? ' pub' : ''}" data-n="${esc(c ? c.name : n)}">${esc(c ? c.name : n)}<button type="button" data-rm aria-label="Quitar">×</button></span>`; }).join('')}<input list="names" placeholder="+ añadir" data-add></span>`;
+  return `<span class="chips">${names.map((n) => { const c = find(n); return `<span class="chip${!c ? ' unk' : c.publish ? ' pub' : ''}" data-n="${esc(c ? c.name : n)}">${esc(c ? c.name : n)}<button type="button" data-rm aria-label="Quitar">×</button></span>`; }).join('')}<input placeholder="+ añadir" aria-label="Añadir compañero" data-add role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false"></span>`;
 }
 function renderRows() {
   const q = norm($('#q2').value), f = $('#f2').value;
@@ -182,6 +181,48 @@ function renderUnknown() {
     <td><button type="button" data-new>+ Compañero nuevo</button> <select data-var><option value="">Es variante de…</option>${others.map((o) => `<option value="${esc(o.id)}">${esc(o.name)}</option>`).join('')}</select></td></tr>`).join('')}` : '<tr><td class="muted">Ninguno.</td></tr>';
 }
 
+// ------------------------------------------------------------------ desplegable de «+ añadir»
+// Propio, porque el del navegador distingue los acentos («angel» no encontraba a «Ángel») y no mira las variantes.
+const pick = document.createElement('ul');
+pick.id = 'pick'; pick.setAttribute('role', 'listbox'); pick.setAttribute('aria-label', 'Compañeros'); pick.hidden = true; document.body.append(pick);
+let pickFor = null, pickAt = 0;
+function closePick() { pick.hidden = true; if (pickFor) { pickFor.setAttribute('aria-expanded', 'false'); pickFor.removeAttribute('aria-activedescendant'); } pickFor = null; }
+function placePick() {
+  if (!pickFor?.isConnected) { closePick(); return; }
+  const r = pickFor.getBoundingClientRect(), vv = window.visualViewport, top = vv?.offsetTop || 0, bottom = top + (vv?.height || innerHeight);
+  const below = bottom - r.bottom - 8, above = r.top - top - 8, up = below < 180 && above > below, w = Math.min(300, innerWidth - 16);
+  Object.assign(pick.style, { width: `${w}px`, left: `${Math.max(8, Math.min(r.left, innerWidth - w - 8))}px`, maxHeight: `${Math.min(280, Math.max(up ? above : below, 100))}px`, top: up ? '' : `${r.bottom + 2}px`, bottom: up ? `${innerHeight - r.top + 2}px` : '' });
+}
+function mark(i) {
+  const all = $$('li', pick); if (!all.length) return;
+  pickAt = (i + all.length) % all.length;
+  all.forEach((li, k) => li.setAttribute('aria-selected', String(k === pickAt)));
+  all[pickAt].scrollIntoView({ block: 'nearest' }); pickFor.setAttribute('aria-activedescendant', all[pickAt].id);
+}
+function openPick(input) {
+  const q = input.value.trim(), found = searchPeople(active(), q, rowNames(input.closest('[data-row]'))), exact = q && finder()(q);
+  if (!q && !found.length) { closePick(); return; }
+  pickFor = input;
+  pick.innerHTML = found.map((x) => `<li role="option" data-v="${esc(x.name)}">${esc(x.name)}${x.via ? ` <small>${esc(x.via)}</small>` : ''}</li>`).join('') + (q && !exact ? `<li role="option" class="new" data-v="${esc(q)}">Añadir «${esc(q)}» como nombre nuevo</li>` : '');
+  if (!pick.children.length) { closePick(); return; }
+  $$('li', pick).forEach((li, i) => { li.id = `pick-${i}`; });
+  pick.hidden = false; input.setAttribute('aria-expanded', 'true'); placePick(); pick.scrollTop = 0; mark(0);
+}
+function choose(v) { const input = pickFor; closePick(); input.value = v; input.dispatchEvent(new CustomEvent('elegido', { bubbles: true })); }
+document.addEventListener('input', (e) => { if (e.target.matches?.('[data-add]')) openPick(e.target); });
+document.addEventListener('click', (e) => { if (e.target.matches?.('[data-add]')) { if (pick.hidden) openPick(e.target); } else if (!pick.contains(e.target)) closePick(); });
+document.addEventListener('focusout', (e) => { if (e.target === pickFor) closePick(); });
+document.addEventListener('keydown', (e) => {
+  if (!e.target.matches?.('[data-add]')) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (pick.hidden) openPick(e.target); else mark(pickAt + (e.key === 'ArrowDown' ? 1 : -1)); }
+  else if (e.key === 'Enter' && !pick.hidden) { e.preventDefault(); choose($$('li', pick)[pickAt].dataset.v); }
+  else if (e.key === 'Escape') closePick();
+});
+pick.addEventListener('mousedown', (e) => e.preventDefault()); // el campo no pierde el foco al elegir
+pick.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li) choose(li.dataset.v); });
+addEventListener('scroll', () => { if (!pick.hidden) placePick(); }, { passive: true, capture: true });
+window.visualViewport?.addEventListener('resize', () => { if (!pick.hidden) placePick(); });
+
 // ------------------------------------------------------------------ eventos
 const setComp = (id, patch) => { DEC.comp[id] = { ...(DEC.comp[id] || {}), ...patch }; save(); };
 $('#t-comp').addEventListener('change', (e) => {
@@ -215,7 +256,7 @@ $('#t-rows').addEventListener('click', (e) => {
   if (e.target.closest('[data-ok]')) commitRow(tr, rowNames(tr));
   if (e.target.closest('[data-undo]')) { undoRow(tr.dataset.row); }
 });
-$('#t-rows').addEventListener('change', (e) => {
+$('#t-rows').addEventListener('elegido', (e) => {
   const tr = e.target.closest('tr[data-row]'); if (!tr || !e.target.matches('[data-add]') || !e.target.value.trim()) return;
   const c = finder()(e.target.value);
   commitRow(tr, [...rowNames(tr), c ? c.name : e.target.value.trim()]);
@@ -231,7 +272,7 @@ $('#t-miss').addEventListener('click', (e) => {
   // Al repintar se pierde el foco: vuelve al mismo descenso, para seguir con el teclado.
   $(`#t-miss li[data-row="${n}"] ${DEC.rows[n] ? '[data-add]' : 'button'}`)?.focus({ preventScroll: true });
 });
-$('#t-miss').addEventListener('change', (e) => {
+$('#t-miss').addEventListener('elegido', (e) => {
   const li = e.target.closest('li[data-row]'); if (!li || !e.target.matches('[data-add]') || !e.target.value.trim()) return;
   const c = finder()(e.target.value);
   setNames(li, [...rowNames(li), c ? c.name : e.target.value.trim()]);

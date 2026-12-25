@@ -227,6 +227,7 @@
     "trailCode": "https://thetrailcode.com/rios/tay/otterstone-lodge-a-thistlebrig"
   },
   "companions": [],
+  "companionsOthers": 3,
   "points": [
     {
       "type": "weir",

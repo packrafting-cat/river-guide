@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { isMissing, isSolo, mentioned, soloText, suggest } from '../public/admin/companeros/faltan.js';
+import { searchPeople } from '../public/admin/companeros/filters.js';
 
 const people = [{ id: 'a', name: 'Ana Río', variants: ['Ana'] }, { id: 'b', name: 'Bru', variants: [] }];
 const row = (o) => ({ row: 1, r: 'Río', s: 'T1', d: '2026-05-02', text: '', list: '', ids: [], unknown: [], n: 1, kp: 5, ...o });
@@ -30,4 +31,15 @@ test('propuestas: citados primero y después los días cercanos', () => {
   assert.deepEqual(mentioned(row({ s: 'Banana' }), people), []);
   const rows = [r, row({ row: 2, d: '2026-05-04', names: ['Bru'] }), row({ row: 3, d: '2026-05-02', names: ['Cai'] }), row({ row: 4, d: '2026-05-20', names: ['Lejos'] })];
   assert.deepEqual(suggest(r, rows, people, (x) => x.names || []), ['Ana Río', 'Cai', 'Bru']);
+});
+test('buscador de «+ añadir»: sin acentos, por variantes y sin los ya puestos', () => {
+  const list = [{ name: 'Maxim' }, { name: 'Max', variants: ['El holandes errante'] }, { name: 'Ángel Benedito', variants: ['Angel'] }, { name: 'Miguel Ángel Hernandez' }, { name: 'Edu Porras', variants: ['Porris'] }];
+  const names = (q, skip) => searchPeople(list, q, skip).map((x) => x.name);
+  assert.deepEqual(names('angel'), ['Ángel Benedito', 'Miguel Ángel Hernandez']);
+  assert.deepEqual(names('ÁNG'), ['Ángel Benedito', 'Miguel Ángel Hernandez']);
+  assert.deepEqual(names('max'), ['Max', 'Maxim']);
+  assert.deepEqual(searchPeople(list, 'porri'), [{ name: 'Edu Porras', rank: 4, via: 'Porris' }]);
+  assert.deepEqual(names('max', ['Max']), ['Maxim']);
+  assert.deepEqual(names('zzz'), []);
+  assert.equal(names('').length, 5);
 });

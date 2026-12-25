@@ -13,3 +13,16 @@ export function filterCompanions(list, {query='', publication='unpublished', ava
     return !notes || (!!c.notes && !decisions[c.id]?.reviewed);
   });
 }
+
+/** Buscador de «+ añadir»: sin acentos ni mayúsculas, también por las variantes. Primero lo que empieza igual que lo escrito. */
+export function searchPeople(list, query, skip = []) {
+  const key = v => norm(v).replace(/[^a-z0-9]+/g,' ').trim(), q = key(query), out = [];
+  for (const c of list) {
+    if (skip.includes(c.name)) continue;
+    const name = key(c.name), vars = (c.variants||[]).map(key);
+    const via = (c.variants||[]).find(v => key(v).startsWith(q) || key(v).includes(' '+q));
+    const rank = !q ? 5 : name===q ? 0 : vars.includes(q) ? 1 : name.startsWith(q) ? 2 : name.includes(' '+q) ? 3 : via ? 4 : name.includes(q) ? 6 : -1;
+    if (rank >= 0) out.push({ name: c.name, rank, via: q && ![0,2,3,6].includes(rank) && !name.includes(q) ? via : '' });
+  }
+  return out.sort((a,b) => a.rank-b.rank || a.name.localeCompare(b.name,'es'));
+}

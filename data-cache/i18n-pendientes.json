@@ -1,6 +1,6 @@
 {
  "pages": 5029,
- "missing": 3544,
+ "missing": 3545,
  "list": [
   {
    "t": "Menú",
@@ -735,18 +735,6 @@
    "example": "/companeros/edu-porras/"
   },
   {
-   "t": "Nicolas",
-   "pages": 18,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/nicolas/"
-  },
-  {
    "t": "RiverMaps: Colorado River in the Grand Canyon (8.ª ed.)",
    "pages": 18,
    "langs": [
@@ -1045,6 +1033,18 @@
     "pl"
    ],
    "example": "/rios/inn/ardez-rm26/"
+  },
+  {
+   "t": "Nicolas Izquierdo",
+   "pages": 16,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/nicolas/"
   },
   {
    "t": "Alpes-Dauphiné, guide Caskaboulons",
@@ -1947,7 +1947,7 @@
    "example": "/companeros/josemi-fortea/"
   },
   {
-   "t": "Nuria",
+   "t": "Nuria Izquierdo",
    "pages": 10,
    "langs": [
     "en",
@@ -2547,7 +2547,7 @@
    "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
   },
   {
-   "t": "El holandes errante",
+   "t": "Max",
    "pages": 9,
    "langs": [
     "en",
