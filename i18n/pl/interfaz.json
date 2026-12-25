@@ -3389,5 +3389,7 @@
  "Se ven en la ficha cuando el equipo las revisa.": "Pojawią się na karcie, gdy sprawdzi je zespół.",
  "Añade una foto o pega un enlace.": "Dodaj zdjęcie lub wklej link.",
  "No encontramos las fotos que has subido. Vuelve a elegirlas.": "Nie znaleźliśmy przesłanych zdjęć. Wybierz je ponownie.",
- "Ya no caben más fotos.": "Nie zmieści się więcej zdjęć."
+ "Ya no caben más fotos.": "Nie zmieści się więcej zdjęć.",
+ "Leemos el medidor del tramo. Si no da un dato reciente y el tramo está en RiverMap, usamos el medidor de RiverMap.": "Odczytujemy wodowskaz odcinka. Jeśli nie ma świeżego odczytu, a odcinek jest w RiverMap, używamy wodowskazu RiverMap.",
+ "El color sale de comparar esa lectura con un solo rango. Si hay varios, manda el primero de esta lista que sirva para esa lectura: el de Packrafting.cat o el de un libro, si tiene mínimo, ideal y máximo; RiverMap; whitewater.guide; RiverApp; y, al final, el de Packrafting.cat o el libro, si está incompleto.": "Kolor wynika z porównania tego odczytu z jednym zakresem. Jeśli jest ich kilka, liczy się pierwszy z tej listy, który pasuje do odczytu: zakres Packrafting.cat lub z książki, jeśli ma minimum, ideał i maksimum; RiverMap; whitewater.guide; RiverApp; a na końcu zakres Packrafting.cat lub z książki, jeśli jest niepełny."
 }

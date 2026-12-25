@@ -154,3 +154,17 @@
 /* El estado, legible también en oscuro. */
 :root[data-theme="dark"] .fs-row.vlow .fs-state { color: #c3cbd2; } :root[data-theme="dark"] .fs-row.low .fs-state { color: #8fb4ff; } :root[data-theme="dark"] .fs-row.good .fs-state { color: #7ddc9c; }
 :root[data-theme="dark"] .fs-row.high .fs-state { color: #ffd28a; } :root[data-theme="dark"] .fs-row.vhigh .fs-state { color: #ffa79e; }
+/* Asterisco del caudal y su letra pequeña (js/nota-caudal.js) */
+.fn-star { position: relative; padding: 0 2px; border: 0; background: none; color: #0b6b75; font: inherit; font-weight: 800; line-height: 1; text-decoration: none; cursor: pointer; }
+.fn-star::after { content: ''; position: absolute; inset: -12px; }
+.fn-star:focus-visible { outline: 2px solid var(--accent, #19a7a0); border-radius: 3px; }
+.fs-pick label { display: inline-flex; align-items: center; gap: 6px; }
+.fs-src { white-space: nowrap; }
+.fn-note { max-width: 68ch; margin: 12px 0 0; font-size: 11px; font-weight: 400; line-height: 1.5; color: #55646e; }
+main .fn-note { margin-bottom: 24px; } .tramo .disclaimer:has(+ .fn-note) { padding-bottom: 0; }
+.fn-note:focus { outline: 0; } .fn-note:focus-visible { outline: 2px solid var(--accent, #19a7a0); outline-offset: 4px; border-radius: 3px; }
+.fn-note b { margin-right: 4px; } .fn-back { white-space: nowrap; }
+.legend .legend-t { gap: 1px; } .legend .fn-star { font-size: 15px; }
+.legend .fn-note { width: 0; min-width: 100%; box-sizing: border-box; max-height: 38vh; overflow-y: auto; margin: 0; }
+.legend .fn-note span { display: inline; }
+[data-theme=dark] .fn-star { color: #7fd0c7; } [data-theme=dark] .fn-note { color: #b7c4cc; }
