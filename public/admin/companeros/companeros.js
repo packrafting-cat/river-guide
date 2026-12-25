@@ -16,7 +16,8 @@ const avatarUrl = (u, px = 96) => (u ? (/googleusercontent\.com/.test(u) ? `${u.
 let DATA = { companions: [], rows: [] };
 // Decisiones: comp[id] = { name, variants[], publish, socio, avatar, album, mergeInto, new: true } · rows[row] = [nombres]
 // solo[row] = true (en solitario) · refs[row] = qué descenso era esa fila al decidirlo, por si la hoja cambia de orden.
-const EMPTY = () => ({ comp: {}, rows: {}, solo: {}, refs: {} });
+// more[descenso] = true: falta añadir a más gente. Va por río, tramo y fecha, y sigue ahí aunque lo demás ya esté en la hoja.
+const EMPTY = () => ({ comp: {}, rows: {}, solo: {}, refs: {}, more: {} });
 let DEC = EMPTY();
 let PHOTOS = {};
 
@@ -90,7 +91,7 @@ function renderAll() {
     [list.length, 'compañeros en la lista'], [list.filter((c) => c.publish).length, 'públicos (Publicar = s)'],
     [list.filter((c) => c.socio).length, 'socios'], [DATA.rows.filter((r) => r.list || r.ids.length || r.unknown.length).length, 'descensos con compañeros'],
     [DATA.rows.filter((r) => r.review && !DEC.rows[r.row]).length, 'descensos para revisar'], [unk.length, 'nombres sin reconocer'],
-    [missing().filter((r) => !answered(r)).length, 'descensos sin compañeros'],
+    [missing().filter((r) => !closed(r)).length, 'descensos por completar'],
   ].map(([n, t]) => `<div class="kpi"><b>${n}</b><small>${t}</small></div>`).join('');
   renderComp(); renderRows(); renderMissing(); renderUnknown(); updateBar();
 }
@@ -132,43 +133,46 @@ function renderRows() {
     const names = rowList(r) || [...r.ids.map((id) => DATA.companions.find((c) => c.id === id)?.name).filter(Boolean), ...r.unknown];
     return `<tr data-row="${r.row}"${DEC.rows[r.row] ? ' class="changed"' : ''}><td class="muted">${r.row}</td>
       <td>${r.page ? `<a href="${esc(r.page)}" target="_blank" rel="noopener">${esc(r.r)} · ${esc(r.s)}</a>` : `${esc(r.r)} · ${esc(r.s)}`}<br><span class="muted">${fmtDate(r.d)}</span></td>
-      <td class="orig">${esc(r.text)}</td><td>${chipsHtml(names, find)}</td>
+      <td class="orig">${esc(r.text)}</td><td>${chipsHtml(names, find)}${names.length ? `<br>${moreBox(more(r))}` : ''}</td>
       <td>${DEC.rows[r.row] ? '<button type="button" data-undo>Deshacer</button>' : '<button type="button" data-ok title="Dar por buena la propuesta">✓ Bien</button>'}</td></tr>`;
   }).join('')}`;
 }
 
 // ------------------------------------------------------------------ descensos sin compañeros
 const people = () => active().filter((c) => c.id !== 'sergi-tur'); // la hoja es su registro: él va en todos
-const missing = () => { const p = people(); return DATA.rows.filter((r) => isMissing(r, p)).sort((a, b) => b.d.localeCompare(a.d) || b.row - a.row); };
-const answered = (r) => !!DEC.solo[r.row] || !!DEC.rows[r.row]?.length;
+const missing = () => { const p = people(); return DATA.rows.filter((r) => isMissing(r, p) || more(r) || visit.has(r.row)).sort((a, b) => b.d.localeCompare(a.d) || b.row - a.row); };
+const moreBox = (on) => `<label class="ms-more"><input type="checkbox" data-more${on ? ' checked' : ''}> Pendiente de añadir más compañeros</label>`;
+const more = (r) => !!DEC.more[refOf(r.row)];
+const answered = (r) => !!DEC.solo[r.row] || !!rowList(r)?.length;
+const closed = (r) => answered(r) && !more(r); // contestado del todo
 const visit = new Set(); // contestados en esta visita: no desaparecen de la lista mientras se trabaja
-const undoRow = (n) => { delete DEC.rows[n]; delete DEC.solo[n]; delete DEC.refs[n]; save(); renderRowsKeep(); };
+const undoRow = (n) => { delete DEC.rows[n]; delete DEC.solo[n]; delete DEC.refs[n]; if (!DATA.rows.find((r) => r.row === Number(n))?.list) delete DEC.more[refOf(n)]; save(); renderRowsKeep(); };
 let shown = [];
 function renderMissing() {
-  const all = missing(), left = all.filter((r) => !answered(r)), sel = $('#f3'), yearSel = $('#y3'), y = yearSel.value;
+  const all = missing(), left = all.filter((r) => !closed(r)), sel = $('#f3'), yearSel = $('#y3'), y = yearSel.value;
   $('#faltan-n').textContent = left.length ? ` (${left.length})` : '';
   const years = [...new Set(all.map((r) => r.d.slice(0, 4)))];
   yearSel.innerHTML = `<option value="">Todos los años</option>${years.map((v) => `<option value="${v}">${v} (${left.filter((r) => r.d.startsWith(v)).length})</option>`).join('')}`;
   yearSel.value = years.includes(y) ? y : '';
   const find = finder(), own = people(), ids = new Set(own.map((c) => c.id));
   const namesOf = (x) => (DEC.solo[x.row] ? [] : rowList(x) || x.ids.map((id) => DATA.companions.find((c) => c.id === id)?.name)).map((n) => n && find(n)).filter((c) => c && ids.has(c.id)).map((c) => c.name);
-  shown = all.filter((r) => (!yearSel.value || r.d.startsWith(yearSel.value)) && (sel.value === 'done' ? answered(r) : !answered(r) || visit.has(r.row)));
+  shown = all.filter((r) => (!yearSel.value || r.d.startsWith(yearSel.value)) && (!sel.value || (sel.value === 'done' ? closed(r) : !closed(r) || visit.has(r.row))));
   $('#t-miss').innerHTML = shown.map((r, i) => {
-    const names = DEC.rows[r.row] || [], solo = !!DEC.solo[r.row], prev = shown[i - 1];
+    const names = rowList(r) || [], half = more(r), solo = !!DEC.solo[r.row], prev = shown[i - 1];
     const tips = solo ? [] : suggest(r, DATA.rows, own, namesOf).filter((n) => !names.includes(n));
     const title = `${esc(r.r)}${r.s ? ` · ${esc(r.s)}` : ''}`;
-    return `<li data-row="${r.row}"${answered(r) ? ' class="done"' : ''}>
+    return `<li data-row="${r.row}"${half ? ' class="half"' : closed(r) ? ' class="done"' : ''}>
       <div class="ms-head"><b>${r.page ? `<a href="${esc(r.page)}" target="_blank" rel="noopener">${title}</a>` : title}</b><span class="muted">${fmtDate(r.d)}${r.kp ? ` · ${r.kp.toLocaleString('es-ES')} km` : ''} · fila ${r.row}</span></div>
       ${r.text ? `<p class="orig">En la hoja: «${esc(r.text)}»</p>` : ''}
       ${solo ? '<p class="ms-solo">✓ En solitario <button type="button" data-undo>Deshacer</button></p>' : `<div class="ms-edit">
         ${names.length ? '' : '<button type="button" class="ms-main" data-solo>En solitario</button>'}${chipsHtml(names, find)}
-        ${names.length ? '<button type="button" data-undo>Deshacer</button>' : prev && answered(prev) ? '<button type="button" data-same>Igual que el de arriba</button>' : ''}</div>
+        ${names.length ? `${moreBox(half)}${DEC.rows[r.row] ? '<button type="button" data-undo>Deshacer</button>' : ''}` : prev && answered(prev) ? '<button type="button" data-same>Igual que el de arriba</button>' : ''}</div>
         ${tips.length ? `<div class="ms-tips"><span class="muted">¿Iba…?</span> ${tips.map((n) => `<button type="button" data-tip="${esc(n)}">+ ${esc(n)}</button>`).join('')}</div>` : ''}`}
     </li>`;
-  }).join('') || `<li class="muted">${sel.value === 'done' ? 'Todavía no has contestado ninguno.' : 'No falta ninguno. 🎉'}</li>`;
+  }).join('') || `<li class="muted">${sel.value === 'done' ? 'Todavía no hay ninguno contestado del todo.' : 'No falta ninguno. 🎉'}</li>`;
 }
-const setSolo = (n) => { DEC.solo[n] = true; DEC.refs[n] = refOf(n); delete DEC.rows[n]; visit.add(Number(n)); save(); renderRowsKeep(); };
-const setNames = (li, names) => { if (!names.length) { undoRow(li.dataset.row); return; } visit.add(Number(li.dataset.row)); commitRow(li, names); };
+const setSolo = (n) => { DEC.solo[n] = true; DEC.refs[n] = refOf(n); delete DEC.rows[n]; delete DEC.more[refOf(n)]; visit.add(Number(n)); save(); renderRowsKeep(); };
+const setNames = (li, names) => { if (!names.length && !DATA.rows.find((r) => r.row === Number(li.dataset.row))?.list) { undoRow(li.dataset.row); return; } visit.add(Number(li.dataset.row)); commitRow(li, names); };
 
 function unknownNames() {
   const find = finder(), m = new Map();
@@ -268,9 +272,15 @@ $('#t-miss').addEventListener('click', (e) => {
   else if (b.matches('[data-undo]')) undoRow(n);
   else if (b.matches('[data-tip]')) setNames(li, [...rowNames(li), b.dataset.tip]);
   else if (b.matches('[data-rm]')) { const x = b.closest('.chip').dataset.n; setNames(li, rowNames(li).filter((v) => v !== x)); }
-  else if (b.matches('[data-same]')) { const p = shown[shown.findIndex((r) => r.row === Number(n)) - 1]; if (DEC.solo[p.row]) setSolo(n); else setNames(li, [...DEC.rows[p.row]]); }
+  else if (b.matches('[data-same]')) { const p = shown[shown.findIndex((r) => r.row === Number(n)) - 1]; if (DEC.solo[p.row]) setSolo(n); else setNames(li, [...rowList(p)]); }
   // Al repintar se pierde el foco: vuelve al mismo descenso, para seguir con el teclado.
   $(`#t-miss li[data-row="${n}"] ${DEC.rows[n] ? '[data-add]' : 'button'}`)?.focus({ preventScroll: true });
+});
+for (const box of ['#t-miss', '#t-rows']) $(box).addEventListener('change', (e) => {
+  if (!e.target.matches('[data-more]')) return;
+  const n = e.target.closest('[data-row]').dataset.row, ref = refOf(n);
+  if (e.target.checked) DEC.more[ref] = true; else delete DEC.more[ref];
+  visit.add(Number(n)); save(); renderRowsKeep(); $(`${box} [data-row="${n}"] [data-more]`)?.focus({ preventScroll: true });
 });
 $('#t-miss').addEventListener('elegido', (e) => {
   const li = e.target.closest('li[data-row]'); if (!li || !e.target.matches('[data-add]') || !e.target.value.trim()) return;
@@ -386,7 +396,7 @@ function instructions() {
 }
 $('#ia').addEventListener('click', () => { $('#ia-text').value = instructions(); $('#dlg-ia').showModal(); });
 $('#ia-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#ia-text').value); $('#ia-copy').textContent = 'Copiado ✓'; } catch { $('#ia-text').select(); } });
-$('#clear').addEventListener('click', () => { if (confirm('¿Vaciar las decisiones? Hazlo solo cuando ya estén en la hoja.')) { DEC = EMPTY(); save(); renderAll(); } });
+$('#clear').addEventListener('click', () => { if (confirm('¿Vaciar las decisiones? Hazlo solo cuando ya estén en la hoja.')) { DEC = { ...EMPTY(), more: DEC.more }; save(); renderAll(); } });
 
 window.addEventListener('focus', async () => { if (!me.user || !DATA.companions.length) return; try { const r = await api('/api/companions/photos'); if (r.ok) { PHOTOS=await r.json(); if (!document.activeElement?.matches('input,select,textarea')) renderComp(); } } catch {} });
 gate('companeros', load);

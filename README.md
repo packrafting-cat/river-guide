@@ -262,7 +262,7 @@ Pruebas: `node --test scripts/instalar.test.mjs`.
 
 ### Descensos sin compañeros (`/admin/companeros/`, «Faltan compañeros»)
 
-Lista los descensos con fecha, «#» o «Km1» que no tienen a nadie apuntado ni dicen «Solitario» (reglas en `faltan.js`; si dicen «Solitario» pero el tramo cita a un compañero, también salen). Se contesta «En solitario» o se añade a quien iba, con propuestas de los tres días de alrededor. Como el resto del panel, se guarda en la D1 (`solo`, `rows` y, en `refs`, qué descenso era cada fila) y pasa a la hoja con «Instrucciones para la IA»: los nombres, en «Compañeros lista»; «Solitario», en la columna de texto libre «Compañeros», conservando lo que hubiera. La sincronización envía estas filas solo al panel; en la web no cambia nada. Pruebas: `node --test scripts/companeros-faltan.test.mjs`.
+Lista los descensos con fecha, «#» o «Km1» que no tienen a nadie apuntado ni dicen «Solitario» (reglas en `faltan.js`; si dicen «Solitario» pero el tramo cita a un compañero, también salen). Se contesta «En solitario» o se añade a quien iba, con propuestas de los tres días de alrededor. «Pendiente de añadir más compañeros» (`more`, por río, tramo y fecha) mantiene el descenso en la lista hasta que se desmarca, también después de pasar lo demás a la hoja y de «Vaciar». Como el resto del panel, se guarda en la D1 (`solo`, `rows` y, en `refs`, qué descenso era cada fila) y pasa a la hoja con «Instrucciones para la IA»: los nombres, en «Compañeros lista»; «Solitario», en la columna de texto libre «Compañeros», conservando lo que hubiera. La sincronización envía estas filas solo al panel; en la web no cambia nada. Pruebas: `node --test scripts/companeros-faltan.test.mjs`.
 
 ### Avatares de compañeros (`/admin/companeros/fotos/`)
 
