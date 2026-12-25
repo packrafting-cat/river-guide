@@ -584,6 +584,11 @@ export async function onRequest({ request, env, params }) {
   const parts = (params.path || []).map((p) => decodeURIComponent(p));
   const isIngest = request.method === 'POST' && parts[0] === 'ingest' && parts.length === 1;
   if (request.method !== 'GET' && !isIngest) return json({ error: 'Método no permitido' }, 405);
+  // Las vistas previas de las ramas no tienen base de datos: leen los caudales públicos de la web, solo para mirar.
+  if (!env.DB && request.method === 'GET' && parts[0] !== 'refresh' && new URL(request.url).hostname.endsWith('.river-guide.pages.dev')) {
+    const u = new URL(request.url); u.hostname = 'kayak-whitewater-river-guide.packrafting.cat';
+    return fetch(u, { headers: { accept: 'application/json' } });
+  }
   if (!env.DB) return json({ error: 'Falta la base de datos (binding DB)' }, 500);
   try {
     if (isIngest) return await ingest(env.DB, env, request);
