@@ -408,6 +408,25 @@
     ]
   },
   {
+    "id": "raquel-linares",
+    "name": "Raquel Linares",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 24,
+    "days": 19,
+    "first": "2026-07-02",
+    "last": "2026-12-13",
+    "rivers": 10,
+    "km": 290,
+    "countries": [
+      "España",
+      "Catalunya",
+      "India",
+      "Francia"
+    ]
+  },
+  {
     "id": "curro",
     "name": "Curro González",
     "avatar": null,
@@ -437,25 +456,6 @@
     "countries": [
       "Albania",
       "Estados Unidos"
-    ]
-  },
-  {
-    "id": "raquel-linares",
-    "name": "Raquel Linares",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "descents": 22,
-    "days": 17,
-    "first": "2026-08-28",
-    "last": "2026-12-13",
-    "rivers": 9,
-    "km": 280,
-    "countries": [
-      "España",
-      "Catalunya",
-      "India",
-      "Francia"
     ]
   },
   {
