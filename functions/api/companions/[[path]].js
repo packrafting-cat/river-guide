@@ -100,7 +100,7 @@ export async function onRequest({ request, env, params }) {
     if (m !== 'POST') return json({ error: 'método no permitido' }, 405);
     const id = params.path[1];
     if (params.path.length !== 2 || !photoId(id) || !(await read('data')).companions?.some((c) => c.id === id)) return json({ error: 'compañero no encontrado' }, 404);
-    const r = await saveAvatar(db, id, request);
+    const r = await saveAvatar(db, id, request, new URL(request.url).searchParams.get('entera') === '1');
     return r.error ? json({ error: r.error }, r.status) : json({ ok: true, url: r.url });
   }
 
@@ -121,7 +121,7 @@ export async function onRequest({ request, env, params }) {
     await db.prepare(`INSERT INTO companions_admin (key, body, updated) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET body = json_set(companions_admin.body, ${keys.map((k) => `'$.${k}', json(?)`).join(', ')}), updated = excluded.updated`)
       .bind(record, JSON.stringify(selection), new Date().toISOString(), ...keys.map((k) => JSON.stringify(selection[k]))).run();
     const saved = await read(record);
-    if (Object.hasOwn(selection, 'avatar')) await sweepAvatars(db, id, saved.avatar?.url);
+    if (Object.hasOwn(selection, 'avatar')) await sweepAvatars(db, id, saved.avatar);
     return json({ok:true, selection:saved});
   }
 

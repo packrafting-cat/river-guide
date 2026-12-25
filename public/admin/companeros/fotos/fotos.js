@@ -1,6 +1,6 @@
 import {editorial,portraitGuidance} from './editorial.js';
 import { api, gate } from '/admin/session.js?v=1';
-import { frame } from './encuadre.js?v=1';
+import { frame } from './encuadre.js?v=2';
 import { MAX_CANDIDATES, rankAlbums, toggle } from './albumes.js?v=1';
 import { view } from './visor.js?v=1';
 const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[x]), norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -30,7 +30,7 @@ function sidebar(){
 function choiceCard(p,actions){return '<article class="photo"><a href="'+esc(preview(p.url,1400))+'" target="_blank" rel="noopener"><img src="'+esc(preview(p.url))+'" alt="'+esc(p.title||'Foto candidata')+'" loading="lazy" referrerpolicy="no-referrer"></a>'+(p.title?'<p>'+esc(p.title)+'</p>':'')+(p.credit&&p.credit!==p.title?'<p>'+esc(p.credit)+'</p>':'')+(p.source?'<a href="'+esc(p.source)+'" target="_blank" rel="noopener">Fuente ↗</a>':'')+actions+'</article>'}
 function candidateCard(p){const i=candidates.push(p)-1;return choiceCard(p,'<button data-photo="'+i+'" data-use="avatar">Usar de avatar</button><button data-photo="'+i+'" data-use="gallery">Añadir a galería</button>')}
 function renderCurrent(){const s=selected(person);
- $('#current').innerHTML='<div class="selection"><div><h3>Avatar</h3>'+(s.avatar?'<img class="avatar-preview" src="'+esc(preview(s.avatar.url,240))+'" alt="" referrerpolicy="no-referrer"><div class="av-acts"><button data-frame>Ajustar encuadre</button><button data-remove-avatar>Quitar</button></div>':'<div class="avatar-preview">Sin foto</div>')+'</div><div><h3>Galería · '+s.gallery.length+'/30</h3><div class="gallery">'+s.gallery.map((p,i)=>choiceCard(p,'<button data-gallery-avatar="'+i+'">Usar de avatar</button><button data-remove="'+i+'">Quitar</button>')).join('')+'</div>'+(s.gallery.length?'':'<p class="muted">Todavía no hay fotos destacadas.</p>')+'</div></div>';
+ $('#current').innerHTML='<div class="selection"><div><h3>Avatar</h3>'+'<button class="av-pic" '+(s.avatar?'data-frame aria-label="Ajustar el encuadre del avatar"><img class="avatar-preview" src="'+esc(preview(s.avatar.url,240))+'" alt="" referrerpolicy="no-referrer">':'data-upload aria-label="Subir una foto para el avatar"><span class="avatar-preview">Sin foto</span>')+'</button><div class="av-acts"><button class="go" data-upload>Subir foto</button>'+(s.avatar?'<button data-frame>Ajustar encuadre</button><button data-remove-avatar>Quitar</button>':'')+'</div>'+'</div><div><h3>Galería · '+s.gallery.length+'/30</h3><div class="gallery">'+s.gallery.map((p,i)=>choiceCard(p,'<button data-gallery-avatar="'+i+'">Usar de avatar</button><button data-remove="'+i+'">Quitar</button>')).join('')+'</div>'+(s.gallery.length?'':'<p class="muted">Todavía no hay fotos destacadas.</p>')+'</div></div>';
 }
 const nameKey=s=>norm(s).replace(/[^a-z ]/g,'').replace(/([a-km-z])\1+/g,'$1').replace(/\s+/g,' ').trim();
 function albumsFor(p){
@@ -52,7 +52,7 @@ const tripName=x=>[x.r,x.s].filter(Boolean).join(' · ');
 const who=a=>a.people===1?'Solo esta persona':a.people+' personas'+(a.group?' · puede haber menores':'');
 function renderAlbums(){
  $('#album-status').textContent=albums.length?albums.length+(albums.length===1?' álbum':' álbumes')+'. Primero, los descensos con menos gente. Toca una foto para verla en grande y la ☆ para guardarla como candidata.':'Ninguno de sus descensos tiene álbum. Puedes añadir una foto por URL o pedírsela.';
- $('#albums').innerHTML=albums.map((a,i)=>'<section class="alb"'+(i>=FIRST&&!showAll?' hidden':'')+' data-i="'+i+'"><button class="alb-h" data-album="'+i+'" aria-expanded="false"><span><b>'+esc(tripName(a.trips[0])||'Descenso')+'</b><small>'+esc(day(a.trips[0].d))+' · '+who(a)+(a.trips.length>1?' · y '+(a.trips.length-1)+' descensos más':'')+'</small></span><span class="alb-n"></span></button><div class="alb-b" hidden></div></section>').join('');
+ $('#albums').innerHTML=albums.map((a,i)=>'<section class="alb"'+(i>=FIRST&&!showAll?' hidden':'')+' data-i="'+i+'"><button class="alb-h" data-album="'+i+'" aria-expanded="false"><span><b>'+esc(tripName(a.trips[0])||'Descenso')+'</b><small>'+esc(day(a.trips[0].d))+' · '+who(a)+(a.trips.length>1?' · y '+(a.trips.length-1)+(a.trips.length===2?' descenso más':' descensos más'):'')+'</small></span><span class="alb-n"></span></button><div class="alb-b" hidden></div></section>').join('');
  const rest=albums.length-FIRST;$('#more').hidden=rest<=0||showAll;$('#more').textContent='Ver '+rest+' álbumes más';
 }
 $('#more').onclick=()=>{showAll=true;document.querySelectorAll('#albums .alb').forEach(x=>{x.hidden=false});$('#more').hidden=true};
@@ -103,7 +103,7 @@ async function store(id,patch){
 /** Abre el encuadre y guarda el recorte. La foto original y su encuadre quedan en la selección, para poder cambiarlo. */
 function setAvatar(p){
  const id=person.id,name=effective(person).name,original=p.original||p.url,g=editorial[id]?.url===original?portraitGuidance[id]:null;
- frame({name,url:original,crop:p.crop||(g?{x:g.x/100,y:g.y/100,z:g.zoom/100}:null),save:async(jpeg,crop)=>{
+ frame({name,url:original,other:()=>pickFile(id),crop:p.crop||(g?{x:g.x/100,y:g.y/100,z:g.zoom/100}:null),save:async(jpeg,crop)=>{
   const r=await api('/api/companions/avatar/'+encodeURIComponent(id),{method:'POST',headers:{'content-type':'image/jpeg'},body:jpeg}),j=await r.json().catch(()=>({}));
   if(!r.ok||!j.url)throw Error(j.error||'Error '+r.status);
   await store(id,{avatar:{url:j.url,original,crop,source:p.source,title:p.title,credit:p.credit}});message('Avatar de '+name+' guardado.');
@@ -114,6 +114,39 @@ async function save(patch){
  try{await store(id,patch);message('Guardado.')}
  catch(e){message('No se guardó: '+e.message,true)}finally{busy=false}
 }
+// Foto subida desde el ordenador o el móvil: se encuadra igual que las demás. Se guarda el recorte y, aparte y privada, la foto entera (reducida y sin ubicación) para poder cambiar el encuadre.
+const file=document.createElement('input');file.type='file';file.accept='image/*';file.hidden=true;document.body.append(file);
+let uploadFor='';
+function pickFile(id){uploadFor=id;file.value='';file.click()}
+file.onchange=()=>{if(file.files[0])uploadAvatar(uploadFor,file.files[0])};
+async function shrink(f){
+ const u=URL.createObjectURL(f);
+ try{
+  const i=new Image();i.src=u;await i.decode();
+  for(const side of [2400,1800,1200]){
+   const k=Math.min(1,side/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));
+   const g=c.getContext('2d');g.imageSmoothingQuality='high';g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);
+   const b=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.88));if(b&&b.size<1.5e6)return b;
+  }
+  throw Error();
+ }catch{throw Error('No se puede abrir esta foto. Prueba con un JPG o PNG (las HEIC del iPhone no se abren en todos los navegadores).')}
+ finally{URL.revokeObjectURL(u)}
+}
+async function uploadAvatar(id,f){
+ const p=people.find(x=>x.id===id);if(!p)return;
+ let whole;message('Preparando la foto…');
+ try{whole=await shrink(f);message('')}catch(e){document.querySelector('dialog.enc')?.close();message(e.message,true);return}
+ const name=effective(p).name,local=URL.createObjectURL(whole),send=async(path,body)=>{const r=await api('/api/companions/avatar/'+encodeURIComponent(id)+path,{method:'POST',headers:{'content-type':'image/jpeg'},body}),j=await r.json().catch(()=>({}));if(!r.ok||!j.url)throw Error(j.error||'Error '+r.status);return j.url};
+ frame({name,url:local,other:()=>pickFile(id),save:async(jpeg,crop)=>{
+  const original=await send('?entera=1',whole),u=await send('',jpeg);
+  await store(id,{avatar:{url:u,original,crop,source:'',title:'',credit:''}});message('Avatar de '+name+' guardado.');
+ }});
+}
+// En ordenador también se puede arrastrar la foto encima del avatar.
+const drop=$('#current');
+drop.ondragover=e=>{if([...e.dataTransfer.types].includes('Files')){e.preventDefault();drop.classList.add('drop')}};
+drop.ondragleave=e=>{if(!drop.contains(e.relatedTarget))drop.classList.remove('drop')};
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drop');const f=e.dataTransfer.files[0];if(f)uploadAvatar(person.id,f)};
 function addGallery(p){
  const s=selected(person);
  if(s.gallery.some(x=>x.url===p.url)){message('La foto ya está en la galería.');return}
@@ -128,6 +161,7 @@ $('#detail').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;c
  if(b.dataset.markedAvatar)setAvatar(s.marked[Number(b.dataset.markedAvatar)]);
  if(b.dataset.markedGallery)addGallery(s.marked[Number(b.dataset.markedGallery)]);
  if(b.dataset.unmark)mark(s.marked[Number(b.dataset.unmark)]);
+ if(b.hasAttribute('data-upload'))pickFile(person.id);
  if(b.hasAttribute('data-frame'))setAvatar(s.avatar);
  if(b.hasAttribute('data-gallery-avatar'))setAvatar(s.gallery[Number(b.dataset.galleryAvatar)]);
  if(b.hasAttribute('data-remove-avatar')){if(confirm('¿Quitar el avatar?'))save({avatar:null})}

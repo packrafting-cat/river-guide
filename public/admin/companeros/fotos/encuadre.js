@@ -16,11 +16,11 @@ d.innerHTML = `<form method="dialog"><h2 id="enc-t"></h2>
   </div></div>
   <p class="enc-ok">Al guardar confirmas que es <b></b> y que se puede publicar la foto.</p>
   <p class="enc-err" role="alert" hidden></p>
-  <div class="enc-acts"><button type="button" data-reset>Restablecer</button><button value="no">Cancelar</button><button type="button" class="go" data-save>Guardar avatar</button></div></form>`;
+  <div class="enc-acts"><button type="button" data-other hidden>Subir otra foto</button><button type="button" data-reset>Restablecer</button><button value="no">Cancelar</button><button type="button" class="go" data-save>Guardar avatar</button></div></form>`;
 document.body.append(d);
 const $ = (s) => d.querySelector(s), view = $('.enc-view canvas'), minis = [...d.querySelectorAll('.enc-prev canvas')];
 const input = { x: $('#enc-x'), y: $('#enc-y'), z: $('#enc-z') };
-let img = null, crop = null, start = null, onSave = null, turn = 0;
+let img = null, crop = null, start = null, onSave = null, onOther = null, turn = 0;
 
 const paint = (cv) => { const g = cv.getContext('2d'), c = square(img.naturalWidth, img.naturalHeight, crop); g.imageSmoothingQuality = 'high'; g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, c.sx, c.sy, c.side, c.side, 0, 0, cv.width, cv.height); };
 function draw() {
@@ -68,6 +68,7 @@ const fail = (t) => { const p = $('.enc-err'); p.textContent = t; p.hidden = !t;
 d.addEventListener('click', async (e) => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.ax) set({ ...crop, [b.dataset.ax]: Number(b.dataset.v) });
+  if (b.hasAttribute('data-other')) { onOther(); return; }
   if (b.hasAttribute('data-reset')) set({ ...start });
   if (!b.hasAttribute('data-save') || !img) return;
   b.disabled = true; b.textContent = 'Guardando…'; fail('');
@@ -78,13 +79,13 @@ d.addEventListener('click', async (e) => {
 });
 d.addEventListener('close', () => { turn++; img = null; fingers.clear(); });
 
-/** name: de quién es · url: la foto · crop: encuadre de partida · save(jpeg, crop): lo guarda, o lanza un error. */
-export async function frame({ name, url, crop: at, save }) {
-  const mine = ++turn; img = null; start = at || { x: 0.5, y: 0.5, z: 1 }; onSave = save; fail('');
+/** name: de quién es · url: la foto · crop: encuadre de partida · save(jpeg, crop): lo guarda, o lanza un error · other(): pedir otra foto. */
+export async function frame({ name, url, crop: at, save, other }) {
+  const mine = ++turn; img = null; start = at || { x: 0.5, y: 0.5, z: 1 }; onSave = save; onOther = other; $('[data-other]').hidden = !other; fail('');
   $('#enc-t').textContent = `Avatar de ${name}`; $('.enc-ok b').textContent = name; $('.enc-soft').hidden = true;
   for (const c of [view, ...minis]) c.getContext('2d').clearRect(0, 0, c.width, c.height);
   $('.enc-wait').textContent = 'Abriendo la foto…'; $('[data-save]').disabled = true;
-  d.showModal();
+  if (!d.open) d.showModal();
   try {
     const i = await open(url);
     if (mine !== turn) return;
