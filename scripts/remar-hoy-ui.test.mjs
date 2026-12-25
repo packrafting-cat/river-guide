@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 test('interfaz: buscador, ubicación GPS, permiso denegado, historial y filtros',async()=>{
  const nodes=new Map();
  const get=id=>{if(!nodes.has(id))nodes.set(id,{textContent:'',innerHTML:'',value:({radius:'100',grade:'3',mode:'explore'})[id]||'',handlers:{},addEventListener(e,fn){this.handlers[e]=fn;}});return nodes.get(id);};
+ get('map-show-other').checked=true;
  const store=new Map([['rg-me','ana'],['rg-cid',JSON.stringify('demo-navegador-123456')]]);
  globalThis.localStorage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
  globalThis.document={getElementById:get,querySelectorAll:()=>[],dispatchEvent(){},hidden:false};
@@ -40,6 +41,10 @@ test('interfaz: buscador, ubicación GPS, permiso denegado, historial y filtros'
   assert.doesNotMatch(get('results').innerHTML,/>Sin foto del tramo</);
   assert.match(get('others').innerHTML,/O1/);
   assert.equal(drawn.length,3); assert.ok(drawn.some(m=>m.o.icon.html.includes('rh-map-other')));
+  get('map-show-other').checked=false;get('map-show-other').handlers.change();
+  assert.equal(drawn.length,2);assert.ok(drawn.every(m=>!m.o.icon.html.includes('rh-map-other')));
+  get('map-show-other').checked=true;get('map-show-other').handlers.change();
+  assert.equal(drawn.length,3);
   assert.equal(fits.at(-1),100000);
   get('radius').value='50';get('radius').handlers.change();
   assert.equal(drawn.length,2);assert.equal(fits.at(-1),50000);
