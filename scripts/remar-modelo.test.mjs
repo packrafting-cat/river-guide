@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { distanceKm, recommend, validPoint } from '../public/js/remar-modelo.js';
+const now=Date.UTC(2026,11,25,19,19);
+const base={id:'a',t:'river',p:[42,1],g1:2,ok:1};
+const rm={...base,id:'rm-1',ok:undefined,rm:1};
+const good={l:'good',v:12,on:'q',t:now-60000};
+const opts={origin:[42,1],radius:100,grade:2,now};
+const run=(s,f,o={})=>recommend(s,f,{...opts,...o});
+test('distance to put-in, invalid coordinates',()=>{assert.equal(distanceKm([42,1],[42,1]),0);assert.ok(distanceKm([42,1],[43,1])>111);assert.equal(validPoint([99,0]),false)});
+test('unified catalog, no preference based on source',()=>assert.deepEqual(run([base,rm],{a:good,'rm-1':good}).map(r=>r.s.id),['a','rm-1']));
+test('discover rewards no recorded descent, repeat rewards known',()=>{ const known=new Set(['a']);assert.equal(run([base,rm],{a:good,'rm-1':good},{known})[0].s.id,'rm-1');assert.equal(run([base,rm],{a:good,'rm-1':good},{known,mode:'repeat'})[0].s.id,'a')});
+test('unknown identity is not presumed never paddled',()=>assert.equal(run([base],{a:good})[0].visited,null));
+test('wishlist gives a bonus and flags a planned section',()=>assert.equal(run([base,rm],{a:good,'rm-1':good},{wishes:new Set(['rm-1'])})[0].wished,true));
+test('excludes anything outside selected grade, river type and radius',()=>assert.equal(run([{...base,g1:3},{...base,t:'sea'},{...base,p:[50,1]},{...base,g1:null}],{a:good}).length,0));
+test('missing, old, disagreeing and reference readings never appear ideal',()=>{for(const x of [null,{...good,l:'high'},{...good,l:'norange'},{...good,l:'reference'},{...good,t:now-21600001},{...good,t:now+300001},{...good,d:1},{...good,v:null},{...good,reference:'upstream'},{...good,stale:true}])assert.equal(run([base],{a:x}).length,0)});
+test('unknown review status excluded by default; opt-in is explicit',()=>{let s={...base,ok:0};assert.equal(run([s],{a:good}).length,0);assert.equal(run([s],{a:good},{allowUnreviewed:true}).length,1)});
+test('rejects invalid filters and duplicate IDs',()=>{assert.equal(run([base,base],{a:good}).length,1);assert.equal(run([base],{a:good},{radius:0}).length,0)});
