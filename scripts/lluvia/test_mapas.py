@@ -40,6 +40,6 @@ class Lluvia(unittest.TestCase):
         v = m.read_odim(b.getvalue()); self.assertEqual((v[0, 0], v[0, 2]), (0, 5)); self.assertTrue(np.isnan(v[0, 1]))
         with tempfile.TemporaryDirectory() as t:
             from PIL import Image
-            m.png(np.array([[0, 6, np.nan]], np.float32), f'{t}/a.png'); p = Image.open(f'{t}/a.png').convert('RGBA'); self.assertEqual([p.getpixel((i, 0))[3] for i in range(3)], [0, 255, 70])
+            m.png(np.array([[0, 6, np.nan]], np.float32), f'{t}/a.png'); p = Image.open(f'{t}/a.png').convert('RGBA'); self.assertEqual([p.getpixel((i, 0))[3] for i in range(3)], [0, 255, 48])
 
 if __name__ == '__main__': unittest.main()

@@ -122,15 +122,15 @@ def png(mm, path):
     from PIL import Image
     im = Image.fromarray(classes(mm), 'P'); pal, alpha = [0, 0, 0], [0]
     for _, c in CLASES: pal += [int(c[i:i + 2], 16) for i in (1, 3, 5)]; alpha.append(255)
-    pal += [0] * (765 - len(pal)) + [90, 100, 106]; alpha += [0] * (255 - len(alpha)) + [70]
+    pal += [0] * (765 - len(pal)) + [90, 100, 106]; alpha += [0] * (255 - len(alpha)) + [48]
     im.putpalette(pal); im.save(path, optimize=True, transparency=bytes(alpha))
 
 
 # ------------------------------------------------------------------ descarga
-def get(url, tries=3):
+def get(url, tries=3, rango=None):
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={'user-agent': 'kayak-whitewater-river-guide.packrafting.cat'}), timeout=60) as r: return r.read()
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'user-agent': 'kayak-whitewater-river-guide.packrafting.cat', **({'range': rango} if rango else {})}), timeout=60) as r: return r.read()
         except urllib.error.HTTPError as e:
             if e.code in (403, 404): return None
             if i == tries - 1: raise
@@ -138,14 +138,20 @@ def get(url, tries=3):
             if i == tries - 1: raise
         time.sleep(2 * (i + 1))
 
+class Trozos:
+    """Lo justo para que omfiles lea solo los trozos que necesita de un fichero de 130 MB."""
+    def size(self, path):
+        with urllib.request.urlopen(urllib.request.Request(path, method='HEAD'), timeout=60) as r: return int(r.headers['content-length'])
+    def cat_file(self, path, start=None, end=None, **_):
+        return get(path, rango=f'bytes={start or 0}-{"" if end is None else end - 1}')
+
 iso = lambda t: t.strftime('%Y-%m-%dT%H:%MZ')
 parse = lambda s: datetime.fromisoformat(s.replace('Z', '+00:00'))
 
 def forecast(now, out, lats, lons):
-    import fsspec
     from omfiles import OmFileReader
     j = json.loads(get(f'{OM}/latest.json')); run = parse(j['reference_time']); valid = [parse(t) for t in j['valid_times']]
-    a, b = ifs_window(); sample = ifs_sampler(lats, lons, a); fs = fsspec.filesystem('https')
+    a, b = ifs_window(); sample = ifs_sampler(lats, lons, a); fs = Trozos()
     def one(t):
         for i in range(3):
             try:

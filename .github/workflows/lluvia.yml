@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: pip install -q numpy pillow h5py omfiles fsspec aiohttp pyproj
+      - run: pip install -q numpy pillow h5py omfiles pyproj
       - run: python3 -m unittest discover -s scripts/lluvia -p 'test_*.py'
       - run: python3 scripts/lluvia/mapas.py public/data/lluvia
       - run: |
