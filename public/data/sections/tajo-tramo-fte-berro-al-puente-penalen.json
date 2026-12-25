@@ -70,24 +70,24 @@
   },
   "flow": {
     "gauge": "AR03TAJO EN AZUD DE C.N. TRILLO",
-    "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/ambito:AR/mapa:H1",
+    "gaugeUrl": "https://saihtajo.chtajo.es/#estacion=31279",
     "min": null,
     "good": null,
     "max": null,
     "units": null,
     "station": {
       "src": "saih-tajo",
-      "id": null,
-      "api": false
+      "id": "31279",
+      "api": true
     },
     "stations": [
       {
         "src": "saih-tajo",
-        "id": null,
-        "api": false,
+        "id": "31279",
+        "api": true,
         "name": "SAIH Tajo",
-        "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/ambito:AR/mapa:H1",
-        "label": "AR03TAJO EN AZUD DE C.N. TRILLO"
+        "url": "https://saihtajo.chtajo.es/#estacion=31279",
+        "label": "Trillo"
       }
     ]
   },

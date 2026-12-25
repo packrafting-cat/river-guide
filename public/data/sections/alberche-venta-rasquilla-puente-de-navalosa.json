@@ -72,11 +72,26 @@
   },
   "flow": {
     "gauge": "AR-21 Alberche en Navaluenga",
-    "gaugeUrl": null,
+    "gaugeUrl": "https://saihtajo.chtajo.es/#estacion=AR21",
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "station": {
+      "src": "saih-tajo",
+      "id": "AR21",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "saih-tajo",
+        "id": "AR21",
+        "api": true,
+        "name": "SAIH Tajo",
+        "url": "https://saihtajo.chtajo.es/#estacion=AR21",
+        "label": "Navaluenga"
+      }
+    ]
   },
   "profileRef": null,
   "image": null,

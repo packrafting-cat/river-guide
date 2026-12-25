@@ -61,7 +61,7 @@
   },
   "flow": {
     "gauge": "Desembalse de Rosarito + AR-30 y AR-31",
-    "gaugeUrl": null,
+    "gaugeUrl": "https://saihtajo.chtajo.es/#estacion=39159",
     "min": "10",
     "good": null,
     "max": null,
@@ -74,6 +74,21 @@
         "gmin": null,
         "gmax": null,
         "max": null
+      }
+    ],
+    "station": {
+      "src": "saih-tajo",
+      "id": "39159",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "saih-tajo",
+        "id": "39159",
+        "api": true,
+        "name": "SAIH Tajo",
+        "url": "https://saihtajo.chtajo.es/#estacion=39159",
+        "label": "Pozo del Rey"
       }
     ]
   },

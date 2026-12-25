@@ -1,5 +1,5 @@
 // Histórico diario guardado en la guía: ficheros estáticos por estación. SAIH Ebro (scripts/saih-ebro-historico.mjs) y
-// Júcar y Cantábrico (Anuario de Aforos, scripts/anuario-aforos-historico.mjs; Cantábrico, además, scripts/sai-cantabrico-historico.mjs).
+// Júcar, Cantábrico y Tajo (Anuario de Aforos, scripts/anuario-aforos-historico.mjs; Cantábrico, además, scripts/sai-cantabrico-historico.mjs).
 /** 20261223 → milisegundos UTC de las 00:00 de ese día. */
 export const ebroTime = (d) => Date.UTC(Math.floor(d / 1e4), Math.floor(d / 100) % 100 - 1, d % 100);
 

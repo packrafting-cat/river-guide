@@ -3,9 +3,6 @@
 name: Histórico del Anuario de Aforos
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/caudal-tajo]
-    paths: [.github/workflows/anuario-aforos.yml]
 permissions:
   contents: write
 jobs:
@@ -22,13 +19,15 @@ jobs:
           curl -fsSL --retry 2 --connect-timeout 15 --max-time 300 -A 'river-guide (packrafting.cat)' -o "$RUNNER_TEMP/anuario.zip" \
             https://www.miteco.gob.es/content/dam/miteco/es/agua/temas/evaluacion-de-los-recursos-hidricos/sistema-informacion-anuario-aforos/Anuario-21-22-csv.zip
           unzip -qo "$RUNNER_TEMP/anuario.zip" 'JUCAR/afliq.csv' 'CANTABRICO/afliq.csv' 'TAJO/afliq.csv' -d "$RUNNER_TEMP/a"
+          node scripts/anuario-aforos-historico.mjs "$RUNNER_TEMP/a/JUCAR/afliq.csv" --src saih-jucar
+          node scripts/anuario-aforos-historico.mjs "$RUNNER_TEMP/a/CANTABRICO/afliq.csv" --src saih-cantabrico
           node scripts/anuario-aforos-historico.mjs "$RUNNER_TEMP/a/TAJO/afliq.csv" --src saih-tajo
       - name: Guardar en la rama
         if: github.ref_name != 'main'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add public/data/caudal-historico/saih-tajo
+          git add public/data/caudal-historico/saih-jucar public/data/caudal-historico/saih-cantabrico public/data/caudal-historico/saih-tajo
           git diff --cached --quiet && exit 0
           git commit -m 'Histórico diario del Anuario de Aforos (Júcar, Cantábrico y Tajo)'
           git push origin "HEAD:$GITHUB_REF_NAME"

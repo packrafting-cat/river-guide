@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { readFile } from 'node:fs/promises';
 import { onRequest } from '../functions/api/flow/[[path]].js';
-import { GOTA, gotaFetch, gotaRows } from '../functions/_lib/flow-gota.js';
+import { GOTA, gotaFetch, gotaRows, sumRows } from '../functions/_lib/flow-gota.js';
 import { gaugeStations } from './gauges.mjs';
 import { parseDaily } from './anuario-aforos-historico.mjs';
 import { build, parseSai } from './sai-cantabrico-historico.mjs';
@@ -60,6 +60,33 @@ test('Cantábrico: una estación que solo da nivel, y el Sella por debajo del m�
     await new Promise((r) => setTimeout(r, 20));
     assert.match(body.innerHTML, /60/);
     assert.doesNotMatch(body.innerHTML, /Dentro del rango/);
+  });
+});
+test('Tajo: enlaces antiguos y nuevos, y las estaciones sin emparejar siguen como enlace', () => {
+  const at = (u) => gaugeStations(u, 'Aforo')[0];
+  assert.deepEqual(['https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR21#nav', 'https://saihtajo.chtajo.es/#estacion=30628', 'https://saihtajo.chtajo.es/#estacion=AR35-AR06-AR37']
+    .map((u) => { const x = at(u); return [x.id, x.api]; }), [['AR21', true], ['30628', true], ['AR35-AR06-AR37', true]]);
+  assert.equal(at('https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR47#nav').api, false);
+  assert.equal(at('https://saihtajo.chtajo.es/index.php?url=/tr/mapas/ambito:AR/mapa:H1').api, false);
+});
+test('Tajo: la suma solo vale con todas las estaciones a la misma hora', async () => {
+  assert.deepEqual(sumRows([[[1, 2], [2, 3], [3, 4]], [[1, 10], [3, 0.5]], [[3, 1], [1, 0]]]), [{ t: 1, q: 12, h: null }, { t: 3, q: 5.5, h: null }]);
+  for (const s of Object.values(GOTA['saih-tajo'])) if (s.sum) assert.ok(s.sum.every((k) => GOTA['saih-tajo'][k].el));
+  assert.equal((await withFetch(gota, () => gotaFetch('saih-tajo')('AR35-AR06-AR37', 0))).points.at(-1).q, 16.2);
+  const one = async (u) => (String(u).includes(GOTA['saih-tajo'].AR06.el) ? new Response('', { status: 500 }) : gota(u));
+  await assert.rejects(withFetch(one, () => gotaFetch('saih-tajo')('AR35-AR06-AR37', 0)), /HTTP 500/); // nunca una suma a medias
+});
+test('Tajo con los datos del repositorio: valor, crédito e histórico', async () => {
+  const e = env();
+  await withFetch(gota, async () => {
+    const x = await call('saih-tajo/AR21?days=all', e);
+    assert.equal(x.last.q, 5.4);
+    assert.equal(x.daily.credit, 'Anuario de Aforos, MITECO');
+    assert.equal(new Date(x.daily.from).getUTCFullYear(), 1974);
+    assert.equal((await call('saih-tajo/AR35-AR06-AR37?days=7', e)).last.q, 16.2);
+    const l = (await call('levels', e)).tramos;
+    assert.equal(l['alberche-california'].l, 'vlow'); // 5,4 con mínimo 7
+    assert.equal(l['alagon-camping-francia-cabaloria'].v, 16.2); // el rango 20–40 es de la suma de los tres ríos
   });
 });
 test('el Anuario: fechas, huecos, repetidos y estaciones ajenas', async () => {
