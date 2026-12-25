@@ -256,6 +256,10 @@ Pruebas: `node --test scripts/instalar.test.mjs`.
 
 `public/js/origen.js` (reglas en `origen-modelo.js`) reconoce la fuente al llegar: `?utm_source=`, la página anterior y la app en la que se abre (Instagram, Facebook…). La guarda en la pestaña y manda al servidor solo su nombre (`instagram`, `chatgpt`, `web:dominio`), nunca la dirección completa. En la D1: `visit_sources` (visitas) y `tramo_sources` (fichas, por cómo se abren: `mapa`, `guia` o `fuera`). Se ve en `/admin/estadisticas/`. Para añadir una fuente, una línea en `SOURCES`. Pruebas: `node --test scripts/origen.test.mjs`.
 
+### Descensos sin compañeros (`/admin/companeros/`, «Faltan compañeros»)
+
+Lista los descensos con fecha, «#» o «Km1» que no tienen a nadie apuntado ni dicen «Solitario» (reglas en `faltan.js`; si dicen «Solitario» pero el tramo cita a un compañero, también salen). Se contesta «En solitario» o se añade a quien iba, con propuestas de los tres días de alrededor. Como el resto del panel, se guarda en la D1 (`solo`, `rows` y, en `refs`, qué descenso era cada fila) y pasa a la hoja con «Instrucciones para la IA»: los nombres, en «Compañeros lista»; «Solitario», en la columna de texto libre «Compañeros», conservando lo que hubiera. La sincronización envía estas filas solo al panel; en la web no cambia nada. Pruebas: `node --test scripts/companeros-faltan.test.mjs`.
+
 ### Avatares de compañeros (`/admin/companeros/fotos/`)
 
 Se llega desde cada fila de `/admin/companeros/` («Elegir avatar») y se vuelve a la misma fila con los mismos filtros. Al elegir una foto se abre el encuadre (`encuadre.js`, reglas en `encuadre-modelo.js`): zoom, posición horizontal y vertical, arrastrar y vista previa en redondo. En la D1 (`companion_avatars`) se guarda solo el recorte de 512 × 512; el enlace a la foto original y su encuadre quedan en la selección, que es privada, para poder cambiarlo. La imagen es pública solo si es el avatar actual de una ficha publicada. Google Fotos no deja leer sus imágenes desde el navegador, así que `GET /api/companions/source` las trae, solo para administración y solo de los sitios conocidos. Pruebas: `node --test scripts/companion-avatars.test.mjs`.

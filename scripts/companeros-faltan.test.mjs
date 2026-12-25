@@ -1,0 +1,33 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { isMissing, isSolo, mentioned, soloText, suggest } from '../public/admin/companeros/faltan.js';
+
+const people = [{ id: 'a', name: 'Ana Río', variants: ['Ana'] }, { id: 'b', name: 'Bru', variants: [] }];
+const row = (o) => ({ row: 1, r: 'Río', s: 'T1', d: '2026-05-02', text: '', list: '', ids: [], unknown: [], n: 1, kp: 5, ...o });
+
+test('faltan: solo descensos sin nadie apuntado', () => {
+  assert.ok(isMissing(row(), people));
+  assert.ok(isMissing(row({ text: 'Grupo del encuentro' }), people));
+  assert.ok(!isMissing(row({ text: 'Solitario' }), people));
+  assert.ok(isMissing(row({ text: 'Solitario', s: 'Clásico amb Ana' }), people), 'se contradice: hay que revisarlo');
+  assert.ok(!isMissing(row({ v: 1 }), people), 'una visita no es un descenso');
+  assert.ok(!isMissing(row({ d: null }), people));
+  assert.ok(!isMissing(row({ list: 'Ana Río' }), people));
+  assert.ok(!isMissing(row({ unknown: ['Zoe'] }), people), 'va en «Nombres sin reconocer»');
+});
+test('en solitario: conserva lo que ya decía la hoja', () => {
+  assert.equal(soloText(''), 'Solitario');
+  assert.equal(soloText('Solitario'), 'Solitario (confirmado)');
+  assert.equal(soloText('Solitario (confirmado)'), 'Solitario (confirmado)');
+  assert.ok(!isMissing(row({ text: 'Solitario (confirmado)', s: 'Clásico amb Ana' }), people), 'confirmado: no se vuelve a preguntar');
+  assert.equal(soloText('Soporte en tierra de Ana'), 'Solitario. Soporte en tierra de Ana');
+  assert.ok(isSolo(soloText('Soporte en tierra de Ana')));
+  assert.ok(!isSolo('Con Ana, no en solitario'));
+});
+test('propuestas: citados primero y después los días cercanos', () => {
+  const r = row({ s: 'Clásico amb Ana' });
+  assert.deepEqual(mentioned(r, people).map((c) => c.id), ['a']);
+  assert.deepEqual(mentioned(row({ s: 'Banana' }), people), []);
+  const rows = [r, row({ row: 2, d: '2026-05-04', names: ['Bru'] }), row({ row: 3, d: '2026-05-02', names: ['Cai'] }), row({ row: 4, d: '2026-05-20', names: ['Lejos'] })];
+  assert.deepEqual(suggest(r, rows, people, (x) => x.names || []), ['Ana Río', 'Cai', 'Bru']);
+});
