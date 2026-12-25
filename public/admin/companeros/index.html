@@ -46,6 +46,7 @@
     .changed { background: #fff8e1; }
     td input[type=text] { font: inherit; font-size: 13px; padding: 2px 6px; border: 1px solid #cfd9df; border-radius: 6px; width: 100%; box-sizing: border-box; }
     .tabs button[aria-pressed=true] { background: #0d4f6c; color: #fff; }
+    .tabs .tab-link { display: inline-flex; align-items: center; border: 1px solid #b7cbd4; border-radius: 8px; background: #e4eff3; color: #0d4f6c; padding: 7px 12px; font-weight: 600; text-decoration: none; }
     .bar { position: fixed; left: 0; right: 0; bottom: 0; background: #0d4f6c; color: #fff; padding: 10px 20px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; z-index: 10; }
     .bar button { background: #fff; color: #0d4f6c; font-weight: 600; }
     dialog { border: 0; border-radius: 12px; padding: 16px; max-width: 900px; width: 92vw; box-shadow: 0 10px 40px #0005; }
@@ -86,6 +87,7 @@
         <button type="button" data-tab="lista" aria-pressed="true">Compañeros</button>
         <button type="button" data-tab="filas" aria-pressed="false">Por descenso</button>
         <button type="button" data-tab="faltan" aria-pressed="false">Faltan compañeros<span id="faltan-n"></span></button>
+        <a class="tab-link" href="/admin/companeros/fotos/?ver=sin-fotos">Faltan fotos</a>
         <button type="button" data-tab="sueltos" aria-pressed="false">Nombres sin reconocer</button>
       </div>
       <section data-pane="lista">

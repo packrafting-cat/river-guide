@@ -9,6 +9,7 @@
  *   GET  /api/companions/photos     avatar y galería elegidos por compañero; PUT los guarda. Zona «companeros».
  *   GET  /api/companions/albumes    álbum correcto de un descenso, puesto en el panel: { «fecha|río|tramo»: enlace }.
  *                                   PUT { key, url } guarda uno (url null lo quita). Zona «companeros».
+ *   GET  /api/companions/sin-fotos  descensos descartados por no tener fotos; PUT { key, on }. Zona «companeros».
  *   GET  /api/companions/albumes-hoja  los que faltan por pasar a la hoja; POST { results } apunta cómo ha ido (sync-data.yml).
  *   GET  /api/companions/albumes-log   qué se pasó, cuándo y qué había antes. Zona «companeros».
  *   POST /api/companions/avatar/<id>          guarda el avatar ya recortado (JPEG) → { url }. Zona «companeros».
@@ -38,7 +39,7 @@ export async function onRequest({ request, env, params }) {
   const db = env.DB;
   if (!db) return json({ error: 'falta la base de datos D1 (binding DB)' }, 500);
   const key = (params.path || [])[0] || '';
-  if (!['data', 'decisions', 'photos', 'public-photos', 'public-lists', 'avatar', 'source', 'publicar', 'albumes', 'albumes-hoja', 'albumes-log'].includes(key)) return json({ error: 'no encontrado' }, 404);
+  if (!['data', 'decisions', 'photos', 'public-photos', 'public-lists', 'avatar', 'source', 'publicar', 'albumes', 'albumes-hoja', 'albumes-log', 'sin-fotos'].includes(key)) return json({ error: 'no encontrado' }, 404);
   const m = request.method;
 
   if (m === 'POST' && key === 'data') {
@@ -140,6 +141,15 @@ export async function onRequest({ request, env, params }) {
     return r.error ? json({ error: r.error }, r.status) : json({ ok: true, url: r.url });
   }
 
+  if (key === 'sin-fotos') {
+    if (m === 'GET') return json(await byPrefix('sinfotos:'));
+    if (m !== 'PUT') return json({ error: 'método no permitido' }, 405);
+    const b = await request.json().catch(() => null), k = typeof b?.key === 'string' ? b.key : '';
+    if (!/^\d{4}-\d\d-\d\d\|/.test(k) || k.length > 400 || typeof b.on !== 'boolean') return json({ error: 'descenso no válido' }, 400);
+    if (b.on && !(await read('data')).rows?.some((r) => tripKey(r) === k)) return json({ error: 'descenso no encontrado' }, 404);
+    await (b.on ? db.prepare("INSERT INTO companions_admin (key, body, updated) VALUES (?, 'true', ?) ON CONFLICT(key) DO NOTHING").bind('sinfotos:' + k, new Date().toISOString()) : db.prepare('DELETE FROM companions_admin WHERE key = ?').bind('sinfotos:' + k)).run();
+    return json({ ok: true });
+  }
   if (key === 'albumes-log') return m === 'GET' ? json(await byPrefix('albumlog:')) : json({ error: 'método no permitido' }, 405);
   // Cada álbum, en su registro: dos pestañas abiertas no se pisan, como pasaría dentro de «decisions».
   if (key === 'albumes') {

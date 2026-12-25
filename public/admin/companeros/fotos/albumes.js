@@ -39,6 +39,17 @@ export function photosOn(photos, d, taken = []) {
     others: [...count].filter(([k]) => k !== use).map(([k, n]) => ({ d: k, n })).sort((a, b) => b.d.localeCompare(a.d)),
   };
 }
+/**
+ * De los descensos de un día (filas), cuáles no tienen fotos de ese día. photosOf(url) → fotos del álbum, o null si no se ha podido abrir.
+ * Se dan por buenos los descartados («none»), los puestos a mano (settled) y los álbumes sin fechas: no se puede saber.
+ * → { rows, use }: «use», álbumes de otros descensos de ese mismo día que sí tienen fotos.
+ */
+export function lacking(rows, d, photosOf, { taken = new Map(), settled = () => false } = {}) {
+  const has = (u) => { const x = photosOn(photosOf(u) || [], d, taken.get(u)); return x.list.length > 0; };
+  const bad = rows.filter((r) => !settled(r) && !(r.albums || []).some(has));
+  const use = [...new Set(rows.filter((r) => !bad.includes(r)).flatMap((r) => r.albums || []))].filter((u) => { const x = photosOn(photosOf(u) || [], d, taken.get(u)); return x.list.length && !x.undated; });
+  return { rows: bad, use };
+}
 /** Búsqueda por fecha en Google Fotos. «u/1»: la segunda cuenta de Google del navegador, que es donde Sergi tiene sus fotos. */
 export const googleDay = (d) => 'https://photos.google.com/u/1/search/' + encodeURIComponent(new Date(num(d)).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }));
 /** Qué descenso es una fila, aunque la hoja cambie de orden. La misma clave usa /api/companions/albumes. */

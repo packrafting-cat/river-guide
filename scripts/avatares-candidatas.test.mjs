@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { onRequest } from '../functions/api/companions/[[path]].js';
 import { DatabaseSync } from 'node:sqlite';
-import { daysOf, googleDay, pendingAlbums, photosOn, sheetAlbums, sortDays, toggle, tripKey } from '../public/admin/companeros/fotos/albumes.js';
+import { daysOf, googleDay, lacking, pendingAlbums, photosOn, sheetAlbums, sortDays, toggle, tripKey } from '../public/admin/companeros/fotos/albumes.js';
 import { normalizePhotoSelection, publicPhotoSelections } from '../functions/_lib/companion-photos.js';
 
 const at = (d) => ({ t: Date.parse(d + 'T12:00:00Z') });
@@ -63,5 +63,16 @@ test('guardar y quitar el álbum de un descenso, solo administración', async ()
   assert.equal((await go('albumes', 'PUT', { key: '2026-12-14|Segre|Final', url })).status, 404);
   assert.equal((await go('albumes', 'PUT', { key, url })).status, 200);
   assert.deepEqual((await go('albumes')).body, { [key]: url });
+  assert.equal((await go('sin-fotos', 'PUT', { key, on: true }, false)).status, 401);
+  assert.equal((await go('sin-fotos', 'PUT', { key: '2026-12-14|x|', on: true })).status, 404);
+  for (let i = 0; i < 2; i++) assert.equal((await go('sin-fotos', 'PUT', { key, on: true })).status, 200);
+  assert.deepEqual((await go('sin-fotos')).body, { [key]: true });
+  await go('sin-fotos', 'PUT', { key, on: false }); assert.deepEqual((await go('sin-fotos')).body, {});
   await go('albumes', 'PUT', { key, url: null }); assert.deepEqual((await go('albumes')).body, {});
+});
+test('descensos sin fotos de su día: cada fila por separado, y el álbum de otro descenso del mismo día', () => {
+  const al = { bueno: [at('2026-06-08')], viejo: [at('2024-06-08')], sinfecha: [{}], roto: null }, of = (u) => al[u];
+  const rows = [{ row: 1, albums: ['bueno'] }, { row: 2, albums: ['viejo'] }, { row: 3 }, { row: 4, albums: ['sinfecha'] }, { row: 5, albums: ['roto'] }, { row: 6, albums: ['viejo'] }];
+  const x = lacking(rows, '2026-06-08', of, { settled: (r) => r.row === 6 });
+  assert.deepEqual(x.rows.map((r) => r.row), [2, 3, 5]); assert.deepEqual(x.use, ['bueno']);
 });
