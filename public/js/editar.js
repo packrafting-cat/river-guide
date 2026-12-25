@@ -1,10 +1,10 @@
 // /editar/?t=<id>: mejorar una ficha publicada editándola en sitio. Se ve cómo queda, lo cambiado se
 // marca en amarillo y se envía como propuesta de mejora; no cambia nada hasta que Packrafting.cat la valida.
-import { mountFicha, sectionToFields, diffFields, otherRanges, LABELS } from '/js/ficha-editable.js?v=15';
+import { mountFicha, sectionToFields, diffFields, otherRanges, LABELS } from '/js/ficha-editable.js?v=16';
 import { contactHtml, mountContact, readMail, rememberContact, formErrors, contactErrors } from '/js/form-envio.js?v=2';
 import { FLOW_KEYS, rangeError } from '/js/rango.js?v=1';
 import { creditHtml, mountCredit, readCredit } from '/js/credits.js?v=2';
-import { readGpx, computeStats, thin } from '/js/gpx-stats.js?v=1';
+import { readGpx, computeStats, durationText, thin } from '/js/gpx-stats.js?v=2';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -74,7 +74,8 @@ async function loadGpx(file) {
     stats = computeStats(g);
     gpxText = text;
     $('#gpxinfo').innerHTML = `✓ <b>${esc(file.name)}</b>: ${stats.km} km${stats.ele ? `, de ${stats.ele.start} m a ${stats.ele.end} m` : ''}. Lo revisaremos junto con tus cambios.`;
-    ficha.set({ startLat: String(stats.start[0]), startLon: String(stats.start[1]), endLat: String(stats.end[0]), endLon: String(stats.end[1]), ...(stats.loop ? { loop: 's' } : {}) });
+    ficha.set({ startLat: String(stats.start[0]), startLon: String(stats.start[1]), endLat: String(stats.end[0]), endLon: String(stats.end[1]), ...(stats.loop ? { loop: 's' } : {}),
+      ...(!ficha.get().duration && stats.movingHours && !(stats.days?.length > 1) ? { duration: durationText(stats.movingHours) } : {}) });
     meter();
   } catch (e) { $('#gpxinfo').textContent = e.message || 'No se ha podido leer el GPX.'; }
 }

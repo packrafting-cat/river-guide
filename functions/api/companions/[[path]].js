@@ -7,6 +7,8 @@
  *   GET  /api/companions/decisions  decisiones guardadas en el panel (publicar, avatar, fusiones, listas por fila).
  *   PUT  /api/companions/decisions  guarda las decisiones. Zona «companeros».
  *   GET  /api/companions/photos     avatar y galería elegidos por compañero; PUT los guarda. Zona «companeros».
+ *   GET  /api/companions/albumes    álbum correcto de un descenso, puesto en el panel: { «fecha|río|tramo»: enlace }.
+ *                                   PUT { key, url } guarda uno (url null lo quita). Zona «companeros».
  *   POST /api/companions/avatar/<id>          guarda el avatar ya recortado (JPEG) → { url }. Zona «companeros».
  *   GET  /api/companions/avatar/<id>/<huella> la imagen: pública solo si es el avatar actual de una ficha publicada.
  *   GET  /api/companions/source?u=  trae una foto de Google Fotos o del blog para recortarla. Zona «companeros».
@@ -14,7 +16,7 @@
  *
  * Nada de lo demás es público: la web solo usa /data/companeros.json, con los compañeros que tienen Publicar = s.
  */
-import { photoId, normalizePhotoSelection, publicPhotoSelections } from '../../_lib/companion-photos.js';
+import { photoId, photoURL, normalizePhotoSelection, publicPhotoSelections } from '../../_lib/companion-photos.js';
 import { fetchSource, readAvatar, saveAvatar, sweepAvatars } from '../../_lib/companion-avatars.js';
 import { publicLists } from '../../_lib/companion-lists.js';
 import { allowed, deny } from '../../_lib/auth.js';
@@ -33,7 +35,7 @@ export async function onRequest({ request, env, params }) {
   const db = env.DB;
   if (!db) return json({ error: 'falta la base de datos D1 (binding DB)' }, 500);
   const key = (params.path || [])[0] || '';
-  if (!['data', 'decisions', 'photos', 'public-photos', 'public-lists', 'avatar', 'source', 'publicar'].includes(key)) return json({ error: 'no encontrado' }, 404);
+  if (!['data', 'decisions', 'photos', 'public-photos', 'public-lists', 'avatar', 'source', 'publicar', 'albumes'].includes(key)) return json({ error: 'no encontrado' }, 404);
   const m = request.method;
 
   if (m === 'POST' && key === 'data') {
@@ -112,6 +114,20 @@ export async function onRequest({ request, env, params }) {
     if (params.path.length !== 2 || !photoId(id) || !(await read('data')).companions?.some((c) => c.id === id)) return json({ error: 'compañero no encontrado' }, 404);
     const r = await saveAvatar(db, id, request, new URL(request.url).searchParams.get('entera') === '1');
     return r.error ? json({ error: r.error }, r.status) : json({ ok: true, url: r.url });
+  }
+
+  // Cada álbum, en su registro: dos pestañas abiertas no se pisan, como pasaría dentro de «decisions».
+  if (key === 'albumes') {
+    if (m === 'GET') return json(await byPrefix('album:'));
+    if (m !== 'PUT') return json({ error: 'método no permitido' }, 405);
+    const b = await request.json().catch(() => null), k = typeof b?.key === 'string' ? b.key : '', u = b?.url === null ? null : photoURL(b?.url);
+    if (!/^\d{4}-\d\d-\d\d\|/.test(k) || k.length > 400 || (u !== null && !/^https:\/\/photos\.(app\.goo\.gl|google\.com)\/./.test(u))) return json({ error: 'álbum no válido' }, 400);
+    if (u === null) await db.prepare('DELETE FROM companions_admin WHERE key = ?').bind('album:' + k).run();
+    else {
+      if (!(await read('data')).rows?.some((r) => [r.d, r.r, r.s].map((v) => v || '').join('|') === k)) return json({ error: 'descenso no encontrado' }, 404);
+      await db.prepare('INSERT INTO companions_admin (key, body, updated) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET body = excluded.body, updated = excluded.updated').bind('album:' + k, JSON.stringify(u), new Date().toISOString()).run();
+    }
+    return json({ ok: true });
   }
 
   if (key === 'photos') {

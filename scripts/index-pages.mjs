@@ -865,16 +865,16 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'proponer', 'index.html'), withPic(shellPage(tPr, site, {
     path: 'proponer', title: 'Aporta un descenso o un tramo', desc: 'Añade un descenso a un tramo de la guía o da de alta un tramo nuevo, con o sin GPX. Lo revisamos y lo publicamos en The River Guide.',
     h1: 'Aporta un descenso o un tramo', lead: 'Apunta un día de río en un tramo que ya está en la guía, o da de alta uno nuevo. Lo revisamos antes de publicarlo.',
-    body: '<div id="proponer"><p class="loading">Cargando…</p></div>', script: '/js/proponer.js?v=18',
-  }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/propuesta.css?v=13">\n  <link rel="stylesheet" href="/css/app.css')
+    body: '<div id="proponer"><p class="loading">Cargando…</p></div>', script: '/js/proponer.js?v=19',
+  }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/propuesta.css?v=14">\n  <link rel="stylesheet" href="/css/app.css')
     .replace('<script type="module" src="/js/proponer.js', '<script src="/vendor/leaflet/leaflet.js"></script>\n  <script type="module" src="/js/proponer.js'), pic(10)))) n++;
   // Mejorar una ficha publicada (editor en sitio; se valida en /admin/propuestas/).
   const tEd = await template(publicDir, 'editar');
   if (await writeIfChanged(path.join(publicDir, 'editar', 'index.html'), shellPage(tEd, site, {
     path: 'editar', title: 'Mejora una ficha', desc: 'Corrige o completa la ficha de un tramo de The River Guide directamente sobre la ficha; revisamos los cambios antes de publicarlos.',
     h1: 'Mejora esta ficha', lead: 'Corrige o completa lo que sepas directamente sobre la ficha. Revisamos cada cambio antes de publicarlo.',
-    body: '<div id="editar"><p class="loading">Cargando…</p></div>', script: '/js/editar.js?v=13',
-  }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/propuesta.css?v=13">\n  <link rel="stylesheet" href="/css/app.css')
+    body: '<div id="editar"><p class="loading">Cargando…</p></div>', script: '/js/editar.js?v=14',
+  }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/propuesta.css?v=14">\n  <link rel="stylesheet" href="/css/app.css')
     .replace('<script type="module" src="/js/editar.js', '<script src="/vendor/leaflet/leaflet.js"></script>\n  <script type="module" src="/js/editar.js'))) n++;
   const srcList = await readFile(path.join(publicDir, 'data', 'fuentes.json'), 'utf8').then(JSON.parse).catch(() => null);
   const matData = await readFile(path.join(publicDir, 'data', 'material.json'), 'utf8').then(JSON.parse).catch(() => null);

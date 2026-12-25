@@ -1,5 +1,8 @@
 // Aportar una ruta sin GPX (/proponer/): elección, asistente, texto o audio y mapa de puntos. [es, en, ca, fr, it]
 export default [
+  ["⏱️ Tu GPX no trae horas.", "⏱️ Your GPX has no times.", "⏱️ El teu GPX no porta hores.", "⏱️ Votre GPX ne contient pas d'heures.", "⏱️ Il tuo GPX non contiene gli orari."],
+  ["¿Cuánto tardaste, más o menos?", "Roughly how long did it take you?", "Quant vas trigar, més o menys?", "Combien de temps avez-vous mis, à peu près ?", "Quanto ci hai messo, più o meno?"],
+  ["Suele pasar al exportar la ruta en vez de la actividad grabada. Si tienes la actividad, cambia el GPX y lo calculamos.", "This usually happens when you export the route instead of the recorded activity. If you have the activity, change the GPX and we will work it out.", "Acostuma a passar en exportar la ruta en lloc de l'activitat gravada. Si tens l'activitat, canvia el GPX i ho calculem.", "Cela arrive souvent quand on exporte l'itinéraire au lieu de l'activité enregistrée. Si vous avez l'activité, changez le GPX et nous le calculons.", "Di solito succede quando si esporta il percorso invece dell'attività registrata. Se hai l'attività, cambia il GPX e lo calcoliamo noi."],
   ["Recorrido", "Route type", "Recorregut", "Parcours", "Percorso"],
   ["Empieza y acaba casi en el mismo sitio.", "Starts and ends almost in the same place.", "Comença i acaba gairebé al mateix lloc.", "Commence et finit presque au même endroit.", "Inizia e finisce quasi nello stesso punto."],
   ["ruta circular", "loop route", "ruta circular", "itinéraire en boucle", "percorso ad anello"],

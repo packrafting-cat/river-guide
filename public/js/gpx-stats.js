@@ -46,6 +46,13 @@ function eleAt(pts, fromEnd, n = 25) {
 /** Fecha local aproximada (la hora solar del meridiano) para agrupar por días sin conocer la zona horaria. */
 const localDay = (t, lon) => new Date(t + (lon / 15) * 3600e3).toISOString().slice(0, 10);
 
+/** Horas → «40 min», «2 h 15 min»: a los 5 minutos si es menos de una hora y, si no, al cuarto de hora. '' si no hay. */
+export function durationText(h) {
+  if (!(h > 0)) return '';
+  const step = h < 57.5 / 60 ? 5 : 15, m = Math.max(5, Math.round((h * 60) / step) * step), r = m % 60;
+  return [m >= 60 && `${Math.floor(m / 60)} h`, r && `${r} min`].filter(Boolean).join(' ');
+}
+
 export function computeStats(g) {
   const { pts } = g;
   const cum = [0];
@@ -87,7 +94,7 @@ export function computeStats(g) {
     loop,
     ele: eles.length ? { min: Math.round(Math.min(...eles)), max: Math.round(Math.max(...eles)), start: eStart != null ? Math.round(eStart) : null, end: eEnd != null ? Math.round(eEnd) : null } : null,
     drop, gradient: drop != null && km > 0.5 && !loop ? r1(drop / km) : null,
-    hours: total != null ? r1(total) : null, movingHours: moving ? r1(moving) : null,
+    hours: total != null ? r1(total) : null, movingHours: moving ? Math.round(moving * 100) / 100 : null,
     speed: moving > 0.2 ? r1(km / moving) : null,
     dateStart: timed.length ? localDay(timed[0][3], timed[0][1]) : null,
     dateEnd: timed.length ? localDay(timed[timed.length - 1][3], timed[timed.length - 1][1]) : null,
