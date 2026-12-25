@@ -1,12 +1,14 @@
 import { validPoint } from './remar-hoy-modelo.js';
-const RADII=[50,100,200,300], MODES=['explore','familiar','neutral'];
+export const MAX_RADIUS=5000;
+export const validRadius=n=>Number.isInteger(n)&&n>=1&&n<=MAX_RADIUS;
+const MODES=['explore','familiar','neutral'];
 export function sharedSearch(query){
   const q=new URLSearchParams(query), lat=q.get('lat'), lon=q.get('lon');
   if(lat===null||lon===null||!lat.trim()||!lon.trim())return null;
   const point=[Number(lat),Number(lon)];
   if(!validPoint(point))return null;
   const radius=Number(q.get('radio')),grade=Number(q.get('grado')),mode=q.get('modo');
-  return {point,radius:RADII.includes(radius)?radius:100,grade:Number.isInteger(grade)&&grade>=1&&grade<=5?grade:2,mode:MODES.includes(mode)?mode:'explore'};
+  return {point,radius:validRadius(radius)?radius:100,grade:Number.isInteger(grade)&&grade>=1&&grade<=5?grade:2,mode:MODES.includes(mode)?mode:'explore'};
 }
 // Redondea el origen de forma explícita; no incluye identidad, historial ni favoritos en la URL.
 export function searchLink(origin,{point,radius,grade,mode}){
