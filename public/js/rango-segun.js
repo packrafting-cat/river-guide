@@ -1,7 +1,7 @@
 // Fuente del rango elegida por la persona. La de la capa de caudal (ajuste «rango») vale para todos los tramos; la de una ficha, solo para
 // ese tramo. Manda lo último: elegir una fuente en la capa borra lo elegido ficha a ficha.
 import { getSettings, setSettings } from './settings.js?v=3';
-import { isSource } from './rango-modelo.js?v=1';
+import { isSource } from './rango-modelo.js?v=2';
 
 const KEY = 'rg-flow-range';
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };

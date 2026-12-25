@@ -6,7 +6,7 @@ import { openGallery, tramoPhotos } from './gallery.js?v=2';
 import { chroniclesHtml } from './cronicas.js';
 import { hazardBox, hazardInfo } from './peligros.js?v=1';
 import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge, riverMapNote } from './tramo-info.js?v=23';
-import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=22';
+import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=23';
 import { noteText, starButton } from './nota-caudal.js?v=1';
 import { MORE, baseLayer, mainLayers, mapName } from './fondos.js';
 import { DEFAULTS, layersReset, getSettings, setSettings, fmtDist } from './settings.js?v=3';
@@ -19,9 +19,9 @@ import { riverMapMarker, searchKey } from './rivermap-layer.js?v=6';
 import { riverMapUrl, riverMapLink } from './rivermap-enlace.js';
 import { placePath, countryList, regionIsCountry } from './places.js';
 import { ignoreUrlLayers } from './bienvenida-modelo.js?v=4';
-import { WATER, paintOf, FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=10';
-import { SOURCES } from './rango-modelo.js?v=1';
-import { mainPick, setMain } from './rango-segun.js?v=1';
+import { WATER, paintOf, FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=11';
+import { SOURCES, rangeInBlock } from './rango-modelo.js?v=2';
+import { mainPick, setMain } from './rango-segun.js?v=2';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -896,7 +896,7 @@ function detailHtml(d) {
   // Plegado: el valor de ahora y el rango ya salen arriba (data-flow-status). Se carga al abrirlo.
   const flow = f && (f.min || f.good || f.max || f.gauge || live) ? `
     <details class="block flow-more"${d.kind === 'river' ? '' : ' open'}><summary><h3>Caudal</h3> <span class="cd-link">${f.stations?.length ? 'Ver gráfico y medidor' : 'Ver rango y medidor'}</span></summary>
-      ${f.min || f.good || f.max ? `<div class="flow flow-line">${f.min ? `<span><small>Mín.</small> ${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small> ${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small> ${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div><p class="note">${f.references?.length ? `Rangos del medidor ${d.rivermap ? "que usa RiverMap" : "propio"}${f.gauge ? " (" + esc(f.gauge) + ")" : ""}; no aplicables a ${d.rivermap ? "la estación oficial de esta ficha" : "las estaciones orientativas"}.` : (d.rivermap ? "Rango orientativo de RiverMap." : d.dataSource === "sup-embalses-rios" ? "Rango orientativo del libro «Rutas SUP en embalses y ríos»." : d.dataSource === "al-sur-del-pirineo" ? "Rango orientativo del libro «Al sur del Pirineo»." : "Rango orientativo de Packrafting.cat.")}</p>` : ''}
+      ${(f.min || f.good || f.max) && !rangeInBlock(f) ? `<div class="flow flow-line">${f.min ? `<span><small>Mín.</small> ${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small> ${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small> ${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div><p class="note">${f.references?.length ? `Rangos del medidor ${d.rivermap ? "que usa RiverMap" : "propio"}${f.gauge ? " (" + esc(f.gauge) + ")" : ""}; no aplicables a ${d.rivermap ? "la estación oficial de esta ficha" : "las estaciones orientativas"}.` : (d.rivermap ? "Rango orientativo de RiverMap." : d.dataSource === "sup-embalses-rios" ? "Rango orientativo del libro «Rutas SUP en embalses y ríos»." : d.dataSource === "al-sur-del-pirineo" ? "Rango orientativo del libro «Al sur del Pirineo»." : "Rango orientativo de Packrafting.cat.")}</p>` : ''}
       ${live ? '<div data-flow-live></div>' : f.gauge ? `<p>Medidor: ${f.gaugeUrl ? `<a href="${esc(f.gaugeUrl)}" target="_blank" rel="noopener">${esc(f.gauge)} ↗</a>` : esc(f.gauge)}</p>` : ''}
     </details>` : '';
   const draft = d.blogState === 'draft';

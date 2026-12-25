@@ -12,7 +12,7 @@ import { communityBar, communityBlock, supportBlock, bindCommunity } from './com
 import { riverProfile, gradeBucket } from './profile-clean.js?v=2';
 import { hit } from './hit.js?v=2';
 import { mountTramoPhotos } from './tramo-fotos.js?v=2';
-import { mountFlow, mountFlowStatus } from './flow-live.js?v=22';
+import { mountFlow, mountFlowStatus } from './flow-live.js?v=23';
 
 const data = JSON.parse(document.getElementById('tramo-data')?.textContent || '{}');
 hit(data.id, 'ficha');

@@ -5,8 +5,8 @@
 // Los datos salen de /api/flow/<fuente>/<estación> (functions/api/flow). Las fuentes sin API se muestran
 // solo como enlace.
 import { linkNote, starHtml } from './nota-caudal.js?v=1';
-import { levelOf, mixLevel, pickRange } from './rango-modelo.js?v=1';
-import { pickFor, setFor } from './rango-segun.js?v=1';
+import { levelOf, mixLevel, pickRange, rangeInBlock } from './rango-modelo.js?v=2';
+import { pickFor, setFor } from './rango-segun.js?v=2';
 import { getSettings, fmtFlow } from './settings.js?v=3';
 import { ebroNow } from './saih-ebro-directo.js';
 
@@ -107,6 +107,9 @@ export function mountFlow(el, d) {
   };
   // El rango es de la estación principal (la primera con datos abiertos): no sirve para las demás.
   const mainKey = opts.find((o) => (o.api || o.history) && !o.reference)?.key;
+  // Sin la fila de arriba (rangeInBlock), el rango no puede faltar: si no lo lleva el gráfico, va escrito.
+  const main = rangeInBlock(d.flow) ? rangesOf(d.flow)[0] : null;
+  const show = (html) => { body.innerHTML = html + (main && !html.includes('class="tag') ? `<p class="fl-note">Rango recomendado (${esc(main.src)}): ${esc(rangeText(main))}.</p>` : ''); };
   const referenceNote = o => o.direct ? `<p class="fl-msg">${esc(o.note || '')}</p>` : o.reference ? `<p class="fl-msg"><b>Medidor orientativo: ${o.unconfirmed ? 'sin confirmar para este tramo' : 'no mide el tramo'}.</b> ${esc(o.note || '')} No usar esta lectura para aplicar los rangos de navegación del tramo.</p>` : '';
 
   el.classList.add('fl');
@@ -151,8 +154,8 @@ export function mountFlow(el, d) {
   }
 
   function linkOnly(o) {
-    body.innerHTML = `<p class="fl-msg">Esta fuente no ofrece datos abiertos que la guía pueda leer: consulta el valor actual en su web.</p>
-      <p><a class="btn" href="${esc(o.url)}" target="_blank" rel="noopener">Abrir ${esc(o.label.replace(/ \(solo enlace\)$/, ''))} ↗</a></p>`;
+    show(`<p class="fl-msg">Esta fuente no ofrece datos abiertos que la guía pueda leer: consulta el valor actual en su web.</p>
+      <p><a class="btn" href="${esc(o.url)}" target="_blank" rel="noopener">Abrir ${esc(o.label.replace(/ \(solo enlace\)$/, ''))} ↗</a></p>`);
   }
 
   /** Rangos que valen para esta estación, y el elegido en «Rango según» (o el primero) para una magnitud. */
@@ -182,7 +185,7 @@ export function mountFlow(el, d) {
     if (st.opt !== o) return;
     if (!x?.daily || !x.series?.length) { // estación sin histórico guardado
       cache.delete(k);
-      if (now) body.innerHTML = nowHtml(now, now.last.q != null ? 'q' : 'h') + `<p class="fl-foot">Fuente: <a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.label)} ↗</a>. <span>Datos provisionales, sin validar.</span></p>`;
+      if (now) show(nowHtml(now, now.last.q != null ? 'q' : 'h') + `<p class="fl-foot">Fuente: <a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.label)} ↗</a>. <span>Datos provisionales, sin validar.</span></p>`);
       else linkOnly(o);
       return;
     }
@@ -193,7 +196,7 @@ export function mountFlow(el, d) {
     W = Math.max(300, Math.round(body.clientWidth || 600)); H = W > 900 ? 240 : W > 600 ? 200 : 170;
     const until = `<span>Histórico hasta el ${esc(fmtDate(Math.max(x.daily.until, x.series.at(-1)[0])))}.</span>`;
     const value = now && nowHtml(now, on);
-    body.innerHTML = `${value ? `${value}<p class="fl-note">${until}</p>` : `<p class="fl-msg"><b>Sin caudal en directo.</b> ${until} <a href="${esc(o.url)}" target="_blank" rel="noopener">Ver el valor de ahora ↗</a></p>`}
+    show(`${value ? `${value}<p class="fl-note">${until}</p>` : `<p class="fl-msg"><b>Sin caudal en directo.</b> ${until} <a href="${esc(o.url)}" target="_blank" rel="noopener">Ver el valor de ahora ↗</a></p>`}
       <div class="fl-tools">
         <div class="fl-seg" role="group" aria-label="Periodo">${RANGES.filter(([n]) => n === 'all' || n >= 365).map(([n, t]) => `<button type="button" data-days="${n}" aria-pressed="${n === days}">${t}</button>`).join('')}</div>
         ${hasQ && hasH ? `<div class="fl-seg" role="group" aria-label="Magnitud"><button type="button" data-on="q" aria-pressed="${on === 'q'}">Caudal</button><button type="button" data-on="h" aria-pressed="${on === 'h'}">Nivel</button></div>` : ''}
@@ -201,7 +204,7 @@ export function mountFlow(el, d) {
       ${chart(x.series, on, range, days, x.stats?.[on], Math.max(3, (x.step || 1) * 2.2) * DAYMS)}
       ${statsHtml(x.stats?.[on], on, x)}
       ${x.step > 1 ? `<p class="fl-note">Para que se lea bien, el gráfico muestra la media de cada ${x.step >= 28 ? 'mes' : 'semana'}; las estadísticas se calculan con los datos diarios.</p>` : ''}
-      <p class="fl-foot">Fuente: <a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(x.station?.name || o.label)} ↗</a> · <span>${esc(x.source?.credit || '')}</span>. <span>Datos provisionales, sin validar.</span></p>`;
+      <p class="fl-foot">Fuente: <a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(x.station?.name || o.label)} ↗</a> · <span>${esc(x.source?.credit || '')}</span>. <span>Datos provisionales, sin validar.</span></p>`);
     body.querySelectorAll('[data-days]').forEach((b) => b.addEventListener('click', () => { st.days = b.dataset.days === 'all' ? 'all' : Number(b.dataset.days); load(); }));
     body.querySelectorAll('[data-on]').forEach((b) => b.addEventListener('click', () => { st.on = b.dataset.on; load(); }));
     bindChart(body.querySelector('.fl-chart'), x.series, on, x.step || 1);
@@ -213,7 +216,7 @@ export function mountFlow(el, d) {
     const pageUrl = x.station?.url || o.url;
     const srcLink = `<a href="${esc(pageUrl)}" target="_blank" rel="noopener">${esc(x.station?.name || o.label)} ↗</a>`;
     if (!x.last) {
-      body.innerHTML = referenceNote(o) + `<p class="fl-msg">Ahora mismo no hay datos de esta estación${x.error ? ` <small>(${esc(x.error)})</small>` : ''}.</p><p class="fl-foot">Fuente: ${srcLink}</p>`;
+      show(referenceNote(o) + `<p class="fl-msg">Ahora mismo no hay datos de esta estación${x.error ? ` <small>(${esc(x.error)})</small>` : ''}.</p><p class="fl-foot">Fuente: ${srcLink}</p>`);
       return;
     }
     const L = x.last;
@@ -228,7 +231,7 @@ export function mountFlow(el, d) {
     const trText = !tr ? '' : tr.dir === 'flat' ? `estable en las últimas ${nf(tr.hours, 0)} h`
       : `${tr.dir === 'up' ? 'subiendo' : 'bajando'} ${tr.on === 'q' ? (tr.pct != null ? `${tr.pct > 0 ? '+' : ''}${tr.pct} %` : fmtQ(Math.abs(tr.delta))) : `${tr.delta > 0 ? '+' : '−'}${cfs() ? nf(Math.abs(tr.delta) * 3.28084, 2) + ' ft' : Math.round(Math.abs(tr.delta) * 100) + ' cm'}`} en ${nf(tr.hours, 0)} h`;
     const stt = range && status(main, range, rangesHere(o).filter((r) => r.on === st.on));
-    body.innerHTML = referenceNote(o) + `
+    show(referenceNote(o) + `
       <div class="fl-now">
         <div class="fl-val"><strong>${st.on === 'q' ? fmtQ(L.q) : fmtH(L.h)}</strong>${arrow ? `<span class="fl-arrow ${esc(tr.dir)}" title="${esc(trText)}">${arrow}</span>` : ''}
           <small>${st.on === 'q' ? 'caudal' : 'nivel'}${other.v != null ? ` · ${other.n} ${other.f(other.v)}${other.t && Math.abs(other.t - tMain) > 20 * 60e3 ? ` (${clock(other.t)})` : ''}` : ''}</small></div>
@@ -248,7 +251,7 @@ export function mountFlow(el, d) {
         : x.since && (st.days === 'all' || Date.now() - x.since < st.days * DAYMS * 0.9) ? `<p class="fl-note">Histórico disponible desde el ${esc(new Date(x.since).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }))}: la guía va guardando las lecturas (las de cada 30 min durante 400 días y, después, el resumen de cada día).</p>` : ''}
       ${x.step && x.step > 1 ? `<p class="fl-note">Para que se lea bien, el gráfico muestra la media de cada ${x.step >= 28 ? 'mes' : 'semana'}; las estadísticas se calculan con los datos diarios.</p>` : ''}
       <p class="fl-foot">Fuente: ${srcLink} · Datos de ${x.source?.home ? `<a href="${esc(x.source.home)}" target="_blank" rel="noopener">${esc(x.source.credit)}</a>` : esc(x.source?.credit || '')}${x.source?.license ? ` <span class="fl-lic">(${x.source.licenseUrl ? `<a href="${esc(x.source.licenseUrl)}" target="_blank" rel="noopener license">${esc(x.source.license)}</a>` : esc(x.source.license)})</span>${x.source.changes ? `. <span>${esc(x.source.changes.replace(/\.$/, ''))}</span>` : ''}` : ''}.
-        Valores en tiempo real sin validar: compruébalos en la fuente oficial antes de embarcar.</p>`;
+        Valores en tiempo real sin validar: compruébalos en la fuente oficial antes de embarcar.</p>`);
     body.querySelectorAll('[data-days]').forEach((b) => b.addEventListener('click', () => { st.days = b.dataset.days === 'all' ? 'all' : Number(b.dataset.days); load(); }));
     body.querySelectorAll('[data-on]').forEach((b) => b.addEventListener('click', () => { st.on = b.dataset.on; render(o, x); }));
     bindChart(body.querySelector('.fl-chart'), x.series, st.on, x.step);

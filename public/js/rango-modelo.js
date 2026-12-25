@@ -78,3 +78,8 @@ export function viewBy(x, pick) {
 }
 /** Rango de la ficha según lo elegido, o undefined si ninguno es de esa fuente. */
 export const pickRange = (ranges, pick) => (pick === 'mix' ? combine(ranges) || undefined : ranges.find((r) => fits(r.src, pick)));
+/**
+ * ¿Enseña ya el rango el bloque «Caudal» en vivo (flow-live.js)? Entonces la fila «Mín. · Óptimo · Máx.» no se pone: repetía el rango con
+ * el valor medio de RiverMap en lugar de la zona ideal. Hace falta un medidor del tramo que se pueda leer y un rango normalizado.
+ */
+export const rangeInBlock = (f) => !!f?.ranges?.length && !!f.stations?.some((s) => !s.reference && (s.api || (s.src === 'saih-ebro' && s.id)));

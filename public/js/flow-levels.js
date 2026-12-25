@@ -2,8 +2,8 @@
 // Los datos salen de /api/flow/levels: mismas estaciones, rangos y criterio que el estado de cada ficha.
 import { esc } from './data.js';
 import { fmtFlow, getSettings } from './settings.js?v=3';
-import { SOURCES, viewBy } from './rango-modelo.js?v=1';
-import { pickFor } from './rango-segun.js?v=1';
+import { SOURCES, viewBy } from './rango-modelo.js?v=2';
+import { pickFor } from './rango-segun.js?v=2';
 
 /** Niveles, de menos a más agua. Mismos colores que la ficha (css/flow.css); en gris (como RiverMap), con lectura pero sin agua suficiente; en azul apagado, con lectura pero sin rango; en negro, sin nivel conocido ahora. */
 export const FLOW_LEVELS = [
