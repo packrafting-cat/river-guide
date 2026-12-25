@@ -3,3 +3,4 @@ node_modules/
 *.local.csv
 service-account*.json
 .wrangler/
+__pycache__/

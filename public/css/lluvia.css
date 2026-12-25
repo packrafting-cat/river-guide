@@ -1,0 +1,27 @@
+/* Capa de lluvia del mapa (js/lluvia.js): botón de la nube al lado del buscador y tira con el periodo y la escala. */
+.rain-btn { position: fixed; z-index: 1001; top: calc(var(--top) + 12px); left: 440px; width: 50px; height: 50px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--deep); box-shadow: var(--shadow); cursor: pointer; }
+.rain-btn svg { width: 28px; height: 28px; fill: currentColor; } .rain-btn .drops { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.rain-btn[aria-expanded=true] { background: var(--accent-btn); color: #fff; }
+.rain-btn:focus-visible, .rain-bar button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.rain-bar { position: fixed; z-index: 1000; top: calc(var(--top) + 12px); left: 502px; box-sizing: border-box; width: max-content; max-width: min(460px, calc(100vw - 514px)); padding: 10px 12px; border-radius: var(--radius); background: #fff; color: var(--ink); box-shadow: var(--shadow); font-size: 13px; }
+.rain-bar[hidden] { display: none; }
+.rain-pick { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.rain-g { display: flex; align-items: center; gap: 4px; } .rain-g > span { margin-right: 4px; font-weight: 600; color: var(--muted); }
+.rain-g button { min-height: 36px; padding: 0 11px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.rain-g button[aria-pressed=true] { background: var(--deep); border-color: var(--deep); color: #fff; }
+.rain-scale { display: flex; align-items: flex-end; margin-top: 10px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.rain-scale span { flex: 1; min-width: 26px; } .rain-scale i { display: block; height: 10px; margin-bottom: 3px; } .rain-scale span:first-child i { border-radius: 5px 0 0 5px; } .rain-scale span:nth-last-child(2) i { border-radius: 0 5px 5px 0; }
+.rain-scale em { margin-left: 6px; font-style: normal; color: var(--muted); }
+.rain-when { margin: 8px 0 0; line-height: 1.4; color: var(--muted); } .rain-when b { font-weight: 600; color: var(--ink); } .rain-when:only-child { margin: 0; }
+.rain-gap { white-space: nowrap; } .rain-gap i { display: inline-block; width: 12px; height: 12px; margin-right: 4px; border-radius: 3px; background: rgba(90, 100, 106, .35); vertical-align: -1px; }
+@media (max-width: 960px) {
+  .rain-bar { top: calc(var(--top) + 70px); left: 12px; right: 12px; width: auto; max-width: 480px; }
+}
+@media (max-width: 520px) {
+  .page-map .searchbox { width: calc(100vw - 82px); } .rain-btn { left: auto; right: 12px; }
+  .rain-g button { min-height: 40px; } .rain-g { flex: 1 1 100%; } .rain-g > span { width: 62px; }
+  body.rain-on .leaflet-top.leaflet-right { top: 262px; }
+  body.detail-open .rain-bar { display: none; }
+}
+[data-theme=dark] .rain-btn:not([aria-expanded=true]), [data-theme=dark] .rain-bar { background: #172a35; color: var(--ink); }
+[data-theme=dark] .rain-g button { background: #0f1c24; border-color: #3a5361; } [data-theme=dark] .rain-g button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #04201e; }

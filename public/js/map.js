@@ -13,6 +13,7 @@ import { DEFAULTS, layersReset, getSettings, setSettings, fmtDist } from './sett
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
 import { hit } from './hit.js?v=2';
 import { abreCapa, cierraCapa } from './atras.js';
+import { initRain } from './lluvia.js';
 import { engagementHtml } from './engagement.js?v=1';
 import { basinHtml } from './basins.js?v=3';
 import { riverMapMarker, searchKey } from './rivermap-layer.js?v=6';
@@ -100,6 +101,7 @@ map.on('locationfound', (e) => L.circleMarker(e.latlng, { radius: 7, color: '#ff
 // Lienzo (canvas) único para los puntos y los trazados: con miles de elementos SVG o HTML, cada zoom y cada
 // desplazamiento se nota. Tiene que ser uno solo: dos lienzos superpuestos se taparían los clics.
 map.createPane('lienzo').style.zIndex = 390;
+initRain(L, map);
 const CANVAS = { pane: 'lienzo', renderer: L.canvas({ pane: 'lienzo', padding: 0.1, tolerance: matchMedia('(pointer: coarse)').matches ? 10 : 3 }) };
 /** Línea que solo se proyecta cuando está a la vista: Leaflet recalcula todas en cada zoom, y son más de 2.000. */
 let view = null;
