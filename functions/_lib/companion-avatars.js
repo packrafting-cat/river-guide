@@ -53,7 +53,9 @@ export async function fetchSource(value) {
   let u;
   try { u = new URL(value); } catch { return { error: 'Enlace no válido.', status: 400 }; }
   if (u.protocol !== 'https:' || u.port || u.username || u.password || !SOURCES.test(u.hostname)) return { error: 'Esa web no está permitida.', status: 400 };
-  const href = u.hostname === 'lh3.googleusercontent.com' ? `${u.href.replace(/=[^/=]*$/, '')}=w1600-h1600` : u.href;
+  // Se recorta sobre la foto original: con una copia pequeña, un recorte con zoom queda borroso. Las del blog llegan
+  // ampliadas («;resize(1400,_).jpg»); sin eso se ve su tamaño real y el recortador avisa si falta resolución.
+  const href = u.hostname === 'lh3.googleusercontent.com' ? `${u.href.replace(/=[^/=]*$/, '')}=w4096-h4096` : u.href.replace(/;resize\([^)]*\)\.\w+/, '');
   let r;
   try { r = await fetch(href, { redirect: 'manual' }); } catch { return { error: 'No se ha podido abrir la foto.', status: 502 }; }
   const type = (r.headers.get('content-type') || '').split(';')[0];
