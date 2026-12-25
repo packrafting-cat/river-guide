@@ -15,7 +15,7 @@ export function normalizePhoto(photo) {
   if (!photo || typeof photo !== 'object') return null;
   const url = ownAvatar(photo.url) ? photo.url : photoURL(photo.url);
   if (!url) return null;
-  const original = photoURL(photo.original), crop = cropOf(photo.crop);
+  const original = ownAvatar(photo.original) ? photo.original : photoURL(photo.original), crop = cropOf(photo.crop);
   return { url, source: photoURL(photo.source), title: String(photo.title || '').slice(0,200), credit: String(photo.credit || '').slice(0,200), ...(original && crop ? { original, crop } : {}) };
 }
 export function normalizePhotoSelection(body) {

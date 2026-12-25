@@ -94,3 +94,16 @@ test('las candidatas y el avatar se guardan por separado, sin pisarse', async ()
   const s = await save({ avatar: null });
   assert.equal(s.avatar, null); assert.equal(s.gallery.length, 1); assert.deepEqual(s.candidates, []);
 });
+test('foto subida: la entera es privada, se conserva para reencuadrar y se borra al cambiar de avatar', async () => {
+  const { env, go, put, see } = await setup(), up = async (q, n, size = 400) => { const b = new Uint8Array(size).fill(n); b.set([0xff, 0xd8, 0xff]); return go(`avatar/ana${q}`, { method: 'POST', body: b }); };
+  // El ayudante «go» quita la consulta de la ruta, pero la petición la lleva.
+  const original = (await (await up('?entera=1', 7, 900e3)).json()).url, url = (await (await up('', 8)).json()).url;
+  assert.equal((await up('', 9, 900e3)).status, 413, 'el recorte sigue con su tope');
+  const r = await (await go('photos', { method: 'PUT', body: JSON.stringify({ id: 'ana', selection: { avatar: { url, original, crop: { x: 0, y: 0.5, z: 2 } } } }) })).json();
+  assert.equal(r.selection.avatar.original, original);
+  assert.deepEqual([await see(url), await see(original), await see(original, true)], [200, 404, 200]);
+  assert.ok(!JSON.stringify(await (await go('public-photos', { admin: false })).json()).includes(original));
+  await put('ana', 1);
+  assert.equal(await see(original, true), 404);
+  assert.equal(env.DB.sql.prepare('SELECT count(*) n FROM companion_avatars').get().n, 1);
+});
