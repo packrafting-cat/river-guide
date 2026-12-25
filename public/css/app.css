@@ -134,12 +134,8 @@ a { color: var(--accent-ink); }
 .page-map #map { position: fixed; inset: var(--top) 0 0 0; background: #dfe7ea; }
 .leaflet-container { font: inherit; }
 .leaflet-top.leaflet-right { top: 0; }
-/* Móvil: el buscador ocupa todo el ancho y tapaba el selector de capas; lo bajamos debajo del buscador */
-@media (max-width: 520px) {
-  .page-map .leaflet-top.leaflet-right { top: 62px; }
-  .page-map .leaflet-control-layers-toggle { width: 40px; height: 40px; }
-  .page-map .leaflet-control-layers-expanded { max-height: calc(100dvh - var(--top) - 140px); overflow-y: auto; }
-}
+/* Móvil: el buscador ocupa todo el ancho; lo que haya arriba a la derecha va debajo */
+@media (max-width: 520px) { .page-map .leaflet-top.leaflet-right { top: 62px; } }
 .rg-cluster {
   display: grid; place-items: center; border-radius: 50%;
   background: rgba(11, 34, 48, .88); color: #fff; font-weight: 700; font-size: 13px;
@@ -151,7 +147,7 @@ a { color: var(--accent-ink); }
 /* ---------- buscador ---------- */
 .searchbox {
   position: fixed; z-index: 1001; top: calc(var(--top) + 12px); left: 12px;
-  width: min(420px, calc(100vw - 24px));
+  width: min(460px, calc(100vw - 24px));
   display: flex; align-items: center; gap: 8px;
   background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 6px 6px 6px 12px;
 }
@@ -161,6 +157,7 @@ a { color: var(--accent-ink); }
   display: flex; align-items: center; gap: 6px; border: 0; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600;
   background: var(--deep); color: #fff; border-radius: 9px; padding: 8px 12px; position: relative;
 }
+.btn-filters .ico { color: #fff; } .btn-filters[aria-expanded=true] { background: var(--accent-btn); }
 .btn-filters b { background: var(--warm); border-radius: 10px; font-size: 11px; padding: 1px 6px; }
 .results {
   position: absolute; top: calc(100% + 6px); left: 0; right: 0; margin: 0; padding: 6px; list-style: none;
@@ -179,7 +176,44 @@ a { color: var(--accent-ink); }
   display: flex; flex-direction: column; overflow: hidden;
 }
 .drawer[hidden] { display: none; }
-.drawer-left { left: 12px; width: 320px; top: calc(var(--top) + 70px); }
+.drawer-left { left: 12px; width: 360px; top: calc(var(--top) + 70px); }
+/* Panel del mapa: pestañas Filtros y Capas */
+.pn { flex: 1; min-height: 0; display: flex; flex-direction: column; } .pn[hidden] { display: none; }
+.pn .drawer-body { padding: 16px; }
+.drawer-head.pn-head { padding: 4px 8px 0 4px; border-bottom: 1px solid var(--line); flex: none; }
+.pn-head .close { width: 44px; height: 44px; }
+.pn-tabs { display: flex; gap: 4px; }
+.pn-tabs button { min-height: 48px; padding: 0 12px; border: 0; border-bottom: 3px solid transparent; background: none; font: inherit; font-size: 15px; font-weight: 500; color: var(--muted); cursor: pointer; }
+.pn-tabs [aria-selected=true] { border-color: var(--accent-ink); color: var(--ink); font-weight: 700; }
+.pn-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 6px; }
+.pn-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+.pn-more summary { min-height: 44px; display: flex; align-items: center; color: var(--accent-ink); font-weight: 600; cursor: pointer; }
+.pn-more summary::after { content: '▾'; margin-left: 6px; } .pn-more[open] summary::after { content: '▴'; }
+.pn-more .check { min-height: 40px; margin: 0; } .pn-more .check input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--accent-ink); }
+[data-theme=dark] .rg-base-opt select { background: #0f1c24; color: var(--ink); border-color: #3a5361; }
+/* El selector de capas de Leaflet, dentro del panel */
+#capas-mapa .leaflet-control-layers { float: none; margin: 0; padding: 0; border: 0; box-shadow: none; background: none; color: inherit; font-size: 14px; clear: both; }
+#capas-mapa .leaflet-control-layers-expanded { padding: 0; } #capas-mapa .leaflet-control-layers-toggle, #capas-mapa .leaflet-control-layers-separator { display: none; }
+#capas-mapa .leaflet-control-layers-list { display: block; height: auto !important; overflow: visible; }
+#capas-mapa .leaflet-control-layers-base { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+#capas-mapa .leaflet-control-layers-base label { position: relative; margin: 0; font-size: 12px; line-height: 1.25; text-align: center; cursor: pointer; }
+#capas-mapa .leaflet-control-layers-base label::before { content: ''; display: block; height: 48px; margin-bottom: 6px; border-radius: 8px; background: #dfe7ea center / 160px; box-shadow: 0 0 0 1px rgba(11, 34, 48, .25); }
+#capas-mapa .leaflet-control-layers-base label:nth-child(1)::before { background-image: var(--fondo1); } #capas-mapa .leaflet-control-layers-base label:nth-child(2)::before { background-image: var(--fondo2); }
+#capas-mapa .leaflet-control-layers-base label:nth-child(3)::before { background-image: var(--fondo3); } #capas-mapa .leaflet-control-layers-base label:nth-child(4)::before { background-image: var(--fondo4); }
+#capas-mapa .leaflet-control-layers-base input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+#capas-mapa .leaflet-control-layers-base label:has(:checked) { font-weight: 700; } #capas-mapa .leaflet-control-layers-base label:has(:checked)::before { box-shadow: 0 0 0 3px var(--accent-ink); }
+#capas-mapa .leaflet-control-layers-base label:has(:focus-visible)::before { outline: 2px solid var(--accent); outline-offset: 4px; }
+#capas-mapa .leaflet-control-layers-overlays { margin-top: 8px; }
+#capas-mapa :is(.leaflet-control-layers-overlays, .rg-cluster-opt) label { display: flex; align-items: center; min-height: 40px; margin: 0; cursor: pointer; }
+#capas-mapa .leaflet-control-layers-overlays label > span { display: flex; align-items: center; gap: 12px; } #capas-mapa .rg-cluster-opt label { gap: 12px; }
+#capas-mapa :is(.leaflet-control-layers-overlays, .rg-cluster-opt) input { position: static; flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--accent-ink); }
+/* Leyenda entera, bajo las capas */
+.leyenda { margin-top: 16px; padding-bottom: 8px; font-size: 13px; scroll-margin-top: 12px; }
+.leyenda h3 { margin: 0; font-size: 13px; font-weight: 600; color: var(--muted); } .leyenda .flow-help + h3 { margin-top: 24px; }
+.ly-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ly-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin-top: 12px; } .ly-grid > span { display: flex; align-items: center; gap: 8px; }
+.leyenda .ly-grid i { flex: none; box-sizing: border-box; width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.2); }
+.leyenda .ly-grid i.nr-ring { background: #fff; border: 2.5px solid #2f6fae; box-shadow: none; } .leyenda .flow-help { font-size: 13px; margin-top: 12px; }
 .drawer-right { right: 12px; width: 400px; overflow-y: auto; display: block; }
 .drawer-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 6px; }
 .drawer-head h2 { margin: 0; font-size: 17px; }
@@ -301,26 +335,27 @@ a { color: var(--accent-ink); }
 body.detail-open .leaflet-right { right: 412px; }
 
 /* ---------- leyenda ---------- */
+/* Línea corta sobre el mapa, solo en el ordenador; la leyenda entera está en la pestaña «Capas» del panel. */
 .legend {
-  position: fixed; z-index: 999; left: 12px; bottom: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; max-width: calc(100vw - 24px); /* cada fila mide lo que su texto */
+  position: fixed; z-index: 999; left: 12px; bottom: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; max-width: calc(100vw - 24px);
   background: rgba(255,255,255,.94); border-radius: 10px; box-shadow: var(--shadow); padding: 7px 11px; font-size: 12px; font-weight: 600;
 }
 .legend span { display: inline-flex; align-items: center; gap: 5px; }
-.legend .legend-grades { display: flex; flex-wrap: wrap; gap: 7px 10px; }
 .legend i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+.legend .btn-link { font-size: 12px; }
+body.panel-open .legend { display: none; } /* los colores ya están en el panel */
 
 /* ---------- móvil ---------- */
 @media (max-width: 720px) {
   .hide-sm:not(.nav-pc), .brand-text { display: none; }
   .mainnav a { padding: 7px 8px; font-size: 13px; }
   .btn-filters span { display: none; }
-  .drawer-left { left: 8px; right: 8px; width: auto; bottom: 8px; }
+  .btn-filters { min-width: 44px; min-height: 44px; justify-content: center; }
+  .drawer-left { left: 0; right: 0; bottom: 0; top: auto; width: auto; height: min(62dvh, 600px); border-radius: 16px 16px 0 0; }
   .drawer-right { left: 0; right: 0; bottom: 0; top: auto; width: auto; max-height: 55vh; border-radius: 16px 16px 0 0; }
   #detail-body > .loading { min-height: 55vh; margin: 0; } /* la ficha sale ya con su alto y no crece al llegar los datos */
   body.detail-open .leaflet-right { right: 0; }
-  body.detail-open .legend { display: none; }
-  .legend { bottom: 8px; left: 8px; max-width: calc(100vw - 16px); font-size: 11px; }
-  .leaflet-bottom.leaflet-right { margin-bottom: 40px; }
+  .legend { display: none; }
 }
 
 /* Paso de la ficha del mapa a la página completa del tramo */
@@ -481,7 +516,7 @@ body.detail-open .leaflet-right { right: 412px; }
 [data-theme=dark] input, [data-theme=dark] select, [data-theme=dark] textarea { background: #0f1c24; color: var(--ink); border-color: var(--line); }
 :root[data-theme=dark] :is(.searchbox, .legend) { background: #172a35; color: var(--ink); border-color: var(--line); }
 :root[data-theme=dark] .searchbox input { background: transparent; }
-:root[data-theme=dark] :is(.leaflet-bar a, .leaflet-control-layers) { background-color: #fff; color: #0f1f2a; }
+:root[data-theme=dark] :is(.leaflet-bar a) { background-color: #fff; color: #0f1f2a; }
 :root[data-theme=dark] .locate-btn svg { fill: #0f1f2a; }
 :root[data-theme=dark] .chip i { box-shadow: 0 0 0 1px #9db0bb; }
 :root[data-theme=dark] .chip { background: #0f1c24; color: var(--ink); border-color: #3a5361; }
@@ -810,7 +845,6 @@ a.cm-btn { text-decoration: none; }
 .rg-cluster-opt label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
 
 /* 🧭 Tramos de guía aún no realizados y ↔ variantes */
-.legend i.nr-ring { background: #fff; border: 2.5px solid #2f6fae; box-shadow: none; }
 .warn.nr-warn { background: #eef4fb; color: #1d4e7a; border-left: 4px solid #2f6fae; }
 .variants-note { font-size: 13px; background: #fbf8fd; border-left: 4px solid #7b3fa0; padding: 7px 10px; border-radius: 8px; color: #4a2163; }
 
@@ -871,8 +905,7 @@ a.cm-btn { text-decoration: none; }
 /* Tramos importados de RiverMap: punto pequeño del color de la dificultad, con borde oscuro (los nuestros son mayores y con borde blanco) */
 .rm-ico { width: 14px; height: 14px; vertical-align: -2px; border-radius: 3px; }
 .rm-pin { width: 100%; height: 100%; display: grid; place-items: center; }
-.rm-pin i, .legend i.rm-dot { width: 11px; height: 11px; box-sizing: border-box; border: 1.5px solid #12303d; border-radius: 50%; }
-.legend i.rm-dot { background: #b0bec5; box-shadow: none; }
+.rm-pin i { width: 11px; height: 11px; box-sizing: border-box; border: 1.5px solid #12303d; border-radius: 50%; }
 .rm-pin.ban::after { content: '⛔'; position: absolute; left: calc(50% + 2px); top: calc(50% - 11px); font-size: 9px; line-height: 1; }
 .rm-pop { font-size: 13.5px; line-height: 1.45; }
 :is(.rm-pop, .rm-note) .rm-tag { display: inline-flex; gap: 5px; align-items: center; background: #e6f1f5; color: #12303d; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
@@ -892,7 +925,6 @@ a.cm-btn { text-decoration: none; }
 .cm-fix select { width: 100%; font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: #16232b; }
 [data-theme=dark] .cm-fix select { background: #0f1c24; color: var(--ink); }
 [data-theme=dark] .cm-btn[data-danger] { background: #3d2a10; border-color: #d98a1f; color: #ffd9a3; }
-@media (max-width: 720px) { .legend .legend-rm { display: none; } }
 .rm-note { margin: 8px 0; font-size: 14px; } .rm-note .rm-tag { text-decoration: none; margin: 0 4px 0 0; }
 
 /* Insignias */

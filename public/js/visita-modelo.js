@@ -2,15 +2,15 @@
 
 /**
  * page: apartado al que se entra · show: lo que queda a la vista (varios selectores = lo que ocupan juntos) · open: lo que se
- * abre mientras dura el paso (filtros, capas, ficha, menu, web, cuenta) · top: hasta dónde se baja la página · name: su enlace en el menú
+ * abre mientras dura el paso (filtros, capas, leyenda, ficha, menu, web, cuenta) · top: hasta dónde se baja la página · name: su enlace en el menú
  * out: botón que abre otra web en otra pestaña · party: el final, con la escena animada y cómo apoyar la guía; no señala nada.
  */
 export const STEPS = [
   { page: '/', show: ['#map'], title: 'El mapa', text: 'Cada línea o punto es un tramo de río. Acércate y toca uno para abrir su ficha.' },
-  { page: '/', show: ['#legend'], title: 'La leyenda', text: 'Explica los colores. En la capa de caudal, cómo está el río ahora: verde es su nivel ideal y rojo, pasado. En las demás, la dificultad.' },
+  { page: '/', show: ['#leyenda'], open: 'leyenda', title: 'La leyenda', text: 'Explica los colores. En la capa de caudal, cómo está el río ahora: verde es su nivel ideal y rojo, pasado. En las demás, la dificultad.' },
   { page: '/', show: ['.searchbox'], title: 'El buscador', text: 'Escribe un río, un tramo o una región y elige un resultado para ir directo.' },
   { page: '/', show: ['#filters'], open: 'filtros', title: 'Los filtros', text: 'Acota por país, región, cuenca, dificultad o tipo. Con «Caudal ahora» ves solo los ríos que están como los buscas.' },
-  { page: '/', show: ['.leaflet-control-layers'], open: 'capas', title: 'Las capas', text: 'Cambia el mapa de fondo y elige qué se dibuja encima: el caudal actual, los trazados, los puntos de inicio…' },
+  { page: '/', show: ['#filters'], open: 'capas', title: 'Las capas', text: 'Cambia el mapa de fondo y elige qué se dibuja encima: el caudal actual, los trazados, los puntos de inicio…' },
   { page: '/', show: ['#detail'], open: 'ficha', title: 'La ficha de un tramo', text: 'Lo que necesitas antes de bajar: caudal, dificultad, peligros y cómo llegar. También puedes guardar el río, seguirlo o avisar de un peligro.' },
   { page: '/', show: ['#mainnav'], open: 'menu', title: 'El menú', text: 'Desde aquí llegas a los demás apartados. Vamos a entrar en cada uno.' },
   { page: '/guia/', name: 1, top: '#regiones', title: 'Guía y regiones', text: 'La portada de la guía. Explora los ríos por países y regiones, mira los mejor valorados y encuentra recursos para preparar el descenso.' },

@@ -8,7 +8,7 @@ import { hazardBox, hazardInfo } from './peligros.js?v=1';
 import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge, riverMapNote } from './tramo-info.js?v=23';
 import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=23';
 import { noteText, starButton } from './nota-caudal.js?v=1';
-import { MORE, baseLayer, mainLayers, mapName } from './fondos.js';
+import { MAIN, MORE, baseLayer, mainLayers, mapName, tileUrl } from './fondos.js';
 import { DEFAULTS, layersReset, getSettings, setSettings, fmtDist } from './settings.js?v=3';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
 import { hit } from './hit.js?v=2';
@@ -464,11 +464,11 @@ map.on('overlayadd overlayremove', async (e) => {
   }
 });
 const layersControl = L.control.layers(mains.named,
-  { 'Puntos de inicio': pointsLayer, 'Trazados (GPS o cauce)': tracksLayer, 'Caudal actual en el cauce': flowLayer, '<span title="En las rutas circulares, el trazado muestra solo el tramo por el río. Activa esta capa para ver también la aproximación y la vuelta fuera del agua (a pie, en bici…).">↻ Vueltas de las rutas circulares</span>': returnsLayer, 'Guías externas: Sierra Ríos (México)': guidesLayer, 'Estaciones: Mayan Whitewater': stationsLayer }, { position: 'topright' });
-// La lista del desplegable de fondos se abre fuera del panel: mientras tiene el foco, el panel no se cierra solo.
-const collapseLayers = layersControl.collapse;
-layersControl.collapse = function collapse() { return document.activeElement?.id === 'rg-base' ? this : collapseLayers.call(this); };
+  { 'Puntos de inicio': pointsLayer, 'Trazados (GPS o cauce)': tracksLayer, 'Caudal actual en el cauce': flowLayer, '<span title="En las rutas circulares, el trazado muestra solo el tramo por el río. Activa esta capa para ver también la aproximación y la vuelta fuera del agua (a pie, en bici…).">↻ Vueltas de las rutas circulares</span>': returnsLayer, 'Guías externas: Sierra Ríos (México)': guidesLayer, 'Estaciones: Mayan Whitewater': stationsLayer }, { collapsed: false });
+// El selector de capas de Leaflet, siempre desplegado, vive en la pestaña «Capas» del panel. Los cuatro fondos enseñan una muestra.
 layersControl.addTo(map);
+$('#capas-mapa').append(layersControl.getContainer());
+MAIN.forEach((id, i) => layersControl.getContainer().style.setProperty(`--fondo${i + 1}`, `url("${tileUrl(id, 11, 1031, 756)}")`));
 // Más fondos (desplegable) e intensidad del fondo, bajo los cuatro principales. Las dos cosas se recuerdan en este navegador.
 {
   const box = L.DomUtil.create('div', 'rg-base-opt');
@@ -635,9 +635,6 @@ function buildChips() {
     `<button type="button" class="chip" data-kind="${k}" aria-pressed="${state.kinds.has(k)}">${l}</button>`).join('');
   $('#f-flow').innerHTML = FLOW_LEVELS.map((l) =>
     `<button type="button" class="chip" data-flow="${l.id}" title="${l.title}" aria-pressed="${state.flow.has(l.id)}"><i style="background:${l.color}"></i>${l.label}</button>`).join('');
-  // Qué significan los que no dicen si hay poca o mucha agua (en el móvil no se ve el «title» de los botones).
-  $('#f-flow-help').innerHTML = FLOW_LEVELS.slice(5).map((l) =>
-    `<li><i class="flow-dot" style="background:${l.color}"></i><span><b>${l.label}</b>: <span>${l.title}</span></span></li>`).join('');
   buildLegend();
 }
 /** Alto que ocupa la leyenda: los mensajes flotantes y su botón van justo encima (css/mensajes.css), tenga las filas que tenga. */
@@ -656,17 +653,25 @@ document.addEventListener('rg:rango', () => {
   if (!flowReady()) return;
   const open = $('#nota-caudal-mapa')?.hidden === false, focus = document.activeElement?.id === 'lg-rango';
   buildLegend(); onLevels();
-  if (open) $('#legend .fn-star')?.click();
+  if (open) $('#leyenda .fn-star')?.click();
   if (focus) $('#lg-rango')?.focus({ preventScroll: true });
 });
-/** Leyenda: dificultad y, con la capa de caudal activada, también los niveles de agua. */
+const swatch = (l) => `<span title="${l.title || ''}"><i style="background:${l.color}"></i>${l.label}</span>`;
+/**
+ * Leyenda. Entera, en la pestaña «Capas» (#leyenda); sobre el mapa y solo en el ordenador, una línea corta (#legend):
+ * los niveles de caudal o, sin esa capa, la dificultad.
+ */
 function buildLegend() {
-  const flow = map.hasLayer(flowLayer) ? `<span class="legend-flow"><span class="legend-t"><b>Caudal</b>${starButton}${pickHtml()}</span>${[...FLOW_LEVELS.filter((l) => l.id !== 'stale'), WATER].map((l) => `<span title="${l.title}"><i style="background:${l.color}"></i>${l.label}</span>`).join('')}</span>` : '';
-  $('#legend').innerHTML = flow + '<span class="legend-grades">' + GRADES.map((g) => `<span><i style="background:${g.color}"></i>${g.label}</span>`).join('')
-    + '<span title="Tramo de guía: aún no lo hemos bajado"><i class="nr-ring"></i>No realizado</span>'
-    + '<span class="legend-rm" title="Tramo importado de RiverMap"><i class="rm-dot"></i><img class="rm-ico" src="/img/fuentes/rivermap.png" alt=""> RiverMap</span></span>' + (flow ? `<p class="fn-note" id="nota-caudal-mapa" hidden>${noteText}</p>` : '');
+  const flow = map.hasLayer(flowLayer);
+  $('#legend').innerHTML = (flow ? FLOW_LEVELS.slice(0, 5) : GRADES).map(swatch).join('') + '<button type="button" class="btn-link" id="legend-more">Todos los colores</button>';
+  $('#legend-more').addEventListener('click', () => openPanel('capas', '#leyenda'));
+  // Los que no dicen si hay poca o mucha agua se explican: en el móvil no se ve el «title».
+  $('#leyenda').innerHTML = (flow ? `<div class="ly-head"><h3>Colores del caudal${starButton}</h3>${pickHtml()}</div><p class="fn-note" id="nota-caudal-mapa" hidden>${noteText}</p>
+    <div class="ly-grid">${[...FLOW_LEVELS.slice(0, 5), WATER].map(swatch).join('')}</div>
+    <ul class="flow-help">${FLOW_LEVELS.slice(5).map((l) => `<li><i class="flow-dot" style="background:${l.color}"></i><span><b>${l.label}</b>: <span>${l.title}</span></span></li>`).join('')}</ul>` : '')
+    + `<h3>Colores de la dificultad</h3><div class="ly-grid">${GRADES.map(swatch).join('')}<span title="Tramo de guía: aún no lo hemos bajado"><i class="nr-ring"></i>No realizado</span><span title="Tramo importado de RiverMap"><img class="rm-ico" src="/img/fuentes/rivermap.png" alt=""> RiverMap</span></div>`;
   $('#lg-rango')?.addEventListener('change', (e) => setMain(e.target.value));
-  $('#legend .fn-star')?.addEventListener('click', (e) => {
+  $('#leyenda .fn-star')?.addEventListener('click', (e) => {
     const n = $('#nota-caudal-mapa'); n.hidden = !n.hidden;
     e.currentTarget.setAttribute('aria-expanded', String(!n.hidden));
   });
@@ -683,7 +688,17 @@ async function applyFlowFilter() {
 }
 
 function bindFilters() {
-  $('#btn-filters').addEventListener('click', () => toggleDrawer('filters'));
+  for (const [btn, tab] of [['#btn-filters', 'filtros'], ['#btn-capas', 'capas']]) $(btn).addEventListener('click', () => (!$('#filters').hidden && panelTab === tab ? toggleDrawer('filters', false) : openPanel(tab)));
+  const tabs = [...document.querySelectorAll('.pn-tabs [role=tab]')];
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => openPanel(t.dataset.tab));
+    t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const next = tabs[(i + 1) % tabs.length]; openPanel(next.dataset.tab); next.focus();
+    });
+  });
+  // Un filtro de los plegados que ya viene puesto se tiene que ver.
+  $('#f-more').open = state.blog || state.all || state.pending || state.done;
   document.querySelectorAll('[data-close]').forEach((b) =>
     b.addEventListener('click', () => (b.dataset.close === 'detail' ? closeDetail() : toggleDrawer(b.dataset.close, false))));
 
@@ -740,19 +755,53 @@ function bindFilters() {
   });
 }
 
+let panelTab = 'filtros';
+function showTab(tab) {
+  panelTab = tab;
+  for (const k of ['filtros', 'capas']) {
+    $(`#pn-${k}`).hidden = k !== tab;
+    const t = $(`#tab-${k}`); t.setAttribute('aria-selected', String(k === tab)); t.tabIndex = k === tab ? 0 : -1;
+  }
+}
+/** Panel del mapa: abre la pestaña «filtros» o «capas» y, si se pide, baja hasta un apartado. */
+function openPanel(tab, to) {
+  showTab(tab);
+  toggleDrawer('filters', true);
+  if (to) $(to).scrollIntoView({ block: 'start' });
+}
 function toggleDrawer(id, force) {
   const el = document.getElementById(id);
   const open = force ?? el.hidden;
-  el.hidden = !open;
-  if (id === 'filters') $('#btn-filters').setAttribute('aria-expanded', open);
+  const mark = (yes) => {
+    el.hidden = !yes;
+    if (id !== 'filters') return;
+    document.body.classList.toggle('panel-open', yes);
+    $('#btn-filters').setAttribute('aria-expanded', String(yes && panelTab === 'filtros'));
+    $('#btn-capas').setAttribute('aria-expanded', String(yes && panelTab === 'capas'));
+  };
+  mark(open);
   if (id !== 'filters') return;
   if (!open) cierraCapa('filtros');
   else if (window.innerWidth < 720) {
-    closeDetail();
-    abreCapa('filtros', () => { el.hidden = true; $('#btn-filters').setAttribute('aria-expanded', 'false'); });
+    if (!$('#detail').hidden) closeDetail();
+    abreCapa('filtros', () => mark(false));
     syncUrl();
   }
 }
+
+// La visita virtual enseña el panel sin dejar entrada en el historial y luego lo deja como estaba.
+let panelWas = null; // { hidden, tab }
+document.addEventListener('rg:visita-panel', (e) => {
+  const el = $('#filters');
+  if (e.detail) {
+    panelWas ||= { hidden: el.hidden, tab: panelTab };
+    showTab(e.detail.tab); el.hidden = false; document.body.classList.add('panel-open');
+    const body = $(`#pn-${e.detail.tab} .drawer-body`); body.scrollTop = 0;
+    if (e.detail.to) $(e.detail.to).scrollIntoView({ block: 'start' });
+  } else if (panelWas) {
+    showTab(panelWas.tab); el.hidden = panelWas.hidden; document.body.classList.toggle('panel-open', !panelWas.hidden); panelWas = null;
+  }
+});
 
 // -------------------------------------------------------------- buscador
 function bindSearch() {
@@ -961,7 +1010,7 @@ function detailHtml(d) {
 function frame(bounds, { animate = true, ...o }) {
   const mobile = window.innerWidth < 720;
   const pad = mobile ? { paddingTopLeft: [20, 80], paddingBottomRight: [20, window.innerHeight * 0.55] }
-                     : { paddingTopLeft: [40, 80], paddingBottomRight: [440, 40] };
+                     : { paddingTopLeft: [$('#filters').hidden ? 40 : 392, 80], paddingBottomRight: [440, 40] };
   if (animate) map.flyToBounds(bounds, { ...pad, ...o }); else map.fitBounds(bounds, { ...pad, ...o, animate: false });
 }
 const frameTramo = (s, animate) => frame(L.latLngBounds(s.e ? [s.p, s.e] : [s.p, s.p]), { maxZoom: s.e ? 13 : 12, duration: 0.8, animate });

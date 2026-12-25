@@ -120,7 +120,6 @@
 
 /* Mapa: capa «Caudal actual en el cauce» (globo y leyenda) */
 .flow-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
-.legend .legend-flow { display: flex; flex-wrap: wrap; gap: 7px 10px; }
 [data-theme=dark] [data-flow="none"] i, [data-theme=dark] [data-flow="stale"] i { box-shadow: 0 0 0 1px #9db0bb; }
 .flow-help { list-style: none; margin: 8px 0 0; padding: 0; font-size: 12px; font-weight: 400; line-height: 1.35; }
 .flow-help li { display: flex; gap: 6px; margin-top: 3px; }
@@ -168,14 +167,13 @@
 .fn-note { max-width: 68ch; margin: 8px 0 0; font-size: 10px; font-weight: 400; line-height: 1.5; color: #55646e; }
 main .fn-note { margin-bottom: 24px; } .tramo .disclaimer:has(+ .fn-note) { padding-bottom: 0; }
 .fn-note:focus { outline: 0; } .fn-note:focus-visible { outline: 2px solid var(--accent, #19a7a0); outline-offset: 4px; border-radius: 3px; }
-.legend .legend-t { gap: 1px; } .legend .fn-star { font-size: 15px; }
-.legend .fn-note { width: 0; min-width: 100%; box-sizing: border-box; margin: 0; }
-.legend .fn-note span { display: inline; } .legend .fn-note a, .fn-note a { color: inherit; }
+#leyenda .fn-star { font-size: 15px; }
+.fn-note a { color: inherit; }
 [data-theme=dark] .fn-star { color: #7fd0c7; } [data-theme=dark] .fn-note { color: #b7c4cc; }
-/* Leyenda: fuente del rango de la capa de caudal */
-.legend .lg-pick { position: relative; display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px; font-weight: 500; cursor: pointer; }
-.legend .lg-pick i { width: auto; height: auto; border: 0; border-radius: 0; box-shadow: none; font-style: normal; font-size: 10px; }
+/* Leyenda (pestaña «Capas»): fuente del rango de la capa de caudal */
+.leyenda .lg-pick { position: relative; display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px; font-weight: 500; cursor: pointer; }
+.leyenda .lg-pick i { width: auto; height: auto; border: 0; border-radius: 0; box-shadow: none; font-style: normal; font-size: 10px; }
 .lg-pick select { position: absolute; inset: -9px 0; width: 100%; height: calc(100% + 18px); opacity: 0; font-size: 16px; cursor: pointer; }
 .lg-pick:focus-within { outline: 2px solid var(--accent, #19a7a0); outline-offset: 1px; }
-[data-theme=dark] .legend .lg-pick { border-color: #4a5d68; }
+[data-theme=dark] .leyenda .lg-pick { border-color: #4a5d68; }
 @media (min-width: 721px) { body.detail-open .legend { max-width: calc(100vw - 490px); } } /* sin meterse bajo la ficha ni tapar el zoom */

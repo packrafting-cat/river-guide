@@ -1,7 +1,7 @@
 // Visita virtual: recorre la web de verdad, apartado por apartado. Lo que se explica queda a la vista y el resto, oscurecido.
 // Los pasos están en visita-modelo.js. Al entrar en otra página, el paso va en sessionStorage «rg-visita» y allí se sigue.
 // Abre los filtros, las capas, la ficha y el menú sin pasar por sus botones: así no deja entradas en el historial.
-import { EXAMPLE, STEPS, place, stepFor } from './visita-modelo.js?v=3';
+import { EXAMPLE, STEPS, place, stepFor } from './visita-modelo.js?v=4';
 
 const KEY = 'rg-visita';
 const save = (n) => { try { if (n === null) sessionStorage.removeItem(KEY); else sessionStorage.setItem(KEY, String(n)); } catch { /* sin almacenamiento */ } };
@@ -13,10 +13,16 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const button = (cls, text, fn) => { const b = el('button', cls, text); b.type = 'button'; b.onclick = fn; return b; };
 const NS = 'http://www.w3.org/2000/svg', svg = (tag, cls) => { const e = document.createElementNS(NS, tag); e.setAttribute('class', cls); return e; };
 
+/** El panel del mapa, en una de sus pestañas: lo abre y lo deja como estaba map.js. */
+const panel = (tab, to) => {
+  const tell = (detail) => document.dispatchEvent(new CustomEvent('rg:visita-panel', { detail }));
+  tell({ tab, to }); return () => tell(null);
+};
 /** Lo que se abre en un paso; devuelve cómo dejarlo como estaba. */
 const OPEN = {
-  filtros() { const f = $('#filters'), was = f.hidden; f.hidden = false; f.querySelector('.drawer-body').scrollTop = 0; return () => { f.hidden = was; }; },
-  capas() { const c = $('.leaflet-control-layers'), cls = 'leaflet-control-layers-expanded', was = c.classList.contains(cls); c.classList.add(cls); return () => c.classList.toggle(cls, was); },
+  filtros: () => panel('filtros'),
+  capas: () => panel('capas'),
+  leyenda: () => panel('capas', '#leyenda'),
   ficha() { document.dispatchEvent(new CustomEvent('rg:visita', { detail: EXAMPLE })); return () => document.dispatchEvent(new CustomEvent('rg:visita', { detail: null })); },
   menu() { if (matchMedia('(min-width: 1641px)').matches) return null; const b = $('.topbar'), was = b.classList.contains('nav-open'); b.classList.add('nav-open'); return () => b.classList.toggle('nav-open', was); },
   web() { return seen($('.brand-pc')) ? null : OPEN.menu(); }, // el enlace va en el nombre de la izquierda; donde no cabe, en el menú
