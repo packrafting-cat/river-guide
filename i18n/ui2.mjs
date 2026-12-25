@@ -288,6 +288,8 @@ export default [
   ['· Datos de', '· Data from', '· Dades de', '· Données de', '· Dati di'],
   ['24 h', '24 h', '24 h', '24 h', '24 h'],
   ['7 días', '7 days', '7 dies', '7 jours', '7 giorni'],
+  ["3 días", "3 days", "3 dies", "3 jours", "3 giorni"],
+  ["ideal", "ideal", "ideal", "idéal", "ideale"],
   ['30 días', '30 days', '30 dies', '30 jours', '30 giorni'],
   ['óptimo', 'optimal', 'òptim', 'optimal', 'ottimale'],
   ['bajo', 'low', 'baix', 'bas', 'basso'],

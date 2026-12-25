@@ -134,8 +134,8 @@ export async function redSources(db, env, request) {
     sources: Object.entries(cat?.src || {}).map(([id, o]) => ({ id, ...o, stations: n[id], tramos: sec[id], blocked: BLOCKED.has(id) })).sort((a, b) => b.tramos - a.tramos) };
 }
 
-/** Fuente «rivermap» para la ficha de un tramo: las 12 últimas horas de su estación. */
+/** Fuente «rivermap» para la ficha de un tramo: la primera vez, los 3 últimos días de su estación (12 consultas; la API admite 20 seguidas). */
 export const redSource = {
   name: 'RiverMap', country: 'Europa', license: 'Condiciones de cada fuente', credit: 'La fuente de cada estación, leída con la API de RiverMap', home: 'https://rivermap.org/',
-  ttl: 20 * MIN, page: graphUrl, fetch: uuidFetch,
+  ttl: 20 * MIN, page: graphUrl, fetch: (id, since, env) => uuidFetch(id, since, env, 72),
 };
