@@ -39,6 +39,12 @@ export function parseCompanions(text) {
 /** ¿El texto es lo bastante raro como para revisarlo a mano en /admin/companeros/? */
 export const needsReview = (text) => /[|:.(]|\n/.test(String(text || '').trim().replace(/\.$/, '')) || String(text || '').length > 80;
 
+/** Fichas publicadas desde el panel al ponerles avatar: valen como «Publicar = s». «panel»: la hoja aún no lo dice. */
+export function applyPanel(index, ids) {
+  for (const c of index.list) if (!c.publish && ids.includes(c.id)) { c.publish = true; c.panel = true; }
+  return index;
+}
+
 /** Índice de la pestaña Compañeros: nameKey(nombre o variante) → compañero. */
 export function companionIndex(rows) {
   const list = [], byKey = new Map();

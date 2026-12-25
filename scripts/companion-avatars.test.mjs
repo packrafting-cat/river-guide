@@ -54,7 +54,7 @@ test('el avatar se guarda, se ve si la ficha es pública y el anterior se borra'
 test('sin ficha pública, o con la retirada pendiente, solo lo ve administración', async () => {
   const a = await setup(), ivo = await a.put('ivo', 1);
   assert.equal(await a.see(ivo), 404); assert.equal(await a.see(ivo, true), 200);
-  for (const d of [{ publish: false }, { deleted: true }, { mergeInto: 'ivo' }]) { const s = await setup({ ana: d }), u = await s.put('ana', 1); assert.equal(await s.see(u), 404); }
+  for (const d of [{ publish: false }, { deleted: true }, { mergeInto: 'ivo' }]) { const s = await setup(), u = await s.put('ana', 1); await s.go('decisions', { method: 'PUT', body: JSON.stringify({ comp: { ana: d } }) }); assert.equal(await s.see(u), 404); }
   const ok = await setup({ ana: { name: 'Ana B.' } }); assert.equal(await ok.see(await ok.put('ana', 1)), 200);
 });
 test('no entra lo que no es un JPEG ni un compañero desconocido', async () => {

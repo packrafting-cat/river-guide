@@ -14,7 +14,7 @@ d.innerHTML = `<form method="dialog"><h2 id="enc-t"></h2>
     <div class="enc-prev" aria-hidden="true"><canvas width="192" height="192" style="width:96px;height:96px"></canvas><canvas width="88" height="88" style="width:44px;height:44px"></canvas><canvas width="56" height="56" style="width:28px;height:28px"></canvas><small>Así se verá</small></div>
     <p class="enc-soft" hidden>Con tanto zoom, la foto puede salir borrosa.</p>
   </div></div>
-  <p class="enc-ok">Al guardar confirmas que es <b></b> y que se puede publicar la foto.</p>
+  <p class="enc-ok">Al guardar confirmas que es <b></b> y que se puede publicar.<span class="enc-pub" hidden> Su ficha, con su nombre y sus descensos, pasa a ser pública.</span></p>
   <p class="enc-err" role="alert" hidden></p>
   <div class="enc-acts"><button type="button" data-other hidden>Subir otra foto</button><button type="button" data-reset>Restablecer</button><button value="no">Cancelar</button><button type="button" class="go" data-save>Guardar avatar</button></div></form>`;
 document.body.append(d);
@@ -79,9 +79,9 @@ d.addEventListener('click', async (e) => {
 });
 d.addEventListener('close', () => { turn++; img = null; fingers.clear(); });
 
-/** name: de quién es · url: la foto · crop: encuadre de partida · save(jpeg, crop): lo guarda, o lanza un error · other(): pedir otra foto. */
-export async function frame({ name, url, crop: at, save, other }) {
-  const mine = ++turn; img = null; start = at || { x: 0.5, y: 0.5, z: 1 }; onSave = save; onOther = other; $('[data-other]').hidden = !other; fail('');
+/** name: de quién es · url: la foto · crop: encuadre de partida · save(jpeg, crop): lo guarda, o lanza un error · other(): pedir otra foto · publishes: su ficha aún no es pública y lo será. */
+export async function frame({ name, url, crop: at, save, other, publishes }) {
+  const mine = ++turn; img = null; start = at || { x: 0.5, y: 0.5, z: 1 }; onSave = save; onOther = other; $('.enc-pub').hidden = !publishes; $('[data-other]').hidden = !other; fail('');
   $('#enc-t').textContent = `Avatar de ${name}`; $('.enc-ok b').textContent = name; $('.enc-soft').hidden = true;
   for (const c of [view, ...minis]) c.getContext('2d').clearRect(0, 0, c.width, c.height);
   $('.enc-wait').textContent = 'Abriendo la foto…'; $('[data-save]').disabled = true;
