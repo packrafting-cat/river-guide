@@ -300,10 +300,11 @@ body.detail-open .leaflet-right { right: 412px; }
 
 /* ---------- leyenda ---------- */
 .legend {
-  position: fixed; z-index: 999; left: 12px; bottom: 16px; display: flex; gap: 10px; flex-wrap: wrap;
+  position: fixed; z-index: 999; left: 12px; bottom: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; max-width: calc(100vw - 24px); /* cada fila mide lo que su texto */
   background: rgba(255,255,255,.94); border-radius: 10px; box-shadow: var(--shadow); padding: 7px 11px; font-size: 12px; font-weight: 600;
 }
 .legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend .legend-grades { display: flex; flex-wrap: wrap; gap: 7px 10px; }
 .legend i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
 
 /* ---------- móvil ---------- */
@@ -316,7 +317,7 @@ body.detail-open .leaflet-right { right: 412px; }
   #detail-body > .loading { min-height: 55vh; margin: 0; } /* la ficha sale ya con su alto y no crece al llegar los datos */
   body.detail-open .leaflet-right { right: 0; }
   body.detail-open .legend { display: none; }
-  .legend { bottom: 8px; left: 8px; font-size: 11px; gap: 7px; }
+  .legend { bottom: 8px; left: 8px; max-width: calc(100vw - 16px); font-size: 11px; }
   .leaflet-bottom.leaflet-right { margin-bottom: 40px; }
 }
 

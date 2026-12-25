@@ -637,12 +637,19 @@ function buildChips() {
     `<li><i class="flow-dot" style="background:${l.color}"></i><span><b>${l.label}</b>: <span>${l.title}</span></span></li>`).join('');
   buildLegend();
 }
+/** Alto que ocupa la leyenda: los mensajes flotantes y su botón van justo encima (css/mensajes.css), tenga las filas que tenga. */
+function overLegend() {
+  const r = $('#legend').getBoundingClientRect(), root = document.documentElement.style;
+  if (r.height) root.setProperty('--over-legend', `${Math.ceil(innerHeight - r.top) + 8}px`); else root.removeProperty('--over-legend');
+}
+new ResizeObserver(overLegend).observe($('#legend'));
+addEventListener('resize', overLegend);
 /** Leyenda: dificultad y, con la capa de caudal activada, también los niveles de agua. */
 function buildLegend() {
   const flow = map.hasLayer(flowLayer) ? `<span class="legend-flow"><b>Caudal</b>${[...FLOW_LEVELS.filter((l) => l.id !== 'stale'), WATER].map((l) => `<span title="${l.title}"><i style="background:${l.color}"></i>${l.label}</span>`).join('')}</span>` : '';
-  $('#legend').innerHTML = flow + GRADES.map((g) => `<span><i style="background:${g.color}"></i>${g.label}</span>`).join('')
+  $('#legend').innerHTML = flow + '<span class="legend-grades">' + GRADES.map((g) => `<span><i style="background:${g.color}"></i>${g.label}</span>`).join('')
     + '<span title="Tramo de guía: aún no lo hemos bajado"><i class="nr-ring"></i>No realizado</span>'
-    + '<span class="legend-rm" title="Tramo importado de RiverMap"><i class="rm-dot"></i><img class="rm-ico" src="/img/fuentes/rivermap.png" alt=""> RiverMap</span>';
+    + '<span class="legend-rm" title="Tramo importado de RiverMap"><i class="rm-dot"></i><img class="rm-ico" src="/img/fuentes/rivermap.png" alt=""> RiverMap</span></span>';
 }
 
 /** Filtro por caudal: carga los niveles la primera vez; si no llegan, lo dice en el panel. */
