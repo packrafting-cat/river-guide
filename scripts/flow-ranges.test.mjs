@@ -63,3 +63,14 @@ test('un ideal con niveles bajo cero conserva el signo', () => {
   assert.deepEqual([r('-30', '-10-20').gmin, r('-30', '-10-20').gmax], [-0.1, 0.2]);
   assert.deepEqual([r('20', '40-80').gmin, r('20', '40-80').gmax], [0.4, 0.8]);
 });
+
+test('RiverMap con un solo valor medio: la zona ideal es la que enseña su web', () => {
+  const r = (rivermap, rmBand) => by(flowRanges({ rivermap, rmBand })).Rivermap;
+  assert.deepEqual(r(['6', '50', '200', 'm³/s']), ['q', 6, 28, 125, 200], 'Sarine: allí, 28–130, redondeado');
+  assert.deepEqual(r(['7', '20', '', 'm³/s'], ['', '40']), ['q', 7, 13.5, 40, null], 'Allier: manda el límite que da');
+  assert.deepEqual(r(['4', '6', '', 'm³/s'], [6, null]), ['q', 4, 6, 6, null], 'Aude: 6 ya es el inicio del ideal');
+  assert.deepEqual(r(['10', '40', '', 'm³/s']), ['q', 10, 25, 40, null], 'sin máximo no se inventa: por encima del valor medio, alto');
+  assert.deepEqual(r(['', '40', '', 'm³/s']), ['q', null, 40, 40, null]);
+  assert.deepEqual(r(['5', '12', '25', 'm³/s'], ['30', '']), ['q', 5, 8.5, 18.5, 25].map((v, i) => (i === 2 || i === 3 ? 12 : v)), 'un límite que no cuadra no tira el rango');
+  assert.deepEqual(r(['10', '20-70', '200', 'm³/s']), ['q', 10, 20, 70, 200], 'con intervalo, sin cambios');
+});
