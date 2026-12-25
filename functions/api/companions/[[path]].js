@@ -116,9 +116,10 @@ export async function onRequest({ request, env, params }) {
     const data = await read('data');
     if (!data.companions?.some(c=>c.id === id)) return json({error:'compañero no encontrado'},404);
     const record = 'photo:' + id;
-    // Merge top-level photo fields atomically, retaining independent avatar/gallery choices.
-    await db.prepare("INSERT INTO companions_admin (key, body, updated) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET body = CASE WHEN json_type(excluded.body, '$.avatar') IS NOT NULL AND json_type(excluded.body, '$.gallery') IS NOT NULL THEN excluded.body WHEN json_type(excluded.body, '$.avatar') IS NOT NULL THEN json_set(companions_admin.body, '$.avatar', json_extract(excluded.body, '$.avatar')) ELSE json_set(companions_admin.body, '$.gallery', json_extract(excluded.body, '$.gallery')) END, updated = excluded.updated")
-      .bind(record, JSON.stringify(selection), new Date().toISOString()).run();
+    // Cada campo (avatar, galería, candidatas) se cambia por separado, sin tocar los demás.
+    const keys = Object.keys(selection); // solo los que admite normalizePhotoSelection
+    await db.prepare(`INSERT INTO companions_admin (key, body, updated) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET body = json_set(companions_admin.body, ${keys.map((k) => `'$.${k}', json(?)`).join(', ')}), updated = excluded.updated`)
+      .bind(record, JSON.stringify(selection), new Date().toISOString(), ...keys.map((k) => JSON.stringify(selection[k]))).run();
     const saved = await read(record);
     if (Object.hasOwn(selection, 'avatar')) await sweepAvatars(db, id, saved.avatar?.url);
     return json({ok:true, selection:saved});
