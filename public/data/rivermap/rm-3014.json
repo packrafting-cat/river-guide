@@ -53,6 +53,16 @@
     "good": null,
     "max": null,
     "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": -0.35,
+        "gmin": -0.2,
+        "gmax": 0,
+        "max": null
+      }
+    ],
     "stations": [
       {
         "src": "rivermap",

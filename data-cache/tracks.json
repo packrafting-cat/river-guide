@@ -668,8 +668,8 @@
   "key": "462536dc1faf",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 3,
-  "at": "2026-12-24T17:19:08.253Z"
+  "tries": 4,
+  "at": "2026-12-25T08:50:42.846Z"
  },
  "bombana-alto": {
   "key": "0244975906d7",
@@ -740,8 +740,8 @@
   "key": "9256934547e4",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 3,
-  "at": "2026-12-24T22:45:56.687Z"
+  "tries": 4,
+  "at": "2026-12-25T08:47:35.864Z"
  },
  "cabe-t1-alto-cabe": {
   "key": "598eb9376c21",
@@ -829,8 +829,8 @@
   "key": "f364afb24a7f",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 3,
-  "at": "2026-12-24T17:21:50.564Z"
+  "tries": 4,
+  "at": "2026-12-25T08:56:00.718Z"
  },
  "cahoacan-manuel-lazos-tapachula": {
   "key": "d4ea3de5d361",
@@ -843,8 +843,8 @@
   "key": "a7bd444e7a17",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 3,
-  "at": "2026-12-24T17:20:06.368Z"
+  "tries": 4,
+  "at": "2026-12-25T08:52:20.045Z"
  },
  "cardener-t1-presa-llosa-de-cavall-a-olius": {
   "key": "b548cc5e2521",
@@ -930,15 +930,15 @@
   "key": "3068d5483426",
   "status": "fail",
   "error": "el recorrido va aguas arriba: embarque y desembarque pueden estar cambiados",
-  "tries": 3,
-  "at": "2026-12-24T15:59:52.305Z"
+  "tries": 4,
+  "at": "2026-12-25T08:48:34.329Z"
  },
  "chancala-cascada-welib-ha-chocolja": {
   "key": "d638c323466e",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 3,
-  "at": "2026-12-24T17:18:20.336Z"
+  "tries": 4,
+  "at": "2026-12-25T08:50:14.944Z"
  },
  "chavarria-chavarria-chicoasen": {
   "key": "424c765e6ba5",
@@ -2477,8 +2477,8 @@
   "key": "72cdf506ce0b",
   "status": "fail",
   "error": "el desembarque está a 0.6 km del río",
-  "tries": 3,
-  "at": "2026-12-24T17:18:14.248Z"
+  "tries": 4,
+  "at": "2026-12-25T08:47:44.681Z"
  },
  "jaramilla-s2-penalba-de-la-sierra-matallana": {
   "key": "aea11054da9d",
@@ -4004,8 +4004,8 @@
   "key": "b168d12d6bb2",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 3,
-  "at": "2026-12-24T17:19:14.176Z"
+  "tries": 4,
+  "at": "2026-12-25T08:51:47.541Z"
  },
  "sana": {
   "key": "d12a49e49304",
@@ -4720,8 +4720,8 @@
   "key": "496bd4553111",
   "status": "fail",
   "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
-  "tries": 9,
-  "at": "2026-12-24T01:28:35.567Z"
+  "tries": 10,
+  "at": "2026-12-25T08:44:40.197Z"
  },
  "tepuzapa-el-triunfo-puente-el-chipilin": {
   "key": "5f85eb27b745",
@@ -4889,8 +4889,8 @@
   "key": "0906f8b61cc5",
   "status": "fail",
   "error": "el desembarque está a 0.9 km del río",
-  "tries": 3,
-  "at": "2026-12-24T22:02:17.070Z"
+  "tries": 4,
+  "at": "2026-12-25T08:48:24.625Z"
  },
  "trevelez-cortijo-del-rascal-busquistar": {
   "key": "7ca4666eab06",
@@ -4955,8 +4955,8 @@
   "key": "73fec1442d3d",
   "status": "fail",
   "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
-  "tries": 9,
-  "at": "2026-12-24T01:28:34.793Z"
+  "tries": 10,
+  "at": "2026-12-25T08:44:39.462Z"
  },
  "turia-la-caballera-zagra": {
   "key": "7426fa9c8179",

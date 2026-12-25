@@ -174,5 +174,53 @@
    -1.1434
   ],
   "why": "el cauce no lleva el nombre de ese río en OpenStreetMap"
+ },
+ {
+  "id": "rm-4871",
+  "rm": 4871,
+  "r": "Tay",
+  "s": "Kenmore",
+  "c": "Reino Unido",
+  "p": [
+   56.5835,
+   -3.9968
+  ],
+  "e": [
+   56.6202,
+   -3.8736
+  ],
+  "why": "pendiente de calcular"
+ },
+ {
+  "id": "rm-941",
+  "rm": 941,
+  "r": "Vorderer Rettenbach",
+  "s": "Tramo sin nombre",
+  "c": "Austria",
+  "p": [
+   47.7787,
+   14.2408
+  ],
+  "e": [
+   47.789,
+   14.1628
+  ],
+  "why": "pendiente de calcular"
+ },
+ {
+  "id": "rm-4842",
+  "rm": 4842,
+  "r": "Inver",
+  "s": "Tramo sin nombre",
+  "c": "Reino Unido",
+  "p": [
+   58.1647,
+   -5.2065
+  ],
+  "e": [
+   58.1557,
+   -5.2366
+  ],
+  "why": "pendiente de calcular"
  }
 ]
