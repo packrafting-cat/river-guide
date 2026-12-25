@@ -266,10 +266,7 @@
       "track": true,
       "gps": true,
       "loop": false,
-      "days": [
-        "2025-08-06",
-        "2026-09-15"
-      ],
+      "days": [],
       "drop": 52,
       "grad": 5.8,
       "links": {
@@ -298,9 +295,7 @@
       "track": true,
       "gps": false,
       "loop": false,
-      "days": [
-        "2026-09-25"
-      ],
+      "days": [],
       "drop": null,
       "grad": null,
       "links": {
@@ -326,9 +321,7 @@
       "track": true,
       "gps": false,
       "loop": false,
-      "days": [
-        "2026-09-26"
-      ],
+      "days": [],
       "drop": null,
       "grad": null,
       "links": {
