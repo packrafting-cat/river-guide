@@ -73,7 +73,7 @@ export function flowMain(a) {
       <li><span>Si hay varios rangos, usamos el primero de esta lista que sirva para esa lectura:</span><ol><li>Packrafting.cat o un libro, si tiene mínimo, ideal y máximo</li><li>RiverMap</li><li>whitewater.guide</li><li>RiverApp</li><li>Packrafting.cat o un libro, si está incompleto</li></ol></li>
       <li><span>Con «Rango según» puedes elegir otra fuente: en la leyenda del mapa, para todos los tramos; en una ficha, solo para ese. Los avisos siguen usando el primero.</span></li>
       <li id="combinado"><span>«Combinado» mezcla los rangos de un tramo: con tres o más, el valor central; con dos parecidos, la media; si no se parecen, el de la fuente que va primero en la lista. Si alguna fuente lo da por pasado, sale como mínimo «Alto».</span></li>
-      <li>whitewater.guide y RiverApp dan un valor óptimo, no una zona ideal: la calculamos a medio camino entre ese valor y su mínimo y su máximo.</li></ol>
+      <li>Si una fuente da un solo valor ideal, calculamos la zona: a medio camino entre ese valor y su mínimo y su máximo.</li></ol>
       <p><b>Es orientativo: comprueba el río antes de entrar.</b></p></section>
     <section class="sect" id="cuantos"><h2>Cuántos tramos tienen rango</h2>${bar('Tramos de la guía', a.ours)}${bar('Tramos importados de RiverMap', a.imported)}
       <h3>De dónde salen los rangos de la guía</h3><ul class="cq-src">${Object.entries(a.sources).sort((x, y) => y[1] - x[1]).map(([s, n]) => `<li><span>${esc(name(s))}</span> <b>${n}</b></li>`).join('')}</ul><p class="muted">Un tramo puede tener rangos de varias fuentes.</p></section>

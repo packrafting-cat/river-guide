@@ -66,7 +66,7 @@
         "src": "Rivermap",
         "on": "h",
         "min": -0.6,
-        "gmin": -0.3,
+        "gmin": -0.45,
         "gmax": -0.3,
         "max": null
       }

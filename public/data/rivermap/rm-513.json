@@ -66,8 +66,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 7,
-        "gmin": 13,
-        "gmax": 13,
+        "gmin": 10,
+        "gmax": 19,
         "max": 25
       }
     ],
