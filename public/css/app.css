@@ -179,6 +179,10 @@ a { color: var(--accent-ink); }
 }
 .place-link[hidden] { display: none; }
 @media (min-width: 721px) { .drawer-left:not([hidden]) ~ .place-link { left: 344px; } } /* al lado de los filtros, no debajo */
+/* Con la lluvia puesta, su panel ocupa ese sitio: el enlace baja */
+@media (max-width: 960px) { body.rain-on .place-link { top: calc(var(--top) + 296px); } }
+@media (min-width: 961px) { body.rain-on .drawer-left:not([hidden]) ~ .place-link { top: calc(var(--top) + 296px); } }
+@media (max-width: 520px) { body.rain-on.detail-open .place-link { top: calc(var(--top) + 70px); } }
 .place-link:hover { text-decoration: underline; }
 :root[data-theme=dark] .place-link { background: #172a35; }
 
