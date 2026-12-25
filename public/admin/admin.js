@@ -19,6 +19,7 @@ const SECTIONS = [
     { href: '/admin/revision/', t: 'Bandeja de revisión', d: 'Todo lo que envía la comunidad, lo más importante primero', k: 'revision', a: 'comunidad' },
     { href: '/admin/fotos/', t: 'Asistente de fotos', d: 'Elegir imagen destacada y galería de cada tramo', k: 'fotos', a: 'fotos' },
     { href: '/admin/calendario/', t: 'Calendario en papel', d: 'Montar las láminas de 2027 con foto y pie, y sacar el PDF de imprenta', a: 'calendario' },
+    { href: '/admin/calendario/explorar/', t: 'Fotos por descensos', d: 'Elegir las fotos del calendario mirando los descensos de cada mes', a: 'calendario' },
     { href: '/admin/calendario/candidatas/', t: 'Candidatas del calendario', d: 'Revisar las fotos de los socios, ver los votos y llevar los pedidos', a: 'calendario' },
     { href: '/admin/gpx/', t: 'GPX de Wikiloc', d: 'Abrir la siguiente descarga y arrastrar los GPX', k: 'gpx', a: 'gpx' },
     { href: '/admin/propuestas/', t: 'Rutas propuestas', d: 'Validar las rutas que aportan colaboradores (GPX + ficha) y pasarlas a la hoja', k: 'propuestas', a: 'propuestas' },

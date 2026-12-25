@@ -41,12 +41,13 @@ gate('calendario', async () => {
   const [ev, festivos, bajadas, fin] = await Promise.all([leer('/data/eventos.json'), leer(`/admin/calendario/festivos-${ANYO}.json`), leer('/data/calendar.json'), leer('/api/calfotos/acabado'), document.fonts.load('400 20px "Open Sans"'), document.fonts.load('700 20px "Open Sans"')]);
   datos = { eventos: conPais(ev), festivos }; acabados = fin;
   descensos = bajadas.flatMap((d) => [d.f || []].flat().map((f, i, l) => ({ ...d, f, s: [d.s, l.length > 1 && `álbum ${i + 1}`].filter(Boolean).join(' · ') })));
-  editor = montarEditor({
+  const [, t0, m0] = location.hash.match(/^#(paisajes|packrafters)-(\d|1[0-2])$/) || []; // desde «Fotos por descensos»
+  editor = montarEditor({ mes: Number(m0 || 0),
     datos: () => datos, titulo: () => `ASOCIACIÓN PACKRAFTING.CAT ${ANYO}`, faltas, albumes, alPintar: (m, t) => pintarAcabado(t),
     async cargar(t) { const r = await api(`/api/laminas/${ANYO}/${t}`), j = await r.json(); if (!r.ok) throw new Error(j.error); return Object.fromEntries(Object.entries(j.paginas).map(([m, { v, ...p }]) => [m, { p, v }])); },
     async guardar(t, m, h) { const r = await api(`/api/laminas/${ANYO}/${t}/${m}`, poner({ pagina: leerPagina(h.p).pagina, v: h.v })), j = await r.json().catch(() => ({})); if (r.status === 409) return { choque: true }; if (!r.ok) throw new Error(j.error || `error ${r.status}`); return j; },
     candidatas: async () => { const r = await api('/api/calfotos/equipo'); return r.ok ? (await r.json()).fotos : []; },
     fotoUrl: (u, w) => `/api/laminas/foto?u=${encodeURIComponent(u)}&w=${w}`,
   });
-  $('main').hidden = false; await editor.abrir('paisajes');
+  $('main').hidden = false; await editor.abrir(t0 || 'paisajes');
 });
