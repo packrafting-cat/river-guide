@@ -400,6 +400,10 @@ function buildSection(get, id, sourceRow) {
   const fromExtract = inSheet ? null : extractRange(RM_BY_ID.get(rmId), start, end);
   const [rmMin, rmGood, rmMax, rmUnit] = fromExtract || [get('Rivermap Min'), goodRange, get('Rivermap Max'), get('Rivermap Units')];
   const rmUnits = clean(rmUnit) || null;
+  // Con un solo valor ideal: los límites que dé RiverMap (hoja o, si es el mismo valor, su extracto). Sin ellos, flowRanges calcula la zona.
+  const rmFlow = RM_BY_ID.get(rmId)?.flow, rmOne = Number(String(rmGood ?? '').trim().replace(',', '.') || NaN);
+  const rmBand = [get('Rivermap Good Min'), get('Rivermap Good Max')].some((v) => clean(v)) ? [get('Rivermap Good Min'), get('Rivermap Good Max')]
+    : rmFlow && [rmFlow.mwMin, rmFlow.mw, rmFlow.mwMax].includes(rmOne) ? [rmFlow.mwMin, rmFlow.mwMax] : [];
   const flow = {
     gauge: clean(get('Medidor')) || null,
     gaugeUrl: url(String(get('medidorUrl') || '').split(/[\s|]+|,(?=\s*https?:)/).find((u) => /^https?:\/\//i.test(u))),
@@ -412,7 +416,7 @@ function buildSection(get, id, sourceRow) {
   // caudal (q, m³/s) o nivel (h, m). min = mínimo navegable · ideal = [gmin, gmax] · max = máximo recomendado.
   const { ranges, units, doubtful } = flowRanges({
     rmUnits: RM_UNITS.get(rmId),
-    rivermap: [rmMin, rmGood, rmMax, rmUnits],
+    rivermap: [rmMin, rmGood, rmMax, rmUnits], rmBand,
     ww: [get('min'), get('opt'), get('max')],
     riverapp: [get('Low'), get('Med'), get('High')],
     sheet: [get('Caudal\nMin') || get('Caudal Min'), get('Caudal\nMax') || get('Caudal Max'), get('Caudal Ideal Min'), get('Caudal Ideal Max')],
