@@ -94,7 +94,7 @@ function fitResults(){
   if(!resultMap||!point)return;
   // Encuadra siempre el radio completo, también si ningún tramo tiene rango ideal.
   const bounds=resultRange.getBounds();
-  for(const x of [...candidates.slice(0,40),...($('map-show-other').checked?other.slice(0,40):[])])bounds.extend(x.s.p);
+  for(const x of [...candidates.slice(0,40),...(!$('map-ideal-only').checked?other.slice(0,40):[])])bounds.extend(x.s.p);
   resultMap.fitBounds(bounds,{padding:[22,22],maxZoom:12});
 }
 function mapResults(radius){
@@ -109,11 +109,10 @@ function mapResults(radius){
   }
   resultOrigin.setLatLng(point);resultRange.setLatLng(point).setRadius(radius*1000);
   resultDots.clearLayers();resultPins.clear();
-  const includeOther=$('map-show-other').checked;
+  const includeOther=!$('map-ideal-only').checked;
   const visible=[...candidates.slice(0,40).map((x,i)=>({x,rank:String(i+1)})),...(includeOther?other.slice(0,40).map((x,i)=>({x,rank:'O'+(i+1)})):[])];
-  $('map-other-count').textContent='('+Math.min(other.length,40)+')';
-  $('map-show-other').disabled=!other.length;
-  $('map-visible-count').textContent=visible.length+' tramos en el mapa'+(!candidates.length&&!includeOther&&other.length?' · activa otros tramos para verlos':'');
+  $('map-ideal-count').textContent='('+Math.min(candidates.length,40)+')';
+  $('map-visible-count').textContent=visible.length+(visible.length===1?' tramo en el mapa':' tramos en el mapa')+(!candidates.length&&!includeOther&&other.length?' · desmarca «Mostrar solo los ideales» para ver otros tramos':'');
   visible.forEach(({x,rank})=>{
     const s=x.s;
     const pin=L.marker(s.p,{icon:L.divIcon({className:'rh-map-marker',html:'<span class="rh-map-number'+(x.candidate?'':' rh-map-other')+'">'+rank+'</span>',iconSize:[28,28],iconAnchor:[14,14]}),title:rank+'. '+s.r+' · '+s.s,alt:rank+'. '+s.r,bubblingMouseEvents:false})
@@ -125,10 +124,10 @@ function mapResults(radius){
   $('map-reset').disabled=false;
 }
 $('map-reset').addEventListener('click',fitResults);
-$('map-show-other').addEventListener('change',()=>{if(point&&sections)mapResults(opts().radius);});
+$('map-ideal-only').addEventListener('change',()=>{if(point&&sections)mapResults(opts().radius);});
 function revealPin(e){
   const id=e.target?.closest?.('[data-map-id]')?.dataset.mapId;
-  if(id&&!resultPins.has(id)&&other.some(x=>x.s.id===id)){ $('map-show-other').checked=true;mapResults(opts().radius); }
+  if(id&&!resultPins.has(id)&&other.some(x=>x.s.id===id)){ $('map-ideal-only').checked=false;mapResults(opts().radius); }
   const pin=resultPins.get(id);if(!pin)return;
   $('result-map-panel').scrollIntoView({block:'start',behavior:'smooth'});resultMap.setView(pin.getLatLng(),Math.max(resultMap.getZoom(),10));pin.openPopup();
 }
