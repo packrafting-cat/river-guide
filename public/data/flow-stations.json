@@ -226,6 +226,7 @@
       "soca-t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom",
       "soca-t2-sprenica-1-tronovo-1",
       "soca-t5-otona-section-otona-puente-napoleon",
+      "soca-t3-slalom-section-tronovo1-tronov2",
       "soca-t6-kobarid-tolmin"
     ]
   },
@@ -2188,6 +2189,15 @@
     "id": "Q515000201",
     "name": null,
     "url": "https://www.hydro.eaufrance.fr/stationhydro/Q515000201/fiche",
+    "tramos": [
+      "ousse-campo-eslalom-de-pau"
+    ]
+  },
+  {
+    "src": "hubeau",
+    "id": "Q523101001",
+    "name": "Artiguelouve",
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/Q523101001/fiche",
     "tramos": [
       "ousse-campo-eslalom-de-pau"
     ]
@@ -5169,9 +5179,10 @@
   {
     "src": "voda-ba",
     "id": "4410",
-    "name": "HS Olovo",
+    "name": "Olovo (Krivaja)",
     "url": "https://vodostaji.voda.ba/#4410",
     "tramos": [
+      "biostica",
       "krivaja"
     ]
   },

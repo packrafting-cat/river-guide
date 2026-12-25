@@ -13,8 +13,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 7,
-        "gmin": 20,
-        "gmax": 20,
+        "gmin": 13.5,
+        "gmax": 30,
         "max": 40
       }
     ]
@@ -33,8 +33,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 7,
-        "gmin": 20,
-        "gmax": 20,
+        "gmin": 13.5,
+        "gmax": 30,
         "max": 40
       },
       {
@@ -61,8 +61,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 7,
-        "gmin": 20,
-        "gmax": 20,
+        "gmin": 13.5,
+        "gmax": 30,
         "max": 40
       },
       {
@@ -89,8 +89,8 @@
         "src": "Rivermap",
         "on": "q",
         "min": 7,
-        "gmin": 20,
-        "gmax": 20,
+        "gmin": 13.5,
+        "gmax": 40,
         "max": null
       },
       {
@@ -448,6 +448,26 @@
         "gmin": 46,
         "gmax": 68,
         "max": 80
+      }
+    ]
+  },
+  {
+    "id": "biostica",
+    "river": "Bioštica",
+    "section": "Žunovi – Olovo",
+    "grade": "II-IV",
+    "url": "/rios/biostica/biostica/",
+    "stations": [
+      "voda-ba:4410"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.3,
+        "gmin": 0.4,
+        "gmax": 1,
+        "max": 1.1
       }
     ]
   },
@@ -2484,6 +2504,26 @@
     ]
   },
   {
+    "id": "ousse-campo-eslalom-de-pau",
+    "river": "Ousse",
+    "section": "Campo eslálom de Pau",
+    "grade": "III",
+    "url": "/rios/ousse/campo-eslalom-de-pau/",
+    "stations": [
+      "hubeau:Q523101001"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 20,
+        "gmax": 90,
+        "max": 250
+      }
+    ]
+  },
+  {
     "id": "salazar-foz-de-arbayun",
     "river": "Salazar",
     "section": "Foz de Arbayun",
@@ -3040,6 +3080,26 @@
         "gmin": 24.5,
         "gmax": 60,
         "max": 80
+      }
+    ]
+  },
+  {
+    "id": "soca-t3-slalom-section-tronovo1-tronov2",
+    "river": "Soča",
+    "section": "T3 Slalom section- Tronovo1 - Tronov2",
+    "grade": "IV",
+    "url": "/rios/soca/t3-slalom-section-tronovo1-tronov2/",
+    "stations": [
+      "arso:H8080"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 7,
+        "gmin": 20,
+        "gmax": 70,
+        "max": 150
       }
     ]
   },
@@ -3628,6 +3688,26 @@
         "gmin": 25,
         "gmax": 42,
         "max": 48
+      }
+    ]
+  },
+  {
+    "id": "verdon-precanon-canon-del-verdon-hasta-estelliere",
+    "river": "Verdon",
+    "section": "Precañón + Cañón del Verdón hasta Estelliere",
+    "grade": "IV",
+    "url": "/rios/verdon/precanon-canon-del-verdon-hasta-estelliere/",
+    "stations": [
+      "hubeau:X220202201"
+    ],
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 15,
+        "gmax": 30,
+        "max": 40
       }
     ]
   },

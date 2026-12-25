@@ -101,8 +101,9 @@
 
       <section id="fuentes" class="tr-block"><h2>Fuentes y medidores</h2>
         
-        
-        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://www.hydro.eaufrance.fr/stationhydro/Q515000201/fiche" target="_blank" rel="noopener">Q515000201 ↗</a><small>Hub&#39;Eau / Vigicrues (Francia) · con gráfica en la ficha · 1 tramo con medidor propio</small></li></ul>
+        <div class="tr-table-wrap"><table class="rio-src"><thead><tr><th>Tramo</th><th><img class="src-ico" src="/img/fuentes/rivermap.png?v=2" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Rivermap</th></tr></thead>
+          <tbody><tr><td><a href="/rios/ousse/campo-eslalom-de-pau/">Campo eslálom de Pau</a></td><td><a href="https://rivermap.org/hinweise.php?id=5026" target="_blank" rel="noopener" title="Rivermap · Campo eslálom de Pau">↗</a></td></tr></tbody></table></div>
+        <h3>Estaciones de aforo</h3><ul class="rio-stations"><li><a href="https://www.hydro.eaufrance.fr/stationhydro/Q523101001/fiche" target="_blank" rel="noopener">Artiguelouve ↗</a><small>Hub&#39;Eau / Vigicrues (Francia) · con gráfica en la ficha · 1 tramo con medidor propio</small></li><li><a href="https://www.hydro.eaufrance.fr/stationhydro/Q515000201/fiche" target="_blank" rel="noopener">Q515000201 ↗</a><small>Hub&#39;Eau / Vigicrues (Francia) · con gráfica en la ficha · 1 tramo con medidor propio</small></li><li><a href="https://graph.rivermap.org/calibration/c3059651-9f73-3afc-9259-dfc16a1c56ec" target="_blank" rel="noopener">c3059651-9f73-3afc-9259-dfc16a1c56ec ↗</a><small>Medidor de RiverMap · con gráfica en la ficha · 1 tramo con medidor propio</small></li></ul>
         <p class="note">Créditos y licencias de cada fuente en <a href="/fuentes/">Fuentes de datos</a>.</p>
       </section>
 
@@ -111,7 +112,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Ousse","map":[{"id":"ousse-campo-eslalom-de-pau","n":"Campo eslálom de Pau","p":"/rios/ousse/campo-eslalom-de-pau/","g":"III","c":"#2378c8","s":[43.294502,-0.3853],"e":[43.293736,-0.388229],"t":false,"k":null}],"flow":[{"id":"ousse-campo-eslalom-de-pau","kind":"river","grade":"III","flow":{"gauge":null,"gaugeUrl":"https://www.hydro.eaufrance.fr/stationhydro/Q515000201/fiche","min":null,"good":null,"max":null,"units":null,"station":{"src":"hubeau","id":"Q515000201","api":true},"stations":[{"src":"hubeau","id":"Q515000201","api":true,"name":"Hub'Eau / Vigicrues (Francia)","url":"https://www.hydro.eaufrance.fr/stationhydro/Q515000201/fiche","label":null}]},"links":null}]}</script>
+  <script type="application/json" id="rio-data">{"river":"Ousse","map":[{"id":"ousse-campo-eslalom-de-pau","n":"Campo eslálom de Pau","p":"/rios/ousse/campo-eslalom-de-pau/","g":"III","c":"#2378c8","s":[43.294502,-0.3853],"e":[43.293736,-0.388229],"t":false,"k":null}],"flow":[{"id":"ousse-campo-eslalom-de-pau","kind":"river","grade":"III","flow":{"gauge":null,"gaugeUrl":"https://www.hydro.eaufrance.fr/stationhydro/Q515000201/fiche","min":"10","good":"45","max":"250","units":"m³/s","ranges":[{"src":"Rivermap","on":"q","min":10,"gmin":20,"gmax":90,"max":250}],"station":{"src":"hubeau","id":"Q515000201","api":true},"stations":[{"src":"hubeau","id":"Q523101001","api":true,"name":"Hub'Eau / Vigicrues (Francia)","url":"https://www.hydro.eaufrance.fr/stationhydro/Q523101001/fiche","label":"Artiguelouve"},{"src":"hubeau","id":"Q515000201","api":true,"name":"Hub'Eau / Vigicrues (Francia)","url":"https://www.hydro.eaufrance.fr/stationhydro/Q515000201/fiche","label":null},{"src":"rivermap","id":"c3059651-9f73-3afc-9259-dfc16a1c56ec","api":true,"name":"Medidor de RiverMap","label":null,"url":"https://graph.rivermap.org/calibration/c3059651-9f73-3afc-9259-dfc16a1c56ec"}]},"links":{"rivermap":"https://rivermap.org/hinweise.php?id=5026"}}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">
