@@ -1,3 +1,4 @@
+import { pendingAlbums, sheetAlbums } from './fotos/albumes.js?v=3';
 import { filterCompanions, searchPeople } from './filters.js?v=2';
 import { around, isMissing, isSolo, soloText, suggest } from './faltan.js?v=2';
 import { api, gate, me } from '/admin/session.js?v=1';
@@ -17,18 +18,21 @@ let DATA = { companions: [], rows: [] };
 // Decisiones: comp[id] = { name, variants[], publish, socio, avatar, album, mergeInto, new: true } · rows[row] = [nombres]
 // solo[row] = true (en solitario) · refs[row] = qué descenso era esa fila al decidirlo, por si la hoja cambia de orden.
 // more[descenso] = true: falta añadir a más gente. Va por río, tramo y fecha, y sigue ahí aunque lo demás ya esté en la hoja.
+let FIXES = {}; // álbumes puestos en /admin/companeros/fotos/: { «fecha|río|tramo»: enlace }
+const toSheet = () => pendingAlbums(DATA.rows, FIXES);
 const EMPTY = () => ({ comp: {}, rows: {}, solo: {}, refs: {}, more: {} });
 let DEC = EMPTY();
 let PHOTOS = {};
 
 // ------------------------------------------------------------------ carga
 async function load() {
-  const [d, k, p] = await Promise.all([
-    api('/api/companions/data'), api('/api/companions/decisions'), api('/api/companions/photos'),
+  const [d, k, p, a] = await Promise.all([
+    api('/api/companions/data'), api('/api/companions/decisions'), api('/api/companions/photos'), api('/api/companions/albumes'),
   ]);
   if (!d.ok) { $('#err').textContent = `No se pudieron leer los datos (${d.status}).`; return; }
   DATA = await d.json();
   if (p.ok) PHOTOS = await p.json();
+  if (a.ok) FIXES = await a.json();
   if (k.ok) { const j = await k.json(); DEC = { ...EMPTY(), ...j }; }
   if (!DATA.companions.length) $('#err').textContent = 'Todavía no hay datos: aparecen después de la siguiente sincronización de la hoja.';
   else $('#err').textContent = `Datos de la sincronización del ${new Date(DATA.updated).toLocaleString('es-ES')}.`;
@@ -369,7 +373,7 @@ $('#av-set').addEventListener('click', () => { const u = $('#av-url').value.trim
 $('#av-none').addEventListener('click', () => { setComp(avFor, { avatar: '', album: '' }); $('#dlg-av').close(); renderAll(); });
 
 // ------------------------------------------------------------------ instrucciones para la IA
-function nChanges() { return Object.keys(DEC.comp).length + Object.keys(DEC.rows).length + Object.keys(DEC.solo).length; }
+function nChanges() { return Object.keys(DEC.comp).length + Object.keys(DEC.rows).length + Object.keys(DEC.solo).length + toSheet().length; }
 function updateBar() { const n = nChanges(); $('#nchg').textContent = n ? `${n} cambios pendientes de pasar a la hoja` : 'Sin cambios'; }
 function instructions() {
   const L = [];
@@ -418,6 +422,12 @@ function instructions() {
   if (solo.length) {
     L.push('## En solitario (escribir el valor en la columna de texto libre «Compañeros» de «Rutas» y dejar vacía «Compañeros lista»)');
     for (const row of solo.sort((a, b) => a - b)) L.push(`- fila ${row} (${DEC.refs[row]}): ${soloText(DATA.rows.find((r) => r.row === Number(row))?.text)}`);
+    L.push('');
+  }
+  const albums = toSheet();
+  if (albums.length) {
+    L.push('## Álbum del día («Rutas», columnas «photosUrl» y «photos2Url» de la fila del descenso; no toques las demás filas del tramo)');
+    for (const { row, url } of albums) { const x = sheetAlbums(row, url, DATA.rows); L.push(`- fila ${row.row} (${refOf(row.row)}): photosUrl → ${x.first} · photos2Url → ${x.second || '(vacío)'}${x.lost.length ? ` · ojo, no está en ninguna otra fila: ${x.lost.join(' , ')} (pregunta antes de quitarlo)` : ''}`); }
   }
   return L.join('\n');
 }

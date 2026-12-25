@@ -1,19 +1,19 @@
 import {editorial,portraitGuidance} from './editorial.js';
 import { api, gate } from '/admin/session.js?v=1';
 import { frame } from './encuadre.js?v=3';
-import { FULL, MAX_CANDIDATES, daysOf, isDay, photosOn, sortDays, toggle } from './albumes.js?v=2';
+import { FULL, MAX_CANDIDATES, daysOf, googleDay, isDay, pendingAlbums, photosOn, sortDays, toggle, tripKey } from './albumes.js?v=3';
 import { view } from './visor.js?v=1';
 const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[x]), norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const url=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}};
 const preview=(u,size=480)=> /^https:\/\/lh3\.googleusercontent\.com\//.test(u)?u.replace(/=[^/=]*$/,'')+'=w'+size:u;
-let data,decisions={},photos={},people=[],person,imported={},candidates=[],busy=false,albumGeneration=0,days=[],taken=new Map(),showAll=false;
+let data,fixes={},decisions={},photos={},people=[],person,imported={},candidates=[],busy=false,albumGeneration=0,days=[],taken=new Map(),showAll=false;
 function message(s,err=false){$('#status').textContent=s;$('#status').hidden=!s;$('#status').classList.toggle('error',err)}
 const read=async path=>{const r=await api('/api/companions/'+path);if(!r.ok)throw Error(r.status===401?'La sesión ha terminado.':'Error HTTP '+r.status);return r.json()};
 const effective=p=>({...p,...(decisions[p.id]||{})});
 const selected=p=>{const s=photos[p.id]||{},c=effective(p);return {avatar:Object.hasOwn(s,'avatar')?s.avatar:(url(c.avatar)?{url:c.avatar,source:url(c.album)}:null),gallery:s.gallery||[],marked:s.candidates||[]}};
 async function load(){
   try{
-    [data,decisions,photos]=await Promise.all([read('data'),read('decisions'),read('photos')]); rowsDec=decisions.rows||{}; decisions=decisions.comp||{};
+    [data,decisions,photos,fixes]=await Promise.all([read('data'),read('decisions'),read('photos'),read('albumes')]); rowsDec=decisions.rows||{}; decisions=decisions.comp||{};
     taken=new Map();for(const r of data.rows)if(isDay(r.d))for(const u of r.albums||[])taken.set(u,[...taken.get(u)||[],r.d]);
     people=data.companions.filter(p=>!effective(p).mergeInto&&!effective(p).deleted).sort((a,b)=>(b.descents||0)-(a.descents||0)||a.name.localeCompare(b.name,'es'));
     if(!people.length){message('No hay compañeros sincronizados.');return}
@@ -37,7 +37,7 @@ const nameKey=s=>norm(s).replace(/[^a-z ]/g,'').replace(/([a-km-z])\1+/g,'$1').r
 function daysFor(p){
  const names=new Set([p.name,...p.variants||[],effective(p).name,...effective(p).variants||[]].map(nameKey)),ids=new Set([p.id,...data.companions.filter(c=>decisions[c.id]?.mergeInto===p.id).map(c=>c.id)]);
  const rows=[];
- for(const r of data.rows){const edited=rowsDec[r.row];const has=edited?edited.some(n=>names.has(nameKey(n))):r.ids?.some(id=>ids.has(id));if(has)rows.push({...r,people:(edited||r.ids||[]).length,albums:(r.albums||[]).filter(url)});}
+ for(const r of data.rows){const edited=rowsDec[r.row];const has=edited?edited.some(n=>names.has(nameKey(n))):r.ids?.some(id=>ids.has(id));if(has)rows.push({...r,people:(edited||r.ids||[]).length,albums:[...new Set([fixes[tripKey(r)],...r.albums||[]])].filter(url)});}
  return daysOf(rows);
 }
 let rowsDec={};
@@ -63,8 +63,8 @@ function renderDays(){
 $('#more').onclick=()=>{showAll=true;document.querySelectorAll('#albums .alb').forEach(x=>{x.hidden=false});$('#more').hidden=true;loadDays()};
 $('#order').onchange=()=>{albumGeneration++;days=sortDays(days,$('#order').value);renderDays();loadDays()};
 const albumCache=new Map();
-function album(u){
- if(!albumCache.has(u))albumCache.set(u,fetch('/api/album?u='+encodeURIComponent(u)).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw Error(j.error||'no se pudo abrir');return {url:u,cut:(j.photos||[]).length>=FULL,photos:(j.photos||[]).filter(p=>!p.v&&url(p.u))}}).catch(e=>{albumCache.delete(u);return {url:u,error:e.message,photos:[]}}));
+function album(u,fresh){
+ if(!albumCache.has(u))albumCache.set(u,fetch('/api/album?u='+encodeURIComponent(u),fresh?{cache:'reload'}:{}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw Error(j.error||'no se pudo abrir');return {url:u,cut:(j.photos||[]).length>=FULL,photos:(j.photos||[]).filter(p=>!p.v&&url(p.u))}}).catch(e=>{albumCache.delete(u);return {url:u,error:e.message,photos:[]}}));
  return albumCache.get(u);
 }
 /** Lee los álbumes de un día y se queda con sus fotos. */
@@ -83,8 +83,37 @@ async function loadDays(open){
  if(open&&gen===albumGeneration&&!document.querySelector('.alb-h[aria-expanded=true]')){const x=all.find(y=>y.photos.length);if(x)openDay(days.indexOf(x),true)}
 }
 const link=(u,t)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+t+' ↗</a>';
+const rowsOf=x=>data.rows.filter(r=>r.d===x.d&&x.trips.some(t=>t.r===(r.r||'')&&t.s===(r.s||'')));
+/** Un día sin fotos: buscarlas en Google Fotos y poner su álbum. */
+const fixForm=x=>isDay(x.d)?'<a class="btn-go" href="'+esc(googleDay(x.d))+'" target="_blank" rel="noopener">Tus Google Fotos de ese día ↗</a><form class="fix" novalidate><label>Álbum de ese día<input name="u" type="url" inputmode="url" autocomplete="off" placeholder="https://photos.app.goo.gl/…"></label><button>Guardar álbum</button><p class="muted" role="status">En Google Fotos, crea el álbum, compártelo con un enlace y pégalo aquí.</p></form>':'';
+async function saveFix(x,link){
+ for(const r of rowsOf(x)){
+  const q=await api('/api/companions/albumes',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({key:tripKey(r),url:link})}),j=await q.json().catch(()=>({}));
+  if(!q.ok||!j.ok)throw Error(j.error||'Error '+q.status);
+  if(link)fixes[tripKey(r)]=link;else delete fixes[tripKey(r)];
+ }
+ x.albums=[...new Set(rowsOf(x).flatMap(r=>[fixes[tripKey(r)],...r.albums||[]]))].filter(url);x.parts=null;
+ const i=days.indexOf(x);if(i<0)return;
+ delete boxOf(x).querySelector('.alb-b').dataset.ready;await openDay(i,true);
+}
+$('#albums').onsubmit=async e=>{
+ e.preventDefault();
+ const f=e.target,x=days[Number(f.closest('.alb').dataset.i)],say=(t,err)=>{const p=f.querySelector('[role=status]');p.textContent=t;p.classList.toggle('bad',!!err)},b=f.querySelector('button'),u=f.elements.u.value.trim();
+ if(!/^https:\/\/(photos\.app\.goo\.gl|photos\.google\.com)\/./.test(u)){say('Pega un enlace de Google Fotos, de los que empiezan por https://photos.app.goo.gl/',true);return}
+ b.disabled=true;say('Mirando las fotos del álbum…');
+ try{
+  if(f.dataset.sure!==u){
+   albumCache.delete(u);const a=await album(u,true);
+   if(a.error||!a.photos.length){albumCache.delete(u);say('No se ven fotos en ese enlace. En Google Fotos, abre el álbum, pulsa «Compartir» y crea un enlace.',true);return}
+   const on=photosOn(a.photos,x.d,taken.get(u));
+   if(!on.list.length||on.undated){f.dataset.sure=u;b.textContent='Guardar igualmente';say((on.undated?'Sus fotos no llevan fecha':'No tiene fotos del '+day(x.d)+': son del '+on.others.slice(0,3).map(o=>day(o.d)).join(', ')+(on.others.length>3?'…':''))+(a.cut?'. Google solo da las '+FULL+' primeras, así que puede haberlas más adelante':'')+'.',true);return}
+  }
+  await saveFix(x,u);message('Álbum guardado. Queda pendiente de pasar a la hoja.');
+ }catch(err){say('No se ha guardado: '+err.message,true)}finally{b.disabled=false}
+};
 function notes(x){
  const own=new Set(days.map(y=>y.d)),out=[];
+ if(pendingAlbums(rowsOf(x),fixes).length)out.push('Álbum puesto desde el panel, pendiente de pasar a la hoja. <button type="button" data-unfix>Deshacer</button>');
  for(const a of x.parts){
   if(a.error){out.push('No se ha podido leer un álbum: '+esc(a.error)+'. '+link(a.url,'Abrir el enlace'));continue}
   if(a.undated)out.push('Las fotos de un álbum no llevan fecha: pueden ser de otro día. '+link(a.url,'Abrir en Google Fotos'));
@@ -106,7 +135,7 @@ async function openDay(i,open){
  await loadDay(x);if(gen!==albumGeneration)return;
  if(!x.parts.some(p=>p.error))body.dataset.ready='1';
  head.querySelector('.alb-n').textContent=countText(x);
- body.innerHTML=(x.photos.length?'<div class="wall">'+x.photos.map((p,k)=>'<div class="shot" style="--r:'+((p.w/p.h)||1.33).toFixed(3)+'" data-u="'+esc(p.url)+'"><button class="shot-i" data-view="'+k+'" aria-label="Ver la foto '+(k+1)+' en grande"><img loading="lazy" src="'+esc(preview(p.url,400))+'" alt="" referrerpolicy="no-referrer"></button><button class="star" data-star="'+k+'"></button></div>').join('')+'</div>':'<p>'+(x.albums.length?'No hay fotos de ese día en los álbumes de la hoja.':'Este descenso no tiene álbum en la hoja.')+'</p>')+notes(x);
+ body.innerHTML=(x.photos.length?'<div class="wall">'+x.photos.map((p,k)=>'<div class="shot" style="--r:'+((p.w/p.h)||1.33).toFixed(3)+'" data-u="'+esc(p.url)+'"><button class="shot-i" data-view="'+k+'" aria-label="Ver la foto '+(k+1)+' en grande"><img loading="lazy" src="'+esc(preview(p.url,400))+'" alt="" referrerpolicy="no-referrer"></button><button class="star" data-star="'+k+'"></button></div>').join('')+'</div>':'<p>'+(x.albums.length?'No hay fotos de ese día en los álbumes de la hoja.':'Este descenso no tiene álbum en la hoja.')+'</p>'+fixForm(x))+notes(x);
  paintStars();
 }
 const isMarked=p=>selected(person).marked.some(x=>x.url===p.url);
@@ -129,6 +158,8 @@ function mark(p){
 $('#albums').onclick=e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.day){openDay(Number(b.dataset.day));return}
+ if(b.closest('.fix'))return;
+ if(b.hasAttribute('data-unfix')){b.disabled=true;saveFix(days[Number(b.closest('.alb').dataset.i)],null).catch(e=>{b.disabled=false;message('No se ha deshecho: '+e.message,true)});return}
  const a=days[Number(b.closest('.alb').dataset.i)];
  if(b.dataset.star)mark(a.photos[Number(b.dataset.star)]);
  if(b.dataset.view)view({list:a.photos,at:Number(b.dataset.view),src:p=>preview(p.url,1600),thumb:p=>preview(p.url,400),marked:isMarked,mark,use:setAvatar});

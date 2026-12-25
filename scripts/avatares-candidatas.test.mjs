@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { daysOf, photosOn, sortDays, toggle } from '../public/admin/companeros/fotos/albumes.js';
+import { onRequest } from '../functions/api/companions/[[path]].js';
+import { DatabaseSync } from 'node:sqlite';
+import { daysOf, googleDay, pendingAlbums, photosOn, sheetAlbums, sortDays, toggle, tripKey } from '../public/admin/companeros/fotos/albumes.js';
 import { normalizePhotoSelection, publicPhotoSelections } from '../functions/_lib/companion-photos.js';
 
 const at = (d) => ({ t: Date.parse(d + 'T12:00:00Z') });
@@ -39,4 +41,27 @@ test('las candidatas se guardan, con tope, y nunca son públicas', () => {
   assert.equal(s.candidates.length, 1);
   assert.equal(normalizePhotoSelection({ candidates: Array(41).fill(p) }), null);
   assert.deepEqual(publicPhotoSelections({ ana: s }, [{ id: 'ana', publish: true }]).ana, {});
+});
+test('búsqueda de un día en Google Fotos', () => assert.equal(decodeURIComponent(googleDay('2026-12-13')), 'https://photos.google.com/u/1/search/13 de diciembre de 2026'));
+test('el álbum del día pasa a la hoja sin perder los que solo están en esa fila', () => {
+  const rows = [{ row: 26, d: '2022-04-18', r: 'Segre', s: 'Final', albums: ['a', 'b'] }, { row: 800, d: '2026-12-13', r: 'Segre', s: 'Final', albums: ['a', 'b'] }, { row: 9, d: '2026-01-01', r: 'Ter', s: '', albums: ['x', 'y'] }];
+  assert.deepEqual(sheetAlbums(rows[1], 'n', rows), { first: 'n', second: 'a', lost: [] });
+  assert.deepEqual(sheetAlbums(rows[2], 'n', rows), { first: 'n', second: 'x', lost: ['y'] });
+  const fix = { [tripKey(rows[1])]: 'n' };
+  assert.deepEqual(pendingAlbums(rows, fix).map((x) => x.row.row), [800]);
+  assert.equal(pendingAlbums([{ ...rows[1], albums: ['n', 'a'] }], fix).length, 0, 'cuando la hoja ya lo tiene, deja de estar pendiente');
+});
+test('guardar y quitar el álbum de un descenso, solo administración', async () => {
+  const sql = new DatabaseSync(':memory:'), make = (q, a = []) => ({ bind: (...v) => make(q, v), first: async () => sql.prepare(q).get(...a) ?? null, all: async () => ({ results: sql.prepare(q).all(...a) }), run: async () => sql.prepare(q).run(...a) });
+  const env = { DB: { prepare: (q) => make(q) }, ADMIN_TOKEN: 'k' };
+  const go = async (path, method = 'GET', body, admin = true) => { const r = await onRequest({ env, params: { path: [path] }, request: new Request('https://x.test/api/companions/' + path, { method, body: body && JSON.stringify(body), headers: admin ? { authorization: 'Bearer k' } : {} }) }); return { status: r.status, body: await r.json() }; };
+  await go('data', 'POST', { companions: [{ id: 'ana' }], rows: [{ row: 1, d: '2026-12-13', r: 'Segre', s: 'Final' }] });
+  const key = '2026-12-13|Segre|Final', url = 'https://photos.app.goo.gl/abc';
+  assert.equal((await go('albumes', 'GET', null, false)).status, 401);
+  assert.equal((await go('albumes', 'PUT', { key, url }, false)).status, 401);
+  assert.equal((await go('albumes', 'PUT', { key, url: 'https://otra.test/a' })).status, 400);
+  assert.equal((await go('albumes', 'PUT', { key: '2026-12-14|Segre|Final', url })).status, 404);
+  assert.equal((await go('albumes', 'PUT', { key, url })).status, 200);
+  assert.deepEqual((await go('albumes')).body, { [key]: url });
+  await go('albumes', 'PUT', { key, url: null }); assert.deepEqual((await go('albumes')).body, {});
 });

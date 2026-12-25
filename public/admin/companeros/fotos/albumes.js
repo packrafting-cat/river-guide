@@ -39,6 +39,20 @@ export function photosOn(photos, d, taken = []) {
     others: [...count].filter(([k]) => k !== use).map(([k, n]) => ({ d: k, n })).sort((a, b) => b.d.localeCompare(a.d)),
   };
 }
+/** Búsqueda por fecha en Google Fotos. «u/1»: la segunda cuenta de Google del navegador, que es donde Sergi tiene sus fotos. */
+export const googleDay = (d) => 'https://photos.google.com/u/1/search/' + encodeURIComponent(new Date(num(d)).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }));
+/** Qué descenso es una fila, aunque la hoja cambie de orden. La misma clave usa /api/companions/albumes. */
+export const tripKey = (r) => [r.d, r.r, r.s].map((v) => v || '').join('|');
+/**
+ * Lo que tiene que quedar en la fila de la hoja al ponerle su álbum: [photosUrl, photos2Url].
+ * Sigue uno de los de antes, para no dejar sin fotos la ficha del tramo: mejor el que no está en ninguna otra fila. «lost»: los que se perderían.
+ */
+export function sheetAlbums(row, url, rows) {
+  const old = (row.albums || []).filter((u) => u !== url), only = old.filter((u) => !rows.some((r) => r.row !== row.row && (r.albums || []).includes(u)));
+  return { first: url, second: only[0] || old[0] || '', lost: only.slice(1) };
+}
+/** Álbumes puestos en el panel que la hoja aún no tiene. fixes: { clave: enlace } → [{ row, url }] */
+export const pendingAlbums = (rows, fixes) => rows.filter((r) => fixes[tripKey(r)] && !(r.albums || []).includes(fixes[tripKey(r)])).map((row) => ({ row, url: fixes[tripKey(row)] }));
 /** Añade la foto a las candidatas, o la quita si ya estaba. */
 export const toggle = (list, p) => (list.some((x) => x.url === p.url) ? list.filter((x) => x.url !== p.url) : [...list, p]);
 export const MAX_CANDIDATES = 40;
