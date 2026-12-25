@@ -15,6 +15,7 @@ import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml
 import { gradeClass } from '../public/js/config.js';
 import { hazardBox, hazardInfo, hazardLine } from '../public/js/peligros.js';
 import { embedHtml } from '../public/js/incrustado.js';
+import { rangeInBlock } from '../public/js/rango-modelo.js';
 import { riverMapUrl } from '../public/js/rivermap-enlace.js';
 import { articleHtml, chroniclesHtml } from '../public/js/cronicas.js';
 import { loopToggleHtml } from '../public/js/track-draw.js';
@@ -369,7 +370,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
 
       <div class="tr-full">
       ${hasFlow ? `<section id="caudal" class="tr-block"><h2>Caudal</h2>
-        ${f.min || f.good || f.max ? `<div class="flow">${f.min ? `<span><small>Mín.</small>${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small>${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small>${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div><p class="note">${f.references?.length ? `Rangos del medidor ${s.rivermap ? "que usa RiverMap" : "propio"}${f.gauge ? " (" + esc(f.gauge) + ")" : ""}; no aplicables a ${s.rivermap ? "la estación oficial de esta ficha" : "las estaciones orientativas"}.` : (s.rivermap || moved ? "Rango orientativo de RiverMap.": s.dataSource === "sup-embalses-rios" ? "Rango orientativo del libro «Rutas SUP en embalses y ríos»." : s.dataSource === "al-sur-del-pirineo" ? "Rango orientativo del libro «Al sur del Pirineo»." : "Rango orientativo de Packrafting.cat.")}</p>` : ''}
+        ${f.min || f.good || f.max ? ((row) => (rangeInBlock(f) ? `<noscript>${row}</noscript>` : row))(`<div class="flow">${f.min ? `<span><small>Mín.</small>${esc(f.min)}</span>` : ''}${f.good ? `<span class="good"><small>Óptimo</small>${esc(f.good)}</span>` : ''}${f.max ? `<span><small>Máx.</small>${esc(f.max)}</span>` : ''}${f.units ? `<em>${esc(f.units)}</em>` : ''}</div><p class="note">${f.references?.length ? `Rangos del medidor ${s.rivermap ? "que usa RiverMap" : "propio"}${f.gauge ? " (" + esc(f.gauge) + ")" : ""}; no aplicables a ${s.rivermap ? "la estación oficial de esta ficha" : "las estaciones orientativas"}.` : (s.rivermap || moved ? "Rango orientativo de RiverMap.": s.dataSource === "sup-embalses-rios" ? "Rango orientativo del libro «Rutas SUP en embalses y ríos»." : s.dataSource === "al-sur-del-pirineo" ? "Rango orientativo del libro «Al sur del Pirineo»." : "Rango orientativo de Packrafting.cat.")}</p>`) : ''}
         ${gauge.name ? `<p>Medidor: ${gauge.url ? `<a href="${esc(gauge.url)}" target="_blank" rel="noopener">${esc(gauge.name)} ↗</a>` : esc(gauge.name)}</p>` : ''}
         ${live ? '<div data-flow-live></div>' : ''}
       </section>` : ''}

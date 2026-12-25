@@ -67,3 +67,17 @@ test('RiverMap: dos fichas nuevas seguidas no agotan el límite de la clave', as
     asked = 0; await redFetch(id, null, { ...env, DB: null }); assert.equal(asked, 2, 'sin base de datos');
   } finally { globalThis.fetch = old; }
 });
+
+test('la fila «Mín. · Óptimo · Máx.» solo falta donde el bloque ya enseña el rango', async () => {
+  const { rangeInBlock } = await import('../public/js/rango-modelo.js');
+  const ranges = [{ src: 'Rivermap', on: 'q', min: 6, gmin: 78, gmax: 200, max: 250 }], st = (o) => ({ ranges, stations: [{ src: 'x', id: '1', ...o }] });
+  assert.equal(rangeInBlock(st({ api: true })), true);
+  assert.equal(rangeInBlock(st({ src: 'saih-ebro' })), true, 'lo lee el navegador');
+  for (const f of [st({ api: false }), st({ api: true, reference: true }), { ranges }, { ranges: [], stations: [{ api: true }] }, null]) assert.equal(rangeInBlock(f), false);
+});
+test('si no hay gráfico con el rango, el bloque lo escribe', async () => {
+  const r = { min: 10, gmin: 15, gmax: 30, max: 40 };
+  assert.match(await draw(r, [5]), /Rango recomendado \(Rivermap\): mín\. 10 m³\/s · ideal 15–30 m³\/s · máx\. 40 m³\/s\./, 'una sola lectura no da gráfico');
+  assert.doesNotMatch(await draw(r, [5, 6, 7]), /Rango recomendado/);
+  assert.doesNotMatch(await draw(null, [5]), /Rango recomendado/);
+});
