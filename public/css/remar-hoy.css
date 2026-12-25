@@ -44,3 +44,16 @@ html[data-theme=dark] .rh-page{--rh-surface:#192a34;--rh-good:#9ce3b9;--rh-good-
 .rh-page [hidden]{display:none!important}.rh-page button:focus-visible,.rh-page a:focus-visible,.rh-page input:focus-visible,.rh-page select:focus-visible,.rh-page textarea:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px}
 @media(max-width:900px){.rh-layout{grid-template-columns:minmax(0,275px) minmax(0,1fr);gap:16px}.rh-card{grid-template-columns:100px minmax(0,1fr);gap:12px}.rh-actions{grid-column:2;display:flex;flex-wrap:wrap;justify-content:start}.rh-cover{grid-row:span 2}.rh-panel{padding:15px}}
 @media(max-width:720px){.rh-main{padding:20px 12px}.rh-heading{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:18px}.rh-layout{grid-template-columns:1fr;gap:16px}.rh-header small{display:none}.rh-panel input,.rh-panel select{min-height:44px}.rh-map-panel{margin-bottom:12px}.rh-card{grid-template-columns:98px minmax(0,1fr);padding:10px;gap:10px}.rh-card h3{font-size:.99rem}.rh-share-button{width:100%}.rh-share-input{flex-wrap:wrap}.rh-share-input input{flex-basis:100%}.rh-share-actions .btn{flex:1 1 125px}.rh-share-panel{padding:15px}}
+
+/* Preferencias visibles: controles nativos, selección clara y área táctil de toda la tarjeta. */
+.rh-choices{border:0;padding:0;margin:18px 0 0;min-width:0}
+.rh-choices legend{font-size:.92rem;font-weight:750;padding:0;margin:0 0 8px}
+.rh-choice-hint{margin:0 0 8px}
+.rh-panel .rh-choice{display:grid;grid-template-columns:24px minmax(0,1fr) 18px;align-items:center;gap:8px;min-height:44px;padding:8px 9px;margin:0 0 6px;border:1px solid var(--rh-border);border-radius:8px;background:var(--rh-surface);cursor:pointer;font-size:.86rem;font-weight:400}
+.rh-panel .rh-choice input[type=radio]{grid-column:3;grid-row:1;width:17px;height:17px;min-height:0;padding:0;margin:0;accent-color:#16734c;cursor:pointer}
+.rh-choice-icon{grid-column:1;grid-row:1;font-size:1.16rem;text-align:center;line-height:1}
+.rh-choice-copy{grid-column:2;grid-row:1;display:grid;gap:2px;min-width:0;line-height:1.25;overflow-wrap:anywhere}
+.rh-choice-copy strong{font-weight:650;color:var(--ink)}.rh-choice-copy small{color:var(--muted);font-size:.75rem}
+.rh-panel .rh-choice:has(input:checked){border-color:var(--rh-good);background:var(--rh-good-bg)}
+.rh-panel .rh-choice:has(input:focus-visible){outline:2px solid var(--accent-ink);outline-offset:2px}
+@media(hover:hover){.rh-panel .rh-choice:hover{border-color:var(--rh-good)}}
