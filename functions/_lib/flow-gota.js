@@ -4,6 +4,7 @@
  *
  * Para las cuencas cuya web no podemos leer. Júcar: saih.chj.es pide una comprobación del navegador, que no se esquiva.
  * Cantábrico: su servicio de datos no admite peticiones de fuera de su web. Tajo: su web no tiene servicio de datos ni enlaces por estación.
+ * Ebro: su servidor no contesta a Cloudflare ni a GitHub; aquí llega cada 15 min, con unos 20 de retraso (flow-saih-ebro.js).
  * El código de la estación sigue siendo el del SAIH (el del enlace de la hoja); aquí se empareja con el identificador de GOTA.
  *
  * Es el servicio del propio visor, sin documentar: puede cambiar sin aviso. Da una lectura cada 10 min, con el retraso de cada cuenca
@@ -60,6 +61,32 @@ export const GOTA = {
     39159: { el: '01961577-4f59-7c10-b778-5cc820198643', roea: 3502, name: 'Pozo del Rey' }, // Tiétar
     'AR29-AR34': { sum: ['AR29', 'AR34'], roea: null, name: 'Tiétar en Ramacastañas + Arenal' },
     'AR35-AR06-AR37': { sum: ['AR35', 'AR06', 'AR37'], roea: null, name: 'Alagón + Francia + Cuerpo de Hombre' },
+  },
+  // Ebro: el código es el del SAIH (en GOTA, «ES091_A059»). Sin `roea`: su histórico lo da el propio SAIH (flow-ebro.js).
+  // No está E051 (Canelles): es un embalse, sin caudal ni nivel de río. Identificadores: https://observatorioagua.miteco.es/api/Map/product/element
+  'saih-ebro': {
+    A017: { el: '019e97a2-f9ea-746e-8b1f-e3bb59000e7e', roea: null, name: 'Cinca en Fraga' }, // nivel parado desde el 24/12/2026: lo da RiverMap
+    A026: { el: '019e97a3-1aee-7cf5-b7ba-f182605a6cf2', roea: null, name: 'Ebro en Arroyo' },
+    A027: { el: '019e97a3-1d7e-7d88-9e5c-0821f15f1a30', roea: null, name: 'Ebro en Tortosa' },
+    A034: { el: '019e97a3-2a6a-7a04-bb50-8b37ec292f84', roea: null, name: 'Najerilla en Mansilla' },
+    A040: { el: '019e97a3-34bf-7054-b437-29226753e7f5', roea: null, name: 'Ara en Boltaña' },
+    A047: { el: '019e97a3-3af7-78b2-b8f8-dfc995772ae8', roea: null, name: 'Isábena en Capella' },
+    A059: { el: '019e97a3-4eb3-7f1d-9a1e-0707b97a5cc5', roea: null, name: 'Gállego en Santa Eulalia' },
+    A061: { el: '019e97a3-5148-73f3-befe-a4fef81fba04', roea: null, name: 'Aragón Subordán en Javierregay' },
+    A062: { el: '019e97a3-5351-7e23-b8e2-08325cb66606', roea: null, name: 'Veral en Biniés' },
+    A064: { el: '019e97a3-5753-767d-a710-ba32b21f2bf2', roea: null, name: 'Salazar en Aspurz' },
+    A070: { el: '019e97a3-6138-7a09-a1a2-baf6a9594593', roea: null, name: 'Urederra en Eraul' },
+    A092: { el: '019e97a3-815c-74a0-8b49-3a40261f1fdc', roea: null, name: 'Nela en Trespaderne' },
+    A093: { el: '019e97a3-8355-7871-857d-d2fe4ab908c7', roea: null, name: 'Oca en Oña' },
+    A102: { el: '019e97a3-94d8-7937-ae5d-2876a03ab0c3', roea: null, name: 'Noguera Pallaresa en Collegats' },
+    A145: { el: '019e97a3-b2bf-77ae-9b9a-1a397edce99a', roea: null, name: 'Ésera en Eriste' },
+    A163: { el: '019e97a3-c298-711d-b1c3-bab25becee43', roea: null, name: 'Ebro en Ascó' },
+    A166: { el: '019e97a3-c674-7b03-bba5-c031f112dd9b', roea: null, name: 'Jerea en Virués' },
+    A172: { el: '019e97a3-ca80-7016-8baf-6850225af336', roea: null, name: 'Cinca en Lafortunada' },
+    A252: { el: '019e97a3-f7f9-780e-9bd3-43d8e7f8e750', roea: null, name: 'Noguera Pallaresa en Escaló' },
+    A258: { el: '019e97a4-0018-75f9-80c2-13f692edc480', roea: null, name: 'Ésera en Campo' },
+    A381: { el: '019e97a4-714d-70cb-8912-2a385c49b329', roea: null, name: 'Ésera en el congosto de Olvena' },
+    A383: { el: '019e97a4-715a-7e8a-b9a5-6dd03ac3845e', roea: null, name: 'Ara en Broto' }, // solo nivel
   },
 };
 export const gotaStation = (src, id) => (Object.hasOwn(GOTA, src) && Object.hasOwn(GOTA[src], id) ? GOTA[src][id] : null);
