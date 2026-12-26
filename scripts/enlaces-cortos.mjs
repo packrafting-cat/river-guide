@@ -1,6 +1,6 @@
 /**
- * Enlaces cortos go.packrafting.cat: de la pestaña «Enlaces cortos» (Nombre · Destino) a public/data/enlaces-cortos.json,
- * que es la lista que lee workers/enlaces-cortos/worker.js. La clave se normaliza igual que allí.
+ * Enlaces cortos go.packrafting.cat: de la pestaña «Enlaces cortos» (Nombre · Destino) y de los ríos de «Rutas»
+ * (uno por río, sin escribirlo en la pestaña) a public/data/enlaces-cortos.json, que es la lista que lee workers/enlaces-cortos/worker.js. La clave se normaliza igual que allí.
  */
 export const shortKey = (v) => String(v || '').trim()
   .replace(/^https?:\/\//i, '').replace(/^go\.packrafting\.cat\//i, '')
@@ -27,4 +27,11 @@ export function shortLinks(rows) {
     else links.set(key, to);
   });
   return { links: Object.fromEntries([...links].sort(([a], [b]) => (a < b ? -1 : 1))), issues };
+}
+
+/** Un enlace por río, con el nombre de su página (`soca` → /rios/soca/). Lo que ya está en la pestaña manda. */
+export function withRivers(links, slugs, site) {
+  const out = { ...links };
+  for (const s of slugs) if (!Object.hasOwn(out, s)) out[s] = `${site}/rios/${s}/`;
+  return Object.fromEntries(Object.entries(out).sort(([a], [b]) => (a < b ? -1 : 1)));
 }

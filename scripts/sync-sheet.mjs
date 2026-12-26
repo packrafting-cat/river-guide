@@ -60,7 +60,7 @@ import { citedBook, flowRanges, fromSheet } from './flow-ranges.mjs';
 import { extractRange, matchRangeGauge, useRiverMapGauge } from './range-gauge.mjs';
 import { asRutas, riverMapSection, RIVERMAP_SOURCE } from './rivermap-layer.mjs';
 import { computedTracks, writeRiverMapTracksLayer } from './rivermap-cauces.mjs';
-import { shortLinks } from './enlaces-cortos.mjs';
+import { shortLinks, withRivers } from './enlaces-cortos.mjs';
 import { chronicle, mergeChronicles, urlsIn, chronicleIndex } from './cronicas.mjs';
 import { hasActionsOIDC, ingestGet, ingestPost, waitForIngest } from './ingest-oidc.mjs';
 
@@ -631,7 +631,7 @@ async function main() {
       await loadCompanions(token);
       await loadGear(token);
       await loadExtras(token);
-      await writeShortLinks(token);
+      await loadShortLinks(token);
     }
   }
 
@@ -760,6 +760,7 @@ async function main() {
 
   const pages = await buildSitePages(sections, { publicDir: path.join(ROOT, 'public'), cacheDir: CACHE, site: SITE, baseline: '2026-12-16T00:00:00.000Z', imported });
   console.log(`Páginas para compartir actualizadas: ${pages.written}; tramos nuevos: ${pages.fresh.length ? pages.fresh.join(', ') : 'ninguno'}.`);
+  await writeShortLinks(sections);
   const announce = await pendingAnnouncements(sections, CACHE);
   if (announce) console.log(`Avisos pendientes: ${announce.ids.join(', ')}`);
   const updates = rows ? await followUpdates(sections) : [];
@@ -1159,16 +1160,21 @@ async function localCover(b) {
     return b.cover;
   }
 }
-/** Pestaña «Enlaces cortos» → data/enlaces-cortos.json. Si no se puede leer o está vacía, se queda la lista anterior. */
-async function writeShortLinks(token) {
+/** Pestaña «Enlaces cortos» + un enlace por río → data/enlaces-cortos.json. Si la pestaña no se puede leer o está vacía, se queda la lista anterior. */
+let SHORT = null;
+async function loadShortLinks(token) {
   try {
     const { links, issues } = shortLinks(await readTab(token, 'Enlaces cortos'));
-    const n = Object.keys(links).length;
     for (const x of issues) console.log(`Enlaces cortos: ${x}.`);
-    if (!n) { console.log('Enlaces cortos: ninguno; se conserva la lista anterior.'); return; }
-    await writeIfChanged(path.join(OUT, 'enlaces-cortos.json'), { links });
-    console.log(`Enlaces cortos: ${n}.`);
+    if (Object.keys(links).length) SHORT = links;
+    else console.log('Enlaces cortos: ninguno; se conserva la lista anterior.');
   } catch (e) { console.log(`Enlaces cortos: ${e.message}`); }
+}
+async function writeShortLinks(sections) {
+  if (!SHORT) return;
+  const links = withRivers(SHORT, sections.map(riverSlug), SITE);
+  await writeIfChanged(path.join(OUT, 'enlaces-cortos.json'), { links });
+  console.log(`Enlaces cortos: ${Object.keys(links).length} (${Object.keys(SHORT).length} de la pestaña).`);
 }
 async function writeExtras(sections) {
   await writeIfChanged(path.join(OUT, 'colaboradores.json'), COLABS);
