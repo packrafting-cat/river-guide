@@ -20,3 +20,12 @@ node --test scripts/calendario-papel.test.mjs
 ## Acabado y personalizado
 
 En `/admin/calendario/`, «Dar por acabado» guarda una copia (láminas, eventos y festivos) que los socios pueden descargar y personalizar en `/calendario-2027/mio/`: fotos, título y fechas propias. El editor es el mismo para los dos (`public/admin/calendario/editor.js`). De cada personalizado solo se guarda lo que cambia, y solo lo ve su dueño. Si un socio retira una foto que ya estaba en un calendario acabado, ese calendario deja de ofrecerse hasta que el equipo la cambie.
+
+## Varias versiones de cada calendario
+
+De Packrafters y de Paisajes puede haber hasta seis versiones, y cada socio escoge la suya. Se crean, se nombran y se borran en la tira de arriba de `/admin/calendario/` y `/admin/calendario/explorar/` (`versiones.js`), copiando las láminas de otra o vacías.
+
+- **Clave:** la primera es el tipo (`paisajes`) y las demás llevan un número (`paisajes~2`). Va donde antes iba el tipo: `laminas.tipo`, `acabado:<clave>` en `cal_ajustes` y `tipo` en `cal_mio`. Los nombres, en `cal_versiones`. Las fotos candidatas y los votos son del calendario, comunes a todas sus versiones.
+- **Qué ven los socios:** solo las que se dan por acabadas, cada una por separado. Salen con su portada en `/calendario-2027/` y con los doce meses en `/calendario-2027/mio/`. Quien ya tiene el suyo puede pasarlo a otra versión sin perder título, fechas ni láminas cambiadas.
+- **Pedido de papel:** con dos o más versiones acabadas de un calendario, hay que decir cuál (`cal_pedidos.versiones`). El panel suma los de cada una.
+- **Borrar:** no se puede si los socios la ven o si alguien ya la ha escogido.

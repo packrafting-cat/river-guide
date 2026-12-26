@@ -3,6 +3,7 @@ import test, { mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { onRequest } from '../functions/api/calfotos/[[path]].js';
+import { onRequest as laminas } from '../functions/api/laminas/[[path]].js';
 import { onRequestGet as album } from '../functions/api/album.js';
 import { ensureAuth, openSession } from '../functions/_lib/auth.js';
 import { ensureReferences } from '../functions/_lib/references.js';
@@ -13,7 +14,7 @@ import { comoEventos, faltas, leerMio } from '../public/js/calendario-mio-modelo
 import { mes } from '../public/admin/calendario/modelo.js';
 import { buscar } from '../public/admin/calendario/candidatas/personas.js';
 import { leerFrase } from '../functions/_lib/describir.js';
-import { leerPedido, mesDe, talla } from '../public/js/calendario-fotos-modelo.js';
+import { esClave, largo, leerPedido, mesDe, talla } from '../public/js/calendario-fotos-modelo.js';
 
 const SITE = 'https://kayak-whitewater-river-guide.packrafting.cat';
 const abierto = Date.parse('2026-12-28T10:00:00Z');
@@ -37,7 +38,8 @@ async function sitio() {
     return { s: r.status, j: await r.json() };
   };
   const equipo = (n, x = {}) => go('equipo', 'edu', 'POST', { fotos: Array.from({ length: n }, (_, i) => foto(i + 1)), tipo: 'packrafters', estado: 'si', ...x });
-  return { sql, go, equipo, db: env.DB, env };
+  const lamina = async (path, method = 'GET', body) => { const r = await laminas({ env, params: { path: path.split('/') }, request: new Request(`${SITE}/api/laminas/${path}`, { method, headers: { origin: SITE, cookie: galleta.edu }, ...(body ? { body: JSON.stringify(body) } : {}) }) }); return { s: r.status, j: await r.json() }; };
+  return { sql, go, equipo, lamina, db: env.DB, env };
 }
 const propia = (n, x) => ({ fotos: [foto(n)], tipo: 'packrafters', autor: 'Ana Ruiz', permiso: true, ...x });
 
@@ -89,7 +91,7 @@ test('láminas de otros años: las pone el equipo y las ven los socios', async (
 });
 test('pedidos: sin prisa, en una quedada, en casa o solo participar', async () => {
   assert.ok(leerPedido({ entrega: 'prisa', paisajes: 0, packrafters: 0 }).error); assert.ok(leerPedido({ entrega: 'encuentro', paisajes: 1, packrafters: 0 }).error); assert.ok(leerPedido({ entrega: 'prisa', paisajes: 9, packrafters: 0 }).error); assert.ok(leerPedido({ entrega: 'toString' }).error);
-  assert.deepEqual(leerPedido({ entrega: 'solo', paisajes: 3, packrafters: 1 }).pedido, { entrega: 'solo', paisajes: 0, packrafters: 0, encuentro: '' });
+  assert.deepEqual(leerPedido({ entrega: 'solo', paisajes: 3, packrafters: 1 }).pedido, { entrega: 'solo', paisajes: 0, packrafters: 0, encuentro: '', versiones: {} });
   const { go } = await sitio();
   assert.equal((await go('pedido', 'ana', 'PUT', { entrega: 'prisa', paisajes: 1, packrafters: 2 })).s, 200);
   const p = (await go('pedidos', 'admin')).j.pedidos; assert.deepEqual([p.length, p[0].de, p[0].paisajes, p[0].packrafters], [1, 'ana', 1, 2]);
@@ -126,7 +128,7 @@ test('un calendario solo se da por acabado si no falta nada, y a los socios no l
   assert.deepEqual((await go('mio', 'ana')).j, { acabados: {}, mio: null });
   assert.equal((await go('acabado/paisajes', 'edu', 'PUT', entero())).s, 200); assert.equal((await go('mio', 'eva')).s, 403);
   const { acabados } = (await go('mio', 'ana')).j; assert.deepEqual(Object.keys(acabados), ['paisajes']); assert.ok(!JSON.stringify(acabados).includes('privado')); assert.ok(!('secreto' in acabados.paisajes.eventos[0]));
-  assert.deepEqual((await go('', 'ana')).j.acabados, ['paisajes']); assert.ok((await go('acabado', 'edu')).j.paisajes);
+  assert.deepEqual((await go('', 'ana')).j.acabados, [{ clave: 'paisajes', nombre: '', portada: src(1) }]); assert.ok((await go('acabado', 'edu')).j.paisajes);
   await go('acabado/paisajes', 'edu', 'DELETE'); assert.deepEqual((await go('mio', 'ana')).j.acabados, {});
 });
 test('el personalizado solo lo ve su dueño, no se pisa desde otro dispositivo y se puede borrar', async () => {
@@ -138,7 +140,7 @@ test('el personalizado solo lo ve su dueño, no se pisa desde otro dispositivo y
 test('retirar una foto que estaba en un calendario acabado lo quita a los socios', async () => {
   const { go } = await sitio(); await go('propias', 'ana', 'POST', propia(4)); await go('equipo', 'edu', 'PUT', { ids: [1], estado: 'si' });
   for (const t of ['paisajes', 'packrafters']) await go(`acabado/${t}`, 'edu', 'PUT', entero(t === 'packrafters' ? { 3: pagina(77) } : {}));
-  assert.equal((await go('propias/1', 'ana', 'DELETE')).s, 200); assert.deepEqual((await go('', 'leo')).j.acabados, ['packrafters']);
+  assert.equal((await go('propias/1', 'ana', 'DELETE')).s, 200); assert.deepEqual((await go('', 'leo')).j.acabados.map((v) => v.clave), ['packrafters']);
 });
 test('fechas propias: solo de 2027, con sitio antes que lo demás y sin quitar los encuentros de un mes vacío', () => {
   const b = { tipo: 'paisajes', titulo: '', paginas: {} };
@@ -194,4 +196,38 @@ test('fotos subidas a la guía: solo las suyas, a tamaño de imprenta; al retira
   assert.equal((await go('', 'leo')).j.fotos.length, 0, 'nadie más las ve'); assert.equal((await publicas(db, 'calendario')).status, 404);
   assert.equal((await go(`propias/${l[0].id}`, 'ana', 'DELETE')).s, 200); assert.equal(sql.prepare("SELECT COUNT(*) AS n FROM fotos WHERE estado = 'no'").get().n, 1);
   await retirarSrc(db, 'leo', l[1].src); assert.equal((await go('', 'ana')).j.fotos.length, 1); await retirarSrc(db, 'ana', l[1].src); assert.equal((await go('', 'ana')).j.fotos.length, 0);
+});
+
+test('varias versiones: se copian con sus láminas, cada una va por su lado y los socios ven solo las acabadas', async () => {
+  const { go, lamina } = await sitio(), nueva = (x) => go('versiones', 'edu', 'POST', { tipo: 'packrafters', nombre: 'Solo rápidos', ...x });
+  assert.deepEqual((await go('versiones', 'edu')).j.versiones, [{ clave: 'packrafters', nombre: '', acabado: null }, { clave: 'paisajes', nombre: '', acabado: null }]);
+  assert.equal((await go('versiones', 'ana')).s, 403); assert.equal((await go('versiones', 'ana', 'POST', { tipo: 'packrafters', nombre: 'x' })).s, 403);
+  await lamina('2027/packrafters/3', 'PUT', { pagina: pagina(3), v: 0 });
+  assert.equal((await nueva({ nombre: ' ' })).s, 400); assert.equal((await nueva({ tipo: 'otro' })).s, 400); assert.equal((await nueva({ desde: 'paisajes' })).s, 400); assert.equal((await nueva({ desde: 'packrafters~5' })).s, 400);
+  assert.equal((await nueva({ desde: 'packrafters' })).j.clave, 'packrafters~2'); assert.equal((await nueva({ nombre: 'Vacía' })).j.clave, 'packrafters~3');
+  assert.equal((await lamina('2027/packrafters~2')).j.paginas[3].fotos[0].src, src(3)); assert.deepEqual((await lamina('2027/packrafters~3')).j.paginas, {});
+  await lamina('2027/packrafters~2/3', 'PUT', { pagina: pagina(8), v: 1 }); assert.equal((await lamina('2027/packrafters')).j.paginas[3].fotos[0].src, src(3), 'la original no cambia');
+  assert.deepEqual([(await lamina('2027/packrafters~4')).s, (await lamina('2027/packrafters~4/1', 'PUT', { pagina: pagina(1), v: 0 })).s, (await lamina('2027/otro')).s], [404, 404, 404]);
+  assert.equal((await go('acabado/packrafters~4', 'edu', 'PUT', entero())).s, 404); assert.equal((await go('acabado/packrafters~2', 'edu', 'PUT', entero())).s, 200);
+  await go('versiones', 'edu', 'PUT', { clave: 'packrafters', nombre: 'Clásica' }); await go('acabado/packrafters', 'edu', 'PUT', entero());
+  const s = (await go('', 'ana')).j.acabados; assert.deepEqual(s.map((v) => largo(v, s)), ['Packrafters · Clásica', 'Packrafters · Solo rápidos']);
+  const { acabados } = (await go('mio', 'ana')).j; assert.deepEqual(Object.keys(acabados), ['packrafters', 'packrafters~2']); assert.equal(acabados['packrafters~2'].nombre, 'Solo rápidos');
+});
+test('cada socio escoge su versión, al personalizar y al pedir; una escogida no se puede borrar', async () => {
+  const { go, sql } = await sitio(), crea = () => go('versiones', 'edu', 'POST', { tipo: 'paisajes', nombre: 'Invierno', desde: 'paisajes' }), borra = (c = 'paisajes~2') => go(`versiones/${c}`, 'edu', 'DELETE'); await crea();
+  await go('acabado/paisajes~2', 'edu', 'PUT', entero()); assert.equal((await borra()).s, 409, 'la ven los socios'); await go('acabado/paisajes~2', 'edu', 'DELETE');
+  const p = { entrega: 'prisa', paisajes: 2, packrafters: 0, versiones: { paisajes: 'paisajes~2', packrafters: 'packrafters~2' } };
+  assert.equal((await go('pedido', 'ana', 'PUT', p)).s, 200); assert.deepEqual((await go('', 'ana')).j.pedido.versiones, { paisajes: 'paisajes~2' });
+  const q = (await go('pedidos', 'admin')).j; assert.deepEqual([q.pedidos[0].versiones, q.versiones.length], [{ paisajes: 'paisajes~2' }, 3]);
+  assert.equal((await go('pedido', 'leo', 'PUT', { ...p, versiones: { paisajes: 'paisajes~3' } })).s, 400); assert.deepEqual(leerPedido({ ...p, versiones: { paisajes: 'packrafters~2' } }).pedido.versiones, {});
+  assert.equal((await borra()).s, 409, 'pedida'); await go('pedido', 'ana', 'PUT', { entrega: 'solo' });
+  await go('mio', 'leo', 'PUT', { tipo: 'paisajes~2', titulo: 'El de Leo', paginas: {}, fechas: [], v: 0 }); assert.equal((await borra()).s, 409, 'personalizada'); await go('mio', 'leo', 'DELETE');
+  assert.equal((await borra('paisajes')).s, 400); assert.equal((await borra()).s, 200); assert.equal((await borra()).s, 404); assert.equal(sql.prepare("SELECT COUNT(*) AS n FROM laminas WHERE tipo = 'paisajes~2'").get().n, 0);
+  for (let i = 0; i < 5; i++) assert.equal((await crea()).s, 200); assert.equal((await crea()).s, 409, 'seis como mucho');
+  assert.deepEqual(['paisajes', 'paisajes~6', 'paisajes~1', 'paisajes~7', 'toString', 'paisajes~2x', null].map(esClave), [true, true, false, false, false, false, false]);
+});
+test('los pedidos de antes de las versiones siguen valiendo', async () => {
+  const { go, sql } = await sitio();
+  sql.exec("CREATE TABLE cal_pedidos (uid TEXT PRIMARY KEY, paisajes INTEGER NOT NULL, packrafters INTEGER NOT NULL, entrega TEXT NOT NULL, encuentro TEXT NOT NULL DEFAULT '', entregado TEXT, updated TEXT NOT NULL); INSERT INTO cal_pedidos VALUES ('ana', 1, 0, 'prisa', '', NULL, '2026-12-25')");
+  assert.deepEqual((await go('', 'ana')).j.pedido.versiones, {}); assert.equal((await go('pedidos', 'admin')).j.pedidos[0].paisajes, 1);
 });

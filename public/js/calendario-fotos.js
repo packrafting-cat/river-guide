@@ -2,7 +2,7 @@
 import { call, login, supported } from '/js/passkey.js?v=2';
 import { dataNote } from '/js/aviso-datos.js?v=1';
 import { montarSubida } from '/js/fotos.js?v=8';
-import { ANYO, CIERRE, ENTREGA, MAX, MESES, PEDIDOS, TIPOS, conjunta, mesDe, talla } from '/js/calendario-fotos-modelo.js';
+import { ANYO, CIERRE, ENTREGA, MAX, MESES, PEDIDOS, TIPOS, conjunta, corto, largo, mesDe, talla, tipoDe } from '/js/calendario-fotos-modelo.js';
 
 const $ = (s) => document.querySelector(s), esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const dia = (d) => `${Number(d.slice(8))} de ${MESES[Number(d.slice(5, 7)) - 1].toLowerCase()}`, nombreMes = (m) => (m ? MESES[m - 1] : 'Portada');
@@ -68,10 +68,12 @@ function pintarFotos() {
   $('#lista').innerHTML = l.length ? l.map(tarjeta).join('') : `<li class="cf-nada">Todavía no hay fotos de ${nombreMes(mes).toLowerCase()}. ¿Tienes alguna? Propónla aquí abajo.</li>`;
   $('#meses').innerHTML = Array.from({ length: 13 }, (_, i) => (i + 1) % 13).map((m) => `<button type="button" data-m="${m}"${m === mes ? ' aria-current="true"' : ''} aria-label="${nombreMes(m)}, ${del(tipo, m).length} fotos">${m ? nombreMes(m).slice(0, 3) : 'Portada'}<b>${cuenta(m)}</b></button>`).join('');
 }
+/** Los calendarios acabados, con su portada: se escoge uno para verlo entero, descargarlo o personalizarlo. */
+const escoger = () => (!D.acabados.length ? '' : `<section aria-labelledby="escoge"><h2 id="escoge">${D.acabados.length > 1 ? 'Escoge tu calendario' : 'Ya tienes el calendario'}</h2><ul class="cf-vers">${D.acabados.map((v) => `<li><a href="/calendario-2027/mio/#${v.clave}">${img({ src: v.portada }, 'w500-h625-c')}<b>${esc(largo(v, D.acabados))}</b><small>Ver y descargar</small></a></li>`).join('')}</ul></section>`);
 function pintar() {
   const v = D.cierre.votos, p = D.cierre.pedidos;
   $('#view').innerHTML = `<p class="cf-plazo">${v ? `Puedes votar, proponer y cambiar de idea hasta el <b>${dia(CIERRE)}</b>. Los votos orientan; la selección final la hace el equipo.` : 'El plazo para votar ha terminado. ¡Gracias a todos!'}</p>
-    ${D.acabados.length ? '<p class="cf-acts"><a class="btn primary" href="/calendario-2027/mio/">📅 Descargar el calendario o hacerte el tuyo</a></p>' : ''}
+    ${escoger()}
     <aside id="pago" class="cf-pago" aria-label="Aportación"></aside>
     <section><div class="cf-sel"><div class="seg" id="tipos" role="group" aria-label="Qué calendario"></div><div class="cf-anyos" id="anyos" role="group" aria-label="De qué año"></div></div><p id="nota" class="meta" hidden></p><nav id="meses" class="cf-meses" aria-label="Meses"></nav><ul id="lista" class="cf-lista"></ul></section>
     <section class="cf-box" id="propias"></section><section class="cf-box" id="pedido"></section>`;
@@ -182,19 +184,21 @@ async function abrir(e) {
 // ------------------------------------------------------------- pedido
 function pintarPedido(abierto) {
   const p = D.pedido || { entrega: 'prisa', paisajes: 0, packrafters: 0, encuentro: '' }, n = (k) => `<label>${TIPOS[k]}<select name="${k}">${Array.from({ length: MAX.copias + 1 }, (_, i) => `<option${i === p[k] ? ' selected' : ''}>${i}</option>`).join('')}</select></label>`;
+  // Con varias versiones acabadas hay que decir cuál. La que ya se había elegido sigue en la lista aunque el equipo la esté retocando.
+  const pv = p.versiones || {}, cual = (k) => { const l = D.acabados.filter((v) => tipoDe(v.clave) === k); if (l.length < 2) return ''; return `<label data-cual="${k}">Qué versión de ${TIPOS[k]}<select name="v-${k}"><option value="">Elige una</option>${l.map((v) => `<option value="${v.clave}"${v.clave === pv[k] ? ' selected' : ''}>${esc(corto(v))}</option>`).join('')}${pv[k] && !l.some((v) => v.clave === pv[k]) ? `<option value="${pv[k]}" selected>La que elegiste (en revisión)</option>` : ''}</select></label>`; };
   const lugares = [...new Set([...encuentros, p.encuentro].filter(Boolean))];
   if (p.entregado) { $('#pedido').innerHTML = '<h2>Tu calendario</h2><p>✓ Ya te lo hemos dado. ¡Que lo disfrutes!</p>'; return; }
   $('#pedido').innerHTML = `<h2>Tu calendario de papel</h2><p>${abierto ? `Dinos cómo lo quieres antes del final del <b>${dia(PEDIDOS)}</b>. Participar no obliga a pedir ninguno.` : 'El pedido conjunto ya está cerrado.'}</p>
     <form><fieldset${abierto ? '' : ' disabled'}><legend class="sr">Cómo lo quieres</legend>${Object.entries(ENTREGA).map(([k, [t, d]]) => `<label class="cf-op"><input type="radio" name="entrega" value="${k}"${k === p.entrega ? ' checked' : ''}><span><b>${t}</b>${d ? `<small>${d}</small>` : ''}</span></label>`).join('')}
       <label id="donde">Quedada<select name="encuentro">${lugares.map((x) => `<option${x === p.encuentro ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
-      <div class="cf-dos" id="cuantos">${n('paisajes')}${n('packrafters')}</div>
+      <div class="cf-dos" id="cuantos">${n('paisajes')}${n('packrafters')}${cual('paisajes')}${cual('packrafters')}</div>
       <div id="encasa"><p>${D.acabados.length ? '<a class="btn primary" href="/calendario-2027/mio/">Descargarlo o hacerte el tuyo</a></p><p>Envía el PDF a la imprenta que quieras.' : 'Cuando esté acabado, podrás descargar aquí el PDF, cambiar fotos y añadir tus fechas, y enviarlo a la imprenta que quieras.'} Estas son una propuesta; no tenemos ningún acuerdo con ellas:</p><ul><li><a href="https://www.improset.es/calendarios-de-pared/81-calendario-personalizado.html" target="_blank" rel="noopener">Improset</a>, desde un calendario suelto</li><li><a href="https://www.onlineprinters.es/p/calendarios-pared-espiral-a3" target="_blank" rel="noopener">Onlineprinters</a>, desde 10 iguales</li></ul></div>
       ${dataNote('calendario')}<button class="btn primary">${D.pedido ? 'Guardar cambios' : 'Guardar'}</button></fieldset></form><p id="aportar"><button type="button" class="btn-link" data-ver-pago>Cómo aportar</button></p>`;
-  const f = $('#pedido form'), ver = () => { const e = f.elements.entrega.value; $('#donde').hidden = e !== 'encuentro'; $('#cuantos').hidden = !conjunta(e); $('#encasa').hidden = e !== 'casa'; $('#aportar').hidden = e === 'solo'; };
+  const f = $('#pedido form'), ver = () => { const e = f.elements.entrega.value; $('#donde').hidden = e !== 'encuentro'; $('#cuantos').hidden = !conjunta(e); $('#encasa').hidden = e !== 'casa'; $('#aportar').hidden = e === 'solo'; f.querySelectorAll('[data-cual]').forEach((l) => { l.hidden = !conjunta(e) || f.elements[l.dataset.cual].value === '0'; l.firstElementChild.required = !l.hidden; }); };
   f.onchange = ver; ver();
   f.onsubmit = async (ev) => {
-    ev.preventDefault(); const x = f.elements, b = { entrega: x.entrega.value, encuentro: x.encuentro.value, paisajes: Number(x.paisajes.value), packrafters: Number(x.packrafters.value) };
-    try { await api('/pedido', 'PUT', b); D.pedido = { ...b, ...(conjunta(b.entrega) ? {} : { paisajes: 0, packrafters: 0 }) }; pintarPedido(true); avisar('Guardado. Puedes cambiarlo hasta que se cierre el pedido.'); } catch (e) { avisar(e.message, true); }
+    ev.preventDefault(); const x = f.elements, b = { entrega: x.entrega.value, encuentro: x.encuentro.value, paisajes: Number(x.paisajes.value), packrafters: Number(x.packrafters.value) }; b.versiones = Object.fromEntries(Object.keys(TIPOS).map((t) => [t, x[`v-${t}`]?.value ?? pv[t]]).filter(([t, c]) => c && b[t]));
+    try { await api('/pedido', 'PUT', b); D.pedido = { ...b, ...(conjunta(b.entrega) ? {} : { paisajes: 0, packrafters: 0, versiones: {} }) }; pintarPedido(true); avisar('Guardado. Puedes cambiarlo hasta que se cierre el pedido.'); } catch (e) { avisar(e.message, true); }
   };
 }
 entrar().catch((e) => puerta(e.message));

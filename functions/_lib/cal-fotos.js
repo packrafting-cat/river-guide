@@ -6,7 +6,8 @@ import { accountId } from './accounts.js';
 import { record } from './avisos.js';
 import { notifyAdmins, saveMessage, schema } from './push.js';
 import { LH3, esAlbum, faltas, leerPagina, visibles } from '../../public/admin/calendario/paginas.js';
-import { MAX, MESES, TIPOS, mesDe, talla, texto } from '../../public/js/calendario-fotos-modelo.js';
+import { ensureLaminas } from './laminas.js';
+import { MAX, MAX_VERSIONES, MESES, NOMBRE_VERSION, TIPOS, esClave, largo, mesDe, numeroDe, talla, texto, tipoDe } from '../../public/js/calendario-fotos-modelo.js';
 
 const ready = new WeakSet();
 export async function ensureCalFotos(db) {
@@ -20,9 +21,12 @@ export async function ensureCalFotos(db) {
     // El personalizado de cada socio: solo lo ve esa persona.
     db.prepare('CREATE TABLE IF NOT EXISTS cal_mio (uid TEXT PRIMARY KEY, data TEXT NOT NULL, v INTEGER NOT NULL, updated TEXT NOT NULL)'),
     db.prepare('CREATE TABLE IF NOT EXISTS cal_ajustes (k TEXT PRIMARY KEY, v TEXT NOT NULL)'),
+    // Versiones de cada calendario. La primera («paisajes») existe siempre: solo tiene fila si le han puesto nombre.
+    db.prepare("CREATE TABLE IF NOT EXISTS cal_versiones (clave TEXT PRIMARY KEY, nombre TEXT NOT NULL DEFAULT '', created TEXT NOT NULL)"),
   ]);
   // vista: qué se ve en la foto, para el equipo (la escribe la IA, _lib/describir.js, o una persona). La columna llegó después que la tabla.
-  await db.prepare("ALTER TABLE cal_fotos ADD COLUMN vista TEXT NOT NULL DEFAULT ''").run().catch((e) => { if (!/duplicate column/i.test(String(e?.message || e))) throw e; });
+  // versiones: qué versión pide de cada calendario, en JSON.
+  for (const c of ["cal_fotos ADD COLUMN vista TEXT NOT NULL DEFAULT ''", "cal_pedidos ADD COLUMN versiones TEXT NOT NULL DEFAULT '{}'"]) await db.prepare(`ALTER TABLE ${c}`).run().catch((e) => { if (!/duplicate column/i.test(String(e?.message || e))) throw e; });
   ready.add(db);
 }
 /** Al borrar la cuenta: fuera votos, pies, pedido y lo que no se llegó a aceptar. Las fotos aceptadas quedan sin nada que las una a la persona. */
@@ -31,13 +35,13 @@ export const calFotosOnDelete = ['DELETE FROM cal_votos WHERE uid = ?', 'DELETE 
 const ajuste = async (db, k) => (await db.prepare('SELECT v FROM cal_ajustes WHERE k = ?').bind(k).first())?.v || '';
 /** Lo que ve un socio: las aceptadas y las suyas. Sin álbum, sin quién las propuso y sin cuántos votos llevan. */
 export async function vistaSocio(db, uid) {
-  const [f, mio, pago, antes, ...hechos] = await Promise.all([
+  const [f, mio, pago, antes, ofrecidas] = await Promise.all([
     db.prepare(`SELECT f.id, f.src, f.w, f.h, f.mes, f.tipo, f.autor, f.pie, f.antes, f.estado, f.uid IS NOT NULL AND f.uid = ?1 AS mia, v.uid IS NOT NULL AS voto, COALESCE(p.texto, '') AS mipie
       FROM cal_fotos f LEFT JOIN cal_votos v ON v.foto = f.id AND v.uid = ?1 LEFT JOIN cal_pies p ON p.foto = f.id AND p.uid = ?1
       WHERE f.estado = 'si' OR f.uid = ?1 ORDER BY f.antes <> '', f.id`).bind(uid).all(),
-    db.prepare('SELECT paisajes, packrafters, entrega, encuentro, entregado FROM cal_pedidos WHERE uid = ?').bind(uid).first(), ajuste(db, 'pago'), anteriores(db), ...Object.keys(TIPOS).map((t) => ajuste(db, `acabado:${t}`)),
+    db.prepare('SELECT paisajes, packrafters, entrega, encuentro, entregado, versiones FROM cal_pedidos WHERE uid = ?').bind(uid).first(), ajuste(db, 'pago'), anteriores(db), acabadas(db),
   ]);
-  return { fotos: f.results, pedido: mio || null, pago, anteriores: antes, acabados: Object.keys(TIPOS).filter((_, i) => hechos[i]) };
+  return { fotos: f.results, pedido: mio ? { ...mio, versiones: JSON.parse(mio.versiones) } : null, pago, anteriores: antes, acabados: ofrecidas.map(({ clave, nombre, portada }) => ({ clave, nombre, portada })) };
 }
 /** Las láminas de otros años, para verlas al votar: { 2026: { paisajes: { mes: src } } }, con 0 = portada. Solo en la D1. */
 export async function anteriores(db) { return JSON.parse(await ajuste(db, 'anteriores') || '{}'); }
@@ -88,7 +92,7 @@ export async function retirar(db, uid, id) {
   if (!f) return { error: 'Esta foto ya no está.', status: 404 };
   await db.batch(['cal_votos', 'cal_pies'].map((t) => db.prepare(`DELETE FROM ${t} WHERE foto = ?`).bind(id)));
   const fuera = await quitarDeAcabados(db, f.src);
-  if (fuera.length) await notifyAdmins(db, { title: '📅 Hay que cambiar una foto del calendario', body: `Han retirado una foto de ${fuera.map((t) => TIPOS[t]).join(' y ')}. Los socios no lo ven hasta que la cambiéis y lo deis por acabado.`, url: '/admin/calendario/' }).catch(() => {});
+  if (fuera.length) await notifyAdmins(db, { title: '📅 Hay que cambiar una foto del calendario', body: `Han retirado una foto de ${fuera.join(' y ')}. Los socios no lo ven hasta que la cambiéis y lo deis por acabado.`, url: '/admin/calendario/' }).catch(() => {});
   return { ok: true, src: f.src };
 }
 /** La ha borrado desde «Mis fotos»: también deja de ser candidata. */
@@ -98,8 +102,9 @@ export async function retirarSrc(db, uid, src) {
   if (f) await retirar(db, uid, f.id);
 }
 export async function guardarPedido(db, uid, p) {
-  const r = await db.prepare(`INSERT INTO cal_pedidos (uid, paisajes, packrafters, entrega, encuentro, updated) VALUES (?1, ?2, ?3, ?4, ?5, ?6)
-    ON CONFLICT (uid) DO UPDATE SET paisajes = ?2, packrafters = ?3, entrega = ?4, encuentro = ?5, updated = ?6 WHERE entregado IS NULL`).bind(uid, p.paisajes, p.packrafters, p.entrega, p.encuentro, new Date().toISOString()).run();
+  for (const [t, c] of Object.entries(p.versiones)) if (!await existeVersion(db, c)) return { error: `Esa versión de ${TIPOS[t]} ya no está. Recarga la página y elige otra.` };
+  const r = await db.prepare(`INSERT INTO cal_pedidos (uid, paisajes, packrafters, entrega, encuentro, updated, versiones) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
+    ON CONFLICT (uid) DO UPDATE SET paisajes = ?2, packrafters = ?3, entrega = ?4, encuentro = ?5, updated = ?6, versiones = ?7 WHERE entregado IS NULL`).bind(uid, p.paisajes, p.packrafters, p.entrega, p.encuentro, new Date().toISOString(), JSON.stringify(p.versiones)).run();
   return r.meta.changes ? { ok: true } : { error: 'Ya consta como entregado. Si no es así, avísanos.', status: 409 };
 }
 
@@ -127,8 +132,8 @@ export async function cambiarFotos(db, ids, b) {
   return { ok: true };
 }
 export async function pedidos(db) {
-  const [l, pago] = await Promise.all([db.prepare('SELECT p.uid, u.name AS de, p.paisajes, p.packrafters, p.entrega, p.encuentro, p.entregado, p.updated FROM cal_pedidos p LEFT JOIN auth_users u ON u.id = p.uid ORDER BY p.entregado IS NOT NULL, u.name COLLATE NOCASE').all(), ajuste(db, 'pago')]);
-  return { pedidos: l.results, pago };
+  const [l, pago, v] = await Promise.all([db.prepare('SELECT p.uid, u.name AS de, p.paisajes, p.packrafters, p.versiones, p.entrega, p.encuentro, p.entregado, p.updated FROM cal_pedidos p LEFT JOIN auth_users u ON u.id = p.uid ORDER BY p.entregado IS NOT NULL, u.name COLLATE NOCASE').all(), ajuste(db, 'pago'), versiones(db)]);
+  return { pedidos: l.results.map((p) => ({ ...p, versiones: JSON.parse(p.versiones) })), pago, versiones: v };
 }
 export async function entregar(db, uid, si) {
   const r = await db.prepare('UPDATE cal_pedidos SET entregado = ? WHERE uid = ?').bind(si ? new Date().toISOString().slice(0, 10) : null, String(uid || '')).run();
@@ -140,10 +145,70 @@ export async function guardarPago(db, v) {
   return { ok: true };
 }
 
+// ------------------------------------------------------------- versiones
+const orden = (a, b) => Object.keys(TIPOS).indexOf(tipoDe(a.clave)) - Object.keys(TIPOS).indexOf(tipoDe(b.clave)) || numeroDe(a.clave) - numeroDe(b.clave);
+/** Todas, para el equipo → [{ clave, nombre, acabado: fecha o null }]. */
+export async function versiones(db) {
+  await ensureCalFotos(db);
+  const [{ results }, l] = await Promise.all([db.prepare('SELECT clave, nombre FROM cal_versiones').all(), acabadas(db)]);
+  const base = Object.keys(TIPOS).filter((t) => !results.some((v) => v.clave === t)).map((clave) => ({ clave, nombre: '' }));
+  return [...base, ...results].map((v) => ({ ...v, acabado: l.find((x) => x.clave === v.clave)?.at || null })).sort(orden);
+}
+export async function existeVersion(db, clave) {
+  if (!esClave(clave)) return false;
+  if (Object.hasOwn(TIPOS, clave)) return true;
+  await ensureCalFotos(db);
+  return !!await db.prepare('SELECT 1 AS x FROM cal_versiones WHERE clave = ?').bind(clave).first();
+}
+/** Una versión nueva: con las láminas de otra del mismo calendario (desde) o vacía. */
+export async function crearVersion(db, { tipo, nombre, desde }) {
+  const n = texto(nombre, NOMBRE_VERSION);
+  if (!Object.hasOwn(TIPOS, tipo || '')) return { error: 'Elige de qué calendario es.' };
+  if (!n) return { error: 'Ponle un nombre: es lo que verán los socios al escoger.' };
+  if (desde && (!await existeVersion(db, desde) || tipoDe(desde) !== tipo)) return { error: 'La versión de la que partes ya no existe.' };
+  await ensureLaminas(db);
+  const at = new Date().toISOString();
+  for (let i = 2; i <= MAX_VERSIONES; i++) {
+    const clave = `${tipo}~${i}`, crea = db.prepare('INSERT OR IGNORE INTO cal_versiones (clave, nombre, created) VALUES (?, ?, ?)').bind(clave, n, at);
+    if (!(await crea.run()).meta.changes) continue; // ese número ya está cogido
+    if (desde) await db.prepare('INSERT OR REPLACE INTO laminas (anyo, tipo, mes, data, v, updated) SELECT anyo, ?1, mes, data, 1, ?2 FROM laminas WHERE tipo = ?3').bind(clave, at, desde).run();
+    return { ok: true, clave };
+  }
+  return { error: `Como mucho, ${MAX_VERSIONES} versiones de cada calendario. Borra alguna para hacer otra.`, status: 409 };
+}
+export async function nombrarVersion(db, clave, nombre) {
+  const n = texto(nombre, NOMBRE_VERSION);
+  if (!await existeVersion(db, clave)) return { error: 'Esta versión ya no existe.', status: 404 };
+  if (!n && !Object.hasOwn(TIPOS, clave)) return { error: 'Ponle un nombre: es lo que verán los socios al escoger.' };
+  await db.prepare('INSERT INTO cal_versiones (clave, nombre, created) VALUES (?1, ?2, ?3) ON CONFLICT (clave) DO UPDATE SET nombre = ?2').bind(clave, n, new Date().toISOString()).run();
+  return { ok: true };
+}
+/** Borra una versión con sus láminas. No, si los socios la están viendo o alguien ya la ha escogido. La primera se queda siempre. */
+export async function borrarVersion(db, clave) {
+  if (Object.hasOwn(TIPOS, clave)) return { error: 'La primera versión no se puede borrar.' };
+  if (!await existeVersion(db, clave)) return { error: 'Esta versión ya no existe.', status: 404 };
+  if (await ajuste(db, `acabado:${clave}`)) return { error: 'Los socios la están viendo. Quítasela antes en «Montar láminas».', status: 409 };
+  const n = await db.prepare("SELECT (SELECT COUNT(*) FROM cal_mio WHERE json_extract(data, '$.tipo') = ?1) + (SELECT COUNT(*) FROM cal_pedidos WHERE json_extract(versiones, '$.' || ?2) = ?1) AS n").bind(clave, tipoDe(clave)).first();
+  if (n.n) return { error: 'Ya hay socios que la han escogido: si la borras, se quedan sin ella.', status: 409 };
+  await ensureLaminas(db);
+  await db.batch([db.prepare('DELETE FROM laminas WHERE tipo = ?').bind(clave), db.prepare('DELETE FROM cal_versiones WHERE clave = ?').bind(clave)]);
+  return { ok: true };
+}
+
 // ------------------------------------------------------------- calendarios acabados y personalizados
+/** Las versiones que ven los socios → [{ clave, nombre, at, portada: src }], en orden. */
+export async function acabadas(db) {
+  const { results } = await db.prepare("SELECT substr(a.k, 9) AS clave, COALESCE(v.nombre, '') AS nombre, json_extract(a.v, '$.at') AS at, json_extract(a.v, '$.paginas.0.fotos[0].src') AS portada FROM cal_ajustes a LEFT JOIN cal_versiones v ON v.clave = substr(a.k, 9) WHERE a.k LIKE 'acabado:%'").all();
+  return results.filter((x) => esClave(x.clave)).sort(orden);
+}
+/** Lo mismo, con las láminas, los eventos y los festivos de cada una, para verlas y personalizarlas. */
+export async function acabadosEnteros(db) {
+  return Object.fromEntries(await Promise.all((await acabadas(db)).map(async ({ clave, nombre }) => [clave, { ...await acabado(db, clave), nombre }])));
+}
 /** Copia de un calendario común tal como se da por acabado: láminas, eventos y festivos. No cambia aunque luego se mueva una fecha. */
 export async function acabado(db, tipo) { const v = await ajuste(db, `acabado:${tipo}`); return v ? JSON.parse(v) : null; }
 export async function acabar(db, tipo, b) {
+  if (!await existeVersion(db, tipo)) return { error: 'Esta versión ya no existe.', status: 404 };
   const paginas = {};
   for (let m = 0; m <= 12; m++) {
     const { pagina, error } = leerPagina(b.paginas?.[m]);
@@ -159,10 +224,10 @@ export async function acabar(db, tipo, b) {
   return { ok: true, at };
 }
 export async function reabrir(db, tipo) { await db.prepare('DELETE FROM cal_ajustes WHERE k = ?').bind(`acabado:${tipo}`).run(); return { ok: true, at: null }; }
-/** Alguien retira una foto que ya estaba en un calendario acabado: se deja de ofrecer hasta que el equipo la cambie. → los que se han quitado */
+/** Alguien retira una foto que ya estaba en un calendario acabado: se deja de ofrecer hasta que el equipo la cambie. → los nombres de los que se han quitado */
 export async function quitarDeAcabados(db, src) {
-  const fuera = [];
-  for (const t of Object.keys(TIPOS)) if (Object.values((await acabado(db, t))?.paginas || {}).some((p) => p.fotos.some((f) => f.src === src))) { await reabrir(db, t); fuera.push(t); }
+  const fuera = [], l = await acabadas(db);
+  for (const x of l) if (Object.values((await acabado(db, x.clave))?.paginas || {}).some((p) => p.fotos.some((f) => f.src === src))) { await reabrir(db, x.clave); fuera.push(largo(x, l)); }
   return fuera;
 }
 export async function leerPropio(db, uid) { const r = await db.prepare('SELECT data, v FROM cal_mio WHERE uid = ?').bind(uid).first(); return r ? { ...JSON.parse(r.data), v: r.v } : null; }
@@ -189,7 +254,7 @@ export async function avisar(db, clase, abierto) {
   if (!Object.hasOwn(AVISOS, clase || '')) return { error: 'Ese aviso no existe.' };
   if (clase === 'votar' && !abierto) return { error: 'El plazo para votar ya ha terminado.' };
   if (clase === 'votar' && !await db.prepare("SELECT 1 AS x FROM cal_fotos WHERE estado = 'si' LIMIT 1").first()) return { error: 'Todavía no hay fotos aceptadas: los socios no tendrían nada que votar.' };
-  if (clase === 'acabado' && !(await Promise.all(Object.keys(TIPOS).map((t) => ajuste(db, `acabado:${t}`)))).some(Boolean)) return { error: 'Todavía no hay ningún calendario acabado.' };
+  if (clase === 'acabado' && !(await acabadas(db)).length) return { error: 'Todavía no hay ningún calendario acabado.' };
   const l = await socios(db);
   if (!l.length) return { error: 'No hay ninguna cuenta de socio.' };
   // Primero se reserva: si dos personas pulsan a la vez, sale una sola vez.

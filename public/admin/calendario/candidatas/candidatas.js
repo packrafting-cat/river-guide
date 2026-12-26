@@ -1,6 +1,6 @@
 // Revisar las fotos candidatas del calendario, añadir álbumes, ver los votos y llevar los pedidos de los socios.
 import { api, can, gate } from '/admin/session.js?v=1';
-import { ENTREGA, MAX, MESES, TIPOS, conjunta, mesDe, talla } from '/js/calendario-fotos-modelo.js';
+import { ENTREGA, MAX, MESES, TIPOS, conjunta, corto, mesDe, talla, tipoDe } from '/js/calendario-fotos-modelo.js';
 import { esAlbum } from '../paginas.js';
 import { CAMPO, montarPersonas } from './personas.js';
 
@@ -36,10 +36,14 @@ function pintarFotos() {
     <div class="lote"><p class="nota">${l.length} ${l.length === 1 ? 'foto' : 'fotos'}${l.length ? ', de más a menos votadas' : ''}.</p>${lote || sinVista().length > 1 ? `<button type="button" id="todas">${textoLote()}</button>` : ''}</div><ul class="lista">${l.slice(0, tope).map(ficha).join('')}</ul>${l.length > tope ? '<p><button type="button" id="mas">Ver más</button></p>' : ''}`;
 }
 async function pintarPedidos() {
-  const [{ pedidos, pago }, av] = await Promise.all([pedir('pedidos'), pedir('avisos')]), van = pedidos.filter((p) => conjunta(p.entrega)), suma = (k) => van.reduce((n, p) => n + p[k], 0), cuantos = (e) => pedidos.filter((p) => p.entrega === e).length;
+  const [{ pedidos, pago, versiones }, av] = await Promise.all([pedir('pedidos'), pedir('avisos')]), van = pedidos.filter((p) => conjunta(p.entrega)), suma = (k) => van.reduce((n, p) => n + p[k], 0), cuantos = (e) => pedidos.filter((p) => p.entrega === e).length;
   if (vista !== 'pedidos') return;
-  $('#view').innerHTML = `<h2>Pedido conjunto: ${suma('packrafters')} de Packrafters y ${suma('paisajes')} de Paisajes</h2><p class="nota">Además, ${cuantos('casa')} lo piden a casa por su cuenta y ${cuantos('solo')} solo participan.</p>
-    <div class="tabla"><table><thead><tr><th>Socio</th><th class="n">Packr.</th><th class="n">Pais.</th><th>Entrega</th><th>Dado</th></tr></thead><tbody>${van.map((p) => `<tr><td>${esc(p.de || '—')}</td><td class="n">${p.packrafters}</td><td class="n">${p.paisajes}</td><td>${esc(p.encuentro || ENTREGA[p.entrega][0])}</td><td><input type="checkbox" data-uid="${esc(p.uid)}"${p.entregado ? ' checked' : ''} aria-label="Entregado a ${esc(p.de)}"></td></tr>`).join('') || '<tr><td colspan="5">Todavía no hay ninguno.</td></tr>'}</tbody></table></div>
+  // Cuántos de cada versión, solo si hay más de una: es lo que hay que pasar a la imprenta.
+  const hay = (k) => versiones.filter((v) => tipoDe(v.clave) === k), dice = (p, k) => { const v = hay(k).find((x) => x.clave === p.versiones[k]); return v ? corto(v) : 'sin elegir'; };
+  const reparto = Object.keys(TIPOS).filter((k) => hay(k).length > 1 && suma(k)).map((k) => `<p>${TIPOS[k]}: ${[...hay(k).map(corto), 'sin elegir'].map((t) => [t, van.reduce((n, p) => n + (dice(p, k) === t ? p[k] : 0), 0)]).filter(([, n]) => n).map(([t, n]) => `<b>${n}</b> de «${esc(t)}»`).join(' · ').replace('de «sin elegir»', 'sin elegir versión')}</p>`).join('');
+  const celda = (p, k) => `${p[k]}${p[k] && hay(k).length > 1 ? `<br><small>${esc(dice(p, k))}</small>` : ''}`;
+  $('#view').innerHTML = `<h2>Pedido conjunto: ${suma('packrafters')} de Packrafters y ${suma('paisajes')} de Paisajes</h2>${reparto}<p class="nota">Además, ${cuantos('casa')} lo piden a casa por su cuenta y ${cuantos('solo')} solo participan.</p>
+    <div class="tabla"><table><thead><tr><th>Socio</th><th class="n">Packr.</th><th class="n">Pais.</th><th>Entrega</th><th>Dado</th></tr></thead><tbody>${van.map((p) => `<tr><td>${esc(p.de || '—')}</td><td class="n">${celda(p, 'packrafters')}</td><td class="n">${celda(p, 'paisajes')}</td><td>${esc(p.encuentro || ENTREGA[p.entrega][0])}</td><td><input type="checkbox" data-uid="${esc(p.uid)}"${p.entregado ? ' checked' : ''} aria-label="Entregado a ${esc(p.de)}"></td></tr>`).join('') || '<tr><td colspan="5">Todavía no hay ninguno.</td></tr>'}</tbody></table></div>
     <form id="pago"><label>Cómo hacer la aportación <small>IBAN, Bizum y concepto. Solo lo ven los socios que han entrado.</small><textarea rows="4" maxlength="600">${esc(pago)}</textarea></label><p><button class="go">Guardar</button></p></form>
     <h2>Avisar a los socios</h2><p class="nota">Sale solo en la campana de quien tiene cuenta de socio (ahora, ${av.socios}). No es un push ni un email: lo ven al entrar en la guía. Cada aviso se envía una sola vez.</p>
     ${['votar', 'acabado'].map((k) => `<div class="aviso"><p><b>${esc(av.textos[k].title)}</b><br>${esc(av.textos[k].body)}</p>${av[k] ? `<p class="nota">✓ Enviado el ${new Date(av[k]).toLocaleString('es-ES', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}</p>` : `<button type="button" data-aviso="${k}">Enviar</button>`}</div>`).join('')}`;

@@ -1,14 +1,15 @@
 // El calendario personalizado de un socio: qué se guarda y cómo se junta con el común. Sin DOM.
 import { faltas as faltasComunes, leerPagina } from '../admin/calendario/paginas.js';
-import { TIPOS, texto } from './calendario-fotos-modelo.js';
+import { esClave, texto } from './calendario-fotos-modelo.js';
 
 export const MAX_FECHAS = 60, MAX_TEXTO = 40, MAX_TITULO = 48;
 const dia = (s) => typeof s === 'string' && /^2027-\d\d-\d\d$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
+/** tipo: la clave de la versión de la que parte. */
 export const nuevo = (tipo) => ({ tipo, titulo: '', paginas: {}, fechas: [] });
 
 /** Lo que llega del formulario → { mio } o { error }. paginas: solo las láminas que ha cambiado. */
 export function leerMio(b) {
-  if (!b || !Object.hasOwn(TIPOS, b.tipo || '')) return { error: 'Elige de qué calendario partes.' };
+  if (!b || !esClave(b.tipo)) return { error: 'Elige de qué calendario partes.' };
   const paginas = {};
   for (const [m, p] of Object.entries(b.paginas && typeof b.paginas === 'object' ? b.paginas : {})) {
     if (!/^(\d|1[0-2])$/.test(m)) return { error: 'La lámina no es válida.' };

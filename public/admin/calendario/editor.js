@@ -4,6 +4,7 @@
 import { MESES, mes } from './modelo.js';
 import { encaje, laminaMes, portada, resolucion } from './lamina.js';
 import { aSvg } from './svg.js';
+import { tipoDe } from '/js/calendario-fotos-modelo.js';
 import { ANYOS, FORMAS, JUSTA, MAX_ZOOM, MINIMA, PIE, TIPOS, esAlbum, leerPagina, vacia, visibles } from './paginas.js';
 
 const SELLO = '/admin/calendario/sello.png', LADO = [1215, 1215]; // «See you in the river», de fondo en los meses
@@ -12,6 +13,7 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const nombre = (m) => (m ? MESES[m - 1] : 'Portada'), limitar = (n, a, b) => Math.min(b, Math.max(a, n));
 
 /**
+ * «tipo» es siempre la clave de una versión: paisajes, packrafters, paisajes~2…
  * Monta el editor sobre los elementos de la página (los mismos id en /admin/calendario/ y en /calendario-2027/mio/).
  *   datos(tipo) → { eventos, festivos } · titulo(tipo) → el de la portada · faltas(página, ppp) → lo que le falta
  *   cargar(tipo) → { mes: { p, v } } · guardar(tipo, mes, hoja) → { v } o { choque: true }
@@ -62,7 +64,7 @@ function pintarMeses() {
 function pintarPanel() {
   const { p } = hoja(), f = visibles(p);
   sel = Math.min(sel, f.length - 1);
-  if ($('#tipos')) $('#tipos').innerHTML = Object.entries(TIPOS).map(([k, t]) => `<button type="button" data-t="${k}" aria-pressed="${k === tipo}">${t}</button>`).join('');
+  if ($('#tipos')) $('#tipos').innerHTML = Object.entries(TIPOS).map(([k, t]) => `<button type="button" data-t="${k}" aria-pressed="${k === tipoDe(tipo)}">${t}</button>`).join('');
   $('#formas').innerHTML = Object.entries(FORMAS).filter(([k]) => ['una', 'columnas', p.forma].includes(k)).map(([k, [, , t]]) => `<button type="button" data-f="${k}" aria-pressed="${k === p.forma}">${t}</button>`).join('');
   $('#huecos').innerHTML = f.map((x, i) => `<div class="hueco${i === sel && f.length > 1 ? ' sel' : ''}" data-h="${i}">
     <button type="button" class="mini" data-sel="${i}" aria-label="Elegir la foto ${i + 1}">${x ? `<img src="${esc(x.src)}=w200-h150-c" alt="" referrerpolicy="no-referrer">` : i + 1}</button>
@@ -114,8 +116,9 @@ addEventListener('beforeunload', (e) => { if (pendientes().length) e.preventDefa
 // --------------------------------------------------------------- cambios
 const ir = (m) => { actual = m; sel = 0; $('#salida').textContent = ''; pintar(); };
 $('#meses').onclick = (e) => { const b = e.target.closest('button'); if (b) { ir(Number(b.dataset.m)); $('#meses [aria-current]').scrollIntoView({ block: 'nearest', inline: 'center' }); } };
-async function abrir(t) { try { if (!todo[t]) await cargar(t); tipo = t; ir(actual); } catch (err) { estado(`No se ha podido abrir: ${err.message}`); } }
-if ($('#tipos')) $('#tipos').onclick = (e) => { const b = e.target.closest('button'); if (b && b.dataset.t !== tipo) abrir(b.dataset.t); };
+/** denuevo: es una versión recién hecha; no vale lo que hubiera de otra con la misma clave. */
+async function abrir(t, denuevo) { try { if (denuevo) delete todo[t]; if (!todo[t]) await cargar(t); tipo = t; ir(actual); } catch (err) { estado(`No se ha podido abrir: ${err.message}`); } }
+if ($('#tipos')) $('#tipos').onclick = (e) => { const b = e.target.closest('button'); if (b && b.dataset.t !== tipoDe(tipo)) abrir(b.dataset.t); };
 $('#formas').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; hoja().p.forma = b.dataset.f; pintar(); cambio(); };
 $('#huecos').onclick = (e) => {
   const b = e.target.closest('button'); if (!b) return;
@@ -159,7 +162,7 @@ const usados = () => [...new Set(Object.values(todo).flatMap((l) => Object.value
 const opcion = (v, t) => `<option value="${esc(v)}">${esc(t)}</option>`;
 const albumes = () => `${opcion('', 'Elige de dónde')}${candidatasDe().length ? opcion(VOTADAS, `Candidatas de los socios (${candidatasDe().length})`) : ''}${opcion(OTRO, 'Pegar un enlace de Google Fotos')}${op.albumes({ tipo, mes: actual, usados: usados() })}`;
 /** Las aceptadas de este calendario y mes, de más a menos votadas. */
-const candidatasDe = () => candidatas.filter((f) => f.estado === 'si' && f.tipo === tipo && f.mes === actual);
+const candidatasDe = () => candidatas.filter((f) => f.estado === 'si' && f.tipo === tipoDe(tipo) && f.mes === actual);
 async function abrirFotos() {
   try { candidatas = await op.candidatas(); } catch { /* sin candidatas, quedan los álbumes */ }
   const n = visibles(hoja().p).length;
@@ -226,8 +229,8 @@ $('#pdf').onclick = (e) => sacar(e.target, async (di) => {
   for (const [u, b] of Object.entries(fotos)) imagenes[u] = new Uint8Array(await b.arrayBuffer());
   const letra = async (n) => (await fetch(`/vendor/open-sans/open-sans-${n}.ttf`)).arrayBuffer();
   const [{ aPdf }, regular, negrita] = await Promise.all([import('/admin/calendario/pdf.js'), letra(400), letra(700)]);
-  const pdf = await aPdf(laminas.map((x) => x.L), { regular, negrita, imagenes, titulo: `Calendario Packrafting.cat ${ANYO} · ${op.nombre?.(t) || TIPOS[t]}` });
-  bajar(new Blob([pdf], { type: 'application/pdf' }), `calendario-${ANYO}-${op.archivo?.(t) || t}${mal.length ? '-BORRADOR' : ''}.pdf`);
+  const pdf = await aPdf(laminas.map((x) => x.L), { regular, negrita, imagenes, titulo: `Calendario Packrafting.cat ${ANYO} · ${op.nombre?.(t) || TIPOS[tipoDe(t)]}` });
+  bajar(new Blob([pdf], { type: 'application/pdf' }), `calendario-${ANYO}-${op.archivo?.(t) || t.replace('~', '-')}${mal.length ? '-BORRADOR' : ''}.pdf`);
   return mal.length ? `Descargado como borrador. Faltan cosas en: ${mal.map(({ m }) => nombre(m).toLowerCase()).join(', ')}.` : 'PDF de imprenta descargado: 13 láminas A3 con 3 mm de sangrado.';
 });
 $('#jpg').onclick = (e) => sacar(e.target, async (di) => {
@@ -236,7 +239,7 @@ $('#jpg').onclick = (e) => sacar(e.target, async (di) => {
   for (const [u, b] of Object.entries(fotos)) { const i = new Image(); i.src = URL.createObjectURL(b); await i.decode(); imagenes[u] = i; }
   const { aJpg } = await import('/admin/calendario/lienzo.js'), jpg = await aJpg(L, imagenes);
   Object.values(imagenes).forEach((i) => URL.revokeObjectURL(i.src));
-  bajar(jpg, `calendario-${ANYO}-${op.archivo?.(t) || t}-${String(m).padStart(2, '0')}-${nombre(m).toLowerCase()}.jpg`);
+  bajar(jpg, `calendario-${ANYO}-${op.archivo?.(t) || t.replace('~', '-')}-${String(m).padStart(2, '0')}-${nombre(m).toLowerCase()}.jpg`);
   return 'Imagen A3 a 300 ppp descargada.';
 });
 
