@@ -1,7 +1,7 @@
 // /calendario-2027/mio/: descargar los calendarios acabados o hacerse el propio a partir de uno. Solo lo ve quien lo hace.
 import { call } from '/js/passkey.js?v=2';
 import { montarEditor } from '/admin/calendario/editor.js';
-import { MESES, esClave, largo } from '/js/calendario-fotos-modelo.js';
+import { MESES, TIPOS, esClave, largo, numeroOpcion, tipoDe } from '/js/calendario-fotos-modelo.js';
 import { comoEventos, faltas, leerMio, nuevo } from '/js/calendario-mio-modelo.js';
 
 const $ = (s) => document.querySelector(s), esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -26,7 +26,7 @@ function tarjeta({ clave }) {
 function portadas(ver) {
   const l = lista();
   $('#editor').hidden = true;
-  $('#view').innerHTML = l.length ? `<p class="cf-plazo">${mio ? 'Si cambias de versión, conservas tu título, tus fechas y las láminas que hayas cambiado.' : `${l.length > 1 ? 'Escoge la que más te guste. ' : ''}Puedes descargarlo sin cambiar nada.`}</p><div class="cm-elige">${l.map(tarjeta).join('')}</div>`
+  $('#view').innerHTML = l.length ? `<p class="cf-plazo">${mio ? 'Si cambias de versión, conservas tu título, tus fechas y las láminas que hayas cambiado.' : `${l.length > 1 ? 'Escoge la que más te guste. ' : ''}Puedes descargarlo sin cambiar nada o, ya dentro, escoger otra lámina para cada mes.`}</p><div class="cm-elige">${l.map(tarjeta).join('')}</div>`
     : '<section class="cf-box"><h2>Todavía no está acabado</h2><p>Cuando el equipo termine los calendarios, podrás descargarlos aquí y hacerte el tuyo. Mientras tanto, puedes ayudar a elegir las fotos.</p><p class="cf-acts"><a class="btn primary" href="/calendario-2027/">Votar las fotos</a></p></section>';
   $('#view').querySelectorAll('[data-parte]').forEach((b) => { b.onclick = () => partir(b.dataset.parte, Number(b.dataset.m)); });
   if (ver) document.getElementById(`v-${ver}`)?.scrollIntoView({ block: 'start' });
@@ -60,10 +60,36 @@ let cola = Promise.resolve();
 const guardarYa = () => { const p = cola.then(guardar); cola = p.catch(() => {}); return p; };
 async function fuera() { $('#estado').textContent = 'Guardando…'; try { await guardarYa(); $('#estado').textContent = '✓ Guardado'; } catch (e) { $('#estado').textContent = ''; avisar(e.message, true); } }
 
+// ------------------------------------------------------------- escoger la lámina de cada mes
+const fotosDe = (p) => p.fotos.filter(Boolean).map((f) => f.src).join(' ');
+/** Todas las láminas de un mes, sin repetir: la de la versión de la que parte, las de las demás y las sueltas. Primero, las de su calendario. */
+function laminasDe(m) {
+  const l = lista(), mia = tipoDe(mio.tipo), out = [];
+  const poner = (t, p) => { if (!out.some((x) => fotosDe(x.p) === fotosDe(p))) out.push({ t, p }); };
+  poner(rotulo(mio.tipo), comun(m));
+  for (const suyo of [true, false]) {
+    for (const v of l) if ((tipoDe(v.clave) === mia) === suyo) poner(rotulo(v.clave), D.acabados[v.clave].paginas[m]);
+    for (const o of D.opciones) if (o.mes === m && (tipoDe(o.clave) === mia) === suyo) poner(`${TIPOS[tipoDe(o.clave)]} · Opción ${numeroOpcion(o.clave)}`, o.pagina);
+  }
+  return out;
+}
+/** La que ha hecho con otra foto, por si prueba las demás y quiere volver. */
+const suyas = {};
+function pintarLaminas(m) {
+  const l = laminasDe(m), p = editor?.pagina || mio.paginas[m] || comun(m), z = $('#laminas');
+  if (p.fotos.some(Boolean) && !l.some((x) => fotosDe(x.p) === fotosDe(p))) suyas[m] = copia(p);
+  if (suyas[m]) l.push({ t: 'La tuya', p: suyas[m] });
+  z.hidden = l.length < 2; if (z.hidden) return;
+  const foco = z.contains(document.activeElement) ? document.activeElement.dataset.l : null, donde = z.querySelector('div')?.scrollLeft || 0;
+  z.innerHTML = `<p>Escoge la lámina de <b>${m ? MESES[m - 1].toLowerCase() : 'la portada'}</b></p><div role="group" aria-label="Láminas para escoger">${l.map((x, i) => `<button type="button" data-l="${i}" aria-pressed="${fotosDe(x.p) === fotosDe(p)}"><img src="${esc(x.p.fotos.find(Boolean).src)}=w300-h210-c" alt="" referrerpolicy="no-referrer"><span>${esc(x.t)}</span></button>`).join('')}</div>`;
+  z.querySelector('div').scrollLeft = donde; if (foco) z.querySelector(`[data-l="${foco}"]`)?.focus();
+  z.onclick = (e) => { const b = e.target.closest('[data-l]'); if (b && b.getAttribute('aria-pressed') !== 'true') editor.cambiar(() => copia(l[b.dataset.l].p)); };
+}
 function pintarFechas() {
   $('#fechas').innerHTML = mio.fechas.map((f, i) => `<li><span>${esc(f.texto)}<small>${dia(f.dia)}${f.fin ? ` – ${dia(f.fin)}` : ''}</small></span><button type="button" data-f="${i}" aria-label="Quitar ${esc(f.texto)}">×</button></li>`).join('');
 }
 async function abrir(m = 0) {
+  editor = null;
   $('#view').innerHTML = ''; $('#editor').hidden = false; $('#imprentas').innerHTML = IMPRENTAS;
   $('#base').innerHTML = `Partes de <b>${esc(rotulo(mio.tipo))}</b>. Lo que cambies solo lo ves tú.`; $('#otra').hidden = lista().length < 2;
   $('#titulo').value = mio.titulo; $('#titulo').placeholder = COMUN; pintarFechas();
@@ -77,7 +103,7 @@ async function abrir(m = 0) {
     albumes: ({ usados }) => (usados.length ? `<optgroup label="Tus álbumes">${usados.map((u) => `<option value="${esc(u)}">…${esc(u.slice(-8))}</option>`).join('')}</optgroup>` : ''),
     fotoUrl: (u, w) => `/api/calfotos/foto?u=${encodeURIComponent(u)}&w=${w}`,
     nombre: () => mio.titulo || rotulo(mio.tipo), archivo: (t) => (v ? 'el-mio' : t.replace('~', '-')),
-    alPintar(n) { $('#t-titulo').hidden = n !== 0; $('#original').hidden = !mio.paginas[n]; },
+    alPintar(n) { $('#t-titulo').hidden = n !== 0; $('#original').hidden = !mio.paginas[n]; pintarLaminas(n); },
   });
   await editor.abrir(mio.tipo);
 }

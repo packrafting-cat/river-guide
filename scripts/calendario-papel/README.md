@@ -29,3 +29,9 @@ De Packrafters y de Paisajes puede haber hasta seis versiones, y cada socio esco
 - **Qué ven los socios:** solo las que se dan por acabadas, cada una por separado. Salen con su portada en `/calendario-2027/` y con los doce meses en `/calendario-2027/mio/`. Quien ya tiene el suyo puede pasarlo a otra versión sin perder título, fechas ni láminas cambiadas.
 - **Pedido de papel:** con dos o más versiones acabadas de un calendario, hay que decir cuál (`cal_pedidos.versiones`). El panel suma los de cada una.
 - **Borrar:** no se puede si los socios la ven o si alguien ya la ha escogido.
+
+## Escoger mes a mes
+
+Además de las versiones, cada mes (y la portada) de Packrafters y de Paisajes puede tener hasta cinco láminas más, con la clave `paisajes_2`…`paisajes_6` en `laminas` (`opciones.js`, la tira de debajo de los meses). Son del calendario, no de una versión, y se ofrecen a los socios de una en una; la copia que ven está en `cal_ajustes` (`opcion:<clave>:<mes>`).
+
+En `/calendario-2027/mio/`, el socio escoge la lámina de cada mes entre las de todas las versiones acabadas, de los dos calendarios, y las ofrecidas sueltas. Hace falta al menos una versión acabada de la que partir. Lo que escoge se copia en el suyo: no cambia aunque el equipo la retire después. Esas mezclas son para descargar; el pedido conjunto va por versiones enteras.

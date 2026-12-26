@@ -3,13 +3,15 @@ import { api, gate } from '/admin/session.js?v=1';
 import { MESES, conPais } from './modelo.js';
 import { montarEditor } from './editor.js';
 import { montarVersiones } from './versiones.js';
-import { largo } from '/js/calendario-fotos-modelo.js';
+import { montarOpciones } from './opciones.js';
+import { largo, tipoDe } from '/js/calendario-fotos-modelo.js';
 import { ANYOS, esAlbum, faltas, leerPagina } from './paginas.js';
 
 const ANYO = ANYOS.at(-1), $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 let datos = { eventos: [], festivos: {} }, descensos = [], editor = null;
 const versiones = montarVersiones($('#versiones'), { clave: () => editor.tipo, abrir: (c, nueva) => editor.abrir(c, nueva), antes: () => editor.guardar(), cambia: () => pintarAcabado(editor.tipo) });
+const opciones = montarOpciones($('#opciones'), { clave: () => editor.tipo, mes: () => editor.mes, opcion: () => editor.extra, abrir: (o, nueva) => editor.abrirOpcion(o, nueva), antes: () => editor.guardar(), falta: () => editor.falta() });
 const nombreDe = (c) => largo(versiones.de(c), versiones.lista());
 const poner = (body) => ({ method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
 
@@ -42,17 +44,18 @@ $('#abrir-otra').onclick = () => cerrar(false);
 
 gate('calendario', async () => {
   const leer = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(`no se ha podido leer ${u}`); return r.json(); };
-  const [ev, festivos, bajadas] = await Promise.all([leer('/data/eventos.json'), leer(`/admin/calendario/festivos-${ANYO}.json`), leer('/data/calendar.json'), versiones.leer(), document.fonts.load('400 20px "Open Sans"'), document.fonts.load('700 20px "Open Sans"')]);
+  const [ev, festivos, bajadas] = await Promise.all([leer('/data/eventos.json'), leer(`/admin/calendario/festivos-${ANYO}.json`), leer('/data/calendar.json'), versiones.leer(), opciones.leer(), document.fonts.load('400 20px "Open Sans"'), document.fonts.load('700 20px "Open Sans"')]);
   datos = { eventos: conPais(ev), festivos };
   descensos = bajadas.flatMap((d) => [d.f || []].flat().map((f, i, l) => ({ ...d, f, s: [d.s, l.length > 1 && `álbum ${i + 1}`].filter(Boolean).join(' · ') })));
-  const [, t0, m0] = location.hash.match(/^#((?:paisajes|packrafters)(?:~\d)?)-(\d|1[0-2])$/) || []; // desde «Fotos por descensos»
-  let vista = ''; // la tira de versiones solo se rehace al cambiar de versión
+  const [, t0, m0, o0] = location.hash.match(/^#((?:paisajes|packrafters)(?:~\d)?)-(\d|1[0-2])(?:_(\d))?$/) || []; // desde «Fotos por descensos»
+  let vista = '', lugar = ''; // la tira de versiones solo se rehace al cambiar de versión
   editor = montarEditor({ mes: Number(m0 || 0),
-    datos: () => datos, titulo: () => `ASOCIACIÓN PACKRAFTING.CAT ${ANYO}`, faltas, albumes, alPintar: (m, t) => { pintarAcabado(t); if (t !== vista) { vista = t; versiones.pintar(); } }, nombre: nombreDe,
+    datos: () => datos, titulo: () => `ASOCIACIÓN PACKRAFTING.CAT ${ANYO}`, faltas, albumes, alPintar: (m, t) => { pintarAcabado(t); if (t !== vista) { vista = t; versiones.pintar(); } const x = `${t}-${m}-${editor?.extra}`; if (editor && x !== lugar) { lugar = x; opciones.pintar(); } $('.fin').hidden = !!editor?.extra; }, nombre: nombreDe,
     async cargar(t) { const r = await api(`/api/laminas/${ANYO}/${t}`), j = await r.json(); if (!r.ok) throw new Error(j.error); return Object.fromEntries(Object.entries(j.paginas).map(([m, { v, ...p }]) => [m, { p, v }])); },
     async guardar(t, m, h) { const r = await api(`/api/laminas/${ANYO}/${t}/${m}`, poner({ pagina: leerPagina(h.p).pagina, v: h.v })), j = await r.json().catch(() => ({})); if (r.status === 409) return { choque: true }; if (!r.ok) throw new Error(j.error || `error ${r.status}`); return j; },
     candidatas: async () => { const r = await api('/api/calfotos/equipo'); return r.ok ? (await r.json()).fotos : []; },
     fotoUrl: (u, w) => `/api/laminas/foto?u=${encodeURIComponent(u)}&w=${w}`,
   });
   $('main').hidden = false; await editor.abrir(versiones.existe(t0) ? t0 : 'paisajes');
+  const o = `${tipoDe(editor.tipo)}_${o0}`; if (o0 && opciones.existe(o, editor.mes)) await editor.abrirOpcion(o);
 });

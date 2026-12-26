@@ -1,8 +1,9 @@
 // Elegir las fotos del calendario mirando los descensos de cada mes: su álbum, ya filtrado para imprenta, y las Google Fotos de quien elige.
 // Reglas en explorar-modelo.js; el hueco y la resolución, los mismos que la lámina (lamina.js y paginas.js).
 import { api, can, gate } from '/admin/session.js?v=1';
-import { TIPOS, esClave, largo, tipoDe } from '/js/calendario-fotos-modelo.js';
+import { TIPOS, esClave, largo, numeroOpcion, tipoDe } from '/js/calendario-fotos-modelo.js';
 import { montarVersiones } from '../versiones.js';
+import { montarOpciones } from '../opciones.js';
 import { FULL, googleDay, photosOn } from '/admin/companeros/fotos/albumes.js?v=4';
 import { view } from '/admin/companeros/fotos/visor.js?v=2';
 import { MESES } from '../modelo.js';
@@ -15,7 +16,7 @@ const fecha = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('es-ES', { we
 const guardado = (() => { try { return JSON.parse(localStorage.getItem('rg-cal-explorar')) || {}; } catch { return {}; } })();
 let rows = [], cands = [], laminas = {}, dias = [], turno = 0;
 // clave: la versión que se prepara. Las candidatas son del calendario (tipo), comunes a todas sus versiones.
-let clave = esClave(guardado.clave) ? guardado.clave : 'packrafters', tipo = tipoDe(clave), mes = guardado.mes >= 0 && guardado.mes <= 12 ? guardado.mes : 1, anyo = '', filtro = 'sirven', recorte = false, mesa = { forma: 'una', fotos: [] };
+let clave = esClave(guardado.clave) ? guardado.clave : 'packrafters', tipo = tipoDe(clave), opcion = '', mes = guardado.mes >= 0 && guardado.mes <= 12 ? guardado.mes : 1, anyo = '', filtro = 'sirven', recorte = false, mesa = { forma: 'una', fotos: [] };
 const taken = new Map(), cache = new Map();
 async function pedir(path, method = 'GET', body) {
   const r = await api(path, { method, ...(body ? { headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {}) }), j = await r.json().catch(() => ({}));
@@ -127,24 +128,27 @@ function refrescar() {
 
 // --------------------------------------------------------------- la lámina
 const versiones = montarVersiones($('#versiones'), { clave: () => clave, abrir: abrirVersion, cambia: () => pintarMesa() });
-const hoja = () => laminas[clave]?.[mes] || { ...vacia(), v: 0 };
+const opciones = montarOpciones($('#opciones'), { clave: () => clave, mes: () => mes, opcion: () => opcion, abrir: abrirOpcion });
+/** La lámina que se ve: la de la versión o, si hay una abierta, una opción de ese mes. */
+const enCurso = () => opcion || clave;
+const hoja = () => laminas[enCurso()]?.[mes] || { ...vacia(), v: 0 };
 let seguro = 0;
 function pintarMesa() {
   const mia = mesa.fotos.some(Boolean), p = hoja(), ver = mia ? mesa : { forma: p.forma, fotos: visibles(p) }, dos = ver.fotos.length > 1 || ver.forma === 'columnas', fotos = dos ? [ver.fotos[0], ver.fotos[1]] : [ver.fotos[0]];
-  $('#m-t').textContent = `${nombre(mes)} · ${largo(versiones.de(clave), versiones.lista())}`;
+  $('#m-t').textContent = `${nombre(mes)} · ${opcion ? `${TIPOS[tipo]} · Opción ${numeroOpcion(opcion)}` : largo(versiones.de(clave), versiones.lista())}`;
   $('#reparto').innerHTML = Object.entries(REPARTOS).map(([k, [, t]]) => `<button type="button" data-r="${k}" aria-pressed="${(dos ? 'columnas' : 'una') === k}">${t}</button>`).join('');
   $('#m-v').innerHTML = `<div class="hojita${dos ? ' dos' : ''}${mes ? '' : ' portada'}">${fotos.map((f) => `<div>${f ? `<img src="${esc(f.src)}=w800" alt="" referrerpolicy="no-referrer"${f.fx != null ? ` style="object-position:${f.fx * 100}% ${f.fy * 100}%"` : ''}>` : dos ? 'Falta una vertical' : 'Sin foto'}</div>`).join('')}</div>`;
   const mal = mia && mesa.fotos.filter(Boolean).map((f) => cabe(f, dos ? 'columnas' : 'una', mes)), falta = dos && mia && fotos.some((f) => !f);
   $('#m-n').textContent = !mia ? (p.fotos.some(Boolean) ? 'Es lo que hay ahora en la lámina.' : 'Abre una foto y pulsa «Probar en la lámina».') : falta ? 'Falta la segunda.' : mal.some((x) => x.ppp < 150) ? 'Con este reparto queda demasiado pequeña para imprimirla.' : mal.some((x) => x.queda < 0.6) ? 'Con este reparto se recorta mucho.' : 'Buena resolución. Encuádrala después en «Montar láminas».';
   $('#usar').disabled = !mia || falta || mal.some((x) => x.ppp < 150);
   $('#usar').textContent = seguro ? 'Toca otra vez: cambia la que hay' : 'Poner en la lámina';
-  $('#ver').href = `/admin/calendario/#${clave}-${mes}`;
+  $('#ver').href = `/admin/calendario/#${clave}-${mes}${opcion ? `_${numeroOpcion(opcion)}` : ''}`;
   for (const b of $('#meses').children) { const m = Number(b.dataset.m); b.lastChild.textContent = laminas[clave]?.[m]?.fotos.some(Boolean) ? '✓ con foto' : 'sin foto'; if (m === mes) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }
 }
 function probar(f) { mesa = poner(mesa, f, f.uso?.forma || 'una'); seguro = 0; pintarMesa(); refrescar(); }
 $('#reparto').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const l = mesa.fotos.filter(Boolean); if (!l.length) { di('Elige antes una foto.'); return; } mesa = { forma: b.dataset.r, fotos: b.dataset.r === 'una' ? [l[0]] : [l[0], l[1] || null] }; seguro = 0; pintarMesa(); refrescar(); };
 $('#usar').onclick = async () => {
-  const p = hoja(), t = clave, m = mes; if (p.fotos.some(Boolean) && !seguro) { seguro = 1; pintarMesa(); return; }
+  const p = hoja(), t = enCurso(), m = mes; if (p.fotos.some(Boolean) && !seguro) { seguro = 1; pintarMesa(); return; }
   const fotos = mesa.fotos.map((f) => ({ src: f.src, w: f.w, h: f.h, fx: 0.5, fy: 0.5, fz: 1, album: f.album })), { v, ...antes } = p, pagina = { ...antes, forma: mesa.forma, fotos, permiso: false };
   $('#usar').disabled = true; di('Guardando…');
   try { const r = await pedir(`/api/laminas/${ANYO}/${t}/${m}`, 'PUT', { pagina, v }); (laminas[t] ||= {})[m] = { ...pagina, v: r.v }; mesa = { forma: 'una', fotos: [] }; di(`✓ Puesta en ${nombre(m).toLowerCase()}. Faltan el pie y el permiso.`); } catch (e) {
@@ -158,12 +162,19 @@ const cargarLaminas = async (t) => { laminas[t] = (await pedir(`/api/laminas/${A
 const recordar = () => { try { localStorage.setItem('rg-cal-explorar', JSON.stringify({ clave, mes })); } catch { /* sin almacenamiento */ } };
 function pintarTipos() { $('#tipos').innerHTML = Object.entries(TIPOS).map(([k, t]) => `<button type="button" data-t="${k}" aria-pressed="${k === tipo}">${t}</button>`).join(''); $('#filtro').innerHTML = Object.entries(FILTROS).map(([k, t]) => `<button type="button" data-f="${k}" aria-pressed="${k === filtro}">${t}</button>`).join(''); }
 const limpiar = () => { mesa = { forma: 'una', fotos: [] }; seguro = 0; };
-$('#meses').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; mes = Number(b.dataset.m); limpiar(); recordar(); pintarMesa(); pintarDias(); };
+$('#meses').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; mes = Number(b.dataset.m); opcion = ''; limpiar(); recordar(); pintarMesa(); opciones.pintar(); pintarDias(); };
+async function abrirOpcion(o, nueva) {
+  opcion = o; limpiar();
+  try { if (o && !laminas[o]) await cargarLaminas(o); } catch (x) { di(x.message); }
+  if (nueva && laminas[o]) delete laminas[o][mes];
+  if (o === opcion) { pintarMesa(); refrescar(); }
+}
 async function abrirVersion(c, nueva) {
+  opcion = '';
   if (nueva) delete laminas[c];
   clave = c; tipo = tipoDe(c); limpiar(); recordar(); pintarTipos();
   try { if (!laminas[c]) await cargarLaminas(c); } catch (x) { di(x.message); }
-  if (c === clave) { pintarMesa(); refrescar(); }
+  if (c === clave) { pintarMesa(); refrescar(); opciones.pintar(); }
 }
 $('#tipos').onclick = async (e) => { const b = e.target.closest('button'); if (!b || b.dataset.t === tipo) return; await abrirVersion(b.dataset.t); versiones.pintar(); };
 const verRecorte = (v) => { recorte = v; dias.forEach(repintar); resumen(); };
@@ -197,7 +208,7 @@ $('#dias').onsubmit = async (e) => {
 gate('calendario', async () => {
   const json = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(`no se ha podido leer ${u}`); return r.json(); };
   const priv = can('companeros') ? pedir('/api/companions/data').catch(() => null) : null;
-  const [publico, gente, p, eq] = await Promise.all([json('/data/calendar.json'), json('/data/companeros.json'), priv, pedir('/api/calfotos/equipo'), versiones.leer()]);
+  const [publico, gente, p, eq] = await Promise.all([json('/data/calendar.json'), json('/data/companeros.json'), priv, pedir('/api/calfotos/equipo'), versiones.leer(), opciones.leer()]);
   if (!versiones.existe(clave)) clave = tipo;
   await cargarLaminas(clave);
   rows = filas(publico, p?.rows, new Map([...gente, ...(p?.companions || [])].map((c) => [c.id, c.name]))); cands = eq.fotos;
@@ -205,5 +216,5 @@ gate('calendario', async () => {
   const l = anyos(rows); anyo = l.includes(String(ANYO - 1)) ? String(ANYO - 1) : l[0];
   $('#anyo').innerHTML = l.map((y) => `<option${y === anyo ? ' selected' : ''}>${y}</option>`).join('');
   $('#meses').innerHTML = Array.from({ length: 13 }, (_, m) => `<button type="button" data-m="${m}">${m ? nombre(m).slice(0, 3) : 'Portada'}<b></b></button>`).join('');
-  $('main').hidden = false; pintarTipos(); versiones.pintar(); pintarMesa(); await pintarDias();
+  $('main').hidden = false; pintarTipos(); versiones.pintar(); opciones.pintar(); pintarMesa(); await pintarDias();
 });

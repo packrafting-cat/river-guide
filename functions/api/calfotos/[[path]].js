@@ -6,10 +6,11 @@
  *   POST   /api/calfotos/propias        { fotos: [{ src, w, h, t, mes }], tipo, album, autor, permiso: true } · o { subidas: [ids de /api/fotos], mes?, tipo, autor, permiso }
  *   DELETE /api/calfotos/propias/<id>   la retira quien la propuso, también con el plazo cerrado
  *   PUT    /api/calfotos/pedido         { entrega, paisajes, packrafters, encuentro, versiones: { tipo: clave } }
- *   GET    /api/calfotos/mio            → { acabados: { clave: { nombre, paginas, eventos, festivos, at } }, mio } · PUT { …, v } · DELETE
+ *   GET    /api/calfotos/mio            → { acabados: { clave: { nombre, paginas, eventos, festivos, at } }, opciones: [{ clave, mes, pagina }], mio } · PUT { …, v } · DELETE
  *   GET    /api/calfotos/foto?u=&w=     la foto en JPEG, para montar el PDF
  * Equipo (zona «calendario»):
  *   GET    /api/calfotos/acabado        → { paisajes: fecha o null, … } · PUT …/<clave> { paginas, eventos, festivos } · DELETE …/<clave>
+ *   GET    /api/calfotos/opciones       → { opciones: [{ clave, mes, acabada }] } otras láminas de un mes · PUT …/<clave>/<mes> { ofrecer } · DELETE …/<clave>/<mes>
  *   GET    /api/calfotos/versiones      → { versiones: [{ clave, nombre, acabado }] } · POST { tipo, nombre, desde? } copia o vacía · PUT { clave, nombre } · DELETE …/<clave>
  *   GET    /api/calfotos/equipo         → { fotos con votos y quién las propuso, pies }
  *   POST   /api/calfotos/equipo         { fotos, tipo, album, autor, estado } estado «si»: ya aceptadas; si no, por revisar
@@ -22,7 +23,7 @@
  *   GET    /api/calfotos/avisos → { socios, votar, acabado, textos } · POST { clase } lo deja en la campana de las cuentas de socio, una sola vez
  */
 import { allowed, deny, whoami } from '../../_lib/auth.js';
-import { acabadosEnteros, acabar, anadirFotos, anteriores, avisar, borrarPropio, borrarVersion, cambiarFotos, crearVersion, ensureCalFotos, entregar, guardarAnteriores, guardarPago, guardarPedido, guardarPropio, leerPropio, nombrarVersion, pedidos, proponerPie, reabrir, retirar, verAvisos, versiones, vistaEquipo, vistaSocio, votar } from '../../_lib/cal-fotos.js';
+import { acabadosEnteros, acabar, anadirFotos, anteriores, avisar, borrarPropio, borrarVersion, cambiarFotos, crearVersion, ensureCalFotos, entregar, guardarAnteriores, guardarPago, guardarPedido, guardarPropio, leerPropio, nombrarVersion, borrarOpcion, ofrecer, ofrecidas, opciones, pedidos, proponerPie, reabrir, retirar, verAvisos, versiones, vistaEquipo, vistaSocio, votar } from '../../_lib/cal-fotos.js';
 import { people } from '../../_lib/autor.js';
 import { describir } from '../../_lib/describir.js';
 import { traerFoto } from '../../_lib/laminas.js';
@@ -31,7 +32,7 @@ import { isMember } from '../../_lib/references.js';
 import { accountId } from '../../_lib/accounts.js';
 import { dejarDeCompartir, ensureFotos, paraCalendario } from '../../_lib/fotos.js';
 import { leerMio } from '../../../public/js/calendario-mio-modelo.js';
-import { CIERRE, PEDIDOS, esClave, leerPedido, texto } from '../../../public/js/calendario-fotos-modelo.js';
+import { ANYO, CIERRE, PEDIDOS, esClave, esOpcion, leerPedido, texto } from '../../../public/js/calendario-fotos-modelo.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const dar = (r) => (r.error ? json({ error: r.error }, r.status || 400) : json(r));
@@ -80,6 +81,15 @@ export async function onRequest({ request, env, params }) {
     return m === 'GET' ? json(await anteriores(db)) : m === 'PUT' ? dar(await guardarAnteriores(db, b)) : json({ error: 'método no permitido' }, 405);
   }
 
+  if (que === 'opciones') {
+    const no = await deny(request, env, 'calendario');
+    if (no) return no;
+    await ensureCalFotos(db);
+    if (id === undefined) return m === 'GET' ? json({ opciones: await opciones(db, ANYO) }) : json({ error: 'método no permitido' }, 405);
+    if (!esOpcion(id) || !/^(\d|1[0-2])$/.test(extra || '') || params.path.length > 3) return json({ error: 'no encontrado' }, 404);
+    return m === 'PUT' ? dar(await ofrecer(db, ANYO, id, Number(extra), b.ofrecer === true)) : m === 'DELETE' ? dar(await borrarOpcion(db, ANYO, id, Number(extra))) : json({ error: 'método no permitido' }, 405);
+  }
+
   if (que === 'versiones') {
     const no = await deny(request, env, 'calendario');
     if (no) return no;
@@ -118,7 +128,7 @@ export async function onRequest({ request, env, params }) {
     return r.error ? json({ error: r.error }, r.status) : new Response(r.body, { headers: { 'content-type': 'image/jpeg', 'x-content-type-options': 'nosniff', 'cache-control': 'private, max-age=3600' } });
   }
   if (que === 'mio' && !id) {
-    if (m === 'GET') return json({ acabados: await acabadosEnteros(db), mio: await leerPropio(db, who.id) });
+    if (m === 'GET') return json({ acabados: await acabadosEnteros(db), opciones: await ofrecidas(db), mio: await leerPropio(db, who.id) });
     if (m === 'DELETE') return dar(await borrarPropio(db, who.id));
     if (m === 'PUT') { const { mio: x, error } = leerMio(b); return error ? json({ error }, 400) : dar(await guardarPropio(db, who.id, x, Number.isInteger(b.v) && b.v > 0 ? b.v : 0)); }
   }

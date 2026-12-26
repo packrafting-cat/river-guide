@@ -6,8 +6,8 @@ import { accountId } from './accounts.js';
 import { record } from './avisos.js';
 import { notifyAdmins, saveMessage, schema } from './push.js';
 import { LH3, esAlbum, faltas, leerPagina, visibles } from '../../public/admin/calendario/paginas.js';
-import { ensureLaminas } from './laminas.js';
-import { MAX, MAX_VERSIONES, MESES, NOMBRE_VERSION, TIPOS, esClave, largo, mesDe, numeroDe, talla, texto, tipoDe } from '../../public/js/calendario-fotos-modelo.js';
+import { ensureLaminas, leerLaminas } from './laminas.js';
+import { MAX, MAX_VERSIONES, MESES, NOMBRE_VERSION, TIPOS, esClave, esOpcion, largo, mesDe, numeroDe, numeroOpcion, talla, texto, tipoDe } from '../../public/js/calendario-fotos-modelo.js';
 
 const ready = new WeakSet();
 export async function ensureCalFotos(db) {
@@ -92,7 +92,7 @@ export async function retirar(db, uid, id) {
   if (!f) return { error: 'Esta foto ya no está.', status: 404 };
   await db.batch(['cal_votos', 'cal_pies'].map((t) => db.prepare(`DELETE FROM ${t} WHERE foto = ?`).bind(id)));
   const fuera = await quitarDeAcabados(db, f.src);
-  if (fuera.length) await notifyAdmins(db, { title: '📅 Hay que cambiar una foto del calendario', body: `Han retirado una foto de ${fuera.join(' y ')}. Los socios no lo ven hasta que la cambiéis y lo deis por acabado.`, url: '/admin/calendario/' }).catch(() => {});
+  if (fuera.length) await notifyAdmins(db, { title: '📅 Hay que cambiar una foto del calendario', body: `Han retirado una foto de ${fuera.join(' y ')}. Los socios no lo ven hasta que cambiéis la foto y lo volváis a ofrecer.`, url: '/admin/calendario/' }).catch(() => {});
   return { ok: true, src: f.src };
 }
 /** La ha borrado desde «Mis fotos»: también deja de ser candidata. */
@@ -195,7 +195,40 @@ export async function borrarVersion(db, clave) {
   return { ok: true };
 }
 
+// ------------------------------------------------------------- otras láminas para un mes
+// La lámina que prepara el equipo está en «laminas»; la copia que ven los socios, en cal_ajustes («opcion:paisajes_2:3»).
+const kOpcion = (clave, mes) => `opcion:${clave}:${mes}`;
+/** Para el equipo → [{ clave, mes, acabada: fecha o null }] */
+export async function opciones(db, anyo) {
+  await ensureLaminas(db);
+  const { results } = await db.prepare("SELECT l.tipo AS clave, l.mes, json_extract(a.v, '$.at') AS acabada FROM laminas l LEFT JOIN cal_ajustes a ON a.k = 'opcion:' || l.tipo || ':' || l.mes WHERE l.anyo = ? AND instr(l.tipo, '_') > 0 ORDER BY l.tipo, l.mes").bind(anyo).all();
+  return results.filter((o) => esOpcion(o.clave));
+}
+/** Las que pueden escoger los socios → [{ clave, mes, pagina }] */
+export async function ofrecidas(db) {
+  const { results } = await db.prepare("SELECT k, v FROM cal_ajustes WHERE k LIKE 'opcion:%' ORDER BY k").all();
+  return results.map(({ k, v }) => { const [, clave, mes] = k.split(':'); return { clave, mes: Number(mes), pagina: JSON.parse(v).pagina }; }).filter((o) => esOpcion(o.clave));
+}
+export async function ofrecer(db, anyo, clave, mes, si) {
+  if (!si) { await db.prepare('DELETE FROM cal_ajustes WHERE k = ?').bind(kOpcion(clave, mes)).run(); return { ok: true, at: null }; }
+  const { v: _, ...x } = (await leerLaminas(db, anyo, clave))[mes] || {}, { pagina, error } = leerPagina(x);
+  if (error) return { error: 'Esta lámina todavía está vacía.' };
+  const f = faltas(pagina, []);
+  if (f.length) return { error: `Todavía no se puede. Le falta: ${f.join(', ')}. El pie y el permiso se ponen en «Montar láminas».` };
+  const at = new Date().toISOString();
+  await db.prepare('INSERT INTO cal_ajustes (k, v) VALUES (?1, ?2) ON CONFLICT (k) DO UPDATE SET v = ?2').bind(kOpcion(clave, mes), JSON.stringify({ at, pagina: sinAlbum(pagina) })).run();
+  return { ok: true, at };
+}
+/** Quien ya la había escogido se queda con su copia. */
+export async function borrarOpcion(db, anyo, clave, mes) {
+  await ensureLaminas(db);
+  await db.batch([db.prepare('DELETE FROM laminas WHERE anyo = ? AND tipo = ? AND mes = ?').bind(anyo, clave, mes), db.prepare('DELETE FROM cal_ajustes WHERE k = ?').bind(kOpcion(clave, mes))]);
+  return { ok: true };
+}
+
 // ------------------------------------------------------------- calendarios acabados y personalizados
+/** El álbum es privado de quien lo compartió: a los socios solo les llega la foto. */
+const sinAlbum = (pagina) => ({ ...pagina, fotos: visibles(pagina).map(({ album: _, ...f }) => f) });
 /** Las versiones que ven los socios → [{ clave, nombre, at, portada: src }], en orden. */
 export async function acabadas(db) {
   const { results } = await db.prepare("SELECT substr(a.k, 9) AS clave, COALESCE(v.nombre, '') AS nombre, json_extract(a.v, '$.at') AS at, json_extract(a.v, '$.paginas.0.fotos[0].src') AS portada FROM cal_ajustes a LEFT JOIN cal_versiones v ON v.clave = substr(a.k, 9) WHERE a.k LIKE 'acabado:%'").all();
@@ -214,8 +247,7 @@ export async function acabar(db, tipo, b) {
     const { pagina, error } = leerPagina(b.paginas?.[m]);
     if (error) return { error };
     if (faltas(pagina, []).length) return { error: `Falta algo en ${m ? MESES[m - 1].toLowerCase() : 'la portada'}.` };
-    // El álbum es privado de quien lo compartió: a los socios solo les llega la foto.
-    paginas[m] = { ...pagina, fotos: visibles(pagina).map(({ album: _, ...f }) => f) };
+    paginas[m] = sinAlbum(pagina);
   }
   if (!Array.isArray(b.eventos) || b.eventos.length > 1000 || !b.festivos || typeof b.festivos !== 'object') return { error: 'Faltan los eventos o los festivos.' };
   const eventos = b.eventos.map((e) => Object.fromEntries(['id', 'name', 'country', 'start', 'end', 'status', 'featured', 'type', 'discipline', 'own'].map((k) => [k, e?.[k] ?? null])));
@@ -228,6 +260,7 @@ export async function reabrir(db, tipo) { await db.prepare('DELETE FROM cal_ajus
 export async function quitarDeAcabados(db, src) {
   const fuera = [], l = await acabadas(db);
   for (const x of l) if (Object.values((await acabado(db, x.clave))?.paginas || {}).some((p) => p.fotos.some((f) => f.src === src))) { await reabrir(db, x.clave); fuera.push(largo(x, l)); }
+  for (const o of await ofrecidas(db)) if (o.pagina.fotos.some((f) => f.src === src)) { await ofrecer(db, 0, o.clave, o.mes, false); fuera.push(`la opción ${numeroOpcion(o.clave)} de ${o.mes ? MESES[o.mes - 1].toLowerCase() : 'portada'} de ${TIPOS[tipoDe(o.clave)]}`); }
   return fuera;
 }
 export async function leerPropio(db, uid) { const r = await db.prepare('SELECT data, v FROM cal_mio WHERE uid = ?').bind(uid).first(); return r ? { ...JSON.parse(r.data), v: r.v } : null; }

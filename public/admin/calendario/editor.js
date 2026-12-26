@@ -20,10 +20,10 @@ const nombre = (m) => (m ? MESES[m - 1] : 'Portada'), limitar = (n, a, b) => Mat
  *   candidatas() → fotos aceptadas · albumes({ tipo, mes, usados }) → <option> con más álbumes · fotoUrl(src, ancho) → de dónde sale la foto para imprimir
  */
 export function montarEditor(op) {
-let tipo = op.tipo || 'paisajes', actual = op.mes || 0, sel = 0;
+let tipo = op.tipo || 'paisajes', actual = op.mes || 0, sel = 0, extra = ''; // extra: la opción de mes abierta en vez de la lámina de la versión
 /** Por calendario: { paisajes: { 0: { p: página, v: versión guardada, sucia } } } */
 const todo = {};
-const hoja = (m = actual, t = tipo) => (todo[t][m] ||= { p: vacia(), v: 0 });
+const hoja = (m = actual, t = extra || tipo) => (todo[t][m] ||= { p: vacia(), v: 0 });
 
 // --------------------------------------------------------------- lámina
 const regla = document.createElement('canvas').getContext('2d'), anchos = new Map();
@@ -32,20 +32,22 @@ function medir(s, z, negrita) {
   if (!anchos.has(k)) { regla.font = `${negrita ? 700 : 400} 100px "Open Sans"`; anchos.set(k, regla.measureText(s).width / 100); }
   return anchos.get(k) * z;
 }
-function lamina(m) {
-  const { p } = hoja(m), [, reparto] = FORMAS[p.forma], datos = { fotos: visibles(p), tipo: reparto, pie: p.pie };
+function lamina(m, t) {
+  const { p } = hoja(m, t), [, reparto] = FORMAS[p.forma], datos = { fotos: visibles(p), tipo: reparto, pie: p.pie };
   const { eventos, festivos } = op.datos(tipo);
   return m ? laminaMes(mes(ANYO, m, eventos, festivos), { ...datos, sello: SELLO }, medir) : portada({ ...datos, titulo: op.titulo(tipo) }, medir);
 }
 const medidas = (p) => ({ [SELLO]: LADO, ...Object.fromEntries(p.fotos.filter(Boolean).map((f) => [f.src, [f.w, f.h]])) });
-const puntos = (m, L = lamina(m)) => resolucion(L, medidas(hoja(m).p));
+const puntos = (m, t, L = lamina(m, t)) => resolucion(L, medidas(hoja(m, t).p));
+/** Lo que le falta a una lámina de la versión, aunque se esté viendo una opción. */
+const faltaEn = (m) => op.faltas(hoja(m, tipo).p, puntos(m, tipo).map((x) => x.ppp));
 
 // --------------------------------------------------------------- pantalla
 function pintarVista() {
   const { p } = hoja(), L = lamina(actual);
   $('#vista').innerHTML = aSvg(L, medidas(p), (u) => (u === SELLO ? u : `${u}=w1600`));
   $('#vista').querySelectorAll('svg[data-i]').forEach((e) => { e.classList.add('foto'); });
-  const r = puntos(actual, L), f = op.faltas(p, r.map((x) => x.ppp)), el = $('#faltas');
+  const r = puntos(actual, undefined, L), f = op.faltas(p, r.map((x) => x.ppp)), el = $('#faltas');
   el.className = `faltas${f.length ? '' : ' bien'}`; el.textContent = f.length ? `Le falta para imprenta: ${f.join(', ')}.` : 'Lista para imprenta.';
   for (const x of r) { const t = $(`#huecos [data-h="${x.i}"] p`); if (t) { t.textContent = `${x.ppp} ppp · ${x.ppp < MINIMA ? 'no vale para imprimir a este tamaño' : x.ppp < JUSTA ? 'justa, puede salir blanda' : 'buena resolución'}`; t.className = x.ppp < MINIMA ? 'mal' : ''; } }
   $('#ayuda').hidden = !r.length;
@@ -55,7 +57,7 @@ function pintarMeses() {
   const nav = $('#meses');
   if (!nav.children.length) nav.innerHTML = Array.from({ length: 13 }, (_, m) => `<button type="button" data-m="${m}">${m ? nombre(m).slice(0, 3) : 'Portada'}<b></b></button>`).join('');
   for (const b of nav.children) {
-    const m = Number(b.dataset.m), f = op.faltas(hoja(m).p, puntos(m).map((x) => x.ppp));
+    const m = Number(b.dataset.m), f = faltaEn(m);
     b.className = f.length ? '' : 'lista'; b.title = f.length ? `Le falta: ${f.join(', ')}` : 'Lista';
     b.lastChild.textContent = f.length ? (f[0] === 'sin foto' ? 'vacía' : 'a medias') : '✓ lista';
     if (m === actual) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
@@ -114,11 +116,16 @@ async function cargar(t) {
 addEventListener('beforeunload', (e) => { if (pendientes().length) e.preventDefault(); });
 
 // --------------------------------------------------------------- cambios
-const ir = (m) => { actual = m; sel = 0; $('#salida').textContent = ''; pintar(); };
+const ir = (m, o = '') => { actual = m; extra = o; sel = 0; $('#salida').textContent = ''; pintar(); };
 $('#meses').onclick = (e) => { const b = e.target.closest('button'); if (b) { ir(Number(b.dataset.m)); $('#meses [aria-current]').scrollIntoView({ block: 'nearest', inline: 'center' }); } };
 /** denuevo: es una versión recién hecha; no vale lo que hubiera de otra con la misma clave. */
 async function abrir(t, denuevo) { try { if (denuevo) delete todo[t]; if (!todo[t]) await cargar(t); tipo = t; ir(actual); } catch (err) { estado(`No se ha podido abrir: ${err.message}`); } }
 if ($('#tipos')) $('#tipos').onclick = (e) => { const b = e.target.closest('button'); if (b && b.dataset.t !== tipoDe(tipo)) abrir(b.dataset.t); };
+/** Abre otra lámina del mismo mes, o vuelve a la de la versión con ''. denuevo: está por hacer. */
+async function abrirOpcion(o, denuevo) {
+  if (o) { try { if (!todo[o]) await cargar(o); } catch (err) { estado(`No se ha podido abrir: ${err.message}`); return; } if (denuevo) delete todo[o][actual]; }
+  ir(actual, o);
+}
 $('#formas').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; hoja().p.forma = b.dataset.f; pintar(); cambio(); };
 $('#huecos').onclick = (e) => {
   const b = e.target.closest('button'); if (!b) return;
@@ -206,7 +213,7 @@ const bajar = (blob, name) => { const a = document.createElement('a'); a.href = 
 /** Las fotos de estas láminas, al tamaño que pide la imprenta (300 ppp) y nunca más grandes que la original. */
 async function traer(laminas, avisar) {
   const ancho = {};
-  for (const { m, L } of laminas) for (const e of L) if (e.t === 'img' && e.src !== SELLO) { const [w, h] = medidas(hoja(m).p)[e.src], q = Math.ceil(Math.min(w, encaje(e, w, h).w / 25.4 * 300)); ancho[e.src] = Math.max(ancho[e.src] || 100, q); }
+  for (const { m, t, L } of laminas) for (const e of L) if (e.t === 'img' && e.src !== SELLO) { const [w, h] = medidas(hoja(m, t).p)[e.src], q = Math.ceil(Math.min(w, encaje(e, w, h).w / 25.4 * 300)); ancho[e.src] = Math.max(ancho[e.src] || 100, q); }
   const lista = Object.entries(ancho), out = {};
   for (const [i, [u, w]] of lista.entries()) {
     avisar(`Trayendo la foto ${i + 1} de ${lista.length}…`);
@@ -223,7 +230,7 @@ async function sacar(boton, hacer) {
   try { di(await hacer(di)); } catch (e) { di(`No ha salido: ${e.message}`); } finally { b.forEach((x) => { x.disabled = false; }); }
 }
 $('#pdf').onclick = (e) => sacar(e.target, async (di) => {
-  const t = tipo, laminas = Array.from({ length: 13 }, (_, m) => ({ m, L: lamina(m) })), mal = laminas.filter(({ m, L }) => op.faltas(hoja(m).p, puntos(m, L).map((x) => x.ppp)).length);
+  const t = tipo, laminas = Array.from({ length: 13 }, (_, m) => ({ m, t, L: lamina(m, t) })), mal = laminas.filter(({ m }) => faltaEn(m).length);
   const fotos = await traer(laminas, di), imagenes = {};
   di('Montando el PDF…');
   for (const [u, b] of Object.entries(fotos)) imagenes[u] = new Uint8Array(await b.arrayBuffer());
@@ -234,22 +241,24 @@ $('#pdf').onclick = (e) => sacar(e.target, async (di) => {
   return mal.length ? `Descargado como borrador. Faltan cosas en: ${mal.map(({ m }) => nombre(m).toLowerCase()).join(', ')}.` : 'PDF de imprenta descargado: 13 láminas A3 con 3 mm de sangrado.';
 });
 $('#jpg').onclick = (e) => sacar(e.target, async (di) => {
-  const m = actual, t = tipo, L = lamina(m), fotos = await traer([{ m, L }], di), imagenes = {};
+  const m = actual, t = extra || tipo, L = lamina(m, t), fotos = await traer([{ m, t, L }], di), imagenes = {};
   di('Montando la imagen…');
   for (const [u, b] of Object.entries(fotos)) { const i = new Image(); i.src = URL.createObjectURL(b); await i.decode(); imagenes[u] = i; }
   const { aJpg } = await import('/admin/calendario/lienzo.js'), jpg = await aJpg(L, imagenes);
   Object.values(imagenes).forEach((i) => URL.revokeObjectURL(i.src));
-  bajar(jpg, `calendario-${ANYO}-${op.archivo?.(t) || t.replace('~', '-')}-${String(m).padStart(2, '0')}-${nombre(m).toLowerCase()}.jpg`);
+  bajar(jpg, `calendario-${ANYO}-${op.archivo?.(t) || t.replace(/[~_]/, '-')}-${String(m).padStart(2, '0')}-${nombre(m).toLowerCase()}.jpg`);
   return 'Imagen A3 a 300 ppp descargada.';
 });
 
 return {
-  abrir, pintar, guardar,
-  get tipo() { return tipo; }, get mes() { return actual; },
+  abrir, abrirOpcion, pintar, guardar,
+  get tipo() { return tipo; }, get mes() { return actual; }, get extra() { return extra; }, get pagina() { return hoja().p; },
+  /** Lo que le falta a la lámina que se ve. */
+  falta: () => op.faltas(hoja().p, puntos(actual).map((x) => x.ppp)),
   /** Cambia la lámina que se ve. poner(página) la modifica. */
   cambiar(poner) { const h = hoja(); h.p = poner(h.p) || h.p; pintar(); cambio(); },
   /** Lo que le falta a todo el calendario → [[mes, [faltas]]]. */
-  pendiente: () => Array.from({ length: 13 }, (_, m) => [m, op.faltas(hoja(m).p, puntos(m).map((x) => x.ppp))]).filter(([, f]) => f.length),
-  paginas: () => Object.fromEntries(Array.from({ length: 13 }, (_, m) => [m, leerPagina(hoja(m).p).pagina])),
+  pendiente: () => Array.from({ length: 13 }, (_, m) => [m, faltaEn(m)]).filter(([, f]) => f.length),
+  paginas: () => Object.fromEntries(Array.from({ length: 13 }, (_, m) => [m, leerPagina(hoja(m, tipo).p).pagina])),
 };
 }

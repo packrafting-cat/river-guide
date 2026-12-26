@@ -9,7 +9,13 @@ export const TIPOS = { packrafters: 'Packrafters', paisajes: 'Paisajes' };
 export const MAX_VERSIONES = 6, NOMBRE_VERSION = 32;
 const CLAVE = new RegExp(`^(${Object.keys(TIPOS).join('|')})(?:~([2-${MAX_VERSIONES}]))?$`);
 export const esClave = (v) => typeof v === 'string' && CLAVE.test(v);
-export const tipoDe = (clave) => String(clave).split('~')[0];
+/** Además, otras láminas para un mes suelto: «paisajes_2» es la opción 2 de cada mes que la tenga. La 1 es la de la versión. */
+export const MAX_OPCIONES = 6;
+const OPCION = new RegExp(`^(${Object.keys(TIPOS).join('|')})_([2-${MAX_OPCIONES}])$`);
+export const esOpcion = (v) => typeof v === 'string' && OPCION.test(v);
+export const numeroOpcion = (clave) => Number(String(clave).split('_')[1] || 1);
+/** El calendario de una versión o de una opción. */
+export const tipoDe = (clave) => String(clave).split(/[~_]/)[0];
 export const numeroDe = (clave) => Number(String(clave).split('~')[1] || 1);
 /** El nombre corto de una versión: el que le ha puesto el equipo o su número. */
 export const corto = (v) => v.nombre || `Versión ${numeroDe(v.clave)}`;
