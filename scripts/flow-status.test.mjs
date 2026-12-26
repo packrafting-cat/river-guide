@@ -56,3 +56,27 @@ test('la ficha del mapa sale reducida de entrada y no depende de lo elegido en l
     assert.deepEqual(await run({ 'rg-flow-compact-mapa': '0', 'rg-flow-compact': '1' }, 'mapa3'), { map: false, page: true });
   } finally { globalThis.fetch = old; globalThis.localStorage = ls; }
 });
+
+test('versión reducida sin estado: el aviso corto va en lugar del rango y nunca lleva color', async () => {
+  const old = globalThis.fetch, t = Date.now(), ls = globalThis.localStorage;
+  globalThis.localStorage = { getItem: () => null, setItem() {} };
+  globalThis.fetch = async () => ({ json: async () => ({ last: { t, tq: t, q: 8.6, h: null }, trend: { q: { dir: 'flat', on: 'q' } }, series: [[t, 8.6, null]], station: { name: 'x', url }, source: { staleHours: 6 } }) });
+  const m = await import('../public/js/flow-live.js?sinestado');
+  const st = section('x').flow.stations[0], ranges = [{ src: 'whitewater.guide', on: 'q', min: 1, gmin: 2, gmax: 5, max: 6 }];
+  const run = async (flow) => { const root = { innerHTML: '', querySelector: () => null }; await m.mountFlowStatus(root, { id: 'sin-estado', kind: 'river', flow }, 'map'); return root.innerHTML; };
+  const ref = (note, more) => run({ references: [{ ...st, note, ...more }], ranges });
+  try {
+    const deza = await ref('Mide aguas abajo de este tramo, a unos 5 km en línea recta, al final del Bajo Deza: recoge también el agua que entra por el camino.');
+    assert.match(deza, /fs-mini none/); assert.match(deza, /8,6 m³\/s/); assert.match(deza, /fs-toggle/);
+    assert.match(deza, /fs-lims"><span>Orientativo<\/span> · <span>5 km aguas abajo<\/span><\/span>/);
+    assert.doesNotMatch(deza, /⚠️|fs-r |vhigh/);
+    assert.match(await ref('Mide aguas arriba, a unos 1,4 km en línea recta del embarque.'), /1,4 km aguas arriba</);
+    assert.match(await ref('Mide unos 600 m aguas abajo del desembarque, ya en el Bajo Arnego.'), />600 m aguas abajo</);
+    assert.match(await ref('Mide mucho más abajo, a unos 10 km en línea recta del desembarque.'), />10 km aguas abajo</);
+    assert.match(await ref('La estación está en el desembarque de este tramo.'), /<span>Orientativo<\/span><\/span>/);
+    assert.match(await ref('Desactivación temporal por lecturas anómalas.'), /⚠️/);
+    assert.match(await ref('Está cerca del tramo (a unos 3 km en línea recta).', { unconfirmed: true }), />Sin confirmar<\/span> · <span>a 3 km</);
+    assert.match(await ref('Estación oficial situada en este tramo.', { direct: true }), /fs-mini none[\s\S]*>Sin rango</);
+    assert.match(await run({ stations: [st] }), /fs-mini none[\s\S]*>Sin rango</);
+  } finally { globalThis.fetch = old; globalThis.localStorage = ls; }
+});

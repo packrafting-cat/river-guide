@@ -462,6 +462,17 @@ const rangeMini = (r) => {
     r.max != null && ['vhigh', `≤ ${n(r.max)}`],
   ].filter(Boolean).map(([c, t]) => `<span class="fs-r ${c}">${esc(t)}</span>`).join(' · ');
 };
+/**
+ * Aviso corto de una lectura sin estado: «Orientativo · 5 km aguas abajo», «Sin confirmar · a 3 km», «Sin rango»… La distancia sale de la
+ * nota de la estación; si no la dice, no se pone. Cada parte va en su <span> para que se traduzca sola.
+ */
+const hintMini = (o, r) => {
+  if (o.direct || !o.reference) return `<span>${r ? 'Máximo desconocido' : 'Sin rango'}</span>`;
+  const note = o.note || '', km = note.match(/unos (\d+(?:,\d+)?) (k?m)(?![\p{L}\d])/u);
+  const side = note.match(/aguas (?:abajo|arriba)/)?.[0] || (/más abajo/.test(note) ? 'aguas abajo' : '');
+  const where = km ? (side ? `${km[1]} ${km[2]} ${side}` : `a ${km[1]} ${km[2]}`) : side;
+  return `<span>${o.unconfirmed ? 'Sin confirmar' : 'Orientativo'}</span>${where ? ` · <span>${where}</span>` : ''}`;
+};
 /** Barra del rango con una marca en el valor de ahora. Es un dibujo de lo que ya dice el texto; solo se ve en la página del tramo. */
 const barHtml = (r, v) => {
   if (r.gmin == null || (r.gmax ?? r.max) == null) return '';
@@ -557,17 +568,20 @@ export async function mountFlowStatus(el, d, where = 'page') {
     // ¿Las fuentes de rango dicen cosas distintas para este valor? Entonces se ofrece elegir.
     const verdicts = new Set(usable.map((x) => levelOf(v, x)));
     const pick = usable.length > 1 ? `<span class="fs-pick"><label>Rango según <select>${usable.map((x) => `<option value="${esc(x.src)}"${x === r ? ' selected' : ''}>${esc(x.src)}</option>`).join('')}<option value="mix"${mix ? ' selected' : ''}>Combinado</option></select></label>${starHtml}${verdicts.size > 1 ? ' <span class="fs-diff" title="Las fuentes no coinciden en el estado para este valor">las fuentes no coinciden</span>' : ''}</span>` : '';
-    // Solo se reduce una lectura con estado: sin rango o con una estación de referencia, el texto es lo que avisa.
-    const canMini = !!L2 && !o.reference;
-    if (canMini && compact[where]) {
+    // Una lectura sin estado (referencia o sin rango) también se reduce, pero con su aviso corto en lugar del rango (Sergi, 27/12).
+    const state = o.direct ? 'Medido en el tramo' : o.reference ? 'Referencia orientativa' : L2 ? L2.t : r ? 'Máximo desconocido' : 'Sin rango recomendado';
+    const plain = !L2 || o.reference;
+    if (compact[where]) {
       // Lo que afecta a la seguridad no se pierde: dato antiguo, río por encima del máximo o una fuente que lo da por encima.
-      const risk = lv === 'vhigh' || verdicts.has('vhigh');
+      const risk = !plain && (lv === 'vhigh' || verdicts.has('vhigh'));
+      const faulty = o.reference && /anómal|desactiva/.test(o.note || ''); // la propia nota desconfía de la estación
+      const cls = plain ? 'none' : L2.c;
       const arrow = T?.dir ? (T.dir === 'up' ? '↗' : T.dir === 'down' ? '↘' : '→') : '';
       el.innerHTML = `
-      <div class="fs-row fs-mini ${L2.c}${stale ? ' stale' : ''}">
-        <span class="fs-dot ${L2.c}" role="img" aria-label="${esc(L2.t)}" title="${esc(L2.t)}"></span>
-        <div class="fs-line"><span class="fs-now"><b class="fs-val">${esc(fmtV(v, on))}</b>${arrow ? `<span class="fs-trend" role="img" aria-label="${esc(tr.slice(2))}" title="${esc(tr.slice(2))}">${arrow}</span>` : ''}${risk ? `<span role="img" aria-label="${esc(LEVELS.vhigh.t)}" title="${esc(LEVELS.vhigh.t)}">⚠️</span>` : ''}</span>
-          <span class="fs-lims">${rangeMini(r)}${starHtml}</span>${stale ? `<small class="fs-warn">⚠️ ${esc(ago(t))}</small>` : ''}</div>
+      <div class="fs-row fs-mini ${cls}${stale ? ' stale' : ''}">
+        <span class="fs-dot ${cls}" role="img" aria-label="${esc(state)}" title="${esc(state)}"></span>
+        <div class="fs-line"><span class="fs-now"><b class="fs-val">${esc(fmtV(v, on))}</b>${arrow ? `<span class="fs-trend" role="img" aria-label="${esc(tr.slice(2))}" title="${esc(tr.slice(2))}">${arrow}</span>` : ''}${risk ? `<span role="img" aria-label="${esc(LEVELS.vhigh.t)}" title="${esc(LEVELS.vhigh.t)}">⚠️</span>` : ''}${faulty ? '<span role="img" aria-label="Estación con avisos" title="Estación con avisos">⚠️</span>' : ''}</span>
+          <span class="fs-lims">${plain ? hintMini(o, r) : `${rangeMini(r)}${starHtml}`}</span>${stale ? `<small class="fs-warn">⚠️ ${esc(ago(t))}</small>` : ''}</div>
         ${toggleHtml(true)}
       </div>`;
       bindToggle(); linkNote(el);
@@ -577,7 +591,7 @@ export async function mountFlowStatus(el, d, where = 'page') {
       <div class="fs-row ${L2 ? L2.c : 'none'}${stale ? ' stale' : ''}">
         <span class="fs-dot ${L2 ? L2.c : 'none'}"></span>
         <div class="fs-main">
-          <div class="fs-top"><b class="fs-state">${o.direct ? 'Medido en el tramo' : o.reference ? 'Referencia orientativa' : L2 ? esc(L2.t) : r ? 'Máximo desconocido' : 'Sin rango recomendado'}</b><span class="fs-val" title="${on === 'q' ? 'Caudal' : 'Nivel'}">${esc(fmtV(v, on))}</span></div>
+          <div class="fs-top"><b class="fs-state">${esc(state)}</b><span class="fs-val" title="${on === 'q' ? 'Caudal' : 'Nivel'}">${esc(fmtV(v, on))}</span></div>
           ${L2 && r && !o.reference ? barHtml(r, v) : ''}
           <small class="fs-desc">${o.reference ? esc(o.note || 'La estación no mide este tramo.') + ' No determina la navegabilidad.' : L2 ? `${esc(L2.d)}${esc(gTxt)}.` : r ? 'No tenemos el máximo de este tramo: no sabemos si ahora lleva demasiada agua.' : other ? 'El rango de este tramo es de otra estación y no sirve para esta lectura.' : 'No tenemos rango de navegación para este tramo: valora el caudal con la fuente o con tu experiencia.'}</small>
           ${stale ? `<small class="fs-warn">⚠️ Valor no actualizado: es del ${esc(new Date(t).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))} (${esc(ago(t))}).</small>` : `<small class="fs-time">${dayMean(x) ? esc(dayText(t)) : `${on === 'q' ? 'Caudal' : 'Nivel'} ${esc(ago(t))}`}${tr ? ` · <span class="fs-trend">${tr}</span>` : ''} · ${gaugeUrl ? `<a href="${esc(gaugeUrl)}" target="_blank" rel="noopener">${esc(stName)} ↗</a>` : esc(stName)}${o.src === 'rivermap' && x.source?.credit ? ` · ${esc(x.source.short || x.source.credit)}` : ''}</small>`}
@@ -587,7 +601,7 @@ export async function mountFlowStatus(el, d, where = 'page') {
           ${o.reference && d.links?.rivermapGauge ? `<small>Medidor que usa RiverMap: ${linkHtml(links.filter((l) => l.url === d.links.rivermapGauge))}</small>` : ''}
           ${o.reference && ownLinks.length ? `<small>Medidor propio: ${linkHtml(ownLinks)}</small>` : ""}
         </div>
-        ${canMini ? toggleHtml(false) : ''}
+        ${toggleHtml(false)}
       </div>`;
     bindToggle(); linkNote(el);
     el.querySelector('select')?.addEventListener('change', (e) => {
