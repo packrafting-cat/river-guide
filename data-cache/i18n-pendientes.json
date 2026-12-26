@@ -1,6 +1,6 @@
 {
  "pages": 5059,
- "missing": 3566,
+ "missing": 3567,
  "list": [
   {
    "t": "Menú",
@@ -471,18 +471,6 @@
    "example": "/rios/biostica/biostica/"
   },
   {
-   "t": "Borja Ramos",
-   "pages": 34,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/borja-ramos/"
-  },
-  {
    "t": "Iván Casanovas",
    "pages": 34,
    "langs": [
@@ -505,6 +493,18 @@
     "pl"
    ],
    "example": "/rios/adour/bassin-de-slalom-de-bagneres-de-b-bassin-de-slalom-de-tarbes-rm1399/"
+  },
+  {
+   "t": "Borja Ramos",
+   "pages": 33,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/borja-ramos/"
   },
   {
    "t": "Fredy",
@@ -783,18 +783,6 @@
    "example": "/companeros/chris/"
   },
   {
-   "t": "Edu Porras",
-   "pages": 18,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/edu-porras/"
-  },
-  {
    "t": "Holt",
    "pages": 18,
    "langs": [
@@ -889,6 +877,18 @@
     "pl"
    ],
    "example": "/rios/mar/ampolla-far-del-fangar-mejilloneras-badia/"
+  },
+  {
+   "t": "Edu Porras",
+   "pages": 17,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/edu-porras/"
   },
   {
    "t": "Nicolas Izquierdo",

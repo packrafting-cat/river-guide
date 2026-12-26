@@ -237,12 +237,12 @@
     "links": {
       "wikiloc": "https://www.wikiloc.com/wikiloc/user.do?id=749106"
     },
-    "descents": 34,
-    "days": 30,
+    "descents": 33,
+    "days": 29,
     "first": "2023-09-09",
-    "last": "2026-08-18",
+    "last": "2026-07-02",
     "rivers": 19,
-    "km": 567,
+    "km": 549,
     "countries": [
       "España",
       "Marruecos",
@@ -371,22 +371,6 @@
     ]
   },
   {
-    "id": "edu-porras",
-    "name": "Edu Porras",
-    "avatar": null,
-    "descents": 25,
-    "days": 21,
-    "first": "2023-05-19",
-    "last": "2026-09-15",
-    "rivers": 12,
-    "km": 332,
-    "countries": [
-      "Francia",
-      "España",
-      "Catalunya"
-    ]
-  },
-  {
     "id": "lluis-carbo",
     "name": "Lluís Carbó",
     "avatar": null,
@@ -402,6 +386,22 @@
       "España",
       "Catalunya",
       "Georgia"
+    ]
+  },
+  {
+    "id": "edu-porras",
+    "name": "Edu Porras",
+    "avatar": null,
+    "descents": 24,
+    "days": 20,
+    "first": "2023-05-19",
+    "last": "2026-09-15",
+    "rivers": 12,
+    "km": 314,
+    "countries": [
+      "Francia",
+      "España",
+      "Catalunya"
     ]
   },
   {
