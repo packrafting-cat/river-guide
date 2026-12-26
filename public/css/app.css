@@ -222,6 +222,7 @@ a { color: var(--accent-ink); }
 .sk-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sk-wait :is(ul, ol) { list-style: none; }
 :root[data-theme=dark] .sk-card { background: #172a35; }
+#detail .sk { animation: none; opacity: .6; } /* quieta: con animación, Chrome pinta en negro las esquinas redondeadas del panel */
 .drawer-foot { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-top: 1px solid var(--line); font-weight: 600; }
 .close { border: 0; background: transparent; font-size: 26px; line-height: 1; cursor: pointer; color: var(--muted); padding: 0 4px; }
 .close.floating { flex: none; margin-left: auto; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.92); box-shadow: 0 1px 6px rgba(0,0,0,.2); color: #0f1f2a; }
