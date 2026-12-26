@@ -45,29 +45,29 @@
   "key": "0326f0930c7e",
   "status": "fail",
   "error": "el embarque está a 0.7 km del río",
-  "tries": 5,
-  "at": "2026-12-25T08:58:55.856Z"
+  "tries": 6,
+  "at": "2026-12-26T20:52:57.776Z"
  },
  "rm-1509": {
   "key": "099bb4098fd3",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 5,
-  "at": "2026-12-25T08:59:49.832Z"
+  "tries": 6,
+  "at": "2026-12-26T20:53:03.365Z"
  },
  "rm-4800": {
   "key": "382b787e90a2",
   "status": "fail",
   "error": "el desembarque está a 1.0 km del río",
-  "tries": 5,
-  "at": "2026-12-25T09:13:26.059Z"
+  "tries": 6,
+  "at": "2026-12-26T20:53:25.893Z"
  },
  "rm-4806": {
   "key": "95d7a685f4aa",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 5,
-  "at": "2026-12-25T09:14:03.174Z"
+  "tries": 6,
+  "at": "2026-12-26T20:53:31.621Z"
  },
  "rm-4808": {
   "key": "9cd9f4bd1262",
@@ -80,8 +80,8 @@
   "key": "8a311c794792",
   "status": "fail",
   "error": "el desembarque está a 0.5 km del río",
-  "tries": 5,
-  "at": "2026-12-25T08:59:55.678Z"
+  "tries": 6,
+  "at": "2026-12-26T20:53:08.973Z"
  },
  "rm-4842": {
   "key": "ce5ccc6b50c0",
@@ -101,15 +101,15 @@
   "key": "dcc22a101ab2",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 5,
-  "at": "2026-12-25T09:13:19.793Z"
+  "tries": 6,
+  "at": "2026-12-26T20:53:20.278Z"
  },
  "rm-4938": {
   "key": "9aff0ba8d752",
   "status": "fail",
   "error": "el desembarque está a 0.6 km del río",
-  "tries": 5,
-  "at": "2026-12-25T09:00:45.263Z"
+  "tries": 6,
+  "at": "2026-12-26T20:53:14.445Z"
  },
  "rm-5043": {
   "key": "b1b346ec6b7a",
@@ -157,8 +157,8 @@
   "key": "40952072d0fa",
   "status": "fail",
   "error": "el desembarque está a 0.8 km del río",
-  "tries": 5,
-  "at": "2026-12-25T08:58:16.332Z"
+  "tries": 6,
+  "at": "2026-12-26T20:52:52.166Z"
  },
  "rm-941": {
   "key": "60504baf0b15",

@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-26T09:56:36.683Z",
+  "generatedAt": "2026-12-26T20:54:02.934Z",
   "sourceModified": "2026-12-26T06:03:35.779Z",
   "picksHash": "5dcac56d4392",
-  "version": "b05ad0172ecfac58",
+  "version": "294d8549378972dc",
   "counts": {
     "sections": 755,
     "rivers": 298,
@@ -352,7 +352,7 @@
     "cares-t1-alto-cares": "beaacd375f9c764a",
     "cares-t2-bajo-cares": "fda27d76533500fd",
     "cares-t3-cares-hasta-el-mar": "73a35f99e8742fee",
-    "sor-t0-rego-de-santar": "15dc49983f391b15",
+    "sor-t0-rego-de-santar": "fe9b27062d0dca05",
     "sor-t1-ambosores": "498fdeac1120adf3",
     "sor-t2-clasic": "f0c1ae4808f37851",
     "sor-t3-clasic-lower": "5f58d1dcfda65cd6",
