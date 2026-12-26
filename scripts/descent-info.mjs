@@ -74,3 +74,6 @@ export function descentInfoHtml(o) {
   const links = [o.w && a(o.w, 'Track en Wikiloc'), o.u && a(o.u, o.ud ? 'Artículo en construcción' : 'Artículo en el blog'), ...(o.v || []).map((u, i) => a(u, `Vídeo${o.v.length > 1 ? ` ${i + 1}` : ''}`))].filter(Boolean);
   return `${o.nm ? `<p class="tr-dname">${esc(o.nm)}</p>` : ''}${facts.length ? `<p class="tr-dfacts">${facts.join('')}</p>` : ''}${o.x ? `<p>${esc(o.x)}</p>` : ''}${o.o ? `<p>${esc(o.o)}</p>` : ''}${o.p ? `<p><span class="muted tr-dl">Rápidos y peligros</span> <span>${esc(o.p)}</span></p>` : ''}${links.length ? `<p class="tr-albums">${links.join('')}</p>` : ''}`;
 }
+
+/** Álbumes de un descenso sin artículo propio que se pueden enseñar: solo los que ya son públicos en la ficha de su tramo (links.photos y links.photos2). */
+export const shownAlbums = (albums = [], links = {}) => [...new Set(albums)].filter((u) => u && (u === links?.photos || u === links?.photos2));

@@ -54,7 +54,7 @@ import { riverMapLink } from '../public/js/rivermap-enlace.js';
 import { parseCompanions, needsReview, companionIndex, applyPanel, nameKey, norm as normName } from './companions.mjs';
 import { applyPoints, project, distKm } from './points.mjs';
 import { fixEndNames } from './alt-points.mjs';
-import { descentInfo, dropCopiedNotes } from './descent-info.mjs';
+import { descentInfo, dropCopiedNotes, shownAlbums } from './descent-info.mjs';
 import { findIssues } from './sheet-issues.mjs';
 import { citedBook, flowRanges, fromSheet } from './flow-ranges.mjs';
 import { extractRange, matchRangeGauge, useRiverMapGauge } from './range-gauge.mjs';
@@ -1628,6 +1628,9 @@ function mergeRepeats(sections) {
     if (id && okOf.has(id)) { e.id = id; e.ok = okOf.get(id); }
     const x = e.v ? null : descentInfo(DESCENT.get(e), cardOf.get(e.id));
     if (x) e.x = x; // lo que este descenso tiene distinto de la ficha
+    // Descenso sin artículo propio: sus álbumes salen si la ficha ya los enseña.
+    const f = e.f ? [] : shownAlbums(DESCENT.get(e)?.albums, cardOf.get(e.id)?.links);
+    if (f.length) e.f = f;
   }
   // Una descripción repetida en varios descensos es del tramo, no de ese día.
   const said = new Map(), sayKey = (e) => `${e.id}|${e.x.x}`;
@@ -1789,6 +1792,7 @@ function calendarRow(get, s, row) {
   // Datos de esta fila, para ver en qué se diferencia de la ficha en la que cuenta (123).
   const km = num(get('km')) || num(get('Km1')), cat = clean(get('Categoría'));
   DESCENT.set(entry, {
+    albums: [url(get('photosUrl')), url(get('photos2Url'))].filter(Boolean),
     section: clean(get('Tramo')) || clean(get('Section')), km: km > 0 ? km : null,
     grade: s?.flatwater ? null : grade(get('river_class'), cat)?.label || null,
     putIn: clean(get('Inicio')).replace(/^https?:.*/, ''), takeOut: clean(get('Fin')).replace(/^https?:.*/, ''), transport: cleanTransport(get('Transporte')), duration: clean(get('Duración')) || null,
