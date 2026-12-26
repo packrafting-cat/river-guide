@@ -1,5 +1,6 @@
 import { dataNote } from './aviso-datos.js?v=1';
 import { creditHtml, mountCredit, readCredit, mountCredits } from './credits.js?v=2';
+import { lineaWait } from './silueta.js?v=1';
 import { mountKnow } from './conocen.js?v=2';
 import { mountHazards, hazardDialog } from './hazards.js?v=1';
 import { mountCommunityNotices } from './community-notices.js?v=1';
@@ -82,7 +83,7 @@ export function communityBlock(d, { heading = 'h3' } = {}) {
   const H = heading;
   return `<section class="block cm-block" id="comunidad" data-cm-block="${esc(d.id)}">
     <${H}>Valoraciones y comentarios</${H}>
-    <p class="cm-summary">Cargando…</p>
+    <p class="cm-summary">${lineaWait()}</p>
     <div class="cm-comments"></div>
     <form class="cm-form" novalidate>
       <p class="cm-label">¿Has bajado este tramo? Valóralo:</p>

@@ -1,6 +1,7 @@
 // /proponer/: aportar una ruta nueva. Cuatro entradas que acaban en la misma ficha editable: con el GPX
 // (se calcula casi todo), paso a paso, contándolo por texto o audio (lo ordena la IA) o ficha en blanco.
 // La ficha se guarda en el navegador mientras se escribe y se envía para que Packrafting.cat la valide.
+import { editarWait } from '/js/silueta.js?v=1';
 import { readGpx, computeStats, thin, wikilocLink, guessRiver, placeNames } from '/js/gpx-stats.js?v=2';
 import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=16';
 import { runWizard, tellScreen, existingHtml, newHtml, rmButtons, missingSteps, pointsOf, today, flowError } from '/js/ruta-asistente.js?v=12';
@@ -498,7 +499,7 @@ async function send() {
 }
 
 async function openExisting(id, key) {
-  root.innerHTML = '<p class="loading">Cargando tu propuesta…</p>';
+  root.innerHTML = editarWait();
   const r = await fetch(`/api/propuestas/${id}?key=${encodeURIComponent(key)}`);
   if (!r.ok) { root.innerHTML = '<p class="pp-msg err">No encontramos esta propuesta o el enlace no es correcto.</p>'; return; }
   const p = await r.json();

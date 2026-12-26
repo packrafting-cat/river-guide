@@ -3,6 +3,7 @@
  */
 import path from 'node:path';
 import { readFile, readdir, mkdir, writeFile, rm } from 'node:fs/promises';
+import { companerosWait, companeroWait } from '../public/js/silueta.js';
 import { validCompanionId, companionPath } from '../public/js/companion-directory.js';
 const marker = '<!-- generated companion profile -->';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -32,7 +33,7 @@ export function profileHTML(root, c, site) {
     .replace(/<p class="hero-links">.*?<\/p>/, '')
     .replace(/<h1>Compañeros de ruta<\/h1>/, () => `<h1>${esc(c.name)}</h1>`)
     .replace(/<p class="lead">[^<]*<\/p>/, () => `<p class="lead">${esc(lead(c))}</p>`)
-    .replace('<div id="cp"><p class="loading">Cargando…</p></div>', () => `<div id="cp" data-profile="${esc(c.id)}"><p>${esc(c.name)} · ${Number(c.descents)||0} descensos. <a href="/companeros/">Todos los compañeros de ruta</a>.</p><p class="loading">Cargando…</p></div>`);
+    .replace(`<div id="cp">${companerosWait()}</div>`, () => `<div id="cp" data-profile="${esc(c.id)}">${companeroWait()}<p>${esc(c.name)} · ${Number(c.descents)||0} descensos. <a href="/companeros/">Todos los compañeros de ruta</a>.</p></div>`);
   for (const [pattern,val] of [[/(<meta name="description" content=")[^"]*/,desc],[/(<link rel="canonical" href=")[^"]*/,url],[/(<meta property="og:title" content=")[^"]*/,title],[/(<meta name="twitter:title" content=")[^"]*/,title],[/(<meta property="og:description" content=")[^"]*/,desc],[/(<meta name="twitter:description" content=")[^"]*/,desc],[/(<meta property="og:url" content=")[^"]*/,url]]) html=set(html,pattern,val);
   if (/^https:\/\//.test(c.avatar||'')) {
     html=set(html,/(<meta property="og:image" content=")[^"]*/,c.avatar);

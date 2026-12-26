@@ -4,6 +4,7 @@
 // (mín., máx. y media) y enlaces a la fuente.
 // Los datos salen de /api/flow/<fuente>/<estación> (functions/api/flow). Las fuentes sin API se muestran
 // solo como enlace.
+import { caudalWait, estadoWait } from './silueta.js?v=1';
 import { linkNote, starHtml } from './nota-caudal.js?v=1';
 import { levelOf, mixLevel, pickRange, rangeInBlock } from './rango-modelo.js?v=2';
 import { pickFor, setFor } from './rango-segun.js?v=2';
@@ -92,6 +93,8 @@ async function ownReadings(o, days) {
 const historyNow = async (o) => (await ebroNow(o.id)) || ownReadings(o, 1);
 
 /** ¿Hay algo que mostrar en el bloque en vivo? */
+/** Alto del gráfico según el ancho; la silueta reserva el mismo. */
+const chartH = (w) => (w > 900 ? 240 : w > 600 ? 200 : 170);
 export const hasLiveFlow = (d) => optionsFor(d).length > 0;
 
 /** Monta el bloque en `el` (un <div data-flow-live>) para el tramo `d` (con d.flow y d.links). */
@@ -121,6 +124,7 @@ export function mountFlow(el, d) {
     </div>
     <div class="fl-body" aria-live="polite"></div>`;
   const body = el.querySelector('.fl-body');
+  const waitHtml = () => caudalWait(chartH(body.clientWidth || 600));
   el.querySelector('select')?.addEventListener('change', (e) => {
     st.opt = opts.find((o) => o.key === e.target.value) || opts[0];
     st.on = null;
@@ -133,7 +137,7 @@ export function mountFlow(el, d) {
   async function load() {
     const o = st.opt;
     if (!o.api && o.history) {
-      if (!cache.has(`${o.src}:${o.id}|${st.days}`)) body.innerHTML = '<p class="fl-msg">Cargando el caudal…</p>';
+      if (!cache.has(`${o.src}:${o.id}|${st.days}`)) body.innerHTML = waitHtml();
       const x = await ownReadings(o, st.days);
       if (st.opt !== o) return;
       const live = el.querySelector('.fl-live');
@@ -144,7 +148,7 @@ export function mountFlow(el, d) {
     if (!o.api) { linkOnly(o); return; }
     const k = `${o.key}|${st.days}`;
     if (!cache.has(k)) {
-      body.innerHTML = referenceNote(o) + '<p class="fl-msg">Cargando el caudal…</p>';
+      body.innerHTML = referenceNote(o) + waitHtml();
       cache.set(k, fetch(`/api/flow/${encodeURIComponent(o.src)}/${encodeURIComponent(o.id)}?days=${st.days}`).then((r) => r.json()).catch(() => ({ error: 'No se ha podido conectar' })));
     }
     const data = await cache.get(k);
@@ -178,7 +182,7 @@ export function mountFlow(el, d) {
     const days = st.days === 'all' || st.days >= 365 ? st.days : 365;
     const k = `h|${o.src}:${o.id}|${days}`;
     if (!cache.has(k)) {
-      body.innerHTML = '<p class="fl-msg">Cargando el histórico…</p>';
+      body.innerHTML = waitHtml();
       cache.set(k, fetch(`/api/flow/${encodeURIComponent(o.src)}/${encodeURIComponent(o.id)}?days=${days}`).then((r) => r.json()).catch(() => null));
     }
     const [x, now] = await Promise.all([cache.get(k), o.src === 'saih-ebro' ? ebroNow(o.id) : null]);
@@ -193,7 +197,7 @@ export function mountFlow(el, d) {
     const first = rangesHere(o)[0];
     const on = st.on === 'h' && hasH ? 'h' : st.on === 'q' && hasQ ? 'q' : first?.on === 'h' && hasH ? 'h' : hasQ ? 'q' : 'h';
     const range = rangeHere(o, on);
-    W = Math.max(300, Math.round(body.clientWidth || 600)); H = W > 900 ? 240 : W > 600 ? 200 : 170;
+    W = Math.max(300, Math.round(body.clientWidth || 600)); H = chartH(W);
     const until = `<span>Histórico hasta el ${esc(fmtDate(Math.max(x.daily.until, x.series.at(-1)[0])))}.</span>`;
     const value = now && nowHtml(now, on);
     const historyUrl = x.station?.url || o.url;
@@ -247,7 +251,7 @@ export function mountFlow(el, d) {
         <div class="fl-seg" role="group" aria-label="Periodo">${RANGES.map(([n, t]) => `<button type="button" data-days="${n}" aria-pressed="${n === st.days}">${t}</button>`).join('')}</div>
         ${hasQ && hasH ? `<div class="fl-seg" role="group" aria-label="Magnitud"><button type="button" data-on="q" aria-pressed="${st.on === 'q'}">Caudal</button><button type="button" data-on="h" aria-pressed="${st.on === 'h'}">Nivel</button></div>` : ''}
       </div>
-      ${(W = Math.max(300, Math.round(body.clientWidth || 600)), H = W > 900 ? 240 : W > 600 ? 200 : 170, chart(x.series, st.on, range, st.days, x.stats?.[st.on], x.daily ? Math.max(x.daily.gapTo ? 3 : 30, (x.step || 1) * 2.2) * DAYMS : Infinity, stt?.[2]))}
+      ${(W = Math.max(300, Math.round(body.clientWidth || 600)), H = chartH(W), chart(x.series, st.on, range, st.days, x.stats?.[st.on], x.daily ? Math.max(x.daily.gapTo ? 3 : 30, (x.step || 1) * 2.2) * DAYMS : Infinity, stt?.[2]))}
       ${statsHtml(x.stats?.[st.on], st.on, x)}
       ${x.daily ? `<p class="fl-note">Hasta el ${esc(new Date(x.daily.until).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }))}, medias diarias (${esc(x.daily.credit || 'fuente oficial')}); ${x.daily.gapTo ? `sin datos hasta el ${esc(new Date(x.daily.gapTo).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }))}, cuando la guía empezó a guardar lecturas` : 'desde entonces, las lecturas que guarda la guía'}.</p>`
         : x.since && (st.days === 'all' || Date.now() - x.since < st.days * DAYMS * 0.9) ? `<p class="fl-note">Histórico disponible desde el ${esc(new Date(x.since).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }))}: la guía va guardando las lecturas (las de cada 30 min durante 400 días y, después, el resumen de cada día).</p>` : ''}
@@ -477,7 +481,7 @@ export async function mountFlowStatus(el, d, where = 'page') {
   el.className = 'fs';
   const opts = optionsFor(d);
   // Las que lee el navegador (SAIH Ebro) cuentan como fuente si contestan; si no, se quedan en enlace.
-  if (opts.some((o) => o.history)) el.innerHTML = '<div class="fs-row"><span class="fs-dot none"></span><div><b>Consultando el caudal…</b></div></div>';
+  if (opts.some((o) => o.history)) el.innerHTML = estadoWait(compact[where]);
   const direct = new Set((await Promise.all(opts.filter((o) => o.history).map(async (o) => ((await historyNow(o)) ? o : null)))).filter(Boolean));
   const api = opts.filter((o) => o.api || direct.has(o));
   const ranges = rangesOf(d.flow);
@@ -496,7 +500,7 @@ export async function mountFlowStatus(el, d, where = 'page') {
   const ownApi = api.filter(x => !x.reference);
   const orientativeApi = api.filter(x => x.reference);
   const order = [...ownApi.filter(x => x.key === saved[d.id]), ...ownApi.filter(x => x.key !== saved[d.id]), ...orientativeApi];
-  el.innerHTML = '<div class="fs-row"><span class="fs-dot none"></span><div><b>Consultando el caudal…</b></div></div>';
+  el.innerHTML = estadoWait(compact[where]);
   const get = (o) => {
     if (o.history) return historyNow(o);
     const k = `${o.key}|1`;

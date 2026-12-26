@@ -61,7 +61,7 @@ function loadLeaflet() {
 
 async function main() {
   const [roster, cal, index, photos, lists] = await Promise.all([
-    fetch('/data/companeros.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])).catch(() => []),
+    fetch('/data/companeros.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     fetch('/data/calendar.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])).catch(() => []),
     loadIndex().catch(() => []),
     fetch('/api/companions/public-photos', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
@@ -75,6 +75,7 @@ async function main() {
   byTop = new Map(index.map((s) => [s.id, s])); riverNames = new Map(index.map((s) => [riverId(s.r), s.r]));
   if (picks.expedicion?.length) for (const e of await getJson('/data/expediciones.json') || []) tripNames.set(e.id, e.name);
   if (Object.entries(picks).some(([k, l]) => k !== 'expedicion' && l.some((x) => !(k === 'rio' ? riverNames : byTop).has(x)))) for (const s of (await getJson('/data/rivermap.json'))?.sections || []) { if (!byTop.has(s.id)) byTop.set(s.id, s); if (!riverNames.has(riverId(s.r))) riverNames.set(riverId(s.r), s.r); }
+  if (!roster) { box.innerHTML = '<p>No se ha podido cargar. Inténtalo más tarde.</p>'; return; }
   const people = roster.map((c) => { const p = photos[c.id] || {}; return { ...c, ...(Object.hasOwn(p, 'avatar') ? { avatar: p.avatar?.url || null } : {}), gallery: Array.isArray(p.gallery) ? p.gallery : [], lists: lists[c.id] || {} }; });
   if (!people.length) {
     box.innerHTML = '<p class="muted">Todavía no hay compañeros públicos. Cada compañero sale aquí cuando acepta aparecer en la guía.</p>';

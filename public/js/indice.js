@@ -2,6 +2,7 @@
 // La página llega ya ordenada por río y agrupada por inicial (HTML estático, bueno para SEO); este script la reorganiza
 // en el navegador. Son más de 2.000 fichas: se pintan primero las que se ven y el resto por tandas, en los ratos libres.
 import { countryList, countRivers, regionCountries, riverSlugOf } from './places.js';
+import { novedadesWait } from './silueta.js?v=1';
 import { gradeClass } from './config.js';
 const favSet = () => { try { return new Set(JSON.parse(localStorage.getItem('rg-favs')) || []); } catch { return new Set(); } };
 const norm = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -408,7 +409,7 @@ async function showRecentSections() {
   section.setAttribute('aria-labelledby', 'idx-recent-heading');
   section.innerHTML = `<div class="idx-recent-head"><h2 id="idx-recent-heading">Últimas novedades</h2><a id="idx-recent-link" href="${esc(base + (full ? '' : '?ultimos=1'))}">${full ? 'Ver todos los tramos' : 'Ver todas las novedades'} →</a></div>
     <div class="idx-recent-modes" role="group" aria-label="Tipo de novedad">${Object.entries(MODES).map(([v, label]) => `<button type="button" class="idx-recent-mode" data-mode="${v}" aria-pressed="${v === mode}">${label}</button>`).join('')}</div>
-    <div class="idx-recent-results" aria-live="polite"><p class="idx-recent-loading">Cargando novedades…</p></div>`;
+    <div class="idx-recent-results" aria-live="polite">${novedadesWait()}</div>`;
   const byId = new Map(rows.map(row => [row.dataset.id, row]));
   const getCard = id => { const row = byId.get(id); return row && nodesOf([row])[0].querySelector('a.card'); };
   const [news, descents] = await Promise.allSettled([
@@ -508,7 +509,7 @@ async function showRecentRivers() {
   if (!section) return;
   section.setAttribute('aria-labelledby', 'idx-recent-heading');
   section.innerHTML = `<div class="idx-recent-head"><h2 id="idx-recent-heading">${labels[0]}</h2><a href="${esc(base + (full ? '' : '?ultimos=1'))}">${full ? labels[1] : labels[2]} →</a></div>
-    <div class="idx-recent-results" aria-live="polite"><p class="muted">${labels[3]}</p></div>`;
+    <div class="idx-recent-results" aria-live="polite">${novedadesWait()}</div>`;
   const result = section.querySelector('.idx-recent-results');
   try {
     const response = await fetch('/data/river-added.json', { cache: 'no-cache' });

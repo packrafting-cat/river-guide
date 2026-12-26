@@ -2,6 +2,7 @@ import { flowArrows } from './flow-arrows.js?v=2';
 import { drawTrack as drawTrackParts, LAND_COLOR, loopToggleHtml, setLoopToggle } from './track-draw.js?v=3';
 import { CONFIG, GRADES, KINDS, gradeColor, colorFor, gradeClass, realImage, heroPlaceholder } from './config.js?v=2';
 import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.js';
+import { fichaWait, filasWait } from './silueta.js?v=1';
 import { openGallery, tramoPhotos } from './gallery.js?v=2';
 import { chroniclesHtml } from './cronicas.js';
 import { hazardBox, hazardInfo } from './peligros.js?v=1';
@@ -19,7 +20,7 @@ import { engagementHtml } from './engagement.js?v=1';
 import { basinHtml } from './basins.js?v=3';
 import { riverMapMarker, searchKey } from './rivermap-layer.js?v=6';
 import { riverMapUrl, riverMapLink } from './rivermap-enlace.js';
-import { placePath, countryList, filterPlace, regionIsCountry } from './places.js';
+import { placePath, countryList, mainCountry, filterPlace, regionIsCountry } from './places.js';
 import { ignoreUrlLayers } from './bienvenida-modelo.js?v=4';
 import { WATER, paintOf, FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=11';
 import { SOURCES, rangeInBlock } from './rango-modelo.js?v=2';
@@ -910,7 +911,7 @@ function detailHtml(d) {
     rates.length && ['Valoración', rates.map(([k, v]) => `<span class="fact-rate"><span>${k}</span> ${v}</span>`).join('')],
     trackFact(d, fmtDist),
     (d.basin || d.basinChain) && ['Cuenca', basinHtml(d.basin, d.basinChain)],
-    ['Descensos', '<span data-descents-fact>…</span>'],
+    ['Descensos', `<span data-descents-fact><span class="sk" aria-hidden="true">000</span></span>`],
   ].filter(Boolean);
   const f = d.flow;
   const live = hasLiveFlow(d);
@@ -958,7 +959,7 @@ function detailHtml(d) {
       ${extraHtml(d)}
       ${flow}
       <section class="block card-descents" data-card-descents><div class="cd-top"><h3>Nuestros descensos <small></small></h3><button type="button" class="cd-link" data-add-descent>+ Añadir un descenso</button></div>
-        <p class="note" data-descents-msg>Cargando…</p>
+        <div class="note" data-descents-msg>${filasWait()}</div>
         <ul class="tr-descents" data-descents hidden></ul>
       </section>
       ${d.chronicles?.length ? `<section class="block"><h3>Crónicas de compañeros</h3>${chroniclesHtml(d.chronicles, { max: 2 })}</section>` : ''}
@@ -1007,7 +1008,12 @@ async function select(id, { fly = true, first = false } = {}) {
   panel.hidden = false;
   document.body.classList.add('detail-open');
   if (fly) frameTramo(s, !first);
-  body.innerHTML = '<p class="loading">Cargando…</p>';
+  // Mientras llega la ficha, lo que el mapa ya sabe del tramo y la silueta del resto.
+  body.innerHTML = fichaWait(`<p class="crumbs">${esc([mainCountry(s.c, s.cs) || s.c, s.rg].filter(Boolean).join(' › '))}</p>
+    <h2>${esc(s.r)}</h2><p class="subtitle">${esc(s.s)}</p>
+    <dl class="keyline">${s.at || s.g ? `<div><dd><span class="grade ${gradeClass(s)}">${esc(s.at ? 'AT · aguas tranquilas' : s.g)}</span></dd></div>` : ''}${s.k ? `<div><dd>${fmtDist(s.k)}</dd></div>` : ''}</dl>`, s.b > 0); // con artículo en el blog, casi siempre hay foto
+  $('#detail-name').innerHTML = `${esc(s.r)} <span>· ${esc(s.s)}</span>`;
+  panel.scrollTop = 0;
   try {
     const d = await loadSection(id);
     if (state.selected !== id) return;
