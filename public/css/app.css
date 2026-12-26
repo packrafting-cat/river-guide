@@ -73,6 +73,7 @@ a { color: var(--accent-ink); }
 .acct-menu .acct-two:first-of-type a { font-weight: 600; } .acct-menu a[aria-current] { text-decoration: underline; text-underline-offset: 3px; }
 .acct-menu .acct-admin { background: #0d4f6c; color: #fff; font-weight: 600; margin: 4px 0; } .acct-menu .acct-admin:is(:hover, :focus-visible) { background: #12688c; }
 .acct-menu p { margin: 0; padding: 8px 12px; font-size: 14px; overflow-wrap: anywhere; } .acct-msg:empty { display: none; }
+.acct-menu .acct-foto { min-height: 32px; padding: 2px 0; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 .acct-who { margin-bottom: 4px !important; border-bottom: 1px solid var(--line); }
 .acct-menu :is(a, button) { display: flex; align-items: center; min-height: 44px; padding: 6px 12px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; font-size: 15px; text-align: left; text-decoration: none; cursor: pointer; }
 .acct-menu :is(a, button):is(:hover, :focus-visible) { background: rgba(25,167,160,.16); }

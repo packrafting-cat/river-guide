@@ -1,5 +1,5 @@
 // Encuadre del avatar: zoom, posición horizontal y vertical, y vista previa en redondo como sale en la web.
-import { MAX_ZOOM, drag, square, zoomTo } from './encuadre-modelo.js?v=1';
+import { MAX_ZOOM, drag, square, zoomTo } from '/js/encuadre-modelo.js';
 
 const SIDE = 512;
 const d = document.createElement('dialog');

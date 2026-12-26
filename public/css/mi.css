@@ -154,3 +154,21 @@
   .gx[open] { animation: gx-in .3s ease-out; }
 }
 @keyframes gx-in { from { opacity: 0; transform: translateY(24px) scale(.96); } }
+
+/* /mi/ · foto de perfil */
+.ac-who { display: flex; align-items: center; gap: 14px; min-width: 0; } .ac-who > div { min-width: 0; overflow-wrap: anywhere; } .ac-links { display: flex; flex-wrap: wrap; gap: 0 16px; } .ac-links .btn-link { min-height: 32px; padding: 4px 0; font-size: 14px; }
+.ac-foto { position: relative; flex: none; width: 72px; height: 72px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.ac-face { display: grid; place-items: center; width: 100%; height: 100%; overflow: hidden; border-radius: 50%; background: #12364a; color: #fff; font-size: 26px; font-weight: 700; }
+.ac-face img { width: 100%; height: 100%; object-fit: cover; }
+.ac-foto svg { position: absolute; right: -4px; bottom: -4px; box-sizing: border-box; width: 28px; height: 28px; padding: 4px; border-radius: 50%; background: #0d4f6c; border: 2px solid #fff; fill: none; stroke: #fff; stroke-width: 2; stroke-linejoin: round; }
+[data-theme=dark] .ac-foto svg { border-color: #15262f; }
+.ac-foto:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.fp { box-sizing: border-box; max-height: 94dvh; overflow: auto; }
+.fp-view { position: relative; width: min(280px, 100%, 46dvh); aspect-ratio: 1; margin: 12px auto 0; overflow: hidden; border-radius: 50%; background: #d8e6ec; }
+.fp-view canvas { display: block; width: 100%; height: 100%; border-radius: 50%; cursor: grab; touch-action: none; } .fp-view canvas:active { cursor: grabbing; }
+.fp-view:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+.fp-tip { margin: 10px 0 0; text-align: center; font-size: 14px; color: var(--muted); }
+.fp-zoom { display: flex; align-items: center; gap: 12px; margin: 8px 0; font-size: 14px; } .fp-zoom input { flex: 1; min-width: 0; height: 32px; accent-color: #0d7f7a; }
+.fp-ficha { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; cursor: pointer; } .fp-ficha input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; } .fp-ficha small { display: block; color: var(--muted); }
+.fp .pd-msg:empty { display: none; }
+.fp-acts { display: flex; gap: 8px; margin-top: 12px; } .fp-acts .btn { flex: 1; min-height: 44px; }

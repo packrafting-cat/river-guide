@@ -20,7 +20,7 @@
  * Nada de lo demás es público: la web solo usa /data/companeros.json, con los compañeros que tienen Publicar = s.
  */
 import { photoId, photoURL, normalizePhotoSelection, publicPhotoSelections } from '../../_lib/companion-photos.js';
-import { fetchSource, readAvatar, saveAvatar, sweepAvatars } from '../../_lib/companion-avatars.js';
+import { fetchSource, isProposed, readAvatar, saveAvatar, sweepAvatars } from '../../_lib/companion-avatars.js';
 import { publicLists } from '../../_lib/companion-lists.js';
 import { allowed, deny } from '../../_lib/auth.js';
 import { clearPublished, publishedHere, publishWithAvatar, settled, withdrawn } from '../../_lib/companion-publish.js';
@@ -118,7 +118,9 @@ export async function onRequest({ request, env, params }) {
   }
   if (key === 'avatar' && m === 'GET') {
     await ensure(db);
-    const [, id, hash] = params.path, admin = !!await allowed(request, env, 'companeros');
+    const [, id, hash] = params.path;
+    // Quien modera la comunidad ve también las que están por revisar.
+    const admin = !!await allowed(request, env, 'companeros') || (!!await allowed(request, env, 'comunidad') && await isProposed(db, id, hash));
     const img = params.path.length === 3 ? await readAvatar(db, id, hash, admin) : null;
     if (!img) return json({ error: 'no encontrado' }, 404);
     return new Response(img, { headers: { 'content-type': 'image/jpeg', 'x-content-type-options': 'nosniff', 'cache-control': admin ? 'private, max-age=3600' : 'public, max-age=3600' } });

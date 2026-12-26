@@ -34,7 +34,7 @@
  * resumida para limitar abusos y se borra antes de 7 días (_lib/limpieza.js). El email de una corrección es opcional y
  * solo lo ve el administrador.
  */
-import { autoLink, ownerOf } from '../../_lib/links.js';
+import { autoLink, fichaOf, ownerOf } from '../../_lib/links.js';
 import { noticePreference, notifyCommunityAccepted } from '../../_lib/community-notices.js';
 import { cleanCredit, creditColumn, creditKinds, setCredit, tramoCredits } from '../../_lib/credits.js';
 import { notifyAdmins } from '../../_lib/push.js';
@@ -48,6 +48,8 @@ import { ensureHazards, normalizeHazard, addHazard, insertHazard, publicHazards,
 import { normalizeDescent, withTexts, resolveFlow, ensureDescents, nameKey } from '../../_lib/descents.js';
 import { normalizeLists } from '../../_lib/companion-lists.js';
 import { photoId } from '../../_lib/companion-photos.js';
+import { dropAvatar, sweepAvatars } from '../../_lib/companion-avatars.js';
+import { dropPending, photoForFicha } from '../../_lib/cuenta-foto.js';
 import { resolverPersona } from '../../_lib/fotos.js';
 import { soltarViejas, subidasPara } from '../../_lib/companion-subidas.js';
 import { normalizeProposal, photoProposalPatch, photoKinds, proposalKinds } from '../../_lib/companion-proposals.js';
@@ -305,6 +307,14 @@ async function companionProposal(request,env,db) {
     if(!subidas.length)return json({error:'No encontramos las fotos que has subido. Vuelve a elegirlas.'},400);
     b.url=subidas[0].url;b.source='';
   }
+  // cuenta: la foto de perfil de la cuenta, para su propia ficha (la enlazada). Se copia después de los límites de envío.
+  let mia=null;
+  if(b.cuenta===true&&b.kind==='avatar'){
+    mia=await whoami(request,env);
+    if(!mia?.id)return json({error:'Entra en tu cuenta.'},401);
+    if(!photoId(b.id)||await fichaOf(db,mia.id)!==b.id)return json({error:'Esa ficha no está enlazada con tu cuenta.'},403);
+    b.url='https://pendiente.invalid/';b.source='';b.name=mia.name;b.email='';
+  }
   const p=normalizeProposal(b);
   if(p.error)return json({error:p.error},400);
   // Listas de ríos: se descartan los tramos que ya no están en la guía.
@@ -324,6 +334,12 @@ async function companionProposal(request,env,db) {
     if(!who?.id)return json({error:'Entra en tu cuenta.'},401);
     p.name=who.name||'';p.email='';
     await db.prepare("DELETE FROM companion_proposals WHERE cid=? AND kind='top5' AND status='open'").bind(cid).run();
+  }
+  if(mia){
+    await dropPending(db,cid,p.id);
+    const url=await photoForFicha(db,mia.id,p.id);
+    if(!url)return json({error:'Tu cuenta no tiene foto. Vuelve a elegirla.'},409);
+    p.data.photo.url=url;
   }
   // No proposal photo URLs are fetched by the server, nor are they sent to other visitors.
   const datos=subidas?subidas.map(({foto,url})=>({...p.data,photo:{...p.data.photo,url},foto})):[p.data];
@@ -346,7 +362,7 @@ async function moderateCompanion(request,env,db,id) {
   if(status==='rejected'||!(isLists||isTop||photoKinds.has(proposal.kind))){
     const result = await db.prepare("UPDATE companion_proposals SET status=?,updated=? WHERE id=? AND status='open'").bind(status,now(),id).run();
     if (!result.meta.changes) return json({error:'La propuesta ya se ha revisado.'},409);
-    const {foto}=JSON.parse(proposal.payload);if(foto)await resolverPersona(db,env,foto,false);
+    const {foto,photo}=JSON.parse(proposal.payload);if(photo)await dropAvatar(db,proposal.companion,photo.url);if(foto)await resolverPersona(db,env,foto,false);
     return json({ok:true, notification: status==='done' ? await notifyCommunityAccepted(db,proposal.cid,'companion') : null});
   }
   const c=await publishedCompanion(env,request,proposal.companion);
@@ -374,6 +390,7 @@ async function moderateCompanion(request,env,db,id) {
   ]);
   if(!result[1]?.meta?.changes)return json({error:'La selección cambió mientras revisabas. Recarga e inténtalo de nuevo.'},409);
   if(photoKinds.has(proposal.kind))await soltarViejas(db,env,current,{...current,...patch}).catch(e=>console.error('fotos:',e?.message));
+  if(patch.avatar!==undefined)await sweepAvatars(db,proposal.companion,patch.avatar).catch(e=>console.error('avatar:',e?.message));
   if(isTop)await autoLink(db).catch(e=>console.error('fichas:',e?.message)); // comprobada una vez, queda enlazada para todo
   return json({ok:true, notification:await notifyCommunityAccepted(db,proposal.cid,'companion')});
 }

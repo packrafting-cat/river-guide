@@ -2,6 +2,8 @@
 import * as passkey from './passkey.js?v=2';
 import { emailField, emailNote, showEmail, signupByEmail, takeNews } from './alta-email.js';
 import { cid } from './comunidad.js?v=6';
+import { initials } from './cabecera-modelo.js';
+import { photo } from './foto-cuenta.js';
 import { getSettings } from './settings.js?v=3';
 
 const { call, deviceName, login, register, supported } = passkey;
@@ -155,7 +157,8 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
 
   invite = '';
   // Plegado para no empujar el resto de la página. devices() lo abre si aún hay algo que hacer para no perder la cuenta.
-  el.innerHTML = `<div class="ac-head"><div><h2>👤 Tu cuenta</h2><p>Has entrado como <b>${esc(a.name)}</b></p></div>
+  el.innerHTML = `<div class="ac-head"><div class="ac-who"><button type="button" class="ac-foto" data-photo aria-label="Cambiar la foto"><span class="ac-face" translate="no">${esc(initials(a.name))}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+    <div><h2>Tu cuenta</h2><p>Has entrado como <b>${esc(a.name)}</b></p><p class="ac-links"><button type="button" class="btn-link" data-photo>Cambiar la foto</button>${a.photo ? '<button type="button" class="btn-link" data-nophoto>Quitar la foto</button>' : ''}</p></div></div>
     <div class="ac-acts">${a.staff ? '' : '<button type="button" class="btn" data-rename>Cambiar el nombre</button>'}<button type="button" class="btn" data-logout>Salir</button></div></div>
     ${unlinked || saved().some((x) => !own.includes(x.id) && !tried().includes(x.id)) ? `<div class="ac-link"><p>En este navegador hay aportaciones enviadas sin cuenta. Únelas solo si son tuyas.</p><button type="button" class="btn primary" data-link>Unirlas a mi cuenta</button></div>` : ''}
     ${a.google ? `<div class="ac-goo"><p><span>Tu cuenta de Packrafting.cat</span><br><b>${esc(a.google.address)}</b></p>${a.google.help ? '<p class="muted">Hemos avisado al equipo: te ayudarán a entrar.</p>' : '<button type="button" class="btn-link" data-google>No puedo entrar en ella</button>'}</div>` : ''}
@@ -178,6 +181,16 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
     await call('google', 'POST', {}); await again();
   });
   on('[data-logout]', async () => { await call('logout', 'POST', {}); tried(null); await again('Has salido de tu cuenta en este dispositivo.'); });
+  photo().then((url) => {
+    if (!url) return;
+    const i = new Image(); i.alt = ''; i.referrerPolicy = 'no-referrer'; i.onload = () => $('.ac-face')?.replaceChildren(i); i.src = url;
+  });
+  const change = async () => { const r = await (await import('./foto-perfil.js')).changePhoto({ ficha: a.ficha }); if (r) await again(r.text, r.ok); };
+  el.querySelectorAll('[data-photo]').forEach((b) => { b.onclick = act(b, change); });
+  on('[data-nophoto]', async () => {
+    if (!confirm('¿Quitar tu foto de perfil?')) return;
+    await (await import('./foto-perfil.js')).removePhoto(); await again('Foto quitada.');
+  });
   on('[data-rename]', async () => {
     const name = prompt('Nombre o alias', a.name);
     if (name == null || name.trim() === a.name) return;

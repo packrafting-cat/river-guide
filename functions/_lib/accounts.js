@@ -16,6 +16,7 @@ import { activityOnDelete } from './activity.js';
 import { linksOnDelete } from './links.js';
 import { fotosOnDelete } from './fotos.js';
 import { savedOnDelete } from './guardado.js';
+import { dropPending, photoOnDelete } from './cuenta-foto.js';
 
 export const validCid = (v) => /^[\w-]{16,64}$/.test(String(v || ''));
 const hex = async (s) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -137,6 +138,7 @@ export async function accountContents(db, uid) {
   const add = (list, label, n) => { if (n) list.push({ label, n, items: [] }); };
   add(groups, 'Preferidos', await count('top_picks', 'uid = ?'));
   add(groups, 'Favoritos, tramos seguidos y ajustes guardados', await count('guardado', 'uid = ?'));
+  add(groups, 'Foto de perfil', await count('account_photos', 'uid = ?'));
   add(groups, 'Votos del calendario', await count('cal_votos', 'uid = ?'));
   add(groups, 'Calendario personalizado', await count('cal_mio', 'uid = ?'));
   add(kept, 'Fotos propuestas para el calendario y ya aceptadas', await count('cal_fotos', "uid = ? AND estado = 'si'"));
@@ -171,6 +173,7 @@ function purge(db, id, names) {
 export async function deleteAccount(db, uid, { all = false } = {}) {
   const id = accountId(uid), names = new Set((await present(db)).map(([t]) => t)), run = [];
   const tables = await tableNames(db);
+  if (tables.has('account_photos')) { await dropPending(db, id); run.push(...photoOnDelete.map((q) => db.prepare(q).bind(uid))); }
   if (all) run.push(...purge(db, id, tables));
   const set = (t, sql) => { if (names.has(t)) run.push(db.prepare(`UPDATE ${t} SET ${sql}, cid = NULL WHERE cid = ?`).bind(id)); };
   set('ratings', "name = '', ip = ''");

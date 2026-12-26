@@ -6,7 +6,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { onRequest } from '../functions/api/companions/[[path]].js';
 import { fetchSource } from '../functions/_lib/companion-avatars.js';
 import { normalizePhoto, publicPhotoSelections } from '../functions/_lib/companion-photos.js';
-import { drag, square, zoomTo } from '../public/admin/companeros/fotos/encuadre-modelo.js';
+import { drag, square, zoomTo } from '../public/js/encuadre-modelo.js';
 
 function d1() {
   const sql = new DatabaseSync(':memory:');

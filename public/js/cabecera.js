@@ -1,11 +1,14 @@
 // Zona derecha de la cabecera: café, idioma, campana y cuenta. Sin sitio para la barra ancha, el idioma va en el menú; el café, solo en el móvil.
 // Se monta aquí porque las páginas son estáticas. Sin sesión: «Entrar». Con sesión: foto o iniciales, con su menú.
 import { emailField, emailNote, keepNews, showEmail, signupByEmail } from './alta-email.js';
-import { getMe, meFromAccount } from './me.js?v=2';
+import { meFromAccount } from './me.js?v=2';
 import { openPush } from './push.js?v=3';
-import { photoOf, initials, needsCheck } from './cabecera-modelo.js';
+import { initials, needsCheck } from './cabecera-modelo.js';
+import { photo, setOwnPhoto } from './foto-cuenta.js';
 
-const FLAG = 'rg-con-cuenta', NAME = 'rg-cuenta', SEEN = 'rg-cuenta-vista', PHOTO = 'rg-foto', LETTERS = 'rg-iniciales', STAFF = 'rg-equipo';
+export { photo }; // para la barra de /admin/
+
+const FLAG = 'rg-con-cuenta', NAME = 'rg-cuenta', SEEN = 'rg-cuenta-vista', LETTERS = 'rg-iniciales', STAFF = 'rg-equipo';
 const read = (s, k) => { try { return s().getItem(k); } catch { return null; } };
 const write = (s, k, v) => { try { if (v === null) s().removeItem(k); else s().setItem(k, v); } catch { /* sin almacenamiento */ } };
 const local = () => localStorage, session = () => sessionStorage;
@@ -19,21 +22,6 @@ let name = read(local, FLAG) ? read(local, NAME) || '' : '';
 // Solo para enseñar el enlace desde el principio: quién puede administrar lo decide siempre el servidor.
 let staff = !!name && read(local, STAFF) === '1';
 let status = null; // última respuesta de /api/auth/me: dice si se pueden abrir cuentas
-
-/** Foto pública de la ficha que esta persona ha dicho que es suya. Hoy no hay fotos propias de la cuenta. */
-export async function photo() {
-  const id = getMe();
-  if (!id) return '';
-  let c = null;
-  try { c = JSON.parse(read(session, PHOTO)); } catch { /* vacío */ }
-  if (c?.id === id && Date.now() - c.at < 6e5) return c.url;
-  const get = (u) => fetch(u, { cache: 'no-store' }).then((r) => { if (!r.ok) throw Error(r.status); return r.json(); });
-  try {
-    const url = photoOf(id, ...await Promise.all([get('/data/companeros.json'), get('/api/companions/public-photos')]));
-    write(session, PHOTO, JSON.stringify({ id, url, at: Date.now() }));
-    return url;
-  } catch { return ''; }
-}
 
 function face() {
   // La que ya pinta el HTML con lo guardado: se conserva para que no parpadee.
@@ -140,6 +128,7 @@ function accountMenu() {
   menu.id = 'acct-menu'; menu.hidden = true;
   if (name) { const n = el('b', '', name); n.translate = false; who.append(el('span', '', 'Has entrado como'), ' ', n); } else who.textContent = 'Así es el menú cuando entras';
   const link = (text, href, cls) => { const a = el('a', cls, text); a.href = window.rgPath?.(href) || href; if (location.pathname === a.pathname) a.setAttribute('aria-current', 'page'); return a; };
+  if (name) { const f = link('Cambiar la foto', '/mi/#cuenta', 'acct-foto'); f.removeAttribute('aria-current'); who.append(f); }
   const mine = el('div', 'acct-two'), more = el('div', 'acct-two acct-more-links');
   mine.append(...[['Mi guía', '/mi/', ICONS.guide], ['Ajustes', '/ajustes/', ICONS.cog]].map(([t, h, d]) => { const x = link(t, h); x.prepend(icon(d)); x.style.gap = '8px'; return x; }));
   more.setAttribute('role', 'group'); more.setAttribute('aria-label', 'Más apartados');
@@ -183,8 +172,9 @@ const closeNav = () => { if (bar.classList.contains('nav-open')) bar.querySelect
 function apply(account) {
   write(local, FLAG, account ? '1' : null); write(local, NAME, account ? account.name : null); write(session, SEEN, String(Date.now()));
   const next = account?.name || '', team = account && !('staff' in account) ? staff : !!account?.staff, other = next !== name;
+  const pic = (!account || 'photo' in account) && setOwnPhoto(account?.photo);
   write(local, STAFF, team ? '1' : null);
-  if (other || team !== staff) { name = next; staff = team; const open = !!box.querySelector('[aria-expanded="true"]'); paint(); if (open && !other) box.querySelector('.acct-me')?.click(); }
+  if (other || pic || team !== staff) { name = next; staff = team; const open = !!box.querySelector('[aria-expanded="true"]'); paint(); if (open && !other) box.querySelector('.acct-me')?.click(); }
   if (!account || 'ficha' in account) meFromAccount(account?.ficha || null);
   if (account) import('./guardado.js').then((g) => { g.start(); if (other) g.sync(); }).catch(() => {});
   if (other) document.dispatchEvent(new Event('rg:sesion'));

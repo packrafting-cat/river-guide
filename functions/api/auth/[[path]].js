@@ -14,6 +14,9 @@
  *   POST   /api/auth/signup/verify           { credential, label } → crea la cuenta y entra
  *   PUT    /api/auth/account                 { name } cambia mi nombre                           (cuenta pública)
  *   DELETE /api/auth/account                 borra mi cuenta                                     (cuenta pública)
+ *   GET    /api/auth/foto?v=<huella>         mi foto de perfil; solo la ve su dueño
+ *   PUT    /api/auth/foto                    cambia mi foto (JPEG ya recortado) → { photo }
+ *   DELETE /api/auth/foto                    quita mi foto
  *   PUT    /api/auth/email                   { email, lang } manda un enlace para confirmar mi email de recuperación (cuenta pública)
  *   DELETE /api/auth/email                   quita mi email
  *   POST   /api/auth/email/confirm           { code } confirma la dirección
@@ -53,6 +56,7 @@ import { cleanCredit } from '../../_lib/credits.js';
 import { accountContents, deleteAccount, linkBrowser, publicAccounts, signupAllowed, signupOpen } from '../../_lib/accounts.js';
 import { EMAIL_TABLES, indexes, mask, normalizeEmail, open as openEmail, seal } from '../../_lib/emails.js';
 import { MAIL_TABLES, mailLang, mailReady, roomFor, sendMail, tryAllowed } from '../../_lib/mail.js';
+import { accountPhoto, dropPhoto, ownPhoto } from '../../_lib/cuenta-foto.js';
 import { publicFichaOf } from '../../_lib/links.js';
 import { askByEmail, askMine, googleOf } from '../../_lib/cuentas-google.js';
 import { ensureMembers, memberConfirmed, memberInvite, memberJoined, memberLink, members } from '../../_lib/members.js';
@@ -413,6 +417,7 @@ async function users(request, db, who, [id, action, sub], body) {
     if (u.status === 'active') return fail('Retira primero su acceso.', 409);
     await db.batch(['auth_sessions', 'auth_credentials', 'auth_invites'].map((t) => db.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(id))
       .concat(db.prepare('DELETE FROM auth_users WHERE id = ?').bind(id)));
+    await dropPhoto(db, id);
     return json({ ok: true });
   }
   return fail('no encontrado', 404);
@@ -443,6 +448,10 @@ export async function onRequest({ request, env, params, waitUntil }) {
   if (!request.headers.has('authorization') && !sameOrigin(request)) return fail('origen no permitido', 403);
   await ensureAuth(db);
   await ensureMail(db);
+  if (area === 'foto') { // no es JSON; también para las cuentas del equipo
+    const who = await whoami(request, env);
+    return who?.id ? ownPhoto(db, who.id, request) : fail('Entra con tu passkey.', 401);
+  }
   let body = {};
   if (m === 'POST' || m === 'PUT') {
     const text = await request.text();
@@ -466,7 +475,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
     const address = saved ? await openEmail(env, saved.enc, who.id).then(mask, () => '•••') : null; // sin su clave, al menos se puede quitar
     return json({
       user: who && who.role !== 'user' ? { id: who.id, name: who.name, role: who.role, via: who.via, devices: count, max: MAX_DEVICES } : null,
-      account: who?.id ? { name: who.name, staff: who.role !== 'user', devices: count, max: MAX_DEVICES, email: address, ficha: await publicFichaOf(db, who.id), google: mail ? await googleOf(db, env, who.id) : null } : null, mail, signup: signupOpen(request, env) && !!relyingParty(request, env),
+      account: who?.id ? { name: who.name, staff: who.role !== 'user', devices: count, max: MAX_DEVICES, email: address, ficha: await publicFichaOf(db, who.id), photo: await accountPhoto(db, who.id), google: mail ? await googleOf(db, env, who.id) : null } : null, mail, signup: signupOpen(request, env) && !!relyingParty(request, env),
       areas: who ? Object.keys(AREAS).filter((a) => canRole(who.role, a)) : [],
       passkeys: !!relyingParty(request, env), site: `${mainOrigin}/admin/`,
     }, 200, renewed ? { 'set-cookie': renewed } : {});
