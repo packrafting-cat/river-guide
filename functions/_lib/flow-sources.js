@@ -57,7 +57,8 @@ import { dhmz } from './flow-dhmz.js';
 import { smhi, syke, nve } from './flow-nordic.js';
 import { augasGalicia } from './flow-meteogalicia.js';
 import { gotaFetch } from './flow-gota.js';
-import { EBRO_TTL, ebroFetch, ebroReady } from './flow-rivermap.js';
+import { EBRO_TTL } from './flow-rivermap.js';
+import { saihEbroFetch, saihEbroReady } from './flow-saih-ebro.js';
 
 export const SOURCES = {
   // ------------------------------------------------------------------ Francia
@@ -317,10 +318,10 @@ export const SOURCES = {
   // ------------------------------------------------------------------ España · Confederación Hidrográfica del Ebro
   'saih-ebro': {
     name: 'SAIH Ebro', country: 'España',
-    license: 'Open Data SAIH Ebro (Ley 37/2007 de reutilización de la información del sector público; datos en tiempo real sin validar)', credit: 'SAIH Ebro · Confederación Hidrográfica del Ebro', home: 'https://www.saihebro.com/',
-    // Su servidor no acepta peticiones desde Cloudflare. Las estaciones emparejadas se leen con la API de RiverMap
-    // (flow-rivermap.js, clave RIVERMAP_API_KEY): `ready` dice cuáles. Las demás quedan `pushed`: solo entran por /api/flow/ingest.
-    pushed: true, ready: ebroReady, ttl: EBRO_TTL, fetch: ebroFetch,
+    license: 'Open Data SAIH Ebro (Ley 37/2007 de reutilización de la información del sector público; datos en tiempo real sin validar)', credit: 'SAIH Ebro · Confederación Hidrográfica del Ebro, a través del Observatorio GOTA · MITECO', home: 'https://www.saihebro.com/',
+    // Su servidor no acepta peticiones desde Cloudflare. Las estaciones emparejadas se leen del Observatorio GOTA, con la API de
+    // RiverMap de reserva (flow-saih-ebro.js): `ready` dice cuáles. Las demás quedan `pushed`: solo entran por /api/flow/ingest.
+    pushed: true, ready: saihEbroReady, ttl: EBRO_TTL, fetch: saihEbroFetch,
     page: (id) => `https://www.saihebro.com/tiempo-real/estacion-aforos-${id}`,
   },
 };

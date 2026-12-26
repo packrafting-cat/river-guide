@@ -15,8 +15,8 @@ const SOURCES = [
   ['hubeau', "Hub'Eau / Vigicrues (Francia)", true, /vigicrues\.gouv\.fr|hydro\.eaufrance\.fr/, /(?:station|stationhydro)\/([A-Z]\d{9})/i],
   ['usgs', 'USGS (EE. UU.)', true, /waterdata\.usgs\.gov/, /USGS-(\d{8,15})/],
   ['sepa', 'SEPA (Escocia)', true, /sepa\.org\.uk/, /Station\/(\d+)/i],
-  // SAIH Ebro: su servidor rechaza las peticiones desde Cloudflare. Sigue en false porque solo leemos una parte de las estaciones
-  // (flow-rivermap.js); la ficha usa esas lecturas si las hay y, si no, el navegador y el histórico (public/js/flow-live.js).
+  // SAIH Ebro: su servidor rechaza las peticiones desde Cloudflare. Sigue en false aunque leamos casi todas por otra vía
+  // (flow-saih-ebro.js): la ficha usa esas lecturas si las hay y, si no, el navegador y el histórico (public/js/flow-live.js).
   ['saih-ebro', 'SAIH Ebro', false, /saihebro\.com/, /(?:estaci[oó]n?:|estacion-aforos-|grafica-senal-)([A-Z]\d{3})/i],
   // Miño-Sil: último nivel de la tabla resumen de su web (flow-sources.js, «saih-minosil»).
   ['saih-minosil', 'SAIH Miño-Sil', true, /chminosil\.es/, /estacion:([A-Z]\d{3})/i],
@@ -93,7 +93,8 @@ export function gaugeStations(cell, label) {
     out.push({
       // La API de la ACA devuelve JSON: para «ver en la fuente original», su visor público.
       src: st?.src || 'web', id: st?.id || null, api: !!(st?.api && st?.id), name: st?.name || hostName(u), url: st?.src === 'aca' && st?.id ? ACA_VIEWER : u,
-      label: gotaStation(st?.src, st?.id)?.name || (i === 0 && label && !/^https?:/i.test(label) ? label : (st?.src === 'voda-ba' && VODA_BA[st.id]) || (st?.src === 'dhmz' && DHMZ[st.id]) || null),
+      // En el SAIH Ebro manda el nombre de la hoja.
+      label: (st?.src !== 'saih-ebro' && gotaStation(st?.src, st?.id)?.name) || (i === 0 && label && !/^https?:/i.test(label) ? label : (st?.src === 'voda-ba' && VODA_BA[st.id]) || (st?.src === 'dhmz' && DHMZ[st.id]) || null),
     });
   }
   // Si hay sensor de la ACA con API, sobra el enlace genérico a su visor.
@@ -235,8 +236,11 @@ export function flowAlertList(sections) {
   for (const s of sections) {
     if (s.kind && s.kind !== 'river') continue;
     // Solo la estación principal: el rango no vale para las demás.
-    const main = (s.flow?.stations || []).find((st) => st.id && st.src !== 'rivermap' && (st.api || (st.src === 'saih-ebro' && hasEbro(st.id))));
-    const stations = main ? [`${main.src}:${main.id}`] : [];
+    const usable = (s.flow?.stations || []).filter((st) => st.id && st.src !== 'rivermap' && (st.api || (st.src === 'saih-ebro' && (gotaStation(st.src, st.id) || hasEbro(st.id)))));
+    const key = (st) => `${st.src}:${st.id}`;
+    // Con varias del SAIH Ebro, la principal es la del rango (rangeStation), aunque no sea la primera.
+    const main = (usable[0]?.src === 'saih-ebro' && usable.find((st) => key(st) === s.flow.rangeStation)) || usable[0];
+    const stations = main ? [key(main)] : [];
     // SAIH Ebro: solo los rangos que son de esta estación (igual que rangesFor en public/js/flow-live.js).
     // Un rango que solo vale en el medidor de RiverMap no se juzga con el nuestro.
     const mine = (r) => !(r.src === 'Rivermap' && s.flow.rangeGauge === 'rivermap') && (main?.src !== 'saih-ebro' || (fromSheet(r) && s.flow.stations[0].id === main.id) || (r.src === 'Rivermap' && s.flow.rangeStation === stations[0]));

@@ -1636,6 +1636,46 @@
     ]
   },
   {
+    "id": "ebro-alto-ebro",
+    "river": "Ebro",
+    "section": "Alto Ebro",
+    "grade": "II-III",
+    "url": "/rios/ebro/alto-ebro/",
+    "stations": [
+      "saih-ebro:A026"
+    ],
+    "ranges": [
+      {
+        "src": "Al sur del Pirineo",
+        "on": "q",
+        "min": 15,
+        "gmin": 30,
+        "gmax": 50,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "ebro-hoces-del-alto-ebro-y-rudron",
+    "river": "Ebro",
+    "section": "Hoces del Alto Ebro y Rudrón",
+    "grade": "I-II",
+    "url": "/rios/ebro/hoces-del-alto-ebro-y-rudron/",
+    "stations": [
+      "saih-ebro:A026"
+    ],
+    "ranges": [
+      {
+        "src": "Al sur del Pirineo",
+        "on": "q",
+        "min": 15,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ]
+  },
+  {
     "id": "escabas-s2-lagunillos-molino-de-poyatos",
     "river": "Escabas",
     "section": "S2 · Lagunillos – Molino de Poyatos",
@@ -1732,6 +1772,26 @@
         "gmin": 10,
         "gmax": 12,
         "max": null
+      }
+    ]
+  },
+  {
+    "id": "esera-congosto-de-seira",
+    "river": "Ésera",
+    "section": "Congosto de Seira",
+    "grade": "III-IV",
+    "url": "/rios/esera/congosto-de-seira/",
+    "stations": [
+      "saih-ebro:A145"
+    ],
+    "ranges": [
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 10,
+        "gmin": null,
+        "gmax": null,
+        "max": 30
       }
     ]
   },
@@ -2855,6 +2915,26 @@
         "min": 4,
         "gmin": 6,
         "gmax": 8,
+        "max": null
+      }
+    ]
+  },
+  {
+    "id": "najerilla-salto-de-la-manta-central-electrica-de-anguiano",
+    "river": "Najerilla",
+    "section": "Salto de la manta - Central electrica de Anguiano",
+    "grade": "III-IV",
+    "url": "/rios/najerilla/salto-de-la-manta-central-electrica-de-anguiano/",
+    "stations": [
+      "saih-ebro:A034"
+    ],
+    "ranges": [
+      {
+        "src": "Al sur del Pirineo",
+        "on": "q",
+        "min": 10,
+        "gmin": null,
+        "gmax": null,
         "max": null
       }
     ]

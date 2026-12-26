@@ -19,7 +19,7 @@ async function withFetch(fn, run) {
 function world(key = KEY) {
   const sql = new DatabaseSync(':memory:');
   const st = (q, a = []) => ({ bind: (...b) => st(q, b), run: async () => { const r = sql.prepare(q).run(...a); return { meta: { rows_written: Number(r.changes) } }; }, all: async () => ({ results: sql.prepare(q).all(...a) }), first: async () => sql.prepare(q).get(...a) || null });
-  const files = { '/data/flow-stations.json': ['A047', 'A145'].map((id) => ({ src: 'saih-ebro', id, name: id, url: 'https://www.saihebro.com/x', tramos: [`t-${id}`] })), '/data/flow-alerts.json': [] };
+  const files = { '/data/flow-stations.json': ['A047', 'E051'].map((id) => ({ src: 'saih-ebro', id, name: id, url: 'https://www.saihebro.com/x', tramos: [`t-${id}`] })), '/data/flow-alerts.json': [] };
   const env = { ...(key ? { RIVERMAP_API_KEY: key } : {}), DB: { prepare: (q) => st(q), batch: async (l) => { const o = []; for (const x of l) o.push(await x.run()); return o; } },
     ASSETS: { fetch: async (u) => { const f = files[new URL(u).pathname]; return f ? Response.json(f) : new Response('<html>', { headers: { 'content-type': 'text/html' } }); } } };
   return async (path) => (await onRequest({ request: new Request(`https://x/api/flow/${path}`), env, params: { path: path.split('?')[0].split('/') }, waitUntil() {} })).json();
@@ -52,19 +52,18 @@ test('ningún error enseña la clave', async () => {
   const cases = [() => { throw new Error(`fallo con ${KEY}`); }, () => new Response(KEY, { status: 401 }), () => new Response(KEY, { status: 429 }), () => new Response(KEY), () => Response.json({ readings: null, key: KEY })];
   for (const c of cases) await withFetch(c, () => assert.rejects(ebroFetch('A047', 0, { RIVERMAP_API_KEY: KEY }), (e) => /^RiverMap/.test(e.message) && !e.message.includes(KEY)));
 });
-test('sin clave o sin UUID no se consulta nada', async () => {
+test('sin clave no se consulta RiverMap, y una estación sin emparejar no se consulta en ningún sitio', async () => {
   assert.equal(ebroReady('A047', {}), false);
   assert.equal(ebroReady('A145', { RIVERMAP_API_KEY: KEY }), false);
   await withFetch(() => Response.json(good()), async (calls) => {
-    const sin = world(null);
-    assert.equal((await sin('refresh')).stations, 0);
-    assert.equal((await sin('levels')).late, 0);
-    assert.equal((await sin('saih-ebro/A047?days=7')).last, null);
-    assert.equal((await world()('saih-ebro/A145?days=7')).last, null);
+    assert.equal((await world(null)('saih-ebro/E051?days=7')).last, null);
+    assert.equal((await world()('saih-ebro/E051?days=7')).last, null);
     assert.equal(calls.length, 0);
+    assert.equal((await world(null)('saih-ebro/A047?days=7')).last, null);
+    assert.ok(calls.length && calls.every(({ u }) => u.startsWith('https://observatorioagua.miteco.es/')));
   });
 });
-test('con clave: el recolector guarda, la ficha tiene valor y serie, y el tramo sale en el mapa', async () => {
+test('con clave y GOTA sin servicio: el recolector guarda, la ficha tiene valor y serie, y el tramo sale en el mapa', async () => {
   await withFetch(() => Response.json(good()), async (calls) => {
     const api = world();
     const r = await api('refresh');

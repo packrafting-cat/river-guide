@@ -18,7 +18,12 @@ function env() {
   return { DB: { prepare: (q) => st(q), batch: async (l) => { const o = []; for (const x of l) o.push(await x.run()); return o; } },
     ASSETS: { fetch: async (u) => { const f = files[new URL(u).pathname]; return f ? Response.json(f) : new Response('<html>', { headers: { 'content-type': 'text/html' } }); } } };
 }
-const call = async (path) => (await onRequest({ request: new Request(`https://x/api/flow/${path}`), env: env(), params: { path: path.split('?')[0].split('/') }, waitUntil() {} })).json();
+// Sin conexión con las fuentes: solo cuenta el histórico guardado.
+async function call(path) {
+  const old = globalThis.fetch;
+  globalThis.fetch = async () => { throw new Error('sin conexión'); };
+  try { return await (await onRequest({ request: new Request(`https://x/api/flow/${path}`), env: env(), params: { path: path.split('?')[0].split('/') }, waitUntil() {} })).json(); } finally { globalThis.fetch = old; }
+}
 
 test('la API da el histórico con sus extremos reales y sin valor actual', async () => {
   const x = await call('saih-ebro/A047?days=365');
