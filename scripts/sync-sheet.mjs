@@ -760,7 +760,7 @@ async function main() {
 
   const pages = await buildSitePages(sections, { publicDir: path.join(ROOT, 'public'), cacheDir: CACHE, site: SITE, baseline: '2026-12-16T00:00:00.000Z', imported });
   console.log(`Páginas para compartir actualizadas: ${pages.written}; tramos nuevos: ${pages.fresh.length ? pages.fresh.join(', ') : 'ninguno'}.`);
-  await writeShortLinks(sections);
+  await writeShortLinks([...sections, ...imported]);
   const announce = await pendingAnnouncements(sections, CACHE);
   if (announce) console.log(`Avisos pendientes: ${announce.ids.join(', ')}`);
   const updates = rows ? await followUpdates(sections) : [];

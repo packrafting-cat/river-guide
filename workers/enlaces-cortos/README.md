@@ -3,7 +3,7 @@
 Worker de Cloudflare que sustituye a Rebrandly. `go.packrafting.cat/<nombre>` lleva al destino que dice
 `public/data/enlaces-cortos.json`. Esa lista la genera la sincronización de la hoja (`scripts/enlaces-cortos.mjs`) desde
 la pestaña «Enlaces cortos» (Nombre · Destino). Para añadir o cambiar un enlace se edita la pestaña, no el Worker.
-Los ríos de «Rutas» que no están en la pestaña tienen enlace solos: `go.packrafting.cat/<río>` abre `/rios/<río>/`.
+Los ríos de la guía (también los de RiverMap) que no están en la pestaña tienen enlace solos: `go.packrafting.cat/<río>` abre `/rios/<río>/`.
 
 1. Si el nombre está en la lista, redirige (302, para poder cambiar el destino después). No distingue mayúsculas y conserva los parámetros.
 2. Si no está, pregunta a Rebrandly, que sigue siendo el origen de `go` en el DNS.

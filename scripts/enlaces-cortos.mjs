@@ -1,6 +1,7 @@
 /**
- * Enlaces cortos go.packrafting.cat: de la pestaña «Enlaces cortos» (Nombre · Destino) y de los ríos de «Rutas»
- * (uno por río, sin escribirlo en la pestaña) a public/data/enlaces-cortos.json, que es la lista que lee workers/enlaces-cortos/worker.js. La clave se normaliza igual que allí.
+ * Enlaces cortos go.packrafting.cat → public/data/enlaces-cortos.json, la lista que lee workers/enlaces-cortos/worker.js.
+ * Salen de la pestaña «Enlaces cortos» (Nombre · Destino) y de los ríos de la guía: uno por río, también los de RiverMap,
+ * sin escribirlo en la pestaña. La clave se normaliza igual que en el Worker.
  */
 export const shortKey = (v) => String(v || '').trim()
   .replace(/^https?:\/\//i, '').replace(/^go\.packrafting\.cat\//i, '')
