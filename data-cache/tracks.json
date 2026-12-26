@@ -2883,8 +2883,8 @@
   "key": "607056760b7d",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 5,
-  "at": "2026-12-25T09:06:04.793Z"
+  "tries": 6,
+  "at": "2026-12-26T20:53:55.827Z"
  },
  "lozoya-s1-la-angostura-las-presillas": {
   "key": "0d37e87a1f52",
@@ -4406,10 +4406,10 @@
  },
  "sor-t0-rego-de-santar": {
   "key": "0c9ea7a2136e",
-  "status": "fail",
-  "error": "el cauce no lleva el nombre de ese río en OpenStreetMap",
-  "tries": 5,
-  "at": "2026-12-25T09:17:28.259Z"
+  "status": "ok",
+  "km": 8.83,
+  "matched": false,
+  "at": "2026-12-26T20:53:44.480Z"
  },
  "sor-t1-ambosores": {
   "key": "937aace078dc",
@@ -4436,8 +4436,8 @@
   "key": "5a03531a99e8",
   "status": "fail",
   "error": "longitud no plausible (7.7 km)",
-  "tries": 9,
-  "at": "2026-12-25T14:36:34.936Z"
+  "tries": 10,
+  "at": "2026-12-26T20:53:49.979Z"
  },
  "sorba-y-ronda-tramo-corto-alrededor-del-pueblo-de-rassa": {
   "key": "990195792055",
