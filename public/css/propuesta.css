@@ -237,3 +237,5 @@ label.pp-btn, .pp-drop { position: relative; cursor: pointer; }
 .pf-facts > .pf-fact > small { color: #5b6b76; font-size: 13px; line-height: 1.3; }
 .pp-time p { margin: 0 0 8px; } .pp-time > div { display: flex; gap: 12px; margin-bottom: 8px; } .pp-time label { display: grid; gap: 4px; font-size: 14px; }
 .pp-time input { box-sizing: border-box; width: 96px; min-height: 44px; padding: 8px 10px; border: 1px solid #8a9ca7; border-radius: 8px; background: #fff; color: #0f1f2a; font: inherit; font-size: 16px; } .pp-time small { display: block; color: #3c5260; font-size: 13px; }
+/* Los pasos cambian de alto: con una pantalla guardada, el pie no sube y baja */
+#proponer { min-height: 100vh; }

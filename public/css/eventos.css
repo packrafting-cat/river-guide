@@ -79,3 +79,8 @@
 .cover-info>summary{position:absolute;top:2px;right:2px;list-style:none;cursor:pointer;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:rgba(5,20,30,.6);color:#fff;font-size:13px}
 .cover-info>summary::-webkit-details-marker{display:none}
 .event-media-row .event-photo-credit{padding:0}.cover-info[open]{padding:.25rem 0 0}
+/* La vista de la dirección, desde el primer pintado (data-vista lo pone la propia página) */
+[data-vista=historico] #cal-sub,[data-vista=descensos] #events-panel,:root:not([data-vista=proximos]) #events-featured{display:none}
+[data-vista=descensos] #descents-panel,[data-vista=calendario] #events-month-view{display:block!important}
+/* Los desplegables se rellenan al llegar los datos: con su ancho reservado, los filtros no cambian de línea */
+#ev-country{min-width:10.5em}#ev-type{min-width:11em}#ev-year{min-width:5em}

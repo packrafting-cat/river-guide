@@ -255,7 +255,7 @@
 .tr-head h1 .tr-name { color: var(--ink); font-weight: 700; }
 .tr-head h1 .route-kind { font-size: 14px; }
 .tr-place { margin-top: 4px; font-size: 14px; }
-.tr-head .fs { margin: 0; }
+.tr-head :is(.fs, [data-flow-status]) { margin: 0; }
 .tr-head .fs:empty { display: none; }
 .tr-key { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
 .tr-key > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; flex: 1 1 0; min-width: 88px; padding: 10px 12px; border-radius: 8px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
@@ -281,8 +281,8 @@
 .tr-more > div a { display: block; padding: 10px 12px; border-radius: 6px; background: none; font-size: 14px; }
 @media (min-width: 861px) {
   /* A la derecha del nombre, el caudal: todo cabe en la primera pantalla. */
-  .tr-head:has(.fs:not(:empty)) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 24px; }
-  .tr-head .fs { grid-column: 2; grid-row: 1 / span 4; }
+  .tr-head:has(.fs:not(:empty)), body:has([data-flow-live]) .tr-head:has([data-flow-status]:empty:not(.fs)) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 24px; }
+  .tr-head :is(.fs, [data-flow-status]) { grid-column: 2; grid-row: 1 / span 4; }
   .tr-key { max-width: 560px; }
   .tr-more > div { right: auto; left: 0; }
 }

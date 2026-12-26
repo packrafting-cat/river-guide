@@ -179,3 +179,7 @@ main .fn-note { margin-bottom: 24px; } .tramo .disclaimer:has(+ .fn-note) { padd
 .lg-pick:focus-within { outline: 2px solid var(--accent, #19a7a0); outline-offset: 1px; }
 [data-theme=dark] .legend .lg-pick { border-color: #4a5d68; }
 @media (min-width: 721px) { body.detail-open .legend { max-width: calc(100vw - 490px); } } /* sin meterse bajo la ficha ni tapar el zoom */
+/* Hueco del caudal en la página del tramo, antes de que el JavaScript ponga la silueta: solo si el tramo tiene medidor */
+body:has([data-flow-live]) [data-flow-status]:empty { min-height: 111px; }
+@media (min-width: 721px) { .fs-row[role=status] small:last-child { display: none; } }
+@media (max-width: 720px) { body:has([data-flow-live]) [data-flow-status]:empty, .fs-row[role=status]:not(.fs-mini) { min-height: 163px; box-sizing: border-box; } }

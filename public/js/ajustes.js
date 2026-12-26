@@ -1,5 +1,6 @@
 // /ajustes/: preferencias de cada usuario (en este navegador).
 import { getSettings, setSettings, exportData, importData, clearData, DEFAULTS } from './settings.js?v=3';
+import { casillasWait } from './silueta.js?v=1';
 import { pushSettings, pushState, setFollow } from './push.js?v=3';
 
 const $ = (s) => document.querySelector(s);
@@ -10,10 +11,14 @@ let index = [];
 const radio = (name, value, options, cur) => options.map(([v, l]) => `<label class="aj-opt"><input type="radio" name="${name}" value="${v}"${String(cur) === String(v) ? ' checked' : ''}> ${l}</label>`).join('');
 const check = (name, label, on, hint = '') => `<label class="aj-opt"><input type="checkbox" name="${name}"${on ? ' checked' : ''}> ${label}${hint ? ` <small>${hint}</small>` : ''}</label>`;
 
+/** Países y regiones de la guía. El elegido sale siempre, aunque la lista de tramos no haya llegado: si no, al guardar se perdería. */
+function placeOptions({ place }) {
+  const list = (all, cur) => [...new Set([cur, ...all].filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es')).map((x) => `<option${x === cur ? ' selected' : ''}>${esc(x)}</option>`).join('');
+  return { pais: list(index.map((x) => x.c), place.pais), region: list(index.filter((x) => x.c === place.pais || (x.cs || []).includes(place.pais)).map((x) => x.rg), place.region) };
+}
+
 function render() {
   const s = getSettings();
-  const countries = [...new Set(index.map((x) => x.c).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
-  const regions = [...new Set(index.filter((x) => x.c === s.place.pais || (x.cs || []).includes(s.place.pais)).map((x) => x.rg).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
   box.innerHTML = `
   <form id="aj-form">
     <section class="aj-card"><h2>🗺️ Mapa</h2>
@@ -22,8 +27,8 @@ function render() {
       <h3>Con el mapa alejado</h3><div class="aj-row aj-col">${check('cluster', 'Agrupar tramos cercanos en un número', s.cluster)}</div>
       <h3>Vista al abrir el mapa</h3><div class="aj-row">${radio('view', '', [['default', 'La de siempre (Europa)'], ['last', 'La última que miré'], ['location', 'Mi ubicación'], ['place', 'Un país o región']], s.view)}</div>
       <div class="aj-row aj-place"${s.view === 'place' ? '' : ' hidden'}>
-        <label>País <select name="pais"><option value="">—</option>${countries.map((c) => `<option${c === s.place.pais ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
-        <label>Región <select name="region"><option value="">Todo el país</option>${regions.map((r) => `<option${r === s.place.region ? ' selected' : ''}>${esc(r)}</option>`).join('')}</select></label>
+        <label>País <select name="pais"><option value="">—</option>${placeOptions(s).pais}</select></label>
+        <label>Región <select name="region"><option value="">Todo el país</option>${placeOptions(s).region}</select></label>
       </div>
       <h3>Filtros fijos</h3><div class="aj-row aj-col">
         <label class="aj-opt">Dificultad máxima <select name="maxGrade"><option value="0"${s.maxGrade == 0 ? ' selected' : ''}>Todas</option><option value="4"${s.maxGrade == 4 ? ' selected' : ''}>Hasta grado IV (ocultar V o más)</option><option value="3"${s.maxGrade == 3 ? ' selected' : ''}>Hasta grado III</option><option value="2"${s.maxGrade == 2 ? ' selected' : ''}>Hasta grado II</option></select></label>
@@ -48,12 +53,12 @@ function render() {
 
     <section class="aj-card"><h2>💬 Comunidad</h2>
       <label class="aj-opt aj-col">Nombre o alias para tus valoraciones <input name="alias" maxlength="60" value="${esc(s.alias)}" placeholder="Opcional"></label>
-      <h3 id="mis-packrafts">🛶 Mis packrafts</h3><div class="aj-row aj-boats" id="aj-boats">Cargando…</div>
+      <h3 id="mis-packrafts">🛶 Mis packrafts</h3><div class="aj-row aj-boats" id="aj-boats">${casillasWait()}</div>
       <small>Solo se guarda en este navegador. <a href="/material/#packrafts">Ver los modelos</a> · ¿Falta el tuyo? <a href="mailto:info@packrafting.cat?subject=${encodeURIComponent('The River Guide · falta mi packraft')}">Avísanos</a>.</small>
     </section>
   </form>
 
-  <section class="aj-card"><h2>🔔 Avisos</h2><div id="aj-push">Cargando…</div></section>
+  <section class="aj-card"><h2>🔔 Avisos</h2><div id="aj-push">${casillasWait()}</div></section>
 
   <section class="aj-card"><h2>💾 Tus datos</h2>
     <p>${hasAccount() ? 'Tus ajustes, favoritos y tramos seguidos están en tu cuenta: los tendrás en cualquier dispositivo en el que entres.' : 'Todo (ajustes, favoritos, valoraciones y votos) se guarda solo en este navegador. Con una cuenta, tus ajustes y favoritos te siguen en todos tus dispositivos. Sin ella, copia tu código y pégalo en el otro.'}</p>
@@ -143,7 +148,7 @@ function bind() {
 
 async function renderPush() {
   const el = $('#aj-push');
-  const st = await pushState().catch(() => ({ follows: [] }));
+  const [st] = await Promise.all([pushState().catch(() => ({ follows: [] })), indexReady]);
   const name = (id) => { const x = index.find((s) => s.id === id); return x ? `${x.r} · ${x.s}` : id; };
   el.innerHTML = `
     <div id="aj-topics"></div>
@@ -153,4 +158,10 @@ async function renderPush() {
   el.querySelectorAll('[data-unfollow]').forEach((b) => { b.onclick = async () => { b.disabled = true; await setFollow(b.dataset.unfollow, false).catch(() => {}); location.reload(); }; });
 }
 
-fetch('/data/index.json').then((r) => r.json()).then((l) => { index = l; }).catch(() => {}).finally(render);
+// Los ajustes están en el navegador: se pintan sin esperar. La lista de tramos solo hace falta para los países y para los nombres de los que sigues.
+const indexReady = fetch('/data/index.json').then((r) => r.json()).then((l) => {
+  index = l;
+  const f = $('#aj-form'), o = placeOptions(getSettings());
+  for (const k of ['pais', 'region']) { const [first] = f[k].options; f[k].innerHTML = first.outerHTML + o[k]; }
+}).catch(() => {});
+render();

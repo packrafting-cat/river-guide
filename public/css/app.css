@@ -205,6 +205,23 @@ a { color: var(--accent-ink); }
 @media (prefers-reduced-motion: no-preference) { .sk { animation: sk 1.6s ease-in-out 3; } }
 @keyframes sk { 50% { opacity: .45; } }
 .stats:not([aria-busy]) .sk { animation: none; opacity: .5; }
+/* Siluetas de js/silueta.js. Las listas y las tarjetas usan las clases del contenido de verdad; aquí, solo las piezas. */
+.sk-line { display: block; max-width: 100%; }
+.sk-block { display: block; box-sizing: border-box; max-width: 100%; border-radius: 8px; clip-path: none; }
+.sk-round { border-radius: 50%; }
+.sk-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.sk-clip { flex-wrap: nowrap; overflow: hidden; }
+.sk-grow { flex: 1 1 0; min-width: 0; }
+.sk-gap { margin-top: 14px; }
+.sk-card { display: block; background: var(--card, #fff); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 8px 0; }
+.sk-option { display: flex; gap: 12px; align-items: center; }
+.sk-tr { display: grid; grid-template-columns: 4fr 1fr 1fr 1fr; gap: 16px; padding: 6px 0; }
+.sk-pairs > div, .sk-fila { padding: 8px 0; margin: 0; border-bottom: 1px solid var(--line); }
+.sk-field { margin: 14px 0; }
+.sk-page { min-height: 100vh; }
+.sk-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sk-wait :is(ul, ol) { list-style: none; }
+:root[data-theme=dark] .sk-card { background: #172a35; }
 .drawer-foot { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-top: 1px solid var(--line); font-weight: 600; }
 .close { border: 0; background: transparent; font-size: 26px; line-height: 1; cursor: pointer; color: var(--muted); padding: 0 4px; }
 .close.floating { flex: none; margin-left: auto; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.92); box-shadow: 0 1px 6px rgba(0,0,0,.2); color: #0f1f2a; }
@@ -330,7 +347,7 @@ body.detail-open .leaflet-right { right: 412px; }
   .btn-filters span { display: none; }
   .drawer-left { left: 8px; right: 8px; width: auto; bottom: 8px; }
   .drawer-right { left: 0; right: 0; bottom: 0; top: auto; width: auto; max-height: 55vh; border-radius: 16px 16px 0 0; }
-  #detail-body > .loading { min-height: 55vh; margin: 0; } /* la ficha sale ya con su alto y no crece al llegar los datos */
+  #detail-body > :is(.loading, .sk-ficha) { min-height: 55vh; margin: 0; } /* la ficha sale ya con su alto y no crece al llegar los datos */
   body.detail-open .leaflet-right { right: 0; }
   body.detail-open .legend { display: none; }
   .legend { bottom: 8px; left: 8px; max-width: calc(100vw - 16px); font-size: 11px; }

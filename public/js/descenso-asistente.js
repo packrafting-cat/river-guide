@@ -5,13 +5,14 @@ import { rmTag } from './ruta-asistente.js?v=11';
 import { countryLabel } from './paises.js';
 import { mainCountry } from './places.js';
 import { mountDescentForm, sendDescent, esc } from './descenso-form.js?v=2';
+import { descensoWait } from './silueta.js?v=1';
 import { cid } from './comunidad.js?v=6';
 import { creditHtml, mountCredit, readCredit } from './credits.js?v=2';
 import { mountCommunityNotices } from './community-notices.js?v=1';
 
 /** sid: tramo ya elegido (enlace desde otra página). onNew(río): dar de alta un tramo que no está. */
 export async function descentScreen(root, { sid = '', onExit, onNew }) {
-  root.innerHTML = '<p class="loading">Cargando…</p>';
+  root.innerHTML = descensoWait();
   const index = await loadIndex(), names = riverNames(index);
   const first = index.find((s) => s.id === sid);
   if (first) form(first); else pick();

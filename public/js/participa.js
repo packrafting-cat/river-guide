@@ -283,7 +283,11 @@ function articles() {
   };
 }
 
-if (!index) $('#pa-hoy').innerHTML = '<p>No se han podido cargar los tramos. Inténtalo más tarde.</p>';
+if (!index) {
+  $('#pa-hoy').innerHTML = '<p>No se han podido cargar los tramos. Inténtalo más tarde.</p>';
+  // Sin tramos no hay nada que elegir ni que votar: esos apartados no se quedan con la silueta puesta.
+  for (const id of ['pa-tu', 'pa-elige-in', 'pa-art-in']) document.getElementById(id)?.closest('section').setAttribute('hidden', '');
+}
 else { today(); you(); choose(); articles(); if (byDefault && !profile) publish().then(() => profile && choose()); }
 cifras(pub?.figures);
 mountRiver($('#pa-rio'));

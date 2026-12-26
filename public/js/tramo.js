@@ -10,6 +10,7 @@ import { getSettings, toTemp, fmtDist } from './settings.js?v=3';
 import { mountDescents } from './descensos.js?v=7';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
 import { riverProfile, gradeBucket } from './profile-clean.js?v=2';
+import { perfilWait, tiempoWait } from './silueta.js?v=1';
 import { hit } from './hit.js?v=2';
 import { mountTramoPhotos } from './tramo-fotos.js?v=2';
 import { mountFlow, mountFlowStatus } from './flow-live.js?v=23';
@@ -469,6 +470,9 @@ function bindProfileMarks(box) {
   }
 }
 
+// La página trae «Calculando…» y «Cargando…» escritos: aquí pasan a silueta, con el alto de lo que va a llegar.
+for (const [id, html] of [['#tr-profile', perfilWait], ['#tr-weather', tiempoWait]]) { const box = $(id); if (box) box.innerHTML = html(); }
+
 async function profile(trackP = trackPromise, ctx = data) {
   const box = $('#tr-profile');
   if (!box) return;
@@ -585,7 +589,7 @@ document.addEventListener('click', (e) => {
   if (id && !v) return;
   document.querySelectorAll('.tr-pvar [data-vprof]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.vprof === id)));
   const box = $('#tr-profile');
-  if (box) box.innerHTML = '<p class="note">Calculando el perfil…</p>';
+  if (box) box.innerHTML = perfilWait();
   profile(v ? variantTrack(id) : trackPromise, v || data);
   if (!b.closest('.tr-pvar')) document.getElementById('perfil')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });

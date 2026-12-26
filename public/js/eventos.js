@@ -32,6 +32,7 @@ document.querySelectorAll('.event-nav a').forEach(a=>{
   if(a.dataset.view===view)a.setAttribute('aria-current','page');
 });
 $('#cal-sub').hidden=view==='historico';
+$('#events-featured').hidden=view!=='proximos';
 $('#cal-copy').addEventListener('click',async ev=>{
   const url=ev.currentTarget.dataset.url;
   try{await navigator.clipboard.writeText(url);$('#cal-copied').textContent='✓ Enlace copiado';}
@@ -42,7 +43,7 @@ $('#events-panel').hidden=view==='descensos';
 if(view==='descensos') {
   import('./calendario.js?v=8').catch(()=>{$('#cal-out').textContent='No se pudo cargar el calendario de descensos.';});
 } else {
-  start().catch(()=>{$('#events-list').innerHTML='<p class="idx-empty">No se pudo cargar la agenda. <a href="https://blog.packrafting.cat/calendario-packraft-y-kayak-2027">Consultar el calendario editorial</a>.</p>';});
+  start().catch(()=>{$('#events-featured').hidden=true;$('#events-month-view').textContent='';$('#events-list').innerHTML='<p class="idx-empty">No se pudo cargar la agenda. <a href="https://blog.packrafting.cat/calendario-packraft-y-kayak-2027">Consultar el calendario editorial</a>.</p>';});
 }
 async function start(){
   const [events,exps,archive,approved]=await Promise.all([load('/data/eventos.json'),load('/data/expediciones.json',true),view==='historico'?load('/data/eventos-historico.json',true):Promise.resolve([]),approvedCovers()]);
