@@ -5,7 +5,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { onRequest as community } from '../functions/api/community/[[path]].js';
 import { onRequest as companions } from '../functions/api/companions/[[path]].js';
 import { onRequest as auth } from '../functions/api/auth/[[path]].js';
-import { ensureNews, newInSheet, newsTick } from '../functions/_lib/companeros-avisos.js';
+import { LOR, ensureNews, newInSheet, newsTick } from '../functions/_lib/companeros-avisos.js';
 import { ensureLinks } from '../functions/_lib/links.js';
 import { ensureAuth, openSession } from '../functions/_lib/auth.js';
 import { deleteAccount } from '../functions/_lib/accounts.js';
@@ -105,4 +105,14 @@ test('el email en los seis idiomas, con los nombres escapados', () => {
     assert.ok(m.Subject.includes('12') && m.HTMLPart.includes('Ana &lt;b&gt;') && m.HTMLPart.includes('Río &lt;i&gt;') && m.TextPart.includes('+ 2'), l); assert.doesNotMatch(m.TextPart + m.HTMLPart, /undefined|\{[nw]\}/);
   }
   assert.deepEqual(['2026', '2026-05', '2026-05-03', ''].map((d) => dayText(d, 'es')), ['2026', 'mayo de 2026', '3 de mayo de 2026', '']);
+});
+test('el descenso del Lor del 27/12/2026, ya aprobado: sale una vez, a partir de las nueve', async (t) => {
+  const w = await world(t), at = (h) => new Date(`2026-12-${h}:00Z`);
+  await w.call(community, 'community/descents', null, 'GET'); // crea las tablas
+  const put = (names) => w.sql.prepare("INSERT INTO descents (sid, date, companions, albums, data, status, created, cid) VALUES (?, ?, ?, '[]', '{}', 'ok', '', 'u:sergi')").run(LOR.sid, LOR.day, JSON.stringify(names));
+  put(['Sergi T', 'Ángel Ruiz', 'Josemi']); put(['Eva Pons']);
+  t.mock.timers.enable({ apis: ['Date'], now: +at('27T22:30') }); await newsTick(w.db, w.env, SITE, at('27T22:30')); assert.equal(w.bell('angel').length, 0);
+  for (const h of ['28T08:01', '28T08:06', '28T12:00']) { t.mock.timers.setTime(+at(h)); await w.tick(at(h)); }
+  assert.deepEqual(['angel', 'josemi', 'sergi', 'eva'].map((u) => w.bell(u).length), [1, 1, 0, 0]); assert.match(w.bell('angel')[0].body, /^Lor · .*27 de diciembre de 2026\.$/);
+  assert.equal(w.mails.length, 2);
 });

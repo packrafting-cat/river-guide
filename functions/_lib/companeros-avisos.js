@@ -137,8 +137,20 @@ async function mailTo(db, env, uid, rows, url, origin) {
 }
 const hour = (d) => Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', hourCycle: 'h23' }).format(d));
 
+/**
+ * Puntual (lo pide Sergi, 27/12/2026): el descenso en grupo del Lor de ese día se aprobó antes de existir estos avisos. Se apunta como los
+ * demás; repetirlo no duplica nada, y quien enlace su cuenta el 28 también lo recibe. Se puede borrar desde el 29/12/2026.
+ */
+export const LOR = { sid: 'lor-tramo-bajo-iv-continuado-confluencia-rio-sil', day: '2026-12-27', until: Date.parse('2026-12-28T23:00:00Z'), r: 'Lor', s: 'Tramo Bajo (IV continuado) - Confluencia rio Sil' };
+async function lateLor(db, now) {
+  if (+now >= LOR.until) return;
+  const { results } = await db.prepare("SELECT * FROM descents WHERE sid = ? AND date = ? AND status = 'ok' AND json_array_length(companions) > 1").bind(LOR.sid, LOR.day).all().catch(() => ({ results: [] }));
+  for (const x of results) await descentApproved(db, x, LOR);
+}
+
 /** Avisa a las primeras personas que esperan. → ¿puede quedar alguien más? */
 export const newsTick = quietly(async (db, env, origin, now = new Date()) => {
+  await lateLor(db, now);
   if (hour(now) < 9 || hour(now) >= 21) return false;
   await ensureNews(db);
   const { results } = await db.prepare('SELECT uid FROM comp_news WHERE told IS NULL GROUP BY uid HAVING MIN(at) <= ? ORDER BY MIN(at) LIMIT ?').bind(+now - WAIT, PEOPLE).all();
