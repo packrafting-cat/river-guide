@@ -797,6 +797,14 @@ export async function elRioPage(publicDir, site) {
   }).replace('</head>', '  <link rel="stylesheet" href="/css/el-rio.css?v=1">\n</head>');
 }
 
+/** /compartir/: de una salida, una historia, un reel, un post o un mensaje de WhatsApp (js/compartir.js). En pruebas: no se indexa. */
+export async function compartirPage(publicDir, site) {
+  return shellPage(await template(publicDir, 'compartir'), site, {
+    path: 'compartir', title: 'Compartir una salida', desc: 'Prepara una historia, un reel, un post o un mensaje de WhatsApp con las fotos y los datos de tu salida al río.',
+    h1: 'Compartir una salida', lead: 'Tus fotos y tus datos, listos para enviar.', body: `<div id="compartir">${wrappedWait()}</div>`, script: '/js/compartir.js?v=1',
+  }).replace('</head>', '  <link rel="stylesheet" href="/css/compartir.css?v=1">\n</head>');
+}
+
 /** /participa/: el sitio de la participación (js/participa.js). Los bloques vacíos se rellenan en el navegador. */
 export async function participatePage(publicDir, site) {
   return shellPage(await template(publicDir, 'participa'), site, {
@@ -860,6 +868,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'podios', 'actividad', 'index.html'), await activityPage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'wrapped', 'index.html'), await wrappedPage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'el-rio', 'index.html'), await elRioPage(publicDir, site))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'compartir', 'index.html'), await compartirPage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'participa', 'index.html'), await participatePage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'reto', 'index.html'), await challengePage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'privacidad', 'index.html'), await privacyPage(publicDir, site))) n++;
