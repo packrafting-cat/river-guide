@@ -98,7 +98,7 @@ function meSection() {
   return `<section class="mi-me" id="yo">
       <div class="mi-me-head">${av(cur, 72)}<div><h2>${esc(cur.name)}</h2>
         <p class="muted">${cur.socio || cur.role === 'socio' ? '🤝 Socio de Packrafting.cat · ' : ''}${cur.first ? `remando desde ${cur.first.slice(0, 4)}` : ''}${cur.last ? ` · último descenso el ${fmtDate(cur.last)}` : ''}</p>
-        <p class="mi-me-actions"><a class="btn" href="/companeros/${encodeURIComponent(cur.id)}/">Ver mi ficha pública</a> <button type="button" class="btn" data-me-wizard>✏️ ${cur.about || Object.keys(cur.links || {}).length ? 'Actualizar' : 'Completar'} mi ficha</button> ${meIsLinked() ? '' : `<button type="button" class="btn-link" data-me-clear>No soy ${esc(cur.name.split(/\s+/)[0])}</button>`}</p></div></div>
+        <p class="mi-me-actions"><a class="btn" href="/companeros/${encodeURIComponent(cur.id)}/">Ver mi ficha pública</a> <a class="btn" href="/wrapped/?quien=${encodeURIComponent(cur.id)}">🎁 Mi Wrapped del año</a> <button type="button" class="btn" data-me-wizard>✏️ ${cur.about || Object.keys(cur.links || {}).length ? 'Actualizar' : 'Completar'} mi ficha</button> ${meIsLinked() ? '' : `<button type="button" class="btn-link" data-me-clear>No soy ${esc(cur.name.split(/\s+/)[0])}</button>`}</p></div></div>
       <dl class="mi-me-kpis">${kpis.map(([l, v]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>
       ${yDays.length ? `<p class="mi-me-year">${thisYear}: <b>${yDays.length}</b> descensos · <b>${fmtKm(yDays.reduce((t, e) => t + kmOf(e), 0))}</b> km · <b>${new Set(yDays.map((e) => plain(e.r))).size}</b> ríos</p>` : ''}
       <h3>🛶 Mi paddle log <small>${days.length}</small></h3>
