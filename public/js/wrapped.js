@@ -1,7 +1,7 @@
 // /wrapped/: cada compañero ve su año en láminas, cambia fotos, colores y titulares, y las comparte.
 // Las cifras no se editan. Lo que se cambia se guarda en este navegador; las fotos del móvil no se suben a ningún sitio.
 import { getMe, setMe, meIsLinked } from '/js/me.js?v=2';
-import { ALL, GOALS, SLIDES, goalOf, proposed, PERSONAS, wrapped, rowsOf, yearsOf, defaultYear, slidesFor, titleOf, shareText, photosFor, cleanDesign, bare, example, isUsable, portraits } from '/js/wrapped-modelo.js';
+import { ALL, GOALS, SLIDES, goalOf, proposed, PERSONAS, wrapped, rowsOf, yearsOf, defaultYear, slidesFor, titleOf, shareText, photosFor, cleanDesign, arranged, bare, example, isUsable, portraits } from '/js/wrapped-modelo.js';
 import { W, H, PALETTES, fmt, setLanguage, draw, loadFonts, loadImage, photoUrl, flagUrl } from '/js/wrapped-lienzo.js';
 import { HOLD, canRecord, frame, makeVideo, seconds } from '/js/wrapped-video.js';
 import { MUSIC, compose } from '/js/wrapped-musica.js';
@@ -134,7 +134,7 @@ function editor() {
         <div class="share-row"><a class="sh sh-wa" href="https://wa.me/?text=${e(text)}" target="_blank" rel="noopener">WhatsApp</a><a class="sh sh-tg" href="https://t.me/share/url?url=${e(link())}&text=${e(say1)}" target="_blank" rel="noopener">Telegram</a><a class="sh sh-fb" href="https://www.facebook.com/sharer/sharer.php?u=${e(link())}" target="_blank" rel="noopener">Facebook</a><button type="button" class="sh" id="wr-copy">Copiar texto y enlace</button></div>
         <p class="muted">El enlace enseña tu resumen tal como lo propone la guía. Tus cambios van en las imágenes.</p></section>
       <section class="wr-edit"><h2>Esta lámina: <span id="wr-label"></span></h2><div id="wr-slide"></div></section>
-      <section class="wr-edit"><h2>Elige tus láminas</h2><p class="muted" id="wr-count"></p><ul class="wr-picks" id="wr-picks"></ul></section>
+      <section class="wr-edit"><h2>Elige tus láminas</h2><p class="muted" id="wr-count"></p><p class="muted">Marca las que quieras y arrástralas para cambiar el orden.</p><ul class="wr-picks" id="wr-picks"></ul></section>
       <section class="wr-edit"><h2>Diseño</h2><fieldset class="wr-pals"><legend>Colores</legend>${Object.entries(PALETTES).map(([k, p]) => `<label><input type="radio" name="wr-pal" value="${k}"${(design.palette || 'noche') === k ? ' checked' : ''}><span class="wr-sw" style="background:linear-gradient(90deg,${p.bg[0]} 0 34%,${p.a} 34% 67%,${p.b} 67%)"></span>${p.name}</label>`).join('')}</fieldset>
         <label class="wr-check"><input type="checkbox" id="wr-tint"${design.tint ? ' checked' : ''}> Teñir las fotos con el color</label>
         <button type="button" class="btn-link" id="wr-reset">Volver a la propuesta inicial</button></section>
@@ -149,7 +149,7 @@ function editor() {
   $('#wr-copy').onclick = async () => { try { await navigator.clipboard.writeText(text); say('Texto y enlace copiados.'); } catch { say('No se ha podido copiar.'); } };
   box.querySelectorAll('[name=wr-pal]').forEach((r) => { r.onchange = () => { design.palette = r.value; changed(); }; });
   $('#wr-tint').onchange = (ev) => { design.tint = ev.target.checked; changed(); };
-  $('#wr-reset').onclick = () => { design = cleanDesign(); local.clear(); save(); editor(); say('Has vuelto a la propuesta inicial.'); };
+  $('#wr-reset').onclick = () => { design = cleanDesign(); slides = slidesFor(w); at = 0; local.clear(); save(); editor(); say('Has vuelto a la propuesta inicial.'); };
   dropVideo(); slide(); prepare();
 }
 const changed = () => { dropVideo(); save(); preview(); prepare(); };
@@ -158,10 +158,28 @@ const goalForm = () => { const g = goalOf(w, design.goal), place = g.kind === 'd
     <label class="wr-field"><span>${place ? 'Dónde' : 'Cuántos'}</span><input id="wr-goal-v" ${place ? 'maxlength="40" placeholder="Remar en Nepal"' : 'inputmode="numeric" maxlength="6"'} value="${esc(g.value)}"></label></div>`; };
 /** Todas las láminas disponibles: la casilla la pone o la quita; el nombre la enseña. */
 function picks() {
-  const box2 = $('#wr-picks'); box2.innerHTML = slides.map((s, i) => `<li${i === at ? ' class="now"' : ''}><input type="checkbox" data-k="${i}" aria-label="${esc(s.label)}"${isOn(s) ? ' checked' : ''}><button type="button" data-go="${i}">${esc(s.label)}</button></li>`).join('');
+  const box2 = $('#wr-picks'); box2.innerHTML = slides.map((s, i) => `<li${i === at ? ' class="now"' : ''}><span class="wr-grip" data-grip="${i}" aria-hidden="true">⠿</span><input type="checkbox" data-k="${i}" aria-label="${esc(s.label)}"${isOn(s) ? ' checked' : ''}><button type="button" data-go="${i}">${esc(s.label)}</button><button type="button" class="wr-move" data-up="${i}" aria-label="Subir"${i ? '' : ' disabled'}>↑</button><button type="button" class="wr-move" data-down="${i}" aria-label="Bajar"${i < slides.length - 1 ? '' : ' disabled'}>↓</button></li>`).join('');
   $('#wr-count').textContent = `${shown().length} de ${slides.length} incluidas`;
   box2.querySelectorAll('[data-k]').forEach((c) => { c.onchange = () => { const i = Number(c.dataset.k); design.on[slides[i].id] = c.checked; if (c.checked) at = i; changed(); slide(); box2.querySelector(`[data-k="${i}"]`)?.focus({ preventScroll: true }); }; });
+  box2.querySelectorAll('.wr-move').forEach((b) => { b.onclick = () => { const up = b.dataset.up !== undefined, i = Number(up ? b.dataset.up : b.dataset.down), k = i + (up ? -1 : 1); move(i, k); (box2.querySelector(`[data-${up ? 'up' : 'down'}="${k}"]:not(:disabled)`) || box2.querySelector(`[data-go="${k}"]`)).focus({ preventScroll: true }); }; });
+  box2.querySelectorAll('[data-grip]').forEach((g) => { g.onpointerdown = (e) => drag(e, g, box2); });
   box2.querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => { at = Number(b.dataset.go); slide(); $('.wr-stage').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }; });
+}
+/** Cambia una lámina de sitio, en las imágenes y en el vídeo. */
+function move(from, to) {
+  if (from === to || to < 0 || to >= slides.length) return;
+  const now = slides[at], list = [...slides]; list.splice(to, 0, ...list.splice(from, 1)); slides = list; at = slides.indexOf(now); design.order = slides.map((s) => s.id); changed(); slide();
+}
+function drag(e, grip, ul) {
+  e.preventDefault(); const li = grip.closest('li'), from = Number(grip.dataset.grip); li.classList.add('drag');
+  // Se mueven las vecinas, no la que se arrastra: si saliera de la página un instante, el dedo la soltaría.
+  const go = (m) => {
+    for (let n = li.nextElementSibling; n && m.clientY > n.getBoundingClientRect().top + n.offsetHeight / 2; n = li.nextElementSibling) ul.insertBefore(n, li);
+    for (let n = li.previousElementSibling; n && m.clientY < n.getBoundingClientRect().top + n.offsetHeight / 2; n = li.previousElementSibling) ul.insertBefore(n, li.nextSibling);
+    if (m.clientY > innerHeight - 70) scrollBy(0, 12); else if (m.clientY < 120) scrollBy(0, -12);
+  };
+  const end = () => { removeEventListener('pointermove', go); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); li.classList.remove('drag'); const to = [...ul.children].indexOf(li); if (to === from) picks(); else move(from, to); };
+  addEventListener('pointermove', go); addEventListener('pointerup', end); addEventListener('pointercancel', end);
 }
 function slide() {
   const s = slides[at], off = !isOn(s), n = s.photos(w), fits = PERSONAS.filter((p) => w.personas.includes(p.id));
@@ -236,7 +254,7 @@ function open(id, year) {
   w = wrapped(cal, me, people, trips || [], y); at = 0; local.clear();
   history.replaceState(null, '', `?${new URLSearchParams({ quien: me.id, ano: y })}`);
   if (!w) { box.innerHTML = `${head()}<section class="sect"><h2>Aún no hay descensos con fecha a este nombre</h2>${fix()}</section>`; bindHead(); return; }
-  slides = slidesFor(w); base = proposed(w); design = load(); editor();
+  slides = slidesFor(w); base = proposed(w); design = load(); slides = arranged(slides, design.order); editor();
 }
 /** Presentación: qué es, cómo se consigue el tuyo y la invitación a entrar. Sale a quien no sabemos quién es, y en ?presentacion. */
 async function landing() {

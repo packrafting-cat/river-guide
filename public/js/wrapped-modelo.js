@@ -184,6 +184,13 @@ export function example(year) {
   const cal = [e('02-14', 'Segre', 12, 'España', cat), e('03-08', 'Ulla', 9, 'España', { rg: 'Galicia' }), e('04-20', 'Noguera Pallaresa', 20, 'España', cat), e('05-11', 'Ésera', 17, 'España', { rg: 'Huesca' }), e('06-07', 'Tara', 48, 'Montenegro'), e('06-09', 'Una', 31, 'Bosnia y Herzegovina'), e('07-19', 'Durance', 26, 'Francia'), e('08-02', 'Noguera Pallaresa', 20, 'España', cat), e('09-13', 'Segre', 14, 'España', cat), e('10-04', 'Ara', 11, 'España', { rg: 'Huesca' })];
   return wrapped(cal, p, [p, { id: 'a', name: 'Tu gente' }, { id: 'b', name: 'Y la mía' }], [], String(year));
 }
+/** Las láminas en el orden de cada uno. Una que no estuviera en su lista entra en su sitio de siempre. */
+export function arranged(list, order) {
+  if (!order.length) return list;
+  const out = order.map((id) => list.find((s) => s.id === id)).filter(Boolean);
+  for (const [i, s] of list.entries()) if (!out.includes(s)) { const prev = list.slice(0, i).reverse().find((x) => out.includes(x)); out.splice(prev ? out.indexOf(prev) + 1 : 0, 0, s); }
+  return out;
+}
 /** Las que se proponen: nueve como mucho, para que el vídeo no pase de unos 30 segundos. Las demás se añaden con un toque. */
 export function proposed(w, max = 9) {
   const score = { portada: 99, invita: 99, lugares: 98, aventuras: 97, persona: 96, meses: 95, siempre: 90, podio: w.medals.length ? 80 : 45, estrenos: w.firsts.rivers.length >= 3 || w.firsts.places.length ? 75 : 40, antes: w.prev && w.km > w.prev.km ? 70 : 35, equipo: 60, mejor: 55, rios: 50, reto: 48, iguala: 46 };
@@ -221,6 +228,7 @@ export function cleanDesign(x) {
   return {
     palette: typeof o.palette === 'string' ? o.palette : '', tint: o.tint === true, music: ['ritmo', 'calma', 'no'].includes(o.music) ? o.music : 'ritmo', persona: PERSONAS.some((p) => p.id === o.persona) ? o.persona : '',
     titles: map(o.titles, (t) => typeof t === 'string' && t.length <= 40), on: { ...Object.fromEntries((Array.isArray(o.hidden) ? o.hidden : []).filter((h) => SLIDES.some((s) => s.id === h)).map((h) => [h, false])), ...map(o.on, (v) => typeof v === 'boolean') },
+    order: Array.isArray(o.order) ? [...new Set(o.order)].filter((h) => SLIDES.some((s) => s.id === h)) : [],
     goal: o.goal && GOALS[o.goal.kind] && ['string', 'number'].includes(typeof o.goal.value) ? { kind: o.goal.kind, value: String(o.goal.value).slice(0, 40) } : null,
     photos: map(o.photos, (p) => p && isUsable(p.src) && num(p.x, 0, 1) && num(p.y, 0, 1) && num(p.z, 1, 3)),
   };
