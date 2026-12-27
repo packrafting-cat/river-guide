@@ -4,7 +4,7 @@ import { getMe } from '/js/me.js?v=2';
 import { rowsOf, wrapped } from '/js/wrapped-modelo.js';
 import { loadFonts } from '/js/wrapped-lienzo.js';
 
-const page = document.querySelector('[data-inocente]').dataset.inocente, OVER = Date.parse('2026-12-28T21:00:00+01:00'), $ = (s) => document.querySelector(s);
+const page = document.querySelector('[data-novedad]').dataset.novedad, OVER = Date.parse('2026-12-28T21:00:00+01:00'), $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const eur = (n) => `${n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}\u00a0€`, plain = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 let bill = null, shown = false;
@@ -19,7 +19,7 @@ function text(x, s, y, px, color, { f = '850', fam = 'RG Archivo', max = 912, le
 async function card(cv) {
   cv.width = 1080; cv.height = 1920; const x = cv.getContext('2d'), green = page === 'compostable'; x.fillStyle = green ? '#12372a' : '#0b2230'; x.fillRect(0, 0, 1080, 1920);
   if (green) {
-    x.fillStyle = '#dfeccf'; x.fillRect(0, 260, 1080, 696); const i = new Image(); await new Promise((ok) => { i.onload = i.onerror = ok; i.src = '/img/inocentes/kompost.png'; }); if (i.naturalWidth) x.drawImage(i, 0, 260, 1080, 696);
+    x.fillStyle = '#dfeccf'; x.fillRect(0, 260, 1080, 696); const i = new Image(); await new Promise((ok) => { i.onload = i.onerror = ok; i.src = '/img/novedades-2027/kompost.png'; }); if (i.naturalWidth) x.drawImage(i, 0, 260, 1080, 696);
     const y = text(x, 'Casi compro un packraft que no se puede mojar', 1090, 84, '#f0cd62'); text(x, 'Kompost 1, de almidón de patata. Por Packrafting.cat', y + 14, 36, '#ffffff', { f: '600', fam: 'RG Archivo Text' });
   } else {
     let y = text(x, bill ? 'Me querían cobrar por remar' : 'Casi me cobran por kilómetro', 420, 92, '#ffffff'); y = text(x, bill ? eur(bill.total) : '0,02 €/km', y + 170, 220, '#ffc43d');
@@ -38,7 +38,7 @@ function reveal() {
   d.querySelector('[data-next]').onclick = async (e) => { try { if (navigator.share) await navigator.share({ text: bait, url }); else { await navigator.clipboard.writeText(`${bait} ${url}`); e.target.textContent = 'Copiado: pégalo donde quieras'; } } catch { /* cancelado */ } };
   const cv = d.querySelector('canvas'), b = d.querySelector('[data-share]');
   card(cv).then(() => new Promise((ok) => { cv.toBlob(ok, 'image/jpeg', 0.92); })).then((blob) => {
-    const file = new File([blob], `inocente-${page}.jpg`, { type: 'image/jpeg' }), save = () => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: file.name }); a.click(); };
+    const file = new File([blob], `packrafting-${page}.jpg`, { type: 'image/jpeg' }), save = () => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: file.name }); a.click(); };
     b.disabled = false; b.onclick = async () => { try { if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file] }); else save(); } catch (e) { if (e.name !== 'AbortError') save(); } };
   });
 }
