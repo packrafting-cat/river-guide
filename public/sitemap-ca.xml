@@ -67,6 +67,17 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/estadisticas/"/>
   </url>
   <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/wrapped/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/wrapped/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/wrapped/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/wrapped/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/wrapped/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/wrapped/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/wrapped/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/wrapped/"/>
+  </url>
+  <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/expediciones/</loc>
     <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/expediciones/"/>
