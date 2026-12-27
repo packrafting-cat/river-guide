@@ -4727,8 +4727,8 @@
   "key": "496bd4553111",
   "status": "fail",
   "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
-  "tries": 11,
-  "at": "2026-12-26T16:24:20.520Z"
+  "tries": 12,
+  "at": "2026-12-27T23:51:38.748Z"
  },
  "tepuzapa-el-triunfo-puente-el-chipilin": {
   "key": "5f85eb27b745",
@@ -4962,8 +4962,8 @@
   "key": "73fec1442d3d",
   "status": "fail",
   "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
-  "tries": 11,
-  "at": "2026-12-26T16:24:19.708Z"
+  "tries": 12,
+  "at": "2026-12-27T23:51:37.945Z"
  },
  "turia-la-caballera-zagra": {
   "key": "7426fa9c8179",
