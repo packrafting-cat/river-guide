@@ -19,7 +19,7 @@ import { countRivers, countryList } from '../public/js/places.js';
 import { buildCompanionPages } from './companion-pages.mjs';
 import { toIcs, expeditionEvents, FEED } from '../public/js/calendar-export.js';
 import { stockPhoto } from '../public/js/event-photos.js';
-import { ajustesWait, wrappedWait, aventurasWait, companerosWait, descensosWait, editarWait, estadisticasWait, eventosWait, mesWait, mesesWait, miWait, participaWait, podiosWait, proponerWait, retoWait, topWait } from '../public/js/silueta.js';
+import { ajustesWait, wrappedWait, aventurasWait, companerosWait, descensosWait, editarWait, estadisticasWait, eventosWait, mesWait, mesesWait, miWait, participaWait, podiosWait, proponerWait, retoWait } from '../public/js/silueta.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const norm = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -229,6 +229,8 @@ const WAIT = `<script>(() => { // Con filtros en la dirección, las cifras escri
         document.querySelectorAll('.stats5 dd span, #cal-title span').forEach((e) => { e.className = 'sk'; e.setAttribute('aria-hidden', 'true'); }); document.querySelector('.stats5').setAttribute('aria-busy', 'true');
       })();</script>`;
 const STATS_TABS = (cur) => `<nav class="me-tabs" aria-label="Calendario y estadísticas"><a href="/calendario/?vista=descensos"${cur === 'calendario' ? ' aria-current="page"' : ''}>📅 Calendario</a><a href="/estadisticas/"${cur === 'estadisticas' ? ' aria-current="page"' : ''}>📊 Estadísticas</a><a href="/estadisticas/globales/">🌍 Estadísticas globales</a><a href="/podios/"${cur === 'podios' ? ' aria-current="page"' : ''}>🏅 Podios</a><a href="/wrapped/">🎁 Wrapped</a></nav>`;
+/** En Podios, los descensos y el uso de la guía van en pestañas distintas. */
+const PODIUM_TABS = (cur) => STATS_TABS(cur).replace('🏅 Podios</a>', `🏅 Descensos</a><a href="/podios/actividad/"${cur === 'actividad' ? ' aria-current="page"' : ''}>📊 Actividad en la guía</a>`);
 
 /** /estadisticas/ (42 + 43): km personales y estadísticas de los descensos (de /data/calendar.json, columnas «#» y «Km1»). */
 function statsPage(t, site) {
@@ -765,8 +767,17 @@ export async function podiumPage(publicDir, site) {
   return shellPage(await template(publicDir, 'podios'), site, {
     path: 'podios', title: 'Podios del año', desc: 'Medallas del año entre los compañeros de Packrafting.cat: descensos, km, ríos, países, regiones y expediciones.',
     h1: 'Podios del año', lead: 'Quién ha salido más al río cada año. No hay medallas por dificultad, por caudal ni por velocidad.',
-    body: `<div id="podios">${podiosWait()}</div><p class="muted">Cuentan los descensos con fecha de quienes tienen ficha pública. Quien administra la guía no compite. Si sales y no quieres, escríbenos a info@packrafting.cat.</p><section class="sect" id="actividad"><h2>Quién más usa la guía</h2><p>Ríos, tramos y días de este año. Solo sale quien lo pide, y no da gotas.</p><div id="actividad-top">${topWait()}</div></section>`, script: '/js/podios.js?v=2', extra: STATS_TABS('podios'),
+    body: `<div id="podios">${podiosWait()}</div><p class="muted">Cuentan los descensos con fecha de quienes tienen ficha pública. Quien administra la guía no compite. Si sales y no quieres, escríbenos a info@packrafting.cat.</p><section class="sect" id="actividad"><h2>Actividad en la guía</h2><p>Los ríos y tramos consultados y los días de uso se cuentan por separado, no como descensos.</p><p><a class="btn" href="/podios/actividad/">Ver el top de actividad en la guía →</a></p></section>`, script: '/js/podios.js?v=3', extra: PODIUM_TABS('podios'),
   }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=3">\n</head>');
+}
+/** /podios/actividad/: el top de uso de la guía, aparte de los descensos (js/actividad.js). */
+export async function activityPage(publicDir, site) {
+  return shellPage(await template(publicDir, 'podios'), site, {
+    path: 'podios/actividad', title: 'Actividad en la guía', desc: 'Clasificación voluntaria del uso de River Guide: ríos y tramos consultados y días de actividad este año.',
+    h1: 'Actividad en la guía', lead: 'Quién más usa la aplicación este año. Las consultas y los días de uso no son descensos ni dan gotas.',
+    body: `<section class="sect" id="actividad"><h2>Los más activos</h2><p>Ríos y tramos distintos consultados y días de uso este año. Participan quienes han activado el conteo y no han elegido ocultarse; nunca se muestra qué han consultado. Quien administra no compite.</p><div id="actividad-top" role="status"><p>Cargando…</p></div></section>`, script: '', extra: PODIUM_TABS('actividad'),
+  }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=3">\n</head>')
+    .replace('<script type="module" src=""></script>', '<script type="module">import { mountActivityTop } from "/js/actividad.js?v=3"; await mountActivityTop(document.querySelector("#actividad-top"));</script>');
 }
 
 /** /wrapped/: el resumen del año de cada compañero, en láminas para compartir (js/wrapped.js). */
@@ -838,6 +849,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'estadisticas', 'index.html'), withPic(statsPage(await template(publicDir, 'estadisticas'), site), pic(6)))) n++;
   if (await writeIfChanged(path.join(publicDir, 'gotas', 'index.html'), await dropsPage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'podios', 'index.html'), await podiumPage(publicDir, site))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'podios', 'actividad', 'index.html'), await activityPage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'wrapped', 'index.html'), await wrappedPage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'participa', 'index.html'), await participatePage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'reto', 'index.html'), await challengePage(publicDir, site))) n++;
