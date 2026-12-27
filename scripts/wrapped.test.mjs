@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { FLAGS, wrapped, placesOf, communityOf, defaultYear, slidesFor, cleanDesign, photosFor, isOwnPhoto, yearsOf, rowsOf } from '../public/js/wrapped-modelo.js';
+import { FLAGS, goalOf, proposed, wrapped, placesOf, communityOf, defaultYear, slidesFor, cleanDesign, photosFor, isOwnPhoto, yearsOf, rowsOf } from '../public/js/wrapped-modelo.js';
 import { score } from '../public/js/wrapped-musica.js';
 import { traerFoto } from '../functions/_lib/laminas.js';
 
@@ -50,6 +50,15 @@ test('medallas y comparativa: con pocos compañeros no se compara, y la titular 
   const w = wrapped(c2, many[1], many, trips, '2026'); assert.ok(w.medals.some((m) => m.id === 'km' && m.place === 1)); assert.ok(w.versus[0].beats > 0.8 && w.versus[0].mine > w.versus[0].mean);
   assert.equal(wrapped(c2, many[0], many, trips, '2026').medals.length, 0);
 });
+test('año anterior, estrenos, el más largo y el reto', () => {
+  const now = new Date(2026, 11, 27), c2 = [...cal, row('2025-06-01', 'Segre', 3, { p: ['leo'], cs: ['España', 'Catalunya'] })], w = wrapped(c2, people[1], people, trips, '2026', now);
+  assert.deepEqual([w.prev.y, w.prev.km], ['2025', 3]);
+  assert.deepEqual(w.firsts.rivers.map((r) => r.name), ['Tay', 'Ésera']); assert.deepEqual(w.firsts.places, ['Escocia']); // Segre y España ya los conocía
+  assert.deepEqual([w.best.row.r, w.best.km, w.best.crew], ['Tay', 20, ['Mar', 'Ana']]);
+  assert.equal(w.next, 2027); assert.deepEqual(goalOf(w), { kind: 'km', value: 50 }); assert.deepEqual(goalOf(w, { kind: 'rivers', value: '12' }), { kind: 'rivers', value: 12 });
+  assert.equal(wrapped(c2, people[1], people, trips, '2025', now).next, 2026); assert.ok(proposed(w).length <= 9);
+  assert.equal(wrapped(cal, people[1], people, trips, '2026', now).firsts.rivers.length, 0); // en la primera temporada todo es estreno: ya lo dice la personalidad
+});
 test('la música sale de los km de cada mes y es de cada persona', () => {
   const w = wrapped(cal, people[1], people, trips, '2026'), a = score(w);
   assert.equal(a.tune.filter((n) => n !== null).length, 3); assert.ok(a.tune[8] > a.tune[9]); assert.deepEqual(a, score(w));
@@ -62,7 +71,7 @@ test('solo se proponen fotos de los álbumes de la guía', () => {
 });
 test('lo guardado no puede cambiar cifras ni traer fotos de fuera', () => {
   const d = cleanDesign({ km: 9999, titles: { portada: 'x'.repeat(41), meses: 'Hola' }, hidden: ['meses', 'nada'], photos: { 'portada-0': { src: 'https://otra.com/a.jpg', x: 0, y: 0, z: 1 } }, persona: 'inventada' });
-  assert.equal(d.km, undefined); assert.deepEqual([d.titles, d.hidden, d.photos, d.persona], [{ meses: 'Hola' }, ['meses'], {}, '']);
+  assert.equal(d.km, undefined); assert.deepEqual([d.titles, d.on, d.photos, d.persona, d.goal], [{ meses: 'Hola' }, { meses: false }, {}, '', null]);
 });
 test('cada país tiene su bandera y el servicio de fotos no abre otras webs', async () => {
   for (const c of Object.values(FLAGS)) assert.ok(existsSync(new URL(`../public/img/banderas/${c}.png`, import.meta.url)), c);

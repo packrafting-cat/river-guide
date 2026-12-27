@@ -55,3 +55,7 @@
 .wr-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
 .wr-names{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.wr-names .btn{min-height:44px}
 @media (min-width:860px){.wr-grid{grid-template-columns:400px 1fr;gap:36px}.wr-stage{position:sticky;top:76px;align-self:start}}
+.wr-picks{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.wr-picks li{display:flex;align-items:center;gap:6px;border:1px solid var(--line,#c9d6dc);border-radius:10px;padding-left:10px;min-width:0}.wr-picks li.now{outline:2px solid currentColor;outline-offset:-1px}
+.wr-picks input{width:20px;height:20px;flex:none}.wr-picks button{flex:1;min-height:44px;padding:6px 6px 6px 4px;border:0;background:none;color:inherit;font:inherit;font-size:.88rem;text-align:left;cursor:pointer;min-width:0}
+.wr-goal{display:grid;grid-template-columns:1fr 1fr;gap:10px}#wr-count{margin:0;font-size:.88rem}

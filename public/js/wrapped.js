@@ -1,7 +1,7 @@
 // /wrapped/: cada compañero ve su año en láminas, cambia fotos, colores y titulares, y las comparte.
 // Las cifras no se editan. Lo que se cambia se guarda en este navegador; las fotos del móvil no se suben a ningún sitio.
 import { getMe, setMe, meIsLinked } from '/js/me.js?v=2';
-import { ALL, SLIDES, PERSONAS, wrapped, rowsOf, yearsOf, defaultYear, slidesFor, titleOf, shareText, photosFor, cleanDesign, bare } from '/js/wrapped-modelo.js';
+import { ALL, GOALS, SLIDES, goalOf, proposed, PERSONAS, wrapped, rowsOf, yearsOf, defaultYear, slidesFor, titleOf, shareText, photosFor, cleanDesign, bare } from '/js/wrapped-modelo.js';
 import { W, H, PALETTES, fmt, setLanguage, draw, loadFonts, loadImage, photoUrl, flagUrl } from '/js/wrapped-lienzo.js';
 import { HOLD, canRecord, makeVideo, seconds } from '/js/wrapped-video.js';
 import { MUSIC, compose } from '/js/wrapped-musica.js';
@@ -11,7 +11,7 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const plain = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const get = (f) => fetch(`/data/${f}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 const params = new URLSearchParams(location.search);
-let cal, people, trips, me = null, w = null, slides = [], at = 0, design = cleanDesign(), files = [], job = 0, timer = 0, note = 0;
+let cal, people, trips, me = null, w = null, slides = [], base = [], at = 0, design = cleanDesign(), files = [], job = 0, timer = 0, note = 0;
 const lang = window.RG_LANG || 'es', prefix = lang === 'es' ? '' : `/${lang}`; let tr = (t) => t;
 const local = new Map(); // fotos del móvil: solo mientras la página está abierta
 
@@ -19,20 +19,21 @@ const key = () => `rg-wrapped-${me.id}-${w.year}`;
 const load = () => { try { return cleanDesign(JSON.parse(localStorage.getItem(key()))); } catch { return cleanDesign(); } };
 const save = () => { try { localStorage.setItem(key(), JSON.stringify(design)); } catch { /* sin almacenamiento */ } };
 const say = (t) => { const m = $('#wr-msg'); if (!m) return; m.textContent = t; clearTimeout(note); if (t) note = setTimeout(() => { m.textContent = ''; }, 6000); };
-const shown = () => slides.filter((s) => !design.hidden.includes(s.id));
+const isOn = (s) => design.on[s.id] ?? base.includes(s.id);
+const shown = () => slides.filter(isOn);
 
 /** Foto de un hueco: la elegida, o la que se propone sin repetir. */
 function slot(id, i) {
   const k = `${id}-${i}`; if (local.has(k)) return local.get(k);
   if (design.photos[k]) return design.photos[k];
-  const rows = id === 'aventuras' ? w.adventures[i].rows : id === 'rios' ? w.top[0].rows : w.rows, list = photosFor(rows), order = id === 'persona' ? 1 : 0;
+  const rows = id === 'aventuras' ? w.adventures[i].rows : id === 'rios' ? w.top[0].rows : id === 'mejor' ? [w.best.row] : w.rows, list = photosFor(rows), order = { persona: 1, reto: 2 }[id] || 0;
   return list.length ? { src: list[Math.min(order, list.length - 1)].src, x: 0.5, y: 0.45, z: 1 } : null;
 }
 async function scene(s) {
   const n = s.photos(w), slots = Array.from({ length: n }, (_, i) => slot(s.id, i));
   const [imgs, flags] = await Promise.all([Promise.all(slots.map((p) => (p ? loadImage(photoUrl(p.src)) : null))),
-    s.id === 'lugares' ? Promise.all(w.places.map(async (p) => [p.name, await loadImage(flagUrl(p.name))])).then(Object.fromEntries) : {}]);
-  return { lost: slots.some((p, i) => p && !imgs[i]), id: s.id, w, palette: design.palette, tint: design.tint, title: design.titles[s.id], persona: design.persona || w.personas[0], imgs, pos: slots.map((p) => p || {}), flags, index: SLIDES.indexOf(s) };
+    ['lugares', 'estrenos'].includes(s.id) ? Promise.all(w.places.map(async (p) => [p.name, await loadImage(flagUrl(p.name))])).then(Object.fromEntries) : {}]);
+  return { lost: slots.some((p, i) => p && !imgs[i]), id: s.id, w, palette: design.palette, tint: design.tint, title: design.titles[s.id], persona: design.persona || w.personas[0], goal: design.goal, imgs, pos: slots.map((p) => p || {}), flags, index: SLIDES.indexOf(s) };
 }
 async function paint(cv, s) { const x = await scene(s); draw(cv, x); return x.lost; }
 async function preview() {
@@ -129,12 +130,14 @@ function editor() {
         <div class="share-row"><a class="sh sh-wa" href="https://wa.me/?text=${e(text)}" target="_blank" rel="noopener">WhatsApp</a><a class="sh sh-tg" href="https://t.me/share/url?url=${e(link())}&text=${e(say1)}" target="_blank" rel="noopener">Telegram</a><a class="sh sh-fb" href="https://www.facebook.com/sharer/sharer.php?u=${e(link())}" target="_blank" rel="noopener">Facebook</a><button type="button" class="sh" id="wr-copy">Copiar texto y enlace</button></div>
         <p class="muted">El enlace enseña tu resumen tal como lo propone la guía. Tus cambios van en las imágenes.</p></section>
       <section class="wr-edit"><h2>Esta lámina: <span id="wr-label"></span></h2><div id="wr-slide"></div></section>
-      <section class="wr-edit"><h2>Todas las láminas</h2><fieldset class="wr-pals"><legend>Colores</legend>${Object.entries(PALETTES).map(([k, p]) => `<label><input type="radio" name="wr-pal" value="${k}"${(design.palette || 'noche') === k ? ' checked' : ''}><span class="wr-sw" style="background:linear-gradient(90deg,${p.bg[0]} 0 34%,${p.a} 34% 67%,${p.b} 67%)"></span>${p.name}</label>`).join('')}</fieldset>
+      <section class="wr-edit"><h2>Elige tus láminas</h2><p class="muted" id="wr-count"></p><ul class="wr-picks" id="wr-picks"></ul></section>
+      <section class="wr-edit"><h2>Diseño</h2><fieldset class="wr-pals"><legend>Colores</legend>${Object.entries(PALETTES).map(([k, p]) => `<label><input type="radio" name="wr-pal" value="${k}"${(design.palette || 'noche') === k ? ' checked' : ''}><span class="wr-sw" style="background:linear-gradient(90deg,${p.bg[0]} 0 34%,${p.a} 34% 67%,${p.b} 67%)"></span>${p.name}</label>`).join('')}</fieldset>
         <label class="wr-check"><input type="checkbox" id="wr-tint"${design.tint ? ' checked' : ''}> Teñir las fotos con el color</label>
         <button type="button" class="btn-link" id="wr-reset">Volver a la propuesta inicial</button></section>
       ${fix()}</div></div>`;
   bindHead();
-  const step = (d) => { at = (at + d + slides.length) % slides.length; slide(); };
+  // Se pasa por las incluidas; las demás se ven al tocarlas en la lista.
+  const step = (d) => { const n = slides.length; let k = at; do k = (k + d + n) % n; while (k !== at && !isOn(slides[k])); at = k; slide(); };
   $('#wr-prev').onclick = () => step(-1); $('#wr-next').onclick = () => step(1);
   let x0 = null; const card = $('.wr-card');
   card.onpointerdown = (ev) => { x0 = ev.clientX; }; card.onpointerup = (ev) => { if (x0 !== null && Math.abs(ev.clientX - x0) > 45) step(ev.clientX < x0 ? 1 : -1); x0 = null; }; card.onpointercancel = () => { x0 = null; };
@@ -146,16 +149,27 @@ function editor() {
   dropVideo(); slide(); prepare();
 }
 const changed = () => { dropVideo(); save(); preview(); prepare(); };
+const goalForm = () => { const g = goalOf(w, design.goal), place = g.kind === 'destino'; return `<div class="wr-goal"><label class="wr-field"><span>Tu reto</span><select id="wr-goal">${Object.entries(GOALS).map(([k, n]) => `<option value="${k}"${k === g.kind ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+    <label class="wr-field"><span>${place ? 'Dónde' : 'Cuántos'}</span><input id="wr-goal-v" ${place ? 'maxlength="40" placeholder="Remar en Nepal"' : 'inputmode="numeric" maxlength="6"'} value="${esc(g.value)}"></label></div>`; };
+/** Todas las láminas disponibles: la casilla la pone o la quita; el nombre la enseña. */
+function picks() {
+  const box2 = $('#wr-picks'); box2.innerHTML = slides.map((s, i) => `<li${i === at ? ' class="now"' : ''}><input type="checkbox" data-k="${i}" aria-label="${esc(s.label)}"${isOn(s) ? ' checked' : ''}><button type="button" data-go="${i}">${esc(s.label)}</button></li>`).join('');
+  $('#wr-count').textContent = `${shown().length} de ${slides.length} incluidas`;
+  box2.querySelectorAll('[data-k]').forEach((c) => { c.onchange = () => { const i = Number(c.dataset.k); design.on[slides[i].id] = c.checked; if (c.checked) at = i; changed(); slide(); box2.querySelector(`[data-k="${i}"]`)?.focus({ preventScroll: true }); }; });
+  box2.querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => { at = Number(b.dataset.go); slide(); $('.wr-stage').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }; });
+}
 function slide() {
-  const s = slides[at], off = design.hidden.includes(s.id), n = s.photos(w), fits = PERSONAS.filter((p) => w.personas.includes(p.id));
-  $('#wr-pos').textContent = `${at + 1} de ${slides.length}`; $('#wr-label').textContent = s.label; $('.wr-card').classList.toggle('off', off);
+  const s = slides[at], off = !isOn(s), n = s.photos(w), fits = PERSONAS.filter((p) => w.personas.includes(p.id));
+  $('#wr-pos').textContent = off ? 'No incluida' : `${shown().indexOf(s) + 1} de ${shown().length}`; picks(); $('#wr-label').textContent = s.label; $('.wr-card').classList.toggle('off', off);
   $('#wr-slide').innerHTML = `<label class="wr-field"><span>Titular de la lámina</span><input id="wr-title" maxlength="40" value="${esc(design.titles[s.id] || '')}" placeholder="${esc(titleOf(s.id, w))}"></label>
     ${s.id === 'persona' && fits.length > 1 ? `<label class="wr-field"><span>Personalidades que encajan con tu año</span><select id="wr-persona">${fits.map((p) => `<option value="${p.id}"${p.id === (design.persona || w.personas[0]) ? ' selected' : ''}>${p.name}</option>`).join('')}</select></label>` : ''}
     ${n ? `<div class="wr-field"><span>${n > 1 ? 'Fotos' : 'Foto'}</span><div class="wr-slots">${Array.from({ length: n }, (_, i) => { const p = slot(s.id, i), src = p && (/^blob:/.test(p.src) ? p.src : `${p.src}=w200-h200-c`); return `<button type="button" data-slot="${i}">${src ? `<img src="${esc(src)}" alt="" referrerpolicy="no-referrer">` : '<i aria-hidden="true">＋</i>'}<span>${esc(n > 1 ? w.adventures[i].name : p ? 'Cambiar' : 'Poner foto')}</span></button>`; }).join('')}</div></div>` : ''}
+    ${s.id === 'reto' ? goalForm() : ''}
     <label class="wr-check"><input type="checkbox" id="wr-on"${off ? '' : ' checked'}> Incluir esta lámina</label>`;
   let wait = 0; $('#wr-title').oninput = (e) => { clearTimeout(wait); const v = e.target.value.trim(); if (v) design.titles[s.id] = v; else delete design.titles[s.id]; wait = setTimeout(changed, 250); };
   const p = $('#wr-persona'); if (p) p.onchange = () => { design.persona = p.value; changed(); };
-  $('#wr-on').onchange = (e) => { design.hidden = e.target.checked ? design.hidden.filter((h) => h !== s.id) : [...design.hidden, s.id]; $('.wr-card').classList.toggle('off', !e.target.checked); changed(); };
+  $('#wr-on').onchange = (e) => { design.on[s.id] = e.target.checked; changed(); slide(); };
+  const gk = $('#wr-goal'), gv = $('#wr-goal-v'); if (gk) { gk.onchange = () => { design.goal = { kind: gk.value, value: '' }; changed(); slide(); }; gv.oninput = () => { clearTimeout(wait); design.goal = { kind: gk.value, value: gv.value.trim() }; wait = setTimeout(changed, 250); }; }
   box.querySelectorAll('[data-slot]').forEach((b) => { b.onclick = () => picker(s, Number(b.dataset.slot)); });
   preview(); buttons();
 }
@@ -165,7 +179,7 @@ const albums = new Map();
 const album = (u) => { if (!albums.has(u)) albums.set(u, fetch(`/api/album?u=${encodeURIComponent(u)}`).then((r) => (r.ok ? r.json() : null)).then((d) => (d?.photos || []).filter((p) => !p.v)).catch(() => [])); return albums.get(u); };
 const day = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString(lang, { day: 'numeric', month: 'short', timeZone: 'UTC' });
 function picker(s, i) {
-  const k = `${s.id}-${i}`, rows = (s.id === 'aventuras' ? w.adventures[i].rows : w.rows).filter((e) => e.f?.length || photosFor([e]).length), before = slot(s.id, i);
+  const k = `${s.id}-${i}`, rows = (s.id === 'aventuras' ? w.adventures[i].rows : s.id === 'mejor' ? [w.best.row] : w.rows).filter((e) => e.f?.length || photosFor([e]).length), before = slot(s.id, i);
   let cur = before ? { ...before } : null;
   const d = document.createElement('dialog'); d.className = 'wr-dlg';
   d.innerHTML = `<header><h2>Elegir foto</h2><button type="button" class="btn" data-x aria-label="Cerrar">×</button></header>
@@ -214,7 +228,7 @@ function open(id, year) {
   w = wrapped(cal, me, people, trips || [], y); at = 0; local.clear();
   history.replaceState(null, '', `?${new URLSearchParams({ quien: me.id, ano: y })}`);
   if (!w) { box.innerHTML = `${head()}<section class="sect"><h2>Aún no hay descensos con fecha a este nombre</h2>${fix()}</section>`; bindHead(); return; }
-  slides = slidesFor(w); design = load(); editor();
+  slides = slidesFor(w); base = proposed(w); design = load(); editor();
 }
 function who() {
   box.innerHTML = `<section class="sect wr-hello"><h2>¿Quién eres?</h2><p>Elige tu nombre y te enseñamos tu año.</p><input type="search" id="wr-q" placeholder="Nombre o apellido…" autocomplete="off" aria-label="Buscar tu nombre"><div class="wr-names" id="wr-names"></div>

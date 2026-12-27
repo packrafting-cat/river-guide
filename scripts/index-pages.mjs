@@ -774,8 +774,8 @@ export async function wrappedPage(publicDir, site) {
   return shellPage(await template(publicDir, 'wrapped'), site, {
     path: 'wrapped', title: 'Tu Wrapped del año', desc: 'Tu año en el río en unas láminas: km, descensos, países, aventuras y compañeros. Ponles tus fotos y compártelas.',
     h1: 'Tu Wrapped del año', lead: 'Tu año en el río, listo para compartir. Cambia las fotos, los colores y los titulares.',
-    body: `<div id="wrapped">${wrappedWait()}</div>`, script: '/js/wrapped.js?v=5',
-  }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/wrapped.css?v=5">\n</head>');
+    body: `<div id="wrapped">${wrappedWait()}</div>`, script: '/js/wrapped.js?v=6',
+  }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/wrapped.css?v=6">\n</head>');
 }
 
 /** /participa/: el sitio de la participación (js/participa.js). Los bloques vacíos se rellenan en el navegador. */

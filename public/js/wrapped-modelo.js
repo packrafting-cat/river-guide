@@ -96,10 +96,28 @@ function versus(cal, person, people, year, mine) {
   if (rest.length < 5) return null;
   return METRICS.map(([id]) => ({ id, mine: mine[id], mean: sum(rest, (t) => t[id]) / rest.length, beats: rest.filter((t) => t[id] < mine[id]).length / rest.length }));
 }
+/** Ríos con los que se compara: su nombre y los km que tiene, redondeados. */
+export const RIVERS = [['el Fluvià entero', 97], ['el Ter entero', 208], ['el Segre entero', 265], ['el Júcar entero', 498], ['el Guadalquivir entero', 657], ['el Sena entero', 777], ['el Duero entero', 897], ['el Ebro entero', 930], ['el Tajo entero', 1007], ['el Rin entero', 1233], ['el Colorado entero', 2330], ['el Danubio entero', 2850], ['el Volga entero', 3530]];
+const parts = (e) => String(e.r || '').split(/\s*\+\s*/).filter(Boolean);
+/** Ríos y países que no salían en ningún descenso anterior suyo. */
+function firsts(rows, before) {
+  const seen = new Set(before.flatMap(parts).map(plain)), was = new Set(before.flatMap(placesOf)), m = new Map();
+  for (const e of rows) for (const r of parts(e)) if (!seen.has(plain(r)) && !m.has(plain(r))) m.set(plain(r), { name: r, places: nearest(e), km: sum(rows.filter((x) => parts(x).some((q) => plain(q) === plain(r))), kmOf) });
+  return { rivers: [...m.values()].sort((a, b) => b.km - a.km), places: placeList(rows).map((p) => p.name).filter((p) => !was.has(p)) };
+}
+/** Retos que se pueden poner para el año que viene. Es un deseo, no un dato: se escribe a mano. */
+export const GOALS = { km: 'Km', days: 'Días en el río', rivers: 'Ríos distintos', destino: 'Un destino' };
+export function goalOf(w, g) {
+  const kind = GOALS[g?.kind] ? g.kind : 'km', value = String(g?.value ?? '').trim().slice(0, 40);
+  if (kind === 'destino') return { kind, value };
+  const from = !w.all ? w[kind] : kind === 'km' ? Math.max(...w.ever.years.map((y) => y.km)) : w[kind] / w.ever.years.length, step = kind === 'km' ? (from >= 500 ? 100 : 25) : 5, n = Number(value.replace(/\D/g, ''));
+  return { kind, value: n > 0 && n < 1e6 ? n : (Math.floor(from / step) + 1) * step };
+}
+
 export const MEDALS = { descents: 'Descensos', km: 'Km remados', rivers: 'Ríos distintos', sections: 'Tramos distintos', countries: 'Países', regions: 'Regiones', expeditions: 'Expediciones' };
 
 /** Todo lo que cuentan las láminas de una persona en un año. null si no remó. */
-export function wrapped(cal, person, people, expeditions, year) {
+export function wrapped(cal, person, people, expeditions, year, now = new Date()) {
   const all = rowsOf(cal, person), rows = inYear(all, year).sort((a, b) => a.d.localeCompare(b.d));
   if (!rows.length) return null;
   const t = totals(rows), months = Array(12).fill(0);
@@ -125,6 +143,11 @@ export function wrapped(cal, person, people, expeditions, year) {
     // Lo de siempre no baja de lo que dice su ficha: allí cuentan también descensos sin día exacto.
     ever: { km: Math.max(ever.km, roster('km')), n: Math.max(ever.n, roster('descents')), days: Math.max(ever.days, roster('days')), rivers: Math.max(ever.rivers, roster('rivers')), places: placeList(all).length, since: [first, person.first].filter(Boolean).sort()[0].slice(0, 4), years: perYear },
   };
+  const before = w.all ? [] : inYear(all, String(year - 1)), top = [...rows].sort((a, b) => kmOf(b) - kmOf(a))[0], thisYear = now.getFullYear();
+  w.prev = before.length ? { y: String(year - 1), ...totals(before) } : null;
+  w.firsts = w.all || w.debut ? { rivers: [], places: [] } : firsts(rows, all.filter((e) => e.d < `${year}-01-01`));
+  w.best = kmOf(top) ? { row: top, km: kmOf(top), places: nearest(top), crew: [...(top.p || []), ...(owner && !top.cm && nOf(top) ? [owner.id] : [])].filter((id, i, l) => id !== person.id && byId.has(id) && l.indexOf(id) === i).map((id) => byId.get(id).name) } : null;
+  w.next = w.all ? thisYear + 1 : Number(year) + 1 >= thisYear ? Number(year) + 1 : 0; // un reto solo tiene sentido hacia delante
   // Las mismas medallas que en /podios/: quien administra la guía no compite.
   w.medals = podiums(cal, expeditions, people, year === ALL ? '' : year).flatMap((p) => p.list.filter((x) => x.id === person.id).map((x) => ({ id: p.id, place: x.place, v: x.v }))).sort((a, b) => a.place - b.place);
   if (w.all) for (const k of ['km', 'n', 'days', 'rivers']) w[k] = w.ever[k];
@@ -138,23 +161,35 @@ export const SLIDES = [
   { id: 'portada', label: 'Portada', photos: () => 1 },
   { id: 'lugares', label: 'Países y regiones', photos: () => 0, when: (w) => w.n >= 2 },
   { id: 'meses', label: 'Mes a mes', photos: () => 0, when: (w) => w.active >= 2 },
+  { id: 'antes', label: 'Frente al año anterior', photos: () => 0, when: (w) => !!w.prev && METRICS.some(([id]) => w[id] > w.prev[id]) },
   { id: 'aventuras', label: 'Aventuras', photos: (w) => w.adventures.length, when: (w) => w.adventures.length >= 2 },
+  { id: 'estrenos', label: 'Estrenos', photos: () => 0, when: (w) => w.firsts.rivers.length > 0 },
+  { id: 'mejor', label: 'El descenso más largo', photos: () => 1, when: (w) => !!w.best && w.n >= 2 },
   { id: 'rios', label: 'Tus ríos', photos: () => 1, when: (w) => w.top.length >= 3 },
   { id: 'equipo', label: 'Compañeros', photos: () => 0, when: (w) => w.crew.length >= 1 },
   // Con medallas o por encima de la media en algo. A quien ha salido poco no se le dice que ha salido poco.
   { id: 'podio', label: 'Podio y comparativa', photos: () => 0, when: (w) => w.medals.length > 0 || !!w.versus?.some((v) => v.mine > v.mean) },
   { id: 'persona', label: 'Personalidad', photos: () => 1 },
+  { id: 'iguala', label: 'Equivale a…', photos: () => 0, when: (w) => w.km >= 42.195 },
   { id: 'siempre', label: 'Desde el principio', photos: () => 0, when: (w) => w.ever.years.length >= 2 },
+  { id: 'reto', label: 'Reto', photos: () => 1, when: (w) => w.next > 0 },
 ];
+/** Fondo de cada lámina en la paleta. */
+export const BACKDROP = { portada: 0, lugares: 1, meses: 2, antes: 4, aventuras: 3, estrenos: 1, mejor: 6, rios: 4, equipo: 5, podio: 6, persona: 7, iguala: 1, siempre: 8, reto: 7 };
 export const slidesFor = (w) => SLIDES.filter((s) => !s.when || s.when(w));
+/** Las que se proponen: nueve como mucho, para que el vídeo no pase de unos 30 segundos. Las demás se añaden con un toque. */
+export function proposed(w, max = 9) {
+  const score = { portada: 99, lugares: 98, aventuras: 97, persona: 96, meses: 95, siempre: 90, podio: w.medals.length ? 80 : 45, estrenos: w.firsts.rivers.length >= 3 || w.firsts.places.length ? 75 : 40, antes: w.prev && w.km > w.prev.km ? 70 : 35, equipo: 60, mejor: 55, rios: 50, reto: 48, iguala: 46 };
+  return slidesFor(w).map((s) => s.id).sort((a, b) => score[b] - score[a]).slice(0, max);
+}
 
 const fmt = (n, d = 0) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('es-ES', { maximumFractionDigits: d });
 /** Titular que se propone en cada lámina. Se puede cambiar; las cifras, no. */
 export function titleOf(id, w) {
-  if (w.all) return { portada: 'Mis años en el río', lugares: w.abroad >= 0.15 ? 'Por los ríos del mundo' : 'Los ríos de casa', meses: 'Mis meses de río', aventuras: 'Mis grandes aventuras', rios: 'Mis ríos de siempre', equipo: 'Con quién he remado', podio: w.medals.length ? 'En el podio de siempre' : 'Mis años y los del grupo', persona: 'Mi personalidad fluvial', siempre: 'Año a año' }[id];
+  if (w.all) return { portada: 'Mis años en el río', lugares: w.abroad >= 0.15 ? 'Por los ríos del mundo' : 'Los ríos de casa', meses: 'Mis meses de río', aventuras: 'Mis grandes aventuras', mejor: 'Mi descenso más largo', iguala: 'Todos estos km son…', reto: `Mi reto para ${w.next}`, rios: 'Mis ríos de siempre', equipo: 'Con quién he remado', podio: w.medals.length ? 'En el podio de siempre' : 'Mis años y los del grupo', persona: 'Mi personalidad fluvial', siempre: 'Año a año' }[id];
   return { portada: w.active >= 9 ? 'Este año no he parado de remar' : `Mi ${w.year} en el río`,
     lugares: w.abroad >= 0.15 ? 'Mi año más viajero' : 'Los ríos de casa', meses: w.active === 12 ? 'No existe la temporada baja' : 'Mi año, mes a mes',
-    aventuras: `Mis aventuras de ${w.year}`, rios: `Mis ríos de ${w.year}`, equipo: 'Con quién he remado', podio: w.medals.length ? `En el podio de ${w.year}` : 'Mi año y el del grupo', persona: 'Mi personalidad fluvial', siempre: 'Y lo que llevamos' }[id];
+    aventuras: `Mis aventuras de ${w.year}`, antes: `${w.year} frente a ${w.prev?.y}`, estrenos: `Mis estrenos de ${w.year}`, mejor: 'Mi descenso más largo', iguala: 'Todos estos km son…', reto: `Mi reto para ${w.next}`, rios: `Mis ríos de ${w.year}`, equipo: 'Con quién he remado', podio: w.medals.length ? `En el podio de ${w.year}` : 'Mi año y el del grupo', persona: 'Mi personalidad fluvial', siempre: 'Y lo que llevamos' }[id];
 }
 export const shareText = (w, num = fmt) => `${w.all ? 'Mis años' : `Mi ${w.year}`} en el río con Packrafting.cat: ${num(w.km)} km y ${num(w.days)} ${w.days === 1 ? 'día' : 'días'} de remo 🛶 ¿Y el tuyo?`;
 
@@ -173,7 +208,8 @@ export function cleanDesign(x) {
   const num = (n, a, b) => typeof n === 'number' && n >= a && n <= b;
   return {
     palette: typeof o.palette === 'string' ? o.palette : '', tint: o.tint === true, music: ['ritmo', 'calma', 'no'].includes(o.music) ? o.music : 'ritmo', persona: PERSONAS.some((p) => p.id === o.persona) ? o.persona : '',
-    titles: map(o.titles, (t) => typeof t === 'string' && t.length <= 40), hidden: Array.isArray(o.hidden) ? o.hidden.filter((h) => SLIDES.some((s) => s.id === h)) : [],
+    titles: map(o.titles, (t) => typeof t === 'string' && t.length <= 40), on: { ...Object.fromEntries((Array.isArray(o.hidden) ? o.hidden : []).filter((h) => SLIDES.some((s) => s.id === h)).map((h) => [h, false])), ...map(o.on, (v) => typeof v === 'boolean') },
+    goal: o.goal && GOALS[o.goal.kind] && ['string', 'number'].includes(typeof o.goal.value) ? { kind: o.goal.kind, value: String(o.goal.value).slice(0, 40) } : null,
     photos: map(o.photos, (p) => p && isOwnPhoto(p.src) && num(p.x, 0, 1) && num(p.y, 0, 1) && num(p.z, 1, 3)),
   };
 }
