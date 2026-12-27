@@ -1,0 +1,38 @@
+// «El Río» (/el-rio/): salidas, fotos del día, tarjetas intercaladas y gotas.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { outings, brief, caption, pickPhotos, cards, weave, shuffle, DROPS } from '../public/js/el-rio-modelo.js';
+
+const lh = (n) => `https://lh3.googleusercontent.com/pw/${n.repeat(24)}`, alb = 'https://photos.app.goo.gl/a';
+const people = [{ id: 'ana', name: 'Ana Pi', owner: 1, descents: 9 }, { id: 'leo', name: 'Leo Roca', descents: 4 }];
+const row = (d, r, x = {}) => ({ d, r, s: 'T1', c: 'España', kp: 5, n: 1, g: 'II', g1: 2, im: lh('a'), p: ['leo'], id: `${r}-1`, ...x });
+const cal = [row('2026-12-20', 'Segre', { f: [alb] }), row('2026-12-20', 'Segre', { kp: 7, po: 2, id: 'Segre-2' }), row('2025-12-26', 'Ésera', { im: lh('b') }), row('2024-05-01', 'Ter', { im: 'https://otra.com/x.jpg' }), row('2023-05-01', 'Ulla', { im: lh('c') }), row('2026-11-01', 'Tay', { v: 1 })];
+
+test('un post por salida, solo con fotos propias', () => {
+  const p = outings(cal, people); assert.deepEqual(p.map((o) => o.d), ['2026-12-20', '2025-12-26', '2023-05-01']);
+  assert.deepEqual([p[0].km, p[0].who, p[0].others, p[0].photos.length, p[0].sections.length], [12, ['ana', 'leo'], 2, 1, 2]);
+  assert.equal(caption(p[0], new Map(people.map((x) => [x.id, x]))), '12 km en el río Segre, con Ana, Leo y 2 más.'); assert.equal(brief('Uno. Dos tres. Cuatro cinco seis.', 14), 'Uno. Dos tres.');
+});
+test('del álbum, solo fotos de ese día: ni vídeos ni otros años', () => {
+  const t = Date.UTC(2026, 11, 20, 12), a = [{ u: lh('d'), t }, { u: lh('e'), t, v: 1 }, { u: lh('f'), t: t - 400 * 864e5 }, { u: lh('g') }];
+  assert.deepEqual(pickPhotos(a, '2026-12-20', [lh('a')]), [lh('a'), lh('d')]);
+  assert.equal(pickPhotos(Array.from({ length: 50 }, (_, i) => ({ u: `${lh('h')}${i}`, t })), '2026-12-20').length, 10);
+});
+const base = (levels, now) => ({ posts: outings(cal, people), cal, index: [{ id: 'Segre-1', r: 'Segre', s: 'T1', t: 'river', g: 'II', g1: 2, k: 5 }, { id: 'x', r: 'Duro', s: 'T9', t: 'river', g: 'V', g1: 5 }], people, events: [{ id: 'E', name: 'Pasado', start: '2026-01-01' }, { id: 'F', name: 'Galicia', start: '2027-02-08', own: true }], blogs: { latest: [] }, trips: [], levels, today: '2026-12-27', now });
+test('caudal: solo lecturas recientes, dentro de rango y hasta grado III', () => {
+  const now = Date.now(), f = (o = {}) => ({ v: 9, t: now - 6e5, on: 'q', l: 'good', ...o }), n = (l) => cards(base(l, now)).caudal.length;
+  assert.equal(n({ 'Segre-1': f(), x: f() }), 1); assert.equal(n({ 'Segre-1': f({ t: now - 7 * 36e5 }) }), 0); assert.equal(n({ 'Segre-1': f({ l: 'high' }) }), 0); assert.equal(n({ 'Segre-1': f({ reference: 1 }) }), 0); assert.equal(n(null), 0);
+});
+test('recuerdos de esta semana y eventos por venir', () => {
+  const c = cards(base(null)); assert.deepEqual(c.recuerdo.map((r) => [r.post.d, r.years]), [['2025-12-26', 1]]); assert.deepEqual(c.evento.map((e) => e.e.id), ['F']);
+  for (const j of c.juego) { assert.equal(j.options.length, 3); assert.ok(j.options.includes(j.answer)); }
+});
+test('se intercala sin repetir y siempre igual en el mismo día', () => {
+  const posts = Array.from({ length: 12 }, (_, i) => ({ kind: 'salida', id: i })), w = weave(posts, { aportar: [{ kind: 'aportar', id: 'a' }], juego: [{ kind: 'juego', id: 'j' }] });
+  assert.deepEqual(w.map((x) => x.kind[0]).join(''), 'sssasssjssssss'); assert.deepEqual(shuffle([1, 2, 3, 4], 'x'), shuffle([1, 2, 3, 4], 'x'));
+});
+test('las gotas que se anuncian son las de /gotas/', () => {
+  const t = readFileSync(new URL('../public/gotas/index.html', import.meta.url), 'utf8').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  for (const [k, n] of [['Aviso de peligro confirmado', DROPS.peligro], ['Rango de caudal con su fuente', DROPS.rango], ['Corrección de una ficha', DROPS.dato], ['GPX o puntos de acceso', DROPS.gpx], ['Descenso, según los datos que lleve hasta', DROPS.descenso]]) assert.ok(t.includes(`${k} ${n}`), k);
+});
