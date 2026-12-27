@@ -1,0 +1,65 @@
+{
+  "source": {
+    "id": "canada-rivers-guidebook",
+    "name": "Canada Rivers Guidebook",
+    "author": "Gwyn Ashcroft y colaboradores",
+    "url": "https://canadariversguidebook.ca/",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es",
+    "note": "Resumen y traducción de Packrafting.cat a partir de Canada Rivers Guidebook, con la misma licencia (CC BY-NC-SA 4.0): sin uso comercial. Los puntos no son de esa guía: cada tramo dice de dónde salen («points»). Sin fotos."
+  },
+  "sections": [
+    {
+      "id": "crg-kipawa", "river": "Kipawa", "section": "Presa de Laniel – río Ottawa", "region": "Quebec", "country": "Canadá",
+      "grade": "III+ (V)", "g0": 3, "g1": 5, "km": 15.5, "time": "3–5 h", "shuttle": "19 km",
+      "start": [47.0417, -79.2697], "end": [47.0494, -79.3868],
+      "from": "Bajo la presa de Laniel, por la izquierda", "to": "Confluencia con el Ottawa, orilla derecha (terreno privado)",
+      "flow": "Hacen falta unos 25 m³/s; más agua, más difícil", "gauge": "https://www.cehq.gouv.qc.ca/suivihydro/graphique.asp?NoStation=042610",
+      "warn": "Portea la Grande Chute y, cerca del final, Hollywood. Pete's Dragon solo se baja con poca agua. Hace falta el pase de día del parque nacional de Opémican.",
+      "url": "https://canadariversguidebook.ca/section/kipawa/", "updated": "2026-11-16",
+      "points": "Embarque: medidor del lago en Laniel (Environment Canada), cerca de la presa. Desembarque: desembocadura (Recursos Naturales de Canadá)."
+    },
+    {
+      "id": "crg-petawawa-town", "river": "Petawawa", "section": "Town section", "region": "Ontario", "country": "Canadá",
+      "grade": "III–IV", "g0": 3, "g1": 4, "km": 3.5, "time": "1 h", "shuttle": "3 km",
+      "start": [45.89905, -77.28953], "end": [45.90673, -77.25802],
+      "from": "Wilson Road, en Petawawa", "to": "Orilla derecha, tras el rápido Golfcourse y antes del Ottawa",
+      "flow": "Bien desde 20 m³/s; mejor con 50", "gauge": "https://wateroffice.ec.gc.ca/report/real_time_e.html?mode=Graph&stn=02KB001&dataType=Real-Time&prm1=47&prm2=-1",
+      "warn": "Posibles rebufos fuertes en Railroad: míralo desde el puente. En Commercial Suicide a veces hay troncos.",
+      "url": "https://canadariversguidebook.ca/section/petawawa/town-section/", "updated": "2026-11-17",
+      "points": "Ayuntamiento de Petawawa (Wilson Ave. y Tall Pine Road)."
+    },
+    {
+      "id": "crg-ottawa-main", "river": "Ottawa", "section": "Rocher Fendu, Main channel", "region": "Ontario", "country": "Canadá",
+      "grade": "III–IV", "g0": 3, "g1": 4, "km": 9, "time": "2 h", "shuttle": "9 km",
+      "start": [45.7512, -76.7957], "end": [45.717, -76.75],
+      "from": "Embarque público de OWL, McCoy Chute Trail", "to": "Black's access, 1298 Grant Settlement Road",
+      "flow": "Con cualquier nivel, si no hay hielo", "gauge": "https://shaggydesigns.com/gauge/ottawa.htm",
+      "warn": "McCoys cambia mucho con el nivel: se inspecciona o portea por la derecha. Coliseum tiene una repisa de roca peligrosa cuando el agua la cubre. En Butcher's Knife, por la izquierda. Inspecciona Anvil Falls.",
+      "url": "https://canadariversguidebook.ca/section/ottawa/rocher-fendu-main-channel/", "updated": "2026-11-17",
+      "points": "Guía de rutas de la Ottawa Valley Tourist Association (2009). El desembarque está redondeado."
+    },
+    {
+      "id": "crg-madawaska-lower", "river": "Madawaska", "section": "Lower: Aumonds Bay – Buck Bay", "region": "Ontario", "country": "Canadá",
+      "grade": "II–III", "g0": 2, "g1": 3, "km": 9.6, "time": "2 h", "shuttle": "7,5 km",
+      "start": [45.268, -77.379], "end": [45.2293, -77.3058],
+      "from": "Aumonds Bay", "to": "Buck Bay; unos 200 m a pie hasta el coche",
+      "flow": "Por debajo de 20 m³/s se toca roca; 100 es un buen caudal", "gauge": "https://wateroffice.ec.gc.ca/report/real_time_e.html?mode=Graph&stn=02KD004&dataType=Real-Time&prm1=47&prm2=-1",
+      "season": "Primavera y principio de verano",
+      "warn": "Mucha agua plana hasta el primer rápido. Pistas de acceso en mal estado, sobre todo en primavera.",
+      "url": "https://canadariversguidebook.ca/section/madawaska/lower/", "updated": "2024-04-28",
+      "points": "Guía de rutas de la Ottawa Valley Tourist Association (2009); el embarque coincide con Recursos Naturales de Canadá."
+    },
+    {
+      "id": "crg-magpie", "river": "Magpie", "section": "Lac Magpie – porteo largo", "region": "Quebec", "country": "Canadá",
+      "grade": "IV (V)", "g0": 4, "g1": 5, "km": 56, "time": "2–4 días", "shuttle": "hidroavión",
+      "start": [50.6858, -64.5808], "end": null,
+      "from": "Final del lago Magpie, en hidroavión desde Sept-Îles o Havre-Saint-Pierre", "to": "Orilla izquierda, tras el porteo largo, unos 5 km antes de la presa",
+      "flow": "Entre 65 y 250 m³/s", "gauge": "https://www.cehq.gouv.qc.ca/suivihydro/graphique.asp?NoStation=073503",
+      "season": "Verano y otoño",
+      "warn": "Río grande y remoto: hay que saber llevar el barco cargado. Porteo de 900 m cerca del final y 250 m de subida para salir. El antiguo desembarque de la presa ya no tiene acceso por carretera.",
+      "url": "https://canadariversguidebook.ca/section/magpie/", "updated": "2026-11-18",
+      "points": "Embarque: medidor de la salida del lago (Environment Canada). El desembarque no está situado: no hemos encontrado sus coordenadas."
+    }
+  ]
+}
