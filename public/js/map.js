@@ -8,7 +8,7 @@ import { chroniclesHtml } from './cronicas.js';
 import { hazardBox, hazardInfo } from './peligros.js?v=1';
 import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge, riverMapNote } from './tramo-info.js?v=24';
 import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=23';
-import { noteText, starButton } from './nota-caudal.js?v=1';
+import { dashItem, dashText, noteText, starButton } from './nota-caudal.js?v=1';
 import { MORE, baseLayer, mainLayers, mapName } from './fondos.js';
 import { DEFAULTS, layersReset, getSettings, setSettings, fmtDist } from './settings.js?v=3';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
@@ -458,6 +458,7 @@ map.on('overlayadd overlayremove', async (e) => {
   }
   const key = e.layer === pointsLayer ? 'puntos' : e.layer === tracksLayer ? 'trazados' : e.layer === returnsLayer ? 'vueltas' : e.layer === flowLayer ? 'caudales' : null;
   if (!key) return;
+  if (key === 'trazados') buildLegend();
   if (key === 'trazados' && e.type === 'overlayadd' && standIn) { await ensureTracksData(); paint(); return; }
   if (key === 'trazados') standIn = false;
   if (e.type === 'overlayadd') layersOn.add(key); else layersOn.delete(key);
@@ -683,14 +684,18 @@ document.addEventListener('rg:rango', () => {
 });
 /** Leyenda: dificultad y, con la capa de caudal activada, también los niveles de agua. */
 function buildLegend() {
-  const flow = map.hasLayer(flowLayer) ? `<span class="legend-flow"><span class="legend-t"><b>Caudal</b>${starButton}${pickHtml()}</span>${[...FLOW_LEVELS.filter((l) => l.id !== 'stale'), WATER].map((l) => `<span title="${l.title}"><i style="background:${l.color}"></i>${l.label}</span>`).join('')}</span>` : '';
+  const flow = map.hasLayer(flowLayer) ? `<span class="legend-flow"><span class="legend-t"><b>Caudal</b>${starButton}${pickHtml()}</span>${[...FLOW_LEVELS.filter((l) => l.id !== 'stale'), WATER].map((l) => `<span title="${l.title}"><i style="background:${l.color}"></i>${l.label}</span>`).join('')}${dashItem}</span>` : '';
+  const tracks = map.hasLayer(tracksLayer);
   $('#legend').innerHTML = flow + '<span class="legend-grades">' + GRADES.map((g) => `<span><i style="background:${g.color}"></i>${g.label}</span>`).join('')
-    + '<span title="Tramo de guía: aún no lo hemos bajado"><i class="nr-ring"></i>No realizado</span>'
-    + '<span class="legend-rm" title="Tramo importado de RiverMap"><i class="rm-dot"></i><img class="rm-ico" src="/img/fuentes/rivermap.png" alt=""> RiverMap</span></span>' + (flow ? `<p class="fn-note" id="nota-caudal-mapa" hidden>${noteText}</p>` : '');
+    + '<span title="Tramo de guía: aún no lo hemos bajado"><i class="nr-ring"></i>No realizado</span>' + (tracks && !flow ? dashItem : '')
+    + '<span class="legend-rm" title="Tramo importado de RiverMap"><i class="rm-dot"></i><img class="rm-ico" src="/img/fuentes/rivermap.png" alt=""> RiverMap</span></span>' + (flow ? `<p class="fn-note" id="nota-caudal-mapa" hidden>${noteText}</p>` : '')
+    + (flow || tracks ? `<p class="fn-note" id="nota-discontinua" hidden>${dashText({ flow, tracks })}</p>` : '');
   $('#lg-rango')?.addEventListener('change', (e) => setMain(e.target.value));
-  $('#legend .fn-star')?.addEventListener('click', (e) => {
-    const n = $('#nota-caudal-mapa'); n.hidden = !n.hidden;
-    e.currentTarget.setAttribute('aria-expanded', String(!n.hidden));
+  // Dos notas, una abierta como mucho: la leyenda tapa el mapa.
+  const notes = [['#legend .fn-star', '#nota-caudal-mapa'], ['#legend .legend-dash', '#nota-discontinua']];
+  for (const [b, n] of notes) $(b)?.addEventListener('click', () => {
+    const open = $(n).hidden;
+    for (const [b2, n2] of notes) if ($(b2)) { $(n2).hidden = !(open && n2 === n); $(b2).setAttribute('aria-expanded', String(!$(n2).hidden)); }
   });
 }
 

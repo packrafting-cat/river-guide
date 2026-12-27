@@ -169,6 +169,11 @@
 main .fn-note { margin-bottom: 24px; } .tramo .disclaimer:has(+ .fn-note) { padding-bottom: 0; }
 .fn-note:focus { outline: 0; } .fn-note:focus-visible { outline: 2px solid var(--accent, #19a7a0); outline-offset: 4px; border-radius: 3px; }
 .legend .legend-t { gap: 1px; } .legend .fn-star { font-size: 15px; }
+.legend .legend-dash { position: relative; display: inline-flex; align-items: center; gap: 5px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.legend .legend-dash::after { content: ''; position: absolute; inset: -7px -4px; } /* más fácil de tocar */
+.legend .legend-dash i { width: 20px; height: 0; border: 0; border-top: 3px dashed #60758a; border-radius: 0; box-shadow: none; }
+.legend .legend-dash b { margin-left: -3px; color: #0b6b66; font-size: 15px; line-height: 1; } [data-theme=dark] .legend .legend-dash b { color: #7fd0c7; }
+.legend #nota-discontinua { font-size: 12px; }
 .legend .fn-note { width: 0; min-width: 100%; box-sizing: border-box; margin: 0; }
 .legend .fn-note span { display: inline; } .legend .fn-note a, .fn-note a { color: inherit; }
 [data-theme=dark] .fn-star { color: #7fd0c7; } [data-theme=dark] .fn-note { color: #b7c4cc; }
