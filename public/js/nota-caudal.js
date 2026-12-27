@@ -10,7 +10,7 @@ export const starButton = `<button type="button" class="fn-star" aria-expanded="
 /** Qué significa el trazo discontinuo del mapa, según las capas que se ven (leyenda; Sergi, 27/12). Cambia de una capa a otra. */
 export const DASH_LABEL = 'Qué significa la línea discontinua';
 export const dashText = ({ flow, tracks }) => [
-  flow && '<span>* Línea discontinua: no podemos valorar el caudal de ese tramo.</span> <span>Gris azulado: el medidor es orientativo, no mide el tramo.</span> <span>Negra: sin datos o con una lectura antigua.</span>',
+  flow && '<span>* Línea discontinua: no podemos decir si ese tramo va bajo, ideal o alto, porque no hay una lectura reciente de un medidor que mida ese mismo tramo.</span> <span>Gris azulado: el medidor más útil está en otro punto del río, donde puede pasar más o menos agua; sirve de orientación.</span> <span>Negra: no hay medidor con datos, o su última lectura tiene más de 6 horas.</span>',
   tracks && `<span>${flow ? 'En los trazados, sigue el cauce del mapa: aún no tenemos el track GPS.' : '* Línea discontinua: sigue el cauce del mapa, aún no tenemos el track GPS.'}</span>`,
 ].filter(Boolean).join(' ');
 export const dashItem = `<button type="button" class="legend-dash" aria-expanded="false" aria-controls="nota-discontinua" aria-label="${DASH_LABEL}" title="${DASH_LABEL}"><i></i><span>Línea discontinua</span><b aria-hidden="true">*</b></button>`;
