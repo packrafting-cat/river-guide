@@ -158,14 +158,14 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
   invite = '';
   // Plegado para no empujar el resto de la página. devices() lo abre si aún hay algo que hacer para no perder la cuenta.
   el.innerHTML = `<div class="ac-head"><div class="ac-who"><button type="button" class="ac-foto" data-photo aria-label="Cambiar la foto"><span class="ac-face" translate="no">${esc(initials(a.name))}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
-    <div><h2>Tu cuenta</h2><p>Has entrado como <b>${esc(a.name)}</b></p><p class="ac-links"><button type="button" class="btn-link" data-photo>Cambiar la foto</button>${a.photo ? '<button type="button" class="btn-link" data-nophoto>Quitar la foto</button>' : ''}</p></div></div>
+    <div><h2>Tu cuenta</h2><p>Has entrado como <b>${esc(a.name)}</b></p><p class="ac-links"><button type="button" class="btn-link" data-photo>Cambiar la foto</button> <button type="button" class="btn-link" data-photo-history>Historial de fotos</button>${a.photo ? '<button type="button" class="btn-link" data-nophoto>Quitar la foto</button>' : ''}</p></div></div>
     <div class="ac-acts">${a.staff ? '' : '<button type="button" class="btn" data-rename>Cambiar el nombre</button>'}<button type="button" class="btn" data-logout>Salir</button></div></div>
     ${unlinked || saved().some((x) => !own.includes(x.id) && !tried().includes(x.id)) ? `<div class="ac-link"><p>En este navegador hay aportaciones enviadas sin cuenta. Únelas solo si son tuyas.</p><button type="button" class="btn primary" data-link>Unirlas a mi cuenta</button></div>` : ''}
     ${a.google ? `<div class="ac-goo"><p><span>Tu cuenta de Packrafting.cat</span><br><b>${esc(a.google.address)}</b></p>${a.google.help ? '<p class="muted">Hemos avisado al equipo: te ayudarán a entrar.</p>' : '<button type="button" class="btn-link" data-google>No puedo entrar en ella</button>'}</div>` : ''}
     ${msg}
     ${a.staff ? '<p class="muted">Tu acceso también es de administración: tus dispositivos se gestionan en <a href="/admin/accesos/">Accesos</a>.</p>' : `<details data-manage><summary>Dispositivos y recuperación</summary><div data-devices></div>
     ${!state.mail ? '' : a.email ? `<h3>Email de recuperación</h3><p><span>${esc(a.email)}</span> <button type="button" class="btn-link" data-nomail>Quitar</button></p>` : '<h3>Email de recuperación</h3><p>Opcional. Si pierdes tus dispositivos, con él podrás volver a entrar. Se guarda cifrado y no te enviaremos nada más.</p><form class="ac-new" data-mail novalidate><label>Email<input name="email" type="email" maxlength="120" autocomplete="email"></label><button class="btn">Guardar</button></form>'}
-    <details><summary>Borrar mi cuenta</summary><p>Se borran tu nombre, tus dispositivos, tus votos y las propuestas de fotos o de perfil sin revisar. Lo demás que has aportado se queda en la guía sin tu nombre. No se puede deshacer.</p><button type="button" class="btn" data-delete>Borrar mi cuenta para siempre</button></details></details>`}`;
+    <details><summary>Borrar mi cuenta</summary><p>Se borran tu nombre, tus fotos privadas, tus dispositivos, tus votos y las propuestas de fotos o de perfil sin revisar. Lo demás que has aportado se queda en la guía sin tu nombre. No se puede deshacer.</p><button type="button" class="btn" data-delete>Borrar mi cuenta para siempre</button></details></details>`}`;
   on('[data-link]', async () => { await call('link', 'POST', { cid: cid(), proposals: saved() }); tried(saved().map((x) => x.id)); await again('Hecho: ya están en tu cuenta.'); });
   const mf = $('[data-mail]');
   if (mf) mf.onsubmit = act(mf.querySelector('button'), async () => {
@@ -187,8 +187,9 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
   });
   const change = async () => { const r = await (await import('./foto-perfil.js')).changePhoto({ ficha: a.ficha }); if (r) await again(r.text, r.ok); };
   el.querySelectorAll('[data-photo]').forEach((b) => { b.onclick = act(b, change); });
+  on('[data-photo-history]', async () => { const r = await (await import('./foto-perfil.js')).photoHistory({ ficha: a.ficha }); if (r) await again(r.text, r.ok); });
   on('[data-nophoto]', async () => {
-    if (!confirm('¿Quitar tu foto de perfil?')) return;
+    if (!confirm('¿Quitar tu foto de perfil? Podrás recuperarla desde el historial.')) return;
     await (await import('./foto-perfil.js')).removePhoto(); await again('Foto quitada.');
   });
   on('[data-rename]', async () => {

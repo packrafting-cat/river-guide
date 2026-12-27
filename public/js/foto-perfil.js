@@ -11,6 +11,66 @@ const send = async (url, method, body, type) => {
   return j;
 };
 export const removePhoto = () => send('/api/auth/foto', 'DELETE');
+async function sharePhoto(photo, ficha) {
+  const result = { photo, text: 'Foto cambiada.', ok: true };
+  if (ficha) {
+    try {
+      await send('/api/community/companion-proposal', 'POST', JSON.stringify({ id: ficha, kind: 'avatar', cuenta: true, permission: true, cid: cid() }), 'application/json');
+      result.text = 'Foto cambiada. En tu ficha pública saldrá cuando el equipo la revise.';
+    } catch (x) { result.text = `Tu foto está guardada, pero no se ha podido enviar para tu ficha pública. ${x.message}`; result.ok = false; }
+  }
+  return result;
+}
+
+/** Historial privado con recuperación de la foto pública si todavía está disponible. */
+export async function photoHistory({ ficha = null } = {}) {
+  const d = document.createElement('dialog');
+  d.className = 'push-dialog fp';
+  d.setAttribute('aria-labelledby', 'fp-history-title');
+  d.innerHTML = '<form method="dialog" class="pd-close"><button aria-label="Cerrar">×</button></form><h2 id="fp-history-title">Historial de fotos de perfil</h2><p class="fp-tip">Tus fotos anteriores son privadas. Puedes recuperarlas o eliminar las que ya no quieras guardar.</p><div data-history style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;max-height:55vh;overflow:auto"></div><p class="pd-msg" role="alert"></p>';
+  document.body.append(d);
+  const list = d.querySelector('[data-history]'), msg = d.querySelector('.pd-msg');
+  let result = null, busy = false;
+  const toggle = (value) => { busy = value; list.querySelectorAll('button').forEach(b => b.disabled = value); };
+  const button = (label, action) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = label; b.onclick = action; return b; };
+  async function load() {
+    try {
+      const { photos } = await send('/api/auth/foto?historial=1', 'GET');
+      list.replaceChildren();
+      if (!photos?.length) { list.textContent = 'Todavía no tienes fotos guardadas.'; return; }
+      for (const p of photos) {
+        const card = document.createElement('div'); card.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;border:1px solid var(--line,#ddd);border-radius:12px';
+        const img = new Image(); img.src = p.url; img.alt = 'Foto de perfil'; img.width = img.height = 96; img.style.cssText = 'object-fit:cover;border-radius:50%'; img.referrerPolicy = 'no-referrer';
+        const label = document.createElement('small'); label.textContent = p.current ? 'Foto actual' : p.public ? 'Foto de tu ficha pública' : new Date(p.date).toLocaleDateString('es-ES');
+        card.append(img, label);
+        if (!p.current) {
+          card.append(button('Recuperar', async () => {
+            if (busy) return;
+            if (!confirm(ficha ? '¿Recuperar esta foto? También se enviará a revisión para tu ficha pública.' : '¿Recuperar esta foto?')) return;
+            toggle(true); msg.textContent = '';
+            try {
+              const { photo } = await send('/api/auth/foto?restaurar=' + encodeURIComponent(p.id), 'POST');
+              result = await sharePhoto(photo, ficha); d.close();
+            } catch (e) { msg.textContent = e.message; toggle(false); }
+          }));
+          if (!p.public) card.append(button('Eliminar', async () => {
+            if (busy || !confirm('¿Eliminar esta foto del historial privado definitivamente?')) return;
+            toggle(true); msg.textContent = '';
+            try { await send('/api/auth/foto?v=' + encodeURIComponent(p.id), 'DELETE'); await load(); }
+            catch (e) { msg.textContent = e.message; } finally { toggle(false); }
+          }));
+        }
+        list.append(card);
+      }
+    } catch (e) { msg.textContent = e.message; }
+  }
+  return new Promise(done => {
+    d.addEventListener('close', () => { d.remove(); done(result); });
+    d.addEventListener('cancel', e => { if (busy) e.preventDefault(); });
+    d.querySelector('.pd-close').addEventListener('submit', e => { if (busy) e.preventDefault(); });
+    d.showModal(); load();
+  });
+}
 
 /** Abre el selector de fotos del dispositivo. → archivo o null */
 const pick = () => new Promise((ok) => {
@@ -89,13 +149,7 @@ function frame(first, ficha) {
     try {
       const jpeg = await new Promise((ok) => { view.toBlob(ok, 'image/jpeg', 0.86); });
       if (!jpeg) throw new Error('No se ha podido preparar la foto. Prueba con otra.');
-      result = { photo: (await send('/api/auth/foto', 'PUT', jpeg, 'image/jpeg')).photo, text: 'Foto cambiada.', ok: true };
-      if (ficha) {
-        try {
-          await send('/api/community/companion-proposal', 'POST', JSON.stringify({ id: ficha, kind: 'avatar', cuenta: true, permission: true, cid: cid() }), 'application/json');
-          result.text = 'Foto cambiada. En tu ficha pública saldrá cuando el equipo la revise.';
-        } catch (x) { result.text = `Tu foto está guardada, pero no se ha podido enviar para tu ficha pública. ${x.message}`; result.ok = false; }
-      }
+      result = await sharePhoto((await send('/api/auth/foto', 'PUT', jpeg, 'image/jpeg')).photo, ficha);
       d.close();
     } catch (x) { msg.textContent = x.message; }
     busy = save.disabled = other.disabled = false; save.textContent = 'Guardar foto';

@@ -81,8 +81,44 @@ test('para la ficha pública hace falta que sea la suya, y la revisa el equipo',
 });
 test('al borrar la cuenta se van la foto y lo que estaba por revisar', async () => {
   const { enter, link, n } = await site(), ana = await enter('ana1'); link('ana1', 'ana');
+  await ana('/api/auth/foto', 'PUT', jpeg(4));
   await ana('/api/auth/foto', 'PUT', jpeg(1)); await ana('/api/community/companion-proposal', 'POST', ask('ana'));
   assert.equal(n('companion_avatars'), 1);
   assert.equal((await ana('/api/auth/account', 'DELETE')).s, 200);
-  assert.deepEqual([n('account_photos'), n('companion_avatars'), n('companion_proposals')], [0, 0, 0]);
+  assert.deepEqual([n('account_photos'), n('account_photo_history'), n('companion_avatars'), n('companion_proposals')], [0, 0, 0, 0]);
+});
+
+test('historial privado: conserva originales, restaura y permite eliminar una versión', async () => {
+  const { enter, anon, n } = await site(), ana = await enter('ana1'), leo = await enter('leo1');
+  const P = '/api/auth/foto', H = P + '?historial=1';
+  const first = (await ana(P, 'PUT', jpeg(1))).j.photo, hash = first.split('=')[1];
+  const second = (await ana(P, 'PUT', jpeg(2))).j.photo;
+  assert.equal((await ana(first)).s, 200);
+  assert.deepEqual((await ana(H)).j.photos.map(x => [x.url,x.current]), [[second,true],[first,false]]);
+  assert.deepEqual([(await leo(first)).s,(await anon(H)).s,(await leo(P+'?restaurar='+hash,'POST')).s],[404,401,404]);
+  assert.equal((await ana(P+'?restaurar='+hash,'POST')).j.photo,first);
+  assert.deepEqual((await ana(first)).b,jpeg(1));
+  assert.equal((await ana(first,'DELETE')).s,409);
+  await ana(P,'DELETE');
+  assert.equal((await ana(H)).j.photos.length,2);
+  assert.equal((await ana(first,'DELETE')).s,200);
+  assert.equal((await ana(first)).s,404);
+  assert.equal(n('account_photo_history'),1);
+});
+test('recupera el avatar de una ficha pública vinculada sin acceder a otras fichas', async () => {
+  const { enter, link, sql } = await site(), ana = await enter('ana1'), mod = await enter('mod','moderator'), leo = await enter('leo1');
+  link('ana1','ana'); link('leo1','leo');
+  const P = '/api/auth/foto';
+  const first = (await ana(P,'PUT',jpeg(1))).j.photo, hash = first.split('=')[1];
+  await ana('/api/community/companion-proposal','POST',ask('ana'));
+  const proposal = sql.prepare("SELECT id FROM companion_proposals WHERE status = 'open'").get();
+  assert.equal((await mod('/api/community/admin/companion/'+proposal.id,'POST',{status:'done'})).s,200);
+  // Simula un cambio hecho antes de existir el histórico.
+  await ana(P,'PUT',jpeg(2));
+  sql.prepare('DELETE FROM account_photo_history WHERE uid = ?').run('ana1');
+  const photos = (await ana(P+'?historial=1')).j.photos;
+  assert.ok(photos.some(x=>x.id===hash && x.public));
+  assert.equal((await leo(P+'?restaurar='+hash,'POST')).s,404);
+  assert.equal((await ana(P+'?restaurar='+hash,'POST')).j.photo,first);
+  assert.deepEqual((await ana(first)).b,jpeg(1));
 });
