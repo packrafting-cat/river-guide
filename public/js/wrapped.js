@@ -95,7 +95,7 @@ async function record() {
 
 // ------------------------------------------------------------- pantalla
 function head() {
-  return `<div class="wr-who"><select id="wr-person" aria-label="De quién">${[...people].sort((a, b) => a.name.localeCompare(b.name, 'es')).map((p) => `<option value="${esc(p.id)}"${p.id === me?.id ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
+  return `<div class="wr-who"><div class="wr-find"><input id="wr-person" role="combobox" aria-label="Buscar compañero" aria-expanded="false" aria-controls="wr-people" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Nombre o apellido…" value="${esc(me?.name)}"><ul id="wr-people" role="listbox" aria-label="Compañeros" hidden></ul></div>
     <select id="wr-year" aria-label="Año">${yearsOf(rowsOf(cal, me)).map((y) => `<option${y === w?.year ? ' selected' : ''}>${y}</option>`).join('')}</select></div>`;
 }
 const fix = () => `<p class="wr-fix">¿Falta un descenso o hay un dato mal? Las cifras salen del registro y aquí no se cambian. <a href="/proponer/?descenso">Añade el descenso</a> o corrígelo en la ficha del tramo: cuando se apruebe, saldrá en tu Wrapped.</p>`;
@@ -176,8 +176,20 @@ function picker(s, i) {
 }
 
 // ------------------------------------------------------------- entrada
+/** Desplegable en el que se puede escribir: filtra por nombre o apellido, sin mirar tildes. */
+function finder(p, ul) {
+  const all = [...people].sort((a, b) => a.name.localeCompare(b.name, 'es')); let on = -1;
+  const mark = (n) => { const o = ul.querySelectorAll('[data-id]'); if (!o.length) { on = -1; p.removeAttribute('aria-activedescendant'); return; } on = (n + o.length) % o.length; o.forEach((x, i) => x.setAttribute('aria-selected', String(i === on))); p.setAttribute('aria-activedescendant', o[on].id); o[on].scrollIntoView({ block: 'nearest' }); };
+  const list = (q) => { const hit = all.filter((x) => plain(q).split(/\s+/).every((t) => plain(x.name).includes(t))); ul.innerHTML = hit.map((x) => `<li role="option" id="wr-o-${esc(x.id)}" data-id="${esc(x.id)}">${esc(x.name)}</li>`).join('') || '<li class="muted">Nadie con ese nombre.</li>'; ul.hidden = false; p.setAttribute('aria-expanded', 'true'); mark(q ? 0 : Math.max(0, hit.findIndex((x) => x.id === me.id))); };
+  const close = () => { ul.hidden = true; p.setAttribute('aria-expanded', 'false'); p.removeAttribute('aria-activedescendant'); p.value = me.name; };
+  const pick = (id) => { if (id === me.id) { p.blur(); close(); } else open(id); };
+  p.onfocus = () => { p.value = ''; list(''); }; p.onclick = () => { if (ul.hidden) { p.value = ''; list(''); } }; p.oninput = () => list(p.value.trim()); p.onblur = close;
+  ul.onpointerdown = (e) => e.preventDefault(); // que tocar la lista no le quite el foco al campo
+  ul.onclick = (e) => { const o = e.target.closest('[data-id]'); if (o) pick(o.dataset.id); };
+  p.onkeydown = (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (ul.hidden) list(''); else mark(on + (e.key === 'ArrowDown' ? 1 : -1)); } else if (e.key === 'Enter') { e.preventDefault(); const o = ul.querySelector('[aria-selected=true]'); if (o && !ul.hidden) pick(o.dataset.id); } else if (e.key === 'Escape') p.blur(); };
+}
 function bindHead() {
-  const p = $('#wr-person'); if (p) p.onchange = () => open(p.value);
+  const p = $('#wr-person'), ul = $('#wr-people'); if (p) finder(p, ul);
   const y = $('#wr-year'); if (y) y.onchange = () => open(me.id, y.value);
 }
 function open(id, year) {
