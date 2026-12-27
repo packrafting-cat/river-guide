@@ -44,7 +44,7 @@ function frame(first, ficha) {
     <div class="fp-view"><canvas width="${SIDE}" height="${SIDE}" tabindex="0" role="img" aria-label="Encuadre de tu foto. Muévela con las flechas y cambia el zoom con + y −."></canvas></div>
     <p class="fp-tip">Arrastra la foto para centrarla</p>
     <label class="fp-zoom"><span>Zoom</span><input type="range" min="1" max="${MAX_ZOOM}" step="0.01" value="1"></label>
-    ${ficha ? '<label class="fp-ficha"><input type="checkbox"><span><b>Usarla también en mi ficha pública</b><small>La verá todo el mundo cuando el equipo la revise.</small></span></label>' : ''}
+    ${ficha ? '<p class="fp-tip">Esta foto también se mostrará en tu ficha pública cuando el equipo la revise.</p>' : ''}
     <p class="pd-msg" role="alert"></p>
     <div class="fp-acts"><button type="button" class="btn primary" data-save>Guardar foto</button><button type="button" class="btn" data-other>Elegir otra</button></div>`;
   document.body.append(d);
@@ -85,13 +85,12 @@ function frame(first, ficha) {
 
   other.onclick = async () => { const f = await pick(); if (f) await use(f); };
   save.onclick = async () => {
-    const box = $('.fp-ficha input');
     busy = save.disabled = other.disabled = true; msg.textContent = ''; save.textContent = 'Guardando…';
     try {
       const jpeg = await new Promise((ok) => { view.toBlob(ok, 'image/jpeg', 0.86); });
       if (!jpeg) throw new Error('No se ha podido preparar la foto. Prueba con otra.');
       result = { photo: (await send('/api/auth/foto', 'PUT', jpeg, 'image/jpeg')).photo, text: 'Foto cambiada.', ok: true };
-      if (box?.checked) {
+      if (ficha) {
         try {
           await send('/api/community/companion-proposal', 'POST', JSON.stringify({ id: ficha, kind: 'avatar', cuenta: true, permission: true, cid: cid() }), 'application/json');
           result.text = 'Foto cambiada. En tu ficha pública saldrá cuando el equipo la revise.';
