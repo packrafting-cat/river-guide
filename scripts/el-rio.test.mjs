@@ -51,6 +51,7 @@ test('caudal: colores del mapa, y un rango solo vale para su medidor', async () 
 test('parada en la orilla y seguir donde se quedó', async () => {
   const { withStops, resume } = await import('../public/js/el-rio-modelo.js'), l = Array.from({ length: 50 }, (_, i) => ({ kind: 'salida', id: `s${i}` })); l.splice(5, 0, { kind: 'juego', id: 'j', answer: 'Lor' });
   for (const d of ['2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31']) { const w = withStops(l, d), p = w.filter((x) => x.kind === 'pausa'); assert.equal(p.length, 2); assert.equal(w[w.indexOf(p[0]) - 1].id, 's14'); assert.notEqual(p[0].what, p[1].what); assert.equal(w.filter((x) => x.id === 'j').length, 1); }
+  assert.equal(new Set(['2026-12-27', '2026-12-28', '2026-12-29'].map((d) => withStops(l, d).find((x) => x.kind === 'pausa').what)).size, 3, 'cada día, otra');
   assert.equal(withStops(l.slice(0, 9), '2026-12-27').length, 9);
   const now = 1e12, s = { id: 's20', i: 21, t: now - 36e5 }; assert.equal(resume(s, l, now), 21); assert.equal(resume({ ...s, t: now - 6e4 }, l, now), -1); assert.equal(resume({ ...s, t: now - 9e8 }, l, now), -1); assert.equal(resume(null, l, now), -1); assert.equal(resume({ ...s, id: 'ya-no' }, l, now), -1);
 });

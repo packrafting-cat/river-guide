@@ -106,7 +106,7 @@ export const answers = (l) => l.reduce((a, x) => a + (x ? 1 : 0), 0);
 /** Parada en la orilla: a las 15 salidas, y otra vez a las 45, una sola propuesta para dejar de deslizar. Cambia cada día. */
 export const STOPS = [15, 45];
 export function withStops(list, today, stops = STOPS) {
-  const games = list.filter((x) => x.kind === 'juego'), game = games.at(-1), what = shuffle(['remar', 'apuntar', ...(game ? ['juego'] : [])], today), out = []; let n = 0, k = 0;
+  const games = list.filter((x) => x.kind === 'juego'), game = games.at(-1), kinds = ['remar', 'juego', 'apuntar'].filter((w) => w !== 'juego' || game), day = Math.floor(Date.parse(today) / 864e5), what = kinds.map((_, i) => kinds[(day + i) % kinds.length]), out = []; let n = 0, k = 0;
   for (const x of list) {
     if (x === game && what.slice(0, stops.length).includes('juego') && list.filter((p) => p.kind === 'salida').length >= stops[what.indexOf('juego')]) continue; // se juega en la parada: no sale dos veces
     out.push(x); if (x.kind === 'salida' && ++n === stops[k]) { const w = what[k]; out.push({ ...(w === 'juego' ? game : { id: `pausa-${w}` }), kind: 'pausa', what: w, n }); k++; }
