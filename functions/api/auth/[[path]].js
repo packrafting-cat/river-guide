@@ -19,6 +19,7 @@
  *   DELETE /api/auth/foto                    quita mi foto
  *   PUT    /api/auth/email                   { email, lang } manda un enlace para confirmar mi email de recuperación (cuenta pública)
  *   DELETE /api/auth/email                   quita mi email
+ *   PUT    /api/auth/avisos                  { companion: true | false, lang } email cuando me apuntan en un descenso
  *   POST   /api/auth/email/confirm           { code } confirma la dirección
  *   POST   /api/auth/recover                 { email, lang } manda un enlace para volver a entrar. Responde igual exista o no
  *   POST   /api/auth/link                    { cid, proposals? } une a mi cuenta lo enviado desde este navegador
@@ -54,6 +55,7 @@ import {
 import { ALGS, RP_NAME, mainOrigin, readClientData, relyingParty, verifyAssertion, verifyRegistration } from '../../_lib/webauthn.js';
 import { cleanCredit } from '../../_lib/credits.js';
 import { accountContents, deleteAccount, linkBrowser, publicAccounts, signupAllowed, signupOpen } from '../../_lib/accounts.js';
+import { mailPref, setMailPref, startMailPref } from '../../_lib/companeros-avisos.js';
 import { EMAIL_TABLES, indexes, mask, normalizeEmail, open as openEmail, seal } from '../../_lib/emails.js';
 import { MAIL_TABLES, mailLang, mailReady, roomFor, sendMail, tryAllowed } from '../../_lib/mail.js';
 import { accountPhoto, dropPhoto, ownPhoto } from '../../_lib/cuenta-foto.js';
@@ -257,6 +259,7 @@ async function email(request, env, db, who, step, body) {
     const all = await indexes(env, await openEmail(env, c.enc, c.user_id));
     if (await db.prepare(`SELECT 1 AS x FROM auth_emails WHERE idx IN (${all.map(() => '?')}) AND user_id <> ?`).bind(...all, c.user_id).first()) return fail('Este email ya está en otra cuenta. Entra en ella con «He perdido mi dispositivo».', 409);
     await db.prepare('INSERT INTO auth_emails (user_id, enc, idx, created) VALUES (?, ?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET enc = excluded.enc, idx = excluded.idx, created = excluded.created').bind(c.user_id, c.enc, c.idx, t).run();
+    await startMailPref(db, c.user_id, body.lang);
     await memberConfirmed(db, env, c.user_id, all, t).catch((e) => console.error('socio:', e?.message));
     return json({ ok: true });
   }
@@ -265,6 +268,7 @@ async function email(request, env, db, who, step, body) {
   if (t - who.verified > FRESH_SECONDS) return fail('Confirma que eres tú para hacer este cambio.', 403, 'verify');
   if (m === 'DELETE' && !step) {
     await db.batch(['auth_emails', 'auth_email_codes'].map((x) => db.prepare(`DELETE FROM ${x} WHERE user_id = ?`).bind(who.id)));
+    await db.prepare('DELETE FROM mail_avisos WHERE uid = ?').bind(who.id).run().catch(() => {}); // sin tabla todavía
     return json({ ok: true });
   }
   if (m !== 'PUT' || step) return fail('no encontrado', 404);
@@ -475,7 +479,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
     const address = saved ? await openEmail(env, saved.enc, who.id).then(mask, () => '•••') : null; // sin su clave, al menos se puede quitar
     return json({
       user: who && who.role !== 'user' ? { id: who.id, name: who.name, role: who.role, via: who.via, devices: count, max: MAX_DEVICES } : null,
-      account: who?.id ? { name: who.name, staff: who.role !== 'user', devices: count, max: MAX_DEVICES, email: address, ficha: await publicFichaOf(db, who.id), photo: await accountPhoto(db, who.id), google: mail ? await googleOf(db, env, who.id) : null } : null, mail, signup: signupOpen(request, env) && !!relyingParty(request, env),
+      account: who?.id ? { name: who.name, staff: who.role !== 'user', devices: count, max: MAX_DEVICES, email: address, mailCompanion: address ? await mailPref(db, who.id) : null, ficha: await publicFichaOf(db, who.id), photo: await accountPhoto(db, who.id), google: mail ? await googleOf(db, env, who.id) : null } : null, mail, signup: signupOpen(request, env) && !!relyingParty(request, env),
       areas: who ? Object.keys(AREAS).filter((a) => canRole(who.role, a)) : [],
       passkeys: !!relyingParty(request, env), site: `${mainOrigin}/admin/`,
     }, 200, renewed ? { 'set-cookie': renewed } : {});
@@ -488,6 +492,12 @@ export async function onRequest({ request, env, params, waitUntil }) {
   if (area === 'link' && m === 'POST') {
     if (!who?.id) return fail('Entra con tu passkey.', 401);
     await linkBrowser(db, who.id, body.cid, body.proposals);
+    return json({ ok: true });
+  }
+  if (area === 'avisos' && m === 'PUT') {
+    if (!who?.id) return fail('Entra con tu passkey.', 401);
+    if (typeof body.companion !== 'boolean') return fail('datos no válidos');
+    await setMailPref(db, who.id, body.companion, body.lang);
     return json({ ok: true });
   }
   if (area === 'email') return email(request, env, db, who, rest[0], body);

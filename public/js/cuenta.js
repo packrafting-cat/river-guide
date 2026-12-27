@@ -36,7 +36,7 @@ export const loadAccount = async () => {
   // Con la sesión abierta en este navegador, el enlace confirma sin pulsar nada. Si no se puede, queda el botón.
   if (confirmCode && state?.account && !state.account.staff) {
     try {
-      await call('email/confirm', 'POST', { code: confirmCode, auto: true });
+      await call('email/confirm', 'POST', { code: confirmCode, auto: true, lang: lang() });
       confirmCode = ''; notice = CONFIRMED; good = true; await me();
     } catch (x) { if (x.code !== 'press' && (x.status === 410 || x.status === 409)) { confirmCode = ''; notice = x.message; } }
   }
@@ -72,10 +72,10 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
   if (show) { show = false; setTimeout(() => el.scrollIntoView({ block: 'center' })); }
 
   if (confirmCode) {
-    el.innerHTML = `<h2>👤 Confirmar tu email</h2><p class="ac-warn"><b>⚠️ Falta un paso:</b> <span>pulsa el botón para confirmar tu email.</span></p><p>Lo usaremos solo para que puedas recuperar tu cuenta.</p><button type="button" class="btn primary" data-confirm>Confirmar mi email</button>${msg}`;
+    el.innerHTML = `<h2>👤 Confirmar tu email</h2><p class="ac-warn"><b>⚠️ Falta un paso:</b> <span>pulsa el botón para confirmar tu email.</span></p><p>Lo usaremos para que puedas recuperar tu cuenta y para avisarte cuando alguien te apunte en un descenso. El aviso se puede quitar en «Mi guía».</p><button type="button" class="btn primary" data-confirm>Confirmar mi email</button>${msg}`;
     on('[data-confirm]', async () => {
       const code = confirmCode;
-      try { await call('email/confirm', 'POST', { code }); } catch (x) { if (x.status !== 410 && x.status !== 409) throw x; confirmCode = ''; return again(x.message); }
+      try { await call('email/confirm', 'POST', { code, lang: lang() }); } catch (x) { if (x.status !== 410 && x.status !== 409) throw x; confirmCode = ''; return again(x.message); }
       confirmCode = '';
       return again(CONFIRMED, true);
     });
@@ -93,7 +93,7 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
     const use = async (fn) => { try { await fn(); } catch (x) { if (x.status !== 410) throw x; member = ''; guest = null; await again(x.message); return false; } return true; };
     if (a) {
       el.innerHTML = `<h2>👤 Tu cuenta de socio</h2><p>Ya tienes una cuenta abierta aquí:</p><p><b>${esc(a.name)}</b></p>
-        <p>Únela a esta invitación y constará que eres socio.</p>${a.staff || a.email || !guest.email ? '' : `<p>Tu email quedará guardado para recuperar la cuenta: <b>${esc(guest.email)}</b></p>`}
+        <p>Únela a esta invitación y constará que eres socio.</p>${a.staff || a.email || !guest.email ? '' : `<p>Tu email quedará guardado para recuperar la cuenta: <b>${esc(guest.email)}</b></p><p>Te avisaremos también ahí cuando alguien te apunte en un descenso. Puedes quitarlo en «Mi guía».</p>`}
         <button type="button" class="btn primary" data-unite>Unir a mi cuenta</button><p><button type="button" class="btn-link" data-logout>No soy yo: salir de esta cuenta</button></p>${msg}`;
       on('[data-unite]', async () => { if (await use(() => call('register/join', 'POST', { invite: member }))) await done('Hecho: tu cuenta ya es de socio.'); });
       on('[data-logout]', async () => { await call('logout', 'POST', {}); await again(); });
@@ -102,7 +102,7 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
     el.innerHTML = `<h2>👤 Tu cuenta de socio</h2><p>Ya está preparada. Acepta y tu dispositivo te pedirá la huella, la cara o el PIN: así entrarás siempre, sin contraseña.</p>
       <form class="ac-new"><label>Nombre o alias<input name="name" maxlength="40" autocomplete="nickname" value="${esc(guest.name)}"></label><button class="btn primary">Aceptar y crear mi cuenta</button></form>
       <p class="muted">Con este nombre saldrás en la guía cuando elijas aparecer.</p>
-      ${guest.email ? '<p class="muted">Guardaremos tu email, cifrado, para que puedas recuperar la cuenta.</p>' : ''}
+      ${guest.email ? '<p class="muted">Guardaremos tu email, cifrado, para que puedas recuperar la cuenta y para avisarte cuando alguien te apunte en un descenso. El aviso se puede quitar en «Mi guía».</p>' : ''}
       <p><a href="/privacidad/">Política de privacidad</a></p>
       <p><button type="button" class="btn" data-login>Ya tengo cuenta: entrar</button></p>${msg}`;
     const f = $('form');
@@ -134,7 +134,7 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
       ${state.mail ? '<details><summary>He perdido mi dispositivo</summary><form class="ac-new" data-recover novalidate><label>Tu email de recuperación<input name="email" type="email" maxlength="120" autocomplete="email"></label><button class="btn">Enviarme un enlace</button></form></details><details><summary>Soy socio y he olvidado mi cuenta @packrafting.cat</summary><form class="ac-new" data-forgot novalidate><label>El email que diste a la asociación<input name="email" type="email" maxlength="120" autocomplete="email"></label><button class="btn">Recordarme mi cuenta</button></form></details>' : ''}
       <details><summary>Cómo funciona y qué guardamos</summary>
         <p>Entras con la huella, la cara o el PIN de tu dispositivo (una passkey). No hay contraseña y tu huella nunca sale del dispositivo.</p>
-        <p>Guardamos tu nombre o alias, la clave pública de cada dispositivo y qué aportaciones son tuyas. ${state.mail ? 'El email es opcional: se guarda cifrado y solo sirve para recuperar la cuenta.' : 'No pedimos email.'} Puedes borrar la cuenta cuando quieras.</p><p><a href="/privacidad/">Política de privacidad</a></p></details>`;
+        <p>Guardamos tu nombre o alias, la clave pública de cada dispositivo y qué aportaciones son tuyas. ${state.mail ? 'El email es opcional: se guarda cifrado y sirve para recuperar la cuenta y avisarte cuando te apunten en un descenso.' : 'No pedimos email.'} Puedes borrar la cuenta cuando quieras.</p><p><a href="/privacidad/">Política de privacidad</a></p></details>`;
     showEmail(el, state.mail);
     const f = $('form');
     f.onsubmit = act(f.querySelector('button'), async () => {
@@ -162,9 +162,10 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
     <div class="ac-acts">${a.staff ? '' : '<button type="button" class="btn" data-rename>Cambiar el nombre</button>'}<button type="button" class="btn" data-logout>Salir</button></div></div>
     ${unlinked || saved().some((x) => !own.includes(x.id) && !tried().includes(x.id)) ? `<div class="ac-link"><p>En este navegador hay aportaciones enviadas sin cuenta. Únelas solo si son tuyas.</p><button type="button" class="btn primary" data-link>Unirlas a mi cuenta</button></div>` : ''}
     ${a.google ? `<div class="ac-goo"><p><span>Tu cuenta de Packrafting.cat</span><br><b>${esc(a.google.address)}</b></p>${a.google.help ? '<p class="muted">Hemos avisado al equipo: te ayudarán a entrar.</p>' : '<button type="button" class="btn-link" data-google>No puedo entrar en ella</button>'}</div>` : ''}
+    ${a.email ? `<label class="ac-aviso"><input type="checkbox" data-crewmail${a.mailCompanion ? ' checked' : ''}> <span>Avísame por email cuando me apunten en un descenso</span></label>` : ''}
     ${msg}
     ${a.staff ? '<p class="muted">Tu acceso también es de administración: tus dispositivos se gestionan en <a href="/admin/accesos/">Accesos</a>.</p>' : `<details data-manage><summary>Dispositivos y recuperación</summary><div data-devices></div>
-    ${!state.mail ? '' : a.email ? `<h3>Email de recuperación</h3><p><span>${esc(a.email)}</span> <button type="button" class="btn-link" data-nomail>Quitar</button></p>` : '<h3>Email de recuperación</h3><p>Opcional. Si pierdes tus dispositivos, con él podrás volver a entrar. Se guarda cifrado y no te enviaremos nada más.</p><form class="ac-new" data-mail novalidate><label>Email<input name="email" type="email" maxlength="120" autocomplete="email"></label><button class="btn">Guardar</button></form>'}
+    ${!state.mail ? '' : a.email ? `<h3>Email de recuperación</h3><p><span>${esc(a.email)}</span> <button type="button" class="btn-link" data-nomail>Quitar</button></p>` : '<h3>Email de recuperación</h3><p>Opcional. Si pierdes tus dispositivos, con él podrás volver a entrar. Se guarda cifrado. También te avisaremos ahí cuando alguien te apunte en un descenso, y puedes quitarlo.</p><form class="ac-new" data-mail novalidate><label>Email<input name="email" type="email" maxlength="120" autocomplete="email"></label><button class="btn">Guardar</button></form>'}
     <details><summary>Borrar mi cuenta</summary><p>Se borran tu nombre, tus fotos privadas, tus dispositivos, tus votos y las propuestas de fotos o de perfil sin revisar. Lo demás que has aportado se queda en la guía sin tu nombre. No se puede deshacer.</p><button type="button" class="btn" data-delete>Borrar mi cuenta para siempre</button></details></details>`}`;
   on('[data-link]', async () => { await call('link', 'POST', { cid: cid(), proposals: saved() }); tried(saved().map((x) => x.id)); await again('Hecho: ya están en tu cuenta.'); });
   const mf = $('[data-mail]');
@@ -172,6 +173,12 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
     await call('email', 'PUT', { email: mf.elements.email.value, lang: lang() });
     say('Te hemos enviado un email: abre el enlace para confirmarlo. Mira también en el correo no deseado.', false);
   });
+  const cm = $('[data-crewmail]');
+  if (cm) cm.onchange = async () => {
+    cm.disabled = true;
+    try { await call('avisos', 'PUT', { companion: cm.checked, lang: lang() }); say(cm.checked ? 'Te avisaremos por email.' : 'Ya no te avisaremos por email. Lo verás en la campana.', false); } catch (x) { cm.checked = !cm.checked; say(x.message); }
+    cm.disabled = false;
+  };
   on('[data-nomail]', async () => {
     if (!confirm('¿Quitar tu email de recuperación?')) return;
     await call('email', 'DELETE'); await again('Email quitado.');

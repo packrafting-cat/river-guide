@@ -24,6 +24,7 @@ import { allowed, deny, whoami } from '../../_lib/auth.js';
 import { browserId } from '../../_lib/accounts.js';
 import { PUSH_KINDS, deviceId, markSeen, mine } from '../../_lib/avisos.js';
 import { buyTick, buyVisit } from '../../_lib/compras-avisos.js';
+import { KIND as CREW, mailPref, newsTick, newsVisit } from '../../_lib/companeros-avisos.js';
 import { sweep } from '../../_lib/limpieza.js';
 import { ensureMensajes, stamp, today } from '../../_lib/mensajes.js';
 import { getImg, hasImg, isImg, saveImg, sweepImgs } from '../../_lib/mensajes-img.js';
@@ -130,7 +131,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
     // El nombre sale del contenido: no cambia nunca.
     return data ? new Response(data, { headers: { 'content-type': 'image/jpeg', 'x-content-type-options': 'nosniff', 'cache-control': cut ? 'public, max-age=31536000, immutable' : 'private, no-store' } }) : json({ error: 'no existe' }, 404);
   }
-  if (due) { const pending = await sendDue(db); if (!pending) { await buyTick(db); await sweep(db).catch((e) => console.error('limpieza:', e?.message)); } return json({ pending }); }
+  if (due) { const pending = await sendDue(db) || await newsTick(db, env, new URL(request.url).origin); if (!pending) { await buyTick(db); await sweep(db).catch((e) => console.error('limpieza:', e?.message)); } return json({ pending }); }
   if (own) {
     if (method !== 'POST') return json({ error: 'no existe' }, 404);
     await schema(db);
@@ -144,7 +145,10 @@ export async function onRequest({ request, env, params, waitUntil }) {
       // La campana pregunta en cada visita: sirve para saber que hoy ha entrado, y para quien activó los push antes de tener cuenta.
       if (uid) await Promise.all([seenDay(db, uid), rewardPush(db, who, endpoint)]).catch((e) => console.error('actividad:', e?.message));
       const read = uid ? (await db.prepare('SELECT mid FROM mensajes_leidos WHERE uid = ? ORDER BY mid DESC LIMIT 300').bind(uid).all()).results.map((r) => r.mid) : [];
-      return json({ account: !!uid, read, items: await mine(db, owners) });
+      const items = await mine(db, owners);
+      // A quien le han apuntado en un descenso y tiene email sin haber elegido, se le ofrece recibirlo también ahí.
+      const offer = !!uid && items.some((x) => x.kind === CREW) && await mailPref(db, uid) === null && !!await db.prepare('SELECT 1 AS x FROM auth_emails WHERE user_id = ?').bind(uid).first().catch(() => null);
+      return json({ account: !!uid, read, items, ...(offer && { offer }) });
     }
     const ids = (Array.isArray(b.ids) ? b.ids : []).slice(0, 180);
     // Solo mensajes que existen: nadie puede llenar la tabla con números inventados. D1 admite 100 valores por consulta.
@@ -156,7 +160,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
   if (open) {
     const now = stamp(), day = now.slice(0, 10);
     // Los push programados y los avisos de compras salen con la primera visita que llega a su hora (y, sin visitas, con mensajes-programados.yml).
-    waitUntil?.(sendDue(db).catch((e) => console.log('push programado:', e.message)).then(() => buyVisit(db)));
+    waitUntil?.(sendDue(db).catch((e) => console.log('push programado:', e.message)).then(() => buyVisit(db)).then(() => newsVisit(db, env, new URL(request.url).origin)));
     const { results } = await db.prepare("SELECT * FROM mensajes WHERE status = 'published' AND starts || 'T' || COALESCE(NULLIF(hour, ''), '00:00') <= ? AND ends >= date(?, '-1 year') ORDER BY starts DESC, hour DESC, id DESC LIMIT 90").bind(now, day).all();
     // Cinco minutos en el navegador: lo pide cada página que se abre.
     return json({ messages: results.map(parse).map((m) => ({ id: m.id, kind: m.kind, title: m.title, body: m.body, url: m.url, cta: m.cta, tr: m.tr, date: m.starts, live: isLive(m, now), pop: m.mode === 'flotante', ...(m.rev && { rev: m.rev }), ...(m.img && { img: { src: `/api/mensajes/imagen/${m.img}`, r: m.crop.r, alt: m.alt } }) })) }, 200, 'public, max-age=300');
