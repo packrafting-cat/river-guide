@@ -19,7 +19,7 @@ import { countRivers, countryList } from '../public/js/places.js';
 import { buildCompanionPages } from './companion-pages.mjs';
 import { toIcs, expeditionEvents, FEED } from '../public/js/calendar-export.js';
 import { stockPhoto } from '../public/js/event-photos.js';
-import { ajustesWait, aventurasWait, companerosWait, descensosWait, editarWait, estadisticasWait, eventosWait, mesWait, mesesWait, miWait, participaWait, podiosWait, proponerWait, retoWait, topWait } from '../public/js/silueta.js';
+import { ajustesWait, wrappedWait, aventurasWait, companerosWait, descensosWait, editarWait, estadisticasWait, eventosWait, mesWait, mesesWait, miWait, participaWait, podiosWait, proponerWait, retoWait, topWait } from '../public/js/silueta.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const norm = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -769,6 +769,15 @@ export async function podiumPage(publicDir, site) {
   }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=3">\n</head>');
 }
 
+/** /wrapped/: el resumen del año de cada compañero, en láminas para compartir (js/wrapped.js). */
+export async function wrappedPage(publicDir, site) {
+  return shellPage(await template(publicDir, 'wrapped'), site, {
+    path: 'wrapped', title: 'Tu Wrapped del año', desc: 'Tu año en el río en unas láminas: km, descensos, países, aventuras y compañeros. Ponles tus fotos y compártelas.',
+    h1: 'Tu Wrapped del año', lead: 'Tu año en el río, listo para compartir. Cambia las fotos, los colores y los titulares.',
+    body: `<div id="wrapped">${wrappedWait()}</div>`, script: '/js/wrapped.js?v=1',
+  }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/wrapped.css?v=1">\n</head>');
+}
+
 /** /participa/: el sitio de la participación (js/participa.js). Los bloques vacíos se rellenan en el navegador. */
 export async function participatePage(publicDir, site) {
   return shellPage(await template(publicDir, 'participa'), site, {
@@ -829,6 +838,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'estadisticas', 'index.html'), withPic(statsPage(await template(publicDir, 'estadisticas'), site), pic(6)))) n++;
   if (await writeIfChanged(path.join(publicDir, 'gotas', 'index.html'), await dropsPage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'podios', 'index.html'), await podiumPage(publicDir, site))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'wrapped', 'index.html'), await wrappedPage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'participa', 'index.html'), await participatePage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'reto', 'index.html'), await challengePage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'privacidad', 'index.html'), await privacyPage(publicDir, site))) n++;
