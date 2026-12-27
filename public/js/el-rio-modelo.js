@@ -102,3 +102,16 @@ export function weave(posts, sets, every = 3) {
   return out;
 }
 export const answers = (l) => l.reduce((a, x) => a + (x ? 1 : 0), 0);
+
+/** Parada en la orilla: a las 15 salidas, y otra vez a las 45, una sola propuesta para dejar de deslizar. Cambia cada día. */
+export const STOPS = [15, 45];
+export function withStops(list, today, stops = STOPS) {
+  const games = list.filter((x) => x.kind === 'juego'), game = games.at(-1), what = shuffle(['remar', 'apuntar', ...(game ? ['juego'] : [])], today), out = []; let n = 0, k = 0;
+  for (const x of list) {
+    if (x === game && what.slice(0, stops.length).includes('juego') && list.filter((p) => p.kind === 'salida').length >= stops[what.indexOf('juego')]) continue; // se juega en la parada: no sale dos veces
+    out.push(x); if (x.kind === 'salida' && ++n === stops[k]) { const w = what[k]; out.push({ ...(w === 'juego' ? game : { id: `pausa-${w}` }), kind: 'pausa', what: w, n }); k++; }
+  }
+  return out;
+}
+/** Dónde se quedó: solo si había bajado un rato, y entre media hora y una semana después. */
+export const resume = (saved, list, now = Date.now()) => { const i = saved && saved.i >= 3 && now - saved.t > 18e5 && now - saved.t < 6048e5 ? list.findIndex((x) => x.id === saved.id && x.kind === 'salida') : -1; return i >= 3 ? i : -1; };

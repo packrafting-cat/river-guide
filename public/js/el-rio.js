@@ -1,5 +1,5 @@
 // /el-rio/: las salidas de todos, una detrás de otra, con caudales, recuerdos, juegos y maneras de aportar por el medio.
-import { outings, brief, caption, photosOf, cards, weave, listOf } from '/js/el-rio-modelo.js';
+import { outings, brief, caption, photosOf, cards, weave, withStops, resume, listOf } from '/js/el-rio-modelo.js';
 import { recent } from '/js/compartir-modelo.js';
 import { MEDALS, bare, isUsable } from '/js/wrapped-modelo.js';
 import { flagUrl } from '/js/wrapped-lienzo.js';
@@ -103,6 +103,7 @@ const DRAW = {
   medalla: ({ what, year, v, first }) => card('medalla', `Podio de ${year}`, `<div class="er-who">${first.slice(0, 2).map((p) => face(p, 'big')).join('')}<h2>${esc(listOf(first.map((p) => p.name)))}</h2></div><p class="er-big">🥇 ${v.toLocaleString('es-ES', { maximumFractionDigits: 0 })}</p><p>${esc(MEDALS[what] || what)}. Aún se puede mover.</p><a class="btn primary" href="/podios/">Ver los podios</a>`),
   aportar: ({ title, text, href, cta, drops, photo }) => card('aportar', `💧 ${esc(drops)} gotas`, `<h2>${esc(title)}</h2><p>${esc(text)}</p><a class="btn primary" href="${esc(href)}">${esc(cta)}</a><p class="er-small">Las gotas llegan al aprobarlo. <a href="/gotas/">Para qué sirven</a></p>`, photo),
   juego: (x) => card('juego', '¿Qué río es?', `<div class="er-opts" data-quiz="${esc(x.id)}">${x.options.map((o) => `<button type="button" class="btn" data-opt="${esc(o)}">${esc(o)}</button>`).join('')}</div><p class="er-res" role="status" data-res></p>`, x.photo),
+  pausa: (x) => card('pausa', 'Parada en la orilla', x.what === 'juego' ? `<h2>${x.n} salidas ya. ¿Una partida?</h2>${DRAW.juego(x).match(/<div class="er-opts"[\s\S]*?<p class="er-res"[^>]*><\/p>/)[0]}` : x.what === 'remar' ? `<h2>Llevas ${x.n} salidas de otros</h2><p>¿Miramos la tuya? Estos son los ríos con buen caudal cerca de ti.</p><a class="btn primary" href="/donde-remar-hoy/">Dónde remar hoy</a>` : `<h2>¿Te falta alguna por apuntar?</h2><p>Ya has visto ${x.n}. La tuya se apunta en un par de minutos, con sus fotos y su gente.</p><a class="btn primary" href="/proponer/?descenso">Apuntar mi salida</a>`, x.what === 'juego' ? x.photo : ''),
   wrapped: () => card('wrapped', 'Se acaba el año', '<h2>Tu 2026 en el río ya está listo</h2><p>Tus km, tu mapa y tu gente, en láminas y en un vídeo con tu propia música.</p><a class="btn primary" href="/wrapped/">Ver mi Wrapped</a>'),
 };
 
@@ -112,7 +113,7 @@ const more = new IntersectionObserver((l) => { if (l[0].isIntersecting) add(); }
 function add() {
   const feed = box.querySelector('#er-feed'), part = list.slice(shown, shown + PAGE), t = document.createElement('template'); shown += part.length;
   t.innerHTML = part.map((x) => (x.kind === 'salida' ? outing(x) : DRAW[x.kind](x))).join(''); const els = [...t.content.children]; feed.append(t.content);
-  for (const el of els) { if (el.dataset.post) roll(el.querySelector('[data-photos]')); if (el.dataset.post || el.dataset.of) near.observe(el); }
+  for (const el of els) { if (el.dataset.post) roll(el.querySelector('[data-photos]')); if (el.dataset.post || el.dataset.of) near.observe(el); if (el.dataset.post && !mine) seen.observe(el); }
   const end = box.querySelector('#er-end'); if (shown < list.length) { more.unobserve(end); more.observe(end); return; }
   more.disconnect(); end.innerHTML = list.length ? '<h2>Ya lo has visto todo</h2><p>¿Salimos al río?</p><p class="er-acts"><a class="btn primary" href="/donde-remar-hoy/">Dónde remar hoy</a><a class="btn" href="/proponer/?descenso">Añadir mi salida</a></p>' : '<h2>Aún no sales en ninguna</h2><p>Apunta tu primera salida y la verás aquí.</p><p class="er-acts"><a class="btn primary" href="/proponer/?descenso">Añadir mi salida</a></p>';
 }
@@ -121,14 +122,24 @@ function invite(today, me) {
   const last = me && names.has(me) ? recent(posts, me, today)[0] : null, ago = last ? Math.round((Date.parse(today) - Date.parse(last.d)) / 864e5) : 0;
   return `<aside class="er-ask"><p><b>${!last ? '¿Has remado últimamente?' : `¿Compartes ${ago === 0 ? 'lo de hoy' : ago === 1 ? 'lo de ayer' : 'tu última salida'}?`}</b> ${last ? `${esc(listOf(last.rivers))}, en una historia, un reel o por WhatsApp.` : 'Prepara una historia, un reel o un mensaje con tus fotos.'}</p><a class="btn primary" href="/compartir/${last ? `?salida=${q(last.id)}` : ''}">Prepararlo</a></aside>`;
 }
+/** Por dónde va, para ofrecer seguir otro día. Solo en este navegador. */
+const LAST = 'rg-rio-visto', was = (() => { try { return JSON.parse(localStorage.getItem(LAST)); } catch { return null; } })();
+const seen = new IntersectionObserver((l) => { for (const e of l) if (e.isIntersecting) { const id = e.target.dataset.post, i = list.findIndex((x) => x.id === id); if (i >= 3) try { localStorage.setItem(LAST, JSON.stringify({ id, i, t: Date.now() })); } catch { /* sin almacenamiento */ } } }, { rootMargin: '-45% 0px -45% 0px' });
+let asked = false;
+function back() {
+  const i = asked ? -1 : resume(was, list); asked = true; if (i < 0) return;
+  const bar = document.createElement('div'); bar.className = 'er-back'; bar.innerHTML = `<p>¿Seguimos? Te quedaste en ${esc(listOf(list[i].rivers))}.</p><button type="button" class="btn primary" data-on>Seguir</button><button type="button" class="btn-link" aria-label="No, empezar por arriba">✕</button>`; document.body.append(bar);
+  const off = () => { bar.remove(); removeEventListener('scroll', far); }, far = () => { if (scrollY > 2500) off(); }; addEventListener('scroll', far, { passive: true });
+  bar.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; off(); if (!('on' in b.dataset)) return; while (shown <= i && shown < list.length) add(); const go = () => box.querySelector(`[data-post="${CSS.escape(list[i].id)}"]`)?.scrollIntoView({ block: 'start' }); go(); setTimeout(go, 700); };
+}
 function start() {
   const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' }), me = getMe(), pin = params.get('salida');
   const when = (o) => (relays.get(o.id)?.[0]?.at || '').slice(0, 10); // relanzada: cuenta el día en que se relanzó
   let p = mine ? posts.filter((o) => o.who.includes(me)) : relays.size ? [...posts].sort((a, b) => (when(b) || b.d).localeCompare(when(a) || a.d)) : posts; const at = p.findIndex((o) => o.id === pin); if (at > 0) p = [p[at], ...p.filter((_, i) => i !== at)];
   lv = levels?.tramos && Math.abs(Date.now() - levels.now) < 3e5 ? levels.tramos : null;
-  list = mine ? p : weave(p, cards({ posts, cal, index: index || [], people, events: events || [], blogs, trips: trips || [], levels: lv, today, me })); shown = 0; more.disconnect(); near.disconnect();
+  list = mine ? p : withStops(weave(p, cards({ posts, cal, index: index || [], people, events: events || [], blogs, trips: trips || [], levels: lv, today, me })), today); seen.disconnect(); shown = 0; more.disconnect(); near.disconnect();
   box.innerHTML = `${me && names.has(me) ? `<div class="er-tabs" role="group" aria-label="Qué ver"><button type="button" class="btn" aria-pressed="${!mine}" data-tab="0">Todo</button><button type="button" class="btn" aria-pressed="${mine}" data-tab="1">Donde salgo yo</button></div>` : ''}${invite(today, me)}<div id="er-feed"></div><div id="er-end" class="er-end"></div>`;
-  box.querySelectorAll('[data-tab]').forEach((b) => { b.onclick = () => { mine = b.dataset.tab === '1'; start(); }; }); add();
+  box.querySelectorAll('[data-tab]').forEach((b) => { b.onclick = () => { mine = b.dataset.tab === '1'; start(); }; }); add(); if (!mine && !pin) back();
 }
 box.addEventListener('click', async (e) => {
   const b = e.target.closest('button'); if (!b) return;
