@@ -4,7 +4,7 @@
  */
 import { OWNER, ownerHtml } from './legal-page.mjs';
 
-export const UPDATED = '26/12/2026';
+export const UPDATED = '27/12/2026';
 const MAIL = `<a href="mailto:${OWNER.mail}">${OWNER.mail}</a>`;
 
 export const SECTIONS = [
@@ -77,7 +77,7 @@ export const SECTIONS = [
     'Mailjet, con servidores en la Unión Europea, envía los emails para confirmar una dirección, recuperar una cuenta, avisar de que una propuesta está aprobada, invitar a un socio o hablarle de su cuenta @packrafting.cat.',
     'Google guarda en Drive las fotos que subes y las cuentas @packrafting.cat.',
     'Los avisos te llegan a través del servicio de tu navegador: Google, Apple, Mozilla o Microsoft.',
-    'Los mapas, el tiempo, el caudal del Ebro, las fotos, los vídeos y la música vienen de otras webs: OpenStreetMap, OpenTopoMap, Esri, Open-Meteo, Windy, SAIH Ebro, Google, Wikiloc, Spotify, YouTube, WordPress, Exposure y Ghost. Al cargarlos ven tu dirección IP. Los reproductores de Spotify, los mapas de Google y los tracks de Wikiloc, que pueden usar cookies, solo se cargan si los pulsas, y el tiempo de Windy solo si lo eliges.',
+    'Los mapas, el tiempo, el caudal del Ebro, las fotos, los vídeos y la música vienen de otras webs: OpenStreetMap, OpenTopoMap, Esri, Open-Meteo, Windy, SAIH Ebro, Google, Wikiloc, Spotify, YouTube, WordPress, Exposure y Ghost. Al cargarlos ven tu dirección IP. El reproductor de Spotify sale en las fichas que tienen canción y puede usar cookies. Los mapas de Google y los tracks de Wikiloc, que también pueden usarlas, solo se cargan si los pulsas, y el tiempo de Windy solo si lo eliges.',
     'Si eliges otro mapa de fondo en el desplegable, lo sirve el organismo de ese país (ICGC, IGN de España y de Francia, swisstopo, basemap.at, BKG o Kartverket), que ve tu dirección IP.',
     'Las rutas validadas se guardan también en una hoja de Google. No incluye emails de cuentas.',
   ]],
