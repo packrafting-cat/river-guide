@@ -23,7 +23,7 @@ export let role = 'socio';
 export const setRole = (r) => { role = r; };
 
 const meOf = (m) => m.people.find((p) => p.me);
-const view = (m) => { const p = meOf(m); return { ...m, mod: false, out: false, me: p ? { ...p } : null }; };
+const view = (m) => { const p = meOf(m); return { ...m, ...(p ? {} : { place: '', map: '', hidden: !!(m.place || m.map) }), mod: false, out: false, me: p ? { ...p } : null }; };
 const bare = ({ id, sid, river, section, region, kind, grade, day, level, status }) => ({ id, sid, river, section, region, kind, grade, day, level, status });
 const fail = (error) => { throw new Error(error); };
 export const demoNext = () => meets.filter((m) => m.day >= today && ['open', 'sure'].includes(m.status)).sort((a, b) => a.day.localeCompare(b.day)).map(bare);

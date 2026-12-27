@@ -39,7 +39,7 @@ function form(m = null) {
     <div class="qd-when">${seg('day', [[today, 'Hoy'], [tomorrow, 'Mañana'], ['other', 'Otro día']], other ? 'other' : d)}<input type="date" name="date" aria-label="Día" min="${today}" max="${plusDays(today, RULES.ahead)}" value="${d}"${other ? '' : ' hidden'}></div>
     <details class="qd-more"${m ? ' open' : ''}><summary>Hora, punto de encuentro y más <small>opcional</small></summary><div>
       <label class="qd-half"><span>Hora</span><input type="time" name="time" value="${esc(m?.time)}"></label>
-      <label><span>Punto de encuentro</span><input name="place" maxlength="${LIMITS.place}" autocomplete="off" placeholder="Solo lo ve quien tiene cuenta" value="${esc(m?.place)}"></label>
+      <label><span>Punto de encuentro</span><input name="place" maxlength="${LIMITS.place}" autocomplete="off" placeholder="Solo lo ve quien se apunta" value="${esc(m?.place)}"></label>
       <label><span>Enlace del mapa</span><input name="map" type="url" inputmode="url" maxlength="${LIMITS.map}" placeholder="https://maps.app.goo.gl/…" value="${esc(m?.map)}"></label>
       <fieldset><legend>¿Quién puede apuntarse?</legend>${seg('who', [['todos', 'Cualquiera con cuenta'], ['socios', 'Solo socios']], m?.who || 'todos')}</fieldset>
       <label class="qd-half"><span>Nivel mínimo</span><select name="level">${GRADES.map((g, i) => `<option value="${i}"${(m?.level || 0) === i ? ' selected' : ''}>${i ? `Grado ${g}` : 'Sin mínimo'}</option>`).join('')}</select></label>
@@ -106,7 +106,7 @@ function actions(m) {
 function details(m) {
   const s = secOf(m.sid), cars = m.cars ? carsOf(m.people) : null;
   return `<dl>
-      <div><dt>Punto de encuentro</dt><dd>${m.place ? own(m.place) : '<span>Por decidir</span>'}${m.map ? ` · <a href="${esc(m.map)}" target="_blank" rel="noopener">Ver en el mapa</a>` : ''}</dd></div>
+      <div><dt>Punto de encuentro</dt><dd>${m.place ? own(m.place) : `<span>${m.hidden ? 'Lo verás al apuntarte' : 'Por decidir'}</span>`}${m.map ? ` · <a href="${esc(m.map)}" target="_blank" rel="noopener">Ver en el mapa</a>` : ''}</dd></div>
       ${m.gear ? `<div><dt>Material obligatorio</dt><dd>${own(m.gear)}</dd></div>` : ''}
       ${m.note ? `<div><dt>Notas</dt><dd class="qd-note">${own(m.note)}</dd></div>` : ''}
       ${cars ? `<div><dt>Coches</dt><dd><b>${cars.cars}</b> <span>${cars.cars === 1 ? 'coche' : 'coches'}</span> · <b>${cars.seats}</b> <span>${cars.seats === 1 ? 'plaza libre' : 'plazas libres'}</span>${cars.riders ? ` · <b>${cars.riders}</b> <span>${cars.riders === 1 ? 'persona busca sitio' : 'personas buscan sitio'}</span>` : ''}</dd></div>` : ''}</dl>
@@ -121,7 +121,7 @@ function card(m) {
       <div><h3><span>${leadOf(m, today)}</span> ${own(m.river)}</h3><p>${own(m.section)}</p>
       <p class="qd-meta"><span translate="no">${esc(longDay(m.day, lang))}</span>${data.me ? ` · ${m.time ? `<b>${esc(m.time)}</b>` : '<span>hora por decidir</span>'}` : ''}</p></div></div>
     <p class="qd-tags"><span class="qd-tag qd-st">${label}</span>${m.level ? `<span class="qd-tag"><span>Nivel mínimo:</span> ${GRADES[m.level]}</span>` : m.grade ? `<span class="qd-tag"><span>Grado</span> ${esc(m.grade)}</span>` : ''}${m.who === 'socios' ? '<span class="qd-tag">Solo socios</span>' : ''}${flow(m)}${data.me && !m.out ? count(m) : ''}</p>
-    ${editing === m.id ? form(m) : `${actions(m)}${data.me && !m.out ? `<details class="qd-det"${m.id === open ? ' open' : ''}><summary>Dónde quedamos y quién va</summary>${details(m)}</details>` : ''}`}</article>`;
+    ${editing === m.id ? form(m) : `${actions(m)}${data.me && !m.out ? `<details class="qd-det"${m.id === open ? ' open' : ''}><summary>Punto de encuentro y quién va</summary>${details(m)}</details>` : ''}`}</article>`;
 }
 /** Después de remar: quien convoca dice quién fue; a los demás, apuntar el descenso. */
 function after(m) {
@@ -147,7 +147,7 @@ function wants() {
 
 // ------------------------------------------------------------------ página
 function door() {
-  if (!data.me) return `<div class="qd-door"><p>Entra para ver dónde se queda, quién va y apuntarte.</p><button type="button" class="btn primary" data-act="login">Entrar o crear cuenta</button></div>`;
+  if (!data.me) return `<div class="qd-door"><p>Entra para ver quién va y apuntarte.</p><button type="button" class="btn primary" data-act="login">Entrar o crear cuenta</button></div>`;
   return data.me.member ? '' : '<p class="qd-small qd-door">Las quedadas las convocan los socios de Packrafting.cat. Tú puedes apuntarte a las que estén abiertas.</p>';
 }
 /** El formulario exprés se conserva al repintar, con lo que ya esté escrito. */

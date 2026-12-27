@@ -27,10 +27,10 @@ const fail = (error, status = 400) => json({ error }, status);
 const LIVE = ['open', 'sure'];
 
 const outside = (m) => ({ id: m.id, sid: m.sid, river: m.river, section: m.section, region: m.region, kind: m.kind, grade: m.grade, day: m.day, level: m.level, status: m.status });
-/** Con cuenta. A quien se ha dejado fuera se le sigue enseñando, pero sin los nombres. */
+/** Con cuenta. El punto de encuentro, solo para quien convoca o se ha apuntado; al resto se le dice si ya lo hay. A quien se ha dejado fuera se le sigue enseñando, pero sin los nombres. */
 function inside(m, people, who, mod) {
-  const mine = m.uid === who.id, me = people.find((p) => p.uid === who.id), go = people.filter((p) => !p.out);
-  return { ...outside(m), time: m.time, place: m.place, map: m.map, note: m.note, who: m.who, gear: m.gear, cars: m.cars, lending: m.lending, confirmed: !!m.confirmed,
+  const mine = m.uid === who.id, me = people.find((p) => p.uid === who.id), go = people.filter((p) => !p.out), joined = mine || !!(me && !me.out);
+  return { ...outside(m), time: m.time, place: joined ? m.place : '', map: joined ? m.map : '', hidden: !joined && !!(m.place || m.map), note: m.note, who: m.who, gear: m.gear, cars: m.cars, lending: m.lending, confirmed: !!m.confirmed,
     lead: go.find((p) => p.uid === m.uid)?.name || '', mine, mod: mod && !mine, out: !!me?.out,
     me: me && !me.out ? { answer: me.answer, car: me.car, seats: me.seats, ride: me.ride, lend: me.lend, need: me.need, came: me.came } : null,
     people: me?.out ? [] : go.map((p) => ({ k: p.k, name: p.name, answer: p.answer, lead: p.uid === m.uid, me: p.uid === who.id, car: p.car, seats: p.seats, ride: p.ride, lend: p.lend, need: p.need, came: p.came })) };

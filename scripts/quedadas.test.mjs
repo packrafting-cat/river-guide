@@ -57,15 +57,22 @@ test('exprés: con el tramo y el día basta, solo para socios, y avisa a todas l
   assert.equal((await go('', 'ana', 'POST', { sid: 'rio-b', day: today })).s, 201);
   assert.equal((await go('', 'ana', 'POST', { sid: 'rio-a', day: today })).s, 429, 'como mucho tres al día');
 });
-test('sin cuenta no salen ni el punto de encuentro ni quién va; con cuenta no salen los ids', async () => {
+test('sin cuenta no sale quién va; el punto de encuentro, solo para quien se apunta; nunca los ids', async () => {
   const { go } = await site();
-  await go('', 'ana', 'POST', { sid: 'rio-a', day: soon, time: '09:30', place: 'Bar del Puente', note: 'Secreto', gear: 'Casco', who: 'todos' });
+  await go('', 'ana', 'POST', { sid: 'rio-a', day: soon, time: '09:30', place: 'Bar del Puente', map: 'https://maps.app.goo.gl/abc', note: 'Secreto', gear: 'Casco', who: 'todos' });
   for (const p of ['', 'proximas']) {
     const t = JSON.stringify((await go(p)).j);
     assert.match(t, /Ésera/); assert.doesNotMatch(t, /Puente|Secreto|ANA|09:30|"ana"|Casco/);
   }
-  const { list: [m] } = (await go('', 'pau')).j;
-  assert.equal(m.place, 'Bar del Puente'); assert.equal(m.people[0].name, 'ANA'); assert.doesNotMatch(JSON.stringify(m), /"ana"|"pau"/);
+  const see = async (id) => (await go('', id)).j.list[0], before = await see('pau');
+  assert.deepEqual([before.place, before.map, before.hidden], ['', '', true]); assert.doesNotMatch(JSON.stringify(before), /Puente|maps\.app/);
+  assert.equal((await see('ana')).place, 'Bar del Puente');
+  await go(`${before.id}/ir`, 'pau', 'POST', { answer: 'maybe', ready: true });
+  const m = await see('pau');
+  assert.equal(m.place, 'Bar del Puente'); assert.equal(m.hidden, false);
+  await go(`${before.id}/ir`, 'pau', 'DELETE'); assert.equal((await see('pau')).place, '');
+  await go(`${before.id}/ir`, 'pau', 'POST', { answer: 'maybe' });
+  await go(`${before.id}/fuera`, 'ana', 'POST', { who: (await see('ana')).people.find((p) => p.name === 'PAU').k }); assert.equal((await see('pau')).place, '', 'fuera'); assert.equal(m.people[0].name, 'ANA'); assert.doesNotMatch(JSON.stringify(m), /"ana"|"pau"/);
 });
 test('apuntarse: socios o todos, lo que pide quien convoca, coches y material', async () => {
   const { env, go, bell } = await site(), at = (id) => go('', id).then((r) => r.j.list[0]);

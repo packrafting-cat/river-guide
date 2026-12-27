@@ -26,7 +26,7 @@ export const SECTIONS = [
     'Una huella de tu dirección IP al enviar algo, para frenar abusos. Se borra automáticamente al cabo de una semana.',
     'Si activas los avisos, la dirección técnica que da tu navegador para enviártelos y qué tramos sigues. Se borra al desactivarlos o cuando deja de funcionar.',
     'Los avisos personales de la campana, como los de un tramo que sigues o una aportación aceptada. Los guardamos tres meses, unidos a tu cuenta si has entrado con ella.',
-    'Quedadas: los días que convocas o a los que te apuntas, y lo que escribas sobre el punto de encuentro, coches y material. El río, el día y el nivel los ve cualquiera; tu nombre y el resto, solo quien tiene cuenta. El punto de encuentro, las notas, los coches y el material se borran 30 días después. En «Tengo ganas de remar» tus fechas y tu zona las ven los socios hasta que pasan.',
+    'Quedadas: los días que convocas o a los que te apuntas, y lo que escribas sobre el punto de encuentro, coches y material. El río, el día y el nivel los ve cualquiera; el punto de encuentro, solo quien se apunta; tu nombre y el resto, quien tiene cuenta. El punto de encuentro, las notas, los coches y el material se borran 30 días después. En «Tengo ganas de remar» tus fechas y tu zona las ven los socios hasta que pasan.',
     'Si dictas una ruta o pides ayuda a la IA, el audio y el texto se procesan en Cloudflare para rellenar el formulario. El audio no se guarda.',
     'Cuántas veces se abre cada ficha y desde qué web o app llegan las visitas (por ejemplo, Instagram o Google), sin guardar quién lo hace, salvo que actives «Contar mi actividad» en tu cuenta, y estadísticas de visitas de Cloudflare sin cookies.',
   ]],
