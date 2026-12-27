@@ -20,7 +20,7 @@ function entryOf(s, x) {
  * fix(id): id de la ficha que queda si se ha unido a otra. owner: titular de la hoja, que va en todas sus filas.
  * → { approx: sin día exacto (no salen en el calendario), rows: lo que suma a cada compañero, added, joined, skipped }
  */
-export function mergeCommunity(entries, list, { sections, fix = (id) => id, owner = null }) {
+export function mergeCommunity(entries, list, { sections, fix = (id) => id, owner = null, albums = {} }) {
   const byId = new Map(sections.map((s) => [s.id, s]));
   const out = { approx: [], rows: [], added: 0, joined: 0, skipped: 0 };
   const crew = (e) => [...(e.p || []), ...(owner && !e.cm && !e.v ? [owner] : [])];
@@ -43,6 +43,8 @@ export function mergeCommunity(entries, list, { sections, fix = (id) => id, owne
     if ([...same, ...out.approx.filter((e) => e.id === s.id)].some((e) => (e.d.startsWith(x.d) || (e.d && x.d.startsWith(e.d))) && crew(e).some((id) => p.includes(id)))) { out.joined++; continue; }
     const y = entryOf(s, x); out.approx.push(y); credit(y, p); out.added++;
   }
+  // Álbumes de estos descensos (scripts/albumes-comunidad.json). Uno que ya trae la hoja no se cambia.
+  for (const [k, f] of Object.entries(albums)) { const [d, id] = k.split('|'), e = Array.isArray(f) && entries.find((y) => !y.v && y.d === d && y.id === fix(id)); if (e && !e.f?.length) e.f = f; }
   out.approx.sort((a, b) => b.d.localeCompare(a.d) || a.id.localeCompare(b.id));
   return out;
 }

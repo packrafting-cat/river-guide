@@ -46,6 +46,7 @@ import { settle, awardsOf, catchUp, balance, badgesOf, sectionReader } from '../
 import { COMMENT_MAX, COMMENT_STATUSES, addComment, commentList, ensureComments, publicComments } from '../../_lib/comentarios.js';
 import { ensureHazards, normalizeHazard, addHazard, insertHazard, publicHazards, hazardList, HAZARD_STATUSES } from '../../_lib/hazards.js';
 import { normalizeDescent, withTexts, resolveFlow, ensureDescents, nameKey } from '../../_lib/descents.js';
+import { descentApproved, descentWithdrawn } from '../../_lib/companeros-avisos.js';
 import { normalizeLists } from '../../_lib/companion-lists.js';
 import { photoId } from '../../_lib/companion-photos.js';
 import { dropAvatar, sweepAvatars } from '../../_lib/companion-avatars.js';
@@ -556,11 +557,12 @@ async function admin(request, env, db, route) {
     const { status, note } = await body(request);
     if (!['open', 'ok', 'rejected'].includes(status)) return json({ error: 'estado no válido' }, 400);
     const id = Number(ds[1]);
-    const row = await db.prepare('SELECT cid,status FROM descents WHERE id=?').bind(id).first();
+    const row = await db.prepare('SELECT * FROM descents WHERE id=?').bind(id).first();
     if (!row) return json({error:'No encontrado'},404);
     if (row.status===status) return json({ok:true});
     const result = await db.prepare('UPDATE descents SET status=?,updated=?,note=? WHERE id=? AND status=?').bind(status,now(),reason(status,note),id,row.status).run();
     if (!result.meta.changes) return json({error:'El estado ha cambiado.'},409);
+    if (status === 'ok') await descentApproved(db, row, await tramo(env, request, row.sid).catch(() => null)); else await descentWithdrawn(db, id);
     return json({ok:true, ...await award(request,env,db,'descent',id,status), notification:status==='ok' ? await notifyCommunityAccepted(db,row.cid,'descent') : null});
   }
   // Un peligro que llega como corrección: sale en la ficha sin esperar a la hoja, igual que si se hubiera enviado como aviso.

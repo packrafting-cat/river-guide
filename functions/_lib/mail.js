@@ -1,6 +1,6 @@
 /**
  * Emails automáticos con Mailjet. Solo los imprescindibles: confirmar una dirección, recuperar una cuenta
- * invitar a un socio, darle la bienvenida a su cuenta de @packrafting.cat (los dos los envía a mano una persona responsable
+ * avisar a alguien de que lo han apuntado en un descenso (_lib/companeros-avisos.js), invitar a un socio, darle la bienvenida a su cuenta de @packrafting.cat (los dos los envía a mano una persona responsable
  * desde /admin/socios/), recordarle cuál es, cuando lo pide, y decirle a quien lo pidió que su propuesta está aprobada.
  * Los envíos a mucha gente no van por aquí: se hacen desde info@packrafting.cat.
  *
@@ -14,7 +14,7 @@ export const CAPS = {
   /** Confirmar direcciones e invitar, juntos, no pueden gastar lo reservado para recuperar cuentas. */
   verifyDay: 100,
   /** Por dirección en 24 horas, cada tipo por su lado: confirmar no puede dejar a nadie sin recuperar su cuenta. */
-  address: { verify: 5, recover: 3, invite: 3, gwelcome: 3, gremind: 3, approved: 5 },
+  address: { verify: 5, recover: 3, invite: 3, gwelcome: 3, gremind: 3, approved: 5, companion: 2 },
   /** Por conexión. */
   ipHour: 10,
 };
@@ -148,7 +148,34 @@ const APPROVED = {
   pl: ['Zatwierdziliśmy Twoją propozycję', 'Cześć, {n}!', 'Cześć!', 'Sprawdziliśmy trasę, którą nam przysłano: {r}. Jest zatwierdzona. Dziękujemy za podzielenie się nią.', 'Sprawdziliśmy zmiany zaproponowane dla: {r}. Są zatwierdzone. Dziękujemy za poświęcony czas.', 'Teraz dodajemy ją do przewodnika. Może pojawić się dopiero za kilka dni.', 'Zobacz mój wkład', 'Piszemy, bo przy wysyłaniu propozycji poproszono nas o powiadomienie. Nie wyślemy więcej e-maili w tej sprawie.'],
 };
 
-export function compose(kind, lang, url, { name = '', google = '', again = false, route = '', edit = false } = {}) {
+/** Un día (o un mes, o un año) escrito en su idioma. */
+export function dayText(d, lang) {
+  if (!d) return '';
+  const o = { timeZone: 'UTC', year: 'numeric', ...(d.length > 4 && { month: 'long' }), ...(d.length > 7 && { day: 'numeric' }) };
+  return new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, o).format(new Date(`${d}${d.length < 5 ? '-01-01' : d.length < 8 ? '-01' : ''}T00:00:00Z`));
+}
+/** Apuntado en un descenso: [asunto, asunto de una ruta nueva, asunto de varios, saludo, frase, «lo ha añadido», botón, si no fuiste, por qué llega, cambio de uso del email]. */
+const COMPANION = {
+  es: ['Te han apuntado en un descenso', 'Te han apuntado en un tramo nuevo', 'Te han apuntado en {n} descensos', 'Hola, {n}:', 'Sales como compañero en The River Guide:', 'Lo ha añadido {w}.', 'Verlo en la guía', '¿No estabas? Escríbenos a info@packrafting.cat y lo corregimos.', 'Te llega porque tienes activado este aviso en tu cuenta. Puedes quitarlo en «Mi guía»:', 'Hasta ahora usábamos tu email solo para recuperar la cuenta. Desde ahora también te avisamos de esto, y puedes quitarlo cuando quieras.'],
+  en: ['You have been added to a descent', 'You have been added to a new section', 'You have been added to {n} descents', 'Hi {n},', 'You are listed as a paddling partner on The River Guide:', 'Added by {w}.', 'See it in the guide', 'Were you not there? Write to info@packrafting.cat and we will fix it.', 'You receive this because this notice is turned on in your account. You can turn it off in “My guide”:', 'Until now we only used your email to recover your account. From now on we also use it for this notice, and you can turn it off at any time.'],
+  ca: ['T’han apuntat en un descens', 'T’han apuntat en un tram nou', 'T’han apuntat en {n} descensos', 'Hola, {n}:', 'Surts com a company a The River Guide:', 'Ho ha afegit {w}.', 'Veure-ho a la guia', 'No hi eres? Escriu-nos a info@packrafting.cat i ho corregim.', 'T’arriba perquè tens activat aquest avís al teu compte. El pots treure a «La meva guia»:', 'Fins ara fèiem servir el teu correu només per recuperar el compte. A partir d’ara també t’avisem d’això, i ho pots treure quan vulguis.'],
+  fr: ['On vous a ajouté à une descente', 'On vous a ajouté à un nouveau tronçon', 'On vous a ajouté à {n} descentes', 'Bonjour {n},', 'Vous figurez parmi les équipiers sur The River Guide :', 'Ajouté par {w}.', 'Voir dans le guide', 'Vous n’y étiez pas ? Écrivez-nous à info@packrafting.cat et nous corrigerons.', 'Vous recevez cet e-mail parce que cet avis est activé dans votre compte. Vous pouvez le désactiver dans « Mon guide » :', 'Jusqu’ici, votre e-mail ne servait qu’à récupérer votre compte. Désormais, il sert aussi à cet avis, que vous pouvez désactiver à tout moment.'],
+  it: ['Ti hanno aggiunto a una discesa', 'Ti hanno aggiunto a un nuovo tratto', 'Ti hanno aggiunto a {n} discese', 'Ciao {n},', 'Compari come compagno di discesa su The River Guide:', 'Aggiunto da {w}.', 'Vedi nella guida', 'Non c’eri? Scrivici a info@packrafting.cat e lo correggiamo.', 'Ricevi questa email perché questo avviso è attivo nel tuo account. Puoi disattivarlo in «La mia guida»:', 'Finora usavamo la tua email solo per recuperare l’account. Da adesso la usiamo anche per questo avviso, che puoi disattivare quando vuoi.'],
+  pl: ['Dodano Cię do spływu', 'Dodano Cię do nowego odcinka', 'Liczba spływów, do których Cię dodano: {n}', 'Cześć, {n}!', 'Widniejesz wśród uczestników w The River Guide:', 'Dodane przez: {w}.', 'Zobacz w przewodniku', 'To pomyłka? Napisz na info@packrafting.cat, a poprawimy.', 'Dostajesz tę wiadomość, bo to powiadomienie jest włączone na Twoim koncie. Możesz je wyłączyć w „Mój przewodnik”:', 'Do tej pory używaliśmy Twojego e-maila tylko do odzyskiwania konta. Od teraz wysyłamy też takie powiadomienia; możesz je wyłączyć w każdej chwili.'],
+};
+const SHOWN = 10; // descensos en un mismo email
+
+export function compose(kind, lang, url, { name = '', google = '', again = false, route = '', edit = false, trips = [], prefs = '', first = false } = {}) {
+  if (kind === 'companion') {
+    const l = mailLang(lang), [one, fresh, many, hello, line, by, button, wrong, foot, change] = COMPANION[l], n = trips.length, hi = hello.replace('{n}', () => name);
+    const subject = n > 1 ? many.replace('{n}', n) : trips[0]?.fresh ? fresh : one, small = 'font-size:14px;color:#52626c';
+    const list = trips.slice(0, SHOWN).map((x) => ({ place: x.place, rest: [dayText(x.day, l), x.who && by.replace('{w}', () => x.who)].filter(Boolean).join('. ') })), more = n > SHOWN ? `+ ${n - SHOWN}` : '';
+    return {
+      Subject: `${subject} · The River Guide`,
+      TextPart: `${hi}\n\n${line}\n\n${list.map((x) => `- ${x.place}${x.rest ? `. ${x.rest}` : ''}`).join('\n')}${more && `\n${more}`}\n\n${button}: ${url}\n\n${wrong}\n\n${first ? `${change}\n\n` : ''}${foot} ${prefs}\n\nPackrafting.cat`,
+      HTMLPart: `<div lang="${l}" style="font:16px/1.5 sans-serif;color:#1d2b33;max-width:520px"><p>${esc(hi)}</p><p>${line}</p>${list.map((x) => `<p><b>${esc(x.place)}</b>${x.rest ? `<br>${esc(x.rest)}` : ''}</p>`).join('')}${more && `<p>${more}</p>`}<p><a href="${esc(url)}" style="display:inline-block;background:#0d5f82;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none">${button}</a></p><p>${wrong}</p>${first ? `<p>${change}</p>` : ''}<p style="${small}">${foot} <a href="${esc(prefs)}">${esc(prefs)}</a></p><p>Packrafting.cat</p></div>`,
+    };
+  }
   if (kind === 'approved') {
     const l = mailLang(lang), [subject, hello, plain, fresh, better, next, button, foot] = APPROVED[l], hi = name ? hello.replace('{n}', () => name) : plain;
     const line = (wrap) => (edit ? better : fresh).replace('{r}', () => wrap(route || 'The River Guide'));

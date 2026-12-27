@@ -53,7 +53,7 @@ export function mountDescentForm(root, { sid = null, value = {}, optional = fals
       <div class="ds-crew" data-crew></div>
       <div class="ds-add"><input id="ds-crew-${n}" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" maxlength="60" placeholder="Busca o escribe un nombre"><button type="button" class="ds-btn" data-addname>Añadir</button></div>
       <div class="ds-sug" data-sug></div>
-      <small>Añádete también a ti. En la guía solo salen con su nombre quienes ya tienen ficha pública de compañero; los demás se cuentan sin nombrarlos.</small></div>
+      <small>Añádete también a ti. En la guía solo salen con su nombre quienes ya tienen ficha pública de compañero; los demás se cuentan sin nombrarlos.</small> <small>Si tienen cuenta en la guía, les avisaremos cuando lo aprobemos.</small></div>
     <fieldset class="ds-flow"><legend>¿Con cuánta agua? (opcional)</legend>
       <div class="ds-hist" data-hist aria-live="polite" hidden></div>
       <div class="ds-row"><label><span>Caudal o nivel, si lo sabes</span><input type="text" inputmode="decimal" data-d="flow" value="${f0.v != null ? esc(nf(f0.on !== 'h' && cfs() ? f0.v * CFS : f0.v)) : ''}"></label>

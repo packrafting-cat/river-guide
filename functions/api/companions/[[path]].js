@@ -24,6 +24,7 @@ import { fetchSource, isProposed, readAvatar, saveAvatar, sweepAvatars } from '.
 import { publicLists } from '../../_lib/companion-lists.js';
 import { allowed, deny } from '../../_lib/auth.js';
 import { clearPublished, publishedHere, publishWithAvatar, settled, withdrawn } from '../../_lib/companion-publish.js';
+import { sheetSynced } from '../../_lib/companeros-avisos.js';
 import { inspectIngestOIDC } from '../../_lib/ingest-oidc.js';
 
 const tripKey = (r) => [r.d, r.r, r.s].map((v) => v || '').join('|'); // la misma que en public/admin/companeros/fotos/albumes.js
@@ -35,7 +36,7 @@ async function ensure(db) {
   await db.prepare('CREATE TABLE IF NOT EXISTS companions_admin (key TEXT PRIMARY KEY, body TEXT, updated TEXT)').run();
 }
 
-export async function onRequest({ request, env, params }) {
+export async function onRequest({ request, env, params, waitUntil }) {
   const db = env.DB;
   // Las ramas de prueba no tienen base de datos: las fotos de perfil, que ya son públicas, se leen de la guía publicada.
   const part = (params.path || [])[0], home = 'kayak-whitewater-river-guide.packrafting.cat';
@@ -58,7 +59,7 @@ export async function onRequest({ request, env, params }) {
     if (data?.probe === true) return json({ ok: true, auth });
     if (!Array.isArray(data?.companions) || !data.companions.length || !Array.isArray(data.rows)) return json({ error: 'Datos incompletos; se conserva la última sincronización' }, 400);
     await ensure(db);
-    const updated = new Date().toISOString();
+    const updated = new Date().toISOString(), before = await db.prepare('SELECT body FROM companions_admin WHERE key = ?').bind('data').first();
     await db.prepare('INSERT INTO companions_admin (key, body, updated) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET body = excluded.body, updated = excluded.updated')
       .bind('data', text, updated).run();
     // Confirmación de lo que quedó guardado en D1 sin devolver nombres, notas ni otros datos privados.
@@ -68,6 +69,9 @@ export async function onRequest({ request, env, params }) {
     // Álbum que la hoja ya tiene: vuelve a mandar la hoja, y cambiarlo allí después no se deshace desde aquí.
     const has = new Set(data.rows.flatMap((r) => (r.albums || []).map((u) => tripKey(r) + ' ' + u)));
     for (const x of (await db.prepare("SELECT key, body FROM companions_admin WHERE key LIKE 'album:%'").all()).results || []) if (has.has(x.key.slice(6) + ' ' + JSON.parse(x.body))) await db.prepare('DELETE FROM companions_admin WHERE key = ? AND body = ?').bind(x.key, x.body).run();
+    // Descensos nuevos de la hoja: se avisa a quien va en ellos y tiene cuenta.
+    const told = sheetSynced(db, before?.body, data);
+    if (waitUntil) waitUntil(told); else await told;
     return json({ ok: true, auth, companions: data.companions.length, rows: data.rows.length, updated: saved.updated });
   }
   // Fichas publicadas al ponerles avatar: las lee la sincronización, que las trata como «Publicar = s».
