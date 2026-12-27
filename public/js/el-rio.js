@@ -4,7 +4,8 @@ import { recent } from '/js/compartir-modelo.js';
 import { MEDALS, bare, isUsable } from '/js/wrapped-modelo.js';
 import { flagUrl } from '/js/wrapped-lienzo.js';
 import { getMe } from '/js/me.js?v=2';
-import { wishlist, toggleGo } from '/js/comunidad.js?v=6';
+import { cid, wishlist, toggleGo } from '/js/comunidad.js?v=6';
+import { gauge, rightNow, thatDay } from '/js/el-rio-caudal.js';
 
 const box = document.querySelector('#el-rio'), PAGE = 8, params = new URLSearchParams(location.search);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -13,11 +14,57 @@ const day = (d, o = {}) => new Date(`${d}T12:00:00Z`).toLocaleDateString('es-ES'
 const size = (u, w) => (/^\//.test(u) ? u : `${bare(u)}=w${w}`), img = (u, alt = '', w = 1080, cls = '') => `<img src="${esc(size(u, w))}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"${cls ? ` class="${cls}"` : ''}>`;
 const store = { get: () => { try { return JSON.parse(localStorage.getItem('rg-juego-rio')) || []; } catch { return []; } }, set: (v) => { try { localStorage.setItem('rg-juego-rio', JSON.stringify(v.slice(-200))); } catch { /* sin almacenamiento */ } } };
 
-const [cal, people0, index, events, blogs, trips, levels, faces] = await Promise.all([...['calendar', 'companeros', 'index', 'eventos', 'blogs', 'expediciones'].map((f) => get(`/data/${f}.json`)), get('/api/flow/levels'), get('/api/companions/public-photos')]);
-let names, posts, list = [], shown = 0, mine = false;
+const [cal, people0, index, events, blogs, trips, levels, faces, rio] = await Promise.all([...['calendar', 'companeros', 'index', 'eventos', 'blogs', 'expediciones'].map((f) => get(`/data/${f}.json`)), get('/api/flow/levels'), get('/api/companions/public-photos'), get('/api/rio')]);
+let names, posts, list = [], shown = 0, mine = false, lv = null;
 const people = (people0 || []).map((p) => { const f = faces?.[p.id]; return { ...p, avatar: f && Object.hasOwn(f, 'avatar') ? f.avatar?.url || null : p.avatar }; });
 const face = (p, cls = '') => (p.avatar && isUsable(p.avatar) ? `<img class="er-face ${cls}" data-l="${esc(p.name.trim()[0].toUpperCase())}" src="${esc(/^\//.test(p.avatar) ? p.avatar : `${bare(p.avatar)}=w120-h120-c`)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="er-face ${cls}" aria-hidden="true">${esc(p.name.trim()[0].toUpperCase())}</span>`);
 const place = (o) => { const f = flagUrl(o.c); return `${f ? `<img class="er-flag" src="${f}" alt="" width="20" height="15">` : ''}${esc([o.rg, o.c].filter(Boolean).filter((x, i, l) => l.indexOf(x) === i).join(', '))}`; };
+
+// ------------------------------------------------------------- paladas, relanzar y compartir
+const ICON = {
+  pala: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="st" d="M8 16 16 8"/><path class="bl" d="M8.6 15.4c1.2 1.6-.2 4.3-2.3 5.5-1.7.9-3.3.4-3.7-.1-.5-.5-1-2-.1-3.7 1.2-2.1 3.9-3.5 5.5-2.3zM15.4 8.6c-1.2-1.6.2-4.3 2.3-5.5 1.7-.9 3.3-.4 3.7.1.5.5 1 2 .1 3.7-1.200 2.100-3.9 3.5-5.5 2.3z"/></svg>',
+  contra: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="st" d="M4 11a8 8 0 0 1 14-4.3M20 13a8 8 0 0 1-14 4.3M18.5 2.5v4.5H14M5.5 21.5V17H10"/></svg>',
+  enviar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="st" d="M21 3 10 14M21 3l-6.5 18L10 14 3 9.5z"/></svg>',
+};
+const mineLiked = () => { try { return new Set(JSON.parse(localStorage.getItem('rg-paladas')) || []); } catch { return new Set(); } }, keepLiked = (s) => { try { localStorage.setItem('rg-paladas', JSON.stringify([...s].slice(-1000))); } catch { /* sin almacenamiento */ } };
+const likes = new Map(Object.entries(rio?.paladas || {})), relays = new Map(); for (const x of rio?.relanzadas || []) { if (!relays.has(x.id)) relays.set(x.id, []); relays.get(x.id).push(x); }
+const post = (what, b) => fetch(`/api/rio/${what}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }).then(async (r) => ({ ok: r.ok, status: r.status, ...(await r.json().catch(() => ({}))) })).catch(() => ({ ok: false, status: 0 }));
+const relayed = (id) => (relays.get(id) || []).some((x) => x.who === getMe());
+const count = (id) => Math.max(likes.get(id) || 0, mineLiked().has(id) ? 1 : 0);
+const react = (o) => { const on = mineLiked().has(o.id), n = count(o.id), r = relayed(o.id), k = (relays.get(o.id) || []).length; return `<div class="er-react"><button type="button" data-like="${esc(o.id)}" aria-pressed="${on}" aria-label="Dar una palada">${ICON.pala}<span>${n || ''}</span></button><button type="button" data-relay="${esc(o.id)}" aria-pressed="${r}" aria-label="Relanzar: vuelve arriba del todo">${ICON.contra}<span>${k || ''}</span></button><button type="button" data-send="${esc(o.id)}" aria-label="Compartir">${ICON.enviar}</button><p role="status"></p></div>`; };
+const say = (id, t) => { const p = box.querySelector(`[data-post="${CSS.escape(id)}"] .er-react p`); if (p) p.innerHTML = t; };
+/** Se ve al momento y, si no se ha podido guardar, vuelve atrás. */
+async function like(id, on) {
+  const s = mineLiked(), was = s.has(id); if (was === on) return; const n = likes.get(id) || 0, set = (v, k) => { const l = mineLiked(); if (v) l.add(id); else l.delete(id); keepLiked(l); likes.set(id, Math.max(0, k)); const b = box.querySelector(`[data-like="${CSS.escape(id)}"]`); b?.setAttribute('aria-pressed', String(v)); if (b) b.querySelector('span').textContent = count(id) || ''; };
+  set(on, n + (on ? 1 : -1)); if (!rio) return; // en las ramas de prueba no hay dónde guardarlas
+  const r = await post('palada', { id, on, cid: cid() }); if (r.ok) set(on, r.n); else { set(was, n); say(id, esc(r.error || 'No se ha podido guardar. Prueba otra vez.')); }
+}
+async function relayIt(id) {
+  if (!rio) { say(id, 'En la versión de prueba no se puede relanzar.'); return; }
+  const on = !relayed(id), r = await post('relanzar', { id, on });
+  if (!r.ok) { say(id, r.code === 'cuenta' ? '<a href="/mi/">Entra con tu cuenta</a> para relanzarla.' : r.code === 'ficha' ? 'Te falta enlazar tu ficha de compañero. <a href="/mi/">Ir a Mi guía</a>' : esc(r.error || 'No se ha podido. Prueba otra vez.')); return; }
+  const me = r.who || getMe(), l = (relays.get(id) || []).filter((x) => x.who !== me); if (on) l.unshift({ id, who: me, at: new Date().toISOString() }); relays.set(id, l);
+  const b = box.querySelector(`[data-relay="${CSS.escape(id)}"]`); b.setAttribute('aria-pressed', String(on)); b.querySelector('span').textContent = l.length || ''; say(id, on ? 'Relanzada. Saldrá arriba del todo.' : 'Ya no la relanzas.');
+}
+function send(id) {
+  const o = posts.find((p) => p.id === id), url = `${location.origin}/el-rio/?${new URLSearchParams({ salida: id })}`, t = caption(o, names), d = document.createElement('dialog'), nets = [['WhatsApp', `https://wa.me/?text=${q(`${t} ${url}`)}`], ['Telegram', `https://t.me/share/url?url=${q(url)}&text=${q(t)}`], ['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${q(url)}`], ['X', `https://x.com/intent/post?text=${q(t)}&url=${q(url)}`]]; d.className = 'er-send'; d.setAttribute('aria-label', 'Compartir la salida');
+  d.innerHTML = `<h2>Compartir ${esc(listOf(o.rivers))}</h2><p>Con fotos y datos</p><div class="er-nets"><a class="btn primary" href="/compartir/?salida=${q(id)}&formato=story">Historia</a><a class="btn primary" href="/compartir/?salida=${q(id)}&formato=reel">Reel</a><a class="btn primary" href="/compartir/?salida=${q(id)}&formato=post">Post</a><a class="btn primary" href="/compartir/?salida=${q(id)}&formato=whatsapp">WhatsApp</a></div><p>Solo el enlace</p><div class="er-nets">${nets.map(([n, h]) => `<a class="btn" href="${esc(h)}" target="_blank" rel="noopener">${n}</a>`).join('')}<button type="button" class="btn" data-copy>Copiar</button>${navigator.share ? '<button type="button" class="btn" data-more>Otra app</button>' : ''}</div><button type="button" class="btn-link" data-x>Cerrar</button>`;
+  document.body.append(d); d.onclose = () => d.remove(); d.onclick = (e) => { if (e.target === d || e.target.closest('[data-x]')) d.close(); };
+  d.querySelector('[data-copy]').onclick = async (e) => { const b = e.target; b.textContent = await navigator.clipboard.writeText(url).then(() => 'Copiado', () => 'No se ha podido'); }; const m = d.querySelector('[data-more]'); if (m) m.onclick = () => navigator.share({ text: t, url }).then(() => d.close(), () => {}); d.showModal();
+}
+/** Doble toque en una foto: palada. Nunca la quita, para no perderla sin querer. */
+let tap = { t: 0 };
+box.addEventListener('click', (e) => {
+  const slot = e.target.closest('.er-post .er-photos'); if (!slot || e.target.closest('button,a')) return;
+  const now = performance.now(), twice = now - tap.t < 320 && tap.slot === slot && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 40; tap = twice ? { t: 0 } : { t: now, slot, x: e.clientX, y: e.clientY }; if (!twice) return;
+  const id = slot.closest('.er-post').dataset.post, pop = document.createElement('span'); pop.className = 'er-pop'; pop.innerHTML = ICON.pala; slot.append(pop); setTimeout(() => pop.remove(), 900); like(id, true);
+});
+/** Caudal de aquel día y de ahora, del primer tramo de la salida que lo tenga. */
+async function flows(el, o) {
+  const slot = el.querySelector('[data-flow]'); if (!slot) return; const now = o.sections.map((s) => rightNow(lv?.[s.id])).find(Boolean); let then = null;
+  for (const s of o.sections.slice(0, 3)) { const [r, f] = await Promise.all([get(`/api/flow/day?t=${q(s.id)}&d=${o.d}`), get(`/data/sections/${q(s.id)}.json`)]); then = thatDay(r?.readings, f?.flow); if (then) break; }
+  slot.innerHTML = `${then ? gauge(then, 'Aquel día') : ''}${now ? gauge(now, 'Ahora') : ''}`; slot.hidden = !slot.innerHTML;
+}
 
 // ------------------------------------------------------------- salidas
 function slides(photos, o, tramo) {
@@ -26,12 +73,13 @@ function slides(photos, o, tramo) {
 }
 function outing(o) {
   const crew = o.who.map((id) => names.get(id)), first = o.sections[0], saved = first && wishlist().has(first.id);
-  return `<article class="er-post" data-post="${esc(o.id)}"><header><div class="er-faces">${[...crew].sort((a, b) => !!b.avatar - !!a.avatar).slice(0, 3).map((p) => face(p)).join('')}</div><div><h2>${esc(listOf(o.rivers))}</h2><p>${place(o)} · <time datetime="${o.d}">${day(o.d)}</time></p></div></header>
-    <div class="er-photos" data-photos>${o.albums.length ? '<div class="er-roll wait"></div>' : slides(o.photos, o, true)}</div>
+  return `<article class="er-post" data-post="${esc(o.id)}">${relays.get(o.id)?.length ? `<p class="er-relay">${ICON.contra} ${esc(listOf([...new Set(relays.get(o.id).map((x) => names.get(x.who)?.name).filter(Boolean))].slice(0, 3)))} la relanza</p>` : ''}<header><div class="er-faces">${[...crew].sort((a, b) => !!b.avatar - !!a.avatar).slice(0, 3).map((p) => face(p)).join('')}</div><div><h2>${esc(listOf(o.rivers))}</h2><p>${place(o)} · <time datetime="${o.d}">${day(o.d)}</time></p></div></header>
+    <div class="er-photos" data-photos>${o.albums.length ? '<div class="er-roll wait"></div>' : slides(o.photos, o, true)}</div>${react(o)}
+    <div class="er-flow" data-flow hidden></div>
     <dl class="er-facts">${o.km ? `<div><dd>${(Math.round(o.km * 10) / 10).toLocaleString('es-ES')}</dd><dt>km</dt></div>` : ''}${o.grade ? `<div><dd>${esc(o.grade)}</dd><dt>grado</dt></div>` : ''}<div><dd>${crew.length + o.others || 1}</dd><dt>en el agua</dt></div></dl>
     <p class="er-text">${esc(caption(o, names))}${o.blog ? ` <a href="${esc(o.blog)}" target="_blank" rel="noopener">Leer la crónica</a>` : ''}</p>
     ${crew.length > 1 ? `<p class="er-crew">${crew.map((p) => `<a href="/companeros/${q(p.id)}/">${esc(p.name)}</a>`).join(', ')}</p>` : ''}
-    <div class="er-acts">${first ? `<a class="btn" href="/?t=${q(first.id)}">Ver el tramo</a><button type="button" class="btn" data-save="${esc(first.id)}" aria-pressed="${saved}">${saved ? '★ Guardado' : '☆ Quiero ir'}</button><a class="btn" href="/proponer/?descenso=${q(first.id)}">Yo también estuve</a>` : ''}<a class="btn" href="/compartir/?salida=${q(o.id)}">Compartir</a></div></article>`;
+    <div class="er-acts">${first ? `<a class="btn" href="/?t=${q(first.id)}">Ver el tramo</a><button type="button" class="btn" data-save="${esc(first.id)}" aria-pressed="${saved}">${saved ? '★ Guardado' : '☆ Quiero ir'}</button><a class="btn" href="/proponer/?descenso=${q(first.id)}">Yo también estuve</a>` : ''}</div></article>`;
 }
 async function album(el, o) {
   const { photos, tramo } = await photosOf(o), slot = el.querySelector('[data-photos]');
@@ -59,7 +107,7 @@ const DRAW = {
 };
 
 // ------------------------------------------------------------- pantalla
-const near = new IntersectionObserver((l) => { for (const e of l) if (e.isIntersecting) { near.unobserve(e.target); const o = posts.find((p) => p.id === (e.target.dataset.post || e.target.dataset.of)); if (o?.albums.length) album(e.target, o); } }, { rootMargin: '900px 0px' });
+const near = new IntersectionObserver((l) => { for (const e of l) if (e.isIntersecting) { near.unobserve(e.target); const o = posts.find((p) => p.id === (e.target.dataset.post || e.target.dataset.of)); if (o?.albums.length) album(e.target, o); if (o && e.target.dataset.post) flows(e.target, o); } }, { rootMargin: '900px 0px' });
 const more = new IntersectionObserver((l) => { if (l[0].isIntersecting) add(); }, { rootMargin: '1600px 0px' });
 function add() {
   const feed = box.querySelector('#er-feed'), part = list.slice(shown, shown + PAGE), t = document.createElement('template'); shown += part.length;
@@ -75,14 +123,18 @@ function invite(today, me) {
 }
 function start() {
   const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' }), me = getMe(), pin = params.get('salida');
-  let p = mine ? posts.filter((o) => o.who.includes(me)) : posts; const at = p.findIndex((o) => o.id === pin); if (at > 0) p = [p[at], ...p.filter((_, i) => i !== at)];
-  const lv = levels?.tramos && Math.abs(Date.now() - levels.now) < 3e5 ? levels.tramos : null;
+  const when = (o) => (relays.get(o.id)?.[0]?.at || '').slice(0, 10); // relanzada: cuenta el día en que se relanzó
+  let p = mine ? posts.filter((o) => o.who.includes(me)) : relays.size ? [...posts].sort((a, b) => (when(b) || b.d).localeCompare(when(a) || a.d)) : posts; const at = p.findIndex((o) => o.id === pin); if (at > 0) p = [p[at], ...p.filter((_, i) => i !== at)];
+  lv = levels?.tramos && Math.abs(Date.now() - levels.now) < 3e5 ? levels.tramos : null;
   list = mine ? p : weave(p, cards({ posts, cal, index: index || [], people, events: events || [], blogs, trips: trips || [], levels: lv, today, me })); shown = 0; more.disconnect(); near.disconnect();
   box.innerHTML = `${me && names.has(me) ? `<div class="er-tabs" role="group" aria-label="Qué ver"><button type="button" class="btn" aria-pressed="${!mine}" data-tab="0">Todo</button><button type="button" class="btn" aria-pressed="${mine}" data-tab="1">Donde salgo yo</button></div>` : ''}${invite(today, me)}<div id="er-feed"></div><div id="er-end" class="er-end"></div>`;
   box.querySelectorAll('[data-tab]').forEach((b) => { b.onclick = () => { mine = b.dataset.tab === '1'; start(); }; }); add();
 }
 box.addEventListener('click', async (e) => {
   const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.like) like(b.dataset.like, b.getAttribute('aria-pressed') !== 'true');
+  if (b.dataset.relay) relayIt(b.dataset.relay);
+  if (b.dataset.send) send(b.dataset.send);
   if (b.dataset.save) { toggleGo(b.dataset.save); const on = wishlist().has(b.dataset.save); box.querySelectorAll('[data-save]').forEach((x) => { if (x.dataset.save === b.dataset.save) { x.setAttribute('aria-pressed', String(on)); x.textContent = on ? '★ Guardado' : '☆ Quiero ir'; } }); }
   if (b.dataset.opt) {
     const g = b.closest('[data-quiz]'), x = list.find((c) => c.id === g.dataset.quiz), ok = b.dataset.opt === x.answer, res = g.parentElement.querySelector('[data-res]'), log = [...store.get(), ok]; store.set(log);

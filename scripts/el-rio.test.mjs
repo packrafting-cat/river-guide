@@ -38,3 +38,12 @@ test('las gotas que se anuncian son las de /gotas/', () => {
   const t = readFileSync(new URL('../public/gotas/index.html', import.meta.url), 'utf8').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   for (const [k, n] of [['Aviso de peligro confirmado', DROPS.peligro], ['Rango de caudal con su fuente', DROPS.rango], ['Corrección de una ficha', DROPS.dato], ['GPX o puntos de acceso', DROPS.gpx], ['Descenso, según los datos que lleve hasta', DROPS.descenso]]) assert.ok(t.includes(`${k} ${n}`), k);
 });
+
+test('caudal: colores del mapa, y un rango solo vale para su medidor', async () => {
+  const { COLORS, thatDay, rightNow, gauge } = await import('../public/js/el-rio-caudal.js'), { readFile } = await import('node:fs/promises'), src = await readFile(new URL('../public/js/flow-levels.js', import.meta.url), 'utf8');
+  for (const [id, c, l] of COLORS) assert.ok(src.includes(`{ id: '${id}', color: '${c}', label: '${l}'`), id);
+  const flow = { rangeStation: 'saih-ebro:A1', ranges: [{ src: 'Rivermap', on: 'q', min: 10, gmin: 20, gmax: 70, max: 200 }] }, r = (key, v, x) => [{ key, q: { v }, ...x }];
+  assert.deepEqual(thatDay(r('saih-ebro:A1', 45), flow), { v: 45, on: 'q', l: 'good' }); assert.equal(thatDay(r('saih-ebro:A2', 45), flow).l, null); assert.equal(thatDay(r('otra:9', 250), flow).l, 'vhigh');
+  assert.equal(thatDay(r('otra:9', 45, { reference: true }), flow), null); assert.equal(thatDay([], flow), null);
+  const now = Date.now(); assert.equal(rightNow({ v: 5, on: 'q', t: now - 9 * 36e5, l: 'good' }, now), null); assert.match(gauge(rightNow({ v: 5, on: 'q', t: now, l: 'low' }, now), 'Ahora'), /5 m³\/s · En mínimos/);
+});

@@ -23,6 +23,7 @@ export const SECTIONS = [
     'Los nombres de quienes te acompañaron en un descenso. Solo se publican los de quienes ya tienen ficha de compañero; los demás se cuentan sin nombrarlos.',
     'Si participas en una compra conjunta, guardamos tu nombre, lo que pides y si has pagado y recogido lo tuyo. Tu nombre y tu pedido los ven las demás personas de esa compra, salvo que elijas no enseñar tu nombre. Quien organiza la compra lo ve todo, y al proveedor le llega la lista sin nombres.',
     'Un identificador al azar de tu navegador, guardado cifrado, para que puedas ver tus aportaciones en «Mi guía».',
+    'Tus paladas y lo que relanzas en El Río. De las paladas solo se ve cuántas hay. Si relanzas una salida, se ve tu nombre durante dos semanas.',
     'Una huella de tu dirección IP al enviar algo, para frenar abusos. Se borra automáticamente al cabo de una semana.',
     'Si activas los avisos, la dirección técnica que da tu navegador para enviártelos y qué tramos sigues. Se borra al desactivarlos o cuando deja de funcionar.',
     'Los avisos personales de la campana, como los de un tramo que sigues o una aportación aceptada. Los guardamos tres meses, unidos a tu cuenta si has entrado con ella.',
