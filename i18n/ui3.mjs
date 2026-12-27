@@ -1817,6 +1817,9 @@ export default [
   ["Gracias por mejorar la guía. Tenemos algo para ti.", "Thank you for improving the guide. We have something for you.", "Gràcies per millorar la guia. Tenim una cosa per a tu.", "Merci d'améliorer le guide. Nous avons quelque chose pour vous.", "Grazie per aver migliorato la guida. Abbiamo qualcosa per te."],
   ["🛶 ¡Lo que enviaste ya forma parte de la guía!", "🛶 What you sent is now part of the guide!", "🛶 El que vas enviar ja forma part de la guia!", "🛶 Votre contribution fait désormais partie du guide !", "🛶 Quello che hai inviato fa ora parte della guida!"],
   ["Gracias. Mira lo que has conseguido.", "Thank you. See what you have achieved.", "Gràcies. Mira què has aconseguit.", "Merci. Voyez ce que vous avez accompli.", "Grazie. Guarda cosa hai ottenuto."],
+  // Dónde comer: notas de los sitios (hoja Rutas)
+  ["Pulpo hasta reventar", "Octopus until you burst", "Pop fins a rebentar", "Du poulpe à s'en faire éclater la panse", "Polpo a volontà", "Ośmiornica do oporu"],
+  ["Para desayunar: con el café o la bebida ponen gratis una pasta o churros", "For breakfast: coffee or a drink comes with a free pastry or churros", "Per esmorzar: amb el cafè o la beguda posen gratis una pasta o xurros", "Pour le petit-déjeuner : une viennoiserie ou des churros offerts avec le café ou la boisson", "Per la colazione: con il caffè o la bibita offrono una pasta o dei churros", "Na śniadanie: do kawy lub napoju gratis ciastko albo churros"],
   // Caudal reducido
   ["Ver el caudal reducido", "Show compact flow", "Veure el cabal reduït", "Afficher le débit en version réduite", "Mostra la portata ridotta"],
   ["Ver el caudal con detalle", "Show detailed flow", "Veure el cabal amb detall", "Afficher le débit en détail", "Mostra la portata in dettaglio"],

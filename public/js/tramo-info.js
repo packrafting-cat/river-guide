@@ -173,7 +173,15 @@ export function cleanExtra(get) {
 }
 
 const mapsQuery = (q, near) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(near ? `${q} ${near}` : q)}`;
+/** Un sitio, o varios separados por «|». Cada uno: «Nombre — nota https://enlace»; la nota y el enlace son opcionales y se enlaza solo el nombre. */
 function placeLink(text, near) {
+  if (/ \| | — /.test(text)) return text.split(/\s+\|\s+/).filter(Boolean).map((t) => {
+    const u = t.match(URL_RE)?.[0] || '', [name, ...note] = t.replace(URL_RE, '').split(/\s+—\s+/);
+    return `${onePlace(`${name.trim()} ${u}`.trim(), near)}${note.length ? `<br><small>${esc(tidy(note.join(' — ')))}</small>` : ''}`;
+  }).join('<br>');
+  return onePlace(text, near);
+}
+function onePlace(text, near) {
   const u = text.match(URL_RE)?.[0];
   if (u) {
     const label = tidy(text.replace(URL_RE, '')) || (() => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } })();
