@@ -317,3 +317,13 @@ a.cal-item:hover b { text-decoration: underline; }
 .prv .sect h2 { font-size: 21px; }
 .prv ul { margin: 8px 0 0; padding-left: 20px; }
 .prv li { margin: 0 0 10px; line-height: 1.55; overflow-wrap: anywhere; }
+
+/* Wrapped del año, en la portada de la guía */
+.wrapped-cta { display: grid; gap: 18px; align-items: center; margin: 28px 0 8px; padding: 26px 22px 20px; border-radius: 22px; background: #22063a; color: #fff; overflow: hidden; }
+.wrapped-cta h2 { margin: 0 0 10px; color: #d4ff3f; font-size: clamp(1.6rem, 6vw, 2.4rem); line-height: 1.08; text-wrap: balance; }
+.wrapped-cta p { margin: 0 0 16px; max-width: 46ch; }
+.wrapped-cta-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+.wrapped-cta .btn.primary { background: #d4ff3f; border-color: #d4ff3f; color: #14101f; font-weight: 800; }
+.wrapped-cta .btn.ghost { background: transparent; border-color: #b48bff; color: #fff; }
+.wrapped-cta img { display: block; width: min(100%, 420px); height: auto; margin: 0 auto; }
+@media (min-width: 800px) { .wrapped-cta { grid-template-columns: 1fr 400px; padding: 30px 40px; } }

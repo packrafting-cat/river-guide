@@ -228,7 +228,7 @@ const WAIT = `<script>(() => { // Con filtros en la dirección, las cifras escri
         const p = new URLSearchParams(location.search); p.delete('vista'); if (![...p].length) return;
         document.querySelectorAll('.stats5 dd span, #cal-title span').forEach((e) => { e.className = 'sk'; e.setAttribute('aria-hidden', 'true'); }); document.querySelector('.stats5').setAttribute('aria-busy', 'true');
       })();</script>`;
-const STATS_TABS = (cur) => `<nav class="me-tabs" aria-label="Calendario y estadísticas"><a href="/calendario/?vista=descensos"${cur === 'calendario' ? ' aria-current="page"' : ''}>📅 Calendario</a><a href="/estadisticas/"${cur === 'estadisticas' ? ' aria-current="page"' : ''}>📊 Estadísticas</a><a href="/estadisticas/globales/">🌍 Estadísticas globales</a><a href="/podios/"${cur === 'podios' ? ' aria-current="page"' : ''}>🏅 Podios</a></nav>`;
+const STATS_TABS = (cur) => `<nav class="me-tabs" aria-label="Calendario y estadísticas"><a href="/calendario/?vista=descensos"${cur === 'calendario' ? ' aria-current="page"' : ''}>📅 Calendario</a><a href="/estadisticas/"${cur === 'estadisticas' ? ' aria-current="page"' : ''}>📊 Estadísticas</a><a href="/estadisticas/globales/">🌍 Estadísticas globales</a><a href="/podios/"${cur === 'podios' ? ' aria-current="page"' : ''}>🏅 Podios</a><a href="/wrapped/">🎁 Wrapped</a></nav>`;
 
 /** /estadisticas/ (42 + 43): km personales y estadísticas de los descensos (de /data/calendar.json, columnas «#» y «Km1»). */
 function statsPage(t, site) {
