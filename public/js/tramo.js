@@ -730,6 +730,7 @@ if (head) {
     if (slot) slot.outerHTML = communityBlock(d, { heading: 'h2' }).replace('class="block cm-block"', 'class="tr-block cm-block"');
     if (sup) sup.outerHTML = supportBlock({ heading: 'h2' }).replace('class="block cm-support"', 'class="tr-block cm-support"');
     bindCommunity(document, d);
+    import('./quedadas-aviso.js?v=1').then((m) => m.sectionMeet(document, d)).catch(() => {});
   }
 }
 
