@@ -20,10 +20,10 @@ test('las cifras son las del registro: sin visitas, y sin contar dos veces el d�
   assert.equal(w.months[4], 15.25);
   assert.deepEqual(w.crew.map((c) => [c.id, c.days]), [['ana', 2], ['mar', 1]]); // la titular no iba en el de la comunidad
 });
-test('Catalunya y Escocia salen con su nombre y no se suman dos veces', () => {
+test('España y Reino Unido llevan todo lo suyo; Catalunya y Escocia salen además aparte', () => {
   const w = wrapped(cal, people[1], people, trips, '2026');
-  assert.deepEqual(w.places.map((p) => [p.name, p.km]), [['Escocia', 20], ['Catalunya', 15.25], ['España', 7]]);
-  assert.equal(w.places.reduce((a, p) => a + p.km, 0), w.km);
+  assert.deepEqual(w.places.map((p) => [p.name, p.km]), [['España', 22.25], ['Reino Unido', 20], ['Escocia', 20], ['Catalunya', 15.25]]);
+  assert.equal(Math.round(w.abroad * 1000), Math.round(20 / 42.25 * 1000));
   assert.deepEqual(placesOf({ c: 'Suiza-Francia', cs: ['Suiza-Francia', 'Suiza', 'Francia'] }), ['Suiza', 'Francia']);
   assert.equal(communityOf({ c: 'España', rg: 'Pirineos Lleida' }), 'Catalunya'); assert.equal(communityOf({ c: 'España', rg: 'Castellón' }), 'Comunitat Valenciana'); assert.equal(communityOf({ c: 'Francia', rg: 'Pais Vasco Frances' }), '');
 });

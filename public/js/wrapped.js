@@ -3,6 +3,7 @@
 import { getMe, setMe, meIsLinked } from '/js/me.js?v=2';
 import { SLIDES, PERSONAS, wrapped, rowsOf, yearsOf, defaultYear, slidesFor, titleOf, shareText, photosFor, cleanDesign, bare } from '/js/wrapped-modelo.js';
 import { W, H, PALETTES, draw, loadFonts, loadImage, photoUrl, flagUrl } from '/js/wrapped-lienzo.js';
+import { canRecord, makeVideo, seconds } from '/js/wrapped-video.js';
 
 const box = document.querySelector('#wrapped'), $ = (s) => box.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -25,13 +26,13 @@ function slot(id, i) {
   const rows = id === 'aventuras' ? w.adventures[i].rows : id === 'rios' ? w.top[0].rows : w.rows, list = photosFor(rows), order = id === 'persona' ? 1 : 0;
   return list.length ? { src: list[Math.min(order, list.length - 1)].src, x: 0.5, y: 0.45, z: 1 } : null;
 }
-async function paint(cv, s) {
+async function scene(s) {
   const n = s.photos(w), slots = Array.from({ length: n }, (_, i) => slot(s.id, i));
   const [imgs, flags] = await Promise.all([Promise.all(slots.map((p) => (p ? loadImage(photoUrl(p.src)) : null))),
     s.id === 'lugares' ? Promise.all(w.places.map(async (p) => [p.name, await loadImage(flagUrl(p.name))])).then(Object.fromEntries) : {}]);
-  draw(cv, { id: s.id, w, palette: design.palette, tint: design.tint, title: design.titles[s.id], persona: design.persona || w.personas[0], imgs, pos: slots.map((p) => p || {}), flags, index: SLIDES.indexOf(s) });
-  return slots.some((p, i) => p && !imgs[i]);
+  return { lost: slots.some((p, i) => p && !imgs[i]), id: s.id, w, palette: design.palette, tint: design.tint, title: design.titles[s.id], persona: design.persona || w.personas[0], imgs, pos: slots.map((p) => p || {}), flags, index: SLIDES.indexOf(s) };
 }
+async function paint(cv, s) { const x = await scene(s); draw(cv, x); return x.lost; }
 async function preview() {
   const s = slides[at], cv = $('#wr-cv'), tmp = Object.assign(document.createElement('canvas'), { width: cv.width, height: cv.height }), mine = ++job;
   cv.parentElement.setAttribute('aria-busy', 'true');
@@ -69,10 +70,33 @@ async function send(list) {
   try { await navigator.share({ files: list }); } catch (e) { if (e.name !== 'AbortError') { download(list); say('No se ha podido abrir el menú de compartir, así que se han descargado.'); } }
 }
 
+// ------------------------------------------------------------- vídeo
+let film = null, making = null;
+/** El vídeo hecho deja de valer en cuanto cambia algo. */
+function dropVideo() {
+  making?.abort(); making = null; if (film) URL.revokeObjectURL(film.url); film = null;
+  const v = $('#wr-video'); if (!v) return; v.innerHTML = '';
+  if (!canRecord() || !shown().length) return;
+  v.innerHTML = `<button type="button" class="btn">🎬 Crear vídeo para reel (${seconds(shown().length)} s)</button>`; v.firstChild.onclick = record;
+}
+async function record() {
+  const v = $('#wr-video'), ctl = making = new AbortController(), who = me, y = w.year;
+  v.innerHTML = '<p>Creando el vídeo… <b>0 %</b></p><progress max="1" value="0" aria-label="Creando el vídeo"></progress><p class="muted">Se hace en tu dispositivo. No cierres ni cambies de pantalla.</p><button type="button" class="btn">Cancelar</button>';
+  v.querySelector('button').onclick = dropVideo; const lock = await navigator.wakeLock?.request('screen').catch(() => null);
+  try {
+    const blob = await makeVideo(await Promise.all(shown().map(scene)), { signal: ctl.signal, progress: (p) => { if (making !== ctl) return; v.querySelector('b').textContent = `${Math.round(p * 100)} %`; v.querySelector('progress').value = p; } });
+    if (making !== ctl) return; making = null;
+    const file = new File([blob], `wrapped-${y}-${who.id}.${/mp4/.test(blob.type) ? 'mp4' : 'webm'}`, { type: blob.type }), can = canShare([file]); film = { url: URL.createObjectURL(blob) };
+    v.innerHTML = `<video src="${film.url}" controls playsinline muted loop></video><div class="wr-row"><button type="button" class="btn primary"${can ? '' : ' hidden'}>Compartir vídeo</button><button type="button" class="btn">Descargar vídeo</button></div><p class="muted">Va sin música: ponla en Instagram o TikTok al publicarlo.${/webm/.test(blob.type) ? ' Este navegador lo guarda en WebM, que Instagram no admite. Con Chrome o Safari sale en MP4.' : ''}</p>`;
+    v.querySelector('video').play().catch(() => {});
+    const [a, b] = v.querySelectorAll('button'); a.onclick = () => send([file]); b.onclick = () => download([file]);
+  } catch (e) { if (making === ctl) { dropVideo(); if (e.name !== 'AbortError') say('Este navegador no ha podido crear el vídeo. Prueba con Chrome o Safari, o comparte las láminas.'); } } finally { lock?.release?.().catch(() => {}); }
+}
+
 // ------------------------------------------------------------- pantalla
 function head() {
-  return `<div class="wr-who"><label><span>De quién</span><select id="wr-person">${[...people].sort((a, b) => a.name.localeCompare(b.name, 'es')).map((p) => `<option value="${esc(p.id)}"${p.id === me?.id ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}</select></label>
-    <label><span>Año</span><select id="wr-year">${yearsOf(rowsOf(cal, me)).map((y) => `<option${y === w?.year ? ' selected' : ''}>${y}</option>`).join('')}</select></label></div>`;
+  return `<div class="wr-who"><select id="wr-person" aria-label="De quién">${[...people].sort((a, b) => a.name.localeCompare(b.name, 'es')).map((p) => `<option value="${esc(p.id)}"${p.id === me?.id ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
+    <select id="wr-year" aria-label="Año">${yearsOf(rowsOf(cal, me)).map((y) => `<option${y === w?.year ? ' selected' : ''}>${y}</option>`).join('')}</select></div>`;
 }
 const fix = () => `<p class="wr-fix">¿Falta un descenso o hay un dato mal? Las cifras salen del registro y aquí no se cambian. <a href="/proponer/?descenso">Añade el descenso</a> o corrígelo en la ficha del tramo: cuando se apruebe, saldrá en tu Wrapped.</p>`;
 function editor() {
@@ -83,6 +107,7 @@ function editor() {
     <div class="wr-side">
       <section class="wr-share"><button type="button" class="btn primary" id="wr-all" disabled>Preparando las láminas…</button>
         <div class="wr-row"><button type="button" class="btn" id="wr-one">Compartir solo esta</button><button type="button" class="btn" id="wr-down">Descargar esta</button></div>
+        <div class="wr-video" id="wr-video"></div>
         <p class="wr-msg" id="wr-msg" role="status"></p>
         <p class="muted">En Instagram, elige «Historias» y salen todas seguidas. Etiqueta a <b>@packrafting_cat</b> y las compartimos.</p>
         <div class="share-row"><a class="sh sh-wa" href="https://wa.me/?text=${e(text)}" target="_blank" rel="noopener">WhatsApp</a><a class="sh sh-tg" href="https://t.me/share/url?url=${e(link())}&text=${e(text.replace(link(), '').trim())}" target="_blank" rel="noopener">Telegram</a><a class="sh sh-fb" href="https://www.facebook.com/sharer/sharer.php?u=${e(link())}" target="_blank" rel="noopener">Facebook</a><button type="button" class="sh" id="wr-copy">Copiar texto y enlace</button></div>
@@ -102,9 +127,9 @@ function editor() {
   box.querySelectorAll('[name=wr-pal]').forEach((r) => { r.onchange = () => { design.palette = r.value; changed(); }; });
   $('#wr-tint').onchange = (ev) => { design.tint = ev.target.checked; changed(); };
   $('#wr-reset').onclick = () => { design = cleanDesign(); local.clear(); save(); editor(); say('Has vuelto a la propuesta inicial.'); };
-  slide(); prepare();
+  dropVideo(); slide(); prepare();
 }
-const changed = () => { save(); preview(); prepare(); };
+const changed = () => { dropVideo(); save(); preview(); prepare(); };
 function slide() {
   const s = slides[at], off = design.hidden.includes(s.id), n = s.photos(w), fits = PERSONAS.filter((p) => w.personas.includes(p.id));
   $('#wr-pos').textContent = `${at + 1} de ${slides.length}`; $('#wr-label').textContent = s.label; $('.wr-card').classList.toggle('off', off);
@@ -171,4 +196,8 @@ function who() {
 }
 [cal, people, trips] = await Promise.all([get('calendar'), get('companeros'), get('expediciones'), loadFonts()]);
 if (!cal || !people) box.innerHTML = '<p>No se ha podido cargar tu resumen. Inténtalo más tarde.</p>';
-else open(params.get('quien') || getMe(), params.get('ano'));
+else {
+  // Por defecto, el de quien mira. Si ha entrado con su cuenta, su ficha puede llegar un momento después.
+  open(params.get('quien') || getMe(), params.get('ano'));
+  document.addEventListener('rg:me', (e) => { if (e.detail && !params.get('quien') && me?.id !== e.detail) open(e.detail, params.get('ano')); });
+}
