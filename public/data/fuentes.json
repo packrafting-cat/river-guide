@@ -22,7 +22,7 @@
     "web": "https://whitewater.guide/",
     "flow": true,
     "api": "s (GraphQL)",
-    "license": "Contenido de usuarios con licencia Creative Commons; el resto, según cada región. Pide respetar la licencia de cada fuente de origen",
+    "license": "Aportaciones de usuarios: CC BY-NC-SA 4.0. Datos importados de Rivermap, Riverzone y rivers.org.nz: CC BY-SA; de RainChasers: CC BY 3.0; de Canada Rivers Guidebook: CC BY-NC-SA 3.0. Según sus términos de uso (2019)",
     "price": "",
     "logo": null,
     "description": "Guía colaborativa de tramos de aguas bravas con medidores; su recolector de datos (gorge) es de código abierto.",
