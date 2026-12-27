@@ -191,11 +191,6 @@ export function arranged(list, order) {
   for (const [i, s] of list.entries()) if (!out.includes(s)) { const prev = list.slice(0, i).reverse().find((x) => out.includes(x)); out.splice(prev ? out.indexOf(prev) + 1 : 0, 0, s); }
   return out;
 }
-/** Las que se proponen: nueve como mucho, para que el vídeo no pase de unos 30 segundos. Las demás se añaden con un toque. */
-export function proposed(w, max = 9) {
-  const score = { portada: 99, invita: 99, lugares: 98, aventuras: 97, persona: 96, meses: 95, siempre: 90, podio: w.medals.length ? 80 : 45, estrenos: w.firsts.rivers.length >= 3 || w.firsts.places.length ? 75 : 40, antes: w.prev && w.km > w.prev.km ? 70 : 35, equipo: 60, mejor: 55, rios: 50, reto: 48, iguala: 46 };
-  return slidesFor(w).map((s) => s.id).sort((a, b) => score[b] - score[a]).slice(0, max);
-}
 
 const fmt = (n, d = 0) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('es-ES', { maximumFractionDigits: d });
 /** Titular que se propone en cada lámina. Se puede cambiar; las cifras, no. */

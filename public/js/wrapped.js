@@ -1,7 +1,7 @@
 // /wrapped/: cada compañero ve su año en láminas, cambia fotos, colores y titulares, y las comparte.
 // Las cifras no se editan. Lo que se cambia se guarda en este navegador; las fotos del móvil no se suben a ningún sitio.
 import { getMe, setMe, meIsLinked } from '/js/me.js?v=2';
-import { ALL, GOALS, SLIDES, goalOf, proposed, PERSONAS, wrapped, rowsOf, yearsOf, defaultYear, slidesFor, titleOf, shareText, photosFor, cleanDesign, arranged, bare, example, isUsable, portraits } from '/js/wrapped-modelo.js';
+import { ALL, GOALS, SLIDES, goalOf, PERSONAS, wrapped, rowsOf, yearsOf, defaultYear, slidesFor, titleOf, shareText, photosFor, cleanDesign, arranged, bare, example, isUsable, portraits } from '/js/wrapped-modelo.js';
 import { W, H, PALETTES, fmt, setLanguage, draw, loadFonts, loadImage, photoUrl, flagUrl } from '/js/wrapped-lienzo.js';
 import { HOLD, canRecord, frame, makeVideo, seconds } from '/js/wrapped-video.js';
 import { MUSIC, compose } from '/js/wrapped-musica.js';
@@ -11,7 +11,7 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const plain = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const get = (f) => fetch(`/data/${f}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 const params = new URLSearchParams(location.search);
-let cal, people, trips, me = null, w = null, slides = [], base = [], at = 0, design = cleanDesign(), files = [], job = 0, timer = 0, note = 0;
+let cal, people, trips, me = null, w = null, slides = [], at = 0, design = cleanDesign(), files = [], job = 0, timer = 0, note = 0;
 const lang = window.RG_LANG || 'es', prefix = lang === 'es' ? '' : `/${lang}`; let tr = (t) => t;
 const local = new Map(); // fotos del móvil: solo mientras la página está abierta
 
@@ -19,7 +19,8 @@ const key = () => `rg-wrapped-${me.id}-${w.year}`;
 const load = () => { try { return cleanDesign(JSON.parse(localStorage.getItem(key()))); } catch { return cleanDesign(); } };
 const save = () => { try { localStorage.setItem(key(), JSON.stringify(design)); } catch { /* sin almacenamiento */ } };
 const say = (t) => { const m = $('#wr-msg'); if (!m) return; m.textContent = t; clearTimeout(note); if (t) note = setTimeout(() => { m.textContent = ''; }, 6000); };
-const isOn = (s) => design.on[s.id] ?? base.includes(s.id);
+/** De entrada van todas; cada uno quita las que no quiera. */
+const isOn = (s) => design.on[s.id] ?? true;
 const shown = () => slides.filter(isOn);
 
 /** Foto de un hueco: la elegida, o la que se propone sin repetir. */
@@ -254,7 +255,7 @@ function open(id, year) {
   w = wrapped(cal, me, people, trips || [], y); at = 0; local.clear();
   history.replaceState(null, '', `?${new URLSearchParams({ quien: me.id, ano: y })}`);
   if (!w) { box.innerHTML = `${head()}<section class="sect"><h2>Aún no hay descensos con fecha a este nombre</h2>${fix()}</section>`; bindHead(); return; }
-  slides = slidesFor(w); base = proposed(w); design = load(); slides = arranged(slides, design.order); editor();
+  slides = slidesFor(w); design = load(); slides = arranged(slides, design.order); editor();
 }
 /** Presentación: qué es, cómo se consigue el tuyo y la invitación a entrar. Sale a quien no sabemos quién es, y en ?presentacion. */
 async function landing() {

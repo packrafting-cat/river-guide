@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { FLAGS, arranged, example, goalOf, isUsable, portraits, proposed, wrapped, placesOf, communityOf, defaultYear, slidesFor, cleanDesign, photosFor, isOwnPhoto, yearsOf, rowsOf } from '../public/js/wrapped-modelo.js';
+import { FLAGS, arranged, example, goalOf, isUsable, portraits, wrapped, placesOf, communityOf, defaultYear, slidesFor, cleanDesign, photosFor, isOwnPhoto, yearsOf, rowsOf } from '../public/js/wrapped-modelo.js';
 import { score } from '../public/js/wrapped-musica.js';
 import { traerFoto } from '../functions/_lib/laminas.js';
 
@@ -56,7 +56,7 @@ test('año anterior, estrenos, el más largo y el reto', () => {
   assert.deepEqual(w.firsts.rivers.map((r) => r.name), ['Tay', 'Ésera']); assert.deepEqual(w.firsts.places, ['Escocia']); // Segre y España ya los conocía
   assert.deepEqual([w.best.row.r, w.best.km, w.best.crew], ['Tay', 20, ['Mar', 'Ana']]);
   assert.equal(w.next, 2027); assert.deepEqual(goalOf(w), { kind: 'km', value: 50 }); assert.deepEqual(goalOf(w, { kind: 'rivers', value: '12' }), { kind: 'rivers', value: 12 });
-  assert.equal(wrapped(c2, people[1], people, trips, '2025', now).next, 2026); assert.ok(proposed(w).length <= 9);
+  assert.equal(wrapped(c2, people[1], people, trips, '2025', now).next, 2026);
   assert.equal(wrapped(cal, people[1], people, trips, '2026', now).firsts.rivers.length, 0); // en la primera temporada todo es estreno: ya lo dice la personalidad
 });
 test('fotos en las que sale la persona: solo las de su ficha que se pueden dibujar', () => {
