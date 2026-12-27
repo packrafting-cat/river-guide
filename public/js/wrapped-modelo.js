@@ -21,13 +21,13 @@ export function communityOf(e) {
   if (cs.includes('Catalunya') || (cs.includes('España') && CATALAN.test(rg))) return 'Catalunya';
   return cs.includes('España') ? (SPAIN.find(([, re]) => re.test(rg)) || [''])[0] : '';
 }
-/** Sitios en los que cuenta una fila, sin repetirla: Catalunya y no España; Escocia y no Reino Unido. En un río frontera, los dos países. */
+/** Países de una fila. España lleva todo lo suyo, también Catalunya, que además sale aparte; igual el Reino Unido y Escocia. En un río frontera, los dos países. */
 export function placesOf(e) {
   const cs = countryList(e.c, countriesOf(e));
-  if (communityOf(e) === 'Catalunya') return ['Catalunya'];
-  const inner = cs.filter(isInnerCountry);
-  return inner.length ? inner : cs;
+  return communityOf(e) === 'Catalunya' && !cs.includes('Catalunya') ? [...cs, 'Catalunya'] : cs;
 }
+/** Lo mismo con el nombre más cercano: Catalunya y no España. */
+const nearest = (e) => { const cs = placesOf(e), inner = cs.filter(isInnerCountry); return inner.length ? inner : cs; };
 
 /** Filas en las que ha remado. Quien lleva el registro va en todas las suyas, menos en las que aporta la comunidad. */
 export const rowsOf = (cal, c) => cal.filter((e) => !e.v && ((c.owner && !e.cm) || (e.p || []).includes(c.id)));
@@ -41,13 +41,13 @@ export function defaultYear(years, now = new Date()) {
 function group(rows, keysOf) {
   const m = new Map();
   for (const e of rows) {
-    const keys = keysOf(e);
+    const keys = keysOf(e), share = keys.filter((k) => !isInnerCountry(k)).length || 1; // en un río frontera, los km se reparten entre los dos países
     for (const k of keys) {
       if (!m.has(k)) m.set(k, { name: k, km: 0, n: 0, rows: [] });
-      const g = m.get(k); g.km += kmOf(e) / keys.length; g.n += times(e); g.rows.push(e);
+      const g = m.get(k); g.km += kmOf(e) / share; g.n += times(e); g.rows.push(e);
     }
   }
-  return [...m.values()].sort((a, b) => b.km - a.km || b.n - a.n || a.name.localeCompare(b.name, 'es'));
+  return [...m.values()].sort((a, b) => b.km - a.km || b.n - a.n || isInnerCountry(a.name) - isInnerCountry(b.name) || a.name.localeCompare(b.name, 'es'));
 }
 const totals = (rows) => ({ km: sum(rows, kmOf), n: sum(rows, times), days: new Set(rows.map((e) => e.d).filter(isDay)).size, rivers: new Set(rows.map((e) => plain(e.r))).size });
 const month = (d) => Number(d.slice(5, 7)) - 1;
@@ -66,7 +66,7 @@ function adventures(rows, expeditions, year, max = 5) {
   for (const g of group(rows.filter((e) => !used.has(e)), (e) => [e.r])) { if (out.length >= max) break; out.push({ id: `rio-${plain(g.name).replace(/[^a-z0-9]+/g, '-')}`, trip: false, name: g.name, rows: g.rows, km: g.km }); }
   return out.map((a) => {
     const ds = a.rows.map((e) => e.d).sort(), rivers = group(a.rows, (e) => [e.r]).map((g) => g.name);
-    return { ...a, from: month(ds[0]), to: month(ds.at(-1)), first: ds[0], rivers: a.trip ? rivers : [], places: group(a.rows, placesOf).map((g) => g.name), days: new Set(ds).size };
+    return { ...a, from: month(ds[0]), to: month(ds.at(-1)), first: ds[0], rivers: a.trip ? rivers : [], places: group(a.rows, nearest).map((g) => g.name), days: new Set(ds).size };
   }).sort((a, b) => a.first.localeCompare(b.first));
 }
 
@@ -101,7 +101,7 @@ export function wrapped(cal, person, people, expeditions, year) {
     person: { id: person.id, name: person.name, avatar: person.avatar || null, socio: !!(person.socio || person.role === 'socio') }, year, rows, ...t, months,
     active: new Set(rows.map((e) => month(e.d))).size, debut: first.startsWith(year), places,
     continents: new Set(places.map((p) => continentOf(p.name))).size,
-    abroad: t.km ? 1 - sum(places.filter((p) => ['España', 'Catalunya'].includes(p.name)), (p) => p.km) / t.km : 0,
+    abroad: t.km ? 1 - (places.find((p) => p.name === 'España')?.km || 0) / t.km : 0,
     communities: group(rows, (e) => [communityOf(e)].filter(Boolean)).map((g) => g.name),
     adventures: adventures(rows, expeditions, year), top: group(rows, (e) => [e.r]),
     crew: [...crew].map(([id, d]) => ({ id, name: byId.get(id).name, days: d.size })).sort((a, b) => b.days - a.days || a.name.localeCompare(b.name, 'es')),
