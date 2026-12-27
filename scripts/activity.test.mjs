@@ -67,11 +67,11 @@ test('tope diario e insignias por niveles, sin gotas', async () => {
 });
 test('top: solo quien acepta, con tres personas como mínimo, y sin quien administra', async () => {
   const { env, go, count } = await setup(), d = today();
-  assert.deepEqual((await go(actividad, '', 'ana')).j, { on: false, public: false, show: true, owner: false, name: 'ana' });
+  assert.deepEqual((await go(actividad, '', 'ana')).j, { on: false, public: false, show: true, initial: true, owner: false, name: 'ana' });
   await count('ana', 'leo', 'mar', 'jefe');
   for (const [u, n] of [['ana', 3], ['leo', 3], ['mar', 1], ['jefe', 9]]) for (let i = 0; i < n; i++) await seenSection(env.DB, u, `t${i}`, async () => `R${i}`, d);
   assert.equal((await go(actividad, '', null)).s, 401);
-  assert.deepEqual((await go(actividad, '', 'ana')).j, { on: true, public: false, show: false, owner: false, name: 'ana' });
+  assert.deepEqual((await go(actividad, '', 'ana')).j, { on: true, public: false, show: false, initial: false, owner: false, name: 'ana' });
   for (const u of ['ana', 'leo', 'jefe']) await go(actividad, '', u, 'PUT', { on: true, show: true });
   let t = (await go(actividad, 'top')).j; assert.deepEqual([t.people, t.lists], [2, null]);
   await go(actividad, '', 'mar', 'PUT', { on: true, show: true });
@@ -110,6 +110,7 @@ test('preferencia pública por defecto, exclusión persistente y cifras privadas
   const { env, go } = await setup();
   const day = today();
   assert.equal((await go(actividad, '', 'ana')).j.show, true);
+  assert.equal((await go(actividad, '', 'ana')).j.initial, true);
   await go(actividad, '', 'ana', 'PUT', { on: true, show: false });
   await seenSection(env.DB, 'ana', 't-privado', async () => 'Río privado', day);
   await seenDay(env.DB, 'ana', day);
@@ -123,5 +124,6 @@ test('preferencia pública por defecto, exclusión persistente y cifras privadas
   assert.equal((await go(actividad, 'top')).j.people, 0);
   await go(actividad, '', 'ana', 'PUT', { on: false, show: false });
   assert.equal((await go(actividad, '', 'ana')).j.show, false);
+  assert.equal((await go(actividad, '', 'ana')).j.initial, false);
   assert.equal((await go(actividad, 'admin', 'jefe')).j.people.find(x => x.name === 'ana').tramos, null);
 });

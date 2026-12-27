@@ -72,7 +72,7 @@ export async function settingsOf(db, uid) {
   await ensureActivity(db);
   const r = await db.prepare('SELECT off, public FROM act_people WHERE uid = ?').bind(uid).first();
   const on = r?.off === 0, show = r ? !!r.public : true;
-  return { on, public: on && show, show };
+  return { on, public: on && show, show, initial: !r };
 }
 /** Dejar de contar borra lo contado y quita del top. */
 export async function saveSettings(db, uid, { on, show }) {
