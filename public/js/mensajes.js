@@ -167,18 +167,6 @@ function arrival() {
 /** Para las páginas sin campana (/admin/compras/). */
 export async function readArrival() { const from = arrival(); if (from) await share([from]); }
 
-/** «Avisarme también por email»: a quien le han apuntado en un descenso y dio su email cuando solo servía para recuperar la cuenta. */
-function mailOffer() {
-  const p = el('p', 'mz-offer'), b = el('button', 'btn', '📧 Avisarme también por email'); b.type = 'button';
-  b.onclick = async () => {
-    b.disabled = true;
-    const r = await fetch('/api/auth/avisos', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ companion: true, lang }) }).catch(() => null);
-    if (r?.ok) { try { sessionStorage.removeItem(CACHE); } catch { /* sin almacenamiento */ } p.textContent = 'Hecho. Puedes quitarlo cuando quieras en «Mi guía».'; } else { b.disabled = false; b.textContent = 'No se ha podido activar. Reintentar'; }
-  };
-  p.setAttribute('role', 'status'); p.append(b);
-  return p;
-}
-
 /** Una entrada de la lista de la campana. También la usa la vista previa de /admin/mensajes/. */
 export function entry(m, isNew) {
   const li = el('li'), box = el('details'), head = el('summary'), k = tag(m);
@@ -190,7 +178,6 @@ export function entry(m, isNew) {
   if (m.img) box.addEventListener('toggle', () => { const pic = picture(m); if (pic) head.after(pic); }, { once: true });
   if (m.body) box.append(text(m));
   const a = link(m); if (a) { a.className = 'mz-link'; box.append(a); }
-  if (m.offer) box.append(mailOffer());
   li.append(box);
   return li;
 }
@@ -280,7 +267,7 @@ export async function initMensajes() {
   // Desde una notificación, la lista guardada en el navegador puede no tener todavía ese mensaje.
   const got = fetch('/api/mensajes', from ? { cache: 'reload' } : {}).then((r) => { if (!r.ok) throw Error(r.status); return r.json(); })
     .then((j) => { list = j.messages.map((m) => inLang(m, lang)); }).catch(() => { failed = true; });
-  const merge = async (fresh) => { const d = await mine(fresh); own = d.items; if (d.offer) for (const m of own) m.offer = m.kind === 'companeros'; keep(readSome(now.state, d.read)); };
+  const merge = async (fresh) => { const d = await mine(fresh); own = d.items; keep(readSome(now.state, d.read)); };
   const openList = async (focus) => {
     await Promise.all([styles, got, ready]);
     if (!failed) await merge(true);

@@ -34,7 +34,7 @@ export const SECTIONS = [
     'Si pones una foto de perfil, guardamos solo el recorte, sin la ubicación ni los datos de la cámara. Solo la ves tú, salvo que pidas usarla también en tu ficha pública. Puedes quitarla cuando quieras.',
     'Si creas la cuenta solo con el email, tu alias es lo que va antes de la @. Puedes cambiarlo en «Mi guía».',
     'Si abres una compra conjunta después de entrar en tu cuenta, la unimos a ella para avisarte de cómo va. Al borrar la cuenta, se separan.',
-    'El email de recuperación es opcional. Se guarda cifrado y se usa para confirmar la dirección, para que recuperes la cuenta y, si marcas la casilla al enviar una propuesta, para avisarte cuando se apruebe. También te avisamos ahí cuando alguien te apunta en un descenso; puedes quitarlo en «Mi guía». Si diste el email antes de que existiera este aviso, solo te llega si lo activas.',
+    'El email de recuperación es opcional. Se guarda cifrado y se usa para confirmar la dirección, para que recuperes la cuenta y, si marcas la casilla al enviar una propuesta, para avisarte cuando se apruebe. También te avisamos ahí cuando alguien te apunta en un descenso; puedes quitarlo en «Mi guía».',
     'Guardamos qué notificaciones de la campana has leído, para que no te salgan otra vez en tus otros dispositivos.',
     'Tus gotas solo las ves tú y el equipo de la guía. Tus insignias salen junto a tu nombre donde elegiste aparecer en los agradecimientos.',
     'Si activas «Contar mi actividad» en «Mi guía», guardamos qué tramos distintos consultas y qué días entras, para tus insignias. No enseñamos a nadie qué has consultado. Si lo desactivas, lo borramos.',

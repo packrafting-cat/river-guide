@@ -4,7 +4,6 @@ import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { onRequest as community } from '../functions/api/community/[[path]].js';
 import { onRequest as companions } from '../functions/api/companions/[[path]].js';
-import { onRequest as mensajes } from '../functions/api/mensajes/[[path]].js';
 import { onRequest as auth } from '../functions/api/auth/[[path]].js';
 import { ensureNews, newInSheet, newsTick } from '../functions/_lib/companeros-avisos.js';
 import { ensureLinks } from '../functions/_lib/links.js';
@@ -55,7 +54,8 @@ test('un descenso aprobado avisa a cada compañero por donde ha elegido, y a qui
   assert.deepEqual({ ...w.bell('angel')[0] }, { title: '🛶 Te han apuntado en un descenso', body: 'Cabriel · Vadocañas, 20 de diciembre de 2026. Lo ha añadido Eva.', url: '/?t=cabriel-t1', kind: 'companeros' });
   assert.deepEqual([w.bell('josemi').length, w.bell('eva').length], [1, 0]);
   assert.deepEqual(w.pushes, ['https://push.example/si'], 'push solo donde ha elegido este tipo');
-  assert.deepEqual(w.mails.map((m) => m.To[0].Email), ['angel@example.org'], 'Josemi dio su email cuando solo era para recuperar la cuenta');
+  assert.deepEqual(w.mails.map((m) => m.To[0].Email), ['angel@example.org', 'josemi@example.org'], 'encendido mientras no se quite');
+  assert.doesNotMatch(w.mails[0].TextPart, /Hasta ahora/); assert.match(w.mails[1].TextPart, /Hasta ahora usábamos tu email solo para recuperar/);
   assert.match(w.mails[0].TextPart, /Cabriel · Vadocañas\. 20 de diciembre de 2026\. Lo ha añadido Eva\.[\s\S]*\/\?t=cabriel-t1[\s\S]*\/mi\/#cuenta/);
   await w.mark(id, 'open'); await w.mark(id, 'ok'); await w.tick(); assert.equal(w.bell('angel').length, 1, 'volver a aprobar no repite');
 });
@@ -88,15 +88,15 @@ test('hoja: la primera vez no hay nada nuevo y corregir una fecha no avisa', () 
   assert.deepEqual(n(data(['Sil', 'A', '2026-05-01', 'x']), data(['Sil', 'A', '2026-05-02', 'x'])), []);
   assert.deepEqual(n(data(['Sil', 'A', '2026-05-01', 'x']), data(['Sil', 'A', '2026-05-01', 'x', 'y'], ['Sil', 'A', '2026-06-01', 'x'])), ['y Sil 2026-05-01', 'x Sil 2026-06-01']);
 });
-test('el email se ofrece en la campana, se enciende y se apaga; borrar la cuenta lo borra todo', async (t) => {
-  const w = await world(t), id = await w.add(null, ['Josemi', 'Eva Pons']);
-  await w.mark(id, 'ok'); await w.tick();
-  const mios = async (u) => (await w.call(mensajes, 'mensajes/mios', u, 'POST', {})).j, me = async (u) => (await w.call(auth, 'auth/me', u, 'GET')).j.account.mailCompanion;
-  assert.deepEqual([(await mios('josemi')).offer, (await mios('eva')).offer, (await mios('angel')).offer, w.mails.length], [true, undefined, undefined, 0]);
-  assert.equal((await w.call(auth, 'auth/avisos', null, 'PUT', { companion: true })).s, 401);
-  assert.equal(await me('josemi'), null); await w.call(auth, 'auth/avisos', 'josemi', 'PUT', { companion: true, lang: 'ca' }); assert.equal(await me('josemi'), true);
-  assert.equal((await mios('josemi')).offer, undefined);
-  await w.mark(await w.add(null, ['Josemi'], { date: '2026-12-02' }), 'ok'); await w.tick(); assert.match(w.mails[0].Subject, /T’han apuntat/);
+test('el email va encendido, el cambio se explica una vez y se puede quitar; borrar la cuenta lo borra todo', async (t) => {
+  const w = await world(t), me = async (u) => (await w.call(auth, 'auth/me', u, 'GET')).j.account.mailCompanion;
+  const go = async (date) => { w.mails.length = 0; await w.mark(await w.add(null, ['Josemi', 'Eva Pons'], { date }), 'ok'); await w.tick(); return w.mails.map((m) => [m.To[0].Email, /Hasta ahora/.test(m.HTMLPart)]); };
+  assert.deepEqual([await me('josemi'), await me('eva')], [true, false]);
+  assert.deepEqual(await go('2026-12-01'), [['josemi@example.org', true]], 'Eva lo había quitado');
+  assert.deepEqual(await go('2026-12-02'), [['josemi@example.org', false]]);
+  assert.equal((await w.call(auth, 'auth/avisos', null, 'PUT', { companion: false })).s, 401);
+  await w.call(auth, 'auth/avisos', 'josemi', 'PUT', { companion: false, lang: 'es' }); assert.equal(await me('josemi'), false);
+  assert.deepEqual(await go('2026-12-03'), []); assert.equal(w.bell('josemi').length, 3, 'la campana sigue');
   await deleteAccount(w.db, 'josemi'); for (const q of ['comp_news', 'mail_avisos']) assert.equal(w.sql.prepare(`SELECT COUNT(*) AS n FROM ${q} WHERE uid = 'josemi'`).get().n, 0, q);
 });
 test('el email en los seis idiomas, con los nombres escapados', () => {

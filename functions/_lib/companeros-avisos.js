@@ -6,8 +6,8 @@
  * fila de la hoja. Nunca al enviarlo: así nadie puede usar el formulario para escribir a otras personas. Sale unos minutos después, de
  * 9 a 21 h de España, todo lo de una persona junto. Lo llaman las visitas y mensajes-programados.yml (functions/api/mensajes/).
  *
- * El email: mail_avisos.companion = 1. Se enciende al confirmar un email, donde ya se dice. Quien lo dio antes, cuando
- * se prometía que era solo para recuperar la cuenta, no tiene fila: se le ofrece en la campana y en «Mi guía».
+ * El email va encendido para todos y se quita en «Mi guía» (Sergi, 27/12/2026): solo mail_avisos.companion = 0 lo apaga. Sin fila es alguien
+ * que dio su email cuando se decía que era solo para recuperar la cuenta: el primero que recibe explica el cambio.
  */
 import { accountId } from './accounts.js';
 import { kindsOf, record } from './avisos.js';
@@ -37,11 +37,11 @@ export const newsOnDelete = ['DELETE FROM comp_news WHERE uid = ?', 'DELETE FROM
 /** Lo ya avisado se recuerda un año, para no repetirlo si el mismo descenso llega después por la hoja. */
 export const tidyNews = async (db, now = Date.now()) => { await ensureNews(db); await db.prepare('DELETE FROM comp_news WHERE at < ?').bind(now - 365 * 864e5).run(); };
 
-/** El email de una cuenta: true, false o null (nunca ha elegido). */
+/** El email de una cuenta: encendido mientras no lo quite. */
 export async function mailPref(db, uid) {
   await ensureNews(db);
   const r = await db.prepare('SELECT companion FROM mail_avisos WHERE uid = ?').bind(uid).first();
-  return r ? !!r.companion : null;
+  return !r || !!r.companion;
 }
 export async function setMailPref(db, uid, on, lang) {
   await ensureNews(db);
@@ -120,7 +120,7 @@ export function newsText(rows) {
 }
 
 async function mailTo(db, env, uid, rows, url, origin) {
-  const pref = mailReady(env) && rows.length && await db.prepare('SELECT m.lang, u.name FROM mail_avisos m JOIN auth_users u ON u.id = m.uid WHERE m.uid = ? AND m.companion = 1').bind(uid).first();
+  const pref = mailReady(env) && rows.length && await db.prepare('SELECT u.name, m.lang, m.uid IS NULL AS first FROM auth_users u LEFT JOIN mail_avisos m ON m.uid = u.id WHERE u.id = ? AND COALESCE(m.companion, 1) = 1').bind(uid).first();
   if (!pref) return 'no';
   for (const q of [...EMAIL_TABLES, ...MAIL_TABLES]) await db.prepare(q).run();
   const saved = await db.prepare('SELECT enc FROM auth_emails WHERE user_id = ?').bind(uid).first();
@@ -128,8 +128,12 @@ async function mailTo(db, env, uid, rows, url, origin) {
   const t = Math.floor(Date.now() / 1000);
   if ((await db.prepare("SELECT COUNT(*) AS n FROM mail_log WHERE kind = 'companion' AND at >= ?").bind(t - (t % 86400)).first()).n >= MAX_MAILS) return 'full';
   const to = await openEmail(env, saved.enc, uid), [who] = await indexes(env, to);
-  return sendMail(db, env, { kind: 'companion', to, who, lang: pref.lang, url: origin + url, t, notify: (m) => notifyAdmins(db, m),
-    data: { name: pref.name, trips: rows.map((r) => ({ place: place(r), day: dayOf(r), who: r.who, fresh: !!r.fresh })), prefs: `${origin}/mi/#cuenta` } });
+  // Sin idioma guardado, el de la lista de socios.
+  const lang = pref.lang || (await db.prepare('SELECT lang FROM socios WHERE uid = ? LIMIT 1').bind(uid).first().catch(() => null))?.lang;
+  const r = await sendMail(db, env, { kind: 'companion', to, who, lang, url: origin + url, t, notify: (m) => notifyAdmins(db, m),
+    data: { name: pref.name, trips: rows.map((r) => ({ place: place(r), day: dayOf(r), who: r.who, fresh: !!r.fresh })), prefs: `${origin}/mi/#cuenta`, first: !!pref.first } });
+  if (r === 'sent' && pref.first) await startMailPref(db, uid, lang);
+  return r;
 }
 const hour = (d) => Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', hourCycle: 'h23' }).format(d));
 
