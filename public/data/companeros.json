@@ -6,12 +6,12 @@
     "socio": true,
     "role": "socio",
     "owner": 1,
-    "descents": 423,
-    "days": 352,
+    "descents": 424,
+    "days": 353,
     "first": "2003-08-18",
-    "last": "2026-12-20",
+    "last": "2026-12-27",
     "rivers": 134,
-    "km": 5131,
+    "km": 5141,
     "countries": [
       "España",
       "Catalunya",
@@ -71,12 +71,12 @@
     "avatar": null,
     "socio": true,
     "role": "socio",
-    "descents": 65,
-    "days": 61,
+    "descents": 66,
+    "days": 62,
     "first": "2024-12-06",
-    "last": "2026-12-13",
-    "rivers": 33,
-    "km": 746,
+    "last": "2026-12-27",
+    "rivers": 34,
+    "km": 756,
     "countries": [
       "Francia",
       "España",
@@ -257,6 +257,26 @@
     ]
   },
   {
+    "id": "fredy",
+    "name": "Fredy",
+    "avatar": null,
+    "role": "honor",
+    "about": "Nos abre las puertas de Govin Kayak (Galicia y Gredos) y de Rafting Ésera: el Galicia Packraft Tour, los descensos en Gredos y el Ésera.",
+    "descents": 33,
+    "days": 26,
+    "first": "2024-03-08",
+    "last": "2026-12-27",
+    "rivers": 19,
+    "km": 285,
+    "countries": [
+      "España",
+      "Italia",
+      "Francia",
+      "Catalunya",
+      "India"
+    ]
+  },
+  {
     "id": "ivan-casanovas",
     "name": "Iván Casanovas",
     "avatar": null,
@@ -273,26 +293,6 @@
       "Catalunya",
       "Marruecos",
       "Francia"
-    ]
-  },
-  {
-    "id": "fredy",
-    "name": "Fredy",
-    "avatar": null,
-    "role": "honor",
-    "about": "Nos abre las puertas de Govin Kayak (Galicia y Gredos) y de Rafting Ésera: el Galicia Packraft Tour, los descensos en Gredos y el Ésera.",
-    "descents": 32,
-    "days": 25,
-    "first": "2024-03-08",
-    "last": "2026-11-20",
-    "rivers": 19,
-    "km": 275,
-    "countries": [
-      "España",
-      "Italia",
-      "Francia",
-      "Catalunya",
-      "India"
     ]
   },
   {
@@ -389,6 +389,25 @@
     ]
   },
   {
+    "id": "raquel-linares",
+    "name": "Raquel Linares",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 25,
+    "days": 20,
+    "first": "2026-07-02",
+    "last": "2026-12-27",
+    "rivers": 11,
+    "km": 300,
+    "countries": [
+      "España",
+      "Catalunya",
+      "India",
+      "Francia"
+    ]
+  },
+  {
     "id": "edu-porras",
     "name": "Edu Porras",
     "avatar": null,
@@ -402,25 +421,6 @@
       "Francia",
       "España",
       "Catalunya"
-    ]
-  },
-  {
-    "id": "raquel-linares",
-    "name": "Raquel Linares",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "descents": 24,
-    "days": 19,
-    "first": "2026-07-02",
-    "last": "2026-12-13",
-    "rivers": 10,
-    "km": 290,
-    "countries": [
-      "España",
-      "Catalunya",
-      "India",
-      "Francia"
     ]
   },
   {
@@ -459,12 +459,12 @@
     "id": "javi-de-alicante",
     "name": "Javi de Alicante",
     "avatar": null,
-    "descents": 20,
-    "days": 12,
+    "descents": 21,
+    "days": 13,
     "first": "2024-06-03",
-    "last": "2025-06-21",
+    "last": "2026-12-27",
     "rivers": 10,
-    "km": 150,
+    "km": 160,
     "countries": [
       "España",
       "Italia",
@@ -691,6 +691,21 @@
     ]
   },
   {
+    "id": "el-holandes-errante",
+    "name": "Max",
+    "avatar": null,
+    "descents": 12,
+    "days": 8,
+    "first": "2023-06-24",
+    "last": "2026-12-27",
+    "rivers": 3,
+    "km": 97,
+    "countries": [
+      "Eslovenia",
+      "España"
+    ]
+  },
+  {
     "id": "nuria",
     "name": "Nuria Izquierdo",
     "avatar": null,
@@ -717,20 +732,6 @@
     "km": 140,
     "countries": [
       "India"
-    ]
-  },
-  {
-    "id": "el-holandes-errante",
-    "name": "Max",
-    "avatar": null,
-    "descents": 11,
-    "days": 7,
-    "first": "2023-06-24",
-    "last": "2025-06-29",
-    "rivers": 2,
-    "km": 87,
-    "countries": [
-      "Eslovenia"
     ]
   },
   {
@@ -900,6 +901,23 @@
     ]
   },
   {
+    "id": "jose-mijares",
+    "name": "Jose Mijares",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 7,
+    "days": 7,
+    "first": "2025-10-08",
+    "last": "2026-12-27",
+    "rivers": 2,
+    "km": 210,
+    "countries": [
+      "Albania",
+      "España"
+    ]
+  },
+  {
     "id": "marta-breto",
     "name": "Marta Bretó",
     "avatar": null,
@@ -980,22 +998,6 @@
       "Croacia",
       "Bosnia y Herzegovina",
       "Montenegro"
-    ]
-  },
-  {
-    "id": "jose-mijares",
-    "name": "Jose Mijares",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "descents": 6,
-    "days": 6,
-    "first": "2025-10-08",
-    "last": "2025-10-13",
-    "rivers": 1,
-    "km": 200,
-    "countries": [
-      "Albania"
     ]
   },
   {
