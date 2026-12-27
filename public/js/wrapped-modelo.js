@@ -172,7 +172,7 @@ export function cleanDesign(x) {
   const o = x && typeof x === 'object' ? x : {}, map = (v, ok) => Object.fromEntries(Object.entries(v && typeof v === 'object' ? v : {}).filter(([k, y]) => /^[\w-]{1,80}$/.test(k) && ok(y)));
   const num = (n, a, b) => typeof n === 'number' && n >= a && n <= b;
   return {
-    palette: typeof o.palette === 'string' ? o.palette : '', tint: o.tint === true, persona: PERSONAS.some((p) => p.id === o.persona) ? o.persona : '',
+    palette: typeof o.palette === 'string' ? o.palette : '', tint: o.tint === true, music: ['ritmo', 'calma', 'no'].includes(o.music) ? o.music : 'ritmo', persona: PERSONAS.some((p) => p.id === o.persona) ? o.persona : '',
     titles: map(o.titles, (t) => typeof t === 'string' && t.length <= 40), hidden: Array.isArray(o.hidden) ? o.hidden.filter((h) => SLIDES.some((s) => s.id === h)) : [],
     photos: map(o.photos, (p) => p && isOwnPhoto(p.src) && num(p.x, 0, 1) && num(p.y, 0, 1) && num(p.z, 1, 3)),
   };

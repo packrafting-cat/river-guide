@@ -3,7 +3,8 @@
 import { getMe, setMe, meIsLinked } from '/js/me.js?v=2';
 import { ALL, SLIDES, PERSONAS, wrapped, rowsOf, yearsOf, defaultYear, slidesFor, titleOf, shareText, photosFor, cleanDesign, bare } from '/js/wrapped-modelo.js';
 import { W, H, PALETTES, fmt, setLanguage, draw, loadFonts, loadImage, photoUrl, flagUrl } from '/js/wrapped-lienzo.js';
-import { canRecord, makeVideo, seconds } from '/js/wrapped-video.js';
+import { HOLD, canRecord, makeVideo, seconds } from '/js/wrapped-video.js';
+import { MUSIC, compose } from '/js/wrapped-musica.js';
 
 const box = document.querySelector('#wrapped'), $ = (s) => box.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -72,26 +73,40 @@ async function send(list) {
 }
 
 // ------------------------------------------------------------- vídeo
-let film = null, making = null;
+let film = null, making = null, playing = null;
+const hush = () => { try { playing?.src?.stop(); playing?.ctx.close(); } catch { /* ya estaba parada */ } playing = null; const b = $('[data-try]'); if (b) b.textContent = '▶ Escuchar la música'; };
+/** Un trozo de la música, antes de hacer el vídeo. */
+async function listen(b) {
+  if (playing) { hush(); return; }
+  const mine = playing = { ctx: new AudioContext() }; b.textContent = '■ Parar';
+  try { const buf = await compose(w, design.music, HOLD * 4 + 0.8, HOLD); if (playing !== mine) return; mine.src = mine.ctx.createBufferSource(); mine.src.buffer = buf; mine.src.connect(mine.ctx.destination); mine.src.onended = () => { if (playing === mine) hush(); }; mine.src.start(); } catch { hush(); say('Este navegador no puede tocar la música.'); }
+}
 /** El vídeo hecho deja de valer en cuanto cambia algo. */
 function dropVideo() {
+  hush();
   making?.abort(); making = null; if (film) URL.revokeObjectURL(film.url); film = null;
   const v = $('#wr-video'); if (!v) return; v.innerHTML = '';
-  if (!canRecord() || !shown().length) return;
-  v.innerHTML = `<button type="button" class="btn">🎬 Crear vídeo para reel (${seconds(shown().length)} s)</button>`; v.firstChild.onclick = record;
+  v.hidden = !canRecord() || !shown().length; if (v.hidden) return;
+  v.innerHTML = `<h2>🎬 Tu vídeo para reel</h2><p>Tus láminas en movimiento, en vertical. Dura ${seconds(shown().length)} segundos.</p>
+    <fieldset class="wr-music"><legend>Música</legend>${Object.entries(MUSIC).map(([k, n]) => `<label><input type="radio" name="wr-music" value="${k}"${design.music === k ? ' checked' : ''}>${n}</label>`).join('')}</fieldset>
+    <p class="wr-song"><button type="button" class="btn-link" data-try${design.music === 'no' ? ' hidden' : ''}>▶ Escuchar la música</button></p>
+    <button type="button" class="btn wr-make">Crear vídeo</button><p class="wr-tip">La música se compone aquí con los km de tus meses: es solo tuya y no tiene derechos de nadie.</p>`;
+  v.querySelector('.wr-make').onclick = record; v.querySelector('[data-try]').onclick = (e) => listen(e.target);
+  v.querySelectorAll('[name=wr-music]').forEach((r) => { r.onchange = () => { design.music = r.value; save(); hush(); v.querySelector('[data-try]').hidden = r.value === 'no'; }; });
 }
 async function record() {
-  const v = $('#wr-video'), ctl = making = new AbortController(), who = me, y = w.year;
+  const v = $('#wr-video'), ctl = making = new AbortController(), who = me, y = w.year, music = design.music; hush();
+  const ctx = music !== 'no' && 'AudioContext' in window ? new AudioContext() : null; // se abre con el toque: luego el móvil no deja
   v.innerHTML = '<p>Creando el vídeo… <b>0 %</b></p><progress max="1" value="0" aria-label="Creando el vídeo"></progress><p class="muted">Se hace en tu dispositivo. No cierres ni cambies de pantalla.</p><button type="button" class="btn">Cancelar</button>';
   v.querySelector('button').onclick = dropVideo; const lock = await navigator.wakeLock?.request('screen').catch(() => null);
   try {
-    const blob = await makeVideo(await Promise.all(shown().map(scene)), { signal: ctl.signal, progress: (p) => { if (making !== ctl) return; v.querySelector('b').textContent = `${Math.round(p * 100)} %`; v.querySelector('progress').value = p; } });
+    const { blob, sound } = await makeVideo(await Promise.all(shown().map(scene)), { signal: ctl.signal, music, ctx, progress: (p) => { if (making !== ctl) return; v.querySelector('b').textContent = `${Math.round(p * 100)} %`; v.querySelector('progress').value = p; } });
     if (making !== ctl) return; making = null;
     const file = new File([blob], `wrapped-${y}-${who.id}.${/mp4/.test(blob.type) ? 'mp4' : 'webm'}`, { type: blob.type }), can = canShare([file]); film = { url: URL.createObjectURL(blob) };
-    v.innerHTML = `<video src="${film.url}" controls playsinline muted loop></video><div class="wr-row"><button type="button" class="btn primary"${can ? '' : ' hidden'}>Compartir vídeo</button><button type="button" class="btn">Descargar vídeo</button></div><p class="muted">Va sin música: ponla en Instagram o TikTok al publicarlo.${/webm/.test(blob.type) ? ' Este navegador lo guarda en WebM, que Instagram no admite. Con Chrome o Safari sale en MP4.' : ''}</p>`;
-    v.querySelector('video').play().catch(() => {});
-    const [a, b] = v.querySelectorAll('button'); a.onclick = () => send([file]); b.onclick = () => download([file]);
-  } catch (e) { if (making === ctl) { dropVideo(); if (e.name !== 'AbortError') say('Este navegador no ha podido crear el vídeo. Prueba con Chrome o Safari, o comparte las láminas.'); } } finally { lock?.release?.().catch(() => {}); }
+    v.innerHTML = `<video src="${film.url}" controls playsinline${sound ? '' : ' muted'} loop></video><div class="wr-row"><button type="button" class="btn primary"${can ? '' : ' hidden'}>Compartir vídeo</button><button type="button" class="btn">Descargar vídeo</button></div><p class="muted">${sound ? 'Lleva tu música: puedes publicarlo tal cual.' : 'Va sin audio: puedes ponerle música en Instagram o TikTok al publicarlo.'}</p>${/webm/.test(blob.type) || ['opus', 'otro'].includes(sound) ? '<p class="muted">Este navegador lo guarda en un formato que Instagram puede rechazar. Si te pasa, hazlo desde el móvil con Chrome o Safari.</p>' : ''}<button type="button" class="btn-link" data-again>Hacer otro</button>`;
+    v.querySelector('video').play().catch(() => {}); v.querySelector('[data-again]').onclick = dropVideo;
+    const [a, b] = v.querySelectorAll('.wr-row button'); a.onclick = () => send([file]); b.onclick = () => download([file]);
+  } catch (e) { if (making === ctl) { dropVideo(); if (e.name !== 'AbortError') say('Este navegador no ha podido crear el vídeo. Prueba con Chrome o Safari, o comparte las láminas.'); } } finally { lock?.release?.().catch(() => {}); ctx?.close().catch(() => {}); }
 }
 
 // ------------------------------------------------------------- pantalla
@@ -106,9 +121,9 @@ function editor() {
     <div class="wr-stage"><div class="wr-card"><canvas id="wr-cv" width="720" height="1280" role="img"></canvas></div>
       <div class="wr-nav"><button type="button" class="btn" id="wr-prev" aria-label="Lámina anterior">←</button><span id="wr-pos" aria-live="polite"></span><button type="button" class="btn" id="wr-next" aria-label="Lámina siguiente">→</button></div></div>
     <div class="wr-side">
+      <section class="wr-video" id="wr-video"></section>
       <section class="wr-share"><button type="button" class="btn primary" id="wr-all" disabled>Preparando las láminas…</button>
         <div class="wr-row"><button type="button" class="btn" id="wr-one">Compartir solo esta</button><button type="button" class="btn" id="wr-down">Descargar esta</button></div>
-        <div class="wr-video" id="wr-video"></div>
         <p class="wr-msg" id="wr-msg" role="status"></p>
         <p class="muted">En Instagram, elige «Historias» y salen todas seguidas. Etiqueta a <b>@packrafting_cat</b> y las compartimos.</p>
         <div class="share-row"><a class="sh sh-wa" href="https://wa.me/?text=${e(text)}" target="_blank" rel="noopener">WhatsApp</a><a class="sh sh-tg" href="https://t.me/share/url?url=${e(link())}&text=${e(say1)}" target="_blank" rel="noopener">Telegram</a><a class="sh sh-fb" href="https://www.facebook.com/sharer/sharer.php?u=${e(link())}" target="_blank" rel="noopener">Facebook</a><button type="button" class="sh" id="wr-copy">Copiar texto y enlace</button></div>

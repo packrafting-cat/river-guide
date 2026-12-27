@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { FLAGS, wrapped, placesOf, communityOf, defaultYear, slidesFor, cleanDesign, photosFor, isOwnPhoto, yearsOf, rowsOf } from '../public/js/wrapped-modelo.js';
+import { score } from '../public/js/wrapped-musica.js';
 import { traerFoto } from '../functions/_lib/laminas.js';
 
 const people = [{ id: 'ana', name: 'Ana', owner: 1, km: 900, descents: 50, first: '2010-05-01' }, { id: 'leo', name: 'Leo' }, { id: 'mar', name: 'Mar' }];
@@ -48,6 +49,11 @@ test('medallas y comparativa: con pocos compañeros no se compara, y la titular 
   assert.equal(wrapped(cal, people[1], people, trips, '2026').versus, null);
   const w = wrapped(c2, many[1], many, trips, '2026'); assert.ok(w.medals.some((m) => m.id === 'km' && m.place === 1)); assert.ok(w.versus[0].beats > 0.8 && w.versus[0].mine > w.versus[0].mean);
   assert.equal(wrapped(c2, many[0], many, trips, '2026').medals.length, 0);
+});
+test('la música sale de los km de cada mes y es de cada persona', () => {
+  const w = wrapped(cal, people[1], people, trips, '2026'), a = score(w);
+  assert.equal(a.tune.filter((n) => n !== null).length, 3); assert.ok(a.tune[8] > a.tune[9]); assert.deepEqual(a, score(w));
+  assert.equal(cleanDesign({}).music, 'ritmo'); assert.equal(cleanDesign({ music: 'no' }).music, 'no');
 });
 test('solo se proponen fotos de los álbumes de la guía', () => {
   const lh = 'https://lh3.googleusercontent.com/pw/abc';

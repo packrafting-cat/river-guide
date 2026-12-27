@@ -10,7 +10,14 @@
 .wr-find ul{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 4px);margin:0;padding:4px;list-style:none;max-height:min(320px,45vh);overflow:auto;background:var(--panel,#fff);border:1px solid var(--line,#c9d6dc);border-radius:10px;box-shadow:0 10px 30px #0003}
 .wr-find li{padding:10px;min-height:24px;border-radius:7px;cursor:pointer}.wr-find li[aria-selected=true]{background:#1a8a8026}
 .wr-who select:last-child{width:auto}
-.wr-video{display:grid;gap:8px;margin-top:8px}.wr-video p{margin:0}.wr-video progress{width:100%;height:12px}.wr-video video{width:100%;max-width:260px;margin:0 auto;border-radius:12px;background:#000;aspect-ratio:9/16}.wr-video>.btn{width:100%}
+.wr-video{display:grid;gap:10px;padding:18px;border-radius:18px;background:#22063a;color:#fff}.wr-video[hidden]{display:none}
+.wr-video h2{margin:0;font-size:1.25rem;color:#d4ff3f}.wr-video p{margin:0}.wr-video .muted,.wr-video .wr-tip{color:#dccff2;font-size:.85rem}
+.wr-video progress{width:100%;height:12px;accent-color:#d4ff3f}.wr-video video{width:100%;max-width:260px;margin:0 auto;border-radius:12px;background:#000;aspect-ratio:9/16}
+.wr-video .wr-make,.wr-video .btn.primary{width:100%;min-height:54px;background:#d4ff3f;border-color:#d4ff3f;color:#14101f;font-size:1.1rem;font-weight:800}
+.wr-video .btn-link{color:#d4ff3f;min-height:40px;justify-self:start}
+.wr-music{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.wr-music legend{font-size:.9rem;margin-bottom:6px}
+.wr-music label{display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px 6px;text-align:center;border:1px solid #b48bff88;border-radius:10px;font-size:.88rem;cursor:pointer}
+.wr-music input{position:absolute;opacity:0;width:1px;height:1px}.wr-music label:has(:checked){background:#b48bff;color:#14101f;border-color:#b48bff;font-weight:700}.wr-music label:has(:focus-visible){outline:2px solid #fff;outline-offset:2px}
 .wr-who select,.wr-find input,.wr-field input,.wr-field select,.wr-hello input{width:100%;min-height:44px;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line,#c9d6dc);border-radius:10px;background:var(--panel,#fff);color:inherit;box-sizing:border-box}
 .wr-grid{display:grid;gap:20px}
 .wr-stage{max-width:400px;width:100%;margin:0 auto}
