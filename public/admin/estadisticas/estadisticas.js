@@ -170,6 +170,20 @@ function render(r) {
     + table(w.browsers.map((x) => ({ ...x, k: x.k || 'Desconocido' })), [{ t: 'Navegador', k: 'k' }, { t: 'Visitas', k: 'visits' }], { max: 8 });
 }
 
+async function loadAccountActivity() {
+  const box = $('#account-activity'), table = $('#account-activity-table');
+  const r = await api('/api/actividad/admin').catch(() => null);
+  if (!r || r.status === 401 || r.status === 403) { box.hidden = true; table.replaceChildren(); return; }
+  box.hidden = false;
+  if (!r.ok) { table.textContent = 'No se ha podido cargar la actividad de las cuentas.'; return; }
+  const d = await r.json();
+  $('#activity-year').textContent = d.year;
+  const n = x => x == null ? '—' : fmt(x);
+  const people = d.people || [];
+  table.innerHTML = `<p>${fmt(people.filter(x => x.counting).length)} de ${fmt(people.length)} cuentas con conteo activado · ${fmt(people.filter(x => x.public).length)} visibles en el top</p>
+    <div style="overflow:auto"><table><thead><tr><th>Cuenta</th><th>Conteo</th><th>Top público</th><th class="n">Ríos</th><th class="n">Tramos</th><th class="n">Días</th></tr></thead><tbody>${people.map(x => `<tr><td>${esc(x.name)}</td><td>${x.counting ? 'Activo' : 'Desactivado'}</td><td>${x.public ? 'Visible' : 'No visible'}</td><td class="n">${n(x.rios)}</td><td class="n">${n(x.tramos)}</td><td class="n">${n(x.dias)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
 let asked = 0;
 async function load() {
   const days = $('#days').value;
@@ -191,4 +205,4 @@ for (const s of ['#days', '#team']) $(s).addEventListener('change', () => {
   history.replaceState(null, '', u);
   load();
 });
-loadNames().then(() => gate('estadisticas', load));
+loadNames().then(() => gate('estadisticas', async () => { await Promise.all([load(), loadAccountActivity()]); }));

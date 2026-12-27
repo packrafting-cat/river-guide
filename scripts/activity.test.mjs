@@ -67,11 +67,11 @@ test('tope diario e insignias por niveles, sin gotas', async () => {
 });
 test('top: solo quien acepta, con tres personas como mínimo, y sin quien administra', async () => {
   const { env, go, count } = await setup(), d = today();
-  assert.deepEqual((await go(actividad, '', 'ana')).j, { on: false, public: false, owner: false, name: 'ana' });
+  assert.deepEqual((await go(actividad, '', 'ana')).j, { on: false, public: false, show: true, owner: false, name: 'ana' });
   await count('ana', 'leo', 'mar', 'jefe');
   for (const [u, n] of [['ana', 3], ['leo', 3], ['mar', 1], ['jefe', 9]]) for (let i = 0; i < n; i++) await seenSection(env.DB, u, `t${i}`, async () => `R${i}`, d);
   assert.equal((await go(actividad, '', null)).s, 401);
-  assert.deepEqual((await go(actividad, '', 'ana')).j, { on: true, public: false, owner: false, name: 'ana' });
+  assert.deepEqual((await go(actividad, '', 'ana')).j, { on: true, public: false, show: false, owner: false, name: 'ana' });
   for (const u of ['ana', 'leo', 'jefe']) await go(actividad, '', u, 'PUT', { on: true, show: true });
   let t = (await go(actividad, 'top')).j; assert.deepEqual([t.people, t.lists], [2, null]);
   await go(actividad, '', 'mar', 'PUT', { on: true, show: true });
@@ -79,7 +79,7 @@ test('top: solo quien acepta, con tres personas como mínimo, y sin quien admini
   assert.deepEqual(t.lists.tramos, [{ name: 'ana', n: 3, place: 1 }, { name: 'leo', n: 3, place: 1 }, { name: 'mar', n: 1, place: 3 }]);
   assert.ok(!/jefe|"t0"|uid/.test(JSON.stringify(t)), 'ni quien administra, ni qué se ha consultado');
   // Dejar de contar borra lo contado, quita del top y no vuelve a apuntar.
-  assert.deepEqual((await go(actividad, '', 'mar', 'PUT', { on: false, show: true })).j, { on: false, public: false });
+  assert.deepEqual((await go(actividad, '', 'mar', 'PUT', { on: false, show: true })).j, { on: false, public: false, show: true });
   await seenSection(env.DB, 'mar', 't5', async () => 'R'); await seenDay(env.DB, 'mar');
   assert.deepEqual((await activityOf(env.DB, ['mar'])).mar, { rios: 0, tramos: 0, dias: 0 });
   assert.equal((await go(actividad, 'top')).j.lists, null);
@@ -104,4 +104,24 @@ test('las gotas de los push no alargan la caducidad', () => {
   assert.equal(balance([p], at('2027-07-01')).expires.slice(0, 10), '2029-06-01');
   // Si lo anterior ya había caducado, empiezan un plazo propio.
   assert.equal(balance([a, { ...p, at: at('2028-06-01') }], at('2028-07-01')).total, 20);
+});
+
+test('preferencia pública por defecto, exclusión persistente y cifras privadas del responsable', async () => {
+  const { env, go } = await setup();
+  const day = today();
+  assert.equal((await go(actividad, '', 'ana')).j.show, true);
+  await go(actividad, '', 'ana', 'PUT', { on: true, show: false });
+  await seenSection(env.DB, 'ana', 't-privado', async () => 'Río privado', day);
+  await seenDay(env.DB, 'ana', day);
+  const r = await go(actividad, 'admin', 'jefe');
+  assert.equal(r.s, 200);
+  assert.deepEqual(r.j.people.find(x => x.name === 'ana'), { name:'ana', counting:true, public:false, rios:1, tramos:1, dias:1 });
+  assert.equal(r.j.people.find(x => x.name === 'leo').rios, null);
+  assert.ok(!JSON.stringify(r.j).includes('t-privado') && !JSON.stringify(r.j).includes('Río privado'));
+  assert.equal((await go(actividad, 'admin', 'ana')).s, 403);
+  assert.equal((await go(actividad, 'admin', null)).s, 401);
+  assert.equal((await go(actividad, 'top')).j.people, 0);
+  await go(actividad, '', 'ana', 'PUT', { on: false, show: false });
+  assert.equal((await go(actividad, '', 'ana')).j.show, false);
+  assert.equal((await go(actividad, 'admin', 'jefe')).j.people.find(x => x.name === 'ana').tramos, null);
 });

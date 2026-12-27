@@ -2,9 +2,9 @@
  * Uso de la guía con cuenta: insignias Rastreador, Lector y Habitual, el top de los más activos y las gotas por activar los push.
  *
  * act_views: cada tramo abierto, una vez al año por cuenta (repetir la ficha no suma). act_days: días en que se ha entrado.
- * act_people: solo se cuenta a quien lo ha activado (off = 0); «public» sale en el top. Sin fila: no se cuenta nada.
+ * act_people: solo se cuenta a quien lo ha activado (off = 0); «public» conserva la preferencia del top (por defecto sí); solo se publica si off = 0. Sin fila: no se cuenta nada.
  * Desactivarlo borra lo contado.
- * La lista de tramos de una persona no la devuelve ninguna ruta, tampoco en administración. Sin cuenta no se guarda nada aquí.
+ * La lista de tramos de una persona no la devuelve ninguna ruta; administración solo ve cifras agregadas. Sin cuenta no se guarda nada aquí.
  * La actividad no da gotas.
  */
 import { riverId } from '../../public/js/preferidos-modelo.js';
@@ -71,17 +71,18 @@ export async function activityOf(db, uids) {
 export async function settingsOf(db, uid) {
   await ensureActivity(db);
   const r = await db.prepare('SELECT off, public FROM act_people WHERE uid = ?').bind(uid).first();
-  return { on: r?.off === 0, public: !!r?.public };
+  const on = r?.off === 0, show = r ? !!r.public : true;
+  return { on, public: on && show, show };
 }
 /** Dejar de contar borra lo contado y quita del top. */
 export async function saveSettings(db, uid, { on, show }) {
   await ensureActivity(db);
-  const pub = on && show ? 1 : 0;
+  const pub = show ? 1 : 0;
   await db.batch([
     db.prepare('INSERT INTO act_people (uid, off, public) VALUES (?1, ?2, ?3) ON CONFLICT(uid) DO UPDATE SET off = ?2, public = ?3').bind(uid, on ? 0 : 1, pub),
     ...(on ? [] : ['act_views', 'act_days'].map((t) => db.prepare(`DELETE FROM ${t} WHERE uid = ?`).bind(uid))),
   ]);
-  return { on, public: !!pub };
+  return { on, public: on && !!pub, show: !!pub };
 }
 
 /** Top del año, solo con quien ha aceptado. Quien administra la guía no compite. → { year, people, min, lists } · lists: null si faltan personas. */
@@ -96,6 +97,22 @@ export async function activityTop(db, year = Number(today().slice(0, 4))) {
   const people = n.results[0].n;
   const rank = (rows, k) => rows.map((x) => ({ name: x.name, n: x[k], place: 1 + rows.filter((y) => y[k] > x[k]).length })).sort((a, b) => a.place - b.place || a.name.localeCompare(b.name, 'es')).slice(0, TOP);
   return { year, people, min: MIN_PEOPLE, lists: people < MIN_PEOPLE ? null : { rios: rank(v.results, 'rios'), tramos: rank(v.results, 'tramos'), dias: rank(d.results, 'dias') } };
+}
+
+/** Solo para el responsable: cifras anuales por cuenta que activó el conteo, incluidas las ocultas del top. Sin historial de navegación ni identificadores. */
+export async function activityAdmin(db, year = Number(today().slice(0, 4))) {
+  await ensureActivity(db);
+  const { results } = await db.prepare(`SELECT u.name, u.role, p.off, p.public,
+    CASE WHEN p.off = 0 THEN COALESCE(v.rios, 0) END AS rios,
+    CASE WHEN p.off = 0 THEN COALESCE(v.tramos, 0) END AS tramos,
+    CASE WHEN p.off = 0 THEN COALESCE(d.dias, 0) END AS dias
+    FROM auth_users u LEFT JOIN act_people p ON p.uid = u.id
+    LEFT JOIN (SELECT uid, COUNT(DISTINCT river) AS rios, COUNT(*) AS tramos FROM act_views WHERE year = ? GROUP BY uid) v ON v.uid = u.id
+    LEFT JOIN (SELECT uid, COUNT(*) AS dias FROM act_days WHERE day LIKE ? GROUP BY uid) d ON d.uid = u.id
+    WHERE u.status = 'active' ORDER BY COALESCE(d.dias,0) DESC, COALESCE(v.tramos,0) DESC, u.name`).bind(year, `${year}-%`).all();
+  return { year, people: results.map(({ name, role, off, public: pub, rios, tramos, dias }) => ({
+    name, counting: off === 0, public: off === 0 && !!pub && role !== 'owner', rios, tramos, dias,
+  })) };
 }
 
 // ------------------------------------------------------------------ gotas por activar los push
