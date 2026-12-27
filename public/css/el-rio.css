@@ -26,3 +26,4 @@
 .er-end{text-align:center;padding:20px 0 30px;min-height:60px}.er-end .er-acts{justify-content:center}
 @media (prefers-reduced-motion:reduce){.er-roll.wait{animation:none}}
 .er-ask{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:0 0 26px;padding:16px 18px;border-radius:16px;background:#ffc43d;color:#0b2230}.er-ask p{margin:0;flex:1 1 220px}.er-ask .btn.primary{min-height:46px;display:inline-flex;align-items:center;background:#0b2230;border-color:#0b2230;color:#fff}
+.er-tramo{position:absolute;left:12px;bottom:12px;padding:5px 10px;border-radius:99px;background:#0b2230cc;color:#fff;font-size:.78rem}.er-wait:empty{aspect-ratio:16/10;background:#17435a}

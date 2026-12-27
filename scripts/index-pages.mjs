@@ -793,15 +793,15 @@ export async function wrappedPage(publicDir, site) {
 export async function elRioPage(publicDir, site) {
   return shellPage(await template(publicDir, 'el-rio'), site, {
     path: 'el-rio', title: 'El Río', desc: 'Las últimas salidas al río de Packrafting.cat, con fotos, caudales de hoy, recuerdos y retos.',
-    h1: 'El Río', lead: 'Las salidas de todos, una detrás de otra.', body: `<div id="el-rio">${wrappedWait()}</div>`, script: '/js/el-rio.js?v=1',
-  }).replace('</head>', '  <link rel="stylesheet" href="/css/el-rio.css?v=1">\n</head>');
+    h1: 'El Río', lead: 'Las salidas de todos, una detrás de otra.', body: `<div id="el-rio">${wrappedWait()}</div>`, script: '/js/el-rio.js?v=2',
+  }).replace('</head>', '  <link rel="stylesheet" href="/css/el-rio.css?v=2">\n</head>');
 }
 
 /** /compartir/: de una salida, una historia, un reel, un post o un mensaje de WhatsApp (js/compartir.js). En pruebas: no se indexa. */
 export async function compartirPage(publicDir, site) {
   return shellPage(await template(publicDir, 'compartir'), site, {
     path: 'compartir', title: 'Compartir una salida', desc: 'Prepara una historia, un reel, un post o un mensaje de WhatsApp con las fotos y los datos de tu salida al río.',
-    h1: 'Compartir una salida', lead: 'Tus fotos y tus datos, listos para enviar.', body: `<div id="compartir">${wrappedWait()}</div>`, script: '/js/compartir.js?v=1',
+    h1: 'Compartir una salida', lead: 'Tus fotos y tus datos, listos para enviar.', body: `<div id="compartir">${wrappedWait()}</div>`, script: '/js/compartir.js?v=2',
   }).replace('</head>', '  <link rel="stylesheet" href="/css/compartir.css?v=1">\n</head>');
 }
 

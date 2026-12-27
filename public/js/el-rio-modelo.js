@@ -22,6 +22,8 @@ export function outings(cal, people) {
     const rivers = uniq(rows.map((e) => e.r)), grades = rows.filter((e) => e.g1).sort((a, b) => b.g1 - a.g1), km = rows.reduce((a, e) => a + kmOf(e), 0);
     out.push({ kind: 'salida', id: `${rows[0].d}-${plain(rivers[0]).replace(/[^a-z0-9]+/g, '-')}`, d: rows[0].d, c: rows[0].c, rg: rows[0].rg || '', rivers, km, grade: grades[0]?.g || '', who, others, photos, albums, blog: rows.find((e) => e.u)?.u || '', sections: uniq(rows.filter((e) => e.id).map((e) => e.id)).map((id) => { const e = rows.find((x) => x.id === id); return { id, r: e.r, s: e.s }; }) });
   }
+  const used = new Map(); for (const o of out) for (const u of o.albums) used.set(u, (used.get(u) || 0) + 1);
+  for (const o of out) o.only = o.albums.length > 0 && o.albums.every((u) => used.get(u) === 1);
   return out.sort((a, b) => b.d.localeCompare(a.d) || a.id.localeCompare(b.id));
 }
 /** «el río Lor», sin adivinar si es masculino o femenino; un mar, un lago o un canal ya dicen lo que son. */
@@ -33,11 +35,20 @@ export function caption(o, names) {
   const with_ = o.who.map((id) => names.get(id)?.name.split(' ')[0]).filter(Boolean), some = with_.slice(0, 4), rest = with_.length - some.length + o.others;
   return `${o.km ? `${fmtKm(o.km)} km en` : 'Salida en'} ${where(o.rivers)}${some.length > 1 || rest ? `, con ${rest ? `${some.join(', ')} y ${rest} más` : listOf(some)}` : ''}.`;
 }
-/** Diez fotos repartidas por el álbum, solo las de ese día. Un álbum guarda a veces varios años: sin fecha clara, no se arriesga. */
-export function pickPhotos(album, day, first = [], max = 10) {
-  const same = album.filter((p) => !p.v && p.t && new Date(p.t).toISOString().slice(0, 10) === day).map((p) => bare(p.u)).filter((u) => isOwnPhoto(u) && !first.includes(u));
-  const n = max - first.length, step = Math.max(1, same.length / n);
-  return [...first, ...Array.from({ length: Math.min(n, same.length) }, (_, i) => same[Math.floor(i * step)])].slice(0, max);
+/** Diez fotos de esa salida, repartidas por sus álbumes. La foto del tramo (`own`) es la misma para todos los días que se ha bajado:
+ *  solo se usa si no hay ninguna de la salida, y entonces `tramo` lo dice. Un álbum guarda a veces varios años: si nada es de ese
+ *  día (cámara sin fecha o mal puesta), vale entero solo cuando es el álbum de esta salida y de ninguna otra (`only`). */
+export function pickPhotos(album, day, own = [], max = 10, only = false) {
+  const mine = album.filter((p) => !p.v && isOwnPhoto(bare(p.u))), dated = mine.filter((p) => p.t && new Date(p.t).toISOString().slice(0, 10) === day), l = uniq((dated.length || !only ? dated : mine).map((p) => bare(p.u)));
+  if (!l.length) return { photos: own.slice(0, max), tramo: own.length > 0 };
+  const step = Math.max(1, l.length / max);
+  return { photos: Array.from({ length: Math.min(max, l.length) }, (_, i) => l[Math.floor(i * step)]), tramo: false };
+}
+/** Las fotos de una salida, leyendo sus álbumes una sola vez. */
+const read = new Map();
+export function photosOf(o, max = 10) {
+  if (!read.has(o.id)) read.set(o.id, Promise.all(o.albums.slice(0, 3).map((u) => fetch(`/api/album?u=${encodeURIComponent(u)}`).then((r) => (r.ok ? r.json() : null)).catch(() => null))).then((l) => l.flatMap((a) => a?.photos || [])));
+  return read.get(o.id).then((l) => pickPhotos(l, o.d, o.photos, max, o.only));
 }
 
 /** Barajar siempre igual en un mismo día: al volver atrás no cambia todo de sitio. */
@@ -60,7 +71,7 @@ export function cards({ posts, cal, index, people, events, blogs, trips, levels,
   // Recuerdos: la misma semana de otros años.
   const y = Number(today.slice(0, 4)), noon = (d) => Date.parse(`${d}T12:00:00Z`);
   out.recuerdo = posts.filter((p) => { const n = y - Number(p.d.slice(0, 4)); return n > 0 && [y, y - 1, y + 1].some((q) => Math.abs(noon(`${q}-${p.d.slice(5)}`) - noon(today)) <= 4 * 864e5); }).map((p) => ({ kind: 'recuerdo', id: `recuerdo-${p.id}`, post: p, years: y - Number(p.d.slice(0, 4)) }));
-  out.socio = mix(people.filter((p) => p.id !== me && (p.descents || 0) >= 3)).map((p) => ({ kind: 'socio', id: `socio-${p.id}`, p, photo: posts.find((q) => q.who.includes(p.id) && q.photos[0])?.photos[0] || '' }));
+  out.socio = mix(people.filter((p) => p.id !== me && (p.descents || 0) >= 3)).map((p) => ({ kind: 'socio', id: `socio-${p.id}`, p }));
   out.evento = events.filter((e) => e.start >= today && e.status !== 'cancelled' && !e.parentId).sort((a, b) => Number(!!b.own) - Number(!!a.own) || a.start.localeCompare(b.start)).slice(0, 6).map((e) => ({ kind: 'evento', id: `evento-${e.id}`, e, trip: trips.find((t) => t.id === e.expeditionId) || null }));
   out.blog = (blogs?.latest || []).slice(0, 8).map((b) => ({ kind: 'blog', id: `blog-${b.url}`, b }));
   const year = today.slice(0, 4), names = new Map(people.map((p) => [p.id, p]));

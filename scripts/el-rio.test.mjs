@@ -16,8 +16,10 @@ test('un post por salida, solo con fotos propias', () => {
 });
 test('del álbum, solo fotos de ese día: ni vídeos ni otros años', () => {
   const t = Date.UTC(2026, 11, 20, 12), a = [{ u: lh('d'), t }, { u: lh('e'), t, v: 1 }, { u: lh('f'), t: t - 400 * 864e5 }, { u: lh('g') }];
-  assert.deepEqual(pickPhotos(a, '2026-12-20', [lh('a')]), [lh('a'), lh('d')]);
-  assert.equal(pickPhotos(Array.from({ length: 50 }, (_, i) => ({ u: `${lh('h')}${i}`, t })), '2026-12-20').length, 10);
+  assert.deepEqual(pickPhotos(a, '2026-12-20', [lh('z')]), { photos: [lh('d')], tramo: false }, 'la foto del tramo no se cuela si hay de la salida');
+  assert.deepEqual(pickPhotos(a, '2020-01-01', [lh('z')]), { photos: [lh('z')], tramo: true }, 'sin ninguna de la salida, la del tramo, y se dice');
+  assert.ok(pickPhotos(a, '2020-01-01', [lh('z')], 10, true).photos.length > 1, 'un álbum que es solo de esta salida vale aunque las fechas fallen');
+  assert.equal(pickPhotos(Array.from({ length: 50 }, (_, i) => ({ u: `${lh('h')}${i}`, t })), '2026-12-20').photos.length, 10);
 });
 const base = (levels, now) => ({ posts: outings(cal, people), cal, index: [{ id: 'Segre-1', r: 'Segre', s: 'T1', t: 'river', g: 'II', g1: 2, k: 5 }, { id: 'x', r: 'Duro', s: 'T9', t: 'river', g: 'V', g1: 5 }], people, events: [{ id: 'E', name: 'Pasado', start: '2026-01-01' }, { id: 'F', name: 'Galicia', start: '2027-02-08', own: true }], blogs: { latest: [] }, trips: [], levels, today: '2026-12-27', now });
 test('caudal: solo lecturas recientes, dentro de rango y hasta grado III', () => {

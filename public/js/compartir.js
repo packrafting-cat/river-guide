@@ -1,6 +1,6 @@
 // /compartir/: de una salida, algo listo para enviar. Historia, reel, post o WhatsApp, con sus fotos, su texto y su hora.
 // Todo se hace en el dispositivo. Las fotos del móvil no se suben a ningún sitio.
-import { outings, pickPhotos } from '/js/el-rio-modelo.js';
+import { outings, photosOf } from '/js/el-rio-modelo.js';
 import { FORMATS, whatsappText, instagramText, slots, reminder, recent, day } from '/js/compartir-modelo.js';
 import { paint } from '/js/compartir-lienzo.js';
 import { bare, isUsable } from '/js/wrapped-modelo.js';
@@ -27,24 +27,24 @@ const keep = () => { try { localStorage.setItem(key(), JSON.stringify({ format, 
 // ------------------------------------------------------------- elegir salida
 function choose() {
   history.replaceState(null, '', location.pathname); const me = getMe(), mine = recent(posts, me && names.has(me) ? me : '', today()), last = mine[0], ago = last && Math.round((Date.parse(today()) - Date.parse(last.d)) / 864e5);
-  const row = (p) => `<button type="button" class="cm-out" data-id="${esc(p.id)}">${p.photos[0] ? `<img src="${esc(thumb(p.photos[0], 160))}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<i aria-hidden="true">🛶</i>'}<span><b>${esc(p.rivers.join(' y '))}</b><small>${esc([p.rg || p.c, day(p.d)].join(' · '))}</small></span></button>`;
+  const row = (p) => `<button type="button" class="cm-out" data-id="${esc(p.id)}">${p.photos[0] && !p.albums.length ? `<img src="${esc(thumb(p.photos[0], 160))}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<i aria-hidden="true">🛶</i>'}<span><b>${esc(p.rivers.join(' y '))}</b><small>${esc([p.rg || p.c, day(p.d)].join(' · '))}</small></span></button>`;
   box.innerHTML = `<section class="cm-hi"><h2>${!last ? '¿Has remado últimamente?' : ago === 0 ? '¿Qué tal hoy en el río?' : ago === 1 ? '¿Qué tal ayer en el río?' : '¿Has remado últimamente?'}</h2><p>Elige la salida y te preparamos una historia, un reel, un post o un mensaje de WhatsApp.</p></section>
     <div class="cm-list">${(mine.length ? mine : posts).slice(0, 6).map(row).join('')}</div>
     <details class="cm-new"${mine.length ? '' : ' open'}><summary>Otra salida, con las fotos de mi móvil</summary><form id="cm-form"><label>Río<input name="r" required maxlength="40" autocomplete="off"></label><label>Tramo<input name="s" maxlength="60" autocomplete="off"></label><label>Dónde<input name="rg" maxlength="40" placeholder="Galicia" autocomplete="off"></label><div class="cm-two"><label>Día<input name="d" type="date" required value="${today()}" max="${today()}"></label><label>Km<input name="km" inputmode="decimal" maxlength="6"></label></div><div class="cm-two"><label>Grado<input name="g" maxlength="8" placeholder="II-III"></label><label>Con quién<input name="w" maxlength="120" placeholder="Luis, Raquel"></label></div><button class="btn primary">Seguir</button><p class="muted">Esto solo prepara la publicación. Para que cuente en la guía, <a href="/proponer/?descenso">apunta el descenso</a>.</p></form></details>
     ${mine.length ? `<details class="cm-new"><summary>Una salida de hace más tiempo</summary><input type="search" id="cm-q" placeholder="Río o año…" aria-label="Buscar una salida" autocomplete="off"><div class="cm-list" id="cm-old"></div></details>` : ''}`;
-  box.querySelectorAll('.cm-list [data-id]').forEach((b) => { b.onclick = () => open(b.dataset.id); });
+  box.querySelectorAll('.cm-list [data-id]').forEach((b) => { b.onclick = () => open(b.dataset.id); const p = posts.find((x) => x.id === b.dataset.id); if (p.albums.length) photosOf(p, 40).then(({ photos: l }) => { if (l[0]) b.querySelector('i')?.replaceWith(Object.assign(new Image(), { alt: '', referrerPolicy: 'no-referrer', src: thumb(l[0], 160) })); }); });
   const f = $('#cm-q'); if (f) { const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), paintOld = () => { const t = plain(f.value.trim()); $('#cm-old').innerHTML = posts.filter((p) => plain(`${p.rivers.join(' ')} ${p.d} ${p.rg} ${p.c}`).includes(t)).slice(0, 12).map(row).join('') || 'No hay ninguna.'; $('#cm-old').querySelectorAll('[data-id]').forEach((b) => { b.onclick = () => open(b.dataset.id); }); }; f.oninput = paintOld; paintOld(); }
   $('#cm-form').onsubmit = (e) => { e.preventDefault(); const v = Object.fromEntries(new FormData(e.target)), km = Number(String(v.km).replace(',', '.')); begin({ id: `nueva-${v.d}`, d: v.d, c: '', rg: v.rg.trim(), rivers: [v.r.trim()], km: km > 0 && km < 1000 ? km : 0, grade: v.g.trim(), who: [], others: 0, crew: v.w.split(/\s*,\s*/).filter(Boolean), photos: [], albums: [], sections: v.s.trim() ? [{ id: '', s: v.s.trim() }] : [] }); };
 }
-function open(id) { const p = posts.find((x) => x.id === id); if (!p) { choose(); return; } begin({ ...p, crew: p.who.map((w) => names.get(w)?.name).filter(Boolean) }); }
+function open(id) { const p = posts.find((x) => x.id === id); if (!p) { choose(); return; } const who = [...p.who].sort((a, b) => !!names.get(b)?.avatar - !!names.get(a)?.avatar); begin({ ...p, who, crew: who.map((w) => names.get(w)?.name).filter(Boolean) }); }
 async function begin(x) {
-  o = { ...x, sections: x.sections.filter((s) => s.id || x.sections.length === 1) }; pool = [...o.photos]; pick = pool.slice(0, 1); note = title = ''; edited = {}; track = null; faces = []; history.replaceState(null, '', x.id.startsWith('nueva-') ? location.pathname : `?${new URLSearchParams({ salida: o.id })}`);
+  o = { ...x, sections: x.sections.filter((s) => s.id || x.sections.length === 1) }; pool = o.albums.length ? [] : [...o.photos]; pick = pool.slice(0, 1); note = title = ''; edited = {}; track = null; faces = []; history.replaceState(null, '', x.id.startsWith('nueva-') ? location.pathname : `?${new URLSearchParams({ salida: o.id })}`);
   try { const s = JSON.parse(localStorage.getItem(key())); if (s) { if (FORMATS[s.format]) format = s.format; note = String(s.note || '').slice(0, 280); title = String(s.title || '').slice(0, 40); if (MUSIC[s.music]) music = s.music; if (Array.isArray(s.pick)) pick = s.pick.filter(isUsable); } } catch { /* nada guardado */ }
   if (FORMATS[params.get('formato')]) format = params.get('formato');
   screen(); const mine = o, saved = pick.length > 1;
-  const [t, ...al] = await Promise.all([o.sections[0]?.id ? get(`/data/tracks/${q(o.sections[0].id)}.json`) : null, ...o.albums.slice(0, 3).map((u) => get(`/api/album?u=${q(u)}`))]); if (o !== mine) return;
+  const [t, own] = await Promise.all([o.sections[0]?.id ? get(`/data/tracks/${q(o.sections[0].id)}.json`) : null, o.albums.length ? photosOf(o, 40) : { photos: o.photos }]); if (o !== mine) return;
   track = t?.coords || null; faces = await Promise.all(o.who.slice(0, 5).map((w) => { const a = names.get(w)?.avatar; return a && isUsable(a) ? loadImage(photoUrl(/^\//.test(a) ? a : bare(a))) : null; }));
-  pool = [...new Set([...pool, ...pickPhotos(al.flatMap((a) => a?.photos || []), o.d, o.photos, 40)])]; if (!saved) pick = pickEven(pool, FORMATS[format].photos); photos(); redo();
+  pool = [...new Set([...pool, ...own.photos])]; if (!saved) pick = pickEven(pool, FORMATS[format].photos); photos(); redo();
 }
 const pickEven = (l, n) => { const step = Math.max(1, l.length / n); return [...new Set(Array.from({ length: Math.min(n, l.length) }, (_, i) => l[Math.floor(i * step)]))]; };
 
@@ -76,7 +76,7 @@ function screen() {
 }
 const copy = () => navigator.clipboard?.writeText(text()).then(() => true, () => false) ?? false;
 function photos() {
-  const el = $('#cm-pics'); if (!el) return; const max = F().photos; el.innerHTML = pool.map((u) => { const n = pick.slice(0, max).indexOf(u); return `<button type="button" data-u="${esc(u)}" aria-pressed="${n >= 0}" aria-label="Foto${n >= 0 ? `, la ${n + 1}` : ''}"><img src="${esc(thumb(u, 200))}" alt="" loading="lazy" referrerpolicy="no-referrer">${n >= 0 ? `<b>${n + 1}</b>` : ''}</button>`; }).join('') || (o.albums.length ? 'Buscando fotos de ese día…' : 'Añade las de tu móvil.');
+  const el = $('#cm-pics'); if (!el) return; const max = F().photos; el.innerHTML = pool.map((u) => { const n = pick.slice(0, max).indexOf(u); return `<button type="button" data-u="${esc(u)}" aria-pressed="${n >= 0}" aria-label="Foto${n >= 0 ? `, la ${n + 1}` : ''}"><img src="${esc(thumb(u, 200))}" alt="" loading="lazy" referrerpolicy="no-referrer">${n >= 0 ? `<b>${n + 1}</b>` : ''}</button>`; }).join('') || (o.albums.length ? 'Buscando las fotos de la salida…' : 'Añade las de tu móvil.');
   $('#cm-n').textContent = pool.length ? `${Math.min(pick.length, max)} de ${max} como mucho` : '';
   el.querySelectorAll('[data-u]').forEach((b) => { b.onclick = () => { const u = b.dataset.u; pick = pick.slice(0, max); if (pick.includes(u)) pick = pick.filter((x) => x !== u); else if (pick.length < max) pick.push(u); else { say(`En este formato caben ${max} fotos. Quita una antes.`); return; } photos(); redo(); }; });
 }
