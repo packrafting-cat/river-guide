@@ -132,6 +132,7 @@ export function wrapped(cal, person, people, expeditions, year, now = new Date()
   const first = all.map((e) => e.d).sort()[0], ever = totals(all), roster = (k) => Number(person[k]) || 0;
   const perYear = yearsOf(all).reverse().map((y) => ({ y, km: sum(all.filter((e) => e.d.startsWith(y)), kmOf) }));
   const w = {
+    placesOf: nearest,
     person: { id: person.id, name: person.name, avatar: person.avatar || null, socio: !!(person.socio || person.role === 'socio') }, year, rows, ...t, months,
     active: new Set(rows.map((e) => month(e.d))).size, all: year === ALL, debut: first.startsWith(year), places,
     continents: new Set(places.map((p) => continentOf(p.name))).size,
@@ -160,12 +161,14 @@ export function wrapped(cal, person, people, expeditions, year, now = new Date()
 export const SLIDES = [
   { id: 'portada', label: 'Portada', photos: () => 1 },
   { id: 'lugares', label: 'Países y regiones', photos: () => 0, when: (w) => w.n >= 2 },
+  { id: 'mapa', label: 'El mapa', photos: () => 0, span: 2 }, // en el vídeo dura el doble
   { id: 'meses', label: 'Mes a mes', photos: () => 0, when: (w) => w.active >= 2 },
   { id: 'antes', label: 'Frente al año anterior', photos: () => 0, when: (w) => !!w.prev && METRICS.some(([id]) => w[id] > w.prev[id]) },
   { id: 'aventuras', label: 'Aventuras', photos: (w) => w.adventures.length, when: (w) => w.adventures.length >= 2 },
   { id: 'estrenos', label: 'Estrenos', photos: () => 0, when: (w) => w.firsts.rivers.length > 0 },
   { id: 'mejor', label: 'El descenso más largo', photos: () => 1, when: (w) => !!w.best && w.n >= 2 },
   { id: 'rios', label: 'Tus ríos', photos: () => 1, when: (w) => w.top.length >= 3 },
+  { id: 'formas', label: 'La forma de los ríos', photos: () => 0, when: (w) => w.top.length >= 2 },
   { id: 'equipo', label: 'Compañeros', photos: () => 0, when: (w) => w.crew.length >= 1 },
   // Con medallas o por encima de la media en algo. A quien ha salido poco no se le dice que ha salido poco.
   { id: 'podio', label: 'Podio y comparativa', photos: () => 0, when: (w) => w.medals.length > 0 || !!w.versus?.some((v) => v.mine > v.mean) },
@@ -176,7 +179,7 @@ export const SLIDES = [
   { id: 'invita', label: 'Invitación', photos: () => 0 },
 ];
 /** Fondo de cada lámina en la paleta. */
-export const BACKDROP = { portada: 0, lugares: 1, meses: 2, antes: 4, aventuras: 3, estrenos: 1, mejor: 6, rios: 4, equipo: 5, podio: 6, persona: 7, iguala: 1, siempre: 8, reto: 7, invita: 0 };
+export const BACKDROP = { portada: 0, lugares: 1, mapa: 0, formas: 1, meses: 2, antes: 4, aventuras: 3, estrenos: 1, mejor: 6, rios: 4, equipo: 5, podio: 6, persona: 7, iguala: 1, siempre: 8, reto: 7, invita: 0 };
 export const slidesFor = (w) => SLIDES.filter((s) => !s.when || s.when(w));
 /** Descensos de ejemplo para la presentación. No son de nadie. */
 export function example(year) {
@@ -196,6 +199,8 @@ const fmt = (n, d = 0) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('es
 /** Titular que se propone en cada lámina. Se puede cambiar; las cifras, no. */
 export function titleOf(id, w) {
   if (id === 'invita') return '¿Y tu año en el río?';
+  if (id === 'mapa') return w.all ? 'El mapa de mis años' : `El mapa de mi ${w.year}`;
+  if (id === 'formas') return 'La forma de mis ríos';
   if (w.all) return { portada: 'Mis años en el río', lugares: w.abroad >= 0.15 ? 'Por los ríos del mundo' : 'Los ríos de casa', meses: 'Mis meses de río', aventuras: 'Mis grandes aventuras', mejor: 'Mi descenso más largo', iguala: 'Todos estos km son…', reto: `Mi reto para ${w.next}`, rios: 'Mis ríos de siempre', equipo: 'Con quién he remado', podio: w.medals.length ? 'En el podio de siempre' : 'Mis años y los del grupo', persona: 'Mi personalidad fluvial', siempre: 'Año a año' }[id];
   return { portada: w.active >= 9 ? 'Este año no he parado de remar' : `Mi ${w.year} en el río`,
     lugares: w.abroad >= 0.15 ? 'Mi año más viajero' : 'Los ríos de casa', meses: w.active === 12 ? 'No existe la temporada baja' : 'Mi año, mes a mes',

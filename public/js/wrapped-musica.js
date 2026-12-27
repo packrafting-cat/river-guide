@@ -12,42 +12,50 @@ export function score(w) {
   return { root: 57 + (seed % 7), tune: w.months.map((v) => { if (!v) return null; const i = Math.round(Math.sqrt(v / max) * 9); return SCALE[i % 5] + 12 * Math.floor(i / 5); }) };
 }
 
-/** → AudioBuffer de `len` segundos. `slide`: lo que dura cada lámina; son 8 pulsos, así que los cambios caen en compás. */
-export async function compose(w, kind, len, slide) {
-  const ac = new OfflineAudioContext(2, Math.ceil(len * RATE), RATE), beat = slide / 8, { root, tune } = score(w), lively = kind === 'ritmo', slides = Math.round((len - 0.8) / slide);
-  const out = ac.createGain(), comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 3.5; out.connect(comp); comp.connect(ac.destination);
-  out.gain.setValueAtTime(0.0001, 0); out.gain.exponentialRampToValueAtTime(0.8, 0.06); out.gain.setValueAtTime(0.8, len - 1.5); out.gain.linearRampToValueAtTime(0, len - 0.03);
-  // Eco corto, como entre las paredes de un cañón.
-  const echo = ac.createDelay(2), back = ac.createGain(), wet = ac.createGain(), soft = ac.createBiquadFilter(); echo.delayTime.value = beat * 1.5; back.gain.value = 0.36; wet.gain.value = 0.32; soft.type = 'lowpass'; soft.frequency.value = 2600;
-  echo.connect(soft); soft.connect(back); back.connect(echo); soft.connect(wet); wet.connect(out);
-  const noise = ac.createBuffer(1, RATE * 2, RATE), nd = noise.getChannelData(0); let r = 12345; for (let i = 0; i < nd.length; i++) { r = (r * 1103515245 + 12345) & 0x7fffffff; nd[i] = r / 0x3fffffff - 1; }
-  const tone = (t, m, dur, { type = 'triangle', vol = 0.2, cut = 0, pan = 0, attack = 0.006, send = 0 }) => {
-    if (t >= len) return; const o = ac.createOscillator(), g = ac.createGain(), p = ac.createStereoPanner(); o.type = type; o.frequency.value = hz(m); p.pan.value = pan;
-    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + attack); g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(attack + 0.02, dur));
-    let n = o; if (cut) { const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(cut, t); f.frequency.exponentialRampToValueAtTime(Math.max(200, cut / 4), t + dur); o.connect(f); n = f; }
-    n.connect(g); g.connect(p); p.connect(out); if (send) { const s = ac.createGain(); s.gain.value = send; p.connect(s); s.connect(echo); } o.start(t); o.stop(t + dur + 0.05);
+/** Un bloque de 8 compases (4 láminas) con su cola, sintetizado a mano: tarda décimas de segundo donde Web Audio tardaba medio minuto. */
+function block(w, lively, beat) {
+  const { root, tune } = score(w), notes = tune.filter((n) => n !== null), bars = 8, len = Math.round(bars * 4 * beat * RATE), tail = Math.round(3 * RATE), size = len + tail;
+  const L = new Float32Array(size), R = new Float32Array(size), E = new Float32Array(size); // E: lo que va al eco
+  const tone = (t, m, dur, { type = 'tri', vol = 0.2, cut = 0, pan = 0, attack = 0.006, send = 0 }) => {
+    const a = Math.round(t * RATE), n = Math.min(size - a, Math.round(dur * RATE)), f = hz(m) / RATE, at = attack * RATE, drop = Math.exp(Math.log(1e-3) / Math.max(1, n - at)), gl = vol * Math.cos((pan + 1) * Math.PI / 4) * 1.41, gr = vol * Math.sin((pan + 1) * Math.PI / 4) * 1.41;
+    let ph = 0, env = 1, y1 = 0, y2 = 0, c = cut ? 1 - Math.exp(-2 * Math.PI * cut / RATE) : 0; const down = cut ? Math.exp(Math.log(0.25) / n) : 1;
+    for (let i = 0; i < n; i++) {
+      let v = type === 'sin' ? Math.sin(ph * 2 * Math.PI) : type === 'saw' ? 2 * ph - 1 : type === 'sq' ? (ph < 0.5 ? 0.8 : -0.8) : 4 * Math.abs(ph - 0.5) - 1;
+      if (cut) { y1 += c * (v - y1); y2 += c * (y1 - y2); v = y2; c *= down; }
+      if (i < at) v *= i / at; else { v *= env; env *= drop; }
+      L[a + i] += v * gl; R[a + i] += v * gr; if (send) E[a + i] += v * vol * send; ph += f; if (ph >= 1) ph -= 1;
+    }
   };
-  const hiss = (t, dur, { type = 'highpass', freq = 7000, to = freq, vol = 0.1, attack = 0.002, q = 0.7 }) => {
-    if (t >= len || t < 0) return; const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noise; s.loop = true; f.type = type; f.Q.value = q; f.frequency.setValueAtTime(freq, t); f.frequency.exponentialRampToValueAtTime(to, t + dur);
-    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + attack); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(f); f.connect(g); g.connect(out); s.start(t); s.stop(t + dur + 0.02);
+  let r = 12345; const rnd = () => { r = (r * 1103515245 + 12345) & 0x7fffffff; return r / 0x3fffffff - 1; };
+  const hiss = (t, dur, { lo = 0, hi = 0, to = lo, vol = 0.1, attack = 0.002 }) => { // lo: deja pasar por debajo; hi: por encima
+    const a = Math.round(t * RATE), n = Math.min(size - a, Math.round(dur * RATE)), at = attack * RATE, drop = Math.exp(Math.log(1e-3) / Math.max(1, n - at)); let y = 0, z = 0, env = 1;
+    for (let i = 0; i < n; i++) { let v = rnd(); if (lo) { y += (1 - Math.exp(-2 * Math.PI * (lo + (to - lo) * i / n) / RATE)) * (v - y); v = y * 1.8; } if (hi) { z += (1 - Math.exp(-2 * Math.PI * hi / RATE)) * (v - z); v -= z; } if (i < at) v *= i / at; else { v *= env; env *= drop; } v *= vol; if (a + i >= 0) { L[a + i] += v; R[a + i] += v; } }
   };
-  const kick = (t) => { if (t >= len) return; const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(46, t + 0.11); g.gain.setValueAtTime(0.75, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.26); o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.3); };
-
-  const halves = slides * 2, notes = tune.filter((n) => n !== null); let k = 0;
-  for (let h = 0; h < halves; h++) {
-    const t = h * beat * 4, last = h >= halves - 1, c = last ? CHORDS[0] : CHORDS[h % CHORDS.length], full = h >= 2 && !last;
-    for (const [i, n] of c.entries()) tone(t, root - 12 + n + (i ? 0 : 12), beat * 4.6, { type: 'sawtooth', vol: lively ? 0.045 : 0.06, cut: lively ? 1500 : 900, pan: (i - 1) * 0.5, attack: lively ? 0.05 : 0.5, send: 0.2 });
-    for (const b of lively && full ? [0, 1.5, 2, 3.5] : [0]) tone(t + b * beat, root - 24 + c[0], beat * (lively && full ? 0.85 : 3.6), { type: 'triangle', vol: 0.34, attack: 0.012 });
+  const kick = (t) => { const a = Math.round(t * RATE), n = Math.min(size - a, Math.round(0.28 * RATE)); let ph = 0; for (let i = 0; i < n; i++) { const q = i / RATE; ph += (46 + 104 * Math.exp(-q * 28)) / RATE; const v = Math.sin(ph * 2 * Math.PI) * 0.75 * Math.exp(-q * 15) * Math.min(1, i / 60); L[a + i] += v; R[a + i] += v; } };
+  let k = 0;
+  for (let h = 0; h < bars; h++) {
+    const t = h * beat * 4, c = CHORDS[h];
+    for (const [i, n] of c.entries()) tone(t, root - 12 + n + (i ? 0 : 12), beat * 4.6, { type: 'saw', vol: lively ? 0.06 : 0.085, cut: lively ? 1500 : 900, pan: (i - 1) * 0.5, attack: lively ? 0.05 : 0.5, send: 0.2 });
+    for (const b of lively ? [0, 1.5, 2, 3.5] : [0]) tone(t + b * beat, root - 24 + c[0], beat * (lively ? 0.85 : 3.6), { vol: 0.34, attack: 0.012 });
     // Arpegio: el agua que corre.
-    for (let s = 0; s < 8; s++) tone(t + s * beat / 2, root + [c[0], c[1], c[2], c[1] + 12][(s * (h % 2 ? 3 : 1)) % 4], beat * 0.55, { vol: lively ? 0.075 : 0.06, cut: 3200, pan: s % 2 ? 0.45 : -0.45, send: 0.35 });
+    for (let s = 0; s < 8; s++) tone(t + s * beat / 2, root + [c[0], c[1], c[2], c[1] + 12][(s * (h % 2 ? 3 : 1)) % 4], beat * 0.55, { vol: lively ? 0.085 : 0.07, cut: 3200, pan: s % 2 ? 0.45 : -0.45, send: 0.35 });
     // Melodía: los meses del año, en orden, una y otra vez.
-    if (h >= 1) for (const b of lively ? [0, 1.5, 2.5] : [0, 2]) { const n = notes[k++ % notes.length]; tone(t + b * beat, root + 12 + n, beat * (lively ? 1.3 : 2.2), { type: lively ? 'square' : 'sine', vol: lively ? 0.075 : 0.16, cut: lively ? 2400 : 0, attack: 0.012, send: 0.55 }); }
-    if (lively && full) for (let b = 0; b < 4; b++) { if (b % 2 === 0 || h % 4 === 3) kick(t + b * beat); if (b === 2) hiss(t + b * beat, 0.17, { type: 'bandpass', freq: 1900, vol: 0.34 }); hiss(t + b * beat, 0.04, { vol: 0.07 }); hiss(t + (b + 0.5) * beat, 0.07, { vol: 0.1 }); }
-    if (h % 2 === 0 && h) hiss(t - 0.5, 0.95, { type: 'bandpass', freq: 500, to: 2600, vol: 0.13, attack: 0.5, q: 0.9 }); // una ola en cada cambio de lámina
+    for (const b of lively ? [0, 1.5, 2.5] : [0, 2]) { const n = notes[k++ % notes.length]; tone(t + b * beat, root + 12 + n, beat * (lively ? 1.3 : 2.2), { type: lively ? 'sq' : 'sin', vol: lively ? 0.1 : 0.17, cut: lively ? 2600 : 0, attack: 0.012, send: 0.55 }); }
+    if (lively) for (let b = 0; b < 4; b++) { if (b % 2 === 0 || h % 4 === 3) kick(t + b * beat); if (b === 2) hiss(t + b * beat, 0.17, { lo: 3800, hi: 900, vol: 0.4 }); hiss(t + b * beat, 0.04, { hi: 7000, vol: 0.09 }); hiss(t + (b + 0.5) * beat, 0.07, { hi: 7000, vol: 0.13 }); }
+    if (h % 2 === 1) hiss(t + 4 * beat - 0.5, 0.95, { lo: 500, to: 2600, hi: 300, vol: 0.16, attack: 0.5 }); // una ola en cada cambio de lámina
   }
-  if (!lively) hiss(0, len, { type: 'lowpass', freq: 900, to: 700, vol: 0.05, attack: 1.5 }); // río de fondo
-  const buf = await ac.startRendering(); let peak = 0;
-  for (let ch = 0; ch < 2; ch++) for (const v of buf.getChannelData(ch)) if (Math.abs(v) > peak) peak = Math.abs(v);
-  if (peak) for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch), g = 1.7 / peak; for (let i = 0; i < d.length; i++) d[i] = Math.tanh(d[i] * g) * 0.9; } // más presencia, sin saturar
-  return buf;
+  // Eco corto, como entre las paredes de un cañón.
+  const d = Math.round(beat * 1.5 * RATE); let soft = 0; for (let i = d; i < size; i++) { soft += 0.29 * (E[i - d] - soft); E[i] += soft * 0.36; L[i] += soft * 0.34; R[i] += soft * 0.34; }
+  return { L, R, len };
 }
+
+/** → { l, r, rate } de `len` segundos. `slide`: lo que dura cada lámina; son 8 pulsos, así que los cambios caen en compás. */
+export function compose(w, kind, len, slide) {
+  const b = block(w, kind === 'ritmo', slide / 8), n = Math.ceil(len * RATE), out = [new Float32Array(n), new Float32Array(n)];
+  // El bloque se repite y la cola de cada vuelta suena encima de la siguiente: no se nota la unión.
+  for (let at = 0; at < n; at += b.len) for (const [c, src] of [b.L, b.R].entries()) { const o = out[c], m = Math.min(src.length, n - at); for (let i = 0; i < m; i++) o[at + i] += src[i]; }
+  let peak = 1e-6; for (const o of out) for (let i = 0; i < n; i++) { const v = Math.abs(o[i]); if (v > peak) peak = v; }
+  const g = 1.7 / peak, inn = 0.5 * RATE, end = 1.5 * RATE; for (const o of out) for (let i = 0; i < n; i++) o[i] = Math.tanh(o[i] * g) * 0.9 * Math.min(1, i / inn) * Math.min(1, Math.max(0, (n - 1 - i) / end)); // más presencia, sin saturar
+  return { l: out[0], r: out[1], rate: RATE };
+}
+export function toBuffer(ctx, { l, r, rate }) { const b = ctx.createBuffer(2, l.length, rate); b.copyToChannel(l, 0); b.copyToChannel(r, 1); return b; }

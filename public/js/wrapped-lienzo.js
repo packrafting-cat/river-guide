@@ -2,6 +2,8 @@
 // Instagram tapa los primeros 250 px y los últimos 280 con su barra, el nombre y los comentarios: ahí solo va el río.
 import { BACKDROP, FLAGS, MEDALS, METRICS, PERSONAS, RIVERS, goalOf, titleOf } from './wrapped-modelo.js';
 
+import { fit, shapes, spots, zones } from './wrapped-mapa.js';
+
 export const W = 1080, H = 1920;
 const L = 84, R = W - 84, TOP = 268, BOTTOM = 1640;
 /** bg: un fondo por lámina, en orden. ink: texto. a: cifras. b: segundo color. on: texto sobre «a». */
@@ -23,10 +25,17 @@ const many = (n, one, more) => (n === 1 ? one : more);
 
 export const loadFonts = () => Promise.all(Object.values(F).map((f) => document.fonts.load(f.replace(/(\d+) "/, '$1 60px "'), 'Añoł ń'))).catch(() => {});
 const cache = new Map();
+/** Copia de la foto al tamaño al que se dibuja: escalar la grande en cada fotograma del vídeo es lo más caro. */
+const small = new WeakMap();
+function scaled(img, w, h) {
+  const n = Math.min(1, w * 1.05 / img.naturalWidth); if (n > 0.85) return img; const key = Math.round(w); let m = small.get(img); if (!m) small.set(img, m = new Map());
+  if (!m.has(key)) { const c = Object.assign(document.createElement('canvas'), { width: Math.round(img.naturalWidth * n), height: Math.round(img.naturalHeight * n) }), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, c.width, c.height); if (m.size > 2) m.clear(); m.set(key, c); }
+  return m.get(key);
+}
 /** Imagen lista para el lienzo, o null. Las de Google Fotos llegan por /api/resumen/foto: el navegador no puede leerlas de allí. */
 export function loadImage(url) {
   if (!url) return Promise.resolve(null);
-  if (!cache.has(url)) cache.set(url, new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { cache.delete(url); ok(null); }; i.src = url; }));
+  if (!cache.has(url)) cache.set(url, new Promise((ok) => { const i = new Image(), late = setTimeout(() => { cache.delete(url); ok(null); }, 15000); i.onload = () => { clearTimeout(late); ok(i); }; i.onerror = () => { clearTimeout(late); cache.delete(url); ok(null); }; i.src = url; }));
   return cache.get(url);
 }
 export const photoUrl = (src) => (/^(blob:|\/api\/)/.test(src) ? src : `/api/resumen/foto?${new URLSearchParams({ u: src })}`);
@@ -77,7 +86,7 @@ function photo(x, img, bx, by, bw, bh, pal, { pos = {}, tint = false, r = 0, bg 
   } else {
     const z = Math.max(bw / img.naturalWidth, bh / img.naturalHeight) * (pos.z || 1), w = img.naturalWidth * z, h = img.naturalHeight * z;
     x.imageSmoothingQuality = 'high'; x.fillStyle = '#888'; x.fillRect(bx, by, bw, bh);
-    x.drawImage(img, bx - (w - bw) * (pos.x ?? 0.5), by - (h - bh) * (pos.y ?? 0.45), w, h);
+    x.drawImage(scaled(img, w, h), bx - (w - bw) * (pos.x ?? 0.5), by - (h - bh) * (pos.y ?? 0.45), w, h);
     if (tint) { x.globalCompositeOperation = 'color'; x.fillStyle = pal.b; x.fillRect(bx, by, bw, bh); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 0.12; x.fillStyle = bg || pal.bg[0]; x.fillRect(bx, by, bw, bh); }
   }
   x.restore();
@@ -86,7 +95,7 @@ function photo(x, img, bx, by, bw, bh, pal, { pos = {}, tint = false, r = 0, bg 
 /** Cara en redondo; sin foto, su inicial. */
 function face(x, img, name, cx, cy, rad, pal, ring = 0) {
   x.save(); x.beginPath(); x.arc(cx, cy, rad, 0, Math.PI * 2); x.closePath(); x.fillStyle = pal.b; x.fill(); x.clip();
-  if (img) { const z = Math.max(2 * rad / img.naturalWidth, 2 * rad / img.naturalHeight), w = img.naturalWidth * z, h = img.naturalHeight * z; x.imageSmoothingQuality = 'high'; x.drawImage(img, cx - w / 2, cy - h / 2, w, h); }
+  if (img) { const z = Math.max(2 * rad / img.naturalWidth, 2 * rad / img.naturalHeight), w = img.naturalWidth * z, h = img.naturalHeight * z; x.imageSmoothingQuality = 'high'; x.drawImage(scaled(img, w, h), cx - w / 2, cy - h / 2, w, h); }
   else { font(x, F.black, rad * 1.05); x.fillStyle = pal.bg[0]; x.textAlign = 'center'; x.fillText(String(name).trim().charAt(0).toUpperCase(), cx, cy + rad * 0.38); x.textAlign = 'left'; }
   x.restore(); if (ring) { x.strokeStyle = pal.a; x.lineWidth = ring; x.beginPath(); x.arc(cx, cy, rad + ring / 2 - 1, 0, Math.PI * 2); x.stroke(); }
 }
@@ -227,6 +236,38 @@ const DRAW = {
     const unit = { km: 'km', days: 'días', rivers: 'ríos' }[g.kind], kw = count(x, g.value, s.k(1, 0.42), L - 4, y + 210, { px: 240, color: pal.a, max: R - L - 210 }); line(x, unit, L + kw + 14, y + 210, { f: F.black, px: 76, color: pal.a });
     line(x, w.all ? `Mi récord: ${fmt(Math.max(...w.ever.years.map((q) => q.km)))} km en un año` : `En ${w.year}: ${fmt(w[g.kind])} ${tr(unit)}`, L, y + 300, { px: 46, color: pal.ink }); line(x, '¿Quién se apunta?', L, y + 372, { px: 46, color: pal.b });
   },
+  mapa(x, s) {
+    const { w, pal, geo } = s; let y = s.heading() - 6; if (!geo) return; const { panels, list, lost } = geo.mapa, N = Math.max(1, list.length), seen = (i) => (s.t === null ? 1 : Math.min(1, Math.max(0, (s.t - 0.06 - 0.74 * i / N) / 0.05)));
+    const now = list.filter((p, i) => seen(i) > 0).at(-1) || list[0], months = [...new Set(list.map((p) => (w.all ? p.d.slice(0, 4) : MONTHS_L[Number(p.d.slice(5, 7)) - 1])))];
+    // En el vídeo va diciendo el mes (o el año); en la lámina, de cuándo a cuándo.
+    line(x, s.t !== null && s.t < 0.86 ? big(tr(w.all ? now.d.slice(0, 4) : MONTHS_L[Number(now.d.slice(5, 7)) - 1])) : months.length > 1 ? `${big(tr(months[0]))} – ${tr(months.at(-1))}` : big(tr(months[0])), L, y + 40, { f: F.black, px: 44, color: pal.a, max: 520 });
+    line(x, `${list.length} ${many(list.length, 'tramo', 'tramos')}`, R, y + 40, { px: 38, color: muted(pal), align: 'right', max: 360 }); y += 74;
+    const order = new Map(list.map((p, i) => [p, i])), mx = Math.max(...list.map((p) => p.km), 1), foot = lost ? 46 : 0;
+    for (const q of panels) {
+      const px = L + q.x, py = y + q.y * (BOTTOM - y - foot) / q.H, pw = q.w, ph = q.h * (BOTTOM - y - foot) / q.H; x.save(); round(x, px, py, pw, ph, 22); x.clip(); x.fillStyle = `${pal.b}24`; x.fillRect(px, py, pw, ph);
+      x.translate(px, py); const f = q.view(pw, ph); x.fillStyle = pal.name === 'Claro' ? '#ffffff' : `${pal.ink}1f`; x.fill(f.land, 'evenodd'); x.strokeStyle = `${pal.ink}55`; x.lineWidth = 2; x.lineJoin = 'round'; x.stroke(f.land);
+      const pts = q.group.map((p) => ({ p, at: f.to(p.lat, p.lon), k: seen(order.get(p)), rad: 9 + 15 * Math.sqrt(p.km / mx) })).filter((o) => o.k > 0).sort((a, b) => b.rad - a.rad);
+      for (const { p, at: [cx, cy], k, rad } of pts) { x.globalAlpha = 0.42 * k; x.fillStyle = pal.b; x.beginPath(); x.arc(cx, cy, rad, 0, Math.PI * 2); x.fill(); if (k < 1) { x.globalAlpha = 1 - k; x.strokeStyle = pal.a; x.lineWidth = 5; x.beginPath(); x.arc(cx, cy, rad + 70 * k, 0, Math.PI * 2); x.stroke(); } x.globalAlpha = 1; if (p.line.length > 1) { x.strokeStyle = pal.a; x.lineWidth = 5; x.lineCap = 'round'; x.beginPath(); p.line.slice(0, Math.max(2, Math.ceil(p.line.length * k))).forEach(([la, lo], i) => { const v = f.to(la, lo); if (i) x.lineTo(...v); else x.moveTo(...v); }); x.stroke(); } }
+      for (const { at: [cx, cy], k } of pts) { x.globalAlpha = k; x.fillStyle = pal.a; x.beginPath(); x.arc(cx, cy, 6, 0, Math.PI * 2); x.fill(); } x.globalAlpha = 1;
+      // Nombres de los ríos con más km, si caben sin pisarse.
+      const label = `${q.places.map((v) => tr(v)).join(', ')}`, boxes = []; if (label) { font(x, F.black, q.main ? 30 : 26); const lw = Math.min(pw - 24, x.measureText(label).width + 28); boxes.push([12, 12, lw, 46]); }
+      const said = new Set(), halo = pal.name === 'Claro' ? '#ffffffd0' : `${s.bg}d8`; let shown = 0;
+      for (const { p, at: [cx, cy], k } of [...pts].sort((a, b) => b.p.km - a.p.km)) { if (shown >= (q.main ? 9 : 2) || said.has(p.r)) continue; font(x, F.text, 26); const tw = x.measureText(p.r).width; const spot = [[cx + 16, cy - 16], [cx - 16 - tw, cy - 16], [cx - tw / 2, cy - 48], [cx - tw / 2, cy + 16]].find(([a, b]) => a > 8 && a + tw < pw - 8 && b > 8 && b + 32 < ph - 8 && !boxes.some(([c, d, e, g]) => a < c + e + 6 && a + tw > c - 6 && b < d + g + 2 && b + 32 > d - 2)); if (!spot) continue; boxes.push([spot[0], spot[1], tw, 32]); said.add(p.r); shown++; x.globalAlpha = k; x.font = x.font; x.lineWidth = 7; x.strokeStyle = halo; x.strokeText(p.r, spot[0], spot[1] + 25); x.fillStyle = pal.ink; x.fillText(p.r, spot[0], spot[1] + 25); x.globalAlpha = 1; }
+      if (label) { x.fillStyle = `${s.bg}e0`; round(x, ...boxes[0], 23); x.fill(); line(x, label, 26, 45, { f: F.black, px: q.main ? 30 : 26, color: pal.ink, max: boxes[0][2] - 28, min: 18 }); }
+      x.restore();
+    }
+    if (lost) line(x, lost === 1 ? 'Falta un descenso que no está situado en la guía.' : `Faltan ${lost} descensos que no están situados en la guía.`, L, BOTTOM - 4, { px: 28, color: muted(pal) });
+  },
+  formas(x, s) {
+    const { pal, geo } = s, y = s.heading() + 10; if (!geo) return; const list = geo.formas, cols = list.length <= 4 ? 2 : 3, rows = Math.ceil(list.length / cols), cw = (R - L) / cols, ch = Math.min(400, (BOTTOM - y) / rows);
+    list.forEach((q, i) => {
+      const cx = L + (i % cols) * cw, cy = y + Math.floor(i / cols) * ch, bw = cw - 50, bh = ch - 118, z = Math.min(bw / (q.w || 1e-6), bh / (q.h || 1e-6)), ox = cx + (bw - q.w * z) / 2, oy = cy + (bh - q.h * z) / 2, k = s.k(i * 0.9, 0.42); if (k <= 0) return;
+      const n = Math.max(2, Math.ceil(q.pts.length * k)), path = () => { x.beginPath(); q.pts.slice(0, n).forEach(([a, b], j) => (j ? x.lineTo(ox + a * z, oy + b * z) : x.moveTo(ox + a * z, oy + b * z))); };
+      x.lineCap = x.lineJoin = 'round'; x.strokeStyle = `${pal.b}50`; x.lineWidth = 20; path(); x.stroke(); x.strokeStyle = pal.a; x.lineWidth = 7; path(); x.stroke();
+      const [a, b] = q.pts[0]; x.fillStyle = pal.ink; x.beginPath(); x.arc(ox + a * z, oy + b * z, 10, 0, Math.PI * 2); x.fill();
+      line(x, q.r, cx, cy + ch - 60, { f: q.r.length > 12 ? F.text : F.black, px: 34, color: pal.ink, max: cw - 26, min: 20 }); line(x, km(q.km), cx, cy + ch - 22, { px: 30, color: muted(pal), max: cw - 26 });
+    });
+  },
   invita(x, s) {
     const { w, pal } = s; let y = s.heading() + 40; const all = [['me', w.person.name], ...w.crew.slice(0, 11).map((c) => [c.id, c.name])].filter(([id]) => s.faces[id]).slice(0, 7);
     if (all.length > 1) { const gap = Math.min(136, (R - L - 150) / (all.length - 1)); all.forEach(([id, n], i) => enter(x, s.k(i * 0.6), () => face(x, s.faces[id], n, L + 80 + i * gap, y + 80, 74, pal, 8))); y += 250; }
@@ -279,10 +320,19 @@ const DRAW = {
   },
 };
 
+/** Prepara el mapa de una persona una sola vez: puntos, zonas y tierra de cada recuadro. `polys`, `index` y `tracks` son los datos de la guía. */
+export function prepareMap(w, { polys, index, tracks }) {
+  const { list, lost } = spots(w.rows, index, tracks), all = zones(list), H0 = 1000, main = all[0] || [], rest = all.slice(1, 7), cols = Math.min(3, rest.length), lines = rest.length ? Math.ceil(rest.length / 3) : 0, gap = 16, low = lines ? (lines === 1 ? 300 : 500) : 0;
+  const placeOf = (g) => { const m = new Map(); for (const p of g) for (const e of w.rows) if (e.id === p.key || `rio:${e.r.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()}` === p.key) for (const c of w.placesOf(e)) m.set(c, (m.get(c) || 0) + 1); return [...m].sort((a, b) => b[1] - a[1]).map(([c]) => c); };
+  const panel = (group, x, y, wd, h, isMain) => { const memo = new Map(); return { group, x, y, w: wd, h, H: H0, main: isMain, places: (all.length === 1 || placeOf(group).length > 2) && isMain ? [] : placeOf(group).slice(0, 2), view(pw, ph) { const key = `${Math.round(pw)}x${Math.round(ph)}`; if (!memo.has(key)) { const f = fit(group, pw, ph, 0.14, isMain ? 4.5 : 5), land = new Path2D(), [a, b, c, d] = f.box; for (const q of polys) if (q.box[0] < c && q.box[2] > a && q.box[1] < d && q.box[3] > b) for (const r of q.rings) { let was = null, cut = false; r.forEach(([lo, la]) => { const v = f.to(la, lo); if (was !== null && Math.abs(lo - was) > 180) cut = true; if (was === null || Math.abs(lo - was) > 180) land.moveTo(...v); else land.lineTo(...v); was = lo; }); if (!cut) land.closePath(); } memo.set(key, { ...f, land }); } return memo.get(key); } }; };
+  const full = R - L, cw = cols ? (full - gap * (cols - 1)) / cols : 0, lh = lines ? (low - gap * lines) / lines : 0;
+  return { mapa: { list, lost, panels: list.length ? [panel(main, 0, 0, full, H0 - low, true), ...rest.map((g, i) => { const row = Math.floor(i / 3), inRow = Math.min(3, rest.length - row * 3), w2 = (full - gap * (inRow - 1)) / inRow; return panel(g, (i % 3) * (w2 + gap), H0 - low + gap + row * (lh + gap), w2, lh, false); })] : [] }, formas: shapes(list) };
+}
+
 /** Dibuja una lámina. s: { id, w, palette, tint, title, persona, imgs, pos, flags, index }. */
 export function draw(cv, s0) {
   const x = cv.getContext('2d'), t = s0.t ?? null, flow = s0.flow || 0, pal = PALETTES[s0.palette] || PALETTES.noche, bg = pal.bg[BACKDROP[s0.id]], { w } = s0;
-  const s = { ...s0, pal, bg, title: s0.title || titleOf(s0.id, w), pos: s0.pos || [], imgs: s0.imgs || [], flags: s0.flags || {}, faces: s0.faces || {}, flow };
+  const s = { ...s0, pal, bg, title: s0.title || titleOf(s0.id, w), pos: s0.pos || [], imgs: s0.imgs || [], flags: s0.flags || {}, faces: s0.faces || {}, flow, t };
   s.k = (i, len = 0.2) => { if (t === null) return 1; const u = Math.min(1, Math.max(0, (t - 0.05 - i * 0.045) / len)); return 1 - (1 - u) ** 3; };
   x.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.fillStyle = bg; x.fillRect(0, 0, W, H);
   s.head = () => { const f = s.faces.me ? 68 : 0; if (f) face(x, s.faces.me, w.person.name, L + 27, TOP + 14, 27, pal, 3); const n = f + line(x, w.person.name, L + f, TOP + 26, { f: F.black, px: 34, color: pal.a, max: 440 }); line(x, `app.packrafting.cat · ${w.all ? `${w.ever.since}–${w.ever.years.at(-1).y}` : w.year}`, R, TOP + 26, { px: 30, color: pal.ink, align: 'right', max: R - L - n - 30 }); };

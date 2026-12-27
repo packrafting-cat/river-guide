@@ -2,9 +2,10 @@
 // Las cifras no se editan. Lo que se cambia se guarda en este navegador; las fotos del móvil no se suben a ningún sitio.
 import { getMe, setMe, meIsLinked } from '/js/me.js?v=2';
 import { ALL, GOALS, SLIDES, goalOf, PERSONAS, wrapped, rowsOf, yearsOf, defaultYear, slidesFor, titleOf, shareText, photosFor, cleanDesign, arranged, bare, example, isUsable, portraits } from '/js/wrapped-modelo.js';
-import { W, H, PALETTES, fmt, setLanguage, draw, loadFonts, loadImage, photoUrl, flagUrl } from '/js/wrapped-lienzo.js';
-import { HOLD, canRecord, frame, makeVideo, seconds } from '/js/wrapped-video.js';
-import { MUSIC, compose } from '/js/wrapped-musica.js';
+import { polygons } from '/js/wrapped-mapa.js';
+import { W, H, PALETTES, prepareMap, fmt, setLanguage, draw, loadFonts, loadImage, photoUrl, flagUrl } from '/js/wrapped-lienzo.js';
+import { HOLD, canRecord, frame, within, makeVideo, seconds } from '/js/wrapped-video.js';
+import { MUSIC, compose, toBuffer } from '/js/wrapped-musica.js';
 
 const box = document.querySelector('#wrapped'), $ = (s) => box.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -32,13 +33,21 @@ function slot(id, i) {
   const rows = id === 'aventuras' ? w.adventures[i].rows : id === 'rios' ? w.top[0].rows : id === 'mejor' ? [w.best.row] : w.rows, list = photosFor(rows), order = { persona: 1, reto: 2 }[id] || 0;
   return list.length ? { src: list[Math.min(order, list.length - 1)].src, x: 0.5, y: 0.45, z: 1 } : null;
 }
+/** Datos del mapa: pesan, así que se piden cuando hace falta y una sola vez. */
+let world = null; const maps = new WeakMap();
+function mapOf(x) {
+  world ??= Promise.all([fetch('/vendor/natural-earth/countries-50m.json').then((r) => r.json()).then(polygons), get('index'), get('tracks-all')]).then(([polys, index, tracks]) => (index ? { polys, index, tracks: tracks || {} } : null)).catch(() => { world = null; return null; });
+  if (!maps.has(x)) maps.set(x, world.then((d) => { if (!d) maps.delete(x); return d && prepareMap(x, d); }));
+  return maps.get(x);
+}
 async function scene(s) {
   const n = s.photos(w), slots = Array.from({ length: n }, (_, i) => slot(s.id, i));
   const who = ['equipo', 'invita'].includes(s.id) ? w.crew.slice(0, 11) : [], faceOf = async (id, u) => [id, u && isUsable(u) ? await loadImage(photoUrl(/^\//.test(u) ? u : bare(u))) : null];
   const [imgs, flags, faces] = await Promise.all([Promise.all(slots.map((p) => (p ? loadImage(photoUrl(p.src)) : null))),
     ['lugares', 'estrenos'].includes(s.id) ? Promise.all(w.places.map(async (p) => [p.name, await loadImage(flagUrl(p.name))])).then(Object.fromEntries) : {},
     Promise.all([faceOf('me', me.avatar), ...who.map((c) => faceOf(c.id, people.find((p) => p.id === c.id)?.avatar))]).then(Object.fromEntries)]);
-  return { lost: slots.some((p, i) => p && !imgs[i]), id: s.id, w, palette: design.palette, tint: design.tint, title: design.titles[s.id], persona: design.persona || w.personas[0], goal: design.goal, faces, imgs, pos: slots.map((p) => p || {}), flags, index: SLIDES.indexOf(s) };
+  const geo = ['mapa', 'formas'].includes(s.id) ? await mapOf(w) : null;
+  return { geo, span: s.span, lost: slots.some((p, i) => p && !imgs[i]), id: s.id, w, palette: design.palette, tint: design.tint, title: design.titles[s.id], persona: design.persona || w.personas[0], goal: design.goal, faces, imgs, pos: slots.map((p) => p || {}), flags, index: SLIDES.indexOf(s) };
 }
 async function paint(cv, s) { const x = await scene(s); draw(cv, x); return x.lost; }
 async function preview() {
@@ -51,7 +60,7 @@ async function preview() {
 }
 /** Las imágenes se preparan antes de tocar «Compartir»: el móvil solo deja compartir justo después del toque. */
 function prepare() {
-  clearTimeout(timer); files = []; buttons();
+  clearTimeout(timer); files = []; sent.clear(); buttons();
   timer = setTimeout(async () => {
     const mine = prepare.n = (prepare.n || 0) + 1, out = [];
     for (const [i, s] of shown().entries()) {
@@ -63,19 +72,27 @@ function prepare() {
     files = out; buttons();
   }, 500);
 }
+/** Chrome comparte 10 archivos como mucho, e Instagram admite 10 historias de una vez: a partir de ahí, por tandas. */
+const BATCH = 10; const sent = new Set();
 const canShare = (list) => { try { return !!navigator.canShare?.({ files: list }); } catch { return false; } };
 function buttons() {
-  const b = $('#wr-all'); if (!b) return; const ready = files.length > 0, native = ready ? canShare(files.map((f) => f.file)) : !!navigator.canShare;
+  const b = $('#wr-all'); if (!b) return; const ready = files.length > 0, native = ready ? canShare(files.slice(0, BATCH).map((f) => f.file)) : !!navigator.canShare;
   const n = shown().length; b.disabled = !ready || !n; b.textContent = !n ? 'Todas las láminas están quitadas' : !ready ? 'Preparando las láminas…' : native ? `Compartir las ${n} láminas` : `Descargar las ${n} láminas`;
+  const tandas = $('#wr-batches'), many = native && ready && n > BATCH; b.hidden = many; tandas.hidden = !many;
+  if (many) {
+    const parts = Array.from({ length: Math.ceil(n / BATCH) }, (_, i) => files.slice(i * BATCH, (i + 1) * BATCH));
+    tandas.innerHTML = `<p>Son ${n} láminas y el móvil comparte ${BATCH} como mucho de una vez. Envíalas por tandas, en orden:</p>${parts.map((p, i) => `<button type="button" class="btn${sent.has(i) ? '' : ' primary'}" data-batch="${i}">${sent.has(i) ? '✓ ' : ''}Tanda ${i + 1}: láminas ${i * BATCH + 1} a ${i * BATCH + p.length}</button>`).join('')}<p class="muted" role="status">${!sent.size ? 'Empieza por la tanda 1. Cuando la publiques, vuelve aquí para la siguiente.' : sent.size < parts.length ? `Ya has enviado ${sent.size} de ${parts.length}. Vuelve a Instagram con la siguiente.` : 'Enviadas todas. ¡A disfrutar!'}</p>`;
+    tandas.querySelectorAll('[data-batch]').forEach((t) => { t.onclick = async () => { const i = Number(t.dataset.batch); if (await send(parts[i].map((f) => f.file))) { sent.add(i); buttons(); } }; });
+  }
   if (n === 1 && ready) b.textContent = native ? 'Compartir la lámina' : 'Descargar la lámina';
   const one = files.find((f) => f.id === slides[at].id); $('#wr-one').hidden = !navigator.canShare; $('#wr-one').disabled = !one; $('#wr-down').disabled = !one;
 }
 const download = (list) => list.forEach((f, i) => setTimeout(() => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(f), download: f.name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 8000); }, i * 350));
 const link = () => `${location.origin}${prefix}/wrapped/?${new URLSearchParams({ quien: me.id, ano: w.year })}`;
 async function send(list) {
-  if (!list.length) return;
-  if (!canShare(list)) { download(list); say(list.length > 1 ? 'Se están descargando. Si el navegador pregunta, permite varias descargas.' : 'Lámina descargada.'); return; }
-  try { await navigator.share({ files: list }); } catch (e) { if (e.name !== 'AbortError') { download(list); say('No se ha podido abrir el menú de compartir, así que se han descargado.'); } }
+  if (!list.length) return false;
+  if (!canShare(list)) { download(list); say(list.length > 1 ? 'Se están descargando. Si el navegador pregunta, permite varias descargas.' : 'Descargado.'); return true; }
+  try { await navigator.share({ files: list }); return true; } catch (e) { if (e.name === 'AbortError') return false; download(list); say('No se ha podido abrir el menú de compartir, así que se han descargado.'); return true; }
 }
 
 // ------------------------------------------------------------- vídeo
@@ -85,7 +102,7 @@ const hush = () => { try { playing?.src?.stop(); playing?.ctx.close(); } catch {
 async function listen(b) {
   if (playing) { hush(); return; }
   const mine = playing = { ctx: new AudioContext() }; b.textContent = '■ Parar';
-  try { const buf = await compose(w, design.music, HOLD * 4 + 0.8, HOLD); if (playing !== mine) return; mine.src = mine.ctx.createBufferSource(); mine.src.buffer = buf; mine.src.connect(mine.ctx.destination); mine.src.onended = () => { if (playing === mine) hush(); }; mine.src.start(); } catch { hush(); say('Este navegador no puede tocar la música.'); }
+  try { const buf = toBuffer(mine.ctx, compose(w, design.music, HOLD * 4 + 0.8, HOLD)); if (playing !== mine) return; mine.src = mine.ctx.createBufferSource(); mine.src.buffer = buf; mine.src.connect(mine.ctx.destination); mine.src.onended = () => { if (playing === mine) hush(); }; mine.src.start(); } catch { hush(); say('Este navegador no puede tocar la música.'); }
 }
 /** El vídeo hecho deja de valer en cuanto cambia algo. */
 function dropVideo() {
@@ -93,7 +110,7 @@ function dropVideo() {
   making?.abort(); making = null; if (film) URL.revokeObjectURL(film.url); film = null;
   const v = $('#wr-video'); if (!v) return; v.innerHTML = '';
   v.hidden = !canRecord() || !shown().length; if (v.hidden) return;
-  v.innerHTML = `<h2>🎬 Tu vídeo para reel</h2><p>Tus láminas en movimiento, en vertical. Dura ${seconds(shown().length)} segundos.</p>
+  v.innerHTML = `<h2>🎬 Tu vídeo para reel</h2><p>Tus láminas en movimiento, en vertical. Dura ${seconds(shown())} segundos.</p>
     <fieldset class="wr-music"><legend>Música</legend>${Object.entries(MUSIC).map(([k, n]) => `<label><input type="radio" name="wr-music" value="${k}"${design.music === k ? ' checked' : ''}>${n}</label>`).join('')}</fieldset>
     <p class="wr-song"><button type="button" class="btn-link" data-try${design.music === 'no' ? ' hidden' : ''}>▶ Escuchar la música</button></p>
     <button type="button" class="btn wr-make">Crear vídeo</button><p class="wr-tip">La música se compone aquí con los km de tus meses: es solo tuya y no tiene derechos de nadie.</p>`;
@@ -103,16 +120,28 @@ function dropVideo() {
 async function record() {
   const v = $('#wr-video'), ctl = making = new AbortController(), who = me, y = w.year, music = design.music; hush();
   const ctx = music !== 'no' && 'AudioContext' in window ? new AudioContext() : null; // se abre con el toque: luego el móvil no deja
-  v.innerHTML = '<p>Creando el vídeo… <b>0 %</b></p><progress max="1" value="0" aria-label="Creando el vídeo"></progress><p class="muted">Se hace en tu dispositivo. No cierres ni cambies de pantalla.</p><button type="button" class="btn">Cancelar</button>';
-  v.querySelector('button').onclick = dropVideo; const lock = await navigator.wakeLock?.request('screen').catch(() => null);
+  clearTimeout(timer); prepare.n = (prepare.n || 0) + 1; // las láminas esperan: el móvil, a una sola cosa
+  const list = shown(); let from = 0;
+  v.innerHTML = `<h2>Creando tu vídeo</h2><div class="wr-live"><canvas width="216" height="384" aria-hidden="true"></canvas><div><p class="wr-pc" data-pc>0 %</p><p data-step role="status">Preparando fotos y mapa</p><p class="wr-tip" data-left></p></div></div><progress max="1" value="0" aria-label="Creando el vídeo"></progress><p class="wr-tip">Se hace en tu dispositivo. No cierres ni cambies de pantalla.</p><button type="button" class="btn-link">Cancelar</button>`;
+  const q = (k) => v.querySelector(k), mini = q('canvas').getContext('2d'), put = (sel, t) => { const n = q(sel); if (n && n.textContent !== t) n.textContent = t; };
+  const at100 = (p) => { put('[data-pc]', `${Math.round(p * 100)} %`); const b = q('progress'); if (b) b.value = p; };
+  q('button').onclick = dropVideo; let lock = null; navigator.wakeLock?.request('screen').then((l) => { lock = l; if (making !== ctl) l.release(); }).catch(() => {});
   try {
-    const { blob, sound } = await makeVideo(await Promise.all(shown().map(scene)), { signal: ctl.signal, music, ctx, progress: (p) => { if (making !== ctl) return; v.querySelector('b').textContent = `${Math.round(p * 100)} %`; v.querySelector('progress').value = p; } });
+    // Preparar cuenta hasta el 10 %; dibujar, el resto. Cada paso se ve.
+    let done = 0; const ready = await Promise.all(list.map(async (s) => { const x = await within(scene(s), 40000, s.id); if (making === ctl) { at100(0.1 * ++done / list.length); put('[data-left]', `${done} de ${list.length}`); draw(q('canvas'), x); } return x; })); if (making !== ctl) return;
+    const { blob, sound } = await makeVideo(ready, { signal: ctl.signal, music, ctx, progress: ({ step, p, i, cv }) => {
+      if (making !== ctl) return;
+      if (step === 'musica') { put('[data-step]', 'Componiendo tu música'); put('[data-left]', ''); return; }
+      if (step === 'final') { at100(1); put('[data-step]', 'Últimos retoques'); put('[data-left]', ''); return; }
+      from ||= performance.now(); at100(0.1 + 0.9 * p); put('[data-step]', list[i].label); mini.setTransform(1, 0, 0, 1, 0, 0); mini.drawImage(cv, 0, 0, 216, 384);
+      const left = (performance.now() - from) / 1000 * (1 - p) / Math.max(p, 0.001); if (p > 0.03) put('[data-left]', left > 75 ? `Quedan unos ${Math.round(left / 60)} min` : left > 6 ? `Quedan unos ${Math.ceil(left / 5) * 5} s` : 'Ya casi está');
+    } });
     if (making !== ctl) return; making = null;
     const file = new File([blob], `wrapped-${y}-${who.id}.${/mp4/.test(blob.type) ? 'mp4' : 'webm'}`, { type: blob.type }), can = canShare([file]); film = { url: URL.createObjectURL(blob) };
     v.innerHTML = `<video src="${film.url}" controls playsinline${sound ? '' : ' muted'} loop></video><div class="wr-row"><button type="button" class="btn primary"${can ? '' : ' hidden'}>Compartir vídeo</button><button type="button" class="btn">Descargar vídeo</button></div><p class="muted">${sound ? 'Lleva tu música: puedes publicarlo tal cual.' : 'Va sin audio: puedes ponerle música en Instagram o TikTok al publicarlo.'}</p>${/webm/.test(blob.type) || ['opus', 'otro'].includes(sound) ? '<p class="muted">Este navegador lo guarda en un formato que Instagram puede rechazar. Si te pasa, hazlo desde el móvil con Chrome o Safari.</p>' : ''}<button type="button" class="btn-link" data-again>Hacer otro</button>`;
     v.querySelector('video').play().catch(() => {}); v.querySelector('[data-again]').onclick = dropVideo;
     const [a, b] = v.querySelectorAll('.wr-row button'); a.onclick = () => send([file]); b.onclick = () => download([file]);
-  } catch (e) { if (making === ctl) { dropVideo(); if (e.name !== 'AbortError') say('Este navegador no ha podido crear el vídeo. Prueba con Chrome o Safari, o comparte las láminas.'); } } finally { lock?.release?.().catch(() => {}); ctx?.close().catch(() => {}); }
+  } catch (e) { if (making === ctl) { dropVideo(); if (e.name !== 'AbortError') say('Este navegador no ha podido crear el vídeo. Prueba con Chrome o Safari, o comparte las láminas.'); } } finally { lock?.release?.().catch(() => {}); ctx?.close().catch(() => {}); if (!files.length) prepare(); }
 }
 
 // ------------------------------------------------------------- pantalla
@@ -128,7 +157,7 @@ function editor() {
       <div class="wr-nav"><button type="button" class="btn" id="wr-prev" aria-label="Lámina anterior">←</button><span id="wr-pos" aria-live="polite"></span><button type="button" class="btn" id="wr-next" aria-label="Lámina siguiente">→</button></div></div>
     <div class="wr-side">
       <section class="wr-video" id="wr-video"></section>
-      <section class="wr-share"><button type="button" class="btn primary" id="wr-all" disabled>Preparando las láminas…</button>
+      <section class="wr-share"><button type="button" class="btn primary" id="wr-all" disabled>Preparando las láminas…</button><div class="wr-batches" id="wr-batches" hidden></div>
         <div class="wr-row"><button type="button" class="btn" id="wr-one">Compartir solo esta</button><button type="button" class="btn" id="wr-down">Descargar esta</button></div>
         <p class="wr-msg" id="wr-msg" role="status"></p>
         <p class="muted">En Instagram, elige «Historias» y salen todas seguidas. Etiqueta a <b>@packrafting_cat</b> y las compartimos.</p>

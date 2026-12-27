@@ -71,3 +71,8 @@
 @media (min-width:860px){.wl-hero{grid-template-columns:1fr 290px;align-items:center;padding:36px 44px}.wl-hero figure{width:270px}.wl-steps{grid-template-columns:repeat(3,1fr);gap:26px}}
 .wr-grip{display:grid;place-items:center;width:40px;min-height:44px;font-size:1.3rem;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;opacity:.65}.wr-picks li.drag{box-shadow:0 8px 22px #0004;position:relative;z-index:2}.wr-picks li.drag .wr-grip{cursor:grabbing}
 .wr-picks .wr-move{flex:none;width:40px;padding:0;text-align:center;font-size:1.1rem}.wr-picks .wr-move:disabled{opacity:.25}
+.wr-live{display:grid;grid-template-columns:108px 1fr;gap:16px;align-items:center}.wr-live canvas{width:108px;height:192px;border-radius:12px;background:#14101f}
+.wr-video .wr-pc{font:850 3rem/1 "RG Archivo",system-ui,sans-serif;color:#d4ff3f;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.wr-video progress{-webkit-appearance:none;appearance:none;border:0;height:14px;border-radius:7px;background:#ffffff22;overflow:hidden}.wr-video progress::-webkit-progress-bar{background:#ffffff22;border-radius:7px}
+.wr-video progress::-webkit-progress-value{border-radius:7px;transition:width .3s;background:linear-gradient(90deg,#b48bff,#d4ff3f)}.wr-video progress::-moz-progress-bar{background:#d4ff3f;border-radius:7px}
+.wr-batches{display:grid;gap:8px}.wr-batches[hidden],#wr-all[hidden]{display:none}.wr-batches p{margin:0}.wr-batches .btn{width:100%;min-height:52px}

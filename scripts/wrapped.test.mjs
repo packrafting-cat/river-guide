@@ -3,7 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { FLAGS, arranged, example, goalOf, isUsable, portraits, wrapped, placesOf, communityOf, defaultYear, slidesFor, cleanDesign, photosFor, isOwnPhoto, yearsOf, rowsOf } from '../public/js/wrapped-modelo.js';
-import { score } from '../public/js/wrapped-musica.js';
+import { fit, polygons, shapes, spots, zones } from '../public/js/wrapped-mapa.js';
+import { RATE, compose, score } from '../public/js/wrapped-musica.js';
 import { traerFoto } from '../functions/_lib/laminas.js';
 
 const people = [{ id: 'ana', name: 'Ana', owner: 1, km: 900, descents: 50, first: '2010-05-01' }, { id: 'leo', name: 'Leo' }, { id: 'mar', name: 'Mar' }];
@@ -69,9 +70,19 @@ test('el orden de cada uno: lo desconocido fuera y lo nuevo en su sitio', () => 
   assert.equal(ids([]), 'abcd'); assert.equal(ids(['d', 'b', 'a', 'c']), 'dbac'); assert.equal(ids(['c', 'a']), 'cdab');
   assert.deepEqual(cleanDesign({ order: ['meses', 'x', 'meses', 'portada'] }).order, ['meses', 'portada']);
 });
+test('mapa: un punto por tramo, zonas separadas y encuadre dentro de la caja', () => {
+  const index = [{ id: 'a', r: 'Segre', c: 'España', p: [42, 1], e: [42.2, 1.2] }, { id: 'b', r: 'Tara', c: 'Montenegro', p: [43, 19] }, { id: 'c', r: 'Colorado', c: 'Estados Unidos', p: [36, -112] }], line = Array.from({ length: 9 }, (_, i) => [42 + i / 100, 1]);
+  const { list, lost } = spots([{ id: 'a', r: 'Segre', d: '1', kp: 5 }, { id: 'a', r: 'Segre', d: '2', kp: 5 }, { r: 'Tara', c: 'Montenegro', d: '3', kp: 9 }, { id: 'c', r: 'Colorado', d: '4', kp: 9 }, { r: 'Inventado', c: 'España', d: '5', kp: 1 }], index, { a: { c: line } });
+  assert.deepEqual([list.length, list[0].n, list[0].km, lost], [3, 2, 10, 1]); assert.deepEqual(zones(list, 2000).map((g) => g.length), [2, 1]);
+  const f = fit(list.slice(0, 2), 900, 500); for (const p of list.slice(0, 2)) { const [x, y] = f.to(p.lat, p.lon); assert.ok(x > 0 && x < 900 && y > 0 && y < 500); }
+  assert.deepEqual(shapes(list).map((s) => s.r), ['Segre']);
+  const far = Array.from({ length: 12 }, (_, i) => ({ lat: 40, lon: i * 8 })); assert.ok(zones(far).length > 1); // una cadena que cruza medio mundo se parte
+  assert.equal(polygons({ transform: { scale: [1, 1], translate: [0, 0] }, arcs: [[[0, 0], [2, 0], [0, 2], [-2, -2]]], objects: { countries: { geometries: [{ type: 'Polygon', arcs: [[0]] }] } } })[0].box.join(), '0,0,2,2');
+});
 test('la música sale de los km de cada mes y es de cada persona', () => {
   const w = wrapped(cal, people[1], people, trips, '2026'), a = score(w);
   assert.equal(a.tune.filter((n) => n !== null).length, 3); assert.ok(a.tune[8] > a.tune[9]); assert.deepEqual(a, score(w));
+  for (const kind of ['ritmo', 'calma']) { const t0 = performance.now(), { l, r } = compose(w, kind, 62, 3.4); assert.equal(l.length, 62 * RATE); let top = 0, sum = 0; for (const v of l) { top = Math.max(top, Math.abs(v)); sum += v * v; } assert.ok(top > 0.5 && top <= 0.9 && Math.sqrt(sum / l.length) > 0.05); assert.ok(r.every((v) => Number.isFinite(v))); assert.ok(performance.now() - t0 < 5000, 'la música no puede hacer esperar'); }
   assert.equal(cleanDesign({}).music, 'ritmo'); assert.equal(cleanDesign({ music: 'no' }).music, 'no');
 });
 test('solo se proponen fotos de los álbumes de la guía', () => {
