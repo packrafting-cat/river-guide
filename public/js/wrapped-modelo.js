@@ -2,6 +2,7 @@
 // Los datos no se editan aquí: salen de /data/calendar.json, igual que en /estadisticas/. Si algo falla, se corrige el descenso.
 import { nOf, kmOf, isDay, countriesOf } from './cifras.js';
 import { isInnerCountry, countryList } from './places.js';
+import { podiums } from './podios-model.js';
 
 const plain = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 const sum = (list, f) => Math.round(list.reduce((a, e) => a + f(e), 0) * 100) / 100;
@@ -49,7 +50,13 @@ function group(rows, keysOf) {
   }
   return [...m.values()].sort((a, b) => b.km - a.km || b.n - a.n || isInnerCountry(a.name) - isInnerCountry(b.name) || a.name.localeCompare(b.name, 'es'));
 }
+/** España y el Reino Unido solo salen si llevan algo más: si todo fue en Catalunya o en Escocia, sale solo Catalunya o Escocia. */
+const INNER = { España: 'Catalunya', 'Reino Unido': 'Escocia' };
+const placeList = (rows) => { const l = group(rows, placesOf); return l.filter((p) => l.find((q) => q.name === INNER[p.name])?.rows.length !== p.rows.length); };
 const totals = (rows) => ({ km: sum(rows, kmOf), n: sum(rows, times), days: new Set(rows.map((e) => e.d).filter(isDay)).size, rivers: new Set(rows.map((e) => plain(e.r))).size });
+/** El Wrapped de todos los años juntos. */
+export const ALL = 'todos';
+const inYear = (rows, year) => (year === ALL ? [...rows] : rows.filter((e) => e.d.startsWith(`${year}-`)));
 const month = (d) => Number(d.slice(5, 7)) - 1;
 
 /** Aventuras: las expediciones en las que ha estado y, para completar, los ríos de más km. De enero a diciembre. */
@@ -60,13 +67,13 @@ function adventures(rows, expeditions, year, max = 5) {
     const mine = rows.filter((e) => !used.has(e) && e.d >= x.start && e.d <= x.end && (ids.has(e.id) || countriesOf(e).some((c) => x.countries.includes(c))));
     if (!mine.length) continue;
     mine.forEach((e) => used.add(e));
-    out.push({ id: x.id, trip: true, name: x.name.split(':')[0].replace(new RegExp(`\\s*\\b${year}\\b`), '').replace(/^Salida de club$/, x.name.split(':')[1]?.trim() || '').trim(), rows: mine, km: sum(mine, kmOf) });
+    out.push({ id: x.id, trip: true, name: x.name.split(':')[0].replace(/\s*\b20\d\d\b/, '').replace(/^Salida de club$/, x.name.split(':')[1]?.trim() || '').trim(), rows: mine, km: sum(mine, kmOf) });
   }
   out.sort((a, b) => b.km - a.km).splice(max);
   for (const g of group(rows.filter((e) => !used.has(e)), (e) => [e.r])) { if (out.length >= max) break; out.push({ id: `rio-${plain(g.name).replace(/[^a-z0-9]+/g, '-')}`, trip: false, name: g.name, rows: g.rows, km: g.km }); }
   return out.map((a) => {
     const ds = a.rows.map((e) => e.d).sort(), rivers = group(a.rows, (e) => [e.r]).map((g) => g.name);
-    return { ...a, from: month(ds[0]), to: month(ds.at(-1)), first: ds[0], rivers: a.trip ? rivers : [], places: group(a.rows, nearest).map((g) => g.name), days: new Set(ds).size };
+    return { ...a, from: month(ds[0]), to: month(ds.at(-1)), years: [...new Set([ds[0].slice(0, 4), ds.at(-1).slice(0, 4)])], first: ds[0], rivers: a.trip ? rivers : [], places: group(a.rows, nearest).map((g) => g.name), days: new Set(ds).size };
   }).sort((a, b) => a.first.localeCompare(b.first));
 }
 
@@ -82,13 +89,22 @@ export const PERSONAS = [
   { id: 'esencia', name: 'Pura esencia de río', text: 'Pocos o muchos kilómetros, da igual. Cuando estás en el agua, no querrías estar en ningún otro sitio.', when: () => true },
 ];
 
+/** Comparación con los demás compañeros que han remado ese año: su media y a cuántos supera. null si son pocos para comparar. */
+export const METRICS = [['km', 'Kilómetros', 'Más km que el'], ['n', 'Descensos', 'Más descensos que el'], ['days', 'Días en el río', 'Más días de río que el'], ['rivers', 'Ríos distintos', 'Más ríos que el']];
+function versus(cal, person, people, year, mine) {
+  const rest = people.filter((p) => p.id !== person.id).map((p) => totals(inYear(rowsOf(cal, p), year))).filter((t) => t.n);
+  if (rest.length < 5) return null;
+  return METRICS.map(([id]) => ({ id, mine: mine[id], mean: sum(rest, (t) => t[id]) / rest.length, beats: rest.filter((t) => t[id] < mine[id]).length / rest.length }));
+}
+export const MEDALS = { descents: 'Descensos', km: 'Km remados', rivers: 'Ríos distintos', sections: 'Tramos distintos', countries: 'Países', regions: 'Regiones', expeditions: 'Expediciones' };
+
 /** Todo lo que cuentan las láminas de una persona en un año. null si no remó. */
 export function wrapped(cal, person, people, expeditions, year) {
-  const all = rowsOf(cal, person), rows = all.filter((e) => e.d.startsWith(`${year}-`)).sort((a, b) => a.d.localeCompare(b.d));
+  const all = rowsOf(cal, person), rows = inYear(all, year).sort((a, b) => a.d.localeCompare(b.d));
   if (!rows.length) return null;
   const t = totals(rows), months = Array(12).fill(0);
   for (const e of rows) months[month(e.d)] += kmOf(e);
-  const places = group(rows, placesOf), byId = new Map(people.map((p) => [p.id, p])), owner = people.find((p) => p.owner), crew = new Map(), outside = [];
+  const places = placeList(rows), byId = new Map(people.map((p) => [p.id, p])), owner = people.find((p) => p.owner), crew = new Map(), outside = [];
   for (const e of rows) {
     const p = new Set(e.p || []);
     if (owner && !e.cm && nOf(e)) p.add(owner.id);
@@ -99,16 +115,20 @@ export function wrapped(cal, person, people, expeditions, year) {
   const perYear = yearsOf(all).reverse().map((y) => ({ y, km: sum(all.filter((e) => e.d.startsWith(y)), kmOf) }));
   const w = {
     person: { id: person.id, name: person.name, avatar: person.avatar || null, socio: !!(person.socio || person.role === 'socio') }, year, rows, ...t, months,
-    active: new Set(rows.map((e) => month(e.d))).size, debut: first.startsWith(year), places,
+    active: new Set(rows.map((e) => month(e.d))).size, all: year === ALL, debut: first.startsWith(year), places,
     continents: new Set(places.map((p) => continentOf(p.name))).size,
-    abroad: t.km ? 1 - (places.find((p) => p.name === 'España')?.km || 0) / t.km : 0,
+    abroad: t.km ? 1 - (places.find((p) => p.name === 'España') || places.find((p) => p.name === 'Catalunya') || { km: 0 }).km / t.km : 0,
     communities: group(rows, (e) => [communityOf(e)].filter(Boolean)).map((g) => g.name),
     adventures: adventures(rows, expeditions, year), top: group(rows, (e) => [e.r]),
     crew: [...crew].map(([id, d]) => ({ id, name: byId.get(id).name, days: d.size })).sort((a, b) => b.days - a.days || a.name.localeCompare(b.name, 'es')),
     others: Math.max(0, ...outside),
     // Lo de siempre no baja de lo que dice su ficha: allí cuentan también descensos sin día exacto.
-    ever: { km: Math.max(ever.km, roster('km')), n: Math.max(ever.n, roster('descents')), days: Math.max(ever.days, roster('days')), rivers: Math.max(ever.rivers, roster('rivers')), places: group(all, placesOf).length, since: [first, person.first].filter(Boolean).sort()[0].slice(0, 4), years: perYear },
+    ever: { km: Math.max(ever.km, roster('km')), n: Math.max(ever.n, roster('descents')), days: Math.max(ever.days, roster('days')), rivers: Math.max(ever.rivers, roster('rivers')), places: placeList(all).length, since: [first, person.first].filter(Boolean).sort()[0].slice(0, 4), years: perYear },
   };
+  // Las mismas medallas que en /podios/: quien administra la guía no compite.
+  w.medals = podiums(cal, expeditions, people, year === ALL ? '' : year).flatMap((p) => p.list.filter((x) => x.id === person.id).map((x) => ({ id: p.id, place: x.place, v: x.v }))).sort((a, b) => a.place - b.place);
+  if (w.all) for (const k of ['km', 'n', 'days', 'rivers']) w[k] = w.ever[k];
+  w.versus = versus(cal, person, people, year, w);
   w.personas = PERSONAS.filter((p) => p.when(w)).map((p) => p.id);
   return w;
 }
@@ -121,6 +141,8 @@ export const SLIDES = [
   { id: 'aventuras', label: 'Aventuras', photos: (w) => w.adventures.length, when: (w) => w.adventures.length >= 2 },
   { id: 'rios', label: 'Tus ríos', photos: () => 1, when: (w) => w.top.length >= 3 },
   { id: 'equipo', label: 'Compañeros', photos: () => 0, when: (w) => w.crew.length >= 1 },
+  // Con medallas o por encima de la media en algo. A quien ha salido poco no se le dice que ha salido poco.
+  { id: 'podio', label: 'Podio y comparativa', photos: () => 0, when: (w) => w.medals.length > 0 || !!w.versus?.some((v) => v.mine > v.mean) },
   { id: 'persona', label: 'Personalidad', photos: () => 1 },
   { id: 'siempre', label: 'Desde el principio', photos: () => 0, when: (w) => w.ever.years.length >= 2 },
 ];
@@ -129,11 +151,12 @@ export const slidesFor = (w) => SLIDES.filter((s) => !s.when || s.when(w));
 const fmt = (n, d = 0) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('es-ES', { maximumFractionDigits: d });
 /** Titular que se propone en cada lámina. Se puede cambiar; las cifras, no. */
 export function titleOf(id, w) {
+  if (w.all) return { portada: 'Mis años en el río', lugares: w.abroad >= 0.15 ? 'Por los ríos del mundo' : 'Los ríos de casa', meses: 'Mis meses de río', aventuras: 'Mis grandes aventuras', rios: 'Mis ríos de siempre', equipo: 'Con quién he remado', podio: w.medals.length ? 'En el podio de siempre' : 'Mis años y los del grupo', persona: 'Mi personalidad fluvial', siempre: 'Año a año' }[id];
   return { portada: w.active >= 9 ? 'Este año no he parado de remar' : `Mi ${w.year} en el río`,
     lugares: w.abroad >= 0.15 ? 'Mi año más viajero' : 'Los ríos de casa', meses: w.active === 12 ? 'No existe la temporada baja' : 'Mi año, mes a mes',
-    aventuras: `Mis aventuras de ${w.year}`, rios: `Mis ríos de ${w.year}`, equipo: 'Con quién he remado', persona: 'Mi personalidad fluvial', siempre: 'Y lo que llevamos' }[id];
+    aventuras: `Mis aventuras de ${w.year}`, rios: `Mis ríos de ${w.year}`, equipo: 'Con quién he remado', podio: w.medals.length ? `En el podio de ${w.year}` : 'Mi año y el del grupo', persona: 'Mi personalidad fluvial', siempre: 'Y lo que llevamos' }[id];
 }
-export const shareText = (w, url) => `Mi ${w.year} en el río: ${fmt(w.km)} km, ${fmt(w.n)} ${w.n === 1 ? 'descenso' : 'descensos'} y ${fmt(w.rivers)} ${w.rivers === 1 ? 'río' : 'ríos'} con Packrafting.cat 🛶 ¿Y el tuyo? ${url}`;
+export const shareText = (w, num = fmt) => `${w.all ? 'Mis años' : `Mi ${w.year}`} en el río con Packrafting.cat: ${num(w.km)} km y ${num(w.days)} ${w.days === 1 ? 'día' : 'días'} de remo 🛶 ¿Y el tuyo?`;
 
 /** Fotos propias que se proponen: las de los descensos de este año. Solo de los álbumes de la guía, nunca de otras webs. */
 export const isOwnPhoto = (u) => /^https:\/\/lh3\.googleusercontent\.com\/pw\/[\w-]+$/.test(bare(u));

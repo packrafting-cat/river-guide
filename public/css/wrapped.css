@@ -4,7 +4,7 @@
 @font-face{font-family:"RG Archivo";font-weight:850;font-style:italic;src:url(/fonts/archivo/black-italic-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF;font-display:swap}
 @font-face{font-family:"RG Archivo Text";font-weight:600;src:url(/fonts/archivo/text-latin.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"RG Archivo Text";font-weight:600;src:url(/fonts/archivo/text-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF;font-display:swap}
-.wr-who{display:flex;gap:12px;margin:0 0 16px}
+.wr-who{display:flex;gap:12px;margin:18px 0 16px}
 .wr-who select{min-width:0}
 .wr-find{position:relative;flex:1;max-width:340px;min-width:0}
 .wr-find ul{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 4px);margin:0;padding:4px;list-style:none;max-height:min(320px,45vh);overflow:auto;background:var(--panel,#fff);border:1px solid var(--line,#c9d6dc);border-radius:10px;box-shadow:0 10px 30px #0003}

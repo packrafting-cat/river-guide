@@ -20,10 +20,11 @@ test('las cifras son las del registro: sin visitas, y sin contar dos veces el d�
   assert.equal(w.months[4], 15.25);
   assert.deepEqual(w.crew.map((c) => [c.id, c.days]), [['ana', 2], ['mar', 1]]); // la titular no iba en el de la comunidad
 });
-test('España y Reino Unido llevan todo lo suyo; Catalunya y Escocia salen además aparte', () => {
+test('España y Reino Unido llevan todo lo suyo; Catalunya y Escocia salen aparte, y solas si no hay más', () => {
   const w = wrapped(cal, people[1], people, trips, '2026');
-  assert.deepEqual(w.places.map((p) => [p.name, p.km]), [['España', 22.25], ['Reino Unido', 20], ['Escocia', 20], ['Catalunya', 15.25]]);
+  assert.deepEqual(w.places.map((p) => [p.name, p.km]), [['España', 22.25], ['Escocia', 20], ['Catalunya', 15.25]]);
   assert.equal(Math.round(w.abroad * 1000), Math.round(20 / 42.25 * 1000));
+  const cat = wrapped(cal.slice(0, 2), people[1], people, trips, '2026'); assert.deepEqual([cat.places.map((p) => p.name), cat.abroad], [['Catalunya'], 0]); // todo en Catalunya: España no se repite
   assert.deepEqual(placesOf({ c: 'Suiza-Francia', cs: ['Suiza-Francia', 'Suiza', 'Francia'] }), ['Suiza', 'Francia']);
   assert.equal(communityOf({ c: 'España', rg: 'Pirineos Lleida' }), 'Catalunya'); assert.equal(communityOf({ c: 'España', rg: 'Castellón' }), 'Comunitat Valenciana'); assert.equal(communityOf({ c: 'Francia', rg: 'Pais Vasco Frances' }), '');
 });
@@ -36,6 +37,17 @@ test('año sin descensos, año propuesto y lo de siempre', () => {
   assert.equal(defaultYear(['2027', '2026'], new Date(2027, 0, 3)), '2026'); assert.equal(defaultYear(['2026', '2025'], new Date(2026, 11, 27)), '2026');
   const w = wrapped(cal, people[0], people, trips, '2026'); assert.equal(w.ever.km, 900); assert.equal(w.ever.since, '2010');
   assert.ok(!slidesFor(wrapped(cal, people[2], people, trips, '2026')).some((s) => ['rios', 'siempre'].includes(s.id)));
+});
+test('todos los años juntos', () => {
+  const w = wrapped(cal, people[0], people, trips, 'todos');
+  assert.deepEqual([w.all, w.km, w.ever.years.map((y) => y.y)], [true, 900, ['2025', '2026']]);
+  assert.deepEqual(wrapped(cal, people[1], people, trips, 'todos').adventures.map((a) => a.years), [['2026'], ['2026'], ['2026']]);
+});
+test('medallas y comparativa: con pocos compañeros no se compara, y la titular no compite', () => {
+  const many = [...people, ...['a', 'b', 'c', 'd', 'e'].map((id) => ({ id, name: id }))], c2 = [...cal, ...['a', 'b', 'c', 'd', 'e'].map((id) => row('2026-06-01', 'Tay', 2, { p: [id] }))];
+  assert.equal(wrapped(cal, people[1], people, trips, '2026').versus, null);
+  const w = wrapped(c2, many[1], many, trips, '2026'); assert.ok(w.medals.some((m) => m.id === 'km' && m.place === 1)); assert.ok(w.versus[0].beats > 0.8 && w.versus[0].mine > w.versus[0].mean);
+  assert.equal(wrapped(c2, many[0], many, trips, '2026').medals.length, 0);
 });
 test('solo se proponen fotos de los álbumes de la guía', () => {
   const lh = 'https://lh3.googleusercontent.com/pw/abc';
