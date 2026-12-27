@@ -1,0 +1,109 @@
+{
+  "id": "cua-cariseda-barcena-de-la-abadia",
+  "river": "Cúa",
+  "section": "Cariseda – Bárcena de la Abadía",
+  "country": "España",
+  "region": "León",
+  "area": "Cúa",
+  "basin": "Miño-Sil",
+  "basinChain": "Miño › Sil › Cúa",
+  "putIn": "Cariseda (punto aproximado)",
+  "takeOut": "Antes de Bárcena de la Abadía (punto aproximado)",
+  "start": [
+    42.8594,
+    -6.6186
+  ],
+  "end": [
+    42.7957,
+    -6.625
+  ],
+  "km": 11.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III (X)",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "⚠️ Hay un paso infranqueable (X) que se portea. No lo tenemos situado: locízalo antes de bajar.",
+  "description": "El Cúa por el valle de Fornela, en El Bierzo: 11,3 km de clase II-III con pendiente continua. Aún no lo hemos bajado; los datos son de RiverApp y los puntos, aproximados.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1261
+  },
+  "flow": {
+    "gauge": "A022 Cúa en Fabero",
+    "gaugeUrl": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A022/area:HID",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "h",
+        "min": 0.6,
+        "max": 1.2,
+        "gmin": 0.75,
+        "gmax": 1.05
+      }
+    ],
+    "station": {
+      "src": "saih-minosil",
+      "id": "A022",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "saih-minosil",
+        "id": "A022",
+        "api": true,
+        "name": "SAIH Miño-Sil",
+        "url": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A022/area:HID",
+        "label": "A022 Cúa en Fabero"
+      }
+    ]
+  },
+  "profileRef": {
+    "drop": 127.9,
+    "grad": 12,
+    "top": 36,
+    "src": "RiverApp"
+  },
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": {
+    "km": 11.47,
+    "matched": true
+  },
+  "page": "/rios/cua/cariseda-barcena-de-la-abadia/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

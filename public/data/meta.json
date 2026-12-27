@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-27T00:35:09.293Z",
-  "sourceModified": "2026-12-27T00:33:56.583Z",
+  "generatedAt": "2026-12-27T00:46:54.623Z",
+  "sourceModified": "2026-12-27T00:45:54.130Z",
   "picksHash": "5dcac56d4392",
-  "version": "294d8549378972dc",
+  "version": "b4da145b371bc624",
   "counts": {
-    "sections": 755,
-    "rivers": 298,
+    "sections": 756,
+    "rivers": 299,
     "countries": 32,
-    "km": 8884
+    "km": 8895
   },
   "hashes": {
     "sella-descenso-internacional-del-sella": "b805c6f4bec2b292",
@@ -137,8 +137,8 @@
     "cabrera-llamas-de-cabrera-pombriego": "ab83ba84420e076d",
     "deza-de-cernadela-al-puente-de-forjados-brey-s-l-tramo-interesante-del-bajo-deza": "e0a284202397f97d",
     "burbia-paradaseca-villafranca-del-bierzo": "77bc63c35c394bd3",
-    "lor-tramo-medio-area-decreativa-de-froxan-a-pension-pacita-c-b": "438012182b565686",
-    "lor-tramo-bajo-iv-continuado-confluencia-rio-sil": "65f867840e365e6c",
+    "lor-tramo-medio-area-decreativa-de-froxan-a-pension-pacita-c-b": "38dd7b2b3634ccb0",
+    "lor-tramo-bajo-iv-continuado-confluencia-rio-sil": "46f03102374056cf",
     "ahansal-gite-catedral-tilloguite": "404adabe0f7139fd",
     "melloul-puente-de-hierro-catedral": "2f49eb6eb037744f",
     "ahansal-gite-catedral-tilloguite-rapidos-ahansal-rio-dunachale": "91c0aac4aacbd2b9",
@@ -187,7 +187,7 @@
     "deza-t1-train-section": "0698391c167cefca",
     "deza-t2-alto-deza": "cb602be175224f6f",
     "deza-t3-clasico-clase-iii": "ae9e1eda63997515",
-    "lor-tramo-alto": "89432bf2d254729c",
+    "lor-tramo-alto": "958cc0bb7e1e283e",
     "arnego-tramo-clasico": "383c6e02130bcc49",
     "arnego-bajo-arnego": "70092dc2f0bde5fb",
     "arnego-2-ultimos-tramos-clasico-y-bajo-arnego": "bff0dca897c62dcc",
@@ -764,6 +764,7 @@
     "tormes-navamediana-puente-de-bohoyo": "116d8c966579abe2",
     "ason-casas-de-ason-arredondo": "7436ab65032f5ef4",
     "ason-vegacorredor-gibaja": "6193e2ae98c9d1be",
-    "deva-desfiladero-de-la-hermida": "7634bede9ac23b89"
+    "deva-desfiladero-de-la-hermida": "7634bede9ac23b89",
+    "cua-cariseda-barcena-de-la-abadia": "451b136399f70876"
   }
 }

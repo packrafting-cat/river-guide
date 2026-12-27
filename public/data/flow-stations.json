@@ -4430,6 +4430,15 @@
   },
   {
     "src": "saih-minosil",
+    "id": "A022",
+    "name": "A022 Cúa en Fabero",
+    "url": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A022/area:HID",
+    "tramos": [
+      "cua-cariseda-barcena-de-la-abadia"
+    ]
+  },
+  {
+    "src": "saih-minosil",
     "id": "A029",
     "name": "RÍO CABRERA PTE DOMINGO FLÓREZ A029 (1734)",
     "url": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A029/area:HID",

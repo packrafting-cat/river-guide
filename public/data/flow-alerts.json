@@ -1180,6 +1180,26 @@
     ]
   },
   {
+    "id": "cua-cariseda-barcena-de-la-abadia",
+    "river": "Cúa",
+    "section": "Cariseda – Bárcena de la Abadía",
+    "grade": "II-III (X)",
+    "url": "/rios/cua/cariseda-barcena-de-la-abadia/",
+    "stations": [
+      "saih-minosil:A022"
+    ],
+    "ranges": [
+      {
+        "src": "RiverApp",
+        "on": "h",
+        "min": 0.6,
+        "gmin": 0.75,
+        "gmax": 1.05,
+        "max": 1.2
+      }
+    ]
+  },
+  {
     "id": "cuerpo-de-hombre-s1-la-calzada-de-bejar-montemayor-del-rio",
     "river": "Cuerpo de Hombre",
     "section": "S1 · La Calzada de Béjar – Montemayor del Río",
@@ -2836,6 +2856,42 @@
         "gmin": 0.775,
         "gmax": 1.1,
         "max": 1.25
+      },
+      {
+        "src": "RiverApp",
+        "on": "h",
+        "min": 0.6,
+        "gmin": 0.775,
+        "gmax": 1.1,
+        "max": 1.25
+      }
+    ]
+  },
+  {
+    "id": "lor-tramo-bajo-iv-continuado-confluencia-rio-sil",
+    "river": "Lor",
+    "section": "Tramo Bajo (IV continuado) - Confluencia rio Sil",
+    "grade": "III-IV",
+    "url": "/rios/lor/tramo-bajo-iv-continuado-confluencia-rio-sil/",
+    "stations": [
+      "saih-minosil:A031"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.6,
+        "gmin": 0.775,
+        "gmax": 1.125,
+        "max": 1.3
+      },
+      {
+        "src": "RiverApp",
+        "on": "h",
+        "min": 0.6,
+        "gmin": 0.75,
+        "gmax": 1.1,
+        "max": 1.3
       }
     ]
   },
@@ -2851,6 +2907,14 @@
     "ranges": [
       {
         "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.6,
+        "gmin": 0.775,
+        "gmax": 1.125,
+        "max": 1.3
+      },
+      {
+        "src": "RiverApp",
         "on": "h",
         "min": 0.6,
         "gmin": 0.775,

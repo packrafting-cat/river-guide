@@ -1,10 +1,10 @@
 {
- "pages": 5059,
- "missing": 3568,
+ "pages": 5062,
+ "missing": 3569,
  "list": [
   {
    "t": "Menú",
-   "pages": 4300,
+   "pages": 4302,
    "langs": [
     "en",
     "ca",
@@ -28,7 +28,7 @@
   },
   {
    "t": "Lat / Lon",
-   "pages": 2621,
+   "pages": 2622,
    "langs": [
     "en",
     "ca",
@@ -40,7 +40,7 @@
   },
   {
    "t": "/fuentes/",
-   "pages": 2621,
+   "pages": 2622,
    "langs": [
     "en",
     "ca",
@@ -52,7 +52,7 @@
   },
   {
    "t": "(ODbL)",
-   "pages": 2176,
+   "pages": 2177,
    "langs": [
     "en",
     "ca",

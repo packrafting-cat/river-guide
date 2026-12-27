@@ -1676,7 +1676,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "ahansal-gite-catedral-tilloguite": {
       "gps": true,
@@ -9813,6 +9813,19 @@
       "duration": false,
       "grade": true,
       "source": true,
+      "gauge": true,
+      "ranges": true
+    },
+    "cua-cariseda-barcena-de-la-abadia": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": false,
+      "grade": true,
+      "source": false,
       "gauge": true,
       "ranges": true
     }

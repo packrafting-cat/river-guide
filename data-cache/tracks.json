@@ -1211,6 +1211,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:17:56.641Z"
  },
+ "cua-cariseda-barcena-de-la-abadia": {
+  "key": "756230c648f6",
+  "status": "ok",
+  "km": 11.47,
+  "matched": true,
+  "at": "2026-12-27T00:46:45.115Z"
+ },
  "cuerpo-de-hombre-s1-la-calzada-de-bejar-montemayor-del-rio": {
   "key": "d85a8032b8b3",
   "status": "ok",
