@@ -19,6 +19,7 @@ import { initNear } from './remar-cerca.js?v=1';
 import { engagementHtml } from './engagement.js?v=1';
 import { basinHtml } from './basins.js?v=3';
 import { riverMapMarker, searchKey } from './rivermap-layer.js?v=6';
+import { loadCanada } from './canada-layer.js?v=1';
 import { riverMapUrl, riverMapLink } from './rivermap-enlace.js';
 import { placePath, countryList, mainCountry, filterPlace, regionIsCountry } from './places.js';
 import { ignoreUrlLayers } from './bienvenida-modelo.js?v=4';
@@ -378,7 +379,8 @@ function saveLayers() {
 // de Mayan Whitewater. Datos de las pestañas «Sierra Ríos» y «Estaciones MWW»; se cargan al activarlas.
 const guidesLayer = L.layerGroup();
 const stationsLayer = L.layerGroup();
-const extLoaded = { guias: false, estaciones: false };
+const canadaLayer = L.layerGroup();
+const extLoaded = { guias: false, estaciones: false, canada: false };
 // Tramos importados de RiverMap (pestaña «RiverMap»): marcador propio con su icono y los mismos filtros que la guía.
 const riverMapLayer = L.layerGroup();
 const rmTracks = L.layerGroup().addTo(riverMapLayer);
@@ -424,6 +426,7 @@ const extLink = (u, t) => (u ? `<a href="${esc(u)}" target="_blank" rel="noopene
 async function loadExternal(key) {
   if (extLoaded[key]) return;
   extLoaded[key] = true;
+  if (key === 'canada') { await loadCanada(L, canadaLayer); return; }
   if (key === 'guias') {
     const d = await fetch('/data/guias-externas.json').then((r) => r.json()).catch(() => null);
     if (!d) return;
@@ -451,7 +454,7 @@ async function loadExternal(key) {
   }
 }
 map.on('overlayadd overlayremove', async (e) => {
-  const ext = e.layer === guidesLayer ? 'guias' : e.layer === stationsLayer ? 'estaciones' : null;
+  const ext = e.layer === guidesLayer ? 'guias' : e.layer === stationsLayer ? 'estaciones' : e.layer === canadaLayer ? 'canada' : null;
   if (ext) {
     if (e.type === 'overlayadd') { layersOn.add(ext); saveLayers(); await loadExternal(ext); } else { layersOn.delete(ext); saveLayers(); }
     return;
@@ -475,7 +478,7 @@ map.on('overlayadd overlayremove', async (e) => {
   }
 });
 const layersControl = L.control.layers(mains.named,
-  { 'Puntos de inicio': pointsLayer, 'Trazados (GPS o cauce)': tracksLayer, 'Caudal actual en el cauce': flowLayer, '<span title="En las rutas circulares, el trazado muestra solo el tramo por el río. Activa esta capa para ver también la aproximación y la vuelta fuera del agua (a pie, en bici…).">↻ Vueltas de las rutas circulares</span>': returnsLayer, 'Guías externas: Sierra Ríos (México)': guidesLayer, 'Estaciones: Mayan Whitewater': stationsLayer }, { position: 'topright' });
+  { 'Puntos de inicio': pointsLayer, 'Trazados (GPS o cauce)': tracksLayer, 'Caudal actual en el cauce': flowLayer, '<span title="En las rutas circulares, el trazado muestra solo el tramo por el río. Activa esta capa para ver también la aproximación y la vuelta fuera del agua (a pie, en bici…).">↻ Vueltas de las rutas circulares</span>': returnsLayer, 'Guías externas: Sierra Ríos (México)': guidesLayer, 'Estaciones: Mayan Whitewater': stationsLayer, 'Guías externas: Canada Rivers Guidebook (Canadá)': canadaLayer }, { position: 'topright' });
 // La lista del desplegable de fondos se abre fuera del panel: mientras tiene el foco, el panel no se cierra solo.
 const collapseLayers = layersControl.collapse;
 layersControl.collapse = function collapse() { return document.activeElement?.id === 'rg-base' ? this : collapseLayers.call(this); };
@@ -1174,6 +1177,7 @@ const wait = (ms) => new Promise((ok) => { setTimeout(ok, ms); });
   map.addLayer(riverMapLayer);
   if (!state.ownOnly) ensureRiverMap().then(() => { syncSource(); refreshSelects(); render(); });
   if (layersOn.has('guias')) { map.addLayer(guidesLayer); loadExternal('guias'); }
+  if (layersOn.has('canada')) { map.addLayer(canadaLayer); loadExternal('canada'); }
   if (layersOn.has('estaciones')) { map.addLayer(stationsLayer); loadExternal('estaciones'); }
   if (layersOn.has('trazados')) map.addLayer(tracksLayer);
   if (layersOn.has('vueltas')) map.addLayer(returnsLayer);
