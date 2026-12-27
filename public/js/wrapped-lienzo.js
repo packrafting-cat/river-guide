@@ -1,0 +1,195 @@
+// Dibujo de las láminas del Wrapped (/wrapped/) en un canvas de 1080 × 1920 (historia de Instagram).
+// Instagram tapa los primeros 250 px y los últimos 280 con su barra, el nombre y los comentarios: ahí solo va el río.
+import { FLAGS, PERSONAS, titleOf } from './wrapped-modelo.js';
+
+export const W = 1080, H = 1920;
+const L = 84, R = W - 84, TOP = 268, BOTTOM = 1640;
+/** bg: un fondo por lámina, en orden. ink: texto. a: cifras. b: segundo color. on: texto sobre «a». */
+export const PALETTES = {
+  noche: { name: 'Violeta y lima', bg: ['#14101f', '#05382f', '#22063a', '#14101f', '#2a0f52', '#05382f', '#55138a', '#14101f'], ink: '#ffffff', a: '#d4ff3f', b: '#b48bff', on: '#14101f' },
+  rio: { name: 'Río', bg: ['#0b2230', '#0c4257', '#0a3436', '#0b2230', '#0c4257', '#0a3436', '#0d5570', '#0b2230'], ink: '#ffffff', a: '#ffc43d', b: '#4fd0c6', on: '#0b2230' },
+  canon: { name: 'Cañón', bg: ['#2b100c', '#5c1f12', '#3a1a12', '#2b100c', '#5c1f12', '#3a1a12', '#7d2c17', '#2b100c'], ink: '#fff6ec', a: '#ffc98a', b: '#ff8354', on: '#2b100c' },
+  dia: { name: 'Claro', bg: ['#f4f2ec', '#e3efe8', '#e6eef7', '#f4f2ec', '#f7e9e2', '#e3efe8', '#e6eef7', '#f4f2ec'], ink: '#10222b', a: '#c93a12', b: '#1b6fae', on: '#ffffff' },
+};
+const F = { black: '850 "RG Archivo"', text: '600 "RG Archivo Text"', italic: 'italic 850 "RG Archivo"' };
+export const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const MONTHS_L = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const fmt = (n, d = 0) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('es-ES', { maximumFractionDigits: d, useGrouping: 'always' });
+const km = (n) => `${fmt(n, n < 100 ? 1 : 0)} km`;
+const many = (n, one, more) => (n === 1 ? one : more);
+
+export const loadFonts = () => Promise.all(Object.values(F).map((f) => document.fonts.load(f.replace(/(\d+) "/, '$1 60px "'), 'Añoł ń'))).catch(() => {});
+const cache = new Map();
+/** Imagen lista para el lienzo, o null. Las de Google Fotos llegan por /api/resumen/foto: el navegador no puede leerlas de allí. */
+export function loadImage(url) {
+  if (!url) return Promise.resolve(null);
+  if (!cache.has(url)) cache.set(url, new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { cache.delete(url); ok(null); }; i.src = url; }));
+  return cache.get(url);
+}
+export const photoUrl = (src) => (/^blob:/.test(src) ? src : `/api/resumen/foto?${new URLSearchParams({ u: src })}`);
+
+function font(x, f, px) { x.font = f.replace(/(\d+) "/, `$1 ${px}px "`) + ', system-ui, sans-serif'; }
+/** Escribe en una línea, más pequeño si no cabe. Devuelve el ancho. */
+function line(x, s, px0, y, { f = F.text, px = 40, color, max = R - px0, min = 20, align = 'left' } = {}) {
+  let t = String(s); font(x, f, px);
+  while (px > min && x.measureText(t).width > max) font(x, f, px -= 2);
+  while (t.length > 2 && x.measureText(t).width > max) t = `${t.replace(/…$/, '').slice(0, -1).trimEnd()}…`;
+  x.fillStyle = color; x.textAlign = align; x.textBaseline = 'alphabetic'; x.fillText(t, px0, y); x.textAlign = 'left';
+  return x.measureText(t).width;
+}
+function wrap(x, s, max) {
+  const out = []; let l = '';
+  for (const w of String(s).split(/\s+/)) { const n = l ? `${l} ${w}` : w; if (l && x.measureText(n).width > max) { out.push(l); l = w; } else l = n; }
+  return l ? [...out, l] : out;
+}
+/** Párrafo o titular en varias líneas: baja de cuerpo hasta caber. Devuelve la línea de base siguiente. */
+function block(x, s, px0, y, { f = F.text, px, color, max = R - L, lines = 3, lead = 1.3, min = 26 }) {
+  let ls; for (;;) { font(x, f, px); ls = wrap(x, s, max); if ((ls.length <= lines && ls.every((l) => x.measureText(l).width <= max)) || px <= min) break; px -= 2; }
+  for (let m = max - 20; ls.length > 1 && m > max * 0.5; m -= 20) { const t = wrap(x, s, m); if (t.length > ls.length || t.some((l) => x.measureText(l).width > m)) break; ls = t; } // líneas parejas, sin una palabra suelta
+  x.fillStyle = color; ls.slice(0, lines).forEach((l, i) => x.fillText(l, px0, y + px * 0.78 + i * px * lead));
+  return y + ls.length * px * lead;
+}
+const round = (x, a, b, w, h, r) => { r = Math.min(r, w / 2, h / 2); x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); };
+
+/** El río del año: su ancho en cada mes son los km de ese mes. En cada persona sale distinto. */
+function river(x, months, y, h, colors, flip = 0) {
+  const mx = Math.max(...months, 1), at = (v, i) => 0.16 + 0.84 * Math.sqrt((v[i] || 0) / mx);
+  colors.forEach((c, k) => {
+    const up = [], down = [];
+    for (let i = 0; i <= 108; i++) {
+      const t = i / 108 * 11, a = Math.floor(t), u = t - a, s = u * u * (3 - 2 * u), wide = at(months, a) * (1 - s) + at(months, Math.min(11, a + 1)) * s;
+      const cy = y + h / 2 + Math.sin(t * 0.72 + flip + k * 1.5) * h * 0.2 + (k - (colors.length - 1) / 2) * h * 0.3, half = wide * h * 0.17 + 4;
+      up.push([i * 10, cy - half]); down.unshift([i * 10, cy + half]);
+    }
+    x.fillStyle = c; x.beginPath(); [...up, ...down].forEach(([p, q], i) => (i ? x.lineTo(p, q) : x.moveTo(p, q))); x.closePath(); x.fill();
+  });
+}
+
+/** Foto recortada a la caja. pos: { x, y, z } encuadre de 0 a 1 y zoom de 1 a 3. */
+function photo(x, img, bx, by, bw, bh, pal, { pos = {}, tint = false, r = 0, bg } = {}) {
+  x.save(); if (r) { round(x, bx, by, bw, bh, r); x.clip(); } else { x.beginPath(); x.rect(bx, by, bw, bh); x.clip(); }
+  if (!img) { // sin foto propia: agua dibujada, nunca una foto de otro
+    x.fillStyle = pal.b; x.globalAlpha = 0.28; x.fillRect(bx, by, bw, bh); x.globalAlpha = 0.55; x.strokeStyle = pal.b; x.lineWidth = Math.max(3, bh / 90);
+    for (let k = 1; k < 7; k++) { x.beginPath(); for (let i = 0; i <= bw; i += 12) x.lineTo(bx + i, by + (bh * k) / 7 + Math.sin(i / (bw / 11) + k * 1.3) * bh * 0.035); x.stroke(); }
+  } else {
+    const z = Math.max(bw / img.naturalWidth, bh / img.naturalHeight) * (pos.z || 1), w = img.naturalWidth * z, h = img.naturalHeight * z;
+    x.imageSmoothingQuality = 'high'; x.fillStyle = '#888'; x.fillRect(bx, by, bw, bh);
+    x.drawImage(img, bx - (w - bw) * (pos.x ?? 0.5), by - (h - bh) * (pos.y ?? 0.45), w, h);
+    if (tint) { x.globalCompositeOperation = 'color'; x.fillStyle = pal.b; x.fillRect(bx, by, bw, bh); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 0.12; x.fillStyle = bg || pal.bg[0]; x.fillRect(bx, by, bw, bh); }
+  }
+  x.restore();
+}
+
+const when = (a) => (a.from === a.to ? MONTHS_L[a.from] : `${MONTHS_L[a.from]} – ${MONTHS_L[a.to]}`);
+const big = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const muted = (pal, alpha = 'c8') => pal.ink + alpha;
+
+const DRAW = {
+  portada(x, s) {
+    const { w, pal, bg } = s, hPhoto = 1010;
+    photo(x, s.imgs[0], 0, 0, W, hPhoto, pal, { pos: s.pos[0], tint: s.tint, bg });
+    let g = x.createLinearGradient(0, 0, 0, 620); g.addColorStop(0, `${bg}e6`); g.addColorStop(0.62, `${bg}8c`); g.addColorStop(1, `${bg}00`); x.fillStyle = g; x.fillRect(0, 0, W, 620);
+    g = x.createLinearGradient(0, 780, 0, hPhoto); g.addColorStop(0, `${bg}00`); g.addColorStop(1, bg); x.fillStyle = g; x.fillRect(0, 780, W, hPhoto - 780 + 1);
+    s.head(); block(x, s.title, L, 350, { f: F.black, px: 96, color: pal.ink, lines: 2, lead: 1.04 });
+    river(x, w.months, 860, 230, [pal.b, pal.a]);
+    line(x, fmt(w.km), L - 6, 1270, { f: F.black, px: 236, color: pal.a, max: R - L - 130 });
+    font(x, F.black, 236); let px = 236; while (px > 20 && x.measureText(fmt(w.km)).width > R - L - 130) font(x, F.black, px -= 2);
+    line(x, 'km', L + x.measureText(fmt(w.km)).width + 12, 1270, { f: F.black, px: 76, color: pal.a });
+    const cells = [[w.n, many(w.n, 'descenso', 'descensos')], [w.days, many(w.days, 'día en el río', 'días en el río')], [w.rivers, many(w.rivers, 'río', 'ríos')], w.places.length > 1 ? [w.places.length, 'países'] : [w.active, many(w.active, 'mes', 'meses')]];
+    cells.forEach(([n, t], i) => { const cx = L + (i % 2) * 470, cy = 1320 + (i >> 1) * 160; x.fillStyle = `${pal.ink}40`; x.fillRect(cx, cy, 440, 2); line(x, fmt(n), cx, cy + 104, { f: F.black, px: 104, color: pal.ink, max: 230 }); font(x, F.black, 104); const nw = Math.min(230, x.measureText(fmt(n)).width); line(x, t, cx + nw + 18, cy + 104, { px: 36, color: muted(pal), max: 440 - nw - 18 }); });
+  },
+  lugares(x, s) {
+    const { w, pal } = s; let y = s.heading();
+    const abroad = w.abroad >= 0.15, tight = w.places.length > 8;
+    if (abroad) { const big = tight ? 150 : 230, yy = y + big * 0.8; line(x, `${fmt(w.abroad * 100)} %`, L - 4, yy, { f: F.black, px: big, color: pal.a }); line(x, 'de mis kilómetros, fuera de España', L, yy + 62, { px: 40, color: pal.ink }); y = yy + (tight ? 104 : 130); } else y += 20;
+    const has = (n) => w.places.some((p) => p.name === n), regions = w.communities.filter((c) => c !== 'Catalunya');
+    const name = (p) => ((p === 'España' && has('Catalunya')) || (p === 'Reino Unido' && has('Escocia')) ? `Resto de ${p === 'España' ? 'España' : 'Reino Unido'}` : p);
+    const foot = regions.length > 1 ? 130 : 0, room = BOTTOM - y - foot, maxRows = Math.min(12, Math.max(4, Math.floor(room / 60)));
+    let list = w.places; if (list.length > maxRows) { const keep = list.filter((p) => ['Catalunya', 'Escocia'].includes(p.name)), top = list.filter((p) => !keep.includes(p)).slice(0, maxRows - 1 - keep.length), main = list.filter((p) => keep.includes(p) || top.includes(p)), rest = list.filter((p) => !main.includes(p)); list = [...main, { name: `Y ${rest.length} más`, more: rest.map((p) => p.name), km: rest.reduce((a, p) => a + p.km, 0) }]; }
+    const step = Math.min(150, room / list.length), fh = Math.min(54, step - 14), mx = Math.max(...list.map((p) => p.km), 1), bar = Math.min(24, step * 0.18), tx = L + 104;
+    list.forEach((p, i) => {
+      const yy = y + i * step, fl = s.flags[p.name];
+      if (fl) { x.save(); const fw = fh * 1.44; round(x, L, yy + 4, fw, fh, 8); x.clip(); x.drawImage(fl, L, yy + 4 - fh * 0.04, fw, fh * 1.08); x.restore(); }
+      const tp = Math.min(38, step * 0.5), by = yy + tp + 14; const v = km(p.km); font(x, F.black, tp); const vw = x.measureText(v).width;
+      line(x, p.more ? p.more.join(', ') : name(p.name), tx, yy + tp, { px: tp, color: pal.ink, max: R - tx - vw - 24, min: 26 }); line(x, v, R, yy + tp, { f: F.black, px: tp, color: pal.ink, align: 'right', max: 400 });
+      x.fillStyle = `${pal.ink}22`; round(x, tx, by, R - tx, bar, bar / 2); x.fill(); x.fillStyle = pal.a; round(x, tx, by, Math.max(bar, (R - tx) * p.km / mx), bar, bar / 2); x.fill();
+    });
+    if (foot) block(x, `${has('Catalunya') ? 'Y también' : 'En España'}: ${regions.slice(0, 7).join(', ')}`, L, Math.min(BOTTOM - 96, y + list.length * step + 24), { px: 34, color: pal.b, lines: 2 });
+  },
+  meses(x, s) {
+    const { w, pal } = s; let y = s.heading();
+    line(x, w.active === 12 ? 'He remado los doce meses del año.' : `He remado ${w.active} ${many(w.active, 'mes', 'meses')} del año.`, L, y + 26, { px: 42, color: muted(pal, 'e0') }); y += 90;
+    const mx = Math.max(...w.months, 1), best = w.months.indexOf(mx), base = 1310, hh = base - y - 60, cw = (R - L) / 12;
+    w.months.forEach((v, i) => {
+      const h = v ? Math.max(12, hh * v / mx) : 0, cx = L + i * cw;
+      x.fillStyle = i === best ? pal.a : pal.b; if (h) { round(x, cx + 7, base - h, cw - 14, h, 12); x.fill(); } else { x.fillStyle = `${pal.ink}30`; x.fillRect(cx + 7, base - 4, cw - 14, 4); }
+      if (v) line(x, fmt(v), cx + cw / 2, base - h - 16, { f: F.black, px: 30, color: i === best ? pal.a : pal.ink, align: 'center', max: cw - 2 });
+      line(x, MONTHS[i], cx + cw / 2, base + 46, { px: 30, color: muted(pal), align: 'center', max: cw });
+    });
+    const cards = [[`${big(MONTHS_L[best])}, el mes con más km`, km(mx), pal.a, pal.on], ['De media, cada día en el río', km(w.km / w.days), pal.b, pal.name === 'Claro' ? '#ffffff' : pal.bg[0]]];
+    if (w.km) cards.forEach(([t, v, c, on], i) => { const yy = 1410 + i * 118; x.fillStyle = c; round(x, L, yy, R - L, 98, 49); x.fill(); font(x, F.black, 46); const vw = x.measureText(v).width; line(x, t, L + 40, yy + 63, { px: 38, color: on, max: R - L - 110 - vw }); line(x, v, R - 40, yy + 65, { f: F.black, px: 46, color: on, align: 'right', max: 420 }); });
+  },
+  aventuras(x, s) {
+    const { w, pal } = s, y = s.heading() + 10, n = w.adventures.length, gap = 26, h = Math.min(330, (BOTTOM - y - gap * (n - 1)) / n);
+    w.adventures.forEach((a, i) => {
+      const yy = y + i * (h + gap), pw = Math.min(430, h * 1.75), tx = L + pw + 36, mid = yy + h / 2;
+      photo(x, s.imgs[i], L, yy, pw, h, pal, { pos: s.pos[i], tint: s.tint, r: 22, bg: s.bg });
+      line(x, big(when(a)), tx, mid - 62, { px: 32, color: pal.b }); line(x, a.name, tx, mid - 12, { f: F.black, px: 46, color: pal.ink, min: 28 });
+      line(x, a.km ? km(a.km) : `${a.days} ${many(a.days, 'día', 'días')}`, tx - 2, mid + 58, { f: F.black, px: 68, color: pal.a });
+      line(x, (a.trip ? a.rivers : a.places).slice(0, 4).join(', '), tx, mid + 104, { px: 30, color: muted(pal), min: 26 });
+    });
+  },
+  rios(x, s) {
+    const { w, pal } = s; let y = s.heading() + 10; const ph = 430;
+    photo(x, s.imgs[0], L, y, R - L, ph, pal, { pos: s.pos[0], tint: s.tint, r: 28, bg: s.bg }); y += ph + 50;
+    const list = w.top.slice(0, 5), step = Math.min(128, (BOTTOM - y - 10) / list.length);
+    list.forEach((r, i) => {
+      const yy = y + i * step; if (i) { x.fillStyle = `${pal.ink}30`; x.fillRect(L, yy, R - L, 2); }
+      line(x, r.km ? km(r.km) : '', R, yy + 76, { f: F.black, px: 50, color: pal.a, align: 'right', max: 320 }); font(x, F.black, 50);
+      const vw = Math.min(320, x.measureText(km(r.km)).width); line(x, r.name, L, yy + 62, { f: F.black, px: 54, color: pal.ink, max: R - L - vw - 40, min: 32 });
+      line(x, r.n === 1 ? 'una vez' : `${r.n} veces`, L, yy + 100, { px: 30, color: muted(pal), max: 500 });
+    });
+  },
+  equipo(x, s) {
+    const { w, pal } = s; let y = s.heading(); const n = w.crew.length;
+    line(x, fmt(n), L - 4, y + 200, { f: F.black, px: 236, color: pal.a, max: 520 }); font(x, F.black, 236); const nw = x.measureText(fmt(n)).width;
+    block(x, many(n, 'persona ha compartido río conmigo', 'personas han compartido río conmigo'), L + nw + 30, y + 88, { px: 44, color: pal.ink, max: R - L - nw - 30, lines: 3, lead: 1.2 }); y += 280;
+    const list = w.crew.slice(0, 8), step = Math.min(112, (BOTTOM - y) / list.length), mx = list[0].days;
+    list.forEach((c, i) => {
+      const yy = y + i * step, d = `${c.days} ${many(c.days, 'día', 'días')}`; font(x, F.black, 38); const vw = x.measureText(d).width;
+      line(x, c.name, L, yy + 40, { px: 42, color: pal.ink, max: R - L - vw - 30 }); line(x, d, R, yy + 40, { f: F.black, px: 38, color: pal.a, align: 'right', max: 300 });
+      x.fillStyle = `${pal.ink}22`; round(x, L, yy + 58, R - L, 14, 7); x.fill(); x.fillStyle = pal.b; round(x, L, yy + 58, Math.max(14, (R - L) * c.days / mx), 14, 7); x.fill();
+    });
+  },
+  persona(x, s) {
+    const { w, pal } = s; let y = s.heading() + 10; const p = PERSONAS.find((q) => q.id === s.persona) || PERSONAS.at(-1), ph = 520;
+    photo(x, s.imgs[0], L, y, R - L, ph, pal, { pos: s.pos[0], tint: s.tint, r: 28, bg: s.bg });
+    river(x, w.months, y + ph - 130, 190, [pal.a]); y += ph + 100;
+    y = block(x, p.name, L, y, { f: F.italic, px: 116, color: pal.a, lines: 2, lead: 1.02 }) + 34;
+    y = block(x, p.text, L, y, { px: 44, color: pal.ink, lines: 4 }) + 26;
+    const sum = [[w.active, 'mes', 'meses'], [w.places.length, 'país', 'países'], [w.rivers, 'río', 'ríos']].filter(([n]) => n > 1).map(([n, a, b]) => `${n} ${many(n, a, b)}`).join(' · ');
+    if (sum && y < BOTTOM - 40) line(x, sum, L, y + 36, { f: F.black, px: 44, color: pal.b });
+  },
+  siempre(x, s) {
+    const { w, pal } = s, e = w.ever; let y = s.heading();
+    line(x, `En el río con Packrafting.cat desde ${e.since}.`, L, y + 26, { px: 42, color: muted(pal, 'e0') }); y += 60;
+    const v = fmt(e.km); let px = 220; font(x, F.black, px); while (x.measureText(v).width > R - L - 130) font(x, F.black, px -= 2);
+    const vw = x.measureText(v).width; line(x, v, L - 5, y + 200, { f: F.black, px, color: pal.a }); line(x, 'km', L + vw + 12, y + 200, { f: F.black, px: 76, color: pal.a }); y += 250;
+    [[e.n, 'descensos'], [e.days, 'días'], [e.rivers, 'ríos'], [e.places, many(e.places, 'país', 'países')]].forEach(([n, t], i) => { const cw = (R - L) / 4, cx = L + i * cw; line(x, fmt(n), cx, y + 78, { f: F.black, px: 76, color: pal.ink, max: cw - 16 }); line(x, t, cx, y + 124, { px: 34, color: muted(pal), max: cw - 12 }); }); y += 200;
+    const ys = e.years.slice(-12), mx = Math.max(...ys.map((q) => q.km), 1), base = BOTTOM - 60, cw = Math.min(180, (R - L) / ys.length), hh = base - y - 60;
+    ys.forEach((q, i) => { const h = Math.max(10, hh * q.km / mx), cx = L + i * cw, on = q.y === w.year; x.fillStyle = on ? pal.a : pal.b; round(x, cx + 7, base - h, cw - 14, h, 12); x.fill(); line(x, fmt(q.km), cx + cw / 2, base - h - 16, { f: F.black, px: 32, color: on ? pal.a : pal.ink, align: 'center', max: cw - 2 }); line(x, ys.length > 8 ? `’${q.y.slice(2)}` : q.y, cx + cw / 2, base + 46, { px: 32, color: muted(pal), align: 'center', max: cw }); });
+  },
+};
+
+/** Dibuja una lámina. s: { id, w, palette, tint, title, persona, imgs, pos, flags, index }. */
+export function draw(cv, s0) {
+  const x = cv.getContext('2d'), pal = PALETTES[s0.palette] || PALETTES.noche, bg = pal.bg[s0.index % pal.bg.length], { w } = s0;
+  const s = { ...s0, pal, bg, title: s0.title || titleOf(s0.id, w), pos: s0.pos || [], imgs: s0.imgs || [], flags: s0.flags || {} };
+  x.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  s.head = () => { const n = line(x, w.person.name, L, TOP + 26, { f: F.black, px: 34, color: pal.a, max: 520 }); line(x, `PACKRAFTING.CAT · ${w.year}`, R, TOP + 26, { px: 30, color: pal.ink, align: 'right', max: R - L - n - 30 }); };
+  s.heading = () => { s.head(); return block(x, s.title, L, 348, { f: F.black, px: 88, color: pal.ink, lines: 2, lead: 1.06, min: 48 }) + 34; };
+  if (s.id !== 'portada') river(x, w.months, -40, 230, [pal.b, pal.a], s.index * 0.9);
+  river(x, w.months, 1690, 260, [pal.b, pal.a], s.index * 1.3 + 2);
+  DRAW[s.id](x, s);
+}
+export const flagUrl = (name) => (FLAGS[name] ? `/img/banderas/${FLAGS[name]}.png` : '');

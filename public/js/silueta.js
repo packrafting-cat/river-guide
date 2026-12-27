@@ -27,6 +27,7 @@ export const podiosWait = () => wait(`<div class="sk-field">${lines(12)}${block(
   <div class="pd-grid">${times(6, () => `<section>${title(10)}<ol>${times(3, (i) => row(62 - i * 9, 2))}</ol></section>`)}</div>`, true);
 
 const ajCard = (n) => `<section class="aj-card">${title(8)}${times(n, (i) => `<h3>${word(18 - i * 2)}</h3><div class="aj-row">${times(3, (j) => `<span class="aj-opt">${word(12 + ((i + j) % 3) * 4)}</span>`)}</div>`)}</section>`;
+export const wrappedWait = () => wait(`${block('height:44px;max-width:460px')}${block('aspect-ratio:9/16;max-width:400px;margin:16px auto;border-radius:18px')}`);
 export const ajustesWait = () => wait(ajCard(5) + ajCard(3) + ajCard(4), true);
 
 const miItem = () => `<li class="mi-item">${block('width:60px;height:45px;flex:none')}<div class="mi-body sk-grow">${lines(72, 44)}</div></li>`;
