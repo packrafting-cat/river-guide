@@ -1,9 +1,9 @@
 // /wrapped/: cada compañero ve su año en láminas, cambia fotos, colores y titulares, y las comparte.
 // Las cifras no se editan. Lo que se cambia se guarda en este navegador; las fotos del móvil no se suben a ningún sitio.
 import { getMe, setMe, meIsLinked } from '/js/me.js?v=2';
-import { ALL, GOALS, SLIDES, goalOf, proposed, PERSONAS, wrapped, rowsOf, yearsOf, defaultYear, slidesFor, titleOf, shareText, photosFor, cleanDesign, bare } from '/js/wrapped-modelo.js';
+import { ALL, GOALS, SLIDES, goalOf, proposed, PERSONAS, wrapped, rowsOf, yearsOf, defaultYear, slidesFor, titleOf, shareText, photosFor, cleanDesign, bare, example, isUsable, portraits } from '/js/wrapped-modelo.js';
 import { W, H, PALETTES, fmt, setLanguage, draw, loadFonts, loadImage, photoUrl, flagUrl } from '/js/wrapped-lienzo.js';
-import { HOLD, canRecord, makeVideo, seconds } from '/js/wrapped-video.js';
+import { HOLD, canRecord, frame, makeVideo, seconds } from '/js/wrapped-video.js';
 import { MUSIC, compose } from '/js/wrapped-musica.js';
 
 const box = document.querySelector('#wrapped'), $ = (s) => box.querySelector(s);
@@ -26,14 +26,18 @@ const shown = () => slides.filter(isOn);
 function slot(id, i) {
   const k = `${id}-${i}`; if (local.has(k)) return local.get(k);
   if (design.photos[k]) return design.photos[k];
+  // Primero, fotos en las que sale: las de la galería de su ficha.
+  const mine = portraits(me), k2 = { portada: 0, persona: 1, reto: 2 }[id]; if (k2 !== undefined && mine.length) return { src: mine[k2 % mine.length], x: 0.5, y: 0.35, z: 1 };
   const rows = id === 'aventuras' ? w.adventures[i].rows : id === 'rios' ? w.top[0].rows : id === 'mejor' ? [w.best.row] : w.rows, list = photosFor(rows), order = { persona: 1, reto: 2 }[id] || 0;
   return list.length ? { src: list[Math.min(order, list.length - 1)].src, x: 0.5, y: 0.45, z: 1 } : null;
 }
 async function scene(s) {
   const n = s.photos(w), slots = Array.from({ length: n }, (_, i) => slot(s.id, i));
-  const [imgs, flags] = await Promise.all([Promise.all(slots.map((p) => (p ? loadImage(photoUrl(p.src)) : null))),
-    ['lugares', 'estrenos'].includes(s.id) ? Promise.all(w.places.map(async (p) => [p.name, await loadImage(flagUrl(p.name))])).then(Object.fromEntries) : {}]);
-  return { lost: slots.some((p, i) => p && !imgs[i]), id: s.id, w, palette: design.palette, tint: design.tint, title: design.titles[s.id], persona: design.persona || w.personas[0], goal: design.goal, imgs, pos: slots.map((p) => p || {}), flags, index: SLIDES.indexOf(s) };
+  const who = ['equipo', 'invita'].includes(s.id) ? w.crew.slice(0, 11) : [], faceOf = async (id, u) => [id, u && isUsable(u) ? await loadImage(photoUrl(/^\//.test(u) ? u : bare(u))) : null];
+  const [imgs, flags, faces] = await Promise.all([Promise.all(slots.map((p) => (p ? loadImage(photoUrl(p.src)) : null))),
+    ['lugares', 'estrenos'].includes(s.id) ? Promise.all(w.places.map(async (p) => [p.name, await loadImage(flagUrl(p.name))])).then(Object.fromEntries) : {},
+    Promise.all([faceOf('me', me.avatar), ...who.map((c) => faceOf(c.id, people.find((p) => p.id === c.id)?.avatar))]).then(Object.fromEntries)]);
+  return { lost: slots.some((p, i) => p && !imgs[i]), id: s.id, w, palette: design.palette, tint: design.tint, title: design.titles[s.id], persona: design.persona || w.personas[0], goal: design.goal, faces, imgs, pos: slots.map((p) => p || {}), flags, index: SLIDES.indexOf(s) };
 }
 async function paint(cv, s) { const x = await scene(s); draw(cv, x); return x.lost; }
 async function preview() {
@@ -118,7 +122,7 @@ function head() {
 const fix = () => `<p class="wr-fix">¿Falta un descenso o hay un dato mal? Las cifras salen del registro y aquí no se cambian. <a href="/proponer/?descenso">Añade el descenso</a> o corrígelo en la ficha del tramo: cuando se apruebe, saldrá en tu Wrapped.</p>`;
 function editor() {
   const say1 = tr(shareText(w, fmt)), text = `${say1} ${link()}`, e = encodeURIComponent;
-  box.innerHTML = `${head()}<div class="wr-grid">
+  box.innerHTML = `${banner()}${head()}<div class="wr-grid">
     <div class="wr-stage"><div class="wr-card"><canvas id="wr-cv" width="720" height="1280" role="img"></canvas></div>
       <div class="wr-nav"><button type="button" class="btn" id="wr-prev" aria-label="Lámina anterior">←</button><span id="wr-pos" aria-live="polite"></span><button type="button" class="btn" id="wr-next" aria-label="Lámina siguiente">→</button></div></div>
     <div class="wr-side">
@@ -149,6 +153,7 @@ function editor() {
   dropVideo(); slide(); prepare();
 }
 const changed = () => { dropVideo(); save(); preview(); prepare(); };
+const thumb = (u, n) => (/^(blob:|\/)/.test(u) ? u : `${bare(u)}=w${n}-h${n}-c`);
 const goalForm = () => { const g = goalOf(w, design.goal), place = g.kind === 'destino'; return `<div class="wr-goal"><label class="wr-field"><span>Tu reto</span><select id="wr-goal">${Object.entries(GOALS).map(([k, n]) => `<option value="${k}"${k === g.kind ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
     <label class="wr-field"><span>${place ? 'Dónde' : 'Cuántos'}</span><input id="wr-goal-v" ${place ? 'maxlength="40" placeholder="Remar en Nepal"' : 'inputmode="numeric" maxlength="6"'} value="${esc(g.value)}"></label></div>`; };
 /** Todas las láminas disponibles: la casilla la pone o la quita; el nombre la enseña. */
@@ -163,7 +168,7 @@ function slide() {
   $('#wr-pos').textContent = off ? 'No incluida' : `${shown().indexOf(s) + 1} de ${shown().length}`; picks(); $('#wr-label').textContent = s.label; $('.wr-card').classList.toggle('off', off);
   $('#wr-slide').innerHTML = `<label class="wr-field"><span>Titular de la lámina</span><input id="wr-title" maxlength="40" value="${esc(design.titles[s.id] || '')}" placeholder="${esc(titleOf(s.id, w))}"></label>
     ${s.id === 'persona' && fits.length > 1 ? `<label class="wr-field"><span>Personalidades que encajan con tu año</span><select id="wr-persona">${fits.map((p) => `<option value="${p.id}"${p.id === (design.persona || w.personas[0]) ? ' selected' : ''}>${p.name}</option>`).join('')}</select></label>` : ''}
-    ${n ? `<div class="wr-field"><span>${n > 1 ? 'Fotos' : 'Foto'}</span><div class="wr-slots">${Array.from({ length: n }, (_, i) => { const p = slot(s.id, i), src = p && (/^blob:/.test(p.src) ? p.src : `${p.src}=w200-h200-c`); return `<button type="button" data-slot="${i}">${src ? `<img src="${esc(src)}" alt="" referrerpolicy="no-referrer">` : '<i aria-hidden="true">＋</i>'}<span>${esc(n > 1 ? w.adventures[i].name : p ? 'Cambiar' : 'Poner foto')}</span></button>`; }).join('')}</div></div>` : ''}
+    ${n ? `<div class="wr-field"><span>${n > 1 ? 'Fotos' : 'Foto'}</span><div class="wr-slots">${Array.from({ length: n }, (_, i) => { const p = slot(s.id, i), src = p && thumb(p.src, 200); return `<button type="button" data-slot="${i}">${src ? `<img src="${esc(src)}" alt="" referrerpolicy="no-referrer">` : '<i aria-hidden="true">＋</i>'}<span>${esc(n > 1 ? w.adventures[i].name : p ? 'Cambiar' : 'Poner foto')}</span></button>`; }).join('')}</div></div>` : ''}
     ${s.id === 'reto' ? goalForm() : ''}
     <label class="wr-check"><input type="checkbox" id="wr-on"${off ? '' : ' checked'}> Incluir esta lámina</label>`;
   let wait = 0; $('#wr-title').oninput = (e) => { clearTimeout(wait); const v = e.target.value.trim(); if (v) design.titles[s.id] = v; else delete design.titles[s.id]; wait = setTimeout(changed, 250); };
@@ -185,22 +190,25 @@ function picker(s, i) {
   d.innerHTML = `<header><h2>Elegir foto</h2><button type="button" class="btn" data-x aria-label="Cerrar">×</button></header>
     <div class="wr-crop"${cur ? '' : ' hidden'}><canvas width="270" height="480" aria-hidden="true"></canvas><div><label>Zoom<input type="range" data-p="z" min="1" max="3" step="0.02"></label><label>Horizontal<input type="range" data-p="x" min="0" max="1" step="0.01"></label><label>Vertical<input type="range" data-p="y" min="0" max="1" step="0.01"></label><button type="button" class="btn" data-x>Listo</button></div></div>
     <label class="btn wr-file">Usar una foto de mi móvil<input type="file" accept="image/*"></label><p class="muted">La foto no se sube: solo se usa en este dispositivo y mientras tengas la página abierta.</p>
-    ${rows.length ? `<label class="wr-field"><span>Fotos de tus descensos</span><select data-row>${rows.map((e, n) => `<option value="${n}">${esc(`${day(e.d)}${w.all ? ` ${e.d.slice(0, 4)}` : ''} · ${e.r}${e.s ? ` · ${e.s}` : ''}`)}</option>`).join('')}</select></label>` : ''}<div class="wr-thumbs" aria-live="polite"></div>`;
+    <p class="wr-sub">Fotos en las que sales</p><div class="wr-thumbs" data-me></div><p class="muted"><a href="/companeros/${encodeURIComponent(me.id)}/#cp-galeria">Añade fotos tuyas a tu ficha</a> y saldrán aquí.</p>
+    ${rows.length ? `<label class="wr-field"><span>Fotos de tus descensos</span><select data-row>${rows.map((e, n) => `<option value="${n}">${esc(`${day(e.d)}${w.all ? ` ${e.d.slice(0, 4)}` : ''} · ${e.r}${e.s ? ` · ${e.s}` : ''}`)}</option>`).join('')}</select></label>` : ''}<div class="wr-thumbs" data-rides aria-live="polite"></div>`;
   document.body.append(d); d.showModal(); d.onclose = () => { d.remove(); slide(); };
   d.querySelectorAll('[data-x]').forEach((b) => { b.onclick = () => d.close(); });
   const sync = () => { d.querySelector('.wr-crop').hidden = !cur; if (cur) d.querySelectorAll('[data-p]').forEach((r) => { r.value = cur[r.dataset.p]; }); }; sync(); preview();
   const put = () => { if (/^blob:/.test(cur.src)) local.set(k, cur); else { local.delete(k); design.photos[k] = cur; } changed(); };
   const pick = (src) => { cur = { src, x: 0.5, y: 0.45, z: 1 }; put(); sync(); };
   d.querySelectorAll('[data-p]').forEach((r) => { r.oninput = () => { cur = { ...cur, [r.dataset.p]: Number(r.value) }; put(); }; });
-  d.querySelector('input[type=file]').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; const u = URL.createObjectURL(f); if (await loadImage(u)) pick(u); else { URL.revokeObjectURL(u); d.querySelector('.wr-thumbs').textContent = 'Este navegador no puede abrir esa foto. Prueba con un JPG.'; } };
-  const sel = d.querySelector('[data-row]'), out = d.querySelector('.wr-thumbs'); let turn = 0;
+  d.querySelector('input[type=file]').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; const u = URL.createObjectURL(f); if (await loadImage(u)) pick(u); else { URL.revokeObjectURL(u); d.querySelector('[data-rides]').textContent = 'Este navegador no puede abrir esa foto. Prueba con un JPG.'; } };
+  const sel = d.querySelector('[data-row]'), out = d.querySelector('[data-rides]'), own = d.querySelector('[data-me]'), faces = [...portraits(me), ...(me.avatar && isUsable(me.avatar) ? [me.avatar] : [])];
+  const grid = (el, list, none) => { el.innerHTML = list.map((u) => `<button type="button" data-u="${esc(u)}"><img src="${esc(thumb(u, 240))}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join('') || none; el.querySelectorAll('[data-u]').forEach((b) => { b.onclick = () => { pick(b.dataset.u); d.scrollTo({ top: 0 }); }; }); };
+  grid(own, faces, 'Todavía no hay ninguna.');
+  let turn = 0;
   const show = async () => {
     const e = rows[sel.value], mine = ++turn; out.textContent = 'Buscando fotos…';
     const got = (await Promise.all((e.f || []).filter((u) => /^https:\/\/photos\./.test(u)).map(album))).flat(); if (mine !== turn) return;
     // Un tramo lleva también los álbumes de otros años: primero las del día; si ninguna tiene fecha, todas.
     const same = got.filter((p) => p.t && new Date(p.t).toISOString().slice(0, 10) === e.d), list = [...new Set([...photosFor([e]).map((p) => p.src), ...(same.length ? same : got.filter((p) => !p.t || new Date(p.t).toISOString().slice(0, 4) === e.d.slice(0, 4))).map((p) => bare(p.u))])].slice(0, 120);
-    out.innerHTML = list.map((u) => `<button type="button" data-u="${esc(u)}"><img src="${esc(u)}=w240-h240-c" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join('') || 'De este descenso no hay fotos compartidas.';
-    out.querySelectorAll('[data-u]').forEach((b) => { b.onclick = () => { pick(b.dataset.u); d.scrollTo({ top: 0 }); }; });
+    grid(out, list, 'De este descenso no hay fotos compartidas.');
   };
   if (sel) { sel.onchange = show; show(); }
 }
@@ -223,25 +231,48 @@ function bindHead() {
   const y = $('#wr-year'); if (y) y.onchange = () => open(me.id, y.value);
 }
 function open(id, year) {
-  me = people.find((p) => p.id === id); if (!me) { who(); return; }
+  me = people.find((p) => p.id === id); if (!me) { landing(); return; }
   const ys = yearsOf(rowsOf(cal, me)), y = ys.includes(year) || (year === ALL && ys.length > 1) ? year : defaultYear(ys);
   w = wrapped(cal, me, people, trips || [], y); at = 0; local.clear();
   history.replaceState(null, '', `?${new URLSearchParams({ quien: me.id, ano: y })}`);
   if (!w) { box.innerHTML = `${head()}<section class="sect"><h2>Aún no hay descensos con fecha a este nombre</h2>${fix()}</section>`; bindHead(); return; }
   slides = slidesFor(w); base = proposed(w); design = load(); editor();
 }
-function who() {
-  box.innerHTML = `<section class="sect wr-hello"><h2>¿Quién eres?</h2><p>Elige tu nombre y te enseñamos tu año.</p><input type="search" id="wr-q" placeholder="Nombre o apellido…" autocomplete="off" aria-label="Buscar tu nombre"><div class="wr-names" id="wr-names"></div>
-    <p class="muted">¿No sales? Solo están quienes tienen ficha pública. Escríbenos a <a href="mailto:info@packrafting.cat">info@packrafting.cat</a> y te añadimos.</p></section>`;
+/** Presentación: qué es, cómo se consigue el tuyo y la invitación a entrar. Sale a quien no sabemos quién es, y en ?presentacion. */
+async function landing() {
+  history.replaceState(null, '', params.has('presentacion') ? '?presentacion' : location.pathname);
+  const step = (n, t, p, a) => `<li><b>${n}</b><h3>${t}</h3><p>${p}</p>${a}</li>`, mine = getMe() && people.find((p) => p.id === getMe());
+  box.innerHTML = `<div class="wl-hero"><div><h2>Tu año en el río, para compartir</h2><p>Tus km, tus ríos, tus aventuras y tu gente en unas láminas y un vídeo con tu propia música. Sale de los descensos que tienes apuntados en la guía.</p>
+      <p class="wl-acts">${mine ? `<a class="btn primary" href="/wrapped/?quien=${encodeURIComponent(mine.id)}">Ver mi Wrapped</a>` : '<a class="btn primary" href="#wr-q">Buscar el mío</a>'}<a class="btn" href="/proponer/?descenso">Apuntar un descenso</a></p></div>
+      <figure><canvas id="wl-cv" width="540" height="960" role="img" aria-label="Ejemplo de Wrapped en movimiento"></canvas><figcaption>Ejemplo con datos inventados</figcaption></figure></div>
+    <section class="sect wr-hello"><h2>¿Has remado con nosotros?</h2><p>Busca tu nombre: puede que tu Wrapped ya esté hecho.</p><input type="search" id="wr-q" placeholder="Nombre o apellido…" autocomplete="off" aria-label="Buscar tu nombre"><div class="wr-names" id="wr-names"></div>
+      <p class="muted">¿No sales? Solo están quienes tienen ficha pública. Escríbenos a <a href="mailto:info@packrafting.cat">info@packrafting.cat</a> y te añadimos.</p></section>
+    <section class="sect"><h2>Cómo tener el tuyo</h2><ol class="wl-steps">${step(1, 'Entra en la guía', 'Crea tu cuenta gratis con la huella, la cara o el PIN del móvil. Sin contraseñas.', '<a href="/mi/">Entrar o crear mi cuenta</a>')}${step(2, 'Apunta tus descensos', 'Río, fecha y con quién ibas. Cuando se aprueban, cuentan en tu Wrapped.', '<a href="/proponer/?descenso">Apuntar un descenso</a>')}${step(3, 'Compártelo', 'Pon tus fotos, elige colores y música, y súbelo a Instagram o mándalo por WhatsApp.', '<a href="https://www.instagram.com/packrafting_cat/" target="_blank" rel="noopener">@packrafting_cat</a>')}</ol></section>
+    <section class="wl-invite" id="wl-invite"><h2>¿Eres socio y aún no has entrado?</h2><p>Puede que ya tengas la cuenta preparada. Busca en tu correo el mensaje «Tu cuenta de socio en The River Guide» y pulsa «Aceptar la invitación».</p><p>El enlace caduca a los 14 días. Si no lo encuentras, mira en el correo no deseado o pídenos otro.</p>
+      <p class="wl-acts"><a class="btn primary" href="mailto:info@packrafting.cat?subject=${encodeURIComponent('Invitación de socio a The River Guide')}">Pedir mi invitación</a><a class="btn" href="https://www.packrafting.cat/hazte-socio/" target="_blank" rel="noopener">Hacerme socio</a></p></section>`;
   const list = () => { const q = plain($('#wr-q').value.trim()); $('#wr-names').innerHTML = people.filter((p) => plain(p.name).includes(q)).sort((a, b) => (b.descents || 0) - (a.descents || 0)).slice(0, q ? 30 : 12).map((p) => `<button type="button" class="btn" data-id="${esc(p.id)}">${esc(p.name)}</button>`).join('') || 'Nadie con ese nombre.'; };
-  $('#wr-q').oninput = list; list(); $('#wr-names').onclick = (e) => { const b = e.target.closest('[data-id]'); if (b) { if (!meIsLinked()) setMe(b.dataset.id); open(b.dataset.id, params.get('ano')); } };
+  $('#wr-q').oninput = list; list(); $('#wr-names').onclick = (e) => { const b = e.target.closest('[data-id]'); if (b) { params.delete('presentacion'); if (!meIsLinked() && !getMe()) setMe(b.dataset.id); open(b.dataset.id, params.get('ano')); scrollTo(0, 0); } };
+  demo();
+  // Quien ya ha entrado no necesita la invitación.
+  const a = await fetch('/api/auth/me').then((r) => (r.ok ? r.json() : null)).catch(() => null); if (a?.account?.ficha) $('#wl-invite')?.remove();
 }
-let dict; [cal, people, trips, dict] = await Promise.all([get('calendar'), get('companeros'), get('expediciones'), lang === 'es' ? null : fetch(`/i18n/${lang}.json`).then((r) => r.json()).catch(() => null), loadFonts()]);
+/** El ejemplo, en movimiento. Se para si no se ve o si se prefiere sin animación. */
+async function demo() {
+  const cv = $('#wl-cv'), x = example(new Date().getMonth() >= 9 ? new Date().getFullYear() : new Date().getFullYear() - 1), flags = Object.fromEntries(await Promise.all(x.places.map(async (p) => [p.name, await loadImage(flagUrl(p.name))])));
+  const scenes = ['portada', 'lugares', 'meses', 'persona', 'invita'].map((id) => ({ id, w: x, palette: '', persona: x.personas[0], imgs: [], pos: [], flags })), tmp = Object.assign(document.createElement('canvas'), { width: cv.width, height: cv.height }), len = scenes.length * HOLD;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(cv, scenes[0]); return; }
+  let seen = true, last = 0; new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(cv); const t0 = performance.now();
+  const loop = (t) => { if (!cv.isConnected) return; if (seen && t - last > 32) { last = t; frame(cv, tmp, scenes, (Math.max(0, t - t0) / 1000) % len); } requestAnimationFrame(loop); }; frame(cv, tmp, scenes, 0); requestAnimationFrame(loop);
+}
+/** A quien mira el de otra persona se le invita a hacer el suyo. */
+const banner = () => (getMe() === me.id ? '' : `<p class="wl-banner"><span>${getMe() ? 'Estás viendo el Wrapped de otra persona.' : '¿Y tu año en el río?'}</span> <a href="${getMe() ? '/wrapped/' : '/wrapped/?presentacion'}">${getMe() ? 'Ver el mío' : 'Haz el tuyo'}</a></p>`);
+let dict; let photos; [cal, people, trips, photos, dict] = await Promise.all([get('calendar'), get('companeros'), get('expediciones'), fetch('/api/companions/public-photos').then((r) => (r.ok ? r.json() : {})).catch(() => ({})), lang === 'es' ? null : fetch(`/i18n/${lang}.json`).then((r) => r.json()).catch(() => null), loadFonts()]);
 if (dict) { const { makeTranslator } = await import('/js/i18n-core.js?v=1'), t = makeTranslator(dict); tr = (s) => t.text(s); }
+people = people?.map((p) => { const f = photos?.[p.id] || {}; return { ...p, avatar: Object.hasOwn(f, 'avatar') ? f.avatar?.url || null : p.avatar, gallery: Array.isArray(f.gallery) ? f.gallery : [] }; });
 setLanguage(lang, tr);
 if (!cal || !people) box.innerHTML = '<p>No se ha podido cargar tu resumen. Inténtalo más tarde.</p>';
 else {
   // Por defecto, el de quien mira. Si ha entrado con su cuenta, su ficha puede llegar un momento después.
-  open(params.get('quien') || getMe(), params.get('ano'));
-  document.addEventListener('rg:me', (e) => { if (e.detail && !params.get('quien') && me?.id !== e.detail) open(e.detail, params.get('ano')); });
+  if (params.has('presentacion')) landing(); else open(params.get('quien') || getMe(), params.get('ano'));
+  document.addEventListener('rg:me', (e) => { if (e.detail && !params.get('quien') && !params.has('presentacion') && me?.id !== e.detail) open(e.detail, params.get('ano')); });
 }

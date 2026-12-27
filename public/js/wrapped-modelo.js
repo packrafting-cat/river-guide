@@ -173,19 +173,27 @@ export const SLIDES = [
   { id: 'iguala', label: 'Equivale a…', photos: () => 0, when: (w) => w.km >= 42.195 },
   { id: 'siempre', label: 'Desde el principio', photos: () => 0, when: (w) => w.ever.years.length >= 2 },
   { id: 'reto', label: 'Reto', photos: () => 1, when: (w) => w.next > 0 },
+  { id: 'invita', label: 'Invitación', photos: () => 0 },
 ];
 /** Fondo de cada lámina en la paleta. */
-export const BACKDROP = { portada: 0, lugares: 1, meses: 2, antes: 4, aventuras: 3, estrenos: 1, mejor: 6, rios: 4, equipo: 5, podio: 6, persona: 7, iguala: 1, siempre: 8, reto: 7 };
+export const BACKDROP = { portada: 0, lugares: 1, meses: 2, antes: 4, aventuras: 3, estrenos: 1, mejor: 6, rios: 4, equipo: 5, podio: 6, persona: 7, iguala: 1, siempre: 8, reto: 7, invita: 0 };
 export const slidesFor = (w) => SLIDES.filter((s) => !s.when || s.when(w));
+/** Descensos de ejemplo para la presentación. No son de nadie. */
+export function example(year) {
+  const p = { id: 'ejemplo', name: 'Tu nombre' }, e = (d, r, kp, c, x = {}) => ({ d: `${year}-${d}`, r, c, kp, n: 1, p: ['ejemplo', 'a', 'b'], ...x }), cat = { cs: ['España', 'Catalunya'] };
+  const cal = [e('02-14', 'Segre', 12, 'España', cat), e('03-08', 'Ulla', 9, 'España', { rg: 'Galicia' }), e('04-20', 'Noguera Pallaresa', 20, 'España', cat), e('05-11', 'Ésera', 17, 'España', { rg: 'Huesca' }), e('06-07', 'Tara', 48, 'Montenegro'), e('06-09', 'Una', 31, 'Bosnia y Herzegovina'), e('07-19', 'Durance', 26, 'Francia'), e('08-02', 'Noguera Pallaresa', 20, 'España', cat), e('09-13', 'Segre', 14, 'España', cat), e('10-04', 'Ara', 11, 'España', { rg: 'Huesca' })];
+  return wrapped(cal, p, [p, { id: 'a', name: 'Tu gente' }, { id: 'b', name: 'Y la mía' }], [], String(year));
+}
 /** Las que se proponen: nueve como mucho, para que el vídeo no pase de unos 30 segundos. Las demás se añaden con un toque. */
 export function proposed(w, max = 9) {
-  const score = { portada: 99, lugares: 98, aventuras: 97, persona: 96, meses: 95, siempre: 90, podio: w.medals.length ? 80 : 45, estrenos: w.firsts.rivers.length >= 3 || w.firsts.places.length ? 75 : 40, antes: w.prev && w.km > w.prev.km ? 70 : 35, equipo: 60, mejor: 55, rios: 50, reto: 48, iguala: 46 };
+  const score = { portada: 99, invita: 99, lugares: 98, aventuras: 97, persona: 96, meses: 95, siempre: 90, podio: w.medals.length ? 80 : 45, estrenos: w.firsts.rivers.length >= 3 || w.firsts.places.length ? 75 : 40, antes: w.prev && w.km > w.prev.km ? 70 : 35, equipo: 60, mejor: 55, rios: 50, reto: 48, iguala: 46 };
   return slidesFor(w).map((s) => s.id).sort((a, b) => score[b] - score[a]).slice(0, max);
 }
 
 const fmt = (n, d = 0) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('es-ES', { maximumFractionDigits: d });
 /** Titular que se propone en cada lámina. Se puede cambiar; las cifras, no. */
 export function titleOf(id, w) {
+  if (id === 'invita') return '¿Y tu año en el río?';
   if (w.all) return { portada: 'Mis años en el río', lugares: w.abroad >= 0.15 ? 'Por los ríos del mundo' : 'Los ríos de casa', meses: 'Mis meses de río', aventuras: 'Mis grandes aventuras', mejor: 'Mi descenso más largo', iguala: 'Todos estos km son…', reto: `Mi reto para ${w.next}`, rios: 'Mis ríos de siempre', equipo: 'Con quién he remado', podio: w.medals.length ? 'En el podio de siempre' : 'Mis años y los del grupo', persona: 'Mi personalidad fluvial', siempre: 'Año a año' }[id];
   return { portada: w.active >= 9 ? 'Este año no he parado de remar' : `Mi ${w.year} en el río`,
     lugares: w.abroad >= 0.15 ? 'Mi año más viajero' : 'Los ríos de casa', meses: w.active === 12 ? 'No existe la temporada baja' : 'Mi año, mes a mes',
@@ -195,6 +203,10 @@ export const shareText = (w, num = fmt) => `${w.all ? 'Mis años' : `Mi ${w.year
 
 /** Fotos propias que se proponen: las de los descensos de este año. Solo de los álbumes de la guía, nunca de otras webs. */
 export const isOwnPhoto = (u) => /^https:\/\/lh3\.googleusercontent\.com\/pw\/[\w-]+$/.test(bare(u));
+/** Fotos que se pueden dibujar: las de los álbumes, las subidas a la guía y los avatares de las fichas. */
+export const isUsable = (u) => isOwnPhoto(u) || /^https:\/\/lh3\.googleusercontent\.com\/d\/[\w-]{20,100}$/.test(bare(u)) || /^\/api\/companions\/avatar\/[a-z0-9][a-z0-9-]{0,119}\/[0-9a-f]{32}$/.test(u);
+/** Fotos en las que sale la persona: la galería de su ficha. El avatar va aparte, en redondo. */
+export const portraits = (p) => [...new Set((p?.gallery || []).map((x) => (/^\//.test(x?.url || '') ? x.url : bare(x?.url))).filter(isUsable))];
 export const bare = (u) => String(u || '').replace(/=[^/=]*$/, '');
 export function photosFor(rows) {
   const m = new Map();
@@ -210,6 +222,6 @@ export function cleanDesign(x) {
     palette: typeof o.palette === 'string' ? o.palette : '', tint: o.tint === true, music: ['ritmo', 'calma', 'no'].includes(o.music) ? o.music : 'ritmo', persona: PERSONAS.some((p) => p.id === o.persona) ? o.persona : '',
     titles: map(o.titles, (t) => typeof t === 'string' && t.length <= 40), on: { ...Object.fromEntries((Array.isArray(o.hidden) ? o.hidden : []).filter((h) => SLIDES.some((s) => s.id === h)).map((h) => [h, false])), ...map(o.on, (v) => typeof v === 'boolean') },
     goal: o.goal && GOALS[o.goal.kind] && ['string', 'number'].includes(typeof o.goal.value) ? { kind: o.goal.kind, value: String(o.goal.value).slice(0, 40) } : null,
-    photos: map(o.photos, (p) => p && isOwnPhoto(p.src) && num(p.x, 0, 1) && num(p.y, 0, 1) && num(p.z, 1, 3)),
+    photos: map(o.photos, (p) => p && isUsable(p.src) && num(p.x, 0, 1) && num(p.y, 0, 1) && num(p.z, 1, 3)),
   };
 }

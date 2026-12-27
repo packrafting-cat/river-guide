@@ -29,7 +29,7 @@ export function loadImage(url) {
   if (!cache.has(url)) cache.set(url, new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { cache.delete(url); ok(null); }; i.src = url; }));
   return cache.get(url);
 }
-export const photoUrl = (src) => (/^blob:/.test(src) ? src : `/api/resumen/foto?${new URLSearchParams({ u: src })}`);
+export const photoUrl = (src) => (/^(blob:|\/api\/)/.test(src) ? src : `/api/resumen/foto?${new URLSearchParams({ u: src })}`);
 
 function font(x, f, px) { x.font = f.replace(/(\d+) "/, `$1 ${px}px "`) + ', system-ui, sans-serif'; }
 /** Escribe en una línea, más pequeño si no cabe. Devuelve el ancho. */
@@ -83,6 +83,14 @@ function photo(x, img, bx, by, bw, bh, pal, { pos = {}, tint = false, r = 0, bg 
   x.restore();
 }
 
+/** Cara en redondo; sin foto, su inicial. */
+function face(x, img, name, cx, cy, rad, pal, ring = 0) {
+  x.save(); x.beginPath(); x.arc(cx, cy, rad, 0, Math.PI * 2); x.closePath(); x.fillStyle = pal.b; x.fill(); x.clip();
+  if (img) { const z = Math.max(2 * rad / img.naturalWidth, 2 * rad / img.naturalHeight), w = img.naturalWidth * z, h = img.naturalHeight * z; x.imageSmoothingQuality = 'high'; x.drawImage(img, cx - w / 2, cy - h / 2, w, h); }
+  else { font(x, F.black, rad * 1.05); x.fillStyle = pal.bg[0]; x.textAlign = 'center'; x.fillText(String(name).trim().charAt(0).toUpperCase(), cx, cy + rad * 0.38); x.textAlign = 'left'; }
+  x.restore(); if (ring) { x.strokeStyle = pal.a; x.lineWidth = ring; x.beginPath(); x.arc(cx, cy, rad + ring / 2 - 1, 0, Math.PI * 2); x.stroke(); }
+}
+
 const when = (a, all) => (all ? (a.years.length > 1 ? a.years.join(' – ') : `${tr(MONTHS_L[a.from])} ${a.years[0]}`) : a.from === a.to ? tr(MONTHS_L[a.from]) : `${tr(MONTHS_L[a.from])} – ${tr(MONTHS_L[a.to])}`);
 /** En el vídeo cada cosa entra a su tiempo: k va de 0 a 1. En las láminas, siempre 1. */
 const enter = (x, k, fn, dx = 46) => { if (k <= 0) return; if (k >= 1) { fn(); return; } x.save(); x.globalAlpha *= k; x.translate((1 - k) * dx, 0); fn(); x.restore(); };
@@ -101,6 +109,7 @@ const DRAW = {
     let g = x.createLinearGradient(0, 0, 0, 620); g.addColorStop(0, `${bg}e6`); g.addColorStop(0.62, `${bg}8c`); g.addColorStop(1, `${bg}00`); x.fillStyle = g; x.fillRect(0, 0, W, 620);
     g = x.createLinearGradient(0, 780, 0, hPhoto); g.addColorStop(0, `${bg}00`); g.addColorStop(1, bg); x.fillStyle = g; x.fillRect(0, 780, W, hPhoto - 780 + 1);
     s.head(); block(x, s.title, L, 350, { f: F.black, px: 96, color: pal.ink, lines: 2, lead: 1.04 });
+    if (s.faces.me) face(x, s.faces.me, w.person.name, R - 118, 752, 118, pal, 10);
     river(x, w.months, 860, 230, [pal.b, pal.a], s.flow);
     const kw = count(x, w.km, s.k(0, 0.42), L - 6, 1270, { px: 236, color: pal.a, max: R - L - 130 });
     line(x, 'km', L + kw + 12, 1270, { f: F.black, px: 76, color: pal.a });
@@ -165,8 +174,8 @@ const DRAW = {
     const list = w.crew.slice(0, 8), step = Math.min(112, (BOTTOM - y) / list.length), mx = list[0].days;
     list.forEach((c, i) => enter(x, s.k(2 + i), () => {
       const yy = y + i * step, d = `${c.days} ${many(c.days, 'día', 'días')}`; font(x, F.black, 38); const vw = x.measureText(d).width;
-      line(x, c.name, L, yy + 40, { px: 42, color: pal.ink, max: R - L - vw - 30 }); line(x, d, R, yy + 40, { f: F.black, px: 38, color: pal.a, align: 'right', max: 300 });
-      x.fillStyle = `${pal.ink}22`; round(x, L, yy + 58, R - L, 14, 7); x.fill(); x.fillStyle = pal.b; round(x, L, yy + 58, Math.max(14, (R - L) * c.days / mx * s.k(2 + i, 0.36)), 14, 7); x.fill();
+      face(x, s.faces[c.id], c.name, L + 32, yy + 32, 32, pal); line(x, c.name, L + 82, yy + 40, { px: 42, color: pal.ink, max: R - L - 82 - vw - 30 }); line(x, d, R, yy + 40, { f: F.black, px: 38, color: pal.a, align: 'right', max: 300 });
+      x.fillStyle = `${pal.ink}22`; round(x, L + 82, yy + 56, R - L - 82, 12, 6); x.fill(); x.fillStyle = pal.b; round(x, L + 82, yy + 56, Math.max(12, (R - L - 82) * c.days / mx * s.k(2 + i, 0.36)), 12, 6); x.fill();
     }));
   },
   antes(x, s) {
@@ -218,6 +227,14 @@ const DRAW = {
     const unit = { km: 'km', days: 'días', rivers: 'ríos' }[g.kind], kw = count(x, g.value, s.k(1, 0.42), L - 4, y + 210, { px: 240, color: pal.a, max: R - L - 210 }); line(x, unit, L + kw + 14, y + 210, { f: F.black, px: 76, color: pal.a });
     line(x, w.all ? `Mi récord: ${fmt(Math.max(...w.ever.years.map((q) => q.km)))} km en un año` : `En ${w.year}: ${fmt(w[g.kind])} ${tr(unit)}`, L, y + 300, { px: 46, color: pal.ink }); line(x, '¿Quién se apunta?', L, y + 372, { px: 46, color: pal.b });
   },
+  invita(x, s) {
+    const { w, pal } = s; let y = s.heading() + 40; const all = [['me', w.person.name], ...w.crew.slice(0, 11).map((c) => [c.id, c.name])].filter(([id]) => s.faces[id]).slice(0, 7);
+    if (all.length > 1) { const gap = Math.min(136, (R - L - 150) / (all.length - 1)); all.forEach(([id, n], i) => enter(x, s.k(i * 0.6), () => face(x, s.faces[id], n, L + 80 + i * gap, y + 80, 74, pal, 8))); y += 250; }
+    y = block(x, 'Apunta tus descensos y haz tu Wrapped con tus fotos, tus km y tu música.', L, y, { px: 54, color: pal.ink, lines: 4, lead: 1.28 }) + 50;
+    river(x, w.months, y, 230, [pal.b, pal.a], s.flow + 1); y += 290;
+    line(x, 'Entra en', L, y + 40, { px: 46, color: pal.b }); line(x, 'app.packrafting.cat', L - 2, y + 134, { f: F.black, px: 100, color: pal.a, min: 40 });
+    line(x, 'La guía de ríos de packraft y kayak de Packrafting.cat', L, y + 200, { px: 36, color: muted(pal), min: 26 });
+  },
   podio(x, s) {
     const { w, pal } = s; let y = s.heading() + 6; const list = w.medals.slice(0, 6), now = !w.all && Number(w.year) >= new Date().getFullYear();
     list.forEach((m, i) => enter(x, s.k(i), () => {
@@ -245,7 +262,7 @@ const DRAW = {
   persona(x, s) {
     const { w, pal } = s; let y = s.heading() + 10; const p = PERSONAS.find((q) => q.id === s.persona) || PERSONAS.at(-1), ph = 520;
     photo(x, s.imgs[0], L, y, R - L, ph, pal, { pos: s.pos[0], tint: s.tint, r: 28, bg: s.bg });
-    river(x, w.months, y + ph - 130, 190, [pal.a], s.flow); y += ph + 100;
+    river(x, w.months, y + ph - 130, 190, [pal.a], s.flow); if (s.faces.me) face(x, s.faces.me, w.person.name, R - 130, y + ph - 60, 120, pal, 10); y += ph + 100;
     x.save(); x.globalAlpha = s.k(3, 0.3);
     y = block(x, p.name, L, y, { f: F.italic, px: 116, color: pal.a, lines: 2, lead: 1.02 }) + 34;
     y = block(x, p.text, L, y, { px: 44, color: pal.ink, lines: 4 }) + 26;
@@ -265,10 +282,10 @@ const DRAW = {
 /** Dibuja una lámina. s: { id, w, palette, tint, title, persona, imgs, pos, flags, index }. */
 export function draw(cv, s0) {
   const x = cv.getContext('2d'), t = s0.t ?? null, flow = s0.flow || 0, pal = PALETTES[s0.palette] || PALETTES.noche, bg = pal.bg[BACKDROP[s0.id]], { w } = s0;
-  const s = { ...s0, pal, bg, title: s0.title || titleOf(s0.id, w), pos: s0.pos || [], imgs: s0.imgs || [], flags: s0.flags || {}, flow };
+  const s = { ...s0, pal, bg, title: s0.title || titleOf(s0.id, w), pos: s0.pos || [], imgs: s0.imgs || [], flags: s0.flags || {}, faces: s0.faces || {}, flow };
   s.k = (i, len = 0.2) => { if (t === null) return 1; const u = Math.min(1, Math.max(0, (t - 0.05 - i * 0.045) / len)); return 1 - (1 - u) ** 3; };
   x.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.fillStyle = bg; x.fillRect(0, 0, W, H);
-  s.head = () => { const n = line(x, w.person.name, L, TOP + 26, { f: F.black, px: 34, color: pal.a, max: 520 }); line(x, `PACKRAFTING.CAT · ${w.all ? `${w.ever.since}–${w.ever.years.at(-1).y}` : w.year}`, R, TOP + 26, { px: 30, color: pal.ink, align: 'right', max: R - L - n - 30 }); };
+  s.head = () => { const f = s.faces.me ? 68 : 0; if (f) face(x, s.faces.me, w.person.name, L + 27, TOP + 14, 27, pal, 3); const n = f + line(x, w.person.name, L + f, TOP + 26, { f: F.black, px: 34, color: pal.a, max: 440 }); line(x, `app.packrafting.cat · ${w.all ? `${w.ever.since}–${w.ever.years.at(-1).y}` : w.year}`, R, TOP + 26, { px: 30, color: pal.ink, align: 'right', max: R - L - n - 30 }); };
   s.heading = () => { s.head(); return block(x, s.title, L, 348, { f: F.black, px: 88, color: pal.ink, lines: 2, lead: 1.06, min: 48 }) + 34; };
   if (s.id !== 'portada') river(x, w.months, -40, 230, [pal.b, pal.a], s.index * 0.9 + flow);
   river(x, w.months, 1690, 260, [pal.b, pal.a], s.index * 1.3 + 2 + flow);

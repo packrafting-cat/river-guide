@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { FLAGS, goalOf, proposed, wrapped, placesOf, communityOf, defaultYear, slidesFor, cleanDesign, photosFor, isOwnPhoto, yearsOf, rowsOf } from '../public/js/wrapped-modelo.js';
+import { FLAGS, example, goalOf, isUsable, portraits, proposed, wrapped, placesOf, communityOf, defaultYear, slidesFor, cleanDesign, photosFor, isOwnPhoto, yearsOf, rowsOf } from '../public/js/wrapped-modelo.js';
 import { score } from '../public/js/wrapped-musica.js';
 import { traerFoto } from '../functions/_lib/laminas.js';
 
@@ -58,6 +58,11 @@ test('año anterior, estrenos, el más largo y el reto', () => {
   assert.equal(w.next, 2027); assert.deepEqual(goalOf(w), { kind: 'km', value: 50 }); assert.deepEqual(goalOf(w, { kind: 'rivers', value: '12' }), { kind: 'rivers', value: 12 });
   assert.equal(wrapped(c2, people[1], people, trips, '2025', now).next, 2026); assert.ok(proposed(w).length <= 9);
   assert.equal(wrapped(cal, people[1], people, trips, '2026', now).firsts.rivers.length, 0); // en la primera temporada todo es estreno: ya lo dice la personalidad
+});
+test('fotos en las que sale la persona: solo las de su ficha que se pueden dibujar', () => {
+  const lh = `https://lh3.googleusercontent.com/pw/${'a'.repeat(30)}`, av = `/api/companions/avatar/leo/${'0'.repeat(32)}`;
+  assert.deepEqual(portraits({ gallery: [{ url: `${lh}=w900` }, { url: 'https://otra.com/x.jpg' }, { url: av }] }), [lh, av]); assert.deepEqual(portraits({}), []); assert.ok(!isUsable('/api/companions/avatar/../x'));
+  assert.ok(example(2026).places.length >= 4);
 });
 test('la música sale de los km de cada mes y es de cada persona', () => {
   const w = wrapped(cal, people[1], people, trips, '2026'), a = score(w);

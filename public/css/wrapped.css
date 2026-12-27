@@ -45,7 +45,7 @@
 .wr-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
 .wr-slots button,.wr-thumbs button{padding:0;border:0;background:none;color:inherit;font:inherit;font-size:.78rem;cursor:pointer;display:grid;gap:4px;align-content:start;text-align:center}
 .wr-slots img,.wr-slots i,.wr-thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#8883;display:grid;place-items:center;font-size:1.6rem;font-style:normal}
-.wr-dlg{width:min(560px,calc(100vw - 20px));max-height:88vh;border:0;border-radius:16px;padding:16px;background:var(--panel,#fff);color:inherit;box-sizing:border-box}
+.wr-dlg{overflow:auto;width:min(560px,calc(100vw - 20px));max-height:88vh;border:0;border-radius:16px;padding:16px;background:var(--panel,#fff);color:inherit;box-sizing:border-box}
 .wr-dlg::backdrop{background:#0009}
 .wr-dlg header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.wr-dlg header h2{margin:0;font-size:1.15rem}
 .wr-crop{display:grid;grid-template-columns:118px 1fr;gap:14px;margin-bottom:12px}.wr-crop canvas{width:118px;aspect-ratio:9/16;border-radius:10px;background:#8883}.wr-crop .btn{width:100%;min-height:40px;margin-top:4px}.wr-crop[hidden]{display:none}
@@ -59,3 +59,13 @@
 .wr-picks li{display:flex;align-items:center;gap:6px;border:1px solid var(--line,#c9d6dc);border-radius:10px;padding-left:10px;min-width:0}.wr-picks li.now{outline:2px solid currentColor;outline-offset:-1px}
 .wr-picks input{width:20px;height:20px;flex:none}.wr-picks button{flex:1;min-height:44px;padding:6px 6px 6px 4px;border:0;background:none;color:inherit;font:inherit;font-size:.88rem;text-align:left;cursor:pointer;min-width:0}
 .wr-goal{display:grid;grid-template-columns:1fr 1fr;gap:10px}#wr-count{margin:0;font-size:.88rem}
+.wl-hero{display:grid;gap:22px;margin:20px 0 28px;padding:24px 20px;border-radius:22px;background:#22063a;color:#fff}
+.wl-hero h2{margin:0 0 12px;color:#d4ff3f;font:850 clamp(2rem,9vw,3.4rem)/1.02 "RG Archivo",system-ui,sans-serif;letter-spacing:-.01em;text-wrap:balance}.wl-hero p{font-size:1.08rem;margin:0 0 16px;max-width:46ch}
+.wl-hero figure{margin:0 auto;width:min(270px,78%)}.wl-hero canvas{display:block;width:100%;aspect-ratio:9/16;border-radius:18px}.wl-hero figcaption{margin-top:8px;text-align:center;font-size:.8rem;color:#dccff2}
+.wl-acts{display:flex;flex-wrap:wrap;gap:10px}.wl-acts .btn{min-height:48px;display:inline-flex;align-items:center;padding-inline:18px}
+.wl-hero .btn.primary,.wl-invite .btn.primary{background:#d4ff3f;border-color:#d4ff3f;color:#14101f;font-weight:800}.wl-hero .btn:not(.primary),.wl-invite .btn:not(.primary){background:transparent;border-color:#b48bff;color:#fff}
+.wl-steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}.wl-steps li{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:start}.wl-steps b{grid-row:1/4;font:850 2.4rem/1 "RG Archivo",system-ui,sans-serif;color:#7c4dff}.wl-steps h3,.wl-steps p{margin:0 0 4px}.wl-steps a{min-height:36px}
+.wl-invite{margin:26px 0;padding:22px 20px;border-radius:18px;background:#05382f;color:#fff}.wl-invite h2{margin:0 0 10px;color:#d4ff3f}.wl-invite p{max-width:62ch}
+.wl-banner{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;margin:16px 0 0;padding:10px 14px;border-radius:12px;background:#d4ff3f;color:#14101f}.wl-banner a{color:#14101f;font-weight:800;min-height:32px;display:inline-flex;align-items:center}
+.wr-sub{margin:14px 0 6px;font-weight:600}
+@media (min-width:860px){.wl-hero{grid-template-columns:1fr 290px;align-items:center;padding:36px 44px}.wl-hero figure{width:270px}.wl-steps{grid-template-columns:repeat(3,1fr);gap:26px}}
