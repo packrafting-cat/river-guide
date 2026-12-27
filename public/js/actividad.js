@@ -1,4 +1,4 @@
-// Uso de la guía: el top del año en /podios/ y, en /mi/, si se cuenta tu actividad y si sales en el top.
+// Uso de la guía: el top del año en /podios/actividad/ y, en /mi/, si se cuenta tu actividad y si sales en el top.
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const nf = (n) => n.toLocaleString('es-ES');
 const get = (u) => fetch(u, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -6,6 +6,7 @@ const LISTS = [['rios', '🔎', 'Ríos consultados'], ['tramos', '📖', 'Tramos
 const MEDAL = { 1: '🥇', 2: '🥈', 3: '🥉' };
 
 export async function mountActivityTop(el) {
+  if (!el) return;
   const d = await get('/api/actividad/top');
   if (!d) { el.innerHTML = '<p>No se ha podido cargar. Inténtalo más tarde.</p>'; return; }
   const left = d.min - d.people;
@@ -21,7 +22,7 @@ export async function mountActivity(el, note = '') {
     <div class="pd-topics"><label><input type="checkbox" name="on"${d.on ? ' checked' : ''}> <span>Contar mi actividad</span></label>
     ${d.owner ? '' : `<label><input type="checkbox" name="show"${d.public ? ' checked' : ''}${d.on ? '' : ' disabled'}> <span>Salir en el top de los más activos</span></label>`}</div>
     ${d.owner ? '<p class="muted">Quien administra la guía no compite.</p>' : `<p class="muted"><span>En el top se verán tus cifras y tu nombre en la guía:</span> <b translate="no">${esc(d.name)}</b></p>`}
-    <p class="ac-msg" role="status" data-amsg>${esc(note)}</p><p><a href="/podios/#actividad">Ver el top de los más activos →</a></p>`;
+    <p class="ac-msg" role="status" data-amsg>${esc(note)}</p><p><a href="/podios/actividad/">Ver el top de actividad en la guía →</a></p>`;
   const on = el.querySelector('[name=on]'), show = el.querySelector('[name=show]');
   const save = (input) => async () => {
     if (input === on && !on.checked && !confirm('Se borrará lo contado hasta ahora y perderás estas insignias. ¿Continuar?')) { on.checked = true; return; }
