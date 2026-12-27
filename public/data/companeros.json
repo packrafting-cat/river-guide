@@ -88,12 +88,12 @@
     "id": "jules-galende",
     "name": "Jules Galende",
     "avatar": null,
-    "descents": 63,
+    "descents": 62,
     "days": 48,
     "first": "2022-05-29",
     "last": "2026-02-02",
     "rivers": 24,
-    "km": 891,
+    "km": 881,
     "countries": [
       "España",
       "Catalunya",
@@ -257,6 +257,26 @@
     ]
   },
   {
+    "id": "fredy",
+    "name": "Fredy",
+    "avatar": null,
+    "role": "honor",
+    "about": "Nos abre las puertas de Govin Kayak (Galicia y Gredos) y de Rafting Ésera: el Galicia Packraft Tour, los descensos en Gredos y el Ésera.",
+    "descents": 33,
+    "days": 25,
+    "first": "2024-03-08",
+    "last": "2026-11-20",
+    "rivers": 19,
+    "km": 287,
+    "countries": [
+      "España",
+      "Italia",
+      "Francia",
+      "Catalunya",
+      "India"
+    ]
+  },
+  {
     "id": "ivan-casanovas",
     "name": "Iván Casanovas",
     "avatar": null,
@@ -290,26 +310,6 @@
       "Catalunya",
       "Eslovenia",
       "Francia",
-      "India"
-    ]
-  },
-  {
-    "id": "fredy",
-    "name": "Fredy",
-    "avatar": null,
-    "role": "honor",
-    "about": "Nos abre las puertas de Govin Kayak (Galicia y Gredos) y de Rafting Ésera: el Galicia Packraft Tour, los descensos en Gredos y el Ésera.",
-    "descents": 31,
-    "days": 24,
-    "first": "2024-06-03",
-    "last": "2026-11-20",
-    "rivers": 18,
-    "km": 265,
-    "countries": [
-      "España",
-      "Italia",
-      "Francia",
-      "Catalunya",
       "India"
     ]
   },
@@ -645,21 +645,6 @@
     ]
   },
   {
-    "id": "miquel",
-    "name": "Miquel",
-    "avatar": null,
-    "descents": 14,
-    "days": 10,
-    "first": "2024-03-05",
-    "last": "2024-04-07",
-    "rivers": 8,
-    "km": 240,
-    "countries": [
-      "España",
-      "Marruecos"
-    ]
-  },
-  {
     "id": "josemi-fortea",
     "name": "Josemi Fortea",
     "avatar": null,
@@ -688,6 +673,21 @@
     "countries": [
       "España",
       "India"
+    ]
+  },
+  {
+    "id": "miquel",
+    "name": "Miquel",
+    "avatar": null,
+    "descents": 13,
+    "days": 10,
+    "first": "2024-03-05",
+    "last": "2024-04-07",
+    "rivers": 8,
+    "km": 230,
+    "countries": [
+      "España",
+      "Marruecos"
     ]
   },
   {

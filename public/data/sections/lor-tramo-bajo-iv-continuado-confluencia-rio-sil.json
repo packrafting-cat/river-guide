@@ -149,15 +149,16 @@
     "trailCode": "https://thetrailcode.com/rios/lor/la-pension-pacita-al-embarcadero-de-augasmestas"
   },
   "companions": [
-    "luis-mora",
-    "jules-galende",
-    "miquel",
+    "fredy",
     "ivan-casanovas",
+    "luis-mora",
     "david-fabregat",
+    "jules-galende",
     "miguel-angel-hernandez",
     "chris-cuozzo",
     "javi-de-alicante"
   ],
+  "companionsOthers": 1,
   "repeats": 2,
   "countries": null,
   "track": {

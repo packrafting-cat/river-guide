@@ -508,7 +508,7 @@
   },
   {
    "t": "Fredy",
-   "pages": 31,
+   "pages": 33,
    "langs": [
     "en",
     "ca",
@@ -1227,18 +1227,6 @@
    "example": "/companeros/josep-vilella/"
   },
   {
-   "t": "Miquel",
-   "pages": 15,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/miquel/"
-  },
-  {
    "t": "Loira › Allier",
    "pages": 15,
    "langs": [
@@ -1321,6 +1309,18 @@
     "pl"
    ],
    "example": "/companeros/juan-mut/"
+  },
+  {
+   "t": "Miquel",
+   "pages": 14,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/miquel/"
   },
   {
    "t": "Ebro › Segre › Cinca › Esera",
