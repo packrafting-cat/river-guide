@@ -220,7 +220,7 @@ Las listas de tramos de un río van de la fuente a la desembocadura. Lo calcula 
 
 Una vez al día, desde las 8 de Madrid, los dispositivos con «Avisos en este dispositivo» activado en `/admin/comunidad/` reciben cuántas cosas esperan revisión y desde cuándo. Si no hay nada, no se envía. Lo decide `functions/_lib/digest.js` cuando alguien llama a `POST /api/push/digest`: lo hacen `flow-collect.yml`, `sync-data.yml` y el Worker `flow-cron`. Sin el Worker activado, la hora depende de GitHub y puede retrasarse. Pruebas: `node --test scripts/digest.test.mjs`.
 
-«Avisos en este dispositivo» se activa también en `/admin/` y en `/admin/revision/` (`public/admin/avisos-equipo.js`), que dicen cuántos dispositivos del equipo los reciben. La barra de `/admin/` enseña siempre cuánto espera revisión: `GET /api/pendiente`, con la misma cuenta que el resumen y solo de las zonas del papel de cada persona (`area` en `SOURCES`). Una aportación de un tipo nuevo tiene que añadirse a `SOURCES`.
+«Avisos en este dispositivo» se activa también en `/admin/` y en `/admin/revision/` (`public/admin/avisos-equipo.js`), que dicen cuántos dispositivos del equipo los reciben. La barra de `/admin/` enseña siempre cuánto espera revisión: `GET /api/pendiente`, con la misma cuenta que el resumen y solo de las zonas del papel de cada persona (`area` en `SOURCES`). Se actualiza tras cada cambio (`COUNTED`, en `session.js`). La bandeja separa arriba lo que se revisa ahí de lo que espera en otras páginas (`pendingSplit`, en `review-checks.js`), para que las dos cuentas cuadren. Una aportación de un tipo nuevo tiene que añadirse a `SOURCES`.
 
 ## Revisar una propuesta (/admin/propuestas/)
 
