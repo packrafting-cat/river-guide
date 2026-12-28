@@ -220,7 +220,13 @@ Las listas de tramos de un río van de la fuente a la desembocadura. Lo calcula 
 
 Una vez al día, desde las 8 de Madrid, los dispositivos con «Avisos en este dispositivo» activado en `/admin/comunidad/` reciben cuántas cosas esperan revisión y desde cuándo. Si no hay nada, no se envía. Lo decide `functions/_lib/digest.js` cuando alguien llama a `POST /api/push/digest`: lo hacen `flow-collect.yml`, `sync-data.yml` y el Worker `flow-cron`. Sin el Worker activado, la hora depende de GitHub y puede retrasarse. Pruebas: `node --test scripts/digest.test.mjs`.
 
-«Avisos en este dispositivo» se activa también en `/admin/` y en `/admin/revision/` (`public/admin/avisos-equipo.js`), que dicen cuántos dispositivos del equipo los reciben. La barra de `/admin/` enseña siempre cuánto espera revisión: `GET /api/pendiente`, con la misma cuenta que el resumen y solo de las zonas del papel de cada persona (`area` en `SOURCES`). Una aportación de un tipo nuevo tiene que añadirse a `SOURCES`.
+### «Te han apuntado en un descenso»
+
+Quien sale como compañero en un descenso y tiene la cuenta enlazada con su ficha (`/admin/socios/`) recibe un aviso: siempre en la campana, por push si ha elegido «Cuando me apuntan en un descenso» y por email si no lo ha quitado en «Mi guía». Sale al **aprobar** el descenso en `/admin/comunidad/` (también el que acompaña a una ruta nueva) o cuando la sincronización trae una fila nueva de la hoja; nunca al enviarlo, para que nadie use el formulario para escribir a otras personas. Se espera unos minutos para juntar lo de cada persona, y solo sale de 9 a 21 h. No se avisa a quien lo envía ni, en la hoja, al responsable. Los descensos de la hoja de hace más de un año no mandan email.
+
+El email va encendido para todas las cuentas y cada persona lo quita en «Mi guía» (tabla `mail_avisos`). A quien dio su email cuando se decía que era solo para recuperar la cuenta, el primer email le explica el cambio. Pruebas: `node --test scripts/companeros-avisos.test.mjs`.
+
+«Avisos en este dispositivo» se activa también en `/admin/` y en `/admin/revision/` (`public/admin/avisos-equipo.js`), que dicen cuántos dispositivos del equipo los reciben. La barra de `/admin/` enseña siempre cuánto espera revisión: `GET /api/pendiente`, con la misma cuenta que el resumen y solo de las zonas del papel de cada persona (`area` en `SOURCES`). Se actualiza tras cada cambio (`COUNTED`, en `session.js`). La bandeja separa arriba lo que se revisa ahí de lo que espera en otras páginas (`pendingSplit`, en `review-checks.js`), para que las dos cuentas cuadren. Una aportación de un tipo nuevo tiene que añadirse a `SOURCES`.
 
 ## Revisar una propuesta (/admin/propuestas/)
 
@@ -279,7 +285,9 @@ La derecha de la cabecera va escrita en el HTML de todas las páginas, con un sc
 - **Atrás** (`public/js/atras.js`): la ficha del mapa, los filtros en móvil, el menú y el visor de fotos añaden una entrada al historial, así que «atrás» los cierra. Para otra capa: `abreCapa(id, cerrar)` al abrir y `cierraCapa(id)` al cerrar. Quien cambie la dirección con `replaceState` debe conservar `history.state`.
 - El menú de hamburguesa está en `public/js/menu.js`. Las páginas de compras cargan solo ese, sin el resto de la cabecera.
 
-Pruebas: `node --test scripts/instalar.test.mjs`.
+- **Pantalla de arranque**: la pone Android (icono, nombre y color de fondo del manifiesto) y dura hasta el primer pintado de la página; no admite nada más ni tiene un tiempo que fijar. Por eso los enlaces compartidos `/t/<id>/` (`sharePage` en `scripts/site-pages.mjs`) pintan enseguida el nombre del tramo, sin pedir archivos y con el mismo fondo, y después van al mapa.
+
+Pruebas: `node --test scripts/instalar.test.mjs scripts/site-pages.test.mjs`.
 
 ### De dónde vienen las visitas
 

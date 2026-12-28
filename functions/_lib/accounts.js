@@ -15,6 +15,7 @@ import { calFotosOnDelete } from './cal-fotos.js';
 import { favoritesOnDelete } from './favorites.js';
 import { activityOnDelete } from './activity.js';
 import { linksOnDelete } from './links.js';
+import { newsOnDelete } from './companeros-avisos.js';
 import { fotosOnDelete } from './fotos.js';
 import { savedOnDelete } from './guardado.js';
 import { dropPending, photoOnDelete } from './cuenta-foto.js';
@@ -199,6 +200,7 @@ export async function deleteAccount(db, uid, { all = false } = {}) {
   for (const q of fotosOnDelete) if (tables.has('fotos')) run.push(db.prepare(q).bind(id));
   for (const q of savedOnDelete) if (tables.has('guardado')) run.push(db.prepare(q).bind(uid));
   for (const q of linksOnDelete) if (tables.has('account_fichas')) run.push(db.prepare(q).bind(uid));
+  for (const q of newsOnDelete) if (tables.has('comp_news')) run.push(db.prepare(q).bind(uid));
   if (tables.has('socios')) run.push(db.prepare('DELETE FROM socios WHERE uid = ?').bind(uid));
   if (tables.has('avisos')) run.push(db.prepare('DELETE FROM avisos WHERE cid = ?').bind(id));
   if (tables.has('subs') && names.has('avisos')) run.push(db.prepare('UPDATE subs SET uid = NULL WHERE uid = ?').bind(uid));

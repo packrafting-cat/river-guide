@@ -1,7 +1,7 @@
 // Entrada común a todas las páginas de /admin/. Cada página llama a gate('zona', cargar) y usa api() en vez de fetch().
 // La sesión va en una cookie que JavaScript no puede leer: aquí no se guarda ninguna clave.
 import { call, login, supported } from '/js/passkey.js?v=2';
-import { mountBar, paintBar, paintPending } from './barra.js?v=2';
+import { mountBar, paintBar, paintPending } from './barra.js?v=3';
 import { markTeam } from '/js/equipo.js?v=1';
 
 const OLD = 'rg-fotos-v2'; // donde se guardaba antes la clave compartida (y donde el asistente de fotos guarda lo suyo)
@@ -118,10 +118,15 @@ export const showAccount = () => refresh().catch(() => {});
 
 export function relock(note) { me.user = null; me.areas = []; status(); ask(note); }
 
+// Lo que cambia la cuenta de «por revisar» de la barra (SOURCES, en functions/_lib/digest.js).
+const COUNTED = /^\/api\/(community|propuestas|patos|fotos|regalos|compras)(\/|$|\?)/;
+let recount = 0;
+
 /** Como fetch(), para las API privadas. Si la sesión ha caducado, vuelve a pedir la passkey sin perder la página. */
 export async function api(url, opts = {}) {
   const r = await fetch(url, { cache: 'no-store', ...opts });
   if (r.status === 401 && me.user) relock('La sesión ha terminado. Entra otra vez: lo que tenías en la página sigue aquí, y puede que tengas que repetir el último cambio.');
+  if (r.ok && (opts.method || 'GET') !== 'GET' && COUNTED.test(url)) { clearTimeout(recount); recount = setTimeout(paintPending, 300); }
   return r;
 }
 

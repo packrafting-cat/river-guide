@@ -10,6 +10,7 @@ import { memberSheetReview } from './member-sheet.js';
 import { now, random, sha } from './auth.js';
 import { accountId, contributionCounts } from './accounts.js';
 import { claim } from './autor.js';
+import { startMailPref } from './companeros-avisos.js';
 import { cleanCredit } from './credits.js';
 import { indexes, mask, normalizeEmail, open, seal } from './emails.js';
 import { compose, inviteText, mailLang, sendMail } from './mail.js';
@@ -52,16 +53,19 @@ export async function purgeMembers(db, t = now()) {
 /** Deja la fila aceptada en la cuenta uid. Si la cuenta no tiene email y nadie más usa este, pasa a ser el de recuperación. */
 async function settle(db, env, row, uid, t, withEmail = true) {
   await claim(db, row.id, uid).catch((e) => console.error('propuestas asignadas:', e?.message)); // no debe impedir la entrada
+  let fresh = false;
   const run = [db.prepare("UPDATE socios SET uid = ?, accepted = ?, enc = '' WHERE id = ?").bind(uid, t, row.id)];
   if (withEmail && row.enc) {
     const to = await open(env, row.enc, row.id), all = await indexes(env, to);
     if (!await db.prepare(`SELECT 1 AS x FROM auth_emails WHERE user_id = ? OR idx IN (${marks(all)})`).bind(uid, ...all).first()) {
       run.push(db.prepare('INSERT OR IGNORE INTO auth_emails (user_id, enc, idx, created) VALUES (?, ?, ?, ?)').bind(uid, await seal(env, to, uid), all[0], t));
+      fresh = true;
     }
   }
   if (row.paid) run.push(honor(db, uid, t));
   if (row.uid && row.uid !== uid) run.push(...dropGhost(db, row.uid));
   await db.batch(run);
+  if (fresh) await startMailPref(db, uid, row.lang).catch((e) => console.error('avisos por email:', e?.message));
   await linkFichas(db);
 }
 /** Une la cuenta a su ficha de compañero si no hay dudas. Lo demás ya vale aunque esto falle. */

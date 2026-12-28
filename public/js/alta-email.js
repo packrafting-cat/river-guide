@@ -5,7 +5,7 @@ import { aliasOf } from './bienvenida-modelo.js?v=4';
 const KEY = 'rg-alta'; // qué ha pasado con el email, para contarlo en la página siguiente
 export const emailField = '<label data-mail-only>Email (opcional)<input name="email" type="email" maxlength="120" autocomplete="email"></label>';
 /** alias: el que esa persona ya tenía escrito en Ajustes; con él no hace falta sacarlo del email. */
-export const emailNote = (alias = '') => `<p class="alta-note" data-mail-only><span>Añade tu email para no perder la cuenta si cambias de dispositivo. Si eres socio, pon el que diste a la asociación y te reconoceremos.</span> <span>Se guarda cifrado y no te enviaremos nada más.</span>${alias ? '' : ' <span>Si creas la cuenta solo con el email, tu alias es lo que va antes de la @. Puedes cambiarlo en «Mi guía».</span>'}</p>
+export const emailNote = (alias = '') => `<p class="alta-note" data-mail-only><span>Añade tu email para no perder la cuenta si cambias de dispositivo. Si eres socio, pon el que diste a la asociación y te reconoceremos.</span> <span>Se guarda cifrado. Solo te escribiremos por tu cuenta y cuando alguien te apunte en un descenso, y eso puedes quitarlo.</span>${alias ? '' : ' <span>Si creas la cuenta solo con el email, tu alias es lo que va antes de la @. Puedes cambiarlo en «Mi guía».</span>'}</p>
   <p class="alta-note"><span>Responsable: Asociación Packrafting.cat.</span> <a href="/privacidad/" target="_blank" rel="noopener">Privacidad</a></p>`;
 /** Si hoy no se pueden enviar emails, no se pide. */
 export const showEmail = (root, yes) => root.querySelectorAll('[data-mail-only]').forEach((x) => { x.hidden = !yes; });
