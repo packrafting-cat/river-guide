@@ -20,11 +20,14 @@ function entryOf(s, x) {
  * fix(id): id de la ficha que queda si se ha unido a otra. owner: titular de la hoja, que va en todas sus filas.
  * → { approx: sin día exacto (no salen en el calendario), rows: lo que suma a cada compañero, added, joined, skipped }
  */
-export function mergeCommunity(entries, list, { sections, fix = (id) => id, owner = null, albums = {} }) {
+export function mergeCommunity(entries, list, { sections, fix = (id) => id, owner = null, albums = {}, people = {} }) {
   const byId = new Map(sections.map((s) => [s.id, s]));
   const out = { approx: [], rows: [], added: 0, joined: 0, skipped: 0 };
   const crew = (e) => [...(e.p || []), ...(owner && !e.cm && !e.v ? [owner] : [])];
   const credit = (e, ids) => { if (ids.length) out.rows.push({ ids, id: e.id, d: e.d.length === 10 ? e.d : null, kp: e.kp }); };
+  // Compañeros mal apuntados (scripts/companeros-comunidad.json): se corrigen antes de sumar, también en sus totales.
+  const amend = new Map(Object.entries(people).filter(([k]) => k.includes('|')).map(([k, v]) => { const [d, id] = k.split('|'); return [`${d}|${fix(id)}`, v]; }));
+  list = list.map((x) => { const c = amend.get(`${x.d}|${fix(x.sid)}`); return c ? { ...x, p: uniq([...(x.p || []).filter((id) => !(c.quita || []).includes(id)), ...(c.pon || [])]) } : x; });
   // Primero los que tienen día: los aproximados se comparan con todos.
   for (const x of [...list].sort((a, b) => b.d.length - a.d.length)) {
     const s = byId.get(fix(x.sid));
