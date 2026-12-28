@@ -3,12 +3,13 @@ import { nOf, kmOf, isDay } from './cifras.js';
 import { condition } from './remar-hoy-modelo.js';
 import { podiums } from './podios-model.js';
 import { isOwnPhoto, bare } from './wrapped-modelo.js';
+import { AND, LOCALE, T } from './idioma.js';
 
 const plain = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 const uniq = (l) => [...new Set(l)];
 const isAlbum = (u) => /^https:\/\/photos\.(app\.goo\.gl|google\.com)\//.test(u);
-export const listOf = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} y ${l.at(-1)}`);
-const fmtKm = (n) => (Math.round(n * 10) / 10).toLocaleString('es-ES');
+export const listOf = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} ${AND} ${l.at(-1)}`);
+const fmtKm = (n) => (Math.round(n * 10) / 10).toLocaleString(LOCALE);
 
 /** Un post por salida: lo que se bajó el mismo día en el mismo país. Sin fotos propias no hay post. De la última a la primera. */
 export function outings(cal, people) {
@@ -27,20 +28,21 @@ export function outings(cal, people) {
   return out.sort((a, b) => b.d.localeCompare(a.d) || a.id.localeCompare(b.id));
 }
 /** «el río Lor», sin adivinar si es masculino o femenino; un mar, un lago o un canal ya dicen lo que son. */
-const where = (l) => (l.length > 1 ? listOf(l) : /^(mar|lago|llac|lac|lake|embalse|pantano|pantà|canal|costa|bah[ií]a|golfo|estany)\b/i.test(l[0]) || / y | \+ /.test(l[0]) ? l[0] : `el río ${l[0]}`);
+const isRiver = (l) => !(l.length > 1 || /^(mar|lago|llac|lac|lake|embalse|pantano|pantà|canal|costa|bah[ií]a|golfo|estany)\b/i.test(l[0]) || / y | \+ /.test(l[0]));
 /** Frases enteras hasta un largo cómodo. */
 export function brief(s, max = 170) { let o = ''; for (const f of String(s || '').split(/(?<=[.!?])\s+/)) { if (o && o.length + f.length > max) break; o += (o ? ' ' : '') + f; } return o; }
 /** «hoy», «ayer», «27 dic» o, si es de otro año, «27 dic 2025»: cabe siempre en una línea. */
 export function shortDay(d, today) {
-  const ago = Math.round((Date.parse(today) - Date.parse(d)) / 864e5); if (ago === 0) return 'hoy'; if (ago === 1) return 'ayer';
-  return new Date(`${d}T12:00:00Z`).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', timeZone: 'UTC', ...(d.slice(0, 4) === today.slice(0, 4) ? {} : { year: 'numeric' }) });
+  const ago = Math.round((Date.parse(today) - Date.parse(d)) / 864e5); if (ago === 0) return T('hoy'); if (ago === 1) return T('ayer');
+  return new Date(`${d}T12:00:00Z`).toLocaleDateString(LOCALE, { day: 'numeric', month: 'short', timeZone: 'UTC', ...(d.slice(0, 4) === today.slice(0, 4) ? {} : { year: 'numeric' }) });
 }
 /** El grado como cifra: «III-IV (IV)» entero; de «II-III (III-IV en eslalom según nivel)», solo «II-III». */
 export const shortGrade = (g) => (g.length <= 12 ? g : g.split('(')[0].trim());
 /** Texto con estructura fija: cuánto, dónde y con quién. */
 export function caption(o, names) {
   const with_ = o.who.map((id) => names.get(id)?.name.split(' ')[0]).filter(Boolean), some = with_.slice(0, 4), rest = with_.length - some.length + o.others;
-  return `${o.km ? `${fmtKm(o.km)} km en` : 'Salida en'} ${where(o.rivers)}${some.length > 1 || rest ? `, con ${rest ? `${some.join(', ')} y ${rest} más` : listOf(some)}` : ''}.`;
+  const a = listOf(o.rivers), n = fmtKm(o.km), river = isRiver(o.rivers);
+  return `${o.km ? T(river ? '{n} km en el río {a}' : '{n} km en {a}', { n, a }) : T(river ? 'Salida en el río {a}' : 'Salida en {a}', { a })}${some.length > 1 || rest ? T(', con {a}', { a: rest ? T('{a} y {n} más', { a: some.join(', '), n: rest }) : listOf(some) }) : ''}.`;
 }
 /** Diez fotos de esa salida, repartidas por sus álbumes. La foto del tramo (`own`) es la misma para todos los días que se ha bajado:
  *  solo se usa si no hay ninguna de la salida, y entonces `tramo` lo dice. Un álbum guarda a veces varios años: si nada es de ese
@@ -88,10 +90,10 @@ export function cards({ posts, cal, index, people, events, blogs, trips, levels,
   const give = (id, title, text, href, cta, drops, photo = '') => ({ kind: 'aportar', id: `aportar-${id}`, title, text, href, cta, drops, photo });
   const nm = (s) => `${s.r} · ${s.s}`, q = encodeURIComponent;
   out.aportar = [
-    give('descenso', '¿Y tu última salida?', 'Apúntala con fecha, caudal y fotos. Saldrá aquí cuando la aprobemos.', '/proponer/?descenso', 'Añadir mi salida', `hasta ${DROPS.descenso}`),
-    ...dry.map((s) => give(`rango-${s.id}`, '¿Con cuánta agua va bien?', `Al tramo ${nm(s)} le falta el rango de caudal. Si lo conoces, ponle nivel.`, '/reto/', 'Ponerle nivel', `${DROPS.rango}`, photoOf.get(s.id))),
-    ...look.slice(0, 2).map((s) => give(`dato-${s.id}`, '¿Está todo bien?', `Repasa la ficha de ${nm(s)}: accesos, grado o un sitio donde comer. Tú lo sabes mejor.`, `/?t=${q(s.id)}`, 'Repasar la ficha', `${DROPS.dato}`, photoOf.get(s.id))),
-    ...noTrack.map((s) => give(`gpx-${s.id}`, 'Falta el track', `Nadie ha subido el GPX de ${nm(s)}. ¿Lo llevas en el reloj?`, `/?t=${q(s.id)}`, 'Subir el GPX', `${DROPS.gpx}`, photoOf.get(s.id))),
+    give('descenso', '¿Y tu última salida?', 'Apúntala con fecha, caudal y fotos. Saldrá aquí cuando la aprobemos.', '/proponer/?descenso', 'Añadir mi salida', T('hasta {n}', { n: DROPS.descenso })),
+    ...dry.map((s) => give(`rango-${s.id}`, '¿Con cuánta agua va bien?', T('Al tramo {a} le falta el rango de caudal. Si lo conoces, ponle nivel.', { a: nm(s) }), '/reto/', 'Ponerle nivel', `${DROPS.rango}`, photoOf.get(s.id))),
+    ...look.slice(0, 2).map((s) => give(`dato-${s.id}`, '¿Está todo bien?', T('Repasa la ficha de {a}: accesos, grado o un sitio donde comer. Tú lo sabes mejor.', { a: nm(s) }), `/?t=${q(s.id)}`, 'Repasar la ficha', `${DROPS.dato}`, photoOf.get(s.id))),
+    ...noTrack.map((s) => give(`gpx-${s.id}`, 'Falta el track', T('Nadie ha subido el GPX de {a}. ¿Lo llevas en el reloj?', { a: nm(s) }), `/?t=${q(s.id)}`, 'Subir el GPX', `${DROPS.gpx}`, photoOf.get(s.id))),
     give('peligro', '¿Has visto un árbol cruzado?', 'Un aviso a tiempo le evita un susto al siguiente. Es lo que más cuenta.', '/proponer/', 'Avisar de un peligro', `${DROPS.peligro}`),
   ];
   // Juego: ¿qué río es? Sin gotas: jugar no mejora la guía.

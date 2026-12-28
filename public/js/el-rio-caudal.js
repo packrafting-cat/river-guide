@@ -1,10 +1,11 @@
 // El caudal de una salida, con los colores del mapa: el de aquel día (histórico del medidor) y el de ahora. Solo cuentas y HTML; lo prueba scripts/el-rio.test.mjs.
 import { OWN, levelOf } from './rango-modelo.js?v=2';
 import { condition } from './remar-hoy-modelo.js';
+import { LOCALE } from './idioma.js';
 
 /** Los mismos colores que flow-levels.js (lo vigila la prueba). */
 export const COLORS = [['vlow', '#4d4d4d', 'Bajo mínimos'], ['low', '#1040ff', 'En mínimos'], ['good', '#00ff4c', 'Ideal'], ['high', '#ffe600', 'Alto'], ['vhigh', '#ff0000', 'Pasado']];
-const text = (on, v) => `${v.toLocaleString('es-ES', { maximumFractionDigits: v < 10 ? 2 : 0 })} ${on === 'q' ? 'm³/s' : 'm'}`;
+const text = (on, v) => `${v.toLocaleString(LOCALE, { maximumFractionDigits: v < 10 ? 2 : 0 })} ${on === 'q' ? 'm³/s' : 'm'}`;
 
 /** Lectura de un día → { v, on, l }. Un rango solo vale para su medidor: en el SAIH Ebro, el nuestro o el de RiverMap si es de esa misma estación. */
 export function thatDay(readings, flow) {
