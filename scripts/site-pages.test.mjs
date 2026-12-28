@@ -13,11 +13,12 @@ test('el enlace compartido conserva su tarjeta para las redes', () => {
 test('se pinta algo antes de ir al mapa, sin pedir ningún archivo', () => {
   const h = page(), body = h.slice(h.indexOf('<body>'));
   assert.ok(!h.slice(0, h.indexOf('<body>')).includes('location.replace'), 'ir al mapa desde <head> deja la pantalla de arranque puesta dos cargas');
-  assert.match(body, /<h1>Lor<\/h1>[\s\S]*Tramo Alto[\s\S]*Grado III · 15,6 km · Galicia[\s\S]*location\.replace\("\/\?t=lor-tramo-alto"\)[\s\S]*requestAnimationFrame\(function\(\)\{requestAnimationFrame\(g\)/);
+  assert.match(body, /Packrafting\.cat[\s\S]*Lor · Tramo Alto[\s\S]*Grado III · 15,6 km · Galicia[\s\S]*Cargando[\s\S]*location\.replace\("\/\?t=lor-tramo-alto"\)[\s\S]*requestAnimationFrame\(function\(\)\{requestAnimationFrame\(g\)/);
   assert.doesNotMatch(h, /<link rel="stylesheet"|<script [^>]*src=|<img /);
 });
 
 test('sin datos no quedan huecos, y el texto va escapado', () => {
   const h = page({ river: 'A<b>', grade: '', km: null, region: '', country: '' });
-  assert.match(h, /<h1>A&lt;b&gt;<\/h1>\n<p class="s">Tramo Alto<\/p>\n<i><\/i>/);
+  assert.match(h, /<span class="t">A&lt;b&gt; · Tramo Alto<\/span><span class="d"><\/span>/);
+  assert.ok(!/setItem\([^)]*</.test(h), 'dentro del script no puede haber un «<» del texto');
 });

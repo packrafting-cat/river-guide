@@ -285,9 +285,9 @@ La derecha de la cabecera va escrita en el HTML de todas las páginas, con un sc
 - **Atrás** (`public/js/atras.js`): la ficha del mapa, los filtros en móvil, el menú y el visor de fotos añaden una entrada al historial, así que «atrás» los cierra. Para otra capa: `abreCapa(id, cerrar)` al abrir y `cierraCapa(id)` al cerrar. Quien cambie la dirección con `replaceState` debe conservar `history.state`.
 - El menú de hamburguesa está en `public/js/menu.js`. Las páginas de compras cargan solo ese, sin el resto de la cabecera.
 
-- **Pantalla de arranque**: la pone Android (icono, nombre y color de fondo del manifiesto) y dura hasta el primer pintado de la página; no admite nada más ni tiene un tiempo que fijar. Por eso los enlaces compartidos `/t/<id>/` (`sharePage` en `scripts/site-pages.mjs`) pintan enseguida el nombre del tramo, sin pedir archivos y con el mismo fondo, y después van al mapa.
+- **Pantalla de arranque**: la pone Android (icono, nombre y color de fondo del manifiesto) y dura hasta que la página pinta algo; no admite nada más ni tiene un tiempo que fijar. Lo primero que pinta la página es la nuestra, con el mismo fondo, packrafting.cat, el lema y «Cargando…» (`scripts/pantalla-carga.mjs`, donde están las reglas): la mete la compilación en todas las páginas, también en `/admin/`, y sale solo en la app instalada, en la primera página de cada arranque. Los enlaces `/t/<id>/` la llevan escrita, con el nombre del tramo. Para verla en un navegador: `?carga=1`.
 
-Pruebas: `node --test scripts/instalar.test.mjs scripts/site-pages.test.mjs`.
+Pruebas: `node --test scripts/instalar.test.mjs scripts/site-pages.test.mjs scripts/pantalla-carga.test.mjs`.
 
 ### De dónde vienen las visitas
 
