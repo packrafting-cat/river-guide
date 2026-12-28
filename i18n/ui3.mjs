@@ -2120,4 +2120,5 @@ export default [
   ["Entrar en el Remanso →", "Go to Remanso →", "Entra al Remanso →", "Entrer dans Remanso →", "Entra in Remanso →", "Wejdź do Remanso →"],
   ["hoy", "today", "avui", "aujourd'hui", "oggi", "dzisiaj"],
   ["ayer", "yesterday", "ahir", "hier", "ieri", "wczoraj"],
+  ["Álbum nuevo", "New album", "Àlbum nou", "Nouvel album", "Nuovo album", "Nowy album"],
 ];

@@ -149,7 +149,7 @@ function withMeta(head, { title, desc, url, image, noindex, extraHead = '' }) {
     // Sin fijar la versión de guia.css: si cambia en /guia/index.html, las fichas no deben quedarse sin estilos.
     .replace(/<link rel="stylesheet" href="\/css\/guia\.css(?:\?v=\d+)?">/, (m) => `${m}
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/tramo.css?v=24">
+  <link rel="stylesheet" href="/css/tramo.css?v=25">
   <link rel="stylesheet" href="/css/flow.css?v=8">
   <link rel="stylesheet" href="/css/engagement.css?v=1">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
     .replace('<body class="page-guide">', '<body class="page-guide page-tramo">');
@@ -197,6 +197,29 @@ function restCrew(s, rows, all) {
   const seen = new Set(rows.flatMap((x) => x.crew.map((c) => c.id)));
   return crewHtml(all.filter((c) => !seen.has(c.id)), rows.some((x) => x.others) ? 0 : s.companionsOthers || 0);
 }
+
+/**
+ * Descensos con un álbum que no es el de la ficha, del más nuevo al más antiguo: [{ d, albums, read, only }].
+ * «read»: álbumes de los que se enseñan fotos (si ese día el mismo álbum es también de otro tramo, solo se enlaza).
+ * «only»: el álbum es solo de ese día, así que valen también sus fotos sin fecha.
+ */
+export function photoDays(s, entries, uses) {
+  const seen = new Set([...(s.albums || []), s.links?.photos, s.links?.photos2]), days = new Map();
+  for (const e of [...entries].sort((a, b) => b.d.localeCompare(a.d))) for (const u of e.f || []) {
+    if (seen.has(u) || !/^https:\/\/photos\.(app\.goo\.gl|google\.com)\//.test(u) || !/^\d{4}-\d{2}-\d{2}$/.test(e.d)) continue;
+    seen.add(u);
+    if (!days.has(e.d)) days.set(e.d, { d: e.d, albums: [], read: [], only: true });
+    const o = days.get(e.d), all = uses.get(u) || [];
+    o.albums.push(u);
+    if (all.every((x) => x.d !== e.d || x.id === e.id)) o.read.push(u);
+    if (all.some((x) => x.d !== e.d)) o.only = false;
+  }
+  return [...days.values()];
+}
+const photoDaysHtml = (days) => (days?.length ? `
+          <div class="tr-dias">${days.map((x) => `<div class="tr-dia" data-d="${x.d}" data-albums="${esc(JSON.stringify(x.read))}"${x.only ? ' data-only="1"' : ''}><h3><a href="/calendario/?dia=${x.d}">${esc(fmtDate(x.d))}</a> <span class="tr-nuevo" hidden>Álbum nuevo</span></h3>
+            <div class="tr-gal-dia" hidden></div>
+            <p class="tr-albums">${x.albums.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">📷 Álbum de fotos${x.albums.length > 1 ? ` ${i + 1}` : ''}</a>`).join('')}</p></div>`).join('')}</div>` : '');
 
 function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
   // Días en el río: los del calendario o, si no hay ninguno, la fecha de la hoja.
@@ -255,7 +278,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
   const myMapsMid = (s.links?.myMaps || '').match(/[?&]mid=([\w-]+)/)?.[1];
   const hz = hazardInfo(s);
   const nav = [['#informacion', 'Información'], hz && ['#peligros', hz.level === 'info' ? 'Rápidos' : '⚠️ Peligros'], ['#puntos', keyPoints(s.points).length ? `Rápidos y puntos (${keyPoints(s.points).length})` : 'Waypoints'], vars.length && ['#variantes', `↔ Variantes (${vars.length})`], ['#perfil', 'Perfil'], hasFlow && ['#caudal', 'Caudal'], ['#meteo', 'Meteo'],
-    (s.wikilocId || myMapsMid) && ['#mapas', 'Wikiloc y My Maps'], s.gallery?.length && ['#galeria', 'Galería'], ['#tracks', 'Tracks'], ['#descensos', 'Descensos'], s.chronicles?.length && ['#cronicas', 'Crónicas'], s.videos?.length && ['#videos', 'Vídeos'], links && ['#enlaces', 'Enlaces'], siblings.length > 1 && ['#otros', 'Otros tramos'], ['#comunidad', 'Valoraciones'], s.spotify && ['#musica', '🎵 Música'], s.books?.length && ['#bibliografia', '📚 Bibliografía'], ['#creditos', 'Créditos'], ['#compartir', 'Compartir']].filter(Boolean);
+    (s.wikilocId || myMapsMid) && ['#mapas', 'Wikiloc y My Maps'], (s.gallery?.length || rows.photoDays?.length) && ['#galeria', 'Galería'], ['#tracks', 'Tracks'], ['#descensos', 'Descensos'], s.chronicles?.length && ['#cronicas', 'Crónicas'], s.videos?.length && ['#videos', 'Vídeos'], links && ['#enlaces', 'Enlaces'], siblings.length > 1 && ['#otros', 'Otros tramos'], ['#comunidad', 'Valoraciones'], s.spotify && ['#musica', '🎵 Música'], s.books?.length && ['#bibliografia', '📚 Bibliografía'], ['#creditos', 'Créditos'], ['#compartir', 'Compartir']].filter(Boolean);
   const endKm = s.track?.km || s.km;
   const wps = [
     s.start && { pk: 0, type: 'Embarque', name: s.putIn, p: s.start },
@@ -385,9 +408,10 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
             ${myMapsMid ? `<div><h3>Mapa en Google My Maps</h3>${embedHtml({ site: 'google', cls: 'tr-embed', title: 'Mapa en Google My Maps', src: `https://www.google.com/maps/d/embed?mid=${myMapsMid}`, href: `https://www.google.com/maps/d/viewer?mid=${myMapsMid}` })}</div>` : ''}</div>
           </section>` : ''}
           ${(() => {
-        if (!s.gallery?.length) return '';
+        const days = photoDaysHtml(rows.photoDays);
+        if (!s.gallery?.length) return days && `<section id="galeria" class="tr-block"><h2>Galería de imágenes</h2>${days}</section>`;
         const all = tramoPhotos(s);
-        return `<section id="galeria" class="tr-block"><h2>Galería de imágenes <small>${all.length}</small></h2>
+        return `<section id="galeria" class="tr-block"><h2>Galería de imágenes <small>${all.length}</small></h2>${days}
           <div class="tr-gal">${all.map((u, i) => `<button type="button" data-i="${i}" aria-label="Foto ${i + 1}"${i >= 3 ? ' class="gal-more" hidden' : ''}><img loading="lazy" src="${esc(u.mosaic || u.thumb || u.src)}" alt="${esc(u.alt || title)}" referrerpolicy="no-referrer"${u.url ? ` onerror="this.parentElement.textContent='Ver foto en Wikiloc'"` : ''}></button>`).join('')}</div>
           ${all.length > 3 ? `<p class="gal-actions"><button type="button" class="btn" data-gal-more aria-expanded="false">Ver más fotos (${all.length - 3})</button></p>` : ''}
           <p class="note">${s.gallery.some(u => typeof u === 'object' && u.url) ? 'Fotos aportadas por el autor de la ruta · originales en Wikiloc disponibles en el visor.' : 'Fotos de Packrafting.cat en Google Fotos.'}${(s.albums || []).map((u, i) => ` <a class="gphotos" href="${esc(u)}" target="_blank" rel="noopener">📷 Álbum en Google Fotos${s.albums.length > 1 ? ` ${i + 1}` : ''} ↗</a>`).join(' ·')}</p>
@@ -428,7 +452,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
   </main>
   <script type="application/json" id="tramo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=40"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=41"></script>');
 }
 
 /**
@@ -970,14 +994,16 @@ export async function buildSectionPages(sections, { publicDir, site, writeIfChan
   // Por nombre de río y tramo y, además, por id (el calendario lo trae desde el 18/12).
   const byId = new Map();
   for (const e of calAll) if (e.id) { if (!byId.has(e.id)) byId.set(e.id, new Set()); byId.get(e.id).add(e); }
+  const uses = new Map(); // álbum → descensos que lo llevan
+  for (const e of calAll) for (const u of e.f || []) { if (!uses.has(u)) uses.set(u, []); uses.get(u).push(e); }
   const people = new Map((existsSync(path.join(publicDir, 'data', 'companeros.json')) ? JSON.parse(await readFile(path.join(publicDir, 'data', 'companeros.json'), 'utf8')) : []).map((c) => [c.id, c]));
   PEOPLE = people;
   BLOGS = JSON.parse(await readFile(path.join(publicDir, 'data', 'blogs.json'), 'utf8').catch(() => '{}'));
   const crewOf = (x) => (x.companions || []).map((id) => people.get(id)).filter(Boolean);
   // Un elemento por día: compañeros («p»), los que no salen con nombre («po») y álbumes («f») de sus filas.
   const descentsOf = (x) => {
-    const byDay = new Map(), cm = [];
-    for (const e of new Set([...(byKey.get(descentKey(x.river, x.section)) || []), ...(byId.get(x.id) || [])])) {
+    const byDay = new Map(), cm = [], mine = new Set([...(byKey.get(descentKey(x.river, x.section)) || []), ...(byId.get(x.id) || [])]);
+    for (const e of mine) {
       if (e.cm) cm.push(e.d);
       if (e.cm) continue; // los de la comunidad los pinta js/descensos.js con todos sus datos
       const o = byDay.get(e.d) || { d: e.d, ids: new Set(), others: 0, albums: new Set(), info: [] };
@@ -997,6 +1023,7 @@ export async function buildSectionPages(sections, { publicDir, site, writeIfChan
       if (!rows[0].others) rows[0].others = x.companionsOthers || 0;
     }
     rows.cm = cm;
+    rows.photoDays = photoDays(x, mine, uses);
     return rows;
   };
   PLACES = new Set([...placeGroups(sections), ...importedPlaces(sections, imported)].map((g) => g.path));

@@ -13,6 +13,7 @@ import { riverProfile, gradeBucket } from './profile-clean.js?v=2';
 import { perfilWait, tiempoWait } from './silueta.js?v=1';
 import { hit } from './hit.js?v=2';
 import { mountTramoPhotos } from './tramo-fotos.js?v=2';
+import { mountTramoDays } from './tramo-dias.js';
 import { mountFlow, mountFlowStatus } from './flow-live.js?v=23';
 
 const data = JSON.parse(document.getElementById('tramo-data')?.textContent || '{}');
@@ -738,6 +739,7 @@ if (head) {
 mountDescents(data);
 // Fotos subidas por los socios.
 mountTramoPhotos(data);
+mountTramoDays(data);
 
 // Caudal en tiempo real (backlog 72).
 if (data.flow) mountFlow(document.querySelector('[data-flow-live]'), data);
