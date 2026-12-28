@@ -793,8 +793,8 @@ export async function wrappedPage(publicDir, site) {
 export async function elRioPage(publicDir, site) {
   return shellPage(await template(publicDir, 'el-rio'), site, {
     path: 'el-rio', title: 'El Río', desc: 'Las últimas salidas al río de Packrafting.cat, con fotos, caudales de hoy, recuerdos y retos.',
-    h1: 'El Río', lead: 'Las salidas de todos, una detrás de otra.', body: `<div id="el-rio">${wrappedWait()}</div>`, script: '/js/el-rio.js?v=6',
-  }).replace('</head>', '  <link rel="stylesheet" href="/css/el-rio.css?v=6">\n</head>');
+    h1: 'El Río', lead: 'Las salidas de todos, una detrás de otra.', body: `<div id="el-rio">${wrappedWait()}</div>`, script: '/js/el-rio.js?v=7',
+  }).replace('</head>', '  <link rel="stylesheet" href="/css/el-rio.css?v=7">\n</head>');
 }
 
 /** /compartir/: de una salida, una historia, un reel, un post o un mensaje de WhatsApp (js/compartir.js). En pruebas: no se indexa. */

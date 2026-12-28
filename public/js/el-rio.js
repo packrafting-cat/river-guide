@@ -97,17 +97,18 @@ function slides(photos, o, tramo) {
   const alt = `${listOf(o.rivers)}, ${day(o.d)}`;
   return `<div class="er-roll" tabindex="0" role="group" aria-label="Fotos de la salida">${photos.map((u) => `<div>${img(u, alt)}</div>`).join('')}</div>${photos.length > 1 ? `<span class="er-n" data-n>1/${photos.length}</span><button type="button" class="er-ar prev" data-go="-1" aria-label="Foto anterior">‹</button><button type="button" class="er-ar next" data-go="1" aria-label="Foto siguiente">›</button>` : ''}${tramo ? '<span class="er-tramo">Foto del tramo</span>' : ''}<div class="er-more">${o.albums.length || photos.length > 1 ? `<button type="button" data-all="${esc(o.id)}">${ICON.todas}Ver todas</button>` : ''}<button type="button" data-mine="${esc(o.id)}">＋ Faltan mis fotos</button></div>`;
 }
+const byPhoto = (crew) => [...crew].sort((a, b) => !!b.avatar - !!a.avatar);
 /** «Con Ana, Leo y 3 más»: cuatro nombres; el resto, al tocar. Cuántos van en total ya lo dice la cifra de arriba. */
 function team(crew, others) {
   const link = (p) => `<a href="/companeros/${q(p.id)}/">${esc(p.name)}</a>`, top = crew.slice(0, 4), rest = crew.slice(4), out = others ? ` y ${others} más` : '';
   if (!top.length) return '';
   // Con más de tres, las caras de todos: arriba solo caben tres. Primero quien tiene foto; cada una lleva a su ficha.
-  const all = crew.length > 3 ? `<div class="er-team">${[...crew].sort((a, b) => !!b.avatar - !!a.avatar).map((p) => `<a href="/companeros/${q(p.id)}/" title="${esc(p.name)}" aria-label="${esc(p.name)}">${face(p)}</a>`).join('')}</div>` : '';
+  const all = crew.length > 3 ? `<div class="er-team">${byPhoto(crew).map((p) => `<a href="/companeros/${q(p.id)}/" title="${esc(p.name)}" aria-label="${esc(p.name)}">${face(p)}</a>`).join('')}</div>` : '';
   return `${all}<p class="er-crew">${crew.length > 1 || others ? 'Con ' : ''}${rest.length ? `${top.map(link).join(', ')} <button type="button" data-crew>y ${rest.length + others} más</button><span hidden>, ${rest.map(link).join(', ')}${out}</span>` : `${others ? top.map(link).join(', ') : top.length > 1 ? `${top.slice(0, -1).map(link).join(', ')} y ${link(top.at(-1))}` : link(top[0])}${out}`}</p>`;
 }
 function outing(o) {
   const crew = o.who.map((id) => names.get(id)), first = o.sections[0];
-  return `<article class="er-post" data-post="${esc(o.id)}">${relays.get(o.id)?.length ? `<p class="er-relay">${ICON.contra} ${esc(listOf([...new Set(relays.get(o.id).map((x) => names.get(x.who)?.name).filter(Boolean))].slice(0, 3)))} la relanza</p>` : ''}<header><div class="er-faces">${[...crew].sort((a, b) => !!b.avatar - !!a.avatar).slice(0, 3).map((p) => face(p)).join('')}${crew.length > 3 ? `<span class="er-face more" aria-hidden="true">+${crew.length - 3}</span>` : ''}</div><div><h2>${esc(listOf(o.rivers))}</h2><p>${place(o)} · <time datetime="${o.d}" title="${day(o.d)}">${shortDay(o.d, TODAY)}</time></p></div></header>
+  return `<article class="er-post" data-post="${esc(o.id)}">${relays.get(o.id)?.length ? `<p class="er-relay">${ICON.contra} ${esc(listOf([...new Set(relays.get(o.id).map((x) => names.get(x.who)?.name).filter(Boolean))].slice(0, 3)))} la relanza</p>` : ''}<header>${crew.length > 3 ? `<button type="button" class="er-faces" data-all-crew aria-expanded="false" aria-label="Ver a los ${crew.length} que iban">` : '<div class="er-faces">'}${byPhoto(crew).slice(0, 3).map((p) => face(p)).join('')}${crew.length > 3 ? `<span class="er-face more" aria-hidden="true">+${crew.length - 3}</span></button>` : '</div>'}<div><h2>${esc(listOf(o.rivers))}</h2><p>${place(o)} · <time datetime="${o.d}" title="${day(o.d)}">${shortDay(o.d, TODAY)}</time></p></div></header>${crew.length > 3 ? `<div class="er-everyone" hidden>${byPhoto(crew).map((p) => `<a href="/companeros/${q(p.id)}/">${face(p)}<span>${esc(p.name)}</span></a>`).join('')}${o.others ? `<p>y ${o.others} más sin ficha</p>` : ''}</div>` : ''}
     <div class="er-photos" data-photos>${o.albums.length ? '<div class="er-roll wait"></div>' : slides(o.photos, o, true)}</div>${react(o)}
     <div class="er-body"><dl class="er-facts">${o.km ? `<div><dd>${(Math.round(o.km * 10) / 10).toLocaleString('es-ES')}</dd><dt>km</dt></div>` : ''}${o.grade ? `<div><dd>${esc(shortGrade(o.grade))}</dd><dt>grado</dt></div>` : ''}<div><dd>${crew.length + o.others || 1}</dd><dt>en el agua</dt></div></dl>
     <div class="er-flow" data-flow hidden></div>
@@ -192,6 +193,7 @@ box.addEventListener('click', async (e) => {
   if (b.dataset.mine) wasThere(b, 'fotos');
   if (b.dataset.all) gallery(b);
   if (b.dataset.save) { toggleGo(b.dataset.save); const on = wishlist().has(b.dataset.save); box.querySelectorAll('[data-save]').forEach((x) => { if (x.dataset.save === b.dataset.save) { x.setAttribute('aria-pressed', String(on)); x.innerHTML = SAVE(on); } }); }
+  if ('allCrew' in b.dataset) { const el = b.closest('.er-post').querySelector('.er-everyone'), on = el.hidden; el.hidden = !on; b.setAttribute('aria-expanded', String(on)); b.querySelector('.more').textContent = on ? '✕' : `+${el.querySelectorAll('a').length - 3}`; }
   if ('crew' in b.dataset) { b.nextElementSibling.hidden = false; b.nextElementSibling.querySelector('a').focus(); b.previousSibling.data = ''; b.remove(); }
   if (b.dataset.opt) {
     const g = b.closest('[data-quiz]'), x = list.find((c) => c.id === g.dataset.quiz), ok = b.dataset.opt === x.answer, res = g.parentElement.querySelector('[data-res]'), log = [...store.get(), ok]; store.set(log);
