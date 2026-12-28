@@ -38,6 +38,9 @@ async function ensure(db) {
 
 export async function onRequest({ request, env, params, waitUntil }) {
   const db = env.DB;
+  // Las ramas de prueba no tienen base de datos: las fotos de perfil, que ya son públicas, se leen de la guía publicada.
+  const part = (params.path || [])[0], home = 'kayak-whitewater-river-guide.packrafting.cat';
+  if (!db && request.method === 'GET' && ['public-photos', 'avatar'].includes(part) && new URL(request.url).hostname !== home) { const r = await fetch(`https://${home}/api/companions/${params.path.map(encodeURIComponent).join('/')}`); return new Response(r.body, { status: r.status, headers: { 'content-type': r.headers.get('content-type') || 'application/json', 'x-content-type-options': 'nosniff', 'cache-control': 'public, max-age=300' } }); }
   if (!db) return json({ error: 'falta la base de datos D1 (binding DB)' }, 500);
   const key = (params.path || [])[0] || '';
   if (!['data', 'decisions', 'photos', 'public-photos', 'public-lists', 'avatar', 'source', 'publicar', 'albumes', 'albumes-hoja', 'albumes-log', 'sin-fotos'].includes(key)) return json({ error: 'no encontrado' }, 404);

@@ -1,5 +1,5 @@
 // Bandeja de revisión: todo lo pendiente en una lista, por importancia. Usa las mismas API que /admin/comunidad/ y /admin/propuestas/.
-import { reviewQueue, pendingSplit, LEVELS, REASONS, TARGET_DAYS } from '/js/review-checks.js?v=3';
+import { reviewQueue, pendingSplit, LEVELS, REASONS, TARGET_DAYS } from '/js/review-checks.js?v=4';
 import { shown } from '/js/origen-campos.js?v=2';
 import { HAZARD } from '/js/hazards.js?v=1';
 import { LABELS } from '/js/ficha-editable.js?v=16';
@@ -33,7 +33,8 @@ function summary(it) {
   const feel = { low: 'poca agua', ok: 'en su punto', high: 'mucha agua' }[e.feel];
   return [
     `<b>${esc(day(x.day.length === 10 ? x.day : '') || x.day || 'Sin fecha')}</b>${e.time ? ` · ${esc(e.time)}` : ''}`,
-    x.companions?.length ? `Con ${esc(x.companions.join(', '))}` : '',
+    e.estuve ? `<b>Yo también estuve</b>, ${{ cuenta: 'con su cuenta', lista: 'elegido en la lista, sin cuenta', nombre: 'sin cuenta ni ficha' }[e.estuve.how] || ''}. <a href="/remanso/?salida=${encodeURIComponent(e.estuve.post)}" target="_blank" rel="noopener">Ver la salida ↗</a>` : '',
+    x.companions?.length ? `${e.estuve ? 'Se suma' : 'Con'} ${esc(x.companions.join(', '))}` : '',
     e.flow ? `Caudal: ${esc(String(e.flow.v).replace('.', ','))} ${unit(e.flow)}${e.flow.check && !e.flow.check.ok ? ` (ese día el medidor marcó entre ${esc(e.flow.check.min)} y ${esc(e.flow.check.max)})` : ''}` : '',
     feel ? `Sensación: ${feel}` : '',
     e.portage ? `Porteos: ${e.portage === 'no' ? 'no hubo' : esc(e.portages || 'sí')}` : '',

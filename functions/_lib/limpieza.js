@@ -5,12 +5,13 @@
 import { ensureActivity } from './activity.js';
 import { tidyMeets } from './quedadas.js';
 import { tidyNews } from './companeros-avisos.js';
+import { tidyAltas } from './estuve.js';
 
 const HOUR = 3600e3, EVERY = 6 * HOUR;
 /** Se borra medio día antes de la semana prometida, para que el rato entre limpiezas no la pase. */
 const IP_AGE = 6.5 * 24 * HOUR;
 /** Tablas con la huella de la IP en «ip» y la fecha de envío en «created». */
-export const IP_TABLES = ['ratings', 'votes', 'corrections', 'companion_proposals', 'descents', 'cover_proposals', 'hazards', 'comments', 'fotos'];
+export const IP_TABLES = ['ratings', 'votes', 'corrections', 'companion_proposals', 'descents', 'cover_proposals', 'hazards', 'comments', 'fotos', 'rio_paladas'];
 
 /** → true si ha tocado limpiar. Un fallo en una tabla no deja las demás sin limpiar. */
 export async function sweep(db, now = Date.now()) {
@@ -30,5 +31,6 @@ export async function sweep(db, now = Date.now()) {
   for (const t of ['act_views', 'act_days']) await run(t, `DELETE FROM ${t} WHERE uid NOT IN (SELECT uid FROM act_people WHERE off = 0)`);
   await tidyMeets(db).catch((e) => console.error('limpieza quedadas:', e?.message));
   await tidyNews(db, now).catch((e) => console.error('limpieza avisos a compañeros:', e?.message));
+  await tidyAltas(db, now).catch((e) => console.error('limpieza altas a medias:', e?.message));
   return true;
 }

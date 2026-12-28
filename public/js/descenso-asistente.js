@@ -8,7 +8,7 @@ import { mountDescentForm, sendDescent, esc } from './descenso-form.js?v=3';
 import { descensoWait } from './silueta.js?v=1';
 import { cid } from './comunidad.js?v=7';
 import { creditHtml, mountCredit, readCredit } from './credits.js?v=2';
-import { mountCommunityNotices } from './community-notices.js?v=1';
+import { mountCommunityNotices } from './community-notices.js?v=2';
 
 /** sid y day: tramo y día ya elegidos (enlace desde otra página). onNew(río): dar de alta un tramo que no está. */
 export async function descentScreen(root, { sid = '', day = '', onExit, onNew }) {

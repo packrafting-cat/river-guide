@@ -216,7 +216,7 @@ export function mountDescentForm(root, { sid = null, value = {}, optional = fals
   const caja = $('[data-fotos]');
   let subida = null;
   if (!document.querySelector('link[data-fotos-css]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/css/fotos.css?v=6'; l.dataset.fotosCss = ''; document.head.append(l); }
-  import('./fotos.js?v=8').then((m) => { subida = m.montarSubida(caja, { enForm: true }); }).catch(() => { caja.innerHTML = '<p>Ahora no se pueden subir fotos.</p>'; });
+  import('./fotos.js?v=10').then((m) => { subida = m.montarSubida(caja, { enForm: true }); }).catch(() => { caja.innerHTML = '<p>Ahora no se pueden subir fotos.</p>'; });
 
   return {
     /** Sube las fotos elegidas. ctx: a qué van · donde: el hueco de la pantalla de «¡Gracias!», donde se ve cómo va · firma: el nombre con el que salen, o '' si no quiere salir. */

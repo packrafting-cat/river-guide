@@ -43,10 +43,11 @@ const fecha = async (f) => fechaExif(new Uint8Array(await f.slice(0, 256e3).arra
 
 /** Botón «Añadir fotos», miniaturas con su estado y «Subir». Móvil: abre la galería del teléfono, con selección múltiple. Ordenador: también arrastrando. */
 /** nota: qué pasa con las fotos, si no es lo de siempre · vale(ancho, alto): si no, la foto se quita y sale el texto «noVale» · max: cuántas caben, un número o una función · alCambiar(cuántas hay) · alAcabar([{ id, w, h, t }]).
+ * firma: el nombre con el que salen, si quien sube no tiene cuenta pero ya ha dicho cómo se llama.
  * enForm: dentro de otro formulario. No tiene botón propio: las fotos se eligen y se mandan con enviar(ctx), cuando lo demás ya ha llegado. */
-export function montarSubida(el, { ctx, enForm = false, nota: texto = '', vale = null, noVale = '', max = Infinity, alCambiar = () => {}, alAcabar = () => {} }) {
+export function montarSubida(el, { ctx, enForm = false, nota: texto = '', vale = null, noVale = '', max = Infinity, firma: conNombre = null, alCambiar = () => {}, alAcabar = () => {} }) {
   const tope = () => (typeof max === 'function' ? max() : max);
-  let espera = enForm, firma = null, list = [], n = 0, busy = false, info = null, lock = null, abierto = false;
+  let espera = enForm, firma = conNombre, list = [], n = 0, busy = false, info = null, lock = null, abierto = false;
   el.classList.add('fsub');
   el.innerHTML = `<div class="fsub-top"><label class="btn fsub-add">Añadir fotos<input type="file" accept="${TIPOS.join(',')}" multiple></label><p class="fsub-note"><span data-note></span> <span data-en hidden><span data-cta></span> <button type="button" class="btn-link" data-fuera>Desconectar</button></span></p></div>
     <ul class="fsub-list" hidden></ul>

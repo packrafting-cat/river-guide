@@ -38,6 +38,10 @@ test('administrador: no publicados por defecto, filtros combinados y variantes',
  assert.equal(filterCompanions(p,{publication:'published'})[0].id,'a');
  assert.equal(filterCompanions(p,{avatar:'missing',data:'incomplete',notes:true,query:'berti'})[0].id,'b');
  assert.equal(filterCompanions(p,{socio:'yes'})[0].id,'c');
+ // Buscar «max» con el filtro inicial («No publicados»): sale Max, que está publicado, y antes que Maxim.
+ const m=[{id:'maxim',name:'Maxim',publish:false},{id:'el-holandes-errante',name:'Max',publish:true}];
+ assert.deepEqual(filterCompanions(m,{query:'Max'}).map(x=>x.name),['Max','Maxim']);
+ assert.deepEqual(filterCompanions(m).map(x=>x.name),['Maxim']);
  assert.equal(filterCompanions(p,{notes:true,decisions:{b:{reviewed:true}}}).length,0);
 });
 test('generador: canónica, robots existentes, perfiles retirados y directorios ajenos',async()=>{
