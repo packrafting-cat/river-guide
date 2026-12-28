@@ -4,12 +4,12 @@
  *  - public/t/<id>/index.html : una página por tramo con etiquetas Open Graph / Twitter, para
  *    que WhatsApp, Facebook, Telegram, X… muestren una tarjeta con título, descripción e imagen.
  *    Los robots de las redes no ejecutan JavaScript: leen las etiquetas. Las personas son
- *    redirigidas al instante al mapa con el tramo abierto (/?t=<id>).
+ *    llevadas al mapa con el tramo abierto (/?t=<id>) en cuanto se pinta el nombre del tramo.
  *  - public/feed.xml : feed Atom con los últimos tramos añadidos (fecha de primera aparición en
  *    data-cache/seen.json). Sirve para lectores RSS y como base para avisos de rutas nuevas.
  */
 import { readFile, writeFile, mkdir, readdir, rm } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { buildIndexPages } from './index-pages.mjs';
@@ -28,12 +28,22 @@ export function summary(s, tx = (x) => x) {
   return text.length > 220 ? text.slice(0, 217).replace(/\s+\S*$/, '') + '…' : text;
 }
 
-function sharePage(s, site) {
+/*
+ * Lo que se ve entre la pantalla de arranque de la app (logo sobre #0b2230, la pone Android y dura hasta el primer pintado)
+ * y el mapa. Va todo dentro de la página, sin pedir nada más, y con el mismo fondo, para que el arranque acabe cuanto antes.
+ */
+const OPENING_STYLE = '<style>html{background:#0b2230;color:#fff;font-family:system-ui,sans-serif;text-align:center}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center}main{padding:24px;max-width:480px}svg{width:88px;height:88px}h1{margin:20px 0 4px;font-size:30px;line-height:1.15}p{margin:6px 0;font-size:16px;color:#b9d0da}.s{font-size:20px;color:#fff}i{display:block;width:120px;height:3px;margin:26px auto 22px;border-radius:3px;background:linear-gradient(90deg,#1d4354 35%,#5fd0c5 50%,#1d4354 65%) 0/300% 100%;animation:m 1.2s linear infinite}@keyframes m{from{background-position:100% 0}to{background-position:0 0}}@media (prefers-reduced-motion:reduce){i{animation:none}}a{color:#b9d0da;font-size:14px}</style>';
+const OPENING_LOGO = readFileSync(new URL('../public/img/favicon.svg', import.meta.url), 'utf8').trim().replace('<svg ', '<svg aria-hidden="true" ');
+/** Se va al mapa después de pintar (el segundo cuadro). Si la pestaña está oculta no hay cuadros: ahí decide el reloj. */
+const openingScript = (target) => `(function(){var f=0,g=function(){if(!f){f=1;location.replace(${JSON.stringify(target)})}};requestAnimationFrame(function(){requestAnimationFrame(g)});setTimeout(g,250)})()`;
+
+export function sharePage(s, site) {
   const title = `${s.river} · ${s.section}`;
   const url = `${site}/t/${s.id}/`;
   const img = s.image ? s.image.replace(/=w\d+-h\d+(-p)?-no-gm$/, '=w1200-h630-p-no-gm') : `${site}/img/og-default.jpg`;
   const desc = summary(s) || 'Tramo de río para packraft y kayak en The River Guide by Packrafting.cat';
   const target = `/?t=${encodeURIComponent(s.id)}`;
+  const facts = [s.grade && `Grado ${s.grade}`, s.km && `${fmtKm(s.km)} km`, s.region || s.country].filter(Boolean).join(' · ');
   return `<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -56,13 +66,17 @@ function sharePage(s, site) {
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${esc(img)}">
-<script>location.replace(${JSON.stringify(target)});</script>
-<style>body{font-family:system-ui,sans-serif;max-width:560px;margin:60px auto;padding:0 20px;color:#0f1f2a}a{color:#0d6f6a}</style>
+${OPENING_STYLE}
 </head>
 <body>
-<h1>${esc(title)}</h1>
-<p>${esc(desc)}</p>
-<p><a href="${esc(target)}">Abrir el tramo en el mapa de The River Guide</a></p>
+<main>
+${OPENING_LOGO}
+<h1>${esc(s.river)}</h1>
+<p class="s">${esc(s.section)}</p>
+${facts ? `<p>${esc(facts)}</p>\n` : ''}<i></i>
+<a href="${esc(target)}">Abrir el tramo en el mapa</a>
+</main>
+<script>${openingScript(target)}</script>
 </body>
 </html>
 `;

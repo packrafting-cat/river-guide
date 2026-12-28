@@ -1,5 +1,5 @@
 // Bandeja de revisión: todo lo pendiente en una lista, por importancia. Usa las mismas API que /admin/comunidad/ y /admin/propuestas/.
-import { reviewQueue, LEVELS, REASONS, TARGET_DAYS } from '/js/review-checks.js?v=2';
+import { reviewQueue, pendingSplit, LEVELS, REASONS, TARGET_DAYS } from '/js/review-checks.js?v=3';
 import { shown } from '/js/origen-campos.js?v=2';
 import { HAZARD } from '/js/hazards.js?v=1';
 import { LABELS } from '/js/ficha-editable.js?v=16';
@@ -135,7 +135,7 @@ $('#bulk button').addEventListener('click', async (e) => {
 
 async function load() {
   fixed ||= Promise.all(['index', 'calendar'].map((f) => fetch(`/data/${f}.json`).then((r) => r.json())));
-  const [data, com, pro, pat] = await Promise.all([fixed.catch(() => { fixed = null; return null; }), api('community/admin').catch(() => null), api('propuestas').catch(() => null), api('patos/admin').catch(() => null)]);
+  const [data, com, pro, pat, pen] = await Promise.all([fixed.catch(() => { fixed = null; return null; }), api('community/admin').catch(() => null), api('propuestas').catch(() => null), api('patos/admin').catch(() => null), api('pendiente').catch(() => null)]);
   if (!com?.ok) { $('#sum').textContent = 'No se han podido cargar las aportaciones. Inténtalo más tarde.'; return; }
   if (!data) { $('#sum').textContent = 'No se ha podido cargar la guía, y sin ella no se puede comprobar nada. Recarga la página.'; return; }
   const c = await com.json(), p = pro?.ok ? (await pro.json()).proposals || [] : [];
@@ -144,7 +144,16 @@ async function load() {
   items = reviewQueue({ community: c, proposals: p, outings: pat?.ok ? (await pat.json()).outings : [], index, calendar });
   accepted = c.correctionsAccepted || [];
   const late = items.filter((x) => x.days > TARGET_DAYS).length, clean = items.filter((x) => x.clean).length;
-  $('#sum').innerHTML = items.length ? `<b>${items.length}</b> por revisar${late ? ` · <span class="late">${late} con más de ${TARGET_DAYS} días</span>` : ''}${pro?.ok ? '' : ' · no se han podido cargar las rutas propuestas'}` : accepted.length ? 'No hay nada nuevo por revisar.' : 'No hay nada por revisar.';
+  const { here, waiting, elsewhere } = pendingSplit(items, pen?.ok ? (await pen.json()).items : []);
+  $('#sum').innerHTML = [
+    here ? `<b>${here}</b> por revisar aquí` : elsewhere.length || accepted.length || waiting ? 'Aquí no hay nada nuevo por revisar' : 'No hay nada por revisar.',
+    late ? `<span class="late">${late} con más de ${TARGET_DAYS} días</span>` : '',
+    waiting ? `${waiting} ${waiting === 1 ? 'salida' : 'salidas'} sin confirmar todavía` : '',
+    accepted.length ? `<a href="#accepted">${accepted.length} ${accepted.length === 1 ? 'corrección aceptada' : 'correcciones aceptadas'} sin aplicar</a>` : '',
+    ...elsewhere.map((w) => `<a href="${esc(w.url)}">${w.n} ${esc(w.text)} en ${esc(w.place)}</a>`),
+    pro?.ok ? '' : 'no se han podido cargar las rutas propuestas',
+    pen?.ok ? '' : 'no se ha podido comprobar si queda algo en otras páginas',
+  ].filter(Boolean).join(' · ');
   $('#bulk').hidden = !clean;
   $('#bulk p').textContent = clean === 1 ? '1 aportación ha pasado todas las comprobaciones.' : `${clean} aportaciones han pasado todas las comprobaciones.`;
   $('#list').innerHTML = LEVELS.map((t, l) => {
@@ -153,8 +162,6 @@ async function load() {
   }).join('');
   $('#accepted').hidden = !accepted.length;
   $('#accepted').innerHTML = accepted.length ? `<h2>Aceptadas, falta aplicar (${accepted.length})</h2>${accepted.map((x) => { const s = names.get(x.sid); return `<article class="item"><a class="where" href="/?t=${encodeURIComponent(x.sid)}" target="_blank" rel="noopener">${esc(s ? `${s.r} · ${s.s}` : x.sid)}</a><p class="meta">Corrección ${STATE[x.status]} · ${esc(day(x.date))}${x.email ? ` · <a href="mailto:${esc(x.email)}">${esc(x.email)}</a>` : ''}</p><p class="text">${esc(x.text)}</p>${correctionActs(x)}</article>`; }).join('')}` : '';
-  const photos = (c.coverProposals || []).length, people = (c.companionProposals || []).length;
-  $('#other').innerHTML = photos + people ? `Aparte, en <a href="/admin/comunidad/">Comunidad</a> hay ${[photos ? `${photos} ${photos === 1 ? 'foto' : 'fotos'}` : '', people ? `${people} ${people === 1 ? 'propuesta' : 'propuestas'} de compañeros` : ''].filter(Boolean).join(' y ')} por revisar.` : '';
   const auto = c.auto || [];
   $('#auto').hidden = !auto.length;
   $('#auto summary').textContent = `Publicado sin revisar (${auto.length})`;
