@@ -33,7 +33,7 @@
 /* Tarjetas intercaladas: fondo suave y un solo color de acento, para que manden las fotos. El juego, la parada y el Wrapped sí son oscuros: ahí se para uno. */
 .er-card{--on:#fff;margin:0 0 24px;border-radius:16px;overflow:hidden;background:var(--c);color:var(--t);--t:#10222b}
 .er-pic{position:relative}.er-pic img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.er-wait:empty{aspect-ratio:16/9;background:#17435a}.er-in{padding:16px}
-.er-tag{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--a)}.er-card h2{margin:0 0 8px;font:850 20px/1.2 "RG Archivo",system-ui,sans-serif;text-wrap:balance}.er-card p:not(.er-tag){margin:0 0 12px}
+.er-tag{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--a)}.er-card h2{margin:0 0 8px;font:850 20px/1.2 "RG Archivo",system-ui,sans-serif;text-wrap:balance}.er-card :where(p:not(.er-tag)){margin:0 0 12px}
 .er-card .er-big{font:850 28px/1.1 "RG Archivo",system-ui,sans-serif;color:var(--a);margin-bottom:8px}.er-big small{font-size:17px}
 .er-card .er-small,.er-card .er-facts dt{font-size:13px;color:color-mix(in srgb,var(--t) 74%,var(--c))}.er-card .er-facts{margin:0 0 12px}.er-card a:not(.btn){color:inherit}.er-card .btn.primary{min-height:44px;display:inline-flex;align-items:center;background:var(--a);border-color:var(--a);color:var(--on)}.er-card .btn+.er-small{margin:12px 0 0}
 .er-who{display:flex;align-items:center;gap:12px;margin-bottom:12px}.er-who h2{margin:0}.er-who .er-face+.er-face{margin-left:-28px}
