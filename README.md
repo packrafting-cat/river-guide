@@ -303,7 +303,7 @@ De una salida con fotos (o de otra escrita a mano, con las del móvil) sale una 
 
 ### Remanso (`/remanso/`)
 
-Se llega desde el menú principal (entre 1641 y 1880 px, o 2080 en el mapa, no cabe y queda en el menú de la cuenta) y desde la tarjeta de `/guia/` (`remanso-portada.js`), que enseña la última salida y va directa a ella. Sigue con `noindex` y solo en castellano.
+Se llega desde el menú principal (entre 1641 y 1880 px, o 2080 en el mapa, no cabe y queda en el menú de la cuenta) y desde la tarjeta de `/guia/` (`remanso-portada.js`), que enseña la última salida y va directa a ella. Sigue con `noindex`. Remanso y `/compartir/` están en los seis idiomas: `i18n/remanso.mjs`, con `T()` de `public/js/idioma.js` para las frases con huecos, los canvas y el texto que se copia. Lo que llega al equipo (avisos, respuestas) sigue en castellano.
 
 Las salidas con fotos propias, de la última a la primera: un post por día y país (`el-rio.js`; cuentas en `el-rio-modelo.js`). Del álbum solo salen fotos de ese día, diez como mucho, y se piden al acercarse. Cada tres salidas va una tarjeta: caudal, aportar, recuerdo de esta semana, juego «¿Qué río es?», socio, evento, Wrapped, blog o medalla. El caudal usa el criterio de «Dónde remar hoy» (`condition`), solo hasta grado III. Las gotas anunciadas (`DROPS`) tienen que coincidir con `/gotas/`: lo vigila `scripts/el-rio.test.mjs`. El juego no da gotas y sus aciertos se guardan en el navegador (`rg-juego-rio`). Sin comentarios ni «me gusta».
 
