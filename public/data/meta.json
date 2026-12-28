@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-28T20:39:34.740Z",
-  "sourceModified": "2026-12-28T20:42:04.665Z",
+  "generatedAt": "2026-12-28T20:48:25.063Z",
+  "sourceModified": "2026-12-28T20:43:40.499Z",
   "picksHash": "108838bbc15e",
-  "version": "fec6ff908e0be955",
+  "version": "33e29b99fea1736f",
   "counts": {
-    "sections": 756,
-    "rivers": 299,
+    "sections": 757,
+    "rivers": 300,
     "countries": 32,
-    "km": 8895
+    "km": 8901
   },
   "hashes": {
     "sella-descenso-internacional-del-sella": "b805c6f4bec2b292",
@@ -765,6 +765,7 @@
     "ason-casas-de-ason-arredondo": "7436ab65032f5ef4",
     "ason-vegacorredor-gibaja": "6193e2ae98c9d1be",
     "deva-desfiladero-de-la-hermida": "7634bede9ac23b89",
-    "cua-cariseda-barcena-de-la-abadia": "451b136399f70876"
+    "cua-cariseda-barcena-de-la-abadia": "451b136399f70876",
+    "oitaven-t3-clasico-presa-de-eiras-aranza": "a583165ace025d96"
   }
 }

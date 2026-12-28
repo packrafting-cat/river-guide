@@ -3196,6 +3196,34 @@
     ]
   },
   {
+    "id": "oitaven-t3-clasico-presa-de-eiras-aranza",
+    "river": "Oitavén",
+    "section": "T3 Clásico: presa de Eiras – Aranza",
+    "grade": "IV-V (5+)",
+    "url": "/rios/oitaven/t3-clasico-presa-de-eiras-aranza/",
+    "stations": [
+      "augas-galicia:140165"
+    ],
+    "ranges": [
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 4,
+        "gmin": 12,
+        "gmax": 14,
+        "max": 16
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 4,
+        "gmin": 8,
+        "gmax": 15,
+        "max": 18
+      }
+    ]
+  },
+  {
     "id": "orb-t1-colombieres-tarassac",
     "river": "Orb",
     "section": "T1 - Colombières-Tarassac",

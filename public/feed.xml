@@ -5,8 +5,15 @@
   <link href="https://kayak-whitewater-river-guide.packrafting.cat/feed.xml" rel="self"/>
   <link href="https://kayak-whitewater-river-guide.packrafting.cat/"/>
   <id>https://kayak-whitewater-river-guide.packrafting.cat/</id>
-  <updated>2026-12-27T00:46:57.401Z</updated>
+  <updated>2026-12-28T20:48:28.294Z</updated>
   <author><name>Packrafting.cat</name><uri>https://packrafting.cat</uri></author>
+  <entry>
+    <title>Oitavén · T3 Clásico: presa de Eiras – Aranza</title>
+    <link href="https://kayak-whitewater-river-guide.packrafting.cat/t/oitaven-t3-clasico-presa-de-eiras-aranza/"/>
+    <id>https://kayak-whitewater-river-guide.packrafting.cat/t/oitaven-t3-clasico-presa-de-eiras-aranza/</id>
+    <updated>2026-12-28T20:48:28.294Z</updated>
+    <summary>Grado IV-V (5+) · 5,9 km · Galicia, España. Casi 6 km de clase IV-V por debajo de la presa de Eiras, con unos 170 m de desnivel. Tras el cañón inicial, los rápidos se pueden reconocer y portear, y el río se va…</summary>
+  </entry>
   <entry>
     <title>Cúa · Cariseda – Bárcena de la Abadía</title>
     <link href="https://kayak-whitewater-river-guide.packrafting.cat/t/cua-cariseda-barcena-de-la-abadia/"/>
@@ -349,12 +356,5 @@
     <id>https://kayak-whitewater-river-guide.packrafting.cat/t/escabas-s6-priego-rio-guadiela/</id>
     <updated>2026-12-24T09:29:17.342Z</updated>
     <summary>Grado III (4) · 11,9 km · Castilla-La Mancha, España. Último tramo del Escabas antes de entregar sus aguas al Guadiela: casi 12 km de grado III con saltos que rompen el ritmo, como el de 3 m de Los Batanes. El fondo…</summary>
-  </entry>
-  <entry>
-    <title>Guadiela · S2 · Santa Cristina – Alcantud</title>
-    <link href="https://kayak-whitewater-river-guide.packrafting.cat/t/guadiela-s2-santa-cristina-alcantud/"/>
-    <id>https://kayak-whitewater-river-guide.packrafting.cat/t/guadiela-s2-santa-cristina-alcantud/</id>
-    <updated>2026-12-24T09:29:17.342Z</updated>
-    <summary>Grado II (2+) · 9,1 km · Castilla-La Mancha, España. El Guadiela cruza un cañón a buen ritmo: 9 km de grado II con algún paso de 2+ y dos presas que obligan a portear. El fondo es de toba, así que mejor con agua de…</summary>
   </entry>
 </feed>

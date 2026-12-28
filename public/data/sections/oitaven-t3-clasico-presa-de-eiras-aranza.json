@@ -1,0 +1,119 @@
+{
+  "id": "oitaven-t3-clasico-presa-de-eiras-aranza",
+  "river": "Oitavén",
+  "section": "T3 Clásico: presa de Eiras – Aranza",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Pontevedra",
+  "basin": "Galicia-Costa",
+  "basinChain": "Verdugo › Oitavén",
+  "putIn": "Pie de la presa de Eiras (Fornelos de Montes)",
+  "takeOut": "Puente de Aranza (Soutomaior)",
+  "start": [
+    42.34664,
+    -8.48992
+  ],
+  "end": [
+    42.34086,
+    -8.54368
+  ],
+  "km": 5.9,
+  "duration": "Día entero",
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "anexo II, p. 416",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
+    }
+  ],
+  "grade": "IV-V (5+)",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "⛔ Solo para expertos. El caudal depende de la presa de Eiras y puede cambiar mucho en una hora: mira el medidor justo antes de embarcar. Nada más empezar hay un cañón corto de clase V sin salida ni porteo con unos 14 m³/s. Con poca agua hay que portear algunos rápidos.",
+  "description": "Casi 6 km de clase IV-V por debajo de la presa de Eiras, con unos 170 m de desnivel. Tras el cañón inicial, los rápidos se pueden reconocer y portear, y el río se va limpiando: roca madre, toboganes y un doble salto antes de aflojar hacia Aranza. De octubre a principios de mayo. Aún no lo hemos bajado; son datos de guía.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1263
+  },
+  "flow": {
+    "gauge": "Oitavén en Soutomaior, 1,5 km por debajo del desembarque",
+    "gaugeUrl": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=140165",
+    "min": "4",
+    "good": null,
+    "max": "16",
+    "units": null,
+    "ranges": [
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 4,
+        "gmin": 12,
+        "gmax": 14,
+        "max": 16
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 4,
+        "max": 18,
+        "gmin": 8,
+        "gmax": 15
+      }
+    ],
+    "station": {
+      "src": "augas-galicia",
+      "id": "140165",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "augas-galicia",
+        "id": "140165",
+        "api": true,
+        "name": "Augas de Galicia",
+        "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=140165",
+        "label": "Oitavén en Soutomaior, 1,5 km por debajo del desembarque"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "countries": null,
+  "track": {
+    "km": 5.84,
+    "matched": true
+  },
+  "page": "/rios/oitaven/t3-clasico-presa-de-eiras-aranza/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

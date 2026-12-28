@@ -263,6 +263,15 @@
   },
   {
     "src": "augas-galicia",
+    "id": "140165",
+    "name": "Oitavén en Soutomaior, 1,5 km por debajo del desembarque",
+    "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=140165",
+    "tramos": [
+      "oitaven-t3-clasico-presa-de-eiras-aranza"
+    ]
+  },
+  {
+    "src": "augas-galicia",
     "id": "30441",
     "name": "Sor-Baixo",
     "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30441",

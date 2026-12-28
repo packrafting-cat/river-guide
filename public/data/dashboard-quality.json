@@ -9828,6 +9828,19 @@
       "source": false,
       "gauge": true,
       "ranges": true
+    },
+    "oitaven-t3-clasico-presa-de-eiras-aranza": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": true,
+      "grade": true,
+      "source": true,
+      "gauge": true,
+      "ranges": true
     }
   }
 }
