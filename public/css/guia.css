@@ -327,3 +327,13 @@ a.cal-item:hover b { text-decoration: underline; }
 .wrapped-cta .btn.ghost { background: transparent; border-color: #b48bff; color: #fff; }
 .wrapped-cta img { display: block; width: min(100%, 420px); height: auto; margin: 0 auto; }
 @media (min-width: 800px) { .wrapped-cta { grid-template-columns: 1fr 400px; padding: 30px 40px; } }
+
+/* Tarjeta del Remanso (js/remanso-portada.js) */
+.rm-cta { display: grid; grid-template-columns: minmax(112px, 38%) 1fr; margin: 24px 0; min-height: 132px; border-radius: 14px; overflow: hidden; background: #fff; color: inherit; text-decoration: none; box-shadow: 0 1px 3px #0002; }
+.rm-cta-img { position: relative; background: linear-gradient(160deg, #0d4f6c, #0f7f7a); }
+.rm-cta-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rm-cta-t { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 16px; min-width: 0; overflow-wrap: anywhere; }
+.rm-cta-t b { font-size: 20px; line-height: 1.2; }
+.rm-cta-t small { margin-top: 4px; font-size: 14px; font-weight: 600; color: #0b6b72; }
+.rm-cta:hover small { text-decoration: underline; }
+@media (min-width: 721px) { .rm-cta { min-height: 200px; } .rm-cta-t { padding: 24px; } .rm-cta-t b { font-size: 24px; } }

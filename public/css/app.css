@@ -996,3 +996,6 @@ a.cm-btn { text-decoration: none; }
 /* Entre 1641 px y estos anchos no cabe en la cabecera (la del mapa lleva una opción más): está en el menú de la cuenta. */
 @media (min-width: 1641px) and (max-width: 1700px) { .mainnav .nav-qd { display: none; } }
 @media (min-width: 1641px) and (max-width: 1990px) { body:not(.page-guide) .mainnav .nav-qd { display: none; } }
+/* «Remanso»: lo mismo, con sus anchos. */
+@media (min-width: 1641px) and (max-width: 1880px) { .mainnav .nav-rm { display: none; } }
+@media (min-width: 1641px) and (max-width: 2080px) { body:not(.page-guide) .mainnav .nav-rm { display: none; } }
