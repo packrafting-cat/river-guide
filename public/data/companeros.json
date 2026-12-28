@@ -6,12 +6,12 @@
     "socio": true,
     "role": "socio",
     "owner": 1,
-    "descents": 424,
-    "days": 353,
+    "descents": 425,
+    "days": 354,
     "first": "2003-08-18",
-    "last": "2026-12-27",
+    "last": "2026-12-28",
     "rivers": 134,
-    "km": 5141,
+    "km": 5149,
     "countries": [
       "España",
       "Catalunya",
@@ -71,12 +71,12 @@
     "avatar": null,
     "socio": true,
     "role": "socio",
-    "descents": 66,
-    "days": 62,
+    "descents": 67,
+    "days": 63,
     "first": "2024-12-06",
-    "last": "2026-12-27",
+    "last": "2026-12-28",
     "rivers": 34,
-    "km": 756,
+    "km": 764,
     "countries": [
       "Francia",
       "España",
@@ -371,6 +371,25 @@
     ]
   },
   {
+    "id": "raquel-linares",
+    "name": "Raquel Linares",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 26,
+    "days": 21,
+    "first": "2026-07-02",
+    "last": "2026-12-28",
+    "rivers": 12,
+    "km": 308,
+    "countries": [
+      "España",
+      "Catalunya",
+      "India",
+      "Francia"
+    ]
+  },
+  {
     "id": "lluis-carbo",
     "name": "Lluís Carbó",
     "avatar": null,
@@ -386,25 +405,6 @@
       "España",
       "Catalunya",
       "Georgia"
-    ]
-  },
-  {
-    "id": "raquel-linares",
-    "name": "Raquel Linares",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "descents": 25,
-    "days": 20,
-    "first": "2026-07-02",
-    "last": "2026-12-27",
-    "rivers": 11,
-    "km": 300,
-    "countries": [
-      "España",
-      "Catalunya",
-      "India",
-      "Francia"
     ]
   },
   {
@@ -882,6 +882,23 @@
     ]
   },
   {
+    "id": "jose-mijares",
+    "name": "Jose Mijares",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 8,
+    "days": 8,
+    "first": "2025-10-08",
+    "last": "2026-12-28",
+    "rivers": 3,
+    "km": 218,
+    "countries": [
+      "Albania",
+      "España"
+    ]
+  },
+  {
     "id": "romeu",
     "name": "Romeu",
     "avatar": null,
@@ -898,23 +915,6 @@
       "Reino Unido",
       "Escocia",
       "Finlandia"
-    ]
-  },
-  {
-    "id": "jose-mijares",
-    "name": "Jose Mijares",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "descents": 7,
-    "days": 7,
-    "first": "2025-10-08",
-    "last": "2026-12-27",
-    "rivers": 2,
-    "km": 210,
-    "countries": [
-      "Albania",
-      "España"
     ]
   },
   {

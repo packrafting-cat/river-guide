@@ -1,10 +1,10 @@
 {
- "pages": 5067,
- "missing": 3574,
+ "pages": 5069,
+ "missing": 3575,
  "list": [
   {
    "t": "Menú",
-   "pages": 4307,
+   "pages": 4309,
    "langs": [
     "en",
     "ca",
@@ -771,6 +771,18 @@
    "example": "/companeros/lluis-carbo/"
   },
   {
+   "t": "Raquel Linares",
+   "pages": 19,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/raquel-linares/"
+  },
+  {
    "t": "Rivermap · Upper",
    "pages": 19,
    "langs": [
@@ -829,18 +841,6 @@
     "pl"
    ],
    "example": "/companeros/ramon/"
-  },
-  {
-   "t": "Raquel Linares",
-   "pages": 18,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/raquel-linares/"
   },
   {
    "t": "RiverMaps: Colorado River in the Grand Canyon (8.ª ed.)",
@@ -2667,6 +2667,18 @@
    "example": "/companeros/el-holandes-errante/"
   },
   {
+   "t": "Jose Mijares",
+   "pages": 9,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/jose-mijares/"
+  },
+  {
    "t": "Romeu",
    "pages": 9,
    "langs": [
@@ -3133,18 +3145,6 @@
     "pl"
    ],
    "example": "/companeros/jolly/"
-  },
-  {
-   "t": "Jose Mijares",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/jose-mijares/"
   },
   {
    "t": "Matau",
