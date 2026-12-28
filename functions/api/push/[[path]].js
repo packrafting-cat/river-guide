@@ -116,8 +116,8 @@ async function prefs(request, env, db) {
   const { endpoint, general, kinds } = await request.json();
   if (!endpoint || typeof general !== 'boolean' || !Array.isArray(kinds)) return json({ error: 'datos no válidos' }, 400);
   const r = await db.prepare('UPDATE subs SET general = ?, kinds = ? WHERE endpoint = ?').bind(general ? 1 : 0, PUSH_KINDS.filter((k) => kinds.includes(k)).join(','), endpoint).run();
-  // Los de compras van a la cuenta: se une ya, sin esperar a la próxima vez que se mire la campana.
-  const uid = kinds.includes('compras') && (await whoami(request, env))?.id;
+  // Los de compras y compañeros van a la cuenta: se une ya, sin esperar a la próxima vez que se mire la campana.
+  const uid = (kinds.includes('compras') || kinds.includes('companeros')) && (await whoami(request, env))?.id;
   if (uid) await db.prepare('UPDATE subs SET uid = ? WHERE endpoint = ?').bind(uid, endpoint).run();
   return r.meta.changes ? json({ ok: true }) : json({ error: 'primero hay que activar los avisos en este dispositivo' }, 400);
 }

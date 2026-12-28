@@ -8,7 +8,7 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const LANGS = ['en', 'ca', 'fr', 'it', 'pl'];
 const load = async (f) => (await import(pathToFileURL(path.join(root, f)).href)).default;
 
-const ui = [...await load('i18n/ui2.mjs'), ...await load('i18n/ui.mjs'), ...await load('i18n/ui3.mjs'), ...await load('i18n/proponer.mjs'), ...await load('i18n/privacidad.mjs'), ...await load('i18n/canada.mjs')];
+const ui = [...await load('i18n/wrapped.mjs'), ...await load('i18n/ui2.mjs'), ...await load('i18n/ui.mjs'), ...await load('i18n/ui3.mjs'), ...await load('i18n/proponer.mjs'), ...await load('i18n/privacidad.mjs'), ...await load('i18n/canada.mjs')];
 const places = await load('i18n/places.mjs');
 const src = JSON.parse(await readFile(path.join(root, 'i18n/content-src.json'), 'utf8'));
 const content = {};

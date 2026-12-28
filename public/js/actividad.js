@@ -18,19 +18,26 @@ export async function mountActivityTop(el) {
 export async function mountActivity(el, note = '') {
   const d = await get('/api/actividad');
   if (!d) { el.remove(); return; }
-  el.innerHTML = `<h2>📊 Tu actividad</h2><p>Si lo activas, contamos qué tramos distintos consultas y qué días entras en la guía, para tus insignias. No da gotas. Administración puede ver tus cifras, aunque no salgas en el top; nunca qué has consultado.</p>
-    <div class="pd-topics"><label><input type="checkbox" name="on"${d.on ? ' checked' : ''}> <span>Contar mi actividad</span></label>
+  const initial = d.initial === true;
+  el.innerHTML = `<h2>📊 Tu actividad</h2><p>Al contar tu actividad, registramos qué tramos distintos consultas y qué días entras en la guía, para tus insignias. No da gotas. Administración puede ver tus cifras, aunque no salgas en el top; nunca qué has consultado.</p>
+    <div class="pd-topics"><label><input type="checkbox" name="on"${initial || d.on ? ' checked' : ''}> <span>Contar mi actividad</span></label>
     ${d.owner ? '' : `<label><input type="checkbox" name="hide"${d.show === false ? ' checked' : ''}> <span>No quiero aparecer en el top de los más activos</span></label>`}</div>
     ${d.owner ? '<p class="muted">Quien administra la guía no compite.</p>' : `<p class="muted"><span>Si cuentas tu actividad, tu nombre y tus cifras aparecen en el top por defecto, salvo que marques la opción anterior:</span> <b translate="no">${esc(d.name)}</b></p>`}
+    ${initial ? '<p class="muted">La opción «Contar mi actividad» está marcada por defecto. Confirma tus preferencias para empezar; puedes desmarcarla antes de guardar.</p><button class="btn primary" type="button" data-save-activity>Guardar preferencias</button>' : ''}
     <p class="ac-msg" role="status" data-amsg>${esc(note)}</p><p><a href="/podios/actividad/">Ver el top de actividad en la guía →</a></p>`;
   const on = el.querySelector('[name=on]'), hide = el.querySelector('[name=hide]');
+  const saveButton = el.querySelector('[data-save-activity]');
+  const warning = initial ? 'Sin contar tu actividad no podrás participar en las funciones sociales basadas en el uso de la guía (top de actividad e insignias de actividad). ¿Continuar?' : 'Si desactivas el conteo, no podrás participar en las funciones sociales basadas en el uso de la guía (top de actividad e insignias de actividad). Se borrará lo contado hasta ahora. ¿Continuar?';
   const save = (input) => async () => {
-    if (input === on && !on.checked && !confirm('Se borrará lo contado hasta ahora y perderás estas insignias. ¿Continuar?')) { on.checked = true; return; }
+    if (!initial && input === on && !on.checked && !confirm(warning)) { on.checked = true; return; }
     const body = { on: on.checked, show: !d.owner && !hide?.checked };
-    el.querySelectorAll('input').forEach((x) => { x.disabled = true; });
+    el.querySelectorAll('input, [data-save-activity]').forEach((x) => { x.disabled = true; });
     const r = await fetch('/api/actividad', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).catch(() => null);
     await mountActivity(el, r?.ok ? 'Guardado.' : 'No se ha podido completar. Inténtalo más tarde.');
-    el.querySelector(`[name=${input.name}]`)?.focus({ preventScroll: true });
+    if (input?.name) el.querySelector(`[name=${input.name}]`)?.focus({ preventScroll: true });
   };
-  on.onchange = save(on); if (hide) hide.onchange = save(hide);
+  if (initial) {
+    on.onchange = () => { if (!on.checked && !confirm(warning)) on.checked = true; };
+    saveButton.onclick = save(saveButton);
+  } else { on.onchange = save(on); if (hide) hide.onchange = save(hide); }
 }

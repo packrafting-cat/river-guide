@@ -123,7 +123,7 @@ function account() {
   const box = el('div', 'bv-acct');
   const [l, i] = field('Email (opcional)', { name: 'email', type: 'email', maxLength: 120, autocomplete: 'email' }), b = el('button', 'btn primary', 'Crear mi cuenta'), msg = status(), f = el('form', '', l, b);
   const why = p('Añade tu email para no perder la cuenta si cambias de dispositivo. Si eres socio, pon el que diste a la asociación y te reconoceremos.', 'bv-note');
-  const safe = el('span', '', 'Se guarda cifrado y no te enviaremos nada más.'), link = anchor('', 'Privacidad', '/privacidad/'); link.target = '_blank'; link.rel = 'noopener';
+  const safe = el('span', '', 'Se guarda cifrado. Solo te escribiremos por tu cuenta y cuando alguien te apunte en un descenso, y eso puedes quitarlo.'), link = anchor('', 'Privacidad', '/privacidad/'); link.target = '_blank'; link.rel = 'noopener';
   const alias = p('Si creas la cuenta solo con el email, tu alias es lo que va antes de la @. Puedes cambiarlo en «Mi guía».', 'bv-note');
   let created = false;
   f.noValidate = true;

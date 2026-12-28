@@ -27,3 +27,9 @@ test('fechas aproximadas: fuera del calendario y sin repetir lo que ya consta', 
   assert.deepEqual(r.approx.map((x) => x.d), ['2023-06', '']);
   assert.equal(r.skipped, 1); assert.deepEqual(r.rows, [{ ids: ['pep'], id: 'a', d: null, kp: 9 }]);
 });
+
+test('álbum de un descenso de la comunidad: se pone en su día y no pisa el de la hoja', () => {
+  const s = [{ id: 'a', river: 'Lor' }], add = (e, albums) => { mergeCommunity(e, [{ sid: 'a', d: '2026-12-27', p: ['x'] }], { sections: s, albums }); return e; };
+  assert.deepEqual(add([], { _: 'nota', '2026-12-27|a': ['u'] })[0].f, ['u']); assert.equal(add([], { '2026-12-26|a': ['u'] })[0].f, undefined);
+  assert.deepEqual(add([{ id: 'a', d: '2026-12-27', f: ['hoja'] }], { '2026-12-27|a': ['u'] })[0].f, ['hoja']);
+});
