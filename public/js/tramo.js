@@ -7,8 +7,8 @@ import { drawTrack, hasLandPart, loopToggleHtml, setLoopToggle } from './track-d
 import { CONFIG, colorFor } from './config.js';
 import { baseLayer, mainLayers } from './fondos.js';
 import { getSettings, toTemp, fmtDist } from './settings.js?v=3';
-import { mountDescents } from './descensos.js?v=7';
-import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
+import { mountDescents } from './descensos.js?v=8';
+import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=7';
 import { riverProfile, gradeBucket } from './profile-clean.js?v=2';
 import { perfilWait, tiempoWait } from './silueta.js?v=1';
 import { hit } from './hit.js?v=2';
@@ -730,6 +730,7 @@ if (head) {
     if (slot) slot.outerHTML = communityBlock(d, { heading: 'h2' }).replace('class="block cm-block"', 'class="tr-block cm-block"');
     if (sup) sup.outerHTML = supportBlock({ heading: 'h2' }).replace('class="block cm-support"', 'class="tr-block cm-support"');
     bindCommunity(document, d);
+    import('./quedadas-aviso.js?v=1').then((m) => m.sectionMeet(document, d)).catch(() => {});
   }
 }
 

@@ -1,5 +1,5 @@
 // Bandeja de revisión: todo lo pendiente en una lista, por importancia. Usa las mismas API que /admin/comunidad/ y /admin/propuestas/.
-import { reviewQueue, LEVELS, REASONS, TARGET_DAYS } from '/js/review-checks.js?v=2';
+import { reviewQueue, pendingSplit, LEVELS, REASONS, TARGET_DAYS } from '/js/review-checks.js?v=4';
 import { shown } from '/js/origen-campos.js?v=2';
 import { HAZARD } from '/js/hazards.js?v=1';
 import { LABELS } from '/js/ficha-editable.js?v=16';
@@ -14,6 +14,7 @@ const https = (v) => { try { const u = new URL(v); return u.protocol === 'https:
 const day = (d) => (d || '').slice(0, 10).split('-').reverse().join('/');
 
 const TYPE = { descent: 'Descenso', correction: 'Corrección', comment: 'Comentario', note: 'Comentario sin estrellas', proposal: 'Propuesta', outing: 'Salida acompañada', hazard: 'Aviso de peligro, ya visible como «sin confirmar»' };
+const AUTO = { hazard: 'Aviso de peligro', descent: 'Descenso', correction: 'Corrección aceptada, falta aplicarla en la hoja', comment: 'Comentario', note: 'Comentario sin estrellas', cover: 'Foto de portada', companion: 'Ficha de compañero' };
 const DONE = { descent: 'ok', comment: 'ok', note: 'ok', outing: 'ok', hazard: 'ok' };
 let names = new Map(), items = [], accepted = [], fixed = null;
 
@@ -119,6 +120,8 @@ $('#credits').addEventListener('click', (e) => { const b = e.target.closest('but
 
 $('#active').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) act(b, { type: 'hazard', id: b.dataset.id }, 'gone'); });
 
+$('#auto').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && confirm('¿Retirarlo de la guía? También se quitan sus gotas.')) act(b, { type: b.dataset.type, id: b.dataset.id }, 'rejected'); });
+
 $('#bulk button').addEventListener('click', async (e) => {
   const list = items.filter((x) => x.clean);
   if (!list.length || !confirm(`¿Publicar ${list.length} ${list.length === 1 ? 'aportación' : 'aportaciones'}? Han pasado todas las comprobaciones, pero nadie las ha leído todavía.`)) return;
@@ -133,7 +136,7 @@ $('#bulk button').addEventListener('click', async (e) => {
 
 async function load() {
   fixed ||= Promise.all(['index', 'calendar'].map((f) => fetch(`/data/${f}.json`).then((r) => r.json())));
-  const [data, com, pro, pat] = await Promise.all([fixed.catch(() => { fixed = null; return null; }), api('community/admin').catch(() => null), api('propuestas').catch(() => null), api('patos/admin').catch(() => null)]);
+  const [data, com, pro, pat, pen] = await Promise.all([fixed.catch(() => { fixed = null; return null; }), api('community/admin').catch(() => null), api('propuestas').catch(() => null), api('patos/admin').catch(() => null), api('pendiente').catch(() => null)]);
   if (!com?.ok) { $('#sum').textContent = 'No se han podido cargar las aportaciones. Inténtalo más tarde.'; return; }
   if (!data) { $('#sum').textContent = 'No se ha podido cargar la guía, y sin ella no se puede comprobar nada. Recarga la página.'; return; }
   const c = await com.json(), p = pro?.ok ? (await pro.json()).proposals || [] : [];
@@ -142,7 +145,16 @@ async function load() {
   items = reviewQueue({ community: c, proposals: p, outings: pat?.ok ? (await pat.json()).outings : [], index, calendar });
   accepted = c.correctionsAccepted || [];
   const late = items.filter((x) => x.days > TARGET_DAYS).length, clean = items.filter((x) => x.clean).length;
-  $('#sum').innerHTML = items.length ? `<b>${items.length}</b> por revisar${late ? ` · <span class="late">${late} con más de ${TARGET_DAYS} días</span>` : ''}${pro?.ok ? '' : ' · no se han podido cargar las rutas propuestas'}` : accepted.length ? 'No hay nada nuevo por revisar.' : 'No hay nada por revisar.';
+  const { here, waiting, elsewhere } = pendingSplit(items, pen?.ok ? (await pen.json()).items : []);
+  $('#sum').innerHTML = [
+    here ? `<b>${here}</b> por revisar aquí` : elsewhere.length || accepted.length || waiting ? 'Aquí no hay nada nuevo por revisar' : 'No hay nada por revisar.',
+    late ? `<span class="late">${late} con más de ${TARGET_DAYS} días</span>` : '',
+    waiting ? `${waiting} ${waiting === 1 ? 'salida' : 'salidas'} sin confirmar todavía` : '',
+    accepted.length ? `<a href="#accepted">${accepted.length} ${accepted.length === 1 ? 'corrección aceptada' : 'correcciones aceptadas'} sin aplicar</a>` : '',
+    ...elsewhere.map((w) => `<a href="${esc(w.url)}">${w.n} ${esc(w.text)} en ${esc(w.place)}</a>`),
+    pro?.ok ? '' : 'no se han podido cargar las rutas propuestas',
+    pen?.ok ? '' : 'no se ha podido comprobar si queda algo en otras páginas',
+  ].filter(Boolean).join(' · ');
   $('#bulk').hidden = !clean;
   $('#bulk p').textContent = clean === 1 ? '1 aportación ha pasado todas las comprobaciones.' : `${clean} aportaciones han pasado todas las comprobaciones.`;
   $('#list').innerHTML = LEVELS.map((t, l) => {
@@ -151,8 +163,10 @@ async function load() {
   }).join('');
   $('#accepted').hidden = !accepted.length;
   $('#accepted').innerHTML = accepted.length ? `<h2>Aceptadas, falta aplicar (${accepted.length})</h2>${accepted.map((x) => { const s = names.get(x.sid); return `<article class="item"><a class="where" href="/?t=${encodeURIComponent(x.sid)}" target="_blank" rel="noopener">${esc(s ? `${s.r} · ${s.s}` : x.sid)}</a><p class="meta">Corrección ${STATE[x.status]} · ${esc(day(x.date))}${x.email ? ` · <a href="mailto:${esc(x.email)}">${esc(x.email)}</a>` : ''}</p><p class="text">${esc(x.text)}</p>${correctionActs(x)}</article>`; }).join('')}` : '';
-  const photos = (c.coverProposals || []).length, people = (c.companionProposals || []).length;
-  $('#other').innerHTML = photos + people ? `Aparte, en <a href="/admin/comunidad/">Comunidad</a> hay ${[photos ? `${photos} ${photos === 1 ? 'foto' : 'fotos'}` : '', people ? `${people} ${people === 1 ? 'propuesta' : 'propuestas'} de compañeros` : ''].filter(Boolean).join(' y ')} por revisar.` : '';
+  const auto = c.auto || [];
+  $('#auto').hidden = !auto.length;
+  $('#auto summary').textContent = `Publicado sin revisar (${auto.length})`;
+  $('#auto div').innerHTML = auto.map((x) => { const s = names.get(x.sid), title = s ? `${s.r} · ${s.s}` : x.sid || ''; return `<div class="item">${title ? `<a class="where" href="/?t=${encodeURIComponent(x.sid)}" target="_blank" rel="noopener">${esc(title)}</a>` : ''}<p class="meta">${esc(AUTO[x.type])} · ${esc(x.by || 'Cuenta borrada')} · ${esc(day(x.at))}</p><p class="text">${esc(x.type === 'descent' ? (x.text.length === 10 ? day(x.text) : x.text || 'Sin fecha') : x.text)}</p>${x.type === 'companion' ? '<div class="acts"><a class="btn" href="/admin/companeros/">Abrir en Compañeros</a></div>' : `<div class="acts"><button type="button" class="no" data-type="${esc(x.type)}" data-id="${esc(x.id)}">Retirar</button></div>`}</div>`; }).join('');
   const active = c.hazardsActive || [];
   $('#active').hidden = !active.length;
   $('#active summary').textContent = `Peligros confirmados que siguen en la guía (${active.length})`;

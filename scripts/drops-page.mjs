@@ -3,6 +3,7 @@
  * (functions/_lib/awards.js y gifts.js), para que la página no se quede vieja. Cada texto va entero en su etiqueta.
  */
 import { BADGES, DESCENT, EXPIRY_MONTHS, MONTH_CAP, POINTS } from '../functions/_lib/awards.js';
+import { GOTAS as MEET } from '../public/js/quedadas-modelo.js';
 import { PUSH_GOTAS } from '../functions/_lib/activity.js';
 import { MEMBER_DISCOUNT, PHYSICAL_MONTHS, RIVER_GOALS } from '../functions/_lib/gifts.js';
 import { BADGE, SINGLE, palas } from '../public/js/insignias.js';
@@ -17,14 +18,15 @@ export const dropsBody = () => `<section class="sect"><h2>En tres pasos</h2><ol>
       <li>Mejora la guía: avisa de un peligro, corrige un dato, apunta un descenso o propone una ruta.</li>
       <li>Cuando lo aprobamos, ganas gotas. Canjéalas por regalos en «Mi guía».</li></ol>
       <p><a class="btn primary" href="/mi/">Ir a Mi guía</a></p></section>
-    <section class="sect"><h2>Cuánto vale cada aportación</h2>${rows([['Aviso de peligro confirmado', POINTS.hazard], ['Rango de caudal con su fuente', POINTS.range], ['Tramo nuevo completo', POINTS.section], ['Corrección de una ficha', POINTS.correction], ['GPX o puntos de acceso', POINTS.gpx], ['Descenso, según los datos que lleve', `hasta ${max}`], ['Foto elegida', POINTS.photo], ['Activar las notificaciones push, una sola vez', PUSH_GOTAS]])}</section>
+    <section class="sect"><h2>Cuánto vale cada aportación</h2>${rows([['Aviso de peligro confirmado', POINTS.hazard], ['Rango de caudal con su fuente', POINTS.range], ['Tramo nuevo completo', POINTS.section], ['Corrección de una ficha', POINTS.correction], ['GPX o puntos de acceso', POINTS.gpx], ['Descenso, según los datos que lleve', `hasta ${max}`], ['Foto elegida', POINTS.photo], ['Convocar una quedada', MEET.lead], ['Ir a una quedada', MEET.go], ['Activar las notificaciones push, una sola vez', PUSH_GOTAS]])}</section>
     <section class="sect"><h2>Cuánto vale un descenso</h2>${rows([['Día exacto', DESCENT.day], ['Caudal', DESCENT.flow], ['Sensación de agua', DESCENT.feel], ['Obstáculos que encontraste', DESCENT.hazards], ['Fotos o vídeos', DESCENT.albums], ['Notas', DESCENT.notes], ['Porteos', DESCENT.portage], ['Duración', DESCENT.minutes], ['Embarcación', DESCENT.craft]])}
       <p>El caudal y la sensación valen el doble en los tramos que todavía no tienen rango. Un descenso de hace más de un año vale la mitad.</p></section>
     <section class="sect"><h2>Las reglas</h2><ul>
       <li>Las aportaciones cuentan cuando las aprobamos. Si se retira una aportación, se retiran sus gotas.</li>
-      <li>Entre descensos y fotos, como mucho ${MONTH_CAP} gotas al mes. Lo demás no tiene límite.</li>
+      <li>Entre descensos, fotos y quedadas, como mucho ${MONTH_CAP} gotas al mes. Lo demás no tiene límite.</li>
       <li>Las gotas caducan tras ${EXPIRY_MONTHS} meses sin aportar nada. Una sola aportación las renueva todas.</li>
       <li>Las gotas por activar las notificaciones push se dan una vez por cuenta. No renuevan las demás ni suman al río común.</li>
+      <li>Las gotas de una quedada llegan cuando quien la convoca confirma quién fue, si fuisteis dos o más. Cuenta una al día.</li>
       <li>Consultar la guía da insignias, pero no gotas.</li>
       <li>Tu saldo solo lo ves tú y el equipo de la guía.</li>
       <li>No se premia bajar ríos más difíciles, con más agua ni más rápido.</li></ul></section>

@@ -1,5 +1,5 @@
 // Preguntas del equipo sobre lo que has enviado, en /mi/. Sale solo si hay alguna sin responder.
-import { cid } from './comunidad.js?v=6';
+import { cid } from './comunidad.js?v=7';
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const name = (a) => [a.river, a.section].filter(Boolean).join(' · ');
 

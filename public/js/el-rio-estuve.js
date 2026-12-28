@@ -2,7 +2,7 @@
 // si no está, su nombre. Con eso ya va a revisión: el email, la cuenta, los avisos, la app y la entrevista del final son opcionales y vienen después.
 // Servidor: functions/_lib/estuve.js. En las ramas de prueba (demo) no se guarda nada y la hoja lo dice.
 import { SCENE, DROPS } from '/js/gracias.js';
-import { cid } from '/js/comunidad.js?v=6';
+import { cid } from '/js/comunidad.js?v=7';
 import { tellMe, told } from '/js/community-notices.js?v=2';
 import { pushSupport } from '/js/push.js?v=3';
 import { canInstall, install } from '/js/instalar.js';
@@ -16,7 +16,7 @@ const passkey = () => import('/js/passkey.js?v=2');
 const PRIVACY = '<a href="/privacidad/" target="_blank" rel="noopener">Privacidad</a>';
 /** Subir fotos de la salida, con el componente de siempre (fotos.js): las de socios salen ya y las demás, cuando el equipo las revisa. */
 async function upload(el, o, { demo, name = '', onDone = () => {} }) {
-  const m = await import('/js/fotos.js?v=9'); if (!el.isConnected) return;
+  const m = await import('/js/fotos.js?v=10'); if (!el.isConnected) return;
   m.montarSubida(el, { ctx: `descenso:${o.id}`, firma: name || null, alAcabar: onDone });
   if (!demo) return;
   el.classList.add('es-fake'); el.addEventListener('click', (e) => { if (e.target.closest('[data-go]')) { e.stopPropagation(); onDone([]); } }, true);

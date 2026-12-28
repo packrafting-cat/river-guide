@@ -2,9 +2,9 @@ import { dataNote } from './aviso-datos.js?v=1';
 import { mountCommunityNotices } from './community-notices.js?v=2';
 // Descensos de la ficha de un tramo: añade a la lista los aportados por la comunidad (ya revisados) y
 // abre el formulario «Añadir un descenso» (el de js/descenso-form.js).
-import { cid } from './comunidad.js?v=6';
+import { cid } from './comunidad.js?v=7';
 import { creditHtml, mountCredit, readCredit } from './credits.js?v=2';
-import { mountDescentForm, sendDescent, dateHtml, flowText, durationText, isVideo, FEEL, CRAFT, esc } from './descenso-form.js?v=2';
+import { mountDescentForm, sendDescent, dateHtml, flowText, durationText, isVideo, FEEL, CRAFT, esc } from './descenso-form.js?v=3';
 
 const API = '/api/community';
 
@@ -73,7 +73,7 @@ function openForm(d) {
     btn.disabled = true; msg.textContent = 'Enviando…';
     const credit = readCredit(f), r = await sendDescent(d.id, { ...form.get(), credit }, cid(), f.elements.web.value);
     if (r.ok) {
-      f.innerHTML = '<p class="cm-ok">¡Gracias! Hemos recibido el descenso y lo publicaremos cuando lo revisemos.</p><div data-subida></div><div class="cm-actions"><button type="button" class="btn" data-close>Cerrar</button></div>';
+      f.innerHTML = `<p class="cm-ok">${r.pending ? '¡Gracias! Hemos recibido el descenso y lo publicaremos cuando lo revisemos.' : '¡Gracias! Ya está publicado.'}</p><div data-subida></div><div class="cm-actions"><button type="button" class="btn" data-close>Cerrar</button></div>`;
       form.subirFotos(`tramo:${d.id}`, f.querySelector('[data-subida]'), credit || '');
       mountCommunityNotices(f, cid());
       f.querySelector('[data-close]').onclick = () => dlg.close();

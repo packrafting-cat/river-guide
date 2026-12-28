@@ -5,7 +5,7 @@ import { recent } from '/js/compartir-modelo.js';
 import { MEDALS, bare, isUsable } from '/js/wrapped-modelo.js';
 import { flagUrl } from '/js/wrapped-lienzo.js';
 import { getMe } from '/js/me.js?v=2';
-import { cid, wishlist, toggleGo } from '/js/comunidad.js?v=6';
+import { cid, wishlist, toggleGo } from '/js/comunidad.js?v=7';
 import { gauge, rightNow, thatDay } from '/js/el-rio-caudal.js';
 
 const box = document.querySelector('#el-rio'), PAGE = 8, params = new URLSearchParams(location.search);

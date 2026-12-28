@@ -191,7 +191,7 @@ function bindFree(block, d) {
     const r = await fetch(`${API}/comment`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sid: d.id, cid: cid(), text, name: f.elements.name.value, web: f.elements.web.value }) }).catch(() => null);
     const j = r ? await r.json().catch(() => ({})) : {};
     btn.disabled = false;
-    if (r?.ok) { f.elements.text.value = ''; msg.textContent = '¡Gracias! Tu comentario se publicará cuando lo revisemos.'; }
+    if (r?.ok) { f.elements.text.value = ''; msg.textContent = j.pending === false ? '¡Gracias! Ya está publicado.' : '¡Gracias! Tu comentario se publicará cuando lo revisemos.'; }
     else msg.textContent = j.error || 'No se ha podido enviar. Inténtalo más tarde.';
   });
 }

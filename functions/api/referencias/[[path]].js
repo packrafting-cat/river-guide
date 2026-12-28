@@ -5,9 +5,9 @@
  *   GET  /api/referencias              → { on, contact, sids, home } mi permiso, los tramos que bajo a menudo y aquellos en los que salgo por invitación
  *   PUT  /api/referencias              { on, contact | via } da o retira el permiso; { home: <id> } deja de salir en ese tramo
  *   GET  /api/referencias/admin        → { people, max } todas las cuentas activas                     (zona «regalos»)
- *   POST /api/referencias/admin        { uid, kind: 'pionero' | 'honor' | 'socio', on }                (zona «regalos»)
+ *   POST /api/referencias/admin        { uid, kind: 'pionero' | 'honor' | 'socio', on }                (zona «regalos»; { kind: 'confianza' }, zona «accesos»)
  */
-import { deny, whoami } from '../../_lib/auth.js';
+import { allowed, deny, whoami } from '../../_lib/auth.js';
 import { signupOpen } from '../../_lib/accounts.js';
 import { contributors } from '../../_lib/awards.js';
 import { HONORS, cleanContact, ensureReferences, homeOf, knownBy, setHonor, whoKnows } from '../../_lib/references.js';
@@ -30,12 +30,15 @@ export async function onRequest({ request, env, params }) {
       if (no) return no;
       if (m === 'POST') {
         if (!Object.hasOwn(HONORS, body.kind) || typeof body.uid !== 'string' || typeof body.on !== 'boolean') return fail('Datos no válidos.');
+        // Quien es de confianza publica sin revisión: lo decide solo quien es responsable.
+        const stop = body.kind === 'confianza' && await deny(request, env, 'accesos');
+        if (stop) return stop;
         const r = await setHonor(db, body.uid, body.kind, body.on, t);
         return r.error ? fail(r.error, 409) : json(r);
       }
       const [list, users, honors] = await Promise.all([contributors(db), db.prepare("SELECT id, name FROM auth_users WHERE status = 'active'").all(), db.prepare('SELECT uid, kind FROM ref_honors').all()]);
       const has = (uid, k) => honors.results.some((x) => x.uid === uid && x.kind === k), first = new Map(list.map((x) => [x.uid, x]));
-      return json({ max: HONORS.pionero.max, people: users.results.map((u) => ({ uid: u.id, name: u.name, first: first.get(u.id)?.first || null, n: first.get(u.id)?.n || 0, pionero: has(u.id, 'pionero'), honor: has(u.id, 'honor'), socio: has(u.id, 'socio') })).sort((a, b) => String(a.first || '9').localeCompare(String(b.first || '9')) || a.name.localeCompare(b.name, 'es')) });
+      return json({ max: HONORS.pionero.max, trust: !!await allowed(request, env, 'accesos'), people: users.results.map((u) => ({ uid: u.id, name: u.name, first: first.get(u.id)?.first || null, n: first.get(u.id)?.n || 0, pionero: has(u.id, 'pionero'), honor: has(u.id, 'honor'), socio: has(u.id, 'socio'), confianza: has(u.id, 'confianza') })).sort((a, b) => String(a.first || '9').localeCompare(String(b.first || '9')) || a.name.localeCompare(b.name, 'es')) });
     }
     const who = await whoami(request, env);
     if (!who?.id) return fail('Entra en tu cuenta.', 401);

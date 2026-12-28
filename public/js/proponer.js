@@ -7,8 +7,8 @@ import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=16'
 import { runWizard, tellScreen, existingHtml, newHtml, rmButtons, missingSteps, pointsOf, today, flowError } from '/js/ruta-asistente.js?v=12';
 import { loadIndex, findSections, countriesOf, riverKey } from '/js/tramo-existente.js?v=5';
 import { mountSources, keepSource, setSource } from '/js/puntos-fuentes.js?v=4';
-import { mountDescentForm } from '/js/descenso-form.js?v=2';
-import { descentScreen } from '/js/descenso-asistente.js?v=4';
+import { mountDescentForm } from '/js/descenso-form.js?v=3';
+import { descentScreen } from '/js/descenso-asistente.js?v=6';
 import { contactHtml, mountContact, readMail, rememberContact, formErrors, contactErrors } from '/js/form-envio.js?v=2';
 
 import { originOf } from '/js/origen-campos.js?v=2';
@@ -149,7 +149,7 @@ function choose(opt) {
   if (opt === 'guiado') { wizard({}); return; }
   tell('');
 }
-const descent = (sid = '') => descentScreen(root, { sid, onExit: () => { intro(); top(); }, onNew: (river) => wizard(river ? { river } : {}) });
+const descent = (sid = '', day = '') => descentScreen(root, { sid, day, onExit: () => { intro(); top(); }, onNew: (river) => wizard(river ? { river } : {}) });
 const top = () => root.scrollIntoView({ block: 'start' });
 
 function wizard(f, opts = {}) {
@@ -512,5 +512,5 @@ async function openExisting(id, key) {
 
 const q = new URLSearchParams(location.search);
 if (q.get('id') && q.get('key')) openExisting(Number(q.get('id')), q.get('key'));
-else if (q.has('descenso')) { track('descenso'); descent(q.get('descenso')); }
+else if (q.has('descenso')) { track('descenso'); descent(q.get('descenso'), /^\d{4}-\d{2}-\d{2}$/.test(q.get('dia') || '') ? q.get('dia') : ''); }
 else { intro(); track('abrir'); }

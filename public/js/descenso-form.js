@@ -216,7 +216,7 @@ export function mountDescentForm(root, { sid = null, value = {}, optional = fals
   const caja = $('[data-fotos]');
   let subida = null;
   if (!document.querySelector('link[data-fotos-css]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/css/fotos.css?v=6'; l.dataset.fotosCss = ''; document.head.append(l); }
-  import('./fotos.js?v=9').then((m) => { subida = m.montarSubida(caja, { enForm: true }); }).catch(() => { caja.innerHTML = '<p>Ahora no se pueden subir fotos.</p>'; });
+  import('./fotos.js?v=10').then((m) => { subida = m.montarSubida(caja, { enForm: true }); }).catch(() => { caja.innerHTML = '<p>Ahora no se pueden subir fotos.</p>'; });
 
   return {
     /** Sube las fotos elegidas. ctx: a qué van · donde: el hueco de la pantalla de «¡Gracias!», donde se ve cómo va · firma: el nombre con el que salen, o '' si no quiere salir. */
@@ -248,9 +248,9 @@ export function mountDescentForm(root, { sid = null, value = {}, optional = fals
   };
 }
 
-/** Envía el descenso. → { ok } o { error } */
+/** Envía el descenso. → { ok, pending } (pending false: ya publicado, de una persona de confianza) o { error } */
 export async function sendDescent(sid, v, cid, web = '') {
   const r = await fetch('/api/community/descent', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...v, sid, cid, web }) }).catch(() => null);
   const j = r ? await r.json().catch(() => ({})) : {};
-  return r?.ok ? { ok: true } : { error: j.error || 'No se ha podido enviar. Inténtalo más tarde.' };
+  return r?.ok ? { ok: true, pending: j.pending !== false } : { error: j.error || 'No se ha podido enviar. Inténtalo más tarde.' };
 }

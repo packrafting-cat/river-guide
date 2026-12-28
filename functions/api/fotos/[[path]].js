@@ -17,6 +17,7 @@ import { quitarDePersona } from '../../_lib/companion-subidas.js';
 import { retirarSrc } from '../../_lib/cal-fotos.js';
 import { googleOf } from '../../_lib/cuentas-google.js';
 import { activar, crearLlave, delegada, estadoLlave, olvidar, tokenSocio } from '../../_lib/google-socios.js';
+import { isTrusted } from '../../_lib/confianza.js';
 import { isMember } from '../../_lib/references.js';
 import { abrir, cambiar, cerrar, conectado, conectar, cuentaApp, desconectar, ensureFotos, ipOf, mias, pendientes, publicas, quitar, retirar, revisar, ver } from '../../_lib/fotos.js';
 
@@ -87,8 +88,9 @@ export async function onRequest({ request, env, params }) {
       if (!address) return json({ error: 'Tu cuenta de la guía no tiene ninguna cuenta de @packrafting.cat. Escríbenos y lo miramos.' }, 403);
       return m === 'POST' ? dar(await conectar(db, env, b.code, quien, address)) : m === 'DELETE' ? dar(await desconectar(db, env, quien)) : json({ error: 'método no permitido' }, 405);
     }
-    if (m === 'POST' && que === 'subir') return dar(id ? await cerrar(db, env, { quien, who, socio }, id, b) : await abrir(db, env, { quien, who, ip: await ipOf(request), origin: url.origin, club: await conectado(db, quien, await google()) }, b));
-    if (m === 'PUT' && que && !id) return dar(await cambiar(db, env, { quien, who, socio }, que, b));
+    const directa = socio || await isTrusted(db, quien); // sin revisión: socios y personas de confianza
+    if (m === 'POST' && que === 'subir') return dar(id ? await cerrar(db, env, { quien, who, socio: directa }, id, b) : await abrir(db, env, { quien, who, ip: await ipOf(request), origin: url.origin, club: await conectado(db, quien, await google()) }, b));
+    if (m === 'PUT' && que && !id) return dar(await cambiar(db, env, { quien, who, socio: directa }, que, b));
     if (m === 'DELETE' && que && !id) { const r = await quitar(db, env, quien, que); if (r.calendario && who?.id) await retirarSrc(db, who.id, r.calendario); if (r.persona) await quitarDePersona(db, r.persona, r.url, que); return dar(r.error ? r : { ok: true }); }
     return json({ error: 'no encontrado' }, 404);
   } catch (e) {

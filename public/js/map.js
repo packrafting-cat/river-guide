@@ -11,7 +11,7 @@ import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=23';
 import { dashItem, dashText, noteText, starButton } from './nota-caudal.js?v=1';
 import { MORE, baseLayer, mainLayers, mapName } from './fondos.js';
 import { DEFAULTS, layersReset, getSettings, setSettings, fmtDist } from './settings.js?v=3';
-import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=6';
+import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=7';
 import { hit } from './hit.js?v=2';
 import { abreCapa, cierraCapa } from './atras.js';
 import { initRain } from './lluvia.js?v=3';
@@ -1039,7 +1039,8 @@ async function select(id, { fly = true, first = false } = {}) {
     body.querySelector('[data-hero-img]')?.addEventListener('error', (ev) => { ev.target.closest('.hero-wrap')?.replaceWith(Object.assign(document.createElement('div'), { innerHTML: heroPlaceholder() }).firstElementChild); }, { once: true });
     body.querySelector('[data-gallery]')?.addEventListener('click', () => openGallery(galleryItems(d), 0, { albums: d.albums || [] }));
     bindCommunity(body, d);
-    import('./descensos.js?v=7').then((m) => m.mountCardDescents(body, d)).catch(() => {});
+    import('./quedadas-aviso.js?v=1').then((m) => m.sectionMeet(body, d)).catch(() => {});
+    import('./descensos.js?v=8').then((m) => m.mountCardDescents(body, d)).catch(() => {});
     const more = body.querySelector('.flow-more'), openFlow = () => { if (more.open) { more.removeEventListener('toggle', openFlow); mountFlow(more.querySelector('[data-flow-live]'), d); } };
     if (more) { more.addEventListener('toggle', openFlow); openFlow(); }
     mountFlowStatus(body.querySelector('[data-flow-status]'), d, 'map');
@@ -1192,6 +1193,7 @@ const wait = (ms) => new Promise((ok) => { setTimeout(ok, ms); });
   render();
   applyFlowFilter();
   initialView();
+  import('./quedadas-aviso.js?v=1').then((m) => m.mapMeet($('#place-link'))).catch(() => {});
   map.on('moveend', () => { try { localStorage.setItem('rg-view', JSON.stringify({ c: map.getCenter(), z: map.getZoom() })); } catch { /* nada */ } });
   if (state.selected && !linked) {
     // Ficha unida a otra (descenso repetido del mismo tramo): se abre la que queda.

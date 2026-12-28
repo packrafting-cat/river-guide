@@ -27,9 +27,9 @@ export const REASONS = [
 
 function descent(x, ctx) {
   const e = x.extra || {}, s = ctx.index.get(x.sid), c = [];
-  const bad = (text) => c.push({ ok: false, text });
+  const bad = (text, soft) => c.push({ ok: false, text, ...(soft ? { soft } : {}) });
   if (!s) bad('El tramo ya no está en la guía.');
-  if (!x.day) bad('No lleva fecha.');
+  if (!x.day) bad('No lleva fecha.', true);
   else if (x.day < '1980') bad('La fecha es muy antigua.');
   if (x.day.length === 10) {
     const crew = (y) => y.companions.map(plain).sort().join('|');
@@ -43,17 +43,17 @@ function descent(x, ctx) {
   }
   // «Yo también estuve»: sin cuenta, cualquiera puede tocar el nombre de otro. No se aprueba en bloque.
   if (e.estuve?.how === 'lista') bad('Se ha elegido en la lista, sin entrar con su cuenta: comprueba que es esa persona.');
-  if (x.albums?.length) bad('Trae enlaces: ábrelos antes de publicar.');
+  if (x.albums?.length) bad('Trae enlaces: ábrelos antes de publicar.', true);
   const urgent = isHazard(e.hazards, e.notes) || !!e.hazards;
-  if (urgent) bad('Habla de obstáculos: mira si hay que avisar en la ficha.');
+  if (urgent) bad('Habla de obstáculos: mira si hay que avisar en la ficha.', true);
   return { level: urgent ? 0 : 3, checks: c, bulk: true };
 }
 function comment(x, ctx) {
   const c = [];
   if (!ctx.index.has(x.sid)) c.push({ ok: false, text: 'El tramo ya no está en la guía.' });
-  if (/https?:|www\./i.test(x.text)) c.push({ ok: false, text: 'Trae enlaces: ábrelos antes de publicar.' });
+  if (/https?:|www\./i.test(x.text)) c.push({ ok: false, text: 'Trae enlaces: ábrelos antes de publicar.', soft: true });
   const urgent = isHazard(x.text);
-  if (urgent) c.push({ ok: false, text: 'Puede hablar de un peligro: mira si hay que avisar en la ficha.' });
+  if (urgent) c.push({ ok: false, text: 'Puede hablar de un peligro: mira si hay que avisar en la ficha.', soft: true });
   return { level: urgent ? 0 : 4, checks: c, bulk: true };
 }
 function correction(x, ctx) {
@@ -84,6 +84,11 @@ const outing = (x, ctx) => ({ level: 5, checks: [
   ...(ctx.index.has(x.sid) ? [] : [{ ok: false, text: 'El tramo ya no está en la guía.' }]),
   ...(x.people.length ? [] : [{ ok: false, text: 'Nadie la ha confirmado todavía: espera antes de aprobarla.' }]),
 ], bulk: false });
+/**
+ * Lo que impide publicar sin revisar algo de una persona de confianza (functions/_lib/confianza.js). Los avisos «soft» solo
+ * piden que alguien lo mire: no indican que el dato esté mal.
+ */
+export const conflicts = (type, x, ctx) => RULES[type](x, ctx).checks.filter((c) => !c.ok && !c.soft).map((c) => c.text);
 const RULES = { outing, hazard, descent, comment, note: comment, correction, proposal };
 
 /**
@@ -109,4 +114,14 @@ export function reviewQueue({ community = {}, proposals = [], outings = [], inde
     const r = RULES[type](x, ctx);
     return { type, id: x.id, sid: x.sid || null, date: x.date, days: Math.max(0, Math.floor((now - Date.parse(x.date)) / 864e5)) || 0, level: r.level, checks: r.checks, clean: r.bulk && r.checks.every((c) => c.ok), x };
   }).sort((a, b) => a.level - b.level || String(a.date).localeCompare(String(b.date)));
+}
+
+const PLACES = { '/admin/comunidad/': 'Comunidad', '/admin/galeria/': 'Galería', '/admin/regalos/': 'Regalos', '/admin/compras/': 'Compras' };
+/**
+ * Reparte lo pendiente para que la bandeja cuadre con la barra (GET /api/pendiente).
+ * → { here: se puede revisar en la lista, waiting: salidas que nadie ha confirmado (la barra no las cuenta), elsewhere: lo de otras páginas }
+ */
+export function pendingSplit(queue, work = []) {
+  const waiting = queue.filter((q) => q.type === 'outing' && !q.x.people.length).length;
+  return { here: queue.length - waiting, waiting, elsewhere: work.filter((w) => w.url !== '/admin/revision/').map((w) => ({ ...w, place: PLACES[w.url] || 'otra página' })) };
 }

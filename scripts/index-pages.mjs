@@ -805,6 +805,15 @@ export async function compartirPage(publicDir, site) {
   }).replace('</head>', '  <link rel="stylesheet" href="/css/compartir.css?v=1">\n</head>');
 }
 
+/** /quedadas/: «Hoy vamos a remar» (js/quedadas.js). La vista previa de cada quedada al compartirla la pone functions/quedadas/. */
+export async function meetsPage(publicDir, site) {
+  return shellPage(await template(publicDir, 'quedadas'), site, {
+    path: 'quedadas', title: 'Quedadas para remar', desc: 'Quedadas de packraft y kayak en The River Guide: qué ríos vamos a remar, qué día y con qué nivel. Entra, apúntate y compártelas.',
+    h1: 'Quedadas', lead: 'Qué ríos vamos a remar y cuándo. Apúntate o convoca la tuya.',
+    body: '<p class="qd-say" id="qd-say" role="status" hidden></p><div id="quedadas"><p class="qd-none">Cargando…</p></div>', script: '/js/quedadas.js?v=1',
+  }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/quedadas.css?v=1">\n</head>');
+}
+
 /** /participa/: el sitio de la participación (js/participa.js). Los bloques vacíos se rellenan en el navegador. */
 export async function participatePage(publicDir, site) {
   return shellPage(await template(publicDir, 'participa'), site, {
@@ -817,7 +826,7 @@ export async function participatePage(publicDir, site) {
     <section class="sect"><h2>Galardones</h2><ul class="pa-links"><li><a href="/podios/">🏅 Podios del año</a></li><li><a href="/gotas/">💧 Gotas, insignias y regalos</a></li><li><a href="/estadisticas/">📊 Estadísticas</a></li></ul></section>
     <section class="sect" id="pa-aporta"><h2>Más formas de aportar</h2><ul class="pa-links"><li><a href="/proponer/">➕ Aporta una ruta</a></li><li><a href="/proponer/?descenso">🛶 Añade un descenso</a></li><li><a href="/reto/">🌊 Pon nivel a tu río</a></li></ul><p class="muted">Para avisar de un peligro o corregir un dato, abre la ficha del tramo.</p></section>
     <section class="sect" id="pa-articulos"><h2>Vota el próximo artículo del blog</h2><p>Estos tramos ya tienen un borrador. Los más votados se publican antes.</p><div id="pa-art-in">${participaWait.articulos()}</div></section>`,
-    script: '/js/participa.js?v=8',
+    script: '/js/participa.js?v=9',
   }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=5">\n</head>');
 }
 
@@ -869,6 +878,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'wrapped', 'index.html'), await wrappedPage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'remanso', 'index.html'), await elRioPage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'compartir', 'index.html'), await compartirPage(publicDir, site))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'quedadas', 'index.html'), await meetsPage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'participa', 'index.html'), await participatePage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'reto', 'index.html'), await challengePage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'privacidad', 'index.html'), await privacyPage(publicDir, site))) n++;

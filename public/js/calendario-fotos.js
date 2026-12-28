@@ -1,7 +1,7 @@
 // /calendario-2027/: los socios votan las fotos, proponen las suyas, completan los pies y piden su calendario.
 import { call, login, supported } from '/js/passkey.js?v=2';
 import { dataNote } from '/js/aviso-datos.js?v=1';
-import { montarSubida } from '/js/fotos.js?v=9';
+import { montarSubida } from '/js/fotos.js?v=10';
 import { ANYO, CIERRE, ENTREGA, MAX, MESES, PEDIDOS, TIPOS, conjunta, corto, largo, mesDe, talla, tipoDe } from '/js/calendario-fotos-modelo.js';
 
 const $ = (s) => document.querySelector(s), esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);

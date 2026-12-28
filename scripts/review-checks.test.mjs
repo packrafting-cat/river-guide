@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { reviewQueue, isHazard } from '../public/js/review-checks.js';
+import { reviewQueue, pendingSplit, isHazard } from '../public/js/review-checks.js';
 
 const NOW = Date.parse('2026-12-23T12:00:00Z'), date = '2026-12-20T10:00:00Z';
 const index = [{ id: 'esera-t1', r: 'Ésera', s: 'T1', k: 12, p: [42.5, 0.5], e: [42.4, 0.45] }];
@@ -46,4 +46,14 @@ test('propuestas: GPX lejos de la ficha y rutas repetidas', () => {
   assert.equal(p({ kind: 'new', fields: { river: 'Cinca', startLat: '42.1', startLon: '0.1' } }).checks.length, 0);
   assert.match(p({ kind: 'new', fields: { river: 'Cinca' } }).checks[0].text, /embarque/);
   assert.equal(run({ proposals: [{ id: 'x', status: 'imported', created: date, fields: {} }] }).length, 0);
+});
+
+test('la cuenta de la bandeja más lo de otras páginas da la de la barra', () => {
+  const route = (id) => ({ id, status: 'pending', kind: 'new', created: '2026-12-23T10:00:00Z', fields: { river: 'Wind' } });
+  const queue = reviewQueue({ proposals: [route(1), route(2), route(3)], outings: [{ id: 9, sid: 'x', date: '2026-12-26T10:00:00Z', people: [] }] });
+  const work = [{ n: 3, text: 'propuestas de ruta', url: '/admin/revision/' }, { n: 1, text: 'foto subida', url: '/admin/galeria/' }];
+  const r = pendingSplit(queue, work);
+  assert.deepEqual([r.here, r.waiting, r.elsewhere.map((x) => [x.n, x.place])], [3, 1, [[1, 'Galería']]]);
+  assert.equal(r.here + r.elsewhere.reduce((n, x) => n + x.n, 0), work.reduce((n, x) => n + x.n, 0));
+  assert.deepEqual(pendingSplit([]), { here: 0, waiting: 0, elsewhere: [] });
 });

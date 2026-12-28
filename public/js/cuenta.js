@@ -1,7 +1,7 @@
 // «Tu cuenta» en /mi/: crearla y entrar con passkey, unir lo enviado sin cuenta, dispositivos y borrado.
 import * as passkey from './passkey.js?v=2';
 import { emailField, emailNote, showEmail, signupByEmail, takeNews } from './alta-email.js';
-import { cid } from './comunidad.js?v=6';
+import { cid } from './comunidad.js?v=7';
 import { initials } from './cabecera-modelo.js';
 import { photo } from './foto-cuenta.js';
 import { getSettings } from './settings.js?v=3';
