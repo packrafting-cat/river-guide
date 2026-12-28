@@ -1,5 +1,5 @@
 import { dataNote } from './aviso-datos.js?v=1';
-import { mountCommunityNotices } from './community-notices.js?v=1';
+import { mountCommunityNotices } from './community-notices.js?v=2';
 // Asistente «Completa tu ficha»: guía en 4 pasos para que un compañero (o alguien del equipo) proponga
 // su presentación y sus redes. Se envía como propuesta «profile» a /api/community/companion-proposal y se
 // revisa a mano en /admin/comunidad/ antes de pasar a la hoja (pestaña «Compañeros»). Nunca publica nada solo.

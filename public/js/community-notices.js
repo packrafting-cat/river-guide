@@ -12,6 +12,15 @@ async function preference(cid, endpoint, on) {
   return j.subscribed;
 }
 
+/** ¿Este dispositivo ya recibe el aviso de lo que ha enviado? */
+export async function told(cid) { const st = await pushState(); return !!(st.subscribed && st.endpoint && await preference(cid, st.endpoint)); }
+/** Activa en este dispositivo el aviso de lo que se ha enviado. Lanza 'denied' o 'dismissed' si no se da permiso. */
+export async function tellMe(cid) {
+  const { endpoint } = await enable(false), ok = await preference(cid, endpoint, true);
+  invalidatePushState();
+  return ok;
+}
+
 /** Se presenta tras enviar una propuesta y en Mi guía; el permiso siempre lo concede el usuario. */
 export function mountCommunityNotices(container, cid) {
   if (!container) return;

@@ -4,7 +4,7 @@
  */
 import { OWNER, ownerHtml } from './legal-page.mjs';
 
-export const UPDATED = '27/12/2026';
+export const UPDATED = '28/12/2026';
 const MAIL = `<a href="mailto:${OWNER.mail}">${OWNER.mail}</a>`;
 
 export const SECTIONS = [
@@ -24,6 +24,7 @@ export const SECTIONS = [
     'Si participas en una compra conjunta, guardamos tu nombre, lo que pides y si has pagado y recogido lo tuyo. Tu nombre y tu pedido los ven las demás personas de esa compra, salvo que elijas no enseñar tu nombre. Quien organiza la compra lo ve todo, y al proveedor le llega la lista sin nombres.',
     'Un identificador al azar de tu navegador, guardado cifrado, para que puedas ver tus aportaciones en «Mi guía».',
     'Tus paladas en El Río. Solo se ve cuántas hay.',
+    'Si dejas tu email al decir «Yo también estuve», lo guardamos cifrado para acabar tu cuenta. Si no la acabas, te lo recordamos una sola vez y lo borramos, como mucho, a las tres semanas.',
     'Una huella de tu dirección IP al enviar algo, para frenar abusos. Se borra automáticamente al cabo de una semana.',
     'Si activas los avisos, la dirección técnica que da tu navegador para enviártelos y qué tramos sigues. Se borra al desactivarlos o cuando deja de funcionar.',
     'Los avisos personales de la campana, como los de un tramo que sigues o una aportación aceptada. Los guardamos tres meses, unidos a tu cuenta si has entrado con ella.',

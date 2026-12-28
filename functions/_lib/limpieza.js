@@ -4,6 +4,7 @@
  */
 import { ensureActivity } from './activity.js';
 import { tidyNews } from './companeros-avisos.js';
+import { tidyAltas } from './estuve.js';
 
 const HOUR = 3600e3, EVERY = 6 * HOUR;
 /** Se borra medio día antes de la semana prometida, para que el rato entre limpiezas no la pase. */
@@ -28,5 +29,6 @@ export async function sweep(db, now = Date.now()) {
   // Lo contado sin haberlo activado (hasta el 24/12/2026 se contaba por defecto).
   for (const t of ['act_views', 'act_days']) await run(t, `DELETE FROM ${t} WHERE uid NOT IN (SELECT uid FROM act_people WHERE off = 0)`);
   await tidyNews(db, now).catch((e) => console.error('limpieza avisos a compañeros:', e?.message));
+  await tidyAltas(db, now).catch((e) => console.error('limpieza altas a medias:', e?.message));
   return true;
 }

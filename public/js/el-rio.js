@@ -1,4 +1,5 @@
 // /el-rio/: las salidas de todos, una detrás de otra, con caudales, recuerdos, juegos y maneras de aportar por el medio.
+import { openGallery } from '/js/gallery.js?v=2';
 import { outings, brief, caption, photosOf, cards, weave, withStops, resume, listOf, shortDay, shortGrade } from '/js/el-rio-modelo.js';
 import { recent } from '/js/compartir-modelo.js';
 import { MEDALS, bare, isUsable } from '/js/wrapped-modelo.js';
@@ -29,6 +30,7 @@ const ICON = {
   pala: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="st" d="M8 16 16 8"/><path class="bl" d="M8.6 15.4c1.2 1.6-.2 4.3-2.3 5.5-1.7.9-3.3.4-3.7-.1-.5-.5-1-2-.1-3.7 1.2-2.1 3.9-3.5 5.5-2.3zM15.4 8.6c-1.2-1.6.2-4.3 2.3-5.5 1.7-.9 3.3-.4 3.7.1.5.5 1 2 .1 3.7-1.200 2.100-3.9 3.5-5.5 2.3z"/></svg>',
   contra: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="st" d="M4 11a8 8 0 0 1 14-4.3M20 13a8 8 0 0 1-14 4.3M18.5 2.5v4.5H14M5.5 21.5V17H10"/></svg>',
   ir: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="bl" d="M6 3.500h12v17l-6-4.500-6 4.500z"/></svg>',
+  todas: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg>',
   enviar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="st" d="M21 3 10 14M21 3l-6.5 18L10 14 3 9.5z"/></svg>',
 };
 const mineLiked = () => { try { return new Set(JSON.parse(localStorage.getItem('rg-paladas')) || []); } catch { return new Set(); } }, keepLiked = (s) => { try { localStorage.setItem('rg-paladas', JSON.stringify([...s].slice(-1000))); } catch { /* sin almacenamiento */ } };
@@ -72,10 +74,28 @@ async function flows(el, o) {
   slot.innerHTML = `${then ? gauge(then, 'Aquel día') : ''}${now ? gauge(now, 'Ahora') : ''}`; slot.hidden = !slot.innerHTML;
 }
 
+// ------------------------------------------------------------- «Yo también estuve» (el-rio-estuve.js)
+/** En las ramas de prueba no hay dónde guardarlo: se enseña entero, sin enviar nada. ?demo=sesion es como lo ve quien ha entrado con su cuenta. */
+const DEMO = params.has('demo') ? params.get('demo') || 'si' : !rio && /(\.pages\.dev|^localhost)$/.test(location.hostname) ? 'si' : '';
+const joined = () => { try { return JSON.parse(localStorage.getItem('rg-estuve')) || {}; } catch { return {}; } };
+const wasIn = (o) => (o.who.includes(getMe()) ? 'Cuenta cómo fue' : joined()[o.id] ? '✓ Enviado' : 'Yo también estuve');
+const estuve = () => import('/js/el-rio-estuve.js?v=1');
+async function wasThere(b, open = '') {
+  const o = posts.find((p) => p.id === (b.dataset.was || b.dataset.mine)), me = getMe(), name = joined()[o.id], start = open || (o.who.includes(me) ? 'entrevista' : name ? 'fin' : '');
+  b.disabled = true;
+  try {
+    const m = await estuve(), first = start ? null : await m.ask(o, {}, DEMO);
+    await m.openJoin({ o, where: `${listOf(o.rivers)}, ${shortDay(o.d, TODAY)}`, people, posts, face, me, demo: DEMO, first, start, name: name || names.get(me)?.name || '', onJoin: () => { b.textContent = '✓ Enviado'; } });
+  } catch { say(o.id, 'No se ha podido abrir. Prueba otra vez.'); }
+  b.disabled = false;
+}
+const mail = location.hash.match(/^#(alta|baja)=([\w-]{43})$/);
+if (mail) { history.replaceState(history.state, '', location.pathname + location.search); estuve().then((m) => m.fromMail(mail[1], mail[2])).catch(() => {}); }
+
 // ------------------------------------------------------------- salidas
 function slides(photos, o, tramo) {
   const alt = `${listOf(o.rivers)}, ${day(o.d)}`;
-  return `<div class="er-roll" tabindex="0" role="group" aria-label="Fotos de la salida">${photos.map((u) => `<div>${img(u, alt)}</div>`).join('')}</div>${photos.length > 1 ? `<span class="er-n" data-n>1/${photos.length}</span><button type="button" class="er-ar prev" data-go="-1" aria-label="Foto anterior">‹</button><button type="button" class="er-ar next" data-go="1" aria-label="Foto siguiente">›</button>` : ''}${tramo ? '<span class="er-tramo">Foto del tramo</span>' : ''}`;
+  return `<div class="er-roll" tabindex="0" role="group" aria-label="Fotos de la salida">${photos.map((u) => `<div>${img(u, alt)}</div>`).join('')}</div>${photos.length > 1 ? `<span class="er-n" data-n>1/${photos.length}</span><button type="button" class="er-ar prev" data-go="-1" aria-label="Foto anterior">‹</button><button type="button" class="er-ar next" data-go="1" aria-label="Foto siguiente">›</button>` : ''}${tramo ? '<span class="er-tramo">Foto del tramo</span>' : ''}<div class="er-more">${o.albums.length || photos.length > 1 ? `<button type="button" data-all="${esc(o.id)}">${ICON.todas}Ver todas</button>` : ''}<button type="button" data-mine="${esc(o.id)}">＋ Faltan mis fotos</button></div>`;
 }
 /** «Con Ana, Leo y 3 más»: cuatro nombres; el resto, al tocar. Cuántos van en total ya lo dice la cifra de arriba. */
 function team(crew, others) {
@@ -92,10 +112,19 @@ function outing(o) {
     <div class="er-body"><dl class="er-facts">${o.km ? `<div><dd>${(Math.round(o.km * 10) / 10).toLocaleString('es-ES')}</dd><dt>km</dt></div>` : ''}${o.grade ? `<div><dd>${esc(shortGrade(o.grade))}</dd><dt>grado</dt></div>` : ''}<div><dd>${crew.length + o.others || 1}</dd><dt>en el agua</dt></div></dl>
     <div class="er-flow" data-flow hidden></div>
     ${team(crew, o.others)}
-    <div class="er-acts">${first ? `<a class="btn" href="/?t=${q(first.id)}">Ver el tramo</a>` : ''}${o.blog ? `<a class="er-link" href="${esc(o.blog)}" target="_blank" rel="noopener">Crónica</a>` : ''}${first ? `<a class="er-link" href="/proponer/?descenso=${q(first.id)}">Yo también estuve</a>` : ''}</div></div></article>`;
+    <div class="er-acts">${first ? `<a class="btn" href="/?t=${q(first.id)}">Ver el tramo</a>` : ''}${o.blog ? `<a class="er-link" href="${esc(o.blog)}" target="_blank" rel="noopener">Crónica</a>` : ''}${first ? `<button type="button" class="er-link" data-was="${esc(o.id)}">${wasIn(o)}</button>` : ''}</div></div></article>`;
+}
+/** Las que ha subido la gente a esta salida. Solo se piden si hay. */
+const sent = new Map();
+const uploaded = (o) => { if (!rio?.fotos?.[o.id]) return Promise.resolve([]); if (!sent.has(o.id)) sent.set(o.id, get(`/api/fotos?ctx=${q(`descenso:${o.id}`)}`).then((r) => r?.fotos || [])); return sent.get(o.id); };
+/** «Ver todas»: las de ese día, sin tope, en el visor de la guía, con enlace a los álbumes. */
+async function gallery(b) {
+  const o = posts.find((p) => p.id === b.dataset.all); b.disabled = true; const [a, mine] = await Promise.all([photosOf(o, 500), uploaded(o)]); b.disabled = false; const alt = `${listOf(o.rivers)}, ${day(o.d)}`;
+  const l = [...a.photos.map((u) => ({ u })), ...mine.map((f) => ({ u: f.src, by: f.autor }))].map(({ u, by }) => ({ src: size(u, 2048), thumb: size(u, 800), mosaic: size(u, 400), alt, caption: alt, ...(by ? { credit: `Foto: ${by}` } : {}) }));
+  if (l.length) openGallery(l, 0, { mosaic: true, albums: o.albums }); else say(o.id, 'No se han podido cargar las fotos.');
 }
 async function album(el, o) {
-  const { photos, tramo } = await photosOf(o), slot = el.querySelector('[data-photos]');
+  const [a, mine] = await Promise.all([photosOf(o), el.dataset.post ? uploaded(o) : []]), photos = [...(a.tramo && mine.length ? [] : a.photos), ...mine.slice(0, 10).map((f) => f.src)], tramo = a.tramo && !mine.length, slot = el.querySelector('[data-photos]');
   if (!photos.length) { if (el.dataset.post) el.remove(); else slot.remove(); return; } // sin ninguna foto no hay post
   if (el.dataset.post) { slot.innerHTML = slides(photos, o, tramo); roll(slot); } else slot.innerHTML = img(photos[0]);
 }
@@ -121,7 +150,7 @@ const DRAW = {
 };
 
 // ------------------------------------------------------------- pantalla
-const near = new IntersectionObserver((l) => { for (const e of l) if (e.isIntersecting) { near.unobserve(e.target); const o = posts.find((p) => p.id === (e.target.dataset.post || e.target.dataset.of)); if (o?.albums.length) album(e.target, o); if (o && e.target.dataset.post) flows(e.target, o); } }, { rootMargin: '900px 0px' });
+const near = new IntersectionObserver((l) => { for (const e of l) if (e.isIntersecting) { near.unobserve(e.target); const o = posts.find((p) => p.id === (e.target.dataset.post || e.target.dataset.of)); if (o && (o.albums.length || (rio?.fotos?.[o.id] && e.target.dataset.post))) album(e.target, o); if (o && e.target.dataset.post) flows(e.target, o); } }, { rootMargin: '900px 0px' });
 const more = new IntersectionObserver((l) => { if (l[0].isIntersecting) add(); }, { rootMargin: '1600px 0px' });
 function add() {
   const feed = box.querySelector('#er-feed'), part = list.slice(shown, shown + PAGE), t = document.createElement('template'); shown += part.length;
@@ -159,6 +188,9 @@ box.addEventListener('click', async (e) => {
   if (b.dataset.like) like(b.dataset.like, b.getAttribute('aria-pressed') !== 'true');
   if (b.dataset.relay) relayIt(b.dataset.relay);
   if (b.dataset.send) send(b.dataset.send);
+  if (b.dataset.was) wasThere(b);
+  if (b.dataset.mine) wasThere(b, 'fotos');
+  if (b.dataset.all) gallery(b);
   if (b.dataset.save) { toggleGo(b.dataset.save); const on = wishlist().has(b.dataset.save); box.querySelectorAll('[data-save]').forEach((x) => { if (x.dataset.save === b.dataset.save) { x.setAttribute('aria-pressed', String(on)); x.innerHTML = SAVE(on); } }); }
   if ('crew' in b.dataset) { b.nextElementSibling.hidden = false; b.nextElementSibling.querySelector('a').focus(); b.previousSibling.data = ''; b.remove(); }
   if (b.dataset.opt) {

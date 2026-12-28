@@ -24,7 +24,9 @@ function steps() {
   document.body.append(d); d.showModal();
 }
 
-async function install() {
+/** Para ofrecerlo desde otra página: '' si ya está instalada o es un ordenador. */
+export const canInstall = () => installWay({ device, installed: installed(), canPrompt: !!ask });
+export async function install() {
   if (!ask) { steps(); return; }
   const e = ask; ask = null;
   try { await e.prompt(); await e.userChoice; } catch { steps(); }

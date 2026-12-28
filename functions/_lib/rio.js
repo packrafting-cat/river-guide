@@ -15,18 +15,21 @@ export async function ensureRio(db) {
   ]);
 }
 export const rioOnDelete = ['DELETE FROM rio_relanzar WHERE uid = ?'];
-/** Solo salidas que existen: el mismo reparto por días que hace la página. */
-export async function isPost(env, id) {
-  if (!ID.test(id || '')) return false;
+/** Solo salidas que existen: el mismo reparto por días que hace la página. → { o, people } o null */
+export async function findPost(env, id) {
+  if (!ID.test(id || '')) return null;
   const [cal, people] = await Promise.all(['calendar', 'companeros'].map((f) => env.ASSETS.fetch(new URL(`https://assets.local/data/${f}.json`)).then((r) => r.json())));
-  return outings(cal, people).some((o) => o.id === id);
+  const o = outings(cal, people).find((x) => x.id === id);
+  return o ? { o, people } : null;
 }
-/** → { paladas: { salida: cuántas }, relanzadas: [{ id, who, at }] }, de la más reciente a la primera. */
+/** → { paladas: { salida: cuántas }, fotos: { salida: cuántas ha subido la gente }, relanzadas: [{ id, who, at }] }, de la más reciente a la primera. */
 export async function readRio(db, now = Date.now()) {
   const since = new Date(now - LIMIT.days * 864e5).toISOString();
-  const [likes, relays] = await Promise.all([db.prepare('SELECT post, COUNT(*) AS n FROM rio_paladas GROUP BY post').all(), db.prepare('SELECT post, uid, created FROM rio_relanzar WHERE created > ? ORDER BY created DESC LIMIT 60').bind(since).all()]);
+  const [likes, relays, fotos] = await Promise.all([db.prepare('SELECT post, COUNT(*) AS n FROM rio_paladas GROUP BY post').all(), db.prepare('SELECT post, uid, created FROM rio_relanzar WHERE created > ? ORDER BY created DESC LIMIT 60').bind(since).all(),
+    // Las sube la gente con ctx «descenso:<salida>» (_lib/fotos.js). El rango usa el índice. Sin tabla, no hay fotos.
+    db.prepare("SELECT ctx, COUNT(*) AS n FROM fotos WHERE ctx > 'descenso:' AND ctx < 'descenso;' AND estado = 'ok' AND vis = 'si' GROUP BY ctx").all().catch(() => ({ results: [] }))]);
   const who = new Map(await Promise.all([...new Set(relays.results.map((x) => x.uid))].map(async (u) => [u, await publicFichaOf(db, u)])));
-  return { paladas: Object.fromEntries(likes.results.map((x) => [x.post, x.n])), relanzadas: relays.results.filter((x) => who.get(x.uid)).map((x) => ({ id: x.post, who: who.get(x.uid), at: x.created })) };
+  return { paladas: Object.fromEntries(likes.results.map((x) => [x.post, x.n])), fotos: Object.fromEntries(fotos.results.map((x) => [x.ctx.slice(9), x.n])), relanzadas: relays.results.filter((x) => who.get(x.uid)).map((x) => ({ id: x.post, who: who.get(x.uid), at: x.created })) };
 }
 export async function paddle(db, post, on, { cid, ip, at = new Date().toISOString() }) {
   if (!on) await db.prepare('DELETE FROM rio_paladas WHERE post = ? AND cid = ?').bind(post, cid).run();

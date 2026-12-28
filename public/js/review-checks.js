@@ -41,6 +41,8 @@ function descent(x, ctx) {
     const v = s.k / (e.minutes / 60);
     if (v > 20) bad(`La duración no cuadra: saldrían ${Math.round(v)} km/h de media.`);
   }
+  // «Yo también estuve»: sin cuenta, cualquiera puede tocar el nombre de otro. No se aprueba en bloque.
+  if (e.estuve?.how === 'lista') bad('Se ha elegido en la lista, sin entrar con su cuenta: comprueba que es esa persona.');
   if (x.albums?.length) bad('Trae enlaces: ábrelos antes de publicar.');
   const urgent = isHazard(e.hazards, e.notes) || !!e.hazards;
   if (urgent) bad('Habla de obstáculos: mira si hay que avisar en la ficha.');

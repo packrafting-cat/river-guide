@@ -89,6 +89,11 @@ export async function linkBrowser(db, uid, cid, proposals = []) {
   if (run.length) await db.batch(run);
 }
 
+/** Lo mismo con la huella ya guardada en una fila (el recordatorio de «Yo también estuve»): solo sus descensos y avisos. */
+export async function linkedRows(db, from, uid) {
+  for (const [t, o] of (await present(db)).filter(([x]) => ['descents', 'avisos', 'community_notice_subs'].includes(x))) await db.prepare(`UPDATE ${o.only ? 'OR IGNORE ' : ''}${t} SET cid = ? WHERE cid = ?`).bind(accountId(uid), from).run();
+}
+
 /**
  * Lo que puede tener una cuenta, para verlo antes de borrarla. sql: columnas de título, texto, estado y fecha; award: su tipo en «awards».
  * keep: lo que no se borra. Una ruta ya aceptada está en la guía y su ficha usa el GPX, así que solo se le quita el autor.

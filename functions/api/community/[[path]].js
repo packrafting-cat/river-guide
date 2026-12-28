@@ -47,6 +47,7 @@ import { COMMENT_MAX, COMMENT_STATUSES, addComment, commentList, ensureComments,
 import { ensureHazards, normalizeHazard, addHazard, insertHazard, publicHazards, hazardList, HAZARD_STATUSES } from '../../_lib/hazards.js';
 import { normalizeDescent, withTexts, resolveFlow, ensureDescents, nameKey } from '../../_lib/descents.js';
 import { descentApproved, descentWithdrawn } from '../../_lib/companeros-avisos.js';
+import { approvedText, sidsOf } from '../../_lib/estuve.js';
 import { normalizeLists } from '../../_lib/companion-lists.js';
 import { photoId } from '../../_lib/companion-photos.js';
 import { dropAvatar, sweepAvatars } from '../../_lib/companion-avatars.js';
@@ -277,7 +278,7 @@ async function allDescents(request, env, db) {
   const people = await publicPeople(request, env);
   if (!people) return json({ error: 'No se ha podido leer la lista de compañeros' }, 503);
   const list = await descentList(db, "status = 'ok' ORDER BY id");
-  return json({ descents: list.map((x) => { const p = [...new Set(x.companions.map((n) => people.get(nameKey(n))).filter(Boolean))]; return { sid: x.sid, d: x.day, p, po: x.companions.length - p.length }; }) });
+  return json({ descents: list.flatMap((x) => { const p = [...new Set(x.companions.map((n) => people.get(nameKey(n))).filter(Boolean))]; return sidsOf(x.sid, x.extra).map((sid) => ({ sid, d: x.day, p, po: x.companions.length - p.length })); }) });
 }
 async function publicDescents(request, env, db, sid) {
   if (!SID.test(sid)) return json({ error: 'tramo no válido' }, 400);
@@ -562,8 +563,9 @@ async function admin(request, env, db, route) {
     if (row.status===status) return json({ok:true});
     const result = await db.prepare('UPDATE descents SET status=?,updated=?,note=? WHERE id=? AND status=?').bind(status,now(),reason(status,note),id,row.status).run();
     if (!result.meta.changes) return json({error:'El estado ha cambiado.'},409);
-    if (status === 'ok') await descentApproved(db, row, await tramo(env, request, row.sid).catch(() => null)); else await descentWithdrawn(db, id);
-    return json({ok:true, ...await award(request,env,db,'descent',id,status), notification:status==='ok' ? await notifyCommunityAccepted(db,row.cid,'descent') : null});
+    const s = status === 'ok' ? await tramo(env, request, row.sid).catch(() => null) : null;
+    if (status === 'ok') await descentApproved(db, row, s); else await descentWithdrawn(db, id);
+    return json({ok:true, ...await award(request,env,db,'descent',id,status), notification:status==='ok' ? await notifyCommunityAccepted(db,row.cid,'descent',approvedText(row,s)) : null});
   }
   // Un peligro que llega como corrección: sale en la ficha sin esperar a la hoja, igual que si se hubiera enviado como aviso.
   const fh = route.match(/^admin\/correction\/(\d+)\/hazard$/);
