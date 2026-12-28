@@ -789,6 +789,22 @@ export async function wrappedPage(publicDir, site) {
   }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/wrapped.css?v=9">\n</head>');
 }
 
+/** /remanso/: las salidas de todos, con otras tarjetas de la guía intercaladas (js/el-rio.js). En pruebas: no se indexa. */
+export async function elRioPage(publicDir, site) {
+  return shellPage(await template(publicDir, 'remanso'), site, {
+    path: 'remanso', title: 'Remanso', desc: 'Las últimas salidas al río de Packrafting.cat, con fotos, caudales de hoy, recuerdos y retos.',
+    h1: 'Remanso', lead: 'Las salidas de todos, una detrás de otra.', body: `<div id="el-rio">${wrappedWait()}</div>`, script: '/js/el-rio.js?v=7',
+  }).replace('</head>', '  <link rel="stylesheet" href="/css/el-rio.css?v=7">\n</head>');
+}
+
+/** /compartir/: de una salida, una historia, un reel, un post o un mensaje de WhatsApp (js/compartir.js). En pruebas: no se indexa. */
+export async function compartirPage(publicDir, site) {
+  return shellPage(await template(publicDir, 'compartir'), site, {
+    path: 'compartir', title: 'Compartir una salida', desc: 'Prepara una historia, un reel, un post o un mensaje de WhatsApp con las fotos y los datos de tu salida al río.',
+    h1: 'Compartir una salida', lead: 'Tus fotos y tus datos, listos para enviar.', body: `<div id="compartir">${wrappedWait()}</div>`, script: '/js/compartir.js?v=2',
+  }).replace('</head>', '  <link rel="stylesheet" href="/css/compartir.css?v=1">\n</head>');
+}
+
 /** /quedadas/: «Hoy vamos a remar» (js/quedadas.js). La vista previa de cada quedada al compartirla la pone functions/quedadas/. */
 export async function meetsPage(publicDir, site) {
   return shellPage(await template(publicDir, 'quedadas'), site, {
@@ -860,6 +876,8 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'podios', 'index.html'), await podiumPage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'podios', 'actividad', 'index.html'), await activityPage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'wrapped', 'index.html'), await wrappedPage(publicDir, site))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'remanso', 'index.html'), await elRioPage(publicDir, site))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'compartir', 'index.html'), await compartirPage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'quedadas', 'index.html'), await meetsPage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'participa', 'index.html'), await participatePage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'reto', 'index.html'), await challengePage(publicDir, site))) n++;

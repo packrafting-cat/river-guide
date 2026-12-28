@@ -18,6 +18,7 @@ import { linksOnDelete } from './links.js';
 import { newsOnDelete } from './companeros-avisos.js';
 import { fotosOnDelete } from './fotos.js';
 import { savedOnDelete } from './guardado.js';
+import { rioOnDelete } from './rio.js';
 import { dropPending, photoOnDelete } from './cuenta-foto.js';
 
 export const validCid = (v) => /^[\w-]{16,64}$/.test(String(v || ''));
@@ -47,7 +48,7 @@ export async function signupAllowed(db, request, t) {
 }
 
 /** Aportaciones con «cid». only: una por tramo y persona, así que al unir puede haber dos. */
-const TABLES = { ratings: { only: true }, votes: { only: true }, corrections: {}, descents: {}, hazards: {}, comments: {}, companion_proposals: {}, cover_proposals: {}, proposals: {}, preguntas: { quiet: true }, community_notice_subs: { only: true, quiet: true }, avisos: { only: true, quiet: true } };
+const TABLES = { ratings: { only: true }, votes: { only: true }, rio_paladas: { only: true, quiet: true }, corrections: {}, descents: {}, hazards: {}, comments: {}, companion_proposals: {}, cover_proposals: {}, proposals: {}, preguntas: { quiet: true }, community_notice_subs: { only: true, quiet: true }, avisos: { only: true, quiet: true } };
 export async function proposalOwner(db) {
   for (const c of ['cid', 'assigned']) try { await db.prepare(`ALTER TABLE proposals ADD COLUMN ${c} TEXT`).run(); } catch { /* ya existe, o todavía no hay tabla */ }
 }
@@ -87,6 +88,11 @@ export async function linkBrowser(db, uid, cid, proposals = []) {
     }
   }
   if (run.length) await db.batch(run);
+}
+
+/** Lo mismo con la huella ya guardada en una fila (el recordatorio de «Yo también estuve»): solo sus descensos y avisos. */
+export async function linkedRows(db, from, uid) {
+  for (const [t, o] of (await present(db)).filter(([x]) => ['descents', 'avisos', 'community_notice_subs'].includes(x))) await db.prepare(`UPDATE ${o.only ? 'OR IGNORE ' : ''}${t} SET cid = ? WHERE cid = ?`).bind(accountId(uid), from).run();
 }
 
 /**
@@ -141,6 +147,8 @@ export async function accountContents(db, uid) {
   add(groups, 'Preferidos', await count('top_picks', 'uid = ?'));
   add(groups, 'Favoritos, tramos seguidos y ajustes guardados', await count('guardado', 'uid = ?'));
   add(groups, 'Foto de perfil', await count('account_photos', 'uid = ?'));
+  add(groups, 'Paladas en el Remanso', await count('rio_paladas', "cid = 'u:' || ?"));
+  add(groups, 'Salidas relanzadas en el Remanso', await count('rio_relanzar', 'uid = ?'));
   add(groups, 'Votos del calendario', await count('cal_votos', 'uid = ?'));
   add(groups, 'Calendario personalizado', await count('cal_mio', 'uid = ?'));
   add(kept, 'Fotos propuestas para el calendario y ya aceptadas', await count('cal_fotos', "uid = ? AND estado = 'si'"));
@@ -196,6 +204,8 @@ export async function deleteAccount(db, uid, { all = false } = {}) {
   for (const q of giftsOnDelete) if (tables.has('gift_orders')) run.push(db.prepare(q).bind(uid));
   for (const q of activityOnDelete) if (tables.has('push_gotas')) run.push(db.prepare(q).bind(uid));
   for (const q of calFotosOnDelete) if (tables.has('cal_fotos')) run.push(db.prepare(q).bind(uid));
+  if (tables.has('rio_paladas')) run.push(db.prepare('DELETE FROM rio_paladas WHERE cid = ?').bind(id));
+  for (const q of rioOnDelete) if (tables.has('rio_relanzar')) run.push(db.prepare(q).bind(uid));
   if (tables.has('fotos_socios')) run.push(db.prepare('DELETE FROM fotos_socios WHERE quien = ?').bind(id));
   for (const q of fotosOnDelete) if (tables.has('fotos')) run.push(db.prepare(q).bind(id));
   for (const q of savedOnDelete) if (tables.has('guardado')) run.push(db.prepare(q).bind(uid));

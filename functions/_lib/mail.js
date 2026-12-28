@@ -1,6 +1,6 @@
 /**
  * Emails automáticos con Mailjet. Solo los imprescindibles: confirmar una dirección, recuperar una cuenta
- * avisar a alguien de que lo han apuntado en un descenso (_lib/companeros-avisos.js), invitar a un socio, darle la bienvenida a su cuenta de @packrafting.cat (los dos los envía a mano una persona responsable
+ * avisar a alguien de que lo han apuntado en un descenso (_lib/companeros-avisos.js), recordar una sola vez una cuenta a medias (_lib/estuve.js), invitar a un socio, darle la bienvenida a su cuenta de @packrafting.cat (los dos los envía a mano una persona responsable
  * desde /admin/socios/), recordarle cuál es, cuando lo pide, y decirle a quien lo pidió que su propuesta está aprobada.
  * Los envíos a mucha gente no van por aquí: se hacen desde info@packrafting.cat.
  *
@@ -14,7 +14,7 @@ export const CAPS = {
   /** Confirmar direcciones e invitar, juntos, no pueden gastar lo reservado para recuperar cuentas. */
   verifyDay: 100,
   /** Por dirección en 24 horas, cada tipo por su lado: confirmar no puede dejar a nadie sin recuperar su cuenta. */
-  address: { verify: 5, recover: 3, invite: 3, gwelcome: 3, gremind: 3, approved: 5, companion: 2 },
+  address: { verify: 5, recover: 3, invite: 3, gwelcome: 3, gremind: 3, approved: 5, companion: 2, alta: 1 },
   /** Por conexión. */
   ipHour: 10,
 };
@@ -163,6 +163,15 @@ const COMPANION = {
   it: ['Ti hanno aggiunto a una discesa', 'Ti hanno aggiunto a un nuovo tratto', 'Ti hanno aggiunto a {n} discese', 'Ciao {n},', 'Compari come compagno di discesa su The River Guide:', 'Aggiunto da {w}.', 'Vedi nella guida', 'Non c’eri? Scrivici a info@packrafting.cat e lo correggiamo.', 'Ricevi questa email perché questo avviso è attivo nel tuo account. Puoi disattivarlo in «La mia guida»:', 'Finora usavamo la tua email solo per recuperare l’account. Da adesso la usiamo anche per questo avviso, che puoi disattivare quando vuoi.'],
   pl: ['Dodano Cię do spływu', 'Dodano Cię do nowego odcinka', 'Liczba spływów, do których Cię dodano: {n}', 'Cześć, {n}!', 'Widniejesz wśród uczestników w The River Guide:', 'Dodane przez: {w}.', 'Zobacz w przewodniku', 'To pomyłka? Napisz na info@packrafting.cat, a poprawimy.', 'Dostajesz tę wiadomość, bo to powiadomienie jest włączone na Twoim koncie. Możesz je wyłączyć w „Mój przewodnik”:', 'Do tej pory używaliśmy Twojego e-maila tylko do odzyskiwania konta. Od teraz wysyłamy też takie powiadomienia; możesz je wyłączyć w każdej chwili.'],
 };
+/** Cuenta a medias tras «Yo también estuve»: [asunto, saludo, frase con {r}, qué falta, botón, por qué llega, borrar]. Es el único email que recibe. */
+const ALTA = {
+  es: ['Te falta un paso para tu cuenta', 'Hola, {n}:', 'Gracias por decirnos que estuviste en {r}.', 'Para guardar esa salida en tu cuenta solo te falta crearla. No hay contraseña: se entra con la huella, la cara o el PIN del móvil.', 'Acabar mi cuenta', 'Te escribimos porque dejaste tu email en The River Guide. Es el único recordatorio. El enlace vale 14 días y después borramos tu dirección.', 'Borrar mi email ahora'],
+  en: ['One step left for your account', 'Hi {n},', 'Thank you for telling us you were on {r}.', 'To keep that outing in your account, you only need to create it. There is no password: you sign in with your fingerprint, face or phone PIN.', 'Finish my account', 'We are writing because you left your email on The River Guide. This is the only reminder. The link works for 14 days and then we delete your address.', 'Delete my email now'],
+  ca: ['Et falta un pas per al teu compte', 'Hola, {n}:', 'Gràcies per dir-nos que vas ser a {r}.', 'Per guardar aquesta sortida al teu compte només et falta crear-lo. No hi ha contrasenya: s’hi entra amb l’empremta, la cara o el PIN del mòbil.', 'Acabar el meu compte', 'T’escrivim perquè vas deixar el teu correu a The River Guide. És l’únic recordatori. L’enllaç val 14 dies i després esborrem la teva adreça.', 'Esborrar el meu correu ara'],
+  fr: ['Plus qu’une étape pour votre compte', 'Bonjour {n},', 'Merci de nous avoir dit que vous étiez sur {r}.', 'Pour garder cette sortie dans votre compte, il ne reste qu’à le créer. Pas de mot de passe : on se connecte avec l’empreinte, le visage ou le code du téléphone.', 'Terminer mon compte', 'Nous vous écrivons parce que vous avez laissé votre e-mail sur The River Guide. C’est le seul rappel. Le lien est valable 14 jours, puis nous supprimons votre adresse.', 'Supprimer mon e-mail maintenant'],
+  it: ['Manca un passo per il tuo account', 'Ciao {n},', 'Grazie per averci detto che eri su {r}.', 'Per salvare quell’uscita nel tuo account devi solo crearlo. Non c’è password: si entra con l’impronta, il volto o il PIN del telefono.', 'Completa il mio account', 'Ti scriviamo perché hai lasciato la tua email su The River Guide. È l’unico promemoria. Il link vale 14 giorni e poi cancelliamo il tuo indirizzo.', 'Cancella ora la mia email'],
+  pl: ['Został jeden krok do Twojego konta', 'Cześć, {n}!', 'Dziękujemy za informację o udziale w spływie: {r}.', 'Aby zachować ten spływ na swoim koncie, wystarczy je utworzyć. Bez hasła: logujesz się odciskiem palca, twarzą lub PIN-em telefonu.', 'Dokończ zakładanie konta', 'Piszemy, bo podano ten e-mail w The River Guide. To jedyne przypomnienie. Link działa 14 dni, potem usuwamy adres.', 'Usuń teraz mój e-mail'],
+};
 const SHOWN = 10; // descensos en un mismo email
 
 export function compose(kind, lang, url, { name = '', google = '', again = false, route = '', edit = false, trips = [], prefs = '', first = false } = {}) {
@@ -174,6 +183,14 @@ export function compose(kind, lang, url, { name = '', google = '', again = false
       Subject: `${subject} · The River Guide`,
       TextPart: `${hi}\n\n${line}\n\n${list.map((x) => `- ${x.place}${x.rest ? `. ${x.rest}` : ''}`).join('\n')}${more && `\n${more}`}\n\n${button}: ${url}\n\n${wrong}\n\n${first ? `${change}\n\n` : ''}${foot} ${prefs}\n\nPackrafting.cat`,
       HTMLPart: `<div lang="${l}" style="font:16px/1.5 sans-serif;color:#1d2b33;max-width:520px"><p>${esc(hi)}</p><p>${line}</p>${list.map((x) => `<p><b>${esc(x.place)}</b>${x.rest ? `<br>${esc(x.rest)}` : ''}</p>`).join('')}${more && `<p>${more}</p>`}<p><a href="${esc(url)}" style="display:inline-block;background:#0d5f82;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none">${button}</a></p><p>${wrong}</p>${first ? `<p>${change}</p>` : ''}<p style="${small}">${foot} <a href="${esc(prefs)}">${esc(prefs)}</a></p><p>Packrafting.cat</p></div>`,
+    };
+  }
+  if (kind === 'alta') {
+    const l = mailLang(lang), [subject, hello, thanks, text, button, foot, drop] = ALTA[l], hi = hello.replace('{n}', () => name), small = 'font-size:14px;color:#52626c', line = (wrap) => thanks.replace('{r}', () => wrap(route || 'The River Guide'));
+    return {
+      Subject: `${subject} · The River Guide`,
+      TextPart: `${hi}\n\n${line((r) => r)}\n\n${text}\n\n${button}: ${url}\n\n${foot}\n\n${drop}: ${prefs}\n\nPackrafting.cat`,
+      HTMLPart: `<div lang="${l}" style="font:16px/1.5 sans-serif;color:#1d2b33;max-width:520px"><p>${esc(hi)}</p><p>${line((r) => `<b>${esc(r)}</b>`)}</p><p>${text}</p><p><a href="${esc(url)}" style="display:inline-block;background:#0d5f82;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none">${button}</a></p><p style="${small}">${foot} <a href="${esc(prefs)}">${drop}</a></p><p>Packrafting.cat</p></div>`,
     };
   }
   if (kind === 'approved') {

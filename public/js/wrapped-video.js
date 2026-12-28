@@ -15,10 +15,11 @@ const ease = (u) => (u < 0.5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2);
 export function frame(cv, tmp, scenes, sec) {
   let i = 0, start = 0; while (i < scenes.length - 1 && sec >= start + (scenes[i].span || 1) * HOLD) { start += (scenes[i].span || 1) * HOLD; i++; }
   const into = sec - start, at = (k, s) => ({ ...scenes[k], t: Math.min(1, Math.max(0, s / HOLD / (scenes[k].span || 1))), flow: sec * 0.35 });
-  draw(cv, at(i, into));
+  const paint = (c, s) => (s.paint || draw)(c, s); // cada escena puede traer su propio dibujo (compartir-lienzo.js)
+  paint(cv, at(i, into));
   if (!i || into >= PUSH) return;
   const x = cv.getContext('2d'), dx = ease(into / PUSH) * cv.width; x.setTransform(1, 0, 0, 1, 0, 0);
-  tmp.getContext('2d').drawImage(cv, 0, 0); draw(cv, at(i - 1, 99)); x.setTransform(1, 0, 0, 1, 0, 0);
+  tmp.getContext('2d').drawImage(cv, 0, 0); paint(cv, at(i - 1, 99)); x.setTransform(1, 0, 0, 1, 0, 0);
   const g = cv.getContext('2d'); g.drawImage(cv, -dx, 0); g.drawImage(tmp, cv.width - dx, 0);
 }
 

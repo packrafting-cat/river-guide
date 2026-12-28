@@ -1,0 +1,37 @@
+/* «Yo también estuve» (js/el-rio-estuve.js): una hoja que sube desde abajo. Mismas letras y espacios que el-rio.css; la escena del remero va en escena.css. */
+.es{width:min(480px,100vw);max-width:100vw;max-height:min(92dvh,760px);box-sizing:border-box;margin:auto auto 0;padding:0;border:0;border-radius:20px 20px 0 0;background:var(--er-bg);color:var(--ink);font-size:15px;line-height:1.45;overflow:hidden}.es[open]{display:flex;flex-direction:column}.es::backdrop{background:#0b2230b8}
+@media (min-width:600px){.es{margin:auto;border-radius:20px}}
+.es-in{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;padding:24px 20px calc(16px + env(safe-area-inset-bottom))}.es-in.es-top{padding:0}.es-body{padding:20px 20px calc(16px + env(safe-area-inset-bottom));text-align:center}
+.es h2{margin:0;padding-right:44px;font:850 28px/1.15 "RG Archivo",system-ui,sans-serif;text-wrap:balance;outline:0}.es-body h2{padding:0}.es p{margin:8px 0 0}.es-sub{color:var(--muted)}.es [hidden]{display:none!important}
+.es-x{position:absolute;z-index:2;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--er-soft);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.es-demo{flex:none;margin:0!important;padding:6px 16px;background:#ffc43d;color:#10222b;font-size:13px;text-align:center}
+.es-msg{color:#b3261e;font-weight:600;font-size:14px}[data-theme=dark] .es-msg{color:#ffb4ab}.es-msg:empty{display:none}.es-note{font-size:13px;color:var(--muted)}
+.es .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;box-sizing:border-box;font-size:15px}.es .btn:not(.primary){border-color:transparent;background:var(--er-soft);color:var(--ink)}
+.es-link{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:0 auto;padding:0 12px;border:0;background:none;color:var(--accent-ink);font:inherit;font-weight:600;cursor:pointer}.is-busy{opacity:.6}
+.es-acts{margin-top:20px}.es form{margin-top:16px}.es form .btn,.es-foot .btn+.btn{margin-top:8px}
+.es label:not(.btn,.fsub-priv){display:block;font-weight:600;text-align:left}.es input:not([type=file],[type=checkbox]),.es textarea{display:block;width:100%;min-height:48px;box-sizing:border-box;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;font-weight:400}
+
+/* ¿Quién eres? */
+.es-in.es-pick{padding-bottom:0}
+.es-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:4px;margin:12px -8px 0;min-height:240px;align-content:start}
+.es-grid button{display:grid;justify-items:center;align-content:start;gap:6px;padding:10px 4px;border:0;border-radius:14px;background:none;color:inherit;font:inherit;font-size:13px;line-height:1.25;font-weight:600;cursor:pointer;overflow-wrap:anywhere}
+.es-grid .es-face{width:72px;height:72px;font-size:28px;border:0;transition:transform .15s}.es-grid button:active .es-face{transform:scale(.94)}
+.es-grid [aria-pressed=true]{background:var(--er-soft)}.es-grid [aria-pressed=true] .es-face{box-shadow:0 0 0 3px var(--er-bg),0 0 0 6px #12766d}
+.es-foot{position:sticky;bottom:0;margin:12px -20px 0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:var(--er-bg);box-shadow:0 -1px 0 var(--line),0 -8px 16px #0b22300f}.es-foot .es-msg{margin:0 0 8px}
+.es-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.es-foot .btn+.es-two{margin-top:8px}.es .es-foot .es-two .btn{margin:0;padding-inline:8px}
+.es-none{padding:24px 0;text-align:center;color:var(--muted)}
+
+/* Gracias */
+.es-scene{position:relative;height:180px;overflow:hidden}.es-box{padding:16px;border-radius:14px;background:var(--er-soft)}.es-box label b,.es-box label span{display:block}.es-box label b{font-size:17px}.es-box label span{font-weight:400;color:var(--muted);margin-bottom:8px}.es-box input{margin-top:0;background:var(--er-bg)}
+.es-rows{display:grid;gap:8px;margin-top:16px}.es-rows:empty{display:none}.es-row{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 16px;border:0;border-radius:14px;background:var(--er-soft);color:inherit;font:inherit;text-align:left;cursor:pointer}.es-row i{font-style:normal;font-size:24px;width:32px;text-align:center}.es-row b,.es-row small{display:block}.es-row small{font-size:13px;color:var(--muted)}.es-row.is-ok i{color:#12766d;font-weight:800}
+
+/* Entrevista */
+.es-talk{min-height:420px;box-sizing:border-box;display:flex;flex-direction:column}.es-talk .es-acts{margin-top:auto;padding-top:20px}.es-talk h2{padding:0}
+.es-bar{display:flex;align-items:center;justify-content:space-between;margin:-12px 44px 4px -8px;color:var(--muted);font-size:13px}.es-bar .es-link{margin:0}.es-bar [data-prev]{font-size:28px;line-height:1}.es-talk progress{appearance:none;flex:none;width:100%;height:4px;margin:0 0 20px;border:0;border-radius:4px;background:var(--er-soft);overflow:hidden}.es-talk progress::-webkit-progress-bar{background:var(--er-soft)}.es-talk progress::-webkit-progress-value{background:#12766d}.es-talk progress::-moz-progress-bar{background:#12766d}
+.es-opts{display:grid;gap:8px;margin-top:20px}.es-opts button{min-height:52px;padding:8px 16px;border:0;border-radius:14px;background:var(--er-soft);color:inherit;font:inherit;font-weight:600;text-align:left;cursor:pointer}.es-opts [aria-pressed=true]{background:#12766d;color:#fff}
+.es-stars{display:grid;gap:4px;margin-top:16px}.es-stars>div{display:flex;align-items:center;justify-content:space-between;font-weight:600}.es-stars [role=group]{display:flex}.es-stars button{width:44px;height:44px;padding:0;border:0;background:none;color:var(--line);font-size:28px;line-height:1;cursor:pointer}.es-stars .on{color:#e8a100}
+.es-open{margin-top:16px}
+@media (hover:hover){.es-grid button:hover,.es-opts button:hover:not([aria-pressed=true]){box-shadow:inset 0 0 0 2px var(--line)}}
+@media (prefers-reduced-motion:no-preference){.es[open]{animation:es-up .28s cubic-bezier(.2,.8,.3,1)}}@keyframes es-up{from{transform:translateY(60px);opacity:0}}
+/* Fotos */
+.es-up{margin-top:16px}.es-up .btn.primary{width:auto}.es-up .fsub-add{width:100%}.es-up .fsub-note,.es-up .data-note{font-size:13px}.es-good{color:#12766d}[data-theme=dark] .es-good{color:#6fe0d3}.es-fake .fsub-msg{display:none}
