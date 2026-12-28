@@ -10,8 +10,8 @@ import { cid } from './comunidad.js?v=7';
 import { creditHtml, mountCredit, readCredit } from './credits.js?v=2';
 import { mountCommunityNotices } from './community-notices.js?v=1';
 
-/** sid: tramo ya elegido (enlace desde otra página). onNew(río): dar de alta un tramo que no está. */
-export async function descentScreen(root, { sid = '', onExit, onNew }) {
+/** sid y day: tramo y día ya elegidos (enlace desde otra página). onNew(río): dar de alta un tramo que no está. */
+export async function descentScreen(root, { sid = '', day = '', onExit, onNew }) {
   root.innerHTML = descensoWait();
   const index = await loadIndex(), names = riverNames(index);
   const first = index.find((s) => s.id === sid);
@@ -65,7 +65,7 @@ export async function descentScreen(root, { sid = '', onExit, onNew }) {
       <p class="pp-msg err" role="alert" hidden></p>
       ${dataNote()}
       <div class="pp-wiz-nav"><button type="button" class="pp-btn alt" data-back>Atrás</button><span class="grow"></span><button type="button" class="pp-btn" data-send>Enviar el descenso</button></div></section>`;
-    const f = mountDescentForm(root.querySelector('[data-ds]'), { sid: s.id, onChange: () => { err.hidden = true; } });
+    const f = mountDescentForm(root.querySelector('[data-ds]'), { sid: s.id, value: day ? { date: day } : {}, onChange: () => { err.hidden = true; } });
     mountCredit(root);
     const err = root.querySelector('.pp-msg.err'), btn = root.querySelector('[data-send]');
     const same = () => pick(names.find((r) => r.k === riverKey(s.r) && r.c === mainCountry(s.c, s.cs)) || null);

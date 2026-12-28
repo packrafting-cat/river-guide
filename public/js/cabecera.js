@@ -16,7 +16,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const onMine = /^(\/(en|ca|fr|it|pl))?\/mi\//.test(location.pathname);
 
 /** Lo que no está en el menú principal. También lo usa la barra de /admin/ (admin/barra.js). */
-export const MORE = [['Tu Wrapped del año', '/wrapped/'], ['Estadísticas', '/estadisticas/'], ['Compañeros', '/companeros/'], ['Podios', '/podios/'], ['Gotas y regalos', '/gotas/'], ['Material', '/material/'], ['Compras conjuntas', '/compras/']];
+export const MORE = [['Quedadas', '/quedadas/'], ['Tu Wrapped del año', '/wrapped/'], ['Estadísticas', '/estadisticas/'], ['Compañeros', '/companeros/'], ['Podios', '/podios/'], ['Gotas y regalos', '/gotas/'], ['Material', '/material/'], ['Compras conjuntas', '/compras/']];
 
 let name = read(local, FLAG) ? read(local, NAME) || '' : '';
 // Solo para enseñar el enlace desde el principio: quién puede administrar lo decide siempre el servidor.

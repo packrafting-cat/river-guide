@@ -21,7 +21,7 @@ const INDEX = [{ id: 'mijares', r: 'Mijares', s: 'Sitjar', c: 'España', k: 3 },
 const EVENTS = [{ id: 'e1', key: 'evento:e1', name: 'Encuentro', title: 'Encuentro' }];
 const EVENT = 'event:e1', PEOPLE = [{ id: 'ana', name: 'Ana' }, { id: 'pep', name: 'Pep' }];
 async function setup() {
-  const db = d1(), env = { DB: db, ADMIN_TOKEN: 'fixture', ASSETS: { fetch: async (u) => {
+  const db = d1(), env = { DB: db, ADMIN_TOKEN: 'fixture', ACCOUNTS: 'on', ASSETS: { fetch: async (u) => {
     const p = new URL(u.url || u).pathname;
     return p === '/data/index.json' ? Response.json(INDEX) : p.startsWith('/data/sections/') ? new Response('', { status: 404 }) : Response.json(p === '/data/eventos.json' ? EVENTS : p === '/data/companeros.json' ? PEOPLE : []);
   } } };
@@ -35,7 +35,7 @@ async function setup() {
   assert.ok(cookies.ana.startsWith(COOKIE));
   const call = (fn, base) => async (who, path, body) => {
     const headers = { origin: 'https://t.example', 'content-type': 'application/json', ...(cookies[who] ? { cookie: cookies[who] } : {}) };
-    const r = await fn({ request: new Request(`https://t.example/api/${base}/${path}`, { method: body ? 'POST' : 'GET', headers, ...(body ? { body: JSON.stringify(body) } : {}) }), env, params: { path: path.split('/') } });
+    const r = await fn({ request: new Request(`https://t.example/api/${base}/${path}`, { method: body ? 'POST' : 'GET', headers, ...(body ? { body: JSON.stringify(body) } : {}) }), env, params: { path: path.split('?')[0].split('/') } });
     return { status: r.status, ...await r.json() };
   };
   const com = call(community, 'community'), ref = call(referencias, 'referencias');
@@ -114,4 +114,14 @@ test('portada: sale si no había ninguna; sustituir otra se revisa', async () =>
   assert.equal((await cover(1)).pending, false);
   assert.equal((await cover(2)).pending, true);
   assert.deepEqual(state('cover_proposals'), ['ok', 'open']);
+});
+
+test('insignia: la tiene mientras dure la marca, y se ve en los agradecimientos', async () => {
+  const { ref, com, send } = await setup();
+  await send('ana', 'descent', { sid: 'ara', date: day, credit: 'Ana' });
+  const has = async (who) => (await com(who, `mine?cid=navegador-de-${who}-0`)).badges.find((x) => x.id === 'confianza').level;
+  const shown = async () => ((await com('', 'credits/ara')).credits[0].badges || []).some((x) => x.id === 'confianza');
+  assert.deepEqual([await has('ana'), await has('pep'), await shown()], [1, 0, true]);
+  await ref('jefa', 'admin', { uid: 'ana', kind: 'confianza', on: false });
+  assert.deepEqual([await has('ana'), await shown()], [0, false]);
 });

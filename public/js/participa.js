@@ -5,7 +5,7 @@ import { getSettings } from './settings.js?v=3';
 import { loadAccount } from './cuenta.js?v=7';
 import { descentsOf, getMe } from './me.js';
 import { mountRiver } from './regalos.js?v=1';
-import { chip } from './insignias.js?v=2';
+import { chip } from './insignias.js?v=3';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);

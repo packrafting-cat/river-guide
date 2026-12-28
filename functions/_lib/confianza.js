@@ -3,7 +3,7 @@
  * comprobaciones automáticas (public/js/review-checks.js) vean un conflicto. Entonces espera revisión, como lo de todos.
  *
  * La marca es un reconocimiento más («confianza», en ref_honors): solo la pone quien es responsable («accesos») en
- * /admin/reconocimientos/, y no se dice en público. Ser socio no la da por sí solo.
+ * /admin/reconocimientos/. Da la insignia «De confianza», que se quita con la marca. Ser socio no la da por sí solo.
  * auto_ok apunta qué se publicó así, para poder repasarlo y retirarlo en /admin/revision/. No guarda de quién es.
  */
 import { ensureAuth } from './auth.js';

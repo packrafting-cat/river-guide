@@ -1,7 +1,7 @@
 // Mensajes destacados: qué se enseña y qué cuenta como leído. Sin DOM: lo usan la web, el servidor y las pruebas.
 export const KINDS = { importante: ['📣', 'Importante'], novedad: ['✨', 'Novedad'], funcion: ['🛠️', 'Nueva función'], correccion: ['🔧', 'Corrección'], evento: ['📅', 'Evento'] };
 /** Avisos personales: no se escriben a mano, salen de los tramos que sigues de lo que envías de tus compras conjuntas y de los descensos en que te apuntan. */
-export const PERSONAL = { tramos: ['🔔', 'Mis tramos'], aportaciones: ['🙌', 'Mis aportaciones'], compras: ['🛒', 'Compras conjuntas'], companeros: ['🛶', 'Descensos con compañeros'], calendario: ['📅', 'Calendario de socios'] };
+export const PERSONAL = { tramos: ['🔔', 'Mis tramos'], aportaciones: ['🙌', 'Mis aportaciones'], compras: ['🛒', 'Compras conjuntas'], companeros: ['🛶', 'Descensos con compañeros'], quedadas: ['🛶', 'Quedadas'], calendario: ['📅', 'Calendario de socios'] };
 /** Las correcciones se quedan en la lista: ni flotan ni suman al número de la campana. */
 export const quiet = (kind) => kind === 'correccion';
 export const LANGS = ['ca', 'en', 'fr', 'it', 'pl'];

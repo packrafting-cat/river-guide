@@ -1,5 +1,5 @@
 /**
- * Gotas e insignias. Solo cuenta lo aprobado, salvo las gotas por activar los push (_lib/activity.js).
+ * Gotas e insignias. Solo cuenta lo aprobado, salvo las gotas por activar los push (_lib/activity.js) y las de las quedadas (_lib/quedadas.js).
  *
  * Tabla «awards»: una fila por aportación aprobada y categoría, con las gotas que valía ese día (cambiar POINTS no toca
  * lo ya ganado). No guarda de quién es: se sabe por el «cid» de la aportación, así que unir o borrar una cuenta no
@@ -8,6 +8,7 @@
  */
 import { during } from '../../public/js/reto-datos.js';
 import { pushRows } from './activity.js';
+import { meetRows } from './quedadas.js';
 
 export const POINTS = { hazard: 50, range: 40, section: 40, correction: 20, gpx: 20, photo: 5 };
 /** Datos de un descenso: 25 como mucho. */
@@ -17,6 +18,8 @@ const DESCENT_MAX = 25;
 const COMPLETE = 15;
 const OLD_DAYS = 365;
 export const MONTH_CAP = 100;
+/** Lo que entra en ese tope. meetlead y meet: convocar una quedada e ir (_lib/quedadas.js). */
+const CAPPED = ['descent', 'photo', 'meetlead', 'meet'];
 export const EXPIRY_MONTHS = 24;
 /** Categorías que elige quien revisa una corrección. */
 export const CORRECTION_CATS = ['correction', 'range', 'gpx'];
@@ -39,6 +42,7 @@ export const BADGES = [
   { id: 'habitual', steps: [10, 50, 150], count: (r, x) => x.dias || 0 },
   { id: 'pionero', steps: [1], count: (r, x) => x.pionero || 0 },
   { id: 'honor', steps: [1], count: (r, x) => x.honor || 0 },
+  { id: 'confianza', steps: [1], count: (r, x) => x.confianza || 0 },
 ];
 
 /** ref: columna con la que se une a la aportación; ok: estados aprobados. */
@@ -118,6 +122,7 @@ export async function awardsOf(db, ids) {
     for (const { cid, complete, ...r } of results) out[cid].push({ ...r, full: !!complete });
   }
   for (const { uid, ...r } of await pushRows(db, ids.filter((x) => x.startsWith('u:')).map((x) => x.slice(2)))) out[`u:${uid}`].push(r);
+  for (const { uid, ...r } of await meetRows(db, ids.filter((x) => x.startsWith('u:')).map((x) => x.slice(2)))) out[`u:${uid}`].push(r);
   return out;
 }
 
@@ -135,7 +140,7 @@ export async function catchUp(db, id, ctx) {
 
 const addMonths = (iso, n) => { const d = new Date(iso); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString(); };
 /**
- * Saldo a partir de las filas. Descensos y fotos: MONTH_CAP al mes entre los dos, y el mismo tramo una vez al día.
+ * Saldo a partir de las filas. Descensos, fotos y quedadas: MONTH_CAP al mes entre todos, y el mismo tramo una vez al día.
  * Tras EXPIRY_MONTHS sin aportar nada, el saldo vuelve a cero; una aportación lo renueva entero.
  * Los push (bonus) no renuevan: solo abren el plazo si no había nada antes.
  * spent: canjes sin cancelar, [{ price, at, name }]. Canjear no renueva el saldo.
@@ -154,7 +159,7 @@ export function balance(rows, now = new Date().toISOString(), spent = []) {
       if (p && r.day?.length === 10 && seen.has(k)) { p = 0; why = 'repeated'; }
       seen.add(k);
     }
-    if (p && (r.cat === 'descent' || r.cat === 'photo')) {
+    if (p && CAPPED.includes(r.cat)) {
       const m = r.at.slice(0, 7), left = MONTH_CAP - (month[m] || 0);
       if (p > left) { p = Math.max(0, left); why = 'cap'; }
       month[m] = (month[m] || 0) + p;

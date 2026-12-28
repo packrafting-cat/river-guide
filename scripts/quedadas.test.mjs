@@ -1,0 +1,150 @@
+/** Quedadas «Hoy vamos a remar». */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
+import { onRequest as api } from '../functions/api/quedadas/[[path]].js';
+import { ensureAuth, openSession } from '../functions/_lib/auth.js';
+import { deleteAccount } from '../functions/_lib/accounts.js';
+import { EMAIL_TABLES } from '../functions/_lib/emails.js';
+import { awardsOf, balance } from '../functions/_lib/awards.js';
+import { ensureReferences } from '../functions/_lib/references.js';
+import { meetTick } from '../functions/_lib/quedadas-avisos.js';
+import { tidyMeets } from '../functions/_lib/quedadas.js';
+import { ANYWHERE, calendarUrl, coincide, firstDay, leadOf, mapUrl, plusDays, readAnswer, readMeet, shareText, titleOf, todayIn } from '../public/js/quedadas-modelo.js';
+
+const SITE = 'https://kayak-whitewater-river-guide.packrafting.cat', today = todayIn(), soon = plusDays(today, 3);
+function d1() {
+  const sql = new DatabaseSync(':memory:');
+  const make = (q, args = []) => ({
+    bind: (...v) => make(q, v),
+    async first() { return sql.prepare(q).get(...args) ?? null; },
+    async all() { return { results: sql.prepare(q).all(...args) }; },
+    async run() { return { meta: { changes: Number(sql.prepare(q).run(...args).changes) } }; },
+  });
+  return { sql, prepare: (q) => make(q), async batch(l) { const r = []; for (const s of l) r.push(await s.run()); return r; } };
+}
+/** ana y leo son socios; pau y eva solo tienen cuenta. */
+async function site() {
+  const S = { river: 'Ésera', section: 'Campo - Silla', region: 'Aragón', grade: 'II-III' };
+  const env = { DB: d1(), ACCOUNTS: 'on', ASSETS: { fetch: async (u) => new Response(JSON.stringify(S), { status: /\/rio-[ab]\.json$/.test(u.pathname) ? 200 : 404 }) } }, cookies = {};
+  await ensureAuth(env.DB); await ensureReferences(env.DB); for (const q of EMAIL_TABLES) env.DB.sql.exec(q);
+  for (const id of ['ana', 'leo', 'pau', 'eva']) {
+    env.DB.sql.prepare("INSERT INTO auth_users VALUES (?, ?, 'user', 'active', 1, NULL)").run(id, id.toUpperCase());
+    env.DB.sql.prepare("INSERT INTO auth_credentials (id, user_id, rp_id, public_key, alg, created) VALUES (?, ?, 'x', 'x', -7, 1)").run(`c-${id}`, id);
+    cookies[id] = (await openSession(env.DB, { userId: id, credentialId: `c-${id}`, role: 'user' })).split(';')[0];
+  }
+  for (const id of ['ana', 'leo']) env.DB.sql.prepare("INSERT INTO ref_honors (uid, kind, created) VALUES (?, 'socio', '2026-01-01')").run(id);
+  const go = async (path, as, method = 'GET', body) => {
+    const r = await api({ env, params: { path: path.split('/').filter(Boolean) }, request: new Request(`${SITE}/api/quedadas/${path}`, { method, headers: { origin: SITE, ...(as ? { cookie: cookies[as] } : {}) }, body: body && JSON.stringify(body) }) });
+    return { s: r.status, j: await r.json() };
+  };
+  const bell = (id) => env.DB.sql.prepare('SELECT m.title FROM avisos a JOIN messages m ON m.id = a.mid WHERE a.cid = ? ORDER BY m.id').all(`u:${id}`).map((x) => x.title);
+  return { env, go, bell };
+}
+
+test('exprés: con el tramo y el día basta, solo para socios, y avisa a todas las cuentas', async () => {
+  const { go, bell } = await site();
+  assert.equal((await go('', null, 'POST', { sid: 'rio-a', day: soon })).s, 401);
+  assert.equal((await go('', 'pau', 'POST', { sid: 'rio-a', day: soon })).s, 403);
+  assert.equal((await go('', 'ana', 'POST', { sid: 'nada', day: soon })).s, 400);
+  const { s, j } = await go('', 'ana', 'POST', { sid: 'rio-a', day: soon, who: 'todos' });
+  assert.equal(s, 201);
+  assert.equal((await go('', 'ana', 'POST', { sid: 'rio-a', day: soon })).s, 409, 'repetida');
+  assert.deepEqual([bell('ana').length, bell('leo').length, bell('pau').length], [0, 1, 1]);
+  assert.match(bell('pau')[0], /vamos a remar el río Ésera/);
+  assert.equal((await go('proximas')).j.list[0].id, j.id);
+  assert.equal((await go('', 'ana', 'POST', { sid: 'rio-b', day: soon })).s, 201);
+  assert.equal((await go('', 'ana', 'POST', { sid: 'rio-b', day: today })).s, 201);
+  assert.equal((await go('', 'ana', 'POST', { sid: 'rio-a', day: today })).s, 429, 'como mucho tres al día');
+});
+test('sin cuenta no sale quién va; el punto de encuentro, solo para quien se apunta; nunca los ids', async () => {
+  const { go } = await site();
+  await go('', 'ana', 'POST', { sid: 'rio-a', day: soon, time: '09:30', place: 'Bar del Puente', map: 'https://maps.app.goo.gl/abc', note: 'Secreto', gear: 'Casco', who: 'todos' });
+  for (const p of ['', 'proximas']) {
+    const t = JSON.stringify((await go(p)).j);
+    assert.match(t, /Ésera/); assert.doesNotMatch(t, /Puente|Secreto|ANA|09:30|"ana"|Casco/);
+  }
+  const see = async (id) => (await go('', id)).j.list[0], before = await see('pau');
+  assert.deepEqual([before.place, before.map, before.hidden], ['', '', true]); assert.doesNotMatch(JSON.stringify(before), /Puente|maps\.app/);
+  assert.equal((await see('ana')).place, 'Bar del Puente');
+  await go(`${before.id}/ir`, 'pau', 'POST', { answer: 'maybe', ready: true });
+  const m = await see('pau');
+  assert.equal(m.place, 'Bar del Puente'); assert.equal(m.hidden, false);
+  await go(`${before.id}/ir`, 'pau', 'DELETE'); assert.equal((await see('pau')).place, '');
+  await go(`${before.id}/ir`, 'pau', 'POST', { answer: 'maybe' });
+  await go(`${before.id}/fuera`, 'ana', 'POST', { who: (await see('ana')).people.find((p) => p.name === 'PAU').k }); assert.equal((await see('pau')).place, '', 'fuera'); assert.equal(m.people[0].name, 'ANA'); assert.doesNotMatch(JSON.stringify(m), /"ana"|"pau"/);
+});
+test('apuntarse: socios o todos, lo que pide quien convoca, coches y material', async () => {
+  const { env, go, bell } = await site(), at = (id) => go('', id).then((r) => r.j.list[0]);
+  const id = (await go('', 'ana', 'POST', { sid: 'rio-a', day: soon, who: 'socios', level: 3, cars: true, lending: true })).j.id;
+  assert.equal((await go(`${id}/ir`, 'pau', 'POST', { answer: 'yes', ready: true })).s, 403);
+  assert.equal((await go(`${id}/ir`, 'leo', 'POST', { answer: 'yes' })).s, 400, 'falta confirmar el nivel');
+  assert.equal((await go(`${id}/ir`, 'leo', 'POST', { answer: 'yes', ready: true, car: true, seats: 99, lend: 'Un neopreno M' })).s, 200);
+  const leo = (await at('ana')).people.find((p) => p.name === 'LEO');
+  assert.deepEqual([leo.car, leo.seats, leo.lend], [1, 8, 'Un neopreno M']);
+  assert.deepEqual(bell('ana'), ['🛶 LEO se apunta']);
+  assert.equal((await go(`${id}`, 'leo', 'PUT', { day: soon })).s, 403);
+  assert.equal((await go(`${id}`, 'ana', 'PUT', { day: soon, who: 'todos', place: 'Playa de Campo', time: '10:00' })).s, 200);
+  assert.ok(bell('leo').some((t) => /Cambia la quedada/.test(t)));
+  assert.equal((await go(`${id}/ir`, 'pau', 'POST', { answer: 'maybe' })).s, 200);
+  assert.equal((await go(`${id}/fuera`, 'leo', 'POST', { who: 1 })).s, 403);
+  const pau = (await at('ana')).people.find((p) => p.name === 'PAU');
+  assert.equal((await go(`${id}/fuera`, 'ana', 'POST', { who: pau.k })).s, 200);
+  assert.equal((await go(`${id}/ir`, 'pau', 'POST', { answer: 'yes' })).s, 403, 'quien se queda fuera no vuelve a entrar');
+  assert.deepEqual([(await at('pau')).people, (await at('pau')).out], [[], true]);
+  assert.equal((await go(`${id}/estado`, 'leo', 'POST', { status: 'sure' })).s, 403);
+  assert.equal((await go(`${id}/estado`, 'ana', 'POST', { status: 'cancelled' })).s, 200);
+  assert.ok(bell('leo').some((t) => /cancelada/.test(t))); assert.ok(!bell('pau').some((t) => /cancelada/.test(t)));
+  assert.equal((await go(`${id}/ir`, 'leo', 'DELETE')).s, 409);
+  assert.equal(env.DB.sql.prepare('SELECT COUNT(*) AS n FROM meets').get().n, 1);
+});
+test('después: la asistencia da gotas una vez al día y solo si fueron dos o más', async () => {
+  const { env, go, bell } = await site();
+  const a = (await go('', 'ana', 'POST', { sid: 'rio-a', day: today, who: 'todos' })).j.id, b = (await go('', 'ana', 'POST', { sid: 'rio-b', day: today, who: 'todos' })).j.id;
+  for (const id of [a, b]) await go(`${id}/ir`, 'pau', 'POST', { answer: 'yes' });
+  const people = async (id) => { const { list, recent } = (await go('', 'ana')).j; return [...list, ...recent].find((m) => m.id === id).people; };
+  const ks = async (id) => (await people(id)).map((p) => p.k);
+  assert.equal((await go(`${a}/asistencia`, 'pau', 'POST', { who: [] })).s, 403);
+  await go(`${a}/asistencia`, 'ana', 'POST', { who: [(await ks(a))[0]] });
+  const points = async () => { const x = await awardsOf(env.DB, ['u:ana', 'u:pau']); return ['ana', 'pau'].map((u) => balance(x[`u:${u}`]).total); };
+  assert.deepEqual(await points(), [0, 0], 'una sola persona no es una quedada');
+  await go(`${a}/asistencia`, 'ana', 'POST', { who: await ks(a) }); await go(`${b}/asistencia`, 'ana', 'POST', { who: await ks(b) });
+  assert.deepEqual(await points(), [20, 5]);
+  assert.ok(bell('pau').some((t) => /Qué tal fue/.test(t)));
+  assert.equal((await go('', 'pau')).j.recent.length, 2);
+});
+test('«Tengo ganas de remar»: solo socios, y avisa a quien coincide', async () => {
+  const { go, bell } = await site(), w = { start: soon, end: plusDays(soon, 1), zone: 'Aragón' };
+  assert.equal((await go('ganas', 'pau', 'POST', w)).s, 403);
+  await go('ganas', 'ana', 'POST', w);
+  assert.equal((await go('ganas', 'leo', 'POST', { ...w, zone: ANYWHERE })).j.match, 1);
+  assert.match(bell('ana')[0], /Coincides/); assert.equal(bell('leo').length, 0);
+  assert.equal((await go('', 'leo')).j.wants.length, 2); assert.equal((await go('', 'pau')).j.wants.length, 0); assert.equal((await go('')).j.wants.length, 0);
+  assert.ok(!coincide({ ...w, zone: 'Galicia' }, w));
+});
+test('víspera, día siguiente, limpieza a los 30 días y borrado de cuenta', async () => {
+  const { env, go, bell } = await site(), sql = env.DB.sql;
+  const id = (await go('', 'ana', 'POST', { sid: 'rio-a', day: plusDays(today, 1), who: 'todos', place: 'Bar' })).j.id;
+  await go(`${id}/ir`, 'pau', 'POST', { answer: 'yes' });
+  const n = bell('pau').length, at = (day, h) => new Date(`${day}T${h}:00:00Z`);
+  await meetTick(env.DB, at(today, '10')); assert.equal(bell('pau').length, n);
+  await meetTick(env.DB, at(today, '18')); await meetTick(env.DB, at(today, '18')); assert.equal(bell('pau').length, n + 1, 'un solo recordatorio');
+  await meetTick(env.DB, at(plusDays(today, 2), '12')); assert.ok(bell('ana').includes('¿Quién fue al río?'));
+  await tidyMeets(env.DB, plusDays(today, 20)); assert.equal(sql.prepare('SELECT place FROM meets').get().place, 'Bar');
+  await tidyMeets(env.DB, plusDays(today, 40)); assert.equal(sql.prepare('SELECT place FROM meets').get().place, '');
+  await deleteAccount(env.DB, 'ana');
+  assert.equal(sql.prepare('SELECT status FROM meets').get().status, 'cancelled');
+  assert.doesNotMatch(JSON.stringify([sql.prepare('SELECT * FROM meets').all(), sql.prepare('SELECT * FROM meet_people').all()]), /"ana"/);
+});
+test('textos: título, WhatsApp sin punto de encuentro, calendario y mapas', () => {
+  const m = { river: 'Ésera', section: 'Campo - Silla', day: '2026-12-27', time: '', place: 'Bar del Puente', level: 3, status: 'open' };
+  assert.equal(titleOf(m, '2026-12-27'), 'Hoy vamos a remar el río Ésera'); assert.equal(leadOf(m, '2026-12-26'), 'Mañana vamos a remar el río');
+  assert.match(leadOf(m, '2026-12-23'), /^El domingo vamos/); assert.match(leadOf(m, '2026-12-28'), /^Ayer remamos/);
+  assert.equal(titleOf({ ...m, river: 'Cap de Creus', kind: 'sea' }, '2026-12-27'), 'Hoy vamos a remar en Cap de Creus'); assert.equal(titleOf({ ...m, river: 'Río Negro' }, '2026-12-27'), 'Hoy vamos a remar Río Negro');
+  const t = shareText(m, '2026-12-27', 'https://x.test/q'); assert.doesNotMatch(t, /Puente/); assert.match(t, /grado III/); assert.ok(t.endsWith('https://x.test/q'));
+  assert.match(calendarUrl(m, 'u'), /dates=20261227%2F20261228/);
+  assert.equal(firstDay(new Date('2026-12-27T08:00:00Z')), '2026-12-27'); assert.equal(firstDay(new Date('2026-12-27T12:00:00Z')), '2026-12-28');
+  assert.ok(mapUrl('https://maps.app.goo.gl/abc')); for (const u of ['http://maps.google.com/x', 'https://evil.test/maps', 'https://google.com/url?q=x', 'javascript:alert(1)']) assert.equal(mapUrl(u), '', u);
+  assert.ok(readMeet({ day: today }, today).m); assert.ok(readMeet({ day: '2020-01-01' }, today).error); assert.ok(readMeet({ day: today, time: '99:00' }, today).error);
+  assert.equal(readAnswer({ answer: 'yes', car: true, seats: 3 }, { cars: 0 }).a.car, 0);
+});

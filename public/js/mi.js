@@ -13,7 +13,7 @@ import { mountAsks } from './preguntas.js?v=1';
 import { thank } from './gracias.js?v=1';
 import { mountDucks } from './patos.js?v=2';
 import { mountGifts, mountRiver } from './regalos.js?v=1';
-import { gotasHtml } from './gotas.js?v=3';
+import { gotasHtml } from './gotas.js?v=4';
 import { montarGaleria } from './fotos.js?v=8';
 import { HAZARD } from './hazards.js?v=1';
 import { profileWizard } from './companion-wizard.js';

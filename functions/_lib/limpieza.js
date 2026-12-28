@@ -3,6 +3,7 @@
  * aquí se hace como mucho una vez cada 6 horas. /privacidad/ dice estos plazos: si cambian, se cambian los dos.
  */
 import { ensureActivity } from './activity.js';
+import { tidyMeets } from './quedadas.js';
 import { tidyNews } from './companeros-avisos.js';
 
 const HOUR = 3600e3, EVERY = 6 * HOUR;
@@ -27,6 +28,7 @@ export async function sweep(db, now = Date.now()) {
   await run('ai_use', 'DELETE FROM ai_use WHERE ts < ?', now - 24 * HOUR);
   // Lo contado sin haberlo activado (hasta el 24/12/2026 se contaba por defecto).
   for (const t of ['act_views', 'act_days']) await run(t, `DELETE FROM ${t} WHERE uid NOT IN (SELECT uid FROM act_people WHERE off = 0)`);
+  await tidyMeets(db).catch((e) => console.error('limpieza quedadas:', e?.message));
   await tidyNews(db, now).catch((e) => console.error('limpieza avisos a compañeros:', e?.message));
   return true;
 }

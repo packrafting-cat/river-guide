@@ -1,6 +1,6 @@
 {
  "pages": 5064,
- "missing": 3572,
+ "missing": 3574,
  "list": [
   {
    "t": "Menú",
@@ -97,6 +97,18 @@
     "pl"
    ],
    "example": "/rios/aare/aareschlucht-rm109/"
+  },
+  {
+   "t": "Abrir el tramo en el mapa",
+   "pages": 756,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/t/aar-thun-berna/"
   },
   {
    "t": "Sergi Tur",
@@ -3589,18 +3601,6 @@
     "pl"
    ],
    "example": "/rios/drac/clasico-mekong-camping-rives-du-drac-a-pont-guinguette/"
-  },
-  {
-   "t": "Belsentes – Le Nassier",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/eyrieux/belsentes-le-nassier-rm4969/"
   }
  ]
 }

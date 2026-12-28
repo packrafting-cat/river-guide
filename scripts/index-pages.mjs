@@ -789,6 +789,15 @@ export async function wrappedPage(publicDir, site) {
   }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/wrapped.css?v=9">\n</head>');
 }
 
+/** /quedadas/: «Hoy vamos a remar» (js/quedadas.js). La vista previa de cada quedada al compartirla la pone functions/quedadas/. */
+export async function meetsPage(publicDir, site) {
+  return shellPage(await template(publicDir, 'quedadas'), site, {
+    path: 'quedadas', title: 'Quedadas para remar', desc: 'Quedadas de packraft y kayak en The River Guide: qué ríos vamos a remar, qué día y con qué nivel. Entra, apúntate y compártelas.',
+    h1: 'Quedadas', lead: 'Qué ríos vamos a remar y cuándo. Apúntate o convoca la tuya.',
+    body: '<p class="qd-say" id="qd-say" role="status" hidden></p><div id="quedadas"><p class="qd-none">Cargando…</p></div>', script: '/js/quedadas.js?v=1',
+  }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/quedadas.css?v=1">\n</head>');
+}
+
 /** /participa/: el sitio de la participación (js/participa.js). Los bloques vacíos se rellenan en el navegador. */
 export async function participatePage(publicDir, site) {
   return shellPage(await template(publicDir, 'participa'), site, {
@@ -851,6 +860,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'podios', 'index.html'), await podiumPage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'podios', 'actividad', 'index.html'), await activityPage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'wrapped', 'index.html'), await wrappedPage(publicDir, site))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'quedadas', 'index.html'), await meetsPage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'participa', 'index.html'), await participatePage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'reto', 'index.html'), await challengePage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'privacidad', 'index.html'), await privacyPage(publicDir, site))) n++;

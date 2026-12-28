@@ -7,7 +7,7 @@
  *     contact '' = a través de Packrafting.cat. No es un título ni dice nada de la capacidad de nadie.
  *     Los que se ponen a mano, por río, salen de la hoja (applyExperts en scripts/sync-sheet.mjs).
  *   - Pionero y Socio de honor: los concede la asociación en /admin/reconocimientos/. Ahí se marca también quién es socio,
- *     que no es una insignia: solo baja el precio de los regalos. Y «confianza», que tampoco lo es (_lib/confianza.js).
+ *     que no es una insignia: solo baja el precio de los regalos. Y «confianza», que da su insignia y publica sin revisión (_lib/confianza.js).
  */
 import { accountId } from './accounts.js';
 import { duckCounts } from './ducks.js';
@@ -57,7 +57,7 @@ export async function whoKnows(db, sid, now) {
   return results;
 }
 
-/** Lo que cuenta para insignias y no son gotas: { [cid]: { led, followed, pionero, honor, jury, rios, tramos, dias } }. */
+/** Lo que cuenta para insignias y no son gotas: { [cid]: { led, followed, pionero, honor, confianza, jury, rios, tramos, dias } }. */
 export async function badgeExtras(db, ids) {
   const out = await duckCounts(db, ids), uids = ids.filter((x) => x.startsWith('u:')).map((x) => x.slice(2));
   if (uids.length) for (const r of (await db.prepare(`SELECT uid, kind FROM ref_honors WHERE uid IN (${uids.map(() => '?')})`).bind(...uids).all().catch(() => ({ results: [] }))).results) out[accountId(r.uid)][r.kind] = 1;
