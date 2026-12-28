@@ -382,7 +382,9 @@ test('avisos: los cambios en los pedidos llegan juntos a quien organiza, y no de
   const item = (await ana('pedido', 'POST', { qty: 1, what: 'Bolsa' })).j.id;
   await ana('pedido', 'POST', { qty: 1, what: 'Pala' }); await ana(`pedido/${item}`, 'PUT', { qty: 2, what: 'Bolsa' });
   await leo('pedido', 'POST', { qty: 1, what: 'Casco' });
-  await buyTick(env.DB, new Date(Date.parse(`${today()}T11:00Z`)));
+  // Con hora fija: si no, el resultado depende de a qué hora se pase la prueba.
+  env.DB.sql.prepare('UPDATE buy_news SET at = ?').run(at('10:55').toISOString());
+  await buyTick(env.DB, at('11:00'));
   assert.equal((await bell('olga')).length, 0, 'recién hecho, espera por si hay más');
   later(env, 1);
   await buyTick(env.DB, at('02:00')); assert.equal((await bell('olga')).length, 0);
