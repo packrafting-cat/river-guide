@@ -1,5 +1,5 @@
 // «Tus gotas» y «Tus insignias» en /mi/. Solo las ve cada persona; las insignias también salen junto a su nombre en las fichas.
-import { BADGE, SINGLE, palas } from './insignias.js?v=2';
+import { BADGE, SINGLE, palas } from './insignias.js?v=3';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const day = (s) => s.slice(0, 10).split('-').reverse().join('/');
@@ -17,7 +17,7 @@ export function gotasHtml(g, badges, name) {
     <p class="gt-total"><b>${nf(g.total)}</b> <span>${g.total === 1 ? 'gota' : 'gotas'}</span></p></div>
     ${expiresSoon(g.expires) ? `<p class="ac-link gt-soon"><b>⏳ Tus gotas caducan el ${day(g.expires)}</b> <span>Aporta algo a la guía antes de ese día y se renovarán todas.</span></p>` : ''}
     <h2 class="gt-h" id="insignias">🏅 Tus insignias</h2>
-    <ul class="bd-list">${badges.filter((b) => b.level || !['pionero', 'honor'].includes(b.id)).map((b) => { const [icon, title, how] = BADGE[b.id] || ['', '', '']; return `<li class="${b.level ? '' : 'is-off'}"><span class="bd-icon" aria-hidden="true">${icon}</span><div><b>${title}</b> ${SINGLE.has(b.id) ? (b.level ? '<span class="mi-tag ok">Conseguida</span>' : '') : palas(b.level, true)}<br><small>${how}</small>${SINGLE.has(b.id) ? '' : `<br><small>${b.next ? `${b.n} de ${b.next}` : `${b.n}`}</small>`}</div></li>`; }).join('')}</ul>
+    <ul class="bd-list">${badges.filter((b) => b.level || !['pionero', 'honor', 'confianza'].includes(b.id)).map((b) => { const [icon, title, how] = BADGE[b.id] || ['', '', '']; return `<li class="${b.level ? '' : 'is-off'}"><span class="bd-icon" aria-hidden="true">${icon}</span><div><b>${title}</b> ${SINGLE.has(b.id) ? (b.level ? '<span class="mi-tag ok">Conseguida</span>' : '') : palas(b.level, true)}<br><small>${how}</small>${SINGLE.has(b.id) ? '' : `<br><small>${b.next ? `${b.n} de ${b.next}` : `${b.n}`}</small>`}</div></li>`; }).join('')}</ul>
     <div class="gt-foot"><p><span>Solo lo ves tú.</span> ${g.expires ? `<span>Caducan el ${day(g.expires)} si no aportas nada más; con una sola aportación se renuevan todas.</span>` : '<span>Ganas gotas cuando aprobamos lo que envías.</span>'} <span>Tus insignias salen junto a tu nombre en las fichas donde elegiste aparecer en los agradecimientos.</span></p>
     ${g.history.length ? `<details><summary>Historial</summary><ul class="gt-list">${g.history.map((x) => `<li><span><b>${CAT[x.cat] || ''}</b>${x.sid ? ` · <a href="/?t=${encodeURIComponent(x.sid)}">${esc(name(x.sid))}</a>` : x.name ? ` · <span>${esc(x.name)}</span>` : ''}<br><small>${day(x.at)}</small>${x.why ? `<br><small>${WHY[x.why]}</small>` : ''}</span><b>${x.points < 0 ? `−${-x.points}` : `+${x.points}`}</b></li>`).join('')}</ul><p class="muted">Lo que aportaste antes de que hubiera gotas aparece con 0, pero cuenta para las insignias.</p></details>` : ''}
     <details><summary>Cuánto vale cada aportación</summary><ul class="gt-list">${VALUES.map(([t, v]) => `<li><span>${t}</span><b>${v}</b></li>`).join('')}</ul>

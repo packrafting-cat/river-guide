@@ -7,8 +7,8 @@ import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=16'
 import { runWizard, tellScreen, existingHtml, newHtml, rmButtons, missingSteps, pointsOf, today, flowError } from '/js/ruta-asistente.js?v=12';
 import { loadIndex, findSections, countriesOf, riverKey } from '/js/tramo-existente.js?v=5';
 import { mountSources, keepSource, setSource } from '/js/puntos-fuentes.js?v=4';
-import { mountDescentForm } from '/js/descenso-form.js?v=2';
-import { descentScreen } from '/js/descenso-asistente.js?v=5';
+import { mountDescentForm } from '/js/descenso-form.js?v=3';
+import { descentScreen } from '/js/descenso-asistente.js?v=6';
 import { contactHtml, mountContact, readMail, rememberContact, formErrors, contactErrors } from '/js/form-envio.js?v=2';
 
 import { originOf } from '/js/origen-campos.js?v=2';

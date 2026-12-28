@@ -2,7 +2,7 @@
 //   abierta → «Aceptar» → aceptada, falta aplicar → «Ya está aplicada» (cuando ya se ha cambiado la hoja) → aplicada.
 // Un peligro no espera a la hoja: «Publicar como aviso de peligro» lo enseña en la ficha al momento, como «sin confirmar».
 import { HAZARD } from '/js/hazards.js?v=1';
-import { isHazard } from '/js/review-checks.js?v=1';
+import { isHazard } from '/js/review-checks.js?v=3';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const SHEET = 'https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=198795228';

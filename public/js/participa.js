@@ -1,11 +1,11 @@
 // /participa/: qué puedes hacer hoy, tus gotas, tu top 5, el top de la comunidad y el próximo artículo.
 import { CATS, FIRST_AWARDS, MIN_VOTERS, SIZE, catOf, fits, nextCat, riverId, suggestions } from './preferidos-modelo.js?v=2';
-import { cid } from './comunidad.js?v=6';
+import { cid } from './comunidad.js?v=7';
 import { getSettings } from './settings.js?v=3';
 import { loadAccount } from './cuenta.js?v=7';
 import { descentsOf, getMe } from './me.js';
 import { mountRiver } from './regalos.js?v=1';
-import { chip } from './insignias.js?v=2';
+import { chip } from './insignias.js?v=3';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -146,9 +146,10 @@ function rate(el, sid, more, focus = false) {
         const text = area.value.trim(), name = who.value.trim();
         if (!text) { msg('Escribe algo antes de enviarlo.'); area.focus(); return; }
         go.disabled = true; msg('Enviando…');
-        try { await post({ text, name, ...(f.dataset.feel ? { feel: f.dataset.feel } : {}) }); } catch (x) { msg(x.message); go.disabled = false; return; }
+        let sent;
+        try { sent = await post({ text, name, ...(f.dataset.feel ? { feel: f.dataset.feel } : {}) }); } catch (x) { msg(x.message); go.disabled = false; return; }
         remember({ text, name });
-        form.remove(); msg('¡Gracias! Publicaremos tu comentario cuando lo revisemos.');
+        form.remove(); msg(sent?.pending === false ? '¡Gracias! Ya está publicado.' : '¡Gracias! Publicaremos tu comentario cuando lo revisemos.');
       };
       const add = el.querySelector('[data-add]');
       if (add) add.onclick = async () => { add.disabled = true; try { await save('tramo', [...(picks.tramo || []), sid]); current = 'tramo'; choose(); msg('Añadido a «Mejor tramo».'); add.remove(); } catch (e) { msg(e.message); add.disabled = false; } };

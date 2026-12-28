@@ -42,6 +42,7 @@ export const BADGES = [
   { id: 'habitual', steps: [10, 50, 150], count: (r, x) => x.dias || 0 },
   { id: 'pionero', steps: [1], count: (r, x) => x.pionero || 0 },
   { id: 'honor', steps: [1], count: (r, x) => x.honor || 0 },
+  { id: 'confianza', steps: [1], count: (r, x) => x.confianza || 0 },
 ];
 
 /** ref: columna con la que se une a la aportación; ok: estados aprobados. */

@@ -1,6 +1,6 @@
 // Agradecimientos: quien aporta algo elige si sale en la ficha con su nombre o alias (por defecto, no), y la ficha los enseña.
 import { getSettings } from './settings.js?v=3';
-import { chip } from './insignias.js?v=1';
+import { chip } from './insignias.js?v=3';
 
 const KEY = 'rg-credit';
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
