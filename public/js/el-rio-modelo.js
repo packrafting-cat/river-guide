@@ -11,10 +11,10 @@ const isAlbum = (u) => /^https:\/\/photos\.(app\.goo\.gl|google\.com)\//.test(u)
 export const listOf = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} ${AND} ${l.at(-1)}`);
 const fmtKm = (n) => (Math.round(n * 10) / 10).toLocaleString(LOCALE);
 
-/** Un post por salida: lo que se bajó el mismo día en el mismo país. Sin fotos propias no hay post. De la última a la primera. */
+/** Un post por río y día: varios tramos del mismo río van juntos; dos ríos, nunca (ese día puede haber dos grupos distintos). Sin fotos propias no hay post. De la última a la primera. */
 export function outings(cal, people) {
   const names = new Map(people.map((p) => [p.id, p])), days = new Map(), owner = people.find((p) => p.owner);
-  for (const e of cal) if (!e.v && isDay(e.d)) { const k = `${e.d}|${e.c}`; if (!days.has(k)) days.set(k, []); days.get(k).push(e); }
+  for (const e of cal) if (!e.v && isDay(e.d)) { const k = `${e.d}|${e.c}|${plain(e.r)}`; if (!days.has(k)) days.set(k, []); days.get(k).push(e); }
   const out = [];
   for (const rows of days.values()) {
     const photos = uniq(rows.map((e) => e.im).filter(isOwnPhoto).map(bare)), albums = uniq(rows.flatMap((e) => (e.f || []).filter(isAlbum)));

@@ -14,6 +14,10 @@ test('un post por salida, solo con fotos propias', () => {
   assert.deepEqual([p[0].km, p[0].who, p[0].others, p[0].photos.length, p[0].sections.length], [12, ['ana', 'leo'], 2, 1, 2]);
   assert.equal(caption(p[0], new Map(people.map((x) => [x.id, x]))), '12 km en el río Segre, con Ana, Leo y 2 más.'); assert.equal(brief('Uno. Dos tres. Cuatro cinco seis.', 14), 'Uno. Dos tres.');
 });
+test('dos ríos el mismo día son dos salidas, cada una con su gente y sus km', () => {
+  const p = outings([row('2026-12-13', 'Segre', { kp: 20 }), row('2026-12-13', 'Ter', { kp: 6.2, im: lh('b'), p: ['leo'], cm: 1 })], people);
+  assert.deepEqual(p.map((o) => [o.id, o.rivers, o.km, o.who]), [['2026-12-13-segre', ['Segre'], 20, ['ana', 'leo']], ['2026-12-13-ter', ['Ter'], 6.2, ['leo']]]);
+});
 test('del álbum, solo fotos de ese día: ni vídeos ni otros años', () => {
   const t = Date.UTC(2026, 11, 20, 12), a = [{ u: lh('d'), t }, { u: lh('e'), t, v: 1 }, { u: lh('f'), t: t - 400 * 864e5 }, { u: lh('g') }];
   assert.deepEqual(pickPhotos(a, '2026-12-20', [lh('z')]), { photos: [lh('d')], tramo: false }, 'la foto del tramo no se cuela si hay de la salida');
