@@ -40,3 +40,9 @@ test('los compañeros mal apuntados se corrigen, también en lo que suma cada un
   assert.deepEqual(e.map((y) => y.p), [['x', 'max-prieto'], ['max']]);
   assert.deepEqual(r.rows.map((y) => y.ids), [['x', 'max-prieto'], ['max']]);
 });
+
+test('el álbum puesto al apuntar el descenso llega solo a su día, y se suma al que ya hubiera', () => {
+  const s = [{ id: 'a', river: 'Lor' }], e = [{ id: 'a', d: '2026-12-26', f: ['hoja'] }];
+  mergeCommunity(e, [{ sid: 'a', d: '2026-12-27', p: ['x'], f: ['u'] }, { sid: 'a', d: '2026-12-27', p: ['y'], f: ['u', 'v'] }, { sid: 'a', d: '2026-12-26', p: [], f: ['w'] }], { sections: s });
+  assert.deepEqual(e.map((y) => y.f), [['hoja', 'w'], ['u', 'v']]);
+});

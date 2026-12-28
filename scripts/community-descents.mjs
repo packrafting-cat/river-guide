@@ -11,7 +11,7 @@ function entryOf(s, x) {
     d: x.d, r: s.river, s: s.section || null, c: s.country || null, rg: s.region || null, ...(s.countries?.length > 1 ? { cs: s.countries } : {}),
     k: s.km ?? null, n: 1, kp: km, g: s.grade ?? null, g1: s.gmax ?? null, ...(s.flatwater ? { at: 1 } : {}), ...(image ? { im: image } : {}),
     id: s.id, ok: s.verified ? 1 : 0, ...(blog ? { u: blog, b: s.blogState === 'published' ? 1 : 2 } : { b: 0 }),
-    ...(x.p?.length ? { p: uniq(x.p) } : {}), ...(x.po ? { po: x.po } : {}), cm: 1,
+    ...(x.p?.length ? { p: uniq(x.p) } : {}), ...(x.po ? { po: x.po } : {}), cm: 1, ...(x.f?.length ? { f: uniq(x.f) } : {}),
   };
 }
 
@@ -39,6 +39,7 @@ export function mergeCommunity(entries, list, { sections, fix = (id) => id, owne
       const fresh = p.filter((id) => !crew(e).includes(id));
       if (fresh.length) e.p = [...(e.p || []), ...fresh];
       if ((x.po || 0) > (e.po || 0)) e.po = x.po;
+      if (x.f?.length) e.f = uniq([...(e.f || []), ...x.f]); // su álbum, además de los que ya tuviera ese día
       credit(e, fresh); out.joined++;
       continue;
     }
