@@ -108,3 +108,13 @@ export function reviewQueue({ community = {}, proposals = [], outings = [], inde
     return { type, id: x.id, sid: x.sid || null, date: x.date, days: Math.max(0, Math.floor((now - Date.parse(x.date)) / 864e5)) || 0, level: r.level, checks: r.checks, clean: r.bulk && r.checks.every((c) => c.ok), x };
   }).sort((a, b) => a.level - b.level || String(a.date).localeCompare(String(b.date)));
 }
+
+const PLACES = { '/admin/comunidad/': 'Comunidad', '/admin/galeria/': 'Galería', '/admin/regalos/': 'Regalos', '/admin/compras/': 'Compras' };
+/**
+ * Reparte lo pendiente para que la bandeja cuadre con la barra (GET /api/pendiente).
+ * → { here: se puede revisar en la lista, waiting: salidas que nadie ha confirmado (la barra no las cuenta), elsewhere: lo de otras páginas }
+ */
+export function pendingSplit(queue, work = []) {
+  const waiting = queue.filter((q) => q.type === 'outing' && !q.x.people.length).length;
+  return { here: queue.length - waiting, waiting, elsewhere: work.filter((w) => w.url !== '/admin/revision/').map((w) => ({ ...w, place: PLACES[w.url] || 'otra página' })) };
+}
