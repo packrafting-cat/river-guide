@@ -298,7 +298,7 @@ Lista los descensos con fecha, «#» o «Km1» que no tienen a nadie apuntado ni
 
 De una salida con fotos (o de otra escrita a mano, con las del móvil) sale una historia 9:16, un reel, un post 4:5 o las fotos con texto para WhatsApp (`compartir.js`; textos y horas en `compartir-modelo.js`; dibujo en `compartir-lienzo.js`). El reel usa `wrapped-video.js`: una escena puede traer su propio dibujo (`paint`). El texto se copia siempre al compartir, porque muchas apps se quedan solo con las fotos. El aviso para publicar otro día va al calendario de cada uno; las elecciones se guardan en el navegador (`rg-compartir-<salida>`), menos las fotos del móvil. Metricool: de momento, a mano; su API pide plan Advanced. Prueba: `scripts/compartir.test.mjs`.
 
-### El Río (`/el-rio/`, en pruebas)
+### Remanso (`/remanso/`, en pruebas)
 
 Las salidas con fotos propias, de la última a la primera: un post por día y país (`el-rio.js`; cuentas en `el-rio-modelo.js`). Del álbum solo salen fotos de ese día, diez como mucho, y se piden al acercarse. Cada tres salidas va una tarjeta: caudal, aportar, recuerdo de esta semana, juego «¿Qué río es?», socio, evento, Wrapped, blog o medalla. El caudal usa el criterio de «Dónde remar hoy» (`condition`), solo hasta grado III. Las gotas anunciadas (`DROPS`) tienen que coincidir con `/gotas/`: lo vigila `scripts/el-rio.test.mjs`. El juego no da gotas y sus aciertos se guardan en el navegador (`rg-juego-rio`). Sin comentarios ni «me gusta».
 

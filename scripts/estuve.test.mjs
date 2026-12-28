@@ -1,4 +1,4 @@
-/** «Yo también estuve» de El Río: sumarse, email, recordatorio y entrevista. Functions reales, SQLite en memoria y sin red. */
+/** «Yo también estuve» del Remanso: sumarse, email, recordatorio y entrevista. Functions reales, SQLite en memoria y sin red. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -58,7 +58,7 @@ test('al aprobarlo: todos los tramos de la salida, y el aviso lleva a ella', asy
   const w = await world(t); await w.was({ person: out[1].id }); const id = w.rows()[0].id;
   await w.run(community, `community/admin/descent/${id}`, { status: 'ok' }, 'admin');
   assert.deepEqual((await w.run(community, 'community/descents')).descents, post.sections.map((s) => ({ sid: s.id, d: post.d, p: [out[1].id], po: 0 })));
-  const m = w.sql.prepare("SELECT m.title, m.url FROM avisos a JOIN messages m ON m.id = a.mid WHERE a.kind = 'aportaciones'").get(); assert.match(m.title, /Apuntado/); assert.equal(m.url, `/el-rio/?salida=${post.id}`);
+  const m = w.sql.prepare("SELECT m.title, m.url FROM avisos a JOIN messages m ON m.id = a.mid WHERE a.kind = 'aportaciones'").get(); assert.match(m.title, /Apuntado/); assert.equal(m.url, `/remanso/?salida=${post.id}`);
 });
 test('la entrevista completa ese descenso, solo mientras está por revisar', async (t) => {
   const w = await world(t), sid = post.sections[1].id, tell = (b) => w.run(rio, 'rio/estuve/contar', { id: post.id, cid: A, ...b });

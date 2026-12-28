@@ -1,4 +1,4 @@
-// El Río: GET /api/rio (cuántas paladas y qué se ha relanzado) · POST /api/rio/palada { id, on, cid } · POST /api/rio/relanzar { id, on }.
+// Remanso: GET /api/rio (cuántas paladas y qué se ha relanzado) · POST /api/rio/palada { id, on, cid } · POST /api/rio/relanzar { id, on }.
 // «Yo también estuve» (_lib/estuve.js): POST /api/rio/estuve { id, cid, person? | name? } · estuve/email { cid, email, lang }
 //   · estuve/contar { id, cid, sid?, feel?, portage?, portages?, hazards?, notes? } la entrevista del final, sobre ese mismo descenso
 //   · estuve/enlace { token } de quién es · estuve/acabar { token } o { cid }, con sesión · estuve/borrar { token }.

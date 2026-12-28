@@ -1,5 +1,5 @@
 /**
- * «Yo también estuve» (El Río; Sergi, 28/12/2026): sumarse a una salida que ya está en la guía, casi sin escribir.
+ * «Yo también estuve» (Remanso; Sergi, 28/12/2026): sumarse a una salida que ya está en la guía, casi sin escribir.
  *
  *   how: 'cuenta'  con sesión: basta un toque. El nombre es el de su ficha enlazada o, sin ella, el de la cuenta
  *        'lista'   sin sesión, ha elegido quién es entre las fichas públicas. Cualquiera puede tocar el nombre de otro: lo decide quien revisa
@@ -81,7 +81,7 @@ export const sidsOf = (sid, extra) => (Array.isArray(extra?.estuve?.sids) && ext
 /** El aviso al aprobarlo, en lugar del general. */
 export const approvedText = (row, s) => {
   const e = JSON.parse(row.data || '{}').estuve;
-  return e ? { title: '🛶 ¡Apuntado! Ya constas en la salida', body: `${[s?.r, dayText(row.date, 'es')].filter(Boolean).join(', ')}. Se verá en la guía en la próxima actualización.`, url: `/el-rio/?salida=${encodeURIComponent(e.post)}` } : {};
+  return e ? { title: '🛶 ¡Apuntado! Ya constas en la salida', body: `${[s?.r, dayText(row.date, 'es')].filter(Boolean).join(', ')}. Se verá en la guía en la próxima actualización.`, url: `/remanso/?salida=${encodeURIComponent(e.post)}` } : {};
 };
 
 /** Deja el email para acabar la cuenta. Solo quien acaba de decir que estuvo en una salida, desde ese mismo navegador. */
@@ -151,7 +151,7 @@ export async function remindTick(db, env, origin, now = new Date()) {
       const to = await openEmail(env, x.enc, `alta:${x.cid}`).catch(() => ''), all = to ? await indexes(env, to) : [];
       // Quien ya tiene cuenta con ese email, o ya recibió uno desde otro navegador, no recibe nada.
       if (!to || await db.prepare(`SELECT 1 AS x FROM auth_emails WHERE idx IN (${all.map(() => '?')})`).bind(...all).first() || await db.prepare(`SELECT 1 AS x FROM mail_log WHERE kind = 'alta' AND failed = 0 AND who IN (${all.map(() => '?')})`).bind(...all).first()) { await drop(); continue; }
-      const r = await sendMail(db, env, { kind: 'alta', to, who: all[0], lang: x.lang, url: `${origin}/el-rio/#alta=${token}`, t, notify: (m) => notifyAdmins(db, m), data: { name: x.name, route: x.river, prefs: `${origin}/el-rio/#baja=${token}` } });
+      const r = await sendMail(db, env, { kind: 'alta', to, who: all[0], lang: x.lang, url: `${origin}/remanso/#alta=${token}`, t, notify: (m) => notifyAdmins(db, m), data: { name: x.name, route: x.river, prefs: `${origin}/remanso/#baja=${token}` } });
       if (r === 'full') { await db.prepare('UPDATE rio_altas SET sent = NULL, tok = NULL WHERE cid = ?').bind(x.cid).run(); return false; }
       if (r !== 'sent') await drop(); // no se insiste
     }

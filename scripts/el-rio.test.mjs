@@ -1,4 +1,4 @@
-// «El Río» (/el-rio/): salidas, fotos del día, tarjetas intercaladas y gotas.
+// «Remanso» (/remanso/): salidas, fotos del día, tarjetas intercaladas y gotas.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

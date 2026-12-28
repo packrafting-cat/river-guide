@@ -11,7 +11,7 @@ export const FORMATS = {
   post: { name: 'Post', hint: 'Carrusel de Instagram', w: 1080, h: 1350, slides: ['portada', 'foto', 'datos'], photos: 8 },
   whatsapp: { name: 'WhatsApp', hint: 'Fotos con texto para el grupo', photos: 9 },
 };
-export const link = (o) => (o.sections?.[0] ? `${SITE}/t/${o.sections[0].id}/` : `${SITE}/el-rio/`);
+export const link = (o) => (o.sections?.[0] ? `${SITE}/t/${o.sections[0].id}/` : `${SITE}/remanso/`);
 const tag = (s) => `#${plain(s).toLowerCase().replace(/[^a-z0-9]/g, '')}`;
 const title = (o) => o.rivers.join(' y ');
 const where = (o) => [...new Set([o.rg, o.c].filter(Boolean))].join(', ');

@@ -146,8 +146,8 @@ export async function accountContents(db, uid) {
   add(groups, 'Preferidos', await count('top_picks', 'uid = ?'));
   add(groups, 'Favoritos, tramos seguidos y ajustes guardados', await count('guardado', 'uid = ?'));
   add(groups, 'Foto de perfil', await count('account_photos', 'uid = ?'));
-  add(groups, 'Paladas en El Río', await count('rio_paladas', "cid = 'u:' || ?"));
-  add(groups, 'Salidas relanzadas en El Río', await count('rio_relanzar', 'uid = ?'));
+  add(groups, 'Paladas en el Remanso', await count('rio_paladas', "cid = 'u:' || ?"));
+  add(groups, 'Salidas relanzadas en el Remanso', await count('rio_relanzar', 'uid = ?'));
   add(groups, 'Votos del calendario', await count('cal_votos', 'uid = ?'));
   add(groups, 'Calendario personalizado', await count('cal_mio', 'uid = ?'));
   add(kept, 'Fotos propuestas para el calendario y ya aceptadas', await count('cal_fotos', "uid = ? AND estado = 'si'"));

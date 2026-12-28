@@ -38,8 +38,8 @@ export function answersOf(got, o, { before } = {}) {
   };
   if (Object.keys(tell).length) {
     out.tell = tell;
-    out.told = [`Salida del ${day}, contado en El Río.`, feel && `Agua: ${{ low: 'poca', ok: 'en su punto', high: 'mucha' }[feel]}.`, tell.portage && `Porteos: ${tell.portage === 'no' ? 'no hubo' : tell.portages || 'más de dos'}.`, tell.hazards && `Peligro: ${tell.hazards}.`, tell.notes].filter(Boolean).join('\n');
+    out.told = [`Salida del ${day}, contado en el Remanso.`, feel && `Agua: ${{ low: 'poca', ok: 'en su punto', high: 'mucha' }[feel]}.`, tell.portage && `Porteos: ${tell.portage === 'no' ? 'no hubo' : tell.portages || 'más de dos'}.`, tell.hazards && `Peligro: ${tell.hazards}.`, tell.notes].filter(Boolean).join('\n');
   }
-  const f = got.ficha; if (f && (f.v || f.text)) out.fix = [`Salida del ${day}, contado en El Río.`, f.v && `No cuadra: ${f.v.toLowerCase()}.`, f.text].filter(Boolean).join('\n');
+  const f = got.ficha; if (f && (f.v || f.text)) out.fix = [`Salida del ${day}, contado en el Remanso.`, f.v && `No cuadra: ${f.v.toLowerCase()}.`, f.text].filter(Boolean).join('\n');
   return out;
 }

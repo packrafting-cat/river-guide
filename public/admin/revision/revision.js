@@ -32,7 +32,7 @@ function summary(it) {
   const feel = { low: 'poca agua', ok: 'en su punto', high: 'mucha agua' }[e.feel];
   return [
     `<b>${esc(day(x.day.length === 10 ? x.day : '') || x.day || 'Sin fecha')}</b>${e.time ? ` · ${esc(e.time)}` : ''}`,
-    e.estuve ? `<b>Yo también estuve</b>, ${{ cuenta: 'con su cuenta', lista: 'elegido en la lista, sin cuenta', nombre: 'sin cuenta ni ficha' }[e.estuve.how] || ''}. <a href="/el-rio/?salida=${encodeURIComponent(e.estuve.post)}" target="_blank" rel="noopener">Ver la salida ↗</a>` : '',
+    e.estuve ? `<b>Yo también estuve</b>, ${{ cuenta: 'con su cuenta', lista: 'elegido en la lista, sin cuenta', nombre: 'sin cuenta ni ficha' }[e.estuve.how] || ''}. <a href="/remanso/?salida=${encodeURIComponent(e.estuve.post)}" target="_blank" rel="noopener">Ver la salida ↗</a>` : '',
     x.companions?.length ? `${e.estuve ? 'Se suma' : 'Con'} ${esc(x.companions.join(', '))}` : '',
     e.flow ? `Caudal: ${esc(String(e.flow.v).replace('.', ','))} ${unit(e.flow)}${e.flow.check && !e.flow.check.ok ? ` (ese día el medidor marcó entre ${esc(e.flow.check.min)} y ${esc(e.flow.check.max)})` : ''}` : '',
     feel ? `Sensación: ${feel}` : '',

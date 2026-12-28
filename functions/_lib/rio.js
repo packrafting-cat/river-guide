@@ -1,7 +1,7 @@
 /**
- * El Río (/el-rio/): paladas (un «me gusta» por persona y salida) y relanzamientos (una salida vuelve arriba del todo, con el nombre de quien la relanza).
+ * Remanso (/remanso/): paladas (un «me gusta» por persona y salida) y relanzamientos (una salida vuelve arriba del todo, con el nombre de quien la relanza).
  * Las paladas van con «cid», como los votos: la cuenta o, sin ella, la huella del navegador. Solo se publica cuántas hay.
- * Para relanzar hace falta una cuenta con ficha pública. Se guarda la cuenta, no el nombre: si la ficha deja de ser pública, desaparece de El Río.
+ * Para relanzar hace falta una cuenta con ficha pública. Se guarda la cuenta, no el nombre: si la ficha deja de ser pública, desaparece del Remanso.
  */
 import { publicFichaOf } from './links.js';
 import { outings } from '../../public/js/el-rio-modelo.js';

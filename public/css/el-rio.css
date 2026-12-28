@@ -1,5 +1,5 @@
 @import url("/css/wrapped.css?v=9");
-/* El Río. Una sola escala de letra (13, 15, 17, 20 y 28 px) y de espacios (4, 8, 12, 16, 24 y 32 px).
+/* Remanso. Una sola escala de letra (13, 15, 17, 20 y 28 px) y de espacios (4, 8, 12, 16, 24 y 32 px).
    Orden de lectura de una salida: foto, río, cifras; lo demás va en --muted. Cada salida es un panel, y dentro hay siempre menos aire que fuera. */
 :root{--er-bg:#fff;--er-soft:#eef3f5;--er-shadow:0 1px 2px #0b223014,0 4px 14px #0b22300f}[data-theme=dark]{--er-bg:#172a35;--er-soft:#20394a;--er-shadow:0 0 0 1px var(--line)}
 #el-rio{max-width:560px;margin:12px auto 40px;font-size:15px;line-height:1.45}

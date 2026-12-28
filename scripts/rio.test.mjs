@@ -1,4 +1,4 @@
-/** Paladas y relanzamientos de El Río, con la Function real y SQLite en memoria. */
+/** Paladas y relanzamientos del Remanso, con la Function real y SQLite en memoria. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
