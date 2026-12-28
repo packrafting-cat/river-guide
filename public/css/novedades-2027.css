@@ -1,0 +1,17 @@
+/* Inocentada del 28/12/2026. Se borra con las páginas /compostable/ y /tarifas-2027/. */
+@import url("/css/wrapped.css?v=9");
+.in-hero{margin:20px 0;border-radius:22px;overflow:hidden;background:#dfeccf;color:#12372a}
+.in-hero img{display:block;width:100%;height:auto}
+.in-hero div{padding:22px 20px 24px;background:#12372a;color:#fff}
+.in h2{line-height:1.12;text-wrap:balance}
+.in-big{margin:0 0 10px;color:#f0cd62;font:850 clamp(1.9rem,8vw,3.3rem)/1.04 "RG Archivo",system-ui,sans-serif}
+.in p{max-width:62ch}
+.in-table{width:100%;border-collapse:collapse;margin:10px 0}.in-table th,.in-table td{padding:12px 0;border-bottom:1px solid #12372a26;text-align:left;vertical-align:top}.in-table th{font-weight:500;padding-right:16px}.in-table td{font-weight:700}
+.in-table .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.in-table .tot td,.in-table .tot th{border:0;font-size:1.35rem;font-weight:800;padding-top:16px}
+.in small{font-size:.8rem;opacity:.8}
+.in .primary{min-height:52px}
+.in details{border-bottom:1px solid #12372a26;padding:12px 0}.in summary{font-weight:700;cursor:pointer;min-height:28px}
+.in-end{width:min(480px,calc(100vw - 24px));max-height:92vh;overflow:auto;box-sizing:border-box;border:0;border-radius:22px;padding:24px 20px;background:#22063a;color:#fff;text-align:center}
+.in-end::backdrop{background:#0b0214cc}.in-end h2{margin:0 0 8px;color:#d4ff3f;font:850 clamp(2.4rem,12vw,3.6rem)/1 "RG Archivo",system-ui,sans-serif}.in-end canvas{width:min(210px,56vw);height:auto;border-radius:14px;margin:8px auto 14px;display:block}
+.in-end .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:8px;box-sizing:border-box}.in-end .btn.primary{background:#d4ff3f;border-color:#d4ff3f;color:#14101f;font-weight:800}.in-end .btn-link{color:#d4ff3f;margin-top:10px;min-height:40px}
+.in-past{margin:16px 0;padding:14px 18px;border-radius:12px;background:#d4ff3f;color:#14101f;font-weight:700}
