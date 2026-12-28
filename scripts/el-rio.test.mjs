@@ -55,3 +55,12 @@ test('parada en la orilla y seguir donde se quedó', async () => {
   assert.equal(withStops(l.slice(0, 9), '2026-12-27').length, 9);
   const now = 1e12, s = { id: 's20', i: 21, t: now - 36e5 }; assert.equal(resume(s, l, now), 21); assert.equal(resume({ ...s, t: now - 6e4 }, l, now), -1); assert.equal(resume({ ...s, t: now - 9e8 }, l, now), -1); assert.equal(resume(null, l, now), -1); assert.equal(resume({ ...s, id: 'ya-no' }, l, now), -1);
 });
+
+test('fecha y grado cortos: caben en una línea', async () => {
+  const { shortDay, shortGrade } = await import('../public/js/el-rio-modelo.js'), t = '2026-12-28';
+  assert.deepEqual(['2026-12-28', '2026-12-27', '2026-12-20', '2025-12-27'].map((d) => shortDay(d, t)), ['hoy', 'ayer', '20 dic', '27 dic 2025']);
+  assert.deepEqual(['III-IV (IV)', 'II-III (III-IV en eslalom según nivel)', ''].map(shortGrade), ['III-IV (IV)', 'II-III', '']);
+});
+test('relanzar, escondido hasta que se decida', () => {
+  const js = readFileSync(new URL('../public/js/el-rio.js', import.meta.url), 'utf8'); assert.match(js, /const RELAY = false;/); assert.match(js, /RELAY \? `<button type="button" data-relay=/); assert.match(js, /\(RELAY && rio\?\.relanzadas\)/);
+});

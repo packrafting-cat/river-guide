@@ -30,6 +30,13 @@ export function outings(cal, people) {
 const where = (l) => (l.length > 1 ? listOf(l) : /^(mar|lago|llac|lac|lake|embalse|pantano|pantà|canal|costa|bah[ií]a|golfo|estany)\b/i.test(l[0]) || / y | \+ /.test(l[0]) ? l[0] : `el río ${l[0]}`);
 /** Frases enteras hasta un largo cómodo. */
 export function brief(s, max = 170) { let o = ''; for (const f of String(s || '').split(/(?<=[.!?])\s+/)) { if (o && o.length + f.length > max) break; o += (o ? ' ' : '') + f; } return o; }
+/** «hoy», «ayer», «27 dic» o, si es de otro año, «27 dic 2025»: cabe siempre en una línea. */
+export function shortDay(d, today) {
+  const ago = Math.round((Date.parse(today) - Date.parse(d)) / 864e5); if (ago === 0) return 'hoy'; if (ago === 1) return 'ayer';
+  return new Date(`${d}T12:00:00Z`).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', timeZone: 'UTC', ...(d.slice(0, 4) === today.slice(0, 4) ? {} : { year: 'numeric' }) });
+}
+/** El grado como cifra: «III-IV (IV)» entero; de «II-III (III-IV en eslalom según nivel)», solo «II-III». */
+export const shortGrade = (g) => (g.length <= 12 ? g : g.split('(')[0].trim());
 /** Texto con estructura fija: cuánto, dónde y con quién. */
 export function caption(o, names) {
   const with_ = o.who.map((id) => names.get(id)?.name.split(' ')[0]).filter(Boolean), some = with_.slice(0, 4), rest = with_.length - some.length + o.others;

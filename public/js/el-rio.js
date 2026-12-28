@@ -1,5 +1,5 @@
 // /el-rio/: las salidas de todos, una detrás de otra, con caudales, recuerdos, juegos y maneras de aportar por el medio.
-import { outings, brief, caption, photosOf, cards, weave, withStops, resume, listOf } from '/js/el-rio-modelo.js';
+import { outings, brief, caption, photosOf, cards, weave, withStops, resume, listOf, shortDay, shortGrade } from '/js/el-rio-modelo.js';
 import { recent } from '/js/compartir-modelo.js';
 import { MEDALS, bare, isUsable } from '/js/wrapped-modelo.js';
 import { flagUrl } from '/js/wrapped-lienzo.js';
@@ -8,6 +8,8 @@ import { cid, wishlist, toggleGo } from '/js/comunidad.js?v=6';
 import { gauge, rightNow, thatDay } from '/js/el-rio-caudal.js';
 
 const box = document.querySelector('#el-rio'), PAGE = 8, params = new URLSearchParams(location.search);
+/** Relanzar (que una salida vuelva arriba con el nombre de quien la relanza) está hecho pero escondido hasta que se decida si se queda. Con `true` vuelve todo; falta entonces devolver su frase a privacy-page.mjs. */
+const RELAY = false;
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const get = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null), q = encodeURIComponent;
 const day = (d, o = {}) => new Date(`${d}T12:00:00Z`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC', ...o });
@@ -18,20 +20,24 @@ const [cal, people0, index, events, blogs, trips, levels, faces, rio] = await Pr
 let names, posts, list = [], shown = 0, mine = false, lv = null;
 const people = (people0 || []).map((p) => { const f = faces?.[p.id]; return { ...p, avatar: f && Object.hasOwn(f, 'avatar') ? f.avatar?.url || null : p.avatar }; });
 const face = (p, cls = '') => (p.avatar && isUsable(p.avatar) ? `<img class="er-face ${cls}" data-l="${esc(p.name.trim()[0].toUpperCase())}" src="${esc(/^\//.test(p.avatar) ? p.avatar : `${bare(p.avatar)}=w120-h120-c`)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="er-face ${cls}" aria-hidden="true">${esc(p.name.trim()[0].toUpperCase())}</span>`);
-const place = (o) => { const f = flagUrl(o.c); return `${f ? `<img class="er-flag" src="${f}" alt="" width="20" height="15">` : ''}${esc([o.rg, o.c].filter(Boolean).filter((x, i, l) => l.indexOf(x) === i).join(', '))}`; };
+/** La bandera ya dice el país: escrito, solo si no hay bandera o no se sabe la región. */
+const place = (o) => { const f = flagUrl(o.c); return `${f ? `<img class="er-flag" src="${f}" alt="${o.rg ? esc(o.c) : ''}" width="20" height="15">` : ''}${esc(f && o.rg ? o.rg : [o.rg, o.c].filter(Boolean).join(', '))}`; };
+const TODAY = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
 
 // ------------------------------------------------------------- paladas, relanzar y compartir
 const ICON = {
   pala: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="st" d="M8 16 16 8"/><path class="bl" d="M8.6 15.4c1.2 1.6-.2 4.3-2.3 5.5-1.7.9-3.3.4-3.7-.1-.5-.5-1-2-.1-3.7 1.2-2.1 3.9-3.5 5.5-2.3zM15.4 8.6c-1.2-1.6.2-4.3 2.3-5.5 1.7-.9 3.3-.4 3.7.1.5.5 1 2 .1 3.7-1.200 2.100-3.9 3.5-5.5 2.3z"/></svg>',
   contra: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="st" d="M4 11a8 8 0 0 1 14-4.3M20 13a8 8 0 0 1-14 4.3M18.5 2.5v4.5H14M5.5 21.5V17H10"/></svg>',
+  ir: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="bl" d="M6 3.500h12v17l-6-4.500-6 4.500z"/></svg>',
   enviar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="st" d="M21 3 10 14M21 3l-6.5 18L10 14 3 9.5z"/></svg>',
 };
 const mineLiked = () => { try { return new Set(JSON.parse(localStorage.getItem('rg-paladas')) || []); } catch { return new Set(); } }, keepLiked = (s) => { try { localStorage.setItem('rg-paladas', JSON.stringify([...s].slice(-1000))); } catch { /* sin almacenamiento */ } };
-const likes = new Map(Object.entries(rio?.paladas || {})), relays = new Map(); for (const x of rio?.relanzadas || []) { if (!relays.has(x.id)) relays.set(x.id, []); relays.get(x.id).push(x); }
+const likes = new Map(Object.entries(rio?.paladas || {})), relays = new Map(); for (const x of (RELAY && rio?.relanzadas) || []) { if (!relays.has(x.id)) relays.set(x.id, []); relays.get(x.id).push(x); }
 const post = (what, b) => fetch(`/api/rio/${what}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }).then(async (r) => ({ ok: r.ok, status: r.status, ...(await r.json().catch(() => ({}))) })).catch(() => ({ ok: false, status: 0 }));
 const relayed = (id) => (relays.get(id) || []).some((x) => x.who === getMe());
 const count = (id) => Math.max(likes.get(id) || 0, mineLiked().has(id) ? 1 : 0);
-const react = (o) => { const on = mineLiked().has(o.id), n = count(o.id), r = relayed(o.id), k = (relays.get(o.id) || []).length; return `<div class="er-react"><button type="button" data-like="${esc(o.id)}" aria-pressed="${on}" aria-label="Dar una palada">${ICON.pala}<span>${n || ''}</span></button><button type="button" data-relay="${esc(o.id)}" aria-pressed="${r}" aria-label="Relanzar: vuelve arriba del todo">${ICON.contra}<span>${k || ''}</span></button><button type="button" data-send="${esc(o.id)}" aria-label="Compartir">${ICON.enviar}</button><p role="status"></p></div>`; };
+const SAVE = (on) => `${ICON.ir}<span>${on ? 'Guardado' : 'Quiero ir'}</span>`;
+const react = (o) => { const go = o.sections[0], saved = go && wishlist().has(go.id), on = mineLiked().has(o.id), n = count(o.id), r = relayed(o.id), k = (relays.get(o.id) || []).length; return `<div class="er-react"><button type="button" data-like="${esc(o.id)}" aria-pressed="${on}" aria-label="Dar una palada">${ICON.pala}<span>${n || ''}</span></button>${RELAY ? `<button type="button" data-relay="${esc(o.id)}" aria-pressed="${r}" aria-label="Relanzar: vuelve arriba del todo">${ICON.contra}<span>${k || ''}</span></button>` : ''}<button type="button" data-send="${esc(o.id)}" aria-label="Compartir">${ICON.enviar}</button>${go ? `<button type="button" class="er-go" data-save="${esc(go.id)}" aria-pressed="${!!saved}">${SAVE(saved)}</button>` : ''}<p role="status"></p></div>`; };
 const say = (id, t) => { const p = box.querySelector(`[data-post="${CSS.escape(id)}"] .er-react p`); if (p) p.innerHTML = t; };
 /** Se ve al momento y, si no se ha podido guardar, vuelve atrás. */
 async function like(id, on) {
@@ -71,15 +77,20 @@ function slides(photos, o, tramo) {
   const alt = `${listOf(o.rivers)}, ${day(o.d)}`;
   return `<div class="er-roll" tabindex="0" role="group" aria-label="Fotos de la salida">${photos.map((u) => `<div>${img(u, alt)}</div>`).join('')}</div>${photos.length > 1 ? `<span class="er-n" data-n>1/${photos.length}</span><button type="button" class="er-ar prev" data-go="-1" aria-label="Foto anterior">‹</button><button type="button" class="er-ar next" data-go="1" aria-label="Foto siguiente">›</button>` : ''}${tramo ? '<span class="er-tramo">Foto del tramo</span>' : ''}`;
 }
+/** «Con Ana, Leo y 3 más»: cuatro nombres; el resto, al tocar. Cuántos van en total ya lo dice la cifra de arriba. */
+function team(crew, others) {
+  const link = (p) => `<a href="/companeros/${q(p.id)}/">${esc(p.name)}</a>`, top = crew.slice(0, 4), rest = crew.slice(4), out = others ? ` y ${others} más` : '';
+  if (!top.length) return '';
+  return `<p class="er-crew">${crew.length > 1 || others ? 'Con ' : ''}${rest.length ? `${top.map(link).join(', ')} <button type="button" data-crew>y ${rest.length + others} más</button><span hidden>, ${rest.map(link).join(', ')}${out}</span>` : `${others ? top.map(link).join(', ') : top.length > 1 ? `${top.slice(0, -1).map(link).join(', ')} y ${link(top.at(-1))}` : link(top[0])}${out}`}</p>`;
+}
 function outing(o) {
-  const crew = o.who.map((id) => names.get(id)), first = o.sections[0], saved = first && wishlist().has(first.id);
-  return `<article class="er-post" data-post="${esc(o.id)}">${relays.get(o.id)?.length ? `<p class="er-relay">${ICON.contra} ${esc(listOf([...new Set(relays.get(o.id).map((x) => names.get(x.who)?.name).filter(Boolean))].slice(0, 3)))} la relanza</p>` : ''}<header><div class="er-faces">${[...crew].sort((a, b) => !!b.avatar - !!a.avatar).slice(0, 3).map((p) => face(p)).join('')}</div><div><h2>${esc(listOf(o.rivers))}</h2><p>${place(o)} · <time datetime="${o.d}">${day(o.d)}</time></p></div></header>
+  const crew = o.who.map((id) => names.get(id)), first = o.sections[0];
+  return `<article class="er-post" data-post="${esc(o.id)}">${relays.get(o.id)?.length ? `<p class="er-relay">${ICON.contra} ${esc(listOf([...new Set(relays.get(o.id).map((x) => names.get(x.who)?.name).filter(Boolean))].slice(0, 3)))} la relanza</p>` : ''}<header><div class="er-faces">${[...crew].sort((a, b) => !!b.avatar - !!a.avatar).slice(0, 3).map((p) => face(p)).join('')}</div><div><h2>${esc(listOf(o.rivers))}</h2><p>${place(o)} · <time datetime="${o.d}" title="${day(o.d)}">${shortDay(o.d, TODAY)}</time></p></div></header>
     <div class="er-photos" data-photos>${o.albums.length ? '<div class="er-roll wait"></div>' : slides(o.photos, o, true)}</div>${react(o)}
+    <div class="er-body"><dl class="er-facts">${o.km ? `<div><dd>${(Math.round(o.km * 10) / 10).toLocaleString('es-ES')}</dd><dt>km</dt></div>` : ''}${o.grade ? `<div><dd>${esc(shortGrade(o.grade))}</dd><dt>grado</dt></div>` : ''}<div><dd>${crew.length + o.others || 1}</dd><dt>en el agua</dt></div></dl>
     <div class="er-flow" data-flow hidden></div>
-    <dl class="er-facts">${o.km ? `<div><dd>${(Math.round(o.km * 10) / 10).toLocaleString('es-ES')}</dd><dt>km</dt></div>` : ''}${o.grade ? `<div><dd>${esc(o.grade)}</dd><dt>grado</dt></div>` : ''}<div><dd>${crew.length + o.others || 1}</dd><dt>en el agua</dt></div></dl>
-    <p class="er-text">${esc(caption(o, names))}${o.blog ? ` <a href="${esc(o.blog)}" target="_blank" rel="noopener">Leer la crónica</a>` : ''}</p>
-    ${crew.length > 1 ? `<p class="er-crew">${crew.map((p) => `<a href="/companeros/${q(p.id)}/">${esc(p.name)}</a>`).join(', ')}</p>` : ''}
-    <div class="er-acts">${first ? `<a class="btn" href="/?t=${q(first.id)}">Ver el tramo</a><button type="button" class="btn" data-save="${esc(first.id)}" aria-pressed="${saved}">${saved ? '★ Guardado' : '☆ Quiero ir'}</button><a class="btn" href="/proponer/?descenso=${q(first.id)}">Yo también estuve</a>` : ''}</div></article>`;
+    ${team(crew, o.others)}
+    <div class="er-acts">${first ? `<a class="btn" href="/?t=${q(first.id)}">Ver el tramo</a>` : ''}${o.blog ? `<a class="er-link" href="${esc(o.blog)}" target="_blank" rel="noopener">Crónica</a>` : ''}${first ? `<a class="er-link" href="/proponer/?descenso=${q(first.id)}">Yo también estuve</a>` : ''}</div></div></article>`;
 }
 async function album(el, o) {
   const { photos, tramo } = await photosOf(o), slot = el.querySelector('[data-photos]');
@@ -102,7 +113,7 @@ const DRAW = {
   blog: ({ b }) => card('blog', `En el blog de ${esc(b.n)}`, `<h2>${esc(b.title)}</h2><p class="er-small">${day(b.d)}</p><a class="btn primary" href="${esc(b.url)}" target="_blank" rel="noopener">Leerlo</a>`),
   medalla: ({ what, year, v, first }) => card('medalla', `Podio de ${year}`, `<div class="er-who">${first.slice(0, 2).map((p) => face(p, 'big')).join('')}<h2>${esc(listOf(first.map((p) => p.name)))}</h2></div><p class="er-big">🥇 ${v.toLocaleString('es-ES', { maximumFractionDigits: 0 })}</p><p>${esc(MEDALS[what] || what)}. Aún se puede mover.</p><a class="btn primary" href="/podios/">Ver los podios</a>`),
   aportar: ({ title, text, href, cta, drops, photo }) => card('aportar', `💧 ${esc(drops)} gotas`, `<h2>${esc(title)}</h2><p>${esc(text)}</p><a class="btn primary" href="${esc(href)}">${esc(cta)}</a><p class="er-small">Las gotas llegan al aprobarlo. <a href="/gotas/">Para qué sirven</a></p>`, photo),
-  juego: (x) => card('juego', '¿Qué río es?', `<div class="er-opts" data-quiz="${esc(x.id)}">${x.options.map((o) => `<button type="button" class="btn" data-opt="${esc(o)}">${esc(o)}</button>`).join('')}</div><p class="er-res" role="status" data-res></p>`, x.photo),
+  juego: (x) => card('juego', 'Un juego', `<h2>¿Qué río es?</h2><div class="er-opts" data-quiz="${esc(x.id)}">${x.options.map((o) => `<button type="button" class="btn" data-opt="${esc(o)}">${esc(o)}</button>`).join('')}</div><p class="er-res" role="status" data-res></p>`, x.photo),
   pausa: (x) => card('pausa', 'Parada en la orilla', x.what === 'juego' ? `<h2>${x.n} salidas ya. ¿Una partida?</h2>${DRAW.juego(x).match(/<div class="er-opts"[\s\S]*?<p class="er-res"[^>]*><\/p>/)[0]}` : x.what === 'remar' ? `<h2>Llevas ${x.n} salidas de otros</h2><p>¿Miramos la tuya? Estos son los ríos con buen caudal cerca de ti.</p><a class="btn primary" href="/donde-remar-hoy/">Dónde remar hoy</a>` : `<h2>¿Te falta alguna por apuntar?</h2><p>Ya has visto ${x.n}. La tuya se apunta en un par de minutos, con sus fotos y su gente.</p><a class="btn primary" href="/proponer/?descenso">Apuntar mi salida</a>`, x.what === 'juego' ? x.photo : ''),
   wrapped: () => card('wrapped', 'Se acaba el año', '<h2>Tu 2026 en el río ya está listo</h2><p>Tus km, tu mapa y tu gente, en láminas y en un vídeo con tu propia música.</p><a class="btn primary" href="/wrapped/">Ver mi Wrapped</a>'),
 };
@@ -120,7 +131,7 @@ function add() {
 /** «¿Has remado?»: a quien ha salido en las últimas tres semanas, compartirlo; al resto, apuntarlo. */
 function invite(today, me) {
   const last = me && names.has(me) ? recent(posts, me, today)[0] : null, ago = last ? Math.round((Date.parse(today) - Date.parse(last.d)) / 864e5) : 0;
-  return `<aside class="er-ask"><p><b>${!last ? '¿Has remado últimamente?' : `¿Compartes ${ago === 0 ? 'lo de hoy' : ago === 1 ? 'lo de ayer' : 'tu última salida'}?`}</b> ${last ? `${esc(listOf(last.rivers))}, en una historia, un reel o por WhatsApp.` : 'Prepara una historia, un reel o un mensaje con tus fotos.'}</p><a class="btn primary" href="/compartir/${last ? `?salida=${q(last.id)}` : ''}">Prepararlo</a></aside>`;
+  return `<aside class="er-ask"><p><b>${!last ? '¿Has remado hace poco?' : `¿Compartes ${ago === 0 ? 'lo de hoy' : ago === 1 ? 'lo de ayer' : 'tu última salida'}?`}</b><span>${last ? `${esc(listOf(last.rivers))}: historia, reel o WhatsApp` : 'Historia, reel o WhatsApp'}</span></p><a class="btn primary" href="/compartir/${last ? `?salida=${q(last.id)}` : ''}">Preparar</a></aside>`;
 }
 /** Por dónde va, para ofrecer seguir otro día. Solo en este navegador. */
 const LAST = 'rg-rio-visto', was = (() => { try { return JSON.parse(localStorage.getItem(LAST)); } catch { return null; } })();
@@ -133,7 +144,7 @@ function back() {
   bar.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; off(); if (!('on' in b.dataset)) return; while (shown <= i && shown < list.length) add(); const go = () => box.querySelector(`[data-post="${CSS.escape(list[i].id)}"]`)?.scrollIntoView({ block: 'start' }); go(); setTimeout(go, 700); };
 }
 function start() {
-  const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' }), me = getMe(), pin = params.get('salida');
+  const today = TODAY, me = getMe(), pin = params.get('salida');
   const when = (o) => (relays.get(o.id)?.[0]?.at || '').slice(0, 10); // relanzada: cuenta el día en que se relanzó
   let p = mine ? posts.filter((o) => o.who.includes(me)) : relays.size ? [...posts].sort((a, b) => (when(b) || b.d).localeCompare(when(a) || a.d)) : posts; const at = p.findIndex((o) => o.id === pin); if (at > 0) p = [p[at], ...p.filter((_, i) => i !== at)];
   lv = levels?.tramos && Math.abs(Date.now() - levels.now) < 3e5 ? levels.tramos : null;
@@ -146,7 +157,8 @@ box.addEventListener('click', async (e) => {
   if (b.dataset.like) like(b.dataset.like, b.getAttribute('aria-pressed') !== 'true');
   if (b.dataset.relay) relayIt(b.dataset.relay);
   if (b.dataset.send) send(b.dataset.send);
-  if (b.dataset.save) { toggleGo(b.dataset.save); const on = wishlist().has(b.dataset.save); box.querySelectorAll('[data-save]').forEach((x) => { if (x.dataset.save === b.dataset.save) { x.setAttribute('aria-pressed', String(on)); x.textContent = on ? '★ Guardado' : '☆ Quiero ir'; } }); }
+  if (b.dataset.save) { toggleGo(b.dataset.save); const on = wishlist().has(b.dataset.save); box.querySelectorAll('[data-save]').forEach((x) => { if (x.dataset.save === b.dataset.save) { x.setAttribute('aria-pressed', String(on)); x.innerHTML = SAVE(on); } }); }
+  if ('crew' in b.dataset) { b.nextElementSibling.hidden = false; b.nextElementSibling.querySelector('a').focus(); b.previousSibling.data = ''; b.remove(); }
   if (b.dataset.opt) {
     const g = b.closest('[data-quiz]'), x = list.find((c) => c.id === g.dataset.quiz), ok = b.dataset.opt === x.answer, res = g.parentElement.querySelector('[data-res]'), log = [...store.get(), ok]; store.set(log);
     g.querySelectorAll('button').forEach((o) => { o.disabled = true; if (o.dataset.opt === x.answer) o.classList.add('yes'); else if (o === b) o.classList.add('no'); });

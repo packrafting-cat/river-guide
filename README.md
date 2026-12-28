@@ -302,7 +302,7 @@ De una salida con fotos (o de otra escrita a mano, con las del móvil) sale una 
 
 Las salidas con fotos propias, de la última a la primera: un post por día y país (`el-rio.js`; cuentas en `el-rio-modelo.js`). Del álbum solo salen fotos de ese día, diez como mucho, y se piden al acercarse. Cada tres salidas va una tarjeta: caudal, aportar, recuerdo de esta semana, juego «¿Qué río es?», socio, evento, Wrapped, blog o medalla. El caudal usa el criterio de «Dónde remar hoy» (`condition`), solo hasta grado III. Las gotas anunciadas (`DROPS`) tienen que coincidir con `/gotas/`: lo vigila `scripts/el-rio.test.mjs`. El juego no da gotas y sus aciertos se guardan en el navegador (`rg-juego-rio`). Sin comentarios ni «me gusta».
 
-Reacciones (`functions/api/rio`, `_lib/rio.js`): «palada» (un voto por persona, también con doble toque en la foto) y «relanzar» (con cuenta y ficha pública; la salida vuelve arriba durante 14 días). En las ramas de prueba no hay base de datos: la palada se queda en el navegador. Caudal de cada salida (`el-rio-caudal.js`): el de aquel día sale de `/api/flow/day` y el de ahora, de `/api/flow/levels`, con los colores del mapa.
+Reacciones (`functions/api/rio`, `_lib/rio.js`): «palada» (un voto por persona, también con doble toque en la foto) y «relanzar» (con cuenta y ficha pública; la salida vuelve arriba durante 14 días). Relanzar está escondido con `RELAY = false` en `el-rio.js` hasta decidir si se queda: no sale el botón, ni quién relanza, ni cambia el orden. En las ramas de prueba no hay base de datos: la palada se queda en el navegador. Caudal de cada salida (`el-rio-caudal.js`): el de aquel día sale de `/api/flow/day` y el de ahora, de `/api/flow/levels`, con los colores del mapa.
 
 ### Wrapped del año (`/wrapped/`)
 
