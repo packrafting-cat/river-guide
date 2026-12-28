@@ -1,4 +1,4 @@
-// «El Río» (/el-rio/): las salidas en orden, con otras tarjetas de la guía intercaladas. Solo cuentas, sin DOM: lo prueba scripts/el-rio.test.mjs.
+// «Remanso» (/remanso/): las salidas en orden, con otras tarjetas de la guía intercaladas. Solo cuentas, sin DOM: lo prueba scripts/el-rio.test.mjs.
 import { nOf, kmOf, isDay } from './cifras.js';
 import { condition } from './remar-hoy-modelo.js';
 import { podiums } from './podios-model.js';

@@ -1,4 +1,4 @@
-// «Yo también estuve» (El Río): sumarse a una salida casi sin escribir. Con sesión, un toque; sin ella, «¿Quién eres?» con las caras de los compis o,
+// «Yo también estuve» (Remanso): sumarse a una salida casi sin escribir. Con sesión, un toque; sin ella, «¿Quién eres?» con las caras de los compis o,
 // si no está, su nombre. Con eso ya va a revisión: el email, la cuenta, los avisos, la app y la entrevista del final son opcionales y vienen después.
 // Servidor: functions/_lib/estuve.js. En las ramas de prueba (demo) no se guarda nada y la hoja lo dice.
 import { SCENE, DROPS } from '/js/gracias.js';
@@ -154,7 +154,7 @@ export async function openJoin(x) {
     leave = () => { flush(true); };
     async function next() { i++; if (i < qs.length) { step(); return; }
       const el = show(d, '<h2>Enviando…</h2>'), r = await flush(); if (!d.open) return;
-      if (r === true) { leave = null; show(d, `<h2>¡Buenísimo${name ? `, ${first()}` : ''}!</h2><p class="es-sub">${sent ? 'Lo revisamos y lo añadimos al descenso. A quien baje después le vendrá muy bien.' : 'Otra vez será. ¡Nos vemos en el río!'}</p><div class="es-acts"><button type="button" class="btn primary" data-x>Volver a El Río</button></div>`); return; }
+      if (r === true) { leave = null; show(d, `<h2>¡Buenísimo${name ? `, ${first()}` : ''}!</h2><p class="es-sub">${sent ? 'Lo revisamos y lo añadimos al descenso. A quien baje después le vendrá muy bien.' : 'Otra vez será. ¡Nos vemos en el río!'}</p><div class="es-acts"><button type="button" class="btn primary" data-x>Volver al Remanso</button></div>`); return; }
       show(d, `<h2>No se ha podido enviar</h2><p class="es-sub">${esc(r)}</p><div class="es-acts"><button type="button" class="btn primary" data-again>Reintentar</button></div>`).querySelector('[data-again]').onclick = () => { i = qs.length - 1; next(); }; el.blur?.(); }
     function step() {
       const s = qs[i], old = got[s.id] || {}, stars = { ...(s.stars ? { stars: mine[sid()]?.stars || 0 } : {}), ...old.stars };
@@ -190,7 +190,7 @@ export async function openJoin(x) {
 /** Enlaces del email de recordatorio: #alta=<clave> acaba la cuenta y #baja=<clave> borra la dirección. */
 export async function fromMail(what, token) {
   await css(); const d = sheet(false); let reload = false; d.addEventListener('close', () => { d.remove(); if (reload) location.reload(); });
-  const fin = (h, p) => show(d, `<h2>${esc(h)}</h2><p class="es-sub">${esc(p)}</p><div class="es-acts"><button type="button" class="btn primary" data-x>Seguir en El Río</button></div>`);
+  const fin = (h, p) => show(d, `<h2>${esc(h)}</h2><p class="es-sub">${esc(p)}</p><div class="es-acts"><button type="button" class="btn primary" data-x>Seguir en el Remanso</button></div>`);
   if (what === 'baja') {
     show(d, '<h2>¿Borramos tu email?</h2><p class="es-sub">No te volveremos a escribir. La salida que nos contaste se queda.</p><p class="es-msg" role="alert"></p><div class="es-acts"><button type="button" class="btn primary" data-del>Borrar mi email</button><button type="button" class="es-link" data-x>No</button></div>').querySelector('[data-del]').onclick = async (e) => {
       busy(e.target, true); const r = await post('/api/rio/estuve/borrar', { token }); if (r.ok) fin('Email borrado', 'Ya no lo tenemos.'); else { busy(e.target, false); d.querySelector('.es-msg').textContent = r.error || 'No se ha podido borrar. Prueba otra vez.'; } };
