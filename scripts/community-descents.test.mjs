@@ -33,3 +33,10 @@ test('álbum de un descenso de la comunidad: se pone en su día y no pisa el de 
   assert.deepEqual(add([], { _: 'nota', '2026-12-27|a': ['u'] })[0].f, ['u']); assert.equal(add([], { '2026-12-26|a': ['u'] })[0].f, undefined);
   assert.deepEqual(add([{ id: 'a', d: '2026-12-27', f: ['hoja'] }], { '2026-12-27|a': ['u'] })[0].f, ['hoja']);
 });
+
+test('los compañeros mal apuntados se corrigen, también en lo que suma cada uno', () => {
+  const s = [{ id: 'a', river: 'Lor' }], e = [], people = { _: 'nota', '2026-12-27|a': { quita: ['max'], pon: ['max-prieto', 'x'] } };
+  const r = mergeCommunity(e, [{ sid: 'a', d: '2026-12-27', p: ['x', 'max'] }, { sid: 'a', d: '2026-12-26', p: ['max'] }], { sections: s, people });
+  assert.deepEqual(e.map((y) => y.p), [['x', 'max-prieto'], ['max']]);
+  assert.deepEqual(r.rows.map((y) => y.ids), [['x', 'max-prieto'], ['max']]);
+});

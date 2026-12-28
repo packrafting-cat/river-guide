@@ -1825,7 +1825,7 @@ async function loadCommunity() {
 }
 async function addCommunity(sections) {
   const fix = (id) => { for (let i = 0; i < 6 && REPEATS.has(id) && REPEATS.get(id).to !== id; i++) id = REPEATS.get(id).to; return id; };
-  CMSUM = mergeCommunity(calendar.entries, COMMUNITY, { sections, fix, owner: sheetOwner()?.id, albums: JSON.parse(await readFile(path.join(ROOT, 'scripts', 'albumes-comunidad.json'), 'utf8')) });
+  CMSUM = mergeCommunity(calendar.entries, COMMUNITY, { sections, fix, owner: sheetOwner()?.id, albums: JSON.parse(await readFile(path.join(ROOT, 'scripts', 'albumes-comunidad.json'), 'utf8')), people: JSON.parse(await readFile(path.join(ROOT, 'scripts', 'companeros-comunidad.json'), 'utf8')) });
   await writeIfChanged(path.join(OUT, 'descensos-aprox.json'), CMSUM.approx);
   console.log(`Descensos de la comunidad: ${CMSUM.added} añadidos (${CMSUM.approx.length} sin día exacto), ${CMSUM.joined} unidos a uno que ya constaba, ${CMSUM.skipped} sin ficha.`);
 }
