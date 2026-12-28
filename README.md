@@ -356,6 +356,8 @@ node scripts/sync-sheet.mjs --csv ~/Descargas/Rutas.csv          # sin trazados 
 npm run dev        # http://localhost:8787
 ```
 
+**Pruebas:** `npm ci && npm test` las pasa todas (Node 22). GitHub las repite en cada pull request y en cada cambio que llega a `main` (`.github/workflows/pruebas.yml`); una cruz roja avisa, pero no frena la publicación. Las páginas generadas no se cambian a mano, porque la sincronización las sobrescribe: por ejemplo, `/privacidad/` se cambia en `scripts/privacy-page.mjs`.
+
 ## Puesta en marcha
 
 ### 1. Acceso a la hoja sin claves (Workload Identity Federation)
