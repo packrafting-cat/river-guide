@@ -1321,6 +1321,34 @@
     ]
   },
   {
+    "id": "alvaro-normand",
+    "name": "Álvaro Normand",
+    "avatar": null,
+    "descents": 1,
+    "days": 1,
+    "first": "2026-12-28",
+    "last": "2026-12-28",
+    "rivers": 1,
+    "km": 8,
+    "countries": [
+      "España"
+    ]
+  },
+  {
+    "id": "dani-de-madrid",
+    "name": "Dani de Madrid",
+    "avatar": null,
+    "descents": 1,
+    "days": 1,
+    "first": "2026-12-28",
+    "last": "2026-12-28",
+    "rivers": 1,
+    "km": 8,
+    "countries": [
+      "España"
+    ]
+  },
+  {
     "id": "david-meneses",
     "name": "David Meneses",
     "avatar": null,
@@ -1335,6 +1363,20 @@
     ]
   },
   {
+    "id": "edu-garcia-roman",
+    "name": "Edu García Román",
+    "avatar": null,
+    "descents": 1,
+    "days": 1,
+    "first": "2026-12-28",
+    "last": "2026-12-28",
+    "rivers": 1,
+    "km": 8,
+    "countries": [
+      "España"
+    ]
+  },
+  {
     "id": "elena-alarcon",
     "name": "Elena Alarcon",
     "avatar": null,
@@ -1344,6 +1386,90 @@
     "last": "2023-10-22",
     "rivers": 1,
     "km": 4,
+    "countries": [
+      "España"
+    ]
+  },
+  {
+    "id": "eli",
+    "name": "Eli",
+    "avatar": null,
+    "descents": 1,
+    "days": 1,
+    "first": "2026-12-28",
+    "last": "2026-12-28",
+    "rivers": 1,
+    "km": 8,
+    "countries": [
+      "España"
+    ]
+  },
+  {
+    "id": "javi-velasco",
+    "name": "Javi Velasco",
+    "avatar": null,
+    "descents": 1,
+    "days": 1,
+    "first": "2026-12-28",
+    "last": "2026-12-28",
+    "rivers": 1,
+    "km": 8,
+    "countries": [
+      "España"
+    ]
+  },
+  {
+    "id": "jesus",
+    "name": "Jesús Fariñas",
+    "avatar": null,
+    "descents": 1,
+    "days": 1,
+    "first": "2026-12-28",
+    "last": "2026-12-28",
+    "rivers": 1,
+    "km": 8,
+    "countries": [
+      "España"
+    ]
+  },
+  {
+    "id": "lia",
+    "name": "Lia",
+    "avatar": null,
+    "descents": 1,
+    "days": 1,
+    "first": "2026-12-28",
+    "last": "2026-12-28",
+    "rivers": 1,
+    "km": 8,
+    "countries": [
+      "España"
+    ]
+  },
+  {
+    "id": "maria",
+    "name": "Marià",
+    "avatar": null,
+    "descents": 1,
+    "days": 1,
+    "first": "2026-12-28",
+    "last": "2026-12-28",
+    "rivers": 1,
+    "km": 8,
+    "countries": [
+      "España"
+    ]
+  },
+  {
+    "id": "max-prieto",
+    "name": "Max Prieto",
+    "avatar": null,
+    "descents": 1,
+    "days": 1,
+    "first": "2026-12-28",
+    "last": "2026-12-28",
+    "rivers": 1,
+    "km": 8,
     "countries": [
       "España"
     ]
