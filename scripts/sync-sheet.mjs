@@ -1628,6 +1628,9 @@ function mergeRepeats(sections) {
     if (id && okOf.has(id)) { e.id = id; e.ok = okOf.get(id); }
     const x = e.v ? null : descentInfo(DESCENT.get(e), cardOf.get(e.id));
     if (x) e.x = x; // lo que este descenso tiene distinto de la ficha
+    // Descenso sin foto: la del tramo, para que salga en Remanso y en el calendario.
+    const pic = cardOf.get(e.id)?.image;
+    if (!e.im && !e.v && pic && !isPlaceholderImg(pic)) e.im = /^https:\/\/lh3\.googleusercontent\.com\//.test(pic) ? pic.replace(/=[^/=]*$/, '') : pic;
     // Descenso sin artículo propio: sus álbumes salen si la ficha ya los enseña.
     const f = e.f ? [] : shownAlbums(DESCENT.get(e)?.albums, cardOf.get(e.id)?.links);
     if (f.length) e.f = f;
