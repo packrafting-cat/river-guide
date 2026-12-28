@@ -313,7 +313,7 @@ async function allDescents(request, env, db) {
   const people = await publicPeople(request, env);
   if (!people) return json({ error: 'No se ha podido leer la lista de compañeros' }, 503);
   const list = await descentList(db, "status = 'ok' ORDER BY id");
-  return json({ descents: list.flatMap((x) => { const p = [...new Set(x.companions.map((n) => people.get(nameKey(n))).filter(Boolean))]; return sidsOf(x.sid, x.extra).map((sid) => ({ sid, d: x.day, p, po: x.companions.length - p.length })); }) });
+  return json({ descents: list.flatMap((x) => { const p = [...new Set(x.companions.map((n) => people.get(nameKey(n))).filter(Boolean))]; const f = x.albums.filter((u) => /^https:\/\/photos\.(app\.goo\.gl|google\.com)\//.test(u)); return sidsOf(x.sid, x.extra).map((sid) => ({ sid, d: x.day, p, po: x.companions.length - p.length, ...(f.length ? { f } : {}) })); }) });
 }
 async function publicDescents(request, env, db, sid) {
   if (!SID.test(sid)) return json({ error: 'tramo no válido' }, 400);
