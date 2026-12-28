@@ -27,7 +27,9 @@ const CSS = `
   .two { display: grid; grid-template-columns: 1fr 1fr; } .more { margin: 4px 0; padding: 4px 0; border-block: 1px solid #d5dee3; } .more a { min-height: 40px; font-size: 14px; color: #40515c; }
   .strong { font-weight: 700; } .out { color: #52626d !important; }
   :focus-visible { outline: 3px solid #9fe3dd; outline-offset: -3px; } .menu :focus-visible { outline-color: #19a7a0; }
-  @media (max-width: 760px) { .wide { display: none; } }`;
+  @media (max-width: 760px) { .wide { display: none; } }
+  /* En el móvil, solo el número: con el texto tapaba «Ríos A–Z». */
+  @media (max-width: 480px) { .todo { margin: 0 4px; } .todo span { display: none; } .bar { gap: 2px; padding: 0 10px; } .logo { margin-right: 2px; } nav { gap: 0; } nav a { padding: 0 6px; } }`;
 
 let acct = null, todo = null;
 
@@ -53,9 +55,11 @@ export async function paintPending() {
   if (!d) return;
   todo.hidden = !d.total;
   if (!d.total) return;
-  todo.textContent = `${d.total} por revisar`;
-  todo.title = d.items.map((x) => `${x.n} ${x.text}`).join(', ');
-  todo.href = d.items[0].url;
+  const text = d.items.map((x) => `${x.n} ${x.text}`).join(', ');
+  todo.replaceChildren(String(d.total), el('span', '', '\u00a0por revisar'));
+  todo.title = text; todo.setAttribute('aria-label', `${d.total} por revisar: ${text}`);
+  // Desde una página con cosas pendientes, lleva a lo que queda en otra.
+  todo.href = (d.items.find((x) => x.url !== location.pathname) || d.items[0]).url;
 }
 
 /** Pinta el menú de la cuenta. user: null sin sesión. logout: cierra la sesión. */

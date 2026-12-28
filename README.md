@@ -226,7 +226,7 @@ Quien sale como compañero en un descenso y tiene la cuenta enlazada con su fich
 
 El email va encendido para todas las cuentas y cada persona lo quita en «Mi guía» (tabla `mail_avisos`). A quien dio su email cuando se decía que era solo para recuperar la cuenta, el primer email le explica el cambio. Pruebas: `node --test scripts/companeros-avisos.test.mjs`.
 
-«Avisos en este dispositivo» se activa también en `/admin/` y en `/admin/revision/` (`public/admin/avisos-equipo.js`), que dicen cuántos dispositivos del equipo los reciben. La barra de `/admin/` enseña siempre cuánto espera revisión: `GET /api/pendiente`, con la misma cuenta que el resumen y solo de las zonas del papel de cada persona (`area` en `SOURCES`). Una aportación de un tipo nuevo tiene que añadirse a `SOURCES`.
+«Avisos en este dispositivo» se activa también en `/admin/` y en `/admin/revision/` (`public/admin/avisos-equipo.js`), que dicen cuántos dispositivos del equipo los reciben. La barra de `/admin/` enseña siempre cuánto espera revisión: `GET /api/pendiente`, con la misma cuenta que el resumen y solo de las zonas del papel de cada persona (`area` en `SOURCES`). Se actualiza tras cada cambio (`COUNTED`, en `session.js`). La bandeja separa arriba lo que se revisa ahí de lo que espera en otras páginas (`pendingSplit`, en `review-checks.js`), para que las dos cuentas cuadren. Una aportación de un tipo nuevo tiene que añadirse a `SOURCES`.
 
 ## Revisar una propuesta (/admin/propuestas/)
 
