@@ -2116,4 +2116,8 @@ export default [
   ["Ya está publicado.", "It's already published.", "Ja està publicat.", "C'est déjà publié.", "È già pubblicato.", "Już opublikowane."],
   ["De confianza", "Trusted", "De confiança", "De confiance", "Di fiducia", "Zaufana osoba"],
   ["Lo que aporta se publica sin esperar revisión. La concede la asociación", "Their contributions are published without waiting for review. Granted by the association", "El que aporta es publica sense esperar revisió. La concedeix l'associació", "Ses contributions sont publiées sans attendre de révision. Attribué par l'association", "I suoi contributi sono pubblicati senza attendere la revisione. Lo concede l'associazione", "Wkład tej osoby jest publikowany bez czekania na sprawdzenie. Przyznaje stowarzyszenie"],
+  ["Las últimas salidas al río, con sus fotos.", "The latest days on the river, with their photos.", "Les últimes sortides al riu, amb les seves fotos.", "Les dernières sorties en rivière, avec leurs photos.", "Le ultime uscite sul fiume, con le loro foto.", "Ostatnie wyjścia na rzekę, ze zdjęciami."],
+  ["Entrar en el Remanso →", "Go to Remanso →", "Entra al Remanso →", "Entrer dans Remanso →", "Entra in Remanso →", "Wejdź do Remanso →"],
+  ["hoy", "today", "avui", "aujourd'hui", "oggi", "dzisiaj"],
+  ["ayer", "yesterday", "ahir", "hier", "ieri", "wczoraj"],
 ];
