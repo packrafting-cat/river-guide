@@ -4,7 +4,10 @@ const hasAvatar = c => !!String(c.avatar || '').trim();
 export const incomplete = c => !String(c.name || '').trim() || !(Number(c.descents)>0) || !c.first || !c.last;
 export function filterCompanions(list, {query='', publication='unpublished', avatar='all', data='all', socio='all', notes=false, decisions={}} = {}) {
   const terms=norm(query).split(/\s+/).filter(Boolean);
-  return list.filter(c => {
+  // Al buscar por nombre salen también los publicados: si no, «Max» (publicado) no sale y parece que sea «Maxim».
+  if (terms.length && publication==='unpublished') publication='all';
+  const exact=c=>[c.name,...(c.variants||[])].some(v=>norm(v)===norm(query));
+  const found=list.filter(c => {
     if (!terms.every(t=>norm([c.id,c.name,...(c.variants||[])].join(' ')).includes(t))) return false;
     if (publication==='unpublished' && c.publish || publication==='published' && !c.publish) return false;
     if (avatar==='missing' && hasAvatar(c) || avatar==='present' && !hasAvatar(c)) return false;
@@ -12,6 +15,7 @@ export function filterCompanions(list, {query='', publication='unpublished', ava
     if (socio==='yes' && !c.socio || socio==='no' && c.socio) return false;
     return !notes || (!!c.notes && !decisions[c.id]?.reviewed);
   });
+  return terms.length ? found.sort((a,b)=>exact(b)-exact(a)) : found; // primero, quien se llama justo así
 }
 
 /** Buscador de «+ añadir»: sin acentos ni mayúsculas, también por las variantes. Primero lo que empieza igual que lo escrito. */
