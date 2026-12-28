@@ -4,7 +4,7 @@
  */
 import { OWNER, ownerHtml } from './legal-page.mjs';
 
-export const UPDATED = '27/12/2026';
+export const UPDATED = '28/12/2026';
 const MAIL = `<a href="mailto:${OWNER.mail}">${OWNER.mail}</a>`;
 
 export const SECTIONS = [
@@ -31,14 +31,14 @@ export const SECTIONS = [
   ]],
   ['Si tienes una cuenta', [
     'Guardamos tu nombre o alias, la clave pública de cada dispositivo y qué aportaciones son tuyas. Tu huella o tu cara nunca salen de tu dispositivo, y no hay contraseña.',
-    'Si pones una foto de perfil, guardamos solo el recorte, sin la ubicación ni los datos de la cámara. Solo la ves tú, salvo que pidas usarla también en tu ficha pública. Puedes quitarla cuando quieras.',
+    'Si pones una foto de perfil, guardamos solo el recorte, sin la ubicación ni los datos de la cámara. Las fotos anteriores se guardan en tu historial privado para recuperarlas o eliminarlas. Si tienes ficha pública vinculada, la nueva foto se envía a revisión para publicarla. Puedes quitarla cuando quieras.',
     'Si creas la cuenta solo con el email, tu alias es lo que va antes de la @. Puedes cambiarlo en «Mi guía».',
     'Si abres una compra conjunta después de entrar en tu cuenta, la unimos a ella para avisarte de cómo va. Al borrar la cuenta, se separan.',
     'El email de recuperación es opcional. Se guarda cifrado y se usa para confirmar la dirección, para que recuperes la cuenta y, si marcas la casilla al enviar una propuesta, para avisarte cuando se apruebe. También te avisamos ahí cuando alguien te apunta en un descenso; puedes quitarlo en «Mi guía».',
     'Guardamos qué notificaciones de la campana has leído, para que no te salgan otra vez en tus otros dispositivos.',
     'Tus gotas solo las ves tú y el equipo de la guía. Tus insignias salen junto a tu nombre donde elegiste aparecer en los agradecimientos.',
-    'Si activas «Contar mi actividad» en «Mi guía», guardamos qué tramos distintos consultas y qué días entras, para tus insignias. No enseñamos a nadie qué has consultado. Si lo desactivas, lo borramos.',
-    'Solo sales en el top de los más activos si lo pides. Se ven tu nombre o alias y cuántos ríos, tramos y días llevas en el año.',
+    'La opción «Contar mi actividad» aparece marcada inicialmente en «Mi guía»; no empezamos a contar hasta que confirmas tus preferencias. Al activarla, guardamos qué tramos distintos consultas y qué días entras, para tus insignias. El responsable de administración ve tus cifras de actividad, aunque elijas no salir en el top; no puede consultar qué tramos has mirado. Si desactivas el conteo, lo borramos y dejas de participar en el top de actividad y en las insignias de uso de la guía.',
+    'Al activar el conteo, sales por defecto en el top de los más activos, salvo que marques «No quiero aparecer». Se ven tu nombre o alias y cuántos ríos, tramos y días llevas en el año. Puedes ocultarte en cualquier momento.',
     'Si activas las notificaciones push con tu cuenta, guardamos que ya te hemos dado las gotas y una huella cifrada de ese dispositivo, para no darlas dos veces.',
     'Si canjeas gotas por un regalo, guardamos qué pediste y un código. No guardamos tu dirección: si pides que te lo enviemos, la usamos solo para eso.',
     'Si apuntas una salida acompañada, guardamos el tramo, el día y quién la confirma. Tu nombre lo ven quien abre el enlace y las personas de esa salida.',
