@@ -1,6 +1,6 @@
 {
  "pages": 5078,
- "missing": 3584,
+ "missing": 3585,
  "list": [
   {
    "t": "Menú",
@@ -2655,18 +2655,6 @@
    "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
   },
   {
-   "t": "1 descenso y 8 km remando con Packrafting.cat desde diciembre de 2026. Sus ríos, su mapa y su calendario.",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/alvaro-normand/"
-  },
-  {
    "t": "Max",
    "pages": 9,
    "langs": [
@@ -3592,6 +3580,18 @@
   },
   {
    "t": "Grampian Upper",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/dee/grampian-drumoak-rm4951/"
+  },
+  {
+   "t": "Grampian Garthdee",
    "pages": 8,
    "langs": [
     "en",

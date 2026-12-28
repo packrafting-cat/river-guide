@@ -691,21 +691,6 @@
     ]
   },
   {
-    "id": "el-holandes-errante",
-    "name": "Max",
-    "avatar": null,
-    "descents": 12,
-    "days": 8,
-    "first": "2023-06-24",
-    "last": "2026-12-27",
-    "rivers": 3,
-    "km": 97,
-    "countries": [
-      "Eslovenia",
-      "España"
-    ]
-  },
-  {
     "id": "nuria",
     "name": "Nuria Izquierdo",
     "avatar": null,
@@ -732,6 +717,20 @@
     "km": 140,
     "countries": [
       "India"
+    ]
+  },
+  {
+    "id": "el-holandes-errante",
+    "name": "Max",
+    "avatar": null,
+    "descents": 11,
+    "days": 7,
+    "first": "2023-06-24",
+    "last": "2025-06-29",
+    "rivers": 2,
+    "km": 87,
+    "countries": [
+      "Eslovenia"
     ]
   },
   {
@@ -1226,6 +1225,20 @@
     ]
   },
   {
+    "id": "dani-de-madrid",
+    "name": "Dani de Madrid",
+    "avatar": null,
+    "descents": 2,
+    "days": 2,
+    "first": "2026-12-27",
+    "last": "2026-12-28",
+    "rivers": 2,
+    "km": 18,
+    "countries": [
+      "España"
+    ]
+  },
+  {
     "id": "david-casalprim",
     "name": "David Casalprim",
     "avatar": null,
@@ -1240,6 +1253,34 @@
     "countries": [
       "España",
       "Catalunya"
+    ]
+  },
+  {
+    "id": "edu-garcia-roman",
+    "name": "Edu García Román",
+    "avatar": null,
+    "descents": 2,
+    "days": 2,
+    "first": "2026-12-27",
+    "last": "2026-12-28",
+    "rivers": 2,
+    "km": 18,
+    "countries": [
+      "España"
+    ]
+  },
+  {
+    "id": "jesus",
+    "name": "Jesús Fariñas",
+    "avatar": null,
+    "descents": 2,
+    "days": 2,
+    "first": "2026-12-27",
+    "last": "2026-12-28",
+    "rivers": 2,
+    "km": 18,
+    "countries": [
+      "España"
     ]
   },
   {
@@ -1289,6 +1330,20 @@
     ]
   },
   {
+    "id": "max-prieto",
+    "name": "Max Prieto",
+    "avatar": null,
+    "descents": 2,
+    "days": 2,
+    "first": "2026-12-27",
+    "last": "2026-12-28",
+    "rivers": 2,
+    "km": 18,
+    "countries": [
+      "España"
+    ]
+  },
+  {
     "id": "otica",
     "name": "Otica",
     "avatar": null,
@@ -1335,20 +1390,6 @@
     ]
   },
   {
-    "id": "dani-de-madrid",
-    "name": "Dani de Madrid",
-    "avatar": null,
-    "descents": 1,
-    "days": 1,
-    "first": "2026-12-28",
-    "last": "2026-12-28",
-    "rivers": 1,
-    "km": 8,
-    "countries": [
-      "España"
-    ]
-  },
-  {
     "id": "david-meneses",
     "name": "David Meneses",
     "avatar": null,
@@ -1358,20 +1399,6 @@
     "last": "2025-04-25",
     "rivers": 1,
     "km": 4,
-    "countries": [
-      "España"
-    ]
-  },
-  {
-    "id": "edu-garcia-roman",
-    "name": "Edu García Román",
-    "avatar": null,
-    "descents": 1,
-    "days": 1,
-    "first": "2026-12-28",
-    "last": "2026-12-28",
-    "rivers": 1,
-    "km": 8,
     "countries": [
       "España"
     ]
@@ -1419,20 +1446,6 @@
     ]
   },
   {
-    "id": "jesus",
-    "name": "Jesús Fariñas",
-    "avatar": null,
-    "descents": 1,
-    "days": 1,
-    "first": "2026-12-28",
-    "last": "2026-12-28",
-    "rivers": 1,
-    "km": 8,
-    "countries": [
-      "España"
-    ]
-  },
-  {
     "id": "lia",
     "name": "Lia",
     "avatar": null,
@@ -1449,20 +1462,6 @@
   {
     "id": "maria",
     "name": "Marià",
-    "avatar": null,
-    "descents": 1,
-    "days": 1,
-    "first": "2026-12-28",
-    "last": "2026-12-28",
-    "rivers": 1,
-    "km": 8,
-    "countries": [
-      "España"
-    ]
-  },
-  {
-    "id": "max-prieto",
-    "name": "Max Prieto",
     "avatar": null,
     "descents": 1,
     "days": 1,
