@@ -1,10 +1,22 @@
 {
- "pages": 5065,
- "missing": 3573,
+ "pages": 5067,
+ "missing": 3574,
  "list": [
   {
    "t": "Menú",
-   "pages": 4305,
+   "pages": 4307,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/ajustes/"
+  },
+  {
+   "t": "Remanso",
+   "pages": 4303,
    "langs": [
     "en",
     "ca",
@@ -3589,18 +3601,6 @@
     "pl"
    ],
    "example": "/rios/dee/grampian-drumoak-rm4951/"
-  },
-  {
-   "t": "Rowild playlist Mekong",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/drac/clasico-mekong-camping-rives-du-drac-a-pont-guinguette/"
   }
  ]
 }
