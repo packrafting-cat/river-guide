@@ -668,8 +668,8 @@
   "key": "462536dc1faf",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 6,
-  "at": "2026-12-27T14:39:45.666Z"
+  "tries": 7,
+  "at": "2026-12-28T20:44:10.265Z"
  },
  "bombana-alto": {
   "key": "0244975906d7",
@@ -930,15 +930,15 @@
   "key": "3068d5483426",
   "status": "fail",
   "error": "el recorrido va aguas arriba: embarque y desembarque pueden estar cambiados",
-  "tries": 6,
-  "at": "2026-12-27T14:39:26.324Z"
+  "tries": 7,
+  "at": "2026-12-28T20:43:52.974Z"
  },
  "chancala-cascada-welib-ha-chocolja": {
   "key": "d638c323466e",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 6,
-  "at": "2026-12-27T14:39:39.797Z"
+  "tries": 7,
+  "at": "2026-12-28T20:44:04.642Z"
  },
  "chavarria-chavarria-chicoasen": {
   "key": "424c765e6ba5",
@@ -3865,8 +3865,8 @@
   "key": "6aa4a6823735",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 6,
-  "at": "2026-12-27T14:39:33.558Z"
+  "tries": 7,
+  "at": "2026-12-28T20:43:58.662Z"
  },
  "rambla-de-la-viuda-t1-tramo-del-puente-de-la-viuda-en-la-barona-a-mas-de-flores-": {
   "key": "33f17187f789",
