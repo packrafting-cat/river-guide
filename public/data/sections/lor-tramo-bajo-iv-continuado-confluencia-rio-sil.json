@@ -48,9 +48,9 @@
     "id": "3jXF03tYOTMWempa7nrqTA",
     "title": "Del Amitri - Nothing ever happens"
   },
-  "grade": "III-IV",
-  "gmin": 3,
-  "gmax": 4,
+  "grade": "II-III (IV)",
+  "gmin": 2,
+  "gmax": 3,
   "category": "Packraft WW III-IV",
   "kind": "river",
   "craft": "packraft",
@@ -178,9 +178,9 @@
     "src": "gpx"
   },
   "durationEst": {
-    "min": 2.5,
-    "max": 3.5,
-    "text": "2,5–3,5 h",
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
     "basis": "pendiente media de 6,6 m/km y dificultad"
   }
 }
