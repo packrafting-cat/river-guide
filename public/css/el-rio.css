@@ -13,6 +13,8 @@
 .er-post header{display:flex;gap:12px;align-items:center;padding:12px 16px}.er-post header>div:last-child{min-width:0}.er-post h2{margin:0;font-size:20px;line-height:1.2;letter-spacing:-.01em}.er-post header p{margin:2px 0 0;font-size:13px;line-height:1.35;color:var(--muted)}
 .er-faces{display:flex;flex:none}.er-faces .er-face+.er-face{margin-left:-16px}
 .er-face{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--er-bg);background:#0c4257;color:#fff;display:grid;place-items:center;font-weight:700;box-sizing:border-box}.er-face.big{width:64px;height:64px;font-size:28px;border-color:var(--c)}
+.er-face.more{background:var(--er-soft);color:var(--ink);font-size:13px}
+.er-team{display:flex;flex-wrap:wrap;margin:8px -4px -8px}.er-team a{display:grid;place-items:center;width:44px;height:48px;text-decoration:none}
 .er-flag{width:20px;height:15px;border-radius:3px;vertical-align:-2px;margin-right:6px}
 .er-photos{position:relative;overflow:hidden;background:#0b2230;touch-action:pan-x pan-y}
 .er-photos::after,.er-pic::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px #0b22301f;pointer-events:none} /* una foto clara no se funde con el panel */
