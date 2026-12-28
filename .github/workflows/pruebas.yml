@@ -1,0 +1,32 @@
+name: Pruebas
+
+# Pasa todas las pruebas en cada pull request y en cada cambio que llega a main. Si algo falla, el cambio sale con una
+# cruz roja y GitHub escribe a quien lo ha subido. No frena la publicación: Cloudflare despliega main igualmente.
+# Las sincronizaciones automáticas de datos no lo lanzan (GitHub no encadena procesos con su propia clave).
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pruebas-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test

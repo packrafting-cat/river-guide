@@ -1,5 +1,5 @@
 import { pendingAlbums, sheetAlbums } from './fotos/albumes.js?v=3';
-import { filterCompanions, searchPeople } from './filters.js?v=2';
+import { filterCompanions, searchPeople } from './filters.js?v=3';
 import { around, isMissing, isSolo, soloText, suggest } from './faltan.js?v=2';
 import { api, gate, me } from '/admin/session.js?v=1';
 // /admin/companeros/: repasar la lista de compañeros (pestaña «Compañeros» de la hoja) y quién fue en cada descenso
@@ -103,7 +103,7 @@ function renderAll() {
 function renderComp() {
   const others = active();
   const list = filterCompanions(others, { query: $('#q1').value, publication: $('#f-publication').value, avatar: $('#f-avatar').value, data: $('#f-data').value, socio: $('#f-socio').value, notes: $('#only-notes').checked, decisions: DEC.comp });
-  $('#comp-count').textContent = `${list.length} de ${others.length} compañeros`;
+  $('#comp-count').textContent = `${list.length} de ${others.length} compañeros${$('#q1').value.trim() && $('#f-publication').value === 'unpublished' ? ' · al buscar salen también los publicados' : ''}`;
   $('#t-comp').innerHTML = `<tr><th>Avatar</th><th>Nombre</th><th>Variantes (separadas por «;»)</th><th>Socio</th><th>Publicar</th><th class="n">Descensos</th><th>Fechas</th><th>Notas</th><th></th></tr>${list.map((c) => {
     const ch = !!DEC.comp[c.id];
     return `<tr data-id="${esc(c.id)}"${ch ? ' class="changed"' : ''}>

@@ -3,6 +3,7 @@
  *  - Une y minifica los módulos de /js/ y las hojas de /css/ en /b/, con la huella del contenido en el nombre.
  *    Como un nombre nunca cambia de contenido, el navegador los guarda un año (public/_headers).
  *  - Cambia las direcciones en todas las páginas.
+ *  - Pone en cada página la pantalla de carga de la app instalada (scripts/pantalla-carga.mjs).
  *  - Escribe en /guia/, /estadisticas/ y /calendario/ las cifras (y las listas de /guia/), para que salgan sin esperar a los datos.
  * Los originales se quedan en su sitio: los usan /admin/, las páginas traducidas y las pestañas ya abiertas.
  * En local no hace falta: `npm run dev` sirve public/ tal cual. Para probarla: node scripts/build.mjs <copia de public>
@@ -11,6 +12,7 @@ import { build, transform } from 'esbuild';
 import { writeImportedDashboardQuality } from './dashboard-rivermap.mjs';
 import { fillGuide } from '../public/js/guia-modelo.js';
 import { fillStats, fillCalendar } from '../public/js/cifras.js';
+import { loaderScript, withLoader } from './pantalla-carga.mjs';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -77,10 +79,11 @@ export async function buildSite(dir) {
   });
   const js = new Map(Object.entries(metafile.outputs).filter(([, o]) => o.entryPoint).map(([f, o]) => [`/${o.entryPoint}`, `/${f}`]));
 
+  const loader = await loaderScript(async (code) => (await transform(code, { minify: true, target: 'es2019' })).code);
   let changed = 0;
   await Promise.all([...html].map(async ([file, s]) => {
     const where = path.relative(root, file);
-    const next = s.replace(SCRIPT, (_, a, url, z) => a + need(js, url, where) + z).replace(STYLE, (_, a, url, z) => a + need(css, url, where) + z);
+    const next = withLoader(s, loader).replace(SCRIPT, (_, a, url, z) => a + need(js, url, where) + z).replace(STYLE, (_, a, url, z) => a + need(css, url, where) + z);
     if (next !== s) { changed++; await writeFile(file, next); }
   }));
   return { pages: changed, js: js.size, css: css.size, files: Object.keys(metafile.outputs).length };

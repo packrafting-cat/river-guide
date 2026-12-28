@@ -15,6 +15,8 @@ export function forgetOldKey() {
 }
 
 const bar = mountBar(); // el menú de la cuenta va en la barra de arriba
+globalThis.rgEspera = true; // la pantalla de carga de la app sigue hasta «rg:listo» (scripts/pantalla-carga.mjs)
+const opened = () => dispatchEvent(new Event('rg:listo'));
 let area = null, onReady = () => {}, started = false, paint = true;
 
 const css = document.createElement('style');
@@ -111,10 +113,11 @@ export async function gate(zone, ready, { conn = true } = {}) {
   area = zone; onReady = ready; paint = conn;
   document.querySelector('#conn')?.addEventListener('click', menu);
   try { await enter(); } catch (e) { card(`<h2>No se ha podido abrir</h2><p>${esc(e.message)}</p><button type="button" class="go">Reintentar</button>`).querySelector('button').onclick = () => location.reload(); }
+  opened();
 }
 
 /** Para las páginas que no piden entrar: solo el menú de la cuenta en la barra. */
-export const showAccount = () => refresh().catch(() => {});
+export const showAccount = () => refresh().catch(() => {}).finally(opened);
 
 export function relock(note) { me.user = null; me.areas = []; status(); ask(note); }
 

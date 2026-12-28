@@ -21,7 +21,8 @@ test('las páginas pasan a usar archivos con huella y no se toca nada más', { s
     const was = await readFile(path.join(pub, p, 'index.html'), 'utf8'), now = await readFile(path.join(dir, p, 'index.html'), 'utf8');
     assert.doesNotMatch(now, /type="module" src="\/js\/|rel="stylesheet" href="\/css\//);
     for (const [, url] of now.matchAll(/"(\/b\/[^"]+)"/g)) assert.ok(made.has(url), url);
-    const same = (s) => s.replace(/"\/(?:b|js|css)\/[^"]+"/g, '""');
+    assert.equal(now.match(/rg-dentro/g)?.length, 2, 'la pantalla de carga entra una vez');
+    const same = (s) => s.replace(/<script>\(function\([\w,]*\)\{try\{(?:(?!<\/script>)[\s\S])*rg-dentro[\s\S]*?<\/script>/, '').replace(/"\/(?:b|js|css)\/[^"]+"/g, '""');
     assert.equal(same(now), same(was));
   }
   // Cada archivo compilado solo pide otros que existen.
