@@ -8,6 +8,7 @@
     "sync": "node scripts/sync-sheet.mjs",
     "sync:csv": "node scripts/sync-sheet.mjs --csv",
     "build": "node scripts/build.mjs",
+    "test": "node --test scripts/*.test.mjs",
     "dev": "npx --yes serve public -l 8787"
   },
   "engines": {
