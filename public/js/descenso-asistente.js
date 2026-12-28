@@ -4,9 +4,9 @@ import { loadIndex, riverKey, riverNames, searchRivers, isRm, sectionHref } from
 import { rmTag } from './ruta-asistente.js?v=11';
 import { countryLabel } from './paises.js';
 import { mainCountry } from './places.js';
-import { mountDescentForm, sendDescent, esc } from './descenso-form.js?v=2';
+import { mountDescentForm, sendDescent, esc } from './descenso-form.js?v=3';
 import { descensoWait } from './silueta.js?v=1';
-import { cid } from './comunidad.js?v=6';
+import { cid } from './comunidad.js?v=7';
 import { creditHtml, mountCredit, readCredit } from './credits.js?v=2';
 import { mountCommunityNotices } from './community-notices.js?v=1';
 
@@ -78,7 +78,7 @@ export async function descentScreen(root, { sid = '', onExit, onNew }) {
       btn.disabled = true;
       const credit = readCredit(root), r = await sendDescent(s.id, { ...f.get(), credit }, cid());
       if (!r.ok) { err.textContent = r.error; err.hidden = false; btn.disabled = false; return; }
-      root.innerHTML = `<section class="pp-step pp-done"><h2 tabindex="-1">¡Gracias! 🛶</h2><p><b>${esc(s.r)} · ${esc(s.s)}</b></p><p>Hemos recibido el descenso y lo publicaremos cuando lo revisemos.</p><div data-subida></div>
+      root.innerHTML = `<section class="pp-step pp-done"><h2 tabindex="-1">¡Gracias! 🛶</h2><p><b>${esc(s.r)} · ${esc(s.s)}</b></p><p>${r.pending ? 'Hemos recibido el descenso y lo publicaremos cuando lo revisemos.' : 'Ya está publicado.'}</p><div data-subida></div>
         <div data-notice></div><p><button type="button" class="pp-btn" data-more>Añadir otro descenso</button> <a class="pp-btn alt" href="${sectionHref(s)}">Ver la ficha</a></p></section>`;
       f.subirFotos(`tramo:${s.id}`, root.querySelector('[data-subida]'), credit || '');
       mountCommunityNotices(root.querySelector('[data-notice]'), cid());

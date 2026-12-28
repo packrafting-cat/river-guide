@@ -118,7 +118,7 @@ async function savePrefs(on) {
   if (!r.ok) throw new Error('server');
   // Los avisos de lo enviado van ligados a quien lo envió, no solo al dispositivo.
   if (on.includes('aportaciones')) {
-    const { cid } = await import('./comunidad.js?v=6');
+    const { cid } = await import('./comunidad.js?v=7');
     await fetch('/api/community/notice-preference', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cid: cid(), endpoint: sub.endpoint, on: true }) }).catch(() => {});
   }
   stateCache = null;

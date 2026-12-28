@@ -1,6 +1,6 @@
 // Cambiar la foto de perfil de la cuenta: elegirla, encuadrarla en redondo y guardarla. Lo abre «Tu cuenta» (cuenta.js).
 import { MAX_ZOOM, drag, square, zoomTo } from './encuadre-modelo.js';
-import { cid } from './comunidad.js?v=6';
+import { cid } from './comunidad.js?v=7';
 
 const SIDE = 512, WORK = 2000; // lo que se guarda y la copia con la que se trabaja: mover una foto de 50 MP iría a saltos
 const send = async (url, method, body, type) => {

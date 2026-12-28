@@ -7,7 +7,7 @@
  *     contact '' = a través de Packrafting.cat. No es un título ni dice nada de la capacidad de nadie.
  *     Los que se ponen a mano, por río, salen de la hoja (applyExperts en scripts/sync-sheet.mjs).
  *   - Pionero y Socio de honor: los concede la asociación en /admin/reconocimientos/. Ahí se marca también quién es socio,
- *     que no es una insignia: solo baja el precio de los regalos.
+ *     que no es una insignia: solo baja el precio de los regalos. Y «confianza», que tampoco lo es (_lib/confianza.js).
  */
 import { accountId } from './accounts.js';
 import { duckCounts } from './ducks.js';
@@ -15,7 +15,7 @@ import { juryOf } from './favorites.js';
 import { activityOf } from './activity.js';
 
 export const KNOWS = { days: 3, months: 24 };
-export const HONORS = { pionero: { max: 50 }, honor: { max: null }, socio: { max: null } };
+export const HONORS = { pionero: { max: 50 }, honor: { max: null }, socio: { max: null }, confianza: { max: null } };
 
 const ready = new WeakSet();
 export async function ensureReferences(db) {

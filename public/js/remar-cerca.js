@@ -4,7 +4,7 @@ import { recommend, validPoint, distance } from './remar-hoy-modelo.js';
 import { searchLink } from './remar-hoy-share.js';
 import { ensureLevels, flowInfo, flowOf, flowReady } from './flow-levels.js?v=11';
 import { getSettings, fmtDist, fmtFlow } from './settings.js?v=3';
-import { favorites, wishlist } from './comunidad.js?v=6';
+import { favorites, wishlist } from './comunidad.js?v=7';
 import { abreCapa, cierraCapa } from './atras.js';
 import { esc } from './data.js';
 

@@ -3,7 +3,7 @@ import { mountCommunityNotices } from './community-notices.js?v=1';
 import { realImage, PLACEHOLDER_LOGO } from './config.js?v=2';
 import { countryList } from './places.js';
 import { labels as companionLabels, publishLists } from './companion-proposals.js';
-import { cid, favorites, toggleFav, wishlist, toggleGo } from './comunidad.js?v=6';
+import { cid, favorites, toggleFav, wishlist, toggleGo } from './comunidad.js?v=7';
 import { pushState, setFollow } from './push.js?v=3';
 import { getMe, setMe, meFromAccount, meIsLinked, descentsOf } from './me.js?v=2';
 import { loadAccount, mountAccount } from './cuenta.js?v=7';

@@ -48,7 +48,7 @@ const out = (cls, text, href) => { const a = el('a', cls, text); a.href = href; 
 
 /** El final: el remero que llega y cómo apoyar la guía. */
 async function party() {
-  const [{ DROPS, SCENE }, { SUPPORT }] = await Promise.all([import('./gracias.js?v=1'), import('./comunidad.js?v=6'), new Promise((done) => { const l = el('link'); l.rel = 'stylesheet'; l.href = '/css/escena.css?v=1'; l.onload = l.onerror = done; document.head.append(l); })]);
+  const [{ DROPS, SCENE }, { SUPPORT }] = await Promise.all([import('./gracias.js?v=1'), import('./comunidad.js?v=7'), new Promise((done) => { const l = el('link'); l.rel = 'stylesheet'; l.href = '/css/escena.css?v=1'; l.onload = l.onerror = done; document.head.append(l); })]);
   const scene = el('div', 'vs-scene'), acts = el('div', 'vs-help');
   scene.innerHTML = SCENE + DROPS; acts.append(out('btn primary', '🛶 Hazte socio', SUPPORT.member), out('btn coffee', '☕ Invítanos a un café', SUPPORT.coffee));
   return { scene, acts };

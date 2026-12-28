@@ -3,7 +3,7 @@ import { mountCommunityNotices } from './community-notices.js?v=1';
 // Asistente «Completa tu ficha»: guía en 4 pasos para que un compañero (o alguien del equipo) proponga
 // su presentación y sus redes. Se envía como propuesta «profile» a /api/community/companion-proposal y se
 // revisa a mano en /admin/comunidad/ antes de pasar a la hoja (pestaña «Compañeros»). Nunca publica nada solo.
-import { cid } from './comunidad.js?v=6';
+import { cid } from './comunidad.js?v=7';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (x) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[x]);
 const igHandle = (v) => String(v || '').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[/?#].*$/, '');

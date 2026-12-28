@@ -2112,4 +2112,6 @@ export default [
   ["No se ha podido preparar la foto. Prueba con otra.", "The photo couldn't be prepared. Try another one.", "No s'ha pogut preparar la foto. Prova-ho amb una altra.", "La photo n'a pas pu être préparée. Essayez-en une autre.", "Non è stato possibile preparare la foto. Prova con un'altra.", "Nie udało się przygotować zdjęcia. Spróbuj innego."],
   ["Tu cuenta no tiene foto. Vuelve a elegirla.", "Your account has no photo. Choose it again.", "El teu compte no té foto. Torna-la a triar.", "Votre compte n'a pas de photo. Choisissez-la à nouveau.", "Il tuo account non ha una foto. Sceglila di nuovo.", "Twoje konto nie ma zdjęcia. Wybierz je ponownie."],
   ["Esa ficha no está enlazada con tu cuenta.", "That profile isn't linked to your account.", "Aquesta fitxa no està enllaçada amb el teu compte.", "Cette fiche n'est pas liée à votre compte.", "Quella scheda non è collegata al tuo account.", "Ten profil nie jest połączony z Twoim kontem."],
+  ["¡Gracias! Ya está publicado.", "Thank you! It's already published.", "Gràcies! Ja està publicat.", "Merci ! C'est déjà publié.", "Grazie! È già pubblicato.", "Dziękujemy! Już opublikowane."],
+  ["Ya está publicado.", "It's already published.", "Ja està publicat.", "C'est déjà publié.", "È già pubblicato.", "Już opublikowane."],
 ];

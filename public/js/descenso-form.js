@@ -248,9 +248,9 @@ export function mountDescentForm(root, { sid = null, value = {}, optional = fals
   };
 }
 
-/** Envía el descenso. → { ok } o { error } */
+/** Envía el descenso. → { ok, pending } (pending false: ya publicado, de una persona de confianza) o { error } */
 export async function sendDescent(sid, v, cid, web = '') {
   const r = await fetch('/api/community/descent', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...v, sid, cid, web }) }).catch(() => null);
   const j = r ? await r.json().catch(() => ({})) : {};
-  return r?.ok ? { ok: true } : { error: j.error || 'No se ha podido enviar. Inténtalo más tarde.' };
+  return r?.ok ? { ok: true, pending: j.pending !== false } : { error: j.error || 'No se ha podido enviar. Inténtalo más tarde.' };
 }

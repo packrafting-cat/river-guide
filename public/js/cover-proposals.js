@@ -54,7 +54,7 @@ function openForm(key,label){
       if(file?.size)payload.jpeg=await photoFile(file);
       const r=await fetch('/api/community/cover-proposal',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
       const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw Error(j.error||'No se ha podido enviar la propuesta.');
-      f.innerHTML='<p class="cm-ok">¡Gracias! Tu fotografía queda pendiente de revisión.</p><button class="btn" type="button">Cerrar</button>';f.querySelector('button').onclick=()=>d.close();mountCommunityNotices(f,payload.cid);
+      f.innerHTML='<p class="cm-ok">'+(j.pending===false?'¡Gracias! Ya está publicado.':'¡Gracias! Tu fotografía queda pendiente de revisión.')+'</p><button class="btn" type="button">Cerrar</button>';f.querySelector('button').onclick=()=>d.close();mountCommunityNotices(f,payload.cid);
     }catch(e){msg.textContent=e.message||'No se ha podido enviar.';btn.disabled=false;}
   });
 }

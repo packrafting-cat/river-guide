@@ -1,7 +1,7 @@
 import { dataNote } from './aviso-datos.js?v=1';
 import { montarSubida } from './fotos.js?v=8';
 import { mountCommunityNotices } from './community-notices.js?v=1';
-import { cid, favorites, wishlist } from './comunidad.js?v=6';
+import { cid, favorites, wishlist } from './comunidad.js?v=7';
 const esc = v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[x]);
 export const labels = {'avatar':'Cambiar avatar','add-photo':'Añadir foto a la galería','remove-photo':'Quitar foto de la galería','remove-avatar':'Quitar avatar','noindex':'No aparecer en Google u otros buscadores','unpublish':'Solicitar retirar la ficha pública','name':'Corregir nombre o alias','descent':'Corregir descensos o fechas','profile':'Completar la ficha (presentación y redes)','lists':'Publicar mis listas de ríos','other':'Otros ajustes'};
 export function proposeCompanion(person, initial='avatar') {
@@ -41,7 +41,7 @@ export function proposeCompanion(person, initial='avatar') {
     if(foto&&sube.hay()){msg.textContent='';await sube.enviar('persona:'+person.id,fields.credit.value.trim());if(sube.hay()){button.disabled=false;return;}msg.textContent='Enviando…';}
     if(foto&&subidas.length)payload.fotos=subidas;
     try{const r=await fetch('/api/community/companion-proposal',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)}),j=await r.json();if(!r.ok||!j.ok)throw Error(j.error||'No se pudo enviar.');
-      f.innerHTML='<p class="cp-proposal-notice">¡Gracias! Tu propuesta está pendiente de revisión. Puedes consultar su estado en <a href="/mi/#companeros">Mi guía</a>.</p><button type="button" class="btn" data-close>Cerrar</button>';mountCommunityNotices(f, payload.cid);f.querySelector('[data-close]').onclick=()=>d.close();
+      f.innerHTML=(j.pending===false?'<p class="cp-proposal-notice">¡Gracias! Ya está publicado.</p>':'<p class="cp-proposal-notice">¡Gracias! Tu propuesta está pendiente de revisión. Puedes consultar su estado en <a href="/mi/#companeros">Mi guía</a>.</p>')+'<button type="button" class="btn" data-close>Cerrar</button>';mountCommunityNotices(f, payload.cid);f.querySelector('[data-close]').onclick=()=>d.close();
     }catch(err){msg.textContent=err.message;button.disabled=false}
   });
 }
@@ -70,7 +70,7 @@ export function publishLists(person) {
       const r = await fetch('/api/community/companion-proposal', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw Error(j.error || 'No se pudo enviar.');
-      f.innerHTML = '<p class="cp-proposal-notice">¡Gracias! Tus listas saldrán en tu ficha cuando las revisemos.</p><button type="button" class="btn" data-close>Cerrar</button>';
+      f.innerHTML = (j.pending === false ? '<p class="cp-proposal-notice">¡Gracias! Ya está publicado.</p>' : '<p class="cp-proposal-notice">¡Gracias! Tus listas saldrán en tu ficha cuando las revisemos.</p>') + '<button type="button" class="btn" data-close>Cerrar</button>';
       mountCommunityNotices(f, payload.cid);
       f.querySelector('[data-close]').onclick = () => d.close();
     } catch (err) { msg.textContent = err.message; button.disabled = false; }
