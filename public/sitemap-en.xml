@@ -56,6 +56,17 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/calendario/"/>
   </url>
   <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/quedadas/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/quedadas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/quedadas/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/quedadas/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/quedadas/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/quedadas/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/quedadas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/quedadas/"/>
+  </url>
+  <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/estadisticas/</loc>
     <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/estadisticas/"/>

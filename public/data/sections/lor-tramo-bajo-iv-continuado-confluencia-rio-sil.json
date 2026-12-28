@@ -57,7 +57,7 @@
   "rating": 4,
   "ratingWW": 5,
   "ratingScenery": 4,
-  "highlights": "Rápidos de la Ducha y la Ruixidoira, uno de los rápidos más largos de Galicia, con volumen un clase IV",
+  "highlights": "⛔ Árboles atravesados que sifonan el río en el puente de la N-120, justo antes de la Ruixidoira (km 7,8): porteo obligatorio por la orilla izquierda (27/12/2026). La Ducha (km 4): salto con rebufo. La Ruixidoira (km 7,9): uno de los rápidos más largos de Galicia, III o III+, y IV con mucha agua. Salto artificial del aforo de Parada (km 9,1): rebufo, posible low-head dam; el 27/12/2026 se podía bajar con 0,61 m en el aforo, valóralo con más caudal. Salto final (km 9,8): solo aparece con la cola del embalse de San Esteban baja.",
   "description": "Con 60 metros cúbicos es un IV continuado",
   "year": 2024,
   "date": "2024-03-08",
@@ -161,6 +161,58 @@
   ],
   "companionsOthers": 1,
   "repeats": 2,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "La Ducha",
+      "grade": null,
+      "lat": 42.49199,
+      "lon": -7.3453,
+      "pk": 3.96,
+      "desc": "Salto de una pequeña presa, posiblemente natural, que rebufa más cuanta más agua lleva. Línea habitual: por la izquierda, tirando al centro. Reconócelo desde tierra.",
+      "src": "hoja"
+    },
+    {
+      "type": "hazard",
+      "name": "Árboles en el puente de la N-120: porteo obligatorio",
+      "grade": null,
+      "lat": 42.47131,
+      "lon": -7.34372,
+      "pk": 7.85,
+      "desc": "⛔ Árboles atravesados que sifonan el río en el puente de la N-120, justo antes de la Ruixidoira. Porteo obligatorio por la orilla izquierda (visto el 27/12/2026). Para bastante antes del puente.",
+      "src": "hoja"
+    },
+    {
+      "type": "rapid",
+      "name": "La Ruixidoira",
+      "grade": "III+ (IV)",
+      "lat": 42.47127,
+      "lon": -7.34407,
+      "pk": 7.89,
+      "desc": "Rápido largo e intenso justo después del puente de la N-120: III o III+ según el caudal, y puede llegar a IV con mucha agua.",
+      "src": "hoja"
+    },
+    {
+      "type": "weir",
+      "name": "Salto del aforo de Parada",
+      "grade": null,
+      "lat": 42.46191,
+      "lon": -7.34724,
+      "pk": 9.08,
+      "desc": "Salto artificial con rebufo justo después del puente del aforo (posible low-head dam). El 27/12/2026, con 0,61 m en el aforo, se podía bajar. Con más caudal, valóralo antes desde tierra.",
+      "src": "hoja"
+    },
+    {
+      "type": "rapid",
+      "name": "Salto de la cola del embalse",
+      "grade": null,
+      "lat": 42.45929,
+      "lon": -7.35193,
+      "pk": 9.8,
+      "desc": "Salto o rápido final de hasta metro y medio que solo aparece cuando la cola del embalse de San Esteban está baja. Estaba el 27/12/2026, con el embalse al 79 %. Con el embalse alto queda cubierto.",
+      "src": "hoja"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 10.38,
