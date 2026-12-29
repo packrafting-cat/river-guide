@@ -12,6 +12,7 @@ import { accountId } from './accounts.js';
 import { googleOf } from './cuentas-google.js';
 import { open, seal } from './emails.js';
 import { LLAVE_TABLE, delegada, tokenSocio } from './google-socios.js';
+import { publicFichasOf } from './links.js';
 import { CTX, DRIVE_ID, LADO_CAL, MAX_ORIGINAL, MAX_WEB, TIPOS, reducir } from '../../public/js/fotos-modelo.js';
 
 const OAUTH = 'https://oauth2.googleapis.com/token', API = 'https://www.googleapis.com/drive/v3', UP = 'https://www.googleapis.com/upload/drive/v3';
@@ -286,8 +287,15 @@ export async function ver(db, env, id, { quien, equipo, comunidad }) {
   const token = await deFoto(db, env, f), r = token && await drive(token, `files/${f.web}?alt=media`, { raw: true });
   return r?.ok ? new Response(r.body, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'private, max-age=3600', 'x-content-type-options': 'nosniff' } }) : null;
 }
-/** Para el equipo: las que esperan revisión y las últimas publicadas, por si hay que retirar alguna. */
-export const pendientes = async (db) => ({ ultimas: (await db.prepare("SELECT * FROM fotos WHERE estado = 'ok' AND vis = 'si' AND ctx NOT IN ('prueba', 'calendario') AND ctx NOT LIKE 'persona:%' ORDER BY created DESC LIMIT 60").all()).results.map((f) => ({ ...vista(f), ctx: f.ctx })), fotos: (await db.prepare("SELECT * FROM fotos WHERE estado = 'rev' AND vis = 'si' AND ctx NOT LIKE 'persona:%' ORDER BY created LIMIT 200").all()).results.map((f) => ({ ...vista(f), src: `/api/fotos/ver/${f.id}`, ctx: f.ctx })) });
+/** Para el equipo: las que esperan revisión y las últimas publicadas, por si hay que retirar alguna. De estas, también de quién son
+ *  (cuenta, y ficha si es pública), salvo que se subieran sin nombre: quien no quiso firmar tampoco sale aquí. */
+export async function pendientes(db) {
+  const [ult, rev] = await Promise.all([
+    db.prepare("SELECT * FROM fotos WHERE estado = 'ok' AND vis = 'si' AND ctx NOT IN ('prueba', 'calendario') AND ctx NOT LIKE 'persona:%' ORDER BY created DESC LIMIT 60").all(),
+    db.prepare("SELECT * FROM fotos WHERE estado = 'rev' AND vis = 'si' AND ctx NOT LIKE 'persona:%' ORDER BY created LIMIT 200").all()]);
+  const cuenta = (f) => (f.autor && f.quien?.startsWith('u:') ? f.quien.slice(2) : ''), fichas = await publicFichasOf(db, ult.results.map(cuenta).filter(Boolean));
+  return { ultimas: ult.results.map((f) => ({ ...vista(f), ctx: f.ctx, cuenta: cuenta(f), ficha: fichas.get(cuenta(f)) || '' })), fotos: rev.results.map((f) => ({ ...vista(f), src: `/api/fotos/ver/${f.id}`, ctx: f.ctx })) };
+}
 export async function revisar(db, env, id, si) {
   const f = await db.prepare("SELECT * FROM fotos WHERE id = ? AND estado = 'rev'").bind(id).first();
   if (!f) return no('Esta foto ya está revisada.', 404);

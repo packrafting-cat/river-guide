@@ -10,9 +10,23 @@ async function get(path, method = 'GET', body) {
   if (!r.ok) throw Object.assign(new Error(j.error || `Error ${r.status}`), { code: j.code });
   return j;
 }
+/** La página donde sale cada foto. La de un tramo está en su archivo de datos; los importados de RiverMap solo tienen ficha en el mapa. */
+const tramos = new Map();
+const tramo = (id) => { if (!tramos.has(id)) tramos.set(id, fetch(`/data/sections/${encodeURIComponent(id)}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null)); return tramos.get(id); };
+async function sitio(ctx) {
+  const [, que, id] = /^(\w+):(.+)$/.exec(ctx) || [];
+  if (que === 'tramo') { const s = await tramo(id); return { t: s ? `${s.river} · ${s.section}` : id.startsWith('rm-') ? 'Tramo de RiverMap' : id, href: s?.page ? `${s.page}#fotos` : `/?t=${encodeURIComponent(id)}` }; }
+  if (que === 'descenso') return { t: `Remanso, ${id.slice(0, 10).split('-').reverse().join('/')}`, href: `/remanso/?salida=${encodeURIComponent(id)}` };
+  if (que === 'propuesta') return { t: `Propuesta ${id}`, href: `/admin/propuestas/#${encodeURIComponent(id)}` };
+  return que === 'rio' ? { t: id, href: `/rios/${encodeURIComponent(id)}/` } : null;
+}
+const enlace = (href, t) => `<a class="ult-a" href="${esc(href)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+/** Quién la subió: su ficha pública o, si no tiene, su cuenta para quien puede verlas. */
+const autor = (f) => (f.ficha ? enlace(`/companeros/${encodeURIComponent(f.ficha)}/`, f.autor) : f.cuenta && can('accesos') ? enlace(`/admin/accesos/#cuenta=${encodeURIComponent(f.cuenta)}`, `${f.autor} (cuenta)`) : `<span class="ult-a">${esc(f.autor || 'Sin nombre')}</span>`);
 async function pendientes() {
   const { fotos, ultimas = [] } = await get('equipo');
-  $('#ult').innerHTML = ultimas.length ? `<ul class="fgal-list">${ultimas.map((f) => `<li><a class="fgal-pic" href="${esc(f.src)}=w2048" target="_blank" rel="noopener"><img src="${esc(f.src)}=w400-h300-c" alt="" loading="lazy" referrerpolicy="no-referrer"></a><small>${esc([f.autor || 'Sin nombre', f.ctx].join(' · '))}</small><div class="pend"><button type="button" class="btn" data-ret="${esc(f.id)}">Retirar</button></div></li>`).join('')}</ul>` : '<p>Todavía no hay ninguna.</p>';
+  const sitios = await Promise.all(ultimas.map((f) => sitio(f.ctx)));
+  $('#ult').innerHTML = ultimas.length ? `<ul class="fgal-list">${ultimas.map((f, i) => `<li><a class="fgal-pic" href="${esc(f.src)}=w2048" target="_blank" rel="noopener"><img src="${esc(f.src)}=w400-h300-c" alt="" loading="lazy" referrerpolicy="no-referrer"></a>${sitios[i] ? enlace(sitios[i].href, sitios[i].t) : `<span class="ult-a">${esc(f.ctx)}</span>`}${autor(f)}<div class="pend"><button type="button" class="btn" data-ret="${esc(f.id)}">Retirar</button></div></li>`).join('')}</ul>` : '<p>Todavía no hay ninguna.</p>';
   $('#rev').innerHTML = fotos.length ? `<ul class="fgal-list">${fotos.map((f) => `<li><a class="fgal-pic" href="${esc(f.src)}" target="_blank" rel="noopener"><img src="${esc(f.src)}" alt="" loading="lazy"></a><small>${esc([f.autor || 'Sin nombre', f.ctx].join(' · '))}</small><div class="pend"><button type="button" class="btn" data-si="${esc(f.id)}">Publicar</button><button type="button" class="btn" data-no="${esc(f.id)}">Descartar</button></div></li>`).join('')}</ul>` : '<p>No hay ninguna.</p>';
 }
 $('#rev').onclick = async (e) => {

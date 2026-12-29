@@ -160,6 +160,16 @@ test('el equipo ve las últimas publicadas, sin las privadas ni las de prueba', 
   for (const x of [{}, { vis: 'no' }, { ctx: 'prueba' }]) await (await subir('ana', x)).fin();
   const u = (await go('equipo', 'edu')).j.ultimas; assert.equal(u.length, 1); assert.equal(u[0].ctx, 'tramo:x');
 });
+test('las últimas publicadas dicen de quién son: la ficha solo si es pública, y nada si se subió sin nombre', async (t) => {
+  const { go, club, subir, env } = await sitio(t); await club();
+  const datos = (publish) => env.DB.prepare("INSERT OR REPLACE INTO companions_admin (key, body) VALUES ('data', ?)").bind(JSON.stringify({ companions: [{ id: 'ana-x', name: 'Ana X', publish }] })).run();
+  const ultimas = async () => (await go('equipo', 'edu')).j.ultimas.map((f) => [f.autor, f.cuenta, f.ficha]);
+  await (await subir('ana')).fin(); assert.deepEqual(await ultimas(), [['ana', 'ana', '']], 'sin ficha');
+  await env.DB.prepare("INSERT INTO account_fichas VALUES ('ana', 'ana-x', 'team', 'x')").run();
+  await datos(true); assert.deepEqual(await ultimas(), [['ana', 'ana', 'ana-x']]);
+  await datos(false); assert.deepEqual(await ultimas(), [['ana', 'ana', '']], 'ficha sin publicar');
+  await (await subir('ana', { firma: '' })).fin(); assert.ok((await ultimas()).some((x) => x.join() === ',,'), 'sin nombre, no se dice de quién es');
+});
 test('fotos de una ruta propuesta: no se ven hasta que la ruta entra en la guía', async (t) => {
   const { go, club, subir, env } = await sitio(t); await club(); await (await subir('ana', { ctx: 'propuesta:12' })).fin();
   assert.equal((await go('?ctx=propuesta:12')).s, 404); assert.equal((await go('?ctx=tramo:nuevo')).j.fotos.length, 0);
