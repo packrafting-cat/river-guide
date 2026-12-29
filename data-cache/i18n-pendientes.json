@@ -1,6 +1,6 @@
 {
  "pages": 5425,
- "missing": 3690,
+ "missing": 3691,
  "list": [
   {
    "t": "Menú",
@@ -169,6 +169,18 @@
     "pl"
    ],
    "example": "/rios/aar/thun-berna/"
+  },
+  {
+   "t": "App whitewater.guide",
+   "pages": 266,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/ahansal/tramo-1-zahouit-ahansal-gite-catedrale/"
   },
   {
    "t": "Rivers Publishing",
@@ -3580,18 +3592,6 @@
   },
   {
    "t": "Campsutt - Reno di Lei",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/averser-rhein/ausserferrera-schmelzi-rm4996/"
-  },
-  {
-   "t": "Reno di Lei - Innerferrera",
    "pages": 8,
    "langs": [
     "en",
