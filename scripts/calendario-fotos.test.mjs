@@ -258,3 +258,20 @@ test('el álbum de favoritas lo pone y lo ve el equipo, no los socios', async ()
   assert.equal((await go('galeria', 'edu', 'PUT', { u: 'https://example.com/x' })).s, 400); assert.equal((await go('galeria', 'edu', 'PUT', { u })).s, 200);
   assert.deepEqual((await go('galeria', 'edu')).j, { u }); assert.ok(!JSON.stringify((await go('', 'ana')).j).includes(u));
 });
+test('fotón: solo el equipo, sin repetir, y las subidas que dejan de compartirse salen de la lista', async () => {
+  const { go, sql } = await sitio(), f = foto(1), l = async () => (await go('foton', 'edu')).j.fotos;
+  for (const q of ['ana', null]) { assert.ok((await go('foton', q)).s >= 401); assert.ok((await go('foton', q, 'PUT', { ...f, si: true })).s >= 401); }
+  for (let i = 0; i < 2; i++) assert.equal((await go('foton', 'edu', 'PUT', { ...f, si: true, donde: 'Mijares', pagina: '/rios/mijares/t1/' })).s, 200);
+  assert.deepEqual(await l(), [{ ...f, album: '', donde: 'Mijares', pagina: '/rios/mijares/t1/' }]);
+  assert.equal((await go('foton', 'edu', 'PUT', { src: 'https://example.com/x.jpg', si: true })).s, 400);
+  await go('foton', 'edu', 'PUT', { src: f.src, si: false }); assert.equal((await l()).length, 0);
+  const web = 'archivo'.repeat(4); sql.prepare("INSERT INTO fotos (id, casa, web, w, h, ctx, vis, estado, created) VALUES ('x', 'app', ?, 10, 10, 'tramo:a', 'si', 'ok', '')").run(web);
+  await go('foton', 'edu', 'PUT', { src: `https://lh3.googleusercontent.com/d/${web}`, w: 4000, h: 3000, si: true }); assert.equal((await l()).length, 1);
+  sql.prepare("UPDATE fotos SET vis = 'no'").run(); assert.equal((await l()).length, 0);
+});
+test('fotón sin medidas: las toma del principio del archivo', async () => {
+  const { go } = await sitio(), antes = globalThis.fetch;
+  globalThis.fetch = async (u) => { assert.match(String(u), /=w16000-rj$/); return new Response(new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 4, 1, 1, 0xff, 0xc0, 0, 17, 8, 0x0b, 0xb8, 0x0f, 0xa0, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])); };
+  try { assert.equal((await go('foton', 'edu', 'PUT', { src: src(9), si: true })).s, 200); } finally { globalThis.fetch = antes; }
+  const [f] = (await go('foton', 'edu')).j.fotos; assert.deepEqual([f.w, f.h, f.t], [4000, 3000, null]);
+});

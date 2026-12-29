@@ -17,6 +17,7 @@
  *   PUT    /api/calfotos/equipo         { ids, estado?, mes?, tipo?, autor?, pie?, vista?, antes? }
  *   GET    /api/calfotos/anteriores     → { 2026: { paisajes: { mes: src } } } láminas de otros años, que ven los socios · PUT lo mismo, entero
  *   GET    /api/calfotos/galeria        → { u } el álbum de favoritas de «Fotos por descensos» · PUT { u }
+ *   GET    /api/calfotos/foton          → { fotos } la lista Top, marcada desde cualquier visor (public/js/foton.js) · PUT { src, si, w?, h?, t?, album?, donde?, pagina? }
  *   GET    /api/calfotos/personas       → { personas: [{ name, also?, socio? }] } para «De quién es la foto». «socio», solo para responsables
  *   POST   /api/calfotos/describir      { id, otra? } → { vista } la IA describe lo que se ve; otra: true cambia la que ya hay
  * Pedidos y forma de pago (zona «compras»):
@@ -32,6 +33,7 @@ import { today } from '../../_lib/mensajes.js';
 import { isMember } from '../../_lib/references.js';
 import { accountId } from '../../_lib/accounts.js';
 import { dejarDeCompartir, ensureFotos, paraCalendario } from '../../_lib/fotos.js';
+import { fotones, marcarFoton } from '../../_lib/foton.js';
 import { leerMio } from '../../../public/js/calendario-mio-modelo.js';
 import { ANYO, CIERRE, esClave, esOpcion, leerPedido, texto } from '../../../public/js/calendario-fotos-modelo.js';
 
@@ -80,6 +82,13 @@ export async function onRequest({ request, env, params }) {
     if (id !== undefined) return json({ error: 'no encontrado' }, 404);
     await ensureCalFotos(db);
     return m === 'GET' ? json(await anteriores(db)) : m === 'PUT' ? dar(await guardarAnteriores(db, b)) : json({ error: 'método no permitido' }, 405);
+  }
+
+  if (que === 'foton') {
+    const no = await deny(request, env, 'calendario');
+    if (no) return no;
+    if (id !== undefined) return json({ error: 'no encontrado' }, 404);
+    return m === 'GET' ? json(await fotones(db)) : m === 'PUT' ? dar(await marcarFoton(db, b)) : json({ error: 'método no permitido' }, 405);
   }
 
   if (que === 'galeria') {

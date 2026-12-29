@@ -1,5 +1,6 @@
 import { realImage } from './config.js?v=2';
 import { abreCapa, cierraCapa } from './atras.js';
+import { isTeam } from './equipo.js?v=1';
 /**
  * Visor de fotos a pantalla completa (lightbox), preparado para galerías.
  *
@@ -8,7 +9,7 @@ import { abreCapa, cierraCapa } from './atras.js';
  * Hoy se usa con una sola foto (la imagen destacada del tramo); cuando haya galería por tramo
  * basta con pasar más elementos: aparecen flechas, contador, teclado (← → Esc) y deslizar.
  */
-let root, img, cap, count, prev, next, items = [], at = 0, lastFocus = null, touchX = null;
+let root, img, cap, count, prev, next, items = [], at = 0, lastFocus = null, touchX = null, albumes = [], foton = () => {};
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -44,6 +45,11 @@ function build() {
     const b = e.target.closest('[data-i]');
     if (b) { toggleMosaic(false); show(Number(b.dataset.i)); }
   });
+  // Solo en los dispositivos del equipo: guardar la foto en la lista Top.
+  if (isTeam()) import('./foton.js').then(({ montarFoton }) => {
+    const b = document.createElement('button'); b.className = 'lb-foton'; root.append(b);
+    foton = montarFoton(b, () => { const it = items[at]; return !root.hidden && it && !it.url ? { url: it.src, donde: it.caption || it.alt } : null; }, () => albumes); foton();
+  }).catch(() => {});
   prev.addEventListener('click', (e) => { e.stopPropagation(); show(at - 1); });
   next.addEventListener('click', (e) => { e.stopPropagation(); show(at + 1); });
   root.addEventListener('click', (e) => { if (!mosaicOpen() && (e.target === root || e.target.classList.contains('lb-fig'))) closeGallery(); });
@@ -97,6 +103,7 @@ function show(i) {
   prev.hidden = next.hidden = count.hidden = !many;
   root.querySelector('.lb-grid-btn').hidden = !many;
   count.textContent = many ? `${at + 1} / ${items.length}` : '';
+  foton();
   if (many) { // precarga la siguiente
     const n = items[(at + 1) % items.length];
     if (n) new Image().src = n.src;
@@ -108,6 +115,7 @@ export function openGallery(list, index = 0, { mosaic = false, albums = [] } = {
   root.querySelector('.lb-albums').innerHTML = (albums || []).map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">Álbum completo${albums.length > 1 ? ` ${i + 1}` : ''} en Google Fotos ↗</a>`).join('');
   items = (list || []).filter((x) => x && x.src);
   if (!items.length) return;
+  albumes = albums || [];
   lastFocus = document.activeElement;
   root.hidden = false;
   abreCapa('fotos', hideGallery);

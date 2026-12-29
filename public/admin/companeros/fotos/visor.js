@@ -1,12 +1,16 @@
 // Foto en grande, con anterior y siguiente, para ver bien quién sale antes de elegirla.
+import { montarFoton } from '/js/foton.js';
+
 const d = document.createElement('dialog');
 d.className = 'vis'; d.setAttribute('aria-label', 'Foto en grande');
 d.innerHTML = `<div class="vis-top"><span class="vis-n" role="status"></span><button type="button" data-close>Cerrar</button></div>
   <div class="vis-img"><img alt="" referrerpolicy="no-referrer"><button type="button" class="vis-go" data-step="-1" aria-label="Foto anterior">‹</button><button type="button" class="vis-go" data-step="1" aria-label="Foto siguiente">›</button></div>
-  <div class="vis-acts"><button type="button" data-mark></button><button type="button" class="go" data-use>Usar de avatar</button></div>`;
+  <div class="vis-acts"><button type="button" class="vis-foton" hidden></button><button type="button" data-mark></button><button type="button" class="go" data-use>Usar de avatar</button></div>`;
 document.body.append(d);
 const $ = (s) => d.querySelector(s), img = $('img');
 let o = null, at = 0;
+// La lista Top del equipo, la misma que en el visor de la guía.
+const foton = montarFoton($('.vis-foton'), () => { const p = o?.list[at]; return p ? { url: o.src(p), ...(p.w && p.h ? { w: p.w, h: p.h, t: p.t } : {}), album: p.album, donde: o.donde?.(p) } : null; });
 function paint() {
   const p = o.list[at], big = o.src(p);
   img.src = o.thumb(p); // la pequeña ya está cargada: se ve algo mientras llega la grande
@@ -14,9 +18,9 @@ function paint() {
   $('.vis-n').textContent = [`${at + 1} de ${o.list.length}`, o.note?.(p)].filter(Boolean).join(' · ');
   $('[data-use]').textContent = o.useText?.(p) || 'Usar de avatar';
   $('[data-step="-1"]').disabled = at === 0; $('[data-step="1"]').disabled = at === o.list.length - 1;
-  star();
+  star(); foton();
 }
-function star() { const y = o.marked(o.list[at]); $('[data-mark]').textContent = y ? '★ Candidata' : '☆ Guardar como candidata'; $('[data-mark]').setAttribute('aria-pressed', String(y)); }
+function star() { const y = o.marked(o.list[at]); $('[data-mark]').textContent = y ? '★ Candidata' : '☆ Candidata'; $('[data-mark]').setAttribute('aria-pressed', String(y)); }
 const step = (n) => { if (o.list[at + n]) { at += n; paint(); } };
 d.onclick = (e) => {
   const b = e.target.closest('button'); if (!b) { if (e.target === d) d.close(); return; }
