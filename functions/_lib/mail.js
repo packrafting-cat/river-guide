@@ -1,6 +1,6 @@
 /**
  * Emails automáticos con Mailjet. Solo los imprescindibles: confirmar una dirección, recuperar una cuenta
- * avisar a alguien de que lo han apuntado en un descenso (_lib/companeros-avisos.js), recordar una sola vez una cuenta a medias (_lib/estuve.js), invitar a un socio, darle la bienvenida a su cuenta de @packrafting.cat (los dos los envía a mano una persona responsable
+ * avisar a alguien de que lo han apuntado en un descenso (_lib/companeros-avisos.js), preguntarle los lunes si tiene fotos de los que no tienen ninguna (_lib/fotos-pedir.js), recordar una sola vez una cuenta a medias (_lib/estuve.js), invitar a un socio, darle la bienvenida a su cuenta de @packrafting.cat (los dos los envía a mano una persona responsable
  * desde /admin/socios/), recordarle cuál es, cuando lo pide, y decirle a quien lo pidió que su propuesta está aprobada.
  * Los envíos a mucha gente no van por aquí: se hacen desde info@packrafting.cat.
  *
@@ -14,7 +14,7 @@ export const CAPS = {
   /** Confirmar direcciones e invitar, juntos, no pueden gastar lo reservado para recuperar cuentas. */
   verifyDay: 100,
   /** Por dirección en 24 horas, cada tipo por su lado: confirmar no puede dejar a nadie sin recuperar su cuenta. */
-  address: { verify: 5, recover: 3, invite: 3, gwelcome: 3, gremind: 3, approved: 5, companion: 2, alta: 1 },
+  address: { verify: 5, recover: 3, invite: 3, gwelcome: 3, gremind: 3, approved: 5, companion: 2, askphotos: 1, alta: 1 },
   /** Por conexión. */
   ipHour: 10,
 };
@@ -163,6 +163,15 @@ const COMPANION = {
   it: ['Ti hanno aggiunto a una discesa', 'Ti hanno aggiunto a un nuovo tratto', 'Ti hanno aggiunto a {n} discese', 'Ciao {n},', 'Compari come compagno di discesa su The River Guide:', 'Aggiunto da {w}.', 'Vedi nella guida', 'Non c’eri? Scrivici a info@packrafting.cat e lo correggiamo.', 'Ricevi questa email perché questo avviso è attivo nel tuo account. Puoi disattivarlo in «La mia guida»:', 'Finora usavamo la tua email solo per recuperare l’account. Da adesso la usiamo anche per questo avviso, che puoi disattivare quando vuoi.'],
   pl: ['Dodano Cię do spływu', 'Dodano Cię do nowego odcinka', 'Liczba spływów, do których Cię dodano: {n}', 'Cześć, {n}!', 'Widniejesz wśród uczestników w The River Guide:', 'Dodane przez: {w}.', 'Zobacz w przewodniku', 'To pomyłka? Napisz na info@packrafting.cat, a poprawimy.', 'Dostajesz tę wiadomość, bo to powiadomienie jest włączone na Twoim koncie. Możesz je wyłączyć w „Mój przewodnik”:', 'Do tej pory używaliśmy Twojego e-maila tylko do odzyskiwania konta. Od teraz wysyłamy też takie powiadomienia; możesz je wyłączyć w każdej chwili.'],
 };
+/** Descensos sin fotos: [asunto, saludo, frase, botón, si no tienes, por qué llega]. */
+const ASK = {
+  es: ['¿Tienes fotos de tus descensos?', 'Hola, {n}:', 'Estos descensos en los que sales aún no tienen fotos en The River Guide. Si tienes alguna, súbela desde el móvil:', 'Añadir fotos', 'Si no tienes, no hagas nada: por cada descenso preguntamos tres veces como mucho.', 'Te llega porque sales en estos descensos. Puedes quitar este email en «Mi guía»:'],
+  en: ['Do you have photos of your descents?', 'Hi {n},', 'These descents you took part in have no photos on The River Guide yet. If you have any, add them from your phone:', 'Add photos', 'If you have none, do nothing: we ask three times at most about each descent.', 'You receive this because you are listed in these descents. You can turn this email off in “My guide”:'],
+  ca: ['Tens fotos dels teus descensos?', 'Hola, {n}:', 'Aquests descensos on surts encara no tenen fotos a The River Guide. Si en tens alguna, puja-la des del mòbil:', 'Afegir fotos', 'Si no en tens, no facis res: per cada descens preguntem tres cops com a màxim.', 'T’arriba perquè surts en aquests descensos. Pots treure aquest correu a «La meva guia»:'],
+  fr: ['Avez-vous des photos de vos descentes ?', 'Bonjour {n},', 'Ces descentes auxquelles vous avez participé n’ont pas encore de photos sur The River Guide. Si vous en avez, ajoutez-les depuis votre téléphone :', 'Ajouter des photos', 'Si vous n’en avez pas, ne faites rien : nous demandons trois fois au maximum par descente.', 'Vous recevez cet e-mail parce que vous figurez dans ces descentes. Vous pouvez le désactiver dans « Mon guide » :'],
+  it: ['Hai foto delle tue discese?', 'Ciao {n},', 'Queste discese in cui compari non hanno ancora foto su The River Guide. Se ne hai, caricale dal telefono:', 'Aggiungi foto', 'Se non ne hai, non fare nulla: per ogni discesa lo chiediamo al massimo tre volte.', 'Ricevi questa email perché compari in queste discese. Puoi disattivarla in «La mia guida»:'],
+  pl: ['Masz zdjęcia ze swoich spływów?', 'Cześć, {n}!', 'Te spływy z Twoim udziałem nie mają jeszcze zdjęć w The River Guide. Jeśli masz jakieś, dodaj je z telefonu:', 'Dodaj zdjęcia', 'Jeśli nie masz, nic nie rób: o każdy spływ pytamy najwyżej trzy razy.', 'Dostajesz tę wiadomość, bo widniejesz w tych spływach. Możesz ją wyłączyć w „Mój przewodnik”:'],
+};
 /** Cuenta a medias tras «Yo también estuve»: [asunto, saludo, frase con {r}, qué falta, botón, por qué llega, borrar]. Es el único email que recibe. */
 const ALTA = {
   es: ['Te falta un paso para tu cuenta', 'Hola, {n}:', 'Gracias por decirnos que estuviste en {r}.', 'Para guardar esa salida en tu cuenta solo te falta crearla. No hay contraseña: se entra con la huella, la cara o el PIN del móvil.', 'Acabar mi cuenta', 'Te escribimos porque dejaste tu email en The River Guide. Es el único recordatorio. El enlace vale 14 días y después borramos tu dirección.', 'Borrar mi email ahora'],
@@ -183,6 +192,14 @@ export function compose(kind, lang, url, { name = '', google = '', again = false
       Subject: `${subject} · The River Guide`,
       TextPart: `${hi}\n\n${line}\n\n${list.map((x) => `- ${x.place}${x.rest ? `. ${x.rest}` : ''}`).join('\n')}${more && `\n${more}`}\n\n${button}: ${url}\n\n${wrong}\n\n${first ? `${change}\n\n` : ''}${foot} ${prefs}\n\nPackrafting.cat`,
       HTMLPart: `<div lang="${l}" style="font:16px/1.5 sans-serif;color:#1d2b33;max-width:520px"><p>${esc(hi)}</p><p>${line}</p>${list.map((x) => `<p><b>${esc(x.place)}</b>${x.rest ? `<br>${esc(x.rest)}` : ''}</p>`).join('')}${more && `<p>${more}</p>`}<p><a href="${esc(url)}" style="display:inline-block;background:#0d5f82;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none">${button}</a></p><p>${wrong}</p>${first ? `<p>${change}</p>` : ''}<p style="${small}">${foot} <a href="${esc(prefs)}">${esc(prefs)}</a></p><p>Packrafting.cat</p></div>`,
+    };
+  }
+  if (kind === 'askphotos') {
+    const l = mailLang(lang), [subject, hello, line, button, none, foot] = ASK[l], hi = hello.replace('{n}', () => name), small = 'font-size:14px;color:#52626c';
+    return {
+      Subject: `${subject} · The River Guide`,
+      TextPart: `${hi}\n\n${line}\n\n${trips.map((x) => `- ${x.place}, ${dayText(x.day, l)}\n  ${x.url}`).join('\n')}\n\n${none}\n\n${foot} ${prefs}\n\nPackrafting.cat`,
+      HTMLPart: `<div lang="${l}" style="font:16px/1.5 sans-serif;color:#1d2b33;max-width:520px"><p>${esc(hi)}</p><p>${line}</p>${trips.map((x) => `<p style="margin:20px 0"><b>${esc(x.place)}</b><br>${esc(dayText(x.day, l))}<br><a href="${esc(x.url)}" style="display:inline-block;margin-top:8px;background:#0d5f82;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none">${button}</a></p>`).join('')}<p>${none}</p><p style="${small}">${foot} <a href="${esc(prefs)}">${esc(prefs)}</a></p><p>Packrafting.cat</p></div>`,
     };
   }
   if (kind === 'alta') {

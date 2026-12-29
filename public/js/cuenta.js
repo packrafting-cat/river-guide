@@ -162,7 +162,7 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
     <div class="ac-acts">${a.staff ? '' : '<button type="button" class="btn" data-rename>Cambiar el nombre</button>'}<button type="button" class="btn" data-logout>Salir</button></div></div>
     ${unlinked || saved().some((x) => !own.includes(x.id) && !tried().includes(x.id)) ? `<div class="ac-link"><p>En este navegador hay aportaciones enviadas sin cuenta. Únelas solo si son tuyas.</p><button type="button" class="btn primary" data-link>Unirlas a mi cuenta</button></div>` : ''}
     ${a.google ? `<div class="ac-goo"><p><span>Tu cuenta de Packrafting.cat</span><br><b>${esc(a.google.address)}</b></p>${a.google.help ? '<p class="muted">Hemos avisado al equipo: te ayudarán a entrar.</p>' : '<button type="button" class="btn-link" data-google>No puedo entrar en ella</button>'}</div>` : ''}
-    ${a.email ? `<label class="ac-aviso"><input type="checkbox" data-crewmail${a.mailCompanion ? ' checked' : ''}> <span>Avísame por email cuando me apunten en un descenso</span></label>` : ''}
+    ${a.email ? `<label class="ac-aviso"><input type="checkbox" data-crewmail${a.mailCompanion ? ' checked' : ''}> <span>Avísame por email cuando me apunten en un descenso</span></label><label class="ac-aviso"><input type="checkbox" data-photomail${a.mailPhotos ? ' checked' : ''}> <span>Pregúntame por email si tengo fotos de mis descensos sin fotos</span></label>` : ''}
     ${msg}
     ${a.staff ? '<p class="muted">Tu acceso también es de administración: tus dispositivos se gestionan en <a href="/admin/accesos/">Accesos</a>.</p>' : `<details data-manage><summary>Dispositivos y recuperación</summary><div data-devices></div>
     ${!state.mail ? '' : a.email ? `<h3>Email de recuperación</h3><p><span>${esc(a.email)}</span> <button type="button" class="btn-link" data-nomail>Quitar</button></p>` : '<h3>Email de recuperación</h3><p>Opcional. Si pierdes tus dispositivos, con él podrás volver a entrar. Se guarda cifrado. También te avisaremos ahí cuando alguien te apunte en un descenso, y puedes quitarlo.</p><form class="ac-new" data-mail novalidate><label>Email<input name="email" type="email" maxlength="120" autocomplete="email"></label><button class="btn">Guardar</button></form>'}
@@ -173,10 +173,9 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
     await call('email', 'PUT', { email: mf.elements.email.value, lang: lang() });
     say('Te hemos enviado un email: abre el enlace para confirmarlo. Mira también en el correo no deseado.', false);
   });
-  const cm = $('[data-crewmail]');
-  if (cm) cm.onchange = async () => {
+  for (const [cm, key] of [[$('[data-crewmail]'), 'companion'], [$('[data-photomail]'), 'photos']]) if (cm) cm.onchange = async () => {
     cm.disabled = true;
-    try { await call('avisos', 'PUT', { companion: cm.checked, lang: lang() }); say(cm.checked ? 'Te avisaremos por email.' : 'Ya no te avisaremos por email. Lo verás en la campana.', false); } catch (x) { cm.checked = !cm.checked; say(x.message); }
+    try { await call('avisos', 'PUT', { [key]: cm.checked, lang: lang() }); say(cm.checked ? 'Te avisaremos por email.' : 'Ya no te avisaremos por email. Lo verás en la campana.', false); } catch (x) { cm.checked = !cm.checked; say(x.message); }
     cm.disabled = false;
   };
   on('[data-nomail]', async () => {
