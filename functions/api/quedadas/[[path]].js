@@ -15,6 +15,7 @@
  *
  * A cada persona se la nombra por «k», un número de esa quedada: el id de su cuenta no sale de aquí.
  */
+import { sectionFile } from '../../_lib/section-file.js';
 import { canRole, whoami } from '../../_lib/auth.js';
 import { signupOpen } from '../../_lib/accounts.js';
 import { isMember } from '../../_lib/references.js';
@@ -72,8 +73,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
       if (!member) return fail('Las quedadas las convocan los socios de Packrafting.cat.', 403);
       const { m, error } = readMeet(body, today);
       if (error) return fail(error);
-      const sid = String(body.sid || ''), r = /^[a-z0-9-]{1,140}$/.test(sid) ? await env.ASSETS.fetch(new URL(`/data/${/^rm-\d+$/.test(sid) ? 'rivermap' : 'sections'}/${sid}.json`, request.url)) : null;
-      const s = r?.ok ? await r.json().catch(() => null) : null;
+      const sid = String(body.sid || ''), s = await sectionFile(env, request, sid);
       if (!s?.river) return fail('Elige un tramo de la lista.');
       const meet = { ...m, sid, river: String(s.river).slice(0, 80), section: String(s.section || '').slice(0, 160), region: String(s.region || '').slice(0, 80), kind: String(s.kind || 'river').slice(0, 20), grade: String(s.grade || '').slice(0, 20) };
       const made = await createMeet(db, who.id, meet, now, today);

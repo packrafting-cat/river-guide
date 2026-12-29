@@ -54,15 +54,20 @@ test('API de decisiones: sin sesión no entra; guarda, exporta y deshace', async
 });
 
 test('capa del mapa: solo los elegidos, sin los que ya tienen ficha nuestra, y rangos solo con unidad', async () => {
-  const { layer } = await import('./wwguide-capa.mjs');
-  const { rangeText, popupHtml } = await import('../public/js/wwguide-layer.js');
+  const { layer, wwSection, wwDetail } = await import('./wwguide-capa.mjs');
+  const { wwNote } = await import('../public/js/wwguide-layer.js');
   const a = candidate(node({ difficultyXtra: 'V, X' }), []), b = candidate(node({ id: '22222222-2222-3333-4444-555555555555' }), [ours({ uuid: '22222222-2222-3333-4444-555555555555' })]);
   assert.deepEqual(layer([a, b], []).length, 0);
   const same = candidate(node({ id: '33333333-2222-3333-4444-555555555555' }), [ours()]), bad = { ...a, uuid: 'x', light: 'rojo' }, demo = { ...a, uuid: 'y', rg: 'Test region' }, all = [a, b, same, bad, demo];
-  assert.deepEqual(layer(all, all.map((x) => x.uuid)).map((x) => x.ww), [a.uuid], 'al elegirlos todos, sin repetidos, erróneos ni pruebas');
-  assert.deepEqual(layer([a, b], [a.uuid, b.uuid]).map((x) => x.ww), [a.uuid]);
-  assert.equal(rangeText({ u: 'm', min: 0.8, opt: 1.4, max: null }), 'mín. 0,8 · ideal 1,4 m');
-  assert.equal(rangeText({ u: '', min: 1.8 }), '');
-  const h = popupHtml(layer([a], [a.uuid])[0]);
-  assert.match(h, /marcado con una X/); assert.match(h, /CC BY-NC-SA/); assert.match(h, /whitewater\.guide\/regions/);
+  assert.deepEqual(layer(all, all.map((x) => x.uuid)).map((x) => x.uuid), [a.uuid], 'al elegirlos todos, sin repetidos, erróneos ni pruebas');
+  assert.deepEqual(layer([a, b], [a.uuid, b.uuid]).map((x) => x.uuid), [a.uuid]);
+  const line = [[1, 2], [3, 4], [5, 6]], i = wwSection(a, line), d = wwDetail({ ...a, flow: { u: '', min: 1.8 }, level: { u: 'm', min: 0.8, opt: 1.4, max: null } }, line);
+  assert.deepEqual([i.id, i.ww, i.f, i.tr], [`ww-${a.uuid}`, 1, 1, 1], 'con ficha propia, como los demás');
+  assert.deepEqual(d.flow.ranges, [{ src: 'whitewater.guide', on: 'h', min: 0.8, max: null, gmin: 1.1, gmax: 1.4 }], 'sin unidad no hay número');
+  assert.equal(wwDetail({ ...a, flow: { u: 'cfs', min: 100, opt: 200, max: 400 } }).flow.ranges[0].max, 11.3, 'pies cúbicos a m³/s');
+  assert.deepEqual([d.id, d.done, d.line], [i.id, false, line]); assert.match(d.highlights, /marcado con una X/);
+  assert.match(wwNote(d), /CC BY-NC-SA/); assert.match(wwNote(d), /whitewater\.guide\/regions/);
+  const { sectionFile } = await import('../functions/_lib/section-file.js'), seen = [];
+  const env = { ASSETS: { fetch: async (u) => { seen.push(u.pathname); return Response.json({ [d.id]: d }); } } };
+  assert.equal((await sectionFile(env, { url: 'https://x/' }, d.id)).river, 'Tea'); assert.deepEqual(seen, ['/data/ww/11.json']);
 });

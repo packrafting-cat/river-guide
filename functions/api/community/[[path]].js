@@ -36,6 +36,7 @@
  * resumida para limitar abusos y se borra antes de 7 días (_lib/limpieza.js). El email de una corrección es opcional y
  * solo lo ve el administrador.
  */
+import { sectionFile } from '../../_lib/section-file.js';
 import { autoLink, fichaOf, ownerOf } from '../../_lib/links.js';
 import { autoList, autoPublish, isTrusted } from '../../_lib/confianza.js';
 import { isHazard } from '../../../public/js/review-checks.js';
@@ -105,10 +106,9 @@ async function tramo(env, request, sid) {
     const list = r.ok ? await r.json() : [];
     indexCache = { at: Date.now(), map: new Map(list.map((s) => [s.id, s])) };
   }
-  // Tramos importados de RiverMap: van en su propio fichero.
-  if (/^rm-\d+$/.test(sid) && !indexCache.map.has(sid)) {
-    const r = await env.ASSETS.fetch(new URL(`/data/rivermap/${sid}.json`, request.url)).catch(() => null);
-    const d = r?.ok ? await r.json().catch(() => null) : null;
+  // Tramos importados de RiverMap y de whitewater.guide: van en sus propios ficheros.
+  if (/^(rm|ww)-/.test(sid) && !indexCache.map.has(sid)) {
+    const d = await sectionFile(env, request, sid);
     if (d?.id === sid) indexCache.map.set(sid, { id: sid, r: d.river, s: d.section, c: d.country });
   }
   return indexCache.map.get(sid) || null;

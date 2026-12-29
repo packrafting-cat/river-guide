@@ -1,16 +1,34 @@
 // Tramos de whitewater.guide elegidos en /admin/wwguide/ → /data/wwguide.json, que el mapa enseña junto a los de RiverMap.
 // Va en su propio fichero porque cada tramo lleva su licencia (CC BY-NC…, o derechos reservados con permiso): no mezclar con el ODbL de RiverMap.
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { flowRanges, ordered } from './flow-ranges.mjs';
 
-/** Candidato → tramo del mapa, con los nombres de campo de index.json. Sin los campos vacíos: son miles y el mapa los baja todos. */
-export function wwSection(x) {
+const X = '⚠️ Tiene un paso marcado con una X: suele ser infranqueable y hay que portearlo. Localízalo antes de embarcar.';
+/** Rango con la unidad que entiende la guía: pies y pies cúbicos se pasan a metros. Sin unidad clara no se guarda. */
+function rangesFor(x) {
+  for (const f of [x.flow, x.level]) {
+    const u = String(f?.u || '').toLowerCase(), [k, unit] = /^(m3\/s|m3s|m³\/s)$/.test(u) ? [1, 'm³/s'] : /^(ft3\/s|cfs)$/.test(u) ? [0.0283168, 'm³/s'] : u === 'ft' ? [0.3048, 'm'] : /^c?m$/.test(u) ? [1, u] : [];
+    const v = k && [f.min, f.opt, f.max].map((n) => (n == null ? '' : `${k === 1 ? n : +(n * k).toFixed(1)} ${unit}`));
+    const r = v && flowRanges({ ww: v }).ranges.filter((y) => y.src === 'whitewater.guide' && ordered(y));
+    if (r?.length) return r;
+  }
+  return null;
+}
+const full = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v != null && v !== ''));
+/** Candidato → tramo del mapa, con los nombres de campo de index.json. Sin campos vacíos: son miles y el mapa los baja todos. */
+export function wwSection(x, line = null) {
   if (!x?.uuid || !x.p || !x.r) return null;
-  const [flow, level] = [x.flow, x.level].map((v) => (v?.u ? v : null)); // sin unidad no se enseñan, y el medidor solo sale con su rango
-  const s = { id: `ww-${x.uuid}`, ww: x.uuid, r: x.r, s: x.s || '', c: x.c || '', t: 'river', g: x.g || '', g0: x.g0, g1: x.g1, p: x.p, e: x.e, k: x.km, flow, level,
-    gauge: x.gauge && (flow || level) ? { n: x.gauge.n, url: x.gauge.url } : null, url: x.url, lic: x.lic, licUrl: x.licUrl, by: x.by };
-  return Object.fromEntries(Object.entries(s).filter(([k, v]) => ['r', 's', 'c', 'g'].includes(k) || (v != null && v !== '')));
+  return { r: x.r, s: x.s || '', c: x.c || '', g: x.g || '', ...full({ id: `ww-${x.uuid}`, ww: 1, f: 1, nr: 1, t: 'river', g0: x.g0, g1: x.g1, p: x.p, e: x.e, k: x.km >= 0.1 ? x.km : null, tr: line ? 1 : null }) };
+}
+/** Su ficha, con los campos de data/sections/*.json: la abre el mismo panel que las nuestras. Un rango sin unidad no se guarda. */
+export function wwDetail(x, line = null) {
+  const ranges = rangesFor(x);
+  return full({ id: `ww-${x.uuid}`, river: x.r, section: x.s || '', country: x.c, start: x.p, end: x.e, km: x.km >= 0.1 ? x.km : null, grade: x.g, gmin: x.g0, gmax: x.g1, kind: 'river', craft: 'packraft',
+    dataSource: 'whitewater-guide', verified: true, done: false, highlights: /x/i.test(x.g?.match(/\(([^)]*)\)/)?.[1] || '') ? X : null,
+    flow: ranges || x.gauge ? full({ ranges, gauge: x.gauge?.n, gaugeUrl: x.gauge?.url }) : null,
+    links: { wwGuide: x.url }, wwguide: full({ lic: x.lic, licUrl: x.licUrl, by: x.by }), line });
 }
 /**
  * Los elegidos, salvo los que ya salen en el mapa como tramo nuestro o de RiverMap (saldrían dos veces), los de coordenadas
@@ -19,21 +37,26 @@ export function wwSection(x) {
 export function layer(sections, chosen) {
   const want = new Set(chosen);
   return sections.filter((x) => want.has(x.uuid) && x.light !== 'rojo' && x.rg !== 'Test region'
-    && !(['enlazado', 'mismo'].includes(x.kind) && x.targets.some((t) => t.map))).map(wwSection).filter(Boolean)
-    .sort((a, b) => (a.url < b.url ? -1 : 1)); // por región: comprimido ocupa menos
+    && !(['enlazado', 'mismo'].includes(x.kind) && x.targets.some((t) => t.map)) && x.p && x.r);
 }
 
 async function main() {
-  const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), OUT = path.join(ROOT, 'public/data/wwguide.json');
+  const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), OUT = path.join(ROOT, 'public/data/wwguide.json'), DIR = path.join(ROOT, 'public/data/ww');
   const base = process.env.PUSH_BASE || 'https://kayak-whitewater-river-guide.packrafting.cat';
   const r = await fetch(`${base}/api/wwguide/capa`, { headers: { 'user-agent': 'river-guide-sync' }, signal: AbortSignal.timeout(30000) });
   if (!r.ok) throw new Error(`No se han podido leer los elegidos (HTTP ${r.status}): se queda lo que había.`);
   const { uuids } = await r.json();
   if (!Array.isArray(uuids)) throw new Error('Respuesta sin la lista de elegidos: se queda lo que había.');
   const data = JSON.parse(await readFile(path.join(ROOT, 'public/data/wwguide-candidatos.json'), 'utf8'));
-  const l = layer(data.sections, uuids);
-  const text = `{"source":${JSON.stringify(data.source)},\n"sections":[\n${l.map((x) => JSON.stringify(x)).join(',\n')}\n]}\n`;
-  if (text !== await readFile(OUT, 'utf8').catch(() => '')) await writeFile(OUT, text);
+  const paths = JSON.parse(await readFile(path.join(ROOT, 'public/data/wwguide-trazados.json'), 'utf8')).paths || {};
+  const l = layer(data.sections, uuids), save = async (file, text) => { if (text !== await readFile(file, 'utf8').catch(() => '')) await writeFile(file, text); };
+  await save(OUT, `{"source":${JSON.stringify(data.source)},\n"sections":[\n${l.map((x) => JSON.stringify(wwSection(x, paths[x.uuid]))).join(',\n')}\n]}\n`);
+  // Las fichas van repartidas en unos 256 archivos, por las dos primeras cifras del uuid.
+  const parts = new Map();
+  for (const x of l) { const k = x.uuid.slice(0, 2); if (!parts.has(k)) parts.set(k, []); parts.get(k).push(`"ww-${x.uuid}":${JSON.stringify(wwDetail(x, paths[x.uuid]))}`); }
+  await mkdir(DIR, { recursive: true });
+  for (const [k, v] of parts) await save(path.join(DIR, `${k}.json`), `{\n${v.join(',\n')}\n}\n`);
+  for (const f of await readdir(DIR)) if (!parts.has(f.replace('.json', ''))) await rm(path.join(DIR, f));
   console.log(`whitewater.guide: ${l.length} tramos en el mapa (${uuids.length} elegidos).`);
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();

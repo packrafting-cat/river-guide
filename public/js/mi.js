@@ -235,6 +235,7 @@ Promise.all([
 ]).then(async () => {
   // Favoritos y seguidos de RiverMap: solo se pide su lista si hay alguno.
   if (/"rm-\d+"/.test(JSON.stringify(Object.values({ ...localStorage })))) for (const s of (await fetch('/data/rivermap.json').then((r) => r.json()).catch(() => ({}))).sections || []) index.set(s.id, s);
+  if (/"ww-[0-9a-f-]{36}"/.test(JSON.stringify(Object.values({ ...localStorage })))) for (const s of (await fetch('/data/wwguide.json').then((r) => r.json()).catch(() => ({}))).sections || []) index.set(s.id, s);
 }).finally(render);
 
 

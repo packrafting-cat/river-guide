@@ -7,6 +7,7 @@
  * La lista de tramos de una persona no la devuelve ninguna ruta; administración solo ve cifras agregadas. Sin cuenta no se guarda nada aquí.
  * La actividad no da gotas.
  */
+import { sectionFile } from './section-file.js';
 import { riverId } from '../../public/js/preferidos-modelo.js';
 
 /** Gotas por activar los push, una vez por cuenta. */
@@ -50,8 +51,7 @@ export async function seenSection(db, uid, sid, river, day = today()) {
 }
 /** Río de un tramo, de los datos publicados. */
 export const riverReader = (env, request) => async (sid) => {
-  const r = await env.ASSETS.fetch(new URL(`/data/${/^rm-\d+$/.test(sid) ? 'rivermap' : 'sections'}/${sid}.json`, request.url)).catch(() => null);
-  return (r?.ok ? await r.json().catch(() => null) : null)?.river || null;
+  return (await sectionFile(env, request, sid))?.river || null;
 };
 
 /** Para las insignias, desde siempre: { [uid]: { rios, tramos, dias } }. */

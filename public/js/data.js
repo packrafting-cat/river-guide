@@ -1,4 +1,4 @@
-import { CONFIG } from './config.js';
+import { CONFIG, isWw } from './config.js';
 
 export const norm = (s) =>
   (s || '').toString().normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -21,6 +21,9 @@ export async function loadSection(id) {
     sectionCache.set(id, fetch(CONFIG.sectionUrl(id)).then((r) => {
       if (!r.ok) throw new Error('Tramo no encontrado');
       return r.json();
+    }).then((j) => {
+      if (isWw(id) && !j[id]) throw new Error('Tramo no encontrado');
+      return isWw(id) ? j[id] : j;
     }).then(async (s) => {
       // Miniaturas de las crónicas; si no llegan, la ficha sale igual.
       if (!s.chronicles?.length) return s;
@@ -41,7 +44,7 @@ const trackCache = new Map();
 /** Trazado por el cauce (OpenStreetMap) generado en la sincronización. */
 export async function loadTrack(id) {
   if (!trackCache.has(id)) {
-    trackCache.set(id, fetch(CONFIG.trackUrl(id)).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+    trackCache.set(id, isWw(id) ? loadSection(id).then((s) => (s.line ? { coords: s.line, km: s.km, source: 'whitewater.guide' } : null)).catch(() => null) : fetch(CONFIG.trackUrl(id)).then((r) => (r.ok ? r.json() : null)).catch(() => null));
   }
   return trackCache.get(id);
 }

@@ -39,7 +39,7 @@ export function drawTrack(L, group, t, split, { full = false } = {}) {
   }
   const riverKm = parts.km ? parts.km.river : t.km;
   const line = L.polyline(parts.river, { color: '#1e6fd9', weight: 4.5, opacity: 0.95 })
-    .bindTooltip(gps ? `Track GPS${parts.km ? ' · en el río' : ''}: ${fmt(riverKm)} km` : `Por el cauce: ${fmt(riverKm)} km (OpenStreetMap)`, { sticky: true })
+    .bindTooltip(gps ? `Track GPS${parts.km ? ' · en el río' : ''}: ${fmt(riverKm)} km` : t.source === 'whitewater.guide' ? `whitewater.guide${riverKm ? ` · ${fmt(riverKm)} km` : ''}` : `Por el cauce: ${fmt(riverKm)} km (OpenStreetMap)`, { sticky: true })
     .addTo(group);
   // rev: el GPX recorre el río aguas arriba (ajuste manual en track-split.mjs).
   flowArrows(L, split?.rev ? [...parts.river].reverse() : parts.river).addTo(group);
