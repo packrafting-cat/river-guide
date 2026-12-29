@@ -150,7 +150,7 @@ function account() {
     const me = k.supported() ? await k.call('me') : {};
     if (!me.signup) box.replaceChildren(p('Puedes usar toda la guía sin cuenta.'));
     else if (!me.mail) l.hidden = why.hidden = safe.hidden = alias.hidden = true;
-  }).catch(() => {});
+  }).catch((x) => { if (x.code === 'down') box.replaceChildren(p('Puedes usar toda la guía sin cuenta.')); });
   return box;
 }
 export const openWelcome = (start = 0) => open(start);

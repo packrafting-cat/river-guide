@@ -4,13 +4,17 @@ const b64u = (b) => { let s = ''; for (const x of new Uint8Array(b)) s += String
 
 export const supported = () => !!(window.PublicKeyCredential && navigator.credentials?.create && navigator.credentials?.get);
 
-/** Llama a /api/auth. Los errores llevan { status, code }. */
+/**
+ * Llama a /api/auth. Los errores llevan { status, code }. Si las funciones no responden (p. ej. al pasar del límite diario de
+ * Cloudflare), llega la portada con un 200 u otra página: es un corte («down»), no una sesión cerrada.
+ */
 export async function call(path, method = 'GET', body) {
   let r;
   try {
     r = await fetch(`/api/auth/${path}`, { method, cache: 'no-store', headers: body ? { 'content-type': 'application/json' } : {}, body: body && JSON.stringify(body) });
   } catch { throw Object.assign(new Error('Sin conexión. Vuelve a intentarlo.'), { status: 0 }); }
-  const j = await r.json().catch(() => ({}));
+  const j = await r.json().catch(() => null);
+  if (!j) throw Object.assign(new Error('Ahora mismo no se puede entrar. Prueba más tarde.'), { status: r.ok ? 503 : r.status, code: 'down' });
   if (!r.ok) throw Object.assign(new Error(j.error || `Error ${r.status}`), { status: r.status, code: j.code });
   return j;
 }
