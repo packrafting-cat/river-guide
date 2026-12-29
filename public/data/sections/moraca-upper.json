@@ -68,11 +68,11 @@
     "ranges": [
       {
         "src": "whitewater.guide",
-        "on": "q",
-        "min": 70,
-        "max": 140,
-        "gmin": 92.5,
-        "gmax": 127.5
+        "on": "h",
+        "min": 0.7,
+        "max": 1.4,
+        "gmin": 0.925,
+        "gmax": 1.275
       }
     ],
     "station": {

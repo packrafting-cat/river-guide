@@ -5706,7 +5706,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "guil-t2-aiguilles-a-ville-vieille-chateau-queyras": {
       "gps": true,

@@ -2252,6 +2252,34 @@
     ]
   },
   {
+    "id": "guil-t1-de-abries-a-aiguilles",
+    "river": "Guil",
+    "section": "T1 De Abriés a Aiguilles",
+    "grade": "III-IV",
+    "url": "/rios/guil/t1-de-abries-a-aiguilles/",
+    "stations": [
+      "hubeau:X023000202"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.5,
+        "gmin": 0.65,
+        "gmax": 0.95,
+        "max": 1.1
+      },
+      {
+        "src": "RiverApp",
+        "on": "h",
+        "min": 0.35,
+        "gmin": 0.425,
+        "gmax": 0.65,
+        "max": 0.8
+      }
+    ]
+  },
+  {
     "id": "guil-t2-aiguilles-a-ville-vieille-chateau-queyras",
     "river": "Guil",
     "section": "T2 Aiguilles a Ville Vieille (Château Queyras)",
@@ -2412,6 +2440,22 @@
         "gmin": 95,
         "gmax": 170,
         "max": 200
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.3,
+        "gmin": 0.45,
+        "gmax": 0.85,
+        "max": 1.1
+      },
+      {
+        "src": "RiverApp",
+        "on": "h",
+        "min": 0.3,
+        "gmin": 0.45,
+        "gmax": 0.85,
+        "max": 1.1
       }
     ]
   },
@@ -3847,7 +3891,7 @@
     "ranges": [
       {
         "src": "whitewater.guide",
-        "on": "q",
+        "on": "h",
         "min": 4,
         "gmin": 4.25,
         "gmax": 4.75,

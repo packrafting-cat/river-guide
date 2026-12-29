@@ -79,7 +79,7 @@
     "ranges": [
       {
         "src": "whitewater.guide",
-        "on": "q",
+        "on": "h",
         "min": 4,
         "max": 5,
         "gmin": 4.25,
