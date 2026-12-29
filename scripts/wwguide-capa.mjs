@@ -10,10 +10,12 @@ export function wwSection(x) {
   return { id: `ww-${x.uuid}`, ww: x.uuid, r: x.r, s: x.s || '', c: x.c || '', t: 'river', g: x.g || '', g0: x.g0, g1: x.g1, p: x.p, e: x.e || null, k: x.km || null, flow: x.flow, level: x.level,
     ft: x.flowText || '', se: x.season || '', gauge: x.gauge ? { n: x.gauge.n, url: x.gauge.url } : null, url: x.url, lic: x.lic, licUrl: x.licUrl, by: x.by || '' };
 }
-/** Los elegidos, salvo los que ya tienen ficha nuestra enlazada: así no salen dos veces al pasar uno a la guía. */
+/** Los elegidos, sin los que ya salen en el mapa (enlazados, o el mismo tramo de la guía o de RiverMap) ni los que tienen coordenadas erróneas:
+ *  el panel deja elegirlos todos de golpe, y así no salen dos veces ni en otro sitio. */
 export function layer(sections, chosen) {
   const want = new Set(chosen);
-  return sections.filter((x) => want.has(x.uuid) && !(x.kind === 'enlazado' && x.targets.some((t) => t.map))).map(wwSection).filter(Boolean);
+  const shown = (x) => ['enlazado', 'mismo'].includes(x.kind) && x.targets.some((t) => t.map);
+  return sections.filter((x) => want.has(x.uuid) && x.light !== 'rojo' && !shown(x)).map(wwSection).filter(Boolean);
 }
 
 async function main() {

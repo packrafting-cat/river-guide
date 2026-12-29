@@ -59,6 +59,8 @@ test('capa del mapa: solo los elegidos, sin los que ya tienen ficha nuestra, y r
   const a = candidate(node({ difficultyXtra: 'V, X' }), []), b = candidate(node({ id: '22222222-2222-3333-4444-555555555555' }), [ours({ uuid: '22222222-2222-3333-4444-555555555555' })]);
   assert.deepEqual(layer([a, b], []).length, 0);
   assert.deepEqual(layer([a, b], [a.uuid, b.uuid]).map((x) => x.ww), [a.uuid]);
+  const same = candidate(node(), [ours()]), bad = candidate(node({ takeOut: { coordinates: [2, 41] } }), []);
+  assert.deepEqual([same.kind, bad.light], ['mismo', 'rojo']); assert.equal(layer([same], [same.uuid]).length + layer([bad], [bad.uuid]).length, 0);
   assert.equal(rangeText({ u: 'm', min: 0.8, opt: 1.4, max: null }), 'mín. 0,8 · ideal 1,4 m');
   assert.equal(rangeText({ u: '', min: 1.8 }), '');
   const h = popupHtml(layer([a], [a.uuid])[0]);
