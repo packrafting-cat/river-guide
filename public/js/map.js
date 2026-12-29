@@ -6,6 +6,7 @@ import { fichaWait, filasWait } from './silueta.js?v=1';
 import { openGallery, tramoPhotos } from './gallery.js?v=2';
 import { chroniclesHtml } from './cronicas.js';
 import { hazardBox, hazardInfo } from './peligros.js?v=1';
+import { CHARACTER, CHARACTER_KEYS, characterFacts, matchTags } from './caracter.js?v=1';
 import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge, riverMapNote } from './tramo-info.js?v=24';
 import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=23';
 import { dashItem, dashText, noteText, starButton } from './nota-caudal.js?v=1';
@@ -31,7 +32,7 @@ const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
 const SET = getSettings();
 // Filtros fijos de los ajustes: solo si el enlace no trae ya filtros.
-const urlHasFilters = ['q', 'pais', 'region', 'cuenca', 'g', 'tipo', 'val', 'blog', 'todos', 'pendientes', 'realizados', 'exp', 'caudal', 'fuente'].some((k) => params.has(k));
+const urlHasFilters = ['q', 'pais', 'region', 'cuenca', 'g', 'tipo', 'val', 'blog', 'todos', 'pendientes', 'realizados', 'exp', 'caudal', 'fuente', 'como'].some((k) => params.has(k));
 const gradeDefaults = SET.onlyAT ? '6' : SET.maxGrade ? [6, 1, 3, 4].filter((g) => g === 6 || g <= SET.maxGrade).concat([0]).join(',') : '';
 
 // ---------------------------------------------------------------- estado
@@ -42,6 +43,7 @@ const state = {
   basin: params.get('cuenca') || '',
   grades: new Set((params.get('g') || (urlHasFilters ? '' : gradeDefaults)).split(',').filter(Boolean).map(Number)),
   kinds: new Set((params.get('tipo') || '').split(',').filter(Boolean)),
+  tags: new Set((params.get('como') || '').split(',').filter((x) => CHARACTER_KEYS.some((k) => x in CHARACTER[k].tags))), // tipo de río, tipo de kayak y suministro
   flow: new Set((params.get('caudal') || '').split(',').filter((x) => FLOW_LEVELS.some((l) => l.id === x))),
   rating: Number(params.get('val') || 0),
   blog: params.get('blog') === '1',
@@ -63,6 +65,7 @@ function syncUrl() {
   if (state.basin) p.set('cuenca', state.basin);
   if (state.grades.size) p.set('g', [...state.grades].join(','));
   if (state.kinds.size) p.set('tipo', [...state.kinds].join(','));
+  if (state.tags.size) p.set('como', [...state.tags].join(','));
   if (state.flow.size) p.set('caudal', [...state.flow].join(','));
   if (state.rating) p.set('val', state.rating);
   if (state.blog) p.set('blog', '1');
@@ -399,7 +402,7 @@ async function loadRiverMap() {
 function rmFiltered() {
   if (!rmAll || state.region || state.basin || state.rating || state.blog || state.done || state.pending || expIds) return [];
   return rmAll.filter((s) => (!state.country || inCountry(s, state.country)) && (!state.grades.size || GRADES.some((g) => state.grades.has(g.id) && g.test(s)))
-    && (!state.kinds.size || state.kinds.has('river')) && (!state.flow.size || !flowReady() || state.flow.has(flowOf(s)?.l)) && matches(s, state.q));
+    && (!state.kinds.size || state.kinds.has('river')) && !state.tags.size && (!state.flow.size || !flowReady() || state.flow.has(flowOf(s)?.l)) && matches(s, state.q));
 }
 function visibleRiverMap() {
   rmTracks.clearLayers();
@@ -587,6 +590,7 @@ function filtered() {
     (!state.basin || s.cu === state.basin) &&
     (!state.grades.size || GRADES.some((g) => state.grades.has(g.id) && g.test(s))) &&
     (!state.kinds.size || state.kinds.has(s.t)) &&
+    (!state.tags.size || matchTags(state.tags, s.tg)) &&
     (!state.flow.size || !flowReady() || state.flow.has(flowOf(s)?.l)) &&
     (!state.rating || (s.v || 0) >= state.rating) &&
     (!state.blog || s.b) &&
@@ -594,7 +598,7 @@ function filtered() {
 }
 
 function activeFilterCount() {
-  return [state.country, state.region, state.basin, state.grades.size, state.kinds.size, state.flow.size, state.rating, state.blog, state.all || state.pending, state.done, state.onlyRm || state.ownOnly].filter(Boolean).length;
+  return [state.country, state.region, state.basin, state.grades.size, state.kinds.size, state.tags.size, state.flow.size, state.rating, state.blog, state.all || state.pending, state.done, state.onlyRm || state.ownOnly].filter(Boolean).length;
 }
 
 /** Con el mapa filtrado por un lugar, el enlace a su página, que cuenta más que el mapa. */
@@ -659,6 +663,10 @@ function buildChips() {
     `<button type="button" class="chip" data-grade="${g.id}" title="${g.title || ''}" aria-pressed="${state.grades.has(g.id)}"><i style="background:${g.color}"></i>${g.label}</button>`).join('');
   $('#f-kinds').innerHTML = Object.entries(KINDS).map(([k, l]) =>
     `<button type="button" class="chip" data-kind="${k}" aria-pressed="${state.kinds.has(k)}">${l}</button>`).join('');
+  // Solo los valores que ya tiene algún tramo: un botón que no da nada no ayuda.
+  const used = new Set(all.flatMap((s) => s.tg || [])), groups = CHARACTER_KEYS.map((k) => [CHARACTER[k].label, Object.entries(CHARACTER[k].tags).filter(([id]) => used.has(id) || state.tags.has(id))]).filter(([, l]) => l.length);
+  $('#f-tags').hidden = !groups.length;
+  $('#f-tags').innerHTML = groups.map(([label, l]) => `<fieldset class="field"><legend>${label}</legend><div class="chips">${l.map(([id, [name, help]]) => `<button type="button" class="chip" data-tag="${id}" title="${esc(help)}" aria-pressed="${state.tags.has(id)}">${name}</button>`).join('')}</div></fieldset>`).join('');
   $('#f-flow').innerHTML = FLOW_LEVELS.map((l) =>
     `<button type="button" class="chip" data-flow="${l.id}" title="${l.title}" aria-pressed="${state.flow.has(l.id)}"><i style="background:${l.color}"></i>${l.label}</button>`).join('');
   // Qué significan los que no dicen si hay poca o mucha agua (en el móvil no se ve el «title» de los botones).
@@ -753,6 +761,12 @@ function bindFilters() {
     state.kinds.has(k) ? state.kinds.delete(k) : state.kinds.add(k);
     b.setAttribute('aria-pressed', state.kinds.has(k)); render();
   });
+  $('#f-tags').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tag]'); if (!b) return;
+    const k = b.dataset.tag;
+    state.tags.has(k) ? state.tags.delete(k) : state.tags.add(k);
+    b.setAttribute('aria-pressed', state.tags.has(k)); render();
+  });
   $('#f-flow').addEventListener('click', async (e) => {
     const b = e.target.closest('[data-flow]'); if (!b) return;
     const k = b.dataset.flow;
@@ -763,7 +777,7 @@ function bindFilters() {
   $('#btn-reset').addEventListener('click', () => {
     Object.assign(state, { q: '', country: '', region: '', basin: '', rating: 0, blog: false, all: false, pending: false, done: false, onlyRm: false, ownOnly: false });
     syncSource();
-    state.grades.clear(); state.kinds.clear(); state.flow.clear();
+    state.grades.clear(); state.kinds.clear(); state.tags.clear(); state.flow.clear();
     $('#q').value = ''; $('#f-rating').value = '0'; $('#f-blog').checked = false; $('#f-all').checked = false; $('#f-pending').checked = false; $('#f-done').checked = false;
     buildChips(); refreshSelects(); render();
     map.setView(CONFIG.initialView.center, CONFIG.initialView.zoom);
@@ -911,6 +925,7 @@ function detailHtml(d) {
   const star = (n) => `<span class="stars">${stars(n)}</span>`;
   const rates = [d.rating && ['General', star(d.rating)], d.ratingWW && ['Aguas bravas', star(d.ratingWW)], d.ratingScenery && ['Paisaje', star(d.ratingScenery)]].filter(Boolean);
   const facts = [
+    ...characterFacts(d),
     d.transport && ['Transporte', transportHtml(d.transport)],
     d.packrafts?.length && [d.packrafts.length > 1 ? 'Packrafts' : 'Packraft', boatsHtml(d.packrafts)],
     d.topo && ['Topo Dirk©', topoHtml(d.topo, d)],

@@ -450,3 +450,7 @@ Componente para cualquier página (`public/js/fotos.js`, estilos en `public/css/
 - **Límites:** 400 fotos al día por cuenta y 60 sin cuenta; 60 MB por foto; JPG, PNG o WebP; 100 GB por socio, contando lo que sigue en la guía (`LIMITE` en `functions/_lib/fotos.js`; las subidas antes del 24/12/2026 cuentan cero).
 - **Configurar:** en Google Cloud (`river-guide-517907`), cliente OAuth de tipo aplicación web, audiencia «Interna», con el dominio de la guía como origen de JavaScript y la API de Drive activa. En Cloudflare Pages, `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET` (secreto). Después, en `/admin/galeria/`, «Conectar la cuenta»; el permiso duradero se guarda cifrado con `EMAIL_SECRET`.
 - **Prueba:** `node --test scripts/fotos.test.mjs`.
+
+## Tipo de río, tipo de kayak y suministro
+
+Columnas «Tipo de río», «Tipo de kayak» y «Suministro del río» de «Rutas», con uno o varios valores separados por comas. La lista y lo que quiere decir cada uno están en `public/js/caracter.js`; también vale el nombre en inglés de las guías («Pool-drop», «Snowmelt»), y lo que no se conoce no sale. Se marcan en `/proponer/` y `/editar/` y pasan por la misma revisión que el resto. Salen en la ficha y como filtros del mapa (`?como=canon,lluvia`: en un grupo basta con uno, entre grupos hacen falta todos), que solo enseñan los valores que ya tiene algún tramo. Traducciones en `i18n/caracter.mjs`. Pruebas: `scripts/caracter.test.mjs`.

@@ -54,6 +54,7 @@ import { riverMapLink } from '../public/js/rivermap-enlace.js';
 import { parseCompanions, needsReview, companionIndex, applyPanel, nameKey, norm as normName } from './companions.mjs';
 import { applyPoints, project, distKm } from './points.mjs';
 import { fixEndNames } from './alt-points.mjs';
+import { CHARACTER, CHARACTER_KEYS, cleanTags, tagIds } from '../public/js/caracter.js';
 import { descentInfo, dropCopiedNotes, shownAlbums } from './descent-info.mjs';
 import { findIssues } from './sheet-issues.mjs';
 import { citedBook, flowRanges, fromSheet } from './flow-ranges.mjs';
@@ -473,6 +474,8 @@ function buildSection(get, id, sourceRow) {
     duration: clean(get('Duración')) || null,
     // Columna «Transporte» (V): cómo se hace la lanzadera o el acceso.
     transport: cleanTransport(get('Transporte')),
+    // Columnas «Tipo de río», «Tipo de kayak» y «Suministro del río» (public/js/caracter.js).
+    ...Object.fromEntries(CHARACTER_KEYS.map((k) => [k, cleanTags(k, get(CHARACTER[k].header))]).filter(([, v]) => v)),
     // Información práctica (tarea 40): contacto local, alojamiento, comer, Park4Night, actividades.
     extra: cleanExtra(get),
     // Packrafts usados en el tramo (35/70): desplegable múltiple con los nombres de la pestaña «Packrafts».
@@ -591,7 +594,7 @@ const toIndex = (s) => ({
   p: s.start, e: s.end, k: s.km, g: s.grade, g0: s.gmin, g1: s.gmax,
   t: s.kind, cr: s.craft, ...(s.flatwater ? { at: 1 } : {}), ...(s.highlights ? { hz: 1 } : {}), v: s.rating, b: s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0, ok: s.verified ? 1 : 0,
   pi: s.putIn, to: s.takeOut, ...(s.track ? { tr: 1 } : {}), ...(s.companions?.length ? { cp: s.companions } : {}),
-  ...(s.done === false ? { nr: 1 } : {}), ...(s.variants?.length ? { va: s.variants.length } : {}),
+  ...(s.done === false ? { nr: 1 } : {}), ...(s.variants?.length ? { va: s.variants.length } : {}), ...(tagIds(s).length ? { tg: tagIds(s) } : {}),
 });
 
 // ----------------------------------------------------------------- escritura
