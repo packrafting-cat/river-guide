@@ -124,6 +124,13 @@ jobs:
           PUSH_BASE: ${{ vars.PUSH_BASE || 'https://kayak-whitewater-river-guide.packrafting.cat' }}
         run: node scripts/sync-sheet.mjs ${{ (inputs.force || steps.cauces.outputs.aplicar == 'true') && '--force' || '' }}
 
+      # Tramos de whitewater.guide elegidos en /admin/wwguide/. No depende de que la hoja haya cambiado.
+      - name: Tramos de whitewater.guide en el mapa
+        continue-on-error: true
+        env:
+          PUSH_BASE: ${{ vars.PUSH_BASE || 'https://kayak-whitewater-river-guide.packrafting.cat' }}
+        run: node scripts/wwguide-capa.mjs
+
       - name: Traducir textos nuevos (DeepL)
         continue-on-error: true
         env:

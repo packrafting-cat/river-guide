@@ -46,7 +46,7 @@
   <header><h1>Tramos de whitewater.guide</h1><button type="button" id="conn">…</button><a href="/admin/">← Administración</a></header>
   <main>
     <p class="muted" id="when">Cargando…</p>
-    <div class="warn">Aquí eliges qué tramos queremos. <b>Todavía no se publican ni pasan a la hoja.</b></div>
+    <div class="warn">Los que marques como «Los queremos» <b>salen en el mapa en una hora como mucho</b>, con su fuente y su licencia. No pasan a la hoja. Compruébalo antes si lleva el punto naranja.</div>
     <div id="notes"></div>
     <div id="app" hidden>
       <div class="tabs" id="tabs" role="group" aria-label="Estado"></div>
@@ -54,6 +54,7 @@
         <select id="f-c" aria-label="País"></select>
         <select id="f-kind" aria-label="Relación con la guía"></select>
         <select id="f-g" aria-label="Dificultad"></select>
+        <select id="f-light" aria-label="Fiabilidad de los datos"></select>
         <select id="f-open" aria-label="Licencia"></select>
         <input id="f-q" type="search" placeholder="Buscar río, tramo o región" aria-label="Buscar río, tramo o región">
       </div>
@@ -66,6 +67,6 @@
   <div id="say" role="status" hidden></div>
   <dialog id="dlg" aria-labelledby="dlg-t"></dialog>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  <script type="module" src="/admin/wwguide/wwguide.js?v=1"></script>
+  <script type="module" src="/admin/wwguide/wwguide.js?v=2"></script>
 </body>
 </html>

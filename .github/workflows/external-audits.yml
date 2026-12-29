@@ -23,7 +23,7 @@ concurrency:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90   # las primeras auditorías ya pasan de 38 minutos y dejaban fuera a las demás
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

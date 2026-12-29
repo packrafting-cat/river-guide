@@ -140,7 +140,7 @@ async function main() {
       let end = web ? web.e || null : okPoint(c(at(row, 'LatitudFin')), c(at(row, 'LongitudFin')));
       if (start && end && km(start, end) > 150) end = null;
       return { id, row: i + 2, river: at(row, 'Río'), section: at(row, 'Tramo'), country: at(row, 'País'), start, end, map: at(row, 'Map') === '1', uuid: wwId(at(row, 'wwGuideUrl')) || linked.get(id) || null, line: web ? lineFor(id) : null, web: !!web };
-    }).filter((x) => x.id && x.river);
+    }).filter((x) => x.id && x.river && !(!x.start && /^slalom /i.test(x.section))); // un canal de slalom sin situar no es «puede ser este tramo»
   } else rows = index.map((s) => ({ id: s.id, row: null, river: s.r, section: s.s, country: s.c, start: s.p, end: s.e || null, map: !!s.ok, uuid: linked.get(s.id) || null, line: lineFor(s.id), web: true }));
   const own = rows.length;
   for (const s of (await readJson('public/data/rivermap.json', {})).sections || []) rows.push({ id: s.id, row: null, river: s.r, section: `${s.s} (RiverMap)`, country: s.c, start: s.p, end: s.e || null, map: true, uuid: null, line: s.l || null, web: true });
