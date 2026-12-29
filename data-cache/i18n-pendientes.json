@@ -1,10 +1,10 @@
 {
- "pages": 5425,
- "missing": 3691,
+ "pages": 5464,
+ "missing": 3747,
  "list": [
   {
    "t": "Menú",
-   "pages": 4531,
+   "pages": 4570,
    "langs": [
     "en",
     "ca",
@@ -16,7 +16,7 @@
   },
   {
    "t": "Remanso",
-   "pages": 4526,
+   "pages": 4565,
    "langs": [
     "en",
     "ca",
@@ -543,18 +543,6 @@
    "example": "/rios/defereggenbach-schwarzach/"
   },
   {
-   "t": "Kayak en Galicia",
-   "pages": 36,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/libros/"
-  },
-  {
    "t": "Packrafting.cat: II",
    "pages": 36,
    "langs": [
@@ -565,6 +553,18 @@
     "pl"
    ],
    "example": "/rios/alberche/burgohondo-navaluenga/"
+  },
+  {
+   "t": "Kayak en Galicia",
+   "pages": 35,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/libros/"
   },
   {
    "t": "III+",
@@ -627,30 +627,6 @@
    "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
   },
   {
-   "t": "Andrés Sio González",
-   "pages": 33,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
-  },
-  {
-   "t": "Le Canotier",
-   "pages": 33,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
-  },
-  {
    "t": "Fredy",
    "pages": 32,
    "langs": [
@@ -673,6 +649,30 @@
     "pl"
    ],
    "example": "/companeros/laia-vidal/"
+  },
+  {
+   "t": "Andrés Sio González",
+   "pages": 32,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
+  },
+  {
+   "t": "Le Canotier",
+   "pages": 32,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
   },
   {
    "t": "Óscar Pérez",
@@ -817,6 +817,18 @@
     "pl"
    ],
    "example": "/rios/bregenzerach/au-bezau-rm1502/"
+  },
+  {
+   "t": "Gorge",
+   "pages": 22,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/argentina/"
   },
   {
    "t": "Lluís Carbó",
@@ -1323,6 +1335,18 @@
    "example": "/libros/"
   },
   {
+   "t": "Standard",
+   "pages": 16,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/argentina/"
+  },
+  {
    "t": "Waldschlucht",
    "pages": 16,
    "langs": [
@@ -1467,18 +1491,6 @@
    "example": "/rios/ayasse/pontboset-frontiere/"
   },
   {
-   "t": "Gorge",
-   "pages": 15,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/braan/gorge-rm4808/"
-  },
-  {
    "t": "Scottish Canoe Association",
    "pages": 15,
    "langs": [
@@ -1611,7 +1623,7 @@
    "example": "/cuencas/ebro/"
   },
   {
-   "t": "Standard",
+   "t": "Main",
    "pages": 13,
    "langs": [
     "en",
@@ -1620,7 +1632,7 @@
     "it",
     "pl"
    ],
-   "example": "/paises/polonia/"
+   "example": "/paises/andorra/"
   },
   {
    "t": "RiverMap: III (IV)",
@@ -1693,6 +1705,18 @@
     "pl"
    ],
    "example": "/cuencas/ebro/"
+  },
+  {
+   "t": "Canyon",
+   "pages": 12,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/argentina/"
   },
   {
    "t": "Rivermap · Lower",
@@ -3568,30 +3592,6 @@
   },
   {
    "t": "Ausserferrera - Schmelzi",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/averser-rhein/ausserferrera-schmelzi-rm4996/"
-  },
-  {
-   "t": "Cröt - Campsut",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/averser-rhein/ausserferrera-schmelzi-rm4996/"
-  },
-  {
-   "t": "Campsutt - Reno di Lei",
    "pages": 8,
    "langs": [
     "en",
