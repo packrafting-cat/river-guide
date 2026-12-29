@@ -1,3 +1,4 @@
+import {normalizeEvents} from '../scripts/events-model.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {eventCoverKey,expeditionCoverKey,coverTarget,eventCoverEvent,expeditionCoverEvent} from '../public/js/cover-model.js';
@@ -25,4 +26,9 @@ test('propuesta exige consentimiento, crédito, enlace seguro y exactamente una 
  assert.equal(normalizeCoverProposal(p).url,p.url);
  for(const q of [{permission:false},{credit:''},{url:'http://example.com/photo.jpg'},{url:'javascript:alert(1)'},{jpeg:'abc'},{url:'',jpeg:'x'.repeat(700001)},{email:'bad'}])assert.ok(normalizeCoverProposal({...p,...q}).error);
  assert.deepEqual(publicCoverRow({id:42,url:'',credit:'A',title:'B',source:'',jpeg:'private',email:'private'}),{url:'/api/community/cover-photo/42',credit:'A',title:'B',source:''});
+});
+
+test('foto del organizador puesta en la hoja: se ve con su crédito y el enlace del evento',()=>{
+  const [e]=normalizeEvents([{ID:'EV037',Evento:'Río Ara Extreme Race',Estado:'Confirmado por organizador','Publicar Calendar':'Sí','Inicio ISO':'2027-05-14','Fin inclusivo ISO':'2027-05-16',Fuente:'https://www.instagram.com/p/DhiYq-xqSog/','Imagen URL':'https://example.com/a.jpg','Crédito imagen':'Río Ara Extreme Race'}]);
+  assert.deepEqual([e.status,e.type,e.image,e.imageCredit],['confirmed','competicion','https://example.com/a.jpg','Río Ara Extreme Race']);
 });
