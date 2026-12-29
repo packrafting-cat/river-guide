@@ -24,7 +24,7 @@ import { riverMapMarker, searchKey } from './rivermap-layer.js?v=6';
 import { wwMarker, wwNote, searchKey as wwSearchKey } from './wwguide-layer.js?v=2';
 import { loadCanada } from './canada-layer.js?v=1';
 import { riverMapUrl, riverMapLink } from './rivermap-enlace.js';
-import { placePath, countryList, mainCountry, filterPlace, regionIsCountry } from './places.js';
+import { placePath, placeMapHref, countryList, mainCountry, filterPlace, regionIsCountry } from './places.js';
 import { ignoreUrlLayers } from './bienvenida-modelo.js?v=4';
 import { WATER, paintOf, FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=11';
 import { SOURCES, rangeInBlock } from './rango-modelo.js?v=2';
@@ -619,9 +619,11 @@ function activeFilterCount() {
   return [state.country, state.region, state.basin, state.grades.size, state.kinds.size, state.tags.size, state.flow.size, state.rating, state.blog, state.all || state.pending, state.done, state.onlyRm || state.onlyWw || state.ownOnly].filter(Boolean).length;
 }
 
+/** Tramos que salen en las páginas de países: los de whitewater.guide van solo en el mapa. */
+const paged = () => (rmAll ? all.concat(rmAll.filter((s) => !s.ww)) : all);
 /** Con el mapa filtrado por un lugar, el enlace a su página, que cuenta más que el mapa. */
 function syncPlaceLink() {
-  const a = $('#place-link'), place = filterPlace(rmAll ? all.concat(rmAll) : all, state.country, state.region);
+  const a = $('#place-link'), place = filterPlace(paged(), state.country, state.region);
   a.hidden = !place;
   if (!place) return;
   a.setAttribute('href', place.href);
@@ -972,7 +974,7 @@ function detailHtml(d) {
     ${realImage(d.image) ? `<button type="button" class="hero-wrap" data-gallery title="Ver la foto en grande" style="--hero-bg:url('${esc(heroSrc(d.image))}')"><img class="hero" src="${esc(heroSrc(d.image))}" alt="${esc(d.imageAlt || `${d.river} – ${d.section}`)}" fetchpriority="high" referrerpolicy="no-referrer" data-hero-img><span class="hero-zoom" aria-hidden="true">⤢</span></button>` : heroPlaceholder()}
     <div class="detail-pad">
       <p class="crumbs">${[
-        countryList(d.country, d.countries).map((c) => `<a href="${placePath(c)}" title="Página con todos los tramos de ${esc(c)}">${esc(c)}</a>`).join(' · '),
+        countryList(d.country, d.countries).map((c) => (filterPlace(paged(), c) ? `<a href="${placePath(c)}" title="Página con todos los tramos de ${esc(c)}">${esc(c)}</a>` : `<a href="${esc(placeMapHref(c))}">${esc(c)}</a>`)).join(' · '),
         d.country && d.region && !regionIsCountry(d.region, countryList(d.country, d.countries)) && `<a href="${placePath(d.country, d.region)}" title="Página con todos los tramos de ${esc(d.region)}">${esc(d.region)}</a>`,
         d.area && (areaRiver(d.area)
           ? `<a href="/rios/${areaRiver(d.area)}/" title="Río ${esc(d.area)}: todos sus tramos">${esc(d.area)}</a>`
@@ -991,8 +993,8 @@ function detailHtml(d) {
       ${d.variants?.length ? `<p class="variants-note">↔ ${d.variants.length} ${d.variants.length === 1 ? 'variante' : 'variantes'} con otros embarques o desembarques: ${d.variants.slice(0, 3).map((v) => esc(v.name)).join(' · ')}${d.variants.length > 3 ? '…' : ''}${d.page ? ` · <a href="${esc(d.page)}#variantes">ver variantes, GPX y perfiles →</a>` : ''}</p>` : ''}
       <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
       <section class="block"><h3>Embarque y desembarque</h3>
-        <p><b>Inicio:</b> ${esc(d.putIn || '—')} ${pointLinks(d.start)}</p>
-        <p><b>Fin:</b> ${esc(d.takeOut || '—')} ${d.end ? pointLinks(d.end) : ''}</p>
+        <p><b>Inicio:</b> ${esc(d.putIn || (d.start ? '' : '—'))} ${pointLinks(d.start)}</p>
+        <p><b>Fin:</b> ${esc(d.takeOut || (d.end ? '' : '—'))} ${d.end ? pointLinks(d.end) : ''}</p>
         ${d.track ? `<p class="note">${d.track.source === 'gpx' ? 'La línea azul del mapa es el track GPS grabado durante el descenso.' : 'La línea azul del mapa sigue el cauce según OpenStreetMap; es orientativa.'}</p>` : ''}
       </section>
       ${d.description ? `<section class="block"><h3>Descripción</h3><p>${esc(d.description)}</p></section>` : ''}

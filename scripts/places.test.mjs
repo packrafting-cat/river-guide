@@ -57,3 +57,8 @@ test('mapa filtrado por país o región: el enlace lleva siempre a una página q
   assert.deepEqual(filterPlace(list, 'Catalunya', 'Cataluña'), { name: 'Catalunya', href: '/paises/catalunya/' });
   assert.equal(filterPlace(list, 'Atlántida', ''), null);
 });
+test('el mapa solo enlaza la página de un país si existe: whitewater.guide va solo en el mapa', () => {
+  const js = readFileSync(new URL('../public/js/map.js', import.meta.url), 'utf8');
+  assert.match(js, /const paged = \(\) => \(rmAll \? all\.concat\(rmAll\.filter\(\(s\) => !s\.ww\)\) : all\)/);
+  assert.ok(!/filterPlace\((?!paged\(\))/.test(js));
+});
