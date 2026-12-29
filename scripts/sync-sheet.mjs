@@ -24,6 +24,7 @@
  *   SHEET_ID                     ID de la hoja (por defecto, la hoja de rutas de Packrafting.cat)
  *   SHEET_RANGE                  Rango a leer (por defecto «Rutas»)
  */
+import { grade, gradesOf } from './grades.mjs';
 import { buildDashboardQuality, buildImportedDashboardQuality } from './dashboard-quality.mjs';
 import { mergeCommunity } from './community-descents.mjs';
 import { createSign, createHash } from 'node:crypto';
@@ -139,26 +140,6 @@ const url = (v) => {
   const u = /^https?:\/\//i.test(s) ? s : (/^[\w-]+\.[\w.-]+\//.test(s) ? 'https://' + s : null);
   try { return u ? new URL(u).toString() : null; } catch { return null; }
 };
-
-const ROMAN = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6 };
-/** Extrae el rango de dificultad principal: «III-IV (V)» → {min:3,max:4,label:'III-IV'} */
-function grade(...candidates) {
-  for (const c of candidates) {
-    const s = clean(c).toUpperCase();
-    if (!s) continue;
-    const main = s.replace(/\(.*?\)/g, ' ');
-    const found = [...main.matchAll(/\b(VI|IV|V|I{1,3})\+?/g)].map((m) => ROMAN[m[1]]);
-    if (found.length) {
-      const min = Math.min(...found);
-      const max = Math.max(...found);
-      const label = min === max ? toRoman(min) : `${toRoman(min)}-${toRoman(max)}`;
-      const extra = (clean(c).match(/\((.*?)\)/) || [])[1];
-      return { min, max, label: extra ? `${label} (${extra.trim()})` : label };
-    }
-  }
-  return null;
-}
-const toRoman = (n) => Object.keys(ROMAN).find((k) => ROMAN[k] === n);
 
 function haversineKm(a, b) {
   const R = 6371, rad = (d) => (d * Math.PI) / 180;
@@ -492,6 +473,7 @@ function buildSection(get, id, sourceRow) {
       ? { name: (v => (/^\d+$/.test(v) ? null : v || null))(clean(get('Topo Dirk'))), url: url(get('Topo Dirk URL')) || null }
       : undefined,
     grade: g ? g.label : null, gmin: g ? g.min : null, gmax: g ? g.max : null,
+    grades: flatwater ? undefined : gradesOf(get, g, EXT_EV?.exposure?.[id]?.cl),
     category: cat || null,
     // Tramos importados de otra guía con permiso: la ficha dice de quién son los datos («Fuente de datos»).
     dataSource: DATA_SOURCES.has(clean(get('Fuente de datos')).toLowerCase()) ? clean(get('Fuente de datos')).toLowerCase() : undefined,

@@ -2126,4 +2126,5 @@ export default [
   ["ayer", "yesterday", "ahir", "hier", "ieri", "wczoraj"],
   ["Álbum nuevo", "New album", "Àlbum nou", "Nouvel album", "Nuovo album", "Nowy album"],
   ["Más fotos del tramo", "More photos of this section", "Més fotos del tram", "Plus de photos du parcours", "Altre foto del tratto", "Więcej zdjęć odcinka"],
+  ["Dificultad según cada fuente", "Difficulty according to each source", "Dificultat segons cada font", "Difficulté selon chaque source", "Difficoltà secondo ciascuna fonte", "Trudność według każdego źródła"],
 ];
