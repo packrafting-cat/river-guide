@@ -66,12 +66,12 @@ function meta(head, { title, desc, url }) {
     .replace('<body class="page-guide">', '<body class="page-guide page-index">');
 }
 
-function hero(h1, lead, n, placeholder, companions = false) {
+function hero(h1, lead, n, placeholder, companions = false, box = '') {
   return `<section class="hero-guide hero-index">
     <div class="wrap">
       <p class="eyebrow">The River Guide by Packrafting.cat</p>
       <h1>${esc(h1)}</h1>
-      <p class="lead">${lead}</p>
+      <p class="lead">${lead}</p>${box}
       <label class="idx-search"><span class="sr">Buscar</span>
         <input type="search" id="idx-q" placeholder="${esc(placeholder)}" autocomplete="off">
         <output id="idx-n">${n}</output>
@@ -118,6 +118,8 @@ const SOURCE_FILTERS = `<label>Fuente
       <button type="button" class="btn idx-more" id="idx-more" aria-expanded="false" aria-controls="idx-tools">Más filtros y orden</button>`;
 const RM_NOTE = `<p class="note rm-credit"><span>Los tramos con el icono de RiverMap no los hemos comprobado en el río. Datos:</span> <a href="https://rivermap.org/" target="_blank" rel="noopener">RiverMap</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>)</p>
     <p class="note rm-credit"><span>Los de whitewater.guide tampoco. Su licencia y su autor están en cada ficha. Datos:</span> <a href="https://whitewater.guide/" target="_blank" rel="noopener">whitewater.guide</a></p>`;
+/** El total de un índice, en una tarjeta como las de /guia/. Va detrás de la entradilla, sin recuento por fuentes. */
+const totalBox = (label, n) => `<dl class="stats stats1"><div><dt>${label}</dt><dd>${thousands(n)}</dd></div></dl>`;
 const thousands = (n) => n.toLocaleString('es-ES', { useGrouping: 'always' });
 
 const RIVER_BAR = `<div class="idx-tools" id="idx-tools">
@@ -202,7 +204,7 @@ function riversPage(rivers, total, t, site, imported, wwguide) {
     title: 'Índice de ríos A–Z · The River Guide by Packrafting.cat',
     desc: more ? `Índice alfabético de ${thousands(all)} ríos de packraft y kayak: ${rivers.length} de la guía de Packrafting.cat y ${thousands(more)} importados de RiverMap y whitewater.guide.` : `Índice alfabético de los ${rivers.length} ríos de la guía de packraft y kayak de Packrafting.cat, con sus ${total} tramos documentados.`,
     url: `${site}/rios/`,
-  }) + hero('Índice de ríos', more ? `<span>${thousands(all)} ríos: ${rivers.length} de la guía y ${thousands(more)} importados de RiverMap y whitewater.guide.</span> <span>Despliega un río para ver sus tramos o ábrelo en el mapa.</span> <span>También por</span> <a href="/cuencas/">cuencas hidrográficas</a>.` : `${rivers.length} ríos ordenados alfabéticamente. Despliega un río para ver sus tramos o ábrelo en el mapa. También por <a href="/cuencas/">cuencas hidrográficas</a>.`, `${thousands(all)} ríos`, 'Filtra por río, país o tramo…', hasCompanions(rivers.flatMap((r) => r.list)))
+  }) + hero('Índice de ríos', `<span>Despliega un río para ver sus tramos o ábrelo en el mapa.</span> <span>También por</span> <a href="/cuencas/">cuencas hidrográficas</a>.`, `${thousands(all)} ríos`, 'Filtra por río, país o tramo…', hasCompanions(rivers.flatMap((r) => r.list)), `\n      ${totalBox('Ríos', all)}`)
     + `\n  <main class="wrap idx">\n    ${recentSlot()}${RIVER_BAR}\n    <p class="muted">La valoración de cada río es la media de sus tramos valorados.</p>\n    ${RM_NOTE}\n    <div id="idx-list">\n    ${letterNav(letters)}\n    ${body}\n    </div>\n    <p class="idx-empty" hidden>No hay ríos que coincidan con la búsqueda.</p>\n  </main>\n\n  ` + t.foot;
 }
 

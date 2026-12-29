@@ -26,6 +26,7 @@
 .hero-guide .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 36px 0 0; max-width: 720px; }
 .stats div { background: rgba(255,255,255,.08); border-radius: 12px; padding: 12px 14px; }
+.hero-guide .stats.stats1 { display: inline-grid; grid-template-columns: minmax(130px, auto); margin: 16px 0 0; }
 .stats dt { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #9fb8c4; }
 .stats dd { margin: 2px 0 0; font-size: 28px; font-weight: 800; }
 
@@ -115,6 +116,7 @@
   .hero-index .stats div { padding: 7px 8px; border-radius: 9px; }
   .hero-index .stats dt { font-size: 11px; letter-spacing: 0; text-transform: none; }
   .hero-index .stats dd { font-size: 18px; margin: 0; }
+  .hero-index .stats.stats1 dd { font-size: 24px; }
 }
 /* «Ocultar» (js/portada.js): plegada, la cabecera es una línea con el título, el buscador y las pestañas. */
 .hero-fold { position: absolute; z-index: 2; top: 7px; right: max(20px, calc((100% - 1120px) / 2 + 20px)); display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border: 1px solid rgba(255,255,255,.35); border-radius: 15px; background: rgba(11,34,48,.78); color: #fff; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
