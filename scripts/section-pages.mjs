@@ -870,10 +870,14 @@ function placeStats(list) {
 }
 
 /** «Cómo es remar aquí»: el texto de un país o una región (i18n/regiones.mjs), si lo tiene. */
-export function aboutPlace(p) {
+const bookCards = (ids, all) => {
+  const l = ids.map((id) => all.find((b) => b.id === id)).filter(Boolean); if (!l.length) return '';
+  return `<ul class="biblio biblio-full">${l.map((b) => { const href = `/libros/#${encodeURIComponent(b.id)}`; return `<li class="bib-item"><a class="bib-cover${b.cover ? '' : ' bib-nocover'}" href="${href}" aria-hidden="true" tabindex="-1">${b.cover ? `<img src="${esc(b.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '📚'}</a><div class="bib-body"><h4 class="bib-title" translate="no"><a href="${href}">${esc(b.title)}</a></h4><p class="muted" translate="no">${[b.author, b.year].filter(Boolean).map(esc).join(' · ')}</p><p class="bib-links"><a href="${href}">Ficha del libro en la guía →</a></p></div></li>`; }).join('')}</ul><p class="note bib-all"><a href="/libros/">📚 Toda la bibliografía de The River Guide →</a></p>`;
+};
+export function aboutPlace(p, books = []) {
   const r = REGIONES[p]; if (!r) return '';
   return `<section id="como-es" class="tr-block"><h2>${esc(ABOUT[0])}</h2>
-        ${r.blocks.map(([h, ...ps]) => `<h3>${esc(h[0])}</h3>${ps.map((x) => `<p>${esc(x[0])}</p>`).join('')}`).join('\n        ')}
+        ${r.blocks.map(([h, ...ps]) => `<h3>${esc(h[0])}</h3>${ps.map((x) => `<p>${esc(x[0])}</p>`).join('')}`).join('\n        ')}${bookCards(r.books || [], books)}
       </section>`;
 }
 
@@ -889,7 +893,7 @@ function placePage(g, parent, t, site, extra = 0) {
   const regions = isRegion ? [] : [...g.regions.values()].sort((a, b) => b.list.length - a.list.length || coll.compare(a.name, b.name));
   const basins = basinGroups(list).sort((a, b) => b[1].length - a[1].length);
   const siblings = isRegion ? [...parent.regions.values()].filter((r) => r.path !== g.path).sort((a, b) => b.list.length - a.list.length) : [];
-  const about = aboutPlace(g.path);
+  const about = aboutPlace(g.path, t.books);
   const nav = [['#mapa', 'Mapa'], about && ['#como-es', ABOUT_NAV[0]], regions.length > 1 && ['#regiones', 'Regiones'], ['#rios', 'Ríos y tramos'], basins.length && ['#cuencas', 'Cuencas'], siblings.length && ['#otras', `Más en ${esc(parent.name)}`]].filter(Boolean);
   const gradeTxt = (() => { const st = placeStats(list).find(([k]) => k === 'Aguas bravas'); return st ? ` de ${st[1].replace(/<small>.*$/, '').toLowerCase()}` : ''; })();
   return withMeta(t.head, {
@@ -1078,6 +1082,7 @@ export async function buildSectionPages(sections, { publicDir, site, writeIfChan
   const cu = path.join(publicDir, 'cuencas');
   if (existsSync(cu)) for (const d of await readdir(cu)) if (!keepB.has(d)) await rm(path.join(cu, d), { recursive: true, force: true });
   // 56 · Páginas de país y de región (con el mapa filtrado incrustado).
+  t.books = await readFile(path.join(publicDir, 'data', 'libros.json'), 'utf8').then(JSON.parse).catch(() => []);
   const places = placeGroups(sections), extras = importedPlaces(sections, imported), rmBy = importedByCountry(imported);
   const pDir = path.join(publicDir, 'paises');
   const keepP = new Set([path.join(pDir, 'index.html')]);

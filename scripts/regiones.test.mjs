@@ -15,4 +15,6 @@ test('la página existe, y la norma y la práctica van siempre juntas', () => {
     for (const [h, ...ps] of r.blocks) if (/la norma y la práctica/.test(h[0])) assert.deepEqual(ps.map((x) => x[0].split(':')[0]), ['La norma', 'La práctica'], h[0]);
   }
   assert.equal(aboutPlace('/paises/andorra/'), '');
+  const h = aboutPlace('/paises/espana/galicia/', JSON.parse(readFileSync(at('/data/libros.json'), 'utf8')));
+  assert.equal(h.match(/href="\/libros\/#kayak-en-galicia"/g).length, 3); assert.match(h, /src="\/img\/libros\/al-sur-del-pirineo\.jpg"/);
 });
