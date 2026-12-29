@@ -44,6 +44,12 @@ export function readTags(key, v) {
 }
 /** Como se guarda en la hoja: los nombres, en orden y sin repetir. Lo que no se conoce se quita. */
 export const cleanTags = (key, v) => readTags(key, v).ids.map((id) => CHARACTER[key].tags[id][0]).join(', ');
+/** Suma datos (ids) a los que ya tiene el tramo. Devuelve solo los grupos que cambian. */
+export function addTags(s, ids) {
+  const out = {};
+  for (const k of CHARACTER_KEYS) { const add = ids.filter((id) => CHARACTER[k].tags[id]); if (add.length) out[k] = cleanTags(k, [s[k] || '', ...add].join(', ')); }
+  return out;
+}
 /** Los tres grupos en una lista de ids, para el índice del mapa. */
 export const tagIds = (s) => CHARACTER_KEYS.flatMap((k) => readTags(k, s[k]).ids);
 
