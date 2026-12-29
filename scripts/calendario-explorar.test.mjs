@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { agrupar, anyos, captura, cabe, delMes, filas, misma, pasa, poner, uso } from '../public/admin/calendario/explorar/explorar-modelo.js';
+import { agrupar, anyos, anyosDe, captura, cabe, deGaleria, delMes, filas, misma, pasa, poner, uso } from '../public/admin/calendario/explorar/explorar-modelo.js';
 import { leerPagina } from '../public/admin/calendario/paginas.js';
 
 test('para qué sirve cada foto: horizontal, vertical, pequeña o demasiado alargada', () => {
@@ -45,4 +45,10 @@ test('casi iguales: seguidas, de la misma cámara y sin pasar de la ráfaga', ()
   assert.deepEqual(v([0, 4, 8, 12, 16, 20].map((s) => f(s))), [[0, 4, 8, 12], [16, 20]]);
   assert.deepEqual(v([f(50), f(1), f(52)]), [[50, 52], [1]], 'sigue el orden del álbum');
   assert.equal(agrupar([{ w: 1, h: 1 }, { w: 1, h: 1 }]).length, 2, 'sin hora no se agrupan');
+});
+test('galería de favoritas: por año y por mes, de la más nueva a la más antigua', () => {
+  const f = (d) => ({ src: d || 'sin', ...(d ? { t: Date.parse(`${d}T23:30:00Z`) } : {}) }), l = ['2025-03-31', '2026-03-02', '', '2026-07-01', '2026-03-31'].map(f), v = (...a) => deGaleria(l, ...a).map((x) => x.src);
+  assert.deepEqual(v('2026', 3), ['2026-03-31', '2026-03-02']); assert.deepEqual(v('', 3), ['2026-03-31', '2026-03-02', '2025-03-31']);
+  assert.deepEqual(v('2026'), ['2026-07-01', '2026-03-31', '2026-03-02'], 'portada: el año entero'); assert.equal(v().at(-1), 'sin'); assert.equal(v().length, 5);
+  assert.deepEqual(anyosDe(l), ['2026', '2025']);
 });

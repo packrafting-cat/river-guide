@@ -63,3 +63,9 @@ export function poner(mesa, f, forma) {
   if (forma === 'columnas' && mesa.forma === 'columnas') { const l = [mesa.fotos[0] || null, mesa.fotos[1] || null], k = l.indexOf(null); l[k < 0 ? 1 : k] = f; return { forma, fotos: l }; }
   return { forma: forma || 'una', fotos: [f] };
 }
+
+/** «t» lleva la hora de allí: el día se lee en UTC. Sin hora, vacío. */
+export const diaDe = (f) => (Number.isFinite(f.t) ? new Date(f.t).toISOString().slice(0, 10) : '');
+/** Las de una galería de favoritas: de un año ('' = todos) y de un mes (0 = cualquiera), de la más nueva a la más antigua. Las que no tienen fecha solo salen sin filtros. */
+export const deGaleria = (fotos, anyo = '', m = 0) => fotos.filter((f) => { const d = diaDe(f); return (!anyo || d.slice(0, 4) === anyo) && (!m || Number(d.slice(5, 7)) === m); }).sort((a, b) => (b.t ?? -Infinity) - (a.t ?? -Infinity) || 0);
+export const anyosDe = (fotos) => [...new Set(fotos.map((f) => diaDe(f).slice(0, 4)).filter(Boolean))].sort().reverse();

@@ -139,6 +139,14 @@ export async function entregar(db, uid, si) {
   const r = await db.prepare('UPDATE cal_pedidos SET entregado = ? WHERE uid = ?').bind(si ? new Date().toISOString().slice(0, 10) : null, String(uid || '')).run();
   return r.meta.changes ? { ok: true } : { error: 'Ese pedido ya no está.', status: 404 };
 }
+/** El álbum de favoritas de «Fotos por descensos». Va en la D1 y no en el código, que es público. */
+export async function galeria(db) { return { u: await ajuste(db, 'galeria') }; }
+export async function guardarGaleria(db, v) {
+  const u = String(v ?? '').trim();
+  if (!esAlbum(u)) return { error: 'Pega un enlace de Google Fotos para compartir.' };
+  await db.prepare("INSERT INTO cal_ajustes (k, v) VALUES ('galeria', ?1) ON CONFLICT (k) DO UPDATE SET v = ?1").bind(u).run();
+  return { u };
+}
 export async function guardarPago(db, v) {
   const t = String(v ?? '').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, '').trim().slice(0, 600);
   await db.prepare("INSERT INTO cal_ajustes (k, v) VALUES ('pago', ?1) ON CONFLICT (k) DO UPDATE SET v = ?1").bind(t).run();

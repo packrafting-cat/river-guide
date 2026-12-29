@@ -252,3 +252,9 @@ test('retirar una foto también la quita de las láminas sueltas que se ofrecen'
   const { go, lamina } = await sitio(); await go('propias', 'ana', 'POST', propia(4)); await lamina('2027/paisajes_2/5', 'PUT', { pagina: pagina(4), v: 0 }); await go('opciones/paisajes_2/5', 'edu', 'PUT', { ofrecer: true });
   assert.equal((await go('propias/1', 'ana', 'DELETE')).s, 200); assert.deepEqual((await go('mio', 'leo')).j.opciones, []);
 });
+test('el álbum de favoritas lo pone y lo ve el equipo, no los socios', async () => {
+  const { go } = await sitio(), u = 'https://photos.app.goo.gl/AlbumDePrueba1234';
+  assert.deepEqual((await go('galeria', 'edu')).j, { u: '' }); assert.equal((await go('galeria', 'ana')).s, 403); assert.equal((await go('galeria', 'ana', 'PUT', { u })).s, 403);
+  assert.equal((await go('galeria', 'edu', 'PUT', { u: 'https://example.com/x' })).s, 400); assert.equal((await go('galeria', 'edu', 'PUT', { u })).s, 200);
+  assert.deepEqual((await go('galeria', 'edu')).j, { u }); assert.ok(!JSON.stringify((await go('', 'ana')).j).includes(u));
+});
