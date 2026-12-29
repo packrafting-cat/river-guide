@@ -32,3 +32,10 @@ test('el cauce de un tramo importado solo se acepta si cuadra', () => {
   assert.match(importDoubt({ ...ok, km: 60 }, a, b), /no plausible/);
   assert.match(importDoubt(ok, a, b, 8), /distinta de la de su guía/);
 });
+
+test('un tramo de whitewater.guide cita a su autor y enlaza a su página', () => {
+  const h = creditsHtml({ links: { wwGuide: 'https://whitewater.guide/regions/a/sections/b' }, flow: { min: '1' }, source: { row: 2 }, dataSource: 'whitewater-guide' });
+  assert.match(h, /href="https:\/\/whitewater\.guide\/regions\/a\/sections\/b"[^>]*>whitewater\.guide<\/a>, de Mike Krutyansky y colaboradores, con permiso/);
+  assert.match(h, /Rangos de caudal:<\/b> whitewater\.guide\./);
+  assert.doesNotMatch(h, /hoja de rutas de Packrafting\.cat|Solo enlazamos/);
+});
