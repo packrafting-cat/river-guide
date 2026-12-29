@@ -23,7 +23,7 @@ import { articleHtml, chroniclesHtml } from '../public/js/cronicas.js';
 import { loopToggleHtml } from '../public/js/track-draw.js';
 import { tramoPhotos } from '../public/js/gallery.js';
 import { engagementHtml } from '../public/js/engagement.js';
-import { basinHtml, basinName, basinPath, spanishBasin } from '../public/js/basins.js';
+import { basinHtml, basinName, basinPath, isSeaOrLake, spanishBasin } from '../public/js/basins.js';
 import { importedByCountry, importedMapHref, placePath, placeMapHref, countryList, regionCountries, regionIsCountry, isInnerCountry } from '../public/js/places.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -613,7 +613,7 @@ function riverPage(name, list, t, site, days = []) {
     <section class="hero-guide hero-index${h.cls}"${h.style}><div class="wrap">
       <p class="eyebrow"><a href="/rios/">Índice de ríos</a></p>
       <h1>${esc(label)}</h1>
-      <p class="lead">${countries.map((c) => `<a href="${countryHref(c)}">${esc(c)}</a>`).join(' · ')} · ${list.length} tramo${list.length > 1 ? 's' : ''}${km ? ` · ${fmtKm(km)} km` : ''}${bn ? ` · cuenca: <a href="${basinPath(bn)}">${esc(bn)}</a>` : ''}</p>
+      <p class="lead">${countries.map((c) => `<a href="${countryHref(c)}">${esc(c)}</a>`).join(' · ')} · ${list.length} tramo${list.length > 1 ? 's' : ''}${km ? ` · ${fmtKm(km)} km` : ''}${basinPath(bn) ? ` · cuenca: <a href="${basinPath(bn)}">${esc(bn)}</a>` : ''}</p>
       ${chain ? `<p class="basin-chain">${esc(chain)}</p>` : ''}
       ${nRm ? `<p class="place-rm">${RM_ICO} <span>${nRm === list.length ? 'Tramos importados de RiverMap, aún sin comprobar por nosotros.' : nRm === 1 ? 'Incluye 1 tramo importado de RiverMap' : `Incluye ${nRm} tramos importados de RiverMap`}</span></p>` : ''}
       <div class="cta"><a class="btn primary big" href="/?${new URLSearchParams({ q: name })}">Ver en el mapa</a>${riverBlog ? `<a class="btn big ghost" href="${esc(riverBlog.url)}" target="_blank" rel="noopener">📖 Artículo en el blog</a>` : ''}</div>
@@ -862,7 +862,7 @@ function placeStats(list) {
     ['Tramos', `${list.length}`],
     ['Ríos', `${byRiverOf(list).length}`],
     km && ['Kilómetros', `<span data-km="${km}">${fmtKm(km)} km</span><small>suma de los tramos</small>`],
-    gradeRange && ['Aguas bravas', `Clase ${esc(gradeRange)}<small>${plural(ww.length, 'tramo', 'tramos')}</small>`],
+    gradeRange && ['Aguas bravas', `Clase ${esc(gradeRange)}<small>${plural(gmaxs.length, 'tramo', 'tramos')}</small>`],
     at && ['Aguas tranquilas', `${plural(at, 'tramo', 'tramos')}`],
     blog && ['Con crónica en el blog', `${blog}`],
     ratings.length && ['Valoración media', `<span class="stars">${stars(Math.round(avg(ratings)))}</span>`],
@@ -975,7 +975,7 @@ export function basinGroups(sections) {
   const m = new Map();
   for (const s of sections) {
     const n = basinName(s.basin);
-    if (!n || /^(mar|lago)\b/i.test(n)) continue;
+    if (!n || isSeaOrLake(n)) continue;
     if (!m.has(n)) m.set(n, []);
     m.get(n).push(s);
   }

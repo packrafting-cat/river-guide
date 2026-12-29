@@ -18,7 +18,7 @@ import { abreCapa, cierraCapa } from './atras.js';
 import { initRain } from './lluvia.js?v=3';
 import { initNear } from './remar-cerca.js?v=1';
 import { engagementHtml } from './engagement.js?v=1';
-import { basinHtml } from './basins.js?v=3';
+import { basinHtml } from './basins.js?v=4';
 import { riverMapMarker, searchKey } from './rivermap-layer.js?v=6';
 import { loadCanada } from './canada-layer.js?v=1';
 import { riverMapUrl, riverMapLink } from './rivermap-enlace.js';
