@@ -679,13 +679,14 @@ export const commonPlace = (list) => ['region', 'country'].map((k) => list[0]?.[
 /**
  * Lista de tramos de las páginas de río, cuenca, país y región: el nombre arriba y, debajo, los datos en una línea
  * (dificultad, km, lugar si no es el de la página, descensos, valoración y blog).
- * `hide`: lugares que ya dice la página o el título · `days`: descensos por id de tramo.
+ * `hide`: lugares que ya dice la página o el título · `days`: descensos por id de tramo ·
+ * `source`: icono de la fuente en los tramos importados (en país y región no: la fuente ya se dice arriba y en la ficha).
  */
-export const tramoItems = (list, { hide = [], days } = {}) => list.map((x) => {
+export const tramoItems = (list, { hide = [], days, source = true } = {}) => list.map((x) => {
   const n = days?.get(x.id), where = [x.region, x.country].filter((v) => v && !hide.includes(v)).join(', ');
   const facts = [x.km && `<span class="tl-km">${fmtKm(x.km)} km</span>`, where && `<span>${esc(where)}</span>`, n && `<span>${n} descenso${n > 1 ? 's' : ''}</span>`, x.rating && `<span>★ ${x.rating}</span>`].filter(Boolean).join(' '); // el «·» lo pone rio.css
   const blog = x.blogState === 'published' ? ' <span class="bm pub">blog</span>' : x.blogState === 'draft' ? ' <span class="bm draft">en construcción</span>' : '';
-  return `<li><a href="${esc(x.page)}">${thumbImg(x)}<span class="tl"><b>${rmIcon(x)}${esc(x.section)}</b><small><i class="gb ${gradeClass(x)}">${esc(x.grade || '–')}</i> ${facts}${blog}</small>${hazardLine(x)}</span></a></li>`;
+  return `<li><a href="${esc(x.page)}">${thumbImg(x)}<span class="tl"><b>${source ? rmIcon(x) : ''}${esc(x.section)}</b><small><i class="gb ${gradeClass(x)}">${esc(x.grade || '–')}</i> ${facts}${blog}</small>${hazardLine(x)}</span></a></li>`;
 }).join('');
 /** Título de un río en las páginas de cuenca, país y región, con el lugar común de sus tramos. */
 const riverHead = (tag, rl, hide) => {
@@ -936,7 +937,7 @@ function placePage(g, parent, t, site, extra = 0, extraWw = 0) {
 
       <section id="rios" class="tr-block"><h2>Ríos y tramos <small>${list.length}</small></h2>
         <nav class="basin-rivers" aria-label="Ríos"><ul>${rivers.map((rl) => `<li><a href="#r-${riverSlug(rl[0])}">${esc(rl[0].river)}</a> <small>${rl.length}</small></li>`).join('')}</ul></nav>
-        ${rivers.map((rl) => { rl.sort(compareSections); return `<section class="basin-river" id="r-${riverSlug(rl[0])}">${riverHead('h3', rl, known)}<ol class="sections tr-river-list">${tramoItems(rl, { hide: [...known, ...commonPlace(rl)] })}</ol></section>`; }).join('\n        ')}
+        ${rivers.map((rl) => { rl.sort(compareSections); return `<section class="basin-river" id="r-${riverSlug(rl[0])}">${riverHead('h3', rl, known)}<ol class="sections tr-river-list">${tramoItems(rl, { source: false, hide: [...known, ...commonPlace(rl)] })}</ol></section>`; }).join('\n        ')}
       </section>
 
       ${basins.length ? `<section id="cuencas" class="tr-block"><h2>Cuencas hidrográficas</h2>
@@ -947,8 +948,8 @@ function placePage(g, parent, t, site, extra = 0, extraWw = 0) {
         <ul class="basin-cards">${siblings.map((r) => `<li><a href="${r.path}"><b>${esc(r.name)}</b><small>${plural(r.list.length, 'tramo', 'tramos')}</small></a></li>`).join('')}</ul>
       </section>` : ''}
 
-      <p class="disclaimer">${rm ? `Tramos importados de ${from}, que Packrafting.cat no ha comprobado en el río.` : 'Información basada en la experiencia de los socios de Packrafting.cat.'} Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>${rm ? `
-      <p class="note">${ww ? WW_CREDIT : RM_CREDIT}</p>` : ''}
+      ${ww ? '' : `<p class="disclaimer">${rm ? 'Tramos importados de RiverMap, que Packrafting.cat no ha comprobado en el río.' : 'Información basada en la experiencia de los socios de Packrafting.cat.'} Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>`}${rm && !ww ? `
+      <p class="note">${RM_CREDIT}</p>` : ''}
     </div>
   </main>
   ${mapScript(list)}
