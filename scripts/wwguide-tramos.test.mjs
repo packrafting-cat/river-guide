@@ -48,6 +48,19 @@ test('API de decisiones: sin sesión no entra; guarda, exporta y deshace', async
   assert.equal((await call({ items: [{ uuid, action: 'add' }] })).saved, 1);
   assert.equal((await call()).decisions[uuid].a, 'add');
   assert.equal((await call(null, 'k', ['summary'])).counts.add, 1);
+  assert.deepEqual((await call(null, 'mala', ['capa'])).uuids, [uuid], 'la lista de elegidos es pública');
   await call({ items: [{ uuid, action: 'none' }] });
   assert.deepEqual((await call()).decisions, {});
+});
+
+test('capa del mapa: solo los elegidos, sin los que ya tienen ficha nuestra, y rangos solo con unidad', async () => {
+  const { layer } = await import('./wwguide-capa.mjs');
+  const { rangeText, popupHtml } = await import('../public/js/wwguide-layer.js');
+  const a = candidate(node({ difficultyXtra: 'V, X' }), []), b = candidate(node({ id: '22222222-2222-3333-4444-555555555555' }), [ours({ uuid: '22222222-2222-3333-4444-555555555555' })]);
+  assert.deepEqual(layer([a, b], []).length, 0);
+  assert.deepEqual(layer([a, b], [a.uuid, b.uuid]).map((x) => x.ww), [a.uuid]);
+  assert.equal(rangeText({ u: 'm', min: 0.8, opt: 1.4, max: null }), 'mín. 0,8 · ideal 1,4 m');
+  assert.equal(rangeText({ u: '', min: 1.8 }), '');
+  const h = popupHtml(layer([a], [a.uuid])[0]);
+  assert.match(h, /marcado con una X/); assert.match(h, /CC BY-NC-SA/); assert.match(h, /whitewater\.guide\/regions/);
 });

@@ -1,4 +1,4 @@
-// Tramos de whitewater.guide: qué nos falta y qué queremos. Lo decidido se guarda en /api/wwguide; no publica nada.
+// Tramos de whitewater.guide: qué nos falta y qué queremos. Lo decidido se guarda en /api/wwguide; los elegidos salen en el mapa (scripts/wwguide-capa.mjs).
 import { api as request, gate } from '/admin/session.js?v=1';
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -8,7 +8,7 @@ const api = (o = {}) => request('/api/wwguide', { ...o, headers: o.body ? { 'con
 const SHEET = 'https://docs.google.com/spreadsheets/d/1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E/edit#gid=198795228&range=A';
 const KIND = { 'rio-nuevo': 'Río nuevo', 'tramo-nuevo': 'Tramo nuevo', 'sin-coordenadas': 'Fila nuestra sin coordenadas', variante: 'Se solapa con uno nuestro', mismo: 'Es uno nuestro', enlazado: 'Ya enlazado', 'sin-datos': 'Sin datos' };
 const TABS = { open: 'Por revisar', add: 'Los queremos', same: 'Son nuestros', later: 'Más tarde', discard: 'Descartados' };
-const FILTERS = { c: ['Todos los países', (x) => x.c || 'Sin país'], kind: ['Cualquier relación', (x) => KIND[x.kind]], g: ['Cualquier grado', (x) => (x.g1 ? `Hasta ${['', 'I', 'II', 'III', 'IV', 'V', 'VI'][x.g1]}` : 'Sin grado')], open: ['Cualquier licencia', (x) => (x.open ? 'Licencia abierta' : 'Derechos reservados')] };
+const FILTERS = { c: ['Todos los países', (x) => x.c || 'Sin país'], kind: ['Cualquier relación', (x) => KIND[x.kind]], g: ['Cualquier grado', (x) => (x.g1 ? `Hasta ${['', 'I', 'II', 'III', 'IV', 'V', 'VI'][x.g1]}` : 'Sin grado')], light: ['Con y sin dudas', (x) => ({ verde: 'Datos sin dudas', naranja: 'Mirar antes', rojo: 'Con errores' }[x.light])], open: ['Cualquier licencia', (x) => (x.open ? 'Licencia abierta' : 'Derechos reservados')] };
 let data, dec = {}, paths, tab = 'open', shown = 40, busy = false, undo = null, timer, qt;
 const byId = new Map(), sel = new Set();
 
@@ -85,7 +85,7 @@ async function save(items, remember = true) {
   }
   busy = false; undo = remember && ok ? before.slice(0, ok) : null;
   render();
-  say(error ? `Se han guardado ${ok} de ${items.length}: ${error}.` : remember ? `${ok} ${ok === 1 ? 'tramo guardado' : 'tramos guardados'}.` : 'Deshecho.', !!undo);
+  say(error ? `Se han guardado ${ok} de ${items.length}: ${error}.` : remember ? `${ok} ${ok === 1 ? 'tramo guardado' : 'tramos guardados'}${items[0].action === 'add' ? ': en el mapa en una hora como mucho' : ''}.` : 'Deshecho.', !!undo);
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button');
