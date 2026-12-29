@@ -35,10 +35,15 @@ test('las páginas pasan a usar archivos con huella y no se toca nada más', { s
   }
 });
 
-test('un archivo compilado que aún no ha llegado es un 404 que no se guarda', async () => {
-  const { onRequest } = await import('../functions/b/[[path]].js');
-  const ask = (type, status = 200) => onRequest({ next: async () => new Response('x', { status, headers: { 'content-type': type, 'cache-control': 'public, max-age=31536000, immutable' } }) });
-  const bad = await ask('text/html; charset=utf-8'); assert.deepEqual([bad.status, bad.headers.get('cache-control')], [404, 'no-store']);
-  assert.equal((await ask('text/html', 404)).headers.get('cache-control'), 'no-store');
-  const ok = await ask('text/css'); assert.deepEqual([ok.status, ok.headers.get('cache-control')], [200, 'public, max-age=31536000, immutable']);
+test('/b/ no pasa por functions/ y lo que falta tiene su propio 404', { skip: !ready && 'falta npm install' }, async (t) => {
+  // Pasar por functions/ gasta una petición del límite diario de Cloudflare por archivo; sin 404.html, Pages contesta la portada con un 200.
+  const names = await readdir(new URL('../functions/', import.meta.url));
+  assert.ok(!names.some((n) => n === 'b' || n.startsWith('[') || n.startsWith('_middleware')), 'algo de functions/ atiende /b/');
+  const { buildSite } = await import('./build.mjs');
+  const dir = await mkdtemp(path.join(tmpdir(), 'guia-'));
+  t.after(() => rm(dir, { recursive: true }));
+  for (const d of ['js', 'css']) await cp(path.join(pub, d), path.join(dir, d), { recursive: true });
+  await cp(path.join(pub, 'index.html'), path.join(dir, 'index.html'));
+  await buildSite(dir);
+  assert.match(await readFile(path.join(dir, 'b/404.html'), 'utf8'), /Todavía no está publicado/);
 });
