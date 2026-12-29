@@ -5,7 +5,7 @@
   <script>try{var t=(JSON.parse(localStorage.getItem("rg-settings")||"{}").theme)||"light";if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The River Guide by Packrafting.cat · Guía de ríos para packraft</title>
-  <meta name="description" content="Guía de ríos y tramos para packraft y kayak de aguas bravas, documentados por la asociación Packrafting.cat o importados de RiverMap. Explora por países y regiones.">
+  <meta name="description" content="Guía de ríos y tramos para packraft y kayak de aguas bravas, documentados por la asociación Packrafting.cat o importados de RiverMap y whitewater.guide. Explora por países y regiones.">
   <meta name="theme-color" content="#0b2230">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
@@ -17,7 +17,7 @@
   <meta property="og:site_name" content="The River Guide by Packrafting.cat">
   <meta property="og:locale" content="es_ES">
   <meta property="og:title" content="The River Guide by Packrafting.cat · Guía de ríos para packraft">
-  <meta property="og:description" content="Guía de ríos y tramos para packraft y kayak de aguas bravas, documentados por la asociación Packrafting.cat o importados de RiverMap. Explora por países y regiones.">
+  <meta property="og:description" content="Guía de ríos y tramos para packraft y kayak de aguas bravas, documentados por la asociación Packrafting.cat o importados de RiverMap y whitewater.guide. Explora por países y regiones.">
   <meta property="og:url" content="https://kayak-whitewater-river-guide.packrafting.cat/guia/">
   <meta property="og:image" content="https://kayak-whitewater-river-guide.packrafting.cat/img/og-default.jpg">
   <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@packrafting_cat">
   <meta name="twitter:title" content="The River Guide by Packrafting.cat · Guía de ríos para packraft">
-  <meta name="twitter:description" content="Guía de ríos y tramos para packraft y kayak de aguas bravas, documentados por la asociación Packrafting.cat o importados de RiverMap. Explora por países y regiones.">
+  <meta name="twitter:description" content="Guía de ríos y tramos para packraft y kayak de aguas bravas, documentados por la asociación Packrafting.cat o importados de RiverMap y whitewater.guide. Explora por países y regiones.">
   <meta name="twitter:image" content="https://kayak-whitewater-river-guide.packrafting.cat/img/og-default.jpg">
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
@@ -61,7 +61,7 @@
     <div class="wrap">
       <p class="eyebrow">by Packrafting.cat</p>
       <h1>The River Guide</h1>
-      <p class="lead">Ríos y tramos para packraft y kayak de aguas bravas: los que bajan y documentan los socios de Packrafting.cat y los importados de RiverMap. Embarques, dificultad, caudales orientativos, tracks y crónicas en un solo mapa.</p>
+      <p class="lead">Ríos y tramos para packraft y kayak de aguas bravas: los que bajan y documentan los socios de Packrafting.cat y los importados de RiverMap y whitewater.guide. Embarques, dificultad, caudales orientativos, tracks y crónicas en un solo mapa.</p>
       <div class="cta">
         <a class="btn primary big" href="/">Abrir el mapa</a>
         <a class="btn big ghost" href="/donde-remar-hoy/">¿Dónde puedo remar hoy?</a>
@@ -72,10 +72,10 @@
         <a class="btn big ghost" href="#recursos">Libros y recursos</a>
       </div>
       <dl class="stats" id="stats" aria-busy="true">
-        <div><dt>Tramos</dt><dd data-k="sections"><span class="sk" aria-hidden="true">0.000</span><small aria-hidden="true"><span class="sk">Guía 0.000</span></small><small aria-hidden="true"><span class="sk">RiverMap 0.000</span></small></dd></div>
-        <div><dt>Ríos</dt><dd data-k="rivers"><span class="sk" aria-hidden="true">0.000</span><small aria-hidden="true"><span class="sk">Guía 0.000</span></small><small aria-hidden="true"><span class="sk">RiverMap 0.000</span></small></dd></div>
-        <div><dt>Países</dt><dd data-k="countries"><span class="sk" aria-hidden="true">00</span><small aria-hidden="true"><span class="sk">Guía 00</span></small><small aria-hidden="true"><span class="sk">RiverMap 00</span></small></dd></div>
-        <div><dt>Km documentados</dt><dd data-k="km"><span class="sk" aria-hidden="true">0.000</span><small aria-hidden="true"><span class="sk">Guía 0.000</span></small><small aria-hidden="true"><span class="sk">RiverMap 0.000</span></small></dd></div>
+        <div><dt>Tramos</dt><dd data-k="sections"><span class="sk" aria-hidden="true">0.000</span></dd></div>
+        <div><dt>Ríos</dt><dd data-k="rivers"><span class="sk" aria-hidden="true">0.000</span></dd></div>
+        <div><dt>Países</dt><dd data-k="countries"><span class="sk" aria-hidden="true">00</span></dd></div>
+        <div><dt>Km documentados</dt><dd data-k="km"><span class="sk" aria-hidden="true">0.000</span></dd></div>
       </dl>
     </div>
   </section>
@@ -100,6 +100,7 @@
       <p class="sub">Elige un país o una región para abrir el mapa filtrado.</p>
       <div id="countries" class="countries"></div>
       <p class="note rm-credit"><span>Los tramos con el icono de RiverMap no los hemos comprobado en el río. Datos:</span> <a href="https://rivermap.org/" target="_blank" rel="noopener">RiverMap</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>)</p>
+      <p class="note rm-credit"><span>Los de whitewater.guide tampoco. Su licencia y su autor están en cada ficha. Datos:</span> <a href="https://whitewater.guide/" target="_blank" rel="noopener">whitewater.guide</a></p>
     </section>
 
     <section class="sect">

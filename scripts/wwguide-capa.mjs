@@ -16,16 +16,23 @@ function rangesFor(x) {
   }
   return null;
 }
+/** Kilómetros. Unos 40 tramos (casi todos, arroyos de Escocia) vienen en metros («800» de un embarque a otro a 700 m): se pasan a km. */
+export function kmOf({ km, p, e }) {
+  if (!(km >= 0.1)) return null;
+  if (km < 100 || !p || !e) return km;
+  const r = Math.PI / 180, h = Math.sin((e[0] - p[0]) * r / 2) ** 2 + Math.cos(p[0] * r) * Math.cos(e[0] * r) * Math.sin((e[1] - p[1]) * r / 2) ** 2;
+  return km > 20 * Math.max(1, 12742 * Math.asin(Math.sqrt(h))) ? km / 1000 : km;
+}
 const full = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v != null && v !== ''));
 /** Candidato → tramo del mapa, con los nombres de campo de index.json. Sin campos vacíos: son miles y el mapa los baja todos. */
 export function wwSection(x, line = null) {
   if (!x?.uuid || !x.p || !x.r) return null;
-  return { r: x.r, s: x.s || '', c: x.c || '', g: x.g || '', ...full({ id: `ww-${x.uuid}`, ww: 1, f: 1, nr: 1, t: 'river', g0: x.g0, g1: x.g1, p: x.p, e: x.e, k: x.km >= 0.1 ? x.km : null, tr: line ? 1 : null }) };
+  return { r: x.r, s: x.s || '', c: x.c || '', g: x.g || '', ...full({ id: `ww-${x.uuid}`, ww: 1, f: 1, nr: 1, t: 'river', g0: x.g0, g1: x.g1, p: x.p, e: x.e, k: kmOf(x), tr: line ? 1 : null }) };
 }
 /** Su ficha, con los campos de data/sections/*.json: la abre el mismo panel que las nuestras. Un rango sin unidad no se guarda. */
 export function wwDetail(x, line = null) {
   const ranges = rangesFor(x);
-  return full({ id: `ww-${x.uuid}`, river: x.r, section: x.s || '', country: x.c, start: x.p, end: x.e, km: x.km >= 0.1 ? x.km : null, grade: x.g, gmin: x.g0, gmax: x.g1, kind: 'river', craft: 'packraft',
+  return full({ id: `ww-${x.uuid}`, river: x.r, section: x.s || '', country: x.c, start: x.p, end: x.e, km: kmOf(x), grade: x.g, gmin: x.g0, gmax: x.g1, kind: 'river', craft: 'packraft',
     dataSource: 'whitewater-guide', verified: true, done: false, highlights: /x/i.test(x.g?.match(/\(([^)]*)\)/)?.[1] || '') ? X : null,
     flow: ranges || x.gauge ? full({ ranges, gauge: x.gauge?.n, gaugeUrl: x.gauge?.url }) : null,
     links: { wwGuide: x.url }, wwguide: full({ lic: x.lic, licUrl: x.licUrl, by: x.by }), line });

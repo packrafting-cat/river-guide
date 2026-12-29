@@ -10,23 +10,22 @@ const list = [
   { id: 'b', ok: 1, r: 'Ésera', s: 'Dos', c: 'España', rg: 'Aragón', k: 5 },
   { id: 'c', ok: 0, r: 'Borrador', s: 'No sale', c: 'Italia', k: 99 },
 ];
-const rm = [{ id: 'rm-1', r: 'Ésera', s: 'X', c: 'España', k: 2 }, { id: 'rm-2', r: 'Soča', s: 'Y', c: 'Eslovenia', k: 1000 }];
+const rm = [{ id: 'rm-1', r: 'Ésera', s: 'X', c: 'España', k: 2 }, { id: 'rm-2', r: 'Soča', s: 'Y', c: 'Eslovenia', k: 1000 }, { id: 'ww-1', ww: 1, r: 'Baker', s: 'Z', c: 'Chile', k: 3 }];
 
 test('la página real tiene todos los huecos y queda sin nada pendiente', () => {
   const out = fillGuide(page, { list, rm, generatedAt: '2026-12-24T10:00:00Z' });
   assert.ok(out);
   assert.doesNotMatch(out, /aria-busy|class="sk"/);
-  assert.match(out, /<dd data-k="sections">4<small><span>Guía<\/span> 2<\/small><small><span>RiverMap<\/span> 2<\/small><\/dd>/);
+  assert.match(out, /<dd data-k="sections">5<\/dd>/);
+  assert.match(out, /pais=Chile&amp;fuente=wwguide"[^>]*><img[^>]*whitewater-guide\.png[^>]*><span>1 tramo de whitewater\.guide</);
   assert.match(out, /href="\/paises\/espana\/aragon\/"/);
   assert.match(out, /Datos actualizados el 24 de diciembre de 2026\./);
   assert.doesNotMatch(out, /Borrador|No sale/);
 });
 
-test('un río o un país de las dos fuentes cuenta una vez; sin importados, solo la cifra', () => {
+test('un río o un país de varias fuentes cuenta una vez, y solo sale el total, sin recuento por fuentes', () => {
   const s = statsHtml(list, rm);
-  assert.match(s.rivers, /^2<small><span>Guía<\/span> 1</);
-  assert.match(s.countries, /^2<small><span>Guía<\/span> 1</);
-  assert.match(s.km, /^1\.017</);
+  assert.deepEqual(s, { sections: '5', rivers: '3', countries: '3', km: '1.020' });
   assert.equal(statsHtml(list).sections, '2');
 });
 

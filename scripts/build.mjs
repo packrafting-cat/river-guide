@@ -33,7 +33,7 @@ export async function buildSite(dir) {
   // Si algo falla, la página sale con la silueta y las cifras las pide el navegador: no vale la pena parar el despliegue.
   const read = async (f) => JSON.parse(await readFile(abs(`data/${f}.json`), 'utf8'));
   const figures = {
-    guia: async (s) => { const [list, rm, meta] = await Promise.all(['index', 'rivermap', 'meta'].map(read)); return fillGuide(s, { list, rm: rm.sections, generatedAt: meta.generatedAt }); },
+    guia: async (s) => { const [list, rm, ww, meta] = await Promise.all(['index', 'rivermap', 'wwguide', 'meta'].map(read)); return fillGuide(s, { list, rm: [...rm.sections, ...ww.sections], generatedAt: meta.generatedAt }); },
     estadisticas: async (s) => fillStats(s, (await Promise.all(['calendar', 'descensos-aprox'].map(read))).flat()),
     calendario: async (s) => fillCalendar(s, await read('calendar')),
   };

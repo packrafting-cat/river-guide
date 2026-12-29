@@ -17,16 +17,14 @@ const totals = (list) => ({
   km: Math.round(list.reduce((a, s) => a + (s.k || 0), 0)),
 });
 
-/** HTML de cada cifra. Con los importados es el total, y debajo dice cuánto es de cada fuente. Un río o un país que está en las dos no se repite. */
+/** Cada cifra, con los importados (RiverMap y whitewater.guide) en un solo total: sin recuento por fuentes, que Sergi no quiere aquí. Un río o un país que está en varias no se repite. */
 export function statsHtml(list, rm = []) {
-  const visible = list.filter((s) => s.ok), own = totals(visible), all = totals([...visible, ...rm]);
-  const part = (label, n) => `<small><span>${label}</span> ${big(n)}</small>`;
-  return Object.fromEntries(Object.keys(all).map((k) => [k, big(all[k]) + (rm.length ? part('Guía', own[k]) + part('RiverMap', all[k] - own[k]) : '')]));
+  return Object.fromEntries(Object.entries(totals([...list.filter((s) => s.ok), ...rm])).map(([k, n]) => [k, big(n)]));
 }
 
 /** Países → regiones. Un tramo de Catalunya sale en España y en Catalunya (88). */
 export function countriesHtml(list, rm = []) {
-  const visible = list.filter((s) => s.ok), imported = importedByCountry(rm);
+  const visible = list.filter((s) => s.ok), imported = importedByCountry(rm.filter((s) => !s.ww)), fromWw = importedByCountry(rm.filter((s) => s.ww));
   const byCountry = new Map();
   for (const s of visible) {
     const inRegion = regionCountries(s.c, s.cs, s.rg);
@@ -37,12 +35,12 @@ export function countriesHtml(list, rm = []) {
       if (inRegion.includes(name)) c.regions.set(s.rg, (c.regions.get(s.rg) || 0) + 1);
     }
   }
-  // Los países que solo tienen tramos de RiverMap van al final, con su fuente.
+  // Los países que solo tienen tramos importados van al final, con su fuente.
   const countries = [...byCountry].sort((a, b) => b[1].n - a[1].n)
-    .concat([...imported.keys()].filter((c) => !byCountry.has(c)).map((c) => [c, null]));
-  const rmRow = (name) => {
-    const x = imported.get(name);
-    return x ? `<a class="country-rm" href="${esc(importedMapHref(name))}" title="Verlos en el mapa"><img class="rm-ico" src="/img/fuentes/rivermap.png" alt="" width="14" height="14"><span>${x.n === 1 ? '1 tramo de RiverMap' : `${big(x.n)} tramos de RiverMap`}</span></a>` : '';
+    .concat([...new Set([...imported.keys(), ...fromWw.keys()])].filter((c) => !byCountry.has(c)).map((c) => [c, null]));
+  const rmRow = (name, from, source, label, icon) => {
+    const x = from.get(name);
+    return x ? `<a class="country-rm" href="${esc(importedMapHref(name, source))}" title="Verlos en el mapa"><img class="rm-ico" src="/img/fuentes/${icon}.png" alt="" width="14" height="14"><span>${x.n === 1 ? `1 tramo de ${label}` : `${big(x.n)} tramos de ${label}`}</span></a>` : '';
   };
   return countries.map(([name, c]) => `
     <article class="country">
@@ -50,7 +48,7 @@ export function countriesHtml(list, rm = []) {
         <h3>${esc(name)}</h3>
         <span>${c ? `${c.n} tramos · ${c.rivers.size} ríos` : 'Solo tramos importados'}</span>
       </a>
-      ${rmRow(name)}
+      ${rmRow(name, imported, 'rivermap', 'RiverMap', 'rivermap')}${rmRow(name, fromWw, 'wwguide', 'whitewater.guide', 'whitewater-guide')}
       ${c?.regions.size ? `<ul>${[...c.regions].sort((a, b) => b[1] - a[1]).map(([rg, n]) =>
         `<li><a href="${placeLink({ pais: name, region: rg })}">${esc(rg)} <small>${n}</small></a></li>`).join('')}</ul>` : ''}
     </article>`).join('');

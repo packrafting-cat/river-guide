@@ -10,7 +10,7 @@ const json = (url) => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() 
 async function load() {
   try {
     // Los importados llegan aparte: si fallan, la página sale igual con lo nuestro.
-    const [list, meta, rm] = await Promise.all([loadIndex(), json('/data/meta.json'), json('/data/rivermap.json').then((d) => d?.sections || [])]);
+    const [list, meta, ...imported] = await Promise.all([loadIndex(), json('/data/meta.json'), ...['rivermap', 'wwguide'].map((f) => json(`/data/${f}.json`).then((d) => d?.sections || []))]), rm = imported.flat();
     const stats = statsHtml(list, rm);
     box.querySelectorAll('[data-k]').forEach((el) => { el.innerHTML = stats[el.dataset.k]; });
     document.getElementById('countries').innerHTML = countriesHtml(list, rm);
