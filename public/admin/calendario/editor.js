@@ -18,6 +18,7 @@ const nombre = (m) => (m ? MESES[m - 1] : 'Portada'), limitar = (n, a, b) => Mat
  * Monta el editor sobre los elementos de la página (los mismos id en /admin/calendario/ y en /calendario-2027/mio/).
  *   datos(tipo) → { eventos, festivos } · titulo(tipo) → el de la portada · faltas(página, ppp) → lo que le falta
  *   cargar(tipo) → { mes: { p, v } } · guardar(tipo, mes, hoja) → { v } o { choque: true }
+ *   elegir() → si se da, abre su propia manera de elegir foto, dentro de la página, y no hacen falta ni el diálogo ni lo que sigue
  *   candidatas() → fotos aceptadas · albumes({ tipo, mes, usados }) → <option> con más álbumes · fotoUrl(src, ancho) → de dónde sale la foto para imprimir
  */
 export function montarEditor(op) {
@@ -172,6 +173,7 @@ const albumes = () => `${opcion('', 'Elige de dónde')}${candidatasDe().length ?
 /** Las aceptadas de este calendario y mes, de más a menos votadas. */
 const candidatasDe = () => candidatas.filter((f) => f.estado === 'si' && f.tipo === tipoDe(tipo) && f.mes === actual);
 async function abrirFotos() {
+  if (op.elegir) { op.elegir(); return; }
   try { candidatas = await op.candidatas(); } catch { /* sin candidatas, quedan los álbumes */ }
   const n = visibles(hoja().p).length;
   $('#fotos-t').textContent = `${nombre(actual)}${n > 1 ? ` · foto ${sel + 1}` : ''}`;
@@ -210,17 +212,23 @@ function pintarRejilla() {
 }
 $('#criba').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; todas = !!b.dataset.todas; pintarRejilla(); $('#criba [aria-pressed=true]')?.focus(); };
 $('#elegir').onclick = abrirFotos;
+if (!op.elegir) {
 $('#cerrar').onclick = () => $('#fotos').close();
 $('#album').onchange = (e) => { const u = e.target.value; $('#otro').hidden = $('#ver').hidden = u !== OTRO; if (u === OTRO) $('#enlace').focus(); else if (u === VOTADAS) verCandidatas(); else if (u) verAlbum(u); };
 $('#abrir').onsubmit = (e) => { e.preventDefault(); const u = $('#enlace').value.trim(); if (esAlbum(u)) verAlbum(u); else $('#aviso').textContent = 'Pega el enlace para compartir de un álbum de Google Fotos.'; };
 $('#rejilla').onclick = (e) => {
   const b = e.target.closest('button'); if (!b) return;
-  const { p } = hoja(); while (p.fotos.length <= sel) p.fotos.push(null);
-  p.fotos[sel] = { src: b.dataset.u, w: Number(b.dataset.w), h: Number(b.dataset.h), fx: 0.5, fy: 0.5, fz: 1, album: $('#rejilla').dataset.album };
-  const c = candidatas.find((x) => x.id === Number(b.dataset.id));
-  if (c && !p.pie) p.pie = [c.pie, c.autor && `Foto: ${c.autor}`].filter(Boolean).join('. ').slice(0, PIE);
-  $('#fotos').close(); pintar(); cambio();
+  $('#fotos').close();
+  ponerFoto({ src: b.dataset.u, w: Number(b.dataset.w), h: Number(b.dataset.h), album: $('#rejilla').dataset.album }, candidatas.find((x) => x.id === Number(b.dataset.id)));
 };
+}
+/** Pone una foto en el hueco elegido. c: la candidata, si lo es: su pie vale de entrada. */
+function ponerFoto(f, c) {
+  const { p } = hoja(); while (p.fotos.length <= sel) p.fotos.push(null);
+  p.fotos[sel] = f && { fx: 0.5, fy: 0.5, fz: 1, ...f };
+  if (c?.pie && !p.pie) p.pie = [c.pie, c.autor && `Foto: ${c.autor}`].filter(Boolean).join('. ').slice(0, PIE);
+  pintar(); cambio();
+}
 
 // --------------------------------------------------------------- descargar
 const bajar = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60e3); };
@@ -266,7 +274,9 @@ $('#jpg').onclick = (e) => sacar(e.target, async (di) => {
 
 return {
   abrir, abrirOpcion, pintar, guardar,
-  get tipo() { return tipo; }, get mes() { return actual; }, get extra() { return extra; }, get pagina() { return hoja().p; },
+  get tipo() { return tipo; }, get mes() { return actual; }, get extra() { return extra; }, get pagina() { return hoja().p; }, get hueco() { return sel; }, ponerFoto,
+  /** Cómo quedaría una foto en el hueco elegido, sin zoom: puntos por pulgada y qué parte se ve. */
+  cabe(f) { const e = lamina(actual).find((x) => x.i === sel), a = f.w / f.h, b = e.w / e.h; return { ppp: Math.round(25.4 / encaje({ ...e, fz: 1 }, f.w, f.h).k), queda: Math.min(a / b, b / a) }; },
   /** Lo que le falta a la lámina que se ve. */
   falta: () => op.faltas(hoja().p, puntos(actual).map((x) => x.ppp)),
   /** Cambia la lámina que se ve. poner(página) la modifica. */

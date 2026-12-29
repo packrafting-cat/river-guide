@@ -443,6 +443,8 @@ La web solo lee la hoja: aprobar algo no cambia una ficha. Por eso una **correcc
 
 ## Calendario en papel: montar láminas (`/admin/calendario/`)
 
+**Elegir foto** (`elegir.js`): dentro de la página, debajo del botón, sin ventana aparte. Los descensos del mes que se monta (en la portada, los del año, que se leen al abrirlos), la galería Top con los fotones, las candidatas o un enlace. Solo salen las que valen para ese hueco; las que se recortan mucho, al pedirlas. Tocar una la pone en la lámina y se puede seguir probando; «Dejar la de antes» vuelve a la que había. `/calendario-2027/mio/` sigue con su diálogo (`op.elegir` en `editor.js`).
+
 **Propuesta de pie** (`pie-propuesto.js` y `pie-pantalla.js`): debajo del pie, con el descenso de ese día y de ese álbum, el título del álbum y lo que se sepa de la candidata. Se tocan las piezas y se pone; no escribe nada sola. Los nombres son de quien iba en el descenso, no de quien sale: por eso van sin marcar. El permiso del autor y de las personas se da por supuesto (Sergi, 29/12/2026): no hay casilla ni se exige para dar un calendario por acabado.
 
 ## Calendario en papel: fotos por descensos (`/admin/calendario/explorar/`)

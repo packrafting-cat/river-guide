@@ -31,6 +31,7 @@
         <div class="seg" id="formas" role="group" aria-label="Reparto de las fotos"></div>
         <div id="huecos"></div>
         <button type="button" id="elegir" class="ancho">Elegir foto</button>
+        <div id="escoger" class="el" role="region" aria-label="Elegir foto" hidden></div>
         <label>Pie de foto <small id="cuenta"></small><textarea id="pie" rows="3" placeholder="Quién, qué río y de quién es la foto"></textarea></label>
         <div id="propuesta" hidden></div>
         <div class="acts">
@@ -42,16 +43,6 @@
       </section>
     </div>
   </main>
-  <dialog id="fotos" aria-labelledby="fotos-t">
-    <div class="d-top"><h2 id="fotos-t">Elegir foto</h2><button type="button" id="cerrar" aria-label="Cerrar">×</button></div>
-    <form id="abrir">
-      <label>Álbum <select id="album"></select></label>
-      <label id="otro" hidden>Enlace de Google Fotos <input id="enlace" type="url" inputmode="url" placeholder="https://photos.app.goo.gl/…"></label>
-      <button id="ver" hidden>Ver álbum</button>
-    </form>
-    <p class="nota" id="aviso" role="status"></p>
-    <div id="rejilla"></div>
-  </dialog>
   <script type="module" src="/admin/calendario/calendario.js"></script>
 </body>
 </html>
