@@ -10,12 +10,12 @@
   "putIn": "Puente pie del pantano",
   "takeOut": "Desembarque",
   "start": [
-    41.983874,
-    2.541754
+    41.98586,
+    2.60726
   ],
   "end": [
-    41.990743,
-    2.569498
+    41.97092,
+    2.67233
   ],
   "km": 8.6,
   "duration": null,
@@ -109,83 +109,13 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1XWygRF88J3eEA0zyErGoM8ROLBw9AP0",
     "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/Ter",
     "riverApp": "https://www.riverapp.net/en/river/5c5743355782af55f776509e",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/244944755.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/244944755.kml",
     "wwGuide": "https://whitewater.guide/regions/337eaf3a-4242-11e8-aa0e-5f41c51264f7/sections/a716429c-27e2-11e9-90ed-43d215f2ebd0",
     "trailCode": "https://thetrailcode.com/rios/ter/del-pie-de-la-presa-de-susqueda-a-el-pasteral"
   },
-  "points": [
-    {
-      "type": "rapid",
-      "name": "Salto de 4m?",
-      "grade": null,
-      "lat": 41.98685,
-      "lon": 2.61246,
-      "pk": 0.45,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "weir",
-      "name": "Presa del Ter",
-      "grade": null,
-      "lat": 41.98709,
-      "lon": 2.6123,
-      "pk": 0.47,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "bridge",
-      "name": "Pont de Sant Julià",
-      "grade": null,
-      "lat": 41.96212,
-      "lon": 2.63707,
-      "pk": 4.79,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "rapid",
-      "name": "Rapid with some play potential",
-      "grade": null,
-      "lat": 41.96212,
-      "lon": 2.63737,
-      "pk": 4.81,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "weir",
-      "name": "Weir with a Sticky hole",
-      "grade": null,
-      "lat": 41.96256,
-      "lon": 2.64941,
-      "pk": 5.83,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "rapid",
-      "name": "Class III? El cementeri",
-      "grade": "III",
-      "lat": 41.96654,
-      "lon": 2.67279,
-      "pk": 8.12,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "bridge",
-      "name": "Pont de Bonmatí",
-      "grade": null,
-      "lat": 41.96904,
-      "lon": 2.67202,
-      "pk": 8.41,
-      "desc": null,
-      "src": "gpx"
-    }
-  ],
+  "auto": {
+    "start": "gpx",
+    "end": "gpx"
+  },
   "countries": [
     "España",
     "Catalunya"

@@ -63,18 +63,10 @@
   },
   "flow": null,
   "profileRef": null,
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczNaICxMkuCRAylKi1E-L0-WeXK6GeA4ZrtQAy4KanVTJVycb-s4uMxFcxmHngAHw9WOGhsXVMXZFiXADNQnt2vCLHptGpvvJ7kvs2TyBKq2YZxWVZsR",
-  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNaICxMkuCRAylKi1E-L0-WeXK6GeA4ZrtQAy4KanVTJVycb-s4uMxFcxmHngAHw9WOGhsXVMXZFiXADNQnt2vCLHptGpvvJ7kvs2TyBKq2YZxWVZsR",
-  "gallery": [
-    "https://lh3.googleusercontent.com/pw/AP1GczNaICxMkuCRAylKi1E-L0-WeXK6GeA4ZrtQAy4KanVTJVycb-s4uMxFcxmHngAHw9WOGhsXVMXZFiXADNQnt2vCLHptGpvvJ7kvs2TyBKq2YZxWVZsR",
-    "https://lh3.googleusercontent.com/pw/AP1GczPLvthmiR_DbB4cHBbNwSlkgo78FrqtktrspXbESADX-n-EJ-kxIThnXTxi8DLAFHMggWMNue-d5ddx4aP1mf2IIEo1uyf9FT9mSoEhwHkRaCVbk8Rr",
-    "https://lh3.googleusercontent.com/pw/AP1GczNwNgWXhatgi_0OvQiRUzktwn94-pVDdV9fjXmfYnT8vV1VBRL7PVSU1aajT6YmLbYhSEHqSIyK4s0JK-aqYknrouwtO7GzuiJmhCDUXjv6UznFU4bf",
-    "https://lh3.googleusercontent.com/pw/AP1GczMlpww1exfN9Xus9cvFU3jyrCPyMTJdhLUnDp3CF60NM8tuW3JwINFtQk5FjiGLOEG6XNpHK_aHqV_wdMZLoJhUJaUTz7aLijZWatAIR-xMGJxqB_hS",
-    "https://lh3.googleusercontent.com/pw/AP1GczP5fYPYfUUQbULCJy5yHKEz0eCGGwvERfVXnpf-DNsnNP5iG1X3QkJ3JUlCIZG0Xh6Ty2LUThiWg0HiIEbBgAPAzUcPoixDd5hRiaNc_2s9vRjRDK2p"
-  ],
-  "albums": [
-    "https://photos.app.goo.gl/z1XQvrTBS9eSfGrt9"
-  ],
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
   "imageCaption": null,
   "imageAlt": null,
   "videos": [
@@ -102,9 +94,7 @@
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-marruecos-2024-melloul-river-y-dunachale-ahansal-hasta-tilouguite-178619511",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/assif-meloul",
     "video": "https://youtube.com/playlist?list=PLuexzl_SbqeRTS6TQYNFBTkqrkmyIChlk&si=epa_xqqPqjQoLhdW",
-    "photos": "https://photos.app.goo.gl/z1XQvrTBS9eSfGrt9",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178619511.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178619511.kml"
+    "photos": "https://photos.app.goo.gl/z1XQvrTBS9eSfGrt9"
   },
   "companions": [
     "carlos-izquierdo",
@@ -113,38 +103,6 @@
     "luis-mora",
     "jules-galende",
     "miquel"
-  ],
-  "points": [
-    {
-      "type": "hazard",
-      "name": "Puente de hierro",
-      "grade": null,
-      "lat": 32.03711,
-      "lon": -6.1338,
-      "pk": 0,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Ahansal",
-      "grade": null,
-      "lat": 32.00023,
-      "lon": -6.1563,
-      "pk": 5.98,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "bridge",
-      "name": "Puente",
-      "grade": null,
-      "lat": 32.00238,
-      "lon": -6.16481,
-      "pk": 6.86,
-      "desc": null,
-      "src": "gpx"
-    }
   ],
   "countries": null,
   "track": {

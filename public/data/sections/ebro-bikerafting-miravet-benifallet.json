@@ -63,24 +63,10 @@
   },
   "flow": null,
   "profileRef": null,
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczOQS4smooMQz-qqJzyonxrKqFtdhPAGf0UpTEldoga8Hbw1jk4lA60EGihNAAxr7CMVERvW4M3LSP1GTGxQQMWAVHmzXe5EHbW5_lLXs_bh20c58emx",
-  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOQS4smooMQz-qqJzyonxrKqFtdhPAGf0UpTEldoga8Hbw1jk4lA60EGihNAAxr7CMVERvW4M3LSP1GTGxQQMWAVHmzXe5EHbW5_lLXs_bh20c58emx",
-  "gallery": [
-    "https://lh3.googleusercontent.com/pw/AP1GczOQS4smooMQz-qqJzyonxrKqFtdhPAGf0UpTEldoga8Hbw1jk4lA60EGihNAAxr7CMVERvW4M3LSP1GTGxQQMWAVHmzXe5EHbW5_lLXs_bh20c58emx",
-    "https://lh3.googleusercontent.com/pw/AP1GczML-4weuk6Je0OQ0oeB99yxdjeBz5GtiEmmq64NhZjPJfDSzkHY23NYDlJYK3edrt-UUO2rVMKwU7lVtuBLMSuoqNPM4fxz5JISKKZsmqF6Vjjg3N_6",
-    "https://lh3.googleusercontent.com/pw/AP1GczNdb3SpOgUa6uS0jB4kEVcGkdj7VfqoYo6Ygg9KO02YLrqRNzbqXSsJ8BsTkzDhX1Y-Nbx2bOds_xu-8CZam90Os-NZLlxOik-yP0T2ZOqqtZPP16sM",
-    "https://lh3.googleusercontent.com/pw/AP1GczPPMN7omafKwJTSoqgEV1Q8u-oNhCt0-XxrKbXEk6NKfvXGnP-8GthgwbDPiFuwcvgEWwITKKNe3cTjyOh8g-EKDc1sVhKbaplStvxcaqnyGk6AcHtE",
-    "https://lh3.googleusercontent.com/pw/AP1GczP5Qkrmkrw4aTOK_b-bHgYS89iZ_Mb-0EUWzC0g4hfiHgXSNfpechmQxvpC8pvgxUDciudsT2WYQDjjBAI09Q-pP-A35FDzXCF8oj2boZKORVNRnKgd",
-    "https://lh3.googleusercontent.com/pw/AP1GczPaG-yjrVMAuDPlvI42_P5Cyn2OLgPGXHQA4CDW7rsOFCzgNE8YUUZhtHzWelM5xW-VoP-jGdx8IKmIsOCAuVCQGmRgbtnAz-iF1fdkFRYXhkfHV2RA",
-    "https://lh3.googleusercontent.com/pw/AP1GczObz06iiH25ZnnrcS2fET-ZmtuNIW6F8XOdB4Atit2smnsUXqsTBYmNJ0blkwtpxasyXTy_Sy1E1CY9XAJXpZCUFj9K1BL9395GzYWWoxhFTyZpA9SR",
-    "https://lh3.googleusercontent.com/pw/AP1GczOoCCMKYSihLbcN9qtD1Gyv-YOW9kQaBq9KTKA0f46WZP1Gu_ya-xR-DYajI5gFLMlX7WbsDQt8cSBEbQ9-dItMo_Kn6k0KVQrhB6q7DoP5G-aB7EGf",
-    "https://lh3.googleusercontent.com/pw/AP1GczPOHKUkbqEusecbWcMu2jRuIQfGx3ICRmjRzrdGias6dii25juixIpYBUzU2GG0qRppOYIkP03HOP3ZZZcmtJUbAXDdYnvYHf7cg3Lze6xWc0QWW9Bs",
-    "https://lh3.googleusercontent.com/pw/AP1GczOkJLEEa7iGu2CAIoNB1hKvEL_b8NW1lMi-KY9nLDtQiHz-QpDo8nMNXTsQoib8UKumYRqRiYlrgFB6uaZ3STwTc2cPEjTU0LUwVuHDWiiHhyW1irpc"
-  ],
-  "albums": [
-    "https://photos.app.goo.gl/wyJvJXY327DbSB6X9",
-    "https://photos.app.goo.gl/tVfp56drnsgiZyek9"
-  ],
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
@@ -89,87 +75,13 @@
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/bikerafting-benifallet-pas-de-barrufemes-miravet-benifallet-180615931",
     "photos": "https://photos.app.goo.gl/wyJvJXY327DbSB6X9",
     "photos2": "https://photos.app.goo.gl/tVfp56drnsgiZyek9",
-    "riverApp": "https://www.riverapp.net/en/river/5c5437925782af3c9c9aa8da",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180615931.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180615931.kml"
+    "riverApp": "https://www.riverapp.net/en/river/5c5437925782af3c9c9aa8da"
   },
   "companions": [
     "kim-saemen",
     "juanjo"
   ],
   "companionsOthers": 1,
-  "points": [
-    {
-      "type": "info",
-      "name": "Fi del camí de barrufemes. Inici de pista",
-      "grade": null,
-      "lat": 41.00804,
-      "lon": 0.56591,
-      "pk": 7.29,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Castell de Miravet",
-      "grade": null,
-      "lat": 41.03568,
-      "lon": 0.59395,
-      "pk": 12.35,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Escales de pujada a MIravet",
-      "grade": null,
-      "lat": 41.03501,
-      "lon": 0.59527,
-      "pk": 12.43,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Església Vella",
-      "grade": null,
-      "lat": 41.03564,
-      "lon": 0.59604,
-      "pk": 12.52,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Mirador",
-      "grade": null,
-      "lat": 41.03584,
-      "lon": 0.59641,
-      "pk": 12.57,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Bars",
-      "grade": null,
-      "lat": 41.037,
-      "lon": 0.59763,
-      "pk": 12.84,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Embarcador de Miravet",
-      "grade": null,
-      "lat": 41.03671,
-      "lon": 0.59932,
-      "pk": 13.13,
-      "desc": null,
-      "src": "gpx"
-    }
-  ],
   "countries": [
     "España",
     "Catalunya"

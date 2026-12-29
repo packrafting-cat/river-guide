@@ -61,12 +61,10 @@
     ]
   },
   "profileRef": null,
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczOaofwePAEyG9_OzsUbjuCmwFVd_JkyGrrpJhElSaUzjxSWEA7pA8Y5Pax101Nznx54mJdPr4EIwviYX615HL_3a99dgy2aSOhrGfjpdJY1CNhzCpgS",
-  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOaofwePAEyG9_OzsUbjuCmwFVd_JkyGrrpJhElSaUzjxSWEA7pA8Y5Pax101Nznx54mJdPr4EIwviYX615HL_3a99dgy2aSOhrGfjpdJY1CNhzCpgS",
-  "gallery": [
-    "https://lh3.googleusercontent.com/pw/AP1GczOaofwePAEyG9_OzsUbjuCmwFVd_JkyGrrpJhElSaUzjxSWEA7pA8Y5Pax101Nznx54mJdPr4EIwviYX615HL_3a99dgy2aSOhrGfjpdJY1CNhzCpgS"
-  ],
-  "albums": [],
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,

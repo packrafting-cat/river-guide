@@ -95,43 +95,9 @@
     "wikiloc": "https://loc.wiki/t/238635296?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1_AD_HDySA789ZzfRGqCUR8nX7cFT4Sc",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Voxnan",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/238635296.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/238635296.kml",
     "trailCode": "https://thetrailcode.com/rios/voxnan/siksjon-a-rullbo"
   },
   "companions": [],
-  "points": [
-    {
-      "type": "bridge",
-      "name": "Puente",
-      "grade": null,
-      "lat": 61.90671,
-      "lon": 14.66571,
-      "pk": 3.13,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "bridge",
-      "name": "Puente",
-      "grade": null,
-      "lat": 61.88292,
-      "lon": 14.69962,
-      "pk": 6.96,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "bridge",
-      "name": "Puente",
-      "grade": null,
-      "lat": 61.79051,
-      "lon": 14.83024,
-      "pk": 20.26,
-      "desc": null,
-      "src": "gpx"
-    }
-  ],
   "countries": null,
   "track": {
     "km": 20.53,

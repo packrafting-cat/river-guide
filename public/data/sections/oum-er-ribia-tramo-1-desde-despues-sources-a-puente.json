@@ -56,15 +56,10 @@
   },
   "flow": null,
   "profileRef": null,
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczNACECoQyVgCHWqXJa8sRVh0KG8TiatoYEkkOyuNcNs0pSPgGYD-GWC5ZHSJ2Wawiey_QUvrP0fexJXsPi8lc6bWA5GN3wdUTYGEefrag-kre2K1iJj",
-  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNACECoQyVgCHWqXJa8sRVh0KG8TiatoYEkkOyuNcNs0pSPgGYD-GWC5ZHSJ2Wawiey_QUvrP0fexJXsPi8lc6bWA5GN3wdUTYGEefrag-kre2K1iJj",
-  "gallery": [
-    "https://lh3.googleusercontent.com/pw/AP1GczNACECoQyVgCHWqXJa8sRVh0KG8TiatoYEkkOyuNcNs0pSPgGYD-GWC5ZHSJ2Wawiey_QUvrP0fexJXsPi8lc6bWA5GN3wdUTYGEefrag-kre2K1iJj",
-    "https://lh3.googleusercontent.com/pw/AP1GczOlefhu3jWBJ9DSsPEVdYP5z_TTccXSZQ8UlIqN112I_s2BKAZumiv90zhlDCaw2BRGeIQPCoWAZn45cRRH-shMJw5skOHPW2q-t4dOl0Q_pdx-ZvTn"
-  ],
-  "albums": [
-    "https://photos.app.goo.gl/4p8hHNciMMUy9Qrv7"
-  ],
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
   "imageCaption": null,
   "imageAlt": null,
   "videos": [
@@ -78,9 +73,7 @@
     "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-tramo-1-sources-oum-er-ribia-des-de-tramo-clase-iv-v-sources-confluencia-rio-a-puente-178652668",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/oued-oum-erbia",
     "video": "https://youtu.be/cuR4DhWFEYk?si=5vxGt10t44Ttpsej",
-    "photos": "https://photos.app.goo.gl/4p8hHNciMMUy9Qrv7",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178652668.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178652668.kml"
+    "photos": "https://photos.app.goo.gl/4p8hHNciMMUy9Qrv7"
   },
   "companions": [
     "carlos-izquierdo",
@@ -89,88 +82,6 @@
     "luis-mora",
     "jules-galende",
     "miquel"
-  ],
-  "points": [
-    {
-      "type": "rapid",
-      "name": "Ola",
-      "grade": null,
-      "lat": 33.05567,
-      "lon": -5.41805,
-      "pk": 0.02,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "rapid",
-      "name": "Rapidos fotogenicos des del parking",
-      "grade": null,
-      "lat": 33.05627,
-      "lon": -5.41893,
-      "pk": 0.16,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "rapid",
-      "name": "Pequeño salto",
-      "grade": null,
-      "lat": 33.05871,
-      "lon": -5.44077,
-      "pk": 2.57,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "portage",
-      "name": "Rapido con porteo dificil pero posible",
-      "grade": null,
-      "lat": 33.059,
-      "lon": -5.44163,
-      "pk": 2.66,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "hazard",
-      "name": "Linia izquierda rio evitar derecha sifon",
-      "grade": null,
-      "lat": 33.05909,
-      "lon": -5.44169,
-      "pk": 2.67,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "rapid",
-      "name": "linia 2 pequeños saltos por la izquierda",
-      "grade": null,
-      "lat": 33.05907,
-      "lon": -5.44168,
-      "pk": 2.67,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "putin",
-      "name": "Desembarque",
-      "grade": null,
-      "lat": 33.05885,
-      "lon": -5.44623,
-      "pk": 3.16,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "bridge",
-      "name": "Puente",
-      "grade": null,
-      "lat": 33.05904,
-      "lon": -5.44622,
-      "pk": 3.2,
-      "desc": null,
-      "src": "gpx"
-    }
   ],
   "countries": null,
   "track": {

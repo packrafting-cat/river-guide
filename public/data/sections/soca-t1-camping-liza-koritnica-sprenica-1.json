@@ -168,18 +168,10 @@
     ]
   },
   "profileRef": null,
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczN8l0KYf5ev7VA5Rrss8OEdJUKxfsDIBHLm18adOHhThOrB_EvSgh07sGQ6YpmtHzk0wTPyW2AeVJkkexuEavQGYG_AFWB6MueoDDQlycErBbU4hT1_",
-  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczN8l0KYf5ev7VA5Rrss8OEdJUKxfsDIBHLm18adOHhThOrB_EvSgh07sGQ6YpmtHzk0wTPyW2AeVJkkexuEavQGYG_AFWB6MueoDDQlycErBbU4hT1_",
-  "gallery": [
-    "https://lh3.googleusercontent.com/pw/AP1GczN8l0KYf5ev7VA5Rrss8OEdJUKxfsDIBHLm18adOHhThOrB_EvSgh07sGQ6YpmtHzk0wTPyW2AeVJkkexuEavQGYG_AFWB6MueoDDQlycErBbU4hT1_",
-    "https://lh3.googleusercontent.com/pw/AP1GczNvHlCm_KWCdOkyijdtfHwBPo-_pyWplSnBnl0TFD8AUl37cnS9sZppS9ItV34gIcNNjuPXsUoNc-AbcWqp8rzKtfoVGXxGd_5qSNNkcWRrToOfQ9kg",
-    "https://lh3.googleusercontent.com/pw/AP1GczOvMsLgT7UHoWZpiZneSZimOeSkXH29n3FMaMTtufXd5eTfOZuKUDHi4iCVgkwN47hl_llq2-MKDK90aQdGWv7UXgb4jUJIRACek8AcvUgE86sJjwBK",
-    "https://lh3.googleusercontent.com/pw/AP1GczN9lppto9RaD7s6fkHwwUsI23qAwLq8RITplB9dN5Y51go8KcoVL0OsDh4dw79eyXarM5xHDRfeDfkOALw6ug6wRmeyoFIrmQ-Japh5uxPXC3xOG0AD"
-  ],
-  "albums": [
-    "https://photos.app.goo.gl/rWsLLdMn2yYNGPLQ6",
-    "https://photos.app.goo.gl/DdUhbpnaNwKqZa9S6"
-  ],
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
@@ -203,8 +195,6 @@
     "photos": "https://photos.app.goo.gl/rWsLLdMn2yYNGPLQ6",
     "photos2": "https://photos.app.goo.gl/DdUhbpnaNwKqZa9S6",
     "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251d3a",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179977599.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179977599.kml",
     "wwGuide": "https://whitewater.guide/regions/337d7f20-4242-11e8-aa0e-8bb7a6569b57/sections/6c8fc280-3bcf-11f0-a396-3f7a89ef536d",
     "trailCode": "https://thetrailcode.com/rios/soca/sotocje-vodenca-al-puente-de-cezsoca"
   },
@@ -222,26 +212,6 @@
   },
   "points": [
     {
-      "type": "camp",
-      "name": "Camping",
-      "grade": null,
-      "lat": 46.3326,
-      "lon": 13.57249,
-      "pk": 0,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "bridge",
-      "name": "Supension Bridge",
-      "grade": null,
-      "lat": 46.33188,
-      "lon": 13.57608,
-      "pk": 0.27,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
       "type": "putin",
       "name": null,
       "grade": null,
@@ -250,86 +220,6 @@
       "pk": 0.47,
       "desc": null,
       "src": "auto"
-    },
-    {
-      "type": "info",
-      "name": "bonitas paredes en la izquierda",
-      "grade": null,
-      "lat": 46.32785,
-      "lon": 13.57388,
-      "pk": 0.87,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "rapid",
-      "name": "Picnic y cascada",
-      "grade": null,
-      "lat": 46.3215,
-      "lon": 13.56244,
-      "pk": 2.28,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Paredes",
-      "grade": null,
-      "lat": 46.32405,
-      "lon": 13.56116,
-      "pk": 2.56,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "camp",
-      "name": "Camping Prijon",
-      "grade": null,
-      "lat": 46.324,
-      "lon": 13.554,
-      "pk": 3.11,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Prijon Sports center",
-      "grade": null,
-      "lat": 46.32387,
-      "lon": 13.55299,
-      "pk": 3.19,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Duchas y lavabos",
-      "grade": null,
-      "lat": 46.31536,
-      "lon": 13.49464,
-      "pk": 8.47,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Parking",
-      "grade": null,
-      "lat": 46.31567,
-      "lon": 13.49438,
-      "pk": 8.47,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "bridge",
-      "name": "Puente Slap Boka",
-      "grade": null,
-      "lat": 46.31507,
-      "lon": 13.49451,
-      "pk": 8.49,
-      "desc": null,
-      "src": "gpx"
     }
   ],
   "countries": null,

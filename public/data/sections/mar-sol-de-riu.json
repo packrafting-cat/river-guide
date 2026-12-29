@@ -60,14 +60,10 @@
   },
   "flow": null,
   "profileRef": null,
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczNmeIVoOo626elyf3fa_pPpQDyfgQVnueDqFiL-qWikRRstUEtgP4H15kSTV36OmR6dzm-HGBJ4WWyQ8assNNXEd6K6gtalcOkRcgrtUHNyU4vCZo8r",
-  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNmeIVoOo626elyf3fa_pPpQDyfgQVnueDqFiL-qWikRRstUEtgP4H15kSTV36OmR6dzm-HGBJ4WWyQ8assNNXEd6K6gtalcOkRcgrtUHNyU4vCZo8r",
-  "gallery": [
-    "https://lh3.googleusercontent.com/pw/AP1GczNmeIVoOo626elyf3fa_pPpQDyfgQVnueDqFiL-qWikRRstUEtgP4H15kSTV36OmR6dzm-HGBJ4WWyQ8assNNXEd6K6gtalcOkRcgrtUHNyU4vCZo8r"
-  ],
-  "albums": [
-    "https://photos.app.goo.gl/3295g1LSVBCXDrxr7"
-  ],
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
@@ -75,20 +71,14 @@
     "blog": "https://blog.packrafting.cat/packraft-kayak-surf-a-sol-de-riu-desembocadura-del-riu-senia",
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-platja-del-riu-de-la-senia-des-de-alcanar-178009728",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc",
-    "photos": "https://photos.app.goo.gl/3295g1LSVBCXDrxr7",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178009728.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178009728.kml"
+    "photos": "https://photos.app.goo.gl/3295g1LSVBCXDrxr7"
   },
   "companions": [],
   "countries": [
     "España",
     "Catalunya"
   ],
-  "track": {
-    "km": 1.15,
-    "matched": true,
-    "source": "gpx"
-  },
+  "track": null,
   "page": "/rios/mar/sol-de-riu/",
   "engagement": null,
   "split": null,

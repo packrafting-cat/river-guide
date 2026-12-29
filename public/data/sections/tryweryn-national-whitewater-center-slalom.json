@@ -73,13 +73,8 @@
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMkuXSoGzZX39OTVIn0d1Nwwqv8JqjzciWux2doMs6tok2Up-PfUyAEbw1s6u4Re39Ki_DsLIVND64uHnQVM56-zhQUuw2pKz3R_HBOOSvxwpx78y8q-SNWnR1N3p_oCOAzE8JQHWsr-NZl0LVznYI=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMkuXSoGzZX39OTVIn0d1Nwwqv8JqjzciWux2doMs6tok2Up-PfUyAEbw1s6u4Re39Ki_DsLIVND64uHnQVM56-zhQUuw2pKz3R_HBOOSvxwpx78y8q-SNWnR1N3p_oCOAzE8JQHWsr-NZl0LVznYI=w2400-h2400-no-gm",
-  "gallery": [
-    "https://lh3.googleusercontent.com/pw/AP1GczOmlFlxC3Qgj4jMhj2Uc9l7KqIvVRkReRqgKnL-8HBq_kp-WcYNDbaqUVk6YE21paT0FvJnHMKeZjIMSARLcIepVBowLFpo-PYi1ANtyRBUpaMbj-KA",
-    "https://lh3.googleusercontent.com/pw/AP1GczO3QOWtewoMYKFAuUz5gSwb0GnF_Oaer1SeEKB1srVCJHDOb12kiKdBgQDeXBVEXNSywGvghbyuBs6Zxp7BOBuXf6QRj4RyH_GZy1fUrEAY4ABCUddg"
-  ],
-  "albums": [
-    "https://photos.app.goo.gl/xWUsR5y6cbQen9qA6"
-  ],
+  "gallery": null,
+  "albums": null,
   "imageCaption": null,
   "imageAlt": null,
   "videos": [
@@ -96,156 +91,22 @@
     "video": "https://youtu.be/tJ9VMzMB_oM?si=1wauB-W1hSNbv5sm",
     "photos": "https://photos.app.goo.gl/xWUsR5y6cbQen9qA6",
     "riverApp": "https://www.riverapp.net/en/river/54aaf0b0e4b01337250b2e59",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179965691.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179965691.kml",
     "trailCode": "https://thetrailcode.com/rios/tryweryn/la-presa-de-llyn-celyn-al-centro-de-aguas-bravas"
   },
   "companions": [
     "mark-owen"
   ],
-  "points": [
-    {
-      "type": "bridge",
-      "name": "Puente",
-      "grade": null,
-      "lat": 52.94436,
-      "lon": -3.66452,
-      "pk": 0.07,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "putin",
-      "name": "Puente inicio del camino que sigue el rio",
-      "grade": null,
-      "lat": 52.9445,
-      "lon": -3.6632,
-      "pk": 0.19,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "bridge",
-      "name": "Puente 1",
-      "grade": null,
-      "lat": 52.946,
-      "lon": -3.65668,
-      "pk": 0.73,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "bridge",
-      "name": "Isla accesible por puente con dos opciones de rio. Gradas",
-      "grade": null,
-      "lat": 52.94619,
-      "lon": -3.65631,
-      "pk": 0.77,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "bridge",
-      "name": "Puente 2",
-      "grade": null,
-      "lat": 52.94644,
-      "lon": -3.65618,
-      "pk": 0.81,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "PArking",
-      "grade": null,
-      "lat": 52.94694,
-      "lon": -3.65652,
-      "pk": 0.84,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "bridge",
-      "name": "Puente",
-      "grade": null,
-      "lat": 52.94699,
-      "lon": -3.65445,
-      "pk": 0.94,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "rapid",
-      "name": "Rapidos clase IV",
-      "grade": "IV",
-      "lat": 52.94723,
-      "lon": -3.6534,
-      "pk": 1.02,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Tienda de material kayak",
-      "grade": null,
-      "lat": 52.94725,
-      "lon": -3.65183,
-      "pk": 1.1,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Servicio de bus",
-      "grade": null,
-      "lat": 52.94719,
-      "lon": -3.65214,
-      "pk": 1.1,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "PArking",
-      "grade": null,
-      "lat": 52.94733,
-      "lon": -3.65149,
-      "pk": 1.11,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Cafeteria, lavabos, cambiadores y centro nacional",
-      "grade": null,
-      "lat": 52.94696,
-      "lon": -3.65184,
-      "pk": 1.13,
-      "desc": null,
-      "src": "gpx"
-    }
-  ],
   "countries": null,
-  "track": {
-    "km": 1.37,
-    "matched": true,
-    "source": "gpx"
-  },
+  "track": null,
   "page": "/rios/tryweryn/national-whitewater-center-slalom/",
   "engagement": null,
   "slalom": true,
   "split": null,
-  "profile": {
-    "km": 1.4,
-    "drop": 21,
-    "grad": 15.3,
-    "top": 26.8,
-    "src": "gpx"
-  },
+  "profile": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,
     "text": "0,5–1 h",
-    "basis": "pendiente media de 15,3 m/km y dificultad"
+    "basis": "distancia y dificultad"
   }
 }

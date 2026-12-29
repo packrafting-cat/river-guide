@@ -52,56 +52,19 @@
   },
   "flow": null,
   "profileRef": null,
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczOs7v_GMsbsH4mRGK2l1Zy3bjxybmZ2FBEuRmYIpYm8y7MbSKbUNf0pVIDUq3ly6E87sYqEDi3GJmnlIYlYkEZB4eThVOxs2VZgNxpJd-hnsk9AzQ9s",
-  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOs7v_GMsbsH4mRGK2l1Zy3bjxybmZ2FBEuRmYIpYm8y7MbSKbUNf0pVIDUq3ly6E87sYqEDi3GJmnlIYlYkEZB4eThVOxs2VZgNxpJd-hnsk9AzQ9s",
-  "gallery": [
-    "https://lh3.googleusercontent.com/pw/AP1GczOs7v_GMsbsH4mRGK2l1Zy3bjxybmZ2FBEuRmYIpYm8y7MbSKbUNf0pVIDUq3ly6E87sYqEDi3GJmnlIYlYkEZB4eThVOxs2VZgNxpJd-hnsk9AzQ9s",
-    "https://lh3.googleusercontent.com/pw/AP1GczN2N-OOu2X0sTahAVmggMEmJCJGKNHodffpKHwMrGOc8W_MCj66Qd_feScse6nI8gyb9fdZlAMaO3WN4kmLPmAgteWDR89GMMMN5KuiSVtumqS2JbZa",
-    "https://lh3.googleusercontent.com/pw/AP1GczMdEvh8cT_pieQ3q_hhL_otm81_dsb0avMCVwForDpfYgWJKLWceB6RdW61Md_I-Gu0r4Yr5Q5ZgrfaA5nFPbGxAC7LjqEWkw9-0bzroj0tDlQ8sWlU",
-    "https://lh3.googleusercontent.com/pw/AP1GczMXrXUkt7_DXUYTTJCQg6Nh8UQpMPWM3Jfczm8IzyKOnIPM_nK9UFORPZGmHS5Tldxzw2xhJ1rdm0LT3hwDqej_1yM7vPdj7l-fx9dPe9Zo8Dctd5pr",
-    "https://lh3.googleusercontent.com/pw/AP1GczOHrg9lEgz7JiwAuL3d7HZ4sT-yoo8SrhQK6ynSB6F-HKpKBMQVZU9EmXSQGdCBPoIvFIwVkTkfBc3e_zlfmavBW3DLm8jfp5FlKUcoGxZfUt1KC76z"
-  ],
-  "albums": [
-    "https://photos.app.goo.gl/R2rKSTWnZRAaG5UN8"
-  ],
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
   "links": {
-    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-tresticlans-nationa-park-sweden-ravmarken-180922694",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180922694.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180922694.kml"
+    "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-tresticlans-nationa-park-sweden-ravmarken-180922694"
   },
   "companions": [],
-  "points": [
-    {
-      "type": "bridge",
-      "name": "Precioso puente",
-      "grade": null,
-      "lat": 59.04605,
-      "lon": 11.77333,
-      "pk": 1.6,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "camp",
-      "name": "Refugio",
-      "grade": null,
-      "lat": 59.05206,
-      "lon": 11.73683,
-      "pk": 10.72,
-      "desc": null,
-      "src": "gpx"
-    }
-  ],
   "countries": null,
-  "track": {
-    "km": 14.61,
-    "matched": true,
-    "source": "gpx",
-    "loop": true
-  },
+  "track": null,
   "page": "/rios/lago/tresticklans-national-park/",
   "engagement": null,
   "split": null,

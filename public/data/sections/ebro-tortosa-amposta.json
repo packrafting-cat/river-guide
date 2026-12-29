@@ -10,8 +10,8 @@
   "putIn": "Moixonet Feixista",
   "takeOut": "Embarcadero d'Amposta",
   "start": [
-    40.80803,
-    0.51737
+    40.813965,
+    0.520352
   ],
   "end": [
     40.71245,
@@ -60,16 +60,10 @@
   },
   "flow": null,
   "profileRef": null,
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczM2cqHmsa7GU0kxObkxWY0hvTCtdW0E2gPKskwdB4KXked_9Hs1dE36R-JdiRueKl-PG99NpAp4ltBumwqKJLn0-hhCSmQRsFH1evd8EL_ha4deyxHR",
-  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczM2cqHmsa7GU0kxObkxWY0hvTCtdW0E2gPKskwdB4KXked_9Hs1dE36R-JdiRueKl-PG99NpAp4ltBumwqKJLn0-hhCSmQRsFH1evd8EL_ha4deyxHR",
-  "gallery": [
-    "https://lh3.googleusercontent.com/pw/AP1GczM2cqHmsa7GU0kxObkxWY0hvTCtdW0E2gPKskwdB4KXked_9Hs1dE36R-JdiRueKl-PG99NpAp4ltBumwqKJLn0-hhCSmQRsFH1evd8EL_ha4deyxHR",
-    "https://lh3.googleusercontent.com/pw/AP1GczO0exiwLqMkbhVJhcmPAZHheoH24okzJyEyTIT5_NDdScA324j0FLuU665ux8JyJ2u1nqM-1AtXpNX_oTXs2GP_ywBtmFOv6OcpsV5Dhlt9Hv64pm2H",
-    "https://lh3.googleusercontent.com/pw/AP1GczMQepvdM9xxozD9m8TdDrwZ18hux8RQBoUW7fyrPOVQZXlEXGUWhLYkXBKD1CXQpj98tTGFBFTF59M1x-OiyOQXz6oCfYvI2kJbMHURi0xyqAoC2zrl"
-  ],
-  "albums": [
-    "https://photos.app.goo.gl/4E8NQV3ZFBVbAGB38"
-  ],
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
@@ -78,38 +72,26 @@
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/tortosa-amposta-1113024",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc",
     "photos": "https://photos.app.goo.gl/4E8NQV3ZFBVbAGB38",
-    "riverApp": "https://www.riverapp.net/en/river/5c5437925782af3c9c9aa8da",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/1113024.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/1113024.kml"
+    "riverApp": "https://www.riverapp.net/en/river/5c5437925782af3c9c9aa8da"
   },
   "companions": [],
   "repeats": 3,
-  "auto": {
-    "start": "gpx"
-  },
   "countries": [
     "España",
     "Catalunya"
   ],
   "track": {
-    "km": 14.95,
-    "matched": true,
-    "source": "gpx"
+    "km": 15.33,
+    "matched": true
   },
   "page": "/rios/ebro/tortosa-amposta/",
   "engagement": null,
   "split": null,
-  "profile": {
-    "km": 14.9,
-    "drop": 8,
-    "grad": 0.5,
-    "top": 3.6,
-    "src": "gpx"
-  },
+  "profile": null,
   "durationEst": {
     "min": 3,
-    "max": 4.5,
-    "text": "3–4,5 h",
-    "basis": "pendiente media de 0,5 m/km y dificultad"
+    "max": 4,
+    "text": "3–4 h",
+    "basis": "distancia y dificultad"
   }
 }

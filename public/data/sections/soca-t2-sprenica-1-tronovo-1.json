@@ -173,16 +173,10 @@
     "top": 15,
     "src": "RiverApp"
   },
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczPAhzQ6l9EbXO4HZgkJxnk4ul2RjCN6K96-amwA93OssTwhPGK3WlXZr6BhD08BcuERoMC9qhho60PaF2a13sn5eb9Kaq3FzwPgyqTUfwpBNwvV7G3N",
-  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPAhzQ6l9EbXO4HZgkJxnk4ul2RjCN6K96-amwA93OssTwhPGK3WlXZr6BhD08BcuERoMC9qhho60PaF2a13sn5eb9Kaq3FzwPgyqTUfwpBNwvV7G3N",
-  "gallery": [
-    "https://lh3.googleusercontent.com/pw/AP1GczPAhzQ6l9EbXO4HZgkJxnk4ul2RjCN6K96-amwA93OssTwhPGK3WlXZr6BhD08BcuERoMC9qhho60PaF2a13sn5eb9Kaq3FzwPgyqTUfwpBNwvV7G3N",
-    "https://lh3.googleusercontent.com/pw/AP1GczOEGvRj_fkeK01exp7v5Rf_3shk0wNuTbPWZL8Q70M62v9DChMqDEbI06jsAluJJXKrRTeluK2IvcEwLXfYorxhuqNWf9uxA9XbIul2VfAHXKocoMxS",
-    "https://lh3.googleusercontent.com/pw/AP1GczMe-4651beh9HtapZEhMwtmO2pPM23RcNqD9lf6ImTSgHHs1UwhHLxx6ebNodnIM7lTUS7r0johbgrzwNQHTvO6GxwwTYnHThqj2CYHXTIdlHAMCBbO"
-  ],
-  "albums": [
-    "https://photos.app.goo.gl/oJFVDYW4WCfNQ3Hr8"
-  ],
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
@@ -212,9 +206,7 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/soca/parcours:1499",
     "photos2": "https://photos.app.goo.gl/oJFVDYW4WCfNQ3Hr8",
-    "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251d3a",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180206198.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180206198.kml"
+    "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251d3a"
   },
   "companions": [
     "carlos-izquierdo",
@@ -228,108 +220,6 @@
     "start": "gpx",
     "end": "gpx"
   },
-  "points": [
-    {
-      "type": "water",
-      "name": "Fuente",
-      "grade": null,
-      "lat": 46.29172,
-      "lon": 13.50958,
-      "pk": 1.08,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Camino de salida",
-      "grade": null,
-      "lat": 46.2921,
-      "lon": 13.50998,
-      "pk": 1.12,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "bridge",
-      "name": "puente",
-      "grade": null,
-      "lat": 46.2924,
-      "lon": 13.51102,
-      "pk": 1.2,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Parking sprenica 2",
-      "grade": null,
-      "lat": 46.28372,
-      "lon": 13.52274,
-      "pk": 2.49,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Camino con bastante desnivel",
-      "grade": null,
-      "lat": 46.28473,
-      "lon": 13.52122,
-      "pk": 2.49,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "rapid",
-      "name": "Entrada tamo clase III-III+(IV)",
-      "grade": "III-III+",
-      "lat": 46.28588,
-      "lon": 13.51983,
-      "pk": 2.54,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "rapid",
-      "name": "Primer rapido",
-      "grade": null,
-      "lat": 46.28657,
-      "lon": 13.52004,
-      "pk": 2.62,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "rapid",
-      "name": "Rapidos",
-      "grade": null,
-      "lat": 46.28571,
-      "lon": 13.53512,
-      "pk": 4.01,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "rapid",
-      "name": "rapidos",
-      "grade": null,
-      "lat": 46.28355,
-      "lon": 13.53904,
-      "pk": 4.41,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "bridge",
-      "name": "Puente",
-      "grade": null,
-      "lat": 46.28519,
-      "lon": 13.54906,
-      "pk": 5.34,
-      "desc": null,
-      "src": "gpx"
-    }
-  ],
   "countries": null,
   "track": {
     "km": 5.46,

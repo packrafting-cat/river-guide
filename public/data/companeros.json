@@ -11,7 +11,7 @@
     "first": "2003-08-18",
     "last": "2026-12-28",
     "rivers": 134,
-    "km": 5149,
+    "km": 5164,
     "countries": [
       "España",
       "Catalunya",
@@ -71,17 +71,18 @@
     "avatar": null,
     "socio": true,
     "role": "socio",
-    "descents": 67,
-    "days": 63,
+    "descents": 68,
+    "days": 64,
     "first": "2024-12-06",
     "last": "2026-12-28",
     "rivers": 34,
-    "km": 764,
+    "km": 781,
     "countries": [
       "Francia",
       "España",
       "Catalunya",
-      "Eslovenia"
+      "Eslovenia",
+      "Portugal"
     ]
   },
   {
@@ -130,17 +131,18 @@
     "avatar": null,
     "socio": true,
     "role": "socio",
-    "descents": 46,
-    "days": 34,
+    "descents": 47,
+    "days": 35,
     "first": "2023-06-21",
     "last": "2026-07-02",
     "rivers": 20,
-    "km": 531,
+    "km": 534,
     "countries": [
       "Eslovenia",
       "España",
       "Francia",
-      "Montenegro"
+      "Montenegro",
+      "Portugal"
     ]
   },
   {
@@ -229,6 +231,47 @@
     ]
   },
   {
+    "id": "fredy",
+    "name": "Fredy",
+    "avatar": null,
+    "role": "honor",
+    "about": "Nos abre las puertas de Govin Kayak (Galicia y Gredos) y de Rafting Ésera: el Galicia Packraft Tour, los descensos en Gredos y el Ésera.",
+    "descents": 34,
+    "days": 27,
+    "first": "2024-03-08",
+    "last": "2026-12-27",
+    "rivers": 19,
+    "km": 287,
+    "countries": [
+      "España",
+      "Italia",
+      "Francia",
+      "Portugal",
+      "Catalunya",
+      "India"
+    ]
+  },
+  {
+    "id": "ivan-casanovas",
+    "name": "Iván Casanovas",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 34,
+    "days": 22,
+    "first": "2023-09-02",
+    "last": "2026-09-27",
+    "rivers": 14,
+    "km": 414,
+    "countries": [
+      "España",
+      "Catalunya",
+      "Marruecos",
+      "Francia",
+      "Portugal"
+    ]
+  },
+  {
     "id": "borja-ramos",
     "name": "Borja Ramos",
     "avatar": null,
@@ -242,7 +285,7 @@
     "first": "2023-09-09",
     "last": "2026-07-02",
     "rivers": 19,
-    "km": 549,
+    "km": 565,
     "countries": [
       "España",
       "Marruecos",
@@ -254,45 +297,6 @@
       "Albania",
       "Grecia",
       "Brasil"
-    ]
-  },
-  {
-    "id": "fredy",
-    "name": "Fredy",
-    "avatar": null,
-    "role": "honor",
-    "about": "Nos abre las puertas de Govin Kayak (Galicia y Gredos) y de Rafting Ésera: el Galicia Packraft Tour, los descensos en Gredos y el Ésera.",
-    "descents": 33,
-    "days": 26,
-    "first": "2024-03-08",
-    "last": "2026-12-27",
-    "rivers": 19,
-    "km": 285,
-    "countries": [
-      "España",
-      "Italia",
-      "Francia",
-      "Catalunya",
-      "India"
-    ]
-  },
-  {
-    "id": "ivan-casanovas",
-    "name": "Iván Casanovas",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "descents": 33,
-    "days": 21,
-    "first": "2023-09-02",
-    "last": "2026-09-27",
-    "rivers": 14,
-    "km": 412,
-    "countries": [
-      "España",
-      "Catalunya",
-      "Marruecos",
-      "Francia"
     ]
   },
   {
@@ -338,16 +342,17 @@
     "avatar": null,
     "socio": true,
     "role": "socio",
-    "descents": 27,
-    "days": 25,
+    "descents": 28,
+    "days": 26,
     "first": "2025-10-08",
-    "last": "2026-04-09",
+    "last": "2026-04-10",
     "rivers": 6,
-    "km": 590,
+    "km": 592,
     "countries": [
       "Albania",
       "Estados Unidos",
-      "España"
+      "España",
+      "Portugal"
     ]
   },
   {

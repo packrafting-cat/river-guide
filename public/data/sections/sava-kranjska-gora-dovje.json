@@ -82,22 +82,10 @@
     ]
   },
   "profileRef": null,
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczO5d8YxEeUwGsFacGwg1HHl1oYgMmWL8-ib1o-42flVWhTpmSav4vLhD5563GuA2FcAKGKFKWZk4_7CUTWguvBdEKmQ9YNRGNoQqIKVFY1fnI6eqBip",
-  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczO5d8YxEeUwGsFacGwg1HHl1oYgMmWL8-ib1o-42flVWhTpmSav4vLhD5563GuA2FcAKGKFKWZk4_7CUTWguvBdEKmQ9YNRGNoQqIKVFY1fnI6eqBip",
-  "gallery": [
-    "https://lh3.googleusercontent.com/pw/AP1GczO5d8YxEeUwGsFacGwg1HHl1oYgMmWL8-ib1o-42flVWhTpmSav4vLhD5563GuA2FcAKGKFKWZk4_7CUTWguvBdEKmQ9YNRGNoQqIKVFY1fnI6eqBip",
-    "https://lh3.googleusercontent.com/pw/AP1GczMuhy4mNRcsLnfsQSdusVd2_4Er0O26u7I2WiRmr96Q-RbXMbaiAi-TDwa9JIU3xudD2VUR0_eXW2LHdq2Kj0Ce0ga2Nbz4rRkSdK1hdG0eyOpuDUPI",
-    "https://lh3.googleusercontent.com/pw/AP1GczPQHpqpQ_XrtUIJ5wQpjiIMsusc7z62yud91ZaOP65gY1fp9T4UQ6k-R08e9Vx0e28V4bwccBTxV_csmw0EUGmFCFBaLooYm_0sW-t8FbecoAG_tTW8",
-    "https://lh3.googleusercontent.com/pw/AP1GczMYMZZsGYAHZdphjqp5hnK3-cus6enQdLdpE_x3DJEqQ7Tl2st5rxaO_5Kpf5Rt7CL-YmbWS5aXfrdw_x12nYzff4NNXNtIAXH9uDibkbXAe2BRQKXY",
-    "https://lh3.googleusercontent.com/pw/AP1GczNxC2yg-ef89jMft9Wx_OokVxnLYuV6tyZgXQTimvYDqbsvN1iBvDiznhOsWRg6HLHmDsoWlVxM9x3XP8BXAedSQhBuUBLfDC5bD5H7EhTd7H5tp4fN",
-    "https://lh3.googleusercontent.com/pw/AP1GczPLuJWosxFLpYWeXNjn4R2KqhKFzuKWymKo-m9QiuUPdsfXyQxL-G_Te84tbE_dzwZhqg3Sym-8hNJx_kBLoiRcY4OEnMYGKV6rY1SfB9u_eiFJQRS2",
-    "https://lh3.googleusercontent.com/pw/AP1GczNuRZfEgOJJ3h3YIHvLOn4MEkunQuxKx_f6AFx6cDPZjm4ECiJ3NRphUx2x_r-K3-I_Br4at6EjiyfCfkkxM_DQqM0buZiE54iy98Otf3pnmBDxe4JK",
-    "https://lh3.googleusercontent.com/pw/AP1GczPBZ0cuB_bJ6Gdr7Gg4aBWWJHE2z7C4Nb4Q9rQ0Bh6zfy7nyzgeF5Pj6keo0C1N4VSL3TGm6_ngZf1f_jTSiFuP3lZVu6vRmIUPC8UsMq4tD84zghzj"
-  ],
-  "albums": [
-    "https://photos.app.goo.gl/aUibvKqmzKwMwQ5T8",
-    "https://photos.app.goo.gl/SbY74EfoQCcrHFwF8"
-  ],
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
@@ -107,9 +95,7 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=19enw0dutT5VGwi5cC3wvi-H9LQxtco8",
     "photos": "https://photos.app.goo.gl/aUibvKqmzKwMwQ5T8",
     "photos2": "https://photos.app.goo.gl/SbY74EfoQCcrHFwF8",
-    "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251cee",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179307734.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179307734.kml"
+    "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251cee"
   },
   "companions": [
     "curro",
@@ -118,48 +104,6 @@
   "auto": {
     "end": "gpx"
   },
-  "points": [
-    {
-      "type": "info",
-      "name": "Picnic area",
-      "grade": null,
-      "lat": 46.47949,
-      "lon": 13.86967,
-      "pk": 5,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Via verde",
-      "grade": null,
-      "lat": 46.47874,
-      "lon": 13.87157,
-      "pk": 5.17,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "putin",
-      "name": "Desembarque",
-      "grade": null,
-      "lat": 46.46065,
-      "lon": 13.96361,
-      "pk": 13.21,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "camp",
-      "name": "Camping",
-      "grade": null,
-      "lat": 46.46474,
-      "lon": 13.95758,
-      "pk": 13.85,
-      "desc": null,
-      "src": "gpx"
-    }
-  ],
   "countries": null,
   "track": {
     "km": 21.36,

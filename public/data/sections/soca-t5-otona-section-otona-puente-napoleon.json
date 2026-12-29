@@ -163,16 +163,8 @@
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOm35A0g_tjUXIU-o4O4mX0eRU8H9SgjnS9V2ij8HnFExkkivSW7HWIPtFtUu5H9SUWtKzdotVMvT9tSn6SuBIUrHpbPGG7AQirmRu4w0SD7hRdTLsUJFEodvYnzHpwatqsYk09mZET97XyJ47gR6pcyg=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOm35A0g_tjUXIU-o4O4mX0eRU8H9SgjnS9V2ij8HnFExkkivSW7HWIPtFtUu5H9SUWtKzdotVMvT9tSn6SuBIUrHpbPGG7AQirmRu4w0SD7hRdTLsUJFEodvYnzHpwatqsYk09mZET97XyJ47gR6pcyg=w2400-h2400-no-gm",
-  "gallery": [
-    "https://lh3.googleusercontent.com/pw/AP1GczNA6GSFB80mCeGKkGkCwPJNS6Vwid6PaOem6ffHbcvCKFpHtvc6gbQdYu9SUDod1DtaSIlKasv8RsPBYk5o1Jm9zf6zU1fG7Lw_qPODBQIpIvT1r0Qv",
-    "https://lh3.googleusercontent.com/pw/AP1GczN8zHyBbEc_3888HJMj1ALxpppfxrIl6GJn9DZOIY3UVWTQ_6kLreIzbs77H5fr5TNk1477D0F7GZZ3GLdNFznybCXezf7xlV82NQtmRnv8T6xTUU0g",
-    "https://lh3.googleusercontent.com/pw/AP1GczP-b1z4SvsMbsD84egu1NdQuTDWCrtKavOkB2p-9PM98h3pcmTBUMccOHIoerFNKobemEIESNFD3UzAGNh4sI7xF7dMP-tOBuaRJ5tnmmFXy0eQHiQm",
-    "https://lh3.googleusercontent.com/pw/AP1GczPqbIGucJDAzZ5GpGeLregJvP32pE6EL30759xMYY1kUwOgQqgYnw5X2h2GiVzKdlNpMTHYCm9UeKIx0r2QrtNBt43LYmbDHHueuCNjwqbD7kKPitgo",
-    "https://lh3.googleusercontent.com/pw/AP1GczP62MmB6N0aYehT8HrGA-LOqHVZzrK_fWMHlZuo1k5EtlfsDFPW9hxigdilLpKyYrY1zajFU3EY9OiXWxQTcGS6rDUuqAWFhwcYgUtMJ-9e3Y4tL6to"
-  ],
-  "albums": [
-    "https://photos.app.goo.gl/riM6sb1NL9SznRQv7"
-  ],
+  "gallery": null,
+  "albums": null,
   "imageCaption": "El grupo en el puente de Napoleón",
   "imageAlt": "El grupo en el puente de Napoleón",
   "videos": [
@@ -207,9 +199,7 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca",
     "video": "https://youtu.be/FTK6jDWQmJ8?si=2WOxGMP7gL06nAQT",
     "photos": "https://photos.app.goo.gl/riM6sb1NL9SznRQv7",
-    "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251d3a",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180216257.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180216257.kml"
+    "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251d3a"
   },
   "companions": [
     "carlos-izquierdo",
@@ -222,56 +212,6 @@
     "start": "gpx"
   },
   "points": [
-    {
-      "type": "rapid",
-      "name": "Rapido entrada muy fotogenico",
-      "grade": null,
-      "lat": 46.27326,
-      "lon": 13.57385,
-      "pk": 0.07,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Bloques de caos",
-      "grade": null,
-      "lat": 46.27232,
-      "lon": 13.57352,
-      "pk": 0.19,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "rapid",
-      "name": "Rapidos",
-      "grade": null,
-      "lat": 46.26737,
-      "lon": 13.57719,
-      "pk": 0.89,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "bridge",
-      "name": "Puente",
-      "grade": null,
-      "lat": 46.25628,
-      "lon": 13.58716,
-      "pk": 2.42,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "takeout",
-      "name": "Gorga final",
-      "grade": null,
-      "lat": 46.24907,
-      "lon": 13.58621,
-      "pk": 3.31,
-      "desc": null,
-      "src": "gpx"
-    },
     {
       "type": "takeout",
       "name": "Puente de Napoleon",

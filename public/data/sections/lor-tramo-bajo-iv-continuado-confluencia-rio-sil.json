@@ -138,13 +138,8 @@
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMXAlLMtqr2i1sVcYGKfXMCCJmOBsVYTCL6R9FcMamZFeJqtJHy4oYPoPNj6lcoNfCqA8AFYorP9tieeT2mS23A0wwJSFMZoMP2HewjqOZMCbqbt0eyJS1hzQ6cr_YNNt1AOMQ25zfPjJEnJ2Q8BzXZlQ=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMXAlLMtqr2i1sVcYGKfXMCCJmOBsVYTCL6R9FcMamZFeJqtJHy4oYPoPNj6lcoNfCqA8AFYorP9tieeT2mS23A0wwJSFMZoMP2HewjqOZMCbqbt0eyJS1hzQ6cr_YNNt1AOMQ25zfPjJEnJ2Q8BzXZlQ=w2400-h2400-no-gm",
-  "gallery": [
-    "https://lh3.googleusercontent.com/pw/AP1GczNW_cVsjy7hP_pXAytTeOp73HKM4djrXQRC_cpXcqo8yyYza0vGJev3cqxbUCqc1fA3G4Haw47ME25EilXZKsklb7zOEDj0kTLT5kQfcp42kPO1_WqM",
-    "https://lh3.googleusercontent.com/pw/AP1GczMDoOUqN2VXnhbgww3SzTU2-kKSAt-Nq-NP4eO3iBl287aMTvR2fhPkSXwhCmWnO4tptwD7jaIWxpxp5Xi3ZT4k9zvV-OXYgAwLjV0N39xHXjfyyqPr"
-  ],
-  "albums": [
-    "https://photos.app.goo.gl/xCHRciNKiG1i1nMY8"
-  ],
+  "gallery": null,
+  "albums": null,
   "imageCaption": null,
   "imageAlt": null,
   "videos": [
@@ -166,8 +161,6 @@
     "video": "https://youtube.com/playlist?list=PLuexzl_SbqeSVFl337-oFfqL6qDnnORpc&si=DgIe5bInD-SPk0dp",
     "photos": "https://photos.app.goo.gl/xCHRciNKiG1i1nMY8",
     "riverApp": "https://www.riverapp.net/en/river/6b0de2bea1e241bce1d7fe40",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/164059426.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/164059426.kml",
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/60a7119c-018e-11f0-82ab-4fd0e9baeddb",
     "trailCode": "https://thetrailcode.com/rios/lor/la-pension-pacita-al-embarcadero-de-augasmestas"
   },

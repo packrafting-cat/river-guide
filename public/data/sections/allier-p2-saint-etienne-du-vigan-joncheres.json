@@ -150,33 +150,9 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/allier/parcours:1015",
     "riverApp": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648067.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648067.kml",
     "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d5929956-2925-11e9-b3c9-df331ea9e455",
     "trailCode": "https://thetrailcode.com/rios/allier/st-etienne-du-vigan-a-pont-de-joncheres"
   },
-  "points": [
-    {
-      "type": "rapid",
-      "name": "ALL-WP-027 Triple Chute",
-      "grade": null,
-      "lat": 44.77755,
-      "lon": 3.80327,
-      "pk": 3.3,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "bridge",
-      "name": "ALL-WP-048 Pont de Jonchères – referencia CNL",
-      "grade": null,
-      "lat": 44.79317,
-      "lon": 3.78806,
-      "pk": 5.61,
-      "desc": null,
-      "src": "gpx"
-    }
-  ],
   "countries": null,
   "track": {
     "km": 5.64,

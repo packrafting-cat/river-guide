@@ -156,20 +156,8 @@
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOJFMdiLX1sW2FSzgEvXdgV9g-MvS9y5bTVwANTO01-WR218Aya33UPY2rEW5Epl9M5bt3Of90a2JtB0mb4k0N6prX7EavQkqGhPeJCMNPl2JYxtqgDGcdnqGbookzVVow5kfA0J9ZNlWwPG7ApqOLt1w=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOJFMdiLX1sW2FSzgEvXdgV9g-MvS9y5bTVwANTO01-WR218Aya33UPY2rEW5Epl9M5bt3Of90a2JtB0mb4k0N6prX7EavQkqGhPeJCMNPl2JYxtqgDGcdnqGbookzVVow5kfA0J9ZNlWwPG7ApqOLt1w=w2400-h2400-no-gm",
-  "gallery": [
-    "https://lh3.googleusercontent.com/pw/AP1GczNCNj38VZjL96BDFws-E9-aaRAZ4QYfhqRVWbJJe3FwyDscefEKipdmlwDb42l4uog4VnNUScvhQI_akEwNsV0Ccch59L8ADrYeC8F96cKhWTfjnp-A",
-    "https://lh3.googleusercontent.com/pw/AP1GczN1G8Gyb-PdCM60PH0l8C9KUX-4H6XHfxQd-dbcE1vJAwAc-6a6nOmDQRPEj0wfTFspM2smaXNxJ1-GFSCT7Q89XPSlkGeG_H2pWXj9tV70boAHSB4-",
-    "https://lh3.googleusercontent.com/pw/AP1GczNSGK7yfXz6NacnUhl7U8ZveWbsO0rnCygy4ocyKXmJeYaOf6injvikpInWsvz0nfUauwRwnxipIiu63kXikJUTeUvWxU7edJ7R5Z3rG5q439w677yb",
-    "https://lh3.googleusercontent.com/pw/AP1GczPa0hYpSe8dHvHdOTmv-5fzRWfsB_qZYMam6Kz11Jo_JCB_KpUq9lK8Ab6BuzzWho8QakJbBe48RvYHK6XOu6oO8uNVeXfJ0DaS5AeuaOdf46jhEnss",
-    "https://lh3.googleusercontent.com/pw/AP1GczN8l8_p-sBjaAIvAy2WJPxye4rlzySkLDff8EhdLU1gQL_bXRNO9GYUfSm9IQeZQkqdPpJDj-eAdpoGbZfzSxxmRvUZIKi29fAWbjx9tzkiKWfbq8bq",
-    "https://lh3.googleusercontent.com/pw/AP1GczPnigNbeiC1V8o9mt1zrzaSrybYHmwEUUwYNxlSefJacGQpi_wJkhcm7aDKu9pqRN1-RnA-V0C9zjpWDXpG692crIuP8Pa_YyXgkLMNp7tmL7y-Lf4x",
-    "https://lh3.googleusercontent.com/pw/AP1GczPKehf2yKzZUhfXyTYywqYZbx-sAaPWYIvFguDLTmFUQszouI84vYaKix2ZIwk9bC8ln0d86BuuxtqnQOWe78ghwObedKW6hDnDmBUYtO9mAwoMpb5a",
-    "https://lh3.googleusercontent.com/pw/AP1GczN3uVjeFEckBubJflVWKwtNrNFI40pZBe0Ln2zieNHwfdgp1k-AWJ86MQgtYeL41LmUlitEyRtIqPiPetg6DlIduMlAyYtg-u92ma0H5Yan6VXIzw-2",
-    "https://lh3.googleusercontent.com/pw/AP1GczOf0PjEeZ2RYfsTaFWrrWU-OLAg_Jp489mz-MXbeluwSeU10fM2WCMpkyuANUZhBJif9BsRvSkqesxzON0Nzn3NAnD7TjqDtWs2ezqZltn_kdh7mvTK"
-  ],
-  "albums": [
-    "https://photos.app.goo.gl/46tGwovzaHuLwPzM6"
-  ],
+  "gallery": null,
+  "albums": null,
   "imageCaption": null,
   "imageAlt": null,
   "videos": [
@@ -196,44 +184,10 @@
     "video": "https://youtu.be/IXMPYAtWu3A?si=6G7mgPQ-ucBHhpgX",
     "photos": "https://photos.app.goo.gl/46tGwovzaHuLwPzM6",
     "riverApp": "https://www.riverapp.net/en/river/52a0c9c9e4b03f58295e6f4c",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/263297856.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/263297856.kml",
     "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/89f704d6-929f-11ed-832a-97603b889934"
   },
   "companions": [
     "vanessa-boldu"
-  ],
-  "points": [
-    {
-      "type": "rapid",
-      "name": "Rápido estrecho y técnica",
-      "grade": null,
-      "lat": 43.43765,
-      "lon": 3.0873,
-      "pk": 0.25,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Agujero",
-      "grade": null,
-      "lat": 43.43754,
-      "lon": 3.08755,
-      "pk": 0.28,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "rapid",
-      "name": "Rápido largo clase III",
-      "grade": "III",
-      "lat": 43.43711,
-      "lon": 3.08893,
-      "pk": 0.4,
-      "desc": null,
-      "src": "gpx"
-    }
   ],
   "countries": null,
   "track": {

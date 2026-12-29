@@ -107,15 +107,10 @@
     ]
   },
   "profileRef": null,
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczMtYkvo69gTPUjoYj9iSbmmx0HS05b_5YAjAyGaKBEI6FIv1DlUdcNS9r2lyHNcu0u7FxcEkJQap2MoSuX3BSgDhBY2MBNlj1D9Ph2m2lONiOIA6Ipx",
-  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMtYkvo69gTPUjoYj9iSbmmx0HS05b_5YAjAyGaKBEI6FIv1DlUdcNS9r2lyHNcu0u7FxcEkJQap2MoSuX3BSgDhBY2MBNlj1D9Ph2m2lONiOIA6Ipx",
-  "gallery": [
-    "https://lh3.googleusercontent.com/pw/AP1GczMtYkvo69gTPUjoYj9iSbmmx0HS05b_5YAjAyGaKBEI6FIv1DlUdcNS9r2lyHNcu0u7FxcEkJQap2MoSuX3BSgDhBY2MBNlj1D9Ph2m2lONiOIA6Ipx"
-  ],
-  "albums": [
-    "https://photos.app.goo.gl/zNawvcCzCXSzv2G79",
-    "https://photos.app.goo.gl/gp7nFSjFrHMXudCN8"
-  ],
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
@@ -142,17 +137,18 @@
   "track": {
     "km": 1,
     "matched": true,
-    "source": "gpx"
+    "source": "gpx",
+    "loop": true
   },
   "page": "/rios/ter/parc-aigues-braves-la-pilastra-slalom-saltter/",
   "engagement": null,
   "slalom": true,
   "split": null,
   "profile": {
-    "km": 1,
-    "drop": 18,
-    "grad": 17.6,
-    "top": 41.6,
+    "km": 0.6,
+    "drop": 20,
+    "grad": 35.6,
+    "top": 50.7,
     "src": "gpx"
   },
   "durationEst": {

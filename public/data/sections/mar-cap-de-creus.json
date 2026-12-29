@@ -60,21 +60,10 @@
   },
   "flow": null,
   "profileRef": null,
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczO-YdTfuDXt1BF_tP20Kivq216VQ2p-SyGdThjrUVZHt-lTs5p1M8Y07qYo8U_XYmWBVRUXOhAVp7fmd5SXj2OiciJrBReYFgh6rFPTFtj-qTlV0rcO",
-  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczO-YdTfuDXt1BF_tP20Kivq216VQ2p-SyGdThjrUVZHt-lTs5p1M8Y07qYo8U_XYmWBVRUXOhAVp7fmd5SXj2OiciJrBReYFgh6rFPTFtj-qTlV0rcO",
-  "gallery": [
-    "https://lh3.googleusercontent.com/pw/AP1GczO-YdTfuDXt1BF_tP20Kivq216VQ2p-SyGdThjrUVZHt-lTs5p1M8Y07qYo8U_XYmWBVRUXOhAVp7fmd5SXj2OiciJrBReYFgh6rFPTFtj-qTlV0rcO",
-    "https://lh3.googleusercontent.com/pw/AP1GczNk-UPpNG-LzsPoMTueVXiIvM98MHdttDsEC74sLK0LEfiP7U8MHAE7EhO8mMKzGswe5V-wHodjpgNzAK6rGJZIqmLIFll-gq2SigUo4RFBZWZfrP8W",
-    "https://lh3.googleusercontent.com/pw/AP1GczO54woOXWxdmIUGMwKkOn24sQaGKCYsAVwUjQTtoULZ2hLHb0tcEsQO9u9wgwV5HmhrYXjyS5QCR1fdLuVXN0rs-tTkwHU7F4S-c8XmuYzNkEHdenY4",
-    "https://lh3.googleusercontent.com/pw/AP1GczM8IBGzU9WXEJ_jCJQjnLgkAmyvjrxmYFPiqKqm0u24aHDEgpyhqxV3gy1Mn2EjeKLjME4WdtRl0J2bX53MFovak9czlVrI-qhboVXz6WpUM5cIewfW",
-    "https://lh3.googleusercontent.com/pw/AP1GczPJ4IV9S0-nM7NNM3_LsAYPEVjx4ySX5EhMNetzifLDN00SLVOP6Oqjt_AxRw88TraR1e4W6JKidiVXgR1XCI-HgH4KHWfRwtY_L7lTo7uDcWzQIMaA",
-    "https://lh3.googleusercontent.com/pw/AP1GczPMGsabQFlO1vCSzjQLZz8TLx0GpOdmQebpc4Zzlks1Q138-yRRx00-tY1Au3xTPudq-eL9v5cPTLNWIKzIaY7J310T8VNHfgZmCRlC63BTy_HHE_Nh",
-    "https://lh3.googleusercontent.com/pw/AP1GczN5SygolnmsLdTGjByRUF2jAyfohJQ-xoUZntB5SRP6mNHsWYXj5eO3350ALd2KOgEw-opfeM8TSVNF_2nErG8IAIhaPcuwUNYq15zuy0k3Hg5KAMjK",
-    "https://lh3.googleusercontent.com/pw/AP1GczNJkUkM88jcTUvXpteZIlkJVL2sfb0jc4RmiJFJMfeCyCJPv9cHokyO1a8_D_84C3a7kRys0t_G1BhxDf9eAlbLqOY_6v0fthCYV0JVUtIFp26FaXVc"
-  ],
-  "albums": [
-    "https://photos.app.goo.gl/YoXSykaoC78wLLWR6"
-  ],
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
@@ -83,143 +72,14 @@
     "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/platja-de-sant-lluis-platja-guillola-i-cala-jugadora-des-de-platja-de-portlligat-182045995",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1WbAtnIBZ74lZOa0nscUY-R4qW_KIkhw",
     "photos": "https://photos.app.goo.gl/YoXSykaoC78wLLWR6",
-    "photos2": "https://github.com/acacha/worlds/blob/main/FOTOS_KAYAK.md",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182045995.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182045995.kml"
+    "photos2": "https://github.com/acacha/worlds/blob/main/FOTOS_KAYAK.md"
   },
   "companions": [],
-  "points": [
-    {
-      "type": "info",
-      "name": "Platja d'en Ballesta",
-      "grade": null,
-      "lat": 42.29734,
-      "lon": 3.28842,
-      "pk": 0.99,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Platja de s'Alqueria",
-      "grade": null,
-      "lat": 42.29907,
-      "lon": 3.28923,
-      "pk": 1.29,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Platja de Talladofins",
-      "grade": null,
-      "lat": 42.30216,
-      "lon": 3.28965,
-      "pk": 2.34,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Platja des Jonquet",
-      "grade": null,
-      "lat": 42.30368,
-      "lon": 3.28654,
-      "pk": 2.74,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Platja de Sant Lluís",
-      "grade": null,
-      "lat": 42.30696,
-      "lon": 3.28919,
-      "pk": 3.47,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Platja Guillola",
-      "grade": null,
-      "lat": 42.30715,
-      "lon": 3.29467,
-      "pk": 4.14,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Cala Torta",
-      "grade": null,
-      "lat": 42.31022,
-      "lon": 3.30146,
-      "pk": 5.99,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Cala Seca",
-      "grade": null,
-      "lat": 42.31152,
-      "lon": 3.30274,
-      "pk": 6.24,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Cala Jugadora",
-      "grade": null,
-      "lat": 42.31711,
-      "lon": 3.31098,
-      "pk": 9.05,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Zona naturista de Cala Jugadora",
-      "grade": null,
-      "lat": 42.31767,
-      "lon": 3.31251,
-      "pk": 9.23,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Cova de l'infern",
-      "grade": null,
-      "lat": 42.31737,
-      "lon": 3.31973,
-      "pk": 10.25,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Punt de descans",
-      "grade": null,
-      "lat": 42.32209,
-      "lon": 3.32169,
-      "pk": 11.36,
-      "desc": null,
-      "src": "gpx"
-    }
-  ],
   "countries": [
     "España",
     "Catalunya"
   ],
-  "track": {
-    "km": 16.53,
-    "matched": true,
-    "source": "gpx",
-    "loop": true
-  },
+  "track": null,
   "page": "/rios/mar/cap-de-creus/",
   "engagement": null,
   "split": null,

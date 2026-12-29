@@ -89,9 +89,7 @@
   "links": {
     "blog": "https://blog.packrafting.cat/canon-abisko-national-park-suecia-packraft-e-inicio-del-tramo-del-camino-del-rei-kungsleden-suecia",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/ojo-no-se-ni-si-de-puede-hacerpackrafting-abisko-pura-fantasia-180784996",
-    "photos": "https://photos.app.goo.gl/gvpjnE9qcMTcaGGTA",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180784996.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180784996.kml"
+    "photos": "https://photos.app.goo.gl/gvpjnE9qcMTcaGGTA"
   },
   "companions": [],
   "companionsOthers": 1,
@@ -118,16 +116,6 @@
       "pk": 2.82,
       "desc": null,
       "src": "auto"
-    },
-    {
-      "type": "info",
-      "name": "Tunel xungo de cojones",
-      "grade": null,
-      "lat": 68.35955,
-      "lon": 18.77524,
-      "pk": 3.02,
-      "desc": null,
-      "src": "gpx"
     }
   ],
   "countries": null,

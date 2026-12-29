@@ -114,16 +114,8 @@
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMsb93STAIFBqyH814Ek1FtG0MvwjglhiBbLH94Pyfne81YTO72pV_dGINgw3vfbhE0KpWYDOGRj672q1v-Rus4acg-ngFDnGddNWiM4PJwgN4Cc7ZotSgWNksCdIti6fzOiIqzwI_t1T3QkGLQ6d4z=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMsb93STAIFBqyH814Ek1FtG0MvwjglhiBbLH94Pyfne81YTO72pV_dGINgw3vfbhE0KpWYDOGRj672q1v-Rus4acg-ngFDnGddNWiM4PJwgN4Cc7ZotSgWNksCdIti6fzOiIqzwI_t1T3QkGLQ6d4z=w2400-h2400-no-gm",
-  "gallery": [
-    "https://lh3.googleusercontent.com/pw/AP1GczMfcjDeDolYi96koLBAZ6lV1fGZDRx2WEDKG8xrFOpZNvE7MtcCJ65hMa9gDeVdgLjYE79-JmRIENWW6Su6BpJObIpgosJtPwW5wWF9KRWErpmcoT6j",
-    "https://lh3.googleusercontent.com/pw/AP1GczMCHqs_I7pd8PbsI6RgDRMw4INZmJTi8JE4DUMnB0B2PGhVCjtkXiLuiJiajGX08tNvwIGmp3FNMD84ILRTa6yhCbTyxDSeVY_-7apclgbIbwdCktUr",
-    "https://lh3.googleusercontent.com/pw/AP1GczMsNUffDFXKD2Yrzigf3j4mi-S-DGqWs8nucl-GlzZ0iOO0PySW__MQOU5lVuJjkb7GGRvuzivmaHBLEGHIxziBXVo6istiRrz6RHkfrzJ_0NeWZrNR",
-    "https://lh3.googleusercontent.com/pw/AP1GczN6H1otCnBf8l1nKb-MNRZwgo9FCaXn-dBNl3dMihyk-p7rSf0zR64Y4vH_QF873NsQGW-qxiJZZPvJEdtSxDtj4zrNiHziMrYMKYZ1vd140uVDnpyk"
-  ],
-  "albums": [
-    "https://photos.google.com/u/1/share/AF1QipNsIC0YlX1eghdYXwtmh3TdzytQVfugY9-TbjX7_q6ulmrdNm7ZW6D7tU0Tr6nJUg?key=UmlzWTBzQVRJd0hHbXExRGRELWxNVFF0eVVHSXVn&hl=es",
-    "https://photos.app.goo.gl/BTdJpurCuNrZywjz8"
-  ],
+  "gallery": null,
+  "albums": null,
   "imageCaption": null,
   "imageAlt": null,
   "videos": [
@@ -145,9 +137,7 @@
     "video": "https://youtube.com/playlist?list=PLuexzl_SbqeRwLQ3LnIhUZuhkNXP5WF2q&si=FrOL8YKgMIr15Rq9",
     "photos": "https://photos.google.com/u/1/share/AF1QipNsIC0YlX1eghdYXwtmh3TdzytQVfugY9-TbjX7_q6ulmrdNm7ZW6D7tU0Tr6nJUg?key=UmlzWTBzQVRJd0hHbXExRGRELWxNVFF0eVVHSXVn&hl=es",
     "photos2": "https://photos.app.goo.gl/BTdJpurCuNrZywjz8",
-    "riverApp": "https://www.riverapp.net/en/river/6a52a4792c28a8a96df38989",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178388070.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178388070.kml"
+    "riverApp": "https://www.riverapp.net/en/river/6a52a4792c28a8a96df38989"
   },
   "companions": [
     "edu-porras",
@@ -162,188 +152,6 @@
   "auto": {
     "end": "sitio"
   },
-  "points": [
-    {
-      "type": "bridge",
-      "name": "Puente scouting 3",
-      "grade": null,
-      "lat": 44.81951,
-      "lon": 6.18752,
-      "pk": 3.4,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Picnic Area",
-      "grade": null,
-      "lat": 44.82012,
-      "lon": 6.19601,
-      "pk": 4.13,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Dos opciones: camino derecha rio o izquierda. En 2024 un des...",
-      "grade": null,
-      "lat": 44.81933,
-      "lon": 6.20507,
-      "pk": 4.9,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "rapid",
-      "name": "Puente scouting rapido clase III/IV",
-      "grade": "III/IV",
-      "lat": 44.82004,
-      "lon": 6.21898,
-      "pk": 6.25,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "water",
-      "name": "Fuente agua dulce",
-      "grade": null,
-      "lat": 44.82361,
-      "lon": 6.23268,
-      "pk": 7.48,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "putin",
-      "name": "Embarque",
-      "grade": null,
-      "lat": 44.82441,
-      "lon": 6.23334,
-      "pk": 7.59,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "putin",
-      "name": "Puente embarque",
-      "grade": null,
-      "lat": 44.82434,
-      "lon": 6.23313,
-      "pk": 7.6,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "rapid",
-      "name": "Cascada 2",
-      "grade": null,
-      "lat": 44.82644,
-      "lon": 6.2265,
-      "pk": 7.89,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "rapid",
-      "name": "Cascada 3, espectacular",
-      "grade": null,
-      "lat": 44.82614,
-      "lon": 6.22672,
-      "pk": 7.89,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "rapid",
-      "name": "Inicio tramo clase II/IV",
-      "grade": "II/IV",
-      "lat": 44.82032,
-      "lon": 6.21965,
-      "pk": 8.85,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Paso más complicado del rio",
-      "grade": null,
-      "lat": 44.82006,
-      "lon": 6.21789,
-      "pk": 9.01,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "afluente lado derecho",
-      "grade": null,
-      "lat": 44.81936,
-      "lon": 6.21389,
-      "pk": 9.34,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "portage",
-      "name": "Tramo aprox con bloqueo total rio en 2024 obligado porteo4",
-      "grade": null,
-      "lat": 44.81937,
-      "lon": 6.21033,
-      "pk": 9.63,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "Afluente izquierda rio",
-      "grade": null,
-      "lat": 44.81949,
-      "lon": 6.1936,
-      "pk": 10.98,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "bridge",
-      "name": "Puente scouting 2",
-      "grade": null,
-      "lat": 44.82107,
-      "lon": 6.17304,
-      "pk": 12.71,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "bridge",
-      "name": "Puente scouting 1",
-      "grade": null,
-      "lat": 44.82134,
-      "lon": 6.16233,
-      "pk": 13.65,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "bridge",
-      "name": "Medidor nivel debajo del puente",
-      "grade": null,
-      "lat": 44.82459,
-      "lon": 6.14901,
-      "pk": 15.16,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "bridge",
-      "name": "Carteles indicando hay que salir despues del puente. Hay res...",
-      "grade": null,
-      "lat": 44.82457,
-      "lon": 6.14923,
-      "pk": 15.16,
-      "desc": null,
-      "src": "gpx"
-    }
-  ],
   "countries": null,
   "track": {
     "km": 15.18,

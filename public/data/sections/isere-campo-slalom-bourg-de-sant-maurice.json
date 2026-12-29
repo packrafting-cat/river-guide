@@ -189,17 +189,11 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/isere",
     "video": "https://youtu.be/bB6sUfYozgE?si=udfS3x1lPvrFwnqE",
     "riverApp": "https://www.riverapp.net/en/river/52a0ca1de4b03f58295e767c",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177912038.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177912038.kml",
     "trailCode": "https://thetrailcode.com/rios/isere/del-pont-des-raves-en-bourg-saint-maurice-a-la-base-de"
   },
   "companions": [],
   "countries": null,
-  "track": {
-    "km": 0.93,
-    "matched": true,
-    "source": "gpx"
-  },
+  "track": null,
   "page": "/rios/isere/campo-slalom-bourg-de-sant-maurice/",
   "engagement": null,
   "slalom": true,
