@@ -6,6 +6,7 @@ import { ensureActivity } from './activity.js';
 import { tidyMeets } from './quedadas.js';
 import { tidyNews } from './companeros-avisos.js';
 import { tidyAltas } from './estuve.js';
+import { ensureRedes, sweepRedes } from './redes.js';
 
 const HOUR = 3600e3, EVERY = 6 * HOUR;
 /** Se borra medio día antes de la semana prometida, para que el rato entre limpiezas no la pase. */
@@ -32,5 +33,6 @@ export async function sweep(db, now = Date.now()) {
   await tidyMeets(db).catch((e) => console.error('limpieza quedadas:', e?.message));
   await tidyNews(db, now).catch((e) => console.error('limpieza avisos a compañeros:', e?.message));
   await tidyAltas(db, now).catch((e) => console.error('limpieza altas a medias:', e?.message));
+  await ensureRedes(db).then(() => sweepRedes(db, now)).catch((e) => console.error('limpieza redes:', e?.message));
   return true;
 }

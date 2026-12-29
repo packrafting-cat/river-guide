@@ -2,7 +2,7 @@
 // Reglas y textos: quedadas-modelo.js · servidor: functions/api/quedadas/ · nombres y textos de la gente: translate="no".
 import { ANYWHERE, GOTAS, GRADES, LIMITS, RULES, STATUS, calendarUrl, carsOf, daysTo, firstDay, leadOf, longDay, plusDays, shortDay, todayIn } from './quedadas-modelo.js?v=1';
 import { demoCall, demoOn, role, setRole } from './quedadas-demo.js?v=1';
-import { openShare } from './quedadas-compartir.js?v=1';
+import { openShare } from './quedadas-compartir.js?v=2';
 import { call, login, supported } from './passkey.js?v=2';
 import { loadIndex, riverKey, sectionHref } from './tramo-existente.js?v=5';
 import { ensureLevels, flowInfo, flowOf } from './flow-levels.js';

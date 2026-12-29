@@ -9,6 +9,8 @@ import { canRecord, makeVideo, seconds } from '/js/wrapped-video.js';
 import { MUSIC } from '/js/wrapped-musica.js';
 import { getMe } from '/js/me.js?v=2';
 import { PREFIX, T, ready } from '/js/idioma.js';
+import { isTeam } from '/js/equipo.js?v=1';
+import { toNets } from '/js/a-redes.js?v=1';
 
 const box = document.querySelector('#compartir'), $ = (s) => box.querySelector(s), params = new URLSearchParams(location.search), q = encodeURIComponent;
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -64,9 +66,10 @@ function screen() {
     <div class="cm-grid"><div class="cm-prev" id="cm-prev"></div><div class="cm-side">
       <section><h3>Fotos <small id="cm-n"></small></h3><p class="muted">Tócalas en el orden en que quieras que salgan.</p><div class="cm-pics" id="cm-pics"></div><label class="btn cm-add">Añadir fotos del móvil<input type="file" accept="image/*" multiple></label></section>
       <section><h3>Texto</h3><label class="cm-l">Una frase tuya (opcional)<input id="cm-note" maxlength="280" value="${esc(note)}" placeholder="Agua fría y sol. Repetimos."></label><label class="cm-l" id="cm-tl">Titular de la portada<input id="cm-title" maxlength="40" value="${esc(title)}" placeholder="${esc(nameOf(o))}"></label><label class="cm-l">Texto que se copia<textarea id="cm-text" rows="9"></textarea></label></section>
-      <section class="cm-go"><div id="cm-video"></div><button type="button" class="btn primary" id="cm-send"></button><div class="cm-two"><button type="button" class="btn" id="cm-copy">Copiar el texto</button><button type="button" class="btn" id="cm-down">Descargar</button></div><p id="cm-msg" role="status"></p></section>
+      <section class="cm-go"><div id="cm-video"></div><button type="button" class="btn primary" id="cm-send"></button><div class="cm-two"><button type="button" class="btn" id="cm-copy">Copiar el texto</button><button type="button" class="btn" id="cm-down">Descargar</button></div>${isTeam() ? '<button type="button" class="btn" id="cm-nets">Programar en redes</button>' : ''}<p id="cm-msg" role="status"></p></section>
       <section class="cm-when"><h3>${S.late ? 'A estas horas lo verá poca gente' : '¿Mejor otro día?'}</h3><p>Déjalo listo ahora y te avisamos para publicarlo. Tus elecciones se guardan en este móvil.</p><div class="cm-slots">${S.list.map((s, i) => `<button type="button" class="btn" data-slot="${i}">${s.label}</button>`).join('')}</div><div id="cm-rem"></div>
         <details><summary>Programarlo con Metricool</summary><ol><li>Pulsa «Compartir» y elige Metricool, si tienes la app. Si no aparece, usa «Descargar».</li><li>Pega el texto, que ya va copiado.</li><li>Elige día y hora allí.</li></ol><a class="btn" href="https://app.metricool.com/planner" target="_blank" rel="noopener">Abrir Metricool</a></details></section></div></div>`;
+  if ($('#cm-nets')) $('#cm-nets').onclick = async (e) => { const b = e.currentTarget; b.disabled = true; say('Preparando el borrador…'); try { await toNets({ kind: format === 'story' ? 'story' : 'post', text: format === 'story' ? '' : text(), link: o.sections[0]?.id ? `/t/${o.sections[0].id}/` : '', files }); } catch (x) { say(x.message); b.disabled = false; } }; // el equipo: a /admin/redes/
   $('#cm-back').onclick = () => { stop(); choose(); };
   box.querySelectorAll('[name=cm-f]').forEach((r) => { r.onchange = () => { const all = pick.length >= Math.min(pool.length, F().photos); format = r.value; if (all) pick = pickEven(pool, F().photos); photos(); redo(); }; });
   $('#cm-note').oninput = (e) => { note = e.target.value.trim(); edited = {}; redo(); }; $('#cm-title').oninput = (e) => { title = e.target.value.trim(); redo(); }; $('#cm-text').oninput = (e) => { edited[textKey()] = e.target.value; };
@@ -96,7 +99,7 @@ function redo() {
 }
 const file = (c, i) => new Promise((ok) => { c.toBlob((b) => ok(new File([b], `${o.d}-${o.rivers[0].toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${format}-${i + 1}.jpg`, { type: 'image/jpeg' })), 'image/jpeg', 0.92); });
 function button() {
-  const b = $('#cm-send'), f = F(), n = files.length, list = film ? [film] : files, native = can(list.length ? list.slice(0, 10) : [new File(['x'], 'a.jpg', { type: 'image/jpeg' })]); b.hidden = !!f.video && !film; $('#cm-down').disabled = !list.length; b.disabled = !list.length;
+  const b = $('#cm-send'), f = F(), n = files.length, list = film ? [film] : files, native = can(list.length ? list.slice(0, 10) : [new File(['x'], 'a.jpg', { type: 'image/jpeg' })]); b.hidden = !!f.video && !film; const nets = $('#cm-nets'); if (nets) { nets.hidden = !['story', 'post'].includes(format); nets.disabled = !n; } $('#cm-down').disabled = !list.length; b.disabled = !list.length;
   b.textContent = f.video ? (native ? 'Compartir el vídeo' : 'Descargar el vídeo') : !n ? (pick.length ? 'Preparando…' : 'Elige alguna foto') : T(`${native ? 'Compartir' : 'Descargar'} ${n === 1 ? 'la imagen' : `las {n} ${format === 'whatsapp' ? 'fotos' : 'láminas'}`}${native && format === 'whatsapp' ? ' con el texto' : ''}`, { n });
 }
 async function send() {

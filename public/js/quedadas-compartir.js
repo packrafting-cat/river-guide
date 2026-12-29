@@ -1,6 +1,8 @@
 // Compartir una quedada: historia de Instagram (imagen de 1080 × 1920), WhatsApp, Facebook y enlace.
 // La imagen y los textos llevan solo lo que se ve sin cuenta: río, tramo, día y nivel. Ni punto de encuentro ni nombres.
 import { GRADES, longDay, shareText, whenOf } from './quedadas-modelo.js?v=1';
+import { isTeam } from './equipo.js?v=1';
+import { toNets } from './a-redes.js?v=1';
 
 const W = 1080, H = 1920, L = 84;
 const BLACK = '850 100px "RG Archivo"', TEXT = '600 100px "RG Archivo Text"';
@@ -75,6 +77,7 @@ export function openShare(m, { today, url, fresh = false }) {
         <a class="btn wa-btn" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">💬 <span>WhatsApp</span></a>
         <a class="btn qd-fb" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">👍 <span>Facebook</span></a>
         <button type="button" class="btn" data-copy>🔗 <span>Copiar enlace</span></button>
+        ${isTeam() ? '<button type="button" class="btn" data-nets disabled>🗓️ <span>Programar en redes</span></button>' : ''}
         <button type="button" class="btn-link" data-down hidden>Descargar la imagen</button>
       </div></div>
     <p class="qd-small" role="status">El enlace no enseña el punto de encuentro ni quién va a quien no tiene cuenta.</p>`;
@@ -90,6 +93,8 @@ export function openShare(m, { today, url, fresh = false }) {
     if (!blob) throw new Error('sin imagen');
     const file = new File([blob], `quedada-${slug(m.river)}-${m.day}.jpg`, { type: 'image/jpeg' });
     const save = () => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: file.name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+    const nets = d.querySelector('[data-nets]'); // el equipo: a /admin/redes/, como borrador
+    if (nets) { nets.disabled = false; nets.onclick = async () => { nets.disabled = true; say('Preparando el borrador…'); try { await toNets({ kind: 'story', files: [file] }); } catch (e) { say(e.message); nets.disabled = false; } }; }
     ig.disabled = false; down.hidden = false;
     down.onclick = () => { save(); say('Imagen descargada.'); };
     ig.onclick = async () => {

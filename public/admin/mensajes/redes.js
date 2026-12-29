@@ -1,6 +1,8 @@
 // «Preparar para redes»: el texto y la imagen de un mensaje, listos para publicar a mano en cada red.
 import { inLang } from '/js/mensajes-modelo.js?v=4';
 import { cropRect } from './recorte-modelo.js?v=1';
+import { can } from '/admin/session.js?v=1';
+import { toNets } from '/js/a-redes.js?v=1';
 import { NETS, SIZES, TONGUES, coverRect, lengthOf, netText, netUrl, tongues } from './redes-modelo.js?v=1';
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
@@ -16,7 +18,7 @@ function wrap(g, text, width) {
   return lines;
 }
 /** La imagen de la red. En la historia, el título deja libres los bordes que tapa Instagram. */
-function draw(canvas, { photo, focus, move, shape, title }) {
+export function draw(canvas, { photo, focus, move, shape, title }) {
   const [W, H] = SIZES[shape], g = canvas.getContext('2d'); canvas.width = W; canvas.height = H;
   const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#0b2230'); bg.addColorStop(0.6, '#0d4f6c'); bg.addColorStop(1, '#0d6f6a');
   g.fillStyle = bg; g.fillRect(0, 0, W, H);
@@ -85,8 +87,13 @@ export async function openNets(m, { save, keep, day }) {
     try { m = { ...m, listas: (await keep(at, { text: at === 'historia' ? '' : s.text, langs: s.langs, words: s.words, move: s.move }, blob)).listas }; if (net === at) say('Guardado: ya se puede programar en Metricool.'); }
     catch (e) { say(e.message); } finally { status(); }
   });
+  const plan = btn('rd-soft', 'Programar en redes', async () => {
+    if (!file) return;
+    plan.disabled = true; say('Preparando el borrador…');
+    try { await toNets({ kind: net === 'historia' ? 'story' : 'post', text: net === 'historia' ? '' : area.value, link: net === 'instagram' ? m.url : '', files: [file], nets: [net === 'historia' ? 'instagram' : net] }); } catch (e) { say(e.message); plan.disabled = false; }
+  });
   /** «Dejar lista» solo está activo si hay algo que guardar. */
-  function status() { const was = !!m.listas?.[net], ok = clean(); ready.textContent = ok ? '✓ Lista' : was ? 'Guardar cambios' : 'Dejar lista'; ready.disabled = ok || !file; }
+  function status() { const was = !!m.listas?.[net], ok = clean(); ready.textContent = ok ? '✓ Lista' : was ? 'Guardar cambios' : 'Dejar lista'; ready.disabled = ok || !file; plan.disabled = !file; plan.hidden = net === 'x' || !can('redes'); }
   const mark = btn('rd-soft rd-mark', '', async () => { mark.disabled = true; try { m = { ...m, redes: (await save(net, !m.redes?.[net])).redes }; paint(); } catch (e) { say(e.message); } finally { mark.disabled = false; } });
 
   function counter() { const n = lengthOf(net, area.value), max = NETS[net].max; count.textContent = `${n} / ${max}`; count.setAttribute('aria-label', `${n} de ${max} caracteres`); count.className = n > max ? 'bad' : ''; }
@@ -115,7 +122,7 @@ export async function openNets(m, { save, keep, day }) {
 
   const head = el('div', 'rd-head'), cols = el('div', 'rd-cols'), pic = el('div', 'rd-pic'), opts = el('div', 'rd-opts'), foot = el('div', 'rd-foot'), row = el('div');
   head.append(h, x); pic.append(canvas); if (m.img) pic.append(el('p', '', '¿Se reconoce a alguien? Pídele permiso.'));
-  opts.append(langs, look, frame); cols.append(pic, opts, text); under.prepend(copyText); row.append(go, ready, down, mark); foot.append(msg, row);
+  opts.append(langs, look, frame); cols.append(pic, opts, text); under.prepend(copyText); row.append(go, ready, plan, down, mark); foot.append(msg, row);
   d.append(head, tabs, cols, foot); d.onclose = () => d.remove(); document.body.append(d); d.showModal();
   if (m.img) try {
     photo = await loadImg(`/api/mensajes/imagen/${m.img_src}`);

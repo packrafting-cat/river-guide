@@ -4,7 +4,7 @@ import { KINDS, LANGS, LIMITS, begun, bodyError, plain, quiet, safeUrl } from '/
 import { card, entry, strip } from '/js/mensajes.js?v=5';
 import { cropper } from './recorte.js?v=2';
 import { NETS } from './redes-modelo.js?v=1';
-import { openNets } from './redes.js?v=3';
+import { openNets } from './redes.js?v=4';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);

@@ -808,7 +808,7 @@ export async function elRioPage(publicDir, site) {
 export async function compartirPage(publicDir, site) {
   return shellPage(await template(publicDir, 'compartir'), site, {
     path: 'compartir', title: 'Compartir una salida', desc: 'Prepara una historia, un reel, un post o un mensaje de WhatsApp con las fotos y los datos de tu salida al río.',
-    h1: 'Compartir una salida', lead: 'Tus fotos y tus datos, listos para enviar.', body: `<div id="compartir">${wrappedWait()}</div>`, script: '/js/compartir.js?v=2',
+    h1: 'Compartir una salida', lead: 'Tus fotos y tus datos, listos para enviar.', body: `<div id="compartir">${wrappedWait()}</div>`, script: '/js/compartir.js?v=3',
   }).replace('</head>', '  <link rel="stylesheet" href="/css/compartir.css?v=1">\n</head>');
 }
 
@@ -817,7 +817,7 @@ export async function meetsPage(publicDir, site) {
   return shellPage(await template(publicDir, 'quedadas'), site, {
     path: 'quedadas', title: 'Quedadas para remar', desc: 'Quedadas de packraft y kayak en The River Guide: qué ríos vamos a remar, qué día y con qué nivel. Entra, apúntate y compártelas.',
     h1: 'Quedadas', lead: 'Qué ríos vamos a remar y cuándo. Apúntate o convoca la tuya.',
-    body: '<p class="qd-say" id="qd-say" role="status" hidden></p><div id="quedadas"><p class="qd-none">Cargando…</p></div>', script: '/js/quedadas.js?v=1',
+    body: '<p class="qd-say" id="qd-say" role="status" hidden></p><div id="quedadas"><p class="qd-none">Cargando…</p></div>', script: '/js/quedadas.js?v=2',
   }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/quedadas.css?v=1">\n</head>');
 }
 

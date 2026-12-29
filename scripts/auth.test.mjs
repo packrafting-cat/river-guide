@@ -289,6 +289,7 @@ const PRIVATE = [
   ['propuestas', '1', 'DELETE', 'propuestas'], ['propuestas', '1', 'GET', 'propuestas'], ['propuestas', 'sync', 'GET', 'sincronizar'],
   ['push', 'admin', 'POST', 'avisos', { endpoint: 'x' }],
   ['mensajes', 'admin', 'GET', 'mensajes'], ['mensajes', '', 'POST', 'mensajes', { title: '' }], ['mensajes', '1', 'DELETE', 'mensajes'], ['mensajes', '1/push', 'POST', 'push'], ['mensajes', 'imagen', 'POST', 'mensajes'], ['mensajes', `imagen/s${'0'.repeat(32)}`, 'GET', 'mensajes'],
+  ['redes', '', 'GET', 'redes'], ['redes', '', 'POST', 'redes', {}], ['redes', '1', 'DELETE', 'redes'], ['redes', 'imagen', 'POST', 'redes'], ['redes', 'enviar', 'POST', 'redes', {}], ['redes', '1/reintentar', 'POST', 'redes', {}],
   ['picks', 'auth', 'GET', 'fotos'], ['picks', 'x', 'PUT', 'fotos', {}], ['picks', 'x', 'DELETE', 'fotos'],
   ['gpx', '12345', 'PUT', 'gpx', {}], ['gpx', '12345', 'DELETE', 'gpx'],
   ['coords', '', 'GET', 'trazados'], ['coords', 'applied', 'POST', 'trazados', { ids: [] }],
