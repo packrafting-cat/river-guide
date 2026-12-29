@@ -166,7 +166,7 @@ $('#vista').onpointercancel = () => { if (arrastre?.movido) cambio(); arrastre =
 // --------------------------------------------------------------- elegir foto
 const OTRO = 'otro', VOTADAS = 'votadas'; let abierto = 0, candidatas = [], vistas = [], todas = false; // todas: enseñar también las no recomendadas
 const MARCA = { captura: 'captura', justa: 'justa', recorte: 'recorte', repetida: 'casi igual' };
-$('#rejilla').insertAdjacentHTML('beforebegin', '<div class="seg" id="criba" role="group" aria-label="Qué fotos enseñar" hidden></div><p class="nota" id="criba-n" role="status"></p>');
+if (!op.elegir) $('#rejilla').insertAdjacentHTML('beforebegin', '<div class="seg" id="criba" role="group" aria-label="Qué fotos enseñar" hidden></div><p class="nota" id="criba-n" role="status"></p>');
 const usados = () => [...new Set(Object.values(todo).flatMap((l) => Object.values(l).flatMap((h) => h.p.fotos.filter(Boolean).map((f) => f.album))).filter(Boolean))];
 const opcion = (v, t) => `<option value="${esc(v)}">${esc(t)}</option>`;
 const albumes = () => `${opcion('', 'Elige de dónde')}${candidatasDe().length ? opcion(VOTADAS, `Candidatas de los socios (${candidatasDe().length})`) : ''}${opcion(OTRO, 'Pegar un enlace de Google Fotos')}${op.albumes({ tipo, mes: actual, usados: usados() })}`;
@@ -210,9 +210,9 @@ function pintarRejilla() {
     return `<button type="button" data-u="${esc(f.u)}" data-w="${f.w}" data-h="${f.h}" data-id="${f.id || ''}" aria-label="Foto de ${f.w} por ${f.h}${f.pega ? `, ${MARCA[f.pega]}` : ''}"><img loading="lazy" src="${esc(f.u)}=w400-h300-c" alt="" referrerpolicy="no-referrer">${marca ? `<span>${marca}</span>` : ''}</button>`;
   }).join('');
 }
-$('#criba').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; todas = !!b.dataset.todas; pintarRejilla(); $('#criba [aria-pressed=true]')?.focus(); };
 $('#elegir').onclick = abrirFotos;
 if (!op.elegir) {
+$('#criba').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; todas = !!b.dataset.todas; pintarRejilla(); $('#criba [aria-pressed=true]')?.focus(); };
 $('#cerrar').onclick = () => $('#fotos').close();
 $('#album').onchange = (e) => { const u = e.target.value; $('#otro').hidden = $('#ver').hidden = u !== OTRO; if (u === OTRO) $('#enlace').focus(); else if (u === VOTADAS) verCandidatas(); else if (u) verAlbum(u); };
 $('#abrir').onsubmit = (e) => { e.preventDefault(); const u = $('#enlace').value.trim(); if (esAlbum(u)) verAlbum(u); else $('#aviso').textContent = 'Pega el enlace para compartir de un álbum de Google Fotos.'; };
