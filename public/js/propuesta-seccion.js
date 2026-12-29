@@ -40,7 +40,7 @@ export function sectionOf(p, { fields = p.fields, pts = null, sec = null, author
     country: take('country', sec?.country), region: take('region', sec?.region), area: take('area', sec?.area), basin: take('basin', sec?.basin),
     putIn: take('putIn', sec?.putIn), takeOut: take('takeOut', sec?.takeOut), start, end,
     km: take('km', sec?.km, num), duration: take('duration', sec?.duration), kind, flatwater: flat,
-    transport: take('transport', sec?.transport),
+    transport: take('transport', sec?.transport), riverType: take('riverType', sec?.riverType), boatType: take('boatType', sec?.boatType), supply: take('supply', sec?.supply),
     ...(flat ? { grade: 'AT', gmin: 1, gmax: 1 } : sec && !has('difficulty') ? {} : grade(f.difficulty)),
     ratingWW: take('ratingWW', sec?.ratingWW, num), ratingScenery: take('ratingScenery', sec?.ratingScenery, num),
     highlights: take('highlights', sec?.highlights),

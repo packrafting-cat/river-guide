@@ -5,6 +5,7 @@ import { mountPicker } from '/js/point-picker.js?v=2';
 import { sourceList } from '/js/puntos-fuentes.js?v=4';
 import { durationText } from '/js/gpx-stats.js?v=2';
 import { TRANSPORT, splitTransport } from '/js/tramo-info.js?v=24';
+import { CHARACTER, CHARACTER_KEYS, tagPicker, cleanTags } from '/js/caracter.js?v=1';
 import { countryPicker, countryLabel, canonicalCountry } from '/js/paises.js?v=4';
 import { ownFields, ownRange, rangeText } from '/js/rango.js?v=1';
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -86,6 +87,7 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
       <div class="pf-fact"><span>Recorrido</span><label class="pf-loop"><input type="checkbox" data-f="loop"${loop ? ' checked data-was' : ''}> <span>↻ Ruta circular</span></label><small>Empieza y acaba casi en el mismo sitio.</small></div>
       <label><span>Duración</span>${editable('duration', f.duration, 'p. ej. 3 h o 3 días')}</label>
       <div class="pf-fact pf-wide"><span>Lanzadera / logística</span><small>Puedes marcar varios</small>${transportPicker(f.transport, 'data-f="transport"')}</div>
+      ${CHARACTER_KEYS.map((k) => `<div class="pf-fact pf-wide"><span>${CHARACTER[k].label}</span><small>Puedes marcar varios</small>${tagPicker(k, f[k], `data-f="${k}"`)}</div>`).join('')}
       <label><span>Agua</span>${select('water', f.water || 'river', WATER, 'Elige…')}</label>
       ${admin && !changed ? `<label><span>Fecha del descenso</span><input class="pf-in" type="${/^\d{4}(-\d{2})?$/.test(f.date || '') ? 'text' : 'date'}" data-f="date" value="${esc(f.date || '')}"></label>` : ''}
       <div class="pf-fact" role="group" aria-label="Aguas bravas"><span>Aguas bravas</span><span class="pf-stars" data-stars="ratingWW">${stars(Number(f.ratingWW) || 0)}</span></div>
@@ -175,7 +177,7 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
   setTimeout(mark, 0);
   return {
     get: read,
-    set(nf) { Object.assign(f, nf); for (const [k, v] of Object.entries(nf)) { const el = root.querySelector(`[data-f="${k}"]`); if (!el) continue; if (el.type === 'checkbox') { el.checked = v === 's'; if (v) el.dataset.was = ''; } else if ('multi' in el.dataset) { el.outerHTML = transportPicker(v, `data-f="${k}"`); f[k] = splitTransport(v).join(', '); } else if (el.matches('input, select')) { if (el.tagName === 'SELECT' && v && ![...el.options].some((o) => o.value === v)) el.add(new Option(v, v)); el.value = v; } else el.textContent = k === 'country' ? countryLabel(v) : v; }
+    set(nf) { Object.assign(f, nf); for (const [k, v] of Object.entries(nf)) { const el = root.querySelector(`[data-f="${k}"]`); if (!el) continue; if (el.type === 'checkbox') { el.checked = v === 's'; if (v) el.dataset.was = ''; } else if (CHARACTER[k]) { el.outerHTML = tagPicker(k, v, `data-f="${k}"`); f[k] = cleanTags(k, v); } else if ('multi' in el.dataset) { el.outerHTML = transportPicker(v, `data-f="${k}"`); f[k] = splitTransport(v).join(', '); } else if (el.matches('input, select')) { if (el.tagName === 'SELECT' && v && ![...el.options].some((o) => o.value === v)) el.add(new Option(v, v)); el.value = v; } else el.textContent = k === 'country' ? countryLabel(v) : v; }
       root.querySelectorAll('[data-stars]').forEach((box) => { if (box.dataset.stars in nf) paintStars(box); });
       if ('sources' in nf) { const b = root.querySelector('#pf-sources'); b.hidden = !nf.sources; b.querySelector('ul').innerHTML = sourcesHtml(f); }
       if (['startLat', 'startLon', 'endLat', 'endLon'].some((k) => k in nf)) { showCoords(); picker?.set({ start: pointOf('start'), end: pointOf('end') }); }
@@ -206,7 +208,7 @@ export function fieldsFromStats(stats, extra = {}) {
 }
 
 /** Nombres legibles de los campos (para avisos de lo que falta). */
-export const LABELS = { park: 'furgo', localContact: 'contacto local', lodging: 'dónde dormir', food: 'dónde comer', activities: 'actividades', gauge: 'medidor', flowMin: 'caudal mínimo', flowGoodMin: 'caudal ideal desde', flowGoodMax: 'caudal ideal hasta', pointsFrom: 'origen de los puntos', sources: 'fuentes', flowMax: 'caudal máximo', flowSource: 'fuente del rango', wikilocUrl: 'Wikiloc', photosUrl: 'fotos', videoUrl: 'vídeo', blogUrl: 'blog', duration: 'duración', basin: 'cuenca', area: 'zona', ratingWW: 'aguas bravas', ratingScenery: 'paisaje', water: 'agua', startLat: 'latitud del embarque', startLon: 'longitud del embarque', endLat: 'latitud del desembarque', endLon: 'longitud del desembarque', loop: 'ruta circular', river: 'río', section: 'nombre del tramo', country: 'país', region: 'región', difficulty: 'dificultad', km: 'distancia', category: 'tipo de ruta', transport: 'logística', putIn: 'embarque', takeOut: 'desembarque', description: 'descripción', highlights: 'rápidos y peligros' };
+export const LABELS = { riverType: 'tipo de río', boatType: 'tipo de kayak', supply: 'suministro del río', park: 'furgo', localContact: 'contacto local', lodging: 'dónde dormir', food: 'dónde comer', activities: 'actividades', gauge: 'medidor', flowMin: 'caudal mínimo', flowGoodMin: 'caudal ideal desde', flowGoodMax: 'caudal ideal hasta', pointsFrom: 'origen de los puntos', sources: 'fuentes', flowMax: 'caudal máximo', flowSource: 'fuente del rango', wikilocUrl: 'Wikiloc', photosUrl: 'fotos', videoUrl: 'vídeo', blogUrl: 'blog', duration: 'duración', basin: 'cuenca', area: 'zona', ratingWW: 'aguas bravas', ratingScenery: 'paisaje', water: 'agua', startLat: 'latitud del embarque', startLon: 'longitud del embarque', endLat: 'latitud del desembarque', endLon: 'longitud del desembarque', loop: 'ruta circular', river: 'río', section: 'nombre del tramo', country: 'país', region: 'región', difficulty: 'dificultad', km: 'distancia', category: 'tipo de ruta', transport: 'logística', putIn: 'embarque', takeOut: 'desembarque', description: 'descripción', highlights: 'rápidos y peligros' };
 
 /** Rangos de las demás fuentes, para enseñarlos junto al formulario. */
 export const otherRanges = (s) => (s?.flow?.ranges || []).filter((r) => r !== ownRange(s.flow));
@@ -217,7 +219,7 @@ export function sectionToFields(s) {
   const num = (v) => (v == null || v === '' ? '' : String(v).replace('.', ','));
   const f = {
     river: s.river, section: s.section, country: s.country, region: s.region, area: s.area, basin: s.basin,
-    putIn: s.putIn, takeOut: s.takeOut, km: num(s.km), duration: s.duration, difficulty: s.grade, category: s.category, transport: s.transport,
+    putIn: s.putIn, takeOut: s.takeOut, km: num(s.km), duration: s.duration, difficulty: s.grade, category: s.category, transport: s.transport, riverType: s.riverType, boatType: s.boatType, supply: s.supply,
     water: s.kind === 'lake' ? 'lake' : s.kind === 'sea' ? 'sea' : 'river',
     ratingWW: s.ratingWW ? String(Math.round(s.ratingWW)) : '', ratingScenery: s.ratingScenery ? String(Math.round(s.ratingScenery)) : '',
     description: s.description, highlights: s.highlights,
@@ -236,7 +238,7 @@ export function sectionToFields(s) {
 export const FIELD_HEADERS = {
   river: 'Río', section: 'Tramo', country: 'País', region: 'Región 1', area: 'Región 2', basin: 'Cuenca Hidrográfica',
   putIn: 'Inicio', takeOut: 'Fin', loop: 'Circular', place: 'Ubicación', km: 'km', duration: 'Duración', difficulty: 'river_class', category: 'Categoría',
-  transport: 'Transporte', ratingWW: 'WW', ratingScenery: 'Paisaje', highlights: 'Rapidos, peligros o otros sitios de interés principal',
+  transport: 'Transporte', ...Object.fromEntries(CHARACTER_KEYS.map((k) => [k, CHARACTER[k].header])), ratingWW: 'WW', ratingScenery: 'Paisaje', highlights: 'Rapidos, peligros o otros sitios de interés principal',
   description: 'Descripción', lodging: 'Alojamiento recomendado', food: 'Donde comer?', activities: 'Actividades complementarias',
   park: 'Park4Night', localContact: 'Club o contacto local o posibles guías', gauge: 'Medidor', flowMin: 'Caudal Min', flowGoodMin: 'Caudal Ideal Min', flowGoodMax: 'Caudal Ideal Max', flowMax: 'Caudal Max',
   wikilocUrl: 'wikilocUrl', photosUrl: 'photosUrl', videoUrl: 'videoUrl', blogUrl: 'blogURL',

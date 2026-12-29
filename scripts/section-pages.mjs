@@ -11,6 +11,7 @@ import { descentInfoHtml } from './descent-info.mjs';
 import { readFile, readdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
+import { characterFacts } from '../public/js/caracter.js';
 import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointRows, pk2, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, loopBadge, riverMapNote } from '../public/js/tramo-info.js';
 import { gradeClass } from '../public/js/config.js';
 import { hazardBox, hazardInfo, hazardLine } from '../public/js/peligros.js';
@@ -242,6 +243,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
     s.split ? ['Distancia', splitHtml(s.split, (k) => `<span data-km="${k}">${fmtKm(k)} km</span>`)] : s.km && ['Distancia', `<span data-km="${s.km}">${fmtKm(s.km)} km</span>`],
     trackFact(s, (k) => `<span data-km="${k}">${fmtKm(k)} km</span>`),
     (s.duration || s.durationEst) && ['Duración', durationHtml(s)],
+    ...characterFacts(s),
     s.transport && ['Transporte', transportHtml(s.transport)],
     s.packrafts?.length && [s.packrafts.length > 1 ? 'Packrafts' : 'Packraft', boatsHtml(s.packrafts)],
     s.topo && ['Topo Dirk©', topoHtml(s.topo, s)],
