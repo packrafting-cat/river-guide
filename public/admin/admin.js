@@ -29,6 +29,7 @@ const SECTIONS = [
     { href: '/admin/tipos/', t: 'Tipo de río y suministro', d: 'Confirmar cómo es cada río y de dónde viene el agua, donde la ficha no lo dice', k: 'tipos', a: 'hoja' },
     { href: '/admin/medidores/', t: 'Medidores de caudal', d: 'Estaciones por tramo, enlaces genéricos y estaciones propuestas (Hub\'Eau)', k: 'medidores', a: 'hoja' },
     { href: '/admin/fuentes/', t: 'Fuentes externas', d: 'Eaux-Vives, whitewater.guide…: ríos que faltan y enlaces propuestos', k: 'externos', a: 'hoja' },
+    { href: '/admin/wwguide/', t: 'Tramos de whitewater.guide', d: 'Qué tienen ellos que nos falte, en todo el mundo, y cuáles queremos', k: 'wwguide', a: 'hoja' },
     { href: '/admin/rivermap/', t: 'Tramos de RiverMap', d: 'Validar en lote los tramos de RiverMap, con semáforo de fiabilidad', k: 'rivermap', a: 'hoja' },
     { href: '/admin/companeros/', t: 'Compañeros de ruta', d: 'Lista de compañeros, quién fue en cada descenso, quién sale en la web y avatares', a: 'companeros' },
     { href: '/admin/estadisticas/', t: 'Estadísticas de visitas', d: 'Visitas, páginas y tramos más vistos, países y procedencia', k: 'stats', a: 'estadisticas' },
@@ -120,6 +121,8 @@ async function load() {
   }
   const ext = await j('/data/externos.json', { cache: 'no-store' });
   if (ext?.at) stats.externos = { n: (ext.eauxvives?.proposals?.length || 0) + (ext.wwguide?.proposals?.length || 0), sub: `Eaux-Vives: ${ext.eauxvives?.missing?.length ?? '–'} ríos sin alta · ${ext.eauxvives?.proposals?.length ?? '–'} recorridos propuestos · whitewater.guide: ${ext.wwguide?.proposals?.length ?? '–'} propuestas` };
+  const wg = can('hoja') && await j('/api/wwguide/summary');
+  if (wg?.counts) stats.wwguide = { n: wg.counts.add || 0, sub: `${wg.counts.add || 0} elegidos · ${wg.counts.later || 0} para más tarde · ${wg.counts.discard || 0} descartados` };
   const rm = can('hoja') && await j('/api/rivermap/summary');
   if (rm) {
     const c = rm.counts, ok = (c.add || 0) + (c.same || 0) + (c.variant || 0);

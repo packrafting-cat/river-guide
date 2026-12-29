@@ -414,6 +414,7 @@ Sigue las instrucciones de `docs/apps-script.gs`: la hoja avisa a GitHub tras 3 
 - [ ] Páginas estáticas por región y por tramo (SEO, compartir en redes)
 - [ ] Catalán e inglés
 - [ ] Caudales en tiempo real (Rivermap / SAIH)
+- [x] Tramos de whitewater.guide: «Auditorías externas» (`wwguide-tramos`) los baja todos por su API pública, sin token (`scripts/external/wwguide-tramos.mjs`), y los cruza con la hoja y con RiverMap. Se eligen en `/admin/wwguide/` (D1, tabla `wwguide_decisions`); aún no se publican. Cada tramo lleva su licencia: varias regiones, Galicia entre ellas, tienen los derechos reservados y de esas no se guarda ningún texto
 - [x] Tramos de RiverMap: la Action «Auditorías externas» los descarga (ODbL) y cruza con la guía; se validan en `/admin/rivermap/`; `scripts/apps-script/importar-rivermap.gs` los pasa a la pestaña «RiverMap» de la hoja y la sincronización los publica en `/data/rivermap.json` (capa y filtro «Fuente de los tramos»)
 - [ ] PWA con uso sin conexión
 - [ ] Normalizar regiones en la hoja (Occitania/Occitanie, Catalunya como país, Escocia…)

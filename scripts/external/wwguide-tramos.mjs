@@ -2,7 +2,7 @@
 // filas sin publicar de la hoja y con los importados de RiverMap) y deja los candidatos para /admin/wwguide/.
 // Nunca escribe en la hoja ni publica nada.
 //   node scripts/external/wwguide-tramos.mjs [--nodes=fichero.json] [--rows=copia-de-Rutas.json]
-// No se guardan las descripciones de sus autores: solo datos (puntos, km, grado, caudal, época) con su enlace y su licencia.
+// No se guardan las descripciones de sus autores (ni, si la licencia no es abierta, sus textos cortos): solo datos (puntos, km, grado, caudal, época) con su enlace y su licencia.
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -63,7 +63,7 @@ export function candidate(n, ours, { countryAt = null } = {}) {
   }
   if (!s.section) add(1, 'Sin nombre de tramo');
   if (!grade(n.difficulty)) add(1, 'Sin dificultad');
-  if (!lic.open) add(1, `Licencia no abierta (${lic.name || 'sin indicar'})`);
+  if (!lic.open) add(0, `Derechos reservados (${lic.name || 'sin indicar'}): solo con permiso y citando la fuente`);
   if (n.region?.premium && !n.demo) add(0, 'Región de pago: su descripción no se puede leer');
   // Dos tramos de whitewater.guide enlazados a la misma fila nuestra se ven como posible repetido, igual que con RiverMap.
   const rel = s.start && s.river ? relate(s, ours, { path: line }) : { kind: 'sin-datos', action: 'discard', targets: [], level: 2, notes: [] };
@@ -71,7 +71,7 @@ export function candidate(n, ours, { countryAt = null } = {}) {
   const lv = Number(n.difficulty) || null, flow = range(n.flows, n.gauge?.flowUnit), lev = range(n.levels, n.gauge?.levelUnit);
   return {
     uuid: s.uuid, r: s.river, s: s.section, c: s.countryName, rg: txt(n.region?.name, 80), g: grade(n.difficulty, n.difficultyXtra), g0: lv && Math.floor(lv), g1: lv && Math.ceil(lv),
-    p: s.start, e: s.end, km: num(n.distance), drop: num(n.drop), season: txt(n.season), months: n.seasonNumeric || [], flow, level: lev, flowText: txt(n.flowsText),
+    p: s.start, e: s.end, km: num(n.distance), drop: num(n.drop), season: lic.open ? txt(n.season) : '', months: n.seasonNumeric || [], flow, level: lev, flowText: lic.open ? txt(n.flowsText) : '',
     gauge: n.gauge ? { n: txt(n.gauge.name, 90), code: txt(n.gauge.code, 60), url: txt(n.gauge.url, 300) } : null, tags: (n.tags || []).map((t) => txt(t.name, 40)),
     rating: num(n.rating), ok: n.verified ? 1 : 0, upd: String(n.updatedAt || '').slice(0, 10), url: `${WEB}/regions/${n.region?.id}/sections/${n.id}`,
     lic: lic.name, licUrl: lic.url, open: lic.open ? 1 : 0, by: lic.copyright,
@@ -116,7 +116,7 @@ async function main() {
   const readJson = async (f, d) => { try { return JSON.parse(await readFile(path.resolve(ROOT, f), 'utf8')); } catch { return d; } };
   const OUT = path.join(ROOT, 'public/data/wwguide-candidatos.json'), OUT_PATHS = path.join(ROOT, 'public/data/wwguide-trazados.json');
 
-  const nodes = (arg('nodes') ? await readJson(arg('nodes'), []) : await download()).filter((n) => !n.hidden);
+  const nodes = (arg('nodes') ? await readJson(arg('nodes'), []) : await download()).filter((n) => !n.hidden && !/^00 /.test(n.region?.name || '')); // «00 …» son sus regiones de prueba
   const prev = await readJson(OUT, null);
   if (prev?.total > 50 && nodes.length < prev.total * 0.7) throw new Error(`Llegan ${nodes.length} tramos y antes ${prev.total}: no se sustituye.`);
 
@@ -125,7 +125,7 @@ async function main() {
   const lineFor = (id) => { const c = tracks[id]?.c; return Array.isArray(c) && c.length ? (Array.isArray(c[0]?.[0]) ? c.flat() : c) : null; };
   const linked = new Map(((await readJson('data-cache/external/wwguide.json', {})).proposals || []).filter((p) => p.conf === 'alta').map((p) => [p.id, wwId(p.url)]));
   let rows = [], crossedWith = 'web', values = arg('rows') ? (await readJson(arg('rows'), {})).values : null;
-  const token = process.env.GOOGLE_ACCESS_TOKEN, sheet = process.env.SHEET_ID;
+  const token = process.env.GOOGLE_ACCESS_TOKEN, sheet = process.env.SHEET_ID || '1RXR_Hx4leKZh3PU_EkwU9W48viuQ7mtRHdenoV47L-E';
   if (!values && token && sheet) {
     const r = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${sheet}/values/Rutas?valueRenderOption=FORMATTED_VALUE`, { headers: { authorization: `Bearer ${token}` } });
     if (r.ok) values = (await r.json()).values; else console.log(`La hoja no se pudo leer (${r.status}); se cruza solo con lo publicado.`);

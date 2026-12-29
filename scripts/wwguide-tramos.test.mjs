@@ -25,10 +25,29 @@ test('licencia: tramo, región y general; las cerradas y ND quedan señaladas', 
   assert.equal(licenseOf(node()).open, true);
   assert.equal(licenseOf(node({ region: { license: { name: 'Copyrighted', url: null } } })).open, false);
   assert.equal(licenseOf(node({ license: { name: 'ND', url: 'https://creativecommons.org/licenses/by-nc-nd/4.0/' } })).open, false);
-  assert.equal(candidate(node({ license: { name: 'Copyrighted', url: null } }), []).light, 'naranja');
+  const c = candidate(node({ license: { name: 'Copyrighted', url: null }, season: 'After rain', flowsText: 'x' }), []);
+  assert.deepEqual([c.open, c.season, c.flowText], [0, '', '']); assert.match(c.why.join(), /Derechos reservados/);
 });
 test('no guarda la descripción de sus autores; enlace y trazado', () => {
   assert.ok(!JSON.stringify(candidate(node({ description: 'TEXTO AJENO' }), [])).includes('TEXTO AJENO'));
   assert.equal(wwId('https://whitewater.guide/regions/a/sections/889467EA-c2fa-11ea-a7e6-3b85c63e314c'), '889467ea-c2fa-11ea-a7e6-3b85c63e314c');
   assert.equal(lineOf(node({ shape: [[0, 0], [1, 1]] })), null);
+});
+
+test('API de decisiones: sin sesión no entra; guarda, exporta y deshace', async () => {
+  const { DatabaseSync } = await import('node:sqlite');
+  const { onRequest } = await import('../functions/api/wwguide/[[path]].js');
+  const db = new DatabaseSync(':memory:');
+  const st = (sql, a = []) => ({ bind: (...b) => st(sql, b), run: async () => { db.prepare(sql).run(...a); return {}; }, all: async () => ({ results: db.prepare(sql).all(...a) }) });
+  const DB = { prepare: (s) => st(s), batch: async (l) => { for (const x of l) await x.run(); } };
+  const call = async (body, token = 'k', path = []) => { const r = await onRequest({ request: new Request('https://x/api/wwguide', { method: body ? 'POST' : 'GET', headers: { authorization: `Bearer ${token}` }, body: body && JSON.stringify(body) }), env: { DB, ADMIN_TOKEN: 'k' }, params: { path } }); return { status: r.status, ...(await r.json()) }; };
+  const uuid = node().id;
+  assert.notEqual((await call(null, 'mala')).status, 200);
+  assert.equal((await call({ items: [{ uuid: 'no', action: 'add' }] })).status, 400);
+  assert.equal((await call({ items: [{ uuid, action: 'same' }] })).status, 400, 'falta con cuál es el mismo');
+  assert.equal((await call({ items: [{ uuid, action: 'add' }] })).saved, 1);
+  assert.equal((await call()).decisions[uuid].a, 'add');
+  assert.equal((await call(null, 'k', ['summary'])).counts.add, 1);
+  await call({ items: [{ uuid, action: 'none' }] });
+  assert.deepEqual((await call()).decisions, {});
 });
