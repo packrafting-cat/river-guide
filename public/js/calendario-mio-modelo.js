@@ -30,4 +30,4 @@ export function leerMio(b) {
 /** Las fechas propias, como eventos de la lámina: tienen sitio antes que los demás y salen de otro color. */
 export const comoEventos = (fechas) => fechas.map((f, i) => ({ id: `mio-${i}`, name: f.texto, country: 'ES', start: f.dia, end: f.fin || f.dia, status: 'confirmed', own: true, mio: true, featured: true, type: 'encuentro', discipline: 'packraft' }));
 /** Para uno mismo no hace falta pie; sí que haya fotos y que se impriman bien. */
-export const faltas = (p, ppp) => faltasComunes({ ...p, pie: 'x', permiso: true }, ppp);
+export const faltas = (p, ppp) => faltasComunes({ ...p, pie: 'x' }, ppp);

@@ -74,7 +74,6 @@ function pintarPanel() {
     ${x ? `<button type="button" class="fuera" data-quitar="${i}" aria-label="Quitar la foto ${i + 1}">×</button>` : ''}</div>`).join('');
   $('#elegir').textContent = `${f[sel] ? 'Cambiar' : 'Elegir'} foto${f.length > 1 ? ` ${sel + 1}` : ''}`;
   if ($('#pie').value !== p.pie) $('#pie').value = p.pie;
-  if ($('#permiso')) $('#permiso').checked = p.permiso;
   $('#cuenta').textContent = p.pie.length > PIE - 60 ? `${p.pie.length} de ${PIE}` : '';
   op.alPintar?.(actual, tipo);
   $('#jpg').textContent = actual ? `JPG de ${nombre(actual).toLowerCase()}` : 'JPG de la portada';
@@ -136,7 +135,6 @@ $('#huecos').oninput = (e) => { const f = hoja().p.fotos[Number(e.target.closest
 $('#huecos').onchange = pintarMeses;
 $('#pie').oninput = (e) => { const { p } = hoja(); p.pie = e.target.value.replace(/\s+/g, ' ').trimStart().slice(0, PIE); pintarVista(); $('#cuenta').textContent = p.pie.length > PIE - 60 ? `${p.pie.length} de ${PIE}` : ''; cambio(); };
 $('#pie').onchange = pintarMeses;
-if ($('#permiso')) $('#permiso').onchange = (e) => { hoja().p.permiso = e.target.checked; pintarVista(); pintarMeses(); cambio(); };
 
 // Encuadrar arrastrando sobre la lámina. Un toque sin arrastrar elige la foto, o abre los álbumes si el hueco está vacío.
 let arrastre = null;
@@ -204,7 +202,6 @@ $('#rejilla').onclick = (e) => {
   p.fotos[sel] = { src: b.dataset.u, w: Number(b.dataset.w), h: Number(b.dataset.h), fx: 0.5, fy: 0.5, fz: 1, album: $('#rejilla').dataset.album };
   const c = candidatas.find((x) => x.id === Number(b.dataset.id));
   if (c && !p.pie) p.pie = [c.pie, c.autor && `Foto: ${c.autor}`].filter(Boolean).join('. ').slice(0, PIE);
-  p.permiso = false; // el permiso era de la foto anterior
   $('#fotos').close(); pintar(); cambio();
 };
 

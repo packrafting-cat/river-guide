@@ -9,7 +9,7 @@ export const JUSTA = 200, MINIMA = 150;
 export const LH3 = /^https:\/\/lh3\.googleusercontent\.com\/(?:pw\/[\w-]{20,400}|d\/[\w-]{20,100})$/; // pw: Google Fotos · d: subida desde la guía
 const ALBUM = /^https:\/\/(photos\.app\.goo\.gl\/\w{5,60}|photos\.google\.com\/share\/[\w-]{10,200}(\?key=[\w-]{5,200})?)$/;
 export const esAlbum = (v) => ALBUM.test(String(v ?? '').trim());
-export const vacia = () => ({ forma: 'una', fotos: [], pie: '', permiso: false });
+export const vacia = () => ({ forma: 'una', fotos: [], pie: '' });
 const entre = (n, a, b) => (Number.isFinite(n) ? Math.min(b, Math.max(a, n)) : null);
 
 /** Lo que llega del formulario → { pagina } o { error }. */
@@ -26,7 +26,7 @@ export function leerPagina(x) {
   while (fotos.length && !fotos.at(-1)) fotos.pop();
   const pie = String(x.pie ?? '').replace(/[\u0000-\u001f\u007f]+/g, ' ').trim();
   if (pie.length > PIE) return { error: `El pie no puede pasar de ${PIE} letras.` };
-  return { pagina: { forma: x.forma, fotos, pie, permiso: x.permiso === true } };
+  return { pagina: { forma: x.forma, fotos, pie } };
 }
 /** Las fotos que se ven, con null en los huecos vacíos. */
 export const visibles = (p) => Array.from({ length: FORMAS[p.forma][0] }, (_, i) => p.fotos[i] || null);
@@ -35,7 +35,6 @@ export function faltas(p, ppp) {
   const f = visibles(p), out = [];
   if (f.some((x) => !x)) out.push(f.some(Boolean) ? 'falta una foto' : 'sin foto');
   if (!p.pie.trim()) out.push('sin pie');
-  if (f.some(Boolean) && !p.permiso) out.push('permiso sin confirmar');
   if (ppp.some((n) => n < MINIMA)) out.push('foto con poca resolución');
   return out;
 }
