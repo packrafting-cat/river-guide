@@ -1836,23 +1836,35 @@ async function loadTipos() {
     console.log('No se pudieron leer los tipos confirmados:', e.message);
   }
 }
+/**
+ * Lee una lista de la API o da error. Pasado el límite diario de Cloudflare, la API contesta 200 con la portada: seguir sin las fotos
+ * y los GPX los borraba de cientos de fichas (29/12/2026). Por eso la sincronización se para antes de escribir.
+ */
+export async function leerApi(url, clave, espera = 5000) {
+  for (let n = 1; ; n++) {
+    try {
+      const r = await fetch(url, { headers: { 'user-agent': 'river-guide-sync' } }); if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      if (!/json/.test(r.headers.get('content-type') || '')) throw new Error('la API no responde con datos');
+      const v = (await r.json())[clave]; if (!v || typeof v !== 'object') throw new Error(`falta «${clave}»`);
+      return v;
+    } catch (e) { if (n >= 3) throw e; await new Promise((f) => setTimeout(f, espera)); }
+  }
+}
 async function loadPicks() {
   const base = process.env.PUSH_BASE || SITE;
   try {
-    const r = await fetch(`${base}/api/picks`, { headers: { 'user-agent': 'river-guide-sync' } });
-    if (r.ok) PICKS = (await r.json()).picks || {};
+    PICKS = (await leerApi(`${base}/api/picks`, 'picks'));
     console.log(`Fotos elegidas en el asistente: ${Object.keys(PICKS).length} tramos.`);
-  } catch (e) { console.log('No se pudieron leer las fotos elegidas:', e.message); }
+  } catch (e) { throw new Error(`Sincronización parada, sin cambiar nada: no se pueden leer las fotos elegidas (${e.message}).`); }
 }
 // ------------------------------------- GPX de Wikiloc guardados en /api/gpx (asistente /admin/gpx/)
 let WLGPX = {};
 async function loadWikilocGpx() {
   const base = process.env.PUSH_BASE || SITE;
   try {
-    const r = await fetch(`${base}/api/gpx`, { headers: { 'user-agent': 'river-guide-sync' } });
-    if (r.ok) WLGPX = (await r.json()).gpx || {};
+    WLGPX = await leerApi(`${base}/api/gpx`, 'gpx');
     console.log(`GPX de Wikiloc guardados: ${Object.keys(WLGPX).length}.`);
-  } catch (e) { console.log('No se pudieron leer los GPX de Wikiloc:', e.message); }
+  } catch (e) { throw new Error(`Sincronización parada, sin cambiar nada: no se pueden leer los GPX (${e.message}).`); }
 }
 
 /**

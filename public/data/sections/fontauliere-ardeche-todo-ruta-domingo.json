@@ -145,10 +145,26 @@
     ]
   },
   "profileRef": null,
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczOuVeYxqw3UWadSkK2y98AXA9LNGkRt_lrZe12BCt8Rg-bm0wwlyU48VC__LiJydSawH61q-uZM4AUriQ5Q1apScgZjc1DgSH8OxMh7_MFmWnaSBZoV",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOuVeYxqw3UWadSkK2y98AXA9LNGkRt_lrZe12BCt8Rg-bm0wwlyU48VC__LiJydSawH61q-uZM4AUriQ5Q1apScgZjc1DgSH8OxMh7_MFmWnaSBZoV",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczOuVeYxqw3UWadSkK2y98AXA9LNGkRt_lrZe12BCt8Rg-bm0wwlyU48VC__LiJydSawH61q-uZM4AUriQ5Q1apScgZjc1DgSH8OxMh7_MFmWnaSBZoV",
+    "https://lh3.googleusercontent.com/pw/AP1GczOdWrn0HcqPrREJFa7IfvtRKGUYUl5ogB0lKudPKYR4XX_bhPaiMYJUdaxyN_rQLW8IyiWc5D4QcHuoCCj6dFEHkBqasful6Dk_v9xif_aDjQvj3TwJ",
+    "https://lh3.googleusercontent.com/pw/AP1GczN54TVYxXof-9nOb4bCjCpq3GrEDPk_nPiR8LIVplT1g-Ob8wbJPwY1mYw226mW1c-qo_xjHEtmIeTCKaCapUPzdL-14vgDC1Yuk6-c2UnJ74CBaTl-",
+    "https://lh3.googleusercontent.com/pw/AP1GczPqs5PUVogpf-RnWRs9JOEqm9Re-tNFH7AYzLnbgM7RJ6Qsy--CSOVDh4sVB8k6JxYgK2GPc3ejyUaWt5b07JostyYVB6gAEdhmM6RpNfP2ohdMMM7j",
+    "https://lh3.googleusercontent.com/pw/AP1GczPiyDWhjwahSQXzCZrlTfJ3peUEKN9W6yft_W2UqsZMWSBKKLsEm4WRDeUhLZvyTcsGaKpCfK9JSr62PkJ10Y39XizkFhcIfWzAAclumqtVMXlrcIvS",
+    "https://lh3.googleusercontent.com/pw/AP1GczMoLnc5AghQjNBvENZlKNOErj6YAhSLTieJWLULPrrFpOn_koKTKwIY9MJ6p2I6rnV6XDkwTyphIu33UWQshcRYIfssTy3Akxx7emlaQRcUwvLcsCXe",
+    "https://lh3.googleusercontent.com/pw/AP1GczPA3eJ8xmSDdTsRT66b6GbL1i750fqVia_3QtsPubpeYf_Oq1Mwkt7OghAAbM59REHjmyGUx7CDMqfMAnie9amz7eEHzQuuIqWWq8HTrbLVsUBU8KIC",
+    "https://lh3.googleusercontent.com/pw/AP1GczP88Zu0mcWvar02ABFDeDdhN-lbOMGd4JLongTmqBfZUODgsOVAjcM5xDeuE77Oy1dSTsMlHQsZKTebtCeht1kxLXjUhcugNR1-owWsNiIPqMGRd2fy",
+    "https://lh3.googleusercontent.com/pw/AP1GczM2fSXF4ilzOL4ucevqBhYSCNIMLUXIlLRSmwREWtrus1Sn5BKFr_M3qJ13C87QTmabbhEB3aaE3yFVKLlaZncnejtCHk1Lnfu8Y2muP-kV9VQWrpfB",
+    "https://lh3.googleusercontent.com/pw/AP1GczNRRFY1i2BdAHewuqT0HyWWglAMGnHvE8SKAbyvBvQ_WZCt61F_c5NrgG4QrJp0fitwMkIE7yIZh6nKeH718SP_hmodFCaIbxHo5JVxnuRpr17clKHQ",
+    "https://lh3.googleusercontent.com/pw/AP1GczPcmYVlsePddFHqqbLM_OQwWvEyJbCmvsuFt7rdOMx2SirIEmziL6S8-urtfirj5_pYnmBctQHIBDI8ZzYQd0LrPX9xf5JYq5a1Z1SHDrTvHX6LSnxl",
+    "https://lh3.googleusercontent.com/pw/AP1GczP3Ij4mkXxJ9FHYHYe9RxSUoaKwZ1xvM2FwHfQEBvTaqNkZLhDHTKYukMK5mD6oQqqj5pg2krCTJvEY2-X79H2RfQGiS-W0tkuOQUoyAD5wb2lLtYsd",
+    "https://lh3.googleusercontent.com/pw/AP1GczMb-DxqMUcs0k0AcqC1TsuqjdcC4ZCv6QD-VqpLujr5bMwQsoWol2U2IfSK6BEHZvQWkmAZKzeosX24Zvd7XaQNuwoyDEJPtxMnMjFBjh1BjQUiOvD_"
+  ],
+  "albums": [
+    "https://photos.app.goo.gl/vZipAYARVnBvHnsUA"
+  ],
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
@@ -160,14 +176,49 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ardeche-haute",
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/ardeche-haute/parcours:2806",
     "photos": "https://photos.app.goo.gl/vZipAYARVnBvHnsUA",
-    "riverApp": "https://www.riverapp.net/en/river/68d7d27ed6deea268ed3e068"
+    "riverApp": "https://www.riverapp.net/en/river/68d7d27ed6deea268ed3e068",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177952865.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177952865.kml"
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 44.6615,
+      "lon": 4.29738,
+      "pk": 4.87,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Salto",
+      "grade": null,
+      "lat": 44.6571,
+      "lon": 4.30503,
+      "pk": 5.84,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Tobogan",
+      "grade": null,
+      "lat": 44.65851,
+      "lon": 4.31687,
+      "pk": 7.13,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
-    "km": 8.15,
-    "matched": true
+    "km": 8.39,
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/fontauliere-ardeche/todo-ruta-domingo/",
   "engagement": {
@@ -175,11 +226,17 @@
     "src": "Eaux-Vives"
   },
   "split": null,
-  "profile": null,
+  "profile": {
+    "km": 8.4,
+    "drop": 96,
+    "grad": 11.5,
+    "top": 19.2,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 2,
     "max": 2.5,
     "text": "2–2,5 h",
-    "basis": "distancia y dificultad"
+    "basis": "pendiente media de 11,5 m/km y dificultad"
   }
 }

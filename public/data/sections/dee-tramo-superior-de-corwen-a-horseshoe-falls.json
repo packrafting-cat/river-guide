@@ -99,10 +99,14 @@
     ]
   },
   "profileRef": null,
-  "image": "https://lh3.googleusercontent.com/pw/AP1GczMkuXSoGzZX39OTVIn0d1Nwwqv8JqjzciWux2doMs6tok2Up-PfUyAEbw1s6u4Re39Ki_DsLIVND64uHnQVM56-zhQUuw2pKz3R_HBOOSvxwpx78y8q-SNWnR1N3p_oCOAzE8JQHWsr-NZl0LVznYI=w1600-h1600-no-gm",
-  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMkuXSoGzZX39OTVIn0d1Nwwqv8JqjzciWux2doMs6tok2Up-PfUyAEbw1s6u4Re39Ki_DsLIVND64uHnQVM56-zhQUuw2pKz3R_HBOOSvxwpx78y8q-SNWnR1N3p_oCOAzE8JQHWsr-NZl0LVznYI=w2400-h2400-no-gm",
-  "gallery": null,
-  "albums": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczNx-MYkrNCJ1bXz2vc2GN6asuGmqda8duEPfvd7O8C28DFEwxBIdlVdeiIYrnfIKWwilMhS8s4kk5OTmPnR8p2eNhzxQ8yrzbFTytq3ZSCwo9zc6hZB",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNx-MYkrNCJ1bXz2vc2GN6asuGmqda8duEPfvd7O8C28DFEwxBIdlVdeiIYrnfIKWwilMhS8s4kk5OTmPnR8p2eNhzxQ8yrzbFTytq3ZSCwo9zc6hZB",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczNx-MYkrNCJ1bXz2vc2GN6asuGmqda8duEPfvd7O8C28DFEwxBIdlVdeiIYrnfIKWwilMhS8s4kk5OTmPnR8p2eNhzxQ8yrzbFTytq3ZSCwo9zc6hZB"
+  ],
+  "albums": [
+    "https://photos.app.goo.gl/5s6R1WQxnSp6uN1E9"
+  ],
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
@@ -113,22 +117,80 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Dee",
     "photos": "https://photos.app.goo.gl/5s6R1WQxnSp6uN1E9",
     "riverApp": "https://www.riverapp.net/en/river/559ba5d884821f077403c5c5",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177890122.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177890122.kml",
     "trailCode": "https://thetrailcode.com/rios/dee/del-puente-de-la-a5-en-corwen-a-horseshoe-falls"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "hazard",
+      "name": "Horseshoe Falls. Atención al rebufo con mucha agua. No passa...",
+      "grade": null,
+      "lat": 52.98144,
+      "lon": -3.19968,
+      "pk": 19.97,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Fin o inicio del canal",
+      "grade": null,
+      "lat": 52.98088,
+      "lon": -3.19882,
+      "pk": 20.03,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Por aqui hay una rampa entrada kayaks al rio",
+      "grade": null,
+      "lat": 52.98064,
+      "lon": -3.19841,
+      "pk": 20.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking de pago con lavabos",
+      "grade": null,
+      "lat": 52.98091,
+      "lon": -3.19639,
+      "pk": 20.23,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
-    "km": 20.08,
-    "matched": true
+    "km": 34.78,
+    "matched": true,
+    "source": "gpx",
+    "loop": true
   },
   "page": "/rios/dee/tramo-superior-de-corwen-a-horseshoe-falls/",
   "engagement": null,
-  "split": null,
-  "profile": null,
+  "split": {
+    "river": 20,
+    "before": 0,
+    "after": 14.7,
+    "mode": "bike",
+    "src": "hoja"
+  },
+  "profile": {
+    "km": 19.4,
+    "drop": 40,
+    "grad": 2,
+    "top": 7.9,
+    "src": "gpx"
+  },
   "durationEst": {
-    "min": 3.5,
-    "max": 5,
-    "text": "3,5–5 h",
-    "basis": "distancia y dificultad"
+    "min": 5.5,
+    "max": 7.5,
+    "text": "5,5–7,5 h",
+    "basis": "pendiente media de 2 m/km y dificultad y 14,7 km en bici"
   }
 }

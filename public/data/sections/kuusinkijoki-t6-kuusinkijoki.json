@@ -14,8 +14,8 @@
     29.562426
   ],
   "end": [
-    66.223638,
-    29.68678
+    66.24621,
+    29.70787
   ],
   "km": 16,
   "duration": null,
@@ -75,22 +75,46 @@
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-kuusinkijoki-vuotunki-paljakka-180920633",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1S9tn7AzK01d54ZRCGp2H7mYOH5uOIEc",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Kuusinkijoki",
-    "video": "https://youtu.be/jX3srnzD5rw"
+    "video": "https://youtu.be/jX3srnzD5rw",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180920633.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180920633.kml"
   },
   "companions": [],
+  "auto": {
+    "end": "gpx"
+  },
+  "points": [
+    {
+      "type": "putin",
+      "name": "Desembarque",
+      "grade": null,
+      "lat": 66.2456,
+      "lon": 29.70473,
+      "pk": 15.53,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
-    "km": 11.93,
-    "matched": false
+    "km": 15.71,
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/kuusinkijoki/t6-kuusinkijoki/",
   "engagement": null,
   "split": null,
-  "profile": null,
+  "profile": {
+    "km": 15.7,
+    "drop": 81,
+    "grad": 5.2,
+    "top": 11,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 2,
-    "max": 2.5,
-    "text": "2–2,5 h",
-    "basis": "distancia y dificultad"
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "pendiente media de 5,2 m/km y dificultad"
   }
 }

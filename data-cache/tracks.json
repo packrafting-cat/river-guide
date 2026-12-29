@@ -1,17 +1,19 @@
 {
  "aar-thun-berna": {
-  "key": "98a31b3d3443",
+  "key": "d82e61bc8218",
   "status": "ok",
-  "km": 28.23,
+  "km": 56.3,
   "matched": true,
-  "at": "2026-12-29T18:02:43.272Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:05.440Z"
  },
  "abiskojakka-abisko-canyon": {
-  "key": "cc5109b885cf",
+  "key": "b416e6510e35",
   "status": "ok",
-  "km": 2.85,
+  "km": 4.41,
   "matched": true,
-  "at": "2026-12-29T18:09:06.118Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:49.037Z"
  },
  "acheront-aqueronte-springs": {
   "key": "d6fcc2a19e37",
@@ -365,11 +367,12 @@
   "at": "2026-12-17T09:17:58.965Z"
  },
  "ara-broto-fiscal": {
-  "key": "90e318314334",
+  "key": "85cb6fcfb2cc",
   "status": "ok",
   "km": 14.37,
   "matched": true,
-  "at": "2026-12-29T18:08:08.604Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:34.768Z"
  },
  "ara-paso-de-la-chicane": {
   "key": "e5b45801cade",
@@ -416,11 +419,12 @@
   "at": "2026-12-16T18:53:00.313Z"
  },
  "ara-torla-broto": {
-  "key": "51f2281705e4",
+  "key": "a546088cd1ec",
   "status": "ok",
-  "km": 4.65,
+  "km": 4.64,
   "matched": true,
-  "at": "2026-12-29T18:08:02.704Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:33.981Z"
  },
  "arachthos-arachtos-gorge": {
   "key": "b8ddcb2bc992",
@@ -453,18 +457,20 @@
   "at": "2026-12-17T09:16:58.910Z"
  },
  "ardeche-clasico-gorgas-ardeche": {
-  "key": "b709403ad4b7",
+  "key": "b44f3e7508ff",
   "status": "ok",
-  "km": 28.91,
+  "km": 27.45,
   "matched": true,
-  "at": "2026-12-29T18:04:41.228Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:10.229Z"
  },
  "ardeche-tram-del-pont-d-arc": {
-  "key": "b709403ad4b7",
+  "key": "b44f3e7508ff",
   "status": "ok",
-  "km": 28.91,
+  "km": 27.45,
   "matched": true,
-  "at": "2026-12-29T18:04:34.899Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:09.449Z"
  },
  "arenal-puente-cantos-arenas-de-s-pedro": {
   "key": "d84c0c5c45f5",
@@ -540,11 +546,12 @@
   "at": "2026-12-24T18:09:35.368Z"
  },
  "aude-puicheric-tourozelle": {
-  "key": "07f7c29a8206",
+  "key": "7cec6c6737a8",
   "status": "ok",
-  "km": 8.62,
+  "km": 8.45,
   "matched": true,
-  "at": "2026-12-29T18:00:52.779Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:39.921Z"
  },
  "aude-t1-escouloubre-usson": {
   "key": "15c53b3dbe31",
@@ -592,11 +599,12 @@
   "at": "2026-12-23T10:20:15.185Z"
  },
  "aveyron-sant-antonin-aquacauss-location-de-canoe-kayak-dans-les-gorges-de-l-avey": {
-  "key": "f30167020f25",
+  "key": "7c407ff25edb",
   "status": "ok",
-  "km": 5.72,
+  "km": 15.43,
   "matched": true,
-  "at": "2026-12-29T18:01:55.955Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T07:30:38.106Z"
  },
  "ayasse-pontboset-frontiere": {
   "key": "dfb5016dd2ad",
@@ -660,6 +668,14 @@
   "km": 4.97,
   "matched": true,
   "at": "2026-12-23T22:28:22.184Z"
+ },
+ "bergantes-forcall-frontera-castello-teruel": {
+  "key": "66bd9b14ee09",
+  "status": "ok",
+  "km": 39.73,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:16:50.324Z"
  },
  "berlin-altamiro-puente-de-la-carretera": {
   "key": "0e94a3319db2",
@@ -836,11 +852,12 @@
   "at": "2026-12-17T09:16:17.378Z"
  },
  "cabriel-aldea-de-los-carceles-al-parking-del-tete": {
-  "key": "5c25798b59a0",
+  "key": "cb19a1650d26",
   "status": "ok",
-  "km": 29.11,
+  "km": 29.16,
   "matched": true,
-  "at": "2026-12-29T18:12:32.133Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:16:06.369Z"
  },
  "cabriel-contreras-presa-de-miralsol-a-puente-de-vadocanas": {
   "key": "ad2a1b265049",
@@ -864,11 +881,12 @@
   "at": "2026-12-24T11:54:14.192Z"
  },
  "cabriel-salto-presa-despues-embalse-contreras-a-aldea-de-los-carceles": {
-  "key": "326ad907e7a5",
+  "key": "aee4bddae814",
   "status": "ok",
-  "km": 25.52,
+  "km": 25.72,
   "matched": true,
-  "at": "2026-12-29T18:12:26.161Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:16:05.580Z"
  },
  "cabriel-tete-villatoya": {
   "key": "f7febbb95cc6",
@@ -1098,11 +1116,12 @@
   "at": "2026-12-24T11:46:48.461Z"
  },
  "cinca-congost-entremon": {
-  "key": "bd624953978d",
+  "key": "5b65916b4237",
   "status": "ok",
-  "km": 2.68,
+  "km": 4.4,
   "matched": true,
-  "at": "2026-12-29T18:01:33.133Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:51.958Z"
  },
  "cinca-congosto-de-las-devotas": {
   "key": "5317a2555090",
@@ -1112,11 +1131,12 @@
   "at": "2026-12-17T09:51:15.106Z"
  },
  "cinca-descenso-del-cinca": {
-  "key": "20093f759634",
+  "key": "e609c5d76cf2",
   "status": "ok",
-  "km": 19.4,
-  "matched": false,
-  "at": "2026-12-29T18:00:41.011Z"
+  "km": 18.53,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:36.727Z"
  },
  "cinca-fraga-a-las-pasarelas-del-segre": {
   "key": "5b44fdad5c1f",
@@ -1127,11 +1147,12 @@
   "at": "2026-12-17T09:16:55.771Z"
  },
  "cinca-fraga-aiguabarreig": {
-  "key": "d1f510681ecd",
+  "key": "e4244175f44d",
   "status": "ok",
-  "km": 12.49,
+  "km": 26.12,
   "matched": true,
-  "at": "2026-12-29T18:05:45.045Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T07:52:04.084Z"
  },
  "cinca-osso-de-cinca-a-fraga": {
   "key": "58d0eb4021f4",
@@ -1401,18 +1422,20 @@
   "at": "2026-12-21T09:42:39.424Z"
  },
  "dee-horseshoe-llangollen": {
-  "key": "96df4bad507e",
+  "key": "7e3008b1f64b",
   "status": "ok",
-  "km": 3.33,
+  "km": 6.69,
   "matched": true,
-  "at": "2026-12-29T18:02:13.367Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:58.325Z"
  },
  "dee-tramo-superior-de-corwen-a-horseshoe-falls": {
-  "key": "37303d929b29",
+  "key": "e4e293c39bf6",
   "status": "ok",
-  "km": 20.08,
+  "km": 34.78,
   "matched": true,
-  "at": "2026-12-29T18:02:19.178Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:59.102Z"
  },
  "deva-desfiladero-de-la-hermida": {
   "key": "360cdae6d7a0",
@@ -1541,18 +1564,20 @@
   "at": "2026-12-22T07:53:21.111Z"
  },
  "doubs-presa-grobois-a-saint-hippolyte": {
-  "key": "fa0690ca5f68",
+  "key": "955b4fd4e3ea",
   "status": "ok",
-  "km": 6.21,
+  "km": 12.67,
   "matched": true,
-  "at": "2026-12-29T18:02:30.752Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:03.851Z"
  },
  "doubs-soubey-camping-tariche": {
-  "key": "257e0bddd84e",
+  "key": "9ae68859fe01",
   "status": "ok",
-  "km": 8.62,
+  "km": 17.92,
   "matched": true,
-  "at": "2026-12-29T18:02:36.601Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:04.655Z"
  },
  "drac-blanc-tramo-clasico": {
   "key": "8a50b944011f",
@@ -1586,11 +1611,12 @@
   "at": "2026-12-21T09:33:39.200Z"
  },
  "drome-de-die-a-salhans-t2-drome-die-pontaix-saillans-ii-iii": {
-  "key": "d6aaad092002",
+  "key": "3089177f251f",
   "status": "ok",
-  "km": 25.21,
+  "km": 25.29,
   "matched": true,
-  "at": "2026-12-29T18:04:28.388Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:08.649Z"
  },
  "drome-de-die-a-salhans-trainrafting": {
   "key": "a14f1e8ec578",
@@ -1622,11 +1648,12 @@
   "at": "2026-12-17T23:41:29.212Z"
  },
  "durance-clasico-confluencia-gil-a-embrun": {
-  "key": "5aac1239f660",
+  "key": "3d1355c4ebca",
   "status": "ok",
-  "km": 17.23,
+  "km": 38.07,
   "matched": true,
-  "at": "2026-12-29T18:07:23.001Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:26.062Z"
  },
  "durance-slalom-l-argentiere-la-bessee": {
   "key": "915823355a66",
@@ -1780,25 +1807,28 @@
   "at": "2026-12-18T07:35:30.804Z"
  },
  "ebro-tortosa-amposta": {
-  "key": "a3ac1ee2adbc",
+  "key": "c4d2333a97f2",
   "status": "ok",
-  "km": 15.33,
+  "km": 14.95,
   "matched": true,
-  "at": "2026-12-29T18:04:59.160Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:14.183Z"
  },
  "ebro-tortosa-illa-dels-bous-campredo": {
-  "key": "f9bf5e7baa56",
-  "status": "fail",
-  "error": "el recorrido va aguas arriba: embarque y desembarque pueden estar cambiados",
-  "tries": 1,
-  "at": "2026-12-29T18:05:16.297Z"
+  "key": "6ef7f1f246e8",
+  "status": "ok",
+  "km": 10.15,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T17:44:05.244Z"
  },
  "ebro-xerta-tortosa": {
-  "key": "85bb669ae5e9",
+  "key": "70e495bf8366",
   "status": "ok",
-  "km": 18.05,
+  "km": 24.23,
   "matched": true,
-  "at": "2026-12-29T18:01:04.184Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:45.541Z"
  },
  "egua-ferrate-a-salto-del-cilindro": {
   "key": "97fed81c6420",
@@ -1865,18 +1895,20 @@
   "at": "2026-12-24T11:57:22.219Z"
  },
  "esera-campo-base-rafting-esera": {
-  "key": "e987b92ad828",
+  "key": "26aa915c0e77",
   "status": "ok",
-  "km": 16.2,
+  "km": 16.37,
   "matched": true,
-  "at": "2026-12-29T18:08:14.374Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:35.598Z"
  },
  "esera-campo-silla": {
-  "key": "2d6f050a7037",
+  "key": "55e9da00a3bb",
   "status": "ok",
   "km": 6.46,
   "matched": true,
-  "at": "2026-12-29T18:01:38.714Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:52.735Z"
  },
  "esera-congosto-de-olvena": {
   "key": "bdd209d5db17",
@@ -1911,11 +1943,20 @@
   "at": "2026-12-22T21:27:09.076Z"
  },
  "esera-despues-piramides-perrarua": {
-  "key": "62b2261aada3",
+  "key": "0314e4929737",
   "status": "ok",
-  "km": 12.03,
+  "km": 22.57,
   "matched": true,
-  "at": "2026-12-29T18:01:44.293Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:53.536Z"
+ },
+ "esera-eriste-villanueva-castejon-de-sos": {
+  "key": "f0ad3a1d9ccd",
+  "status": "ok",
+  "km": 5.56,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-22T21:27:12.551Z"
  },
  "esera-integral-campo-a-perrarua": {
   "key": "0314e4929737",
@@ -2046,18 +2087,20 @@
   "at": "2026-12-21T09:25:47.103Z"
  },
  "fontauliere-ardeche-presa-la-fontoliere-a-ardeche-chateau-ventadour": {
-  "key": "ec230c3b4830",
+  "key": "7f536369ac11",
   "status": "ok",
-  "km": 3.88,
+  "km": 4.36,
   "matched": true,
-  "at": "2026-12-29T18:04:47.294Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:11.018Z"
  },
  "fontauliere-ardeche-todo-ruta-domingo": {
-  "key": "84837d74a070",
+  "key": "51bd9ecf76b1",
   "status": "ok",
-  "km": 8.15,
+  "km": 8.39,
   "matched": true,
-  "at": "2026-12-29T18:04:53.364Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:11.803Z"
  },
  "frades-clasico": {
   "key": "0554d314b740",
@@ -2067,11 +2110,12 @@
   "at": "2026-12-29T05:50:51.666Z"
  },
  "gallego-clasico-presa-pantano-pena-murillo": {
-  "key": "39c93254556e",
+  "key": "db7455258c8a",
   "status": "ok",
-  "km": 8.15,
+  "km": 8.27,
   "matched": true,
-  "at": "2026-12-29T18:07:56.947Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:33.205Z"
  },
  "gallego-integral-entrada-en-el-rapido-de-la-tirolina-puente-metalico-santa-eulal": {
   "key": "db7455258c8a",
@@ -2082,11 +2126,12 @@
   "at": "2026-12-17T09:17:11.433Z"
  },
  "gallego-murillo-puente-santa-eulalia-gallego": {
-  "key": "da08f3cd745d",
+  "key": "746b4bb018ea",
   "status": "ok",
-  "km": 8.53,
+  "km": 18.18,
   "matched": true,
-  "at": "2026-12-29T18:01:27.549Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:51.173Z"
  },
  "gandara-tramo-0": {
   "key": "5e8096855650",
@@ -2165,11 +2210,12 @@
   "at": "2026-12-17T09:17:19.280Z"
  },
  "gardon-pont-du-gard": {
-  "key": "6b39360e6c8e",
+  "key": "ddadf43f41a0",
   "status": "ok",
-  "km": 5.47,
+  "km": 5.65,
   "matched": true,
-  "at": "2026-12-29T18:00:58.335Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:40.719Z"
  },
  "garganta-de-galin-gomez-nava-del-barco": {
   "key": "e02322be8b1c",
@@ -2238,11 +2284,12 @@
   "at": "2026-12-24T11:51:01.552Z"
  },
  "giffre-gorges-tines-sixt-fer-a-cheval-samoens": {
-  "key": "0aae811e4bbd",
+  "key": "789f43f71cba",
   "status": "ok",
-  "km": 6.16,
+  "km": 6.49,
   "matched": true,
-  "at": "2026-12-29T18:07:16.802Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:06.257Z"
  },
  "guadalquivir-clasico-despues-embalse-del-tranco": {
   "key": "c4dbbe23054f",
@@ -2296,11 +2343,12 @@
   "at": "2026-12-24T13:38:05.550Z"
  },
  "gudbrandsdalslagen-hunderfossen-section-lillehammer": {
-  "key": "5aeb07b970b7",
+  "key": "9b4d18e93141",
   "status": "ok",
-  "km": 0.76,
+  "km": 14.04,
   "matched": true,
-  "at": "2026-12-29T18:09:00.360Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:47.462Z"
  },
  "guerrero-carretera-puente-guerrero": {
   "key": "15cd8c18fe1a",
@@ -2563,12 +2611,21 @@
   "source": "wikiloc",
   "at": "2026-12-22T09:53:25.610Z"
  },
- "isere-clasico-bourg-de-saint-maurice-aime": {
-  "key": "3e3017b89eb1",
+ "isere-campo-slalom-bourg-de-sant-maurice": {
+  "key": "efea5f13e134",
   "status": "ok",
-  "km": 10.78,
+  "km": 0.93,
   "matched": true,
-  "at": "2026-12-29T18:04:22.076Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:07.873Z"
+ },
+ "isere-clasico-bourg-de-saint-maurice-aime": {
+  "key": "413a3cbe7d7c",
+  "status": "ok",
+  "km": 21.97,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:07.082Z"
  },
  "isoba-de-isoba-al-porma": {
   "key": "f809af008a41",
@@ -2741,11 +2798,20 @@
   "at": "2026-12-18T13:27:52.965Z"
  },
  "juutuanjoki-ultimo-tramo-janikoski-rapids-ivaloki-lake-inari": {
-  "key": "f492d6a0e282",
+  "key": "e09db2454faa",
   "status": "ok",
-  "km": 7.3,
+  "km": 19.93,
   "matched": true,
-  "at": "2026-12-29T18:09:11.743Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:50.637Z"
+ },
+ "kaitum-de-kungsleden-kaitum-river-sft-kaitumjaure-lappesuando": {
+  "key": "268e2dcbc1d0",
+  "status": "ok",
+  "km": 151.27,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:49.834Z"
  },
  "kalarritikos-arachthos-kalarritikos-gorgas-puente": {
   "key": "8affc89d2ff5",
@@ -2785,18 +2851,20 @@
   "at": "2026-12-19T06:40:05.707Z"
  },
  "kitkajoki-t4-kaila-harjakoski-rapids-to-base-camp-oulanka-beach": {
-  "key": "b485784d2b6f",
-  "status": "fail",
-  "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-29T18:09:40.108Z"
+  "key": "5610ccaadec7",
+  "status": "ok",
+  "km": 14.72,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:54.543Z"
  },
  "kitkajoki-t5-juuma-myllykoski-rapids-refugio-pahkana": {
-  "key": "8403f69067f1",
+  "key": "9a88d53f87c4",
   "status": "ok",
-  "km": 2.82,
+  "km": 24.18,
   "matched": true,
-  "at": "2026-12-29T18:09:45.603Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:55.324Z"
  },
  "komarnica-komarnica-canyon": {
   "key": "174afc6a7756",
@@ -2807,11 +2875,12 @@
   "at": "2026-12-16T18:53:15.798Z"
  },
  "koritnica-t1-fort-kluze-to-soca": {
-  "key": "81e4ecf5587e",
+  "key": "e8553442f426",
   "status": "ok",
-  "km": 4.94,
+  "km": 5.29,
   "matched": true,
-  "at": "2026-12-29T18:07:45.541Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:30.811Z"
  },
  "krivaja": {
   "key": "067a02286954",
@@ -2835,11 +2904,12 @@
   "at": "2026-12-23T22:33:29.371Z"
  },
  "kuusinkijoki-t6-kuusinkijoki": {
-  "key": "48b37147237a",
+  "key": "1330f1c096f5",
   "status": "ok",
-  "km": 11.93,
-  "matched": false,
-  "at": "2026-12-29T18:09:34.316Z"
+  "km": 15.71,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:53.763Z"
  },
  "la-sierra-alto-ixhuatan-puente-de-madera": {
   "key": "56eaee01555a",
@@ -2882,6 +2952,62 @@
   "km": 24.8,
   "matched": true,
   "at": "2026-12-24T10:28:54.655Z"
+ },
+ "lago-congost-de-fet": {
+  "key": "f1fba6aa4a64",
+  "status": "ok",
+  "km": 19.26,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:42.310Z"
+ },
+ "lago-finestres-muralla-china": {
+  "key": "ccfe5ad8e452",
+  "status": "ok",
+  "km": 8.33,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:41.509Z"
+ },
+ "lago-jouarres": {
+  "key": "f8bf5f8f4379",
+  "status": "ok",
+  "km": 4.05,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:39.145Z"
+ },
+ "lago-loch-lommond-packraft-familiar": {
+  "key": "1ba47fbdc5c7",
+  "status": "ok",
+  "km": 2.64,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:57.526Z"
+ },
+ "lago-panta-de-sau": {
+  "key": "4ca06a13e6d3",
+  "status": "ok",
+  "km": 18.47,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:43.106Z"
+ },
+ "lago-tresticklans-national-park": {
+  "key": "1bf45f03f1ab",
+  "status": "ok",
+  "km": 14.61,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:45.877Z"
+ },
+ "lago-verde": {
+  "key": "cbecc9a64287",
+  "status": "ok",
+  "km": 6.42,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-22T21:27:15.102Z"
  },
  "landro-clasico": {
   "key": "ac375686c1a4",
@@ -3212,6 +3338,118 @@
   "matched": true,
   "at": "2026-12-29T05:53:50.151Z"
  },
+ "mar-ampolla-far-del-fangar-mejilloneras-badia": {
+  "key": "bab582a9bbd8",
+  "status": "ok",
+  "km": 17.52,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:43.927Z"
+ },
+ "mar-bahia-del-fangar": {
+  "key": "69ced321d65c",
+  "status": "ok",
+  "km": 7.71,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:13.372Z"
+ },
+ "mar-bahia-fangar": {
+  "key": "69ced321d65c",
+  "status": "ok",
+  "km": 7.71,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:22.121Z"
+ },
+ "mar-cala-montgo-illes-medes": {
+  "key": "760ed318fb38",
+  "status": "ok",
+  "km": 27.41,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:35.137Z"
+ },
+ "mar-cap-de-creus": {
+  "key": "73a0ad5870f6",
+  "status": "ok",
+  "km": 16.53,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:35.930Z"
+ },
+ "mar-hospitalet-de-l-infant-ampolla": {
+  "key": "7ba08db22fdd",
+  "status": "ok",
+  "km": 28.19,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:32.703Z"
+ },
+ "mar-kayak-fiordo-naeyrodfjord-en-noruega": {
+  "key": "ecb7f4437cb1",
+  "status": "ok",
+  "km": 5.75,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:48.245Z"
+ },
+ "mar-la-rapita-badia-dels-alfacs": {
+  "key": "da7427f1c7b5",
+  "status": "ok",
+  "km": 9.71,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:44.753Z"
+ },
+ "mar-la-rapita-far-de-la-banya": {
+  "key": "0cd90f19b855",
+  "status": "ok",
+  "km": 21.28,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:47.990Z"
+ },
+ "mar-peninsula-de-musandam": {
+  "key": "a4df29af90f4",
+  "status": "ok",
+  "km": 57.64,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:38.335Z"
+ },
+ "mar-sant-feliu-de-guixols-s-agaro": {
+  "key": "f21037ba0156",
+  "status": "ok",
+  "km": 15.03,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:33.501Z"
+ },
+ "mar-sol-de-riu": {
+  "key": "39ed3a6f7c29",
+  "status": "ok",
+  "km": 1.15,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:12.600Z"
+ },
+ "mar-suecia-arixipielago-bohuslan-costa-oeste": {
+  "key": "4c7c52dfc4b9",
+  "status": "ok",
+  "km": 28.98,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:46.679Z"
+ },
+ "mar-tamariu": {
+  "key": "4ee4d577e09a",
+  "status": "ok",
+  "km": 10.02,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:34.315Z"
+ },
  "matarrana-beceite": {
   "key": "6ab11796178f",
   "status": "ok",
@@ -3278,11 +3516,12 @@
   "at": "2026-12-17T10:08:01.755Z"
  },
  "mijares-caos-de-la-cola-del-pantano-de-arenoso": {
-  "key": "27d37f3daccb",
+  "key": "e811333a0e33",
   "status": "ok",
-  "km": 2.79,
+  "km": 2.8,
   "matched": true,
-  "at": "2026-12-29T18:05:04.972Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:14.975Z"
  },
  "mijares-clasico-el-chorro-estrecho-chillapajaros": {
   "key": "f0ba208539e9",
@@ -3301,18 +3540,28 @@
   "at": "2026-12-16T18:51:53.726Z"
  },
  "mijares-escalada-y-excursiones-por-el-mijares-montanejos": {
-  "key": "a64153546481",
+  "key": "44421aed2f2a",
   "status": "ok",
-  "km": 6.4,
+  "km": 5.07,
   "matched": true,
-  "at": "2026-12-29T18:12:05.071Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:16:02.432Z"
  },
  "mijares-invernalia": {
-  "key": "bce168b8df0c",
+  "key": "58bea947eecf",
   "status": "ok",
-  "km": 1.8,
+  "km": 0.97,
   "matched": true,
-  "at": "2026-12-29T18:05:10.597Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:15.749Z"
+ },
+ "mijares-tramo-de-monzona-a-campos-arenoso-embalse": {
+  "key": "96086bc3966a",
+  "status": "ok",
+  "km": 6.96,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-22T21:27:08.261Z"
  },
  "mijares-tramo-despues-embalse-sitjar": {
   "key": "7192237fcc88",
@@ -3581,18 +3830,20 @@
   "at": "2026-12-17T09:16:15.043Z"
  },
  "noguera-pallaresa-baro-collegats": {
-  "key": "a047954fc060",
+  "key": "f7975c50b45c",
   "status": "ok",
-  "km": 13.95,
+  "km": 7.59,
   "matched": true,
-  "at": "2026-12-29T18:01:50.393Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:54.326Z"
  },
  "noguera-pallaresa-clasico-de-llavorsi-a-sort": {
-  "key": "1b23b47f279b",
+  "key": "e805e566c8c7",
   "status": "ok",
-  "km": 13.91,
+  "km": 36.95,
   "matched": true,
-  "at": "2026-12-29T18:05:28.007Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:18.922Z"
  },
  "noguera-pallaresa-congost-de-collegats": {
   "key": "f7975c50b45c",
@@ -3632,26 +3883,45 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:18:41.859Z"
  },
- "noguera-pallaresa-gerri-de-la-sal-a-congost-collegats": {
-  "key": "603abaaef21b",
+ "noguera-pallaresa-eslalom-camp-regates-aiguerola-curso-packraft-rowild": {
+  "key": "10cf10b77ec5",
   "status": "ok",
-  "km": 8.97,
+  "km": 0.84,
   "matched": true,
-  "at": "2026-12-29T18:05:33.948Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:48.787Z"
+ },
+ "noguera-pallaresa-gerri-de-la-sal-a-congost-collegats": {
+  "key": "e805e566c8c7",
+  "status": "ok",
+  "km": 36.95,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:19.700Z"
  },
  "noguera-pallaresa-llavorsi-collegats": {
-  "key": "a02bd4342460",
+  "key": "e805e566c8c7",
   "status": "ok",
-  "km": 37.03,
+  "km": 36.95,
   "matched": true,
-  "at": "2026-12-29T18:12:20.008Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:16:04.784Z"
+ },
+ "noguera-pallaresa-rialp-sort": {
+  "key": "21cca2b84765",
+  "status": "ok",
+  "km": 6.18,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:16:42.503Z"
  },
  "noguera-pallaresa-sort-collegats": {
-  "key": "6cde56369c65",
-  "status": "fail",
-  "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-29T18:12:12.946Z"
+  "key": "5e9c070360af",
+  "status": "ok",
+  "km": 22.6,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:16:04.000Z"
  },
  "noguera-pallaresa-sort-gerri-de-la-sal": {
   "key": "1f8cf3ec0811",
@@ -3661,18 +3931,20 @@
   "at": "2026-12-23T10:19:36.204Z"
  },
  "noguera-ribagorzana-congost-de-montrebei-alberg-montfalco": {
-  "key": "e0a4b20a54f3",
+  "key": "b317697454eb",
   "status": "ok",
-  "km": 10.19,
-  "matched": false,
-  "at": "2026-12-29T18:00:46.965Z"
+  "km": 25.13,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:37.533Z"
  },
  "noguera-ribagorzana-congost-montrebei": {
-  "key": "0f54d2640903",
+  "key": "f8c96dc7237c",
   "status": "ok",
-  "km": 5.47,
-  "matched": false,
-  "at": "2026-12-29T18:05:22.143Z"
+  "km": 26.03,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:18.113Z"
  },
  "noguera-ribagorzana-t1-sopeira-a-panta-de-canelles": {
   "key": "2e2214358415",
@@ -3798,25 +4070,28 @@
   "at": "2026-12-17T09:16:37.858Z"
  },
  "oulankajoki-oulanka-integral": {
-  "key": "916e31c28652",
-  "status": "fail",
-  "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-29T18:09:51.573Z"
+  "key": "3378ba405cfe",
+  "status": "ok",
+  "km": 239.26,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:56.154Z"
  },
  "oulankajoki-t2-upper-part-oulanka-centro-visitantes": {
-  "key": "e4771b5eafcd",
+  "key": "f001d3ee3d6b",
   "status": "ok",
-  "km": 11.75,
+  "km": 22.33,
   "matched": true,
-  "at": "2026-12-29T18:09:17.535Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:51.421Z"
  },
  "oulankajoki-t3-lower-part-centro-visitantes-rusia": {
-  "key": "8c18d1a83fef",
+  "key": "1dc7f57617c9",
   "status": "ok",
-  "km": 0.83,
+  "km": 25.47,
   "matched": true,
-  "at": "2026-12-29T18:09:23.067Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:52.203Z"
  },
  "oum-er-ribia-tramo-1-desde-despues-sources-a-puente": {
   "key": "123fa1b755da",
@@ -3888,6 +4163,14 @@
   "km": 6.71,
   "matched": true,
   "at": "2026-12-29T05:56:40.431Z"
+ },
+ "pantano-santa-ana": {
+  "key": "02b5f827b267",
+  "status": "ok",
+  "km": 10.17,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:23.688Z"
  },
  "parada-tramo-alto": {
   "key": "3de3121935cb",
@@ -4213,6 +4496,14 @@
   "matched": true,
   "at": "2026-12-22T21:28:15.391Z"
  },
+ "san-juan-integral-de-sand-island-near-bluff-utah-to-clay-hills": {
+  "key": "bbaac580c989",
+  "status": "ok",
+  "km": 285.87,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:19:09.925Z"
+ },
  "san-pedro-chiapas-la-competencia-rio-almandro": {
   "key": "b168d12d6bb2",
   "status": "fail",
@@ -4293,40 +4584,61 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:17:41.072Z"
  },
- "sava-kranjska-gora-dovje": {
-  "key": "2bee120ac6db",
+ "sava-camp-eslalom-de-lbjiana-tacen-whitewater-course": {
+  "key": "6691bfa53502",
   "status": "ok",
-  "km": 0.77,
+  "km": 0.29,
   "matched": true,
-  "at": "2026-12-29T18:08:20.120Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:17:30.143Z"
+ },
+ "sava-kranjska-gora-dovje": {
+  "key": "afe510d7fa4c",
+  "status": "ok",
+  "km": 21.36,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:37.996Z"
  },
  "savinajoki-koutajoki-t1-karkunhierros-entrada-norte-oulankajoki": {
-  "key": "9ad239d484ba",
-  "status": "fail",
-  "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-29T18:09:28.700Z"
+  "key": "17aac279bba3",
+  "status": "ok",
+  "km": 17.5,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:52.987Z"
  },
  "segre-aiguabarreig-cinca-segre-a-mequinensa": {
-  "key": "557d7faeb71d",
+  "key": "96558e4d79f8",
   "status": "ok",
-  "km": 8.27,
+  "km": 7.92,
   "matched": true,
-  "at": "2026-12-29T18:05:39.511Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:21.314Z"
+ },
+ "segre-congost-de-camarasa": {
+  "key": "53f7f20bfe0e",
+  "status": "ok",
+  "km": 4.22,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:17:18.488Z"
  },
  "segre-congostmu-rapids-fins-panta-camarassa": {
-  "key": "358aadd8582d",
+  "key": "45beb5e67656",
   "status": "ok",
-  "km": 9.64,
+  "km": 23.86,
   "matched": true,
-  "at": "2026-12-29T18:01:21.701Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:50.374Z"
  },
  "segre-cua-panta-camarassa": {
-  "key": "b218a0d5acab",
+  "key": "53f7f20bfe0e",
   "status": "ok",
-  "km": 0.25,
+  "km": 4.22,
   "matched": true,
-  "at": "2026-12-29T18:05:50.744Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:24.480Z"
  },
  "segre-d-artesa-de-segre-a-camarasa-pasant-pels-congosts-del-mu-i-de-camarasa": {
   "key": "517c96a7f30e",
@@ -4336,12 +4648,21 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:17:16.143Z"
  },
- "segre-tramo-final-segre-hasta-aiguabarreig": {
-  "key": "474e22445a61",
+ "segre-slalom-ponts": {
+  "key": "b0461bcb282b",
   "status": "ok",
-  "km": 21.11,
+  "km": 0.74,
   "matched": true,
-  "at": "2026-12-29T18:01:10.021Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:49.556Z"
+ },
+ "segre-tramo-final-segre-hasta-aiguabarreig": {
+  "key": "f3d5c3b88ef1",
+  "status": "ok",
+  "km": 41.82,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:46.384Z"
  },
  "segre-tx-congost-de-tres-ponts-de-adrall-a-panta-oliana": {
   "key": "c7c6edbb6de3",
@@ -4372,11 +4693,12 @@
   "at": "2026-12-24T13:12:07.397Z"
  },
  "sella-descenso-internacional-del-sella": {
-  "key": "29c02a4fb7ad",
+  "key": "4154570cf3d5",
   "status": "ok",
-  "km": 16.29,
+  "km": 15.97,
   "matched": true,
-  "at": "2026-12-29T18:00:35.295Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:31.881Z"
  },
  "sella-los-beyos-arrudo": {
   "key": "203a6aa393a3",
@@ -4393,11 +4715,12 @@
   "at": "2026-12-24T13:12:13.229Z"
  },
  "senia-tramo-final-puente-nacional-a-sol-de-riu": {
-  "key": "92a25708553a",
+  "key": "39ed3a6f7c29",
   "status": "ok",
-  "km": 0.76,
+  "km": 1.15,
   "matched": true,
-  "at": "2026-12-29T18:01:15.617Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:47.191Z"
  },
  "serchio-t1-castenuovo-campia": {
   "key": "52668a1c71eb",
@@ -4521,67 +4844,76 @@
   "at": "2026-12-17T09:16:16.602Z"
  },
  "soca-t0-upper-soca-bunkerji-koritnica": {
-  "key": "ca954b677ee5",
+  "key": "d7612c95685c",
   "status": "ok",
-  "km": 5.1,
+  "km": 6.86,
   "matched": true,
-  "at": "2026-12-29T18:08:31.608Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:39.575Z"
  },
  "soca-t0-upper-soca-gorge": {
-  "key": "ca954b677ee5",
+  "key": "02427bf1b383",
   "status": "ok",
-  "km": 5.1,
+  "km": 14,
   "matched": true,
-  "at": "2026-12-29T18:07:34.214Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:28.437Z"
  },
  "soca-t1-camping-liza-koritnica-sprenica-1": {
-  "key": "e89bc86770d1",
+  "key": "9cb3ca81bb2d",
   "status": "ok",
-  "km": 2.82,
+  "km": 11.46,
   "matched": true,
-  "at": "2026-12-29T18:08:25.879Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:38.784Z"
  },
  "soca-t1-koritnica-t2-soca-to-slap-boka": {
-  "key": "f89ba4f1bf13",
+  "key": "095178de2ad4",
   "status": "ok",
-  "km": 12.91,
-  "matched": false,
-  "at": "2026-12-29T18:07:39.947Z"
+  "km": 8.38,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:30.010Z"
  },
  "soca-t2-sprenica-1-tronovo-1": {
-  "key": "0cebd61d3487",
+  "key": "93c7bc910fd3",
   "status": "ok",
-  "km": 1.79,
+  "km": 5.46,
   "matched": true,
-  "at": "2026-12-29T18:08:37.275Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:41.975Z"
  },
  "soca-t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom": {
-  "key": "fbbebf73c3fb",
+  "key": "f8fe4d519d2e",
   "status": "ok",
-  "km": 8.33,
+  "km": 8.48,
   "matched": true,
-  "at": "2026-12-29T18:07:51.155Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:31.621Z"
  },
  "soca-t3-slalom-section-tronovo1-tronov2": {
-  "key": "fb605dad1d8e",
+  "key": "c5551960e299",
   "status": "ok",
-  "km": 0.13,
+  "km": 1.03,
   "matched": true,
-  "at": "2026-12-29T18:08:48.527Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:44.303Z"
  },
  "soca-t5-otona-section-otona-puente-napoleon": {
-  "key": "fca00b9f7df8",
+  "key": "ff9397edc7a9",
   "status": "ok",
-  "km": 0.76,
+  "km": 4.13,
   "matched": true,
-  "at": "2026-12-29T18:08:42.917Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:42.744Z"
  },
  "soca-t6-kobarid-tolmin": {
-  "key": "5e8b8305adbe",
+  "key": "3f1a8259efa7",
   "status": "ok",
-  "km": 13.78,
+  "km": 13.63,
   "matched": true,
-  "at": "2026-12-29T18:08:54.616Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:45.085Z"
  },
  "solana-minicentral-zaburdon-puente-n-110": {
   "key": "7f5dfe4f5c7d",
@@ -5161,6 +5493,14 @@
   "matched": true,
   "at": "2026-12-24T17:25:36.488Z"
  },
+ "trent-slalom-park": {
+  "key": "42a29a0200f3",
+  "status": "ok",
+  "km": 0.64,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:03.072Z"
+ },
  "trevelez-central-del-duque-el-granadino": {
   "key": "0906f8b61cc5",
   "status": "fail",
@@ -5176,11 +5516,20 @@
   "at": "2026-12-24T11:51:46.649Z"
  },
  "tryweryn-lower-tryweryn-from-national-whitewater-center-to-bala": {
-  "key": "efb46a646794",
+  "key": "bb4ee7aaf9b8",
   "status": "ok",
-  "km": 6.85,
+  "km": 6.66,
   "matched": true,
-  "at": "2026-12-29T18:02:24.999Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:01.507Z"
+ },
+ "tryweryn-national-whitewater-center-slalom": {
+  "key": "3cfeaaa0ed27",
+  "status": "ok",
+  "km": 1.37,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:00.699Z"
  },
  "tskhenitskhali-t1-upper": {
   "key": "d1a23fa7ffdb",
@@ -5466,11 +5815,12 @@
   "at": "2026-12-19T06:44:33.431Z"
  },
  "var-gorges-daluis": {
-  "key": "bab9b95028bd",
+  "key": "71fc39eede8a",
   "status": "ok",
-  "km": 6.06,
+  "km": 14.63,
   "matched": true,
-  "at": "2026-12-29T18:07:28.586Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:27.647Z"
  },
  "varosa-clasico": {
   "key": "7ef6222d3c54",
@@ -5494,6 +5844,14 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:16:59.706Z"
+ },
+ "verdon-eslalom-vinon-sur-verdon": {
+  "key": "a47d85ca5ec3",
+  "status": "ok",
+  "km": 1.17,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:16:32.307Z"
  },
  "verdon-grand-canyon-del-verdon": {
   "key": "cb6e5cdc7617",
@@ -5578,18 +5936,28 @@
   "at": "2026-12-29T05:59:54.076Z"
  },
  "vezere-montignac-chateau-de-belcayre": {
-  "key": "55ea3f624457",
+  "key": "fd8989bfa787",
   "status": "ok",
-  "km": 7.86,
+  "km": 17.14,
   "matched": true,
-  "at": "2026-12-29T18:02:01.671Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:55.135Z"
  },
  "vienne-aix-survienne-saint-victurnien": {
-  "key": "d5223d7a3915",
+  "key": "cd99ae03e365",
   "status": "ok",
-  "km": 17.09,
+  "km": 18.01,
   "matched": true,
-  "at": "2026-12-29T18:02:07.805Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:55.928Z"
+ },
+ "vienne-saint-victurnien-campo-eslalom-ckc-canoe-kayak-club": {
+  "key": "f7aff1395115",
+  "status": "ok",
+  "km": 0.32,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:14:56.725Z"
  },
  "vjosa-blue-eye-section-kelcire": {
   "key": "69e09cc111fa",
@@ -5672,46 +6040,52 @@
   "at": "2026-12-17T09:15:56.943Z"
  },
  "voxnan-t1-sveg-a-rullbo-21-km-de-aguas-tranquilas-con-6-rapidos-de-clase-i-ii": {
-  "key": "ca834462e83f",
+  "key": "9e84d2534d30",
   "status": "ok",
-  "km": 20.07,
+  "km": 20.53,
   "matched": true,
-  "at": "2026-12-29T18:11:30.141Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:57.717Z"
  },
  "voxnan-t2-rullbo-a-rastplats-voxbron-carretera-310": {
-  "key": "9435e8e94a5f",
-  "status": "fail",
-  "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-29T18:11:36.150Z"
+  "key": "e75fdb4e62c5",
+  "status": "ok",
+  "km": 19.77,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:58.517Z"
  },
  "voxnan-t3-rastplats-voxbron-a-hylstrommen": {
-  "key": "e40b523f2f7f",
-  "status": "fail",
-  "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-29T18:11:42.095Z"
+  "key": "cf271cf797f0",
+  "status": "ok",
+  "km": 28.35,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-17T09:15:59.314Z"
  },
  "voxnan-t4-hylstrommen-a-vinstrommen-10-3": {
-  "key": "2f113d7b6698",
+  "key": "cda9a39cdbac",
   "status": "ok",
-  "km": 10.25,
+  "km": 27.24,
   "matched": true,
-  "at": "2026-12-29T18:11:47.961Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:16:00.098Z"
  },
  "voxnan-t5-vinstrommen-a-voxnabruck-17-4": {
-  "key": "58d364ad6ef7",
+  "key": "cda9a39cdbac",
   "status": "ok",
-  "km": 17.57,
+  "km": 27.24,
   "matched": true,
-  "at": "2026-12-29T18:11:53.607Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:16:00.882Z"
  },
  "voxnan-t6-voxnabruck-a-edsbyn-30-9": {
-  "key": "03578b5ee255",
+  "key": "157820723d44",
   "status": "ok",
-  "km": 30.44,
+  "km": 30.72,
   "matched": true,
-  "at": "2026-12-29T18:11:59.265Z"
+  "source": "wikiloc",
+  "at": "2026-12-17T09:16:01.658Z"
  },
  "vrbas-babin-potok-jajce": {
   "key": "c6a0e45ef437",

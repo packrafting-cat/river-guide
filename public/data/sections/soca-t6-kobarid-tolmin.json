@@ -137,6 +137,8 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=571",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/soca",
     "riverApp": "https://www.riverapp.net/en/river/525330b6e4b07b7d87251d3a",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180821724.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180821724.kml",
     "trailCode": "https://thetrailcode.com/rios/soca/kobarid-al-puente-de-volce-en-tolmin"
   },
   "companions": [
@@ -146,19 +148,48 @@
     "curro",
     "miguel-angel-hernandez"
   ],
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 46.21084,
+      "lon": 13.63538,
+      "pk": 5.61,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Desembarque",
+      "grade": null,
+      "lat": 46.1823,
+      "lon": 13.71821,
+      "pk": 13.45,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
-    "km": 13.78,
-    "matched": true
+    "km": 13.63,
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/soca/t6-kobarid-tolmin/",
   "engagement": null,
   "split": null,
-  "profile": null,
+  "profile": {
+    "km": 13.6,
+    "drop": 39,
+    "grad": 2.9,
+    "top": 4.5,
+    "src": "gpx"
+  },
   "durationEst": {
-    "min": 2,
-    "max": 3,
-    "text": "2–3 h",
-    "basis": "distancia y dificultad"
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "pendiente media de 2,9 m/km y dificultad"
   }
 }

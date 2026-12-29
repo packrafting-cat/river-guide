@@ -134,8 +134,20 @@
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMNhjN75jsyVPWdX-t9iAbX7S0NUNWxgYG-RjsMVRtBJr8_aEASuhFgzM2cs5wdt98PpfHiOxKKDCKU63dswiIRjuJ7YDOZEwFVfeR6BzaQgIpBd2ncV2dBcSJtxuISW6Tmu_LrWH3bDBj5X-sQG37D=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMNhjN75jsyVPWdX-t9iAbX7S0NUNWxgYG-RjsMVRtBJr8_aEASuhFgzM2cs5wdt98PpfHiOxKKDCKU63dswiIRjuJ7YDOZEwFVfeR6BzaQgIpBd2ncV2dBcSJtxuISW6Tmu_LrWH3bDBj5X-sQG37D=w2400-h2400-no-gm",
-  "gallery": null,
-  "albums": null,
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczMPynkQB2LOoBkcbM5CfJnpJb9uKoW-E7drXclQo4O0yGI0fo-sH5jha5jB0WR6-WwMFWzpIfM2HELb58YgFKzQuiVFA6Rs1LTG_zzhcrajmCK4fbSq",
+    "https://lh3.googleusercontent.com/pw/AP1GczPTGy2blV8eijuNnV1B6YIKnBqiPSh3l311X5reYrV48piFbc9pSdyw0rgeN2d4qMFKmIl_qxaK8KqYgNFBFcIrfvPg_4ZvcJhK8uOguBkfVnnQueLD",
+    "https://lh3.googleusercontent.com/pw/AP1GczNErAirn71mj4o-MS5OXKIguDZF4S4p0j13XL5Cn3b-h1ppXR4zCqhu_Ojm4fu77MMELxWRH-8DicVL6lvJROomQCYgScm93-_gw4EypE1Wd51ReLfe",
+    "https://lh3.googleusercontent.com/pw/AP1GczNCx62egtrifQC6KobrpdZhYRm0amXhjKLmmCCttDGiRTCrSnoKIaF_D__AddmFNkVGn4oXiXn_nt_cS8Pz0eHNBfjU9viWZ4TYVtE9jCBPo9EDgSc6",
+    "https://lh3.googleusercontent.com/pw/AP1GczODHQ0t0VSonWflh7QJXqedXZ_wfc_Fhuh21LcB9PmrpLMlprnB4yhEZtaTQlQjlfAWuyM7v2ox35z0jZ5131GSaDARpUcVsJklsHYAmWGhH6P4-rMq",
+    "https://lh3.googleusercontent.com/pw/AP1GczP3trtG7rvOlp4xVFLouFbdOkEEKi0xeiftmWi1xlcTIDccWgnSjEz9WKrm8yjTfWCUbWbmbdv0h8pT2TLbiDUWNcwrQF2vUbdyD5oDKOlqzUWBR4CS",
+    "https://lh3.googleusercontent.com/pw/AP1GczPXjAFXUkDfn5P4TRHIq6uRFsDncBe4dpka9INuwMZ9D7R_K89daqIJnLt9Ad7TJOg9Xh8Ex4bVd74fEbmVHRKMgYoMaQz7TPy42ZvLTNvUdLvi3ytc",
+    "https://lh3.googleusercontent.com/pw/AP1GczNYVio4rU7XvuwXk6KiZCLarMSJD144yIjhPwXOUomOiXRbkcAwNkeibkodww8Itcq0dRpNrP9BsMxtttYQNbqet8c5tM5wcvTfGrUEOsfEi38Yc3e6",
+    "https://lh3.googleusercontent.com/pw/AP1GczPI54JrIfG5h4OD6303o7BSXZVRdLuEzne0RQ8SifKAFvClzekoNVvAxSDyMxn3J62lfA7MAU732wf8gkaL9NpReoOHXfNRrCA__NwpDMO8LHGn91tI"
+  ],
+  "albums": [
+    "https://photos.app.goo.gl/CY9crMMRBeLahvzf7"
+  ],
   "imageCaption": null,
   "imageAlt": null,
   "videos": [
@@ -161,10 +173,64 @@
     "video": "https://www.youtube.com/watch?v=qCN3RJWxfDc",
     "photos": "https://photos.app.goo.gl/CY9crMMRBeLahvzf7",
     "riverApp": "https://www.riverapp.net/en/river/68396d684ee7d325bf99bc80",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178583653.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178583653.kml",
     "wwGuide": "https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/e89bd46c-e371-11ed-b6f0-d3eba56b23c8",
     "trailCode": "https://thetrailcode.com/rios/arachthos/del-puente-de-politsa-a-la-playa-de-via-natura-en-plaka"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "bridge",
+      "name": "2 puentes",
+      "grade": null,
+      "lat": 39.512,
+      "lon": 21.00683,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Klifki Waterfall",
+      "grade": null,
+      "lat": 39.49693,
+      "lon": 21.00996,
+      "pk": 2.11,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Katarráktēs Klíphkēs",
+      "grade": null,
+      "lat": 39.49678,
+      "lon": 21.00951,
+      "pk": 2.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Plaka Bridge",
+      "grade": null,
+      "lat": 39.46063,
+      "lon": 21.03005,
+      "pk": 7.72,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Via Natura Camping",
+      "grade": null,
+      "lat": 39.45289,
+      "lon": 21.03509,
+      "pk": 8.72,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 8.72,

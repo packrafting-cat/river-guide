@@ -126,12 +126,66 @@
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/garona/parcours:1073",
     "video": "https://youtu.be/7EoZs0eF3MY?si=JzS2ZtdfwYmk_ECb",
     "riverApp": "https://www.riverapp.net/en/river/5c5438105782af3c9c9aa90e",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182714964.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182714964.kml",
     "wwGuide": "https://whitewater.guide/regions/337eaf3a-4242-11e8-aa0e-5f41c51264f7/sections/422900be-71e1-11ea-b464-3fa7ac030dd6",
     "trailCode": "https://thetrailcode.com/rios/garona/pont-d-es-bordes-a-bossost"
   },
   "companions": [
     "luis-mora",
     "javi"
+  ],
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.73851,
+      "lon": 0.72328,
+      "pk": 0.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.75842,
+      "lon": 0.69391,
+      "pk": 3.74,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont deth Lop",
+      "grade": null,
+      "lat": 42.75989,
+      "lon": 0.69282,
+      "pk": 3.93,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont de Hèr",
+      "grade": null,
+      "lat": 42.77224,
+      "lon": 0.68735,
+      "pk": 5.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Canal",
+      "grade": null,
+      "lat": 42.77931,
+      "lon": 0.69119,
+      "pk": 6.68,
+      "desc": null,
+      "src": "gpx"
+    }
   ],
   "countries": [
     "España",

@@ -10,8 +10,8 @@
   "putIn": "Inicio cerca Olba",
   "takeOut": "Embalse Arenoso",
   "start": [
-    40.13271,
-    -0.625746
+    40.13563,
+    -0.62015
   ],
   "end": [
     40.10746,
@@ -156,26 +156,140 @@
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-rio-mijares-millars-olba-puebla-de-arenoso-181094032",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=17-FEflYeoNuna8bMQWh60ZeuYMUiicU",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mijares-2",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/181094032.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/181094032.kml",
     "trailCode": "https://thetrailcode.com/rios/mijares/olba-a-la-pasarela-de-los-lucas"
   },
   "companions": [
     "curro",
     "miguel-angel-hernandez"
   ],
+  "auto": {
+    "start": "gpx"
+  },
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente de madera Río Mijares",
+      "grade": null,
+      "lat": 40.13563,
+      "lon": -0.62011,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "bloques de piedras",
+      "grade": null,
+      "lat": 40.13006,
+      "lon": -0.61601,
+      "pk": 0.89,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Frontera Aragó Valencia",
+      "grade": null,
+      "lat": 40.12548,
+      "lon": -0.60956,
+      "pk": 1.73,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Antigua zona de acampada",
+      "grade": null,
+      "lat": 40.12155,
+      "lon": -0.61171,
+      "pk": 2.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 40.12067,
+      "lon": -0.61121,
+      "pk": 2.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 40.12014,
+      "lon": -0.61078,
+      "pk": 2.54,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Estación de aforo",
+      "grade": null,
+      "lat": 40.11561,
+      "lon": -0.60561,
+      "pk": 3.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 40.11387,
+      "lon": -0.60112,
+      "pk": 3.86,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "takeout",
+      "name": "Caos final",
+      "grade": null,
+      "lat": 40.10971,
+      "lon": -0.59991,
+      "pk": 4.34,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking Alternativo para solo caos",
+      "grade": null,
+      "lat": 40.1091,
+      "lon": -0.59717,
+      "pk": 4.6,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
-    "km": 6.4,
-    "matched": true
+    "km": 5.07,
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/mijares/escalada-y-excursiones-por-el-mijares-montanejos/",
   "engagement": null,
   "split": null,
-  "profile": null,
+  "profile": {
+    "km": 5,
+    "drop": 60,
+    "grad": 11.9,
+    "top": 21,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,
     "text": "1–1,5 h",
-    "basis": "distancia y dificultad"
+    "basis": "pendiente media de 11,9 m/km y dificultad"
   },
   "experts": [
     {

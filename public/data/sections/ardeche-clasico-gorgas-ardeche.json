@@ -167,8 +167,19 @@
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNt6_zs78olFmHfTNr5E1zLan6V9lYcoEt_iH__DEAJFUHUF3DWYmWJCWp8A2HCv5J0OM1ylo8g7N_gZKqg7u1tuBV6VdQ2TdkmAvt7BPyUKN94VX9lYQcp0TPg2tNr4fj76FBxTzQl-l24xx6ekV2d5w=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNt6_zs78olFmHfTNr5E1zLan6V9lYcoEt_iH__DEAJFUHUF3DWYmWJCWp8A2HCv5J0OM1ylo8g7N_gZKqg7u1tuBV6VdQ2TdkmAvt7BPyUKN94VX9lYQcp0TPg2tNr4fj76FBxTzQl-l24xx6ekV2d5w=w2400-h2400-no-gm",
-  "gallery": null,
-  "albums": null,
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczNhyp5zBLFQNkv9TGP1fE9lYfi9JsGDh_pWKqPGRFEb2HXgOKgiqvvjtO8ELpf7NLVBXAKxKC7O-EnM9eJzf53gCL_WtQ1011roGylCI2O9yDlIUIRO",
+    "https://lh3.googleusercontent.com/pw/AP1GczOJ-LI5xpl0Ocse0XjfoCsRPf3MP3DV_3KhJIQZHBDKxyP3LnQdrHZjPNZ8yqHcpYlvUNCQlzDYzqGz1Iayw_M8ThQckpbffekb7sfw8sSh3-VGAJG4",
+    "https://lh3.googleusercontent.com/pw/AP1GczMDacLysjB6gBiE7GEPTXIVjTsfl-lWeqAX3yPdLLm-20xYk693ZDFa2ZPYiR8sACvb0JhSqq43iwrF6F4xN13Gf_I0eXwf3yyDvrV2KM8g3YZh8rKd",
+    "https://lh3.googleusercontent.com/pw/AP1GczN6QITFsAPb-orsNbexIT7O-3Ww1MLxhBunjX4Qk8Kk_Dq7KaLjkhF5R75QjcBaVpCK17uqGwFJBn0W_9HmLFdv-lhHAn_bD_gYCrVOH6lpiilAykBA",
+    "https://lh3.googleusercontent.com/pw/AP1GczM9jTFGeMIkg9WjFAugP0gJ2kSHyyTvbBTNBrUXSuhHH84RUCsuStOqWT_Drtt4_z4J6nsuR7vT_m4OvBKigSltE2MAvz_A9P61eU0HMssNnzM7vZ7U",
+    "https://lh3.googleusercontent.com/pw/AP1GczOc0ZmHj5e_QCxqBNBLd7xj2ofAslb4o8nVTy8VMgKnrGVUxCbUuzA9F2QSXZ_3m3mRp2NcyTXImAW6suUAMV-FVPdooISIvJZhueJ2G6UJbyagG13F",
+    "https://lh3.googleusercontent.com/pw/AP1GczMdgvIPs_YrfV_RhAQazUEVPzj9--qC-EnE8DP0CzwShJsPQqxHsmqVCZyd28Jvhx87C0EVfQ4Ko_QrSAAQ89uSJmxtJ8Kbia9JlkwVEAIYFjnvzr7r"
+  ],
+  "albums": [
+    "https://photos.app.goo.gl/32ETGpjjiQTdDXtK9",
+    "https://photos.app.goo.gl/qEBaeYbu3L3oL9RQA"
+  ],
   "imageCaption": null,
   "imageAlt": null,
   "videos": [
@@ -213,6 +224,8 @@
     "photos": "https://photos.app.goo.gl/32ETGpjjiQTdDXtK9",
     "photos2": "https://photos.app.goo.gl/qEBaeYbu3L3oL9RQA",
     "riverApp": "https://www.riverapp.net/en/river/52a0c9dbe4b03f58295e7054",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177910642.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177910642.kml",
     "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d5cb35c2-2925-11e9-b3c9-fff717f8ba9d",
     "trailCode": "https://thetrailcode.com/rios/ardeche/del-embarcadero-publico-de-vallon-pont-d-arc-a-la-playa-de"
   },
@@ -222,19 +235,68 @@
     "ivan-casanovas"
   ],
   "repeats": 2,
+  "points": [
+    {
+      "type": "info",
+      "name": "Playa 1",
+      "grade": null,
+      "lat": 44.38143,
+      "lon": 4.41365,
+      "pk": 2.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 44.38401,
+      "lon": 4.41363,
+      "pk": 2.54,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont d'Arc",
+      "grade": null,
+      "lat": 44.38186,
+      "lon": 4.41622,
+      "pk": 2.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "MIrador",
+      "grade": null,
+      "lat": 44.37813,
+      "lon": 4.4188,
+      "pk": 3.08,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
-    "km": 28.91,
-    "matched": true
+    "km": 27.45,
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/ardeche/clasico-gorgas-ardeche/",
   "engagement": null,
   "split": null,
-  "profile": null,
+  "profile": {
+    "km": 27.4,
+    "drop": 37,
+    "grad": 1.3,
+    "top": 8.5,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 4.5,
     "max": 6.5,
     "text": "4,5–6,5 h",
-    "basis": "distancia y dificultad"
+    "basis": "pendiente media de 1,3 m/km y dificultad"
   }
 }

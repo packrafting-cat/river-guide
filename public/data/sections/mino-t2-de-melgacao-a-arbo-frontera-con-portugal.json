@@ -25,21 +25,6 @@
       "name": "Govin Kayak Galicia"
     }
   },
-  "books": [
-    {
-      "id": "kayak-en-galicia",
-      "title": "Kayak en Galicia",
-      "river": true,
-      "note": "trata este río",
-      "author": "Andrés Sio González",
-      "publisher": "Le Canotier",
-      "year": "1996",
-      "lang": "Castellano y francés",
-      "cover": "/img/libros/kayak-en-galicia.jpg",
-      "url": "https://www.canotier.com/fr/kayak-en-galicia",
-      "ours": true
-    }
-  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -93,7 +78,9 @@
     "blog": "https://blog.packrafting.cat/packraft-kayak-aguas-bravas-inflable-en-el-rio-mino",
     "wikiloc": "https://loc.wiki/t/259375902?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1EAseq_itff5mNWQ0NFvpfJcHZehoknc",
-    "riverApp": "https://www.riverapp.net/en/river/6b0de1b7a1e241bce1d7fdf5"
+    "riverApp": "https://www.riverapp.net/en/river/6b0de1b7a1e241bce1d7fdf5",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/259375902.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/259375902.kml"
   },
   "companions": [
     "oscar-perez",
@@ -103,6 +90,28 @@
     "fredy"
   ],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 42.10838,
+      "lon": -8.29562,
+      "pk": 1.97,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.10776,
+      "lon": -8.29632,
+      "pk": 2.05,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": [
     "España-Portugal",
     "España",

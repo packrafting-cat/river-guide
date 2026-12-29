@@ -7,15 +7,15 @@
   "area": "Abisko Canyon",
   "basin": "Torne",
   "basinChain": "Torne › Torneträsk › Abiskojåkka",
-  "putIn": "Cañon de Abisko",
-  "takeOut": "Cañon de Abisko",
+  "putIn": "Inicio del track GPS",
+  "takeOut": "Final del track GPS",
   "start": [
     68.33629,
     18.75744
   ],
   "end": [
-    68.358155,
-    18.772702
+    68.36817,
+    18.79339
   ],
   "km": 5,
   "duration": null,
@@ -89,23 +89,67 @@
   "links": {
     "blog": "https://blog.packrafting.cat/canon-abisko-national-park-suecia-packraft-e-inicio-del-tramo-del-camino-del-rei-kungsleden-suecia",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/ojo-no-se-ni-si-de-puede-hacerpackrafting-abisko-pura-fantasia-180784996",
-    "photos": "https://photos.app.goo.gl/gvpjnE9qcMTcaGGTA"
+    "photos": "https://photos.app.goo.gl/gvpjnE9qcMTcaGGTA",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180784996.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180784996.kml"
   },
   "companions": [],
   "companionsOthers": 1,
+  "auto": {
+    "end": "gpx"
+  },
+  "points": [
+    {
+      "type": "putin",
+      "name": "Cañon de Abisko",
+      "grade": null,
+      "lat": 68.3574,
+      "lon": 18.7727,
+      "pk": 2.75,
+      "desc": null,
+      "src": "auto"
+    },
+    {
+      "type": "takeout",
+      "name": "Cañon de Abisko",
+      "grade": null,
+      "lat": 68.35815,
+      "lon": 18.7727,
+      "pk": 2.82,
+      "desc": null,
+      "src": "auto"
+    },
+    {
+      "type": "info",
+      "name": "Tunel xungo de cojones",
+      "grade": null,
+      "lat": 68.35955,
+      "lon": 18.77524,
+      "pk": 3.02,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
-    "km": 2.85,
-    "matched": true
+    "km": 4.41,
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/abiskojakka/abisko-canyon/",
   "engagement": null,
   "split": null,
-  "profile": null,
+  "profile": {
+    "km": 4.4,
+    "drop": 51,
+    "grad": 11.6,
+    "top": 26.7,
+    "src": "gpx"
+  },
   "durationEst": {
-    "min": 0.5,
-    "max": 1,
-    "text": "0,5–1 h",
-    "basis": "distancia y dificultad"
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "pendiente media de 11,6 m/km y dificultad"
   }
 }

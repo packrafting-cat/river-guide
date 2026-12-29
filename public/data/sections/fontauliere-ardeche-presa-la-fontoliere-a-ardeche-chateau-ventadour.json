@@ -141,10 +141,26 @@
     "rangeGauge": "rivermap"
   },
   "profileRef": null,
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPA3eJ8xmSDdTsRT66b6GbL1i750fqVia_3QtsPubpeYf_Oq1Mwkt7OghAAbM59REHjmyGUx7CDMqfMAnie9amz7eEHzQuuIqWWq8HTrbLVsUBU8KIC",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPA3eJ8xmSDdTsRT66b6GbL1i750fqVia_3QtsPubpeYf_Oq1Mwkt7OghAAbM59REHjmyGUx7CDMqfMAnie9amz7eEHzQuuIqWWq8HTrbLVsUBU8KIC",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczPA3eJ8xmSDdTsRT66b6GbL1i750fqVia_3QtsPubpeYf_Oq1Mwkt7OghAAbM59REHjmyGUx7CDMqfMAnie9amz7eEHzQuuIqWWq8HTrbLVsUBU8KIC",
+    "https://lh3.googleusercontent.com/pw/AP1GczOdWrn0HcqPrREJFa7IfvtRKGUYUl5ogB0lKudPKYR4XX_bhPaiMYJUdaxyN_rQLW8IyiWc5D4QcHuoCCj6dFEHkBqasful6Dk_v9xif_aDjQvj3TwJ",
+    "https://lh3.googleusercontent.com/pw/AP1GczN54TVYxXof-9nOb4bCjCpq3GrEDPk_nPiR8LIVplT1g-Ob8wbJPwY1mYw226mW1c-qo_xjHEtmIeTCKaCapUPzdL-14vgDC1Yuk6-c2UnJ74CBaTl-",
+    "https://lh3.googleusercontent.com/pw/AP1GczPqs5PUVogpf-RnWRs9JOEqm9Re-tNFH7AYzLnbgM7RJ6Qsy--CSOVDh4sVB8k6JxYgK2GPc3ejyUaWt5b07JostyYVB6gAEdhmM6RpNfP2ohdMMM7j",
+    "https://lh3.googleusercontent.com/pw/AP1GczPiyDWhjwahSQXzCZrlTfJ3peUEKN9W6yft_W2UqsZMWSBKKLsEm4WRDeUhLZvyTcsGaKpCfK9JSr62PkJ10Y39XizkFhcIfWzAAclumqtVMXlrcIvS",
+    "https://lh3.googleusercontent.com/pw/AP1GczMoLnc5AghQjNBvENZlKNOErj6YAhSLTieJWLULPrrFpOn_koKTKwIY9MJ6p2I6rnV6XDkwTyphIu33UWQshcRYIfssTy3Akxx7emlaQRcUwvLcsCXe",
+    "https://lh3.googleusercontent.com/pw/AP1GczOuVeYxqw3UWadSkK2y98AXA9LNGkRt_lrZe12BCt8Rg-bm0wwlyU48VC__LiJydSawH61q-uZM4AUriQ5Q1apScgZjc1DgSH8OxMh7_MFmWnaSBZoV",
+    "https://lh3.googleusercontent.com/pw/AP1GczP88Zu0mcWvar02ABFDeDdhN-lbOMGd4JLongTmqBfZUODgsOVAjcM5xDeuE77Oy1dSTsMlHQsZKTebtCeht1kxLXjUhcugNR1-owWsNiIPqMGRd2fy",
+    "https://lh3.googleusercontent.com/pw/AP1GczM2fSXF4ilzOL4ucevqBhYSCNIMLUXIlLRSmwREWtrus1Sn5BKFr_M3qJ13C87QTmabbhEB3aaE3yFVKLlaZncnejtCHk1Lnfu8Y2muP-kV9VQWrpfB",
+    "https://lh3.googleusercontent.com/pw/AP1GczNRRFY1i2BdAHewuqT0HyWWglAMGnHvE8SKAbyvBvQ_WZCt61F_c5NrgG4QrJp0fitwMkIE7yIZh6nKeH718SP_hmodFCaIbxHo5JVxnuRpr17clKHQ",
+    "https://lh3.googleusercontent.com/pw/AP1GczPcmYVlsePddFHqqbLM_OQwWvEyJbCmvsuFt7rdOMx2SirIEmziL6S8-urtfirj5_pYnmBctQHIBDI8ZzYQd0LrPX9xf5JYq5a1Z1SHDrTvHX6LSnxl",
+    "https://lh3.googleusercontent.com/pw/AP1GczP3Ij4mkXxJ9FHYHYe9RxSUoaKwZ1xvM2FwHfQEBvTaqNkZLhDHTKYukMK5mD6oQqqj5pg2krCTJvEY2-X79H2RfQGiS-W0tkuOQUoyAD5wb2lLtYsd",
+    "https://lh3.googleusercontent.com/pw/AP1GczMb-DxqMUcs0k0AcqC1TsuqjdcC4ZCv6QD-VqpLujr5bMwQsoWol2U2IfSK6BEHZvQWkmAZKzeosX24Zvd7XaQNuwoyDEJPtxMnMjFBjh1BjQUiOvD_"
+  ],
+  "albums": [
+    "https://photos.app.goo.gl/vZipAYARVnBvHnsUA"
+  ],
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
@@ -156,23 +172,124 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/fontauliere",
     "photos": "https://photos.app.goo.gl/vZipAYARVnBvHnsUA",
     "riverApp": "https://www.riverapp.net/en/river/68d7d27ed6deea268ed3e068",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177949773.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177949773.kml",
     "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/7f34ba32-9a63-11f1-9177-c3a3cd27e548"
   },
   "companions": [],
   "companionsOthers": 1,
+  "points": [
+    {
+      "type": "weir",
+      "name": "Presa",
+      "grade": null,
+      "lat": 44.69034,
+      "lon": 4.27221,
+      "pk": 0.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Embarque",
+      "grade": null,
+      "lat": 44.68951,
+      "lon": 4.27277,
+      "pk": 0.36,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Tobogan curvo con salto final de unos 3m",
+      "grade": null,
+      "lat": 44.68775,
+      "lon": 4.28255,
+      "pk": 1.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 44.68741,
+      "lon": 4.28359,
+      "pk": 1.29,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapido",
+      "grade": null,
+      "lat": 44.68216,
+      "lon": 4.28259,
+      "pk": 1.9,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapido muy interesante entre dos rocas",
+      "grade": null,
+      "lat": 44.68184,
+      "lon": 4.28348,
+      "pk": 1.98,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Salto",
+      "grade": null,
+      "lat": 44.68007,
+      "lon": 4.2843,
+      "pk": 2.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Passo nivel IV, se puede evitar con un salto con buff",
+      "grade": "IV",
+      "lat": 44.67139,
+      "lon": 4.28647,
+      "pk": 3.42,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Aiguabarreig Ardeche i Fontoliere",
+      "grade": null,
+      "lat": 44.66914,
+      "lon": 4.28864,
+      "pk": 3.85,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
-    "km": 3.88,
-    "matched": true
+    "km": 4.36,
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/fontauliere-ardeche/presa-la-fontoliere-a-ardeche-chateau-ventadour/",
   "engagement": null,
   "split": null,
-  "profile": null,
+  "profile": {
+    "km": 4.3,
+    "drop": 65,
+    "grad": 14.9,
+    "top": 20.6,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,
     "text": "1–1,5 h",
-    "basis": "distancia y dificultad"
+    "basis": "pendiente media de 14,9 m/km y dificultad"
   }
 }

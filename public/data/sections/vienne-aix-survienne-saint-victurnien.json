@@ -8,10 +8,10 @@
   "basin": "Loira",
   "basinChain": "Loira › Vienne",
   "putIn": "Parking Estación Tren Aix Sur Vienne",
-  "takeOut": "CKC Canoë Kayak Club",
+  "takeOut": "Final del track GPS",
   "start": [
-    45.796208,
-    1.133355
+    45.79713,
+    1.144
   ],
   "end": [
     45.87667,
@@ -82,10 +82,22 @@
     ]
   },
   "profileRef": null,
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPFO_2egvp3BfEWKmchRngF7JoVeZLTYVLKQZSx99MaRzPaRQh5Q4CtH8TiRbUeN11s5fjxdMdI_e8hGsbnm9tPNmxg2xT9688sabZkkZXO18ElJC40",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPFO_2egvp3BfEWKmchRngF7JoVeZLTYVLKQZSx99MaRzPaRQh5Q4CtH8TiRbUeN11s5fjxdMdI_e8hGsbnm9tPNmxg2xT9688sabZkkZXO18ElJC40",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczPFO_2egvp3BfEWKmchRngF7JoVeZLTYVLKQZSx99MaRzPaRQh5Q4CtH8TiRbUeN11s5fjxdMdI_e8hGsbnm9tPNmxg2xT9688sabZkkZXO18ElJC40",
+    "https://lh3.googleusercontent.com/pw/AP1GczNtNsWKDrrLLimGYWWQCX5hK4SvkxE0o6KH58Fh2-yTS33MUjm8gQYt6Y0PZ9Zj2WSsVJ5vXf1Nnl_0itKBKPQQa2Mg0D_61KMzE5TA3amCYAOfhERC",
+    "https://lh3.googleusercontent.com/pw/AP1GczO86Z8Cmoz8zQA9l-k9C1RhXjZZmEzA-EQ3F2LMVbgAaq8c3ftJw07hBhSQR35jky8betjLOD41-I7yxP5S3gjT_Ev-j2tgZv8cpuhjs1k46myoqMrV",
+    "https://lh3.googleusercontent.com/pw/AP1GczPPSwsnN1LNPaVNICIuwF1uBxQPDvFRmxOYDGDIx8nOlU0RrFBftGJkZCsQm0Cz3FPOryAQ291nj5_BfC-ntNh1XG1xBXKPBaDmyXUupPijFJeJVrv0",
+    "https://lh3.googleusercontent.com/pw/AP1GczNOJpB6WpWciVr0aTSC0yYBlK7EsZICyd9FhZJlfq9wJ-u4Q18ct-soXGC1ZE2JD71wKoE7EdeH3YWln1yICWEADJAxOXNzcGMIIWzbz6MkbCUsNHws",
+    "https://lh3.googleusercontent.com/pw/AP1GczMaSZlTOsmsEa1yD4wEZBwSr65cUmaCkXnbXoJEZ4LYDWn-_a1OF1rF3Nl3kC4byveuLzspT2VBYbIzwczBrJ1tFkjkJknsIxk8H5Ral3TE_H19Il3j",
+    "https://lh3.googleusercontent.com/pw/AP1GczPEGJgUmJw274ac9rP-AjxjEY_gjBAEX1L8v_6s9E0ng92UAMskj3gsyhdhNtjgzjJYgb3-9KhhXpYpta5JOEZn9LfCBb-xlO5wWJWyIglUw8JxLhjf",
+    "https://lh3.googleusercontent.com/pw/AP1GczO5S2pBgm1AfqXlNItdSgHMOPpNv5ujFVNBMRk-xF130oZEk_5aZxbhMIcb4y1ursDiR1VaG4_eRAV92X1BXBb6ugBpZ11k7tYjsSGMaRonc_zrrClN"
+  ],
+  "albums": [
+    "https://photos.app.goo.gl/Sk7chGuTZgKbJqHm6",
+    "https://photos.app.goo.gl/3krAuDKXun8akQLz8"
+  ],
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
@@ -96,22 +108,56 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/vienne-haute-et-moyenne",
     "photos": "https://photos.app.goo.gl/Sk7chGuTZgKbJqHm6",
     "photos2": "https://photos.app.goo.gl/3krAuDKXun8akQLz8",
-    "riverApp": "https://www.riverapp.net/en/river/66a3650b90f4352e4061b216"
+    "riverApp": "https://www.riverapp.net/en/river/66a3650b90f4352e4061b216",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121634673.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121634673.kml"
   },
   "companions": [],
+  "auto": {
+    "start": "gpx"
+  },
+  "points": [
+    {
+      "type": "putin",
+      "name": null,
+      "grade": null,
+      "lat": 45.79621,
+      "lon": 1.13335,
+      "pk": 0.96,
+      "desc": null,
+      "src": "auto"
+    },
+    {
+      "type": "takeout",
+      "name": "CKC Canoë Kayak Club",
+      "grade": null,
+      "lat": 45.87575,
+      "lon": 1.01853,
+      "pk": 17.22,
+      "desc": null,
+      "src": "auto"
+    }
+  ],
   "countries": null,
   "track": {
-    "km": 17.09,
-    "matched": true
+    "km": 18.01,
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/vienne/aix-survienne-saint-victurnien/",
   "engagement": null,
   "split": null,
-  "profile": null,
+  "profile": {
+    "km": 18,
+    "drop": 22,
+    "grad": 1.2,
+    "top": 3.6,
+    "src": "gpx"
+  },
   "durationEst": {
-    "min": 3,
-    "max": 4.5,
-    "text": "3–4,5 h",
-    "basis": "distancia y dificultad"
+    "min": 4,
+    "max": 5.5,
+    "text": "4–5,5 h",
+    "basis": "pendiente media de 1,2 m/km y dificultad"
   }
 }

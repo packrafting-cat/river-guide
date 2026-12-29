@@ -79,10 +79,21 @@
     ]
   },
   "profileRef": null,
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPRBPDE5jw0FXWkAUHS0nBIOIWRyBFDZF4ZNCu7lCfGdHlDmDunX5_9cpSxgCHlvK21Hj0V5PqlN_1_rYQA94m7bt85FNSFwF0PAD4ovfXBC3bSafkr",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPRBPDE5jw0FXWkAUHS0nBIOIWRyBFDZF4ZNCu7lCfGdHlDmDunX5_9cpSxgCHlvK21Hj0V5PqlN_1_rYQA94m7bt85FNSFwF0PAD4ovfXBC3bSafkr",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczPRBPDE5jw0FXWkAUHS0nBIOIWRyBFDZF4ZNCu7lCfGdHlDmDunX5_9cpSxgCHlvK21Hj0V5PqlN_1_rYQA94m7bt85FNSFwF0PAD4ovfXBC3bSafkr",
+    "https://lh3.googleusercontent.com/pw/AP1GczMvTBS5ONlHA5WckKegS2FVyrX8qFZTz26x-v508B60TB9wgnQk-2xrwJhRIIw4rd0rRAL6MmJunUDIX8PYvVJk9yvqJf2SqIUaHNG9IBO114PTZeCg",
+    "https://lh3.googleusercontent.com/pw/AP1GczMFXUm-QkAebPC3II5vyGscPy7P25Tb27xcaMMAY8WosdEOGdwdWqDbbaccFG0hNWliSG2VFYP_nnmDyi-_k1fh7HUWyAHmv4h_6LfGA0cHdObG7TV8",
+    "https://lh3.googleusercontent.com/pw/AP1GczOotMrbnCKc2hUMmwWnmWFQVgaCxjYRGpOfeCi15OAZmE8thwPm-Eod3I1QhDbjAEZhglIzsf1512oPRaeTxCroNzwxIZAS3dv8OniUCd3WFHRMdKXO",
+    "https://lh3.googleusercontent.com/pw/AP1GczO3PSJzxVSOLo4i1xDmm4Bl3WxkRsjNLxaz66fXtIiwfhKkYyIG1wUUsOErAJYFwsRWsKX1AVFXR4-xYb7A2WGk94j5SoCUu-tu_7HrsMw-w6I8qyTF",
+    "https://lh3.googleusercontent.com/pw/AP1GczNxE3jSkYpPHr1C5Ob_xzgjWRUqIrCIqAGGbHO20PblOLJ6OZFCcvX2Y3Mtb34OKEzftIy28317OKShisTrjvvxyhPSkOFSarcc35qSn4Kfs1tsD9Ns",
+    "https://lh3.googleusercontent.com/pw/AP1GczOPUtqKGLhASpkyNw8Q0_hQLXOF8gJmiAeiCdr7rjBfJz9BztVxeUoUPV2ytxrMKK2KPRbRbW36Tc_TgTxM3Cp78zovd_rYmW7f55GDQ-7xEoGorwMA",
+    "https://lh3.googleusercontent.com/pw/AP1GczMdVaIs7Y7WH6xPiPrIZSMm6jfjxGMIwqUcyD9IRp4M41hGBtXRI8FIMz54uRawQDGFR5Quat4DfXD38t1GdrA43vcrK218nzk7mRvtgLjVhf_bcJQL"
+  ],
+  "albums": [
+    "https://photos.app.goo.gl/7NRTrMJBqZE1RcLY7"
+  ],
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
@@ -92,22 +103,73 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Sella",
     "photos": "https://photos.app.goo.gl/7NRTrMJBqZE1RcLY7",
     "riverApp": "https://www.riverapp.net/en/river/6b228b4fb4c1f3fc579e36f8",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182504233.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182504233.kml",
     "trailCode": "https://thetrailcode.com/rios/sella/arriondas-hasta-santianes"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Puente Arriondas",
+      "grade": null,
+      "lat": 43.38949,
+      "lon": -5.18334,
+      "pk": 0.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pasarela de Fuentes",
+      "grade": null,
+      "lat": 43.40178,
+      "lon": -5.14045,
+      "pk": 4.93,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente de Toraño",
+      "grade": null,
+      "lat": 43.41155,
+      "lon": -5.12312,
+      "pk": 7.41,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente de San Roman",
+      "grade": null,
+      "lat": 43.43171,
+      "lon": -5.06367,
+      "pk": 15.86,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
-    "km": 16.29,
-    "matched": true
+    "km": 15.97,
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/sella/descenso-internacional-del-sella/",
   "engagement": null,
   "split": null,
-  "profile": null,
+  "profile": {
+    "km": 16,
+    "drop": 23,
+    "grad": 1.4,
+    "top": 2.5,
+    "src": "gpx"
+  },
   "durationEst": {
-    "min": 3,
-    "max": 4.5,
-    "text": "3–4,5 h",
-    "basis": "distancia y dificultad"
+    "min": 2.5,
+    "max": 4,
+    "text": "2,5–4 h",
+    "basis": "pendiente media de 1,4 m/km y dificultad"
   }
 }

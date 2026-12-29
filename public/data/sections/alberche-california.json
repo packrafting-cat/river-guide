@@ -113,7 +113,9 @@
     "wikiloc": "https://es.wikiloc.com/rutas-kayac/kayak-rio-alberche-t2-tramo-california-212396121",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=11dIvX_G_1-9sAR-IwV6JDNwSnSg7R6A",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Alberche",
-    "kayakingSpain": "https://drive.google.com/file/d/1Ws_hD0T1yQlYsFeH6j0Bnn_Sp9V91J2y/view?usp=sharing"
+    "kayakingSpain": "https://drive.google.com/file/d/1Ws_hD0T1yQlYsFeH6j0Bnn_Sp9V91J2y/view?usp=sharing",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/212396121.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/212396121.kml"
   },
   "countries": null,
   "track": {

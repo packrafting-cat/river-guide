@@ -80,10 +80,18 @@
     ]
   },
   "profileRef": null,
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczO_TdeYOkNWrDwnEu78D1eTxjBP3cAtneiCIIVnx96cCmNCIAWRK3oS5pfCITw691is2fJucsPsjJAP6Xy7EljJrtq08z8fFaoUFQaB3FJoXqOdnb1i",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczO_TdeYOkNWrDwnEu78D1eTxjBP3cAtneiCIIVnx96cCmNCIAWRK3oS5pfCITw691is2fJucsPsjJAP6Xy7EljJrtq08z8fFaoUFQaB3FJoXqOdnb1i",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczO_TdeYOkNWrDwnEu78D1eTxjBP3cAtneiCIIVnx96cCmNCIAWRK3oS5pfCITw691is2fJucsPsjJAP6Xy7EljJrtq08z8fFaoUFQaB3FJoXqOdnb1i",
+    "https://lh3.googleusercontent.com/pw/AP1GczMmZ4zAFbaOiMBhxbbJz3Pqvlm0Y_Hy-YgsdtsNakJjttlORhqbuQ259ckTn7nv-pKbDQ_OwB7y3tFf8_ePjCB0FS77Ms6e5rRBQjmOpZTuoKJfgCPg",
+    "https://lh3.googleusercontent.com/pw/AP1GczMOjWTIo3JZ6OE6uS09wgK66BfjuJGS9qFIa0sVOQNiPn_0r_nrzSaE0BwT_q0ygh9yOzNGfoGRoW6s1tvYQEnkaOqHzalc7FXnN_Bv8U3ubu6wpuOX",
+    "https://lh3.googleusercontent.com/pw/AP1GczPM6dC73lwH5OYZMJDdRebq2CJGed9Q8xuH_TcleqgK3ZUuD6tpL3HeGGRARdgXHiLKipLk7t5UBv9-_fAl0d-TJQix9tBV_L4ET43Imy88qBhawMHY"
+  ],
+  "albums": [
+    "https://photos.app.goo.gl/hBbxJ3dmHctk7son9",
+    "https://photos.app.goo.gl/xpxhL29a9gCzxwk59"
+  ],
   "imageCaption": null,
   "imageAlt": null,
   "videos": [
@@ -101,22 +109,38 @@
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-bici-juutuanjoki-river-janikoski-rapids-145718222",
     "video": "https://youtu.be/JmYgjGVgN-g",
     "photos": "https://photos.app.goo.gl/hBbxJ3dmHctk7son9",
-    "photos2": "https://photos.app.goo.gl/xpxhL29a9gCzxwk59"
+    "photos2": "https://photos.app.goo.gl/xpxhL29a9gCzxwk59",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/145718222.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/145718222.kml"
   },
   "companions": [],
   "countries": null,
   "track": {
-    "km": 7.3,
-    "matched": true
+    "km": 19.93,
+    "matched": true,
+    "source": "gpx",
+    "loop": true
   },
   "page": "/rios/juutuanjoki/ultimo-tramo-janikoski-rapids-ivaloki-lake-inari/",
   "engagement": null,
-  "split": null,
-  "profile": null,
+  "split": {
+    "river": 6.9,
+    "before": 0,
+    "after": 13,
+    "mode": "bike",
+    "src": "hoja"
+  },
+  "profile": {
+    "km": 9.2,
+    "drop": 23,
+    "grad": 2.5,
+    "top": 5.7,
+    "src": "gpx"
+  },
   "durationEst": {
-    "min": 1.5,
-    "max": 2.5,
-    "text": "1,5–2,5 h",
-    "basis": "distancia y dificultad"
+    "min": 3,
+    "max": 4,
+    "text": "3–4 h",
+    "basis": "pendiente media de 2,5 m/km y dificultad y 13 km en bici"
   }
 }

@@ -83,10 +83,24 @@
     ]
   },
   "profileRef": null,
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPt-fUAekaKj6B8ktmCpXp9WdjMpmAZpbgIdBhkjzDkCdRKxXBzyuCQ0Heuj977TCOS_91vUvvp6HhF6K8APqR12RoliZML_2XlecS9lE1DS6Nv99Ni",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPt-fUAekaKj6B8ktmCpXp9WdjMpmAZpbgIdBhkjzDkCdRKxXBzyuCQ0Heuj977TCOS_91vUvvp6HhF6K8APqR12RoliZML_2XlecS9lE1DS6Nv99Ni",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczPt-fUAekaKj6B8ktmCpXp9WdjMpmAZpbgIdBhkjzDkCdRKxXBzyuCQ0Heuj977TCOS_91vUvvp6HhF6K8APqR12RoliZML_2XlecS9lE1DS6Nv99Ni",
+    "https://lh3.googleusercontent.com/pw/AP1GczMAXXLvr4VfasaJ0744GcAfTqtTbfVnGOGWQqmPKFoSwjWUA1Z_9YyYhQbbS7O-TtUv-XfExQ2q0wRaDkrKi_9VXrreVezIXo_KnUeot7vplmHAz_y6",
+    "https://lh3.googleusercontent.com/pw/AP1GczMgcPpzhpB5yqK95XhtKUs63TMXwHyd38KKi6bfJ1aYGe5AvwG1aCGScltbgT4hq7Mt4A34oOmmvL7LQ_gqrbFCOX9mQF-Nctqr1MYZtivvkWGJx8Jn",
+    "https://lh3.googleusercontent.com/pw/AP1GczOUbf36S5elaY0OiE59EY1V4TuxFfr6XUf_sIwtJR9Gan2IScuJ4qgvEtmUsrTHl_0v7WNyX5ir_SOqFTNe_yUoyiVvbBaUoV1jFbX3fmt5wlPhQSaq",
+    "https://lh3.googleusercontent.com/pw/AP1GczOOFUgBR1GbQpaTQ9VsO43Yk7AWItbPAwyufiH4Og-yATvw5qeeF59tzoE0T4tZOXNuy8QMFNaRr-ajM21KrvuZPLL94waKLxFz4T-PM5KJs0TlOMYM",
+    "https://lh3.googleusercontent.com/pw/AP1GczNkVXFu7MlKHxg68FB4luyDueIY3fBZJJWERf5mS71-s7CPqB6bvx7aNbAVI-DmiaXB5YidErcyKuPLwIaCihMPsBJtsnqh--D9k-NHnyL2a_D9UV-S",
+    "https://lh3.googleusercontent.com/pw/AP1GczOSc0jSIUrEgxOWxmhKnhyILAdMc58xhFE3mZSaN968UnIiLwHk84OED4OMIa9wBJcK4fslRkZAchGcAZ4xKohNJjBGNcdpXYM0sGM_qyJXhjTeLK1N",
+    "https://lh3.googleusercontent.com/pw/AP1GczM7uNKYBhLLwA6k6k3Z6ZR7CNJ7Ifr1csE4VxGIUl-6N7KLeJy56CwwsWCb0Z62C3zjmdWgRlEKDPc57nnn96ccRBJ0j7_COfgwuDRKSIbn2-zl7LHb",
+    "https://lh3.googleusercontent.com/pw/AP1GczNSNuRv3g5Z3MG6dkk_lFnj3Q10ZJamD4JzqbrZZP0Kf8XTD_07Pawiv6cIKZqSa0KYLvDKdwFskP7rL-2Aa5W4ePhBjqk1osgleEdEkcEweHSl8Lj9",
+    "https://lh3.googleusercontent.com/pw/AP1GczPBim9HFG5mS_8tEEstoqPTCd7UDWxGj0Dk8JwNlQDvodF5Htc1ewW5x1inbtNz-oOWJ519GqHzwSCgRqivni4OwKHl_XVmuBv1u4ypZjvp-YvQs5PM"
+  ],
+  "albums": [
+    "https://photos.app.goo.gl/XCAeAKG4D3QdmVia8",
+    "https://photos.app.goo.gl/ouV743DCJnGtBtBu5"
+  ],
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
@@ -97,19 +111,103 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Voxnan",
     "photos": "https://photos.app.goo.gl/XCAeAKG4D3QdmVia8",
     "photos2": "https://photos.app.goo.gl/ouV743DCJnGtBtBu5",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/238639871.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/238639871.kml",
     "trailCode": "https://thetrailcode.com/rios/voxnan/voxbron-al-refugio-de-hylstrommen"
   },
   "companions": [],
+  "points": [
+    {
+      "type": "camp",
+      "name": "Refugio, picnic y lavabos.",
+      "grade": null,
+      "lat": 61.67473,
+      "lon": 15.05464,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 61.66797,
+      "lon": 15.05894,
+      "pk": 0.78,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido clase III",
+      "grade": "III",
+      "lat": 61.65704,
+      "lon": 15.06266,
+      "pk": 2.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido",
+      "grade": null,
+      "lat": 61.63162,
+      "lon": 15.11498,
+      "pk": 6.46,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Parking",
+      "grade": null,
+      "lat": 61.62986,
+      "lon": 15.13367,
+      "pk": 7.7,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápido clase V Hylstrommen",
+      "grade": "V",
+      "lat": 61.50652,
+      "lon": 15.29983,
+      "pk": 28.33,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Refugio",
+      "grade": null,
+      "lat": 61.50697,
+      "lon": 15.29693,
+      "pk": 28.35,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 28.35,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/voxnan/t3-rastplats-voxbron-a-hylstrommen/",
   "engagement": null,
   "split": null,
-  "profile": null,
+  "profile": {
+    "km": 28.3,
+    "drop": 73,
+    "grad": 2.6,
+    "top": 18.2,
+    "src": "gpx"
+  },
   "durationEst": {
-    "min": 5,
-    "max": 7,
-    "text": "5–7 h",
-    "basis": "distancia y dificultad"
+    "min": 6,
+    "max": 8.5,
+    "text": "6–8,5 h",
+    "basis": "pendiente media de 2,6 m/km y dificultad"
   }
 }

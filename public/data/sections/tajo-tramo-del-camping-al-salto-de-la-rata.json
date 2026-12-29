@@ -105,10 +105,64 @@
   "links": {
     "blog": "https://blog.packrafting.cat/t1-camping-la-serradora-salto-de-la-rata-packraft-rio-tajo",
     "wikiloc": "https://es.wikiloc.com/rutas-kayac/tramo-del-camping-al-salto-de-la-rata-14209876",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=17LtC_BQS4X5nBMnK3JBpj2De-Pox-N4"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=17LtC_BQS4X5nBMnK3JBpj2De-Pox-N4",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/14209876.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/14209876.kml"
   },
   "companions": [
     "angel-benedito"
+  ],
+  "points": [
+    {
+      "type": "camp",
+      "name": "Playa Camping La Serradora",
+      "grade": null,
+      "lat": 40.59339,
+      "lon": -1.92981,
+      "pk": 0,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Playa Puente del Martinete",
+      "grade": null,
+      "lat": 40.60002,
+      "lon": -1.9471,
+      "pk": 1.81,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Peligro Sifón",
+      "grade": null,
+      "lat": 40.60012,
+      "lon": -1.95486,
+      "pk": 2.56,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Primer Salto",
+      "grade": null,
+      "lat": 40.60245,
+      "lon": -1.95657,
+      "pk": 2.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Santo de la Rata",
+      "grade": null,
+      "lat": 40.60258,
+      "lon": -1.95661,
+      "pk": 2.9,
+      "desc": null,
+      "src": "gpx"
+    }
   ],
   "countries": null,
   "track": {

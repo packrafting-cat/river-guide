@@ -1,6 +1,6 @@
 {
  "pages": 5464,
- "missing": 3614,
+ "missing": 3746,
  "list": [
   {
    "t": "Menú",
@@ -64,7 +64,7 @@
   },
   {
    "t": "(ODbL)",
-   "pages": 2340,
+   "pages": 2269,
    "langs": [
     "en",
     "ca",
@@ -72,7 +72,7 @@
     "it",
     "pl"
    ],
-   "example": "/rios/aar/thun-berna/"
+   "example": "/rios/aare/aareschlucht-rm109/"
   },
   {
    "t": "ODbL 1.0",
@@ -543,18 +543,6 @@
    "example": "/rios/defereggenbach-schwarzach/"
   },
   {
-   "t": "Kayak en Galicia",
-   "pages": 36,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/libros/"
-  },
-  {
    "t": "Packrafting.cat: II",
    "pages": 36,
    "langs": [
@@ -565,6 +553,18 @@
     "pl"
    ],
    "example": "/rios/alberche/burgohondo-navaluenga/"
+  },
+  {
+   "t": "Kayak en Galicia",
+   "pages": 35,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/libros/"
   },
   {
    "t": "III+",
@@ -627,30 +627,6 @@
    "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
   },
   {
-   "t": "Andrés Sio González",
-   "pages": 33,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
-  },
-  {
-   "t": "Le Canotier",
-   "pages": 33,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
-  },
-  {
    "t": "Fredy",
    "pages": 32,
    "langs": [
@@ -673,6 +649,30 @@
     "pl"
    ],
    "example": "/companeros/laia-vidal/"
+  },
+  {
+   "t": "Andrés Sio González",
+   "pages": 32,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
+  },
+  {
+   "t": "Le Canotier",
+   "pages": 32,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
   },
   {
    "t": "Óscar Pérez",
@@ -1705,6 +1705,18 @@
     "pl"
    ],
    "example": "/cuencas/ebro/"
+  },
+  {
+   "t": "Canyon",
+   "pages": 12,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/argentina/"
   },
   {
    "t": "Rivermap · Lower",
@@ -3015,18 +3027,6 @@
    "example": "/libros/"
   },
   {
-   "t": "Canyon",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/paises/argentina/"
-  },
-  {
    "t": "Marruecos en packraft. Ríos Ahansal y Melloul",
    "pages": 9,
    "langs": [
@@ -3037,6 +3037,18 @@
     "pl"
    ],
    "example": "/rios/ahansal/ahansal-integral/"
+  },
+  {
+   "t": "Rapid",
+   "pages": 9,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/colorado/integral-grand-canyon/"
   },
   {
    "t": "Chris Sladden",
@@ -3580,18 +3592,6 @@
   },
   {
    "t": "Ausserferrera - Schmelzi",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/averser-rhein/ausserferrera-schmelzi-rm4996/"
-  },
-  {
-   "t": "Cröt - Campsut",
    "pages": 8,
    "langs": [
     "en",

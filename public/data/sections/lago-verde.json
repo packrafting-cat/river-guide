@@ -60,13 +60,19 @@
   "imageAlt": null,
   "videos": null,
   "links": {
-    "wikiloc": "https://loc.wiki/t/181173494?wa=sc"
+    "wikiloc": "https://loc.wiki/t/181173494?wa=sc",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/p1.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/p1.kml"
   },
   "companions": [
     "borja-ramos"
   ],
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 6.42,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/lago-verde/lago-verde/",
   "engagement": null,
   "split": null,
