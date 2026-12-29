@@ -4,7 +4,7 @@
  */
 import { OWNER, ownerHtml } from './legal-page.mjs';
 
-export const UPDATED = '28/12/2026';
+export const UPDATED = '29/12/2026';
 const MAIL = `<a href="mailto:${OWNER.mail}">${OWNER.mail}</a>`;
 
 export const SECTIONS = [
@@ -38,6 +38,7 @@ export const SECTIONS = [
     'Si creas la cuenta solo con el email, tu alias es lo que va antes de la @. Puedes cambiarlo en «Mi guía».',
     'Si abres una compra conjunta después de entrar en tu cuenta, la unimos a ella para avisarte de cómo va. Al borrar la cuenta, se separan.',
     'El email de recuperación es opcional. Se guarda cifrado y se usa para confirmar la dirección, para que recuperes la cuenta y, si marcas la casilla al enviar una propuesta, para avisarte cuando se apruebe. También te avisamos ahí cuando alguien te apunta en un descenso; puedes quitarlo en «Mi guía».',
+    'Si sales en un descenso sin fotos y tienes cuenta, te preguntamos si tienes alguna: los lunes, en la campana, por push y por email, y como mucho tres veces por descenso. Guardamos cuántas veces te lo hemos preguntado. El email se quita en «Mi guía».',
     'Guardamos qué notificaciones de la campana has leído, para que no te salgan otra vez en tus otros dispositivos.',
     'Tus gotas solo las ves tú y el equipo de la guía. Tus insignias salen junto a tu nombre donde elegiste aparecer en los agradecimientos.',
     'La opción «Contar mi actividad» aparece marcada inicialmente en «Mi guía»; no empezamos a contar hasta que confirmas tus preferencias. Al activarla, guardamos qué tramos distintos consultas y qué días entras, para tus insignias. El responsable de administración ve tus cifras de actividad, aunque elijas no salir en el top; no puede consultar qué tramos has mirado. Si desactivas el conteo, lo borramos y dejas de participar en el top de actividad y en las insignias de uso de la guía.',

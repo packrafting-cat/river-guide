@@ -27,6 +27,7 @@ import { buyTick, buyVisit } from '../../_lib/compras-avisos.js';
 import { remindTick } from '../../_lib/estuve.js';
 import { meetTick } from '../../_lib/quedadas-avisos.js';
 import { newsTick, newsVisit } from '../../_lib/companeros-avisos.js';
+import { askTick } from '../../_lib/fotos-pedir.js';
 import { sweep } from '../../_lib/limpieza.js';
 import { ensureMensajes, stamp, today } from '../../_lib/mensajes.js';
 import { getImg, hasImg, isImg, saveImg, sweepImgs } from '../../_lib/mensajes-img.js';
@@ -133,7 +134,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
     // El nombre sale del contenido: no cambia nunca.
     return data ? new Response(data, { headers: { 'content-type': 'image/jpeg', 'x-content-type-options': 'nosniff', 'cache-control': cut ? 'public, max-age=31536000, immutable' : 'private, no-store' } }) : json({ error: 'no existe' }, 404);
   }
-  if (due) { const pending = await sendDue(db) || await newsTick(db, env, new URL(request.url).origin) || !!await meetTick(db) || await remindTick(db, env, new URL(request.url).origin); if (!pending) { await buyTick(db); await sweep(db).catch((e) => console.error('limpieza:', e?.message)); } return json({ pending }); }
+  if (due) { const pending = await sendDue(db) || await newsTick(db, env, new URL(request.url).origin) || !!await meetTick(db) || await remindTick(db, env, new URL(request.url).origin) || await askTick(db, env, new URL(request.url).origin); if (!pending) { await buyTick(db); await sweep(db).catch((e) => console.error('limpieza:', e?.message)); } return json({ pending }); }
   if (own) {
     if (method !== 'POST') return json({ error: 'no existe' }, 404);
     await schema(db);

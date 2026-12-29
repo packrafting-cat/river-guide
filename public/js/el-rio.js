@@ -185,6 +185,8 @@ function start() {
   box.innerHTML = `${me && names.has(me) ? `<div class="er-tabs" role="group" aria-label="Qué ver"><button type="button" class="btn" aria-pressed="${!mine}" data-tab="0">Todo</button><button type="button" class="btn" aria-pressed="${mine}" data-tab="1">Donde salgo yo</button></div>` : ''}${invite(today, me)}<div id="er-feed"></div><div id="er-end" class="er-end"></div>`;
   box.querySelectorAll('[data-tab]').forEach((b) => { b.onclick = () => { mine = b.dataset.tab === '1'; start(); }; }); add(); if (!mine && !pin) back();
 }
+/** ?fotos=1, desde el aviso de los lunes (_lib/fotos-pedir.js): abre directamente la subida de esa salida. */
+function askedPhotos() { const id = params.has('fotos') && params.get('salida'); if (id && posts.some((p) => p.id === id)) wasThere({ dataset: { mine: id } }, 'fotos'); }
 box.addEventListener('click', async (e) => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.like) like(b.dataset.like, b.getAttribute('aria-pressed') !== 'true');
@@ -205,4 +207,4 @@ box.addEventListener('click', async (e) => {
 // Una foto que ya no existe no deja un hueco.
 box.addEventListener('error', (e) => { const i = e.target; if (i.tagName !== 'IMG') return; const pic = i.closest('.er-pic'); if (pic) pic.remove(); else if (i.matches('.er-face')) i.replaceWith(Object.assign(document.createElement('span'), { className: i.className, textContent: i.dataset.l })); else i.closest('.er-roll > div')?.classList.add('lost'); }, true);
 if (!cal || !people0) box.innerHTML = '<p>No se han podido cargar las salidas. Inténtalo más tarde.</p>';
-else { names = new Map(people.map((p) => [p.id, p])); posts = outings(cal, people); start(); document.addEventListener('rg:me', () => { if (!box.querySelector('.er-tabs')) start(); }); }
+else { names = new Map(people.map((p) => [p.id, p])); posts = outings(cal, people); start(); askedPhotos(); document.addEventListener('rg:me', () => { if (!box.querySelector('.er-tabs')) start(); }); }
