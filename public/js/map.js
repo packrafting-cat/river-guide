@@ -15,7 +15,7 @@ import { DEFAULTS, layersReset, getSettings, setSettings, fmtDist } from './sett
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=7';
 import { hit } from './hit.js?v=2';
 import { abreCapa, cierraCapa } from './atras.js';
-import { initRain } from './lluvia.js?v=3';
+import { initRain } from './lluvia.js?v=4';
 import { initNear } from './remar-cerca.js?v=1';
 import { engagementHtml } from './engagement.js?v=1';
 import { basinHtml } from './basins.js?v=3';
