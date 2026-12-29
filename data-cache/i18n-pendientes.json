@@ -1,10 +1,10 @@
 {
- "pages": 5080,
- "missing": 3586,
+ "pages": 5081,
+ "missing": 3587,
  "list": [
   {
    "t": "Menú",
-   "pages": 4319,
+   "pages": 4320,
    "langs": [
     "en",
     "ca",
@@ -16,7 +16,7 @@
   },
   {
    "t": "Remanso",
-   "pages": 4314,
+   "pages": 4315,
    "langs": [
     "en",
     "ca",
