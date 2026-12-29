@@ -5,6 +5,7 @@
  * La vista principal sigue siendo el mapa con la ficha lateral (/?t=<id>); desde una se pasa
  * a la otra con un botón. Los tramos sin verificar (Map ≠ 1) tienen página, pero «noindex».
  */
+import { CREDIT as ABOUT_CREDIT, NAV as ABOUT_NAV, REGIONES, TITLE as ABOUT } from '../i18n/regiones.mjs';
 import { compareSections } from './river-order.mjs';
 import { mergeChronicles } from './cronicas.mjs';
 import { descentInfoHtml } from './descent-info.mjs';
@@ -868,6 +869,15 @@ function placeStats(list) {
   ].filter(Boolean);
 }
 
+/** «Cómo es remar aquí»: el texto de un país o una región (i18n/regiones.mjs), si lo tiene. */
+export function aboutPlace(p) {
+  const r = REGIONES[p]; if (!r) return '';
+  return `<section id="como-es" class="tr-block"><h2>${esc(ABOUT[0])}</h2>
+        ${r.blocks.map(([h, ...ps]) => `<h3>${esc(h[0])}</h3>${ps.map((x) => `<p>${esc(x[0])}</p>`).join('')}`).join('\n        ')}
+        <p class="note"><span>${esc(ABOUT_CREDIT[0])}</span> <a href="${esc(r.credit[1])}" target="_blank" rel="noopener" translate="no">${esc(r.credit[0])}</a></p>
+      </section>`;
+}
+
 function placePage(g, parent, t, site, extra = 0) {
   const isRegion = !!g.country, rm = g.list.every((s) => s.rivermap); // rm: país que solo tiene tramos importados
   const list = [...g.list];
@@ -880,7 +890,8 @@ function placePage(g, parent, t, site, extra = 0) {
   const regions = isRegion ? [] : [...g.regions.values()].sort((a, b) => b.list.length - a.list.length || coll.compare(a.name, b.name));
   const basins = basinGroups(list).sort((a, b) => b[1].length - a[1].length);
   const siblings = isRegion ? [...parent.regions.values()].filter((r) => r.path !== g.path).sort((a, b) => b.list.length - a.list.length) : [];
-  const nav = [['#mapa', 'Mapa'], regions.length > 1 && ['#regiones', 'Regiones'], ['#rios', 'Ríos y tramos'], basins.length && ['#cuencas', 'Cuencas'], siblings.length && ['#otras', `Más en ${esc(parent.name)}`]].filter(Boolean);
+  const about = aboutPlace(g.path);
+  const nav = [['#mapa', 'Mapa'], about && ['#como-es', ABOUT_NAV[0]], regions.length > 1 && ['#regiones', 'Regiones'], ['#rios', 'Ríos y tramos'], basins.length && ['#cuencas', 'Cuencas'], siblings.length && ['#otras', `Más en ${esc(parent.name)}`]].filter(Boolean);
   const gradeTxt = (() => { const st = placeStats(list).find(([k]) => k === 'Aguas bravas'); return st ? ` de ${st[1].replace(/<small>.*$/, '').toLowerCase()}` : ''; })();
   return withMeta(t.head, {
     title: `Packraft y kayak en ${where}: ${plural(list.length, 'tramo', 'tramos')} · The River Guide`,
@@ -903,7 +914,7 @@ function placePage(g, parent, t, site, extra = 0) {
 
       ${mapBlock(list, { title: `Mapa de ${esc(g.name)}`, note: `Cada tramo con el color de su clase. Toca un tramo para abrir su ficha, o <a href="${esc(rm ? importedMapHref(g.name) : placeMapHref(isRegion ? g.country : g.name, isRegion ? g.name : ''))}">abre el mapa completo</a> con el filtro de ${esc(g.name)} para usar capas, filtros y buscador.` })}
 
-      ${regions.length > 1 ? `<section id="regiones" class="tr-block"><h2>Regiones <small>${regions.length}</small></h2>
+      ${about}${regions.length > 1 ? `<section id="regiones" class="tr-block"><h2>Regiones <small>${regions.length}</small></h2>
         <ul class="basin-cards">${regions.map((r) => `<li><a href="${r.path}"><b>${esc(r.name)}</b><small>${plural(byRiverOf(r.list).length, 'río', 'ríos')} · ${plural(r.list.length, 'tramo', 'tramos')}</small></a></li>`).join('')}</ul>
       </section>` : ''}
 
