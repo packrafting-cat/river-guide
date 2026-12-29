@@ -1,6 +1,6 @@
 {
  "pages": 5425,
- "missing": 3635,
+ "missing": 3690,
  "list": [
   {
    "t": "Menú",
@@ -28,7 +28,7 @@
   },
   {
    "t": "RiverMap",
-   "pages": 3034,
+   "pages": 3037,
    "langs": [
     "en",
     "ca",
@@ -267,6 +267,18 @@
    "example": "/rios/allier/p1-allier-superieur/"
   },
   {
+   "t": "Packrafting.cat: III-IV",
+   "pages": 95,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/alberche/t3-puentearco-a-puentenueva-burgohondo-iii-3/"
+  },
+  {
    "t": "ehyd.gv.at (Austria)",
    "pages": 84,
    "langs": [
@@ -327,6 +339,18 @@
    "example": "/rios/ayasse/cascate-serquere-hone-rm626/"
   },
   {
+   "t": "Packrafting.cat: II-III",
+   "pages": 72,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
    "t": "Rutas SUP en embalses y ríos",
    "pages": 66,
    "langs": [
@@ -351,6 +375,18 @@
    "example": "/rios/alagon/camping-francia-cabaloria/"
   },
   {
+   "t": "Packrafting.cat: IV",
+   "pages": 63,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/ahansal/tramo-1-zahouit-ahansal-gite-catedrale/"
+  },
+  {
    "t": "Jules Galende",
    "pages": 60,
    "langs": [
@@ -373,6 +409,18 @@
     "pl"
    ],
    "example": "/companeros/carlos-izquierdo/"
+  },
+  {
+   "t": "Packrafting.cat: III",
+   "pages": 50,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/alaknanda/t3-lower-alaknanda/"
   },
   {
    "t": "Ángel Benedito",
@@ -495,6 +543,30 @@
    "example": "/libros/"
   },
   {
+   "t": "Packrafting.cat: II",
+   "pages": 36,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/alberche/burgohondo-navaluenga/"
+  },
+  {
+   "t": "III+",
+   "pages": 35,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/adour/bassin-de-slalom-de-bagneres-de-b-bassin-de-slalom-de-tarbes-rm1399/"
+  },
+  {
    "t": "BH White Water",
    "pages": 35,
    "langs": [
@@ -529,18 +601,6 @@
     "pl"
    ],
    "example": "/companeros/ivan-casanovas/"
-  },
-  {
-   "t": "III+",
-   "pages": 34,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/adour/bassin-de-slalom-de-bagneres-de-b-bassin-de-slalom-de-tarbes-rm1399/"
   },
   {
    "t": "Augas de Galicia",
@@ -711,6 +771,18 @@
    "example": "/libros/"
   },
   {
+   "t": "RiverApp: IV",
+   "pages": 24,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/ara/paso-de-la-chicane/"
+  },
+  {
    "t": "Peter Knowles y Pete Bandtock",
    "pages": 23,
    "langs": [
@@ -747,6 +819,18 @@
    "example": "/companeros/lluis-carbo/"
   },
   {
+   "t": "RiverMap: III-IV",
+   "pages": 21,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/allier/p2-saint-etienne-du-vigan-joncheres/"
+  },
+  {
    "t": "Klamm",
    "pages": 21,
    "langs": [
@@ -781,6 +865,30 @@
     "pl"
    ],
    "example": "/cuencas/rodano/"
+  },
+  {
+   "t": "RiverMap: II-III",
+   "pages": 20,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/allier/p4-chapeauroux-pont-d-alleyras/"
+  },
+  {
+   "t": "RiverMap: III",
+   "pages": 20,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/allier/p5-vieil-allier-pont-d-alleyras-monistrol/"
   },
   {
    "t": "· 1 tramo",
@@ -949,6 +1057,18 @@
     "pl"
    ],
    "example": "/companeros/sam/"
+  },
+  {
+   "t": "Packrafting.cat: I-II",
+   "pages": 17,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/allier/p10-vieille-brioude-auzon/"
   },
   {
    "t": "Oberer",
@@ -1203,6 +1323,18 @@
    "example": "/rios/albula/bellaluna-filisur-rm11/"
   },
   {
+   "t": "RiverApp: II-III",
+   "pages": 16,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/aude/t5-l-entre-2-gorges/"
+  },
+  {
    "t": "· revisada por",
    "pages": 16,
    "langs": [
@@ -1297,6 +1429,30 @@
     "pl"
    ],
    "example": "/libros/"
+  },
+  {
+   "t": "RiverApp: III-IV",
+   "pages": 15,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/aude/t1-escouloubre-usson/"
+  },
+  {
+   "t": "Packrafting.cat: V",
+   "pages": 15,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/ayasse/pontboset-frontiere/"
   },
   {
    "t": "Gorge",
@@ -1453,6 +1609,42 @@
     "pl"
    ],
    "example": "/paises/polonia/"
+  },
+  {
+   "t": "RiverMap: III (IV)",
+   "pages": 13,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/ara/broto-fiscal/"
+  },
+  {
+   "t": "RiverApp: III",
+   "pages": 13,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/ara/t3-janovas/"
+  },
+  {
+   "t": "RiverMap: IV",
+   "pages": 13,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/aude/t6-defile-de-pierre-lys/"
   },
   {
    "t": "Alto Cinca (Bielsa - Salinas)",
@@ -3409,198 +3601,6 @@
     "pl"
    ],
    "example": "/rios/averser-rhein/ausserferrera-schmelzi-rm4996/"
-  },
-  {
-   "t": "Schmelzi - Wasserfall",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/averser-rhein/ausserferrera-schmelzi-rm4996/"
-  },
-  {
-   "t": "Wasserfall - Steinbruch",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/averser-rhein/ausserferrera-schmelzi-rm4996/"
-  },
-  {
-   "t": "Steinbruch - Stausee",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/averser-rhein/ausserferrera-schmelzi-rm4996/"
-  },
-  {
-   "t": "Au - Bezau",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/bregenzerach/au-bezau-rm1502/"
-  },
-  {
-   "t": "Bad Hopfreben - Schalzbach",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/bregenzerach/au-bezau-rm1502/"
-  },
-  {
-   "t": "Schwarzenbergschlucht (Hof - Wehr Egg)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/bregenzerach/au-bezau-rm1502/"
-  },
-  {
-   "t": "Egger Schlucht (Wehr Egg - Müselbach)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/bregenzerach/au-bezau-rm1502/"
-  },
-  {
-   "t": "Dorener (Müselbach - Bozenau)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/bregenzerach/au-bezau-rm1502/"
-  },
-  {
-   "t": "Kennelbacher (Bozenau - Kennelbach)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/bregenzerach/au-bezau-rm1502/"
-  },
-  {
-   "t": "Bar (Centrale hydroélectrique) - Tulle",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/correze/bar-centrale-hydroelectrique-tulle-rm821/"
-  },
-  {
-   "t": "Ruines de Montamar - Pont de Lanour",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/correze/bar-centrale-hydroelectrique-tulle-rm821/"
-  },
-  {
-   "t": "Saint Yrieix le Déjalat (Pont de Lanour - Le saut du Loup)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/correze/bar-centrale-hydroelectrique-tulle-rm821/"
-  },
-  {
-   "t": "Saint Yrieix Le Déjalat (Le saut du Loup) - Sarran (Pont de Rouffiat)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/correze/bar-centrale-hydroelectrique-tulle-rm821/"
-  },
-  {
-   "t": "Sarran (Pont de Rouffiat) - Corrèze (Camping)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/correze/bar-centrale-hydroelectrique-tulle-rm821/"
-  },
-  {
-   "t": "Corrèze (Pont Neuf) - Bar (Centrale hydroélectrique)",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/correze/bar-centrale-hydroelectrique-tulle-rm821/"
-  },
-  {
-   "t": "Tulle - Saint-Hilaire-Peyroux",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/correze/bar-centrale-hydroelectrique-tulle-rm821/"
   }
  ]
 }

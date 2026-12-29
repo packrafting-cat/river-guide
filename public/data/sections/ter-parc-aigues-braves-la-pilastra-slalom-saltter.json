@@ -36,6 +36,23 @@
   "grade": "II-III",
   "gmin": 2,
   "gmax": 3,
+  "grades": [
+    {
+      "src": "Packrafting.cat",
+      "g": "II-III",
+      "max": 3
+    },
+    {
+      "src": "whitewater.guide",
+      "g": "II-III",
+      "max": 3
+    },
+    {
+      "src": "Eaux-Vives",
+      "g": "III",
+      "max": 3
+    }
+  ],
   "category": "Packraft WW II-III",
   "kind": "river",
   "craft": "packraft",
@@ -125,17 +142,18 @@
   "track": {
     "km": 1,
     "matched": true,
-    "source": "gpx"
+    "source": "gpx",
+    "loop": true
   },
   "page": "/rios/ter/parc-aigues-braves-la-pilastra-slalom-saltter/",
   "engagement": null,
   "slalom": true,
   "split": null,
   "profile": {
-    "km": 1,
-    "drop": 18,
-    "grad": 17.6,
-    "top": 41.6,
+    "km": 0.6,
+    "drop": 20,
+    "grad": 35.6,
+    "top": 50.7,
     "src": "gpx"
   },
   "durationEst": {

@@ -53,6 +53,33 @@
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
+  "grades": [
+    {
+      "src": "Packrafting.cat",
+      "g": "III",
+      "max": 3
+    },
+    {
+      "src": "RiverApp",
+      "g": "II-I (3+)",
+      "max": 2
+    },
+    {
+      "src": "Eaux-Vives",
+      "g": "II (3+)",
+      "max": 2
+    },
+    {
+      "src": "RiverMap",
+      "g": "III (III+)",
+      "max": 3
+    },
+    {
+      "src": "whitewater.guide",
+      "g": "II",
+      "max": 2
+    }
+  ],
   "category": "Packraft WW III",
   "kind": "river",
   "craft": "packraft",
@@ -266,7 +293,10 @@
       "track": true,
       "gps": true,
       "loop": false,
-      "days": [],
+      "days": [
+        "2025-08-06",
+        "2026-09-15"
+      ],
       "drop": 52,
       "grad": 5.8,
       "links": {
@@ -295,7 +325,9 @@
       "track": true,
       "gps": false,
       "loop": false,
-      "days": [],
+      "days": [
+        "2026-09-25"
+      ],
       "drop": null,
       "grad": null,
       "links": {
@@ -321,7 +353,9 @@
       "track": true,
       "gps": false,
       "loop": false,
-      "days": [],
+      "days": [
+        "2026-09-26"
+      ],
       "drop": null,
       "grad": null,
       "links": {

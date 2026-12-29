@@ -43,6 +43,18 @@
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
+  "grades": [
+    {
+      "src": "Packrafting.cat",
+      "g": "II",
+      "max": 2
+    },
+    {
+      "src": "whitewater.guide",
+      "g": "II (3)",
+      "max": 2
+    }
+  ],
   "category": "Packraft WW II",
   "kind": "river",
   "craft": "packraft",

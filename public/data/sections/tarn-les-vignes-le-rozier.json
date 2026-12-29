@@ -57,6 +57,33 @@
   "grade": "I-II",
   "gmin": 1,
   "gmax": 2,
+  "grades": [
+    {
+      "src": "Packrafting.cat",
+      "g": "I-II",
+      "max": 2
+    },
+    {
+      "src": "RiverApp",
+      "g": "I-II+",
+      "max": 2
+    },
+    {
+      "src": "Eaux-Vives",
+      "g": "II-III",
+      "max": 3
+    },
+    {
+      "src": "RiverMap",
+      "g": "II (III)",
+      "max": 2
+    },
+    {
+      "src": "whitewater.guide",
+      "g": "II (III)",
+      "max": 2
+    }
+  ],
   "category": "Packraft WW I-II",
   "kind": "river",
   "craft": "packraft",

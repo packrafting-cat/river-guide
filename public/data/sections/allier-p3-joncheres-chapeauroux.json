@@ -46,6 +46,23 @@
   "grade": "III-IV (V o X)",
   "gmin": 3,
   "gmax": 4,
+  "grades": [
+    {
+      "src": "Eaux-Vives",
+      "g": "III-IV (V o X)",
+      "max": 4
+    },
+    {
+      "src": "RiverMap",
+      "g": "III-IV (IV+)",
+      "max": 4
+    },
+    {
+      "src": "whitewater.guide",
+      "g": "III-IV (V)",
+      "max": 4
+    }
+  ],
   "category": "Kayak",
   "kind": "river",
   "craft": "kayak",

@@ -37,6 +37,23 @@
   "grade": "V",
   "gmin": 5,
   "gmax": 5,
+  "grades": [
+    {
+      "src": "Packrafting.cat",
+      "g": "V",
+      "max": 5
+    },
+    {
+      "src": "RiverApp",
+      "g": "IV+ (X)",
+      "max": 4
+    },
+    {
+      "src": "RiverMap",
+      "g": "IV+ (X)",
+      "max": 4
+    }
+  ],
   "category": "Packraft V",
   "kind": "river",
   "craft": "packraft",

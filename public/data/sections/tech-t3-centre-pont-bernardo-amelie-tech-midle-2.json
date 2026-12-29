@@ -43,6 +43,18 @@
   "grade": "II-III (3+)",
   "gmin": 2,
   "gmax": 3,
+  "grades": [
+    {
+      "src": "RiverApp",
+      "g": "II-III (3+)",
+      "max": 3
+    },
+    {
+      "src": "Eaux-Vives",
+      "g": "II",
+      "max": 3
+    }
+  ],
   "category": null,
   "kind": "river",
   "craft": "packraft",
