@@ -9,7 +9,8 @@ export const kmOf = (e) => (e.v ? 0 : e.kp ?? e.k ?? 0);
  */
 export const forCrew = (cal) => cal.map((e) => (e.v && e.cp ? { ...e, v: 0, n: 1, kp: e.k ?? 0, cm: 1 } : e));
 export const isDay = (d) => d.length === 10;
-export const countriesOf = (e) => e.cs || String(e.c || '').split(/\s*,\s*/).filter(Boolean);
+/** En un río frontera, «España-Portugal» no es un tercer país: cuentan España y Portugal. */
+export const countriesOf = (e) => (e.cs ? e.cs.filter((c) => !e.cs.some((x) => x !== c && c.split(/\s*[-–\/]\s*/).includes(x))) : String(e.c || '').split(/\s*,\s*/).filter(Boolean));
 const fmt = (k, d = 0) => (Math.round(k * 10 ** d) / 10 ** d).toLocaleString('es-ES', { maximumFractionDigits: d });
 const riversOf = (done) => new Set(done.filter(nOf).map((e) => norm(e.r))).size;
 

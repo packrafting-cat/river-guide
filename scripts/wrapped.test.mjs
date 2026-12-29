@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { FLAGS, arranged, example, goalOf, isUsable, portraits, wrapped, placesOf, communityOf, defaultYear, slidesFor, cleanDesign, photosFor, isOwnPhoto, yearsOf, rowsOf } from '../public/js/wrapped-modelo.js';
+import { summary } from '../public/js/cifras.js';
 import { fit, polygons, shapes, spots, zones } from '../public/js/wrapped-mapa.js';
 import { RATE, compose, score } from '../public/js/wrapped-musica.js';
 import { traerFoto } from '../functions/_lib/laminas.js';
@@ -105,4 +106,8 @@ test('«Remado por compañeros»: cuenta para quien iba, no para quien lleva el 
   const w = wrapped([mino], people[1], people, trips, '2026');
   assert.deepEqual([w.n, w.km], [1, 2.2]); assert.deepEqual(w.places.map((p) => p.name).sort(), ['España', 'Portugal']); assert.deepEqual(w.crew.map((c) => c.id), ['mar']);
   assert.deepEqual(rowsOf([{ ...mino, cp: 0 }], people[1]), [], 'sin la marca sigue siendo una visita');
+});
+test('un río frontera suma dos países, no tres', () => {
+  const s = summary([row('2026-01-01', 'Doubs', 5, { c: 'Suiza-Francia', cs: ['Suiza-Francia', 'Suiza', 'Francia'] })]); assert.equal(s.countries, 2);
+  assert.equal(summary([row('2026-01-01', 'Segre', 5, { cs: ['España', 'Catalunya'] })]).countries, 2);
 });
