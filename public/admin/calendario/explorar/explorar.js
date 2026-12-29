@@ -8,7 +8,7 @@ import { FULL, googleDay, photosOn } from '/admin/companeros/fotos/albumes.js?v=
 import { view } from '/admin/companeros/fotos/visor.js?v=2';
 import { MESES } from '../modelo.js';
 import { ANYOS, esAlbum, vacia, visibles } from '../paginas.js';
-import { FILTROS, REPARTOS, agrupar, anyos, cabe, delMes, filas, misma, pasa, poner, uso } from './explorar-modelo.js?v=2';
+import { FILTROS, REPARTOS, agrupar, anyos, anyosDe, cabe, deGaleria, delMes, diaDe, filas, misma, pasa, poner, uso } from './explorar-modelo.js?v=3';
 
 const ANYO = ANYOS.at(-1), $ = (s) => document.querySelector(s), esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const nombre = (m) => (m ? MESES[m - 1] : 'Portada'), plural = (n, a, b) => `${n} ${n === 1 ? a : b}`, di = (t) => { $('#estado').textContent = t; };
@@ -28,7 +28,7 @@ async function pedir(path, method = 'GET', body) {
 function album(u) {
   if (!cache.has(u)) cache.set(u, fetch(`/api/album?v=3&u=${encodeURIComponent(u)}`).then((r) => r.json()).then((j) => {
     if (j.error) throw new Error(j.error);
-    return { u, corto: (j.photos || []).length >= FULL, fotos: (j.photos || []).filter((p) => !p.v).map((p) => ({ src: p.u, w: p.w, h: p.h, t: p.t, album: u })) };
+    return { u, titulo: j.title || '', corto: (j.photos || []).length >= FULL, fotos: (j.photos || []).filter((p) => !p.v).map((p) => ({ src: p.u, w: p.w, h: p.h, t: p.t, album: u })) };
   }).catch((e) => { cache.delete(u); return { u, error: e.message || 'sin conexión', fotos: [] }; }));
   return cache.get(u);
 }
@@ -64,14 +64,44 @@ function cuerpo(x) {
     ${l.length ? `<div class="muro">${muro(x)}</div>` : `<p>${x.fotos.length ? (conRecorte(x) ? `Aquí solo hay ${plural(conRecorte(x), 'foto', 'fotos')} que se recortan bastante. <button type="button" data-recorte>Verlas</button>` : 'Ninguna pasa el filtro. Prueba con «Todas».') : x.albums.length ? 'Su álbum no tiene fotos de ese día.' : 'Este descenso no tiene álbum.'}</p>`}
     ${x.partes.some((a) => a.error) ? '<p class="mal">Hay un álbum que no se ha podido abrir.</p>' : ''}${x.partes.some((a) => a.near) ? '<p class="nota">Son fotos del día de antes o de después: puede que la fecha de la hoja baile.</p>' : ''}${x.partes.some((a) => a.corto) ? `<p class="nota">Google solo da las ${FULL} primeras fotos del álbum. Para ver el resto, ábrelo.</p>` : ''}`;
 }
+// La galería de favoritas del equipo: un álbum fijo, filtrado por el mes que se prepara y por año. Se maneja como un descenso más, con data-i="top".
+const top = { top: true, u: '', titulo: '', todas: [], fotos: null, partes: [], albums: [], anyo: '', libre: false, cambiar: false, error: '' };
+const deCaja = (el) => { const i = el.closest('.dia').dataset.i; return i === 'top' ? top : dias[i]; };
+const mesTop = () => (top.libre ? 0 : mes);
+const cuando = () => [mesTop() ? nombre(mesTop()) : 'Todo el año', top.anyo || 'todos los años'].join(' · ');
+function filtrarTop() { top.fotos = deGaleria(top.todas, top.anyo, mesTop()).map((f) => ({ ...f, uso: uso(f, mes) })); }
+function cuerpoTop() {
+  const form = `<form class="traer" novalidate><input type="url" name="u" aria-label="Enlace del álbum" placeholder="https://photos.app.goo.gl/…"><button>Guardar álbum</button><p class="nota" role="status">Un álbum compartido de Google Fotos con tus mejores fotos. Vale para todo el equipo.</p></form>`;
+  if (!top.u) return form;
+  if (top.error) return `<p class="mal">No se ha podido abrir el álbum: ${esc(top.error)}.</p><div class="op"><button type="button" data-otra-vez>Probar otra vez</button><button type="button" data-cambiar>Cambiar álbum</button></div>${top.cambiar ? form : ''}`;
+  if (!top.todas.length) return '<p>Cargando fotos…</p>';
+  const m = mesTop(), n = (a) => deGaleria(top.todas, a, m).length, l = lista(top), otros = top.anyo ? n('') : 0;
+  const vacio = top.fotos.length ? (conRecorte(top) ? `Aquí solo hay ${plural(conRecorte(top), 'foto', 'fotos')} que se recortan bastante. <button type="button" data-recorte>Verlas</button>` : 'Ninguna pasa el filtro. Prueba con «Todas».') : `Ninguna de ${m ? nombre(m).toLowerCase() : 'este año'}${m && top.anyo ? ` de ${top.anyo}` : ''}. ${otros ? `<button type="button" data-anyos>Ver ${otros} de otros años</button>` : m ? '<button type="button" data-libre>Ver las de cualquier mes</button>' : ''}`;
+  return `<div class="op"><label>Año <select data-anyo-top><option value="">Todos (${n('')})</option>${anyosDe(top.todas).map((y) => `<option value="${y}"${y === top.anyo ? ' selected' : ''}>${y} (${n(y)})</option>`).join('')}</select></label>${mes ? `<button type="button" data-libre aria-pressed="${top.libre}">De cualquier mes</button>` : ''}<a class="b" href="${esc(top.u)}" target="_blank" rel="noopener">Álbum ↗</a><button type="button" data-cambiar aria-pressed="${top.cambiar}">Cambiar álbum</button></div>${top.cambiar ? form : ''}
+    ${l.length ? `<div class="muro">${muro(top)}</div>` : `<p>${vacio}</p>`}${top.corto ? `<p class="nota">Google solo da las ${FULL} primeras fotos del álbum.</p>` : ''}`;
+}
+function pintarTop(si) {
+  filtrarTop(); const abierto = si ?? !$('#top .dia-b')?.hidden;
+  $('#top').innerHTML = `<section class="dia" data-i="top"><button type="button" class="dia-h" aria-expanded="${abierto}"><span><b>${esc(top.titulo || 'Vuestras mejores fotos')}</b><small>${top.u ? esc(cuando()) : 'Un álbum con las favoritas, para tenerlas aquí a mano'}</small></span><span>${top.todas.length ? `${agrupar(lista(top)).length} de ${top.fotos.length}` : ''}</span></button><div class="dia-b"${abierto ? '' : ' hidden'}>${cuerpoTop()}</div></section>`;
+}
+async function cargarTop(u) {
+  Object.assign(top, { u, albums: u ? [u] : [], todas: [], error: '', cambiar: false }); pintarTop(!!u); if (!u) return;
+  const a = await album(u); if (top.u !== u) return;
+  Object.assign(top, { todas: a.fotos, titulo: a.titulo || '', corto: a.corto, error: a.error || (a.fotos.length ? '' : 'no se ven fotos') });
+  // De entrada, el año que acaba: es del que salen las fotos del calendario.
+  top.anyo = anyosDe(top.todas).includes(String(ANYO - 1)) ? String(ANYO - 1) : ''; pintarTop(); resumen();
+}
+/** De qué descenso es, si ese día hubo alguno. */
+const origen = (f) => { const d = diaDe(f), l = d ? [...new Set(rows.filter((r) => r.d === d).map((r) => r.r))] : []; return [d && new Date(f.t).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }), l.join(' + ')].filter(Boolean).join(' · '); };
 const caja = (x) => $(`.dia[data-i="${dias.indexOf(x)}"]`);
 function repintar(x) {
+  if (x === top) { pintarTop(); return; }
   const c = caja(x); if (!c) return;
   c.querySelector('.dia-h > span:last-child').textContent = cuenta(x);
   if (!c.querySelector('.dia-b').hidden && x.fotos) c.querySelector('.dia-b').innerHTML = cuerpo(x);
 }
 function resumen() {
-  const con = dias.filter((x) => x.fotos), n = con.reduce((s, x) => s + agrupar(lista(x)).length, 0), l = con.reduce((s, x) => s + lista(x).length, 0), r = con.reduce((s, x) => s + conRecorte(x), 0), t = con.reduce((s, x) => s + x.fotos.length, 0), faltan = dias.some((x) => !x.fotos);
+  const con = dias.filter((x) => x.fotos), rTop = top.fotos ? conRecorte(top) : 0, n = con.reduce((s, x) => s + agrupar(lista(x)).length, 0), l = con.reduce((s, x) => s + lista(x).length, 0), r = con.reduce((s, x) => s + conRecorte(x), rTop), t = con.reduce((s, x) => s + x.fotos.length, 0), faltan = dias.some((x) => !x.fotos);
   $('#cuantas').textContent = !dias.length ? (mes ? `Ningún descenso en ${nombre(mes).toLowerCase()} de ${anyo}. Prueba con otro año.` : '') : `${plural(dias.length, 'día', 'días')} en el agua${!mes ? ` en ${anyo}. Abre uno para ver sus fotos.` : faltan ? '. Leyendo los álbumes…' : `. ${plural(n, 'foto', 'fotos')} para mirar, de ${t}${l > n ? `; ${l - n} casi iguales, detrás de otra` : ''}.`}`;
   $('#recorte').hidden = filtro === 'todas' || !r; $('#recorte').textContent = `Con recorte (${r})`; $('#recorte').setAttribute('aria-pressed', recorte);
 }
@@ -80,12 +110,13 @@ async function pintarDias() {
   // La portada no es de ningún mes: se elige entre los descensos de todo el año.
   dias = mes ? delMes(rows, anyo, mes) : Array.from({ length: 12 }, (_, i) => delMes(rows, anyo, i + 1)).flat();
   $('#dias').innerHTML = dias.map((x, i) => `<section class="dia" data-i="${i}"><button type="button" class="dia-h" aria-expanded="false"><span><b>${esc(titulo(x))}</b><small>${esc(fecha(x.d))}${x.quien.length ? ` · ${esc(x.quien.slice(0, 4).join(', '))}${x.quien.length > 4 ? ` y ${x.quien.length - 4} más` : ''}` : ''}</small></span><span>${cuenta(x)}</span></button><div class="dia-b" hidden></div></section>`).join('');
-  resumen(); pintarCands();
+  pintarTop(); resumen(); pintarCands();
   if (!mes) return; // en la portada, cada día se lee al abrirlo
   const cola = [...dias]; let abierto = false;
   await Promise.all([0, 1, 2, 3].map(async () => { while (cola.length && yo === turno) { const x = cola.shift(); await leer(x); if (yo !== turno) return; repintar(x); resumen(); if (!abierto && lista(x).length) { abierto = true; abrir(x, true); } } }));
 }
 async function abrir(x, si) {
+  if (x === top) { pintarTop(si ?? $('#top .dia-b').hidden); return; }
   const c = caja(x), b = c.querySelector('.dia-b'), yo = turno; si ??= b.hidden;
   b.hidden = !si; c.querySelector('.dia-h').setAttribute('aria-expanded', si); if (!si) return;
   if (!x.fotos) { b.innerHTML = '<p>Cargando fotos…</p>'; await leer(x); if (yo !== turno) return; }
@@ -119,8 +150,8 @@ function estrella(f) {
 }
 /** Cambia estrellas y marcas sin rehacer la galería, para no perder el sitio. */
 function refrescar() {
-  for (const e of document.querySelectorAll('#dias .ft')) {
-    const f = dias[e.closest('.dia').dataset.i].fotos[e.dataset.k], s = e.querySelector('.est'), y = activa(f);
+  for (const e of document.querySelectorAll('.dia .ft')) {
+    const f = deCaja(e).fotos[e.dataset.k], s = e.querySelector('.est'), y = activa(f);
     e.classList.toggle('on', enMesa(f)); s.textContent = y ? '★' : '☆'; s.setAttribute('aria-pressed', y);
   }
   pintarCands();
@@ -177,23 +208,36 @@ async function abrirVersion(c, nueva) {
   if (c === clave) { pintarMesa(); refrescar(); opciones.pintar(); }
 }
 $('#tipos').onclick = async (e) => { const b = e.target.closest('button'); if (!b || b.dataset.t === tipo) return; await abrirVersion(b.dataset.t); versiones.pintar(); };
-const verRecorte = (v) => { recorte = v; dias.forEach(repintar); resumen(); };
+const verRecorte = (v) => { recorte = v; pintarTop(); dias.forEach(repintar); resumen(); };
 $('#recorte').onclick = () => verRecorte(!recorte);
-$('#filtro').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; filtro = b.dataset.f; pintarTipos(); dias.forEach(repintar); resumen(); };
+$('#filtro').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; filtro = b.dataset.f; pintarTipos(); pintarTop(); dias.forEach(repintar); resumen(); };
 $('#anyo').onchange = (e) => { anyo = e.target.value; pintarDias(); };
 function enGrande(l, at) {
-  view({ list: l, at, src: (f) => `${f.src}=w1600`, thumb: (f) => `${f.src}=h320`, marked: activa, mark: (f) => estrella(f), use: probar, useText: (f) => (enMesa(f) ? 'Quitar de la prueba' : 'Probar en la lámina'), note: (f) => [`${f.w} × ${f.h}`, f.uso.forma ? `${f.uso.ppp} ppp en «${REPARTOS[f.uso.forma][1]}»` : `no sirve: ${f.uso.motivo}`, nota(f)].filter((x, i, a) => x && a.indexOf(x) === i).join(' · ') });
+  view({ list: l, at, src: (f) => `${f.src}=w1600`, thumb: (f) => `${f.src}=h320`, marked: activa, mark: (f) => estrella(f), use: probar, useText: (f) => (enMesa(f) ? 'Quitar de la prueba' : 'Probar en la lámina'), note: (f) => [origen(f), `${f.w} × ${f.h}`, f.uso.forma ? `${f.uso.ppp} ppp en «${REPARTOS[f.uso.forma][1]}»` : `no sirve: ${f.uso.motivo}`, nota(f)].filter((x, i, a) => x && a.indexOf(x) === i).join(' · ') });
 }
 $('#cand').onclick = (e) => { const c = e.target.closest('.ft'); if (!c) return; const l = delMesC(), k = Number(c.dataset.k); if (e.target.closest('[data-est]')) estrella(l[k]); else enGrande(l, k); };
-$('#dias').onclick = async (e) => {
+$('#top').onclick = $('#dias').onclick = async (e) => {
   const b = e.target.closest('button'); if (!b || b.closest('form')) return;
-  const x = dias[b.closest('.dia').dataset.i], c = b.closest('.ft');
+  const x = deCaja(b), c = b.closest('.ft');
   if (b.classList.contains('dia-h')) { abrir(x); return; }
   if (b.hasAttribute('data-recorte')) { verRecorte(true); return; }
   if (b.dataset.g) { const s = x.abiertos ||= new Set(); if (!s.delete(b.dataset.g)) s.add(b.dataset.g); repintar(x); return; }
+  if (b.hasAttribute('data-libre')) { top.libre = !top.libre; pintarTop(); resumen(); $('#top [data-libre]')?.focus(); return; }
+  if (b.hasAttribute('data-anyos')) { top.anyo = ''; pintarTop(); resumen(); $('#top select').focus(); return; }
+  if (b.hasAttribute('data-cambiar')) { top.cambiar = !top.cambiar; pintarTop(); $(top.cambiar ? '#top input' : '#top [data-cambiar]').focus(); return; }
+  if (b.hasAttribute('data-otra-vez')) { cargarTop(top.u); return; }
   if (b.hasAttribute('data-traer')) { x.traer = !x.traer; repintar(x); if (x.traer) caja(x).querySelector('.traer input').focus(); return; }
   if (b.hasAttribute('data-todas')) { x.todas = !x.todas; await leer(x); repintar(x); resumen(); return; }
   if (c) { const f = x.fotos[c.dataset.k], l = lista(x); if (b.hasAttribute('data-est')) estrella(f); else enGrande(l, l.indexOf(f)); }
+};
+$('#top').onchange = (e) => { if (e.target.dataset.anyoTop === undefined) return; top.anyo = e.target.value; pintarTop(); resumen(); $('#top select').focus(); };
+$('#top').onsubmit = async (e) => {
+  e.preventDefault(); const f = e.target, u = f.elements.u.value.trim(), n = f.querySelector('p'), mal = (t) => { n.textContent = t; n.classList.add('mal'); };
+  if (!esAlbum(u)) { mal('Pega un enlace de Google Fotos para compartir.'); return; }
+  n.classList.remove('mal'); n.textContent = 'Leyendo el álbum…';
+  const a = await album(u); if (a.error || !a.fotos.length) { cache.delete(u); mal('No se ven fotos en ese enlace.'); return; }
+  try { await pedir('/api/calfotos/galeria', 'PUT', { u }); } catch (x) { mal(`No se ha guardado: ${x.message}`); return; }
+  di('✓ Álbum guardado'); await cargarTop(u);
 };
 $('#dias').onsubmit = async (e) => {
   e.preventDefault(); const f = e.target, x = dias[f.dataset.i], u = f.elements.u.value.trim(), n = f.querySelector('p');
@@ -208,7 +252,7 @@ $('#dias').onsubmit = async (e) => {
 gate('calendario', async () => {
   const json = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(`no se ha podido leer ${u}`); return r.json(); };
   const priv = can('companeros') ? pedir('/api/companions/data').catch(() => null) : null;
-  const [publico, gente, p, eq] = await Promise.all([json('/data/calendar.json'), json('/data/companeros.json'), priv, pedir('/api/calfotos/equipo'), versiones.leer(), opciones.leer()]);
+  const [publico, gente, p, eq, , , gal] = await Promise.all([json('/data/calendar.json'), json('/data/companeros.json'), priv, pedir('/api/calfotos/equipo'), versiones.leer(), opciones.leer(), pedir('/api/calfotos/galeria').catch(() => ({ u: '' }))]);
   if (!versiones.existe(clave)) clave = tipo;
   await cargarLaminas(clave);
   rows = filas(publico, p?.rows, new Map([...gente, ...(p?.companions || [])].map((c) => [c.id, c.name]))); cands = eq.fotos;
@@ -216,5 +260,5 @@ gate('calendario', async () => {
   const l = anyos(rows); anyo = l.includes(String(ANYO - 1)) ? String(ANYO - 1) : l[0];
   $('#anyo').innerHTML = l.map((y) => `<option${y === anyo ? ' selected' : ''}>${y}</option>`).join('');
   $('#meses').innerHTML = Array.from({ length: 13 }, (_, m) => `<button type="button" data-m="${m}">${m ? nombre(m).slice(0, 3) : 'Portada'}<b></b></button>`).join('');
-  $('main').hidden = false; pintarTipos(); versiones.pintar(); opciones.pintar(); pintarMesa(); await pintarDias();
+  $('main').hidden = false; pintarTipos(); versiones.pintar(); opciones.pintar(); pintarMesa(); cargarTop(gal.u); await pintarDias();
 });

@@ -16,6 +16,7 @@
  *   POST   /api/calfotos/equipo         { fotos, tipo, album, autor, estado } estado «si»: ya aceptadas; si no, por revisar
  *   PUT    /api/calfotos/equipo         { ids, estado?, mes?, tipo?, autor?, pie?, vista?, antes? }
  *   GET    /api/calfotos/anteriores     → { 2026: { paisajes: { mes: src } } } láminas de otros años, que ven los socios · PUT lo mismo, entero
+ *   GET    /api/calfotos/galeria        → { u } el álbum de favoritas de «Fotos por descensos» · PUT { u }
  *   GET    /api/calfotos/personas       → { personas: [{ name, also?, socio? }] } para «De quién es la foto». «socio», solo para responsables
  *   POST   /api/calfotos/describir      { id, otra? } → { vista } la IA describe lo que se ve; otra: true cambia la que ya hay
  * Pedidos y forma de pago (zona «compras»):
@@ -23,7 +24,7 @@
  *   GET    /api/calfotos/avisos → { socios, votar, acabado, textos } · POST { clase } lo deja en la campana de las cuentas de socio, una sola vez
  */
 import { allowed, deny, whoami } from '../../_lib/auth.js';
-import { acabadosEnteros, acabar, anadirFotos, anteriores, avisar, borrarPropio, borrarVersion, cambiarFotos, crearVersion, ensureCalFotos, entregar, guardarAnteriores, guardarPago, guardarPedido, guardarPropio, leerPropio, nombrarVersion, borrarOpcion, ofrecer, ofrecidas, opciones, pedidos, proponerPie, reabrir, retirar, verAvisos, versiones, vistaEquipo, vistaSocio, votar } from '../../_lib/cal-fotos.js';
+import { acabadosEnteros, acabar, anadirFotos, anteriores, avisar, borrarPropio, borrarVersion, cambiarFotos, crearVersion, ensureCalFotos, entregar, galeria, guardarAnteriores, guardarGaleria, guardarPago, guardarPedido, guardarPropio, leerPropio, nombrarVersion, borrarOpcion, ofrecer, ofrecidas, opciones, pedidos, proponerPie, reabrir, retirar, verAvisos, versiones, vistaEquipo, vistaSocio, votar } from '../../_lib/cal-fotos.js';
 import { people } from '../../_lib/autor.js';
 import { describir } from '../../_lib/describir.js';
 import { traerFoto } from '../../_lib/laminas.js';
@@ -79,6 +80,14 @@ export async function onRequest({ request, env, params }) {
     if (id !== undefined) return json({ error: 'no encontrado' }, 404);
     await ensureCalFotos(db);
     return m === 'GET' ? json(await anteriores(db)) : m === 'PUT' ? dar(await guardarAnteriores(db, b)) : json({ error: 'método no permitido' }, 405);
+  }
+
+  if (que === 'galeria') {
+    const no = await deny(request, env, 'calendario');
+    if (no) return no;
+    if (id !== undefined) return json({ error: 'no encontrado' }, 404);
+    await ensureCalFotos(db);
+    return m === 'GET' ? json(await galeria(db)) : m === 'PUT' ? dar(await guardarGaleria(db, b.u)) : json({ error: 'método no permitido' }, 405);
   }
 
   if (que === 'opciones') {
