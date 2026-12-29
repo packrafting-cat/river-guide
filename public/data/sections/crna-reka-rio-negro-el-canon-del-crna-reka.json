@@ -58,10 +58,22 @@
   },
   "flow": null,
   "profileRef": null,
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMBjyV5kM2yyrlshdW32NMvfiipm-LRa_0Goo_aRe74fhbIiXDn_xcArregNPxu6weFkficvvrbR4vzb6QTNWBXMAnGKI6oKYh8kNhisELtH9ecrFyg",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMBjyV5kM2yyrlshdW32NMvfiipm-LRa_0Goo_aRe74fhbIiXDn_xcArregNPxu6weFkficvvrbR4vzb6QTNWBXMAnGKI6oKYh8kNhisELtH9ecrFyg",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczMBjyV5kM2yyrlshdW32NMvfiipm-LRa_0Goo_aRe74fhbIiXDn_xcArregNPxu6weFkficvvrbR4vzb6QTNWBXMAnGKI6oKYh8kNhisELtH9ecrFyg",
+    "https://lh3.googleusercontent.com/pw/AP1GczOSpvFOBuvc4JvuXZcSRdmRIys4y2B13F7uYKXnvJad1fPWCs8bNqQNlnVshJNkijExSJ3J9TZolvf2KNincv8ZI91bSQsSBvExXzS1yGNUgCqCDKYf",
+    "https://lh3.googleusercontent.com/pw/AP1GczM5Go17hdF6nXr8uqvG3VviVKcsWgBuu8ejijBkGcBLPC2Ec1tYFWhH6WFikHsprIOXEDFs3ljZ-17KdR0So9pNVf45qtGzuO8N8It9eEPCGXCMwxVC",
+    "https://lh3.googleusercontent.com/pw/AP1GczNu0-uzHi43EZD_KHWR23-uYimrnsBa92zylHc7zN5g8ffXlWe0FC88MFE2Ag4-ZECOOuTqVjKV595aLRvYDCzUtoQMRYKhZPrXPcMmVOnt0J8BJ5Iq",
+    "https://lh3.googleusercontent.com/pw/AP1GczOt8eOBDXXD3RoyAImrzT8DUyrHCWe-e-AOeSQbHvEbGnbi3l2V0i1uoMxGGWM_dSJNdx2ZTFDaU1ZTcMawCuvpJSzib3y235OdqTiE12vry-6lj0c5",
+    "https://lh3.googleusercontent.com/pw/AP1GczO1SRLJS0LQy8UhVTiGrI8NhTbQvjqLuSPXcpyhHJZn4Qjs3w3vAAuXISPdC-Xv7_wolKWfUPjwnxeXV5iof3UWMdvUyWmFOsPZFycHYv8bM6mHjHyn",
+    "https://lh3.googleusercontent.com/pw/AP1GczOJO3l50KvgRr-fUIr0OcnXvrVpl7HlbaPTJm48tRn6sgAjPXV3P8EoE3BrydNuiCFkE4ZOQKgsdNuvC92ln7FiVP7PfDGuca9AlxQ-wELATwmsx99n",
+    "https://lh3.googleusercontent.com/pw/AP1GczNWdAa04THLfMnBmO_oFwFhXQ3zEELsSUYB8nJ270UvGy7rTzN2zzclEjI38kujfpsu3B1NFMgDRhcD-NkMJSOLicpTzu4y_nF0lSZXT5igVMRwuZFF",
+    "https://lh3.googleusercontent.com/pw/AP1GczMqH72lOGFZ3deNWXEVfgPI2yi6prWS9b0i8ehi4u8l1TBr2xyFMpCcTkneVX6zJrW4HOZHfri70nXqHWvMwJtKYcBGqzcBXHAC6_E0JWrcqNDZlj2-"
+  ],
+  "albums": [
+    "https://photos.app.goo.gl/32z6qoPidzyAhewv8"
+  ],
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
@@ -70,8 +82,212 @@
     "wikiloc": "https://loc.wiki/t/232431409?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1tWRsH3APZZfQUS28ETEoMcVgzhYEVQs",
     "photos": "https://photos.app.goo.gl/32z6qoPidzyAhewv8",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/232431409.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/232431409.kml",
     "wwGuide": "https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/b4a4a222-25c0-11f0-a556-1f7cf1718559"
   },
+  "points": [
+    {
+      "type": "info",
+      "name": "camino hacia el Cañon",
+      "grade": null,
+      "lat": 40.97462,
+      "lon": 21.64294,
+      "pk": 0.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Inicio del cañón",
+      "grade": null,
+      "lat": 40.97872,
+      "lon": 21.6582,
+      "pk": 2.13,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Primeros rápidos",
+      "grade": null,
+      "lat": 40.98009,
+      "lon": 21.65721,
+      "pk": 2.31,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 40.9987,
+      "lon": 21.66123,
+      "pk": 4.6,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente",
+      "grade": null,
+      "lat": 41.00823,
+      "lon": 21.66545,
+      "pk": 5.78,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 41.00826,
+      "lon": 21.66567,
+      "pk": 5.79,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Largos rápidos",
+      "grade": null,
+      "lat": 41.01142,
+      "lon": 21.67349,
+      "pk": 6.58,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Final largos rápidos",
+      "grade": null,
+      "lat": 41.01836,
+      "lon": 21.67745,
+      "pk": 7.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente derecha",
+      "grade": null,
+      "lat": 41.02227,
+      "lon": 21.67783,
+      "pk": 7.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos",
+      "grade": null,
+      "lat": 41.02319,
+      "lon": 21.67764,
+      "pk": 8.09,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 41.03357,
+      "lon": 21.67506,
+      "pk": 9.33,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente izquierda",
+      "grade": null,
+      "lat": 41.04257,
+      "lon": 21.6738,
+      "pk": 10.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "inicio de camino",
+      "grade": null,
+      "lat": 41.05789,
+      "lon": 21.67569,
+      "pk": 12.18,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Vistas",
+      "grade": null,
+      "lat": 41.06405,
+      "lon": 21.67599,
+      "pk": 12.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Camino",
+      "grade": null,
+      "lat": 41.0746,
+      "lon": 21.67008,
+      "pk": 14.31,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping",
+      "grade": null,
+      "lat": 41.08022,
+      "lon": 21.67009,
+      "pk": 15,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Afluente",
+      "grade": null,
+      "lat": 41.08133,
+      "lon": 21.66855,
+      "pk": 15.17,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rápidos",
+      "grade": null,
+      "lat": 41.08162,
+      "lon": 21.66845,
+      "pk": 15.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "ültimos rápidos",
+      "grade": null,
+      "lat": 41.08319,
+      "lon": 21.66797,
+      "pk": 15.38,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping",
+      "grade": null,
+      "lat": 41.08765,
+      "lon": 21.6673,
+      "pk": 15.88,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 16.14,

@@ -715,18 +715,20 @@
   },
   {
     "id": "EV037",
-    "name": "Ara River Race",
+    "name": "Río Ara Extreme Race",
     "country": "ES",
     "start": "2027-05-14",
     "end": "2027-05-16",
-    "when": "2027-05-14 / 2027-05-16 (estimado)",
-    "status": "estimated",
-    "org": null,
+    "when": "14–16 mayo",
+    "status": "confirmed",
+    "org": "Río Ara Extreme Race",
     "featured": false,
-    "url": "https://www.rioararace.com/",
+    "url": "https://www.instagram.com/p/DhiYq-xqSog/",
     "type": "competicion",
     "discipline": "varias",
-    "own": false
+    "own": false,
+    "image": "https://kayak-whitewater-river-guide.packrafting.cat/img/eventos/rio-ara-extreme-race.jpg",
+    "imageCredit": "Río Ara Extreme Race"
   },
   {
     "id": "EV151",

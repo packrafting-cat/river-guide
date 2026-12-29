@@ -76,10 +76,15 @@
   },
   "flow": null,
   "profileRef": null,
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPkT4nO9mAQ7BVyyqoD2DtqsAkq4uqay-0uNSgYJ4-UgMXp1XAneBXK_IRrxTc0DE4_RzeCfEvoo8c4rY4z5dhAeu9oX7T328XJDWBtlNudtlnj73e4",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPkT4nO9mAQ7BVyyqoD2DtqsAkq4uqay-0uNSgYJ4-UgMXp1XAneBXK_IRrxTc0DE4_RzeCfEvoo8c4rY4z5dhAeu9oX7T328XJDWBtlNudtlnj73e4",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczPkT4nO9mAQ7BVyyqoD2DtqsAkq4uqay-0uNSgYJ4-UgMXp1XAneBXK_IRrxTc0DE4_RzeCfEvoo8c4rY4z5dhAeu9oX7T328XJDWBtlNudtlnj73e4",
+    "https://lh3.googleusercontent.com/pw/AP1GczP6-3AYIoDzMHFZBdMifIlgTrO7t_QAtwBtFlEukn7OsGWQMFHERsc6wnPrlbjNcunXlfoqNTL896OTVWV2-PNxXY642VuzTZX_ty0Qur7RwrN6K16Q"
+  ],
+  "albums": [
+    "https://photos.app.goo.gl/VswxYBfJztwpd4BT7"
+  ],
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
@@ -89,29 +94,106 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1Poz4PhbyDAUMYgwPhMRA10DFpuXHxxc",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre",
     "photos": "https://photos.app.goo.gl/VswxYBfJztwpd4BT7",
-    "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633c8"
+    "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633c8",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178494799.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178494799.kml"
   },
   "companions": [
     "xavi",
     "romeu"
+  ],
+  "points": [
+    {
+      "type": "weir",
+      "name": "Presa d'Alòs",
+      "grade": null,
+      "lat": 41.90651,
+      "lon": 0.89304,
+      "pk": 2.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont Penjant de Camarasa",
+      "grade": null,
+      "lat": 41.90764,
+      "lon": 0.8948,
+      "pk": 2.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ràpid 1",
+      "grade": null,
+      "lat": 41.90092,
+      "lon": 0.88617,
+      "pk": 2.94,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Ràpid2",
+      "grade": null,
+      "lat": 41.90026,
+      "lon": 0.88416,
+      "pk": 3.12,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapid 3",
+      "grade": null,
+      "lat": 41.89772,
+      "lon": 0.88056,
+      "pk": 3.55,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Pont del Pastor Parking",
+      "grade": null,
+      "lat": 41.89216,
+      "lon": 0.88167,
+      "pk": 4.22,
+      "desc": null,
+      "src": "gpx"
+    }
   ],
   "countries": [
     "España",
     "Catalunya"
   ],
   "track": {
-    "km": 0.25,
+    "km": 4.22,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/segre/cua-panta-camarassa/",
   "engagement": null,
-  "split": null,
-  "profile": null,
+  "split": {
+    "river": 3.7,
+    "before": 0,
+    "after": 0.5,
+    "mode": "walk",
+    "src": "auto"
+  },
+  "profile": {
+    "km": 3.7,
+    "drop": 12,
+    "grad": 3.3,
+    "top": 10,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1,
     "max": 1.5,
     "text": "1–1,5 h",
-    "basis": "distancia y dificultad"
+    "basis": "pendiente media de 3,3 m/km y dificultad y 0,5 km a pie"
   }
 }

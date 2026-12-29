@@ -173,8 +173,14 @@
   },
   "image": "https://lh3.googleusercontent.com/pw/AP1GczNOZ8-9caImOh42w2qoq91SHPTEjM9CNwzQlpK5k2cW1OCxnEe-IfwEDw7dcO5ibcQqdC0E0TY-OWjvD7rHgmFWLeT4yaMBymdmZ41ljJXpqB_wTODBHhxQUCjJo68wIZoZrpg1ZoPFzYp7Z3XgkHtV_A=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczNOZ8-9caImOh42w2qoq91SHPTEjM9CNwzQlpK5k2cW1OCxnEe-IfwEDw7dcO5ibcQqdC0E0TY-OWjvD7rHgmFWLeT4yaMBymdmZ41ljJXpqB_wTODBHhxQUCjJo68wIZoZrpg1ZoPFzYp7Z3XgkHtV_A=w2400-h2400-no-gm",
-  "gallery": null,
-  "albums": null,
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczNw5b7dSO_aMh6rTR71_AFnw9mFMghuuM9ATuYQMXlufxC-4ONBC09EAouUTyRrr4FMlmJ-xkK8X7sf_bDTGrI-QdcqOew31u3O_ILCSDX2TTKsejgi",
+    "https://lh3.googleusercontent.com/pw/AP1GczNfV-Y0fxzutyM_Niw39dp2PWSZZaOZgTI5eSRA2orwsS0QojO1spZ4Gp6Aufytjfo21osDfGhG7nFN3a6zX0cY3-bp2FTnHtv9Nq92Li2cfmKIKvyK",
+    "https://lh3.googleusercontent.com/pw/AP1GczPOIv4ucHt_8I2pYbhPEZ7OB-S6NLQcGTc--iI9CxRdwA8eyUUja-F250z4yjCShimNgtqNS87LTTtlFU4NkYrnHj1vkcmSMxv8rRpXWSZsvXpv7Cce"
+  ],
+  "albums": [
+    "https://photos.app.goo.gl/qscj81D6QhefgZcR8"
+  ],
   "imageCaption": null,
   "imageAlt": null,
   "videos": [
@@ -196,7 +202,9 @@
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/durance/parcours:1316",
     "video": "https://youtube.com/playlist?list=PLuexzl_SbqeRwLQ3LnIhUZuhkNXP5WF2q&si=FrOL8YKgMIr15Rq9",
     "photos": "https://photos.app.goo.gl/qscj81D6QhefgZcR8",
-    "riverApp": "https://www.riverapp.net/en/river/52a0c9cee4b03f58295e6f88"
+    "riverApp": "https://www.riverapp.net/en/river/52a0c9cee4b03f58295e6f88",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178393214.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178393214.kml"
   },
   "companions": [
     "edu-porras",
@@ -208,10 +216,183 @@
     "javi"
   ],
   "repeats": 2,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Rápido alternativo",
+      "grade": null,
+      "lat": 44.56112,
+      "lon": 6.51245,
+      "pk": 0.06,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Puente hierro antiguo y estrecho",
+      "grade": null,
+      "lat": 44.56108,
+      "lon": 6.51229,
+      "pk": 0.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapido interessante clase III",
+      "grade": "III",
+      "lat": 44.56135,
+      "lon": 6.51237,
+      "pk": 0.08,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Estación de tren",
+      "grade": null,
+      "lat": 44.56707,
+      "lon": 6.49684,
+      "pk": 1.66,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Estacion",
+      "grade": null,
+      "lat": 44.6746,
+      "lon": 6.61545,
+      "pk": 18.39,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Gil! Último tramo es una combinación posible. Ver mapa 2024",
+      "grade": null,
+      "lat": 44.66833,
+      "lon": 6.60639,
+      "pk": 19.77,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Punto embarque",
+      "grade": null,
+      "lat": 44.66964,
+      "lon": 6.60517,
+      "pk": 19.97,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Inicio campo slalom",
+      "grade": null,
+      "lat": 44.65204,
+      "lon": 6.58551,
+      "pk": 24.07,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "takeout",
+      "name": "Fin campo slalom",
+      "grade": null,
+      "lat": 44.65035,
+      "lon": 6.58349,
+      "pk": 24.32,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Playa embarque repetir Rabioux",
+      "grade": null,
+      "lat": 44.62165,
+      "lon": 6.54722,
+      "pk": 29.7,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Desembarque scouting de la Rabioux",
+      "grade": null,
+      "lat": 44.62145,
+      "lon": 6.54699,
+      "pk": 29.73,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Canal alternativo 1",
+      "grade": null,
+      "lat": 44.62016,
+      "lon": 6.54632,
+      "pk": 29.88,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Canal alternativo 2",
+      "grade": null,
+      "lat": 44.6188,
+      "lon": 6.5459,
+      "pk": 30.05,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "camp",
+      "name": "Camping no tengo claro si funciona pero hay una base de raft...",
+      "grade": null,
+      "lat": 44.61808,
+      "lon": 6.54481,
+      "pk": 30.19,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Le rabioux",
+      "grade": null,
+      "lat": 44.61752,
+      "lon": 6.54518,
+      "pk": 30.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "hazard",
+      "name": "Oco agujero rebufo con volumen si se coge canal alternativa",
+      "grade": null,
+      "lat": 44.61762,
+      "lon": 6.54513,
+      "pk": 30.2,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "putin",
+      "name": "Desembarque para repetir Rabioux",
+      "grade": null,
+      "lat": 44.61738,
+      "lon": 6.54446,
+      "pk": 30.26,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
-    "km": 17.23,
+    "km": 38.07,
     "matched": true,
+    "source": "gpx",
     "loop": true
   },
   "page": "/rios/durance/clasico-confluencia-gil-a-embrun/",
@@ -219,12 +400,24 @@
     "v": "E1",
     "src": "Eaux-Vives"
   },
-  "split": null,
-  "profile": null,
+  "split": {
+    "river": 18.1,
+    "before": 19.9,
+    "after": 0,
+    "mode": "train",
+    "src": "hoja"
+  },
+  "profile": {
+    "km": 30.7,
+    "drop": 130,
+    "grad": 4.2,
+    "top": 16.7,
+    "src": "gpx"
+  },
   "durationEst": {
-    "min": 9,
-    "max": 13,
-    "text": "9–13 h (varias jornadas)",
-    "basis": "distancia y dificultad"
+    "min": 4.5,
+    "max": 6,
+    "text": "4,5–6 h",
+    "basis": "pendiente media de 4,2 m/km y dificultad"
   }
 }

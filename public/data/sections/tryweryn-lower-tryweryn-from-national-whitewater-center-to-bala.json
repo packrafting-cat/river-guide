@@ -87,8 +87,13 @@
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczMkuXSoGzZX39OTVIn0d1Nwwqv8JqjzciWux2doMs6tok2Up-PfUyAEbw1s6u4Re39Ki_DsLIVND64uHnQVM56-zhQUuw2pKz3R_HBOOSvxwpx78y8q-SNWnR1N3p_oCOAzE8JQHWsr-NZl0LVznYI=w1600-h1600-no-gm",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMkuXSoGzZX39OTVIn0d1Nwwqv8JqjzciWux2doMs6tok2Up-PfUyAEbw1s6u4Re39Ki_DsLIVND64uHnQVM56-zhQUuw2pKz3R_HBOOSvxwpx78y8q-SNWnR1N3p_oCOAzE8JQHWsr-NZl0LVznYI=w2400-h2400-no-gm",
-  "gallery": null,
-  "albums": null,
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczM5RntsGfDMJNd4JmKp5KEx8kB9pL4JQwrAneQHAZcMlmXSha4-W7vPfbKXzUbQ-AoHleuNpLICIofkxoMu_POnhyPG_vVBBQqs5XV2Z3Bvplx18nbz",
+    "https://lh3.googleusercontent.com/pw/AP1GczOx3b_kiPsxKRLCt46viQYsPzvftdJao0v5HTSi-Du2qjnUpUUV6ORitFWQoS24hMmRjBWzX1cRBbb0AVcGNPQSMMXcIArTFVxjTGbPwsv8-1VLNsqd"
+  ],
+  "albums": [
+    "https://photos.app.goo.gl/sD2nn3YrzCbx4qoE9"
+  ],
   "imageCaption": null,
   "imageAlt": null,
   "videos": [
@@ -108,6 +113,8 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Tryweryn",
     "photos": "https://photos.app.goo.gl/sD2nn3YrzCbx4qoE9",
     "riverApp": "https://www.riverapp.net/en/river/54aaf0b0e4b01337250b2e59",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177894912.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177894912.kml",
     "wwGuide": "https://whitewater.guide/regions/499102d2-8ac1-11e9-9aed-7b9b5525d41e/sections/70bc767e-8c6b-11e9-9835-73f1a21a0a58",
     "trailCode": "https://thetrailcode.com/rios/tryweryn/del-national-white-water-centre-a-bala"
   },
@@ -116,17 +123,24 @@
   ],
   "countries": null,
   "track": {
-    "km": 6.85,
-    "matched": true
+    "km": 6.66,
+    "matched": true,
+    "source": "gpx"
   },
   "page": "/rios/tryweryn/lower-tryweryn-from-national-whitewater-center-to-bala/",
   "engagement": null,
   "split": null,
-  "profile": null,
+  "profile": {
+    "km": 6.7,
+    "drop": 62,
+    "grad": 9.3,
+    "top": 11.9,
+    "src": "gpx"
+  },
   "durationEst": {
     "min": 1.5,
-    "max": 2.5,
-    "text": "1,5–2,5 h",
-    "basis": "distancia y dificultad"
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "pendiente media de 9,3 m/km y dificultad"
   }
 }

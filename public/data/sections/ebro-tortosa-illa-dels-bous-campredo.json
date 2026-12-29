@@ -61,22 +61,30 @@
   },
   "flow": null,
   "profileRef": null,
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMW_Zssi_uiCeP0u2e62GMNRlkn0oTtwWDPA9N-nmFj73KLu4vbVlJGtirg2dXzQvQqmPWvMRWbyTT5gEHrKcEY3wlbfrK_LH3AZUoZiGmRDqSqEPrt",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMW_Zssi_uiCeP0u2e62GMNRlkn0oTtwWDPA9N-nmFj73KLu4vbVlJGtirg2dXzQvQqmPWvMRWbyTT5gEHrKcEY3wlbfrK_LH3AZUoZiGmRDqSqEPrt",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczMW_Zssi_uiCeP0u2e62GMNRlkn0oTtwWDPA9N-nmFj73KLu4vbVlJGtirg2dXzQvQqmPWvMRWbyTT5gEHrKcEY3wlbfrK_LH3AZUoZiGmRDqSqEPrt",
+    "https://lh3.googleusercontent.com/pw/AP1GczOKram0OFY9ZhBSn_OGFOGypS0J2kS3x1MAp3Dt8dsi8ecjkzmZz0WGcnVgyv1TU-RoLN6uAtcZacJvujtEA-9I6gjBy1hPZf6YuEkWHj2yCfmOIe82",
+    "https://lh3.googleusercontent.com/pw/AP1GczP33PjXOWf_9FwI1Vai863ZbrfW1PbHR49OWYxG8ToPKbMV9IGiIMBVoCtr0t6bovkJmT8L0n2ggGG5YqzikQLvkWrzx35KOfwl6y4BfnyUBa_Pn-5f"
+  ],
+  "albums": [
+    "https://photos.app.goo.gl/jxxizieDAnA6VqKTA"
+  ],
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
   "links": {
     "wikiloc": "https://es.wikiloc.com/rutas-descenso-de-rios-rafting/packraft-amb-vela-anfibio-airsail-121120805",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1yjoTrqDH-GcF_xZxww45DhH9OYI1lqc",
-    "riverApp": "https://www.riverapp.net/en/river/5c5437925782af3c9c9aa8da"
+    "riverApp": "https://www.riverapp.net/en/river/5c5437925782af3c9c9aa8da",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121120805.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121120805.kml"
   },
   "companions": [],
   "auto": {
-    "end": "gpx",
-    "start": "gpx"
+    "start": "gpx",
+    "end": "gpx"
   },
   "points": [
     {
@@ -85,7 +93,7 @@
       "grade": null,
       "lat": 40.80809,
       "lon": 0.51743,
-      "pk": 1.86,
+      "pk": 1.26,
       "desc": null,
       "src": "auto"
     },
@@ -95,7 +103,7 @@
       "grade": null,
       "lat": 40.77481,
       "lon": 0.53412,
-      "pk": 10.53,
+      "pk": 7.12,
       "desc": null,
       "src": "auto"
     }
@@ -104,15 +112,25 @@
     "España",
     "Catalunya"
   ],
-  "track": null,
+  "track": {
+    "km": 10.15,
+    "matched": true,
+    "source": "gpx"
+  },
   "page": "/rios/ebro/tortosa-illa-dels-bous-campredo/",
   "engagement": null,
   "split": null,
-  "profile": null,
+  "profile": {
+    "km": 10.1,
+    "drop": 1,
+    "grad": 0.1,
+    "top": 0.7,
+    "src": "gpx"
+  },
   "durationEst": {
-    "min": 3,
-    "max": 4,
-    "text": "3–4 h",
-    "basis": "distancia y dificultad"
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "pendiente media de 0,1 m/km y dificultad"
   }
 }

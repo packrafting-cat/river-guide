@@ -102,10 +102,54 @@
   "links": {
     "blog": "https://blog.packrafting.cat/t2-las-gradas-del-alto-tajo-packraft-rio-tajo",
     "wikiloc": "https://es.wikiloc.com/rutas-kayac/tramo-de-las-gradas-alto-tajo-14162927",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=17LtC_BQS4X5nBMnK3JBpj2De-Pox-N4"
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=17LtC_BQS4X5nBMnK3JBpj2De-Pox-N4",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/14162927.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/14162927.kml"
   },
   "companions": [
     "angel-benedito"
+  ],
+  "points": [
+    {
+      "type": "bridge",
+      "name": "Pasarela de los Pescadores",
+      "grade": null,
+      "lat": 40.6542,
+      "lon": -1.99125,
+      "pk": 1.24,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Salto del Periodista",
+      "grade": null,
+      "lat": 40.66411,
+      "lon": -2.00583,
+      "pk": 3.33,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Paso de las Gradas",
+      "grade": null,
+      "lat": 40.66578,
+      "lon": -2.005,
+      "pk": 3.59,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "water",
+      "name": "Fuente del Berro",
+      "grade": null,
+      "lat": 40.66377,
+      "lon": -2.00962,
+      "pk": 4.26,
+      "desc": null,
+      "src": "gpx"
+    }
   ],
   "countries": null,
   "track": {

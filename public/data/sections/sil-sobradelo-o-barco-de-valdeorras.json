@@ -122,10 +122,16 @@
     ]
   },
   "profileRef": null,
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPZUskA2HTs4KHoMCKzCdotCWC2VagplEcGKQQcPBYgq9Pu1GLmcLyb36vrjGwejgN2ZHtMpmqo7sf7aH4VGHBkxqDqyXeAVWdtMAUbG23hcUKd02ZN",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPZUskA2HTs4KHoMCKzCdotCWC2VagplEcGKQQcPBYgq9Pu1GLmcLyb36vrjGwejgN2ZHtMpmqo7sf7aH4VGHBkxqDqyXeAVWdtMAUbG23hcUKd02ZN",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczPZUskA2HTs4KHoMCKzCdotCWC2VagplEcGKQQcPBYgq9Pu1GLmcLyb36vrjGwejgN2ZHtMpmqo7sf7aH4VGHBkxqDqyXeAVWdtMAUbG23hcUKd02ZN",
+    "https://lh3.googleusercontent.com/pw/AP1GczPzClfPB2O-EEqYJIu9HkgwiWeptAJcXrN1av0iFMcQahYuZW36cVwuIagA4YoLtfRd6dGdQ0pPpOPTEhk0qPM4Iflvzu0BMYpNqrnk1ol2hfhhTQn9",
+    "https://lh3.googleusercontent.com/pw/AP1GczP2bBdNP9l9x_MF0NFf98EkXsfp9izYujUWhB0isvzLWeyH_ziOfH4dH6ygMkb5yhrdg2ySPvivoTxofmAcYH-1PR_xR8bHvZhDS11GfslpT3ahtG1W"
+  ],
+  "albums": [
+    "https://photos.app.goo.gl/meBRDp3fPSaacSn5A"
+  ],
   "imageCaption": null,
   "imageAlt": null,
   "videos": [
@@ -145,6 +151,8 @@
     "video": "https://youtube.com/playlist?list=PLuexzl_SbqeSVFl337-oFfqL6qDnnORpc&si=DgIe5bInD-SPk0dp",
     "photos": "https://photos.app.goo.gl/meBRDp3fPSaacSn5A",
     "riverApp": "https://www.riverapp.net/en/river/6b0de17ca1e241bce1d7fdde",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/163968238.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/163968238.kml",
     "trailCode": "https://thetrailcode.com/rios/sil/las-piscinas-de-sobradelo-a-o-barco-de-valdeorras"
   },
   "companions": [
@@ -152,6 +160,28 @@
     "jules-galende",
     "miquel",
     "ivan-casanovas"
+  ],
+  "points": [
+    {
+      "type": "weir",
+      "name": "Surtidor agua central hidroelectrica",
+      "grade": null,
+      "lat": 42.41401,
+      "lon": -6.91902,
+      "pk": 0.9,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.41428,
+      "lon": -6.98676,
+      "pk": 7.87,
+      "desc": null,
+      "src": "gpx"
+    }
   ],
   "countries": null,
   "track": {

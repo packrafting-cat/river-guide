@@ -146,10 +146,17 @@
     "top": 11,
     "src": "RiverApp"
   },
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczOxR-XmZOudhfLqMwGAxO1EXiXxsibyxme5OT6YW9VM59Q9xkX4t1ZsQjaYoBYyrG5Lwxr_j_wrg4eZQf0JA_KwZbK_abyM1wbMqRp-zKysyg8uD6yg",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOxR-XmZOudhfLqMwGAxO1EXiXxsibyxme5OT6YW9VM59Q9xkX4t1ZsQjaYoBYyrG5Lwxr_j_wrg4eZQf0JA_KwZbK_abyM1wbMqRp-zKysyg8uD6yg",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczOxR-XmZOudhfLqMwGAxO1EXiXxsibyxme5OT6YW9VM59Q9xkX4t1ZsQjaYoBYyrG5Lwxr_j_wrg4eZQf0JA_KwZbK_abyM1wbMqRp-zKysyg8uD6yg",
+    "https://lh3.googleusercontent.com/pw/AP1GczPnXfbEcLnHmFUcMh_seBUnlsmzdfle3c9i7Dc1pMLP7Odc8F-flOU2TJghBLAnEpHMslYGN69TUcU1xFzFObUs1xSNaKc_StNdsQfLPNyIRTaN6bly",
+    "https://lh3.googleusercontent.com/pw/AP1GczMbiiWtwULEh5JnO-zLnmW7PAS-1tm4dd94mKZZNC6WvY3f_wTvBBgFjFhPpe5_LPG3mATLB_mqcc2WEYGQzbR2BwkvcElP1Ij40BnlsDTO0yTuX8Ey",
+    "https://lh3.googleusercontent.com/pw/AP1GczPPDDqOibEc2poeFGwD2CG2pR1csfbPnlKO-zv18EKm2qCLQh69va-LisRcfB7X9tqsBmnscxrO0YXv_xGqYIweyNxBz22OeoX-9Xseh8b5-KyGpV2X"
+  ],
+  "albums": [
+    "https://photos.app.goo.gl/e2Ybq8La5g653JT57"
+  ],
   "imageCaption": null,
   "imageAlt": null,
   "videos": [
@@ -177,7 +184,9 @@
     "kayakingSpain": "https://www.kayakingspain.com/noticias/rio-irati-foz-de-lumbier",
     "video": "https://youtu.be/NbzFa-fo4UQ?si=JNbMSgSACbzgLJou",
     "photos": "https://photos.app.goo.gl/e2Ybq8La5g653JT57",
-    "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633f5"
+    "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633f5",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179439878.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179439878.kml"
   },
   "companions": [
     "curro",
@@ -188,6 +197,78 @@
   "auto": {
     "start": "gpx"
   },
+  "points": [
+    {
+      "type": "info",
+      "name": "Confluencia con el rio Salazar",
+      "grade": null,
+      "lat": 42.63896,
+      "lon": -1.31706,
+      "pk": 1.35,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "rapid",
+      "name": "Rapidos entrada Foz de Lumbier",
+      "grade": null,
+      "lat": 42.63591,
+      "lon": -1.30653,
+      "pk": 2.43,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Via verde de Irati",
+      "grade": null,
+      "lat": 42.6361,
+      "lon": -1.30567,
+      "pk": 2.47,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Camino de Aspra, via verde antiguo ferrocarril",
+      "grade": null,
+      "lat": 42.62977,
+      "lon": -1.30063,
+      "pk": 3.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "info",
+      "name": "Tuneles via verde",
+      "grade": null,
+      "lat": 42.62556,
+      "lon": -1.30252,
+      "pk": 3.77,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente del Diablo",
+      "grade": null,
+      "lat": 42.6252,
+      "lon": -1.30293,
+      "pk": 3.82,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente autovia",
+      "grade": null,
+      "lat": 42.61694,
+      "lon": -1.29016,
+      "pk": 5.68,
+      "desc": null,
+      "src": "gpx"
+    }
+  ],
   "countries": null,
   "track": {
     "km": 7.14,

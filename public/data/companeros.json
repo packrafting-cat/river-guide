@@ -11,7 +11,7 @@
     "first": "2003-08-18",
     "last": "2026-12-28",
     "rivers": 134,
-    "km": 5164,
+    "km": 5149,
     "countries": [
       "España",
       "Catalunya",
@@ -76,7 +76,7 @@
     "first": "2024-12-06",
     "last": "2026-12-28",
     "rivers": 34,
-    "km": 781,
+    "km": 766,
     "countries": [
       "Francia",
       "España",
@@ -136,7 +136,7 @@
     "first": "2023-06-21",
     "last": "2026-07-02",
     "rivers": 20,
-    "km": 534,
+    "km": 533,
     "countries": [
       "Eslovenia",
       "España",
@@ -231,6 +231,34 @@
     ]
   },
   {
+    "id": "borja-ramos",
+    "name": "Borja Ramos",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "links": {
+      "wikiloc": "https://www.wikiloc.com/wikiloc/user.do?id=749106"
+    },
+    "descents": 33,
+    "days": 29,
+    "first": "2023-09-09",
+    "last": "2026-07-02",
+    "rivers": 19,
+    "km": 549,
+    "countries": [
+      "España",
+      "Marruecos",
+      "Finlandia",
+      "Eslovenia",
+      "Croacia",
+      "Bosnia y Herzegovina",
+      "Montenegro",
+      "Albania",
+      "Grecia",
+      "Brasil"
+    ]
+  },
+  {
     "id": "fredy",
     "name": "Fredy",
     "avatar": null,
@@ -269,34 +297,6 @@
       "Marruecos",
       "Francia",
       "Portugal"
-    ]
-  },
-  {
-    "id": "borja-ramos",
-    "name": "Borja Ramos",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "links": {
-      "wikiloc": "https://www.wikiloc.com/wikiloc/user.do?id=749106"
-    },
-    "descents": 33,
-    "days": 29,
-    "first": "2023-09-09",
-    "last": "2026-07-02",
-    "rivers": 19,
-    "km": 565,
-    "countries": [
-      "España",
-      "Marruecos",
-      "Finlandia",
-      "Eslovenia",
-      "Croacia",
-      "Bosnia y Herzegovina",
-      "Montenegro",
-      "Albania",
-      "Grecia",
-      "Brasil"
     ]
   },
   {

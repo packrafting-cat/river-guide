@@ -62,22 +62,33 @@
   },
   "flow": null,
   "profileRef": null,
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczM-GlA8nJ-c9_vsLH8ngOt3MhlqaveBWiUVxAE1gv050064yq4exouvaXta9qHr_ILxwH7xgqoLKpUoJ23hCj6vv3ive8FZDpVPv8zM-CwmV6_cuC39",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczM-GlA8nJ-c9_vsLH8ngOt3MhlqaveBWiUVxAE1gv050064yq4exouvaXta9qHr_ILxwH7xgqoLKpUoJ23hCj6vv3ive8FZDpVPv8zM-CwmV6_cuC39",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczM-GlA8nJ-c9_vsLH8ngOt3MhlqaveBWiUVxAE1gv050064yq4exouvaXta9qHr_ILxwH7xgqoLKpUoJ23hCj6vv3ive8FZDpVPv8zM-CwmV6_cuC39"
+  ],
+  "albums": [
+    "https://photos.app.goo.gl/sMkkEpDnumV8QdkL6"
+  ],
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
   "links": {
-    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/kayak-cua-panta-de-santa-anna-poble-abandonat-trago-de-noguera-133624428"
+    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/kayak-cua-panta-de-santa-anna-poble-abandonat-trago-de-noguera-133624428",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/133624428.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/133624428.kml"
   },
   "companions": [],
   "countries": [
     "España",
     "Catalunya"
   ],
-  "track": null,
+  "track": {
+    "km": 10.17,
+    "matched": true,
+    "source": "gpx",
+    "loop": true
+  },
   "page": "/rios/pantano/santa-ana/",
   "engagement": null,
   "split": null,

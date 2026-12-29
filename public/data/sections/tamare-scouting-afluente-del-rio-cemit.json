@@ -85,10 +85,26 @@
     ]
   },
   "profileRef": null,
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczOPqpBxVaOUN27BV49YISTnKXxjhP5FBbFoRcTJaQmWuVa4Mo0TdLeKGkpf7Y6Tp6TL9HgsTzTgfq1od3GmPU9YUhGV3A-N8XUxkwkfCz22tGUeaqIO",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOPqpBxVaOUN27BV49YISTnKXxjhP5FBbFoRcTJaQmWuVa4Mo0TdLeKGkpf7Y6Tp6TL9HgsTzTgfq1od3GmPU9YUhGV3A-N8XUxkwkfCz22tGUeaqIO",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczOPqpBxVaOUN27BV49YISTnKXxjhP5FBbFoRcTJaQmWuVa4Mo0TdLeKGkpf7Y6Tp6TL9HgsTzTgfq1od3GmPU9YUhGV3A-N8XUxkwkfCz22tGUeaqIO",
+    "https://lh3.googleusercontent.com/pw/AP1GczP5VbglUoWErlBeIhhXOwW5i_omtho1kGkp_rNBJ9i9U6jDfOx3u4NsYwou5xK5-_I03H4YCgi3NINDyauPgNQr4eTMaG9WopLL3JQ-P0vq5rP3RWIk",
+    "https://lh3.googleusercontent.com/pw/AP1GczMEEzxGvJLOOkJCOUbop20MPfOMWuTscY8A7hfOQ-Zf-5M7LHz1qOmwC33SB9I2mLyWF1wyHbSrGzFoF5fXOY47rprSZKZEhcP15kCeKSMUkXRrXN72",
+    "https://lh3.googleusercontent.com/pw/AP1GczNP5XroBHstvViOWOTfNP2TOvjo75OfH5ixpEq43qi0BenvjKnOopCAd1FHCZxzLKPLHNgxAH-1uq8y7yDm57Ob5APNojc5IsKNQV8m5RrDsgxy7Emb",
+    "https://lh3.googleusercontent.com/pw/AP1GczMx9K8JZSYYHxOJ9T1qpl3mKffEWHsb5pGTWSG_fZViRCZ9WRVKgz3wwXxSvZGL6ojdoO2X9cmcwDqTJbZcEiJvVSaW-WcmMPUWeNupw48d8o2joNs4",
+    "https://lh3.googleusercontent.com/pw/AP1GczPyktCeI3Vcp9izlfSktH60EuSvv0W0nDURNl5dtOuZbMMlyrBu6jM4iCM0-qGSbfarZfvLlovA0WYe4PrGlh6P3MDNc3WPENAii1nBr8Ntt1whIgGe",
+    "https://lh3.googleusercontent.com/pw/AP1GczNby0QP8ymlnShB458x_vB5y99VfpYHY4zs_jAEFDu99AMvGE9JavetpWFXfxZ-Pt8EX_sw2pguuwnbd_OqeENhKCr9-yIEDIywTP3h3Mhr0KtyRcgJ",
+    "https://lh3.googleusercontent.com/pw/AP1GczPqeIsadaMrdTGFLGj_CMep0T4jE3Otzeq0yChbZGPRpRcLfYkIlY9Bi6kZWpACeOCi1tjTfnYjhszAB9MVAVZXYj_Tm0gpjHOWx0D46bHAasL9qGCl",
+    "https://lh3.googleusercontent.com/pw/AP1GczOmjJQgmCyQYrpLqB_grO4OJ6mXWGCgTJN7T2sHVpMiC8fN9Of7c2WJ6FM5efsanlEo5MMHPi3ZzO7bDl-C5UJNd8f2Cfq94amjWztmi9uMDs-t7SC7",
+    "https://lh3.googleusercontent.com/pw/AP1GczOEcvmdaQnkHkE31f7JIZ2Jk7L1TQt9dB5yCZyTQnP0Md2L41a4q0JGZEnDeGQZpEMZO12Tx7mbRreuAB8bZuLiiJPo2fQj-_TUowQkwAHRXvcVmXD7",
+    "https://lh3.googleusercontent.com/pw/AP1GczOFpPNZxRb74LpFmSL07dWcUOImyLvOGV7xeLJf3ygV4vRnFQtxDwrhG9ZjQ9IDJtsPMuWdxD9ntiTDWcHtdktjmGcdOXdRgvbPP_Qyc94-sO5esPpP",
+    "https://lh3.googleusercontent.com/pw/AP1GczNVhLEXHU-ilvXtMT4nLfbwD-S91GtWZwZZ-q6rE1m5_93sXwR5htxYTUbQb0O8vX_bUT38g2H092qjphnlR7w73CUu9UM9q7SLDStOoJ400BIxQYUe",
+    "https://lh3.googleusercontent.com/pw/AP1GczP9oYNLo941GUnHT1n2lATvmQR6EKDidI8bkNxt8dOcasXq35QFAz_skVzcCnAjthKUvvjoSVsJpyPPUkqlRV7xPeomxXQyZ2urpeP0NXzSGC3nkR89"
+  ],
+  "albums": [
+    "https://photos.app.goo.gl/ofZHp9uwkGyFRseB9"
+  ],
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
@@ -98,6 +114,8 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1VMIXisng0EaOeP99OSf81LkGCEC6yIA",
     "rivermap": "https://rivermap.org/hinweise.php?id=1132",
     "photos2": "https://photos.app.goo.gl/ofZHp9uwkGyFRseB9",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230212985.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/230212985.kml",
     "wwGuide": "https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/d8233856-2925-11e9-b3c9-ab18fa6fd325"
   },
   "companions": [],
@@ -105,6 +123,36 @@
     "end": "gpx"
   },
   "points": [
+    {
+      "type": "info",
+      "name": "Tuberia",
+      "grade": null,
+      "lat": 42.47886,
+      "lon": 19.58139,
+      "pk": 0.28,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.47277,
+      "lon": 19.57048,
+      "pk": 1.51,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.46546,
+      "lon": 19.56365,
+      "pk": 2.62,
+      "desc": null,
+      "src": "gpx"
+    },
     {
       "type": "takeout",
       "name": null,
@@ -114,6 +162,36 @@
       "pk": 2.89,
       "desc": null,
       "src": "auto"
+    },
+    {
+      "type": "info",
+      "name": "Tamarë",
+      "grade": null,
+      "lat": 42.46303,
+      "lon": 19.5615,
+      "pk": 2.99,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.46155,
+      "lon": 19.56105,
+      "pk": 3.16,
+      "desc": null,
+      "src": "gpx"
+    },
+    {
+      "type": "bridge",
+      "name": "Puente",
+      "grade": null,
+      "lat": 42.45473,
+      "lon": 19.56119,
+      "pk": 3.9,
+      "desc": null,
+      "src": "gpx"
     }
   ],
   "countries": null,
