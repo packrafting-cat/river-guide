@@ -58,15 +58,18 @@
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/2d0a9da0-7443-11ea-9a45-13888c080915"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 16.78,
+    "matched": true
+  },
   "page": "/rios/serta/tramo-principal/",
   "engagement": null,
   "split": null,
   "profile": null,
   "durationEst": {
-    "min": 2.5,
-    "max": 3.5,
-    "text": "2,5–3,5 h",
+    "min": 3,
+    "max": 4,
+    "text": "3–4 h",
     "basis": "distancia y dificultad"
   }
 }

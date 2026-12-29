@@ -58,10 +58,18 @@
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/8e5c36ca-9e80-11ee-8005-b3fe8075627f"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 0.12,
+    "matched": true
+  },
   "page": "/rios/quiroga/cascada-de-pombar/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
 }

@@ -58,15 +58,18 @@
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/3480ea74-4242-11e8-aa0e-0b846036b7ad"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 6.36,
+    "matched": true
+  },
   "page": "/rios/varosa/clasico/",
   "engagement": null,
   "split": null,
   "profile": null,
   "durationEst": {
     "min": 2,
-    "max": 2.5,
-    "text": "2–2,5 h",
+    "max": 3,
+    "text": "2–3 h",
     "basis": "distancia y dificultad"
   }
 }

@@ -75,15 +75,18 @@
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/f1c9089c-b8ec-11ee-b4ad-8b3ecddccca5"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 6.02,
+    "matched": true
+  },
   "page": "/rios/ulldemo/clasico/",
   "engagement": null,
   "split": null,
   "profile": null,
   "durationEst": {
-    "min": 1.5,
-    "max": 2,
-    "text": "1,5–2 h",
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
     "basis": "distancia y dificultad"
   }
 }

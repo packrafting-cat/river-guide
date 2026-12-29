@@ -58,7 +58,10 @@
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/ee7fbf06-034f-11f0-a8d2-4f4fbc27457b"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 4.38,
+    "matched": true
+  },
   "page": "/rios/tambre/tramo-alto/",
   "engagement": null,
   "split": null,

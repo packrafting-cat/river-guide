@@ -1,6 +1,6 @@
 {
  "pages": 5425,
- "missing": 3636,
+ "missing": 3635,
  "list": [
   {
    "t": "Menú",
@@ -64,7 +64,7 @@
   },
   {
    "t": "(ODbL)",
-   "pages": 2234,
+   "pages": 2269,
    "langs": [
     "en",
     "ca",

@@ -58,15 +58,18 @@
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/098689dc-0418-11f1-8503-e7e4836cdc62"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 2.73,
+    "matched": true
+  },
   "page": "/rios/camaces/cascadas-del-cachon-de-camaces/",
   "engagement": null,
   "split": null,
   "profile": null,
   "durationEst": {
-    "min": 0.5,
-    "max": 1,
-    "text": "0,5–1 h",
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
     "basis": "distancia y dificultad"
   }
 }

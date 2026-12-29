@@ -90,15 +90,18 @@
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/e2920fc6-6c3e-11ea-b392-5b056146ec84"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 6.63,
+    "matched": true
+  },
   "page": "/rios/verdugo/tramo-bajo/",
   "engagement": null,
   "split": null,
   "profile": null,
   "durationEst": {
     "min": 2,
-    "max": 2.5,
-    "text": "2–2,5 h",
+    "max": 3,
+    "text": "2–3 h",
     "basis": "distancia y dificultad"
   }
 }

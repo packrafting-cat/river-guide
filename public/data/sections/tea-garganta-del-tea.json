@@ -90,7 +90,10 @@
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/f5039dce-9b29-11ed-b0e7-2fdd5cc1073e"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 1.63,
+    "matched": true
+  },
   "page": "/rios/tea/garganta-del-tea/",
   "engagement": null,
   "split": null,
