@@ -21,7 +21,7 @@ import { engagementHtml } from './engagement.js?v=1';
 import { gradeHtml } from './grades.js?v=1';
 import { basinHtml } from './basins.js?v=4';
 import { riverMapMarker, searchKey } from './rivermap-layer.js?v=6';
-import { wwMarker, wwNote, searchKey as wwSearchKey } from './wwguide-layer.js?v=2';
+import { wwMarker, wwNote, searchKey as wwSearchKey } from './wwguide-layer.js?v=3';
 import { loadCanada } from './canada-layer.js?v=1';
 import { riverMapUrl, riverMapLink } from './rivermap-enlace.js';
 import { placePath, placeMapHref, countryList, mainCountry, filterPlace, regionIsCountry } from './places.js';
