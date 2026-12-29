@@ -1,0 +1,107 @@
+{
+  "id": "eume-tramo-alto",
+  "river": "Eume",
+  "section": "Tramo alto",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Lugo",
+  "basin": "Galicia-Costa",
+  "basinChain": "Eume",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    43.4437,
+    -7.6474
+  ],
+  "end": [
+    43.4544,
+    -7.7199
+  ],
+  "km": 10,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III (III+)",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1320
+  },
+  "flow": {
+    "gauge": "Landro en Viveiro (medidor de otro río, como referencia)",
+    "gaugeUrl": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=141720",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 12,
+        "max": 35,
+        "gmin": 16,
+        "gmax": 27.5
+      }
+    ],
+    "station": {
+      "src": "augas-galicia",
+      "id": "141720",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "augas-galicia",
+        "id": "141720",
+        "api": true,
+        "name": "Augas de Galicia",
+        "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=141720",
+        "label": "Landro en Viveiro (medidor de otro río, como referencia)"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/df2f58dc-d091-11ee-bc36-0735886b028c"
+  },
+  "countries": null,
+  "track": {
+    "km": 10.41,
+    "matched": true
+  },
+  "page": "/rios/eume/tramo-alto/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

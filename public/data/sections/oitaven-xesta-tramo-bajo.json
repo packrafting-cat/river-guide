@@ -1,0 +1,107 @@
+{
+  "id": "oitaven-xesta-tramo-bajo",
+  "river": "Oitavén",
+  "section": "Xesta, tramo bajo",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Pontevedra",
+  "basin": "Galicia-Costa",
+  "basinChain": "Verdugo › Oitavén",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    42.3783,
+    -8.4201
+  ],
+  "end": [
+    42.351,
+    -8.4486
+  ],
+  "km": 4.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV (V-)",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1351
+  },
+  "flow": {
+    "gauge": "Verdugo (medidor de otro río, como referencia)",
+    "gaugeUrl": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30585",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 35,
+        "max": 52,
+        "gmin": 38.5,
+        "gmax": 47
+      }
+    ],
+    "station": {
+      "src": "augas-galicia",
+      "id": "30585",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "augas-galicia",
+        "id": "30585",
+        "api": true,
+        "name": "Augas de Galicia",
+        "url": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30585",
+        "label": "Verdugo (medidor de otro río, como referencia)"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/59336508-99f4-11ee-8429-8b26fe41f191"
+  },
+  "countries": null,
+  "track": {
+    "km": 5.27,
+    "matched": true
+  },
+  "page": "/rios/oitaven/xesta-tramo-bajo/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1,
+    "max": 2,
+    "text": "1–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

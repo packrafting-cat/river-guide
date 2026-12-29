@@ -1,0 +1,72 @@
+{
+  "id": "louredo-tramo-bajo",
+  "river": "Louredo",
+  "section": "Tramo bajo",
+  "country": "Portugal",
+  "region": "Vila Real",
+  "area": null,
+  "basin": "Duero (Douro)",
+  "basinChain": "Duero › Tâmega › Louredo",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    41.4748,
+    -7.8596
+  ],
+  "end": [
+    41.488,
+    -7.9045
+  ],
+  "km": 7.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV (V)",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1337
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/344c77a8-4242-11e8-aa0e-e7a76e623f7c"
+  },
+  "countries": null,
+  "track": null,
+  "page": "/rios/louredo/tramo-bajo/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

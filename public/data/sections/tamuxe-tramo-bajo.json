@@ -1,0 +1,72 @@
+{
+  "id": "tamuxe-tramo-bajo",
+  "river": "Tamuxe",
+  "section": "Tramo bajo",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Pontevedra",
+  "basin": "Miño-Sil",
+  "basinChain": "Miño › Tamuxe",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    41.9854,
+    -8.8186
+  ],
+  "end": [
+    41.9266,
+    -8.8261
+  ],
+  "km": 8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II (III,X)",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1380
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/344df2fe-4242-11e8-aa0e-dfdb23b95564"
+  },
+  "countries": null,
+  "track": null,
+  "page": "/rios/tamuxe/tramo-bajo/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

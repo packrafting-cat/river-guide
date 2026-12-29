@@ -1,0 +1,107 @@
+{
+  "id": "caboleiro-tramo-bajo",
+  "river": "Caboleiro",
+  "section": "Tramo bajo",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Ourense",
+  "basin": "Miño-Sil",
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    41.8923,
+    -8.0533
+  ],
+  "end": [
+    41.908,
+    -8.0748
+  ],
+  "km": 3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV (X)",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1305
+  },
+  "flow": {
+    "gauge": "Caldo en Bubaces (medidor de otro río, como referencia)",
+    "gaugeUrl": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:N019/area:HID",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.9,
+        "max": 1.8,
+        "gmin": 1.05,
+        "gmax": 1.5
+      }
+    ],
+    "station": {
+      "src": "saih-minosil",
+      "id": "N019",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "saih-minosil",
+        "id": "N019",
+        "api": true,
+        "name": "SAIH Miño-Sil",
+        "url": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:N019/area:HID",
+        "label": "Caldo en Bubaces (medidor de otro río, como referencia)"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/3443dada-4242-11e8-aa0e-47abd7aba947"
+  },
+  "countries": null,
+  "track": {
+    "km": 3.24,
+    "matched": false
+  },
+  "page": "/rios/caboleiro/tramo-bajo/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

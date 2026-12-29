@@ -26,7 +26,7 @@
     "price": "",
     "logo": null,
     "description": "Guía colaborativa de tramos de aguas bravas con medidores; su recolector de datos (gorge) es de código abierto.",
-    "tramos": 312,
+    "tramos": 413,
     "order": 2
   },
   {
@@ -176,7 +176,7 @@
     "price": "Gratis",
     "logo": null,
     "description": "Sistema Automático de Información Hidrológica: nivel y caudal en tiempo real de las estaciones de aforo de cada cuenca.",
-    "tramos": 333,
+    "tramos": 377,
     "order": 11
   },
   {
@@ -296,7 +296,7 @@
     "price": "Gratis",
     "logo": null,
     "description": "Mapa de 38 canales y campos de slalom de España, Portugal y el sur de Francia, de nivel internacional o con unas pocas puertas (2013, actualizado en 2021).",
-    "tramos": 215,
+    "tramos": 316,
     "order": 22
   },
   {

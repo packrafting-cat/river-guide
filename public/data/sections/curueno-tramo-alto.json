@@ -1,0 +1,92 @@
+{
+  "id": "curueno-tramo-alto",
+  "river": "Curueño",
+  "section": "Tramo alto",
+  "country": "España",
+  "region": "Castilla y León",
+  "area": "León",
+  "basin": "Duero",
+  "basinChain": "Duero › Esla › Porma › Curueño",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    43.0134,
+    -5.4453
+  ],
+  "end": [
+    42.9528,
+    -5.4003
+  ],
+  "km": 8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV (V)",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1317
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 10,
+        "max": 40,
+        "gmin": 17.5,
+        "gmax": 32.5
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/dfa7d452-13f0-11f1-9f05-fbd403763f45"
+  },
+  "countries": null,
+  "track": {
+    "km": 9.62,
+    "matched": true
+  },
+  "page": "/rios/curueno/tramo-alto/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 2.5,
+    "max": 3,
+    "text": "2,5–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

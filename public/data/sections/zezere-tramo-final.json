@@ -1,0 +1,72 @@
+{
+  "id": "zezere-tramo-final",
+  "river": "Zêzere",
+  "section": "Tramo final",
+  "country": "Portugal",
+  "region": "Santarém",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Zêzere",
+  "putIn": "1 km por debajo de la presa de Castelo do Bode",
+  "takeOut": "Playa fluvial de Constância",
+  "start": [
+    39.5328,
+    -8.3437
+  ],
+  "end": [
+    39.4752,
+    -8.3415
+  ],
+  "km": 8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1371
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/c3d43be0-c4f4-11ea-87f0-230110875b31"
+  },
+  "countries": null,
+  "track": null,
+  "page": "/rios/zezere/tramo-final/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

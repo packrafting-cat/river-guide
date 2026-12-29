@@ -1,0 +1,107 @@
+{
+  "id": "mandeo-clasico",
+  "river": "Mandeo",
+  "section": "Clásico",
+  "country": "España",
+  "region": "Galicia",
+  "area": "A Coruña",
+  "basin": "Galicia-Costa",
+  "basinChain": "Mandeo",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    43.1859,
+    -8.0166
+  ],
+  "end": [
+    43.2337,
+    -8.0161
+  ],
+  "km": 6.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V (V+)",
+  "gmin": 5,
+  "gmax": 5,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1340
+  },
+  "flow": {
+    "gauge": "Mandeo",
+    "gaugeUrl": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30464",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 18,
+        "max": 30,
+        "gmin": 21.5,
+        "gmax": 27.5
+      }
+    ],
+    "station": {
+      "src": "augas-galicia",
+      "id": "30464",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "augas-galicia",
+        "id": "30464",
+        "api": true,
+        "name": "Augas de Galicia",
+        "url": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30464",
+        "label": "Mandeo"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/34e0be40-4242-11e8-aa0e-8b2b719d26b8"
+  },
+  "countries": null,
+  "track": {
+    "km": 7.27,
+    "matched": true
+  },
+  "page": "/rios/mandeo/clasico/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 2.5,
+    "max": 3,
+    "text": "2,5–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "id": "mino-ola-de-ourense",
+  "river": "Miño",
+  "section": "Ola de Ourense",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Ourense",
+  "basin": "Miño-Sil",
+  "basinChain": "Miño",
+  "putIn": "Centro de Ourense, entre el puente medieval y el del Milenio",
+  "takeOut": null,
+  "start": [
+    42.3457,
+    -7.8728
+  ],
+  "end": null,
+  "km": null,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "kayak-en-galicia",
+      "title": "Kayak en Galicia",
+      "river": true,
+      "note": "trata este río",
+      "author": "Andrés Sio González",
+      "publisher": "Le Canotier",
+      "year": "1996",
+      "lang": "Castellano y francés",
+      "cover": "/img/libros/kayak-en-galicia.jpg",
+      "url": "https://www.canotier.com/fr/kayak-en-galicia",
+      "ours": true
+    }
+  ],
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Ola para jugar, no es un descenso. Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1343
+  },
+  "flow": {
+    "gauge": "Miño en Ourense",
+    "gaugeUrl": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:N010/area:HID",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 1.9,
+        "max": 3,
+        "gmin": 2.2,
+        "gmax": 2.75
+      }
+    ],
+    "station": {
+      "src": "saih-minosil",
+      "id": "N010",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "saih-minosil",
+        "id": "N010",
+        "api": true,
+        "name": "SAIH Miño-Sil",
+        "url": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:N010/area:HID",
+        "label": "Miño en Ourense"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/ecf9afa0-8fa4-11ed-a69f-dfc27cc343e8"
+  },
+  "countries": null,
+  "track": null,
+  "page": "/rios/mino/ola-de-ourense/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

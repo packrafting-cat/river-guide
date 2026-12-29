@@ -1,0 +1,107 @@
+{
+  "id": "lerez-tramo-de-la-presa",
+  "river": "Lérez",
+  "section": "Tramo de la presa",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Pontevedra",
+  "basin": "Galicia-Costa",
+  "basinChain": "Lérez",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    42.5321,
+    -8.4197
+  ],
+  "end": [
+    42.5177,
+    -8.4869
+  ],
+  "km": 7.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V (V+,X)",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1331
+  },
+  "flow": {
+    "gauge": "Lérez en Pontevedra",
+    "gaugeUrl": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=140365",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 80,
+        "max": 110,
+        "gmin": 87.5,
+        "gmax": 102.5
+      }
+    ],
+    "station": {
+      "src": "augas-galicia",
+      "id": "140365",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "augas-galicia",
+        "id": "140365",
+        "api": true,
+        "name": "Augas de Galicia",
+        "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=140365",
+        "label": "Lérez en Pontevedra"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/34df5faa-4242-11e8-aa0e-67ed08483506"
+  },
+  "countries": null,
+  "track": {
+    "km": 8.67,
+    "matched": true
+  },
+  "page": "/rios/lerez/tramo-de-la-presa/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 2.5,
+    "max": 4,
+    "text": "2,5–4 h",
+    "basis": "distancia y dificultad"
+  }
+}

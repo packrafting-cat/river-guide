@@ -1,0 +1,75 @@
+{
+  "id": "olo-tramo-mas-alto-nemesis",
+  "river": "Olo",
+  "section": "Tramo más alto (Nemesis)",
+  "country": "Portugal",
+  "region": "Vila Real",
+  "area": null,
+  "basin": "Duero (Douro)",
+  "basinChain": "Duero › Tâmega › Olo",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    41.379,
+    -7.8143
+  ],
+  "end": [
+    41.3789,
+    -7.8532
+  ],
+  "km": 5.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V (X)",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1352
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/352aa276-4242-11e8-aa0e-1fdc6af6e6f3"
+  },
+  "countries": null,
+  "track": {
+    "km": 5.37,
+    "matched": true
+  },
+  "page": "/rios/olo/tramo-mas-alto-nemesis/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "paiva-despues-de-sex-up-2-parte",
+  "river": "Paiva",
+  "section": "Después de Sex Up, 2.ª parte",
+  "country": "Portugal",
+  "region": "Viseu",
+  "area": null,
+  "basin": "Duero (Douro)",
+  "basinChain": "Duero › Paiva",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    40.9089,
+    -8.0126
+  ],
+  "end": [
+    40.9189,
+    -8.0606
+  ],
+  "km": 8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "portugal-kayak",
+      "title": "Portugal Kayak",
+      "river": true,
+      "note": "trata este río",
+      "author": "Rui Calado",
+      "publisher": "Clube de Canoagem Águas Bravas de Portugal",
+      "year": "2005",
+      "lang": "Portugués e inglés",
+      "cover": "https://img.wook.pt/images/portugal-kayak-rui-calado/MXwxNjUzMzV8MjEyMjYwfDE3NzgyMjM5NTIwMDB8fDIxOTA=/500x",
+      "url": "https://www.wook.pt/livro/portugal-kayak-rui-calado/165335"
+    }
+  ],
+  "grade": "III (IV-)",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1359
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/b5d51d14-2046-11ea-8ade-e72c88d718cc"
+  },
+  "countries": null,
+  "track": {
+    "km": 8.41,
+    "matched": true
+  },
+  "page": "/rios/paiva/despues-de-sex-up-2-parte/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

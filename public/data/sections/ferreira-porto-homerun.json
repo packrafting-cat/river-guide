@@ -1,0 +1,75 @@
+{
+  "id": "ferreira-porto-homerun",
+  "river": "Ferreira",
+  "section": "Porto Homerun",
+  "country": "Portugal",
+  "region": "Porto",
+  "area": null,
+  "basin": "Duero (Douro)",
+  "basinChain": "Duero › Sousa › Ferreira",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    41.1722,
+    -8.4797
+  ],
+  "end": [
+    41.1455,
+    -8.4901
+  ],
+  "km": 4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1322
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/fad5f22c-296f-11e9-b9c8-ab6ae40d18c1"
+  },
+  "countries": null,
+  "track": {
+    "km": 3.88,
+    "matched": true
+  },
+  "page": "/rios/ferreira/porto-homerun/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "loriga-tramo-principal",
+  "river": "Loriga",
+  "section": "Tramo principal",
+  "country": "Portugal",
+  "region": "Guarda",
+  "area": null,
+  "basin": "Mondego",
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    40.3188,
+    -7.7259
+  ],
+  "end": [
+    40.2911,
+    -7.7849
+  ],
+  "km": 9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV (VI)",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1334
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/e535bd18-7445-11ea-bbca-d7e86cfef5b0"
+  },
+  "countries": null,
+  "track": {
+    "km": 10.24,
+    "matched": false
+  },
+  "page": "/rios/loriga/tramo-principal/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

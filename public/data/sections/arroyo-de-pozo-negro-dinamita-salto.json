@@ -1,0 +1,75 @@
+{
+  "id": "arroyo-de-pozo-negro-dinamita-salto",
+  "river": "Arroyo de Pozo Negro",
+  "section": "Dinamita (salto)",
+  "country": "España",
+  "region": "País Vasco",
+  "area": "Bizkaia",
+  "basin": "Cantábrico Occidental",
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    43.1508,
+    -3.4187
+  ],
+  "end": [
+    43.1512,
+    -3.4218
+  ],
+  "km": null,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1298
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/96dc218a-9af2-11ed-9105-13ef2316217a"
+  },
+  "countries": null,
+  "track": {
+    "km": 0.32,
+    "matched": true
+  },
+  "page": "/rios/arroyo-de-pozo-negro/dinamita-salto/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

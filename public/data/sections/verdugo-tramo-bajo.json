@@ -1,0 +1,104 @@
+{
+  "id": "verdugo-tramo-bajo",
+  "river": "Verdugo",
+  "section": "Tramo bajo",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Pontevedra",
+  "basin": "Galicia-Costa",
+  "basinChain": "Verdugo",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    42.3728,
+    -8.5235
+  ],
+  "end": [
+    42.343,
+    -8.5692
+  ],
+  "km": 6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V (X)",
+  "gmin": 5,
+  "gmax": 5,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1392
+  },
+  "flow": {
+    "gauge": "Verdugo",
+    "gaugeUrl": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30585",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 7,
+        "max": 13,
+        "gmin": 8.5,
+        "gmax": 11.5
+      }
+    ],
+    "station": {
+      "src": "augas-galicia",
+      "id": "30585",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "augas-galicia",
+        "id": "30585",
+        "api": true,
+        "name": "Augas de Galicia",
+        "url": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30585",
+        "label": "Verdugo"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/e2920fc6-6c3e-11ea-b392-5b056146ec84"
+  },
+  "countries": null,
+  "track": null,
+  "page": "/rios/verdugo/tramo-bajo/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

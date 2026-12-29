@@ -1,0 +1,75 @@
+{
+  "id": "beca-tramo-bajo",
+  "river": "Beça",
+  "section": "Tramo bajo",
+  "country": "Portugal",
+  "region": "Vila Real",
+  "area": null,
+  "basin": "Duero (Douro)",
+  "basinChain": "Duero › Tâmega › Beça",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    41.5624,
+    -7.8199
+  ],
+  "end": [
+    41.5249,
+    -7.8526
+  ],
+  "km": 11,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1302
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/3456ed8c-4242-11e8-aa0e-6b898cce35ac"
+  },
+  "countries": null,
+  "track": {
+    "km": 8.14,
+    "matched": true
+  },
+  "page": "/rios/beca/tramo-bajo/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

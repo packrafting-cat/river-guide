@@ -1,0 +1,92 @@
+{
+  "id": "matarrana-beceite",
+  "river": "Matarraña",
+  "section": "Beceite",
+  "country": "España",
+  "region": "Aragón",
+  "area": "Teruel",
+  "basin": "Ebro",
+  "basinChain": "Ebro › Matarraña",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    40.826,
+    0.1855
+  ],
+  "end": [
+    40.8318,
+    0.1804
+  ],
+  "km": 1,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1341
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 4,
+        "max": 15,
+        "gmin": 6,
+        "gmax": 11.5
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/29cf12da-b8ee-11ee-8604-571ce47b0c21"
+  },
+  "countries": null,
+  "track": {
+    "km": 0.95,
+    "matched": true
+  },
+  "page": "/rios/matarrana/beceite/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

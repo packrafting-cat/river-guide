@@ -272,6 +272,29 @@
   },
   {
     "src": "augas-galicia",
+    "id": "140365",
+    "name": "Lérez en Pontevedra",
+    "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=140365",
+    "tramos": [
+      "lerez-tramo-de-la-presa",
+      "lerez-tramo-bajo",
+      "lerez-clasico"
+    ]
+  },
+  {
+    "src": "augas-galicia",
+    "id": "141720",
+    "name": "Landro en Viveiro (medidor de otro río, como referencia)",
+    "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=141720",
+    "tramos": [
+      "eume-tramo-alto",
+      "landro-clasico",
+      "landro-landro-medio-2",
+      "landro-landro-medio-1"
+    ]
+  },
+  {
+    "src": "augas-galicia",
     "id": "30441",
     "name": "Sor-Baixo",
     "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30441",
@@ -286,10 +309,31 @@
   },
   {
     "src": "augas-galicia",
+    "id": "30443",
+    "name": "Mera",
+    "url": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30443",
+    "tramos": [
+      "mera-silvao-ponte-do-cardeal-clasico"
+    ]
+  },
+  {
+    "src": "augas-galicia",
+    "id": "30464",
+    "name": "Mandeo",
+    "url": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30464",
+    "tramos": [
+      "mandeo-gargantas-bajas",
+      "mandeo-clasico"
+    ]
+  },
+  {
+    "src": "augas-galicia",
     "id": "30544",
     "name": "Ulla",
     "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=30544",
-    "tramos": [],
+    "tramos": [
+      "ulla-tramo-alto"
+    ],
     "referenceTramos": [
       "ulla-mitico"
     ]
@@ -332,6 +376,19 @@
     "tramos": [],
     "referenceTramos": [
       "ulla-t3-tramo-bajo-ulla-tramo-comercial-des-del-area-del-xirimbao"
+    ]
+  },
+  {
+    "src": "augas-galicia",
+    "id": "30585",
+    "name": "Verdugo (medidor de otro río, como referencia)",
+    "url": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30585",
+    "tramos": [
+      "oitaven-xesta-tramo-bajo",
+      "parada-tramo-alto",
+      "parada-tramo-bajo",
+      "verdugo-tramo-alto",
+      "verdugo-tramo-bajo"
     ]
   },
   {
@@ -4484,6 +4541,82 @@
     "tramos": [
       "cabe-t1-alto-cabe",
       "cabe-t2-bajo-cabe"
+    ]
+  },
+  {
+    "src": "saih-minosil",
+    "id": "A041",
+    "name": "Arnoia en Arnoia",
+    "url": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A041/area:HID",
+    "tramos": [
+      "arnoia-garganta-de-la-presa",
+      "arnoia-tramo-medio"
+    ]
+  },
+  {
+    "src": "saih-minosil",
+    "id": "N010",
+    "name": "Miño en Ourense",
+    "url": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:N010/area:HID",
+    "tramos": [
+      "mino-ola-de-ourense"
+    ]
+  },
+  {
+    "src": "saih-minosil",
+    "id": "N015",
+    "name": "Miño en Salvaterra do Miño",
+    "url": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:N015/area:HID",
+    "tramos": [
+      "mino-ola-de-frieira",
+      "mino-ola-de-salvaterra"
+    ]
+  },
+  {
+    "src": "saih-minosil",
+    "id": "N016",
+    "name": "Tea en Mondariz (medidor de otro río, como referencia)",
+    "url": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:N016/area:HID",
+    "tramos": [
+      "cabreiro-tramo-alto",
+      "mouro-tramo-alto",
+      "mouro-clasico",
+      "mouro-bonus",
+      "tea-tramo-mas-alto",
+      "tea-tramo-alto",
+      "tea-garganta-del-tea",
+      "tea-mini-creek",
+      "tea-tramo-facil",
+      "tea-clasico",
+      "vez-tramo-alto",
+      "vez-sistelo",
+      "vez-tramo-bajo"
+    ]
+  },
+  {
+    "src": "saih-minosil",
+    "id": "N019",
+    "name": "Caldo en Bubaces (medidor de otro río, como referencia)",
+    "url": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:N019/area:HID",
+    "tramos": [
+      "caboleiro-tramo-bajo",
+      "caldo-saltos-hasta-el-embalse",
+      "caldo-tramo-bajo",
+      "pasin-tramo-alto",
+      "pasin-tramo-medio",
+      "pasin-o-casal",
+      "peneda-clasico",
+      "toco-tramo-bajo"
+    ]
+  },
+  {
+    "src": "saih-minosil",
+    "id": "N035",
+    "name": "Deva en As Regadas (medidor de otro río, como referencia)",
+    "url": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:N035/area:HID",
+    "tramos": [
+      "cerves-melon",
+      "deva-mino-clasico"
     ]
   },
   {

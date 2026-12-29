@@ -1,0 +1,107 @@
+{
+  "id": "mouro-bonus",
+  "river": "Mouro",
+  "section": "Bonus",
+  "country": "Portugal",
+  "region": "Viana do Castelo",
+  "area": null,
+  "basin": "Miño-Sil",
+  "basinChain": "Miño › Mouro",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    42.0421,
+    -8.3307
+  ],
+  "end": [
+    42.0348,
+    -8.3474
+  ],
+  "km": 2.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1350
+  },
+  "flow": {
+    "gauge": "Tea en Mondariz (medidor de otro río, como referencia)",
+    "gaugeUrl": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:N016/area:HID",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 1.3,
+        "max": 1.9,
+        "gmin": 1.4,
+        "gmax": 1.7
+      }
+    ],
+    "station": {
+      "src": "saih-minosil",
+      "id": "N016",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "saih-minosil",
+        "id": "N016",
+        "api": true,
+        "name": "SAIH Miño-Sil",
+        "url": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:N016/area:HID",
+        "label": "Tea en Mondariz (medidor de otro río, como referencia)"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/349f1c06-4242-11e8-aa0e-0b49ff8fe336"
+  },
+  "countries": null,
+  "track": {
+    "km": 2.58,
+    "matched": true
+  },
+  "page": "/rios/mouro/bonus/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

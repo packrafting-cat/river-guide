@@ -1,0 +1,72 @@
+{
+  "id": "serta-tramo-principal",
+  "river": "Sertã",
+  "section": "Tramo principal",
+  "country": "Portugal",
+  "region": "Castelo Branco",
+  "area": null,
+  "basin": "Tajo",
+  "basinChain": "Tajo › Zêzere › Sertã",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    39.8055,
+    -8.0969
+  ],
+  "end": [
+    39.7696,
+    -8.1914
+  ],
+  "km": 14,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III (IV)",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1373
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/2d0a9da0-7443-11ea-9a45-13888c080915"
+  },
+  "countries": null,
+  "track": null,
+  "page": "/rios/serta/tramo-principal/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

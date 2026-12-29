@@ -1,0 +1,75 @@
+{
+  "id": "barbantino-tramo-bajo",
+  "river": "Barbantiño",
+  "section": "Tramo bajo",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Ourense",
+  "basin": "Miño-Sil",
+  "basinChain": "Miño › Barbantiño",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    42.3989,
+    -7.9846
+  ],
+  "end": [
+    42.3501,
+    -8.0026
+  ],
+  "km": 6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III (III+)",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1300
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/de65225a-0331-11f0-95e0-efb87e702dbe"
+  },
+  "countries": null,
+  "track": {
+    "km": 6.21,
+    "matched": true
+  },
+  "page": "/rios/barbantino/tramo-bajo/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

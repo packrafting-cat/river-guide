@@ -1,0 +1,87 @@
+{
+  "id": "sil-montefurado",
+  "river": "Sil",
+  "section": "Montefurado",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Lugo",
+  "basin": "Miño-Sil",
+  "basinChain": "Miño › Sil",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    42.3873,
+    -7.1842
+  ],
+  "end": [
+    42.3908,
+    -7.2087
+  ],
+  "km": 3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "kayak-en-galicia",
+      "title": "Kayak en Galicia",
+      "river": true,
+      "note": "trata este río",
+      "author": "Andrés Sio González",
+      "publisher": "Le Canotier",
+      "year": "1996",
+      "lang": "Castellano y francés",
+      "cover": "/img/libros/kayak-en-galicia.jpg",
+      "url": "https://www.canotier.com/fr/kayak-en-galicia",
+      "ours": true
+    }
+  ],
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1374
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/34cdba5c-4242-11e8-aa0e-6fabcca5d347"
+  },
+  "countries": null,
+  "track": null,
+  "page": "/rios/sil/montefurado/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

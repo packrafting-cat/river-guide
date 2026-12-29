@@ -1,0 +1,107 @@
+{
+  "id": "lerez-clasico",
+  "river": "Lérez",
+  "section": "Clásico",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Pontevedra",
+  "basin": "Galicia-Costa",
+  "basinChain": "Lérez",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    42.5177,
+    -8.4873
+  ],
+  "end": [
+    42.5196,
+    -8.514
+  ],
+  "km": 3.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV (V)",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1333
+  },
+  "flow": {
+    "gauge": "Lérez en Pontevedra",
+    "gaugeUrl": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=140365",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 80,
+        "max": 120,
+        "gmin": 92.5,
+        "gmax": 112.5
+      }
+    ],
+    "station": {
+      "src": "augas-galicia",
+      "id": "140365",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "augas-galicia",
+        "id": "140365",
+        "api": true,
+        "name": "Augas de Galicia",
+        "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=140365",
+        "label": "Lérez en Pontevedra"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/34d2e414-4242-11e8-aa0e-63614d7d382e"
+  },
+  "countries": null,
+  "track": {
+    "km": 3.85,
+    "matched": true
+  },
+  "page": "/rios/lerez/clasico/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

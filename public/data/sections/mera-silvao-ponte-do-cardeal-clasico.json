@@ -1,0 +1,107 @@
+{
+  "id": "mera-silvao-ponte-do-cardeal-clasico",
+  "river": "Mera",
+  "section": "Silvao – Ponte do Cardeal (clásico)",
+  "country": "España",
+  "region": "Galicia",
+  "area": "A Coruña",
+  "basin": "Galicia-Costa",
+  "basinChain": "Mera",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    43.5734,
+    -7.8919
+  ],
+  "end": [
+    43.6137,
+    -7.9078
+  ],
+  "km": 6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV (V)",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1342
+  },
+  "flow": {
+    "gauge": "Mera",
+    "gaugeUrl": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30443",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 12,
+        "max": 19,
+        "gmin": 13.5,
+        "gmax": 17
+      }
+    ],
+    "station": {
+      "src": "augas-galicia",
+      "id": "30443",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "augas-galicia",
+        "id": "30443",
+        "api": true,
+        "name": "Augas de Galicia",
+        "url": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30443",
+        "label": "Mera"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/019bc9f8-774d-11ee-a3a4-e74128555a9e"
+  },
+  "countries": null,
+  "track": {
+    "km": 6.21,
+    "matched": true
+  },
+  "page": "/rios/mera/silvao-ponte-do-cardeal-clasico/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

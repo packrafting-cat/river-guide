@@ -1,0 +1,75 @@
+{
+  "id": "burbia-salto-del-pelgo",
+  "river": "Burbia",
+  "section": "Salto del Pelgo",
+  "country": "España",
+  "region": "Castilla y León",
+  "area": "León",
+  "basin": "Miño-Sil",
+  "basinChain": "Miño › Sil › Cua › Burbia",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    42.5584,
+    -6.7865
+  ],
+  "end": [
+    42.5559,
+    -6.7866
+  ],
+  "km": 0.1,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1304
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/9c8eec16-ae8c-11ef-9c63-8396d379cff7"
+  },
+  "countries": null,
+  "track": {
+    "km": 0.34,
+    "matched": true
+  },
+  "page": "/rios/burbia/salto-del-pelgo/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

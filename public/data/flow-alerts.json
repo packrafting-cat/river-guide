@@ -520,6 +520,46 @@
     ]
   },
   {
+    "id": "arnoia-garganta-de-la-presa",
+    "river": "Arnoia",
+    "section": "Garganta de la presa",
+    "grade": "III-IV",
+    "url": "/rios/arnoia/garganta-de-la-presa/",
+    "stations": [
+      "saih-minosil:A041"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.89,
+        "gmin": 0.995,
+        "gmax": 1.15,
+        "max": 1.2
+      }
+    ]
+  },
+  {
+    "id": "arnoia-tramo-medio",
+    "river": "Arnoia",
+    "section": "Tramo medio",
+    "grade": "III-IV",
+    "url": "/rios/arnoia/tramo-medio/",
+    "stations": [
+      "saih-minosil:A041"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.55,
+        "gmin": 0.625,
+        "gmax": 0.8,
+        "max": 0.9
+      }
+    ]
+  },
+  {
     "id": "aude-t4-gorges-de-saint-georges",
     "river": "Aude",
     "section": "T4 Gorges de Saint Georges",
@@ -724,6 +764,106 @@
         "gmin": 0.8,
         "gmax": 0.9,
         "max": null
+      }
+    ]
+  },
+  {
+    "id": "caboleiro-tramo-bajo",
+    "river": "Caboleiro",
+    "section": "Tramo bajo",
+    "grade": "III-IV (X)",
+    "url": "/rios/caboleiro/tramo-bajo/",
+    "stations": [
+      "saih-minosil:N019"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.9,
+        "gmin": 1.05,
+        "gmax": 1.5,
+        "max": 1.8
+      }
+    ]
+  },
+  {
+    "id": "cabreiro-tramo-alto",
+    "river": "Cabreiro",
+    "section": "Tramo alto",
+    "grade": "IV-V (X)",
+    "url": "/rios/cabreiro/tramo-alto/",
+    "stations": [
+      "saih-minosil:N016"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 1,
+        "gmin": 1.125,
+        "gmax": 1.425,
+        "max": 1.6
+      }
+    ]
+  },
+  {
+    "id": "caldo-saltos-hasta-el-embalse",
+    "river": "Caldo",
+    "section": "Saltos hasta el embalse",
+    "grade": "IV-V",
+    "url": "/rios/caldo/saltos-hasta-el-embalse/",
+    "stations": [
+      "saih-minosil:N019"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.6,
+        "gmin": 0.75,
+        "gmax": 1,
+        "max": 1.1
+      }
+    ]
+  },
+  {
+    "id": "caldo-tramo-bajo",
+    "river": "Caldo",
+    "section": "Tramo bajo",
+    "grade": "III-IV",
+    "url": "/rios/caldo/tramo-bajo/",
+    "stations": [
+      "saih-minosil:N019"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.75,
+        "gmin": 0.925,
+        "gmax": 1.26,
+        "max": 1.42
+      }
+    ]
+  },
+  {
+    "id": "cerves-melon",
+    "river": "Cerves",
+    "section": "Melón",
+    "grade": "IV",
+    "url": "/rios/cerves/melon/",
+    "stations": [
+      "saih-minosil:N035"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 2.5,
+        "gmin": 2.7,
+        "gmax": 3.2,
+        "max": 3.5
       }
     ]
   },
@@ -1320,6 +1460,26 @@
         "gmin": 17,
         "gmax": 34,
         "max": null
+      }
+    ]
+  },
+  {
+    "id": "deva-mino-clasico",
+    "river": "Deva (Miño)",
+    "section": "Clásico",
+    "grade": "III-IV (IV+)",
+    "url": "/rios/deva-mino/clasico/",
+    "stations": [
+      "saih-minosil:N035"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 1.75,
+        "gmin": 2.125,
+        "gmax": 2.875,
+        "max": 3.25
       }
     ]
   },
@@ -2008,6 +2168,26 @@
         "gmin": 0.41,
         "gmax": 0.585,
         "max": 0.65
+      }
+    ]
+  },
+  {
+    "id": "eume-tramo-alto",
+    "river": "Eume",
+    "section": "Tramo alto",
+    "grade": "III (III+)",
+    "url": "/rios/eume/tramo-alto/",
+    "stations": [
+      "augas-galicia:141720"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 12,
+        "gmin": 16,
+        "gmax": 27.5,
+        "max": 35
       }
     ]
   },
@@ -2816,6 +2996,126 @@
     ]
   },
   {
+    "id": "landro-clasico",
+    "river": "Landro",
+    "section": "Clásico",
+    "grade": "IV (V, X)",
+    "url": "/rios/landro/clasico/",
+    "stations": [
+      "augas-galicia:141720"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 16,
+        "gmin": 19.5,
+        "gmax": 28,
+        "max": 33
+      }
+    ]
+  },
+  {
+    "id": "landro-landro-medio-1",
+    "river": "Landro",
+    "section": "Landro medio 1",
+    "grade": "IV-V (2X)",
+    "url": "/rios/landro/landro-medio-1/",
+    "stations": [
+      "augas-galicia:141720"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 25,
+        "gmin": 30,
+        "gmax": 40,
+        "max": 45
+      }
+    ]
+  },
+  {
+    "id": "landro-landro-medio-2",
+    "river": "Landro",
+    "section": "Landro medio 2",
+    "grade": "IV-V (3X, V+)",
+    "url": "/rios/landro/landro-medio-2/",
+    "stations": [
+      "augas-galicia:141720"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 25,
+        "gmin": 30,
+        "gmax": 40,
+        "max": 45
+      }
+    ]
+  },
+  {
+    "id": "lerez-clasico",
+    "river": "Lérez",
+    "section": "Clásico",
+    "grade": "IV (V)",
+    "url": "/rios/lerez/clasico/",
+    "stations": [
+      "augas-galicia:140365"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 80,
+        "gmin": 92.5,
+        "gmax": 112.5,
+        "max": 120
+      }
+    ]
+  },
+  {
+    "id": "lerez-tramo-bajo",
+    "river": "Lérez",
+    "section": "Tramo bajo",
+    "grade": "II-III (III+)",
+    "url": "/rios/lerez/tramo-bajo/",
+    "stations": [
+      "augas-galicia:140365"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 90,
+        "gmin": 105,
+        "gmax": 135,
+        "max": 150
+      }
+    ]
+  },
+  {
+    "id": "lerez-tramo-de-la-presa",
+    "river": "Lérez",
+    "section": "Tramo de la presa",
+    "grade": "IV-V (V+,X)",
+    "url": "/rios/lerez/tramo-de-la-presa/",
+    "stations": [
+      "augas-galicia:140365"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 80,
+        "gmin": 87.5,
+        "gmax": 102.5,
+        "max": 110
+      }
+    ]
+  },
+  {
     "id": "lima-t1-alta-superiore-ponte-sospeso-centrale-di-lucchio",
     "river": "Lima",
     "section": "T1 Alta Superiore (Ponte Sospeso - Centrale di Lucchio)",
@@ -3100,6 +3400,66 @@
     ]
   },
   {
+    "id": "mandeo-clasico",
+    "river": "Mandeo",
+    "section": "Clásico",
+    "grade": "V (V+)",
+    "url": "/rios/mandeo/clasico/",
+    "stations": [
+      "augas-galicia:30464"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 18,
+        "gmin": 21.5,
+        "gmax": 27.5,
+        "max": 30
+      }
+    ]
+  },
+  {
+    "id": "mandeo-gargantas-bajas",
+    "river": "Mandeo",
+    "section": "Gargantas bajas",
+    "grade": "V (V+,VI)",
+    "url": "/rios/mandeo/gargantas-bajas/",
+    "stations": [
+      "augas-galicia:30464"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 20,
+        "gmin": 22.5,
+        "gmax": 27.5,
+        "max": 30
+      }
+    ]
+  },
+  {
+    "id": "mera-silvao-ponte-do-cardeal-clasico",
+    "river": "Mera",
+    "section": "Silvao – Ponte do Cardeal (clásico)",
+    "grade": "III-IV (V)",
+    "url": "/rios/mera/silvao-ponte-do-cardeal-clasico/",
+    "stations": [
+      "augas-galicia:30443"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 12,
+        "gmin": 13.5,
+        "gmax": 17,
+        "max": 19
+      }
+    ]
+  },
+  {
     "id": "mijares-clasico-el-chorro-estrecho-chillapajaros",
     "river": "Mijares",
     "section": "Clásico- El chorro - Estrecho Chillapajaros",
@@ -3116,6 +3476,126 @@
         "gmin": 6,
         "gmax": 8,
         "max": null
+      }
+    ]
+  },
+  {
+    "id": "mino-ola-de-frieira",
+    "river": "Miño",
+    "section": "Ola de Frieira",
+    "grade": "III",
+    "url": "/rios/mino/ola-de-frieira/",
+    "stations": [
+      "saih-minosil:N015"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 4.5,
+        "gmin": 4.875,
+        "gmax": 5.425,
+        "max": 5.6
+      }
+    ]
+  },
+  {
+    "id": "mino-ola-de-ourense",
+    "river": "Miño",
+    "section": "Ola de Ourense",
+    "grade": "II",
+    "url": "/rios/mino/ola-de-ourense/",
+    "stations": [
+      "saih-minosil:N010"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 1.9,
+        "gmin": 2.2,
+        "gmax": 2.75,
+        "max": 3
+      }
+    ]
+  },
+  {
+    "id": "mino-ola-de-salvaterra",
+    "river": "Miño",
+    "section": "Ola de Salvaterra",
+    "grade": "II",
+    "url": "/rios/mino/ola-de-salvaterra/",
+    "stations": [
+      "saih-minosil:N015"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 3.5,
+        "gmin": 3.7,
+        "gmax": 4.05,
+        "max": 4.2
+      }
+    ]
+  },
+  {
+    "id": "mouro-bonus",
+    "river": "Mouro",
+    "section": "Bonus",
+    "grade": "V",
+    "url": "/rios/mouro/bonus/",
+    "stations": [
+      "saih-minosil:N016"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 1.3,
+        "gmin": 1.4,
+        "gmax": 1.7,
+        "max": 1.9
+      }
+    ]
+  },
+  {
+    "id": "mouro-clasico",
+    "river": "Mouro",
+    "section": "Clásico",
+    "grade": "IV (V)",
+    "url": "/rios/mouro/clasico/",
+    "stations": [
+      "saih-minosil:N016"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.9,
+        "gmin": 1.1,
+        "gmax": 1.45,
+        "max": 1.6
+      }
+    ]
+  },
+  {
+    "id": "mouro-tramo-alto",
+    "river": "Mouro",
+    "section": "Tramo alto",
+    "grade": "IV-V (V+)",
+    "url": "/rios/mouro/tramo-alto/",
+    "stations": [
+      "saih-minosil:N016"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.9,
+        "gmin": 1.1,
+        "gmax": 1.4,
+        "max": 1.5
       }
     ]
   },
@@ -3360,6 +3840,26 @@
     ]
   },
   {
+    "id": "oitaven-xesta-tramo-bajo",
+    "river": "Oitavén",
+    "section": "Xesta, tramo bajo",
+    "grade": "IV (V-)",
+    "url": "/rios/oitaven/xesta-tramo-bajo/",
+    "stations": [
+      "augas-galicia:30585"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 35,
+        "gmin": 38.5,
+        "gmax": 47,
+        "max": 52
+      }
+    ]
+  },
+  {
     "id": "orb-t1-colombieres-tarassac",
     "river": "Orb",
     "section": "T1 - Colombières-Tarassac",
@@ -3532,6 +4032,106 @@
     ]
   },
   {
+    "id": "parada-tramo-alto",
+    "river": "Parada",
+    "section": "Tramo alto",
+    "grade": "IV (VI)",
+    "url": "/rios/parada/tramo-alto/",
+    "stations": [
+      "augas-galicia:30585"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 24,
+        "gmin": 27,
+        "gmax": 35,
+        "max": 40
+      }
+    ]
+  },
+  {
+    "id": "parada-tramo-bajo",
+    "river": "Parada",
+    "section": "Tramo bajo",
+    "grade": "IV (V-)",
+    "url": "/rios/parada/tramo-bajo/",
+    "stations": [
+      "augas-galicia:30585"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 15,
+        "gmin": 17.5,
+        "gmax": 22.5,
+        "max": 25
+      }
+    ]
+  },
+  {
+    "id": "pasin-o-casal",
+    "river": "Pasín",
+    "section": "O Casal",
+    "grade": "IV (V)",
+    "url": "/rios/pasin/o-casal/",
+    "stations": [
+      "saih-minosil:N019"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.8,
+        "gmin": 0.95,
+        "gmax": 1.15,
+        "max": 1.2
+      }
+    ]
+  },
+  {
+    "id": "pasin-tramo-alto",
+    "river": "Pasín",
+    "section": "Tramo alto",
+    "grade": "V",
+    "url": "/rios/pasin/tramo-alto/",
+    "stations": [
+      "saih-minosil:N019"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 1.1,
+        "gmin": 1.15,
+        "gmax": 1.3,
+        "max": 1.4
+      }
+    ]
+  },
+  {
+    "id": "pasin-tramo-medio",
+    "river": "Pasín",
+    "section": "Tramo medio",
+    "grade": "III",
+    "url": "/rios/pasin/tramo-medio/",
+    "stations": [
+      "saih-minosil:N019"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.8,
+        "gmin": 0.95,
+        "gmax": 1.2,
+        "max": 1.3
+      }
+    ]
+  },
+  {
     "id": "pelayo-s1-guisando-puente-de-los-llanos",
     "river": "Pelayo",
     "section": "S1 · Guisando – puente de Los Llanos",
@@ -3548,6 +4148,26 @@
         "gmin": 10,
         "gmax": 12,
         "max": null
+      }
+    ]
+  },
+  {
+    "id": "peneda-clasico",
+    "river": "Peneda",
+    "section": "Clásico",
+    "grade": "IV-V (X)",
+    "url": "/rios/peneda/clasico/",
+    "stations": [
+      "saih-minosil:N019"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.8,
+        "gmin": 0.95,
+        "gmax": 1.25,
+        "max": 1.4
       }
     ]
   },
@@ -4472,6 +5092,126 @@
     ]
   },
   {
+    "id": "tea-clasico",
+    "river": "Tea",
+    "section": "Clásico",
+    "grade": "II-III (III+)",
+    "url": "/rios/tea/clasico/",
+    "stations": [
+      "saih-minosil:N016"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.8,
+        "gmin": 1.1,
+        "gmax": 1.6,
+        "max": 1.8
+      }
+    ]
+  },
+  {
+    "id": "tea-garganta-del-tea",
+    "river": "Tea",
+    "section": "Garganta del Tea",
+    "grade": "V",
+    "url": "/rios/tea/garganta-del-tea/",
+    "stations": [
+      "saih-minosil:N016"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.9,
+        "gmin": 0.975,
+        "gmax": 1.1,
+        "max": 1.15
+      }
+    ]
+  },
+  {
+    "id": "tea-mini-creek",
+    "river": "Tea",
+    "section": "Mini-Creek",
+    "grade": "III-IV",
+    "url": "/rios/tea/mini-creek/",
+    "stations": [
+      "saih-minosil:N016"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.9,
+        "gmin": 1.15,
+        "gmax": 1.6,
+        "max": 1.8
+      }
+    ]
+  },
+  {
+    "id": "tea-tramo-alto",
+    "river": "Tea",
+    "section": "Tramo alto",
+    "grade": "IV-V",
+    "url": "/rios/tea/tramo-alto/",
+    "stations": [
+      "saih-minosil:N016"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.87,
+        "gmin": 0.985,
+        "gmax": 1.2,
+        "max": 1.3
+      }
+    ]
+  },
+  {
+    "id": "tea-tramo-facil",
+    "river": "Tea",
+    "section": "Tramo fácil",
+    "grade": "II-III",
+    "url": "/rios/tea/tramo-facil/",
+    "stations": [
+      "saih-minosil:N016"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.9,
+        "gmin": 1.15,
+        "gmax": 1.65,
+        "max": 1.9
+      }
+    ]
+  },
+  {
+    "id": "tea-tramo-mas-alto",
+    "river": "Tea",
+    "section": "Tramo más alto",
+    "grade": "III-IV (X)",
+    "url": "/rios/tea/tramo-mas-alto/",
+    "stations": [
+      "saih-minosil:N016"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 1.4,
+        "gmin": 1.5,
+        "gmax": 1.7,
+        "max": 1.8
+      }
+    ]
+  },
+  {
     "id": "ter-bescano-girona",
     "river": "Ter",
     "section": "Bescano-Girona",
@@ -4692,6 +5432,26 @@
     ]
   },
   {
+    "id": "toco-tramo-bajo",
+    "river": "Toco",
+    "section": "Tramo bajo",
+    "grade": "IV-V (X)",
+    "url": "/rios/toco/tramo-bajo/",
+    "stations": [
+      "saih-minosil:N019"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.7,
+        "gmin": 0.8,
+        "gmax": 1,
+        "max": 1.1
+      }
+    ]
+  },
+  {
     "id": "tormes-alto-tormes",
     "river": "Tormes",
     "section": "Alto Tormes",
@@ -4896,6 +5656,26 @@
     ]
   },
   {
+    "id": "ulla-tramo-alto",
+    "river": "Ulla",
+    "section": "Tramo alto",
+    "grade": "IV-V (V+)",
+    "url": "/rios/ulla/tramo-alto/",
+    "stations": [
+      "augas-galicia:30544"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 16,
+        "gmin": 20.5,
+        "gmax": 32.5,
+        "max": 40
+      }
+    ]
+  },
+  {
     "id": "una-kostel-to-bosanska-krupa",
     "river": "Una",
     "section": "Kostel to Bosanska Krupa",
@@ -5080,6 +5860,106 @@
         "gmin": 15,
         "gmax": 30,
         "max": 40
+      }
+    ]
+  },
+  {
+    "id": "verdugo-tramo-alto",
+    "river": "Verdugo",
+    "section": "Tramo alto",
+    "grade": "III-IV",
+    "url": "/rios/verdugo/tramo-alto/",
+    "stations": [
+      "augas-galicia:30585"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 18,
+        "gmin": 22,
+        "gmax": 32,
+        "max": 38
+      }
+    ]
+  },
+  {
+    "id": "verdugo-tramo-bajo",
+    "river": "Verdugo",
+    "section": "Tramo bajo",
+    "grade": "V (X)",
+    "url": "/rios/verdugo/tramo-bajo/",
+    "stations": [
+      "augas-galicia:30585"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 7,
+        "gmin": 8.5,
+        "gmax": 11.5,
+        "max": 13
+      }
+    ]
+  },
+  {
+    "id": "vez-sistelo",
+    "river": "Vez",
+    "section": "Sistelo",
+    "grade": "IV (V,VI)",
+    "url": "/rios/vez/sistelo/",
+    "stations": [
+      "saih-minosil:N016"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.95,
+        "gmin": 1.025,
+        "gmax": 1.25,
+        "max": 1.4
+      }
+    ]
+  },
+  {
+    "id": "vez-tramo-alto",
+    "river": "Vez",
+    "section": "Tramo alto",
+    "grade": "V (VI)",
+    "url": "/rios/vez/tramo-alto/",
+    "stations": [
+      "saih-minosil:N016"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.75,
+        "gmin": 0.925,
+        "gmax": 1.15,
+        "max": 1.2
+      }
+    ]
+  },
+  {
+    "id": "vez-tramo-bajo",
+    "river": "Vez",
+    "section": "Tramo bajo",
+    "grade": "III-IV",
+    "url": "/rios/vez/tramo-bajo/",
+    "stations": [
+      "saih-minosil:N016"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 1,
+        "gmin": 1.2,
+        "gmax": 1.95,
+        "max": 2.5
       }
     ]
   },

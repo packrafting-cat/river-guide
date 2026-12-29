@@ -1,0 +1,107 @@
+{
+  "id": "mandeo-gargantas-bajas",
+  "river": "Mandeo",
+  "section": "Gargantas bajas",
+  "country": "España",
+  "region": "Galicia",
+  "area": "A Coruña",
+  "basin": "Galicia-Costa",
+  "basinChain": "Mandeo",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    43.2472,
+    -8.1096
+  ],
+  "end": [
+    43.2646,
+    -8.1362
+  ],
+  "km": 4,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "V (V+,VI)",
+  "gmin": 5,
+  "gmax": 5,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1339
+  },
+  "flow": {
+    "gauge": "Mandeo",
+    "gaugeUrl": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30464",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 20,
+        "max": 30,
+        "gmin": 22.5,
+        "gmax": 27.5
+      }
+    ],
+    "station": {
+      "src": "augas-galicia",
+      "id": "30464",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "augas-galicia",
+        "id": "30464",
+        "api": true,
+        "name": "Augas de Galicia",
+        "url": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30464",
+        "label": "Mandeo"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/4cfd8a8c-a3a3-11ec-8b60-13cfa2eb4002"
+  },
+  "countries": null,
+  "track": {
+    "km": 4.35,
+    "matched": true
+  },
+  "page": "/rios/mandeo/gargantas-bajas/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

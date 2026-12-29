@@ -1,0 +1,75 @@
+{
+  "id": "magdalena-cantabria-tramo-bajo",
+  "river": "Magdalena (Cantabria)",
+  "section": "Tramo bajo",
+  "country": "España",
+  "region": "Cantabria",
+  "area": null,
+  "basin": "Cantábrico Occidental",
+  "basinChain": "Pas › Magdalena",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    43.0912,
+    -3.8937
+  ],
+  "end": [
+    43.1562,
+    -3.8966
+  ],
+  "km": null,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1338
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/b8eff7ec-98a2-11ef-950f-af428a6c74d4"
+  },
+  "countries": null,
+  "track": {
+    "km": 8.05,
+    "matched": true
+  },
+  "page": "/rios/magdalena-cantabria/tramo-bajo/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

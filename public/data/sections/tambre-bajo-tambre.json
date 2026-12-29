@@ -1,0 +1,72 @@
+{
+  "id": "tambre-bajo-tambre",
+  "river": "Tambre",
+  "section": "Bajo Tambre",
+  "country": "España",
+  "region": "Galicia",
+  "area": "A Coruña",
+  "basin": "Galicia-Costa",
+  "basinChain": "Tambre",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    42.864,
+    -8.7979
+  ],
+  "end": [
+    42.837,
+    -8.8505
+  ],
+  "km": 6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V (V, 1X)",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1376
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/a6f83ad8-c73b-11ee-bb4e-bb8d1e5d72ca"
+  },
+  "countries": null,
+  "track": null,
+  "page": "/rios/tambre/bajo-tambre/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

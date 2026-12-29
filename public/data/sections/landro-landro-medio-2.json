@@ -1,0 +1,107 @@
+{
+  "id": "landro-landro-medio-2",
+  "river": "Landro",
+  "section": "Landro medio 2",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Lugo",
+  "basin": "Galicia-Costa",
+  "basinChain": "Landro",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    43.5219,
+    -7.5958
+  ],
+  "end": [
+    43.5469,
+    -7.5952
+  ],
+  "km": 3.75,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V (3X, V+)",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1329
+  },
+  "flow": {
+    "gauge": "Landro en Viveiro",
+    "gaugeUrl": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=141720",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 25,
+        "max": 45,
+        "gmin": 30,
+        "gmax": 40
+      }
+    ],
+    "station": {
+      "src": "augas-galicia",
+      "id": "141720",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "augas-galicia",
+        "id": "141720",
+        "api": true,
+        "name": "Augas de Galicia",
+        "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=141720",
+        "label": "Landro en Viveiro"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/0f4b7dba-159c-11f1-be02-779f587c5c89"
+  },
+  "countries": null,
+  "track": {
+    "km": 3.86,
+    "matched": true
+  },
+  "page": "/rios/landro/landro-medio-2/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

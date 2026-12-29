@@ -283,6 +283,18 @@
   "h": "b8fa639df0914249",
   "t": "2026-12-25T10:52:08.047Z"
  },
+ "arnoia-garganta-de-la-presa": {
+  "h": "66eaf7bc7739142c",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "arnoia-tramo-medio": {
+  "h": "a4c8bce8c44684b0",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "arroyo-de-pozo-negro-dinamita-salto": {
+  "h": "4fe20eb09ac42d47",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
  "ason-casas-de-ason-arredondo": {
   "h": "4429605be8e4c543",
   "t": "2026-12-24T17:31:53.684Z"
@@ -343,13 +355,29 @@
   "h": "135b555e0406d0ae",
   "t": "2026-12-29T05:30:45.690Z"
  },
+ "azere-vilela-de-lajes": {
+  "h": "e3f3b1bf35e42db8",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
  "bachelard-t1-bajo-bachelard": {
   "h": "ad542b184f6f2ec7",
   "t": "2026-12-25T09:55:19.608Z"
  },
+ "barbantino-tramo-bajo": {
+  "h": "62dc7a208ecc6b38",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
  "barbellido-minicentral-tormes": {
   "h": "d78c79a63d5365e1",
   "t": "2026-12-24T16:42:48.841Z"
+ },
+ "beca-tramo-alto": {
+  "h": "86449df262f2d779",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "beca-tramo-bajo": {
+  "h": "fc168a66a40b4789",
+  "t": "2026-12-29T05:55:37.429Z"
  },
  "bellos-salida-canyon-cinca-escalona": {
   "h": "1fc783d4aa615015",
@@ -362,6 +390,10 @@
  "berlin-altamiro-puente-de-la-carretera": {
   "h": "6ccd071e61878db3",
   "t": "2026-12-24T10:39:20.611Z"
+ },
+ "bestanca-clasico": {
+  "h": "d59750f4ec3df852",
+  "t": "2026-12-29T05:55:37.429Z"
  },
  "bhagirathi-t2-lower-bhagirathi-de-koteshwar-dam-to-devprayag-ganges": {
   "h": "971b6d302117dc43",
@@ -423,6 +455,10 @@
   "h": "26feddf59b99079d",
   "t": "2026-12-22T03:12:41.377Z"
  },
+ "burbia-salto-del-pelgo": {
+  "h": "036d5b868e986cfd",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
  "caballeros-navalguijo-la-maquina": {
   "h": "7616342f0cb51d75",
   "t": "2026-12-24T11:59:18.048Z"
@@ -434,6 +470,14 @@
  "cabe-t2-bajo-cabe": {
   "h": "34149e7375b2d176",
   "t": "2026-12-24T22:49:18.111Z"
+ },
+ "caboleiro-tramo-bajo": {
+  "h": "dada061ad986891d",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "cabreiro-tramo-alto": {
+  "h": "130387aa6cfbef45",
+  "t": "2026-12-29T05:55:37.429Z"
  },
  "cabrera-canteras-de-odollo-puente-de-llamas": {
   "h": "2eb54b5895eb92ae",
@@ -467,6 +511,10 @@
   "h": "1f22509170da9812",
   "t": "2026-12-23T22:58:21.229Z"
  },
+ "cabril-tramo-bajo": {
+  "h": "35184fa66bb6e257",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
  "cacahuano-balneario-amador-hernandez": {
   "h": "b42ca115c16df2f1",
   "t": "2026-12-24T09:43:15.355Z"
@@ -478,6 +526,18 @@
  "cahoacan-manuel-lazos-tapachula": {
   "h": "153d7f1d02a9bd9e",
   "t": "2026-12-24T10:39:20.611Z"
+ },
+ "caldo-saltos-hasta-el-embalse": {
+  "h": "21836c77d5772df8",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "caldo-tramo-bajo": {
+  "h": "dd6c5dbbb945b4c6",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "camaces-cascadas-del-cachon-de-camaces": {
+  "h": "633431a12400239f",
+  "t": "2026-12-29T05:55:37.429Z"
  },
  "cantela-corostic-san-ignacio-mebaton-chich": {
   "h": "3aa2abae1d8fb669",
@@ -511,9 +571,25 @@
   "h": "53692b9f6aef83ca",
   "t": "2026-12-24T11:59:18.048Z"
  },
+ "castro-laboreiro-tramo-alto": {
+  "h": "d5e8b7138747936d",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "castro-laboreiro-tramo-de-las-cascadas": {
+  "h": "a6c7479d12c013aa",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "cavado-aquapark": {
+  "h": "e3e71b9df4196b6d",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
  "caves-branch-caves-branch-lodge-centro-de-visitantes": {
   "h": "fe851202918414b0",
   "t": "2026-12-24T09:15:38.273Z"
+ },
+ "cavez-tramo-bajo": {
+  "h": "2302a1c9ed2e06c6",
+  "t": "2026-12-29T05:55:37.429Z"
  },
  "cehotina-vikoc-foca": {
   "h": "f56523aca37628a4",
@@ -522,6 +598,10 @@
  "cemit-canyon-cijevna": {
   "h": "4602d55758f0c556",
   "t": "2026-12-29T04:37:47.861Z"
+ },
+ "cerves-melon": {
+  "h": "b310d67162ab2833",
+  "t": "2026-12-29T05:55:37.429Z"
  },
  "cetina-t1-tramo-superior-antes-de-la-presa": {
   "h": "7e93a74c9b3c6019",
@@ -707,6 +787,14 @@
   "h": "135364585d7c22b3",
   "t": "2026-12-29T05:15:06.104Z"
  },
+ "covas-clasico": {
+  "h": "854df9125dcc1b97",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "covo-tramo-bajo": {
+  "h": "a29d9fdd428fa04b",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
  "crna-reka-rio-negro-el-canon-del-crna-reka": {
   "h": "cd55d091faab7ecb",
   "t": "2026-12-22T03:12:41.377Z"
@@ -731,6 +819,10 @@
   "h": "8c8cf8cbf4f9c254",
   "t": "2026-12-24T10:39:20.611Z"
  },
+ "curueno-tramo-alto": {
+  "h": "8df43a9651d8151a",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
  "custepec-salitral-puente-poblazon": {
   "h": "8fac40a889c3c413",
   "t": "2026-12-24T10:25:15.946Z"
@@ -754,6 +846,10 @@
  "deva-desfiladero-de-la-hermida": {
   "h": "984640b0a1ffa8ea",
   "t": "2026-12-24T18:10:00.179Z"
+ },
+ "deva-mino-clasico": {
+  "h": "397733e0f5d921e3",
+  "t": "2026-12-29T05:55:37.429Z"
  },
  "deza-de-cernadela-al-puente-de-forjados-brey-s-l-tramo-interesante-del-bajo-deza": {
   "h": "41361d1802b7025d",
@@ -971,6 +1067,10 @@
   "h": "8251a7118f47cb6e",
   "t": "2026-12-29T05:35:34.947Z"
  },
+ "eo-mende-vilaboa-clasico": {
+  "h": "f111209a631ff39e",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
  "eresma-slalom-palazuelos-de-eresma": {
   "h": "356af2cad92e7e1c",
   "t": "2026-12-29T05:15:06.104Z"
@@ -1075,9 +1175,21 @@
   "h": "a7ec741a1404c2ad",
   "t": "2026-12-25T11:40:17.427Z"
  },
+ "eume-tramo-alto": {
+  "h": "f122031cf27fe766",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
  "falloch-falls-of-falloch": {
   "h": "6eee4c46d6c2b23a",
   "t": "2026-12-29T05:30:45.690Z"
+ },
+ "ferreira-garganta-corta": {
+  "h": "7cf3f24966f09896",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "ferreira-porto-homerun": {
+  "h": "1b1e79775fdd998c",
+  "t": "2026-12-29T05:55:37.429Z"
  },
  "fier-p3-dingy-a-naus-naves": {
   "h": "33879f6a1f3dd49b",
@@ -1110,6 +1222,10 @@
  "fontauliere-ardeche-todo-ruta-domingo": {
   "h": "3b19ed4696bb437f",
   "t": "2026-12-29T04:37:47.861Z"
+ },
+ "frades-clasico": {
+  "h": "58819780dc630e8b",
+  "t": "2026-12-29T05:55:37.429Z"
  },
  "gallego-campo-eslalom-murillo": {
   "h": "a7055fab5f5349fa",
@@ -1170,6 +1286,10 @@
  "gardon-pont-du-gard": {
   "h": "ed6831c21eec8b82",
   "t": "2026-12-25T10:52:08.047Z"
+ },
+ "garganta-de-galin-gomez-nava-del-barco": {
+  "h": "6757012e1a322261",
+  "t": "2026-12-29T05:55:37.429Z"
  },
  "garona-bossost-frontera": {
   "h": "f292692286028c70",
@@ -1335,6 +1455,14 @@
   "h": "1653e13ce9e13c23",
   "t": "2026-12-29T04:37:47.861Z"
  },
+ "hijar-tramo-i": {
+  "h": "019a5fdb084ccc0d",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "hijar-tramo-ii": {
+  "h": "9dd08ab1e3d87aac",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
  "hondo-chiapas-puentes-de-ixtapa": {
   "h": "6d71c039404485e3",
   "t": "2026-12-24T09:01:18.074Z"
@@ -1414,6 +1542,10 @@
  "isoba-de-isoba-al-porma": {
   "h": "fb5c9246f731a727",
   "t": "2026-12-29T05:30:45.690Z"
+ },
+ "isoba-isoba-cofinal": {
+  "h": "b8ed2f8cc21d972f",
+  "t": "2026-12-29T05:55:37.429Z"
  },
  "jaltenango-alto-salvador-urbina": {
   "h": "fafb1529937d7e6a",
@@ -1635,6 +1767,18 @@
   "h": "6480b9fda7ebea11",
   "t": "2026-12-22T21:40:45.892Z"
  },
+ "landro-clasico": {
+  "h": "81796103b43b59cb",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "landro-landro-medio-1": {
+  "h": "c7fe3b9e63ac41fa",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "landro-landro-medio-2": {
+  "h": "4af6da4248bc6814",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
  "langarica-langarica-canyon": {
   "h": "7cc6e57c77c633f2",
   "t": "2026-12-29T04:37:47.861Z"
@@ -1646,6 +1790,18 @@
  "las-escaleras-bajo-francisco-madera-reforma": {
   "h": "e7186a7d3986778e",
   "t": "2026-12-24T12:10:55.626Z"
+ },
+ "lerez-clasico": {
+  "h": "997cd8ea9748b3c6",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "lerez-tramo-bajo": {
+  "h": "ce3bcccaf841f8be",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "lerez-tramo-de-la-presa": {
+  "h": "16f8af2bd4c45fb3",
+  "t": "2026-12-29T05:55:37.429Z"
  },
  "lima-t1-alta-superiore-ponte-sospeso-centrale-di-lucchio": {
   "h": "1f1ab7c98324aecb",
@@ -1691,6 +1847,10 @@
   "h": "e52c2573786ee128",
   "t": "2026-12-27T04:56:13.610Z"
  },
+ "loriga-tramo-principal": {
+  "h": "08e5cf65e95acfa1",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
  "los-cedros-los-cedros": {
   "h": "2060acf14e067706",
   "t": "2026-12-24T07:56:53.704Z"
@@ -1698,6 +1858,18 @@
  "lot-t1-de-st-laurent-a-st-genies": {
   "h": "c8b3d0c4425216d8",
   "t": "2026-12-23T22:37:45.734Z"
+ },
+ "louredo-tramo-alto": {
+  "h": "c534d46a21e6b236",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "louredo-tramo-bajo": {
+  "h": "ffdd8a981f3387d4",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "louredo-tramo-mas-alto-genesis": {
+  "h": "0a0f4bcee85657f0",
+  "t": "2026-12-29T05:55:37.429Z"
  },
  "lozoya-s1-la-angostura-las-presillas": {
   "h": "3c748e3583c14846",
@@ -1763,6 +1935,10 @@
   "h": "289d2359a74147ee",
   "t": "2026-12-24T11:03:31.245Z"
  },
+ "magdalena-cantabria-tramo-bajo": {
+  "h": "c31baa3846362154",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
  "mala-rijeka-mala-rijeka": {
   "h": "b24b93d656def2a7",
   "t": "2026-12-23T17:43:59.794Z"
@@ -1770,6 +1946,14 @@
  "mandakini-t1-lower-mandakini": {
   "h": "2225bbb8a3d806f1",
   "t": "2026-12-25T10:52:08.047Z"
+ },
+ "mandeo-clasico": {
+  "h": "af6469bb322b6403",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "mandeo-gargantas-bajas": {
+  "h": "e82608c96493c02d",
+  "t": "2026-12-29T05:55:37.429Z"
  },
  "mar-ampolla-far-del-fangar-mejilloneras-badia": {
   "h": "adbc37479e1b65b8",
@@ -1835,6 +2019,10 @@
   "h": "ead489276b48e4e0",
   "t": "2026-12-21T18:37:02.831Z"
  },
+ "matarrana-beceite": {
+  "h": "6fd8c0a1bedc798a",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
  "mazantic-puente-mazantic-santa-catarina": {
   "h": "378ffb26035974e9",
   "t": "2026-12-24T11:03:31.245Z"
@@ -1850,6 +2038,10 @@
  "melloul-puente-hierro-ahansal-dunachale-tilouguite": {
   "h": "7fe5599762da17e9",
   "t": "2026-12-24T11:03:31.245Z"
+ },
+ "mera-silvao-ponte-do-cardeal-clasico": {
+  "h": "1328aadde8a6893f",
+  "t": "2026-12-29T05:55:37.429Z"
  },
  "metsovikos-construction-katerakt": {
   "h": "99b5b8f4cc7e199f",
@@ -1895,6 +2087,18 @@
   "h": "0d8f62d4bbdafb61",
   "t": "2026-12-23T17:43:59.794Z"
  },
+ "mino-ola-de-frieira": {
+  "h": "bef364dcfb466c4a",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "mino-ola-de-ourense": {
+  "h": "a069502c19388588",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "mino-ola-de-salvaterra": {
+  "h": "6197c50fd6f0f9f1",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
  "mino-slalom-arbo-melgaco": {
   "h": "b28e8003a6d2dce1",
   "t": "2026-12-29T05:15:06.104Z"
@@ -1910,6 +2114,14 @@
  "moho-san-benito-poite-puente-jordan": {
   "h": "2cca792833dea611",
   "t": "2026-12-24T09:29:20.605Z"
+ },
+ "moimenta-tramo-bajo": {
+  "h": "6225be1bf3fe2ce0",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "molinar-salto-de-tobera": {
+  "h": "426daced4d71a010",
+  "t": "2026-12-29T05:55:37.429Z"
  },
  "mopan-arenal-bullet-tree-falls": {
   "h": "ccac06fb1c3d11dc",
@@ -1930,6 +2142,18 @@
  "moraca-upper": {
   "h": "3caf853d3f48617d",
   "t": "2026-12-29T05:35:34.947Z"
+ },
+ "mouro-bonus": {
+  "h": "cf8ffe255ee0e635",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "mouro-clasico": {
+  "h": "b513fb8244e92a70",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "mouro-tramo-alto": {
+  "h": "e878598e6defd138",
+  "t": "2026-12-29T05:55:37.429Z"
  },
  "mreznica-lower-mrzenica": {
   "h": "75d9c9b7cbf14f15",
@@ -2079,6 +2303,26 @@
   "h": "86a25206814f4a0e",
   "t": "2026-12-28T20:48:28.294Z"
  },
+ "oitaven-xesta-tramo-bajo": {
+  "h": "a67343158d27c1ab",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "olo-tramo-alto": {
+  "h": "8e3b12aeb6c9354c",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "olo-tramo-bajo": {
+  "h": "c4d19d6fc789e01f",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "olo-tramo-mas-alto-nemesis": {
+  "h": "9a0a713e2db2a577",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "olo-tramo-medio": {
+  "h": "19fe690ceaeecf26",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
  "orb-roquebrun-reals-campo-de-eslalom-incluido": {
   "h": "df2c32349a0e6238",
   "t": "2026-12-29T04:37:47.861Z"
@@ -2123,9 +2367,25 @@
   "h": "858665fd9199705a",
   "t": "2026-12-29T04:37:47.861Z"
  },
+ "ouro-tamega-tramo-bajo": {
+  "h": "c77ac8e01f4ccd61",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "ouro-tamega-tramo-medio": {
+  "h": "651f92f88146b894",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
  "ousse-campo-eslalom-de-pau": {
   "h": "1adb44fcd1846233",
   "t": "2026-12-29T05:42:06.059Z"
+ },
+ "paiva-despues-de-sex-up-1-parte": {
+  "h": "27ff257e9b3458ae",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "paiva-despues-de-sex-up-2-parte": {
+  "h": "e2d8e399590296f6",
+  "t": "2026-12-29T05:55:37.429Z"
  },
  "paiva-t3-sex-up-5-kmcl-iv": {
   "h": "b91585f493b0c085",
@@ -2139,9 +2399,33 @@
   "h": "9f1514d79e614078",
   "t": "2026-12-29T05:15:08.855Z"
  },
+ "paivo-tramo-medio": {
+  "h": "41d7cf675d0adf7e",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
  "pantano-santa-ana": {
   "h": "51d2111faf4d2a20",
   "t": "2026-12-22T03:12:41.377Z"
+ },
+ "parada-tramo-alto": {
+  "h": "1419da7ac0279dbb",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "parada-tramo-bajo": {
+  "h": "d435e3c9b00fda00",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "pasin-o-casal": {
+  "h": "5dc73b68ec76b9dd",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "pasin-tramo-alto": {
+  "h": "0afc5c35d8ccced2",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "pasin-tramo-medio": {
+  "h": "f3db1c11b6f8c733",
+  "t": "2026-12-29T05:55:37.429Z"
  },
  "paxilha-alto-guadalupe-paxilha-puente-de-la-carretera": {
   "h": "17c398bba6e08fa1",
@@ -2154,6 +2438,10 @@
  "pelayo-s1-guisando-puente-de-los-llanos": {
   "h": "21516127dea2a016",
   "t": "2026-12-25T11:34:44.798Z"
+ },
+ "peneda-clasico": {
+  "h": "8a2bb05a6cfd77f8",
+  "t": "2026-12-29T05:55:37.429Z"
  },
  "perla-tramo-bajo": {
   "h": "018bcd18a951e9b7",
@@ -2207,6 +2495,10 @@
   "h": "6bd36cb7d2d2a46a",
   "t": "2026-12-24T18:03:14.151Z"
  },
+ "porma-cascada-del-porma": {
+  "h": "a7dbd5e200cc0f9a",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
  "porma-leon": {
   "h": "ddc0aece0a08cedb",
   "t": "2026-12-22T20:00:01.768Z"
@@ -2222,6 +2514,10 @@
  "puyacatengo-final-de-la-pista-acceso-bajo": {
   "h": "5441038c499b9ae7",
   "t": "2026-12-24T09:01:18.074Z"
+ },
+ "quiroga-cascada-de-pombar": {
+  "h": "b75b81b361276e13",
+  "t": "2026-12-29T05:55:37.429Z"
  },
  "rambla-de-la-viuda-t1-tramo-del-puente-de-la-viuda-en-la-barona-a-mas-de-flores-": {
   "h": "301bd776e06ca9d2",
@@ -2290,6 +2586,10 @@
  "saja-t3-de-correpoco-a-renedo": {
   "h": "f89b2a7cc265e13f",
   "t": "2026-12-24T18:03:14.151Z"
+ },
+ "salas-combo-de-cascadas": {
+  "h": "c61ca54f7ad17702",
+  "t": "2026-12-29T05:55:37.429Z"
  },
  "salazar-foz-de-arbayun": {
   "h": "0fabc9f561f1c622",
@@ -2455,6 +2755,10 @@
   "h": "1589812b59849771",
   "t": "2026-12-29T05:35:34.947Z"
  },
+ "serta-tramo-principal": {
+  "h": "25f25b136da196b5",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
  "sesia-alpine-sprint": {
   "h": "b290e6c40a6486ef",
   "t": "2026-12-25T10:52:08.047Z"
@@ -2490,6 +2794,10 @@
  "sil-canon-de-sobradelo-en-el-rio-sil": {
   "h": "6f2d0edfad06f877",
   "t": "2026-12-29T05:35:34.947Z"
+ },
+ "sil-montefurado": {
+  "h": "ebf70b9249e118ec",
+  "t": "2026-12-29T05:55:37.429Z"
  },
  "sil-sobradelo-o-barco-de-valdeorras": {
   "h": "fb4fcbc4412e3759",
@@ -2607,6 +2915,10 @@
   "h": "e4994546c500cea6",
   "t": "2026-12-24T09:43:15.355Z"
  },
+ "tajo-desde-constancia": {
+  "h": "15083d930f2ad693",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
  "tajo-fuente-de-la-falaguera-puente-de-san-pedro": {
   "h": "a679b4f2ce5955af",
   "t": "2026-12-25T11:51:12.762Z"
@@ -2627,6 +2939,26 @@
   "h": "60ca2fa929a5abf7",
   "t": "2026-12-29T05:30:45.690Z"
  },
+ "tambre-bajo-tambre": {
+  "h": "df57daf15b4639d9",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "tambre-tramo-alto": {
+  "h": "59cd83e96b537e77",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "tamega-cavez-ouro": {
+  "h": "d2a9335b028a1022",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "tamega-garganta-baja": {
+  "h": "c7420bd6824c4124",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "tamega-ouro-cabril": {
+  "h": "9f531c21ff4f8d7a",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
  "tamega-slalom-amarante": {
   "h": "f0e2cdf8d1649110",
   "t": "2026-12-29T05:15:06.104Z"
@@ -2634,6 +2966,10 @@
  "tamega-slalom-fridao": {
   "h": "ec1af96ef59d20fe",
   "t": "2026-12-29T05:15:06.104Z"
+ },
+ "tamuxe-tramo-bajo": {
+  "h": "e12abd31eed38d45",
+  "t": "2026-12-29T05:55:37.429Z"
  },
  "tara-de-hotel-porto-tara-radovan-luka-a-camping-grab": {
   "h": "3257dec38a71791f",
@@ -2711,9 +3047,33 @@
   "h": "2c9760430f4e4e23",
   "t": "2026-12-25T09:45:53.029Z"
  },
+ "tea-clasico": {
+  "h": "ad0b34b7c0175659",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "tea-garganta-del-tea": {
+  "h": "ae6551516ba31076",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "tea-mini-creek": {
+  "h": "4e3229fb94200b9e",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
  "tea-slalom-mondariz-balneario": {
   "h": "c4780a8de2602656",
   "t": "2026-12-29T05:15:06.104Z"
+ },
+ "tea-tramo-alto": {
+  "h": "a9a8579379795828",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "tea-tramo-facil": {
+  "h": "5540cd18eba01a01",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "tea-tramo-mas-alto": {
+  "h": "a1840f0cd573a7a3",
+  "t": "2026-12-29T05:55:37.429Z"
  },
  "tech-pas-del-llop-arles": {
   "h": "474bfe042842d84a",
@@ -2810,6 +3170,10 @@
  "tietar-s9-tejeda-de-tietar-embalse-de-torrejon": {
   "h": "81c2a3a8295fe64f",
   "t": "2026-12-24T16:42:48.841Z"
+ },
+ "toco-tramo-bajo": {
+  "h": "b141014790d5258a",
+  "t": "2026-12-29T05:55:37.429Z"
  },
  "tormes-alto-tormes": {
   "h": "cc92de4551a40010",
@@ -2963,6 +3327,14 @@
   "h": "eee44fa37f37824e",
   "t": "2026-12-28T19:31:54.135Z"
  },
+ "ulla-tramo-alto": {
+  "h": "831ead368967ed51",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "ulldemo-clasico": {
+  "h": "c42a1faa0c28f404",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
  "una-kostel-to-bosanska-krupa": {
   "h": "1e64a4ad60928169",
   "t": "2026-12-24T17:31:53.684Z"
@@ -3015,6 +3387,10 @@
   "h": "697bbf8a2734910b",
   "t": "2026-12-29T04:37:47.861Z"
  },
+ "varosa-clasico": {
+  "h": "2755fd4994a6e83a",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
  "venetikos-eleutheroxori-bridge-agapi": {
   "h": "695d68c4220bcf1b",
   "t": "2026-12-23T17:43:59.794Z"
@@ -3050,6 +3426,26 @@
  "verdon-t6a-verdon-grand-canyon-de-point-sublime-a-puente-peatonal-passarelle-de-": {
   "h": "2d5743d01b31c8fc",
   "t": "2026-12-25T09:55:19.608Z"
+ },
+ "verdugo-tramo-alto": {
+  "h": "447cbadc44514b12",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "verdugo-tramo-bajo": {
+  "h": "9a2b8dc04a4f7f40",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "vez-sistelo": {
+  "h": "29dccb03d6f14846",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "vez-tramo-alto": {
+  "h": "a802e0895b720a70",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
+ "vez-tramo-bajo": {
+  "h": "3fc4331d9e58ccdd",
+  "t": "2026-12-29T05:55:37.429Z"
  },
  "vezere-montignac-chateau-de-belcayre": {
   "h": "2458cc61895ab803",
@@ -3139,6 +3535,10 @@
   "h": "334cb33381e8340a",
   "t": "2026-12-21T18:37:02.831Z"
  },
+ "xabrina-xabrina-fun": {
+  "h": "78f6469f8f4bd8dd",
+  "t": "2026-12-29T05:55:37.429Z"
+ },
  "xallas-slalom-dumbria": {
   "h": "e07491677afd3fa8",
   "t": "2026-12-29T05:15:06.104Z"
@@ -3146,6 +3546,10 @@
  "zeta-lower": {
   "h": "e1f6a89034760396",
   "t": "2026-12-21T18:37:02.831Z"
+ },
+ "zezere-tramo-final": {
+  "h": "c8078e7ee3d5da77",
+  "t": "2026-12-29T05:55:37.429Z"
  },
  "zrmanja-t1-tramo-superior-de-ervenik-a-kastel-zegarski": {
   "h": "ad9d22a573dca499",

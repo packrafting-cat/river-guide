@@ -1,0 +1,107 @@
+{
+  "id": "cerves-melon",
+  "river": "Cerves",
+  "section": "Melón",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Ourense",
+  "basin": "Miño-Sil",
+  "basinChain": "Miño › Deva › Cerves",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    42.2671,
+    -8.2139
+  ],
+  "end": [
+    42.2678,
+    -8.207
+  ],
+  "km": 0.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1314
+  },
+  "flow": {
+    "gauge": "Deva en As Regadas (medidor de otro río, como referencia)",
+    "gaugeUrl": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:N035/area:HID",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 2.5,
+        "max": 3.5,
+        "gmin": 2.7,
+        "gmax": 3.2
+      }
+    ],
+    "station": {
+      "src": "saih-minosil",
+      "id": "N035",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "saih-minosil",
+        "id": "N035",
+        "api": true,
+        "name": "SAIH Miño-Sil",
+        "url": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:N035/area:HID",
+        "label": "Deva en As Regadas (medidor de otro río, como referencia)"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/a1055488-8f8a-11ed-a273-b34b9fe91e2b"
+  },
+  "countries": null,
+  "track": {
+    "km": 0.59,
+    "matched": true
+  },
+  "page": "/rios/cerves/melon/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

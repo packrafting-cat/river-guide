@@ -1153,6 +1153,30 @@
         "byRiver": true
       },
       {
+        "id": "mino-ola-de-frieira",
+        "r": "Miño",
+        "s": "Ola de Frieira",
+        "page": "/rios/mino/ola-de-frieira/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "mino-ola-de-ourense",
+        "r": "Miño",
+        "s": "Ola de Ourense",
+        "page": "/rios/mino/ola-de-ourense/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "mino-ola-de-salvaterra",
+        "r": "Miño",
+        "s": "Ola de Salvaterra",
+        "page": "/rios/mino/ola-de-salvaterra/",
+        "note": null,
+        "byRiver": true
+      },
+      {
         "id": "mino-slalom-arbo-melgaco",
         "r": "Miño",
         "s": "Slalom Arbo – Melgaço",
@@ -1181,6 +1205,14 @@
         "r": "Sil",
         "s": "Cañón de Sobradelo en el río Sil",
         "page": "/rios/sil/canon-de-sobradelo-en-el-rio-sil/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "sil-montefurado",
+        "r": "Sil",
+        "s": "Montefurado",
+        "page": "/rios/sil/montefurado/",
         "note": null,
         "byRiver": true
       },
@@ -1253,6 +1285,14 @@
         "r": "Ulla",
         "s": "T3 Tramo Bajo Ulla. Tramo Comercial des del área del Xirimbao",
         "page": "/rios/ulla/t3-tramo-bajo-ulla-tramo-comercial-des-del-area-del-xirimbao/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "ulla-tramo-alto",
+        "r": "Ulla",
+        "s": "Tramo alto",
+        "page": "/rios/ulla/tramo-alto/",
         "note": null,
         "byRiver": true
       }
@@ -4280,6 +4320,22 @@
     "description": "Guía bilingüe de aguas bravas de Portugal: 50 recorridos de clase III a VI en 27 ríos, con mapas y fotos. 172 páginas. Agotada en librerías.",
     "ours": false,
     "tramos": [
+      {
+        "id": "paiva-despues-de-sex-up-1-parte",
+        "r": "Paiva",
+        "s": "Después de Sex Up, 1.ª parte",
+        "page": "/rios/paiva/despues-de-sex-up-1-parte/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "paiva-despues-de-sex-up-2-parte",
+        "r": "Paiva",
+        "s": "Después de Sex Up, 2.ª parte",
+        "page": "/rios/paiva/despues-de-sex-up-2-parte/",
+        "note": null,
+        "byRiver": true
+      },
       {
         "id": "paiva-t3-sex-up-5-kmcl-iv",
         "r": "Paiva",

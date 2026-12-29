@@ -1,0 +1,104 @@
+{
+  "id": "vez-sistelo",
+  "river": "Vez",
+  "section": "Sistelo",
+  "country": "Portugal",
+  "region": "Viana do Castelo",
+  "area": null,
+  "basin": "Limia (Lima)",
+  "basinChain": "Limia › Vez",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    41.9811,
+    -8.3604
+  ],
+  "end": [
+    41.9713,
+    -8.3821
+  ],
+  "km": 2.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV (V,VI)",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1394
+  },
+  "flow": {
+    "gauge": "Tea en Mondariz (medidor de otro río, como referencia)",
+    "gaugeUrl": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:N016/area:HID",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.95,
+        "max": 1.4,
+        "gmin": 1.025,
+        "gmax": 1.25
+      }
+    ],
+    "station": {
+      "src": "saih-minosil",
+      "id": "N016",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "saih-minosil",
+        "id": "N016",
+        "api": true,
+        "name": "SAIH Miño-Sil",
+        "url": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:N016/area:HID",
+        "label": "Tea en Mondariz (medidor de otro río, como referencia)"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/345f2d4e-4242-11e8-aa0e-f781f081e370"
+  },
+  "countries": null,
+  "track": null,
+  "page": "/rios/vez/sistelo/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

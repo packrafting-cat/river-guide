@@ -1,0 +1,107 @@
+{
+  "id": "landro-clasico",
+  "river": "Landro",
+  "section": "Clásico",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Lugo",
+  "basin": "Galicia-Costa",
+  "basinChain": "Landro",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    43.5586,
+    -7.604
+  ],
+  "end": [
+    43.5857,
+    -7.6073
+  ],
+  "km": 6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV (V, X)",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1328
+  },
+  "flow": {
+    "gauge": "Landro en Viveiro",
+    "gaugeUrl": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=141720",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 16,
+        "max": 33,
+        "gmin": 19.5,
+        "gmax": 28
+      }
+    ],
+    "station": {
+      "src": "augas-galicia",
+      "id": "141720",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "augas-galicia",
+        "id": "141720",
+        "api": true,
+        "name": "Augas de Galicia",
+        "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=141720",
+        "label": "Landro en Viveiro"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/34d52e40-4242-11e8-aa0e-23bef4f603eb"
+  },
+  "countries": null,
+  "track": {
+    "km": 6.04,
+    "matched": true
+  },
+  "page": "/rios/landro/clasico/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "id": "arnoia-tramo-medio",
+  "river": "Arnoia",
+  "section": "Tramo medio",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Ourense",
+  "basin": "Miño-Sil",
+  "basinChain": "Miño › Arnoia",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    42.2129,
+    -8.0449
+  ],
+  "end": [
+    42.229,
+    -8.1066
+  ],
+  "km": 9,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1297
+  },
+  "flow": {
+    "gauge": "Arnoia en Arnoia",
+    "gaugeUrl": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A041/area:HID",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.55,
+        "max": 0.9,
+        "gmin": 0.625,
+        "gmax": 0.8
+      }
+    ],
+    "station": {
+      "src": "saih-minosil",
+      "id": "A041",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "saih-minosil",
+        "id": "A041",
+        "api": true,
+        "name": "SAIH Miño-Sil",
+        "url": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:A041/area:HID",
+        "label": "Arnoia en Arnoia"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/60a36ffe-70a8-11eb-a738-bb2d49a7b39c"
+  },
+  "countries": null,
+  "track": {
+    "km": 8.85,
+    "matched": true
+  },
+  "page": "/rios/arnoia/tramo-medio/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

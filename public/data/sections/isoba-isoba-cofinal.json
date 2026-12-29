@@ -1,0 +1,75 @@
+{
+  "id": "isoba-isoba-cofinal",
+  "river": "Isoba",
+  "section": "Isoba – Cofiñal",
+  "country": "España",
+  "region": "Castilla y León",
+  "area": "León",
+  "basin": "Duero",
+  "basinChain": "Duero › Esla › Porma › Isoba",
+  "putIn": "Isoba",
+  "takeOut": "Cofiñal",
+  "start": [
+    43.0554,
+    -5.3256
+  ],
+  "end": [
+    43.0314,
+    -5.2714
+  ],
+  "km": 6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V (X)",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1327
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/350b47a0-4242-11e8-aa0e-ef842c5623b9"
+  },
+  "countries": null,
+  "track": {
+    "km": 6.88,
+    "matched": false
+  },
+  "page": "/rios/isoba/isoba-cofinal/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

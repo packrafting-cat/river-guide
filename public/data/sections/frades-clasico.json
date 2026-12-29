@@ -1,0 +1,75 @@
+{
+  "id": "frades-clasico",
+  "river": "Frades",
+  "section": "Clásico",
+  "country": "Portugal",
+  "region": "Aveiro",
+  "area": null,
+  "basin": "Duero (Douro)",
+  "basinChain": "Duero › Paiva › Paivô › Frades",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    40.8772,
+    -8.1895
+  ],
+  "end": [
+    40.9113,
+    -8.1842
+  ],
+  "km": 5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV (V)",
+  "gmin": 4,
+  "gmax": 4,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1323
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/0aa4834a-21d5-11ea-8146-17190a5f4fcf"
+  },
+  "countries": null,
+  "track": {
+    "km": 5.35,
+    "matched": false
+  },
+  "page": "/rios/frades/clasico/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

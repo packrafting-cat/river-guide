@@ -1,0 +1,72 @@
+{
+  "id": "tamega-cavez-ouro",
+  "river": "Tâmega",
+  "section": "Cavez – Ouro",
+  "country": "Portugal",
+  "region": "Braga",
+  "area": null,
+  "basin": "Duero (Douro)",
+  "basinChain": "Duero › Tâmega",
+  "putIn": "Puente de Cavez",
+  "takeOut": "Zona de Atei",
+  "start": [
+    41.5162,
+    -7.8905
+  ],
+  "end": [
+    41.4787,
+    -7.9367
+  ],
+  "km": 7,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1377
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/344be07c-4242-11e8-aa0e-f330387a3034"
+  },
+  "countries": null,
+  "track": null,
+  "page": "/rios/tamega/cavez-ouro/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

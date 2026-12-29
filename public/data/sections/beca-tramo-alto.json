@@ -1,0 +1,75 @@
+{
+  "id": "beca-tramo-alto",
+  "river": "Beça",
+  "section": "Tramo alto",
+  "country": "Portugal",
+  "region": "Vila Real",
+  "area": null,
+  "basin": "Duero (Douro)",
+  "basinChain": "Duero › Tâmega › Beça",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    41.6156,
+    -7.7408
+  ],
+  "end": [
+    41.5624,
+    -7.8199
+  ],
+  "km": 14,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1301
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/345ac614-4242-11e8-aa0e-8b87cfa939f9"
+  },
+  "countries": null,
+  "track": {
+    "km": 14.1,
+    "matched": true
+  },
+  "page": "/rios/beca/tramo-alto/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 3.5,
+    "max": 4.5,
+    "text": "3,5–4,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "id": "lerez-tramo-bajo",
+  "river": "Lérez",
+  "section": "Tramo bajo",
+  "country": "España",
+  "region": "Galicia",
+  "area": "Pontevedra",
+  "basin": "Galicia-Costa",
+  "basinChain": "Lérez",
+  "putIn": "Balneario de San Xusto",
+  "takeOut": "Puente de la carretera Campo Lameiro – Cotobade",
+  "start": [
+    42.5196,
+    -8.514
+  ],
+  "end": [
+    42.5236,
+    -8.537
+  ],
+  "km": 3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II-III (III+)",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1332
+  },
+  "flow": {
+    "gauge": "Lérez en Pontevedra",
+    "gaugeUrl": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=140365",
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 90,
+        "max": 150,
+        "gmin": 105,
+        "gmax": 135
+      }
+    ],
+    "station": {
+      "src": "augas-galicia",
+      "id": "140365",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "augas-galicia",
+        "id": "140365",
+        "api": true,
+        "name": "Augas de Galicia",
+        "url": "https://servizos.meteogalicia.gal/mgafos/estacionshistorico/historico.action?idEst=140365",
+        "label": "Lérez en Pontevedra"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/34e0040a-4242-11e8-aa0e-83b2bb3c3dae"
+  },
+  "countries": null,
+  "track": {
+    "km": 3.31,
+    "matched": true
+  },
+  "page": "/rios/lerez/tramo-bajo/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

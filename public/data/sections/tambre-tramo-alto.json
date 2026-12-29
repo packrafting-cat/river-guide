@@ -1,0 +1,72 @@
+{
+  "id": "tambre-tramo-alto",
+  "river": "Tambre",
+  "section": "Tramo alto",
+  "country": "España",
+  "region": "Galicia",
+  "area": "A Coruña",
+  "basin": "Galicia-Costa",
+  "basinChain": "Tambre",
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    43.0455,
+    -8.1186
+  ],
+  "end": [
+    43.0473,
+    -8.1542
+  ],
+  "km": 4.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V (V+)",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "dataSource": "whitewater-guide",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de whitewater.guide: antes de ir, comprueba los accesos y si está permitido navegar.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1375
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/ee7fbf06-034f-11f0-a8d2-4f4fbc27457b"
+  },
+  "countries": null,
+  "track": null,
+  "page": "/rios/tambre/tramo-alto/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

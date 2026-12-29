@@ -510,6 +510,27 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:17:05.152Z"
  },
+ "arnoia-garganta-de-la-presa": {
+  "key": "40cc3d21bd3a",
+  "status": "ok",
+  "km": 4.03,
+  "matched": true,
+  "at": "2026-12-29T05:48:17.325Z"
+ },
+ "arnoia-tramo-medio": {
+  "key": "4590484aa437",
+  "status": "ok",
+  "km": 8.85,
+  "matched": true,
+  "at": "2026-12-29T05:48:22.945Z"
+ },
+ "arroyo-de-pozo-negro-dinamita-salto": {
+  "key": "712e2d0b1c18",
+  "status": "ok",
+  "km": 0.32,
+  "matched": true,
+  "at": "2026-12-29T05:48:28.693Z"
+ },
  "ason-casas-de-ason-arredondo": {
   "key": "32edeb68821e",
   "status": "ok",
@@ -599,6 +620,13 @@
   "matched": true,
   "at": "2026-12-17T11:58:53.245Z"
  },
+ "azere-vilela-de-lajes": {
+  "key": "19c2a4e2e554",
+  "status": "ok",
+  "km": 4.68,
+  "matched": false,
+  "at": "2026-12-29T05:48:34.440Z"
+ },
  "bachelard-t1-bajo-bachelard": {
   "key": "b27980af4d3e",
   "status": "ok",
@@ -606,12 +634,33 @@
   "matched": true,
   "at": "2026-12-22T20:01:49.290Z"
  },
+ "barbantino-tramo-bajo": {
+  "key": "0377ef397309",
+  "status": "ok",
+  "km": 6.21,
+  "matched": true,
+  "at": "2026-12-29T05:48:40.042Z"
+ },
  "barbellido-minicentral-tormes": {
   "key": "992fb1817ffc",
   "status": "ok",
   "km": 4.06,
   "matched": true,
   "at": "2026-12-24T16:42:39.330Z"
+ },
+ "beca-tramo-alto": {
+  "key": "e7d43b82ffa8",
+  "status": "ok",
+  "km": 14.1,
+  "matched": true,
+  "at": "2026-12-29T05:48:45.952Z"
+ },
+ "beca-tramo-bajo": {
+  "key": "2c5319f43356",
+  "status": "ok",
+  "km": 8.14,
+  "matched": true,
+  "at": "2026-12-29T05:48:51.562Z"
  },
  "bellos-salida-canyon-cinca-escalona": {
   "key": "9e2da6d14c8e",
@@ -634,6 +683,13 @@
   "km": 13.72,
   "matched": false,
   "at": "2026-12-24T10:37:25.874Z"
+ },
+ "bestanca-clasico": {
+  "key": "5fd6178ba96f",
+  "status": "ok",
+  "km": 4.96,
+  "matched": true,
+  "at": "2026-12-29T05:48:57.327Z"
  },
  "bhagirathi-t2-lower-bhagirathi-de-koteshwar-dam-to-devprayag-ganges": {
   "key": "80dbfcadac25",
@@ -736,6 +792,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:16:18.958Z"
  },
+ "burbia-salto-del-pelgo": {
+  "key": "99aebb4ef7de",
+  "status": "ok",
+  "km": 0.34,
+  "matched": true,
+  "at": "2026-12-29T05:49:02.782Z"
+ },
  "caballeros-navalguijo-la-maquina": {
   "key": "9256934547e4",
   "status": "fail",
@@ -758,6 +821,20 @@
   "matched": true,
   "source": "gpx",
   "at": "2026-12-16T18:52:51.051Z"
+ },
+ "caboleiro-tramo-bajo": {
+  "key": "403743c443b7",
+  "status": "ok",
+  "km": 3.24,
+  "matched": false,
+  "at": "2026-12-29T05:49:08.554Z"
+ },
+ "cabreiro-tramo-alto": {
+  "key": "a3d4fa6ad0ed",
+  "status": "ok",
+  "km": 4.87,
+  "matched": true,
+  "at": "2026-12-29T05:49:14.313Z"
  },
  "cabrera-canteras-de-odollo-puente-de-llamas": {
   "key": "dc6e0e8d8859",
@@ -818,6 +895,13 @@
   "matched": true,
   "at": "2026-12-23T22:37:32.431Z"
  },
+ "cabril-tramo-bajo": {
+  "key": "1c0246f2c3ed",
+  "status": "fail",
+  "error": "longitud distinta de la de su guía (14.9 km y 7)",
+  "tries": 1,
+  "at": "2026-12-29T05:49:20.082Z"
+ },
  "cacahuano-balneario-amador-hernandez": {
   "key": "7e50b1f6e2a0",
   "status": "ok",
@@ -838,6 +922,20 @@
   "km": 8.94,
   "matched": false,
   "at": "2026-12-24T10:39:06.029Z"
+ },
+ "caldo-saltos-hasta-el-embalse": {
+  "key": "78791439f1bd",
+  "status": "ok",
+  "km": 0.24,
+  "matched": true,
+  "at": "2026-12-29T05:49:25.676Z"
+ },
+ "caldo-tramo-bajo": {
+  "key": "0b093a8703ba",
+  "status": "ok",
+  "km": 2.31,
+  "matched": true,
+  "at": "2026-12-29T05:49:31.430Z"
  },
  "cantela-lamaltzac-puente-de-san-ignacio": {
   "key": "a7bd444e7a17",
@@ -881,12 +979,40 @@
   "matched": true,
   "at": "2026-12-24T11:50:50.284Z"
  },
+ "castro-laboreiro-tramo-alto": {
+  "key": "3151f998b681",
+  "status": "ok",
+  "km": 5.07,
+  "matched": true,
+  "at": "2026-12-29T05:49:37.184Z"
+ },
+ "castro-laboreiro-tramo-de-las-cascadas": {
+  "key": "ad4b58b0fb2b",
+  "status": "ok",
+  "km": 4.27,
+  "matched": true,
+  "at": "2026-12-29T05:49:43.086Z"
+ },
+ "cavado-aquapark": {
+  "key": "12a611e4af33",
+  "status": "ok",
+  "km": 4.23,
+  "matched": true,
+  "at": "2026-12-29T05:49:48.696Z"
+ },
  "caves-branch-caves-branch-lodge-centro-de-visitantes": {
   "key": "831c058322f8",
   "status": "ok",
   "km": 13.7,
   "matched": true,
   "at": "2026-12-24T09:15:21.152Z"
+ },
+ "cavez-tramo-bajo": {
+  "key": "a9de9c1c2d2f",
+  "status": "ok",
+  "km": 2.73,
+  "matched": true,
+  "at": "2026-12-29T05:49:54.327Z"
  },
  "cehotina-vikoc-foca": {
   "key": "99133586c80a",
@@ -902,6 +1028,13 @@
   "matched": true,
   "source": "gpx",
   "at": "2026-12-16T18:51:43.578Z"
+ },
+ "cerves-melon": {
+  "key": "945af323757e",
+  "status": "ok",
+  "km": 0.59,
+  "matched": true,
+  "at": "2026-12-29T05:49:59.781Z"
  },
  "cetina-t1-tramo-superior-antes-de-la-presa": {
   "key": "f8146ccf00ae",
@@ -1203,6 +1336,20 @@
   "matched": false,
   "at": "2026-12-24T10:53:00.040Z"
  },
+ "covas-clasico": {
+  "key": "7c15254ee29a",
+  "status": "ok",
+  "km": 12.46,
+  "matched": false,
+  "at": "2026-12-29T05:50:05.787Z"
+ },
+ "covo-tramo-bajo": {
+  "key": "2ba5e5f8de88",
+  "status": "fail",
+  "error": "el desembarque está a 1.2 km del río",
+  "tries": 1,
+  "at": "2026-12-29T05:50:11.664Z"
+ },
  "crna-reka-rio-negro-el-canon-del-crna-reka": {
   "key": "202427c9eb73",
   "status": "ok",
@@ -1246,6 +1393,13 @@
   "matched": true,
   "at": "2026-12-24T10:28:07.678Z"
  },
+ "curueno-tramo-alto": {
+  "key": "9e1caee92c10",
+  "status": "ok",
+  "km": 9.62,
+  "matched": true,
+  "at": "2026-12-29T05:50:17.415Z"
+ },
  "custepec-salitral-puente-poblazon": {
   "key": "f928081bce60",
   "status": "ok",
@@ -1282,6 +1436,13 @@
   "km": 5.51,
   "matched": true,
   "at": "2026-12-24T18:09:41.723Z"
+ },
+ "deva-mino-clasico": {
+  "key": "fa6f17f596e7",
+  "status": "ok",
+  "km": 4.68,
+  "matched": true,
+  "at": "2026-12-29T05:50:23.006Z"
  },
  "deza-de-cernadela-al-puente-de-forjados-brey-s-l-tramo-interesante-del-bajo-deza": {
   "key": "33277ef79498",
@@ -1670,6 +1831,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:17:24.687Z"
  },
+ "eo-mende-vilaboa-clasico": {
+  "key": "ed1c30c55b3a",
+  "status": "ok",
+  "km": 9.4,
+  "matched": true,
+  "at": "2026-12-29T05:50:28.636Z"
+ },
  "esca-burgui-sigues": {
   "key": "52662de326d9",
   "status": "ok",
@@ -1841,12 +2009,33 @@
   "matched": true,
   "at": "2026-12-18T18:16:53.532Z"
  },
+ "eume-tramo-alto": {
+  "key": "56c58adba240",
+  "status": "ok",
+  "km": 10.41,
+  "matched": true,
+  "at": "2026-12-29T05:50:34.243Z"
+ },
  "falloch-falls-of-falloch": {
   "key": "14012c66b55a",
   "status": "ok",
   "km": 2.23,
   "matched": true,
   "at": "2026-12-18T18:11:46.989Z"
+ },
+ "ferreira-garganta-corta": {
+  "key": "73132019864d",
+  "status": "ok",
+  "km": 1.09,
+  "matched": true,
+  "at": "2026-12-29T05:50:39.858Z"
+ },
+ "ferreira-porto-homerun": {
+  "key": "881d19a821fd",
+  "status": "ok",
+  "km": 3.88,
+  "matched": true,
+  "at": "2026-12-29T05:50:45.635Z"
  },
  "fier-p3-dingy-a-naus-naves": {
   "key": "240cc90e3834",
@@ -1905,6 +2094,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:15:11.803Z"
+ },
+ "frades-clasico": {
+  "key": "0554d314b740",
+  "status": "ok",
+  "km": 5.35,
+  "matched": false,
+  "at": "2026-12-29T05:50:51.666Z"
  },
  "gallego-clasico-presa-pantano-pena-murillo": {
   "key": "db7455258c8a",
@@ -2013,6 +2209,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:14:40.719Z"
+ },
+ "garganta-de-galin-gomez-nava-del-barco": {
+  "key": "e02322be8b1c",
+  "status": "ok",
+  "km": 1.95,
+  "matched": true,
+  "at": "2026-12-29T05:50:57.289Z"
  },
  "garona-bossost-frontera": {
   "key": "ab3d40ad45c4",
@@ -2263,6 +2466,20 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:16:07.956Z"
  },
+ "hijar-tramo-i": {
+  "key": "c7e509089c6a",
+  "status": "ok",
+  "km": 3.06,
+  "matched": true,
+  "at": "2026-12-29T05:51:02.913Z"
+ },
+ "hijar-tramo-ii": {
+  "key": "fda838c29e3f",
+  "status": "ok",
+  "km": 3.06,
+  "matched": true,
+  "at": "2026-12-29T05:51:08.531Z"
+ },
  "hondo-chiapas-puentes-de-ixtapa": {
   "key": "b539f1cab7de",
   "status": "fail",
@@ -2409,6 +2626,13 @@
   "km": 5.02,
   "matched": true,
   "at": "2026-12-18T18:11:06.293Z"
+ },
+ "isoba-isoba-cofinal": {
+  "key": "9e6eb9af839d",
+  "status": "ok",
+  "km": 6.88,
+  "matched": false,
+  "at": "2026-12-29T05:51:14.134Z"
  },
  "jaltenango-alto-salvador-urbina": {
   "key": "2874bc3e9d5a",
@@ -2778,6 +3002,27 @@
   "source": "wikiloc",
   "at": "2026-12-22T21:27:15.102Z"
  },
+ "landro-clasico": {
+  "key": "ac375686c1a4",
+  "status": "ok",
+  "km": 6.04,
+  "matched": true,
+  "at": "2026-12-29T05:51:19.753Z"
+ },
+ "landro-landro-medio-1": {
+  "key": "7a8ee19862cb",
+  "status": "ok",
+  "km": 1.89,
+  "matched": true,
+  "at": "2026-12-29T05:51:31.084Z"
+ },
+ "landro-landro-medio-2": {
+  "key": "6f0803dc8e75",
+  "status": "ok",
+  "km": 3.86,
+  "matched": true,
+  "at": "2026-12-29T05:51:25.494Z"
+ },
  "langarica-langarica-canyon": {
   "key": "0abde85697b0",
   "status": "ok",
@@ -2799,6 +3044,27 @@
   "km": 13.47,
   "matched": false,
   "at": "2026-12-24T12:01:29.737Z"
+ },
+ "lerez-clasico": {
+  "key": "c06d7a92ae38",
+  "status": "ok",
+  "km": 3.85,
+  "matched": true,
+  "at": "2026-12-29T05:51:48.046Z"
+ },
+ "lerez-tramo-bajo": {
+  "key": "d64ed9df8fd6",
+  "status": "ok",
+  "km": 3.31,
+  "matched": true,
+  "at": "2026-12-29T05:51:42.424Z"
+ },
+ "lerez-tramo-de-la-presa": {
+  "key": "7d53647c6577",
+  "status": "ok",
+  "km": 8.67,
+  "matched": true,
+  "at": "2026-12-29T05:51:36.815Z"
  },
  "lima-t1-alta-superiore-ponte-sospeso-centrale-di-lucchio": {
   "key": "f6b51a8eb274",
@@ -2886,12 +3152,33 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:16:19.751Z"
  },
+ "loriga-tramo-principal": {
+  "key": "55d248d22f34",
+  "status": "ok",
+  "km": 10.24,
+  "matched": false,
+  "at": "2026-12-29T05:51:53.969Z"
+ },
  "lot-t1-de-st-laurent-a-st-genies": {
   "key": "607056760b7d",
   "status": "fail",
   "error": "sin camino por el cauce",
   "tries": 7,
   "at": "2026-12-28T06:28:51.434Z"
+ },
+ "louredo-tramo-alto": {
+  "key": "6b3463646365",
+  "status": "ok",
+  "km": 4.16,
+  "matched": false,
+  "at": "2026-12-29T05:52:05.462Z"
+ },
+ "louredo-tramo-mas-alto-genesis": {
+  "key": "d1ed04c4eb70",
+  "status": "ok",
+  "km": 3.86,
+  "matched": false,
+  "at": "2026-12-29T05:51:59.719Z"
  },
  "lozoya-s1-la-angostura-las-presillas": {
   "key": "0d37e87a1f52",
@@ -3001,6 +3288,13 @@
   "matched": false,
   "at": "2026-12-24T11:01:44.457Z"
  },
+ "magdalena-cantabria-tramo-bajo": {
+  "key": "83410ce835c6",
+  "status": "ok",
+  "km": 8.05,
+  "matched": true,
+  "at": "2026-12-29T05:53:44.405Z"
+ },
  "mala-rijeka-mala-rijeka": {
   "key": "8ac5f0b0c423",
   "status": "ok",
@@ -3015,6 +3309,20 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:18:56.664Z"
+ },
+ "mandeo-clasico": {
+  "key": "ad8c10edb820",
+  "status": "ok",
+  "km": 7.27,
+  "matched": true,
+  "at": "2026-12-29T05:53:55.908Z"
+ },
+ "mandeo-gargantas-bajas": {
+  "key": "6bdb28c5067d",
+  "status": "ok",
+  "km": 4.35,
+  "matched": true,
+  "at": "2026-12-29T05:53:50.151Z"
  },
  "mar-ampolla-far-del-fangar-mejilloneras-badia": {
   "key": "bab582a9bbd8",
@@ -3128,6 +3436,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:14:34.315Z"
  },
+ "matarrana-beceite": {
+  "key": "6ab11796178f",
+  "status": "ok",
+  "km": 0.95,
+  "matched": true,
+  "at": "2026-12-29T05:54:01.780Z"
+ },
  "mazantic-puente-mazantic-santa-catarina": {
   "key": "2e36b67dc9fc",
   "status": "ok",
@@ -3157,6 +3472,13 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:16:24.459Z"
+ },
+ "mera-silvao-ponte-do-cardeal-clasico": {
+  "key": "607fc675f2f8",
+  "status": "ok",
+  "km": 6.21,
+  "matched": true,
+  "at": "2026-12-29T05:54:07.388Z"
  },
  "metsovikos-construction-katerakt": {
   "key": "90590fcfa550",
@@ -3266,6 +3588,13 @@
   "matched": true,
   "at": "2026-12-24T09:25:28.255Z"
  },
+ "moimenta-tramo-bajo": {
+  "key": "f9366d5f4311",
+  "status": "ok",
+  "km": 1.36,
+  "matched": true,
+  "at": "2026-12-29T05:54:13.017Z"
+ },
  "mopan-arenal-bullet-tree-falls": {
   "key": "b21c2798e93b",
   "status": "ok",
@@ -3304,6 +3633,27 @@
   "matched": true,
   "source": "gpx",
   "at": "2026-12-16T18:53:17.238Z"
+ },
+ "mouro-bonus": {
+  "key": "6b4564c76c3d",
+  "status": "ok",
+  "km": 2.58,
+  "matched": true,
+  "at": "2026-12-29T05:54:29.689Z"
+ },
+ "mouro-clasico": {
+  "key": "ca7193932b1e",
+  "status": "ok",
+  "km": 6.22,
+  "matched": true,
+  "at": "2026-12-29T05:54:24.232Z"
+ },
+ "mouro-tramo-alto": {
+  "key": "50e9322ae62c",
+  "status": "ok",
+  "km": 2.31,
+  "matched": true,
+  "at": "2026-12-29T05:54:18.634Z"
  },
  "mreznica-lower-mrzenica": {
   "key": "df0ff4020951",
@@ -3624,6 +3974,41 @@
   "matched": true,
   "at": "2026-12-28T20:48:16.193Z"
  },
+ "oitaven-xesta-tramo-bajo": {
+  "key": "f43801759f91",
+  "status": "ok",
+  "km": 5.27,
+  "matched": true,
+  "at": "2026-12-29T05:54:35.438Z"
+ },
+ "olo-tramo-alto": {
+  "key": "3ef8251ac51f",
+  "status": "ok",
+  "km": 6.74,
+  "matched": true,
+  "at": "2026-12-29T05:54:47.048Z"
+ },
+ "olo-tramo-bajo": {
+  "key": "936064984784",
+  "status": "ok",
+  "km": 6.43,
+  "matched": true,
+  "at": "2026-12-29T05:54:58.594Z"
+ },
+ "olo-tramo-mas-alto-nemesis": {
+  "key": "1ae75ce27cf3",
+  "status": "ok",
+  "km": 5.37,
+  "matched": true,
+  "at": "2026-12-29T05:54:41.196Z"
+ },
+ "olo-tramo-medio": {
+  "key": "30b755541e94",
+  "status": "ok",
+  "km": 9.35,
+  "matched": true,
+  "at": "2026-12-29T05:54:52.835Z"
+ },
  "orb-t1-colombieres-tarassac": {
   "key": "4e316e048206",
   "status": "ok",
@@ -3702,12 +4087,40 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:16:26.029Z"
  },
+ "ouro-tamega-tramo-bajo": {
+  "key": "52d8acaa9f5e",
+  "status": "fail",
+  "error": "el embarque está a 1.2 km del río",
+  "tries": 1,
+  "at": "2026-12-29T05:55:09.813Z"
+ },
+ "ouro-tamega-tramo-medio": {
+  "key": "076600e73bb9",
+  "status": "ok",
+  "km": 2.45,
+  "matched": false,
+  "at": "2026-12-29T05:55:04.210Z"
+ },
  "ousse-campo-eslalom-de-pau": {
   "key": "cdcccbdd5293",
   "status": "fail",
   "error": "sin camino por el cauce",
   "tries": 11,
   "at": "2026-12-28T06:28:44.994Z"
+ },
+ "paiva-despues-de-sex-up-1-parte": {
+  "key": "654324addd1e",
+  "status": "ok",
+  "km": 5.69,
+  "matched": true,
+  "at": "2026-12-29T05:55:15.687Z"
+ },
+ "paiva-despues-de-sex-up-2-parte": {
+  "key": "02ddfc69cf19",
+  "status": "ok",
+  "km": 8.41,
+  "matched": true,
+  "at": "2026-12-29T05:55:21.462Z"
  },
  "paiva-t3-sex-up-5-kmcl-iv": {
   "key": "bceb3e0f8ae7",
