@@ -216,6 +216,8 @@ function fillPoints(list, rm = []) {
     pairs = list.filter((s) => s.p && ((tracks && hasTrack(s, tracksData)) || (flow && hasFlowLine(s))))
       .concat((rm.length ? rm : flowRm()).filter((s) => s.p && s.f && ((tracks && rm.length && hasTrack(s, rmTracksData)) || (flow && hasFlowLine(s))))).map((s) => [s.id, ghost(s)]);
   }
+  // Los de whitewater.guide no tienen línea ni lectura en ninguna capa: salen siempre con su punto.
+  if (!points && anyLayerOn()) pairs.push(...rm.filter((s) => s.ww).map((s) => [s.id, s.m]));
   const ms = pairs.map(([, m]) => m);
   // Si son los mismos que ya se ven (p. ej. al cambiar otra capa), no se rehace nada.
   const target = clusterOn ? cluster : plainPoints;

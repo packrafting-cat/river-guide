@@ -8,4 +8,5 @@ export default [
   ['Suele ser infranqueable y hay que portearlo.', 'It is usually unrunnable and must be portaged.', 'Sol ser infranquejable i cal portejar-lo.', 'Il est généralement infranchissable et doit être porté.', 'Di solito è impraticabile e va trasbordato.', 'Zwykle jest nie do spłynięcia i trzeba je obnieść.'],
   ['Ver en whitewater.guide ↗', 'View on whitewater.guide ↗', 'Veure a whitewater.guide ↗', 'Voir sur whitewater.guide ↗', 'Vedi su whitewater.guide ↗', 'Zobacz na whitewater.guide ↗'],
   ['Sin comprobar por Packrafting.cat.', 'Not checked by Packrafting.cat.', 'Sense comprovar per Packrafting.cat.', 'Non vérifié par Packrafting.cat.', 'Non verificato da Packrafting.cat.', 'Niesprawdzone przez Packrafting.cat.'],
+  ['Derechos reservados', 'All rights reserved', 'Drets reservats', 'Tous droits réservés', 'Diritti riservati', 'Prawa zastrzeżone'],
 ];

@@ -21,7 +21,7 @@ export function popupHtml(s) {
     ${ranges.length ? `<p>🌊 ${ranges.map(esc).join('<br>')}${s.gauge ? `<br>${link(s.gauge.url, esc(s.gauge.n))}` : ''}<br><small>Valores orientativos de whitewater.guide. No tomes el máximo como límite seguro.</small></p>` : ''}
     <p>${link(nav(s.p), 'Ir al embarque')}${s.e ? ` · ${link(nav(s.e), 'Ir al desembarque')}` : ''}</p>
     <p>${link(s.url, '<b>Ver en whitewater.guide ↗</b>')}</p>
-    <small><b>Sin comprobar por Packrafting.cat.</b><br><span>Fuente:</span> ${link('https://whitewater.guide', 'whitewater.guide')} · ${link(s.licUrl, esc(s.lic))}${s.by ? ` · ${esc(s.by)}` : ''}</small></div>`;
+    <small><b>Sin comprobar por Packrafting.cat.</b><br><span>Fuente:</span> ${link('https://whitewater.guide', 'whitewater.guide')} · ${/copyright/i.test(s.lic) ? '<span>Derechos reservados</span>' : link(s.licUrl, esc(s.lic))}${s.by ? ` · ${esc(s.by)}` : ''}</small></div>`;
 }
 let paths = null;
 const trackOf = async (id) => { paths ||= fetch('/data/wwguide-trazados.json').then((r) => r.json()).then((j) => j.paths || {}).catch(() => ({})); return (await paths)[id]; };
