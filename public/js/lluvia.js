@@ -15,6 +15,7 @@ const SOURCE = {
 const CLOUD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a4.500 4.500 0 01-.4-9A6 6 0 0118 7.200 4 4 0 0117.500 15z"/><path class="drops" d="M8 17.500l-1 3M12.500 17.500l-1 3M17 17.500l-1 3"/></svg>';
 const when = (iso) => new Date(iso).toLocaleString(window.RG_LANG || 'es', { weekday: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 const label = (h) => (h < 48 ? `${h} h` : `${h / 24} días`);
+const CHEVRON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
 const SHORTCUTS = [24, 72, 168]; // con botón propio; los demás días, con la barra
 
 export function initRain(L, map) {
@@ -27,12 +28,17 @@ export function initRain(L, map) {
   // Lo que va debajo de la tira (el botón de capas y «Ver la ficha de…») se coloca según lo que ocupe en cada pantalla e idioma.
   const place = () => document.documentElement.style.setProperty('--rain-bottom', `${Math.ceil(bar.getBoundingClientRect().bottom)}px`);
   new ResizeObserver(() => { if (!bar.hidden) place(); }).observe(bar);
-  let info = null, layer = null, layers = [], credit = '', strength = saved();
+  let info = null, layer = null, layers = [], credit = '', strength = saved(), folded = false;
 
   const setCredit = (next) => {
     if (credit) map.attributionControl.removeAttribution(credit);
     credit = next; if (credit) map.attributionControl.addAttribution(credit);
   };
+  // En pantallas estrechas la tira tapa medio mapa: se recoge en una pastilla con el periodo y la lluvia sigue puesta (lluvia.css).
+  function fold(next) {
+    folded = next; bar.classList.toggle('is-folded', folded);
+    bar.querySelector('.rain-fold')?.setAttribute('aria-expanded', String(!folded));
+  }
   function show(id) {
     const m = info.mapas.find((x) => x.id === id) || info.mapas[0];
     const next = L.imageOverlay(`${DIR}${m.img}?v=${Date.parse(m.desde) / 36e5}`, info.limites, { pane: 'lluvia', opacity: strength / 100 }).addTo(map);
@@ -45,6 +51,7 @@ export function initRain(L, map) {
     days.hidden = list.length < 2; range.max = list.length - 1; range.value = list.indexOf(m);
     range.setAttribute('aria-valuetext', label(m.horas)); days.querySelector('b').textContent = label(m.horas);
     bar.dataset.tipo = m.tipo;
+    bar.querySelector('.rain-now').innerHTML = `<span>${m.tipo === 'caida' ? 'Ya caída' : 'Prevista'}</span> <b>${label(m.horas)}</b>`;
     const text = bar.querySelector('.rain-when'), late = Date.now() - Date.parse(info.hecho) > 6 * 36e5;
     text.innerHTML = `<span>${m.tipo === 'caida' ? 'Medida por radar hasta el' : 'Prevista hasta el'}</span> <b>${when(m.hasta)}</b>`
       + (m.tipo === 'caida' ? ' · <span class="rain-gap"><i></i><span>sin radar</span></span>' : '')
@@ -59,7 +66,9 @@ export function initRain(L, map) {
     bar.innerHTML = `<div class="rain-pick">${group('caida', 'Ya caída')}${group('prevista', 'Prevista')}</div>
       <label class="rain-fade rain-days"><span>Días</span><input type="range" min="0" step="1"><b></b></label>
       <div class="rain-scale">${info.escala.map(([mm, c]) => `<span><i style="background:${c}"></i>${mm}</span>`).join('')}<em>mm</em></div>
-      <label class="rain-fade rain-strength"><span>Intensidad</span><input type="range" min="20" max="100" step="5" value="${strength}"></label><p class="rain-when"></p>`;
+      <label class="rain-fade rain-strength"><span>Intensidad</span><input type="range" min="20" max="100" step="5" value="${strength}"></label>
+      <div class="rain-foot"><p class="rain-when"></p><button type="button" class="rain-fold" aria-expanded="true"><span class="rain-now"></span><span class="rain-hide">Ocultar</span>${CHEVRON}</button></div>`;
+    bar.querySelector('.rain-fold').addEventListener('click', () => fold(!folded));
     bar.querySelector('.rain-days input').addEventListener('input', (e) => show(info.mapas.filter((m) => m.tipo === bar.dataset.tipo)[e.target.value]?.id));
     const range = bar.querySelector('.rain-strength input');
     range.addEventListener('input', () => { strength = Number(range.value); layer?.setOpacity(strength / 100); });
@@ -68,6 +77,7 @@ export function initRain(L, map) {
   }
   async function toggle() {
     const open = bar.hidden;
+    fold(false); // al volver a poner la lluvia, la tira sale entera
     bar.hidden = !open; btn.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('rain-on', open);
     if (!open) { layers.forEach((l) => map.removeLayer(l)); layers = []; layer = null; setCredit(''); return; }
     if (!info) {

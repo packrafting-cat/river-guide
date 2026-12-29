@@ -16,7 +16,15 @@
 .rain-days[hidden] { display: none; } .rain-fade > span { width: 68px; } .rain-days b { min-width: 52px; text-align: right; color: var(--ink); }
 .rain-when { margin: 4px 0 0; line-height: 1.4; color: var(--muted); } .rain-when b { font-weight: 600; color: var(--ink); } .rain-when:only-child { margin: 0; }
 .rain-gap { white-space: nowrap; } .rain-gap i { display: inline-block; width: 12px; height: 12px; margin-right: 4px; border-radius: 3px; background: rgba(90, 100, 106, .35); vertical-align: -1px; }
+.rain-fold, .rain-now { display: none; }
 @media (max-width: 960px) {
+  .rain-foot { display: flex; align-items: flex-end; gap: 10px; } .rain-foot .rain-when { flex: 1; min-width: 0; }
+  .rain-fold { flex: none; display: flex; align-items: center; gap: 4px; min-height: 44px; margin: 0 -12px -10px 0; padding: 0 12px; border: 0; border-radius: var(--radius); background: none; color: var(--accent-ink); font: inherit; font-weight: 600; cursor: pointer; }
+  .rain-fold svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  /* Recogida: solo la pastilla con el periodo; se ve el mapa con la lluvia */
+  .rain-bar.is-folded { right: auto; padding: 0; border-radius: 999px; }
+  .rain-bar.is-folded > :not(.rain-foot), .is-folded :is(.rain-when, .rain-hide) { display: none; }
+  .is-folded .rain-fold { margin: 0; padding: 0 12px 0 16px; border-radius: 999px; color: var(--ink); } .is-folded .rain-now { display: inline; } .is-folded .rain-fold svg { transform: rotate(180deg); }
   .rain-bar { top: calc(var(--top) + 70px); left: 12px; right: 12px; width: auto; max-width: 480px; }
 }
 @media (max-width: 520px) {
