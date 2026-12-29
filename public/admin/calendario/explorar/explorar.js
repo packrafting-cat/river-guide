@@ -180,9 +180,9 @@ function probar(f) { mesa = poner(mesa, f, f.uso?.forma || 'una'); seguro = 0; p
 $('#reparto').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const l = mesa.fotos.filter(Boolean); if (!l.length) { di('Elige antes una foto.'); return; } mesa = { forma: b.dataset.r, fotos: b.dataset.r === 'una' ? [l[0]] : [l[0], l[1] || null] }; seguro = 0; pintarMesa(); refrescar(); };
 $('#usar').onclick = async () => {
   const p = hoja(), t = enCurso(), m = mes; if (p.fotos.some(Boolean) && !seguro) { seguro = 1; pintarMesa(); return; }
-  const fotos = mesa.fotos.map((f) => ({ src: f.src, w: f.w, h: f.h, fx: 0.5, fy: 0.5, fz: 1, album: f.album })), { v, ...antes } = p, pagina = { ...antes, forma: mesa.forma, fotos, permiso: false };
+  const fotos = mesa.fotos.map((f) => ({ src: f.src, w: f.w, h: f.h, fx: 0.5, fy: 0.5, fz: 1, album: f.album })), { v, ...antes } = p, pagina = { ...antes, forma: mesa.forma, fotos };
   $('#usar').disabled = true; di('Guardando…');
-  try { const r = await pedir(`/api/laminas/${ANYO}/${t}/${m}`, 'PUT', { pagina, v }); (laminas[t] ||= {})[m] = { ...pagina, v: r.v }; mesa = { forma: 'una', fotos: [] }; di(`✓ Puesta en ${nombre(m).toLowerCase()}. Faltan el pie y el permiso.`); } catch (e) {
+  try { const r = await pedir(`/api/laminas/${ANYO}/${t}/${m}`, 'PUT', { pagina, v }); (laminas[t] ||= {})[m] = { ...pagina, v: r.v }; mesa = { forma: 'una', fotos: [] }; di(`✓ Puesta en ${nombre(m).toLowerCase()}. Falta el pie.`); } catch (e) {
     if (e.status === 409) { await cargarLaminas(t); di('Otra persona ha cambiado esta lámina: mira cómo está ahora.'); } else di(`No se ha guardado: ${e.message}`);
   }
   seguro = 0; pintarMesa(); refrescar();

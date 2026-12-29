@@ -47,3 +47,6 @@ header .seg button { background: #ffffff1f; color: #fff; } header .seg [aria-pre
 .vers-a { display: flex; flex-wrap: wrap; gap: 0 16px; } .vers-a button { min-height: 36px; padding: 0; font-size: 13px; background: none; color: #0a4f6e; text-decoration: underline; text-underline-offset: 3px; }
 .vers form { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-top: 8px; padding: 12px; border-radius: 8px; background: #fff; } .vers form label { flex: 1 1 220px; }
 .opcs { padding-top: 0; } .opcs .vers-l button { min-height: 44px; padding: 2px 12px; font-size: 13px; }
+
+#propuesta { padding: 12px; border-radius: 8px; background: #e8f1ef; } #propuesta p { margin: 0 0 8px; font-size: 14px; } .pp-t b { display: block; font-size: 13px; color: #40515c; } .pp-l { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; } .pp-l > b { font-size: 13px; }
+.pp-l button { min-height: 44px; max-width: 100%; padding: 4px 12px; font-size: 14px; text-align: left; background: #fff; color: #40515c; } .pp-l button[aria-pressed=true] { background: #0d6f6a; color: #fff; } .pp-l button[aria-pressed=true]::before { content: "✓ "; } .pp-l small { color: inherit; opacity: .85; }

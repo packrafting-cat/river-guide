@@ -64,9 +64,9 @@ test('solo se guardan fotos de Google Fotos, con el encuadre dentro de sus lími
   assert.ok(leerPagina({ ...vacia(), fotos: [foto({ src: 'https://malo.example/a.jpg' })] }).error);
   assert.ok(leerPagina({ ...vacia(), forma: 'constructor' }).error); assert.ok(leerPagina({ ...vacia(), pie: 'x'.repeat(300) }).error);
 });
-test('sin permiso o con poca resolución no va a imprenta', () => {
-  const p = { ...vacia(), fotos: [foto()], pie: 'Pie', permiso: true };
-  assert.deepEqual(faltas(p, [250]), []); assert.deepEqual(faltas({ ...p, permiso: false }, [250]), ['permiso sin confirmar']);
+test('con poca resolución no va a imprenta', () => {
+  const p = { ...vacia(), fotos: [foto()], pie: 'Pie' };
+  assert.deepEqual(faltas(p, [250]), []);
   assert.equal(faltas(p, [MINIMA - 1]).length, 1); assert.deepEqual(faltas({ ...p, forma: 'columnas' }, [250]), ['falta una foto']);
 });
 const SITE = 'https://kayak-whitewater-river-guide.packrafting.cat';

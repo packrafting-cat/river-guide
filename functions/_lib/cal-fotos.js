@@ -222,7 +222,7 @@ export async function ofrecer(db, anyo, clave, mes, si) {
   const { v: _, ...x } = (await leerLaminas(db, anyo, clave))[mes] || {}, { pagina, error } = leerPagina(x);
   if (error) return { error: 'Esta lámina todavía está vacía.' };
   const f = faltas(pagina, []);
-  if (f.length) return { error: `Todavía no se puede. Le falta: ${f.join(', ')}. El pie y el permiso se ponen en «Montar láminas».` };
+  if (f.length) return { error: `Todavía no se puede. Le falta: ${f.join(', ')}. El pie se pone en «Montar láminas».` };
   const at = new Date().toISOString();
   await db.prepare('INSERT INTO cal_ajustes (k, v) VALUES (?1, ?2) ON CONFLICT (k) DO UPDATE SET v = ?2').bind(kOpcion(clave, mes), JSON.stringify({ at, pagina: sinAlbum(pagina) })).run();
   return { ok: true, at };

@@ -119,12 +119,12 @@ test('tamaño para imprimir, y mes y fecha desde el álbum', async (t) => {
   assert.deepEqual(r.photos.map((p) => p.t), [1726336775000, undefined]); assert.equal(mesDe(r.photos[0].t), 9);
 });
 
-const pagina = (n, x) => ({ forma: 'una', fotos: [{ src: src(n), w: 4000, h: 3000, fx: 0.5, fy: 0.5, fz: 1, album: 'https://photos.app.goo.gl/privado' }], pie: 'Pie', permiso: true, ...x });
+const pagina = (n, x) => ({ forma: 'una', fotos: [{ src: src(n), w: 4000, h: 3000, fx: 0.5, fy: 0.5, fz: 1, album: 'https://photos.app.goo.gl/privado' }], pie: 'Pie', ...x });
 const entero = (x) => ({ paginas: { ...Object.fromEntries(Array.from({ length: 13 }, (_, m) => [m, pagina(m + 1)])), ...x }, eventos: [{ id: 'E1', name: 'Encuentro', start: '2027-05-08', end: '2027-05-09', country: 'ES', status: 'confirmed', secreto: 'no' }], festivos: {} });
 test('un calendario solo se da por acabado si no falta nada, y a los socios no les llega el álbum', async () => {
   const { go } = await sitio();
   assert.equal((await go('acabado/paisajes', 'ana', 'PUT', entero())).s, 403);
-  for (const x of [{ 5: pagina(6, { permiso: false }) }, { 5: pagina(6, { pie: '' }) }, { 5: pagina(6, { fotos: [] }) }, { 5: undefined }]) assert.equal((await go('acabado/paisajes', 'edu', 'PUT', entero(x))).s, 400);
+  for (const x of [{ 5: pagina(6, { pie: '' }) }, { 5: pagina(6, { fotos: [] }) }, { 5: undefined }]) assert.equal((await go('acabado/paisajes', 'edu', 'PUT', entero(x))).s, 400);
   assert.deepEqual((await go('mio', 'ana')).j, { acabados: {}, opciones: [], mio: null });
   assert.equal((await go('acabado/paisajes', 'edu', 'PUT', entero())).s, 200); assert.equal((await go('mio', 'eva')).s, 403);
   const { acabados } = (await go('mio', 'ana')).j; assert.deepEqual(Object.keys(acabados), ['paisajes']); assert.ok(!JSON.stringify(acabados).includes('privado')); assert.ok(!('secreto' in acabados.paisajes.eventos[0]));
@@ -132,7 +132,7 @@ test('un calendario solo se da por acabado si no falta nada, y a los socios no l
   await go('acabado/paisajes', 'edu', 'DELETE'); assert.deepEqual((await go('mio', 'ana')).j.acabados, {});
 });
 test('el personalizado solo lo ve su dueño, no se pisa desde otro dispositivo y se puede borrar', async () => {
-  const { go } = await sitio(), mio = { tipo: 'paisajes', titulo: 'El de Ana', paginas: { 3: pagina(50, { pie: '', permiso: false }) }, fechas: [{ dia: '2027-06-01', texto: 'Cumple de Leo' }], v: 0 };
+  const { go } = await sitio(), mio = { tipo: 'paisajes', titulo: 'El de Ana', paginas: { 3: pagina(50, { pie: '' }) }, fechas: [{ dia: '2027-06-01', texto: 'Cumple de Leo' }], v: 0 };
   assert.deepEqual((await go('mio', 'ana', 'PUT', mio)).j, { v: 1 }); assert.equal((await go('mio', 'ana', 'PUT', mio)).s, 409); assert.deepEqual((await go('mio', 'ana', 'PUT', { ...mio, v: 1 })).j, { v: 2 });
   assert.equal((await go('mio', 'ana')).j.mio.titulo, 'El de Ana'); assert.equal((await go('mio', 'leo')).j.mio, null); assert.ok(!JSON.stringify((await go('equipo', 'edu')).j).includes('El de Ana'));
   await go('mio', 'ana', 'DELETE'); assert.equal((await go('mio', 'ana')).j.mio, null);
@@ -149,7 +149,7 @@ test('fechas propias: solo de 2027, con sitio antes que lo demás y sin quitar l
   const { fechas } = leerMio({ ...b, fechas: [{ dia: '2027-01-08', fin: '2027-01-08', texto: 'Cumple' }] }).mio; assert.deepEqual(fechas, [{ dia: '2027-01-08', texto: 'Cumple' }]);
   const nz = { id: 'NZ', name: 'Packraft Meetup', country: 'NZ', start: '2027-01-08', end: '2027-01-09', status: 'confirmed', type: 'encuentro', discipline: 'packraft' };
   assert.deepEqual(mes(2027, 1, [nz, nz, ...comoEventos(fechas)].slice(1), {}).semanas[1].barras.map((x) => x.e.id), ['mio-0', 'NZ']);
-  assert.deepEqual(faltas(pagina(1, { pie: '', permiso: false }), [250]), []); assert.equal(faltas(pagina(1), [100]).length, 1);
+  assert.deepEqual(faltas(pagina(1, { pie: '' }), [250]), []); assert.equal(faltas(pagina(1), [100]).length, 1);
 });
 
 test('el aviso llega solo a la campana de los socios, una vez y cuando hay algo que ver', async () => {
