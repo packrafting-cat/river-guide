@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
-import { TIMES, askPref, askTick, ensureAsk, setAskPref, without } from '../functions/_lib/fotos-pedir.js';
+import { TIMES, askPref, askTick, askVisit, ensureAsk, setAskPref, without } from '../functions/_lib/fotos-pedir.js';
 import { ensureNews, setMailPref } from '../functions/_lib/companeros-avisos.js';
 import { ensureLinks } from '../functions/_lib/links.js';
 import { ensureAuth } from '../functions/_lib/auth.js';
@@ -46,6 +46,10 @@ test('una vez los lunes, por campana, push y email, y tres veces como mucho', as
   assert.match(w.mails[0].TextPart, /Ter, 13 de diciembre de 2026\n {2}https:\/\/\S+salida=2026-12-13-ter&fotos=1/); assert.deepEqual(w.to(), ['angel@example.org', 'eva@example.org']);
   for (let n = 1; n < TIMES + 2; n++) await w.tick(MON(n));
   assert.equal(w.bell('angel').length, TIMES);
+});
+test('las visitas del lunes también lo lanzan, sin repetir', async (t) => {
+  const w = await world(t); for (const h of [11, 11, 12, 13]) await askVisit(w.db, w.env, SITE, MON(0, h));
+  assert.deepEqual([w.bell('angel').length, w.bell('eva').length], [1, 1]);
 });
 test('deja de preguntar en cuanto hay fotos o un álbum enviado', async (t) => {
   const w = await world(t), foto = (id, quien, ctx) => w.sql.prepare("INSERT INTO fotos VALUES (?, ?, ?, 'rev')").run(id, quien, ctx);

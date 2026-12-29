@@ -3,7 +3,8 @@
  * (_lib/links.js). A la campana, por push si tiene encendido lo de sus descensos («companeros») y por email si no lo ha quitado.
  *
  * Un solo aviso por persona y semana, con los descensos más recientes primero. Cada descenso se pregunta como mucho TIMES veces y deja de
- * preguntarse en cuanto alguien pone un álbum o sube una foto, aunque esté por revisar. Lo llama mensajes-programados.yml (functions/api/mensajes/).
+ * preguntarse en cuanto alguien pone un álbum o sube una foto, aunque esté por revisar. Lo llaman las visitas y mensajes-programados.yml
+ * (functions/api/mensajes/): GitHub se salta muchas horas y solo con él algún lunes se quedaría sin avisos.
  */
 import { accountId } from './accounts.js';
 import { kindsOf, record } from './avisos.js';
@@ -101,4 +102,11 @@ export async function askTick(db, env, origin, now = new Date()) {
     }
     return true;
   } catch (e) { console.error('pedir fotos:', e?.message); return false; }
+}
+const looked = new WeakMap();
+/** Con las visitas del lunes, como mucho una vez cada cinco minutos por servidor. */
+export async function askVisit(db, env, origin, now = new Date()) {
+  if (now - (looked.get(db) || 0) < 3e5) return;
+  looked.set(db, +now);
+  await askTick(db, env, origin, now);
 }
