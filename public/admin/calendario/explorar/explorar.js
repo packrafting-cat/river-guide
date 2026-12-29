@@ -5,7 +5,7 @@ import { TIPOS, esClave, largo, numeroOpcion, tipoDe } from '/js/calendario-foto
 import { montarVersiones } from '../versiones.js';
 import { montarOpciones } from '../opciones.js';
 import { FULL, googleDay, photosOn } from '/admin/companeros/fotos/albumes.js?v=4';
-import { view } from '/admin/companeros/fotos/visor.js?v=2';
+import { view } from '/admin/companeros/fotos/visor.js?v=3';
 import { MESES } from '../modelo.js';
 import { ANYOS, esAlbum, vacia, visibles } from '../paginas.js';
 import { FILTROS, REPARTOS, agrupar, anyos, anyosDe, cabe, deGaleria, delMes, diaDe, filas, misma, pasa, poner, uso } from './explorar-modelo.js?v=3';
@@ -41,7 +41,7 @@ async function leer(x) {
 }
 const de = (f) => cands.find((c) => c.tipo === tipo && misma(c, f)), activa = (f) => { const c = de(f); return !!c && c.estado !== 'no'; };
 const enMesa = (f) => mesa.fotos.some((x) => x && misma(x, f));
-const nota = (f) => [de(f)?.antes && `ya en ${de(f).antes}`, !f.uso.forma ? f.uso.motivo : f.uso.justa ? 'justa' : f.uso.corta && 'recorte'].filter(Boolean).join(' · ');
+const nota = (f) => [esFoton(f) && '⚡', de(f)?.antes && `ya en ${de(f).antes}`, !f.uso.forma ? f.uso.motivo : f.uso.justa ? 'justa' : f.uso.corta && 'recorte'].filter(Boolean).join(' · ');
 const foto = (f, k, l, mas = '') => `<div class="ft${enMesa(f) ? ' on' : ''}${f.uso.forma ? '' : ' no'}" data-k="${k}" style="--r:${Math.min(3, f.w / f.h || 1).toFixed(3)}"><button type="button" data-ver aria-label="Ver en grande la foto ${k + 1}"><img loading="lazy" src="${esc(f.src)}=h320" alt="" referrerpolicy="no-referrer"></button><button type="button" class="est" data-est aria-pressed="${activa(f)}" aria-label="Candidata para ${nombre(mes)}">${activa(f) ? '★' : '☆'}</button>${nota(f) ? `<i>${esc(nota(f))}</i>` : ''}${mas}</div>`;
 
 // --------------------------------------------------------------- descensos
@@ -65,34 +65,39 @@ function cuerpo(x) {
     ${x.partes.some((a) => a.error) ? '<p class="mal">Hay un álbum que no se ha podido abrir.</p>' : ''}${x.partes.some((a) => a.near) ? '<p class="nota">Son fotos del día de antes o de después: puede que la fecha de la hoja baile.</p>' : ''}${x.partes.some((a) => a.corto) ? `<p class="nota">Google solo da las ${FULL} primeras fotos del álbum. Para ver el resto, ábrelo.</p>` : ''}`;
 }
 // La galería de favoritas del equipo: un álbum fijo, filtrado por el mes que se prepara y por año. Se maneja como un descenso más, con data-i="top".
-const top = { top: true, u: '', titulo: '', todas: [], fotos: null, partes: [], albums: [], anyo: '', libre: false, cambiar: false, error: '' };
+const top = { top: true, u: '', titulo: '', todas: [], fotos: null, partes: [], albums: [], delAlbum: [], fotones: [], soloFotones: false, anyo: '', libre: false, cambiar: false, error: '' };
 const deCaja = (el) => { const i = el.closest('.dia').dataset.i; return i === 'top' ? top : dias[i]; };
 const mesTop = () => (top.libre ? 0 : mes);
 const cuando = () => [mesTop() ? nombre(mesTop()) : 'Todo el año', top.anyo || 'todos los años'].join(' · ');
-function filtrarTop() { top.fotos = deGaleria(top.todas, top.anyo, mesTop()).map((f) => ({ ...f, uso: uso(f, mes) })); }
+/** El álbum y los fotones, juntos y sin repetir. */
+function juntarTop() { const f = top.fotones; top.todas = top.soloFotones ? f : [...f, ...top.delAlbum.filter((a) => !f.some((x) => misma(a, x)))]; if (top.anyo && !anyosDe(top.todas).includes(top.anyo) && !top.soloFotones) top.anyo = ''; }
+const esFoton = (f) => top.fotones.some((x) => misma(x, f));
+function filtrarTop() { juntarTop(); top.fotos = deGaleria(top.todas, top.anyo, mesTop()).map((f) => ({ ...f, uso: uso(f, mes) })); }
 function cuerpoTop() {
   const form = `<form class="traer" novalidate><input type="url" name="u" aria-label="Enlace del álbum" placeholder="https://photos.app.goo.gl/…"><button>Guardar álbum</button><p class="nota" role="status">Un álbum compartido de Google Fotos con tus mejores fotos. Vale para todo el equipo.</p></form>`;
-  if (!top.u) return form;
-  if (top.error) return `<p class="mal">No se ha podido abrir el álbum: ${esc(top.error)}.</p><div class="op"><button type="button" data-otra-vez>Probar otra vez</button><button type="button" data-cambiar>Cambiar álbum</button></div>${top.cambiar ? form : ''}`;
-  if (!top.todas.length) return '<p>Cargando fotos…</p>';
+  const hay = top.fotones.length > 0;
+  if (!top.u && !hay) return form;
+  if (top.error && !hay) return `<p class="mal">No se ha podido abrir el álbum: ${esc(top.error)}.</p><div class="op"><button type="button" data-otra-vez>Probar otra vez</button><button type="button" data-cambiar>Cambiar álbum</button></div>${top.cambiar ? form : ''}`;
+  if (!top.todas.length && !top.soloFotones) return '<p>Cargando fotos…</p>';
   const m = mesTop(), n = (a) => deGaleria(top.todas, a, m).length, l = lista(top), otros = top.anyo ? n('') : 0;
   const vacio = top.fotos.length ? (conRecorte(top) ? `Aquí solo hay ${plural(conRecorte(top), 'foto', 'fotos')} que se recortan bastante. <button type="button" data-recorte>Verlas</button>` : 'Ninguna pasa el filtro. Prueba con «Todas».') : `Ninguna de ${m ? nombre(m).toLowerCase() : 'este año'}${m && top.anyo ? ` de ${top.anyo}` : ''}. ${otros ? `<button type="button" data-anyos>Ver ${otros} de otros años</button>` : m ? '<button type="button" data-libre>Ver las de cualquier mes</button>' : ''}`;
-  return `<div class="op"><label>Año <select data-anyo-top><option value="">Todos (${n('')})</option>${anyosDe(top.todas).map((y) => `<option value="${y}"${y === top.anyo ? ' selected' : ''}>${y} (${n(y)})</option>`).join('')}</select></label>${mes ? `<button type="button" data-libre aria-pressed="${top.libre}">De cualquier mes</button>` : ''}<a class="b" href="${esc(top.u)}" target="_blank" rel="noopener">Álbum ↗</a><button type="button" data-cambiar aria-pressed="${top.cambiar}">Cambiar álbum</button></div>${top.cambiar ? form : ''}
+  return `<div class="op"><label>Año <select data-anyo-top><option value="">Todos (${n('')})</option>${[...new Set([...anyosDe(top.todas), top.anyo].filter(Boolean))].sort().reverse().map((y) => `<option value="${y}"${y === top.anyo ? ' selected' : ''}>${y} (${n(y)})</option>`).join('')}</select></label>${mes ? `<button type="button" data-libre aria-pressed="${top.libre}">De cualquier mes</button>` : ''}${hay ? `<button type="button" data-fotones aria-pressed="${top.soloFotones}">⚡ Solo fotones</button>` : ''}${top.u ? `<a class="b" href="${esc(top.u)}" target="_blank" rel="noopener">Álbum ↗</a>` : ''}<button type="button" data-cambiar aria-pressed="${top.cambiar}">${top.u ? 'Cambiar álbum' : 'Añadir un álbum'}</button></div>${top.error ? `<p class="mal">No se ha podido abrir el álbum: ${esc(top.error)}.</p>` : ''}${top.cambiar ? form : ''}
     ${l.length ? `<div class="muro">${muro(top)}</div>` : `<p>${vacio}</p>`}${top.corto ? `<p class="nota">Google solo da las ${FULL} primeras fotos del álbum.</p>` : ''}`;
 }
 function pintarTop(si) {
   filtrarTop(); const abierto = si ?? !$('#top .dia-b')?.hidden;
-  $('#top').innerHTML = `<section class="dia" data-i="top"><button type="button" class="dia-h" aria-expanded="${abierto}"><span><b>${esc(top.titulo || 'Vuestras mejores fotos')}</b><small>${top.u ? esc(cuando()) : 'Un álbum con las favoritas, para tenerlas aquí a mano'}</small></span><span>${top.todas.length ? `${agrupar(lista(top)).length} de ${top.fotos.length}` : ''}</span></button><div class="dia-b"${abierto ? '' : ' hidden'}>${cuerpoTop()}</div></section>`;
+  $('#top').innerHTML = `<section class="dia" data-i="top"><button type="button" class="dia-h" aria-expanded="${abierto}"><span><b>${esc(top.titulo || 'Vuestras mejores fotos')}</b><small>${top.u || top.fotones.length ? esc(cuando()) : 'Un álbum con las favoritas, para tenerlas aquí a mano'}</small></span><span>${top.todas.length ? `${agrupar(lista(top)).length} de ${top.fotos.length}` : ''}</span></button><div class="dia-b"${abierto ? '' : ' hidden'}>${cuerpoTop()}</div></section>`;
 }
 async function cargarTop(u) {
-  Object.assign(top, { u, albums: u ? [u] : [], todas: [], error: '', cambiar: false }); pintarTop(!!u); if (!u) return;
+  Object.assign(top, { u, albums: u ? [u] : [], delAlbum: [], error: '', cambiar: false }); pintarTop(!!u || top.fotones.length > 0); if (!u) return;
   const a = await album(u); if (top.u !== u) return;
-  Object.assign(top, { todas: a.fotos, titulo: a.titulo || '', corto: a.corto, error: a.error || (a.fotos.length ? '' : 'no se ven fotos') });
+  Object.assign(top, { delAlbum: a.fotos, titulo: a.titulo || '', corto: a.corto, error: a.error || (a.fotos.length ? '' : 'no se ven fotos') });
+  juntarTop();
   // De entrada, el año que acaba: es del que salen las fotos del calendario.
   top.anyo = anyosDe(top.todas).includes(String(ANYO - 1)) ? String(ANYO - 1) : ''; pintarTop(); resumen();
 }
 /** De qué descenso es, si ese día hubo alguno. */
-const origen = (f) => { const d = diaDe(f), l = d ? [...new Set(rows.filter((r) => r.d === d).map((r) => r.r))] : []; return [d && new Date(f.t).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }), l.join(' + ')].filter(Boolean).join(' · '); };
+const origen = (f) => { const d = diaDe(f), l = d ? [...new Set(rows.filter((r) => r.d === d).map((r) => r.r))] : []; return [f.donde, d && new Date(f.t).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }), !f.donde && l.join(' + ')].filter(Boolean).join(' · '); };
 const caja = (x) => $(`.dia[data-i="${dias.indexOf(x)}"]`);
 function repintar(x) {
   if (x === top) { pintarTop(); return; }
@@ -213,7 +218,7 @@ $('#recorte').onclick = () => verRecorte(!recorte);
 $('#filtro').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; filtro = b.dataset.f; pintarTipos(); pintarTop(); dias.forEach(repintar); resumen(); };
 $('#anyo').onchange = (e) => { anyo = e.target.value; pintarDias(); };
 function enGrande(l, at) {
-  view({ list: l, at, src: (f) => `${f.src}=w1600`, thumb: (f) => `${f.src}=h320`, marked: activa, mark: (f) => estrella(f), use: probar, useText: (f) => (enMesa(f) ? 'Quitar de la prueba' : 'Probar en la lámina'), note: (f) => [origen(f), `${f.w} × ${f.h}`, f.uso.forma ? `${f.uso.ppp} ppp en «${REPARTOS[f.uso.forma][1]}»` : `no sirve: ${f.uso.motivo}`, nota(f)].filter((x, i, a) => x && a.indexOf(x) === i).join(' · ') });
+  view({ list: l, at, donde: (f) => f.donde || origen(f).split(' · ').slice(1).join(' · '), src: (f) => `${f.src}=w1600`, thumb: (f) => `${f.src}=h320`, marked: activa, mark: (f) => estrella(f), use: probar, useText: (f) => (enMesa(f) ? 'Quitar de la prueba' : 'Probar en la lámina'), note: (f) => [origen(f), `${f.w} × ${f.h}`, f.uso.forma ? `${f.uso.ppp} ppp en «${REPARTOS[f.uso.forma][1]}»` : `no sirve: ${f.uso.motivo}`, nota(f).replace(/^⚡(?: · )?/, '')].filter((x, i, a) => x && a.indexOf(x) === i).join(' · ') });
 }
 $('#cand').onclick = (e) => { const c = e.target.closest('.ft'); if (!c) return; const l = delMesC(), k = Number(c.dataset.k); if (e.target.closest('[data-est]')) estrella(l[k]); else enGrande(l, k); };
 $('#top').onclick = $('#dias').onclick = async (e) => {
@@ -223,6 +228,7 @@ $('#top').onclick = $('#dias').onclick = async (e) => {
   if (b.hasAttribute('data-recorte')) { verRecorte(true); return; }
   if (b.dataset.g) { const s = x.abiertos ||= new Set(); if (!s.delete(b.dataset.g)) s.add(b.dataset.g); repintar(x); return; }
   if (b.hasAttribute('data-libre')) { top.libre = !top.libre; pintarTop(); resumen(); $('#top [data-libre]')?.focus(); return; }
+  if (b.hasAttribute('data-fotones')) { top.soloFotones = !top.soloFotones; pintarTop(); resumen(); $('#top [data-fotones]')?.focus(); return; }
   if (b.hasAttribute('data-anyos')) { top.anyo = ''; pintarTop(); resumen(); $('#top select').focus(); return; }
   if (b.hasAttribute('data-cambiar')) { top.cambiar = !top.cambiar; pintarTop(); $(top.cambiar ? '#top input' : '#top [data-cambiar]').focus(); return; }
   if (b.hasAttribute('data-otra-vez')) { cargarTop(top.u); return; }
@@ -252,7 +258,8 @@ $('#dias').onsubmit = async (e) => {
 gate('calendario', async () => {
   const json = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(`no se ha podido leer ${u}`); return r.json(); };
   const priv = can('companeros') ? pedir('/api/companions/data').catch(() => null) : null;
-  const [publico, gente, p, eq, , , gal] = await Promise.all([json('/data/calendar.json'), json('/data/companeros.json'), priv, pedir('/api/calfotos/equipo'), versiones.leer(), opciones.leer(), pedir('/api/calfotos/galeria').catch(() => ({ u: '' }))]);
+  const [publico, gente, p, eq, , , gal, fot] = await Promise.all([json('/data/calendar.json'), json('/data/companeros.json'), priv, pedir('/api/calfotos/equipo'), versiones.leer(), opciones.leer(), pedir('/api/calfotos/galeria').catch(() => ({ u: '' })), pedir('/api/calfotos/foton').catch(() => ({ fotos: [] }))]);
+  top.fotones = fot.fotos;
   if (!versiones.existe(clave)) clave = tipo;
   await cargarLaminas(clave);
   rows = filas(publico, p?.rows, new Map([...gente, ...(p?.companions || [])].map((c) => [c.id, c.name]))); cands = eq.fotos;
@@ -262,3 +269,6 @@ gate('calendario', async () => {
   $('#meses').innerHTML = Array.from({ length: 13 }, (_, m) => `<button type="button" data-m="${m}">${m ? nombre(m).slice(0, 3) : 'Portada'}<b></b></button>`).join('');
   $('main').hidden = false; pintarTipos(); versiones.pintar(); opciones.pintar(); pintarMesa(); cargarTop(gal.u); await pintarDias();
 });
+// Un fotón marcado aquí mismo, en grande: se vuelve a leer la lista al cerrar el visor, para no mover las fotos mientras se mira.
+let cambiados = false; addEventListener('rg:foton', () => { cambiados = true; });
+document.querySelector('.vis').addEventListener('close', async () => { if (!cambiados) return; cambiados = false; try { top.fotones = (await pedir('/api/calfotos/foton')).fotos; pintarTop(); dias.forEach(repintar); resumen(); } catch (e) { di(e.message); } });
