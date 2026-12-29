@@ -108,7 +108,7 @@ const TOPICS = [
   ['general', 'Tramos nuevos en la guía'], ['importante', 'Importante: peligros y avisos urgentes'], ['novedad', 'Novedades'], ['funcion', 'Funciones nuevas de la web'], ['evento', 'Eventos'],
   ['tramos', 'Tramos que sigo: cambios y caudal'], ['aportaciones', 'Mis aportaciones: cuando las revisemos'],
   ['compras', 'Compras conjuntas: las mías y las que organizo'],
-  ['companeros', 'Cuando me apuntan en un descenso'],
+  ['companeros', 'Mis descensos: cuando me apuntan y si faltan fotos'],
   ['quedadas', 'Quedadas: las nuevas y las mías'],
 ];
 const START = ['general', 'importante', 'tramos', 'aportaciones', 'compras', 'companeros', 'quedadas'];
