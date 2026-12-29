@@ -58,6 +58,8 @@ test('capa del mapa: solo los elegidos, sin los que ya tienen ficha nuestra, y r
   const { rangeText, popupHtml } = await import('../public/js/wwguide-layer.js');
   const a = candidate(node({ difficultyXtra: 'V, X' }), []), b = candidate(node({ id: '22222222-2222-3333-4444-555555555555' }), [ours({ uuid: '22222222-2222-3333-4444-555555555555' })]);
   assert.deepEqual(layer([a, b], []).length, 0);
+  const same = candidate(node({ id: '33333333-2222-3333-4444-555555555555' }), [ours()]), bad = { ...a, uuid: 'x', light: 'rojo' }, demo = { ...a, uuid: 'y', rg: 'Test region' }, all = [a, b, same, bad, demo];
+  assert.deepEqual(layer(all, all.map((x) => x.uuid)).map((x) => x.ww), [a.uuid], 'al elegirlos todos, sin repetidos, erróneos ni pruebas');
   assert.deepEqual(layer([a, b], [a.uuid, b.uuid]).map((x) => x.ww), [a.uuid]);
   assert.equal(rangeText({ u: 'm', min: 0.8, opt: 1.4, max: null }), 'mín. 0,8 · ideal 1,4 m');
   assert.equal(rangeText({ u: '', min: 1.8 }), '');
