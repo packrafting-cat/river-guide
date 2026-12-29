@@ -1,5 +1,6 @@
 // Podios del año: medallas por lo que ha hecho cada persona. Sin DOM. No dan gotas y no hay clasificación por dificultad,
 // caudal ni velocidad. Solo perfiles públicos; quien administra la guía no compite (competitors).
+import { forCrew } from './cifras.js';
 import { competitors, descents, distance, riverKey } from './dashboard-model.js';
 import { countryList, isInnerCountry, mainCountry } from './places.js';
 
@@ -22,7 +23,7 @@ export function medals(scores) {
 }
 export function podiums(events, expeditions, profiles, year) {
   const rows = new Map();
-  for (const e of events) if (!e.v && String(e.d || '').startsWith(`${year}`)) for (const p of competitors(e, profiles)) { if (!rows.has(p)) rows.set(p, []); rows.get(p).push(e); }
+  for (const e of forCrew(events)) if (!e.v && String(e.d || '').startsWith(`${year}`)) for (const p of competitors(e, profiles)) { if (!rows.has(p)) rows.set(p, []); rows.get(p).push(e); }
   const out = PODIUMS.map(({ id, of }) => ({ id, list: medals([...rows].map(([p, r]) => [p, of(r)])) }));
   const owners = new Set(profiles.filter((p) => p.owner).map((p) => p.id)), known = new Set(profiles.map((p) => p.id)), n = new Map();
   for (const x of expeditions) if (x.status === 'hecha' && String(x.start || '').startsWith(`${year}`)) for (const p of new Set(x.companions || [])) if (known.has(p) && !owners.has(p)) n.set(p, (n.get(p) || 0) + 1);

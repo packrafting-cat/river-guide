@@ -98,3 +98,11 @@ test('cada país tiene su bandera y el servicio de fotos no abre otras webs', as
   for (const c of Object.values(FLAGS)) assert.ok(existsSync(new URL(`../public/img/banderas/${c}.png`, import.meta.url)), c);
   assert.equal((await traerFoto('https://otra.com/a.jpg', 1440)).status, 400);
 });
+
+test('«Remado por compañeros»: cuenta para quien iba, no para quien lleva el registro, y en un río frontera los dos países', () => {
+  const mino = row('2026-04-10', 'Miño', 0, { c: 'España-Portugal', cs: ['España-Portugal', 'España', 'Portugal'], rg: 'Galicia', k: 2.2, n: 0, v: 1, cp: 1, p: ['leo', 'mar'] });
+  const l = rowsOf([mino], people[1]); assert.equal(l.length, 1); assert.deepEqual(rowsOf([mino], people[0]), []);
+  const w = wrapped([mino], people[1], people, trips, '2026');
+  assert.deepEqual([w.n, w.km], [1, 2.2]); assert.deepEqual(w.places.map((p) => p.name).sort(), ['España', 'Portugal']); assert.deepEqual(w.crew.map((c) => c.id), ['mar']);
+  assert.deepEqual(rowsOf([{ ...mino, cp: 0 }], people[1]), [], 'sin la marca sigue siendo una visita');
+});

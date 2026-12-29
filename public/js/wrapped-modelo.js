@@ -1,6 +1,6 @@
 // Wrapped: el resumen del año de cada compañero (/wrapped/). Solo cuentas, sin DOM: lo prueba scripts/wrapped.test.mjs.
 // Los datos no se editan aquí: salen de /data/calendar.json, igual que en /estadisticas/. Si algo falla, se corrige el descenso.
-import { nOf, kmOf, isDay, countriesOf } from './cifras.js';
+import { nOf, kmOf, isDay, countriesOf, forCrew } from './cifras.js';
 import { isInnerCountry, countryList } from './places.js';
 import { podiums } from './podios-model.js';
 
@@ -31,7 +31,7 @@ export function placesOf(e) {
 const nearest = (e) => { const cs = placesOf(e), inner = cs.filter(isInnerCountry); return inner.length ? inner : cs; };
 
 /** Filas en las que ha remado. Quien lleva el registro va en todas las suyas, menos en las que aporta la comunidad. */
-export const rowsOf = (cal, c) => cal.filter((e) => !e.v && ((c.owner && !e.cm) || (e.p || []).includes(c.id)));
+export const rowsOf = (cal, c) => forCrew(cal).filter((e) => !e.v && ((c.owner && !e.cm) || (e.p || []).includes(c.id)));
 export const yearsOf = (rows) => [...new Set(rows.map((e) => e.d.slice(0, 4)))].sort().reverse();
 /** Año que se propone: el que acaba (desde octubre) o el que acaba de acabar; si no remó, el último con descensos. */
 export function defaultYear(years, now = new Date()) {

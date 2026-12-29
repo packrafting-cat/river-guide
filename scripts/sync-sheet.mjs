@@ -891,7 +891,7 @@ function companionRow(get, s, row) {
     text, list, ids: found.map((c) => c.id), pub, unknown, review: !list && needsReview(text),
     albums: [url(get('photosUrl')), url(get('photos2Url'))].filter(Boolean),
     // Igual que el calendario: «#» = descensos de la fila y «Km1» = km remados; sin ninguno, visita (no suma).
-    ...(() => { const n = Math.max(0, Math.round(num(get('#')) || 0)), kp = Math.max(0, num(get('Km1')) || 0); return n || kp ? { n: n || 1, kp } : { v: 1 }; })(),
+    ...(() => { const n = Math.max(0, Math.round(num(get('#')) || 0)), kp = Math.max(0, num(get('Km1')) || 0); return n || kp ? { n: n || 1, kp } : { v: 1, ...(YES.test(clean(get('Remado por compañeros')) || '') ? { cp: 1 } : {}) }; })(),
   });
   if (s && !blank) {
     s.companions = pub;
@@ -1106,7 +1106,7 @@ async function loadExtras(token) {
 /** Referencias a libros en la fila: «Al sur del Pirineo (2013), recorrido 94, p. 203» → { id, title, note: 'recorrido 94, p. 203' }. */
 function bookRefs(get, river, country) {
   const out = [];
-  const rk = nameKey(river || ''), ck = nameKey(country || '');
+  const rk = nameKey(river || ''), cks = countriesOf({ country }).map(nameKey); // un río frontera, los dos países
   for (const b of BOOKS) {
     if (!b.publish) continue;
     // 1) Cita en su columna de «Rutas» (con recorrido y página).
@@ -1118,7 +1118,7 @@ function bookRefs(get, river, country) {
       continue;
     }
     // 2) El libro trata el río (pestaña «Libros», columna «Ríos que trata»), aunque la fila no lo cite.
-    if (rk && b.rivers?.includes(rk) && (!b.countries?.length || b.countries.includes(ck))) out.push({ id: b.id, title: b.title, river: true, note: 'trata este río' });
+    if (rk && b.rivers?.includes(rk) && (!b.countries?.length || b.countries.some((c) => cks.includes(c)))) out.push({ id: b.id, title: b.title, river: true, note: 'trata este río' });
   }
   return out.length ? out : undefined;
 }
@@ -1248,7 +1248,7 @@ async function writeCompanions(sections) {
   };
   const stats = (id) => {
     if (owner && id === owner.id) return ownerStats();
-    const mine = [...rows, ...CMSUM.rows].filter((x) => x.ids.includes(id) && !x.v); // las visitas no cuentan como descensos
+    const mine = [...rows, ...CMSUM.rows].filter((x) => x.ids.includes(id) && (!x.v || x.cp)); // las visitas no cuentan como descensos, salvo si los compañeros sí remaron (cp)
     const dated = mine.filter((x) => x.d).map((x) => x.d).sort();
     const secs = [...new Set(mine.map((x) => x.id).filter(Boolean))].map((x) => byId.get(x)).filter(Boolean);
     return {
@@ -1763,7 +1763,7 @@ function calendarRow(get, s, row) {
     // Fila con fecha pero sin descensos ni km = visita (información de primera mano, no suma).
     ...(() => {
       const n = Math.max(0, Math.round(num(get('#')) || 0)), kp = Math.max(0, num(get('Km1')) || 0);
-      return n || kp ? { n, kp: Math.round(kp * 100) / 100 } : { n: 0, kp: 0, v: 1 };
+      return n || kp ? { n, kp: Math.round(kp * 100) / 100 } : { n: 0, kp: 0, v: 1, ...(ROWCOMP.get(row)?.cp ? { cp: 1 } : {}) };
     })(),
     g: s ? s.grade : null, g1: s ? s.gmax : null,
     ...(s?.flatwater ? { at: 1 } : {}),

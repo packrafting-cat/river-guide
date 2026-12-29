@@ -3,6 +3,11 @@
 const norm = (s) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 export const nOf = (e) => (e.v ? 0 : e.n ?? 1); // descensos de la fila; una visita no suma
 export const kmOf = (e) => (e.v ? 0 : e.kp ?? e.k ?? 0);
+/**
+ * El calendario para contar lo de cada persona. En una fila marcada «Remado por compañeros» (cp), quien lleva el registro no remó
+ * (para él es una visita), pero quienes iban sí: cuenta un descenso y los km del tramo, como uno de la comunidad en el que él no iba.
+ */
+export const forCrew = (cal) => cal.map((e) => (e.v && e.cp ? { ...e, v: 0, n: 1, kp: e.k ?? 0, cm: 1 } : e));
 export const isDay = (d) => d.length === 10;
 export const countriesOf = (e) => e.cs || String(e.c || '').split(/\s*,\s*/).filter(Boolean);
 const fmt = (k, d = 0) => (Math.round(k * 10 ** d) / 10 ** d).toLocaleString('es-ES', { maximumFractionDigits: d });
