@@ -101,24 +101,17 @@
   "companions": [],
   "countries": null,
   "track": {
-    "km": 27.24,
-    "matched": true,
-    "source": "gpx"
+    "km": 10.25,
+    "matched": true
   },
   "page": "/rios/voxnan/t4-hylstrommen-a-vinstrommen-10-3/",
   "engagement": null,
   "split": null,
-  "profile": {
-    "km": 27.2,
-    "drop": 27,
-    "grad": 1,
-    "top": 3.3,
-    "src": "gpx"
-  },
+  "profile": null,
   "durationEst": {
     "min": 2,
-    "max": 3,
-    "text": "2–3 h",
-    "basis": "pendiente media de 1,8 m/km y dificultad"
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
   }
 }

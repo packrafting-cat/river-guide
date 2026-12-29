@@ -122,24 +122,17 @@
   ],
   "countries": null,
   "track": {
-    "km": 29.16,
-    "matched": true,
-    "source": "gpx"
+    "km": 29.11,
+    "matched": true
   },
   "page": "/rios/cabriel/aldea-de-los-carceles-al-parking-del-tete/",
   "engagement": null,
   "split": null,
-  "profile": {
-    "km": 29.1,
-    "drop": 58,
-    "grad": 2,
-    "top": 5.6,
-    "src": "gpx"
-  },
+  "profile": null,
   "durationEst": {
-    "min": 6,
-    "max": 8.5,
-    "text": "6–8,5 h",
-    "basis": "pendiente media de 2 m/km y dificultad"
+    "min": 5,
+    "max": 7.5,
+    "text": "5–7,5 h",
+    "basis": "distancia y dificultad"
   }
 }

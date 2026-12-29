@@ -110,25 +110,15 @@
   ],
   "repeats": 2,
   "countries": null,
-  "track": {
-    "km": 14.72,
-    "matched": true,
-    "source": "gpx"
-  },
+  "track": null,
   "page": "/rios/kitkajoki/t4-kaila-harjakoski-rapids-to-base-camp-oulanka-beach/",
   "engagement": null,
   "split": null,
-  "profile": {
-    "km": 14.7,
-    "drop": 16,
-    "grad": 1.1,
-    "top": 4.5,
-    "src": "gpx"
-  },
+  "profile": null,
   "durationEst": {
-    "min": 3,
-    "max": 4.5,
-    "text": "3–4,5 h",
-    "basis": "pendiente media de 1,1 m/km y dificultad"
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
   }
 }

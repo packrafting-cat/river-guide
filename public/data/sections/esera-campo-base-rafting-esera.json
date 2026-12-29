@@ -181,9 +181,8 @@
   ],
   "countries": null,
   "track": {
-    "km": 16.37,
-    "matched": true,
-    "source": "gpx"
+    "km": 16.2,
+    "matched": true
   },
   "page": "/rios/esera/campo-base-rafting-esera/",
   "engagement": {
@@ -191,17 +190,11 @@
     "src": "Eaux-Vives"
   },
   "split": null,
-  "profile": {
-    "km": 16.3,
-    "drop": 118,
-    "grad": 7.2,
-    "top": 10.3,
-    "src": "gpx"
-  },
+  "profile": null,
   "durationEst": {
     "min": 4,
     "max": 5.5,
     "text": "4–5,5 h",
-    "basis": "pendiente media de 7,2 m/km y dificultad"
+    "basis": "distancia y dificultad"
   }
 }

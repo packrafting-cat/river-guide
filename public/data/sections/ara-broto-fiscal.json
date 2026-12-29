@@ -166,23 +166,16 @@
   "countries": null,
   "track": {
     "km": 14.37,
-    "matched": true,
-    "source": "gpx"
+    "matched": true
   },
   "page": "/rios/ara/broto-fiscal/",
   "engagement": null,
   "split": null,
-  "profile": {
-    "km": 14.4,
-    "drop": 138,
-    "grad": 9.6,
-    "top": 13.3,
-    "src": "gpx"
-  },
+  "profile": null,
   "durationEst": {
-    "min": 3,
-    "max": 4.5,
-    "text": "3–4,5 h",
-    "basis": "pendiente media de 9,6 m/km y dificultad"
+    "min": 3.5,
+    "max": 5,
+    "text": "3,5–5 h",
+    "basis": "distancia y dificultad"
   }
 }

@@ -148,24 +148,17 @@
   "repeats": 2,
   "countries": null,
   "track": {
-    "km": 25.72,
-    "matched": true,
-    "source": "gpx"
+    "km": 25.52,
+    "matched": true
   },
   "page": "/rios/cabriel/salto-presa-despues-embalse-contreras-a-aldea-de-los-carceles/",
   "engagement": null,
   "split": null,
-  "profile": {
-    "km": 25.7,
-    "drop": 96,
-    "grad": 3.7,
-    "top": 17.1,
-    "src": "gpx"
-  },
+  "profile": null,
   "durationEst": {
     "min": 4.5,
     "max": 6.5,
     "text": "4,5–6,5 h",
-    "basis": "pendiente media de 3,7 m/km y dificultad"
+    "basis": "distancia y dificultad"
   }
 }

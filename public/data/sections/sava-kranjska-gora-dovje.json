@@ -14,8 +14,8 @@
     13.813882
   ],
   "end": [
-    46.44284,
-    14.03572
+    46.487131,
+    13.822315
   ],
   "km": 22,
   "duration": null,
@@ -101,29 +101,19 @@
     "curro",
     "miguel-angel-hernandez"
   ],
-  "auto": {
-    "end": "gpx"
-  },
   "countries": null,
   "track": {
-    "km": 21.36,
-    "matched": true,
-    "source": "gpx"
+    "km": 0.77,
+    "matched": true
   },
   "page": "/rios/sava/kranjska-gora-dovje/",
   "engagement": null,
   "split": null,
-  "profile": {
-    "km": 21.3,
-    "drop": 180,
-    "grad": 8.4,
-    "top": 13.7,
-    "src": "gpx"
-  },
+  "profile": null,
   "durationEst": {
-    "min": 3.5,
-    "max": 5,
-    "text": "3,5–5 h",
-    "basis": "pendiente media de 8,4 m/km y dificultad"
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
   }
 }

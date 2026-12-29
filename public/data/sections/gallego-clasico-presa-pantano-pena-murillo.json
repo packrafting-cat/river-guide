@@ -178,9 +178,8 @@
   "repeats": 6,
   "countries": null,
   "track": {
-    "km": 8.27,
-    "matched": true,
-    "source": "gpx"
+    "km": 8.15,
+    "matched": true
   },
   "page": "/rios/gallego/clasico-presa-pantano-pena-murillo/",
   "engagement": {
@@ -188,17 +187,11 @@
     "src": "Eaux-Vives"
   },
   "split": null,
-  "profile": {
-    "km": 8.2,
-    "drop": 54,
-    "grad": 6.6,
-    "top": 11.4,
-    "src": "gpx"
-  },
+  "profile": null,
   "durationEst": {
     "min": 2,
-    "max": 3,
-    "text": "2–3 h",
-    "basis": "pendiente media de 6,6 m/km y dificultad"
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
   }
 }

@@ -185,9 +185,8 @@
   "repeats": 2,
   "countries": null,
   "track": {
-    "km": 1.03,
-    "matched": true,
-    "source": "gpx"
+    "km": 0.13,
+    "matched": true
   },
   "page": "/rios/soca/t3-slalom-section-tronovo1-tronov2/",
   "engagement": {
@@ -196,17 +195,11 @@
   },
   "slalom": true,
   "split": null,
-  "profile": {
-    "km": 1,
-    "drop": 27,
-    "grad": 26.3,
-    "top": 42.9,
-    "src": "gpx"
-  },
+  "profile": null,
   "durationEst": {
     "min": 0.5,
     "max": 1,
     "text": "0,5–1 h",
-    "basis": "pendiente media de 26,3 m/km y dificultad"
+    "basis": "distancia y dificultad"
   }
 }

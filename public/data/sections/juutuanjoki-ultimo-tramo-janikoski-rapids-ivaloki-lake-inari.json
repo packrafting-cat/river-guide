@@ -106,31 +106,17 @@
   "companions": [],
   "countries": null,
   "track": {
-    "km": 19.93,
-    "matched": true,
-    "source": "gpx",
-    "loop": true
+    "km": 7.3,
+    "matched": true
   },
   "page": "/rios/juutuanjoki/ultimo-tramo-janikoski-rapids-ivaloki-lake-inari/",
   "engagement": null,
-  "split": {
-    "river": 6.9,
-    "before": 0,
-    "after": 13,
-    "mode": "bike",
-    "src": "hoja"
-  },
-  "profile": {
-    "km": 9.2,
-    "drop": 23,
-    "grad": 2.5,
-    "top": 5.7,
-    "src": "gpx"
-  },
+  "split": null,
+  "profile": null,
   "durationEst": {
-    "min": 3,
-    "max": 4,
-    "text": "3–4 h",
-    "basis": "pendiente media de 2,5 m/km y dificultad y 13 km en bici"
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "distancia y dificultad"
   }
 }

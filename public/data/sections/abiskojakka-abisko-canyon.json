@@ -7,15 +7,15 @@
   "area": "Abisko Canyon",
   "basin": "Torne",
   "basinChain": "Torne › Torneträsk › Abiskojåkka",
-  "putIn": "Inicio del track GPS",
-  "takeOut": "Final del track GPS",
+  "putIn": "Cañon de Abisko",
+  "takeOut": "Cañon de Abisko",
   "start": [
     68.33629,
     18.75744
   ],
   "end": [
-    68.36817,
-    18.79339
+    68.358155,
+    18.772702
   ],
   "km": 5,
   "duration": null,
@@ -93,51 +93,19 @@
   },
   "companions": [],
   "companionsOthers": 1,
-  "auto": {
-    "end": "gpx"
-  },
-  "points": [
-    {
-      "type": "putin",
-      "name": "Cañon de Abisko",
-      "grade": null,
-      "lat": 68.3574,
-      "lon": 18.7727,
-      "pk": 2.75,
-      "desc": null,
-      "src": "auto"
-    },
-    {
-      "type": "takeout",
-      "name": "Cañon de Abisko",
-      "grade": null,
-      "lat": 68.35815,
-      "lon": 18.7727,
-      "pk": 2.82,
-      "desc": null,
-      "src": "auto"
-    }
-  ],
   "countries": null,
   "track": {
-    "km": 4.41,
-    "matched": true,
-    "source": "gpx"
+    "km": 2.85,
+    "matched": true
   },
   "page": "/rios/abiskojakka/abisko-canyon/",
   "engagement": null,
   "split": null,
-  "profile": {
-    "km": 4.4,
-    "drop": 51,
-    "grad": 11.6,
-    "top": 26.7,
-    "src": "gpx"
-  },
+  "profile": null,
   "durationEst": {
-    "min": 1,
-    "max": 1.5,
-    "text": "1–1,5 h",
-    "basis": "pendiente media de 11,6 m/km y dificultad"
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
   }
 }

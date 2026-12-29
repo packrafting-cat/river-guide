@@ -14,8 +14,8 @@
     13.645188
   ],
   "end": [
-    46.33258,
-    13.57295
+    46.333117,
+    13.592458
   ],
   "km": 14,
   "duration": null,
@@ -226,26 +226,10 @@
   ],
   "companionsOthers": 1,
   "repeats": 2,
-  "auto": {
-    "end": "gpx"
-  },
-  "points": [
-    {
-      "type": "takeout",
-      "name": null,
-      "grade": null,
-      "lat": 46.33312,
-      "lon": 13.59246,
-      "pk": 5.74,
-      "desc": null,
-      "src": "auto"
-    }
-  ],
   "countries": null,
   "track": {
-    "km": 14,
-    "matched": true,
-    "source": "gpx"
+    "km": 5.1,
+    "matched": true
   },
   "page": "/rios/soca/t0-upper-soca-gorge/",
   "engagement": {
@@ -253,17 +237,11 @@
     "src": "Eaux-Vives"
   },
   "split": null,
-  "profile": {
-    "km": 14,
-    "drop": 62,
-    "grad": 4.5,
-    "top": 10.6,
-    "src": "gpx"
-  },
+  "profile": null,
   "durationEst": {
-    "min": 3.5,
-    "max": 4.5,
-    "text": "3,5–4,5 h",
-    "basis": "pendiente media de 4,5 m/km y dificultad"
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
   }
 }

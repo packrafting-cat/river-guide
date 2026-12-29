@@ -10,12 +10,12 @@
   "putIn": "Camping Liza",
   "takeOut": "Parking Sprenica 1",
   "start": [
-    46.33341,
-    13.57395
+    46.330263,
+    13.575327
   ],
   "end": [
-    46.29705,
-    13.49793
+    46.323741,
+    13.552943
   ],
   "km": 12,
   "duration": null,
@@ -206,27 +206,10 @@
     "miguel-angel-hernandez"
   ],
   "repeats": 3,
-  "auto": {
-    "start": "gpx",
-    "end": "gpx"
-  },
-  "points": [
-    {
-      "type": "putin",
-      "name": null,
-      "grade": null,
-      "lat": 46.33026,
-      "lon": 13.57533,
-      "pk": 0.47,
-      "desc": null,
-      "src": "auto"
-    }
-  ],
   "countries": null,
   "track": {
-    "km": 11.46,
-    "matched": true,
-    "source": "gpx"
+    "km": 2.82,
+    "matched": true
   },
   "page": "/rios/soca/t1-camping-liza-koritnica-sprenica-1/",
   "engagement": {
@@ -234,17 +217,11 @@
     "src": "Eaux-Vives"
   },
   "split": null,
-  "profile": {
-    "km": 11.4,
-    "drop": 66,
-    "grad": 5.7,
-    "top": 12.8,
-    "src": "gpx"
-  },
+  "profile": null,
   "durationEst": {
-    "min": 1.5,
-    "max": 2.5,
-    "text": "1,5–2,5 h",
-    "basis": "pendiente media de 5,7 m/km y dificultad"
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
   }
 }

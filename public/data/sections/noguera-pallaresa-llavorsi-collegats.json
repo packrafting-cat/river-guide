@@ -190,9 +190,8 @@
     "Catalunya"
   ],
   "track": {
-    "km": 36.95,
-    "matched": true,
-    "source": "gpx"
+    "km": 37.03,
+    "matched": true
   },
   "page": "/rios/noguera-pallaresa/llavorsi-collegats/",
   "engagement": {
@@ -200,17 +199,11 @@
     "src": "Eaux-Vives"
   },
   "split": null,
-  "profile": {
-    "km": 36.9,
-    "drop": 266,
-    "grad": 7.2,
-    "top": 14.3,
-    "src": "gpx"
-  },
+  "profile": null,
   "durationEst": {
     "min": 8.5,
     "max": 12.5,
     "text": "8,5–12,5 h (varias jornadas)",
-    "basis": "pendiente media de 7,2 m/km y dificultad"
+    "basis": "distancia y dificultad"
   }
 }

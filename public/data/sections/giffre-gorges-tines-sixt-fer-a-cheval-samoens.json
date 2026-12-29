@@ -10,8 +10,8 @@
   "putIn": "Area Caravanas Sixt Fer a Cheval",
   "takeOut": "Parking de Salida",
   "start": [
-    46.05694,
-    6.78114
+    46.054719,
+    6.776114
   ],
   "end": [
     46.076493,
@@ -169,41 +169,19 @@
     "trailCode": "https://thetrailcode.com/rios/giffre/sixt-fer-a-cheval-a-samoens"
   },
   "companions": [],
-  "auto": {
-    "start": "gpx"
-  },
-  "points": [
-    {
-      "type": "putin",
-      "name": null,
-      "grade": null,
-      "lat": 46.05472,
-      "lon": 6.77611,
-      "pk": 0.46,
-      "desc": null,
-      "src": "auto"
-    }
-  ],
   "countries": null,
   "track": {
-    "km": 6.49,
-    "matched": true,
-    "source": "gpx"
+    "km": 6.16,
+    "matched": true
   },
   "page": "/rios/giffre/gorges-tines-sixt-fer-a-cheval-samoens/",
   "engagement": null,
   "split": null,
-  "profile": {
-    "km": 6.5,
-    "drop": 78,
-    "grad": 12,
-    "top": 19.5,
-    "src": "gpx"
-  },
+  "profile": null,
   "durationEst": {
     "min": 1.5,
     "max": 2,
     "text": "1,5–2 h",
-    "basis": "pendiente media de 12 m/km y dificultad"
+    "basis": "distancia y dificultad"
   }
 }

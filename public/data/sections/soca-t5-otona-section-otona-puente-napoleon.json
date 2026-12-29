@@ -8,10 +8,10 @@
   "basin": "Soča (Isonzo)",
   "basinChain": null,
   "putIn": "Otona",
-  "takeOut": "Final del track GPS",
+  "takeOut": "Puente de Napoleon",
   "start": [
-    46.27337,
-    13.57357
+    46.248622,
+    13.586198
   ],
   "end": [
     46.24332,
@@ -208,41 +208,19 @@
     "curro",
     "miguel-angel-hernandez"
   ],
-  "auto": {
-    "start": "gpx"
-  },
-  "points": [
-    {
-      "type": "takeout",
-      "name": "Puente de Napoleon",
-      "grade": null,
-      "lat": 46.24835,
-      "lon": 13.58615,
-      "pk": 3.39,
-      "desc": null,
-      "src": "auto"
-    }
-  ],
   "countries": null,
   "track": {
-    "km": 4.13,
-    "matched": true,
-    "source": "gpx"
+    "km": 0.76,
+    "matched": true
   },
   "page": "/rios/soca/t5-otona-section-otona-puente-napoleon/",
   "engagement": null,
   "split": null,
-  "profile": {
-    "km": 4.1,
-    "drop": 37,
-    "grad": 8.9,
-    "top": 13.4,
-    "src": "gpx"
-  },
+  "profile": null,
   "durationEst": {
-    "min": 1,
-    "max": 1.5,
-    "text": "1–1,5 h",
-    "basis": "pendiente media de 8,9 m/km y dificultad"
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
   }
 }

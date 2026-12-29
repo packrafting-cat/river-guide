@@ -166,31 +166,18 @@
   "repeats": 2,
   "countries": null,
   "track": {
-    "km": 14.63,
+    "km": 6.06,
     "matched": true,
-    "source": "gpx",
     "loop": true
   },
   "page": "/rios/var/gorges-daluis/",
   "engagement": null,
-  "split": {
-    "river": 6.4,
-    "before": 0,
-    "after": 8.2,
-    "mode": "bike",
-    "src": "hoja"
-  },
-  "profile": {
-    "km": 6.5,
-    "drop": 110,
-    "grad": 16.8,
-    "top": 28.3,
-    "src": "gpx"
-  },
+  "split": null,
+  "profile": null,
   "durationEst": {
-    "min": 2,
-    "max": 3,
-    "text": "2–3 h",
-    "basis": "pendiente media de 16,8 m/km y dificultad y 8,2 km en bici"
+    "min": 3.5,
+    "max": 5,
+    "text": "3,5–5 h",
+    "basis": "distancia y dificultad"
   }
 }

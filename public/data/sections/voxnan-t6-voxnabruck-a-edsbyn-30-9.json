@@ -100,24 +100,17 @@
   "companions": [],
   "countries": null,
   "track": {
-    "km": 30.72,
-    "matched": true,
-    "source": "gpx"
+    "km": 30.44,
+    "matched": true
   },
   "page": "/rios/voxnan/t6-voxnabruck-a-edsbyn-30-9/",
   "engagement": null,
   "split": null,
-  "profile": {
-    "km": 30.7,
-    "drop": 29,
-    "grad": 0.9,
-    "top": 2.5,
-    "src": "gpx"
-  },
+  "profile": null,
   "durationEst": {
-    "min": 6.5,
-    "max": 9,
-    "text": "6,5–9 h",
-    "basis": "pendiente media de 0,9 m/km y dificultad"
+    "min": 4.5,
+    "max": 6.5,
+    "text": "4,5–6,5 h",
+    "basis": "distancia y dificultad"
   }
 }

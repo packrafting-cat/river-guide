@@ -10,12 +10,12 @@
   "putIn": "Parking Sprenica 1",
   "takeOut": "Tronovo 1",
   "start": [
-    46.29762,
-    13.49799
+    46.291327,
+    13.4994
   ],
   "end": [
-    46.2842,
-    13.54849
+    46.295772,
+    13.492948
   ],
   "km": 6,
   "duration": null,
@@ -216,30 +216,19 @@
     "miguel-angel-hernandez"
   ],
   "repeats": 2,
-  "auto": {
-    "start": "gpx",
-    "end": "gpx"
-  },
   "countries": null,
   "track": {
-    "km": 5.46,
-    "matched": true,
-    "source": "gpx"
+    "km": 1.79,
+    "matched": true
   },
   "page": "/rios/soca/t2-sprenica-1-tronovo-1/",
   "engagement": null,
   "split": null,
-  "profile": {
-    "km": 5.4,
-    "drop": 30,
-    "grad": 5.6,
-    "top": 9.4,
-    "src": "gpx"
-  },
+  "profile": null,
   "durationEst": {
-    "min": 1.5,
-    "max": 2,
-    "text": "1,5–2 h",
-    "basis": "pendiente media de 5,6 m/km y dificultad"
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
   }
 }

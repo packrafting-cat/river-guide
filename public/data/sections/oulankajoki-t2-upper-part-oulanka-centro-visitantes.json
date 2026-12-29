@@ -14,8 +14,8 @@
     28.991785
   ],
   "end": [
-    66.36925,
-    29.31393
+    66.417396,
+    29.18351
   ],
   "km": 23,
   "duration": null,
@@ -121,41 +121,19 @@
     "nicolas"
   ],
   "repeats": 2,
-  "auto": {
-    "end": "gpx"
-  },
-  "points": [
-    {
-      "type": "takeout",
-      "name": null,
-      "grade": null,
-      "lat": 66.4174,
-      "lon": 29.18351,
-      "pk": 11.94,
-      "desc": null,
-      "src": "auto"
-    }
-  ],
   "countries": null,
   "track": {
-    "km": 22.33,
-    "matched": true,
-    "source": "gpx"
+    "km": 11.75,
+    "matched": true
   },
   "page": "/rios/oulankajoki/t2-upper-part-oulanka-centro-visitantes/",
   "engagement": null,
   "split": null,
-  "profile": {
-    "km": 22.3,
-    "drop": 56,
-    "grad": 2.5,
-    "top": 14.6,
-    "src": "gpx"
-  },
+  "profile": null,
   "durationEst": {
-    "min": 6.5,
-    "max": 9,
-    "text": "6,5–9 h",
-    "basis": "pendiente media de 2,5 m/km y dificultad"
+    "min": 3,
+    "max": 4,
+    "text": "3–4 h",
+    "basis": "distancia y dificultad"
   }
 }

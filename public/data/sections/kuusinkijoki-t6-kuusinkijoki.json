@@ -14,8 +14,8 @@
     29.562426
   ],
   "end": [
-    66.24621,
-    29.70787
+    66.223638,
+    29.68678
   ],
   "km": 16,
   "duration": null,
@@ -78,29 +78,19 @@
     "video": "https://youtu.be/jX3srnzD5rw"
   },
   "companions": [],
-  "auto": {
-    "end": "gpx"
-  },
   "countries": null,
   "track": {
-    "km": 15.71,
-    "matched": true,
-    "source": "gpx"
+    "km": 11.93,
+    "matched": false
   },
   "page": "/rios/kuusinkijoki/t6-kuusinkijoki/",
   "engagement": null,
   "split": null,
-  "profile": {
-    "km": 15.7,
-    "drop": 81,
-    "grad": 5.2,
-    "top": 11,
-    "src": "gpx"
-  },
+  "profile": null,
   "durationEst": {
     "min": 2,
-    "max": 3,
-    "text": "2–3 h",
-    "basis": "pendiente media de 5,2 m/km y dificultad"
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
   }
 }

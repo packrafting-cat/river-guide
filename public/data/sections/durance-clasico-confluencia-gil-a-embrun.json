@@ -210,9 +210,8 @@
   "repeats": 2,
   "countries": null,
   "track": {
-    "km": 38.07,
+    "km": 17.23,
     "matched": true,
-    "source": "gpx",
     "loop": true
   },
   "page": "/rios/durance/clasico-confluencia-gil-a-embrun/",
@@ -220,24 +219,12 @@
     "v": "E1",
     "src": "Eaux-Vives"
   },
-  "split": {
-    "river": 18.1,
-    "before": 19.9,
-    "after": 0,
-    "mode": "train",
-    "src": "hoja"
-  },
-  "profile": {
-    "km": 30.7,
-    "drop": 130,
-    "grad": 4.2,
-    "top": 16.7,
-    "src": "gpx"
-  },
+  "split": null,
+  "profile": null,
   "durationEst": {
-    "min": 4.5,
-    "max": 6,
-    "text": "4,5–6 h",
-    "basis": "pendiente media de 4,2 m/km y dificultad"
+    "min": 9,
+    "max": 13,
+    "text": "9–13 h (varias jornadas)",
+    "basis": "distancia y dificultad"
   }
 }

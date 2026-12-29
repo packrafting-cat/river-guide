@@ -99,32 +99,15 @@
   },
   "companions": [],
   "countries": null,
-  "track": {
-    "km": 239.26,
-    "matched": true,
-    "source": "gpx",
-    "loop": true
-  },
+  "track": null,
   "page": "/rios/oulankajoki/oulanka-integral/",
   "engagement": null,
-  "split": {
-    "river": 59.6,
-    "before": 0,
-    "after": 179.2,
-    "mode": "walk",
-    "src": "hoja"
-  },
-  "profile": {
-    "km": 87.4,
-    "drop": 95,
-    "grad": 1.1,
-    "top": 9.5,
-    "src": "gpx"
-  },
+  "split": null,
+  "profile": null,
   "durationEst": {
-    "min": 55,
-    "max": 77.5,
-    "text": "55–77,5 h (varias jornadas)",
-    "basis": "pendiente media de 1,1 m/km y dificultad y 179,2 km a pie"
+    "min": 56.5,
+    "max": 79.5,
+    "text": "56,5–79,5 h (varias jornadas)",
+    "basis": "distancia y dificultad"
   }
 }

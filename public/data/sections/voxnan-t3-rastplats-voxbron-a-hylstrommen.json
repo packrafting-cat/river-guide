@@ -101,25 +101,15 @@
   },
   "companions": [],
   "countries": null,
-  "track": {
-    "km": 28.35,
-    "matched": true,
-    "source": "gpx"
-  },
+  "track": null,
   "page": "/rios/voxnan/t3-rastplats-voxbron-a-hylstrommen/",
   "engagement": null,
   "split": null,
-  "profile": {
-    "km": 28.3,
-    "drop": 73,
-    "grad": 2.6,
-    "top": 18.2,
-    "src": "gpx"
-  },
+  "profile": null,
   "durationEst": {
-    "min": 6,
-    "max": 8.5,
-    "text": "6–8,5 h",
-    "basis": "pendiente media de 2,6 m/km y dificultad"
+    "min": 5,
+    "max": 7,
+    "text": "5–7 h",
+    "basis": "distancia y dificultad"
   }
 }

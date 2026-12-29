@@ -101,24 +101,17 @@
   "companions": [],
   "countries": null,
   "track": {
-    "km": 27.24,
-    "matched": true,
-    "source": "gpx"
+    "km": 17.57,
+    "matched": true
   },
   "page": "/rios/voxnan/t5-vinstrommen-a-voxnabruck-17-4/",
   "engagement": null,
   "split": null,
-  "profile": {
-    "km": 27.2,
-    "drop": 27,
-    "grad": 1,
-    "top": 3.3,
-    "src": "gpx"
-  },
+  "profile": null,
   "durationEst": {
-    "min": 3.5,
-    "max": 5,
-    "text": "3,5–5 h",
-    "basis": "pendiente media de 0,5 m/km y dificultad"
+    "min": 2.5,
+    "max": 4,
+    "text": "2,5–4 h",
+    "basis": "distancia y dificultad"
   }
 }

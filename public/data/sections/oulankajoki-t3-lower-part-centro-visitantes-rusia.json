@@ -14,8 +14,8 @@
     29.315017
   ],
   "end": [
-    66.29237,
-    29.62422
+    66.367782,
+    29.327823
   ],
   "km": 26,
   "duration": null,
@@ -139,29 +139,19 @@
     "nicolas"
   ],
   "repeats": 2,
-  "auto": {
-    "end": "gpx"
-  },
   "countries": null,
   "track": {
-    "km": 25.47,
-    "matched": true,
-    "source": "gpx"
+    "km": 0.83,
+    "matched": true
   },
   "page": "/rios/oulankajoki/t3-lower-part-centro-visitantes-rusia/",
   "engagement": null,
   "split": null,
-  "profile": {
-    "km": 25.5,
-    "drop": 22,
-    "grad": 0.8,
-    "top": 12.7,
-    "src": "gpx"
-  },
+  "profile": null,
   "durationEst": {
-    "min": 7,
-    "max": 9.5,
-    "text": "7–9,5 h (varias jornadas)",
-    "basis": "pendiente media de 0,8 m/km y dificultad"
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
   }
 }

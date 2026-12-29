@@ -626,8 +626,8 @@
       "ranges": true
     },
     "giffre-gorges-tines-sixt-fer-a-cheval-samoens": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": true,
       "image": false,
@@ -925,8 +925,8 @@
       "ranges": false
     },
     "durance-clasico-confluencia-gil-a-embrun": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": false,
       "image": true,
@@ -938,8 +938,8 @@
       "ranges": true
     },
     "var-gorges-daluis": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": true,
       "image": true,
@@ -951,8 +951,8 @@
       "ranges": false
     },
     "soca-t0-upper-soca-gorge": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": true,
       "image": true,
@@ -964,8 +964,8 @@
       "ranges": true
     },
     "soca-t1-koritnica-t2-soca-to-slap-boka": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": false,
       "image": false,
@@ -977,8 +977,8 @@
       "ranges": true
     },
     "koritnica-t1-fort-kluze-to-soca": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": true,
       "image": false,
@@ -990,8 +990,8 @@
       "ranges": true
     },
     "soca-t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": true,
       "image": false,
@@ -1003,8 +1003,8 @@
       "ranges": true
     },
     "gallego-clasico-presa-pantano-pena-murillo": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": true,
       "image": true,
@@ -1016,8 +1016,8 @@
       "ranges": true
     },
     "ara-torla-broto": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": true,
       "image": true,
@@ -1029,8 +1029,8 @@
       "ranges": true
     },
     "ara-broto-fiscal": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": true,
       "image": false,
@@ -1042,8 +1042,8 @@
       "ranges": true
     },
     "esera-campo-base-rafting-esera": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": false,
       "image": false,
@@ -1055,8 +1055,8 @@
       "ranges": true
     },
     "sava-kranjska-gora-dovje": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": false,
       "image": false,
@@ -1068,8 +1068,8 @@
       "ranges": false
     },
     "soca-t1-camping-liza-koritnica-sprenica-1": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": true,
       "image": false,
@@ -1081,8 +1081,8 @@
       "ranges": true
     },
     "soca-t0-upper-soca-bunkerji-koritnica": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": false,
       "image": false,
@@ -1094,8 +1094,8 @@
       "ranges": true
     },
     "soca-t2-sprenica-1-tronovo-1": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": true,
       "image": false,
@@ -1107,8 +1107,8 @@
       "ranges": true
     },
     "soca-t5-otona-section-otona-puente-napoleon": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": true,
       "image": true,
@@ -1120,8 +1120,8 @@
       "ranges": true
     },
     "soca-t3-slalom-section-tronovo1-tronov2": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": false,
       "image": false,
@@ -1133,8 +1133,8 @@
       "ranges": true
     },
     "soca-t6-kobarid-tolmin": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": true,
       "image": false,
@@ -1172,8 +1172,8 @@
       "ranges": false
     },
     "gudbrandsdalslagen-hunderfossen-section-lillehammer": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": true,
       "image": false,
@@ -1198,8 +1198,8 @@
       "ranges": false
     },
     "abiskojakka-abisko-canyon": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": true,
       "image": false,
@@ -1224,8 +1224,8 @@
       "ranges": false
     },
     "juutuanjoki-ultimo-tramo-janikoski-rapids-ivaloki-lake-inari": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": true,
       "image": false,
@@ -1237,8 +1237,8 @@
       "ranges": false
     },
     "oulankajoki-t2-upper-part-oulanka-centro-visitantes": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": true,
       "image": false,
@@ -1250,8 +1250,8 @@
       "ranges": false
     },
     "oulankajoki-t3-lower-part-centro-visitantes-rusia": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": true,
       "image": false,
@@ -1263,8 +1263,8 @@
       "ranges": true
     },
     "savinajoki-koutajoki-t1-karkunhierros-entrada-norte-oulankajoki": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": true,
       "image": false,
@@ -1276,8 +1276,8 @@
       "ranges": false
     },
     "kuusinkijoki-t6-kuusinkijoki": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": true,
       "image": false,
@@ -1289,8 +1289,8 @@
       "ranges": false
     },
     "kitkajoki-t4-kaila-harjakoski-rapids-to-base-camp-oulanka-beach": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": true,
       "image": false,
@@ -1302,8 +1302,8 @@
       "ranges": false
     },
     "kitkajoki-t5-juuma-myllykoski-rapids-refugio-pahkana": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": false,
       "image": false,
@@ -1315,8 +1315,8 @@
       "ranges": true
     },
     "oulankajoki-oulanka-integral": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": false,
       "image": true,
@@ -1341,8 +1341,8 @@
       "ranges": false
     },
     "voxnan-t1-sveg-a-rullbo-21-km-de-aguas-tranquilas-con-6-rapidos-de-clase-i-ii": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": false,
       "image": false,
@@ -1354,8 +1354,8 @@
       "ranges": false
     },
     "voxnan-t2-rullbo-a-rastplats-voxbron-carretera-310": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": false,
       "image": false,
@@ -1367,8 +1367,8 @@
       "ranges": false
     },
     "voxnan-t3-rastplats-voxbron-a-hylstrommen": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": false,
       "image": false,
@@ -1380,8 +1380,8 @@
       "ranges": false
     },
     "voxnan-t4-hylstrommen-a-vinstrommen-10-3": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": false,
       "image": false,
@@ -1393,8 +1393,8 @@
       "ranges": false
     },
     "voxnan-t5-vinstrommen-a-voxnabruck-17-4": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": false,
       "image": false,
@@ -1406,8 +1406,8 @@
       "ranges": false
     },
     "voxnan-t6-voxnabruck-a-edsbyn-30-9": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": false,
       "image": false,
@@ -1419,8 +1419,8 @@
       "ranges": false
     },
     "mijares-escalada-y-excursiones-por-el-mijares-montanejos": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": true,
       "image": false,
@@ -1432,8 +1432,8 @@
       "ranges": false
     },
     "noguera-pallaresa-sort-collegats": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": true,
       "image": false,
@@ -1445,8 +1445,8 @@
       "ranges": true
     },
     "noguera-pallaresa-llavorsi-collegats": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": false,
       "image": true,
@@ -1458,8 +1458,8 @@
       "ranges": true
     },
     "cabriel-salto-presa-despues-embalse-contreras-a-aldea-de-los-carceles": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": true,
       "image": false,
@@ -1471,8 +1471,8 @@
       "ranges": false
     },
     "cabriel-aldea-de-los-carceles-al-parking-del-tete": {
-      "gps": true,
-      "gpx": true,
+      "gps": false,
+      "gpx": false,
       "kml": false,
       "description": false,
       "image": false,

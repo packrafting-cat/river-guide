@@ -10,8 +10,8 @@
   "putIn": "Parking inicio Upper Soca",
   "takeOut": "Salida en puente Slap Boka",
   "start": [
-    46.33345,
-    13.57367
+    46.359648,
+    13.591586
   ],
   "end": [
     46.315958,
@@ -195,14 +195,10 @@
     "luis-pachamana"
   ],
   "companionsOthers": 1,
-  "auto": {
-    "start": "gpx"
-  },
   "countries": null,
   "track": {
-    "km": 8.38,
-    "matched": true,
-    "source": "gpx"
+    "km": 12.91,
+    "matched": false
   },
   "page": "/rios/soca/t1-koritnica-t2-soca-to-slap-boka/",
   "engagement": {
@@ -210,17 +206,11 @@
     "src": "Eaux-Vives"
   },
   "split": null,
-  "profile": {
-    "km": 8.4,
-    "drop": 49,
-    "grad": 5.9,
-    "top": 12,
-    "src": "gpx"
-  },
+  "profile": null,
   "durationEst": {
-    "min": 1,
-    "max": 1.5,
-    "text": "1–1,5 h",
-    "basis": "pendiente media de 5,9 m/km y dificultad"
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
   }
 }

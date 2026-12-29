@@ -101,25 +101,15 @@
   },
   "companions": [],
   "countries": null,
-  "track": {
-    "km": 19.77,
-    "matched": true,
-    "source": "gpx"
-  },
+  "track": null,
   "page": "/rios/voxnan/t2-rullbo-a-rastplats-voxbron-carretera-310/",
   "engagement": null,
   "split": null,
-  "profile": {
-    "km": 19.8,
-    "drop": 52,
-    "grad": 2.6,
-    "top": 9.6,
-    "src": "gpx"
-  },
+  "profile": null,
   "durationEst": {
-    "min": 4,
-    "max": 6,
-    "text": "4–6 h",
-    "basis": "pendiente media de 2,6 m/km y dificultad"
+    "min": 3.5,
+    "max": 5,
+    "text": "3,5–5 h",
+    "basis": "distancia y dificultad"
   }
 }

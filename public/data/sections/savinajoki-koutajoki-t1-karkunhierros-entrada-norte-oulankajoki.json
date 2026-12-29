@@ -111,25 +111,15 @@
     "end": "gpx"
   },
   "countries": null,
-  "track": {
-    "km": 17.5,
-    "matched": true,
-    "source": "gpx"
-  },
+  "track": null,
   "page": "/rios/savinajoki-koutajoki/t1-karkunhierros-entrada-norte-oulankajoki/",
   "engagement": null,
   "split": null,
-  "profile": {
-    "km": 17.5,
-    "drop": 62,
-    "grad": 3.5,
-    "top": 8.5,
-    "src": "gpx"
-  },
+  "profile": null,
   "durationEst": {
-    "min": 2.5,
-    "max": 3.5,
-    "text": "2,5–3,5 h",
-    "basis": "pendiente media de 3,5 m/km y dificultad"
+    "min": 3,
+    "max": 4,
+    "text": "3–4 h",
+    "basis": "distancia y dificultad"
   }
 }

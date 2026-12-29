@@ -148,24 +148,17 @@
   ],
   "countries": null,
   "track": {
-    "km": 13.63,
-    "matched": true,
-    "source": "gpx"
+    "km": 13.78,
+    "matched": true
   },
   "page": "/rios/soca/t6-kobarid-tolmin/",
   "engagement": null,
   "split": null,
-  "profile": {
-    "km": 13.6,
-    "drop": 39,
-    "grad": 2.9,
-    "top": 4.5,
-    "src": "gpx"
-  },
+  "profile": null,
   "durationEst": {
-    "min": 2.5,
-    "max": 3.5,
-    "text": "2,5–3,5 h",
-    "basis": "pendiente media de 2,9 m/km y dificultad"
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
   }
 }
