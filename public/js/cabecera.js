@@ -21,6 +21,7 @@ export const MORE = [['Remanso', '/remanso/'], ['Quedadas', '/quedadas/'], ['Tu 
 let name = read(local, FLAG) ? read(local, NAME) || '' : '';
 // Solo para enseñar el enlace desde el principio: quién puede administrar lo decide siempre el servidor.
 let staff = !!name && read(local, STAFF) === '1';
+let fault = ''; // por qué no se ha podido preguntar por la sesión, la última vez
 let status = null; // última respuesta de /api/auth/me: dice si se pueden abrir cuentas
 
 function face() {
@@ -71,7 +72,7 @@ function signDialog() {
     if (onMine) location.reload(); else location.href = window.rgPath?.('/mi/#cuenta') || '/mi/#cuenta';
   });
   const allow = () => {
-    if (!status) return;
+    if (!status) { if (fault) { msg.textContent = fault; $('[data-new]').hidden = true; } return; } // queda «entrar», para reintentar
     $('[data-new]').hidden = !status.signup; showEmail(d, status.mail);
     if (!status.passkeys) { $('[data-ways]').hidden = true; msg.textContent = 'Las passkeys no funcionan en esta dirección.'; }
   };
@@ -182,8 +183,11 @@ function apply(account) {
 async function check() {
   try {
     const { call } = await import('./passkey.js?v=2');
-    status = await call('me'); apply(status.account);
-  } catch { /* sin conexión: se queda como estaba */ }
+    status = await call('me'); fault = ''; apply(status.account);
+  } catch (x) { // sin conexión o con la API caída: se queda como estaba y no se insiste en cada página
+    if (x.status !== undefined) fault = x.message;
+    write(session, SEEN, String(Date.now()));
+  }
 }
 
 export function initHeader() {
