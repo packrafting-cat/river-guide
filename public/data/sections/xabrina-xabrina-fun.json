@@ -58,15 +58,18 @@
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/5aa58a68-0745-11f1-88d2-27dd72890604"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 2.07,
+    "matched": true
+  },
   "page": "/rios/xabrina/xabrina-fun/",
   "engagement": null,
   "split": null,
   "profile": null,
   "durationEst": {
-    "min": 1,
-    "max": 1.5,
-    "text": "1–1,5 h",
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
     "basis": "distancia y dificultad"
   }
 }

@@ -58,15 +58,18 @@
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/3438f3c2-4242-11e8-aa0e-93b284e27458"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 9.03,
+    "matched": true
+  },
   "page": "/rios/tamega/ouro-cabril/",
   "engagement": null,
   "split": null,
   "profile": null,
   "durationEst": {
     "min": 1.5,
-    "max": 2,
-    "text": "1,5–2 h",
+    "max": 2.5,
+    "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
   }
 }

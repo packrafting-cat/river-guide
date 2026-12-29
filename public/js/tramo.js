@@ -11,6 +11,7 @@ import { mountDescents } from './descensos.js?v=8';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=7';
 import { riverProfile, gradeBucket } from './profile-clean.js?v=2';
 import { perfilWait, tiempoWait } from './silueta.js?v=1';
+import './grades.js?v=1'; // elegir la dificultad según la fuente
 import { hit } from './hit.js?v=2';
 import { mountTramoPhotos } from './tramo-fotos.js?v=3';
 import { mountTramoDays } from './tramo-dias.js';

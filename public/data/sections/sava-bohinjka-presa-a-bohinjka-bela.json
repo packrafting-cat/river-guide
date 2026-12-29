@@ -29,6 +29,18 @@
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
+  "grades": [
+    {
+      "src": "RiverMap",
+      "g": "III",
+      "max": 3
+    },
+    {
+      "src": "whitewater.guide",
+      "g": "III",
+      "max": 3
+    }
+  ],
   "category": null,
   "kind": "river",
   "craft": "packraft",

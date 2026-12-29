@@ -937,6 +937,13 @@
   "matched": true,
   "at": "2026-12-29T05:49:31.430Z"
  },
+ "camaces-cascadas-del-cachon-de-camaces": {
+  "key": "9716249aa8f0",
+  "status": "ok",
+  "km": 2.73,
+  "matched": true,
+  "at": "2026-12-29T05:57:25.640Z"
+ },
  "cantela-lamaltzac-puente-de-san-ignacio": {
   "key": "a7bd444e7a17",
   "status": "fail",
@@ -3173,6 +3180,13 @@
   "matched": false,
   "at": "2026-12-29T05:52:05.462Z"
  },
+ "louredo-tramo-bajo": {
+  "key": "ece94627ed8c",
+  "status": "ok",
+  "km": 7.69,
+  "matched": true,
+  "at": "2026-12-29T05:56:34.375Z"
+ },
  "louredo-tramo-mas-alto-genesis": {
   "key": "d1ed04c4eb70",
   "status": "ok",
@@ -4143,6 +4157,13 @@
   "matched": true,
   "at": "2026-12-17T18:22:01.459Z"
  },
+ "paivo-tramo-medio": {
+  "key": "fb5701ba7b4f",
+  "status": "ok",
+  "km": 6.71,
+  "matched": true,
+  "at": "2026-12-29T05:56:40.431Z"
+ },
  "pantano-santa-ana": {
   "key": "02b5f827b267",
   "status": "ok",
@@ -4150,6 +4171,41 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:15:23.688Z"
+ },
+ "parada-tramo-alto": {
+  "key": "3de3121935cb",
+  "status": "ok",
+  "km": 4.62,
+  "matched": true,
+  "at": "2026-12-29T05:56:46.010Z"
+ },
+ "parada-tramo-bajo": {
+  "key": "ed2fccf06d4a",
+  "status": "ok",
+  "km": 4.81,
+  "matched": true,
+  "at": "2026-12-29T05:56:51.619Z"
+ },
+ "pasin-o-casal": {
+  "key": "31d2be02e787",
+  "status": "ok",
+  "km": 2.51,
+  "matched": false,
+  "at": "2026-12-29T05:57:08.422Z"
+ },
+ "pasin-tramo-alto": {
+  "key": "7781eb17e5aa",
+  "status": "ok",
+  "km": 0.71,
+  "matched": false,
+  "at": "2026-12-29T05:56:57.054Z"
+ },
+ "pasin-tramo-medio": {
+  "key": "964c03440e4d",
+  "status": "ok",
+  "km": 1.88,
+  "matched": false,
+  "at": "2026-12-29T05:57:02.642Z"
  },
  "paxilha-alto-guadalupe-paxilha-puente-de-la-carretera": {
   "key": "ca18ee2451db",
@@ -4171,6 +4227,13 @@
   "km": 7.74,
   "matched": false,
   "at": "2026-12-24T16:06:49.222Z"
+ },
+ "peneda-clasico": {
+  "key": "7201842b51cc",
+  "status": "fail",
+  "error": "el embarque está a 1.4 km del río",
+  "tries": 1,
+  "at": "2026-12-29T05:57:14.134Z"
  },
  "perla-tramo-bajo": {
   "key": "b6108411b7f8",
@@ -4287,6 +4350,13 @@
   "error": "sin camino por el cauce",
   "tries": 7,
   "at": "2026-12-28T20:43:58.662Z"
+ },
+ "quiroga-cascada-de-pombar": {
+  "key": "d71f4b478a01",
+  "status": "ok",
+  "km": 0.12,
+  "matched": true,
+  "at": "2026-12-29T05:57:19.732Z"
  },
  "rambla-de-la-viuda-t1-tramo-del-puente-de-la-viuda-en-la-barona-a-mas-de-flores-": {
   "key": "33f17187f789",
@@ -4411,6 +4481,13 @@
   "km": 5.98,
   "matched": true,
   "at": "2026-12-17T16:28:11.422Z"
+ },
+ "salas-combo-de-cascadas": {
+  "key": "b860ec2c8f91",
+  "status": "ok",
+  "km": 0.31,
+  "matched": true,
+  "at": "2026-12-29T05:57:42.999Z"
  },
  "salazar-foz-de-arbayun": {
   "key": "38f1ba4057b3",
@@ -4675,6 +4752,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:17:23.150Z"
  },
+ "serta-tramo-principal": {
+  "key": "60293f508726",
+  "status": "ok",
+  "km": 16.78,
+  "matched": true,
+  "at": "2026-12-29T05:57:48.883Z"
+ },
  "sesia-alpine-sprint": {
   "key": "caca1c64b3da",
   "status": "ok",
@@ -4743,6 +4827,13 @@
   "matched": true,
   "source": "gpx",
   "at": "2026-12-16T18:52:52.433Z"
+ },
+ "sil-montefurado": {
+  "key": "068d2147969c",
+  "status": "ok",
+  "km": 3.7,
+  "matched": true,
+  "at": "2026-12-29T05:57:54.479Z"
  },
  "sil-sobradelo-o-barco-de-valdeorras": {
   "key": "fe6df47e8055",
@@ -4933,6 +5024,13 @@
   "matched": false,
   "at": "2026-12-24T09:36:15.812Z"
  },
+ "tajo-desde-constancia": {
+  "key": "eb85fef2b911",
+  "status": "ok",
+  "km": 9.52,
+  "matched": true,
+  "at": "2026-12-29T05:57:31.502Z"
+ },
  "tajo-fuente-de-la-falaguera-puente-de-san-pedro": {
   "key": "b4f2ab029992",
   "status": "ok",
@@ -4971,6 +5069,48 @@
   "matched": true,
   "source": "wikiloc",
   "at": "2026-12-17T09:17:48.854Z"
+ },
+ "tambre-bajo-tambre": {
+  "key": "2302b45e216b",
+  "status": "fail",
+  "error": "sin camino por el cauce",
+  "tries": 1,
+  "at": "2026-12-29T05:58:05.891Z"
+ },
+ "tambre-tramo-alto": {
+  "key": "35964a36037d",
+  "status": "ok",
+  "km": 4.38,
+  "matched": true,
+  "at": "2026-12-29T05:58:00.044Z"
+ },
+ "tamega-cavez-ouro": {
+  "key": "afc16bea4012",
+  "status": "ok",
+  "km": 7.51,
+  "matched": true,
+  "at": "2026-12-29T05:58:11.462Z"
+ },
+ "tamega-garganta-baja": {
+  "key": "051f947c6f58",
+  "status": "ok",
+  "km": 7.66,
+  "matched": true,
+  "at": "2026-12-29T05:58:23.132Z"
+ },
+ "tamega-ouro-cabril": {
+  "key": "afcbc583bee4",
+  "status": "ok",
+  "km": 9.03,
+  "matched": true,
+  "at": "2026-12-29T05:58:17.355Z"
+ },
+ "tamuxe-tramo-bajo": {
+  "key": "7c3667fbc65d",
+  "status": "ok",
+  "km": 8.86,
+  "matched": true,
+  "at": "2026-12-29T05:58:28.883Z"
  },
  "tara-de-hotel-porto-tara-radovan-luka-a-camping-grab": {
   "key": "6caf4c9fecf3",
@@ -5107,6 +5247,48 @@
   "source": "gpx",
   "at": "2026-12-16T18:53:46.683Z"
  },
+ "tea-clasico": {
+  "key": "62790a86e40d",
+  "status": "ok",
+  "km": 5.24,
+  "matched": true,
+  "at": "2026-12-29T05:59:02.578Z"
+ },
+ "tea-garganta-del-tea": {
+  "key": "065278a6bc96",
+  "status": "ok",
+  "km": 1.63,
+  "matched": true,
+  "at": "2026-12-29T05:58:45.753Z"
+ },
+ "tea-mini-creek": {
+  "key": "3ebd37176b39",
+  "status": "ok",
+  "km": 2.55,
+  "matched": true,
+  "at": "2026-12-29T05:58:51.203Z"
+ },
+ "tea-tramo-alto": {
+  "key": "80809eef7e1e",
+  "status": "ok",
+  "km": 4.7,
+  "matched": true,
+  "at": "2026-12-29T05:58:40.111Z"
+ },
+ "tea-tramo-facil": {
+  "key": "9e658c182b76",
+  "status": "ok",
+  "km": 6.89,
+  "matched": true,
+  "at": "2026-12-29T05:58:56.975Z"
+ },
+ "tea-tramo-mas-alto": {
+  "key": "fd06d53cc552",
+  "status": "ok",
+  "km": 4.4,
+  "matched": true,
+  "at": "2026-12-29T05:58:34.463Z"
+ },
  "tech-pas-del-llop-arles": {
   "key": "d35343efa0d9",
   "status": "ok",
@@ -5147,8 +5329,8 @@
   "key": "496bd4553111",
   "status": "fail",
   "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
-  "tries": 12,
-  "at": "2026-12-27T23:51:38.748Z"
+  "tries": 13,
+  "at": "2026-12-29T05:56:33.031Z"
  },
  "tepuzapa-el-triunfo-puente-el-chipilin": {
   "key": "5f85eb27b745",
@@ -5275,6 +5457,13 @@
   "matched": true,
   "at": "2026-12-24T16:41:36.248Z"
  },
+ "toco-tramo-bajo": {
+  "key": "afe183ead01b",
+  "status": "ok",
+  "km": 1.97,
+  "matched": false,
+  "at": "2026-12-29T05:59:08.388Z"
+ },
  "tormes-alto-tormes": {
   "key": "4927c8c7fb79",
   "status": "ok",
@@ -5382,8 +5571,8 @@
   "key": "73fec1442d3d",
   "status": "fail",
   "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
-  "tries": 12,
-  "at": "2026-12-27T23:51:37.945Z"
+  "tries": 13,
+  "at": "2026-12-29T05:56:32.394Z"
  },
  "turia-la-caballera-zagra": {
   "key": "7426fa9c8179",
@@ -5523,6 +5712,20 @@
   "source": "gpx",
   "at": "2026-12-16T18:52:55.090Z"
  },
+ "ulla-tramo-alto": {
+  "key": "fd9be9a25a5d",
+  "status": "ok",
+  "km": 4,
+  "matched": true,
+  "at": "2026-12-29T05:59:13.979Z"
+ },
+ "ulldemo-clasico": {
+  "key": "38ae3e74f002",
+  "status": "ok",
+  "km": 6.02,
+  "matched": true,
+  "at": "2026-12-29T05:59:19.709Z"
+ },
  "una-kostel-to-bosanska-krupa": {
   "key": "3f267f0c5815",
   "status": "ok",
@@ -5619,6 +5822,13 @@
   "source": "wikiloc",
   "at": "2026-12-17T09:15:27.647Z"
  },
+ "varosa-clasico": {
+  "key": "7ef6222d3c54",
+  "status": "ok",
+  "km": 6.36,
+  "matched": true,
+  "at": "2026-12-29T05:59:25.519Z"
+ },
  "venetikos-eleutheroxori-bridge-agapi": {
   "key": "0abc120a99f1",
   "status": "ok",
@@ -5689,6 +5899,41 @@
   "matched": true,
   "source": "gpx",
   "at": "2026-12-16T18:51:52.382Z"
+ },
+ "verdugo-tramo-alto": {
+  "key": "cb860258502c",
+  "status": "ok",
+  "km": 8.97,
+  "matched": true,
+  "at": "2026-12-29T05:59:31.249Z"
+ },
+ "verdugo-tramo-bajo": {
+  "key": "3dd963fbb2a3",
+  "status": "ok",
+  "km": 6.63,
+  "matched": true,
+  "at": "2026-12-29T05:59:36.839Z"
+ },
+ "vez-sistelo": {
+  "key": "51ffd08dac38",
+  "status": "ok",
+  "km": 2.65,
+  "matched": true,
+  "at": "2026-12-29T05:59:48.353Z"
+ },
+ "vez-tramo-alto": {
+  "key": "c357e687299d",
+  "status": "ok",
+  "km": 1.8,
+  "matched": true,
+  "at": "2026-12-29T05:59:42.645Z"
+ },
+ "vez-tramo-bajo": {
+  "key": "b48ded41ecd5",
+  "status": "ok",
+  "km": 6.85,
+  "matched": true,
+  "at": "2026-12-29T05:59:54.076Z"
  },
  "vezere-montignac-chateau-de-belcayre": {
   "key": "fd8989bfa787",
@@ -5858,12 +6103,26 @@
   "source": "gpx",
   "at": "2026-12-21T10:42:34.611Z"
  },
+ "xabrina-xabrina-fun": {
+  "key": "05f4bf3a8ae9",
+  "status": "ok",
+  "km": 2.07,
+  "matched": true,
+  "at": "2026-12-29T05:59:59.679Z"
+ },
  "zeta-lower": {
   "key": "6979c4744c4c",
   "status": "ok",
   "km": 10.78,
   "matched": true,
   "at": "2026-12-18T13:24:24.589Z"
+ },
+ "zezere-tramo-final": {
+  "key": "40afffe4f54c",
+  "status": "ok",
+  "km": 9.51,
+  "matched": true,
+  "at": "2026-12-29T05:57:37.241Z"
  },
  "zrmanja-t1-tramo-superior-de-ervenik-a-kastel-zegarski": {
   "key": "1add8f7ad74a",

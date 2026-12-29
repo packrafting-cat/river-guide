@@ -18,6 +18,7 @@ import { abreCapa, cierraCapa } from './atras.js';
 import { initRain } from './lluvia.js?v=4';
 import { initNear } from './remar-cerca.js?v=1';
 import { engagementHtml } from './engagement.js?v=1';
+import { gradeHtml } from './grades.js?v=1';
 import { basinHtml } from './basins.js?v=4';
 import { riverMapMarker, searchKey } from './rivermap-layer.js?v=6';
 import { wwMarker, searchKey as wwSearchKey } from './wwguide-layer.js?v=1';
@@ -113,7 +114,7 @@ initRain(L, map);
 let allLoaded; const allReady = new Promise((ok) => { allLoaded = ok; });
 const near = initNear(L, map, {
   sections: async () => { await Promise.all([allReady, ensureRiverMap()]); return all.concat(rmAll || []); },
-  open: (s) => { if ((s.rm || s.ww) && !s.f) { map.setView(s.p, 12); s.m.openPopup(); } else select(s.id, { fly: true }); },
+  open: (s) => { if ((s.rm || s.ww) && !s.f) { openPoint(s); } else select(s.id, { fly: true }); },
   closeFilters: () => toggleDrawer('filters', false),
 });
 const CANVAS = { pane: 'lienzo', renderer: L.canvas({ pane: 'lienzo', padding: 0.1, tolerance: matchMedia('(pointer: coarse)').matches ? 10 : 3 }) };
@@ -216,8 +217,6 @@ function fillPoints(list, rm = []) {
     pairs = list.filter((s) => s.p && ((tracks && hasTrack(s, tracksData)) || (flow && hasFlowLine(s))))
       .concat((rm.length ? rm : flowRm()).filter((s) => s.p && s.f && ((tracks && rm.length && hasTrack(s, rmTracksData)) || (flow && hasFlowLine(s))))).map((s) => [s.id, ghost(s)]);
   }
-  // Los de whitewater.guide no tienen línea ni lectura en ninguna capa: salen siempre con su punto.
-  if (!points && anyLayerOn()) pairs.push(...rm.filter((s) => s.ww).map((s) => [s.id, s.m]));
   const ms = pairs.map(([, m]) => m);
   // Si son los mismos que ya se ven (p. ej. al cambiar otra capa), no se rehace nada.
   const target = clusterOn ? cluster : plainPoints;
@@ -403,6 +402,14 @@ async function loadRiverMap() {
   rmAll = [...(file?.sections || []), ...(fresh?.sections || [])].map((s) => ({ ...s, _q: searchKey(s), m: riverMapMarker(L, s, { source: d.source, layer: rmTracks, open: openTramo, canvas: CANVAS }) }))
     .concat((ww?.sections || []).map((s) => ({ ...s, _q: wwSearchKey(s), m: wwMarker(L, s, { layer: rmTracks, canvas: CANVAS }) }))); // elegidos en /admin/wwguide/
 }
+/** Abre la ficha emergente de un tramo sin página propia; sin «Puntos de inicio», su punto se pone solo para eso. */
+function openPoint(s) {
+  map.setView(s.p, 12);
+  if (!map.hasLayer(s.m)) rmTracks.addLayer(s.m);
+  s.m.openPopup();
+}
+/** Los de whitewater.guide solo tienen punto: al filtrar por ellos hace falta su capa. */
+const showWwPoints = () => { if (state.onlyWw && !map.hasLayer(pointsLayer)) map.addLayer(pointsLayer); };
 /** Filtros que tienen sentido para RiverMap. Los de datos propios (artículo, valoración, región…) los dejan fuera. */
 function rmFiltered() {
   if (!rmAll || state.region || state.basin || state.rating || state.blog || state.done || state.pending || expIds) return [];
@@ -417,7 +424,7 @@ function visibleRiverMap() {
 async function setSource(v) {
   state.onlyRm = v === 'rivermap'; state.onlyWw = v === 'wwguide'; state.ownOnly = v === 'guia';
   await ensureRiverMap();
-  refreshSelects(); render();
+  showWwPoints(); refreshSelects(); render();
 }
 /** De quién son los tramos que se ven, al pie del mapa. La de RiverMap es obligatoria por su licencia (ODbL). */
 let credit = '';
@@ -822,7 +829,7 @@ function bindSearch() {
     results.hidden = false;
   };
   const pick = (i) => { const s = current[i]; if (!s) return; results.hidden = true;
-    if ((s.rm || s.ww) && !s.f) { map.setView(s.p, 12); s.m.openPopup(); return; }
+    if ((s.rm || s.ww) && !s.f) { openPoint(s); return; }
     select(s.id, { fly: true }); };
 
   let t;
@@ -924,7 +931,7 @@ const heroSrc = (u) => u.replace(/=w1600-h1600(?=[^/]*$)/, '=w1000-h1000');
 function detailHtml(d) {
   // Lo que decide si interesa el tramo, en una línea bajo el título: dificultad, distancia y duración.
   const key = [
-    d.grade && ['Dificultad', `<span class="grade ${gradeClass(d)}">${esc(d.flatwater ? 'AT · aguas tranquilas' : d.grade)}</span>${d.engagement ? engagementHtml(d.engagement, d.links, (location.pathname.match(/^\/(en|ca|fr|it|pl)\//) || [])[1] || '') : ''}`],
+    d.grade && ['Dificultad', gradeHtml(d, d.engagement ? engagementHtml(d.engagement, d.links, (location.pathname.match(/^\/(en|ca|fr|it|pl)\//) || [])[1] || '') : '')],
     d.split ? ['Distancia', splitHtml(d.split, fmtDist)] : d.km && ['Distancia', fmtDist(d.km)],
     (d.duration || d.durationEst) && ['Duración', durationHtml(d)],
   ].filter(Boolean);
@@ -1196,6 +1203,7 @@ const wait = (ms) => new Promise((ok) => { setTimeout(ok, ms); });
   if (layersOn.has('puntos')) map.addLayer(pointsLayer);
   // Los de RiverMap llegan después y se añaden solos: no retrasan el mapa. Si solo se piden ellos, se esperan.
   if (state.onlyRm || state.onlyWw) await ensureRiverMap();
+  showWwPoints();
   map.addLayer(riverMapLayer);
   if (!state.ownOnly) ensureRiverMap().then(() => { syncSource(); refreshSelects(); render(); });
   if (layersOn.has('guias')) { map.addLayer(guidesLayer); loadExternal('guias'); }

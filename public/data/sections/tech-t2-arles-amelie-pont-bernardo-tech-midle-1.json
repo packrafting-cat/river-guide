@@ -43,6 +43,28 @@
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
+  "grades": [
+    {
+      "src": "Packrafting.cat",
+      "g": "III",
+      "max": 3
+    },
+    {
+      "src": "RiverApp",
+      "g": "II-II+ (3)",
+      "max": 2
+    },
+    {
+      "src": "whitewater.guide",
+      "g": "III (IV-)",
+      "max": 3
+    },
+    {
+      "src": "Eaux-Vives",
+      "g": "II",
+      "max": 2
+    }
+  ],
   "category": "Packraft WW III",
   "kind": "river",
   "craft": "packraft",

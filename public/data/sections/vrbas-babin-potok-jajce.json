@@ -24,6 +24,18 @@
   "grade": "II-IV",
   "gmin": 2,
   "gmax": 4,
+  "grades": [
+    {
+      "src": "Packrafting.cat",
+      "g": "II-IV",
+      "max": 4
+    },
+    {
+      "src": "RiverMap",
+      "g": "II+",
+      "max": 2
+    }
+  ],
   "category": "Packraft WW II-IV",
   "kind": "river",
   "craft": "packraft",

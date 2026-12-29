@@ -24,6 +24,23 @@
   "grade": "II-III (X)",
   "gmin": 2,
   "gmax": 3,
+  "grades": [
+    {
+      "src": "Packrafting.cat",
+      "g": "II-III (X)",
+      "max": 3
+    },
+    {
+      "src": "RiverApp",
+      "g": "II-III (X)",
+      "max": 3
+    },
+    {
+      "src": "whitewater.guide",
+      "g": "II-III (X)",
+      "max": 3
+    }
+  ],
   "category": null,
   "kind": "river",
   "craft": "packraft",

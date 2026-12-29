@@ -35,6 +35,28 @@
     "grade": "II-III",
     "gmin": 2,
     "gmax": 3,
+    "grades": [
+      {
+        "src": "Packrafting.cat",
+        "g": "II-III",
+        "max": 3
+      },
+      {
+        "src": "RiverApp",
+        "g": "II (3)",
+        "max": 2
+      },
+      {
+        "src": "Eaux-Vives",
+        "g": "II (3)",
+        "max": 2
+      },
+      {
+        "src": "whitewater.guide",
+        "g": "II-III",
+        "max": 3
+      }
+    ],
     "category": "Packraft WW II-III",
     "kind": "river",
     "craft": "packraft",
@@ -326,6 +348,28 @@
     "grade": "III-IV",
     "gmin": 3,
     "gmax": 4,
+    "grades": [
+      {
+        "src": "Packrafting.cat",
+        "g": "III-IV",
+        "max": 4
+      },
+      {
+        "src": "RiverApp",
+        "g": "II-III (4+)",
+        "max": 3
+      },
+      {
+        "src": "Eaux-Vives",
+        "g": "III (4+)",
+        "max": 3
+      },
+      {
+        "src": "whitewater.guide",
+        "g": "II-III",
+        "max": 3
+      }
+    ],
     "category": "Packraft WW III-IV",
     "kind": "river",
     "craft": "packraft",
@@ -461,6 +505,28 @@
     "grade": "III",
     "gmin": 3,
     "gmax": 3,
+    "grades": [
+      {
+        "src": "Packrafting.cat",
+        "g": "III",
+        "max": 3
+      },
+      {
+        "src": "RiverApp",
+        "g": "II-III (3+)",
+        "max": 3
+      },
+      {
+        "src": "Eaux-Vives",
+        "g": "II (3+)",
+        "max": 2
+      },
+      {
+        "src": "whitewater.guide",
+        "g": "III (IV+)",
+        "max": 3
+      }
+    ],
     "category": "Packraft WW III",
     "kind": "river",
     "craft": "packraft",
@@ -625,6 +691,28 @@
     "grade": "II-III",
     "gmin": 2,
     "gmax": 3,
+    "grades": [
+      {
+        "src": "Packrafting.cat",
+        "g": "II-III",
+        "max": 3
+      },
+      {
+        "src": "RiverApp",
+        "g": "II-I (3+)",
+        "max": 2
+      },
+      {
+        "src": "Eaux-Vives",
+        "g": "II (3+)",
+        "max": 2
+      },
+      {
+        "src": "whitewater.guide",
+        "g": "II",
+        "max": 2
+      }
+    ],
     "category": "Packraft WW II-III",
     "kind": "river",
     "craft": "packraft",
@@ -944,6 +1032,33 @@
     "grade": "III-IV",
     "gmin": 3,
     "gmax": 4,
+    "grades": [
+      {
+        "src": "Packrafting.cat",
+        "g": "III-IV",
+        "max": 4
+      },
+      {
+        "src": "RiverApp",
+        "g": "III-IV (IV+)",
+        "max": 4
+      },
+      {
+        "src": "Eaux-Vives",
+        "g": "IV (IV+)",
+        "max": 4
+      },
+      {
+        "src": "RiverMap",
+        "g": "III+",
+        "max": 3
+      },
+      {
+        "src": "whitewater.guide",
+        "g": "III-IV",
+        "max": 4
+      }
+    ],
     "category": "Packraft WW III-IV",
     "kind": "river",
     "craft": "packraft",
@@ -1157,6 +1272,28 @@
     "grade": "II-III",
     "gmin": 2,
     "gmax": 3,
+    "grades": [
+      {
+        "src": "Packrafting.cat",
+        "g": "II-III",
+        "max": 3
+      },
+      {
+        "src": "RiverApp",
+        "g": "II-I (3+)",
+        "max": 2
+      },
+      {
+        "src": "Eaux-Vives",
+        "g": "II (3+)",
+        "max": 2
+      },
+      {
+        "src": "whitewater.guide",
+        "g": "II",
+        "max": 2
+      }
+    ],
     "category": "Packraft WW II-III",
     "kind": "river",
     "craft": "packraft",
@@ -1376,6 +1513,28 @@
     "grade": "II-III",
     "gmin": 2,
     "gmax": 3,
+    "grades": [
+      {
+        "src": "Packrafting.cat",
+        "g": "II-III",
+        "max": 3
+      },
+      {
+        "src": "RiverApp",
+        "g": "II-I (3+)",
+        "max": 2
+      },
+      {
+        "src": "Eaux-Vives",
+        "g": "II (3+)",
+        "max": 2
+      },
+      {
+        "src": "whitewater.guide",
+        "g": "II",
+        "max": 2
+      }
+    ],
     "category": "Packraft WW II-III",
     "kind": "river",
     "craft": "packraft",

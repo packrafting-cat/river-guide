@@ -36,6 +36,18 @@
   "grade": "IV-V (5+)",
   "gmin": 4,
   "gmax": 5,
+  "grades": [
+    {
+      "src": "Al sur del Pirineo",
+      "g": "IV-V (5+)",
+      "max": 5
+    },
+    {
+      "src": "whitewater.guide",
+      "g": "IV-V",
+      "max": 5
+    }
+  ],
   "category": null,
   "kind": "river",
   "craft": "packraft",

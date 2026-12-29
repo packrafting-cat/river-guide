@@ -24,6 +24,7 @@ import { loopToggleHtml } from '../public/js/track-draw.js';
 import { tramoPhotos } from '../public/js/gallery.js';
 import { engagementHtml } from '../public/js/engagement.js';
 import { basinHtml, basinName, basinPath, isSeaOrLake, spanishBasin } from '../public/js/basins.js';
+import { gradeHtml } from '../public/js/grades.js';
 import { importedByCountry, importedMapHref, placePath, placeMapHref, countryList, regionCountries, regionIsCountry, isInnerCountry } from '../public/js/places.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -156,7 +157,7 @@ function withMeta(head, { title, desc, url, image, noindex, extraHead = '' }) {
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/tramo.css?v=25">
   <link rel="stylesheet" href="/css/flow.css?v=8">
-  <link rel="stylesheet" href="/css/engagement.css?v=1">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
+  <link rel="stylesheet" href="/css/engagement.css?v=2">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}${extraHead}`)
     .replace('<body class="page-guide">', '<body class="page-guide page-tramo">');
 }
 
@@ -243,7 +244,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
   ].filter(Boolean);
   const rates = [['General', s.rating], ['Aguas bravas', s.ratingWW], ['Paisaje', s.ratingScenery]].filter(([, n]) => n);
   const facts = [
-    s.grade && ['Dificultad', `<span class="grade ${gradeClass(s)}">${esc(s.flatwater ? 'AT · aguas tranquilas' : s.grade)}</span>${s.engagement ? engagementHtml(s.engagement, s.links, '') : ''}`],
+    s.grade && ['Dificultad', gradeHtml(s, s.engagement ? engagementHtml(s.engagement, s.links, '') : '')],
     s.split ? ['Distancia', splitHtml(s.split, (k) => `<span data-km="${k}">${fmtKm(k)} km</span>`)] : s.km && ['Distancia', `<span data-km="${s.km}">${fmtKm(s.km)} km</span>`],
     trackFact(s, (k) => `<span data-km="${k}">${fmtKm(k)} km</span>`),
     (s.duration || s.durationEst) && ['Duración', durationHtml(s)],
@@ -458,7 +459,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
   </main>
   <script type="application/json" id="tramo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=41"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=42"></script>');
 }
 
 /**

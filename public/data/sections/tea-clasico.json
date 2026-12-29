@@ -90,7 +90,10 @@
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/349e9e02-4242-11e8-aa0e-73ccb7687794"
   },
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 5.24,
+    "matched": true
+  },
   "page": "/rios/tea/clasico/",
   "engagement": null,
   "split": null,
