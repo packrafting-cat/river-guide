@@ -32,7 +32,7 @@ import { isMember } from '../../_lib/references.js';
 import { accountId } from '../../_lib/accounts.js';
 import { dejarDeCompartir, ensureFotos, paraCalendario } from '../../_lib/fotos.js';
 import { leerMio } from '../../../public/js/calendario-mio-modelo.js';
-import { ANYO, CIERRE, PEDIDOS, esClave, esOpcion, leerPedido, texto } from '../../../public/js/calendario-fotos-modelo.js';
+import { ANYO, CIERRE, esClave, esOpcion, leerPedido, texto } from '../../../public/js/calendario-fotos-modelo.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const dar = (r) => (r.error ? json({ error: r.error }, r.status || 400) : json(r));
@@ -117,7 +117,7 @@ export async function onRequest({ request, env, params }) {
   await ensureCalFotos(db);
   const hoy = today(), n = /^\d{1,9}$/.test(id || '') ? Number(id) : null;
   if (extra !== undefined) return json({ error: 'no encontrado' }, 404);
-  if (m === 'GET' && !que) return json({ ...await vistaSocio(db, who.id), cierre: { votos: hoy <= CIERRE, pedidos: hoy <= PEDIDOS } });
+  if (m === 'GET' && !que) return json({ ...await vistaSocio(db, who.id), cierre: { votos: hoy <= CIERRE, pedidos: true } });
   if (m === 'DELETE' && que === 'propias' && n) {
     const r = await retirar(db, who.id, n);
     if (r.src) await dejarDeCompartir(db, env, accountId(who.id), r.src).catch((e) => console.error('fotos:', e.message));
@@ -133,7 +133,6 @@ export async function onRequest({ request, env, params }) {
     if (m === 'PUT') { const { mio: x, error } = leerMio(b); return error ? json({ error }, 400) : dar(await guardarPropio(db, who.id, x, Number.isInteger(b.v) && b.v > 0 ? b.v : 0)); }
   }
   if (m === 'PUT' && que === 'pedido' && !id) {
-    if (hoy > PEDIDOS) return json({ error: 'El pedido conjunto ya está cerrado. Escríbenos y miramos si queda alguno.' }, 409);
     const { pedido, error } = leerPedido(b);
     return error ? json({ error }, 400) : dar(await guardarPedido(db, who.id, pedido));
   }

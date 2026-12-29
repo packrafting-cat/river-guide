@@ -275,7 +275,7 @@ export async function borrarPropio(db, uid) { await db.prepare('DELETE FROM cal_
 // ------------------------------------------------------------- avisar a los socios
 /** Van solo a la campana de las cuentas de socio, y cada uno se envía una vez. Los mensajes flotantes los vería todo el mundo. */
 const AVISOS = {
-  votar: { title: '📅 El calendario 2027 lo hacemos entre todos', body: 'Vota las fotos, propón las tuyas y cuéntanos quién sale, hasta el 6 de enero. El tuyo lo puedes pedir hasta el 7.', url: '/calendario-2027/' },
+  votar: { title: '📅 El calendario 2027 lo hacemos entre todos', body: 'Vota las fotos, propón las tuyas y cuéntanos quién sale, hasta el 6 de enero. El tuyo lo puedes pedir cuando quieras.', url: '/calendario-2027/' },
   acabado: { title: '📅 Ya está el calendario 2027', body: 'Descárgalo tal cual o hazte el tuyo, con tus fotos y tus fechas.', url: '/calendario-2027/mio/' },
 };
 const socios = async (db) => (await db.prepare("SELECT DISTINCT r.uid FROM ref_honors r JOIN auth_users u ON u.id = r.uid AND u.status = 'active' WHERE r.kind IN ('socio', 'honor')").all().catch(() => ({ results: [] }))).results.map((r) => r.uid);

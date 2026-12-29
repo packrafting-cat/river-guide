@@ -1,7 +1,7 @@
 // Votos, propuestas y pedidos del calendario: reglas comunes a la página de socios, la de administración y la API. Sin DOM.
 export const ANYO = 2027;
-/** Último día (en España) para votar, proponer y escribir pies, y para decir qué calendario se quiere. */
-export const CIERRE = '2027-01-06', PEDIDOS = '2027-01-07';
+/** Último día (en España) para votar, proponer y escribir pies. Los pedidos no se cierran nunca. */
+export const CIERRE = '2027-01-06';
 export const TIPOS = { packrafters: 'Packrafters', paisajes: 'Paisajes' };
 /**
  * De cada calendario puede haber varias versiones, y cada socio escoge la suya. La primera lleva la clave del tipo («paisajes») y las demás, un número detrás («paisajes~2»).

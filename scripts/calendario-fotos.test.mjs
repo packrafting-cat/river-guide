@@ -98,11 +98,11 @@ test('pedidos: sin prisa, en una quedada, en casa o solo participar', async () =
   await go('pedidos', 'admin', 'PUT', { uid: 'ana', entregado: true }); assert.equal((await go('pedido', 'ana', 'PUT', { entrega: 'solo' })).s, 409);
   await go('pedidos', 'admin', 'PUT', { pago: 'Bizum 000' }); assert.equal((await go('', 'leo')).j.pago, 'Bizum 000'); assert.equal((await go('pedidos', 'edu', 'PUT', { pago: 'otra cuenta' })).s, 403);
 });
-test('plazos, con la hora de España', async () => {
+test('plazo para votar, con la hora de España; los pedidos no se cierran', async () => {
   const { go, equipo } = await sitio(); await equipo(1); const p = { entrega: 'prisa', paisajes: 1, packrafters: 0 };
   mock.timers.setTime(Date.parse('2027-01-06T22:59:00Z')); assert.equal((await go('voto/1', 'ana', 'PUT', { si: true })).s, 200);
   mock.timers.setTime(Date.parse('2027-01-06T23:01:00Z')); assert.equal((await go('voto/1', 'ana', 'PUT', { si: false })).s, 409); assert.equal((await go('pedido', 'ana', 'PUT', p)).s, 200);
-  mock.timers.setTime(Date.parse('2027-01-07T23:01:00Z')); assert.equal((await go('pedido', 'ana', 'PUT', p)).s, 409); assert.equal((await go('', 'ana')).s, 200);
+  mock.timers.setTime(Date.parse('2027-06-01T10:00:00Z')); assert.equal((await go('pedido', 'ana', 'PUT', p)).s, 200); assert.equal((await go('', 'ana')).j.cierre.pedidos, true); assert.equal((await go('', 'ana')).s, 200);
 });
 test('al borrar la cuenta no queda nada que lleve a la persona', async () => {
   const { sql, go } = await sitio();
