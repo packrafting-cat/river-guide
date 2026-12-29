@@ -58,7 +58,7 @@
   "rating": 4,
   "ratingWW": 5,
   "ratingScenery": 4,
-  "highlights": "⛔ Árboles atravesados que sifonan el río en el puente de la N-120, justo antes de la Ruixidoira (km 7,8): porteo obligatorio por la orilla izquierda (27/12/2026). La Ducha (km 4): salto con rebufo. La Ruixidoira (km 7,9): uno de los rápidos más largos de Galicia, III o III+, y IV con mucha agua. Salto artificial del aforo de Parada (km 9,1): rebufo, posible low-head dam; el 27/12/2026 se podía bajar con 0,61 m en el aforo, valóralo con más caudal. Salto final (km 9,8): solo aparece con la cola del embalse de San Esteban baja.",
+  "highlights": "⛔ Árboles atravesados que sifonan el río en el puente de la N-120, justo antes de la Ruixidoira (km 7,8): porteo obligatorio por la orilla derecha (27/12/2026). La Ducha (km 4): salto con rebufo. La Ruixidoira (km 7,9): uno de los rápidos más largos de Galicia, III o III+, y IV con mucha agua. Salto artificial del aforo de Parada (km 9,1): rebufo, posible low-head dam; el 27/12/2026 se podía bajar con 0,61 m en el aforo, valóralo con más caudal. Salto final (km 9,8): solo aparece con la cola del embalse de San Esteban baja.",
   "description": "Con 60 metros cúbicos es un IV continuado",
   "year": 2024,
   "date": "2024-03-08",
@@ -180,7 +180,7 @@
       "lat": 42.47131,
       "lon": -7.34372,
       "pk": 7.85,
-      "desc": "⛔ Árboles atravesados que sifonan el río en el puente de la N-120, justo antes de la Ruixidoira. Porteo obligatorio por la orilla izquierda (visto el 27/12/2026). Para bastante antes del puente.",
+      "desc": "⛔ Árboles atravesados que sifonan el río en el puente de la N-120, justo antes de la Ruixidoira. Porteo obligatorio por la orilla derecha (visto el 27/12/2026). Para bastante antes del puente.",
       "src": "hoja"
     },
     {

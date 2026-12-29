@@ -1566,6 +1566,18 @@
     "countries": []
   },
   {
+    "id": "lluis-naval",
+    "name": "Lluís Naval",
+    "avatar": null,
+    "descents": 0,
+    "days": 0,
+    "first": null,
+    "last": null,
+    "rivers": 0,
+    "km": 0,
+    "countries": []
+  },
+  {
     "id": "martyn-long",
     "name": "Martyn Long",
     "avatar": null,
