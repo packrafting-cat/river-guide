@@ -285,6 +285,21 @@
     "order": 21
   },
   {
+    "id": "slalom-fernando-alonso",
+    "name": "Canales de slalom: mapa de Fernando Alonso Gutiérrez",
+    "type": "Guía (mapa en Google My Maps)",
+    "coverage": "España, Portugal y sur de Francia",
+    "web": "https://www.google.com/maps/d/viewer?mid=1vqV5BdnBzt8wJb90o0OFlQpimuM",
+    "flow": false,
+    "api": "",
+    "license": "Con permiso de su autor",
+    "price": "Gratis",
+    "logo": null,
+    "description": "Mapa de 38 canales y campos de slalom de España, Portugal y el sur de Francia, de nivel internacional o con unas pocas puertas (2013, actualizado en 2021).",
+    "tramos": 183,
+    "order": 22
+  },
+  {
     "id": "packraftingtrips-nz",
     "name": "PackraftingTrips NZ / 20 Great Paddles",
     "type": "Web y mapa",
