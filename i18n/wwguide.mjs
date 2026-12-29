@@ -9,4 +9,7 @@ export default [
   ['Ver en whitewater.guide ↗', 'View on whitewater.guide ↗', 'Veure a whitewater.guide ↗', 'Voir sur whitewater.guide ↗', 'Vedi su whitewater.guide ↗', 'Zobacz na whitewater.guide ↗'],
   ['Sin comprobar por Packrafting.cat.', 'Not checked by Packrafting.cat.', 'Sense comprovar per Packrafting.cat.', 'Non vérifié par Packrafting.cat.', 'Non verificato da Packrafting.cat.', 'Niesprawdzone przez Packrafting.cat.'],
   ['Derechos reservados', 'All rights reserved', 'Drets reservats', 'Tous droits réservés', 'Diritti riservati', 'Prawa zastrzeżone'],
+  ['Ver en la app de whitewater.guide', 'View in the whitewater.guide app', "Veure a l'app de whitewater.guide", "Voir dans l'appli whitewater.guide", "Vedi nell'app di whitewater.guide", 'Zobacz w aplikacji whitewater.guide'],
+  ['Su web no tiene página para cada tramo. Búscalo en la app por el nombre del río.', 'Its website has no page for each section. Search for it in the app by river name.', "El seu web no té pàgina per a cada tram. Cerca'l a l'app pel nom del riu.", "Son site n'a pas de page par parcours. Cherchez-le dans l'appli par le nom de la rivière.", "Il suo sito non ha una pagina per ogni tratto. Cercalo nell'app con il nome del fiume.", 'Jej strona nie ma osobnej podstrony dla każdego odcinka. Wyszukaj go w aplikacji po nazwie rzeki.'],
+  ['App Store (iPhone y iPad)', 'App Store (iPhone and iPad)', 'App Store (iPhone i iPad)', 'App Store (iPhone et iPad)', 'App Store (iPhone e iPad)', 'App Store (iPhone i iPad)'],
 ];

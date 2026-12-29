@@ -59,7 +59,7 @@ const LINKS = [
   ['rivermap', 'Rivermap'],
   ['eauxVivesSection', 'Eaux-Vives · recorrido'],
   ['eauxVives', 'Eaux-Vives · río'],
-  ['wwGuide', 'whitewater.guide'],
+  ['wwGuide', 'App whitewater.guide'],
   ['riverApp', 'RiverApp · río'],
   ['trailCode', 'The Trail Code'],
   ['whitewaterGuidebook', 'Whitewater Guidebook'],
