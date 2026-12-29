@@ -5,6 +5,7 @@ import { MESES, mes } from './modelo.js';
 import { encaje, laminaMes, portada, resolucion } from './lamina.js';
 import { aSvg } from './svg.js';
 import { tipoDe } from '/js/calendario-fotos-modelo.js';
+import { PEGAS, cribar } from './explorar/explorar-modelo.js?v=4';
 import { ANYOS, FORMAS, JUSTA, MAX_ZOOM, MINIMA, PIE, TIPOS, esAlbum, leerPagina, vacia, visibles } from './paginas.js';
 
 const SELLO = '/admin/calendario/sello.png', LADO = [1215, 1215]; // «See you in the river», de fondo en los meses
@@ -162,7 +163,9 @@ $('#vista').onpointerup = () => {
 $('#vista').onpointercancel = () => { if (arrastre?.movido) cambio(); arrastre = null; };
 
 // --------------------------------------------------------------- elegir foto
-const OTRO = 'otro', VOTADAS = 'votadas'; let abierto = 0, candidatas = [];
+const OTRO = 'otro', VOTADAS = 'votadas'; let abierto = 0, candidatas = [], vistas = [], todas = false; // todas: enseñar también las no recomendadas
+const MARCA = { captura: 'captura', justa: 'justa', recorte: 'recorte', repetida: 'casi igual' };
+$('#rejilla').insertAdjacentHTML('beforebegin', '<div class="seg" id="criba" role="group" aria-label="Qué fotos enseñar" hidden></div><p class="nota" id="criba-n" role="status"></p>');
 const usados = () => [...new Set(Object.values(todo).flatMap((l) => Object.values(l).flatMap((h) => h.p.fotos.filter(Boolean).map((f) => f.album))).filter(Boolean))];
 const opcion = (v, t) => `<option value="${esc(v)}">${esc(t)}</option>`;
 const albumes = () => `${opcion('', 'Elige de dónde')}${candidatasDe().length ? opcion(VOTADAS, `Candidatas de los socios (${candidatasDe().length})`) : ''}${opcion(OTRO, 'Pegar un enlace de Google Fotos')}${op.albumes({ tipo, mes: actual, usados: usados() })}`;
@@ -172,15 +175,16 @@ async function abrirFotos() {
   try { candidatas = await op.candidatas(); } catch { /* sin candidatas, quedan los álbumes */ }
   const n = visibles(hoja().p).length;
   $('#fotos-t').textContent = `${nombre(actual)}${n > 1 ? ` · foto ${sel + 1}` : ''}`;
-  $('#album').innerHTML = albumes(); $('#album').value = ''; $('#otro').hidden = $('#ver').hidden = true; $('#rejilla').innerHTML = ''; $('#aviso').textContent = '';
+  $('#album').innerHTML = albumes(); $('#album').value = ''; $('#otro').hidden = $('#ver').hidden = true; limpiarRejilla(); $('#aviso').textContent = '';
   $('#fotos').showModal();
   if (candidatasDe().length) { $('#album').value = VOTADAS; verCandidatas(); }
 }
 const verCandidatas = () => { abierto++; enseñar(candidatasDe().map((f) => ({ u: f.src, w: f.w, h: f.h, id: f.id, votos: f.votos, antes: f.antes })), ''); };
+const limpiarRejilla = () => { vistas = []; $('#rejilla').innerHTML = $('#criba-n').textContent = ''; $('#criba').hidden = true; };
 async function verAlbum(u) {
-  const turno = ++abierto; $('#rejilla').innerHTML = ''; $('#aviso').textContent = 'Abriendo el álbum…';
+  const turno = ++abierto; limpiarRejilla(); $('#aviso').textContent = 'Abriendo el álbum…';
   let a;
-  try { a = await (await fetch(`/api/album?v=2&u=${encodeURIComponent(u)}`)).json(); } catch { a = { error: 'sin conexión' }; }
+  try { a = await (await fetch(`/api/album?v=3&u=${encodeURIComponent(u)}`)).json(); } catch { a = { error: 'sin conexión' }; }
   if (turno !== abierto) return;
   enseñar((a.photos || []).filter((f) => !f.v), u, a.error);
 }
@@ -189,9 +193,22 @@ function enseñar(fotos, u, error) {
   const el = lamina(actual).find((x) => x.i === sel), ppp = (f) => Math.round(25.4 / encaje({ ...el, fz: 1 }, f.w, f.h).k);
   const l = fotos.map((f) => ({ ...f, n: ppp(f) })), sirven = l.filter((f) => f.n >= MINIMA), resto = l.length - sirven.length;
   $('#aviso').textContent = error ? `No se ha podido abrir: ${error}.` : !l.length ? 'No hay fotos.' : `${sirven.length} de ${l.length} fotos tienen tamaño para este hueco.${resto ? ' Las demás no salen.' : ''}`;
-  $('#rejilla').innerHTML = sirven.map((f) => `<button type="button" data-u="${esc(f.u)}" data-w="${f.w}" data-h="${f.h}" data-id="${f.id || ''}" aria-label="Foto de ${f.w} por ${f.h}"><img loading="lazy" src="${esc(f.u)}=w400-h300-c" alt="" referrerpolicy="no-referrer">${f.votos != null || f.n < JUSTA ? `<span>${[f.votos != null && `♥ ${f.votos}`, f.antes && `ya en ${esc(f.antes)}`, f.n < JUSTA && 'justa'].filter(Boolean).join(' · ')}</span>` : ''}</button>`).join('');
   $('#rejilla').dataset.album = u;
+  vistas = cribar(sirven, el.w, el.h); pintarRejilla();
 }
+/** Las recomendadas, o todas con su pega puesta. Las candidatas de los socios ya las ha aceptado el equipo: salen siempre todas. */
+function pintarRejilla() {
+  const buenas = vistas.filter((f) => !f.pega), criba = !!$('#rejilla').dataset.album && buenas.length < vistas.length, l = criba && !todas ? buenas : vistas;
+  $('#criba').hidden = !criba;
+  $('#criba').innerHTML = criba ? [[false, 'Recomendadas', buenas], [true, 'Todas', vistas]].map(([v, t, x]) => `<button type="button" data-todas="${v ? 1 : ''}" aria-pressed="${v === todas}">${t} (${x.length})</button>`).join('') : '';
+  const cuantas = Object.entries(PEGAS).map(([k, t]) => [vistas.filter((f) => f.pega === k).length, t]).filter(([n]) => n).map(([n, t]) => `${n} ${t}`).join(', ');
+  $('#criba-n').textContent = criba ? `${todas ? 'No recomendadas' : 'Escondidas'}: ${cuantas}.` : '';
+  $('#rejilla').innerHTML = l.map((f) => {
+    const marca = [f.votos != null && `♥ ${f.votos}`, f.antes && `ya en ${esc(f.antes)}`, MARCA[f.pega]].filter(Boolean).join(' · ');
+    return `<button type="button" data-u="${esc(f.u)}" data-w="${f.w}" data-h="${f.h}" data-id="${f.id || ''}" aria-label="Foto de ${f.w} por ${f.h}${f.pega ? `, ${MARCA[f.pega]}` : ''}"><img loading="lazy" src="${esc(f.u)}=w400-h300-c" alt="" referrerpolicy="no-referrer">${marca ? `<span>${marca}</span>` : ''}</button>`;
+  }).join('');
+}
+$('#criba').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; todas = !!b.dataset.todas; pintarRejilla(); $('#criba [aria-pressed=true]')?.focus(); };
 $('#elegir').onclick = abrirFotos;
 $('#cerrar').onclick = () => $('#fotos').close();
 $('#album').onchange = (e) => { const u = e.target.value; $('#otro').hidden = $('#ver').hidden = u !== OTRO; if (u === OTRO) $('#enlace').focus(); else if (u === VOTADAS) verCandidatas(); else if (u) verAlbum(u); };

@@ -39,7 +39,7 @@ header .seg button { background: #ffffff1f; color: #fff; } header .seg [aria-pre
 
 #fotos { width: min(920px, 100vw); max-width: none; height: min(860px, 100dvh); max-height: none; margin: auto; padding: 0 16px 16px; border: 0; border-radius: 12px; color: inherit; } #fotos::backdrop { background: #0b2230b3; }
 .d-top { display: flex; align-items: center; justify-content: space-between; } #fotos h2 { font-size: 16px; margin: 0; } #cerrar { width: 44px; padding: 0; margin-right: -12px; font-size: 24px; background: none; }
-#abrir { display: grid; gap: 8px; } #rejilla { display: grid; gap: 4px; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); margin-top: 8px; }
+#abrir { display: grid; gap: 8px; } #criba { margin-top: 8px; } #rejilla { display: grid; gap: 4px; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); margin-top: 8px; }
 #rejilla button { position: relative; padding: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; background: #dfe6ea; } #rejilla img { display: block; width: 100%; height: 100%; object-fit: cover; } #rejilla span { position: absolute; left: 4px; bottom: 4px; padding: 0 6px; border-radius: 4px; background: #0b2230d9; color: #fff; font-size: 11px; line-height: 18px; }
 @media (min-width: 700px) { #rejilla { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); } }
 /* Versiones de un calendario (versiones.js). */

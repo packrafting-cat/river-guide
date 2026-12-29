@@ -43,6 +43,16 @@ export function agrupar(fotos) {
   return out.sort((a, b) => Math.min(...a.map((f) => orden.get(f))) - Math.min(...b.map((f) => orden.get(f))));
 }
 
+/** Por qué no se recomienda una foto para un hueco, en el orden en que se mira. */
+export const PEGAS = { captura: 'capturas de pantalla', justa: 'justas de resolución', recorte: 'se recortan mucho', repetida: 'casi iguales a otra' };
+/** Fotos que caben en un hueco de w × h mm (n: sus ppp ahí) → las mismas, en el mismo orden, con «pega»: una clave de PEGAS, o '' si se recomienda. De cada ráfaga queda la del medio. */
+export function cribar(fotos, w, h) {
+  const queda = (f) => { const r = (f.w / f.h) / (w / h); return Math.min(r, 1 / r); };
+  const l = fotos.map((f) => ({ ...f, pega: captura(f) ? 'captura' : f.n < JUSTA ? 'justa' : queda(f) < CORTA ? 'recorte' : '' }));
+  for (const g of agrupar(l.filter((f) => !f.pega))) g.forEach((f, i) => { if (i !== Math.floor(g.length / 2)) f.pega = 'repetida'; });
+  return l;
+}
+
 /** Une el calendario público (solo lleva álbum si hay artículo) con las filas privadas del panel, que los llevan todos. */
 export function filas(publico, privadas, nombres = new Map()) {
   if (privadas?.length) return privadas.filter((r) => isDay(r.d) && !r.v).map((r) => ({ ...r, quien: (r.ids || []).map((id) => nombres.get(id)).filter(Boolean) }));

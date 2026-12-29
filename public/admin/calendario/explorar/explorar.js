@@ -8,7 +8,7 @@ import { FULL, googleDay, photosOn } from '/admin/companeros/fotos/albumes.js?v=
 import { view } from '/admin/companeros/fotos/visor.js?v=3';
 import { MESES } from '../modelo.js';
 import { ANYOS, esAlbum, vacia, visibles } from '../paginas.js';
-import { FILTROS, REPARTOS, agrupar, anyos, anyosDe, cabe, deGaleria, delMes, diaDe, filas, misma, pasa, poner, uso } from './explorar-modelo.js?v=3';
+import { FILTROS, REPARTOS, agrupar, anyos, anyosDe, cabe, deGaleria, delMes, diaDe, filas, misma, pasa, poner, uso } from './explorar-modelo.js?v=4';
 
 const ANYO = ANYOS.at(-1), $ = (s) => document.querySelector(s), esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const nombre = (m) => (m ? MESES[m - 1] : 'Portada'), plural = (n, a, b) => `${n} ${n === 1 ? a : b}`, di = (t) => { $('#estado').textContent = t; };

@@ -52,3 +52,14 @@ test('galería de favoritas: por año y por mes, de la más nueva a la más anti
   assert.deepEqual(v('2026'), ['2026-07-01', '2026-03-31', '2026-03-02'], 'portada: el año entero'); assert.equal(v().at(-1), 'sin'); assert.equal(v().length, 5);
   assert.deepEqual(anyosDe(l), ['2026', '2025']);
 });
+
+test('cribar: esconde capturas, justas, muy recortadas y repetidas, y deja una de cada ráfaga', async () => {
+  const { cribar } = await import('../public/admin/calendario/explorar/explorar-modelo.js');
+  const f = (n, w, h, t) => ({ n, w, h, t }), l = cribar([
+    f(330, 4000, 3000, 0), f(330, 4000, 3000, 2000), f(330, 4000, 3000, 4000), // ráfaga: queda la del medio
+    f(170, 2048, 1536, 60000), f(250, 3000, 4000, 120000), f(210, 2400, 1080, 180000), f(330, 4000, 3000),
+  ], 303, 213);
+  assert.deepEqual(l.map((x) => x.pega), ['repetida', '', 'repetida', 'justa', 'recorte', 'captura', '']);
+  // La vertical que se recorta en una lámina entera sí vale para «Dos al lado».
+  assert.equal(cribar([f(330, 3000, 4000)], 151, 213)[0].pega, '');
+});
