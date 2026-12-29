@@ -20,6 +20,7 @@
   "km": 8,
   "duration": null,
   "transport": "Dos coches",
+  "boatType": "Playboating",
   "extra": {
     "contact": {
       "name": "Fredy de Govin Kayak Galicia"

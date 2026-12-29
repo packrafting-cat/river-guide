@@ -20,6 +20,7 @@
   "km": 9,
   "duration": null,
   "transport": "Patinete-Packraft",
+  "supply": "Suelta de presa",
   "extra": {
     "contact": {
       "name": "RiverGuru"

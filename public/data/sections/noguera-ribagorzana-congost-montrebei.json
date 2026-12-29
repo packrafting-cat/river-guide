@@ -20,6 +20,7 @@
   "km": 27,
   "duration": null,
   "transport": "Packraft Solo",
+  "riverType": "Cañón",
   "extra": {
     "contact": {
       "name": "Rowild | Guias del Montsec"

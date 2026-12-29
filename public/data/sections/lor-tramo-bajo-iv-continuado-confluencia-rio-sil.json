@@ -20,6 +20,7 @@
   "km": 10,
   "duration": null,
   "transport": "Dos coches",
+  "riverType": "Continuo",
   "extra": {
     "contact": {
       "name": "Freddy Govinda Govin Kayak"

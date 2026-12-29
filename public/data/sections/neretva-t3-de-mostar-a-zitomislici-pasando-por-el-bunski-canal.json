@@ -20,6 +20,7 @@
   "km": 20,
   "duration": null,
   "transport": "Trainrafting",
+  "riverType": "Lecho de roca",
   "extra": {
     "contact": {
       "name": "Whitewater Bosnia"

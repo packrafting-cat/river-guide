@@ -20,6 +20,8 @@
   "km": 26.25,
   "duration": null,
   "transport": "Packraft MultiDay",
+  "riverType": "Cañón",
+  "boatType": "Travesía de varios días",
   "extra": null,
   "author": {
     "name": "Sergi Tur",

@@ -20,6 +20,7 @@
   "km": 18,
   "duration": null,
   "transport": "Trainrafting",
+  "boatType": "Eslalon",
   "extra": {
     "contact": {
       "name": "Aixe Canoe Kayak"

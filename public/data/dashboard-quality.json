@@ -6951,7 +6951,7 @@
       "image": false,
       "gallery": false,
       "duration": false,
-      "grade": false,
+      "grade": true,
       "source": true,
       "gauge": false,
       "ranges": false

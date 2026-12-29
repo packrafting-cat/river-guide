@@ -20,6 +20,7 @@
   "km": 14,
   "duration": null,
   "transport": "Packraft trek",
+  "riverType": "Continuo",
   "extra": {
     "contact": {
       "name": "hike2river Guides"

@@ -20,6 +20,7 @@
   "km": 3,
   "duration": null,
   "transport": "Dos coches",
+  "riverType": "Cañón",
   "extra": {
     "park": "Se puede dormir cerca del puente de embarque"
   },

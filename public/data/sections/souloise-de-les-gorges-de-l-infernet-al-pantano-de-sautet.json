@@ -20,6 +20,7 @@
   "km": 10,
   "duration": null,
   "transport": "Packraft trek",
+  "riverType": "Cañón",
   "extra": {
     "contact": {
       "name": "hike2river Guides"

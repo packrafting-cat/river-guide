@@ -1,6 +1,6 @@
 {
  "pages": 5080,
- "missing": 3586,
+ "missing": 3587,
  "list": [
   {
    "t": "Menú",
@@ -376,7 +376,7 @@
   },
   {
    "t": "Ángel Benedito",
-   "pages": 48,
+   "pages": 49,
    "langs": [
     "en",
     "ca",
@@ -399,6 +399,18 @@
    "example": "/caudales/"
   },
   {
+   "t": "David Fabregat",
+   "pages": 45,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/david-fabregat/"
+  },
+  {
    "t": "Dirk Howing",
    "pages": 45,
    "langs": [
@@ -409,18 +421,6 @@
     "pl"
    ],
    "example": "/companeros/dirk-howing/"
-  },
-  {
-   "t": "David Fabregat",
-   "pages": 44,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/david-fabregat/"
   },
   {
    "t": "Fernando Alonso y Mario Calvo",
@@ -448,7 +448,7 @@
   },
   {
    "t": "Vanessa Boldú",
-   "pages": 41,
+   "pages": 42,
    "langs": [
     "en",
     "ca",
@@ -723,6 +723,18 @@
    "example": "/rios/bregenzerach/au-bezau-rm1502/"
   },
   {
+   "t": "Lluís Carbó",
+   "pages": 21,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/lluis-carbo/"
+  },
+  {
    "t": "Klamm",
    "pages": 21,
    "langs": [
@@ -733,18 +745,6 @@
     "pl"
    ],
    "example": "/rios/donnersbach/ausleitungsstrecke-rm4935/"
-  },
-  {
-   "t": "Lluís Carbó",
-   "pages": 20,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/lluis-carbo/"
   },
   {
    "t": "Raquel Linares",
@@ -1251,6 +1251,18 @@
    "example": "/companeros/josep-vilella/"
   },
   {
+   "t": "Juan Mut",
+   "pages": 15,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/juan-mut/"
+  },
+  {
    "t": "Miquel",
    "pages": 15,
    "langs": [
@@ -1333,18 +1345,6 @@
     "pl"
    ],
    "example": "/companeros/andoni/"
-  },
-  {
-   "t": "Juan Mut",
-   "pages": 14,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/juan-mut/"
   },
   {
    "t": "Ebro › Segre › Cinca › Esera",

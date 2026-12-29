@@ -20,6 +20,7 @@
   "km": 13,
   "duration": null,
   "transport": "Dos coches",
+  "riverType": "Continuo",
   "extra": null,
   "books": [
     {

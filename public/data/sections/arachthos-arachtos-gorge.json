@@ -20,6 +20,8 @@
   "km": 9,
   "duration": null,
   "transport": "Dos coches",
+  "riverType": "Cañón",
+  "supply": "Manantiales",
   "extra": {
     "contact": {
       "name": "Via Natura Rafting Tzoumerka"

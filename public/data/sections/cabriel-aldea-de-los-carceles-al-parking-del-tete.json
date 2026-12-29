@@ -20,6 +20,7 @@
   "km": 30,
   "duration": null,
   "transport": "Dos coches",
+  "boatType": "Playboating",
   "extra": {
     "park": "Parking del Tete"
   },

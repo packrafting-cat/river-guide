@@ -20,6 +20,8 @@
   "km": 1.75,
   "duration": null,
   "transport": "Packraft MultiDay",
+  "riverType": "Cañón",
+  "boatType": "Travesía de varios días",
   "extra": null,
   "books": [
     {

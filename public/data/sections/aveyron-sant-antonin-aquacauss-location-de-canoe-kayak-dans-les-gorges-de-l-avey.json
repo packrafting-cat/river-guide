@@ -20,6 +20,7 @@
   "km": 16,
   "duration": null,
   "transport": "Bikeraft",
+  "riverType": "Cañón",
   "extra": {
     "contact": {
       "name": "facebook.com",

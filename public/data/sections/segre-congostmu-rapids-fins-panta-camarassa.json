@@ -20,6 +20,7 @@
   "km": 25,
   "duration": null,
   "transport": "Bikeraft",
+  "riverType": "Cañón",
   "extra": null,
   "books": [
     {

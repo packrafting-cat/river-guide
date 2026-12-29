@@ -20,6 +20,7 @@
   "km": 30,
   "duration": null,
   "transport": "Raft+Bike",
+  "riverType": "Cañón",
   "extra": {
     "do": "Escalada en paredes de la Roche y via ferrata"
   },

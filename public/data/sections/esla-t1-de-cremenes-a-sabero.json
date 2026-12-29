@@ -20,6 +20,8 @@
   "km": 12.8,
   "duration": null,
   "transport": "Dos coches",
+  "boatType": "Eslalon",
+  "supply": "Suelta de presa",
   "extra": null,
   "books": [
     {

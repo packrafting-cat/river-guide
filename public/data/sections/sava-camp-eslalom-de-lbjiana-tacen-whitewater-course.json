@@ -17,6 +17,8 @@
   "km": 1,
   "duration": null,
   "transport": "Packraft Solo",
+  "boatType": "Eslalon",
+  "supply": "Suelta de presa",
   "extra": null,
   "author": {
     "name": "Sergi Tur",

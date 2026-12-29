@@ -20,6 +20,7 @@
   "km": 32,
   "duration": null,
   "transport": "Dos coches",
+  "riverType": "Cañón",
   "extra": {
     "contact": {
       "name": "Chrif Abdoo de la gite_la_cathedrale"

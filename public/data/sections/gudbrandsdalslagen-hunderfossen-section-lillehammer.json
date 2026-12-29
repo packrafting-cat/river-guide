@@ -20,6 +20,7 @@
   "km": 14,
   "duration": null,
   "transport": "Raft+Bike",
+  "riverType": "Gran volumen",
   "extra": null,
   "books": [
     {

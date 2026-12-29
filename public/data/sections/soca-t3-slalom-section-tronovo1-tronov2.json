@@ -20,6 +20,7 @@
   "km": 1,
   "duration": null,
   "transport": "Packraft Solo",
+  "boatType": "Eslalon",
   "extra": {
     "contact": {
       "name": "Packraft Europe"

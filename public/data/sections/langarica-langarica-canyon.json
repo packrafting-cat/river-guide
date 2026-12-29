@@ -20,6 +20,7 @@
   "km": 5,
   "duration": null,
   "transport": "Dos coches",
+  "riverType": "Cañón",
   "extra": null,
   "author": {
     "name": "Sergi Tur",

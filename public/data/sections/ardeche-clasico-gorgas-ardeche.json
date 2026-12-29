@@ -20,6 +20,7 @@
   "km": 28,
   "duration": null,
   "transport": "Dos coches",
+  "riverType": "Cañón",
   "extra": {
     "eat": "Logis hotel Bellevue"
   },

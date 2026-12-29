@@ -20,6 +20,7 @@
   "km": 9.4,
   "duration": null,
   "transport": "Dos coches",
+  "riverType": "Continuo",
   "extra": {
     "contact": {
       "name": "Packrafting.cat",

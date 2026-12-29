@@ -20,6 +20,7 @@
   "km": 5.1,
   "duration": null,
   "transport": "Packraft trek",
+  "riverType": "Campos de bloques",
   "extra": {
     "contact": {
       "name": "Club Kayak Espadà Millars"

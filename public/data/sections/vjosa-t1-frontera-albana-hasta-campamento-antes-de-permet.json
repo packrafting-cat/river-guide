@@ -20,6 +20,8 @@
   "km": 38.52,
   "duration": null,
   "transport": "Packraft MultiDay",
+  "boatType": "Travesía de varios días",
+  "supply": "Lluvia",
   "extra": null,
   "author": {
     "name": "Sergi Tur",

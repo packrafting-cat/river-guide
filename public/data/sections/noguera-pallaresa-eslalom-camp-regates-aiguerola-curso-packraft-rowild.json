@@ -17,6 +17,7 @@
   "km": 1,
   "duration": null,
   "transport": "Packraft trek",
+  "boatType": "Eslalon",
   "extra": {
     "contact": {
       "name": "riu.sort.cat",

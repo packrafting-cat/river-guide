@@ -20,6 +20,8 @@
   "km": 9.1,
   "duration": null,
   "transport": "Dos coches",
+  "riverType": "Gran volumen, Cañón",
+  "supply": "Suelta de presa",
   "extra": {
     "contact": {
       "name": "Packrafting.cat",

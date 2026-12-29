@@ -20,6 +20,8 @@
   "km": 6.3,
   "duration": null,
   "transport": "Dos coches",
+  "riverType": "Cañón",
+  "supply": "Manantiales",
   "extra": null,
   "books": [
     {

@@ -20,6 +20,7 @@
   "km": 30,
   "duration": null,
   "transport": "Packraft MultiDay",
+  "boatType": "Travesía de varios días",
   "extra": null,
   "author": {
     "name": "Carlos Izquierdo",

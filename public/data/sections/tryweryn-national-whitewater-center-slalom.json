@@ -17,6 +17,7 @@
   "km": 2,
   "duration": null,
   "transport": "Packraft Solo",
+  "boatType": "Eslalon",
   "extra": {
     "stay": "Llangollen Hostel",
     "park": "Wern Isaf Farm"

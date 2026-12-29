@@ -20,6 +20,7 @@
   "km": 4.3,
   "duration": null,
   "transport": "Trainrafting",
+  "riverType": "Campos de bloques, Continuo",
   "extra": {
     "contact": {
       "name": "Govin Kayak Galicia"

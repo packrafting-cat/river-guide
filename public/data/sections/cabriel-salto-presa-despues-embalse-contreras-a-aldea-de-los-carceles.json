@@ -20,6 +20,8 @@
   "km": 26,
   "duration": null,
   "transport": "Dos coches",
+  "riverType": "Cañón",
+  "supply": "Suelta de presa",
   "extra": {
     "park": "Merendero de Aldea de los Carceles"
   },
