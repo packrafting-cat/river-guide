@@ -23,7 +23,7 @@ import { articleHtml, chroniclesHtml } from '../public/js/cronicas.js';
 import { loopToggleHtml } from '../public/js/track-draw.js';
 import { tramoPhotos } from '../public/js/gallery.js';
 import { engagementHtml } from '../public/js/engagement.js';
-import { basinHtml, basinName, basinPath, spanishBasin } from '../public/js/basins.js';
+import { basinHtml, basinName, basinPath, isSeaOrLake, spanishBasin } from '../public/js/basins.js';
 import { importedByCountry, importedMapHref, placePath, placeMapHref, countryList, regionCountries, regionIsCountry, isInnerCountry } from '../public/js/places.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -99,6 +99,7 @@ export function creditsHtml(s) {
   else if (s.dataSource === 'mayan-whitewater') li.push(`<b>Datos del tramo:</b> <a href="${esc(s.links?.mayanWhitewater || 'https://www.mayanwhitewater.com/')}" target="_blank" rel="noopener">Mayan Whitewater</a>, con permiso de su autor. Packrafting.cat aún no los ha comprobado en el río.`);
   else if (s.dataSource === 'sup-embalses-rios') li.push('<b>Datos del tramo:</b> libro <a href="/libros/#sup-embalses-rios">Rutas SUP en embalses y ríos</a>. Pensados para tabla de SUP; Packrafting.cat aún no los ha comprobado en el río.');
   else if (s.dataSource === 'al-sur-del-pirineo') li.push('<b>Datos del tramo:</b> libro <a href="/libros/#al-sur-del-pirineo">Al sur del Pirineo</a> (2013). Packrafting.cat aún no los ha comprobado en el río.');
+  else if (s.dataSource === 'whitewater-guide') li.push(`<b>Datos del tramo:</b> <a href="${esc(s.links?.wwGuide || 'https://whitewater.guide/')}" target="_blank" rel="noopener">whitewater.guide</a>, de Mike Krutyansky y colaboradores, con permiso. Packrafting.cat aún no los ha comprobado en el río.`);
   else if (s.dataSource === 'slalom-fernando-alonso') li.push(`<b>Datos del tramo:</b> <a href="${SLALOM_MAP}" target="_blank" rel="noopener">mapa de canales de slalom</a> de Fernando Alonso Gutiérrez (2021), con permiso de su autor. Packrafting.cat aún no los ha comprobado.`);
   else li.push(`<b>Datos del tramo:</b> hoja de rutas de Packrafting.cat${s.author ? ` · ruta aportada por ${authorHtml(s.author)}` : ''}${s.reviewed ? ` · revisada por ${reviewedHtml(s.reviewed)}` : ''}.`);
   if (s.track) li.push(`<b>Trazado:</b> ${s.track.source === 'gpx' || s.links?.gpx ? `track GPS grabado en el descenso${s.links?.wikiloc ? ` (publicado en ${src('wikiloc', 'Wikiloc')})` : ''}` : `cauce de ${src('openstreetmap', 'OpenStreetMap')} © colaboradores de OpenStreetMap`}.`);
@@ -108,7 +109,7 @@ export function creditsHtml(s) {
   if (s.books?.length) li.push(`<b>Bibliografía:</b> ${s.books.map((b) => `<a href="/libros/#${encodeURIComponent(b.id)}">${esc(b.title)}</a>`).join(', ')}.`);
   if (s.topo) li.push(`<b>Topo:</b> ${src('topos-dirk', 'Topos Dirk©')}, de Dirk Höwing.`);
   for (const st of [...(s.flow?.stations || []), ...(s.flow?.references || [])]) li.push(`<b>${st.note && !st.direct ? "Caudal · referencia orientativa" : "Caudal"}:</b> ${st.url ? `<a href="${esc(st.url)}" target="_blank" rel="noopener">${esc(st.name || st.src)}</a>` : esc(st.name || st.src)}${st.label ? ` · ${esc(st.label)}` : ''}${lic(st.src) || lic(String(st.src).split('-')[0])}. Valores en tiempo real sin validar.`);
-  if (s.flow?.min || s.flow?.good || s.flow?.max) li.push(s.rivermap ? '<b>Rangos de caudal:</b> RiverMap.' : '<b>Rangos de caudal:</b> Packrafting.cat y, si se indica, Rivermap.');
+  if (s.flow?.min || s.flow?.good || s.flow?.max) li.push(s.rivermap ? '<b>Rangos de caudal:</b> RiverMap.' : s.dataSource === 'whitewater-guide' ? '<b>Rangos de caudal:</b> whitewater.guide.' : '<b>Rangos de caudal:</b> Packrafting.cat y, si se indica, Rivermap.');
   if (s.start) li.push(`<b>Meteo:</b> ${src('open-meteo', 'Open-Meteo')} y ${src('windy', 'Windy')}. <b>Perfil:</b> altitudes del GPS o de Open-Meteo (Copernicus DEM).`);
   li.push('<b>Mapas:</b> © colaboradores de OpenStreetMap (ODbL), OpenTopoMap (CC BY-SA) e imágenes de Esri.');
   if (s.gallery?.length || s.image) li.push('<b>Fotos:</b> crédito del autor en la galería o Packrafting.cat (Google Fotos), según corresponda.');
@@ -613,7 +614,7 @@ function riverPage(name, list, t, site, days = []) {
     <section class="hero-guide hero-index${h.cls}"${h.style}><div class="wrap">
       <p class="eyebrow"><a href="/rios/">Índice de ríos</a></p>
       <h1>${esc(label)}</h1>
-      <p class="lead">${countries.map((c) => `<a href="${countryHref(c)}">${esc(c)}</a>`).join(' · ')} · ${list.length} tramo${list.length > 1 ? 's' : ''}${km ? ` · ${fmtKm(km)} km` : ''}${bn ? ` · cuenca: <a href="${basinPath(bn)}">${esc(bn)}</a>` : ''}</p>
+      <p class="lead">${countries.map((c) => `<a href="${countryHref(c)}">${esc(c)}</a>`).join(' · ')} · ${list.length} tramo${list.length > 1 ? 's' : ''}${km ? ` · ${fmtKm(km)} km` : ''}${basinPath(bn) ? ` · cuenca: <a href="${basinPath(bn)}">${esc(bn)}</a>` : ''}</p>
       ${chain ? `<p class="basin-chain">${esc(chain)}</p>` : ''}
       ${nRm ? `<p class="place-rm">${RM_ICO} <span>${nRm === list.length ? 'Tramos importados de RiverMap, aún sin comprobar por nosotros.' : nRm === 1 ? 'Incluye 1 tramo importado de RiverMap' : `Incluye ${nRm} tramos importados de RiverMap`}</span></p>` : ''}
       <div class="cta"><a class="btn primary big" href="/?${new URLSearchParams({ q: name })}">Ver en el mapa</a>${riverBlog ? `<a class="btn big ghost" href="${esc(riverBlog.url)}" target="_blank" rel="noopener">📖 Artículo en el blog</a>` : ''}</div>
@@ -862,7 +863,7 @@ function placeStats(list) {
     ['Tramos', `${list.length}`],
     ['Ríos', `${byRiverOf(list).length}`],
     km && ['Kilómetros', `<span data-km="${km}">${fmtKm(km)} km</span><small>suma de los tramos</small>`],
-    gradeRange && ['Aguas bravas', `Clase ${esc(gradeRange)}<small>${plural(ww.length, 'tramo', 'tramos')}</small>`],
+    gradeRange && ['Aguas bravas', `Clase ${esc(gradeRange)}<small>${plural(gmaxs.length, 'tramo', 'tramos')}</small>`],
     at && ['Aguas tranquilas', `${plural(at, 'tramo', 'tramos')}`],
     blog && ['Con crónica en el blog', `${blog}`],
     ratings.length && ['Valoración media', `<span class="stars">${stars(Math.round(avg(ratings)))}</span>`],
@@ -975,7 +976,7 @@ export function basinGroups(sections) {
   const m = new Map();
   for (const s of sections) {
     const n = basinName(s.basin);
-    if (!n || /^(mar|lago)\b/i.test(n)) continue;
+    if (!n || isSeaOrLake(n)) continue;
     if (!m.has(n)) m.set(n, []);
     m.get(n).push(s);
   }

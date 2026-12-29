@@ -44,8 +44,11 @@ export function spanishBasin(name) {
 
 /** Nombre con que se agrupa la cuenca (el oficial si es una demarcación española). */
 export const basinName = (name) => spanishBasin(name)?.name || String(name || '').trim();
-/** Ruta de la página de la cuenca: /cuencas/<nombre>/. */
+/** Mares y lagos no son cuencas: no tienen página en /cuencas/. */
+export const isSeaOrLake = (name) => /^(mar|lago)\b/i.test(basinName(name));
+/** Ruta de la página de la cuenca: /cuencas/<nombre>/. Vacía si no la tiene. */
 export function basinPath(name) {
+  if (isSeaOrLake(name)) return '';
   const s = norm(basinName(name)).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
   return s ? `/cuencas/${s}/` : '';
 }

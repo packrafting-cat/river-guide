@@ -17,6 +17,7 @@
   "km": null,
   "duration": null,
   "transport": null,
+  "boatType": "Eslalon",
   "extra": null,
   "books": [
     {
