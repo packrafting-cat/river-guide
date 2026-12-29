@@ -5,7 +5,7 @@
  * La vista principal sigue siendo el mapa con la ficha lateral (/?t=<id>); desde una se pasa
  * a la otra con un botón. Los tramos sin verificar (Map ≠ 1) tienen página, pero «noindex».
  */
-import { CREDIT as ABOUT_CREDIT, NAV as ABOUT_NAV, REGIONES, TITLE as ABOUT } from '../i18n/regiones.mjs';
+import { NAV as ABOUT_NAV, REGIONES, TITLE as ABOUT } from '../i18n/regiones.mjs';
 import { compareSections } from './river-order.mjs';
 import { mergeChronicles } from './cronicas.mjs';
 import { descentInfoHtml } from './descent-info.mjs';
@@ -874,7 +874,6 @@ export function aboutPlace(p) {
   const r = REGIONES[p]; if (!r) return '';
   return `<section id="como-es" class="tr-block"><h2>${esc(ABOUT[0])}</h2>
         ${r.blocks.map(([h, ...ps]) => `<h3>${esc(h[0])}</h3>${ps.map((x) => `<p>${esc(x[0])}</p>`).join('')}`).join('\n        ')}
-        <p class="note"><span>${esc(ABOUT_CREDIT[0])}</span> <a href="${esc(r.credit[1])}" target="_blank" rel="noopener" translate="no">${esc(r.credit[0])}</a></p>
       </section>`;
 }
 
