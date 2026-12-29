@@ -67,7 +67,7 @@ const ratingSels = $$('select[data-rating]');
 const srcSel = $('#idx-src');
 const paisSel = $('#idx-pais');
 const big = (n) => n.toLocaleString('es-ES', { useGrouping: 'always' });
-const BLOG = { 1: [1, 'Con artículo en el blog'], 2: [2, 'Artículo en construcción'], 0: [3, 'Sin artículo todavía'], rm: [4, 'Importados de RiverMap'] };
+const BLOG = { 1: [1, 'Con artículo en el blog'], 2: [2, 'Artículo en construcción'], 0: [3, 'Sin artículo todavía'], rm: [4, 'Importados de RiverMap'], wg: [5, 'Importados de whitewater.guide'] };
 const countriesOf = (el) => (el.dataset.cs || el.dataset.c || 'Sin país').split('|');
 const sourcesOf = (el) => (el.dataset.src || 'guia').split(' ');
 const letter = (el) => { const l = el.dataset.r.charAt(0).toUpperCase(); return /[A-Z]/.test(l) ? l : '#'; };
@@ -291,19 +291,21 @@ if (managed && input) {
   input.addEventListener('input', render);
 }
 
-// ------------------------------------------------------- fuente y país (tramos de RiverMap)
-// Los importados no van en el HTML: son más del triple que los nuestros y se añaden aquí, desde /data/rivermap.json.
+// ------------------------------------------------------- fuente y país (tramos de RiverMap y de whitewater.guide)
+// Los importados no van en el HTML: son más del triple que los nuestros y se añaden aquí, desde /data/rivermap.json y /data/wwguide.json.
 // Sus elementos se crean al pintarlos (nodesOf); hasta entonces solo son datos.
 const kmText = (k) => (Math.round(k * 10) / 10).toString().replace('.', ',');
 const row = (o, html) => ({ dataset: Object.fromEntries(Object.entries(o).map(([k, v]) => [k, String(v ?? '')])), node: null, html });
 const gradeTag = (s) => `<i class="gb ${gradeClass(s)}" translate="no">${esc(s.g || '–')}</i>`;
-const RM_TAG = '<span class="bm rm">RiverMap</span>';
+const TAG = { rivermap: '<span class="bm rm">RiverMap</span>', wwguide: '<span class="bm rm ww">whitewater.guide</span>' };
+const srcOf = (s) => (s.ww ? 'wwguide' : 'rivermap');
+const moreText = (src, n) => (src === 'wwguide' ? (n === 1 ? '1 tramo de whitewater.guide' : `${n} tramos de whitewater.guide`) : n === 1 ? '1 tramo de RiverMap' : `${n} tramos de RiverMap`);
 const nodes = (html) => { const t = document.createElement('template'); t.innerHTML = html; return [...t.content.children]; };
 
 function importedSections(list) {
   return list.map((s) => {
     const cs = countryList(s.c, s.cs);
-    return row({ id: s.id, rn: norm(s.r), src: 'rivermap', q: norm([s.r, s.s, ...cs, s.g].join(' ')), r: norm(`${s.r} ${s.s || ''}`), gx: s.g1, gn: s.g0, km: s.k, c: s.c, cs: cs.join('|'), rg: '', b: 'rm', img: 0 }, `<li data-id="${esc(s.id)}"><a class="card" href="/?t=${s.id}"><span class="th th-rm"></span><span class="cb"><span class="nm" translate="no"><b>${esc(s.r)}</b> · ${esc(s.s)}</span><small>${esc(cs.join(', '))}${s.k ? `<span translate="no"> · ${kmText(s.k)} km</span>` : ''}</small><span class="tags">${gradeTag(s)}${RM_TAG}</span></span></a></li>`);
+    return row({ id: s.id, rn: norm(s.r), src: srcOf(s), q: norm([s.r, s.s, ...cs, s.g].join(' ')), r: norm(`${s.r} ${s.s || ''}`), gx: s.g1, gn: s.g0, km: s.k, c: s.c, cs: cs.join('|'), rg: '', b: s.ww ? 'wg' : 'rm', img: 0 }, `<li data-id="${esc(s.id)}"><a class="card" href="/?t=${s.id}"><span class="th th-rm${s.ww ? ' th-ww' : ''}"></span><span class="cb"><span class="nm" translate="no"><b>${esc(s.r)}</b> · ${esc(s.s)}</span><small>${esc(cs.join(', '))}${s.k ? `<span translate="no"> · ${kmText(s.k)} km</span>` : ''}</small><span class="tags">${gradeTag(s)}${TAG[srcOf(s)]}</span></span></a></li>`);
   });
 }
 /** Un río que ya está en la guía no se repite: sus tramos importados se intercalan en su lista, en el orden del río. */
@@ -313,18 +315,18 @@ function importedRivers(list) {
   for (const [slugName, l] of groups) {
     l.sort((a, b) => inRiver(a.id, b.id) || coll.compare(a.s || '', b.s || ''));
     const cs = [...new Set(l.flatMap((s) => countryList(s.c, s.cs)))], km = l.reduce((a, s) => a + (s.k || 0), 0), el = own.get(slugName);
-    const items = l.map((s) => `<li data-id="${esc(s.id)}"><a href="/?t=${s.id}">${gradeTag(s)}<span translate="no">${esc(s.s)}${s.k ? ` <small>${kmText(s.k)} km</small>` : ''}</span>${RM_TAG}</a></li>`).join('');
+    const items = l.map((s) => `<li data-id="${esc(s.id)}"><a href="/?t=${s.id}">${gradeTag(s)}<span translate="no">${esc(s.s)}${s.k ? ` <small>${kmText(s.k)} km</small>` : ''}</span>${TAG[srcOf(s)]}</a></li>`).join(''), srcs = ['rivermap', 'wwguide'].filter((k) => l.some((s) => srcOf(s) === k));
     const q = norm([l[0].r, ...cs, ...l.map((s) => s.s)].join(' '));
     if (el) {
       const all = [...new Set([...countriesOf(el), ...cs])];
-      Object.assign(el.dataset, { src: 'guia rivermap', cs: all.join('|'), q: `${el.dataset.q} ${q}` });
+      Object.assign(el.dataset, { src: ['guia', ...srcs].join(' '), cs: all.join('|'), q: `${el.dataset.q} ${q}` });
       $('summary small', el).textContent = all.join(' · ');
-      $('summary', el).insertAdjacentHTML('beforeend', `<em class="rm-more">${l.length === 1 ? '1 tramo de RiverMap' : `${l.length} tramos de RiverMap`}</em>`);
+      $('summary', el).insertAdjacentHTML('beforeend', srcs.map((k) => `<em class="rm-more${k === 'wwguide' ? ' ww' : ''}">${moreText(k, l.filter((s) => srcOf(s) === k).length)}</em>`).join(''));
       const ul = $('ul', el);
       ul.insertAdjacentHTML('beforeend', items);
       ul.append(...[...ul.children].sort((a, b) => inRiver(a.dataset.id, b.dataset.id)));
     } else {
-      added.push(row({ src: 'rivermap', cs: cs.join('|'), r: norm(l[0].r), q }, `<details class="river"><summary><b translate="no">${esc(l[0].r)}</b><small>${esc(cs.join(' · '))}</small><span>${l.length} ${l.length === 1 ? 'tramo' : 'tramos'}${km ? ` · ${kmText(km)} km` : ''}</span><em class="rm-more">RiverMap</em></summary><ul>${items}</ul><p class="river-links"><a class="river-map" href="/rios/${slugName}/">Página del río →</a><a class="river-map" href="/?${new URLSearchParams({ q: l[0].r })}">Verlo en el mapa →</a></p></details>`));
+      added.push(row({ src: srcs.join(' '), cs: cs.join('|'), r: norm(l[0].r), q }, `<details class="river"><summary><b translate="no">${esc(l[0].r)}</b><small>${esc(cs.join(' · '))}</small><span>${l.length} ${l.length === 1 ? 'tramo' : 'tramos'}${km ? ` · ${kmText(km)} km` : ''}</span>${srcs.map((k) => `<em class="rm-more${k === 'wwguide' ? ' ww' : ''}">${k === 'wwguide' ? 'whitewater.guide' : 'RiverMap'}</em>`).join('')}</summary><ul>${items}</ul><p class="river-links">${srcs.includes('rivermap') ? `<a class="river-map" href="/rios/${slugName}/">Página del río →</a>` : ''}<a class="river-map" href="/?${new URLSearchParams({ q: l[0].r })}">Verlo en el mapa →</a></p></details>`));
     }
   }
   return added;
@@ -341,7 +343,9 @@ let importing = null;
 const addImported = () => (importing ||= Promise.all([
   fetch('/data/rivermap.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   fetch('/data/orden-rios.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})), // sin el orden, los importados van al final
-]).then(([{ sections }, order]) => {
+  fetch('/data/wwguide.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+]).then(([{ sections: rm }, order, { sections: wg = [] }]) => {
+  const sections = rm.concat(wg);
   if (Object.keys(order).length) riverPos = new Map(Object.values(order).flatMap((ids) => ids.map((id, i) => [id, i])));
   const added = isRivers ? importedRivers(sections) : importedSections(sections);
   rows.push(...added);

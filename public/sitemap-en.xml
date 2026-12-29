@@ -6400,6 +6400,376 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/polonia/"/>
   </url>
   <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/andorra/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/andorra/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/andorra/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/andorra/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/andorra/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/andorra/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/andorra/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/andorra/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/argentina/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/argentina/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/argentina/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/argentina/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/argentina/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/argentina/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/argentina/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/argentina/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/australia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/australia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/australia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/australia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/australia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/australia/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/australia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/australia/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/bielorrusia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/bielorrusia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/bielorrusia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/bielorrusia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/bielorrusia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/bielorrusia/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/bielorrusia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/bielorrusia/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/canada/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/canada/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/canada/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/canada/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/canada/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/canada/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/canada/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/canada/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/chile/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/chile/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/chile/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/chile/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/chile/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/chile/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/chile/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/chile/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/colombia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/colombia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/colombia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/colombia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/colombia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/colombia/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/colombia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/colombia/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/costa-rica/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/costa-rica/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/costa-rica/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/costa-rica/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/costa-rica/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/costa-rica/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/costa-rica/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/costa-rica/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/ecuador/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/ecuador/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/ecuador/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/ecuador/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/ecuador/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/ecuador/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/ecuador/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/ecuador/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/guatemala/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/guatemala/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/guatemala/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/guatemala/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/guatemala/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/guatemala/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/guatemala/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/guatemala/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/indonesia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/indonesia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/indonesia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/indonesia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/indonesia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/indonesia/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/indonesia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/indonesia/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/iran/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/iran/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/iran/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/iran/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/iran/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/iran/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/iran/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/iran/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/irlanda/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/irlanda/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/irlanda/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/irlanda/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/irlanda/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/irlanda/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/irlanda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/irlanda/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/islandia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/islandia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/islandia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/islandia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/islandia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/islandia/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/islandia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/islandia/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/japon/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/japon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/japon/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/japon/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/japon/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/japon/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/japon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/japon/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/kazajistan/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/kazajistan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/kazajistan/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/kazajistan/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/kazajistan/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/kazajistan/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/kazajistan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/kazajistan/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/kenia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/kenia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/kenia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/kenia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/kenia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/kenia/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/kenia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/kenia/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/kirguistan/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/kirguistan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/kirguistan/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/kirguistan/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/kirguistan/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/kirguistan/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/kirguistan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/kirguistan/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/laos/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/laos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/laos/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/laos/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/laos/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/laos/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/laos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/laos/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/letonia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/letonia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/letonia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/letonia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/letonia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/letonia/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/letonia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/letonia/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/madagascar/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/madagascar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/madagascar/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/madagascar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/madagascar/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/madagascar/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/madagascar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/madagascar/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/malasia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/malasia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/malasia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/malasia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/malasia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/malasia/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/malasia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/malasia/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/nepal/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/nepal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/nepal/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/nepal/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/nepal/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/nepal/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/nepal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/nepal/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/pakistan/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/pakistan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/pakistan/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/pakistan/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/pakistan/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/pakistan/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/pakistan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/pakistan/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/peru/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/peru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/peru/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/peru/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/peru/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/peru/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/peru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/peru/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/reunion/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/reunion/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/reunion/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/reunion/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/reunion/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/reunion/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/reunion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/reunion/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/rumania/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/rumania/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/rumania/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/rumania/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/rumania/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/rumania/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/rumania/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/rumania/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/rusia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/rusia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/rusia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/rusia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/rusia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/rusia/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/rusia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/rusia/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/sudafrica/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/sudafrica/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/sudafrica/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/sudafrica/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/sudafrica/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/sudafrica/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/sudafrica/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/sudafrica/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/tailandia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/tailandia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/tailandia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/tailandia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/tailandia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/tailandia/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/tailandia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/tailandia/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/tayikistan/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/tayikistan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/tayikistan/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/tayikistan/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/tayikistan/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/tayikistan/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/tayikistan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/tayikistan/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/turquia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/turquia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/turquia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/turquia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/turquia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/turquia/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/turquia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/turquia/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/ucrania/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/ucrania/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/ucrania/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/ucrania/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/ucrania/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/ucrania/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/ucrania/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/ucrania/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/uganda/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/uganda/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/uganda/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/uganda/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/uganda/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/uganda/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/uganda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/uganda/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/venezuela/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/venezuela/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/venezuela/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/venezuela/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/venezuela/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/venezuela/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/venezuela/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/venezuela/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/zambia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/zambia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/zambia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/zambia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/zambia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/zambia/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/zambia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/zambia/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/paises/zimbabue/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/zimbabue/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/zimbabue/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/zimbabue/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/zimbabue/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/zimbabue/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/zimbabue/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/zimbabue/"/>
+  </url>
+  <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/en/rios/sella/descenso-internacional-del-sella/</loc>
     <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/sella/descenso-internacional-del-sella/"/>

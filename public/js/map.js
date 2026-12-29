@@ -619,8 +619,8 @@ function activeFilterCount() {
   return [state.country, state.region, state.basin, state.grades.size, state.kinds.size, state.tags.size, state.flow.size, state.rating, state.blog, state.all || state.pending, state.done, state.onlyRm || state.onlyWw || state.ownOnly].filter(Boolean).length;
 }
 
-/** Tramos que salen en las páginas de países: los de whitewater.guide van solo en el mapa. */
-const paged = () => (rmAll ? all.concat(rmAll.filter((s) => !s.ww)) : all);
+/** Tramos que salen en las páginas de países: los nuestros y los importados. */
+const paged = () => (rmAll ? all.concat(rmAll) : all);
 /** Con el mapa filtrado por un lugar, el enlace a su página, que cuenta más que el mapa. */
 function syncPlaceLink() {
   const a = $('#place-link'), place = filterPlace(paged(), state.country, state.region);

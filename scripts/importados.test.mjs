@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { countriesAt } from './countries.mjs';
 import { countRivers, importedByCountry, importedMapHref } from '../public/js/places.js';
 import { aggregate, importedSummary } from '../public/js/dashboard-model.js';
-import { importedPlaces } from './section-pages.mjs';
+import { importedPlaces, wwSections } from './section-pages.mjs';
 import { sitemap } from './site-pages.mjs';
 import ui3 from '../i18n/ui3.mjs';
 
@@ -58,10 +58,23 @@ test('la fuente y la licencia se citan donde salen los importados, y los textos 
 
 test('las cabeceras dicen el total y cuánto es de cada fuente', async () => {
   const src = await readFile(new URL('./index-pages.mjs', import.meta.url), 'utf8') + await readFile(new URL('./section-pages.mjs', import.meta.url), 'utf8');
-  assert.equal(src.match(/de la guía y \$\{thousands\([^)]*\)\} importados de RiverMap\.<\/span>/g).length, 3); // ríos, tramos y países
+  assert.equal(src.match(/de la guía, \$\{thousands\([^)]*\)\} de RiverMap y \$\{thousands\([^)]*\)\} de whitewater\.guide\.<\/span>/g).length, 2); // tramos y países
+  assert.match(src, /importados de RiverMap y whitewater\.guide\.<\/span>/); // ríos
   const { makeTranslator } = await import('../public/js/i18n-core.js');
   for (const l of ['en', 'ca', 'fr', 'it', 'pl']) {
     const t = makeTranslator(JSON.parse(await readFile(new URL(`../public/i18n/${l}.json`, import.meta.url), 'utf8')));
-    for (const x of ['1.116 ríos: 204 de la guía y 912 importados de RiverMap.', '2.261 tramos: 544 de la guía y 1.717 importados de RiverMap.', '33 países.', 'Incluye 3 tramos importados de RiverMap']) assert.notEqual(t.text(x), x, `${l}: ${x}`);
+    for (const x of ['3.900 ríos: 330 de la guía y 3.570 importados de RiverMap y whitewater.guide.', '7.048 tramos: 878 de la guía, 1.866 de RiverMap y 4.304 de whitewater.guide.', 'Además, 143 tramos de whitewater.guide', '35 tramos de whitewater.guide', '33 países.', 'Incluye 3 tramos importados de RiverMap']) assert.notEqual(t.text(x), x, `${l}: ${x}`);
   }
+});
+
+test('whitewater.guide: los países nuevos tienen página; sus tramos y sus ríos, no, y se abren en el mapa', async () => {
+  const { sections } = JSON.parse(await readFile(new URL('../public/data/wwguide.json', import.meta.url), 'utf8'));
+  const ww = wwSections(sections), own = [{ id: 'a', river: 'a', country: 'Francia', page: '/rios/a/x/', verified: true }];
+  const imported = [{ id: 'c', river: 'c', country: 'Chequia', page: '/rios/c/x/', rivermap: {} }];
+  const extra = importedPlaces([...own, ...imported], ww).map((g) => g.path);
+  assert.ok(extra.includes('/paises/chile/')); assert.ok(!extra.includes('/paises/francia/') && !extra.includes('/paises/chequia/'));
+  assert.ok(ww.every((s) => s.page === `/?t=${s.id}`));
+  const x = sitemap(own, 'https://x', {}, imported, ['es'], ww);
+  assert.ok(x.includes('<loc>https://x/paises/chile/</loc>')); assert.doesNotMatch(x, /ww-/);
+  assert.equal(importedMapHref('Chile', 'wwguide'), '/?pais=Chile&fuente=wwguide');
 });

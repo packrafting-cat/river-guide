@@ -15,7 +15,7 @@ import { createHash } from 'node:crypto';
 import { buildIndexPages } from './index-pages.mjs';
 import { writeChallenge } from './challenge.mjs';
 import { riverAddedDates } from './river-recent.mjs';
-import { buildSectionPages, riverSlug, basinGroups, placeGroups, placeIndexable, importedPlaces } from './section-pages.mjs';
+import { buildSectionPages, riverSlug, basinGroups, placeGroups, placeIndexable, importedPlaces, wwSections } from './section-pages.mjs';
 import { basinPath } from '../public/js/basins.js';
 import { LOADER_CSS, loaderMarkup } from './pantalla-carga.mjs';
 import { announcementTr } from './anuncio-idiomas.mjs';
@@ -150,7 +150,7 @@ async function updateLastmod(sections, cacheFile, seen) {
  * Va un archivo por idioma (sitemap-es.xml…) y sitemap.xml es el índice: Cloudflare Pages no admite
  * archivos de más de 25 MiB y, con seis idiomas juntos, se pasaría.
  */
-export function sitemap(sections, site, lastmod, imported = [], langs = SITEMAP_LANGS) {
+export function sitemap(sections, site, lastmod, imported = [], langs = SITEMAP_LANGS, wwguide = []) {
   const verified = sections.filter((s) => s.verified);
   const day = (t) => (t ? t.slice(0, 10) : '');
   const newest = (list) => list.map((s) => lastmod[s.id]).filter(Boolean).sort().pop();
@@ -172,7 +172,7 @@ export function sitemap(sections, site, lastmod, imported = [], langs = SITEMAP_
     if (placeIndexable(g)) pages.push({ p: g.path, t: newest(g.list.filter((s) => s.verified)) });
     for (const r of g.regions.values()) if (placeIndexable(r)) pages.push({ p: r.path, t: newest(r.list.filter((s) => s.verified)) });
   }
-  for (const g of importedPlaces(sections, imported)) pages.push({ p: g.path }); // países que solo tienen tramos de RiverMap
+  for (const g of [...importedPlaces(sections, imported), ...importedPlaces([...sections, ...imported], wwguide)]) pages.push({ p: g.path }); // países que solo tienen tramos importados
   for (const s of verified) pages.push({ p: s.page, t: lastmod[s.id] });
   // Tramos de RiverMap y ríos que solo tienen tramos suyos.
   for (const p of new Set(imported.map((s) => `/rios/${riverSlug(s)}/`))) if (!byRiver.has(p)) pages.push({ p });
@@ -207,11 +207,13 @@ export async function buildSitePages(sections, { publicDir, cacheDir, site, base
   await writeIfChanged(path.join(publicDir, 'feed.xml'), feed(sections, seen, site));
   await writeIfChanged(path.join(publicDir, 'data', 'river-added.json'), JSON.stringify(riverAddedDates(sections, seen, baseline), null, 2) + '\n');
   await writeChallenge(sections, { publicDir, writeIfChanged });
-  await buildIndexPages(sections, { publicDir, site, writeIfChanged, imported });
-  await buildSectionPages(sections, { publicDir, site, writeIfChanged, imported });
+  // Los de whitewater.guide los deja antes scripts/wwguide-capa.mjs.
+  const wwguide = wwSections(await readFile(path.join(publicDir, 'data', 'wwguide.json'), 'utf8').then((x) => JSON.parse(x).sections || []).catch(() => []));
+  await buildIndexPages(sections, { publicDir, site, writeIfChanged, imported, wwguide });
+  await buildSectionPages(sections, { publicDir, site, writeIfChanged, imported, wwguide });
   const lastmod = await updateLastmod(sections, path.join(cacheDir, 'lastmod.json'), seen);
   await writeIfChanged(path.join(publicDir, 'sitemap.xml'), sitemapIndex(site));
-  for (const l of SITEMAP_LANGS) await writeIfChanged(path.join(publicDir, `sitemap-${l}.xml`), sitemap(sections, site, lastmod, imported, [l]));
+  for (const l of SITEMAP_LANGS) await writeIfChanged(path.join(publicDir, `sitemap-${l}.xml`), sitemap(sections, site, lastmod, imported, [l], wwguide));
   return { written, fresh };
 }
 

@@ -12,8 +12,8 @@ export function placePath(country, region) {
   return r ? `/paises/${c}/${r}/` : `/paises/${c}/`;
 }
 
-/** Enlace al mapa completo con solo los tramos de RiverMap de un país. */
-export const importedMapHref = (country) => `/?${new URLSearchParams({ ...(country ? { pais: country } : {}), fuente: 'rivermap' })}`;
+/** Enlace al mapa completo con solo los tramos importados de un país: de RiverMap o, con 'wwguide', de whitewater.guide. */
+export const importedMapHref = (country, source = 'rivermap') => `/?${new URLSearchParams({ ...(country ? { pais: country } : {}), fuente: source })}`;
 
 /** Enlace al mapa completo filtrado por país y región (lo de siempre). */
 export function placeMapHref(country, region) {
