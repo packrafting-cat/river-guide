@@ -340,6 +340,11 @@ body.detail-open .leaflet-right { right: 412px; }
 }
 .legend span { display: inline-flex; align-items: center; gap: 5px; }
 .legend .legend-grades { display: flex; flex-wrap: wrap; gap: 7px 10px; }
+.sl-ico { flex: none; vertical-align: -3px; }
+.legend .legend-sl { position: relative; display: inline-flex; align-items: center; gap: 4px; color: inherit; text-decoration: none; }
+.legend .legend-sl::after { content: ''; position: absolute; inset: -7px -4px; } /* más fácil de tocar */
+.legend .legend-sl b { color: #0b6b66; font-size: 15px; line-height: 1; } [data-theme=dark] .legend .legend-sl b { color: #7fd0c7; }
+.leaflet-control-layers .sl-link { display: inline-block; margin: -8px 0 -8px 4px; padding: 8px 4px; color: #0b6b66; font-weight: 600; }
 .legend i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
 
 /* ---------- móvil ---------- */

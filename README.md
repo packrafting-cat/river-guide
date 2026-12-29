@@ -180,6 +180,8 @@ La ficha lo enseña en el gráfico (1 año, 3 años y Todo), nunca como valor ac
 
 «Puntos de inicio», «Trazados» y «Caudal actual en el cauce» cambian cómo se ve cada tramo, no cuáles se ven (Sergi, 25/12/2026); para eso están los filtros. Lo que no tiene línea en una capa sale en ella como un punto en el embarque: en «Trazados», con el color de la dificultad; en caudal, con el de su nivel. Mar y lagos salen en la capa de caudal en violeta («Mar y lagos», `WATER` en `flow-levels.js`). Con los puntos de inicio puestos no se repite el punto (`spot` y `hasTrack` en `map.js`).
 
+**Excepción: «Canales de slalom»** (Sergi, 30/12/2026). Los canales salen con un rombo con una puerta (`public/js/marca-canal.js`), no con punto, y no entran en los círculos de «Agrupar». Al quitar la capa desaparecen del mapa; siguen en el buscador, en las listas y en /canales-slalom/, y vuelven si se buscan o se filtra por slalom. Va puesta de entrada. Se guarda en el ajuste `slalom` y no en `rg-capa`: así la ve también quien ya tenía capas guardadas. El color es el de la dificultad; con la capa de caudal, el del nivel, o gris sin lectura. La leyenda y el selector de capas enlazan a la lista. Qué es un canal lo decide `isCourse` (`scripts/canales-slalom.mjs`), que la sincronización pasa al índice como `sl: 1`.
+
 ## Tramos de RiverMap en la capa de caudal
 
 La capa «Caudal actual en el cauce» enseña todos los cauces con todas las lecturas que haya, sean de la fuente que sean (Sergi, 24/12). «Tramos de RiverMap» dejó de ser una capa y un ajuste el 25/12/2026, por decisión de Sergi: salen siempre y, para ver solo los nuestros o solo los suyos, está el filtro «Fuente» (`?fuente=guia`, `?fuente=rivermap`), que como los demás no se recuerda. Todos los filtros valen para esta capa.

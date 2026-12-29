@@ -36,6 +36,7 @@ import { updateTracks, storedGpx, driveGpx } from './river-tracks.mjs';
 import { autoRows, autoEnds, placeEnds, neededGpx } from './auto-coords.mjs';
 import { buildAudit } from './audit.mjs';
 import { isSlalom } from './slalom.mjs';
+import { isCourse } from './canales-slalom.mjs';
 import { resolveMapLinks } from './maplinks.mjs';
 import { gaugeStation, gaugeStations, flowStationList, flowAlertList, applyGaugeReferences, applyRiverMapGauge, applyRiverMapStation, applyOwnRiverMap, riverMapGaugeMap } from './gauges.mjs';
 import { suggestGauges } from './gauge-suggest.mjs';
@@ -578,7 +579,7 @@ const toIndex = (s) => ({
   p: s.start, e: s.end, k: s.km, g: s.grade, g0: s.gmin, g1: s.gmax,
   t: s.kind, cr: s.craft, ...(s.flatwater ? { at: 1 } : {}), ...(s.highlights ? { hz: 1 } : {}), v: s.rating, b: s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0, ok: s.verified ? 1 : 0,
   pi: s.putIn, to: s.takeOut, ...(s.track ? { tr: 1 } : {}), ...(s.companions?.length ? { cp: s.companions } : {}),
-  ...(s.done === false ? { nr: 1 } : {}), ...(s.variants?.length ? { va: s.variants.length } : {}), ...(tagIds(s).length ? { tg: tagIds(s) } : {}),
+  ...(s.done === false ? { nr: 1 } : {}), ...(s.variants?.length ? { va: s.variants.length } : {}), ...(tagIds(s).length ? { tg: tagIds(s) } : {}), ...(isCourse(s) ? { sl: 1 } : {}),
 });
 
 // ----------------------------------------------------------------- escritura
