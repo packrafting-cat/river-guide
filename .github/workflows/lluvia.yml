@@ -8,6 +8,9 @@ name: Mapas de lluvia
 on:
   schedule:
     - cron: '23 * * * *'
+  # Cada hora desde Google Apps Script: GitHub lanza el horario de arriba con horas de retraso (scripts/apps-script/lluvia-cada-hora.gs).
+  repository_dispatch:
+    types: [lluvia]
   workflow_dispatch:
   push:
     branches: ['claude/lluvia*']
