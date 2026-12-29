@@ -280,7 +280,7 @@
   },
   {
    "t": "Luis Mora",
-   "pages": 81,
+   "pages": 83,
    "langs": [
     "en",
     "ca",
@@ -376,7 +376,7 @@
   },
   {
    "t": "Ángel Benedito",
-   "pages": 47,
+   "pages": 48,
    "langs": [
     "en",
     "ca",
@@ -399,8 +399,8 @@
    "example": "/caudales/"
   },
   {
-   "t": "Fernando Alonso y Mario Calvo",
-   "pages": 44,
+   "t": "Dirk Howing",
+   "pages": 45,
    "langs": [
     "en",
     "ca",
@@ -408,11 +408,11 @@
     "it",
     "pl"
    ],
-   "example": "/rios/alagon/camping-francia-cabaloria/"
+   "example": "/companeros/dirk-howing/"
   },
   {
    "t": "David Fabregat",
-   "pages": 43,
+   "pages": 44,
    "langs": [
     "en",
     "ca",
@@ -423,8 +423,8 @@
    "example": "/companeros/david-fabregat/"
   },
   {
-   "t": "Dirk Howing",
-   "pages": 43,
+   "t": "Fernando Alonso y Mario Calvo",
+   "pages": 44,
    "langs": [
     "en",
     "ca",
@@ -432,7 +432,7 @@
     "it",
     "pl"
    ],
-   "example": "/companeros/dirk-howing/"
+   "example": "/rios/alagon/camping-francia-cabaloria/"
   },
   {
    "t": "Miguel Ángel Hernandez",
@@ -544,7 +544,7 @@
   },
   {
    "t": "Laia Vidal",
-   "pages": 31,
+   "pages": 32,
    "langs": [
     "en",
     "ca",
@@ -831,6 +831,18 @@
    "example": "/companeros/holt/"
   },
   {
+   "t": "Nicolas Izquierdo",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/nicolas/"
+  },
+  {
    "t": "Ramon",
    "pages": 18,
    "langs": [
@@ -925,18 +937,6 @@
     "pl"
    ],
    "example": "/companeros/edu-porras/"
-  },
-  {
-   "t": "Nicolas Izquierdo",
-   "pages": 17,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/nicolas/"
   },
   {
    "t": "Sam",
@@ -3147,6 +3147,18 @@
    "example": "/companeros/jolly/"
   },
   {
+   "t": "Kim Saemen",
+   "pages": 8,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/kim-saemen/"
+  },
+  {
    "t": "Matau",
    "pages": 8,
    "langs": [
@@ -3580,18 +3592,6 @@
   },
   {
    "t": "Grampian Upper",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/dee/grampian-drumoak-rm4951/"
-  },
-  {
-   "t": "Grampian Garthdee",
    "pages": 8,
    "langs": [
     "en",
