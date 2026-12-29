@@ -6,6 +6,7 @@ import { encaje, laminaMes, portada, resolucion } from './lamina.js';
 import { aSvg } from './svg.js';
 import { tipoDe } from '/js/calendario-fotos-modelo.js';
 import { PEGAS, cribar } from './explorar/explorar-modelo.js?v=4';
+import { etiquetar } from './calidad.js';
 import { ANYOS, FORMAS, JUSTA, MAX_ZOOM, MINIMA, PIE, TIPOS, esAlbum, leerPagina, vacia, visibles } from './paginas.js';
 
 const SELLO = '/admin/calendario/sello.png', LADO = [1215, 1215]; // «See you in the river», de fondo en los meses
@@ -207,11 +208,12 @@ function pintarRejilla() {
   $('#criba-n').textContent = criba ? `${todas ? 'No recomendadas' : 'Escondidas'}: ${cuantas}.` : '';
   $('#rejilla').innerHTML = l.map((f) => {
     const marca = [f.votos != null && `♥ ${f.votos}`, f.antes && `ya en ${esc(f.antes)}`, MARCA[f.pega]].filter(Boolean).join(' · ');
-    return `<button type="button" data-u="${esc(f.u)}" data-w="${f.w}" data-h="${f.h}" data-id="${f.id || ''}" aria-label="Foto de ${f.w} por ${f.h}${f.pega ? `, ${MARCA[f.pega]}` : ''}"><img loading="lazy" src="${esc(f.u)}=w400-h300-c" alt="" referrerpolicy="no-referrer">${marca ? `<span>${marca}</span>` : ''}</button>`;
+    return `<button type="button" data-calidad="${esc(f.u)}" data-u="${esc(f.u)}" data-w="${f.w}" data-h="${f.h}" data-id="${f.id || ''}" aria-label="Foto de ${f.w} por ${f.h}${f.pega ? `, ${MARCA[f.pega]}` : ''}"><img loading="lazy" src="${esc(f.u)}=w400-h300-c" alt="" referrerpolicy="no-referrer">${marca ? `<span>${marca}</span>` : ''}</button>`;
   }).join('');
 }
 $('#elegir').onclick = abrirFotos;
 if (!op.elegir) {
+etiquetar($('#rejilla'), op.fotoUrl);
 $('#criba').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; todas = !!b.dataset.todas; pintarRejilla(); $('#criba [aria-pressed=true]')?.focus(); };
 $('#cerrar').onclick = () => $('#fotos').close();
 $('#album').onchange = (e) => { const u = e.target.value; $('#otro').hidden = $('#ver').hidden = u !== OTRO; if (u === OTRO) $('#enlace').focus(); else if (u === VOTADAS) verCandidatas(); else if (u) verAlbum(u); };

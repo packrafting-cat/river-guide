@@ -2,6 +2,7 @@
 // Tocar una foto la pone en la lámina y se sigue eligiendo. Las reglas son las de «Fotos por descensos» (explorar/explorar-modelo.js).
 import { FULL, photosOn } from '../companeros/fotos/albumes.js';
 import { QUEDA, agrupar, anyos, anyosDe, captura, deGaleria, delMes, misma } from './explorar/explorar-modelo.js';
+import { etiquetar } from './calidad.js';
 import { MESES } from './modelo.js';
 import { JUSTA, MINIMA, esAlbum } from './paginas.js';
 
@@ -20,26 +21,27 @@ function album(u) {
 
 /**
  * el: dónde va · anyo: de qué año salen de entrada · filas(): descensos · top(): { u, fotos } álbum de favoritas y fotones · candidatas(): las del equipo
- * lugar(): { mes, tipo, hueco, huecos, foto } lo que se está montando · cabe(foto) → { ppp, queda } en ese hueco · poner(foto o null) · cerrado(): al acabar
+ * lugar(): { mes, tipo, hueco, huecos, foto } lo que se está montando · cabe(foto) → { ppp, queda } en ese hueco · fotoUrl(src, ancho): de dónde leerla para ver si sale oscura o borrosa · poner(foto o null) · cerrado(): al acabar
  */
 export function montarElegir(el, op) {
   let fuente = 'descensos', anyo = String(op.anyo), anyoTop = String(op.anyo), libre = false, todas = false, turno = 0, clave = '', antes = null, pegado = null, rows = null, grupos = [], opcionesAnyo = [];
   const abierta = () => !el.hidden;
-  /** Las que valen para este hueco. fuera: las que se recortan mucho, que se pueden pedir. */
+  /** Las que valen para este hueco. justas y corta: cuántas no se recomiendan y se esconden, salvo que se pidan. De las que ya tienen ficha (candidatas) no se esconden las justas. */
   function sirven(fotos) {
     const l = fotos.filter((f) => !captura(f)).map((f) => ({ ...f, ...op.cabe(f) })).filter((f) => f.ppp >= MINIMA);
-    return { l: todas ? l : l.filter((f) => f.queda >= QUEDA), fuera: l.filter((f) => f.queda < QUEDA).length };
+    const justa = (f) => f.queda >= QUEDA && f.ppp < JUSTA && !f.id;
+    return { l: todas ? l : l.filter((f) => f.queda >= QUEDA && !justa(f)), justas: l.filter(justa).length, corta: l.filter((f) => f.queda < QUEDA).length };
   }
   const boton = (f, i, k, mas) => {
     const y = op.lugar().foto, si = y && misma(y, f), n = [f.votos ? `♥ ${f.votos}` : '', f.antes && `ya en ${f.antes}`, f.queda < QUEDA && 'se recorta', f.ppp < JUSTA && 'justa'].filter(Boolean).join(' · ');
-    return `<div class="el-f"><button type="button" data-g="${i}" data-k="${k}" aria-pressed="${!!si}" aria-label="Poner esta foto en la lámina"><img loading="lazy" src="${esc(f.src)}=w400-h300-c" alt="" referrerpolicy="no-referrer">${n ? `<span>${esc(n)}</span>` : ''}</button>${mas}</div>`;
+    return `<div class="el-f"><button type="button" data-calidad="${esc(f.src)}" data-g="${i}" data-k="${k}" aria-pressed="${!!si}" aria-label="Poner esta foto en la lámina"><img loading="lazy" src="${esc(f.src)}=w400-h300-c" alt="" referrerpolicy="no-referrer">${n ? `<span>${esc(n)}</span>` : ''}</button>${mas}</div>`;
   };
   /** Un grupo de fotos: un descenso o una lista. De cada tanda de casi iguales sale una, y el resto detrás. */
   function rejilla(g, i) {
-    const { l, fuera } = sirven(g.fotos), tandas = agrupar(l), ver = tandas.slice(0, g.tope || TANDA); g.vistas = l;
+    const { l, justas, corta } = sirven(g.fotos), fuera = [justas && plural(justas, 'justa de resolución', 'justas de resolución'), corta && `${corta} que se ${corta === 1 ? 'recorta' : 'recortan'} mucho`].filter(Boolean).join(' y '), tandas = agrupar(l), ver = tandas.slice(0, g.tope || TANDA); g.vistas = l;
     const una = (t) => { const k = t[0].src, si = g.abiertas?.has(k), y = op.lugar().foto, la = (y && t.find((f) => misma(f, y))) || t[Math.floor(t.length / 2)], mas = t.length > 1 ? `<button type="button" class="el-mas" data-g="${i}" data-abre="${esc(k)}" aria-expanded="${!!si}" aria-label="${si ? 'Recoger' : 'Ver'} las ${t.length} casi iguales">${si ? '−' : `+${t.length - 1}`}</button>` : ''; return (si ? t : [la]).map((f, n) => boton(f, i, l.indexOf(f), n ? '' : mas)).join(''); };
-    return `${l.length ? `<div class="el-r">${ver.map(una).join('')}</div>` : `<p class="nota">${g.fotos.length ? 'Ninguna vale para este hueco.' : g.vacio || 'No hay fotos.'}</p>`}
-      ${tandas.length > ver.length ? `<button type="button" class="el-v" data-g="${i}" data-tope>Ver ${tandas.length - ver.length} más</button>` : ''}${fuera && !todas ? `<button type="button" class="el-v" data-todas>${plural(fuera, 'foto que se recorta', 'fotos que se recortan')} mucho aquí</button>` : ''}${fuera && !todas && op.lugar().huecos === 1 && op.lugar().mes && g.fotos.some((f) => f.h > f.w) ? '<p class="nota">Las verticales encajan mejor con «Dos al lado».</p>' : ''}`;
+    return `${l.length ? `<div class="el-r">${ver.map(una).join('')}</div>` : `<p class="nota">${g.fotos.length ? (fuera ? 'Ninguna recomendada para este hueco.' : 'Ninguna vale para este hueco.') : g.vacio || 'No hay fotos.'}</p>`}
+      ${tandas.length > ver.length ? `<button type="button" class="el-v" data-g="${i}" data-tope>Ver ${tandas.length - ver.length} más</button>` : ''}${fuera ? `<button type="button" class="el-v" data-todas>${todas ? 'Esconder' : 'Ver también'} ${fuera}</button>` : ''}${corta && !todas && op.lugar().huecos === 1 && op.lugar().mes && g.fotos.some((f) => f.h > f.w) ? '<p class="nota">Las verticales encajan mejor con «Dos al lado».</p>' : ''}`;
   }
   const dia = (g, i) => { const n = g.leido ? agrupar(sirven(g.fotos).l).length : 0; return `<details data-g="${i}"${g.abierto ? ' open' : ''}><summary><span><b>${esc(g.titulo)}</b><small>${esc(g.sub)}</small></span><small>${g.leido ? n || 'ninguna' : g.x.albums.length ? '…' : 'sin álbum'}</small></summary><div>${g.abierto ? (g.leido ? rejilla(g, i) : '<p class="nota">Cargando fotos…</p>') : ''}</div></details>`; };
   function pintarGrupo(i) { const g = grupos[i]; if (!g.x) { cuerpo().innerHTML = rejilla(g, i); return; } const c = el.querySelector(`details[data-g="${i}"]`); if (c) c.outerHTML = dia(g, i); }
@@ -107,7 +109,7 @@ export function montarElegir(el, op) {
     else if ('listo' in s) api.cerrar();
     else if ('volver' in s) { op.poner(antes); marcar(); }
     else if ('libre' in s) { libre = !libre; mostrar(); }
-    else if ('todas' in s) { todas = true; grupos.forEach((x, i) => { if (!x.x || x.leido) pintarGrupo(i); }); }
+    else if ('todas' in s) { todas = !todas; grupos.forEach((x, i) => { if (!x.x || x.leido) pintarGrupo(i); }); }
     else if ('tope' in s) { g.tope = (g.tope || TANDA) + 48; pintarGrupo(s.g); }
     else if (s.abre) { const l = g.abiertas ||= new Set(); if (!l.delete(s.abre)) l.add(s.abre); pintarGrupo(s.g); }
     else if (s.k) { op.poner(g.vistas[s.k]); marcar(); }
@@ -118,6 +120,7 @@ export function montarElegir(el, op) {
     cuerpo().innerHTML = '<p class="nota">Abriendo el álbum…</p>'; const a = await album(u); if (yo !== turno) return;
     pegado = a.fotos; grupos = [{ fotos: pegado, vacio: 'No se ven fotos en ese enlace.' }]; pintarGrupo(0);
   });
+  etiquetar(el, op.fotoUrl);
   const deAhora = () => { const { mes, tipo, hueco, huecos } = op.lugar(); return [mes, tipo, hueco, huecos].join('|'); };
   const api = {
     abrir() { el.hidden = false; clave = deAhora(); antes = op.lugar().foto; todas = false; mostrar(); el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); },

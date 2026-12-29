@@ -15,6 +15,7 @@ let datos = { eventos: [], festivos: {} }, editor = null, pie = null, elegir = n
 const versiones = montarVersiones($('#versiones'), { clave: () => editor.tipo, abrir: (c, nueva) => editor.abrir(c, nueva), antes: () => editor.guardar(), cambia: () => pintarAcabado(editor.tipo) });
 const opciones = montarOpciones($('#opciones'), { clave: () => editor.tipo, mes: () => editor.mes, opcion: () => editor.extra, abrir: (o, nueva) => editor.abrirOpcion(o, nueva), antes: () => editor.guardar(), falta: () => editor.falta() });
 const nombreDe = (c) => largo(versiones.de(c), versiones.lista());
+const fotoUrl = (u, w) => `/api/laminas/foto?u=${encodeURIComponent(u)}&w=${w}`;
 const poner = (body) => ({ method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
 
 function pintarAcabado(t) {
@@ -51,7 +52,7 @@ gate('calendario', async () => {
     top: async () => { const [g, fotos] = await Promise.all([api('/api/calfotos/galeria').then((r) => (r.ok ? r.json() : {})), pedir('/api/calfotos/foton')]); return { u: g.u || '', fotos }; },
     candidatas: () => { pie.olvidar(); return pedir('/api/calfotos/equipo'); },
     lugar: () => { const l = visibles(editor.pagina); return { mes: editor.mes, tipo: tipoDe(editor.tipo), hueco: editor.hueco, huecos: l.length, foto: l[editor.hueco] || null }; },
-    cabe: (f) => editor.cabe(f),
+    cabe: (f) => editor.cabe(f), fotoUrl,
     poner: (f) => editor.ponerFoto(f && { src: f.src, w: f.w, h: f.h, album: f.album || '', ...(f.fz ? { fx: f.fx, fy: f.fy, fz: f.fz } : {}) }, f?.id ? f : null),
     cerrado: () => { $('#vista').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); $('#elegir').focus({ preventScroll: true }); } });
   const [, t0, m0, o0] = location.hash.match(/^#((?:paisajes|packrafters)(?:~\d)?)-(\d|1[0-2])(?:_(\d))?$/) || []; // desde «Fotos por descensos»
@@ -61,7 +62,7 @@ gate('calendario', async () => {
     async cargar(t) { const r = await api(`/api/laminas/${ANYO}/${t}`), j = await r.json(); if (!r.ok) throw new Error(j.error); return Object.fromEntries(Object.entries(j.paginas).map(([m, { v, ...p }]) => [m, { p, v }])); },
     async guardar(t, m, h) { const r = await api(`/api/laminas/${ANYO}/${t}/${m}`, poner({ pagina: leerPagina(h.p).pagina, v: h.v })), j = await r.json().catch(() => ({})); if (r.status === 409) return { choque: true }; if (!r.ok) throw new Error(j.error || `error ${r.status}`); return j; },
     elegir: () => elegir.abrir(),
-    fotoUrl: (u, w) => `/api/laminas/foto?u=${encodeURIComponent(u)}&w=${w}`,
+    fotoUrl,
   });
   $('#pie').addEventListener('input', () => pie.mirar(editor.pagina));
   $('main').hidden = false; await editor.abrir(versiones.existe(t0) ? t0 : 'paisajes');
