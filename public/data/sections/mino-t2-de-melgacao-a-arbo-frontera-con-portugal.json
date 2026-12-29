@@ -2,7 +2,7 @@
   "id": "mino-t2-de-melgacao-a-arbo-frontera-con-portugal",
   "river": "Miño",
   "section": "T2 De Melgacao a Arbo. Frontera con Portugal",
-  "country": "España",
+  "country": "España-Portugal",
   "region": "Galicia",
   "area": "Melgacao",
   "basin": "Miño-Sil",
@@ -25,21 +25,6 @@
       "name": "Govin Kayak Galicia"
     }
   },
-  "books": [
-    {
-      "id": "kayak-en-galicia",
-      "title": "Kayak en Galicia",
-      "river": true,
-      "note": "trata este río",
-      "author": "Andrés Sio González",
-      "publisher": "Le Canotier",
-      "year": "1996",
-      "lang": "Castellano y francés",
-      "cover": "/img/libros/kayak-en-galicia.jpg",
-      "url": "https://www.canotier.com/fr/kayak-en-galicia",
-      "ours": true
-    }
-  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -127,7 +112,11 @@
       "src": "gpx"
     }
   ],
-  "countries": null,
+  "countries": [
+    "España-Portugal",
+    "España",
+    "Portugal"
+  ],
   "track": {
     "km": 2.22,
     "matched": true,
