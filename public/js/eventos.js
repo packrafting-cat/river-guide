@@ -1,6 +1,6 @@
 // Calendario y eventos: vistas independientes, sin tocar el registro de descensos.
 import { recorta } from './recorte.js?v=1';
-import { approvedCovers,coverMarkup,bindCoverUI } from './cover-proposals.js?v=3';
+import { approvedCovers,coverMarkup,bindCoverUI } from './cover-proposals.js?v=4';
 import { eventCoverKey,eventCoverEvent } from './cover-model.js?v=1';
 import { googleUrl, toIcs, isAddable, expeditionEvents } from './calendar-export.js?v=1';
 const $ = s => document.querySelector(s);

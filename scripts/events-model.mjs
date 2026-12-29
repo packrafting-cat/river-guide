@@ -60,6 +60,7 @@ export function normalizeEvents(rows) {
     for (const [k,v] of [['image',r['Imagen URL']],['info',r['URL información']],['registration',r['URL inscripción']]]) {
       const u = http(v); if (u) e[k] = u;
     }
+    const credit = clean(r['Crédito imagen']); if (credit && e.image) e.imageCredit = credit;
     const description = clean(r['Descripción pública']); if (description) e.description = description;
     const expeditionId = clean(r['ID expedición River Guide']); if (expeditionId) e.expeditionId = expeditionId;
     const parentId = clean(r['Evento padre']); if (parentId) e.parentId = parentId;

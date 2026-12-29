@@ -1,4 +1,4 @@
-import { approvedCovers,coverMarkup,bindCoverUI } from './cover-proposals.js?v=3';
+import { approvedCovers,coverMarkup,bindCoverUI } from './cover-proposals.js?v=4';
 import { recorta } from './recorte.js?v=1';
 import { expeditionCoverKey,expeditionCoverEvent } from './cover-model.js?v=1';
 const list=async url=>{try{const r=await fetch(url);return r.ok?await r.json():[]}catch{return []}};
