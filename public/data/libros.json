@@ -4177,5 +4177,20 @@
         "note": "sector 9, p. 680"
       }
     ]
+  },
+  {
+    "id": "portugal-kayak",
+    "title": "Portugal Kayak",
+    "author": "Rui Calado",
+    "publisher": "Clube de Canoagem Águas Bravas de Portugal",
+    "year": "2005",
+    "lang": "Portugués e inglés",
+    "isbn": null,
+    "zone": "Portugal",
+    "url": "https://www.wook.pt/livro/portugal-kayak-rui-calado/165335",
+    "cover": "https://img.wook.pt/images/portugal-kayak-rui-calado/MXwxNjUzMzV8MjEyMjYwfDE3NzgyMjM5NTIwMDB8fDIxOTA=/500x",
+    "description": "Guía bilingüe de aguas bravas de Portugal: 50 recorridos de clase III a VI en 27 ríos, con mapas y fotos. 172 páginas. Agotada en librerías.",
+    "ours": false,
+    "tramos": []
   }
 ]

@@ -1,6 +1,6 @@
 {
  "pages": 5081,
- "missing": 3587,
+ "missing": 3589,
  "list": [
   {
    "t": "Menú",
@@ -388,7 +388,7 @@
   },
   {
    "t": "Al sur del Pirineo",
-   "pages": 46,
+   "pages": 47,
    "langs": [
     "en",
     "ca",
@@ -591,6 +591,18 @@
    "example": "/companeros/curro/"
   },
   {
+   "t": "Kayak en Galicia",
+   "pages": 29,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/libros/"
+  },
+  {
    "t": "Javi",
    "pages": 28,
    "langs": [
@@ -613,18 +625,6 @@
     "pl"
    ],
    "example": "/companeros/cesar-pasadas/"
-  },
-  {
-   "t": "Kayak en Galicia",
-   "pages": 27,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/libros/"
   },
   {
    "t": "Andrés Sio González",
