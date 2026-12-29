@@ -29,6 +29,6 @@
 .fgal-list li[hidden] { display: none; } .fgal-mas { margin: 12px 0 0; } .fgal-mas .btn { min-height: 44px; }
 .fgal-sitio { display: block; margin-top: 4px; font-size: 13px; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fsub-datos { margin-top: 12px; }
-.tr-fotos > * + * { margin-top: 12px; } #galeria > .tr-fotos { margin-top: 16px; }
+.tr-fotos { scroll-margin-top: 112px; } .tr-fotos > * + * { margin-top: 12px; } #galeria > .tr-fotos { margin-top: 16px; }
 .fsub-mias { margin-top: 8px; } .ds-t { display: block; margin-bottom: 4px; } .ds-url { margin: 8px 0 0; } .ds-url summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; } .ds-url textarea { width: 100%; }
 .cp-proposal .fsub-add { display: inline-flex; margin: 0; } .cp-proposal .fsub { margin: 12px 0 0; } .cp-url summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }

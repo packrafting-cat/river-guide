@@ -66,6 +66,16 @@ export const publicFichaOf = async (db, uid) => (await db.prepare(`SELECT f.comp
     AND NOT EXISTS (SELECT 1 FROM companions_admin x, json_each(x.body, '$.comp') k WHERE x.key = 'decisions' AND k.key = f.companion
       AND (json_extract(k.value, '$.publish') = 0 OR json_extract(k.value, '$.deleted') = 1 OR json_extract(k.value, '$.mergeInto') IS NOT NULL))`).bind(uid).first().catch(() => null))?.companion || null;
 
+/** Lo mismo para varias cuentas, en tres consultas → Map(cuenta → ficha). */
+export async function publicFichasOf(db, uids) {
+  const l = [...new Set(uids)].slice(0, 90);
+  if (!l.length) return new Map();
+  await ensureLinks(db);
+  const [rows, { list }] = await Promise.all([db.prepare(`SELECT uid, companion FROM account_fichas WHERE companion IS NOT NULL AND uid IN (${l.map(() => '?').join(', ')})`).bind(...l).all(), roster(db)]);
+  const pub = new Set(list.filter((c) => c.public).map((c) => c.id));
+  return new Map(rows.results.filter((x) => pub.has(x.companion)).map((x) => [x.uid, x.companion]));
+}
+
 /** Lo cambia el equipo. companion null: sin ficha, y no se vuelve a poner solo. → { ok } o { error, status } */
 export async function setFicha(db, uid, companion) {
   await ensureLinks(db);
