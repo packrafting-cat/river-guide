@@ -44,9 +44,9 @@
       "url": "https://www.cotswoldoutdoor.ie/p/rivers-publishing-white-water-south-alps-S3314058.html"
     }
   ],
-  "grade": null,
-  "gmin": null,
-  "gmax": null,
+  "grade": "IV (V,X)",
+  "gmin": 4,
+  "gmax": 4,
   "category": null,
   "kind": "river",
   "craft": "packraft",
@@ -91,9 +91,9 @@
   "split": null,
   "profile": null,
   "durationEst": {
-    "min": 4.5,
-    "max": 6,
-    "text": "4,5–6 h",
+    "min": 5.5,
+    "max": 7.5,
+    "text": "5,5–7,5 h",
     "basis": "distancia y dificultad"
   }
 }

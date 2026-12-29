@@ -519,7 +519,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "dee-horseshoe-llangollen": {
       "gps": true,
@@ -532,7 +532,7 @@
       "grade": true,
       "source": true,
       "gauge": false,
-      "ranges": false
+      "ranges": true
     },
     "dee-tramo-superior-de-corwen-a-horseshoe-falls": {
       "gps": true,
@@ -1260,7 +1260,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "savinajoki-koutajoki-t1-karkunhierros-entrada-norte-oulankajoki": {
       "gps": true,
@@ -1312,7 +1312,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "oulankajoki-oulanka-integral": {
       "gps": true,
@@ -1897,7 +1897,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "kalarritikos-arachthos-kalarritikos-gorgas-puente": {
       "gps": true,
@@ -2274,7 +2274,7 @@
       "grade": true,
       "source": true,
       "gauge": false,
-      "ranges": false
+      "ranges": true
     },
     "deza-t2-alto-deza": {
       "gps": true,
@@ -2287,7 +2287,7 @@
       "grade": true,
       "source": true,
       "gauge": false,
-      "ranges": false
+      "ranges": true
     },
     "deza-t3-clasico-clase-iii": {
       "gps": true,
@@ -2300,7 +2300,7 @@
       "grade": true,
       "source": true,
       "gauge": false,
-      "ranges": false
+      "ranges": true
     },
     "lor-tramo-alto": {
       "gps": true,
@@ -2937,7 +2937,7 @@
       "grade": true,
       "source": true,
       "gauge": false,
-      "ranges": false
+      "ranges": true
     },
     "lumi-i-shales-t1-de-nderlysaj-a-ura-e-re": {
       "gps": true,
@@ -3067,7 +3067,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "aoos-middle-aoos-de-palioseli-a-konitsa": {
       "gps": true,
@@ -3080,7 +3080,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "metsovikos-upper": {
       "gps": false,
@@ -3132,7 +3132,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "arachthos-lower": {
       "gps": false,
@@ -3145,7 +3145,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "vjosa-t1-frontera-albana-hasta-campamento-antes-de-permet": {
       "gps": true,
@@ -3782,7 +3782,7 @@
       "grade": true,
       "source": true,
       "gauge": false,
-      "ranges": false
+      "ranges": true
     },
     "ter-tx-de-ripoll-a-montesquiu": {
       "gps": false,
@@ -5329,7 +5329,7 @@
       "grade": true,
       "source": true,
       "gauge": false,
-      "ranges": false
+      "ranges": true
     },
     "durance-t11-la-saulce-monetier-allemont": {
       "gps": false,
@@ -5628,7 +5628,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "sjevernica-classic": {
       "gps": false,
@@ -5641,7 +5641,7 @@
       "grade": true,
       "source": true,
       "gauge": false,
-      "ranges": false
+      "ranges": true
     },
     "mrtvica-hike-in": {
       "gps": false,
@@ -5833,7 +5833,7 @@
       "image": false,
       "gallery": false,
       "duration": false,
-      "grade": false,
+      "grade": true,
       "source": true,
       "gauge": true,
       "ranges": false
@@ -6200,7 +6200,7 @@
       "grade": true,
       "source": true,
       "gauge": false,
-      "ranges": false
+      "ranges": true
     },
     "rioni-t1-upper-upper-3-4-km-iv-v-v": {
       "gps": false,
@@ -6213,7 +6213,7 @@
       "grade": true,
       "source": true,
       "gauge": false,
-      "ranges": false
+      "ranges": true
     },
     "rioni-t2-utsera-9-4-km-iii-iv-iv": {
       "gps": false,
@@ -6226,7 +6226,7 @@
       "grade": true,
       "source": true,
       "gauge": false,
-      "ranges": false
+      "ranges": true
     },
     "rioni-t3-oni-24-1-km-ii-iii": {
       "gps": false,
@@ -6252,7 +6252,7 @@
       "grade": true,
       "source": true,
       "gauge": false,
-      "ranges": false
+      "ranges": true
     },
     "rioni-t5-scenic-run-34-8-km-ii": {
       "gps": false,
@@ -6265,7 +6265,7 @@
       "grade": true,
       "source": true,
       "gauge": false,
-      "ranges": false
+      "ranges": true
     },
     "rioni-t6-tvishi-upper-13-9-km-ii-iii": {
       "gps": true,
@@ -6278,7 +6278,7 @@
       "grade": true,
       "source": true,
       "gauge": false,
-      "ranges": false
+      "ranges": true
     },
     "rioni-t7-tvishi-lower-11-8-km-iii-iii": {
       "gps": true,
@@ -6291,7 +6291,7 @@
       "grade": true,
       "source": true,
       "gauge": false,
-      "ranges": false
+      "ranges": true
     },
     "rioni-t5-scenic-run-dia-1-ghviara-chrebalo": {
       "gps": false,
@@ -6369,7 +6369,7 @@
       "grade": true,
       "source": true,
       "gauge": false,
-      "ranges": false
+      "ranges": true
     },
     "machakhela-t1-upper": {
       "gps": false,
@@ -6954,7 +6954,7 @@
       "grade": true,
       "source": true,
       "gauge": false,
-      "ranges": false
+      "ranges": true
     },
     "cinca-t0-de-hospital-a-ainsa": {
       "gps": false,
@@ -7159,7 +7159,7 @@
       "image": false,
       "gallery": false,
       "duration": false,
-      "grade": false,
+      "grade": true,
       "source": true,
       "gauge": false,
       "ranges": false
@@ -7331,7 +7331,7 @@
       "grade": true,
       "source": true,
       "gauge": true,
-      "ranges": false
+      "ranges": true
     },
     "trevelez-cortijo-del-rascal-busquistar": {
       "gps": false,

@@ -78,6 +78,16 @@
     "good": null,
     "max": null,
     "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 25,
+        "max": 50,
+        "gmin": 30,
+        "gmax": 42.5
+      }
+    ],
     "references": [
       {
         "src": "augas-galicia",

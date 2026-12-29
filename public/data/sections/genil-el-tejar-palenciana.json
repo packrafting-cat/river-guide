@@ -63,7 +63,17 @@
     "min": null,
     "good": null,
     "max": null,
-    "units": null
+    "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 17,
+        "max": 100,
+        "gmin": 26,
+        "gmax": 67.5
+      }
+    ]
   },
   "profileRef": null,
   "image": null,

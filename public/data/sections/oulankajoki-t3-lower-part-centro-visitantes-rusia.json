@@ -67,6 +67,16 @@
     "good": null,
     "max": null,
     "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 10,
+        "max": 80,
+        "gmin": 15,
+        "gmax": 50
+      }
+    ],
     "station": {
       "src": "syke",
       "id": "1426",

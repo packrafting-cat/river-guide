@@ -83,6 +83,14 @@
         "max": null
       },
       {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 6,
+        "max": 40,
+        "gmin": 10.5,
+        "gmax": 27.5
+      },
+      {
         "src": "Packrafting.cat",
         "on": "q",
         "min": 7,
