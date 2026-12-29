@@ -18,7 +18,7 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const OUT = 'b'; // carpeta de lo compilado; lo que falta lo contesta functions/b/ (antes era /a/, y hay navegadores con archivos malos guardados)
+const OUT = 'b'; // carpeta de lo compilado; lo que falta lo contesta su propio 404.html (antes era /a/, y hay navegadores con archivos malos guardados)
 const TARGET = ['es2022', 'safari16'];
 const SCRIPT = /(<script type="module" src=")(\/js\/[\w-]+\.js)(?:\?[^"]*)?(")/g;
 const STYLE = /(<link rel="stylesheet" href=")(\/css\/[\w-]+\.css)(?:\?[^"]*)?(")/g;
@@ -48,6 +48,9 @@ export async function buildSite(dir) {
   }
 
   await mkdir(abs(OUT), { recursive: true });
+  // Un archivo que aún no ha llegado: Pages sirve el 404.html más cercano, con un 404 que no se guarda. Sin él contestaría la portada con un 200,
+  // guardada un año. No pasarlo por functions/: cada archivo gastaría una petición del límite diario (55 en la primera visita al mapa).
+  await writeFile(abs(`${OUT}/404.html`), '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>404</title>Todavía no está publicado.\n');
   const css = new Map();
   for (const f of (await readdir(abs('css'))).filter((x) => x.endsWith('.css'))) {
     const { code } = await transform(await readFile(abs(`css/${f}`), 'utf8'), { loader: 'css', minify: true, target: TARGET });
