@@ -54,7 +54,7 @@ import { riverMapLink } from '../public/js/rivermap-enlace.js';
 import { parseCompanions, needsReview, companionIndex, applyPanel, nameKey, norm as normName } from './companions.mjs';
 import { applyPoints, project, distKm } from './points.mjs';
 import { fixEndNames } from './alt-points.mjs';
-import { CHARACTER, CHARACTER_KEYS, cleanTags, tagIds } from '../public/js/caracter.js';
+import { CHARACTER, CHARACTER_KEYS, addTags, cleanTags, tagIds } from '../public/js/caracter.js';
 import { descentInfo, dropCopiedNotes, shownAlbums } from './descent-info.mjs';
 import { findIssues } from './sheet-issues.mjs';
 import { citedBook, flowRanges, fromSheet } from './flow-ranges.mjs';
@@ -621,11 +621,12 @@ async function main() {
     await syncEvents(token, SHEET_ID, OUT);
     sourceModified = await sheetModifiedTime(token);
     await loadPicks();
+    await loadTipos();
     await loadWikilocGpx();
     await loadCommunity();
     await loadPanelPublished();
     // Las fotos elegidas y los GPX de Wikiloc cambian aparte de la hoja: si cambian, hay que regenerar.
-    picksHash = createHash('sha1').update(JSON.stringify([PICKS, WLGPX, COMMUNITY, 'route-contributions-v1', 'companions-oidc-v2', 'cronicas-v1', ...(PANEL.length ? [PANEL] : [])])).digest('hex').slice(0, 12);
+    picksHash = createHash('sha1').update(JSON.stringify([PICKS, WLGPX, COMMUNITY, 'route-contributions-v1', 'companions-oidc-v2', 'cronicas-v1', ...(PANEL.length ? [PANEL] : []), ...(Object.keys(TIPOS).length ? [TIPOS] : [])])).digest('hex').slice(0, 12);
     const privatePending = existsSync(path.join(CACHE, 'companions-ingest-pending.json'));
     if (!force && !privatePending && sourceModified && sourceModified === prevMeta.sourceModified && picksHash === prevMeta.picksHash) {
       console.log(`Sin cambios en la hoja desde ${sourceModified}: se reutilizan las fichas existentes.`);
@@ -641,6 +642,8 @@ async function main() {
   const sections = rows ? sectionsFromRows(await autoFixRows(rows)) : await sectionsFromDisk();
   // Sin la hoja, las variantes (que no tienen ficha propia) salen de la copia de la última sincronización.
   if (!rows && existsSync(VARIANTS_FILE)) sections.push(...JSON.parse(await readFile(VARIANTS_FILE, 'utf8')));
+
+  if (rows) for (const s of sections) if (TIPOS[s.id]) Object.assign(s, addTags(s, TIPOS[s.id]));
 
   // Trazados por el cauce (solo se calculan los nuevos o los que cambian de coordenadas).
   if (!Object.keys(WLGPX).length) await loadWikilocGpx();
@@ -1834,6 +1837,20 @@ async function addCommunity(sections) {
   CMSUM = mergeCommunity(calendar.entries, COMMUNITY, { sections, fix, owner: sheetOwner()?.id, albums: JSON.parse(await readFile(path.join(ROOT, 'scripts', 'albumes-comunidad.json'), 'utf8')), people: JSON.parse(await readFile(path.join(ROOT, 'scripts', 'companeros-comunidad.json'), 'utf8')) });
   await writeIfChanged(path.join(OUT, 'descensos-aprox.json'), CMSUM.approx);
   console.log(`Descensos de la comunidad: ${CMSUM.added} añadidos (${CMSUM.approx.length} sin día exacto), ${CMSUM.joined} unidos a uno que ya constaba, ${CMSUM.skipped} sin ficha.`);
+}
+/** Tipo de río, tipo de kayak y suministro confirmados en /admin/tipos/: { id: [datos] }. Si no se pueden leer, valen los de la última vez. */
+let TIPOS = {};
+async function loadTipos() {
+  const file = path.join(CACHE, 'tipos.json');
+  try {
+    const r = await fetch(`${process.env.PUSH_BASE || SITE}/api/tipos`, { headers: { 'user-agent': 'river-guide-sync' } });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    TIPOS = Object.fromEntries(Object.entries((await r.json()).tipos).filter(([, x]) => x.yes.length).map(([id, x]) => [id, x.yes]));
+    if (Object.keys(TIPOS).length || existsSync(file)) await writeFile(file, JSON.stringify(TIPOS, null, 1) + '\n');
+  } catch (e) {
+    if (existsSync(file)) TIPOS = JSON.parse(await readFile(file, 'utf8'));
+    console.log('No se pudieron leer los tipos confirmados:', e.message);
+  }
 }
 async function loadPicks() {
   const base = process.env.PUSH_BASE || SITE;

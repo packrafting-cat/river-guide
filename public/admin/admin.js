@@ -26,6 +26,7 @@ const SECTIONS = [
     { href: '/admin/comunidad/', t: 'Comunidad', d: 'Moderar comentarios y revisar correcciones', k: 'comunidad', a: 'comunidad' },
     { href: '/admin/hoja/', t: 'Errores de la hoja', d: 'Filas que no salen en la web o tienen datos por corregir, con propuestas', k: 'hoja', a: 'hoja' },
     { href: '/admin/trazados/', t: 'Trazados y coordenadas', d: 'Tramos sin recorrido y embarques que no cuadran con el GPX', k: 'trazados', a: 'trazados' },
+    { href: '/admin/tipos/', t: 'Tipo de río y suministro', d: 'Confirmar cómo es cada río y de dónde viene el agua, donde la ficha no lo dice', k: 'tipos', a: 'hoja' },
     { href: '/admin/medidores/', t: 'Medidores de caudal', d: 'Estaciones por tramo, enlaces genéricos y estaciones propuestas (Hub\'Eau)', k: 'medidores', a: 'hoja' },
     { href: '/admin/fuentes/', t: 'Fuentes externas', d: 'Eaux-Vives, whitewater.guide…: ríos que faltan y enlaces propuestos', k: 'externos', a: 'hoja' },
     { href: '/admin/rivermap/', t: 'Tramos de RiverMap', d: 'Validar en lote los tramos de RiverMap, con semáforo de fiabilidad', k: 'rivermap', a: 'hoja' },
@@ -75,6 +76,7 @@ async function load() {
   ]);
   const props = can('propuestas') && await j('/api/propuestas');
   const hoja = can('hoja') && await j('/api/hoja/summary');
+  const [tp, dudas] = can('hoja') ? await Promise.all([j('/api/tipos'), j('/admin/tipos/dudas.json', { cache: 'no-store' })]) : [];
   const back = can('backlog') && await j('/api/backlog');
   const buys = can('compras') && await j('/api/compras/admin');
   const stats = {};
@@ -82,6 +84,7 @@ async function load() {
     const live = buys.buys.filter((b) => b.status === 'open'), wait = buys.buys.filter((b) => b.organizer === buys.me.id).reduce((n, b) => n + b.pending, 0), ask = buys.buys.filter((b) => b.status === 'proposed').length;
     stats.compras = { n: live.length, alert: wait + ask > 0, sub: `${ask ? `${ask} por validar · ` : ''}${live.length === 1 ? '1 abierta' : `${live.length} abiertas`}${wait ? ` · ${wait} piden acceso` : ''}` };
   }
+  if (tp && dudas) { const n = dudas.filter((x) => !tp.tipos[x.id]).length; stats.tipos = { n, sub: n ? `${n} tramos por revisar` : 'todo revisado' }; }
   if (back) {
     const c = (st) => back.tasks.filter((t) => t.status === st).length;
     stats.backlog = { n: back.tasks.length - c('done'), sub: `${c('doing')} en curso · ${c('todo')} pendientes · ${c('blocked')} bloqueadas` };
