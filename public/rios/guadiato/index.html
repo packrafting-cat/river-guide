@@ -74,7 +74,7 @@
     </div></section>
     <div class="wrap idx">
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#tramos">Tramos</a><a href="#mapa">Mapa</a><a href="#fuentes">Fuentes y medidores</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#tramos">Tramos</a><a href="#mapa">Mapa</a><a href="#caudal">Caudal ahora</a><a href="#fuentes">Fuentes y medidores</a></nav>
       <dl class="facts tr-facts rio-stats"><div><dt>Tramos</dt><dd>1</dd></div><div><dt>Dificultad</dt><dd>Clase III a IV</dd></div></dl>
       
 
@@ -88,7 +88,10 @@
         <p class="note">Cada tramo con el color de su clase: línea continua, track GPS o cauce; discontinua, solo embarque y desembarque. Toca un tramo para abrir su ficha.</p>
       </section>
 
-      
+      <section id="caudal" class="tr-block"><h2>Caudal ahora</h2>
+        <p class="note">Estado de navegación según el medidor propio y su rango. Las referencias orientativas solo muestran lecturas, sin valorar la navegación.</p>
+        <ul class="rio-flow"><li><a class="rio-flow-name" href="/rios/guadiato/guadiato/"><i class="gb gr-4">III-IV (IV+)</i></a><div data-rio-flow="0"></div></li></ul>
+      </section>
 
       
 
@@ -109,7 +112,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Guadiato","map":[{"id":"guadiato","n":"","p":"/rios/guadiato/guadiato/","g":"III-IV (IV+)","c":"#e0671f","s":[37.970362,-4.868213],"e":[37.951213,-4.96396],"t":true,"k":null}],"flow":[]}</script>
+  <script type="application/json" id="rio-data">{"river":"Guadiato","map":[{"id":"guadiato","n":"","p":"/rios/guadiato/guadiato/","g":"III-IV (IV+)","c":"#e0671f","s":[37.970362,-4.868213],"e":[37.951213,-4.96396],"t":true,"k":null}],"flow":[{"id":"guadiato","kind":"river","grade":"III-IV (IV+)","flow":{"gauge":null,"gaugeUrl":null,"min":null,"good":null,"max":null,"units":null,"ranges":[{"src":"whitewater.guide","on":"q","min":8,"max":100,"gmin":14,"gmax":60}]},"links":null}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">

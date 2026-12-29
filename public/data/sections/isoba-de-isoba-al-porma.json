@@ -21,9 +21,9 @@
   "duration": null,
   "transport": null,
   "extra": null,
-  "grade": null,
-  "gmin": null,
-  "gmax": null,
+  "grade": "V (X)",
+  "gmin": 5,
+  "gmax": 5,
   "category": null,
   "kind": "river",
   "craft": "packraft",
@@ -92,9 +92,9 @@
   "split": null,
   "profile": null,
   "durationEst": {
-    "min": 1,
-    "max": 1.5,
-    "text": "1–1,5 h",
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
     "basis": "distancia y dificultad"
   }
 }

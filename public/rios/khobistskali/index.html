@@ -74,7 +74,7 @@
     </div></section>
     <div class="wrap idx">
       
-      <nav class="tr-jump" aria-label="En esta página"><a href="#tramos">Tramos</a><a href="#mapa">Mapa</a><a href="#temporada">Temporada</a><a href="#blog">Blog</a><a href="#mymaps">My Maps</a><a href="#fuentes">Fuentes y medidores</a></nav>
+      <nav class="tr-jump" aria-label="En esta página"><a href="#tramos">Tramos</a><a href="#mapa">Mapa</a><a href="#caudal">Caudal ahora</a><a href="#temporada">Temporada</a><a href="#blog">Blog</a><a href="#mymaps">My Maps</a><a href="#fuentes">Fuentes y medidores</a></nav>
       <dl class="facts tr-facts rio-stats"><div><dt>Tramos</dt><dd>1</dd></div><div><dt>Kilómetros</dt><dd><span data-km="7.2">7,2 km</span><small>suma de los tramos</small></dd></div><div><dt>Dificultad</dt><dd>Clase II a III</dd></div><div><dt>Desnivel</dt><dd>25 m<small>en 6,7 km con perfil</small></dd></div><div><dt>Pendiente media</dt><dd>3,7 m/km</dd></div><div><dt>Tramo más empinado</dt><dd><a href="/rios/khobistskali/t2-lower-2/">T2 Lower</a><small>3,7 m/km</small></dd></div><div><dt>Días en el río</dt><dd>1<small>en 2026</small></dd></div><div><dt>Último descenso</dt><dd><a href="/calendario/?dia=2026-10-28">28 de octubre de 2026</a></dd></div><div><dt>Valoración media</dt><dd><span class="stars">★★★★★</span></dd></div></dl>
       
 
@@ -88,7 +88,10 @@
         <p class="note">Cada tramo con el color de su clase: línea continua, track GPS o cauce; discontinua, solo embarque y desembarque. Toca un tramo para abrir su ficha.</p>
       </section>
 
-      
+      <section id="caudal" class="tr-block"><h2>Caudal ahora</h2>
+        <p class="note">Estado de navegación según el medidor propio y su rango. Las referencias orientativas solo muestran lecturas, sin valorar la navegación.</p>
+        <ul class="rio-flow"><li><a class="rio-flow-name" href="/rios/khobistskali/t2-lower-2/"><i class="gb gr-3">II-III</i>T2 Lower</a><div data-rio-flow="0"></div></li></ul>
+      </section>
 
       <section id="temporada" class="tr-block"><h2>Temporada <small>cuándo lo hemos bajado</small></h2>
         <div class="rio-months" role="img" aria-label="Días en el río por mes"><div title="0 días"><span style="height:0%"></span><b></b><small>ene</small></div><div title="0 días"><span style="height:0%"></span><b></b><small>feb</small></div><div title="0 días"><span style="height:0%"></span><b></b><small>mar</small></div><div title="0 días"><span style="height:0%"></span><b></b><small>abr</small></div><div title="0 días"><span style="height:0%"></span><b></b><small>may</small></div><div title="0 días"><span style="height:0%"></span><b></b><small>jun</small></div><div title="0 días"><span style="height:0%"></span><b></b><small>jul</small></div><div title="0 días"><span style="height:0%"></span><b></b><small>ago</small></div><div title="0 días"><span style="height:0%"></span><b></b><small>sep</small></div><div title="1 día"><span style="height:100%"></span><b>1</b><small>oct</small></div><div title="0 días"><span style="height:0%"></span><b></b><small>nov</small></div><div title="0 días"><span style="height:0%"></span><b></b><small>dic</small></div></div>
@@ -118,7 +121,7 @@
       <p class="disclaimer">Información basada en la experiencia de los socios de Packrafting.cat. Los ríos cambian: consulta caudales y fuentes oficiales, y valora tu nivel antes de embarcar.</p>
     </div>
   </main>
-  <script type="application/json" id="rio-data">{"river":"Khobistskali","map":[{"id":"khobistskali-t2-lower-2","n":"T2 Lower","p":"/rios/khobistskali/t2-lower-2/","g":"II-III","c":"#2378c8","s":[42.38663,42.21713],"e":[42.35563,42.19425],"t":true,"k":7.2}],"flow":[]}</script>
+  <script type="application/json" id="rio-data">{"river":"Khobistskali","map":[{"id":"khobistskali-t2-lower-2","n":"T2 Lower","p":"/rios/khobistskali/t2-lower-2/","g":"II-III","c":"#2378c8","s":[42.38663,42.21713],"e":[42.35563,42.19425],"t":true,"k":7.2}],"flow":[{"id":"khobistskali-t2-lower-2","kind":"river","grade":"II-III","flow":{"gauge":null,"gaugeUrl":null,"min":null,"good":null,"max":null,"units":null,"ranges":[{"src":"whitewater.guide","on":"h","min":1.4,"max":2.3,"gmin":1.75,"gmax":2.2}]},"links":null}]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
     <div class="wrap foot-grid">

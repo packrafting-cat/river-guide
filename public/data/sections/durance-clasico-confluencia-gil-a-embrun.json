@@ -98,6 +98,14 @@
         "max": 300
       },
       {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 15,
+        "max": 110,
+        "gmin": 30,
+        "gmax": 77.5
+      },
+      {
         "src": "RiverApp",
         "on": "q",
         "min": 10,

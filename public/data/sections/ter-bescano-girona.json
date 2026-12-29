@@ -64,6 +64,16 @@
     "good": null,
     "max": null,
     "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 15,
+        "max": 500,
+        "gmin": 22.5,
+        "gmax": 265
+      }
+    ],
     "station": {
       "src": "aca",
       "id": "AFORAMENT-EST/CALC001218",

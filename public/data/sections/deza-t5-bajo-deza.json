@@ -85,6 +85,14 @@
         "gmin": 20,
         "gmax": 50,
         "max": 60
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 13,
+        "max": 60,
+        "gmin": 21.5,
+        "gmax": 45
       }
     ],
     "station": {

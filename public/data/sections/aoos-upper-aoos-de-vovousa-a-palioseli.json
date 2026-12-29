@@ -63,6 +63,16 @@
     "good": null,
     "max": null,
     "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 7,
+        "max": 20,
+        "gmin": 11,
+        "gmax": 17.5
+      }
+    ],
     "station": {
       "src": "hcmr",
       "id": "aoos-pal",

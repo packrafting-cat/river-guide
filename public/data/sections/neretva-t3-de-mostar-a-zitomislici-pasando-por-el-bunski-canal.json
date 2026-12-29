@@ -73,6 +73,14 @@
         "gmin": 2,
         "gmax": 4.5,
         "max": 6
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 1.5,
+        "max": 3.5,
+        "gmin": 2,
+        "gmax": 3
       }
     ],
     "station": {

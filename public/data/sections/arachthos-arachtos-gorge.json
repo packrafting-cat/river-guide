@@ -80,6 +80,16 @@
     "good": null,
     "max": null,
     "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 1.8,
+        "max": 2.3,
+        "gmin": 1.9,
+        "gmax": 2.15
+      }
+    ],
     "station": {
       "src": "hcmr",
       "id": "politsa",

@@ -136,6 +136,14 @@
         "gmin": 13.5,
         "gmax": 30,
         "max": 40
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 6,
+        "gmin": 10.5,
+        "gmax": 27.5,
+        "max": 40
       }
     ]
   },
@@ -260,6 +268,14 @@
         "gmin": 10,
         "gmax": 30,
         "max": null
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 6,
+        "gmin": 10.5,
+        "gmax": 27.5,
+        "max": 40
       },
       {
         "src": "Packrafting.cat",
@@ -1190,6 +1206,14 @@
     ],
     "ranges": [
       {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.6,
+        "gmin": 0.75,
+        "gmax": 1.05,
+        "max": 1.2
+      },
+      {
         "src": "RiverApp",
         "on": "h",
         "min": 0.6,
@@ -1315,6 +1339,14 @@
         "min": 15,
         "gmin": 20,
         "gmax": 50,
+        "max": 60
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 13,
+        "gmin": 21.5,
+        "gmax": 45,
         "max": 60
       }
     ]
@@ -1470,6 +1502,14 @@
         "max": 300
       },
       {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 15,
+        "gmin": 30,
+        "gmax": 77.5,
+        "max": 110
+      },
+      {
         "src": "RiverApp",
         "on": "q",
         "min": 10,
@@ -1516,6 +1556,14 @@
         "gmin": 85,
         "gmax": 160,
         "max": 200
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 40,
+        "gmin": 70,
+        "gmax": 125,
+        "max": 150
       }
     ]
   },
@@ -1618,6 +1666,14 @@
         "max": 300
       },
       {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 15,
+        "gmin": 30,
+        "gmax": 77.5,
+        "max": 110
+      },
+      {
         "src": "RiverApp",
         "on": "q",
         "min": 10,
@@ -1644,6 +1700,14 @@
         "gmin": 51,
         "gmax": 165,
         "max": 250
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 15,
+        "gmin": 30,
+        "gmax": 77.5,
+        "max": 110
       },
       {
         "src": "RiverApp",
@@ -2188,6 +2252,34 @@
     ]
   },
   {
+    "id": "guil-t1-de-abries-a-aiguilles",
+    "river": "Guil",
+    "section": "T1 De Abriés a Aiguilles",
+    "grade": "III-IV",
+    "url": "/rios/guil/t1-de-abries-a-aiguilles/",
+    "stations": [
+      "hubeau:X023000202"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.5,
+        "gmin": 0.65,
+        "gmax": 0.95,
+        "max": 1.1
+      },
+      {
+        "src": "RiverApp",
+        "on": "h",
+        "min": 0.35,
+        "gmin": 0.425,
+        "gmax": 0.65,
+        "max": 0.8
+      }
+    ]
+  },
+  {
     "id": "guil-t2-aiguilles-a-ville-vieille-chateau-queyras",
     "river": "Guil",
     "section": "T2 Aiguilles a Ville Vieille (Château Queyras)",
@@ -2348,6 +2440,22 @@
         "gmin": 95,
         "gmax": 170,
         "max": 200
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.3,
+        "gmin": 0.45,
+        "gmax": 0.85,
+        "max": 1.1
+      },
+      {
+        "src": "RiverApp",
+        "on": "h",
+        "min": 0.3,
+        "gmin": 0.45,
+        "gmax": 0.85,
+        "max": 1.1
       }
     ]
   },
@@ -2640,6 +2748,26 @@
     ]
   },
   {
+    "id": "kitkajoki-t5-juuma-myllykoski-rapids-refugio-pahkana",
+    "river": "Kitkajoki",
+    "section": "T5 Juuma - Myllykoski Rapids - Refugio Pahkana",
+    "grade": "III-IV",
+    "url": "/rios/kitkajoki/t5-juuma-myllykoski-rapids-refugio-pahkana/",
+    "stations": [
+      "syke:1427"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 8,
+        "gmin": 16.5,
+        "gmax": 37.5,
+        "max": 50
+      }
+    ]
+  },
+  {
     "id": "koritnica-t1-fort-kluze-to-soca",
     "river": "Koritnica",
     "section": "T1 Fort Kluze to Soca",
@@ -2654,6 +2782,14 @@
         "on": "q",
         "min": 5,
         "gmin": 8,
+        "gmax": 20,
+        "max": 25
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 5,
+        "gmin": 10,
         "gmax": 20,
         "max": 25
       }
@@ -3356,6 +3492,26 @@
     ]
   },
   {
+    "id": "oulankajoki-t3-lower-part-centro-visitantes-rusia",
+    "river": "Oulankajoki",
+    "section": "T3 Lower Part- Centro visitantes - Rusia",
+    "grade": "II-III",
+    "url": "/rios/oulankajoki/t3-lower-part-centro-visitantes-rusia/",
+    "stations": [
+      "syke:1426"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 10,
+        "gmin": 15,
+        "gmax": 50,
+        "max": 80
+      }
+    ]
+  },
+  {
     "id": "ousse-campo-eslalom-de-pau",
     "river": "Ousse",
     "section": "Campo eslálom de Pau",
@@ -3496,6 +3652,14 @@
         "gmin": 30,
         "gmax": 67.5,
         "max": 90
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 15,
+        "gmin": 27.5,
+        "gmax": 60,
+        "max": 80
       }
     ]
   },
@@ -3632,6 +3796,14 @@
         "gmin": 0.5,
         "gmax": 1,
         "max": 1.3
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.4,
+        "gmin": 0.625,
+        "gmax": 1.025,
+        "max": 1.2
       }
     ]
   },
@@ -3719,7 +3891,7 @@
     "ranges": [
       {
         "src": "whitewater.guide",
-        "on": "q",
+        "on": "h",
         "min": 4,
         "gmin": 4.25,
         "gmax": 4.75,
@@ -4070,6 +4242,14 @@
         "max": 150
       },
       {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 20,
+        "gmin": 50,
+        "gmax": 540,
+        "max": 1000
+      },
+      {
         "src": "RiverApp",
         "on": "h",
         "min": 0.45,
@@ -4096,6 +4276,14 @@
         "gmin": 2.025,
         "gmax": 2.325,
         "max": 2.5
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 1.9,
+        "gmin": 2.1,
+        "gmax": 2.65,
+        "max": 3
       }
     ]
   },
@@ -4116,6 +4304,14 @@
         "gmin": 2.025,
         "gmax": 2.5,
         "max": null
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 1.9,
+        "gmin": 2.1,
+        "gmax": 2.75,
+        "max": 3.2
       }
     ]
   },
@@ -4136,6 +4332,14 @@
         "gmin": 2.1,
         "gmax": 3,
         "max": null
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 2.2,
+        "gmin": 2.5,
+        "gmax": 4.15,
+        "max": 5.5
       }
     ]
   },
@@ -4264,6 +4468,26 @@
         "gmin": 0.505,
         "gmax": 1.5,
         "max": 2
+      }
+    ]
+  },
+  {
+    "id": "ter-bescano-girona",
+    "river": "Ter",
+    "section": "Bescano-Girona",
+    "grade": "II",
+    "url": "/rios/ter/bescano-girona/",
+    "stations": [
+      "aca:AFORAMENT-EST/CALC001218"
+    ],
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 15,
+        "gmin": 22.5,
+        "gmax": 265,
+        "max": 500
       }
     ]
   },
@@ -4624,6 +4848,14 @@
         "gmin": 12.5,
         "gmax": 30,
         "max": 40
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 6,
+        "gmin": 13,
+        "gmax": 27.5,
+        "max": 35
       }
     ]
   },
@@ -4644,6 +4876,14 @@
         "gmin": 19,
         "gmax": 45,
         "max": 60
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 8,
+        "gmin": 19,
+        "gmax": 40,
+        "max": 50
       },
       {
         "src": "RiverApp",
