@@ -47,7 +47,9 @@
     "Tara|2": "Tara|T2. Desde la caseta de venta de tickets del Parque Nacional hasta el fin de Parque Nacional de Durmitor.",
     "Drac|": "Drac|Clasico Mekong Camping Rives du Drac a Pont Guinguette",
     "Soča|Slap Boka al final eslalom": "Soča|T2 Tramo Slap Boka a Tronovo 1 puente entrada a Slalom",
-    "Mijares|Nuevo caos del Mijares despues de la DANA": "Mijares|Caos de la cola del pantano de Arenoso"
+    "Mijares|Nuevo caos del Mijares despues de la DANA": "Mijares|Caos de la cola del pantano de Arenoso",
+    "Verdon|Integral Gorgas del Verdón sin precanyon en Verano día 1": "Verdon|T6 Verdon Grand Canyon (Point Sublime - Lac de Sainte Croix). Clase IV-V (X)",
+    "Verdon|Integral Gorgas del Verdón sin precanyon en Verano día 2": "Verdon|T6 Verdon Grand Canyon (Point Sublime - Lac de Sainte Croix). Clase IV-V (X)"
   },
   "ignorarPlanificados": [
     "Colorado"
