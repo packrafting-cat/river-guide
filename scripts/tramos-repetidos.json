@@ -42,7 +42,12 @@
     "Drac Blanc|": "Drac Blanc|Tramo clásico",
     "Séveraisse|": "Séveraisse|Clásico Le Bourg a puente antes presa",
     "Ésera|Campo a Silla": "Ésera|Campo-Silla",
-    "Esla|Campo eslalom": "Esla|Classic/Comercial. Eslálom"
+    "Esla|Campo eslalom": "Esla|Classic/Comercial. Eslálom",
+    "Tara|1": "Tara|T1. Desde el fin de la senda del camping hasta la caseta de venta de tickets del Parque Nacional.",
+    "Tara|2": "Tara|T2. Desde la caseta de venta de tickets del Parque Nacional hasta el fin de Parque Nacional de Durmitor.",
+    "Drac|": "Drac|Clasico Mekong Camping Rives du Drac a Pont Guinguette",
+    "Soča|Slap Boka al final eslalom": "Soča|T2 Tramo Slap Boka a Tronovo 1 puente entrada a Slalom",
+    "Mijares|Nuevo caos del Mijares despues de la DANA": "Mijares|Caos de la cola del pantano de Arenoso"
   },
   "ignorarPlanificados": [
     "Colorado"
