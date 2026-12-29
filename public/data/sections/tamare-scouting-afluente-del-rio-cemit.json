@@ -29,6 +29,23 @@
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,
+  "grades": [
+    {
+      "src": "Packrafting.cat",
+      "g": "IV",
+      "max": 4
+    },
+    {
+      "src": "RiverMap",
+      "g": "IV",
+      "max": 4
+    },
+    {
+      "src": "whitewater.guide",
+      "g": "IV-V (X)",
+      "max": 5
+    }
+  ],
   "category": "Packraft WW IV",
   "kind": "river",
   "craft": "packraft",

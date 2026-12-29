@@ -36,6 +36,18 @@
   "grade": "III (5)",
   "gmin": 3,
   "gmax": 3,
+  "grades": [
+    {
+      "src": "Al sur del Pirineo",
+      "g": "III (5)",
+      "max": 3
+    },
+    {
+      "src": "whitewater.guide",
+      "g": "IV",
+      "max": 4
+    }
+  ],
   "category": null,
   "dataSource": "al-sur-del-pirineo",
   "kind": "river",

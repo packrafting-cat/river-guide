@@ -24,6 +24,18 @@
   "grade": "I-II (III+)",
   "gmin": 1,
   "gmax": 2,
+  "grades": [
+    {
+      "src": "Packrafting.cat",
+      "g": "I-II (III+)",
+      "max": 2
+    },
+    {
+      "src": "RiverMap",
+      "g": "I-II",
+      "max": 2
+    }
+  ],
   "category": "Packraft WW I-II (III+)",
   "kind": "river",
   "craft": "packraft",

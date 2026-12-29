@@ -59,6 +59,23 @@
   "grade": "III",
   "gmin": 3,
   "gmax": 3,
+  "grades": [
+    {
+      "src": "RiverMap",
+      "g": "III+",
+      "max": 3
+    },
+    {
+      "src": "whitewater.guide",
+      "g": "III-IV",
+      "max": 4
+    },
+    {
+      "src": "Eaux-Vives",
+      "g": "III-IV",
+      "max": 4
+    }
+  ],
   "category": null,
   "kind": "river",
   "craft": "packraft",
