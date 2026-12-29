@@ -11,6 +11,7 @@ import path from 'node:path';
 import { riverSlug } from './section-pages.mjs';
 import { gradeClass } from '../public/js/config.js';
 import { compareSections } from './river-order.mjs';
+import { SL_DESC, SL_LEAD, SL_TITLE, isCourse, slalomBody } from './canales-slalom.mjs';
 import { TITLE as DR_TITLE, LEAD as DR_LEAD, DESC as DR_DESC, dropsBody } from './drops-page.mjs';
 import { TITLE as PRV_TITLE, LEAD as PRV_LEAD, DESC as PRV_DESC, privacyMain } from './privacy-page.mjs';
 import { LEGAL_DESC, LEGAL_LEAD, LEGAL_TITLE, legalMain } from './legal-page.mjs';
@@ -215,7 +216,7 @@ function sectionsPage(list, rivers, t, site, imported) {
     title: 'Índice de tramos · The River Guide by Packrafting.cat',
     desc: imported.length ? `${thousands(list.length + imported.length)} tramos de río para packraft y kayak: ${list.length} de la guía de Packrafting.cat y ${thousands(imported.length)} importados de RiverMap. Grado, kilómetros y país.` : `Los ${list.length} tramos de río para packraft y kayak documentados por Packrafting.cat: grado, kilómetros, país y crónica en el blog.`,
     url: `${site}/tramos/`,
-  }) + hero('Índice de tramos', imported.length ? `<span>${thousands(list.length + imported.length)} tramos: ${list.length} de la guía y ${thousands(imported.length)} importados de RiverMap.</span> <span>Ordénalos y agrúpalos como quieras; pulsa un tramo para abrir su ficha en el mapa.</span>` : `${list.length} tramos de ${rivers.length} ríos. Ordénalos y agrúpalos como quieras; pulsa un tramo para abrir su ficha en el mapa.`, `${thousands(list.length + imported.length)} tramos`, 'Filtra por río, tramo, región, grado…', hasCompanions(list))
+  }) + hero('Índice de tramos', imported.length ? `<span>${thousands(list.length + imported.length)} tramos: ${list.length} de la guía y ${thousands(imported.length)} importados de RiverMap.</span> <span>Ordénalos y agrúpalos como quieras; pulsa un tramo para abrir su ficha en el mapa.</span> <a href="/canales-slalom/">Canales de slalom</a>` : `${list.length} tramos de ${rivers.length} ríos. Ordénalos y agrúpalos como quieras; pulsa un tramo para abrir su ficha en el mapa.`, `${thousands(list.length + imported.length)} tramos`, 'Filtra por río, tramo, región, grado…', hasCompanions(list))
     + `\n  <main class="wrap idx">\n    ${recentSlot(' with-modes')}${SORT_BAR}\n    ${RM_NOTE}\n    <div id="idx-list">\n    ${letterNav(letters)}\n    ${body}\n    </div>\n    <p class="idx-empty" hidden>No hay tramos que coincidan con la búsqueda.</p>\n  </main>\n\n  ` + t.foot;
 }
 
@@ -762,6 +763,12 @@ export async function dropsPage(publicDir, site) {
     .replace('\n  <meta name="robots" content="noindex">', '').replace('<main class="wrap idx">', '<main class="wrap idx prv">').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=3">\n</head>');
 }
 
+/** /canales-slalom/: todos los canales, con filtros de acceso y agua (js/canales.js). */
+export async function slalomPage(publicDir, site, sections) {
+  return shellPage(await template(publicDir, 'canales-slalom'), site, { path: 'canales-slalom', title: SL_TITLE, desc: SL_DESC, h1: SL_TITLE, lead: SL_LEAD, body: slalomBody(sections.filter(isCourse)), script: '/js/canales.js?v=1' })
+    .replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/canales.css?v=1">\n</head>');
+}
+
 /** /podios/: medallas del año (js/podios.js). */
 export async function podiumPage(publicDir, site) {
   return shellPage(await template(publicDir, 'podios'), site, {
@@ -873,6 +880,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'calendario', 'index.html'), withPic(calendarPage(await template(publicDir, 'calendario'), site), pic(3)))) n++;
   if (await writeIfChanged(path.join(publicDir, 'estadisticas', 'index.html'), withPic(statsPage(await template(publicDir, 'estadisticas'), site), pic(6)))) n++;
   if (await writeIfChanged(path.join(publicDir, 'gotas', 'index.html'), await dropsPage(publicDir, site))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'canales-slalom', 'index.html'), await slalomPage(publicDir, site, list))) n++;
   if (await writeIfChanged(path.join(publicDir, 'podios', 'index.html'), await podiumPage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'podios', 'actividad', 'index.html'), await activityPage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'wrapped', 'index.html'), await wrappedPage(publicDir, site))) n++;

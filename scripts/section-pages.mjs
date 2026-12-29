@@ -88,6 +88,7 @@ let LIBROS = new Map();
 export const NO_AUTHOR = new Set(['sup-embalses-rios']);
 const fullBooks = (list) => list.map((r) => { const b = LIBROS.get(r.id); if (!b) return r; const { tramos, ...meta } = b; return { ...meta, ...r, ...(NO_AUTHOR.has(r.id) ? { author: null } : {}) }; });
 const LINK_SRC = { rivermap: 'rivermap', wwGuide: 'whitewater-guide', riverApp: 'riverapp', eauxVives: 'eaux-vives', eauxVivesSection: 'eaux-vives', kayakingSpain: 'kayaking-spain', kayakingSpainPdf: 'kayaking-spain', wikiloc: 'wikiloc', trailCode: 'trailcode', whitewaterGuidebook: 'whitewater-guidebook', bhWhiteWater: 'bh-white-water', mayanWhitewater: 'mayan-whitewater', myMaps: 'google-my-maps' };
+const SLALOM_MAP = 'https://www.google.com/maps/d/viewer?mid=1vqV5BdnBzt8wJb90o0OFlQpimuM';
 /** 53 · Fuentes y créditos de la ficha: de dónde sale cada dato, con su licencia cuando la conocemos. */
 export function creditsHtml(s) {
   const li = [];
@@ -97,6 +98,7 @@ export function creditsHtml(s) {
   else if (s.dataSource === 'mayan-whitewater') li.push(`<b>Datos del tramo:</b> <a href="${esc(s.links?.mayanWhitewater || 'https://www.mayanwhitewater.com/')}" target="_blank" rel="noopener">Mayan Whitewater</a>, con permiso de su autor. Packrafting.cat aún no los ha comprobado en el río.`);
   else if (s.dataSource === 'sup-embalses-rios') li.push('<b>Datos del tramo:</b> libro <a href="/libros/#sup-embalses-rios">Rutas SUP en embalses y ríos</a>. Pensados para tabla de SUP; Packrafting.cat aún no los ha comprobado en el río.');
   else if (s.dataSource === 'al-sur-del-pirineo') li.push('<b>Datos del tramo:</b> libro <a href="/libros/#al-sur-del-pirineo">Al sur del Pirineo</a> (2013). Packrafting.cat aún no los ha comprobado en el río.');
+  else if (s.dataSource === 'slalom-fernando-alonso') li.push(`<b>Datos del tramo:</b> <a href="${SLALOM_MAP}" target="_blank" rel="noopener">mapa de canales de slalom</a> de Fernando Alonso Gutiérrez (2021), con permiso de su autor. Packrafting.cat aún no los ha comprobado.`);
   else li.push(`<b>Datos del tramo:</b> hoja de rutas de Packrafting.cat${s.author ? ` · ruta aportada por ${authorHtml(s.author)}` : ''}${s.reviewed ? ` · revisada por ${reviewedHtml(s.reviewed)}` : ''}.`);
   if (s.track) li.push(`<b>Trazado:</b> ${s.track.source === 'gpx' || s.links?.gpx ? `track GPS grabado en el descenso${s.links?.wikiloc ? ` (publicado en ${src('wikiloc', 'Wikiloc')})` : ''}` : `cauce de ${src('openstreetmap', 'OpenStreetMap')} © colaboradores de OpenStreetMap`}.`);
   if (s.points?.some((p) => p.src === 'gpx')) li.push('<b>Rápidos y puntos:</b> waypoints del track grabado; el PK lo calcula la guía sobre el trazado.');
@@ -247,7 +249,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
     s.transport && ['Transporte', transportHtml(s.transport)],
     s.packrafts?.length && [s.packrafts.length > 1 ? 'Packrafts' : 'Packraft', boatsHtml(s.packrafts)],
     s.topo && ['Topo Dirk©', topoHtml(s.topo, s)],
-    s.slalom && ['Track', '<span class="loop-badge" title="Campo de slalom: se rema en circuito, con embarque y desembarque en el mismo sitio. La distancia y la duración son orientativas.">🏁 Campo de slalom</span>'],
+    s.slalom && ['Track', '<span class="loop-badge" title="Campo de slalom: se rema en circuito, con embarque y desembarque en el mismo sitio. La distancia y la duración son orientativas.">🏁 Campo de slalom</span> <a class="fact-sub" href="/canales-slalom/">Todos los canales</a>'],
     !s.slalom && s.track?.loop && ['Track', loopBadge(s) + loopToggleHtml(s.split)],
     rates.length && ['Valoración', rates.map(([k, n]) => `<span class="fact-rate"><span>${k}</span> <span class="stars">${stars(n)}</span></span>`).join('')],
     (s.basin || s.basinChain) && ['Cuenca', basinHtml(s.basin, s.basinChain)],

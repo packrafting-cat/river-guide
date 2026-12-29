@@ -335,13 +335,14 @@ function riverGuruLinks(article, pdf) {
 }
 
 /** Valores admitidos en «Fuente de datos» (id de la pestaña «Fuentes»). Vacío = datos propios. */
-const DATA_SOURCES = new Set(['mayan-whitewater', 'sup-embalses-rios', 'al-sur-del-pirineo']);
+const DATA_SOURCES = new Set(['mayan-whitewater', 'sup-embalses-rios', 'al-sur-del-pirineo', 'slalom-fernando-alonso']);
 
 /** Cierre común de los tramos sacados de un libro: no los hemos comprobado; en el Tajo, además, hace falta declaración responsable. */
 const BOOK_TITLE = { 'sup-embalses-rios': 'Rutas SUP en embalses y ríos', 'al-sur-del-pirineo': 'Al sur del Pirineo' };
 const BOOK_NOTE = {
   'sup-embalses-rios': 'Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.',
   'al-sur-del-pirineo': 'Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de un libro de 2013: antes de ir, comprueba si está permitido navegar y cómo está el río.',
+  'slalom-fernando-alonso': 'Aún no lo hemos comprobado: si lo conoces, cuéntanos cómo está. Los datos son de un mapa de 2021.',
 };
 const bookNote = (text, src) => { const n = BOOK_NOTE[(src || '').toLowerCase()]; return n ? [text, n].filter(Boolean).join(' ') : text; };
 

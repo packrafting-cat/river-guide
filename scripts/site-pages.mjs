@@ -156,7 +156,7 @@ export function sitemap(sections, site, lastmod, imported = [], langs = SITEMAP_
   const newest = (list) => list.map((s) => lastmod[s.id]).filter(Boolean).sort().pop();
   const all = newest(verified);
   const pages = [
-    ...['/', '/guia/', '/rios/', '/tramos/', '/calendario/', '/quedadas/', '/estadisticas/', '/wrapped/', '/expediciones/', '/participa/', '/borradores/', '/fuentes/', '/material/', '/colaboradores/', '/libros/', '/app-antigua/', '/privacidad/', '/aviso-legal/', '/caudales/', '/reto/', '/podios/', '/gotas/'].map((p) => ({ p, t: all })),
+    ...['/', '/guia/', '/rios/', '/tramos/', '/calendario/', '/quedadas/', '/estadisticas/', '/wrapped/', '/expediciones/', '/participa/', '/borradores/', '/fuentes/', '/material/', '/colaboradores/', '/libros/', '/app-antigua/', '/privacidad/', '/aviso-legal/', '/caudales/', '/reto/', '/podios/', '/gotas/', '/canales-slalom/'].map((p) => ({ p, t: all })),
   ];
   const byRiver = new Map();
   for (const s of verified) {
