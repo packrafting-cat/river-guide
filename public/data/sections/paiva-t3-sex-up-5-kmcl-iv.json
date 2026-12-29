@@ -21,6 +21,20 @@
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
+  "books": [
+    {
+      "id": "portugal-kayak",
+      "title": "Portugal Kayak",
+      "river": true,
+      "note": "trata este río",
+      "author": "Rui Calado",
+      "publisher": "Clube de Canoagem Águas Bravas de Portugal",
+      "year": "2005",
+      "lang": "Portugués e inglés",
+      "cover": "https://img.wook.pt/images/portugal-kayak-rui-calado/MXwxNjUzMzV8MjEyMjYwfDE3NzgyMjM5NTIwMDB8fDIxOTA=/500x",
+      "url": "https://www.wook.pt/livro/portugal-kayak-rui-calado/165335"
+    }
+  ],
   "grade": "IV",
   "gmin": 4,
   "gmax": 4,

@@ -1153,6 +1153,14 @@
         "byRiver": true
       },
       {
+        "id": "mino-slalom-arbo-melgaco",
+        "r": "Miño",
+        "s": "Slalom Arbo – Melgaço",
+        "page": "/rios/mino/slalom-arbo-melgaco/",
+        "note": null,
+        "byRiver": true
+      },
+      {
         "id": "mino-t1-tramo-belesar-chantada",
         "r": "Miño",
         "s": "T1 Tramo Belesar, Chantada",
@@ -1229,6 +1237,14 @@
         "r": "Ulla",
         "s": "Mítico",
         "page": "/rios/ulla/mitico/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "ulla-slalom-o-lapido",
+        "r": "Ulla",
+        "s": "Slalom O Lapido",
+        "page": "/rios/ulla/slalom-o-lapido/",
         "note": null,
         "byRiver": true
       },
@@ -2843,6 +2859,22 @@
         "byRiver": true
       },
       {
+        "id": "aude-slalom-axat",
+        "r": "Aude",
+        "s": "Slalom Axat",
+        "page": "/rios/aude/slalom-axat/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "aude-slalom-quillan",
+        "r": "Aude",
+        "s": "Slalom Quillan",
+        "page": "/rios/aude/slalom-quillan/",
+        "note": null,
+        "byRiver": true
+      },
+      {
         "id": "aude-t1-escouloubre-usson",
         "r": "Aude",
         "s": "T1 Escouloubre-Usson",
@@ -2935,6 +2967,14 @@
         "r": "Cinca",
         "s": "Osso de Cinca a Fraga",
         "page": "/rios/cinca/osso-de-cinca-a-fraga/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "cinca-slalom-fraga",
+        "r": "Cinca",
+        "s": "Slalom Fraga",
+        "page": "/rios/cinca/slalom-fraga/",
         "note": null,
         "byRiver": true
       },
@@ -3131,6 +3171,14 @@
         "byRiver": true
       },
       {
+        "id": "garona-slalom-saint-gaudens-valentine",
+        "r": "Garona",
+        "s": "Slalom Saint-Gaudens – Valentine",
+        "page": "/rios/garona/slalom-saint-gaudens-valentine/",
+        "note": null,
+        "byRiver": true
+      },
+      {
         "id": "gave-de-pau-lourdes-pte-des-grottes-saoux",
         "r": "Gave de Pau",
         "s": "Lourdes - Pte des Grottes (Saoux)",
@@ -3143,6 +3191,38 @@
         "r": "Gave de Pau",
         "s": "Pont des Grottes (Saoux) – Nay",
         "page": "/rios/gave-de-pau/pont-des-grottes-nay/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gave-de-pau-slalom-argeles-gazost",
+        "r": "Gave de Pau",
+        "s": "Slalom Argelès-Gazost",
+        "page": "/rios/gave-de-pau/slalom-argeles-gazost/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gave-de-pau-slalom-orthez",
+        "r": "Gave de Pau",
+        "s": "Slalom Orthez",
+        "page": "/rios/gave-de-pau/slalom-orthez/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gave-de-pau-slalom-pau-pyrenees",
+        "r": "Gave de Pau",
+        "s": "Slalom Pau-Pyrénées",
+        "page": "/rios/gave-de-pau/slalom-pau-pyrenees/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "gave-de-pau-slalom-saint-pe-pont-des-grottes",
+        "r": "Gave de Pau",
+        "s": "Slalom Saint-Pé (Pont des Grottes)",
+        "page": "/rios/gave-de-pau/slalom-saint-pe-pont-des-grottes/",
         "note": null,
         "byRiver": true
       },
@@ -3391,6 +3471,14 @@
         "r": "Segre",
         "s": "D'Artesa de Segre a Camarasa pasant pels congosts del Mu i de Camarasa",
         "page": "/rios/segre/d-artesa-de-segre-a-camarasa-pasant-pels-congosts-del-mu-i-de-camarasa/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "segre-slalom-arfa",
+        "r": "Segre",
+        "s": "Slalom Arfa",
+        "page": "/rios/segre/slalom-arfa/",
         "note": null,
         "byRiver": true
       },
@@ -4191,6 +4279,31 @@
     "cover": "https://img.wook.pt/images/portugal-kayak-rui-calado/MXwxNjUzMzV8MjEyMjYwfDE3NzgyMjM5NTIwMDB8fDIxOTA=/500x",
     "description": "Guía bilingüe de aguas bravas de Portugal: 50 recorridos de clase III a VI en 27 ríos, con mapas y fotos. 172 páginas. Agotada en librerías.",
     "ours": false,
-    "tramos": []
+    "tramos": [
+      {
+        "id": "paiva-t3-sex-up-5-kmcl-iv",
+        "r": "Paiva",
+        "s": "T3- Sex Up 5 kmCl IV",
+        "page": "/rios/paiva/t3-sex-up-5-kmcl-iv/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "paiva-t5-garganta-7-km-cl-iv-5-salto",
+        "r": "Paiva",
+        "s": "T5- Garganta 7 km Cl IV, 5 (salto)",
+        "page": "/rios/paiva/t5-garganta-7-km-cl-iv-5-salto/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "paiva-t6-baixo-paiva-15-km-cl-iii",
+        "r": "Paiva",
+        "s": "T6- Baixo Paiva 15 km Cl III",
+        "page": "/rios/paiva/t6-baixo-paiva-15-km-cl-iii/",
+        "note": null,
+        "byRiver": true
+      }
+    ]
   }
 ]
