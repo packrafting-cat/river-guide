@@ -80,7 +80,19 @@
     "sheet": "Rutas",
     "row": 506
   },
-  "flow": null,
+  "flow": {
+    "references": [
+      {
+        "src": "saih-minosil",
+        "id": "N015",
+        "api": true,
+        "name": "SAIH Miño-Sil",
+        "url": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:N015/area:HID",
+        "label": "Miño en Salvaterra do Miño",
+        "note": "Mide aguas abajo, en Salvaterra, a unos 13 km en línea recta del desembarque: recoge también el agua que entra por el camino. El nivel puede cambiar unos 2 m en pocas horas: mira la gráfica, no solo el último dato."
+      }
+    ]
+  },
   "profileRef": null,
   "image": "https://lh3.googleusercontent.com/pw/AP1GczOY-O5Lkx9iac3r8UxkJU_rxf067oPgM9WM3yS_1xmqWV7rredLFC7OPpGP2SjvZ76peXDbCfID0goiyjy92DmcERbaDTj9shX9k_xMjzMo8YG2bQtJ",
   "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczOY-O5Lkx9iac3r8UxkJU_rxf067oPgM9WM3yS_1xmqWV7rredLFC7OPpGP2SjvZ76peXDbCfID0goiyjy92DmcERbaDTj9shX9k_xMjzMo8YG2bQtJ",

@@ -90,11 +90,19 @@
   "flow": {
     "gauge": null,
     "gaugeUrl": null,
-    "min": null,
+    "min": "6,5",
     "good": null,
-    "max": null,
+    "max": "60",
     "units": null,
     "ranges": [
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 6.5,
+        "gmin": 20,
+        "gmax": 50,
+        "max": 60
+      },
       {
         "src": "whitewater.guide",
         "on": "q",

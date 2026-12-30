@@ -1068,7 +1068,7 @@
     ],
     "days": 11,
     "descents": 17,
-    "km": 174,
+    "km": 170,
     "companions": [
       "luis-mora",
       "javi",
@@ -1337,7 +1337,7 @@
       {
         "d": "2026-05-26",
         "id": "komarnica-komarnica-canyon",
-        "k": 12.8,
+        "k": 9,
         "p": [
           "sergi-tur",
           "luis-mora",
