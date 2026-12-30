@@ -2174,4 +2174,5 @@ export default [
   ["Organizada con", "Organised with", "Organitzada amb", "Organisée avec", "Organizzata con", "Organizowana z"],
   ["Socios de Packrafting.cat", "Packrafting.cat members", "Socis de Packrafting.cat", "Membres de Packrafting.cat", "Soci di Packrafting.cat", "Członkowie Packrafting.cat"],
   ["Abrir en Google Fotos", "Open in Google Photos", "Obre a Google Fotos", "Ouvrir dans Google Photos", "Apri in Google Foto", "Otwórz w Zdjęciach Google"],
+  ["🛠️ artículo en construcción", "🛠️ article in progress", "🛠️ article en construcció", "🛠️ article en préparation", "🛠️ articolo in preparazione", "🛠️ artykuł w przygotowaniu"],
 ];

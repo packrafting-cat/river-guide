@@ -444,7 +444,7 @@ function expNear(e, list) {
 export function expeditionPage(e, list, t, site, people = new Map(), { sections = new Map(), partners = [] } = {}) {
   const secs = new Map(e.sections.map((x) => [x.id, x]));
   const row = (x, km) => {
-    const inner = `${expThumb(x.im)}<span class="cb"><span class="nm"><b>${esc(x.r)}</b> · ${esc(x.s)}</span><small>${esc([x.g, km && `${fmtKm(km)} km`].filter(Boolean).join(' · '))}${x.b === 1 ? ' · 📝 artículo' : x.b === 2 ? ' · 🛠️ en construcción' : ''}</small></span>`;
+    const inner = `${expThumb(x.im)}<span class="cb"><span class="nm"><b>${esc(x.r)}</b> · ${esc(x.s)}</span><small>${esc([x.g, km && `${fmtKm(km)} km`].filter(Boolean).join(' · '))}${x.b === 1 ? ' · 📝 artículo' : x.b === 2 ? ' · 🛠️ artículo en construcción' : ''}</small></span>`;
     return x.g !== undefined ? `<a class="exp-sec" href="${esc(x.page || `/?t=${encodeURIComponent(x.id)}`)}">${inner}</a>` : `<div class="exp-sec">${inner}</div>`;
   };
   const day = (d) => { const [y, m, dd] = d.split('-').map(Number); return `<p class="exp-date"><b>${dd}</b> <span>${MONTHS[m - 1]}</span> <small>${y}</small></p>`; };
