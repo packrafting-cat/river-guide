@@ -3567,6 +3567,18 @@
    "example": "/companeros/nuria/"
   },
   {
+   "t": "Romeu",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/romeu/"
+  },
+  {
    "t": "Garona › Tarn",
    "pages": 10,
    "langs": [
@@ -3580,18 +3592,6 @@
   },
   {
    "t": "Soča from Source to Sea – Paddling Guidebook",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/libros/"
-  },
-  {
-   "t": "The Welsh Rivers",
    "pages": 10,
    "langs": [
     "en",
