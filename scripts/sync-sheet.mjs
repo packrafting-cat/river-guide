@@ -895,7 +895,7 @@ function companionRow(get, s, row) {
     text, list, ids: found.map((c) => c.id), pub, unknown, review: !list && needsReview(text),
     albums: [url(get('photosUrl')), url(get('photos2Url'))].filter(Boolean),
     // Igual que el calendario: «#» = descensos de la fila y «Km1» = km remados; sin ninguno, visita (no suma).
-    ...(() => { const n = Math.max(0, Math.round(num(get('#')) || 0)), kp = Math.max(0, num(get('Km1')) || 0); return n || kp ? { n: n || 1, kp } : { v: 1, ...(YES.test(clean(get('Remado por compañeros')) || '') ? { cp: 1 } : {}) }; })(),
+    ...(() => { const n = Math.max(0, Math.round(num(get('#')) || 0)), kp = Math.max(0, num(get('Km1')) || 0); return n || kp ? { n: n || 1, kp } : { v: 1, ...(YES.test(clean(get('Remado por compañeros')) || '') ? { cp: 1, ...(num(get('km')) > 0 ? { kp: num(get('km')) } : {}) } : {}) }; })(), // cp: los km de esa fila, que pueden ser menos que los del tramo
   });
   if (s && !blank) {
     s.companions = pub;
@@ -1634,7 +1634,7 @@ function mergeRepeats(sections) {
   for (const e of calendar.entries) if (e.x?.x) said.set(sayKey(e), (said.get(sayKey(e)) || 0) + 1);
   for (const e of calendar.entries) if (e.x?.x && said.get(sayKey(e)) > 1) { delete e.x.x; if (!Object.keys(e.x).length) delete e.x; }
   dropCopiedNotes(calendar.entries);
-  for (const c of ROWCOMP.values()) c.id = fix(c.id);
+  for (const c of ROWCOMP.values()) c.id = fix(c.id) || groupId.get(groupOf(descentKey(c.r, c.s || ''))) || null; // igual que el calendario: sin coordenadas, cuenta en la ficha de su tramo
   for (const p of photoPicks) p.id = fix(p.id);
   if (REPEATS.size) console.log(`Descensos repetidos: ${REPEATS.size} filas unidas en ${new Set([...REPEATS.values()].map((v) => v.to)).size} fichas.`);
   return out.sort((a, b) => a.source.row - b.source.row);
