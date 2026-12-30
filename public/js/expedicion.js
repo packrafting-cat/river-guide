@@ -2,6 +2,7 @@
 import { openGallery } from './gallery.js?v=2';
 import { sample, size, viewerPhotos } from './expedicion-modelo.js?v=1';
 import { isTeam } from './equipo.js?v=1';
+import { bindCommunity, communityBar, communityBlock, communityStats, supportBlock } from './comunidad.js?v=7';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const SHOW = 6, MAX = 12;
@@ -87,3 +88,23 @@ if (isTeam() && boxes.length) fetch('/api/picks/auth', { cache: 'no-store' }).th
   btn.onclick = () => start(btn);
   document.querySelector('.exp-days').before(btn);
 }).catch(() => {});
+
+// ---------------------------------------------------------------- valorar y mejorar cada tramo, y apoyar la guía
+const forms = [...document.querySelectorAll('.exp-cm[data-sid]')];
+for (const el of forms) el.addEventListener('toggle', async () => {
+  const box = el.querySelector('.exp-cm-box');
+  if (!el.open || box.childElementCount) return;
+  // Un tramo remado dos días sale dos veces: su formulario, abierto en un solo sitio (los controles van por id de tramo).
+  for (const o of forms) if (o !== el && o.dataset.sid === el.dataset.sid) { o.open = false; o.querySelector('.exp-cm-box').replaceChildren(); }
+  box.innerHTML = '<p class="muted">Cargando…</p>';
+  const s = await fetch(`/data/sections/${encodeURIComponent(el.dataset.sid)}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (!s) { box.innerHTML = '<p class="muted">No se ha podido cargar. Vuelve a intentarlo.</p>'; el.addEventListener('toggle', () => { if (!el.open) box.replaceChildren(); }, { once: true }); return; }
+  const d = { ...s, title: `${s.river} · ${s.section}`, url: s.page };
+  box.innerHTML = communityBlock(d).replace(' id="comunidad"', '') + communityBar(d, { compact: true });
+  bindCommunity(box, d);
+});
+if (forms.length) communityStats().then(({ r = {} }) => {
+  for (const el of forms) { const x = r[el.dataset.sid]; if (x?.[0]) el.querySelector('.exp-avg').textContent = `${String(Math.round(x[1] * 10) / 10).replace('.', ',')} (${x[0]})`; }
+});
+const support = document.getElementById('exp-support');
+if (support) support.outerHTML = supportBlock();

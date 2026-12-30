@@ -69,3 +69,10 @@ test('las fotos escogidas salen en la lista y en la página', () => {
   assert.match(expeditionsPage([e], T, 'https://x'), /exp-mini.*pw\/B=.*pw\/C=/s);
   assert.match(expeditionPage(e, [e], T, 'https://x'), /exp-picked.*pw\/B=.*pw\/C=/s);
 });
+test('cada tramo se puede valorar, ampliar y corregir desde la expedición', () => {
+  const html = expeditionPage(list[0], list, T, 'https://x');
+  assert.match(html, /class="exp-cm" data-sid="lor"/);
+  assert.match(html, /href="\/proponer\/\?descenso=lor&dia=2026-12-27"/);
+  assert.match(html, /href="\/editar\/\?t=lor"/);
+  assert.match(html, /id="colabora".*data-cover-key="expedition:c"/s);
+});

@@ -148,3 +148,13 @@
 .exp-bar p{flex:1 1 200px;margin:0;font-size:14px}
 .exp-bar .btn{min-height:44px}
 .exp-page .sect>.btn{margin-bottom:12px}
+/* Colaborar desde la página de una expedición. */
+.exp-do{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding:12px 14px 14px;border-top:1px solid var(--line)}
+.exp-do .btn{display:inline-flex;align-items:center;gap:5px;font-size:13px;padding:6px 11px;min-height:40px}
+.exp-cm>summary{list-style:none;cursor:pointer}
+.exp-cm>summary::-webkit-details-marker{display:none}
+.exp-cm[open]{flex:1 0 100%}
+.exp-cm[open]>summary{border-color:var(--accent)}
+.exp-cm-box .cm-block{margin-top:12px}
+.exp-cm-box h3{font-size:16px;margin:0 0 6px}
+.exp-help .cm-support{margin-top:16px;padding:14px;border-radius:var(--radius)}

@@ -2175,4 +2175,13 @@ export default [
   ["Socios de Packrafting.cat", "Packrafting.cat members", "Socis de Packrafting.cat", "Membres de Packrafting.cat", "Soci di Packrafting.cat", "Członkowie Packrafting.cat"],
   ["Abrir en Google Fotos", "Open in Google Photos", "Obre a Google Fotos", "Ouvrir dans Google Photos", "Apri in Google Foto", "Otwórz w Zdjęciach Google"],
   ["🛠️ artículo en construcción", "🛠️ article in progress", "🛠️ article en construcció", "🛠️ article en préparation", "🛠️ articolo in preparazione", "🛠️ artykuł w przygotowaniu"],
+  ["Valorar el tramo", "Rate this section", "Valora el tram", "Noter le tronçon", "Valuta il tratto", "Oceń odcinek"],
+  ["Aportar tu descenso", "Add your descent", "Aporta el teu descens", "Ajouter votre descente", "Aggiungi la tua discesa", "Dodaj swój spływ"],
+  ["Colabora con esta expedición", "Contribute to this expedition", "Col·labora amb aquesta expedició", "Contribuer à cette expédition", "Collabora a questa spedizione", "Pomóż uzupełnić tę wyprawę"],
+  ["¿Estuviste allí o conoces estos ríos? Ayúdanos a completarla.", "Were you there, or do you know these rivers? Help us complete it.", "Hi vas ser o coneixes aquests rius? Ajuda'ns a completar-la.", "Vous y étiez ou vous connaissez ces rivières ? Aidez-nous à la compléter.", "C'eri o conosci questi fiumi? Aiutaci a completarla.", "Byłeś tam lub znasz te rzeki? Pomóż nam uzupełnić opis."],
+  ["¿Conoces estos ríos? Ayúdanos a prepararla.", "Do you know these rivers? Help us prepare it.", "Coneixes aquests rius? Ajuda'ns a preparar-la.", "Vous connaissez ces rivières ? Aidez-nous à la préparer.", "Conosci questi fiumi? Aiutaci a prepararla.", "Znasz te rzeki? Pomóż nam ją przygotować."],
+  ["Proponer una foto", "Suggest a photo", "Proposa una foto", "Proposer une photo", "Proponi una foto", "Zaproponuj zdjęcie"],
+  ["Aportar un tramo nuevo", "Add a new section", "Aporta un tram nou", "Ajouter un nouveau tronçon", "Aggiungi un nuovo tratto", "Dodaj nowy odcinek"],
+  ["Corregir o añadir información", "Correct or add information", "Corregeix o afegeix informació", "Corriger ou ajouter des informations", "Correggi o aggiungi informazioni", "Popraw lub dodaj informacje"],
+  ["Más formas de participar", "More ways to take part", "Més maneres de participar", "Autres façons de participer", "Altri modi di partecipare", "Inne sposoby udziału"],
 ];
