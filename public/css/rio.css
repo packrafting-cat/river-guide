@@ -56,3 +56,6 @@
   .rio .tr-river-list li a:has(.tl) .th { width: 56px; height: 42px; }
   .rio .tr-river-list .tl .bm.draft { display: none; } /* que falte el artículo no ayuda a elegir río; ocupa otra línea */
 }
+/* Provincias de un país: plegadas, porque pueden ser más de treinta. */
+.zone-more > summary { cursor: pointer; padding: 6px 0; }
+.zone-more > summary h2 { display: inline; }

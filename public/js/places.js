@@ -1,6 +1,7 @@
 // Páginas por país y región (backlog 56): /paises/<país>/ y /paises/<país>/<región>/.
 // Lo usan el generador (scripts/section-pages.mjs) y el navegador (mapa y /guia/), así que las
 // rutas salen siempre iguales.
+import { zonesOf, countriesOfZone, inZone, zoneHasPage } from './zonas.js';
 const slug = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
 
@@ -13,7 +14,7 @@ export function placePath(country, region) {
 }
 
 /** Enlace al mapa completo con solo los tramos importados de un país: de RiverMap o, con 'wwguide', de whitewater.guide. */
-export const importedMapHref = (country, source = 'rivermap') => `/?${new URLSearchParams({ ...(country ? { pais: country } : {}), fuente: source })}`;
+export const importedMapHref = (country, source = 'rivermap', region = '') => `/?${new URLSearchParams({ ...(country ? { pais: country } : {}), ...(region ? { region } : {}), fuente: source })}`;
 
 /** Enlace al mapa completo filtrado por país y región (lo de siempre). */
 export function placeMapHref(country, region) {
@@ -39,13 +40,19 @@ export function regionCountries(country, countries, region) {
   if (!region || !country) return [];
   return isBorder(country) ? [country] : countryList(country, countries).filter((c) => !PARENT[slug(c)] || !same(c, region));
 }
+/** Zonas de un tramo en cada uno de sus países: [[país, zona]]. Un tramo sale en todas, pero es siempre el mismo. */
+export function placesOf(s) {
+  const country = s.c ?? s.country, countries = s.cs ?? s.countries, all = [...new Set([country, ...(countries || [])].filter(Boolean))];
+  return zonesOf(s).flatMap((z) => (countriesOfZone(z, all) || regionCountries(country, countries, z)).map((c) => [c, z]));
+}
 /** Página del lugar con el que se filtra el mapa: { name, href } o null. `list`: tramos del índice.
  *  La región solo tiene página en los países a los que pertenece; si el elegido no es uno de ellos, vale la del país. */
 export function filterPlace(list, country, region) {
   const here = list.filter((s) => !country || countryListAll(s).includes(country));
-  const s = region && here.find((x) => x.rg === region);
-  const owners = s ? regionCountries(s.c, s.cs, region) : [];
-  const owner = country ? owners.find((c) => c === country) : owners[0];
+  const own = region ? here.filter((x) => !x.f && inZone(x, region)) : []; // f: importado, sin página de zona
+  const owners = new Map();
+  for (const s of own) for (const [c, z] of placesOf(s)) if (z === region) owners.set(c, [...(owners.get(c) || []), s]);
+  const owner = [...owners].find(([c, l]) => (!country || c === country) && zoneHasPage(region, l))?.[0];
   if (owner) return { name: region, href: placePath(owner, region) };
   return country && here.length ? { name: country, href: placePath(country) } : null;
 }
@@ -62,8 +69,13 @@ export const riverSlugOf = (name) => slug(name) || 'rio';
 export const countRivers = (names) => new Set(names.filter(Boolean).map(riverSlugOf)).size;
 /** Tramos importados de RiverMap por país: Map(país → { n, rivers }), de más a menos tramos. Acepta el índice y las fichas. */
 export function importedByCountry(list) {
+  return importedBy(list, (s) => countryList(s.c ?? s.country, s.cs ?? s.countries));
+}
+/** Lo mismo por zona: la clave es la dirección de su página. */
+export const importedByZone = (list) => importedBy(list, (s) => placesOf(s).map(([c, z]) => placePath(c, z)));
+function importedBy(list, keys) {
   const m = new Map();
-  for (const s of list) for (const c of countryList(s.c ?? s.country, s.cs ?? s.countries)) {
+  for (const s of list) for (const c of keys(s)) {
     if (!m.has(c)) m.set(c, { n: 0, names: [] });
     const x = m.get(c);
     x.n++; x.names.push(s.r ?? s.river);

@@ -4,7 +4,7 @@ import { esc } from './data.js';
 import { riverMapUrl } from './rivermap-enlace.js';
 
 /** Texto para el buscador, normalizado como en data.js. */
-export const searchKey = (s) => `${s.r} ${s.s} ${s.c} rivermap`.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+export const searchKey = (s) => `${s.r} ${s.s} ${s.c} ${(s.z || []).join(' ')} rivermap`.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 const TYPE = { slalom: 'Canal de eslalon', playspot: 'Punto de juego', drop: 'Salto' };
 const nf = (v) => String(v).replace('.', ',');

@@ -1,5 +1,7 @@
 // Tramos de whitewater.guide elegidos en /admin/wwguide/ → /data/wwguide.json, que el mapa enseña junto a los de RiverMap.
 // Va en su propio fichero porque cada tramo lleva su licencia (CC BY-NC…, o derechos reservados con permiso): no mezclar con el ODbL de RiverMap.
+import { applyZones } from './zonas.mjs';
+import { countriesOf } from './countries.mjs';
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,14 +27,17 @@ export function kmOf({ km, p, e }) {
 }
 const full = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v != null && v !== ''));
 /** Candidato → tramo del mapa, con los nombres de campo de index.json. Sin campos vacíos: son miles y el mapa los baja todos. */
+/** Las zonas en las que está, como las de nuestros tramos (scripts/zonas.mjs). */
+const placed = (x) => { const s = applyZones({ country: x.c, start: x.p, end: x.e }), cs = countriesOf(s); return { countries: cs.length > 1 ? cs : null, zones: s.zones?.length ? s.zones : null }; };
 export function wwSection(x, line = null) {
   if (!x?.uuid || !x.p || !x.r) return null;
-  return { r: x.r, s: x.s || '', c: x.c || '', g: x.g || '', ...full({ id: `ww-${x.uuid}`, ww: 1, f: 1, nr: 1, t: 'river', g0: x.g0, g1: x.g1, p: x.p, e: x.e, k: kmOf(x), tr: line ? 1 : null }) };
+  const z = placed(x);
+  return { r: x.r, s: x.s || '', c: x.c || '', g: x.g || '', ...full({ cs: z.countries, z: z.zones, id: `ww-${x.uuid}`, ww: 1, f: 1, nr: 1, t: 'river', g0: x.g0, g1: x.g1, p: x.p, e: x.e, k: kmOf(x), tr: line ? 1 : null }) };
 }
 /** Su ficha, con los campos de data/sections/*.json: la abre el mismo panel que las nuestras. Un rango sin unidad no se guarda. */
 export function wwDetail(x, line = null) {
   const ranges = rangesFor(x);
-  return full({ id: `ww-${x.uuid}`, river: x.r, section: x.s || '', country: x.c, start: x.p, end: x.e, km: kmOf(x), grade: x.g, gmin: x.g0, gmax: x.g1, kind: 'river', craft: 'packraft',
+  return full({ id: `ww-${x.uuid}`, river: x.r, section: x.s || '', country: x.c, ...placed(x), start: x.p, end: x.e, km: kmOf(x), grade: x.g, gmin: x.g0, gmax: x.g1, kind: 'river', craft: 'packraft',
     dataSource: 'whitewater-guide', verified: true, done: false, highlights: /x/i.test(x.g?.match(/\(([^)]*)\)/)?.[1] || '') ? X : null,
     flow: ranges || x.gauge ? full({ ranges, gauge: x.gauge?.n, gaugeUrl: x.gauge?.url }) : null,
     links: { wwGuide: x.url }, wwguide: full({ lic: x.lic, licUrl: x.licUrl, by: x.by }), line });

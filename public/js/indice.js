@@ -1,7 +1,8 @@
 // Índices de ríos (/rios/) y tramos (/tramos/): filtro en vivo, ordenar y agrupar.
 // La página llega ya ordenada por río y agrupada por inicial (HTML estático, bueno para SEO); este script la reorganiza
 // en el navegador. Son más de 2.000 fichas: se pintan primero las que se ven y el resto por tandas, en los ratos libres.
-import { countryList, countRivers, regionCountries, riverSlugOf } from './places.js';
+import { countryList, countRivers, placesOf, regionCountries, riverSlugOf } from './places.js';
+import { mainZones } from './zonas.js';
 import { novedadesWait } from './silueta.js?v=1';
 import { gradeClass } from './config.js';
 const favSet = () => { try { return new Set(JSON.parse(localStorage.getItem('rg-favs')) || []); } catch { return new Set(); } };
@@ -77,6 +78,11 @@ const GROUPS = {
   // Un tramo puede salir en más de un país (Catalunya y España, ríos frontera…): lista de grupos.
   pais: (el) => countriesOf(el).map((c) => [c, c]),
   region: (el) => {
+    if (el.dataset.z) { // por comunidad o región y por zona; en Catalunya, por provincia
+      const at = placesOf({ c: el.dataset.c, cs: countriesOf(el), z: el.dataset.z.split('|') });
+      const l = countriesOf(el).flatMap((x) => mainZones(at.filter(([c]) => c === x).map(([, z]) => z)).map((z) => `${x} · ${z}`));
+      if (l.length) return l.map((k) => [k, k]);
+    }
     const c = el.dataset.c, rg = el.dataset.rg, withRg = regionCountries(c, countriesOf(el), rg);
     const border = withRg.length === 1 && !countriesOf(el).includes(withRg[0]); // río frontera: región sin país claro
     return (border ? withRg : countriesOf(el)).map((x) => { const k = withRg.includes(x) ? `${x} · ${rg}` : x; return [k, k]; });
@@ -305,7 +311,7 @@ const nodes = (html) => { const t = document.createElement('template'); t.innerH
 function importedSections(list) {
   return list.map((s) => {
     const cs = countryList(s.c, s.cs);
-    return row({ id: s.id, rn: norm(s.r), src: srcOf(s), q: norm([s.r, s.s, ...cs, s.g].join(' ')), r: norm(`${s.r} ${s.s || ''}`), gx: s.g1, gn: s.g0, km: s.k, c: s.c, cs: cs.join('|'), rg: '', b: s.ww ? 'wg' : 'rm', img: 0 }, `<li data-id="${esc(s.id)}"><a class="card" href="/?t=${s.id}"><span class="th th-rm${s.ww ? ' th-ww' : ''}"></span><span class="cb"><span class="nm" translate="no"><b>${esc(s.r)}</b> · ${esc(s.s)}</span><small>${esc(cs.join(', '))}${s.k ? `<span translate="no"> · ${kmText(s.k)} km</span>` : ''}</small><span class="tags">${gradeTag(s)}${TAG[srcOf(s)]}</span></span></a></li>`);
+    return row({ id: s.id, rn: norm(s.r), src: srcOf(s), q: norm([s.r, s.s, ...cs, ...(s.z || []), s.g].join(' ')), r: norm(`${s.r} ${s.s || ''}`), gx: s.g1, gn: s.g0, km: s.k, c: s.c, cs: cs.join('|'), rg: '', z: (s.z || []).join('|'), b: s.ww ? 'wg' : 'rm', img: 0 }, `<li data-id="${esc(s.id)}"><a class="card" href="/?t=${s.id}"><span class="th th-rm${s.ww ? ' th-ww' : ''}"></span><span class="cb"><span class="nm" translate="no"><b>${esc(s.r)}</b> · ${esc(s.s)}</span><small>${esc(cs.join(', '))}${s.k ? `<span translate="no"> · ${kmText(s.k)} km</span>` : ''}</small><span class="tags">${gradeTag(s)}${TAG[srcOf(s)]}</span></span></a></li>`);
   });
 }
 /** Un río que ya está en la guía no se repite: sus tramos importados se intercalan en su lista, en el orden del río. */
