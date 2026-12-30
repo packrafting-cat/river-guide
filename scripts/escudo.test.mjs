@@ -164,4 +164,6 @@ test('GET /api/humano dice si las claves llegan, sin enseñar sus valores', asyn
   assert.deepEqual(await ver({ EMAIL_SECRET: 'x', DB: {} }), { activo: false, variables: [] });
   assert.deepEqual(await ver({ TURNSTILE_SITEKEY: '0x4AAAa', 'Secret Key': '0x4AAAb' }), { activo: false, variables: ['TURNSTILE_SITEKEY', 'Secret Key'] });
   assert.equal((await ver({ TURNSTILE_SITEKEY: '0x4AAAa', TURNSTILE_SECRET: '0x4AAAb' })).activo, true);
+  assert.equal((await ver({ TURNSTILE_SITE_KEY: '0x4AAAa', TURNSTILE_SECRET: '0x4AAAb' })).activo, true);
+  assert.equal((await ver({ TURNSTILE_SITE_KEY: '0x4' + 'A'.repeat(32), TURNSTILE_SECRET: '0x4AAAb' })).activo, false); // cambiadas: la secreta no sale
 });

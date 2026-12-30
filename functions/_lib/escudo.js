@@ -46,7 +46,9 @@ export const ipHash = async (request) => {
 };
 
 // ------------------------------------------------------------------ ¿es una persona?
-export const conTurnstile = (env) => !!(env.TURNSTILE_SITEKEY && env.TURNSTILE_SECRET);
+// La pública es la que recibe la página: también vale con el nombre TURNSTILE_SITE_KEY, y si por error lleva la secreta (es más larga) no se usa.
+const sitekey = (env) => [env.TURNSTILE_SITEKEY, env.TURNSTILE_SITE_KEY].map((v) => String(v || '').trim()).find((v) => v && v.length < 30) || '';
+export const conTurnstile = (env) => !!(sitekey(env) && env.TURNSTILE_SECRET);
 const leerPase = (request) => (request.headers.get('cookie') || '').match(/(?:^|;\s*)rg_pase=([\w-]{36,64})(?:;|$)/)?.[1] || '';
 async function gastarPase(db, request) {
   const p = leerPase(request);
@@ -61,7 +63,7 @@ export async function canjear(request, env, db, token) {
   try {
     const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(8000),
-      body: JSON.stringify({ secret: env.TURNSTILE_SECRET, response: token, remoteip: request.headers.get('cf-connecting-ip') || undefined }),
+      body: JSON.stringify({ secret: env.TURNSTILE_SECRET.trim(), response: token, remoteip: request.headers.get('cf-connecting-ip') || undefined }),
     });
     r = await res.json();
   } catch (e) { console.error('turnstile:', e?.message); }
@@ -100,7 +102,7 @@ export async function pasar(request, env, db, cubo, { cid = '', guardar = null }
   const now = Date.now(), ip = await ipHash(request);
   if (!SIEMPRE.includes(cubo) && await enPausa(db)) return json({ error: 'Ahora mismo solo se puede enviar con cuenta. Entra o créala en «Mi guía» y vuelve a enviarlo.', code: 'cuenta' }, 403);
   if ((cid || ip) && await db.prepare('SELECT 1 AS x FROM bloqueados WHERE h IN (?, ?) AND hasta > ?').bind(cid || '-', ip || '-', now).first()) return json({ error: 'No se puede enviar desde esta conexión. Si crees que es un error, escríbenos a info@packrafting.cat.', code: 'bloqueado' }, 403);
-  if (conTurnstile(env) && !await gastarPase(db, request)) return json({ error: 'Falta comprobar que eres una persona. Vuelve a intentarlo o entra con tu cuenta.', code: 'humano', sitekey: env.TURNSTILE_SITEKEY }, 403);
+  if (conTurnstile(env) && !await gastarPase(db, request)) return json({ error: 'Falta comprobar que eres una persona. Vuelve a intentarlo o entra con tu cuenta.', code: 'humano', sitekey: sitekey(env) }, 403);
   if (!await lleno(db, cubo, now)) {
     await db.prepare('INSERT INTO escudo_uso (k, h, n) VALUES (?, ?, 1) ON CONFLICT(k, h) DO UPDATE SET n = n + 1').bind(cubo, Math.floor(now / HOUR)).run();
     return null;
