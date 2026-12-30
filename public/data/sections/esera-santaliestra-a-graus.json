@@ -9,8 +9,14 @@
   "basinChain": null,
   "putIn": "Santaliestra (por ubicar)",
   "takeOut": "Graus (por ubicar)",
-  "start": null,
-  "end": null,
+  "start": [
+    42.306432,
+    0.365544
+  ],
+  "end": [
+    42.186794,
+    0.337727
+  ],
   "km": 14.3,
   "duration": null,
   "transport": null,
@@ -88,18 +94,22 @@
   "companionsOthers": 1,
   "zones": [
     "Aragón",
-    "Huesca"
+    "Huesca",
+    "Pirineos"
   ],
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 17.45,
+    "matched": true
+  },
   "page": "/rios/esera/santaliestra-a-graus/",
   "engagement": null,
   "split": null,
   "profile": null,
   "durationEst": {
-    "min": 2.5,
-    "max": 3.5,
-    "text": "2,5–3,5 h",
+    "min": 3,
+    "max": 4.5,
+    "text": "3–4,5 h",
     "basis": "distancia y dificultad"
   }
 }

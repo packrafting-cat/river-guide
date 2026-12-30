@@ -1,10 +1,10 @@
 {
- "pages": 6215,
- "missing": 6111,
+ "pages": 6216,
+ "missing": 6112,
  "list": [
   {
    "t": "Menú",
-   "pages": 5127,
+   "pages": 5128,
    "langs": [
     "en",
     "ca",
@@ -16,7 +16,7 @@
   },
   {
    "t": "Remanso",
-   "pages": 5122,
+   "pages": 5123,
    "langs": [
     "en",
     "ca",
@@ -64,7 +64,7 @@
   },
   {
    "t": "(ODbL)",
-   "pages": 2266,
+   "pages": 2267,
    "langs": [
     "en",
     "ca",
