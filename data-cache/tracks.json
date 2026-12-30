@@ -724,8 +724,8 @@
   "key": "462536dc1faf",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 7,
-  "at": "2026-12-28T20:44:10.265Z"
+  "tries": 8,
+  "at": "2026-12-30T06:14:29.860Z"
  },
  "bombana-alto": {
   "key": "0244975906d7",
@@ -803,8 +803,8 @@
   "key": "9256934547e4",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 7,
-  "at": "2026-12-28T20:39:25.470Z"
+  "tries": 8,
+  "at": "2026-12-30T06:14:07.843Z"
  },
  "cabe-t1-alto-cabe": {
   "key": "598eb9376c21",
@@ -899,8 +899,8 @@
   "key": "1c0246f2c3ed",
   "status": "fail",
   "error": "longitud distinta de la de su guía (14.9 km y 7)",
-  "tries": 2,
-  "at": "2026-12-29T09:20:58.642Z"
+  "tries": 3,
+  "at": "2026-12-30T06:14:35.589Z"
  },
  "cacahuano-balneario-amador-hernandez": {
   "key": "7e50b1f6e2a0",
@@ -1070,15 +1070,15 @@
   "key": "3068d5483426",
   "status": "fail",
   "error": "el recorrido va aguas arriba: embarque y desembarque pueden estar cambiados",
-  "tries": 7,
-  "at": "2026-12-28T20:43:52.974Z"
+  "tries": 8,
+  "at": "2026-12-30T06:14:13.225Z"
  },
  "chancala-cascada-welib-ha-chocolja": {
   "key": "d638c323466e",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 7,
-  "at": "2026-12-28T20:44:04.642Z"
+  "tries": 8,
+  "at": "2026-12-30T06:14:24.361Z"
  },
  "chavarria-chavarria-chicoasen": {
   "key": "424c765e6ba5",
@@ -1354,8 +1354,8 @@
   "key": "2ba5e5f8de88",
   "status": "fail",
   "error": "el desembarque está a 1.2 km del río",
-  "tries": 2,
-  "at": "2026-12-29T09:21:04.238Z"
+  "tries": 3,
+  "at": "2026-12-30T06:14:41.294Z"
  },
  "crna-reka-rio-negro-el-canon-del-crna-reka": {
   "key": "202427c9eb73",
@@ -3170,8 +3170,8 @@
   "key": "607056760b7d",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 7,
-  "at": "2026-12-28T06:28:51.434Z"
+  "tries": 8,
+  "at": "2026-12-30T06:14:02.124Z"
  },
  "louredo-tramo-alto": {
   "key": "6b3463646365",
@@ -4105,8 +4105,8 @@
   "key": "52d8acaa9f5e",
   "status": "fail",
   "error": "el embarque está a 1.2 km del río",
-  "tries": 2,
-  "at": "2026-12-29T09:21:09.711Z"
+  "tries": 3,
+  "at": "2026-12-30T06:14:46.803Z"
  },
  "ouro-tamega-tramo-medio": {
   "key": "076600e73bb9",
@@ -4119,8 +4119,8 @@
   "key": "cdcccbdd5293",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 11,
-  "at": "2026-12-28T06:28:44.994Z"
+  "tries": 12,
+  "at": "2026-12-30T06:13:56.332Z"
  },
  "paiva-despues-de-sex-up-1-parte": {
   "key": "654324addd1e",
@@ -4232,8 +4232,8 @@
   "key": "7201842b51cc",
   "status": "fail",
   "error": "el embarque está a 1.4 km del río",
-  "tries": 2,
-  "at": "2026-12-29T09:21:15.312Z"
+  "tries": 3,
+  "at": "2026-12-30T06:14:52.516Z"
  },
  "perla-tramo-bajo": {
   "key": "b6108411b7f8",
@@ -4348,8 +4348,8 @@
   "key": "6aa4a6823735",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 7,
-  "at": "2026-12-28T20:43:58.662Z"
+  "tries": 8,
+  "at": "2026-12-30T06:14:18.733Z"
  },
  "quiroga-cascada-de-pombar": {
   "key": "d71f4b478a01",
@@ -4954,8 +4954,8 @@
   "key": "5a03531a99e8",
   "status": "fail",
   "error": "longitud no plausible (7.7 km)",
-  "tries": 11,
-  "at": "2026-12-28T06:28:39.257Z"
+  "tries": 12,
+  "at": "2026-12-30T06:13:50.821Z"
  },
  "sorba-y-ronda-tramo-corto-alrededor-del-pueblo-de-rassa": {
   "key": "990195792055",
@@ -5074,8 +5074,8 @@
   "key": "2302b45e216b",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 2,
-  "at": "2026-12-29T09:21:21.022Z"
+  "tries": 3,
+  "at": "2026-12-30T06:14:58.218Z"
  },
  "tambre-tramo-alto": {
   "key": "35964a36037d",

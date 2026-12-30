@@ -714,6 +714,21 @@
     "own": false
   },
   {
+    "id": "EV151",
+    "name": "BFK – Encuentro de kayak de Écrins",
+    "country": "FR",
+    "start": "2027-05-14",
+    "end": "2027-05-17",
+    "when": "14–17 mayo",
+    "status": "confirmed",
+    "org": null,
+    "featured": true,
+    "url": "https://www.paysdesecrins.com/fiche/bfk/",
+    "type": "encuentro",
+    "discipline": "kayak",
+    "own": false
+  },
+  {
     "id": "EV037",
     "name": "Río Ara Extreme Race",
     "country": "ES",
@@ -729,21 +744,6 @@
     "own": false,
     "image": "https://kayak-whitewater-river-guide.packrafting.cat/img/eventos/rio-ara-extreme-race.jpg",
     "imageCredit": "Río Ara Extreme Race"
-  },
-  {
-    "id": "EV151",
-    "name": "BFK – Encuentro de kayak de Écrins",
-    "country": "FR",
-    "start": "2027-05-14",
-    "end": "2027-05-17",
-    "when": "14–17 mayo",
-    "status": "confirmed",
-    "org": null,
-    "featured": true,
-    "url": "https://www.paysdesecrins.com/fiche/bfk/",
-    "type": "encuentro",
-    "discipline": "kayak",
-    "own": false
   },
   {
     "id": "EV152",

@@ -25,6 +25,21 @@
       "name": "Govin Kayak Galicia"
     }
   },
+  "books": [
+    {
+      "id": "kayak-en-galicia",
+      "title": "Kayak en Galicia",
+      "river": true,
+      "note": "trata este río",
+      "author": "Andrés Sio González",
+      "publisher": "Le Canotier",
+      "year": "1996",
+      "lang": "Castellano y francés",
+      "cover": "/img/libros/kayak-en-galicia.jpg",
+      "url": "https://www.canotier.com/fr/kayak-en-galicia",
+      "ours": true
+    }
+  ],
   "author": {
     "name": "Sergi Tur",
     "org": "Packrafting.cat",
@@ -87,9 +102,19 @@
     "miguel-angel-hernandez",
     "ivan-casanovas",
     "angel-benedito",
-    "fredy"
+    "fredy",
+    "raquel-linares",
+    "jose-mijares",
+    "edu-garcia-roman",
+    "dani-de-madrid",
+    "abel",
+    "alvaro-normand",
+    "lia",
+    "eli",
+    "lluis-naval"
   ],
   "companionsOthers": 1,
+  "repeats": 2,
   "points": [
     {
       "type": "rapid",
