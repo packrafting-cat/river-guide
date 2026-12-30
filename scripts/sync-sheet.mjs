@@ -43,12 +43,13 @@ import { suggestGauges } from './gauge-suggest.mjs';
 import { suggestAcaGauges } from './gauge-suggest-aca.mjs';
 import { suggestArsoGauges } from './gauge-suggest-arso.mjs';
 import { countriesAt, countriesOf } from './countries.mjs';
+import { applyZones, indexZones } from './zonas.mjs';
 import { countRivers, countryList } from '../public/js/places.js';
 import { gpsSplit as gpsSplitOf, sectionDuration, trackProfile, tracksLayerEntry } from './track-split.mjs';
 import { writeGradientStats } from './gradients.mjs';
 import { buildSitePages, pendingAnnouncements } from './site-pages.mjs';
 import { syncEvents } from './sync-events.mjs';
-import { pagePath, descentKey, riverSlug, NO_AUTHOR } from './section-pages.mjs';
+import { pagePath, descentKey, riverSlug, zoneLines, NO_AUTHOR } from './section-pages.mjs';
 import { buildRiverOrder } from './river-order.mjs';
 import { estimateDuration, cleanTransport, cleanExtra } from '../public/js/tramo-info.js';
 import { basinName } from '../public/js/basins.js';
@@ -575,7 +576,7 @@ const indexBasin = (b) => { const n = basinName(b); return n && !/^(mar|lago)\b/
 
 /** Versión compacta para index.json (lo mínimo para pintar, filtrar y buscar). */
 const toIndex = (s) => ({
-  id: s.id, r: s.river, s: s.section, c: s.country, rg: s.region, a: s.area, ...(s.countries ? { cs: s.countries } : {}), ...(indexBasin(s.basin) ? { cu: indexBasin(s.basin) } : {}),
+  id: s.id, r: s.river, s: s.section, c: s.country, rg: s.region, ...indexZones(s), a: s.area, ...(s.countries ? { cs: s.countries } : {}), ...(indexBasin(s.basin) ? { cu: indexBasin(s.basin) } : {}),
   p: s.start, e: s.end, k: s.km, g: s.grade, g0: s.gmin, g1: s.gmax,
   t: s.kind, cr: s.craft, ...(s.flatwater ? { at: 1 } : {}), ...(s.highlights ? { hz: 1 } : {}), v: s.rating, b: s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0, ok: s.verified ? 1 : 0,
   pi: s.putIn, to: s.takeOut, ...(s.track ? { tr: 1 } : {}), ...(s.companions?.length ? { cp: s.companions } : {}),
@@ -668,6 +669,7 @@ async function main() {
   for (const [id, v] of tracks) if (v && isLoop(id)) tracks.set(id, { ...v, loop: true });
   const knownCountries = new Set(sections.map((s) => s.country).filter(Boolean));
   for (const s of sections) {
+    applyZones(s); // comunidad, provincia y zonas, por su posición
     const cs = countriesOf(s, knownCountries);
     s.countries = cs.length > 1 ? cs : null;
   }
@@ -1373,8 +1375,9 @@ async function riverMapSections(rows) {
       const s = buildSection(asRutas(r), x.id, i + 2);
       if (!s) continue;
       seen.add(x.uuid);
+      applyZones(s);
       const mine = x.l ? null : own[x.id], line = x.l || mine?.coords;
-      Object.assign(s, { source: { sheet: 'RiverMap', row: i + 2 }, author: undefined, countries: countriesAt(s.country, s.start), split: null, profile: null, points: [], rating: null, ratingWW: null, ratingScenery: null, done: false,
+      Object.assign(s, { source: { sheet: 'RiverMap', row: i + 2 }, author: undefined, countries: countriesAt(s.country, s.start) || touching(s), split: null, profile: null, points: [], rating: null, ratingWW: null, ratingScenery: null, done: false,
         track: line?.length > 1 ? { km: x.k ?? mine?.km ?? null, matched: true } : null,
         page: `/rios/${slugify(s.river) || 'rio'}/${[slugify(r.Tramo).slice(0, 60).replace(/-+$/, ''), `rm${x.rm}`].filter(Boolean).join('-')}/`,
         rivermap: { id: x.rm, type: x.ty, spots: x.sp || null, ban: !!x.ban, indirect: !!x.ind, date: clean(r['Fecha del extracto']) || null } });
@@ -1384,7 +1387,7 @@ async function riverMapSections(rows) {
       applyRiverMapStation(s);
       s.durationEst = estimateDuration(s, null, null);
       sections.push(s);
-      layer.push({ id: x.id, rm: x.rm, uuid: x.uuid, f: 1, r: s.river, s: s.section, c: s.country, ...(s.countries ? { cs: s.countries } : {}), t: 'river', g: s.grade, g0: s.gmin, g1: s.gmax, p: s.start, e: s.end, k: s.km, nr: 1, ...(x.ban ? { ban: 1 } : {}), ...(s.track ? { tr: 1 } : {}) });
+      layer.push({ id: x.id, rm: x.rm, uuid: x.uuid, f: 1, r: s.river, s: s.section, c: s.country, ...(s.countries ? { cs: s.countries } : {}), ...indexZones(s, { rg: false }), t: 'river', g: s.grade, g0: s.gmin, g1: s.gmax, p: s.start, e: s.end, k: s.km, nr: 1, ...(x.ban ? { ban: 1 } : {}), ...(s.track ? { tr: 1 } : {}) });
       await writeIfChanged(path.join(dir, `${x.id}.json`), s);
       const tf = path.join(tdir, `${x.id}.json`);
       if (s.track) await writeText(tf, JSON.stringify({ id: x.id, km: s.track.km, matched: true, source: 'OpenStreetMap', coords: line }) + '\n');
@@ -1697,6 +1700,8 @@ async function extractVariants(sections, tracks) {
   console.log(`Variantes: ${vars.length} en ${byP.size} tramos (${[...byP.keys()].join(', ')}).`);
 }
 
+/** Un tramo importado que solo toca Catalunya también cuenta en ella. */
+const touching = (s) => { const cs = countriesOf(s); return cs.length > 1 ? cs : null; };
 /** Redirecciones (Cloudflare Pages) de las fichas que se han unido a otra: /t/<id>/ y /rios/<río>/<tramo>/. */
 async function writeRepeatRedirects(sections) {
   const byId = new Map(sections.map((s) => [s.id, s]));
@@ -1722,7 +1727,7 @@ async function writeRepeatRedirects(sections) {
   // Agotado el límite diario de Cloudflare, functions/<idioma>/ no contesta y Pages busca el archivo: sin esto enseñaba el mapa
   // en cualquier página traducida; así sale la misma página en castellano. Con functions/ en marcha estas líneas no se usan.
   const langs = '# Páginas en otros idiomas cuando functions/ no contesta.\n' + ['ca', 'en', 'fr', 'it', 'pl'].map((l) => `/${l}/* /:splat 200\n`).join('');
-  const txt = head + lines.join('\n') + '\n' + langs;
+  const txt = head + lines.join('\n') + '\n' + zoneLines(sections) + langs;
   const prev = existsSync(file) ? await readFile(file, 'utf8') : '';
   if (prev !== txt) await writeFile(file, txt);
 }
@@ -1749,14 +1754,15 @@ function calendarRow(get, s, row) {
   const blog = url(get('blogURL'));
   const blogOk = blog && /^https:\/\/blog\.packrafting\.cat\//.test(blog);
   const pub = clean(get('Publish')).toLowerCase() === 's';
+  const place = applyZones({ country: clean(get('País')) || null, region: clean(get('Región 1')) || null, area: clean(get('Región 2')) || null, start: s?.start, end: s?.end });
   const entry = {
     d: date,
     r: river,
     s: clean(get('Tramo')) || clean(get('Section')) || null,
     c: clean(get('País')) || null,
-    rg: clean(get('Región 1')) || null,
+    rg: place.region,
     ...(() => {
-      const cs = countriesOf({ country: clean(get('País')), region: clean(get('Región 1')), area: clean(get('Región 2')) });
+      const cs = countriesOf(place);
       return cs.length > 1 ? { cs } : {};
     })(),
     k: s ? s.km : num(get('km')),

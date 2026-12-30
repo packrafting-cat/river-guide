@@ -24,7 +24,8 @@ import { riverMapMarker, searchKey } from './rivermap-layer.js?v=6';
 import { wwMarker, wwNote, searchKey as wwSearchKey } from './wwguide-layer.js?v=3';
 import { loadCanada } from './canada-layer.js?v=1';
 import { riverMapUrl, riverMapLink } from './rivermap-enlace.js';
-import { placePath, placeMapHref, countryList, mainCountry, filterPlace, regionIsCountry } from './places.js';
+import { placePath, placeMapHref, countryList, mainCountry, filterPlace, placesOf, regionIsCountry } from './places.js';
+import { byLevel, currentZone, inZone, noTr, zonesOf, zoneTrail } from './zonas.js';
 import { ignoreUrlLayers } from './bienvenida-modelo.js?v=4';
 import { WATER, paintOf, FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=11';
 import { SOURCES, rangeInBlock } from './rango-modelo.js?v=2';
@@ -42,7 +43,7 @@ const gradeDefaults = SET.onlyAT ? '6' : SET.maxGrade ? [6, 1, 3, 4].filter((g) 
 const state = {
   q: params.get('q') || '',
   country: params.get('pais') || '',
-  region: params.get('region') || '',
+  region: currentZone(params.get('region') || '', params.get('pais') || ''), // los enlaces antiguos siguen valiendo
   basin: params.get('cuenca') || '',
   grades: new Set((params.get('g') || (urlHasFilters ? '' : gradeDefaults)).split(',').filter(Boolean).map(Number)),
   kinds: new Set((params.get('tipo') || '').split(',').filter(Boolean)),
@@ -439,10 +440,10 @@ function openPoint(s) {
 }
 /** Los de whitewater.guide solo tienen punto: al filtrar por ellos hace falta su capa. */
 const showWwPoints = () => { if (state.onlyWw && !map.hasLayer(pointsLayer)) map.addLayer(pointsLayer); };
-/** Filtros que tienen sentido para RiverMap. Los de datos propios (artículo, valoración, región…) los dejan fuera. */
+/** Filtros que tienen sentido para RiverMap. Los de datos propios (artículo, valoración, cuenca…) los dejan fuera. */
 function rmFiltered() {
-  if (!rmAll || state.region || state.basin || state.rating || state.blog || state.done || state.pending || expIds) return [];
-  return rmAll.filter((s) => (!state.onlyRm || s.rm) && (!state.onlyWw || s.ww) && (!state.country || inCountry(s, state.country)) && (!state.grades.size || GRADES.some((g) => state.grades.has(g.id) && g.test(s)))
+  if (!rmAll || state.basin || state.rating || state.blog || state.done || state.pending || expIds) return [];
+  return rmAll.filter((s) => (!state.onlyRm || s.rm) && (!state.onlyWw || s.ww) && (!state.country || inCountry(s, state.country)) && (!state.region || inZone(s, state.region)) && (!state.grades.size || GRADES.some((g) => state.grades.has(g.id) && g.test(s)))
     && (!state.kinds.size || state.kinds.has('river')) && !state.tags.size && (!state.flow.size || !flowReady() || state.flow.has(flowOf(s)?.l)) && matches(s, state.q));
 }
 function visibleRiverMap() {
@@ -635,7 +636,7 @@ function filtered() {
     (!s.sl || showCourse({ on: map.hasLayer(coursesLayer), q: state.q, tags: state.tags, exp: expIds })) &&
     (!state.done || !s.nr) &&
     (!state.country || inCountry(s, state.country)) &&
-    (!state.region || s.rg === state.region) &&
+    (!state.region || inZone(s, state.region)) &&
     (!state.basin || s.cu === state.basin) &&
     (!state.grades.size || GRADES.some((g) => state.grades.has(g.id) && g.test(s))) &&
     (!state.kinds.size || state.kinds.has(s.t)) &&
@@ -701,11 +702,20 @@ function countBy(list, key) {
   return [...m].sort((a, b) => a[0].localeCompare(b[0], 'es'));
 }
 
+/** Regiones por niveles. Un tramo cuenta en su comunidad, en su provincia y en sus zonas; el total del mapa lo cuenta una vez. */
+function fillZones(list) {
+  const m = new Map();
+  for (const s of list) for (const z of zonesOf(s)) m.set(z, (m.get(z) || 0) + 1);
+  const all = [...m].sort((a, b) => a[0].localeCompare(b[0], 'es')), groups = byLevel(all, ([z]) => z, state.country);
+  const options = (l) => l.map(([v, n]) => `<option value="${esc(v)}"${v === state.region ? ' selected' : ''}${noTr(v)}>${esc(v)} (${n})</option>`).join('');
+  $('#f-region').innerHTML = '<option value="">Todas</option>' + (groups.length > 1 ? groups.map(([t, l]) => `<optgroup label="${t}">${options(l)}</optgroup>`).join('') : options(all));
+}
+
 function refreshSelects() {
   const base = all.filter(byStatus);
   const rm = !state.ownOnly && rmAll ? rmAll.filter((s) => (!state.onlyRm || s.rm) && (!state.onlyWw || s.ww)) : [];
   fillSelect($('#f-country'), countCountries(state.onlyRm || state.onlyWw ? rm : base.concat(rm)), state.country, 'Todos');
-  fillSelect($('#f-region'), countBy(base.filter((s) => !state.country || inCountry(s, state.country)), 'rg'), state.region, 'Todas');
+  fillZones((state.onlyRm || state.onlyWw ? rm : base.concat(rm)).filter((s) => !state.country || inCountry(s, state.country)));
   fillSelect($('#f-basin'), countBy(base.filter((s) => !state.country || inCountry(s, state.country)), 'cu'), state.basin, 'Todas');
 }
 
@@ -967,6 +977,15 @@ function shareHtml(d) {
 
 /** La ficha mide 400 px de ancho: no hace falta la foto de 1.600 (el visor sí la abre entera). */
 const heroSrc = (u) => u.replace(/=w1600-h1600(?=[^/]*$)/, '=w1000-h1000');
+/** Las zonas de un tramo, con su página o, si no tiene, con el mapa filtrado por ella. */
+function zoneLinks(d) {
+  const cs = countryList(d.country, d.countries), at = new Map(placesOf(d).map(([c, z]) => [z, c]).reverse());
+  return zoneTrail(d, cs).map((l) => l.filter((z) => !regionIsCountry(z, cs)).map((z) => {
+    const c = at.get(z) || d.country || '', page = filterPlace(all, c, z);
+    return page?.name === z ? `<a href="${page.href}" title="Página con todos los tramos de ${esc(z)}"${noTr(z)}>${esc(z)}</a>` : `<a href="${esc(placeMapHref(c, z))}"${noTr(z)}>${esc(z)}</a>`;
+  }).join(', ')).filter(Boolean).join(' · ');
+}
+
 function detailHtml(d) {
   // Lo que decide si interesa el tramo, en una línea bajo el título: dificultad, distancia y duración.
   const key = [
@@ -1006,7 +1025,7 @@ function detailHtml(d) {
     <div class="detail-pad">
       <p class="crumbs">${[
         countryList(d.country, d.countries).map((c) => (filterPlace(paged(), c) ? `<a href="${placePath(c)}" title="Página con todos los tramos de ${esc(c)}">${esc(c)}</a>` : `<a href="${esc(placeMapHref(c))}">${esc(c)}</a>`)).join(' · '),
-        d.country && d.region && !regionIsCountry(d.region, countryList(d.country, d.countries)) && `<a href="${placePath(d.country, d.region)}" title="Página con todos los tramos de ${esc(d.region)}">${esc(d.region)}</a>`,
+        zoneLinks(d),
         d.area && (areaRiver(d.area)
           ? `<a href="/rios/${areaRiver(d.area)}/" title="Río ${esc(d.area)}: todos sus tramos">${esc(d.area)}</a>`
           : `<a href="/?${new URLSearchParams({ q: d.area })}" data-crumb="area" title="Buscar «${esc(d.area)}»">${esc(d.area)}</a>`),
@@ -1202,7 +1221,7 @@ function initialView() {
   } else if (SET.view === 'location') {
     map.locate({ setView: true, maxZoom: 9 });
   } else if (SET.view === 'place' && SET.place.pais) {
-    const pts = all.filter((x) => inCountry(x, SET.place.pais) && (!SET.place.region || x.rg === SET.place.region)).map((x) => x.p);
+    const pts = all.filter((x) => inCountry(x, SET.place.pais) && (!SET.place.region || inZone(x, currentZone(SET.place.region, SET.place.pais)))).map((x) => x.p);
     if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.15), { maxZoom: 11 });
   }
 }

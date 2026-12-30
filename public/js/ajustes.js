@@ -1,5 +1,6 @@
 // /ajustes/: preferencias de cada usuario (en este navegador).
 import { getSettings, setSettings, exportData, importData, clearData, DEFAULTS } from './settings.js?v=3';
+import { currentZone, zonesOf } from './zonas.js';
 import { casillasWait } from './silueta.js?v=1';
 import { pushSettings, pushState, setFollow } from './push.js?v=3';
 
@@ -14,7 +15,7 @@ const check = (name, label, on, hint = '') => `<label class="aj-opt"><input type
 /** Países y regiones de la guía. El elegido sale siempre, aunque la lista de tramos no haya llegado: si no, al guardar se perdería. */
 function placeOptions({ place }) {
   const list = (all, cur) => [...new Set([cur, ...all].filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es')).map((x) => `<option${x === cur ? ' selected' : ''}>${esc(x)}</option>`).join('');
-  return { pais: list(index.map((x) => x.c), place.pais), region: list(index.filter((x) => x.c === place.pais || (x.cs || []).includes(place.pais)).map((x) => x.rg), place.region) };
+  return { pais: list(index.map((x) => x.c), place.pais), region: list(index.filter((x) => x.c === place.pais || (x.cs || []).includes(place.pais)).flatMap(zonesOf), currentZone(place.region, place.pais)) };
 }
 
 function render() {

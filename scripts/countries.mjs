@@ -25,6 +25,7 @@ export function countriesOf(s, known = new Set()) {
   const add = (x) => { if (x && !out.includes(x)) out.push(x); };
   const n = norm(c);
   if (PARENT[n]) add(PARENT[n]);
+  if (n === 'espana' && s.zones?.includes('Cataluña')) add('Catalunya'); // también si solo la toca (scripts/zonas.mjs)
   if (n === 'espana' && (CAT_REGIONS.has(norm(s.region)) || CAT_AREAS.has(norm(s.area)))) add('Catalunya');
   if (n === 'reino unido' && SCO_REGIONS.has(norm(s.region))) add('Escocia');
   // Río frontera: «Suiza-Francia» → Suiza y Francia (si se pasa la lista de países, solo si los dos existen).

@@ -1,6 +1,7 @@
 // Páginas por país y región (backlog 56): /paises/<país>/ y /paises/<país>/<región>/.
 // Lo usan el generador (scripts/section-pages.mjs) y el navegador (mapa y /guia/), así que las
 // rutas salen siempre iguales.
+import { zonesOf, countriesOfZone, inZone, zoneHasPage } from './zonas.js';
 const slug = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
 
@@ -39,13 +40,19 @@ export function regionCountries(country, countries, region) {
   if (!region || !country) return [];
   return isBorder(country) ? [country] : countryList(country, countries).filter((c) => !PARENT[slug(c)] || !same(c, region));
 }
+/** Zonas de un tramo en cada uno de sus países: [[país, zona]]. Un tramo sale en todas, pero es siempre el mismo. */
+export function placesOf(s) {
+  const country = s.c ?? s.country, countries = s.cs ?? s.countries, all = [...new Set([country, ...(countries || [])].filter(Boolean))];
+  return zonesOf(s).flatMap((z) => (countriesOfZone(z, all) || regionCountries(country, countries, z)).map((c) => [c, z]));
+}
 /** Página del lugar con el que se filtra el mapa: { name, href } o null. `list`: tramos del índice.
  *  La región solo tiene página en los países a los que pertenece; si el elegido no es uno de ellos, vale la del país. */
 export function filterPlace(list, country, region) {
   const here = list.filter((s) => !country || countryListAll(s).includes(country));
-  const s = region && here.find((x) => x.rg === region);
-  const owners = s ? regionCountries(s.c, s.cs, region) : [];
-  const owner = country ? owners.find((c) => c === country) : owners[0];
+  const own = region ? here.filter((x) => !x.f && inZone(x, region)) : []; // f: importado, sin página de zona
+  const owners = new Map();
+  for (const s of own) for (const [c, z] of placesOf(s)) if (z === region) owners.set(c, [...(owners.get(c) || []), s]);
+  const owner = [...owners].find(([c, l]) => (!country || c === country) && zoneHasPage(region, l))?.[0];
   if (owner) return { name: region, href: placePath(owner, region) };
   return country && here.length ? { name: country, href: placePath(country) } : null;
 }
