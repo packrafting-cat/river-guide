@@ -90,13 +90,9 @@ export function mountDescents(d) {
   box.classList.add('card-descents');
   loadCommunity(list, d.id).finally(() => {
     compactList(list, (more) => list.after(more));
-    // La fila «Descensos» de arriba, con los de la comunidad que acaban de llegar.
-    const fact = document.querySelector('#informacion .facts a[href="#descensos"]'), last = list.querySelector('.tr-d-date');
-    if (fact && last && list.children.length >= Number(fact.textContent)) {
-      fact.textContent = list.children.length;
-      const when = fact.parentElement.querySelector('.fact-note');
-      if (when) when.textContent = last.title || last.textContent;
-    }
+    // Con los de la comunidad que acaban de llegar.
+    const count = box.querySelector('h2 small');
+    if (count && list.children.length > Number(count.textContent)) count.textContent = list.children.length;
   });
 }
 
@@ -155,7 +151,7 @@ function moreText(li) {
 export async function mountCardDescents(root, d) {
   const box = root.querySelector('[data-card-descents]');
   if (!box) return;
-  const list = box.querySelector('[data-descents]'), msg = box.querySelector('[data-descents-msg]'), fact = root.querySelector('[data-descents-fact]');
+  const list = box.querySelector('[data-descents]'), msg = box.querySelector('[data-descents-msg]');
   box.querySelector('[data-add-descent]').addEventListener('click', () => openForm({ ...d, title: `${d.river} · ${d.section}` }));
   const html = d.page ? await fetch(d.page).then((r) => (r.ok ? r.text() : null)).catch(() => null) : null;
   const src = html && new DOMParser().parseFromString(html, 'text/html').querySelector('#descensos');
@@ -169,16 +165,10 @@ export async function mountCardDescents(root, d) {
   list.hidden = !n;
   if (!n) {
     msg.textContent = !src ? 'No se han podido cargar los descensos. Inténtalo más tarde.' : src.querySelector('.tr-none')?.textContent || 'Aún no lo hemos bajado.';
-    if (fact) fact.textContent = src ? '0' : '—';
     return;
   }
   msg.remove();
   box.querySelector('h3 small').textContent = n;
-  if (fact) {
-    const last = rows[0].querySelector('.tr-d-date')?.textContent.trim();
-    fact.innerHTML = `<button type="button" class="fact-go" title="Ver los descensos">${n}</button>${last ? `<span class="fact-sub">Último descenso</span><span class="fact-note">${esc(last)}</span>` : ''}`;
-    fact.querySelector('button').addEventListener('click', () => box.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-  }
   compactList(list, (more) => box.append(more));
 }
 

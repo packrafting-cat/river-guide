@@ -954,7 +954,6 @@ function detailHtml(d) {
     rates.length && ['Valoración', rates.map(([k, v]) => `<span class="fact-rate"><span>${k}</span> ${v}</span>`).join('')],
     trackFact(d, fmtDist),
     (d.basin || d.basinChain) && ['Cuenca', basinHtml(d.basin, d.basinChain)],
-    ['Descensos', `<span data-descents-fact><span class="sk" aria-hidden="true">000</span></span>`],
   ].filter(Boolean);
   const f = d.flow;
   const live = hasLiveFlow(d);
@@ -1001,7 +1000,7 @@ function detailHtml(d) {
       ${hazardInfo(d)?.level === 'info' || d.points?.length ? `<section class="block"><h3>Rápidos y puntos de interés${keyPoints(d.points).length ? ` <small>${keyPoints(d.points).length}</small>` : ''}</h3>${hazardInfo(d)?.level === 'info' ? `<p>${esc(d.highlights)}</p>` : ''}${pointsListHtml(d.points, { more: d.page ? `<a href="${esc(d.page)}#puntos">Ver los ${d.points?.length} puntos con su PK →</a>` : '' })}</section>` : ''}
       ${extraHtml(d)}
       ${flow}
-      <section class="block card-descents" data-card-descents><div class="cd-top"><h3>Nuestros descensos <small></small></h3><button type="button" class="cd-link" data-add-descent>+ Añadir un descenso</button></div>
+      <section class="block card-descents" data-card-descents><div class="cd-top"><h3>Descensos <small></small></h3><button type="button" class="cd-link" data-add-descent>+ Añadir un descenso</button></div>
         <div class="note" data-descents-msg>${filasWait()}</div>
         <ul class="tr-descents" data-descents hidden></ul>
       </section>
