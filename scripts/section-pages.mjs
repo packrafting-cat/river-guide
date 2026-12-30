@@ -293,7 +293,9 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
   const vars = s.variants || [];
   const myMapsMid = (s.links?.myMaps || '').match(/[?&]mid=([\w-]+)/)?.[1];
   const hz = hazardInfo(s);
-  const nav = [['#informacion', 'Información'], hz && ['#peligros', hz.level === 'info' ? 'Rápidos' : '⚠️ Peligros'], ['#puntos', keyPoints(s.points).length ? `Rápidos y puntos (${keyPoints(s.points).length})` : 'Waypoints'], vars.length && ['#variantes', `↔ Variantes (${vars.length})`], ['#perfil', 'Perfil'], hasFlow && ['#caudal', 'Caudal'], ['#meteo', 'Meteo'],
+  const hasProfile = s.start || vars.some((v) => v.track); // sin embarque no hay mapa, perfil ni previsión: la ficha lo dice y pide el sitio
+  const editHref = `/editar/?t=${encodeURIComponent(s.id)}`;
+  const nav = [['#informacion', 'Información'], hz && ['#peligros', hz.level === 'info' ? 'Rápidos' : '⚠️ Peligros'], ['#puntos', keyPoints(s.points).length ? `Rápidos y puntos (${keyPoints(s.points).length})` : 'Waypoints'], vars.length && ['#variantes', `↔ Variantes (${vars.length})`], hasProfile && ['#perfil', 'Perfil'], hasFlow && ['#caudal', 'Caudal'], s.start && ['#meteo', 'Meteo'],
     (s.wikilocId || myMapsMid) && ['#mapas', 'Wikiloc y My Maps'], (s.gallery?.length || rows.photoDays?.length) && ['#galeria', 'Galería'], ['#tracks', 'Tracks'], ['#descensos', 'Descensos'], s.chronicles?.length && ['#cronicas', 'Crónicas'], s.videos?.length && ['#videos', 'Vídeos'], links && ['#enlaces', 'Enlaces'], siblings.length > 1 && ['#otros', 'Otros tramos'], ['#comunidad', 'Valoraciones'], s.spotify && ['#musica', '🎵 Música'], s.books?.length && ['#bibliografia', '📚 Bibliografía'], ['#creditos', 'Créditos'], ['#compartir', 'Compartir']].filter(Boolean);
   const endKm = s.track?.km || s.km;
   const wps = [
@@ -327,7 +329,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
           ].filter(Boolean).join('<span class="sep">›</span>')}</p>` : ''}
         </div>
         <div class="tr-actions">
-          <a class="btn primary" href="${mapHref}" data-to-map>Ver en el mapa</a>
+          ${s.start ? `<a class="btn primary" href="${mapHref}" data-to-map>Ver en el mapa</a>` : s.source?.row ? `<a class="btn primary" href="${editHref}">Añadir la ubicación</a>` : ''}
           ${s.gallery?.length ? `<button type="button" class="btn gallery-btn" data-mosaic>▦ Galería (${s.gallery.length + (s.image && !s.gallery.includes(String(s.image).replace(/=[^/=]*$/, '')) ? 1 : 0)})</button>` : ''}
           ${s.links?.blog ? `<a class="btn ${draft ? 'draft' : ''}" href="${esc(s.links.blog)}" target="_blank" rel="noopener">📖 Artículo en el blog${draft ? ' <small>· en construcción</small>' : ''}</a>` : ''}
           <a class="btn" href="#compartir">Compartir</a>
@@ -366,7 +368,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
                 return rows.map((r) => `<tr class="${r.cls}"${r.ll ? ` data-ll="${r.ll[0]},${r.ll[1]}" tabindex="0" title="Ver en el mapa"` : ''}>${r.html}</tr>`).join('');
               })()}</tbody>
             </table></div>
-            ${s.end ? '' : '<p class="note">Falta la coordenada del desembarque en la hoja.</p>'}
+            ${s.end || !s.start ? '' : '<p class="note">Falta la coordenada del desembarque en la hoja.</p>'}
             <p class="note">${s.points?.length ? 'PK en km, calculado sobre el track del tramo; pulsa una fila para verla en el mapa. Los puntos marcados «GPX» son waypoints del track grabado; el resto, de la hoja de Packrafting.cat. ' : 'Aún no tenemos rápidos ni peligros situados en este tramo. '}Los ríos cambian (crecidas, árboles caídos): <a href="mailto:info@packrafting.cat?subject=${encodeURIComponent(`Rápidos y peligros · ${s.river} · ${s.section}`)}">avísanos de cualquier cambio →</a></p>
           </section>
           ${vars.length ? `<section id="variantes" class="tr-block"><h2>↔ Variantes y GPX <small>${vars.length}</small></h2>
@@ -381,16 +383,16 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
           </section>` : ''}
           ${s.description ? `<section class="tr-block"><h2>Descripción</h2><p>${esc(s.description)}</p></section>` : ''}
           ${hz?.level === 'info' ? `<section id="peligros" class="tr-block"><h2>Rápidos y puntos de interés</h2><p>${esc(s.highlights)}</p></section>` : ''}
-          <section id="perfil" class="tr-block"><h2>Perfil altimétrico</h2>
+          ${hasProfile ? `<section id="perfil" class="tr-block"><h2>Perfil altimétrico</h2>
             ${vars.some((v) => v.track) ? `<div class="tr-pvar" role="group" aria-label="Perfil de"><button type="button" class="chip" data-vprof="" aria-pressed="true">Este tramo</button>${vars.filter((v) => v.track).map((v) => `<button type="button" class="chip" data-vprof="${esc(v.id)}" aria-pressed="false">${esc(v.name)}</button>`).join('')}</div>` : ''}
             <div id="tr-profile" class="tr-profile"><p class="note">Calculando el perfil…</p></div>
-          </section>
+          </section>` : ''}
 
 
         </div>
         <aside class="tr-side">
           <section id="mapa" class="tr-block">
-            <div id="tr-map" class="tr-map" role="img" aria-label="Mapa del tramo"></div>
+            ${s.start ? `<div id="tr-map" class="tr-map" role="img" aria-label="Mapa del tramo"></div>
             <ul class="tr-legend" aria-label="Leyenda del mapa">
               <li><i class="lg-dot" style="background:${colorFor(s)}"></i>Embarque</li>
               ${s.end ? '<li><i class="lg-dot" style="background:#c0392b"></i>Desembarque</li>' : ''}
@@ -398,7 +400,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
               ${s.end && !s.track ? '<li><i class="lg-line lg-dash"></i>Línea recta de embarque a desembarque (no es el recorrido)</li>' : ''}
               ${s.end || s.track ? '<li><i class="lg-arrow" aria-hidden="true">➤</i>Sentido de la corriente</li>' : ''}
             </ul>
-            <p class="note">${s.track?.source === 'gpx' ? (s.split && s.split.mode !== 'canal' ? 'El track es el grabado durante el descenso. El mapa muestra solo el tramo por el río; con el botón «Ver en el mapa toda la ruta» de la ficha se añade la aproximación o la vuelta fuera del río (en naranja punteado). ' : 'El track es el grabado durante el descenso; si incluye aproximación o vuelta fuera del río (a pie, en bici…), esa parte va en naranja punteado. ') : ''}<a href="${mapHref}" data-to-map>Abrir en el mapa completo →</a></p>
+            <p class="note">${s.track?.source === 'gpx' ? (s.split && s.split.mode !== 'canal' ? 'El track es el grabado durante el descenso. El mapa muestra solo el tramo por el río; con el botón «Ver en el mapa toda la ruta» de la ficha se añade la aproximación o la vuelta fuera del río (en naranja punteado). ' : 'El track es el grabado durante el descenso; si incluye aproximación o vuelta fuera del río (a pie, en bici…), esa parte va en naranja punteado. ') : ''}<a href="${mapHref}" data-to-map>Abrir en el mapa completo →</a></p>` : `<h2>Mapa</h2><p>Aún no sabemos dónde empieza este tramo, así que no sale en el mapa.</p>${s.source?.row ? `<p><a href="${editHref}">¿Lo conoces? Añade la ubicación</a></p>` : ''}`}
           </section>
           <section id="otros" class="tr-block tr-others"><h2>Tramos del ${esc(s.river)} <small>${siblings.length}</small></h2>
             <ol>${siblings.map((x) => `<li${x.id === s.id ? ' class="cur" aria-current="page"' : ''}><a href="${esc(x.page)}">${thumbImg(x)}<i class="gb ${gradeClass(x)}">${esc(x.grade || '–')}</i><span>${rmIcon(x)}${esc(x.section)}${x.km ? ` <small>${fmtKm(x.km)} km</small>` : ''}</span></a></li>`).join('')}</ol>
@@ -413,12 +415,12 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
         ${gauge.name ? `<p>Medidor: ${gauge.url ? `<a href="${esc(gauge.url)}" target="_blank" rel="noopener">${esc(gauge.name)} ↗</a>` : esc(gauge.name)}</p>` : ''}
         ${live ? '<div data-flow-live></div>' : ''}
       </section>` : ''}
-      <section id="meteo" class="tr-block"><h2>Previsión meteorológica <small>en el embarque</small></h2>
+      ${s.start ? `<section id="meteo" class="tr-block"><h2>Previsión meteorológica <small>en el embarque</small></h2>
             ${s.start ? `<div class="wx-switch" role="tablist" aria-label="Fuente de la previsión"><button type="button" role="tab" data-wx="openmeteo" aria-selected="true">Open-Meteo</button><button type="button" role="tab" data-wx="windy" aria-selected="false">Windy</button></div>` : ''}
             <div id="tr-weather" class="tr-weather" data-wx-pane="openmeteo"><p class="note">Cargando la previsión…</p></div>
             <div id="tr-windy" class="tr-windy" data-wx-pane="windy" hidden></div>
             ${s.start ? `<p class="note wx-note">Datos: <span data-wx-src>Open-Meteo</span>. Puedes elegir la fuente por defecto en <a href="/ajustes/">Ajustes</a>. <a href="https://www.windy.com/${s.start[0].toFixed(3)}/${s.start[1].toFixed(3)}?${s.start[0].toFixed(3)},${s.start[1].toFixed(3)},10" target="_blank" rel="noopener">Abrir en Windy ↗</a></p>` : ''}
-          </section>
+          </section>` : ''}
           ${s.wikilocId || myMapsMid ? `<section id="mapas" class="tr-block"><h2>Mapas de Wikiloc y Google My Maps</h2>
             <div class="tr-embeds">${s.wikilocId ? `<div><h3>Track en Wikiloc</h3>${embedHtml({ site: 'wikiloc', cls: 'tr-embed', title: 'Track en Wikiloc', src: `https://www.wikiloc.com/wikiloc/embedv2.do?id=${s.wikilocId}&elevation=on&images=on&maptype=H`, href: s.links?.wikiloc || `https://www.wikiloc.com/wikiloc/view.do?id=${s.wikilocId}` })}</div>` : ''}
             ${myMapsMid ? `<div><h3>Mapa en Google My Maps</h3>${embedHtml({ site: 'google', cls: 'tr-embed', title: 'Mapa en Google My Maps', src: `https://www.google.com/maps/d/embed?mid=${myMapsMid}`, href: `https://www.google.com/maps/d/viewer?mid=${myMapsMid}` })}</div>` : ''}</div>

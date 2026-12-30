@@ -29,6 +29,7 @@ Navegador: Leaflet carga index.json una vez y filtra/busca en el cliente.
 - **Comprobación barata**: antes de leer la hoja, mira la fecha de modificación del fichero en Drive; si no ha cambiado desde la última vez, termina sin hacer nada.
 - **Privacidad**: solo se publican los campos de la lista blanca de `buildSection()` en `scripts/sync-sheet.mjs`. Persona, contactos, alojamiento, etc. nunca salen de la hoja; las «Notas», solo en los descensos y sin las frases de gestión. Los álbumes de fotos se enseñan siempre que estén en la hoja, tenga o no artículo el tramo (Sergi, 30/12/2026): **un álbum que no deba verse no se pone en `photosUrl` ni en `photos2Url`**.
 - **Qué aparece en el mapa**: por defecto, los tramos con `Map = 1`. El filtro «Incluir tramos pendientes de revisar» muestra también los `Map = 0` que tienen coordenadas.
+- **Tramos sin ubicación** (Sergi, 30/12/2026): con `Map = 1` y sin embarque, el tramo tiene ficha y sale en el buscador, los filtros, `/tramos/`, su río y la región escrita en la hoja. En el mapa no hay punto: al buscar o filtrar salen en la lista «sin ubicación en el mapa» (`syncUnplaced`, `map.js`). En `index.json` no llevan `p` ni `e`: quien los use para dibujar o medir tiene que comprobarlo. Sin `Map = 1` siguen sin publicarse. Prueba: `node --test scripts/sin-ubicacion.test.mjs`.
 - **ID de cada tramo**: `río-tramo` en formato slug (o la columna `id` si algún día se añade a la hoja, recomendado para que los enlaces no cambien al renombrar un tramo).
 
 ## Trazados, páginas para compartir y feed

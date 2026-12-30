@@ -662,6 +662,16 @@ function syncPlaceLink() {
   a.firstElementChild.textContent = `Ver la ficha de ${place.name}`;
 }
 
+/** Tramos que cumplen los filtros pero no tienen embarque: no hay punto que tocar, así que salen en una lista (Sergi, 30/12/2026). */
+function syncUnplaced(list) {
+  const box = $('#unplaced'), l = activeFilterCount() || state.q || expIds ? list.filter((s) => !s.p) : [];
+  box.hidden = !l.length;
+  if (!l.length) { box.open = false; return; }
+  box.querySelector('summary').textContent = l.length === 1 ? '1 tramo sin ubicación en el mapa' : `${l.length} tramos sin ubicación en el mapa`;
+  box.querySelector('ul').innerHTML = l.map((s) => `<li><button type="button" data-id="${esc(s.id)}"><i style="background:${colorFor(s)}"></i><span><b>${esc(s.r)}</b> · ${esc(s.s)}<small>${esc([s.rg, s.c].filter(Boolean).join(', '))}${s.g ? ` · ${esc(s.g)}` : ''}</small></span></button></li>`).join('');
+}
+$('#unplaced').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) { $('#unplaced').open = false; select(b.dataset.id, { fly: false }); } });
+
 let firstRender = true;
 function render({ fit = false } = {}) {
   syncCredit();
@@ -674,7 +684,8 @@ function render({ fit = false } = {}) {
   const badge = $('#filter-badge');
   badge.hidden = !n; badge.textContent = n;
   const fitOnLoad = firstRender && !state.selected && (state.country || state.region || state.basin || state.q || expIds);
-  const seen = list.concat(rm);
+  const seen = list.concat(rm).filter((s) => s.p);
+  syncUnplaced(list);
   if (seen.length && (fit || fitOnLoad)) {
     map.fitBounds(L.latLngBounds(seen.map((s) => s.p)).pad(0.15), { maxZoom: 11 });
   }
@@ -1043,8 +1054,9 @@ function detailHtml(d) {
       ${d.variants?.length ? `<p class="variants-note">↔ ${d.variants.length} ${d.variants.length === 1 ? 'variante' : 'variantes'} con otros embarques o desembarques: ${d.variants.slice(0, 3).map((v) => esc(v.name)).join(' · ')}${d.variants.length > 3 ? '…' : ''}${d.page ? ` · <a href="${esc(d.page)}#variantes">ver variantes, GPX y perfiles →</a>` : ''}</p>` : ''}
       <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
       <section class="block"><h3>Embarque y desembarque</h3>
-        <p><b>Inicio:</b> ${esc(d.putIn || (d.start ? '' : '—'))} ${pointLinks(d.start)}</p>
+        <p><b>Inicio:</b> ${esc(d.putIn || (d.start ? '' : '—'))} ${d.start ? pointLinks(d.start) : ''}</p>
         <p><b>Fin:</b> ${esc(d.takeOut || (d.end ? '' : '—'))} ${d.end ? pointLinks(d.end) : ''}</p>
+        ${d.start ? '' : `<p class="note">Aún no sabemos dónde empieza este tramo, así que no sale en el mapa. <a href="/editar/?t=${encodeURIComponent(d.id)}">¿Lo conoces? Añade la ubicación</a></p>`}
         ${d.track ? `<p class="note">${d.track.source === 'gpx' ? 'La línea azul del mapa es el track GPS grabado durante el descenso.' : 'La línea azul del mapa sigue el cauce según OpenStreetMap; es orientativa.'}</p>` : ''}
       </section>
       ${d.description ? `<section class="block"><h3>Descripción</h3><p>${esc(d.description)}</p></section>` : ''}
@@ -1089,7 +1101,7 @@ async function select(id, { fly = true, first = false } = {}) {
   if (!first || history.state?.rgCapa) abreCapa('ficha', hideDetail);
   state.selected = id; syncUrl();
   selectionLayer.clearLayers();
-  L.circleMarker(s.p, { radius: 13, color: '#ffd400', weight: 3, fill: false }).addTo(selectionLayer);
+  if (s.p) L.circleMarker(s.p, { radius: 13, color: '#ffd400', weight: 3, fill: false }).addTo(selectionLayer);
   if (s.e) {
     L.polyline([s.p, s.e], { color: '#ffd400', weight: 4, opacity: 0.9, dashArray: '10 8' })
       .bindTooltip('Línea recta de embarque a desembarque (no es el recorrido)', { sticky: true }).addTo(selectionLayer);
@@ -1100,7 +1112,7 @@ async function select(id, { fly = true, first = false } = {}) {
   const panel = $('#detail'); const body = $('#detail-body');
   panel.hidden = false;
   document.body.classList.add('detail-open');
-  if (fly) frameTramo(s, !first);
+  if (fly && s.p) frameTramo(s, !first);
   // Mientras llega la ficha, lo que el mapa ya sabe del tramo y la silueta del resto.
   body.innerHTML = fichaWait(`<p class="crumbs">${esc([mainCountry(s.c, s.cs) || s.c, s.rg].filter(Boolean).join(' › '))}</p>
     <h2>${esc(s.r)}</h2><p class="subtitle">${esc(s.s)}</p>
@@ -1221,7 +1233,7 @@ function initialView() {
   } else if (SET.view === 'location') {
     map.locate({ setView: true, maxZoom: 9 });
   } else if (SET.view === 'place' && SET.place.pais) {
-    const pts = all.filter((x) => inCountry(x, SET.place.pais) && (!SET.place.region || inZone(x, currentZone(SET.place.region, SET.place.pais)))).map((x) => x.p);
+    const pts = all.filter((x) => inCountry(x, SET.place.pais) && (!SET.place.region || inZone(x, currentZone(SET.place.region, SET.place.pais)))).map((x) => x.p).filter(Boolean);
     if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.15), { maxZoom: 11 });
   }
 }
@@ -1243,7 +1255,7 @@ const wait = (ms) => new Promise((ok) => { setTimeout(ok, ms); });
     await Promise.race([select(linked.id, { fly: true, first: true }), wait(3000)]);
     await Promise.race([new Promise((ok) => { requestAnimationFrame(() => setTimeout(ok)); }), wait(200)]); // que se pinte (en una pestaña de fondo no hay fotogramas)
   }
-  for (const s of all) markers.set(s.id, markerFor(s));
+  for (const s of all) if (s.p) markers.set(s.id, markerFor(s));
   if (state.exp) {
     const exps = await fetch('/data/expediciones.json').then((r) => r.json()).catch(() => []);
     const e = exps.find((x) => x.id === state.exp);

@@ -288,7 +288,7 @@ export async function updateTracks(sections, { outDir, cacheFile, max = 60, dela
   const cache = existsSync(cacheFile) ? JSON.parse(await readFile(cacheFile, 'utf8')) : {};
   const now = Date.now();
   // Con GPX propio: cualquier tramo (también lagos y mar). Sin GPX: río con inicio y fin razonables.
-  const eligible = sections.filter((s) => ownGpx(s) || (s.start && s.end && s.kind === 'river' && dist(s.start, s.end) <= 60));
+  const eligible = sections.filter((s) => s.start && (ownGpx(s) || (s.end && s.kind === 'river' && dist(s.start, s.end) <= 60)));
   const ids = new Set(eligible.map((s) => s.id));
 
   // Pendientes: sin caché, con caché obsoleta o fallidos cuyo tiempo de espera ya pasó.

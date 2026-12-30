@@ -336,8 +336,9 @@ function buildSection(get, id, sourceRow) {
   const sheetImg = url(get('feature_image')) || url(get('featureImageUrl')) || '';
   const sheetIsPlaceholder = isPlaceholderImg(sheetImg);
   const start = point(get('Latitud_inicio'), get('Longitud_inicio'));
-  if (!start) return null;
-  let end = point(get('LatitudFin'), get('LongitudFin'));
+  // Sin embarque no hay sitio en el mapa, pero con Map = 1 tiene ficha y sale en el buscador, los índices, su río y su región (Sergi, 30/12/2026).
+  if (!start && !(clean(get('Map')) === '1' && (clean(get('Río')) || clean(get('River'))) && (clean(get('Tramo')) || clean(get('Section'))))) return null;
+  let end = start && point(get('LatitudFin'), get('LongitudFin'));
   // La hoja tiene filas donde LatitudFin repite la longitud: se descartan finales imposibles.
   if (end && (end[0] === end[1] || haversineKm(start, end) > 80 || haversineKm(start, end) < 0.05)) end = null;
 
@@ -577,7 +578,7 @@ const indexBasin = (b) => { const n = basinName(b); return n && !/^(mar|lago)\b/
 /** Versión compacta para index.json (lo mínimo para pintar, filtrar y buscar). */
 const toIndex = (s) => ({
   id: s.id, r: s.river, s: s.section, c: s.country, rg: s.region, ...indexZones(s), a: s.area, ...(s.countries ? { cs: s.countries } : {}), ...(indexBasin(s.basin) ? { cu: indexBasin(s.basin) } : {}),
-  p: s.start, e: s.end, k: s.km, g: s.grade, g0: s.gmin, g1: s.gmax,
+  ...(s.start ? { p: s.start, e: s.end } : {}), k: s.km, g: s.grade, g0: s.gmin, g1: s.gmax,
   t: s.kind, cr: s.craft, ...(s.flatwater ? { at: 1 } : {}), ...(s.highlights ? { hz: 1 } : {}), v: s.rating, b: s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0, ok: s.verified ? 1 : 0,
   pi: s.putIn, to: s.takeOut, ...(s.track ? { tr: 1 } : {}), ...(s.companions?.length ? { cp: s.companions } : {}),
   ...(s.done === false ? { nr: 1 } : {}), ...(s.variants?.length ? { va: s.variants.length } : {}), ...(tagIds(s).length ? { tg: tagIds(s) } : {}), ...(isCourse(s) ? { sl: 1 } : {}),
@@ -746,9 +747,9 @@ async function main() {
   if (DOUBTFUL.length) console.log(`Rangos de caudal sin unidad clara, que no se usan (${DOUBTFUL.length}):\n - ${DOUBTFUL.join('\n - ')}`);
   // Sin leer la hoja no hay valores originales ni sitios de Google Maps (J/K): se conserva la auditoría anterior.
   if (Object.keys(rawCoords).length || !existsSync(path.join(OUT, 'auditoria.json'))) {
-    const audit = await buildAudit(sections, { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json'), raw: rawCoords, gradStats, cols: Object.keys(SHEET_COLS).length ? SHEET_COLS : null, gaugeSuggest, extra: { riverGuruGeneric }, fixed: AUTO.fixed });
+    const audit = await buildAudit(sections.filter((s) => s.start), { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json'), raw: rawCoords, gradStats, cols: Object.keys(SHEET_COLS).length ? SHEET_COLS : null, gaugeSuggest, extra: { riverGuruGeneric }, fixed: AUTO.fixed });
     console.log(`Auditoría: ${audit.track} con trazado (${audit.gps} GPS), ${audit.missing} sin trazado, ${audit.issues} con coordenadas que no cuadran.`);
-  } else console.log(`Auditoría: hoja sin leer, se conserva la anterior${await refreshTrackAudit(sections, { dataDir: OUT }) ? ' con los trazados de ahora' : ''}.`);
+  } else console.log(`Auditoría: hoja sin leer, se conserva la anterior${await refreshTrackAudit(sections.filter((s) => s.start), { dataDir: OUT }) ? ' con los trazados de ahora' : ''}.`);
   if (rows) { await writeCalendar(); await writePhotoPicks(); await writeExpeditions(sections); await writeSources(sections, rows); await writeCompanions(sections); await writeSheetIssues(rows, sections); }
 
   const pages = await buildSitePages(sections, { publicDir: path.join(ROOT, 'public'), cacheDir: CACHE, site: SITE, baseline: '2026-12-16T00:00:00.000Z', imported });
@@ -1373,7 +1374,7 @@ async function riverMapSections(rows) {
       const x = riverMapSection(r, tracks);
       if (!x || ours.has(x.uuid) || seen.has(x.uuid)) continue;
       const s = buildSection(asRutas(r), x.id, i + 2);
-      if (!s) continue;
+      if (!s?.start) continue;
       seen.add(x.uuid);
       applyZones(s);
       const mine = x.l ? null : own[x.id], line = x.l || mine?.coords;
@@ -1574,13 +1575,14 @@ function mergeRepeats(sections) {
   const groupOf = (k) => { for (let i = 0; i < 6 && alias.has(k); i++) k = alias.get(k); return k; };
   const groups = new Map();
   for (const s of sections) { const k = groupOf(own(s)); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(s); }
-  const rank = (a, b) => b.verified - a.verified || (b.blogState === 'published') - (a.blogState === 'published') || a.source.row - b.source.row;
+  const rank = (a, b) => !!b.start - !!a.start || b.verified - a.verified || (b.blogState === 'published') - (a.blogState === 'published') || a.source.row - b.source.row;
   const out = [], groupId = new Map(), dropped = new Set();
   for (const [k, list] of groups) {
     if (list.length === 1) { out.push(list[0]); groupId.set(k, list[0].id); continue; }
     // Si el grupo tiene un tramo de destino (el nombre al que apuntan los alias), la ficha sale de ese tramo.
-    const target = list.filter((s) => own(s) === k);
-    const best = [...(target.length ? target : list)].sort(rank)[0];
+    const placed = list.some((s) => s.start) ? list.filter((s) => s.start) : list; // una fila sin embarque nunca le quita la ficha a otra que sí lo tiene
+    const target = placed.filter((s) => own(s) === k);
+    const best = [...(target.length ? target : placed)].sort(rank)[0];
     const sameName = list.filter((s) => own(s) === own(best)).sort((a, b) => a.source.row - b.source.row);
     const id = sameName[0].id;
     const oldId = best.id;

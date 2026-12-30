@@ -152,7 +152,7 @@ export function placeEnds(sections, { raw = {}, fixed = [] } = {}) {
   let n = 0;
   for (const s of sections) {
     const K = raw[s.id]?.outPt;
-    if (keep.has(s.id) || s.end || s.kind !== 'river' || isSlalom(s) || !K || raw[s.id].inLink === raw[s.id].outLink || !okEnd(s.start, K)) continue;
+    if (keep.has(s.id) || !s.start || s.end || s.kind !== 'river' || isSlalom(s) || !K || raw[s.id].inLink === raw[s.id].outLink || !okEnd(s.start, K)) continue;
     s.end = r6(K); s.auto = { ...(s.auto || {}), end: 'sitio' }; n++;
   }
   return n;
@@ -165,7 +165,7 @@ export async function autoEnds(sections, { tracksDir, raw = {}, fixed = [], log 
   for (const s of sections) { const k = key(s); if (k) use.set(k, (use.get(k) || 0) + 1); }
   const n = { start: 0, end: 0, alts: 0, place: 0, km: 0 };
   for (const s of sections) {
-    if (keep.has(s.id)) continue;
+    if (keep.has(s.id) || !s.start) continue;
     const f = path.join(tracksDir, `${s.id}.json`);
     const t = existsSync(f) ? JSON.parse(await readFile(f, 'utf8')) : null;
     const opt = { shared: use.get(key(s)) || 1, circular: raw[s.id]?.loopSheet === 's' };
