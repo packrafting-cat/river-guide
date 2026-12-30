@@ -3,7 +3,7 @@
   "river": "Gyronde + Durance",
   "section": "Ruta completa porteando el infranqueable",
   "country": "Francia",
-  "region": "Ecrins. Alps Franceses",
+  "region": "Ecrins",
   "area": "Durance",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance",
@@ -496,5 +496,11 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "pendiente media de 16,8 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes"
+  ]
 }

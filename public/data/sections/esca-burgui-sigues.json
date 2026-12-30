@@ -123,5 +123,11 @@
     "max": 4,
     "text": "3–4 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Navarra",
+    "Pirineos",
+    "Aragón",
+    "Zaragoza"
+  ]
 }

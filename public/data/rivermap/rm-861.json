@@ -3,7 +3,7 @@
   "river": "Gravona",
   "section": "Camping de Tavaco - Sarrola Carcopino (Pont de Cuttoli, D1)",
   "country": "Francia",
-  "region": null,
+  "region": "Córcega",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -120,5 +120,9 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Córcega",
+    "Corse-du-Sud"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Drôme",
   "section": "T3 Drôme Saillans - Aouste sur Sye. Clase II",
   "country": "Francia",
-  "region": "Alpes Franceses",
+  "region": "Alpes",
   "area": "Drôme",
   "basin": "Ródano",
   "basinChain": "Ródano › Drôme",
@@ -116,5 +116,10 @@
     "max": 7,
     "text": "5–7 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Alpes",
+    "Auvernia-Ródano-Alpes",
+    "Drôme"
+  ]
 }

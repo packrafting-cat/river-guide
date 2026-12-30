@@ -3,7 +3,7 @@
   "river": "Rhue",
   "section": "Barrage de Voussaire - Confluence avec la Tarentaine",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,9 @@
     "max": 4,
     "text": "2,5–4 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Cantal"
+  ]
 }

@@ -110,5 +110,9 @@
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Castilla-La Mancha",
+    "Cuenca"
+  ]
 }

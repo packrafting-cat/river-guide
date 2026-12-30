@@ -295,5 +295,9 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "pendiente media de 5,3 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Cataluña",
+    "Girona"
+  ]
 }

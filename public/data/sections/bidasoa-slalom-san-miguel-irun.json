@@ -60,5 +60,10 @@
   "slalom": true,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "País Vasco",
+    "Gipuzkoa",
+    "Pirineos"
+  ]
 }

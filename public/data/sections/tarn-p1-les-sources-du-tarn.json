@@ -3,7 +3,7 @@
   "river": "Tarn",
   "section": "P1 – Les Sources du Tarn",
   "country": "Francia",
-  "region": "Occitanie",
+  "region": "Occitania",
   "area": "Lozère",
   "basin": "Garona",
   "basinChain": "Garona › Tarn",
@@ -109,5 +109,10 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Occitania",
+    "Lozère",
+    "Cevennes"
+  ]
 }

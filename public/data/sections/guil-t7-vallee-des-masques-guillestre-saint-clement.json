@@ -196,5 +196,11 @@
     "max": 2,
     "text": "1–2 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Adour",
   "section": "Bassin de Slalom de Bagnères de B. - Bassin de Slalom de Tarbes",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -120,5 +120,10 @@
     "max": 5.5,
     "text": "4–5,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Occitania",
+    "Hautes-Pyrénées",
+    "Pirineos"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Taravo",
   "section": "Haut (Ponte di U Pinu - Guitera)",
   "country": "Francia",
-  "region": null,
+  "region": "Córcega",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,9 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Córcega",
+    "Corse-du-Sud"
+  ]
 }

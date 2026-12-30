@@ -3,7 +3,7 @@
   "river": "Allier",
   "section": "P6 – Monistrol – Prades",
   "country": "Francia",
-  "region": "Auvergne-Rhône-Alpes",
+  "region": "Auvernia-Ródano-Alpes",
   "area": "Haute-Loire",
   "basin": "Loira",
   "basinChain": "Loira › Allier",
@@ -264,5 +264,9 @@
     "top": 10.2,
     "src": "gpx"
   },
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Haute-Loire"
+  ]
 }

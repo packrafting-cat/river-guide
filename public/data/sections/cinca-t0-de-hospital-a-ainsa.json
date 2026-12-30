@@ -3,7 +3,7 @@
   "river": "Cinca",
   "section": "T0 De Hospital a Ainsa",
   "country": "España",
-  "region": null,
+  "region": "Aragón",
   "area": null,
   "basin": "Ebro",
   "basinChain": "Ebro › Segre › Cinca",
@@ -77,5 +77,10 @@
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Aragón",
+    "Huesca",
+    "Pirineos"
+  ]
 }

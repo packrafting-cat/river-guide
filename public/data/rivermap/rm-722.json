@@ -3,7 +3,7 @@
   "river": "Lot",
   "section": "Bagnols les Bains - Nojaret",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -173,5 +173,10 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Occitania",
+    "Lozère",
+    "Cevennes"
+  ]
 }

@@ -158,5 +158,10 @@
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Occitania",
+    "Aude",
+    "Pirineos"
+  ]
 }

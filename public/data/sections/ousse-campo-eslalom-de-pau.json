@@ -3,7 +3,7 @@
   "river": "Ousse",
   "section": "Campo eslálom de Pau",
   "country": "Francia",
-  "region": "Pirineos Franceses",
+  "region": "Pirineos",
   "area": "Pau",
   "basin": "Adour",
   "basinChain": "Adour › Gave de Pau › Ousse",
@@ -140,5 +140,10 @@
   "slalom": true,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Pirineos",
+    "Nueva Aquitania",
+    "Pyrénées-Atlantiques"
+  ]
 }

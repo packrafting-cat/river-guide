@@ -3,7 +3,7 @@
   "river": "Ubaye",
   "section": "T3 Ubaye Les Thuiles - La Fresquière",
   "country": "Francia",
-  "region": "Alpes Franceses",
+  "region": "Alpes",
   "area": "Les Thuiles",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance › Ubaye",
@@ -173,5 +173,10 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Alpes",
+    "Provenza-Alpes-Costa Azul",
+    "Alpes-de-Haute-Provence"
+  ]
 }

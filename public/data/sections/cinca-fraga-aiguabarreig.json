@@ -135,7 +135,10 @@
       "src": "gpx"
     }
   ],
-  "countries": null,
+  "countries": [
+    "España",
+    "Catalunya"
+  ],
   "track": {
     "km": 26.12,
     "matched": true,
@@ -156,5 +159,12 @@
     "max": 8,
     "text": "5,5–8 h",
     "basis": "pendiente media de 0,4 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "La Franja",
+    "Aragón",
+    "Huesca",
+    "Cataluña",
+    "Lleida"
+  ]
 }

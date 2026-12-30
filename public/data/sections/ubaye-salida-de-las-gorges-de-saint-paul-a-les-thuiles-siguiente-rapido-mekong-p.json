@@ -3,7 +3,7 @@
   "river": "Ubaye",
   "section": "Salida de las Gorges de Saint-Paul a Les Thuiles + siguiente rápido (Mekong Packraft Festival)",
   "country": "Francia",
-  "region": "Francia",
+  "region": "Provenza-Alpes-Costa Azul",
   "area": null,
   "basin": "Ródano",
   "basinChain": "Ródano › Durance › Ubaye",
@@ -485,5 +485,10 @@
     "max": 5,
     "text": "3,5–5 h",
     "basis": "pendiente media de 11,4 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Alpes-de-Haute-Provence",
+    "Alpes"
+  ]
 }

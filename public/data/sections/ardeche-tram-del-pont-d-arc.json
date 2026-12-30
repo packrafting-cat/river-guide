@@ -3,7 +3,7 @@
   "river": "Ardèche",
   "section": "Tram del Pont d'Arc",
   "country": "Francia",
-  "region": "Ardeche",
+  "region": "Ardèche",
   "area": "Gorgas Ardeche",
   "basin": "Ródano",
   "basinChain": "Ródano › Ardèche",
@@ -286,5 +286,11 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Ardèche",
+    "Occitania",
+    "Gard"
+  ]
 }

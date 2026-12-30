@@ -3,7 +3,7 @@
   "river": "Ebro",
   "section": "Alto Ebro",
   "country": "España",
-  "region": "Montes Calros",
+  "region": "Cantabria",
   "area": "Aldea del Ebro",
   "basin": "Ebro",
   "basinChain": "Ebro › Arroyo Morgado",
@@ -134,5 +134,8 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Cantabria"
+  ]
 }

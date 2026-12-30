@@ -3,7 +3,7 @@
   "river": "Drôme",
   "section": "T0 Drôme. Luc en Diois - Pont de Quart. Clase II-III",
   "country": "Francia",
-  "region": "Alpes Franceses",
+  "region": "Alpes",
   "area": "Drôme",
   "basin": "Ródano",
   "basinChain": "Ródano › Drôme",
@@ -120,5 +120,10 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Alpes",
+    "Auvernia-Ródano-Alpes",
+    "Drôme"
+  ]
 }

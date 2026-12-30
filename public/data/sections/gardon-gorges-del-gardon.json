@@ -272,5 +272,10 @@
     "max": 5.5,
     "text": "4–5,5 h",
     "basis": "pendiente media de 1,1 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Cevennes",
+    "Occitania",
+    "Gard"
+  ]
 }

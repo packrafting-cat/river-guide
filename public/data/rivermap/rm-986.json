@@ -3,7 +3,7 @@
   "river": "Reverotte",
   "section": "Le Puits de la Doye - Défilé Epais Rochers",
   "country": "Francia",
-  "region": null,
+  "region": "Borgoña-Franco Condado",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,9 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Borgoña-Franco Condado",
+    "Doubs"
+  ]
 }

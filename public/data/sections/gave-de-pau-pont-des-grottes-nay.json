@@ -3,7 +3,7 @@
   "river": "Gave de Pau",
   "section": "Pont des Grottes (Saoux) – Nay",
   "country": "Francia",
-  "region": "Pirineos franceses",
+  "region": "Pirineos",
   "area": null,
   "basin": "Adour",
   "basinChain": "Adour › Gave de Pau",
@@ -103,5 +103,12 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Pirineos",
+    "Occitania",
+    "Hautes-Pyrénées",
+    "Nueva Aquitania",
+    "Pyrénées-Atlantiques"
+  ]
 }

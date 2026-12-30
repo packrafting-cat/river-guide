@@ -3,7 +3,7 @@
   "river": "Céor",
   "section": "Classique (Moulin de Born - Lestrebaldie)",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -120,5 +120,9 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Occitania",
+    "Aveyron"
+  ]
 }

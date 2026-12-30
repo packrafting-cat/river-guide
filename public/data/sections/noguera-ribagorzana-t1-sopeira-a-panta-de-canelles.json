@@ -94,5 +94,12 @@
     "max": 6.5,
     "text": "4,5–6,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Cataluña",
+    "Aragón",
+    "Huesca",
+    "Pirineos",
+    "Lleida"
+  ]
 }

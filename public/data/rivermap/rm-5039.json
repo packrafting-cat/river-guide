@@ -3,7 +3,7 @@
   "river": "Nive",
   "section": "Itxassou - Cambo",
   "country": "Francia",
-  "region": null,
+  "region": "Nueva Aquitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,11 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Nueva Aquitania",
+    "Pyrénées-Atlantiques",
+    "Pirineos",
+    "País Vasco francés"
+  ]
 }

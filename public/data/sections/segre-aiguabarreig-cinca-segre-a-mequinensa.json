@@ -127,5 +127,12 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "pendiente media de 0,5 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Cataluña",
+    "Lleida",
+    "Aragón",
+    "Huesca",
+    "Zaragoza"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Eyrieux",
   "section": "Saint-Martin-de-Valamas – Le Cheylard",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -120,5 +120,9 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Ardèche"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Loup",
   "section": "Camping Castellas - Base de plein air SPCOC Canoe Kayak",
   "country": "Francia",
-  "region": null,
+  "region": "Provenza-Alpes-Costa Azul",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -120,5 +120,10 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Alpes Marítimos",
+    "Alpes"
+  ]
 }

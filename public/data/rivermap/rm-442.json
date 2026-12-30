@@ -3,7 +3,7 @@
   "river": "Vologne",
   "section": "Le Kertoff - Les Aulnaux",
   "country": "Francia",
-  "region": null,
+  "region": "Gran Este",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -80,5 +80,9 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Gran Este",
+    "Vosges"
+  ]
 }

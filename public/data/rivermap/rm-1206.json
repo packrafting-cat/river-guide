@@ -3,7 +3,7 @@
   "river": "Maulde",
   "section": "Pont D3 - Lac de Vassivière (Plage de Broussas)",
   "country": "Francia",
-  "region": null,
+  "region": "Nueva Aquitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -75,5 +75,9 @@
     "indirect": false,
     "date": "2026-12-21"
   },
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Nueva Aquitania",
+    "Creuse"
+  ]
 }

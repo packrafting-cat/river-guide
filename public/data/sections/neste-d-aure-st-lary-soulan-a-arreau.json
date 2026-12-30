@@ -3,7 +3,7 @@
   "river": "Neste d’Aure",
   "section": "St Lary Soulan a Arreau",
   "country": "Francia",
-  "region": "Pirineos centrales",
+  "region": "Pirineos",
   "area": "Neste",
   "basin": "Garona",
   "basinChain": "Garona › Neste",
@@ -429,5 +429,10 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "pendiente media de 10,3 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Pirineos",
+    "Occitania",
+    "Hautes-Pyrénées"
+  ]
 }

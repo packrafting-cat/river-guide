@@ -3,7 +3,7 @@
   "river": "Verdon",
   "section": "T5 Pre-Canyon (Pont de Carejuan - Point Sublime). Clase II-III (IV)",
   "country": "Francia",
-  "region": "Var Department",
+  "region": "Var",
   "area": "Gorges Verdon",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance › Verdon",
@@ -369,5 +369,11 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "pendiente media de 6,1 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Var",
+    "Alpes-de-Haute-Provence",
+    "Alpes"
+  ]
 }

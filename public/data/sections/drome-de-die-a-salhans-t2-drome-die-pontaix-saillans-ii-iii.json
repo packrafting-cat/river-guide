@@ -3,7 +3,7 @@
   "river": "Drôme",
   "section": "De Die a Salhans. T2 Drôme Die - Pontaix - Saillans II (III)",
   "country": "Francia",
-  "region": "Alpes Franceses",
+  "region": "Alpes",
   "area": "Drôme",
   "basin": "Ródano",
   "basinChain": "Ródano › Drôme",
@@ -211,5 +211,10 @@
     "max": 5,
     "text": "3,5–5 h",
     "basis": "pendiente media de 5,5 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Alpes",
+    "Auvernia-Ródano-Alpes",
+    "Drôme"
+  ]
 }

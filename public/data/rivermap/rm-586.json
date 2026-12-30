@@ -3,7 +3,7 @@
   "river": "Golo",
   "section": "Section du lac (Ponte Altu - Ponte de Mazzola)",
   "country": "Francia",
-  "region": null,
+  "region": "Córcega",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -104,5 +104,9 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Córcega",
+    "Haute-Corse"
+  ]
 }

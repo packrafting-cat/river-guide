@@ -3,7 +3,7 @@
   "river": "Fier",
   "section": "P5 Presa de Cran-Gevrier a central Electrica Ronzy",
   "country": "Francia",
-  "region": "Alpes Franceses",
+  "region": "Alpes",
   "area": "Annecy",
   "basin": "Ródano",
   "basinChain": "Ródano › Fier",
@@ -111,5 +111,10 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Alpes",
+    "Auvernia-Ródano-Alpes",
+    "Haute-Savoie"
+  ]
 }

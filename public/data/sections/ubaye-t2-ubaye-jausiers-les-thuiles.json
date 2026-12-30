@@ -3,7 +3,7 @@
   "river": "Ubaye",
   "section": "T2 Ubaye Jausiers - Les Thuiles",
   "country": "Francia",
-  "region": "Alpes Franceses",
+  "region": "Alpes",
   "area": "Jausiers-Barcelonette",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance › Ubaye",
@@ -150,5 +150,10 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Alpes",
+    "Provenza-Alpes-Costa Azul",
+    "Alpes-de-Haute-Provence"
+  ]
 }

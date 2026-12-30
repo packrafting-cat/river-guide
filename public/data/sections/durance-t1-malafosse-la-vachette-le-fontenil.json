@@ -3,7 +3,7 @@
   "river": "Durance",
   "section": "T1 Malafosse (La Vachette - Le Fontenil)",
   "country": "Francia",
-  "region": "Ecrins. Alps Franceses",
+  "region": "Ecrins",
   "area": "Briançon",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance",
@@ -165,5 +165,11 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes"
+  ]
 }

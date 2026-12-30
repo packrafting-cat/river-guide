@@ -3,7 +3,7 @@
   "river": "Fier",
   "section": "P4 Naus a Brogny",
   "country": "Francia",
-  "region": "Alpes Franceses",
+  "region": "Alpes",
   "area": "Annecy",
   "basin": "Ródano",
   "basinChain": "Ródano › Fier",
@@ -122,5 +122,10 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Alpes",
+    "Auvernia-Ródano-Alpes",
+    "Haute-Savoie"
+  ]
 }

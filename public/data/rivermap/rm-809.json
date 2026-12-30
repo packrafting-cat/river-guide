@@ -3,7 +3,7 @@
   "river": "Lignon de l'Ardèche",
   "section": "La Bidousse - Pont de la Souche",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -80,5 +80,9 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Ardèche"
+  ]
 }

@@ -123,5 +123,10 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "aguas sin corriente"
-  }
+  },
+  "zones": [
+    "Cataluña",
+    "Tarragona",
+    "Terres de l’Ebre"
+  ]
 }

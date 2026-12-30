@@ -96,5 +96,11 @@
   },
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Cataluña",
+    "Lleida",
+    "Girona",
+    "Pirineos"
+  ]
 }

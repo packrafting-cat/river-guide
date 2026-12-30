@@ -3,7 +3,7 @@
   "river": "Allier",
   "section": "P9 – Lavoûte-Chilhac – Vieille-Brioude",
   "country": "Francia",
-  "region": "Auvergne-Rhône-Alpes",
+  "region": "Auvernia-Ródano-Alpes",
   "area": "Haute-Loire",
   "basin": "Loira",
   "basinChain": "Loira › Allier",
@@ -161,5 +161,9 @@
     "top": 3.5,
     "src": "gpx"
   },
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Haute-Loire"
+  ]
 }

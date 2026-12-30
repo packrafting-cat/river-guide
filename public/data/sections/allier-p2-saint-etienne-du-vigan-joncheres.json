@@ -3,7 +3,7 @@
   "river": "Allier",
   "section": "P2 – Saint-Étienne-du-Vigan – Jonchères",
   "country": "Francia",
-  "region": "Auvergne-Rhône-Alpes",
+  "region": "Auvernia-Ródano-Alpes",
   "area": "Haute-Loire / Lozère (límite)",
   "basin": "Loira",
   "basinChain": "Loira › Allier",
@@ -193,5 +193,11 @@
     "top": 14.7,
     "src": "gpx"
   },
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Haute-Loire",
+    "Occitania",
+    "Lozère"
+  ]
 }

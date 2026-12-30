@@ -3,7 +3,7 @@
   "river": "Orb",
   "section": "T2- Tarassac-Ceps",
   "country": "Francia",
-  "region": "Sud de Francia",
+  "region": "Occitania",
   "area": "Orb",
   "basin": "Orb",
   "basinChain": null,
@@ -334,5 +334,9 @@
     "max": 6,
     "text": "4,5–6 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Occitania",
+    "Hérault"
+  ]
 }

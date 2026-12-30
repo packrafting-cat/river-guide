@@ -278,5 +278,10 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "pendiente media de 6,7 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Aragón",
+    "Huesca",
+    "Pirineos"
+  ]
 }

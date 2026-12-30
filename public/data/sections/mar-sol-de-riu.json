@@ -98,5 +98,12 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "aguas sin corriente"
-  }
+  },
+  "zones": [
+    "Cataluña",
+    "Tarragona",
+    "Comunitat Valenciana",
+    "Castellón",
+    "Terres de l’Ebre"
+  ]
 }

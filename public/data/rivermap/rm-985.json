@@ -3,7 +3,7 @@
   "river": "Semouse",
   "section": "Les Forges Neuves et Semouse - Pont de La Chaudeau",
   "country": "Francia",
-  "region": null,
+  "region": "Gran Este",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -120,5 +120,11 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Gran Este",
+    "Vosges",
+    "Borgoña-Franco Condado",
+    "Haute-Saône"
+  ]
 }

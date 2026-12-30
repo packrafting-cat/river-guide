@@ -255,5 +255,13 @@
     "max": 4.5,
     "text": "3–4,5 h",
     "basis": "pendiente media de 11,3 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes",
+    "Ecrins",
+    "Auvernia-Ródano-Alpes",
+    "Isère"
+  ]
 }

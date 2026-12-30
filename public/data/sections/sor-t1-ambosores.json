@@ -187,5 +187,10 @@
     "max": 3,
     "text": "2,5–3 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Galicia",
+    "Lugo",
+    "A Coruña"
+  ]
 }

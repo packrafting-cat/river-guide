@@ -3,7 +3,7 @@
   "river": "La Cure",
   "section": "Gouloux - Montal",
   "country": "Francia",
-  "region": null,
+  "region": "Borgoña-Franco Condado",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -104,5 +104,9 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Borgoña-Franco Condado",
+    "Nièvre"
+  ]
 }

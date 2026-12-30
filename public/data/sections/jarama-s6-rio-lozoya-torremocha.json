@@ -110,5 +110,10 @@
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Madrid",
+    "Castilla-La Mancha",
+    "Guadalajara"
+  ]
 }

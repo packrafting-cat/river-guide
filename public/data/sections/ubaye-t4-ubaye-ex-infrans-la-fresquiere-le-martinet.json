@@ -3,7 +3,7 @@
   "river": "Ubaye",
   "section": "T4 Ubaye Ex-infrans (La Fresquière - Le Martinet)",
   "country": "Francia",
-  "region": "Alpes Franceses",
+  "region": "Alpes",
   "area": "La Fresquiere",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance › Ubaye",
@@ -173,5 +173,10 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Alpes",
+    "Provenza-Alpes-Costa Azul",
+    "Alpes-de-Haute-Provence"
+  ]
 }

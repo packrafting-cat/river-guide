@@ -149,5 +149,9 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "pendiente media de 2,7 m/km y dificultad y 4,6 km a pie"
-  }
+  },
+  "zones": [
+    "Castilla-La Mancha",
+    "Guadalajara"
+  ]
 }

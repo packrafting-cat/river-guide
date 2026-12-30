@@ -539,5 +539,11 @@
       "why": null,
       "contact": null
     }
+  ],
+  "zones": [
+    "Comunitat Valenciana",
+    "Castellón",
+    "Aragón",
+    "Teruel"
   ]
 }

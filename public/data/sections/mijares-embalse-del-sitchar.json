@@ -3,7 +3,7 @@
   "river": "Mijares",
   "section": "Embalse del Sitchar",
   "country": "España",
-  "region": "Castellón de la Plana",
+  "region": "Castellón",
   "area": "Onda",
   "basin": "Júcar",
   "basinChain": "Mijares",
@@ -121,5 +121,9 @@
       "why": null,
       "contact": null
     }
+  ],
+  "zones": [
+    "Comunitat Valenciana",
+    "Castellón"
   ]
 }

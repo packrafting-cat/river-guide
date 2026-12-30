@@ -95,5 +95,12 @@
     "max": 7.5,
     "text": "5,5–7,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Alpes Marítimos",
+    "Alpes-de-Haute-Provence",
+    "Alpes",
+    "Var"
+  ]
 }

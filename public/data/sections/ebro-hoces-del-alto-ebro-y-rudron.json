@@ -163,5 +163,10 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Las Merindades",
+    "Castilla y León",
+    "Burgos"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Bachelard",
   "section": "T1 Bajo Bachelard",
   "country": "Francia",
-  "region": "Alpes Franceses",
+  "region": "Alpes",
   "area": "Barcelonnette",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance › Ubaye › Bachelard",
@@ -153,5 +153,10 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Alpes",
+    "Provenza-Alpes-Costa Azul",
+    "Alpes-de-Haute-Provence"
+  ]
 }

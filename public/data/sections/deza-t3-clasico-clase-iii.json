@@ -364,5 +364,9 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "pendiente media de 15,8 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Galicia",
+    "Pontevedra"
+  ]
 }

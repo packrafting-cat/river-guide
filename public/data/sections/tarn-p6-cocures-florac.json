@@ -3,7 +3,7 @@
   "river": "Tarn",
   "section": "P6 – Cocurès – Florac",
   "country": "Francia",
-  "region": "Occitanie",
+  "region": "Occitania",
   "area": "Lozère",
   "basin": "Garona",
   "basinChain": "Garona › Tarn",
@@ -197,5 +197,10 @@
   },
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Occitania",
+    "Lozère",
+    "Cevennes"
+  ]
 }

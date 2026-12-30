@@ -3,7 +3,7 @@
   "river": "Durance",
   "section": "T4 Gorge de Prelles (Prelles - L'Argentière)",
   "country": "Francia",
-  "region": "Ecrins. Alps Franceses",
+  "region": "Ecrins",
   "area": "Prelles",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance",
@@ -180,5 +180,11 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes"
+  ]
 }

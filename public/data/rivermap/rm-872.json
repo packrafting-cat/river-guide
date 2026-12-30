@@ -3,7 +3,7 @@
   "river": "Gourdouze",
   "section": "Vialas: Pont de la Brune - Pont vers Trémiéjol",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,10 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Occitania",
+    "Lozère",
+    "Cevennes"
+  ]
 }

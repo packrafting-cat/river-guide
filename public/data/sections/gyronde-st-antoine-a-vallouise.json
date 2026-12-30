@@ -3,7 +3,7 @@
   "river": "Gyronde",
   "section": "St. Antoine a Vallouise",
   "country": "Francia",
-  "region": "Ecrins - Alpes Franceses",
+  "region": "Ecrins",
   "area": "Vallouise",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance › Gyronde",
@@ -131,5 +131,11 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes"
+  ]
 }

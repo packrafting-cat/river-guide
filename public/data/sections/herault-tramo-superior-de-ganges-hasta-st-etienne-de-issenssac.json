@@ -3,7 +3,7 @@
   "river": "Hérault",
   "section": "Tramo superior de Ganges hasta St-Etienne de Issenssac",
   "country": "Francia",
-  "region": "Herault",
+  "region": "Hérault",
   "area": "Ganges",
   "basin": "Hérault",
   "basinChain": null,
@@ -401,5 +401,10 @@
     "max": 5,
     "text": "3,5–5 h",
     "basis": "pendiente media de 2,4 m/km y dificultad y 18,1 km en bici"
-  }
+  },
+  "zones": [
+    "Occitania",
+    "Hérault",
+    "Cevennes"
+  ]
 }

@@ -71,5 +71,9 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Castilla y León",
+    "León"
+  ]
 }

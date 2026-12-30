@@ -3,7 +3,7 @@
   "river": "Mars",
   "section": "Le Vaulmier (usine hydroélectrique) - Saint Vincent de Salers (camping)",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -104,5 +104,9 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Cantal"
+  ]
 }

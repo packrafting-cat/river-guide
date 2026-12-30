@@ -3,7 +3,7 @@
   "river": "Aston",
   "section": "Granges de Sigueille - Aston",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -80,5 +80,10 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Occitania",
+    "Ariège",
+    "Pirineos"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Allier",
   "section": "P1 – Allier Supérieur",
   "country": "Francia",
-  "region": "Auvergne-Rhône-Alpes",
+  "region": "Auvernia-Ródano-Alpes",
   "area": "Haute-Loire / Lozère (límite)",
   "basin": "Loira",
   "basinChain": "Loira › Allier",
@@ -173,5 +173,11 @@
     "top": 9.5,
     "src": "gpx"
   },
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Occitania",
+    "Lozère",
+    "Haute-Loire"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Nive/Irrobi",
   "section": "St-Jean-Pied-de-Port a puente de Noblia",
   "country": "Francia",
-  "region": "Pais Vasco Frances",
+  "region": "País Vasco francés",
   "area": "Nive",
   "basin": "Adour",
   "basinChain": "Adour › Nive",
@@ -568,5 +568,11 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "País Vasco francés",
+    "Nueva Aquitania",
+    "Pyrénées-Atlantiques",
+    "Pirineos"
+  ]
 }

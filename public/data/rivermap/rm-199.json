@@ -3,7 +3,7 @@
   "river": "Saine",
   "section": "Montliboz - Syam",
   "country": "Francia",
-  "region": null,
+  "region": "Borgoña-Franco Condado",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -120,5 +120,9 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Borgoña-Franco Condado",
+    "Jura"
+  ]
 }

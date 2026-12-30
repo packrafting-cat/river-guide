@@ -3,7 +3,7 @@
   "river": "Golo",
   "section": "Très haut (Maison forestière de Poppaghia - Passerelle)",
   "country": "Francia",
-  "region": null,
+  "region": "Córcega",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -104,5 +104,9 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Córcega",
+    "Haute-Corse"
+  ]
 }

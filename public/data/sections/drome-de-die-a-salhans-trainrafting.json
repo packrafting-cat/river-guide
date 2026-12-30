@@ -3,7 +3,7 @@
   "river": "Drôme",
   "section": "De Die a Salhans. Trainrafting",
   "country": "Francia",
-  "region": "Alpes Franceses",
+  "region": "Alpes",
   "area": "Drôme",
   "basin": "Ródano",
   "basinChain": "Ródano › Drôme",
@@ -376,5 +376,10 @@
     "max": 4.5,
     "text": "3,5–4,5 h",
     "basis": "pendiente media de 5,6 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Alpes",
+    "Auvernia-Ródano-Alpes",
+    "Drôme"
+  ]
 }

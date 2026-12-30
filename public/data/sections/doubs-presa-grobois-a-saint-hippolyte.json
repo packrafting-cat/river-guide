@@ -3,7 +3,7 @@
   "river": "Doubs",
   "section": "Presa Grobois a Saint- Hippolyte",
   "country": "Francia",
-  "region": "Francia",
+  "region": "Borgoña-Franco Condado",
   "area": "Doubs",
   "basin": "Ródano",
   "basinChain": "Ródano › Saona › Doubs",
@@ -185,5 +185,9 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "pendiente media de 3,1 m/km y dificultad y 6,8 km en bici"
-  }
+  },
+  "zones": [
+    "Borgoña-Franco Condado",
+    "Doubs"
+  ]
 }

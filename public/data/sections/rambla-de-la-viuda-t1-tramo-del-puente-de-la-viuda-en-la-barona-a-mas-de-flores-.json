@@ -160,5 +160,10 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "pendiente media de 6,2 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Comunitat Valenciana",
+    "Valencia",
+    "Castellón"
+  ]
 }

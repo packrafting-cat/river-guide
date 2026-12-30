@@ -3,7 +3,7 @@
   "river": "Durance",
   "section": "T11 La Saulce - Monetier Allemont",
   "country": "Francia",
-  "region": "Ecrins. Alps Franceses",
+  "region": "Ecrins",
   "area": "La Saulce",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance",
@@ -109,5 +109,12 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes",
+    "Alpes-de-Haute-Provence"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Orb",
   "section": "Roquebrun – Réals (campo de eslalom incluido)",
   "country": "Francia",
-  "region": "Occitanie",
+  "region": "Occitania",
   "area": "Hérault",
   "basin": "Orb",
   "basinChain": null,
@@ -94,5 +94,9 @@
   "slalom": true,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Occitania",
+    "Hérault"
+  ]
 }

@@ -418,5 +418,10 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "pendiente media de 14,2 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Alpes",
+    "Provenza-Alpes-Costa Azul",
+    "Alpes-de-Haute-Provence"
+  ]
 }

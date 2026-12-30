@@ -3,7 +3,7 @@
   "river": "Ubaye",
   "section": "De la salida de la Gorga de St Paul a Thuiles",
   "country": "Francia",
-  "region": "Alpes Franceses",
+  "region": "Alpes",
   "area": "Saint-Paul-sur-Ubaye",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance › Ubaye",
@@ -452,5 +452,10 @@
     "max": 6.5,
     "text": "4,5–6,5 h",
     "basis": "pendiente media de 11,4 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Alpes",
+    "Provenza-Alpes-Costa Azul",
+    "Alpes-de-Haute-Provence"
+  ]
 }

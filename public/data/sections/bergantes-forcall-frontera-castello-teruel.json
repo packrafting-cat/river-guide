@@ -204,5 +204,10 @@
     "top": 19.1,
     "src": "gpx"
   },
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Comunitat Valenciana",
+    "Valencia",
+    "Castellón"
+  ]
 }

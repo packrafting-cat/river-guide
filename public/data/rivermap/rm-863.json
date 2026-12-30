@@ -3,7 +3,7 @@
   "river": "Prunelli",
   "section": "Bas (Pont D103 vers Eccica - Pont D203 vers Palmente)",
   "country": "Francia",
-  "region": null,
+  "region": "Córcega",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -120,5 +120,9 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Córcega",
+    "Corse-du-Sud"
+  ]
 }

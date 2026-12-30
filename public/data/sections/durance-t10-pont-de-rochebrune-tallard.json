@@ -3,7 +3,7 @@
   "river": "Durance",
   "section": "T10 Pont de Rochebrune - Tallard",
   "country": "Francia",
-  "region": "Ecrins. Alps Franceses",
+  "region": "Ecrins",
   "area": "Rochebrune",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance",
@@ -133,5 +133,11 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes"
+  ]
 }

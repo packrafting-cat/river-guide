@@ -166,5 +166,10 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "pendiente media de 7,3 m/km y dificultad y 9,3 km en bici"
-  }
+  },
+  "zones": [
+    "Suiza",
+    "Borgoña-Franco Condado",
+    "Doubs"
+  ]
 }
