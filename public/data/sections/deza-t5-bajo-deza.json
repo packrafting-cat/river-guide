@@ -85,7 +85,7 @@
   "flow": {
     "gauge": "Deza",
     "gaugeUrl": "http://www2.meteogalicia.gal/servizos/AugasdeGalicia/estacionsinfo.asp?Nest=30552",
-    "min": "15",
+    "min": "6,5",
     "good": null,
     "max": "60",
     "units": null,
@@ -93,7 +93,7 @@
       {
         "src": "Packrafting.cat",
         "on": "q",
-        "min": 15,
+        "min": 6.5,
         "gmin": 20,
         "gmax": 50,
         "max": 60

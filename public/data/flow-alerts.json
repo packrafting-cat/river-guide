@@ -1496,7 +1496,7 @@
       {
         "src": "Packrafting.cat",
         "on": "q",
-        "min": 15,
+        "min": 6.5,
         "gmin": 20,
         "gmax": 50,
         "max": 60
