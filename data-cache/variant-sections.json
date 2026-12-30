@@ -310,7 +310,12 @@
       "max": 1.5,
       "text": "1–1,5 h",
       "basis": "pendiente media de 7,1 m/km y dificultad"
-    }
+    },
+    "zones": [
+      "Cataluña",
+      "Pirineos",
+      "Lleida"
+    ]
   },
   {
     "id": "noguera-pallaresa-sort-gerri-de-la-sal",
@@ -467,7 +472,12 @@
       "max": 9.5,
       "text": "6,5–9,5 h (varias jornadas)",
       "basis": "distancia y dificultad"
-    }
+    },
+    "zones": [
+      "Cataluña",
+      "Pirineos",
+      "Lleida"
+    ]
   },
   {
     "id": "noguera-pallaresa-congost-de-collegats",
@@ -641,14 +651,19 @@
       "max": 2,
       "text": "1,5–2 h",
       "basis": "pendiente media de 5,7 m/km y dificultad"
-    }
+    },
+    "zones": [
+      "Cataluña",
+      "Pirineos",
+      "Lleida"
+    ]
   },
   {
     "id": "noguera-pallaresa-congost-de-collegats-gerri-de-la-sal-a-font-de-la-figuereta",
     "river": "Noguera Pallaresa",
     "section": "Congost de Collegats. Gerri de la Sal a Font de la Figuereta",
     "country": "España",
-    "region": "Pirineos Lleida",
+    "region": "Lleida",
     "area": "Congost de Collegats",
     "basin": "Ebro",
     "basinChain": "Ebro › Segre › Noguera Pallaresa",
@@ -980,7 +995,12 @@
       "max": 2,
       "text": "1,5–2 h",
       "basis": "pendiente media de 5,8 m/km y dificultad"
-    }
+    },
+    "zones": [
+      "Cataluña",
+      "Lleida",
+      "Pirineos"
+    ]
   },
   {
     "id": "noguera-pallaresa-de-camping-montardit-a-la-figuereta",
@@ -1222,7 +1242,12 @@
       "max": 6,
       "text": "4–6 h",
       "basis": "pendiente media de 6,9 m/km y dificultad"
-    }
+    },
+    "zones": [
+      "Cataluña",
+      "Lleida",
+      "Pirineos"
+    ]
   },
   {
     "id": "noguera-pallaresa-congost-de-collegats-pont-arbolo-a-font-de-la-figuereta",
@@ -1463,7 +1488,12 @@
       "max": 3.5,
       "text": "2,5–3,5 h",
       "basis": "distancia y dificultad"
-    }
+    },
+    "zones": [
+      "Cataluña",
+      "Lleida",
+      "Pirineos"
+    ]
   },
   {
     "id": "noguera-pallaresa-congost-de-collegats-baena-a-font-de-la-figuereta",
@@ -1721,6 +1751,11 @@
       "max": 4,
       "text": "3–4 h",
       "basis": "distancia y dificultad"
-    }
+    },
+    "zones": [
+      "Cataluña",
+      "Lleida",
+      "Pirineos"
+    ]
   }
 ]

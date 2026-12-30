@@ -1,10 +1,10 @@
 {
- "pages": 5464,
- "missing": 3748,
+ "pages": 5488,
+ "missing": 3771,
  "list": [
   {
    "t": "Menú",
-   "pages": 4570,
+   "pages": 4594,
    "langs": [
     "en",
     "ca",
@@ -16,7 +16,7 @@
   },
   {
    "t": "Remanso",
-   "pages": 4565,
+   "pages": 4589,
    "langs": [
     "en",
     "ca",
@@ -28,7 +28,7 @@
   },
   {
    "t": "RiverMap",
-   "pages": 3037,
+   "pages": 3090,
    "langs": [
     "en",
     "ca",
@@ -76,7 +76,7 @@
   },
   {
    "t": "ODbL 1.0",
-   "pages": 1873,
+   "pages": 1926,
    "langs": [
     "en",
     "ca",
@@ -411,6 +411,18 @@
    "example": "/companeros/jules-galende/"
   },
   {
+   "t": "), Riverzone y Jonathan Riddell.",
+   "pages": 57,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/albania/"
+  },
+  {
    "t": "Carlos Izquierdo",
    "pages": 56,
    "langs": [
@@ -507,6 +519,18 @@
    "example": "/companeros/miguel-angel-hernandez/"
   },
   {
+   "t": "Corrèze",
+   "pages": 43,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/brezou/pont-de-bleygeat-d156-confluence-avec-la-vezere-rm831/"
+  },
+  {
    "t": "Vanessa Boldú",
    "pages": 42,
    "langs": [
@@ -519,6 +543,18 @@
    "example": "/companeros/vanessa-boldu/"
   },
   {
+   "t": "Haute-Savoie",
+   "pages": 39,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/francia/ardeche/"
+  },
+  {
    "t": "Chris Cuozzo",
    "pages": 37,
    "langs": [
@@ -529,6 +565,18 @@
     "pl"
    ],
    "example": "/companeros/chris-cuozzo/"
+  },
+  {
+   "t": "Pyrénées-Atlantiques",
+   "pages": 37,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/francia/dordogne/"
   },
   {
    "t": "Standardstrecke",
@@ -615,6 +663,30 @@
    "example": "/companeros/ivan-casanovas/"
   },
   {
+   "t": "Alpes-de-Haute-Provence",
+   "pages": 34,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/francia/alpes-de-haute-provence/"
+  },
+  {
+   "t": "Cantal",
+   "pages": 34,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/alagnon/ferrieres-saint-mary-molompize-rm1209/"
+  },
+  {
    "t": "Augas de Galicia",
    "pages": 34,
    "langs": [
@@ -687,6 +759,18 @@
    "example": "/companeros/oscar-perez/"
   },
   {
+   "t": "Savoie",
+   "pages": 30,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/francia/ardeche/"
+  },
+  {
    "t": "La vida es silbar",
    "pages": 30,
    "langs": [
@@ -745,6 +829,18 @@
     "pl"
    ],
    "example": "/companeros/javi-de-alicante/"
+  },
+  {
+   "t": "Guadalajara",
+   "pages": 25,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/espana/albacete/"
   },
   {
    "t": "Henri Denis",
@@ -865,6 +961,18 @@
     "pl"
    ],
    "example": "/rios/allier/p2-saint-etienne-du-vigan-joncheres/"
+  },
+  {
+   "t": "Gran Este",
+   "pages": 21,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/augronne/casino-de-plombieres-les-bains-les-pres-lamber-rm1052/"
   },
   {
    "t": "Klamm",
@@ -1021,6 +1129,18 @@
     "pl"
    ],
    "example": "/libros/"
+  },
+  {
+   "t": "Cáceres",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/espana/caceres/"
   },
   {
    "t": "Wasserfallstrecke",
@@ -1347,6 +1467,42 @@
    "example": "/paises/argentina/"
   },
   {
+   "t": "Barcelona",
+   "pages": 16,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/catalunya/barcelona/"
+  },
+  {
+   "t": "Pyrénées-Orientales",
+   "pages": 16,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/francia/ariege/"
+  },
+  {
+   "t": "Jura",
+   "pages": 16,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/ain/source-de-l-ain-sirod-rm201/"
+  },
+  {
    "t": "Waldschlucht",
    "pages": 16,
    "langs": [
@@ -1467,6 +1623,18 @@
    "example": "/libros/"
   },
   {
+   "t": "Ain",
+   "pages": 15,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/ain/pont-d-ain-anthon-rm4995/"
+  },
+  {
    "t": "RiverApp: III-IV",
    "pages": 15,
    "langs": [
@@ -1537,6 +1705,18 @@
     "pl"
    ],
    "example": "/cuencas/ebro/"
+  },
+  {
+   "t": "Queyras",
+   "pages": 14,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/francia/alpes/"
   },
   {
    "t": "Franz Bettinger",
@@ -1717,6 +1897,30 @@
     "pl"
    ],
    "example": "/paises/argentina/"
+  },
+  {
+   "t": "Toledo",
+   "pages": 12,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/espana/albacete/"
+  },
+  {
+   "t": "Loire",
+   "pages": 12,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/aix/grezolles-saint-germain-laval-baffy-rm918/"
   },
   {
    "t": "Rivermap · Lower",
@@ -1969,6 +2173,18 @@
     "pl"
    ],
    "example": "/paises/chequia/"
+  },
+  {
+   "t": "Haute-Vienne",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/francia/dordogne/"
   },
   {
    "t": "Perthshire",
@@ -3039,6 +3255,18 @@
    "example": "/libros/"
   },
   {
+   "t": "Albacete",
+   "pages": 9,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/espana/albacete/"
+  },
+  {
    "t": "Marruecos en packraft. Ríos Ahansal y Melloul",
    "pages": 9,
    "langs": [
@@ -3373,234 +3601,6 @@
     "pl"
    ],
    "example": "/companeros/cristina-truchi/"
-  },
-  {
-   "t": "Eagle",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/eagle/"
-  },
-  {
-   "t": "Grigori",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/grigori/"
-  },
-  {
-   "t": "Jolly",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/jolly/"
-  },
-  {
-   "t": "Kim Saemen",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/kim-saemen/"
-  },
-  {
-   "t": "Matau",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/matau/"
-  },
-  {
-   "t": "Naina",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/naina/"
-  },
-  {
-   "t": "Thomas",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/thomas/"
-  },
-  {
-   "t": "Xavi",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/xavi/"
-  },
-  {
-   "t": "Danubio › Sava › Drina › Piva",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/cuencas/danubio/"
-  },
-  {
-   "t": "Duero › Tâmega",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/cuencas/duero-douro/"
-  },
-  {
-   "t": "Jucar › Cabriel",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/cuencas/jucar/"
-  },
-  {
-   "t": "Ródano › Durance › Verdon",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/cuencas/rodano/"
-  },
-  {
-   "t": "Tajo › Alagón",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/cuencas/tajo/"
-  },
-  {
-   "t": "Greg Schwendinger y James «Rocky» Contos",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
-  },
-  {
-   "t": "Mayan White Water",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
-  },
-  {
-   "t": "Rowild packraft Playlist Marruecos 2024",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/ahansal/ahansal-integral/"
-  },
-  {
-   "t": "Untere",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/ammer/"
-  },
-  {
-   "t": "«Ara»",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/ara/broto-fiscal/"
-  },
-  {
-   "t": "Ausserferrera - Schmelzi",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/averser-rhein/ausserferrera-schmelzi-rm4996/"
   }
  ]
 }
