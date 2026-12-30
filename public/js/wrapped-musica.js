@@ -49,7 +49,7 @@ function block(w, lively, beat) {
   return { L, R, len };
 }
 
-/** → { l, r, rate } de `len` segundos. `slide`: lo que dura cada lámina; son 8 pulsos, así que los cambios caen en compás. */
+/** → { l, r, rate } de `len` segundos. `slide`: lo que duran 8 pulsos (una lámina, o dos con el ritmo rápido), así que los cambios caen en compás. */
 export function compose(w, kind, len, slide) {
   const b = block(w, kind === 'ritmo', slide / 8), n = Math.ceil(len * RATE), out = [new Float32Array(n), new Float32Array(n)];
   // El bloque se repite y la cola de cada vuelta suena encima de la siguiente: no se nota la unión.

@@ -226,7 +226,7 @@ export function cleanDesign(x) {
   const o = x && typeof x === 'object' ? x : {}, map = (v, ok) => Object.fromEntries(Object.entries(v && typeof v === 'object' ? v : {}).filter(([k, y]) => /^[\w-]{1,80}$/.test(k) && ok(y)));
   const num = (n, a, b) => typeof n === 'number' && n >= a && n <= b;
   return {
-    palette: typeof o.palette === 'string' ? o.palette : '', tint: o.tint === true, music: ['ritmo', 'calma', 'no'].includes(o.music) ? o.music : 'ritmo', persona: PERSONAS.some((p) => p.id === o.persona) ? o.persona : '',
+    palette: typeof o.palette === 'string' ? o.palette : '', tint: o.tint === true, music: ['ritmo', 'calma', 'no'].includes(o.music) ? o.music : 'ritmo', pace: ['tranquilo', 'normal', 'rapido'].includes(o.pace) ? o.pace : 'normal', persona: PERSONAS.some((p) => p.id === o.persona) ? o.persona : '',
     titles: map(o.titles, (t) => typeof t === 'string' && t.length <= 40), on: { ...Object.fromEntries((Array.isArray(o.hidden) ? o.hidden : []).filter((h) => SLIDES.some((s) => s.id === h)).map((h) => [h, false])), ...map(o.on, (v) => typeof v === 'boolean') },
     order: Array.isArray(o.order) ? [...new Set(o.order)].filter((h) => SLIDES.some((s) => s.id === h)) : [],
     goal: o.goal && GOALS[o.goal.kind] && ['string', 'number'].includes(typeof o.goal.value) ? { kind: o.goal.kind, value: String(o.goal.value).slice(0, 40) } : null,
