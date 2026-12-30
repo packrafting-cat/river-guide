@@ -3,7 +3,7 @@
   "river": "Zbirožský potok",
   "section": "Skryjská jezírka",
   "country": "Chequia",
-  "region": null,
+  "region": "Pilsen",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5056",
     "rivermapGauge": "https://graph.rivermap.org/calibration/81761bf1-f3a6-32e6-884a-082ab176d451.Q"
   },
+  "zones": [
+    "Pilsen",
+    "Bohemia Central"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

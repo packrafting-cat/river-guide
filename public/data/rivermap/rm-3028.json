@@ -3,7 +3,7 @@
   "river": "Taro",
   "section": "Alto (Pontestrambo - Piane di Carniglia)",
   "country": "Italia",
-  "region": null,
+  "region": "Emilia-Romaña",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3028",
     "rivermapGauge": "https://graph.rivermap.org/calibration/6cd725db-529d-4de5-8631-9977318723a3.H"
   },
+  "zones": [
+    "Emilia-Romaña",
+    "Parma",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

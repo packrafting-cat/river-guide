@@ -3,7 +3,7 @@
   "river": "Chiese",
   "section": "Vestone - Sabbio Chiese",
   "country": "Italia",
-  "region": null,
+  "region": "Lombardía",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3119",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8ec1e8c5-2922-4a7a-968c-579893429eb2.H"
   },
+  "zones": [
+    "Lombardía",
+    "Brescia",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

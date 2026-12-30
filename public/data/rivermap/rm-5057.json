@@ -3,7 +3,7 @@
   "river": "Úpa",
   "section": "Pec pod Sněžkou - Horní Maršov",
   "country": "Chequia",
-  "region": null,
+  "region": "Hradec Králové",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5057",
     "rivermapGauge": "https://graph.rivermap.org/calibration/dc900533-76d7-43eb-ac75-513b031801d6.Q"
   },
+  "zones": [
+    "Hradec Králové"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

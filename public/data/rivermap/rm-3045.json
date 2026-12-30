@@ -3,7 +3,7 @@
   "river": "Nervia",
   "section": "Pigna - Isolabona",
   "country": "Italia",
-  "region": null,
+  "region": "Liguria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3045",
     "rivermapGauge": "https://graph.rivermap.org/calibration/ee9e3534-d735-4c61-93de-0a8d825d92c7.H"
   },
+  "zones": [
+    "Liguria",
+    "Imperia",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

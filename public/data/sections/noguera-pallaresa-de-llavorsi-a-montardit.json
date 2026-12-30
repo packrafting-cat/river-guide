@@ -73,6 +73,11 @@
   "companions": [
     "fredy"
   ],
+  "zones": [
+    "Cataluña",
+    "Lleida",
+    "Pirineos"
+  ],
   "countries": [
     "España",
     "Catalunya"

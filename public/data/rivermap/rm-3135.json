@@ -3,7 +3,7 @@
   "river": "Turrite Cava",
   "section": "Fabbriche di Vallico - Bacino Enel",
   "country": "Italia",
-  "region": null,
+  "region": "Toscana",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3135",
     "rivermapGauge": "https://graph.rivermap.org/calibration/b42ab154-8e1b-4ef3-bac2-20c7fcf95dd6.H"
   },
+  "zones": [
+    "Toscana",
+    "Lucca",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

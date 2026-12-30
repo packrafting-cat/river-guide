@@ -151,6 +151,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Castilla-La Mancha",
+    "Guadalajara"
+  ],
   "countries": null,
   "track": {
     "km": 4.26,

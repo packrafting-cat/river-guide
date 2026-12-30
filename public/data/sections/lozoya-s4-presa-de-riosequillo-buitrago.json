@@ -86,6 +86,9 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Madrid"
+  ],
   "countries": null,
   "track": {
     "km": 2.17,

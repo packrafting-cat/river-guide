@@ -3,7 +3,7 @@
   "river": "Trögerner Bach",
   "section": "Trögerner Klamm",
   "country": "Austria",
-  "region": null,
+  "region": "Carintia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1089",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8868c580-03a1-5c0c-931d-e152fe941900"
   },
+  "zones": [
+    "Carintia",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -112,6 +112,10 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Castilla y León",
+    "Salamanca"
+  ],
   "countries": null,
   "track": {
     "km": 10.61,

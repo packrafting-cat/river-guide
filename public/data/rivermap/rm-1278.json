@@ -3,7 +3,7 @@
   "river": "Kamienna",
   "section": "Szklarka stream - Piechowice",
   "country": "Polonia",
-  "region": null,
+  "region": "Baja Silesia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1278",
     "rivermapGauge": "https://graph.rivermap.org/calibration/06bbe8d3-361b-5056-b30a-c09bf399af17.H"
   },
+  "zones": [
+    "Baja Silesia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

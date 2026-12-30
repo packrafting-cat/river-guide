@@ -3,7 +3,7 @@
   "river": "South Stann Creek",
   "section": "Cockscomb Basin – Southern Highway",
   "country": "Belice",
-  "region": null,
+  "region": "Stann Creek",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -57,6 +57,9 @@
   "links": {
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/belize/southstann.html"
   },
+  "zones": [
+    "Stann Creek"
+  ],
   "countries": null,
   "track": {
     "km": 13.07,

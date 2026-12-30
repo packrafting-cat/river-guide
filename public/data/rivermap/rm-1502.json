@@ -3,7 +3,7 @@
   "river": "Bregenzerach",
   "section": "Au - Bezau",
   "country": "Austria",
-  "region": null,
+  "region": "Vorarlberg",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1502",
     "rivermapGauge": "https://graph.rivermap.org/calibration/fea1a89f-d99d-5d2f-bd7c-b2dc11d82570.Q"
   },
+  "zones": [
+    "Vorarlberg",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

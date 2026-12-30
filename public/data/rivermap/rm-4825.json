@@ -3,7 +3,7 @@
   "river": "Ericht",
   "section": "Blairgowrie",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4825",
     "rivermapGauge": "https://graph.rivermap.org/calibration/254d4d1e-8593-5e71-923d-2ce85378da66.H"
   },
+  "zones": [
+    "Escocia",
+    "Perth y Kinross",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

@@ -3,7 +3,7 @@
   "river": "Risse",
   "section": "Pont du Risse - Pont du Giffre",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -71,6 +71,11 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=457"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Haute-Savoie",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

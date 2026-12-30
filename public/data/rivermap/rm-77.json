@@ -3,7 +3,7 @@
   "river": "Mattervisp",
   "section": "Kalpetran - KW Ackersand",
   "country": "Suiza",
-  "region": null,
+  "region": "Valais",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=77"
   },
+  "zones": [
+    "Valais",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

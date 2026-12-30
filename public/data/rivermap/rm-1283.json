@@ -3,7 +3,7 @@
   "river": "Rhein",
   "section": "Landquart - Balzers",
   "country": "Suiza",
-  "region": null,
+  "region": "Grisones",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1283",
     "rivermapGauge": "https://graph.rivermap.org/calibration/588553ee-4c3e-3108-9448-d497be0e5213.Q"
   },
+  "zones": [
+    "Grisones",
+    "Alpes",
+    "San Galo"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

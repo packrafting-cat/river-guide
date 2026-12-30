@@ -3,7 +3,7 @@
   "river": "Taravo",
   "section": "Pont de Traghjettu Ghjuvanni - sous le Pont d'Abra (T40/N196)",
   "country": "Francia",
-  "region": null,
+  "region": "Córcega",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=596",
     "rivermapGauge": "https://graph.rivermap.org/calibration/5eb70f6d-d61a-3881-923d-c37150b54758.H"
   },
+  "zones": [
+    "Córcega",
+    "Corse-du-Sud"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

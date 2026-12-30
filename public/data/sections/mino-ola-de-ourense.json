@@ -101,6 +101,10 @@
   "links": {
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/ecf9afa0-8fa4-11ed-a69f-dfc27cc343e8"
   },
+  "zones": [
+    "Galicia",
+    "Ourense"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/mino/ola-de-ourense/",

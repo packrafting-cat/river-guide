@@ -3,7 +3,7 @@
   "river": "Pennavaira",
   "section": "Nasino - Teccio",
   "country": "Italia",
-  "region": null,
+  "region": "Liguria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3048",
     "rivermapGauge": "https://graph.rivermap.org/calibration/2d61fd7b-2e99-4647-b771-45932153216c.H"
   },
+  "zones": [
+    "Liguria",
+    "Savona"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

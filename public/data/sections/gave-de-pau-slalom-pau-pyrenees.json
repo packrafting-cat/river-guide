@@ -70,6 +70,10 @@
   "links": {
     "eauxVives": "https://www.eauxvives.org/fr/slalom/voir/pau-porte-des-gaves"
   },
+  "zones": [
+    "Nueva Aquitania",
+    "Pyrénées-Atlantiques"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/gave-de-pau/slalom-pau-pyrenees/",

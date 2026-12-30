@@ -3,7 +3,7 @@
   "river": "Wetlina",
   "section": "Sine Wiry",
   "country": "Polonia",
-  "region": null,
+  "region": "Subcarpacia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5186",
     "rivermapGauge": "https://graph.rivermap.org/calibration/5faa51a5-a937-369e-95ea-af792b7021da.H"
   },
+  "zones": [
+    "Subcarpacia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

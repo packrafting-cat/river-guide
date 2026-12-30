@@ -79,6 +79,13 @@
     "bhWhiteWater": "https://white-water.ba/rivers/praca",
     "bhWhiteWaterGpx": "https://white-water.ba/static/media/praca.c5ca63cd79e964e91b2f.gpx"
   },
+  "zones": [
+    "Bosnia Oriental",
+    "Federación de Bosnia y Herzegovina",
+    "Podrinje bosnio",
+    "República Srpska",
+    "Sarajevo-Romanija"
+  ],
   "countries": null,
   "track": {
     "km": 10.74,

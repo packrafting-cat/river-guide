@@ -3,7 +3,7 @@
   "river": "Bioštica",
   "section": "Žunovi – Olovo",
   "country": "Bosnia y Herzegovina",
-  "region": null,
+  "region": "República Srpska",
   "area": null,
   "basin": "Bosna",
   "basinChain": "Danubio › Sava › Bosna › Krivaja › Bioštica",
@@ -105,6 +105,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5169",
     "bhWhiteWater": "https://white-water.ba/rivers/biostica"
   },
+  "zones": [
+    "República Srpska",
+    "Sarajevo-Romanija",
+    "Federación de Bosnia y Herzegovina",
+    "Zenica-Doboj"
+  ],
   "countries": null,
   "track": {
     "km": 13,

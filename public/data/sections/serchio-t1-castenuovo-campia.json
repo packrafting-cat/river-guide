@@ -3,7 +3,7 @@
   "river": "Serchio",
   "section": "T1 Castenuovo -Campia",
   "country": "Italia",
-  "region": "Apenins Toscano-Emilians",
+  "region": "Apeninos",
   "area": "Castenuovo",
   "basin": "Serchio",
   "basinChain": null,
@@ -132,6 +132,11 @@
     "riverApp": "https://www.riverapp.net/en/river/5ab109405782af191847d4d6",
     "trailCode": "https://thetrailcode.com/rios/serchio/castelnuovo-a-campia"
   },
+  "zones": [
+    "Apeninos",
+    "Toscana",
+    "Lucca"
+  ],
   "countries": null,
   "track": {
     "km": 6.95,

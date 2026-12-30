@@ -3,7 +3,7 @@
   "river": "Drôme",
   "section": "De Die a Salhans. T2 Drôme Die - Pontaix - Saillans II (III)",
   "country": "Francia",
-  "region": "Alpes Franceses",
+  "region": "Alpes",
   "area": "Drôme",
   "basin": "Ródano",
   "basinChain": "Ródano › Drôme",
@@ -189,6 +189,11 @@
   },
   "companions": [
     "cesar-pasadas"
+  ],
+  "zones": [
+    "Alpes",
+    "Auvernia-Ródano-Alpes",
+    "Drôme"
   ],
   "countries": null,
   "track": {

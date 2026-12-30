@@ -3,7 +3,7 @@
   "river": "Eygues",
   "section": "Rémuzat - Saint May",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1112",
     "rivermapGauge": "https://graph.rivermap.org/calibration/bbc4f545-adc3-42b5-b647-49fcd7420c8c.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Drôme",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

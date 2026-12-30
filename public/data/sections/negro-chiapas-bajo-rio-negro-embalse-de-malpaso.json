@@ -57,6 +57,9 @@
   "links": {
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/negroax-lower.html"
   },
+  "zones": [
+    "Chiapas"
+  ],
   "countries": null,
   "track": {
     "km": 23.34,

@@ -3,7 +3,7 @@
   "river": "Gérine",
   "section": "Marly",
   "country": "Suiza",
-  "region": null,
+  "region": "Friburgo",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,9 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=4925"
   },
+  "zones": [
+    "Friburgo"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

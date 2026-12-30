@@ -3,7 +3,7 @@
   "river": "Łomnicą",
   "section": "Karpacz",
   "country": "Polonia",
-  "region": null,
+  "region": "Baja Silesia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5059",
     "rivermapGauge": "https://graph.rivermap.org/calibration/bd6ae11a-2a5d-4fb5-b99b-8b88210441e9.Q"
   },
+  "zones": [
+    "Baja Silesia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

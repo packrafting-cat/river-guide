@@ -3,7 +3,7 @@
   "river": "Biaysse",
   "section": "Freissiniére - Camping de l'iscle",
   "country": "Francia",
-  "region": null,
+  "region": "Provenza-Alpes-Costa Azul",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,12 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=788"
   },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes",
+    "Ecrins"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

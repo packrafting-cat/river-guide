@@ -3,7 +3,7 @@
   "river": "Evan Water",
   "section": "Tramo sin nombre",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4890",
     "rivermapGauge": "https://graph.rivermap.org/calibration/95695a5a-b388-3a06-81ec-9809478364bb.H"
   },
+  "zones": [
+    "Escocia",
+    "Dumfries y Galloway"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

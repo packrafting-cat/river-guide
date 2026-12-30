@@ -3,7 +3,7 @@
   "river": "Rhône / Rotten",
   "section": "Evionnaz - Saint Maurice",
   "country": "Suiza",
-  "region": null,
+  "region": "Valais",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=990",
     "rivermapGauge": "https://graph.rivermap.org/calibration/5498494f-8ce0-5cdd-9ebc-d6f48eb40d70.Q"
   },
+  "zones": [
+    "Valais",
+    "Vaud",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

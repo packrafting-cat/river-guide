@@ -3,7 +3,7 @@
   "river": "Sarca",
   "section": "Alto (Strembo - Tione)",
   "country": "Italia",
-  "region": null,
+  "region": "Trentino-Alto Adigio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1194",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f09aed43-16d4-4f9d-a550-04486db0c8ce.H"
   },
+  "zones": [
+    "Trentino-Alto Adigio",
+    "Trento",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

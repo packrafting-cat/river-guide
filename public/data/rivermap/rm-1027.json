@@ -3,7 +3,7 @@
   "river": "Schwarze Sulm",
   "section": "Grabenjosl",
   "country": "Austria",
-  "region": null,
+  "region": "Estiria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1027",
     "rivermapGauge": "https://graph.rivermap.org/calibration/b4cf9671-5c8c-5735-b9d9-ecb2c3f8e3d4.Q"
   },
+  "zones": [
+    "Estiria",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Kalserbach",
   "section": "Durchbruch",
   "country": "Austria",
-  "region": null,
+  "region": "Tirol",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=677",
     "rivermapGauge": "https://graph.rivermap.org/calibration/94871385-2c99-5fef-b7f7-ba2b34eb56d6.H"
   },
+  "zones": [
+    "Tirol",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

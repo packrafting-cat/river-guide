@@ -3,7 +3,7 @@
   "river": "Steyr",
   "section": "Kraftwerk Agonitz - Haunoldmühle",
   "country": "Austria",
-  "region": null,
+  "region": "Alta Austria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=930",
     "rivermapGauge": "https://graph.rivermap.org/calibration/5181d873-3b0b-56d4-940d-556a3b4ab1ad.H"
   },
+  "zones": [
+    "Alta Austria",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

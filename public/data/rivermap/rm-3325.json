@@ -3,7 +3,7 @@
   "river": "Stura di Valgrande",
   "section": "Cantoira - Confluenza",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3325",
     "rivermapGauge": "https://graph.rivermap.org/calibration/b8a5144e-a088-48ac-91dd-bea3daa483e0.H"
   },
+  "zones": [
+    "Piamonte",
+    "Turín",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

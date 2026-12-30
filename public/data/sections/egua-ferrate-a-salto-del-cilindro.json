@@ -3,7 +3,7 @@
   "river": "Egua",
   "section": "Ferrate a salto del Cilindro",
   "country": "Italia",
-  "region": "Alpes Italianos",
+  "region": "Alpes",
   "area": "Valsesia",
   "basin": "Po",
   "basinChain": "Po › Sesia › Sermenza › Egua",
@@ -454,6 +454,11 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Alpes",
+    "Piamonte",
+    "Vercelli"
   ],
   "countries": null,
   "track": {

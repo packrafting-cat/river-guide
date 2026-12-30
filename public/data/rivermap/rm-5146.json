@@ -3,7 +3,7 @@
   "river": "Basento",
   "section": "Campomaggiore - Tricarico",
   "country": "Italia",
-  "region": null,
+  "region": "Basilicata",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5146",
     "rivermapGauge": "https://graph.rivermap.org/calibration/b171deac-1781-4061-bf58-4e98ae6195e7"
   },
+  "zones": [
+    "Basilicata",
+    "Potenza",
+    "Matera"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

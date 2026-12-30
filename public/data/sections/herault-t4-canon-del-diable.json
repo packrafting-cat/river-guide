@@ -3,7 +3,7 @@
   "river": "Hérault",
   "section": "T4 Cañón del Diable",
   "country": "Francia",
-  "region": "Departamento Herault",
+  "region": "Hérault",
   "area": "Saint-Guilhem-le-Désert",
   "basin": "Hérault",
   "basinChain": null,
@@ -367,6 +367,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Occitania",
+    "Hérault"
   ],
   "countries": null,
   "track": {

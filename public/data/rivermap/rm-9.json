@@ -3,7 +3,7 @@
   "river": "Murg",
   "section": "Münchwilen - Aumühle",
   "country": "Suiza",
-  "region": null,
+  "region": "Turgovia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=9",
     "rivermapGauge": "https://graph.rivermap.org/calibration/9cccd52a-52c8-5e60-a0eb-7c370484a0b6.Q"
   },
+  "zones": [
+    "Turgovia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

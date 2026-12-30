@@ -3,7 +3,7 @@
   "river": "Durance",
   "section": "T3 Briançon - Prelles (Pont du Villaret)",
   "country": "Francia",
-  "region": "Ecrins. Alps Franceses",
+  "region": "Ecrins",
   "area": "Prelles",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance",
@@ -175,6 +175,12 @@
     "luis-mora",
     "javi",
     "abel"
+  ],
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes"
   ],
   "countries": null,
   "track": {

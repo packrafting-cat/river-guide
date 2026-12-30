@@ -3,7 +3,7 @@
   "river": "South Esk",
   "section": "Angus",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4866",
     "rivermapGauge": "https://graph.rivermap.org/calibration/0b4a34d2-8f32-51c6-a2e5-9c01800c7006.H"
   },
+  "zones": [
+    "Escocia",
+    "Angus",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

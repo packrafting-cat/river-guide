@@ -3,7 +3,7 @@
   "river": "Garry",
   "section": "Great Glen",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4837",
     "rivermapGauge": "https://graph.rivermap.org/calibration/2577f3bd-ba83-5eef-9232-0f7d4abbd4ab.H"
   },
+  "zones": [
+    "Escocia",
+    "Highland",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

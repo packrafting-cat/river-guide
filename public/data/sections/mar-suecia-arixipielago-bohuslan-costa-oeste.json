@@ -3,7 +3,7 @@
   "river": "Mar",
   "section": "Suecia Arixipielago Bohuslan costa oeste",
   "country": "Suecia",
-  "region": "Kosterhavet NAtional Park",
+  "region": "Kosterhavet",
   "area": "Bohusland Kosterhavet National Park",
   "basin": "Mar",
   "basinChain": null,
@@ -114,6 +114,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Kosterhavet",
+    "Västra Götaland"
   ],
   "countries": null,
   "track": {

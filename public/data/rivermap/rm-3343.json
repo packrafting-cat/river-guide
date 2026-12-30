@@ -3,7 +3,7 @@
   "river": "Stabina",
   "section": "Valtorta - Sbarramente di Cassiglio",
   "country": "Italia",
-  "region": null,
+  "region": "Lombardía",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3343",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e7fcc394-94a2-4c98-b936-c5aa9d13289e.H"
   },
+  "zones": [
+    "Lombardía",
+    "Bérgamo",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

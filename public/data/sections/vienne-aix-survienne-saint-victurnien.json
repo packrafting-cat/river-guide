@@ -138,6 +138,10 @@
       "src": "auto"
     }
   ],
+  "zones": [
+    "Nueva Aquitania",
+    "Haute-Vienne"
+  ],
   "countries": null,
   "track": {
     "km": 18.01,

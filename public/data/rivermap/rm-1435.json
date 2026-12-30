@@ -3,7 +3,7 @@
   "river": "Tarnon",
   "section": "Rousses - Pont de Racoules",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1435",
     "rivermapGauge": "https://graph.rivermap.org/calibration/1df32cd2-bff2-4d86-b349-e444b6419912.H"
   },
+  "zones": [
+    "Occitania",
+    "Lozère",
+    "Cevennes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -1,0 +1,91 @@
+{
+  "id": "ancares-vilarbon-moreda",
+  "river": "Ancares",
+  "section": "Vilarbón-Moreda",
+  "country": "España",
+  "region": "Castilla y León",
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": null,
+  "end": null,
+  "km": 9.6,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 13, p. 79",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
+    }
+  ],
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "grades": [
+    {
+      "src": "Al sur del Pirineo",
+      "g": "IV",
+      "max": 4
+    },
+    {
+      "src": "whitewater.guide",
+      "g": "IV-V (X)",
+      "max": 5
+    }
+  ],
+  "category": null,
+  "dataSource": "al-sur-del-pirineo",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de un libro de 2013: antes de ir, comprueba si está permitido navegar y cómo está el río.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 884
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "zones": [
+    "Castilla y León"
+  ],
+  "countries": null,
+  "track": null,
+  "page": "/rios/ancares/vilarbon-moreda/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 2.5,
+    "max": 3,
+    "text": "2,5–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

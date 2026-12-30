@@ -3,7 +3,7 @@
   "river": "Liamone",
   "section": "Moyen (Pont de Belfiori - Pont de Truja)",
   "country": "Francia",
-  "region": null,
+  "region": "Córcega",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=600",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a884494a-9014-341b-9487-5527b71781aa.H"
   },
+  "zones": [
+    "Córcega",
+    "Corse-du-Sud"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

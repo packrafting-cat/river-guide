@@ -158,6 +158,11 @@
   ],
   "companionsOthers": 1,
   "repeats": 3,
+  "zones": [
+    "Aragón",
+    "Huesca",
+    "Pirineos"
+  ],
   "countries": null,
   "track": {
     "km": 6.46,

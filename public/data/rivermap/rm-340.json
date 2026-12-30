@@ -3,7 +3,7 @@
   "river": "Gresse",
   "section": "Pont D8 avant St.Guillaume - Pont Miribel",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -71,6 +71,11 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=340"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Isère",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

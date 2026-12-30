@@ -1,0 +1,91 @@
+{
+  "id": "francia-el-ponton-casas-del-conde",
+  "river": "Francia",
+  "section": "El Pontón-Casas del Conde",
+  "country": "España",
+  "region": "Castilla y León",
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": null,
+  "end": null,
+  "km": 7.2,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 149, p. 279",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
+    }
+  ],
+  "grade": "IV (5)",
+  "gmin": 4,
+  "gmax": 4,
+  "grades": [
+    {
+      "src": "Al sur del Pirineo",
+      "g": "IV+ (5)",
+      "max": 4
+    },
+    {
+      "src": "whitewater.guide",
+      "g": "IV-V",
+      "max": 5
+    }
+  ],
+  "category": null,
+  "dataSource": "al-sur-del-pirineo",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de un libro de 2013: antes de ir, comprueba si está permitido navegar y cómo está el río.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 967
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "zones": [
+    "Castilla y León"
+  ],
+  "countries": null,
+  "track": null,
+  "page": "/rios/francia/el-ponton-casas-del-conde/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1.5,
+    "max": 2.5,
+    "text": "1,5–2,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

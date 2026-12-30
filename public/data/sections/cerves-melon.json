@@ -89,6 +89,10 @@
   "links": {
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/a1055488-8f8a-11ed-a273-b34b9fe91e2b"
   },
+  "zones": [
+    "Galicia",
+    "Ourense"
+  ],
   "countries": null,
   "track": {
     "km": 0.59,

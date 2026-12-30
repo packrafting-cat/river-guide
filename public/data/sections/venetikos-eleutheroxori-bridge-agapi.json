@@ -3,7 +3,7 @@
   "river": "Venetikos",
   "section": "Eleutheroxori bridge - Agapi",
   "country": "Grecia",
-  "region": "Epirus",
+  "region": "Epiro",
   "area": null,
   "basin": "Aliákmonas",
   "basinChain": "Aliákmonas › Venetikos",
@@ -119,6 +119,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Epiro",
+    "Macedonia Occidental"
   ],
   "countries": null,
   "track": {

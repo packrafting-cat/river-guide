@@ -3,7 +3,7 @@
   "river": "Thur",
   "section": "Oberste (Starkenbach - Stein)",
   "country": "Suiza",
-  "region": null,
+  "region": "San Galo",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=566",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e49541af-e278-57fd-8a32-a537bee27050.Q"
   },
+  "zones": [
+    "San Galo",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

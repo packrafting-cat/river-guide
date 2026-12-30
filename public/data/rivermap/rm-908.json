@@ -3,7 +3,7 @@
   "river": "Lammer",
   "section": "Obere (Annaberg - Lammeröfen)",
   "country": "Austria",
-  "region": null,
+  "region": "Salzburgo",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=908",
     "rivermapGauge": "https://graph.rivermap.org/calibration/6ba89833-6908-45ec-8353-974c1e646eb1.Q"
   },
+  "zones": [
+    "Salzburgo",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

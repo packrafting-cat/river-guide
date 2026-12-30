@@ -231,6 +231,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Galicia",
+    "Ourense"
+  ],
   "countries": null,
   "track": {
     "km": 4.89,

@@ -3,7 +3,7 @@
   "river": "Tanagro",
   "section": "Ponte per Sicignano - Stazione di Contursi",
   "country": "Italia",
-  "region": null,
+  "region": "Campania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3179",
     "rivermapGauge": "https://graph.rivermap.org/calibration/0c70820a-8981-43be-a944-e6000b7bfbbe.H"
   },
+  "zones": [
+    "Campania",
+    "Salerno",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

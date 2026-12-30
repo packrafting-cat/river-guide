@@ -3,7 +3,7 @@
   "river": "Kamienica Gorczanska",
   "section": "Standard",
   "country": "Polonia",
-  "region": null,
+  "region": "Pequeña Polonia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1271",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8ce6dad2-5c02-5168-a885-df29bc1182c9"
   },
+  "zones": [
+    "Pequeña Polonia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

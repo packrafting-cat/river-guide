@@ -3,7 +3,7 @@
   "river": "Talvera/Talfer",
   "section": "Rotonda per Vanga - Galleria 17",
   "country": "Italia",
-  "region": null,
+  "region": "Trentino-Alto Adigio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1479",
     "rivermapGauge": "https://graph.rivermap.org/calibration/44350ae3-d0c4-4414-bb7c-fbf45d3a7f7e.Q"
   },
+  "zones": [
+    "Trentino-Alto Adigio",
+    "Bolzano",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Lot",
   "section": "T1 de St Laurent a St Genies",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": "Garona",
   "basinChain": "Garona › Lot",
@@ -117,6 +117,10 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Lot-2",
     "riverApp": "https://www.riverapp.net/en/river/52a0c9ece4b03f58295e716c"
   },
+  "zones": [
+    "Occitania",
+    "Aveyron"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/lot/t1-de-st-laurent-a-st-genies/",

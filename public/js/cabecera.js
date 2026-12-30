@@ -47,6 +47,7 @@ function signDialog() {
     <h2 id="acct-t">Entrar en la guía</h2>
     <p class="pd-text">Con la huella, la cara o el PIN de tu dispositivo. Sin contraseña.</p>
     <div data-ways><button type="button" class="btn primary" data-login>Ya tengo cuenta: entrar</button>
+    <details class="acct-qr"><summary>¿Entras desde otro dispositivo?</summary><p>¿Te sale un código QR? Este dispositivo aún no conoce tu cuenta. Escanéalo con la cámara del móvil en el que la creaste y confirma allí: se abrirá aquí. Los dos necesitan el Bluetooth encendido.</p><p>También puedes abrir «Mi guía» en ese móvil, ir a «Dispositivos y recuperación» y crear un enlace para este dispositivo.</p></details>
     <form class="acct-new" data-new novalidate><h3>¿Es tu primera vez?</h3>${emailField}<button class="btn">Crear mi cuenta</button>${emailNote()}</form></div>
     <p class="pd-msg" role="status"></p>
     <p class="acct-more"><a href="/mi/">Abrir Mi guía sin cuenta</a><a href="/mi/#cuenta" data-lost>He perdido mi dispositivo</a><a href="/?bienvenida=1" data-how>Guía de inicio</a><a href="/?tour=1" data-tour>Visita virtual</a></p>`;
@@ -56,7 +57,7 @@ function signDialog() {
   const act = (fn) => async (e) => {
     e.preventDefault(); msg.textContent = '';
     buttons.forEach((b) => { b.disabled = true; });
-    try { await fn(await key); } catch (x) { msg.textContent = x.code === 'unknown' ? 'Esta passkey no es de ninguna cuenta de la guía.' : x.message; }
+    try { await fn(await key); } catch (x) { msg.textContent = x.code === 'unknown' ? 'Esta passkey no es de ninguna cuenta de la guía.' : x.message; if (x.code === 'NotAllowedError' && e.type === 'click') $('.acct-qr').open = true; }
     buttons.forEach((b) => { b.disabled = false; });
   };
   $('[data-login]').onclick = act(async (k) => {

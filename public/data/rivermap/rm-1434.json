@@ -3,7 +3,7 @@
   "river": "Loire",
   "section": "Pont en amont de Salettes - Goudet",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1434",
     "rivermapGauge": "https://graph.rivermap.org/calibration/9661d71f-b98c-4c81-b5b8-9f142d3d654d.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Haute-Loire"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

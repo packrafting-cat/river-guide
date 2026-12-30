@@ -3,7 +3,7 @@
   "river": "Bourne",
   "section": "Le Mas - Saint Nazaire en Royans",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -71,6 +71,12 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=1353"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Isère",
+    "Drôme",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Milaonas",
   "section": "Below the monastery of Kernitsis - Kamenitsa village",
   "country": "Grecia",
-  "region": null,
+  "region": "Peloponeso",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,9 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=633"
   },
+  "zones": [
+    "Peloponeso"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

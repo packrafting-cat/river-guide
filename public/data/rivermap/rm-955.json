@@ -3,7 +3,7 @@
   "river": "Obertalbach",
   "section": "Obertalbachklamm",
   "country": "Austria",
-  "region": null,
+  "region": "Estiria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=955",
     "rivermapGauge": "https://graph.rivermap.org/calibration/432ad283-c148-590b-9a9e-4e600f74080e.H"
   },
+  "zones": [
+    "Estiria",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

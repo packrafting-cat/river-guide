@@ -167,6 +167,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Federación de Bosnia y Herzegovina",
+    "Herzegovina-Neretva"
+  ],
   "countries": null,
   "track": {
     "km": 5.83,

@@ -3,7 +3,7 @@
   "river": "Enza",
   "section": "Alto (Selvanizza - La Mora)",
   "country": "Italia",
-  "region": null,
+  "region": "Emilia-Romaña",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3011",
     "rivermapGauge": "https://graph.rivermap.org/calibration/ceabeb37-bbae-4d9c-9c56-47be3af9b57c.H"
   },
+  "zones": [
+    "Emilia-Romaña",
+    "Parma",
+    "Reggio Emilia",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

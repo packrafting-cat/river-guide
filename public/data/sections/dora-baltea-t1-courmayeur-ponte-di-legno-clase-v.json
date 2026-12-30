@@ -3,7 +3,7 @@
   "river": "Dora Baltea",
   "section": "T1 Courmayeur - Ponte di legno Clase V",
   "country": "Italia",
-  "region": "Alpes Italianos",
+  "region": "Alpes",
   "area": "Montblanc",
   "basin": "Po",
   "basinChain": "Po › Dora Baltea",
@@ -211,6 +211,10 @@
     "chris-cuozzo",
     "javi-de-alicante",
     "alvaro"
+  ],
+  "zones": [
+    "Alpes",
+    "Valle de Aosta"
   ],
   "countries": null,
   "track": {

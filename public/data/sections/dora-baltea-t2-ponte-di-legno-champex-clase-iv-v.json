@@ -3,7 +3,7 @@
   "river": "Dora Baltea",
   "section": "T2 Ponte di legno - Champex. Clase IV-V",
   "country": "Italia",
-  "region": "Alpes Italianos",
+  "region": "Alpes",
   "area": "Montblanc",
   "basin": "Po",
   "basinChain": "Po › Dora Baltea",
@@ -210,6 +210,10 @@
     "chris-cuozzo",
     "javi-de-alicante",
     "alvaro"
+  ],
+  "zones": [
+    "Alpes",
+    "Valle de Aosta"
   ],
   "countries": null,
   "track": {

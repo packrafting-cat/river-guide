@@ -3,7 +3,7 @@
   "river": "Thur",
   "section": "Oberste (Stein - Neu St.Johann)",
   "country": "Suiza",
-  "region": null,
+  "region": "San Galo",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1",
     "rivermapGauge": "https://graph.rivermap.org/calibration/6a95d1d9-eb3f-5503-a607-3c1b27c54c45.Q"
   },
+  "zones": [
+    "San Galo",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

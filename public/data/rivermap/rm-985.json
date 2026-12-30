@@ -3,7 +3,7 @@
   "river": "Semouse",
   "section": "Les Forges Neuves et Semouse - Pont de La Chaudeau",
   "country": "Francia",
-  "region": null,
+  "region": "Gran Este",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=985",
     "rivermapGauge": "https://graph.rivermap.org/calibration/96cee258-54a7-32fe-aded-bb3a1857f34c.Q"
   },
+  "zones": [
+    "Gran Este",
+    "Vosges",
+    "Borgoña-Franco Condado",
+    "Haute-Saône"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Schwarze Pockau",
   "section": "Kühnhaide - Pobershau",
   "country": "Alemania",
-  "region": null,
+  "region": "Sajonia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1262",
     "rivermapGauge": "https://graph.rivermap.org/calibration/fbb98506-d453-34cd-87e7-35bff3c364fb.Q"
   },
+  "zones": [
+    "Sajonia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

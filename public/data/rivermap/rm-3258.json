@@ -3,7 +3,7 @@
   "river": "Grand'Eyvia",
   "section": "Cascata - Ponte",
   "country": "Italia",
-  "region": null,
+  "region": "Valle de Aosta",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3258",
     "rivermapGauge": "https://graph.rivermap.org/calibration/7660d1bd-47f8-4de8-af66-df3c0ed2f058"
   },
+  "zones": [
+    "Valle de Aosta",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

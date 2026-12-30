@@ -53,6 +53,12 @@
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-turia"
   },
+  "zones": [
+    "Comunitat Valenciana",
+    "Valencia",
+    "Castilla-La Mancha",
+    "Cuenca"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/turia/tx-de-las-rinconadas-al-embalse-de-benageber/",

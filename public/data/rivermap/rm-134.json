@@ -3,7 +3,7 @@
   "river": "Rümlig",
   "section": "Schwarzenberg - Schachen",
   "country": "Suiza",
-  "region": null,
+  "region": "Lucerna",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=134"
   },
+  "zones": [
+    "Lucerna",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

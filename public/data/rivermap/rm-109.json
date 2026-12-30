@@ -3,7 +3,7 @@
   "river": "Aare",
   "section": "Aareschlucht",
   "country": "Suiza",
-  "region": null,
+  "region": "Berna",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=109",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a5b0f960-93c1-5874-83f3-25d583f7c6d1.Q"
   },
+  "zones": [
+    "Berna",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

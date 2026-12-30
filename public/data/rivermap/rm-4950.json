@@ -3,7 +3,7 @@
   "river": "Water of Leith",
   "section": "Upper",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4950",
     "rivermapGauge": "https://graph.rivermap.org/calibration/07abba9b-fedc-4072-a214-023f8c9907e8.H"
   },
+  "zones": [
+    "Escocia",
+    "Edimburgo"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

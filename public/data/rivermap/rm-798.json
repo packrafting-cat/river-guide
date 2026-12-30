@@ -3,7 +3,7 @@
   "river": "Solenzara",
   "section": "Parking de la D268 - Solenzara",
   "country": "Francia",
-  "region": null,
+  "region": "Córcega",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=798",
     "rivermapGauge": "https://graph.rivermap.org/calibration/ad6d8a10-33ab-301e-8df4-dac679d9de65.H"
   },
+  "zones": [
+    "Córcega",
+    "Haute-Corse",
+    "Corse-du-Sud"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

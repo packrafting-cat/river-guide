@@ -3,7 +3,7 @@
   "river": "Tarentaine",
   "section": "Barrage de la Tarentaine - Pont du Diable",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=899",
     "rivermapGauge": "https://graph.rivermap.org/calibration/5fb9fb28-0684-3036-bb81-90b7076024b9.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Puy-de-Dôme",
+    "Cantal"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

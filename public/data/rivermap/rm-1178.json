@@ -3,7 +3,7 @@
   "river": "Riva/Reinbach",
   "section": "Alto/Oberlauf",
   "country": "Italia",
-  "region": null,
+  "region": "Trentino-Alto Adigio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,11 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=1178"
   },
+  "zones": [
+    "Trentino-Alto Adigio",
+    "Bolzano",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

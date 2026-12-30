@@ -3,7 +3,7 @@
   "river": "Pesio",
   "section": "Sentiero nel Parco - Certosa Pesio",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3291",
     "rivermapGauge": "https://graph.rivermap.org/calibration/39220bba-974b-4776-96c2-17fb30b12180.H"
   },
+  "zones": [
+    "Piamonte",
+    "Cuneo",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

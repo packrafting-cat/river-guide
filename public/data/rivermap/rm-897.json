@@ -3,7 +3,7 @@
   "river": "Ruisseau de Loubanère",
   "section": "Espinchal (Pont D128) - Pont de Chanterelle",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,11 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=897"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Puy-de-Dôme",
+    "Cantal"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

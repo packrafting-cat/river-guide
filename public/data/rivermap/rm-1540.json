@@ -3,7 +3,7 @@
   "river": "Blanice",
   "section": "Blažejovice - Řepešín",
   "country": "Chequia",
-  "region": null,
+  "region": "Bohemia Meridional",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1540",
     "rivermapGauge": "https://graph.rivermap.org/calibration/0fc0d2bc-c9e4-4173-b461-9bdbe96faf20.H"
   },
+  "zones": [
+    "Bohemia Meridional"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

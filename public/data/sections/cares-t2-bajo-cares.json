@@ -144,6 +144,10 @@
     "riverApp": "https://www.riverapp.net/en/river/6b1eb446a7bc9baa828d0df4",
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/ba340688-9371-11ef-9b60-5f39af6c480d"
   },
+  "zones": [
+    "Asturias",
+    "Picos de Europa"
+  ],
   "countries": null,
   "track": {
     "km": 7.44,

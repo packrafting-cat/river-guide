@@ -3,7 +3,7 @@
   "river": "Tronto",
   "section": "Pescara del Tronto - Trisungo",
   "country": "Italia",
-  "region": null,
+  "region": "Marcas",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3134",
     "rivermapGauge": "https://graph.rivermap.org/calibration/eef95a2e-a507-48b8-9961-5b52283b26a1"
   },
+  "zones": [
+    "Marcas",
+    "Ascoli Piceno",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

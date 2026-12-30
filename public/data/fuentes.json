@@ -11,7 +11,7 @@
     "price": "",
     "logo": null,
     "description": "Guía europea de ríos de aguas bravas con tramos, dificultad y caudal en tiempo real de los medidores.",
-    "tramos": 194,
+    "tramos": 197,
     "order": 1
   },
   {
@@ -26,7 +26,7 @@
     "price": "",
     "logo": null,
     "description": "Guía colaborativa de tramos de aguas bravas con medidores; su recolector de datos (gorge) es de código abierto.",
-    "tramos": 413,
+    "tramos": 461,
     "order": 2
   },
   {
@@ -41,7 +41,7 @@
     "price": "Gratis + premium",
     "logo": null,
     "description": "App de niveles y caudales con decenas de miles de estaciones y miles de tramos de aguas bravas.",
-    "tramos": 162,
+    "tramos": 169,
     "order": 3
   },
   {
@@ -56,7 +56,7 @@
     "price": "",
     "logo": null,
     "description": "Base de datos francesa de topos de ríos de aguas bravas.",
-    "tramos": 357,
+    "tramos": 380,
     "order": 4
   },
   {
@@ -86,7 +86,7 @@
     "price": "",
     "logo": null,
     "description": "Guía en papel de ríos.",
-    "tramos": 93,
+    "tramos": 104,
     "order": 6
   },
   {
@@ -161,7 +161,7 @@
     "price": "Gratis",
     "logo": null,
     "description": "Mapas propios con embarque, desembarque y puntos de interés.",
-    "tramos": 459,
+    "tramos": 487,
     "order": 10
   },
   {
@@ -296,7 +296,7 @@
     "price": "Gratis",
     "logo": null,
     "description": "Mapa de 38 canales y campos de slalom de España, Portugal y el sur de Francia, de nivel internacional o con unas pocas puertas (2013, actualizado en 2021).",
-    "tramos": 316,
+    "tramos": 449,
     "order": 22
   },
   {

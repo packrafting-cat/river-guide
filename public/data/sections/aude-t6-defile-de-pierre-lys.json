@@ -362,6 +362,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Occitania",
+    "Aude",
+    "Pirineos"
+  ],
   "countries": null,
   "track": {
     "km": 1.87,

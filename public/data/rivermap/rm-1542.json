@@ -3,7 +3,7 @@
   "river": "Divoká Desná",
   "section": "Dlouhé stráně - Kouty nad Desnou",
   "country": "Chequia",
-  "region": null,
+  "region": "Olomouc",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1542",
     "rivermapGauge": "https://graph.rivermap.org/calibration/81cfc8b6-945d-4dc9-86d8-e231aa5ec02d.Q"
   },
+  "zones": [
+    "Olomouc"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

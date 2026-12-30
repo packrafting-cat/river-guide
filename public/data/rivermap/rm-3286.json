@@ -3,7 +3,7 @@
   "river": "Orco",
   "section": "Strada Navioni - Casetti",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3286",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8c2dbe15-b6c4-4879-89b1-244fbea0662b"
   },
+  "zones": [
+    "Piamonte",
+    "Turín",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

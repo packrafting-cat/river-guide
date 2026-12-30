@@ -3,7 +3,7 @@
   "river": "Strona di Postua",
   "section": "Alpe Cravoso - Roncole",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,11 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=246"
   },
+  "zones": [
+    "Piamonte",
+    "Vercelli",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

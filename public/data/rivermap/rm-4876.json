@@ -3,7 +3,7 @@
   "river": "Tilt",
   "section": "Marble Lodge",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4876",
     "rivermapGauge": "https://graph.rivermap.org/calibration/b8baf626-159b-509c-be77-4f0987dcf33d.H"
   },
+  "zones": [
+    "Escocia",
+    "Perth y Kinross",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

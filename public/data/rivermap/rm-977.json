@@ -3,7 +3,7 @@
   "river": "Albarine",
   "section": "Saint Rambert (Pont D1504) - Pont de Bettant (D77A)",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=977",
     "rivermapGauge": "https://graph.rivermap.org/calibration/7715d01f-994e-4236-a372-38619d1731f5.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Ain"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

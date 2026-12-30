@@ -153,6 +153,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Occitania",
+    "Gard"
+  ],
   "countries": null,
   "track": {
     "km": 5.65,

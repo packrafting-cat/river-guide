@@ -3,7 +3,7 @@
   "river": "Cetina",
   "section": "T1 tramo superior antes de la presa",
   "country": "Croacia",
-  "region": "Split",
+  "region": "Split-Dalmacia",
   "area": "Omiš",
   "basin": "Cetina",
   "basinChain": null,
@@ -144,6 +144,9 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Split-Dalmacia"
   ],
   "countries": null,
   "track": {

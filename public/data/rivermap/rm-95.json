@@ -3,7 +3,7 @@
   "river": "Schwarze Lütschine",
   "section": "Lütschental - Zweilütschinen",
   "country": "Suiza",
-  "region": null,
+  "region": "Berna",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=95",
     "rivermapGauge": "https://graph.rivermap.org/calibration/dcfd863a-2aa2-452b-9718-e5beb0580f65.H"
   },
+  "zones": [
+    "Berna",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

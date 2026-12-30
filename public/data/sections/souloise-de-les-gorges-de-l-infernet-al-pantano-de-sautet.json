@@ -195,6 +195,12 @@
     "javi"
   ],
   "repeats": 2,
+  "zones": [
+    "Alpes",
+    "Auvernia-Ródano-Alpes",
+    "Isère",
+    "Ecrins"
+  ],
   "countries": null,
   "track": {
     "km": 5.01,

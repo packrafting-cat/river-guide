@@ -227,6 +227,11 @@
       "src": "auto"
     }
   ],
+  "zones": [
+    "Occitania",
+    "Pyrénées-Orientales",
+    "Pirineos"
+  ],
   "countries": null,
   "track": {
     "km": 6.7,

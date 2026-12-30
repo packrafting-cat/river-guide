@@ -3,7 +3,7 @@
   "river": "Mrežnica",
   "section": "Tramo superior no realizado pero documentado",
   "country": "Croacia",
-  "region": "Mrežnica",
+  "region": "Karlovac",
   "area": "Mrežnica",
   "basin": "Danubio",
   "basinChain": "Danubio › Sava › Kupa › Korana › Mrežnica",
@@ -259,6 +259,9 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Karlovac"
   ],
   "countries": null,
   "track": {

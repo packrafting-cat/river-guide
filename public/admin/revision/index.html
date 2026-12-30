@@ -38,6 +38,12 @@
     .fix-hazard { display: grid; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #dfe8ec; } .fix-hazard label { display: grid; gap: 4px; font-weight: 600; font-size: 14px; }
     .fix-hazard input, .fix-hazard select, .fix-hazard textarea { width: 100%; box-sizing: border-box; min-height: 44px; font: inherit; font-size: 16px; font-weight: 400; padding: 8px 10px; border: 1px solid #b9c6cd; border-radius: 8px; background: #fff; color: inherit; }
     .fix-hazard p { margin: 0; } .fix-msg { color: #b03426; } .fix-msg:empty { display: none; }
+    .pick { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: -4px 0 2px; font-size: 14px; color: #52626c; cursor: pointer; } .pick input { width: 22px; height: 22px; margin: 0; accent-color: #0d4f6c; }
+    .tag { display: inline-block; padding: 1px 8px; border-radius: 99px; background: #fff0cc; color: #5c4300; font-size: 13px; }
+    .item.sel { box-shadow: 0 0 0 2px #0d4f6c; }
+    #lote { position: fixed; inset: auto 0 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: #0b2230; color: #fff; } #lote b { flex: 1 0 100%; text-align: center; } #lote button { flex: 1 1 auto; justify-content: center; }
+    .warn { background: #fff0cc; border-radius: 10px; padding: 12px 14px; margin: 12px 0; } .warn p { margin: 0 0 8px; }
+    details > summary { cursor: pointer; padding: 12px 0; font-weight: 600; }
   </style>
 </head>
 <body><div id="rg-barra" style="height:52px;background:#0b2230"></div>
@@ -47,13 +53,20 @@
     <p id="sum"></p>
     <p id="msg" role="status" aria-live="polite"></p>
     <div class="bulk" id="bulk" hidden><p></p><button type="button" class="ok">Publicar todo lo correcto</button></div>
+    <div class="warn" id="probar" hidden><p><b>Falta probar la comprobación antirrobots.</b> No se pide a nadie hasta que la superes tú una vez. Si sale el código 110200, falta añadir <code>kayak-whitewater-river-guide.packrafting.cat</code> en «Hostname Management» del widget de Turnstile, en Cloudflare.</p><button type="button" class="ok">Probar ahora</button></div>
+    <div class="warn" id="paused" hidden><p><b>Los envíos sin cuenta están en pausa.</b> Quien no ha entrado ve un mensaje para que lo haga.</p><button type="button" class="ok" data-pause="0">Volver a abrirlos</button></div>
+    <p id="mark" hidden><button type="button">Marcar lo enviado sin cuenta, menos los peligros</button></p>
     <div id="list"></div>
+    <section id="light" hidden></section>
+    <details id="held" hidden><summary></summary><p class="meta">Llegaron por encima del tope de envíos sin cuenta, o de alguien a quien un bloqueador no dejó comprobar que es una persona. Solo avisan los peligros, que salen los primeros. Se borran solos a los 30 días. Si hay alguno bueno, pásalo a la lista de arriba.</p><div class="acts"><button type="button" class="no" data-held-all="borrar">Borrar todos</button><button type="button" data-held-all="pasar">Pasar todos a revisión</button></div><div></div></details>
     <section id="accepted" hidden></section>
     <div id="push" class="bulk" hidden></div>
     <details id="auto" hidden><summary></summary><p class="meta">De personas de confianza, en los últimos 30 días. Han pasado las comprobaciones, pero nadie lo ha leído antes. Se marcan en <a href="/admin/reconocimientos/">Reconocimientos</a>.</p><div></div></details>
     <details id="active" hidden><summary></summary><div></div></details>
     <details id="credits" hidden><summary>Agradecimientos publicados</summary><div></div></details>
+    <details id="shield"><summary>Freno a los envíos masivos</summary><p class="meta" id="human"></p><p class="meta">Si te están atacando, puedes cerrar los envíos sin cuenta. Se puede seguir enviando con cuenta.</p><button type="button" class="no" data-pause="1">Pausar los envíos sin cuenta</button></details>
   </main>
-  <script type="module" src="/admin/revision/revision.js?v=13"></script>
+  <div id="lote" hidden role="region" aria-label="Lo marcado"><b></b><button type="button" class="no" data-lote>Descartar</button><button type="button" class="no" data-lote="block">Descartar y bloquear</button><button type="button" data-lote="clear">Desmarcar</button></div>
+  <script type="module" src="/admin/revision/revision.js?v=17"></script>
 </body>
 </html>

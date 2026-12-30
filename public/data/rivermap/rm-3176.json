@@ -3,7 +3,7 @@
   "river": "Lao",
   "section": "Laino Borgo - Grotta del Romito",
   "country": "Italia",
-  "region": null,
+  "region": "Calabria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3176",
     "rivermapGauge": "https://graph.rivermap.org/calibration/bb1f7b12-8553-4966-8033-0b3b577b44d5.H"
   },
+  "zones": [
+    "Calabria",
+    "Cosenza",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

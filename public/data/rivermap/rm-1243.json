@@ -3,7 +3,7 @@
   "river": "Resia",
   "section": "Alto (Coritis - Ponte per Stolvizza)",
   "country": "Italia",
-  "region": null,
+  "region": "Friuli-Venecia Julia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1243",
     "rivermapGauge": "https://graph.rivermap.org/calibration/6f7247d3-dc14-46c8-a531-255f5aa97fa8.H"
   },
+  "zones": [
+    "Friuli-Venecia Julia",
+    "Udine",
+    "Alpes",
+    "Alpes Julianos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

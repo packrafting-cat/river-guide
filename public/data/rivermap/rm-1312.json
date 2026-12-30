@@ -3,7 +3,7 @@
   "river": "Bystřice",
   "section": "Pstruží - Hroznětín",
   "country": "Chequia",
-  "region": null,
+  "region": "Karlovy Vary",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1312",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a2ccee28-4f8a-4f88-982b-daba3e0e8934.Q"
   },
+  "zones": [
+    "Karlovy Vary"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

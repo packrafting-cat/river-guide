@@ -3,7 +3,7 @@
   "river": "Vjosa",
   "section": "T3 Del campamento después del cañón de Kelcyre al campamento en Kalivac",
   "country": "Albania",
-  "region": "Sud de Albania",
+  "region": "Vjosa",
   "area": "Tepelene",
   "basin": "Vjosa (Aoos)",
   "basinChain": null,
@@ -188,6 +188,11 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Vjosa",
+    "Gjirokastër",
+    "Vlorë"
   ],
   "countries": null,
   "track": {

@@ -3,7 +3,7 @@
   "river": "Tarn",
   "section": "P8a – Sainte-Enimie – La Malène",
   "country": "Francia",
-  "region": "Occitanie",
+  "region": "Occitania",
   "area": "Lozère",
   "basin": "Garona",
   "basinChain": "Garona › Tarn",
@@ -369,6 +369,11 @@
       "desc": "Castillo-hotel junto al Tarn. https://chateaudelacaze.com/eng/contact Google Maps: https://www.google.com/maps?q=44.3356613,3.3583986",
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Occitania",
+    "Lozère",
+    "Cevennes"
   ],
   "countries": null,
   "track": {

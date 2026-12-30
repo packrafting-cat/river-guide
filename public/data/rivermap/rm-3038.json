@@ -3,7 +3,7 @@
   "river": "Entella",
   "section": "Carasco - Foce",
   "country": "Italia",
-  "region": null,
+  "region": "Liguria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3038",
     "rivermapGauge": "https://graph.rivermap.org/calibration/774b8e7b-4187-4b20-a06c-96ab796621d8.H"
   },
+  "zones": [
+    "Liguria",
+    "Génova",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

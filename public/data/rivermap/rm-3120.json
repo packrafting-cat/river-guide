@@ -3,7 +3,7 @@
   "river": "Enna",
   "section": "2° Centrale - Ponte per Cantalto",
   "country": "Italia",
-  "region": null,
+  "region": "Lombardía",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3120",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f7c352d9-6a78-4f92-91a1-5ee83d6b0f25.H"
   },
+  "zones": [
+    "Lombardía",
+    "Bérgamo",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Kander",
   "section": "Kandergrund - Frutigen",
   "country": "Suiza",
-  "region": null,
+  "region": "Berna",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=92",
     "rivermapGauge": "https://graph.rivermap.org/calibration/7839bc09-7fd9-5e88-a0a6-4743febdc4e3.Q"
   },
+  "zones": [
+    "Berna",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

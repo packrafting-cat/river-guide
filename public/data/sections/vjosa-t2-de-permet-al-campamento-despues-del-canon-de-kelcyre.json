@@ -3,7 +3,7 @@
   "river": "Vjosa",
   "section": "T2 De Permet al campamento después del cañón de Kelcyre",
   "country": "Albania",
-  "region": "Sud de Albania",
+  "region": "Vjosa",
   "area": "Permet",
   "basin": "Vjosa (Aoos)",
   "basinChain": null,
@@ -249,6 +249,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Vjosa",
+    "Gjirokastër"
   ],
   "countries": null,
   "track": {

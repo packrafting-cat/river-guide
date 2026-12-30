@@ -74,6 +74,10 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Castilla y León",
+    "León"
+  ],
   "countries": null,
   "track": {
     "km": 6.7,

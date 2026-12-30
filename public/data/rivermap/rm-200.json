@@ -3,7 +3,7 @@
   "river": "Valouse",
   "section": "Santonna-Thoirette",
   "country": "Francia",
-  "region": null,
+  "region": "Borgoña-Franco Condado",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,12 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=200"
   },
+  "zones": [
+    "Borgoña-Franco Condado",
+    "Jura",
+    "Auvernia-Ródano-Alpes",
+    "Ain"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

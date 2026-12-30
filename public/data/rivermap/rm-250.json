@@ -3,7 +3,7 @@
   "river": "Sessera",
   "section": "Coggiola - Bornate",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -204,6 +204,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=250",
     "rivermapGauge": "https://graph.rivermap.org/calibration/77c00be6-716a-4426-836e-85c3023ca828.H"
   },
+  "zones": [
+    "Piamonte",
+    "Biella",
+    "Alpes",
+    "Vercelli"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

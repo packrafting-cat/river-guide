@@ -57,6 +57,9 @@
   "links": {
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/almandro-middle.html"
   },
+  "zones": [
+    "Chiapas"
+  ],
   "countries": null,
   "track": {
     "km": 27.17,

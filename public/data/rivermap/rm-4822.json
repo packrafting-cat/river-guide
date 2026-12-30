@@ -3,7 +3,7 @@
   "river": "Doon",
   "section": "Lower",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4822",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8fd38e08-ed59-5bef-a6f5-5b7098c3cd83.H"
   },
+  "zones": [
+    "Escocia",
+    "South Ayrshire"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

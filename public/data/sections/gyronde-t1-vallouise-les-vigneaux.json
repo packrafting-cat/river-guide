@@ -3,7 +3,7 @@
   "river": "Gyronde",
   "section": "T1 Vallouise - Les Vigneaux",
   "country": "Francia",
-  "region": "Ecrins. Alps Franceses",
+  "region": "Ecrins",
   "area": "Durance",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance › Gyronde",
@@ -330,6 +330,12 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes"
   ],
   "countries": null,
   "track": {

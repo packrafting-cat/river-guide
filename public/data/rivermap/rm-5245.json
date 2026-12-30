@@ -3,7 +3,7 @@
   "river": "Teigdalselvi",
   "section": "Lower",
   "country": "Noruega",
-  "region": null,
+  "region": "Vestland",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5245",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a87820a7-342e-30a6-bcc5-e4e4b74b71a7.Q"
   },
+  "zones": [
+    "Vestland"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Sarca",
   "section": "Basso delle Marocche (Centrale Enel - Dro)",
   "country": "Italia",
-  "region": null,
+  "region": "Trentino-Alto Adigio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1192",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e4394eaa-0ea1-482e-8ea3-ddaca7179166.H"
   },
+  "zones": [
+    "Trentino-Alto Adigio",
+    "Trento",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

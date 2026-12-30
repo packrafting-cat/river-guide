@@ -136,6 +136,10 @@
     "photos": "https://photos.app.goo.gl/87GipS7mUwcQDaueA",
     "riverApp": "https://www.riverapp.net/en/river/6b1eb446a7bc9baa828d0df4"
   },
+  "zones": [
+    "Asturias",
+    "Picos de Europa"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/cares/t3-cares-hasta-el-mar/",

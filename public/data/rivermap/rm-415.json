@@ -3,7 +3,7 @@
   "river": "Coulomp",
   "section": "Pont de Chabrières - Retenue de Braux",
   "country": "Francia",
-  "region": null,
+  "region": "Provenza-Alpes-Costa Azul",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,11 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=415"
   },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Alpes-de-Haute-Provence",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

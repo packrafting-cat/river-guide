@@ -3,7 +3,7 @@
   "river": "Taurach",
   "section": "Oberlauf",
   "country": "Austria",
-  "region": null,
+  "region": "Salzburgo",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=951",
     "rivermapGauge": "https://graph.rivermap.org/calibration/d75b73c2-0bc9-5bcf-98b1-633d66fe2de3"
   },
+  "zones": [
+    "Salzburgo",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

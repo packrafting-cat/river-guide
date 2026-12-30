@@ -3,7 +3,7 @@
   "river": "Jizera",
   "section": "Riegrovka",
   "country": "Chequia",
-  "region": null,
+  "region": "Liberec",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1293",
     "rivermapGauge": "https://graph.rivermap.org/calibration/d85dee1c-f701-572f-87c9-f76a059b36fc.Q"
   },
+  "zones": [
+    "Liberec"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

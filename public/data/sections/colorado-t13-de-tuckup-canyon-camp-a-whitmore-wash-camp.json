@@ -3,7 +3,7 @@
   "river": "Colorado",
   "section": "T13 de Tuckup Canyon Camp a Whitmore Wash Camp",
   "country": "Estados Unidos",
-  "region": "Yavapai County",
+  "region": "Arizona",
   "area": "Lower Granite Gorge",
   "basin": "Colorado",
   "basinChain": null,
@@ -71,7 +71,7 @@
   "highlights": "Lava Falls (9)",
   "description": null,
   "year": 2026,
-  "date": "2026-01-26",
+  "date": "2026-01-29",
   "wikilocId": "242894232",
   "gpxId": "1yCZGcfpv8_ccwy4skz9m1fnryWamIt1n",
   "flatwater": false,
@@ -702,6 +702,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Arizona",
+    "Gran Cañón"
   ],
   "countries": null,
   "track": {

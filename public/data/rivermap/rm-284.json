@@ -3,7 +3,7 @@
   "river": "Lorze",
   "section": "Rumentikon - Obfelden (Reuss)",
   "country": "Suiza",
-  "region": null,
+  "region": "Zug",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,11 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=284"
   },
+  "zones": [
+    "Zug",
+    "Argovia",
+    "Zúrich"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

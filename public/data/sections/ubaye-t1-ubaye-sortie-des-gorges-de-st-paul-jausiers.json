@@ -3,7 +3,7 @@
   "river": "Ubaye",
   "section": "T1 Ubaye. Sortie des gorges de St.Paul - Jausiers",
   "country": "Francia",
-  "region": "Alpes Franceses",
+  "region": "Alpes",
   "area": "Saint-Paul-sur-Ubaye",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance › Ubaye",
@@ -148,6 +148,11 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ubaye",
     "riverApp": "https://www.riverapp.net/en/river/52a0e6a7e4b09e9f7f03a5e1"
   },
+  "zones": [
+    "Alpes",
+    "Provenza-Alpes-Costa Azul",
+    "Alpes-de-Haute-Provence"
+  ],
   "countries": null,
   "track": {
     "km": 10.73,

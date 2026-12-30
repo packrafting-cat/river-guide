@@ -3,7 +3,7 @@
   "river": "Kelchsauer Ache",
   "section": "Langer Grund - Mauthaus",
   "country": "Austria",
-  "region": null,
+  "region": "Tirol",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -82,6 +82,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=521",
     "rivermapGauge": "https://graph.rivermap.org/calibration/ee35bdc7-d9cd-5282-85ea-3d481b1443a5"
   },
+  "zones": [
+    "Tirol",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

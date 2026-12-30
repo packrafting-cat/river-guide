@@ -3,7 +3,7 @@
   "river": "Gryfe",
   "section": "Tramo sin nombre",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4840",
     "rivermapGauge": "https://graph.rivermap.org/calibration/0c23a45d-4bc8-5ba9-a8f9-6126376b1b5d.H"
   },
+  "zones": [
+    "Escocia",
+    "Inverclyde",
+    "Renfrewshire"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

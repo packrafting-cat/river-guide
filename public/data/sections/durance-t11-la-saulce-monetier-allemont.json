@@ -3,7 +3,7 @@
   "river": "Durance",
   "section": "T11 La Saulce - Monetier Allemont",
   "country": "Francia",
-  "region": "Ecrins. Alps Franceses",
+  "region": "Ecrins",
   "area": "La Saulce",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance",
@@ -95,6 +95,13 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/durance",
     "riverApp": "https://www.riverapp.net/en/river/52a0c9cee4b03f58295e6f88"
   },
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes",
+    "Alpes-de-Haute-Provence"
+  ],
   "countries": null,
   "track": {
     "km": 7.78,

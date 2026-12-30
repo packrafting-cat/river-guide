@@ -141,6 +141,10 @@
     "fredy"
   ],
   "companionsOthers": 1,
+  "zones": [
+    "Galicia",
+    "Lugo"
+  ],
   "countries": null,
   "track": {
     "km": 2.43,

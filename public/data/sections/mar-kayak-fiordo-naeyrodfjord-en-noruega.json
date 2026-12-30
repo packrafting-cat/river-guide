@@ -3,7 +3,7 @@
   "river": "Mar",
   "section": "Kayak Fiordo NaeyrodFjord en Noruega",
   "country": "Noruega",
-  "region": "Bakka",
+  "region": "Vestland",
   "area": "Fjord",
   "basin": "Mar",
   "basinChain": null,
@@ -209,6 +209,9 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Vestland"
   ],
   "countries": null,
   "track": {

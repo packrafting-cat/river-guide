@@ -3,7 +3,7 @@
   "river": "Sesia",
   "section": "Balma - Buzzo",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -94,6 +94,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=224",
     "rivermapGauge": "https://graph.rivermap.org/calibration/7bf27503-7b0b-44ce-b810-03e19fa6c636.H"
   },
+  "zones": [
+    "Piamonte",
+    "Vercelli",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

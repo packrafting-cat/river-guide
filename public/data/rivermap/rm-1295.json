@@ -3,7 +3,7 @@
   "river": "Labe",
   "section": "Labská - Vrchlabí",
   "country": "Chequia",
-  "region": null,
+  "region": "Hradec Králové",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1295",
     "rivermapGauge": "https://graph.rivermap.org/calibration/2d6cfeaf-9cda-4665-975e-d0a96a002d5b.Q"
   },
+  "zones": [
+    "Hradec Králové"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

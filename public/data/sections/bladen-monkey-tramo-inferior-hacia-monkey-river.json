@@ -3,7 +3,7 @@
   "river": "Bladen – Monkey",
   "section": "Tramo inferior hacia Monkey River",
   "country": "Belice",
-  "region": null,
+  "region": "Toledo (Belice)",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -57,6 +57,9 @@
   "links": {
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/belize/monkey.html"
   },
+  "zones": [
+    "Toledo (Belice)"
+  ],
   "countries": null,
   "track": {
     "km": 41.49,

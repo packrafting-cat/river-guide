@@ -3,7 +3,7 @@
   "river": "Bés",
   "section": "Le Curneyer - Barles",
   "country": "Francia",
-  "region": null,
+  "region": "Provenza-Alpes-Costa Azul",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -71,6 +71,11 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=1440"
   },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Alpes-de-Haute-Provence",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

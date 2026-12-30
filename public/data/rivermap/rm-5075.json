@@ -3,7 +3,7 @@
   "river": "Bystrianka",
   "section": "NP - Bystrá",
   "country": "Eslovaquia",
-  "region": null,
+  "region": "Banská Bystrica",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5075",
     "rivermapGauge": "https://graph.rivermap.org/calibration/4cedcd76-440d-3d90-8b50-e68a93a46613.H"
   },
+  "zones": [
+    "Banská Bystrica"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

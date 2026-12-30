@@ -3,7 +3,7 @@
   "river": "Fiora",
   "section": "Vulci - Montalto di Castro",
   "country": "Italia",
-  "region": null,
+  "region": "Lacio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4902",
     "rivermapGauge": "https://graph.rivermap.org/calibration/145fe710-400b-453e-8ce9-247d7519ad62.H"
   },
+  "zones": [
+    "Lacio",
+    "Viterbo"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

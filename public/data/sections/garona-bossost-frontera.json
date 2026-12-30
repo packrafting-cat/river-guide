@@ -257,6 +257,11 @@
       "src": "auto"
     }
   ],
+  "zones": [
+    "Cataluña",
+    "Lleida",
+    "Pirineos"
+  ],
   "countries": [
     "España",
     "Catalunya"

@@ -3,7 +3,7 @@
   "river": "Dranse de Morzine",
   "section": "Après le tunnel des Tines - Baume",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=307",
     "rivermapGauge": "https://graph.rivermap.org/calibration/15b3b20d-5c8e-3a17-bcd3-09973dd28764.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Haute-Savoie",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

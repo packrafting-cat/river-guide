@@ -3,7 +3,7 @@
   "river": "Borrey",
   "section": "Sous la cascade de la Roche Lamartine - Pont d'Oisselaz",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -111,6 +111,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=290",
     "rivermapGauge": "https://graph.rivermap.org/calibration/af5d895c-f9da-3cc9-b1eb-c6f6e4ccdd5b.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Ain"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

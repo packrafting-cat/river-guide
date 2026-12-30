@@ -3,7 +3,7 @@
   "river": "Biała Wisełka",
   "section": "Roadside",
   "country": "Polonia",
-  "region": null,
+  "region": "Silesia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4794",
     "rivermapGauge": "https://graph.rivermap.org/calibration/6ace4781-d6b9-3e1c-950f-62ef1c424a95.Q"
   },
+  "zones": [
+    "Silesia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

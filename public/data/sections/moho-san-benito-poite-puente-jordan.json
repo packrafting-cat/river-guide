@@ -3,7 +3,7 @@
   "river": "Moho",
   "section": "San Benito Poite – puente Jordan",
   "country": "Belice",
-  "region": null,
+  "region": "Toledo (Belice)",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -57,6 +57,9 @@
   "links": {
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/belize/moho.html"
   },
+  "zones": [
+    "Toledo (Belice)"
+  ],
   "countries": null,
   "track": {
     "km": 18.41,

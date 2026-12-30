@@ -3,7 +3,7 @@
   "river": "Doron de Termignon",
   "section": "Tramo sin nombre",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5129",
     "rivermapGauge": "https://graph.rivermap.org/calibration/243f55b2-b6a1-4549-80b8-19476162804a.H"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Savoie",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

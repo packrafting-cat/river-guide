@@ -3,7 +3,7 @@
   "river": "Adour de Payolle",
   "section": "Pont de Trassouet - Pont de Campan",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1396",
     "rivermapGauge": "https://graph.rivermap.org/calibration/eeebe295-06ad-47d3-94bb-890d6e720218.H"
   },
+  "zones": [
+    "Occitania",
+    "Hautes-Pyrénées",
+    "Pirineos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

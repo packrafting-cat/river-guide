@@ -3,7 +3,7 @@
   "river": "Kamp",
   "section": "Roiten - Gschwendt",
   "country": "Austria",
-  "region": null,
+  "region": "Baja Austria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1554",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a1ca40f7-76ed-4b6b-9b19-b37f8071d36c.H"
   },
+  "zones": [
+    "Baja Austria"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

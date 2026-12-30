@@ -3,7 +3,7 @@
   "river": "Una",
   "section": "Kostel to Bosanska Krupa",
   "country": "Bosnia y Herzegovina",
-  "region": "Bihac",
+  "region": "Una-Sana",
   "area": null,
   "basin": "Danubio",
   "basinChain": "Danubio › Sava › Una",
@@ -63,8 +63,8 @@
   "ratingScenery": 4,
   "highlights": "Escalones de travertino y posibles obstáculos; confirmar el acceso bajo el azud de Kostela y salir en el punto de nuestra variante corta. Según el croquis de Dirk (may 2026): caudal bajo 20 m³/s, medio 30-70 y alto más de 90.",
   "description": "Variante corta propia de Kostela a la entrada de Bosanska Krupa (23,6 km). La guía externa describe también la prolongación aguas abajo; no confundir con el recorrido largo de 28,8 km.",
-  "year": 2026,
-  "date": "2026-05-19",
+  "year": null,
+  "date": null,
   "wikilocId": "265108830",
   "gpxId": "1pcEkJKnCfX1wghiMNN8N4uMODZEqFJsX",
   "flatwater": false,
@@ -276,6 +276,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Federación de Bosnia y Herzegovina",
+    "Una-Sana"
   ],
   "countries": null,
   "track": {

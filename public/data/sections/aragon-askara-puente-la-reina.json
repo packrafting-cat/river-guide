@@ -1,0 +1,103 @@
+{
+  "id": "aragon-askara-puente-la-reina",
+  "river": "Aragón",
+  "section": "Askara-Puente la Reina",
+  "country": "España",
+  "region": "Huesca",
+  "area": null,
+  "basin": "Ebro",
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": "Puente de la Reina",
+  "start": null,
+  "end": null,
+  "km": null,
+  "duration": null,
+  "transport": "Dos coches",
+  "extra": null,
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "grades": [
+    {
+      "src": "Packrafting.cat",
+      "g": "II-III",
+      "max": 3
+    },
+    {
+      "src": "RiverMap",
+      "g": "II-III",
+      "max": 3
+    }
+  ],
+  "category": "Packraft WW II-III",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 386
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "10",
+    "good": "32-100",
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 10,
+        "gmin": 32,
+        "gmax": 100,
+        "max": null
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "27f67f1d-6eff-4705-bdb9-fc74b5e2c8cf",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/27f67f1d-6eff-4705-bdb9-fc74b5e2c8cf"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1564"
+  },
+  "zones": [
+    "Aragón",
+    "Huesca"
+  ],
+  "countries": null,
+  "track": null,
+  "page": "/rios/aragon/askara-puente-la-reina/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

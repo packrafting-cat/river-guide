@@ -3,7 +3,7 @@
   "river": "Alter Rhein",
   "section": "St. Margrethen - Bodensee",
   "country": "Suiza",
-  "region": null,
+  "region": "San Galo",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=463"
   },
+  "zones": [
+    "San Galo",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

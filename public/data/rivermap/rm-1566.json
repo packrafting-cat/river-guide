@@ -3,7 +3,7 @@
   "river": "Leza",
   "section": "Tramo sin nombre",
   "country": "España",
-  "region": null,
+  "region": "La Rioja",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1566",
     "rivermapGauge": "https://graph.rivermap.org/calibration/4ccb9ee8-73f4-4cf2-bb89-b2949447f5af.Q"
   },
+  "zones": [
+    "La Rioja"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Vézère",
   "section": "Barrage de Treignac - Pont Lapeyre",
   "country": "Francia",
-  "region": null,
+  "region": "Nueva Aquitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -71,6 +71,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=843"
   },
+  "zones": [
+    "Nueva Aquitania",
+    "Corrèze"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Teith",
   "section": "Tramo sin nombre",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4873",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f5d10d10-dc46-5a45-8b75-156591bbc960.H"
   },
+  "zones": [
+    "Escocia",
+    "Stirling",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

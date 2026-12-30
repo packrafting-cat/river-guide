@@ -3,7 +3,7 @@
   "river": "Biois",
   "section": "Falcade - Cencenighe",
   "country": "Italia",
-  "region": null,
+  "region": "Véneto",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4963",
     "rivermapGauge": "https://graph.rivermap.org/calibration/1046570a-8349-3648-a712-181ccf8837c8"
   },
+  "zones": [
+    "Véneto",
+    "Belluno",
+    "Alpes",
+    "Dolomitas"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

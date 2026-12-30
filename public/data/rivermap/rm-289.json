@@ -3,7 +3,7 @@
   "river": "Borrey",
   "section": "Pont D12 Vieu-d'Izenave - Roche Lamartine",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=289",
     "rivermapGauge": "https://graph.rivermap.org/calibration/af5d895c-f9da-3cc9-b1eb-c6f6e4ccdd5b.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Ain"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

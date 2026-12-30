@@ -3,7 +3,7 @@
   "river": "Lukhunistkali",
   "section": "TX Lower Lukhunistkali",
   "country": "Georgia",
-  "region": "Racha National Park",
+  "region": "Racha-Lechkhumi y Kvemo Svaneti",
   "area": "Abari",
   "basin": "Rioni",
   "basinChain": "Rioni › Lukhunistkali",
@@ -67,6 +67,9 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=143_n_0xIQRSvw5GkyVCdaaAKvFny6YQ",
     "trailCode": "https://thetrailcode.com/rios/lukhunistkali/aguas-arriba-de-abari-al-enlace-con-la-ultima-seccion"
   },
+  "zones": [
+    "Racha-Lechkhumi y Kvemo Svaneti"
+  ],
   "countries": null,
   "track": {
     "km": 9.95,

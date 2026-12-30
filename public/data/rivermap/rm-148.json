@@ -3,7 +3,7 @@
   "river": "Sihl",
   "section": "Hütten - Kraftwerk Waldhalde",
   "country": "Suiza",
-  "region": null,
+  "region": "Zúrich",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=148",
     "rivermapGauge": "https://graph.rivermap.org/calibration/7a14ef91-1ff9-5999-bbe7-dbc683fc3326.Q"
   },
+  "zones": [
+    "Zúrich",
+    "Zug"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

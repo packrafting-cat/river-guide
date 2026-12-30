@@ -57,6 +57,10 @@
   "links": {
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/098689dc-0418-11f1-8503-e7e4836cdc62"
   },
+  "zones": [
+    "Castilla y León",
+    "Salamanca"
+  ],
   "countries": null,
   "track": {
     "km": 2.73,

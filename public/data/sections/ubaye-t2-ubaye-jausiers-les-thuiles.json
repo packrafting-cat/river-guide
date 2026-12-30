@@ -3,7 +3,7 @@
   "river": "Ubaye",
   "section": "T2 Ubaye Jausiers - Les Thuiles",
   "country": "Francia",
-  "region": "Alpes Franceses",
+  "region": "Alpes",
   "area": "Jausiers-Barcelonette",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance › Ubaye",
@@ -136,6 +136,11 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0e6a7e4b09e9f7f03a5e1",
     "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d52b31ee-2925-11e9-b3c9-fb20e5f57aba"
   },
+  "zones": [
+    "Alpes",
+    "Provenza-Alpes-Costa Azul",
+    "Alpes-de-Haute-Provence"
+  ],
   "countries": null,
   "track": {
     "km": 16.17,

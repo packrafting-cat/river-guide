@@ -3,7 +3,7 @@
   "river": "Nasiczniański Potok",
   "section": "Kaskady Nasiczańkie",
   "country": "Polonia",
-  "region": null,
+  "region": "Subcarpacia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5184",
     "rivermapGauge": "https://graph.rivermap.org/calibration/b643ce6b-b734-3d57-b2c9-0d2e9523c055.H"
   },
+  "zones": [
+    "Subcarpacia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Irati",
   "section": "Chalet Pedro - Lac d'Iraty",
   "country": "España",
-  "region": null,
+  "region": "Navarra",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -94,6 +94,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5043",
     "rivermapGauge": "https://graph.rivermap.org/calibration/3c8528b3-fd9a-4c21-9948-e78345a2a264.Q"
   },
+  "zones": [
+    "Navarra",
+    "Pirineos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Fium Orbo",
   "section": "Bas (sous Retenu de Trevadine - Pont de la Route de Pratello)",
   "country": "Francia",
-  "region": null,
+  "region": "Córcega",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=1113"
   },
+  "zones": [
+    "Córcega",
+    "Haute-Corse"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

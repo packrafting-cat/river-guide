@@ -3,7 +3,7 @@
   "river": "Gave de Pau",
   "section": "Lourdes - Pte des Grottes (Saoux)",
   "country": "Francia",
-  "region": "Pirineos franceses",
+  "region": "Pirineos",
   "area": null,
   "basin": "Adour",
   "basinChain": "Adour › Gave de Pau",
@@ -118,6 +118,13 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=1455"
   },
+  "zones": [
+    "Pirineos",
+    "Occitania",
+    "Hautes-Pyrénées",
+    "Nueva Aquitania",
+    "Pyrénées-Atlantiques"
+  ],
   "countries": null,
   "track": {
     "km": 12.23,

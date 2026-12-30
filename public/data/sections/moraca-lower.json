@@ -267,6 +267,9 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Podgorica"
+  ],
   "countries": null,
   "track": {
     "km": 12.25,

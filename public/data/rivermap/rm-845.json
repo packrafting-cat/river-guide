@@ -3,7 +3,7 @@
   "river": "Brame",
   "section": "Moulin de Brame - Base de Lathus",
   "country": "Francia",
-  "region": null,
+  "region": "Nueva Aquitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=845",
     "rivermapGauge": "https://graph.rivermap.org/calibration/38e523ac-32e9-4929-90cf-b4e4c5e8c4d2.H"
   },
+  "zones": [
+    "Nueva Aquitania",
+    "Haute-Vienne",
+    "Vienne"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

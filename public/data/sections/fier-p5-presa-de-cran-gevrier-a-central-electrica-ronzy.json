@@ -3,7 +3,7 @@
   "river": "Fier",
   "section": "P5 Presa de Cran-Gevrier a central Electrica Ronzy",
   "country": "Francia",
-  "region": "Alpes Franceses",
+  "region": "Alpes",
   "area": "Annecy",
   "basin": "Ródano",
   "basinChain": "Ródano › Fier",
@@ -97,6 +97,11 @@
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/fier/parcours:2832",
     "riverApp": "https://www.riverapp.net/en/river/52a0ca21e4b03f58295e7730"
   },
+  "zones": [
+    "Alpes",
+    "Auvernia-Ródano-Alpes",
+    "Haute-Savoie"
+  ],
   "countries": null,
   "track": {
     "km": 8.71,

@@ -3,7 +3,7 @@
   "river": "Iška",
   "section": "Tramo sin nombre",
   "country": "Eslovenia",
-  "region": null,
+  "region": "Eslovenia Central",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=725",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a1e8b548-1a26-4997-949e-6ca8f5e9ae9a.Q"
   },
+  "zones": [
+    "Eslovenia Central",
+    "Carniola Interior-Karst"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

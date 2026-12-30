@@ -3,7 +3,7 @@
   "river": "Dolo",
   "section": "Civago - Fontanaluccia",
   "country": "Italia",
-  "region": null,
+  "region": "Emilia-Romaña",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3009",
     "rivermapGauge": "https://graph.rivermap.org/calibration/0746edc5-a042-4d25-953f-3b6c73c37721"
   },
+  "zones": [
+    "Emilia-Romaña",
+    "Reggio Emilia",
+    "Módena",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

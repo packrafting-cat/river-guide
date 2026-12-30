@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { onRequest } from '../functions/api/flow/[[path]].js';
 
+import { leerRutas } from './gasto-functions.mjs';
 import { agentOf, note, routeOf } from '../functions/_lib/uso.js';
 
 const pub = (f) => readFileSync(new URL(`../public/${f}`, import.meta.url), 'utf8');
@@ -60,4 +61,17 @@ test('/api/uso: agrupa rutas y robots, y apunta solo una muestra', () => {
   let n = 0; const ctx = { request: new Request('https://x/api/mensajes'), env: { DB: { prepare: () => ({ run: async () => {}, bind: () => ({ run: async () => {} }) }) } }, waitUntil: () => { n++; } };
   note(ctx, () => 0.5); assert.equal(n, 0); note(ctx, () => 0.01); assert.equal(n, 1);
   note({ ...ctx, env: {} }, () => 0); assert.equal(n, 1, 'sin base de datos no apunta');
+});
+
+test('_routes.json: todo functions/ sigue atendido, menos «editar» y «quedadas» en otros idiomas, que se traducen en el navegador', async () => {
+  const { include, exclude } = JSON.parse(pub('_routes.json')), re = (p) => new RegExp(`^${p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`);
+  assert.ok(include.length + exclude.length <= 100);
+  const served = (u) => include.some((p) => re(p).test(u)) && !exclude.some((p) => re(p).test(u)), files = await leerRutas();
+  const { readdirSync } = await import('node:fs');
+  const urls = readdirSync(new URL('../functions/', import.meta.url), { recursive: true }).map(String).filter((f) => f.endsWith('.js') && !f.startsWith('_') && !f.includes('_middleware'))
+    .map((f) => `/${f.slice(0, -3).replace(/\[\[.+\]\]$/, 'x').replace(/\[.+\]$/, 'x').replace(/(^|\/)index$/, '$1')}`);
+  for (const u of [...urls, '/', '/rios/tara/', '/b/x.js', '/data/index.json', '/editar/', '/en/', '/fr/rios/tara/', '/quedadas/']) assert.equal(served(u), files(u), u);
+  for (const u of ['/mcp', '/.well-known/oauth-authorization-server', '/.well-known/oauth-protected-resource', '/.well-known/oauth-protected-resource/mcp']) assert.ok(served(u), `conector de Claude: ${u}`);
+  for (const l of ['en', 'ca', 'fr', 'it', 'pl']) for (const p of ['editar', 'quedadas']) assert.ok(!served(`/${l}/${p}/`), `/${l}/${p}/`);
+  for (const p of ['editar', 'quedadas']) assert.match(pub(`${p}/index.html`), /window\.RG_LANG=m\[1\][\s\S]*i18n-runtime\.js[\s\S]*<\/head>/);
 });

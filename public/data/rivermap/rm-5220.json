@@ -3,7 +3,7 @@
   "river": "Loire",
   "section": "La Palisse - Pont de la Borie",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5220",
     "rivermapGauge": "https://graph.rivermap.org/calibration/6c343b24-52a4-4332-b9cf-c2da2fb7ef78.H"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Ardèche"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

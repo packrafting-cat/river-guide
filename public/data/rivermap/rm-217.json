@@ -3,7 +3,7 @@
   "river": "Rovana di Bosco",
   "section": "Uberab - Corino",
   "country": "Suiza",
-  "region": null,
+  "region": "Tesino",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=217"
   },
+  "zones": [
+    "Tesino",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

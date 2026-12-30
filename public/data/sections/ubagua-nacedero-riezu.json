@@ -1,0 +1,108 @@
+{
+  "id": "ubagua-nacedero-riezu",
+  "river": "Ubagua",
+  "section": "Nacedero-Riezu",
+  "country": "España",
+  "region": "Navarra",
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": null,
+  "end": null,
+  "km": 1.65,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 128, p. 245",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
+    }
+  ],
+  "grade": "III-IV",
+  "gmin": 3,
+  "gmax": 4,
+  "grades": [
+    {
+      "src": "Al sur del Pirineo",
+      "g": "III-IV",
+      "max": 4
+    },
+    {
+      "src": "whitewater.guide",
+      "g": "III",
+      "max": 3
+    }
+  ],
+  "category": null,
+  "dataSource": "al-sur-del-pirineo",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de un libro de 2013: antes de ir, comprueba si está permitido navegar y cómo está el río.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 949
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.9,
+        "max": 1.6,
+        "gmin": 1.1,
+        "gmax": 1.45
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "zones": [
+    "Navarra"
+  ],
+  "countries": null,
+  "track": null,
+  "page": "/rios/ubagua/nacedero-riezu/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}

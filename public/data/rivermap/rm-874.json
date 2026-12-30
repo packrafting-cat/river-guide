@@ -3,7 +3,7 @@
   "river": "Gazeille",
   "section": "Le Monastier sur Gazeille - Colempce",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=874",
     "rivermapGauge": "https://graph.rivermap.org/calibration/0ba1d4a1-3855-4438-88f5-37b06073bde6.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Haute-Loire"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

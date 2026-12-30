@@ -3,7 +3,7 @@
   "river": "Oulankajoki",
   "section": "T2 Upper Part- Oulanka - Centro visitantes",
   "country": "Finlandia",
-  "region": "Oulanka NP",
+  "region": "Oulanka",
   "area": "Oulankajoki",
   "basin": "Koutajoki (Kovda)",
   "basinChain": "Koutajoki › Oulankajoki",
@@ -573,6 +573,11 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Oulanka",
+    "Laponia",
+    "Ostrobotnia del Norte"
   ],
   "countries": null,
   "track": {

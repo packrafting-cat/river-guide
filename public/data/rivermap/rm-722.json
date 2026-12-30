@@ -3,7 +3,7 @@
   "river": "Lot",
   "section": "Bagnols les Bains - Nojaret",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -151,6 +151,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=722",
     "rivermapGauge": "https://graph.rivermap.org/calibration/1c1a089e-029c-4e6f-b9a0-b93ee833e161.H"
   },
+  "zones": [
+    "Occitania",
+    "Lozère",
+    "Cevennes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

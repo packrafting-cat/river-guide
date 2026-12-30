@@ -3,7 +3,7 @@
   "river": "Vorderrhein",
   "section": "Disentis - Madernal",
   "country": "Suiza",
-  "region": null,
+  "region": "Grisones",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=903",
     "rivermapGauge": "https://graph.rivermap.org/calibration/c493f4c4-ecd0-5914-a0f7-06a20b0baba9.Q"
   },
+  "zones": [
+    "Grisones",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

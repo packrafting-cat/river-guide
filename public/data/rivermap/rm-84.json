@@ -3,7 +3,7 @@
   "river": "Chirel",
   "section": "Horboden - Oey",
   "country": "Suiza",
-  "region": null,
+  "region": "Berna",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=84",
     "rivermapGauge": "https://graph.rivermap.org/calibration/03a27cae-1a1c-5a8a-a549-0547881e632d"
   },
+  "zones": [
+    "Berna",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

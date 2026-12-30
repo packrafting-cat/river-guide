@@ -3,7 +3,7 @@
   "river": "Moesa",
   "section": "Arabella - Sorte",
   "country": "Suiza",
-  "region": null,
+  "region": "Grisones",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -120,6 +120,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=185",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f460278d-05d9-5290-b03a-eb113a07aa62.Q"
   },
+  "zones": [
+    "Grisones",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

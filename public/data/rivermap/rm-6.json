@@ -3,7 +3,7 @@
   "river": "Necker",
   "section": "Oberer (Schwanzbrugg - St. Peterzell)",
   "country": "Suiza",
-  "region": null,
+  "region": "San Galo",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=6",
     "rivermapGauge": "https://graph.rivermap.org/calibration/935e88ca-2862-541b-b33d-da3245052aed.Q"
   },
+  "zones": [
+    "San Galo",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

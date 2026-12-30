@@ -3,7 +3,7 @@
   "river": "Rettenbach",
   "section": "Standardstrecke",
   "country": "Austria",
-  "region": null,
+  "region": "Alta Austria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1471",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a99047f6-363a-3839-bc88-a8b2afe3375d.H"
   },
+  "zones": [
+    "Alta Austria",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Germanasca",
   "section": "Campolasalza - Plancia",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -141,6 +141,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=867",
     "rivermapGauge": "https://graph.rivermap.org/calibration/70ccb4b7-fef7-4dd0-be67-c64cd6e0b585.H"
   },
+  "zones": [
+    "Piamonte",
+    "Turín",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

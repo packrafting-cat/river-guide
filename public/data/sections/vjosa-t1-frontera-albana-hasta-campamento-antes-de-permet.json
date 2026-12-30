@@ -3,7 +3,7 @@
   "river": "Vjosa",
   "section": "T1 Frontera Albana hasta campamento antes de Permet",
   "country": "Albania",
-  "region": "Sud de Albania",
+  "region": "Vjosa",
   "area": "Çarçovë",
   "basin": "Vjosa (Aoos)",
   "basinChain": null,
@@ -282,6 +282,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Vjosa",
+    "Gjirokastër"
   ],
   "countries": null,
   "track": {

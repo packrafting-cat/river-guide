@@ -3,7 +3,7 @@
   "river": "Cère",
   "section": "Lamativie gare - Laval de Cère",
   "country": "Francia",
-  "region": null,
+  "region": "Nueva Aquitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=971",
     "rivermapGauge": "https://graph.rivermap.org/calibration/37590bf2-5d7a-485f-8ae4-d9f659a33b25.Q"
   },
+  "zones": [
+    "Nueva Aquitania",
+    "Corrèze",
+    "Occitania",
+    "Lot"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

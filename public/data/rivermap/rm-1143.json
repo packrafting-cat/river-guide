@@ -3,7 +3,7 @@
   "river": "Linth",
   "section": "Mollis - Walensee",
   "country": "Suiza",
-  "region": null,
+  "region": "Glaris",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1143",
     "rivermapGauge": "https://graph.rivermap.org/calibration/c35356b3-ae89-510f-94a9-72d1d89cef6c.Q"
   },
+  "zones": [
+    "Glaris",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Perivoliotis (Aspropotamos)",
   "section": "Upper (Below Agios Nikolaos church/animal farm - Forest road/Mikrolivado)",
   "country": "Grecia",
-  "region": null,
+  "region": "Macedonia Occidental",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,9 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=630"
   },
+  "zones": [
+    "Macedonia Occidental"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Tara",
   "section": "T2. Desde la caseta de venta de tickets del Parque Nacional hasta el fin de Parque Nacional de Durmitor.",
   "country": "Montenegro",
-  "region": "Parque Nacional Durmitor",
+  "region": "Durmitor",
   "area": "Tara",
   "basin": "Danubio",
   "basinChain": "Danubio › Sava › Drina › Tara",
@@ -628,6 +628,11 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Durmitor",
+    "Pljevlja",
+    "Žabljak"
   ],
   "countries": null,
   "track": {

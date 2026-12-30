@@ -88,7 +88,7 @@ async function start(){
     return '<article class="event-card" id="featured-'+esc(e.id)+'">'+eventPhoto(e)+
       '<div class="event-card-body"><div class="event-when"><p class="event-date">'+esc(period(e))+' · '+esc(place(e)||e.expedition?.countries?.join(', ')||'')+'</p>'+badge(e)+'</div><h3>'+esc(e.name)+'</h3>'+
       (e.description?'<p class="event-desc">'+esc(e.description)+'</p>':'')+children.map(c=>'<p class="event-child"><b>'+esc(c.name)+'</b><br>'+esc(period(c))+'</p>').join('')+
-      '<div class="event-actions">'+link(e.registration||e.info||e.url,'Información del evento','btn primary')+' '+(e.expeditionId?link('/expediciones/#'+encodeURIComponent(e.expeditionId),'Ver expedición','btn'):'')+addTo(e)+'</div></div></article>';
+      '<div class="event-actions">'+link(e.registration||e.info||e.url,'Información del evento','btn primary')+' '+(e.expeditionId?link('/expediciones/'+encodeURIComponent(e.expeditionId)+'/','Ver expedición','btn'):'')+addTo(e)+'</div></div></article>';
   }
   if(view==='proximos'){
     const own=all.filter(e=>active(e)&&e.status==='confirmed'&&e.own&&!e.parentId).sort(dateSort).slice(0,3);
@@ -111,7 +111,7 @@ async function start(){
     return '<li class="event-row" id="event-'+esc(e.id)+'"><time>'+esc(period(e))+'</time>'+eventPhoto(e,true)+'<div><h3>'+esc(e.name)+'</h3><small>'+esc([place(e),e.org,types[e.type]].filter(Boolean).join(' · '))+'</small>'+
       (e.parentId&&parents.has(e.parentId)?'<small>Parte de '+esc(parents.get(e.parentId).name)+'</small>':'')+
       (children.length?'<small>'+children.map(c=>esc(c.name)).join(' · ')+'</small>':'')+
-      '<div class="event-links">'+link(e.info||e.url,'Información')+' '+link(e.registration,'Inscripción')+' '+(e.expeditionId?link('/expediciones/#'+encodeURIComponent(e.expeditionId),'Expedición'):'')+
+      '<div class="event-links">'+link(e.info||e.url,'Información')+' '+link(e.registration,'Inscripción')+' '+(e.expeditionId?link('/expediciones/'+encodeURIComponent(e.expeditionId)+'/','Expedición'):'')+
       (e.sections||[]).map(id=>link('/?t='+encodeURIComponent(id),'Tramo: '+id)).join(' ')+' '+addTo(e)+'</div></div>'+badge(e)+'</li>';
   }
   function render(){

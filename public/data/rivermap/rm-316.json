@@ -3,7 +3,7 @@
   "river": "Borne",
   "section": "Petit Bornand - Beffay",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=316",
     "rivermapGauge": "https://graph.rivermap.org/calibration/430ed6d2-af3b-3143-a5c0-0cecf090c14e.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Haute-Savoie",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

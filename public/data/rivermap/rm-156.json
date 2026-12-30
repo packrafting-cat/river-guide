@@ -3,7 +3,7 @@
   "river": "Dreisam",
   "section": "Kirchzarten - Sandfangwehr",
   "country": "Alemania",
-  "region": null,
+  "region": "Baden-Wurtemberg",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=156",
     "rivermapGauge": "https://graph.rivermap.org/calibration/c6252d3e-fd75-40f6-b094-43b7f34a0aba.H"
   },
+  "zones": [
+    "Baden-Wurtemberg"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

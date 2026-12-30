@@ -3,7 +3,7 @@
   "river": "Rabbi",
   "section": "Bivio per Fiumicello - Premilcuore",
   "country": "Italia",
-  "region": null,
+  "region": "Emilia-Romaña",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3021",
     "rivermapGauge": "https://graph.rivermap.org/calibration/40323144-9e10-30fa-86d0-c7f7cc9028f3"
   },
+  "zones": [
+    "Emilia-Romaña",
+    "Forlì-Cesena",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

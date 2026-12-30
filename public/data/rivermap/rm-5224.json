@@ -3,7 +3,7 @@
   "river": "Naßfelder Ache (Gasteiner Ache)",
   "section": "Böckstein Slide",
   "country": "Austria",
-  "region": null,
+  "region": "Salzburgo",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=5224"
   },
+  "zones": [
+    "Salzburgo",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

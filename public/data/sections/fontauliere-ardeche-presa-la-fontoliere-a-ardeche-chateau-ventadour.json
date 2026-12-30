@@ -3,7 +3,7 @@
   "river": "Fontaulière + Ardèche",
   "section": "Presa La Fontolière a Ardeche Chateau Ventadour",
   "country": "Francia",
-  "region": "Afluente Ardecheº",
+  "region": "Ardèche",
   "area": "Fontosliere",
   "basin": "Ródano",
   "basinChain": "Ródano › Ardèche › Fontaulière",
@@ -269,6 +269,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Ardèche"
   ],
   "countries": null,
   "track": {

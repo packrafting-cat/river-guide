@@ -272,6 +272,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Comunitat Valenciana",
+    "Castellón"
+  ],
   "countries": null,
   "track": {
     "km": 3.01,

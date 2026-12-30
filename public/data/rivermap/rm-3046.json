@@ -3,7 +3,7 @@
   "river": "Orba",
   "section": "Lago di Ortiglieto - Località Serralunga",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3046",
     "rivermapGauge": "https://graph.rivermap.org/calibration/1407ddcc-66c6-49dc-a7c2-ee428dffe1ae.H"
   },
+  "zones": [
+    "Piamonte",
+    "Alessandria",
+    "Liguria",
+    "Génova"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

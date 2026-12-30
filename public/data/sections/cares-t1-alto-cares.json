@@ -145,6 +145,10 @@
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/d2424d5a-b68b-11f0-b669-3bb5821238ff",
     "trailCode": "https://thetrailcode.com/rios/cares/aguas-abajo-de-la-presa-de-poncebos-a-las-arenas-de-cabrales"
   },
+  "zones": [
+    "Asturias",
+    "Picos de Europa"
+  ],
   "countries": null,
   "track": {
     "km": 4.51,

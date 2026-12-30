@@ -3,7 +3,7 @@
   "river": "Saane",
   "section": "Schiffenen - Wehr Niederried in der Aare",
   "country": "Suiza",
-  "region": null,
+  "region": "Friburgo",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=23",
     "rivermapGauge": "https://graph.rivermap.org/calibration/9b7a709b-7a63-5fc5-9ad0-77b7b9cfa306.Q"
   },
+  "zones": [
+    "Friburgo",
+    "Berna"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -160,6 +160,12 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Triglav",
+    "Alta Carniola",
+    "Alpes",
+    "Alpes Julianos"
+  ],
   "countries": null,
   "track": {
     "km": 21.36,

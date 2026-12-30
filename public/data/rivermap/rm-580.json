@@ -3,7 +3,7 @@
   "river": "Fium Orbo",
   "section": "Haut (Cavo - Parc accrobranche)",
   "country": "Francia",
-  "region": null,
+  "region": "Córcega",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=580",
     "rivermapGauge": "https://graph.rivermap.org/calibration/45f41668-0191-35f6-bb0a-536599e88dc0.H"
   },
+  "zones": [
+    "Córcega",
+    "Haute-Corse"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

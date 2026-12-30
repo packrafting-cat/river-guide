@@ -3,7 +3,7 @@
   "river": "Coise",
   "section": "Saint Galmier - Saint Denis sur Coise",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=839",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e81c339a-feba-41d8-b4c0-9be6d683ba6a.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Loire"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

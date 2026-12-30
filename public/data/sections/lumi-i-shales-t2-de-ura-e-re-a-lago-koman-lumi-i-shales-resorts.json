@@ -3,7 +3,7 @@
   "river": "Lumi i Shales",
   "section": "T2 De Ura e Re a lago Koman (Lumi i Shales resorts)",
   "country": "Albania",
-  "region": "Parque Nacional de Theth",
+  "region": "Theth",
   "area": "Valle de Lumi i Shales",
   "basin": "Drin",
   "basinChain": "Drin › Shala",
@@ -205,6 +205,10 @@
       "desc": null,
       "src": "auto"
     }
+  ],
+  "zones": [
+    "Theth",
+    "Shkodër"
   ],
   "countries": null,
   "track": {

@@ -3,7 +3,7 @@
   "river": "Tanaro",
   "section": "Confluenza Negrone - Ponte Nava",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,13 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1310",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e9ff7da1-d118-4700-b4b0-33433dc0a15c"
   },
+  "zones": [
+    "Piamonte",
+    "Cuneo",
+    "Liguria",
+    "Imperia",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Kalarritikos + Arachthos",
   "section": "Kalarritikos + Gorgas + Puente",
   "country": "Grecia",
-  "region": "Tzourmerka NP",
+  "region": "Tzoumerka",
   "area": "Plaka",
   "basin": "Arachthos",
   "basinChain": "Arachthos › Kalarritikos",
@@ -96,6 +96,10 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/173510293.kml"
   },
   "companions": [],
+  "zones": [
+    "Tzoumerka",
+    "Epiro"
+  ],
   "countries": null,
   "track": {
     "km": 47.63,

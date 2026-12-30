@@ -3,7 +3,7 @@
   "river": "Litavka",
   "section": "Rejkovice - Lochovice",
   "country": "Chequia",
-  "region": null,
+  "region": "Bohemia Central",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1548",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f78d475b-b768-4a18-92c2-c32166fb9fe1.H"
   },
+  "zones": [
+    "Bohemia Central"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

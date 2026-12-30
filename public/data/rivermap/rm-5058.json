@@ -3,7 +3,7 @@
   "river": "Černá Desná",
   "section": "Vodopády Černé Desné",
   "country": "Chequia",
-  "region": null,
+  "region": "Liberec",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5058",
     "rivermapGauge": "https://graph.rivermap.org/calibration/eb7493b0-ae0a-3805-b3d9-6b37d0751078.Q"
   },
+  "zones": [
+    "Liberec"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

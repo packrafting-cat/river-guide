@@ -3,7 +3,7 @@
   "river": "Arachthos",
   "section": "Arachtos Gorge",
   "country": "Grecia",
-  "region": "Tzourmerka NP",
+  "region": "Tzoumerka",
   "area": "Plaka",
   "basin": "Arachthos",
   "basinChain": null,
@@ -230,6 +230,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Tzoumerka",
+    "Epiro"
   ],
   "countries": null,
   "track": {

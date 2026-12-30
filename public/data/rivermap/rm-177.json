@@ -3,7 +3,7 @@
   "river": "Bolgenach",
   "section": "Engenlochschlucht & Kommatobel (Reute - Stausee)",
   "country": "Austria",
-  "region": null,
+  "region": "Vorarlberg",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=177",
     "rivermapGauge": "https://graph.rivermap.org/calibration/1fb62d57-f991-5b71-8445-c7812386cc55.Q"
   },
+  "zones": [
+    "Vorarlberg",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

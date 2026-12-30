@@ -137,6 +137,12 @@
     "trailCode": "https://thetrailcode.com/rios/gallego/murillo-de-gallego"
   },
   "companions": [],
+  "zones": [
+    "Aragón",
+    "Zaragoza",
+    "Huesca",
+    "Pirineos"
+  ],
   "countries": null,
   "track": {
     "km": 18.18,

@@ -3,7 +3,7 @@
   "river": "Pavone",
   "section": "Montecastelli - Berignone",
   "country": "Italia",
-  "region": null,
+  "region": "Toscana",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3092",
     "rivermapGauge": "https://graph.rivermap.org/calibration/389bb1a6-3cfe-4cee-af4a-ef4edaf37c05.H"
   },
+  "zones": [
+    "Toscana",
+    "Pisa"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

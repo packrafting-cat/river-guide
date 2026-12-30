@@ -3,7 +3,7 @@
   "river": "Eyrieux",
   "section": "Belsentes – Le Nassier",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4969",
     "rivermapGauge": "https://graph.rivermap.org/calibration/431abecd-23f0-413a-a248-3720145c28da.H"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Ardèche"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

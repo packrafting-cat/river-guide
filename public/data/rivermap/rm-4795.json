@@ -3,7 +3,7 @@
   "river": "Wieprzówka",
   "section": "Zagórnik Łupki Skalne",
   "country": "Polonia",
-  "region": null,
+  "region": "Pequeña Polonia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4795",
     "rivermapGauge": "https://graph.rivermap.org/calibration/102b07b0-b525-3c90-946c-b77ea2713f72.Q"
   },
+  "zones": [
+    "Pequeña Polonia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

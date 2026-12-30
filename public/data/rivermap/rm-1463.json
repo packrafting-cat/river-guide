@@ -3,7 +3,7 @@
   "river": "Albula",
   "section": "Unterhalb Tiefencastel (Wehr - Kläranalage)",
   "country": "Suiza",
-  "region": null,
+  "region": "Grisones",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1463",
     "rivermapGauge": "https://graph.rivermap.org/calibration/96a3f8f9-5655-57f6-9978-093d3f3e4da2.Q"
   },
+  "zones": [
+    "Grisones",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

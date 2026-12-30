@@ -3,7 +3,7 @@
   "river": "Vecchio",
   "section": "Gorge Haute (Canaglia - Pont de la N193)",
   "country": "Francia",
-  "region": null,
+  "region": "Córcega",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=577",
     "rivermapGauge": "https://graph.rivermap.org/calibration/daec6cad-9067-4c5e-96db-c8d056a8ebe0.H"
   },
+  "zones": [
+    "Córcega",
+    "Haute-Corse"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

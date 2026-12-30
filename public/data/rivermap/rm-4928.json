@@ -3,7 +3,7 @@
   "river": "Etzgerbach",
   "section": "Mettau - Rhein",
   "country": "Suiza",
-  "region": null,
+  "region": "Argovia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4928",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f2e174e8-83ae-4a7f-8049-dea767a41900.Q"
   },
+  "zones": [
+    "Argovia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

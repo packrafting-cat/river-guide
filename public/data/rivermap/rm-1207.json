@@ -3,7 +3,7 @@
   "river": "Rutor",
   "section": "Promise - La Thuile",
   "country": "Italia",
-  "region": null,
+  "region": "Valle de Aosta",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1207",
     "rivermapGauge": "https://graph.rivermap.org/calibration/6bca419e-73ab-4cff-be46-0adf563f4cea"
   },
+  "zones": [
+    "Valle de Aosta",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

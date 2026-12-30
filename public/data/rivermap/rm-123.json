@@ -3,7 +3,7 @@
   "river": "Verzasca",
   "section": "Obere 2 (Croce - Brione)",
   "country": "Suiza",
-  "region": null,
+  "region": "Tesino",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=123",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a12b5c59-b1f8-513b-bd77-7bc87a7e82cd.Q"
   },
+  "zones": [
+    "Tesino",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

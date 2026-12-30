@@ -3,7 +3,7 @@
   "river": "Kamenice",
   "section": "Upper (Dam section)",
   "country": "Chequia",
-  "region": null,
+  "region": "Liberec",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1163",
     "rivermapGauge": "https://graph.rivermap.org/calibration/afd3ea11-fd5a-32ee-b2ad-f399a72e28e8.Q"
   },
+  "zones": [
+    "Liberec"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

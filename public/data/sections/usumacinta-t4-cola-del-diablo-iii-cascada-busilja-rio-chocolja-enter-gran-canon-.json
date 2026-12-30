@@ -74,6 +74,10 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1yqz_zsgtJPGtLDJSlq2r-3uLSguzuik",
     "trailCode": "https://thetrailcode.com/rios/usumacinta/piedras-negras-a-francisco-i-madero"
   },
+  "zones": [
+    "Chiapas",
+    "Tabasco"
+  ],
   "countries": null,
   "track": {
     "km": 38.12,

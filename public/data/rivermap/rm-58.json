@@ -3,7 +3,7 @@
   "river": "Magliasina",
   "section": "Novaggio - Magliaso",
   "country": "Suiza",
-  "region": null,
+  "region": "Tesino",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=58",
     "rivermapGauge": "https://graph.rivermap.org/calibration/dd686150-fb32-5060-ad2b-2b4e57ec8878.Q"
   },
+  "zones": [
+    "Tesino",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

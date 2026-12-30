@@ -3,7 +3,7 @@
   "river": "Platano",
   "section": "Balvano - Romagnano",
   "country": "Italia",
-  "region": null,
+  "region": "Campania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,13 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3175",
     "rivermapGauge": "https://graph.rivermap.org/calibration/aad2f105-ac82-4f03-a91f-f6fde4b509b2.H"
   },
+  "zones": [
+    "Campania",
+    "Salerno",
+    "Basilicata",
+    "Potenza",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Grosse Emme",
   "section": "Sorbach - Heidbühl",
   "country": "Suiza",
-  "region": null,
+  "region": "Berna",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4959",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f1346453-9ff8-5f10-af89-0a3d32cb10db.Q"
   },
+  "zones": [
+    "Berna",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

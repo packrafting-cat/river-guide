@@ -3,7 +3,7 @@
   "river": "Große Rodl",
   "section": "Obere (Untergeng - Grammastetten)",
   "country": "Austria",
-  "region": null,
+  "region": "Alta Austria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1068",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8ca6204a-fb66-568d-928c-c34376ba1f39.H"
   },
+  "zones": [
+    "Alta Austria"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

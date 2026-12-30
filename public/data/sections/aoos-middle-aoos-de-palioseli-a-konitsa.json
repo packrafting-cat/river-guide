@@ -3,7 +3,7 @@
   "river": "Aoos",
   "section": "Middle Aoos de Palioseli a Konitsa",
   "country": "Grecia",
-  "region": "Epirus",
+  "region": "Epiro",
   "area": "Palioseli",
   "basin": "Vjosa (Aoos)",
   "basinChain": null,
@@ -214,6 +214,9 @@
     "trailCode": "https://thetrailcode.com/rios/aoos/paleosseli-a-konista"
   },
   "companions": [],
+  "zones": [
+    "Epiro"
+  ],
   "countries": null,
   "track": {
     "km": 16.66,

@@ -3,7 +3,7 @@
   "river": "Einig",
   "section": "Tramo sin nombre",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4824",
     "rivermapGauge": "https://graph.rivermap.org/calibration/cbec87ff-1791-5e92-8a4c-680afb5dec78.H"
   },
+  "zones": [
+    "Escocia",
+    "Highland",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

@@ -3,7 +3,7 @@
   "river": "Maira",
   "section": "Ponte per Celle Macra - Lago",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5161",
     "rivermapGauge": "https://graph.rivermap.org/calibration/91ce2678-4673-4e7c-b728-e4181e69ecfd.H"
   },
+  "zones": [
+    "Piamonte",
+    "Cuneo",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

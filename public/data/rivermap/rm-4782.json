@@ -3,7 +3,7 @@
   "river": "Borgne",
   "section": "Les Haudères - Evolène",
   "country": "Suiza",
-  "region": null,
+  "region": "Valais",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=4782"
   },
+  "zones": [
+    "Valais",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

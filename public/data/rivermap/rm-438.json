@@ -3,7 +3,7 @@
   "river": "Moselotte",
   "section": "Thiéfosse - Zainvillers",
   "country": "Francia",
-  "region": null,
+  "region": "Gran Este",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -82,6 +82,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=438",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f78c73f6-23c5-4fd7-9990-e232c668c9e9"
   },
+  "zones": [
+    "Gran Este",
+    "Vosges"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

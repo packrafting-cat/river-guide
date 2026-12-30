@@ -5,6 +5,7 @@
  *   montarSubida(el, { ctx: 'tramo:mijares-…', alAcabar: g.recargar });
  * Los estilos están en /css/fotos.css. A dónde va cada archivo: functions/_lib/fotos.js.
  */
+import { enviar } from './humano.js?v=1';
 import { LADO, LADO_CAL, MAX_ORIGINAL, MAX_WEB, TIPOS, fechaExif, paraVisor, reducir } from './fotos-modelo.js?v=3';
 import * as drive from './fotos-drive.js?v=2';
 import { openGallery } from './gallery.js?v=2';
@@ -20,7 +21,7 @@ function cid(crear) {
 }
 async function api(path, method = 'GET', body) {
   let r;
-  try { r = await fetch(`/api/fotos${path}`, { method, cache: 'no-store', headers: body ? { 'content-type': 'application/json' } : { 'x-rg-cid': cid() }, body: body && JSON.stringify({ ...body, cid: cid(method === 'POST') }) }); } catch { throw new Error('Sin conexión. Vuelve a intentarlo.'); }
+  try { r = await enviar(`/api/fotos${path}`, { method, cache: 'no-store', headers: body ? { 'content-type': 'application/json' } : { 'x-rg-cid': cid() }, body: body && JSON.stringify({ ...body, cid: cid(method === 'POST') }) }); } catch { throw new Error('Sin conexión. Vuelve a intentarlo.'); }
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw Object.assign(new Error(j.error || 'No se ha podido guardar. Vuelve a intentarlo.'), { status: r.status, code: j.code });
   return j;

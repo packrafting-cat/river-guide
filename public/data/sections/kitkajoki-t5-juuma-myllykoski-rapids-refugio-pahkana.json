@@ -3,7 +3,7 @@
   "river": "Kitkajoki",
   "section": "T5 Juuma - Myllykoski Rapids - Refugio Pahkana",
   "country": "Finlandia",
-  "region": "Oulanka NP",
+  "region": "Oulanka",
   "area": "Kuusamo",
   "basin": "Koutajoki (Kovda)",
   "basinChain": "Koutajoki › Kitkajoki",
@@ -432,6 +432,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Oulanka",
+    "Ostrobotnia del Norte"
   ],
   "countries": null,
   "track": {

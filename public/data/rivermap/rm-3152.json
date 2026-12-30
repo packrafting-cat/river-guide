@@ -3,7 +3,7 @@
   "river": "Cornappo",
   "section": "Debellis - Torlano",
   "country": "Italia",
-  "region": null,
+  "region": "Friuli-Venecia Julia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3152",
     "rivermapGauge": "https://graph.rivermap.org/calibration/5201f4a9-4139-4b90-bcba-26b6b96074bd.H"
   },
+  "zones": [
+    "Friuli-Venecia Julia",
+    "Udine",
+    "Alpes",
+    "Alpes Julianos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

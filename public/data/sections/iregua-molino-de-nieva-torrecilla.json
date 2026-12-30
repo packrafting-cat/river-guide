@@ -74,6 +74,9 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "La Rioja"
+  ],
   "countries": null,
   "track": {
     "km": 5.5,

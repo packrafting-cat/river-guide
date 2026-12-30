@@ -213,6 +213,11 @@
   "auto": {
     "start": "gpx"
   },
+  "zones": [
+    "Aragón",
+    "Zaragoza",
+    "Huesca"
+  ],
   "countries": null,
   "track": {
     "km": 18.53,

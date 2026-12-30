@@ -3,7 +3,7 @@
   "river": "Nith",
   "section": "Drumlanrig",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4858",
     "rivermapGauge": "https://graph.rivermap.org/calibration/bf952ad2-48fa-5937-a726-24a0eaef16b2.H"
   },
+  "zones": [
+    "Escocia",
+    "Dumfries y Galloway"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

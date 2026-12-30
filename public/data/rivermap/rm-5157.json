@@ -3,7 +3,7 @@
   "river": "Dezzo",
   "section": "Dezzo di Scalve - Sbarramento",
   "country": "Italia",
-  "region": null,
+  "region": "Lombardía",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,12 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=5157"
   },
+  "zones": [
+    "Lombardía",
+    "Bérgamo",
+    "Alpes",
+    "Brescia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

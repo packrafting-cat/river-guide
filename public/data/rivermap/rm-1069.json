@@ -3,7 +3,7 @@
   "river": "Kleine Rodl",
   "section": "Stausee - Rottenegg",
   "country": "Austria",
-  "region": null,
+  "region": "Alta Austria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1069",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e3f5c382-59c8-32ab-bd2f-4c7165716a0a"
   },
+  "zones": [
+    "Alta Austria"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

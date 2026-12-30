@@ -3,7 +3,7 @@
   "river": "Cem",
   "section": "Lower",
   "country": "Albania",
-  "region": null,
+  "region": "Shkodër",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,9 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=1131"
   },
+  "zones": [
+    "Shkodër"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Maè",
   "section": "Canyon",
   "country": "Italia",
-  "region": null,
+  "region": "Véneto",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,12 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=1301"
   },
+  "zones": [
+    "Véneto",
+    "Belluno",
+    "Alpes",
+    "Dolomitas"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

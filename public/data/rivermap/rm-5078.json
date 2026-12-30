@@ -3,7 +3,7 @@
   "river": "Cirocha",
   "section": "Starina dam - Stakčín",
   "country": "Eslovaquia",
-  "region": null,
+  "region": "Prešov",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5078",
     "rivermapGauge": "https://graph.rivermap.org/calibration/b1e35a3e-680a-31e7-923a-b4e02003e4fe.H"
   },
+  "zones": [
+    "Prešov"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Kolpa",
   "section": "Bosljiva Loka - Kuželj",
   "country": "Eslovenia",
-  "region": null,
+  "region": "Eslovenia Sudoriental",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -82,6 +82,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=734",
     "rivermapGauge": "https://graph.rivermap.org/calibration/7a896106-4f6a-4bcd-94a3-f40438c0ffe8"
   },
+  "zones": [
+    "Eslovenia Sudoriental"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

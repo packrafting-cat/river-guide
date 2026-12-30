@@ -3,7 +3,7 @@
   "river": "Torysa",
   "section": "Nižné Repaše - Tichý Potok",
   "country": "Eslovaquia",
-  "region": null,
+  "region": "Prešov",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5095",
     "rivermapGauge": "https://graph.rivermap.org/calibration/4e46141f-8872-315d-a715-1924f14c21aa.H"
   },
+  "zones": [
+    "Prešov"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -116,6 +116,11 @@
   "auto": {
     "end": "sitio"
   },
+  "zones": [
+    "Galicia",
+    "Lugo",
+    "A Coruña"
+  ],
   "countries": null,
   "track": {
     "km": 8.83,

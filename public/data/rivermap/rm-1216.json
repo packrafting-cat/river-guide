@@ -3,7 +3,7 @@
   "river": "Hérault",
   "section": "Le Mercou - Confluence avec la Vis",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -90,6 +90,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1216",
     "rivermapGauge": "https://graph.rivermap.org/calibration/37501d60-d55b-4f59-ba71-d8dc978bde96"
   },
+  "zones": [
+    "Occitania",
+    "Gard",
+    "Cevennes",
+    "Hérault"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

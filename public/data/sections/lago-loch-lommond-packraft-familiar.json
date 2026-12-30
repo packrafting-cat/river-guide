@@ -97,6 +97,12 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Escocia",
+    "Glasgow",
+    "Stirling",
+    "Highlands"
+  ],
   "countries": [
     "Escocia",
     "Reino Unido"

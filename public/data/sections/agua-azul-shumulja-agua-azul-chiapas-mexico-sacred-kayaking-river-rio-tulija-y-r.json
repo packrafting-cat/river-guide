@@ -255,6 +255,9 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Chiapas"
+  ],
   "countries": null,
   "track": {
     "km": 6.64,

@@ -3,7 +3,7 @@
   "river": "Sorgue",
   "section": "T1 Sorgue superior",
   "country": "Francia",
-  "region": "Avignon",
+  "region": "Vaucluse",
   "area": "Fontaine de Vaucluse",
   "basin": "Ródano",
   "basinChain": "Ródano › Sorgue",
@@ -248,6 +248,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Vaucluse"
   ],
   "countries": null,
   "track": {

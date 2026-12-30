@@ -3,7 +3,7 @@
   "river": "Taugl",
   "section": "Klamm (Strubklamm - Römerbrücke)",
   "country": "Austria",
-  "region": null,
+  "region": "Salzburgo",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -68,6 +68,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=910"
   },
+  "zones": [
+    "Salzburgo",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

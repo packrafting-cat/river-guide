@@ -3,7 +3,7 @@
   "river": "Roya",
   "section": "Pont de Gémion - Breil",
   "country": "Francia",
-  "region": null,
+  "region": "Provenza-Alpes-Costa Azul",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -71,6 +71,11 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=420"
   },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Alpes Marítimos",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

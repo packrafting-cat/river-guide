@@ -3,7 +3,7 @@
   "river": "Luzège",
   "section": "La Vieille Eglise (Pont D89) - Laval sur Luzège (Pont D978)",
   "country": "Francia",
-  "region": null,
+  "region": "Nueva Aquitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=835"
   },
+  "zones": [
+    "Nueva Aquitania",
+    "Corrèze"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

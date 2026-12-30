@@ -3,7 +3,7 @@
   "river": "Engelberger Aa",
   "section": "Strassenbrücke Mettlen - Wolfenschiessen",
   "country": "Suiza",
-  "region": null,
+  "region": "Obwalden",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1286",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a6cc2dc8-5d8b-5be4-900f-c25b432d4062.Q"
   },
+  "zones": [
+    "Obwalden",
+    "Nidwalden",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Golo",
   "section": "Scala di Santa Regina haute (Sous le barrage de Corscia - Ruines de Santa Regina)",
   "country": "Francia",
-  "region": null,
+  "region": "Córcega",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -71,6 +71,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=588"
   },
+  "zones": [
+    "Córcega",
+    "Haute-Corse"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

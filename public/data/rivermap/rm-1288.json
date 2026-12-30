@@ -3,7 +3,7 @@
   "river": "Sihl",
   "section": "Egg - Schindellegi",
   "country": "Suiza",
-  "region": null,
+  "region": "Schwyz",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1288",
     "rivermapGauge": "https://graph.rivermap.org/calibration/eb1cfe4e-e826-5f75-88cf-1d1322e7a061.Q"
   },
+  "zones": [
+    "Schwyz",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

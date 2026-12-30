@@ -3,7 +3,7 @@
   "river": "Siagnole",
   "section": "Mons (D56) - Confluence avec la Siagne (D96)",
   "country": "Francia",
-  "region": null,
+  "region": "Provenza-Alpes-Costa Azul",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -131,6 +131,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=866",
     "rivermapGauge": "https://graph.rivermap.org/calibration/84e6aadc-7b6a-3f96-9bff-f304e4550cd6.H"
   },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Var",
+    "Alpes",
+    "Alpes Marítimos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

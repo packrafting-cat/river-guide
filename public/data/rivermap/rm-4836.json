@@ -3,7 +3,7 @@
   "river": "Gairn",
   "section": "Tramo sin nombre",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4836",
     "rivermapGauge": "https://graph.rivermap.org/calibration/0680929c-4a68-4142-bda2-69f14d201133.H"
   },
+  "zones": [
+    "Escocia",
+    "Aberdeenshire",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

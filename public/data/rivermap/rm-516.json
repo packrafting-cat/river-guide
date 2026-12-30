@@ -3,7 +3,7 @@
   "river": "Brandenberger Ache",
   "section": "Pineggerklamm + Wiesklamm",
   "country": "Austria",
-  "region": null,
+  "region": "Tirol",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=516",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e095f4d0-e074-5092-856c-3cd9d6e79113.H"
   },
+  "zones": [
+    "Tirol",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

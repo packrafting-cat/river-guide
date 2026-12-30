@@ -3,7 +3,7 @@
   "river": "Colorado",
   "section": "Integral Grand Canyon",
   "country": "Estados Unidos",
-  "region": null,
+  "region": "Arizona",
   "area": null,
   "basin": "Colorado",
   "basinChain": null,
@@ -625,6 +625,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Arizona",
+    "Gran Cañón"
   ],
   "countries": null,
   "track": {

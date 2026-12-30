@@ -3,7 +3,7 @@
   "river": "Linth",
   "section": "Schwanden - Ennenda",
   "country": "Suiza",
-  "region": null,
+  "region": "Glaris",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=106",
     "rivermapGauge": "https://graph.rivermap.org/calibration/38dd4cf6-1b70-4177-b647-0301a24b73b4.Q"
   },
+  "zones": [
+    "Glaris",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

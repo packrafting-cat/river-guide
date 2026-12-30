@@ -96,6 +96,10 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Andalucía",
+    "Córdoba"
+  ],
   "countries": null,
   "track": {
     "km": 7.44,

@@ -3,7 +3,7 @@
   "river": "Enns",
   "section": "Gstatterboden",
   "country": "Austria",
-  "region": null,
+  "region": "Estiria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=553",
     "rivermapGauge": "https://graph.rivermap.org/calibration/eb6168be-7edf-5580-91c6-5e8ec33427c6.Q"
   },
+  "zones": [
+    "Estiria",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

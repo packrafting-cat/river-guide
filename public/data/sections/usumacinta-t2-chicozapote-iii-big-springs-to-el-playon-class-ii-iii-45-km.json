@@ -74,6 +74,9 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1yqz_zsgtJPGtLDJSlq2r-3uLSguzuik",
     "trailCode": "https://thetrailcode.com/rios/usumacinta/yaxchilan-a-desempeno"
   },
+  "zones": [
+    "Chiapas"
+  ],
   "countries": null,
   "track": {
     "km": 43.94,

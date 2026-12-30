@@ -3,7 +3,7 @@
   "river": "Sernf",
   "section": "Elm - Engi",
   "country": "Suiza",
-  "region": null,
+  "region": "Glaris",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=103",
     "rivermapGauge": "https://graph.rivermap.org/calibration/592d1526-d8a8-5776-b82a-5164422eda0a.Q"
   },
+  "zones": [
+    "Glaris",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

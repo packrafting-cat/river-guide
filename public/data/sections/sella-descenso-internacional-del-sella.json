@@ -150,6 +150,9 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Asturias"
+  ],
   "countries": null,
   "track": {
     "km": 15.97,

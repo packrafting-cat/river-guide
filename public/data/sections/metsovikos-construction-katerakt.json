@@ -3,7 +3,7 @@
   "river": "Metsovikos",
   "section": "Construction Katerakt",
   "country": "Grecia",
-  "region": "Epirus",
+  "region": "Epiro",
   "area": "Metsovo",
   "basin": "Arachthos",
   "basinChain": "Arachthos › Metsovitikos",
@@ -91,6 +91,9 @@
     "photos": "https://photos.app.goo.gl/MCtgaBzA4xmF5HQo6",
     "wwGuide": "https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/cf00b258-deb1-11ed-bbdd-ef549d574350"
   },
+  "zones": [
+    "Epiro"
+  ],
   "countries": null,
   "track": {
     "km": 2.17,

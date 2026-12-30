@@ -3,7 +3,7 @@
   "river": "Neste d’Aure",
   "section": "St Lary Soulan a Arreau",
   "country": "Francia",
-  "region": "Pirineos centrales",
+  "region": "Pirineos",
   "area": "Neste",
   "basin": "Garona",
   "basinChain": "Garona › Neste",
@@ -407,6 +407,11 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Pirineos",
+    "Occitania",
+    "Hautes-Pyrénées"
   ],
   "countries": null,
   "track": {

@@ -3,7 +3,7 @@
   "river": "Tarn",
   "section": "P4 – Haut Tarn",
   "country": "Francia",
-  "region": "Occitanie",
+  "region": "Occitania",
   "area": "Lozère",
   "basin": "Garona",
   "basinChain": "Garona › Tarn",
@@ -188,6 +188,11 @@
       "desc": "Referencia de cauce OSM; no indica salida. Google Maps: https://www.google.com/maps?q=44.3572222,3.7144444",
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Occitania",
+    "Lozère",
+    "Cevennes"
   ],
   "countries": null,
   "track": {

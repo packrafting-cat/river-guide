@@ -3,7 +3,7 @@
   "river": "Kleine Mühl",
   "section": "Bruckwirt - Obermühl",
   "country": "Austria",
-  "region": null,
+  "region": "Alta Austria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1476",
     "rivermapGauge": "https://graph.rivermap.org/calibration/cc065b20-572a-3dfe-b87c-e2a9c2b61a85"
   },
+  "zones": [
+    "Alta Austria"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

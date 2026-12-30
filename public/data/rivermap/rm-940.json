@@ -3,7 +3,7 @@
   "river": "Piessling",
   "section": "Unterlauf (Roßleithen - Wehr vor Teichl)",
   "country": "Austria",
-  "region": null,
+  "region": "Alta Austria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=940",
     "rivermapGauge": "https://graph.rivermap.org/calibration/ed76798b-8487-5c07-9a9c-73c554bf6f9d.H"
   },
+  "zones": [
+    "Alta Austria",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

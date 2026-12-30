@@ -3,7 +3,7 @@
   "river": "Fella",
   "section": "Dogna - Ponte Peraria",
   "country": "Italia",
-  "region": null,
+  "region": "Friuli-Venecia Julia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4941",
     "rivermapGauge": "https://graph.rivermap.org/calibration/353d33f0-8ac7-491f-8f5d-ad9d01473936.H"
   },
+  "zones": [
+    "Friuli-Venecia Julia",
+    "Udine",
+    "Alpes",
+    "Alpes Julianos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

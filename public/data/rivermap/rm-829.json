@@ -3,7 +3,7 @@
   "river": "Riou Tort",
   "section": "Barrage du Riou Tort - Confluence avec la Maronne",
   "country": "Francia",
-  "region": null,
+  "region": "Nueva Aquitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=829",
     "rivermapGauge": "https://graph.rivermap.org/calibration/b6d3592e-0f10-4a78-a9b6-48f5733bd4bd.H"
   },
+  "zones": [
+    "Nueva Aquitania",
+    "Corrèze",
+    "Auvernia-Ródano-Alpes",
+    "Cantal"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

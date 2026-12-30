@@ -3,7 +3,7 @@
   "river": "Melfa",
   "section": "Gole (Casalvieri - Ponte delle Valli)",
   "country": "Italia",
-  "region": null,
+  "region": "Lacio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3337",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f96d4f00-6632-446f-9050-00ed1e40c9c9.H"
   },
+  "zones": [
+    "Lacio",
+    "Frosinone",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

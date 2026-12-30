@@ -86,6 +86,10 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Castilla-La Mancha",
+    "Cuenca"
+  ],
   "countries": null,
   "track": {
     "km": 9.44,

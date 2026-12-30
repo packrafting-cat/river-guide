@@ -3,7 +3,7 @@
   "river": "Bukovica",
   "section": "Upper",
   "country": "Montenegro",
-  "region": "Savnik",
+  "region": "Šavnik",
   "area": "Komarnica",
   "basin": "Danubio",
   "basinChain": "Danubio › Sava › Drina › Piva",
@@ -77,23 +77,23 @@
     "min": "25",
     "good": "35",
     "max": "45",
-    "units": null,
+    "units": "cm",
     "ranges": [
       {
         "src": "Rivermap",
-        "on": "q",
-        "min": 25,
-        "gmin": 30,
-        "gmax": 40,
-        "max": 45
+        "on": "h",
+        "min": 0.25,
+        "gmin": 0.3,
+        "gmax": 0.4,
+        "max": 0.45
       },
       {
         "src": "whitewater.guide",
-        "on": "q",
-        "min": 25,
-        "max": 45,
-        "gmin": 30,
-        "gmax": 40
+        "on": "h",
+        "min": 0.25,
+        "max": 0.45,
+        "gmin": 0.3,
+        "gmax": 0.4
       }
     ],
     "station": {
@@ -146,6 +146,9 @@
     "wwGuide": "https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/a92e8eac-400a-11f1-8093-1f3521885710",
     "trailCode": "https://thetrailcode.com/rios/bukovica/sector-superior-hasta-el-inicio-del-bukovica-inferior"
   },
+  "zones": [
+    "Šavnik"
+  ],
   "countries": null,
   "track": {
     "km": 7.49,

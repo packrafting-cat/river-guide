@@ -3,7 +3,7 @@
   "river": "Adige/Etsch",
   "section": "Latschander (Laces - Castelbello)",
   "country": "Italia",
-  "region": null,
+  "region": "Trentino-Alto Adigio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=700",
     "rivermapGauge": "https://graph.rivermap.org/calibration/b0ed9770-7329-4122-8cf8-39de13e8100e"
   },
+  "zones": [
+    "Trentino-Alto Adigio",
+    "Bolzano",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

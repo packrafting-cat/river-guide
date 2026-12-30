@@ -3,7 +3,7 @@
   "river": "Grande Eau",
   "section": "Col des Mosses - Aigle",
   "country": "Suiza",
-  "region": null,
+  "region": "Vaud",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -137,6 +137,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=480",
     "rivermapGauge": "https://graph.rivermap.org/calibration/2ab7d1aa-03cc-5dc2-8c49-340d93b5b7e3.Q"
   },
+  "zones": [
+    "Vaud",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

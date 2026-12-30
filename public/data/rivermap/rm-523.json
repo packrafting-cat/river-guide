@@ -3,7 +3,7 @@
   "river": "Reither Ache",
   "section": "Aschau - Kirchberg",
   "country": "Austria",
-  "region": null,
+  "region": "Tirol",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=523",
     "rivermapGauge": "https://graph.rivermap.org/calibration/36a1b6c1-8160-5686-873e-3122c9e4579f"
   },
+  "zones": [
+    "Tirol",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Gave d'Oloron",
   "section": "Moumour - Navarrenx",
   "country": "Francia",
-  "region": null,
+  "region": "Nueva Aquitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5008",
     "rivermapGauge": "https://graph.rivermap.org/calibration/690c7b0d-a9d9-47ff-9617-64b15acca106.H"
   },
+  "zones": [
+    "Nueva Aquitania",
+    "Pyrénées-Atlantiques",
+    "Pirineos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

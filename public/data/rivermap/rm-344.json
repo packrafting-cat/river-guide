@@ -3,7 +3,7 @@
   "river": "Bréda",
   "section": "Ferrière - Pinsot",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,11 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=344"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Isère",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

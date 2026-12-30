@@ -3,7 +3,7 @@
   "river": "Colorado",
   "section": "T4 Grand Canyon. Eminence camp a Kwagunt Camp",
   "country": "Estados Unidos",
-  "region": "Coconino County, Arizona",
+  "region": "Arizona",
   "area": "Marble Canyon",
   "basin": "Colorado",
   "basinChain": null,
@@ -71,7 +71,7 @@
   "highlights": "Día tranquilo con solo dos rápidos el más fuerte un 5 de 10, Kwagunt rapids",
   "description": null,
   "year": 2026,
-  "date": "2026-01-18",
+  "date": "2026-01-19",
   "wikilocId": "242800217",
   "gpxId": "1unJgrnbX49TAnjI6OULJ0IpQ_rtLqD9C",
   "flatwater": false,
@@ -437,6 +437,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Arizona",
+    "Gran Cañón"
   ],
   "countries": null,
   "track": {

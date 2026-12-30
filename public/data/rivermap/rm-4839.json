@@ -3,7 +3,7 @@
   "river": "Girvan",
   "section": "Tramo sin nombre",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4839",
     "rivermapGauge": "https://graph.rivermap.org/calibration/dd611f58-c440-5574-949f-ab359af0a091.H"
   },
+  "zones": [
+    "Escocia",
+    "South Ayrshire"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

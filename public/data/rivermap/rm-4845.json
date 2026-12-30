@@ -3,7 +3,7 @@
   "river": "Garbh Uisge",
   "section": "Leny",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4845",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f43945f8-2c81-50b4-8140-4685519ed621.H"
   },
+  "zones": [
+    "Escocia",
+    "Stirling",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

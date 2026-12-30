@@ -3,7 +3,7 @@
   "river": "Vjosa",
   "section": "Integral Albania",
   "country": "Albania",
-  "region": "Sud de Albania",
+  "region": "Vjosa",
   "area": "Vjosa",
   "basin": "Vjosa",
   "basinChain": null,
@@ -118,6 +118,10 @@
     "edu-munoz",
     "oscar-perez",
     "jose-mijares"
+  ],
+  "zones": [
+    "Vjosa",
+    "Gjirokastër"
   ],
   "countries": null,
   "track": null,

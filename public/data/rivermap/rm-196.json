@@ -3,7 +3,7 @@
   "river": "Bienne",
   "section": "La Rixouse - St. Claude",
   "country": "Francia",
-  "region": null,
+  "region": "Borgoña-Franco Condado",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=196",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a461c3e6-e58f-30f5-af09-7cd7f90986c1.Q"
   },
+  "zones": [
+    "Borgoña-Franco Condado",
+    "Jura"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

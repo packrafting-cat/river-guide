@@ -3,7 +3,7 @@
   "river": "Carza",
   "section": "Carza (impercorribile)",
   "country": "Italia",
-  "region": null,
+  "region": "Toscana",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3133",
     "rivermapGauge": "https://graph.rivermap.org/calibration/0c5cfe03-8812-4193-88e7-ff6338b15d1a"
   },
+  "zones": [
+    "Toscana",
+    "Florencia",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

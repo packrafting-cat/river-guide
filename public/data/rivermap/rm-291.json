@@ -3,7 +3,7 @@
   "river": "Doubs",
   "section": "Gorges du Fourperet (Barrage - Usine Électrique)",
   "country": "Francia",
-  "region": null,
+  "region": "Borgoña-Franco Condado",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -174,6 +174,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=291",
     "rivermapGauge": "https://graph.rivermap.org/calibration/d8e47790-40ad-4dfe-af00-25132be06200.Q"
   },
+  "zones": [
+    "Borgoña-Franco Condado",
+    "Doubs"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

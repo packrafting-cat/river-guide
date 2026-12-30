@@ -3,7 +3,7 @@
   "river": "Ouzom",
   "section": "Ferrières - Pont de l'Arressec",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,13 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1461",
     "rivermapGauge": "https://graph.rivermap.org/calibration/43eb8350-9f76-43fb-a71b-c7d645cea70a.H"
   },
+  "zones": [
+    "Occitania",
+    "Hautes-Pyrénées",
+    "Nueva Aquitania",
+    "Pyrénées-Atlantiques",
+    "Pirineos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

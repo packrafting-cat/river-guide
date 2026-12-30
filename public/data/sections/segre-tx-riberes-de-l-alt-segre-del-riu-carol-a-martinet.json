@@ -94,6 +94,24 @@
   "auto": {
     "end": "sitio"
   },
+  "points": [
+    {
+      "type": "putin",
+      "name": "Santuari de Quadres (aprox.)",
+      "grade": null,
+      "lat": 42.38689,
+      "lon": 1.83937,
+      "pk": 5.89,
+      "desc": "Unos 16 km hasta Martinet. Punto aproximado: comprueba el acceso a la orilla.",
+      "src": "hoja"
+    }
+  ],
+  "zones": [
+    "Cataluña",
+    "Girona",
+    "Pirineos",
+    "Lleida"
+  ],
   "countries": [
     "España",
     "Catalunya"

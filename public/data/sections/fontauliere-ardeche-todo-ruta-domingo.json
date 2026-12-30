@@ -3,7 +3,7 @@
   "river": "Fontaulière + Ardèche",
   "section": "TODO RUTA DOMINGO",
   "country": "Francia",
-  "region": "Ardeche",
+  "region": "Ardèche",
   "area": "Fontosliere",
   "basin": "Ródano",
   "basinChain": "Ródano › Ardèche › Fontaulière",
@@ -213,6 +213,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Ardèche"
   ],
   "countries": null,
   "track": {

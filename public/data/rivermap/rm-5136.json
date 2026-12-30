@@ -3,7 +3,7 @@
   "river": "Schwarzwasser",
   "section": "Breitenbrunn - Antonsthal",
   "country": "Alemania",
-  "region": null,
+  "region": "Sajonia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5136",
     "rivermapGauge": "https://graph.rivermap.org/calibration/4d1ba622-33af-3c01-8573-138b2f541c48.Q"
   },
+  "zones": [
+    "Sajonia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Scheggia",
   "section": "Metanodotto - Pagliericcio",
   "country": "Italia",
-  "region": null,
+  "region": "Toscana",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3107",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8b82ad54-21e5-48f5-b99e-75a1b21b6bd8.H"
   },
+  "zones": [
+    "Toscana",
+    "Arezzo",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

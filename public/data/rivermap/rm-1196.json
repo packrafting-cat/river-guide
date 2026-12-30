@@ -3,7 +3,7 @@
   "river": "Pescara",
   "section": "Frari - Ponte a Livo",
   "country": "Italia",
-  "region": null,
+  "region": "Trentino-Alto Adigio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1196",
     "rivermapGauge": "https://graph.rivermap.org/calibration/3fb1de5e-b75f-4b5a-b09f-fbc94cc67dc3.H"
   },
+  "zones": [
+    "Trentino-Alto Adigio",
+    "Trento",
+    "Bolzano",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Schwarzwasser (Černá)",
   "section": "Luhy - Potůčky",
   "country": "Chequia",
-  "region": null,
+  "region": "Karlovy Vary",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1169",
     "rivermapGauge": "https://graph.rivermap.org/calibration/0b51675e-f4d9-5a26-be34-d48b033717a3.Q"
   },
+  "zones": [
+    "Karlovy Vary"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

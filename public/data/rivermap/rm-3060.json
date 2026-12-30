@@ -3,7 +3,7 @@
   "river": "Candigliano",
   "section": "SS257 km 41.7 - Abbadia di Naro",
   "country": "Italia",
-  "region": null,
+  "region": "Marcas",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3060",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8d8fc852-76e3-401a-9437-34c901ef60aa.H"
   },
+  "zones": [
+    "Marcas",
+    "Pésaro y Urbino",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

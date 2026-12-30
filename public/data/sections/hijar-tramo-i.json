@@ -57,6 +57,9 @@
   "links": {
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/30ed56ba-af12-11ef-b0cc-0b1fcecf0647"
   },
+  "zones": [
+    "Cantabria"
+  ],
   "countries": null,
   "track": {
     "km": 3.06,

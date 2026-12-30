@@ -89,6 +89,10 @@
   "links": {
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/34d2e414-4242-11e8-aa0e-63614d7d382e"
   },
+  "zones": [
+    "Galicia",
+    "Pontevedra"
+  ],
   "countries": null,
   "track": {
     "km": 3.85,

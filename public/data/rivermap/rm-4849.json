@@ -3,7 +3,7 @@
   "river": "Lochy",
   "section": "nr Orchy",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4849",
     "rivermapGauge": "https://graph.rivermap.org/calibration/4e4ec5cd-14d3-5d68-8a73-3624be9cf531.H"
   },
+  "zones": [
+    "Escocia",
+    "Argyll y Bute",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

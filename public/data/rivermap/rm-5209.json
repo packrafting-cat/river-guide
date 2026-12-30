@@ -3,7 +3,7 @@
   "river": "Weiße Elster",
   "section": "Plauen - Elsterberg",
   "country": "Alemania",
-  "region": null,
+  "region": "Sajonia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5209",
     "rivermapGauge": "https://graph.rivermap.org/calibration/334e7a69-54f1-33c3-9f22-25885b4339d0.Q"
   },
+  "zones": [
+    "Sajonia",
+    "Turingia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

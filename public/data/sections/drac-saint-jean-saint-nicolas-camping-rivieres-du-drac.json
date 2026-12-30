@@ -132,6 +132,12 @@
   "auto": {
     "start": "gpx"
   },
+  "zones": [
+    "Alpes",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Ecrins"
+  ],
   "countries": null,
   "track": {
     "km": 14.41,

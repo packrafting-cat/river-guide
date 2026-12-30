@@ -3,7 +3,7 @@
   "river": "Ötztaler Ache",
   "section": "Achestürze (Tumpen - Habichen)",
   "country": "Austria",
-  "region": null,
+  "region": "Tirol",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -82,6 +82,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=271",
     "rivermapGauge": "https://graph.rivermap.org/calibration/7fc9dec9-583c-5615-91dd-71aaecfdf0d0"
   },
+  "zones": [
+    "Tirol",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

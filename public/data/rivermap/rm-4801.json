@@ -3,7 +3,7 @@
   "river": "Avon",
   "section": "Lothian",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4801",
     "rivermapGauge": "https://graph.rivermap.org/calibration/c63c591f-0073-4330-9c33-49dff914b2ad.H"
   },
+  "zones": [
+    "Escocia",
+    "Falkirk"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

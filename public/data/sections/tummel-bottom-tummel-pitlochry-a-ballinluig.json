@@ -1,0 +1,132 @@
+{
+  "id": "tummel-bottom-tummel-pitlochry-a-ballinluig",
+  "river": "Tummel",
+  "section": "Bottom Tummel – Pitlochry a Ballinluig",
+  "country": "Reino Unido",
+  "region": "Escocia",
+  "area": "Grandtully",
+  "basin": "Tummel",
+  "basinChain": null,
+  "putIn": "Pitlochry Theatre (referencia)",
+  "takeOut": "Ballinluig (posible desembarque; pendiente confirmar)",
+  "start": null,
+  "end": null,
+  "km": 8,
+  "duration": "1–2 h (referencia)",
+  "transport": "Dos coches",
+  "extra": null,
+  "books": [
+    {
+      "id": "scottish-white-water",
+      "title": "Scottish White Water: The SCA Guidebook",
+      "river": true,
+      "note": "trata este río",
+      "author": "Scottish Canoe Association",
+      "publisher": "Pesda Press",
+      "year": "2001",
+      "lang": "Inglés",
+      "isbn": "9780953195640",
+      "cover": "/img/libros/scottish-white-water.jpg",
+      "url": "https://www.amazon.es/dp/0953195643"
+    }
+  ],
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "grades": [
+    {
+      "src": "Packrafting.cat",
+      "g": "I-II",
+      "max": 2
+    },
+    {
+      "src": "whitewater.guide",
+      "g": "I-II",
+      "max": 2
+    }
+  ],
+  "category": "Packraft WW I-II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": "1yfOlRlcmjeZUYzfgAtXEShU6N9-0bfhM",
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": "draft",
+  "source": {
+    "sheet": "Rutas",
+    "row": 681
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "20",
+    "good": "51",
+    "max": "180",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.2,
+        "gmin": 0.27,
+        "gmax": 1,
+        "max": 1.8
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.2,
+        "max": 1,
+        "gmin": 0.35,
+        "gmax": 0.75
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "008d3303-b3da-43d1-8f96-a39da84b6c72",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/008d3303-b3da-43d1-8f96-a39da84b6c72"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-river-tummel-scotland",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1VJKwWFDocmNR9eW7-CItoCOna9eTVAM",
+    "rivermap": "https://rivermap.org/hinweise.php?id=4877",
+    "gpx": "https://drive.google.com/uc?export=download&id=1yfOlRlcmjeZUYzfgAtXEShU6N9-0bfhM",
+    "kml": "https://drive.google.com/uc?export=download&id=1Qfwtoz-1EH05nrgmzvlJ50yCAm_VjU0N"
+  },
+  "zones": [
+    "Escocia"
+  ],
+  "countries": [
+    "Reino Unido",
+    "Escocia"
+  ],
+  "track": null,
+  "page": "/rios/tummel/bottom-tummel-pitlochry-a-ballinluig/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

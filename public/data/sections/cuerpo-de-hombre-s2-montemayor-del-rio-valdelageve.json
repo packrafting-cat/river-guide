@@ -101,6 +101,11 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Castilla y León",
+    "Salamanca",
+    "Sierra de Gredos"
+  ],
   "countries": null,
   "track": {
     "km": 8.45,

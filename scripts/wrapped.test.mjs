@@ -6,6 +6,7 @@ import { FLAGS, arranged, example, goalOf, isUsable, portraits, wrapped, placesO
 import { summary } from '../public/js/cifras.js';
 import { fit, polygons, shapes, spots, zones } from '../public/js/wrapped-mapa.js';
 import { RATE, compose, score } from '../public/js/wrapped-musica.js';
+import { readFile } from 'node:fs/promises';
 import { traerFoto } from '../functions/_lib/laminas.js';
 
 const people = [{ id: 'ana', name: 'Ana', owner: 1, km: 900, descents: 50, first: '2010-05-01' }, { id: 'leo', name: 'Leo' }, { id: 'mar', name: 'Mar' }];
@@ -110,4 +111,14 @@ test('«Remado por compañeros»: cuenta para quien iba, no para quien lleva el 
 test('un río frontera suma dos países, no tres', () => {
   const s = summary([row('2026-01-01', 'Doubs', 5, { c: 'Suiza-Francia', cs: ['Suiza-Francia', 'Suiza', 'Francia'] })]); assert.equal(s.countries, 2);
   assert.equal(summary([row('2026-01-01', 'Segre', 5, { cs: ['España', 'Catalunya'] })]).countries, 2);
+});
+
+test('ritmo del vídeo: tres opciones, con los cambios de lámina en compás', async () => {
+  assert.equal(cleanDesign({}).pace, 'normal'); assert.equal(cleanDesign({ pace: 'rapido' }).pace, 'rapido'); assert.equal(cleanDesign({ pace: 'x' }).pace, 'normal');
+  const src = (await readFile(new URL('../public/js/wrapped-video.js', import.meta.url), 'utf8')).match(/export const PACES = [\s\S]*?;\n[\s\S]*?export const bars = .*?;\n[\s\S]*?export const seconds = .*?;\n/)[0].replace(/export /g, '');
+  const { PACES, bars, seconds } = new Function(`const END = 0.8; ${src}; return { PACES, bars, seconds };`)();
+  for (const [k, p] of Object.entries(PACES)) assert.ok(Math.abs(bars(k) / 8 * p.beats - p.hold) < 1e-9, k); // un número entero de pulsos por lámina
+  const list = [{}, { span: 2 }, {}];
+  assert.equal(seconds(list), seconds(list, 'normal')); assert.ok(seconds(list, 'rapido') < seconds(list, 'normal') && seconds(list, 'normal') < seconds(list, 'tranquilo'));
+  assert.equal(seconds(list, 'normal'), 14);
 });

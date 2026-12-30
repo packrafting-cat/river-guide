@@ -3,7 +3,7 @@
   "river": "Drau",
   "section": "Thal - Gailitzenklamm",
   "country": "Austria",
-  "region": null,
+  "region": "Tirol",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=663",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a9ae8e82-9716-5793-9cfd-b6d6f590d77d.H"
   },
+  "zones": [
+    "Tirol",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

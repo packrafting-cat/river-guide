@@ -3,7 +3,7 @@
   "river": "Atna",
   "section": "Upper (Dørålseter - Elgvasslii)",
   "country": "Noruega",
-  "region": null,
+  "region": "Innlandet",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1388",
     "rivermapGauge": "https://graph.rivermap.org/calibration/445d22b9-32e1-53ee-be20-79c9466f516d.Q"
   },
+  "zones": [
+    "Innlandet"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

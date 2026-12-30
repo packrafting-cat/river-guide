@@ -3,7 +3,7 @@
   "river": "Sjevernica",
   "section": "Classic",
   "country": "Montenegro",
-  "region": null,
+  "region": "Kolašin",
   "area": null,
   "basin": "Bojana (Drin-Buna)",
   "basinChain": "Bojana › Lago Skadar › Morača › Mrtvica › Sjevernica (por confirmar)",
@@ -82,6 +82,9 @@
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-sjevernica-montenegro"
   },
+  "zones": [
+    "Kolašin"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/sjevernica/classic/",

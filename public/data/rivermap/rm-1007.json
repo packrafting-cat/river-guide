@@ -3,7 +3,7 @@
   "river": "Roanne",
   "section": "Pont de la D135 - Coopérative viticole",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1007",
     "rivermapGauge": "https://graph.rivermap.org/calibration/9d62201f-ad12-4924-8ff7-75c18ee0cd5e.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Drôme",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

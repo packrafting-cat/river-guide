@@ -3,7 +3,7 @@
   "river": "Mumlava",
   "section": "(Prohibited!)",
   "country": "Chequia",
-  "region": null,
+  "region": "Liberec",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1165",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f3a57172-3058-40fb-b6fe-68689a31eca7.Q"
   },
+  "zones": [
+    "Liberec"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

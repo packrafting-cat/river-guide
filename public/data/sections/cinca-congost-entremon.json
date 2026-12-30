@@ -105,6 +105,11 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/121574574.kml"
   },
   "companions": [],
+  "zones": [
+    "Aragón",
+    "Huesca",
+    "Pirineos"
+  ],
   "countries": null,
   "track": {
     "km": 4.4,

@@ -3,7 +3,7 @@
   "river": "Arc",
   "section": "Orelle - Saint-Michel-de-Maurienne",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5105",
     "rivermapGauge": "https://graph.rivermap.org/calibration/39e1d82a-f17e-4d56-b93a-66ce433625cc.H"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Savoie",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

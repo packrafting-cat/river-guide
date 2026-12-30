@@ -3,7 +3,7 @@
   "river": "Cervo",
   "section": "Gole (Quittengo - Miagliano)",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1153",
     "rivermapGauge": "https://graph.rivermap.org/calibration/b1621ab8-54a0-4920-b09f-a9159a6cc589"
   },
+  "zones": [
+    "Piamonte",
+    "Biella",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

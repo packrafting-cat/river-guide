@@ -429,6 +429,13 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Comunitat Valenciana",
+    "Valencia",
+    "Castilla-La Mancha",
+    "Albacete",
+    "Cuenca"
+  ],
   "countries": null,
   "track": {
     "km": 29.16,

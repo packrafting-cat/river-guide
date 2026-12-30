@@ -3,7 +3,7 @@
   "river": "Lima",
   "section": "T4 Media (Ponte Nero - Ponte militare di Cevoli)",
   "country": "Italia",
-  "region": "Apenins Toscano-Emilians",
+  "region": "Apeninos",
   "area": "Casoli",
   "basin": "Serchio",
   "basinChain": "Serchio › Lima",
@@ -225,6 +225,11 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Apeninos",
+    "Toscana",
+    "Lucca"
   ],
   "countries": null,
   "track": {

@@ -3,7 +3,7 @@
   "river": "Machakhela",
   "section": "T2 Middle",
   "country": "Georgia",
-  "region": "Zeda Chkhutuneti",
+  "region": "Adjara",
   "area": "República Autónoma de Adjara (Ajara)",
   "basin": "Çoruh (Chorokhi)",
   "basinChain": "Chorokhi › Machakhela",
@@ -214,6 +214,9 @@
     "lluis-carbo"
   ],
   "companionsOthers": 2,
+  "zones": [
+    "Adjara"
+  ],
   "countries": null,
   "track": {
     "km": 5.19,

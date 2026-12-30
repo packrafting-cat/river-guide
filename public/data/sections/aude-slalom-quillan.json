@@ -71,6 +71,11 @@
   "links": {
     "eauxVives": "https://www.eauxvives.org/fr/slalom/voir/quillan"
   },
+  "zones": [
+    "Occitania",
+    "Aude",
+    "Pirineos"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/aude/slalom-quillan/",

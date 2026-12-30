@@ -3,7 +3,7 @@
   "river": "Große Ohe",
   "section": "Waldschlucht",
   "country": "Alemania",
-  "region": null,
+  "region": "Baviera",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1074",
     "rivermapGauge": "https://graph.rivermap.org/calibration/7a4a1740-4306-551d-b9bc-f13171d368aa.Q"
   },
+  "zones": [
+    "Baviera"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

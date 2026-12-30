@@ -3,7 +3,7 @@
   "river": "Lizola",
   "section": "Soccia - Micro centrale électrique",
   "country": "Francia",
-  "region": null,
+  "region": "Córcega",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=601"
   },
+  "zones": [
+    "Córcega",
+    "Corse-du-Sud"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

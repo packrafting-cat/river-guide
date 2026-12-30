@@ -3,7 +3,7 @@
   "river": "Ognon",
   "section": "Pont de Miellin - Ternuay",
   "country": "Francia",
-  "region": null,
+  "region": "Borgoña-Franco Condado",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -82,6 +82,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=436",
     "rivermapGauge": "https://graph.rivermap.org/calibration/60f34e33-6f49-4711-b827-e7b6b6dfe20a"
   },
+  "zones": [
+    "Borgoña-Franco Condado",
+    "Haute-Saône"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

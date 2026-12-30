@@ -125,6 +125,11 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9d8e4b03f58295e7024",
     "trailCode": "https://thetrailcode.com/rios/tech/pont-de-la-petite-provence-a-la-pasarela-de-can-day"
   },
+  "zones": [
+    "Occitania",
+    "Pyrénées-Orientales",
+    "Pirineos"
+  ],
   "countries": null,
   "track": {
     "km": 2.63,

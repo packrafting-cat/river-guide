@@ -91,6 +91,10 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Extremadura",
+    "Cáceres"
+  ],
   "countries": null,
   "track": {
     "km": 9.11,

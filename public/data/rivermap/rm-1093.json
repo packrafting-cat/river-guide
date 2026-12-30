@@ -3,7 +3,7 @@
   "river": "Golo",
   "section": "Francardo - Ponte Leccia",
   "country": "Francia",
-  "region": null,
+  "region": "Córcega",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1093",
     "rivermapGauge": "https://graph.rivermap.org/calibration/d937ce95-2c28-46fb-bb07-cdf462fc813d.H"
   },
+  "zones": [
+    "Córcega",
+    "Haute-Corse"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

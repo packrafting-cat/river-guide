@@ -5,8 +5,10 @@
  *   POST /api/propuestas                 → crea { gpx?, fields, stats, contact }  → { id, key }     (público)
  *                                          Sin GPX: hace falta el río y, además, embarque y desembarque o un texto que lo cuente
  *                                          o, para mejorar una ficha publicada, { kind: 'edit', sid, fields (solo lo cambiado), orig, gpx? }
- *   GET  /api/propuestas/<id>?key=…      → la propuesta (para que su autor la vea o la edite)       (clave o admin)
- *   PUT  /api/propuestas/<id>?key=…      → cambia los campos (el autor, mientras está pendiente)   (clave o admin)
+ *   GET  /api/propuestas/mias            → las de la cuenta que lo pide                              (con cuenta)
+ *   GET  /api/propuestas/<id>?key=…      → la propuesta (para que su autor la vea o la edite)       (clave, su cuenta o admin)
+ *   PUT  /api/propuestas/<id>?key=…      → cambia los campos (clave, su cuenta o admin). Si el autor cambia una ya aprobada, vuelve a
+ *                                          «pending» y «orig» guarda lo aprobado, para ver qué ha cambiado. Una ya publicada se cambia con kind «edit».
  *   POST /api/propuestas/ai              → { text, stats, fields } → campos sugeridos por la IA     (público, limitado)
  *   POST /api/propuestas/transcribir     → audio (cuerpo binario) → { text }; el audio no se guarda  (público, limitado)
  *   POST /api/propuestas/uso             → { e } cuenta qué opción de /proponer/ se usa, sin identificar a nadie (público)
@@ -25,11 +27,13 @@ import { fotosDePropuesta } from '../../_lib/fotos.js';
 import { askFicha, checkRiver } from '../../_lib/ai-ficha.js';
 import { cleanCredit, creditColumn } from '../../_lib/credits.js';
 import { allowed, deny } from '../../_lib/auth.js';
-import { identity, proposalOwner, signupOpen } from '../../_lib/accounts.js';
+import { accountId, identity, proposalOwner, signupOpen } from '../../_lib/accounts.js';
 import { assign, authorView, people } from '../../_lib/autor.js';
 import { settle, sectionReader } from '../../_lib/awards.js';
 import { normalizeDescent, ensureDescents } from '../../_lib/descents.js';
-import { notifyAdmins, schema } from '../../_lib/push.js';
+import { noticeNew } from '../../_lib/avisos-equipo.js';
+import { pasar } from '../../_lib/escudo.js';
+import { schema } from '../../_lib/push.js';
 import { wantKind } from '../../_lib/avisos.js';
 import { cleanMail, reach, tellAuthor } from '../../_lib/propuesta-avisos.js';
 import { ensureLinks } from '../../_lib/links.js';
@@ -44,6 +48,9 @@ const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart
 const sha = async (s) => hex(await crypto.subtle.digest('SHA-256', enc.encode(s)));
 const now = () => new Date().toISOString();
 const STATUSES = ['pending', 'approved', 'rejected', 'imported'];
+/** Lo que su autor puede cambiar directamente. */
+const EDITABLE = ['pending', 'approved'];
+const STALE = 'La propuesta ha cambiado mientras la mirabas. Recarga la página para ver lo último.';
 const RAW_MAX = 1.5e6;
 const MAX_PTS = 20000;
 const AI_PER_HOUR = 12;
@@ -165,16 +172,18 @@ function view(r, admin) {
     kind: r.kind || 'new', sid: r.sid || null, orig: JSON.parse(r.orig || '{}'), origin: JSON.parse(r.origin || 'null') };
   if (v.origin) for (const k of Object.keys(v.origin)) if (!ORIGIN[v.origin[k]]) delete v.origin[k];
   if (admin) { v.email = r.email; v.note = r.note; v.credit = r.credit || ''; Object.assign(v, authorView(r)); v.ficha = r.ficha || (JSON.parse(r.assigned || 'null')?.key || '').match(/^c:(.+)/)?.[1] || null; }
-  else delete v.fields.privateNotes;
+  else { delete v.fields.privateNotes; delete v.orig.privateNotes; }
   return v;
 }
 
 async function canEdit(db, request, env, id, url) {
   // Con la clave de la propuesta actúa como autor, aunque en ese navegador haya también una sesión del equipo.
   const key = url.searchParams.get('key') || '';
-  const r = key && await db.prepare('SELECT keyhash FROM proposals WHERE id = ?').bind(id).first();
-  if (r && r.keyhash === await sha(`rg-prop:${key}`)) return { admin: false };
-  return await allowed(request, env, 'propuestas') ? { admin: true } : null;
+  const r = await db.prepare('SELECT keyhash, cid FROM proposals WHERE id = ?').bind(id).first();
+  if (r && key && r.keyhash === await sha(`rg-prop:${key}`)) return { admin: false };
+  if (await allowed(request, env, 'propuestas')) return { admin: true };
+  // Sin clave (otro navegador, o una ruta asignada por el equipo): la cuenta de quien la envió.
+  return r?.cid?.startsWith(accountId('')) && r.cid === await identity(request, env, null) ? { admin: false } : null;
 }
 
 // ---------- IA (Workers AI, binding «AI»; si no está configurado, se dice y ya) ----------
@@ -205,6 +214,8 @@ Reglas:
 async function aiGate(request, env, db) {
   if (!env.AI) return json({ error: 'La ayuda con IA no está disponible ahora mismo.', code: 'no-ai' }, 501);
   const admin = await allowed(request, env, 'propuestas');
+  const stop = await pasar(request, env, db, 'ia');
+  if (stop) return stop;
   const iph = await ipHash(request);
   if (!admin) {
     const since = Date.now() - 3600e3;
@@ -326,7 +337,9 @@ export async function onRequest({ request, env, params }) {
     let sid = null;
     if (edit) {
       sid = String(b.sid || '').slice(0, 120);
-      const ok = sid && /^[a-z0-9-]+$/.test(sid) && env.ASSETS && (await env.ASSETS.fetch(new URL(`/data/sections/${sid}.json`, url)).then((r) => r.ok).catch(() => false));
+      const ok = sid && /^[a-z0-9-]+$/.test(sid) && env.ASSETS && ((await env.ASSETS.fetch(new URL(`/data/sections/${sid}.json`, url)).then((r) => r.ok).catch(() => false))
+        // Ya está en la hoja, pero la guía aún no se ha sincronizado.
+        || !!await db.prepare("SELECT 1 AS x FROM proposals WHERE sid = ? AND status = 'imported'").bind(sid).first());
       if (!ok) return json({ error: 'Tramo no encontrado' }, 404);
     }
     const iph = await ipHash(request);
@@ -343,6 +356,8 @@ export async function onRequest({ request, env, params }) {
     const name = String(b.contact?.name || '').slice(0, 80).trim() || null;
     const email = String(b.contact?.email || '').slice(0, 120).trim() || null;
     const cid = await identity(request, env, null);
+    const stop = await pasar(request, env, db, 'ruta');
+    if (stop) return stop;
     const row = await db.prepare('INSERT INTO proposals (created, updated, status, keyhash, name, email, fields, stats, iph, ai, kind, sid, orig, credit, cid, origin, mail) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id')
       .bind(now(), now(), 'pending', await sha(`rg-prop:${key}`), name, email, JSON.stringify(fields), JSON.stringify(cleanStats(b.stats)), iph, b.ai ? 1 : 0,
         edit ? 'edit' : 'new', sid, edit ? JSON.stringify(cleanFields(b.orig)) : null, edit ? cleanCredit(b.credit) : null, cid,
@@ -355,7 +370,7 @@ export async function onRequest({ request, env, params }) {
     if (!edit) await countUse(db, g ? 'enviada-gpx' : 'enviada-sin-gpx');
     try {
       const what = edit ? `Mejora de ${sid}` : 'Nueva ruta propuesta';
-      await notifyAdmins(db, { title: what, body: `${edit ? `${Object.keys(fields).filter((k) => k !== 'flowSource').length} cambios` : [fields.river, fields.section].filter(Boolean).join(' · ') || 'Sin nombre'}${name ? ` · ${name}` : ''}${!edit && !g ? ' · sin GPX' : ''}`, url: `/admin/propuestas/#${row.id}` });
+      await noticeNew(db, { title: what, body: `${edit ? `${Object.keys(fields).filter((k) => k !== 'flowSource').length} cambios` : [fields.river, fields.section].filter(Boolean).join(' · ') || 'Sin nombre'}${name ? ` · ${name}` : ''}${!edit && !g ? ' · sin GPX' : ''}`, url: `/admin/propuestas/#${row.id}` });
     } catch { /* sin avisos */ }
     return json({ id: row.id, key, gpx: g ? `p${row.id}` : null, km: g?.km ?? null });
   }
@@ -367,6 +382,13 @@ export async function onRequest({ request, env, params }) {
     if (no) return no;
     const { results } = await db.prepare("SELECT p.*, (SELECT COUNT(*) FROM gpx g WHERE g.wid = 'p' || p.id) AS hasGpx, (SELECT companion FROM account_fichas a WHERE 'u:' || a.uid = p.cid) AS ficha FROM proposals p ORDER BY p.id DESC LIMIT 300").all();
     return json({ proposals: results.map((r) => view(r, true)) });
+  }
+
+  if (parts[0] === 'mias' && m === 'GET') {
+    const cid = await identity(request, env, null);
+    if (!cid?.startsWith(accountId(''))) return json({ proposals: [] });
+    const { results } = await db.prepare('SELECT id, created, status, kind, sid, fields FROM proposals WHERE cid = ? ORDER BY id DESC LIMIT 50').bind(cid).all();
+    return json({ proposals: results.map(({ fields, ...x }) => { const f = JSON.parse(fields || '{}'); return { ...x, river: f.river || '', section: f.section || '' }; }) });
   }
 
   const id = Number(parts[0]);
@@ -411,11 +433,14 @@ export async function onRequest({ request, env, params }) {
     if (no) return no;
     const b = await request.json().catch(() => ({}));
     if (!STATUSES.includes(b.status)) return json({ error: 'Estado no válido' }, 400);
-    const previous = await db.prepare('SELECT id, status, kind, sid, name, email, mail, fields, cid FROM proposals WHERE id = ?').bind(id).first();
+    const previous = await db.prepare('SELECT id, status, updated, kind, sid, name, email, mail, fields, cid FROM proposals WHERE id = ?').bind(id).first();
     if (!previous) return json({ error: 'No existe' }, 404);
-    const changed = await db.prepare('UPDATE proposals SET status = ?, note = ?, updated = ? WHERE id = ? AND status = ?')
-      .bind(b.status, String(b.note || '').slice(0, 1000) || null, now(), id, previous.status).run();
-    if (!changed.meta.changes) return json({ error: 'El estado ha cambiado. Recarga la propuesta.' }, 409);
+    if (b.updated && b.updated !== previous.updated) return json({ error: STALE }, 409);
+    const changed = await db.prepare('UPDATE proposals SET status = ?, note = ?, updated = ? WHERE id = ? AND status = ? AND updated IS ?')
+      .bind(b.status, String(b.note || '').slice(0, 1000) || null, now(), id, previous.status, previous.updated).run();
+    if (!changed.meta.changes) return json({ error: STALE }, 409);
+    // Ya revisados, los cambios del autor pasan a ser la versión aprobada.
+    if (previous.kind !== 'edit' && ['approved', 'imported'].includes(b.status)) await db.prepare('UPDATE proposals SET orig = NULL WHERE id = ?').bind(id).run();
     let notification = null;
     // No se repiten avisos al guardar el mismo estado.
     if (previous.status !== b.status) notification = await tellAuthor(db, env, await withRoute(env, url, previous), b.status, url.origin);
@@ -447,8 +472,9 @@ export async function onRequest({ request, env, params }) {
   if (m === 'GET') return json({ ...view(r, who.admin), ...(who.admin ? { reach: await reach(db, env, r).catch(() => null) } : {}) });
 
   if (m === 'PUT') {
-    if (!who.admin && r.status !== 'pending') return json({ error: 'Esta propuesta ya se ha revisado y no se puede cambiar.' }, 409);
+    if (!who.admin && !EDITABLE.includes(r.status)) return json({ error: r.status === 'imported' ? 'Esta ruta ya está en la guía: edítala desde su ficha.' : 'Esta propuesta se descartó y no se puede cambiar.' }, 409);
     const b = await request.json().catch(() => ({}));
+    if (who.admin && b.updated && b.updated !== r.updated) return json({ error: STALE }, 409);
     const newGpx = typeof b.gpx === 'string' && b.gpx.includes('<');
     if (newGpx && b.gpx.length > GPX_MAX) return json({ error: 'El GPX es demasiado grande (máximo 8 MB).' }, 413);
     if (newGpx && !await storeGpx(db, `p${id}`, b.gpx)) return json({ error: 'El GPX no tiene puntos de track.' }, 400);
@@ -456,10 +482,17 @@ export async function onRequest({ request, env, params }) {
     // El administrador puede sustituir todos los campos (replace); el autor solo añade o cambia.
     const fields = who.admin && b.replace ? cleanFields(b.fields || {}) : cleanFields({ ...prev, ...(b.fields || {}), ...(who.admin ? {} : { privateNotes: prev.privateNotes }) });
     const known = JSON.parse(r.origin || 'null'), origin = known || b.origin || who.admin ? mergeOrigin(prev, fields, known || {}, b.origin, who.admin) : null;
-    await db.prepare('UPDATE proposals SET origin = ?, fields = ?, updated = ?, name = COALESCE(?, name), email = COALESCE(?, email), ai = MAX(ai, ?) WHERE id = ?')
-      .bind(origin && JSON.stringify(origin), JSON.stringify(fields), now(), b.contact?.name || null, b.contact?.email || null, b.ai ? 1 : 0, id).run();
+    // Lo que el autor cambia después de aprobarla se vuelve a revisar. «orig» conserva lo aprobado, aunque la cambie varias veces.
+    const again = !who.admin && r.status === 'approved' && (newGpx || [...new Set([...Object.keys(prev), ...Object.keys(fields)])].some((k) => prev[k] !== fields[k]));
+    const status = again ? 'pending' : r.status, orig = again && r.kind !== 'edit' ? JSON.stringify(prev) : r.orig;
+    const saved = await db.prepare('UPDATE proposals SET origin = ?, fields = ?, updated = ?, name = COALESCE(?, name), email = COALESCE(?, email), ai = MAX(ai, ?), status = ?, orig = ? WHERE id = ? AND status = ? AND updated IS ?')
+      .bind(origin && JSON.stringify(origin), JSON.stringify(fields), now(), b.contact?.name || null, b.contact?.email || null, b.ai ? 1 : 0, status, orig, id, r.status, r.updated).run();
+    if (!saved.meta.changes) return json({ error: STALE }, 409);
     if (newGpx && b.stats) await db.prepare('UPDATE proposals SET stats = ? WHERE id = ?').bind(JSON.stringify(cleanStats(b.stats)), id).run();
-    return json({ ok: true });
+    if (again) {
+      try { await noticeNew(db, { title: 'Ruta aprobada, con cambios de su autor', body: [[fields.river, fields.section].filter(Boolean).join(' · '), r.name].filter(Boolean).join(' · '), url: `/admin/propuestas/#${id}` }); } catch { /* sin avisos */ }
+    }
+    return json({ ok: true, status });
   }
   return json({ error: 'Método no permitido' }, 405);
 }

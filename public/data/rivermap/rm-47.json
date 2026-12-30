@@ -3,7 +3,7 @@
   "river": "Plessur",
   "section": "Langwies - Molinis",
   "country": "Suiza",
-  "region": null,
+  "region": "Grisones",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=47",
     "rivermapGauge": "https://graph.rivermap.org/calibration/217b830c-7eee-57a1-b80f-8ea8dcedab09.Q"
   },
+  "zones": [
+    "Grisones",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

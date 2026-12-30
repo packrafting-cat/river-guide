@@ -3,7 +3,7 @@
   "river": "Neez",
   "section": "Station Ourdon - Pont de Lugagnan",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,11 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=1448"
   },
+  "zones": [
+    "Occitania",
+    "Hautes-Pyrénées",
+    "Pirineos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

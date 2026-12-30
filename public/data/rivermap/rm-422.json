@@ -3,7 +3,7 @@
   "river": "Siagne",
   "section": "Usine électrique au dessus de St.Cézaire - St Cassien les bois",
   "country": "Francia",
-  "region": null,
+  "region": "Provenza-Alpes-Costa Azul",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=422",
     "rivermapGauge": "https://graph.rivermap.org/calibration/84e6aadc-7b6a-3f96-9bff-f304e4550cd6.H"
   },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Var",
+    "Alpes Marítimos",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

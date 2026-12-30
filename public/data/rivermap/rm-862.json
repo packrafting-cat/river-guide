@@ -3,7 +3,7 @@
   "river": "Restonica",
   "section": "Haut (Pont de la D623 sous la Bergerie de Grotelle - Pont du camping)",
   "country": "Francia",
-  "region": null,
+  "region": "Córcega",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -73,6 +73,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=862"
   },
+  "zones": [
+    "Córcega",
+    "Haute-Corse"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

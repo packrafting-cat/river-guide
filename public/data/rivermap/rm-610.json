@@ -3,7 +3,7 @@
   "river": "Erymanthos",
   "section": "Lower (Bidiaki - Brdige Elea)",
   "country": "Grecia",
-  "region": null,
+  "region": "Peloponeso",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=610",
     "rivermapGauge": "https://graph.rivermap.org/calibration/cba1a120-201b-3ba3-8993-d6757325ad31"
   },
+  "zones": [
+    "Peloponeso"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

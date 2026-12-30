@@ -3,7 +3,7 @@
   "river": "Gardon",
   "section": "Pont de la Vignette - Pont N106",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -78,6 +78,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1256",
     "rivermapGauge": "https://graph.rivermap.org/calibration/d61277a1-3900-4e1c-8964-342bc7ae2de9"
   },
+  "zones": [
+    "Occitania",
+    "Lozère",
+    "Cevennes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

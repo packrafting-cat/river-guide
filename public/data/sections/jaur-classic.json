@@ -3,7 +3,7 @@
   "river": "Jaur",
   "section": "Classic",
   "country": "Francia",
-  "region": "Sud de Francia",
+  "region": "Occitania",
   "area": "Jaur",
   "basin": "Jaur",
   "basinChain": null,
@@ -65,6 +65,10 @@
   "links": {
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Jaur"
   },
+  "zones": [
+    "Occitania",
+    "Hérault"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/jaur/classic/",

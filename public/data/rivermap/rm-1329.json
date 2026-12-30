@@ -3,7 +3,7 @@
   "river": "Eysse",
   "section": "Pont de la D337 - Saint Martin de Valamas",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1329",
     "rivermapGauge": "https://graph.rivermap.org/calibration/4e9eb73a-61cc-3a9f-83a3-65e1048c588d.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Ardèche"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -106,6 +106,9 @@
     "photos": "https://photos.app.goo.gl/HWfUxvGPtatVdKGB9",
     "riverApp": "https://www.riverapp.net/en/river/6b2286ceb4c1f3fc579e36be"
   },
+  "zones": [
+    "Cantabria"
+  ],
   "countries": null,
   "track": {
     "km": 4.82,

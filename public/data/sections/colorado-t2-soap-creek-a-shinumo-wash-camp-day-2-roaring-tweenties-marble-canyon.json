@@ -3,7 +3,7 @@
   "river": "Colorado",
   "section": "T2 Soap Creek a Shinumo Wash Camp Day 2. Roaring Tweenties Marble Canyon",
   "country": "Estados Unidos",
-  "region": "Coconino County, Arizona",
+  "region": "Arizona",
   "area": "Marble Canyon",
   "basin": "Colorado",
   "basinChain": null,
@@ -760,6 +760,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Arizona",
+    "Gran Cañón"
   ],
   "countries": null,
   "track": {

@@ -255,6 +255,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Aragón",
+    "Huesca",
+    "Pirineos"
+  ],
   "countries": null,
   "track": {
     "km": 20.7,

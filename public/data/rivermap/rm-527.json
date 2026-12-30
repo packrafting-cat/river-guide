@@ -3,7 +3,7 @@
   "river": "Sill",
   "section": "Untere",
   "country": "Austria",
-  "region": null,
+  "region": "Tirol",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=527",
     "rivermapGauge": "https://graph.rivermap.org/calibration/c2f6bb23-390f-517f-a7f2-bd985a5df689.H"
   },
+  "zones": [
+    "Tirol",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Ruisseau des Cors (Haut Alet)",
   "section": "Haute-Garonne - new 10",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5107",
     "rivermapGauge": "https://graph.rivermap.org/calibration/4f04560e-a07f-419a-9cec-132d7973d800.H"
   },
+  "zones": [
+    "Occitania",
+    "Ariège",
+    "Pirineos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

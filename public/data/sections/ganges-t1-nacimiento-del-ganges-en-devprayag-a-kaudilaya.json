@@ -3,7 +3,7 @@
   "river": "Ganges",
   "section": "T1 Nacimiento del Ganges en Devprayag a Kaudilaya",
   "country": "India",
-  "region": "Nueva Delhi",
+  "region": "Uttarakhand",
   "area": "Devprayag",
   "basin": "Ganges",
   "basinChain": null,
@@ -219,6 +219,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Uttarakhand",
+    "Himalaya"
   ],
   "countries": null,
   "track": {

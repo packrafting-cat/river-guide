@@ -68,6 +68,11 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Cataluña",
+    "Lleida",
+    "Pirineos"
+  ],
   "countries": [
     "España",
     "Catalunya"

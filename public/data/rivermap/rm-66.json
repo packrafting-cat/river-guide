@@ -3,7 +3,7 @@
   "river": "Rhône / Rotten",
   "section": "Obere Rhoneschlucht",
   "country": "Suiza",
-  "region": null,
+  "region": "Valais",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=66",
     "rivermapGauge": "https://graph.rivermap.org/calibration/1e994620-b00f-5b2d-812b-30681148376f.Q"
   },
+  "zones": [
+    "Valais",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

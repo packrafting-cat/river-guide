@@ -3,7 +3,7 @@
   "river": "Sanna",
   "section": "Unterhalb Zusammenfluss - Landeck",
   "country": "Austria",
-  "region": "Tirol Austriaco",
+  "region": "Tirol",
   "area": "Landeck",
   "basin": "Danubio",
   "basinChain": "Danubio › Inn › Sanna",
@@ -351,6 +351,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Tirol",
+    "Alpes"
   ],
   "countries": null,
   "track": {

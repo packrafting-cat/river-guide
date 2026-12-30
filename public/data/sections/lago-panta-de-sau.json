@@ -256,6 +256,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Cataluña",
+    "Barcelona"
+  ],
   "countries": [
     "España",
     "Catalunya"

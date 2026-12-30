@@ -3,7 +3,7 @@
   "river": "Entschlige",
   "section": "Pochtenkessel - Achseten",
   "country": "Suiza",
-  "region": null,
+  "region": "Berna",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -117,6 +117,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=255",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8e36c6ba-f3c9-598b-8d4f-5077fc2df6c5.Q"
   },
+  "zones": [
+    "Berna",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

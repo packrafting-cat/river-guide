@@ -3,7 +3,7 @@
   "river": "Krivaja",
   "section": "Olovo – desembarque del GPX BH White Water",
   "country": "Bosnia y Herzegovina",
-  "region": null,
+  "region": "Federación de Bosnia y Herzegovina",
   "area": null,
   "basin": "Bosna",
   "basinChain": "Danubio › Sava › Bosna › Krivaja",
@@ -96,6 +96,10 @@
   "links": {
     "bhWhiteWater": "https://white-water.ba/rivers/krivaja"
   },
+  "zones": [
+    "Federación de Bosnia y Herzegovina",
+    "Zenica-Doboj"
+  ],
   "countries": null,
   "track": {
     "km": 36.82,

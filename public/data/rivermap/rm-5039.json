@@ -3,7 +3,7 @@
   "river": "Nive",
   "section": "Itxassou - Cambo",
   "country": "Francia",
-  "region": null,
+  "region": "Nueva Aquitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5039",
     "rivermapGauge": "https://graph.rivermap.org/calibration/0dd8075a-2443-36af-866d-b786fd6e7670.H"
   },
+  "zones": [
+    "Nueva Aquitania",
+    "Pyrénées-Atlantiques",
+    "Pirineos",
+    "País Vasco francés"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

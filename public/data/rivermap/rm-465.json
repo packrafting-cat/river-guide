@@ -3,7 +3,7 @@
   "river": "Isère",
   "section": "Au dessus de Longefoy - Séez (Usine électrique)",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -85,6 +85,11 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=465"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Savoie",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

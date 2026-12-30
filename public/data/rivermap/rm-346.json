@@ -3,7 +3,7 @@
   "river": "Bourne",
   "section": "Pont de la D531 - La Balme de Rancurel",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=346",
     "rivermapGauge": "https://graph.rivermap.org/calibration/3b5f4c86-2726-3f17-ba0d-245cd045b0d6.H"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Isère",
+    "Drôme",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

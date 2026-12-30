@@ -3,7 +3,7 @@
   "river": "Boite",
   "section": "Spiaggia Verde - Cadin di Sotto",
   "country": "Italia",
-  "region": null,
+  "region": "Véneto",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=689",
     "rivermapGauge": "https://graph.rivermap.org/calibration/65a5247a-a2d1-3249-a0e1-d2ab116cc7bc.H"
   },
+  "zones": [
+    "Véneto",
+    "Belluno",
+    "Alpes",
+    "Dolomitas"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

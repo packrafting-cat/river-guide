@@ -117,6 +117,11 @@
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/212396121.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/212396121.kml"
   },
+  "zones": [
+    "Castilla y León",
+    "Sierra de Gredos",
+    "Ávila"
+  ],
   "countries": null,
   "track": {
     "km": 7.31,

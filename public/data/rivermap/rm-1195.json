@@ -3,7 +3,7 @@
   "river": "Leno di Terragnolo",
   "section": "Tramo sin nombre",
   "country": "Italia",
-  "region": null,
+  "region": "Trentino-Alto Adigio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1195",
     "rivermapGauge": "https://graph.rivermap.org/calibration/b9b8d264-cb64-45cc-b2f7-47c18e881e87.H"
   },
+  "zones": [
+    "Trentino-Alto Adigio",
+    "Trento",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

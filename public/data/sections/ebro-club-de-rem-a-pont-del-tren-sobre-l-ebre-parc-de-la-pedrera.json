@@ -108,6 +108,11 @@
     "cesar-pasadas"
   ],
   "companionsOthers": 1,
+  "zones": [
+    "Cataluña",
+    "Tarragona",
+    "Terres de l’Ebre"
+  ],
   "countries": [
     "España",
     "Catalunya"

@@ -3,7 +3,7 @@
   "river": "Unac",
   "section": "T1 Unac",
   "country": "Bosnia y Herzegovina",
-  "region": null,
+  "region": "Federación de Bosnia y Herzegovina",
   "area": "Parque Nacional Una",
   "basin": "Danubio",
   "basinChain": "Danubio › Sava › Una › Unac",
@@ -94,6 +94,10 @@
     "video": "https://vimeo.com/178814877?fl=pl&fe=sh",
     "trailCode": "https://thetrailcode.com/ca/rius/unac/del-entorno-del-puente-al-camping-de-lucica"
   },
+  "zones": [
+    "Federación de Bosnia y Herzegovina",
+    "Una-Sana"
+  ],
   "countries": null,
   "track": {
     "km": 20.92,

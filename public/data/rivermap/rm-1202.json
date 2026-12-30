@@ -3,7 +3,7 @@
   "river": "Fersina",
   "section": "Gola dell'Orco",
   "country": "Italia",
-  "region": null,
+  "region": "Trentino-Alto Adigio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1202",
     "rivermapGauge": "https://graph.rivermap.org/calibration/eef573c8-c3a5-416f-92df-caa7fbbe0cab.H"
   },
+  "zones": [
+    "Trentino-Alto Adigio",
+    "Trento",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

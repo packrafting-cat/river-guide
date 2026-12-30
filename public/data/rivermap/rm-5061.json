@@ -3,7 +3,7 @@
   "river": "Waldaist",
   "section": "Untere (Schafflmühle - Hohensteg)",
   "country": "Austria",
-  "region": null,
+  "region": "Alta Austria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5061",
     "rivermapGauge": "https://graph.rivermap.org/calibration/d592b872-a84e-37c5-9d1d-fe2365940581.H"
   },
+  "zones": [
+    "Alta Austria"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

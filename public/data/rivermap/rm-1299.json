@@ -3,7 +3,7 @@
   "river": "Rhein",
   "section": "Bangs - Bodensee",
   "country": "Suiza",
-  "region": null,
+  "region": "San Galo",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1299",
     "rivermapGauge": "https://graph.rivermap.org/calibration/49c66fac-90e9-50b0-bde5-9fa371e94884.Q"
   },
+  "zones": [
+    "San Galo",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

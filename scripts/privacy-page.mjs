@@ -11,7 +11,7 @@ export const SECTIONS = [
   ['Lo esencial', [
     'Puedes usar toda la guía sin cuenta y sin darnos ningún dato.',
     'No vendemos datos, no ponemos anuncios y no te seguimos por otras webs.',
-    'Los textos y datos que envías se revisan antes de publicarse, salvo los avisos de peligro, que salen al momento sin decir quién los envía.',
+    'Lo que envías se revisa antes de publicarse. Con tu cuenta, tus valoraciones, votos y avisos de peligro salen al momento; los avisos, como «sin confirmar» y sin decir quién los envía.',
     'Puedes pedirnos en cualquier momento que quitemos tu nombre o tus datos.',
   ]],
   ['Qué guardamos y para qué', [
@@ -27,6 +27,7 @@ export const SECTIONS = [
     'Si denuncias un contenido, lo que escribes. No guardamos quién lo envía. En las quedadas, también a quién has bloqueado: no se lo decimos.',
     'Si dejas tu email al decir «Yo también estuve», lo guardamos cifrado para acabar tu cuenta. Si no la acabas, te lo recordamos una sola vez y lo borramos, como mucho, a las tres semanas.',
     'Una huella de tu dirección IP al enviar algo, para frenar abusos. Se borra automáticamente al cabo de una semana.',
+    'Si llegan muchos envíos sin cuenta a la vez, los que pasan del tope se guardan aparte hasta que el equipo los mira, como mucho 30 días.',
     'Si activas los avisos, la dirección técnica que da tu navegador para enviártelos y qué tramos sigues. Se borra al desactivarlos o cuando deja de funcionar.',
     'Los avisos personales de la campana, como los de un tramo que sigues o una aportación aceptada. Los guardamos tres meses, unidos a tu cuenta si has entrado con ella.',
     'Quedadas: los días que convocas o a los que te apuntas, y lo que escribas sobre el punto de encuentro, coches y material. El río, el día y el nivel los ve cualquiera; el punto de encuentro, solo quien se apunta; tu nombre y el resto, quien tiene cuenta. El punto de encuentro, las notas, los coches y el material se borran 30 días después. En «Tengo ganas de remar» tus fechas y tu zona las ven los socios hasta que pasan.',
@@ -74,11 +75,12 @@ export const SECTIONS = [
   ]],
   ['Lo que se queda en tu navegador', [
     'Sin cuenta, tus favoritos, listas y ajustes se guardan solo en tu dispositivo. Los borradores, siempre. Se borran al borrar los datos del navegador.',
-    'Solo usamos una cookie propia, la que mantiene abierta tu sesión si tienes cuenta. Dura hasta un año y se quita al salir.',
+    'Solo usamos dos cookies propias: la que mantiene abierta tu sesión si tienes cuenta, que dura hasta un año y se quita al salir, y la que recuerda durante una hora que has pasado la comprobación de que eres una persona.',
     'Tu ubicación solo se usa si la pides en el mapa, y no nos llega.',
   ]],
   ['Quién más interviene', [
     'Cloudflare, de Estados Unidos, aloja la guía y su base de datos.',
+    'Si envías algo sin cuenta, Cloudflare (Turnstile) puede comprobar que eres una persona. Para eso ve tu dirección IP y datos técnicos de tu navegador.',
     'Mailjet, con servidores en la Unión Europea, envía los emails para confirmar una dirección, recuperar una cuenta, avisar de que una propuesta está aprobada o de que te han apuntado en un descenso, invitar a un socio o hablarle de su cuenta @packrafting.cat.',
     'Google guarda en Drive las fotos que subes y las cuentas @packrafting.cat.',
     'Los avisos te llegan a través del servicio de tu navegador: Google, Apple, Mozilla o Microsoft.',

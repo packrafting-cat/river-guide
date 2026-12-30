@@ -3,7 +3,7 @@
   "river": "Arros",
   "section": "Gourgue d'Asque - Pont de Bulan",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1442",
     "rivermapGauge": "https://graph.rivermap.org/calibration/094798a5-383c-4cdd-a3f3-4709d1c0003e.H"
   },
+  "zones": [
+    "Occitania",
+    "Hautes-Pyrénées",
+    "Pirineos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

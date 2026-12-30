@@ -3,7 +3,7 @@
   "river": "Doubs",
   "section": "Défilé d'Entreroches - Grotte du Trésor",
   "country": "Francia",
-  "region": null,
+  "region": "Borgoña-Franco Condado",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=448",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a99f32ee-fca6-3c45-96ab-b81bb68e72c8.Q"
   },
+  "zones": [
+    "Borgoña-Franco Condado",
+    "Doubs"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

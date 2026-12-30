@@ -3,7 +3,7 @@
   "river": "Trebbia",
   "section": "Gole (Marsaglia - Bobbio)",
   "country": "Italia",
-  "region": null,
+  "region": "Emilia-Romaña",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3031",
     "rivermapGauge": "https://graph.rivermap.org/calibration/d34d96d4-4e16-423d-a557-65df254b7287.H"
   },
+  "zones": [
+    "Emilia-Romaña",
+    "Piacenza",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

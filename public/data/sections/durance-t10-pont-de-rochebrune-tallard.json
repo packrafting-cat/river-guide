@@ -3,7 +3,7 @@
   "river": "Durance",
   "section": "T10 Pont de Rochebrune - Tallard",
   "country": "Francia",
-  "region": "Ecrins. Alps Franceses",
+  "region": "Ecrins",
   "area": "Rochebrune",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance",
@@ -119,6 +119,12 @@
     "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d5bfcdcc-2925-11e9-b3c9-8bb14ecfd601",
     "trailCode": "https://thetrailcode.com/rios/durance/del-puente-de-rochebrune-a-tallard"
   },
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes"
+  ],
   "countries": null,
   "track": {
     "km": 13.81,

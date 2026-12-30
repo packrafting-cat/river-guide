@@ -54,6 +54,11 @@
   "links": {
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/17d08b06-ab8a-11ef-98f5-d3df2a3cdb71"
   },
+  "zones": [
+    "Castilla y León",
+    "Burgos",
+    "Las Merindades"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/molinar/salto-de-tobera/",

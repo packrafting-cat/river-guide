@@ -3,7 +3,7 @@
   "river": "Erymanthos",
   "section": "Upper 1 (Tripotama - Lambia power station)",
   "country": "Grecia",
-  "region": null,
+  "region": "Grecia Occidental",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=608"
   },
+  "zones": [
+    "Grecia Occidental",
+    "Peloponeso"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

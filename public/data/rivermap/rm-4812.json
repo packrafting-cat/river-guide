@@ -3,7 +3,7 @@
   "river": "Carron",
   "section": "Wester Ross",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4812",
     "rivermapGauge": "https://graph.rivermap.org/calibration/2b7661f7-9a0f-5c16-9a10-3e92ccaa9924.H"
   },
+  "zones": [
+    "Escocia",
+    "Highland",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

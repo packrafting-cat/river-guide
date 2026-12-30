@@ -3,7 +3,7 @@
   "river": "Tay",
   "section": "Kenmore",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -94,6 +94,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4871",
     "rivermapGauge": "https://graph.rivermap.org/calibration/60cf0430-2017-5245-ad61-6a29718f4418.H"
   },
+  "zones": [
+    "Escocia",
+    "Perth y Kinross",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

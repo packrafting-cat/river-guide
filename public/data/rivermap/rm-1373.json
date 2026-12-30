@@ -3,7 +3,7 @@
   "river": "Lutzbach",
   "section": "Unterer (Staumauer Raggal - Thüringen)",
   "country": "Austria",
-  "region": null,
+  "region": "Vorarlberg",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1373",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8bbe6e96-2d81-5231-a0cc-fa465e6e9e02.Q"
   },
+  "zones": [
+    "Vorarlberg",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

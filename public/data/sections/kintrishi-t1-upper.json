@@ -3,7 +3,7 @@
   "river": "Kintrishi",
   "section": "T1 Upper",
   "country": "Georgia",
-  "region": "Chakhati / Kobuleti",
+  "region": "Adjara",
   "area": "República Autónoma de Adjara (Ajara)",
   "basin": "Kintrishi",
   "basinChain": null,
@@ -79,6 +79,9 @@
     "lluis-carbo"
   ],
   "companionsOthers": 1,
+  "zones": [
+    "Adjara"
+  ],
   "countries": null,
   "track": {
     "km": 7.32,

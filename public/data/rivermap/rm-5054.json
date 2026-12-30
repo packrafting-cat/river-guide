@@ -3,7 +3,7 @@
   "river": "Studený potok",
   "section": "Slides",
   "country": "Chequia",
-  "region": null,
+  "region": "Olomouc",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5054",
     "rivermapGauge": "https://graph.rivermap.org/calibration/298e8abf-cb02-3778-89ee-6efda2c1dc87.Q"
   },
+  "zones": [
+    "Olomouc"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Skalice",
   "section": "Varvažov - Orlík",
   "country": "Chequia",
-  "region": null,
+  "region": "Bohemia Meridional",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5132",
     "rivermapGauge": "https://graph.rivermap.org/calibration/cf0d5a47-89fd-4b82-af1e-d7798a696bb5.Q"
   },
+  "zones": [
+    "Bohemia Meridional"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

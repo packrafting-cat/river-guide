@@ -3,7 +3,7 @@
   "river": "Ticino",
   "section": "E.W. Ritom - Rodi-Fiesso",
   "country": "Suiza",
-  "region": null,
+  "region": "Tesino",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=469",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8587dc6f-c6eb-50cf-bdff-680ce982ebca.Q"
   },
+  "zones": [
+    "Tesino",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

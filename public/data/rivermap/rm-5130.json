@@ -3,7 +3,7 @@
   "river": "Rothbach",
   "section": "Steile Meile",
   "country": "Austria",
-  "region": null,
+  "region": "Baja Austria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5130",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8b911554-6640-43c8-bcbb-0f1f5a8549f3.Q"
   },
+  "zones": [
+    "Baja Austria",
+    "Alpes",
+    "Estiria"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

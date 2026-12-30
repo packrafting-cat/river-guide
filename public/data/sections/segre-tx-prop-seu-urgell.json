@@ -71,6 +71,11 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/rio-segre",
     "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633c8"
   },
+  "zones": [
+    "Cataluña",
+    "Lleida",
+    "Pirineos"
+  ],
   "countries": [
     "España",
     "Catalunya"

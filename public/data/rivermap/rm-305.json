@@ -3,7 +3,7 @@
   "river": "Dranse d'Abondance",
   "section": "Abondance - Centfontaine",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=305",
     "rivermapGauge": "https://graph.rivermap.org/calibration/15b3b20d-5c8e-3a17-bcd3-09973dd28764.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Haute-Savoie",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

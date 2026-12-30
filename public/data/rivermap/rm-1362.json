@@ -3,7 +3,7 @@
   "river": "Bernauer Alb",
   "section": "Poche, Bernau - St. Blasien",
   "country": "Alemania",
-  "region": null,
+  "region": "Baden-Wurtemberg",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1362",
     "rivermapGauge": "https://graph.rivermap.org/calibration/3abf948a-35e9-5a29-bec7-06a6addf61f2.H"
   },
+  "zones": [
+    "Baden-Wurtemberg"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

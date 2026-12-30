@@ -1,10 +1,10 @@
 {
- "pages": 5464,
- "missing": 3746,
+ "pages": 6216,
+ "missing": 6112,
  "list": [
   {
    "t": "Menú",
-   "pages": 4570,
+   "pages": 5128,
    "langs": [
     "en",
     "ca",
@@ -16,7 +16,7 @@
   },
   {
    "t": "Remanso",
-   "pages": 4565,
+   "pages": 5123,
    "langs": [
     "en",
     "ca",
@@ -28,7 +28,7 @@
   },
   {
    "t": "RiverMap",
-   "pages": 3037,
+   "pages": 3147,
    "langs": [
     "en",
     "ca",
@@ -40,7 +40,7 @@
   },
   {
    "t": "Lat / Lon",
-   "pages": 2756,
+   "pages": 2945,
    "langs": [
     "en",
     "ca",
@@ -52,7 +52,7 @@
   },
   {
    "t": "/fuentes/",
-   "pages": 2756,
+   "pages": 2945,
    "langs": [
     "en",
     "ca",
@@ -64,7 +64,7 @@
   },
   {
    "t": "(ODbL)",
-   "pages": 2269,
+   "pages": 2267,
    "langs": [
     "en",
     "ca",
@@ -76,7 +76,7 @@
   },
   {
    "t": "ODbL 1.0",
-   "pages": 1873,
+   "pages": 1983,
    "langs": [
     "en",
     "ca",
@@ -88,7 +88,7 @@
   },
   {
    "t": "Nuestro fichero derivado",
-   "pages": 1866,
+   "pages": 1861,
    "langs": [
     "en",
     "ca",
@@ -100,7 +100,7 @@
   },
   {
    "t": "RiverMap.",
-   "pages": 1458,
+   "pages": 1453,
    "langs": [
     "en",
     "ca",
@@ -112,7 +112,7 @@
   },
   {
    "t": "Abrir el tramo en el mapa",
-   "pages": 890,
+   "pages": 1084,
    "langs": [
     "en",
     "ca",
@@ -124,7 +124,7 @@
   },
   {
    "t": "Sergi Tur",
-   "pages": 412,
+   "pages": 441,
    "langs": [
     "en",
     "ca",
@@ -136,7 +136,7 @@
   },
   {
    "t": "· Packrafting.cat",
-   "pages": 411,
+   "pages": 418,
    "langs": [
     "en",
     "ca",
@@ -160,7 +160,7 @@
   },
   {
    "t": "ISBN",
-   "pages": 316,
+   "pages": 341,
    "langs": [
     "en",
     "ca",
@@ -184,7 +184,7 @@
   },
   {
    "t": "Rivers Publishing",
-   "pages": 208,
+   "pages": 222,
    "langs": [
     "en",
     "ca",
@@ -195,8 +195,44 @@
    "example": "/rios/aar/thun-berna/"
   },
   {
+   "t": "libro",
+   "pages": 211,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/agadon/monsagro-puente-nuevo/"
+  },
+  {
+   "t": "Al sur del Pirineo",
+   "pages": 180,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/caudales/"
+  },
+  {
+   "t": "Fernando Alonso y Mario Calvo",
+   "pages": 177,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/agadon/monsagro-puente-nuevo/"
+  },
+  {
    "t": "My Maps",
-   "pages": 153,
+   "pages": 155,
    "langs": [
     "en",
     "ca",
@@ -208,7 +244,7 @@
   },
   {
    "t": "White Water Pyrenees",
-   "pages": 110,
+   "pages": 121,
    "langs": [
     "en",
     "ca",
@@ -220,7 +256,7 @@
   },
   {
    "t": "Patrick Santal (Association Rivières Sauvages)",
-   "pages": 109,
+   "pages": 120,
    "langs": [
     "en",
     "ca",
@@ -231,8 +267,20 @@
    "example": "/rios/ara/broto-fiscal/"
   },
   {
+   "t": "), Riverzone y Jonathan Riddell.",
+   "pages": 119,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/albania/"
+  },
+  {
    "t": "Rivières nature en France",
-   "pages": 98,
+   "pages": 109,
    "langs": [
     "en",
     "ca",
@@ -244,7 +292,7 @@
   },
   {
    "t": "Laurent Nicolet",
-   "pages": 97,
+   "pages": 108,
    "langs": [
     "en",
     "ca",
@@ -256,7 +304,7 @@
   },
   {
    "t": "Topo Dirk©",
-   "pages": 96,
+   "pages": 101,
    "langs": [
     "en",
     "ca",
@@ -268,7 +316,7 @@
   },
   {
    "t": "Topo:",
-   "pages": 96,
+   "pages": 101,
    "langs": [
     "en",
     "ca",
@@ -280,7 +328,7 @@
   },
   {
    "t": "Packrafting.cat: III-IV",
-   "pages": 95,
+   "pages": 96,
    "langs": [
     "en",
     "ca",
@@ -289,6 +337,18 @@
     "pl"
    ],
    "example": "/rios/alberche/t3-puentearco-a-puentenueva-burgohondo-iii-3/"
+  },
+  {
+   "t": "Luis Mora",
+   "pages": 88,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/luis-mora/"
   },
   {
    "t": "ehyd.gv.at (Austria)",
@@ -303,7 +363,7 @@
    "example": "/rios/bolgenach/engenlochschlucht-kommatobel-reute-stausee-rm177/"
   },
   {
-   "t": "Luis Mora",
+   "t": "Highlands",
    "pages": 83,
    "langs": [
     "en",
@@ -312,23 +372,11 @@
     "it",
     "pl"
    ],
-   "example": "/companeros/luis-mora/"
-  },
-  {
-   "t": "libro",
-   "pages": 78,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/alagon/camping-francia-cabaloria/"
+   "example": "/paises/escocia/highlands/"
   },
   {
    "t": "White Water South Alps",
-   "pages": 77,
+   "pages": 80,
    "langs": [
     "en",
     "ca",
@@ -340,7 +388,7 @@
   },
   {
    "t": "Peter Knowles e Ian Beecroft",
-   "pages": 76,
+   "pages": 79,
    "langs": [
     "en",
     "ca",
@@ -352,7 +400,7 @@
   },
   {
    "t": "Packrafting.cat: II-III",
-   "pages": 72,
+   "pages": 77,
    "langs": [
     "en",
     "ca",
@@ -364,7 +412,7 @@
   },
   {
    "t": "Rutas SUP en embalses y ríos",
-   "pages": 66,
+   "pages": 75,
    "langs": [
     "en",
     "ca",
@@ -376,7 +424,7 @@
   },
   {
    "t": "Autoedición",
-   "pages": 64,
+   "pages": 73,
    "langs": [
     "en",
     "ca",
@@ -388,7 +436,7 @@
   },
   {
    "t": "Packrafting.cat: IV",
-   "pages": 63,
+   "pages": 65,
    "langs": [
     "en",
     "ca",
@@ -400,7 +448,7 @@
   },
   {
    "t": "Jules Galende",
-   "pages": 60,
+   "pages": 64,
    "langs": [
     "en",
     "ca",
@@ -412,7 +460,7 @@
   },
   {
    "t": "Carlos Izquierdo",
-   "pages": 56,
+   "pages": 62,
    "langs": [
     "en",
     "ca",
@@ -424,7 +472,7 @@
   },
   {
    "t": "Packrafting.cat: III",
-   "pages": 50,
+   "pages": 54,
    "langs": [
     "en",
     "ca",
@@ -436,7 +484,7 @@
   },
   {
    "t": "Ángel Benedito",
-   "pages": 49,
+   "pages": 53,
    "langs": [
     "en",
     "ca",
@@ -447,8 +495,8 @@
    "example": "/companeros/angel-benedito/"
   },
   {
-   "t": "Al sur del Pirineo",
-   "pages": 47,
+   "t": "Vorarlberg",
+   "pages": 49,
    "langs": [
     "en",
     "ca",
@@ -456,11 +504,11 @@
     "it",
     "pl"
    ],
-   "example": "/caudales/"
+   "example": "/paises/austria/"
   },
   {
    "t": "David Fabregat",
-   "pages": 45,
+   "pages": 48,
    "langs": [
     "en",
     "ca",
@@ -472,7 +520,7 @@
   },
   {
    "t": "Dirk Howing",
-   "pages": 45,
+   "pages": 48,
    "langs": [
     "en",
     "ca",
@@ -483,8 +531,8 @@
    "example": "/companeros/dirk-howing/"
   },
   {
-   "t": "Fernando Alonso y Mario Calvo",
-   "pages": 44,
+   "t": "Main",
+   "pages": 48,
    "langs": [
     "en",
     "ca",
@@ -492,11 +540,11 @@
     "it",
     "pl"
    ],
-   "example": "/rios/alagon/camping-francia-cabaloria/"
+   "example": "/paises/andorra/"
   },
   {
    "t": "Miguel Ángel Hernandez",
-   "pages": 43,
+   "pages": 46,
    "langs": [
     "en",
     "ca",
@@ -507,8 +555,32 @@
    "example": "/companeros/miguel-angel-hernandez/"
   },
   {
+   "t": "Highland",
+   "pages": 46,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/escocia/argyll-y-bute/"
+  },
+  {
+   "t": "Corrèze",
+   "pages": 45,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/francia/"
+  },
+  {
    "t": "Vanessa Boldú",
-   "pages": 42,
+   "pages": 44,
    "langs": [
     "en",
     "ca",
@@ -520,7 +592,7 @@
   },
   {
    "t": "Chris Cuozzo",
-   "pages": 37,
+   "pages": 41,
    "langs": [
     "en",
     "ca",
@@ -529,6 +601,78 @@
     "pl"
    ],
    "example": "/companeros/chris-cuozzo/"
+  },
+  {
+   "t": "Packrafting.cat: II",
+   "pages": 40,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/alberche/burgohondo-navaluenga/"
+  },
+  {
+   "t": "Haute-Savoie",
+   "pages": 39,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/francia/ardeche/"
+  },
+  {
+   "t": "Bolzano",
+   "pages": 39,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/italia/"
+  },
+  {
+   "t": "Fredy",
+   "pages": 37,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/fredy/"
+  },
+  {
+   "t": "Pyrénées-Atlantiques",
+   "pages": 37,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/francia/dordogne/"
+  },
+  {
+   "t": "Samara",
+   "pages": 37,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/rusia/adigueya/"
   },
   {
    "t": "Standardstrecke",
@@ -543,7 +687,7 @@
    "example": "/rios/defereggenbach-schwarzach/"
   },
   {
-   "t": "Packrafting.cat: II",
+   "t": "Borja Ramos",
    "pages": 36,
    "langs": [
     "en",
@@ -552,11 +696,11 @@
     "it",
     "pl"
    ],
-   "example": "/rios/alberche/burgohondo-navaluenga/"
+   "example": "/companeros/borja-ramos/"
   },
   {
    "t": "Kayak en Galicia",
-   "pages": 35,
+   "pages": 36,
    "langs": [
     "en",
     "ca",
@@ -565,6 +709,138 @@
     "pl"
    ],
    "example": "/libros/"
+  },
+  {
+   "t": "Cantal",
+   "pages": 36,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/francia/auvernia-rodano-alpes/"
+  },
+  {
+   "t": "BH White Water",
+   "pages": 36,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/biostica/biostica/"
+  },
+  {
+   "t": "Iván Casanovas",
+   "pages": 35,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/ivan-casanovas/"
+  },
+  {
+   "t": "Javi",
+   "pages": 35,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/javi/"
+  },
+  {
+   "t": "Žilina",
+   "pages": 35,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/eslovaquia/banska-bystrica/"
+  },
+  {
+   "t": "Perm",
+   "pages": 35,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/rusia/adigueya/"
+  },
+  {
+   "t": "Sverdlovsk",
+   "pages": 35,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/rusia/adigueya/"
+  },
+  {
+   "t": "Tver",
+   "pages": 35,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/rusia/adigueya/"
+  },
+  {
+   "t": "Irkutsk",
+   "pages": 35,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/rusia/adigueya/"
+  },
+  {
+   "t": "Kaluga",
+   "pages": 35,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/rusia/adigueya/"
+  },
+  {
+   "t": "Krasnoyarsk",
+   "pages": 35,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/rusia/adigueya/"
   },
   {
    "t": "III+",
@@ -579,19 +855,7 @@
    "example": "/rios/adour/bassin-de-slalom-de-bagneres-de-b-bassin-de-slalom-de-tarbes-rm1399/"
   },
   {
-   "t": "BH White Water",
-   "pages": 35,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/biostica/biostica/"
-  },
-  {
-   "t": "Borja Ramos",
+   "t": "Laia Vidal",
    "pages": 34,
    "langs": [
     "en",
@@ -600,10 +864,10 @@
     "it",
     "pl"
    ],
-   "example": "/companeros/borja-ramos/"
+   "example": "/companeros/laia-vidal/"
   },
   {
-   "t": "Iván Casanovas",
+   "t": "Alpes-de-Haute-Provence",
    "pages": 34,
    "langs": [
     "en",
@@ -612,7 +876,7 @@
     "it",
     "pl"
    ],
-   "example": "/companeros/ivan-casanovas/"
+   "example": "/paises/francia/alpes-de-haute-provence/"
   },
   {
    "t": "Augas de Galicia",
@@ -627,8 +891,8 @@
    "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
   },
   {
-   "t": "Fredy",
-   "pages": 32,
+   "t": "Standard",
+   "pages": 33,
    "langs": [
     "en",
     "ca",
@@ -636,23 +900,11 @@
     "it",
     "pl"
    ],
-   "example": "/companeros/fredy/"
-  },
-  {
-   "t": "Laia Vidal",
-   "pages": 32,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/laia-vidal/"
+   "example": "/paises/argentina/chubut/"
   },
   {
    "t": "Andrés Sio González",
-   "pages": 32,
+   "pages": 33,
    "langs": [
     "en",
     "ca",
@@ -664,7 +916,7 @@
   },
   {
    "t": "Le Canotier",
-   "pages": 32,
+   "pages": 33,
    "langs": [
     "en",
     "ca",
@@ -675,8 +927,32 @@
    "example": "/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"
   },
   {
+   "t": "Liberec",
+   "pages": 32,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/chequia/bohemia-central/"
+  },
+  {
+   "t": "Curro González",
+   "pages": 31,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/curro/"
+  },
+  {
    "t": "Óscar Pérez",
-   "pages": 30,
+   "pages": 31,
    "langs": [
     "en",
     "ca",
@@ -685,6 +961,42 @@
     "pl"
    ],
    "example": "/companeros/oscar-perez/"
+  },
+  {
+   "t": "Gorge",
+   "pages": 31,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/argentina/"
+  },
+  {
+   "t": "Savoie",
+   "pages": 30,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/francia/ardeche/"
+  },
+  {
+   "t": "Trøndelag",
+   "pages": 30,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/noruega/"
   },
   {
    "t": "La vida es silbar",
@@ -699,32 +1011,8 @@
    "example": "/rios/ahansal/ahansal-integral/"
   },
   {
-   "t": "Curro González",
-   "pages": 29,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/curro/"
-  },
-  {
-   "t": "Javi",
-   "pages": 28,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/javi/"
-  },
-  {
    "t": "Cesar Pasadas",
-   "pages": 27,
+   "pages": 28,
    "langs": [
     "en",
     "ca",
@@ -736,7 +1024,7 @@
   },
   {
    "t": "Javi de Alicante",
-   "pages": 25,
+   "pages": 28,
    "langs": [
     "en",
     "ca",
@@ -745,6 +1033,78 @@
     "pl"
    ],
    "example": "/companeros/javi-de-alicante/"
+  },
+  {
+   "t": "Vercelli",
+   "pages": 28,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/italia/"
+  },
+  {
+   "t": "Canyon",
+   "pages": 27,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/argentina/chubut/"
+  },
+  {
+   "t": "· 1 tramo",
+   "pages": 26,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/ayo-soto/"
+  },
+  {
+   "t": "Edu Muñoz",
+   "pages": 25,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/edu-munoz/"
+  },
+  {
+   "t": "Hradec Králové",
+   "pages": 25,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/chequia/bohemia-central/"
+  },
+  {
+   "t": "Guadalajara",
+   "pages": 25,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/espana/albacete/"
   },
   {
    "t": "Henri Denis",
@@ -757,18 +1117,6 @@
     "pl"
    ],
    "example": "/rios/ardeche/astet-aleyrac-rm718/"
-  },
-  {
-   "t": "Edu Muñoz",
-   "pages": 24,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/edu-munoz/"
   },
   {
    "t": "White Water North Alps",
@@ -795,6 +1143,42 @@
    "example": "/rios/ara/paso-de-la-chicane/"
   },
   {
+   "t": "Chris",
+   "pages": 23,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/chris/"
+  },
+  {
+   "t": "Raquel Linares",
+   "pages": 23,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/raquel-linares/"
+  },
+  {
+   "t": "Sergi",
+   "pages": 23,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/expediciones/alpes-2025/"
+  },
+  {
    "t": "Peter Knowles y Pete Bandtock",
    "pages": 23,
    "langs": [
@@ -819,7 +1203,7 @@
    "example": "/rios/bregenzerach/au-bezau-rm1502/"
   },
   {
-   "t": "Gorge",
+   "t": "Prešov",
    "pages": 22,
    "langs": [
     "en",
@@ -828,7 +1212,31 @@
     "it",
     "pl"
    ],
-   "example": "/paises/argentina/"
+   "example": "/paises/eslovaquia/banska-bystrica/"
+  },
+  {
+   "t": "Gran Este",
+   "pages": 22,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/francia/"
+  },
+  {
+   "t": "Verbano-Cusio-Ossola",
+   "pages": 22,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/italia/"
   },
   {
    "t": "Lluís Carbó",
@@ -843,6 +1251,42 @@
    "example": "/companeros/lluis-carbo/"
   },
   {
+   "t": "Vysočina",
+   "pages": 21,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/chequia/bohemia-central/"
+  },
+  {
+   "t": "Vaud",
+   "pages": 21,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/suiza/"
+  },
+  {
+   "t": "Uri",
+   "pages": 21,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/suiza/"
+  },
+  {
    "t": "RiverMap: III-IV",
    "pages": 21,
    "langs": [
@@ -853,6 +1297,18 @@
     "pl"
    ],
    "example": "/rios/allier/p2-saint-etienne-du-vigan-joncheres/"
+  },
+  {
+   "t": "RiverMap: II-III",
+   "pages": 21,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/allier/p4-chapeauroux-pont-d-alleyras/"
   },
   {
    "t": "Klamm",
@@ -867,7 +1323,7 @@
    "example": "/rios/donnersbach/ausleitungsstrecke-rm4935/"
   },
   {
-   "t": "Raquel Linares",
+   "t": "Nicolas Izquierdo",
    "pages": 20,
    "langs": [
     "en",
@@ -876,7 +1332,7 @@
     "it",
     "pl"
    ],
-   "example": "/companeros/raquel-linares/"
+   "example": "/companeros/nicolas/"
   },
   {
    "t": "Ródano › Durance",
@@ -891,7 +1347,7 @@
    "example": "/cuencas/rodano/"
   },
   {
-   "t": "RiverMap: II-III",
+   "t": "Pardubice",
    "pages": 20,
    "langs": [
     "en",
@@ -900,7 +1356,7 @@
     "it",
     "pl"
    ],
-   "example": "/rios/allier/p4-chapeauroux-pont-d-alleyras/"
+   "example": "/paises/chequia/bohemia-central/"
   },
   {
    "t": "RiverMap: III",
@@ -915,8 +1371,8 @@
    "example": "/rios/allier/p5-vieil-allier-pont-d-alleyras-monistrol/"
   },
   {
-   "t": "· 1 tramo",
-   "pages": 20,
+   "t": "Carlow",
+   "pages": 19,
    "langs": [
     "en",
     "ca",
@@ -924,7 +1380,199 @@
     "it",
     "pl"
    ],
-   "example": "/rios/berlin/"
+   "example": "/paises/irlanda/carlow/"
+  },
+  {
+   "t": "Kerry",
+   "pages": 19,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/irlanda/carlow/"
+  },
+  {
+   "t": "Cork",
+   "pages": 19,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/irlanda/carlow/"
+  },
+  {
+   "t": "Galway",
+   "pages": 19,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/irlanda/carlow/"
+  },
+  {
+   "t": "Donegal",
+   "pages": 19,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/irlanda/carlow/"
+  },
+  {
+   "t": "Wicklow",
+   "pages": 19,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/irlanda/carlow/"
+  },
+  {
+   "t": "Waterford",
+   "pages": 19,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/irlanda/carlow/"
+  },
+  {
+   "t": "Sligo",
+   "pages": 19,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/irlanda/carlow/"
+  },
+  {
+   "t": "Tipperary",
+   "pages": 19,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/irlanda/carlow/"
+  },
+  {
+   "t": "Limerick",
+   "pages": 19,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/irlanda/carlow/"
+  },
+  {
+   "t": "Kilkenny",
+   "pages": 19,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/irlanda/carlow/"
+  },
+  {
+   "t": "Clare",
+   "pages": 19,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/irlanda/carlow/"
+  },
+  {
+   "t": "Longford",
+   "pages": 19,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/irlanda/carlow/"
+  },
+  {
+   "t": "Leitrim",
+   "pages": 19,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/irlanda/carlow/"
+  },
+  {
+   "t": "Meath",
+   "pages": 19,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/irlanda/carlow/"
+  },
+  {
+   "t": "Kildare",
+   "pages": 19,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/irlanda/carlow/"
+  },
+  {
+   "t": "Packrafting.cat: I-II",
+   "pages": 19,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/allier/p10-vieille-brioude-auzon/"
   },
   {
    "t": "Rivermap · Upper",
@@ -951,18 +1599,6 @@
    "example": "/companeros/bryan/"
   },
   {
-   "t": "Chris",
-   "pages": 18,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/chris/"
-  },
-  {
    "t": "Holt",
    "pages": 18,
    "langs": [
@@ -973,18 +1609,6 @@
     "pl"
    ],
    "example": "/companeros/holt/"
-  },
-  {
-   "t": "Nicolas Izquierdo",
-   "pages": 18,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/nicolas/"
   },
   {
    "t": "Ramon",
@@ -1011,6 +1635,18 @@
    "example": "/libros/"
   },
   {
+   "t": "Scottish White Water: The SCA Guidebook",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/libros/"
+  },
+  {
    "t": "Kayak Cévennes",
    "pages": 18,
    "langs": [
@@ -1023,6 +1659,246 @@
    "example": "/libros/"
   },
   {
+   "t": "Azuay",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/ecuador/azuay/"
+  },
+  {
+   "t": "Tungurahua",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/ecuador/azuay/"
+  },
+  {
+   "t": "Morona Santiago",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/ecuador/azuay/"
+  },
+  {
+   "t": "Santo Domingo de los Tsáchilas",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/ecuador/azuay/"
+  },
+  {
+   "t": "Pastaza",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/ecuador/azuay/"
+  },
+  {
+   "t": "Napo",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/ecuador/azuay/"
+  },
+  {
+   "t": "Pichincha",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/ecuador/azuay/"
+  },
+  {
+   "t": "Sucumbíos",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/ecuador/azuay/"
+  },
+  {
+   "t": "Cotopaxi",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/ecuador/azuay/"
+  },
+  {
+   "t": "Imbabura",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/ecuador/azuay/"
+  },
+  {
+   "t": "Zamora Chinchipe",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/ecuador/azuay/"
+  },
+  {
+   "t": "El Oro",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/ecuador/azuay/"
+  },
+  {
+   "t": "Orellana",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/ecuador/azuay/"
+  },
+  {
+   "t": "Loja",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/ecuador/azuay/"
+  },
+  {
+   "t": "Esmeraldas",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/ecuador/azuay/"
+  },
+  {
+   "t": "Chimborazo",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/ecuador/azuay/"
+  },
+  {
+   "t": "Banská Bystrica",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/eslovaquia/banska-bystrica/"
+  },
+  {
+   "t": "Cáceres",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/espana/caceres/"
+  },
+  {
+   "t": "Jura",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/francia/borgona-franco-condado/"
+  },
+  {
+   "t": "Belluno",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/italia/"
+  },
+  {
    "t": "Wasserfallstrecke",
    "pages": 18,
    "langs": [
@@ -1033,6 +1909,18 @@
     "pl"
    ],
    "example": "/rios/defereggenbach-schwarzach/"
+  },
+  {
+   "t": "Pesda Press",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/dochart/falls-of-dochart/"
   },
   {
    "t": "Oberlauf",
@@ -1059,6 +1947,18 @@
    "example": "/rios/mar/ampolla-far-del-fangar-mejilloneras-badia/"
   },
   {
+   "t": "Alvaro",
+   "pages": 17,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/alvaro/"
+  },
+  {
    "t": "Edu Porras",
    "pages": 17,
    "langs": [
@@ -1083,7 +1983,7 @@
    "example": "/companeros/sam/"
   },
   {
-   "t": "Packrafting.cat: I-II",
+   "t": "Ústí nad Labem",
    "pages": 17,
    "langs": [
     "en",
@@ -1092,7 +1992,19 @@
     "it",
     "pl"
    ],
-   "example": "/rios/allier/p10-vieille-brioude-auzon/"
+   "example": "/paises/chequia/bohemia-central/"
+  },
+  {
+   "t": "Ain",
+   "pages": 17,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/francia/auvernia-rodano-alpes/"
   },
   {
    "t": "Oberer",
@@ -1105,6 +2017,18 @@
     "pl"
    ],
    "example": "/rios/argenbach/"
+  },
+  {
+   "t": "Packrafting.cat: V",
+   "pages": 17,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/ayasse/pontboset-frontiere/"
   },
   {
    "t": "Tom Martin y Duwain Whitis",
@@ -1129,6 +2053,18 @@
     "pl"
    ],
    "example": "/rios/colorado/integral-grand-canyon/"
+  },
+  {
+   "t": "Scottish Canoe Association",
+   "pages": 17,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/dochart/falls-of-dochart/"
   },
   {
    "t": "Ardez",
@@ -1311,6 +2247,18 @@
    "example": "/rios/inn/ardez-rm26/"
   },
   {
+   "t": "Josep Vilella",
+   "pages": 16,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/josep-vilella/"
+  },
+  {
    "t": "Alpes-Dauphiné, guide Caskaboulons",
    "pages": 16,
    "langs": [
@@ -1323,7 +2271,7 @@
    "example": "/libros/"
   },
   {
-   "t": "Scottish White Water: The SCA Guidebook",
+   "t": "III (V)",
    "pages": 16,
    "langs": [
     "en",
@@ -1332,10 +2280,10 @@
     "it",
     "pl"
    ],
-   "example": "/libros/"
+   "example": "/paises/canada/columbia-britanica/"
   },
   {
-   "t": "Standard",
+   "t": "Barcelona",
    "pages": 16,
    "langs": [
     "en",
@@ -1344,7 +2292,43 @@
     "it",
     "pl"
    ],
-   "example": "/paises/argentina/"
+   "example": "/paises/catalunya/barcelona/"
+  },
+  {
+   "t": "Pyrénées-Orientales",
+   "pages": 16,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/francia/ariege/"
+  },
+  {
+   "t": "Udine",
+   "pages": 16,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/italia/"
+  },
+  {
+   "t": "Telemark",
+   "pages": 16,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/noruega/"
   },
   {
    "t": "Waldschlucht",
@@ -1383,19 +2367,7 @@
    "example": "/rios/aveyron/compolibat-villefranche-de-rouergue/"
   },
   {
-   "t": "Pesda Press",
-   "pages": 16,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/dochart/falls-of-dochart/"
-  },
-  {
-   "t": "Alvaro",
+   "t": "Andoni",
    "pages": 15,
    "langs": [
     "en",
@@ -1404,19 +2376,7 @@
     "it",
     "pl"
    ],
-   "example": "/companeros/alvaro/"
-  },
-  {
-   "t": "Josep Vilella",
-   "pages": 15,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/josep-vilella/"
+   "example": "/companeros/andoni/"
   },
   {
    "t": "Juan Mut",
@@ -1467,6 +2427,42 @@
    "example": "/libros/"
   },
   {
+   "t": "Zlín",
+   "pages": 15,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/chequia/bohemia-central/"
+  },
+  {
+   "t": "Cuneo",
+   "pages": 15,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/italia/"
+  },
+  {
+   "t": "Massa-Carrara",
+   "pages": 15,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/italia/"
+  },
+  {
    "t": "RiverApp: III-IV",
    "pages": 15,
    "langs": [
@@ -1477,30 +2473,6 @@
     "pl"
    ],
    "example": "/rios/aude/t1-escouloubre-usson/"
-  },
-  {
-   "t": "Packrafting.cat: V",
-   "pages": 15,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/ayasse/pontboset-frontiere/"
-  },
-  {
-   "t": "Scottish Canoe Association",
-   "pages": 15,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/dochart/falls-of-dochart/"
   },
   {
    "t": "Stéphane Roux, Lionel Fine y Jérôme Guerry",
@@ -1515,18 +2487,6 @@
    "example": "/rios/drac/clasico-mekong-camping-rives-du-drac-a-pont-guinguette/"
   },
   {
-   "t": "Andoni",
-   "pages": 14,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/andoni/"
-  },
-  {
    "t": "Ebro › Segre › Cinca › Esera",
    "pages": 14,
    "langs": [
@@ -1537,6 +2497,114 @@
     "pl"
    ],
    "example": "/cuencas/ebro/"
+  },
+  {
+   "t": "Gjirokastër",
+   "pages": 14,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/albania/berat/"
+  },
+  {
+   "t": "III (IV+)",
+   "pages": 14,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/canada/"
+  },
+  {
+   "t": "(Prohibited!)",
+   "pages": 14,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/chequia/hradec-kralove/"
+  },
+  {
+   "t": "Aberdeenshire",
+   "pages": 14,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/escocia/"
+  },
+  {
+   "t": "Queyras",
+   "pages": 14,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/francia/alpes/"
+  },
+  {
+   "t": "Loire",
+   "pages": 14,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/francia/auvernia-rodano-alpes/"
+  },
+  {
+   "t": "Pljevlja",
+   "pages": 14,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/"
+  },
+  {
+   "t": "Møre og Romsdal",
+   "pages": 14,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/noruega/"
+  },
+  {
+   "t": "Buskerud",
+   "pages": 14,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/noruega/"
   },
   {
    "t": "Franz Bettinger",
@@ -1623,7 +2691,7 @@
    "example": "/cuencas/ebro/"
   },
   {
-   "t": "Main",
+   "t": "Žabljak",
    "pages": 13,
    "langs": [
     "en",
@@ -1632,7 +2700,7 @@
     "it",
     "pl"
    ],
-   "example": "/paises/andorra/"
+   "example": "/paises/"
   },
   {
    "t": "RiverMap: III (IV)",
@@ -1695,6 +2763,42 @@
    "example": "/companeros/ester/"
   },
   {
+   "t": "Jose Mijares",
+   "pages": 12,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/jose-mijares/"
+  },
+  {
+   "t": "Josemi Fortea",
+   "pages": 12,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/josemi-fortea/"
+  },
+  {
+   "t": "Nuria Izquierdo",
+   "pages": 12,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/nuria/"
+  },
+  {
    "t": "Ebro › Segre",
    "pages": 12,
    "langs": [
@@ -1707,7 +2811,7 @@
    "example": "/cuencas/ebro/"
   },
   {
-   "t": "Canyon",
+   "t": "Zenica-Doboj",
    "pages": 12,
    "langs": [
     "en",
@@ -1716,7 +2820,67 @@
     "it",
     "pl"
    ],
-   "example": "/paises/argentina/"
+   "example": "/paises/bosnia-y-herzegovina/canton-de-bosnia-central/"
+  },
+  {
+   "t": "Košice",
+   "pages": 12,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/eslovaquia/banska-bystrica/"
+  },
+  {
+   "t": "Toledo",
+   "pages": 12,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/espana/albacete/"
+  },
+  {
+   "t": "Gävleborg",
+   "pages": 12,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/"
+  },
+  {
+   "t": "Arezzo",
+   "pages": 12,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/italia/"
+  },
+  {
+   "t": "Lucca",
+   "pages": 12,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/italia/"
   },
   {
    "t": "Rivermap · Lower",
@@ -1899,6 +3063,30 @@
    "example": "/rios/golo/bas-barchetta-casamozza-rm777/"
   },
   {
+   "t": "Abel",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/abel/"
+  },
+  {
+   "t": "Max",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/el-holandes-errante/"
+  },
+  {
    "t": "Javi infantes",
    "pages": 11,
    "langs": [
@@ -1909,18 +3097,6 @@
     "pl"
    ],
    "example": "/companeros/javi-infantes/"
-  },
-  {
-   "t": "Josemi Fortea",
-   "pages": 11,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/josemi-fortea/"
   },
   {
    "t": "Ródano › Durance › Ubaye",
@@ -1959,7 +3135,7 @@
    "example": "/cuencas/tajo/"
   },
   {
-   "t": "(Prohibited!)",
+   "t": "Vlorë",
    "pages": 11,
    "langs": [
     "en",
@@ -1968,7 +3144,151 @@
     "it",
     "pl"
    ],
-   "example": "/paises/chequia/"
+   "example": "/paises/albania/berat/"
+  },
+  {
+   "t": "Aysén",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/chile/aysen/"
+  },
+  {
+   "t": "La Araucanía",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/chile/aysen/"
+  },
+  {
+   "t": "Los Lagos",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/chile/aysen/"
+  },
+  {
+   "t": "Maule",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/chile/aysen/"
+  },
+  {
+   "t": "Biobío",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/chile/aysen/"
+  },
+  {
+   "t": "Ñuble",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/chile/aysen/"
+  },
+  {
+   "t": "O'Higgins",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/chile/aysen/"
+  },
+  {
+   "t": "Valparaíso",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/chile/aysen/"
+  },
+  {
+   "t": "Waterfall",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/chile/"
+  },
+  {
+   "t": "Meta",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/colombia/antioquia/"
+  },
+  {
+   "t": "Haute-Vienne",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/francia/dordogne/"
+  },
+  {
+   "t": "Salerno",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/italia/"
   },
   {
    "t": "Perthshire",
@@ -2281,1326 +3601,6 @@
     "pl"
    ],
    "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
-  },
-  {
-   "t": "Nuria Izquierdo",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/nuria/"
-  },
-  {
-   "t": "Garona › Tarn",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/cuencas/garona/"
-  },
-  {
-   "t": "Soča from Source to Sea – Paddling Guidebook",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/libros/"
-  },
-  {
-   "t": "The Welsh Rivers",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/libros/"
-  },
-  {
-   "t": "«Allier»",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/allier/p1-allier-superieur/"
-  },
-  {
-   "t": "HCMR (Grecia)",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/aoos/middle-aoos-de-palioseli-a-konitsa/"
-  },
-  {
-   "t": "Bujaruelo - Puente de Sta. Helena",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/ara/broto-fiscal/"
-  },
-  {
-   "t": "ACA (Catalunya)",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/cardener/t1-presa-llosa-de-cavall-a-olius/"
-  },
-  {
-   "t": "Sassis - Pont de la Reine",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/gave-de-pau/"
-  },
-  {
-   "t": "Bjørke",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/raundalselvi/bj-rke-rm5237/"
-  },
-  {
-   "t": "Upper (Mjølfjell)",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/raundalselvi/bj-rke-rm5237/"
-  },
-  {
-   "t": "Reime",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/raundalselvi/bj-rke-rm5237/"
-  },
-  {
-   "t": "Skytebanen",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/raundalselvi/bj-rke-rm5237/"
-  },
-  {
-   "t": "Playrun (Urland-meringen)",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/raundalselvi/bj-rke-rm5237/"
-  },
-  {
-   "t": "Rastalia",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/raundalselvi/bj-rke-rm5237/"
-  },
-  {
-   "t": "Marine",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/raundalselvi/bj-rke-rm5237/"
-  },
-  {
-   "t": "Vetle Helvete",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/raundalselvi/bj-rke-rm5237/"
-  },
-  {
-   "t": "Melkejuvet",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/raundalselvi/bj-rke-rm5237/"
-  },
-  {
-   "t": "Reuss",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/reuss/amsteg-autobahnrastplatz-erstfeld-rm35/"
-  },
-  {
-   "t": "Evionnaz - Saint Maurice",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
-  },
-  {
-   "t": "Serpentinen - Gletsch-Oberwald",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
-  },
-  {
-   "t": "Oberwald - Reckingen",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
-  },
-  {
-   "t": "Reckingen - Steinhaus",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
-  },
-  {
-   "t": "Obere Rhoneschlucht",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
-  },
-  {
-   "t": "Untere Rhoneschlucht",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
-  },
-  {
-   "t": "Grengiols - Filet",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
-  },
-  {
-   "t": "Filet - Brig",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
-  },
-  {
-   "t": "Susten - Sierre",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
-  },
-  {
-   "t": "Alagna - Balma",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/sesia/alagna-balma-rm223/"
-  },
-  {
-   "t": "Balma - Buzzo",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/sesia/alagna-balma-rm223/"
-  },
-  {
-   "t": "Buzzo - Otra",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/sesia/alagna-balma-rm223/"
-  },
-  {
-   "t": "Mollia - Piode",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/sesia/alagna-balma-rm223/"
-  },
-  {
-   "t": "Gole (Scopetta - Balmuccia)",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/sesia/alagna-balma-rm223/"
-  },
-  {
-   "t": "Ebnat-Kappel - Lichtensteig",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/"
-  },
-  {
-   "t": "Unterwasser - Starkenbach",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/"
-  },
-  {
-   "t": "Oberste (Starkenbach - Stein)",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/"
-  },
-  {
-   "t": "Oberste (Stein - Neu St.Johann)",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/"
-  },
-  {
-   "t": "Oberste (Neu St.Johann - Ebnat-Kappel)",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/"
-  },
-  {
-   "t": "Obere (Bütschwil - Mühlau)",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/"
-  },
-  {
-   "t": "Obere (Mühlau - Schwarzenbach)",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/"
-  },
-  {
-   "t": "Schwarzenbach - Bischofszell",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/"
-  },
-  {
-   "t": "Rohrerbrücke - Ellikon",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/"
-  },
-  {
-   "t": "Camping Entrevaux - Puget-Théniers",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/var/camping-entrevaux-puget-theniers-rm1481/"
-  },
-  {
-   "t": "Pont St.Roch - Entraunes",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/var/camping-entrevaux-puget-theniers-rm1481/"
-  },
-  {
-   "t": "Entraunes - St.Martin-d'Entraunes",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/var/camping-entrevaux-puget-theniers-rm1481/"
-  },
-  {
-   "t": "St.Martin-d'Entraunes - Guillaumes",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/var/camping-entrevaux-puget-theniers-rm1481/"
-  },
-  {
-   "t": "Daluis - Camping Entrevaux",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/var/camping-entrevaux-puget-theniers-rm1481/"
-  },
-  {
-   "t": "Puget-Théniers - Touët-sur-Var",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/var/camping-entrevaux-puget-theniers-rm1481/"
-  },
-  {
-   "t": "Touët-sur-Var - Malausséne",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/var/camping-entrevaux-puget-theniers-rm1481/"
-  },
-  {
-   "t": "Malausséne - Confluence Tinée",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/var/camping-entrevaux-puget-theniers-rm1481/"
-  },
-  {
-   "t": "Vorderrhein",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
-  },
-  {
-   "t": "Max",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/el-holandes-errante/"
-  },
-  {
-   "t": "Jose Mijares",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/jose-mijares/"
-  },
-  {
-   "t": "Romeu",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/romeu/"
-  },
-  {
-   "t": "Adour › Gave de Pau",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/cuencas/adour/"
-  },
-  {
-   "t": "Danubio › Sava › Drina › Tara",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/cuencas/danubio/"
-  },
-  {
-   "t": "Ljusnan › Voxnan",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/cuencas/ljusnan/"
-  },
-  {
-   "t": "Miño › Tea",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/cuencas/mino-sil/"
-  },
-  {
-   "t": "Po › Dora Baltea",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/cuencas/po/"
-  },
-  {
-   "t": "Ródano › Durance › Guil",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/cuencas/rodano/"
-  },
-  {
-   "t": "Mayan Whitewater Chiapas & Belize (2.ª ed.): A Guide to the Rivers",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/libros/"
-  },
-  {
-   "t": "Kayak Cévennes 2",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/libros/"
-  },
-  {
-   "t": "Marruecos en packraft. Ríos Ahansal y Melloul",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/ahansal/ahansal-integral/"
-  },
-  {
-   "t": "Rapid",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/colorado/integral-grand-canyon/"
-  },
-  {
-   "t": "Chris Sladden",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/dee/grampian-drumoak-rm4951/"
-  },
-  {
-   "t": "Chris Sladden Books",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/dee/grampian-drumoak-rm4951/"
-  },
-  {
-   "t": "Campo Trens/Freienfeld - Mezzaselva/Mittewald",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/isarco-eisack/campo-trens-freienfeld-mezzaselva-mittewald-rm686/"
-  },
-  {
-   "t": "Colle Isarco/Gossensass - Campo Trens/Freienfeld",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/isarco-eisack/campo-trens-freienfeld-mezzaselva-mittewald-rm686/"
-  },
-  {
-   "t": "Mezzaselva/Mittewald - Fortezza/Franzensfeste",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/isarco-eisack/campo-trens-freienfeld-mezzaselva-mittewald-rm686/"
-  },
-  {
-   "t": "Fortezza/Franzensfeste - Lago/Stausee",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/isarco-eisack/campo-trens-freienfeld-mezzaselva-mittewald-rm686/"
-  },
-  {
-   "t": "Gola di Aica / Aicha Schlucht",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/isarco-eisack/campo-trens-freienfeld-mezzaselva-mittewald-rm686/"
-  },
-  {
-   "t": "Colma/Kollmann - Campodazzo/Atzwang",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/isarco-eisack/campo-trens-freienfeld-mezzaselva-mittewald-rm686/"
-  },
-  {
-   "t": "Campodazzo/Atzwang - Cardano/Kardaun",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/isarco-eisack/campo-trens-freienfeld-mezzaselva-mittewald-rm686/"
-  },
-  {
-   "t": "Cardano/Kardaun - Bolzano Sud",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/isarco-eisack/campo-trens-freienfeld-mezzaselva-mittewald-rm686/"
-  },
-  {
-   "t": "Achestürze (Tumpen - Habichen)",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
-  },
-  {
-   "t": "Kühtrain Schlucht",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
-  },
-  {
-   "t": "Obere (Sölden - Bruggen)",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
-  },
-  {
-   "t": "Bruggen - Astlehn",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
-  },
-  {
-   "t": "Mittlere (Au - Köfelser Brücke)",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
-  },
-  {
-   "t": "Köfelser Strecke (Brücke - Umhausen)",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
-  },
-  {
-   "t": "Wellerbrücke (Habichen - Oetz)",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
-  },
-  {
-   "t": "Untere (Oetz - Haiming)",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/otztaler-ache/achesturze-tumpen-habichen-rm271/"
-  },
-  {
-   "t": "Raundalselvi",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/raundalselvi/bj-rke-rm5237/"
-  },
-  {
-   "t": "Rhône / Rotten",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/rhone-rotten/evionnaz-saint-maurice-rm990/"
-  },
-  {
-   "t": "Oberste",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/ruetz/"
-  },
-  {
-   "t": "Rok Rozman",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/soca/t0-upper-soca-bunkerji-koritnica/"
-  },
-  {
-   "t": "Leeway Collective / Balkan River Defence",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/soca/t0-upper-soca-bunkerji-koritnica/"
-  },
-  {
-   "t": "Thur",
-   "pages": 9,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/thur/ebnat-kappel-lichtensteig-rm1189/"
-  },
-  {
-   "t": "Abel",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/abel/"
-  },
-  {
-   "t": "Amit",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/amit/"
-  },
-  {
-   "t": "Cristina Truchi",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/cristina-truchi/"
-  },
-  {
-   "t": "Eagle",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/eagle/"
-  },
-  {
-   "t": "Grigori",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/grigori/"
-  },
-  {
-   "t": "Jolly",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/jolly/"
-  },
-  {
-   "t": "Kim Saemen",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/kim-saemen/"
-  },
-  {
-   "t": "Matau",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/matau/"
-  },
-  {
-   "t": "Naina",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/naina/"
-  },
-  {
-   "t": "Thomas",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/thomas/"
-  },
-  {
-   "t": "Xavi",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/xavi/"
-  },
-  {
-   "t": "Danubio › Sava › Drina › Piva",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/cuencas/danubio/"
-  },
-  {
-   "t": "Duero › Tâmega",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/cuencas/duero-douro/"
-  },
-  {
-   "t": "Jucar › Cabriel",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/cuencas/jucar/"
-  },
-  {
-   "t": "Ródano › Durance › Verdon",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/cuencas/rodano/"
-  },
-  {
-   "t": "Tajo › Alagón",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/cuencas/tajo/"
-  },
-  {
-   "t": "Greg Schwendinger y James «Rocky» Contos",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
-  },
-  {
-   "t": "Mayan White Water",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
-  },
-  {
-   "t": "Rowild packraft Playlist Marruecos 2024",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/ahansal/ahansal-integral/"
-  },
-  {
-   "t": "Untere",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/ammer/"
-  },
-  {
-   "t": "«Ara»",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/ara/broto-fiscal/"
-  },
-  {
-   "t": "Ausserferrera - Schmelzi",
-   "pages": 8,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/averser-rhein/ausserferrera-schmelzi-rm4996/"
   }
  ]
 }

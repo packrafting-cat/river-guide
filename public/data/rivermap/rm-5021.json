@@ -3,7 +3,7 @@
   "river": "Ara",
   "section": "Bujaruelo - Puente de Sta. Helena",
   "country": "España",
-  "region": null,
+  "region": "Aragón",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -94,6 +94,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5021",
     "rivermapGauge": "https://graph.rivermap.org/calibration/6971bf95-9d38-42a3-8008-f244aca96d26.Q"
   },
+  "zones": [
+    "Aragón",
+    "Huesca",
+    "Pirineos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

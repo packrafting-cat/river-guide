@@ -3,7 +3,7 @@
   "river": "Fellicarolo",
   "section": "1° Ponte - Confluenza Ospitale",
   "country": "Italia",
-  "region": null,
+  "region": "Emilia-Romaña",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3013",
     "rivermapGauge": "https://graph.rivermap.org/calibration/179cbba3-7954-4fec-83d9-6fb1259d0117"
   },
+  "zones": [
+    "Emilia-Romaña",
+    "Módena",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

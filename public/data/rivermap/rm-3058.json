@@ -3,7 +3,7 @@
   "river": "Bosso",
   "section": "Pianello - Cagli",
   "country": "Italia",
-  "region": null,
+  "region": "Marcas",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3058",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f6d95250-1d1d-4758-8d28-8493af57b681.H"
   },
+  "zones": [
+    "Marcas",
+    "Pésaro y Urbino",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

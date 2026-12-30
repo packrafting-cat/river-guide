@@ -3,7 +3,7 @@
   "river": "Baume",
   "section": "Pont des Malines - Pont submersible de Vernon",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -106,6 +106,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=805",
     "rivermapGauge": "https://graph.rivermap.org/calibration/347fb05d-a18e-4b6b-8178-2e341d724f54.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Ardèche"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

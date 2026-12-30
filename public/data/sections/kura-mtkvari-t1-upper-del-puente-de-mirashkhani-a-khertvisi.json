@@ -3,7 +3,7 @@
   "river": "Kura (Mtkvari)",
   "section": "T1 Upper del puente de Mirashkhani a Khertvisi",
   "country": "Georgia",
-  "region": null,
+  "region": "Samtskhe-Javakheti",
   "area": null,
   "basin": "Kura",
   "basinChain": null,
@@ -76,6 +76,9 @@
   "links": {
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mtkravi"
   },
+  "zones": [
+    "Samtskhe-Javakheti"
+  ],
   "countries": null,
   "track": {
     "km": 19.58,

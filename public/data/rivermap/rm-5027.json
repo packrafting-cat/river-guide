@@ -3,7 +3,7 @@
   "river": "Gave d'Ossau",
   "section": "Laruns - Castet",
   "country": "Francia",
-  "region": null,
+  "region": "Nueva Aquitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5027",
     "rivermapGauge": "https://graph.rivermap.org/calibration/bdc9a24b-e1c3-3a92-8f1b-27192e753c6e.H"
   },
+  "zones": [
+    "Nueva Aquitania",
+    "Pyrénées-Atlantiques",
+    "Pirineos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

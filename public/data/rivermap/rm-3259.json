@@ -3,7 +3,7 @@
   "river": "Agogna",
   "section": "Gignese - Bolzano Novarese",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3259",
     "rivermapGauge": "https://graph.rivermap.org/calibration/c9725346-7e98-4381-8095-ebc0b08611f2"
   },
+  "zones": [
+    "Piamonte",
+    "Verbano-Cusio-Ossola",
+    "Novara",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

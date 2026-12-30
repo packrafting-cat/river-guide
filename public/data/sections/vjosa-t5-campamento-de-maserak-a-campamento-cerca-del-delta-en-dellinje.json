@@ -3,7 +3,7 @@
   "river": "Vjosa",
   "section": "T5 Campamento de Maserak a campamento cerca del Delta en Dellinje",
   "country": "Albania",
-  "region": "Sud de Albania",
+  "region": "Vjosa",
   "area": "Delta de Vjosa",
   "basin": "Vjosa (Aoos)",
   "basinChain": null,
@@ -138,6 +138,11 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Vjosa",
+    "Vlorë",
+    "Fier"
   ],
   "countries": null,
   "track": {

@@ -89,6 +89,11 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Occitania",
+    "Pyrénées-Orientales",
+    "Pirineos"
+  ],
   "countries": null,
   "track": {
     "km": 5.53,

@@ -3,7 +3,7 @@
   "river": "Guiers Mort",
   "section": "St.Pierre de Chartreuse - Pont Péran",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=338",
     "rivermapGauge": "https://graph.rivermap.org/calibration/ad5a3df0-97f1-33df-a485-330fe511c326"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Isère",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

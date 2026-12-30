@@ -3,7 +3,7 @@
   "river": "Bílé Labe",
   "section": "(Prohibited!)",
   "country": "Chequia",
-  "region": null,
+  "region": "Hradec Králové",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1294",
     "rivermapGauge": "https://graph.rivermap.org/calibration/bd6ae11a-2a5d-4fb5-b99b-8b88210441e9.Q"
   },
+  "zones": [
+    "Hradec Králové"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Ouvèze des Baronnies",
   "section": "Vercoiran - Buis les Baronnies",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1111",
     "rivermapGauge": "https://graph.rivermap.org/calibration/4a6c0545-1429-3e38-8e26-0845277bfd64.H"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Drôme",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

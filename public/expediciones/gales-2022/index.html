@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <script>try{var t=(JSON.parse(localStorage.getItem("rg-settings")||"{}").theme)||"light";if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gales 2022: Dee y Tryweryn · The River Guide by Packrafting.cat</title>
+  <meta name="description" content="Ríos de aguas bravas clásicos del norte de Gales.">
+  <meta name="theme-color" content="#0b2230">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="alternate" type="application/atom+xml" title="The River Guide · Nuevos tramos" href="/feed.xml">
+  <link rel="canonical" href="https://kayak-whitewater-river-guide.packrafting.cat/expediciones/gales-2022/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The River Guide by Packrafting.cat">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Gales 2022: Dee y Tryweryn · The River Guide by Packrafting.cat">
+  <meta property="og:description" content="Ríos de aguas bravas clásicos del norte de Gales.">
+  <meta property="og:url" content="https://kayak-whitewater-river-guide.packrafting.cat/expediciones/gales-2022/">
+  <meta property="og:image" content="https://lh3.googleusercontent.com/pw/AP1GczMkuXSoGzZX39OTVIn0d1Nwwqv8JqjzciWux2doMs6tok2Up-PfUyAEbw1s6u4Re39Ki_DsLIVND64uHnQVM56-zhQUuw2pKz3R_HBOOSvxwpx78y8q-SNWnR1N3p_oCOAzE8JQHWsr-NZl0LVznYI=w800-h450-c">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@packrafting_cat">
+  <meta name="twitter:title" content="Gales 2022: Dee y Tryweryn · The River Guide by Packrafting.cat">
+  <meta name="twitter:description" content="Ríos de aguas bravas clásicos del norte de Gales.">
+  <meta name="twitter:image" content="https://lh3.googleusercontent.com/pw/AP1GczMkuXSoGzZX39OTVIn0d1Nwwqv8JqjzciWux2doMs6tok2Up-PfUyAEbw1s6u4Re39Ki_DsLIVND64uHnQVM56-zhQUuw2pKz3R_HBOOSvxwpx78y8q-SNWnR1N3p_oCOAzE8JQHWsr-NZl0LVznYI=w800-h450-c">
+  <link rel="stylesheet" href="/css/app.css?v=42">
+  <link rel="stylesheet" href="/css/guia.css?v=5">
+<link rel="stylesheet" href="/css/eventos.css?v=11">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/css/rio.css">
+</head>
+<body class="page-guide page-index">
+  <header class="topbar">
+    <div class="brand">
+      <a class="brand-logo" href="/guia/" title="The River Guide by Packrafting.cat"><img src="https://storage.ghost.io/c/0c/a7/0ca797d5-9193-4d00-9009-692677964eb1/content/images/2024/11/LogoPackraftingCatAllargatBlanc.png" alt="The River Guide" height="44"></a>
+      <span class="brand-text"><span class="brand-name"><a href="/guia/">The River Guide</a> <span class="brand-by">by <a class="brand-pc" href="https://packrafting.cat" target="_blank" rel="noopener">Packrafting.cat</a></span></span><span class="brand-tag">Rutas de packraft y kayak contadas por quienes las reman</span></span>
+    </div>
+    <nav class="mainnav" id="mainnav" aria-label="Principal">
+      <a href="/">Mapa</a>
+      <a href="/guia/">Guía y regiones</a>
+      <a href="/rios/">Ríos A–Z</a>
+      <a href="/tramos/" class="hide-sm">Tramos</a>
+      <a href="/remanso/" class="hide-sm nav-rm">Remanso</a>
+      <a href="/quedadas/" class="hide-sm nav-qd">Quedadas</a>
+      <a href="/calendario/" class="hide-sm">Calendario y eventos</a>
+      <a href="/expediciones/" aria-current="page" class="hide-sm">Expediciones</a>
+      <a href="/libros/" class="hide-sm">Libros</a>
+      <a href="/participa/" class="hide-sm nav-cta" title="Valora, elige tus ríos, vota y aporta">🙌 Participa</a>
+      <a href="/proponer/" class="hide-sm nav-cta" title="Aporta un descenso o un tramo">➕ Aporta</a>
+      <a href="https://blog.packrafting.cat" target="_blank" rel="noopener" class="hide-sm">Blog</a>
+      <a href="https://packrafting.cat" target="_blank" rel="noopener" class="hide-sm nav-pc">Packrafting.cat</a>
+      <a class="nav-me" href="/mi/" title="Mi River Guide: favoritos, tramos que sigues y ajustes" aria-label="Mi River Guide">👤<span class="hide-sm"> Mi guía</span></a>
+    </nav>
+    <div class="nav-end"><a class="nav-coffee" href="https://buymeacoffee.com/packrafting" target="_blank" rel="noopener" title="Invítanos a un café: apoya The River Guide" aria-label="Invítanos a un café">☕<span class="hide-sm"> Invítanos a un café</span></a><span class="lang-sw" id="lang-sw"><button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" title="Idioma / Language">🌐 ES</button></span><button type="button" class="nav-bell" data-push title="Novedades y avisos" aria-label="Novedades y avisos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22zm7-6V11a7 7 0 00-5.5-6.84V3a1.5 1.5 0 00-3 0v1.16A7 7 0 005 11v5l-2 2v1h18v-1z"/></svg><b class="mz-num" aria-hidden="true" hidden></b></button><div class="acct"><button type="button" class="acct-in" aria-haspopup="dialog">Entrar</button></div></div>
+    <button type="button" class="nav-toggle" aria-controls="mainnav" aria-expanded="false" aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M3 6h18"/><path class="l2" d="M3 12h18"/><path class="l3" d="M3 18h18"/></svg></button>
+    <script>(function first() { try { const bar = document.querySelector('.topbar'), $ = (s) => bar.querySelector(s), get = (k) => localStorage.getItem(k); const lang = (location.pathname.match(/^\/(en|ca|fr|it)(\/|$)/) || [])[1], nav = $('.mainnav'), bell = $('.nav-bell'); if (sessionStorage.getItem('rg-portada') === '0') document.documentElement.classList.add('hero-min'); if (lang && $('.lang-btn')) $('.lang-btn').textContent = '🌐 ' + lang.toUpperCase(); if (!matchMedia('(min-width: 1641px)').matches) { ['.lang-sw', matchMedia('(min-width: 720px)').matches ? '' : '.nav-coffee'].forEach((s) => { if (s && $(s)) nav.append($(s)); }); bar.append(nav); } if (get('rg-con-cuenta') && get('rg-iniciales')) { const b = document.createElement('button'), f = document.createElement('span'), i = document.createElement('span'); b.type = 'button'; b.className = 'acct-me'; f.className = 'acct-face'; i.translate = false; i.textContent = get('rg-iniciales'); f.append(i); b.append(f); $('.acct').replaceChildren(b); const p = JSON.parse(sessionStorage.getItem('rg-foto') || '{}'); if (p.url && p.id === get('rg-me')) { const m = new Image(); m.alt = ''; m.referrerPolicy = 'no-referrer'; m.src = p.url; f.replaceChildren(m); } } const n = get('rg-sin-leer'); if (n) { $('.mz-num').textContent = n; $('.mz-num').hidden = false; } if (get('rg-push-on')) bell.classList.add('is-on'); } catch {} })()</script>
+  </header>
+
+  <!-- expedición generada --><section class="hero-guide hero-index">
+    <div class="wrap">
+      <p class="exp-top"><a class="exp-back" href="/expediciones/#gales-2022">← <span>Todas las expediciones</span></a></p>
+      <h1>Gales 2022: Dee y Tryweryn</h1>
+      <p class="lead">del 2 de agosto al 7 de agosto de 2022 · Reino Unido</p>
+      <dl class="stats"><div><dt>Días</dt><dd>4</dd></div><div><dt>Descensos</dt><dd>5</dd></div><div><dt>Km remados</dt><dd>41</dd></div><div><dt>Tramos</dt><dd>4</dd></div></dl>
+    </div>
+  </section>
+  <main class="wrap idx exp exp-page">
+    <article class="exp-card" id="gales-2022" data-name="Gales 2022: Dee y Tryweryn" data-photos="[]">
+      <img class="exp-img" src="https://lh3.googleusercontent.com/pw/AP1GczMkuXSoGzZX39OTVIn0d1Nwwqv8JqjzciWux2doMs6tok2Up-PfUyAEbw1s6u4Re39Ki_DsLIVND64uHnQVM56-zhQUuw2pKz3R_HBOOSvxwpx78y8q-SNWnR1N3p_oCOAzE8JQHWsr-NZl0LVznYI=w800-h450-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+      
+      <div class="exp-body">
+        <p class="exp-text">Ríos de aguas bravas clásicos del norte de Gales.</p>
+        <p class="exp-rivers">Tryweryn, Dee</p>
+        <p class="exp-links"></p>
+      </div>
+    </article>
+    
+    <section id="mapa" class="tr-block"><h2>Mapa</h2>
+        <div id="rio-map" class="tr-map rio-map" role="img" aria-label="Mapa"></div>
+        <p class="rio-legend"><span><i style="background:#2378c8"></i>III</span><span><i style="background:#e0671f"></i>IV</span><span><i class="dot"></i>Embarque</span></p>
+        <p class="note">Cada tramo con el color de su clase: línea continua, track GPS o cauce; discontinua, solo embarque y desembarque. Toca un tramo para abrir su ficha.</p>
+      </section>
+    <p class="exp-links"><a class="btn primary" href="/?exp=gales-2022">Ver en el mapa</a></p>
+    <section class="sect"><h2>Día a día</h2><ol class="exp-days"><li class="exp-day"><p class="exp-date"><b>2</b> <span>agosto</span> <small>2022</small></p><a class="exp-sec" href="/rios/dee/horseshoe-llangollen/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczMc3ERDldwv8dMYcm-yt794sLXFShyRSrsl0Y26Yzn3q2GWyZ43kONGLunNJ3coVCm7OwZCPJ7aHJCFarTSGdgtcpM7AfhGejSqr_2JPs9UDvGGbVHi=w160-h120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c';this.classList.add('th-logo')"><span class="cb"><span class="nm"><b>Dee</b> · HorseShoe - Llangollen</span><small>IV · 7 km · 📝 artículo</small></span></a><div class="exp-faces"><a href="/companeros/sergi-tur/" title="Sergi Tur" class="exp-club"><span class="exp-av" data-av="sergi-tur" aria-hidden="true">ST</span><span>Sergi</span></a></div><div class="exp-gal" data-alt="Dee · HorseShoe - Llangollen" data-albums="[&quot;https://photos.app.goo.gl/yZtoJV7vt4jMqH3R9&quot;]"></div><p class="exp-alb"><a class="btn" href="https://photos.app.goo.gl/yZtoJV7vt4jMqH3R9" target="_blank" rel="noopener">📷 <span>Abrir en Google Fotos</span></a></p><div class="exp-do"><details class="exp-cm" data-sid="dee-horseshoe-llangollen"><summary class="btn">⭐ <span>Valorar el tramo</span> <b class="exp-avg"></b></summary><div class="exp-cm-box"></div></details><a class="btn" href="/proponer/?descenso=dee-horseshoe-llangollen&dia=2022-08-02">➕ <span>Aportar tu descenso</span></a><a class="btn" href="/editar/?t=dee-horseshoe-llangollen">✏️ <span>Editar la ficha</span></a></div></li><li class="exp-day"><p class="exp-date"><b>3</b> <span>agosto</span> <small>2022</small></p><a class="exp-sec" href="/rios/dee/tramo-superior-de-corwen-a-horseshoe-falls/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczNx-MYkrNCJ1bXz2vc2GN6asuGmqda8duEPfvd7O8C28DFEwxBIdlVdeiIYrnfIKWwilMhS8s4kk5OTmPnR8p2eNhzxQ8yrzbFTytq3ZSCwo9zc6hZB=w160-h120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c';this.classList.add('th-logo')"><span class="cb"><span class="nm"><b>Dee</b> · Tramo Superior de Corwen a HorseShoe falls</span><small>II-III · 18 km · 📝 artículo</small></span></a><div class="exp-faces"><a href="/companeros/sergi-tur/" title="Sergi Tur" class="exp-club"><span class="exp-av" data-av="sergi-tur" aria-hidden="true">ST</span><span>Sergi</span></a></div><div class="exp-gal" data-alt="Dee · Tramo Superior de Corwen a HorseShoe falls" data-albums="[&quot;https://photos.app.goo.gl/5s6R1WQxnSp6uN1E9&quot;]"></div><p class="exp-alb"><a class="btn" href="https://photos.app.goo.gl/5s6R1WQxnSp6uN1E9" target="_blank" rel="noopener">📷 <span>Abrir en Google Fotos</span></a></p><div class="exp-do"><details class="exp-cm" data-sid="dee-tramo-superior-de-corwen-a-horseshoe-falls"><summary class="btn">⭐ <span>Valorar el tramo</span> <b class="exp-avg"></b></summary><div class="exp-cm-box"></div></details><a class="btn" href="/proponer/?descenso=dee-tramo-superior-de-corwen-a-horseshoe-falls&dia=2022-08-03">➕ <span>Aportar tu descenso</span></a><a class="btn" href="/editar/?t=dee-tramo-superior-de-corwen-a-horseshoe-falls">✏️ <span>Editar la ficha</span></a></div></li><li class="exp-day"><p class="exp-date"><b>6</b> <span>agosto</span> <small>2022</small></p><a class="exp-sec" href="/rios/dee/horseshoe-llangollen/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczMc3ERDldwv8dMYcm-yt794sLXFShyRSrsl0Y26Yzn3q2GWyZ43kONGLunNJ3coVCm7OwZCPJ7aHJCFarTSGdgtcpM7AfhGejSqr_2JPs9UDvGGbVHi=w160-h120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c';this.classList.add('th-logo')"><span class="cb"><span class="nm"><b>Dee</b> · HorseShoe - Llangollen</span><small>IV · 7 km · 📝 artículo</small></span></a><div class="exp-faces"><a href="/companeros/sergi-tur/" title="Sergi Tur" class="exp-club"><span class="exp-av" data-av="sergi-tur" aria-hidden="true">ST</span><span>Sergi</span></a><a href="/companeros/mark-owen/" title="Mark Owen"><span class="exp-av" data-av="mark-owen" aria-hidden="true">MO</span><span>Mark</span></a></div><div class="exp-do"><details class="exp-cm" data-sid="dee-horseshoe-llangollen"><summary class="btn">⭐ <span>Valorar el tramo</span> <b class="exp-avg"></b></summary><div class="exp-cm-box"></div></details><a class="btn" href="/proponer/?descenso=dee-horseshoe-llangollen&dia=2022-08-06">➕ <span>Aportar tu descenso</span></a><a class="btn" href="/editar/?t=dee-horseshoe-llangollen">✏️ <span>Editar la ficha</span></a></div></li><li class="exp-day"><p class="exp-date"><b>7</b> <span>agosto</span> <small>2022</small></p><a class="exp-sec" href="/rios/tryweryn/national-whitewater-center-slalom/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczMkuXSoGzZX39OTVIn0d1Nwwqv8JqjzciWux2doMs6tok2Up-PfUyAEbw1s6u4Re39Ki_DsLIVND64uHnQVM56-zhQUuw2pKz3R_HBOOSvxwpx78y8q-SNWnR1N3p_oCOAzE8JQHWsr-NZl0LVznYI=w160-h120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c';this.classList.add('th-logo')"><span class="cb"><span class="nm"><b>Tryweryn</b> · National Whitewater Center Slalom</span><small>IV · 2 km · 📝 artículo</small></span></a><div class="exp-faces"><a href="/companeros/sergi-tur/" title="Sergi Tur" class="exp-club"><span class="exp-av" data-av="sergi-tur" aria-hidden="true">ST</span><span>Sergi</span></a><a href="/companeros/mark-owen/" title="Mark Owen"><span class="exp-av" data-av="mark-owen" aria-hidden="true">MO</span><span>Mark</span></a></div><div class="exp-gal" data-alt="Tryweryn · National Whitewater Center Slalom" data-albums="[&quot;https://photos.app.goo.gl/xWUsR5y6cbQen9qA6&quot;]"></div><p class="exp-alb"><a class="btn" href="https://photos.app.goo.gl/xWUsR5y6cbQen9qA6" target="_blank" rel="noopener">📷 <span>Abrir en Google Fotos</span></a></p><div class="exp-do"><details class="exp-cm" data-sid="tryweryn-national-whitewater-center-slalom"><summary class="btn">⭐ <span>Valorar el tramo</span> <b class="exp-avg"></b></summary><div class="exp-cm-box"></div></details><a class="btn" href="/proponer/?descenso=tryweryn-national-whitewater-center-slalom&dia=2022-08-07">➕ <span>Aportar tu descenso</span></a><a class="btn" href="/editar/?t=tryweryn-national-whitewater-center-slalom">✏️ <span>Editar la ficha</span></a></div></li><li class="exp-day"><p class="exp-date"><b>7</b> <span>agosto</span> <small>2022</small></p><a class="exp-sec" href="/rios/tryweryn/lower-tryweryn-from-national-whitewater-center-to-bala/"><img class="th" src="https://lh3.googleusercontent.com/pw/AP1GczMkuXSoGzZX39OTVIn0d1Nwwqv8JqjzciWux2doMs6tok2Up-PfUyAEbw1s6u4Re39Ki_DsLIVND64uHnQVM56-zhQUuw2pKz3R_HBOOSvxwpx78y8q-SNWnR1N3p_oCOAzE8JQHWsr-NZl0LVznYI=w160-h120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/pw/AP1GczMbyVIaEg66EuyBcaIvfmK1DaDV_a0zKVnZNWZWVtnQ2V6OBhNVhBTzUtIFigpEf0QMAyd3rey52GXdgfukbllnYhdEiRv1J7rxD2DgmMBJsDO2ll-a6w1zeUEsGhp4dDyLjxvE8F2d-9LEuFh4-Ag85g=w160-h160-c';this.classList.add('th-logo')"><span class="cb"><span class="nm"><b>Tryweryn</b> · Lower Tryweryn from National Whitewater Center to Bala</span><small>IV · 7 km · 📝 artículo</small></span></a><div class="exp-faces"><a href="/companeros/sergi-tur/" title="Sergi Tur" class="exp-club"><span class="exp-av" data-av="sergi-tur" aria-hidden="true">ST</span><span>Sergi</span></a><a href="/companeros/mark-owen/" title="Mark Owen"><span class="exp-av" data-av="mark-owen" aria-hidden="true">MO</span><span>Mark</span></a></div><div class="exp-gal" data-alt="Tryweryn · Lower Tryweryn from National Whitewater Center to Bala" data-albums="[&quot;https://photos.app.goo.gl/sD2nn3YrzCbx4qoE9&quot;]"></div><p class="exp-alb"><a class="btn" href="https://photos.app.goo.gl/sD2nn3YrzCbx4qoE9" target="_blank" rel="noopener">📷 <span>Abrir en Google Fotos</span></a></p><div class="exp-do"><details class="exp-cm" data-sid="tryweryn-lower-tryweryn-from-national-whitewater-center-to-bala"><summary class="btn">⭐ <span>Valorar el tramo</span> <b class="exp-avg"></b></summary><div class="exp-cm-box"></div></details><a class="btn" href="/proponer/?descenso=tryweryn-lower-tryweryn-from-national-whitewater-center-to-bala&dia=2022-08-07">➕ <span>Aportar tu descenso</span></a><a class="btn" href="/editar/?t=tryweryn-lower-tryweryn-from-national-whitewater-center-to-bala">✏️ <span>Editar la ficha</span></a></div></li></ol></section>
+    
+    <section class="sect"><h2>Socios de Packrafting.cat <small>1</small></h2><div class="exp-faces exp-faces-big"><a href="/companeros/sergi-tur/" title="Sergi Tur" class="exp-club"><span class="exp-av" data-av="sergi-tur" aria-hidden="true">ST</span><span>Sergi Tur</span></a></div></section>
+    <section class="sect"><h2>Compañeros de ruta <small>1</small></h2><div class="exp-faces exp-faces-big"><a href="/companeros/mark-owen/" title="Mark Owen"><span class="exp-av" data-av="mark-owen" aria-hidden="true">MO</span><span>Mark Owen</span></a></div></section>
+    <section class="sect exp-help" id="colabora"><h2>Colabora con esta expedición</h2>
+      <p>¿Estuviste allí o conoces estos ríos? Ayúdanos a completarla.</p>
+      <p class="exp-links"><button type="button" class="btn" data-cover-key="expedition:gales-2022" data-cover-label="Gales 2022: Dee y Tryweryn">📷 <span>Proponer una foto</span></button><a class="btn" href="/proponer/">➕ <span>Aportar un tramo nuevo</span></a><a class="btn" href="mailto:info@packrafting.cat?subject=Expedici%C3%B3n%3A%20Gales%202022%3A%20Dee%20y%20Tryweryn&amp;body=https%3A%2F%2Fkayak-whitewater-river-guide.packrafting.cat%2Fexpediciones%2Fgales-2022%2F%0A%0A">✎ <span>Corregir o añadir información</span></a><a class="btn" href="/participa/">🙌 <span>Más formas de participar</span></a></p>
+      <div id="exp-support"></div></section>
+    <nav class="exp-nav" aria-label="Expediciones"><a rel="next" href="/expediciones/tour-europa-2022/"><small><span>Siguiente</span> →</small><b>Tour europeo 2022: Doubs, Aar, Alpes y Ardèche</b></a></nav>
+    <p><a class="exp-back" href="/expediciones/#gales-2022">← <span>Todas las expediciones</span></a></p>
+  </main>
+  <script type="application/json" id="rio-data">{"map":[{"id":"dee-horseshoe-llangollen","n":"Dee · HorseShoe - Llangollen","p":"/rios/dee/horseshoe-llangollen/","g":"IV","c":"#e0671f","s":[52.981345,-3.199778],"e":[52.970926,-3.170376],"t":true,"k":7},{"id":"dee-tramo-superior-de-corwen-a-horseshoe-falls","n":"Dee · Tramo Superior de Corwen a HorseShoe falls","p":"/rios/dee/tramo-superior-de-corwen-a-horseshoe-falls/","g":"II-III","c":"#2378c8","s":[52.980149,-3.387241],"e":[52.981333,-3.19977],"t":true,"k":35},{"id":"tryweryn-national-whitewater-center-slalom","n":"Tryweryn · National Whitewater Center Slalom","p":"/rios/tryweryn/national-whitewater-center-slalom/","g":"IV","c":"#e0671f","s":[52.944993,-3.664789],"e":null,"t":true,"k":2},{"id":"tryweryn-lower-tryweryn-from-national-whitewater-center-to-bala","n":"Tryweryn · Lower Tryweryn from National Whitewater Center to Bala","p":"/rios/tryweryn/lower-tryweryn-from-national-whitewater-center-to-bala/","g":"IV","c":"#e0671f","s":[52.947217,-3.650685],"e":[52.912222,-3.593333],"t":true,"k":7}],"flow":[]}</script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <footer class="site-footer">
+    <div class="wrap foot-grid">
+      <div>
+        <img src="https://storage.ghost.io/c/0c/a7/0ca797d5-9193-4d00-9009-692677964eb1/content/images/2024/11/LogoPackraftingCatAllargatBlanc.png" alt="Packrafting.cat" height="30">
+        <p>The River Guide by Packrafting.cat</p>
+      </div>
+      <nav aria-label="Packrafting.cat">
+        <a href="/fuentes/">Fuentes</a>
+        <a href="/caudales/">Caudales y rangos</a>
+        <a href="/material/">Material</a>
+        <a href="/eventos/">Eventos</a>
+        <a href="/colaboradores/">Colaboradores</a>
+        <a href="/libros/">Libros</a>
+        <a href="/estadisticas/">Estadísticas</a>
+        <a href="/podios/">Podios del año</a>
+        <a href="/privacidad/">Privacidad</a>
+        <a href="/aviso-legal/">Aviso legal</a>
+        <a href="/reto/">Reto: pon nivel a tu río</a>
+        <a href="https://packrafting.cat" target="_blank" rel="noopener">Web</a>
+        <a href="https://blog.packrafting.cat" target="_blank" rel="noopener">Blog</a>
+        <a href="/app-antigua/">App antigua (AppSheet)</a>
+        <a href="https://blog.packrafting.cat/comunidad-whatsapp-sobre-packraft" target="_blank" rel="noopener">Comunidad de WhatsApp</a>
+        <a href="https://chat.whatsapp.com/FMzUjIZKoBX3cNWxTMSUNy" target="_blank" rel="noopener">Unirse al grupo de WhatsApp</a>
+        <a href="https://blog.packrafting.cat/site/subscribe" target="_blank" rel="noopener">Newsletter</a>
+      </nav>
+      <nav aria-label="Redes sociales" class="social">
+        <a href="https://www.instagram.com/packrafting_cat/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@packrafting_cat" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.facebook.com/p/packraftingcat-61563360628362/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://es.wikiloc.com/wikiloc/user.do?id=82727" target="_blank" rel="noopener">Wikiloc</a>
+        <a href="https://github.com/packrafting-cat/river-guide" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <p class="wrap small" id="updated"></p>
+  </footer>
+
+  <script type="module" src="/js/expedition-covers.js?v=4"></script><script type="module" src="/js/rio.js?v=6"></script><script type="module" src="/js/expedicion.js?v=2"></script>
+  <script type="module" src="/js/remanso-portada.js?v=1"></script>
+  <script type="module" src="/js/push.js?v=3"></script>
+  <script type="module" src="/js/lang.js?v=3"></script>
+</body>
+</html>

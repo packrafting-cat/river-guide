@@ -3,7 +3,7 @@
   "river": "Mangiola",
   "section": "Centralina - Ponte di Mulazzo",
   "country": "Italia",
-  "region": null,
+  "region": "Toscana",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3086",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e4530bc2-bfdf-4089-8865-4040fa380943.H"
   },
+  "zones": [
+    "Toscana",
+    "Massa-Carrara",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

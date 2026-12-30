@@ -3,7 +3,7 @@
   "river": "Ance",
   "section": "Le Plot - Chizeneuve",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1042",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e902e007-9303-4d38-96a3-c36017bdcac9.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Haute-Loire"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

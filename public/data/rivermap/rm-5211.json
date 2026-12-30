@@ -3,7 +3,7 @@
   "river": "Taravo",
   "section": "Haut (Ponte di U Pinu - Guitera)",
   "country": "Francia",
-  "region": null,
+  "region": "Córcega",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5211",
     "rivermapGauge": "https://graph.rivermap.org/calibration/5eb70f6d-d61a-3881-923d-c37150b54758.H"
   },
+  "zones": [
+    "Córcega",
+    "Corse-du-Sud"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

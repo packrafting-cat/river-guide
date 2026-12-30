@@ -3,7 +3,7 @@
   "river": "Tarn",
   "section": "P8b – La Malène – Pas de Soucy",
   "country": "Francia",
-  "region": "Occitanie",
+  "region": "Occitania",
   "area": "Lozère",
   "basin": "Garona",
   "basinChain": "Garona › Tarn",
@@ -369,6 +369,10 @@
       "desc": "Salida alternativa previa al caos, documentada en https://www.sup06.regepe.com/node/95. Confirmar acceso. Google Maps: https://www.google.com/maps?q=44.3075400,3.2504600",
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Occitania",
+    "Lozère"
   ],
   "countries": null,
   "track": {

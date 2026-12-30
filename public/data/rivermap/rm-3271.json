@@ -3,7 +3,7 @@
   "river": "Ellero",
   "section": "Ellero Rastello - Borgata Norea",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3271",
     "rivermapGauge": "https://graph.rivermap.org/calibration/c5b12dfd-18db-4012-b30b-ead2fffdf61c.H"
   },
+  "zones": [
+    "Piamonte",
+    "Cuneo",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

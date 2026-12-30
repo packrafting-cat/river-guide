@@ -3,7 +3,7 @@
   "river": "Tarn",
   "section": "Trébas - Courris",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -94,6 +94,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1363",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e883f951-2e5f-4649-8a97-99c09cbcd67d.H"
   },
+  "zones": [
+    "Occitania",
+    "Tarn"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

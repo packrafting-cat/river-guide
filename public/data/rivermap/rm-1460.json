@@ -3,7 +3,7 @@
   "river": "Gave d'Azun",
   "section": "Centrale de Nouaux - Pont de Tilhos",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1460",
     "rivermapGauge": "https://graph.rivermap.org/calibration/20dd6779-c965-4815-b464-492f406044a4"
   },
+  "zones": [
+    "Occitania",
+    "Hautes-Pyrénées",
+    "Pirineos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

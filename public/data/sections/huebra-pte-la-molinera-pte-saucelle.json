@@ -1,0 +1,91 @@
+{
+  "id": "huebra-pte-la-molinera-pte-saucelle",
+  "river": "Huebra",
+  "section": "Pte. La Molinera-Pte. Saucelle",
+  "country": "España",
+  "region": "Castilla y León",
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": null,
+  "end": null,
+  "km": 8.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 143, p. 275",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
+    }
+  ],
+  "grade": "IV (5)",
+  "gmin": 4,
+  "gmax": 4,
+  "grades": [
+    {
+      "src": "Al sur del Pirineo",
+      "g": "IV (5)",
+      "max": 4
+    },
+    {
+      "src": "whitewater.guide",
+      "g": "IV (V, X)",
+      "max": 4
+    }
+  ],
+  "category": null,
+  "dataSource": "al-sur-del-pirineo",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": "Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de un libro de 2013: antes de ir, comprueba si está permitido navegar y cómo está el río.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 961
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "zones": [
+    "Castilla y León"
+  ],
+  "countries": null,
+  "track": null,
+  "page": "/rios/huebra/pte-la-molinera-pte-saucelle/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 2,
+    "max": 3,
+    "text": "2–3 h",
+    "basis": "distancia y dificultad"
+  }
+}

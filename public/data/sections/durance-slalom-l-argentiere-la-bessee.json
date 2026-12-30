@@ -3,7 +3,7 @@
   "river": "Durance",
   "section": "Slalom L'Argentière la Bessée",
   "country": "Francia",
-  "region": "Ecrins. Alps Franceses",
+  "region": "Ecrins",
   "area": "Argentière la Bessée",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance",
@@ -152,6 +152,12 @@
     "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/6bb1be24-226b-11e9-8569-47931c5f8659",
     "trailCode": "https://thetrailcode.com/rios/durance/del-inicio-al-final-del-estadio-michel-baudry-en-l"
   },
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes"
+  ],
   "countries": null,
   "track": {
     "km": 0.41,

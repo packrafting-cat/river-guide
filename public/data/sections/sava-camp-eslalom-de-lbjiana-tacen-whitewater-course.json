@@ -123,6 +123,10 @@
   "companions": [
     "vanessa-boldu"
   ],
+  "zones": [
+    "Alpes Julianos",
+    "Eslovenia Central"
+  ],
   "countries": null,
   "track": {
     "km": 0.29,

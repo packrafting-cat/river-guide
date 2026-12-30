@@ -3,7 +3,7 @@
   "river": "Var",
   "section": "Camping Entrevaux - Puget-Théniers",
   "country": "Francia",
-  "region": null,
+  "region": "Provenza-Alpes-Costa Azul",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -71,6 +71,12 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=1481"
   },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Alpes-de-Haute-Provence",
+    "Alpes",
+    "Alpes Marítimos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -132,6 +132,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Hälsingland",
+    "Gävleborg"
+  ],
   "countries": null,
   "track": {
     "km": 30.72,

@@ -57,6 +57,10 @@
   "links": {
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/lasierra.html"
   },
+  "zones": [
+    "Chiapas",
+    "Tabasco"
+  ],
   "countries": null,
   "track": {
     "km": 23.69,

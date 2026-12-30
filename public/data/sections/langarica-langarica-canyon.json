@@ -151,6 +151,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Vjosa",
+    "Gjirokastër"
+  ],
   "countries": null,
   "track": {
     "km": 5.09,

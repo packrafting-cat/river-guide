@@ -3,7 +3,7 @@
   "river": "Frigido",
   "section": "Forno - Canevara",
   "country": "Italia",
-  "region": null,
+  "region": "Toscana",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3079",
     "rivermapGauge": "https://graph.rivermap.org/calibration/b998e5c7-4dd1-4151-9fe0-c1b29c08225e.H"
   },
+  "zones": [
+    "Toscana",
+    "Massa-Carrara",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

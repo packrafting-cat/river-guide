@@ -3,7 +3,7 @@
   "river": "Escourtay",
   "section": "Pont de la D215 – Eysse",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4971",
     "rivermapGauge": "https://graph.rivermap.org/calibration/4e9eb73a-61cc-3a9f-83a3-65e1048c588d"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Ardèche"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

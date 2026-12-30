@@ -3,7 +3,7 @@
   "river": "Urnäsch",
   "section": "Oberste",
   "country": "Suiza",
-  "region": null,
+  "region": "Appenzell Rodas Exteriores",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,11 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=481"
   },
+  "zones": [
+    "Appenzell Rodas Exteriores",
+    "San Galo",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

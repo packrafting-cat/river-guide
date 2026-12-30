@@ -3,7 +3,7 @@
   "river": "Vydra",
   "section": "(Prohibited!)",
   "country": "Chequia",
-  "region": null,
+  "region": "Pilsen",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1175",
     "rivermapGauge": "https://graph.rivermap.org/calibration/b864a33a-085a-4ffe-81dd-ee8359635740.Q"
   },
+  "zones": [
+    "Pilsen"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

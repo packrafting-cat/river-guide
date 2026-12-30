@@ -3,7 +3,7 @@
   "river": "Loisach",
   "section": "Mittlere",
   "country": "Austria",
-  "region": null,
+  "region": "Tirol",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -78,6 +78,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=281",
     "rivermapGauge": "https://graph.rivermap.org/calibration/b34a2ce0-6e89-562d-b871-7a228b452384"
   },
+  "zones": [
+    "Tirol",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

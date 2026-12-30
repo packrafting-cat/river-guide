@@ -3,7 +3,7 @@
   "river": "Gardon de Saint-Jean",
   "section": "Passerelle submersible de Tourgeuillette - Saumane",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5216",
     "rivermapGauge": "https://graph.rivermap.org/calibration/ea633559-fa4d-45af-8723-6bca0816a11c.Q"
   },
+  "zones": [
+    "Occitania",
+    "Gard",
+    "Cevennes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

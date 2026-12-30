@@ -243,6 +243,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Galicia",
+    "Pontevedra"
+  ],
   "countries": null,
   "track": {
     "km": 3.48,

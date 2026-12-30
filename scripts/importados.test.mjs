@@ -56,14 +56,14 @@ test('la fuente y la licencia se citan donde salen los importados, y los textos 
   for (const r of ui3.filter((x) => /RiverMap/.test(x[0]))) assert.ok(r.length === 5 && r.every(Boolean), r[0]);
 });
 
-test('las cabeceras dicen el total y cuánto es de cada fuente', async () => {
+test('las cabeceras dicen solo el total, en tarjetas, sin recuento por fuentes', async () => {
   const src = await readFile(new URL('./index-pages.mjs', import.meta.url), 'utf8') + await readFile(new URL('./section-pages.mjs', import.meta.url), 'utf8');
-  assert.equal(src.match(/de la guía, \$\{thousands\([^)]*\)\} de RiverMap y \$\{thousands\([^)]*\)\} de whitewater\.guide\.<\/span>/g).length, 2); // tramos y países
-  assert.match(src, /totalBox\('Ríos', all\)/); assert.doesNotMatch(src, /importados de RiverMap y whitewater\.guide\.<\/span>/); // ríos: solo el total, en su tarjeta
+  for (const box of ["totalBox(['Ríos', all])", "totalBox(['Tramos', all])", "totalBox(['Países', nCountries], ['Tramos', sum(total)])"]) assert.ok(src.includes(box), box);
+  assert.doesNotMatch(src, /de RiverMap y [^<`]*whitewater\.guide\.<\/span>/); // el recuento por fuentes no va en la entradilla
   const { makeTranslator } = await import('../public/js/i18n-core.js');
   for (const l of ['en', 'ca', 'fr', 'it', 'pl']) {
     const t = makeTranslator(JSON.parse(await readFile(new URL(`../public/i18n/${l}.json`, import.meta.url), 'utf8')));
-    for (const x of ['7.048 tramos: 878 de la guía, 1.866 de RiverMap y 4.304 de whitewater.guide.', 'Además, 143 tramos de whitewater.guide', '35 tramos de whitewater.guide', '33 países.', 'Incluye 3 tramos importados de RiverMap']) assert.notEqual(t.text(x), x, `${l}: ${x}`);
+    for (const x of ['Además, 143 tramos de whitewater.guide', '35 tramos de whitewater.guide', 'Incluye 3 tramos importados de RiverMap']) assert.notEqual(t.text(x), x, `${l}: ${x}`);
   }
 });
 

@@ -225,6 +225,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Gales",
+    "Gwynedd",
+    "Snowdonia"
+  ],
   "countries": null,
   "track": {
     "km": 1.37,

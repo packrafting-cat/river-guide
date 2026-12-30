@@ -3,7 +3,7 @@
   "river": "Vjosa",
   "section": "T6 Delta de Vjosa",
   "country": "Albania",
-  "region": "Sud de Albania",
+  "region": "Vjosa",
   "area": "Delta de Vjosa",
   "basin": "Vjosa (Aoos)",
   "basinChain": null,
@@ -97,6 +97,11 @@
       "desc": null,
       "src": "auto"
     }
+  ],
+  "zones": [
+    "Vjosa",
+    "Fier",
+    "Vlorë"
   ],
   "countries": null,
   "track": {

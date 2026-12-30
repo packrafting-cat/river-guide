@@ -3,7 +3,7 @@
   "river": "Bystrá",
   "section": "Trojanovice",
   "country": "Chequia",
-  "region": null,
+  "region": "Moravia-Silesia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4785",
     "rivermapGauge": "https://graph.rivermap.org/calibration/9548ee80-7420-4112-8f15-058816dc33dc.Q"
   },
+  "zones": [
+    "Moravia-Silesia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

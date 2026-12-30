@@ -3,7 +3,7 @@
   "river": "Tweed",
   "section": "Fairnilee",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4878",
     "rivermapGauge": "https://graph.rivermap.org/calibration/aa8bc9ce-97d5-5952-a6f3-471d20b32c3c.H"
   },
+  "zones": [
+    "Escocia",
+    "Scottish Borders"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

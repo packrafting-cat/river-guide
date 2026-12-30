@@ -3,7 +3,7 @@
   "river": "Ardèche",
   "section": "Clásico Gorgas Ardeche",
   "country": "Francia",
-  "region": "Ardeche",
+  "region": "Ardèche",
   "area": "Gorgas Ardeche",
   "basin": "Ródano",
   "basinChain": "Ródano › Ardèche",
@@ -276,6 +276,12 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Ardèche",
+    "Occitania",
+    "Gard"
   ],
   "countries": null,
   "track": {

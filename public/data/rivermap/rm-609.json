@@ -3,7 +3,7 @@
   "river": "Erymanthos",
   "section": "Upper 2 (Lambia power station - Bidiaki)",
   "country": "Grecia",
-  "region": null,
+  "region": "Peloponeso",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,9 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=609"
   },
+  "zones": [
+    "Peloponeso"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

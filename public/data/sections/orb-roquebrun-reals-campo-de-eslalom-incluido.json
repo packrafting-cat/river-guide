@@ -3,7 +3,7 @@
   "river": "Orb",
   "section": "Roquebrun – Réals (campo de eslalom incluido)",
   "country": "Francia",
-  "region": "Occitanie",
+  "region": "Occitania",
   "area": "Hérault",
   "basin": "Orb",
   "basinChain": null,
@@ -82,10 +82,15 @@
   "videos": null,
   "links": {
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/orb",
-    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/orb/parcours:1237"
+    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/orb/parcours:1237",
+    "photos": "https://photos.app.goo.gl/gD8KSMbLwRXgURTP9"
   },
   "companions": [
     "raquel-linares"
+  ],
+  "zones": [
+    "Occitania",
+    "Hérault"
   ],
   "countries": null,
   "track": null,

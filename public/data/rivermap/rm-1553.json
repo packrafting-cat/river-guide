@@ -3,7 +3,7 @@
   "river": "Suhre",
   "section": "Suhr",
   "country": "Suiza",
-  "region": null,
+  "region": "Argovia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1553",
     "rivermapGauge": "https://graph.rivermap.org/calibration/d5a4cf14-e62c-4fcd-b963-3cd6a1c075de.Q"
   },
+  "zones": [
+    "Argovia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

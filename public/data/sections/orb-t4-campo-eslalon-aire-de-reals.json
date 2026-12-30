@@ -3,7 +3,7 @@
   "river": "Orb",
   "section": "T4 Campo Eslalón Aire de Reals",
   "country": "Francia",
-  "region": "Sud de Francia",
+  "region": "Occitania",
   "area": "Orb",
   "basin": "Orb",
   "basinChain": null,
@@ -234,6 +234,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Occitania",
+    "Hérault"
   ],
   "countries": null,
   "track": {

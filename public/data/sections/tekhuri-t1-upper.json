@@ -1,0 +1,93 @@
+{
+  "id": "tekhuri-t1-upper",
+  "river": "Tekhuri",
+  "section": "T1 Upper",
+  "country": "Georgia",
+  "region": "Samegrelo-Zemo Svaneti",
+  "area": "Samegrelo-Zemo Svaneti",
+  "basin": "Rioni",
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": null,
+  "end": null,
+  "km": 0,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV",
+  "gmin": 4,
+  "gmax": 4,
+  "grades": [
+    {
+      "src": "Packrafting.cat",
+      "g": "IV",
+      "max": 4
+    },
+    {
+      "src": "whitewater.guide",
+      "g": "IV-V (X)",
+      "max": 5
+    }
+  ],
+  "category": "Packraft IV-IV",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 4,
+  "ratingWW": 4,
+  "ratingScenery": 4,
+  "highlights": "Hay un paso infranqueable",
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": "draft",
+  "source": {
+    "sheet": "Rutas",
+    "row": 729
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 2.3,
+        "max": 3.15,
+        "gmin": 2.525,
+        "gmax": 2.95
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-tekhuri-georgia-packraft-tour-packraftariada",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1vQkE5LkvHltM7UBTC9fp6ZyC7xomD0A"
+  },
+  "zones": [
+    "Samegrelo-Zemo Svaneti"
+  ],
+  "countries": null,
+  "track": null,
+  "page": "/rios/tekhuri/t1-upper/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

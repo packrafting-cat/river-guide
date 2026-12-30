@@ -3,7 +3,7 @@
   "river": "Landwasser",
   "section": "A valle di Grondo - Ponte due Acque",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,11 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=245"
   },
+  "zones": [
+    "Piamonte",
+    "Vercelli",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

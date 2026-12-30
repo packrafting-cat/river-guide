@@ -3,7 +3,7 @@
   "river": "Stura di Lanzo",
   "section": "Ceres - Traves",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3323",
     "rivermapGauge": "https://graph.rivermap.org/calibration/72274a00-e45f-4b6f-9579-1ffe5aa27e0b.H"
   },
+  "zones": [
+    "Piamonte",
+    "Turín",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

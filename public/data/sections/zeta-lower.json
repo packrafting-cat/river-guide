@@ -3,7 +3,7 @@
   "river": "Zeta",
   "section": "Lower",
   "country": "Montenegro",
-  "region": null,
+  "region": "Danilovgrad",
   "area": null,
   "basin": "Bojana (Drin-Buna)",
   "basinChain": "Bojana › Lago Skadar › Morača › Zeta",
@@ -57,6 +57,10 @@
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-zeta-montenegro-principal-afluente-del-rio-moraca",
     "trailCode": "https://thetrailcode.com/rios/zeta/spuz-a-la-confluencia-con-el-moraca"
   },
+  "zones": [
+    "Danilovgrad",
+    "Podgorica"
+  ],
   "countries": null,
   "track": {
     "km": 10.78,

@@ -3,7 +3,7 @@
   "river": "Raundalselvi",
   "section": "Melkejuvet",
   "country": "Noruega",
-  "region": null,
+  "region": "Vestland",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5239",
     "rivermapGauge": "https://graph.rivermap.org/calibration/fc46f7a1-2777-5d6e-922d-884cf2f12dcb.Q"
   },
+  "zones": [
+    "Vestland"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

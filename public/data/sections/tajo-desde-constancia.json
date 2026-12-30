@@ -57,6 +57,9 @@
   "links": {
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/d66ece6e-c4f4-11ea-a2ca-0be5323a600e"
   },
+  "zones": [
+    "Santarém"
+  ],
   "countries": null,
   "track": {
     "km": 9.52,

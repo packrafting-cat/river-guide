@@ -310,6 +310,12 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Lago Bled",
+    "Alta Carniola",
+    "Alpes",
+    "Alpes Julianos"
+  ],
   "countries": null,
   "track": {
     "km": 18.74,

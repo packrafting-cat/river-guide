@@ -3,7 +3,7 @@
   "river": "Brezou",
   "section": "Pont de Bleygeat (D156) - Confluence avec la Vézère",
   "country": "Francia",
-  "region": null,
+  "region": "Nueva Aquitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=831",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f9fcda6c-9579-4295-804b-44defcf46a49.Q"
   },
+  "zones": [
+    "Nueva Aquitania",
+    "Corrèze"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

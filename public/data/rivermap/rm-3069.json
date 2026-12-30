@@ -3,7 +3,7 @@
   "river": "Arno",
   "section": "Sant'Ellero - Pontassieve",
   "country": "Italia",
-  "region": null,
+  "region": "Toscana",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3069",
     "rivermapGauge": "https://graph.rivermap.org/calibration/c4d800d8-2700-45db-9b03-a4e8700c71c2.H"
   },
+  "zones": [
+    "Toscana",
+    "Florencia",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

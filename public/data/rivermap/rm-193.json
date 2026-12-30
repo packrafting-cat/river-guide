@@ -3,7 +3,7 @@
   "river": "Semine",
   "section": "Le Martinet - Saint-Germain-de-Joux",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -82,6 +82,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=193",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e5db740f-ad94-334e-9669-13eb3a4b377e"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Ain"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

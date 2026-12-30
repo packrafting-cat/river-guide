@@ -3,7 +3,7 @@
   "river": "Arnò",
   "section": "Val di Breguzzo",
   "country": "Italia",
-  "region": null,
+  "region": "Trentino-Alto Adigio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,11 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=1203"
   },
+  "zones": [
+    "Trentino-Alto Adigio",
+    "Trento",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

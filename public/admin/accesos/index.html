@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Accesos · administración · The River Guide</title>
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/admin/accesos/accesos.css?v=2">
+  <link rel="stylesheet" href="/admin/accesos/accesos.css?v=3">
 </head>
 <body><div id="rg-barra" style="height:52px;background:#0b2230"></div>
   <header><h1>Accesos</h1><a href="/admin/">← Admin</a><button type="button" id="conn" class="off">○ Sin entrar</button></header>
@@ -37,6 +37,18 @@
         <button class="go">Crear enlace de invitación</button>
       </form>
     </section>
+    <section id="claude" hidden>
+      <h2>Claude</h2>
+      <p class="muted">Con el conector, Claude puede ver y cambiar la guía por ti. No puede tocar los accesos ni las cuentas.</p>
+      <div class="box">
+        <div id="links"></div>
+        <details id="did"><summary>Últimos cambios hechos por Claude</summary><div id="log"></div></details>
+        <details id="how"><summary>Cómo conectarlo</summary>
+          <p>En <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">los conectores de Claude</a>, añade un conector personalizado con esta dirección. Después te traerá aquí para pedirte permiso.</p>
+          <input id="mcp" class="link" readonly aria-label="Dirección del conector"><div class="acts"><button type="button" id="mcpCopy">Copiar la dirección</button></div>
+        </details>
+      </div>
+    </section>
     <section id="public" hidden>
       <h2>Cuentas públicas</h2>
       <p class="muted">Quien ha abierto su cuenta en la guía. Aquí puedes borrar una con todo lo que ha aportado.</p>
@@ -58,6 +70,6 @@
     <input id="linkU" class="link" readonly aria-label="Enlace">
     <div class="acts"><button type="button" id="share" class="go">Compartir</button><button type="button" id="copy" class="go">Copiar enlace</button><button type="button" id="close">Cerrar</button></div>
   </dialog>
-  <script type="module" src="/admin/accesos/accesos.js?v=3"></script>
+  <script type="module" src="/admin/accesos/accesos.js?v=4"></script>
 </body>
 </html>

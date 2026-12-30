@@ -251,6 +251,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Cevennes",
+    "Occitania",
+    "Gard"
+  ],
   "countries": null,
   "track": {
     "km": 22.11,

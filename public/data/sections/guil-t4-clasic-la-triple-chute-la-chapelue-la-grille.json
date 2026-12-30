@@ -371,6 +371,13 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes",
+    "Queyras"
+  ],
   "countries": null,
   "track": {
     "km": 5.08,

@@ -3,7 +3,7 @@
   "river": "Codi",
   "section": "Pont de Passava sous Quenza - Barrage du Rizzanese",
   "country": "Francia",
-  "region": null,
+  "region": "Córcega",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=592",
     "rivermapGauge": "https://graph.rivermap.org/calibration/2e90fee3-65c6-5105-b105-607abbc1beb2.H"
   },
+  "zones": [
+    "Córcega",
+    "Corse-du-Sud"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

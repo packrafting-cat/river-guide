@@ -3,7 +3,7 @@
   "river": "Authre",
   "section": "Pont de Bessanès - Pont de la Marie",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=968",
     "rivermapGauge": "https://graph.rivermap.org/calibration/c8d310b7-c526-4294-99f2-1dfb1ac5fac8.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Cantal"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

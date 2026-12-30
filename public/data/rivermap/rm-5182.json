@@ -3,7 +3,7 @@
   "river": "Bradava",
   "section": "Hvížďalka",
   "country": "Chequia",
-  "region": null,
+  "region": "Pilsen",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5182",
     "rivermapGauge": "https://graph.rivermap.org/calibration/0a7c7281-bed3-4e32-b303-72c4ec8e87ff.Q"
   },
+  "zones": [
+    "Pilsen"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

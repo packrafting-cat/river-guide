@@ -3,7 +3,7 @@
   "river": "Lima",
   "section": "T2 Alta Inferiore (Centrale di Lucchio - Ponte Maggio)",
   "country": "Italia",
-  "region": "Apenins Toscano-Emilians",
+  "region": "Apeninos",
   "area": "Luchio",
   "basin": "Serchio",
   "basinChain": "Serchio › Lima",
@@ -219,6 +219,12 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Apeninos",
+    "Toscana",
+    "Lucca",
+    "Pistoia"
   ],
   "countries": null,
   "track": {

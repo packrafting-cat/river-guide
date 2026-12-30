@@ -3,7 +3,7 @@
   "river": "Gulling",
   "section": "Rohrer - Hinterauer",
   "country": "Austria",
-  "region": null,
+  "region": "Estiria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=959",
     "rivermapGauge": "https://graph.rivermap.org/calibration/d4256877-3db6-3d66-ae09-99ec6c2d6cfd.Q"
   },
+  "zones": [
+    "Estiria",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -32,6 +32,8 @@
   <link rel="stylesheet" href="/css/propuesta.css?v=14">
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
+  <!-- En /en/, /ca/… esta página sale sin pasar por functions/ (public/_routes.json): se traduce aquí, en el navegador. -->
+  <script>(function(){var m=location.pathname.match(/^\/(en|ca|fr|it|pl)(?=\/)/);if(!m||window.RG_LANG)return;window.RG_LANG=m[1];document.documentElement.lang=m[1];var s=document.createElement("script");s.src="/js/i18n-runtime.js?v=2";s.async=false;document.addEventListener("DOMContentLoaded",function(){document.head.append(s)})})()</script>
 </head>
 <body class="page-guide page-index">
   <header class="topbar">

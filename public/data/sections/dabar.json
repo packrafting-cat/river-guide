@@ -3,7 +3,7 @@
   "river": "Dabar",
   "section": "Nacimiento del Dabar – acceso final",
   "country": "Bosnia y Herzegovina",
-  "region": null,
+  "region": "Federación de Bosnia y Herzegovina",
   "area": null,
   "basin": "Una",
   "basinChain": "Danubio › Sava › Una › Sana › Dabar",
@@ -117,6 +117,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5171",
     "bhWhiteWater": "https://white-water.ba/rivers/dabar"
   },
+  "zones": [
+    "Federación de Bosnia y Herzegovina",
+    "Una-Sana"
+  ],
   "countries": null,
   "track": {
     "km": 3.87,

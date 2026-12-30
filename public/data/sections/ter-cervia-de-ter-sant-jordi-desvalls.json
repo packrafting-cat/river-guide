@@ -1,0 +1,86 @@
+{
+  "id": "ter-cervia-de-ter-sant-jordi-desvalls",
+  "river": "Ter",
+  "section": "Cervià de Ter – Sant Jordi Desvalls",
+  "country": "España",
+  "region": "Girona",
+  "area": "Cervià de Ter",
+  "basin": "Cuencas Internas de Cataluña",
+  "basinChain": null,
+  "putIn": "Passera de Bordils, entre Bordils y Cervià de Ter",
+  "takeOut": "Passera de Sobrànigues, entre Flaçà y Sant Jordi Desvalls",
+  "start": [
+    42.056128,
+    2.899982
+  ],
+  "end": [
+    42.059643,
+    2.959849
+  ],
+  "km": 8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "topo": {
+    "name": null,
+    "url": null
+  },
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Según el croquis de Dirk, hay una presa justo antes del desembarque: reconócela desde tierra. La passera de Sobrànigues es un paso de cemento bajo que el río puede cubrir con caudal alto: sal antes de llegar a ella. Orilla de porteo sin confirmar.",
+  "description": "Tramo del Baix Ter, 8 km con meandros entre la passera de Bordils y la de Sobrànigues. Se puede volver a pie al embarque por la orilla izquierda, unos 6,5 km.",
+  "year": 2026,
+  "date": "2026-02-07",
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": true,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1402
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "companions": [
+    "dirk-howing"
+  ],
+  "zones": [
+    "Cataluña",
+    "Girona"
+  ],
+  "countries": [
+    "España",
+    "Catalunya"
+  ],
+  "track": {
+    "km": 7.68,
+    "matched": true
+  },
+  "page": "/rios/ter/cervia-de-ter-sant-jordi-desvalls/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1.5,
+    "max": 2,
+    "text": "1,5–2 h",
+    "basis": "distancia y dificultad"
+  }
+}

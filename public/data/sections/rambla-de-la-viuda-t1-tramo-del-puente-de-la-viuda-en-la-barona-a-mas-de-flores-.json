@@ -139,6 +139,11 @@
     "angel-benedito",
     "carlos-izquierdo"
   ],
+  "zones": [
+    "Comunitat Valenciana",
+    "Valencia",
+    "Castellón"
+  ],
   "countries": null,
   "track": {
     "km": 14.28,

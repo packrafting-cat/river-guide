@@ -3,7 +3,7 @@
   "river": "Inn",
   "section": "Unteres Gericht (Fliess - Urgen)",
   "country": "Austria",
-  "region": null,
+  "region": "Tirol",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -106,6 +106,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=258",
     "rivermapGauge": "https://graph.rivermap.org/calibration/d4f91c1f-9d50-5411-855f-79498dece885.H"
   },
+  "zones": [
+    "Tirol",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

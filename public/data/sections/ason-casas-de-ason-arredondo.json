@@ -74,6 +74,9 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Cantabria"
+  ],
   "countries": null,
   "track": {
     "km": 4.17,

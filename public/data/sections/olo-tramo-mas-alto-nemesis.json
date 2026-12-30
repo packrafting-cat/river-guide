@@ -57,6 +57,9 @@
   "links": {
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/352aa276-4242-11e8-aa0e-1fdc6af6e6f3"
   },
+  "zones": [
+    "Vila Real"
+  ],
   "countries": null,
   "track": {
     "km": 5.37,

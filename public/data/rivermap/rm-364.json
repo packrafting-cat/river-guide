@@ -3,7 +3,7 @@
   "river": "Clarée",
   "section": "Pamplinet - La Vachette",
   "country": "Francia",
-  "region": null,
+  "region": "Provenza-Alpes-Costa Azul",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -150,6 +150,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=364",
     "rivermapGauge": "https://graph.rivermap.org/calibration/2704aeed-f06c-33c1-8ec1-3fc88afa34fb.Q"
   },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

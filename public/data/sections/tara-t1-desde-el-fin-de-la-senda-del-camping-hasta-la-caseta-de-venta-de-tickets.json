@@ -3,7 +3,7 @@
   "river": "Tara",
   "section": "T1. Desde el fin de la senda del camping hasta la caseta de venta de tickets del Parque Nacional.",
   "country": "Montenegro",
-  "region": "Parque Nacional Durmitor",
+  "region": "Durmitor",
   "area": "Tara",
   "basin": "Danubio",
   "basinChain": "Danubio › Sava › Drina › Tara",
@@ -618,6 +618,11 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Durmitor",
+    "Žabljak",
+    "Pljevlja"
   ],
   "countries": null,
   "track": {

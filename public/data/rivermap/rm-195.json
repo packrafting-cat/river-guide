@@ -3,7 +3,7 @@
   "river": "Bienne",
   "section": "Usine hydroélectrique de Tancua - La Rixouse",
   "country": "Francia",
-  "region": null,
+  "region": "Borgoña-Franco Condado",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=195",
     "rivermapGauge": "https://graph.rivermap.org/calibration/2fe31ef5-5f25-3e5b-80ae-8606c096b403.Q"
   },
+  "zones": [
+    "Borgoña-Franco Condado",
+    "Jura"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

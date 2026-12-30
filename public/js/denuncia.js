@@ -1,4 +1,5 @@
 // Denunciar algo que ha publicado otra persona, o a esa persona. Llega al equipo con las correcciones (POST /api/community/report).
+import { enviar } from '/js/humano.js?v=1';
 const WHY = [['insulto', 'Insultos o acoso'], ['sexual', 'Contenido sexual'], ['violencia', 'Odio o violencia'], ['privado', 'Datos privados de alguien'], ['spam', 'Publicidad o engaño'], ['falso', 'Información falsa o peligrosa'], ['otro', 'Otro motivo']];
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -42,6 +43,6 @@ export function reportDialog({ what, quote = '', sid = '', url = location.pathna
   });
 }
 async function post(x) {
-  const r = await fetch('/api/community/report', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(x) }).catch(() => null);
+  const r = await enviar('/api/community/report', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(x) }).catch(() => null);
   if (!r?.ok) throw new Error((await r?.json().catch(() => null))?.error || 'No se ha podido enviar. Inténtalo más tarde.');
 }

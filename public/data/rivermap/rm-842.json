@@ -3,7 +3,7 @@
   "river": "Saint-Bonnette",
   "section": "Pont sous Bussière - Confluence avec la Saint Bonnette",
   "country": "Francia",
-  "region": null,
+  "region": "Nueva Aquitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=842",
     "rivermapGauge": "https://graph.rivermap.org/calibration/5381b8a2-aeba-4662-8406-750655d23590.H"
   },
+  "zones": [
+    "Nueva Aquitania",
+    "Corrèze"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

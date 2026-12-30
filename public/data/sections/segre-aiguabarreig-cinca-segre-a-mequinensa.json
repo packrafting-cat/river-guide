@@ -103,6 +103,13 @@
   "companions": [
     "cesar-pasadas"
   ],
+  "zones": [
+    "Cataluña",
+    "Lleida",
+    "Aragón",
+    "Huesca",
+    "Zaragoza"
+  ],
   "countries": [
     "España",
     "Catalunya"

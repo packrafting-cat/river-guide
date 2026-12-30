@@ -3,7 +3,7 @@
   "river": "Vrbas",
   "section": "Kanjon",
   "country": "Bosnia y Herzegovina",
-  "region": null,
+  "region": "República Srpska",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5230",
     "rivermapGauge": "https://graph.rivermap.org/calibration/1af72818-b919-3790-a1ee-1bbd906a485c"
   },
+  "zones": [
+    "República Srpska",
+    "Banja Luka"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

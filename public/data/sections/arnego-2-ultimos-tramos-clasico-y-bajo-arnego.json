@@ -342,6 +342,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Galicia",
+    "Lugo",
+    "Pontevedra"
+  ],
   "countries": null,
   "track": {
     "km": 13.52,

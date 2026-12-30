@@ -3,7 +3,7 @@
   "river": "Findhorn",
   "section": "Gorge",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4832",
     "rivermapGauge": "https://graph.rivermap.org/calibration/115be799-cd1d-56a5-83e7-897e2930f27e.H"
   },
+  "zones": [
+    "Escocia",
+    "Moray",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

@@ -191,6 +191,13 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Cataluña",
+    "Lleida",
+    "Pirineos",
+    "Aragón",
+    "Huesca"
+  ],
   "countries": [
     "España",
     "Catalunya"

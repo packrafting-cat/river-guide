@@ -57,6 +57,10 @@
   "links": {
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/negroax-upper.html"
   },
+  "zones": [
+    "Chiapas",
+    "Oaxaca"
+  ],
   "countries": null,
   "track": {
     "km": 41.09,

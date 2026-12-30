@@ -3,7 +3,7 @@
   "river": "Numedalslågen",
   "section": "Orsjoren - Dagali",
   "country": "Noruega",
-  "region": null,
+  "region": "Buskerud",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1387",
     "rivermapGauge": "https://graph.rivermap.org/calibration/907b80e1-7f45-5520-807c-3e4bc5381568.Q"
   },
+  "zones": [
+    "Buskerud"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Galaure",
   "section": "Sainte Uze - Saint Vallier",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1336",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a0b92d80-ec17-3098-87b8-0f3bc982914a.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Drôme"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

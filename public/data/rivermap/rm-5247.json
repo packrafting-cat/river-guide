@@ -3,7 +3,7 @@
   "river": "Vosso",
   "section": "Vosso (Geitle - Evanger)",
   "country": "Noruega",
-  "region": null,
+  "region": "Vestland",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5247",
     "rivermapGauge": "https://graph.rivermap.org/calibration/63aeb6f6-d08d-564d-87c3-7071d8547da5.Q"
   },
+  "zones": [
+    "Vestland"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

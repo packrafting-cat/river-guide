@@ -352,6 +352,13 @@
     "dirk-howing"
   ],
   "repeats": 2,
+  "zones": [
+    "Comunitat Valenciana",
+    "Valencia",
+    "Castilla-La Mancha",
+    "Cuenca",
+    "Albacete"
+  ],
   "countries": null,
   "track": {
     "km": 25.72,

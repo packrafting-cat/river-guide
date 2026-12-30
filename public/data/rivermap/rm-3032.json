@@ -3,7 +3,7 @@
   "river": "Trebbia",
   "section": "Bobbio - Perino",
   "country": "Italia",
-  "region": null,
+  "region": "Emilia-Romaña",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3032",
     "rivermapGauge": "https://graph.rivermap.org/calibration/2cba7175-1ee1-4d9b-ba4f-e1a13e1ee3fc.H"
   },
+  "zones": [
+    "Emilia-Romaña",
+    "Piacenza",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

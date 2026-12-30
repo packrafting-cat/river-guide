@@ -3,7 +3,7 @@
   "river": "Lima",
   "section": "T5 Bassa (Ponte militare di Cevoli - Ponte delle Catene)",
   "country": "Italia",
-  "region": "Apenins Toscano-Emilians",
+  "region": "Apeninos",
   "area": "Cevoli",
   "basin": "Serchio",
   "basinChain": "Serchio › Lima",
@@ -428,6 +428,11 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Apeninos",
+    "Toscana",
+    "Lucca"
   ],
   "countries": null,
   "track": {

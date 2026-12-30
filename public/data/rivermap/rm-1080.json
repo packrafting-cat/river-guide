@@ -3,7 +3,7 @@
   "river": "Dadounet",
   "section": "Pont de la pisciculture - Confluence Dadou",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1080",
     "rivermapGauge": "https://graph.rivermap.org/calibration/23dede10-a296-417c-b816-42836424ec46.H"
   },
+  "zones": [
+    "Occitania",
+    "Tarn"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

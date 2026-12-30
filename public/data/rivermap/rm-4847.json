@@ -3,7 +3,7 @@
   "river": "Lochay",
   "section": "Tramo sin nombre",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4847",
     "rivermapGauge": "https://graph.rivermap.org/calibration/da988716-62ff-56a7-a9d1-9317c3ab38cf.H"
   },
+  "zones": [
+    "Escocia",
+    "Stirling",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

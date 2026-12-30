@@ -3,7 +3,7 @@
   "river": "Santoire",
   "section": "Ségur - Saint Saturnin",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -71,6 +71,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=887"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Cantal"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

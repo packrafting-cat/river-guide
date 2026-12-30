@@ -3,7 +3,7 @@
   "river": "Vanoi",
   "section": "Medio (Centralina - Caoria)",
   "country": "Italia",
-  "region": null,
+  "region": "Trentino-Alto Adigio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3207",
     "rivermapGauge": "https://graph.rivermap.org/calibration/b378393b-193f-4316-bed3-4f960c8dd45c.Q"
   },
+  "zones": [
+    "Trentino-Alto Adigio",
+    "Trento",
+    "Alpes",
+    "Dolomitas"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

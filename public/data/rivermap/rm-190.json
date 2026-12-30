@@ -3,7 +3,7 @@
   "river": "Valserine",
   "section": "La Rivière - Chézery",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=190",
     "rivermapGauge": "https://graph.rivermap.org/calibration/846d19c8-1921-326c-ae20-f6b3e268b279.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Ain"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -118,6 +118,10 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Galicia",
+    "Pontevedra"
+  ],
   "countries": null,
   "track": {
     "km": 5.84,

@@ -3,7 +3,7 @@
   "river": "Landwasser",
   "section": "Bahnhof Wiesen - Strassenbrücke",
   "country": "Suiza",
-  "region": null,
+  "region": "Grisones",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=129",
     "rivermapGauge": "https://graph.rivermap.org/calibration/6c367ec0-9bd5-5e9c-82e0-44a4f65d2636.Q"
   },
+  "zones": [
+    "Grisones",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -1,3 +1,4 @@
+import { enviar } from './humano.js?v=1';
 import { dataNote } from './aviso-datos.js?v=1';
 import { mountCommunityNotices } from './community-notices.js?v=2';
 import { stockPhoto } from './event-photos.js?v=2';
@@ -53,7 +54,7 @@ function openForm(key,label){
     try{
       const payload={key,url,credit:v.get('credit'),title:v.get('title'),source:v.get('source'),email:v.get('email'),permission:v.get('permission')==='on',cid:clientId(),web:v.get('web')};
       if(file?.size)payload.jpeg=await photoFile(file);
-      const r=await fetch('/api/community/cover-proposal',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
+      const r=await enviar('/api/community/cover-proposal',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
       const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw Error(j.error||'No se ha podido enviar la propuesta.');
       f.innerHTML='<p class="cm-ok">'+(j.pending===false?'¡Gracias! Ya está publicado.':'¡Gracias! Tu fotografía queda pendiente de revisión.')+'</p><button class="btn" type="button">Cerrar</button>';f.querySelector('button').onclick=()=>d.close();mountCommunityNotices(f,payload.cid);
     }catch(e){msg.textContent=e.message||'No se ha podido enviar.';btn.disabled=false;}

@@ -3,7 +3,7 @@
   "river": "Vrbas",
   "section": "Babin Potok - Jajce",
   "country": "Bosnia y Herzegovina",
-  "region": null,
+  "region": "Federación de Bosnia y Herzegovina",
   "area": null,
   "basin": "Danubio",
   "basinChain": "Danubio › Sava › Vrbas",
@@ -209,6 +209,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Federación de Bosnia y Herzegovina",
+    "Cantón de Bosnia Central"
   ],
   "countries": null,
   "track": {

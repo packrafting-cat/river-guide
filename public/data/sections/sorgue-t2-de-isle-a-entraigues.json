@@ -3,7 +3,7 @@
   "river": "Sorgue",
   "section": "T2 de Isle a Entraigues",
   "country": "Francia",
-  "region": "Avignon",
+  "region": "Vaucluse",
   "area": null,
   "basin": "Ródano",
   "basinChain": "Ródano › Sorgue",
@@ -124,6 +124,10 @@
     "photos": "https://photos.app.goo.gl/WrKxG9dTovUhLBHi9",
     "riverApp": "https://www.riverapp.net/en/river/52a0ca13e4b03f58295e7558"
   },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Vaucluse"
+  ],
   "countries": null,
   "track": {
     "km": 18.25,

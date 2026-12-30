@@ -3,7 +3,7 @@
   "river": "Basento",
   "section": "Brindisi di Montagna - Albano",
   "country": "Italia",
-  "region": null,
+  "region": "Basilicata",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5144",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8420f8dc-b311-4d16-9559-f28db5965fb6"
   },
+  "zones": [
+    "Basilicata",
+    "Potenza",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

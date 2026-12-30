@@ -417,6 +417,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Andalucía",
+    "Jaén"
+  ],
   "countries": null,
   "track": {
     "km": 10.8,

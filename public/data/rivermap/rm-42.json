@@ -3,7 +3,7 @@
   "river": "Thur",
   "section": "Obere (Bütschwil - Mühlau)",
   "country": "Suiza",
-  "region": null,
+  "region": "San Galo",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=42",
     "rivermapGauge": "https://graph.rivermap.org/calibration/07d377f4-b672-512d-b458-e29c8315eec2.Q"
   },
+  "zones": [
+    "San Galo"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Sedelle",
   "section": "Pont de Charreau - Crozant (Pont)",
   "country": "Francia",
-  "region": null,
+  "region": "Nueva Aquitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=848",
     "rivermapGauge": "https://graph.rivermap.org/calibration/38e523ac-32e9-4929-90cf-b4e4c5e8c4d2.H"
   },
+  "zones": [
+    "Nueva Aquitania",
+    "Creuse"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Schwarza",
   "section": "Schluchsee - Schwarzasee",
   "country": "Alemania",
-  "region": null,
+  "region": "Baden-Wurtemberg",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,9 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=1364"
   },
+  "zones": [
+    "Baden-Wurtemberg"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

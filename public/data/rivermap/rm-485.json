@@ -3,7 +3,7 @@
   "river": "Limmat",
   "section": "Baden - Clubhaus KCBr",
   "country": "Suiza",
-  "region": null,
+  "region": "Argovia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=485",
     "rivermapGauge": "https://graph.rivermap.org/calibration/6123fecb-ea64-5dcc-8a0a-61de3bad857c.Q"
   },
+  "zones": [
+    "Argovia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

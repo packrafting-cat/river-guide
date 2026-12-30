@@ -3,7 +3,7 @@
   "river": "Findhorn",
   "section": "Middle New Gauge",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4893",
     "rivermapGauge": "https://graph.rivermap.org/calibration/63aa6893-319c-4d02-8cc5-36d2ebc992ec.H"
   },
+  "zones": [
+    "Escocia",
+    "Highland",
+    "Highlands",
+    "Moray"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

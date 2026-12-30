@@ -3,7 +3,7 @@
   "river": "Bialka",
   "section": "Lower",
   "country": "Polonia",
-  "region": null,
+  "region": "Pequeña Polonia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1270",
     "rivermapGauge": "https://graph.rivermap.org/calibration/cbd23586-a6ce-5619-b7ed-7ca79c1eec07"
   },
+  "zones": [
+    "Pequeña Polonia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

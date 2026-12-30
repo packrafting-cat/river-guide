@@ -110,6 +110,11 @@
   ],
   "companionsOthers": 1,
   "repeats": 5,
+  "zones": [
+    "Cataluña",
+    "Lleida",
+    "Pirineos"
+  ],
   "countries": [
     "España",
     "Catalunya"

@@ -3,7 +3,7 @@
   "river": "Bregenzerach",
   "section": "Kennelbacher (Bozenau - Kennelbach)",
   "country": "Austria",
-  "region": null,
+  "region": "Vorarlberg",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -122,6 +122,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=176",
     "rivermapGauge": "https://graph.rivermap.org/calibration/86b4d172-8f75-515b-8142-08c24f187ddc.Q"
   },
+  "zones": [
+    "Vorarlberg",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

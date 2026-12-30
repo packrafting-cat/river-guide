@@ -3,7 +3,7 @@
   "river": "Königsseer Ache",
   "section": "Königsee - Mündung Ramsauer Ache",
   "country": "Alemania",
-  "region": null,
+  "region": "Baviera",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=967",
     "rivermapGauge": "https://graph.rivermap.org/calibration/966ebdb4-f923-58a0-9984-fd88aac976fd.H"
   },
+  "zones": [
+    "Baviera",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

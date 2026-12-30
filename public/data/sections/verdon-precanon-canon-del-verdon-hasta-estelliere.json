@@ -427,6 +427,13 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Alpes Marítimos",
+    "Alpes-de-Haute-Provence",
+    "Var",
+    "Alpes"
+  ],
   "countries": null,
   "track": {
     "km": 14.14,

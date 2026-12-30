@@ -3,7 +3,7 @@
   "river": "Kleine Sölk",
   "section": "Sagschneider - Stausee",
   "country": "Austria",
-  "region": null,
+  "region": "Estiria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4956",
     "rivermapGauge": "https://graph.rivermap.org/calibration/9e15bb26-1289-46f9-8c45-b5225ff43db8"
   },
+  "zones": [
+    "Estiria",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

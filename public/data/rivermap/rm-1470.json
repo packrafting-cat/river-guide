@@ -3,7 +3,7 @@
   "river": "Hřenská Kamenice",
   "section": "Gorge section",
   "country": "Chequia",
-  "region": null,
+  "region": "Ústí nad Labem",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1470",
     "rivermapGauge": "https://graph.rivermap.org/calibration/0d16ba4a-616e-41bf-a7ee-dba03c8a4fa3.Q"
   },
+  "zones": [
+    "Ústí nad Labem"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

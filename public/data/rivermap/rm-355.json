@@ -3,7 +3,7 @@
   "river": "Malsanne",
   "section": "Le Périer - Pont Vieux avant Entraigues",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,12 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=355"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Isère",
+    "Alpes",
+    "Ecrins"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

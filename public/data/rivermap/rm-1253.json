@@ -3,7 +3,7 @@
   "river": "Vidourle",
   "section": "Pont de Malignos - Pont de l'Eglise de Cros",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1253",
     "rivermapGauge": "https://graph.rivermap.org/calibration/25af3ad8-ba46-48ba-b694-14e45dd1439b.H"
   },
+  "zones": [
+    "Occitania",
+    "Gard",
+    "Cevennes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

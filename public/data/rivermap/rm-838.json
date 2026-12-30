@@ -3,7 +3,7 @@
   "river": "Clan",
   "section": "Passerelle de Verdier - Donzenac (Pont du Gaucher)",
   "country": "Francia",
-  "region": null,
+  "region": "Nueva Aquitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=838",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f9fcda6c-9579-4295-804b-44defcf46a49.Q"
   },
+  "zones": [
+    "Nueva Aquitania",
+    "Corrèze"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

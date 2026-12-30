@@ -3,7 +3,7 @@
   "river": "Loup",
   "section": "Les Gorges du Loup (Plage à Maguy - Camping le Castellas)",
   "country": "Francia",
-  "region": null,
+  "region": "Provenza-Alpes-Costa Azul",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=417",
     "rivermapGauge": "https://graph.rivermap.org/calibration/0f241190-f682-4c2e-b327-e353a3025c02.H"
   },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Alpes Marítimos",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

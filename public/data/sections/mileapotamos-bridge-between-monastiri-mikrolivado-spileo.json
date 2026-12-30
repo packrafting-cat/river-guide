@@ -3,7 +3,7 @@
   "river": "Mileapotamos",
   "section": "Bridge between Monastiri & Mikrolivado - Spileo",
   "country": "Grecia",
-  "region": "Epirus",
+  "region": "Epiro",
   "area": "Spileo",
   "basin": "Aliákmonas",
   "basinChain": "Aliákmonas › Venetikos › Mileapotamos",
@@ -144,6 +144,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Epiro",
+    "Macedonia Occidental"
   ],
   "countries": null,
   "track": {

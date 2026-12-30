@@ -3,7 +3,7 @@
   "river": "Vésubie",
   "section": "Saint-Jean la Rivière - le Cros d'Utelle",
   "country": "Francia",
-  "region": null,
+  "region": "Provenza-Alpes-Costa Azul",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -82,6 +82,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=409",
     "rivermapGauge": "https://graph.rivermap.org/calibration/2bb09c3d-b852-3fb0-89cc-b4c18930b2f4"
   },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Alpes Marítimos",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

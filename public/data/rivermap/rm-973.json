@@ -3,7 +3,7 @@
   "river": "Dunières",
   "section": "Pont du Terrières (D500) - Barrage de Cublaise",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=973",
     "rivermapGauge": "https://graph.rivermap.org/calibration/ea013396-449c-4727-8524-82b094d01c6b.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Haute-Loire"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

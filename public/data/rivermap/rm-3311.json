@@ -3,7 +3,7 @@
   "river": "Sessera",
   "section": "Ponte Romano - Centrale di Piancone",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3311",
     "rivermapGauge": "https://graph.rivermap.org/calibration/77c00be6-716a-4426-836e-85c3023ca828"
   },
+  "zones": [
+    "Piamonte",
+    "Biella",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

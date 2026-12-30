@@ -3,7 +3,7 @@
   "river": "Orb",
   "section": "T1 - Colombières-Tarassac",
   "country": "Francia",
-  "region": "Sud de Francia",
+  "region": "Occitania",
   "area": "Orb",
   "basin": "Orb",
   "basinChain": null,
@@ -571,6 +571,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Occitania",
+    "Hérault"
   ],
   "countries": null,
   "track": {

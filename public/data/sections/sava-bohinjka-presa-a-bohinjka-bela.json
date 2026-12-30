@@ -189,6 +189,12 @@
       "src": "auto"
     }
   ],
+  "zones": [
+    "Lago Bled",
+    "Alta Carniola",
+    "Alpes",
+    "Alpes Julianos"
+  ],
   "countries": null,
   "track": {
     "km": 4.43,

@@ -3,7 +3,7 @@
   "river": "Jonte",
   "section": "Les Douzes - Le Rozier",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1333",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f6ca4d60-f655-456d-a524-0c04344e02f4.H"
   },
+  "zones": [
+    "Occitania",
+    "Lozère",
+    "Aveyron"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

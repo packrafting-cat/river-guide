@@ -3,7 +3,7 @@
   "river": "Fella",
   "section": "Ponte Peraria - Moggio Udinese",
   "country": "Italia",
-  "region": null,
+  "region": "Friuli-Venecia Julia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4942",
     "rivermapGauge": "https://graph.rivermap.org/calibration/75e096f2-a0a7-4779-b6cc-78b7d8f46e89.H"
   },
+  "zones": [
+    "Friuli-Venecia Julia",
+    "Udine",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

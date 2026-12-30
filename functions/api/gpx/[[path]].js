@@ -13,6 +13,7 @@
  * y entonces sin horas ni datos del aparato. Antes, solo para un administrador o para su autor (cabecera
  * «x-proposal-key» con la clave de la propuesta); a los demás se les responde 404, como si no existiera.
  */
+import { accountId, identity } from '../../_lib/accounts.js';
 import { allowed, deny } from '../../_lib/auth.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
@@ -97,10 +98,11 @@ const sha = async (s) => [...new Uint8Array(await crypto.subtle.digest('SHA-256'
 async function access(db, request, env, wid) {
   if (!isProposal(wid)) return 'public';
   if (await allowed(request, env, 'propuestas')) return 'full';
-  const p = await db.prepare('SELECT status, keyhash FROM proposals WHERE id = ?').bind(Number(wid.slice(1))).first().catch(() => null);
+  const p = await db.prepare('SELECT * FROM proposals WHERE id = ?').bind(Number(wid.slice(1))).first().catch(() => null);
   if (!p) return null;
   const key = request.headers.get('x-proposal-key');
   if (key && p.keyhash === await sha(`rg-prop:${key}`)) return 'full';
+  if (p.cid?.startsWith(accountId('')) && p.cid === await identity(request, env, null)) return 'full';
   return ['approved', 'imported'].includes(p.status) ? 'public' : null;
 }
 

@@ -3,7 +3,7 @@
   "river": "Sangro",
   "section": "Confluenza Fondillo - Lago di Barrea",
   "country": "Italia",
-  "region": null,
+  "region": "Abruzos",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4763",
     "rivermapGauge": "https://graph.rivermap.org/calibration/d3c02138-1efa-4328-9143-6f47edb16bb3"
   },
+  "zones": [
+    "Abruzos",
+    "L'Aquila",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

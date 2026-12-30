@@ -3,7 +3,7 @@
   "river": "Inn",
   "section": "Einmündung Suvrettabach - St. Moritz Bad",
   "country": "Suiza",
-  "region": null,
+  "region": "Grisones",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -94,6 +94,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=513",
     "rivermapGauge": "https://graph.rivermap.org/calibration/3688e9ab-db54-587e-8b98-5ef35f911cbb.Q"
   },
+  "zones": [
+    "Grisones",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

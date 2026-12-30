@@ -3,7 +3,7 @@
   "river": "Reuss",
   "section": "Göschenen - Wassen",
   "country": "Suiza",
-  "region": null,
+  "region": "Uri",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=113",
     "rivermapGauge": "https://graph.rivermap.org/calibration/2c5ee292-9a36-454f-8ed9-626ddee5675a.H"
   },
+  "zones": [
+    "Uri",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

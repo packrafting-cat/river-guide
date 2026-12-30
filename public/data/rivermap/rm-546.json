@@ -3,7 +3,7 @@
   "river": "Salzach",
   "section": "Salzachöfen",
   "country": "Austria",
-  "region": null,
+  "region": "Salzburgo",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=546",
     "rivermapGauge": "https://graph.rivermap.org/calibration/cba91b0d-de56-55e0-b74c-e21c7dbd1e95.H"
   },
+  "zones": [
+    "Salzburgo",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

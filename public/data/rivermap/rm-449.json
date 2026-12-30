@@ -3,7 +3,7 @@
   "river": "Cusancin",
   "section": "Guillon-les-Bains - Pont-les-Moulins",
   "country": "Francia",
-  "region": null,
+  "region": "Borgoña-Franco Condado",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -71,6 +71,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=449"
   },
+  "zones": [
+    "Borgoña-Franco Condado",
+    "Doubs"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

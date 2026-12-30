@@ -3,7 +3,7 @@
   "river": "Colorado",
   "section": "T5 Grand Canyon Nankoweap a Tanner Camp. Little Colorado River. Marble Canyon",
   "country": "Estados Unidos",
-  "region": "Coconino County, Arizona",
+  "region": "Arizona",
   "area": "Marble Canyon",
   "basin": "Colorado",
   "basinChain": null,
@@ -71,7 +71,7 @@
   "highlights": "Litle Colorado Junction, Kwagunt rapid (5)",
   "description": null,
   "year": 2026,
-  "date": "2026-01-18",
+  "date": "2026-01-20",
   "wikilocId": "242802120",
   "gpxId": "1rNpJXZVPQxcA8gbQ0m0rwClNBa2EzLGN",
   "flatwater": false,
@@ -575,6 +575,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Arizona",
+    "Gran Cañón"
   ],
   "countries": null,
   "track": {

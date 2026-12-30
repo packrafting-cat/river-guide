@@ -3,7 +3,7 @@
   "river": "Chisone",
   "section": "Porte - Porte",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3264",
     "rivermapGauge": "https://graph.rivermap.org/calibration/5f229549-501c-4df3-880a-926dd87eed81.H"
   },
+  "zones": [
+    "Piamonte",
+    "Turín",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

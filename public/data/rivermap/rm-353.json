@@ -3,7 +3,7 @@
   "river": "Vénéon",
   "section": "Base de raft de St.Christophe - Plan du Lac",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -99,6 +99,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=353",
     "rivermapGauge": "https://graph.rivermap.org/calibration/c2c36348-b7e9-4270-902d-62e58f72bfb8"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Isère",
+    "Alpes",
+    "Ecrins"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -230,6 +230,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Baviera",
+    "Alpes"
+  ],
   "countries": null,
   "track": {
     "km": 4.86,

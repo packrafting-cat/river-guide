@@ -3,7 +3,7 @@
   "river": "Esteron",
   "section": "Roquesteron - Pont de l'Esteron",
   "country": "Francia",
-  "region": null,
+  "region": "Provenza-Alpes-Costa Azul",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=413",
     "rivermapGauge": "https://graph.rivermap.org/calibration/0ca80546-7cdc-3bf2-abdc-c3d1c65870a2.Q"
   },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Alpes Marítimos",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

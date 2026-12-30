@@ -3,7 +3,7 @@
   "river": "Lago",
   "section": "Tresticklans National Park",
   "country": "Suecia",
-  "region": "Tresticklans National Park",
+  "region": "Tresticklan",
   "area": "Ravmarken",
   "basin": "Lago",
   "basinChain": null,
@@ -69,6 +69,7 @@
   "videos": null,
   "links": {
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-tresticlans-nationa-park-sweden-ravmarken-180922694",
+    "photos": "https://photos.app.goo.gl/R2rKSTWnZRAaG5UN8",
     "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180922694.gpx",
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180922694.kml"
   },
@@ -94,6 +95,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Tresticklan",
+    "Västra Götaland"
   ],
   "countries": null,
   "track": {

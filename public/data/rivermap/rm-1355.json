@@ -3,7 +3,7 @@
   "river": "Folla",
   "section": "Moan - Dølplass",
   "country": "Noruega",
-  "region": null,
+  "region": "Innlandet",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1355",
     "rivermapGauge": "https://graph.rivermap.org/calibration/c124c446-c566-5bb2-95e5-a0e43240c9d5.Q"
   },
+  "zones": [
+    "Innlandet"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

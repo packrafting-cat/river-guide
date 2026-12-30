@@ -3,7 +3,7 @@
   "river": "Weißach",
   "section": "Kleine Weißachschlucht (Brunnenau - Weißach Talbrücke)",
   "country": "Austria",
-  "region": null,
+  "region": "Vorarlberg",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=163",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8394c19d-ad5c-5382-a990-d12324566789.Q"
   },
+  "zones": [
+    "Vorarlberg",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

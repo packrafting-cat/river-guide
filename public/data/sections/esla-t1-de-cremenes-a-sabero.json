@@ -381,6 +381,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Castilla y León",
+    "León"
+  ],
   "countries": null,
   "track": {
     "km": 12.82,

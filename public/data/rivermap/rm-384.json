@@ -3,7 +3,7 @@
   "river": "Romanche",
   "section": "Micro centrale du Grand Clot - Limite départementale",
   "country": "Francia",
-  "region": null,
+  "region": "Provenza-Alpes-Costa Azul",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -82,6 +82,14 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=384",
     "rivermapGauge": "https://graph.rivermap.org/calibration/aa07a456-1dfd-36f2-a563-04873a66240a"
   },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes",
+    "Ecrins",
+    "Auvernia-Ródano-Alpes",
+    "Isère"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

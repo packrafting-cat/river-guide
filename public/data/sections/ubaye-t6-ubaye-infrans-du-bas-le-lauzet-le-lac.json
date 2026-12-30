@@ -3,7 +3,7 @@
   "river": "Ubaye",
   "section": "T6 Ubaye Infrans du bas (Le Lauzet - Le Lac)",
   "country": "Francia",
-  "region": "Alpes Franceses",
+  "region": "Alpes",
   "area": "Le Lauzet-Ubaye",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance › Ubaye",
@@ -165,6 +165,11 @@
     "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d53124c8-2925-11e9-b3c9-3fc0e4b3d462",
     "trailCode": "https://thetrailcode.com/rios/ubaye/le-lauzet-al-puente-de-la-d954-en-serre-poncon-por-la-gorge"
   },
+  "zones": [
+    "Alpes",
+    "Provenza-Alpes-Costa Azul",
+    "Alpes-de-Haute-Provence"
+  ],
   "countries": null,
   "track": {
     "km": 4.18,

@@ -3,7 +3,7 @@
   "river": "Passirio/Passer",
   "section": "Hinterpasseier (Gomion - San Leonardo)",
   "country": "Italia",
-  "region": null,
+  "region": "Trentino-Alto Adigio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=641",
     "rivermapGauge": "https://graph.rivermap.org/calibration/abb4b4fa-2e34-4175-a077-c5f717914322.Q"
   },
+  "zones": [
+    "Trentino-Alto Adigio",
+    "Bolzano",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

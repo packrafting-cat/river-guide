@@ -1,0 +1,115 @@
+{
+  "id": "esera-santaliestra-a-graus",
+  "river": "Ésera",
+  "section": "Santaliestra a Graus",
+  "country": "España",
+  "region": "Huesca",
+  "area": "Graus",
+  "basin": "Ebro",
+  "basinChain": null,
+  "putIn": "Santaliestra, base de Rafting Ésera",
+  "takeOut": "Puente de la A-139 sobre el Ésera, antes de Graus (orilla por comprobar)",
+  "start": [
+    42.306432,
+    0.365544
+  ],
+  "end": [
+    42.205855,
+    0.346549
+  ],
+  "km": 14.3,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río",
+      "author": "Patrick Santal (Association Rivières Sauvages)",
+      "publisher": "Rivers Publishing",
+      "year": "2000",
+      "lang": "Inglés",
+      "isbn": "9780951941355",
+      "cover": "/img/libros/white-water-pyrenees.jpg",
+      "url": "https://upandunder.co.uk/rivers-publishing-white-water-pyrenees"
+    }
+  ],
+  "topo": {
+    "name": null,
+    "url": null
+  },
+  "grade": "II-III",
+  "gmin": 2,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": "Según el croquis de Dirk (jun 2024), hay dos presas. La primera, justo después del puente de Perarrúa, tiene un rulo peligroso: porteo por la orilla derecha. La segunda, a la altura de Torre de Ésera, se portea por la izquierda y desvía mucha agua: desde ahí no es recomendable con caudal bajo, y con más de 25 m³/s es un III interesante. Entre Santaliestra y Perarrúa está el rápido de El Salto, en La Ucha. Caudal mínimo 10 m³/s, óptimo 20-30. En verano el agua de la suelta llega a Santaliestra a partir de las 16:00.",
+  "description": "Continuación del Ésera por debajo de Santaliestra: 6 km de clase II-III hasta Perarrúa y 8 km más hasta el puente de la A-139, antes de Graus.",
+  "year": 2026,
+  "date": "2026-06-20",
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": true,
+  "blogState": "published",
+  "source": {
+    "sheet": "Rutas",
+    "row": 625
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczMzTCy9uH8LLe_J6f94lwgcPsaLnuMuCPj1NabndMsY2fngE9qo5qu2zNWKCRClS1bcDHuDjhqXqXV-F1mVcc6sRIkk7khYj38w6CjeR1o9_tNr_9uR",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczMzTCy9uH8LLe_J6f94lwgcPsaLnuMuCPj1NabndMsY2fngE9qo5qu2zNWKCRClS1bcDHuDjhqXqXV-F1mVcc6sRIkk7khYj38w6CjeR1o9_tNr_9uR",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczMzTCy9uH8LLe_J6f94lwgcPsaLnuMuCPj1NabndMsY2fngE9qo5qu2zNWKCRClS1bcDHuDjhqXqXV-F1mVcc6sRIkk7khYj38w6CjeR1o9_tNr_9uR",
+    "https://lh3.googleusercontent.com/pw/AP1GczMZ00V1Mi9gnu8GkCYZwIVXDyh4EzyU-l9MU93P1RbM60yd5-7FyZ1QHdnlrx7k3nc0kWVefx5XQXwjMbKm2VjeyqMo0ulyN6dXB8AfmvNoia-HaoVp",
+    "https://lh3.googleusercontent.com/pw/AP1GczMiQE4U8WIdLvbPi9vSrSoQCXO4JUBHfLpQ0cSW9wEcwDZMHYYGvr0DyMVO4sIwogsXyCYo-1maG30RijHMBtiRJBXIXJDuMEhwewqGvU6F2m5a01zM",
+    "https://lh3.googleusercontent.com/pw/AP1GczMq9RNEaL2rj9Y_3Ad7oSWSt6KbsOKtL3tAMcn7-gmPLa_tEju40hmIHd0TNLaiU1BWaANm0V22ZSALuRPqjPtcsgwkERVqhi0lgrlXuaRrUfoWT3-W",
+    "https://lh3.googleusercontent.com/pw/AP1GczPVA8Atwl8trZxYTFXQMKDkeN_PRm2VUrPMm5J4rJwhgMeLvfAD3pk7jkfb46AFrKPpjmKVCbN6_NiqHbeke4tUi8p0kVFs0SvRb6xDtuR6N3WM5cox",
+    "https://lh3.googleusercontent.com/pw/AP1GczOauTqlNBMpnpMIIhVPKv9D_HC6VyxOtmLmEbND_SJP6R8Tq05eyOIJix0Th2jaVAPwauauKRLdxotzRQI25IRYcK0nYSklcBX0ZK-rtAKIyyQDLQP4",
+    "https://lh3.googleusercontent.com/pw/AP1GczMce_YSrRPaLGHwFWnM6ygbEp6d1XvcVuJV3zgoo2YUMm2QKt4nNL6DerFLMX7xCE7_6gZvLjgml7fPbHvXu5pcBDzWH3Oa4O6B_NTa3FCmqps_tx-u"
+  ],
+  "albums": [
+    "https://photos.app.goo.gl/weC6MFYxs1a7f6TEA"
+  ],
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/el-esera-en-packraft",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esera",
+    "photos": "https://photos.app.goo.gl/weC6MFYxs1a7f6TEA"
+  },
+  "companions": [
+    "dirk-howing",
+    "noa"
+  ],
+  "companionsOthers": 1,
+  "zones": [
+    "Aragón",
+    "Huesca",
+    "Pirineos"
+  ],
+  "countries": null,
+  "track": {
+    "km": 14.77,
+    "matched": true
+  },
+  "page": "/rios/esera/santaliestra-a-graus/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

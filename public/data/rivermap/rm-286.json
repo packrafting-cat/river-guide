@@ -3,7 +3,7 @@
   "river": "Poschiavino",
   "section": "Poschiavo (Sportplatz) - Le Prese",
   "country": "Suiza",
-  "region": null,
+  "region": "Grisones",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=286",
     "rivermapGauge": "https://graph.rivermap.org/calibration/4f7f9b98-71ec-5100-b52b-118d0d448327.Q"
   },
+  "zones": [
+    "Grisones",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

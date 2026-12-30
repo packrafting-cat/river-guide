@@ -57,6 +57,10 @@
   "links": {
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/a6f83ad8-c73b-11ee-bb4e-bb8d1e5d72ca"
   },
+  "zones": [
+    "Galicia",
+    "A Coruña"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/tambre/bajo-tambre/",

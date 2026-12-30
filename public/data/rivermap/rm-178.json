@@ -3,7 +3,7 @@
   "river": "Bolgenach",
   "section": "Untere (Bolgenachstausee - Weißach Talbrücke)",
   "country": "Austria",
-  "region": null,
+  "region": "Vorarlberg",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=178",
     "rivermapGauge": "https://graph.rivermap.org/calibration/28e90b7c-bd6d-5d63-9f23-e077ba1b46cd.Q"
   },
+  "zones": [
+    "Vorarlberg",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

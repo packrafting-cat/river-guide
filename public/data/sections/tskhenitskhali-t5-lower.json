@@ -324,6 +324,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Racha-Lechkhumi y Kvemo Svaneti",
+    "Imereti"
+  ],
   "countries": null,
   "track": {
     "km": 26.02,

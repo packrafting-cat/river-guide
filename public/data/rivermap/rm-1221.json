@@ -3,7 +3,7 @@
   "river": "Droanello",
   "section": "Torrentello",
   "country": "Italia",
-  "region": null,
+  "region": "Lombardía",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,11 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=1221"
   },
+  "zones": [
+    "Lombardía",
+    "Brescia",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

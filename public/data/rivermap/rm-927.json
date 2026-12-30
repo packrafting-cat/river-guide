@@ -3,7 +3,7 @@
   "river": "Maronne",
   "section": "La Broquerie - Argentat (D12)",
   "country": "Francia",
-  "region": null,
+  "region": "Nueva Aquitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=927",
     "rivermapGauge": "https://graph.rivermap.org/calibration/add4e7c6-cdfd-4908-a7f8-e8bb432f01fd.Q"
   },
+  "zones": [
+    "Nueva Aquitania",
+    "Corrèze"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

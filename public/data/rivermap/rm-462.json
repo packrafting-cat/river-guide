@@ -3,7 +3,7 @@
   "river": "Necker",
   "section": "Unterer (Anzelwil - Lütisburg, Thurbrücke)",
   "country": "Suiza",
-  "region": null,
+  "region": "San Galo",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=462",
     "rivermapGauge": "https://graph.rivermap.org/calibration/37eef654-9da2-56de-bb27-076bf8043914.Q"
   },
+  "zones": [
+    "San Galo"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

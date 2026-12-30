@@ -3,7 +3,7 @@
   "river": "Birs",
   "section": "Grellingen - Dornach",
   "country": "Suiza",
-  "region": null,
+  "region": "Basilea-Campiña",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5164",
     "rivermapGauge": "https://graph.rivermap.org/calibration/0a625265-b317-5230-9253-74061e88b4f3.Q"
   },
+  "zones": [
+    "Basilea-Campiña",
+    "Soleura"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

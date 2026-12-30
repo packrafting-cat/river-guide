@@ -3,7 +3,7 @@
   "river": "Sarine / Saane",
   "section": "Montbovon - Broc",
   "country": "Suiza",
-  "region": null,
+  "region": "Friburgo",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4933",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f6286159-2c6f-56ba-9037-9f07bb21e901.Q"
   },
+  "zones": [
+    "Friburgo",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

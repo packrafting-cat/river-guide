@@ -3,7 +3,7 @@
   "river": "Landquart",
   "section": "Oberlauf",
   "country": "Suiza",
-  "region": null,
+  "region": "Grisones",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1280",
     "rivermapGauge": "https://graph.rivermap.org/calibration/3584389b-783f-5aa9-ac4e-a330fd05b81f.Q"
   },
+  "zones": [
+    "Grisones",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Aragon",
   "section": "Askara-Puente la Reina",
   "country": "España",
-  "region": null,
+  "region": "Aragón",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1564",
     "rivermapGauge": "https://graph.rivermap.org/calibration/27f67f1d-6eff-4705-bdb9-fc74b5e2c8cf.Q"
   },
+  "zones": [
+    "Aragón",
+    "Huesca",
+    "Pirineos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

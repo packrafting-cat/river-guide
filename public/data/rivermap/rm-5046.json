@@ -3,7 +3,7 @@
   "river": "Cinqueta",
   "section": "Basse Cinqueta",
   "country": "España",
-  "region": null,
+  "region": "Aragón",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -94,6 +94,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5046",
     "rivermapGauge": "https://graph.rivermap.org/calibration/d1173935-ee68-3836-b009-3b40e2fbb152.H"
   },
+  "zones": [
+    "Aragón",
+    "Huesca",
+    "Pirineos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

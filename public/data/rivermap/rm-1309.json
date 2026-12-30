@@ -3,7 +3,7 @@
   "river": "Negrone",
   "section": "Viozene - Confluenza Tanarello",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,13 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1309",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e9ff7da1-d118-4700-b4b0-33433dc0a15c.H"
   },
+  "zones": [
+    "Piamonte",
+    "Cuneo",
+    "Liguria",
+    "Imperia",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

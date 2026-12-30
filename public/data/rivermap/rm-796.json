@@ -3,7 +3,7 @@
   "river": "Rivière d'Ay",
   "section": "Pont de la D221 - Sarras",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=796",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f2d56ab0-3d51-3db2-b0b2-889a1c9622a9.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Ardèche"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

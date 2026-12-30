@@ -3,7 +3,7 @@
   "river": "Chemnitz",
   "section": "Taura - Stein",
   "country": "Alemania",
-  "region": null,
+  "region": "Sajonia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1549",
     "rivermapGauge": "https://graph.rivermap.org/calibration/44667273-a1be-3848-842c-20c060a88102.Q"
   },
+  "zones": [
+    "Sajonia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

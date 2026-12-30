@@ -3,7 +3,7 @@
   "river": "Gyronde",
   "section": "St. Antoine a Vallouise",
   "country": "Francia",
-  "region": "Ecrins - Alpes Franceses",
+  "region": "Ecrins",
   "area": "Vallouise",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance › Gyronde",
@@ -117,6 +117,12 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/gyronde",
     "riverApp": "https://www.riverapp.net/en/river/68d6dd1dd6deea268ed3e05f"
   },
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes"
+  ],
   "countries": null,
   "track": {
     "km": 3.05,

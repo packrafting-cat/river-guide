@@ -3,7 +3,7 @@
   "river": "Weisse Lütschine",
   "section": "Lauterbrunnen - Zweilütschinen",
   "country": "Suiza",
-  "region": null,
+  "region": "Berna",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=94",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8fa7f6ec-8a35-58ca-9c84-01509a66df00.Q"
   },
+  "zones": [
+    "Berna",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

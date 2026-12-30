@@ -3,7 +3,7 @@
   "river": "Gunzesrieder Ach",
   "section": "Halder Tobel",
   "country": "Alemania",
-  "region": null,
+  "region": "Baviera",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1020",
     "rivermapGauge": "https://graph.rivermap.org/calibration/70307e41-97aa-5339-8b46-e6b57e9a6d6c.Q"
   },
+  "zones": [
+    "Baviera",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

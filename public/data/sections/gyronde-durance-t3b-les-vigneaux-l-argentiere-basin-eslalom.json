@@ -3,7 +3,7 @@
   "river": "Gyronde + Durance",
   "section": "T3B Les Vigneaux - L'Argentière basin eslalom",
   "country": "Francia",
-  "region": "Ecrins. Alps Franceses",
+  "region": "Ecrins",
   "area": "Durance",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance",
@@ -171,6 +171,12 @@
   },
   "companions": [
     "kim-saemen"
+  ],
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes"
   ],
   "countries": null,
   "track": {

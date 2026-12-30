@@ -80,6 +80,12 @@
     "riverApp": "https://www.riverapp.net/en/river/5c5438b25782af3c9c9aa959",
     "trailCode": "https://thetrailcode.com/rios/nela/mijangos-a-la-confluencia-con-el-ebro"
   },
+  "zones": [
+    "Castilla y León",
+    "León",
+    "Burgos",
+    "Las Merindades"
+  ],
   "countries": null,
   "track": {
     "km": 6.15,

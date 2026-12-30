@@ -3,7 +3,7 @@
   "river": "Lützel / Lucelle",
   "section": "Rest. Neumühle - Birs",
   "country": "Suiza",
-  "region": null,
+  "region": "Cantón del Jura",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4994",
     "rivermapGauge": "https://graph.rivermap.org/calibration/17afbd65-1043-4d0a-9949-d431147fa61f"
   },
+  "zones": [
+    "Cantón del Jura",
+    "Basilea-Campiña"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

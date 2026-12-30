@@ -3,7 +3,7 @@
   "river": "Ardèche",
   "section": "Tram del Pont d'Arc",
   "country": "Francia",
-  "region": "Ardeche",
+  "region": "Ardèche",
   "area": "Gorgas Ardeche",
   "basin": "Ródano",
   "basinChain": "Ródano › Ardèche",
@@ -264,6 +264,12 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Ardèche",
+    "Occitania",
+    "Gard"
   ],
   "countries": null,
   "track": {

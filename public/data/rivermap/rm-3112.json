@@ -3,7 +3,7 @@
   "river": "Sieve",
   "section": "Borgo San Lorenzo - Dicomano",
   "country": "Italia",
-  "region": null,
+  "region": "Toscana",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3112",
     "rivermapGauge": "https://graph.rivermap.org/calibration/d12a8472-8bec-4175-85e7-834498479cc5.H"
   },
+  "zones": [
+    "Toscana",
+    "Florencia",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

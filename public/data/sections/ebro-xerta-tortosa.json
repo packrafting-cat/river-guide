@@ -128,6 +128,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Cataluña",
+    "Tarragona",
+    "Terres de l’Ebre"
+  ],
   "countries": [
     "España",
     "Catalunya"

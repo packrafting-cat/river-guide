@@ -3,7 +3,7 @@
   "river": "Savinajoki/Koutajoki",
   "section": "T1 Karkunhierros entrada norte - Oulankajoki",
   "country": "Finlandia",
-  "region": "Oulanka NP",
+  "region": "Oulanka",
   "area": "Oulankajoki",
   "basin": "Koutajoki (Kovda)",
   "basinChain": null,
@@ -293,6 +293,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Oulanka",
+    "Laponia"
   ],
   "countries": null,
   "track": {

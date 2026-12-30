@@ -3,7 +3,7 @@
   "river": "Smědá",
   "section": "Smědava - Bílý potok",
   "country": "Chequia",
-  "region": null,
+  "region": "Liberec",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1536",
     "rivermapGauge": "https://graph.rivermap.org/calibration/3beecb5b-879d-534b-901f-07dbc65ded34.Q"
   },
+  "zones": [
+    "Liberec"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

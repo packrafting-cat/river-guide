@@ -1,7 +1,8 @@
 // Lo que enseña /guia/ con los datos: cifras, países y mejor valorados. Sin DOM: lo escribe la compilación
 // (scripts/build.mjs) en la página y, si no pasó por ella, el navegador (guia.js). Así siempre sale igual.
-import { placePath, countryList, regionCountries, countRivers, importedByCountry, importedMapHref } from './places.js';
+import { placePath, countryList, placesOf, countRivers, importedByCountry, importedMapHref } from './places.js';
 import { colorFor } from './config.js';
+import { mainZones, zoneHasPage } from './zonas.js';
 import { stars, esc } from './data.js';
 
 const big = (n) => n.toLocaleString('es-ES', { useGrouping: 'always' });
@@ -27,12 +28,12 @@ export function countriesHtml(list, rm = []) {
   const visible = list.filter((s) => s.ok), imported = importedByCountry(rm.filter((s) => !s.ww)), fromWw = importedByCountry(rm.filter((s) => s.ww));
   const byCountry = new Map();
   for (const s of visible) {
-    const inRegion = regionCountries(s.c, s.cs, s.rg);
+    const at = placesOf(s);
     for (const name of countryList(s.c, s.cs)) {
       if (!byCountry.has(name)) byCountry.set(name, { n: 0, rivers: new Set(), regions: new Map() });
       const c = byCountry.get(name);
       c.n++; c.rivers.add(s.r);
-      if (inRegion.includes(name)) c.regions.set(s.rg, (c.regions.get(s.rg) || 0) + 1);
+      for (const [n, z] of at) if (n === name) c.regions.set(z, [...(c.regions.get(z) || []), s]);
     }
   }
   // Los países que solo tienen tramos importados van al final, con su fuente.
@@ -49,7 +50,7 @@ export function countriesHtml(list, rm = []) {
         <span>${c ? `${c.n} tramos · ${c.rivers.size} ríos` : 'Solo tramos importados'}</span>
       </a>
       ${rmRow(name, imported, 'rivermap', 'RiverMap', 'rivermap')}${rmRow(name, fromWw, 'wwguide', 'whitewater.guide', 'whitewater-guide')}
-      ${c?.regions.size ? `<ul>${[...c.regions].sort((a, b) => b[1] - a[1]).map(([rg, n]) =>
+      ${c?.regions.size ? `<ul>${mainZones([...c.regions].filter(([z, l]) => zoneHasPage(z, l)), ([z]) => z).map(([z, l]) => [z, l.length]).sort((a, b) => b[1] - a[1]).map(([rg, n]) =>
         `<li><a href="${placeLink({ pais: name, region: rg })}">${esc(rg)} <small>${n}</small></a></li>`).join('')}</ul>` : ''}
     </article>`).join('');
 }

@@ -3,7 +3,7 @@
   "river": "Chapeauroux",
   "section": "Pont de Laval-Atger - Camping de Chapeauroux",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1214",
     "rivermapGauge": "https://graph.rivermap.org/calibration/c6018333-4bc0-4af3-b23f-fad34a396e23.Q"
   },
+  "zones": [
+    "Occitania",
+    "Lozère",
+    "Auvernia-Ródano-Alpes",
+    "Haute-Loire"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

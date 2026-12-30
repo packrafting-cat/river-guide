@@ -3,7 +3,7 @@
   "river": "Inn",
   "section": "Punt Nova - Susch",
   "country": "Suiza",
-  "region": null,
+  "region": "Grisones",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -94,6 +94,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=451",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e3ec187a-8469-5168-8f9b-acfae706f8e1.Q"
   },
+  "zones": [
+    "Grisones",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

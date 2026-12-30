@@ -3,7 +3,7 @@
   "river": "Revúca",
   "section": "Vyšné Revúce - Liptovská Osada",
   "country": "Eslovaquia",
-  "region": null,
+  "region": "Žilina",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5092",
     "rivermapGauge": "https://graph.rivermap.org/calibration/9230422f-4181-34ce-b61d-9e1898858058.H"
   },
+  "zones": [
+    "Žilina"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

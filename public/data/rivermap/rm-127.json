@@ -3,7 +3,7 @@
   "river": "Ticino",
   "section": "Claro - Bellinzona",
   "country": "Suiza",
-  "region": null,
+  "region": "Tesino",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=127",
     "rivermapGauge": "https://graph.rivermap.org/calibration/115d387a-0663-498f-be8e-1be7c7955783.Q"
   },
+  "zones": [
+    "Tesino",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

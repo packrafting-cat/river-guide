@@ -3,7 +3,7 @@
   "river": "Cuileig",
   "section": "Upper",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4816",
     "rivermapGauge": "https://graph.rivermap.org/calibration/0101f314-44a8-53e1-bd62-18c96d13c1b9.H"
   },
+  "zones": [
+    "Escocia",
+    "Highland",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

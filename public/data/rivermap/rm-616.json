@@ -3,7 +3,7 @@
   "river": "Trikeriotis",
   "section": "Junction with Krikelopotamos/Trikeriotis - Kremasta reservoir",
   "country": "Grecia",
-  "region": null,
+  "region": "Grecia Central",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,9 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=616"
   },
+  "zones": [
+    "Grecia Central"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

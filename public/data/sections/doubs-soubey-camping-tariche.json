@@ -3,7 +3,7 @@
   "river": "Doubs",
   "section": "Soubey- Camping Tariche",
   "country": "Suiza-Francia",
-  "region": "Suiza",
+  "region": "Cantón del Jura",
   "area": "Doubs",
   "basin": "Ródano",
   "basinChain": "Ródano › Saona › Doubs",
@@ -134,6 +134,11 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177801176.kml"
   },
   "companions": [],
+  "zones": [
+    "Cantón del Jura",
+    "Borgoña-Franco Condado",
+    "Doubs"
+  ],
   "countries": [
     "Suiza-Francia",
     "Suiza",

@@ -439,6 +439,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Alpes Julianos",
+    "Goriška",
+    "Alpes"
+  ],
   "countries": null,
   "track": {
     "km": 14,

@@ -3,7 +3,7 @@
   "river": "Neste d'Aure",
   "section": "Arreau - Sarrancolin",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -78,6 +78,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1445",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e65eef94-47db-4f5c-9729-9511adb9e33e"
   },
+  "zones": [
+    "Occitania",
+    "Hautes-Pyrénées",
+    "Pirineos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

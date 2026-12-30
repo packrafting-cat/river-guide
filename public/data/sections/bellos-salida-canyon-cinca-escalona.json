@@ -74,6 +74,11 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Aragón",
+    "Huesca",
+    "Pirineos"
+  ],
   "countries": null,
   "track": {
     "km": 4.97,

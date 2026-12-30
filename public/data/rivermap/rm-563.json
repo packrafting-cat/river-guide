@@ -3,7 +3,7 @@
   "river": "La Cure",
   "section": "Nataloup - Gouloux",
   "country": "Francia",
-  "region": null,
+  "region": "Borgoña-Franco Condado",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=563",
     "rivermapGauge": "https://graph.rivermap.org/calibration/5af164a3-d485-4852-84bd-09b347336264.Q"
   },
+  "zones": [
+    "Borgoña-Franco Condado",
+    "Nièvre"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

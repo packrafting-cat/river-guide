@@ -161,6 +161,10 @@
       "src": "auto"
     }
   ],
+  "zones": [
+    "Cataluña",
+    "Girona"
+  ],
   "countries": [
     "Catalunya",
     "España"

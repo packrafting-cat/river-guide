@@ -3,7 +3,7 @@
   "river": "Piscina",
   "section": "Practicas de seguridad en la piscina de Onda",
   "country": "España",
-  "region": "Castellón de la Plana",
+  "region": "Castellón",
   "area": "Onda",
   "basin": "Júcar",
   "basinChain": "Sonella O Rio Seco › Barranc De Ratils › Barranc Del Salvador › Barranco De Beniparrel",
@@ -89,6 +89,10 @@
     "david-fabregat",
     "angel-benedito",
     "carlos-izquierdo"
+  ],
+  "zones": [
+    "Comunitat Valenciana",
+    "Castellón"
   ],
   "countries": null,
   "track": null,

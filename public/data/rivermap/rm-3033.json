@@ -3,7 +3,7 @@
   "river": "Acquabianca",
   "section": "Acquabianca - Abbadia di Tiglieto",
   "country": "Italia",
-  "region": null,
+  "region": "Liguria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3033",
     "rivermapGauge": "https://graph.rivermap.org/calibration/1407ddcc-66c6-49dc-a7c2-ee428dffe1ae.H"
   },
+  "zones": [
+    "Liguria",
+    "Savona",
+    "Génova",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

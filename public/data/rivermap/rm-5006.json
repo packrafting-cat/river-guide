@@ -3,7 +3,7 @@
   "river": "Gave d'Apse",
   "section": "Soiex - Oloron",
   "country": "Francia",
-  "region": null,
+  "region": "Nueva Aquitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5006",
     "rivermapGauge": "https://graph.rivermap.org/calibration/21ec26f1-1dd4-34d8-aa53-6f90037528d4.H"
   },
+  "zones": [
+    "Nueva Aquitania",
+    "Pyrénées-Atlantiques",
+    "Pirineos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

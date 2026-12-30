@@ -3,7 +3,7 @@
   "river": "Asco",
   "section": "Moyen (Pont de la D147 - Pont de Tesa)",
   "country": "Francia",
-  "region": null,
+  "region": "Córcega",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=583",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f120390c-3202-42e6-b7c0-462ed622318c.H"
   },
+  "zones": [
+    "Córcega",
+    "Haute-Corse"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

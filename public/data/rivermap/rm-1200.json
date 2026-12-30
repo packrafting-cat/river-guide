@@ -3,7 +3,7 @@
   "river": "Avisio",
   "section": "Gole (Frazione di Pradel - Faver)",
   "country": "Italia",
-  "region": null,
+  "region": "Trentino-Alto Adigio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,13 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1200",
     "rivermapGauge": "https://graph.rivermap.org/calibration/cf1ae839-208a-4e7c-9bfc-596cc5981143.H"
   },
+  "zones": [
+    "Trentino-Alto Adigio",
+    "Bolzano",
+    "Trento",
+    "Alpes",
+    "Dolomitas"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

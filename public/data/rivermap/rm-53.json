@@ -3,7 +3,7 @@
   "river": "Glenner",
   "section": "Uors - Peiden",
   "country": "Suiza",
-  "region": null,
+  "region": "Grisones",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=53",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a31a9989-9661-5453-86d9-93b0088bab5c.Q"
   },
+  "zones": [
+    "Grisones",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

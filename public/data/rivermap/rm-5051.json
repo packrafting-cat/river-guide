@@ -3,7 +3,7 @@
   "river": "Tanagro",
   "section": "Pertosa - Auletta",
   "country": "Italia",
-  "region": null,
+  "region": "Campania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5051",
     "rivermapGauge": "https://graph.rivermap.org/calibration/b2ce3644-11c7-4246-8857-5c7b228d766c.H"
   },
+  "zones": [
+    "Campania",
+    "Salerno",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

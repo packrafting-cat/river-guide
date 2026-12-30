@@ -3,7 +3,7 @@
   "river": "North Esk",
   "section": "Lothian",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4859",
     "rivermapGauge": "https://graph.rivermap.org/calibration/19a52dfd-8272-477f-9b35-2f5580aa1666.H"
   },
+  "zones": [
+    "Escocia",
+    "Midlothian",
+    "East Lothian"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

@@ -113,6 +113,10 @@
     "lluis-carbo",
     "vanessa-boldu"
   ],
+  "zones": [
+    "Castilla y León",
+    "León"
+  ],
   "countries": null,
   "track": {
     "km": 7.04,

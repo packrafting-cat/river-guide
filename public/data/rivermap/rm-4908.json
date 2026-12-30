@@ -3,7 +3,7 @@
   "river": "Wiese",
   "section": "Lange Erlen, Untere (Wehr - Schwarzwaldalle)",
   "country": "Suiza",
-  "region": null,
+  "region": "Basilea-Ciudad",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4908",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8eba5c04-b281-33e2-8dbb-4800baaba411.Q"
   },
+  "zones": [
+    "Basilea-Ciudad"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

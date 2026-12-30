@@ -3,7 +3,7 @@
   "river": "Alp",
   "section": "Einsideln - Biberbrugg",
   "country": "Suiza",
-  "region": null,
+  "region": "Schwyz",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1040",
     "rivermapGauge": "https://graph.rivermap.org/calibration/165955e7-d7d0-5030-a357-6afc3f300036.Q"
   },
+  "zones": [
+    "Schwyz",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Bystrzyca Dusznicka",
   "section": "Szczytna - Polanica Zdrój",
   "country": "Polonia",
-  "region": null,
+  "region": "Baja Silesia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1550",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8ed0443f-5fe1-55fa-b288-fd8c9e95bb84.Q"
   },
+  "zones": [
+    "Baja Silesia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

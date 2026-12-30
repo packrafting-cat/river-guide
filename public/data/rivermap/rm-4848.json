@@ -3,7 +3,7 @@
   "river": "Lochy",
   "section": "Fort William",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4848",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e963f6be-b59d-556b-b422-0776bf1e3787.H"
   },
+  "zones": [
+    "Escocia",
+    "Highland",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

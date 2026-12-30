@@ -3,7 +3,7 @@
   "river": "Asco",
   "section": "Haut (Pont Genois - Pont de la D147)",
   "country": "Francia",
-  "region": null,
+  "region": "Córcega",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=582",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f120390c-3202-42e6-b7c0-462ed622318c.H"
   },
+  "zones": [
+    "Córcega",
+    "Haute-Corse"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

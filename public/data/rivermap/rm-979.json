@@ -3,7 +3,7 @@
   "river": "Iller",
   "section": "Standardstrecke (Marinebrücke - Immenstadt)",
   "country": "Alemania",
-  "region": null,
+  "region": "Baviera",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=979",
     "rivermapGauge": "https://graph.rivermap.org/calibration/6d06bb98-d531-513f-9262-8e326783f2e0.Q"
   },
+  "zones": [
+    "Baviera",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

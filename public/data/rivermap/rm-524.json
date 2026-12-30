@@ -3,7 +3,7 @@
   "river": "Melach",
   "section": "Obere",
   "country": "Austria",
-  "region": null,
+  "region": "Tirol",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=524",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8f522dc7-dec1-5156-8734-2da520b88009.H"
   },
+  "zones": [
+    "Tirol",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

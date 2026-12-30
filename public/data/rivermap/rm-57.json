@@ -3,7 +3,7 @@
   "river": "Ribo",
   "section": "Vergeletto - 300m vor Brücke Strasse Onsemone-Spruga",
   "country": "Suiza",
-  "region": null,
+  "region": "Tesino",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=57",
     "rivermapGauge": "https://graph.rivermap.org/calibration/4bd933f4-3822-5ccb-a76b-90495b988ab1.Q"
   },
+  "zones": [
+    "Tesino",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

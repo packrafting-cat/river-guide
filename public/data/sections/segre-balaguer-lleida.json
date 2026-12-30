@@ -1,0 +1,115 @@
+{
+  "id": "segre-balaguer-lleida",
+  "river": "Segre",
+  "section": "Balaguer - Lleida",
+  "country": "España",
+  "region": "Cataluña",
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": null,
+  "end": null,
+  "km": 40,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río",
+      "author": "Patrick Santal (Association Rivières Sauvages)",
+      "publisher": "Rivers Publishing",
+      "year": "2000",
+      "lang": "Inglés",
+      "isbn": "9780951941355",
+      "cover": "/img/libros/white-water-pyrenees.jpg",
+      "url": "https://upandunder.co.uk/rivers-publishing-white-water-pyrenees"
+    }
+  ],
+  "grade": "I-II (3)",
+  "gmin": 1,
+  "gmax": 2,
+  "grades": [
+    {
+      "src": "Packrafting.cat",
+      "g": "I-II (3)",
+      "max": 2
+    },
+    {
+      "src": "whitewater.guide",
+      "g": "I-II (III)",
+      "max": 2
+    }
+  ],
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1067
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.25,
+        "max": 1.5,
+        "gmin": 0.525,
+        "gmax": 1.15
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Segre"
+  },
+  "zones": [
+    "Cataluña"
+  ],
+  "countries": [
+    "España",
+    "Catalunya"
+  ],
+  "track": null,
+  "page": "/rios/segre/balaguer-lleida/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 6,
+    "max": 8.5,
+    "text": "6–8,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

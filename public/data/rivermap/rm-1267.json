@@ -3,7 +3,7 @@
   "river": "Astico",
   "section": "Alto (Buse - Busatti)",
   "country": "Italia",
-  "region": null,
+  "region": "Trentino-Alto Adigio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,13 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1267",
     "rivermapGauge": "https://graph.rivermap.org/calibration/d7064371-f426-4f19-a855-54d1cc547498.H"
   },
+  "zones": [
+    "Trentino-Alto Adigio",
+    "Trento",
+    "Alpes",
+    "Véneto",
+    "Vicenza"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

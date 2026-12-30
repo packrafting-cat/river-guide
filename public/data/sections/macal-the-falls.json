@@ -3,7 +3,7 @@
   "river": "Macal",
   "section": "The Falls",
   "country": "Belice",
-  "region": null,
+  "region": "Cayo",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -54,6 +54,9 @@
   "links": {
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/belize/macal-lower.html"
   },
+  "zones": [
+    "Cayo"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/macal/the-falls/",

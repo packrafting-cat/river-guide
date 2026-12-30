@@ -3,7 +3,7 @@
   "river": "Sesia",
   "section": "Alpine Sprint",
   "country": "Italia",
-  "region": "Alpes Italianos",
+  "region": "Alpes",
   "area": "Valsesia",
   "basin": "Po",
   "basinChain": "Po › Sesia",
@@ -239,6 +239,11 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Alpes",
+    "Piamonte",
+    "Vercelli"
   ],
   "countries": null,
   "track": {

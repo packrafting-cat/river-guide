@@ -389,6 +389,12 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Triglav",
+    "Goriška",
+    "Alpes",
+    "Alpes Julianos"
+  ],
   "countries": null,
   "track": {
     "km": 6.86,

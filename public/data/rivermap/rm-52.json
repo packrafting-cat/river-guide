@@ -3,7 +3,7 @@
   "river": "Glenner",
   "section": "Vignon - Uors",
   "country": "Suiza",
-  "region": null,
+  "region": "Grisones",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=52",
     "rivermapGauge": "https://graph.rivermap.org/calibration/6b7ec0a9-9c1f-3183-9192-d509fd2c8893.H"
   },
+  "zones": [
+    "Grisones",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

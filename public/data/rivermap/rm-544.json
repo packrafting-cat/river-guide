@@ -3,7 +3,7 @@
   "river": "Koppentraun",
   "section": "Bad Aussee - Koppenrast",
   "country": "Austria",
-  "region": null,
+  "region": "Estiria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=544",
     "rivermapGauge": "https://graph.rivermap.org/calibration/06f7edc6-408f-5a2c-acc9-86e5dad5b5ee.H"
   },
+  "zones": [
+    "Estiria",
+    "Alpes",
+    "Alta Austria"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

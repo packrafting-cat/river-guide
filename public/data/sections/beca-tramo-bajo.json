@@ -57,6 +57,10 @@
   "links": {
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/3456ed8c-4242-11e8-aa0e-6b898cce35ac"
   },
+  "zones": [
+    "Vila Real",
+    "Braga"
+  ],
   "countries": null,
   "track": {
     "km": 8.14,

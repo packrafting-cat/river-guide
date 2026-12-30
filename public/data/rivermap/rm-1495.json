@@ -3,7 +3,7 @@
   "river": "Ubagua",
   "section": "Tramo sin nombre",
   "country": "España",
-  "region": null,
+  "region": "Navarra",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1495",
     "rivermapGauge": "https://graph.rivermap.org/calibration/33d5ef67-30d3-4d2e-b80d-3f28448beb17.H"
   },
+  "zones": [
+    "Navarra"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

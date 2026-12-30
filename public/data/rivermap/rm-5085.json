@@ -3,7 +3,7 @@
   "river": "Jaseniansky potok",
   "section": "Kyslá - Jasenie",
   "country": "Eslovaquia",
-  "region": null,
+  "region": "Banská Bystrica",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5085",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e8c21d35-298c-3c2a-aede-f4a85bbac1eb.H"
   },
+  "zones": [
+    "Banská Bystrica"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Rißbach",
   "section": "Standard (Hinterriß - Klamm)",
   "country": "Austria",
-  "region": null,
+  "region": "Tirol",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=537",
     "rivermapGauge": "https://graph.rivermap.org/calibration/fbd4420e-5c44-5630-85c0-6fa2869fb96d.H"
   },
+  "zones": [
+    "Tirol",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

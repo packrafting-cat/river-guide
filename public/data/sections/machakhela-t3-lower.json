@@ -3,7 +3,7 @@
   "river": "Machakhela",
   "section": "T3 Lower",
   "country": "Georgia",
-  "region": "Acharisaghmarti",
+  "region": "Adjara",
   "area": "República Autónoma de Adjara (Ajara)",
   "basin": "Çoruh (Chorokhi)",
   "basinChain": "Chorokhi › Machakhela",
@@ -210,6 +210,9 @@
     "photos2": "https://photos.app.goo.gl/KQoLaRKgsyvpo2ERA",
     "wwGuide": "https://whitewater.guide/regions/337f1312-4242-11e8-aa0e-f3243d75ea5e/sections/35498bc8-4242-11e8-aa0e-a7bfe4bfd7a8"
   },
+  "zones": [
+    "Adjara"
+  ],
   "countries": null,
   "track": {
     "km": 7.83,

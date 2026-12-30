@@ -3,7 +3,7 @@
   "river": "Sesia",
   "section": "Tramo clásico de después del rápido de Balmuccia a XXX",
   "country": "Italia",
-  "region": "Alpes Italianos",
+  "region": "Alpes",
   "area": "Valsesia",
   "basin": "Po",
   "basinChain": "Po › Sesia",
@@ -183,6 +183,11 @@
     "chris-cuozzo",
     "javi-de-alicante",
     "alvaro"
+  ],
+  "zones": [
+    "Alpes",
+    "Piamonte",
+    "Vercelli"
   ],
   "countries": null,
   "track": {

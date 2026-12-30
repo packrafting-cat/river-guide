@@ -3,7 +3,7 @@
   "river": "Gadera/Gader",
   "section": "Basso (Montana/Montal - Floronzo/Pflaurenz)",
   "country": "Italia",
-  "region": null,
+  "region": "Trentino-Alto Adigio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3221",
     "rivermapGauge": "https://graph.rivermap.org/calibration/ea1b2ba4-4a44-450d-8e05-397df503c78e.Q"
   },
+  "zones": [
+    "Trentino-Alto Adigio",
+    "Bolzano",
+    "Alpes",
+    "Dolomitas"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

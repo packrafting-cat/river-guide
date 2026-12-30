@@ -3,7 +3,7 @@
   "river": "Ödenseetraun",
   "section": "Tramo sin nombre",
   "country": "Austria",
-  "region": null,
+  "region": "Estiria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1098",
     "rivermapGauge": "https://graph.rivermap.org/calibration/06f7edc6-408f-5a2c-acc9-86e5dad5b5ee.H"
   },
+  "zones": [
+    "Estiria",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -146,6 +146,12 @@
     "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633c4",
     "trailCode": "https://thetrailcode.com/rios/gallego/murillo-de-gallego"
   },
+  "zones": [
+    "Aragón",
+    "Zaragoza",
+    "Huesca",
+    "Pirineos"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/gallego/campo-eslalom-murillo/",

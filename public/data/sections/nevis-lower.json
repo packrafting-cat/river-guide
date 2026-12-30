@@ -1,0 +1,84 @@
+{
+  "id": "nevis-lower",
+  "river": "Nevis",
+  "section": "Lower",
+  "country": "Reino Unido",
+  "region": "Escocia",
+  "area": "Fort William",
+  "basin": "Nevis",
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": null,
+  "end": null,
+  "km": 0,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "II (IV)",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 687
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.65,
+        "max": 1,
+        "gmin": 0.75,
+        "gmax": 0.925
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=11LOab8Rwe7vUvK8fQzUF4j8Wl7vsueU",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/NEVIS"
+  },
+  "zones": [
+    "Escocia"
+  ],
+  "countries": [
+    "Reino Unido",
+    "Escocia"
+  ],
+  "track": null,
+  "page": "/rios/nevis/lower/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

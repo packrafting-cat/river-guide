@@ -3,7 +3,7 @@
   "river": "Nive/Irrobi",
   "section": "Puente de Noblia - Paso de Roland - Campo Eslalom Itxassou",
   "country": "Francia",
-  "region": "Pais Vasco Frances",
+  "region": "País Vasco francés",
   "area": "Nive",
   "basin": "Adour",
   "basinChain": "Adour › Nive",
@@ -546,6 +546,12 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "País Vasco francés",
+    "Nueva Aquitania",
+    "Pyrénées-Atlantiques",
+    "Pirineos"
   ],
   "countries": null,
   "track": {

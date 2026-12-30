@@ -3,7 +3,7 @@
   "river": "Gail",
   "section": "Mittlere, St. Lorenzen - Birnbaum/Nostra",
   "country": "Austria",
-  "region": null,
+  "region": "Carintia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=666",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8c474d9e-8c41-53d0-a897-ed5cb2880d50.H"
   },
+  "zones": [
+    "Carintia",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

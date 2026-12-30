@@ -3,7 +3,7 @@
   "river": "Anza",
   "section": "Ceppo Morelli - Calasca",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3260",
     "rivermapGauge": "https://graph.rivermap.org/calibration/b2a4dd6f-e476-4b40-8666-697d913db94d"
   },
+  "zones": [
+    "Piamonte",
+    "Verbano-Cusio-Ossola",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Voidomatis",
   "section": "Vikos Gorge",
   "country": "Grecia",
-  "region": "Epirus",
+  "region": "Epiro",
   "area": "Vikos",
   "basin": "Vjosa (Aoos)",
   "basinChain": "Vjosa › Voidomatis",
@@ -173,6 +173,9 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Epiro"
   ],
   "countries": null,
   "track": {

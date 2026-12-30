@@ -3,7 +3,7 @@
   "river": "Vobbia",
   "section": "Vobbia - Vobbietta",
   "country": "Italia",
-  "region": null,
+  "region": "Liguria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3056",
     "rivermapGauge": "https://graph.rivermap.org/calibration/b6797ce9-fcab-469c-89d1-23717ce34b57"
   },
+  "zones": [
+    "Liguria",
+    "Génova",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

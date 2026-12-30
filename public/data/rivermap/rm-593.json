@@ -3,7 +3,7 @@
   "river": "Rizzanese",
   "section": "Gorge moyenne (Ponte Novu en amont de Zoza - Pont de Piombato)",
   "country": "Francia",
-  "region": null,
+  "region": "Córcega",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=593",
     "rivermapGauge": "https://graph.rivermap.org/calibration/85f56aef-7054-4478-b25d-a833c4ceab5f"
   },
+  "zones": [
+    "Córcega",
+    "Corse-du-Sud"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Blackwater",
   "section": "Garve Upper",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5141",
     "rivermapGauge": "https://graph.rivermap.org/calibration/db8ee40c-3bb2-4c0c-b0a2-ed5043fb0633.H"
   },
+  "zones": [
+    "Escocia",
+    "Highland",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

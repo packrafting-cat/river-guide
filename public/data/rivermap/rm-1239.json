@@ -3,7 +3,7 @@
   "river": "Piave",
   "section": "Santo Stefano - Ponte della Lasta",
   "country": "Italia",
-  "region": null,
+  "region": "Véneto",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1239",
     "rivermapGauge": "https://graph.rivermap.org/calibration/81c4810b-b9ba-4fe0-a649-bf3c5b4b186d.H"
   },
+  "zones": [
+    "Véneto",
+    "Belluno",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

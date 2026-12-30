@@ -3,7 +3,7 @@
   "river": "Ponga",
   "section": "De Cadenaba a Santillan confluencia con el Sella",
   "country": "España",
-  "region": "Norte",
+  "region": "Castilla y León",
   "area": "León",
   "basin": "Cantábrico Occidental",
   "basinChain": "Sella › Ponga",
@@ -90,6 +90,12 @@
     "riverApp": "https://www.riverapp.net/en/river/6b229fd9b4c1f3fc579e3765",
     "trailCode": "https://thetrailcode.com/rios/ponga/cadenaba-a-la-confluencia-con-el-sella"
   },
+  "zones": [
+    "Castilla y León",
+    "León",
+    "Asturias",
+    "Picos de Europa"
+  ],
   "countries": null,
   "track": {
     "km": 14.39,

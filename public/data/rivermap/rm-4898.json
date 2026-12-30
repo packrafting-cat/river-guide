@@ -3,7 +3,7 @@
   "river": "Mignone",
   "section": "Canale Monterano - Ponte di Rota",
   "country": "Italia",
-  "region": null,
+  "region": "Lacio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4898",
     "rivermapGauge": "https://graph.rivermap.org/calibration/7ca78a47-a0ad-462d-a10d-f7a2bab41c88.H"
   },
+  "zones": [
+    "Lacio",
+    "Roma",
+    "Viterbo"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

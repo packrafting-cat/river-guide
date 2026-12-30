@@ -3,7 +3,7 @@
   "river": "Metsovikos",
   "section": "Lower",
   "country": "Grecia",
-  "region": "Epirus",
+  "region": "Epiro",
   "area": "Metsovo",
   "basin": "Arachthos",
   "basinChain": "Arachthos › Metsovitikos",
@@ -87,6 +87,9 @@
     "photos": "https://photos.app.goo.gl/MCtgaBzA4xmF5HQo6",
     "wwGuide": "https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/0c15d726-deb3-11ed-956d-5f5574838e28"
   },
+  "zones": [
+    "Epiro"
+  ],
   "countries": null,
   "track": {
     "km": 4.58,

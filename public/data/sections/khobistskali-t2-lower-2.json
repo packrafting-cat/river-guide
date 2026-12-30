@@ -3,7 +3,7 @@
   "river": "Khobistskali",
   "section": "T2 Lower",
   "country": "Georgia",
-  "region": "Mukhuri / Chkhorotsqu",
+  "region": "Samegrelo-Zemo Svaneti",
   "area": "Samegrelo-Zemo Svaneti",
   "basin": "Khobi",
   "basinChain": "Khobi › Khobistskali",
@@ -134,6 +134,9 @@
     "start": "gpx",
     "end": "gpx"
   },
+  "zones": [
+    "Samegrelo-Zemo Svaneti"
+  ],
   "countries": null,
   "track": {
     "km": 7.14,

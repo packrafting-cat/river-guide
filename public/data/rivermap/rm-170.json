@@ -3,7 +3,7 @@
   "river": "Weißach",
   "section": "Steibisschlucht (Lanzenbach - Weißach)",
   "country": "Alemania",
-  "region": null,
+  "region": "Baviera",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=170",
     "rivermapGauge": "https://graph.rivermap.org/calibration/54dd63ba-f206-5b72-ac1e-e62923ff49a2.Q"
   },
+  "zones": [
+    "Baviera",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

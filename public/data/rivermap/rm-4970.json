@@ -3,7 +3,7 @@
   "river": "Semène",
   "section": "La Séauve-sur-Semène – Pont Salomon",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4970",
     "rivermapGauge": "https://graph.rivermap.org/calibration/6ccdb88b-9c5e-43c9-a348-9a29223a9d36.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Haute-Loire"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Ill",
   "section": "Waldighofen - Hirsingue",
   "country": "Francia",
-  "region": null,
+  "region": "Gran Este",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -71,6 +71,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=434"
   },
+  "zones": [
+    "Gran Este",
+    "Haut-Rhin"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

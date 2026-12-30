@@ -4,7 +4,7 @@ import { getMe, setMe, meIsLinked } from '/js/me.js?v=2';
 import { ALL, GOALS, SLIDES, goalOf, PERSONAS, wrapped, rowsOf, yearsOf, defaultYear, slidesFor, titleOf, shareText, photosFor, cleanDesign, arranged, bare, example, isUsable, portraits } from '/js/wrapped-modelo.js';
 import { polygons } from '/js/wrapped-mapa.js';
 import { W, H, PALETTES, prepareMap, fmt, setLanguage, draw, loadFonts, loadImage, photoUrl, flagUrl } from '/js/wrapped-lienzo.js';
-import { HOLD, canRecord, frame, within, makeVideo, seconds } from '/js/wrapped-video.js';
+import { PACES, bars, canRecord, frame, within, makeVideo, seconds } from '/js/wrapped-video.js';
 import { MUSIC, compose, toBuffer } from '/js/wrapped-musica.js';
 
 const box = document.querySelector('#wrapped'), $ = (s) => box.querySelector(s);
@@ -102,7 +102,7 @@ const hush = () => { try { playing?.src?.stop(); playing?.ctx.close(); } catch {
 async function listen(b) {
   if (playing) { hush(); return; }
   const mine = playing = { ctx: new AudioContext() }; b.textContent = '■ Parar';
-  try { const buf = toBuffer(mine.ctx, compose(w, design.music, HOLD * 4 + 0.8, HOLD)); if (playing !== mine) return; mine.src = mine.ctx.createBufferSource(); mine.src.buffer = buf; mine.src.connect(mine.ctx.destination); mine.src.onended = () => { if (playing === mine) hush(); }; mine.src.start(); } catch { hush(); say('Este navegador no puede tocar la música.'); }
+  try { const buf = toBuffer(mine.ctx, compose(w, design.music, bars(design.pace) * 4 + 0.8, bars(design.pace))); if (playing !== mine) return; mine.src = mine.ctx.createBufferSource(); mine.src.buffer = buf; mine.src.connect(mine.ctx.destination); mine.src.onended = () => { if (playing === mine) hush(); }; mine.src.start(); } catch { hush(); say('Este navegador no puede tocar la música.'); }
 }
 /** El vídeo hecho deja de valer en cuanto cambia algo. */
 function dropVideo() {
@@ -110,15 +110,17 @@ function dropVideo() {
   making?.abort(); making = null; if (film) URL.revokeObjectURL(film.url); film = null;
   const v = $('#wr-video'); if (!v) return; v.innerHTML = '';
   v.hidden = !canRecord() || !shown().length; if (v.hidden) return;
-  v.innerHTML = `<h2>🎬 Tu vídeo para reel</h2><p>Tus láminas en movimiento, en vertical. Dura ${seconds(shown())} segundos.</p>
+  v.innerHTML = `<h2>🎬 Tu vídeo para reel</h2><p>Tus láminas en movimiento, en vertical. Dura ${seconds(shown(), design.pace)} segundos.</p>
+    <fieldset class="wr-music wr-pace"><legend>Ritmo</legend>${Object.entries(PACES).map(([k, p]) => `<label><input type="radio" name="wr-pace" value="${k}"${design.pace === k ? ' checked' : ''}>${p.name}</label>`).join('')}</fieldset>
     <fieldset class="wr-music"><legend>Música</legend>${Object.entries(MUSIC).map(([k, n]) => `<label><input type="radio" name="wr-music" value="${k}"${design.music === k ? ' checked' : ''}>${n}</label>`).join('')}</fieldset>
     <p class="wr-song"><button type="button" class="btn-link" data-try${design.music === 'no' ? ' hidden' : ''}>▶ Escuchar la música</button></p>
     <button type="button" class="btn wr-make">Crear vídeo</button><p class="wr-tip">La música se compone aquí con los km de tus meses: es solo tuya y no tiene derechos de nadie.</p>`;
   v.querySelector('.wr-make').onclick = record; v.querySelector('[data-try]').onclick = (e) => listen(e.target);
+  v.querySelectorAll('[name=wr-pace]').forEach((r) => { r.onchange = () => { design.pace = r.value; save(); dropVideo(); $(`[name=wr-pace][value=${r.value}]`)?.focus(); }; });
   v.querySelectorAll('[name=wr-music]').forEach((r) => { r.onchange = () => { design.music = r.value; save(); hush(); v.querySelector('[data-try]').hidden = r.value === 'no'; }; });
 }
 async function record() {
-  const v = $('#wr-video'), ctl = making = new AbortController(), who = me, y = w.year, music = design.music; hush();
+  const v = $('#wr-video'), ctl = making = new AbortController(), who = me, y = w.year, music = design.music, pace = design.pace; hush();
   const ctx = music !== 'no' && 'AudioContext' in window ? new AudioContext() : null; // se abre con el toque: luego el móvil no deja
   clearTimeout(timer); prepare.n = (prepare.n || 0) + 1; // las láminas esperan: el móvil, a una sola cosa
   const list = shown(); let from = 0;
@@ -129,7 +131,7 @@ async function record() {
   try {
     // Preparar cuenta hasta el 10 %; dibujar, el resto. Cada paso se ve.
     let done = 0; const ready = await Promise.all(list.map(async (s) => { const x = await within(scene(s), 40000, s.id); if (making === ctl) { at100(0.1 * ++done / list.length); put('[data-left]', `${done} de ${list.length}`); draw(q('canvas'), x); } return x; })); if (making !== ctl) return;
-    const { blob, sound } = await makeVideo(ready, { signal: ctl.signal, music, ctx, progress: ({ step, p, i, cv }) => {
+    const { blob, sound } = await makeVideo(ready, { signal: ctl.signal, music, pace, ctx, progress: ({ step, p, i, cv }) => {
       if (making !== ctl) return;
       if (step === 'musica') { put('[data-step]', 'Componiendo tu música'); put('[data-left]', ''); return; }
       if (step === 'final') { at100(1); put('[data-step]', 'Últimos retoques'); put('[data-left]', ''); return; }
@@ -307,7 +309,7 @@ async function landing() {
 /** El ejemplo, en movimiento. Se para si no se ve o si se prefiere sin animación. */
 async function demo() {
   const cv = $('#wl-cv'), x = example(new Date().getMonth() >= 9 ? new Date().getFullYear() : new Date().getFullYear() - 1), flags = Object.fromEntries(await Promise.all(x.places.map(async (p) => [p.name, await loadImage(flagUrl(p.name))])));
-  const scenes = ['portada', 'lugares', 'meses', 'persona', 'invita'].map((id) => ({ id, w: x, palette: '', persona: x.personas[0], imgs: [], pos: [], flags })), tmp = Object.assign(document.createElement('canvas'), { width: cv.width, height: cv.height }), len = scenes.length * HOLD;
+  const scenes = ['portada', 'lugares', 'meses', 'persona', 'invita'].map((id) => ({ id, w: x, palette: '', persona: x.personas[0], imgs: [], pos: [], flags })), tmp = Object.assign(document.createElement('canvas'), { width: cv.width, height: cv.height }), len = scenes.length * PACES.normal.hold;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(cv, scenes[0]); return; }
   let seen = true, last = 0; new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(cv); const t0 = performance.now();
   const loop = (t) => { if (!cv.isConnected) return; if (seen && t - last > 32) { last = t; frame(cv, tmp, scenes, (Math.max(0, t - t0) / 1000) % len); } requestAnimationFrame(loop); }; frame(cv, tmp, scenes, 0); requestAnimationFrame(loop);

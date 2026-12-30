@@ -3,7 +3,7 @@
   "river": "Ovesca",
   "section": "Centrale Prabernardo - Sbarramento",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3288",
     "rivermapGauge": "https://graph.rivermap.org/calibration/1a21ce2f-bfa6-41bb-87bc-bb4183923736"
   },
+  "zones": [
+    "Piamonte",
+    "Verbano-Cusio-Ossola",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

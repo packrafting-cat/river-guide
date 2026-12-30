@@ -3,7 +3,7 @@
   "river": "Zakopianka",
   "section": "Zakopane",
   "country": "Polonia",
-  "region": null,
+  "region": "Pequeña Polonia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5187",
     "rivermapGauge": "https://graph.rivermap.org/calibration/45110770-1b8f-3cda-86f7-3d933ebdcca1.Q"
   },
+  "zones": [
+    "Pequeña Polonia",
+    "Tatras"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

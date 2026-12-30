@@ -3,7 +3,7 @@
   "river": "Kamienna",
   "section": "Upper",
   "country": "Polonia",
-  "region": null,
+  "region": "Baja Silesia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1276",
     "rivermapGauge": "https://graph.rivermap.org/calibration/140e743d-f235-55f5-9542-6fe28adf4763.Q"
   },
+  "zones": [
+    "Baja Silesia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Braunaubach",
   "section": "Schrems section",
   "country": "Austria",
-  "region": null,
+  "region": "Baja Austria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1556",
     "rivermapGauge": "https://graph.rivermap.org/calibration/81bb1b5d-61fc-4f3f-b963-6675f09b84a9.Q"
   },
+  "zones": [
+    "Baja Austria"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

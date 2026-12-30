@@ -172,6 +172,9 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Atlas Medio"
+  ],
   "countries": null,
   "track": {
     "km": 3.69,

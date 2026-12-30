@@ -71,6 +71,11 @@
   "links": {
     "eauxVives": "https://www.eauxvives.org/fr/slalom/voir/axat"
   },
+  "zones": [
+    "Occitania",
+    "Aude",
+    "Pirineos"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/aude/slalom-axat/",

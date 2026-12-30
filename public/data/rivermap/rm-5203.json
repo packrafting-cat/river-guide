@@ -3,7 +3,7 @@
   "river": "Isarco/Eisack",
   "section": "Cardano/Kardaun - Bolzano Sud",
   "country": "Italia",
-  "region": null,
+  "region": "Trentino-Alto Adigio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5203",
     "rivermapGauge": "https://graph.rivermap.org/calibration/317429db-7455-424e-9461-9564ce1f59d9"
   },
+  "zones": [
+    "Trentino-Alto Adigio",
+    "Bolzano",
+    "Alpes",
+    "Dolomitas"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

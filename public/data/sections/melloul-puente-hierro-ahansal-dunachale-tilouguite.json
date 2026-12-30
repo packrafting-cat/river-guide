@@ -146,6 +146,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Atlas Medio",
+    "Beni Mellal-Jenifra"
+  ],
   "countries": null,
   "track": {
     "km": 14.78,

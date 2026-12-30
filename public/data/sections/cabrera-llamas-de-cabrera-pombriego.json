@@ -133,6 +133,10 @@
     "miquel",
     "ivan-casanovas"
   ],
+  "zones": [
+    "Castilla y León",
+    "León"
+  ],
   "countries": null,
   "track": {
     "km": 8.53,

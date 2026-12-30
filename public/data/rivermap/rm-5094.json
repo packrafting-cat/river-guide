@@ -3,7 +3,7 @@
   "river": "Studený potok - Orava",
   "section": "Habovka - Podbiel",
   "country": "Eslovaquia",
-  "region": null,
+  "region": "Žilina",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5094",
     "rivermapGauge": "https://graph.rivermap.org/calibration/0a90fa62-8cd8-34dd-bef5-7af091531937.H"
   },
+  "zones": [
+    "Žilina",
+    "Tatras"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

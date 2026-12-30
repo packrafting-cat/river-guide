@@ -3,7 +3,7 @@
   "river": "Sturla",
   "section": "Borzonasca - Prati",
   "country": "Italia",
-  "region": null,
+  "region": "Liguria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3054",
     "rivermapGauge": "https://graph.rivermap.org/calibration/5092d8d3-082d-49af-a69a-d9fe2bc91016.H"
   },
+  "zones": [
+    "Liguria",
+    "Génova",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

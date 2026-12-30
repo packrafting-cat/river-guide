@@ -3,7 +3,7 @@
   "river": "Štiavnička",
   "section": "Kyslá - Mýto pod Ďumbierom",
   "country": "Eslovaquia",
-  "region": null,
+  "region": "Banská Bystrica",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5102",
     "rivermapGauge": "https://graph.rivermap.org/calibration/39f26dc1-67c9-3d99-b53a-627a55a642cd.H"
   },
+  "zones": [
+    "Banská Bystrica"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

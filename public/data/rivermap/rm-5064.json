@@ -3,7 +3,7 @@
   "river": "Calore Cilentano",
   "section": "Gole di Felitto",
   "country": "Italia",
-  "region": null,
+  "region": "Campania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5064",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e9e47ab0-e6a9-4105-a861-bfb9542e9bf2.H"
   },
+  "zones": [
+    "Campania",
+    "Salerno",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

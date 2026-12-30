@@ -3,7 +3,7 @@
   "river": "Avisio",
   "section": "Masi di Cavalese - Lago di Stramentizzo",
   "country": "Italia",
-  "region": null,
+  "region": "Trentino-Alto Adigio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,13 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1199",
     "rivermapGauge": "https://graph.rivermap.org/calibration/0025ad75-f70b-4e79-b563-465ac26ad9a7.H"
   },
+  "zones": [
+    "Trentino-Alto Adigio",
+    "Trento",
+    "Alpes",
+    "Dolomitas",
+    "Bolzano"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Ebro",
   "section": "Bikerafting Miravet -Benifallet",
   "country": "España",
-  "region": "Ebro",
+  "region": "Cataluña",
   "area": "Miravet",
   "basin": "Ebro",
   "basinChain": "Ebro › Barranc De Les Lloses",
@@ -169,6 +169,11 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Cataluña",
+    "Tarragona",
+    "Terres de l’Ebre"
   ],
   "countries": [
     "España",

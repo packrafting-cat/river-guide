@@ -3,7 +3,7 @@
   "river": "Naarn",
   "section": "Obere",
   "country": "Austria",
-  "region": null,
+  "region": "Alta Austria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1070",
     "rivermapGauge": "https://graph.rivermap.org/calibration/c685c396-01eb-5d84-b062-d83a1db52912.H"
   },
+  "zones": [
+    "Alta Austria"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

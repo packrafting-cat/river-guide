@@ -3,7 +3,7 @@
   "river": "Erro",
   "section": "Area picnic - Cartosio",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3272",
     "rivermapGauge": "https://graph.rivermap.org/calibration/3f245d0a-5999-40f8-ad5d-b3b2d573e71d.H"
   },
+  "zones": [
+    "Piamonte",
+    "Alessandria"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

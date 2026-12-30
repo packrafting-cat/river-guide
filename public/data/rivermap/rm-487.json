@@ -3,7 +3,7 @@
   "river": "Lorze",
   "section": "Baar Spinnerei - Zugersee",
   "country": "Suiza",
-  "region": null,
+  "region": "Zug",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=487",
     "rivermapGauge": "https://graph.rivermap.org/calibration/0bf6579f-9a48-5aeb-bc7f-80bab240a774.Q"
   },
+  "zones": [
+    "Zug"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -53,6 +53,11 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "País Vasco",
+    "Gipuzkoa",
+    "Pirineos"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/bidasoa/slalom-san-miguel-irun/",

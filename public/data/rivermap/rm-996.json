@@ -3,7 +3,7 @@
   "river": "Ammer",
   "section": "Obere (Scheibum)",
   "country": "Alemania",
-  "region": null,
+  "region": "Baviera",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=996",
     "rivermapGauge": "https://graph.rivermap.org/calibration/ad56d635-f178-5c32-a6af-c3a86971ca9c.Q"
   },
+  "zones": [
+    "Baviera",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

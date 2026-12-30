@@ -3,7 +3,7 @@
   "river": "Vorderrhein",
   "section": "Trun - Tavanasa",
   "country": "Suiza",
-  "region": null,
+  "region": "Grisones",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=44",
     "rivermapGauge": "https://graph.rivermap.org/calibration/b19b3939-afbf-3172-9a0f-5347478d92ee.H"
   },
+  "zones": [
+    "Grisones",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

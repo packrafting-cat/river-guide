@@ -3,7 +3,7 @@
   "river": "Garbergelva",
   "section": "Storvollen - Langli",
   "country": "Noruega",
-  "region": null,
+  "region": "Trøndelag",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1421",
     "rivermapGauge": "https://graph.rivermap.org/calibration/2e904f10-59af-5ec6-be8b-e51a538f3146.Q"
   },
+  "zones": [
+    "Trøndelag"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

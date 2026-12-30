@@ -3,7 +3,7 @@
   "river": "Sorne",
   "section": "Gorges du Pichoux - Berlincourt",
   "country": "Suiza",
-  "region": null,
+  "region": "Cantón del Jura",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=500",
     "rivermapGauge": "https://graph.rivermap.org/calibration/29e50532-57f2-40c2-8cd0-1a529d1f4fde.Q"
   },
+  "zones": [
+    "Cantón del Jura",
+    "Berna"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Alte Aare",
   "section": "Aarberg - Meienried",
   "country": "Suiza",
-  "region": null,
+  "region": "Berna",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,9 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=433"
   },
+  "zones": [
+    "Berna"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

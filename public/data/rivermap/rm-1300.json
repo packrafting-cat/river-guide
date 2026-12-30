@@ -3,7 +3,7 @@
   "river": "Reuss",
   "section": "Luzern - Unterlunkhofen",
   "country": "Suiza",
-  "region": null,
+  "region": "Lucerna",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1300",
     "rivermapGauge": "https://graph.rivermap.org/calibration/68a0fc20-f4a9-5179-a2de-cd47793ecac6.Q"
   },
+  "zones": [
+    "Lucerna",
+    "Alpes",
+    "Argovia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

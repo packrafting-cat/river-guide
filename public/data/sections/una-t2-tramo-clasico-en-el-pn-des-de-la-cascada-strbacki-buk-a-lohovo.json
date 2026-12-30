@@ -3,7 +3,7 @@
   "river": "Una",
   "section": "T2 Tramo clásico en el PN des de la cascada Štrbaćki buk a Lohovo",
   "country": "Bosnia y Herzegovina",
-  "region": "Parque nacional río Una",
+  "region": "Parque Nacional del Una",
   "area": "Štrbaćki buk",
   "basin": "Danubio",
   "basinChain": "Danubio › Sava › Una",
@@ -347,6 +347,11 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Parque Nacional del Una",
+    "Federación de Bosnia y Herzegovina",
+    "Una-Sana"
   ],
   "countries": null,
   "track": {

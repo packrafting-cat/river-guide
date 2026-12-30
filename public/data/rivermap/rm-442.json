@@ -3,7 +3,7 @@
   "river": "Vologne",
   "section": "Le Kertoff - Les Aulnaux",
   "country": "Francia",
-  "region": null,
+  "region": "Gran Este",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=442"
   },
+  "zones": [
+    "Gran Este",
+    "Vosges"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

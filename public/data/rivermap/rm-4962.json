@@ -3,7 +3,7 @@
   "river": "Nera",
   "section": "Cascata delle Marmore - Papigno",
   "country": "Italia",
-  "region": null,
+  "region": "Umbría",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,11 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=4962"
   },
+  "zones": [
+    "Umbría",
+    "Terni",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

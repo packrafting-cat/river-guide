@@ -3,7 +3,7 @@
   "river": "Krumme Steyrling",
   "section": "Breitenau - Mündung Steyr",
   "country": "Austria",
-  "region": null,
+  "region": "Alta Austria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=938",
     "rivermapGauge": "https://graph.rivermap.org/calibration/216ee520-661b-524c-ac8d-b7f24d1448c7.H"
   },
+  "zones": [
+    "Alta Austria",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

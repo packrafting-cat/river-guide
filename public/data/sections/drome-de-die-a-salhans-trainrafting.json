@@ -3,7 +3,7 @@
   "river": "Drôme",
   "section": "De Die a Salhans. Trainrafting",
   "country": "Francia",
-  "region": "Alpes Franceses",
+  "region": "Alpes",
   "area": "Drôme",
   "basin": "Ródano",
   "basinChain": "Ródano › Drôme",
@@ -351,6 +351,11 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Alpes",
+    "Auvernia-Ródano-Alpes",
+    "Drôme"
   ],
   "countries": null,
   "track": {

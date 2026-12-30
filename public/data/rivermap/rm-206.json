@@ -3,7 +3,7 @@
   "river": "Areuse",
   "section": "Mitte Schlucht - Boudry",
   "country": "Suiza",
-  "region": null,
+  "region": "Neuchâtel",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=206",
     "rivermapGauge": "https://graph.rivermap.org/calibration/5ae4c9ff-b288-5de2-a7c4-4f71ff720484.Q"
   },
+  "zones": [
+    "Neuchâtel"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

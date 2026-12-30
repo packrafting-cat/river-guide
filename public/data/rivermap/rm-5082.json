@@ -3,7 +3,7 @@
   "river": "Dunajec",
   "section": "Červený Klaštor - Lesnica",
   "country": "Eslovaquia",
-  "region": null,
+  "region": "Prešov",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5082",
     "rivermapGauge": "https://graph.rivermap.org/calibration/686082bc-3620-3181-b225-d06356a4d7d4.H"
   },
+  "zones": [
+    "Prešov"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

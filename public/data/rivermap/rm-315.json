@@ -3,7 +3,7 @@
   "river": "Nom",
   "section": "Plan du Bourgeal - Thônes",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=315",
     "rivermapGauge": "https://graph.rivermap.org/calibration/ed20e92f-ac89-343b-b521-7e4434fde62f.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Haute-Savoie",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

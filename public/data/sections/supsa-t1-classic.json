@@ -3,7 +3,7 @@
   "river": "Supsa",
   "section": "T1 Classic",
   "country": "Georgia",
-  "region": "Bukistsikhe / Chokhatauri",
+  "region": "Guria",
   "area": "Guria",
   "basin": "Supsa",
   "basinChain": null,
@@ -81,6 +81,9 @@
   },
   "companions": [
     "lluis-carbo"
+  ],
+  "zones": [
+    "Guria"
   ],
   "countries": null,
   "track": {

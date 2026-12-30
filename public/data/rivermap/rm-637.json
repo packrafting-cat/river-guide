@@ -3,7 +3,7 @@
   "river": "Evinos",
   "section": "Bridge Poros - Bridge Hani Mpania",
   "country": "Grecia",
-  "region": null,
+  "region": "Grecia Occidental",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,9 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=637"
   },
+  "zones": [
+    "Grecia Occidental"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

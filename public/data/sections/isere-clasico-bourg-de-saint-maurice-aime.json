@@ -3,7 +3,7 @@
   "river": "Isère",
   "section": "Clàsico - Bourg de Saint Maurice - Aime",
   "country": "Francia",
-  "region": "Alpes Franceses",
+  "region": "Alpes",
   "area": "Val Isere",
   "basin": "Ródano",
   "basinChain": "Ródano › Isère",
@@ -184,6 +184,11 @@
     "trailCode": "https://thetrailcode.com/rios/isere/del-pont-des-raves-en-bourg-saint-maurice-a-la-base-de"
   },
   "companions": [],
+  "zones": [
+    "Alpes",
+    "Auvernia-Ródano-Alpes",
+    "Savoie"
+  ],
   "countries": null,
   "track": {
     "km": 21.97,

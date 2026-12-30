@@ -3,7 +3,7 @@
   "river": "Voidomatis",
   "section": "Vikos Gorge. Hikerafting en seco. Solo navegable a partir de la tercera spring",
   "country": "Grecia",
-  "region": "Epirus",
+  "region": "Epiro",
   "area": "Parque Nacional Vikos Gorge",
   "basin": "Vjosa (Aoos)",
   "basinChain": "Vjosa › Voidomatis",
@@ -181,6 +181,9 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Epiro"
   ],
   "countries": null,
   "track": {

@@ -3,7 +3,7 @@
   "river": "Durance",
   "section": "T9 Le Rabioux - Embrun",
   "country": "Francia",
-  "region": "Ecrins. Alps Franceses",
+  "region": "Ecrins",
   "area": "Embrun",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance",
@@ -195,6 +195,12 @@
     "photos2": "https://photos.app.goo.gl/3LMNNpHwLUMcanZW9",
     "riverApp": "https://www.riverapp.net/en/river/52a0c9cee4b03f58295e6f88"
   },
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes"
+  ],
   "countries": null,
   "track": {
     "km": 10.87,

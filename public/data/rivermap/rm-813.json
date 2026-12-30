@@ -3,7 +3,7 @@
   "river": "Eyrieux",
   "section": "Les Ollières sur Eyrieux - Pimpie",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=813",
     "rivermapGauge": "https://graph.rivermap.org/calibration/71b24f20-0560-4788-a425-c2379fb531f2.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Ardèche"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

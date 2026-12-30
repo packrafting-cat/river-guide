@@ -3,7 +3,7 @@
   "river": "Glenner",
   "section": "Lumbreiner Schlucht (Surin - Vignon)",
   "country": "Suiza",
-  "region": null,
+  "region": "Grisones",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=51",
     "rivermapGauge": "https://graph.rivermap.org/calibration/24184825-41eb-3430-ba96-281bbc8e7dc3.H"
   },
+  "zones": [
+    "Grisones",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

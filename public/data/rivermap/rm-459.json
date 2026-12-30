@@ -3,7 +3,7 @@
   "river": "Adda",
   "section": "Stazzona - Chiuro",
   "country": "Italia",
-  "region": null,
+  "region": "Lombardía",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=459",
     "rivermapGauge": "https://graph.rivermap.org/calibration/01d5e4a4-a1ce-43ff-92cf-89a0c5c93caa"
   },
+  "zones": [
+    "Lombardía",
+    "Sondrio",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

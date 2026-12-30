@@ -5,10 +5,11 @@
  * Solo incluye tramos verificados (Map = 1), los mismos que muestra el mapa por defecto.
  * La cabecera y el pie se copian de public/guia/index.html para no duplicar plantilla.
  */
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { riverSlug } from './section-pages.mjs';
+import { mapBlock, mapScript, riverSlug, totalBox } from './section-pages.mjs';
+import { initials } from '../public/js/cabecera-modelo.js';
 import { gradeClass } from '../public/js/config.js';
 import { compareSections } from './river-order.mjs';
 import { SL_DESC, SL_LEAD, SL_TITLE, isCourse, slalomBody } from './canales-slalom.mjs';
@@ -118,8 +119,6 @@ const SOURCE_FILTERS = `<label>Fuente
       <button type="button" class="btn idx-more" id="idx-more" aria-expanded="false" aria-controls="idx-tools">Más filtros y orden</button>`;
 const RM_NOTE = `<p class="note rm-credit"><span>Los tramos con el icono de RiverMap no los hemos comprobado en el río. Datos:</span> <a href="https://rivermap.org/" target="_blank" rel="noopener">RiverMap</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>)</p>
     <p class="note rm-credit"><span>Los de whitewater.guide tampoco. Su licencia y su autor están en cada ficha. Datos:</span> <a href="https://whitewater.guide/" target="_blank" rel="noopener">whitewater.guide</a></p>`;
-/** El total de un índice, en una tarjeta como las de /guia/. Va detrás de la entradilla, sin recuento por fuentes. */
-const totalBox = (label, n) => `<dl class="stats stats1"><div><dt>${label}</dt><dd>${thousands(n)}</dd></div></dl>`;
 const thousands = (n) => n.toLocaleString('es-ES', { useGrouping: 'always' });
 
 const RIVER_BAR = `<div class="idx-tools" id="idx-tools">
@@ -204,7 +203,7 @@ function riversPage(rivers, total, t, site, imported, wwguide) {
     title: 'Índice de ríos A–Z · The River Guide by Packrafting.cat',
     desc: more ? `Índice alfabético de ${thousands(all)} ríos de packraft y kayak: ${rivers.length} de la guía de Packrafting.cat y ${thousands(more)} importados de RiverMap y whitewater.guide.` : `Índice alfabético de los ${rivers.length} ríos de la guía de packraft y kayak de Packrafting.cat, con sus ${total} tramos documentados.`,
     url: `${site}/rios/`,
-  }) + hero('Índice de ríos', `<span>Despliega un río para ver sus tramos o ábrelo en el mapa.</span> <span>También por</span> <a href="/cuencas/">cuencas hidrográficas</a>.`, `${thousands(all)} ríos`, 'Filtra por río, país o tramo…', hasCompanions(rivers.flatMap((r) => r.list)), `\n      ${totalBox('Ríos', all)}`)
+  }) + hero('Índice de ríos', `<span>Despliega un río para ver sus tramos o ábrelo en el mapa.</span> <span>También por</span> <a href="/cuencas/">cuencas hidrográficas</a>.`, `${thousands(all)} ríos`, 'Filtra por río, país o tramo…', hasCompanions(rivers.flatMap((r) => r.list)), `\n      ${totalBox(['Ríos', all])}`)
     + `\n  <main class="wrap idx">\n    ${recentSlot()}${RIVER_BAR}\n    <p class="muted">La valoración de cada río es la media de sus tramos valorados.</p>\n    ${RM_NOTE}\n    <div id="idx-list">\n    ${letterNav(letters)}\n    ${body}\n    </div>\n    <p class="idx-empty" hidden>No hay ríos que coincidan con la búsqueda.</p>\n  </main>\n\n  ` + t.foot;
 }
 
@@ -214,14 +213,14 @@ function sectionsPage(list, rivers, t, site, imported, wwguide) {
   const body = letters.map((L) => `<section class="az-group" id="l-${L}" data-group>
       <h2>${L}</h2>
       <ol class="sections">${list.filter((s) => letterOf(s.river) === L).map((s) => `
-        <li data-id="${esc(s.id)}" data-rn="${esc(norm(s.river))}" data-q="${esc(norm([s.river, s.section, s.region, ...new Set([s.country, ...(s.countries || [])]), s.putIn, s.takeOut, s.grade].join(' ')))}" data-r="${esc(norm(`${s.river} ${s.section || ''}`))}" data-gx="${s.flatwater ? 0.5 : s.gmax || ''}" data-gn="${s.gmin || ''}" data-km="${s.km || ''}" data-v="${s.rating || ''}" data-ps="${s.ratingScenery || ''}" data-ww="${s.ratingWW || ''}" data-c="${esc(s.country || '')}"${s.countries ? ` data-cs="${esc(countryList(s.country, s.countries).join('|'))}"` : ''} data-rg="${esc(s.region || '')}" data-b="${s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0}" data-img="${hasImg(s) ? 1 : 0}"${s.companions?.length ? ` data-cp="${esc(s.companions.join(' '))}"` : ''}><a class="card" href="${tLink(s)}" title="${esc(`${s.river} · ${s.section}`)}">${thumb(s)}<span class="cb"><span class="nm"><b>${esc(s.river)}</b> · ${esc(s.section)}</span><small>${esc([place(s), s.km && `${fmtKm(s.km)} km`].filter(Boolean).join(' · '))}</small><span class="tags">${badge(s)}${s.highlights ? `<span class="hz" title="${esc(`Rápidos y peligros: ${s.highlights.length > 280 ? s.highlights.slice(0, 277) + '…' : s.highlights}`)}">⚠️</span>` : ''}${blogMark(s)}</span></span></a></li>`).join('')}
+        <li data-id="${esc(s.id)}" data-rn="${esc(norm(s.river))}" data-q="${esc(norm([s.river, s.section, ...new Set([s.region, ...(s.zones || []), s.country, ...(s.countries || [])]), s.putIn, s.takeOut, s.grade].join(' ')))}" data-r="${esc(norm(`${s.river} ${s.section || ''}`))}" data-gx="${s.flatwater ? 0.5 : s.gmax || ''}" data-gn="${s.gmin || ''}" data-km="${s.km || ''}" data-v="${s.rating || ''}" data-ps="${s.ratingScenery || ''}" data-ww="${s.ratingWW || ''}" data-c="${esc(s.country || '')}"${s.countries ? ` data-cs="${esc(countryList(s.country, s.countries).join('|'))}"` : ''} data-rg="${esc(s.region || '')}"${s.zones?.length ? ` data-z="${esc(s.zones.join('|'))}"` : ''} data-b="${s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0}" data-img="${hasImg(s) ? 1 : 0}"${s.companions?.length ? ` data-cp="${esc(s.companions.join(' '))}"` : ''}><a class="card" href="${tLink(s)}" title="${esc(`${s.river} · ${s.section}`)}">${thumb(s)}<span class="cb"><span class="nm"><b>${esc(s.river)}</b> · ${esc(s.section)}</span><small>${esc([place(s), s.km && `${fmtKm(s.km)} km`].filter(Boolean).join(' · '))}</small><span class="tags">${badge(s)}${s.highlights ? `<span class="hz" title="${esc(`Rápidos y peligros: ${s.highlights.length > 280 ? s.highlights.slice(0, 277) + '…' : s.highlights}`)}">⚠️</span>` : ''}${blogMark(s)}</span></span></a></li>`).join('')}
       </ol>
     </section>`).join('\n');
   return meta(t.head, {
     title: 'Índice de tramos · The River Guide by Packrafting.cat',
     desc: imported.length ? `${thousands(all)} tramos de río para packraft y kayak: ${list.length} de la guía de Packrafting.cat, ${thousands(imported.length)} de RiverMap y ${thousands(wwguide.length)} de whitewater.guide. Grado, kilómetros y país.` : `Los ${list.length} tramos de río para packraft y kayak documentados por Packrafting.cat: grado, kilómetros, país y crónica en el blog.`,
     url: `${site}/tramos/`,
-  }) + hero('Índice de tramos', imported.length ? `<span>${thousands(all)} tramos: ${list.length} de la guía, ${thousands(imported.length)} de RiverMap y ${thousands(wwguide.length)} de whitewater.guide.</span> <span>Ordénalos y agrúpalos como quieras; pulsa un tramo para abrir su ficha en el mapa.</span> <a href="/canales-slalom/">Canales de slalom</a>` : `${list.length} tramos de ${rivers.length} ríos. Ordénalos y agrúpalos como quieras; pulsa un tramo para abrir su ficha en el mapa.`, `${thousands(all)} tramos`, 'Filtra por río, tramo, región, grado…', hasCompanions(list))
+  }) + hero('Índice de tramos', `<span>Ordénalos y agrúpalos como quieras; pulsa un tramo para abrir su ficha en el mapa.</span> <a href="/canales-slalom/">Canales de slalom</a>`, `${thousands(all)} tramos`, 'Filtra por río, tramo, región, grado…', hasCompanions(list), `\n      ${totalBox(['Tramos', all])}`)
     + `\n  <main class="wrap idx">\n    ${recentSlot(' with-modes')}${SORT_BAR}\n    ${RM_NOTE}\n    <div id="idx-list">\n    ${letterNav(letters)}\n    ${body}\n    </div>\n    <p class="idx-empty" hidden>No hay tramos que coincidan con la búsqueda.</p>\n  </main>\n\n  ` + t.foot;
 }
 
@@ -273,7 +272,7 @@ function statsPage(t, site) {
 }
 
 function calendarPage(t, site) {
-  return meta(t.head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=7">\n</head>'), {
+  return meta(t.head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=11">\n</head>'), {
     title: 'Calendario y eventos · The River Guide by Packrafting.cat',
     desc: 'Encuentros, festivales, cursos y expediciones de packraft y kayak. Consulta los próximos eventos y nuestros descensos realizados.',
     url: `${site}/calendario/`,
@@ -422,28 +421,120 @@ function dateRange(a, b) {
 const bigImg = (u) => (/^https:\/\/lh3\.googleusercontent\.com\//.test(u) ? u.replace(/=[^/=]*$/, '') + '=w800-h450-c' : u);
 
 const stockExpedition = e => { const p=stockPhoto({...e,expeditionId:e.id,type:'expedicion',discipline:'packraft'});return `<figure class="event-media expedition-media"><img class="exp-img" src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy"><figcaption class="event-photo-credit">Imagen ilustrativa · <a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(p.author)}</a> · <a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener">${esc(p.license)}</a></figcaption></figure>`; };
-function expeditionsPage(list, t, site, people = new Map()) {
-  const avatar = (c) => (c.avatar ? `<img class="cp-av" src="${esc(/googleusercontent/.test(c.avatar) ? c.avatar.replace(/=[^/=]*$/, '') + '=w64-h64-p' : c.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="cp-av cp-ini">${esc(c.name.charAt(0))}</span>`);
-  const crew = (e) => { const cs = (e.companions || []).map((id) => people.get(id)).filter(Boolean); return cs.length ? `<p class="exp-crew"><span class="muted">Con</span> ${cs.map((c) => `<a class="cp-chip" href="/companeros/${encodeURIComponent(c.id)}/">${avatar(c)}${esc(c.name)}</a>`).join('')}</p>` : ''; };
+const expPath = (e) => `/expediciones/${encodeURIComponent(e.id)}/`;
+const EXP_COVERS = '<script type="module" src="/js/expedition-covers.js?v=4"></script>';
+const expHead = (head) => head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=11">\n</head>');
+const expFoot = (foot, extra = '') => foot.replace(/<script type="module" src="\/js\/indice.js[^"]*"><\/script>/, EXP_COVERS + extra);
+/** Logo de quien coorganiza: el de la pestaña «Colaboradores» o, si falta, el icono de su web. */
+const expLogo = (c, px) => { const src = c.logo || (c.web ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(new URL(c.web).hostname)}&sz=128` : ''); return src ? `<img class="exp-logo" src="${esc(src)}" alt="" width="${px}" height="${px}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''; };
+const expCover = (e) => (e.image ? `<img class="exp-img" src="${esc(bigImg(e.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : stockExpedition(e));
+const expWhen = (e) => [dateRange(e.start, e.end), e.countries.join(', ')].filter(Boolean).map(esc).join(' · ');
+const expThumb = (im) => (im ? `<img class="th" src="${esc(thumbUrl(im))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${LOGO}=w160-h160-c';this.classList.add('th-logo')">` : `<img class="th th-logo" src="${LOGO}=w160-h160-c" alt="" loading="lazy" referrerpolicy="no-referrer">`);
+
+/** Vecinas de una expedición: las hechas entre sí y las próximas entre sí, por fecha. */
+function expNear(e, list) {
+  const same = list.filter((x) => x.status === e.status && x.start).sort((a, b) => a.start.localeCompare(b.start) || a.id.localeCompare(b.id));
+  const i = same.findIndex((x) => x.id === e.id);
+  return i < 0 ? {} : { prev: same[i - 1], next: same[i + 1] };
+}
+
+/** /expediciones/<id>/: la expedición día a día. Se vuelve a su tarjeta de la lista y se pasa a la anterior o la siguiente. */
+export function expeditionPage(e, list, t, site, people = new Map(), { sections = new Map(), partners = [] } = {}) {
+  const secs = new Map(e.sections.map((x) => [x.id, x]));
+  const row = (x, km) => {
+    const inner = `${expThumb(x.im)}<span class="cb"><span class="nm"><b>${esc(x.r)}</b> · ${esc(x.s)}</span><small>${esc([x.g, km && `${fmtKm(km)} km`].filter(Boolean).join(' · '))}${x.b === 1 ? ' · 📝 artículo' : x.b === 2 ? ' · 🛠️ artículo en construcción' : ''}</small></span>`;
+    return x.g !== undefined ? `<a class="exp-sec" href="${esc(x.page || `/?t=${encodeURIComponent(x.id)}`)}">${inner}</a>` : `<div class="exp-sec">${inner}</div>`;
+  };
+  const day = (d) => { const [y, m, dd] = d.split('-').map(Number); return `<p class="exp-date"><b>${dd}</b> <span>${MONTHS[m - 1]}</span> <small>${y}</small></p>`; };
+  // El álbum es una galería (expedicion.js). Sin JavaScript, o si Google Fotos no contesta, queda el enlace.
+  const albums = (f = [], alt = '') => (f.length ? `<div class="exp-gal" data-alt="${esc(alt)}" data-albums="${esc(JSON.stringify(f))}"></div><p class="exp-alb">${f.map((u, i) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">📷 <span>Abrir en Google Fotos</span>${f.length > 1 ? ` <b>${i + 1}</b>` : ''}</a>`).join('')}</p>` : '');
+  // Colaborar en un tramo: lo abre expedicion.js con los mismos formularios que su ficha. Sin JavaScript, los enlaces funcionan.
+  const collab = (x, d) => (x ? `<div class="exp-do"><details class="exp-cm" data-sid="${esc(x.id)}"><summary class="btn">⭐ <span>Valorar el tramo</span> <b class="exp-avg"></b></summary><div class="exp-cm-box"></div></details><a class="btn" href="/proponer/?descenso=${encodeURIComponent(x.id)}${d ? `&dia=${d}` : ''}">➕ <span>Aportar tu descenso</span></a><a class="btn" href="/editar/?t=${encodeURIComponent(x.id)}">✏️ <span>Editar la ficha</span></a></div>` : '');
+  const log = e.log || [], logged = new Set(log.map((x) => x.id));
+  const rest = e.sections.filter((x) => !logged.has(x.id));
+  // Gente: los socios, delante; luego quien más días ha remado. Las fotos las pone expedition-covers.js (se cambian desde el panel).
+  const isClub = (c) => !!c.socio || c.role === 'socio';
+  const times = new Map();
+  for (const x of log) for (const id of x.p || []) times.set(id, (times.get(id) || 0) + 1);
+  const crew = (ids) => [...new Set(ids)].map((id) => people.get(id)).filter(Boolean)
+    .sort((a, b) => isClub(b) - isClub(a) || (times.get(b.id) || 0) - (times.get(a.id) || 0) || coll.compare(a.name, b.name));
+  const faces = (cs, big = false) => {
+    const first = (c) => c.name.split(' ')[0];
+    return `<div class="exp-faces${big ? ' exp-faces-big' : ''}">${cs.map((c) => `<a href="/companeros/${encodeURIComponent(c.id)}/" title="${esc(c.name)}"${isClub(c) ? ' class="exp-club"' : ''}><span class="exp-av" data-av="${esc(c.id)}" aria-hidden="true">${esc(initials(c.name))}</span><span>${esc(big || cs.some((o) => o !== c && first(o) === first(c)) ? c.name : first(c))}</span></a>`).join('')}</div>`;
+  };
+  const all = crew([...log.flatMap((x) => x.p || []), ...(e.companions || [])]), club = all.filter(isClub), others = all.filter((c) => !isClub(c));
+  const onMap = [...new Set([...log.map((x) => x.id), ...e.sections.map((x) => x.id)])].map((id) => sections.get(id)).filter((s) => s?.start);
+  const withs = (e.with || []).map((id) => partners.find((c) => c.id === id)).filter(Boolean);
+  const { prev, next } = expNear(e, list);
+  const back = `<a class="exp-back" href="/expediciones/#${encodeURIComponent(e.id)}">← <span>Todas las expediciones</span></a>`;
+  let head = meta(expHead(t.head), { title: `${e.name} · The River Guide by Packrafting.cat`, desc: e.description || `${e.name}: ${e.rivers.join(', ')}.`, url: `${site}${expPath(e)}` });
+  if (onMap.length) head = head.replace('</head>', '  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/rio.css">\n</head>');
+  if (/^https:\/\//.test(e.image || '')) {
+    const im = esc(bigImg(e.image));
+    head = head.replace(/(<meta property="og:image" content=")[^"]*/, (_, p) => p + im).replace(/(<meta name="twitter:image" content=")[^"]*/, (_, p) => p + im).replace(/\s*<meta property="og:image:(?:width|height)" content="[^"]*">/g, '');
+  }
+  return head + `${EXP_MARK}<section class="hero-guide hero-index">
+    <div class="wrap">
+      <p class="exp-top">${back}</p>
+      <h1>${esc(e.name)}</h1>
+      <p class="lead">${expWhen(e)}</p>
+      ${e.status === 'hecha' && e.descents ? `<dl class="stats"><div><dt>Días</dt><dd>${e.days}</dd></div><div><dt>Descensos</dt><dd>${e.descents}</dd></div><div><dt>Km remados</dt><dd>${e.km.toLocaleString('es-ES')}</dd></div><div><dt>Tramos</dt><dd>${new Set([...e.sections.map((x) => x.id), ...logged]).size}</dd></div></dl>` : ''}
+    </div>
+  </section>
+  <main class="wrap idx exp exp-page">
+    <article class="exp-card" id="${esc(e.id)}" data-name="${esc(e.name)}" data-photos="${esc(JSON.stringify(e.photos || []))}">
+      ${expCover(e)}
+      ${e.photos?.length > 1 ? `<div class="exp-gal exp-picked">${e.photos.map((u, i) => (i ? `<button type="button" data-i="${i}" aria-label="Foto ${i + 1}"><img src="${esc(u)}=w400-h300-c" alt="" loading="lazy" referrerpolicy="no-referrer"></button>` : '')).join('')}</div>` : ''}
+      <div class="exp-body">
+        ${e.description ? `<p class="exp-text">${esc(e.description)}</p>` : ''}
+        ${e.rivers.length ? `<p class="exp-rivers">${esc(e.rivers.join(', '))}</p>` : ''}
+        <p class="exp-links">${e.blog ? `<a class="btn primary" href="${esc(e.blog)}" target="_blank" rel="noopener">${e.status === 'futura' ? 'Información e inscripción' : 'Crónica en el blog'}</a>` : ''}</p>
+      </div>
+    </article>
+    ${withs.map((c) => `<section class="sect exp-with"><h2>Organizada con</h2><div class="exp-partner">${expLogo(c, 72)}<div><h3>${c.web ? `<a href="${esc(c.web)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name)}</h3>${c.type ? `<p class="muted">${esc(c.type)}</p>` : ''}${c.description ? `<p>${esc(c.description)}</p>` : ''}<p class="exp-links">${c.web ? `<a class="btn" href="${esc(c.web)}" target="_blank" rel="noopener">${esc(new URL(c.web).hostname.replace(/^www\./, ''))} ↗</a>` : ''}${c.instagram ? `<a class="btn" href="${esc(c.instagram)}" target="_blank" rel="noopener">Instagram ↗</a>` : ''}</p></div></div></section>`).join('')}
+    ${onMap.length ? `${mapBlock(onMap, { title: 'Mapa', note: 'Cada tramo con el color de su clase: línea continua, track GPS o cauce; discontinua, solo embarque y desembarque. Toca un tramo para abrir su ficha.' })}
+    <p class="exp-links"><a class="btn primary" href="/?exp=${encodeURIComponent(e.id)}">Ver en el mapa</a></p>` : ''}
+    ${log.length ? `<section class="sect"><h2>Día a día</h2><ol class="exp-days">${log.map((x) => `<li class="exp-day">${day(x.d)}${row(secs.get(x.id) || x, x.k)}${x.p?.length ? faces(crew(x.p)) : ''}${albums(x.f, `${(secs.get(x.id) || x).r} · ${(secs.get(x.id) || x).s}`)}${collab(secs.get(x.id), x.d)}</li>`).join('')}</ol></section>` : ''}
+    ${rest.length ? `<section class="sect"><h2>${log.length ? 'Otros tramos del viaje' : 'Tramos'}</h2><ol class="exp-days">${rest.map((x) => `<li class="exp-day">${row(x, x.k)}${collab(x)}</li>`).join('')}</ol></section>` : ''}
+    ${club.length ? `<section class="sect"><h2>Socios de Packrafting.cat <small>${club.length}</small></h2>${faces(club, true)}</section>` : ''}
+    ${others.length ? `<section class="sect"><h2>Compañeros de ruta <small>${others.length}</small></h2>${faces(others, true)}</section>` : ''}
+    <section class="sect exp-help" id="colabora"><h2>Colabora con esta expedición</h2>
+      <p>${e.status === 'hecha' ? '¿Estuviste allí o conoces estos ríos? Ayúdanos a completarla.' : '¿Conoces estos ríos? Ayúdanos a prepararla.'}</p>
+      <p class="exp-links"><button type="button" class="btn" data-cover-key="expedition:${esc(e.id)}" data-cover-label="${esc(e.name)}">📷 <span>Proponer una foto</span></button><a class="btn" href="/proponer/">➕ <span>Aportar un tramo nuevo</span></a><a class="btn" href="mailto:info@packrafting.cat?subject=${encodeURIComponent(`Expedición: ${e.name}`)}&amp;body=${encodeURIComponent(`${site}${expPath(e)}\n\n`)}">✎ <span>Corregir o añadir información</span></a><a class="btn" href="/participa/">🙌 <span>Más formas de participar</span></a></p>
+      <div id="exp-support"></div></section>
+    <nav class="exp-nav" aria-label="Expediciones">${prev ? `<a rel="prev" href="${expPath(prev)}"><small>← <span>Anterior</span></small><b>${esc(prev.name)}</b></a>` : ''}${next ? `<a rel="next" href="${expPath(next)}"><small><span>Siguiente</span> →</small><b>${esc(next.name)}</b></a>` : ''}</nav>
+    <p>${back}</p>
+  </main>
+  ${onMap.length ? mapScript(onMap) : ''}
+  ` + expFoot(t.foot, `${onMap.length ? '<script type="module" src="/js/rio.js?v=6"></script>' : ''}<script type="module" src="/js/expedicion.js?v=2"></script>`);
+}
+const EXP_MARK = '<!-- expedición generada -->';
+
+export function expeditionsPage(list, t, site, partners = []) {
   const done = list.filter((e) => e.status === 'hecha');
   const countries = new Set(done.flatMap((e) => e.countries.flatMap((c) => c.split('-'))));
   const km = done.reduce((t2, e) => t2 + (e.km || 0), 0);
+  // Fotos de la tarjeta: las escogidas en su página o, mientras no las haya, la destacada de cada tramo.
+  const mini = (e) => {
+    const l = e.photos?.length > 1 ? e.photos.slice(1).map((u) => `${u}=w240-h180-c`) : [...new Set(e.sections.map((x) => x.im).filter((im) => /^https:\/\/lh3\.googleusercontent\.com\//.test(im || '')))].map((im) => im.replace(/=[^/=]*$/, '') + '=w240-h180-c');
+    return l.length > 1 ? `<a class="exp-mini" href="${expPath(e)}" tabindex="-1" aria-hidden="true">${l.slice(0, 4).map((u) => `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`).join('')}</a>` : '';
+  };
   const card = (e) => `<article class="exp-card" id="${esc(e.id)}">
-      ${e.image ? `<img class="exp-img" src="${esc(bigImg(e.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : stockExpedition(e)}
+      ${expCover(e)}
+      ${mini(e)}
       <div class="exp-body">
-        <p class="exp-when">${[dateRange(e.start, e.end), e.countries.join(', ')].filter(Boolean).map(esc).join(' · ')}</p>
-        <h3>${esc(e.name)}</h3>
+        <p class="exp-when">${expWhen(e)}</p>
+        <h3><a href="${expPath(e)}">${esc(e.name)}</a></h3>
         ${e.description ? `<p>${esc(e.description)}</p>` : ''}
         ${e.status === 'hecha' && e.descents ? `<p class="exp-stats"><span><b>${e.days}</b> días</span><span><b>${e.descents}</b> descensos</span><span><b>${e.km}</b> km</span><span><b>${e.sections.length}</b> tramos</span>${e.posts ? `<span><b>${e.posts}</b> artículos</span>` : ''}</p>` : ''}
-        ${crew(e)}
-        ${e.rivers.length && !e.sections.length ? `<p class="exp-rivers">${esc(e.rivers.join(', '))}</p>` : ''}
-        <p class="exp-links">${e.blog ? `<a class="btn primary" href="${esc(e.blog)}" target="_blank" rel="noopener">${e.status === 'futura' ? 'Información e inscripción' : 'Crónica en el blog'}</a>` : ''}${e.sections.length ? `<a class="btn" href="/?exp=${encodeURIComponent(e.id)}">Ver en el mapa</a>` : ''}</p>
-        ${e.sections.length ? `<details class="exp-secs"><summary>Tramos (${e.sections.length})</summary><ol class="sections">${e.sections.map((x) => `<li><a class="card" href="${esc(x.page || `/?t=${encodeURIComponent(x.id)}`)}">${x.im ? `<img class="th" src="${esc(thumbUrl(x.im))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${LOGO}=w160-h160-c';this.classList.add('th-logo')">` : `<img class="th th-logo" src="${LOGO}=w160-h160-c" alt="" loading="lazy">`}<span class="cb"><span class="nm"><b>${esc(x.r)}</b> · ${esc(x.s)}</span><small>${esc([x.g, x.k && `${fmtKm(x.k)} km`].filter(Boolean).join(' · '))}${x.b === 1 ? ' · 📝 artículo' : x.b === 2 ? ' · 🛠️ en construcción' : ''}</small></span></a></li>`).join('')}</ol></details>` : ''}
+        ${e.rivers.length ? `<p class="exp-rivers">${esc(e.rivers.join(', '))}</p>` : ''}
+        ${(e.with || []).map((id) => partners.find((c) => c.id === id)).filter(Boolean).map((c) => `<p class="exp-by">${expLogo(c, 24)}<span>Organizada con</span> <b>${esc(c.name)}</b></p>`).join('')}
+        <p class="exp-links"><a class="btn primary" href="${expPath(e)}">Ver expedición</a>${e.sections.length ? `<a class="btn" href="/?exp=${encodeURIComponent(e.id)}">Ver en el mapa</a>` : ''}</p>
       </div>
     </article>`;
   const years = [...new Set(done.map((e) => (e.start || '').slice(0, 4)).filter(Boolean))].sort().reverse();
   const section = (id, title, items, lead = '') => items.length ? `<section class="sect exp-group" id="${id}"><h2>${title} <small>${items.length}</small></h2>${lead ? `<p class="muted">${lead}</p>` : ''}<div class="exp-grid">${items.map(card).join('')}</div></section>` : '';
-  return meta(t.head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=7">\n</head>'), {
+  return meta(expHead(t.head), {
     title: 'Expediciones · The River Guide by Packrafting.cat',
     desc: `Las expediciones y viajes de packraft de Packrafting.cat: ${done.length} realizadas por ${countries.size} países, las próximas y nuestra lista de deseos.`,
     url: `${site}/expediciones/`,
@@ -463,7 +554,7 @@ function expeditionsPage(list, t, site, people = new Map()) {
     ${section('deseos', 'Lista de deseos', list.filter((e) => e.status === 'deseo'), '¿Conoces alguno de estos ríos? Escríbenos.')}
   </main>
 
-  ` + t.foot.replace(/<script type="module" src="\/js\/indice.js[^"]*"><\/script>/, '<script type="module" src="/js/expedition-covers.js?v=2"></script>');
+  ` + expFoot(t.foot);
 }
 
 /** /fuentes/: inventario de apps, guías, libros y datos oficiales (pestaña «Fuentes» de la hoja). */
@@ -737,6 +828,11 @@ function sourcesPage(list, t, site) {
   ` + t.foot;
 }
 
+/** Va también, escrito a mano, en public/quedadas/index.html. */
+const TRADUCE_EN_NAVEGADOR = String.raw`  <!-- En /en/, /ca/… esta página sale sin pasar por functions/ (public/_routes.json): se traduce aquí, en el navegador. -->
+  <script>(function(){var m=location.pathname.match(/^\/(en|ca|fr|it|pl)(?=\/)/);if(!m||window.RG_LANG)return;window.RG_LANG=m[1];document.documentElement.lang=m[1];var s=document.createElement("script");s.src="/js/i18n-runtime.js?v=2";s.async=false;document.addEventListener("DOMContentLoaded",function(){document.head.append(s)})})()</script>
+`;
+
 function shellPage(t, site, { path: p, title, desc, h1, lead, body, script, tabs, extra = '' }) {
   return meta(t.head, { title: `${title} · The River Guide by Packrafting.cat`, desc, url: `${site}/${p}/` })
     .replace('</title>', '</title>\n  <meta name="robots" content="noindex">') + `<section class="hero-guide hero-index">
@@ -909,7 +1005,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'mi', 'index.html'), withPic(shellPage(tMi, site, {
     path: 'mi', title: 'Mi River Guide', desc: 'Tus favoritos, los tramos que sigues y tus aportaciones a la comunidad de The River Guide.',
     h1: 'Mi River Guide', lead: 'Tus favoritos, los tramos que sigues y todo lo que has aportado a la comunidad desde este navegador.', tabs: 'mi',
-    body: `<div id="mi">${miWait()}</div>`, script: '/js/mi.js?v=17',
+    body: `<div id="mi">${miWait()}</div>`, script: '/js/mi.js?v=18',
   }), pic(5)).replace('</head>', '  <link rel="stylesheet" href="/css/companeros.css?v=2">\n  <link rel="stylesheet" href="/css/mi.css?v=10">\n  <link rel="stylesheet" href="/css/escena.css?v=1">\n  <link rel="stylesheet" href="/css/fotos.css?v=6">\n</head>'))) n++;
   const expFile = path.join(publicDir, 'data', 'expediciones.json');
   const exps = await readFile(expFile, 'utf8').then(JSON.parse).catch(() => null);
@@ -921,7 +1017,18 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
     if (await writeIfChanged(path.join(publicDir, FEED), toIcs(all, (e) => (e.country ? cn.of(e.country) : e.expedition?.countries?.join(', ') || '')))) n++;
   }
   const people = new Map((await readFile(path.join(publicDir, 'data', 'companeros.json'), 'utf8').then(JSON.parse).catch(() => [])).map((c) => [c.id, c]));
-  if (exps && await writeIfChanged(path.join(publicDir, 'expediciones', 'index.html'), withPic(expeditionsPage(exps, await template(publicDir, 'expediciones'), site, people), exps.find((e) => e.status === 'futura' && e.image)?.image || pic(6)))) n++;
+  const partners = await readFile(path.join(publicDir, 'data', 'colaboradores.json'), 'utf8').then(JSON.parse).catch(() => []);
+  if (exps && await writeIfChanged(path.join(publicDir, 'expediciones', 'index.html'), withPic(expeditionsPage(exps, await template(publicDir, 'expediciones'), site, partners), exps.find((e) => e.status === 'futura' && e.image)?.image || pic(6)))) n++;
+  if (exps) {
+    const byId = new Map(list.map((s) => [s.id, s]));
+    const tEx = await template(publicDir, 'expediciones'), dir = path.join(publicDir, 'expediciones'), ids = new Set(exps.map((e) => e.id));
+    for (const e of exps) if (await writeIfChanged(path.join(dir, e.id, 'index.html'), expeditionPage(e, exps, tEx, site, people, { sections: byId, partners }))) n++;
+    // La página de una expedición que ya no está en la hoja se borra (solo las que ha escrito esta función).
+    for (const d of await readdir(dir, { withFileTypes: true })) {
+      const file = path.join(dir, d.name, 'index.html');
+      if (d.isDirectory() && !ids.has(d.name) && (await readFile(file, 'utf8').catch(() => '')).includes(EXP_MARK)) await rm(path.join(dir, d.name), { recursive: true });
+    }
+  }
   const tCp = await template(publicDir, 'companeros');
   if (await writeIfChanged(path.join(publicDir, 'companeros', 'index.html'), withPic(shellPage(tCp, site, {
     path: 'companeros', title: 'Compañeros de ruta', desc: 'Los compañeros con los que hemos remado: sus ríos, sus descensos y el mapa de sus tramos.',
@@ -934,7 +1041,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'proponer', 'index.html'), withPic(shellPage(tPr, site, {
     path: 'proponer', title: 'Aporta un descenso o un tramo', desc: 'Añade un descenso a un tramo de la guía o da de alta un tramo nuevo, con o sin GPX. Lo revisamos y lo publicamos en The River Guide.',
     h1: 'Aporta un descenso o un tramo', lead: 'Apunta un día de río en un tramo que ya está en la guía, o da de alta uno nuevo. Lo revisamos antes de publicarlo.',
-    body: `<div id="proponer">${proponerWait()}</div>`, script: '/js/proponer.js?v=19',
+    body: `<div id="proponer">${proponerWait()}</div>`, script: '/js/proponer.js?v=20',
   }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/propuesta.css?v=14">\n  <link rel="stylesheet" href="/css/app.css')
     .replace('<script type="module" src="/js/proponer.js', '<script src="/vendor/leaflet/leaflet.js"></script>\n  <script type="module" src="/js/proponer.js'), pic(10)))) n++;
   // Mejorar una ficha publicada (editor en sitio; se valida en /admin/propuestas/).
@@ -944,7 +1051,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
     h1: 'Mejora esta ficha', lead: 'Corrige o completa lo que sepas directamente sobre la ficha. Revisamos cada cambio antes de publicarlo.',
     body: `<div id="editar">${editarWait()}</div>`, script: '/js/editar.js?v=14',
   }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/propuesta.css?v=14">\n  <link rel="stylesheet" href="/css/app.css')
-    .replace('<script type="module" src="/js/editar.js', '<script src="/vendor/leaflet/leaflet.js"></script>\n  <script type="module" src="/js/editar.js'))) n++;
+    .replace('<script type="module" src="/js/editar.js', '<script src="/vendor/leaflet/leaflet.js"></script>\n  <script type="module" src="/js/editar.js').replace('</head>', () => `${TRADUCE_EN_NAVEGADOR}</head>`))) n++;
   const srcList = await readFile(path.join(publicDir, 'data', 'fuentes.json'), 'utf8').then(JSON.parse).catch(() => null);
   const matData = await readFile(path.join(publicDir, 'data', 'material.json'), 'utf8').then(JSON.parse).catch(() => null);
   // /eventos/ es un alias permanente a /calendario/; no regenerar una agenda paralela.

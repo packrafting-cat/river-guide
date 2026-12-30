@@ -3,7 +3,7 @@
   "river": "Isarco/Eisack",
   "section": "Colma/Kollmann - Campodazzo/Atzwang",
   "country": "Italia",
-  "region": null,
+  "region": "Trentino-Alto Adigio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3227",
     "rivermapGauge": "https://graph.rivermap.org/calibration/7c347817-a701-4795-98ac-4afdf3e95508.Q"
   },
+  "zones": [
+    "Trentino-Alto Adigio",
+    "Bolzano",
+    "Alpes",
+    "Dolomitas"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

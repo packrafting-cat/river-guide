@@ -3,7 +3,7 @@
   "river": "Giessen",
   "section": "Pont D424 sur la Lièpvrette - Sélestat",
   "country": "Francia",
-  "region": null,
+  "region": "Gran Este",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -71,6 +71,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=444"
   },
+  "zones": [
+    "Gran Este",
+    "Bas-Rhin"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

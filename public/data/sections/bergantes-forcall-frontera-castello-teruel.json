@@ -180,6 +180,11 @@
     "diego-kersting"
   ],
   "repeats": 4,
+  "zones": [
+    "Comunitat Valenciana",
+    "Valencia",
+    "Castellón"
+  ],
   "countries": null,
   "track": {
     "km": 39.73,

@@ -3,7 +3,7 @@
   "river": "Moesa",
   "section": "Roveredo - Bellinzona",
   "country": "Suiza",
-  "region": null,
+  "region": "Grisones",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=125",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8a5fa6c3-768b-5695-b461-e4201075d7c7.Q"
   },
+  "zones": [
+    "Grisones",
+    "Alpes",
+    "Tesino"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

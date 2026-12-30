@@ -3,7 +3,7 @@
   "river": "Abhainn Deabhag",
   "section": "Tramo sin nombre",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4982",
     "rivermapGauge": "https://graph.rivermap.org/calibration/7da02f6b-0b91-4232-8ba1-ee8b61ac8bc2.H"
   },
+  "zones": [
+    "Escocia",
+    "Highland",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

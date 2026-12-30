@@ -3,7 +3,7 @@
   "river": "Avisio",
   "section": "Basso (Pozzolago - Lavis)",
   "country": "Italia",
-  "region": null,
+  "region": "Trentino-Alto Adigio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1201",
     "rivermapGauge": "https://graph.rivermap.org/calibration/05c0f5ff-0f90-40a4-8405-eb7d10bc5cdd"
   },
+  "zones": [
+    "Trentino-Alto Adigio",
+    "Trento",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

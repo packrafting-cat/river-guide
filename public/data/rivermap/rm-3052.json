@@ -3,7 +3,7 @@
   "river": "Sansobbia",
   "section": "Stella - Ellera",
   "country": "Italia",
-  "region": null,
+  "region": "Liguria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3052",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a4ce0cf6-0b3e-4287-a0ef-5834dc9fb05b.H"
   },
+  "zones": [
+    "Liguria",
+    "Savona",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

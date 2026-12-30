@@ -86,6 +86,11 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Madrid",
+    "Castilla-La Mancha",
+    "Guadalajara"
+  ],
   "countries": null,
   "track": {
     "km": 10.9,

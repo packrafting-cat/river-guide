@@ -10,7 +10,7 @@ export async function loadIndex() {
   const res = await fetch(CONFIG.dataUrl);
   if (!res.ok) throw new Error(`No se pudo cargar ${CONFIG.dataUrl}`);
   const list = await res.json();
-  for (const s of list) s._q = norm([s.r, s.s, s.c, ...(s.cs || []), s.rg, s.a, s.pi, s.to, s.tg?.includes('slalom') && 'canal slalom eslalom eslalon'].filter(Boolean).join(' '));
+  for (const s of list) s._q = norm([s.r, s.s, s.c, ...(s.cs || []), s.rg, ...(s.z || []), s.a, s.pi, s.to, s.tg?.includes('slalom') && 'canal slalom eslalom eslalon'].filter(Boolean).join(' '));
   cache = list;
   return list;
 }

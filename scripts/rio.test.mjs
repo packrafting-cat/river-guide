@@ -21,7 +21,8 @@ const call = async (db, path, body) => { const r = await onRequest({ request: ne
 
 test('una palada por persona, se quita y solo se publica cuántas hay', async () => {
   const db = base(), id = posts[0].id, a = 'a'.repeat(20), b = 'b'.repeat(20);
-  assert.equal((await call(db, 'palada', { id, on: true, cid: a })).n, 1); assert.equal((await call(db, 'palada', { id, on: true, cid: a })).n, 1); assert.equal((await call(db, 'palada', { id, on: true, cid: b })).n, 2);
+  assert.equal((await call(db, 'palada', { id, on: true, cid: a })).n, 1); assert.equal((await call(db, 'palada', { id, on: true, cid: a })).n, 1); assert.equal((await call(db, 'palada', { id, on: true, cid: b })).n, 1, 'sin cuenta, cada cual ve la suya');
+  assert.deepEqual((await call(db, '')).paladas, {}, 'y para los demás no cuentan hasta que el equipo las da por buenas'); await db.prepare('UPDATE rio_paladas SET vale = 1').run();
   assert.deepEqual((await call(db, '')).paladas, { [id]: 2 }); assert.ok(!JSON.stringify(await call(db, '')).includes(a)); assert.equal((await call(db, 'palada', { id, on: false, cid: a })).n, 1);
   assert.equal((await call(db, 'palada', { id: '2020-01-01-inventado', on: true, cid: a })).status, 404); assert.equal((await call(db, 'palada', { id, on: true })).status, 400); assert.equal((await call(db, 'palada', { id, on: 'x', cid: a })).status, 404);
 });

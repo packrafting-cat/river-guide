@@ -3,7 +3,7 @@
   "river": "Ganges",
   "section": "T3 Shivpuri to Rishikesh clase II-III",
   "country": "India",
-  "region": "Nueva Delhi",
+  "region": "Uttarakhand",
   "area": "Rishikesh",
   "basin": "Ganges",
   "basinChain": null,
@@ -305,6 +305,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Uttarakhand",
+    "Himalaya"
   ],
   "countries": null,
   "track": {

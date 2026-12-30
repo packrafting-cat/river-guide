@@ -188,6 +188,11 @@
   },
   "companions": [],
   "companionsOthers": 3,
+  "zones": [
+    "Escocia",
+    "Perth y Kinross",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

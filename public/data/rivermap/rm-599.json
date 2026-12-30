@@ -3,7 +3,7 @@
   "river": "Liamone",
   "section": "Haut (Pont de Guagno les Bains - Pont de Belfiori)",
   "country": "Francia",
-  "region": null,
+  "region": "Córcega",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=599",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a884494a-9014-341b-9487-5527b71781aa"
   },
+  "zones": [
+    "Córcega",
+    "Corse-du-Sud"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

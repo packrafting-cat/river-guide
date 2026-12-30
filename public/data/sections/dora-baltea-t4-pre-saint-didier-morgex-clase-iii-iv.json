@@ -3,7 +3,7 @@
   "river": "Dora Baltea",
   "section": "T4 Pré-Saint-Didier - Morgex. Clase III (IV)",
   "country": "Italia",
-  "region": "Alpes Italianos",
+  "region": "Alpes",
   "area": "Montblanc",
   "basin": "Po",
   "basinChain": "Po › Dora Baltea",
@@ -216,6 +216,10 @@
     "chris-cuozzo",
     "javi-de-alicante",
     "alvaro"
+  ],
+  "zones": [
+    "Alpes",
+    "Valle de Aosta"
   ],
   "countries": null,
   "track": {

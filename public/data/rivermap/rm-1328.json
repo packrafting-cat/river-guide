@@ -3,7 +3,7 @@
   "river": "Loire",
   "section": "Barrage de Grangent - Base de Loisirs St Just St Rambert",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -71,6 +71,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=1328"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Loire"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

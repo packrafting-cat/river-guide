@@ -14,7 +14,7 @@
  *   GET  /api/community/descents/<id>      → { descents: [{ d, crew: [{ n, id }], others, albums, time?, flow?, feel?, notes?, portage?, portages?, hazards?, minutes?, craft? }] } (solo aprobados)
  *   POST /api/community/descent            → { sid, date | unknown, time?, companions?, albums?, flow?, feel?, notes?, portage?, portages?, hazards?, minutes?, craft?, cid?, web? }
  *   GET  /api/community/credits/<id>       → { credits: [{ name, kinds, badges? }] } a quién dar las gracias en la ficha (solo aprobado)
- *   POST /api/community/hazard             → { sid, cid, kind, place, day, text?, credit? } aviso de peligro: se publica al momento como «sin confirmar»
+ *   POST /api/community/hazard             → { sid, cid, kind, place, day, text?, credit? } aviso de peligro: con cuenta, al momento como «sin confirmar»; sin cuenta (pending: true), al revisarlo
  *   GET  /api/community/hazards/<id>       → { hazards: [{ kind, place, text, day, confirmed }] }
  *   GET  /api/community/mine?cid=          → valoraciones, votos y correcciones de ese navegador
  * Administración (zona «comunidad», _lib/auth.js):
@@ -28,8 +28,13 @@
  *   POST /api/community/admin/correction/<n>/hazard → { kind, place, day, text? } publica un aviso de peligro «sin confirmar» a partir de la corrección
  *        descent y correction aceptan «note» al descartar: el motivo, que su autor ve en Mi guía
  *   POST /api/community/admin/hazard/<n>   → { status: 'open' | 'ok' | 'gone' | 'rejected', note? }
+ *   POST /api/community/admin/ligero       → { items: [{ type, ref, until }], ok } estrellas, votos y paladas sin cuenta
+ *   POST /api/community/admin/lote         → { items: [{ type, id }], block? } descarta en bloque lo pendiente
+ *   POST /api/community/admin/apartados    → { ids, do: 'pasar' | 'borrar' } lo que pasó del tope (_lib/escudo.js)
+ *   POST /api/community/admin/pausa        → { on } cierra o abre los envíos sin cuenta
  *   POST /api/community/admin/credit/<correction|descent|proposal|hazard>/<n> → { credit } cambia o quita el agradecimiento
  *
+ * Sin cuenta nada se publica sin revisar: ni las estrellas, los votos (vale = 0) ni los avisos de peligro (status 'rev'). Topes y Turnstile, en _lib/escudo.js.
  * Lo que envía con su cuenta una persona de confianza se publica al momento, salvo conflicto (_lib/confianza.js): la respuesta lleva pending: false.
  *
  * Privacidad: no se guardan IP ni datos de navegador. «cid» es un identificador aleatorio del
@@ -43,8 +48,10 @@ import { autoList, autoPublish, isTrusted } from '../../_lib/confianza.js';
 import { isHazard } from '../../../public/js/review-checks.js';
 import { noticePreference, notifyCommunityAccepted } from '../../_lib/community-notices.js';
 import { cleanCredit, creditColumn, creditKinds, setCredit, tramoCredits } from '../../_lib/credits.js';
-import { notifyAdmins } from '../../_lib/push.js';
-import { deny, whoami } from '../../_lib/auth.js';
+import { noticeNew } from '../../_lib/avisos-equipo.js';
+import { anonimo, bloquear, conTurnstile, conVale, enPausa, ensureEscudo, ipHash, pasar, pausar, probada, repetida, repetir, sitekey } from '../../_lib/escudo.js';
+import { ensureRio } from '../../_lib/rio.js';
+import { canRole, deny, whoami } from '../../_lib/auth.js';
 import { identity, browserId, accountId, countOf, proposalOwner, signupOpen } from '../../_lib/accounts.js';
 import { badgeExtras } from '../../_lib/references.js';
 import { spentBy } from '../../_lib/gifts.js';
@@ -68,7 +75,6 @@ const json = (data, status = 200, extra = {}) => new Response(JSON.stringify(dat
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...extra },
 });
 const SID = /^[a-z0-9-]{1,140}$/;
-const sha = async (s) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, '0')).join('');
 const clean = (s, max) => String(s || '').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').replace(/\s+\n/g, '\n').trim().slice(0, max);
 const now = () => new Date().toISOString();
 
@@ -91,6 +97,8 @@ async function schema(db) {
   for (const c of ['scenery', 'ww']) try { await db.prepare(`ALTER TABLE ratings ADD COLUMN ${c} INTEGER`).run(); } catch { /* ya existe */ }
   try { await db.prepare('ALTER TABLE corrections ADD COLUMN cid TEXT').run(); } catch { /* ya existe */ }
   try { await db.prepare('ALTER TABLE corrections ADD COLUMN hazard INTEGER').run(); } catch { /* ya existe */ }
+  await ensureEscudo(db);
+  for (const t of ['ratings', 'votes']) await conVale(db, t);
   for (const t of ['corrections', 'descents']) {
     await creditColumn(db, t);
     try { await db.prepare(`ALTER TABLE ${t} ADD COLUMN note TEXT`).run(); } catch { /* ya existe */ }
@@ -115,19 +123,17 @@ async function tramo(env, request, sid) {
   return indexCache.map.get(sid) || null;
 }
 
-async function ipHash(request) {
-  const ip = request.headers.get('cf-connecting-ip') || '';
-  return ip ? (await sha(`rg-ip:${ip}`)).slice(0, 24) : '';
-}
-
-/** Límite sencillo: como mucho 30 envíos por hora desde la misma IP. */
-async function limited(db, ip) {
-  if (!ip) return false;
+/** Límite sencillo: como mucho 30 envíos por hora desde la misma IP. Los de toda la guía, en _lib/escudo.js. */
+async function limited(request, db, ip) {
+  if (!ip || repetida(request)) return false;
   const since = new Date(Date.now() - 3600e3).toISOString();
   const q = (t) => db.prepare(`SELECT COUNT(*) AS n FROM ${t} WHERE ip = ? AND created > ?`).bind(ip, since).first();
   const all = await Promise.all(['ratings', 'votes', 'corrections', 'companion_proposals', 'descents', 'cover_proposals', 'hazards', 'comments'].map(q));
   return all.reduce((t, x) => t + x.n, 0) >= 30;
 }
+
+/** Avisa al equipo; varios seguidos salen juntos (_lib/avisos-equipo.js). Lo que el propio equipo saca de «apartados» no avisa. */
+const tell = (request, db, m, lane) => (repetida(request) ? null : noticeNew(db, m, lane).catch((e) => console.error('aviso:', e?.message)));
 
 async function body(request) {
   try { return await request.json(); } catch { return {}; }
@@ -135,8 +141,8 @@ async function body(request) {
 
 // ------------------------------------------------------------------ público
 async function stats(db) {
-  const r = await db.prepare('SELECT sid, COUNT(*) AS n, AVG(stars) AS a FROM ratings GROUP BY sid').all();
-  const v = await db.prepare('SELECT sid, COUNT(*) AS n FROM votes GROUP BY sid').all();
+  const r = await db.prepare('SELECT sid, COUNT(*) AS n, AVG(stars) AS a FROM ratings WHERE vale = 1 GROUP BY sid').all();
+  const v = await db.prepare('SELECT sid, COUNT(*) AS n FROM votes WHERE vale = 1 GROUP BY sid').all();
   const out = { r: {}, v: {} };
   for (const x of r.results) out.r[x.sid] = [x.n, Math.round(x.a * 10) / 10];
   for (const x of v.results) out.v[x.sid] = x.n;
@@ -145,10 +151,10 @@ async function stats(db) {
 
 async function tramoInfo(db, sid) {
   if (!SID.test(sid)) return json({ error: 'tramo no válido' }, 400);
-  const agg = await db.prepare('SELECT COUNT(*) AS n, AVG(stars) AS a FROM ratings WHERE sid = ?').bind(sid).first();
+  const agg = await db.prepare('SELECT COUNT(*) AS n, AVG(stars) AS a FROM ratings WHERE sid = ? AND vale = 1').bind(sid).first();
   const { results } = await db.prepare("SELECT stars, text, name, COALESCE(updated, created) AS date FROM ratings WHERE sid = ? AND status = 'ok' AND text <> '' ORDER BY date DESC LIMIT 50").bind(sid).all();
   const comments = [...results, ...await publicComments(db, sid)].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 50);
-  const votes = (await db.prepare('SELECT COUNT(*) AS n FROM votes WHERE sid = ?').bind(sid).first()).n;
+  const votes = (await db.prepare('SELECT COUNT(*) AS n FROM votes WHERE sid = ? AND vale = 1').bind(sid).first()).n;
   return json({ n: agg.n, avg: agg.n ? Math.round(agg.a * 10) / 10 : null, comments: comments.map((c) => ({ ...c, date: c.date.slice(0, 10) })), votes });
 }
 
@@ -165,27 +171,32 @@ async function rate(request, env, db) {
   if (!(stars >= 1 && stars <= 5)) return json({ error: 'elige de 1 a 5 estrellas' }, 400);
   if (!/^[\w-]{16,64}$/.test(cid)) return json({ error: 'identificador no válido' }, 400);
   const ip = await ipHash(request);
-  if (await limited(db, ip)) return json({ error: 'Demasiados envíos seguidos. Prueba dentro de un rato.' }, 429);
+  if (await limited(request, db, ip)) return json({ error: 'Demasiados envíos seguidos. Prueba dentro de un rato.' }, 429);
   const text = clean(b.text, 1000);
   // «¿Cómo bajaba?»: ayuda a afinar el rango del tramo. No da gotas.
   const feel = ['low', 'ok', 'high'].includes(b.feel) ? b.feel : null, day = /^\d{4}-\d{2}-\d{2}$/.test(b.day || '') ? b.day : null;
   const name = clean(b.name, 60).replace(/\n/g, ' ');
-  const status = text ? 'pending' : 'ok';
   const hc = await identity(request, env, cid);
-  const prev = await db.prepare('SELECT text, status FROM ratings WHERE sid = ? AND cid = ?').bind(b.sid, hc).first();
+  const prev = await db.prepare('SELECT stars, scenery, ww, text, status, vale FROM ratings WHERE sid = ? AND cid = ?').bind(b.sid, hc).first();
+  // Sin cuenta, ni las estrellas cuentan hasta que el equipo las da por buenas; tampoco al cambiar unas que ya contaban.
+  const anon = anonimo(hc);
+  if (anon && !feel && prev?.vale === 1 && prev.status === 'ok' && prev.stars === stars && prev.text === text && [[scenery, prev.scenery], [ww, prev.ww]].every(([v, old]) => v === null || v === old)) return json({ ok: true, pending: false });
+  const stop = await pasar(request, env, db, text ? 'texto' : 'ligero', { cid: hc, guardar: text ? { ruta: 'rate', body: b } : null });
+  if (stop) return stop;
+  const status = text || anon ? 'pending' : 'ok';
   // Si solo cambian las estrellas y el comentario ya estaba aprobado, se mantiene aprobado.
-  const keep = prev && prev.status === 'ok' && prev.text === text;
-  await db.prepare('INSERT INTO ratings (sid, cid, stars, text, name, status, created, ip) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(sid, cid) DO UPDATE SET stars = excluded.stars, text = excluded.text, name = excluded.name, status = ?, updated = ?, ip = excluded.ip')
-    .bind(b.sid, hc, stars, text, name, status, now(), ip, keep ? 'ok' : status, now()).run();
+  const keep = !anon && prev && prev.status === 'ok' && prev.text === text;
+  await db.prepare('INSERT INTO ratings (sid, cid, stars, text, name, status, created, ip, vale) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(sid, cid) DO UPDATE SET stars = excluded.stars, text = excluded.text, name = excluded.name, status = ?, updated = ?, ip = excluded.ip, vale = excluded.vale')
+    .bind(b.sid, hc, stars, text, name, status, now(), ip, anon ? 0 : 1, keep ? 'ok' : status, now()).run();
   // La ficha solo pide la general: al cambiarla allí no se pierden las otras dos.
   if (scenery || ww) await db.prepare('UPDATE ratings SET scenery = COALESCE(?, scenery), ww = COALESCE(?, ww) WHERE sid = ? AND cid = ?').bind(scenery, ww, b.sid, hc).run();
   if (feel) await db.prepare('UPDATE ratings SET feel = ?, day = ? WHERE sid = ? AND cid = ?').bind(feel, day, b.sid, hc).run();
   // Si el equipo lo había descartado, volver a enviarlo no lo publica: se revisa.
   const auto = !!text && !keep && prev?.status !== 'rejected' && await autoComment(db, 'comment', 'ratings', 'sid = ? AND cid = ?', [b.sid, hc], hc, { sid: b.sid, text }, s);
   if (text && !keep && (!auto || isHazard(text))) {
-    await notifyAdmins(db, { title: `${auto ? 'Comentario ya publicado: puede hablar de un peligro' : 'Comentario nuevo'} · ${s.r}`, body: `${'★'.repeat(stars)} ${text.slice(0, 140)}`, url: '/admin/comunidad/' }).catch(() => {});
+    await tell(request, db, { title: `${auto ? 'Comentario ya publicado: puede hablar de un peligro' : 'Comentario nuevo'} · ${s.r}`, body: `${'★'.repeat(stars)} ${text.slice(0, 140)}`, url: '/admin/revision/' });
   }
-  return json({ ok: true, pending: !!text && !keep && !auto });
+  return json({ ok: true, pending: anon || (!!text && !keep && !auto), ...(anon ? { stars: 'pending' } : {}) });
 }
 
 /** Contexto de las comprobaciones automáticas para un tramo. */
@@ -206,12 +217,14 @@ async function comment(request, env, db) {
   const text = clean(b.text, COMMENT_MAX);
   if (text.length < 3) return json({ error: 'Escribe tu comentario.' }, 400);
   const ip = await ipHash(request);
-  if (await limited(db, ip)) return json({ error: 'Demasiados envíos seguidos. Prueba dentro de un rato.' }, 429);
+  if (await limited(request, db, ip)) return json({ error: 'Demasiados envíos seguidos. Prueba dentro de un rato.' }, 429);
   const cid = await identity(request, env, b.cid);
+  const stop = await pasar(request, env, db, 'texto', { cid, guardar: { ruta: 'comment', body: b } });
+  if (stop) return stop;
   const added = await addComment(db, b.sid, { text, name: clean(b.name, 60).replace(/\n/g, ' '), ip, cid, at: now() });
   const dropped = added && await db.prepare("SELECT 1 AS x FROM comments WHERE sid = ? AND cid = ? AND text = ? AND status = 'rejected'").bind(b.sid, cid, text).first();
   const auto = added && !dropped && await autoComment(db, 'note', 'comments', 'sid = ? AND cid = ? AND text = ?', [b.sid, cid, text], cid, { sid: b.sid, text }, s);
-  if (added && (!auto || isHazard(text))) await notifyAdmins(db, { title: `${auto ? 'Comentario ya publicado: puede hablar de un peligro' : 'Comentario nuevo'} · ${s.r}`, body: text.slice(0, 160), url: '/admin/revision/' }).catch(() => {});
+  if (added && (!auto || isHazard(text))) await tell(request, db, { title: `${auto ? 'Comentario ya publicado: puede hablar de un peligro' : 'Comentario nuevo'} · ${s.r}`, body: text.slice(0, 160), url: '/admin/revision/' });
   return json({ ok: true, pending: !auto });
 }
 
@@ -226,10 +239,15 @@ async function vote(request, env, db) {
     await db.prepare('DELETE FROM votes WHERE sid = ? AND cid = ?').bind(b.sid, hc).run();
   } else {
     const ip = await ipHash(request);
-    if (await limited(db, ip)) return json({ error: 'Demasiados envíos seguidos. Prueba dentro de un rato.' }, 429);
-    await db.prepare('INSERT OR IGNORE INTO votes (sid, cid, created, ip) VALUES (?, ?, ?, ?)').bind(b.sid, hc, now(), ip).run();
+    if (await limited(request, db, ip)) return json({ error: 'Demasiados envíos seguidos. Prueba dentro de un rato.' }, 429);
+    if (!await db.prepare('SELECT 1 AS x FROM votes WHERE sid = ? AND cid = ?').bind(b.sid, hc).first()) {
+      const stop = await pasar(request, env, db, 'ligero', { cid: hc });
+      if (stop) return stop;
+      await db.prepare('INSERT OR IGNORE INTO votes (sid, cid, created, ip, vale) VALUES (?, ?, ?, ?, ?)').bind(b.sid, hc, now(), ip, anonimo(hc) ? 0 : 1).run();
+    }
   }
-  const n = (await db.prepare('SELECT COUNT(*) AS n FROM votes WHERE sid = ?').bind(b.sid).first()).n;
+  // El suyo lo ve quien lo envía, aunque para los demás todavía no cuente.
+  const n = (await db.prepare('SELECT COUNT(*) AS n FROM votes WHERE sid = ? AND (vale = 1 OR cid = ?)').bind(b.sid, hc).first()).n;
   return json({ ok: true, votes: n, on: b.on !== false });
 }
 
@@ -243,13 +261,15 @@ async function correction(request, env, db) {
   const email = clean(b.email, 120);
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: 'El email no parece válido.' }, 400);
   const ip = await ipHash(request);
-  if (await limited(db, ip)) return json({ error: 'Demasiados envíos seguidos. Prueba dentro de un rato.' }, 429);
+  if (await limited(request, db, ip)) return json({ error: 'Demasiados envíos seguidos. Prueba dentro de un rato.' }, 429);
   const cid = await identity(request, env, b.cid);
+  const stop = await pasar(request, env, db, 'texto', { cid, guardar: { ruta: 'correction', body: b } });
+  if (stop) return stop;
   const row = await db.prepare("INSERT INTO corrections (sid, text, email, status, created, ip, cid, credit) VALUES (?, ?, ?, 'open', ?, ?, ?, ?) RETURNING id").bind(b.sid, text, email, now(), ip, cid, cleanCredit(b.credit)).first();
   // Aceptada, pero alguien tiene que pasarla a la hoja: sigue avisando y sale en «Aceptadas, falta aplicar».
   const auto = await autoPublish(db, { kind: 'correction', id: row.id, cid, check: { type: 'correction', x: { sid: b.sid, text }, ctx: checkContext(s) },
     publish: async () => !!(await db.prepare("UPDATE corrections SET status = 'accepted' WHERE id = ? AND status = 'open'").bind(row.id).run()).meta.changes });
-  await notifyAdmins(db, { title: `${auto ? 'Corrección de confianza, falta aplicarla' : 'Corrección propuesta'} · ${s.r} · ${s.s}`, body: text.slice(0, 160), url: '/admin/comunidad/' }).catch(() => {});
+  await tell(request, db, { title: `${auto ? 'Corrección de confianza, falta aplicarla' : 'Corrección propuesta'} · ${s.r} · ${s.s}`, body: text.slice(0, 160), url: '/admin/revision/' });
   return json({ ok: true });
 }
 
@@ -263,14 +283,16 @@ async function report(request, env, db) {
   const what = line(b.what, 160), quote = line(b.quote, 400), more = clean(b.text, 1000);
   if (!what) return json({ error: 'No se ha podido enviar. Recarga la página.' }, 400);
   const ip = await ipHash(request);
-  if (await limited(db, ip)) return json({ error: 'Demasiados envíos seguidos. Prueba dentro de un rato.' }, 429);
+  if (await limited(request, db, ip)) return json({ error: 'Demasiados envíos seguidos. Prueba dentro de un rato.' }, 429);
+  const stop = await pasar(request, env, db, 'texto', { guardar: { ruta: 'report', body: b } });
+  if (stop) return stop;
   const text = [`🚩 DENUNCIA · ${REPORT[b.why]}`, what, quote && `«${quote}»`, more && `Dice: ${more}`, url].filter(Boolean).join('\n');
   await db.prepare("INSERT INTO corrections (sid, text, email, status, created, ip, cid, credit) VALUES (?, ?, '', 'open', ?, ?, '', '')").bind(s ? b.sid : '', text, now(), ip).run();
-  await notifyAdmins(db, { title: `🚩 Denuncia · ${REPORT[b.why]}`, body: what, url: '/admin/comunidad/' }).catch(() => {});
+  await tell(request, db, { title: `🚩 Denuncia · ${REPORT[b.why]}`, body: what, url: '/admin/revision/' });
   return json({ ok: true });
 }
 
-// Avisos de peligro: salen en la ficha sin esperar a la revisión, y se avisa al equipo al momento.
+// Avisos de peligro: con cuenta salen en la ficha al momento, «sin confirmar»; sin cuenta, cuando el equipo los mira. Van los primeros en la bandeja.
 async function hazard(request, env, db) {
   const b = await body(request);
   if (b.web) return json({ ok: true });
@@ -280,9 +302,11 @@ async function hazard(request, env, db) {
   const h = normalizeHazard(b);
   if (h.error) return json({ error: h.error }, 400);
   const ip = await ipHash(request);
-  if (await limited(db, ip)) return json({ error: 'Demasiados envíos seguidos. Prueba dentro de un rato.' }, 429);
+  if (await limited(request, db, ip)) return json({ error: 'Demasiados envíos seguidos. Prueba dentro de un rato.' }, 429);
   const cid = await identity(request, env, b.cid);
-  const r = await addHazard(db, b.sid, h, { ip, cid, credit: cleanCredit(b.credit), at: now() });
+  const stop = await pasar(request, env, db, 'peligro', { cid, guardar: { ruta: 'hazard', body: b } });
+  if (stop) return stop;
+  const anon = anonimo(cid), r = await addHazard(db, b.sid, h, { ip: repetida(request) ? '' : ip, cid, credit: cleanCredit(b.credit), at: now(), status: anon ? 'rev' : 'open' });
   if (r.error) return json({ error: r.error }, r.status);
   if (!r.repeated && await isTrusted(db, cid)) {
     // Si ya hay otro aviso vivo del mismo tipo en el tramo, puede ser el mismo peligro: lo mira el equipo.
@@ -292,8 +316,8 @@ async function hazard(request, env, db) {
     if (own && results.length === 1 && !dropped) await autoPublish(db, { kind: 'hazard', id: own.id, cid, check: { type: 'hazard', x: { sid: b.sid }, ctx: checkContext(s) },
       publish: async () => (await moderateHazard(request, env, db, own.id, { status: 'ok', quiet: true })).ok });
   }
-  if (!r.repeated) await notifyAdmins(db, { title: `⚠️ Aviso de peligro · ${s.r} · ${s.s}`, body: [h.place, h.text].filter(Boolean).join(' · ').slice(0, 160), url: '/admin/revision/' }).catch(() => {});
-  return json({ ok: true });
+  if (!r.repeated) await tell(request, db, { title: `⚠️ Aviso de peligro · ${s.r} · ${s.s}`, body: [h.place, h.text].filter(Boolean).join(' · ').slice(0, 160), url: '/admin/revision/' }, 'peligro');
+  return json({ ok: true, pending: anon && !r.live });
 }
 
 // Descensos aportados: solo la fecha es obligatoria (o decir que no se recuerda). No salen hasta que se aprueban.
@@ -305,8 +329,10 @@ async function addDescent(request, env, db) {
   const d = normalizeDescent(b);
   if (d.error) return json({ error: d.error }, 400);
   const ip = await ipHash(request);
-  if (await limited(db, ip)) return json({ error: 'Demasiados envíos seguidos. Prueba dentro de un rato.' }, 429);
+  if (await limited(request, db, ip)) return json({ error: 'Demasiados envíos seguidos. Prueba dentro de un rato.' }, 429);
   const cid = await identity(request, env, b.cid);
+  const stop = await pasar(request, env, db, 'texto', { cid, guardar: { ruta: 'descent', body: b } });
+  if (stop) return stop;
   await resolveFlow(d, { db, env, request, sid: b.sid });
   const row = await db.prepare("INSERT INTO descents (sid, date, companions, albums, data, status, created, ip, cid, credit) VALUES (?, ?, ?, ?, ?, 'open', ?, ?, ?, ?) RETURNING id")
     .bind(b.sid, d.date, JSON.stringify(d.companions), JSON.stringify(d.albums), JSON.stringify(d.extra), now(), ip, cid, cleanCredit(b.credit)).first();
@@ -315,12 +341,12 @@ async function addDescent(request, env, db) {
   const auto = trusted && await autoPublish(db, { kind: 'descent', id: row.id, cid, publish: async () => (await moderateDescent(request, env, db, row.id, { status: 'ok', quiet: true })).ok,
     check: { type: 'descent', x, ctx: checkContext(s, { descents: await descentList(db, "sid = ? AND date = ? AND status <> 'rejected'", b.sid, d.date) }) } });
   const risk = !!d.extra.hazards || isHazard(d.extra.notes);
-  if (!auto || risk) await notifyAdmins(db, { title: `${auto ? 'Descenso ya publicado: habla de obstáculos' : 'Descenso nuevo'} · ${s.r} · ${s.s}`, body: [d.date || 'Sin fecha', d.companions.join(', ')].filter(Boolean).join(' · ').slice(0, 160), url: '/admin/comunidad/' }).catch(() => {});
+  if (!auto || risk) await tell(request, db, { title: `${auto ? 'Descenso ya publicado: habla de obstáculos' : 'Descenso nuevo'} · ${s.r} · ${s.s}`, body: [d.date || 'Sin fecha', d.companions.join(', ')].filter(Boolean).join(' · ').slice(0, 160), url: '/admin/revision/' });
   return json({ ok: true, pending: !auto });
 }
 const descentRow = (x) => ({ ...x, companions: JSON.parse(x.companions), albums: JSON.parse(x.albums), data: undefined, extra: JSON.parse(x.data || '{}'), type: 'descent' });
 async function descentList(db, where, ...args) {
-  return (await db.prepare(`SELECT id, sid, date AS day, companions, albums, data, status, created AS date, updated, credit, note FROM descents WHERE ${where}`).bind(...args).all()).results.map(descentRow);
+  return (await db.prepare(`SELECT id, sid, date AS day, companions, albums, data, status, created AS date, updated, credit, note, ${ANON} FROM descents WHERE ${where}`).bind(...args).all()).results.map(descentRow);
 }
 /** Personas con ficha pública: clave del nombre → id. */
 async function publicPeople(request, env) {
@@ -380,9 +406,11 @@ async function companionProposal(request,env,db) {
   const c=await publishedCompanion(env,request,p.id);
   if(!c)return json({error:'Perfil no disponible.'},404);
   const ip=await ipHash(request);
-  if(await limited(db,ip))return json({error:'Demasiados envíos seguidos. Prueba dentro de un rato.'},429);
+  if(await limited(request,db,ip))return json({error:'Demasiados envíos seguidos. Prueba dentro de un rato.'},429);
   const cid=await identity(request,env,b.cid);
   if(!cid)return json({error:'Identificador no válido.'},400);
+  const stop=await pasar(request,env,db,'texto',{cid,guardar:{ruta:'companion-proposal',body:b}});
+  if(stop)return stop;
   // El top 5 es de una cuenta: al aprobarlo se une a la ficha, y el equipo ve qué nombre tiene esa cuenta.
   if(p.kind==='top5'){
     const who=await whoami(request,env);
@@ -407,7 +435,7 @@ async function companionProposal(request,env,db) {
     for(const x of results)done=await autoPublish(db,{kind:'companion',id:x.id,cid,publish:async()=>(await moderateCompanion(request,env,db,x.id,{status:'done',quiet:true})).ok})&&done;
     if(done)return json({ok:true,pending:false});
   }
-  await notifyAdmins(db,{title:`Propuesta de compañero · ${c.name}`,body:proposalKinds[p.kind],url:'/admin/comunidad/'}).catch(()=>{});
+  await tell(request,db,{title:`Propuesta de compañero · ${c.name}`,body:proposalKinds[p.kind],url:'/admin/comunidad/'});
   return json({ok:true,pending:true});
 }
 async function proposalList(db,open,since=null) {
@@ -479,17 +507,19 @@ async function addCover(request,env,db){
   const p=normalizeCoverProposal(b);if(p.error)return json({error:p.error},400);
   const target=await resolveCoverTarget(env,request,p.key);
   if(!target)return json({error:'El evento o expedición no está disponible.'},404);
-  const ip=await ipHash(request);if(await limited(db,ip))return json({error:'Demasiados envíos seguidos.'},429);
+  const ip=await ipHash(request);if(await limited(request,db,ip))return json({error:'Demasiados envíos seguidos.'},429);
   // Límite adicional por navegador: no acumular cientos de fotografías pendientes.
   const cid=await identity(request,env,p.cid);
   const pending=await db.prepare("SELECT COUNT(*) AS n FROM cover_proposals WHERE cid=? AND status='open'").bind(cid).first();
   if(pending.n>=5)return json({error:'Ya tienes cinco fotos pendientes de revisión.'},429);
+  const stop=await pasar(request,env,db,'ruta',{cid});
+  if(stop)return stop;
   const row=await db.prepare("INSERT INTO cover_proposals (target,label,url,jpeg,credit,title,source,email,status,created,ip,cid) VALUES (?,?,?,?,?,?,?,?,'open',?,?,?) RETURNING id")
     .bind(target.key,target.label,p.url,p.jpeg,p.credit,p.title,p.source,p.email,now(),ip,cid).first();
   // Sustituir una portada que ya hay lo decide el equipo.
   if(await isTrusted(db,cid)&&!await db.prepare("SELECT 1 AS x FROM cover_proposals WHERE target=? AND status='ok'").bind(target.key).first()
     &&await autoPublish(db,{kind:'cover',id:row.id,cid,publish:async()=>(await moderateCover(request,env,db,row.id,{status:'ok',quiet:true})).ok}))return json({ok:true,pending:false});
-  await notifyAdmins(db,{title:'Foto propuesta · '+target.label,body:'Nueva portada pendiente de revisar',url:'/admin/comunidad/'}).catch(()=>{});
+  await tell(request,db,{title:'Foto propuesta · '+target.label,body:'Nueva portada pendiente de revisar',url:'/admin/comunidad/'});
   return json({ok:true,pending:true});
 }
 async function listCovers(db){
@@ -536,8 +566,8 @@ async function mine(request, env, db) {
   if (!/^[\w-]{16,64}$/.test(cid)) return json({ error: 'identificador no válido' }, 400);
   const who = await whoami(request, env);
   const hc = who?.id ? accountId(who.id) : await browserId(cid);
-  const r = await db.prepare('SELECT sid, stars, scenery, ww, text, name, status, COALESCE(updated, created) AS date FROM ratings WHERE cid = ? ORDER BY date DESC').bind(hc).all();
-  const v = await db.prepare('SELECT v.sid, v.created AS date, (SELECT COUNT(*) FROM votes x WHERE x.sid = v.sid) AS total FROM votes v WHERE v.cid = ? ORDER BY v.created DESC').bind(hc).all();
+  const r = await db.prepare('SELECT sid, stars, scenery, ww, text, name, status, vale, COALESCE(updated, created) AS date FROM ratings WHERE cid = ? ORDER BY date DESC').bind(hc).all();
+  const v = await db.prepare('SELECT v.sid, v.created AS date, (SELECT COUNT(*) FROM votes x WHERE x.sid = v.sid AND (x.vale = 1 OR x.cid = v.cid)) AS total FROM votes v WHERE v.cid = ? ORDER BY v.created DESC').bind(hc).all();
   const c = await db.prepare("SELECT sid, text, status, created AS date, CASE WHEN status = 'rejected' THEN note END AS note FROM corrections WHERE cid = ? ORDER BY id DESC").bind(hc).all();
   const p = await db.prepare('SELECT companion,label,kind,status,created AS date,updated FROM companion_proposals WHERE cid=? ORDER BY id DESC').bind(hc).all();
   const d = await db.prepare("SELECT sid,date AS day,status,created AS date,updated,CASE WHEN status='rejected' THEN note END AS note FROM descents WHERE cid=? ORDER BY id DESC").bind(hc).all();
@@ -573,7 +603,9 @@ async function moderateHazard(request, env, db, id, { status, note, quiet }) {
   if (row.status === status) return json({ ok: true });
   const r = await db.prepare('UPDATE hazards SET status = ?, note = ?, updated = ? WHERE id = ? AND status = ?').bind(status, reason(status, note), now(), id, row.status).run();
   if (!r.meta.changes) return json({ error: 'El estado ha cambiado.' }, 409);
-  return json({ ok: true, ...await award(request, env, db, 'hazard', id, status), notification: !quiet && status === 'ok' && row.status === 'open' ? await notifyCommunityAccepted(db, row.cid, 'hazard') : null });
+  // Al publicarlo: de «rev» a la ficha, o al confirmar uno de una cuenta. Una sola vez.
+  const told = row.status === 'rev' ? ['ok', 'open'].includes(status) : status === 'ok' && row.status === 'open' && !anonimo(row.cid);
+  return json({ ok: true, ...await award(request, env, db, 'hazard', id, status), notification: !quiet && told ? await notifyCommunityAccepted(db, row.cid, 'hazard') : null });
 }
 async function moderateDescent(request, env, db, id, { status, note, quiet }) {
   if (!['open', 'ok', 'rejected'].includes(status)) return json({ error: 'estado no válido' }, 400);
@@ -587,22 +619,97 @@ async function moderateDescent(request, env, db, id, { status, note, quiet }) {
   return json({ok:true, ...await award(request,env,db,'descent',id,status), notification:!quiet&&status==='ok' ? await notifyCommunityAccepted(db,row.cid,'descent',approvedText(row,s)) : null});
 }
 
+/** Lo enviado sin cuenta, para distinguirlo en la bandeja. */
+const ANON = "CASE WHEN cid LIKE 'u:%' THEN 0 ELSE 1 END AS anon";
+/** Estrellas sin comentario, votos y paladas sin cuenta: no se leen uno a uno, se dan por buenos o se descartan por tramo. */
+const LIGHT = {
+  stars: { table: 'ratings', ref: 'sid', where: "vale = 0 AND text = '' AND status = 'pending'", at: 'COALESCE(updated, created)', ok: "UPDATE ratings SET vale = 1, status = 'ok'", no: "UPDATE ratings SET status = 'rejected'" },
+  vote: { table: 'votes', ref: 'sid', where: 'vale = 0', at: 'created', ok: 'UPDATE votes SET vale = 1', no: 'DELETE FROM votes' },
+  paddle: { table: 'rio_paladas', ref: 'post', where: 'vale = 0', at: 'created', ok: 'UPDATE rio_paladas SET vale = 1', no: 'DELETE FROM rio_paladas' },
+};
+/** ips: desde cuántas conexiones. Muchos votos desde una sola, o todos en unos minutos, huelen a robot. */
+async function lightList(db) {
+  await ensureRio(db);
+  const all = await Promise.all(Object.entries(LIGHT).map(async ([type, l]) => (await db.prepare(`SELECT ${l.ref} AS ref, COUNT(*) AS n, COUNT(DISTINCT ip) AS ips, MIN(${l.at}) AS since, MAX(${l.at}) AS until${type === 'stars' ? ', ROUND(AVG(stars), 1) AS avg' : ''} FROM ${l.table} WHERE ${l.where} GROUP BY ${l.ref} ORDER BY n DESC LIMIT 300`).all()).results.map((x) => ({ type, ...x }))));
+  return all.flat();
+}
+/** items: [{ type, ref, until }]. until: solo lo que la persona tenía delante, no lo que haya llegado después. */
+async function settleLight(db, { items, ok }) {
+  if (typeof ok !== 'boolean' || !Array.isArray(items) || !items.length || items.length > 300 || items.some((x) => !Object.hasOwn(LIGHT, x?.type) || typeof x.ref !== 'string' || typeof x.until !== 'string')) return json({ error: 'Datos no válidos.' }, 400);
+  await ensureRio(db);
+  let n = 0;
+  for (const x of items) { const l = LIGHT[x.type]; n += (await db.prepare(`${ok ? l.ok : l.no} WHERE ${l.ref} = ? AND ${l.where} AND ${l.at} <= ?`).bind(x.ref, x.until).run()).meta.changes; }
+  return json({ ok: true, n });
+}
+
+/** Descartar en bloque lo pendiente. Sin avisar a nadie, y se puede volver a publicar una a una. block: además, no dejar enviar a esos navegadores y conexiones. */
+const BULK = { hazard: ['hazards', "status IN ('rev', 'open')"], descent: ['descents', "status = 'open'"], correction: ['corrections', "status = 'open'"], comment: ['ratings', "status = 'pending'"], note: ['comments', "status = 'pending'"], proposal: ['proposals', "status = 'pending'"] };
+async function rejectMany(request, env, db, { items, block }) {
+  if (!Array.isArray(items) || !items.length || items.length > 100 || items.some((x) => !Object.hasOwn(BULK, x?.type) || !Number.isInteger(x.id))) return json({ error: 'Datos no válidos.' }, 400);
+  if (items.some((x) => x.type === 'proposal') && !canRole((await whoami(request, env)).role, 'propuestas')) return json({ error: 'Tu acceso no incluye las rutas propuestas.' }, 403);
+  let n = 0; const from = [];
+  for (const { type, id } of items) {
+    const [table, open] = BULK[type], row = await db.prepare(`SELECT cid${type === 'proposal' ? '' : ', ip'} FROM ${table} WHERE id = ? AND ${open}`).bind(id).first();
+    if (!row) continue;
+    n += (await db.prepare(`UPDATE ${table} SET status = 'rejected'${type === 'correction' ? '' : ', updated = ?2'} WHERE id = ?1 AND ${open}`).bind(...(type === 'correction' ? [id] : [id, now()])).run()).meta.changes;
+    if (block && row.cid && anonimo(row.cid)) from.push(row.cid, row.ip);
+    else if (block && !row.cid) from.push(row.ip);
+  }
+  return json({ ok: true, n, blocked: block ? await bloquear(db, from) : 0 });
+}
+
+/** Lo que pasó del tope. Las rutas son las de este archivo que aceptan «guardar». */
+const APARTABLES = { rate, comment, correction, report, hazard, descent: addDescent, 'companion-proposal': companionProposal };
+async function shield(env, db) {
+  const { results } = await db.prepare("SELECT id, ruta, body, created FROM apartados ORDER BY ruta <> 'hazard', id LIMIT 200").all();
+  return { paused: await enPausa(db), human: await probada(env, db), test: conTurnstile(env) ? sitekey(env) : null, held: results.map(({ body: raw, ruta, created, id }) => {
+    const b = JSON.parse(raw), text = [ruta === 'report' && REPORT[b.why], b.what, b.quote, b.place, b.text, b.date, Array.isArray(b.companions) ? b.companions.join(', ') : b.companions, b.notes, b.hazards].filter((x) => typeof x === 'string' && x).join(' · ');
+    return { id, type: ruta, sid: typeof b.sid === 'string' ? b.sid : '', text: text.slice(0, 300), date: created };
+  }) };
+}
+/** ids: hasta 25 de una vez. do: 'pasar' a la lista normal o 'borrar'. */
+async function heldAct(request, env, db, { ids, do: what }) {
+  if (!['pasar', 'borrar'].includes(what) || !Array.isArray(ids) || !ids.length || ids.length > 25 || !ids.every(Number.isInteger)) return json({ error: 'Datos no válidos.' }, 400);
+  let n = 0, error = '';
+  for (const id of ids) {
+    const x = await db.prepare('SELECT * FROM apartados WHERE id = ?').bind(id).first();
+    if (!x) continue;
+    if (what === 'pasar') {
+      const again = repetir(new Request(new URL(`/api/community/${x.ruta}`, request.url), { method: 'POST', body: JSON.stringify({ ...JSON.parse(x.body), cid: x.cid }) }), { cid: x.cid, ip: x.ip });
+      const r = await APARTABLES[x.ruta](again, env, db);
+      if (!r.ok) { error = (await r.json().catch(() => ({}))).error || 'No se ha podido pasar.'; continue; }
+    }
+    await db.prepare('DELETE FROM apartados WHERE id = ?').bind(id).run();
+    n++;
+  }
+  return json({ ok: true, n, error });
+}
+
 async function admin(request, env, db, route) {
   const u = new URL(request.url);
   if (request.method === 'GET' && route === 'admin') {
-    const c = await db.prepare("SELECT id, sid, stars, text, name, status, COALESCE(updated, created) AS date FROM ratings WHERE status = 'pending' ORDER BY date").all();
-    const fixes = async (where) => (await db.prepare(`SELECT id, sid, text, email, status, created AS date, credit, note, (SELECT h.status FROM hazards h WHERE h.id = corrections.hazard) AS hazardStatus, EXISTS (SELECT 1 FROM comments m WHERE m.correction = corrections.id AND m.status = 'ok') AS commented FROM corrections WHERE ${where}`).all()).results;
+    const c = await db.prepare(`SELECT id, sid, stars, text, name, status, vale, COALESCE(updated, created) AS date, ${ANON} FROM ratings WHERE status = 'pending' AND text <> '' ORDER BY date`).all();
+    const fixes = async (where) => (await db.prepare(`SELECT id, sid, text, email, status, created AS date, credit, note, ${ANON}, (SELECT h.status FROM hazards h WHERE h.id = corrections.hazard) AS hazardStatus, EXISTS (SELECT 1 FROM comments m WHERE m.correction = corrections.id AND m.status = 'ok') AS commented FROM corrections WHERE ${where}`).all()).results;
     const done = u.searchParams.get('all') === '1'
       ? (await db.prepare("SELECT id, sid, stars, text, name, status, COALESCE(updated, created) AS date FROM ratings WHERE status IN ('ok', 'rejected') AND text <> '' ORDER BY date DESC LIMIT 200").all()).results
       : [];
-    const totals = await db.prepare("SELECT (SELECT COUNT(*) FROM ratings) AS ratings, (SELECT COUNT(*) FROM ratings WHERE status = 'ok' AND text <> '') + (SELECT COUNT(*) FROM comments WHERE status = 'ok') AS comments, (SELECT COUNT(*) FROM votes) AS votes").first();
-    return json({ comments: c.results, notes: await commentList(db, "status = 'pending' ORDER BY id"), notesReviewed: done.length || u.searchParams.get('all') === '1' ? await commentList(db, "status <> 'pending' ORDER BY id DESC LIMIT 200") : [], corrections: await fixes("status = 'open' ORDER BY id"), correctionsAccepted: await fixes("status = 'accepted' ORDER BY id"), closed: await fixes("status NOT IN ('open', 'accepted') ORDER BY id DESC LIMIT 30"), reviewed: done, totals, hazards: await hazardList(db, "status = 'open' ORDER BY id"), hazardsActive: await hazardList(db, "status = 'ok' ORDER BY day DESC LIMIT 200"), hazardsClosed: await hazardList(db, "status IN ('gone', 'rejected') ORDER BY id DESC LIMIT 30"), descents: await descentList(db, "status = 'open' ORDER BY id"), descentsClosed: await descentList(db, "status <> 'open' ORDER BY id DESC LIMIT 30"), companionProposals:await proposalList(db,true), companionClosed:await proposalList(db,false), coverProposals:await coverList(db,true), coverClosed:await coverList(db,false), auto: await autoList(db).catch((e) => { console.error('confianza:', e?.message); return []; }) });
+    const totals = await db.prepare("SELECT (SELECT COUNT(*) FROM ratings WHERE vale = 1) AS ratings, (SELECT COUNT(*) FROM ratings WHERE status = 'ok' AND text <> '') + (SELECT COUNT(*) FROM comments WHERE status = 'ok') AS comments, (SELECT COUNT(*) FROM votes WHERE vale = 1) AS votes").first();
+    return json({ comments: c.results, notes: await commentList(db, "status = 'pending' ORDER BY id"), notesReviewed: done.length || u.searchParams.get('all') === '1' ? await commentList(db, "status <> 'pending' ORDER BY id DESC LIMIT 200") : [], corrections: await fixes("status = 'open' ORDER BY id"), correctionsAccepted: await fixes("status = 'accepted' ORDER BY id"), closed: await fixes("status NOT IN ('open', 'accepted') ORDER BY id DESC LIMIT 30"), reviewed: done, totals, hazards: await hazardList(db, "status IN ('rev', 'open') ORDER BY status = 'open', id"), hazardsActive: await hazardList(db, "status = 'ok' ORDER BY day DESC LIMIT 200"), hazardsClosed: await hazardList(db, "status IN ('gone', 'rejected') ORDER BY id DESC LIMIT 30"), descents: await descentList(db, "status = 'open' ORDER BY id"), descentsClosed: await descentList(db, "status <> 'open' ORDER BY id DESC LIMIT 30"), companionProposals:await proposalList(db,true), companionClosed:await proposalList(db,false), coverProposals:await coverList(db,true), coverClosed:await coverList(db,false), auto: await autoList(db).catch((e) => { console.error('confianza:', e?.message); return []; }), light: await lightList(db), shield: await shield(env, db) });
   }
   if (request.method === 'GET' && route === 'admin/new') {
     const since = u.searchParams.get('since') || new Date(Date.now() - 864e5).toISOString();
-    const c = await db.prepare("SELECT id, sid, stars, text, name, COALESCE(updated, created) AS date FROM ratings WHERE status = 'pending' AND COALESCE(updated, created) > ? ORDER BY date").bind(since).all();
+    const c = await db.prepare("SELECT id, sid, stars, text, name, COALESCE(updated, created) AS date FROM ratings WHERE status = 'pending' AND text <> '' AND COALESCE(updated, created) > ? ORDER BY date").bind(since).all();
     const k = await db.prepare('SELECT id, sid, text, email, created AS date FROM corrections WHERE created > ? ORDER BY id').bind(since).all();
     return json({ comments: c.results, corrections: k.results, descents: await descentList(db, 'created > ? ORDER BY id', since), companionProposals:await proposalList(db,true,since), now: now() });
+  }
+  if (request.method === 'POST' && route === 'admin/ligero') return settleLight(db, await body(request));
+  if (request.method === 'POST' && route === 'admin/lote') return rejectMany(request, env, db, await body(request));
+  if (request.method === 'POST' && route === 'admin/apartados') return heldAct(request, env, db, await body(request));
+  if (request.method === 'POST' && route === 'admin/pausa') {
+    const b = await body(request);
+    if (typeof b.on !== 'boolean') return json({ error: 'Datos no válidos.' }, 400);
+    await pausar(db, b.on);
+    return json({ ok: true, paused: b.on });
   }
   const cover = route.match(/^admin\/cover\/(\d+)$/);
   if(request.method==='POST'&&cover)return moderateCover(request,env,db,Number(cover[1]),await body(request));
@@ -677,7 +784,7 @@ async function admin(request, env, db, route) {
     if (row.status===status) return json({ok:true});
     const result = await (table === 'corrections'
       ? db.prepare('UPDATE corrections SET status=?,note=? WHERE id=? AND status=?').bind(status,reason(status,note),id,row.status)
-      : db.prepare('UPDATE ratings SET status=? WHERE id=? AND status=?').bind(status,id,row.status)).run();
+      : db.prepare("UPDATE ratings SET status=?1, vale=CASE WHEN ?1='ok' THEN 1 ELSE vale END WHERE id=?2 AND status=?3").bind(status,id,row.status)).run();
     if (!result.meta.changes) return json({error:'El estado ha cambiado.'},409);
     return json({ok:true, ...(m[1]==='correction' ? await award(request,env,db,'correction',id,status,cat) : {}), notification: m[1]==='correction' && status==='done' ? await notifyCommunityAccepted(db,row.cid,'correction') : null});
   }

@@ -3,7 +3,7 @@
   "river": "Vermigliana",
   "section": "Vermiglio - Fucine",
   "country": "Italia",
-  "region": null,
+  "region": "Trentino-Alto Adigio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1474",
     "rivermapGauge": "https://graph.rivermap.org/calibration/20f08387-cc27-4d33-b434-435f0ed71634.H"
   },
+  "zones": [
+    "Trentino-Alto Adigio",
+    "Trento",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

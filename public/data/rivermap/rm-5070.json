@@ -3,7 +3,7 @@
   "river": "Belá",
   "section": "Podbanské - Kokavský most",
   "country": "Eslovaquia",
-  "region": null,
+  "region": "Prešov",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5070",
     "rivermapGauge": "https://graph.rivermap.org/calibration/6b0cfc21-abf4-3da2-ac88-8dee0d73580c.H"
   },
+  "zones": [
+    "Prešov",
+    "Žilina",
+    "Tatras"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Hauka",
   "section": "Upper (Økdalsmoen - Håggån)",
   "country": "Noruega",
-  "region": null,
+  "region": "Trøndelag",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1465",
     "rivermapGauge": "https://graph.rivermap.org/calibration/d8dea877-b555-5f42-b813-ea380c67b534.Q"
   },
+  "zones": [
+    "Trøndelag"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

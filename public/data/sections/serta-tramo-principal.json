@@ -57,6 +57,9 @@
   "links": {
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/2d0a9da0-7443-11ea-9a45-13888c080915"
   },
+  "zones": [
+    "Castelo Branco"
+  ],
   "countries": null,
   "track": {
     "km": 16.78,

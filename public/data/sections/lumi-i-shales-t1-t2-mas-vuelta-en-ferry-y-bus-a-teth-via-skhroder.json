@@ -3,7 +3,7 @@
   "river": "Lumi i Shales",
   "section": "T1 + T2 más vuelta en ferry y bus a Teth via Skhroder",
   "country": "Albania",
-  "region": "Parque Nacional de Theth",
+  "region": "Theth",
   "area": "Valle de Lumi i Shales",
   "basin": "Drin",
   "basinChain": "Drin › Shala",
@@ -268,6 +268,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Theth",
+    "Shkodër"
   ],
   "countries": null,
   "track": {

@@ -3,7 +3,7 @@
   "river": "Tanaro",
   "section": "Nucetto - Ceva",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1311",
     "rivermapGauge": "https://graph.rivermap.org/calibration/54602225-9604-4751-927f-f6fa4d5601bb.H"
   },
+  "zones": [
+    "Piamonte",
+    "Cuneo"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

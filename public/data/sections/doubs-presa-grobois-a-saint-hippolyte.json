@@ -3,7 +3,7 @@
   "river": "Doubs",
   "section": "Presa Grobois a Saint- Hippolyte",
   "country": "Francia",
-  "region": "Francia",
+  "region": "Borgoña-Franco Condado",
   "area": "Doubs",
   "basin": "Ródano",
   "basinChain": "Ródano › Saona › Doubs",
@@ -156,6 +156,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Borgoña-Franco Condado",
+    "Doubs"
   ],
   "countries": null,
   "track": {

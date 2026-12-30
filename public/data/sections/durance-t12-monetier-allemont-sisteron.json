@@ -3,7 +3,7 @@
   "river": "Durance",
   "section": "T12 Monetier Allemont - Sisteron",
   "country": "Francia",
-  "region": "Ecrins. Alps Franceses",
+  "region": "Ecrins",
   "area": "Sisteron",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance",
@@ -101,6 +101,13 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9cee4b03f58295e6f88",
     "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d5c0b106-2925-11e9-b3c9-73dc1ca49ffd"
   },
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes-de-Haute-Provence",
+    "Alpes"
+  ],
   "countries": null,
   "track": {
     "km": 6.89,

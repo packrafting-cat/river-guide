@@ -3,7 +3,7 @@
   "river": "Simme",
   "section": "Heideweidli - Erlenbach",
   "country": "Suiza",
-  "region": null,
+  "region": "Berna",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=428",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e27377bf-b508-5359-ae3d-1c2307f94544.Q"
   },
+  "zones": [
+    "Berna",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

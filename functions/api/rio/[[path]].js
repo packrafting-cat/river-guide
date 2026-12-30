@@ -4,6 +4,7 @@
 //   · estuve/enlace { token } de quién es · estuve/acabar { token } o { cid }, con sesión · estuve/borrar { token }.
 import { sha, whoami } from '../../_lib/auth.js';
 import { identity } from '../../_lib/accounts.js';
+import { pasar } from '../../_lib/escudo.js';
 import { finish, forget, join, keepEmail, peek, tell } from '../../_lib/estuve.js';
 import { ensureRio, findPost, paddle, readRio, relay } from '../../_lib/rio.js';
 
@@ -22,6 +23,7 @@ export async function onRequest({ request, env, params }) {
     const who = extra && extra !== 'acabar' ? null : await whoami(request, env), found = extra ? null : await findPost(env, b.id);
     if (!extra && !found) return json({ error: 'Esa salida ya no está.' }, 404);
     const r = extra === 'contar' ? await tell(db, { b, cid: await identity(request, env, b.cid) }) : extra === 'email' ? await keepEmail(db, env, request, { b }) : extra === 'enlace' ? await peek(db, b.token) : extra === 'borrar' ? await forget(db, b.token) : extra === 'acabar' ? await finish(db, env, { b, who }) : await join(db, env, request, { ...found, b, who });
+    if (r.stop) return r.stop;
     return r.error ? json({ error: r.error, ...(r.code ? { code: r.code } : {}) }, r.status) : json(r);
   }
   if (typeof b.on !== 'boolean' || !await findPost(env, b.id)) return json({ error: 'Esa salida ya no está.' }, 404);
@@ -29,7 +31,8 @@ export async function onRequest({ request, env, params }) {
   if (what === 'palada') {
     const cid = await identity(request, env, b.cid), raw = request.headers.get('cf-connecting-ip');
     if (!cid) return json({ error: 'Falta el identificador.' }, 400);
-    r = await paddle(db, b.id, b.on, { cid, ip: raw ? (await sha(`rg-rio:${raw}`)).slice(0, 24) : '' });
+    r = await paddle(db, b.id, b.on, { cid, ip: raw ? (await sha(`rg-rio:${raw}`)).slice(0, 24) : '', puerta: () => pasar(request, env, db, 'ligero', { cid }) });
+    if (r.stop) return r.stop;
   } else {
     const who = await whoami(request, env);
     if (!who?.id) return json({ error: 'Entra con tu cuenta para relanzar.', code: 'cuenta' }, 401);

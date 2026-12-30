@@ -3,7 +3,7 @@
   "river": "Isarco/Eisack",
   "section": "Mezzaselva/Mittewald - Fortezza/Franzensfeste",
   "country": "Italia",
-  "region": null,
+  "region": "Trentino-Alto Adigio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=685",
     "rivermapGauge": "https://graph.rivermap.org/calibration/66a85908-2951-469c-b391-8c98b40371de.Q"
   },
+  "zones": [
+    "Trentino-Alto Adigio",
+    "Bolzano",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

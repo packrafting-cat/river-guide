@@ -3,7 +3,7 @@
   "river": "North Esk",
   "section": "Upper Invermark Gauge",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5124",
     "rivermapGauge": "https://graph.rivermap.org/calibration/4d8edf2e-02af-4016-8ab5-817d3b849d56.H"
   },
+  "zones": [
+    "Escocia",
+    "Angus",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

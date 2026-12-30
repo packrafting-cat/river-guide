@@ -3,7 +3,7 @@
   "river": "Perticara",
   "section": "S.Anna Pelago - Pievepelago",
   "country": "Italia",
-  "region": null,
+  "region": "Emilia-Romaña",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3020",
     "rivermapGauge": "https://graph.rivermap.org/calibration/58d9faa3-105a-4c40-9030-253cb73b9741.H"
   },
+  "zones": [
+    "Emilia-Romaña",
+    "Módena",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -1,0 +1,37 @@
+{
+ "version": 1,
+ "include": [
+  "/api/*",
+  "/mcp",
+  "/.well-known/oauth-authorization-server",
+  "/.well-known/oauth-authorization-server/*",
+  "/.well-known/oauth-protected-resource",
+  "/.well-known/oauth-protected-resource/*",
+  "/quedadas",
+  "/quedadas/",
+  "/remar-hoy",
+  "/remar-hoy/",
+  "/en",
+  "/en/*",
+  "/ca",
+  "/ca/*",
+  "/fr",
+  "/fr/*",
+  "/it",
+  "/it/*",
+  "/pl",
+  "/pl/*"
+ ],
+ "exclude": [
+  "/en/editar/*",
+  "/en/quedadas/*",
+  "/ca/editar/*",
+  "/ca/quedadas/*",
+  "/fr/editar/*",
+  "/fr/quedadas/*",
+  "/it/editar/*",
+  "/it/quedadas/*",
+  "/pl/editar/*",
+  "/pl/quedadas/*"
+ ]
+}

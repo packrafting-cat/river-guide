@@ -3,7 +3,7 @@
   "river": "Maronne",
   "section": "Barrage du Gour Noir - Tours de Merle (D13)",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=926",
     "rivermapGauge": "https://graph.rivermap.org/calibration/37590bf2-5d7a-485f-8ae4-d9f659a33b25.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Cantal",
+    "Nueva Aquitania",
+    "Corrèze"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

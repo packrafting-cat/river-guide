@@ -3,7 +3,7 @@
   "river": "Acheront",
   "section": "Aqueronte Springs",
   "country": "Grecia",
-  "region": "Epirus",
+  "region": "Epiro",
   "area": "Glyki",
   "basin": "Acheronte",
   "basinChain": null,
@@ -224,6 +224,9 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Epiro"
   ],
   "countries": null,
   "track": {

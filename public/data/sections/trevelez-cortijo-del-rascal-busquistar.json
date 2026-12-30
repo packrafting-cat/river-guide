@@ -74,6 +74,10 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Andalucía",
+    "Granada"
+  ],
   "countries": null,
   "track": {
     "km": 4.33,

@@ -3,7 +3,7 @@
   "river": "Gardon d'Alès",
   "section": "Pont N106 - Pont de la Croze",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -88,6 +88,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1255",
     "rivermapGauge": "https://graph.rivermap.org/calibration/d61277a1-3900-4e1c-8964-342bc7ae2de9.Q"
   },
+  "zones": [
+    "Occitania",
+    "Lozère",
+    "Cevennes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

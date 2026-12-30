@@ -3,7 +3,7 @@
   "river": "Große Mühl",
   "section": "Untere",
   "country": "Austria",
-  "region": null,
+  "region": "Alta Austria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1066",
     "rivermapGauge": "https://graph.rivermap.org/calibration/b0439a92-f831-362b-9466-bdaa4057f40d.H"
   },
+  "zones": [
+    "Alta Austria"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -76,6 +76,9 @@
   "links": {
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Mtkravi"
   },
+  "zones": [
+    "Samtskhe-Javakheti"
+  ],
   "countries": null,
   "track": {
     "km": 13.65,

@@ -3,7 +3,7 @@
   "river": "Aix",
   "section": "Grézolles - Saint Germain Laval (Baffy)",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=918",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a461da86-9fed-4959-8ac0-a45e5188647c.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Loire"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

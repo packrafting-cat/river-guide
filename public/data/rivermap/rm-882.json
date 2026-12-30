@@ -3,7 +3,7 @@
   "river": "Jordanne",
   "section": "Le Liaumiers - Lascelles",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=882",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8ddae395-1682-3a7d-9765-9bcd0b7d9f42.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Cantal"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

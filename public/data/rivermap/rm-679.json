@@ -3,7 +3,7 @@
   "river": "Tauernbach",
   "section": "Prosseggklamm",
   "country": "Austria",
-  "region": null,
+  "region": "Tirol",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=679",
     "rivermapGauge": "https://graph.rivermap.org/calibration/cc554343-6d6b-5357-9f36-17cdd9912904"
   },
+  "zones": [
+    "Tirol",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

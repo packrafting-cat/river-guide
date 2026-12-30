@@ -3,7 +3,7 @@
   "river": "Halbammer",
   "section": "Tramo sin nombre",
   "country": "Alemania",
-  "region": null,
+  "region": "Baviera",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=991",
     "rivermapGauge": "https://graph.rivermap.org/calibration/0bbc6dd7-2ab3-5a4d-a356-32a0e739a11c.Q"
   },
+  "zones": [
+    "Baviera",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

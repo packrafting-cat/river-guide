@@ -283,6 +283,11 @@
         "src": "gpx"
       }
     ],
+    "zones": [
+      "Cataluña",
+      "Pirineos",
+      "Lleida"
+    ],
     "countries": [
       "España",
       "Catalunya"
@@ -450,6 +455,11 @@
     "auto": {
       "end": "sitio"
     },
+    "zones": [
+      "Cataluña",
+      "Pirineos",
+      "Lleida"
+    ],
     "countries": [
       "España",
       "Catalunya"
@@ -614,6 +624,11 @@
     },
     "companions": [],
     "variantOfId": "noguera-pallaresa-gerri-de-la-sal-a-congost-collegats",
+    "zones": [
+      "Cataluña",
+      "Pirineos",
+      "Lleida"
+    ],
     "countries": [
       "España",
       "Catalunya"
@@ -648,7 +663,7 @@
     "river": "Noguera Pallaresa",
     "section": "Congost de Collegats. Gerri de la Sal a Font de la Figuereta",
     "country": "España",
-    "region": "Pirineos Lleida",
+    "region": "Lleida",
     "area": "Congost de Collegats",
     "basin": "Ebro",
     "basinChain": "Ebro › Segre › Noguera Pallaresa",
@@ -953,6 +968,11 @@
         "src": "gpx"
       }
     ],
+    "zones": [
+      "Cataluña",
+      "Lleida",
+      "Pirineos"
+    ],
     "countries": [
       "España",
       "Catalunya"
@@ -1190,6 +1210,8 @@
       "trailCode": "https://thetrailcode.com/rios/noguera-pallaresa/del-camping-de-llavorsi-al-campo-de-regatas-de-sort"
     },
     "companions": [
+      "dirk-howing",
+      "angel-benedito",
       "cathy-o-dowd"
     ],
     "repeats": 2,
@@ -1198,6 +1220,11 @@
       "start": "gpx",
       "end": "gpx"
     },
+    "zones": [
+      "Cataluña",
+      "Lleida",
+      "Pirineos"
+    ],
     "countries": [
       "España",
       "Catalunya"
@@ -1443,6 +1470,11 @@
       "raul-colom"
     ],
     "variantOfId": "noguera-pallaresa-gerri-de-la-sal-a-congost-collegats",
+    "zones": [
+      "Cataluña",
+      "Lleida",
+      "Pirineos"
+    ],
     "countries": [
       "España",
       "Catalunya"
@@ -1701,6 +1733,11 @@
     ],
     "companionsOthers": 3,
     "variantOfId": "noguera-pallaresa-gerri-de-la-sal-a-congost-collegats",
+    "zones": [
+      "Cataluña",
+      "Lleida",
+      "Pirineos"
+    ],
     "countries": [
       "España",
       "Catalunya"

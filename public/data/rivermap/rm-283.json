@@ -3,7 +3,7 @@
   "river": "Berninabach",
   "section": "Morteratsch - Pontresina",
   "country": "Suiza",
-  "region": null,
+  "region": "Grisones",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=283",
     "rivermapGauge": "https://graph.rivermap.org/calibration/0b81b8d8-c1bb-5456-8048-f79dcf5c5d9b.Q"
   },
+  "zones": [
+    "Grisones",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

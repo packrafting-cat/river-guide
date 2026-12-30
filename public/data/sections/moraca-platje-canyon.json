@@ -293,6 +293,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Podgorica",
+    "Kolašin"
+  ],
   "countries": null,
   "track": {
     "km": 19.86,

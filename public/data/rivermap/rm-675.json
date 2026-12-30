@@ -3,7 +3,7 @@
   "river": "Lieser",
   "section": "Gmünd - Alterberg",
   "country": "Austria",
-  "region": null,
+  "region": "Carintia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=675",
     "rivermapGauge": "https://graph.rivermap.org/calibration/268c46b5-a5af-5b98-90ad-47057d7ca717.H"
   },
+  "zones": [
+    "Carintia",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

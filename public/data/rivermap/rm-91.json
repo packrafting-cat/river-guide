@@ -3,7 +3,7 @@
   "river": "Saane / Sarine",
   "section": "Saanen - Camping Le Berceau",
   "country": "Suiza",
-  "region": null,
+  "region": "Berna",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=91",
     "rivermapGauge": "https://graph.rivermap.org/calibration/5ac7d866-917a-4951-9430-eb178652f10f.H"
   },
+  "zones": [
+    "Berna",
+    "Vaud",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

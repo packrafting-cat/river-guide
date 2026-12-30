@@ -144,6 +144,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Castilla y León",
+    "Sierra de Gredos",
+    "Ávila"
+  ],
   "countries": null,
   "track": {
     "km": 4.76,

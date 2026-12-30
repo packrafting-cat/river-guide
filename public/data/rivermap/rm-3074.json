@@ -3,7 +3,7 @@
   "river": "Civasola",
   "section": "1° ponte verso Gravagna - Confluenza Magra",
   "country": "Italia",
-  "region": null,
+  "region": "Toscana",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3074",
     "rivermapGauge": "https://graph.rivermap.org/calibration/48534fed-6f90-4f80-a84a-5f7b3f93404d.H"
   },
+  "zones": [
+    "Toscana",
+    "Massa-Carrara",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

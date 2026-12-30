@@ -3,7 +3,7 @@
   "river": "Vienne",
   "section": "Station d'épuration d'Eymoutiers - Usine Electrique de Bussy",
   "country": "Francia",
-  "region": null,
+  "region": "Nueva Aquitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=880",
     "rivermapGauge": "https://graph.rivermap.org/calibration/950b508d-926c-44fa-b8ed-a32597dad487.H"
   },
+  "zones": [
+    "Nueva Aquitania",
+    "Haute-Vienne"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Mouss",
   "section": "Pont de la D33 – Saint Pierre",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4917",
     "rivermapGauge": "https://graph.rivermap.org/calibration/cd8732bf-c1b9-4909-8886-b8902ff40c2e.H"
   },
+  "zones": [
+    "Occitania",
+    "Aveyron",
+    "Tarn"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

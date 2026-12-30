@@ -3,7 +3,7 @@
   "river": "Podgorna",
   "section": "Standard",
   "country": "Polonia",
-  "region": null,
+  "region": "Baja Silesia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1275",
     "rivermapGauge": "https://graph.rivermap.org/calibration/eb31cca5-f4d1-5c95-881e-b3076b24d414.H"
   },
+  "zones": [
+    "Baja Silesia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

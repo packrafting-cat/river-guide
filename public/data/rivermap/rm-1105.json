@@ -3,7 +3,7 @@
   "river": "Méouge",
   "section": "Barret sur Méouge - Le Plan",
   "country": "Francia",
-  "region": null,
+  "region": "Provenza-Alpes-Costa Azul",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -82,6 +82,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1105",
     "rivermapGauge": "https://graph.rivermap.org/calibration/01d128e7-3b05-305d-b36e-e769c268e3d6"
   },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

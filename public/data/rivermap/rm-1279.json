@@ -3,7 +3,7 @@
   "river": "Boite",
   "section": "Canyon (Vodo - Valle di Cadore)",
   "country": "Italia",
-  "region": null,
+  "region": "Véneto",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1279",
     "rivermapGauge": "https://graph.rivermap.org/calibration/c6f6b1e6-0d71-42b5-bc6b-2f2a09cf119a.H"
   },
+  "zones": [
+    "Véneto",
+    "Belluno",
+    "Alpes",
+    "Dolomitas"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

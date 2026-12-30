@@ -3,7 +3,7 @@
   "river": "Hinterer Rinnbach",
   "section": "Tramo sin nombre",
   "country": "Austria",
-  "region": null,
+  "region": "Alta Austria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1102",
     "rivermapGauge": "https://graph.rivermap.org/calibration/3e32b6f0-e576-5c25-a063-bd75a5f33a71.H"
   },
+  "zones": [
+    "Alta Austria",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

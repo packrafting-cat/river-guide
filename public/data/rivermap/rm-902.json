@@ -3,7 +3,7 @@
   "river": "Medelser Rhein",
   "section": "Lukmanier-Schlucht",
   "country": "Suiza",
-  "region": null,
+  "region": "Grisones",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=902",
     "rivermapGauge": "https://graph.rivermap.org/calibration/94925b82-6925-4f4c-8e80-557457a6c158"
   },
+  "zones": [
+    "Grisones",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

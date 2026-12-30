@@ -3,7 +3,7 @@
   "river": "Colorado",
   "section": "T6 Grand Canyon Tanner a Clear Creek Camp",
   "country": "Estados Unidos",
-  "region": "Coconino County, Arizona",
+  "region": "Arizona",
   "area": "Grand Canyon",
   "basin": "Colorado",
   "basinChain": null,
@@ -71,7 +71,7 @@
   "highlights": "primer clase 8 Hance Rapid (8), Sockdolager(7),Grapevine rapid (7), Tanner Rapid (6), Basalt rapid(6), Nevills Rapid (6)",
   "description": null,
   "year": 2026,
-  "date": "2026-01-19",
+  "date": "2026-01-21",
   "wikilocId": "242803769",
   "gpxId": "13aJXUr1ShWv5bw3bLgwvFctIr3GOBFoa",
   "flatwater": false,
@@ -602,6 +602,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Arizona",
+    "Gran Cañón"
   ],
   "countries": null,
   "track": {

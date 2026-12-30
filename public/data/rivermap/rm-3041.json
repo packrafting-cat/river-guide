@@ -3,7 +3,7 @@
   "river": "Isolona",
   "section": "Pianmegorino - Isolona",
   "country": "Italia",
-  "region": null,
+  "region": "Liguria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3041",
     "rivermapGauge": "https://graph.rivermap.org/calibration/5be2f583-509f-4fd5-924c-2c76f709ac6c"
   },
+  "zones": [
+    "Liguria",
+    "Génova",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

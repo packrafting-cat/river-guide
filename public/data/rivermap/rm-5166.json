@@ -3,7 +3,7 @@
   "river": "Argentina",
   "section": "Molino di Carpenosa - Badalucco",
   "country": "Italia",
-  "region": null,
+  "region": "Liguria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5166",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e55028ef-397d-4eec-ade0-259ce2c24391.H"
   },
+  "zones": [
+    "Liguria",
+    "Imperia",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

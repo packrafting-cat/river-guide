@@ -3,7 +3,7 @@
   "river": "Weiss",
   "section": "Hachimette - Pont D 11",
   "country": "Francia",
-  "region": null,
+  "region": "Gran Este",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=443",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f8e77c05-9c17-4744-9ab7-1cee12c46ccc"
   },
+  "zones": [
+    "Gran Este",
+    "Haut-Rhin"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

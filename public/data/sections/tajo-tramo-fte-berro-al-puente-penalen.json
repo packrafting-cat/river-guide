@@ -121,6 +121,10 @@
   "companions": [
     "angel-benedito"
   ],
+  "zones": [
+    "Castilla-La Mancha",
+    "Guadalajara"
+  ],
   "countries": null,
   "track": {
     "km": 11.39,

@@ -3,7 +3,7 @@
   "river": "Mijares",
   "section": "Embalse del Sitchar",
   "country": "España",
-  "region": "Castellón de la Plana",
+  "region": "Castellón",
   "area": "Onda",
   "basin": "Júcar",
   "basinChain": "Mijares",
@@ -95,6 +95,10 @@
   },
   "companions": [
     "david-fabregat"
+  ],
+  "zones": [
+    "Comunitat Valenciana",
+    "Castellón"
   ],
   "countries": null,
   "track": {

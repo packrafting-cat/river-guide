@@ -3,7 +3,7 @@
   "river": "Vogna",
   "section": "Sant Antonio - Riva Valdobbia",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -134,6 +134,11 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=231"
   },
+  "zones": [
+    "Piamonte",
+    "Vercelli",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

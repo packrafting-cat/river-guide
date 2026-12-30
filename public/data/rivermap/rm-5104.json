@@ -3,7 +3,7 @@
   "river": "Vara",
   "section": "Cà di Vara - Brugnato",
   "country": "Italia",
-  "region": null,
+  "region": "Liguria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5104",
     "rivermapGauge": "https://graph.rivermap.org/calibration/33204063-b6c0-4d60-9160-2422070643ab.H"
   },
+  "zones": [
+    "Liguria",
+    "La Spezia",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

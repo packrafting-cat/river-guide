@@ -3,7 +3,7 @@
   "river": "Linth",
   "section": "Betschwanden - Schwanden",
   "country": "Suiza",
-  "region": null,
+  "region": "Glaris",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=461",
     "rivermapGauge": "https://graph.rivermap.org/calibration/80d0dde5-85d0-57ef-864a-f315da5dfc7c.Q"
   },
+  "zones": [
+    "Glaris",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

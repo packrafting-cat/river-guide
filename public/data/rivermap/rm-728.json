@@ -3,7 +3,7 @@
   "river": "Savica",
   "section": "Tramo sin nombre",
   "country": "Eslovenia",
-  "region": null,
+  "region": "Alta Carniola",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=728",
     "rivermapGauge": "https://graph.rivermap.org/calibration/dfd0d4ba-9c99-475b-b656-4db102fe0bf9.Q"
   },
+  "zones": [
+    "Alta Carniola",
+    "Alpes",
+    "Alpes Julianos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

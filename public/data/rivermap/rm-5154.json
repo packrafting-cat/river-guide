@@ -3,7 +3,7 @@
   "river": "Ibie",
   "section": "Cascade de l'Ibie - Pont RD558",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5154",
     "rivermapGauge": "https://graph.rivermap.org/calibration/0d9d4036-39a4-365a-aed6-8c989164e5c9"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Ardèche"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

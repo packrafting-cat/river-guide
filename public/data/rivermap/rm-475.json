@@ -3,7 +3,7 @@
   "river": "Frutz",
   "section": "Innerlaternser Schlucht (Innerlaterns - Bonacker)",
   "country": "Austria",
-  "region": null,
+  "region": "Vorarlberg",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=475",
     "rivermapGauge": "https://graph.rivermap.org/calibration/772ab7bb-a8d9-5b88-80bf-911d94c8611d.Q"
   },
+  "zones": [
+    "Vorarlberg",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

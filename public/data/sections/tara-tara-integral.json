@@ -3,7 +3,7 @@
   "river": "Tara",
   "section": "Tara Integral",
   "country": "Montenegro",
-  "region": "Parque Nacional Durmitor",
+  "region": "Durmitor",
   "area": "Tara",
   "basin": "Danubio",
   "basinChain": "Danubio › Sava › Drina › Tara",
@@ -276,6 +276,11 @@
     "curro",
     "nicolas",
     "miguel-angel-hernandez"
+  ],
+  "zones": [
+    "Durmitor",
+    "Žabljak",
+    "Plužine"
   ],
   "countries": null,
   "track": {

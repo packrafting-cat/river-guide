@@ -3,7 +3,7 @@
   "river": "Rienza/Rienz",
   "section": "Gole Basse / Untere Rienzschlucht",
   "country": "Italia",
-  "region": null,
+  "region": "Trentino-Alto Adigio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1179",
     "rivermapGauge": "https://graph.rivermap.org/calibration/788b3937-77be-400a-80f4-2c60dd9bffe6"
   },
+  "zones": [
+    "Trentino-Alto Adigio",
+    "Bolzano",
+    "Alpes",
+    "Dolomitas"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

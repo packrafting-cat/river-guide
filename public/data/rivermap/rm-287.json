@@ -3,7 +3,7 @@
   "river": "Sitter",
   "section": "St. Gallen (Spisegg) - Lütschwil",
   "country": "Suiza",
-  "region": null,
+  "region": "San Galo",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=287",
     "rivermapGauge": "https://graph.rivermap.org/calibration/b2620c13-44fe-5a45-812a-17d48cf823d2.Q"
   },
+  "zones": [
+    "San Galo",
+    "Turgovia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

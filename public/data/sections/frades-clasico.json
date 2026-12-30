@@ -57,6 +57,9 @@
   "links": {
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/0aa4834a-21d5-11ea-8146-17190a5f4fcf"
   },
+  "zones": [
+    "Aveiro"
+  ],
   "countries": null,
   "track": {
     "km": 5.35,

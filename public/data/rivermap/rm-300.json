@@ -3,7 +3,7 @@
   "river": "Seille",
   "section": "Ladoye - Pont D70",
   "country": "Francia",
-  "region": null,
+  "region": "Borgoña-Franco Condado",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=300",
     "rivermapGauge": "https://graph.rivermap.org/calibration/d8d04b96-fe6e-31be-baaa-847d8062b200.Q"
   },
+  "zones": [
+    "Borgoña-Franco Condado",
+    "Jura"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

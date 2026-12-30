@@ -3,7 +3,7 @@
   "river": "Mimente",
   "section": "Pont des Crozes - St Julien d'Arpaon",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5204",
     "rivermapGauge": "https://graph.rivermap.org/calibration/12760159-6679-4b1f-b5c8-f199fc84538d.H"
   },
+  "zones": [
+    "Occitania",
+    "Lozère",
+    "Cevennes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

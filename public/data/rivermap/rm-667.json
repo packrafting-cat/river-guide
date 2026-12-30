@@ -3,7 +3,7 @@
   "river": "Gail",
   "section": "Obere, Bichl - St. Lorenzen",
   "country": "Austria",
-  "region": null,
+  "region": "Tirol",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=667",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8c474d9e-8c41-53d0-a897-ed5cb2880d50.H"
   },
+  "zones": [
+    "Tirol",
+    "Alpes",
+    "Carintia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

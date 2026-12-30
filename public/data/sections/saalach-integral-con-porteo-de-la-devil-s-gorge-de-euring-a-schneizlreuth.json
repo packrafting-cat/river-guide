@@ -3,7 +3,7 @@
   "river": "Saalach",
   "section": "Integral con porteo de la Devil's Gorge. De Euring a Schneizlreuth",
   "country": "Austria",
-  "region": "Tirol Austriaco",
+  "region": "Salzburgo",
   "area": "Salzbourg",
   "basin": "Danubio",
   "basinChain": "Danubio › Inn › Salzach › Saalach",
@@ -555,6 +555,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Salzburgo",
+    "Alpes"
   ],
   "countries": null,
   "track": {

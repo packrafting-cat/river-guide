@@ -3,7 +3,7 @@
   "river": "Klabava (Padrťský potok)",
   "section": "Tři Trubky - Strašice",
   "country": "Chequia",
-  "region": null,
+  "region": "Bohemia Central",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5053",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e1800b77-d7f5-4513-96ca-e246171667e9.H"
   },
+  "zones": [
+    "Bohemia Central",
+    "Pilsen"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

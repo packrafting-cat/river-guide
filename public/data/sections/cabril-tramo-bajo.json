@@ -57,6 +57,10 @@
   "links": {
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/34802b34-4242-11e8-aa0e-27466c03dbcc"
   },
+  "zones": [
+    "Vila Real",
+    "Braga"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/cabril/tramo-bajo/",

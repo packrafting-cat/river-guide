@@ -3,7 +3,7 @@
   "river": "Krka",
   "section": "Šmihel - Žužemberk",
   "country": "Eslovenia",
-  "region": null,
+  "region": "Eslovenia Sudoriental",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -137,6 +137,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=737",
     "rivermapGauge": "https://graph.rivermap.org/calibration/cc90b107-3fda-499a-af5e-e3e2e6725e93"
   },
+  "zones": [
+    "Eslovenia Sudoriental"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

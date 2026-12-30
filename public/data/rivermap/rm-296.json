@@ -3,7 +3,7 @@
   "river": "Angillon",
   "section": "Ardon - Pont D5",
   "country": "Francia",
-  "region": null,
+  "region": "Borgoña-Franco Condado",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=296",
     "rivermapGauge": "https://graph.rivermap.org/calibration/d511e1fe-7200-3a54-a746-da885d3e0bc7.Q"
   },
+  "zones": [
+    "Borgoña-Franco Condado",
+    "Jura"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

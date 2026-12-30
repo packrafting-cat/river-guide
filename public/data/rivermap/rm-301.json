@@ -3,7 +3,7 @@
   "river": "Dranse",
   "section": "Centrale électrique de Bioge - 800m sous le pont de la D902",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=301",
     "rivermapGauge": "https://graph.rivermap.org/calibration/b49e45e5-73ce-3e0d-ade8-945e713307c5.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Haute-Savoie",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

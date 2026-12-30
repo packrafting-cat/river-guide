@@ -3,7 +3,7 @@
   "river": "Biela",
   "section": "Ždiar - Tatranská Kotlina",
   "country": "Eslovaquia",
-  "region": null,
+  "region": "Prešov",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=5073"
   },
+  "zones": [
+    "Prešov",
+    "Tatras"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

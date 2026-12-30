@@ -231,6 +231,14 @@
       "src": "auto"
     }
   ],
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes",
+    "Ecrins",
+    "Auvernia-Ródano-Alpes",
+    "Isère"
+  ],
   "countries": null,
   "track": {
     "km": 19.38,

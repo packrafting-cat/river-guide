@@ -269,6 +269,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Navarra",
+    "Pirineos"
+  ],
   "countries": null,
   "track": {
     "km": 7.14,

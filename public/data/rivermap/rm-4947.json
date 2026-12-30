@@ -3,7 +3,7 @@
   "river": "Kirk Burn",
   "section": "Tramo sin nombre",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4947",
     "rivermapGauge": "https://graph.rivermap.org/calibration/affe30ef-8af2-43f9-aadf-b6b7b2f1bbb4.H"
   },
+  "zones": [
+    "Escocia",
+    "East Dunbartonshire"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

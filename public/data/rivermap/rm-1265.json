@@ -3,7 +3,7 @@
   "river": "Natzschung",
   "section": "Rübenau - Rothenthal",
   "country": "Alemania",
-  "region": null,
+  "region": "Sajonia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1265",
     "rivermapGauge": "https://graph.rivermap.org/calibration/44b10019-9ad1-363b-9fdf-0be80c846fe8.Q"
   },
+  "zones": [
+    "Sajonia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

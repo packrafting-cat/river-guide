@@ -146,7 +146,7 @@ async function open(id) {
   renderList();
   const edit = cur.kind === 'edit';
   sec = edit ? await fetch(`/data/sections/${cur.sid}.json`, { cache: 'no-store' }).then((x) => (x.ok ? x.json() : null)).catch(() => null) : null;
-  base = edit && sec ? sectionToFields(sec) : {};
+  base = !edit ? {} : sec ? sectionToFields(sec) : { water: 'river', ...cur.orig }; // sin ficha: ya en la hoja, pero aún sin sincronizar
   let t = cur.gpx ? await getGpx(`${cur.gpx}.json`).then((x) => (x.ok ? x.json() : { pts: [] })).catch(() => ({ pts: [] })) : { pts: [] };
   if (edit && !t.pts?.length) {
     const tr = await fetch(`/data/tracks/${cur.sid}.json`).then((x) => (x.ok ? x.json() : null)).catch(() => null);
@@ -166,6 +166,7 @@ async function open(id) {
       ${cur.note ? `<span>Nota: ${esc(cur.note)}</span>` : ''}</div>
     ${['approved','imported'].includes(cur.status) ? '<div id="public-route" class="public-route"><small>Buscando la ficha pública…</small></div>' : ''}
     ${edit ? `<h3>Cambios propuestos</h3><div id="range"></div><div id="diff"></div>` : ''}
+    ${edit ? '' : authorChanges(cur)}
     ${edit ? '' : '<div id="dup"></div><details class="org" id="org" open></details>'}
     <div id="ficha"></div>
     ${descentInfo(cur)}
@@ -214,6 +215,14 @@ async function open(id) {
   $('#del').onclick = async () => { if (confirm('¿Borrar la propuesta y su GPX? No se puede deshacer.')) { await api(`/${cur.id}`, { method: 'DELETE' }); cur = null; $('#detail').innerHTML = '<p class="empty">Borrada.</p>'; load(); } };
 }
 
+/** Estaba aprobada y su autor la ha cambiado: qué había y qué hay ahora. */
+function authorChanges(p) {
+  if (!Object.keys(p.orig || {}).length) return '';
+  const d = diffFields(p.orig, p.fields, [...Object.keys(FIELD_HEADERS), 'water', 'logistics', 'story', 'date', 'descent']);
+  const cell = (k, v) => (k === 'descent' && v ? 'Ver «Descenso de quien aporta el tramo»' : shown(k, v));
+  return `<h3>Cambios del autor después de aprobarla</h3>${Object.keys(d).length ? diffTable(d, p.orig, 'Aprobado', cell) : '<p class="empty">Los datos son los mismos: ha cambiado el GPX.</p>'}`;
+}
+const diffTable = (d, before, title, cell = shown) => `<table class="pf-diff"><thead><tr><th>Apartado</th><th>${title}</th><th>Propuesto</th></tr></thead><tbody>${Object.keys(d).map((k) => `<tr><td>${esc(LABELS[k] || k)}</td><td class="old">${esc(cell(k, before[k]) || '—')}</td><td class="new">${esc(cell(k, d[k]) || '(vacío)')}</td></tr>`).join('')}</tbody></table>`;
 /** El descenso de quien aporta el tramo (aparte de la ficha). */
 function descentInfo(p) {
   let d = null;
@@ -261,7 +270,7 @@ function renderDiff() {
   const el = $('#diff');
   if (!el) return;
   const d = diffFields(base, ficha.get());
-  el.innerHTML = Object.keys(d).length ? `<table class="pf-diff"><thead><tr><th>Apartado</th><th>Ahora en la guía</th><th>Propuesto</th></tr></thead><tbody>${Object.keys(d).map((k) => `<tr><td>${esc(LABELS[k] || k)}</td><td class="old">${esc(shown(k, base[k]) || '—')}</td><td class="new">${esc(shown(k, d[k]) || '(vacío)')}</td></tr>`).join('')}</tbody></table>` : '<p class="empty">Sin diferencias con la ficha publicada.</p>';
+  el.innerHTML = Object.keys(d).length ? diffTable(d, base, 'Ahora en la guía') : '<p class="empty">Sin diferencias con la ficha publicada.</p>';
 }
 /** Solo cabe un rango de Packrafting.cat por tramo: avisa si ya lo hay o si alguien más ha propuesto otro. */
 function rangeWarning() {
@@ -292,10 +301,10 @@ async function save() {
     for (const k of Object.keys(d)) if (!d[k]) d[k] = '(vacío)';
     fields = { ...d, ...(fields.story ? { story: fields.story } : {}), ...(fields.flowSource ? { flowSource: fields.flowSource } : {}), ...(fields.privateNotes ? { privateNotes: fields.privateNotes } : {}) };
   }
-  const r = await api(`/${cur.id}`, { method: 'PUT', body: JSON.stringify({ fields, replace: cur.kind === 'edit' }) });
-  if (!r.ok) { msg('No se ha podido guardar.', true); return false; }
+  const r = await api(`/${cur.id}`, { method: 'PUT', body: JSON.stringify({ fields, replace: cur.kind === 'edit', updated: cur.updated }) });
+  if (!r.ok) { msg(r.status === 409 ? (await r.json()).error : 'No se ha podido guardar.', true); return false; }
   const now = await api(`/${cur.id}`).then((x) => (x.ok ? x.json() : null)).catch(() => null);
-  if (now) { cur.fields = now.fields; cur.origin = now.origin; renderOrigin(); }
+  if (now) { cur.fields = now.fields; cur.origin = now.origin; cur.updated = now.updated; renderOrigin(); }
   msg('✓ Guardado.');
   return true;
 }
@@ -325,8 +334,8 @@ function toldText(n) {
 }
 async function status(s, note) {
   const invite = s === 'imported' && !!$('#ask-home')?.checked;
-  const r = await api(`/${cur.id}/status`, { method: 'POST', body: JSON.stringify({ status: s, note, ...(s === 'imported' && cur.kind !== 'edit' ? { sid: rowValues().id, ours: $('#ours').checked } : {}) }) });
-  if (!r.ok) { msg('No se ha podido cambiar el estado.', true); return; }
+  const r = await api(`/${cur.id}/status`, { method: 'POST', body: JSON.stringify({ status: s, note, updated: cur.updated, ...(s === 'imported' && cur.kind !== 'edit' ? { sid: rowValues().id, ours: $('#ours').checked } : {}) }) });
+  if (!r.ok) { msg(r.status === 409 ? (await r.json()).error : 'No se ha podido cambiar el estado.', true); return; }
   const data = await r.json().catch(() => ({}));
   const id = cur.id, asked = invite ? await inviteHome(id) : null;
   await load(id);

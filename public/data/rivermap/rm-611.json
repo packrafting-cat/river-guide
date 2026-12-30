@@ -3,7 +3,7 @@
   "river": "Fidakia/Evinos",
   "section": "Bridge between Drimonas & Taxiarxis - Bridge Mandras",
   "country": "Grecia",
-  "region": null,
+  "region": "Grecia Occidental",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,9 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=611"
   },
+  "zones": [
+    "Grecia Occidental"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

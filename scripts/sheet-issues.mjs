@@ -34,7 +34,7 @@ export const wikilocId = (id, u) => (/^\d{4,}$/.test(clean(id)) ? clean(id)
 
 /** Tipos de error: texto, columnas que hay que mirar y peso (los que impiden publicar, primero). */
 export const TYPES = {
-  'sin-inicio': { t: 'Sin embarque', d: 'Sin coordenadas de inicio la fila no sale en la web.', cols: ['Latitud_inicio', 'Longitud_inicio'], w: 100 },
+  'sin-inicio': { t: 'Sin embarque', d: 'Sin coordenadas de inicio la fila no sale en el mapa. Con Map = 1 sale en el buscador, los índices, su río y su región.', cols: ['Latitud_inicio', 'Longitud_inicio'], w: 100 },
   'inicio-roto': { t: 'Embarque no válido', d: 'Hay algo escrito en las coordenadas de inicio, pero no se entiende. La fila no sale en la web.', cols: ['Latitud_inicio', 'Longitud_inicio'], w: 110 },
   'repetida': { t: 'Otro descenso del mismo tramo', d: 'Otra fila del mismo tramo sí tiene embarque: basta con copiarlo.', cols: ['Latitud_inicio', 'Longitud_inicio'], w: 35 },
   'sin-fin': { t: 'Sin desembarque', d: 'Falta, no se entiende, o está pegado al embarque o a más de 80 km.', cols: ['LatitudFin', 'LongitudFin'], w: 40 },

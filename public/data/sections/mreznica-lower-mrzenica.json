@@ -3,7 +3,7 @@
   "river": "Mrežnica",
   "section": "Lower Mrzenica",
   "country": "Croacia",
-  "region": "Mrežnica",
+  "region": "Karlovac",
   "area": "Mrežnica",
   "basin": "Danubio",
   "basinChain": "Danubio › Sava › Kupa › Korana › Mrežnica",
@@ -586,6 +586,9 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Karlovac"
   ],
   "countries": null,
   "track": {

@@ -3,7 +3,7 @@
   "river": "Vernaison",
   "section": "Echevis - Les Petits Goulets",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,12 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=4911"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Drôme",
+    "Alpes",
+    "Isère"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

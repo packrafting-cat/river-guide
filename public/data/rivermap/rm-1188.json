@@ -3,7 +3,7 @@
   "river": "Thur",
   "section": "Unterwasser - Starkenbach",
   "country": "Suiza",
-  "region": null,
+  "region": "San Galo",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1188",
     "rivermapGauge": "https://graph.rivermap.org/calibration/298fd448-7f95-5527-9b58-d6e303ca7882.Q"
   },
+  "zones": [
+    "San Galo",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

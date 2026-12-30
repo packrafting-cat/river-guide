@@ -3,7 +3,7 @@
   "river": "Tekhuri",
   "section": "T3 Nakalaveki Gorge",
   "country": "Georgia",
-  "region": "Nokalakevi / Senaki",
+  "region": "Samegrelo-Zemo Svaneti",
   "area": "Samegrelo-Zemo Svaneti",
   "basin": "Rioni",
   "basinChain": "Rioni › Tekhuri",
@@ -95,6 +95,9 @@
   },
   "companions": [
     "lluis-carbo"
+  ],
+  "zones": [
+    "Samegrelo-Zemo Svaneti"
   ],
   "countries": null,
   "track": null,

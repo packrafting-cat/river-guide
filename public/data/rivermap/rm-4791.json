@@ -3,7 +3,7 @@
   "river": "Černá",
   "section": "Třebíčko - Soběnov",
   "country": "Chequia",
-  "region": null,
+  "region": "Bohemia Meridional",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4791",
     "rivermapGauge": "https://graph.rivermap.org/calibration/5dea46dc-6b63-4a34-a9d8-9f2466ca7143.Q"
   },
+  "zones": [
+    "Bohemia Meridional"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -107,6 +107,9 @@
     "riverApp": "https://www.riverapp.net/en/river/6b2286ceb4c1f3fc579e36be",
     "trailCode": "https://thetrailcode.com/rios/saja/correpoco-al-puente-de-renedo"
   },
+  "zones": [
+    "Cantabria"
+  ],
   "countries": null,
   "track": {
     "km": 5.98,

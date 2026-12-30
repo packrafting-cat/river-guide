@@ -3,7 +3,7 @@
   "river": "Komarnica",
   "section": "Komarnica Canyon",
   "country": "Montenegro",
-  "region": "Savnik",
+  "region": "Šavnik",
   "area": "Komarnica",
   "basin": "Danubio",
   "basinChain": "Danubio › Sava › Drina › Piva › Komarnica",
@@ -177,6 +177,11 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Šavnik",
+    "Plužine",
+    "Durmitor"
   ],
   "countries": null,
   "track": {

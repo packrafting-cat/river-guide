@@ -3,7 +3,7 @@
   "river": "Cinca",
   "section": "T0 De Hospital a Ainsa",
   "country": "España",
-  "region": null,
+  "region": "Aragón",
   "area": null,
   "basin": "Ebro",
   "basinChain": "Ebro › Segre › Cinca",
@@ -71,6 +71,11 @@
     "riverApp": "https://www.riverapp.net/en/river/5c5437885782af3c9c9aa8cf",
     "trailCode": "https://thetrailcode.com/rios/cinca/la-presa-de-laspuna-en-lafortunada-al-puente-de-ainsa"
   },
+  "zones": [
+    "Aragón",
+    "Huesca",
+    "Pirineos"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/cinca/t0-de-hospital-a-ainsa/",

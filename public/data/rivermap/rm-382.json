@@ -3,7 +3,7 @@
   "river": "Biaysse",
   "section": "Pont des Oules - Freissinière",
   "country": "Francia",
-  "region": null,
+  "region": "Provenza-Alpes-Costa Azul",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=382",
     "rivermapGauge": "https://graph.rivermap.org/calibration/0780e190-1ac1-4dd2-8ae0-875cfb4af86c.Q"
   },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes",
+    "Ecrins"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

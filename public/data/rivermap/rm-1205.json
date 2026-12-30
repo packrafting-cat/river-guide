@@ -3,7 +3,7 @@
   "river": "Maulde",
   "section": "Plazanet (Usine électrique) - Pont D3",
   "country": "Francia",
-  "region": null,
+  "region": "Nueva Aquitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=1205"
   },
+  "zones": [
+    "Nueva Aquitania",
+    "Creuse"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Weißbach",
   "section": "Weißbachschlucht",
   "country": "Alemania",
-  "region": null,
+  "region": "Baviera",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=539",
     "rivermapGauge": "https://graph.rivermap.org/calibration/07523add-036b-57d9-87f4-a4e9a6a6cabd.H"
   },
+  "zones": [
+    "Baviera",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

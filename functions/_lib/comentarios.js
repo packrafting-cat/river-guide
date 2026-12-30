@@ -17,4 +17,4 @@ export async function addComment(db, sid, { text, name, status = 'pending', corr
 }
 /** Los publicados de una ficha, con la misma forma que los que llevan estrellas. */
 export const publicComments = async (db, sid) => (await db.prepare("SELECT NULL AS stars, text, name, created AS date FROM comments WHERE sid = ? AND status = 'ok' ORDER BY created DESC, id DESC LIMIT 50").bind(sid).all()).results;
-export const commentList = async (db, where) => (await db.prepare(`SELECT id, sid, text, name, status, correction, created AS date FROM comments WHERE ${where}`).all()).results;
+export const commentList = async (db, where) => (await db.prepare(`SELECT id, sid, text, name, status, correction, created AS date, CASE WHEN cid LIKE 'u:%' THEN 0 ELSE 1 END AS anon FROM comments WHERE ${where}`).all()).results;

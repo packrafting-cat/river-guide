@@ -153,6 +153,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Aragón",
+    "Huesca"
+  ],
   "countries": null,
   "track": {
     "km": 33.54,

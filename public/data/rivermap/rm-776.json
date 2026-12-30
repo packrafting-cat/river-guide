@@ -3,7 +3,7 @@
   "river": "Lignon du Forez",
   "section": "Pont Neuf (D110) - Pont du Diable",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=776",
     "rivermapGauge": "https://graph.rivermap.org/calibration/54321abd-20b4-4c54-98f3-41615ee819b9.H"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Loire"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

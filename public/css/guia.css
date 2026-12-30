@@ -26,7 +26,7 @@
 .hero-guide .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 36px 0 0; max-width: 720px; }
 .stats div { background: rgba(255,255,255,.08); border-radius: 12px; padding: 12px 14px; }
-.hero-guide .stats.stats1 { display: inline-grid; grid-template-columns: minmax(130px, auto); margin: 16px 0 0; }
+.hero-guide .stats.stats1 { display: inline-grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(130px, auto); margin: 16px 0 0; }
 .stats dt { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #9fb8c4; }
 .stats dd { margin: 2px 0 0; font-size: 28px; font-weight: 800; }
 

@@ -69,6 +69,12 @@
   "links": {
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Tormes"
   },
+  "zones": [
+    "Castilla y León",
+    "Ávila",
+    "Sierra de Gredos",
+    "Salamanca"
+  ],
   "countries": null,
   "track": {
     "km": 17.57,

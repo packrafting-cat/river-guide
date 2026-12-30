@@ -3,7 +3,7 @@
   "river": "Otava",
   "section": "Čeňkova Pila - Radešov",
   "country": "Chequia",
-  "region": null,
+  "region": "Pilsen",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1168",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8afc78d8-42c1-4130-859b-3fa6b72d5bf2.H"
   },
+  "zones": [
+    "Pilsen"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

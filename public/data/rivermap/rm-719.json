@@ -3,7 +3,7 @@
   "river": "Volane",
   "section": "Antraigues (Pont d'Aubert) - Vals les Bains (Pont du Bridou)",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=719",
     "rivermapGauge": "https://graph.rivermap.org/calibration/62afbe84-5b7b-3bfc-a1d8-3db53da318b9.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Ardèche"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

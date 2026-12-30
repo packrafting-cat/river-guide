@@ -1,0 +1,104 @@
+{
+  "id": "nevis-upper",
+  "river": "Nevis",
+  "section": "Upper",
+  "country": "Reino Unido",
+  "region": "Escocia",
+  "area": "Fort William",
+  "basin": "Nevis",
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": null,
+  "end": null,
+  "km": 0,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": "draft",
+  "source": {
+    "sheet": "Rutas",
+    "row": 686
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "50",
+    "good": "85",
+    "max": "130",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.5,
+        "gmin": 0.65,
+        "gmax": 1,
+        "max": 1.3
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": 0.8,
+        "max": 1.6,
+        "gmin": 1.05,
+        "gmax": 1.45
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "7f38fbdd-f58e-5f52-a916-ac599f6f1d48",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/7f38fbdd-f58e-5f52-a916-ac599f6f1d48"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-nevis",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=11LOab8Rwe7vUvK8fQzUF4j8Wl7vsueU",
+    "rivermap": "https://rivermap.org/hinweise.php?id=4857",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/NEVIS"
+  },
+  "zones": [
+    "Escocia"
+  ],
+  "countries": [
+    "Reino Unido",
+    "Escocia"
+  ],
+  "track": null,
+  "page": "/rios/nevis/upper/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

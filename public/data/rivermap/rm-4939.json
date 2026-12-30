@@ -3,7 +3,7 @@
   "river": "Toleure",
   "section": "Bière - Résevoir",
   "country": "Suiza",
-  "region": null,
+  "region": "Vaud",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4939",
     "rivermapGauge": "https://graph.rivermap.org/calibration/4d357203-14af-593f-ae72-2f2dbd98bfc1.Q"
   },
+  "zones": [
+    "Vaud"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

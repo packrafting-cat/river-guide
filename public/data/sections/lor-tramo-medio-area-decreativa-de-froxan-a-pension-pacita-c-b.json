@@ -90,7 +90,7 @@
   "flatwater": false,
   "verified": true,
   "done": true,
-  "blogState": "draft",
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 158
@@ -159,7 +159,7 @@
     }
   ],
   "links": {
-    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-lor",
+    "blog": "https://blog.packrafting.cat/packraft-kayak-en-el-rio-lor-galicia",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-galicia-rio-lor-frojan-ponte-de-barxa-barxa-de-lor-164086649",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1UK3JpeayNKx_Y0kxRukog0W41VUF1Ec",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Lor",
@@ -177,6 +177,10 @@
     "jules-galende",
     "miquel",
     "ivan-casanovas"
+  ],
+  "zones": [
+    "Galicia",
+    "Lugo"
   ],
   "countries": null,
   "track": {

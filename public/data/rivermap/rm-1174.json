@@ -3,7 +3,7 @@
   "river": "Jizera",
   "section": "Mýto - Vilémov",
   "country": "Chequia",
-  "region": null,
+  "region": "Liberec",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1174",
     "rivermapGauge": "https://graph.rivermap.org/calibration/99398d9a-fcbb-4bed-8a2c-7e4ee977743a.Q"
   },
+  "zones": [
+    "Liberec"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

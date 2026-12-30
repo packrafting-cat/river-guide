@@ -3,7 +3,7 @@
   "river": "Bregenzerach",
   "section": "Schwarzenbergschlucht (Hof - Wehr Egg)",
   "country": "Austria",
-  "region": null,
+  "region": "Vorarlberg",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=173",
     "rivermapGauge": "https://graph.rivermap.org/calibration/7478ed2a-0b47-5de8-ad68-d04beebc8873.Q"
   },
+  "zones": [
+    "Vorarlberg",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

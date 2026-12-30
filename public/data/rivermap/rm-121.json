@@ -3,7 +3,7 @@
   "river": "Tresa",
   "section": "PonteTresa - Fornasette",
   "country": "Suiza",
-  "region": null,
+  "region": "Tesino",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=121",
     "rivermapGauge": "https://graph.rivermap.org/calibration/833ec1b9-3ddf-5f17-ad3f-201c025e7c69.Q"
   },
+  "zones": [
+    "Tesino",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

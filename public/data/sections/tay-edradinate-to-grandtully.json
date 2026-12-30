@@ -154,6 +154,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4870"
   },
   "companions": [],
+  "zones": [
+    "Escocia",
+    "Perth y Kinross",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

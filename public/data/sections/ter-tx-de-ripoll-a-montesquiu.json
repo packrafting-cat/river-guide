@@ -82,6 +82,11 @@
     "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/Ter",
     "riverApp": "https://www.riverapp.net/en/river/5c5743355782af55f776509e"
   },
+  "zones": [
+    "Cataluña",
+    "Girona",
+    "Pirineos"
+  ],
   "countries": [
     "España",
     "Catalunya"

@@ -3,7 +3,7 @@
   "river": "Inn",
   "section": "Immsterslucht",
   "country": "Austria",
-  "region": "Tirol Austriaco",
+  "region": "Tirol",
   "area": "Imster",
   "basin": "Danubio",
   "basinChain": "Danubio › Inn",
@@ -299,6 +299,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Tirol",
+    "Alpes"
   ],
   "countries": null,
   "track": {

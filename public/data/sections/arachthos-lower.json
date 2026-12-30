@@ -3,7 +3,7 @@
   "river": "Arachthos",
   "section": "Lower",
   "country": "Grecia",
-  "region": "Epirus",
+  "region": "Epiro",
   "area": "Tzourmerka",
   "basin": "Arachthos",
   "basinChain": null,
@@ -117,6 +117,9 @@
     "wwGuide": "https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/d7f832f0-2925-11e9-b3c9-c7e5cb1f755e",
     "trailCode": "https://thetrailcode.com/rios/arachthos/arachtos-desde-plaka"
   },
+  "zones": [
+    "Epiro"
+  ],
   "countries": null,
   "track": {
     "km": 12.81,

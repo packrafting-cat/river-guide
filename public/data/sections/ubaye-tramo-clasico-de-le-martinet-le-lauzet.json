@@ -394,6 +394,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Alpes",
+    "Provenza-Alpes-Costa Azul",
+    "Alpes-de-Haute-Provence"
+  ],
   "countries": null,
   "track": {
     "km": 7.98,

@@ -3,7 +3,7 @@
   "river": "Macal",
   "section": "Black Rock Lodge – San Ignacio",
   "country": "Belice",
-  "region": null,
+  "region": "Cayo",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -57,6 +57,9 @@
   "links": {
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/belize/macal-lower.html"
   },
+  "zones": [
+    "Cayo"
+  ],
   "countries": null,
   "track": {
     "km": 18.65,

@@ -73,6 +73,7 @@ function proposal(x, ctx) {
     const p = st || point([f.startLat, f.startLon].map((v) => (v ? Number(v) : NaN)));
     if (!p) c.push({ ok: false, text: 'No lleva punto de embarque.' });
     const same = [...ctx.index.values()].find((s) => plain(s.r) === plain(f.river) && (p && point(s.p) ? near(point(s.p), p) < 0.3 : plain(s.s) === plain(f.section)));
+    if (Object.keys(x.orig || {}).length) c.push({ ok: false, text: 'Ya estaba aprobada: su autor la ha cambiado después.', soft: true });
     if (same) c.push({ ok: false, text: `Puede estar repetida: ${same.r} · ${same.s}.` });
   }
   const text = Object.entries(f).filter(([k]) => !['descent', 'privateNotes'].includes(k)).map(([, v]) => v);
@@ -93,7 +94,7 @@ const RULES = { outing, hazard, descent, comment, note: comment, correction, pro
 
 /**
  * community: GET /api/community/admin · proposals: GET /api/propuestas · index: /data/index.json · calendar: [{ id, d }]
- * → [{ type, id, sid, date, days, level, checks, clean, x }] · clean: se puede publicar en bloque.
+ * → [{ type, id, sid, date, days, level, checks, clean, x }] · clean: se puede publicar en bloque. Lo enviado sin cuenta (anon), nunca.
  */
 export function reviewQueue({ community = {}, proposals = [], outings = [], index = [], calendar = [] }, now = Date.now()) {
   const ctx = {
@@ -112,8 +113,8 @@ export function reviewQueue({ community = {}, proposals = [], outings = [], inde
   ];
   return all.map(([type, x]) => {
     const r = RULES[type](x, ctx);
-    return { type, id: x.id, sid: x.sid || null, date: x.date, days: Math.max(0, Math.floor((now - Date.parse(x.date)) / 864e5)) || 0, level: r.level, checks: r.checks, clean: r.bulk && r.checks.every((c) => c.ok), x };
-  }).sort((a, b) => a.level - b.level || String(a.date).localeCompare(String(b.date)));
+    return { type, id: x.id, sid: x.sid || null, date: x.date, days: Math.max(0, Math.floor((now - Date.parse(x.date)) / 864e5)) || 0, level: r.level, checks: r.checks, clean: r.bulk && !x.anon && r.checks.every((c) => c.ok), x };
+  }).sort((a, b) => a.level - b.level || (b.x.status === 'rev') - (a.x.status === 'rev') || String(a.date).localeCompare(String(b.date)));
 }
 
 const PLACES = { '/admin/comunidad/': 'Comunidad', '/admin/galeria/': 'Galería', '/admin/regalos/': 'Regalos', '/admin/compras/': 'Compras' };

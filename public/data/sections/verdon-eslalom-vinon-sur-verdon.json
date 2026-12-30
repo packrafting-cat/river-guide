@@ -3,7 +3,7 @@
   "river": "Verdon",
   "section": "Eslalom Vinon-sur-Verdon",
   "country": "Francia",
-  "region": "Departamento de Var",
+  "region": "Var",
   "area": "Vinon de Verdon",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance › Verdon",
@@ -163,6 +163,11 @@
     "alex-carmona",
     "sam",
     "javi"
+  ],
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Var",
+    "Alpes"
   ],
   "countries": null,
   "track": {

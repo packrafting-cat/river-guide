@@ -3,7 +3,7 @@
   "river": "Bidente di Pietrapazza",
   "section": "Tramo sin nombre",
   "country": "Italia",
-  "region": null,
+  "region": "Emilia-Romaña",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3003",
     "rivermapGauge": "https://graph.rivermap.org/calibration/797ba55d-5d58-486e-91f1-a6f1df55a6aa.H"
   },
+  "zones": [
+    "Emilia-Romaña",
+    "Forlì-Cesena",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

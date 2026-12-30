@@ -55,6 +55,9 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Chiapas"
+  ],
   "countries": null,
   "track": {
     "km": 56.48,

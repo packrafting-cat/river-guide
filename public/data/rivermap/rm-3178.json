@@ -3,7 +3,7 @@
   "river": "Sele",
   "section": "Ponte Oliveto - Confluenza Tanagro",
   "country": "Italia",
-  "region": null,
+  "region": "Campania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3178",
     "rivermapGauge": "https://graph.rivermap.org/calibration/ed3abe3e-4677-4149-bbcf-29c002ba75bf"
   },
+  "zones": [
+    "Campania",
+    "Salerno",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

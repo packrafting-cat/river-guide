@@ -3,7 +3,7 @@
   "river": "Aniene",
   "section": "Confluenza Simbrivio - Monastero",
   "country": "Italia",
-  "region": null,
+  "region": "Lacio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4899",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a6e8e92a-ffca-442c-ae99-4df65bdd3fdc.H"
   },
+  "zones": [
+    "Lacio",
+    "Roma",
+    "Frosinone",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

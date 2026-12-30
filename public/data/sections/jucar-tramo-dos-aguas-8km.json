@@ -82,6 +82,10 @@
   "companions": [
     "dirk-howing"
   ],
+  "zones": [
+    "Comunitat Valenciana",
+    "Valencia"
+  ],
   "countries": null,
   "track": {
     "km": 9.2,

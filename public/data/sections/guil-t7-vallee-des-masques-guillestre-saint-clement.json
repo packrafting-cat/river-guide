@@ -179,6 +179,12 @@
     "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/ecbfba08-d91d-11ed-a7ce-93a1155a6dea",
     "trailCode": "https://thetrailcode.com/rios/guil/del-pont-du-simoust-al-estadio-de-aguas-vivas-de-saint"
   },
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes"
+  ],
   "countries": null,
   "track": {
     "km": 7.01,

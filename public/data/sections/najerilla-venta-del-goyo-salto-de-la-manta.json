@@ -256,6 +256,9 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "La Rioja"
+  ],
   "countries": null,
   "track": {
     "km": 7.05,

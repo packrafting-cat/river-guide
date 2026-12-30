@@ -3,7 +3,7 @@
   "river": "Lassing",
   "section": "Klaus - Schloif",
   "country": "Austria",
-  "region": null,
+  "region": "Estiria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=945",
     "rivermapGauge": "https://graph.rivermap.org/calibration/99f9cc38-1d44-4631-ac19-688d4faf814b.Q"
   },
+  "zones": [
+    "Estiria",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

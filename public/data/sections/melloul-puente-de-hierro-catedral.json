@@ -146,6 +146,10 @@
     "jules-galende",
     "miquel"
   ],
+  "zones": [
+    "Atlas Medio",
+    "Beni Mellal-Jenifra"
+  ],
   "countries": null,
   "track": {
     "km": 6.17,

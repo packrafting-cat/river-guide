@@ -74,6 +74,12 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Comunitat Valenciana",
+    "Valencia",
+    "Castilla-La Mancha",
+    "Albacete"
+  ],
   "countries": null,
   "track": {
     "km": 14.53,

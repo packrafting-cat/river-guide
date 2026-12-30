@@ -3,7 +3,7 @@
   "river": "Inn",
   "section": "Kajetansbrücke - Tschuppbach",
   "country": "Austria",
-  "region": null,
+  "region": "Tirol",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -106,6 +106,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=471",
     "rivermapGauge": "https://graph.rivermap.org/calibration/9485df60-6f89-5b31-8d15-0370ae7b548f.Q"
   },
+  "zones": [
+    "Tirol",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

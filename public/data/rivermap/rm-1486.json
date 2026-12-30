@@ -3,7 +3,7 @@
   "river": "Polečnice",
   "section": "Krumlov little gorge",
   "country": "Chequia",
-  "region": null,
+  "region": "Bohemia Meridional",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1486",
     "rivermapGauge": "https://graph.rivermap.org/calibration/6078748f-c168-456c-8149-08752a205a79.H"
   },
+  "zones": [
+    "Bohemia Meridional"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

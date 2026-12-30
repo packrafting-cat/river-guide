@@ -3,7 +3,7 @@
   "river": "Ramsauer Ache",
   "section": "Standardstrecke",
   "country": "Alemania",
-  "region": null,
+  "region": "Baviera",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1013",
     "rivermapGauge": "https://graph.rivermap.org/calibration/4691af1a-ceac-55a6-bdb6-ce29f84f050a.Q"
   },
+  "zones": [
+    "Baviera",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

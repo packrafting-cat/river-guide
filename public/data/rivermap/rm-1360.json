@@ -3,7 +3,7 @@
   "river": "Store Ula",
   "section": "Spranget - Falls",
   "country": "Noruega",
-  "region": null,
+  "region": "Innlandet",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,9 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=1360"
   },
+  "zones": [
+    "Innlandet"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

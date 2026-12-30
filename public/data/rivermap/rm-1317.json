@@ -3,7 +3,7 @@
   "river": "Aston",
   "section": "Granges de Sigueille - Aston",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,11 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=1317"
   },
+  "zones": [
+    "Occitania",
+    "Ariège",
+    "Pirineos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

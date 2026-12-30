@@ -3,7 +3,7 @@
   "river": "Orb",
   "section": "T2- Tarassac-Ceps",
   "country": "Francia",
-  "region": "Sud de Francia",
+  "region": "Occitania",
   "area": "Orb",
   "basin": "Orb",
   "basinChain": null,
@@ -316,6 +316,10 @@
   },
   "companions": [
     "angel-benedito"
+  ],
+  "zones": [
+    "Occitania",
+    "Hérault"
   ],
   "countries": null,
   "track": {

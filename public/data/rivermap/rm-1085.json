@@ -3,7 +3,7 @@
   "river": "Kitzbüheler Ache",
   "section": "Jochberg Ache",
   "country": "Austria",
-  "region": null,
+  "region": "Tirol",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1085",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a99a7e1b-1704-5ee5-a61a-ffc81ad1c8f7.Q"
   },
+  "zones": [
+    "Tirol",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

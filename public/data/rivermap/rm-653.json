@@ -3,7 +3,7 @@
   "river": "San Giovanni",
   "section": "Walk-in - Scareno",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,11 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=653"
   },
+  "zones": [
+    "Piamonte",
+    "Verbano-Cusio-Ossola",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

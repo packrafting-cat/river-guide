@@ -3,7 +3,7 @@
   "river": "Göschener Reuss",
   "section": "Mündung Voralpreuss - Abfrutt",
   "country": "Suiza",
-  "region": null,
+  "region": "Uri",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=112"
   },
+  "zones": [
+    "Uri",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

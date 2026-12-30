@@ -3,7 +3,7 @@
   "river": "Toce",
   "section": "Verampio - Crodo",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3331",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a17663c3-d27e-44b5-90da-63a8b67f1913.H"
   },
+  "zones": [
+    "Piamonte",
+    "Verbano-Cusio-Ossola",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

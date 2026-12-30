@@ -3,7 +3,7 @@
   "river": "Lima",
   "section": "T1 Alta Superiore (Ponte Sospeso - Centrale di Lucchio)",
   "country": "Italia",
-  "region": "Apenins Toscano-Emilians",
+  "region": "Apeninos",
   "area": "Mammiano Basso",
   "basin": "Serchio",
   "basinChain": "Serchio › Lima",
@@ -219,6 +219,12 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Apeninos",
+    "Toscana",
+    "Pistoia",
+    "Lucca"
   ],
   "countries": null,
   "track": {

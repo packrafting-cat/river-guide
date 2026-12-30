@@ -3,7 +3,7 @@
   "river": "Toulourenc",
   "section": "St Leger du Ventoux - Malaucène (Les Championnes)",
   "country": "Francia",
-  "region": null,
+  "region": "Provenza-Alpes-Costa Azul",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,13 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1110",
     "rivermapGauge": "https://graph.rivermap.org/calibration/c75a3954-aca8-381e-86f4-7ffb0e843b75.H"
   },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Vaucluse",
+    "Alpes",
+    "Auvernia-Ródano-Alpes",
+    "Drôme"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

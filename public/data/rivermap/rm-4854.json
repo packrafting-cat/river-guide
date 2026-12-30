@@ -3,7 +3,7 @@
   "river": "Muick",
   "section": "Tramo sin nombre",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4854",
     "rivermapGauge": "https://graph.rivermap.org/calibration/95b27f16-f75d-51c6-9f9c-7ef5c69599ef.H"
   },
+  "zones": [
+    "Escocia",
+    "Aberdeenshire",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

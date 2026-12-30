@@ -78,6 +78,11 @@
     "riverApp": "https://www.riverapp.net/en/river/5c54384a5782af3c9c9aa926",
     "trailCode": "https://thetrailcode.com/rios/isabena/del-puente-de-serraduy-al-puente-viejo-de-la-colomina"
   },
+  "zones": [
+    "Aragón",
+    "Huesca",
+    "Pirineos"
+  ],
   "countries": null,
   "track": {
     "km": 10.76,

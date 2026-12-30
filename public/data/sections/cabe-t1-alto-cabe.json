@@ -565,6 +565,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Galicia",
+    "Lugo"
+  ],
   "countries": null,
   "track": {
     "km": 4.25,

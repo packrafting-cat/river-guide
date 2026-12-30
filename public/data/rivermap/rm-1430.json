@@ -3,7 +3,7 @@
   "river": "Austbygdåi",
   "section": "Middle (Nyrud - Hagen)",
   "country": "Noruega",
-  "region": null,
+  "region": "Telemark",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1430",
     "rivermapGauge": "https://graph.rivermap.org/calibration/72df23b4-8fb3-513c-942d-edb1bea43088.Q"
   },
+  "zones": [
+    "Telemark"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

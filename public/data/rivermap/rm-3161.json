@@ -3,7 +3,7 @@
   "river": "Tagliamento",
   "section": "Portis - Ospedaletto",
   "country": "Italia",
-  "region": null,
+  "region": "Friuli-Venecia Julia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3161",
     "rivermapGauge": "https://graph.rivermap.org/calibration/131bea38-88e9-448e-b3ab-8d50c4c8f1ac.H"
   },
+  "zones": [
+    "Friuli-Venecia Julia",
+    "Udine",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

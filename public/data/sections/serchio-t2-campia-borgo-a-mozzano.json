@@ -3,7 +3,7 @@
   "river": "Serchio",
   "section": "T2 Campia- Borgo a Mozzano",
   "country": "Italia",
-  "region": "Apenins Toscano-Emilians",
+  "region": "Apeninos",
   "area": "Campia",
   "basin": "Serchio",
   "basinChain": null,
@@ -116,6 +116,11 @@
     "riverApp": "https://www.riverapp.net/en/river/5ab109405782af191847d4d6",
     "trailCode": "https://thetrailcode.com/rios/serchio/campia-al-ponte-della-maddalena"
   },
+  "zones": [
+    "Apeninos",
+    "Toscana",
+    "Lucca"
+  ],
   "countries": null,
   "track": {
     "km": 18.8,

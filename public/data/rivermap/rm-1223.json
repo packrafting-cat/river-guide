@@ -3,7 +3,7 @@
   "river": "Haßlach",
   "section": "Obere",
   "country": "Alemania",
-  "region": null,
+  "region": "Baviera",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1223",
     "rivermapGauge": "https://graph.rivermap.org/calibration/76094c1d-2e58-5804-bccd-bbc64cd83f96.H"
   },
+  "zones": [
+    "Baviera"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

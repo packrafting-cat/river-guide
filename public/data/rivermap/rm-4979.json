@@ -3,7 +3,7 @@
   "river": "Auerbach",
   "section": "Micro-creek section",
   "country": "Alemania",
-  "region": null,
+  "region": "Baviera",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4979",
     "rivermapGauge": "https://graph.rivermap.org/calibration/3e48e30f-2820-39cb-b9d8-7bf13be740e8.Q"
   },
+  "zones": [
+    "Baviera",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

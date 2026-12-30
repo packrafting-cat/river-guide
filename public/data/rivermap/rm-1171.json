@@ -3,7 +3,7 @@
   "river": "Rolava",
   "section": "Nejdek - Nová Role",
   "country": "Chequia",
-  "region": null,
+  "region": "Karlovy Vary",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1171",
     "rivermapGauge": "https://graph.rivermap.org/calibration/9abeddf8-eaed-40b0-9133-6076d3152e5c.H"
   },
+  "zones": [
+    "Karlovy Vary"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

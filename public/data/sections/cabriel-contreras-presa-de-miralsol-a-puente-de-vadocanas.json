@@ -203,6 +203,12 @@
     "angel-benedito",
     "josemi-fortea"
   ],
+  "zones": [
+    "Comunitat Valenciana",
+    "Valencia",
+    "Castilla-La Mancha",
+    "Cuenca"
+  ],
   "countries": null,
   "track": {
     "km": 9.03,

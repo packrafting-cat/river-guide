@@ -3,7 +3,7 @@
   "river": "Tara",
   "section": "Del camping Grab a Scepan Polje",
   "country": "Montenegro",
-  "region": "Scepan Polje",
+  "region": "Plužine",
   "area": "Frontera Bosnia / Montenegro",
   "basin": "Danubio",
   "basinChain": "Danubio › Sava › Drina › Tara",
@@ -274,6 +274,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Plužine",
+    "Durmitor"
   ],
   "countries": null,
   "track": {

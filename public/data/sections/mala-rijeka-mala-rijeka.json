@@ -3,7 +3,7 @@
   "river": "Mala Rijeka",
   "section": "Mala Rijeka",
   "country": "Montenegro",
-  "region": null,
+  "region": "Podgorica",
   "area": null,
   "basin": "Bojana (Drin-Buna)",
   "basinChain": "Bojana › Lago Skadar › Morača › Mala Rijeka",
@@ -69,6 +69,9 @@
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-mala-rijeka-montenegro",
     "rivermap": "https://rivermap.org/hinweise.php?id=5195"
   },
+  "zones": [
+    "Podgorica"
+  ],
   "countries": null,
   "track": {
     "km": 4.07,

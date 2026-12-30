@@ -3,7 +3,7 @@
   "river": "Viaur",
   "section": "Tayac - Pont du Navech",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1079",
     "rivermapGauge": "https://graph.rivermap.org/calibration/37a23f03-4331-4675-9ecf-f6be5b16bf9e.H"
   },
+  "zones": [
+    "Occitania",
+    "Aveyron"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

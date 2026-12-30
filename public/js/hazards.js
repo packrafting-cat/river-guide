@@ -1,4 +1,5 @@
-// Avisos de peligro: se ven en la ficha en cuanto se envían, como «sin confirmar», y el equipo los revisa después.
+// Avisos de peligro: con cuenta se ven en la ficha en cuanto se envían, como «sin confirmar»; sin cuenta, cuando el equipo los mira.
+import { enviar } from './humano.js?v=1';
 import { dataNote } from './aviso-datos.js?v=1';
 import { reportButton, reportDialog } from './denuncia.js?v=1';
 import { creditHtml, mountCredit, readCredit } from './credits.js?v=2';
@@ -37,10 +38,10 @@ export function hazardDialog(d, cid, onSent, text = '') {
       <label>Más detalles (opcional)<textarea name="text" rows="3" maxlength="400" placeholder="Si se puede pasar y por qué orilla se portea"></textarea></label>
       ${creditHtml()}
       <input name="web" class="cm-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p class="cm-sub">Se publicará al momento como «sin confirmar» y lo revisaremos después. No pongas datos personales.</p>
+      <p class="cm-sub">Lo miramos antes de publicarlo. Si has entrado con tu cuenta, sale ya como «sin confirmar». No pongas datos personales.</p>
       <p class="cm-msg" role="alert"></p>
       ${dataNote()}
-      <div class="cm-actions"><button type="submit" class="btn primary">Publicar el aviso</button></div>
+      <div class="cm-actions"><button type="submit" class="btn primary">Enviar el aviso</button></div>
     </form>`;
   document.body.appendChild(dlg);
   dlg.addEventListener('close', () => dlg.remove());
@@ -53,10 +54,10 @@ export function hazardDialog(d, cid, onSent, text = '') {
     const bad = !el.kind.value ? [el.kind, 'Elige qué has visto.'] : el.place.value.trim().length < 4 ? [el.place, 'Di dónde está, para que los demás puedan encontrarlo.'] : !el.day.value ? [el.day, 'Pon el día en que lo viste.'] : null;
     if (bad) { msg.textContent = bad[1]; bad[0].focus(); return; }
     btn.disabled = true; msg.textContent = 'Enviando…';
-    const r = await fetch('/api/community/hazard', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sid: d.id, cid, kind: el.kind.value, place: el.place.value, day: el.day.value, text: el.text.value, credit: readCredit(f), web: el.web.value }) }).catch(() => null);
+    const r = await enviar('/api/community/hazard', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sid: d.id, cid, kind: el.kind.value, place: el.place.value, day: el.day.value, text: el.text.value, credit: readCredit(f), web: el.web.value }) }).catch(() => null);
     const j = r ? await r.json().catch(() => ({})) : {};
     if (!r?.ok) { msg.textContent = j.error || 'No se ha podido enviar. Inténtalo más tarde.'; btn.disabled = false; return; }
-    f.innerHTML = '<p class="cm-ok">¡Gracias! El aviso ya se ve en la ficha como «sin confirmar».</p><div class="cm-actions"><button type="button" class="btn" data-close>Cerrar</button></div>';
+    f.innerHTML = (j.pending ? '<p class="cm-ok">¡Gracias! Lo miramos cuanto antes y, si está claro, lo publicamos en la ficha.</p>' : '<p class="cm-ok">¡Gracias! El aviso ya se ve en la ficha como «sin confirmar».</p>') + '<div class="cm-actions"><button type="button" class="btn" data-close>Cerrar</button></div>';
     mountCommunityNotices(f, cid);
     f.querySelector('[data-close]').onclick = () => dlg.close();
     onSent();

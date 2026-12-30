@@ -3,7 +3,7 @@
   "river": "Biela",
   "section": "Bielatal - Königstein",
   "country": "Alemania",
-  "region": null,
+  "region": "Sajonia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1264",
     "rivermapGauge": "https://graph.rivermap.org/calibration/ea16ac70-cfdb-31b7-b397-bbca35f0173a.Q"
   },
+  "zones": [
+    "Sajonia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Ubaye",
   "section": "T3 Ubaye Les Thuiles - La Fresquière",
   "country": "Francia",
-  "region": "Alpes Franceses",
+  "region": "Alpes",
   "area": "Les Thuiles",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance › Ubaye",
@@ -159,6 +159,11 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0e6a7e4b09e9f7f03a5e1",
     "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d52d5ae6-2925-11e9-b3c9-9b763045649b"
   },
+  "zones": [
+    "Alpes",
+    "Provenza-Alpes-Costa Azul",
+    "Alpes-de-Haute-Provence"
+  ],
   "countries": null,
   "track": {
     "km": 4.89,

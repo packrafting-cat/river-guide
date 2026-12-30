@@ -3,7 +3,7 @@
   "river": "Ostravice",
   "section": "Dam - Frýdlant nad Ostravicí",
   "country": "Chequia",
-  "region": null,
+  "region": "Moravia-Silesia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1545",
     "rivermapGauge": "https://graph.rivermap.org/calibration/b00ca7ea-0794-44b4-8caa-c5f093099c22.Q"
   },
+  "zones": [
+    "Moravia-Silesia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Krounka",
   "section": "Kutřín - Doly",
   "country": "Chequia",
-  "region": null,
+  "region": "Pardubice",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1537",
     "rivermapGauge": "https://graph.rivermap.org/calibration/1065356f-c23a-4dd4-9eed-5ad1927afd17.H"
   },
+  "zones": [
+    "Pardubice"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Acher",
   "section": "Obere: Hinterseebach - vor Wehr bei Ottenhöfen",
   "country": "Alemania",
-  "region": null,
+  "region": "Baden-Wurtemberg",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=850",
     "rivermapGauge": "https://graph.rivermap.org/calibration/cbb3854d-2a0d-564b-aa03-6c86992191a8.H"
   },
+  "zones": [
+    "Baden-Wurtemberg"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

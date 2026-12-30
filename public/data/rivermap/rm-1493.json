@@ -3,7 +3,7 @@
   "river": "Irati",
   "section": "Olaldea - Oroz-Betelu",
   "country": "España",
-  "region": null,
+  "region": "Navarra",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -94,6 +94,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1493",
     "rivermapGauge": "https://graph.rivermap.org/calibration/aec48987-86cc-315c-a623-49a607a4aa2e.H"
   },
+  "zones": [
+    "Navarra",
+    "Pirineos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

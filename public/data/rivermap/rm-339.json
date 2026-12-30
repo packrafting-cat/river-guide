@@ -3,7 +3,7 @@
   "river": "Guiers Mort",
   "section": "Pont de St.Bruno - Tunnel Fourvoirie",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=339",
     "rivermapGauge": "https://graph.rivermap.org/calibration/ad5a3df0-97f1-33df-a485-330fe511c326.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Isère",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

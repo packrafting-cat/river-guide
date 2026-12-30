@@ -3,7 +3,7 @@
   "river": "Valser Rhein",
   "section": "Unterer (Lunschania - Uors)",
   "country": "Suiza",
-  "region": null,
+  "region": "Grisones",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -287,6 +287,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=49",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f6eebdac-643d-3edd-b023-176bb3124bae.H"
   },
+  "zones": [
+    "Grisones",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

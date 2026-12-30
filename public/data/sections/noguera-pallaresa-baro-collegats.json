@@ -195,6 +195,11 @@
     "jules-galende",
     "laia-vidal"
   ],
+  "zones": [
+    "Cataluña",
+    "Lleida",
+    "Pirineos"
+  ],
   "countries": [
     "España",
     "Catalunya"

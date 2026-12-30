@@ -3,7 +3,7 @@
   "river": "Gave de Pau",
   "section": "Sassis - Pont de la Reine",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -94,6 +94,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1452",
     "rivermapGauge": "https://graph.rivermap.org/calibration/b1499c65-a6c4-48fd-b306-f24686d6e6bb.H"
   },
+  "zones": [
+    "Occitania",
+    "Hautes-Pyrénées",
+    "Pirineos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

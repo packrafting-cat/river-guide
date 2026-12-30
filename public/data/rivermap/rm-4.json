@@ -3,7 +3,7 @@
   "river": "Sitter",
   "section": "Obere Sitterschlucht (Appenzell - Haslen)",
   "country": "Suiza",
-  "region": null,
+  "region": "Appenzell Rodas Interiores",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4",
     "rivermapGauge": "https://graph.rivermap.org/calibration/848719c2-88fb-5f72-ab9f-74fad65943bd.Q"
   },
+  "zones": [
+    "Appenzell Rodas Interiores",
+    "San Galo",
+    "Alpes",
+    "Appenzell Rodas Exteriores"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -1,4 +1,5 @@
 // /participa/: qué puedes hacer hoy, tus gotas, tu top 5, el top de la comunidad y el próximo artículo.
+import { enviar } from './humano.js?v=1';
 import { CATS, FIRST_AWARDS, MIN_VOTERS, SIZE, catOf, fits, nextCat, riverId, suggestions } from './preferidos-modelo.js?v=2';
 import { cid } from './comunidad.js?v=7';
 import { getSettings } from './settings.js?v=3';
@@ -13,7 +14,7 @@ const plain = (v) => String(v || '').normalize('NFD').replace(/\p{M}/gu, '').toL
 const nf = (n) => n.toLocaleString('es-ES');
 const get = (u) => fetch(u, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 const send = async (u, method, body) => {
-  const r = await fetch(u, { method, headers: { 'content-type': 'application/json' }, body: body && JSON.stringify(body) }).catch(() => null);
+  const r = await enviar(u, { method, headers: { 'content-type': 'application/json' }, body: body && JSON.stringify(body) }).catch(() => null);
   const j = await r?.json().catch(() => ({})) || {};
   if (!r?.ok) throw new Error(j.error || 'No se ha podido guardar. Inténtalo más tarde.');
   return j;
@@ -29,7 +30,7 @@ const loadRm = () => (rm ||= get('/data/rivermap.json').then((d) => { for (const
 const known = (type, id) => (type === 'river' ? rivers : type === 'expedition' ? trips : byId).has(id);
 const label = (type, id) => {
   if (type === 'river') return `<a href="/rios/${esc(id)}/"><b>${esc(rivers.get(id) || id)}</b></a>`;
-  if (type === 'expedition') return `<a href="/expediciones/#${esc(id)}"><b>${esc(trips.get(id)?.name || id)}</b></a>`;
+  if (type === 'expedition') return `<a href="/expediciones/${esc(id)}/"><b>${esc(trips.get(id)?.name || id)}</b></a>`;
   const s = byId.get(id);
   return `<a href="/?t=${encodeURIComponent(id)}"><b>${esc(s?.r || id)}</b>${s ? ` · ${esc(s.s)}` : ''}</a>`;
 };

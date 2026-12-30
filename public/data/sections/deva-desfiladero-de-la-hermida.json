@@ -111,6 +111,10 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Cantabria",
+    "Picos de Europa"
+  ],
   "countries": null,
   "track": {
     "km": 5.51,

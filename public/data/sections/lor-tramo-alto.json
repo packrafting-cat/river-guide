@@ -385,6 +385,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Galicia",
+    "Ourense",
+    "Lugo"
+  ],
   "countries": null,
   "track": {
     "km": 15.94,

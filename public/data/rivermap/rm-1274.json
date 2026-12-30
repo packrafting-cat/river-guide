@@ -3,7 +3,7 @@
   "river": "Kacwinianka",
   "section": "Waterfall",
   "country": "Polonia",
-  "region": null,
+  "region": "Pequeña Polonia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1274",
     "rivermapGauge": "https://graph.rivermap.org/calibration/dba7ef82-be95-5bea-8842-3a52d8e11711.H"
   },
+  "zones": [
+    "Pequeña Polonia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

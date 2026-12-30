@@ -3,7 +3,7 @@
   "river": "Gave de Cauterets",
   "section": "Gorges Moyennes (Calypso - Méyabat)",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5030",
     "rivermapGauge": "https://graph.rivermap.org/calibration/08d59c53-3074-4e95-a8f5-8139fefdd226.H"
   },
+  "zones": [
+    "Occitania",
+    "Hautes-Pyrénées",
+    "Pirineos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

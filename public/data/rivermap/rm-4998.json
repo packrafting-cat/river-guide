@@ -3,7 +3,7 @@
   "river": "Averser Rhein",
   "section": "Steinbruch - Stausee",
   "country": "Suiza",
-  "region": null,
+  "region": "Grisones",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4998",
     "rivermapGauge": "https://graph.rivermap.org/calibration/91901d01-b20a-5c54-80ae-5191370d3a19.Q"
   },
+  "zones": [
+    "Grisones",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

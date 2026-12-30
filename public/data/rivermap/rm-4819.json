@@ -3,7 +3,7 @@
   "river": "Divie",
   "section": "Tramo sin nombre",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4819",
     "rivermapGauge": "https://graph.rivermap.org/calibration/ff2b0719-cd9a-4ef2-9e8f-7920415cce57.H"
   },
+  "zones": [
+    "Escocia",
+    "Moray",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

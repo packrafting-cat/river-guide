@@ -3,7 +3,7 @@
   "river": "Susna",
   "section": "Mikkeljord - Unkerelva",
   "country": "Noruega",
-  "region": null,
+  "region": "Nordland",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1424",
     "rivermapGauge": "https://graph.rivermap.org/calibration/76980b0c-cb13-5596-87a9-3db9f649c448.Q"
   },
+  "zones": [
+    "Nordland"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -20,6 +20,8 @@ import { EMAIL_TABLES, indexes, normalizeEmail, open as openEmail, seal } from '
 import { fichaOf, roster } from './links.js';
 import { MAIL_TABLES, dayText, mailLang, mailReady, sendMail, tryAllowed } from './mail.js';
 import { ensureMembers, memberConfirmed } from './members.js';
+import { noticeNew } from './avisos-equipo.js';
+import { pasar } from './escudo.js';
 import { notifyAdmins } from './push.js';
 
 const HOUR = 36e5, DAY = 24 * HOUR;
@@ -59,9 +61,11 @@ export async function join(db, env, request, { o, people, b, who }) {
   if (await db.prepare("SELECT 1 AS x FROM descents WHERE cid = ? AND companions = ? AND json_extract(data, '$.estuve.post') = ? AND status <> 'rejected'").bind(cid, names, o.id).first()) return done;
   const raw = ipOf(request), ip = raw ? (await hex(`rg-ip:${raw}`)).slice(0, 24) : '', now = new Date();
   if (ip && (await db.prepare('SELECT COUNT(*) AS n FROM descents WHERE ip = ? AND created > ?').bind(ip, new Date(now - HOUR).toISOString()).first()).n >= LIMITS.ipHour) return fail('Muchos envíos seguidos. Prueba dentro de un rato.', 429);
+  const stop = await pasar(request, env, db, 'texto', { cid });
+  if (stop) return { stop };
   await db.prepare("INSERT INTO descents (sid, date, companions, albums, data, status, created, ip, cid) VALUES (?, ?, ?, '[]', ?, 'open', ?, ?, ?)")
     .bind(sids[0], o.d, names, JSON.stringify({ estuve: { post: o.id, sids, how, river: o.rivers.join(', ').slice(0, 80) } }), now.toISOString(), ip, cid).run();
-  await notifyAdmins(db, { title: `Yo también estuve · ${o.rivers.join(', ')}`, body: `${name}, ${dayText(o.d, 'es')}`, url: '/admin/comunidad/' }).catch(() => {});
+  await noticeNew(db, { title: `Yo también estuve · ${o.rivers.join(', ')}`, body: `${name}, ${dayText(o.d, 'es')}`, url: '/admin/revision/' }).catch(() => {});
   return done;
 }
 /**
@@ -95,6 +99,8 @@ export async function keepEmail(db, env, request, { b }) {
   if (!row) return fail('Primero dinos en qué salida estuviste.', 409);
   const raw = ipOf(request);
   if (!await tryAllowed(db, raw ? (await sha(`rg-mail:${raw}`)).slice(0, 24) : '', Math.floor(Date.now() / 1000))) return fail('Demasiados intentos. Prueba dentro de una hora.', 429);
+  const stop = await pasar(request, env, db, 'correo', { cid });
+  if (stop) return { stop };
   // Si ya se le había escrito, se queda como estaba: un solo recordatorio por persona.
   await db.prepare('INSERT INTO rio_altas (cid, name, river, enc, lang, created) VALUES (?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT(cid) DO UPDATE SET name = ?2, river = ?3, enc = ?4, lang = ?5 WHERE sent IS NULL')
     .bind(cid, JSON.parse(row.companions)[0] || '', JSON.parse(row.data).estuve.river || '', await seal(env, to, `alta:${cid}`), mailLang(b.lang), Date.now()).run();

@@ -205,6 +205,11 @@
     "wwGuide": "https://whitewater.guide/regions/75a9c07e-4fc6-11e9-b032-0fb8eb27dd3e/sections/19da518e-56e4-11ea-a3e8-173420ab2dec",
     "trailCode": "https://thetrailcode.com/rios/etive/dalness-falls-a-loch-etive"
   },
+  "zones": [
+    "Escocia",
+    "Argyll y Bute",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

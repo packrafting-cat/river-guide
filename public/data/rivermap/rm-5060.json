@@ -3,7 +3,7 @@
   "river": "Kamp",
   "section": "Untere (Wegscheid - Steinegg)",
   "country": "Austria",
-  "region": null,
+  "region": "Baja Austria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5060",
     "rivermapGauge": "https://graph.rivermap.org/calibration/d7a8379e-2a93-49bd-9ab3-4133636ce8ab.Q"
   },
+  "zones": [
+    "Baja Austria"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

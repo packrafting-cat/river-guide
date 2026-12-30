@@ -3,7 +3,7 @@
   "river": "Bidente di Ridracoli",
   "section": "Ponte Romano - S.Sofia",
   "country": "Italia",
-  "region": null,
+  "region": "Emilia-Romaña",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3004",
     "rivermapGauge": "https://graph.rivermap.org/calibration/9ace9686-14bb-4bbb-82ae-c0276e0a7372.Q"
   },
+  "zones": [
+    "Emilia-Romaña",
+    "Forlì-Cesena",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Kalte Sense",
   "section": "Sangernboden - Zollhaus",
   "country": "Suiza",
-  "region": null,
+  "region": "Berna",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,11 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=285"
   },
+  "zones": [
+    "Berna",
+    "Friburgo",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

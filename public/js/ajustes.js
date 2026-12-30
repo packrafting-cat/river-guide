@@ -1,5 +1,6 @@
 // /ajustes/: preferencias de cada usuario (en este navegador).
 import { getSettings, setSettings, exportData, importData, clearData, DEFAULTS } from './settings.js?v=3';
+import { currentZone, zonesOf } from './zonas.js';
 import { casillasWait } from './silueta.js?v=1';
 import { pushSettings, pushState, setFollow } from './push.js?v=3';
 
@@ -14,7 +15,7 @@ const check = (name, label, on, hint = '') => `<label class="aj-opt"><input type
 /** Países y regiones de la guía. El elegido sale siempre, aunque la lista de tramos no haya llegado: si no, al guardar se perdería. */
 function placeOptions({ place }) {
   const list = (all, cur) => [...new Set([cur, ...all].filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es')).map((x) => `<option${x === cur ? ' selected' : ''}>${esc(x)}</option>`).join('');
-  return { pais: list(index.map((x) => x.c), place.pais), region: list(index.filter((x) => x.c === place.pais || (x.cs || []).includes(place.pais)).map((x) => x.rg), place.region) };
+  return { pais: list(index.map((x) => x.c), place.pais), region: list(index.filter((x) => x.c === place.pais || (x.cs || []).includes(place.pais)).flatMap(zonesOf), currentZone(place.region, place.pais)) };
 }
 
 function render() {
@@ -23,7 +24,7 @@ function render() {
   <form id="aj-form">
     <section class="aj-card"><h2>🗺️ Mapa</h2>
       <h3>Tipo de mapa</h3><div class="aj-row">${radio('base', '', [['topo', 'Topográfico'], ['esri', 'Topográfico claro (Esri)'], ['osm', 'Callejero'], ['sat', 'Satélite']], s.base)}</div>
-      <h3>Capas que se ven al abrir</h3><div class="aj-row">${check('layer-puntos', 'Puntos de inicio', s.layers.includes('puntos'))}${check('layer-trazados', 'Trazados (GPS o cauce)', s.layers.includes('trazados'))}${check('layer-caudales', 'Caudal actual en el cauce', s.layers.includes('caudales'))}${check('layer-vueltas', '↻ Vueltas de las rutas circulares', s.layers.includes('vueltas'))}</div>
+      <h3>Capas que se ven al abrir</h3><div class="aj-row">${check('layer-puntos', 'Puntos de inicio', s.layers.includes('puntos'))}${check('layer-trazados', 'Trazados (GPS o cauce)', s.layers.includes('trazados'))}${check('layer-caudales', 'Caudal actual en el cauce', s.layers.includes('caudales'))}${check('layer-vueltas', '↻ Vueltas de las rutas circulares', s.layers.includes('vueltas'))}${check('slalom', 'Canales de slalom', s.slalom)}</div>
       <h3>Con el mapa alejado</h3><div class="aj-row aj-col">${check('cluster', 'Agrupar tramos cercanos en un número', s.cluster)}</div>
       <h3>Vista al abrir el mapa</h3><div class="aj-row">${radio('view', '', [['default', 'La de siempre (Europa)'], ['last', 'La última que miré'], ['location', 'Mi ubicación'], ['place', 'Un país o región']], s.view)}</div>
       <div class="aj-row aj-place"${s.view === 'place' ? '' : ' hidden'}>
@@ -103,7 +104,7 @@ function read(f) {
     view: fd.get('view') || 'default',
     place: { pais: fd.get('pais') || '', region: fd.get('region') || '' },
     maxGrade: Number(fd.get('maxGrade') || 0),
-    onlyAT: f.onlyAT.checked, showUnverified: f.showUnverified.checked, cluster: f.cluster.checked,
+    onlyAT: f.onlyAT.checked, showUnverified: f.showUnverified.checked, cluster: f.cluster.checked, slalom: f.slalom.checked,
     click: fd.get('click') || 'panel',
     weather: fd.get('weather') || 'openmeteo',
     hide: { meteo: f['hide-meteo'].checked, perfil: f['hide-perfil'].checked, galeria: f['hide-galeria'].checked, comunidad: f['hide-comunidad'].checked, apoyo: f['hide-apoyo'].checked },

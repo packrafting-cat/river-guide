@@ -164,6 +164,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Castilla-La Mancha",
+    "Guadalajara",
+    "Cuenca"
+  ],
   "countries": null,
   "track": {
     "km": 3.36,

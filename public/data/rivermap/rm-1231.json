@@ -3,7 +3,7 @@
   "river": "Caorame",
   "section": "Salgarda - Busche",
   "country": "Italia",
-  "region": null,
+  "region": "Véneto",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1231",
     "rivermapGauge": "https://graph.rivermap.org/calibration/fa8d253a-e842-370b-b820-82434e975d1d.H"
   },
+  "zones": [
+    "Véneto",
+    "Belluno",
+    "Alpes",
+    "Dolomitas"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

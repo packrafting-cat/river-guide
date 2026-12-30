@@ -149,6 +149,11 @@
     "vanessa-boldu"
   ],
   "companionsOthers": 1,
+  "zones": [
+    "Aragón",
+    "Huesca",
+    "Pirineos"
+  ],
   "countries": null,
   "track": {
     "km": 20.56,

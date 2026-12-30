@@ -283,6 +283,12 @@
       "src": "auto"
     }
   ],
+  "zones": [
+    "Triglav",
+    "Goriška",
+    "Alpes",
+    "Alpes Julianos"
+  ],
   "countries": null,
   "track": {
     "km": 4.13,

@@ -3,7 +3,7 @@
   "river": "Kleine Emme",
   "section": "Entlebuch - Chappelbodenbrücke",
   "country": "Suiza",
-  "region": null,
+  "region": "Lucerna",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=131",
     "rivermapGauge": "https://graph.rivermap.org/calibration/6f612243-1c60-5aa0-9c10-40559bf97688.Q"
   },
+  "zones": [
+    "Lucerna"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

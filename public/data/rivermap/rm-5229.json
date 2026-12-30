@@ -3,7 +3,7 @@
   "river": "Muota",
   "section": "Hinteribach - Brunnen",
   "country": "Suiza",
-  "region": null,
+  "region": "Schwyz",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5229",
     "rivermapGauge": "https://graph.rivermap.org/calibration/cdc46504-c1dc-5d66-b1dc-24f77b99c381.Q"
   },
+  "zones": [
+    "Schwyz",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

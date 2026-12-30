@@ -3,7 +3,7 @@
   "river": "Cecina",
   "section": "Ponte di Monteguidi - Ponte Saline Volterra",
   "country": "Italia",
-  "region": null,
+  "region": "Toscana",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3104",
     "rivermapGauge": "https://graph.rivermap.org/calibration/9c01d16d-01f9-4f84-9190-5e9b20dc71af.H"
   },
+  "zones": [
+    "Toscana",
+    "Pisa",
+    "Siena"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

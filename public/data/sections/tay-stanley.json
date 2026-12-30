@@ -302,6 +302,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Escocia",
+    "Perth y Kinross"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

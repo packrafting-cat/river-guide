@@ -3,7 +3,7 @@
   "river": "Arc",
   "section": "Termignon - Bramans",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=332",
     "rivermapGauge": "https://graph.rivermap.org/calibration/7f0b66d5-2766-4168-b2df-ab755846680e.H"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Savoie",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

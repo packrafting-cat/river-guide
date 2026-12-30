@@ -1,3 +1,4 @@
+import { enviar } from './humano.js?v=1';
 import { dataNote } from './aviso-datos.js?v=1';
 import { mountCommunityNotices } from './community-notices.js?v=2';
 // Asistente «Completa tu ficha»: guía en 4 pasos para que un compañero (o alguien del equipo) proponga
@@ -102,7 +103,7 @@ export function profileWizard(person) {
     const button = d.querySelector('[type=submit]'); button.disabled = true; msg.textContent = 'Enviando…';
     const payload = { id: person.id, kind: 'profile', permission: true, profile: { who: st.who, about: st.about, zone: st.zone, boat: st.boat, ...Object.fromEntries(NETS.map(([k]) => [k, st[k]])) }, name: st.name, email: st.email, web: d.querySelector('[name=web_hp]')?.value || '', cid: cid() };
     try {
-      const r = await fetch('/api/community/companion-proposal', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
+      const r = await enviar('/api/community/companion-proposal', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw Error(j.error || 'No se pudo enviar.');
       d.querySelector('.cpw-form').innerHTML = `<p class="cp-proposal-notice">¡Gracias${st.who === 'self' ? `, ${esc(fn)}` : ''}! La revisamos y la publicamos en tu ficha en unos días. Puedes ver el estado en <a href="/mi/#companeros">Mi guía</a>.</p><button type="button" class="btn" data-close>Cerrar</button>`;

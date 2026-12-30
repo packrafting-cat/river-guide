@@ -3,7 +3,7 @@
   "river": "Verdon",
   "section": "T4 Castellane - Pont de Carejuan. Clase II-III (IV)",
   "country": "Francia",
-  "region": "Var Department",
+  "region": "Var",
   "area": "Castellane",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance › Verdon",
@@ -287,6 +287,12 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Var",
+    "Alpes-de-Haute-Provence",
+    "Alpes"
   ],
   "countries": null,
   "track": {

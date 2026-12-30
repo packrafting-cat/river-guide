@@ -3,7 +3,7 @@
   "river": "Roya",
   "section": "Sopra Dogana Francese - Airole",
   "country": "Italia",
-  "region": null,
+  "region": "Liguria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4768",
     "rivermapGauge": "https://graph.rivermap.org/calibration/17dfc209-c2e6-438e-9d26-dfccfaf28821"
   },
+  "zones": [
+    "Liguria",
+    "Imperia",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

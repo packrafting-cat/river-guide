@@ -3,7 +3,7 @@
   "river": "Ruetz",
   "section": "Oberste",
   "country": "Austria",
-  "region": null,
+  "region": "Tirol",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=528",
     "rivermapGauge": "https://graph.rivermap.org/calibration/83dd5e52-e503-5414-88af-ea6227f361d6.H"
   },
+  "zones": [
+    "Tirol",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

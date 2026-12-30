@@ -3,7 +3,7 @@
   "river": "Candigliano",
   "section": "Piobbico - SS257 km 41.7",
   "country": "Italia",
-  "region": null,
+  "region": "Marcas",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3059",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f73a43dc-938a-459a-ba9d-3d7f64fc6c75.H"
   },
+  "zones": [
+    "Marcas",
+    "Pésaro y Urbino",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Hnilec",
   "section": "Dobšinská jaskyňa - Stratenská píla",
   "country": "Eslovaquia",
-  "region": null,
+  "region": "Košice",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5083",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e43221ff-c1eb-3da4-a5dc-90f398fa3c22.H"
   },
+  "zones": [
+    "Košice"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

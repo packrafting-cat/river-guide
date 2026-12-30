@@ -3,7 +3,7 @@
   "river": "Longviry",
   "section": "Pont D63 - Molinge",
   "country": "Francia",
-  "region": null,
+  "region": "Borgoña-Franco Condado",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -101,6 +101,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=299"
   },
+  "zones": [
+    "Borgoña-Franco Condado",
+    "Jura"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

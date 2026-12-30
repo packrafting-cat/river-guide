@@ -1,3 +1,4 @@
+import { enviar } from './humano.js?v=1';
 import { dataNote } from './aviso-datos.js?v=1';
 import { montarSubida } from './fotos.js?v=10';
 import { mountCommunityNotices } from './community-notices.js?v=2';
@@ -40,7 +41,7 @@ export function proposeCompanion(person, initial='avatar') {
     const payload={id:person.id,kind:fields.kind.value,url:fields.kind.value==='remove-photo'?fields.removeUrl.value:fields.url.value,source:fields.source.value,title:fields.title.value,credit:fields.credit.value,permission:fields.permission.checked,text:fields.text.value,name:fields.name.value,email:fields.email.value,web:fields.web.value,cid:cid()};
     if(foto&&sube.hay()){msg.textContent='';await sube.enviar('persona:'+person.id,fields.credit.value.trim());if(sube.hay()){button.disabled=false;return;}msg.textContent='Enviando…';}
     if(foto&&subidas.length)payload.fotos=subidas;
-    try{const r=await fetch('/api/community/companion-proposal',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)}),j=await r.json();if(!r.ok||!j.ok)throw Error(j.error||'No se pudo enviar.');
+    try{const r=await enviar('/api/community/companion-proposal',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)}),j=await r.json();if(!r.ok||!j.ok)throw Error(j.error||'No se pudo enviar.');
       f.innerHTML=(j.pending===false?'<p class="cp-proposal-notice">¡Gracias! Ya está publicado.</p>':'<p class="cp-proposal-notice">¡Gracias! Tu propuesta está pendiente de revisión. Puedes consultar su estado en <a href="/mi/#companeros">Mi guía</a>.</p>')+'<button type="button" class="btn" data-close>Cerrar</button>';mountCommunityNotices(f, payload.cid);f.querySelector('[data-close]').onclick=()=>d.close();
     }catch(err){msg.textContent=err.message;button.disabled=false}
   });
@@ -67,7 +68,7 @@ export function publishLists(person) {
     button.disabled = true; msg.textContent = 'Enviando…';
     const payload = { id: person.id, kind: 'lists', permission: x.permission.checked, lists: { fav: x.fav.checked ? fav : [], go: x.go.checked ? go : [] }, web: x.web.value, cid: cid() };
     try {
-      const r = await fetch('/api/community/companion-proposal', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
+      const r = await enviar('/api/community/companion-proposal', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw Error(j.error || 'No se pudo enviar.');
       f.innerHTML = (j.pending === false ? '<p class="cp-proposal-notice">¡Gracias! Ya está publicado.</p>' : '<p class="cp-proposal-notice">¡Gracias! Tus listas saldrán en tu ficha cuando las revisemos.</p>') + '<button type="button" class="btn" data-close>Cerrar</button>';

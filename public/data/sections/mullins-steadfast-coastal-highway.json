@@ -3,7 +3,7 @@
   "river": "Mullins",
   "section": "Steadfast – Coastal Highway",
   "country": "Belice",
-  "region": null,
+  "region": "Stann Creek",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -57,6 +57,9 @@
   "links": {
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/belize/mullins.html"
   },
+  "zones": [
+    "Stann Creek"
+  ],
   "countries": null,
   "track": {
     "km": 23.34,

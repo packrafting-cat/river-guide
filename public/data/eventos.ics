@@ -9,26 +9,6 @@ X-WR-CALDESC:Encuentros\, festivales\, cursos y expediciones de packraft y
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:exp-galicia-packraft-tour-2026-diciembre@packrafting.cat
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261231
-SUMMARY:IV Galicia Packrafting.cat Tour (diciembre 2026)
-DESCRIPTION:Cuatro días de ríos gallegos para nivel iniciación e interme
- dio\, en las vacaciones de Navidad\, con Packrafting.cat y Govin Kayak Gal
- icia (guía: Fredy). Los ríos se eligen según el caudal y el grupo. 300 
- € los cuatro días (precio para socios)\, con descensos guiados\, formac
- ión en el río\, logística y recogida en aeropuerto o estación. Inscrip
- ción en el grupo de WhatsApp de la edición (enlace en el artículo).\nOr
- ganiza: Packrafting.cat\nhttps://blog.packrafting.cat/packrafting-cat-gali
- cia-tours-2026-2027\nCalendario de The River Guide by Packrafting.cat: htt
- ps://kayak-whitewater-river-guide.packrafting.cat/calendario/
-LOCATION:España
-URL:https://blog.packrafting.cat/packrafting-cat-galicia-tours-2026-2027
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:EV007@packrafting.cat
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261228
@@ -636,13 +616,13 @@ UID:EV037@packrafting.cat
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270514
 DTEND;VALUE=DATE:20270517
-SUMMARY:Ara River Race (fecha estimada)
-DESCRIPTION:Fecha sin confirmar: compruébala con el organizador.\nhttps://
- www.rioararace.com/\nCalendario de The River Guide by Packrafting.cat: htt
- ps://kayak-whitewater-river-guide.packrafting.cat/calendario/
+SUMMARY:Río Ara Extreme Race
+DESCRIPTION:Organiza: Río Ara Extreme Race\nhttps://www.instagram.com/p/Dh
+ iYq-xqSog/\nCalendario de The River Guide by Packrafting.cat: https://kaya
+ k-whitewater-river-guide.packrafting.cat/calendario/
 LOCATION:España
-URL:https://www.rioararace.com/
-STATUS:TENTATIVE
+URL:https://www.instagram.com/p/DhiYq-xqSog/
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

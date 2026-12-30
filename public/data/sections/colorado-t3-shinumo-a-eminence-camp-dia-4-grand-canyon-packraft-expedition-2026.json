@@ -3,7 +3,7 @@
   "river": "Colorado",
   "section": "T3. Shinumo a Eminence Camp. Dia 4. Grand canyon Packraft Expedition 2026.",
   "country": "Estados Unidos",
-  "region": "Coconino County, Arizona",
+  "region": "Arizona",
   "area": "Marble Canyon",
   "basin": "Colorado",
   "basinChain": null,
@@ -71,7 +71,7 @@
   "highlights": "Fence Fault Rapid (5), RedWall Cavern. Tierras Navajo",
   "description": null,
   "year": 2026,
-  "date": "2026-01-16",
+  "date": "2026-01-17",
   "wikilocId": "242346377",
   "gpxId": "1LTbWWw9bYvX6851WUvG5eVXgZRH4GDKo",
   "flatwater": false,
@@ -670,6 +670,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Arizona",
+    "Gran Cañón"
   ],
   "countries": null,
   "track": {

@@ -377,6 +377,11 @@
     "ivan-casanovas"
   ],
   "repeats": 4,
+  "zones": [
+    "Cataluña",
+    "Lleida",
+    "Pirineos"
+  ],
   "countries": [
     "España",
     "Catalunya"

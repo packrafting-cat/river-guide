@@ -348,6 +348,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Escocia",
+    "Perth y Kinross",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"

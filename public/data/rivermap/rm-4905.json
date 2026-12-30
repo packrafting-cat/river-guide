@@ -3,7 +3,7 @@
   "river": "Argen",
   "section": "Laimnauer Strecke",
   "country": "Alemania",
-  "region": null,
+  "region": "Baden-Wurtemberg",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4905",
     "rivermapGauge": "https://graph.rivermap.org/calibration/87594592-1bc2-547b-9099-f7b636edb2e3.H"
   },
+  "zones": [
+    "Baden-Wurtemberg"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

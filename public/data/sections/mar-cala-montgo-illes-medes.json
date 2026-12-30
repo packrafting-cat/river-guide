@@ -177,6 +177,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Cataluña",
+    "Girona"
+  ],
   "countries": [
     "España",
     "Catalunya"

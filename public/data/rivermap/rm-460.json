@@ -3,7 +3,7 @@
   "river": "Adda",
   "section": "Le Prese - Grosotto",
   "country": "Italia",
-  "region": null,
+  "region": "Lombardía",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=460",
     "rivermapGauge": "https://graph.rivermap.org/calibration/fb774f02-432b-43b3-a50d-8082971e00ff"
   },
+  "zones": [
+    "Lombardía",
+    "Sondrio",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

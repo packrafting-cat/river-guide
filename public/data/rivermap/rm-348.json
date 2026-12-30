@@ -3,7 +3,7 @@
   "river": "Romanche",
   "section": "Gavet - Séchilienne",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -82,6 +82,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=348",
     "rivermapGauge": "https://graph.rivermap.org/calibration/ae1494e2-6674-356c-a622-e879de430f5f"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Isère",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

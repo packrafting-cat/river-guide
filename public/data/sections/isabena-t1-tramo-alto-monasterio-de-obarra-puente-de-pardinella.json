@@ -156,6 +156,11 @@
   "companions": [
     "dirk-howing"
   ],
+  "zones": [
+    "Aragón",
+    "Huesca",
+    "Pirineos"
+  ],
   "countries": null,
   "track": {
     "km": 5.54,

@@ -3,7 +3,7 @@
   "river": "Isarco/Eisack",
   "section": "Colle Isarco/Gossensass - Campo Trens/Freienfeld",
   "country": "Italia",
-  "region": null,
+  "region": "Trentino-Alto Adigio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -78,6 +78,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=687",
     "rivermapGauge": "https://graph.rivermap.org/calibration/65c95db9-d81c-4453-9233-8a9e9542f7e7"
   },
+  "zones": [
+    "Trentino-Alto Adigio",
+    "Bolzano",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

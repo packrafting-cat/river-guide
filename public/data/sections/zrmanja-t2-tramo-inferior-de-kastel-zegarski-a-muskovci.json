@@ -276,6 +276,9 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Zadar"
+  ],
   "countries": null,
   "track": {
     "km": 9.02,

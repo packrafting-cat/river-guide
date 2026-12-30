@@ -74,6 +74,9 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Región de Murcia"
+  ],
   "countries": null,
   "track": {
     "km": 4.26,

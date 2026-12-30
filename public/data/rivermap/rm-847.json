@@ -3,7 +3,7 @@
   "river": "Rozeille",
   "section": "Moulin de Bussière - Pont D982",
   "country": "Francia",
-  "region": null,
+  "region": "Nueva Aquitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -154,6 +154,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=847",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f8257778-7eee-416f-a7bb-0ddcb3c8e66f.Q"
   },
+  "zones": [
+    "Nueva Aquitania",
+    "Creuse"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

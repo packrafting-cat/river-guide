@@ -3,7 +3,7 @@
   "river": "Golo",
   "section": "Très haut (Maison forestière de Poppaghia - Passerelle)",
   "country": "Francia",
-  "region": null,
+  "region": "Córcega",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -82,6 +82,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=584",
     "rivermapGauge": "https://graph.rivermap.org/calibration/93160723-e642-3a56-b5f2-542699a16831"
   },
+  "zones": [
+    "Córcega",
+    "Haute-Corse"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

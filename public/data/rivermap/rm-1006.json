@@ -3,7 +3,7 @@
   "river": "Agout",
   "section": "Barrage de Pontviel - Brassac",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -82,6 +82,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1006",
     "rivermapGauge": "https://graph.rivermap.org/calibration/912744cf-8e23-41ce-9d6f-5efc648082ba"
   },
+  "zones": [
+    "Occitania",
+    "Tarn"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

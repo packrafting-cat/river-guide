@@ -27,6 +27,7 @@
 import { grade, gradesOf } from './grades.mjs';
 import { buildDashboardQuality, buildImportedDashboardQuality } from './dashboard-quality.mjs';
 import { mergeCommunity } from './community-descents.mjs';
+import { expeditionData } from './expeditions.mjs';
 import { createSign, createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
@@ -36,18 +37,20 @@ import { updateTracks, storedGpx, driveGpx } from './river-tracks.mjs';
 import { autoRows, autoEnds, placeEnds, neededGpx } from './auto-coords.mjs';
 import { buildAudit, refreshTrackAudit } from './audit.mjs';
 import { isSlalom } from './slalom.mjs';
+import { isCourse } from './canales-slalom.mjs';
 import { resolveMapLinks } from './maplinks.mjs';
 import { gaugeStation, gaugeStations, flowStationList, flowAlertList, applyGaugeReferences, applyRiverMapGauge, applyRiverMapStation, applyOwnRiverMap, riverMapGaugeMap } from './gauges.mjs';
 import { suggestGauges } from './gauge-suggest.mjs';
 import { suggestAcaGauges } from './gauge-suggest-aca.mjs';
 import { suggestArsoGauges } from './gauge-suggest-arso.mjs';
 import { countriesAt, countriesOf } from './countries.mjs';
+import { applyZones, indexZones } from './zonas.mjs';
 import { countRivers, countryList } from '../public/js/places.js';
 import { gpsSplit as gpsSplitOf, sectionDuration, trackProfile, tracksLayerEntry } from './track-split.mjs';
 import { writeGradientStats } from './gradients.mjs';
 import { buildSitePages, pendingAnnouncements } from './site-pages.mjs';
 import { syncEvents } from './sync-events.mjs';
-import { pagePath, descentKey, riverSlug, NO_AUTHOR } from './section-pages.mjs';
+import { pagePath, descentKey, riverSlug, zoneLines, NO_AUTHOR } from './section-pages.mjs';
 import { buildRiverOrder } from './river-order.mjs';
 import { estimateDuration, cleanTransport, cleanExtra } from '../public/js/tramo-info.js';
 import { basinName } from '../public/js/basins.js';
@@ -56,7 +59,7 @@ import { parseCompanions, needsReview, companionIndex, applyPanel, nameKey, norm
 import { applyPoints, project, distKm } from './points.mjs';
 import { fixEndNames } from './alt-points.mjs';
 import { CHARACTER, CHARACTER_KEYS, addTags, cleanTags, tagIds } from '../public/js/caracter.js';
-import { descentInfo, dropCopiedNotes, shownAlbums } from './descent-info.mjs';
+import { descentInfo, dropCopiedNotes } from './descent-info.mjs';
 import { findIssues } from './sheet-issues.mjs';
 import { citedBook, flowRanges, fromSheet } from './flow-ranges.mjs';
 import { extractRange, matchRangeGauge, useRiverMapGauge } from './range-gauge.mjs';
@@ -334,8 +337,9 @@ function buildSection(get, id, sourceRow) {
   const sheetImg = url(get('feature_image')) || url(get('featureImageUrl')) || '';
   const sheetIsPlaceholder = isPlaceholderImg(sheetImg);
   const start = point(get('Latitud_inicio'), get('Longitud_inicio'));
-  if (!start) return null;
-  let end = point(get('LatitudFin'), get('LongitudFin'));
+  // Sin embarque no hay sitio en el mapa, pero con Map = 1 tiene ficha y sale en el buscador, los índices, su río y su región (Sergi, 30/12/2026).
+  if (!start && !(clean(get('Map')) === '1' && (clean(get('Río')) || clean(get('River'))) && (clean(get('Tramo')) || clean(get('Section'))))) return null;
+  let end = start && point(get('LatitudFin'), get('LongitudFin'));
   // La hoja tiene filas donde LatitudFin repite la longitud: se descartan finales imposibles.
   if (end && (end[0] === end[1] || haversineKm(start, end) > 80 || haversineKm(start, end) < 0.05)) end = null;
 
@@ -529,8 +533,8 @@ function buildSection(get, id, sourceRow) {
       eauxVivesSection: url(get('__ev2')) || (/\/parcours:\d+/.test(get('eauxVivesUrl') || '') ? url(get('eauxVivesUrl')) : null),
       ...riverGuruLinks(url(get('riverGuruUrl')), url(get('__ksPdf'))),
       video: url(get('videoUrl')),
-      photos: hasPost ? url(get('photosUrl')) : null,
-      photos2: hasPost ? url(get('photos2Url')) : null,
+      photos: url(get('photosUrl')), // con artículo o sin él (Sergi, 30/12/2026)
+      photos2: url(get('photos2Url')),
       topoDirk: url(get('Topo Dirk URL')),
       wwGuide: url(get('wwGuideUrl')),
       riverApp: url(get('riverAppUrl')),
@@ -574,11 +578,11 @@ const indexBasin = (b) => { const n = basinName(b); return n && !/^(mar|lago)\b/
 
 /** Versión compacta para index.json (lo mínimo para pintar, filtrar y buscar). */
 const toIndex = (s) => ({
-  id: s.id, r: s.river, s: s.section, c: s.country, rg: s.region, a: s.area, ...(s.countries ? { cs: s.countries } : {}), ...(indexBasin(s.basin) ? { cu: indexBasin(s.basin) } : {}),
-  p: s.start, e: s.end, k: s.km, g: s.grade, g0: s.gmin, g1: s.gmax,
+  id: s.id, r: s.river, s: s.section, c: s.country, rg: s.region, ...indexZones(s), a: s.area, ...(s.countries ? { cs: s.countries } : {}), ...(indexBasin(s.basin) ? { cu: indexBasin(s.basin) } : {}),
+  ...(s.start ? { p: s.start, e: s.end } : {}), k: s.km, g: s.grade, g0: s.gmin, g1: s.gmax,
   t: s.kind, cr: s.craft, ...(s.flatwater ? { at: 1 } : {}), ...(s.highlights ? { hz: 1 } : {}), v: s.rating, b: s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0, ok: s.verified ? 1 : 0,
   pi: s.putIn, to: s.takeOut, ...(s.track ? { tr: 1 } : {}), ...(s.companions?.length ? { cp: s.companions } : {}),
-  ...(s.done === false ? { nr: 1 } : {}), ...(s.variants?.length ? { va: s.variants.length } : {}), ...(tagIds(s).length ? { tg: tagIds(s) } : {}),
+  ...(s.done === false ? { nr: 1 } : {}), ...(s.variants?.length ? { va: s.variants.length } : {}), ...(tagIds(s).length ? { tg: tagIds(s) } : {}), ...(isCourse(s) ? { sl: 1 } : {}),
 });
 
 // ----------------------------------------------------------------- escritura
@@ -667,6 +671,7 @@ async function main() {
   for (const [id, v] of tracks) if (v && isLoop(id)) tracks.set(id, { ...v, loop: true });
   const knownCountries = new Set(sections.map((s) => s.country).filter(Boolean));
   for (const s of sections) {
+    applyZones(s); // comunidad, provincia y zonas, por su posición
     const cs = countriesOf(s, knownCountries);
     s.countries = cs.length > 1 ? cs : null;
   }
@@ -743,9 +748,9 @@ async function main() {
   if (DOUBTFUL.length) console.log(`Rangos de caudal sin unidad clara, que no se usan (${DOUBTFUL.length}):\n - ${DOUBTFUL.join('\n - ')}`);
   // Sin leer la hoja no hay valores originales ni sitios de Google Maps (J/K): se conserva la auditoría anterior.
   if (Object.keys(rawCoords).length || !existsSync(path.join(OUT, 'auditoria.json'))) {
-    const audit = await buildAudit(sections, { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json'), raw: rawCoords, gradStats, cols: Object.keys(SHEET_COLS).length ? SHEET_COLS : null, gaugeSuggest, extra: { riverGuruGeneric }, fixed: AUTO.fixed });
+    const audit = await buildAudit(sections.filter((s) => s.start), { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json'), raw: rawCoords, gradStats, cols: Object.keys(SHEET_COLS).length ? SHEET_COLS : null, gaugeSuggest, extra: { riverGuruGeneric }, fixed: AUTO.fixed });
     console.log(`Auditoría: ${audit.track} con trazado (${audit.gps} GPS), ${audit.missing} sin trazado, ${audit.issues} con coordenadas que no cuadran.`);
-  } else console.log(`Auditoría: hoja sin leer, se conserva la anterior${await refreshTrackAudit(sections, { dataDir: OUT }) ? ' con los trazados de ahora' : ''}.`);
+  } else console.log(`Auditoría: hoja sin leer, se conserva la anterior${await refreshTrackAudit(sections.filter((s) => s.start), { dataDir: OUT }) ? ' con los trazados de ahora' : ''}.`);
   if (rows) { await writeCalendar(); await writePhotoPicks(); await writeExpeditions(sections); await writeSources(sections, rows); await writeCompanions(sections); await writeSheetIssues(rows, sections); }
 
   const pages = await buildSitePages(sections, { publicDir: path.join(ROOT, 'public'), cacheDir: CACHE, site: SITE, baseline: '2026-12-16T00:00:00.000Z', imported });
@@ -812,7 +817,7 @@ async function writeExpeditions(sections) {
   if (rows.length < 2) return;
   const H = rows[0].map((h) => clean(h).toLowerCase());
   const col = (name) => H.findIndex((h) => h.startsWith(name));
-  const C = { id: col('id'), n: col('nombre'), st: col('estado'), a: col('inicio'), b: col('fin'), c: col('país'), rg: col('regi'), r: col('río'), ids: col('tramos'), u: col('artículo'), d: col('descrip'), im: col('imagen'), p: col('publicar') };
+  const C = { id: col('id'), n: col('nombre'), st: col('estado'), a: col('inicio'), b: col('fin'), c: col('país'), rg: col('regi'), r: col('río'), ids: col('tramos'), u: col('artículo'), d: col('descrip'), im: col('imagen'), p: col('publicar'), w: col('organiza') };
   const byId = new Map(sections.map((s) => [s.id, s]));
   const list = [];
   for (const row of rows.slice(1)) {
@@ -821,19 +826,20 @@ async function writeExpeditions(sections) {
     if (!name || g('p').toLowerCase() === 'n') continue;
     const id = slugify(g('id') || name);
     const start = isoDate(g('a')), end = isoDate(g('b'));
-    const ids = g('ids').split(/[,\s]+/).filter((x) => byId.has(x));
-    const set = new Set(ids);
-    const desc = calendar.entries.filter((e) => e.id && !e.v && !e.cm && set.has(e.id) && (!start || e.d >= start) && (!end || e.d <= end));
+    const { ids, descents: desc, log } = expeditionData({ ids: g('ids').split(/[,\s]+/).filter(Boolean), entries: calendar.entries, start, end, has: (x) => byId.has(x), fix: repeatOf, owner: sheetOwner()?.id });
     const days = new Set(desc.map((e) => e.d)).size;
     const km = Math.round(desc.reduce((t, e) => t + (e.kp || 0), 0));
     const secs = ids.map((x) => byId.get(x)).filter((s) => s.verified);
-    const img = url(g('im')) || secs.map((s) => s.image).find((im) => im && !isPlaceholderImg(im)) || null;
+    // Fotos escogidas en la página de la expedición (clave «exp-<id>»): la primera es la portada.
+    const pk = PICKS[`exp-${id}`];
+    const img = pk?.feature || url(g('im')) || secs.map((s) => s.image).find((im) => im && !isPlaceholderImg(im)) || null;
     const blogs = [...new Set(secs.filter((s) => s.blogState === 'published').map((s) => s.links?.blog))].length;
     list.push({
       id, name, status: (g('st') || 'hecha').toLowerCase(), start, end,
       countries: g('c').split(/,\s*/).filter(Boolean), regions: g('rg'), rivers: g('r').split(/,\s*/).filter(Boolean),
-      days, descents: desc.length, km, companions: [...new Set(desc.flatMap((e) => e.p || []))], blog: url(g('u')), description: g('d'), image: img, posts: blogs,
+      days, descents: desc.length, km, companions: [...new Set(desc.flatMap((e) => e.p || []))], blog: url(g('u')), description: g('d'), image: img, ...(pk?.gallery?.length ? { photos: pk.gallery } : {}), posts: blogs, ...(g('w') ? { with: g('w').split(/[,;]\s*/).map(slugify).filter(Boolean) } : {}),
       sections: secs.map((s) => ({ id: s.id, r: s.river, s: s.section, page: s.page, g: s.grade, k: s.km, im: s.image && !isPlaceholderImg(s.image) ? s.image : null, b: s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0 })),
+      ...(log.length ? { log: log.map(({ r: river, s: name, ...x }) => (secs.some((s) => s.id === x.id) ? x : { ...x, r: river, s: name })) } : {}),
     });
   }
   const order = { futura: 0, hecha: 1, explorada: 2, deseo: 3 };
@@ -891,7 +897,7 @@ function companionRow(get, s, row) {
     text, list, ids: found.map((c) => c.id), pub, unknown, review: !list && needsReview(text),
     albums: [url(get('photosUrl')), url(get('photos2Url'))].filter(Boolean),
     // Igual que el calendario: «#» = descensos de la fila y «Km1» = km remados; sin ninguno, visita (no suma).
-    ...(() => { const n = Math.max(0, Math.round(num(get('#')) || 0)), kp = Math.max(0, num(get('Km1')) || 0); return n || kp ? { n: n || 1, kp } : { v: 1, ...(YES.test(clean(get('Remado por compañeros')) || '') ? { cp: 1 } : {}) }; })(),
+    ...(() => { const n = Math.max(0, Math.round(num(get('#')) || 0)), kp = Math.max(0, num(get('Km1')) || 0); return n || kp ? { n: n || 1, kp } : { v: 1, ...(YES.test(clean(get('Remado por compañeros')) || '') ? { cp: 1, ...(num(get('km')) > 0 ? { kp: num(get('km')) } : {}) } : {}) }; })(), // cp: los km de esa fila, que pueden ser menos que los del tramo
   });
   if (s && !blank) {
     s.companions = pub;
@@ -1370,10 +1376,11 @@ async function riverMapSections(rows) {
       const x = riverMapSection(r, tracks);
       if (!x || ours.has(x.uuid) || seen.has(x.uuid)) continue;
       const s = buildSection(asRutas(r), x.id, i + 2);
-      if (!s) continue;
+      if (!s?.start) continue;
       seen.add(x.uuid);
+      applyZones(s);
       const mine = x.l ? null : own[x.id], line = x.l || mine?.coords;
-      Object.assign(s, { source: { sheet: 'RiverMap', row: i + 2 }, author: undefined, countries: countriesAt(s.country, s.start), split: null, profile: null, points: [], rating: null, ratingWW: null, ratingScenery: null, done: false,
+      Object.assign(s, { source: { sheet: 'RiverMap', row: i + 2 }, author: undefined, countries: countriesAt(s.country, s.start) || touching(s), split: null, profile: null, points: [], rating: null, ratingWW: null, ratingScenery: null, done: false,
         track: line?.length > 1 ? { km: x.k ?? mine?.km ?? null, matched: true } : null,
         page: `/rios/${slugify(s.river) || 'rio'}/${[slugify(r.Tramo).slice(0, 60).replace(/-+$/, ''), `rm${x.rm}`].filter(Boolean).join('-')}/`,
         rivermap: { id: x.rm, type: x.ty, spots: x.sp || null, ban: !!x.ban, indirect: !!x.ind, date: clean(r['Fecha del extracto']) || null } });
@@ -1383,7 +1390,7 @@ async function riverMapSections(rows) {
       applyRiverMapStation(s);
       s.durationEst = estimateDuration(s, null, null);
       sections.push(s);
-      layer.push({ id: x.id, rm: x.rm, uuid: x.uuid, f: 1, r: s.river, s: s.section, c: s.country, ...(s.countries ? { cs: s.countries } : {}), t: 'river', g: s.grade, g0: s.gmin, g1: s.gmax, p: s.start, e: s.end, k: s.km, nr: 1, ...(x.ban ? { ban: 1 } : {}), ...(s.track ? { tr: 1 } : {}) });
+      layer.push({ id: x.id, rm: x.rm, uuid: x.uuid, f: 1, r: s.river, s: s.section, c: s.country, ...(s.countries ? { cs: s.countries } : {}), ...indexZones(s, { rg: false }), t: 'river', g: s.grade, g0: s.gmin, g1: s.gmax, p: s.start, e: s.end, k: s.km, nr: 1, ...(x.ban ? { ban: 1 } : {}), ...(s.track ? { tr: 1 } : {}) });
       await writeIfChanged(path.join(dir, `${x.id}.json`), s);
       const tf = path.join(tdir, `${x.id}.json`);
       if (s.track) await writeText(tf, JSON.stringify({ id: x.id, km: s.track.km, matched: true, source: 'OpenStreetMap', coords: line }) + '\n');
@@ -1546,6 +1553,7 @@ function sectionsFromRows(rows) {
 // conserva el id más limpio del grupo. Fechas y compañeros de todas las filas cuentan en ella.
 /** Alias de id: id antiguo (fila repetida) → id de la ficha que queda. Para las redirecciones. */
 const REPEATS = new Map();
+const repeatOf = (id) => { for (let i = 0; i < 6 && REPEATS.has(id) && REPEATS.get(id).to !== id; i++) id = REPEATS.get(id).to; return id; };
 const repeatKey = (txt) => { const [r, ...t] = String(txt).split('|'); return descentKey(r, t.join('|')); };
 function loadRepeatAliases() {
   try {
@@ -1570,13 +1578,14 @@ function mergeRepeats(sections) {
   const groupOf = (k) => { for (let i = 0; i < 6 && alias.has(k); i++) k = alias.get(k); return k; };
   const groups = new Map();
   for (const s of sections) { const k = groupOf(own(s)); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(s); }
-  const rank = (a, b) => b.verified - a.verified || (b.blogState === 'published') - (a.blogState === 'published') || a.source.row - b.source.row;
+  const rank = (a, b) => !!b.start - !!a.start || b.verified - a.verified || (b.blogState === 'published') - (a.blogState === 'published') || a.source.row - b.source.row;
   const out = [], groupId = new Map(), dropped = new Set();
   for (const [k, list] of groups) {
     if (list.length === 1) { out.push(list[0]); groupId.set(k, list[0].id); continue; }
     // Si el grupo tiene un tramo de destino (el nombre al que apuntan los alias), la ficha sale de ese tramo.
-    const target = list.filter((s) => own(s) === k);
-    const best = [...(target.length ? target : list)].sort(rank)[0];
+    const placed = list.some((s) => s.start) ? list.filter((s) => s.start) : list; // una fila sin embarque nunca le quita la ficha a otra que sí lo tiene
+    const target = placed.filter((s) => own(s) === k);
+    const best = [...(target.length ? target : placed)].sort(rank)[0];
     const sameName = list.filter((s) => own(s) === own(best)).sort((a, b) => a.source.row - b.source.row);
     const id = sameName[0].id;
     const oldId = best.id;
@@ -1621,16 +1630,13 @@ function mergeRepeats(sections) {
     // Descenso sin foto: la del tramo, para que salga en Remanso y en el calendario.
     const pic = cardOf.get(e.id)?.image;
     if (!e.im && !e.v && pic && !isPlaceholderImg(pic)) e.im = /^https:\/\/lh3\.googleusercontent\.com\//.test(pic) ? pic.replace(/=[^/=]*$/, '') : pic;
-    // Descenso sin artículo propio: sus álbumes salen si la ficha ya los enseña.
-    const f = e.f ? [] : shownAlbums(DESCENT.get(e)?.albums, cardOf.get(e.id)?.links);
-    if (f.length) e.f = f;
   }
   // Una descripción repetida en varios descensos es del tramo, no de ese día.
   const said = new Map(), sayKey = (e) => `${e.id}|${e.x.x}`;
   for (const e of calendar.entries) if (e.x?.x) said.set(sayKey(e), (said.get(sayKey(e)) || 0) + 1);
   for (const e of calendar.entries) if (e.x?.x && said.get(sayKey(e)) > 1) { delete e.x.x; if (!Object.keys(e.x).length) delete e.x; }
   dropCopiedNotes(calendar.entries);
-  for (const c of ROWCOMP.values()) c.id = fix(c.id);
+  for (const c of ROWCOMP.values()) c.id = fix(c.id) || groupId.get(groupOf(descentKey(c.r, c.s || ''))) || null; // igual que el calendario: sin coordenadas, cuenta en la ficha de su tramo
   for (const p of photoPicks) p.id = fix(p.id);
   if (REPEATS.size) console.log(`Descensos repetidos: ${REPEATS.size} filas unidas en ${new Set([...REPEATS.values()].map((v) => v.to)).size} fichas.`);
   return out.sort((a, b) => a.source.row - b.source.row);
@@ -1699,6 +1705,8 @@ async function extractVariants(sections, tracks) {
   console.log(`Variantes: ${vars.length} en ${byP.size} tramos (${[...byP.keys()].join(', ')}).`);
 }
 
+/** Un tramo importado que solo toca Catalunya también cuenta en ella. */
+const touching = (s) => { const cs = countriesOf(s); return cs.length > 1 ? cs : null; };
 /** Redirecciones (Cloudflare Pages) de las fichas que se han unido a otra: /t/<id>/ y /rios/<río>/<tramo>/. */
 async function writeRepeatRedirects(sections) {
   const byId = new Map(sections.map((s) => [s.id, s]));
@@ -1724,7 +1732,7 @@ async function writeRepeatRedirects(sections) {
   // Agotado el límite diario de Cloudflare, functions/<idioma>/ no contesta y Pages busca el archivo: sin esto enseñaba el mapa
   // en cualquier página traducida; así sale la misma página en castellano. Con functions/ en marcha estas líneas no se usan.
   const langs = '# Páginas en otros idiomas cuando functions/ no contesta.\n' + ['ca', 'en', 'fr', 'it', 'pl'].map((l) => `/${l}/* /:splat 200\n`).join('');
-  const txt = head + lines.join('\n') + '\n' + langs;
+  const txt = head + lines.join('\n') + '\n' + zoneLines(sections) + langs;
   const prev = existsSync(file) ? await readFile(file, 'utf8') : '';
   if (prev !== txt) await writeFile(file, txt);
 }
@@ -1751,14 +1759,15 @@ function calendarRow(get, s, row) {
   const blog = url(get('blogURL'));
   const blogOk = blog && /^https:\/\/blog\.packrafting\.cat\//.test(blog);
   const pub = clean(get('Publish')).toLowerCase() === 's';
+  const place = applyZones({ country: clean(get('País')) || null, region: clean(get('Región 1')) || null, area: clean(get('Región 2')) || null, start: s?.start, end: s?.end });
   const entry = {
     d: date,
     r: river,
     s: clean(get('Tramo')) || clean(get('Section')) || null,
     c: clean(get('País')) || null,
-    rg: clean(get('Región 1')) || null,
+    rg: place.region,
     ...(() => {
-      const cs = countriesOf({ country: clean(get('País')), region: clean(get('Región 1')), area: clean(get('Región 2')) });
+      const cs = countriesOf(place);
       return cs.length > 1 ? { cs } : {};
     })(),
     k: s ? s.km : num(get('km')),
@@ -1780,9 +1789,9 @@ function calendarRow(get, s, row) {
     ...(s ? { id: s.id, ok: s.verified ? 1 : 0 } : {}),
     ...(blogOk ? { u: blog, b: pub ? 1 : 2 } : { b: 0 }),
     ...(ROWCOMP.get(row)?.pub.length ? { p: ROWCOMP.get(row).pub } : {}),
-    // Compañeros sin nombre público (solo el número) y álbumes de fotos (solo si la fila tiene artículo, como en la ficha).
+    // Compañeros sin nombre público (solo el número) y álbumes de fotos, tenga o no artículo la fila.
     ...(() => { const c = ROWCOMP.get(row); const n = c ? c.ids.length - c.pub.length + c.unknown.length : 0; return n > 0 ? { po: n } : {}; })(),
-    ...(() => { const f = s?.blogState || blogOk ? [...new Set([url(get('photosUrl')), url(get('photos2Url'))].filter(Boolean))] : []; return f.length ? { f } : {}; })(),
+    ...(() => { const f = [...new Set([url(get('photosUrl')), url(get('photos2Url'))].filter(Boolean))]; return f.length ? { f } : {}; })(),
   };
   calendar.entries.push(entry);
   // Datos de esta fila, para ver en qué se diferencia de la ficha en la que cuenta (123).
@@ -1820,7 +1829,7 @@ async function loadCommunity() {
   }
 }
 async function addCommunity(sections) {
-  const fix = (id) => { for (let i = 0; i < 6 && REPEATS.has(id) && REPEATS.get(id).to !== id; i++) id = REPEATS.get(id).to; return id; };
+  const fix = repeatOf;
   CMSUM = mergeCommunity(calendar.entries, COMMUNITY, { sections, fix, owner: sheetOwner()?.id, albums: JSON.parse(await readFile(path.join(ROOT, 'scripts', 'albumes-comunidad.json'), 'utf8')), people: JSON.parse(await readFile(path.join(ROOT, 'scripts', 'companeros-comunidad.json'), 'utf8')) });
   await writeIfChanged(path.join(OUT, 'descensos-aprox.json'), CMSUM.approx);
   console.log(`Descensos de la comunidad: ${CMSUM.added} añadidos (${CMSUM.approx.length} sin día exacto), ${CMSUM.joined} unidos a uno que ya constaba, ${CMSUM.skipped} sin ficha.`);

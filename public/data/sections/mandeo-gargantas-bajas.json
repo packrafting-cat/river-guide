@@ -89,6 +89,10 @@
   "links": {
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/4cfd8a8c-a3a3-11ec-8b60-13cfa2eb4002"
   },
+  "zones": [
+    "Galicia",
+    "A Coruña"
+  ],
   "countries": null,
   "track": {
     "km": 4.35,

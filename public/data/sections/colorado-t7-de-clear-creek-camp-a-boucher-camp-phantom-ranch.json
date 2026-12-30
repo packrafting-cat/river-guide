@@ -3,7 +3,7 @@
   "river": "Colorado",
   "section": "T7 de Clear Creek Camp a Boucher Camp. Phantom Ranch",
   "country": "Estados Unidos",
-  "region": "Coconino County, Arizona",
+  "region": "Arizona",
   "area": "Grand Canyon",
   "basin": "Colorado",
   "basinChain": null,
@@ -71,7 +71,7 @@
   "highlights": "Phantom Ranch Area and trails.",
   "description": null,
   "year": 2026,
-  "date": "2026-01-20",
+  "date": "2026-01-22",
   "wikilocId": "242805758",
   "gpxId": "1LdpNJ6wVmOIjs-6YwVzTaECxrco4JRpy",
   "flatwater": false,
@@ -763,6 +763,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Arizona",
+    "Gran Cañón"
   ],
   "countries": null,
   "track": {

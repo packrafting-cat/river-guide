@@ -3,7 +3,7 @@
   "river": "Barrosa",
   "section": "Parzan - Bielsa",
   "country": "España",
-  "region": null,
+  "region": "Aragón",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5117",
     "rivermapGauge": "https://graph.rivermap.org/calibration/eb5c3c93-a76c-4720-bff3-da41da4c946b.Q"
   },
+  "zones": [
+    "Aragón",
+    "Huesca",
+    "Pirineos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

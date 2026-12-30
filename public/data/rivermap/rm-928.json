@@ -3,7 +3,7 @@
   "river": "Steyr",
   "section": "Stromboding Fall - Gasthaus Steyrbrücke",
   "country": "Austria",
-  "region": null,
+  "region": "Alta Austria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=928",
     "rivermapGauge": "https://graph.rivermap.org/calibration/160f7130-c3a2-3d60-89c2-03d102111d37.H"
   },
+  "zones": [
+    "Alta Austria",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

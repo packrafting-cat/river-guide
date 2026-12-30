@@ -3,7 +3,7 @@
   "river": "Bahra",
   "section": "Markersbach - Mündung in die Gottleuba",
   "country": "Alemania",
-  "region": null,
+  "region": "Sajonia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1259",
     "rivermapGauge": "https://graph.rivermap.org/calibration/fa129f12-42a1-3ddc-8ed1-da2b2f3a1e16.Q"
   },
+  "zones": [
+    "Sajonia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

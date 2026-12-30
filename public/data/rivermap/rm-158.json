@@ -3,7 +3,7 @@
   "river": "Wutach",
   "section": "Mittlere Wutach / Wanderstrecke (Schattenmühle - Wutachmühle)",
   "country": "Alemania",
-  "region": null,
+  "region": "Baden-Wurtemberg",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=158",
     "rivermapGauge": "https://graph.rivermap.org/calibration/78a335a3-6cf1-5e87-99d8-4d6fbef3c823.H"
   },
+  "zones": [
+    "Baden-Wurtemberg"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

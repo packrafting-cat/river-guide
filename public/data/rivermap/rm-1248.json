@@ -3,7 +3,7 @@
   "river": "Raccolana",
   "section": "Centrale Idroelettrica - Ponte SP76 Chiusaforte",
   "country": "Italia",
-  "region": null,
+  "region": "Friuli-Venecia Julia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1248",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a7c7fe50-48d4-4276-bd4b-c1373c4ebd4a"
   },
+  "zones": [
+    "Friuli-Venecia Julia",
+    "Udine",
+    "Alpes",
+    "Alpes Julianos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

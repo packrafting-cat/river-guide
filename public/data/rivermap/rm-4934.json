@@ -3,7 +3,7 @@
   "river": "Sense / Singine",
   "section": "Zollhaus - Guggersbach",
   "country": "Suiza",
-  "region": null,
+  "region": "Friburgo",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4934",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8fbedce9-d0c0-5b9e-be14-c0b2185fdfa8.Q"
   },
+  "zones": [
+    "Friburgo",
+    "Berna",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

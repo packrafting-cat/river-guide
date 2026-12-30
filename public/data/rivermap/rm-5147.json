@@ -3,7 +3,7 @@
   "river": "La Cure",
   "section": "Chalet du Montal - Les Îles Menéfrier",
   "country": "Francia",
-  "region": null,
+  "region": "Borgoña-Franco Condado",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -82,6 +82,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5147",
     "rivermapGauge": "https://graph.rivermap.org/calibration/5af164a3-d485-4852-84bd-09b347336264"
   },
+  "zones": [
+    "Borgoña-Franco Condado",
+    "Nièvre",
+    "Yonne"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

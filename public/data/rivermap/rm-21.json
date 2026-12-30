@@ -3,7 +3,7 @@
   "river": "Sense",
   "section": "Guggersbach - Ruchmüli",
   "country": "Suiza",
-  "region": null,
+  "region": "Berna",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=21",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8fbedce9-d0c0-5b9e-be14-c0b2185fdfa8.Q"
   },
+  "zones": [
+    "Berna",
+    "Friburgo"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

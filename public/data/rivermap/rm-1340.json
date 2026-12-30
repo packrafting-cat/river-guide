@@ -3,7 +3,7 @@
   "river": "Töss",
   "section": "Pfungen - Zusammenfluss Rhein",
   "country": "Suiza",
-  "region": null,
+  "region": "Zúrich",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1340",
     "rivermapGauge": "https://graph.rivermap.org/calibration/11d1a0a7-2de3-5ca0-aa5f-b0ae248db1ec.Q"
   },
+  "zones": [
+    "Zúrich"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

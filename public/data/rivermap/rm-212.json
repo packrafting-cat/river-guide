@@ -3,7 +3,7 @@
   "river": "Gabiare",
   "section": "Envelier - Mündung in die Scheulte",
   "country": "Suiza",
-  "region": null,
+  "region": "Cantón del Jura",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=212",
     "rivermapGauge": "https://graph.rivermap.org/calibration/83bdcbd2-cdb3-515a-8c3a-93b8d5ecc2ca.Q"
   },
+  "zones": [
+    "Cantón del Jura"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Thyamis/Kalamas",
   "section": "Thyamis (Kalamas) river. Kayak y bicicleta. Vrosína, Epirus (Greece)",
   "country": "Grecia",
-  "region": "Epirus",
+  "region": "Epiro",
   "area": "Kalamas",
   "basin": "Thyamis (Kalamas)",
   "basinChain": null,
@@ -204,6 +204,9 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/173117901.kml"
   },
   "companions": [],
+  "zones": [
+    "Epiro"
+  ],
   "countries": null,
   "track": {
     "km": 48.44,

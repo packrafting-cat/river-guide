@@ -3,7 +3,7 @@
   "river": "Cellina",
   "section": "Classico (Confluenza Rio Ferron - Ponte Mezzo Canale)",
   "country": "Italia",
-  "region": null,
+  "region": "Friuli-Venecia Julia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1235",
     "rivermapGauge": "https://graph.rivermap.org/calibration/6f897cad-e1b3-4f8e-9396-454478f37b43"
   },
+  "zones": [
+    "Friuli-Venecia Julia",
+    "Pordenone",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

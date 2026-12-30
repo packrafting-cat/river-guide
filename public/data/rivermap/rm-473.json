@@ -3,7 +3,7 @@
   "river": "Inn",
   "section": "Bahnhof Landeck - Bahnhof Imst-Pitztal",
   "country": "Austria",
-  "region": null,
+  "region": "Tirol",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -79,6 +79,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=473"
   },
+  "zones": [
+    "Tirol",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

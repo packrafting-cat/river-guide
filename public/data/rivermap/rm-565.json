@@ -3,7 +3,7 @@
   "river": "Le Chalaux",
   "section": "Barrage de Chaumeçon - Chalaux",
   "country": "Francia",
-  "region": null,
+  "region": "Borgoña-Franco Condado",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=565"
   },
+  "zones": [
+    "Borgoña-Franco Condado",
+    "Nièvre"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -3,7 +3,7 @@
   "river": "Abiskojåkka",
   "section": "Abisko Canyon",
   "country": "Suecia",
-  "region": "Abisko National Park",
+  "region": "Abisko",
   "area": "Abisko Canyon",
   "basin": "Torne",
   "basinChain": "Torne › Torneträsk › Abiskojåkka",
@@ -129,6 +129,10 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Abisko",
+    "Norrbotten"
   ],
   "countries": null,
   "track": {

@@ -3,7 +3,7 @@
   "river": "Bohinjska Bistrica",
   "section": "Tramo sin nombre",
   "country": "Eslovenia",
-  "region": null,
+  "region": "Alta Carniola",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=729",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a6984aa2-dcd7-4ee4-bac8-bac0de489018.Q"
   },
+  "zones": [
+    "Alta Carniola",
+    "Alpes",
+    "Alpes Julianos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

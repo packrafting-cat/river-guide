@@ -3,7 +3,7 @@
   "river": "Couze de Valbeleix",
   "section": "Après le barrage de la micro-centrale - Courgoul",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1212",
     "rivermapGauge": "https://graph.rivermap.org/calibration/0071993e-3ac3-4c46-a1e7-434afd8343a7.H"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Puy-de-Dôme"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

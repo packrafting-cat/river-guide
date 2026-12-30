@@ -3,7 +3,7 @@
   "river": "Strona",
   "section": "Lower (Diga di Vallestrona - Omegna)",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5114",
     "rivermapGauge": "https://graph.rivermap.org/calibration/c4a62595-4832-401d-99ee-80472a4ff87f.H"
   },
+  "zones": [
+    "Piamonte",
+    "Verbano-Cusio-Ossola",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

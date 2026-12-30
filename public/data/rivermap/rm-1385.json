@@ -3,7 +3,7 @@
   "river": "Otta",
   "section": "Vulavatnet - Pollfoss",
   "country": "Noruega",
-  "region": null,
+  "region": "Innlandet",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1385",
     "rivermapGauge": "https://graph.rivermap.org/calibration/c7d88710-d128-510a-969e-d2188881be1a.Q"
   },
+  "zones": [
+    "Innlandet"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

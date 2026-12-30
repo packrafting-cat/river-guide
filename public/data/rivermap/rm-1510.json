@@ -3,7 +3,7 @@
   "river": "Åslielva",
   "section": "Åsli - Nerby",
   "country": "Noruega",
-  "region": null,
+  "region": "Innlandet",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1510",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f02aab02-43d7-5071-a9f5-95f936bb34ad.Q"
   },
+  "zones": [
+    "Innlandet"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

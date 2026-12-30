@@ -3,7 +3,7 @@
   "river": "Raddon de Fresse",
   "section": "Fresse - Mélisey",
   "country": "Francia",
-  "region": null,
+  "region": "Borgoña-Franco Condado",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -58,6 +58,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=983"
   },
+  "zones": [
+    "Borgoña-Franco Condado",
+    "Haute-Saône"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

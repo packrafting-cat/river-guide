@@ -3,7 +3,7 @@
   "river": "Ulvåa",
   "section": "Lower ( - Brøste)",
   "country": "Noruega",
-  "region": null,
+  "region": "Møre og Romsdal",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1358",
     "rivermapGauge": "https://graph.rivermap.org/calibration/75fc697f-f5d7-580f-b5ce-2a55074740da.Q"
   },
+  "zones": [
+    "Møre og Romsdal",
+    "Innlandet"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

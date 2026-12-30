@@ -3,7 +3,7 @@
   "river": "Kander",
   "section": "Reutigen - Einigen",
   "country": "Suiza",
-  "region": null,
+  "region": "Berna",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=99",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8762d061-5c7a-471a-987f-67bd0e01b1b5.Q"
   },
+  "zones": [
+    "Berna",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

@@ -381,6 +381,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Extremadura",
+    "Cáceres",
+    "Sierra de Gredos"
+  ],
   "countries": null,
   "track": {
     "km": 4.71,

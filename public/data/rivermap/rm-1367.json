@@ -3,7 +3,7 @@
   "river": "Schlücht",
   "section": "Tannenmühle - Riedersteg",
   "country": "Alemania",
-  "region": null,
+  "region": "Baden-Wurtemberg",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1367",
     "rivermapGauge": "https://graph.rivermap.org/calibration/2a5ef921-3eba-5c13-b788-8527cc9bbd7d.H"
   },
+  "zones": [
+    "Baden-Wurtemberg"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

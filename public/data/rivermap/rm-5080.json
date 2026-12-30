@@ -3,7 +3,7 @@
   "river": "Dobšinský potok",
   "section": "Dobšiná - Vodná nádrž",
   "country": "Eslovaquia",
-  "region": null,
+  "region": "Košice",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5080",
     "rivermapGauge": "https://graph.rivermap.org/calibration/53b5b952-5ecf-3612-9717-b0dd4bf075d6.H"
   },
+  "zones": [
+    "Košice"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

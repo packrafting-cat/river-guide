@@ -57,6 +57,10 @@
   "links": {
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/puyacatengo.html"
   },
+  "zones": [
+    "Chiapas",
+    "Tabasco"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/puyacatengo/final-de-la-pista-acceso-bajo/",

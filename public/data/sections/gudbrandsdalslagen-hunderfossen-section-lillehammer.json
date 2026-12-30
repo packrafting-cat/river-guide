@@ -3,7 +3,7 @@
   "river": "Gudbrandsdalslågen",
   "section": "Hunderfossen section. Lillehammer",
   "country": "Noruega",
-  "region": "Cerca parque atracciones",
+  "region": "Innlandet",
   "area": "Lillehammer",
   "basin": "Glomma",
   "basinChain": "Glomma › Gudbrandsdalslågen",
@@ -208,6 +208,9 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Innlandet"
   ],
   "countries": null,
   "track": {

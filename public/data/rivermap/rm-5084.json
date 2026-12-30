@@ -3,7 +3,7 @@
   "river": "Hornád - Gorge",
   "section": "Prielom Hornádu Hrabušice - Sp. Tomášovce",
   "country": "Eslovaquia",
-  "region": null,
+  "region": "Košice",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5084",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a6a26110-d2e7-3bf2-bb5b-537511953b7e.H"
   },
+  "zones": [
+    "Košice"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

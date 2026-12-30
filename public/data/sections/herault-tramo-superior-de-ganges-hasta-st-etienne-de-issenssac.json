@@ -3,7 +3,7 @@
   "river": "Hérault",
   "section": "Tramo superior de Ganges hasta St-Etienne de Issenssac",
   "country": "Francia",
-  "region": "Herault",
+  "region": "Hérault",
   "area": "Ganges",
   "basin": "Hérault",
   "basinChain": null,
@@ -372,6 +372,11 @@
       "desc": null,
       "src": "gpx"
     }
+  ],
+  "zones": [
+    "Occitania",
+    "Hérault",
+    "Cevennes"
   ],
   "countries": null,
   "track": {

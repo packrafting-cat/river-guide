@@ -3,7 +3,7 @@
   "river": "Orbe",
   "section": "Bois d Amont - le Cenif",
   "country": "Francia",
-  "region": null,
+  "region": "Borgoña-Franco Condado",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=205",
     "rivermapGauge": "https://graph.rivermap.org/calibration/eb1fe3fe-f19a-5a23-8ef2-a641fb548221.Q"
   },
+  "zones": [
+    "Borgoña-Franco Condado",
+    "Jura",
+    "Doubs"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

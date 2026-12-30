@@ -3,7 +3,7 @@
   "river": "Sázava",
   "section": "Stvořidla",
   "country": "Chequia",
-  "region": null,
+  "region": "Vysočina",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1538",
     "rivermapGauge": "https://graph.rivermap.org/calibration/91421e02-3f1a-4e3b-96e9-7bd4e97cdd1c.Q"
   },
+  "zones": [
+    "Vysočina"
+  ],
   "countries": null,
   "split": null,
   "profile": null,

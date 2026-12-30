@@ -3,7 +3,7 @@
   "river": "Esino",
   "section": "Genga Stazione - Gole della Rossa",
   "country": "Italia",
-  "region": null,
+  "region": "Marcas",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -70,6 +70,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3061",
     "rivermapGauge": "https://graph.rivermap.org/calibration/d0d8ea64-5598-44da-bf72-ffc4f6d54df6"
   },
+  "zones": [
+    "Marcas",
+    "Ancona"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
