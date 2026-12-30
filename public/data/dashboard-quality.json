@@ -5825,6 +5825,19 @@
       "gauge": true,
       "ranges": false
     },
+    "esera-santaliestra-a-graus": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": true,
+      "gallery": true,
+      "duration": false,
+      "grade": true,
+      "source": true,
+      "gauge": false,
+      "ranges": false
+    },
     "isoba-de-isoba-al-porma": {
       "gps": false,
       "gpx": false,
@@ -13470,6 +13483,32 @@
       "ranges": true
     },
     "xabrina-xabrina-fun": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": false,
+      "grade": true,
+      "source": true,
+      "gauge": false,
+      "ranges": false
+    },
+    "ter-cervia-de-ter-sant-jordi-desvalls": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": true,
+      "image": false,
+      "gallery": false,
+      "duration": false,
+      "grade": false,
+      "source": false,
+      "gauge": false,
+      "ranges": false
+    },
+    "noguera-pallaresa-tremp-terradets-camarasa": {
       "gps": false,
       "gpx": false,
       "kml": false,

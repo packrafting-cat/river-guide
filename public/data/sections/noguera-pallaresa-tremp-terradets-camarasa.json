@@ -1,0 +1,91 @@
+{
+  "id": "noguera-pallaresa-tremp-terradets-camarasa",
+  "river": "Noguera Pallaresa",
+  "section": "Tremp – Terradets – Camarasa",
+  "country": "España",
+  "region": "Lleida",
+  "area": "Pallars Jussà",
+  "basin": "Ebro",
+  "basinChain": null,
+  "putIn": "Tremp (por ubicar)",
+  "takeOut": "Camarasa (por ubicar)",
+  "start": null,
+  "end": null,
+  "km": 20,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río",
+      "author": "Patrick Santal (Association Rivières Sauvages)",
+      "publisher": "Rivers Publishing",
+      "year": "2000",
+      "lang": "Inglés",
+      "isbn": "9780951941355",
+      "cover": "/img/libros/white-water-pyrenees.jpg",
+      "url": "https://upandunder.co.uk/rivers-publishing-white-water-pyrenees"
+    }
+  ],
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": "Entre Tremp y Camarasa hay presas y embalses, como el de Terradets. Porteos y accesos sin confirmar: infórmate y reconoce el río antes de bajar.",
+  "description": "Noguera Pallaresa por debajo de Tremp, 20 km hacia Terradets y Camarasa. Los puntos exactos de embarque y desembarque están por confirmar.",
+  "year": 2026,
+  "date": "2026-10-17",
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": true,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1419
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "companions": [
+    "dirk-howing",
+    "elena",
+    "josep-vilella"
+  ],
+  "companionsOthers": 1,
+  "zones": [
+    "Cataluña",
+    "Lleida"
+  ],
+  "countries": [
+    "España",
+    "Catalunya"
+  ],
+  "track": null,
+  "page": "/rios/noguera-pallaresa/tremp-terradets-camarasa/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 3,
+    "max": 4.5,
+    "text": "3–4,5 h",
+    "basis": "distancia y dificultad"
+  }
+}

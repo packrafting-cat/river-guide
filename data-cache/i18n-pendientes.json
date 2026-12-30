@@ -1,10 +1,10 @@
 {
- "pages": 6092,
+ "pages": 6098,
  "missing": 6124,
  "list": [
   {
    "t": "Menú",
-   "pages": 5051,
+   "pages": 5054,
    "langs": [
     "en",
     "ca",
@@ -16,7 +16,7 @@
   },
   {
    "t": "Remanso",
-   "pages": 5046,
+   "pages": 5049,
    "langs": [
     "en",
     "ca",
@@ -40,7 +40,7 @@
   },
   {
    "t": "Lat / Lon",
-   "pages": 2902,
+   "pages": 2905,
    "langs": [
     "en",
     "ca",
@@ -52,7 +52,7 @@
   },
   {
    "t": "/fuentes/",
-   "pages": 2902,
+   "pages": 2905,
    "langs": [
     "en",
     "ca",
@@ -112,7 +112,7 @@
   },
   {
    "t": "Abrir el tramo en el mapa",
-   "pages": 1037,
+   "pages": 1040,
    "langs": [
     "en",
     "ca",
@@ -160,7 +160,7 @@
   },
   {
    "t": "ISBN",
-   "pages": 327,
+   "pages": 329,
    "langs": [
     "en",
     "ca",
@@ -183,6 +183,18 @@
    "example": "/rios/ahansal/tramo-1-zahouit-ahansal-gite-catedrale/"
   },
   {
+   "t": "Rivers Publishing",
+   "pages": 212,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/aar/thun-berna/"
+  },
+  {
    "t": "libro",
    "pages": 211,
    "langs": [
@@ -193,18 +205,6 @@
     "pl"
    ],
    "example": "/rios/agadon/monsagro-puente-nuevo/"
-  },
-  {
-   "t": "Rivers Publishing",
-   "pages": 210,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/aar/thun-berna/"
   },
   {
    "t": "Al sur del Pirineo",
@@ -256,7 +256,7 @@
   },
   {
    "t": "White Water Pyrenees",
-   "pages": 112,
+   "pages": 114,
    "langs": [
     "en",
     "ca",
@@ -268,7 +268,7 @@
   },
   {
    "t": "Patrick Santal (Association Rivières Sauvages)",
-   "pages": 111,
+   "pages": 113,
    "langs": [
     "en",
     "ca",
@@ -277,6 +277,30 @@
     "pl"
    ],
    "example": "/rios/ara/broto-fiscal/"
+  },
+  {
+   "t": "Topo Dirk©",
+   "pages": 99,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/allier/p1-allier-superieur/"
+  },
+  {
+   "t": "Topo:",
+   "pages": 99,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/allier/p1-allier-superieur/"
   },
   {
    "t": "Rivières nature en France",
@@ -289,30 +313,6 @@
     "pl"
    ],
    "example": "/libros/"
-  },
-  {
-   "t": "Topo Dirk©",
-   "pages": 98,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/allier/p1-allier-superieur/"
-  },
-  {
-   "t": "Topo:",
-   "pages": 98,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/allier/p1-allier-superieur/"
   },
   {
    "t": "Laurent Nicolet",
@@ -483,6 +483,18 @@
    "example": "/rios/alaknanda/t3-lower-alaknanda/"
   },
   {
+   "t": "Ángel Benedito",
+   "pages": 50,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/angel-benedito/"
+  },
+  {
    "t": "Main",
    "pages": 50,
    "langs": [
@@ -495,18 +507,6 @@
    "example": "/paises/andorra/"
   },
   {
-   "t": "Ángel Benedito",
-   "pages": 49,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/angel-benedito/"
-  },
-  {
    "t": "Vorarlberg",
    "pages": 49,
    "langs": [
@@ -517,6 +517,18 @@
     "pl"
    ],
    "example": "/paises/austria/"
+  },
+  {
+   "t": "Dirk Howing",
+   "pages": 48,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/dirk-howing/"
   },
   {
    "t": "Highland",
@@ -541,18 +553,6 @@
     "pl"
    ],
    "example": "/companeros/david-fabregat/"
-  },
-  {
-   "t": "Dirk Howing",
-   "pages": 45,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/dirk-howing/"
   },
   {
    "t": "Corrèze",
@@ -1167,6 +1167,18 @@
    "example": "/rios/bregenzerach/au-bezau-rm1502/"
   },
   {
+   "t": "Raquel Linares",
+   "pages": 22,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/raquel-linares/"
+  },
+  {
    "t": "Prešov",
    "pages": 22,
    "langs": [
@@ -1213,18 +1225,6 @@
     "pl"
    ],
    "example": "/companeros/lluis-carbo/"
-  },
-  {
-   "t": "Raquel Linares",
-   "pages": 21,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/raquel-linares/"
   },
   {
    "t": "Vysočina",
@@ -2175,6 +2175,18 @@
    "example": "/rios/inn/ardez-rm26/"
   },
   {
+   "t": "Josep Vilella",
+   "pages": 16,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/josep-vilella/"
+  },
+  {
    "t": "Alpes-Dauphiné, guide Caskaboulons",
    "pages": 16,
    "langs": [
@@ -2329,18 +2341,6 @@
     "pl"
    ],
    "example": "/companeros/alvaro/"
-  },
-  {
-   "t": "Josep Vilella",
-   "pages": 15,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/josep-vilella/"
   },
   {
    "t": "Juan Mut",
@@ -3027,6 +3027,18 @@
    "example": "/companeros/javi-infantes/"
   },
   {
+   "t": "Jose Mijares",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/jose-mijares/"
+  },
+  {
    "t": "Josemi Fortea",
    "pages": 11,
    "langs": [
@@ -3541,18 +3553,6 @@
     "pl"
    ],
    "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
-  },
-  {
-   "t": "Jose Mijares",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/jose-mijares/"
   },
   {
    "t": "Nuria Izquierdo",

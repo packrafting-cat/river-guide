@@ -242,6 +242,16 @@
       "src": "gpx"
     },
     {
+      "type": "takeout",
+      "name": "Playa de Alòs de Balaguer",
+      "grade": null,
+      "lat": 41.91266,
+      "lon": 0.96007,
+      "pk": 10.52,
+      "desc": "Unos 11 km desde Artesa.",
+      "src": "hoja"
+    },
+    {
       "type": "bridge",
       "name": "Font del Pont",
       "grade": null,

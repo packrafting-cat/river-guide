@@ -4086,6 +4086,14 @@
         "byRiver": true
       },
       {
+        "id": "esera-santaliestra-a-graus",
+        "r": "Ésera",
+        "s": "Santaliestra a Graus",
+        "page": "/rios/esera/santaliestra-a-graus/",
+        "note": null,
+        "byRiver": true
+      },
+      {
         "id": "esera-tramo-campo-a-final-piramides",
         "r": "Ésera",
         "s": "Tramo Campo a Final Piramides",
@@ -4370,6 +4378,14 @@
         "r": "Noguera Pallaresa",
         "s": "Sort- Collegats",
         "page": "/rios/noguera-pallaresa/sort-collegats/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "noguera-pallaresa-tremp-terradets-camarasa",
+        "r": "Noguera Pallaresa",
+        "s": "Tremp – Terradets – Camarasa",
+        "page": "/rios/noguera-pallaresa/tremp-terradets-camarasa/",
         "note": null,
         "byRiver": true
       },

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-30T21:11:44.123Z",
-  "sourceModified": "2026-12-30T21:20:32.371Z",
+  "generatedAt": "2026-12-30T21:24:57.787Z",
+  "sourceModified": "2026-12-30T21:23:24.135Z",
   "picksHash": "108838bbc15e",
-  "version": "9810131d725ce554",
+  "version": "03c0b17942f0b6e6",
   "counts": {
-    "sections": 1037,
+    "sections": 1040,
     "rivers": 451,
     "countries": 33,
-    "km": 10522
+    "km": 10564
   },
   "hashes": {
     "sella-descenso-internacional-del-sella": "e1aeeec7775461f8",
@@ -74,7 +74,7 @@
     "mijares-invernalia": "21fa72ae5e6af466",
     "ebro-tortosa-illa-dels-bous-campredo": "7323b378b960136f",
     "noguera-ribagorzana-congost-montrebei": "4dcda47ae870d301",
-    "noguera-pallaresa-clasico-de-llavorsi-a-sort": "2f6572af1717de09",
+    "noguera-pallaresa-clasico-de-llavorsi-a-sort": "712322f6761f4974",
     "noguera-pallaresa-gerri-de-la-sal-a-congost-collegats": "3db1a9c318b3171c",
     "segre-aiguabarreig-cinca-segre-a-mequinensa": "2e3944a6ddfee0c8",
     "cinca-fraga-aiguabarreig": "07dccb27764f1bfc",
@@ -135,7 +135,7 @@
     "najerilla-salto-de-la-manta-central-electrica-de-anguiano": "269f7b7173dd7dfa",
     "sil-sobradelo-o-barco-de-valdeorras": "d7587d2d473c0638",
     "cabrera-llamas-de-cabrera-pombriego": "aeba190fe33c5c69",
-    "deza-de-cernadela-al-puente-de-forjados-brey-s-l-tramo-interesante-del-bajo-deza": "6c06f79632011f46",
+    "deza-de-cernadela-al-puente-de-forjados-brey-s-l-tramo-interesante-del-bajo-deza": "47ffa153bcda796b",
     "burbia-paradaseca-villafranca-del-bierzo": "7281074cf472e842",
     "lor-tramo-medio-area-decreativa-de-froxan-a-pension-pacita-c-b": "69f39dd7bbf83a9e",
     "lor-tramo-bajo-iv-continuado-confluencia-rio-sil": "0903fabf8c68adeb",
@@ -200,7 +200,7 @@
     "gallego-integral-entrada-en-el-rapido-de-la-tirolina-puente-metalico-santa-eulal": "3d2c7a8eb88aaf2d",
     "alberche-t3-puentearco-a-puentenueva-burgohondo-iii-3": "52880d2a94577e80",
     "esera-despues-de-piramides-a-besians": "3ea0bdbb547c9b5b",
-    "segre-d-artesa-de-segre-a-camarasa-pasant-pels-congosts-del-mu-i-de-camarasa": "916199aa22228672",
+    "segre-d-artesa-de-segre-a-camarasa-pasant-pels-congosts-del-mu-i-de-camarasa": "cf2c5e398e1dbe3c",
     "segre-congost-de-camarasa": "d5c55832656fb4b6",
     "gardon-gorges-del-gardon": "c94e22dc433ac977",
     "drac-saint-jean-saint-nicolas-camping-rivieres-du-drac": "bf37ca17b732083f",
@@ -296,7 +296,7 @@
     "cinqueta-t3-las-dos-ultimas-gorgas": "4c60379d061b7405",
     "cinqueta-t4-cinqueta-base": "599a15451d6a7b60",
     "noguera-ribagorzana-t1-sopeira-a-panta-de-canelles": "a8ae5e1c8aa3ea28",
-    "segre-tx-riberes-de-l-alt-segre-del-riu-carol-a-martinet": "b3a905a5b1ce9765",
+    "segre-tx-riberes-de-l-alt-segre-del-riu-carol-a-martinet": "fad71d5147797089",
     "segre-tx-de-martinet-a-arseguel": "497cf04fb9f3c8c4",
     "segre-camp-eslalom-seu-urgell": "927fa1c2692cf264",
     "segre-tx-prop-seu-urgell": "6057545974c53ba1",
@@ -458,6 +458,7 @@
     "lot-t1-de-st-laurent-a-st-genies": "61925ec5434ba663",
     "iregua-t1-clasico-del-iregua-el-sifon": "b5549f6492914eea",
     "unac-t1-unac": "c282532cb22f3c35",
+    "esera-santaliestra-a-graus": "fadbed43e3c2a31c",
     "isoba-de-isoba-al-porma": "c3e010166dfbdb22",
     "ponga-de-cadenaba-a-santillan-confluencia-con-el-sella": "31fc63c610208d79",
     "aude-t1-escouloubre-usson": "904336e7e59209a3",
@@ -1046,6 +1047,8 @@
     "vez-tramo-alto": "3faed65a17cc3999",
     "vez-sistelo": "1318496c270185e4",
     "vez-tramo-bajo": "8e1227747b02a567",
-    "xabrina-xabrina-fun": "8c8bdf0213bb51a0"
+    "xabrina-xabrina-fun": "8c8bdf0213bb51a0",
+    "ter-cervia-de-ter-sant-jordi-desvalls": "70bbc69e8232a86a",
+    "noguera-pallaresa-tremp-terradets-camarasa": "99c83cf8e53492cf"
   }
 }

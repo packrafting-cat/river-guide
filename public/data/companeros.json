@@ -6,12 +6,12 @@
     "socio": true,
     "role": "socio",
     "owner": 1,
-    "descents": 426,
-    "days": 355,
+    "descents": 427,
+    "days": 357,
     "first": "2003-08-18",
-    "last": "2026-12-29",
+    "last": "2026-12-30",
     "rivers": 134,
-    "km": 5151,
+    "km": 5157,
     "countries": [
       "España",
       "Portugal",
@@ -49,7 +49,7 @@
     "socio": true,
     "role": "socio",
     "descents": 92,
-    "days": 67,
+    "days": 68,
     "first": "2022-05-29",
     "last": "2026-09-27",
     "rivers": 31,
@@ -72,18 +72,39 @@
     "avatar": null,
     "socio": true,
     "role": "socio",
-    "descents": 69,
-    "days": 65,
+    "descents": 72,
+    "days": 67,
     "first": "2024-12-06",
-    "last": "2026-12-29",
-    "rivers": 34,
-    "km": 768,
+    "last": "2026-12-30",
+    "rivers": 35,
+    "km": 807,
     "countries": [
       "Francia",
       "España",
       "Catalunya",
       "Eslovenia",
       "Portugal"
+    ]
+  },
+  {
+    "id": "dirk-howing",
+    "name": "Dirk Howing",
+    "avatar": null,
+    "socio": true,
+    "role": "destacado",
+    "about": "Autor de las Topos Dirk©: croquis de muchos ríos del Pirineo y alrededores que comparte con la comunidad.",
+    "descents": 67,
+    "days": 52,
+    "first": "2025-08-06",
+    "last": "2026-12-20",
+    "rivers": 14,
+    "km": 579,
+    "countries": [
+      "Bosnia y Herzegovina",
+      "España",
+      "Catalunya",
+      "Montenegro",
+      "Francia"
     ]
   },
   {
@@ -163,27 +184,6 @@
       "Catalunya",
       "Eslovenia",
       "Estados Unidos",
-      "Francia"
-    ]
-  },
-  {
-    "id": "dirk-howing",
-    "name": "Dirk Howing",
-    "avatar": null,
-    "socio": true,
-    "role": "destacado",
-    "about": "Autor de las Topos Dirk©: croquis de muchos ríos del Pirineo y alrededores que comparte con la comunidad.",
-    "descents": 42,
-    "days": 30,
-    "first": "2025-08-06",
-    "last": "2026-12-20",
-    "rivers": 13,
-    "km": 518,
-    "countries": [
-      "Bosnia y Herzegovina",
-      "España",
-      "Catalunya",
-      "Montenegro",
       "Francia"
     ]
   },
@@ -362,12 +362,12 @@
     "avatar": null,
     "socio": true,
     "role": "socio",
-    "descents": 27,
-    "days": 22,
+    "descents": 28,
+    "days": 23,
     "first": "2026-07-02",
-    "last": "2026-12-29",
-    "rivers": 13,
-    "km": 310,
+    "last": "2026-12-30",
+    "rivers": 14,
+    "km": 317,
     "countries": [
       "España",
       "Catalunya",
@@ -479,6 +479,24 @@
     ]
   },
   {
+    "id": "josep-vilella",
+    "name": "Josep Vilella",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 21,
+    "days": 17,
+    "first": "2023-04-02",
+    "last": "2026-10-17",
+    "rivers": 9,
+    "km": 204,
+    "countries": [
+      "España",
+      "Catalunya",
+      "Francia"
+    ]
+  },
+  {
     "id": "sam",
     "name": "Sam",
     "avatar": null,
@@ -568,24 +586,6 @@
     "km": 363,
     "countries": [
       "Estados Unidos"
-    ]
-  },
-  {
-    "id": "josep-vilella",
-    "name": "Josep Vilella",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "descents": 16,
-    "days": 13,
-    "first": "2023-04-02",
-    "last": "2026-09-15",
-    "rivers": 9,
-    "km": 184,
-    "countries": [
-      "España",
-      "Catalunya",
-      "Francia"
     ]
   },
   {
@@ -758,6 +758,24 @@
     ]
   },
   {
+    "id": "jose-mijares",
+    "name": "Jose Mijares",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 10,
+    "days": 10,
+    "first": "2025-10-08",
+    "last": "2026-12-30",
+    "rivers": 5,
+    "km": 227,
+    "countries": [
+      "Albania",
+      "España",
+      "Portugal"
+    ]
+  },
+  {
     "id": "virginie-simarro",
     "name": "Virginie Simarro",
     "avatar": null,
@@ -843,24 +861,6 @@
     "km": 122,
     "countries": [
       "India"
-    ]
-  },
-  {
-    "id": "jose-mijares",
-    "name": "Jose Mijares",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "descents": 9,
-    "days": 9,
-    "first": "2025-10-08",
-    "last": "2026-12-29",
-    "rivers": 4,
-    "km": 220,
-    "countries": [
-      "Albania",
-      "España",
-      "Portugal"
     ]
   },
   {
@@ -1072,6 +1072,21 @@
     ]
   },
   {
+    "id": "elena",
+    "name": "Elena",
+    "avatar": null,
+    "descents": 4,
+    "days": 4,
+    "first": "2022-05-29",
+    "last": "2026-10-17",
+    "rivers": 2,
+    "km": 25,
+    "countries": [
+      "España",
+      "Catalunya"
+    ]
+  },
+  {
     "id": "kim-saemen",
     "name": "Kim Saemen",
     "avatar": null,
@@ -1201,21 +1216,6 @@
     ]
   },
   {
-    "id": "elena",
-    "name": "Elena",
-    "avatar": null,
-    "descents": 3,
-    "days": 3,
-    "first": "2022-05-29",
-    "last": "2023-10-21",
-    "rivers": 2,
-    "km": 5,
-    "countries": [
-      "España",
-      "Catalunya"
-    ]
-  },
-  {
     "id": "jaume-gil",
     "name": "Jaume Gil",
     "avatar": null,
@@ -1250,6 +1250,21 @@
     ]
   },
   {
+    "id": "lia",
+    "name": "Lia",
+    "avatar": null,
+    "descents": 3,
+    "days": 3,
+    "first": "2026-12-28",
+    "last": "2026-12-30",
+    "rivers": 3,
+    "km": 17,
+    "countries": [
+      "España",
+      "Portugal"
+    ]
+  },
+  {
     "id": "mark-owen",
     "name": "Mark Owen",
     "avatar": null,
@@ -1261,6 +1276,20 @@
     "km": 16,
     "countries": [
       "Reino Unido"
+    ]
+  },
+  {
+    "id": "max-prieto",
+    "name": "Max Prieto",
+    "avatar": null,
+    "descents": 3,
+    "days": 3,
+    "first": "2026-12-27",
+    "last": "2026-12-30",
+    "rivers": 3,
+    "km": 24,
+    "countries": [
+      "España"
     ]
   },
   {
@@ -1354,21 +1383,6 @@
     ]
   },
   {
-    "id": "lia",
-    "name": "Lia",
-    "avatar": null,
-    "descents": 2,
-    "days": 2,
-    "first": "2026-12-28",
-    "last": "2026-12-29",
-    "rivers": 2,
-    "km": 10,
-    "countries": [
-      "España",
-      "Portugal"
-    ]
-  },
-  {
     "id": "manuel-barrachina",
     "name": "Manuel Barrachina",
     "avatar": null,
@@ -1383,20 +1397,6 @@
     "countries": [
       "España",
       "Catalunya"
-    ]
-  },
-  {
-    "id": "max-prieto",
-    "name": "Max Prieto",
-    "avatar": null,
-    "descents": 2,
-    "days": 2,
-    "first": "2026-12-27",
-    "last": "2026-12-28",
-    "rivers": 2,
-    "km": 18,
-    "countries": [
-      "España"
     ]
   },
   {

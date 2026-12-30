@@ -5,8 +5,29 @@
   <link href="https://kayak-whitewater-river-guide.packrafting.cat/feed.xml" rel="self"/>
   <link href="https://kayak-whitewater-river-guide.packrafting.cat/"/>
   <id>https://kayak-whitewater-river-guide.packrafting.cat/</id>
-  <updated>2026-12-30T21:04:29.170Z</updated>
+  <updated>2026-12-30T21:25:00.985Z</updated>
   <author><name>Packrafting.cat</name><uri>https://packrafting.cat</uri></author>
+  <entry>
+    <title>Ésera · Santaliestra a Graus</title>
+    <link href="https://kayak-whitewater-river-guide.packrafting.cat/t/esera-santaliestra-a-graus/"/>
+    <id>https://kayak-whitewater-river-guide.packrafting.cat/t/esera-santaliestra-a-graus/</id>
+    <updated>2026-12-30T21:25:00.985Z</updated>
+    <summary>Grado II-III · 14,3 km · Huesca, España. Tramo del Ésera por debajo de Santaliestra: pasa por Perarrúa y acaba en Graus, 14,3 km. Los puntos exactos de embarque y desembarque están por confirmar.</summary>
+  </entry>
+  <entry>
+    <title>Noguera Pallaresa · Tremp – Terradets – Camarasa</title>
+    <link href="https://kayak-whitewater-river-guide.packrafting.cat/t/noguera-pallaresa-tremp-terradets-camarasa/"/>
+    <id>https://kayak-whitewater-river-guide.packrafting.cat/t/noguera-pallaresa-tremp-terradets-camarasa/</id>
+    <updated>2026-12-30T21:25:00.985Z</updated>
+    <summary>Grado II · 20 km · Lleida, España. Noguera Pallaresa por debajo de Tremp, 20 km hacia Terradets y Camarasa. Los puntos exactos de embarque y desembarque están por confirmar.</summary>
+  </entry>
+  <entry>
+    <title>Ter · Cervià de Ter – Sant Jordi Desvalls</title>
+    <link href="https://kayak-whitewater-river-guide.packrafting.cat/t/ter-cervia-de-ter-sant-jordi-desvalls/"/>
+    <id>https://kayak-whitewater-river-guide.packrafting.cat/t/ter-cervia-de-ter-sant-jordi-desvalls/</id>
+    <updated>2026-12-30T21:25:00.985Z</updated>
+    <summary>8 km · Girona, España. Tramo bajo del Ter, 8 km, del puente de Cervià de Ter al de Sant Jordi Desvalls. Los puntos exactos de embarque y desembarque están por confirmar.</summary>
+  </entry>
   <entry>
     <title>Agadón · Monsagro-Puente Nuevo</title>
     <link href="https://kayak-whitewater-river-guide.packrafting.cat/t/agadon-monsagro-puente-nuevo/"/>
@@ -335,26 +356,5 @@
     <id>https://kayak-whitewater-river-guide.packrafting.cat/t/cua-vega-de-espinareda-s-vicente/</id>
     <updated>2026-12-30T21:04:29.170Z</updated>
     <summary>Grado II · 5,2 km · Castilla y León, España. Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de un libro de 2013: antes de ir, comprueba si está permitido navegar y cómo está el río.</summary>
-  </entry>
-  <entry>
-    <title>Duero · Covaleda-Salduero</title>
-    <link href="https://kayak-whitewater-river-guide.packrafting.cat/t/duero-covaleda-salduero/"/>
-    <id>https://kayak-whitewater-river-guide.packrafting.cat/t/duero-covaleda-salduero/</id>
-    <updated>2026-12-30T21:04:29.170Z</updated>
-    <summary>Grado III (4+) · 7,9 km · Castilla y León, España. Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de un libro de 2013: antes de ir, comprueba si está permitido navegar y cómo está el río.</summary>
-  </entry>
-  <entry>
-    <title>Ebro · Pesquera-Tudanca</title>
-    <link href="https://kayak-whitewater-river-guide.packrafting.cat/t/ebro-pesquera-tudanca/"/>
-    <id>https://kayak-whitewater-river-guide.packrafting.cat/t/ebro-pesquera-tudanca/</id>
-    <updated>2026-12-30T21:04:29.170Z</updated>
-    <summary>Grado II · 9,7 km · Castilla y León, España. Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de un libro de 2013: antes de ir, comprueba si está permitido navegar y cómo está el río.</summary>
-  </entry>
-  <entry>
-    <title>Ebro · Tudanca-Cidad de Ebro</title>
-    <link href="https://kayak-whitewater-river-guide.packrafting.cat/t/ebro-tudanca-cidad-de-ebro/"/>
-    <id>https://kayak-whitewater-river-guide.packrafting.cat/t/ebro-tudanca-cidad-de-ebro/</id>
-    <updated>2026-12-30T21:04:29.170Z</updated>
-    <summary>Grado I · 5 km · Castilla y León, España. Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. Los datos son de un libro de 2013: antes de ir, comprueba si está permitido navegar y cómo está el río.</summary>
   </entry>
 </feed>
