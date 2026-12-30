@@ -817,7 +817,7 @@ async function writeExpeditions(sections) {
   if (rows.length < 2) return;
   const H = rows[0].map((h) => clean(h).toLowerCase());
   const col = (name) => H.findIndex((h) => h.startsWith(name));
-  const C = { id: col('id'), n: col('nombre'), st: col('estado'), a: col('inicio'), b: col('fin'), c: col('país'), rg: col('regi'), r: col('río'), ids: col('tramos'), u: col('artículo'), d: col('descrip'), im: col('imagen'), p: col('publicar') };
+  const C = { id: col('id'), n: col('nombre'), st: col('estado'), a: col('inicio'), b: col('fin'), c: col('país'), rg: col('regi'), r: col('río'), ids: col('tramos'), u: col('artículo'), d: col('descrip'), im: col('imagen'), p: col('publicar'), w: col('organiza') };
   const byId = new Map(sections.map((s) => [s.id, s]));
   const list = [];
   for (const row of rows.slice(1)) {
@@ -830,12 +830,14 @@ async function writeExpeditions(sections) {
     const days = new Set(desc.map((e) => e.d)).size;
     const km = Math.round(desc.reduce((t, e) => t + (e.kp || 0), 0));
     const secs = ids.map((x) => byId.get(x)).filter((s) => s.verified);
-    const img = url(g('im')) || secs.map((s) => s.image).find((im) => im && !isPlaceholderImg(im)) || null;
+    // Fotos escogidas en la página de la expedición (clave «exp-<id>»): la primera es la portada.
+    const pk = PICKS[`exp-${id}`];
+    const img = pk?.feature || url(g('im')) || secs.map((s) => s.image).find((im) => im && !isPlaceholderImg(im)) || null;
     const blogs = [...new Set(secs.filter((s) => s.blogState === 'published').map((s) => s.links?.blog))].length;
     list.push({
       id, name, status: (g('st') || 'hecha').toLowerCase(), start, end,
       countries: g('c').split(/,\s*/).filter(Boolean), regions: g('rg'), rivers: g('r').split(/,\s*/).filter(Boolean),
-      days, descents: desc.length, km, companions: [...new Set(desc.flatMap((e) => e.p || []))], blog: url(g('u')), description: g('d'), image: img, posts: blogs,
+      days, descents: desc.length, km, companions: [...new Set(desc.flatMap((e) => e.p || []))], blog: url(g('u')), description: g('d'), image: img, ...(pk?.gallery?.length ? { photos: pk.gallery } : {}), posts: blogs, ...(g('w') ? { with: g('w').split(/[,;]\s*/).map(slugify).filter(Boolean) } : {}),
       sections: secs.map((s) => ({ id: s.id, r: s.river, s: s.section, page: s.page, g: s.grade, k: s.km, im: s.image && !isPlaceholderImg(s.image) ? s.image : null, b: s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0 })),
       ...(log.length ? { log: log.map(({ r: river, s: name, ...x }) => (secs.some((s) => s.id === x.id) ? x : { ...x, r: river, s: name })) } : {}),
     });

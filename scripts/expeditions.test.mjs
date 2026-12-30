@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { expeditionData } from './expeditions.mjs';
 import { expeditionPage, expeditionsPage } from './index-pages.mjs';
+import { sample, viewerPhotos } from '../public/js/expedicion-modelo.js';
 
 const entries = [
   { id: 'ulla', r: 'Ulla', s: 'T3', d: '2026-12-28', n: 1, kp: 7.9, p: ['ana'], f: ['https://a/u1', 'https://a/u1'] },
@@ -14,8 +15,8 @@ const base = { entries, start: '2026-12-27', end: '2026-12-30', has: (id) => id 
 
 test('día a día: por fecha, con los km y los álbumes de cada descenso', () => {
   assert.deepEqual(expeditionData({ ...base, ids: ['ulla', 'lor', 'deza'] }).log, [
-    { d: '2026-12-27', id: 'lor', r: 'Lor', s: 'Bajo', k: 10, f: ['https://a/l1'] },
-    { d: '2026-12-28', id: 'ulla', r: 'Ulla', s: 'T3', k: 7.9, f: ['https://a/u1'] },
+    { d: '2026-12-27', id: 'lor', r: 'Lor', s: 'Bajo', k: 10, p: ['sergi', 'ana'], f: ['https://a/l1'] },
+    { d: '2026-12-28', id: 'ulla', r: 'Ulla', s: 'T3', k: 7.9, p: ['sergi', 'ana'], f: ['https://a/u1'] },
   ]);
 });
 test('un descenso aportado desde la web cuenta si iba el titular', () => {
@@ -25,7 +26,7 @@ test('los tramos unidos a otra ficha siguen en su expedición, una sola vez', ()
   assert.deepEqual(expeditionData({ ...base, ids: ['ulla-2', 'ulla', 'nada'] }).ids, ['ulla']);
 });
 
-const T = { head: '<head><title>x</title><link rel="canonical" href="x"></head>', foot: '' };
+const T = { head: '<head><title>x</title><link rel="canonical" href="x"></head>', foot: '<script type="module" src="/js/indice.js?v=9"></script>' };
 const mk = (id, start, extra = {}) => ({ id, name: `Viaje ${id}`, status: 'hecha', start, end: start, countries: ['España'], rivers: ['Lor'], days: 1, descents: 1, km: 10, companions: [], image: null, posts: 0, description: '', sections: [{ id: 'lor', r: 'Lor', s: 'Bajo', page: '/rios/lor/bajo/', g: 'III', k: 9, b: 0 }], log: [{ d: start, id: 'lor', k: 10, f: ['https://a/l1'] }], ...extra });
 const list = [mk('c', '2026-12-27'), mk('b', '2025-02-01'), mk('a', '2024-03-01')];
 
@@ -40,4 +41,31 @@ test('de la lista a la página y de la página a la lista, con la anterior y la 
 test('la fecha, el tramo y su álbum van en el mismo recuadro', () => {
   const box = expeditionPage(list[0], list, T, 'https://x').match(/<li class="exp-day">.*?<\/li>/s)[0];
   assert.match(box, /27.*diciembre.*Lor.*10 km.*https:\/\/a\/l1/s);
+});
+
+test('los socios van delante, y la coorganización sale con su enlace', () => {
+  const people = new Map([['ana', { id: 'ana', name: 'Ana Ruiz' }], ['zoe', { id: 'zoe', name: 'Zoe Gil', socio: true }]]);
+  const e = mk('d', '2026-12-28', { log: [{ d: '2026-12-28', id: 'lor', k: 10, p: ['ana', 'zoe'] }], with: ['govin'] });
+  const html = expeditionPage(e, [e], T, 'https://x', people, { partners: [{ id: 'govin', name: 'Govin Kayak', web: 'https://kayakgalicia.es/' }] });
+  const day = html.match(/<li class="exp-day">.*?<\/li>/s)[0];
+  assert.ok(day.indexOf('Zoe') < day.indexOf('Ana'));
+  assert.match(html, /Organizada con.*href="https:\/\/kayakgalicia\.es\/".*Govin Kayak/s);
+});
+test('el mapa lleva los tramos con ficha', () => {
+  const e = mk('m', '2026-12-28'), s = { id: 'lor', river: 'Lor', section: 'Bajo', page: '/rios/lor/bajo/', start: [42.5, -7.3], end: [42.4, -7.3], track: true };
+  const html = expeditionPage(e, [e], T, 'https://x', new Map(), { sections: new Map([['lor', s]]) });
+  assert.match(html, /id="rio-map"/); assert.match(html, /id="rio-data">.*"id":"lor"/); assert.match(html, /\/js\/rio\.js/);
+  assert.doesNotMatch(expeditionPage(e, [e], T, 'https://x'), /rio-map/);
+});
+test('la muestra del álbum: las escogidas y otras repartidas, sin vídeos ni repetidas', () => {
+  const l = viewerPhotos([{ photos: [...Array(20)].map((_, i) => ({ u: `u${i}`, ...(i === 3 ? { v: 1 } : {}) })) }, null, { photos: [{ u: 'u0' }] }]);
+  assert.equal(l.length, 19);
+  const s = sample(l, 6, ['u7']);
+  assert.equal(s.length, 6); assert.ok(s.map((i) => l[i].key).includes('u7'));
+  assert.deepEqual(sample(l.slice(0, 2), 6), [0, 1]); assert.deepEqual(sample([], 6), []);
+});
+test('las fotos escogidas salen en la lista y en la página', () => {
+  const e = mk('f', '2026-12-28', { photos: ['https://lh3.googleusercontent.com/pw/A', 'https://lh3.googleusercontent.com/pw/B', 'https://lh3.googleusercontent.com/pw/C'] });
+  assert.match(expeditionsPage([e], T, 'https://x'), /exp-mini.*pw\/B=.*pw\/C=/s);
+  assert.match(expeditionPage(e, [e], T, 'https://x'), /exp-picked.*pw\/B=.*pw\/C=/s);
 });

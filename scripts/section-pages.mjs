@@ -817,13 +817,13 @@ function crumbsLd(items, site) {
 
 // ------------------------------------------------------------------ 56 · países y regiones
 /** Datos ligeros del mapa incrustado (los lee public/js/rio.js). */
-const mapDataOf = (list) => list.map((s) => ({ id: s.id, n: `${s.river} · ${s.section}`, p: s.page, g: s.grade || null, c: colorFor(s), s: s.start || null, e: s.end || null, t: !!s.track, k: s.km || null }));
-const mapBlock = (list, { title, note }) => `<section id="mapa" class="tr-block"><h2>${title}</h2>
+export const mapDataOf = (list) => list.map((s) => ({ id: s.id, n: `${s.river} · ${s.section}`, p: s.page, g: s.grade || null, c: colorFor(s), s: s.start || null, e: s.end || null, t: !!s.track, k: s.km || null }));
+export const mapBlock = (list, { title, note }) => `<section id="mapa" class="tr-block"><h2>${title}</h2>
         <div id="rio-map" class="tr-map rio-map" role="img" aria-label="${esc(title)}"></div>
         <p class="rio-legend">${GRADE_LEGEND.filter(([, c]) => list.some((s) => colorFor(s) === c)).map(([l, c]) => `<span><i style="background:${c}"></i>${esc(l)}</span>`).join('')}<span><i class="dot"></i>Embarque</span></p>
         <p class="note">${note}</p>
       </section>`;
-const mapScript = (list) => `<script type="application/json" id="rio-data">${JSON.stringify({ map: mapDataOf(list), flow: [] }).replace(/</g, '\\u003c')}</script>
+export const mapScript = (list) => `<script type="application/json" id="rio-data">${JSON.stringify({ map: mapDataOf(list), flow: [] }).replace(/</g, '\\u003c')}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>`;
 const byRiverOf = (list) => {
   const m = new Map();
