@@ -4,6 +4,7 @@ import { shown } from '/js/origen-campos.js?v=2';
 import { HAZARD } from '/js/hazards.js?v=1';
 import { LABELS } from '/js/ficha-editable.js?v=16';
 import { STATE, bindCorrections, correctionActs } from '/admin/correccion.js?v=1';
+import { check } from '/js/humano.js?v=1';
 import { api as request, gate } from '/admin/session.js?v=1';
 import { mountTeamPush } from '/admin/avisos-equipo.js?v=1';
 
@@ -211,7 +212,14 @@ function paintShield(c) {
   $('#held > div:last-child').innerHTML = held.map((x) => `<div class="item"><span class="where">${esc(title(x.sid) || 'Sin tramo')}</span><p class="meta">${HELD[x.type] || ''} · ${esc(day(x.date))}</p><p class="text">${esc(x.text)}</p><div class="acts"><button type="button" data-held="pasar" data-id="${x.id}">Pasar a revisión</button><button type="button" class="no" data-held="borrar" data-id="${x.id}">Borrar</button></div></div>`).join('');
   const paused = !!c.shield?.paused;
   $('#paused').hidden = !paused; $('#shield').hidden = paused;
-  $('#human').textContent = c.shield?.human ? 'Comprobación de que hay una persona (Turnstile): activada.' : 'Comprobación de que hay una persona (Turnstile): sin activar. Faltan sus dos claves en Cloudflare.';
+  $('#human').textContent = `Comprobación de que hay una persona (Turnstile): ${c.shield?.human ? 'activada.' : c.shield?.test ? 'sin probar.' : 'sin activar. Faltan sus dos claves en Cloudflare.'}`;
+  $('#probar').hidden = !!c.shield?.human || !c.shield?.test;
+  $('#probar button').onclick = async () => { 
+    if (!await check(c.shield.test)) return;
+    const ya = (await fetch('/api/humano').then((r) => r.json()).catch(() => null))?.activo;
+    $('#probar p').innerHTML = ya ? '<b>Funciona.</b> Desde ahora se pide a quien envía sin cuenta.' : '<b>Cloudflare no ha confirmado la comprobación.</b> Revisa la clave secreta o vuelve a probar en un rato.';
+    $('#probar button').hidden = !!ya;
+  };
   $('#mark').hidden = items.filter(quick).length < 2;
   paintMarked();
 }

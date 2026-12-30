@@ -48,7 +48,7 @@ import { isHazard } from '../../../public/js/review-checks.js';
 import { noticePreference, notifyCommunityAccepted } from '../../_lib/community-notices.js';
 import { cleanCredit, creditColumn, creditKinds, setCredit, tramoCredits } from '../../_lib/credits.js';
 import { noticeNew } from '../../_lib/avisos-equipo.js';
-import { anonimo, bloquear, conTurnstile, conVale, enPausa, ensureEscudo, ipHash, pasar, pausar, repetida, repetir } from '../../_lib/escudo.js';
+import { anonimo, bloquear, conTurnstile, conVale, enPausa, ensureEscudo, ipHash, pasar, pausar, probada, repetida, repetir, sitekey } from '../../_lib/escudo.js';
 import { ensureRio } from '../../_lib/rio.js';
 import { canRole, deny, whoami } from '../../_lib/auth.js';
 import { identity, browserId, accountId, countOf, proposalOwner, signupOpen } from '../../_lib/accounts.js';
@@ -642,7 +642,7 @@ async function rejectMany(request, env, db, { items, block }) {
 const APARTABLES = { rate, comment, correction, hazard, descent: addDescent, 'companion-proposal': companionProposal };
 async function shield(env, db) {
   const { results } = await db.prepare('SELECT id, ruta, body, created FROM apartados ORDER BY id LIMIT 200').all();
-  return { paused: await enPausa(db), human: conTurnstile(env), held: results.map(({ body: raw, ruta, created, id }) => {
+  return { paused: await enPausa(db), human: await probada(env, db), test: conTurnstile(env) ? sitekey(env) : null, held: results.map(({ body: raw, ruta, created, id }) => {
     const b = JSON.parse(raw), text = [b.place, b.text, b.date, Array.isArray(b.companions) ? b.companions.join(', ') : b.companions, b.notes, b.hazards].filter((x) => typeof x === 'string' && x).join(' · ');
     return { id, type: ruta, sid: typeof b.sid === 'string' ? b.sid : '', text: text.slice(0, 300), date: created };
   }) };

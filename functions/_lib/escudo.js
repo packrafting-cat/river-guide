@@ -47,8 +47,11 @@ export const ipHash = async (request) => {
 
 // ------------------------------------------------------------------ ¿es una persona?
 // La pública es la que recibe la página: también vale con el nombre TURNSTILE_SITE_KEY, y si por error lleva la secreta (es más larga) no se usa.
-const sitekey = (env) => [env.TURNSTILE_SITEKEY, env.TURNSTILE_SITE_KEY].map((v) => String(v || '').trim()).find((v) => v && v.length < 30) || '';
+export const sitekey = (env) => [env.TURNSTILE_SITEKEY, env.TURNSTILE_SITE_KEY].map((v) => String(v || '').trim()).find((v) => v && v.length < 30) || '';
 export const conTurnstile = (env) => !!(sitekey(env) && env.TURNSTILE_SECRET);
+/** Solo se exige cuando alguien la ha superado con estas claves: mal configurada (otro dominio, otra clave), dejaría a todo el mundo sin poder enviar. */
+const PROBADA = 'humano-probado';
+export const probada = async (env, db) => { if (!conTurnstile(env)) return false; await ensureEscudo(db); return (await db.prepare('SELECT v FROM config WHERE k = ?').bind(PROBADA).first())?.v === sitekey(env); };
 const leerPase = (request) => (request.headers.get('cookie') || '').match(/(?:^|;\s*)rg_pase=([\w-]{36,64})(?:;|$)/)?.[1] || '';
 async function gastarPase(db, request) {
   const p = leerPase(request);
@@ -72,6 +75,7 @@ export async function canjear(request, env, db, token) {
   // Si Cloudflare no contesta, o la clave está mal, no se cierra la puerta: un pase corto, y siguen los topes y la revisión.
   const caido = !r || mal.some((x) => /secret|internal-error/.test(x));
   if (!caido && (!r.success || (!prueba && (r.hostname !== new URL(request.url).hostname || r.action !== 'envio')))) return json({ error: 'No hemos podido comprobar que eres una persona. Vuelve a intentarlo o entra con tu cuenta.', code: 'robot' }, 403);
+  if (!caido) await db.prepare('INSERT INTO config (k, v) VALUES (?1, ?2) ON CONFLICT(k) DO UPDATE SET v = ?2 WHERE v <> ?2').bind(PROBADA, sitekey(env)).run();
   const pase = crypto.randomUUID();
   await db.prepare('INSERT INTO escudo_pases (h, hasta, usos) VALUES (?, ?, ?)').bind(await sha(`rg-pase:${pase}`), Date.now() + LIMITES.pase * 1000, caido ? 5 : LIMITES.usos).run();
   return json({ ok: true }, 200, { 'set-cookie': `${COOKIE}=${pase}; Path=/api/; Max-Age=${LIMITES.pase}; HttpOnly; Secure; SameSite=Strict` });
@@ -102,19 +106,23 @@ export async function pasar(request, env, db, cubo, { cid = '', guardar = null }
   const now = Date.now(), ip = await ipHash(request);
   if (!SIEMPRE.includes(cubo) && await enPausa(db)) return json({ error: 'Ahora mismo solo se puede enviar con cuenta. Entra o créala en «Mi guía» y vuelve a enviarlo.', code: 'cuenta' }, 403);
   if ((cid || ip) && await db.prepare('SELECT 1 AS x FROM bloqueados WHERE h IN (?, ?) AND hasta > ?').bind(cid || '-', ip || '-', now).first()) return json({ error: 'No se puede enviar desde esta conexión. Si crees que es un error, escríbenos a info@packrafting.cat.', code: 'bloqueado' }, 403);
-  if (conTurnstile(env) && !await gastarPase(db, request)) return json({ error: 'Falta comprobar que eres una persona. Vuelve a intentarlo o entra con tu cuenta.', code: 'humano', sitekey: sitekey(env) }, 403);
+  const apartar = async (max) => {
+    const body = JSON.stringify({ ...guardar.body, cid: undefined }); // el identificador del navegador, solo su huella
+    if (body.length > LIMITES.texto) return false;
+    const r = await db.prepare('INSERT INTO apartados (ruta, body, cid, ip, created) SELECT ?1, ?2, ?3, ?4, ?5 WHERE (SELECT COUNT(*) FROM apartados) < ?6 AND NOT EXISTS (SELECT 1 FROM apartados WHERE ruta = ?1 AND body = ?2)').bind(guardar.ruta, body, cid || '', ip, new Date(now).toISOString(), max).run();
+    return !!(r.meta.changes || await db.prepare('SELECT 1 AS x FROM apartados WHERE ruta = ? AND body = ?').bind(guardar.ruta, body).first());
+  };
+  if (await probada(env, db) && !await gastarPase(db, request)) {
+    // Un bloqueador de anuncios (también por DNS) impide la comprobación: el texto se puede mandar igualmente, a «Apartados» y sin aviso. Solo llena la mitad.
+    if (guardar && request.headers.get('x-sin-comprobar') === '1' && await apartar(LIMITES.apartados / 2)) return json({ ok: true, pending: true });
+    return json({ error: 'Falta comprobar que eres una persona. Vuelve a intentarlo o entra con tu cuenta.', code: 'humano', sitekey: sitekey(env), apartar: !!guardar }, 403);
+  }
   if (!await lleno(db, cubo, now)) {
     await db.prepare('INSERT INTO escudo_uso (k, h, n) VALUES (?, ?, 1) ON CONFLICT(k, h) DO UPDATE SET n = n + 1').bind(cubo, Math.floor(now / HOUR)).run();
     return null;
   }
   await avisarAtaque(db, now);
-  if (guardar) {
-    const body = JSON.stringify({ ...guardar.body, cid: undefined }); // el identificador del navegador, solo su huella
-    if (body.length <= LIMITES.texto) {
-      const r = await db.prepare('INSERT INTO apartados (ruta, body, cid, ip, created) SELECT ?1, ?2, ?3, ?4, ?5 WHERE (SELECT COUNT(*) FROM apartados) < ?6 AND NOT EXISTS (SELECT 1 FROM apartados WHERE ruta = ?1 AND body = ?2)').bind(guardar.ruta, body, cid || '', ip, new Date(now).toISOString(), LIMITES.apartados).run();
-      if (r.meta.changes || await db.prepare('SELECT 1 AS x FROM apartados WHERE ruta = ? AND body = ?').bind(guardar.ruta, body).first()) return json({ ok: true, pending: true });
-    }
-  }
+  if (guardar && await apartar(LIMITES.apartados)) return json({ ok: true, pending: true });
   return json({ error: 'Estamos recibiendo muchos envíos. Prueba dentro de una hora o entra con tu cuenta y envíalo ahora.', code: 'tope' }, 429);
 }
 

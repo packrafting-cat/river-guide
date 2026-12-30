@@ -22,8 +22,8 @@ function site(more = {}) {
   const env = { DB: d1(), ADMIN_TOKEN: 'fixture', ASSETS: { fetch: async () => Response.json([{ id: 'rio-a', r: 'Río', s: 'A' }]) }, ...more };
   let i = 0;
   /** Cada envío, desde otro navegador y otra IP, como un robot. */
-  const c = async (path, body, { admin, cid = `robot-navegador-${++i}`, ip = `198.51.100.${i % 250}`, cookie } = {}) => {
-    const r = await community({ request: new Request(`${HOST}/api/community/${path}`, { method: body ? 'POST' : 'GET', headers: { 'cf-connecting-ip': ip, origin: HOST, ...(cookie ? { cookie } : {}), ...(admin ? { authorization: 'Bearer fixture' } : {}) }, ...(body ? { body: JSON.stringify(admin ? body : { sid: 'rio-a', cid, ...body }) } : {}) }), env, params: { path: path.split('?')[0].split('/') } });
+  const c = async (path, body, { admin, cid = `robot-navegador-${++i}`, ip = `198.51.100.${i % 250}`, cookie, sin } = {}) => {
+    const r = await community({ request: new Request(`${HOST}/api/community/${path}`, { method: body ? 'POST' : 'GET', headers: { 'cf-connecting-ip': ip, origin: HOST, ...(sin ? { 'x-sin-comprobar': '1' } : {}), ...(cookie ? { cookie } : {}), ...(admin ? { authorization: 'Bearer fixture' } : {}) }, ...(body ? { body: JSON.stringify(admin ? body : { sid: 'rio-a', cid, ...body }) } : {}) }), env, params: { path: path.split('?')[0].split('/') } });
     return { s: r.status, j: await r.json() };
   };
   const adm = (path = 'admin', body) => c(path, body, { admin: true });
@@ -119,12 +119,17 @@ test('Turnstile: sin pase no se envía; el pase vale para varios envíos y caduc
   let reply = { success: true, hostname: 't.example', action: 'envio' }, asked;
   t.mock.method(globalThis, 'fetch', async (u, o) => { asked = JSON.parse(o.body); if (!reply) throw new Error('caído'); return Response.json(reply); });
   const pass = async (token = 'x') => { const r = await humano({ request: new Request(`${HOST}/api/humano`, { method: 'POST', body: JSON.stringify({ token }) }), env }); return { s: r.status, cookie: (r.headers.get('set-cookie') || '').split(';')[0] }; };
+  assert.equal((await c('vote', {})).s, 200, 'hasta que alguien la supera no se exige');
+  await pass();
   const r = await c('vote', {});
   assert.deepEqual([r.s, r.j.code, r.j.sitekey], [403, 'humano', 'publica']); assert.ok(!JSON.stringify(r.j).includes('secreta'));
   const ok = await pass();
   assert.deepEqual([ok.s, asked.secret, asked.response], [200, 'secreta', 'x']);
   assert.equal((await c('vote', {}, ok)).s, 200); assert.equal((await c('comment', { text: 'hola' }, ok)).s, 200);
   assert.equal((await c('vote', {}, { cookie: 'rg_pase=00000000-0000-0000-0000-000000000000' })).j.code, 'humano', 'un pase inventado no vale');
+  const sin = { sin: true }, n = (t) => db.prepare(`SELECT COUNT(*) AS n FROM ${t}`).first().then((x) => x.n), antes = await n('comments');
+  assert.equal((await c('vote', {}, sin)).s, 403, 'un voto sin comprobar no entra');
+  assert.equal((await c('comment', { text: 'sin comprobar' }, sin)).s, 200); assert.deepEqual([await n('apartados'), await n('comments')], [1, antes], 'el texto queda apartado');
   for (reply of [{ success: false, 'error-codes': ['invalid-input-response'] }, { success: true, hostname: 'otra.example', action: 'envio' }, { success: true, hostname: 't.example', action: 'otra' }]) assert.equal((await pass()).s, 403);
   assert.equal((await pass('')).s, 400);
   reply = null; assert.equal((await pass()).s, 200, 'si Cloudflare no contesta no se cierra la puerta: siguen los topes y la revisión');
@@ -160,10 +165,10 @@ test('limpieza: contadores, pases y apartados con plazo', async () => {
 
 test('GET /api/humano dice si las claves llegan, sin enseñar sus valores', async () => {
   const { onRequestGet } = await import('../functions/api/humano.js');
-  const ver = async (env) => { const t = await onRequestGet({ env }).text(); assert.ok(!t.includes('0x4')); return JSON.parse(t); };
-  assert.deepEqual(await ver({ EMAIL_SECRET: 'x', DB: {} }), { activo: false, variables: [] });
-  assert.deepEqual(await ver({ TURNSTILE_SITEKEY: '0x4AAAa', 'Secret Key': '0x4AAAb' }), { activo: false, variables: ['TURNSTILE_SITEKEY', 'Secret Key'] });
-  assert.equal((await ver({ TURNSTILE_SITEKEY: '0x4AAAa', TURNSTILE_SECRET: '0x4AAAb' })).activo, true);
-  assert.equal((await ver({ TURNSTILE_SITE_KEY: '0x4AAAa', TURNSTILE_SECRET: '0x4AAAb' })).activo, true);
-  assert.equal((await ver({ TURNSTILE_SITE_KEY: '0x4' + 'A'.repeat(32), TURNSTILE_SECRET: '0x4AAAb' })).activo, false); // cambiadas: la secreta no sale
+  const ver = async (env) => { const t = await (await onRequestGet({ env })).text(); assert.ok(!t.includes('0x4')); return JSON.parse(t); };
+  assert.deepEqual(await ver({ EMAIL_SECRET: 'x', DB: {} }), { claves: false, activo: false, variables: [] });
+  assert.deepEqual(await ver({ TURNSTILE_SITEKEY: '0x4AAAa', 'Secret Key': '0x4AAAb' }), { claves: false, activo: false, variables: ['TURNSTILE_SITEKEY', 'Secret Key'] });
+  assert.equal((await ver({ TURNSTILE_SITEKEY: '0x4AAAa', TURNSTILE_SECRET: '0x4AAAb' })).claves, true);
+  assert.equal((await ver({ TURNSTILE_SITE_KEY: '0x4AAAa', TURNSTILE_SECRET: '0x4AAAb' })).claves, true);
+  assert.equal((await ver({ TURNSTILE_SITE_KEY: '0x4' + 'A'.repeat(32), TURNSTILE_SECRET: '0x4AAAb' })).claves, false); // cambiadas: la secreta no sale
 });

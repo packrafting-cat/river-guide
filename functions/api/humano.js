@@ -1,5 +1,5 @@
 /** POST /api/humano { token } → cambia el resultado de Turnstile por un pase de una hora para enviar sin cuenta (functions/_lib/escudo.js). */
-import { canjear, conTurnstile } from '../_lib/escudo.js';
+import { canjear, conTurnstile, probada } from '../_lib/escudo.js';
 
 export async function onRequestPost({ request, env }) {
   if (!env.DB) return Response.json({ error: 'Base de datos no configurada' }, { status: 500 });
@@ -10,10 +10,10 @@ export async function onRequestPost({ request, env }) {
 }
 
 /**
- * GET /api/humano → { activo, variables }: si la comprobación está en marcha y con qué nombres le llegan las claves a esta publicación
+ * GET /api/humano → { claves, activo, variables }: si están las dos claves, si la comprobación se exige (ya la ha superado alguien) y con qué nombres le llegan las claves a esta publicación
  * (por nombre o porque el valor tiene forma de clave de Turnstile). Solo nombres, nunca valores.
  */
-export function onRequestGet({ env }) {
+export async function onRequestGet({ env }) {
   const variables = Object.keys(env).filter((k) => /turnst/i.test(k) || (typeof env[k] === 'string' && /^\s*0x4AAA/.test(env[k])));
-  return Response.json({ activo: conTurnstile(env), variables }, { headers: { 'cache-control': 'no-store' } });
+  return Response.json({ claves: conTurnstile(env), activo: !!env.DB && await probada(env, env.DB), variables }, { headers: { 'cache-control': 'no-store' } });
 }
