@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { courseColor, showCourse } from '../public/js/marca-canal.js';
+import { courseColor, courseRadius, showCourse } from '../public/js/marca-canal.js';
 import { gradeColor } from '../public/js/config.js';
 import { DEFAULTS } from '../public/js/settings.js';
 import { KEYS, MAP_KEYS } from '../public/js/guardado-modelo.js';
@@ -23,6 +23,13 @@ test('sin la capa no salen, salvo si se buscan o se filtran', () => {
   assert.equal(showCourse({ ...off, on: true }), true);
   assert.equal(showCourse({ ...off, q: 'sort' }), true);
   assert.equal(showCourse({ ...off, tags: new Set(['slalom']) }), true);
+});
+test('el rombo crece con el zoom y de lejos no tapa los cauces', () => {
+  const sizes = Array.from({ length: 17 }, (_, z) => courseRadius(z + 2));
+  assert.ok(sizes.every((r, i) => r > 0 && (!i || r >= sizes[i - 1])));
+  assert.equal(courseRadius(5), 4);
+  assert.ok(courseRadius(8) <= 6, 'no mayor que el punto de un tramo (6)');
+  assert.equal(courseRadius(18), 9);
 });
 test('puesta de entrada y guardada en la cuenta', () => {
   assert.equal(DEFAULTS.slalom, true);

@@ -30,7 +30,7 @@ import { ignoreUrlLayers } from './bienvenida-modelo.js?v=4';
 import { WATER, paintOf, FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=11';
 import { SOURCES, rangeInBlock } from './rango-modelo.js?v=2';
 import { mainPick, setMain } from './rango-segun.js?v=2';
-import { courseColor, courseIcon, courseMark, showCourse } from './marca-canal.js?v=1';
+import { courseColor, courseIcon, courseMark, showCourse } from './marca-canal.js?v=2';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -382,7 +382,7 @@ function renderCourses(list) {
     const color = courseColor(s, courseLevel(s), flowInfo);
     let m = courses.get(id);
     if (!m) {
-      courses.set(id, m = new CourseMark(s.p, { ...CANVAS, radius: 11, color: '#fff', weight: 1.5, fillColor: color, fillOpacity: s.ok ? 1 : 0.6 })
+      courses.set(id, m = new CourseMark(s.p, { ...CANVAS, color: '#fff', weight: 1.5, fillColor: color, fillOpacity: s.ok ? 1 : 0.6 })
         .bindTooltip(() => `<b>${esc(s.r)}</b><br>${esc(s.s)}${s.g ? ` · ${esc(s.g)}` : ''}<br><small>Canal de slalom</small>${courseLevel(s) ? flowTipHtml(s) : ''}${s.nr ? '<br>🧭 Tramo de guía: aún no lo hemos bajado' : ''}${s.hz ? '<br>⚠️ Rápidos y peligros: ver ficha' : ''}`, { direction: 'top', offset: [0, -8] })
         .on('click', () => openTramo(s.id)));
     } else if (m.options.fillColor !== color) m.setStyle({ fillColor: color });
