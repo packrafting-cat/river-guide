@@ -32,6 +32,5 @@ test('el HTML escapa y no sale vacío', () => {
 });
 test('los álbumes de la hoja salen con artículo o sin él', () => {
   const src = readFileSync(new URL('./sync-sheet.mjs', import.meta.url), 'utf8');
-  for (const l of src.split('
-').filter((x) => /get\('photos2?Url'\)/.test(x))) assert.doesNotMatch(l, /hasPost|blogOk|blogState|published \?/);
+  for (const l of src.split('\n').filter((x) => /get\('photos2?Url'\)/.test(x))) assert.doesNotMatch(l, /hasPost|blogOk|blogState|published \?/);
 });
