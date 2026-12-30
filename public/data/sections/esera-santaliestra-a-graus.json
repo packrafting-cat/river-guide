@@ -7,15 +7,15 @@
   "area": "Graus",
   "basin": "Ebro",
   "basinChain": null,
-  "putIn": "Santaliestra (por ubicar)",
-  "takeOut": "Graus (por ubicar)",
+  "putIn": "Santaliestra, base de Rafting Ésera",
+  "takeOut": "Puente de la A-139 sobre el Ésera, antes de Graus (orilla por comprobar)",
   "start": [
     42.306432,
     0.365544
   ],
   "end": [
-    42.186794,
-    0.337727
+    42.205855,
+    0.346549
   ],
   "km": 14.3,
   "duration": null,
@@ -49,8 +49,8 @@
   "rating": 0,
   "ratingWW": 0,
   "ratingScenery": 0,
-  "highlights": null,
-  "description": "Tramo del Ésera por debajo de Santaliestra: pasa por Perarrúa y acaba en Graus, 14,3 km. Los puntos exactos de embarque y desembarque están por confirmar.",
+  "highlights": "Según el croquis de Dirk (jun 2024), hay dos presas. La primera, justo después del puente de Perarrúa, tiene un rulo peligroso: porteo por la orilla derecha. La segunda, a la altura de Torre de Ésera, se portea por la izquierda y desvía mucha agua: desde ahí no es recomendable con caudal bajo, y con más de 25 m³/s es un III interesante. Entre Santaliestra y Perarrúa está el rápido de El Salto, en La Ucha. Caudal mínimo 10 m³/s, óptimo 20-30. En verano el agua de la suelta llega a Santaliestra a partir de las 16:00.",
+  "description": "Continuación del Ésera por debajo de Santaliestra: 6 km de clase II-III hasta Perarrúa y 8 km más hasta el puente de la A-139, antes de Graus.",
   "year": 2026,
   "date": "2026-06-20",
   "wikilocId": null,
@@ -99,7 +99,7 @@
   ],
   "countries": null,
   "track": {
-    "km": 17.45,
+    "km": 14.77,
     "matched": true
   },
   "page": "/rios/esera/santaliestra-a-graus/",
@@ -107,9 +107,9 @@
   "split": null,
   "profile": null,
   "durationEst": {
-    "min": 3,
-    "max": 4.5,
-    "text": "3–4,5 h",
+    "min": 2.5,
+    "max": 3.5,
+    "text": "2,5–3,5 h",
     "basis": "distancia y dificultad"
   }
 }
