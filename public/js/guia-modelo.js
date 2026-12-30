@@ -10,7 +10,7 @@ const mapLink = (p) => '/?' + new URLSearchParams(p).toString();
 const placeLink = (p) => placePath(p.pais, p.region);
 
 const countriesOf = (list) => new Set(list.flatMap((s) => countryList(s.c, s.cs))).size;
-const totals = (list) => ({
+export const totals = (list) => ({
   sections: list.length,
   rivers: countRivers(list.map((s) => s.r)),
   countries: countriesOf(list),

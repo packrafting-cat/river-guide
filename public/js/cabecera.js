@@ -108,7 +108,7 @@ const openHow = (e) => walk(e, 'openWelcome'), openTour = (e) => walk(e, 'openTo
 function walk(e, which) {
   if (e.ctrlKey || e.metaKey || e.shiftKey) return;
   e.preventDefault(); shut(true);
-  import('./bienvenida.js?v=7').then((m) => m[which]());
+  import('./bienvenida.js?v=8').then((m) => m[which]());
 }
 
 async function logout(b) {

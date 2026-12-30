@@ -38,8 +38,8 @@ const css = () => (styles ||= new Promise((done) => {
 
 const get = (url) => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 let data;
-const load = () => (data ||= Promise.all([get('/data/index.json'), get('/data/calendar.json'), get('/data/companeros.json'), get('/data/rivermap.json'), get('/api/flow/levels'), import('./dashboard-model.js')])
-  .then(([index, calendar, people, rm, flow, model]) => ({ index, levels: flow?.tramos, rm: rm?.sections?.length || 0, all: index && calendar && people ? model.aggregate(index, calendar, people) : null })));
+const load = () => (data ||= Promise.all([get('/data/index.json'), get('/data/calendar.json'), get('/data/companeros.json'), get('/data/rivermap.json'), get('/data/wwguide.json'), get('/api/flow/levels'), import('./dashboard-model.js'), import('./guia-modelo.js')])
+  .then(([index, calendar, people, rm, ww, flow, model, guia]) => ({ index, levels: flow?.tramos, sum: index && guia.totals([...index.filter((s) => s.ok), ...(rm?.sections || []), ...(ww?.sections || [])]), descents: index && calendar && people ? model.aggregate(index, calendar, people).descents : 0 })));
 
 const p = (text, cls = '') => el('p', cls, text);
 const list = (rows) => el('ul', 'bv-list', ...rows.map(([icon, title, text]) => { const i = el('span', 'bv-ico', icon); i.setAttribute('aria-hidden', 'true'); return el('li', '', i, el('div', '', el('b', '', title), el('span', '', text))); }));
@@ -57,7 +57,7 @@ const mapCard = (title, card) => ({ icon: '🗺️', title, art: () => mapa?.pre
 const HELLO = { icon: '🛶', title: 'Te damos la bienvenida', next: 'Empezar', body: (go) => [
     p('La guía de ríos de packraft y kayak de Packrafting.cat: gratuita y hecha por quienes los reman.'),
     ...(hasAccount() ? [] : [signIn(go)]),
-    later('bv-stats', ({ all, rm }) => all && [[all.verified, 'tramos revisados'], [all.catalogKm, 'km de río'], [all.countries, 'países'], [all.descents, 'descensos registrados'], [rm, 'tramos más, importados de RiverMap']]
+    later('bv-stats', ({ sum, descents }) => sum && [[sum.sections, 'tramos'], [sum.km, 'km de río'], [sum.countries, 'países'], [descents, 'descensos registrados']] // las cifras de /guia/: muchos tramos vienen de otras guías, no son «revisados»
       .filter(([n]) => n).map(([n, t]) => el('div', '', el('b', '', nf(n)), el('span', '', t)))),
 ] };
 const LAYERS = mapCard('¿Qué quieres ver en el mapa?', 'layersCard'), BASE = mapCard('¿Sobre qué mapa?', 'baseCard');

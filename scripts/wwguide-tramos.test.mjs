@@ -61,6 +61,8 @@ test('capa del mapa: solo los elegidos, sin los que ya tienen ficha nuestra, y r
   const same = candidate(node({ id: '33333333-2222-3333-4444-555555555555' }), [ours()]), bad = { ...a, uuid: 'x', light: 'rojo' }, demo = { ...a, uuid: 'y', rg: 'Test region' }, all = [a, b, same, bad, demo];
   assert.deepEqual(layer(all, all.map((x) => x.uuid)).map((x) => x.uuid), [a.uuid], 'al elegirlos todos, sin repetidos, erróneos ni pruebas');
   assert.deepEqual(layer([a, b], [a.uuid, b.uuid]).map((x) => x.uuid), [a.uuid]);
+  const later = { ...a, kind: 'mismo', targets: [{ id: 'esera-congosto-de-seira', map: false }] };
+  assert.equal(layer([later], [a.uuid]).length, 1); assert.equal(layer([later], [a.uuid], new Set(['esera-congosto-de-seira'])).length, 0, 'publicado después de hacer la lista');
   assert.equal(kmOf({ km: 800, p: [56.8, -5], e: [56.806, -5] }), 0.8, 'metros apuntados como km');
   assert.equal(kmOf({ km: 450, p: [51, -74], e: [51.5, -78] }), 450); assert.equal(kmOf({ km: 0 }), null);
   const line = [[1, 2], [3, 4], [5, 6]], i = wwSection(a, line), d = wwDetail({ ...a, flow: { u: '', min: 1.8 }, level: { u: 'm', min: 0.8, opt: 1.4, max: null } }, line);

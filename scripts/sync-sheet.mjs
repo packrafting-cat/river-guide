@@ -34,7 +34,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { updateTracks, storedGpx, driveGpx } from './river-tracks.mjs';
 import { autoRows, autoEnds, placeEnds, neededGpx } from './auto-coords.mjs';
-import { buildAudit } from './audit.mjs';
+import { buildAudit, refreshTrackAudit } from './audit.mjs';
 import { isSlalom } from './slalom.mjs';
 import { resolveMapLinks } from './maplinks.mjs';
 import { gaugeStation, gaugeStations, flowStationList, flowAlertList, applyGaugeReferences, applyRiverMapGauge, applyRiverMapStation, applyOwnRiverMap, riverMapGaugeMap } from './gauges.mjs';
@@ -745,7 +745,7 @@ async function main() {
   if (Object.keys(rawCoords).length || !existsSync(path.join(OUT, 'auditoria.json'))) {
     const audit = await buildAudit(sections, { dataDir: OUT, cacheFile: path.join(CACHE, 'tracks.json'), raw: rawCoords, gradStats, cols: Object.keys(SHEET_COLS).length ? SHEET_COLS : null, gaugeSuggest, extra: { riverGuruGeneric }, fixed: AUTO.fixed });
     console.log(`Auditoría: ${audit.track} con trazado (${audit.gps} GPS), ${audit.missing} sin trazado, ${audit.issues} con coordenadas que no cuadran.`);
-  } else console.log('Auditoría: hoja sin leer, se conserva la anterior.');
+  } else console.log(`Auditoría: hoja sin leer, se conserva la anterior${await refreshTrackAudit(sections, { dataDir: OUT }) ? ' con los trazados de ahora' : ''}.`);
   if (rows) { await writeCalendar(); await writePhotoPicks(); await writeExpeditions(sections); await writeSources(sections, rows); await writeCompanions(sections); await writeSheetIssues(rows, sections); }
 
   const pages = await buildSitePages(sections, { publicDir: path.join(ROOT, 'public'), cacheDir: CACHE, site: SITE, baseline: '2026-12-16T00:00:00.000Z', imported });
