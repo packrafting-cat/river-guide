@@ -26,7 +26,7 @@ export async function start({ log, name: trip, one = null, onJoin = () => {} }) 
   const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' }), label = (o) => `${listOf(o.rivers)}, ${shortDay(o.d, today)}`;
   const go = async (chosen) => {
     const [o, ...rest] = chosen, first = await ask(o, {}, '');
-    await openJoin({ o, where: chosen.length > 1 ? `${trip} · ${T('{n} días', { n: chosen.length })}` : label(o), people, posts, face, me, demo: '', first, start: '', name: '', volver: 'Volver a la expedición', onJoin: async (name) => {
+    await openJoin({ o: { ...o, rivers: [...new Set(chosen.flatMap((c) => c.rivers))] }, where: chosen.length > 1 ? `${trip} · ${T('{n} días', { n: chosen.length })}` : label(o), people, posts, face, me, demo: '', first, start: '', name: '', volver: 'Volver a la expedición', onJoin: async (name) => {
       onJoin([o.id]);
       if (!rest.length) return;
       const p = people.find((x) => x.name === name), who = first.ok ? {} : p ? { person: p.id } : { name };
