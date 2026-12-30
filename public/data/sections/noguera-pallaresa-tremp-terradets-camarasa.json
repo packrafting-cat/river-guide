@@ -7,8 +7,8 @@
   "area": "Pallars Jussà",
   "basin": "Ebro",
   "basinChain": null,
-  "putIn": "Tremp (por ubicar)",
-  "takeOut": "Camarasa (por ubicar)",
+  "putIn": "Puente 1,5 km por debajo del de Tremp, a la altura de Palau de Noguera (por ubicar)",
+  "takeOut": "Pantano de Camarasa, junto al puente de la carretera de Àger (por ubicar)",
   "start": null,
   "end": null,
   "km": 20,
@@ -30,6 +30,10 @@
       "url": "https://upandunder.co.uk/rivers-publishing-white-water-pyrenees"
     }
   ],
+  "topo": {
+    "name": null,
+    "url": null
+  },
   "grade": "II",
   "gmin": 2,
   "gmax": 2,
@@ -39,8 +43,8 @@
   "rating": null,
   "ratingWW": null,
   "ratingScenery": null,
-  "highlights": "Entre Tremp y Camarasa hay presas y embalses, como el de Terradets. Porteos y accesos sin confirmar: infórmate y reconoce el río antes de bajar.",
-  "description": "Noguera Pallaresa por debajo de Tremp, 20 km hacia Terradets y Camarasa. Los puntos exactos de embarque y desembarque están por confirmar.",
+  "highlights": "Según el croquis de Dirk (oct 2026): presa de Terradets, porteo obligatorio de unos 300 m, con mala salida y mala entrada: reconócelo antes. Algún tapón de árboles que se portea y pasos estrechos y técnicos con corriente. Lo bajaron con el caudal ecológico mínimo; con más agua será más difícil y no hay referencias de caudal. En el embalse de Terradets, el viento en contra lo hace muy largo.",
+  "description": "Noguera Pallaresa por debajo de Tremp: 20 km muy variados y bonitos, con río de clase II+, el embalse de Terradets, el congosto de Terradets entre el Montsec d'Ares y el de Rúbies, y final en la cola del pantano de Camarasa. Se puede combinar con el tren Lleida - La Pobla de Segur: la estación de Palau de Noguera queda a 1,8 km a pie del embarque.",
   "year": 2026,
   "date": "2026-10-17",
   "wikilocId": null,
