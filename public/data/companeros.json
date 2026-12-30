@@ -52,7 +52,7 @@
     "days": 68,
     "first": "2022-05-29",
     "last": "2026-09-27",
-    "rivers": 31,
+    "rivers": 34,
     "km": 1281,
     "countries": [
       "España",
@@ -63,6 +63,7 @@
       "Bosnia y Herzegovina",
       "Estados Unidos",
       "Montenegro",
+      "Croacia",
       "Italia"
     ]
   },
@@ -76,7 +77,7 @@
     "days": 67,
     "first": "2024-12-06",
     "last": "2026-12-30",
-    "rivers": 35,
+    "rivers": 36,
     "km": 807,
     "countries": [
       "Francia",
@@ -97,14 +98,15 @@
     "days": 52,
     "first": "2025-08-06",
     "last": "2026-12-20",
-    "rivers": 14,
-    "km": 579,
+    "rivers": 24,
+    "km": 785,
     "countries": [
       "Bosnia y Herzegovina",
       "España",
       "Catalunya",
       "Montenegro",
-      "Francia"
+      "Francia",
+      "Croacia"
     ]
   },
   {
@@ -136,7 +138,7 @@
     "days": 43,
     "first": "2024-11-17",
     "last": "2026-11-15",
-    "rivers": 16,
+    "rivers": 17,
     "km": 725,
     "countries": [
       "España",
@@ -157,7 +159,7 @@
     "days": 35,
     "first": "2023-06-21",
     "last": "2026-07-02",
-    "rivers": 20,
+    "rivers": 21,
     "km": 534,
     "countries": [
       "Eslovenia",
@@ -177,7 +179,7 @@
     "days": 38,
     "first": "2024-11-17",
     "last": "2026-09-26",
-    "rivers": 16,
+    "rivers": 19,
     "km": 679,
     "countries": [
       "España",
@@ -201,7 +203,7 @@
     "days": 31,
     "first": "2022-12-17",
     "last": "2026-09-27",
-    "rivers": 13,
+    "rivers": 14,
     "km": 586,
     "countries": [
       "España",
@@ -285,7 +287,7 @@
     "days": 29,
     "first": "2023-09-09",
     "last": "2026-07-02",
-    "rivers": 19,
+    "rivers": 20,
     "km": 549,
     "countries": [
       "España",
@@ -328,7 +330,7 @@
     "days": 25,
     "first": "2022-06-25",
     "last": "2026-09-27",
-    "rivers": 8,
+    "rivers": 9,
     "km": 478,
     "countries": [
       "España",
@@ -366,7 +368,7 @@
     "days": 23,
     "first": "2026-07-02",
     "last": "2026-12-30",
-    "rivers": 14,
+    "rivers": 15,
     "km": 317,
     "countries": [
       "España",
@@ -406,10 +408,11 @@
     "days": 22,
     "first": "2026-06-29",
     "last": "2026-10-31",
-    "rivers": 12,
+    "rivers": 13,
     "km": 269,
     "countries": [
       "España",
+      "Francia",
       "Catalunya",
       "Georgia"
     ]
@@ -488,8 +491,8 @@
     "days": 17,
     "first": "2023-04-02",
     "last": "2026-10-17",
-    "rivers": 9,
-    "km": 204,
+    "rivers": 12,
+    "km": 252,
     "countries": [
       "España",
       "Catalunya",
@@ -522,7 +525,7 @@
     "days": 16,
     "first": "2021-05-15",
     "last": "2026-12-13",
-    "rivers": 7,
+    "rivers": 8,
     "km": 232,
     "countries": [
       "España",
@@ -538,11 +541,12 @@
     "days": 15,
     "first": "2024-03-28",
     "last": "2025-07-19",
-    "rivers": 7,
+    "rivers": 9,
     "km": 436,
     "countries": [
       "Marruecos",
       "Montenegro",
+      "España",
       "Finlandia"
     ]
   },
@@ -785,7 +789,7 @@
     "days": 9,
     "first": "2024-12-22",
     "last": "2026-08-30",
-    "rivers": 4,
+    "rivers": 5,
     "km": 130,
     "countries": [
       "España"
@@ -932,10 +936,11 @@
     "days": 5,
     "first": "2025-04-24",
     "last": "2026-12-29",
-    "rivers": 4,
+    "rivers": 5,
     "km": 38,
     "countries": [
       "España",
+      "Francia",
       "Portugal"
     ]
   },
@@ -1032,7 +1037,7 @@
     "days": 5,
     "first": "2024-05-12",
     "last": "2026-09-27",
-    "rivers": 2,
+    "rivers": 3,
     "km": 82,
     "countries": [
       "Francia",
@@ -1079,7 +1084,7 @@
     "days": 4,
     "first": "2022-05-29",
     "last": "2026-10-17",
-    "rivers": 2,
+    "rivers": 3,
     "km": 25,
     "countries": [
       "España",
@@ -1112,10 +1117,11 @@
     "days": 3,
     "first": "2026-04-05",
     "last": "2026-06-21",
-    "rivers": 1,
-    "km": 31,
+    "rivers": 2,
+    "km": 42,
     "countries": [
-      "España"
+      "España",
+      "Catalunya"
     ]
   },
   {
