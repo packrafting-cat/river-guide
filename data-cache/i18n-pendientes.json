@@ -1,10 +1,10 @@
 {
- "pages": 6097,
- "missing": 6123,
+ "pages": 6188,
+ "missing": 6063,
  "list": [
   {
    "t": "Menú",
-   "pages": 5053,
+   "pages": 5100,
    "langs": [
     "en",
     "ca",
@@ -16,7 +16,7 @@
   },
   {
    "t": "Remanso",
-   "pages": 5048,
+   "pages": 5095,
    "langs": [
     "en",
     "ca",
@@ -28,7 +28,7 @@
   },
   {
    "t": "RiverMap",
-   "pages": 3152,
+   "pages": 3147,
    "langs": [
     "en",
     "ca",
@@ -40,7 +40,7 @@
   },
   {
    "t": "Lat / Lon",
-   "pages": 2905,
+   "pages": 2945,
    "langs": [
     "en",
     "ca",
@@ -52,7 +52,7 @@
   },
   {
    "t": "/fuentes/",
-   "pages": 2905,
+   "pages": 2945,
    "langs": [
     "en",
     "ca",
@@ -64,7 +64,7 @@
   },
   {
    "t": "(ODbL)",
-   "pages": 2268,
+   "pages": 2264,
    "langs": [
     "en",
     "ca",
@@ -76,7 +76,7 @@
   },
   {
    "t": "ODbL 1.0",
-   "pages": 1987,
+   "pages": 1983,
    "langs": [
     "en",
     "ca",
@@ -88,7 +88,7 @@
   },
   {
    "t": "Nuestro fichero derivado",
-   "pages": 1865,
+   "pages": 1861,
    "langs": [
     "en",
     "ca",
@@ -100,7 +100,7 @@
   },
   {
    "t": "RiverMap.",
-   "pages": 1457,
+   "pages": 1453,
    "langs": [
     "en",
     "ca",
@@ -112,7 +112,7 @@
   },
   {
    "t": "Abrir el tramo en el mapa",
-   "pages": 1040,
+   "pages": 1084,
    "langs": [
     "en",
     "ca",
@@ -124,7 +124,7 @@
   },
   {
    "t": "Sergi Tur",
-   "pages": 412,
+   "pages": 419,
    "langs": [
     "en",
     "ca",
@@ -136,7 +136,7 @@
   },
   {
    "t": "· Packrafting.cat",
-   "pages": 411,
+   "pages": 418,
    "langs": [
     "en",
     "ca",
@@ -160,7 +160,7 @@
   },
   {
    "t": "ISBN",
-   "pages": 329,
+   "pages": 341,
    "langs": [
     "en",
     "ca",
@@ -184,7 +184,7 @@
   },
   {
    "t": "Rivers Publishing",
-   "pages": 212,
+   "pages": 222,
    "langs": [
     "en",
     "ca",
@@ -232,7 +232,7 @@
   },
   {
    "t": "My Maps",
-   "pages": 153,
+   "pages": 155,
    "langs": [
     "en",
     "ca",
@@ -241,6 +241,30 @@
     "pl"
    ],
    "example": "/rios/agua-azul-shumulja/"
+  },
+  {
+   "t": "White Water Pyrenees",
+   "pages": 121,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/libros/"
+  },
+  {
+   "t": "Patrick Santal (Association Rivières Sauvages)",
+   "pages": 120,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/ara/broto-fiscal/"
   },
   {
    "t": "), Riverzone y Jonathan Riddell.",
@@ -255,8 +279,8 @@
    "example": "/paises/albania/"
   },
   {
-   "t": "White Water Pyrenees",
-   "pages": 114,
+   "t": "Rivières nature en France",
+   "pages": 109,
    "langs": [
     "en",
     "ca",
@@ -267,8 +291,8 @@
    "example": "/libros/"
   },
   {
-   "t": "Patrick Santal (Association Rivières Sauvages)",
-   "pages": 113,
+   "t": "Laurent Nicolet",
+   "pages": 108,
    "langs": [
     "en",
     "ca",
@@ -276,7 +300,7 @@
     "it",
     "pl"
    ],
-   "example": "/rios/ara/broto-fiscal/"
+   "example": "/rios/allier/p1-allier-superieur/"
   },
   {
    "t": "Topo Dirk©",
@@ -303,32 +327,8 @@
    "example": "/rios/allier/p1-allier-superieur/"
   },
   {
-   "t": "Rivières nature en France",
-   "pages": 98,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/libros/"
-  },
-  {
-   "t": "Laurent Nicolet",
-   "pages": 97,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/allier/p1-allier-superieur/"
-  },
-  {
    "t": "Packrafting.cat: III-IV",
-   "pages": 95,
+   "pages": 96,
    "langs": [
     "en",
     "ca",
@@ -337,18 +337,6 @@
     "pl"
    ],
    "example": "/rios/alberche/t3-puentearco-a-puentenueva-burgohondo-iii-3/"
-  },
-  {
-   "t": "Highlands",
-   "pages": 85,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/paises/escocia/highlands/"
   },
   {
    "t": "ehyd.gv.at (Austria)",
@@ -375,8 +363,20 @@
    "example": "/companeros/luis-mora/"
   },
   {
+   "t": "Highlands",
+   "pages": 83,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/escocia/highlands/"
+  },
+  {
    "t": "White Water South Alps",
-   "pages": 77,
+   "pages": 80,
    "langs": [
     "en",
     "ca",
@@ -388,7 +388,7 @@
   },
   {
    "t": "Peter Knowles e Ian Beecroft",
-   "pages": 76,
+   "pages": 79,
    "langs": [
     "en",
     "ca",
@@ -397,6 +397,18 @@
     "pl"
    ],
    "example": "/rios/ayasse/cascate-serquere-hone-rm626/"
+  },
+  {
+   "t": "Packrafting.cat: II-III",
+   "pages": 77,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/aar/thun-berna/"
   },
   {
    "t": "Rutas SUP en embalses y ríos",
@@ -409,18 +421,6 @@
     "pl"
    ],
    "example": "/caudales/"
-  },
-  {
-   "t": "Packrafting.cat: II-III",
-   "pages": 73,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/aar/thun-berna/"
   },
   {
    "t": "Autoedición",
@@ -436,7 +436,7 @@
   },
   {
    "t": "Packrafting.cat: IV",
-   "pages": 63,
+   "pages": 65,
    "langs": [
     "en",
     "ca",
@@ -472,7 +472,7 @@
   },
   {
    "t": "Packrafting.cat: III",
-   "pages": 51,
+   "pages": 54,
    "langs": [
     "en",
     "ca",
@@ -493,18 +493,6 @@
     "pl"
    ],
    "example": "/companeros/angel-benedito/"
-  },
-  {
-   "t": "Main",
-   "pages": 50,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/paises/andorra/"
   },
   {
    "t": "Vorarlberg",
@@ -531,8 +519,20 @@
    "example": "/companeros/dirk-howing/"
   },
   {
+   "t": "Main",
+   "pages": 48,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/andorra/"
+  },
+  {
    "t": "Highland",
-   "pages": 47,
+   "pages": 46,
    "langs": [
     "en",
     "ca",
@@ -589,6 +589,18 @@
     "pl"
    ],
    "example": "/companeros/vanessa-boldu/"
+  },
+  {
+   "t": "Packrafting.cat: II",
+   "pages": 40,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/alberche/burgohondo-navaluenga/"
   },
   {
    "t": "Haute-Savoie",
@@ -687,7 +699,7 @@
    "example": "/paises/francia/auvernia-rodano-alpes/"
   },
   {
-   "t": "Packrafting.cat: II",
+   "t": "BH White Water",
    "pages": 36,
    "langs": [
     "en",
@@ -696,7 +708,7 @@
     "it",
     "pl"
    ],
-   "example": "/rios/alberche/burgohondo-navaluenga/"
+   "example": "/rios/biostica/biostica/"
   },
   {
    "t": "Žilina",
@@ -795,18 +807,6 @@
    "example": "/rios/adour/bassin-de-slalom-de-bagneres-de-b-bassin-de-slalom-de-tarbes-rm1399/"
   },
   {
-   "t": "BH White Water",
-   "pages": 35,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/biostica/biostica/"
-  },
-  {
    "t": "Borja Ramos",
    "pages": 34,
    "langs": [
@@ -865,18 +865,6 @@
     "pl"
    ],
    "example": "/paises/argentina/chubut/"
-  },
-  {
-   "t": "Gorge",
-   "pages": 33,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/paises/argentina/"
   },
   {
    "t": "Andrés Sio González",
@@ -939,6 +927,18 @@
    "example": "/paises/chequia/bohemia-central/"
   },
   {
+   "t": "Gorge",
+   "pages": 31,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/argentina/"
+  },
+  {
    "t": "Óscar Pérez",
    "pages": 30,
    "langs": [
@@ -999,18 +999,6 @@
    "example": "/companeros/curro/"
   },
   {
-   "t": "Canyon",
-   "pages": 29,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/paises/argentina/chubut/"
-  },
-  {
    "t": "Javi",
    "pages": 28,
    "langs": [
@@ -1045,6 +1033,30 @@
     "pl"
    ],
    "example": "/companeros/cesar-pasadas/"
+  },
+  {
+   "t": "Canyon",
+   "pages": 27,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/argentina/chubut/"
+  },
+  {
+   "t": "· 1 tramo",
+   "pages": 26,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/ayo-soto/"
   },
   {
    "t": "Javi de Alicante",
@@ -1093,18 +1105,6 @@
     "pl"
    ],
    "example": "/rios/ardeche/astet-aleyrac-rm718/"
-  },
-  {
-   "t": "· 1 tramo",
-   "pages": 25,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/ayo-soto/"
   },
   {
    "t": "Edu Muñoz",
@@ -1275,6 +1275,18 @@
    "example": "/rios/allier/p2-saint-etienne-du-vigan-joncheres/"
   },
   {
+   "t": "RiverMap: II-III",
+   "pages": 21,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/allier/p4-chapeauroux-pont-d-alleyras/"
+  },
+  {
    "t": "Klamm",
    "pages": 21,
    "langs": [
@@ -1309,18 +1321,6 @@
     "pl"
    ],
    "example": "/paises/chequia/bohemia-central/"
-  },
-  {
-   "t": "RiverMap: II-III",
-   "pages": 20,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/allier/p4-chapeauroux-pont-d-alleyras/"
   },
   {
    "t": "RiverMap: III",
@@ -1527,6 +1527,18 @@
    "example": "/paises/irlanda/carlow/"
   },
   {
+   "t": "Packrafting.cat: I-II",
+   "pages": 19,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/allier/p10-vieille-brioude-auzon/"
+  },
+  {
    "t": "Rivermap · Upper",
    "pages": 19,
    "langs": [
@@ -1600,6 +1612,18 @@
   },
   {
    "t": "RiverMaps: Colorado River in the Grand Canyon (8.ª ed.)",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/libros/"
+  },
+  {
+   "t": "Scottish White Water: The SCA Guidebook",
    "pages": 18,
    "langs": [
     "en",
@@ -1875,6 +1899,18 @@
    "example": "/rios/defereggenbach-schwarzach/"
   },
   {
+   "t": "Pesda Press",
+   "pages": 18,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/dochart/falls-of-dochart/"
+  },
+  {
    "t": "Oberlauf",
    "pages": 18,
    "langs": [
@@ -1947,18 +1983,6 @@
    "example": "/paises/francia/auvernia-rodano-alpes/"
   },
   {
-   "t": "Packrafting.cat: I-II",
-   "pages": 17,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/allier/p10-vieille-brioude-auzon/"
-  },
-  {
    "t": "Oberer",
    "pages": 17,
    "langs": [
@@ -1969,6 +1993,18 @@
     "pl"
    ],
    "example": "/rios/argenbach/"
+  },
+  {
+   "t": "Packrafting.cat: V",
+   "pages": 17,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/ayasse/pontboset-frontiere/"
   },
   {
    "t": "Tom Martin y Duwain Whitis",
@@ -1993,6 +2029,18 @@
     "pl"
    ],
    "example": "/rios/colorado/integral-grand-canyon/"
+  },
+  {
+   "t": "Scottish Canoe Association",
+   "pages": 17,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/dochart/falls-of-dochart/"
   },
   {
    "t": "Ardez",
@@ -2199,18 +2247,6 @@
    "example": "/libros/"
   },
   {
-   "t": "Scottish White Water: The SCA Guidebook",
-   "pages": 16,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/libros/"
-  },
-  {
    "t": "III (V)",
    "pages": 16,
    "langs": [
@@ -2221,18 +2257,6 @@
     "pl"
    ],
    "example": "/paises/canada/columbia-britanica/"
-  },
-  {
-   "t": "III (IV+)",
-   "pages": 16,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/paises/canada/"
   },
   {
    "t": "Barcelona",
@@ -2317,18 +2341,6 @@
     "pl"
    ],
    "example": "/rios/aveyron/compolibat-villefranche-de-rouergue/"
-  },
-  {
-   "t": "Pesda Press",
-   "pages": 16,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/dochart/falls-of-dochart/"
   },
   {
    "t": "Alvaro",
@@ -2439,30 +2451,6 @@
    "example": "/rios/aude/t1-escouloubre-usson/"
   },
   {
-   "t": "Packrafting.cat: V",
-   "pages": 15,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/ayasse/pontboset-frontiere/"
-  },
-  {
-   "t": "Scottish Canoe Association",
-   "pages": 15,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/dochart/falls-of-dochart/"
-  },
-  {
    "t": "Stéphane Roux, Lionel Fine y Jérôme Guerry",
    "pages": 15,
    "langs": [
@@ -2509,6 +2497,18 @@
     "pl"
    ],
    "example": "/paises/albania/berat/"
+  },
+  {
+   "t": "III (IV+)",
+   "pages": 14,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/paises/canada/"
   },
   {
    "t": "(Prohibited!)",

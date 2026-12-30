@@ -119,6 +119,10 @@
   "h": "9e99d36c871f1070",
   "t": "2026-12-30T20:39:24.632Z"
  },
+ "alaknanda-t1-upper-alaknanda": {
+  "h": "d2c13eb9c54c37a6",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
  "alaknanda-t2-middle-alaknanda": {
   "h": "7f7eb7a198e2dd8f",
   "t": "2026-12-30T20:39:24.632Z"
@@ -311,6 +315,10 @@
   "h": "b39e579fe6e5ab9a",
   "t": "2026-12-30T20:39:24.632Z"
  },
+ "aragon-askara-puente-la-reina": {
+  "h": "4634ed871da5c0e0",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
  "aragon-subordan-puente-refugio-gabardito-puente-de-la-reina": {
   "h": "c23d048fb5ed70a3",
   "t": "2026-12-30T20:39:24.632Z"
@@ -362,6 +370,10 @@
  "ariege-slalom-foix-rebech": {
   "h": "d7b1e4ebbcac0b73",
   "t": "2026-12-30T20:39:24.632Z"
+ },
+ "ariege-venerque-portet-sur-garonne-ii-iii": {
+  "h": "8ce6903c699c5cd3",
+  "t": "2026-12-30T21:36:16.338Z"
  },
  "arnauri-ibarra-orozko": {
   "h": "8645c179577b5e15",
@@ -415,9 +427,25 @@
   "h": "9743bd6e1e75e809",
   "t": "2026-12-30T20:39:24.632Z"
  },
+ "aude-t10-blomac-saint-couat-d-aude": {
+  "h": "af52e523d6236635",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
+ "aude-t11-puicheric-castelnau-d-aude": {
+  "h": "8bd4c9b3a1a33e4e",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
+ "aude-t12-tourouzelle-argens-minervois": {
+  "h": "2ccf322d8af4d059",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
  "aude-t2-pont-d-escouloubre-gesse": {
   "h": "cde1e8844a95b53b",
   "t": "2026-12-30T20:39:24.632Z"
+ },
+ "aude-t3-gesse-nentilla": {
+  "h": "84d33653d5058a19",
+  "t": "2026-12-30T21:36:16.338Z"
  },
  "aude-t4-gorges-de-saint-georges": {
   "h": "47844840032e8728",
@@ -430,6 +458,18 @@
  "aude-t6-defile-de-pierre-lys": {
   "h": "f8b991def8b8bc5a",
   "t": "2026-12-30T20:39:24.632Z"
+ },
+ "aude-t7-les-marides-carrefour": {
+  "h": "08b5bcc69a4e4d01",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
+ "aude-t8-zone-commerciale-carrefour-campagne-sur-aude": {
+  "h": "c46f04f3babd729e",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
+ "aude-t9-trebes-floure": {
+  "h": "9d22e09b299a4159",
+  "t": "2026-12-30T21:36:16.338Z"
  },
  "aude-tramos-t4-t5-y-t6": {
   "h": "ae3a3fe688c9cdd5",
@@ -708,8 +748,8 @@
   "t": "2026-12-30T20:39:24.632Z"
  },
  "calera-la-calera-del-prado-la-ventilla": {
-  "h": "78a6ef7c648438db",
-  "t": "2026-12-30T21:11:52.187Z"
+  "h": "baa113bdb9854cee",
+  "t": "2026-12-30T21:36:20.096Z"
  },
  "camaces-cascadas-del-cachon-de-camaces": {
   "h": "a395cf103bea3349",
@@ -819,6 +859,10 @@
   "h": "07d25e20f69151d5",
   "t": "2026-12-30T20:39:24.632Z"
  },
+ "chirukhi-the-steepest-iv-v": {
+  "h": "874754977ca5d163",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
  "chocolja-alto-chocoljaito-puente-chocolja": {
   "h": "9b1d06ef4908b54b",
   "t": "2026-12-30T20:39:24.632Z"
@@ -848,8 +892,8 @@
   "t": "2026-12-30T20:39:24.632Z"
  },
  "cinca-fraga-aiguabarreig": {
-  "h": "09972d61d96c3030",
-  "t": "2026-12-30T21:33:00.235Z"
+  "h": "ccbe577e09d529c5",
+  "t": "2026-12-30T21:36:20.096Z"
  },
  "cinca-osso-de-cinca-a-fraga": {
   "h": "c39da6e37b86c058",
@@ -1044,8 +1088,8 @@
   "t": "2026-12-30T20:39:24.632Z"
  },
  "deza-de-cernadela-al-puente-de-forjados-brey-s-l-tramo-interesante-del-bajo-deza": {
-  "h": "db771cb39675d652",
-  "t": "2026-12-30T21:25:06.257Z"
+  "h": "0b010d9e6c988b32",
+  "t": "2026-12-30T21:36:20.096Z"
  },
  "deza-t1-train-section": {
   "h": "98e107507f577312",
@@ -1275,6 +1319,38 @@
   "h": "f9cb4a7a20f4c3b2",
   "t": "2026-12-30T20:39:24.632Z"
  },
+ "enguri-t0-shkhara-wall": {
+  "h": "7641a1f5c27c54c5",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
+ "enguri-t1-before-the-confluence": {
+  "h": "97f58282d39ea56b",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
+ "enguri-t2-mulkhura-confluence": {
+  "h": "40113eb12f0d644f",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
+ "enguri-t3-dolra-nakra": {
+  "h": "48b78fbaf5c02e8b",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
+ "enguri-t4-nakra-cataract": {
+  "h": "4939d9358288c79b",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
+ "enguri-t5-easy": {
+  "h": "f50f25af2f9dbea9",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
+ "enguri-t6-ipari-gorge": {
+  "h": "6a3c046db8c511d0",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
+ "enguri-t7-khaishi-gorge-lower": {
+  "h": "a8375cdfaca06aff",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
  "eo-mende-vilaboa-clasico": {
   "h": "d26526cfda5a0248",
   "t": "2026-12-30T20:39:24.632Z"
@@ -1390,6 +1466,10 @@
  "etive-t4-lower-entero-hasta-el-mar": {
   "h": "23a33fadeddcc421",
   "t": "2026-12-30T20:39:24.632Z"
+ },
+ "eufrates-eufrates-travesia-6-canon": {
+  "h": "d1faaedc40673926",
+  "t": "2026-12-30T21:36:16.338Z"
  },
  "eume-tramo-alto": {
   "h": "7b0f55f83a894ef6",
@@ -1979,9 +2059,21 @@
   "h": "05a317cd6dd68dd0",
   "t": "2026-12-30T20:39:24.632Z"
  },
+ "khobistskali-t1-upper": {
+  "h": "12dbd3a41aca6198",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
  "khobistskali-t2-lower-2": {
   "h": "fe75b6dbdb05532a",
   "t": "2026-12-30T20:39:24.632Z"
+ },
+ "khobistskali-t3-very-lower-playrun": {
+  "h": "e1b8a18e63ebab83",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
+ "khrami": {
+  "h": "4a25a36308a3c768",
+  "t": "2026-12-30T21:36:16.338Z"
  },
  "khrami-lower-bolnisi-nakhiduri": {
   "h": "4a563ec0c70d9a76",
@@ -2015,9 +2107,25 @@
   "h": "ed46c163edf3fe34",
   "t": "2026-12-30T20:39:24.632Z"
  },
+ "krivaja-odovjak-maoca": {
+  "h": "1c379df534a36aab",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
  "kura-mtkvari-t1-upper-del-puente-de-mirashkhani-a-khertvisi": {
   "h": "ebb881392b4e4835",
   "t": "2026-12-30T20:39:24.632Z"
+ },
+ "kura-mtkvari-t2-middle": {
+  "h": "23d6af738d28d410",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
+ "kura-mtkvari-t3-middle-2": {
+  "h": "719ef55312da2f14",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
+ "kura-mtkvari-t4-lower": {
+  "h": "3f9d5c7f0a725ddf",
+  "t": "2026-12-30T21:36:16.338Z"
  },
  "kura-mtkvari-vardzia-khertvisi": {
   "h": "70887cf84449b9cd",
@@ -2543,6 +2651,14 @@
   "h": "c27805c73ce65712",
   "t": "2026-12-30T21:11:52.187Z"
  },
+ "munzur-munzur-2-upper-section": {
+  "h": "7424866cba109e57",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
+ "munzur-munzur-canyon": {
+  "h": "999c0b139c58366f",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
  "nacayumba-la-junta-san-marcos-puentes-colgantes": {
   "h": "61d3435fb13001ad",
   "t": "2026-12-30T20:39:24.632Z"
@@ -2607,6 +2723,14 @@
   "h": "8c3a8a76b737565b",
   "t": "2026-12-30T20:39:24.632Z"
  },
+ "nevis-lower": {
+  "h": "ae7afbede95084a5",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
+ "nevis-upper": {
+  "h": "e511a919577c8688",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
  "nilo-islas-de-aswan": {
   "h": "64793306eb0d522f",
   "t": "2026-12-22T03:12:41.377Z"
@@ -2636,8 +2760,8 @@
   "t": "2026-12-30T20:39:24.632Z"
  },
  "noguera-pallaresa-clasico-de-llavorsi-a-sort": {
-  "h": "a0af923983e970ef",
-  "t": "2026-12-30T21:33:00.235Z"
+  "h": "a42846e7c7059bdf",
+  "t": "2026-12-30T21:36:20.096Z"
  },
  "noguera-pallaresa-de-llavorsi-a-montardit": {
   "h": "774ffaa8e1aa7350",
@@ -2652,8 +2776,8 @@
   "t": "2026-12-30T20:39:24.632Z"
  },
  "noguera-pallaresa-gerri-de-la-sal-a-congost-collegats": {
-  "h": "d48089bdf75d2c21",
-  "t": "2026-12-30T21:33:00.235Z"
+  "h": "976c1b5357e69c26",
+  "t": "2026-12-30T21:36:20.096Z"
  },
  "noguera-pallaresa-llavorsi-collegats": {
   "h": "8ae1c78ae7fdc3d8",
@@ -3024,8 +3148,8 @@
   "t": "2026-12-30T20:39:24.632Z"
  },
  "rioni-t6-t7-dia-4-rioni-adventure-camping-desembarque-t7-tvishi-lower": {
-  "h": "c7fa680f6053bcda",
-  "t": "2026-12-30T21:33:00.235Z"
+  "h": "84950f2639ce4c47",
+  "t": "2026-12-30T21:36:20.096Z"
  },
  "rioni-t6-tvishi-upper-13-9-km-ii-iii": {
   "h": "3a342ee6bcc50438",
@@ -3036,8 +3160,8 @@
   "t": "2026-12-30T20:39:24.632Z"
  },
  "rioni-t7-tvishi-lower-11-8-km-iii-iii": {
-  "h": "3b951778a9644039",
-  "t": "2026-12-30T21:33:00.235Z"
+  "h": "e5e6e655b1ede648",
+  "t": "2026-12-30T21:36:20.096Z"
  },
  "riv-de-huelva-presa-de-zufre-cola-la-minilla": {
   "h": "4e9be3723a1bfab2",
@@ -3138,6 +3262,14 @@
  "savinajoki-koutajoki-t1-karkunhierros-entrada-norte-oulankajoki": {
   "h": "d2a0ec64a22bd0e8",
   "t": "2026-12-30T20:39:24.632Z"
+ },
+ "scoltenna-t1-gole-riolunato-ponte-strettara-iii-iv-iv": {
+  "h": "9ec573607f8d212e",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
+ "scoltenna-t2-pian-della-valle-casa-pattarozzi": {
+  "h": "9b3064de0c82e211",
+  "t": "2026-12-30T21:36:16.338Z"
  },
  "segre-aiguabarreig-cinca-segre-a-mequinensa": {
   "h": "121f91c3de6ef3fd",
@@ -3583,6 +3715,10 @@
   "h": "bca11560c8f54907",
   "t": "2026-12-30T20:39:24.632Z"
  },
+ "tay-kenmore-to-aberfeldy": {
+  "h": "3102737e651e5189",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
  "tay-stanley": {
   "h": "3e6a1e2863117b50",
   "t": "2026-12-30T20:39:24.632Z"
@@ -3635,6 +3771,14 @@
   "h": "cf20f3a2401df033",
   "t": "2026-12-30T20:39:24.632Z"
  },
+ "tekhuri-t1-upper": {
+  "h": "d714690dc672755e",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
+ "tekhuri-t2-middle": {
+  "h": "f6e32b930e09cf26",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
  "tekhuri-t3-nakalaveki-gorge": {
   "h": "71bfc966b11ba1e7",
   "t": "2026-12-30T20:39:24.632Z"
@@ -3668,8 +3812,8 @@
   "t": "2026-12-30T20:39:24.632Z"
  },
  "ter-parc-aigues-braves-la-pilastra-slalom-saltter": {
-  "h": "4b43488ac2751efb",
-  "t": "2026-12-30T21:33:00.235Z"
+  "h": "6f28c2ff1b725dd0",
+  "t": "2026-12-30T21:36:20.096Z"
  },
  "ter-tx-de-ripoll-a-montesquiu": {
   "h": "1474bd9b837ca096",
@@ -3787,6 +3931,18 @@
   "h": "73e17e90a498c811",
   "t": "2026-12-30T20:39:24.632Z"
  },
+ "tskhenitskhali-t2-lentekhi-gorge": {
+  "h": "3166c68239968b78",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
+ "tskhenitskhali-t3-middle": {
+  "h": "2d822b9ec8df5b27",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
+ "tskhenitskhali-t4-zubi": {
+  "h": "19f62e687f6f44d2",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
  "tskhenitskhali-t5-lower": {
   "h": "93a9a4a84be79103",
   "t": "2026-12-30T20:39:24.632Z"
@@ -3810,6 +3966,14 @@
  "tulija-puente-san-juan-tulija-puente-tulija": {
   "h": "e1b4fa1fad227e5b",
   "t": "2026-12-30T20:39:24.632Z"
+ },
+ "tummel-bottom-tummel-pitlochry-a-ballinluig": {
+  "h": "e53461889b8610b7",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
+ "tummel-lower-tummel-clunie-dam-a-loch-faskally": {
+  "h": "dd358539ff9af107",
+  "t": "2026-12-30T21:36:16.338Z"
  },
  "tummel-upper-tummel-dunalastair-dam-a-tummel-bridge-double-falls": {
   "h": "df25b6b29b3b6334",
@@ -4006,6 +4170,18 @@
  "verdon-precanon-canon-del-verdon-hasta-estelliere": {
   "h": "a18cc44be8975149",
   "t": "2026-12-30T20:39:24.632Z"
+ },
+ "verdon-t1-verdon-haut-clase-iii-iv-iv": {
+  "h": "9207becb0cb6895e",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
+ "verdon-t2-verdon-colmars-beauvezer-clase-iii": {
+  "h": "47d2948771002c73",
+  "t": "2026-12-30T21:36:16.338Z"
+ },
+ "verdon-t3-verdon-beauvezer-pont-de-la-d52-vers-allons-clase-ii-iii": {
+  "h": "f547cd01893add5e",
+  "t": "2026-12-30T21:36:16.338Z"
  },
  "verdon-t4-castellane-pont-de-carejuan-clase-ii-iii-iv": {
   "h": "8da5e9c70bdb36c5",

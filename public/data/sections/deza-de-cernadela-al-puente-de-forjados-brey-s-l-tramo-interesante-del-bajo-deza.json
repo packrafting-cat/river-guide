@@ -165,6 +165,18 @@
     "max-prieto"
   ],
   "repeats": 2,
+  "points": [
+    {
+      "type": "takeout",
+      "name": "Praia fluvial de Cira",
+      "grade": null,
+      "lat": 42.78416,
+      "lon": -8.3458,
+      "pk": null,
+      "desc": "Alrededor de 1 km más abajo que el desembarque habitual. Los últimos metros son planos. Utilizado en el descenso del 30/12/2026.",
+      "src": "hoja"
+    }
+  ],
   "zones": [
     "Galicia",
     "Pontevedra"

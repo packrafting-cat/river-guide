@@ -1,0 +1,99 @@
+{
+  "id": "aude-t10-blomac-saint-couat-d-aude",
+  "river": "Aude",
+  "section": "T10 Blomac - Saint Couat d'Aude",
+  "country": "Francia",
+  "region": "Occitania",
+  "area": null,
+  "basin": "Aude",
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": null,
+  "end": null,
+  "km": 0,
+  "duration": null,
+  "transport": "Dos coches",
+  "extra": null,
+  "books": [
+    {
+      "id": "rivieres-nature",
+      "title": "Rivières nature en France",
+      "author": "Laurent Nicolet",
+      "lang": "Francés",
+      "cover": "/img/libros/rivieres-nature.jpg",
+      "ours": true
+    },
+    {
+      "id": "white-water-pyrenees",
+      "title": "White Water Pyrenees",
+      "river": true,
+      "note": "trata este río",
+      "author": "Patrick Santal (Association Rivières Sauvages)",
+      "publisher": "Rivers Publishing",
+      "year": "2000",
+      "lang": "Inglés",
+      "isbn": "9780951941355",
+      "cover": "/img/libros/white-water-pyrenees.jpg",
+      "url": "https://upandunder.co.uk/rivers-publishing-white-water-pyrenees"
+    }
+  ],
+  "grade": "II",
+  "gmin": 2,
+  "gmax": 2,
+  "grades": [
+    {
+      "src": "Packrafting.cat",
+      "g": "II",
+      "max": 2
+    },
+    {
+      "src": "RiverApp",
+      "g": "II",
+      "max": 2
+    }
+  ],
+  "category": "Packraft WW II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 647
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1QC2kW_3AR9lY6lD-kylQfZkUuj20Hyc",
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/aude"
+  },
+  "zones": [
+    "Occitania"
+  ],
+  "countries": null,
+  "track": null,
+  "page": "/rios/aude/t10-blomac-saint-couat-d-aude/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

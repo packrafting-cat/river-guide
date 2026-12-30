@@ -1,0 +1,93 @@
+{
+  "id": "enguri-t6-ipari-gorge",
+  "river": "Enguri",
+  "section": "T6 Ipari Gorge",
+  "country": "Georgia",
+  "region": "Samegrelo-Zemo Svaneti",
+  "area": null,
+  "basin": "Enguri",
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": null,
+  "end": null,
+  "km": 0,
+  "duration": null,
+  "transport": "Dos coches",
+  "extra": null,
+  "grade": "V",
+  "gmin": 5,
+  "gmax": 5,
+  "grades": [
+    {
+      "src": "Packrafting.cat",
+      "g": "V",
+      "max": 5
+    },
+    {
+      "src": "whitewater.guide",
+      "g": "V",
+      "max": 5
+    }
+  ],
+  "category": "Packraft V",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": "draft",
+  "source": {
+    "sheet": "Rutas",
+    "row": 727
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": null,
+        "max": 2.3,
+        "gmin": 2.1,
+        "gmax": 2.2
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-enguri-georgia",
+    "myMaps": "https://www.google.com/maps/d/viewer?mid=1q6Lwy39CIX-vQbJicBeS2eDTFyqN_x4"
+  },
+  "zones": [
+    "Samegrelo-Zemo Svaneti"
+  ],
+  "countries": null,
+  "track": null,
+  "page": "/rios/enguri/t6-ipari-gorge/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

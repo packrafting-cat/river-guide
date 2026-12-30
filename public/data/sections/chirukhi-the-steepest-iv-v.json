@@ -1,0 +1,80 @@
+{
+  "id": "chirukhi-the-steepest-iv-v",
+  "river": "Chirukhi",
+  "section": "The Steepest IV-V",
+  "country": "Georgia",
+  "region": "Adjara",
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": null,
+  "end": null,
+  "km": 0,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 715
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "whitewater.guide",
+        "on": "h",
+        "min": null,
+        "max": 1.2,
+        "gmin": 0.9,
+        "gmax": 1.05
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Chirukhitskali"
+  },
+  "zones": [
+    "Adjara"
+  ],
+  "countries": null,
+  "track": null,
+  "page": "/rios/chirukhi/the-steepest-iv-v/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

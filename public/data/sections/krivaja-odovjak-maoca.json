@@ -1,0 +1,89 @@
+{
+  "id": "krivaja-odovjak-maoca",
+  "river": "Krivaja",
+  "section": "Odovjak - Maoča",
+  "country": "Bosnia y Herzegovina",
+  "region": null,
+  "area": null,
+  "basin": "Bosna",
+  "basinChain": "Danubio › Sava › Bosna › Krivaja",
+  "putIn": null,
+  "takeOut": null,
+  "start": null,
+  "end": null,
+  "km": 0,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": "Referencia de contexto de la Krivaja: BH White Water cartografía un descenso más largo desde Olovo, con rápidos de grado III. Falta confirmar solape y límites exactos con el tramo Rivermap Odovjak–Maoča; no trasladar sus 37 km ni sus coordenadas a esta ficha.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 578
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "70",
+    "good": null,
+    "max": "250",
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 0.7,
+        "gmin": 0.8,
+        "gmax": 1.5,
+        "max": 2.5
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "bf4cec44-61b6-3bc5-8076-6c4b6eaf1efe",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/bf4cec44-61b6-3bc5-8076-6c4b6eaf1efe"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=5172",
+    "bhWhiteWater": "https://white-water.ba/rivers/krivaja"
+  },
+  "zones": [],
+  "countries": null,
+  "track": null,
+  "page": "/rios/krivaja/odovjak-maoca/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

@@ -1,0 +1,93 @@
+{
+  "id": "scoltenna-t2-pian-della-valle-casa-pattarozzi",
+  "river": "Scoltenna",
+  "section": "T2 Pian della Valle - Casa Pattarozzi",
+  "country": "Italia",
+  "region": null,
+  "area": null,
+  "basin": "Scoltenna",
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": null,
+  "end": null,
+  "km": 0,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "author": {
+    "name": "Sergi Tur",
+    "org": "Packrafting.cat",
+    "id": "sergi-tur"
+  },
+  "grade": null,
+  "gmin": null,
+  "gmax": null,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 0,
+  "ratingScenery": 0,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 361
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "103",
+    "good": null,
+    "max": null,
+    "units": "cm",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "h",
+        "min": 1.03,
+        "gmin": null,
+        "gmax": null,
+        "max": null
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "58d9faa3-105a-4c40-9030-253cb73b9741",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/58d9faa3-105a-4c40-9030-253cb73b9741"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=3026"
+  },
+  "zones": [],
+  "countries": null,
+  "track": null,
+  "page": "/rios/scoltenna/t2-pian-della-valle-casa-pattarozzi/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

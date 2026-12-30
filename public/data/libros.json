@@ -105,6 +105,13 @@
         "note": null
       },
       {
+        "id": "ariege-venerque-portet-sur-garonne-ii-iii",
+        "r": "Ariège",
+        "s": "Venerque - Portet sur Garonne II-III",
+        "page": "/rios/ariege/venerque-portet-sur-garonne-ii-iii/",
+        "note": null
+      },
+      {
         "id": "aude-puicheric-tourozelle",
         "r": "Aude",
         "s": "Puichéric - Tourozelle",
@@ -119,10 +126,38 @@
         "note": null
       },
       {
+        "id": "aude-t10-blomac-saint-couat-d-aude",
+        "r": "Aude",
+        "s": "T10 Blomac - Saint Couat d'Aude",
+        "page": "/rios/aude/t10-blomac-saint-couat-d-aude/",
+        "note": null
+      },
+      {
+        "id": "aude-t11-puicheric-castelnau-d-aude",
+        "r": "Aude",
+        "s": "T11 Puicheric - Castelnau d'Aude",
+        "page": "/rios/aude/t11-puicheric-castelnau-d-aude/",
+        "note": null
+      },
+      {
+        "id": "aude-t12-tourouzelle-argens-minervois",
+        "r": "Aude",
+        "s": "T12 Tourouzelle - Argens Minervois",
+        "page": "/rios/aude/t12-tourouzelle-argens-minervois/",
+        "note": null
+      },
+      {
         "id": "aude-t2-pont-d-escouloubre-gesse",
         "r": "Aude",
         "s": "T2 Pont d'Escouloubre - Gesse",
         "page": "/rios/aude/t2-pont-d-escouloubre-gesse/",
+        "note": null
+      },
+      {
+        "id": "aude-t3-gesse-nentilla",
+        "r": "Aude",
+        "s": "T3 Gesse - Nentilla",
+        "page": "/rios/aude/t3-gesse-nentilla/",
         "note": null
       },
       {
@@ -144,6 +179,27 @@
         "r": "Aude",
         "s": "T6 Défile de Pierre Lys",
         "page": "/rios/aude/t6-defile-de-pierre-lys/",
+        "note": null
+      },
+      {
+        "id": "aude-t7-les-marides-carrefour",
+        "r": "Aude",
+        "s": "T7 Les Marides Carrefour",
+        "page": "/rios/aude/t7-les-marides-carrefour/",
+        "note": null
+      },
+      {
+        "id": "aude-t8-zone-commerciale-carrefour-campagne-sur-aude",
+        "r": "Aude",
+        "s": "T8 Zone commerciale carrefour - Campagne Sur Aude",
+        "page": "/rios/aude/t8-zone-commerciale-carrefour-campagne-sur-aude/",
+        "note": null
+      },
+      {
+        "id": "aude-t9-trebes-floure",
+        "r": "Aude",
+        "s": "T9 Trebes - Floure",
+        "page": "/rios/aude/t9-trebes-floure/",
         "note": null
       },
       {
@@ -655,6 +711,27 @@
         "r": "Verdon",
         "s": "Precañón + Cañón del Verdón hasta Estelliere",
         "page": "/rios/verdon/precanon-canon-del-verdon-hasta-estelliere/",
+        "note": null
+      },
+      {
+        "id": "verdon-t1-verdon-haut-clase-iii-iv-iv",
+        "r": "Verdon",
+        "s": "T1 Verdon Haut clase III-IV (IV+)",
+        "page": "/rios/verdon/t1-verdon-haut-clase-iii-iv-iv/",
+        "note": null
+      },
+      {
+        "id": "verdon-t2-verdon-colmars-beauvezer-clase-iii",
+        "r": "Verdon",
+        "s": "T2 Verdon Colmars - Beauvezer clase III",
+        "page": "/rios/verdon/t2-verdon-colmars-beauvezer-clase-iii/",
+        "note": null
+      },
+      {
+        "id": "verdon-t3-verdon-beauvezer-pont-de-la-d52-vers-allons-clase-ii-iii",
+        "r": "Verdon",
+        "s": "T3 Verdon. Beauvezer - Pont de la D52 vers Allons. Clase II-III",
+        "page": "/rios/verdon/t3-verdon-beauvezer-pont-de-la-d52-vers-allons-clase-ii-iii/",
         "note": null
       },
       {
@@ -2324,10 +2401,34 @@
         "byRiver": true
       },
       {
+        "id": "tay-kenmore-to-aberfeldy",
+        "r": "Tay",
+        "s": "Kenmore to Aberfeldy",
+        "page": "/rios/tay/kenmore-to-aberfeldy/",
+        "note": null,
+        "byRiver": true
+      },
+      {
         "id": "tay-stanley",
         "r": "Tay",
         "s": "Stanley",
         "page": "/rios/tay/stanley/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tummel-bottom-tummel-pitlochry-a-ballinluig",
+        "r": "Tummel",
+        "s": "Bottom Tummel – Pitlochry a Ballinluig",
+        "page": "/rios/tummel/bottom-tummel-pitlochry-a-ballinluig/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tummel-lower-tummel-clunie-dam-a-loch-faskally",
+        "r": "Tummel",
+        "s": "Lower Tummel – Clunie Dam a Loch Faskally",
+        "page": "/rios/tummel/lower-tummel-clunie-dam-a-loch-faskally/",
         "note": null,
         "byRiver": true
       },
@@ -3631,6 +3732,30 @@
         "byRiver": true
       },
       {
+        "id": "verdon-t1-verdon-haut-clase-iii-iv-iv",
+        "r": "Verdon",
+        "s": "T1 Verdon Haut clase III-IV (IV+)",
+        "page": "/rios/verdon/t1-verdon-haut-clase-iii-iv-iv/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "verdon-t2-verdon-colmars-beauvezer-clase-iii",
+        "r": "Verdon",
+        "s": "T2 Verdon Colmars - Beauvezer clase III",
+        "page": "/rios/verdon/t2-verdon-colmars-beauvezer-clase-iii/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "verdon-t3-verdon-beauvezer-pont-de-la-d52-vers-allons-clase-ii-iii",
+        "r": "Verdon",
+        "s": "T3 Verdon. Beauvezer - Pont de la D52 vers Allons. Clase II-III",
+        "page": "/rios/verdon/t3-verdon-beauvezer-pont-de-la-d52-vers-allons-clase-ii-iii/",
+        "note": null,
+        "byRiver": true
+      },
+      {
         "id": "verdon-t4-castellane-pont-de-carejuan-clase-ii-iii-iv",
         "r": "Verdon",
         "s": "T4 Castellane - Pont de Carejuan. Clase II-III (IV)",
@@ -3854,10 +3979,42 @@
         "byRiver": true
       },
       {
+        "id": "aude-t10-blomac-saint-couat-d-aude",
+        "r": "Aude",
+        "s": "T10 Blomac - Saint Couat d'Aude",
+        "page": "/rios/aude/t10-blomac-saint-couat-d-aude/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "aude-t11-puicheric-castelnau-d-aude",
+        "r": "Aude",
+        "s": "T11 Puicheric - Castelnau d'Aude",
+        "page": "/rios/aude/t11-puicheric-castelnau-d-aude/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "aude-t12-tourouzelle-argens-minervois",
+        "r": "Aude",
+        "s": "T12 Tourouzelle - Argens Minervois",
+        "page": "/rios/aude/t12-tourouzelle-argens-minervois/",
+        "note": null,
+        "byRiver": true
+      },
+      {
         "id": "aude-t2-pont-d-escouloubre-gesse",
         "r": "Aude",
         "s": "T2 Pont d'Escouloubre - Gesse",
         "page": "/rios/aude/t2-pont-d-escouloubre-gesse/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "aude-t3-gesse-nentilla",
+        "r": "Aude",
+        "s": "T3 Gesse - Nentilla",
+        "page": "/rios/aude/t3-gesse-nentilla/",
         "note": null,
         "byRiver": true
       },
@@ -3882,6 +4039,30 @@
         "r": "Aude",
         "s": "T6 Défile de Pierre Lys",
         "page": "/rios/aude/t6-defile-de-pierre-lys/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "aude-t7-les-marides-carrefour",
+        "r": "Aude",
+        "s": "T7 Les Marides Carrefour",
+        "page": "/rios/aude/t7-les-marides-carrefour/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "aude-t8-zone-commerciale-carrefour-campagne-sur-aude",
+        "r": "Aude",
+        "s": "T8 Zone commerciale carrefour - Campagne Sur Aude",
+        "page": "/rios/aude/t8-zone-commerciale-carrefour-campagne-sur-aude/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "aude-t9-trebes-floure",
+        "r": "Aude",
+        "s": "T9 Trebes - Floure",
+        "page": "/rios/aude/t9-trebes-floure/",
         "note": null,
         "byRiver": true
       },
