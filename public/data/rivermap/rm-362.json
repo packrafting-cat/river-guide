@@ -98,6 +98,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=362",
     "rivermapGauge": "https://graph.rivermap.org/calibration/29068873-9baa-3991-a581-390ff321419c.Q"
   },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes",
+    "Ecrins"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -120,11 +126,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Provenza-Alpes-Costa Azul",
-    "Hautes-Alpes",
-    "Alpes",
-    "Ecrins"
-  ]
+  }
 }

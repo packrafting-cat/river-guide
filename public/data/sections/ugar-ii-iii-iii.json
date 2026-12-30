@@ -56,6 +56,12 @@
   "links": {
     "bhWhiteWater": "https://white-water.ba/rivers/ugar"
   },
+  "zones": [
+    "Federación de Bosnia y Herzegovina",
+    "Cantón de Bosnia Central",
+    "República Srpska",
+    "Banja Luka"
+  ],
   "countries": null,
   "track": {
     "km": 16.39,
@@ -70,11 +76,5 @@
     "max": 4,
     "text": "3–4 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Federación de Bosnia y Herzegovina",
-    "Cantón de Bosnia Central",
-    "República Srpska",
-    "Banja Luka"
-  ]
+  }
 }

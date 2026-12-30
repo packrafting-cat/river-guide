@@ -74,6 +74,9 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "La Rioja"
+  ],
   "countries": null,
   "track": {
     "km": 5.85,
@@ -88,8 +91,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "La Rioja"
-  ]
+  }
 }

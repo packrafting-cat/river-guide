@@ -611,6 +611,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Durmitor",
+    "Pljevlja",
+    "Plužine"
+  ],
   "countries": null,
   "track": {
     "km": 72.01,
@@ -632,10 +637,5 @@
     "max": 12,
     "text": "8,5–12 h (varias jornadas)",
     "basis": "pendiente media de 3,6 m/km y dificultad"
-  },
-  "zones": [
-    "Durmitor",
-    "Pljevlja",
-    "Plužine"
-  ]
+  }
 }

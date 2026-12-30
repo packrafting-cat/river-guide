@@ -90,6 +90,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4951",
     "rivermapGauge": "https://graph.rivermap.org/calibration/aefaee74-e416-4279-a4cd-aaf2ee0385af"
   },
+  "zones": [
+    "Escocia",
+    "Aberdeenshire",
+    "Aberdeen"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"
@@ -115,10 +120,5 @@
     "max": 4,
     "text": "2,5–4 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Escocia",
-    "Aberdeenshire",
-    "Aberdeen"
-  ]
+  }
 }

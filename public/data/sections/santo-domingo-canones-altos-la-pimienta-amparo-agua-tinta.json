@@ -57,14 +57,14 @@
   "links": {
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/sd-upper.html"
   },
+  "zones": [
+    "Chiapas"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/santo-domingo/canones-altos-la-pimienta-amparo-agua-tinta/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Chiapas"
-  ]
+  "durationEst": null
 }

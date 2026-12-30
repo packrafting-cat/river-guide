@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4839",
     "rivermapGauge": "https://graph.rivermap.org/calibration/dd611f58-c440-5574-949f-ab359af0a091.H"
   },
+  "zones": [
+    "Escocia",
+    "South Ayrshire"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"
@@ -111,9 +115,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Escocia",
-    "South Ayrshire"
-  ]
+  }
 }

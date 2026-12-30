@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3340",
     "rivermapGauge": "https://graph.rivermap.org/calibration/43abdee4-252a-4a15-8c15-b150bebc7c74"
   },
+  "zones": [
+    "Piamonte",
+    "Cuneo",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -92,10 +97,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Piamonte",
-    "Cuneo",
-    "Alpes"
-  ]
+  }
 }

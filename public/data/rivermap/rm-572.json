@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=572",
     "rivermapGauge": "https://graph.rivermap.org/calibration/ed5aa998-c1ac-4cbe-8ba1-5fa5140fa353.Q"
   },
+  "zones": [
+    "Goriška",
+    "Alpes",
+    "Alpes Julianos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Goriška",
-    "Alpes",
-    "Alpes Julianos"
-  ]
+  }
 }

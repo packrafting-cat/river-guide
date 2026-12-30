@@ -70,6 +70,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=617",
     "rivermapGauge": "https://graph.rivermap.org/calibration/9df4e3fa-abb0-30e2-8e8c-7442e9fcdc47"
   },
+  "zones": [
+    "Peloponeso"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -92,8 +95,5 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Peloponeso"
-  ]
+  }
 }

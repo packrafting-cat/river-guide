@@ -96,6 +96,10 @@
   "companions": [
     "david-fabregat"
   ],
+  "zones": [
+    "Comunitat Valenciana",
+    "Castellón"
+  ],
   "countries": null,
   "track": {
     "km": 3.72,
@@ -121,9 +125,5 @@
       "why": null,
       "contact": null
     }
-  ],
-  "zones": [
-    "Comunitat Valenciana",
-    "Castellón"
   ]
 }

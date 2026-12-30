@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3084",
     "rivermapGauge": "https://graph.rivermap.org/calibration/48534fed-6f90-4f80-a84a-5f7b3f93404d.H"
   },
+  "zones": [
+    "Toscana",
+    "Massa-Carrara",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Toscana",
-    "Massa-Carrara",
-    "Apeninos"
-  ]
+  }
 }

@@ -79,6 +79,9 @@
     "lluis-carbo"
   ],
   "companionsOthers": 1,
+  "zones": [
+    "Adjara"
+  ],
   "countries": null,
   "track": {
     "km": 7.32,
@@ -93,8 +96,5 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Adjara"
-  ]
+  }
 }

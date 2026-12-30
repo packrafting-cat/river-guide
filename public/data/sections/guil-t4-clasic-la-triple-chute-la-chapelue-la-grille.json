@@ -371,6 +371,13 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes",
+    "Queyras"
+  ],
   "countries": null,
   "track": {
     "km": 5.08,
@@ -395,12 +402,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "pendiente media de 18,7 m/km y dificultad"
-  },
-  "zones": [
-    "Ecrins",
-    "Provenza-Alpes-Costa Azul",
-    "Hautes-Alpes",
-    "Alpes",
-    "Queyras"
-  ]
+  }
 }

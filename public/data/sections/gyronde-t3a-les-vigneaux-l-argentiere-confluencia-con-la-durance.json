@@ -171,6 +171,12 @@
     "kim-saemen"
   ],
   "companionsOthers": 1,
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes"
+  ],
   "countries": null,
   "track": {
     "km": 2.99,
@@ -192,11 +198,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "pendiente media de 16,7 m/km y dificultad"
-  },
-  "zones": [
-    "Ecrins",
-    "Provenza-Alpes-Costa Azul",
-    "Hautes-Alpes",
-    "Alpes"
-  ]
+  }
 }

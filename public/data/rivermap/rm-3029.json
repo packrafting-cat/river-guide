@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3029",
     "rivermapGauge": "https://graph.rivermap.org/calibration/ca10125a-2ff6-4fd8-8e1a-e049b7ac08c1.H"
   },
+  "zones": [
+    "Emilia-Romaña",
+    "Parma",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Emilia-Romaña",
-    "Parma",
-    "Apeninos"
-  ]
+  }
 }

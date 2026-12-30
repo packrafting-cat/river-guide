@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=86",
     "rivermapGauge": "https://graph.rivermap.org/calibration/c7c9aef5-1f9b-541e-b785-645acaa65c1a.Q"
   },
+  "zones": [
+    "Appenzell Rodas Exteriores",
+    "San Galo"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,9 +112,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Appenzell Rodas Exteriores",
-    "San Galo"
-  ]
+  }
 }

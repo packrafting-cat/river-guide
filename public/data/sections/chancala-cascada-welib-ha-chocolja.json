@@ -57,14 +57,14 @@
   "links": {
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/chancala.html"
   },
+  "zones": [
+    "Chiapas"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/chancala/cascada-welib-ha-chocolja/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Chiapas"
-  ]
+  "durationEst": null
 }

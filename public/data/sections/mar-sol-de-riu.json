@@ -80,6 +80,13 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/178009728.kml"
   },
   "companions": [],
+  "zones": [
+    "Cataluña",
+    "Tarragona",
+    "Comunitat Valenciana",
+    "Castellón",
+    "Terres de l’Ebre"
+  ],
   "countries": [
     "España",
     "Catalunya"
@@ -98,12 +105,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "aguas sin corriente"
-  },
-  "zones": [
-    "Cataluña",
-    "Tarragona",
-    "Comunitat Valenciana",
-    "Castellón",
-    "Terres de l’Ebre"
-  ]
+  }
 }

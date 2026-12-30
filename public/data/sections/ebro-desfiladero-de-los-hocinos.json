@@ -79,6 +79,11 @@
     "riverApp": "https://www.riverapp.net/en/river/5c5437925782af3c9c9aa8da",
     "trailCode": "https://thetrailcode.com/rios/ebro/por-el-desfiladero-de-los-hocinos-hasta-el-puente-del-aire"
   },
+  "zones": [
+    "Las Merindades",
+    "Castilla y León",
+    "Burgos"
+  ],
   "countries": null,
   "track": {
     "km": 3.12,
@@ -93,10 +98,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Las Merindades",
-    "Castilla y León",
-    "Burgos"
-  ]
+  }
 }

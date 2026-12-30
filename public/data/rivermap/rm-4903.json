@@ -86,6 +86,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4903",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e03300e1-6dcf-43f8-aa8c-2ee2b34166e8.H"
   },
+  "zones": [
+    "Lacio",
+    "Viterbo",
+    "Umbría",
+    "Terni"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,11 +114,5 @@
     "max": 6.5,
     "text": "4,5–6,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Lacio",
-    "Viterbo",
-    "Umbría",
-    "Terni"
-  ]
+  }
 }

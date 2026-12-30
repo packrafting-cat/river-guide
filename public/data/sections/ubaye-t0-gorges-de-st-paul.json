@@ -106,16 +106,16 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ubaye",
     "riverApp": "https://www.riverapp.net/en/river/52a0e6a7e4b09e9f7f03a5e1"
   },
+  "zones": [
+    "Alpes",
+    "Provenza-Alpes-Costa Azul",
+    "Alpes-de-Haute-Provence"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/ubaye/t0-gorges-de-st-paul/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Alpes",
-    "Provenza-Alpes-Costa Azul",
-    "Alpes-de-Haute-Provence"
-  ]
+  "durationEst": null
 }

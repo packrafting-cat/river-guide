@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3003",
     "rivermapGauge": "https://graph.rivermap.org/calibration/797ba55d-5d58-486e-91f1-a6f1df55a6aa.H"
   },
+  "zones": [
+    "Emilia-Romaña",
+    "Forlì-Cesena",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Emilia-Romaña",
-    "Forlì-Cesena",
-    "Apeninos"
-  ]
+  }
 }

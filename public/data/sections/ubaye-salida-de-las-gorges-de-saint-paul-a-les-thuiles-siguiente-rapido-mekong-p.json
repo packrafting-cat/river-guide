@@ -464,6 +464,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Alpes-de-Haute-Provence",
+    "Alpes"
+  ],
   "countries": null,
   "track": {
     "km": 28.36,
@@ -485,10 +490,5 @@
     "max": 5,
     "text": "3,5–5 h",
     "basis": "pendiente media de 11,4 m/km y dificultad"
-  },
-  "zones": [
-    "Provenza-Alpes-Costa Azul",
-    "Alpes-de-Haute-Provence",
-    "Alpes"
-  ]
+  }
 }

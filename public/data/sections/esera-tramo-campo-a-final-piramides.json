@@ -198,6 +198,11 @@
     "daniel-morales",
     "fredy"
   ],
+  "zones": [
+    "Aragón",
+    "Huesca",
+    "Pirineos"
+  ],
   "countries": null,
   "track": {
     "km": 10.66,
@@ -212,10 +217,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Aragón",
-    "Huesca",
-    "Pirineos"
-  ]
+  }
 }

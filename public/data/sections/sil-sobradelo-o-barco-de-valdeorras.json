@@ -183,6 +183,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Galicia",
+    "Ourense"
+  ],
   "countries": null,
   "track": {
     "km": 8.21,
@@ -204,9 +208,5 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "pendiente media de 2,7 m/km y dificultad"
-  },
-  "zones": [
-    "Galicia",
-    "Ourense"
-  ]
+  }
 }

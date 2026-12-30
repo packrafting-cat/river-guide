@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=849",
     "rivermapGauge": "https://graph.rivermap.org/calibration/1f4fa967-8842-4bda-ba90-296bbe4535b8.Q"
   },
+  "zones": [
+    "Nueva Aquitania",
+    "Creuse"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -120,9 +124,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Nueva Aquitania",
-    "Creuse"
-  ]
+  }
 }

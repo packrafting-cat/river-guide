@@ -204,6 +204,9 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/173117901.kml"
   },
   "companions": [],
+  "zones": [
+    "Epiro"
+  ],
   "countries": null,
   "track": {
     "km": 48.44,
@@ -232,8 +235,5 @@
     "max": 9,
     "text": "6,5–9 h",
     "basis": "pendiente media de 2,4 m/km y dificultad y 26,8 km en bici"
-  },
-  "zones": [
-    "Epiro"
-  ]
+  }
 }

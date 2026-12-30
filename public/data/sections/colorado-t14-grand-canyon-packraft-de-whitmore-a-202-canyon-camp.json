@@ -426,6 +426,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Arizona",
+    "Gran Cañón"
+  ],
   "countries": null,
   "track": {
     "km": 22.25,
@@ -447,9 +451,5 @@
     "max": 6.5,
     "text": "4,5–6,5 h",
     "basis": "pendiente media de 1,2 m/km y dificultad"
-  },
-  "zones": [
-    "Arizona",
-    "Gran Cañón"
-  ]
+  }
 }

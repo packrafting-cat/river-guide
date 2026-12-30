@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4796",
     "rivermapGauge": "https://graph.rivermap.org/calibration/5b7abdb9-9713-5fa8-88e5-cc4fc7c7d693.H"
   },
+  "zones": [
+    "Escocia",
+    "Stirling"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"
@@ -111,9 +115,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Escocia",
-    "Stirling"
-  ]
+  }
 }

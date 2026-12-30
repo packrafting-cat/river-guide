@@ -98,6 +98,11 @@
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/tarn/parcours:1512",
     "riverApp": "https://www.riverapp.net/en/river/52a0c9e6e4b03f58295e70fc"
   },
+  "zones": [
+    "Occitania",
+    "Lozère",
+    "Cevennes"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/tarn/p1-les-sources-du-tarn/",
@@ -109,10 +114,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Occitania",
-    "Lozère",
-    "Cevennes"
-  ]
+  }
 }

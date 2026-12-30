@@ -178,6 +178,10 @@
     "miquel",
     "ivan-casanovas"
   ],
+  "zones": [
+    "Galicia",
+    "Lugo"
+  ],
   "countries": null,
   "track": {
     "km": 11.52,
@@ -199,9 +203,5 @@
     "max": 4,
     "text": "2,5–4 h",
     "basis": "pendiente media de 6,9 m/km y dificultad"
-  },
-  "zones": [
-    "Galicia",
-    "Lugo"
-  ]
+  }
 }

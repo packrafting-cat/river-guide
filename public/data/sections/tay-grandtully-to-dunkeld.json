@@ -348,6 +348,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Escocia",
+    "Perth y Kinross",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"
@@ -372,10 +377,5 @@
     "max": 6,
     "text": "4–6 h",
     "basis": "pendiente media de 0,8 m/km y dificultad"
-  },
-  "zones": [
-    "Escocia",
-    "Perth y Kinross",
-    "Highlands"
-  ]
+  }
 }

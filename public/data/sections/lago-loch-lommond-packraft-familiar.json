@@ -97,6 +97,12 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Escocia",
+    "Glasgow",
+    "Stirling",
+    "Highlands"
+  ],
   "countries": [
     "Escocia",
     "Reino Unido"
@@ -116,11 +122,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "aguas sin corriente"
-  },
-  "zones": [
-    "Escocia",
-    "Glasgow",
-    "Stirling",
-    "Highlands"
-  ]
+  }
 }

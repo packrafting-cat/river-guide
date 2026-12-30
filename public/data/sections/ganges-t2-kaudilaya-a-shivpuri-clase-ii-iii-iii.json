@@ -305,6 +305,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Uttarakhand",
+    "Himalaya"
+  ],
   "countries": null,
   "track": {
     "km": 18.92,
@@ -321,9 +325,5 @@
     "top": 11.5,
     "src": "gpx"
   },
-  "durationEst": null,
-  "zones": [
-    "Uttarakhand",
-    "Himalaya"
-  ]
+  "durationEst": null
 }

@@ -118,6 +118,13 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=1455"
   },
+  "zones": [
+    "Pirineos",
+    "Occitania",
+    "Hautes-Pyrénées",
+    "Nueva Aquitania",
+    "Pyrénées-Atlantiques"
+  ],
   "countries": null,
   "track": {
     "km": 12.23,
@@ -132,12 +139,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Pirineos",
-    "Occitania",
-    "Hautes-Pyrénées",
-    "Nueva Aquitania",
-    "Pyrénées-Atlantiques"
-  ]
+  }
 }

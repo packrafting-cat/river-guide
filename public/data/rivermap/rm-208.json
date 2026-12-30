@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=208",
     "rivermapGauge": "https://graph.rivermap.org/calibration/27c126bd-b086-445e-acdc-afa592db8cd6.Q"
   },
+  "zones": [
+    "Ginebra"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,8 +111,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Ginebra"
-  ]
+  }
 }

@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1340",
     "rivermapGauge": "https://graph.rivermap.org/calibration/11d1a0a7-2de3-5ca0-aa5f-b0ae248db1ec.Q"
   },
+  "zones": [
+    "Zúrich"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,8 +111,5 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Zúrich"
-  ]
+  }
 }

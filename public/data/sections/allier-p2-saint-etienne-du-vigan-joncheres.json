@@ -177,6 +177,12 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Haute-Loire",
+    "Occitania",
+    "Lozère"
+  ],
   "countries": null,
   "track": {
     "km": 5.64,
@@ -193,11 +199,5 @@
     "top": 14.7,
     "src": "gpx"
   },
-  "durationEst": null,
-  "zones": [
-    "Auvernia-Ródano-Alpes",
-    "Haute-Loire",
-    "Occitania",
-    "Lozère"
-  ]
+  "durationEst": null
 }

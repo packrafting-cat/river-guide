@@ -134,6 +134,9 @@
     "start": "gpx",
     "end": "gpx"
   },
+  "zones": [
+    "Samegrelo-Zemo Svaneti"
+  ],
   "countries": null,
   "track": {
     "km": 7.14,
@@ -150,8 +153,5 @@
     "top": 20.9,
     "src": "gpx"
   },
-  "durationEst": null,
-  "zones": [
-    "Samegrelo-Zemo Svaneti"
-  ]
+  "durationEst": null
 }

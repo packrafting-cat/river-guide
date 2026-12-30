@@ -162,6 +162,11 @@
     "wwGuide": "https://whitewater.guide/regions/337eaf3a-4242-11e8-aa0e-5f41c51264f7/sections/d9f17026-2925-11e9-b3c9-ef68b62d38b4",
     "trailCode": "https://thetrailcode.com/rios/neste-du-louron/la-central-de-avajan-a-la-presa-de-arreau"
   },
+  "zones": [
+    "Occitania",
+    "Hautes-Pyrénées",
+    "Pirineos"
+  ],
   "countries": null,
   "track": {
     "km": 9.47,
@@ -176,10 +181,5 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Occitania",
-    "Hautes-Pyrénées",
-    "Pirineos"
-  ]
+  }
 }

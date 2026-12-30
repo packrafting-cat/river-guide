@@ -168,6 +168,12 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Vjosa",
+    "Gjirokastër",
+    "Vlorë",
+    "Fier"
+  ],
   "countries": null,
   "track": {
     "km": 39.66,
@@ -189,11 +195,5 @@
     "max": 9.5,
     "text": "6,5–9,5 h (varias jornadas)",
     "basis": "pendiente media de 1,4 m/km y dificultad"
-  },
-  "zones": [
-    "Vjosa",
-    "Gjirokastër",
-    "Vlorë",
-    "Fier"
-  ]
+  }
 }

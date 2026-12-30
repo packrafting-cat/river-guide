@@ -101,16 +101,16 @@
   "links": {
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/d5c6c214-8f90-11ed-8fde-afd21870deef"
   },
+  "zones": [
+    "Galicia",
+    "Pontevedra",
+    "Ourense"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/mino/ola-de-frieira/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Galicia",
-    "Pontevedra",
-    "Ourense"
-  ]
+  "durationEst": null
 }

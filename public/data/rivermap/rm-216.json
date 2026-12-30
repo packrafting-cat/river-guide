@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=216",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f7a45758-eb72-58aa-aebc-1316d6e1a2be.Q"
   },
+  "zones": [
+    "Tesino",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,9 +112,5 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Tesino",
-    "Alpes"
-  ]
+  }
 }

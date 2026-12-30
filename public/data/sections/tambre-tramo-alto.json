@@ -57,6 +57,10 @@
   "links": {
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/ee7fbf06-034f-11f0-a8d2-4f4fbc27457b"
   },
+  "zones": [
+    "Galicia",
+    "A Coruña"
+  ],
   "countries": null,
   "track": {
     "km": 4.38,
@@ -71,9 +75,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Galicia",
-    "A Coruña"
-  ]
+  }
 }

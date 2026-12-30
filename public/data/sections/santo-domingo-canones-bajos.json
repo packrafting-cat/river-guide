@@ -55,6 +55,9 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Chiapas"
+  ],
   "countries": null,
   "track": {
     "km": 56.48,
@@ -69,8 +72,5 @@
     "max": 25,
     "text": "18–25 h (varias jornadas)",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Chiapas"
-  ]
+  }
 }

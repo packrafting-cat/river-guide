@@ -158,6 +158,11 @@
   ],
   "companionsOthers": 1,
   "repeats": 3,
+  "zones": [
+    "Aragón",
+    "Huesca",
+    "Pirineos"
+  ],
   "countries": null,
   "track": {
     "km": 6.46,
@@ -182,10 +187,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "pendiente media de 7,1 m/km y dificultad"
-  },
-  "zones": [
-    "Aragón",
-    "Huesca",
-    "Pirineos"
-  ]
+  }
 }

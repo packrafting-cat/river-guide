@@ -86,6 +86,13 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3000",
     "rivermapGauge": "https://graph.rivermap.org/calibration/72381bb7-1577-407b-b373-fdfeb2552916.H"
   },
+  "zones": [
+    "Emilia-Romaña",
+    "Piacenza",
+    "Liguria",
+    "Génova",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,12 +115,5 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Emilia-Romaña",
-    "Piacenza",
-    "Liguria",
-    "Génova",
-    "Apeninos"
-  ]
+  }
 }

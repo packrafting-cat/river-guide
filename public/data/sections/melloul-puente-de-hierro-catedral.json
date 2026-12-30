@@ -146,6 +146,10 @@
     "jules-galende",
     "miquel"
   ],
+  "zones": [
+    "Atlas Medio",
+    "Beni Mellal-Jenifra"
+  ],
   "countries": null,
   "track": {
     "km": 6.17,
@@ -167,9 +171,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "pendiente media de 15,6 m/km y dificultad"
-  },
-  "zones": [
-    "Atlas Medio",
-    "Beni Mellal-Jenifra"
-  ]
+  }
 }

@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4793",
     "rivermapGauge": "https://graph.rivermap.org/calibration/80bb8434-858b-3fb6-94df-34534bb47d36.H"
   },
+  "zones": [
+    "Sajonia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,8 +111,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Sajonia"
-  ]
+  }
 }

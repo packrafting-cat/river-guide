@@ -58,6 +58,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=608"
   },
+  "zones": [
+    "Grecia Occidental",
+    "Peloponeso"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -80,9 +84,5 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Grecia Occidental",
-    "Peloponeso"
-  ]
+  }
 }

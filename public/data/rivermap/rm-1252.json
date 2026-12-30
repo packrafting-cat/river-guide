@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1252",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e0bf709e-8fa6-44b3-a5bd-a995cb2f411c.Q"
   },
+  "zones": [
+    "Occitania",
+    "Gard",
+    "Cevennes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Occitania",
-    "Gard",
-    "Cevennes"
-  ]
+  }
 }

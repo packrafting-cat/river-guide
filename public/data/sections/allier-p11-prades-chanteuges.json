@@ -133,6 +133,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Haute-Loire"
+  ],
   "countries": null,
   "track": {
     "km": 8.18,
@@ -149,9 +153,5 @@
     "top": 5.7,
     "src": "gpx"
   },
-  "durationEst": null,
-  "zones": [
-    "Auvernia-Ródano-Alpes",
-    "Haute-Loire"
-  ]
+  "durationEst": null
 }

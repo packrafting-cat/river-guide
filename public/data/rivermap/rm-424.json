@@ -82,6 +82,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=424",
     "rivermapGauge": "https://graph.rivermap.org/calibration/08e29f3c-88cf-349a-9bac-603ea64ac85d"
   },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Alpes Marítimos",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -104,10 +109,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Provenza-Alpes-Costa Azul",
-    "Alpes Marítimos",
-    "Alpes"
-  ]
+  }
 }

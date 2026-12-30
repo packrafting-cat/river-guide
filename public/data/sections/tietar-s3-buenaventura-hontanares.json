@@ -101,6 +101,13 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Castilla y León",
+    "Ávila",
+    "Castilla-La Mancha",
+    "Toledo",
+    "Sierra de Gredos"
+  ],
   "countries": null,
   "track": {
     "km": 16.98,
@@ -110,12 +117,5 @@
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Castilla y León",
-    "Ávila",
-    "Castilla-La Mancha",
-    "Toledo",
-    "Sierra de Gredos"
-  ]
+  "durationEst": null
 }

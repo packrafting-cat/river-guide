@@ -53,6 +53,9 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Región de Murcia"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/segura/slalom-calasparra/",
@@ -60,8 +63,5 @@
   "slalom": true,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Región de Murcia"
-  ]
+  "durationEst": null
 }

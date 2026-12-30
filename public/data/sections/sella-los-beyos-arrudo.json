@@ -111,6 +111,10 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Asturias",
+    "Picos de Europa"
+  ],
   "countries": null,
   "track": {
     "km": 9.15,
@@ -125,9 +129,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Asturias",
-    "Picos de Europa"
-  ]
+  }
 }

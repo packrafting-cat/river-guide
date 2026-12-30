@@ -574,6 +574,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Oulanka",
+    "Laponia",
+    "Ostrobotnia del Norte"
+  ],
   "countries": null,
   "track": {
     "km": 22.33,
@@ -595,10 +600,5 @@
     "max": 9,
     "text": "6,5–9 h",
     "basis": "pendiente media de 2,5 m/km y dificultad"
-  },
-  "zones": [
-    "Oulanka",
-    "Laponia",
-    "Ostrobotnia del Norte"
-  ]
+  }
 }

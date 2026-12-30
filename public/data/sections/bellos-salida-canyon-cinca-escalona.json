@@ -74,6 +74,11 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Aragón",
+    "Huesca",
+    "Pirineos"
+  ],
   "countries": null,
   "track": {
     "km": 4.97,
@@ -88,10 +93,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Aragón",
-    "Huesca",
-    "Pirineos"
-  ]
+  }
 }

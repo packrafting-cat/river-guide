@@ -58,6 +58,9 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=616"
   },
+  "zones": [
+    "Grecia Central"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -80,8 +83,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Grecia Central"
-  ]
+  }
 }

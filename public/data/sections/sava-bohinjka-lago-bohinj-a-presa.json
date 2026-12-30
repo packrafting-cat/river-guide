@@ -310,6 +310,12 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Lago Bled",
+    "Alta Carniola",
+    "Alpes",
+    "Alpes Julianos"
+  ],
   "countries": null,
   "track": {
     "km": 18.74,
@@ -331,11 +337,5 @@
     "max": 4.5,
     "text": "3–4,5 h",
     "basis": "pendiente media de 2,7 m/km y dificultad"
-  },
-  "zones": [
-    "Lago Bled",
-    "Alta Carniola",
-    "Alpes",
-    "Alpes Julianos"
-  ]
+  }
 }

@@ -57,6 +57,9 @@
   "links": {
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/palestina.html"
   },
+  "zones": [
+    "Chiapas"
+  ],
   "countries": null,
   "track": {
     "km": 14.53,
@@ -71,8 +74,5 @@
     "max": 5,
     "text": "3,5–5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Chiapas"
-  ]
+  }
 }

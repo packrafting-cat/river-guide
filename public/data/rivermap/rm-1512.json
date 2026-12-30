@@ -58,6 +58,9 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=1512"
   },
+  "zones": [
+    "Innlandet"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -80,8 +83,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Innlandet"
-  ]
+  }
 }

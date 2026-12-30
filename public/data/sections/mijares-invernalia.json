@@ -155,6 +155,10 @@
   "auto": {
     "start": "gpx"
   },
+  "zones": [
+    "Aragón",
+    "Teruel"
+  ],
   "countries": null,
   "track": {
     "km": 0.97,
@@ -185,9 +189,5 @@
       "why": null,
       "contact": null
     }
-  ],
-  "zones": [
-    "Aragón",
-    "Teruel"
   ]
 }

@@ -194,6 +194,11 @@
     "trailCode": "https://thetrailcode.com/rios/isere/del-pont-des-raves-en-bourg-saint-maurice-a-la-base-de"
   },
   "companions": [],
+  "zones": [
+    "Alpes",
+    "Auvernia-Ródano-Alpes",
+    "Savoie"
+  ],
   "countries": null,
   "track": {
     "km": 0.93,
@@ -210,10 +215,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Alpes",
-    "Auvernia-Ródano-Alpes",
-    "Savoie"
-  ]
+  }
 }

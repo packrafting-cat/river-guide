@@ -134,6 +134,11 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177801176.kml"
   },
   "companions": [],
+  "zones": [
+    "Cantón del Jura",
+    "Borgoña-Franco Condado",
+    "Doubs"
+  ],
   "countries": [
     "Suiza-Francia",
     "Suiza",
@@ -166,10 +171,5 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "pendiente media de 7,3 m/km y dificultad y 9,3 km en bici"
-  },
-  "zones": [
-    "Cantón del Jura",
-    "Borgoña-Franco Condado",
-    "Doubs"
-  ]
+  }
 }

@@ -139,6 +139,11 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/bachelard",
     "riverApp": "https://www.riverapp.net/en/river/587a880e0229c8c529b6d9d0"
   },
+  "zones": [
+    "Alpes",
+    "Provenza-Alpes-Costa Azul",
+    "Alpes-de-Haute-Provence"
+  ],
   "countries": null,
   "track": {
     "km": 8.19,
@@ -153,10 +158,5 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Alpes",
-    "Provenza-Alpes-Costa Azul",
-    "Alpes-de-Haute-Provence"
-  ]
+  }
 }

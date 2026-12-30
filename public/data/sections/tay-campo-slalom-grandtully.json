@@ -220,6 +220,11 @@
   },
   "companions": [],
   "companionsOthers": 3,
+  "zones": [
+    "Escocia",
+    "Perth y Kinross",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"
@@ -238,10 +243,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Escocia",
-    "Perth y Kinross",
-    "Highlands"
-  ]
+  }
 }

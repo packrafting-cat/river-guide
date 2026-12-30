@@ -70,6 +70,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1269",
     "rivermapGauge": "https://graph.rivermap.org/calibration/cbd23586-a6ce-5619-b7ed-7ca79c1eec07"
   },
+  "zones": [
+    "Pequeña Polonia",
+    "Tatras"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -92,9 +96,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Pequeña Polonia",
-    "Tatras"
-  ]
+  }
 }

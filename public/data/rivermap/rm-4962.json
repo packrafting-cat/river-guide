@@ -58,6 +58,11 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=4962"
   },
+  "zones": [
+    "Umbría",
+    "Terni",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -80,10 +85,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Umbría",
-    "Terni",
-    "Apeninos"
-  ]
+  }
 }

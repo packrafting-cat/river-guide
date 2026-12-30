@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=945",
     "rivermapGauge": "https://graph.rivermap.org/calibration/99f9cc38-1d44-4631-ac19-688d4faf814b.Q"
   },
+  "zones": [
+    "Estiria",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,9 +112,5 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Estiria",
-    "Alpes"
-  ]
+  }
 }

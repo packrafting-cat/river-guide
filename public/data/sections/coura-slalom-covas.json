@@ -54,6 +54,9 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Viana do Castelo"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/coura/slalom-covas/",
@@ -61,8 +64,5 @@
   "slalom": true,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Viana do Castelo"
-  ]
+  "durationEst": null
 }

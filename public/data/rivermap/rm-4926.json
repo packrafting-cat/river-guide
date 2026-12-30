@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4926",
     "rivermapGauge": "https://graph.rivermap.org/calibration/c22f7b73-a0e0-53f4-a302-7b8151102cbe.Q"
   },
+  "zones": [
+    "Friburgo"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,8 +111,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Friburgo"
-  ]
+  }
 }

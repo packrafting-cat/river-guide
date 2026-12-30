@@ -194,6 +194,9 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Shkodër"
+  ],
   "countries": null,
   "track": {
     "km": 4.16,
@@ -215,8 +218,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "pendiente media de 37,5 m/km y dificultad"
-  },
-  "zones": [
-    "Shkodër"
-  ]
+  }
 }

@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1546",
     "rivermapGauge": "https://graph.rivermap.org/calibration/3fabe884-b11a-4be5-9f5d-edb37d90b61b.Q"
   },
+  "zones": [
+    "Zlín"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,8 +111,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Zlín"
-  ]
+  }
 }

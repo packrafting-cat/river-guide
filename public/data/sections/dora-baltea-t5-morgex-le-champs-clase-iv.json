@@ -212,6 +212,10 @@
     "javi-de-alicante",
     "alvaro"
   ],
+  "zones": [
+    "Alpes",
+    "Valle de Aosta"
+  ],
   "countries": null,
   "track": {
     "km": 4.13,
@@ -226,9 +230,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Alpes",
-    "Valle de Aosta"
-  ]
+  }
 }

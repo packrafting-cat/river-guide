@@ -264,6 +264,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Alpes Julianos",
+    "Goriška",
+    "Alpes"
+  ],
   "countries": null,
   "track": {
     "km": 8.48,
@@ -285,10 +290,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "pendiente media de 6,4 m/km y dificultad"
-  },
-  "zones": [
-    "Alpes Julianos",
-    "Goriška",
-    "Alpes"
-  ]
+  }
 }

@@ -330,6 +330,12 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Triglav",
+    "Goriška",
+    "Alpes",
+    "Alpes Julianos"
+  ],
   "countries": null,
   "track": {
     "km": 5.46,
@@ -351,11 +357,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "pendiente media de 5,6 m/km y dificultad"
-  },
-  "zones": [
-    "Triglav",
-    "Goriška",
-    "Alpes",
-    "Alpes Julianos"
-  ]
+  }
 }

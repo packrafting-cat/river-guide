@@ -619,6 +619,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Durmitor",
+    "Žabljak",
+    "Pljevlja"
+  ],
   "countries": null,
   "track": {
     "km": 72.01,
@@ -640,10 +645,5 @@
     "max": 4.5,
     "text": "3–4,5 h",
     "basis": "pendiente media de 4,6 m/km y dificultad"
-  },
-  "zones": [
-    "Durmitor",
-    "Žabljak",
-    "Pljevlja"
-  ]
+  }
 }

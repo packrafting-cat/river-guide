@@ -188,6 +188,11 @@
   },
   "companions": [],
   "companionsOthers": 3,
+  "zones": [
+    "Escocia",
+    "Perth y Kinross",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"
@@ -197,10 +202,5 @@
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Escocia",
-    "Perth y Kinross",
-    "Highlands"
-  ]
+  "durationEst": null
 }

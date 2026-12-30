@@ -89,6 +89,11 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/182848992.kml"
   },
   "companions": [],
+  "zones": [
+    "Occitania",
+    "Hérault",
+    "Aude"
+  ],
   "countries": null,
   "track": {
     "km": 4.05,
@@ -105,10 +110,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "aguas sin corriente"
-  },
-  "zones": [
-    "Occitania",
-    "Hérault",
-    "Aude"
-  ]
+  }
 }

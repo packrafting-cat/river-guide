@@ -87,6 +87,9 @@
     "photos": "https://photos.app.goo.gl/MCtgaBzA4xmF5HQo6",
     "wwGuide": "https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/c919ee98-deb3-11ed-a4bd-6b1fa54ab45d"
   },
+  "zones": [
+    "Epiro"
+  ],
   "countries": null,
   "track": {
     "km": 2.33,
@@ -101,8 +104,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Epiro"
-  ]
+  }
 }

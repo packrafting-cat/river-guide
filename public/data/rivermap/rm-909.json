@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=909",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f37f1243-c2bc-4567-91ef-5754e872ec21.Q"
   },
+  "zones": [
+    "Salzburgo",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -120,9 +124,5 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Salzburgo",
-    "Alpes"
-  ]
+  }
 }

@@ -137,6 +137,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Galicia",
+    "Pontevedra",
+    "Viana do Castelo"
+  ],
   "countries": [
     "España-Portugal",
     "España",
@@ -162,10 +167,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "pendiente media de 4 m/km y dificultad"
-  },
-  "zones": [
-    "Galicia",
-    "Pontevedra",
-    "Viana do Castelo"
-  ]
+  }
 }

@@ -388,6 +388,12 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes",
+    "Ecrins"
+  ],
   "countries": null,
   "track": {
     "km": 38.07,
@@ -419,11 +425,5 @@
     "max": 6,
     "text": "4,5–6 h",
     "basis": "pendiente media de 4,2 m/km y dificultad"
-  },
-  "zones": [
-    "Provenza-Alpes-Costa Azul",
-    "Hautes-Alpes",
-    "Alpes",
-    "Ecrins"
-  ]
+  }
 }

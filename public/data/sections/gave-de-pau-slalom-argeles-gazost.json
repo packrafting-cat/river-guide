@@ -70,6 +70,11 @@
   "links": {
     "eauxVives": "https://www.eauxvives.org/fr/slalom/voir/argeles-gazost"
   },
+  "zones": [
+    "Occitania",
+    "Hautes-Pyrénées",
+    "Pirineos"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/gave-de-pau/slalom-argeles-gazost/",
@@ -77,10 +82,5 @@
   "slalom": true,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Occitania",
-    "Hautes-Pyrénées",
-    "Pirineos"
-  ]
+  "durationEst": null
 }

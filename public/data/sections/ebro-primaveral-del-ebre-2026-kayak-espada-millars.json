@@ -94,6 +94,11 @@
     "riverApp": "https://www.riverapp.net/en/river/5c5437925782af3c9c9aa8da"
   },
   "companions": [],
+  "zones": [
+    "Cataluña",
+    "Tarragona",
+    "Terres de l’Ebre"
+  ],
   "countries": [
     "España",
     "Catalunya"
@@ -111,10 +116,5 @@
     "max": 5.5,
     "text": "4–5,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Cataluña",
-    "Tarragona",
-    "Terres de l’Ebre"
-  ]
+  }
 }

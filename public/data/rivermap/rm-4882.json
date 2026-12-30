@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4882",
     "rivermapGauge": "https://graph.rivermap.org/calibration/889bb8d1-ebb9-47bf-b00f-5f93880f6670.H"
   },
+  "zones": [
+    "Escocia",
+    "Edimburgo"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"
@@ -123,9 +127,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Escocia",
-    "Edimburgo"
-  ]
+  }
 }

@@ -94,6 +94,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5043",
     "rivermapGauge": "https://graph.rivermap.org/calibration/3c8528b3-fd9a-4c21-9948-e78345a2a264.Q"
   },
+  "zones": [
+    "Navarra",
+    "Pirineos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,9 +112,5 @@
     "indirect": false,
     "date": "2026-12-21"
   },
-  "durationEst": null,
-  "zones": [
-    "Navarra",
-    "Pirineos"
-  ]
+  "durationEst": null
 }

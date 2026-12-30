@@ -119,6 +119,12 @@
     "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d5bfcdcc-2925-11e9-b3c9-8bb14ecfd601",
     "trailCode": "https://thetrailcode.com/rios/durance/del-puente-de-rochebrune-a-tallard"
   },
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes"
+  ],
   "countries": null,
   "track": {
     "km": 13.81,
@@ -133,11 +139,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Ecrins",
-    "Provenza-Alpes-Costa Azul",
-    "Hautes-Alpes",
-    "Alpes"
-  ]
+  }
 }

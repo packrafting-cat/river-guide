@@ -91,6 +91,13 @@
     "trailCode": "https://thetrailcode.com/rios/senia/del-puente-de-la-carretera-nacional-a-sol-de-riu"
   },
   "companions": [],
+  "zones": [
+    "Cataluña",
+    "Tarragona",
+    "Comunitat Valenciana",
+    "Castellón",
+    "Terres de l’Ebre"
+  ],
   "countries": [
     "España",
     "Catalunya"
@@ -115,12 +122,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "pendiente media de 5,2 m/km y dificultad"
-  },
-  "zones": [
-    "Cataluña",
-    "Tarragona",
-    "Comunitat Valenciana",
-    "Castellón",
-    "Terres de l’Ebre"
-  ]
+  }
 }

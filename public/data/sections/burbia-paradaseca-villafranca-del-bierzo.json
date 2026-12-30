@@ -111,6 +111,10 @@
     "miquel",
     "ivan-casanovas"
   ],
+  "zones": [
+    "Castilla y León",
+    "León"
+  ],
   "countries": null,
   "track": {
     "km": 8.79,
@@ -132,9 +136,5 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "pendiente media de 11,8 m/km y dificultad"
-  },
-  "zones": [
-    "Castilla y León",
-    "León"
-  ]
+  }
 }

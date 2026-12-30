@@ -57,6 +57,9 @@
   "links": {
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/tzaconeja.html"
   },
+  "zones": [
+    "Chiapas"
+  ],
   "countries": null,
   "track": {
     "km": 22.99,
@@ -71,8 +74,5 @@
     "max": 5.5,
     "text": "4–5,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Chiapas"
-  ]
+  }
 }

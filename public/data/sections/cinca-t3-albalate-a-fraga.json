@@ -153,6 +153,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Aragón",
+    "Huesca"
+  ],
   "countries": null,
   "track": {
     "km": 33.54,
@@ -174,9 +178,5 @@
     "max": 10,
     "text": "7–10 h (varias jornadas)",
     "basis": "pendiente media de 2,3 m/km y dificultad"
-  },
-  "zones": [
-    "Aragón",
-    "Huesca"
-  ]
+  }
 }

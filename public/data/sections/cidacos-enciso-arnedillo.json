@@ -84,6 +84,9 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "La Rioja"
+  ],
   "countries": null,
   "track": {
     "km": 10.51,
@@ -93,8 +96,5 @@
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "La Rioja"
-  ]
+  "durationEst": null
 }

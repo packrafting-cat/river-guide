@@ -227,6 +227,11 @@
       "src": "auto"
     }
   ],
+  "zones": [
+    "Occitania",
+    "Pyrénées-Orientales",
+    "Pirineos"
+  ],
   "countries": null,
   "track": {
     "km": 6.7,
@@ -251,10 +256,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "pendiente media de 19,9 m/km y dificultad"
-  },
-  "zones": [
-    "Occitania",
-    "Pyrénées-Orientales",
-    "Pirineos"
-  ]
+  }
 }

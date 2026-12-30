@@ -128,6 +128,9 @@
   },
   "companions": [],
   "companionsOthers": 1,
+  "zones": [
+    "Utah"
+  ],
   "countries": null,
   "track": {
     "km": 285.87,
@@ -156,8 +159,5 @@
     "max": 85.5,
     "text": "60,5–85,5 h (varias jornadas)",
     "basis": "pendiente media de 0,1 m/km y dificultad y 149,7 km a pie"
-  },
-  "zones": [
-    "Utah"
-  ]
+  }
 }

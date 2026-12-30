@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3115",
     "rivermapGauge": "https://graph.rivermap.org/calibration/01d5e4a4-a1ce-43ff-92cf-89a0c5c93caa.H"
   },
+  "zones": [
+    "Lombardía",
+    "Sondrio",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Lombardía",
-    "Sondrio",
-    "Alpes"
-  ]
+  }
 }

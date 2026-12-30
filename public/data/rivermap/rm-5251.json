@@ -98,6 +98,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5251",
     "rivermapGauge": "https://graph.rivermap.org/calibration/7be54328-2d42-543a-afa1-1a31237beb05.H"
   },
+  "zones": [
+    "Alta Austria"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -115,8 +118,5 @@
     "indirect": false,
     "date": "2026-12-21"
   },
-  "durationEst": null,
-  "zones": [
-    "Alta Austria"
-  ]
+  "durationEst": null
 }

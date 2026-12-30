@@ -89,6 +89,10 @@
   "links": {
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/59336508-99f4-11ee-8429-8b26fe41f191"
   },
+  "zones": [
+    "Galicia",
+    "Pontevedra"
+  ],
   "countries": null,
   "track": {
     "km": 5.27,
@@ -103,9 +107,5 @@
     "max": 2,
     "text": "1–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Galicia",
-    "Pontevedra"
-  ]
+  }
 }

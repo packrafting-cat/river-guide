@@ -71,16 +71,16 @@
     "riverApp": "https://www.riverapp.net/en/river/5c5437885782af3c9c9aa8cf",
     "trailCode": "https://thetrailcode.com/rios/cinca/la-presa-de-laspuna-en-lafortunada-al-puente-de-ainsa"
   },
+  "zones": [
+    "Aragón",
+    "Huesca",
+    "Pirineos"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/cinca/t0-de-hospital-a-ainsa/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Aragón",
-    "Huesca",
-    "Pirineos"
-  ]
+  "durationEst": null
 }

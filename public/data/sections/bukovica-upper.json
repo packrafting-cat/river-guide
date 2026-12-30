@@ -146,6 +146,9 @@
     "wwGuide": "https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/a92e8eac-400a-11f1-8093-1f3521885710",
     "trailCode": "https://thetrailcode.com/rios/bukovica/sector-superior-hasta-el-inicio-del-bukovica-inferior"
   },
+  "zones": [
+    "Šavnik"
+  ],
   "countries": null,
   "track": {
     "km": 7.49,
@@ -160,8 +163,5 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Šavnik"
-  ]
+  }
 }

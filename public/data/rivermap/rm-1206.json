@@ -58,6 +58,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=1206"
   },
+  "zones": [
+    "Nueva Aquitania",
+    "Creuse"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -75,9 +79,5 @@
     "indirect": false,
     "date": "2026-12-21"
   },
-  "durationEst": null,
-  "zones": [
-    "Nueva Aquitania",
-    "Creuse"
-  ]
+  "durationEst": null
 }

@@ -98,6 +98,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5042",
     "rivermapGauge": "https://graph.rivermap.org/calibration/83d4734e-35f3-3f50-bed7-62ee35f6bd4d.H"
   },
+  "zones": [
+    "Nueva Aquitania",
+    "Pyrénées-Atlantiques",
+    "Pirineos",
+    "País Vasco francés"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -120,11 +126,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Nueva Aquitania",
-    "Pyrénées-Atlantiques",
-    "Pirineos",
-    "País Vasco francés"
-  ]
+  }
 }

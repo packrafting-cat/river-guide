@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1003",
     "rivermapGauge": "https://graph.rivermap.org/calibration/5c0dffdc-aec5-4400-aae7-2de444654097.H"
   },
+  "zones": [
+    "Occitania",
+    "Aveyron"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -120,9 +124,5 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Occitania",
-    "Aveyron"
-  ]
+  }
 }

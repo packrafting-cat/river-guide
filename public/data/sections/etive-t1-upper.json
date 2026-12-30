@@ -177,6 +177,12 @@
     "riverApp": "https://www.riverapp.net/en/river/6a7dcaa30fab2e84ba6f1ac1",
     "trailCode": "https://thetrailcode.com/rios/etive/upper-etive-desde-el-puente-de-kingshouse"
   },
+  "zones": [
+    "Escocia",
+    "Highland",
+    "Argyll y Bute",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"
@@ -191,11 +197,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Escocia",
-    "Highland",
-    "Argyll y Bute",
-    "Highlands"
-  ]
+  }
 }

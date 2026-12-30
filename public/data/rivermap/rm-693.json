@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=693",
     "rivermapGauge": "https://graph.rivermap.org/calibration/eb768742-28aa-47a8-8d82-f5a69b27a0f5.Q"
   },
+  "zones": [
+    "Trentino-Alto Adigio",
+    "Bolzano",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Trentino-Alto Adigio",
-    "Bolzano",
-    "Alpes"
-  ]
+  }
 }

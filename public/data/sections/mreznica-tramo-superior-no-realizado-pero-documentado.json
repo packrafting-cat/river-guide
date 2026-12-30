@@ -260,6 +260,9 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Karlovac"
+  ],
   "countries": null,
   "track": {
     "km": 3.15,
@@ -281,8 +284,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "pendiente media de 8,2 m/km y dificultad"
-  },
-  "zones": [
-    "Karlovac"
-  ]
+  }
 }

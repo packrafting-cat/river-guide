@@ -57,6 +57,11 @@
     "bhWhiteWater": "https://white-water.ba/rivers/cehotina",
     "bhWhiteWaterGpx": "https://white-water.ba/static/media/cehotina.ceb231aa8b6845575663.gpx"
   },
+  "zones": [
+    "Bosnia Oriental",
+    "República Srpska",
+    "Foča"
+  ],
   "countries": null,
   "track": {
     "km": 24.51,
@@ -71,10 +76,5 @@
     "max": 11,
     "text": "7,5–11 h (varias jornadas)",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Bosnia Oriental",
-    "República Srpska",
-    "Foča"
-  ]
+  }
 }

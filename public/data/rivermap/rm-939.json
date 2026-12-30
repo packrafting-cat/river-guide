@@ -70,6 +70,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=939",
     "rivermapGauge": "https://graph.rivermap.org/calibration/ed76798b-8487-5c07-9a9c-73c554bf6f9d"
   },
+  "zones": [
+    "Alta Austria",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -92,9 +96,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Alta Austria",
-    "Alpes"
-  ]
+  }
 }

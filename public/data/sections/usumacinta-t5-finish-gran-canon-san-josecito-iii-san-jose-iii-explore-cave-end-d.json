@@ -74,6 +74,10 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1yqz_zsgtJPGtLDJSlq2r-3uLSguzuik",
     "trailCode": "https://thetrailcode.com/rios/usumacinta/francisco-i-madero-al-puente-de-boca-del-cerro"
   },
+  "zones": [
+    "Chiapas",
+    "Tabasco"
+  ],
   "countries": null,
   "track": {
     "km": 25.13,
@@ -88,9 +92,5 @@
     "max": 6.5,
     "text": "4,5–6,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Chiapas",
-    "Tabasco"
-  ]
+  }
 }

@@ -178,6 +178,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Aragón",
+    "Huesca",
+    "Pirineos"
+  ],
   "countries": null,
   "track": {
     "km": 4.67,
@@ -194,10 +199,5 @@
     "top": 34.1,
     "src": "gpx"
   },
-  "durationEst": null,
-  "zones": [
-    "Aragón",
-    "Huesca",
-    "Pirineos"
-  ]
+  "durationEst": null
 }

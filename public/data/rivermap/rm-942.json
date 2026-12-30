@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=942",
     "rivermapGauge": "https://graph.rivermap.org/calibration/1cc0496a-e32a-5d9f-b479-e3066a0b83b5.H"
   },
+  "zones": [
+    "Salzburgo",
+    "Estiria",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -120,10 +125,5 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Salzburgo",
-    "Estiria",
-    "Alpes"
-  ]
+  }
 }

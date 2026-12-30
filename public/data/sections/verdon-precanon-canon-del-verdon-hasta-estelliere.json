@@ -427,6 +427,13 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Alpes Marítimos",
+    "Alpes-de-Haute-Provence",
+    "Var",
+    "Alpes"
+  ],
   "countries": null,
   "track": {
     "km": 14.14,
@@ -443,12 +450,5 @@
     "top": 19.6,
     "src": "gpx"
   },
-  "durationEst": null,
-  "zones": [
-    "Provenza-Alpes-Costa Azul",
-    "Alpes Marítimos",
-    "Alpes-de-Haute-Provence",
-    "Var",
-    "Alpes"
-  ]
+  "durationEst": null
 }

@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4852",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e8cc4fd4-f1e8-5364-ac74-cc385ac636ce.H"
   },
+  "zones": [
+    "Escocia",
+    "Perth y Kinross",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"
@@ -111,10 +116,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Escocia",
-    "Perth y Kinross",
-    "Highlands"
-  ]
+  }
 }

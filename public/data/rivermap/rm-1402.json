@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1402",
     "rivermapGauge": "https://graph.rivermap.org/calibration/b593d6d3-2b56-587a-aafd-49399e8cec2d.Q"
   },
+  "zones": [
+    "Innlandet"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -100,8 +103,5 @@
     "indirect": true,
     "date": "2026-12-21"
   },
-  "durationEst": null,
-  "zones": [
-    "Innlandet"
-  ]
+  "durationEst": null
 }

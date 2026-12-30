@@ -120,6 +120,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Epiro",
+    "Macedonia Occidental"
+  ],
   "countries": null,
   "track": {
     "km": 9.24,
@@ -141,9 +145,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "pendiente media de 4,4 m/km y dificultad"
-  },
-  "zones": [
-    "Epiro",
-    "Macedonia Occidental"
-  ]
+  }
 }

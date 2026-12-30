@@ -109,6 +109,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1491",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/esca"
   },
+  "zones": [
+    "Navarra",
+    "Pirineos",
+    "Aragón",
+    "Zaragoza"
+  ],
   "countries": null,
   "track": {
     "km": 12.66,
@@ -123,11 +129,5 @@
     "max": 4,
     "text": "3–4 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Navarra",
-    "Pirineos",
-    "Aragón",
-    "Zaragoza"
-  ]
+  }
 }

@@ -391,6 +391,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Occitania",
+    "Aude",
+    "Pirineos"
+  ],
   "countries": null,
   "track": {
     "km": 3.17,
@@ -415,10 +420,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "pendiente media de 14,1 m/km y dificultad"
-  },
-  "zones": [
-    "Occitania",
-    "Aude",
-    "Pirineos"
-  ]
+  }
 }

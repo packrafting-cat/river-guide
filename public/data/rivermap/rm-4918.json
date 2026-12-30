@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4918",
     "rivermapGauge": "https://graph.rivermap.org/calibration/0783a911-508c-5047-a633-dd2eb07f8b47.Q"
   },
+  "zones": [
+    "Grisones",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,9 +112,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Grisones",
-    "Alpes"
-  ]
+  }
 }

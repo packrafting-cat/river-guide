@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1041",
     "rivermapGauge": "https://graph.rivermap.org/calibration/ae3d6ce3-1fe4-40aa-a4c9-dda365fca433.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Haute-Loire"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -120,9 +124,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Auvernia-Ródano-Alpes",
-    "Haute-Loire"
-  ]
+  }
 }

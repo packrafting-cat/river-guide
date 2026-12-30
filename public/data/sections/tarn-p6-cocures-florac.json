@@ -184,6 +184,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Occitania",
+    "Lozère",
+    "Cevennes"
+  ],
   "countries": null,
   "track": {
     "km": 3.53,
@@ -197,10 +202,5 @@
   },
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Occitania",
-    "Lozère",
-    "Cevennes"
-  ]
+  "durationEst": null
 }

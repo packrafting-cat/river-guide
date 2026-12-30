@@ -82,6 +82,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=721",
     "rivermapGauge": "https://graph.rivermap.org/calibration/5a1fc01b-3ea2-3bba-ac61-1ef8948d03e0"
   },
+  "zones": [
+    "Occitania",
+    "Hérault",
+    "Gard"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -104,10 +109,5 @@
     "max": 5,
     "text": "3,5–5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Occitania",
-    "Hérault",
-    "Gard"
-  ]
+  }
 }

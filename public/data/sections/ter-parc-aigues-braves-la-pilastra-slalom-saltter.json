@@ -135,6 +135,10 @@
   "companions": [
     "romeu"
   ],
+  "zones": [
+    "Cataluña",
+    "Girona"
+  ],
   "countries": [
     "España",
     "Catalunya"
@@ -142,17 +146,18 @@
   "track": {
     "km": 1,
     "matched": true,
-    "source": "gpx"
+    "source": "gpx",
+    "loop": true
   },
   "page": "/rios/ter/parc-aigues-braves-la-pilastra-slalom-saltter/",
   "engagement": null,
   "slalom": true,
   "split": null,
   "profile": {
-    "km": 1,
-    "drop": 18,
-    "grad": 17.6,
-    "top": 41.6,
+    "km": 0.6,
+    "drop": 20,
+    "grad": 35.6,
+    "top": 50.7,
     "src": "gpx"
   },
   "durationEst": {
@@ -160,9 +165,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Cataluña",
-    "Girona"
-  ]
+  }
 }

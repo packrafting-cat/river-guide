@@ -109,6 +109,11 @@
       "src": "auto"
     }
   ],
+  "zones": [
+    "Cataluña",
+    "Terres de l’Ebre",
+    "Tarragona"
+  ],
   "countries": [
     "España",
     "Catalunya"
@@ -133,10 +138,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "pendiente media de 0,1 m/km y dificultad"
-  },
-  "zones": [
-    "Cataluña",
-    "Terres de l’Ebre",
-    "Tarragona"
-  ]
+  }
 }

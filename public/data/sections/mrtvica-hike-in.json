@@ -111,6 +111,9 @@
     "riverApp": "https://www.riverapp.net/en/river/647f50490c31075056bc77ed",
     "trailCode": "https://thetrailcode.com/rios/mrtvica/seccion-con-aproximacion-a-pie"
   },
+  "zones": [
+    "Kolašin"
+  ],
   "countries": null,
   "track": {
     "km": 3.9,
@@ -125,8 +128,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Kolašin"
-  ]
+  }
 }

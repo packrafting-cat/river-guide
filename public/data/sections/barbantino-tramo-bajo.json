@@ -57,6 +57,10 @@
   "links": {
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/de65225a-0331-11f0-95e0-efb87e702dbe"
   },
+  "zones": [
+    "Galicia",
+    "Ourense"
+  ],
   "countries": null,
   "track": {
     "km": 6.21,
@@ -71,9 +75,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Galicia",
-    "Ourense"
-  ]
+  }
 }

@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5212",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f018c9c8-728a-4ebb-9c33-6199597f37de.Q"
   },
+  "zones": [
+    "Occitania",
+    "Ariège",
+    "Pirineos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -120,10 +125,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Occitania",
-    "Ariège",
-    "Pirineos"
-  ]
+  }
 }

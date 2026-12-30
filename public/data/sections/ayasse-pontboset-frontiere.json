@@ -158,6 +158,10 @@
     "wwGuide": "https://whitewater.guide/regions/337f5be2-4242-11e8-aa0e-3f61b7eeb291/sections/3479f5ac-4242-11e8-aa0e-3b24106f7d5c",
     "trailCode": "https://thetrailcode.com/rios/ayasse/pontboset-a-frontiere"
   },
+  "zones": [
+    "Alpes",
+    "Valle de Aosta"
+  ],
   "countries": null,
   "track": {
     "km": 0.78,
@@ -172,9 +176,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Alpes",
-    "Valle de Aosta"
-  ]
+  }
 }

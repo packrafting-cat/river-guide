@@ -145,6 +145,9 @@
     "riverApp": "https://www.riverapp.net/en/river/68a77611c721ca3f26c5bdaf",
     "trailCode": "https://thetrailcode.com/rios/bukovica/sector-inferior-desde-la-union-con-la-etapa-alta"
   },
+  "zones": [
+    "Šavnik"
+  ],
   "countries": null,
   "track": {
     "km": 7.96,
@@ -159,8 +162,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Šavnik"
-  ]
+  }
 }

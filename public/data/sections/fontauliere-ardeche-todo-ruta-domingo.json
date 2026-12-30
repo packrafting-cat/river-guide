@@ -214,6 +214,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Ardèche"
+  ],
   "countries": null,
   "track": {
     "km": 8.39,
@@ -238,9 +242,5 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "pendiente media de 11,5 m/km y dificultad"
-  },
-  "zones": [
-    "Auvernia-Ródano-Alpes",
-    "Ardèche"
-  ]
+  }
 }

@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4836",
     "rivermapGauge": "https://graph.rivermap.org/calibration/0680929c-4a68-4142-bda2-69f14d201133.H"
   },
+  "zones": [
+    "Escocia",
+    "Aberdeenshire",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"
@@ -111,10 +116,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Escocia",
-    "Aberdeenshire",
-    "Highlands"
-  ]
+  }
 }

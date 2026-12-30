@@ -52,14 +52,14 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Chiapas"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/los-cedros/los-cedros/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Chiapas"
-  ]
+  "durationEst": null
 }

@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4787",
     "rivermapGauge": "https://graph.rivermap.org/calibration/2aad93ab-ef1b-3dc9-87a2-505ef4b42d99.Q"
   },
+  "zones": [
+    "Moravia-Silesia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,8 +111,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Moravia-Silesia"
-  ]
+  }
 }

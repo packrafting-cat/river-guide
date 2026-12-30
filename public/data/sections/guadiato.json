@@ -73,6 +73,10 @@
   "links": {
     "trailCode": "https://thetrailcode.com/rios/guadiato/del-puente-de-los-arenales-al-puente-de-los-boquerones"
   },
+  "zones": [
+    "Andalucía",
+    "Córdoba"
+  ],
   "countries": null,
   "track": {
     "km": 13.45,
@@ -87,9 +91,5 @@
     "max": 4.5,
     "text": "3–4,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Andalucía",
-    "Córdoba"
-  ]
+  }
 }

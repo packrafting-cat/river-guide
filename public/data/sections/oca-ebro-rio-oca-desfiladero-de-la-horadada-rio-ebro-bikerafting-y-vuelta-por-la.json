@@ -97,6 +97,11 @@
     "photos": "https://photos.app.goo.gl/fxA1irQUj783Upg9A",
     "riverApp": "https://www.riverapp.net/en/river/5c5438cb5782af3c9c9aa961"
   },
+  "zones": [
+    "Las Merindades",
+    "Castilla y León",
+    "Burgos"
+  ],
   "countries": null,
   "track": {
     "km": 10.7,
@@ -111,10 +116,5 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Las Merindades",
-    "Castilla y León",
-    "Burgos"
-  ]
+  }
 }

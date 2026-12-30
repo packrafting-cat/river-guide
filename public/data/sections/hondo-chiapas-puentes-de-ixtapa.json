@@ -57,6 +57,9 @@
   "links": {
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/hondo.html"
   },
+  "zones": [
+    "Chiapas"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/hondo-chiapas/puentes-de-ixtapa/",
@@ -68,8 +71,5 @@
     "max": 4.5,
     "text": "3,5–4,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Chiapas"
-  ]
+  }
 }

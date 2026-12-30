@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5210",
     "rivermapGauge": "https://graph.rivermap.org/calibration/5eb70f6d-d61a-3881-923d-c37150b54758.H"
   },
+  "zones": [
+    "Córcega",
+    "Corse-du-Sud"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,9 +112,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Córcega",
-    "Corse-du-Sud"
-  ]
+  }
 }

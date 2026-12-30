@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1190",
     "rivermapGauge": "https://graph.rivermap.org/calibration/07d377f4-b672-512d-b458-e29c8315eec2.Q"
   },
+  "zones": [
+    "San Galo",
+    "Turgovia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,9 +112,5 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "San Galo",
-    "Turgovia"
-  ]
+  }
 }

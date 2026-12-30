@@ -680,6 +680,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Cataluña",
+    "Lleida",
+    "Pirineos"
+  ],
   "countries": [
     "España",
     "Catalunya"
@@ -707,10 +712,5 @@
     "max": 7.5,
     "text": "5,5–7,5 h",
     "basis": "pendiente media de 6,5 m/km y dificultad"
-  },
-  "zones": [
-    "Cataluña",
-    "Lleida",
-    "Pirineos"
-  ]
+  }
 }

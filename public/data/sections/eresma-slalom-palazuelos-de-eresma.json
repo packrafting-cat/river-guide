@@ -54,6 +54,10 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Castilla y León",
+    "Segovia"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/eresma/slalom-palazuelos-de-eresma/",
@@ -61,9 +65,5 @@
   "slalom": true,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Castilla y León",
-    "Segovia"
-  ]
+  "durationEst": null
 }

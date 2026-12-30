@@ -94,6 +94,12 @@
   "auto": {
     "end": "sitio"
   },
+  "zones": [
+    "Cataluña",
+    "Girona",
+    "Pirineos",
+    "Lleida"
+  ],
   "countries": [
     "España",
     "Catalunya"
@@ -111,11 +117,5 @@
     "max": 5.5,
     "text": "4–5,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Cataluña",
-    "Girona",
-    "Pirineos",
-    "Lleida"
-  ]
+  }
 }

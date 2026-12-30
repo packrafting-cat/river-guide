@@ -96,6 +96,10 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Andalucía",
+    "Córdoba"
+  ],
   "countries": null,
   "track": {
     "km": 7.44,
@@ -105,9 +109,5 @@
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Andalucía",
-    "Córdoba"
-  ]
+  "durationEst": null
 }

@@ -57,6 +57,9 @@
   "links": {
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/chavarria.html"
   },
+  "zones": [
+    "Chiapas"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/chavarria/chavarria-chicoasen/",
@@ -68,8 +71,5 @@
     "max": 7,
     "text": "5–7 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Chiapas"
-  ]
+  }
 }

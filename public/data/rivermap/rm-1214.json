@@ -98,6 +98,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1214",
     "rivermapGauge": "https://graph.rivermap.org/calibration/c6018333-4bc0-4af3-b23f-fad34a396e23.Q"
   },
+  "zones": [
+    "Occitania",
+    "Lozère",
+    "Auvernia-Ródano-Alpes",
+    "Haute-Loire"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -120,11 +126,5 @@
     "max": 3,
     "text": "2,5–3 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Occitania",
-    "Lozère",
-    "Auvernia-Ródano-Alpes",
-    "Haute-Loire"
-  ]
+  }
 }

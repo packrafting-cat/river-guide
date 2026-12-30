@@ -248,6 +248,12 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Occitania",
+    "Tarn",
+    "Lozère",
+    "Aveyron"
+  ],
   "countries": null,
   "track": {
     "km": 11.16,
@@ -267,11 +273,5 @@
     "top": 6.2,
     "src": "gpx"
   },
-  "durationEst": null,
-  "zones": [
-    "Occitania",
-    "Tarn",
-    "Lozère",
-    "Aveyron"
-  ]
+  "durationEst": null
 }

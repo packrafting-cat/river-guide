@@ -142,6 +142,9 @@
     "riverApp": "https://www.riverapp.net/en/river/647f504b0c31075056bc77f5",
     "wwGuide": "https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/d812f5c2-2925-11e9-b3c9-1fc2410dcdbd"
   },
+  "zones": [
+    "Šavnik"
+  ],
   "countries": null,
   "track": {
     "km": 8.86,
@@ -156,8 +159,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Šavnik"
-  ]
+  }
 }

@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1534",
     "rivermapGauge": "https://graph.rivermap.org/calibration/4b8863a4-08fe-4052-b153-b1831166556a.Q"
   },
+  "zones": [
+    "Liberec"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,8 +111,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Liberec"
-  ]
+  }
 }

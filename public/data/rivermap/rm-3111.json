@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3111",
     "rivermapGauge": "https://graph.rivermap.org/calibration/dd7eeae1-a788-455e-8516-48d225f192f1.H"
   },
+  "zones": [
+    "Toscana",
+    "Siena",
+    "Grosseto"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 5.5,
     "text": "4–5,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Toscana",
-    "Siena",
-    "Grosseto"
-  ]
+  }
 }

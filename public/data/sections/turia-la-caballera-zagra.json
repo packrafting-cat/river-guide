@@ -99,6 +99,10 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Comunitat Valenciana",
+    "Valencia"
+  ],
   "countries": null,
   "track": {
     "km": 4.64,
@@ -108,9 +112,5 @@
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Comunitat Valenciana",
-    "Valencia"
-  ]
+  "durationEst": null
 }

@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3024",
     "rivermapGauge": "https://graph.rivermap.org/calibration/07c320ca-29f0-4ede-91f0-3be4c2df08f3.H"
   },
+  "zones": [
+    "Emilia-Romaña",
+    "Bolonia",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Emilia-Romaña",
-    "Bolonia",
-    "Apeninos"
-  ]
+  }
 }

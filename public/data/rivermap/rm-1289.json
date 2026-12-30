@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1289",
     "rivermapGauge": "https://graph.rivermap.org/calibration/6f612243-1c60-5aa0-9c10-40559bf97688.Q"
   },
+  "zones": [
+    "Lucerna"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,8 +111,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Lucerna"
-  ]
+  }
 }

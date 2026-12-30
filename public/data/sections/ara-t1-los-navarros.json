@@ -138,6 +138,11 @@
     "riverApp": "https://www.riverapp.net/en/river/5c5437495782af3c9c9aa89c",
     "wwGuide": "https://whitewater.guide/regions/337eaf3a-4242-11e8-aa0e-5f41c51264f7/sections/a11296ee-6cfb-11e9-8ffb-1f0639ad2bd4"
   },
+  "zones": [
+    "Aragón",
+    "Huesca",
+    "Pirineos"
+  ],
   "countries": null,
   "track": {
     "km": 2.91,
@@ -152,10 +157,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Aragón",
-    "Huesca",
-    "Pirineos"
-  ]
+  }
 }

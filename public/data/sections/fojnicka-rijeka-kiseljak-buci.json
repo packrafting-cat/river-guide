@@ -109,6 +109,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5168",
     "bhWhiteWater": "https://white-water.ba/rivers/fojnica"
   },
+  "zones": [
+    "Federación de Bosnia y Herzegovina",
+    "Cantón de Bosnia Central",
+    "Zenica-Doboj",
+    "Sarajevo"
+  ],
   "countries": null,
   "track": {
     "km": 9.88,
@@ -123,11 +129,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Federación de Bosnia y Herzegovina",
-    "Cantón de Bosnia Central",
-    "Zenica-Doboj",
-    "Sarajevo"
-  ]
+  }
 }

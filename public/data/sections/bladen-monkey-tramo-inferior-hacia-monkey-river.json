@@ -57,6 +57,9 @@
   "links": {
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/belize/monkey.html"
   },
+  "zones": [
+    "Toledo (Belice)"
+  ],
   "countries": null,
   "track": {
     "km": 41.49,
@@ -71,8 +74,5 @@
     "max": 11,
     "text": "8–11 h (varias jornadas)",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Toledo (Belice)"
-  ]
+  }
 }

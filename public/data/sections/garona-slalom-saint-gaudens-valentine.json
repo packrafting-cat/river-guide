@@ -70,6 +70,11 @@
   "links": {
     "eauxVives": "https://www.eauxvives.org/fr/slalom/voir/saint-gaudens-valentine"
   },
+  "zones": [
+    "Occitania",
+    "Haute-Garonne",
+    "Pirineos"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/garona/slalom-saint-gaudens-valentine/",
@@ -77,10 +82,5 @@
   "slalom": true,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Occitania",
-    "Haute-Garonne",
-    "Pirineos"
-  ]
+  "durationEst": null
 }

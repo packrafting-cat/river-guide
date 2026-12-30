@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1285",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a6cc2dc8-5d8b-5be4-900f-c25b432d4062.Q"
   },
+  "zones": [
+    "Obwalden",
+    "Nidwalden",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Obwalden",
-    "Nidwalden",
-    "Alpes"
-  ]
+  }
 }

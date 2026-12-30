@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1044",
     "rivermapGauge": "https://graph.rivermap.org/calibration/97e4efae-a64f-430e-954f-9fffe25d6768.H"
   },
+  "zones": [
+    "Occitania",
+    "Aveyron",
+    "Tarn-et-Garonne"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Occitania",
-    "Aveyron",
-    "Tarn-et-Garonne"
-  ]
+  }
 }

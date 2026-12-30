@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4934",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8fbedce9-d0c0-5b9e-be14-c0b2185fdfa8.Q"
   },
+  "zones": [
+    "Friburgo",
+    "Berna",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Friburgo",
-    "Berna",
-    "Alpes"
-  ]
+  }
 }

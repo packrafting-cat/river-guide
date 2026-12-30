@@ -236,6 +236,10 @@
       "src": "hoja"
     }
   ],
+  "zones": [
+    "Galicia",
+    "Lugo"
+  ],
   "countries": null,
   "track": {
     "km": 10.38,
@@ -257,9 +261,5 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "pendiente media de 6,6 m/km y dificultad"
-  },
-  "zones": [
-    "Galicia",
-    "Lugo"
-  ]
+  }
 }

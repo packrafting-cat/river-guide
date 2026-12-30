@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3018",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e2eec229-415d-43cb-a896-76c3d3e1623a"
   },
+  "zones": [
+    "Emilia-Romaña",
+    "Módena",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -92,10 +97,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Emilia-Romaña",
-    "Módena",
-    "Apeninos"
-  ]
+  }
 }

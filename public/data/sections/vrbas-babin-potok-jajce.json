@@ -210,6 +210,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Federación de Bosnia y Herzegovina",
+    "Cantón de Bosnia Central"
+  ],
   "countries": null,
   "track": {
     "km": 27.58,
@@ -225,9 +229,5 @@
     "max": 9,
     "text": "6,5–9 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Federación de Bosnia y Herzegovina",
-    "Cantón de Bosnia Central"
-  ]
+  }
 }

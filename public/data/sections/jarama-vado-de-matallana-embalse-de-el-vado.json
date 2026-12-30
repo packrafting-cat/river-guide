@@ -112,15 +112,15 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Castilla-La Mancha",
+    "Guadalajara"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/jarama/vado-de-matallana-embalse-de-el-vado/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Castilla-La Mancha",
-    "Guadalajara"
-  ]
+  "durationEst": null
 }

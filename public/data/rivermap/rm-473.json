@@ -79,6 +79,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=473"
   },
+  "zones": [
+    "Tirol",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -101,9 +105,5 @@
     "max": 4,
     "text": "3–4 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Tirol",
-    "Alpes"
-  ]
+  }
 }

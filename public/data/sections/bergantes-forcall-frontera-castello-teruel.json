@@ -180,6 +180,11 @@
     "diego-kersting"
   ],
   "repeats": 4,
+  "zones": [
+    "Comunitat Valenciana",
+    "Valencia",
+    "Castellón"
+  ],
   "countries": null,
   "track": {
     "km": 39.73,
@@ -204,10 +209,5 @@
     "top": 19.1,
     "src": "gpx"
   },
-  "durationEst": null,
-  "zones": [
-    "Comunitat Valenciana",
-    "Valencia",
-    "Castellón"
-  ]
+  "durationEst": null
 }

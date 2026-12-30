@@ -86,6 +86,13 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3027",
     "rivermapGauge": "https://graph.rivermap.org/calibration/ce91b96d-ceac-4a04-9bd0-c13fdfaade05.H"
   },
+  "zones": [
+    "Toscana",
+    "Florencia",
+    "Apeninos",
+    "Emilia-Romaña",
+    "Rávena"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,12 +115,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Toscana",
-    "Florencia",
-    "Apeninos",
-    "Emilia-Romaña",
-    "Rávena"
-  ]
+  }
 }

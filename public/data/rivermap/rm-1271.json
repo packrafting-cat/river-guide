@@ -70,6 +70,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1271",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8ce6dad2-5c02-5168-a885-df29bc1182c9"
   },
+  "zones": [
+    "Pequeña Polonia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -92,8 +95,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Pequeña Polonia"
-  ]
+  }
 }

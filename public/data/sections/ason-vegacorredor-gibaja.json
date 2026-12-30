@@ -89,6 +89,9 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Cantabria"
+  ],
   "countries": null,
   "track": {
     "km": 7.04,
@@ -98,8 +101,5 @@
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Cantabria"
-  ]
+  "durationEst": null
 }

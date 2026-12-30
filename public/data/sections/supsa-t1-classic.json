@@ -82,6 +82,9 @@
   "companions": [
     "lluis-carbo"
   ],
+  "zones": [
+    "Guria"
+  ],
   "countries": null,
   "track": {
     "km": 6.6,
@@ -98,8 +101,5 @@
     "top": 17.7,
     "src": "gpx"
   },
-  "durationEst": null,
-  "zones": [
-    "Guria"
-  ]
+  "durationEst": null
 }

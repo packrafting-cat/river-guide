@@ -243,6 +243,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Galicia",
+    "Pontevedra"
+  ],
   "countries": null,
   "track": {
     "km": 3.48,
@@ -264,9 +268,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "pendiente media de 14,9 m/km y dificultad"
-  },
-  "zones": [
-    "Galicia",
-    "Pontevedra"
-  ]
+  }
 }

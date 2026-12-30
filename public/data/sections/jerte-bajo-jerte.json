@@ -224,6 +224,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Extremadura",
+    "Cáceres",
+    "Sierra de Gredos"
+  ],
   "countries": null,
   "track": {
     "km": 4.64,
@@ -245,10 +250,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "pendiente media de 3,7 m/km y dificultad"
-  },
-  "zones": [
-    "Extremadura",
-    "Cáceres",
-    "Sierra de Gredos"
-  ]
+  }
 }

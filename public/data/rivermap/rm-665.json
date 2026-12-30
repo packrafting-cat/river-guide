@@ -115,6 +115,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=665",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8c474d9e-8c41-53d0-a897-ed5cb2880d50.H"
   },
+  "zones": [
+    "Carintia",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -137,9 +141,5 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Carintia",
-    "Alpes"
-  ]
+  }
 }

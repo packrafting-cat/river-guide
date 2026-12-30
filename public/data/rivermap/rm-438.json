@@ -82,6 +82,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=438",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f78c73f6-23c5-4fd7-9990-e232c668c9e9"
   },
+  "zones": [
+    "Gran Este",
+    "Vosges"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -104,9 +108,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Gran Este",
-    "Vosges"
-  ]
+  }
 }

@@ -57,14 +57,14 @@
   "links": {
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/cahoa.html"
   },
+  "zones": [
+    "Chiapas"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/cahoa/carrillo-puerto-tapachula/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Chiapas"
-  ]
+  "durationEst": null
 }

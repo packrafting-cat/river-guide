@@ -82,6 +82,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=440",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8118ff54-8726-47a0-b898-4eb2645a4c3a"
   },
+  "zones": [
+    "Gran Este",
+    "Haut-Rhin"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -104,9 +108,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Gran Este",
-    "Haut-Rhin"
-  ]
+  }
 }

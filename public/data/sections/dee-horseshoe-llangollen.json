@@ -151,6 +151,10 @@
     "mark-owen"
   ],
   "repeats": 2,
+  "zones": [
+    "Gales",
+    "Denbighshire"
+  ],
   "countries": null,
   "track": {
     "km": 6.69,
@@ -179,9 +183,5 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "pendiente media de 6,4 m/km y dificultad y 3,3 km por el canal"
-  },
-  "zones": [
-    "Gales",
-    "Denbighshire"
-  ]
+  }
 }

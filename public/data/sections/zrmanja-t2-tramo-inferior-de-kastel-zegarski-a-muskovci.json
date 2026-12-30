@@ -276,6 +276,9 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Zadar"
+  ],
   "countries": null,
   "track": {
     "km": 9.02,
@@ -297,8 +300,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "pendiente media de 4,2 m/km y dificultad"
-  },
-  "zones": [
-    "Zadar"
-  ]
+  }
 }

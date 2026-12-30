@@ -70,6 +70,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1249",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a7c7fe50-48d4-4276-bd4b-c1373c4ebd4a"
   },
+  "zones": [
+    "Friuli-Venecia Julia",
+    "Udine",
+    "Alpes",
+    "Alpes Julianos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -92,11 +98,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Friuli-Venecia Julia",
-    "Udine",
-    "Alpes",
-    "Alpes Julianos"
-  ]
+  }
 }

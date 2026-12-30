@@ -117,6 +117,11 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0ca21e4b03f58295e7730",
     "trailCode": "https://thetrailcode.com/rios/fier/dingy-a-pont-de-naves"
   },
+  "zones": [
+    "Alpes",
+    "Auvernia-Ródano-Alpes",
+    "Haute-Savoie"
+  ],
   "countries": null,
   "track": {
     "km": 4.41,
@@ -131,10 +136,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Alpes",
-    "Auvernia-Ródano-Alpes",
-    "Haute-Savoie"
-  ]
+  }
 }

@@ -122,6 +122,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=176",
     "rivermapGauge": "https://graph.rivermap.org/calibration/86b4d172-8f75-515b-8142-08c24f187ddc.Q"
   },
+  "zones": [
+    "Vorarlberg",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -144,9 +148,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Vorarlberg",
-    "Alpes"
-  ]
+  }
 }

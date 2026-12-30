@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3336",
     "rivermapGauge": "https://graph.rivermap.org/calibration/1efe42da-aa5f-4970-87f3-6edb46a30041.H"
   },
+  "zones": [
+    "Piamonte",
+    "Turín",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Piamonte",
-    "Turín",
-    "Alpes"
-  ]
+  }
 }

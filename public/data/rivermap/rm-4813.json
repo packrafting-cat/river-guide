@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4813",
     "rivermapGauge": "https://graph.rivermap.org/calibration/bc498e0c-5ca0-5ecd-add4-cfdcb1df835b.H"
   },
+  "zones": [
+    "Escocia",
+    "South Lanarkshire"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"
@@ -123,9 +127,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Escocia",
-    "South Lanarkshire"
-  ]
+  }
 }

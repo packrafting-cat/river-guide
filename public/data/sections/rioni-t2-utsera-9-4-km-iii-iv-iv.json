@@ -247,6 +247,9 @@
     "wwGuide": "https://whitewater.guide/regions/337f1312-4242-11e8-aa0e-f3243d75ea5e/sections/3540e2b6-4242-11e8-aa0e-2723d057c6ce",
     "trailCode": "https://thetrailcode.com/rios/rioni/la-confluencia-con-el-chanchakhi-a-utsera"
   },
+  "zones": [
+    "Racha-Lechkhumi y Kvemo Svaneti"
+  ],
   "countries": null,
   "track": {
     "km": 9.23,
@@ -261,8 +264,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Racha-Lechkhumi y Kvemo Svaneti"
-  ]
+  }
 }

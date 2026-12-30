@@ -408,6 +408,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Pirineos",
+    "Occitania",
+    "Hautes-Pyrénées"
+  ],
   "countries": null,
   "track": {
     "km": 11.68,
@@ -429,10 +434,5 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "pendiente media de 10,3 m/km y dificultad"
-  },
-  "zones": [
-    "Pirineos",
-    "Occitania",
-    "Hautes-Pyrénées"
-  ]
+  }
 }

@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=732",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a8a36c0c-f691-47ae-b43d-5262ac58d49c.Q"
   },
+  "zones": [
+    "Savinjska",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -120,9 +124,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Savinjska",
-    "Alpes"
-  ]
+  }
 }

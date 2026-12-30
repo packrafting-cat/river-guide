@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=116",
     "rivermapGauge": "https://graph.rivermap.org/calibration/5adc1a5d-7959-5062-9e2d-fc82ee203e39.Q"
   },
+  "zones": [
+    "Argovia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,8 +111,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Argovia"
-  ]
+  }
 }

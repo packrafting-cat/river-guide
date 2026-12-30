@@ -70,6 +70,13 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1310",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e9ff7da1-d118-4700-b4b0-33433dc0a15c"
   },
+  "zones": [
+    "Piamonte",
+    "Cuneo",
+    "Liguria",
+    "Imperia",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -92,12 +99,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Piamonte",
-    "Cuneo",
-    "Liguria",
-    "Imperia",
-    "Alpes"
-  ]
+  }
 }

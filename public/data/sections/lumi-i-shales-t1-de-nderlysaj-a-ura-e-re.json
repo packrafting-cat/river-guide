@@ -337,6 +337,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Theth",
+    "Shkodër"
+  ],
   "countries": null,
   "track": {
     "km": 9.11,
@@ -358,9 +362,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "pendiente media de 20,7 m/km y dificultad"
-  },
-  "zones": [
-    "Theth",
-    "Shkodër"
-  ]
+  }
 }

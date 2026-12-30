@@ -79,6 +79,13 @@
     "bhWhiteWater": "https://white-water.ba/rivers/drina",
     "bhWhiteWaterGpx": "https://white-water.ba/static/media/drina.5044cb0dfcffd58ed9c5.gpx"
   },
+  "zones": [
+    "Bosnia Oriental",
+    "República Srpska",
+    "Foča",
+    "Federación de Bosnia y Herzegovina",
+    "Podrinje bosnio"
+  ],
   "countries": null,
   "track": {
     "km": 44.32,
@@ -93,12 +100,5 @@
     "max": 9.5,
     "text": "7–9,5 h (varias jornadas)",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Bosnia Oriental",
-    "República Srpska",
-    "Foča",
-    "Federación de Bosnia y Herzegovina",
-    "Podrinje bosnio"
-  ]
+  }
 }

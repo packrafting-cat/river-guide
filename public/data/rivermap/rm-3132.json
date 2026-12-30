@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3132",
     "rivermapGauge": "https://graph.rivermap.org/calibration/9038443b-cb40-487c-8ec7-a0e3a79acf0b.H"
   },
+  "zones": [
+    "Toscana",
+    "Florencia",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Toscana",
-    "Florencia",
-    "Apeninos"
-  ]
+  }
 }

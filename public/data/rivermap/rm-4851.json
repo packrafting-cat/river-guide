@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4851",
     "rivermapGauge": "https://graph.rivermap.org/calibration/52e365be-2c4c-5b80-a754-394ae967d96b.H"
   },
+  "zones": [
+    "Escocia",
+    "Argyll y Bute",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"
@@ -111,10 +116,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Escocia",
-    "Argyll y Bute",
-    "Highlands"
-  ]
+  }
 }

@@ -74,6 +74,10 @@
   "links": {
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/29cf12da-b8ee-11ee-8604-571ce47b0c21"
   },
+  "zones": [
+    "Aragón",
+    "Teruel"
+  ],
   "countries": null,
   "track": {
     "km": 0.95,
@@ -88,9 +92,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Aragón",
-    "Teruel"
-  ]
+  }
 }

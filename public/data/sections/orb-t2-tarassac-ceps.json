@@ -317,6 +317,10 @@
   "companions": [
     "angel-benedito"
   ],
+  "zones": [
+    "Occitania",
+    "Hérault"
+  ],
   "countries": null,
   "track": {
     "km": 24.61,
@@ -334,9 +338,5 @@
     "max": 6,
     "text": "4,5–6 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Occitania",
-    "Hérault"
-  ]
+  }
 }

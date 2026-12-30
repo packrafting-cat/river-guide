@@ -114,6 +114,9 @@
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/1607f7b6-ab88-11ef-9d95-475af21b598d",
     "trailCode": "https://thetrailcode.com/rios/gandara/las-fuentes-del-gandara"
   },
+  "zones": [
+    "Cantabria"
+  ],
   "countries": null,
   "track": {
     "km": 0.73,
@@ -128,8 +131,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Cantabria"
-  ]
+  }
 }

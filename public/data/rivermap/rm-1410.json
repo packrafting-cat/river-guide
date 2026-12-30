@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1410",
     "rivermapGauge": "https://graph.rivermap.org/calibration/bceb98f3-9cc9-500a-8a10-55e0d8fe6e0b.Q"
   },
+  "zones": [
+    "Møre og Romsdal"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,8 +111,5 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Møre og Romsdal"
-  ]
+  }
 }

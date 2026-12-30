@@ -102,16 +102,16 @@
     "riverApp": "https://www.riverapp.net/en/river/5c54386b5782af3c9c9aa935",
     "trailCode": "https://thetrailcode.com/rios/jerea/cascada-del-penon-en-pedrosa-de-tobalina"
   },
+  "zones": [
+    "Castilla y León",
+    "Burgos",
+    "Las Merindades"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/jerea/cascada-del-penon-de-tobalina/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Castilla y León",
-    "Burgos",
-    "Las Merindades"
-  ]
+  "durationEst": null
 }

@@ -53,6 +53,10 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "País Vasco",
+    "Gipuzkoa"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/deba/slalom-bergara/",
@@ -60,9 +64,5 @@
   "slalom": true,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "País Vasco",
-    "Gipuzkoa"
-  ]
+  "durationEst": null
 }

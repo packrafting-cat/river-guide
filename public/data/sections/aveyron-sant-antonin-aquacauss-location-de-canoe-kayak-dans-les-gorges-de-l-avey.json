@@ -218,6 +218,10 @@
     "trailCode": "https://thetrailcode.com/rios/aveyron/saint-antonin-noble-val-a-penne"
   },
   "companions": [],
+  "zones": [
+    "Occitania",
+    "Tarn-et-Garonne"
+  ],
   "countries": null,
   "track": {
     "km": 15.43,
@@ -246,9 +250,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "pendiente media de 10,5 m/km y dificultad y 8,1 km en bici"
-  },
-  "zones": [
-    "Occitania",
-    "Tarn-et-Garonne"
-  ]
+  }
 }

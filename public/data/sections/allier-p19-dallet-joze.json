@@ -159,6 +159,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Puy-de-Dôme"
+  ],
   "countries": null,
   "track": {
     "km": 15.46,
@@ -175,9 +179,5 @@
     "top": 4.9,
     "src": "gpx"
   },
-  "durationEst": null,
-  "zones": [
-    "Auvernia-Ródano-Alpes",
-    "Puy-de-Dôme"
-  ]
+  "durationEst": null
 }

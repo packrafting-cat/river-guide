@@ -94,6 +94,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1369",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e883f951-2e5f-4649-8a97-99c09cbcd67d.H"
   },
+  "zones": [
+    "Occitania",
+    "Tarn"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -116,9 +120,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Occitania",
-    "Tarn"
-  ]
+  }
 }

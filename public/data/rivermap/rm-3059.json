@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3059",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f73a43dc-938a-459a-ba9d-3d7f64fc6c75.H"
   },
+  "zones": [
+    "Marcas",
+    "Pésaro y Urbino",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Marcas",
-    "Pésaro y Urbino",
-    "Apeninos"
-  ]
+  }
 }

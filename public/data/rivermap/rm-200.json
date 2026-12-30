@@ -58,6 +58,12 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=200"
   },
+  "zones": [
+    "Borgoña-Franco Condado",
+    "Jura",
+    "Auvernia-Ródano-Alpes",
+    "Ain"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -80,11 +86,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Borgoña-Franco Condado",
-    "Jura",
-    "Auvernia-Ródano-Alpes",
-    "Ain"
-  ]
+  }
 }

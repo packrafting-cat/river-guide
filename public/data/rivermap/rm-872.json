@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=872",
     "rivermapGauge": "https://graph.rivermap.org/calibration/6fc682a5-36ad-4ced-bb46-1950378b39e4.H"
   },
+  "zones": [
+    "Occitania",
+    "Lozère",
+    "Cevennes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Occitania",
-    "Lozère",
-    "Cevennes"
-  ]
+  }
 }

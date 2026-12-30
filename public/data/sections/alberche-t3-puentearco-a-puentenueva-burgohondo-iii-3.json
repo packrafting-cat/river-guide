@@ -309,6 +309,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Castilla y León",
+    "Ávila",
+    "Sierra de Gredos"
+  ],
   "countries": null,
   "track": {
     "km": 4.15,
@@ -330,10 +335,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "pendiente media de 8,8 m/km y dificultad"
-  },
-  "zones": [
-    "Castilla y León",
-    "Ávila",
-    "Sierra de Gredos"
-  ]
+  }
 }

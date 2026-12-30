@@ -117,6 +117,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5171",
     "bhWhiteWater": "https://white-water.ba/rivers/dabar"
   },
+  "zones": [
+    "Federación de Bosnia y Herzegovina",
+    "Una-Sana"
+  ],
   "countries": null,
   "track": {
     "km": 3.87,
@@ -131,9 +135,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Federación de Bosnia y Herzegovina",
-    "Una-Sana"
-  ]
+  }
 }

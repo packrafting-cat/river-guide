@@ -70,6 +70,10 @@
   "links": {
     "eauxVives": "https://www.eauxvives.org/fr/slalom/voir/orthez"
   },
+  "zones": [
+    "Nueva Aquitania",
+    "Pyrénées-Atlantiques"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/gave-de-pau/slalom-orthez/",
@@ -77,9 +81,5 @@
   "slalom": true,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Nueva Aquitania",
-    "Pyrénées-Atlantiques"
-  ]
+  "durationEst": null
 }

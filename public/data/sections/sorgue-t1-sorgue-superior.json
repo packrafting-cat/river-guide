@@ -249,6 +249,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Vaucluse"
+  ],
   "countries": null,
   "track": {
     "km": 6.22,
@@ -270,9 +274,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "pendiente media de 3,3 m/km y dificultad"
-  },
-  "zones": [
-    "Provenza-Alpes-Costa Azul",
-    "Vaucluse"
-  ]
+  }
 }

@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4801",
     "rivermapGauge": "https://graph.rivermap.org/calibration/c63c591f-0073-4330-9c33-49dff914b2ad.H"
   },
+  "zones": [
+    "Escocia",
+    "Falkirk"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"
@@ -123,9 +127,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Escocia",
-    "Falkirk"
-  ]
+  }
 }

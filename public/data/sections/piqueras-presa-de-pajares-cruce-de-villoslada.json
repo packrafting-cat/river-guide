@@ -116,6 +116,9 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=1494"
   },
+  "zones": [
+    "La Rioja"
+  ],
   "countries": null,
   "track": {
     "km": 6.48,
@@ -125,8 +128,5 @@
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "La Rioja"
-  ]
+  "durationEst": null
 }

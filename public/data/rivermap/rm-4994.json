@@ -70,6 +70,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4994",
     "rivermapGauge": "https://graph.rivermap.org/calibration/17afbd65-1043-4d0a-9949-d431147fa61f"
   },
+  "zones": [
+    "Cantón del Jura",
+    "Basilea-Campiña"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -92,9 +96,5 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Cantón del Jura",
-    "Basilea-Campiña"
-  ]
+  }
 }

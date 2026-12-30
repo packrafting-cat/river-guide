@@ -71,6 +71,11 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=1337"
   },
+  "zones": [
+    "Nueva Aquitania",
+    "Corrèze",
+    "Haute-Vienne"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -93,10 +98,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Nueva Aquitania",
-    "Corrèze",
-    "Haute-Vienne"
-  ]
+  }
 }

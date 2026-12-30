@@ -102,6 +102,11 @@
     "riverApp": "https://www.riverapp.net/en/river/64429f83f9487552275efeba",
     "trailCode": "https://thetrailcode.com/rios/drome/del-pont-de-la-griotte-en-die-al-pont-martial-algoud-en"
   },
+  "zones": [
+    "Alpes",
+    "Auvernia-Ródano-Alpes",
+    "Drôme"
+  ],
   "countries": null,
   "track": {
     "km": 26.19,
@@ -116,10 +121,5 @@
     "max": 7,
     "text": "5–7 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Alpes",
-    "Auvernia-Ródano-Alpes",
-    "Drôme"
-  ]
+  }
 }

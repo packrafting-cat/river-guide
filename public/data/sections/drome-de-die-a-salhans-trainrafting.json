@@ -352,6 +352,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Alpes",
+    "Auvernia-Ródano-Alpes",
+    "Drôme"
+  ],
   "countries": null,
   "track": {
     "km": 23.37,
@@ -376,10 +381,5 @@
     "max": 4.5,
     "text": "3,5–4,5 h",
     "basis": "pendiente media de 5,6 m/km y dificultad"
-  },
-  "zones": [
-    "Alpes",
-    "Auvernia-Ródano-Alpes",
-    "Drôme"
-  ]
+  }
 }

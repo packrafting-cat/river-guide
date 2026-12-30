@@ -68,6 +68,10 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Aragón",
+    "Huesca"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/cinca/slalom-fraga/",
@@ -75,9 +79,5 @@
   "slalom": true,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Aragón",
-    "Huesca"
-  ]
+  "durationEst": null
 }

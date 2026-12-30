@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3338",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f8d2af93-857c-4e6f-82fb-5d5b8c5e8963.H"
   },
+  "zones": [
+    "Lacio",
+    "Frosinone",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Lacio",
-    "Frosinone",
-    "Apeninos"
-  ]
+  }
 }

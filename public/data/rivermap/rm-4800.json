@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4800",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f34029f1-3f7b-58b6-9f48-5577f703b47d.H"
   },
+  "zones": [
+    "Escocia",
+    "South Lanarkshire",
+    "North Lanarkshire"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"
@@ -115,10 +120,5 @@
     "indirect": false,
     "date": "2026-12-21"
   },
-  "durationEst": null,
-  "zones": [
-    "Escocia",
-    "South Lanarkshire",
-    "North Lanarkshire"
-  ]
+  "durationEst": null
 }

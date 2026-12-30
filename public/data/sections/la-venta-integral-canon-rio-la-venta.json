@@ -74,6 +74,9 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1pbTbmsHqKJMr165xuXoPboUZLpxGajY",
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/laventa.html"
   },
+  "zones": [
+    "Chiapas"
+  ],
   "countries": null,
   "track": {
     "km": 61.27,
@@ -88,8 +91,5 @@
     "max": 20.5,
     "text": "14,5–20,5 h (varias jornadas)",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Chiapas"
-  ]
+  }
 }

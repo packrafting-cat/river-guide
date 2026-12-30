@@ -96,6 +96,10 @@
   "links": {
     "bhWhiteWater": "https://white-water.ba/rivers/sana"
   },
+  "zones": [
+    "Federación de Bosnia y Herzegovina",
+    "Una-Sana"
+  ],
   "countries": null,
   "track": {
     "km": 22.35,
@@ -110,9 +114,5 @@
     "max": 5.5,
     "text": "4–5,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Federación de Bosnia y Herzegovina",
-    "Una-Sana"
-  ]
+  }
 }

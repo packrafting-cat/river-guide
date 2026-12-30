@@ -206,6 +206,10 @@
       "src": "auto"
     }
   ],
+  "zones": [
+    "Theth",
+    "Shkodër"
+  ],
   "countries": null,
   "track": {
     "km": 15.97,
@@ -227,9 +231,5 @@
     "max": 5,
     "text": "3,5–5 h",
     "basis": "pendiente media de 18,3 m/km y dificultad"
-  },
-  "zones": [
-    "Theth",
-    "Shkodër"
-  ]
+  }
 }

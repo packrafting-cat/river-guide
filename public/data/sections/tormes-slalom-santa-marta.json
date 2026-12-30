@@ -53,6 +53,10 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Castilla y León",
+    "Salamanca"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/tormes/slalom-santa-marta/",
@@ -60,9 +64,5 @@
   "slalom": true,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Castilla y León",
-    "Salamanca"
-  ]
+  "durationEst": null
 }

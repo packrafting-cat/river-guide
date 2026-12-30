@@ -89,6 +89,13 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Pirineos",
+    "Occitania",
+    "Hautes-Pyrénées",
+    "Nueva Aquitania",
+    "Pyrénées-Atlantiques"
+  ],
   "countries": null,
   "track": {
     "km": 10.47,
@@ -103,12 +110,5 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Pirineos",
-    "Occitania",
-    "Hautes-Pyrénées",
-    "Nueva Aquitania",
-    "Pyrénées-Atlantiques"
-  ]
+  }
 }

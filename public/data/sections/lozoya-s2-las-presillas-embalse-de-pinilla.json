@@ -101,6 +101,9 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Madrid"
+  ],
   "countries": null,
   "track": {
     "km": 9.2,
@@ -110,8 +113,5 @@
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Madrid"
-  ]
+  "durationEst": null
 }

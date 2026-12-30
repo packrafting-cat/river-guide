@@ -195,6 +195,12 @@
     "javi"
   ],
   "repeats": 2,
+  "zones": [
+    "Alpes",
+    "Auvernia-Ródano-Alpes",
+    "Isère",
+    "Ecrins"
+  ],
   "countries": null,
   "track": {
     "km": 5.01,
@@ -216,11 +222,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Alpes",
-    "Auvernia-Ródano-Alpes",
-    "Isère",
-    "Ecrins"
-  ]
+  }
 }

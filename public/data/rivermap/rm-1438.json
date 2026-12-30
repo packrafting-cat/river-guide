@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1438",
     "rivermapGauge": "https://graph.rivermap.org/calibration/ba6c377c-90c3-5f5f-bbbe-9fb1929d6a44.Q"
   },
+  "zones": [
+    "Occitania",
+    "Lozère"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,9 +112,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Occitania",
-    "Lozère"
-  ]
+  }
 }

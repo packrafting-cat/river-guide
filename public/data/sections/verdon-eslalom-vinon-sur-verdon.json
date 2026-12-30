@@ -164,6 +164,11 @@
     "sam",
     "javi"
   ],
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Var",
+    "Alpes"
+  ],
   "countries": null,
   "track": {
     "km": 1.17,
@@ -180,10 +185,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Provenza-Alpes-Costa Azul",
-    "Var",
-    "Alpes"
-  ]
+  }
 }

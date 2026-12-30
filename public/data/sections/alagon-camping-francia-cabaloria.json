@@ -112,6 +112,12 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Castilla y León",
+    "Salamanca",
+    "Extremadura",
+    "Cáceres"
+  ],
   "countries": null,
   "track": {
     "km": 8.82,
@@ -121,11 +127,5 @@
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Castilla y León",
-    "Salamanca",
-    "Extremadura",
-    "Cáceres"
-  ]
+  "durationEst": null
 }

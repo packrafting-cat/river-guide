@@ -98,6 +98,14 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=972",
     "rivermapGauge": "https://graph.rivermap.org/calibration/37590bf2-5d7a-485f-8ae4-d9f659a33b25.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Cantal",
+    "Nueva Aquitania",
+    "Corrèze",
+    "Occitania",
+    "Lot"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -120,13 +128,5 @@
     "max": 5.5,
     "text": "4–5,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Auvernia-Ródano-Alpes",
-    "Cantal",
-    "Nueva Aquitania",
-    "Corrèze",
-    "Occitania",
-    "Lot"
-  ]
+  }
 }

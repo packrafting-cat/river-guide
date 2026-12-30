@@ -55,6 +55,10 @@
   "links": {
     "eauxVives": "https://www.eauxvives.org/fr/slalom/voir/tarbes"
   },
+  "zones": [
+    "Occitania",
+    "Hautes-Pyrénées"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/adour/slalom-tarbes/",
@@ -62,9 +66,5 @@
   "slalom": true,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Occitania",
-    "Hautes-Pyrénées"
-  ]
+  "durationEst": null
 }

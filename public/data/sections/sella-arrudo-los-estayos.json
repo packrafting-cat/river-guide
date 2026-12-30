@@ -99,6 +99,10 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Asturias",
+    "Picos de Europa"
+  ],
   "countries": null,
   "track": {
     "km": 9.66,
@@ -108,9 +112,5 @@
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Asturias",
-    "Picos de Europa"
-  ]
+  "durationEst": null
 }

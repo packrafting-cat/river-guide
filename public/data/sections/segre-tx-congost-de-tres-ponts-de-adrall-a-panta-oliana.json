@@ -108,6 +108,11 @@
     "riverApp": "https://www.riverapp.net/en/river/52dab838e4b083961d4633c8",
     "trailCode": "https://thetrailcode.com/rios/segre/del-puente-bajo-adrall-al-puente-de-tresponts"
   },
+  "zones": [
+    "Cataluña",
+    "Lleida",
+    "Pirineos"
+  ],
   "countries": [
     "España",
     "Catalunya"
@@ -125,10 +130,5 @@
     "max": 4,
     "text": "3–4 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Cataluña",
-    "Lleida",
-    "Pirineos"
-  ]
+  }
 }

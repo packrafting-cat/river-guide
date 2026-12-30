@@ -57,6 +57,10 @@
   "links": {
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/345ac614-4242-11e8-aa0e-8b87cfa939f9"
   },
+  "zones": [
+    "Vila Real",
+    "Braga"
+  ],
   "countries": null,
   "track": {
     "km": 14.1,
@@ -71,9 +75,5 @@
     "max": 4.5,
     "text": "3,5–4,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Vila Real",
-    "Braga"
-  ]
+  }
 }

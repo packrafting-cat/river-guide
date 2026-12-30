@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3055",
     "rivermapGauge": "https://graph.rivermap.org/calibration/75760668-d5c2-4598-a655-3267966013ae.H"
   },
+  "zones": [
+    "Liguria",
+    "La Spezia",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Liguria",
-    "La Spezia",
-    "Apeninos"
-  ]
+  }
 }

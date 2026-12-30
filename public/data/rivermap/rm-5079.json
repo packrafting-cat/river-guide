@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5079",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e95f6fb5-9c98-3a60-8798-b62db4735067.H"
   },
+  "zones": [
+    "Žilina",
+    "Tatras"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,9 +112,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Žilina",
-    "Tatras"
-  ]
+  }
 }

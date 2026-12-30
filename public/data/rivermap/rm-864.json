@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=864",
     "rivermapGauge": "https://graph.rivermap.org/calibration/c7fdaa49-2fc0-526e-acbe-d1f5cb6112d4.H"
   },
+  "zones": [
+    "Baden-Wurtemberg"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,8 +111,5 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Baden-Wurtemberg"
-  ]
+  }
 }

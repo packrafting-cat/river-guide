@@ -121,6 +121,11 @@
   "companions": [
     "mark-owen"
   ],
+  "zones": [
+    "Gales",
+    "Gwynedd",
+    "Snowdonia"
+  ],
   "countries": null,
   "track": {
     "km": 6.66,
@@ -142,10 +147,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "pendiente media de 9,3 m/km y dificultad"
-  },
-  "zones": [
-    "Gales",
-    "Gwynedd",
-    "Snowdonia"
-  ]
+  }
 }

@@ -56,6 +56,11 @@
   "links": {
     "eauxVives": "https://www.eauxvives.org/fr/slalom/voir/Bagneres_de_Bigorre"
   },
+  "zones": [
+    "Occitania",
+    "Hautes-Pyrénées",
+    "Pirineos"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/adour/slalom-bagneres-de-bigorre/",
@@ -63,10 +68,5 @@
   "slalom": true,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Occitania",
-    "Hautes-Pyrénées",
-    "Pirineos"
-  ]
+  "durationEst": null
 }

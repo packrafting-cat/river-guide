@@ -67,15 +67,15 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Andalucía",
+    "Granada"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/trevelez/central-del-duque-el-granadino/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Andalucía",
-    "Granada"
-  ]
+  "durationEst": null
 }

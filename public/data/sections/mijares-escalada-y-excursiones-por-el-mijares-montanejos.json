@@ -269,6 +269,12 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Comunitat Valenciana",
+    "Castellón",
+    "Aragón",
+    "Teruel"
+  ],
   "countries": null,
   "track": {
     "km": 5.07,
@@ -299,11 +305,5 @@
       "why": null,
       "contact": null
     }
-  ],
-  "zones": [
-    "Comunitat Valenciana",
-    "Castellón",
-    "Aragón",
-    "Teruel"
   ]
 }

@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=248",
     "rivermapGauge": "https://graph.rivermap.org/calibration/77c00be6-716a-4426-836e-85c3023ca828"
   },
+  "zones": [
+    "Piamonte",
+    "Biella",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -92,10 +97,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Piamonte",
-    "Biella",
-    "Alpes"
-  ]
+  }
 }

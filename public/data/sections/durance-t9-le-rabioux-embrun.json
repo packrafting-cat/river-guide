@@ -195,6 +195,12 @@
     "photos2": "https://photos.app.goo.gl/3LMNNpHwLUMcanZW9",
     "riverApp": "https://www.riverapp.net/en/river/52a0c9cee4b03f58295e6f88"
   },
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes"
+  ],
   "countries": null,
   "track": {
     "km": 10.87,
@@ -209,11 +215,5 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Ecrins",
-    "Provenza-Alpes-Costa Azul",
-    "Hautes-Alpes",
-    "Alpes"
-  ]
+  }
 }

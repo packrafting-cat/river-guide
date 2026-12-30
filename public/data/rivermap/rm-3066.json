@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3066",
     "rivermapGauge": "https://graph.rivermap.org/calibration/902577e4-63f8-47bb-8618-0cd5ea577a5c.H"
   },
+  "zones": [
+    "Toscana",
+    "Arezzo"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,9 +112,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Toscana",
-    "Arezzo"
-  ]
+  }
 }

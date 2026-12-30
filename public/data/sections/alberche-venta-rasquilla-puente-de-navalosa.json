@@ -102,6 +102,11 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Castilla y León",
+    "Ávila",
+    "Sierra de Gredos"
+  ],
   "countries": null,
   "track": {
     "km": 9.43,
@@ -116,10 +121,5 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Castilla y León",
-    "Ávila",
-    "Sierra de Gredos"
-  ]
+  }
 }

@@ -86,6 +86,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3078",
     "rivermapGauge": "https://graph.rivermap.org/calibration/3d6dba4e-ec4a-4104-b1cd-393faa1dd220.H"
   },
+  "zones": [
+    "Toscana",
+    "Grosseto",
+    "Lacio",
+    "Viterbo"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,11 +114,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Toscana",
-    "Grosseto",
-    "Lacio",
-    "Viterbo"
-  ]
+  }
 }

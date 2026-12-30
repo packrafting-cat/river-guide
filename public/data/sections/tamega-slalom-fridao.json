@@ -53,6 +53,9 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Porto"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/tamega/slalom-fridao/",
@@ -60,8 +63,5 @@
   "slalom": true,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Porto"
-  ]
+  "durationEst": null
 }

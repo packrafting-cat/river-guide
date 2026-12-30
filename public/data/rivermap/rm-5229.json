@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5229",
     "rivermapGauge": "https://graph.rivermap.org/calibration/cdc46504-c1dc-5d66-b1dc-24f77b99c381.Q"
   },
+  "zones": [
+    "Schwyz",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -103,9 +107,5 @@
     "indirect": false,
     "date": "2026-12-21"
   },
-  "durationEst": null,
-  "zones": [
-    "Schwyz",
-    "Alpes"
-  ]
+  "durationEst": null
 }

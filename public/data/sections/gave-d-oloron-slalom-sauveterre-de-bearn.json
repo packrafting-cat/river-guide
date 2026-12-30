@@ -56,6 +56,10 @@
   "links": {
     "eauxVives": "https://www.eauxvives.org/fr/slalom/voir/sauveterre-de-bearn"
   },
+  "zones": [
+    "Nueva Aquitania",
+    "Pyrénées-Atlantiques"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/gave-d-oloron/slalom-sauveterre-de-bearn/",
@@ -63,9 +67,5 @@
   "slalom": true,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Nueva Aquitania",
-    "Pyrénées-Atlantiques"
-  ]
+  "durationEst": null
 }

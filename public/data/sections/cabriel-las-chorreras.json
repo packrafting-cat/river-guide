@@ -74,6 +74,10 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Castilla-La Mancha",
+    "Cuenca"
+  ],
   "countries": null,
   "track": {
     "km": 0.97,
@@ -83,9 +87,5 @@
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Castilla-La Mancha",
-    "Cuenca"
-  ]
+  "durationEst": null
 }

@@ -149,6 +149,11 @@
     "vanessa-boldu"
   ],
   "companionsOthers": 1,
+  "zones": [
+    "Aragón",
+    "Huesca",
+    "Pirineos"
+  ],
   "countries": null,
   "track": {
     "km": 20.56,
@@ -166,10 +171,5 @@
     "max": 5,
     "text": "3,5–5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Aragón",
-    "Huesca",
-    "Pirineos"
-  ]
+  }
 }

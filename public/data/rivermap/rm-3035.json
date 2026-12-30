@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3035",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a510d44e-3d68-31bd-87c5-88b3bee4aa84.Q"
   },
+  "zones": [
+    "Liguria",
+    "Imperia",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Liguria",
-    "Imperia",
-    "Alpes"
-  ]
+  }
 }

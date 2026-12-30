@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=927",
     "rivermapGauge": "https://graph.rivermap.org/calibration/add4e7c6-cdfd-4908-a7f8-e8bb432f01fd.Q"
   },
+  "zones": [
+    "Nueva Aquitania",
+    "Corrèze"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -120,9 +124,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Nueva Aquitania",
-    "Corrèze"
-  ]
+  }
 }

@@ -429,6 +429,13 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Comunitat Valenciana",
+    "Valencia",
+    "Castilla-La Mancha",
+    "Albacete",
+    "Cuenca"
+  ],
   "countries": null,
   "track": {
     "km": 29.16,
@@ -450,12 +457,5 @@
     "max": 8.5,
     "text": "6–8,5 h",
     "basis": "pendiente media de 2 m/km y dificultad"
-  },
-  "zones": [
-    "Comunitat Valenciana",
-    "Valencia",
-    "Castilla-La Mancha",
-    "Albacete",
-    "Cuenca"
-  ]
+  }
 }

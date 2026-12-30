@@ -98,6 +98,11 @@
       "src": "auto"
     }
   ],
+  "zones": [
+    "Vjosa",
+    "Fier",
+    "Vlorë"
+  ],
   "countries": null,
   "track": {
     "km": 17.76,
@@ -119,10 +124,5 @@
     "max": 5.5,
     "text": "4–5,5 h",
     "basis": "pendiente media de 0,1 m/km y dificultad"
-  },
-  "zones": [
-    "Vjosa",
-    "Fier",
-    "Vlorë"
-  ]
+  }
 }

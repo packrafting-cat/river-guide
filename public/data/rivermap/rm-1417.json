@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1417",
     "rivermapGauge": "https://graph.rivermap.org/calibration/0197e885-4bae-5268-8334-50e11d97cc26.Q"
   },
+  "zones": [
+    "Trøndelag"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,8 +111,5 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Trøndelag"
-  ]
+  }
 }

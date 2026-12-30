@@ -225,6 +225,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Gales",
+    "Gwynedd",
+    "Snowdonia"
+  ],
   "countries": null,
   "track": {
     "km": 1.37,
@@ -247,10 +252,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "pendiente media de 15,3 m/km y dificultad"
-  },
-  "zones": [
-    "Gales",
-    "Gwynedd",
-    "Snowdonia"
-  ]
+  }
 }

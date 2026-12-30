@@ -53,6 +53,10 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Galicia",
+    "Pontevedra"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/tea/slalom-mondariz-balneario/",
@@ -60,9 +64,5 @@
   "slalom": true,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Galicia",
-    "Pontevedra"
-  ]
+  "durationEst": null
 }

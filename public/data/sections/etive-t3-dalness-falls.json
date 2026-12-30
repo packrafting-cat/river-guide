@@ -239,6 +239,11 @@
     "riverApp": "https://www.riverapp.net/en/river/6a7dcaa30fab2e84ba6f1ac1",
     "wwGuide": "https://whitewater.guide/regions/75a9c07e-4fc6-11e9-b032-0fb8eb27dd3e/sections/19d49f14-56e4-11ea-a3e8-130e96c06772"
   },
+  "zones": [
+    "Escocia",
+    "Argyll y Bute",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"
@@ -256,10 +261,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Escocia",
-    "Argyll y Bute",
-    "Highlands"
-  ]
+  }
 }

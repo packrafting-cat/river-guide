@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=881",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e6d92107-bb86-4cb0-a3d9-8314a23e7578.H"
   },
+  "zones": [
+    "Nueva Aquitania",
+    "Dordogne"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -120,9 +124,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Nueva Aquitania",
-    "Dordogne"
-  ]
+  }
 }

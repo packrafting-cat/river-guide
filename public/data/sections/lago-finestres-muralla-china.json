@@ -191,6 +191,13 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Cataluña",
+    "Lleida",
+    "Pirineos",
+    "Aragón",
+    "Huesca"
+  ],
   "countries": [
     "España",
     "Catalunya"
@@ -210,12 +217,5 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "aguas sin corriente"
-  },
-  "zones": [
-    "Cataluña",
-    "Lleida",
-    "Pirineos",
-    "Aragón",
-    "Huesca"
-  ]
+  }
 }

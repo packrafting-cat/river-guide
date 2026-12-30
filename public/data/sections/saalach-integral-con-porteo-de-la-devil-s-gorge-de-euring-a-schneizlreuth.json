@@ -556,6 +556,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Salzburgo",
+    "Alpes"
+  ],
   "countries": null,
   "track": {
     "km": 37.69,
@@ -577,9 +581,5 @@
     "max": 9.5,
     "text": "6,5–9,5 h (varias jornadas)",
     "basis": "pendiente media de 5,4 m/km y dificultad"
-  },
-  "zones": [
-    "Salzburgo",
-    "Alpes"
-  ]
+  }
 }

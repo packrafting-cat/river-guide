@@ -86,6 +86,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1229",
     "rivermapGauge": "https://graph.rivermap.org/calibration/ad757f15-4120-43f1-a8f9-ad6fe462cf23.H"
   },
+  "zones": [
+    "Véneto",
+    "Belluno",
+    "Alpes",
+    "Dolomitas"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,11 +114,5 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Véneto",
-    "Belluno",
-    "Alpes",
-    "Dolomitas"
-  ]
+  }
 }

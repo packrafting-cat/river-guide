@@ -132,6 +132,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Hälsingland",
+    "Gävleborg"
+  ],
   "countries": null,
   "track": {
     "km": 30.72,
@@ -153,9 +157,5 @@
     "max": 9,
     "text": "6,5–9 h",
     "basis": "pendiente media de 0,9 m/km y dificultad"
-  },
-  "zones": [
-    "Hälsingland",
-    "Gävleborg"
-  ]
+  }
 }

@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=925",
     "rivermapGauge": "https://graph.rivermap.org/calibration/b53b8af3-65cc-4265-946e-2ab2dade129e.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Cantal"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -112,9 +116,5 @@
     "indirect": true,
     "date": "2026-12-21"
   },
-  "durationEst": null,
-  "zones": [
-    "Auvernia-Ródano-Alpes",
-    "Cantal"
-  ]
+  "durationEst": null
 }

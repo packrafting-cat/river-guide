@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4884",
     "rivermapGauge": "https://graph.rivermap.org/calibration/6afa1b39-3879-51c0-a0af-cde045c054a5.H"
   },
+  "zones": [
+    "Escocia",
+    "Dumfries y Galloway",
+    "South Ayrshire"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"
@@ -123,10 +128,5 @@
     "max": 7,
     "text": "5–7 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Escocia",
-    "Dumfries y Galloway",
-    "South Ayrshire"
-  ]
+  }
 }

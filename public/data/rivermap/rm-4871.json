@@ -94,6 +94,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4871",
     "rivermapGauge": "https://graph.rivermap.org/calibration/60cf0430-2017-5245-ad61-6a29718f4418.H"
   },
+  "zones": [
+    "Escocia",
+    "Perth y Kinross",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"
@@ -114,10 +119,5 @@
     "indirect": false,
     "date": "2026-12-23"
   },
-  "durationEst": null,
-  "zones": [
-    "Escocia",
-    "Perth y Kinross",
-    "Highlands"
-  ]
+  "durationEst": null
 }

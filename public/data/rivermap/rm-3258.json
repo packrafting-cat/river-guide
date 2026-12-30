@@ -70,6 +70,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3258",
     "rivermapGauge": "https://graph.rivermap.org/calibration/7660d1bd-47f8-4de8-af66-df3c0ed2f058"
   },
+  "zones": [
+    "Valle de Aosta",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -92,9 +96,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Valle de Aosta",
-    "Alpes"
-  ]
+  }
 }

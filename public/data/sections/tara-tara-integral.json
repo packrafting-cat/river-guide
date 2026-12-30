@@ -277,6 +277,11 @@
     "nicolas",
     "miguel-angel-hernandez"
   ],
+  "zones": [
+    "Durmitor",
+    "Žabljak",
+    "Plužine"
+  ],
   "countries": null,
   "track": {
     "km": 58.96,
@@ -298,10 +303,5 @@
     "max": 19.5,
     "text": "14–19,5 h (varias jornadas)",
     "basis": "pendiente media de 3,3 m/km y dificultad"
-  },
-  "zones": [
-    "Durmitor",
-    "Žabljak",
-    "Plužine"
-  ]
+  }
 }

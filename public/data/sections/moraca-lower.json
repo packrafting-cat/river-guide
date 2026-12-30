@@ -267,6 +267,9 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Podgorica"
+  ],
   "countries": null,
   "track": {
     "km": 12.25,
@@ -288,8 +291,5 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "pendiente media de 3,3 m/km y dificultad"
-  },
-  "zones": [
-    "Podgorica"
-  ]
+  }
 }

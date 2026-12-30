@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5033",
     "rivermapGauge": "https://graph.rivermap.org/calibration/415bad81-bb7f-34d4-a297-8418c2f9f463.Q"
   },
+  "zones": [
+    "País Vasco",
+    "Gipuzkoa"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,9 +112,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "País Vasco",
-    "Gipuzkoa"
-  ]
+  }
 }

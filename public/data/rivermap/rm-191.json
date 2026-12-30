@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=191",
     "rivermapGauge": "https://graph.rivermap.org/calibration/846d19c8-1921-326c-ae20-f6b3e268b279.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Ain"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -120,9 +124,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Auvernia-Ródano-Alpes",
-    "Ain"
-  ]
+  }
 }

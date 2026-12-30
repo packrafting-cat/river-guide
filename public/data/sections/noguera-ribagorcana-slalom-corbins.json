@@ -53,6 +53,10 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Cataluña",
+    "Lleida"
+  ],
   "countries": [
     "España",
     "Catalunya"
@@ -63,9 +67,5 @@
   "slalom": true,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Cataluña",
-    "Lleida"
-  ]
+  "durationEst": null
 }

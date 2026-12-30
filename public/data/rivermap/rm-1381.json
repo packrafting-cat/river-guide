@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1381",
     "rivermapGauge": "https://graph.rivermap.org/calibration/1669d14c-7ea0-5108-87e4-a4c8083c34b9.Q"
   },
+  "zones": [
+    "Vestland"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,8 +111,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Vestland"
-  ]
+  }
 }

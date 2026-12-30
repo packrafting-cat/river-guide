@@ -74,6 +74,10 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Castilla-La Mancha",
+    "Cuenca"
+  ],
   "countries": null,
   "track": {
     "km": 4.4,
@@ -88,9 +92,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Castilla-La Mancha",
-    "Cuenca"
-  ]
+  }
 }

@@ -370,6 +370,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Occitania",
+    "Lozère"
+  ],
   "countries": null,
   "track": {
     "km": 9.22,
@@ -383,9 +387,5 @@
   },
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Occitania",
-    "Lozère"
-  ]
+  "durationEst": null
 }

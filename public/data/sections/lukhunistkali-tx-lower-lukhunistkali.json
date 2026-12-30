@@ -67,6 +67,9 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=143_n_0xIQRSvw5GkyVCdaaAKvFny6YQ",
     "trailCode": "https://thetrailcode.com/rios/lukhunistkali/aguas-arriba-de-abari-al-enlace-con-la-ultima-seccion"
   },
+  "zones": [
+    "Racha-Lechkhumi y Kvemo Svaneti"
+  ],
   "countries": null,
   "track": {
     "km": 9.95,
@@ -81,8 +84,5 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Racha-Lechkhumi y Kvemo Svaneti"
-  ]
+  }
 }

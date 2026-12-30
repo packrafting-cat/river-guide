@@ -94,6 +94,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=393",
     "rivermapGauge": "https://graph.rivermap.org/calibration/1a53cf83-9c77-4473-813f-defdb7638e69.Q"
   },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Alpes-de-Haute-Provence",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -116,10 +121,5 @@
     "max": 4,
     "text": "3–4 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Provenza-Alpes-Costa Azul",
-    "Alpes-de-Haute-Provence",
-    "Alpes"
-  ]
+  }
 }

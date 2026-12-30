@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4887",
     "rivermapGauge": "https://graph.rivermap.org/calibration/d7fc31cc-25f7-55e6-8909-6423146feb96.H"
   },
+  "zones": [
+    "Escocia",
+    "Scottish Borders"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"
@@ -111,9 +115,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Escocia",
-    "Scottish Borders"
-  ]
+  }
 }

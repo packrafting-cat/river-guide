@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1093",
     "rivermapGauge": "https://graph.rivermap.org/calibration/d937ce95-2c28-46fb-bb07-cdf462fc813d.H"
   },
+  "zones": [
+    "Córcega",
+    "Haute-Corse"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -120,9 +124,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Córcega",
-    "Haute-Corse"
-  ]
+  }
 }

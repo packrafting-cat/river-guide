@@ -108,6 +108,11 @@
     "cesar-pasadas"
   ],
   "companionsOthers": 1,
+  "zones": [
+    "Cataluña",
+    "Tarragona",
+    "Terres de l’Ebre"
+  ],
   "countries": [
     "España",
     "Catalunya"
@@ -132,10 +137,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Cataluña",
-    "Tarragona",
-    "Terres de l’Ebre"
-  ]
+  }
 }

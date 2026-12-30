@@ -120,6 +120,9 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Chiapas"
+  ],
   "countries": null,
   "track": {
     "km": 19.2,
@@ -141,8 +144,5 @@
     "max": 4.5,
     "text": "3,5–4,5 h",
     "basis": "pendiente media de 1 m/km y dificultad"
-  },
-  "zones": [
-    "Chiapas"
-  ]
+  }
 }

@@ -92,6 +92,10 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/177898325.kml"
   },
   "companions": [],
+  "zones": [
+    "Inglaterra",
+    "Nottinghamshire"
+  ],
   "countries": null,
   "track": {
     "km": 0.64,
@@ -108,9 +112,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Inglaterra",
-    "Nottinghamshire"
-  ]
+  }
 }

@@ -166,6 +166,10 @@
     "wwGuide": "https://whitewater.guide/regions/8a3b9986-b0fc-11e8-b1b0-bbf2bd75f644/sections/7338022e-e45f-11ed-abcd-db36330108bc",
     "trailCode": "https://thetrailcode.com/rios/aoos/vouvousa-a-1er-pont-rencontre"
   },
+  "zones": [
+    "Epiro",
+    "Macedonia Occidental"
+  ],
   "countries": null,
   "track": {
     "km": 26.85,
@@ -190,9 +194,5 @@
     "max": 8.5,
     "text": "6–8,5 h",
     "basis": "pendiente media de 12,6 m/km y dificultad"
-  },
-  "zones": [
-    "Epiro",
-    "Macedonia Occidental"
-  ]
+  }
 }

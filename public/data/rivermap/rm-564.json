@@ -82,6 +82,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=564",
     "rivermapGauge": "https://graph.rivermap.org/calibration/5af164a3-d485-4852-84bd-09b347336264"
   },
+  "zones": [
+    "Borgoña-Franco Condado",
+    "Nièvre"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -104,9 +108,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Borgoña-Franco Condado",
-    "Nièvre"
-  ]
+  }
 }

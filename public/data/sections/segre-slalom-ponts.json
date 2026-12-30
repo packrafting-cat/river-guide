@@ -110,6 +110,11 @@
   ],
   "companionsOthers": 1,
   "repeats": 5,
+  "zones": [
+    "Cataluña",
+    "Lleida",
+    "Pirineos"
+  ],
   "countries": [
     "España",
     "Catalunya"
@@ -129,10 +134,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Cataluña",
-    "Lleida",
-    "Pirineos"
-  ]
+  }
 }

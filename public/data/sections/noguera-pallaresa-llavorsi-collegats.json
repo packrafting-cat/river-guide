@@ -272,6 +272,11 @@
     "ivan-casanovas",
     "juan-mut"
   ],
+  "zones": [
+    "Cataluña",
+    "Lleida",
+    "Pirineos"
+  ],
   "countries": [
     "España",
     "Catalunya"
@@ -299,10 +304,5 @@
     "max": 12.5,
     "text": "8,5–12,5 h (varias jornadas)",
     "basis": "pendiente media de 7,2 m/km y dificultad"
-  },
-  "zones": [
-    "Cataluña",
-    "Lleida",
-    "Pirineos"
-  ]
+  }
 }

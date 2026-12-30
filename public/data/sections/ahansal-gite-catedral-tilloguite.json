@@ -236,6 +236,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Atlas Medio",
+    "Beni Mellal-Jenifra"
+  ],
   "countries": null,
   "track": {
     "km": 9.79,
@@ -257,9 +261,5 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "pendiente media de 4 m/km y dificultad"
-  },
-  "zones": [
-    "Atlas Medio",
-    "Beni Mellal-Jenifra"
-  ]
+  }
 }

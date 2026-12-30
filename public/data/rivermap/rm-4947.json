@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4947",
     "rivermapGauge": "https://graph.rivermap.org/calibration/affe30ef-8af2-43f9-aadf-b6b7b2f1bbb4.H"
   },
+  "zones": [
+    "Escocia",
+    "East Dunbartonshire"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"
@@ -111,9 +115,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Escocia",
-    "East Dunbartonshire"
-  ]
+  }
 }

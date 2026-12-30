@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=41",
     "rivermapGauge": "https://graph.rivermap.org/calibration/3d96ffb6-efa6-559b-9398-979720d8eb5c.Q"
   },
+  "zones": [
+    "Uri",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,9 +112,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Uri",
-    "Alpes"
-  ]
+  }
 }

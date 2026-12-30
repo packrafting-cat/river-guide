@@ -82,6 +82,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=735",
     "rivermapGauge": "https://graph.rivermap.org/calibration/988fc770-8d8b-4ccb-84ea-b056c3047f3f"
   },
+  "zones": [
+    "Eslovenia Central"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -104,8 +107,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Eslovenia Central"
-  ]
+  }
 }

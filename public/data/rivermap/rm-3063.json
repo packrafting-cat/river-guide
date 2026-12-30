@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3063",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8e8b2f9b-3ccd-401e-8c8d-0630c2f0d392.H"
   },
+  "zones": [
+    "Marcas",
+    "Ancona",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Marcas",
-    "Ancona",
-    "Apeninos"
-  ]
+  }
 }

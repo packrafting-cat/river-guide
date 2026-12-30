@@ -57,6 +57,10 @@
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-zeta-montenegro-principal-afluente-del-rio-moraca",
     "trailCode": "https://thetrailcode.com/rios/zeta/spuz-a-la-confluencia-con-el-moraca"
   },
+  "zones": [
+    "Danilovgrad",
+    "Podgorica"
+  ],
   "countries": null,
   "track": {
     "km": 10.78,
@@ -71,9 +75,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Danilovgrad",
-    "Podgorica"
-  ]
+  }
 }

@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4766",
     "rivermapGauge": "https://graph.rivermap.org/calibration/480eae95-c84c-4a70-83d5-b600a3e0c862"
   },
+  "zones": [
+    "Abruzos",
+    "Teramo",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -92,10 +97,5 @@
     "max": 4.5,
     "text": "3–4,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Abruzos",
-    "Teramo",
-    "Apeninos"
-  ]
+  }
 }

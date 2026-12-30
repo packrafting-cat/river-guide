@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4843",
     "rivermapGauge": "https://graph.rivermap.org/calibration/6fa6a496-a6f2-55e2-b4a4-ebe11ba16cf7.H"
   },
+  "zones": [
+    "Escocia",
+    "Glasgow"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"
@@ -111,9 +115,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Escocia",
-    "Glasgow"
-  ]
+  }
 }

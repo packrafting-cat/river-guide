@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3342",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e7fcc394-94a2-4c98-b936-c5aa9d13289e.H"
   },
+  "zones": [
+    "Lombardía",
+    "Bérgamo",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Lombardía",
-    "Bérgamo",
-    "Alpes"
-  ]
+  }
 }

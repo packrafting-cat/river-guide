@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=7",
     "rivermapGauge": "https://graph.rivermap.org/calibration/935e88ca-2862-541b-b33d-da3245052aed.Q"
   },
+  "zones": [
+    "San Galo"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,8 +111,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "San Galo"
-  ]
+  }
 }

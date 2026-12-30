@@ -283,6 +283,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Vjosa",
+    "Gjirokastër"
+  ],
   "countries": null,
   "track": {
     "km": 38.52,
@@ -311,9 +315,5 @@
     "max": 10.5,
     "text": "7,5–10,5 h (varias jornadas)",
     "basis": "pendiente media de 3,2 m/km y dificultad y 20,2 km a pie"
-  },
-  "zones": [
-    "Vjosa",
-    "Gjirokastër"
-  ]
+  }
 }

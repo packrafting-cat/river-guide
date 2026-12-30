@@ -57,6 +57,11 @@
   "links": {
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/e8ab9e62-1dce-11f0-b407-8b0e12a6208f"
   },
+  "zones": [
+    "Castilla y León",
+    "Ávila",
+    "Sierra de Gredos"
+  ],
   "countries": null,
   "track": {
     "km": 1.95,
@@ -71,10 +76,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Castilla y León",
-    "Ávila",
-    "Sierra de Gredos"
-  ]
+  }
 }

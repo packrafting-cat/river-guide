@@ -156,6 +156,12 @@
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/aude/parcours:1787",
     "photos2": "https://photos.app.goo.gl/zjqnAjE5gr1fPCuA8"
   },
+  "zones": [
+    "Occitania",
+    "Aude",
+    "Ariège",
+    "Pirineos"
+  ],
   "countries": null,
   "track": {
     "km": 6.79,
@@ -170,11 +176,5 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Occitania",
-    "Aude",
-    "Ariège",
-    "Pirineos"
-  ]
+  }
 }

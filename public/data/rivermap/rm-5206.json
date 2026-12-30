@@ -58,6 +58,11 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=5206"
   },
+  "zones": [
+    "Lombardía",
+    "Bérgamo",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -75,10 +80,5 @@
     "indirect": false,
     "date": "2026-12-21"
   },
-  "durationEst": null,
-  "zones": [
-    "Lombardía",
-    "Bérgamo",
-    "Alpes"
-  ]
+  "durationEst": null
 }

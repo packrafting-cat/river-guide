@@ -145,6 +145,10 @@
     "nuria"
   ],
   "repeats": 2,
+  "zones": [
+    "Oulanka",
+    "Ostrobotnia del Norte"
+  ],
   "countries": null,
   "track": {
     "km": 14.72,
@@ -166,9 +170,5 @@
     "max": 4.5,
     "text": "3–4,5 h",
     "basis": "pendiente media de 1,1 m/km y dificultad"
-  },
-  "zones": [
-    "Oulanka",
-    "Ostrobotnia del Norte"
-  ]
+  }
 }

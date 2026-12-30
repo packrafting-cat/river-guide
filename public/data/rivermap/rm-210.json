@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=210",
     "rivermapGauge": "https://graph.rivermap.org/calibration/7112d596-e411-50d5-86f6-dd7245c9d928.Q"
   },
+  "zones": [
+    "Vaud"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,8 +111,5 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Vaud"
-  ]
+  }
 }

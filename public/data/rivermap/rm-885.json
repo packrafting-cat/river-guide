@@ -82,6 +82,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=885",
     "rivermapGauge": "https://graph.rivermap.org/calibration/63f80ce7-e4f5-3b65-abb7-246d04b63d51"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Cantal"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -104,9 +108,5 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Auvernia-Ródano-Alpes",
-    "Cantal"
-  ]
+  }
 }

@@ -96,6 +96,10 @@
   "links": {
     "bhWhiteWater": "https://white-water.ba/rivers/krivaja"
   },
+  "zones": [
+    "Federación de Bosnia y Herzegovina",
+    "Zenica-Doboj"
+  ],
   "countries": null,
   "track": {
     "km": 36.82,
@@ -110,9 +114,5 @@
     "max": 9,
     "text": "6,5–9 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Federación de Bosnia y Herzegovina",
-    "Zenica-Doboj"
-  ]
+  }
 }

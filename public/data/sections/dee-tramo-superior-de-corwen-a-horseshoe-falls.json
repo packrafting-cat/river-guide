@@ -164,6 +164,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Gales",
+    "Denbighshire"
+  ],
   "countries": null,
   "track": {
     "km": 34.78,
@@ -192,9 +196,5 @@
     "max": 7.5,
     "text": "5,5–7,5 h",
     "basis": "pendiente media de 2 m/km y dificultad y 14,7 km en bici"
-  },
-  "zones": [
-    "Gales",
-    "Denbighshire"
-  ]
+  }
 }

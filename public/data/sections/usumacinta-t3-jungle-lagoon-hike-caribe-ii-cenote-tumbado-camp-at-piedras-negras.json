@@ -74,6 +74,9 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1yqz_zsgtJPGtLDJSlq2r-3uLSguzuik",
     "trailCode": "https://thetrailcode.com/rios/usumacinta/desempeno-a-piedras-negras"
   },
+  "zones": [
+    "Chiapas"
+  ],
   "countries": null,
   "track": {
     "km": 17.3,
@@ -88,8 +91,5 @@
     "max": 4.5,
     "text": "3–4,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Chiapas"
-  ]
+  }
 }

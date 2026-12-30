@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1333",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f6ca4d60-f655-456d-a524-0c04344e02f4.H"
   },
+  "zones": [
+    "Occitania",
+    "Lozère",
+    "Aveyron"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Occitania",
-    "Lozère",
-    "Aveyron"
-  ]
+  }
 }

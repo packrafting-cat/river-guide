@@ -121,6 +121,11 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Alberche",
     "kayakingSpain": "https://drive.google.com/file/d/1Ws_hD0T1yQlYsFeH6j0Bnn_Sp9V91J2y/view?usp=sharing"
   },
+  "zones": [
+    "Castilla y León",
+    "Sierra de Gredos",
+    "Ávila"
+  ],
   "countries": null,
   "track": {
     "km": 2.63,
@@ -130,10 +135,5 @@
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Castilla y León",
-    "Sierra de Gredos",
-    "Ávila"
-  ]
+  "durationEst": null
 }

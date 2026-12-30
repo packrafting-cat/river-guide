@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5088",
     "rivermapGauge": "https://graph.rivermap.org/calibration/82b1da9f-876d-368f-b0d4-b388d749c5d4.H"
   },
+  "zones": [
+    "Žilina"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,8 +111,5 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Žilina"
-  ]
+  }
 }

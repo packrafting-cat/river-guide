@@ -275,6 +275,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Plužine",
+    "Durmitor"
+  ],
   "countries": null,
   "track": {
     "km": 7.59,
@@ -296,9 +300,5 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "pendiente media de 5,2 m/km y dificultad"
-  },
-  "zones": [
-    "Plužine",
-    "Durmitor"
-  ]
+  }
 }

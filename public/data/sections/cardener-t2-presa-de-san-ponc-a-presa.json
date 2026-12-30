@@ -85,6 +85,11 @@
     "riverApp": "https://www.riverapp.net/en/river/6331f445863a079423bcde03",
     "trailCode": "https://thetrailcode.com/rios/cardener/la-ribera-hacia-la-presa-inferior"
   },
+  "zones": [
+    "Cataluña",
+    "Lleida",
+    "Barcelona"
+  ],
   "countries": [
     "España",
     "Catalunya"
@@ -102,10 +107,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Cataluña",
-    "Lleida",
-    "Barcelona"
-  ]
+  }
 }

@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1091",
     "rivermapGauge": "https://graph.rivermap.org/calibration/4e38e6c0-7e3e-5ce4-9f7d-7b51f91eaa51.H"
   },
+  "zones": [
+    "Baviera"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,8 +111,5 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Baviera"
-  ]
+  }
 }

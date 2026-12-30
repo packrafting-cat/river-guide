@@ -87,6 +87,11 @@
     "bhWhiteWater": "https://white-water.ba/rivers/sanica",
     "bhWhiteWaterGpx": "https://white-water.ba/static/media/sanica.3d478ee41c78c99c161a.gpx"
   },
+  "zones": [
+    "Bosanska Krajina",
+    "Federación de Bosnia y Herzegovina",
+    "Una-Sana"
+  ],
   "countries": null,
   "track": {
     "km": 9.5,
@@ -101,10 +106,5 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Bosanska Krajina",
-    "Federación de Bosnia y Herzegovina",
-    "Una-Sana"
-  ]
+  }
 }

@@ -225,6 +225,9 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Epiro"
+  ],
   "countries": null,
   "track": {
     "km": 4.77,
@@ -253,8 +256,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "pendiente media de 14,3 m/km y dificultad y 2,1 km a pie"
-  },
-  "zones": [
-    "Epiro"
-  ]
+  }
 }

@@ -71,6 +71,13 @@
   "links": {
     "eauxVives": "https://www.eauxvives.org/fr/slalom/voir/saint-pe-le-pont-des-grottes"
   },
+  "zones": [
+    "Occitania",
+    "Hautes-Pyrénées",
+    "Nueva Aquitania",
+    "Pyrénées-Atlantiques",
+    "Pirineos"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/gave-de-pau/slalom-saint-pe-pont-des-grottes/",
@@ -78,12 +85,5 @@
   "slalom": true,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Occitania",
-    "Hautes-Pyrénées",
-    "Nueva Aquitania",
-    "Pyrénées-Atlantiques",
-    "Pirineos"
-  ]
+  "durationEst": null
 }

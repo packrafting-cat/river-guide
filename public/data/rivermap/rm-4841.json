@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4841",
     "rivermapGauge": "https://graph.rivermap.org/calibration/20160609-e1e4-510a-9541-3cca59e08e57.H"
   },
+  "zones": [
+    "Escocia",
+    "Highland",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"
@@ -111,10 +116,5 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Escocia",
-    "Highland",
-    "Highlands"
-  ]
+  }
 }

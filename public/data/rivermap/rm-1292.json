@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1292",
     "rivermapGauge": "https://graph.rivermap.org/calibration/286960ba-307e-4f19-bf0f-83d6c3f8db60.Q"
   },
+  "zones": [
+    "Pilsen"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,8 +111,5 @@
     "max": 5,
     "text": "3,5–5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Pilsen"
-  ]
+  }
 }

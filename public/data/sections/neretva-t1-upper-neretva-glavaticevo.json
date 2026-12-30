@@ -191,6 +191,11 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/236297176.kml"
   },
   "companions": [],
+  "zones": [
+    "Herzegovina",
+    "Federación de Bosnia y Herzegovina",
+    "Herzegovina-Neretva"
+  ],
   "countries": null,
   "track": {
     "km": 27.01,
@@ -212,10 +217,5 @@
     "max": 9,
     "text": "6,5–9 h",
     "basis": "pendiente media de 6 m/km y dificultad"
-  },
-  "zones": [
-    "Herzegovina",
-    "Federación de Bosnia y Herzegovina",
-    "Herzegovina-Neretva"
-  ]
+  }
 }

@@ -134,6 +134,10 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/salazar",
     "video": "http://youtube.com/watch?time_continue=1&v=VCAGDc_hSI4&embeds_referring_euri=https%3A%2F%2Frivermap.org%2F&source_ve_path=Mjg2NjY"
   },
+  "zones": [
+    "Navarra",
+    "Pirineos"
+  ],
   "countries": null,
   "track": {
     "km": 7.8,
@@ -148,9 +152,5 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Navarra",
-    "Pirineos"
-  ]
+  }
 }

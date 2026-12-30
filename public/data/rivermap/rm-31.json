@@ -86,6 +86,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=31",
     "rivermapGauge": "https://graph.rivermap.org/calibration/870b7909-7d74-5185-a4bb-7d3448196888.Q"
   },
+  "zones": [
+    "Appenzell Rodas Exteriores",
+    "San Galo",
+    "Appenzell Rodas Interiores",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,11 +114,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Appenzell Rodas Exteriores",
-    "San Galo",
-    "Appenzell Rodas Interiores",
-    "Alpes"
-  ]
+  }
 }

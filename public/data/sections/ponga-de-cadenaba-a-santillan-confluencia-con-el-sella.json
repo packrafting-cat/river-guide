@@ -90,6 +90,12 @@
     "riverApp": "https://www.riverapp.net/en/river/6b229fd9b4c1f3fc579e3765",
     "trailCode": "https://thetrailcode.com/rios/ponga/cadenaba-a-la-confluencia-con-el-sella"
   },
+  "zones": [
+    "Castilla y León",
+    "León",
+    "Asturias",
+    "Picos de Europa"
+  ],
   "countries": null,
   "track": {
     "km": 14.39,
@@ -104,11 +110,5 @@
     "max": 5,
     "text": "3,5–5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Castilla y León",
-    "León",
-    "Asturias",
-    "Picos de Europa"
-  ]
+  }
 }

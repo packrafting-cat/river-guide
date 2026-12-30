@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1021",
     "rivermapGauge": "https://graph.rivermap.org/calibration/ac655480-2cd8-5fea-aaee-136475909002.Q"
   },
+  "zones": [
+    "Baviera",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,9 +112,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Baviera",
-    "Alpes"
-  ]
+  }
 }

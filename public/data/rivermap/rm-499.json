@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=499",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a930b4e9-2428-56db-8dcc-759decf12067.Q"
   },
+  "zones": [
+    "Berna"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,8 +111,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Berna"
-  ]
+  }
 }

@@ -115,6 +115,11 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=1453"
   },
+  "zones": [
+    "Pirineos",
+    "Occitania",
+    "Hautes-Pyrénées"
+  ],
   "countries": null,
   "track": {
     "km": 6.12,
@@ -129,10 +134,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Pirineos",
-    "Occitania",
-    "Hautes-Pyrénées"
-  ]
+  }
 }

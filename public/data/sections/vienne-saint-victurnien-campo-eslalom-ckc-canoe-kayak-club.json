@@ -96,6 +96,10 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/179283620.kml"
   },
   "companions": [],
+  "zones": [
+    "Nueva Aquitania",
+    "Haute-Vienne"
+  ],
   "countries": null,
   "track": {
     "km": 0.32,
@@ -112,9 +116,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Nueva Aquitania",
-    "Haute-Vienne"
-  ]
+  }
 }

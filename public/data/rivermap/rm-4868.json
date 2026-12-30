@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4868",
     "rivermapGauge": "https://graph.rivermap.org/calibration/11035f80-164c-585a-9063-a86089f19735.H"
   },
+  "zones": [
+    "Escocia",
+    "Moray",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"
@@ -111,10 +116,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Escocia",
-    "Moray",
-    "Highlands"
-  ]
+  }
 }

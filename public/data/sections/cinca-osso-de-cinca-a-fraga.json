@@ -256,6 +256,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Aragón",
+    "Zaragoza",
+    "Huesca"
+  ],
   "countries": null,
   "track": {
     "km": 23.19,
@@ -277,10 +282,5 @@
     "max": 7,
     "text": "5–7 h",
     "basis": "pendiente media de 2,2 m/km y dificultad"
-  },
-  "zones": [
-    "Aragón",
-    "Zaragoza",
-    "Huesca"
-  ]
+  }
 }

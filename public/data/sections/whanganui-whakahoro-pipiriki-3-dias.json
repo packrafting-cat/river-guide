@@ -220,6 +220,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Manawatū-Whanganui",
+    "Isla Norte"
+  ],
   "countries": null,
   "track": {
     "km": 95.88,
@@ -236,9 +240,5 @@
     "top": 3.9,
     "src": "gpx"
   },
-  "durationEst": null,
-  "zones": [
-    "Manawatū-Whanganui",
-    "Isla Norte"
-  ]
+  "durationEst": null
 }

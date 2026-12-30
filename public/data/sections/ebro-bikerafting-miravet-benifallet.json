@@ -170,6 +170,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Cataluña",
+    "Tarragona",
+    "Terres de l’Ebre"
+  ],
   "countries": [
     "España",
     "Catalunya"
@@ -201,10 +206,5 @@
     "max": 4,
     "text": "2,5–4 h",
     "basis": "pendiente media de 0,8 m/km y dificultad y 17,2 km en bici"
-  },
-  "zones": [
-    "Cataluña",
-    "Tarragona",
-    "Terres de l’Ebre"
-  ]
+  }
 }

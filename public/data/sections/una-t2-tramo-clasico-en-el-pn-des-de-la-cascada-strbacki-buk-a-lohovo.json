@@ -348,6 +348,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Parque Nacional del Una",
+    "Federación de Bosnia y Herzegovina",
+    "Una-Sana"
+  ],
   "countries": null,
   "track": {
     "km": 12.74,
@@ -369,10 +374,5 @@
     "max": 3,
     "text": "2,5–3 h",
     "basis": "pendiente media de 3,5 m/km y dificultad"
-  },
-  "zones": [
-    "Parque Nacional del Una",
-    "Federación de Bosnia y Herzegovina",
-    "Una-Sana"
-  ]
+  }
 }

@@ -65,6 +65,10 @@
   "links": {
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Jaur"
   },
+  "zones": [
+    "Occitania",
+    "Hérault"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/jaur/classic/",
@@ -76,9 +80,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Occitania",
-    "Hérault"
-  ]
+  }
 }

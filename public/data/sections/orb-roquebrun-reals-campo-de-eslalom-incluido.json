@@ -88,6 +88,10 @@
   "companions": [
     "raquel-linares"
   ],
+  "zones": [
+    "Occitania",
+    "Hérault"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/orb/roquebrun-reals-campo-de-eslalom-incluido/",
@@ -95,9 +99,5 @@
   "slalom": true,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Occitania",
-    "Hérault"
-  ]
+  "durationEst": null
 }

@@ -71,6 +71,12 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=1353"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Isère",
+    "Drôme",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -93,11 +99,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Auvernia-Ródano-Alpes",
-    "Isère",
-    "Drôme",
-    "Alpes"
-  ]
+  }
 }

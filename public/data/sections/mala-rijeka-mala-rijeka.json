@@ -69,6 +69,9 @@
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-mala-rijeka-montenegro",
     "rivermap": "https://rivermap.org/hinweise.php?id=5195"
   },
+  "zones": [
+    "Podgorica"
+  ],
   "countries": null,
   "track": {
     "km": 4.07,
@@ -83,8 +86,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Podgorica"
-  ]
+  }
 }

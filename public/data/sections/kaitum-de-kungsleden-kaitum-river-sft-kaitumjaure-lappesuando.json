@@ -109,6 +109,10 @@
     "start": "gpx",
     "end": "gpx"
   },
+  "zones": [
+    "Abisko",
+    "Norrbotten"
+  ],
   "countries": null,
   "track": {
     "km": 151.27,
@@ -130,9 +134,5 @@
     "max": 60.5,
     "text": "43–60,5 h (varias jornadas)",
     "basis": "pendiente media de 1,5 m/km y dificultad"
-  },
-  "zones": [
-    "Abisko",
-    "Norrbotten"
-  ]
+  }
 }

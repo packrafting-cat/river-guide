@@ -57,6 +57,9 @@
   "links": {
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/3437fb2a-4242-11e8-aa0e-1fbb841557da"
   },
+  "zones": [
+    "Vila Real"
+  ],
   "countries": null,
   "track": {
     "km": 4.23,
@@ -71,8 +74,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Vila Real"
-  ]
+  }
 }

@@ -157,6 +157,12 @@
     "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d59013de-2925-11e9-b3c9-6f33fcd493a3",
     "trailCode": "https://thetrailcode.com/rios/allier/chapeauroux-a-pont-d-alleyras"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Haute-Loire",
+    "Occitania",
+    "Lozère"
+  ],
   "countries": null,
   "track": {
     "km": 17.81,
@@ -176,11 +182,5 @@
     "top": 11.1,
     "src": "gpx"
   },
-  "durationEst": null,
-  "zones": [
-    "Auvernia-Ródano-Alpes",
-    "Haute-Loire",
-    "Occitania",
-    "Lozère"
-  ]
+  "durationEst": null
 }

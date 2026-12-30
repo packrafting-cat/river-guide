@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1233",
     "rivermapGauge": "https://graph.rivermap.org/calibration/ff14f5db-a25b-4e8c-ad2a-5607c5727abd.H"
   },
+  "zones": [
+    "Friuli-Venecia Julia",
+    "Pordenone",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Friuli-Venecia Julia",
-    "Pordenone",
-    "Alpes"
-  ]
+  }
 }

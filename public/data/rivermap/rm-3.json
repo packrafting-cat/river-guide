@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3",
     "rivermapGauge": "https://graph.rivermap.org/calibration/6214e1ab-b3d5-5d96-ad76-f525abfa924f.Q"
   },
+  "zones": [
+    "Turgovia",
+    "Zúrich"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,9 +112,5 @@
     "max": 7,
     "text": "5–7 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Turgovia",
-    "Zúrich"
-  ]
+  }
 }

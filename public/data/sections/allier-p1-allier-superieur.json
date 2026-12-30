@@ -154,6 +154,12 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648030.kml",
     "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d59a24c8-2925-11e9-b3c9-43846239a78c"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Occitania",
+    "Lozère",
+    "Haute-Loire"
+  ],
   "countries": null,
   "track": {
     "km": 4.5,
@@ -173,11 +179,5 @@
     "top": 9.5,
     "src": "gpx"
   },
-  "durationEst": null,
-  "zones": [
-    "Auvernia-Ródano-Alpes",
-    "Occitania",
-    "Lozère",
-    "Haute-Loire"
-  ]
+  "durationEst": null
 }

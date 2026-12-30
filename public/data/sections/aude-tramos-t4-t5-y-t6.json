@@ -88,6 +88,11 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/aude"
   },
   "repeats": 2,
+  "zones": [
+    "Occitania",
+    "Aude",
+    "Pirineos"
+  ],
   "countries": null,
   "track": {
     "km": 12.25,
@@ -102,10 +107,5 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Occitania",
-    "Aude",
-    "Pirineos"
-  ]
+  }
 }

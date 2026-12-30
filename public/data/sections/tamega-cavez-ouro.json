@@ -57,6 +57,9 @@
   "links": {
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/344be07c-4242-11e8-aa0e-f330387a3034"
   },
+  "zones": [
+    "Braga"
+  ],
   "countries": null,
   "track": {
     "km": 7.51,
@@ -71,8 +74,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Braga"
-  ]
+  }
 }

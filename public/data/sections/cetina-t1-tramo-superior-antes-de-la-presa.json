@@ -145,6 +145,9 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Split-Dalmacia"
+  ],
   "countries": null,
   "track": {
     "km": 10.52,
@@ -166,8 +169,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "pendiente media de 4,6 m/km y dificultad"
-  },
-  "zones": [
-    "Split-Dalmacia"
-  ]
+  }
 }

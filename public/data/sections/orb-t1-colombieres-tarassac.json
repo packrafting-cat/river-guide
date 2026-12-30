@@ -572,6 +572,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Occitania",
+    "Hérault"
+  ],
   "countries": null,
   "track": {
     "km": 35.17,
@@ -596,9 +600,5 @@
     "max": 7,
     "text": "5–7 h",
     "basis": "pendiente media de 3,3 m/km y dificultad"
-  },
-  "zones": [
-    "Occitania",
-    "Hérault"
-  ]
+  }
 }

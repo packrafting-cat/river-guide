@@ -269,6 +269,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Navarra",
+    "Pirineos"
+  ],
   "countries": null,
   "track": {
     "km": 7.14,
@@ -290,9 +294,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "pendiente media de 2,2 m/km y dificultad"
-  },
-  "zones": [
-    "Navarra",
-    "Pirineos"
-  ]
+  }
 }

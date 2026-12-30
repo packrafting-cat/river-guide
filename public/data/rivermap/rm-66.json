@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=66",
     "rivermapGauge": "https://graph.rivermap.org/calibration/1e994620-b00f-5b2d-812b-30681148376f.Q"
   },
+  "zones": [
+    "Valais",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,9 +112,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Valais",
-    "Alpes"
-  ]
+  }
 }

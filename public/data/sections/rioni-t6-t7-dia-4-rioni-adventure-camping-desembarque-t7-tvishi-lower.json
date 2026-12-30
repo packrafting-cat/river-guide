@@ -269,6 +269,10 @@
   "companions": [
     "lluis-carbo"
   ],
+  "zones": [
+    "Racha-Lechkhumi y Kvemo Svaneti",
+    "Imereti"
+  ],
   "countries": null,
   "track": {
     "km": 19.64,
@@ -283,9 +287,5 @@
     "max": 5,
     "text": "3,5–5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Racha-Lechkhumi y Kvemo Svaneti",
-    "Imereti"
-  ]
+  }
 }

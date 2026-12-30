@@ -94,6 +94,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=229",
     "rivermapGauge": "https://graph.rivermap.org/calibration/7bf27503-7b0b-44ce-b810-03e19fa6c636.H"
   },
+  "zones": [
+    "Piamonte",
+    "Vercelli",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -116,10 +121,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Piamonte",
-    "Vercelli",
-    "Alpes"
-  ]
+  }
 }

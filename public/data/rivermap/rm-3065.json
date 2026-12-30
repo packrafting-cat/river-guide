@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3065",
     "rivermapGauge": "https://graph.rivermap.org/calibration/7b50929d-be69-40ad-822a-8e5c60cd0e1f"
   },
+  "zones": [
+    "Marcas",
+    "Ascoli Piceno",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -92,10 +97,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Marcas",
-    "Ascoli Piceno",
-    "Apeninos"
-  ]
+  }
 }

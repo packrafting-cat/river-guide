@@ -100,6 +100,11 @@
   "companions": [
     "juan-mut"
   ],
+  "zones": [
+    "Cataluña",
+    "Tarragona",
+    "Terres de l’Ebre"
+  ],
   "countries": [
     "España",
     "Catalunya"
@@ -119,10 +124,5 @@
     "max": 7.5,
     "text": "5,5–7,5 h",
     "basis": "aguas sin corriente"
-  },
-  "zones": [
-    "Cataluña",
-    "Tarragona",
-    "Terres de l’Ebre"
-  ]
+  }
 }

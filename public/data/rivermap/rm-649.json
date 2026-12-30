@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=649",
     "rivermapGauge": "https://graph.rivermap.org/calibration/43d6a447-de37-476f-a667-22ab9beaeaeb.H"
   },
+  "zones": [
+    "Piamonte",
+    "Verbano-Cusio-Ossola",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Piamonte",
-    "Verbano-Cusio-Ossola",
-    "Alpes"
-  ]
+  }
 }

@@ -94,6 +94,10 @@
     "video": "https://vimeo.com/178814877?fl=pl&fe=sh",
     "trailCode": "https://thetrailcode.com/ca/rius/unac/del-entorno-del-puente-al-camping-de-lucica"
   },
+  "zones": [
+    "Federación de Bosnia y Herzegovina",
+    "Una-Sana"
+  ],
   "countries": null,
   "track": {
     "km": 20.92,
@@ -108,9 +112,5 @@
     "max": 5.5,
     "text": "4–5,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Federación de Bosnia y Herzegovina",
-    "Una-Sana"
-  ]
+  }
 }

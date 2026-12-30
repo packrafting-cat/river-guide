@@ -282,6 +282,9 @@
     "photos2": "https://photos.app.goo.gl/HXvGAp5SzNtY1oNk8",
     "wwGuide": "https://whitewater.guide/regions/337f1312-4242-11e8-aa0e-f3243d75ea5e/sections/35421190-4242-11e8-aa0e-47636a35bb8f"
   },
+  "zones": [
+    "Racha-Lechkhumi y Kvemo Svaneti"
+  ],
   "countries": null,
   "track": {
     "km": 6.6,
@@ -296,8 +299,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Racha-Lechkhumi y Kvemo Svaneti"
-  ]
+  }
 }

@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=880",
     "rivermapGauge": "https://graph.rivermap.org/calibration/950b508d-926c-44fa-b8ed-a32597dad487.H"
   },
+  "zones": [
+    "Nueva Aquitania",
+    "Haute-Vienne"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -120,9 +124,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Nueva Aquitania",
-    "Haute-Vienne"
-  ]
+  }
 }

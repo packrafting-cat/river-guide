@@ -153,16 +153,16 @@
     "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/aude/parcours:1777",
     "photos2": "https://photos.app.goo.gl/zjqnAjE5gr1fPCuA8"
   },
+  "zones": [
+    "Occitania",
+    "Aude",
+    "Pirineos"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/aude/t2-pont-d-escouloubre-gesse/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Occitania",
-    "Aude",
-    "Pirineos"
-  ]
+  "durationEst": null
 }

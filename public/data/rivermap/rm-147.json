@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=147",
     "rivermapGauge": "https://graph.rivermap.org/calibration/7a14ef91-1ff9-5999-bbe7-dbc683fc3326.Q"
   },
+  "zones": [
+    "Schwyz",
+    "Zúrich"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,9 +112,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Schwyz",
-    "Zúrich"
-  ]
+  }
 }

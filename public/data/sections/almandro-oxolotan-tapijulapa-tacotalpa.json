@@ -57,6 +57,9 @@
   "links": {
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/almandro-bottom.html"
   },
+  "zones": [
+    "Tabasco"
+  ],
   "countries": null,
   "track": {
     "km": 13.46,
@@ -71,8 +74,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Tabasco"
-  ]
+  }
 }

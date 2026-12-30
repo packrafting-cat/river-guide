@@ -139,6 +139,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Vjosa",
+    "Vlorë",
+    "Fier"
+  ],
   "countries": null,
   "track": {
     "km": 34.68,
@@ -160,10 +165,5 @@
     "max": 10.5,
     "text": "7,5–10,5 h (varias jornadas)",
     "basis": "pendiente media de 0,4 m/km y dificultad"
-  },
-  "zones": [
-    "Vjosa",
-    "Vlorë",
-    "Fier"
-  ]
+  }
 }

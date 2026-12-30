@@ -86,6 +86,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=357",
     "rivermapGauge": "https://graph.rivermap.org/calibration/28e844ea-1655-3752-bf64-0dae60f2db9c.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Isère",
+    "Alpes",
+    "Ecrins"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,11 +114,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Auvernia-Ródano-Alpes",
-    "Isère",
-    "Alpes",
-    "Ecrins"
-  ]
+  }
 }

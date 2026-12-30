@@ -70,6 +70,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4762",
     "rivermapGauge": "https://graph.rivermap.org/calibration/82d1e6d0-89cc-4e96-8ad5-7befa34820fd"
   },
+  "zones": [
+    "Abruzos",
+    "Pescara",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -92,10 +97,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Abruzos",
-    "Pescara",
-    "Apeninos"
-  ]
+  }
 }

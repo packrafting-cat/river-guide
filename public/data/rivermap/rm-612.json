@@ -70,6 +70,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=612",
     "rivermapGauge": "https://graph.rivermap.org/calibration/3a24c79f-f735-36d4-8d8a-ff3888763b9b"
   },
+  "zones": [
+    "Epiro"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -92,8 +95,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Epiro"
-  ]
+  }
 }

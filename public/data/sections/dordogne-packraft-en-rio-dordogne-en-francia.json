@@ -121,6 +121,10 @@
     "riverApp": "https://www.riverapp.net/en/river/52a0c9f2e4b03f58295e71e8"
   },
   "companions": [],
+  "zones": [
+    "Nueva Aquitania",
+    "Dordogne"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/dordogne/packraft-en-rio-dordogne-en-francia/",
@@ -132,9 +136,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Nueva Aquitania",
-    "Dordogne"
-  ]
+  }
 }

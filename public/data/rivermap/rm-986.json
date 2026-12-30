@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=986",
     "rivermapGauge": "https://graph.rivermap.org/calibration/22732d49-a048-35e4-bfba-1106e5cbc429.Q"
   },
+  "zones": [
+    "Borgoña-Franco Condado",
+    "Doubs"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,9 +112,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Borgoña-Franco Condado",
-    "Doubs"
-  ]
+  }
 }

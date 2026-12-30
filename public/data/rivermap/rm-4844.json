@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=4844",
     "rivermapGauge": "https://graph.rivermap.org/calibration/1b055cd6-7ad9-4b51-9808-60b73bca7e10.H"
   },
+  "zones": [
+    "Escocia",
+    "Dumfries y Galloway"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"
@@ -111,9 +115,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Escocia",
-    "Dumfries y Galloway"
-  ]
+  }
 }

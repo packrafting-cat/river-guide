@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5052",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8ced3472-ab62-3dcd-91d4-9ca11a72e587.Q"
   },
+  "zones": [
+    "Pardubice"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,8 +111,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Pardubice"
-  ]
+  }
 }

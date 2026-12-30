@@ -172,6 +172,9 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Atlas Medio"
+  ],
   "countries": null,
   "track": {
     "km": 3.69,
@@ -193,8 +196,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "pendiente media de 19,5 m/km y dificultad"
-  },
-  "zones": [
-    "Atlas Medio"
-  ]
+  }
 }

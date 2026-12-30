@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5130",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8b911554-6640-43c8-bcbb-0f1f5a8549f3.Q"
   },
+  "zones": [
+    "Baja Austria",
+    "Alpes",
+    "Estiria"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Baja Austria",
-    "Alpes",
-    "Estiria"
-  ]
+  }
 }

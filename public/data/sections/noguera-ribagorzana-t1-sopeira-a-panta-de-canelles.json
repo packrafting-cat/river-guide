@@ -77,6 +77,13 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Noguera_Ribagorzana",
     "riverApp": "https://www.riverapp.net/en/river/5c5438c25782af3c9c9aa95d"
   },
+  "zones": [
+    "Cataluña",
+    "Aragón",
+    "Huesca",
+    "Pirineos",
+    "Lleida"
+  ],
   "countries": [
     "España",
     "Catalunya"
@@ -94,12 +101,5 @@
     "max": 6.5,
     "text": "4,5–6,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Cataluña",
-    "Aragón",
-    "Huesca",
-    "Pirineos",
-    "Lleida"
-  ]
+  }
 }

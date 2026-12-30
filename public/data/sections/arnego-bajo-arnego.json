@@ -329,6 +329,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Galicia",
+    "Lugo",
+    "Pontevedra"
+  ],
   "countries": null,
   "track": {
     "km": 6.14,
@@ -350,10 +355,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "pendiente media de 5,9 m/km y dificultad"
-  },
-  "zones": [
-    "Galicia",
-    "Lugo",
-    "Pontevedra"
-  ]
+  }
 }

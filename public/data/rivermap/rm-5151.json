@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5151",
     "rivermapGauge": "https://graph.rivermap.org/calibration/cfa38912-2c20-4797-bf19-12ff883f9b62.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Ardèche"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -120,9 +124,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Auvernia-Ródano-Alpes",
-    "Ardèche"
-  ]
+  }
 }

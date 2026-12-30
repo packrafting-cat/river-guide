@@ -210,6 +210,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Cataluña",
+    "Girona"
+  ],
   "countries": [
     "España",
     "Catalunya"
@@ -229,9 +233,5 @@
     "max": 5,
     "text": "3,5–5 h",
     "basis": "aguas sin corriente"
-  },
-  "zones": [
-    "Cataluña",
-    "Girona"
-  ]
+  }
 }

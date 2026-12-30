@@ -142,6 +142,10 @@
       "src": "hoja"
     }
   ],
+  "zones": [
+    "Occitania",
+    "Aveyron"
+  ],
   "countries": null,
   "track": {
     "km": 18.47,
@@ -156,9 +160,5 @@
     "max": 4.5,
     "text": "3,5–4,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Occitania",
-    "Aveyron"
-  ]
+  }
 }

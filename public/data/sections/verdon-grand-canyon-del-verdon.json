@@ -81,6 +81,13 @@
     "myMaps": "https://www.google.com/maps/d/viewer?mid=18_bESSG1SOScXFPkXt_XHh27GKlawhA",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/verdon"
   },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Alpes Marítimos",
+    "Alpes-de-Haute-Provence",
+    "Alpes",
+    "Var"
+  ],
   "countries": null,
   "track": {
     "km": 23.08,
@@ -95,12 +102,5 @@
     "max": 7.5,
     "text": "5,5–7,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Provenza-Alpes-Costa Azul",
-    "Alpes Marítimos",
-    "Alpes-de-Haute-Provence",
-    "Alpes",
-    "Var"
-  ]
+  }
 }

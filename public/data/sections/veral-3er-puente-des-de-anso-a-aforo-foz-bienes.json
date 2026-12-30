@@ -374,6 +374,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Aragón",
+    "Huesca",
+    "Pirineos"
+  ],
   "countries": null,
   "track": {
     "km": 10.83,
@@ -398,10 +403,5 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "pendiente media de 11,9 m/km y dificultad"
-  },
-  "zones": [
-    "Aragón",
-    "Huesca",
-    "Pirineos"
-  ]
+  }
 }

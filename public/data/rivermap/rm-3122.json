@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3122",
     "rivermapGauge": "https://graph.rivermap.org/calibration/8f56513f-13eb-4ac1-ba25-596b7e1d30f0.H"
   },
+  "zones": [
+    "Lombardía",
+    "Brescia",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Lombardía",
-    "Brescia",
-    "Alpes"
-  ]
+  }
 }

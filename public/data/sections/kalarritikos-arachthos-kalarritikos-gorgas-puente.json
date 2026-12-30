@@ -96,6 +96,10 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/173510293.kml"
   },
   "companions": [],
+  "zones": [
+    "Tzoumerka",
+    "Epiro"
+  ],
   "countries": null,
   "track": {
     "km": 47.63,
@@ -124,9 +128,5 @@
     "max": 8,
     "text": "6–8 h",
     "basis": "pendiente media de 23,6 m/km y dificultad y 31 km en bici"
-  },
-  "zones": [
-    "Tzoumerka",
-    "Epiro"
-  ]
+  }
 }

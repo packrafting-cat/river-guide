@@ -94,6 +94,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5046",
     "rivermapGauge": "https://graph.rivermap.org/calibration/d1173935-ee68-3836-b009-3b40e2fbb152.H"
   },
+  "zones": [
+    "Aragón",
+    "Huesca",
+    "Pirineos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -116,10 +121,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Aragón",
-    "Huesca",
-    "Pirineos"
-  ]
+  }
 }

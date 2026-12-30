@@ -293,6 +293,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Podgorica",
+    "Kolašin"
+  ],
   "countries": null,
   "track": {
     "km": 19.86,
@@ -314,9 +318,5 @@
     "max": 6.5,
     "text": "4,5–6,5 h",
     "basis": "pendiente media de 4,9 m/km y dificultad"
-  },
-  "zones": [
-    "Podgorica",
-    "Kolašin"
-  ]
+  }
 }

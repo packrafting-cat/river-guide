@@ -114,6 +114,9 @@
     "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/145718222.kml"
   },
   "companions": [],
+  "zones": [
+    "Laponia"
+  ],
   "countries": null,
   "track": {
     "km": 19.93,
@@ -142,8 +145,5 @@
     "max": 4,
     "text": "3–4 h",
     "basis": "pendiente media de 2,5 m/km y dificultad y 13 km en bici"
-  },
-  "zones": [
-    "Laponia"
-  ]
+  }
 }

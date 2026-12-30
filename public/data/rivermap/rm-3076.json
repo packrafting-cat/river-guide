@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3076",
     "rivermapGauge": "https://graph.rivermap.org/calibration/607905dc-b727-4cfc-8f23-75b4127d88bf.H"
   },
+  "zones": [
+    "Toscana",
+    "Siena"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,9 +112,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Toscana",
-    "Siena"
-  ]
+  }
 }

@@ -148,6 +148,11 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/ubaye",
     "riverApp": "https://www.riverapp.net/en/river/52a0e6a7e4b09e9f7f03a5e1"
   },
+  "zones": [
+    "Alpes",
+    "Provenza-Alpes-Costa Azul",
+    "Alpes-de-Haute-Provence"
+  ],
   "countries": null,
   "track": {
     "km": 10.73,
@@ -162,10 +167,5 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Alpes",
-    "Provenza-Alpes-Costa Azul",
-    "Alpes-de-Haute-Provence"
-  ]
+  }
 }

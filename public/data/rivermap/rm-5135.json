@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5135",
     "rivermapGauge": "https://graph.rivermap.org/calibration/d5411078-0829-493a-a115-27f4b46aa37a.H"
   },
+  "zones": [
+    "Hradec Králové"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,8 +111,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Hradec Králové"
-  ]
+  }
 }

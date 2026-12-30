@@ -547,6 +547,12 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "País Vasco francés",
+    "Nueva Aquitania",
+    "Pyrénées-Atlantiques",
+    "Pirineos"
+  ],
   "countries": null,
   "track": {
     "km": 28.26,
@@ -568,11 +574,5 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "País Vasco francés",
-    "Nueva Aquitania",
-    "Pyrénées-Atlantiques",
-    "Pirineos"
-  ]
+  }
 }

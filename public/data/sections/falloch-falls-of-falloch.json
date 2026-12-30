@@ -141,6 +141,11 @@
     "riverApp": "https://www.riverapp.net/en/river/559ba5df84821f077403c6b4",
     "wwGuide": "https://whitewater.guide/regions/75a9c07e-4fc6-11e9-b032-0fb8eb27dd3e/sections/1a53e94a-56e4-11ea-a3e8-77ec1a1a093a"
   },
+  "zones": [
+    "Escocia",
+    "Stirling",
+    "Highlands"
+  ],
   "countries": [
     "Reino Unido",
     "Escocia"
@@ -158,10 +163,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Escocia",
-    "Stirling",
-    "Highlands"
-  ]
+  }
 }

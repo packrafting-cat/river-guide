@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3169",
     "rivermapGauge": "https://graph.rivermap.org/calibration/cdd18cdf-a41c-4905-a62e-39ed427609ea.H"
   },
+  "zones": [
+    "Campania",
+    "Salerno",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Campania",
-    "Salerno",
-    "Apeninos"
-  ]
+  }
 }

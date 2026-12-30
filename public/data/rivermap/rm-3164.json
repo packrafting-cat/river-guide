@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3164",
     "rivermapGauge": "https://graph.rivermap.org/calibration/f2409c6e-3002-4995-a083-b24b7d58ec96.H"
   },
+  "zones": [
+    "Véneto",
+    "Vicenza",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Véneto",
-    "Vicenza",
-    "Alpes"
-  ]
+  }
 }

@@ -289,6 +289,12 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Cataluña",
+    "Aragón",
+    "Huesca",
+    "Lleida"
+  ],
   "countries": [
     "España",
     "Catalunya"
@@ -313,11 +319,5 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "pendiente media de 1,6 m/km y dificultad"
-  },
-  "zones": [
-    "Cataluña",
-    "Aragón",
-    "Huesca",
-    "Lleida"
-  ]
+  }
 }

@@ -256,6 +256,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Cataluña",
+    "Barcelona"
+  ],
   "countries": [
     "España",
     "Catalunya"
@@ -275,9 +279,5 @@
     "max": 6,
     "text": "4,5–6 h",
     "basis": "aguas sin corriente"
-  },
-  "zones": [
-    "Cataluña",
-    "Barcelona"
-  ]
+  }
 }

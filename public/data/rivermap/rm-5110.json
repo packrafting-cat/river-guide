@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5110",
     "rivermapGauge": "https://graph.rivermap.org/calibration/301abbd8-f04e-3241-8a37-fc8743716474.H"
   },
+  "zones": [
+    "Prešov",
+    "Tatras"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,9 +112,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Prešov",
-    "Tatras"
-  ]
+  }
 }

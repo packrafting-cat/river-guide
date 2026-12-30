@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=105",
     "rivermapGauge": "https://graph.rivermap.org/calibration/72197a4d-81d7-5688-b359-841242b249be.Q"
   },
+  "zones": [
+    "Glaris",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,9 +112,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Glaris",
-    "Alpes"
-  ]
+  }
 }

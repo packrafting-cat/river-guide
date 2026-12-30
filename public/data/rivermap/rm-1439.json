@@ -86,6 +86,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1439",
     "rivermapGauge": "https://graph.rivermap.org/calibration/ba6c377c-90c3-5f5f-bbbe-9fb1929d6a44.Q"
   },
+  "zones": [
+    "Occitania",
+    "Lozère",
+    "Auvernia-Ródano-Alpes",
+    "Cantal"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,11 +114,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Occitania",
-    "Lozère",
-    "Auvernia-Ródano-Alpes",
-    "Cantal"
-  ]
+  }
 }

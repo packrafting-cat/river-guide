@@ -52,14 +52,14 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Chiapas"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/suchiapa/punto-de-juego/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Chiapas"
-  ]
+  "durationEst": null
 }

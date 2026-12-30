@@ -86,6 +86,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3043",
     "rivermapGauge": "https://graph.rivermap.org/calibration/5be2f583-509f-4fd5-924c-2c76f709ac6c.H"
   },
+  "zones": [
+    "Liguria",
+    "Génova",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,10 +113,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Liguria",
-    "Génova",
-    "Apeninos"
-  ]
+  }
 }

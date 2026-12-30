@@ -202,6 +202,13 @@
   "companions": [
     "luis-mora"
   ],
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes",
+    "Queyras"
+  ],
   "countries": null,
   "track": {
     "km": 3.95,
@@ -216,12 +223,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Ecrins",
-    "Provenza-Alpes-Costa Azul",
-    "Hautes-Alpes",
-    "Alpes",
-    "Queyras"
-  ]
+  }
 }

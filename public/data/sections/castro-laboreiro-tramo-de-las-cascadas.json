@@ -57,6 +57,9 @@
   "links": {
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/3449aab4-4242-11e8-aa0e-23e3562feff3"
   },
+  "zones": [
+    "Viana do Castelo"
+  ],
   "countries": null,
   "track": {
     "km": 4.27,
@@ -71,8 +74,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Viana do Castelo"
-  ]
+  }
 }

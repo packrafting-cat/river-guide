@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=677",
     "rivermapGauge": "https://graph.rivermap.org/calibration/94871385-2c99-5fef-b7f7-ba2b34eb56d6.H"
   },
+  "zones": [
+    "Tirol",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,9 +112,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Tirol",
-    "Alpes"
-  ]
+  }
 }

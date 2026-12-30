@@ -54,14 +54,14 @@
   "links": {
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/belize/macal-lower.html"
   },
+  "zones": [
+    "Cayo"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/macal/the-falls/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Cayo"
-  ]
+  "durationEst": null
 }

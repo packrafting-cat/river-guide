@@ -119,15 +119,15 @@
     "oscar-perez",
     "jose-mijares"
   ],
+  "zones": [
+    "Vjosa",
+    "Gjirokastër"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/vjosa/integral-albania/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Vjosa",
-    "Gjirokastër"
-  ]
+  "durationEst": null
 }

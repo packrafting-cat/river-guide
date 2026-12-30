@@ -93,6 +93,11 @@
     "riverApp": "https://www.riverapp.net/en/river/64429f83f9487552275efeba",
     "trailCode": "https://thetrailcode.com/rios/drome/pont-de-quart-a-die"
   },
+  "zones": [
+    "Alpes",
+    "Auvernia-Ródano-Alpes",
+    "Drôme"
+  ],
   "countries": null,
   "track": {
     "km": 5.83,
@@ -107,10 +112,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Alpes",
-    "Auvernia-Ródano-Alpes",
-    "Drôme"
-  ]
+  }
 }

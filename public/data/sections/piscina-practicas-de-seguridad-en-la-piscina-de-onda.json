@@ -90,15 +90,15 @@
     "angel-benedito",
     "carlos-izquierdo"
   ],
+  "zones": [
+    "Comunitat Valenciana",
+    "Castellón"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/piscina/practicas-de-seguridad-en-la-piscina-de-onda/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Comunitat Valenciana",
-    "Castellón"
-  ]
+  "durationEst": null
 }

@@ -98,6 +98,12 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=985",
     "rivermapGauge": "https://graph.rivermap.org/calibration/96cee258-54a7-32fe-aded-bb3a1857f34c.Q"
   },
+  "zones": [
+    "Gran Este",
+    "Vosges",
+    "Borgoña-Franco Condado",
+    "Haute-Saône"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -120,11 +126,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Gran Este",
-    "Vosges",
-    "Borgoña-Franco Condado",
-    "Haute-Saône"
-  ]
+  }
 }

@@ -57,6 +57,10 @@
   "links": {
     "wwGuide": "https://whitewater.guide/regions/337c9466-4242-11e8-aa0e-87e0dc325cf4/sections/3483ae8a-4242-11e8-aa0e-577a48847f72"
   },
+  "zones": [
+    "Vila Real",
+    "Porto"
+  ],
   "countries": null,
   "track": {
     "km": 6.43,
@@ -71,9 +75,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Vila Real",
-    "Porto"
-  ]
+  }
 }

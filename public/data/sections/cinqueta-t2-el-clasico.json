@@ -85,6 +85,11 @@
     "riverApp": "https://www.riverapp.net/en/river/5c54378f5782af3c9c9aa8d4",
     "trailCode": "https://thetrailcode.com/rios/cinqueta/del-puente-de-hormigon-al-puente-de-madera-de-plan"
   },
+  "zones": [
+    "Aragón",
+    "Huesca",
+    "Pirineos"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/cinqueta/t2-el-clasico/",
@@ -94,10 +99,5 @@
   },
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Aragón",
-    "Huesca",
-    "Pirineos"
-  ]
+  "durationEst": null
 }

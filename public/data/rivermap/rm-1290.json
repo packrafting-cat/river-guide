@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1290",
     "rivermapGauge": "https://graph.rivermap.org/calibration/478fce03-cc3c-5674-9efb-2a13b863929d.Q"
   },
+  "zones": [
+    "Schwyz",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,9 +112,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Schwyz",
-    "Alpes"
-  ]
+  }
 }

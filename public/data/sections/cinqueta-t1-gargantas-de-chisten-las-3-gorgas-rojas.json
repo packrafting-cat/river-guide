@@ -118,6 +118,11 @@
     "riverApp": "https://www.riverapp.net/en/river/5c54378f5782af3c9c9aa8d4",
     "trailCode": "https://thetrailcode.com/rios/cinqueta/la-pasarela-de-gorgas-rojas-al-aforo-del-molino-de-gistain"
   },
+  "zones": [
+    "Aragón",
+    "Huesca",
+    "Pirineos"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/cinqueta/t1-gargantas-de-chisten-las-3-gorgas-rojas/",
@@ -127,10 +132,5 @@
   },
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Aragón",
-    "Huesca",
-    "Pirineos"
-  ]
+  "durationEst": null
 }

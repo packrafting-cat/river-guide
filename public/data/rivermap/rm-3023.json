@@ -86,6 +86,13 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3023",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a4941c02-66f7-4bbf-b93b-574ba3de14c7.H"
   },
+  "zones": [
+    "Toscana",
+    "Florencia",
+    "Emilia-Romaña",
+    "Bolonia",
+    "Apeninos"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,12 +115,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Toscana",
-    "Florencia",
-    "Emilia-Romaña",
-    "Bolonia",
-    "Apeninos"
-  ]
+  }
 }

@@ -86,15 +86,15 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Castilla-La Mancha",
+    "Guadalajara"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/jaramilla/s2-penalba-de-la-sierra-matallana/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Castilla-La Mancha",
-    "Guadalajara"
-  ]
+  "durationEst": null
 }

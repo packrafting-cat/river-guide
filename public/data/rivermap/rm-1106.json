@@ -70,6 +70,13 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1106",
     "rivermapGauge": "https://graph.rivermap.org/calibration/dc310202-20dd-47e7-b9c3-d3b594bae092"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Drôme",
+    "Alpes",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -92,12 +99,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Auvernia-Ródano-Alpes",
-    "Drôme",
-    "Alpes",
-    "Provenza-Alpes-Costa Azul",
-    "Hautes-Alpes"
-  ]
+  }
 }

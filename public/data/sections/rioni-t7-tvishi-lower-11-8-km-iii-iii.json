@@ -468,6 +468,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Racha-Lechkhumi y Kvemo Svaneti",
+    "Imereti"
+  ],
   "countries": null,
   "track": {
     "km": 11.72,
@@ -489,9 +493,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "pendiente media de 6 m/km y dificultad"
-  },
-  "zones": [
-    "Racha-Lechkhumi y Kvemo Svaneti",
-    "Imereti"
-  ]
+  }
 }

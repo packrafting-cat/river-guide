@@ -152,8 +152,10 @@
   },
   "companions": [
     "angel-benedito",
-    "juan-mut"
+    "juan-mut",
+    "raquel-linares"
   ],
+  "repeats": 2,
   "auto": {
     "end": "gpx"
   },
@@ -279,6 +281,10 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Cataluña",
+    "Girona"
+  ],
   "countries": [
     "España",
     "Catalunya"
@@ -306,9 +312,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "pendiente media de 7,7 m/km y dificultad"
-  },
-  "zones": [
-    "Cataluña",
-    "Girona"
-  ]
+  }
 }

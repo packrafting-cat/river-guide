@@ -455,6 +455,11 @@
       "src": "gpx"
     }
   ],
+  "zones": [
+    "Alpes",
+    "Piamonte",
+    "Vercelli"
+  ],
   "countries": null,
   "track": {
     "km": 1.5,
@@ -476,10 +481,5 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "pendiente media de 66,3 m/km y dificultad"
-  },
-  "zones": [
-    "Alpes",
-    "Piamonte",
-    "Vercelli"
-  ]
+  }
 }

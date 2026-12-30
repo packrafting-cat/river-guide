@@ -98,6 +98,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=833",
     "rivermapGauge": "https://graph.rivermap.org/calibration/0a2dc1d5-9e23-39d1-9e14-fa09b2e55201.Q"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Puy-de-Dôme"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -120,9 +124,5 @@
     "max": 4.5,
     "text": "3,5–4,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Auvernia-Ródano-Alpes",
-    "Puy-de-Dôme"
-  ]
+  }
 }

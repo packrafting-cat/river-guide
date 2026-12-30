@@ -86,6 +86,13 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=3174",
     "rivermapGauge": "https://graph.rivermap.org/calibration/aad2f105-ac82-4f03-a91f-f6fde4b509b2.H"
   },
+  "zones": [
+    "Basilicata",
+    "Potenza",
+    "Apeninos",
+    "Campania",
+    "Salerno"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,12 +115,5 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Basilicata",
-    "Potenza",
-    "Apeninos",
-    "Campania",
-    "Salerno"
-  ]
+  }
 }

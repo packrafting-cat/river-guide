@@ -58,6 +58,10 @@
   "links": {
     "rivermap": "https://rivermap.org/hinweise.php?id=134"
   },
+  "zones": [
+    "Lucerna",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -80,9 +84,5 @@
     "max": 4,
     "text": "2,5–4 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Lucerna",
-    "Alpes"
-  ]
+  }
 }

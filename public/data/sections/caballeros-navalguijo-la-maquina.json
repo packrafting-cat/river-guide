@@ -74,16 +74,16 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
+  "zones": [
+    "Castilla y León",
+    "Ávila",
+    "Sierra de Gredos"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/garganta-de-los-caballeros/caballeros-navalguijo-la-maquina/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Castilla y León",
-    "Ávila",
-    "Sierra de Gredos"
-  ]
+  "durationEst": null
 }

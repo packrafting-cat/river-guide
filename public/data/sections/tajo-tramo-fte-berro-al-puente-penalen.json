@@ -121,6 +121,10 @@
   "companions": [
     "angel-benedito"
   ],
+  "zones": [
+    "Castilla-La Mancha",
+    "Guadalajara"
+  ],
   "countries": null,
   "track": {
     "km": 11.39,
@@ -149,9 +153,5 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "pendiente media de 2,7 m/km y dificultad y 4,6 km a pie"
-  },
-  "zones": [
-    "Castilla-La Mancha",
-    "Guadalajara"
-  ]
+  }
 }

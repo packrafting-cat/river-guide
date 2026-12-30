@@ -82,14 +82,14 @@
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-sjevernica-montenegro"
   },
+  "zones": [
+    "Kolašin"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/sjevernica/classic/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Kolašin"
-  ]
+  "durationEst": null
 }

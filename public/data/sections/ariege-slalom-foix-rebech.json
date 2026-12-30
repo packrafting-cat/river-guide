@@ -55,6 +55,11 @@
   "links": {
     "eauxVives": "https://www.eauxvives.org/fr/slalom/voir/foix-stade-d-eau-vive-du-rebech"
   },
+  "zones": [
+    "Occitania",
+    "Ariège",
+    "Pirineos"
+  ],
   "countries": null,
   "track": null,
   "page": "/rios/ariege/slalom-foix-rebech/",
@@ -62,10 +67,5 @@
   "slalom": true,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Occitania",
-    "Ariège",
-    "Pirineos"
-  ]
+  "durationEst": null
 }

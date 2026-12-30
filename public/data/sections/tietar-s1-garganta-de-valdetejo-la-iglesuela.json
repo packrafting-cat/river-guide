@@ -101,18 +101,18 @@
   "imageAlt": null,
   "videos": null,
   "links": {},
-  "countries": null,
-  "track": null,
-  "page": "/rios/tietar/s1-garganta-de-valdetejo-la-iglesuela/",
-  "engagement": null,
-  "split": null,
-  "profile": null,
-  "durationEst": null,
   "zones": [
     "Castilla y León",
     "Ávila",
     "Sierra de Gredos",
     "Castilla-La Mancha",
     "Toledo"
-  ]
+  ],
+  "countries": null,
+  "track": null,
+  "page": "/rios/tietar/s1-garganta-de-valdetejo-la-iglesuela/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
 }

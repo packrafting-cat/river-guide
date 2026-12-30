@@ -98,6 +98,11 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5105",
     "rivermapGauge": "https://graph.rivermap.org/calibration/39e1d82a-f17e-4d56-b93a-66ce433625cc.H"
   },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Savoie",
+    "Alpes"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -120,10 +125,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Auvernia-Ródano-Alpes",
-    "Savoie",
-    "Alpes"
-  ]
+  }
 }

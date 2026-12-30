@@ -259,6 +259,11 @@
   ],
   "companionsOthers": 3,
   "repeats": 16,
+  "zones": [
+    "Cataluña",
+    "Lleida",
+    "Pirineos"
+  ],
   "countries": [
     "España",
     "Catalunya"
@@ -357,7 +362,10 @@
       "track": true,
       "gps": true,
       "loop": false,
-      "days": [],
+      "days": [
+        "2026-08-01",
+        "2026-10-09"
+      ],
       "drop": 121,
       "grad": 6.9,
       "links": {
@@ -367,11 +375,6 @@
         "blog": "https://blog.packrafting.cat/packrafting-noguera-pallaresa-tramo-clasico-de-llavorsi-a-sort"
       }
     }
-  ],
-  "zones": [
-    "Cataluña",
-    "Lleida",
-    "Pirineos"
   ],
   "points": [
     {

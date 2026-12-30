@@ -72,6 +72,10 @@
     "photos": "https://photos.app.goo.gl/amxmr2GpLuMLrxAx5"
   },
   "companions": [],
+  "zones": [
+    "Cataluña",
+    "Tarragona"
+  ],
   "countries": [
     "España",
     "Catalunya"
@@ -81,9 +85,5 @@
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null,
-  "zones": [
-    "Cataluña",
-    "Tarragona"
-  ]
+  "durationEst": null
 }

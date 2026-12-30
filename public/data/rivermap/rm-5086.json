@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=5086",
     "rivermapGauge": "https://graph.rivermap.org/calibration/09b09dd1-67d8-3a79-8976-fce86275c168.H"
   },
+  "zones": [
+    "Banská Bystrica"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,8 +111,5 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Banská Bystrica"
-  ]
+  }
 }

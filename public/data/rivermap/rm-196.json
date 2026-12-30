@@ -86,6 +86,10 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=196",
     "rivermapGauge": "https://graph.rivermap.org/calibration/a461c3e6-e58f-30f5-af09-7cd7f90986c1.Q"
   },
+  "zones": [
+    "Borgoña-Franco Condado",
+    "Jura"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,9 +112,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Borgoña-Franco Condado",
-    "Jura"
-  ]
+  }
 }

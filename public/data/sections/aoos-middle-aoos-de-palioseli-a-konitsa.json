@@ -214,6 +214,9 @@
     "trailCode": "https://thetrailcode.com/rios/aoos/paleosseli-a-konista"
   },
   "companions": [],
+  "zones": [
+    "Epiro"
+  ],
   "countries": null,
   "track": {
     "km": 16.66,
@@ -238,8 +241,5 @@
     "max": 5,
     "text": "3,5–5 h",
     "basis": "pendiente media de 10,9 m/km y dificultad"
-  },
-  "zones": [
-    "Epiro"
-  ]
+  }
 }

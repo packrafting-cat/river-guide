@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1432",
     "rivermapGauge": "https://graph.rivermap.org/calibration/e6233ff4-e90f-5993-ba15-155ecff05237.Q"
   },
+  "zones": [
+    "Telemark"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,8 +111,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Telemark"
-  ]
+  }
 }

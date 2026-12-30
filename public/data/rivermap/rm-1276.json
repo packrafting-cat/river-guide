@@ -86,6 +86,9 @@
     "rivermap": "https://rivermap.org/hinweise.php?id=1276",
     "rivermapGauge": "https://graph.rivermap.org/calibration/140e743d-f235-55f5-9542-6fe28adf4763.Q"
   },
+  "zones": [
+    "Baja Silesia"
+  ],
   "countries": null,
   "split": null,
   "profile": null,
@@ -108,8 +111,5 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Baja Silesia"
-  ]
+  }
 }

@@ -57,6 +57,9 @@
   "links": {
     "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/belize/sibun-upper.html"
   },
+  "zones": [
+    "Cayo"
+  ],
   "countries": null,
   "track": {
     "km": 25.35,
@@ -71,8 +74,5 @@
     "max": 11.5,
     "text": "8–11,5 h (varias jornadas)",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Cayo"
-  ]
+  }
 }

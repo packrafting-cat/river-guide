@@ -77,6 +77,9 @@
     "blog": "https://blog.packrafting.cat/packraft-en-georgia-khrami-river",
     "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/Khrami"
   },
+  "zones": [
+    "Kvemo Kartli"
+  ],
   "countries": null,
   "track": {
     "km": 17.2,
@@ -91,8 +94,5 @@
     "max": 4.5,
     "text": "3–4,5 h",
     "basis": "distancia y dificultad"
-  },
-  "zones": [
-    "Kvemo Kartli"
-  ]
+  }
 }
