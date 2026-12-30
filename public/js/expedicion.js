@@ -1,6 +1,8 @@
 // Página de una expedición: el álbum de cada día como galería y, para el equipo, escoger las fotos de la ficha.
 import { openGallery } from './gallery.js?v=2';
-import { sample, size, viewerPhotos } from './expedicion-modelo.js?v=1';
+import { dayLevel, nowLevel, sample, size, swing, viewerPhotos } from './expedicion-modelo.js?v=2';
+import { gauge } from './el-rio-caudal.js';
+import { LOCALE } from './idioma.js';
 import { isTeam } from './equipo.js?v=1';
 import { bindCommunity, communityBar, communityBlock, communityStats, supportBlock } from './comunidad.js?v=7';
 
@@ -108,3 +110,27 @@ if (forms.length) communityStats().then(({ r = {} }) => {
 });
 const support = document.getElementById('exp-support');
 if (support) support.outerHTML = supportBlock();
+
+// ---------------------------------------------------------------- caudal de aquel día y de ahora, en el mismo medidor
+const json = new Map();
+const get = (u) => { if (!json.has(u)) json.set(u, fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null)); return json.get(u); };
+async function water(el) {
+  const { sid, d } = el.dataset;
+  const [r, s] = await Promise.all([get(`/api/flow/day?t=${encodeURIComponent(sid)}&d=${d}`), get(`/data/sections/${encodeURIComponent(sid)}.json`)]);
+  const day = dayLevel(r?.readings, s?.flow);
+  if (!day) return; // sin lecturas de ese día no se enseña nada
+  const n = (v) => v.toLocaleString(LOCALE, { maximumFractionDigits: v < 10 ? 2 : 0 }), sw = swing(day), at = day.key.indexOf(':');
+  const draw = (now) => {
+    el.innerHTML = `<p class="exp-fl">${gauge(day.x, 'Aquel día')}${now ? gauge(now, 'Ahora') : ''}</p><p class="exp-fl-src">${sw ? `<span>Ese día varió entre</span> ${n(sw[0])} – ${n(sw[1])} ${day.x.on === 'q' ? 'm³/s' : 'm'} · ` : ''}<span>Medidor</span>: ${esc(day.name)}${day.credit ? ` · ${esc(day.credit)}` : ''}${day.note ? `<br>${esc(day.note)}` : ''} <a href="${esc(s.page)}#caudal">Ver el caudal</a></p>`;
+    el.hidden = false;
+  };
+  draw(null);
+  const f = await get(`/api/flow/${encodeURIComponent(day.key.slice(0, at))}/${encodeURIComponent(day.key.slice(at + 1))}?days=1`);
+  const now = nowLevel(f?.last, day, s?.flow);
+  if (now) draw(now);
+}
+const flows = [...document.querySelectorAll('.exp-flow[data-sid]')];
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); water(e.target.querySelector('.exp-flow')); } }), { rootMargin: '400px' });
+  flows.forEach((el) => io.observe(el.parentElement));
+} else flows.forEach(water);

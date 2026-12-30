@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { expeditionData } from './expeditions.mjs';
 import { expeditionPage, expeditionsPage } from './index-pages.mjs';
-import { sample, viewerPhotos } from '../public/js/expedicion-modelo.js';
+import { dayLevel, nowLevel, sample, swing, viewerPhotos } from '../public/js/expedicion-modelo.js';
 
 const entries = [
   { id: 'ulla', r: 'Ulla', s: 'T3', d: '2026-12-28', n: 1, kp: 7.9, p: ['ana'], f: ['https://a/u1', 'https://a/u1'] },
@@ -75,4 +75,15 @@ test('cada tramo se puede valorar, ampliar y corregir desde la expedición', () 
   assert.match(html, /href="\/proponer\/\?descenso=lor&dia=2026-12-27"/);
   assert.match(html, /href="\/editar\/\?t=lor"/);
   assert.match(html, /id="colabora".*data-cover-key="expedition:c"/s);
+});
+test('caudal del día: con rango en su medidor, sin rango en uno orientativo y con él si mide en el tramo', () => {
+  const flow = { ranges: [{ src: 'whitewater.guide', on: 'q', min: 15, max: 100, gmin: 22.5, gmax: 65 }], references: [{ src: 'a', id: '1', note: 'Mide lejos.' }, { src: 'a', id: '2', direct: true }] };
+  const q = (key, v, reference) => [{ key, name: 'M', reference, q: { v, min: v, max: v * 2 } }];
+  assert.equal(dayLevel(q('a:9', 30, false), flow).x.l, 'good');
+  assert.deepEqual([dayLevel(q('a:1', 30, true), flow).x.l, dayLevel(q('a:1', 30, true), flow).note], [null, 'Mide lejos.']);
+  const d = dayLevel(q('a:2', 6.84, true), flow);
+  assert.equal(d.x.l, 'vlow'); assert.deepEqual(swing(d), [6.84, 13.68]);
+  assert.equal(nowLevel({ q: 30, tq: 1e12 }, d, flow, 1e12 + 1).l, 'good');
+  assert.equal(nowLevel({ q: 30, tq: 1e12 }, d, flow, 1e12 + 13 * 36e5), null);
+  assert.equal(dayLevel([], flow), null);
 });

@@ -2184,4 +2184,6 @@ export default [
   ["Aportar un tramo nuevo", "Add a new section", "Aporta un tram nou", "Ajouter un nouveau tronçon", "Aggiungi un nuovo tratto", "Dodaj nowy odcinek"],
   ["Corregir o añadir información", "Correct or add information", "Corregeix o afegeix informació", "Corriger ou ajouter des informations", "Correggi o aggiungi informazioni", "Popraw lub dodaj informacje"],
   ["Más formas de participar", "More ways to take part", "Més maneres de participar", "Autres façons de participer", "Altri modi di partecipare", "Inne sposoby udziału"],
+  ["Ese día varió entre", "That day it ranged between", "Aquell dia va variar entre", "Ce jour-là, il a varié entre", "Quel giorno è variato tra", "Tego dnia wahał się między"],
+  ["Ver el caudal", "See the flow", "Veure el cabal", "Voir le débit", "Vedi la portata", "Zobacz przepływ"],
 ];
