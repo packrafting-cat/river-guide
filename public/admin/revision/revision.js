@@ -14,6 +14,14 @@ const https = (v) => { try { const u = new URL(v); return u.protocol === 'https:
 const day = (d) => (d || '').slice(0, 10).split('-').reverse().join('/');
 
 const TYPE = { descent: 'Descenso', correction: 'Corrección', comment: 'Comentario', note: 'Comentario sin estrellas', proposal: 'Propuesta', outing: 'Salida acompañada', hazard: 'Aviso de peligro, ya visible como «sin confirmar»' };
+const typeOf = (it) => (it.type === 'proposal' ? (it.x.kind === 'edit' ? 'Mejora de la ficha' : 'Ruta nueva') : hidden(it) ? 'Aviso de peligro, sin publicar todavía' : TYPE[it.type]);
+/** Un peligro enviado sin cuenta no se ve en la ficha hasta que se publica desde aquí. */
+const hidden = (it) => it.type === 'hazard' && it.x.status === 'rev';
+const BULK = ['hazard', 'descent', 'correction', 'comment', 'note', 'proposal'];
+const LIGHT = { stars: 'Valoraciones', vote: 'Votos para el artículo', paddle: 'Paladas en el Remanso' };
+/** Lo que habla de un peligro no se marca de golpe: se mira uno a uno. */
+const quick = (it) => it.x.anon && it.level > 0 && BULK.includes(it.type);
+const marked = new Set(), keyOf = (it) => `${it.type}:${it.id}`;
 const AUTO = { hazard: 'Aviso de peligro', descent: 'Descenso', correction: 'Corrección aceptada, falta aplicarla en la hoja', comment: 'Comentario', note: 'Comentario sin estrellas', cover: 'Foto de portada', companion: 'Ficha de compañero' };
 const DONE = { descent: 'ok', comment: 'ok', note: 'ok', outing: 'ok', hazard: 'ok' };
 let names = new Map(), items = [], accepted = [], fixed = null;
@@ -50,14 +58,15 @@ function card(it, i) {
   const s = names.get(it.sid), { x } = it;
   const title = s ? `${s.r} · ${s.s}` : it.sid || [x.fields?.river, x.fields?.section].filter(Boolean).join(' · ') || 'Sin nombre';
   const when = it.days === 0 ? 'hoy' : it.days === 1 ? 'hace 1 día' : `hace ${it.days} días`;
-  return `<article class="item l${it.level}" data-i="${i}">
+  return `<article class="item l${it.level}${marked.has(keyOf(it)) ? ' sel' : ''}" data-i="${i}">
+    ${BULK.includes(it.type) ? `<label class="pick"><input type="checkbox" data-pick${marked.has(keyOf(it)) ? ' checked' : ''}> Marcar${x.anon ? ' <span class="tag">Sin cuenta</span>' : ''}</label>` : ''}
     ${it.sid ? `<a class="where" href="/?t=${encodeURIComponent(it.sid)}" target="_blank" rel="noopener">${esc(title)}</a>` : `<span class="where">${esc(title)}</span>`}
-    <p class="meta">${it.type === 'proposal' ? (x.kind === 'edit' ? 'Mejora de la ficha' : 'Ruta nueva') : TYPE[it.type]} · <span${it.days > TARGET_DAYS ? ' class="late"' : ''}>${when}</span>${x.email ? ` · <a href="mailto:${esc(x.email)}">${esc(x.email)}</a>` : ''}</p>
+    <p class="meta">${typeOf(it)} · <span${it.days > TARGET_DAYS ? ' class="late"' : ''}>${when}</span>${x.email ? ` · <a href="mailto:${esc(x.email)}">${esc(x.email)}</a>` : ''}</p>
     <p class="text">${summary(it)}</p>
     ${it.checks.length ? `<ul class="checks">${it.checks.map((c) => `<li>${c.ok ? '✓' : '⚠️'} ${esc(c.text)}</li>`).join('')}</ul>` : ''}
     ${x.credit ? `<p class="meta">Quiere salir como <b>${esc(x.credit)}</b> en los agradecimientos.</p>` : ''}
     ${it.type === 'correction' ? `${correctionActs(x)}${x.credit ? '<div class="acts"><button type="button" data-anon>Quitar el nombre</button></div>' : ''}` : `<div class="acts">${it.type === 'proposal' ? `<a class="btn" href="/admin/propuestas/#${encodeURIComponent(it.id)}">Abrir en Rutas propuestas</a>`
-      : `<button type="button" class="ok" data-ok>${it.type === 'hazard' ? 'Confirmar' : it.type === 'outing' ? 'Aprobar' : 'Publicar'}</button><button type="button" class="no" data-no>${it.type === 'hazard' ? 'Retirar' : 'Descartar'}</button>${it.type === 'hazard' ? '<button type="button" data-gone>Ya no está</button>' : ''}${x.credit ? '<button type="button" data-anon>Quitar el nombre</button>' : ''}`}</div>`}
+      : `<button type="button" class="ok" data-ok>${hidden(it) ? 'Publicar confirmado' : it.type === 'hazard' ? 'Confirmar' : it.type === 'outing' ? 'Aprobar' : 'Publicar'}</button>${hidden(it) ? '<button type="button" data-open>Publicar sin confirmar</button>' : ''}<button type="button" class="no" data-no>${it.type === 'hazard' && !hidden(it) ? 'Retirar' : 'Descartar'}</button>${it.type === 'hazard' && !hidden(it) ? '<button type="button" data-gone>Ya no está</button>' : ''}${x.credit ? '<button type="button" data-anon>Quitar el nombre</button>' : ''}`}</div>`}
     <div class="reject" hidden></div>
   </article>`;
 }
@@ -91,12 +100,13 @@ $('#list').addEventListener('click', async (e) => {
   const it = items[Number(el.dataset.i)], box = el.querySelector('.reject');
   if (b.dataset.fix) return; // los de una corrección, en /admin/correccion.js
   if (b.hasAttribute('data-no')) {
-    if (it.type === 'comment') { if (confirm('¿Descartar el comentario? Las estrellas siguen contando.')) act(b, it, 'rejected'); return; }
+    if (it.type === 'comment') { if (confirm(it.x.vale ? '¿Descartar el comentario? Las estrellas siguen contando.' : '¿Descartar el comentario? Sus estrellas tampoco contarán.')) act(b, it, 'rejected'); return; }
     askWhy(box);
   } else if (b.hasAttribute('data-reject')) {
     const v = box.querySelector('select').value;
     act(b, it, 'rejected', v === '*' ? box.querySelector('textarea').value : v);
   } else if (b.hasAttribute('data-gone')) act(b, it, 'gone');
+  else if (b.hasAttribute('data-open')) act(b, it, 'open');
   else if (b.hasAttribute('data-ok')) act(b, it, DONE[it.type]);
   else if (b.hasAttribute('data-anon')) { b.disabled = true; await uncredit(it.type, it.id); }
 });
@@ -134,6 +144,78 @@ $('#bulk button').addEventListener('click', async (e) => {
   e.target.disabled = false;
 });
 
+// ------------------------------------------------------------- en bloque
+function paintMarked() {
+  for (const k of [...marked]) if (!items.some((it) => keyOf(it) === k)) marked.delete(k);
+  $('#lote').hidden = !marked.size;
+  $('#lote b').textContent = marked.size === 1 ? '1 marcado' : `${marked.size} marcados`;
+  $('#list').querySelectorAll('.item').forEach((el) => { const on = marked.has(keyOf(items[Number(el.dataset.i)])), c = el.querySelector('[data-pick]'); el.classList.toggle('sel', on); if (c) c.checked = on; });
+}
+$('#list').addEventListener('change', (e) => { if (!e.target.matches('[data-pick]')) return; const k = keyOf(items[Number(e.target.closest('.item').dataset.i)]); if (e.target.checked) marked.add(k); else marked.delete(k); paintMarked(); });
+$('#mark button').addEventListener('click', () => { items.filter(quick).forEach((it) => marked.add(keyOf(it))); paintMarked(); });
+/** De cien en cien: lo que admite el servidor en una petición. */
+async function inBatches(list, size, send) {
+  let n = 0, error = '';
+  for (let i = 0; i < list.length; i += size) {
+    const r = await send(list.slice(i, i + size)).catch(() => null), j = await r?.json().catch(() => ({})) || {};
+    if (!r?.ok) { error = j.error || 'No se ha podido guardar.'; break; }
+    n += j.n; error ||= j.error || '';
+  }
+  return { n, error };
+}
+const times = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+$('#lote').addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.lote === 'clear') { marked.clear(); paintMarked(); return; }
+  const block = b.dataset.lote === 'block', list = items.filter((it) => marked.has(keyOf(it))).map(({ type, id }) => ({ type, id }));
+  if (!confirm(`¿Descartar ${times(list.length, 'envío', 'envíos')}? No se avisa a quien lo envió.${block ? ' Además, quien lo envió sin cuenta no podrá enviar nada durante 7 días.' : ''}`)) return;
+  b.disabled = true;
+  const r = await inBatches(list, 100, (items) => api('community/admin/lote', { items, block }));
+  b.disabled = false; marked.clear(); await load();
+  say(r.error || `${times(r.n, 'envío descartado', 'envíos descartados')}.`);
+});
+$('#light').addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  const ok = b.dataset.light === 'ok', list = b.dataset.n === undefined ? light : [light[Number(b.dataset.n)]], total = list.reduce((n, x) => n + x.n, 0);
+  if (list.length > 1 && !confirm(ok ? `¿Dar por ${total === 1 ? 'buena' : 'buenas'} ${total}? Contarán en las medias y en los totales.` : `¿Descartar ${total}? No contarán.`)) return;
+  b.disabled = true;
+  const r = await inBatches(list.map(({ type, ref, until }) => ({ type, ref, until })), 200, (items) => api('community/admin/ligero', { items, ok }));
+  await load(); say(r.error || (ok ? 'Guardado: ya cuentan.' : 'Descartado.'));
+});
+$('#held').addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  const all = b.dataset.heldAll, what = all || b.dataset.held, ids = all ? held.map((x) => x.id) : [Number(b.dataset.id)];
+  if (all && !confirm(what === 'borrar' ? `¿Borrar ${times(ids.length, 'envío apartado', 'envíos apartados')}? No se pueden recuperar.` : `¿Pasar ${times(ids.length, 'envío', 'envíos')} a la lista de revisión?`)) return;
+  b.disabled = true;
+  const r = await inBatches(ids, 25, (x) => api('community/admin/apartados', { ids: x, do: what }));
+  await load(); say(r.error || (what === 'borrar' ? 'Borrado.' : 'Ya está en la lista.'));
+});
+$('main').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-pause]'); if (!b) return;
+  const on = b.dataset.pause === '1';
+  if (on && !confirm('¿Pausar los envíos sin cuenta? Nadie podrá enviar nada sin entrar en su cuenta hasta que los abras otra vez.')) return;
+  b.disabled = true; const r = await api('community/admin/pausa', { on }).catch(() => null); b.disabled = false;
+  await load(); say(r?.ok ? (on ? 'En pausa: solo se puede enviar con cuenta.' : 'Abierto: se puede enviar sin cuenta.') : 'No se ha podido guardar.');
+});
+const HELD = { rate: 'Valoración con comentario', comment: 'Comentario', correction: 'Corrección', hazard: 'Aviso de peligro', descent: 'Descenso', 'companion-proposal': 'Ficha de compañero' };
+let light = [], held = [];
+function paintShield(c) {
+  light = c.light || []; held = c.shield?.held || [];
+  const total = light.reduce((n, x) => n + x.n, 0), title = (sid) => { const s = names.get(sid); return s ? `${s.r} · ${s.s}` : sid; };
+  $('#light').hidden = !light.length;
+  $('#light').innerHTML = light.length ? `<h2>Estrellas, votos y paladas sin cuenta (${total})</h2><p class="meta">No cuentan hasta que les das el visto bueno. Muchas desde una sola conexión, o de golpe, suelen ser de un robot.</p>
+    <div class="acts"><button type="button" class="ok" data-light="ok">Dar por buenas todas</button><button type="button" class="no" data-light="no">Descartar todas</button></div>
+    ${light.map((x, i) => `<div class="item"><a class="where" href="${x.type === 'paddle' ? `/remanso/?salida=${encodeURIComponent(x.ref)}` : `/?t=${encodeURIComponent(x.ref)}`}" target="_blank" rel="noopener">${esc(x.type === 'paddle' ? `Salida del ${day(x.ref)}` : title(x.ref))}</a><p class="meta">${LIGHT[x.type]}: <b>${x.n}</b>${x.avg ? `, media ${esc(String(x.avg).replace('.', ','))}` : ''} · ${x.ips === 1 ? 'desde 1 conexión' : `desde ${x.ips} conexiones`} · ${day(x.since) === day(x.until) ? day(x.since) : `del ${day(x.since)} al ${day(x.until)}`}</p><div class="acts"><button type="button" class="ok" data-light="ok" data-n="${i}">Dar por buenas</button><button type="button" class="no" data-light="no" data-n="${i}">Descartar</button></div></div>`).join('')}` : '';
+  $('#held').hidden = !held.length;
+  $('#held summary').textContent = `Apartados (${held.length})`;
+  $('#held > div:last-child').innerHTML = held.map((x) => `<div class="item"><span class="where">${esc(title(x.sid) || 'Sin tramo')}</span><p class="meta">${HELD[x.type] || ''} · ${esc(day(x.date))}</p><p class="text">${esc(x.text)}</p><div class="acts"><button type="button" data-held="pasar" data-id="${x.id}">Pasar a revisión</button><button type="button" class="no" data-held="borrar" data-id="${x.id}">Borrar</button></div></div>`).join('');
+  const paused = !!c.shield?.paused;
+  $('#paused').hidden = !paused; $('#shield').hidden = paused;
+  $('#human').textContent = c.shield?.human ? 'Comprobación de que hay una persona (Turnstile): activada.' : 'Comprobación de que hay una persona (Turnstile): sin activar. Faltan sus dos claves en Cloudflare.';
+  $('#mark').hidden = items.filter(quick).length < 2;
+  paintMarked();
+}
+
 async function load() {
   fixed ||= Promise.all(['index', 'calendar'].map((f) => fetch(`/data/${f}.json`).then((r) => r.json())));
   const [data, com, pro, pat, pen] = await Promise.all([fixed.catch(() => { fixed = null; return null; }), api('community/admin').catch(() => null), api('propuestas').catch(() => null), api('patos/admin').catch(() => null), api('pendiente').catch(() => null)]);
@@ -150,6 +232,8 @@ async function load() {
     here ? `<b>${here}</b> por revisar aquí` : elsewhere.length || accepted.length || waiting ? 'Aquí no hay nada nuevo por revisar' : 'No hay nada por revisar.',
     late ? `<span class="late">${late} con más de ${TARGET_DAYS} días</span>` : '',
     waiting ? `${waiting} ${waiting === 1 ? 'salida' : 'salidas'} sin confirmar todavía` : '',
+    c.light?.length ? `<a href="#light">${c.light.reduce((n, x) => n + x.n, 0)} estrellas, votos y paladas sin cuenta</a>` : '',
+    c.shield?.held.length ? `<a href="#held">${c.shield.held.length} ${c.shield.held.length === 1 ? 'apartado' : 'apartados'}</a>` : '',
     accepted.length ? `<a href="#accepted">${accepted.length} ${accepted.length === 1 ? 'corrección aceptada' : 'correcciones aceptadas'} sin aplicar</a>` : '',
     ...elsewhere.map((w) => `<a href="${esc(w.url)}">${w.n} ${esc(w.text)} en ${esc(w.place)}</a>`),
     pro?.ok ? '' : 'no se han podido cargar las rutas propuestas',
@@ -161,6 +245,7 @@ async function load() {
     const g = items.map((x, i) => [x, i]).filter(([x]) => x.level === l);
     return g.length ? `<section><h2>${t} (${g.length})</h2>${g.map(([x, i]) => card(x, i)).join('')}</section>` : '';
   }).join('');
+  paintShield(c);
   $('#accepted').hidden = !accepted.length;
   $('#accepted').innerHTML = accepted.length ? `<h2>Aceptadas, falta aplicar (${accepted.length})</h2>${accepted.map((x) => { const s = names.get(x.sid); return `<article class="item"><a class="where" href="/?t=${encodeURIComponent(x.sid)}" target="_blank" rel="noopener">${esc(s ? `${s.r} · ${s.s}` : x.sid)}</a><p class="meta">Corrección ${STATE[x.status]} · ${esc(day(x.date))}${x.email ? ` · <a href="mailto:${esc(x.email)}">${esc(x.email)}</a>` : ''}</p><p class="text">${esc(x.text)}</p>${correctionActs(x)}</article>`; }).join('')}` : '';
   const auto = c.auto || [];

@@ -78,12 +78,12 @@ test('comentario libre: sin estrellas, varios por persona, no se ve hasta aproba
   assert.equal((await c('tramo/rio-a')).j.comments.length, 0);
   const a = await admin();
   assert.deepEqual(a.notes.map((x) => x.text), ['¿Se puede aparcar arriba?', 'Buen bar en el pueblo']);
-  assert.deepEqual(reviewQueue({ community: a, index: [{ id: 'rio-a' }] }).map((x) => [x.type, x.clean]).sort(), [['comment', true], ['note', true], ['note', true]]);
+  assert.deepEqual(reviewQueue({ community: a, index: [{ id: 'rio-a' }] }).map((x) => [x.type, x.clean]).sort(), [['comment', false], ['note', false], ['note', false]], 'sin cuenta, nunca en bloque');
   assert.equal((await c(`admin/note/${a.notes[0].id}`, { status: 'ok' })).s, 401);
   await c(`admin/note/${a.notes[0].id}`, { status: 'ok' }, true);
   await c(`admin/note/${a.notes[1].id}`, { status: 'rejected', note: 'Ya estaba' }, true);
   const pub = (await c('tramo/rio-a')).j;
-  assert.deepEqual([pub.n, pub.avg, pub.comments.length], [1, 4, 1]);
+  assert.deepEqual([pub.n, pub.avg, pub.comments.length], [0, null, 1], 'las estrellas sin cuenta no cuentan hasta aprobarlas');
   assert.deepEqual((await c(`mine?cid=${cid}`)).j.comments.map((x) => [x.status, x.note]), [['rejected', 'Ya estaba'], ['ok', null]]);
   assert.ok(!(await pendingWork(env.DB)).some((x) => x.one === 'comentario libre'));
 });

@@ -82,8 +82,8 @@ const count = async (db, sql) => (await db.prepare(sql).first().catch(() => null
 /** Cifras de participación, sin nombres. */
 export async function figures(db) {
   const [approved, ratings, votes, choosers] = await Promise.all([
-    count(db, 'SELECT COUNT(*) AS n FROM (SELECT DISTINCT kind, ref FROM awards)'), count(db, 'SELECT COUNT(*) AS n FROM ratings'),
-    count(db, 'SELECT COUNT(*) AS n FROM votes'), count(db, "SELECT COUNT(DISTINCT p.uid) AS n FROM top_picks p JOIN auth_users u ON u.id = p.uid AND u.status = 'active'"),
+    count(db, 'SELECT COUNT(*) AS n FROM (SELECT DISTINCT kind, ref FROM awards)'), count(db, 'SELECT COUNT(*) AS n FROM ratings WHERE vale = 1'),
+    count(db, 'SELECT COUNT(*) AS n FROM votes WHERE vale = 1'), count(db, "SELECT COUNT(DISTINCT p.uid) AS n FROM top_picks p JOIN auth_users u ON u.id = p.uid AND u.status = 'active'"),
   ]);
   return { approved, ratings, votes, choosers };
 }

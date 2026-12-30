@@ -1,5 +1,6 @@
 // /editar/?t=<id>: mejorar una ficha publicada editándola en sitio. Se ve cómo queda, lo cambiado se
 // marca en amarillo y se envía como propuesta de mejora; no cambia nada hasta que Packrafting.cat la valida.
+import { enviar } from './humano.js?v=1';
 import { mountFicha, sectionToFields, diffFields, otherRanges, LABELS } from '/js/ficha-editable.js?v=16';
 import { contactHtml, mountContact, readMail, rememberContact, formErrors, contactErrors } from '/js/form-envio.js?v=2';
 import { FLOW_KEYS, rangeError } from '/js/rango.js?v=1';
@@ -105,7 +106,7 @@ async function send() {
   const before = Object.fromEntries(Object.keys(c).filter((k) => k !== 'story' && k !== 'flowSource').map((k) => [k, orig[k] ?? '']));
   const b = $('#send'); b.disabled = true;
   try {
-    const r = await fetch('/api/propuestas', { method: 'POST', headers: { 'content-type': 'application/json' },
+    const r = await enviar('/api/propuestas', { method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ kind: 'edit', sid, fields: c, orig: before, gpx: gpxText || undefined, stats: stats || undefined, credit: readCredit(root), mail: readMail(root), contact: { name: $('#cname').value.trim(), email: $('#cmail').value.trim() } }) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { say(d.error || 'No se ha podido enviar. Inténtalo más tarde.', true); b.disabled = false; return; }

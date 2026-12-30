@@ -1,5 +1,6 @@
 // Asistente de /proponer/ para quien no tiene GPX: una pregunta por pantalla (todas se pueden saltar
 // menos el río) y la pantalla «Cuéntalo con tus palabras» (texto o audio). Los dos acaban en la ficha editable.
+import { enviar } from './humano.js?v=1';
 import { mountPicker } from '/js/point-picker.js?v=2';
 import { transportPicker, readMulti } from '/js/ficha-editable.js?v=16';
 import { countryPicker, riverPicker, countryLabel, canonicalCountry } from '/js/paises.js?v=4';
@@ -307,7 +308,7 @@ export function tellScreen(root, { text = '', onSave, onReady, onExit }) {
     if (blob.size > AUDIO_MAX) { say('El audio es demasiado grande (máximo 8 MB).', true); return; }
     busy = true; $('#tgo').disabled = true; say('Pasando el audio a texto…');
     try {
-      const r = await fetch('/api/propuestas/transcribir', { method: 'POST', headers: { 'content-type': blob.type || 'application/octet-stream' }, body: blob });
+      const r = await enviar('/api/propuestas/transcribir', { method: 'POST', headers: { 'content-type': blob.type || 'application/octet-stream' }, body: blob });
       const d = await r.json().catch(() => ({}));
       if (!r.ok) { say(d.error || 'No se ha podido pasar el audio a texto. Puedes escribirlo.', true); return; }
       ta.value = [ta.value.trim(), d.text].filter(Boolean).join('\n\n');

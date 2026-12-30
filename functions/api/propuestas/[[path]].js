@@ -29,7 +29,9 @@ import { identity, proposalOwner, signupOpen } from '../../_lib/accounts.js';
 import { assign, authorView, people } from '../../_lib/autor.js';
 import { settle, sectionReader } from '../../_lib/awards.js';
 import { normalizeDescent, ensureDescents } from '../../_lib/descents.js';
-import { notifyAdmins, schema } from '../../_lib/push.js';
+import { noticeNew } from '../../_lib/avisos-equipo.js';
+import { pasar } from '../../_lib/escudo.js';
+import { schema } from '../../_lib/push.js';
 import { wantKind } from '../../_lib/avisos.js';
 import { cleanMail, reach, tellAuthor } from '../../_lib/propuesta-avisos.js';
 import { ensureLinks } from '../../_lib/links.js';
@@ -205,6 +207,8 @@ Reglas:
 async function aiGate(request, env, db) {
   if (!env.AI) return json({ error: 'La ayuda con IA no está disponible ahora mismo.', code: 'no-ai' }, 501);
   const admin = await allowed(request, env, 'propuestas');
+  const stop = await pasar(request, env, db, 'ia');
+  if (stop) return stop;
   const iph = await ipHash(request);
   if (!admin) {
     const since = Date.now() - 3600e3;
@@ -343,6 +347,8 @@ export async function onRequest({ request, env, params }) {
     const name = String(b.contact?.name || '').slice(0, 80).trim() || null;
     const email = String(b.contact?.email || '').slice(0, 120).trim() || null;
     const cid = await identity(request, env, null);
+    const stop = await pasar(request, env, db, 'ruta');
+    if (stop) return stop;
     const row = await db.prepare('INSERT INTO proposals (created, updated, status, keyhash, name, email, fields, stats, iph, ai, kind, sid, orig, credit, cid, origin, mail) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id')
       .bind(now(), now(), 'pending', await sha(`rg-prop:${key}`), name, email, JSON.stringify(fields), JSON.stringify(cleanStats(b.stats)), iph, b.ai ? 1 : 0,
         edit ? 'edit' : 'new', sid, edit ? JSON.stringify(cleanFields(b.orig)) : null, edit ? cleanCredit(b.credit) : null, cid,
@@ -355,7 +361,7 @@ export async function onRequest({ request, env, params }) {
     if (!edit) await countUse(db, g ? 'enviada-gpx' : 'enviada-sin-gpx');
     try {
       const what = edit ? `Mejora de ${sid}` : 'Nueva ruta propuesta';
-      await notifyAdmins(db, { title: what, body: `${edit ? `${Object.keys(fields).filter((k) => k !== 'flowSource').length} cambios` : [fields.river, fields.section].filter(Boolean).join(' · ') || 'Sin nombre'}${name ? ` · ${name}` : ''}${!edit && !g ? ' · sin GPX' : ''}`, url: `/admin/propuestas/#${row.id}` });
+      await noticeNew(db, { title: what, body: `${edit ? `${Object.keys(fields).filter((k) => k !== 'flowSource').length} cambios` : [fields.river, fields.section].filter(Boolean).join(' · ') || 'Sin nombre'}${name ? ` · ${name}` : ''}${!edit && !g ? ' · sin GPX' : ''}`, url: `/admin/propuestas/#${row.id}` });
     } catch { /* sin avisos */ }
     return json({ id: row.id, key, gpx: g ? `p${row.id}` : null, km: g?.km ?? null });
   }

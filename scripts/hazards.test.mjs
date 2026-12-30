@@ -24,7 +24,7 @@ test('normalizeHazard: datos mínimos, fechas y nada de enlaces ni contactos', (
     { text: 'mira https://x.es' }, { place: 'www.x.com' }, { text: 'compra en tienda.com' }, { text: 'llama al 600 123 456' }, { place: 'a@b.es' }]) assert.ok(normalizeHazard({ ...base, ...x }).error, JSON.stringify(x));
 });
 
-test('se publica al momento sin confirmar, sin decir quién, y el equipo lo confirma, retira o cierra', async () => {
+test('sin cuenta no se ve hasta que el equipo lo mira; después lo confirma, retira o cierra', async () => {
   const env = { DB: d1(), ADMIN_TOKEN: 'fixture', ASSETS: { fetch: async () => Response.json([{ id: 'rio-a', r: 'Río', s: 'A' }]) } };
   const c = async (path, body, admin) => {
     const r = await onRequest({ request: new Request(`https://t.example/api/community/${path}`, { method: body ? 'POST' : 'GET', headers: { 'content-type': 'application/json', ...(admin ? { authorization: 'Bearer fixture' } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) }), env, params: { path: path.split('?')[0].split('/') }, waitUntil() {} });
@@ -32,7 +32,11 @@ test('se publica al momento sin confirmar, sin decir quién, y el equipo lo conf
   };
   const cid = 'fixture-author-123456789', send = (o = {}) => c('hazard', { sid: 'rio-a', cid, ...base, credit: 'Ana', ...o });
   const pub = async () => (await c('hazards/rio-a')).j.hazards;
-  assert.equal((await send()).status, 200);
+  assert.deepEqual((await send()).j, { ok: true, pending: true });
+  assert.deepEqual(await pub(), [], 'sin cuenta espera a la revisión');
+  const first = (await c('admin', null, true)).j.hazards[0];
+  assert.deepEqual([first.status, first.anon], ['rev', 1]);
+  await c(`admin/hazard/${first.id}`, { status: 'open' }, true);
   assert.deepEqual(await pub(), [{ kind: 'tree', place: 'Después del puente', text: '', day: today, confirmed: false }]);
   assert.deepEqual((await c('credits/rio-a')).j.credits, [], 'sin confirmar no hay agradecimiento');
   await send();

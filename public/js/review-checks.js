@@ -93,7 +93,7 @@ const RULES = { outing, hazard, descent, comment, note: comment, correction, pro
 
 /**
  * community: GET /api/community/admin · proposals: GET /api/propuestas · index: /data/index.json · calendar: [{ id, d }]
- * → [{ type, id, sid, date, days, level, checks, clean, x }] · clean: se puede publicar en bloque.
+ * → [{ type, id, sid, date, days, level, checks, clean, x }] · clean: se puede publicar en bloque. Lo enviado sin cuenta (anon), nunca.
  */
 export function reviewQueue({ community = {}, proposals = [], outings = [], index = [], calendar = [] }, now = Date.now()) {
   const ctx = {
@@ -112,8 +112,8 @@ export function reviewQueue({ community = {}, proposals = [], outings = [], inde
   ];
   return all.map(([type, x]) => {
     const r = RULES[type](x, ctx);
-    return { type, id: x.id, sid: x.sid || null, date: x.date, days: Math.max(0, Math.floor((now - Date.parse(x.date)) / 864e5)) || 0, level: r.level, checks: r.checks, clean: r.bulk && r.checks.every((c) => c.ok), x };
-  }).sort((a, b) => a.level - b.level || String(a.date).localeCompare(String(b.date)));
+    return { type, id: x.id, sid: x.sid || null, date: x.date, days: Math.max(0, Math.floor((now - Date.parse(x.date)) / 864e5)) || 0, level: r.level, checks: r.checks, clean: r.bulk && !x.anon && r.checks.every((c) => c.ok), x };
+  }).sort((a, b) => a.level - b.level || (b.x.status === 'rev') - (a.x.status === 'rev') || String(a.date).localeCompare(String(b.date)));
 }
 
 const PLACES = { '/admin/comunidad/': 'Comunidad', '/admin/galeria/': 'Galería', '/admin/regalos/': 'Regalos', '/admin/compras/': 'Compras' };

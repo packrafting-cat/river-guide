@@ -26,6 +26,7 @@ import { PUSH_KINDS, deviceId, markSeen, mine } from '../../_lib/avisos.js';
 import { buyTick, buyVisit } from '../../_lib/compras-avisos.js';
 import { remindTick } from '../../_lib/estuve.js';
 import { meetTick } from '../../_lib/quedadas-avisos.js';
+import { noticeTick } from '../../_lib/avisos-equipo.js';
 import { newsTick, newsVisit } from '../../_lib/companeros-avisos.js';
 import { askTick, askVisit } from '../../_lib/fotos-pedir.js';
 import { redesTick } from '../../_lib/redes.js';
@@ -135,7 +136,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
     // El nombre sale del contenido: no cambia nunca.
     return data ? new Response(data, { headers: { 'content-type': 'image/jpeg', 'x-content-type-options': 'nosniff', 'cache-control': cut ? 'public, max-age=31536000, immutable' : 'private, no-store' } }) : json({ error: 'no existe' }, 404);
   }
-  if (due) { const pending = await sendDue(db) || await redesTick(db, env).catch((e) => { console.error('redes:', e?.message); return false; }) || await newsTick(db, env, new URL(request.url).origin) || !!await meetTick(db) || await remindTick(db, env, new URL(request.url).origin) || await askTick(db, env, new URL(request.url).origin); if (!pending) { await buyTick(db); await sweep(db).catch((e) => console.error('limpieza:', e?.message)); } return json({ pending }); }
+  if (due) { await noticeTick(db).catch((e) => console.error('avisos al equipo:', e?.message)); const pending = await sendDue(db) || await redesTick(db, env).catch((e) => { console.error('redes:', e?.message); return false; }) || await newsTick(db, env, new URL(request.url).origin) || !!await meetTick(db) || await remindTick(db, env, new URL(request.url).origin) || await askTick(db, env, new URL(request.url).origin); if (!pending) { await buyTick(db); await sweep(db).catch((e) => console.error('limpieza:', e?.message)); } return json({ pending }); }
   if (own) {
     if (method !== 'POST') return json({ error: 'no existe' }, 404);
     await schema(db);

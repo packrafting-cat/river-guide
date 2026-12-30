@@ -7,6 +7,7 @@
  * Al unir un navegador a la cuenta, sus filas pasan de lo primero a lo segundo.
  */
 import { sha as shaB64, whoami } from './auth.js';
+import { repetida } from './escudo.js';
 import { giftsOnDelete } from './gifts.js';
 import { ducksOnDelete } from './ducks.js';
 import { meetsOnDelete } from './quedadas.js';
@@ -28,6 +29,8 @@ export const browserId = async (cid) => (validCid(cid) ? hex(`rg-cid:${cid}`) : 
 export const accountId = (uid) => `u:${uid}`;
 /** Quién envía algo: la cuenta, el navegador o nadie (null). */
 export async function identity(request, env, cid) {
+  const again = repetida(request);
+  if (again) return again.cid || null;
   const who = await whoami(request, env);
   return who?.id ? accountId(who.id) : browserId(cid);
 }

@@ -1,4 +1,5 @@
 // /remanso/: las salidas de todos, una detrás de otra, con caudales, recuerdos, juegos y maneras de aportar por el medio.
+import { enviar } from '/js/humano.js?v=1';
 import { openGallery } from '/js/gallery.js?v=2';
 import { outings, brief, caption, photosOf, cards, weave, withStops, resume, listOf, shortDay, shortGrade } from '/js/el-rio-modelo.js';
 import { recent } from '/js/compartir-modelo.js';
@@ -36,7 +37,7 @@ const ICON = {
 };
 const mineLiked = () => { try { return new Set(JSON.parse(localStorage.getItem('rg-paladas')) || []); } catch { return new Set(); } }, keepLiked = (s) => { try { localStorage.setItem('rg-paladas', JSON.stringify([...s].slice(-1000))); } catch { /* sin almacenamiento */ } };
 const likes = new Map(Object.entries(rio?.paladas || {})), relays = new Map(); for (const x of (RELAY && rio?.relanzadas) || []) { if (!relays.has(x.id)) relays.set(x.id, []); relays.get(x.id).push(x); }
-const post = (what, b) => fetch(`/api/rio/${what}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }).then(async (r) => ({ ok: r.ok, status: r.status, ...(await r.json().catch(() => ({}))) })).catch(() => ({ ok: false, status: 0 }));
+const post = (what, b) => enviar(`/api/rio/${what}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }).then(async (r) => ({ ok: r.ok, status: r.status, ...(await r.json().catch(() => ({}))) })).catch(() => ({ ok: false, status: 0 }));
 const relayed = (id) => (relays.get(id) || []).some((x) => x.who === getMe());
 const count = (id) => Math.max(likes.get(id) || 0, mineLiked().has(id) ? 1 : 0);
 const SAVE = (on) => `${ICON.ir}<span>${on ? 'Guardado' : 'Quiero ir'}</span>`;

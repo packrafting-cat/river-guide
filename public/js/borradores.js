@@ -1,4 +1,5 @@
 // /borradores/: votar qué artículos pendientes queremos antes. Ordena por votos (y luego por río).
+import { enviar } from './humano.js?v=1';
 import { cid } from './comunidad.js?v=7';
 
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -22,7 +23,7 @@ function paint(li, on, n) {
 const my = mine();
 for (const li of $$('li[data-id]')) paint(li, my.has(li.dataset.id));
 fetch('/api/community/stats').then((r) => r.json()).then((st) => {
-  for (const li of $$('li[data-id]')) paint(li, my.has(li.dataset.id), st.v?.[li.dataset.id] || 0);
+  for (const li of $$('li[data-id]')) paint(li, my.has(li.dataset.id), Math.max(st.v?.[li.dataset.id] || 0, my.has(li.dataset.id) ? 1 : 0)); // el suyo, aunque aún esté por revisar
   sortLists();
 }).catch(() => {});
 
@@ -32,7 +33,7 @@ document.addEventListener('click', async (e) => {
   const li = b.closest('li');
   const on = !b.classList.contains('is-on');
   b.disabled = true;
-  const r = await fetch('/api/community/vote', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sid: li.dataset.id, cid: cid(), on }) }).catch(() => null);
+  const r = await enviar('/api/community/vote', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sid: li.dataset.id, cid: cid(), on }) }).catch(() => null);
   const j = r ? await r.json().catch(() => ({})) : {};
   b.disabled = false;
   if (!r || !r.ok) { alert(j.error || 'No se ha podido votar ahora mismo.'); return; }

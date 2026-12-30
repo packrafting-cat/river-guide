@@ -1,5 +1,6 @@
 // Datos de un descenso (un día concreto en que alguien bajó un tramo). El mismo formulario se usa desde la ficha
 // del tramo, en /proponer/ → «Añadir un descenso» y al dar de alta un tramo nuevo.
+import { enviar } from './humano.js?v=1';
 import { getMe } from './me.js?v=1';
 import { getSettings } from './settings.js?v=3';
 
@@ -250,7 +251,7 @@ export function mountDescentForm(root, { sid = null, value = {}, optional = fals
 
 /** Envía el descenso. → { ok, pending } (pending false: ya publicado, de una persona de confianza) o { error } */
 export async function sendDescent(sid, v, cid, web = '') {
-  const r = await fetch('/api/community/descent', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...v, sid, cid, web }) }).catch(() => null);
+  const r = await enviar('/api/community/descent', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...v, sid, cid, web }) }).catch(() => null);
   const j = r ? await r.json().catch(() => ({})) : {};
   return r?.ok ? { ok: true, pending: j.pending !== false } : { error: j.error || 'No se ha podido enviar. Inténtalo más tarde.' };
 }

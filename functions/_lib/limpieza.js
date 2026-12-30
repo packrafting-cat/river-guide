@@ -5,6 +5,7 @@
 import { ensureActivity } from './activity.js';
 import { tidyMeets } from './quedadas.js';
 import { tidyNews } from './companeros-avisos.js';
+import { limpiarEscudo } from './escudo.js';
 import { tidyAltas } from './estuve.js';
 import { ensureRedes, sweepRedes } from './redes.js';
 
@@ -30,6 +31,7 @@ export async function sweep(db, now = Date.now()) {
   await run('ai_use', 'DELETE FROM ai_use WHERE ts < ?', now - 24 * HOUR);
   // Lo contado sin haberlo activado (hasta el 24/12/2026 se contaba por defecto).
   for (const t of ['act_views', 'act_days']) await run(t, `DELETE FROM ${t} WHERE uid NOT IN (SELECT uid FROM act_people WHERE off = 0)`);
+  await limpiarEscudo(db, now).catch((e) => console.error('limpieza escudo:', e?.message));
   await tidyMeets(db).catch((e) => console.error('limpieza quedadas:', e?.message));
   await tidyNews(db, now).catch((e) => console.error('limpieza avisos a compañeros:', e?.message));
   await tidyAltas(db, now).catch((e) => console.error('limpieza altas a medias:', e?.message));

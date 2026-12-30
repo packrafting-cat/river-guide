@@ -1,6 +1,7 @@
 // /proponer/: aportar una ruta nueva. Cuatro entradas que acaban en la misma ficha editable: con el GPX
 // (se calcula casi todo), paso a paso, contándolo por texto o audio (lo ordena la IA) o ficha en blanco.
 // La ficha se guarda en el navegador mientras se escribe y se envía para que Packrafting.cat la valide.
+import { enviar } from './humano.js?v=1';
 import { editarWait } from '/js/silueta.js?v=1';
 import { readGpx, computeStats, thin, wikilocLink, guessRiver, placeNames } from '/js/gpx-stats.js?v=2';
 import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=16';
@@ -425,7 +426,7 @@ function meter() {
 
 async function askAi({ descent: _, ...f }) { // los compañeros y las notas del descenso no se envían a la IA
   try {
-    const r = await fetch('/api/propuestas/ai', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: f.story || '', stats: state.stats, fields: f }) });
+    const r = await enviar('/api/propuestas/ai', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: f.story || '', stats: state.stats, fields: f }) });
     const d = await r.json().catch(() => ({}));
     return r.ok ? d : { error: d.error || 'La IA no ha podido ayudar ahora mismo.' };
   } catch { return { error: 'La IA no ha podido ayudar ahora mismo.' }; }
@@ -479,7 +480,7 @@ async function send() {
   try {
     let r;
     if (state.id) r = await fetch(`/api/propuestas/${state.id}?key=${encodeURIComponent(state.key)}`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ fields: f, origin: origins(f), contact, ai: state.usedAi, ...(state.gpxNew ? { gpx: state.gpxText, stats: state.stats } : {}) }) });
-    else r = await fetch('/api/propuestas', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ gpx: state.gpxText || undefined, fields: f, origin: origins(f), stats: state.stats || undefined, contact, mail: readMail(root), ai: state.usedAi }) });
+    else r = await enviar('/api/propuestas', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ gpx: state.gpxText || undefined, fields: f, origin: origins(f), stats: state.stats || undefined, contact, mail: readMail(root), ai: state.usedAi }) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { say(d.error || 'No se ha podido enviar. Inténtalo más tarde.', true); b.disabled = false; return; }
     rememberContact(contact, $('#cremember').checked, !!state.id);

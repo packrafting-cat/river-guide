@@ -1,4 +1,6 @@
 // Passkeys en el navegador: entrar y dar de alta. No sabe nada de /admin/, para poder usarlo también con usuarios públicos.
+import { enviar } from './humano.js?v=1';
+
 const bytes = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - (s.length % 4)) % 4)), (c) => c.charCodeAt(0));
 const b64u = (b) => { let s = ''; for (const x of new Uint8Array(b)) s += String.fromCharCode(x); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
 
@@ -11,7 +13,7 @@ export const supported = () => !!(window.PublicKeyCredential && navigator.creden
 export async function call(path, method = 'GET', body) {
   let r;
   try {
-    r = await fetch(`/api/auth/${path}`, { method, cache: 'no-store', headers: body ? { 'content-type': 'application/json' } : {}, body: body && JSON.stringify(body) });
+    r = await enviar(`/api/auth/${path}`, { method, cache: 'no-store', headers: body ? { 'content-type': 'application/json' } : {}, body: body && JSON.stringify(body) });
   } catch { throw Object.assign(new Error('Sin conexión. Vuelve a intentarlo.'), { status: 0 }); }
   const j = await r.json().catch(() => null);
   if (!j) throw Object.assign(new Error('Ahora mismo no se puede entrar. Prueba más tarde.'), { status: r.ok ? 503 : r.status, code: 'down' });

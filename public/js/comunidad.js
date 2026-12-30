@@ -1,3 +1,4 @@
+import { enviar } from './humano.js?v=1';
 import { dataNote } from './aviso-datos.js?v=1';
 import { creditHtml, mountCredit, readCredit, mountCredits } from './credits.js?v=2';
 import { lineaWait } from './silueta.js?v=1';
@@ -138,7 +139,7 @@ function dialog(title, inner) {
 function correctionDialog(d, onHazard) {
   const dlg = dialog(`Proponer una corrección · ${d.river}`, `
     <p class="cm-sub">${esc(d.section)}</p>
-    <p class="hz-note">¿Es un peligro, como un árbol cruzado o un sifón? <button type="button" class="btn-link" data-hazard>Avisa aquí</button> y se verá en la ficha al momento.</p>
+    <p class="hz-note">¿Es un peligro, como un árbol cruzado o un sifón? <button type="button" class="btn-link" data-hazard>Avisa aquí</button> y lo miraremos lo primero.</p>
     <form class="cm-fix" novalidate>
       <label>¿Qué hay que corregir o añadir?<textarea name="text" rows="6" maxlength="3000" required placeholder="Por ejemplo: el desembarque está 300 m más abajo, junto al puente; se puede aparcar en el merendero…"></textarea></label>
       <label>Tu email (opcional, solo para preguntarte detalles; no se publica)<input name="email" type="email" maxlength="120" autocomplete="email"></label>
@@ -157,7 +158,7 @@ function correctionDialog(d, onHazard) {
     const msg = f.querySelector('.cm-msg');
     const btn = f.querySelector('button[type=submit]');
     btn.disabled = true; msg.textContent = 'Enviando…';
-    const r = await fetch(`${API}/correction`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sid: d.id, text: f.text.value, email: f.email.value, credit: readCredit(f), cid: cid(), web: f.web.value }) }).catch(() => null);
+    const r = await enviar(`${API}/correction`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sid: d.id, text: f.text.value, email: f.email.value, credit: readCredit(f), cid: cid(), web: f.web.value }) }).catch(() => null);
     const j = r ? await r.json().catch(() => ({})) : {};
     if (r && r.ok) {
       f.innerHTML = '<p class="cm-ok">¡Gracias! Hemos recibido tu propuesta y la revisaremos pronto.</p><div class="cm-actions"><button type="button" class="btn" data-close>Cerrar</button></div>';
@@ -188,7 +189,7 @@ function bindFree(block, d) {
     const text = f.elements.text.value.trim();
     if (text.length < 3) { msg.textContent = 'Escribe tu comentario.'; f.elements.text.focus(); return; }
     btn.disabled = true; msg.textContent = 'Enviando…';
-    const r = await fetch(`${API}/comment`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sid: d.id, cid: cid(), text, name: f.elements.name.value, web: f.elements.web.value }) }).catch(() => null);
+    const r = await enviar(`${API}/comment`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sid: d.id, cid: cid(), text, name: f.elements.name.value, web: f.elements.web.value }) }).catch(() => null);
     const j = r ? await r.json().catch(() => ({})) : {};
     btn.disabled = false;
     if (r?.ok) { f.elements.text.value = ''; msg.textContent = j.pending === false ? '¡Gracias! Ya está publicado.' : '¡Gracias! Tu comentario se publicará cuando lo revisemos.'; }
@@ -212,12 +213,12 @@ function bindForm(block, d) {
     const btn = f.querySelector('button[type=submit]');
     btn.disabled = true; msg.textContent = 'Enviando…';
     const data = { sid: d.id, cid: cid(), stars, text: f.text.value, name: f.name.value, web: f.web.value };
-    const r = await fetch(`${API}/rate`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }).catch(() => null);
+    const r = await enviar(`${API}/rate`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }).catch(() => null);
     const j = r ? await r.json().catch(() => ({})) : {};
     btn.disabled = false;
     if (r && r.ok) {
       const all = ls.get('rg-ratings', {}); all[d.id] = { stars, text: data.text.trim(), name: data.name.trim() }; ls.set('rg-ratings', all);
-      msg.textContent = j.pending ? '¡Gracias! Tu valoración ya cuenta; el comentario se publicará cuando lo revisemos.' : '¡Gracias por tu valoración!';
+      msg.textContent = j.stars === 'pending' ? '¡Gracias! Tu valoración contará cuando la revisemos.' : j.pending ? '¡Gracias! Tu valoración ya cuenta; el comentario se publicará cuando lo revisemos.' : '¡Gracias por tu valoración!';
       statsPromise = null;
       loadBlock(block, d);
     } else msg.textContent = j.error || 'No se ha podido enviar. Inténtalo más tarde.';
@@ -273,11 +274,11 @@ async function bindWant(btn, d) {
   const mine = new Set(ls.get('rg-votes', []));
   const paint = (on, n) => { btn.classList.toggle('is-on', on); btn.setAttribute('aria-pressed', String(on)); if (n != null) btn.querySelector('.cm-n').textContent = n ? n : ''; };
   paint(mine.has(d.id));
-  communityStats().then((s) => paint(mine.has(d.id), s.v?.[d.id] || 0));
+  communityStats().then((s) => paint(mine.has(d.id), Math.max(s.v?.[d.id] || 0, mine.has(d.id) ? 1 : 0)));
   btn.addEventListener('click', async () => {
     const on = !btn.classList.contains('is-on');
     btn.disabled = true;
-    const r = await fetch(`${API}/vote`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sid: d.id, cid: cid(), on }) }).catch(() => null);
+    const r = await enviar(`${API}/vote`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sid: d.id, cid: cid(), on }) }).catch(() => null);
     const j = r ? await r.json().catch(() => ({})) : {};
     btn.disabled = false;
     if (!r || !r.ok) { alert(j.error || 'No se ha podido votar ahora mismo.'); return; }

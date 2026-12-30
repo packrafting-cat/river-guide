@@ -11,13 +11,17 @@ export const HOURS = [8, 21];
 const REVIEW = '/admin/revision/', COMMUNITY = '/admin/comunidad/';
 /** Por importancia. at: fecha de llegada · area: quién lo puede revisar (AREAS, en auth.js). */
 const SOURCES = [
-  { table: 'hazards', area: 'comunidad', where: "status = 'open'", at: 'created', one: 'aviso de peligro', many: 'avisos de peligro', url: REVIEW },
+  { table: 'hazards', area: 'comunidad', where: "status IN ('open', 'rev')", at: 'created', one: 'aviso de peligro', many: 'avisos de peligro', url: REVIEW },
   { table: 'corrections', area: 'comunidad', where: "status = 'open'", at: 'created', one: 'corrección', many: 'correcciones', url: REVIEW },
   { table: 'corrections', area: 'comunidad', where: "status = 'accepted'", at: 'created', one: 'corrección aceptada sin aplicar', many: 'correcciones aceptadas sin aplicar', url: REVIEW },
   { table: 'proposals', area: 'propuestas', where: "status = 'pending'", at: 'created', one: 'propuesta de ruta', many: 'propuestas de ruta', url: REVIEW },
   { table: 'descents', area: 'comunidad', where: "status = 'open'", at: 'created', one: 'descenso', many: 'descensos', url: REVIEW },
-  { table: 'ratings', area: 'comunidad', where: "status = 'pending'", at: 'COALESCE(updated, created)', one: 'comentario', many: 'comentarios', url: REVIEW },
+  { table: 'ratings', area: 'comunidad', where: "status = 'pending' AND text <> ''", at: 'COALESCE(updated, created)', one: 'comentario', many: 'comentarios', url: REVIEW },
   { table: 'comments', area: 'comunidad', where: "status = 'pending'", at: 'created', one: 'comentario libre', many: 'comentarios libres', url: REVIEW },
+  // Sin cuenta: se dan por buenos o se descartan juntos, por tramo.
+  { table: 'ratings', area: 'comunidad', where: "status = 'pending' AND text = '' AND vale = 0", at: 'COALESCE(updated, created)', one: 'valoración sin cuenta', many: 'valoraciones sin cuenta', url: REVIEW },
+  { table: 'votes', area: 'comunidad', where: 'vale = 0', at: 'created', one: 'voto sin cuenta', many: 'votos sin cuenta', url: REVIEW },
+  { table: 'rio_paladas', area: 'comunidad', where: 'vale = 0', at: 'created', one: 'palada sin cuenta', many: 'paladas sin cuenta', url: REVIEW },
   // Hasta que alguien la confirma, una salida no se puede aprobar.
   { table: 'duck_outings', area: 'comunidad', where: "status = 'open' AND EXISTS (SELECT 1 FROM duck_people p WHERE p.outing = duck_outings.id)", at: 'created', one: 'salida acompañada', many: 'salidas acompañadas', url: REVIEW },
   { table: 'cover_proposals', area: 'comunidad', where: "status = 'open'", at: 'created', one: 'foto', many: 'fotos', url: COMMUNITY },
@@ -33,8 +37,8 @@ export async function pendingWork(db) {
   const names = new Set(results.map((x) => x.name)), out = [];
   for (const s of SOURCES) {
     if (!names.has(s.table)) continue; // las tablas se crean al usarse por primera vez
-    const r = await db.prepare(`SELECT COUNT(*) AS n, MIN(${s.at}) AS oldest FROM ${s.table} WHERE ${s.where}`).first();
-    if (r.n) out.push({ ...s, n: r.n, oldest: r.oldest });
+    const r = await db.prepare(`SELECT COUNT(*) AS n, MIN(${s.at}) AS oldest FROM ${s.table} WHERE ${s.where}`).first().catch((e) => { console.error(`pendiente ${s.table}:`, e?.message); return null; }); // una columna que aún no está
+    if (r?.n) out.push({ ...s, n: r.n, oldest: r.oldest });
   }
   return out;
 }

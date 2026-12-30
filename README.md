@@ -443,6 +443,17 @@ La web solo lee la hoja: aprobar algo no cambia una ficha. Por eso una **correcc
 
 **Comentarios libres** (tabla `comments`, `functions/_lib/comentarios.js`): sin estrellas y varios por persona; se publican al aprobarlos y salen junto a los de las valoraciones. No cambian la media ni dan gotas. Prueba: `node --test scripts/correcciones.test.mjs`.
 
+**Envíos sin cuenta** (`functions/_lib/escudo.js`, 30/12/2026): nada de lo que se envía sin cuenta se publica sin revisar. Un aviso de peligro queda en `rev` (no se ve; sale el primero de `/admin/revision/`); las estrellas, los votos y las paladas del Remanso, con `vale = 0`, y no suman hasta darlos por buenos. Lo anterior a esa fecha y lo enviado con cuenta tiene `vale = 1`.
+
+Contra los envíos masivos, `pasar()` se llama justo antes de guardar y solo mira a quien no ha entrado:
+
+- **Topes de toda la guía** por hora y día (`TOPES`), porque un robot cambia de IP en cada envío. Los peligros tienen el suyo. Lo que pasa del tope va a la tabla `apartados` (200 como mucho, 30 días), sin aviso; rutas, fotos, votos y emails se rechazan con un texto que invita a entrar.
+- **Turnstile**, si están las variables `TURNSTILE_SITEKEY` y `TURNSTILE_SECRET` en Cloudflare Pages (sin ellas, lo demás funciona igual). `public/js/humano.js` abre la comprobación cuando el servidor la pide, la cambia en `POST /api/humano` por un pase de una hora y repite el envío.
+- **Bloqueos** de 7 días y **pausa** de los envíos sin cuenta, desde la bandeja, donde también se descarta en bloque.
+- **Avisos agrupados** (`functions/_lib/avisos-equipo.js`): el primero llega al momento y los siguientes, juntos, al cabo de 1, 2, 4 y 8 horas. Los peligros van aparte.
+
+Un formulario nuevo que admita envíos sin cuenta tiene que llamar a `pasar()` en el servidor y a `enviar()` (`humano.js`) en la página. Prueba: `node --test scripts/escudo.test.mjs`.
+
 **Personas de confianza** (`functions/_lib/confianza.js`): se marcan en `/admin/reconocimientos/` y solo puede hacerlo quien es responsable. Reciben la insignia 🛡️ «De confianza» (pública junto a su nombre en los agradecimientos), que se quita con la marca. Lo que envían con su cuenta (descensos, comentarios, avisos de peligro, fotos, portadas y las fotos y listas de su propia ficha) se publica al momento. Pasa por las mismas comprobaciones que la bandeja (`conflicts` en `public/js/review-checks.js`) y, si hay un conflicto (repetido, caudal o duración que no cuadran, otro peligro igual en el tramo, algo que ya se descartó), espera revisión. Los avisos marcados `soft` no lo impiden; si hablan de obstáculos, se avisa al equipo. Una corrección queda aceptada, a falta de pasarla a la hoja. Las rutas y mejoras de `/proponer/` se revisan siempre: hay que pasarlas a la hoja. Lo publicado así sale 30 días en `/admin/revision/`, con «Retirar» (las fotos, en `/admin/galeria/`). Prueba: `node --test scripts/confianza.test.mjs`.
 
 ## Calendario en papel: montar láminas (`/admin/calendario/`)

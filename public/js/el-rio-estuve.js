@@ -1,6 +1,7 @@
 // «Yo también estuve» (Remanso): sumarse a una salida casi sin escribir. Con sesión, un toque; sin ella, «¿Quién eres?» con las caras de los compis o,
 // si no está, su nombre. Con eso ya va a revisión: el email, la cuenta, los avisos, la app y la entrevista del final son opcionales y vienen después.
 // Servidor: functions/_lib/estuve.js. En las ramas de prueba (demo) no se guarda nada y la hoja lo dice.
+import { enviar } from '/js/humano.js?v=1';
 import { SCENE, DROPS } from '/js/gracias.js';
 import { cid } from '/js/comunidad.js?v=7';
 import { tellMe, told } from '/js/community-notices.js?v=2';
@@ -12,7 +13,7 @@ import { AND, T, ready } from '/js/idioma.js';
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const plain = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* sin almacenamiento */ } };
-const post = (url, b, keepalive = false) => fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b), keepalive }).then(async (r) => ({ ok: r.ok, status: r.status, ...(await r.json().catch(() => ({}))) })).catch(() => ({ ok: false, status: 0, error: 'Sin conexión. Vuelve a intentarlo.' }));
+const post = (url, b, keepalive = false) => enviar(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b), keepalive }).then(async (r) => ({ ok: r.ok, status: r.status, ...(await r.json().catch(() => ({}))) })).catch(() => ({ ok: false, status: 0, error: 'Sin conexión. Vuelve a intentarlo.' }));
 const passkey = () => import('/js/passkey.js?v=2');
 const PRIVACY = '<a href="/privacidad/" target="_blank" rel="noopener">Privacidad</a>';
 /** Subir fotos de la salida, con el componente de siempre (fotos.js): las de socios salen ya y las demás, cuando el equipo las revisa. */

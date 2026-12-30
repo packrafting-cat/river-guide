@@ -63,6 +63,7 @@ import { accountPhoto, dropPhoto, ownPhoto } from '../../_lib/cuenta-foto.js';
 import { publicFichaOf } from '../../_lib/links.js';
 import { askByEmail, askMine, googleOf } from '../../_lib/cuentas-google.js';
 import { ensureMembers, memberConfirmed, memberInvite, memberJoined, memberLink, members } from '../../_lib/members.js';
+import { pasar } from '../../_lib/escudo.js';
 import { notifyAdmins, schema as pushSchema } from '../../_lib/push.js';
 
 const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), {
@@ -222,6 +223,8 @@ async function signup(request, env, db, step, body, who) {
     const name = personName(cleanCredit(body.name ?? body.alias)) || (body.name === undefined ? `Palista ${1000 + (crypto.getRandomValues(new Uint16Array(1))[0] % 9000)}` : '');
     if (!name) return fail('Pon un nombre o alias, sin enlaces ni teléfonos.');
     if (!await signupAllowed(db, request, now())) return fail('Se han creado muchas cuentas desde esta conexión. Prueba dentro de un rato.', 429);
+    const stop = await pasar(request, env, db, 'alta');
+    if (stop) return stop;
     const user = { id: random(16), name };
     return json({ publicKey: creationOptions(rp, await newChallenge(db, 'signup', JSON.stringify(user)), user) });
   }
@@ -302,6 +305,8 @@ async function recover(request, env, db, body, waitUntil) {
   if (!to) return fail('Revisa el email: parece que no está bien escrito.');
   if (!await tryAllowed(db, await mailIp(request), t)) return fail('Demasiados intentos. Prueba dentro de una hora.', 429);
   if (!await roomFor(db, 'recover', t)) return fail(NO_MAIL, 429, 'full');
+  const stop = await pasar(request, env, db, 'correo');
+  if (stop) return stop;
   waitUntil((async () => {
     const all = await indexes(env, to);
     const u = await db.prepare(`SELECT u.id, u.role FROM auth_emails e JOIN auth_users u ON u.id = e.user_id WHERE e.idx IN (${all.map(() => '?')}) AND u.role = 'user' AND u.status = 'active'`).bind(...all).first();
@@ -322,6 +327,8 @@ async function googleHelp(request, env, db, who, body, waitUntil) {
   if (!to) return fail('Revisa el email: parece que no está bien escrito.');
   if (!await tryAllowed(db, await mailIp(request), t)) return fail('Demasiados intentos. Prueba dentro de una hora.', 429);
   if (!await roomFor(db, 'gremind', t)) return fail(NO_MAIL, 429, 'full');
+  const stop = await pasar(request, env, db, 'correo');
+  if (stop) return stop;
   waitUntil(askByEmail(db, env, { to, lang: mailLang(body.lang), url: `${new URL(request.url).origin}/mi/`, t, notify }).catch((e) => console.error('cuenta de socio:', e?.message)));
   return json({ ok: true });
 }
