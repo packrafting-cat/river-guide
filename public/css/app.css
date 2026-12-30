@@ -437,6 +437,7 @@ body.detail-open .leaflet-right { right: 412px; }
 .btn.coffee { background: #ffdd00; border-color: #e6c500; color: #2b2200; }
 .cm-dialog { border: 0; border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 20px; width: min(520px, 94vw); }
 .cm-dialog::backdrop { background: rgba(10, 30, 45, .45); }
+.cm-dialog .rp-check { display: flex; align-items: flex-start; gap: 10px; } .cm-dialog .rp-check[hidden] { display: none; } .cm-dialog .rp-check input { flex: none; width: 22px; height: 22px; margin: 0; } .rp-btn { padding: 6px 0; font-size: 13px; font-weight: 500; color: inherit; }
 .cm-dialog h2 { margin: 0 30px 4px 0; font-size: 19px; }
 .cm-sub { margin: 0 0 10px; color: var(--muted); }
 .cm-close { position: absolute; top: 8px; right: 10px; }

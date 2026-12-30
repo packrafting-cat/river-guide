@@ -7,4 +7,4 @@ const USE = {
   fotos: 'Enseñamos tus fotos en la guía con tu nombre, salvo las que marques «Solo para mí». Sube solo fotos tuyas o con permiso.',
 };
 /** Se abre en otra pestaña: lo que ya se ha escrito sigue ahí. */
-export const dataNote = (use = 'aporta') => `<p class="data-note"><span>Responsable: Asociación Packrafting.cat.</span> <span>${USE[use]}</span> <span>Puedes pedir verlos, corregirlos o borrarlos.</span> <a href="/privacidad/" target="_blank" rel="noopener">Privacidad</a></p>`;
+export const dataNote = (use = 'aporta') => `<p class="data-note"><span>Responsable: Asociación Packrafting.cat.</span> <span>${USE[use]}</span> <span>Puedes pedir verlos, corregirlos o borrarlos.</span> <a href="/privacidad/" target="_blank" rel="noopener">Privacidad</a> <a href="/aviso-legal/#normas" target="_blank" rel="noopener">Al enviarlo aceptas las normas para participar</a></p>`;

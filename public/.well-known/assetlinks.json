@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls", "delegate_permission/common.use_as_origin"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "cat.packrafting.riverguide",
+      "sha256_cert_fingerprints": [
+        "A2:3F:FC:9A:4C:29:C6:AF:98:DD:44:F1:53:FB:A5:96:51:02:54:95:38:D4:83:11:D7:73:D7:EB:71:05:99:64"
+      ]
+    }
+  }
+]

@@ -197,7 +197,7 @@ export async function deleteAccount(db, uid, { all = false } = {}) {
   if (names.has('companion_proposals')) run.push(db.prepare('UPDATE companion_proposals SET name = NULL, email = NULL, cid = NULL WHERE cid = ?').bind(id));
   if (names.has('cover_proposals')) run.push(db.prepare('UPDATE cover_proposals SET email = NULL, cid = NULL WHERE cid = ?').bind(id));
   for (const q of ducksOnDelete) if (tables.has('duck_outings')) run.push(db.prepare(q).bind(uid));
-  for (const q of meetsOnDelete) if (tables.has('meet_wants')) run.push(db.prepare(q).bind(uid));
+  for (const q of meetsOnDelete) if (tables.has(q.includes('meet_blocks') ? 'meet_blocks' : 'meet_wants')) run.push(db.prepare(q).bind(uid));
   for (const q of referencesOnDelete) if (tables.has('ref_people')) run.push(db.prepare(q).bind(uid));
   if (tables.has('ref_home')) run.push(db.prepare('DELETE FROM ref_home WHERE uid = ?').bind(uid));
   if (tables.has('preguntas')) run.push(db.prepare('DELETE FROM preguntas WHERE cid = ?').bind(id));

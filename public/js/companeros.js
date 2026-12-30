@@ -1,6 +1,7 @@
 // /companeros/: directorio de compañeros de ruta (vista general).
 // /companeros/<id>/: ficha dedicada de un compañero (cabecera, cifras, lo más destacado, mapa, calendario, cronología…).
 // Solo salen los compañeros que han aceptado aparecer (Publicar = s en la pestaña «Compañeros»; /data/companeros.json).
+import { reportButton, reportDialog } from './denuncia.js?v=1';
 import { proposeCompanion, publishLists } from './companion-proposals.js';
 import { profileWizard } from './companion-wizard.js';
 import { shareProfile } from './companion-share.js';
@@ -243,6 +244,7 @@ function renderProfile(cur, people, cal, index) {
         ${blog && safePhoto(blog.url) ? `<p class="cp-links"><a class="cp-link" href="${esc(safePhoto(blog.url))}" target="_blank" rel="noopener"><span>Leer su blog:</span> <b>${esc(blog.blog)}</b></a></p>` : ''}
         ${days.length ? `<p class="muted cp-since">Remando con Packrafting.cat desde ${MONTHS_L[Number(days.at(-1).d.slice(5, 7)) - 1]} de ${days.at(-1).d.slice(0, 4)}${countries.length ? ` · ${esc(countries.join(', '))}` : ''}</p>` : ''}
         <p class="cp-actions"><button type="button" class="btn cp-btn-main" id="cp-share">↗ Compartir ficha</button>${days.length ? `<a class="btn" href="/wrapped/?quien=${encodeURIComponent(cur.id)}">🎁 Su Wrapped del año</a>` : ''}${getMe() === cur.id ? '<a class="btn" href="/mi/#yo">👤 Es mi ficha · Mi guía</a>' : meIsLinked() ? '' : `<button type="button" class="btn btn-ghost" data-soy-yo title="Se guarda solo en este navegador">🙋 Soy ${esc(fn)}</button>`}<button type="button" class="btn" data-wizard>✏️ ${hasCard ? 'Actualizar' : 'Completar'} ficha</button><button type="button" class="btn btn-ghost" data-propose="other">Proponer cambios</button></p>
+        ${getMe() === cur.id ? '' : `<p>${reportButton()}</p>`}
       </div>
       <dl class="cp-kpis">${kpis.map(([l, v]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>
     </section>
@@ -268,6 +270,7 @@ function renderProfile(cur, people, cal, index) {
   drawMap(secs).catch(() => { const el = document.getElementById('cp-map'); if (el) el.textContent = 'No se pudo cargar el mapa.'; });
 
   box.addEventListener('click', (e) => {
+    if (e.target.closest('[data-report]')) { reportDialog({ what: `Ficha de ${cur.name}`, quote: cur.about || '' }); return; }
     const proposal = e.target.closest('[data-propose]'); if (proposal) { proposeCompanion(cur, proposal.dataset.propose); return; }
     if (e.target.closest('[data-publish-lists]')) { publishLists(cur); return; }
     if (e.target.closest('[data-wizard]')) { profileWizard(cur); return; }

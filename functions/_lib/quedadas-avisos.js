@@ -5,7 +5,7 @@
  */
 import { accountId } from './accounts.js';
 import { KEEP_DAYS, kindsOf, record } from './avisos.js';
-import { ensureMeets, peopleOf } from './quedadas.js';
+import { blocksOf, ensureMeets, peopleOf } from './quedadas.js';
 import { pushTo, saveMessage, schema } from './push.js';
 import { longDay, plusDays, titleOf, todayIn } from '../../public/js/quedadas-modelo.js';
 
@@ -32,7 +32,7 @@ export const tellNew = quietly(async (db, m, by, today = todayIn()) => {
   const at = new Date().toISOString();
   await db.batch([
     db.prepare('DELETE FROM avisos WHERE created < ?').bind(new Date(Date.now() - KEEP_DAYS * 864e5).toISOString()),
-    db.prepare("INSERT OR IGNORE INTO avisos (cid, mid, kind, created, seen) SELECT 'u:' || id, ?1, ?2, ?3, 0 FROM auth_users WHERE status = 'active' AND id <> ?4").bind(mid, KIND, at, m.uid),
+    db.prepare("INSERT OR IGNORE INTO avisos (cid, mid, kind, created, seen) SELECT 'u:' || id, ?1, ?2, ?3, 0 FROM auth_users WHERE status = 'active' AND id <> ?4 AND id NOT IN (SELECT uid FROM meet_blocks WHERE other = ?4 UNION SELECT other FROM meet_blocks WHERE uid = ?4)").bind(mid, KIND, at, m.uid),
     db.prepare('UPDATE meets SET push_mid = ? WHERE id = ?').bind(mid, m.id),
   ]);
   await pushSome(db, m.id);
@@ -47,7 +47,8 @@ async function pushSome(db, id) {
   const done = results.length < BATCH;
   const mine = await db.prepare('UPDATE meets SET push_cursor = ?, push_done = ? WHERE id = ? AND push_done IS NULL AND push_cursor IS ? RETURNING id').bind(results.at(-1)?.endpoint ?? m.push_cursor, done ? new Date().toISOString() : null, id, m.push_cursor).first();
   if (!mine) return !done; // otro proceso se ha quedado este lote
-  await pushTo(db, results.filter((x) => x.uid !== m.uid).map((x) => x.endpoint), m.push_mid, { targeted: true });
+  const { away } = await blocksOf(db, m.uid);
+  await pushTo(db, results.filter((x) => x.uid !== m.uid && !away.has(x.uid)).map((x) => x.endpoint), m.push_mid, { targeted: true });
   return !done;
 }
 

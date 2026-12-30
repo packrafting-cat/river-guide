@@ -1,4 +1,5 @@
 // Compilación (scripts/build.mjs) sobre una copia pequeña. Necesita `npm install`; sin él, se salta.
+import { PLAY_HEAD } from './app-play.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cp, mkdtemp, readFile, readdir, rm, mkdir } from 'node:fs/promises';
@@ -22,7 +23,8 @@ test('las páginas pasan a usar archivos con huella y no se toca nada más', { s
     assert.doesNotMatch(now, /type="module" src="\/js\/|rel="stylesheet" href="\/css\//);
     for (const [, url] of now.matchAll(/"(\/b\/[^"]+)"/g)) assert.ok(made.has(url), url);
     assert.equal(now.match(/rg-dentro/g)?.length, 2, 'la pantalla de carga entra una vez');
-    const same = (s) => s.replace(/<script>\(function\([\w,]*\)\{try\{(?:(?!<\/script>)[\s\S])*rg-dentro[\s\S]*?<\/script>/, '').replace(/"\/(?:b|js|css)\/[^"]+"/g, '""');
+    assert.equal(now.split(PLAY_HEAD).length, 2, 'lo de la app de Play, una vez');
+    const same = (s) => s.replace(PLAY_HEAD, '').replace(/<script>\(function\([\w,]*\)\{try\{(?:(?!<\/script>)[\s\S])*rg-dentro[\s\S]*?<\/script>/, '').replace(/"\/(?:b|js|css)\/[^"]+"/g, '""');
     assert.equal(same(now), same(was));
   }
   // Cada archivo compilado solo pide otros que existen.

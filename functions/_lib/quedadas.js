@@ -22,6 +22,8 @@ export async function ensureMeets(db) {
       out INTEGER NOT NULL DEFAULT 0, came INTEGER, created TEXT NOT NULL, PRIMARY KEY (meet, uid))`),
     db.prepare('CREATE INDEX IF NOT EXISTS meet_people_uid ON meet_people(uid)'),
     db.prepare('CREATE TABLE IF NOT EXISTS meet_wants (id INTEGER PRIMARY KEY AUTOINCREMENT, uid TEXT NOT NULL, start TEXT NOT NULL, end TEXT NOT NULL, zone TEXT NOT NULL, note TEXT NOT NULL DEFAULT \'\', created TEXT NOT NULL)'),
+    // uid ha bloqueado a other: ninguna de las dos ve lo que convoca o dice la otra.
+    db.prepare('CREATE TABLE IF NOT EXISTS meet_blocks (id INTEGER PRIMARY KEY AUTOINCREMENT, uid TEXT NOT NULL, other TEXT NOT NULL, created TEXT NOT NULL, UNIQUE (uid, other))'),
   ]);
   ready.add(db);
 }
@@ -31,7 +33,20 @@ export const meetsOnDelete = [
   "UPDATE meets SET uid = '', place = '', map = '', note = '' WHERE uid = ?1",
   'DELETE FROM meet_people WHERE uid = ?1',
   'DELETE FROM meet_wants WHERE uid = ?1',
+  'DELETE FROM meet_blocks WHERE uid = ?1 OR other = ?1',
 ];
+
+/** { away: cuentas que no debe ver (en los dos sentidos), mine: las que ha bloqueado, con su número } */
+export async function blocksOf(db, uid) {
+  const { results } = await db.prepare('SELECT b.id, b.uid, b.other, u.name FROM meet_blocks b LEFT JOIN auth_users u ON u.id = b.other WHERE b.uid = ?1 OR b.other = ?1 ORDER BY b.id').bind(uid).all();
+  return { away: new Set(results.map((r) => (r.uid === uid ? r.other : r.uid))), mine: results.filter((r) => r.uid === uid).map((r) => ({ id: r.id, name: r.name || '' })) };
+}
+/** Además, las saca de las quedadas por venir de la otra. */
+export const blockPerson = (db, uid, other, now, today = todayIn()) => db.batch([
+  db.prepare('INSERT OR IGNORE INTO meet_blocks (uid, other, created) VALUES (?, ?, ?)').bind(uid, other, now),
+  db.prepare('UPDATE meet_people SET out = 1 WHERE uid = ?1 AND meet IN (SELECT id FROM meets WHERE uid = ?2 AND day >= ?3)').bind(other, uid, today),
+  db.prepare('DELETE FROM meet_people WHERE uid = ?1 AND out = 0 AND meet IN (SELECT id FROM meets WHERE uid = ?2 AND day >= ?3)').bind(uid, other, today),
+]);
 
 const LIVE = "('open', 'sure')";
 /** Por venir (y las canceladas de los próximos días), de la más cercana a la más lejana. */
@@ -100,7 +115,8 @@ export async function addWant(db, uid, w, now, today = todayIn()) {
   const all = await wantsOf(db, today);
   if (all.filter((x) => x.uid === uid).length >= RULES.wants) return { error: `Ya tienes ${RULES.wants} apuntados. Quita alguno.`, status: 429 };
   const { id } = await db.prepare('INSERT INTO meet_wants (uid, start, end, zone, note, created) VALUES (?, ?, ?, ?, ?, ?) RETURNING id').bind(uid, w.start, w.end, w.zone, w.note, now).first();
-  return { id, match: [...new Set(all.filter((x) => x.uid !== uid && coincide(x, w)).map((x) => x.uid))] };
+  const { away } = await blocksOf(db, uid);
+  return { id, match: [...new Set(all.filter((x) => x.uid !== uid && !away.has(x.uid) && coincide(x, w)).map((x) => x.uid))] };
 }
 
 /** Lo que ya no hace falta: detalles a los 30 días y «ganas» pasadas. Lo llama la limpieza (_lib/limpieza.js). */

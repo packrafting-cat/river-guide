@@ -18,11 +18,30 @@ const SECTIONS = [
     'Si crees que algo de la guía usa contenido tuyo sin permiso, escríbenos y lo revisamos.',
     'Los enlaces llevan a webs de otras personas o entidades, que responden de su contenido.',
   ]],
+  ['Normas para participar', [
+    'Publica lo que ayude a otras personas a remar: datos del río, fotos tuyas y opiniones con respeto.',
+    'No se admiten insultos, acoso, odio, violencia, contenido sexual, nada que ponga en peligro a menores, datos privados de otras personas, publicidad, engaños ni nada ilegal.',
+    'Envía solo lo que sea tuyo o tengas permiso para publicar.',
+    'Si ves algo que no debería estar, pulsa «Denunciar» junto a ese contenido o escríbenos. Lo revisamos y, si incumple estas normas, lo quitamos.',
+    'En las quedadas también puedes bloquear a una persona: dejáis de ver lo que convoca y escribe la otra.',
+    'Podemos retirar lo que incumpla estas normas y cerrar la cuenta de quien no las respete.',
+  ], 'normas'],
 ];
+/** /borrar-cuenta/: lo pide Google Play para poder borrar la cuenta sin tener la app. Lo que se borra lo hace deleteAccount (functions/_lib/accounts.js). */
+export const DELETE_TITLE = 'Borrar tu cuenta', DELETE_LEAD = 'Cómo borrar tu cuenta de The River Guide, la app de Packrafting.cat, y qué pasa con tus datos.', DELETE_DESC = 'Cómo borrar tu cuenta de The River Guide by Packrafting.cat y tus datos, desde la app, desde la web o por email.';
+export const deleteMain = () => `<main class="wrap idx prv">
+    <section class="sect"><h2>Bórrala tú, al momento</h2><ol><li>Abre «Mi guía» y entra en tu cuenta.</li><li>En «Tu cuenta», abre «Dispositivos y recuperación» y después «Borrar mi cuenta».</li><li>Pulsa «Borrar mi cuenta para siempre» y confirma.</li></ol><p><a class="btn primary" href="/mi/#cuenta">Ir a mi cuenta</a></p></section>
+    <section class="sect"><h2>Si no puedes entrar, pídenoslo</h2><p>Escríbenos desde el email de tu cuenta y dinos tu nombre o alias. No hace falta tener la app ni dar un motivo. Te respondemos en un mes como máximo.</p><p><a class="btn" href="mailto:${OWNER.mail}?subject=${encodeURIComponent('Borrar mi cuenta de The River Guide')}">Pedirlo por email</a> <span translate="no">${OWNER.mail}</span></p></section>
+    <section class="sect"><h2>Qué se borra</h2><ul><li>Tu nombre, tu email y tus dispositivos.</li><li>Tus fotos privadas, votos, favoritos y listas.</li><li>Las propuestas de fotos o de perfil que estén sin revisar.</li><li>Las quedadas que tengas convocadas se cancelan.</li></ul></section>
+    <section class="sect"><h2>Qué se queda</h2><ul><li>Lo que ya has aportado a la guía, como comentarios, valoraciones, descensos y rutas, se queda sin tu nombre.</li><li>Una huella de tu dirección IP, usada para frenar abusos, se borra como mucho al cabo de una semana.</li><li>Si eres socio, tus datos de alta en la asociación no dependen de esta cuenta. Escríbenos si también quieres borrarlos.</li></ul><p>¿Solo quieres borrar una parte, como una foto o un comentario? Escríbenos y la quitamos sin borrar tu cuenta.</p></section>
+    <section class="sect"><h2>Más información</h2><ul><li><a href="/privacidad/">Privacidad</a></li><li><a href="/aviso-legal/">Aviso legal</a></li></ul></section>
+  </main>
+
+  `;
 export const legalMain = () => `<main class="wrap idx prv">
     <section class="sect"><h2>Titular</h2>${ownerHtml()}</section>
-    ${SECTIONS.map(([h, items]) => `<section class="sect"><h2>${h}</h2><ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul></section>`).join('\n    ')}
-    <section class="sect"><h2>Más información</h2><ul><li><a href="/privacidad/">Privacidad</a></li><li><a href="/fuentes/">Fuentes</a></li></ul></section>
+    ${SECTIONS.map(([h, items, id]) => `<section class="sect"${id ? ` id="${id}"` : ''}><h2>${h}</h2><ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul></section>`).join('\n    ')}
+    <section class="sect"><h2>Más información</h2><ul><li><a href="/privacidad/">Privacidad</a></li><li><a href="/borrar-cuenta/">Borrar tu cuenta</a></li><li><a href="/fuentes/">Fuentes</a></li></ul></section>
   </main>
 
   `;

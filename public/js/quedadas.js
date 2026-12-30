@@ -2,6 +2,7 @@
 // Reglas y textos: quedadas-modelo.js · servidor: functions/api/quedadas/ · nombres y textos de la gente: translate="no".
 import { ANYWHERE, GOTAS, GRADES, LIMITS, RULES, STATUS, calendarUrl, carsOf, daysTo, firstDay, leadOf, longDay, plusDays, shortDay, todayIn } from './quedadas-modelo.js?v=1';
 import { demoCall, demoOn, role, setRole } from './quedadas-demo.js?v=1';
+import { reportButton, reportDialog } from './denuncia.js?v=1';
 import { openShare } from './quedadas-compartir.js?v=2';
 import { call, login, supported } from './passkey.js?v=2';
 import { loadIndex, riverKey, sectionHref } from './tramo-existente.js?v=5';
@@ -49,7 +50,7 @@ function form(m = null) {
       <label><span>Notas</span><textarea name="note" rows="2" maxlength="${LIMITS.note}">${esc(m?.note)}</textarea></label></div></details>
     <p class="qd-err" role="alert" hidden></p>
     <div class="qd-acts"><button class="btn primary">${m ? 'Guardar los cambios' : '🛶 Convocar y compartir'}</button>${m ? '<button type="button" class="btn" data-act="noedit">Dejarlo como está</button>' : ''}</div>
-    ${m ? '' : '<p class="qd-small">Avisa a todos los que tienen cuenta en la guía. Es una salida entre compañeros, no una actividad guiada: cada persona es responsable de sí misma.</p>'}</form>`;
+    ${m ? '' : '<p class="qd-small">Avisa a todos los que tienen cuenta en la guía. Es una salida entre compañeros, no una actividad guiada: cada persona es responsable de sí misma.</p><p class="qd-small"><a href="/aviso-legal/#normas" target="_blank" rel="noopener">Al enviarlo aceptas las normas para participar</a></p>'}</form>`;
 }
 const readForm = (f) => {
   const v = Object.fromEntries(new FormData(f));
@@ -111,7 +112,7 @@ function details(m) {
       ${m.note ? `<div><dt>Notas</dt><dd class="qd-note">${own(m.note)}</dd></div>` : ''}
       ${cars ? `<div><dt>Coches</dt><dd><b>${cars.cars}</b> <span>${cars.cars === 1 ? 'coche' : 'coches'}</span> · <b>${cars.seats}</b> <span>${cars.seats === 1 ? 'plaza libre' : 'plazas libres'}</span>${cars.riders ? ` · <b>${cars.riders}</b> <span>${cars.riders === 1 ? 'persona busca sitio' : 'personas buscan sitio'}</span>` : ''}</dd></div>` : ''}</dl>
     ${m.people.length ? `<ul class="qd-people">${m.people.map((p) => person(p, m)).join('')}</ul>` : ''}
-    <p class="qd-links">${s ? `<a href="${esc(sectionHref(s))}">Ficha del tramo</a>` : ''}<a href="${esc(calendarUrl(m, urlOf(m)))}" target="_blank" rel="noopener">Añadir a mi calendario</a></p>
+    <p class="qd-links">${s ? `<a href="${esc(sectionHref(s))}">Ficha del tramo</a>` : ''}<a href="${esc(calendarUrl(m, urlOf(m)))}" target="_blank" rel="noopener">Añadir a mi calendario</a>${m.people.some((p) => !p.me) || !m.mine ? '<button type="button" class="btn-link" data-act="report">Denunciar o bloquear</button>' : ''}</p>
     ${live(m) && (m.mine || m.mod) ? `<div class="qd-acts qd-lead">${m.mine ? `<button type="button" class="btn" data-act="${m.status === 'sure' ? 'unsure' : 'sure'}">${m.status === 'sure' ? 'Vuelve a buscar gente' : '✅ Sale seguro'}</button><button type="button" class="btn" data-act="edit">Cambiar datos</button>` : ''}<button type="button" class="btn danger" data-act="cancel">Cancelar la quedada</button></div>` : ''}`;
 }
 function card(m) {
@@ -142,7 +143,7 @@ function wants() {
       <label><span>Zona</span><select name="zone"><option value="${ANYWHERE}">${ANYWHERE}</option>${zones.map((z) => `<option>${esc(z)}</option>`).join('')}</select></label>
       <label><span>Notas</span><input name="note" maxlength="${LIMITS.want}" autocomplete="off" placeholder="Qué te apetece, si tienes coche…"></label><p class="qd-err" role="alert" hidden></p>
       <div class="qd-acts"><button class="btn primary">Decirlo</button><button type="button" class="btn" data-act="nowant">Cancelar</button></div></form>` : ''}
-    ${data.wants.length ? `<ul class="qd-wants">${data.wants.map((w) => `<li><span>${own(w.name, 'b')} · <span translate="no">${esc(span(w))}</span> · <span>${esc(w.zone)}</span>${w.note ? `<small translate="no">${esc(w.note)}</small>` : ''}</span>${w.mine ? `<button type="button" class="btn-link" data-act="unwant" data-w="${w.id}">Quitar</button>` : ''}</li>`).join('')}</ul>` : '<p class="qd-small">Di qué días puedes y dónde. Si coincides con otro socio, os avisamos.</p>'}</section>`;
+    ${data.wants.length ? `<ul class="qd-wants">${data.wants.map((w) => `<li><span>${own(w.name, 'b')} · <span translate="no">${esc(span(w))}</span> · <span>${esc(w.zone)}</span>${w.note ? `<small translate="no">${esc(w.note)}</small>` : ''}</span>${w.mine ? `<button type="button" class="btn-link" data-act="unwant" data-w="${w.id}">Quitar</button>` : `<button type="button" class="btn-link" data-act="reportwant" data-w="${w.id}">Denunciar o bloquear</button>`}</li>`).join('')}</ul>` : '<p class="qd-small">Di qué días puedes y dónde. Si coincides con otro socio, os avisamos.</p>'}</section>`;
 }
 
 // ------------------------------------------------------------------ página
@@ -157,7 +158,8 @@ function render({ fresh = false } = {}) {
     <div class="qd-cols"><div>${data.me?.member ? form() : door()}</div>
     <div>${todo ? `<section class="sect"><h2>¿Qué tal fue?</h2>${todo}</section>` : ''}
     <section class="sect"><h2>Próximas quedadas</h2>${list.length ? list.map(card).join('') : `<p class="qd-none">${data.me?.member ? 'No hay ninguna todavía. ¿Convocas la primera?' : 'No hay ninguna todavía.'}</p>`}</section>
-    ${wants()}</div></div>`;
+    ${wants()}
+    ${data.blocked?.length ? `<section class="sect"><h2>Personas bloqueadas</h2><ul class="qd-wants">${data.blocked.map((x) => `<li>${own(x.name, 'b')}<button type="button" class="btn-link" data-act="unblock" data-b="${x.id}">Desbloquear</button></li>`).join('')}</ul></section>` : ''}</div></div>`;
   if (old) $('[data-form=new]')?.replaceWith(old);
   document.querySelectorAll('[data-form=answer]').forEach(conditions);
 }
@@ -189,6 +191,10 @@ const ACTS = {
   async unsure(b, m) { await api(`${m.id}/estado`, 'POST', { status: 'open' }); open = m.id; await reload('Hecho. Avisamos a quien va.'); },
   async cancel(b, m) { if (!confirm('¿Cancelar la quedada? Avisaremos a quien va. No se puede deshacer.')) return; await api(`${m.id}/estado`, 'POST', { status: 'cancelled' }); await reload('Quedada cancelada.'); },
   async out(b, m) { if (!confirm('¿Decirle que esta vez no puede venir? No podrá volver a apuntarse.')) return; await api(`${m.id}/fuera`, 'POST', { who: Number(b.dataset.k) }); open = m.id; await reload('Hecho.'); },
+  report: (b, m) => reportDialog({ what: `Quedada ${m.id} · ${m.river} · ${m.day}`, quote: [m.place, m.gear, m.note].filter(Boolean).join(' · '), sid: m.sid, url: `/quedadas/?q=${m.id}`, send: demo && (() => {}),
+    people: m.people.filter((p) => !p.me).map((p) => ({ id: p.k, name: p.name })), block: async (k) => { await api('bloqueos', 'POST', { meet: m.id, who: Number(k) }); await load(); } }),
+  reportwant: (b) => { const w = data.wants.find((x) => x.id === Number(b.dataset.w)); reportDialog({ what: `«Tengo ganas de remar» ${w.id}`, quote: w.note, url: '/quedadas/#ganas', send: demo && (() => {}), people: [{ id: w.id, name: w.name }], block: async (id) => { await api('bloqueos', 'POST', { want: Number(id) }); await load(); } }); },
+  async unblock(b) { await api(`bloqueos/${b.dataset.b}`, 'DELETE'); await reload('Hecho.'); },
   async unwant(b) { await api(`ganas/${b.dataset.w}`, 'DELETE'); await reload(); },
 };
 const SEND = {

@@ -12,6 +12,7 @@ import { build, transform } from 'esbuild';
 import { writeImportedDashboardQuality } from './dashboard-rivermap.mjs';
 import { fillGuide } from '../public/js/guia-modelo.js';
 import { fillStats, fillCalendar } from '../public/js/cifras.js';
+import { withPlay } from './app-play.mjs';
 import { loaderScript, withLoader } from './pantalla-carga.mjs';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
@@ -86,7 +87,7 @@ export async function buildSite(dir) {
   let changed = 0;
   await Promise.all([...html].map(async ([file, s]) => {
     const where = path.relative(root, file);
-    const next = withLoader(s, loader).replace(SCRIPT, (_, a, url, z) => a + need(js, url, where) + z).replace(STYLE, (_, a, url, z) => a + need(css, url, where) + z);
+    const next = withPlay(withLoader(s, loader)).replace(SCRIPT, (_, a, url, z) => a + need(js, url, where) + z).replace(STYLE, (_, a, url, z) => a + need(css, url, where) + z);
     if (next !== s) { changed++; await writeFile(file, next); }
   }));
   return { pages: changed, js: js.size, css: css.size, files: Object.keys(metafile.outputs).length };

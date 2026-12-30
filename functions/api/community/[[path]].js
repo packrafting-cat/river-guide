@@ -9,6 +9,7 @@
  *   POST /api/community/vote               → { sid, cid, on }
  *   POST /api/community/comment            → { sid, cid, text, name?, web? } comentario libre, sin estrellas: se publica al aprobarlo
  *   POST /api/community/correction         → { sid, text, email?, cid?, web? }
+ *   POST /api/community/report             → { why, what, quote?, text?, sid?, url?, web? } denuncia; se revisa con las correcciones y no guarda quién la envía
  *   GET  /api/community/descents           → todos los aprobados, para la sincronización: { descents: [{ sid, d, p: [ids públicos], po }] }
  *   GET  /api/community/descents/<id>      → { descents: [{ d, crew: [{ n, id }], others, albums, time?, flow?, feel?, notes?, portage?, portages?, hazards?, minutes?, craft? }] } (solo aprobados)
  *   POST /api/community/descent            → { sid, date | unknown, time?, companions?, albums?, flow?, feel?, notes?, portage?, portages?, hazards?, minutes?, craft?, cid?, web? }
@@ -249,6 +250,23 @@ async function correction(request, env, db) {
   const auto = await autoPublish(db, { kind: 'correction', id: row.id, cid, check: { type: 'correction', x: { sid: b.sid, text }, ctx: checkContext(s) },
     publish: async () => !!(await db.prepare("UPDATE corrections SET status = 'accepted' WHERE id = ? AND status = 'open'").bind(row.id).run()).meta.changes });
   await notifyAdmins(db, { title: `${auto ? 'Corrección de confianza, falta aplicarla' : 'Corrección propuesta'} · ${s.r} · ${s.s}`, body: text.slice(0, 160), url: '/admin/comunidad/' }).catch(() => {});
+  return json({ ok: true });
+}
+
+// Denuncias de contenido o de personas (js/denuncia.js). Van a la lista de correcciones, sin publicarse ni dar gotas.
+const REPORT = { insulto: 'Insultos o acoso', sexual: 'Contenido sexual', violencia: 'Odio o violencia', privado: 'Datos privados', spam: 'Publicidad o engaño', falso: 'Información falsa o peligrosa', otro: 'Otro motivo' };
+async function report(request, env, db) {
+  const b = await body(request);
+  if (b.web) return json({ ok: true });
+  if (!Object.hasOwn(REPORT, String(b.why))) return json({ error: 'Elige un motivo.' }, 400);
+  const line = (v, n) => clean(v, n).replace(/\n/g, ' '), s = b.sid ? await tramo(env, request, b.sid) : null, url = /^\/[\w/?=&.%#-]*$/.test(String(b.url || '')) ? String(b.url).slice(0, 200) : '';
+  const what = line(b.what, 160), quote = line(b.quote, 400), more = clean(b.text, 1000);
+  if (!what) return json({ error: 'No se ha podido enviar. Recarga la página.' }, 400);
+  const ip = await ipHash(request);
+  if (await limited(db, ip)) return json({ error: 'Demasiados envíos seguidos. Prueba dentro de un rato.' }, 429);
+  const text = [`🚩 DENUNCIA · ${REPORT[b.why]}`, what, quote && `«${quote}»`, more && `Dice: ${more}`, url].filter(Boolean).join('\n');
+  await db.prepare("INSERT INTO corrections (sid, text, email, status, created, ip, cid, credit) VALUES (?, ?, '', 'open', ?, ?, '', '')").bind(s ? b.sid : '', text, now(), ip).run();
+  await notifyAdmins(db, { title: `🚩 Denuncia · ${REPORT[b.why]}`, body: what, url: '/admin/comunidad/' }).catch(() => {});
   return json({ ok: true });
 }
 
@@ -704,6 +722,7 @@ export async function onRequest({ request, env, params }) {
     if (m === 'POST' && route === 'vote') return vote(request, env, db);
     if (m === 'POST' && route === 'companion-proposal') return companionProposal(request, env, db);
     if (m === 'POST' && route === 'correction') return correction(request, env, db);
+    if (m === 'POST' && route === 'report') return report(request, env, db);
     if (route === 'admin' || route.startsWith('admin/')) {
       const no = await deny(request, env, 'comunidad');
       if (no) return no;

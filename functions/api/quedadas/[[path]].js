@@ -12,6 +12,8 @@
  *   POST   /api/quedadas/<id>/asistencia { who: [] } (quien convoca, desde el día de la quedada)
  *   POST   /api/quedadas/ganas           { start, end, zone, note? } (socios)
  *   DELETE /api/quedadas/ganas/<id>
+ *   POST   /api/quedadas/bloqueos        { meet, who } o { want }: bloquea a esa persona. En los dos sentidos: no se ve lo que convoca o dice la otra
+ *   DELETE /api/quedadas/bloqueos/<n>
  *
  * A cada persona se la nombra por «k», un número de esa quedada: el id de su cuenta no sale de aquí.
  */
@@ -19,7 +21,7 @@ import { sectionFile } from '../../_lib/section-file.js';
 import { canRole, whoami } from '../../_lib/auth.js';
 import { signupOpen } from '../../_lib/accounts.js';
 import { isMember } from '../../_lib/references.js';
-import { EDIT, addWant, answer, attendance, createMeet, editMeet, ensureMeets, meetById, peopleOf, recentOf, upcoming, wantsOf } from '../../_lib/quedadas.js';
+import { EDIT, addWant, answer, attendance, blockPerson, blocksOf, createMeet, editMeet, ensureMeets, meetById, peopleOf, recentOf, upcoming, wantsOf } from '../../_lib/quedadas.js';
 import { tellCame, tellChange, tellLead, tellMatch, tellNew, tellOut } from '../../_lib/quedadas-avisos.js';
 import { RULES, plusDays, readAnswer, readMeet, readWant, todayIn } from '../../../public/js/quedadas-modelo.js';
 
@@ -49,15 +51,25 @@ export async function onRequest({ request, env, params, waitUntil }) {
     const member = !!who?.id && await isMember(db, who.id), mod = !!who && canRole(who.role, 'comunidad');
 
     if (!a && method === 'GET') {
-      const list = await upcoming(db, today);
-      if (!who?.id) return json({ me: null, list: list.map(outside), recent: [], wants: [] });
-      const recent = await recentOf(db, who.id, today), people = await peopleOf(db, [...list, ...recent].map((m) => m.id)), show = (m) => inside(m, people[m.id], who, mod);
-      const wants = member ? (await wantsOf(db, today)).map((w) => ({ id: w.id, name: w.name, start: w.start, end: w.end, zone: w.zone, note: w.note, mine: w.uid === who.id })) : [];
-      return json({ me: { member }, list: list.map(show), recent: recent.map(show), wants });
+      const next = await upcoming(db, today);
+      if (!who?.id) return json({ me: null, list: next.map(outside), recent: [], wants: [] });
+      const { away, mine: blocked } = await blocksOf(db, who.id), seen = (l) => l.filter((x) => !away.has(x.uid)), list = seen(next);
+      const recent = seen(await recentOf(db, who.id, today)), people = await peopleOf(db, [...list, ...recent].map((m) => m.id)), show = (m) => inside(m, m.uid === who.id ? people[m.id] : seen(people[m.id]), who, mod);
+      const wants = member ? seen(await wantsOf(db, today)).map((w) => ({ id: w.id, name: w.name, start: w.start, end: w.end, zone: w.zone, note: w.note, mine: w.uid === who.id })) : [];
+      return json({ me: { member }, list: list.map(show), recent: recent.map(show), wants, blocked });
     }
     if (!who?.id) return fail('Entra en tu cuenta.', 401);
     const body = ['POST', 'PUT'].includes(method) ? await request.json().catch(() => null) || {} : {};
 
+    if (a === 'bloqueos') {
+      if (method === 'DELETE' && /^\d{1,9}$/.test(b || '')) { await db.prepare('DELETE FROM meet_blocks WHERE id = ? AND uid = ?').bind(Number(b), who.id).run(); return json({ ok: true }); }
+      if (method !== 'POST' || b) return fail('no encontrado', 404);
+      const row = body.want ? (member ? await db.prepare('SELECT uid FROM meet_wants WHERE id = ?').bind(Number(body.want) || 0).first() : null)
+        : ((await peopleOf(db, [Number(body.meet) || 0]))[Number(body.meet) || 0]).find((p) => p.k === Number(body.who));
+      if (!row?.uid || row.uid === who.id) return fail('No se ha podido completar. Recarga la página.', 409);
+      await blockPerson(db, who.id, row.uid, now, today);
+      return json({ ok: true });
+    }
     if (a === 'ganas') {
       if (method === 'DELETE' && /^\d{1,9}$/.test(b || '')) { await db.prepare('DELETE FROM meet_wants WHERE id = ? AND uid = ?').bind(Number(b), who.id).run(); return json({ ok: true }); }
       if (method !== 'POST' || b) return fail('no encontrado', 404);
@@ -84,6 +96,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
 
     const m = /^\d{1,9}$/.test(a) ? await meetById(db, Number(a)) : null;
     if (!m) return fail('Esta quedada ya no existe.', 404);
+    if (b === 'ir' && method === 'POST' && m.uid !== who.id && (await blocksOf(db, who.id)).away.has(m.uid)) return fail('Esta quedada ya no existe.', 404);
     const mine = m.uid === who.id, live = LIVE.includes(m.status) && m.day >= today;
     if (!b && method === 'PUT') {
       if (!mine) return fail('Solo la cambia quien la convoca.', 403);

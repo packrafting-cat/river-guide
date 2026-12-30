@@ -103,7 +103,7 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
       <form class="ac-new"><label>Nombre o alias<input name="name" maxlength="40" autocomplete="nickname" value="${esc(guest.name)}"></label><button class="btn primary">Aceptar y crear mi cuenta</button></form>
       <p class="muted">Con este nombre saldrás en la guía cuando elijas aparecer.</p>
       ${guest.email ? '<p class="muted">Guardaremos tu email, cifrado, para que puedas recuperar la cuenta y para avisarte cuando alguien te apunte en un descenso. El aviso se puede quitar en «Mi guía».</p>' : ''}
-      <p><a href="/privacidad/">Política de privacidad</a></p>
+      <p><a href="/privacidad/">Política de privacidad</a> · <a href="/aviso-legal/#normas">Al crear la cuenta aceptas las normas para participar</a></p>
       <p><button type="button" class="btn" data-login>Ya tengo cuenta: entrar</button></p>${msg}`;
     const f = $('form');
     f.onsubmit = act(f.querySelector('button'), async () => {

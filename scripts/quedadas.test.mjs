@@ -74,6 +74,39 @@ test('sin cuenta no sale quién va; el punto de encuentro, solo para quien se ap
   await go(`${before.id}/ir`, 'pau', 'POST', { answer: 'maybe' });
   await go(`${before.id}/fuera`, 'ana', 'POST', { who: (await see('ana')).people.find((p) => p.name === 'PAU').k }); assert.equal((await see('pau')).place, '', 'fuera'); assert.equal(m.people[0].name, 'ANA'); assert.doesNotMatch(JSON.stringify(m), /"ana"|"pau"/);
 });
+test('bloquear: ninguna de las dos ve lo de la otra, ni se avisan, y se puede deshacer', async () => {
+  const { env, go, bell } = await site(), list = async (id) => (await go('', id)).j;
+  const id = (await go('', 'ana', 'POST', { sid: 'rio-a', day: soon, who: 'todos' })).j.id;
+  for (const p of ['leo', 'pau']) await go(`${id}/ir`, p, 'POST', { answer: 'yes', ready: true });
+  const k = async (as, name) => (await list(as)).list[0].people.find((p) => p.name === name).k;
+  assert.equal((await go('bloqueos', null, 'POST', { meet: id, who: 1 })).s, 401);
+  assert.equal((await go('bloqueos', 'pau', 'POST', { meet: id, who: await k('pau', 'PAU') })).s, 409, 'a una misma no');
+  assert.equal((await go('bloqueos', 'pau', 'POST', { meet: 999, who: 1 })).s, 409);
+  // Entre dos que van: no se ven, y quien convoca sigue viendo a las dos.
+  await go('bloqueos', 'pau', 'POST', { meet: id, who: await k('pau', 'LEO') });
+  assert.deepEqual((await list('pau')).list[0].people.map((p) => p.name), ['ANA', 'PAU']);
+  assert.deepEqual((await list('leo')).list[0].people.map((p) => p.name), ['ANA', 'LEO']);
+  assert.equal((await list('ana')).list[0].people.length, 3);
+  assert.deepEqual([(await list('pau')).blocked.map((x) => x.name), (await list('leo')).blocked], [['LEO'], []], 'a la otra persona no se le dice');
+  // A quien convoca: sale de su quedada, deja de verla y no recibe la siguiente.
+  await go('bloqueos', 'pau', 'POST', { meet: id, who: await k('pau', 'ANA') });
+  assert.equal((await list('pau')).list.length, 0); assert.deepEqual((await list('ana')).list[0].people.map((p) => p.name), ['ANA', 'LEO']);
+  assert.equal((await go(`${id}/ir`, 'pau', 'POST', { answer: 'yes', ready: true })).s, 404);
+  const n = bell('pau').length, other = bell('eva').length;
+  await go('', 'ana', 'POST', { sid: 'rio-b', day: soon, who: 'todos' });
+  assert.deepEqual([bell('pau').length, bell('eva').length], [n, other + 1]);
+  // «Tengo ganas de remar»
+  const day = { start: soon, end: soon, zone: 'Aragón' };
+  await go('ganas', 'ana', 'POST', day); const w = (await list('leo')).wants[0].id;
+  assert.equal((await go('bloqueos', 'pau', 'POST', { want: w })).s, 409, 'pau no ve los de socios');
+  await go('bloqueos', 'leo', 'POST', { want: w });
+  assert.deepEqual([(await list('leo')).wants, (await go('ganas', 'leo', 'POST', day)).j.match], [[], 0]);
+  assert.equal((await list('ana')).list.find((m) => m.id === id).people.length, 1);
+  const mine = (await list('leo')).blocked[0].id;
+  await go(`bloqueos/${mine}`, 'pau', 'DELETE'); assert.equal((await list('leo')).blocked.length, 1, 'solo lo quita quien bloqueó');
+  await go(`bloqueos/${mine}`, 'leo', 'DELETE'); assert.equal((await list('leo')).list.length, 2);
+  await deleteAccount(env.DB, 'pau'); assert.equal(env.DB.sql.prepare('SELECT COUNT(*) AS n FROM meet_blocks').get().n, 0);
+});
 test('apuntarse: socios o todos, lo que pide quien convoca, coches y material', async () => {
   const { env, go, bell } = await site(), at = (id) => go('', id).then((r) => r.j.list[0]);
   const id = (await go('', 'ana', 'POST', { sid: 'rio-a', day: soon, who: 'socios', level: 3, cars: true, lending: true })).j.id;

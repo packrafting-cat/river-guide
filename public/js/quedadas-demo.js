@@ -18,6 +18,7 @@ const meets = [
   { ...base, id: 2, sid: 'esera-despues-piramides-perrarua', river: 'Ésera', section: 'Despues Piramides - Perrarua', region: 'Aragón', grade: 'III-IV', day: plusDays(sat, 7), time: '', place: '', who: 'socios', status: 'sure', lead: 'Pol', people: [who(5, 'Pol', { lead: true }), who(6, 'Marta')] },
   { ...base, id: 3, sid: 'esera-campo-silla', river: 'Ésera', section: 'Campo-Silla', region: 'Aragón', grade: 'II-III', day: plusDays(today, -1), time: '10:00', place: 'Playa de Campo', mine: true, lead: 'Tú', people: [who(7, 'Tú', { lead: true, me: true }), who(8, 'Iris'), who(9, 'Nil')] },
 ];
+let blocked = [];
 let wants = [{ id: 1, name: 'Iris', start: sat, end: plusDays(sat, 1), zone: 'Cataluña', note: 'Algo de grado II', mine: false }];
 export let role = 'socio';
 export const setRole = (r) => { role = r; };
@@ -32,8 +33,14 @@ export const demoNext = () => meets.filter((m) => m.day >= today && ['open', 'su
 export async function demoCall(path, method, body, index) {
   const [a = '', b = ''] = path.split('/'), m = meets.find((x) => x.id === Number(a)), member = role === 'socio';
   if (method === 'GET') {
-    const list = meets.filter((x) => x.day >= today && x.status !== 'done').sort((x, y) => x.day.localeCompare(y.day));
-    return role === 'fuera' ? { me: null, list: list.map(bare), recent: [], wants: [] } : { me: { member }, list: list.map(view), recent: meets.filter((x) => !list.includes(x) && meOf(x)).map(view), wants: member ? wants : [] };
+    const off = (n) => blocked.some((x) => x.name === n), leadName = (x) => x.people.find((p) => p.lead)?.name;
+    const list = meets.filter((x) => x.day >= today && x.status !== 'done' && !off(leadName(x))).sort((x, y) => x.day.localeCompare(y.day));
+    return role === 'fuera' ? { me: null, list: list.map(bare), recent: [], wants: [] } : { me: { member }, list: list.map(view).map((x) => ({ ...x, people: x.people.filter((p) => !off(p.name)) })), recent: meets.filter((x) => !list.includes(x) && meOf(x)).map(view), wants: member ? wants.filter((x) => !off(x.name)) : [], blocked };
+  }
+  if (a === 'bloqueos') {
+    if (method === 'DELETE') { blocked = blocked.filter((x) => x.id !== Number(b)); return {}; }
+    const name = body.want ? wants.find((x) => x.id === body.want).name : meets.find((x) => x.id === body.meet).people.find((p) => p.k === body.who).name;
+    blocked.push({ id: next++, name }); return {};
   }
   if (a === 'ganas') {
     if (method === 'DELETE') { wants = wants.filter((x) => x.id !== Number(b)); return {}; }
