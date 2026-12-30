@@ -41,6 +41,9 @@
     "description": "Cuatro días de ríos gallegos para nivel intermedio y técnico, con Packrafting.cat y Govin Kayak Galicia (guía: Fredy). Los ríos se eligen según el caudal y el grupo. 300 € los cuatro días (precio para socios), con descensos guiados, formación en el río, logística y recogida en aeropuerto o estación. Inscripción en el grupo de WhatsApp de la edición (enlace en el artículo).",
     "image": "https://exposure.accelerator.net/production/posts/4994849/cover-photo/cover-1792057022.png;resize(1200,630,crop).jpeg?auto=webp",
     "posts": 0,
+    "with": [
+      "govin-kayak-galicia"
+    ],
     "sections": []
   },
   {
@@ -104,8 +107,22 @@
     ],
     "blog": null,
     "description": "Cuatro días y cuatro ríos gallegos: Lor, Ulla, Miño y Deza, con Packrafting.cat y Govin Kayak Galicia.",
-    "image": "https://lh3.googleusercontent.com/pw/AP1GczPE3r0A7OO98w4ALAFhOJO2wjKapsSaMDpA5-1gvp5HihkAwaArDicWj3zPGa7h7VBr7EzCZjKd0WDTGz9eClNRqy-eWBeI04D_-DMC8jAYTOGrS3aIL5wQmGYv9GCwR8hdFFLQPfFLZwt2SEJDXE70HQ",
+    "image": "https://lh3.googleusercontent.com/pw/AP1GczMVzeJOpgdkH7f5euoFhEImRz92Bu8iUHAGOT_dx5Se7_4qp3XfTGZ-GjhSdP6XSvJywucbY7oCATc4qKrVG7bNB2tws3J0-SOXJmtzROXT4MgnyWWG",
+    "photos": [
+      "https://lh3.googleusercontent.com/pw/AP1GczMVzeJOpgdkH7f5euoFhEImRz92Bu8iUHAGOT_dx5Se7_4qp3XfTGZ-GjhSdP6XSvJywucbY7oCATc4qKrVG7bNB2tws3J0-SOXJmtzROXT4MgnyWWG",
+      "https://lh3.googleusercontent.com/pw/AP1GczP4o_l1WBwaFbPXJR2MGQi-6ktLUZszWIP5C32Sdt7L7-SPyhTnxwoTb8lC8rpANGkOm1zHN48GlVvw5R0ud1Z7nKL02bvN4UtbvPYFc_8zx93D6SrR",
+      "https://lh3.googleusercontent.com/pw/AP1GczMohI0F48sv1dFGxvhkEx43BWCZGqM2XZIF3WEnibGU54L4sVFPi-8E3aSbg0xBpQFTwaXBtRm8BWh79EfUR5XlAjWAY2LHLZIiZLj-rKstuIi7GOFG",
+      "https://lh3.googleusercontent.com/pw/AP1GczOY-O5Lkx9iac3r8UxkJU_rxf067oPgM9WM3yS_1xmqWV7rredLFC7OPpGP2SjvZ76peXDbCfID0goiyjy92DmcERbaDTj9shX9k_xMjzMo8YG2bQtJ",
+      "https://lh3.googleusercontent.com/pw/AP1GczMKndcABicXs-3SORwTQlYboHCRMaz3uNUaAgzhfHTlY4pEdHi1sqwHRrkfpep9piTFWUYFqFyDUntH65uQsVViMEZcYQvhEbcXt0lXKFsUT-bcSf45",
+      "https://lh3.googleusercontent.com/pw/AP1GczOc4rKifc2LQqnK91yf3pEcWhAE_gLb8O5JhZsdpk33qQPLZgCoZ-D5H1ohmtBODq1OdMDp7JM30CR8zR6QY4YcxbC3CRZNgiRjYtHmrdm8GCKrANcD",
+      "https://lh3.googleusercontent.com/pw/AP1GczNj1fQZ2AnKcL_ZGmp3Za1chhLAWHiGiwgDKn7ulDBwlbwrW4YvVcydiffHG4mYF4H0F4ixHXgNyr9f8E3Ow4K6UXXypeGcP6YD3H5dtoB-4VGkrtww",
+      "https://lh3.googleusercontent.com/pw/AP1GczO5PH96vWzJzKq8puI60BgNNrkydAfKUFtZu9MLos519E5Ybycon49HgEGPWs1hBXBiHXgCbMCDcFQuqOOWKm0aMq6t0MCa8sCkz94LGwP440dLSBQL",
+      "https://lh3.googleusercontent.com/pw/AP1GczMa8XOouXI-qmIH2tZLlwfRwDLsYdpXUKt5vq14nB8OgRnVqaF5guZvHR89h0MAyOLxH02ROaSlLfBqI6994DBB5-Wqe-rAbAH3mt1aaH-nDUxOIfhI"
+    ],
     "posts": 1,
+    "with": [
+      "govin-kayak-galicia"
+    ],
     "sections": [
       {
         "id": "lor-tramo-bajo-iv-continuado-confluencia-rio-sil",
@@ -153,6 +170,18 @@
         "d": "2026-12-27",
         "id": "lor-tramo-bajo-iv-continuado-confluencia-rio-sil",
         "k": 10,
+        "p": [
+          "sergi-tur",
+          "jose-mijares",
+          "raquel-linares",
+          "angel-benedito",
+          "fredy",
+          "javi-de-alicante",
+          "max-prieto",
+          "edu-garcia-roman",
+          "dani-de-madrid",
+          "jesus"
+        ],
         "f": [
           "https://photos.app.goo.gl/8myJWhHTcHkRESMg6"
         ]
@@ -161,6 +190,21 @@
         "d": "2026-12-28",
         "id": "ulla-t3-tramo-bajo-ulla-tramo-comercial-des-del-area-del-xirimbao",
         "k": 7.9,
+        "p": [
+          "sergi-tur",
+          "jose-mijares",
+          "raquel-linares",
+          "angel-benedito",
+          "edu-garcia-roman",
+          "dani-de-madrid",
+          "max-prieto",
+          "javi-velasco",
+          "alvaro-normand",
+          "maria",
+          "lia",
+          "eli",
+          "jesus"
+        ],
         "f": [
           "https://photos.app.goo.gl/vk6hkVzPL6hVU8T97"
         ]
@@ -169,6 +213,20 @@
         "d": "2026-12-29",
         "id": "mino-t2-de-melgacao-a-arbo-frontera-con-portugal",
         "k": 2.2,
+        "p": [
+          "sergi-tur",
+          "angel-benedito",
+          "raquel-linares",
+          "jose-mijares",
+          "edu-garcia-roman",
+          "dani-de-madrid",
+          "abel",
+          "alvaro-normand",
+          "fredy",
+          "lia",
+          "eli",
+          "lluis-naval"
+        ],
         "f": [
           "https://photos.app.goo.gl/nje7HtAFTaHppo9i7"
         ]
@@ -177,6 +235,14 @@
         "d": "2026-12-30",
         "id": "deza-de-cernadela-al-puente-de-forjados-brey-s-l-tramo-interesante-del-bajo-deza",
         "k": 6.5,
+        "p": [
+          "sergi-tur",
+          "lia",
+          "raquel-linares",
+          "jose-mijares",
+          "angel-benedito",
+          "max-prieto"
+        ],
         "f": [
           "https://photos.app.goo.gl/5nTt4Mm11CFnZYgu9"
         ]
@@ -334,6 +400,25 @@
         "d": "2026-11-09",
         "id": "ganges-t3-shivpuri-to-rishikesh-clase-ii-iii",
         "k": 9.2,
+        "p": [
+          "sergi-tur",
+          "chris-cuozzo",
+          "fredy",
+          "javi",
+          "raquel-linares",
+          "vanessa-boldu",
+          "ester",
+          "cristina-truchi",
+          "javi-infantes",
+          "migui",
+          "andoni",
+          "thomas",
+          "jolly",
+          "eagle",
+          "matau",
+          "naina",
+          "amit"
+        ],
         "f": [
           "https://photos.app.goo.gl/15xo5ehENYkVt8kD8",
           "https://photos.app.goo.gl/1zD5CccdL5NVwZvt6"
@@ -343,6 +428,25 @@
         "d": "2026-11-10",
         "id": "alaknanda-t3-lower-alaknanda",
         "k": 17,
+        "p": [
+          "sergi-tur",
+          "chris-cuozzo",
+          "fredy",
+          "javi",
+          "raquel-linares",
+          "vanessa-boldu",
+          "ester",
+          "cristina-truchi",
+          "javi-infantes",
+          "migui",
+          "andoni",
+          "thomas",
+          "jolly",
+          "eagle",
+          "matau",
+          "naina",
+          "amit"
+        ],
         "f": [
           "https://photos.app.goo.gl/j6PhNjb16BsMYDqZ8",
           "https://photos.app.goo.gl/Ba1wsZXyosFjnGWx5"
@@ -352,6 +456,25 @@
         "d": "2026-11-11",
         "id": "bhagirathi-t2-lower-bhagirathi-de-koteshwar-dam-to-devprayag-ganges",
         "k": 21.7,
+        "p": [
+          "sergi-tur",
+          "chris-cuozzo",
+          "fredy",
+          "javi",
+          "raquel-linares",
+          "vanessa-boldu",
+          "ester",
+          "cristina-truchi",
+          "javi-infantes",
+          "migui",
+          "andoni",
+          "thomas",
+          "jolly",
+          "eagle",
+          "matau",
+          "naina",
+          "amit"
+        ],
         "f": [
           "https://photos.app.goo.gl/xC21EyjTN8ni1iX58",
           "https://photos.app.goo.gl/1utMnX57t6PEyN4u8"
@@ -361,6 +484,10 @@
         "d": "2026-11-12",
         "id": "bhagirathi-t2-lower-bhagirathi-de-koteshwar-dam-to-devprayag-ganges",
         "k": 21.7,
+        "p": [
+          "sergi-tur",
+          "javi"
+        ],
         "f": [
           "https://photos.app.goo.gl/xC21EyjTN8ni1iX58",
           "https://photos.app.goo.gl/1utMnX57t6PEyN4u8"
@@ -370,6 +497,25 @@
         "d": "2026-11-13",
         "id": "alaknanda-ganges-dia-1-wet-ganges-expedition-india",
         "k": 29.8,
+        "p": [
+          "sergi-tur",
+          "chris-cuozzo",
+          "fredy",
+          "javi",
+          "raquel-linares",
+          "vanessa-boldu",
+          "ester",
+          "cristina-truchi",
+          "javi-infantes",
+          "migui",
+          "andoni",
+          "thomas",
+          "jolly",
+          "eagle",
+          "matau",
+          "naina",
+          "amit"
+        ],
         "f": [
           "https://photos.app.goo.gl/Ba1wsZXyosFjnGWx5"
         ]
@@ -378,6 +524,25 @@
         "d": "2026-11-14",
         "id": "ganges-dia-2-wet-ganges-expedition-india",
         "k": 15,
+        "p": [
+          "sergi-tur",
+          "chris-cuozzo",
+          "fredy",
+          "javi",
+          "raquel-linares",
+          "vanessa-boldu",
+          "ester",
+          "cristina-truchi",
+          "javi-infantes",
+          "migui",
+          "andoni",
+          "thomas",
+          "jolly",
+          "eagle",
+          "matau",
+          "naina",
+          "amit"
+        ],
         "f": [
           "https://photos.app.goo.gl/p2QczRdpuNApcE7j9"
         ]
@@ -386,6 +551,25 @@
         "d": "2026-11-15",
         "id": "ganges-dia-3-wet-ganges-expedition-india",
         "k": 29.3,
+        "p": [
+          "sergi-tur",
+          "chris-cuozzo",
+          "fredy",
+          "javi",
+          "raquel-linares",
+          "vanessa-boldu",
+          "ester",
+          "cristina-truchi",
+          "javi-infantes",
+          "migui",
+          "andoni",
+          "thomas",
+          "jolly",
+          "eagle",
+          "matau",
+          "naina",
+          "amit"
+        ],
         "f": [
           "https://photos.app.goo.gl/1zD5CccdL5NVwZvt6",
           "https://photos.app.goo.gl/15xo5ehENYkVt8kD8"
@@ -395,6 +579,16 @@
         "d": "2026-11-18",
         "id": "pindar-t2-lower-pindar",
         "k": 8,
+        "p": [
+          "sergi-tur",
+          "chris-cuozzo",
+          "fredy",
+          "ester",
+          "javi-infantes",
+          "migui",
+          "andoni",
+          "alvaro"
+        ],
         "f": [
           "https://photos.app.goo.gl/6JJMVHQfqceA1n476"
         ]
@@ -403,6 +597,9 @@
         "d": "2026-11-19",
         "id": "alaknanda-t2-middle-alaknanda",
         "k": 17.3,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/g2QCiZoqo4xQoSUL6"
         ]
@@ -411,6 +608,16 @@
         "d": "2026-11-20",
         "id": "mandakini-t1-lower-mandakini",
         "k": 9.7,
+        "p": [
+          "sergi-tur",
+          "chris-cuozzo",
+          "fredy",
+          "andoni",
+          "alvaro",
+          "javi-infantes",
+          "migui",
+          "ester"
+        ],
         "f": [
           "https://photos.app.goo.gl/1AP3FmAh7KsbQRTR7"
         ]
@@ -583,6 +790,10 @@
         "d": "2026-10-21",
         "id": "tskhenitskhali-t5-lower",
         "k": 26,
+        "p": [
+          "sergi-tur",
+          "lluis-carbo"
+        ],
         "f": [
           "https://photos.app.goo.gl/tWPW8NVFGePUg9Kp9"
         ]
@@ -591,6 +802,10 @@
         "d": "2026-10-23",
         "id": "rioni-t5-scenic-run-dia-1-ghviara-chrebalo",
         "k": 10.6,
+        "p": [
+          "sergi-tur",
+          "lluis-carbo"
+        ],
         "f": [
           "https://photos.app.goo.gl/iBaofsduGVuQiNLS8",
           "https://photos.app.goo.gl/HXvGAp5SzNtY1oNk8"
@@ -600,6 +815,10 @@
         "d": "2026-10-24",
         "id": "rioni-t5-scenic-run-dia-2-chrebalo-ach-ara-alpana",
         "k": 7.3,
+        "p": [
+          "sergi-tur",
+          "lluis-carbo"
+        ],
         "f": [
           "https://photos.app.goo.gl/tb5ARC7GZ1mnDxVw6",
           "https://photos.app.goo.gl/HXvGAp5SzNtY1oNk8"
@@ -609,6 +828,10 @@
         "d": "2026-10-25",
         "id": "rioni-t6-tvishi-upper-dia-3-sharaula-rioni-adventure-camping-alpana",
         "k": 6,
+        "p": [
+          "sergi-tur",
+          "lluis-carbo"
+        ],
         "f": [
           "https://photos.app.goo.gl/occjDtmDHx2sNtSy9",
           "https://photos.app.goo.gl/HXvGAp5SzNtY1oNk8"
@@ -618,6 +841,10 @@
         "d": "2026-10-26",
         "id": "rioni-t6-t7-dia-4-rioni-adventure-camping-desembarque-t7-tvishi-lower",
         "k": 19,
+        "p": [
+          "sergi-tur",
+          "lluis-carbo"
+        ],
         "f": [
           "https://photos.app.goo.gl/2y6G55PrVaEfriGx8",
           "https://photos.app.goo.gl/HXvGAp5SzNtY1oNk8"
@@ -627,6 +854,10 @@
         "d": "2026-10-27",
         "id": "tekhuri-t3-nakalaveki-gorge",
         "k": 7.8,
+        "p": [
+          "sergi-tur",
+          "lluis-carbo"
+        ],
         "f": [
           "https://photos.app.goo.gl/KhEZRkHz3rBtxFfs7"
         ]
@@ -635,6 +866,10 @@
         "d": "2026-10-28",
         "id": "khobistskali-t2-lower-2",
         "k": 7.2,
+        "p": [
+          "sergi-tur",
+          "lluis-carbo"
+        ],
         "f": [
           "https://photos.app.goo.gl/15mtXvkfu1bcn5nM6"
         ]
@@ -643,6 +878,10 @@
         "d": "2026-10-29",
         "id": "machakhela-t1-upper",
         "k": 5,
+        "p": [
+          "sergi-tur",
+          "lluis-carbo"
+        ],
         "f": [
           "https://photos.app.goo.gl/KQoLaRKgsyvpo2ERA"
         ]
@@ -651,6 +890,10 @@
         "d": "2026-10-29",
         "id": "machakhela-t2-middle",
         "k": 5,
+        "p": [
+          "sergi-tur",
+          "lluis-carbo"
+        ],
         "f": [
           "https://photos.app.goo.gl/KQoLaRKgsyvpo2ERA"
         ]
@@ -658,12 +901,20 @@
       {
         "d": "2026-10-30",
         "id": "kintrishi-t2-lower",
-        "k": 5
+        "k": 5,
+        "p": [
+          "sergi-tur",
+          "lluis-carbo"
+        ]
       },
       {
         "d": "2026-10-31",
         "id": "supsa-t1-classic",
-        "k": 6.1
+        "k": 6.1,
+        "p": [
+          "sergi-tur",
+          "lluis-carbo"
+        ]
       }
     ]
   },
@@ -736,6 +987,9 @@
         "d": "2026-09-03",
         "id": "tay-campo-slalom-grandtully",
         "k": 1,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/PY4EfN2TbHpNEJLe9"
         ]
@@ -744,6 +998,9 @@
         "d": "2026-09-04",
         "id": "tay-grandtully-to-dunkeld",
         "k": 19.9,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/GjRYz1fhTaELxTd39",
           "https://photos.app.goo.gl/PY4EfN2TbHpNEJLe9"
@@ -753,6 +1010,9 @@
         "d": "2026-09-05",
         "id": "tay-stanley",
         "k": 3.8,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/SmgwvvzdcfbEuVvf9",
           "https://photos.app.goo.gl/PY4EfN2TbHpNEJLe9"
@@ -762,6 +1022,9 @@
         "d": "2026-09-06",
         "id": "tummel-upper-tummel-dunalastair-dam-a-tummel-bridge-double-falls",
         "k": 4.8,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/9Mv8Zk1a41W6dG4aA",
           "https://photos.app.goo.gl/PY4EfN2TbHpNEJLe9"
@@ -1027,6 +1290,10 @@
         "d": "2026-05-14",
         "id": "gyronde-durance-t3b-les-vigneaux-l-argentiere-basin-eslalom",
         "k": 5.5,
+        "p": [
+          "sergi-tur",
+          "kim-saemen"
+        ],
         "f": [
           "https://photos.app.goo.gl/JPqppDNbfp2ujEs8A"
         ]
@@ -1035,6 +1302,11 @@
         "d": "2026-05-15",
         "id": "ubaye-salida-de-las-gorges-de-saint-paul-a-les-thuiles-siguiente-rapido-mekong-p",
         "k": 28.86,
+        "p": [
+          "sergi-tur",
+          "david-fabregat",
+          "josep-vilella"
+        ],
         "f": [
           "https://photos.app.goo.gl/s4Vkry52tTETCe5B6"
         ]
@@ -1043,6 +1315,11 @@
         "d": "2026-05-19",
         "id": "una-kostel-to-bosanska-krupa",
         "k": 52.4,
+        "p": [
+          "sergi-tur",
+          "dirk-howing",
+          "luis-mora"
+        ],
         "f": [
           "https://photos.app.goo.gl/AJ2VNtN6rz9CnuRz7"
         ]
@@ -1051,6 +1328,11 @@
         "d": "2026-05-22",
         "id": "piva-tramo-final-hasta-confluencia-con-el-rio-tara",
         "k": 9.1,
+        "p": [
+          "sergi-tur",
+          "dirk-howing",
+          "luis-mora"
+        ],
         "f": [
           "https://photos.app.goo.gl/oBnsoJmUxJNDT2mWA"
         ]
@@ -1059,6 +1341,11 @@
         "d": "2026-05-26",
         "id": "komarnica-komarnica-canyon",
         "k": 12.8,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "dirk-howing"
+        ],
         "f": [
           "https://photos.app.goo.gl/xrRorsqzUSWaztwX8"
         ]
@@ -1067,6 +1354,11 @@
         "d": "2026-05-27",
         "id": "moraca-middle",
         "k": 9.4,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "dirk-howing"
+        ],
         "f": [
           "https://photos.app.goo.gl/s9TAKHNyELQ48eyLA",
           "https://photos.app.goo.gl/JVhQtQaGEPgyjx9r5"
@@ -1076,6 +1368,11 @@
         "d": "2026-05-28",
         "id": "moraca-platje-canyon",
         "k": 19.9,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "dirk-howing"
+        ],
         "f": [
           "https://photos.app.goo.gl/trxgX3wNXNUDg1Zt6",
           "https://photos.app.goo.gl/JVhQtQaGEPgyjx9r5"
@@ -1085,6 +1382,11 @@
         "d": "2026-05-29",
         "id": "moraca-lower",
         "k": 12.3,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "dirk-howing"
+        ],
         "f": [
           "https://photos.app.goo.gl/vqFfmBSPpsGjTCAb7",
           "https://photos.app.goo.gl/JVhQtQaGEPgyjx9r5"
@@ -1094,6 +1396,10 @@
         "d": "2026-06-01",
         "id": "sesia-clasico",
         "k": 9.1,
+        "p": [
+          "sergi-tur",
+          "luis-mora"
+        ],
         "f": [
           "https://photos.app.goo.gl/F6Y551w3JAGmfEy29"
         ]
@@ -1101,22 +1407,43 @@
       {
         "d": "2026-06-01",
         "id": "sesia-de-piode-a-boss-kayak",
-        "k": 7
+        "k": 7,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "fredy"
+        ]
       },
       {
         "d": "2026-06-07",
         "id": "durance-t2-gorges-du-pont-d-asfeld-le-fontenil-briancon",
-        "k": 3
+        "k": 3,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "javi",
+          "abel"
+        ]
       },
       {
         "d": "2026-06-07",
         "id": "durance-t3-briancon-prelles-pont-du-villaret",
-        "k": 5
+        "k": 5,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "javi",
+          "abel"
+        ]
       },
       {
         "d": "2026-06-08",
         "id": "guil-t2-aiguilles-a-ville-vieille-chateau-queyras",
         "k": 5.7,
+        "p": [
+          "sergi-tur",
+          "luis-mora"
+        ],
         "f": [
           "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
         ]
@@ -1125,6 +1452,10 @@
         "d": "2026-06-08",
         "id": "guil-t3-combes-du-guil-chateau-queyras-ange-gardien",
         "k": 6.5,
+        "p": [
+          "sergi-tur",
+          "luis-mora"
+        ],
         "f": [
           "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
         ]
@@ -1133,6 +1464,10 @@
         "d": "2026-06-08",
         "id": "guil-t4-clasic-la-triple-chute-la-chapelue-la-grille",
         "k": 4.4,
+        "p": [
+          "sergi-tur",
+          "luis-mora"
+        ],
         "f": [
           "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
         ]
@@ -1141,6 +1476,10 @@
         "d": "2026-06-08",
         "id": "guil-t5-la-grille-lac-de-la-maison-du-roy",
         "k": 5,
+        "p": [
+          "sergi-tur",
+          "luis-mora"
+        ],
         "f": [
           "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
         ]
@@ -1149,6 +1488,10 @@
         "d": "2026-06-08",
         "id": "guil-t6-combe-chauve-barrage-maison-du-roy-guillestre",
         "k": 3.7,
+        "p": [
+          "sergi-tur",
+          "luis-mora"
+        ],
         "f": [
           "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
         ]
@@ -1198,6 +1541,13 @@
         "d": "2026-03-20",
         "id": "mijares-clasico-el-chorro-estrecho-chillapajaros",
         "k": 2,
+        "p": [
+          "sergi-tur",
+          "daniel-velilla",
+          "angel-benedito",
+          "josemi-fortea",
+          "diego-kersting"
+        ],
         "f": [
           "https://photos.app.goo.gl/SWUrmP97N1xTv2g66",
           "https://photos.app.goo.gl/B41638QWHxxCwJKx6"
@@ -1207,6 +1557,13 @@
         "d": "2026-03-21",
         "id": "mijares-clasico-el-chorro-estrecho-chillapajaros",
         "k": 2,
+        "p": [
+          "sergi-tur",
+          "daniel-velilla",
+          "angel-benedito",
+          "josemi-fortea",
+          "diego-kersting"
+        ],
         "f": [
           "https://photos.app.goo.gl/SWUrmP97N1xTv2g66",
           "https://photos.app.goo.gl/B41638QWHxxCwJKx6"
@@ -1216,6 +1573,13 @@
         "d": "2026-03-22",
         "id": "mijares-clasico-el-chorro-estrecho-chillapajaros",
         "k": 2,
+        "p": [
+          "sergi-tur",
+          "daniel-velilla",
+          "angel-benedito",
+          "josemi-fortea",
+          "diego-kersting"
+        ],
         "f": [
           "https://photos.app.goo.gl/SWUrmP97N1xTv2g66",
           "https://photos.app.goo.gl/B41638QWHxxCwJKx6"
@@ -1425,6 +1789,21 @@
         "d": "2026-01-14",
         "id": "colorado-t1-lees-ferry-a-soap-creek-camp-day-1-marble-canyon",
         "k": 18.3,
+        "p": [
+          "sergi-tur",
+          "holt",
+          "chris",
+          "bryan",
+          "ramon",
+          "cesar-pasadas",
+          "laia-vidal",
+          "luis-mora",
+          "jules-galende",
+          "david-fabregat",
+          "vanessa-boldu",
+          "edu-munoz",
+          "oscar-perez"
+        ],
         "f": [
           "https://photos.app.goo.gl/oRkqRQcjq4kpAMsB6"
         ]
@@ -1433,6 +1812,21 @@
         "d": "2026-01-15",
         "id": "colorado-t2-soap-creek-a-shinumo-wash-camp-day-2-roaring-tweenties-marble-canyon",
         "k": 29.35,
+        "p": [
+          "sergi-tur",
+          "holt",
+          "chris",
+          "bryan",
+          "ramon",
+          "cesar-pasadas",
+          "laia-vidal",
+          "luis-mora",
+          "jules-galende",
+          "david-fabregat",
+          "vanessa-boldu",
+          "edu-munoz",
+          "oscar-perez"
+        ],
         "f": [
           "https://photos.app.goo.gl/2krSUsfGVvsUvJ737",
           "https://photos.app.goo.gl/QKJRJRYpoZR5Y5cU6"
@@ -1442,6 +1836,21 @@
         "d": "2026-01-16",
         "id": "colorado-t3-shinumo-a-eminence-camp-dia-4-grand-canyon-packraft-expedition-2026",
         "k": 23.68,
+        "p": [
+          "sergi-tur",
+          "holt",
+          "chris",
+          "bryan",
+          "ramon",
+          "cesar-pasadas",
+          "laia-vidal",
+          "luis-mora",
+          "jules-galende",
+          "david-fabregat",
+          "vanessa-boldu",
+          "edu-munoz",
+          "oscar-perez"
+        ],
         "f": [
           "https://photos.app.goo.gl/Hq1inaQbmivfvEpz8",
           "https://photos.app.goo.gl/fL44HR3ZKaBXKPCn8"
@@ -1451,6 +1860,21 @@
         "d": "2026-01-18",
         "id": "colorado-t4-grand-canyon-eminence-camp-a-kwagunt-camp",
         "k": 15.2,
+        "p": [
+          "sergi-tur",
+          "holt",
+          "chris",
+          "bryan",
+          "ramon",
+          "cesar-pasadas",
+          "laia-vidal",
+          "luis-mora",
+          "jules-galende",
+          "david-fabregat",
+          "vanessa-boldu",
+          "edu-munoz",
+          "oscar-perez"
+        ],
         "f": [
           "https://photos.app.goo.gl/Yms7juw3Jeav7DA58"
         ]
@@ -1459,6 +1883,21 @@
         "d": "2026-01-18",
         "id": "colorado-t5-grand-canyon-nankoweap-a-tanner-camp-little-colorado-river-marble-ca",
         "k": 25.26,
+        "p": [
+          "sergi-tur",
+          "holt",
+          "chris",
+          "bryan",
+          "ramon",
+          "cesar-pasadas",
+          "laia-vidal",
+          "luis-mora",
+          "jules-galende",
+          "david-fabregat",
+          "vanessa-boldu",
+          "edu-munoz",
+          "oscar-perez"
+        ],
         "f": [
           "https://photos.app.goo.gl/rWRUutnTj73djJNf6"
         ]
@@ -1467,6 +1906,21 @@
         "d": "2026-01-19",
         "id": "colorado-t6-grand-canyon-tanner-a-clear-creek-camp",
         "k": 25.1,
+        "p": [
+          "sergi-tur",
+          "holt",
+          "chris",
+          "bryan",
+          "ramon",
+          "cesar-pasadas",
+          "laia-vidal",
+          "luis-mora",
+          "jules-galende",
+          "david-fabregat",
+          "vanessa-boldu",
+          "edu-munoz",
+          "oscar-perez"
+        ],
         "f": [
           "https://photos.app.goo.gl/KNUxKP8vqgBgKgFV7"
         ]
@@ -1475,6 +1929,21 @@
         "d": "2026-01-20",
         "id": "colorado-t7-de-clear-creek-camp-a-boucher-camp-phantom-ranch",
         "k": 20.5,
+        "p": [
+          "sergi-tur",
+          "holt",
+          "chris",
+          "bryan",
+          "ramon",
+          "cesar-pasadas",
+          "laia-vidal",
+          "luis-mora",
+          "jules-galende",
+          "david-fabregat",
+          "vanessa-boldu",
+          "edu-munoz",
+          "oscar-perez"
+        ],
         "f": [
           "https://photos.app.goo.gl/YR2vyiaQj5YeWLmB7"
         ]
@@ -1483,6 +1952,21 @@
         "d": "2026-01-21",
         "id": "colorado-t8-boucher-camp-a-bass-camp",
         "k": 19,
+        "p": [
+          "sergi-tur",
+          "holt",
+          "chris",
+          "bryan",
+          "ramon",
+          "cesar-pasadas",
+          "laia-vidal",
+          "luis-mora",
+          "jules-galende",
+          "david-fabregat",
+          "vanessa-boldu",
+          "edu-munoz",
+          "oscar-perez"
+        ],
         "f": [
           "https://photos.app.goo.gl/ta2fuyAJoEwi7UKB6",
           "https://photos.app.goo.gl/GVdraxrJw6uqiAiz7"
@@ -1492,6 +1976,21 @@
         "d": "2026-01-22",
         "id": "colorado-t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp",
         "k": 18.7,
+        "p": [
+          "sergi-tur",
+          "holt",
+          "chris",
+          "bryan",
+          "ramon",
+          "cesar-pasadas",
+          "laia-vidal",
+          "luis-mora",
+          "jules-galende",
+          "david-fabregat",
+          "vanessa-boldu",
+          "edu-munoz",
+          "oscar-perez"
+        ],
         "f": [
           "https://photos.app.goo.gl/uNGjzNntvWvM3qzV8"
         ]
@@ -1500,6 +1999,21 @@
         "d": "2026-01-23",
         "id": "colorado-t10-grand-canyon-de-blacktail-camp-a-deer-creek",
         "k": 26.7,
+        "p": [
+          "sergi-tur",
+          "holt",
+          "chris",
+          "bryan",
+          "ramon",
+          "cesar-pasadas",
+          "laia-vidal",
+          "luis-mora",
+          "jules-galende",
+          "david-fabregat",
+          "vanessa-boldu",
+          "edu-munoz",
+          "oscar-perez"
+        ],
         "f": [
           "https://photos.app.goo.gl/dXZWfLYLLVBUETto6"
         ]
@@ -1508,6 +2022,21 @@
         "d": "2026-01-24",
         "id": "colorado-t11-de-granite-narrows-a-matkab-hotel-camp",
         "k": 19.15,
+        "p": [
+          "sergi-tur",
+          "holt",
+          "chris",
+          "bryan",
+          "ramon",
+          "cesar-pasadas",
+          "laia-vidal",
+          "luis-mora",
+          "jules-galende",
+          "david-fabregat",
+          "vanessa-boldu",
+          "edu-munoz",
+          "oscar-perez"
+        ],
         "f": [
           "https://photos.app.goo.gl/agbw1vnx9RKgDDNZ7"
         ]
@@ -1516,6 +2045,21 @@
         "d": "2026-01-25",
         "id": "colorado-t12-de-matkab-hotel-a-tuckup-canyon-camp",
         "k": 26.2,
+        "p": [
+          "sergi-tur",
+          "holt",
+          "chris",
+          "bryan",
+          "ramon",
+          "cesar-pasadas",
+          "laia-vidal",
+          "luis-mora",
+          "jules-galende",
+          "david-fabregat",
+          "vanessa-boldu",
+          "edu-munoz",
+          "oscar-perez"
+        ],
         "f": [
           "https://photos.app.goo.gl/UvBiNQXsexpKHdax6"
         ]
@@ -1524,6 +2068,21 @@
         "d": "2026-01-26",
         "id": "colorado-t13-de-tuckup-canyon-camp-a-whitmore-wash-camp",
         "k": 34.8,
+        "p": [
+          "sergi-tur",
+          "holt",
+          "chris",
+          "bryan",
+          "ramon",
+          "cesar-pasadas",
+          "laia-vidal",
+          "luis-mora",
+          "jules-galende",
+          "david-fabregat",
+          "vanessa-boldu",
+          "edu-munoz",
+          "oscar-perez"
+        ],
         "f": [
           "https://photos.app.goo.gl/C3E9MpYjXw7rdbkYA",
           "https://photos.app.goo.gl/YAyM6jUgJ8wkHdJa8"
@@ -1533,6 +2092,21 @@
         "d": "2026-01-27",
         "id": "colorado-t14-grand-canyon-packraft-de-whitmore-a-202-canyon-camp",
         "k": 22.3,
+        "p": [
+          "sergi-tur",
+          "holt",
+          "chris",
+          "bryan",
+          "ramon",
+          "cesar-pasadas",
+          "laia-vidal",
+          "luis-mora",
+          "jules-galende",
+          "david-fabregat",
+          "vanessa-boldu",
+          "edu-munoz",
+          "oscar-perez"
+        ],
         "f": [
           "https://photos.app.goo.gl/GCDKgKK3qqXi4UMd7"
         ]
@@ -1541,6 +2115,21 @@
         "d": "2026-02-01",
         "id": "colorado-t15-1-de-202-mile-a-223-mile-camp-grand-canyon",
         "k": 36.5,
+        "p": [
+          "sergi-tur",
+          "holt",
+          "chris",
+          "bryan",
+          "ramon",
+          "cesar-pasadas",
+          "laia-vidal",
+          "luis-mora",
+          "jules-galende",
+          "david-fabregat",
+          "vanessa-boldu",
+          "edu-munoz",
+          "oscar-perez"
+        ],
         "f": [
           "https://photos.app.goo.gl/5Q8LCYRjNzpVNpAU9"
         ]
@@ -1549,6 +2138,21 @@
         "d": "2026-02-02",
         "id": "colorado-t16-232-mile-camp-a-diamond-creek",
         "k": 2,
+        "p": [
+          "sergi-tur",
+          "holt",
+          "chris",
+          "bryan",
+          "ramon",
+          "cesar-pasadas",
+          "laia-vidal",
+          "luis-mora",
+          "jules-galende",
+          "david-fabregat",
+          "vanessa-boldu",
+          "edu-munoz",
+          "oscar-perez"
+        ],
         "f": [
           "https://photos.app.goo.gl/WERnAnfmKjHAbjQe6"
         ]
@@ -1768,6 +2372,9 @@
         "d": "2025-10-07",
         "id": "aoos-middle-aoos-de-palioseli-a-konitsa",
         "k": 16.6,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/FQ3RuiJuzzXgG9s97"
         ]
@@ -1776,6 +2383,12 @@
         "d": "2025-10-08",
         "id": "vjosa-t1-frontera-albana-hasta-campamento-antes-de-permet",
         "k": 38.52,
+        "p": [
+          "sergi-tur",
+          "edu-munoz",
+          "oscar-perez",
+          "jose-mijares"
+        ],
         "f": [
           "https://photos.app.goo.gl/zRF8r4y6yo3jt5aF9",
           "https://photos.app.goo.gl/FZrBQxWHpwgZpuhb6"
@@ -1785,6 +2398,12 @@
         "d": "2025-10-09",
         "id": "vjosa-t2-de-permet-al-campamento-despues-del-canon-de-kelcyre",
         "k": 26.25,
+        "p": [
+          "sergi-tur",
+          "edu-munoz",
+          "oscar-perez",
+          "jose-mijares"
+        ],
         "f": [
           "https://photos.app.goo.gl/9gzqgj7iiexjHaTu6",
           "https://photos.app.goo.gl/FZrBQxWHpwgZpuhb6"
@@ -1794,6 +2413,12 @@
         "d": "2025-10-10",
         "id": "vjosa-t3-del-campamento-despues-del-canon-de-kelcyre-al-campamento-en-kalivac",
         "k": 43,
+        "p": [
+          "sergi-tur",
+          "edu-munoz",
+          "oscar-perez",
+          "jose-mijares"
+        ],
         "f": [
           "https://photos.app.goo.gl/1aS2H6mv95Ssc3Bz8",
           "https://photos.app.goo.gl/FZrBQxWHpwgZpuhb6"
@@ -1803,6 +2428,12 @@
         "d": "2025-10-11",
         "id": "vjosa-t4-del-campamento-de-kalivac-al-campamento-de-mesarak",
         "k": 39.7,
+        "p": [
+          "sergi-tur",
+          "edu-munoz",
+          "oscar-perez",
+          "jose-mijares"
+        ],
         "f": [
           "https://photos.app.goo.gl/42tVRv9Ei4jzcznz9",
           "https://photos.app.goo.gl/FZrBQxWHpwgZpuhb6"
@@ -1812,6 +2443,12 @@
         "d": "2025-10-12",
         "id": "vjosa-t5-campamento-de-maserak-a-campamento-cerca-del-delta-en-dellinje",
         "k": 35,
+        "p": [
+          "sergi-tur",
+          "edu-munoz",
+          "oscar-perez",
+          "jose-mijares"
+        ],
         "f": [
           "https://photos.app.goo.gl/FZrBQxWHpwgZpuhb6"
         ]
@@ -1820,6 +2457,12 @@
         "d": "2025-10-13",
         "id": "vjosa-t6-delta-de-vjosa",
         "k": 17.7,
+        "p": [
+          "sergi-tur",
+          "edu-munoz",
+          "oscar-perez",
+          "jose-mijares"
+        ],
         "f": [
           "https://photos.app.goo.gl/Y9rBHeBZNy2GFzQv9"
         ]
@@ -1828,6 +2471,9 @@
         "d": "2025-10-19",
         "id": "neretva-t3-de-mostar-a-zitomislici-pasando-por-el-bunski-canal",
         "k": 20,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/P6qbEmk559jVxuq38",
           "https://photos.app.goo.gl/nBbysNHHAg2DwE2E8"
@@ -1837,6 +2483,9 @@
         "d": "2025-10-21",
         "id": "neretva-t2-canon-del-neretva-de-glavaticevo-a-polje-bijela-a-konjic",
         "k": 17,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/D4W7TdL3NsaqHbtF9",
           "https://photos.app.goo.gl/VJhCTTGePECodEZx7"
@@ -1846,6 +2495,9 @@
         "d": "2025-10-24",
         "id": "cetina-t2-tramo-inferior-despues-de-la-presa-hasta-omis",
         "k": 19.4,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/xkejfA8EV9kP7PUX9",
           "https://photos.app.goo.gl/FFAhj5qfKStWi8wP8"
@@ -2054,6 +2706,9 @@
         "d": "2025-07-25",
         "id": "saalach-integral-con-porteo-de-la-devil-s-gorge-de-euring-a-schneizlreuth",
         "k": 38,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/JauRJVdX8598Ydyv5"
         ]
@@ -2062,6 +2717,10 @@
         "d": "2025-07-28",
         "id": "sava-bohinjka-lago-bohinj-a-presa",
         "k": 18.7,
+        "p": [
+          "sergi-tur",
+          "borja-ramos"
+        ],
         "f": [
           "https://photos.app.goo.gl/RnvMcNU8Y41QhF1B6"
         ]
@@ -2070,6 +2729,10 @@
         "d": "2025-07-28",
         "id": "sava-bohinjka-presa-a-bohinjka-bela",
         "k": 4.4,
+        "p": [
+          "sergi-tur",
+          "borja-ramos"
+        ],
         "f": [
           "https://photos.app.goo.gl/RnvMcNU8Y41QhF1B6"
         ]
@@ -2078,6 +2741,11 @@
         "d": "2025-07-31",
         "id": "mreznica-lower-mrzenica",
         "k": 22,
+        "p": [
+          "sergi-tur",
+          "borja-ramos",
+          "grigori"
+        ],
         "f": [
           "https://photos.app.goo.gl/Hxd9PbidwMWYCVix8",
           "https://photos.app.goo.gl/rnp9CxJHL6zhJTzF9"
@@ -2087,6 +2755,11 @@
         "d": "2025-07-31",
         "id": "mreznica-tramo-superior-no-realizado-pero-documentado",
         "k": 3.1,
+        "p": [
+          "sergi-tur",
+          "borja-ramos",
+          "grigori"
+        ],
         "f": [
           "https://photos.app.goo.gl/rnp9CxJHL6zhJTzF9",
           "https://photos.app.goo.gl/Hxd9PbidwMWYCVix8"
@@ -2096,6 +2769,11 @@
         "d": "2025-08-02",
         "id": "una-t2-tramo-clasico-en-el-pn-des-de-la-cascada-strbacki-buk-a-lohovo",
         "k": 13,
+        "p": [
+          "sergi-tur",
+          "borja-ramos",
+          "grigori"
+        ],
         "f": [
           "https://photos.app.goo.gl/8aXcWiEDeSYRSoc6A",
           "https://photos.app.goo.gl/tBjVh2koZEpCwxUz5"
@@ -2105,6 +2783,11 @@
         "d": "2025-08-04",
         "id": "tara-del-camping-grab-a-scepan-polje",
         "k": 7.6,
+        "p": [
+          "sergi-tur",
+          "borja-ramos",
+          "grigori"
+        ],
         "f": [
           "https://photos.app.goo.gl/WP6xpzr7wcppQB1s7",
           "https://photos.app.goo.gl/n22UP8NMQDPum4m18"
@@ -2114,6 +2797,11 @@
         "d": "2025-08-05",
         "id": "tara-de-hotel-porto-tara-radovan-luka-a-camping-grab",
         "k": 24.5,
+        "p": [
+          "sergi-tur",
+          "borja-ramos",
+          "grigori"
+        ],
         "f": [
           "https://photos.google.com/u/1/share/AF1QipO3fNmwUAe42QLTwHaaJKd8tw4TkCIzrrkwH7n-TOmiydfDFN3Kw4SXRwTbOEdTGw?hl=es&key=LW5kQVFUMVJFUWxKeXhJd1NnUWFlVG0yZ1QxNjFR",
           "https://photos.app.goo.gl/n22UP8NMQDPum4m18"
@@ -2123,6 +2811,11 @@
         "d": "2025-08-06",
         "id": "tara-embarque-rafting-y-compra-de-tiquets-durmitor-np-a-radovan-luka-hotel-porto",
         "k": 26,
+        "p": [
+          "sergi-tur",
+          "borja-ramos",
+          "grigori"
+        ],
         "f": [
           "https://photos.app.goo.gl/xQhpxBRPgvz4NvYHA",
           "https://photos.app.goo.gl/n22UP8NMQDPum4m18"
@@ -2132,6 +2825,10 @@
         "d": "2025-08-17",
         "id": "lumi-i-shales-t1-de-nderlysaj-a-ura-e-re",
         "k": 22,
+        "p": [
+          "sergi-tur",
+          "borja-ramos"
+        ],
         "f": [
           "https://photos.google.com/u/1/share/AF1QipOcEjJm8MnpW3SMw1EDqMp39mv-xzTVI1Kq1K77MlCTuoEKOM_YKrYZuoR_mZYBMg?hl=es&key=UjRCQnJ5U3FYb1hCUi1zQ1dySWstc2pzZjBlbzVR",
           "https://photos.google.com/u/1/share/AF1QipODbKNc79dLJeI_tB4qNZbjTSEOjBQ_d-DEIswfpKxn0H__8RWxYvZj7qAeB2IJlQ?hl=es&key=QU5rR21sT3RvLTUyYmlIX3RMaVE5VnpmZXhyS19n"
@@ -2141,6 +2838,10 @@
         "d": "2025-08-21",
         "id": "langarica-langarica-canyon",
         "k": 10,
+        "p": [
+          "sergi-tur",
+          "borja-ramos"
+        ],
         "f": [
           "https://photos.app.goo.gl/KVwueSnQuuEhGG6SA"
         ]
@@ -2149,6 +2850,10 @@
         "d": "2025-08-22",
         "id": "voidomatis-vikos-gorge-hikerafting-en-seco-solo-navegable-a-partir-de-la-tercera",
         "k": 6.3,
+        "p": [
+          "sergi-tur",
+          "borja-ramos"
+        ],
         "f": [
           "https://photos.google.com/u/1/share/AF1QipP4TMFjZ9AZO7QN57x7kWV6gSywdjiYqv-orEZuDzsBsBB-_vGFTAvmi6vcsioo7g?hl=es&key=RUJPdmxPbS1kSVZlN2E1MDREQ1ZzNFpOT1RNd0N3",
           "https://photos.app.goo.gl/qnwJfF8r9L6koKh7A"
@@ -2246,6 +2951,15 @@
         "d": "2025-07-12",
         "id": "kitkajoki-t4-kaila-harjakoski-rapids-to-base-camp-oulanka-beach",
         "k": 13,
+        "p": [
+          "sergi-tur",
+          "carlos-izquierdo",
+          "nicolas",
+          "romeu",
+          "xavi",
+          "borja-ramos",
+          "nuria"
+        ],
         "f": [
           "https://photos.app.goo.gl/Vbc17kswUHWFFpw57",
           "https://photos.app.goo.gl/WZZR3jYsfqjGWtAU6"
@@ -2255,6 +2969,11 @@
         "d": "2025-07-13",
         "id": "savinajoki-koutajoki-t1-karkunhierros-entrada-norte-oulankajoki",
         "k": 16,
+        "p": [
+          "sergi-tur",
+          "nicolas",
+          "borja-ramos"
+        ],
         "f": [
           "https://photos.app.goo.gl/ry2RmdHX6GH6nhsJA",
           "https://photos.app.goo.gl/weRGex28nkAWPi2e8"
@@ -2264,6 +2983,12 @@
         "d": "2025-07-16",
         "id": "oulankajoki-t3-lower-part-centro-visitantes-rusia",
         "k": 24,
+        "p": [
+          "sergi-tur",
+          "carlos-izquierdo",
+          "borja-ramos",
+          "nicolas"
+        ],
         "f": [
           "https://photos.app.goo.gl/j8sY88ujdAfZVTEL8",
           "https://photos.app.goo.gl/M7gVsc4vJvKHLoKKA"
@@ -2273,6 +2998,12 @@
         "d": "2025-07-17",
         "id": "kitkajoki-t5-juuma-myllykoski-rapids-refugio-pahkana",
         "k": 12,
+        "p": [
+          "sergi-tur",
+          "bego",
+          "romeu",
+          "xavi"
+        ],
         "f": [
           "https://photos.app.goo.gl/39HUuAT28uSMALkV9",
           "https://photos.app.goo.gl/Pi9TyoAzh8DvJKio6"
@@ -2282,6 +3013,12 @@
         "d": "2025-07-19",
         "id": "oulankajoki-t2-upper-part-oulanka-centro-visitantes",
         "k": 23,
+        "p": [
+          "sergi-tur",
+          "carlos-izquierdo",
+          "borja-ramos",
+          "nicolas"
+        ],
         "f": [
           "https://photos.app.goo.gl/gUU7DFFXjYHX5Fcr9",
           "https://photos.app.goo.gl/weRGex28nkAWPi2e8"
@@ -2407,6 +3144,10 @@
         "d": "2025-06-24",
         "id": "koritnica-t1-fort-kluze-to-soca",
         "k": 5.25,
+        "p": [
+          "sergi-tur",
+          "laia-vidal"
+        ],
         "f": [
           "https://photos.app.goo.gl/MLLxzQaoyEDwM9Xx9",
           "https://photos.app.goo.gl/dyG9bFropKwLTaMU6"
@@ -2416,6 +3157,10 @@
         "d": "2025-06-26",
         "id": "sava-camp-eslalom-de-lbjiana-tacen-whitewater-course",
         "k": 1,
+        "p": [
+          "sergi-tur",
+          "vanessa-boldu"
+        ],
         "f": [
           "https://photos.app.goo.gl/Ly89w7teR14jf7Xw6"
         ]
@@ -2424,6 +3169,10 @@
         "d": "2025-06-28",
         "id": "koritnica-t1-fort-kluze-to-soca",
         "k": 5.25,
+        "p": [
+          "sergi-tur",
+          "vanessa-boldu"
+        ],
         "f": [
           "https://photos.app.goo.gl/KbbAkH17YqL2hYdJ9",
           "https://photos.app.goo.gl/dyG9bFropKwLTaMU6"
@@ -2433,6 +3182,14 @@
         "d": "2025-06-29",
         "id": "soca-t1-camping-liza-koritnica-sprenica-1",
         "k": 24,
+        "p": [
+          "sergi-tur",
+          "carlos-izquierdo",
+          "nuria",
+          "el-holandes-errante",
+          "curro",
+          "miguel-angel-hernandez"
+        ],
         "f": [
           "https://photos.app.goo.gl/rWsLLdMn2yYNGPLQ6",
           "https://photos.app.goo.gl/DdUhbpnaNwKqZa9S6",
@@ -2443,6 +3200,11 @@
         "d": "2025-07-02",
         "id": "koritnica-t1-fort-kluze-to-soca",
         "k": 5.25,
+        "p": [
+          "sergi-tur",
+          "angel-benedito",
+          "david-fabregat"
+        ],
         "f": [
           "https://photos.app.goo.gl/KbbAkH17YqL2hYdJ9",
           "https://photos.app.goo.gl/dyG9bFropKwLTaMU6"
@@ -2452,6 +3214,12 @@
         "d": "2025-07-05",
         "id": "soca-t3-slalom-section-tronovo1-tronov2",
         "k": 1,
+        "p": [
+          "sergi-tur",
+          "angel-benedito",
+          "david-fabregat",
+          "vanessa-boldu"
+        ],
         "f": [
           "https://photos.app.goo.gl/oNHh81zvmya8dyK98",
           "https://photos.app.goo.gl/i9VirxBazeEBKpHF9"
@@ -2461,6 +3229,10 @@
         "d": "2025-07-06",
         "id": "inn-immsterslucht",
         "k": 13.5,
+        "p": [
+          "sergi-tur",
+          "andoni"
+        ],
         "f": [
           "https://photos.app.goo.gl/cPTbGLCoE3XXf1Es6"
         ]
@@ -2469,6 +3241,10 @@
         "d": "2025-07-06",
         "id": "sanna-unterhalb-zusammenfluss-landeck",
         "k": 6.6,
+        "p": [
+          "sergi-tur",
+          "andoni"
+        ],
         "f": [
           "https://photos.app.goo.gl/cPTbGLCoE3XXf1Es6"
         ]
@@ -2477,6 +3253,10 @@
         "d": "2025-07-07",
         "id": "loisach-griesenschlucht",
         "k": 4.8,
+        "p": [
+          "sergi-tur",
+          "andoni"
+        ],
         "f": [
           "https://photos.app.goo.gl/cPTbGLCoE3XXf1Es6"
         ]
@@ -2616,6 +3396,9 @@
         "d": "2025-05-28",
         "id": "gardon-gorges-del-gardon",
         "k": 22,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/wW3PkLcsTAth1fmD8",
           "https://photos.app.goo.gl/5JkPgunZGguevV2k8"
@@ -2625,6 +3408,10 @@
         "d": "2025-05-29",
         "id": "drac-saint-jean-saint-nicolas-camping-rivieres-du-drac",
         "k": 14.4,
+        "p": [
+          "sergi-tur",
+          "kim-saemen"
+        ],
         "f": [
           "https://photos.app.goo.gl/SKeEkynqvWyZDACd8"
         ]
@@ -2633,6 +3420,13 @@
         "d": "2025-06-05",
         "id": "egua-ferrate-a-salto-del-cilindro",
         "k": 0.1,
+        "p": [
+          "sergi-tur",
+          "fredy",
+          "chris-cuozzo",
+          "javi-de-alicante",
+          "alvaro"
+        ],
         "f": [
           "https://photos.app.goo.gl/Rxj4pesWr9oDThv69"
         ]
@@ -2641,6 +3435,13 @@
         "d": "2025-06-07",
         "id": "sorba-y-ronda-tramo-corto-alrededor-del-pueblo-de-rassa",
         "k": 0.6,
+        "p": [
+          "sergi-tur",
+          "fredy",
+          "chris-cuozzo",
+          "javi-de-alicante",
+          "alvaro"
+        ],
         "f": [
           "https://photos.app.goo.gl/LhiQi87i1PZ9y72fA"
         ]
@@ -2649,6 +3450,13 @@
         "d": "2025-06-21",
         "id": "ubaye-tramo-clasico-de-le-martinet-le-lauzet",
         "k": 8,
+        "p": [
+          "sergi-tur",
+          "fredy",
+          "chris-cuozzo",
+          "javi-de-alicante",
+          "alvaro"
+        ],
         "f": [
           "https://photos.app.goo.gl/Fg8Y7uYcpLdxiGgD6"
         ]
@@ -2689,6 +3497,9 @@
     "description": "Packrafting Gredos Tour 2025: tres días de aguas bravas en el Jerte, el Alberche y el Tormes con Govin Kayak Gredos (guía: Fredy).",
     "image": "https://lh3.googleusercontent.com/pw/AP1GczOSezaWosZHcvIPUUtW4ue6N58lMx1Nn0sKwu-qBX-M3OqSiUdmRVrRSVqEvHdh1INyJXEvbNgc6OfE-OjXRvYhdlG2klf0CyPIdIaiGZFHiZsv_JOCIK6fViZAt2x9tdomwYuG8i6402IVe6AaMuq6Mg=w1600-h1600-no-gm",
     "posts": 4,
+    "with": [
+      "govin-kayak-gredos"
+    ],
     "sections": [
       {
         "id": "jerte-alto-jerte",
@@ -2736,6 +3547,15 @@
         "d": "2025-04-24",
         "id": "jerte-alto-jerte",
         "k": 4.7,
+        "p": [
+          "sergi-tur",
+          "fredy",
+          "laia-vidal",
+          "angel-benedito",
+          "ivan-casanovas",
+          "abel",
+          "chris-cuozzo"
+        ],
         "f": [
           "https://photos.app.goo.gl/3P3KzbUStQZSRJM69"
         ]
@@ -2744,6 +3564,16 @@
         "d": "2025-04-24",
         "id": "jerte-bajo-jerte",
         "k": 4.7,
+        "p": [
+          "sergi-tur",
+          "fredy",
+          "jorge-de-gecko",
+          "laia-vidal",
+          "angel-benedito",
+          "ivan-casanovas",
+          "abel",
+          "chris-cuozzo"
+        ],
         "f": [
           "https://photos.app.goo.gl/3P3KzbUStQZSRJM69"
         ]
@@ -2752,6 +3582,17 @@
         "d": "2025-04-25",
         "id": "alberche-t3-puentearco-a-puentenueva-burgohondo-iii-3",
         "k": 4.15,
+        "p": [
+          "sergi-tur",
+          "fredy",
+          "ivan-casanovas",
+          "angel-benedito",
+          "laia-vidal",
+          "abel",
+          "david-meneses",
+          "josemi-fortea",
+          "chris-cuozzo"
+        ],
         "f": [
           "https://photos.app.goo.gl/HB7Qa8SvAjZavtL69"
         ]
@@ -2760,6 +3601,15 @@
         "d": "2025-04-26",
         "id": "tormes-alto-tormes",
         "k": 14.2,
+        "p": [
+          "sergi-tur",
+          "fredy",
+          "chris-cuozzo",
+          "laia-vidal",
+          "angel-benedito",
+          "ivan-casanovas",
+          "abel"
+        ],
         "f": [
           "https://photos.app.goo.gl/uYPsmemvtJbcKv227"
         ]
@@ -2925,6 +3775,15 @@
         "d": "2025-02-23",
         "id": "deza-tres-tramos-superiores-t1-t2-y-t3-train-section-upper-section-y-el-clasico-",
         "k": 17.3,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "ivan-casanovas",
+          "jules-galende",
+          "miguel-angel-hernandez",
+          "chris-cuozzo",
+          "javi-de-alicante"
+        ],
         "f": [
           "https://photos.app.goo.gl/iwoWiVLni8rW88bJA",
           "https://photos.app.goo.gl/f5UDvwVbqysRw6uq7"
@@ -2934,6 +3793,15 @@
         "d": "2025-02-23",
         "id": "deza-t1-train-section",
         "k": 9.8,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "ivan-casanovas",
+          "jules-galende",
+          "miguel-angel-hernandez",
+          "chris-cuozzo",
+          "javi-de-alicante"
+        ],
         "f": [
           "https://photos.app.goo.gl/iwoWiVLni8rW88bJA",
           "https://photos.app.goo.gl/f5UDvwVbqysRw6uq7"
@@ -2943,6 +3811,15 @@
         "d": "2025-02-23",
         "id": "deza-t2-alto-deza",
         "k": 5,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "ivan-casanovas",
+          "jules-galende",
+          "miguel-angel-hernandez",
+          "chris-cuozzo",
+          "javi-de-alicante"
+        ],
         "f": [
           "https://photos.app.goo.gl/iwoWiVLni8rW88bJA",
           "https://photos.app.goo.gl/f5UDvwVbqysRw6uq7"
@@ -2952,6 +3829,15 @@
         "d": "2025-02-23",
         "id": "deza-t3-clasico-clase-iii",
         "k": 2,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "ivan-casanovas",
+          "jules-galende",
+          "miguel-angel-hernandez",
+          "chris-cuozzo",
+          "javi-de-alicante"
+        ],
         "f": [
           "https://photos.app.goo.gl/iwoWiVLni8rW88bJA",
           "https://photos.app.goo.gl/f5UDvwVbqysRw6uq7"
@@ -2961,6 +3847,16 @@
         "d": "2025-02-24",
         "id": "lor-tramo-bajo-iv-continuado-confluencia-rio-sil",
         "k": 10.4,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "ivan-casanovas",
+          "david-fabregat",
+          "jules-galende",
+          "miguel-angel-hernandez",
+          "chris-cuozzo",
+          "javi-de-alicante"
+        ],
         "f": [
           "https://photos.app.goo.gl/iKF9EWfXQQT4FVyg7",
           "https://photos.app.goo.gl/xCHRciNKiG1i1nMY8"
@@ -2970,6 +3866,16 @@
         "d": "2025-02-25",
         "id": "lor-tramo-alto",
         "k": 15.6,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "ivan-casanovas",
+          "david-fabregat",
+          "jules-galende",
+          "miguel-angel-hernandez",
+          "chris-cuozzo",
+          "javi-de-alicante"
+        ],
         "f": [
           "https://photos.app.goo.gl/iKF9EWfXQQT4FVyg7",
           "https://photos.app.goo.gl/xCHRciNKiG1i1nMY8"
@@ -2979,6 +3885,16 @@
         "d": "2025-02-26",
         "id": "arnego-tramo-clasico",
         "k": 9.5,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "ivan-casanovas",
+          "david-fabregat",
+          "jules-galende",
+          "miguel-angel-hernandez",
+          "chris-cuozzo",
+          "javi-de-alicante"
+        ],
         "f": [
           "https://photos.app.goo.gl/RBab9GgEqKNxxvzK6"
         ]
@@ -2987,6 +3903,16 @@
         "d": "2025-02-26",
         "id": "arnego-bajo-arnego",
         "k": 6.1,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "ivan-casanovas",
+          "david-fabregat",
+          "jules-galende",
+          "miguel-angel-hernandez",
+          "chris-cuozzo",
+          "javi-de-alicante"
+        ],
         "f": [
           "https://photos.app.goo.gl/RBab9GgEqKNxxvzK6"
         ]
@@ -2995,6 +3921,16 @@
         "d": "2025-02-26",
         "id": "arnego-2-ultimos-tramos-clasico-y-bajo-arnego",
         "k": 13.5,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "ivan-casanovas",
+          "david-fabregat",
+          "jules-galende",
+          "miguel-angel-hernandez",
+          "chris-cuozzo",
+          "javi-de-alicante"
+        ],
         "f": [
           "https://photos.app.goo.gl/RBab9GgEqKNxxvzK6"
         ]
@@ -3003,6 +3939,16 @@
         "d": "2025-02-27",
         "id": "deza-t5-bajo-deza",
         "k": 8,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "ivan-casanovas",
+          "david-fabregat",
+          "jules-galende",
+          "miguel-angel-hernandez",
+          "chris-cuozzo",
+          "javi-de-alicante"
+        ],
         "f": [
           "https://photos.app.goo.gl/mshWi81SvTyZAdcj9",
           "https://photos.app.goo.gl/f5UDvwVbqysRw6uq7"
@@ -3012,6 +3958,15 @@
         "d": "2025-02-28",
         "id": "deza-t4-canon-del-deza-clasico-clase-iv",
         "k": 3.5,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "ivan-casanovas",
+          "jules-galende",
+          "miguel-angel-hernandez",
+          "chris-cuozzo",
+          "javi-de-alicante"
+        ],
         "f": [
           "https://photos.app.goo.gl/UZSqNZnZLMTot5ns6"
         ]
@@ -3020,6 +3975,16 @@
         "d": "2025-02-28",
         "id": "ulla-mitico",
         "k": 8,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "ivan-casanovas",
+          "david-fabregat",
+          "jules-galende",
+          "miguel-angel-hernandez",
+          "chris-cuozzo",
+          "javi-de-alicante"
+        ],
         "f": [
           "https://photos.app.goo.gl/UZSqNZnZLMTot5ns6",
           "https://photos.app.goo.gl/dQgjrX168Yjgg1q3A"
@@ -3086,6 +4051,9 @@
         "d": "2025-01-06",
         "id": "siwa-siwa-oasis",
         "k": 1,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/vNMHTgktfeczcHYt6"
         ]
@@ -3094,6 +4062,9 @@
         "d": "2025-01-23",
         "id": "nilo-vuelta-a-la-isla-del-templo-de-philae",
         "k": 3.5,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/iBE1mjbWnqqCoKcV9"
         ]
@@ -3102,6 +4073,9 @@
         "d": "2025-01-24",
         "id": "nilo-islas-de-aswan",
         "k": 9,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/Yf1GonkHnWoyfA3k6"
         ]
@@ -3252,6 +4226,9 @@
         "d": "2024-06-05",
         "id": "thyamis-kalamas-thyamis-kalamas-river-kayak-y-bicicleta-vrosina-epirus-greece",
         "k": 25,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/rMwmQHqj58i8GW5p6"
         ]
@@ -3260,6 +4237,9 @@
         "d": "2024-06-06",
         "id": "acheront-aqueronte-springs",
         "k": 0,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/snjQccWc62fuKygN8"
         ]
@@ -3268,6 +4248,9 @@
         "d": "2024-06-07",
         "id": "arachthos-arachtos-gorge",
         "k": 0,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/CY9crMMRBeLahvzf7"
         ]
@@ -3276,6 +4259,9 @@
         "d": "2024-06-08",
         "id": "kalarritikos-arachthos-kalarritikos-gorgas-puente",
         "k": 22,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/yZW4ztHZEWRUtgGN8"
         ]
@@ -3284,6 +4270,9 @@
         "d": "2024-06-12",
         "id": "vjosa-blue-eye-section-kelcire",
         "k": 16.5,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/wvo4bouijoTQejcu6"
         ]
@@ -3292,6 +4281,9 @@
         "d": "2024-06-25",
         "id": "osum-osum-canyon",
         "k": 9,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/s2FNUUYjCp1x34hB7"
         ]
@@ -3300,6 +4292,9 @@
         "d": "2024-07-01",
         "id": "cemit-canyon-cijevna",
         "k": 4,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/1broVxLtkUoGj85z8"
         ]
@@ -3308,6 +4303,13 @@
         "d": "2024-07-03",
         "id": "tara-t1-desde-el-fin-de-la-senda-del-camping-hasta-la-caseta-de-venta-de-tickets",
         "k": 20,
+        "p": [
+          "sergi-tur",
+          "carlos-izquierdo",
+          "curro",
+          "nicolas",
+          "miguel-angel-hernandez"
+        ],
         "f": [
           "https://photos.app.goo.gl/J4oEAvnpSZPcjNgv6",
           "https://photos.app.goo.gl/n22UP8NMQDPum4m18"
@@ -3317,6 +4319,13 @@
         "d": "2024-07-04",
         "id": "tara-t2-desde-la-caseta-de-venta-de-tickets-del-parque-nacional-hasta-el-fin-de-",
         "k": 36,
+        "p": [
+          "sergi-tur",
+          "carlos-izquierdo",
+          "curro",
+          "nicolas",
+          "miguel-angel-hernandez"
+        ],
         "f": [
           "https://photos.app.goo.gl/J4oEAvnpSZPcjNgv6",
           "https://photos.app.goo.gl/n22UP8NMQDPum4m18"
@@ -3326,6 +4335,13 @@
         "d": "2024-07-05",
         "id": "tara-t3-desde-el-punto-de-final-del-parque-nacional-hasta-el-puente-de-la-fronte",
         "k": 30,
+        "p": [
+          "sergi-tur",
+          "carlos-izquierdo",
+          "curro",
+          "nicolas",
+          "miguel-angel-hernandez"
+        ],
         "f": [
           "https://photos.app.goo.gl/J4oEAvnpSZPcjNgv6",
           "https://photos.app.goo.gl/n22UP8NMQDPum4m18"
@@ -3397,6 +4413,13 @@
         "d": "2024-06-03",
         "id": "sesia-de-piode-a-boss-kayak",
         "k": 14,
+        "p": [
+          "sergi-tur",
+          "fredy",
+          "chris-cuozzo",
+          "javi-de-alicante",
+          "alvaro"
+        ],
         "f": [
           "https://photos.app.goo.gl/FjynonBmZtBGB58G8"
         ]
@@ -3405,6 +4428,13 @@
         "d": "2024-06-04",
         "id": "sermenza-tramo-boccioleto-entrada-del-canyon",
         "k": 2.2,
+        "p": [
+          "sergi-tur",
+          "fredy",
+          "chris-cuozzo",
+          "javi-de-alicante",
+          "alvaro"
+        ],
         "f": [
           "https://photos.app.goo.gl/LhiQi87i1PZ9y72fA"
         ]
@@ -3413,6 +4443,13 @@
         "d": "2024-06-04",
         "id": "sermenza-canon-del-sermenza-a-rapido-de-balmuccia",
         "k": 2.28,
+        "p": [
+          "sergi-tur",
+          "fredy",
+          "chris-cuozzo",
+          "javi-de-alicante",
+          "alvaro"
+        ],
         "f": [
           "https://photos.app.goo.gl/LhiQi87i1PZ9y72fA"
         ]
@@ -3520,6 +4557,15 @@
         "d": "2024-05-09",
         "id": "drac-blanc-tramo-clasico",
         "k": 5,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "jules-galende",
+          "edu-porras",
+          "alex-carmona",
+          "sam",
+          "javi"
+        ],
         "f": [
           "https://photos.app.goo.gl/RqcQQmDycdLZGgZf6"
         ]
@@ -3528,6 +4574,15 @@
         "d": "2024-05-10",
         "id": "durance-clasico-confluencia-gil-a-embrun",
         "k": 24,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "jules-galende",
+          "edu-porras",
+          "alex-carmona",
+          "sam",
+          "javi"
+        ],
         "f": [
           "https://photos.app.goo.gl/qscj81D6QhefgZcR8",
           "https://photos.app.goo.gl/H3a5h4XAjVgtuj3g7"
@@ -3537,6 +4592,15 @@
         "d": "2024-05-11",
         "id": "souloise-de-les-gorges-de-l-infernet-al-pantano-de-sautet",
         "k": 10,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "jules-galende",
+          "edu-porras",
+          "alex-carmona",
+          "sam",
+          "javi"
+        ],
         "f": [
           "https://photos.app.goo.gl/5psECnVg6NSfwsiG9"
         ]
@@ -3545,6 +4609,16 @@
         "d": "2024-05-12",
         "id": "drac-clasico-mekong-camping-rives-du-drac-a-pont-guinguette",
         "k": 40,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "jules-galende",
+          "edu-porras",
+          "alex-carmona",
+          "sam",
+          "javi",
+          "renzo"
+        ],
         "f": [
           "https://photos.app.goo.gl/rwGvCwQRVsK8c1Wp8"
         ]
@@ -3553,6 +4627,15 @@
         "d": "2024-05-12",
         "id": "severaisse-clasico-le-bourg-a-puente-antes-presa",
         "k": 7,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "jules-galende",
+          "edu-porras",
+          "alex-carmona",
+          "sam",
+          "javi"
+        ],
         "f": [
           "https://photos.google.com/u/1/share/AF1QipNsIC0YlX1eghdYXwtmh3TdzytQVfugY9-TbjX7_q6ulmrdNm7ZW6D7tU0Tr6nJUg?key=UmlzWTBzQVRJd0hHbXExRGRELWxNVFF0eVVHSXVn&hl=es",
           "https://photos.app.goo.gl/BTdJpurCuNrZywjz8"
@@ -3562,6 +4645,15 @@
         "d": "2024-05-14",
         "id": "verdon-eslalom-vinon-sur-verdon",
         "k": 1,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "jules-galende",
+          "edu-porras",
+          "alex-carmona",
+          "sam",
+          "javi"
+        ],
         "f": [
           "https://photos.app.goo.gl/mzBie5zHrJAW57228"
         ]
@@ -3675,6 +4767,15 @@
         "d": "2024-03-28",
         "id": "ahansal-gite-catedral-tilloguite",
         "k": 10,
+        "p": [
+          "sergi-tur",
+          "carlos-izquierdo",
+          "nicolas",
+          "borja-ramos",
+          "luis-mora",
+          "jules-galende",
+          "miquel"
+        ],
         "f": [
           "https://photos.app.goo.gl/erLx8QsNXcfavHqM6"
         ]
@@ -3683,6 +4784,15 @@
         "d": "2024-03-28",
         "id": "melloul-puente-de-hierro-catedral",
         "k": 7,
+        "p": [
+          "sergi-tur",
+          "carlos-izquierdo",
+          "nicolas",
+          "borja-ramos",
+          "luis-mora",
+          "jules-galende",
+          "miquel"
+        ],
         "f": [
           "https://photos.app.goo.gl/MoyzXrcVnB1gGxDD7"
         ]
@@ -3691,6 +4801,15 @@
         "d": "2024-03-31",
         "id": "ahansal-gite-catedral-tilloguite-rapidos-ahansal-rio-dunachale",
         "k": 25,
+        "p": [
+          "sergi-tur",
+          "carlos-izquierdo",
+          "nicolas",
+          "borja-ramos",
+          "luis-mora",
+          "jules-galende",
+          "miquel"
+        ],
         "f": [
           "https://photos.app.goo.gl/WCQ7QDtz9mHmQbue7"
         ]
@@ -3699,6 +4818,15 @@
         "d": "2024-04-01",
         "id": "ahansal-tramo-1-zahouit-ahansal-gite-catedrale",
         "k": 13,
+        "p": [
+          "sergi-tur",
+          "carlos-izquierdo",
+          "nicolas",
+          "borja-ramos",
+          "luis-mora",
+          "jules-galende",
+          "miquel"
+        ],
         "f": [
           "https://photos.app.goo.gl/j2517STjxyioCpgZ7",
           "https://photos.app.goo.gl/3Tjsme9fWYrMJBsF7"
@@ -3708,6 +4836,15 @@
         "d": "2024-04-02",
         "id": "melloul-puente-hierro-ahansal-dunachale-tilouguite",
         "k": 15,
+        "p": [
+          "sergi-tur",
+          "carlos-izquierdo",
+          "nicolas",
+          "borja-ramos",
+          "luis-mora",
+          "jules-galende",
+          "miquel"
+        ],
         "f": [
           "https://photos.app.goo.gl/z1XQvrTBS9eSfGrt9"
         ]
@@ -3716,6 +4853,15 @@
         "d": "2024-04-03",
         "id": "ahansal-tiloguite-gorgas",
         "k": 32,
+        "p": [
+          "sergi-tur",
+          "carlos-izquierdo",
+          "nicolas",
+          "borja-ramos",
+          "luis-mora",
+          "jules-galende",
+          "miquel"
+        ],
         "f": [
           "https://photos.app.goo.gl/frz4xRyR6vBWbxBE6"
         ]
@@ -3724,6 +4870,15 @@
         "d": "2024-04-07",
         "id": "oum-er-ribia-tramo-1-desde-despues-sources-a-puente",
         "k": 4,
+        "p": [
+          "sergi-tur",
+          "carlos-izquierdo",
+          "nicolas",
+          "borja-ramos",
+          "luis-mora",
+          "jules-galende",
+          "miquel"
+        ],
         "f": [
           "https://photos.app.goo.gl/4p8hHNciMMUy9Qrv7"
         ]
@@ -3927,12 +5082,18 @@
       {
         "d": "2023-07-07",
         "id": "mar-suecia-arixipielago-bohuslan-costa-oeste",
-        "k": 28
+        "k": 28,
+        "p": [
+          "sergi-tur"
+        ]
       },
       {
         "d": "2023-07-11",
         "id": "gudbrandsdalslagen-hunderfossen-section-lillehammer",
         "k": 7,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/1wh1YV6iPUaAW1Qx8"
         ]
@@ -3941,6 +5102,9 @@
         "d": "2023-07-18",
         "id": "mar-kayak-fiordo-naeyrodfjord-en-noruega",
         "k": 5,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/AWzrdNqgkg4XxxnE9"
         ]
@@ -3949,6 +5113,9 @@
         "d": "2023-07-30",
         "id": "abiskojakka-abisko-canyon",
         "k": 5,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/gvpjnE9qcMTcaGGTA"
         ]
@@ -3957,6 +5124,9 @@
         "d": "2023-08-13",
         "id": "juutuanjoki-ultimo-tramo-janikoski-rapids-ivaloki-lake-inari",
         "k": 10,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/hBbxJ3dmHctk7son9",
           "https://photos.app.goo.gl/xpxhL29a9gCzxwk59"
@@ -3965,12 +5135,18 @@
       {
         "d": "2023-08-18",
         "id": "kitkajoki-t4-kaila-harjakoski-rapids-to-base-camp-oulanka-beach",
-        "k": 15
+        "k": 15,
+        "p": [
+          "sergi-tur"
+        ]
       },
       {
         "d": "2023-08-18",
         "id": "kitkajoki-t5-juuma-myllykoski-rapids-refugio-pahkana",
         "k": 12,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/Pi9TyoAzh8DvJKio6"
         ]
@@ -3978,12 +5154,18 @@
       {
         "d": "2023-08-18",
         "id": "kuusinkijoki-t6-kuusinkijoki",
-        "k": 16
+        "k": 16,
+        "p": [
+          "sergi-tur"
+        ]
       },
       {
         "d": "2023-08-18",
         "id": "oulankajoki-t2-upper-part-oulanka-centro-visitantes",
         "k": 23,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/gUU7DFFXjYHX5Fcr9",
           "https://photos.app.goo.gl/G9TUnSYkJmBRnRox6"
@@ -3993,6 +5175,9 @@
         "d": "2023-08-18",
         "id": "oulankajoki-t3-lower-part-centro-visitantes-rusia",
         "k": 26,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/M7gVsc4vJvKHLoKKA",
           "https://photos.app.goo.gl/weRGex28nkAWPi2e8"
@@ -4002,6 +5187,9 @@
         "d": "2023-08-18",
         "id": "savinajoki-koutajoki-t1-karkunhierros-entrada-norte-oulankajoki",
         "k": 18,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/ry2RmdHX6GH6nhsJA",
           "https://photos.app.goo.gl/weRGex28nkAWPi2e8"
@@ -4011,6 +5199,9 @@
         "d": "2023-08-21",
         "id": "voxnan-del-rapido-6-al-60-vinstrommen",
         "k": 60,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/XCAeAKG4D3QdmVia8",
           "https://photos.app.goo.gl/ouV743DCJnGtBtBu5"
@@ -4158,6 +5349,13 @@
         "d": "2023-06-06",
         "id": "soca-t0-upper-soca-gorge",
         "k": 9,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "jules-galende",
+          "javi",
+          "luis-pachamana"
+        ],
         "f": [
           "https://photos.app.goo.gl/6MmGeQSeMPW5A3rPA",
           "https://photos.app.goo.gl/KscAkEMcyhvTt6AD6"
@@ -4167,6 +5365,13 @@
         "d": "2023-06-07",
         "id": "koritnica-t1-fort-kluze-to-soca",
         "k": 5.25,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "jules-galende",
+          "javi",
+          "luis-pachamana"
+        ],
         "f": [
           "https://photos.app.goo.gl/whyPzUuYTABziHvn7",
           "https://photos.app.goo.gl/dyG9bFropKwLTaMU6"
@@ -4176,6 +5381,13 @@
         "d": "2023-06-07",
         "id": "soca-t1-koritnica-t2-soca-to-slap-boka",
         "k": 9,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "jules-galende",
+          "javi",
+          "luis-pachamana"
+        ],
         "f": [
           "https://photos.app.goo.gl/DdUhbpnaNwKqZa9S6"
         ]
@@ -4184,6 +5396,13 @@
         "d": "2023-06-08",
         "id": "koritnica-t1-fort-kluze-to-soca",
         "k": 5.25,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "jules-galende",
+          "javi",
+          "luis-pachamana"
+        ],
         "f": [
           "https://photos.app.goo.gl/whyPzUuYTABziHvn7",
           "https://photos.app.goo.gl/dyG9bFropKwLTaMU6"
@@ -4193,6 +5412,13 @@
         "d": "2023-06-08",
         "id": "soca-t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom",
         "k": 9,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "jules-galende",
+          "javi",
+          "luis-pachamana"
+        ],
         "f": [
           "https://photos.app.goo.gl/oJFVDYW4WCfNQ3Hr8"
         ]
@@ -4201,6 +5427,13 @@
         "d": "2023-06-09",
         "id": "soca-t0-upper-soca-gorge",
         "k": 9,
+        "p": [
+          "sergi-tur",
+          "luis-mora",
+          "jules-galende",
+          "javi",
+          "luis-pachamana"
+        ],
         "f": [
           "https://photos.app.goo.gl/6MmGeQSeMPW5A3rPA",
           "https://photos.app.goo.gl/KscAkEMcyhvTt6AD6"
@@ -4210,6 +5443,11 @@
         "d": "2023-06-21",
         "id": "sava-kranjska-gora-dovje",
         "k": 22,
+        "p": [
+          "sergi-tur",
+          "curro",
+          "miguel-angel-hernandez"
+        ],
         "f": [
           "https://photos.app.goo.gl/aUibvKqmzKwMwQ5T8",
           "https://photos.app.goo.gl/SbY74EfoQCcrHFwF8"
@@ -4219,6 +5457,14 @@
         "d": "2023-06-24",
         "id": "soca-t1-camping-liza-koritnica-sprenica-1",
         "k": 12,
+        "p": [
+          "sergi-tur",
+          "carlos-izquierdo",
+          "nuria",
+          "el-holandes-errante",
+          "curro",
+          "miguel-angel-hernandez"
+        ],
         "f": [
           "https://photos.app.goo.gl/rWsLLdMn2yYNGPLQ6",
           "https://photos.app.goo.gl/DdUhbpnaNwKqZa9S6"
@@ -4228,6 +5474,14 @@
         "d": "2023-06-25",
         "id": "soca-t0-upper-soca-bunkerji-koritnica",
         "k": 7,
+        "p": [
+          "sergi-tur",
+          "carlos-izquierdo",
+          "nuria",
+          "el-holandes-errante",
+          "curro",
+          "miguel-angel-hernandez"
+        ],
         "f": [
           "https://photos.app.goo.gl/xvQLHJR87TZqFrpu6",
           "https://photos.app.goo.gl/6MmGeQSeMPW5A3rPA"
@@ -4239,6 +5493,14 @@
         "d": "2023-06-25",
         "id": "koritnica-t1-fort-kluze-to-soca",
         "k": 5.25,
+        "p": [
+          "sergi-tur",
+          "carlos-izquierdo",
+          "nuria",
+          "el-holandes-errante",
+          "curro",
+          "miguel-angel-hernandez"
+        ],
         "f": [
           "https://photos.app.goo.gl/y5kJhnMP5Bx4UDFf6",
           "https://photos.app.goo.gl/whyPzUuYTABziHvn7"
@@ -4248,6 +5510,14 @@
         "d": "2023-06-26",
         "id": "soca-t0-upper-soca-bunkerji-koritnica",
         "k": 7,
+        "p": [
+          "sergi-tur",
+          "carlos-izquierdo",
+          "nuria",
+          "el-holandes-errante",
+          "curro",
+          "miguel-angel-hernandez"
+        ],
         "f": [
           "https://photos.app.goo.gl/xvQLHJR87TZqFrpu6",
           "https://photos.app.goo.gl/6MmGeQSeMPW5A3rPA"
@@ -4259,6 +5529,14 @@
         "d": "2023-06-27",
         "id": "soca-t2-sprenica-1-tronovo-1",
         "k": 6,
+        "p": [
+          "sergi-tur",
+          "carlos-izquierdo",
+          "nuria",
+          "el-holandes-errante",
+          "curro",
+          "miguel-angel-hernandez"
+        ],
         "f": [
           "https://photos.app.goo.gl/oJFVDYW4WCfNQ3Hr8"
         ]
@@ -4267,6 +5545,14 @@
         "d": "2023-06-28",
         "id": "soca-t5-otona-section-otona-puente-napoleon",
         "k": 5,
+        "p": [
+          "sergi-tur",
+          "carlos-izquierdo",
+          "nuria",
+          "el-holandes-errante",
+          "curro",
+          "miguel-angel-hernandez"
+        ],
         "f": [
           "https://photos.app.goo.gl/riM6sb1NL9SznRQv7"
         ]
@@ -4275,6 +5561,14 @@
         "d": "2023-06-29",
         "id": "soca-t2-sprenica-1-tronovo-1",
         "k": 6,
+        "p": [
+          "sergi-tur",
+          "carlos-izquierdo",
+          "nuria",
+          "el-holandes-errante",
+          "curro",
+          "miguel-angel-hernandez"
+        ],
         "f": [
           "https://photos.app.goo.gl/oNHh81zvmya8dyK98",
           "https://photos.app.goo.gl/i9VirxBazeEBKpHF9"
@@ -4284,6 +5578,14 @@
         "d": "2023-06-29",
         "id": "soca-t3-slalom-section-tronovo1-tronov2",
         "k": 1,
+        "p": [
+          "sergi-tur",
+          "carlos-izquierdo",
+          "nuria",
+          "el-holandes-errante",
+          "curro",
+          "miguel-angel-hernandez"
+        ],
         "f": [
           "https://photos.app.goo.gl/i9VirxBazeEBKpHF9"
         ]
@@ -4291,7 +5593,15 @@
       {
         "d": "2023-06-29",
         "id": "soca-t6-kobarid-tolmin",
-        "k": 14
+        "k": 14,
+        "p": [
+          "sergi-tur",
+          "carlos-izquierdo",
+          "nuria",
+          "el-holandes-errante",
+          "curro",
+          "miguel-angel-hernandez"
+        ]
       }
     ]
   },
@@ -4466,6 +5776,9 @@
         "d": "2022-09-04",
         "id": "trent-slalom-park",
         "k": 1,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/cAaf7FRfZMho2uS98"
         ]
@@ -4474,6 +5787,9 @@
         "d": "2022-09-10",
         "id": "doubs-presa-grobois-a-saint-hippolyte",
         "k": 7,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/dADEMthFvjpGNeNi9"
         ]
@@ -4482,6 +5798,9 @@
         "d": "2022-09-11",
         "id": "doubs-soubey-camping-tariche",
         "k": 9,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/kVpjdvkGBMta2cdu9"
         ]
@@ -4490,6 +5809,9 @@
         "d": "2022-09-13",
         "id": "aar-thun-berna",
         "k": 26,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/111Lnw5jh9EqJshu9"
         ]
@@ -4498,6 +5820,9 @@
         "d": "2022-09-16",
         "id": "giffre-gorges-tines-sixt-fer-a-cheval-samoens",
         "k": 7,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/A6gBki6DNgzMbLcy5"
         ]
@@ -4505,17 +5830,27 @@
       {
         "d": "2022-09-18",
         "id": "isere-clasico-bourg-de-saint-maurice-aime",
-        "k": 10
+        "k": 10,
+        "p": [
+          "sergi-tur"
+        ]
       },
       {
         "d": "2022-09-18",
         "id": "isere-campo-slalom-bourg-de-sant-maurice",
-        "k": 1
+        "k": 1,
+        "p": [
+          "sergi-tur"
+        ]
       },
       {
         "d": "2022-09-19",
         "id": "drome-de-die-a-salhans-t2-drome-die-pontaix-saillans-ii-iii",
         "k": 26,
+        "p": [
+          "sergi-tur",
+          "cesar-pasadas"
+        ],
         "f": [
           "https://photos.app.goo.gl/pN99mayUW5xV1EhM9"
         ]
@@ -4524,6 +5859,10 @@
         "d": "2022-09-20",
         "id": "ardeche-tram-del-pont-d-arc",
         "k": 6,
+        "p": [
+          "sergi-tur",
+          "cesar-pasadas"
+        ],
         "f": [
           "https://photos.app.goo.gl/s1Nb1PWZAbb3LKLv9",
           "https://photos.app.goo.gl/JMB6Ko6rMvKGwthw9"
@@ -4533,6 +5872,10 @@
         "d": "2022-09-21",
         "id": "ardeche-clasico-gorgas-ardeche",
         "k": 28,
+        "p": [
+          "sergi-tur",
+          "cesar-pasadas"
+        ],
         "f": [
           "https://photos.app.goo.gl/32ETGpjjiQTdDXtK9",
           "https://photos.app.goo.gl/qEBaeYbu3L3oL9RQA"
@@ -4542,6 +5885,10 @@
         "d": "2022-09-22",
         "id": "tarn-les-vignes-le-rozier",
         "k": 12,
+        "p": [
+          "sergi-tur",
+          "cesar-pasadas"
+        ],
         "f": [
           "https://photos.app.goo.gl/uxKQmptDTcSMUdKT9"
         ]
@@ -4550,6 +5897,9 @@
         "d": "2022-09-24",
         "id": "fontauliere-ardeche-presa-la-fontoliere-a-ardeche-chateau-ventadour",
         "k": 5,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/vZipAYARVnBvHnsUA"
         ]
@@ -4558,6 +5908,9 @@
         "d": "2022-09-25",
         "id": "fontauliere-ardeche-todo-ruta-domingo",
         "k": 9,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/vZipAYARVnBvHnsUA"
         ]
@@ -4635,6 +5988,9 @@
         "d": "2022-08-02",
         "id": "dee-horseshoe-llangollen",
         "k": 7,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/yZtoJV7vt4jMqH3R9"
         ]
@@ -4643,6 +5999,9 @@
         "d": "2022-08-03",
         "id": "dee-tramo-superior-de-corwen-a-horseshoe-falls",
         "k": 18,
+        "p": [
+          "sergi-tur"
+        ],
         "f": [
           "https://photos.app.goo.gl/5s6R1WQxnSp6uN1E9"
         ]
@@ -4650,12 +6009,20 @@
       {
         "d": "2022-08-06",
         "id": "dee-horseshoe-llangollen",
-        "k": 7
+        "k": 7,
+        "p": [
+          "sergi-tur",
+          "mark-owen"
+        ]
       },
       {
         "d": "2022-08-07",
         "id": "tryweryn-national-whitewater-center-slalom",
         "k": 2,
+        "p": [
+          "sergi-tur",
+          "mark-owen"
+        ],
         "f": [
           "https://photos.app.goo.gl/xWUsR5y6cbQen9qA6"
         ]
@@ -4664,6 +6031,10 @@
         "d": "2022-08-07",
         "id": "tryweryn-lower-tryweryn-from-national-whitewater-center-to-bala",
         "k": 7,
+        "p": [
+          "sergi-tur",
+          "mark-owen"
+        ],
         "f": [
           "https://photos.app.goo.gl/sD2nn3YrzCbx4qoE9"
         ]

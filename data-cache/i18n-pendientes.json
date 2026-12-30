@@ -1,6 +1,6 @@
 {
  "pages": 6216,
- "missing": 6089,
+ "missing": 6112,
  "list": [
   {
    "t": "Menú",
@@ -124,7 +124,7 @@
   },
   {
    "t": "Sergi Tur",
-   "pages": 422,
+   "pages": 441,
    "langs": [
     "en",
     "ca",
@@ -747,6 +747,18 @@
    "example": "/companeros/ivan-casanovas/"
   },
   {
+   "t": "Javi",
+   "pages": 35,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/javi/"
+  },
+  {
    "t": "Žilina",
    "pages": 35,
    "langs": [
@@ -937,18 +949,6 @@
     "pl"
    ],
    "example": "/companeros/curro/"
-  },
-  {
-   "t": "Javi",
-   "pages": 31,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/javi/"
   },
   {
    "t": "Óscar Pérez",
@@ -1143,6 +1143,18 @@
    "example": "/rios/ara/paso-de-la-chicane/"
   },
   {
+   "t": "Chris",
+   "pages": 23,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/chris/"
+  },
+  {
    "t": "Raquel Linares",
    "pages": 23,
    "langs": [
@@ -1153,6 +1165,18 @@
     "pl"
    ],
    "example": "/companeros/raquel-linares/"
+  },
+  {
+   "t": "Sergi",
+   "pages": 23,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/expediciones/alpes-2025/"
   },
   {
    "t": "Peter Knowles y Pete Bandtock",
@@ -1573,18 +1597,6 @@
     "pl"
    ],
    "example": "/companeros/bryan/"
-  },
-  {
-   "t": "Chris",
-   "pages": 18,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/chris/"
   },
   {
    "t": "Holt",
@@ -3063,6 +3075,18 @@
    "example": "/companeros/abel/"
   },
   {
+   "t": "Max",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/el-holandes-errante/"
+  },
+  {
    "t": "Javi infantes",
    "pages": 11,
    "langs": [
@@ -3577,30 +3601,6 @@
     "pl"
    ],
    "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
-  },
-  {
-   "t": "Max",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/el-holandes-errante/"
-  },
-  {
-   "t": "Romeu",
-   "pages": 10,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/romeu/"
   }
  ]
 }
