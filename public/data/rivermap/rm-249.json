@@ -3,7 +3,7 @@
   "river": "Sessera",
   "section": "Centrale di Piancone - Coggiola",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -98,5 +98,10 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Piamonte",
+    "Biella",
+    "Alpes"
+  ]
 }

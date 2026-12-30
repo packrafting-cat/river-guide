@@ -3,7 +3,7 @@
   "river": "Cellina",
   "section": "Classico (Confluenza Rio Ferron - Ponte Mezzo Canale)",
   "country": "Italia",
-  "region": null,
+  "region": "Friuli-Venecia Julia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -92,5 +92,10 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Friuli-Venecia Julia",
+    "Pordenone",
+    "Alpes"
+  ]
 }

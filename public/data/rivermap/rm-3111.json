@@ -3,7 +3,7 @@
   "river": "Ombrone",
   "section": "Molino di Pari - Sasso d'Ombrone",
   "country": "Italia",
-  "region": null,
+  "region": "Toscana",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,10 @@
     "max": 5.5,
     "text": "4–5,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Toscana",
+    "Siena",
+    "Grosseto"
+  ]
 }

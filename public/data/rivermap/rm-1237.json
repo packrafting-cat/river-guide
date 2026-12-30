@@ -3,7 +3,7 @@
   "river": "Settimana",
   "section": "Basso",
   "country": "Italia",
-  "region": null,
+  "region": "Friuli-Venecia Julia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,10 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Friuli-Venecia Julia",
+    "Pordenone",
+    "Alpes"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Colorado",
   "section": "T14 Grand Canyon packraft de Whitmore a 202 Canyon camp",
   "country": "Estados Unidos",
-  "region": "Yavapai County",
+  "region": "Arizona",
   "area": "Lower Granite Gorge",
   "basin": "Colorado",
   "basinChain": null,
@@ -447,5 +447,9 @@
     "max": 6.5,
     "text": "4,5–6,5 h",
     "basis": "pendiente media de 1,2 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Arizona",
+    "Gran Cañón"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Jizera",
   "section": "Riegrovka",
   "country": "Chequia",
-  "region": null,
+  "region": "Liberec",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,8 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Liberec"
+  ]
 }

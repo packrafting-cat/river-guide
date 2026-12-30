@@ -3,7 +3,7 @@
   "river": "Macal",
   "section": "Black Rock Lodge – San Ignacio",
   "country": "Belice",
-  "region": null,
+  "region": "Cayo",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -71,5 +71,8 @@
     "max": 5,
     "text": "3,5–5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Cayo"
+  ]
 }

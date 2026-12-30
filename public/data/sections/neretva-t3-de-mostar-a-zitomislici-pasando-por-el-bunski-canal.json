@@ -463,5 +463,10 @@
     "max": 5,
     "text": "3,5–5 h",
     "basis": "pendiente media de 1,6 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Herzegovina",
+    "Federación de Bosnia y Herzegovina",
+    "Herzegovina-Neretva"
+  ]
 }

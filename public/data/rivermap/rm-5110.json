@@ -3,7 +3,7 @@
   "river": "Poprad",
   "section": "Upper / Illegal",
   "country": "Eslovaquia",
-  "region": null,
+  "region": "Prešov",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,9 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Prešov",
+    "Tatras"
+  ]
 }

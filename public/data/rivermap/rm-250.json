@@ -3,7 +3,7 @@
   "river": "Sessera",
   "section": "Coggiola - Bornate",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -226,5 +226,11 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Piamonte",
+    "Biella",
+    "Alpes",
+    "Vercelli"
+  ]
 }

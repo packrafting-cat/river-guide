@@ -3,7 +3,7 @@
   "river": "Wehra",
   "section": "Au (Sägewerk) - Stausee vor Wehr",
   "country": "Alemania",
-  "region": null,
+  "region": "Baden-Wurtemberg",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,8 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Baden-Wurtemberg"
+  ]
 }

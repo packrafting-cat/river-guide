@@ -3,7 +3,7 @@
   "river": "Lima",
   "section": "T1 Alta Superiore (Ponte Sospeso - Centrale di Lucchio)",
   "country": "Italia",
-  "region": "Apenins Toscano-Emilians",
+  "region": "Apeninos",
   "area": "Mammiano Basso",
   "basin": "Serchio",
   "basinChain": "Serchio › Lima",
@@ -241,5 +241,11 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "pendiente media de 14,1 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Apeninos",
+    "Toscana",
+    "Pistoia",
+    "Lucca"
+  ]
 }

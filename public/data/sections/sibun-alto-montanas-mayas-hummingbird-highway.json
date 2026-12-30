@@ -3,7 +3,7 @@
   "river": "Sibun",
   "section": "Alto: montañas Mayas – Hummingbird Highway",
   "country": "Belice",
-  "region": null,
+  "region": "Cayo",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -71,5 +71,8 @@
     "max": 11.5,
     "text": "8–11,5 h (varias jornadas)",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Cayo"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Lima",
   "section": "T3 Strette di Cocciglia (Diga di Giardinetto - Ponte Nero)",
   "country": "Italia",
-  "region": "Apenins Toscano-Emilians",
+  "region": "Apeninos",
   "area": "Isola",
   "basin": "Serchio",
   "basinChain": "Serchio › Lima",
@@ -227,5 +227,10 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "pendiente media de 4,6 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Apeninos",
+    "Toscana",
+    "Lucca"
+  ]
 }

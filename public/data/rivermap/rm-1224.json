@@ -3,7 +3,7 @@
   "river": "Waldnaab",
   "section": "Waldschlucht",
   "country": "Alemania",
-  "region": null,
+  "region": "Baviera",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,8 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Baviera"
+  ]
 }

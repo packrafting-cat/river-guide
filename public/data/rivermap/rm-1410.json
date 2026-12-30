@@ -3,7 +3,7 @@
   "river": "Valldøla",
   "section": "Lower (Hol - Valldal)",
   "country": "Noruega",
-  "region": null,
+  "region": "Møre og Romsdal",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,8 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Møre og Romsdal"
+  ]
 }

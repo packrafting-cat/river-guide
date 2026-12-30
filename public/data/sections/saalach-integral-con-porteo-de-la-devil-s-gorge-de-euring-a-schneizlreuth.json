@@ -3,7 +3,7 @@
   "river": "Saalach",
   "section": "Integral con porteo de la Devil's Gorge. De Euring a Schneizlreuth",
   "country": "Austria",
-  "region": "Tirol Austriaco",
+  "region": "Salzburgo",
   "area": "Salzbourg",
   "basin": "Danubio",
   "basinChain": "Danubio › Inn › Salzach › Saalach",
@@ -577,5 +577,9 @@
     "max": 9.5,
     "text": "6,5–9,5 h (varias jornadas)",
     "basis": "pendiente media de 5,4 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Salzburgo",
+    "Alpes"
+  ]
 }

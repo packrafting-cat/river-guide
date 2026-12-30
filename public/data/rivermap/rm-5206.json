@@ -3,7 +3,7 @@
   "river": "Dezzo",
   "section": "Dezzolo loc. Somargine - Dezzo di Scalve",
   "country": "Italia",
-  "region": null,
+  "region": "Lombardía",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -75,5 +75,10 @@
     "indirect": false,
     "date": "2026-12-21"
   },
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Lombardía",
+    "Bérgamo",
+    "Alpes"
+  ]
 }

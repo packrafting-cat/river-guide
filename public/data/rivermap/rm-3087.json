@@ -3,7 +3,7 @@
   "river": "Merse",
   "section": "Alta (S.Galgano - Brenna)",
   "country": "Italia",
-  "region": null,
+  "region": "Toscana",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,9 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Toscana",
+    "Siena"
+  ]
 }

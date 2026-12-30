@@ -3,7 +3,7 @@
   "river": "Labe",
   "section": "Labská - Vrchlabí",
   "country": "Chequia",
-  "region": null,
+  "region": "Hradec Králové",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,8 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Hradec Králové"
+  ]
 }

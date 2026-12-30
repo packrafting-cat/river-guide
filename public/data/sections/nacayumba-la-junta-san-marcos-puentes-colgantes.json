@@ -71,5 +71,8 @@
     "max": 4,
     "text": "2,5–4 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Chiapas"
+  ]
 }

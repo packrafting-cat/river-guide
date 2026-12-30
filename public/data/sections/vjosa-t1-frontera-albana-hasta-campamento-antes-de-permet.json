@@ -3,7 +3,7 @@
   "river": "Vjosa",
   "section": "T1 Frontera Albana hasta campamento antes de Permet",
   "country": "Albania",
-  "region": "Sud de Albania",
+  "region": "Vjosa",
   "area": "Çarçovë",
   "basin": "Vjosa (Aoos)",
   "basinChain": null,
@@ -311,5 +311,9 @@
     "max": 10.5,
     "text": "7,5–10,5 h (varias jornadas)",
     "basis": "pendiente media de 3,2 m/km y dificultad y 20,2 km a pie"
-  }
+  },
+  "zones": [
+    "Vjosa",
+    "Gjirokastër"
+  ]
 }

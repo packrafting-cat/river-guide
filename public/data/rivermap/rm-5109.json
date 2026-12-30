@@ -3,7 +3,7 @@
   "river": "Hira",
   "section": "Hirkjolen - Dammyra",
   "country": "Noruega",
-  "region": null,
+  "region": "Innlandet",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,8 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Innlandet"
+  ]
 }

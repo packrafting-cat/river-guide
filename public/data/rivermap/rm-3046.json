@@ -3,7 +3,7 @@
   "river": "Orba",
   "section": "Lago di Ortiglieto - Località Serralunga",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,11 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Piamonte",
+    "Alessandria",
+    "Liguria",
+    "Génova"
+  ]
 }

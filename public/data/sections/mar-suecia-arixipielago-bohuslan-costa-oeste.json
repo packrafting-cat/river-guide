@@ -3,7 +3,7 @@
   "river": "Mar",
   "section": "Suecia Arixipielago Bohuslan costa oeste",
   "country": "Suecia",
-  "region": "Kosterhavet NAtional Park",
+  "region": "Kosterhavet",
   "area": "Bohusland Kosterhavet National Park",
   "basin": "Mar",
   "basinChain": null,
@@ -131,5 +131,9 @@
     "max": 9.5,
     "text": "7–9,5 h (varias jornadas)",
     "basis": "aguas sin corriente"
-  }
+  },
+  "zones": [
+    "Kosterhavet",
+    "Västra Götaland"
+  ]
 }

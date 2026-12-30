@@ -153,5 +153,10 @@
     "max": 6,
     "text": "4,5–6 h",
     "basis": "pendiente media de 0,6 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Hälsingland",
+    "Jämtland",
+    "Gävleborg"
+  ]
 }

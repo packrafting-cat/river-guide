@@ -3,7 +3,7 @@
   "river": "Cecina",
   "section": "Ponte di Monteguidi - Ponte Saline Volterra",
   "country": "Italia",
-  "region": null,
+  "region": "Toscana",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,10 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Toscana",
+    "Pisa",
+    "Siena"
+  ]
 }

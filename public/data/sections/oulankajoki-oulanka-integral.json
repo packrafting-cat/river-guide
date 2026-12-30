@@ -3,7 +3,7 @@
   "river": "Oulankajoki",
   "section": "Oulanka integral",
   "country": "Finlandia",
-  "region": "Oulanka NP",
+  "region": "Oulanka",
   "area": "Kuusamo",
   "basin": "Koutajoki (Kovda)",
   "basinChain": "Koutajoki › Oulankajoki",
@@ -149,5 +149,10 @@
     "max": 77.5,
     "text": "55–77,5 h (varias jornadas)",
     "basis": "pendiente media de 1,1 m/km y dificultad y 179,2 km a pie"
-  }
+  },
+  "zones": [
+    "Oulanka",
+    "Laponia",
+    "Ostrobotnia del Norte"
+  ]
 }

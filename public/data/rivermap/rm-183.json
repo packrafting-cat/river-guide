@@ -3,7 +3,7 @@
   "river": "Lech",
   "section": "Warther Schlucht",
   "country": "Austria",
-  "region": null,
+  "region": "Vorarlberg",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -120,5 +120,10 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Vorarlberg",
+    "Tirol",
+    "Alpes"
+  ]
 }

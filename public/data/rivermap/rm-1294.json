@@ -3,7 +3,7 @@
   "river": "Bílé Labe",
   "section": "(Prohibited!)",
   "country": "Chequia",
-  "region": null,
+  "region": "Hradec Králové",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,8 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Hradec Králové"
+  ]
 }

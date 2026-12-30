@@ -3,7 +3,7 @@
   "river": "Wutach",
   "section": "Gutach - Schattenmühle",
   "country": "Alemania",
-  "region": null,
+  "region": "Baden-Wurtemberg",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,8 @@
     "max": 4,
     "text": "3–4 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Baden-Wurtemberg"
+  ]
 }

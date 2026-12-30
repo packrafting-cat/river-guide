@@ -3,7 +3,7 @@
   "river": "Kaitum",
   "section": "De kungsleden Kaitum River - SFT Kaitumjaure - Lappesuando",
   "country": "Suecia",
-  "region": "Abisko National Park",
+  "region": "Abisko",
   "area": "Kungsleden",
   "basin": "Kalix",
   "basinChain": "Kalix › Kaitum",
@@ -130,5 +130,9 @@
     "max": 60.5,
     "text": "43–60,5 h (varias jornadas)",
     "basis": "pendiente media de 1,5 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Abisko",
+    "Norrbotten"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Dee",
   "section": "Grampian Upper",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -131,5 +131,10 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Escocia",
+    "Aberdeenshire",
+    "Highlands"
+  ]
 }

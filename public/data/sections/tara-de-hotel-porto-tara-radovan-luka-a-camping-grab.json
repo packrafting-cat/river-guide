@@ -3,7 +3,7 @@
   "river": "Tara",
   "section": "De Hotel Porto Tara ( Radovan Luka ) a camping Grab",
   "country": "Montenegro",
-  "region": "Parque Nacional Durmitor",
+  "region": "Durmitor",
   "area": "Tara Canyon",
   "basin": "Danubio",
   "basinChain": "Danubio › Sava › Drina › Tara",
@@ -231,5 +231,10 @@
     "max": 6,
     "text": "4,5–6 h",
     "basis": "pendiente media de 3,3 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Durmitor",
+    "Pljevlja",
+    "Plužine"
+  ]
 }

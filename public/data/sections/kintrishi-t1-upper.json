@@ -3,7 +3,7 @@
   "river": "Kintrishi",
   "section": "T1 Upper",
   "country": "Georgia",
-  "region": "Chakhati / Kobuleti",
+  "region": "Adjara",
   "area": "República Autónoma de Adjara (Ajara)",
   "basin": "Kintrishi",
   "basinChain": null,
@@ -93,5 +93,8 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Adjara"
+  ]
 }

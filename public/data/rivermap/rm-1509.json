@@ -3,7 +3,7 @@
   "river": "Rotvolla",
   "section": "Bergskardstølen - Brendabrua",
   "country": "Noruega",
-  "region": null,
+  "region": "Innlandet",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -100,5 +100,8 @@
     "indirect": false,
     "date": "2026-12-21"
   },
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Innlandet"
+  ]
 }

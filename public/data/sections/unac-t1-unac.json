@@ -3,7 +3,7 @@
   "river": "Unac",
   "section": "T1 Unac",
   "country": "Bosnia y Herzegovina",
-  "region": null,
+  "region": "Federación de Bosnia y Herzegovina",
   "area": "Parque Nacional Una",
   "basin": "Danubio",
   "basinChain": "Danubio › Sava › Una › Unac",
@@ -108,5 +108,9 @@
     "max": 5.5,
     "text": "4–5,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Federación de Bosnia y Herzegovina",
+    "Una-Sana"
+  ]
 }

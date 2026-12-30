@@ -3,7 +3,7 @@
   "river": "Susna",
   "section": "Classic (Kroken - Baklia)",
   "country": "Noruega",
-  "region": null,
+  "region": "Nordland",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,8 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Nordland"
+  ]
 }

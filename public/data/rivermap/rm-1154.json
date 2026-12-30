@@ -3,7 +3,7 @@
   "river": "Chiusella",
   "section": "Fondo ponte romano - Primo ponte stradale",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -92,5 +92,10 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Piamonte",
+    "Turín",
+    "Alpes"
+  ]
 }

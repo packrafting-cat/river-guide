@@ -3,7 +3,7 @@
   "river": "Mrežnica",
   "section": "Lower Mrzenica",
   "country": "Croacia",
-  "region": "Mrežnica",
+  "region": "Karlovac",
   "area": "Mrežnica",
   "basin": "Danubio",
   "basinChain": "Danubio › Sava › Kupa › Korana › Mrežnica",
@@ -608,5 +608,8 @@
     "max": 9,
     "text": "6–9 h",
     "basis": "pendiente media de 2,5 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Karlovac"
+  ]
 }

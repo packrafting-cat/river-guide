@@ -3,7 +3,7 @@
   "river": "Una",
   "section": "T1 Martin Brod a Kulen Vakuf",
   "country": "Bosnia y Herzegovina",
-  "region": "Parque nacional río Una",
+  "region": "Parque Nacional del Una",
   "area": "Martin Brod",
   "basin": "Danubio",
   "basinChain": "Danubio › Sava › Una",
@@ -184,5 +184,10 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Parque Nacional del Una",
+    "Federación de Bosnia y Herzegovina",
+    "Una-Sana"
+  ]
 }

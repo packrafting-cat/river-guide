@@ -3,7 +3,7 @@
   "river": "Colorado",
   "section": "Integral Grand Canyon",
   "country": "Estados Unidos",
-  "region": null,
+  "region": "Arizona",
   "area": null,
   "basin": "Colorado",
   "basinChain": null,
@@ -647,5 +647,9 @@
     "max": 145,
     "text": "103–145 h (varias jornadas)",
     "basis": "pendiente media de 1,5 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Arizona",
+    "Gran Cañón"
+  ]
 }

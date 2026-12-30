@@ -3,7 +3,7 @@
   "river": "Sjevernica",
   "section": "Classic",
   "country": "Montenegro",
-  "region": null,
+  "region": "Kolašin",
   "area": null,
   "basin": "Bojana (Drin-Buna)",
   "basinChain": "Bojana › Lago Skadar › Morača › Mrtvica › Sjevernica (por confirmar)",
@@ -88,5 +88,8 @@
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Kolašin"
+  ]
 }

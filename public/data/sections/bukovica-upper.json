@@ -3,7 +3,7 @@
   "river": "Bukovica",
   "section": "Upper",
   "country": "Montenegro",
-  "region": "Savnik",
+  "region": "Šavnik",
   "area": "Komarnica",
   "basin": "Danubio",
   "basinChain": "Danubio › Sava › Drina › Piva",
@@ -160,5 +160,8 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Šavnik"
+  ]
 }

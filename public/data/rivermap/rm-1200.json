@@ -3,7 +3,7 @@
   "river": "Avisio",
   "section": "Gole (Frazione di Pradel - Faver)",
   "country": "Italia",
-  "region": null,
+  "region": "Trentino-Alto Adigio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,12 @@
     "max": 5.5,
     "text": "4–5,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Trentino-Alto Adigio",
+    "Bolzano",
+    "Trento",
+    "Alpes",
+    "Dolomitas"
+  ]
 }

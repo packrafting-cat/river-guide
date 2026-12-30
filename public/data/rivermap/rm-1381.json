@@ -3,7 +3,7 @@
   "river": "Strandaelvi",
   "section": "Lower",
   "country": "Noruega",
-  "region": null,
+  "region": "Vestland",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,8 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Vestland"
+  ]
 }

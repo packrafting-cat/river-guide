@@ -3,7 +3,7 @@
   "river": "Scheulte",
   "section": "Courchapoix - Courroux",
   "country": "Suiza",
-  "region": null,
+  "region": "Cantón del Jura",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,8 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Cantón del Jura"
+  ]
 }

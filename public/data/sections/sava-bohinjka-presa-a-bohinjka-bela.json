@@ -210,5 +210,11 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "pendiente media de 8 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Lago Bled",
+    "Alta Carniola",
+    "Alpes",
+    "Alpes Julianos"
+  ]
 }

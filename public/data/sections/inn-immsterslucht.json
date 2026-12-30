@@ -3,7 +3,7 @@
   "river": "Inn",
   "section": "Immsterslucht",
   "country": "Austria",
-  "region": "Tirol Austriaco",
+  "region": "Tirol",
   "area": "Imster",
   "basin": "Danubio",
   "basinChain": "Danubio › Inn",
@@ -324,5 +324,9 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "pendiente media de 3,9 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Tirol",
+    "Alpes"
+  ]
 }

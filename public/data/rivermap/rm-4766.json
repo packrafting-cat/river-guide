@@ -3,7 +3,7 @@
   "river": "Vomano",
   "section": "Aprati - Cerqueto",
   "country": "Italia",
-  "region": null,
+  "region": "Abruzos",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -92,5 +92,10 @@
     "max": 4.5,
     "text": "3–4,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Abruzos",
+    "Teramo",
+    "Apeninos"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Mala Rijeka",
   "section": "Mala Rijeka",
   "country": "Montenegro",
-  "region": null,
+  "region": "Podgorica",
   "area": null,
   "basin": "Bojana (Drin-Buna)",
   "basinChain": "Bojana › Lago Skadar › Morača › Mala Rijeka",
@@ -83,5 +83,8 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Podgorica"
+  ]
 }

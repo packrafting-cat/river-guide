@@ -3,7 +3,7 @@
   "river": "Kacwinianka",
   "section": "Waterfall",
   "country": "Polonia",
-  "region": null,
+  "region": "Pequeña Polonia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,8 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Pequeña Polonia"
+  ]
 }

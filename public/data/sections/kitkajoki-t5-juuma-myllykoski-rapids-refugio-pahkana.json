@@ -3,7 +3,7 @@
   "river": "Kitkajoki",
   "section": "T5 Juuma - Myllykoski Rapids - Refugio Pahkana",
   "country": "Finlandia",
-  "region": "Oulanka NP",
+  "region": "Oulanka",
   "area": "Kuusamo",
   "basin": "Koutajoki (Kovda)",
   "basinChain": "Koutajoki › Kitkajoki",
@@ -461,5 +461,9 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "pendiente media de 6,6 m/km y dificultad y 21,3 km en bici"
-  }
+  },
+  "zones": [
+    "Oulanka",
+    "Ostrobotnia del Norte"
+  ]
 }

@@ -71,5 +71,8 @@
     "max": 22,
     "text": "15,5–22 h (varias jornadas)",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Chiapas"
+  ]
 }

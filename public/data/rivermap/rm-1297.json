@@ -3,7 +3,7 @@
   "river": "Rhein",
   "section": "Balzers - Vaduz",
   "country": "Suiza",
-  "region": null,
+  "region": "San Galo",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,10 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "San Galo",
+    "Grisones",
+    "Alpes"
+  ]
 }

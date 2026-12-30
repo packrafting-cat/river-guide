@@ -3,7 +3,7 @@
   "river": "Sanna",
   "section": "Unterhalb Zusammenfluss - Landeck",
   "country": "Austria",
-  "region": "Tirol Austriaco",
+  "region": "Tirol",
   "area": "Landeck",
   "basin": "Danubio",
   "basinChain": "Danubio › Inn › Sanna",
@@ -373,5 +373,9 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "pendiente media de 13,9 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Tirol",
+    "Alpes"
+  ]
 }

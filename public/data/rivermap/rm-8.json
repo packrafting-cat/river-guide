@@ -3,7 +3,7 @@
   "river": "Urnäsch",
   "section": "Obere Urnäschschlucht (Zürchersmühle - Hundwiler Brücke)",
   "country": "Suiza",
-  "region": null,
+  "region": "Appenzell Rodas Exteriores",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,10 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Appenzell Rodas Exteriores",
+    "San Galo",
+    "Alpes"
+  ]
 }

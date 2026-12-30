@@ -3,7 +3,7 @@
   "river": "Meta",
   "section": "Sompiano - Borgo Pace",
   "country": "Italia",
-  "region": null,
+  "region": "Marcas",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -92,5 +92,10 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Marcas",
+    "Pésaro y Urbino",
+    "Apeninos"
+  ]
 }

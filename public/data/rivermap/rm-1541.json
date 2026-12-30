@@ -3,7 +3,7 @@
   "river": "Divoká Orlice",
   "section": "Zemská brána",
   "country": "Chequia",
-  "region": null,
+  "region": "Hradec Králové",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,9 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Hradec Králové",
+    "Pardubice"
+  ]
 }

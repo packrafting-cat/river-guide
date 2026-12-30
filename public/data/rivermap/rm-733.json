@@ -3,7 +3,7 @@
   "river": "Kolpa",
   "section": "Osilnica - Bosljiva Loka",
   "country": "Eslovenia",
-  "region": null,
+  "region": "Eslovenia Sudoriental",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -104,5 +104,8 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Eslovenia Sudoriental"
+  ]
 }

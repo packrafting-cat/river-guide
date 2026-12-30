@@ -3,7 +3,7 @@
   "river": "Chiarsò",
   "section": "Paularo-Ponte per Lovea",
   "country": "Italia",
-  "region": null,
+  "region": "Friuli-Venecia Julia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -92,5 +92,10 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Friuli-Venecia Julia",
+    "Udine",
+    "Alpes"
+  ]
 }

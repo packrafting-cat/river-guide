@@ -3,7 +3,7 @@
   "river": "Mar",
   "section": "Kayak Fiordo NaeyrodFjord en Noruega",
   "country": "Noruega",
-  "region": "Bakka",
+  "region": "Vestland",
   "area": "Fjord",
   "basin": "Mar",
   "basinChain": null,
@@ -226,5 +226,8 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "aguas sin corriente"
-  }
+  },
+  "zones": [
+    "Vestland"
+  ]
 }

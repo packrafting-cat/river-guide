@@ -3,7 +3,7 @@
   "river": "Degano",
   "section": "Temerat - Comeglians",
   "country": "Italia",
-  "region": null,
+  "region": "Friuli-Venecia Julia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -92,5 +92,10 @@
     "max": 4,
     "text": "3–4 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Friuli-Venecia Julia",
+    "Udine",
+    "Alpes"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Raundalselvi",
   "section": "Upper (Mjølfjell)",
   "country": "Noruega",
-  "region": null,
+  "region": "Vestland",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -92,5 +92,8 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Vestland"
+  ]
 }

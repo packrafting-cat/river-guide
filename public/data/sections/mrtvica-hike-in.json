@@ -3,7 +3,7 @@
   "river": "Mrtvica",
   "section": "Hike-in",
   "country": "Montenegro",
-  "region": null,
+  "region": "Kolašin",
   "area": null,
   "basin": "Bojana (Drin-Buna)",
   "basinChain": "Bojana › Lago Skadar › Morača › Mrtvica",
@@ -125,5 +125,8 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Kolašin"
+  ]
 }

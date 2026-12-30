@@ -3,7 +3,7 @@
   "river": "Supsa",
   "section": "T1 Classic",
   "country": "Georgia",
-  "region": "Bukistsikhe / Chokhatauri",
+  "region": "Guria",
   "area": "Guria",
   "basin": "Supsa",
   "basinChain": null,
@@ -98,5 +98,8 @@
     "top": 17.7,
     "src": "gpx"
   },
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Guria"
+  ]
 }

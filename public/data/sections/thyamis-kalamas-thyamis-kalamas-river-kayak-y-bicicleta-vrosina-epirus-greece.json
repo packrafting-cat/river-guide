@@ -3,7 +3,7 @@
   "river": "Thyamis/Kalamas",
   "section": "Thyamis (Kalamas) river. Kayak y bicicleta. Vrosína, Epirus (Greece)",
   "country": "Grecia",
-  "region": "Epirus",
+  "region": "Epiro",
   "area": "Kalamas",
   "basin": "Thyamis (Kalamas)",
   "basinChain": null,
@@ -232,5 +232,8 @@
     "max": 9,
     "text": "6,5–9 h",
     "basis": "pendiente media de 2,4 m/km y dificultad y 26,8 km en bici"
-  }
+  },
+  "zones": [
+    "Epiro"
+  ]
 }

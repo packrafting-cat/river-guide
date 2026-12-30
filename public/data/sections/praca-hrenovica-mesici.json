@@ -93,5 +93,12 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Bosnia Oriental",
+    "Federación de Bosnia y Herzegovina",
+    "Podrinje bosnio",
+    "República Srpska",
+    "Sarajevo-Romanija"
+  ]
 }

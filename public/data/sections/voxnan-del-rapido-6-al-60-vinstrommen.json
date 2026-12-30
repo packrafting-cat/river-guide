@@ -389,5 +389,9 @@
     "max": 29.5,
     "text": "21–29,5 h (varias jornadas)",
     "basis": "pendiente media de 2,3 m/km y dificultad y 57,2 km en bici"
-  }
+  },
+  "zones": [
+    "Hälsingland",
+    "Gävleborg"
+  ]
 }

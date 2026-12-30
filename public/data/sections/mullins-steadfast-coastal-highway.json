@@ -3,7 +3,7 @@
   "river": "Mullins",
   "section": "Steadfast – Coastal Highway",
   "country": "Belice",
-  "region": null,
+  "region": "Stann Creek",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -71,5 +71,8 @@
     "max": 8,
     "text": "5,5–8 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Stann Creek"
+  ]
 }

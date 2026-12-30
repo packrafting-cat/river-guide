@@ -3,7 +3,7 @@
   "river": "Acheloos",
   "section": "Lower (Below the dam - 2nd bridge after power station)",
   "country": "Grecia",
-  "region": null,
+  "region": "Tesalia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -92,5 +92,8 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Tesalia"
+  ]
 }

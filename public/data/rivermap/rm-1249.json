@@ -3,7 +3,7 @@
   "river": "Raccolana",
   "section": "Artificiale - Centrale Idroelettrica",
   "country": "Italia",
-  "region": null,
+  "region": "Friuli-Venecia Julia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -92,5 +92,11 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Friuli-Venecia Julia",
+    "Udine",
+    "Alpes",
+    "Alpes Julianos"
+  ]
 }

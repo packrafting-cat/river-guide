@@ -3,7 +3,7 @@
   "river": "Columbia Branch",
   "section": "San Pedro / San Miguel – Big Falls",
   "country": "Belice",
-  "region": null,
+  "region": "Toledo (Belice)",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -71,5 +71,8 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Toledo (Belice)"
+  ]
 }

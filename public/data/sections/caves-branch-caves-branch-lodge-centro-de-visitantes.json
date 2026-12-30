@@ -3,7 +3,7 @@
   "river": "Caves Branch",
   "section": "Caves Branch Lodge – centro de visitantes",
   "country": "Belice",
-  "region": null,
+  "region": "Cayo",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -71,5 +71,8 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Cayo"
+  ]
 }

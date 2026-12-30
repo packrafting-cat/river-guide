@@ -3,7 +3,7 @@
   "river": "Colorado",
   "section": "T1 Lees Ferry a Soap Creek camp. Day 1 - Marble Canyon",
   "country": "Estados Unidos",
-  "region": "Coconino County, Arizona",
+  "region": "Arizona",
   "area": "Marble Canyon",
   "basin": "Colorado",
   "basinChain": null,
@@ -525,5 +525,9 @@
     "max": 7,
     "text": "5–7 h",
     "basis": "pendiente media de 0,5 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Arizona",
+    "Gran Cañón"
+  ]
 }

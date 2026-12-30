@@ -3,7 +3,7 @@
   "river": "Bidente di Ridracoli",
   "section": "Ponte Romano - S.Sofia",
   "country": "Italia",
-  "region": null,
+  "region": "Emilia-Romaña",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,10 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Emilia-Romaña",
+    "Forlì-Cesena",
+    "Apeninos"
+  ]
 }

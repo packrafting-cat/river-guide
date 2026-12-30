@@ -3,7 +3,7 @@
   "river": "Swasey – Monkey",
   "section": "Alto: Sal Si Puedes – Red Bank",
   "country": "Belice",
-  "region": null,
+  "region": "Stann Creek",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -71,5 +71,9 @@
     "max": 9,
     "text": "6,5–9 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Stann Creek",
+    "Toledo (Belice)"
+  ]
 }

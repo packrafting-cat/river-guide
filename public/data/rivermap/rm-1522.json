@@ -3,7 +3,7 @@
   "river": "Stavilla",
   "section": "Lower (Stensåsen - Soknedal)",
   "country": "Noruega",
-  "region": null,
+  "region": "Trøndelag",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,8 @@
     "max": 4,
     "text": "3–4 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Trøndelag"
+  ]
 }

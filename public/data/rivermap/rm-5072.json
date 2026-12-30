@@ -3,7 +3,7 @@
   "river": "Belá",
   "section": "Pribilina - Kaštieľ Hrádok",
   "country": "Eslovaquia",
-  "region": null,
+  "region": "Žilina",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,9 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Žilina",
+    "Tatras"
+  ]
 }

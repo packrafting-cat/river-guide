@@ -3,7 +3,7 @@
   "river": "Colorado",
   "section": "T15 +1 de 202 Mile a 223 Mile Camp Grand Canyon",
   "country": "Estados Unidos",
-  "region": "Yavapai County",
+  "region": "Arizona",
   "area": "Lower Granite Gorge",
   "basin": "Colorado",
   "basinChain": null,
@@ -743,5 +743,9 @@
     "max": 11,
     "text": "8–11 h (varias jornadas)",
     "basis": "pendiente media de 1,2 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Arizona",
+    "Gran Cañón"
+  ]
 }

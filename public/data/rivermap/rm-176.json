@@ -3,7 +3,7 @@
   "river": "Bregenzerach",
   "section": "Kennelbacher (Bozenau - Kennelbach)",
   "country": "Austria",
-  "region": null,
+  "region": "Vorarlberg",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -144,5 +144,9 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Vorarlberg",
+    "Alpes"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Senio",
   "section": "Palazzuolo - Pieve di Misileo",
   "country": "Italia",
-  "region": null,
+  "region": "Toscana",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,12 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Toscana",
+    "Florencia",
+    "Apeninos",
+    "Emilia-Romaña",
+    "Rávena"
+  ]
 }

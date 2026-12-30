@@ -3,7 +3,7 @@
   "river": "Klabava (Padrťský potok)",
   "section": "Tři Trubky - Strašice",
   "country": "Chequia",
-  "region": null,
+  "region": "Bohemia Central",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,9 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Bohemia Central",
+    "Pilsen"
+  ]
 }

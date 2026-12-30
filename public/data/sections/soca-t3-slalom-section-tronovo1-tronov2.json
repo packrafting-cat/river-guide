@@ -312,5 +312,11 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "pendiente media de 26,3 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Triglav",
+    "Goriška",
+    "Alpes",
+    "Alpes Julianos"
+  ]
 }

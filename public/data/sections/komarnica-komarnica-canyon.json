@@ -3,7 +3,7 @@
   "river": "Komarnica",
   "section": "Komarnica Canyon",
   "country": "Montenegro",
-  "region": "Savnik",
+  "region": "Šavnik",
   "area": "Komarnica",
   "basin": "Danubio",
   "basinChain": "Danubio › Sava › Drina › Piva › Komarnica",
@@ -199,5 +199,10 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "pendiente media de 27,5 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Šavnik",
+    "Plužine",
+    "Durmitor"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Alte Aare",
   "section": "Aarberg - Meienried",
   "country": "Suiza",
-  "region": null,
+  "region": "Berna",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -80,5 +80,8 @@
     "max": 4,
     "text": "3–4 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Berna"
+  ]
 }

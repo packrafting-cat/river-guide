@@ -3,7 +3,7 @@
   "river": "Vjosa",
   "section": "T2 De Permet al campamento después del cañón de Kelcyre",
   "country": "Albania",
-  "region": "Sud de Albania",
+  "region": "Vjosa",
   "area": "Permet",
   "basin": "Vjosa (Aoos)",
   "basinChain": null,
@@ -271,5 +271,9 @@
     "max": 6.5,
     "text": "4,5–6,5 h",
     "basis": "pendiente media de 2,7 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Vjosa",
+    "Gjirokastër"
+  ]
 }

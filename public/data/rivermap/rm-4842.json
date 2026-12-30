@@ -3,7 +3,7 @@
   "river": "Inver",
   "section": "Tramo sin nombre",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -103,5 +103,10 @@
     "indirect": false,
     "date": "2026-12-23"
   },
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Escocia",
+    "Highland",
+    "Highlands"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Salza",
   "section": "Mittellauf (Weichselboden - Fachwerk)",
   "country": "Austria",
-  "region": null,
+  "region": "Estiria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,9 @@
     "max": 5.5,
     "text": "4–5,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Estiria",
+    "Alpes"
+  ]
 }

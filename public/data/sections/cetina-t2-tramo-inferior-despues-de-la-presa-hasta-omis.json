@@ -3,7 +3,7 @@
   "river": "Cetina",
   "section": "T2 tramo inferior después de la presa hasta Omis",
   "country": "Croacia",
-  "region": "Split",
+  "region": "Split-Dalmacia",
   "area": "Omiš",
   "basin": "Cetina",
   "basinChain": null,
@@ -273,5 +273,8 @@
     "max": 4.5,
     "text": "3,5–4,5 h",
     "basis": "pendiente media de 2,9 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Split-Dalmacia"
+  ]
 }

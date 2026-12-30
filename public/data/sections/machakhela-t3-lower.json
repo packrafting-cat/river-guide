@@ -3,7 +3,7 @@
   "river": "Machakhela",
   "section": "T3 Lower",
   "country": "Georgia",
-  "region": "Acharisaghmarti",
+  "region": "Adjara",
   "area": "República Autónoma de Adjara (Ajara)",
   "basin": "Çoruh (Chorokhi)",
   "basinChain": "Chorokhi › Machakhela",
@@ -224,5 +224,8 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Adjara"
+  ]
 }

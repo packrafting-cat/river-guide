@@ -3,7 +3,7 @@
   "river": "Naarn",
   "section": "Naarnschlucht",
   "country": "Austria",
-  "region": null,
+  "region": "Alta Austria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -120,5 +120,8 @@
     "max": 4,
     "text": "3–4 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Alta Austria"
+  ]
 }

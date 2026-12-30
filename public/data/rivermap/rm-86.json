@@ -3,7 +3,7 @@
   "river": "Goldach",
   "section": "Martinsschlucht",
   "country": "Suiza",
-  "region": null,
+  "region": "Appenzell Rodas Exteriores",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,9 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Appenzell Rodas Exteriores",
+    "San Galo"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Rioni",
   "section": "T7 – Tvishi Lower: 11,8 km · III (III+) ⭐⭐⭐⭐⭐",
   "country": "Georgia",
-  "region": "Racha / Imereti",
+  "region": "Racha-Lechkhumi y Kvemo Svaneti",
   "area": "s",
   "basin": "Rioni",
   "basinChain": null,
@@ -489,5 +489,9 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "pendiente media de 6 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Racha-Lechkhumi y Kvemo Svaneti",
+    "Imereti"
+  ]
 }

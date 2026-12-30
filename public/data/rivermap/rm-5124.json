@@ -3,7 +3,7 @@
   "river": "North Esk",
   "section": "Upper Invermark Gauge",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -123,5 +123,10 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Escocia",
+    "Angus",
+    "Highlands"
+  ]
 }

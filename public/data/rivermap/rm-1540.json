@@ -3,7 +3,7 @@
   "river": "Blanice",
   "section": "Blažejovice - Řepešín",
   "country": "Chequia",
-  "region": null,
+  "region": "Bohemia Meridional",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,8 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Bohemia Meridional"
+  ]
 }

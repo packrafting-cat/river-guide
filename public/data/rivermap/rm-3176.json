@@ -3,7 +3,7 @@
   "river": "Lao",
   "section": "Laino Borgo - Grotta del Romito",
   "country": "Italia",
-  "region": null,
+  "region": "Calabria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,10 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Calabria",
+    "Cosenza",
+    "Apeninos"
+  ]
 }

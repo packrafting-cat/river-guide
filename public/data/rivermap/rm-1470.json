@@ -3,7 +3,7 @@
   "river": "Hřenská Kamenice",
   "section": "Gorge section",
   "country": "Chequia",
-  "region": null,
+  "region": "Ústí nad Labem",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,8 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Ústí nad Labem"
+  ]
 }

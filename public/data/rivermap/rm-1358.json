@@ -3,7 +3,7 @@
   "river": "Ulvåa",
   "section": "Lower ( - Brøste)",
   "country": "Noruega",
-  "region": null,
+  "region": "Møre og Romsdal",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,9 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Møre og Romsdal",
+    "Innlandet"
+  ]
 }

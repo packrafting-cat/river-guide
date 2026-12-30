@@ -3,7 +3,7 @@
   "river": "Pescara",
   "section": "Frari - Ponte a Livo",
   "country": "Italia",
-  "region": null,
+  "region": "Trentino-Alto Adigio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,11 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Trentino-Alto Adigio",
+    "Trento",
+    "Bolzano",
+    "Alpes"
+  ]
 }
