@@ -8,7 +8,7 @@ const link = (u, t) => (/^https?:\/\//i.test(u || '') ? `<a href="${esc(u)}" tar
 export function wwNote(d) {
   const w = d.wwguide;
   if (!w) return '';
-  return `<p class="rm-note"><a class="rm-tag" href="${esc(d.links.wwGuide)}" target="_blank" rel="noopener"><img class="rm-ico" src="/img/fuentes/whitewater-guide.png" alt="" width="14" height="14"> <span>Tramo en whitewater.guide</span> ↗</a> <small>${/copyright/i.test(w.lic) ? '<span>Derechos reservados</span>' : link(w.licUrl, esc(w.lic))}${w.by ? ` · ${esc(w.by)}` : ''}</small></p>`;
+  return `<p class="rm-note"><a class="rm-tag" href="${esc(d.links.wwGuide)}" target="_blank" rel="noopener"><img class="rm-ico" src="/img/fuentes/whitewater-guide.png" alt="" width="14" height="14"> <span>whitewater.guide</span> ↗</a> <small>${/copyright/i.test(w.lic) ? '<span>Derechos reservados</span>' : link(w.licUrl, esc(w.lic))}${w.by ? ` · ${esc(w.by)}` : ''}</small></p>`;
 }
 /** Punto como los de RiverMap: al tocarlo se abre la ficha. */
 export function wwMarker(L, s, { open, canvas }) {
