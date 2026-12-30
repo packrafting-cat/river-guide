@@ -26,7 +26,7 @@
     "price": "",
     "logo": null,
     "description": "Guía colaborativa de tramos de aguas bravas con medidores; su recolector de datos (gorge) es de código abierto.",
-    "tramos": 413,
+    "tramos": 438,
     "order": 2
   },
   {
@@ -56,7 +56,7 @@
     "price": "",
     "logo": null,
     "description": "Base de datos francesa de topos de ríos de aguas bravas.",
-    "tramos": 357,
+    "tramos": 361,
     "order": 4
   },
   {

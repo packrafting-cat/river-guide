@@ -709,11 +709,88 @@
     "ours": true,
     "tramos": [
       {
+        "id": "agadon-monsagro-puente-nuevo",
+        "r": "Agadón",
+        "s": "Monsagro-Puente Nuevo",
+        "page": "/rios/agadon/monsagro-puente-nuevo/",
+        "note": "recorrido 148, p. 289"
+      },
+      {
+        "id": "agueda-almofala-p-mata-de-lobos-p",
+        "r": "Águeda",
+        "s": "Almofala (P)-Mata de Lobos (P)",
+        "page": "/rios/agueda/almofala-p-mata-de-lobos-p/",
+        "note": "recorrido 146, p. 277"
+      },
+      {
+        "id": "agueda-el-paraje-puente-de-siega-verde",
+        "r": "Águeda",
+        "s": "El Paraje-Puente de Siega Verde",
+        "page": "/rios/agueda/el-paraje-puente-de-siega-verde/",
+        "note": "recorrido 145, p. 288"
+      },
+      {
+        "id": "agueda-mata-de-lobos-p-la-fregeneda",
+        "r": "Águeda",
+        "s": "Mata de Lobos (P)-La Fregeneda",
+        "page": "/rios/agueda/mata-de-lobos-p-la-fregeneda/",
+        "note": "recorrido 147, p. 288"
+      },
+      {
+        "id": "agueda-sanjuanejo-el-paraje",
+        "r": "Águeda",
+        "s": "Sanjuanejo-El Paraje",
+        "page": "/rios/agueda/sanjuanejo-el-paraje/",
+        "note": "recorrido 144, p. 288"
+      },
+      {
+        "id": "agueira-area-pesoz-puente-pontigon",
+        "r": "Agüeira",
+        "s": "Área Pesoz-Puente Pontigón",
+        "page": "/rios/agueira/area-pesoz-puente-pontigon/",
+        "note": "recorrido 44, p. 136"
+      },
+      {
+        "id": "agueira-ferreira-molino-de-a-cova",
+        "r": "Agüeira",
+        "s": "Ferreira-Molino de A Cova",
+        "page": "/rios/agueira/ferreira-molino-de-a-cova/",
+        "note": "recorrido 42, p. 119"
+      },
+      {
+        "id": "agueira-molino-de-a-cova-area-pesoz",
+        "r": "Agüeira",
+        "s": "Molino de A Cova-Área Pesoz",
+        "page": "/rios/agueira/molino-de-a-cova-area-pesoz/",
+        "note": "recorrido 43, p. 121"
+      },
+      {
+        "id": "ajan-carcel-de-engana-vega-de-pas",
+        "r": "Aján",
+        "s": "Cárcel de Engaña-Vega de Pas",
+        "page": "/rios/ajan/carcel-de-engana-vega-de-pas/",
+        "note": "recorrido 72, p. 175"
+      },
+      {
+        "id": "alagon-puentes-del-alagon-camping-francia",
+        "r": "Alagón",
+        "s": "Puentes del Alagón-Camping Francia",
+        "page": "/rios/alagon/puentes-del-alagon-camping-francia/",
+        "note": "recorrido 152, p. 290"
+      },
+      {
         "id": "alagon-camping-francia-cabaloria",
         "r": "Alagón",
         "s": "S3 · Sotoserrano – Cabaloria",
         "page": "/rios/alagon/camping-francia-cabaloria/",
         "note": "recorrido 153, p. 290"
+      },
+      {
+        "id": "alagon-san-esteban-puentes-del-alagon",
+        "r": "Alagón",
+        "s": "San Esteban-Puentes del Alagón",
+        "page": "/rios/alagon/san-esteban-puentes-del-alagon/",
+        "note": "recorrido 151, p. 289"
       },
       {
         "id": "alberche-el-inefable",
@@ -737,11 +814,102 @@
         "note": "recorrido 179"
       },
       {
+        "id": "albercos-presa-de-ortigosa-vva-de-cameros",
+        "r": "Albercos",
+        "s": "Presa de Ortigosa-Vva. de Cameros",
+        "page": "/rios/albercos/presa-de-ortigosa-vva-de-cameros/",
+        "note": "recorrido 105, p. 222"
+      },
+      {
+        "id": "alcanadre-bierge-puente-arbex",
+        "r": "Alcanadre",
+        "s": "Bierge-Puente Arbex",
+        "page": "/rios/alcanadre/bierge-puente-arbex/",
+        "note": "recorrido 141, p. 265"
+      },
+      {
+        "id": "altube-barrio-uribitarte-orozko",
+        "r": "Altube",
+        "s": "Barrio Uribitarte-Orozko",
+        "page": "/rios/altube/barrio-uribitarte-orozko/",
+        "note": "recorrido 110, p. 231"
+      },
+      {
+        "id": "ancares-moreda-rio-cua",
+        "r": "Ancares",
+        "s": "Moreda-Río Cúa",
+        "page": "/rios/ancares/moreda-rio-cua/",
+        "note": "recorrido 14, p. 86"
+      },
+      {
+        "id": "ancares-vilarbon-moreda",
+        "r": "Ancares",
+        "s": "Vilarbón-Moreda",
+        "page": "/rios/ancares/vilarbon-moreda/",
+        "note": "recorrido 13, p. 79"
+      },
+      {
+        "id": "arakil-izurdiaga-asiain",
+        "r": "Arakil",
+        "s": "Izurdiaga-Asiáin",
+        "page": "/rios/arakil/izurdiaga-asiain/",
+        "note": "recorrido 129, p. 253"
+      },
+      {
+        "id": "arantzazu-puente-araoz-central-urruxola",
+        "r": "Arantzazu",
+        "s": "Puente Araoz-Central Urruxola",
+        "page": "/rios/arantzazu/puente-araoz-central-urruxola/",
+        "note": "recorrido 115, p. 251"
+      },
+      {
         "id": "arenal-puente-cantos-arenas-de-s-pedro",
         "r": "Arenal",
         "s": "S1 · Puente Canto – Arenas de San Pedro",
         "page": "/rios/arenal/puente-cantos-arenas-de-s-pedro/",
         "note": "recorrido 172, página ilegible"
+      },
+      {
+        "id": "areta-imirizaldu-murillo-de-berroia",
+        "r": "Areta",
+        "s": "Imirizaldu-Murillo de Berroia",
+        "page": "/rios/areta/imirizaldu-murillo-de-berroia/",
+        "note": "recorrido 134, p. 249"
+      },
+      {
+        "id": "arga-alto-arga",
+        "r": "Arga",
+        "s": "Alto Arga",
+        "page": "/rios/arga/alto-arga/",
+        "note": "recorrido 131, p. 247"
+      },
+      {
+        "id": "arga-presa-de-eugi-zubiri",
+        "r": "Arga",
+        "s": "Presa de Eugi-Zubiri",
+        "page": "/rios/arga/presa-de-eugi-zubiri/",
+        "note": "recorrido 132, p. 253"
+      },
+      {
+        "id": "arganeda-lanzas-agudas-manzaneda",
+        "r": "Argañeda",
+        "s": "Lanzas Agudas-Manzaneda",
+        "page": "/rios/arganeda/lanzas-agudas-manzaneda/",
+        "note": "recorrido 82, p. 175"
+      },
+      {
+        "id": "argoza-cueva-culamina-barcena-mayor",
+        "r": "Argoza",
+        "s": "Cueva Culamiña-Bárcena Mayor",
+        "page": "/rios/argoza/cueva-culamina-barcena-mayor/",
+        "note": "recorrido 66, p. 174"
+      },
+      {
+        "id": "arnauri-ibarra-orozko",
+        "r": "Arnauri",
+        "s": "Ibarra-Orozko",
+        "page": "/rios/arnauri/ibarra-orozko/",
+        "note": "recorrido 112, p. 233"
       },
       {
         "id": "ason-casas-de-ason-arredondo",
@@ -758,6 +926,111 @@
         "note": "recorrido 76, p. 165"
       },
       {
+        "id": "ayo-tiradero-facinas-los-barrios",
+        "r": "Ayo Tiradero",
+        "s": "Facinas-Los Barrios",
+        "page": "/rios/ayo-tiradero/facinas-los-barrios/",
+        "note": "recorrido 256, p. 407"
+      },
+      {
+        "id": "ayo-soto-cascadas-del-algibe",
+        "r": "Ayo. Soto",
+        "s": "Cascadas del Algibe",
+        "page": "/rios/ayo-soto/cascadas-del-algibe/",
+        "note": "recorrido 193, p. 329"
+      },
+      {
+        "id": "bayas-puente-arkarai-sarria",
+        "r": "Bayas",
+        "s": "Puente Arkarai-Sarria",
+        "page": "/rios/bayas/puente-arkarai-sarria/",
+        "note": "recorrido 123, p. 252"
+      },
+      {
+        "id": "bayas-zuazo-subijana-morillas",
+        "r": "Bayas",
+        "s": "Zuazo-Subijana/Morillas",
+        "page": "/rios/bayas/zuazo-subijana-morillas/",
+        "note": "recorrido 124, p. 241"
+      },
+      {
+        "id": "baztan-arraioz-bertiz",
+        "r": "Baztán",
+        "s": "Arraioz-Bértiz",
+        "page": "/rios/baztan/arraioz-bertiz/",
+        "note": "recorrido 121, p. 252"
+      },
+      {
+        "id": "beartzun-presa-beartzun-etxaide",
+        "r": "Beartzun",
+        "s": "Presa Beartzun-Etxaide",
+        "page": "/rios/beartzun/presa-beartzun-etxaide/",
+        "note": "recorrido 120, p. 239"
+      },
+      {
+        "id": "belelle-brea-tagornera",
+        "r": "Belelle",
+        "s": "Brea-Tagornera",
+        "page": "/rios/belelle/brea-tagornera/",
+        "note": "recorrido 1, p. 57"
+      },
+      {
+        "id": "bernesga-camplongo-villamanin",
+        "r": "Bernesga",
+        "s": "Camplongo-Villamanín",
+        "page": "/rios/bernesga/camplongo-villamanin/",
+        "note": "recorrido 25, página ilegible"
+      },
+      {
+        "id": "bernesga-carbajal-pte-san-marcos-leon",
+        "r": "Bernesga",
+        "s": "Carbajal-Pte. San Marcos (León)",
+        "page": "/rios/bernesga/carbajal-pte-san-marcos-leon/",
+        "note": "recorrido 28, página ilegible"
+      },
+      {
+        "id": "bernesga-pola-de-gordon-la-robla",
+        "r": "Bernesga",
+        "s": "Pola de Gordón-La Robla",
+        "page": "/rios/bernesga/pola-de-gordon-la-robla/",
+        "note": "recorrido 27, página ilegible"
+      },
+      {
+        "id": "bernesga-villamanin-cinera",
+        "r": "Bernesga",
+        "s": "Villamanín-Ciñera",
+        "page": "/rios/bernesga/villamanin-cinera/",
+        "note": "recorrido 26, p. 95"
+      },
+      {
+        "id": "besaya-irbienza-barcena-hoces-del-besaya",
+        "r": "Besaya",
+        "s": "Irbienza-Bárcena (Hoces del Besaya)",
+        "page": "/rios/besaya/irbienza-barcena-hoces-del-besaya/",
+        "note": "recorrido 67, p. 155"
+      },
+      {
+        "id": "besaya-molledo-las-fraguas",
+        "r": "Besaya",
+        "s": "Molledo-Las Fraguas",
+        "page": "/rios/besaya/molledo-las-fraguas/",
+        "note": "recorrido 68, p. 175"
+      },
+      {
+        "id": "besaya-presa-de-arenas-somahoz",
+        "r": "Besaya",
+        "s": "Presa de Arenas-Somahoz",
+        "page": "/rios/besaya/presa-de-arenas-somahoz/",
+        "note": "recorrido 69, p. 175"
+      },
+      {
+        "id": "boeza-la-chana-folgoso",
+        "r": "Boeza",
+        "s": "La Chana-Folgoso",
+        "page": "/rios/boeza/la-chana-folgoso/",
+        "note": "recorrido 20, p. 86"
+      },
+      {
         "id": "cabe-t1-alto-cabe",
         "r": "Cabe",
         "s": "T1 Alto Cabe",
@@ -770,6 +1043,13 @@
         "s": "Canteras de Odollo – puente de Llamas",
         "page": "/rios/cabrera/canteras-de-odollo-puente-de-llamas/",
         "note": "recorrido 17, p. 83"
+      },
+      {
+        "id": "cabriel-casas-del-rio-basta",
+        "r": "Cabriel",
+        "s": "Casas del Río-Basta",
+        "page": "/rios/cabriel/casas-del-rio-basta/",
+        "note": "recorrido 229, p. 367"
       },
       {
         "id": "cabriel-las-chorreras",
@@ -786,6 +1066,34 @@
         "note": "recorrido 225, p. 366"
       },
       {
+        "id": "cabriel-pte-cristinas-pte-villora",
+        "r": "Cabriel",
+        "s": "Pte Cristinas-Pte Villora",
+        "page": "/rios/cabriel/pte-cristinas-pte-villora/",
+        "note": "recorrido 223, p. 348"
+      },
+      {
+        "id": "calera-la-calera-del-prado-la-ventilla",
+        "r": "Calera",
+        "s": "La Calera del Prado-La Ventilla",
+        "page": "/rios/calera/la-calera-del-prado-la-ventilla/",
+        "note": "recorrido 81, p. 173"
+      },
+      {
+        "id": "cardano-cardano-de-arriba-puente-agudin",
+        "r": "Cardaño",
+        "s": "Cardaño de Arriba-Puente Agudín",
+        "page": "/rios/cardano/cardano-de-arriba-puente-agudin/",
+        "note": "recorrido 38, p. 107"
+      },
+      {
+        "id": "castril-castril-la-cerrada",
+        "r": "Castril",
+        "s": "Castril-La Cerrada",
+        "page": "/rios/castril/castril-la-cerrada/",
+        "note": "recorrido 244, p. 380"
+      },
+      {
         "id": "castril-la-malena-puente-de-lezar",
         "r": "Castril",
         "s": "La Malena – puente de Lézar",
@@ -798,6 +1106,13 @@
         "s": "Enciso – Arnedillo",
         "page": "/rios/cidacos/enciso-arnedillo/",
         "note": "recorrido 107, p. 219"
+      },
+      {
+        "id": "cua-vega-de-espinareda-s-vicente",
+        "r": "Cúa",
+        "s": "Vega de Espinareda-S. Vicente",
+        "page": "/rios/cua/vega-de-espinareda-s-vicente/",
+        "note": "recorrido 16, p. 86"
       },
       {
         "id": "cuerpo-de-hombre-valdelageve-alagon",
@@ -814,6 +1129,13 @@
         "note": "recorrido 59, p. 147"
       },
       {
+        "id": "duero-covaleda-salduero",
+        "r": "Duero",
+        "s": "Covaleda-Salduero",
+        "page": "/rios/duero/covaleda-salduero/",
+        "note": "recorrido 109, p. 222"
+      },
+      {
         "id": "ebro-alto-ebro",
         "r": "Ebro",
         "s": "Alto Ebro",
@@ -828,11 +1150,60 @@
         "note": "recorrido 88, p. 195"
       },
       {
+        "id": "ebro-pesquera-tudanca",
+        "r": "Ebro",
+        "s": "Pesquera-Tudanca",
+        "page": "/rios/ebro/pesquera-tudanca/",
+        "note": "recorrido 89, p. 222"
+      },
+      {
+        "id": "ebro-tudanca-cidad-de-ebro",
+        "r": "Ebro",
+        "s": "Tudanca-Cidad de Ebro",
+        "page": "/rios/ebro/tudanca-cidad-de-ebro/",
+        "note": "recorrido 90, p. 222"
+      },
+      {
+        "id": "ega-sta-cruz-campezo-acedo",
+        "r": "Ega",
+        "s": "Sta. Cruz Campezo-Acedo",
+        "page": "/rios/ega/sta-cruz-campezo-acedo/",
+        "note": "recorrido 125, p. 253"
+      },
+      {
         "id": "esla-t1-de-cremenes-a-sabero",
         "r": "Esla",
         "s": "T1 de Crémenes a Sabero",
         "page": "/rios/esla/t1-de-cremenes-a-sabero/",
         "note": "recorrido 36, p. 105"
+      },
+      {
+        "id": "esva-bustillo-brieves",
+        "r": "Esva",
+        "s": "Bustillo-Brieves",
+        "page": "/rios/esva/bustillo-brieves/",
+        "note": "recorrido 45, p. 136"
+      },
+      {
+        "id": "ezkurra-la-serreria-zubieta",
+        "r": "Ezkurra",
+        "s": "La Serrería-Zubieta",
+        "page": "/rios/ezkurra/la-serreria-zubieta/",
+        "note": "recorrido 119, p. 237"
+      },
+      {
+        "id": "francia-casas-del-conde-camping-francia",
+        "r": "Francia",
+        "s": "Casas del Conde-Camping Francia",
+        "page": "/rios/francia/casas-del-conde-camping-francia/",
+        "note": "recorrido 150, p. 281"
+      },
+      {
+        "id": "francia-el-ponton-casas-del-conde",
+        "r": "Francia",
+        "s": "El Pontón-Casas del Conde",
+        "page": "/rios/francia/el-ponton-casas-del-conde/",
+        "note": "recorrido 149, p. 279"
       },
       {
         "id": "barbellido-minicentral-tormes",
@@ -856,11 +1227,144 @@
         "note": "recorrido 167, p. 285"
       },
       {
+        "id": "genal-pte-algatocin-pte-gaucin",
+        "r": "Genal",
+        "s": "Pte. Algatocín-Pte. Gaucín",
+        "page": "/rios/genal/pte-algatocin-pte-gaucin/",
+        "note": "recorrido 261, p. 407"
+      },
+      {
+        "id": "genil-batan-ecija",
+        "r": "Genil",
+        "s": "Batán-Écija",
+        "page": "/rios/genil/batan-ecija/",
+        "note": "recorrido 266, p. 408"
+      },
+      {
         "id": "genil-el-tejar-palenciana",
         "r": "Genil",
         "s": "El Tejar – Palenciana",
         "page": "/rios/genil/el-tejar-palenciana/",
         "note": "recorrido 265, p. 397"
+      },
+      {
+        "id": "genil-vereda-la-estrella-toma-minicentral",
+        "r": "Genil",
+        "s": "Vereda La Estrella-Toma minicentral",
+        "page": "/rios/genil/vereda-la-estrella-toma-minicentral/",
+        "note": "recorrido 262, p. 407"
+      },
+      {
+        "id": "genil-villanueva-de-mesia-huetor-tajar",
+        "r": "Genil",
+        "s": "Villanueva de Mesía-Huétor Tájar",
+        "page": "/rios/genil/villanueva-de-mesia-huetor-tajar/",
+        "note": "recorrido 264, p. 408"
+      },
+      {
+        "id": "guadalaviar-albarracin-gea",
+        "r": "Guadalaviar",
+        "s": "Albarracín-Gea",
+        "page": "/rios/guadalaviar/albarracin-gea/",
+        "note": "recorrido 230, p. 367"
+      },
+      {
+        "id": "guadalfeo-cortijo-del-granadino-los-limones",
+        "r": "Guadalfeo",
+        "s": "Cortijo del Granadino-Los Limones",
+        "page": "/rios/guadalfeo/cortijo-del-granadino-los-limones/",
+        "note": "recorrido 269, p. 399"
+      },
+      {
+        "id": "guadalfeo-notaez-almegijar",
+        "r": "Guadalfeo",
+        "s": "Notáez-Almegíjar",
+        "page": "/rios/guadalfeo/notaez-almegijar/",
+        "note": "recorrido 268, p. 408"
+      },
+      {
+        "id": "guadalimar-puente-mocho",
+        "r": "Guadalimar",
+        "s": "Puente Mocho",
+        "page": "/rios/guadalimar/puente-mocho/",
+        "note": "recorrido 241, p. 380"
+      },
+      {
+        "id": "guadalquivir-puente-agustines-pte-romano",
+        "r": "Guadalquivir",
+        "s": "Puente Agustines-Pte. Romano",
+        "page": "/rios/guadalquivir/puente-agustines-pte-romano/",
+        "note": "recorrido 242, p. 375"
+      },
+      {
+        "id": "guadiaro-benaojan-jimera-de-libar",
+        "r": "Guadiaro",
+        "s": "Benaoján-Jimera de Libar",
+        "page": "/rios/guadiaro/benaojan-jimera-de-libar/",
+        "note": "recorrido 258, p. 395"
+      },
+      {
+        "id": "guadiaro-el-corchado-san-pablo-de-buceite",
+        "r": "Guadiaro",
+        "s": "El Corchado-San Pablo de Buceite",
+        "page": "/rios/guadiaro/el-corchado-san-pablo-de-buceite/",
+        "note": "recorrido 260, p. 407"
+      },
+      {
+        "id": "guadiaro-estacion-de-jimera-estacion-de-cortes",
+        "r": "Guadiaro",
+        "s": "Estación de Jimera-Estación de Cortes",
+        "page": "/rios/guadiaro/estacion-de-jimera-estacion-de-cortes/",
+        "note": "recorrido 259, p. 395"
+      },
+      {
+        "id": "guatizalema-nocito-embalse-de-vadiello",
+        "r": "Guatizalema",
+        "s": "Nocito-Embalse de Vadiello",
+        "page": "/rios/guatizalema/nocito-embalse-de-vadiello/",
+        "note": "recorrido 139, p. 261"
+      },
+      {
+        "id": "guatizalema-vadiello-la-almunia",
+        "r": "Guatizalema",
+        "s": "Vadiello-La Almunia",
+        "page": "/rios/guatizalema/vadiello-la-almunia/",
+        "note": "recorrido 140, p. 263"
+      },
+      {
+        "id": "hozgarganta-pte-de-las-canillas-pte-pasada-de-alcala",
+        "r": "Hozgarganta",
+        "s": "Pte. de las Cañillas-Pte. Pasada de Alcalá",
+        "page": "/rios/hozgarganta/pte-de-las-canillas-pte-pasada-de-alcala/",
+        "note": "recorrido 255, p. 406"
+      },
+      {
+        "id": "huebra-pte-cerralbo-pte-resbala",
+        "r": "Huebra",
+        "s": "Pte. Cerralbo-Pte. Resbala",
+        "page": "/rios/huebra/pte-cerralbo-pte-resbala/",
+        "note": "recorrido 142, p. 288"
+      },
+      {
+        "id": "huebra-pte-la-molinera-pte-saucelle",
+        "r": "Huebra",
+        "s": "Pte. La Molinera-Pte. Saucelle",
+        "page": "/rios/huebra/pte-la-molinera-pte-saucelle/",
+        "note": "recorrido 143, p. 275"
+      },
+      {
+        "id": "irbienza-santa-m-de-aguayo-besaya",
+        "r": "Irbienza",
+        "s": "Santa Mª de Aguayo-Besaya",
+        "page": "/rios/irbienza/santa-m-de-aguayo-besaya/",
+        "note": "recorrido 70, p. 175"
+      },
+      {
+        "id": "jalon-ola-de-grisen",
+        "r": "Jalón",
+        "s": "Ola de Grisén",
+        "page": "/rios/jalon/ola-de-grisen/",
+        "note": "recorrido 136, p. 266"
       },
       {
         "id": "jarama-puente-de-la-hiruela-vado-de-matallana",
@@ -877,11 +1381,25 @@
         "note": "recorrido 191, p. 328"
       },
       {
+        "id": "jucar-beamud-embalse-de-la-toba",
+        "r": "Júcar",
+        "s": "Beamud-Embalse de la Toba",
+        "page": "/rios/jucar/beamud-embalse-de-la-toba/",
+        "note": "recorrido 218, p. 348"
+      },
+      {
         "id": "jucar-cortados-de-villalba",
         "r": "Júcar",
         "s": "Cortados de Villalba",
         "page": "/rios/jucar/cortados-de-villalba/",
         "note": "recorrido 219, p. 343"
+      },
+      {
+        "id": "jucar-la-torre-el-chantre",
+        "r": "Júcar",
+        "s": "La Torre-El Chantre",
+        "page": "/rios/jucar/la-torre-el-chantre/",
+        "note": "recorrido 220, p. 348"
       },
       {
         "id": "jucar-tramo-dos-aguas-8km",
@@ -891,11 +1409,88 @@
         "note": "recorrido 238, p. 368"
       },
       {
+        "id": "ladrillar-piscina-ladrillar-las-mestas",
+        "r": "Ladrillar",
+        "s": "Piscina Ladrillar-Las Mestas",
+        "page": "/rios/ladrillar/piscina-ladrillar-las-mestas/",
+        "note": "recorrido 154, p. 290"
+      },
+      {
+        "id": "lambre-a-moreira-central-de-goimil",
+        "r": "Lambre",
+        "s": "A Moreira-Central de Goimil",
+        "page": "/rios/lambre/a-moreira-central-de-goimil/",
+        "note": "recorrido 2, p. 68"
+      },
+      {
+        "id": "larraun-latasa-irurtzun",
+        "r": "Larraun",
+        "s": "Latasa-Irurtzun",
+        "page": "/rios/larraun/latasa-irurtzun/",
+        "note": "recorrido 130, p. 253"
+      },
+      {
+        "id": "leitzaran-otieta-parque-de-olazar",
+        "r": "Leitzaran",
+        "s": "Otieta-Parque de Olazar",
+        "page": "/rios/leitzaran/otieta-parque-de-olazar/",
+        "note": "recorrido 118, p. 252"
+      },
+      {
+        "id": "leitzaran-presa-bertxin-central-electrica",
+        "r": "Leitzaran",
+        "s": "Presa Bertxin-Central Eléctrica",
+        "page": "/rios/leitzaran/presa-bertxin-central-electrica/",
+        "note": "recorrido 117, p. 235"
+      },
+      {
+        "id": "leza-soto-en-cameros-leza-de-rio-leza",
+        "r": "Leza",
+        "s": "Soto en Cameros-Leza de Río Leza",
+        "page": "/rios/leza/soto-en-cameros-leza-de-rio-leza/",
+        "note": "recorrido 106, p. 217"
+      },
+      {
+        "id": "luna-vega-de-los-caballeros-la-magdalena",
+        "r": "Luna",
+        "s": "Vega de los Caballeros-La Magdalena",
+        "page": "/rios/luna/vega-de-los-caballeros-la-magdalena/",
+        "note": "recorrido 23, página ilegible"
+      },
+      {
+        "id": "manzanares-charca-verde-el-tranco",
+        "r": "Manzanares",
+        "s": "Charca Verde-El Tranco",
+        "page": "/rios/manzanares/charca-verde-el-tranco/",
+        "note": "recorrido 187, p. 321"
+      },
+      {
+        "id": "meruelo-herreria-molinaseca",
+        "r": "Meruelo",
+        "s": "Herrería-Molinaseca",
+        "page": "/rios/meruelo/herreria-molinaseca/",
+        "note": "recorrido 19, p. 86"
+      },
+      {
+        "id": "miera-puente-de-la-hoz-rubalcaba",
+        "r": "Miera",
+        "s": "Puente de la Hoz-Rubalcaba",
+        "page": "/rios/miera/puente-de-la-hoz-rubalcaba/",
+        "note": "recorrido 74, p. 161"
+      },
+      {
         "id": "mijares-clasico-el-chorro-estrecho-chillapajaros",
         "r": "Mijares",
         "s": "Clásico- El chorro - Estrecho Chillapajaros",
         "page": "/rios/mijares/clasico-el-chorro-estrecho-chillapajaros/",
         "note": "recorrido 236, p. 363"
+      },
+      {
+        "id": "mundo-agramon",
+        "r": "Mundo",
+        "s": "Agramón",
+        "page": "/rios/mundo/agramon/",
+        "note": "recorrido 250, p. 382"
       },
       {
         "id": "najerilla-salto-de-la-manta-central-electrica-de-anguiano",
@@ -905,6 +1500,41 @@
         "note": "recorrido 94, p. 203"
       },
       {
+        "id": "nalon-cueva-deboyo-embalse-de-tanes",
+        "r": "Nalón",
+        "s": "Cueva Deboyo-Embalse de Tanes",
+        "page": "/rios/nalon/cueva-deboyo-embalse-de-tanes/",
+        "note": "recorrido 47, p. 136"
+      },
+      {
+        "id": "narla-outeiro-piscifactoria-de-ombreiro",
+        "r": "Narla",
+        "s": "Outeiro-Piscifactoría de Ombreiro",
+        "page": "/rios/narla/outeiro-piscifactoria-de-ombreiro/",
+        "note": "recorrido 9, p. 68"
+      },
+      {
+        "id": "nervion-llodio-ugao",
+        "r": "Nervión",
+        "s": "Llodio-Ugao",
+        "page": "/rios/nervion/llodio-ugao/",
+        "note": "recorrido 113, p. 250"
+      },
+      {
+        "id": "nervion-los-infiernos-delica",
+        "r": "Nervión",
+        "s": "Los Infiernos (Délica)",
+        "page": "/rios/nervion/los-infiernos-delica/",
+        "note": "recorrido 114, p. 251"
+      },
+      {
+        "id": "oiardo-salto-de-gujuli-rio-altube",
+        "r": "Oiardo",
+        "s": "Salto de Gujuli-Río Altube",
+        "page": "/rios/oiardo/salto-de-gujuli-rio-altube/",
+        "note": "recorrido 111, p. 250"
+      },
+      {
         "id": "oitaven-t3-clasico-presa-de-eiras-aranza",
         "r": "Oitavén",
         "s": "T3 Clásico: presa de Eiras – Aranza",
@@ -912,11 +1542,123 @@
         "note": "anexo II, p. 416"
       },
       {
+        "id": "oja-minicentral-del-aguila-azarrulla",
+        "r": "Oja",
+        "s": "Minicentral del Águila-Azarrulla",
+        "page": "/rios/oja/minicentral-del-aguila-azarrulla/",
+        "note": "recorrido 92, p. 199"
+      },
+      {
+        "id": "orbigo-alcoba-santa-marina",
+        "r": "Órbigo",
+        "s": "Alcoba-Santa Marina",
+        "page": "/rios/orbigo/alcoba-santa-marina/",
+        "note": "recorrido 24, página ilegible"
+      },
+      {
+        "id": "ouro-balsa-frexulfe",
+        "r": "Ouro",
+        "s": "Balsa-Frexulfe",
+        "page": "/rios/ouro/balsa-frexulfe/",
+        "note": "recorrido 8, p. 67"
+      },
+      {
+        "id": "pajares-puente-de-los-fierros-pola-de-lena",
+        "r": "Pajares",
+        "s": "Puente de los Fierros-Pola de Lena",
+        "page": "/rios/pajares/puente-de-los-fierros-pola-de-lena/",
+        "note": "recorrido 46, p. 136"
+      },
+      {
+        "id": "pas-vega-de-pas-ontaneda",
+        "r": "Pas",
+        "s": "Vega de Pas-Ontaneda",
+        "page": "/rios/pas/vega-de-pas-ontaneda/",
+        "note": "recorrido 73, p. 175"
+      },
+      {
+        "id": "pilona-infiesto-sevares",
+        "r": "Piloña",
+        "s": "Infiesto-Sevares",
+        "page": "/rios/pilona/infiesto-sevares/",
+        "note": "recorrido 48, p. 136"
+      },
+      {
+        "id": "pilona-sevares-arriondas",
+        "r": "Piloña",
+        "s": "Sevares-Arriondas",
+        "page": "/rios/pilona/sevares-arriondas/",
+        "note": "recorrido 49, p. 136"
+      },
+      {
         "id": "piqueras-presa-de-pajares-cruce-de-villoslada",
         "r": "Piqueras",
         "s": "Presa de Pajares – cruce de Villoslada",
         "page": "/rios/piqueras/presa-de-pajares-cruce-de-villoslada/",
         "note": "recorrido 104, p. 215"
+      },
+      {
+        "id": "pisuerga-arbejal-liguerzana",
+        "r": "Pisuerga",
+        "s": "Arbejal-Ligüerzana",
+        "page": "/rios/pisuerga/arbejal-liguerzana/",
+        "note": "recorrido 39, p. 110"
+      },
+      {
+        "id": "pisuerga-canon-de-la-horadada",
+        "r": "Pisuerga",
+        "s": "Cañón de La Horadada",
+        "page": "/rios/pisuerga/canon-de-la-horadada/",
+        "note": "recorrido 40, p. 110"
+      },
+      {
+        "id": "porcia-castro-llagar",
+        "r": "Porcia",
+        "s": "Castro-Llagar",
+        "page": "/rios/porcia/castro-llagar/",
+        "note": "recorrido 41, p. 136"
+      },
+      {
+        "id": "ramacastanas-cta-santa-cruz-playas-blancas",
+        "r": "Ramacastañas",
+        "s": "Cta. Santa Cruz-Playas Blancas",
+        "page": "/rios/ramacastanas/cta-santa-cruz-playas-blancas/",
+        "note": "recorrido 176, página ilegible"
+      },
+      {
+        "id": "ramacastanas-playas-blancas-ramacastanas",
+        "r": "Ramacastañas",
+        "s": "Playas Blancas-Ramacastañas",
+        "page": "/rios/ramacastanas/playas-blancas-ramacastanas/",
+        "note": "recorrido 177, página ilegible"
+      },
+      {
+        "id": "ramacastanas-ramacastanas-cuevas-del-aguila",
+        "r": "Ramacastañas",
+        "s": "Ramacastañas-Cuevas del Águila",
+        "page": "/rios/ramacastanas/ramacastanas-cuevas-del-aguila/",
+        "note": "recorrido 178, página ilegible"
+      },
+      {
+        "id": "razon-el-chorron",
+        "r": "Razón",
+        "s": "El Chorrón",
+        "page": "/rios/razon/el-chorron/",
+        "note": "recorrido 108, p. 221"
+      },
+      {
+        "id": "riv-de-huelva-presa-de-zufre-cola-la-minilla",
+        "r": "Riv. de Huelva",
+        "s": "Presa de Zufre-Cola La Minilla",
+        "page": "/rios/riv-de-huelva/presa-de-zufre-cola-la-minilla/",
+        "note": "recorrido 251, p. 391"
+      },
+      {
+        "id": "riv-de-huesna-slalom-villanueva-del-rio-y-minas",
+        "r": "Riv. de Huesna",
+        "s": "Slalom Villanueva del Río y Minas",
+        "page": "/rios/riv-de-huesna/slalom-villanueva-del-rio-y-minas/",
+        "note": "recorrido 252, p. 406"
       },
       {
         "id": "saja-t1-de-pozo-del-amo-a-saja",
@@ -940,11 +1682,39 @@
         "note": "recorrido 65, p. 174"
       },
       {
+        "id": "sasoango-sasoango-arga",
+        "r": "Sasoango",
+        "s": "Sasoango-Arga",
+        "page": "/rios/sasoango/sasoango-arga/",
+        "note": "recorrido 133, p. 254"
+      },
+      {
+        "id": "segura-azud-del-menju-blanca",
+        "r": "Segura",
+        "s": "Azud del Menjú-Blanca",
+        "page": "/rios/segura/azud-del-menju-blanca/",
+        "note": "recorrido 249, p. 381"
+      },
+      {
         "id": "segura-canon-de-almadenes",
         "r": "Segura",
         "s": "Cañón de Almadenes",
         "page": "/rios/segura/canon-de-almadenes/",
         "note": "recorrido 248, p. 379"
+      },
+      {
+        "id": "segura-parolis-la-gralla",
+        "r": "Segura",
+        "s": "Parolis-La Gralla",
+        "page": "/rios/segura/parolis-la-gralla/",
+        "note": "recorrido 245, p. 380"
+      },
+      {
+        "id": "segura-presa-fuensanta-cola-cenajo",
+        "r": "Segura",
+        "s": "Presa Fuensanta-Cola Cenajo",
+        "page": "/rios/segura/presa-fuensanta-cola-cenajo/",
+        "note": "recorrido 246, p. 381"
       },
       {
         "id": "sella-arrudo-los-estayos",
@@ -968,11 +1738,102 @@
         "note": "recorrido 56, p. 131"
       },
       {
+        "id": "serpis-lorcha-villalonga",
+        "r": "Serpis",
+        "s": "Lorcha-Villalonga",
+        "page": "/rios/serpis/lorcha-villalonga/",
+        "note": "recorrido 239, p. 365"
+      },
+      {
+        "id": "seta-pte-a-quatretondeta-pte-a-benilloba",
+        "r": "Seta",
+        "s": "Pte. a Quatretondeta-Pte. a Benilloba",
+        "page": "/rios/seta/pte-a-quatretondeta-pte-a-benilloba/",
+        "note": "recorrido 240, p. 368"
+      },
+      {
+        "id": "sorbe-peromingo-molino-de-umbralejo",
+        "r": "Sorbe",
+        "s": "Peromingo-Molino de Umbralejo",
+        "page": "/rios/sorbe/peromingo-molino-de-umbralejo/",
+        "note": "recorrido 197, p. 330"
+      },
+      {
+        "id": "sorbe-pista-cantalojas-peromingo",
+        "r": "Sorbe",
+        "s": "Pista Cantalojas-Peromingo",
+        "page": "/rios/sorbe/pista-cantalojas-peromingo/",
+        "note": "recorrido 196, p. 327"
+      },
+      {
+        "id": "sorbe-pozo-de-los-ramos-muriel",
+        "r": "Sorbe",
+        "s": "Pozo de los Ramos-Muriel",
+        "page": "/rios/sorbe/pozo-de-los-ramos-muriel/",
+        "note": "recorrido 199, p. 330"
+      },
+      {
+        "id": "tajo-carrascosa-trillo",
+        "r": "Tajo",
+        "s": "Carrascosa-Trillo",
+        "page": "/rios/tajo/carrascosa-trillo/",
+        "note": "recorrido 209, p. 346"
+      },
+      {
         "id": "tajo-fuente-de-la-falaguera-puente-de-san-pedro",
         "r": "Tajo",
         "s": "Fuente de la Falaguera – puente de San Pedro",
         "page": "/rios/tajo/fuente-de-la-falaguera-puente-de-san-pedro/",
         "note": "recorrido 205, p. 339"
+      },
+      {
+        "id": "tajo-ocentejo-pte-de-valtablado",
+        "r": "Tajo",
+        "s": "Ocentejo-Pte. de Valtablado",
+        "page": "/rios/tajo/ocentejo-pte-de-valtablado/",
+        "note": "recorrido 207, p. 346"
+      },
+      {
+        "id": "tajo-presa-del-campillo-ocentejo",
+        "r": "Tajo",
+        "s": "Presa del Campillo-Ocentejo",
+        "page": "/rios/tajo/presa-del-campillo-ocentejo/",
+        "note": "recorrido 206, p. 346"
+      },
+      {
+        "id": "tajo-pte-valtablado-carrascosa",
+        "r": "Tajo",
+        "s": "Pte. Valtablado-Carrascosa",
+        "page": "/rios/tajo/pte-valtablado-carrascosa/",
+        "note": "recorrido 208, p. 346"
+      },
+      {
+        "id": "tanea-las-rampas",
+        "r": "Tanea",
+        "s": "Las Rampas",
+        "page": "/rios/tanea/las-rampas/",
+        "note": "recorrido 61, p. 149"
+      },
+      {
+        "id": "tanea-quintanilla-embalse-de-palombera",
+        "r": "Tanea",
+        "s": "Quintanilla-Embalse de Palombera",
+        "page": "/rios/tanea/quintanilla-embalse-de-palombera/",
+        "note": "recorrido 62, p. 174"
+      },
+      {
+        "id": "torio-hoces-de-vegacervera",
+        "r": "Torío",
+        "s": "Hoces de Vegacervera",
+        "page": "/rios/torio/hoces-de-vegacervera/",
+        "note": "recorrido 29, p. 97"
+      },
+      {
+        "id": "torio-villanueva-del-arbol-leon",
+        "r": "Torío",
+        "s": "Villanueva del Árbol-León",
+        "page": "/rios/torio/villanueva-del-arbol-leon/",
+        "note": "recorrido 30, p. 108"
       },
       {
         "id": "tormes-el-barco-de-avila-puente-congosto",
@@ -987,6 +1848,13 @@
         "s": "Navamediana – puente de Bohoyo",
         "page": "/rios/tormes/navamediana-puente-de-bohoyo/",
         "note": "recorrido 161, p. 283"
+      },
+      {
+        "id": "tormes-presa-sta-teresa-alba-de-tormes",
+        "r": "Tormes",
+        "s": "Presa Sta. Teresa-Alba de Tormes",
+        "page": "/rios/tormes/presa-sta-teresa-alba-de-tormes/",
+        "note": "recorrido 164, p. 292"
       },
       {
         "id": "tormes-puente-del-duque-puente-de-navalperal",
@@ -1010,11 +1878,74 @@
         "note": "recorrido 271, p. 403"
       },
       {
+        "id": "trevelez-trevelez-cortijo-del-rascal",
+        "r": "Trevélez",
+        "s": "Trevélez-Cortijo del Rascal",
+        "page": "/rios/trevelez/trevelez-cortijo-del-rascal/",
+        "note": "recorrido 270, p. 401"
+      },
+      {
+        "id": "trueba-las-hoyas-puente-badondo",
+        "r": "Trueba",
+        "s": "Las Hoyas-Puente Badondo",
+        "page": "/rios/trueba/las-hoyas-puente-badondo/",
+        "note": "recorrido 91, p. 197"
+      },
+      {
+        "id": "tuela-castrelos-hermisende",
+        "r": "Tuela",
+        "s": "Castrelos-Hermisende",
+        "page": "/rios/tuela/castrelos-hermisende/",
+        "note": "recorrido 22, p. 86"
+      },
+      {
+        "id": "tuela-ermita-de-la-tuiza-castrelos",
+        "r": "Tuela",
+        "s": "Ermita de La Tuiza-Castrelos",
+        "page": "/rios/tuela/ermita-de-la-tuiza-castrelos/",
+        "note": "recorrido 21, p. 85"
+      },
+      {
         "id": "turia-la-caballera-zagra",
         "r": "Turia",
         "s": "La Caballera – Zagra",
         "page": "/rios/turia/la-caballera-zagra/",
         "note": "recorrido 233, p. 361"
+      },
+      {
+        "id": "ubagua-nacedero-riezu",
+        "r": "Ubagua",
+        "s": "Nacedero-Riezu",
+        "page": "/rios/ubagua/nacedero-riezu/",
+        "note": "recorrido 128, p. 245"
+      },
+      {
+        "id": "ubrique-trasvase-guadiaro-los-hurones",
+        "r": "Ubrique",
+        "s": "Trasvase Guadiaro-Los Hurones",
+        "page": "/rios/ubrique/trasvase-guadiaro-los-hurones/",
+        "note": "recorrido 257, p. 407"
+      },
+      {
+        "id": "urbion-las-juntas-charco-de-las-ranas",
+        "r": "Urbión",
+        "s": "Las Juntas-Charco de las Ranas",
+        "page": "/rios/urbion/las-juntas-charco-de-las-ranas/",
+        "note": "recorrido 95, p. 205"
+      },
+      {
+        "id": "urola-zumarraga-azkoitia",
+        "r": "Urola",
+        "s": "Zumárraga-Azkoitia",
+        "page": "/rios/urola/zumarraga-azkoitia/",
+        "note": "recorrido 116, p. 251"
+      },
+      {
+        "id": "valcarce-trabadelos-villafranca-bierzo",
+        "r": "Valcarce",
+        "s": "Trabadelos-Villafranca Bierzo",
+        "page": "/rios/valcarce/trabadelos-villafranca-bierzo/",
+        "note": "recorrido 11, p. 86"
       }
     ]
   },
@@ -3403,6 +4334,14 @@
         "byRiver": true
       },
       {
+        "id": "noguera-pallaresa-escalo-pte-aidi",
+        "r": "Noguera Pallaresa",
+        "s": "Escaló - Pte Aidí",
+        "page": "/rios/noguera-pallaresa/escalo-pte-aidi/",
+        "note": null,
+        "byRiver": true
+      },
+      {
         "id": "noguera-pallaresa-eslalom-camp-regates-aiguerola-curso-packraft-rowild",
         "r": "Noguera Pallaresa",
         "s": "Eslálom Camp regates Aigüerola - Curso Packraft Rowild",
@@ -3471,6 +4410,14 @@
         "r": "Segre",
         "s": "Aiguabarreig Cinca-Segre a Mequinensa",
         "page": "/rios/segre/aiguabarreig-cinca-segre-a-mequinensa/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "segre-balaguer-lleida",
+        "r": "Segre",
+        "s": "Balaguer - Lleida",
+        "page": "/rios/segre/balaguer-lleida/",
         "note": null,
         "byRiver": true
       },
@@ -3840,6 +4787,14 @@
     "ours": true,
     "tramos": [
       {
+        "id": "alagon-puentes-del-alagon-camping-francia",
+        "r": "Alagón",
+        "s": "Puentes del Alagón-Camping Francia",
+        "page": "/rios/alagon/puentes-del-alagon-camping-francia/",
+        "note": null,
+        "byRiver": true
+      },
+      {
         "id": "alagon-camping-francia-cabaloria",
         "r": "Alagón",
         "s": "S3 · Sotoserrano – Cabaloria",
@@ -3881,6 +4836,14 @@
         "s": "S8 · Rincón del Obispo – Coria",
         "page": "/rios/alagon/s8-rincon-del-obispo-coria/",
         "note": "sector 8, p. 330"
+      },
+      {
+        "id": "alagon-san-esteban-puentes-del-alagon",
+        "r": "Alagón",
+        "s": "San Esteban-Puentes del Alagón",
+        "page": "/rios/alagon/san-esteban-puentes-del-alagon/",
+        "note": null,
+        "byRiver": true
       },
       {
         "id": "alberche-el-inefable",
@@ -4196,6 +5159,30 @@
         "note": "sector 1, p. 550"
       },
       {
+        "id": "sorbe-peromingo-molino-de-umbralejo",
+        "r": "Sorbe",
+        "s": "Peromingo-Molino de Umbralejo",
+        "page": "/rios/sorbe/peromingo-molino-de-umbralejo/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "sorbe-pista-cantalojas-peromingo",
+        "r": "Sorbe",
+        "s": "Pista Cantalojas-Peromingo",
+        "page": "/rios/sorbe/pista-cantalojas-peromingo/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "sorbe-pozo-de-los-ramos-muriel",
+        "r": "Sorbe",
+        "s": "Pozo de los Ramos-Muriel",
+        "page": "/rios/sorbe/pozo-de-los-ramos-muriel/",
+        "note": null,
+        "byRiver": true
+      },
+      {
         "id": "sorbe-s2-zarzuela-de-galve-pozo-de-los-ramos",
         "r": "Sorbe",
         "s": "S2 · Zarzuela de Galve – Pozo de los Ramos",
@@ -4210,10 +5197,42 @@
         "note": "sector 4, p. 562"
       },
       {
+        "id": "tajo-carrascosa-trillo",
+        "r": "Tajo",
+        "s": "Carrascosa-Trillo",
+        "page": "/rios/tajo/carrascosa-trillo/",
+        "note": null,
+        "byRiver": true
+      },
+      {
         "id": "tajo-fuente-de-la-falaguera-puente-de-san-pedro",
         "r": "Tajo",
         "s": "Fuente de la Falaguera – puente de San Pedro",
         "page": "/rios/tajo/fuente-de-la-falaguera-puente-de-san-pedro/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tajo-ocentejo-pte-de-valtablado",
+        "r": "Tajo",
+        "s": "Ocentejo-Pte. de Valtablado",
+        "page": "/rios/tajo/ocentejo-pte-de-valtablado/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tajo-presa-del-campillo-ocentejo",
+        "r": "Tajo",
+        "s": "Presa del Campillo-Ocentejo",
+        "page": "/rios/tajo/presa-del-campillo-ocentejo/",
+        "note": null,
+        "byRiver": true
+      },
+      {
+        "id": "tajo-pte-valtablado-carrascosa",
+        "r": "Tajo",
+        "s": "Pte. Valtablado-Carrascosa",
+        "page": "/rios/tajo/pte-valtablado-carrascosa/",
         "note": null,
         "byRiver": true
       },

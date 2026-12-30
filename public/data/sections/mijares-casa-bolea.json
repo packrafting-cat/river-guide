@@ -1,0 +1,87 @@
+{
+  "id": "mijares-casa-bolea",
+  "river": "Mijares",
+  "section": "Casa Bolea",
+  "country": "España",
+  "region": "Comunitat Valenciana",
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": null,
+  "end": null,
+  "km": 8,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "III-IV (X)",
+  "gmin": 3,
+  "gmax": 4,
+  "grades": [
+    {
+      "src": "Packrafting.cat",
+      "g": "III-IV (X)",
+      "max": 4
+    },
+    {
+      "src": "whitewater.guide",
+      "g": "III-IV (X)",
+      "max": 4
+    }
+  ],
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1072
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {},
+  "zones": [
+    "Comunitat Valenciana"
+  ],
+  "countries": null,
+  "track": null,
+  "page": "/rios/mijares/casa-bolea/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 2,
+    "max": 2.5,
+    "text": "2–2,5 h",
+    "basis": "distancia y dificultad"
+  },
+  "experts": [
+    {
+      "id": "carlos-izquierdo",
+      "name": "Carlos Izquierdo",
+      "avatar": null,
+      "why": null,
+      "contact": null
+    }
+  ]
+}

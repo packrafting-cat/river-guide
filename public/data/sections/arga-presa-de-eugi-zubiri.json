@@ -1,0 +1,125 @@
+{
+  "id": "arga-presa-de-eugi-zubiri",
+  "river": "Arga",
+  "section": "Presa de Eugi-Zubiri",
+  "country": "España",
+  "region": null,
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": null,
+  "end": null,
+  "km": 5.5,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "books": [
+    {
+      "id": "al-sur-del-pirineo",
+      "title": "Al sur del Pirineo",
+      "note": "recorrido 132, p. 253",
+      "author": "Fernando Alonso y Mario Calvo",
+      "year": "2013",
+      "lang": "Castellano",
+      "cover": "/img/libros/al-sur-del-pirineo.jpg",
+      "ours": true
+    }
+  ],
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "grades": [
+    {
+      "src": "Al sur del Pirineo",
+      "g": "III",
+      "max": 3
+    },
+    {
+      "src": "whitewater.guide",
+      "g": "III",
+      "max": 3
+    }
+  ],
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 953
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": "4",
+    "good": "12",
+    "max": "20",
+    "units": "m³/s",
+    "ranges": [
+      {
+        "src": "Rivermap",
+        "on": "q",
+        "min": 4,
+        "gmin": 6,
+        "gmax": 16,
+        "max": 20
+      },
+      {
+        "src": "whitewater.guide",
+        "on": "q",
+        "min": 4,
+        "max": 20,
+        "gmin": 7,
+        "gmax": 15
+      }
+    ],
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "00b08b6a-ac22-48ed-8b10-5b8be2b4ca31",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/00b08b6a-ac22-48ed-8b10-5b8be2b4ca31"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1571"
+  },
+  "zones": [],
+  "countries": null,
+  "track": null,
+  "page": "/rios/arga/presa-de-eugi-zubiri/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": {
+    "min": 1,
+    "max": 1.5,
+    "text": "1–1,5 h",
+    "basis": "distancia y dificultad"
+  }
+}
