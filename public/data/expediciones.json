@@ -115,13 +115,7 @@
         "g": "II-III (IV)",
         "k": 10,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMXAlLMtqr2i1sVcYGKfXMCCJmOBsVYTCL6R9FcMamZFeJqtJHy4oYPoPNj6lcoNfCqA8AFYorP9tieeT2mS23A0wwJSFMZoMP2HewjqOZMCbqbt0eyJS1hzQ6cr_YNNt1AOMQ25zfPjJEnJ2Q8BzXZlQ=w1600-h1600-no-gm",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-12-27",
-            "u": "https://photos.app.goo.gl/8myJWhHTcHkRESMg6"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "ulla-t3-tramo-bajo-ulla-tramo-comercial-des-del-area-del-xirimbao",
@@ -131,13 +125,7 @@
         "g": "II",
         "k": 7.9,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPE3r0A7OO98w4ALAFhOJO2wjKapsSaMDpA5-1gvp5HihkAwaArDicWj3zPGa7h7VBr7EzCZjKd0WDTGz9eClNRqy-eWBeI04D_-DMC8jAYTOGrS3aIL5wQmGYv9GCwR8hdFFLQPfFLZwt2SEJDXE70HQ=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2026-12-28",
-            "u": "https://photos.app.goo.gl/vk6hkVzPL6hVU8T97"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "mino-t2-de-melgacao-a-arbo-frontera-con-portugal",
@@ -147,13 +135,7 @@
         "g": "II-III",
         "k": 2.2,
         "im": null,
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-12-29",
-            "u": "https://photos.app.goo.gl/nje7HtAFTaHppo9i7"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "deza-de-cernadela-al-puente-de-forjados-brey-s-l-tramo-interesante-del-bajo-deza",
@@ -163,12 +145,40 @@
         "g": "IV",
         "k": 5.5,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMiojNomNd_KykjpK921dnjM-qqPMoY6ztdHMdmGo8us2rlwJfLEzm1Gpdeyk98N5SKSq1vIC1BvOdFny0NZPDIl4PcgNG2N0T1u8nVruKB5G_AbmRU",
-        "b": 2,
+        "b": 2
+      }
+    ],
+    "log": [
+      {
+        "d": "2026-12-27",
+        "id": "lor-tramo-bajo-iv-continuado-confluencia-rio-sil",
+        "k": 10,
         "f": [
-          {
-            "d": "2026-12-30",
-            "u": "https://photos.app.goo.gl/5nTt4Mm11CFnZYgu9"
-          }
+          "https://photos.app.goo.gl/8myJWhHTcHkRESMg6"
+        ]
+      },
+      {
+        "d": "2026-12-28",
+        "id": "ulla-t3-tramo-bajo-ulla-tramo-comercial-des-del-area-del-xirimbao",
+        "k": 7.9,
+        "f": [
+          "https://photos.app.goo.gl/vk6hkVzPL6hVU8T97"
+        ]
+      },
+      {
+        "d": "2026-12-29",
+        "id": "mino-t2-de-melgacao-a-arbo-frontera-con-portugal",
+        "k": 2.2,
+        "f": [
+          "https://photos.app.goo.gl/nje7HtAFTaHppo9i7"
+        ]
+      },
+      {
+        "d": "2026-12-30",
+        "id": "deza-de-cernadela-al-puente-de-forjados-brey-s-l-tramo-interesante-del-bajo-deza",
+        "k": 6.5,
+        "f": [
+          "https://photos.app.goo.gl/5nTt4Mm11CFnZYgu9"
         ]
       }
     ]
@@ -226,13 +236,7 @@
         "g": "III",
         "k": 9.7,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPd3Gt_0t1wQTYNruAv9vUWi2UlOIsxLqxxEWxLJcpI7DhK8VkwIEt-KF2-snX1wHxOdB7Fvsneb8dvjt9jEu8e9aRyQJH9BiOWXUpfqnsnasUmhjID",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-11-20",
-            "u": "https://photos.app.goo.gl/1AP3FmAh7KsbQRTR7"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "alaknanda-t2-middle-alaknanda",
@@ -242,13 +246,7 @@
         "g": "III",
         "k": 17.3,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMTdRvM_gKKLMCMwokunNUpa5Uv15W2Zozp6rn9d7JFpJ49BfKv3JLYEadxEKBuWzVio8Cs88DryQCrR5IAE_DPi-gRqbldTg9oWLu7tddr5ScfftuT7yQF2MQbTSL1uWptErn7EuXHGca-UfuzYIwmSw=w1600-h1600-no-gm",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-11-19",
-            "u": "https://photos.app.goo.gl/g2QCiZoqo4xQoSUL6"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "pindar-t2-lower-pindar",
@@ -258,13 +256,7 @@
         "g": "III-IV",
         "k": 28,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNcs8sTOnBphIqk2WXRS4wWL7XN94JU67XULCbj1LWIw-H-CMtQ_sb_A7rd4lOeGO4WG315Y0p4KIvKxj9nA0VG9MSRsBGmy9M7xmo_6_lRkWvXihveVJfYELhPuJjVvE6kQfTszLfHYRgF9YRCZ54bxQ=w1600-h1600-no-gm",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-11-18",
-            "u": "https://photos.app.goo.gl/6JJMVHQfqceA1n476"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "pindar-t1-upper-pindar",
@@ -284,17 +276,7 @@
         "g": "III-IV",
         "k": 29.3,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPOzV0ipsmbn-iej6L2YP0Bi3Zm5Aq0GyblRAfXEosWiit57cMqiDDx2uTxNbCjOAWzBESnUJjEotnkBZ-IXZkiCVM5LvxJso_E-_vLHZLTJceISql8r8AbV1-oW5D7oiVVUC1E_sLOjxdhGS8O3vinAw=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2026-11-15",
-            "u": "https://photos.app.goo.gl/1zD5CccdL5NVwZvt6"
-          },
-          {
-            "d": "2026-11-15",
-            "u": "https://photos.app.goo.gl/15xo5ehENYkVt8kD8"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "ganges-dia-2-wet-ganges-expedition-india",
@@ -304,13 +286,7 @@
         "g": "II",
         "k": 15,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNvpXuDoZ15O3-VbTXIu0rqL1Ot9dIOdbtJnh3EfORHX58LrtE5lK-HUlsvA957zlwgXw6p6CJF-w_olLcxdiEbaEQW0Z6ZiaU_Pn26qqqpjpSULJ8gnb8aWipYkQaCJLZaap-N8QlSxEoKXzkx7AF-rA=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2026-11-14",
-            "u": "https://photos.app.goo.gl/p2QczRdpuNApcE7j9"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "alaknanda-ganges-dia-1-wet-ganges-expedition-india",
@@ -320,13 +296,7 @@
         "g": "III",
         "k": 29.8,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPLk922pJ9sbNVZZDyuOY79Rchunyw1T2Gv1WeBVnYqv35-X66FPlAn9YV9_tJXsDXzeWa1IiiSaRKIxfm2fDHgNIfYvpSiW7kJ95lrDN6moyFspBiRa3SmIFhg3L7AvYOlUSBHE2Iw0XVXEmdbhKRYgQ=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2026-11-13",
-            "u": "https://photos.app.goo.gl/Ba1wsZXyosFjnGWx5"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "bhagirathi-t2-lower-bhagirathi-de-koteshwar-dam-to-devprayag-ganges",
@@ -336,17 +306,7 @@
         "g": "IV",
         "k": 21.7,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMVunkiYOOuYIek6GE7734-TX3Wae1X1JY62ZD0YSbX2Rlq5eX7zm9VyZnVTKg05NCa9sQJ_249UFciCSX8CLcnqYdGSiOtU_oliXZjyHy4AVGT1LPz1tiIT-7MtVzOvgKIIoKyolTCyMG-6djrqr34VQ=w1600-h1600-no-gm",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-11-11",
-            "u": "https://photos.app.goo.gl/xC21EyjTN8ni1iX58"
-          },
-          {
-            "d": "2026-11-11",
-            "u": "https://photos.app.goo.gl/1utMnX57t6PEyN4u8"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "alaknanda-t3-lower-alaknanda",
@@ -356,17 +316,7 @@
         "g": "III",
         "k": 17,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMFF_Ua8bl4kQKxUegXWJMqYS0oLz49_muOw7jOa1aSU1NVCWKOZW9Au9gXtCnA6z29zezx9dqDe1uiGM-osxKLp0cVqGza7jcwGvkCKI7jH7Mi3eorHOZtRctwylnDiQX2NSuxvYRsoUvHqokpxVD8Dw=w1600-h1600-no-gm",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-11-10",
-            "u": "https://photos.app.goo.gl/j6PhNjb16BsMYDqZ8"
-          },
-          {
-            "d": "2026-11-10",
-            "u": "https://photos.app.goo.gl/Ba1wsZXyosFjnGWx5"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "ganges-t3-shivpuri-to-rishikesh-clase-ii-iii",
@@ -376,16 +326,93 @@
         "g": "II-III",
         "k": 10.7,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMVunkiYOOuYIek6GE7734-TX3Wae1X1JY62ZD0YSbX2Rlq5eX7zm9VyZnVTKg05NCa9sQJ_249UFciCSX8CLcnqYdGSiOtU_oliXZjyHy4AVGT1LPz1tiIT-7MtVzOvgKIIoKyolTCyMG-6djrqr34VQ=w1600-h1600-no-gm",
-        "b": 2,
+        "b": 2
+      }
+    ],
+    "log": [
+      {
+        "d": "2026-11-09",
+        "id": "ganges-t3-shivpuri-to-rishikesh-clase-ii-iii",
+        "k": 9.2,
         "f": [
-          {
-            "d": "2026-11-09",
-            "u": "https://photos.app.goo.gl/15xo5ehENYkVt8kD8"
-          },
-          {
-            "d": "2026-11-09",
-            "u": "https://photos.app.goo.gl/1zD5CccdL5NVwZvt6"
-          }
+          "https://photos.app.goo.gl/15xo5ehENYkVt8kD8",
+          "https://photos.app.goo.gl/1zD5CccdL5NVwZvt6"
+        ]
+      },
+      {
+        "d": "2026-11-10",
+        "id": "alaknanda-t3-lower-alaknanda",
+        "k": 17,
+        "f": [
+          "https://photos.app.goo.gl/j6PhNjb16BsMYDqZ8",
+          "https://photos.app.goo.gl/Ba1wsZXyosFjnGWx5"
+        ]
+      },
+      {
+        "d": "2026-11-11",
+        "id": "bhagirathi-t2-lower-bhagirathi-de-koteshwar-dam-to-devprayag-ganges",
+        "k": 21.7,
+        "f": [
+          "https://photos.app.goo.gl/xC21EyjTN8ni1iX58",
+          "https://photos.app.goo.gl/1utMnX57t6PEyN4u8"
+        ]
+      },
+      {
+        "d": "2026-11-12",
+        "id": "bhagirathi-t2-lower-bhagirathi-de-koteshwar-dam-to-devprayag-ganges",
+        "k": 21.7,
+        "f": [
+          "https://photos.app.goo.gl/xC21EyjTN8ni1iX58",
+          "https://photos.app.goo.gl/1utMnX57t6PEyN4u8"
+        ]
+      },
+      {
+        "d": "2026-11-13",
+        "id": "alaknanda-ganges-dia-1-wet-ganges-expedition-india",
+        "k": 29.8,
+        "f": [
+          "https://photos.app.goo.gl/Ba1wsZXyosFjnGWx5"
+        ]
+      },
+      {
+        "d": "2026-11-14",
+        "id": "ganges-dia-2-wet-ganges-expedition-india",
+        "k": 15,
+        "f": [
+          "https://photos.app.goo.gl/p2QczRdpuNApcE7j9"
+        ]
+      },
+      {
+        "d": "2026-11-15",
+        "id": "ganges-dia-3-wet-ganges-expedition-india",
+        "k": 29.3,
+        "f": [
+          "https://photos.app.goo.gl/1zD5CccdL5NVwZvt6",
+          "https://photos.app.goo.gl/15xo5ehENYkVt8kD8"
+        ]
+      },
+      {
+        "d": "2026-11-18",
+        "id": "pindar-t2-lower-pindar",
+        "k": 8,
+        "f": [
+          "https://photos.app.goo.gl/6JJMVHQfqceA1n476"
+        ]
+      },
+      {
+        "d": "2026-11-19",
+        "id": "alaknanda-t2-middle-alaknanda",
+        "k": 17.3,
+        "f": [
+          "https://photos.app.goo.gl/g2QCiZoqo4xQoSUL6"
+        ]
+      },
+      {
+        "d": "2026-11-20",
+        "id": "mandakini-t1-lower-mandakini",
+        "k": 9.7,
+        "f": [
+          "https://photos.app.goo.gl/1AP3FmAh7KsbQRTR7"
         ]
       }
     ]
@@ -448,13 +475,7 @@
         "g": "IV",
         "k": 3.5,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNZHRlQ9QSUhzWG8GocP9vBlz9YBCxxzV5_YMp54i84Xvgn9PgSwYvkxG0mjXhb_KdKaf1m9m1tJwdJYJHq0DyUUPgPjoer8Hl2A9_ZPGoU9OYms9-z",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-10-29",
-            "u": "https://photos.app.goo.gl/KQoLaRKgsyvpo2ERA"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "machakhela-t2-middle",
@@ -464,13 +485,7 @@
         "g": "III-IV",
         "k": 5,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPp_ujdp-5Lqvtj4Idtg5xwKTiQ1w-NTt2Rg7k3n47C8kCU_KmZ45ELJSLSsQLl4U7AN4-YpPxny1c36MCICUGInW1SDdTnGXCyN5UVkrr81u_cDX-q",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-10-29",
-            "u": "https://photos.app.goo.gl/KQoLaRKgsyvpo2ERA"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "khobistskali-t2-lower-2",
@@ -480,13 +495,7 @@
         "g": "II-III",
         "k": 7.2,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNjYkqYG9ZheijLDyyAiH6BN6VnibaPInjT54-EvUisu0ZVPk8OLKL_oB4B_vIYl6XYmFpdC00UbX5ASbue49uEjZOgqERye_eMbvTBSfG_Po45k__sjmSk7HizlXTB8UBSTzXvFqbcT7f8CMyBt6-gHQ=w1600-h1600-no-gm",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-10-28",
-            "u": "https://photos.app.goo.gl/15mtXvkfu1bcn5nM6"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "tekhuri-t3-nakalaveki-gorge",
@@ -496,13 +505,7 @@
         "g": "II-III",
         "k": 7.8,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczOYrySjSIvbFFmCxe8ngcM1vh37QSCVrfoE8DPGUAJL_4Uqrpl5aB1lNNNYDNnEZ3BImM0zMyvadTkj6IIyEnEQxAUBE2cAgZTmixBjudApCE1A7VFGH2Bfxl5Z5GFOueqYWkSt-2ZBtJ5Gp3EouKEXvg=w1600-h1600-no-gm",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-10-27",
-            "u": "https://photos.app.goo.gl/KhEZRkHz3rBtxFfs7"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "rioni-t6-tvishi-upper-13-9-km-ii-iii",
@@ -532,17 +535,7 @@
         "g": "III",
         "k": 19,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPiXmoZMeBPYn4_9kEzzEtOmGCbGr4NmISgmaxpfz8XVxoa39e3p4QDPCjnmBfIFOxcBolB-ue3SHIN7bn8ZGivaUGi0ewNKWvLKIsH-nOdv4xSbxHw",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-10-26",
-            "u": "https://photos.app.goo.gl/2y6G55PrVaEfriGx8"
-          },
-          {
-            "d": "2026-10-26",
-            "u": "https://photos.app.goo.gl/HXvGAp5SzNtY1oNk8"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "rioni-t6-tvishi-upper-dia-3-sharaula-rioni-adventure-camping-alpana",
@@ -552,17 +545,7 @@
         "g": "II",
         "k": 6,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczOY5sSaura0tGuaMihcv_QfSwnmWnjMhbTmwX00QTGg-q1JR5ekm0wE8b3FmtOSVBoV2mZMjD6jzmn_M75eH5nij4GK4ZF2bWJIlPjYLlAXImjcnbjK",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-10-25",
-            "u": "https://photos.app.goo.gl/occjDtmDHx2sNtSy9"
-          },
-          {
-            "d": "2026-10-25",
-            "u": "https://photos.app.goo.gl/HXvGAp5SzNtY1oNk8"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "rioni-t5-scenic-run-dia-2-chrebalo-ach-ara-alpana",
@@ -572,17 +555,7 @@
         "g": "II",
         "k": 7.3,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczOx_1KM7rRJTW06U8t94vK-qD-BTZmuNu2Qe19rGs1N5y2Cvi7j6aBK9j8hfL7yvQAYB3Oh_nLJUnalYD_UJQExu9xq22uPPjnXyx93I-7OA791dCYa",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-10-24",
-            "u": "https://photos.app.goo.gl/tb5ARC7GZ1mnDxVw6"
-          },
-          {
-            "d": "2026-10-24",
-            "u": "https://photos.app.goo.gl/HXvGAp5SzNtY1oNk8"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "rioni-t5-scenic-run-dia-1-ghviara-chrebalo",
@@ -592,17 +565,7 @@
         "g": "II",
         "k": 10.6,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczN6gDSq5x-TgFErRPtVyE0T444w7LTG6j0bn_sMIYRS6nYoPabO6w0GXxcNi84lcn8qTs9vdewtUzlmbis4_WEr3NYq3IIKaJj1m3X42yANBsb-1z6Z",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-10-23",
-            "u": "https://photos.app.goo.gl/iBaofsduGVuQiNLS8"
-          },
-          {
-            "d": "2026-10-23",
-            "u": "https://photos.app.goo.gl/HXvGAp5SzNtY1oNk8"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "tskhenitskhali-t5-lower",
@@ -612,13 +575,95 @@
         "g": "III",
         "k": 26,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMSacQZX-JOUV036LoQ3TZeBOanp9UuetL8XFeKoIySmHnjGr4Yw0gxjWXZgz2FnJMMtRKdALRMEnvUrg0GGqPPBT4QLYfmvyWSuwGU1usHaaQYx5OZ",
-        "b": 2,
+        "b": 2
+      }
+    ],
+    "log": [
+      {
+        "d": "2026-10-21",
+        "id": "tskhenitskhali-t5-lower",
+        "k": 26,
         "f": [
-          {
-            "d": "2026-10-21",
-            "u": "https://photos.app.goo.gl/tWPW8NVFGePUg9Kp9"
-          }
+          "https://photos.app.goo.gl/tWPW8NVFGePUg9Kp9"
         ]
+      },
+      {
+        "d": "2026-10-23",
+        "id": "rioni-t5-scenic-run-dia-1-ghviara-chrebalo",
+        "k": 10.6,
+        "f": [
+          "https://photos.app.goo.gl/iBaofsduGVuQiNLS8",
+          "https://photos.app.goo.gl/HXvGAp5SzNtY1oNk8"
+        ]
+      },
+      {
+        "d": "2026-10-24",
+        "id": "rioni-t5-scenic-run-dia-2-chrebalo-ach-ara-alpana",
+        "k": 7.3,
+        "f": [
+          "https://photos.app.goo.gl/tb5ARC7GZ1mnDxVw6",
+          "https://photos.app.goo.gl/HXvGAp5SzNtY1oNk8"
+        ]
+      },
+      {
+        "d": "2026-10-25",
+        "id": "rioni-t6-tvishi-upper-dia-3-sharaula-rioni-adventure-camping-alpana",
+        "k": 6,
+        "f": [
+          "https://photos.app.goo.gl/occjDtmDHx2sNtSy9",
+          "https://photos.app.goo.gl/HXvGAp5SzNtY1oNk8"
+        ]
+      },
+      {
+        "d": "2026-10-26",
+        "id": "rioni-t6-t7-dia-4-rioni-adventure-camping-desembarque-t7-tvishi-lower",
+        "k": 19,
+        "f": [
+          "https://photos.app.goo.gl/2y6G55PrVaEfriGx8",
+          "https://photos.app.goo.gl/HXvGAp5SzNtY1oNk8"
+        ]
+      },
+      {
+        "d": "2026-10-27",
+        "id": "tekhuri-t3-nakalaveki-gorge",
+        "k": 7.8,
+        "f": [
+          "https://photos.app.goo.gl/KhEZRkHz3rBtxFfs7"
+        ]
+      },
+      {
+        "d": "2026-10-28",
+        "id": "khobistskali-t2-lower-2",
+        "k": 7.2,
+        "f": [
+          "https://photos.app.goo.gl/15mtXvkfu1bcn5nM6"
+        ]
+      },
+      {
+        "d": "2026-10-29",
+        "id": "machakhela-t1-upper",
+        "k": 5,
+        "f": [
+          "https://photos.app.goo.gl/KQoLaRKgsyvpo2ERA"
+        ]
+      },
+      {
+        "d": "2026-10-29",
+        "id": "machakhela-t2-middle",
+        "k": 5,
+        "f": [
+          "https://photos.app.goo.gl/KQoLaRKgsyvpo2ERA"
+        ]
+      },
+      {
+        "d": "2026-10-30",
+        "id": "kintrishi-t2-lower",
+        "k": 5
+      },
+      {
+        "d": "2026-10-31",
+        "id": "supsa-t1-classic",
+        "k": 6.1
       }
     ]
   },
@@ -653,17 +698,7 @@
         "g": "IV",
         "k": 4.5,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczOyNttFpsNanCSXCcaxYoHYdy47myW-Twp0_VB9gwyhlOGU2-Obs7jceVdN-HdgC-zD02LV-88h1Ai8GBVW-wcLrKzWmyVU7KsvjFWOlL-q7i1so3Jn",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-09-06",
-            "u": "https://photos.app.goo.gl/9Mv8Zk1a41W6dG4aA"
-          },
-          {
-            "d": "2026-09-06",
-            "u": "https://photos.app.goo.gl/PY4EfN2TbHpNEJLe9"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "tay-stanley",
@@ -673,17 +708,7 @@
         "g": "II-III",
         "k": 3.8,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMoVoXIAgvmAE4QuXv58DaKW7-1pLsWapMZwuB6sVUSjj38skRg2aSI8ATu3raMCmPYb4QE_m4C8QpmWQhUa553SiW5hpj9ZuApVEfGk5pIbHUKomeYOT9Ci05OiUA3T3EyQjtn4vghv9zX5LL_r3v_cg=w1600-h1600-no-gm",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-09-05",
-            "u": "https://photos.app.goo.gl/SmgwvvzdcfbEuVvf9"
-          },
-          {
-            "d": "2026-09-05",
-            "u": "https://photos.app.goo.gl/PY4EfN2TbHpNEJLe9"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "tay-grandtully-to-dunkeld",
@@ -693,17 +718,7 @@
         "g": "I-II",
         "k": 19.9,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPC65hvteHFI_Kfi-5HcBMZvfrg6lh7oFQm0y2TB5wIT2gEOJ0d2f0VEkd5Leb7JwsrQxo6e9CIkISqXS3EJHnHUJWt-qS5JyZ03NjbLQXxzVX9n_dWvd_TFTBkKRYWtZLwq7OfL93CVZSFnmp_vKSf8g=w1600-h1600-no-gm",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-09-04",
-            "u": "https://photos.app.goo.gl/GjRYz1fhTaELxTd39"
-          },
-          {
-            "d": "2026-09-04",
-            "u": "https://photos.app.goo.gl/PY4EfN2TbHpNEJLe9"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "tay-campo-slalom-grandtully",
@@ -713,12 +728,43 @@
         "g": "II (III)",
         "k": 1,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczML9Glyu_7hIJzaaaBNuB2bneyMy981VR0PTXqPeBMiBgPLqksJC7YgBsGIwWyJ0T1fMflJXjelIgr-BF787A602vfcbQnOgkKUBMWLI91UfGrrmI33",
-        "b": 2,
+        "b": 2
+      }
+    ],
+    "log": [
+      {
+        "d": "2026-09-03",
+        "id": "tay-campo-slalom-grandtully",
+        "k": 1,
         "f": [
-          {
-            "d": "2026-09-03",
-            "u": "https://photos.app.goo.gl/PY4EfN2TbHpNEJLe9"
-          }
+          "https://photos.app.goo.gl/PY4EfN2TbHpNEJLe9"
+        ]
+      },
+      {
+        "d": "2026-09-04",
+        "id": "tay-grandtully-to-dunkeld",
+        "k": 19.9,
+        "f": [
+          "https://photos.app.goo.gl/GjRYz1fhTaELxTd39",
+          "https://photos.app.goo.gl/PY4EfN2TbHpNEJLe9"
+        ]
+      },
+      {
+        "d": "2026-09-05",
+        "id": "tay-stanley",
+        "k": 3.8,
+        "f": [
+          "https://photos.app.goo.gl/SmgwvvzdcfbEuVvf9",
+          "https://photos.app.goo.gl/PY4EfN2TbHpNEJLe9"
+        ]
+      },
+      {
+        "d": "2026-09-06",
+        "id": "tummel-upper-tummel-dunalastair-dam-a-tummel-bridge-double-falls",
+        "k": 4.8,
+        "f": [
+          "https://photos.app.goo.gl/9Mv8Zk1a41W6dG4aA",
+          "https://photos.app.goo.gl/PY4EfN2TbHpNEJLe9"
         ]
       }
     ]
@@ -783,13 +829,7 @@
         "g": "III-IV",
         "k": 6.5,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMKZHa1J6BBFUk0tUjAdq7xK_G1ZsN_c0UuHTWaYX8LN8KgEFBa4tWPEq4j_t2udknUPXifoTDri79JZNO2LlESCXsGYsnnDtzMIQMTo4vlI0EK_o2dVIwJeCzyVAxVOU2DfOed10d6GLn0ouo6DgNTZw=w1600-h1600-no-gm",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-06-08",
-            "u": "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "guil-t3-combes-du-guil-chateau-queyras-ange-gardien",
@@ -799,13 +839,7 @@
         "g": "IV",
         "k": 4.4,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMSQ3setfP06luDWNoYwreaC6asU0acMC2_1jxRGtBSjbpA095i7Ry02Qvy-jVhxHMkUsHLmDFAmeq_bAWaMataM7fnchTJRGoCAIsjLJjp8Rhib7xvGNCDL_t25Qvd0h0Aw_tt_wrBbyIWHan5nk2LuQ=w1600-h1600-no-gm",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-06-08",
-            "u": "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "guil-t4-clasic-la-triple-chute-la-chapelue-la-grille",
@@ -815,13 +849,7 @@
         "g": "III-IV",
         "k": 5,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPyrVGAzyghUIljhHbpru8x9I49HKEJaTaX86JSO59WXZVJcCsakqpDgr0EeD63SgQTOpZLsr945cEv0o2SWqSvTWrOlRiDI4KfJwn7HWzfFzemUgF7hdmJy9e1n7kypE0BOW2Kq72lEYHIeXCwam-Kxw=w1600-h1600-no-gm",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-06-08",
-            "u": "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "guil-t5-la-grille-lac-de-la-maison-du-roy",
@@ -831,13 +859,7 @@
         "g": "IV",
         "k": 3.7,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczM-JZi5OtURM1cVAzjaoWLCR0MujBskSNPjUS0PC1q9NFLe7B4A77gVu-WCsVgMj4-2SRbaAZuuAzqeAFVRlHynuIIYv-krVelTx4TG1C_pXg1MSVKyVRBK7vyISE3COFnwix_vkKrzBjQJ4fp4HR7FbQ=w1600-h1600-no-gm",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-06-08",
-            "u": "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "guil-t6-combe-chauve-barrage-maison-du-roy-guillestre",
@@ -847,13 +869,7 @@
         "g": "IV",
         "k": 3.7,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMZCyko4DsKcpkQ5IqpMovVamHmR2Z7Dlc4sBUN5gq474pu6I2atZLmF8GVHi-rxpfCykskFkguA7eauQjx3sUJbTLAe0fWYUCM3ok1ZuMd-1qkXX_B9_TFFJNgSGnVjeeFF27UDILblklw3UaFPzJDWw=w1600-h1600-no-gm",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-06-08",
-            "u": "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "durance-t2-gorges-du-pont-d-asfeld-le-fontenil-briancon",
@@ -883,13 +899,7 @@
         "g": "III (IV)",
         "k": 9.1,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMqrVpyW-BuDyGEptYngtRqcdV35w3_IuGirX_hvC7ne_lN85O5TuzUOZshFv2RK1Ra3MgoCx6mBiS_695NdJaOEWmxIb6-DyxtSWvxc0y3e7Dh60B1",
-        "b": 0,
-        "f": [
-          {
-            "d": "2026-06-01",
-            "u": "https://photos.app.goo.gl/F6Y551w3JAGmfEy29"
-          }
-        ]
+        "b": 0
       },
       {
         "id": "sesia-de-piode-a-boss-kayak",
@@ -909,17 +919,7 @@
         "g": "II",
         "k": 12.3,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNfI_5rmBOsqXcseEqTTHFonT_j0sK-iG6z1qKKQUbatD661Ei9zoA6UtboBAasC1Ld8HW2mcWiYkhsPbMq4_52duN2HhRSPG3Ia_FrmrZCySbpzQbEtgSdfwC_ZmL-VhyxtElVpnjp36h8S729hXqtxg=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2026-05-29",
-            "u": "https://photos.app.goo.gl/vqFfmBSPpsGjTCAb7"
-          },
-          {
-            "d": "2026-05-29",
-            "u": "https://photos.app.goo.gl/JVhQtQaGEPgyjx9r5"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "moraca-platje-canyon",
@@ -929,17 +929,7 @@
         "g": "IV",
         "k": 19.9,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczN1kuGFNhXKFWDhYNJB6aL8Whss-b-blIKr_7QOUm6yqQKphV2vCpMAoZtnd5lGj6oQ5_Q_sTlHlkhiHBn92r7iA2SjleWerJOCEVTd_xlh0YCOXfkOKgawAYBoLrrXR8H6Pt0WdR2AJG7Roibsj3xZnQ=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2026-05-28",
-            "u": "https://photos.app.goo.gl/trxgX3wNXNUDg1Zt6"
-          },
-          {
-            "d": "2026-05-28",
-            "u": "https://photos.app.goo.gl/JVhQtQaGEPgyjx9r5"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "moraca-middle",
@@ -949,17 +939,7 @@
         "g": "III-IV",
         "k": 9.4,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMZwOIxVGW5Nm2cw_OCol1sH5WGDghzM9SUlSkACw4yO4UVux5C3TPCl-rIAv9bCTsgb2rS09silvATYLC4lMx2a8ttZT4zG81PL-UnUTFJ4Fym_jLOA4xa3wrjKpEGy8f7bz_cvkgrxnxWW0KmVL6tWg=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2026-05-27",
-            "u": "https://photos.app.goo.gl/s9TAKHNyELQ48eyLA"
-          },
-          {
-            "d": "2026-05-27",
-            "u": "https://photos.app.goo.gl/JVhQtQaGEPgyjx9r5"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "komarnica-komarnica-canyon",
@@ -969,13 +949,7 @@
         "g": "III",
         "k": 12.8,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPlaPQOXEWGNtC5QneDCXrDAQ_xmSyPzYgDswTENH49olK7T1LZxwnU9yWBmZrAjWK7o5iHIN04-b5YuEn1FHp8zSJHKH4Ciy5rVtTEfh54hfLwsbDf77GNp-zblcnBDMLmpbbdNvGpvkMkVEgBghXMVA=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2026-05-26",
-            "u": "https://photos.app.goo.gl/xrRorsqzUSWaztwX8"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "piva-tramo-final-hasta-confluencia-con-el-rio-tara",
@@ -985,13 +959,7 @@
         "g": "III",
         "k": 9.1,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPqPpuY312zzKEdffohv1qoic--5pyF98-nnMOo3Ry6vDrfwtEoFf-GURzVWE3BV74_zy5v79ObX3vIv1UTVz6xIQewudNj6FNu2bpk-koQLtjspLTbLRbzHfXT5VeN6T4oQus0yiI9PZN8goq--Qov-Q=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2026-05-22",
-            "u": "https://photos.app.goo.gl/oBnsoJmUxJNDT2mWA"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "una-kostel-to-bosanska-krupa",
@@ -1001,13 +969,7 @@
         "g": "II",
         "k": 23.6,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczN_phmYD8SEJaTKTnfn43m5lwvdnIM6Os46Jt--tyxUJEJL2VBZGEX0lMqqYIY4t-RuRjto2WtQiMt5GLnfE4ET-u6PW9NTCKtuiHhsch1dlxenReVn1tRQiQW9p8JJxfPKONtfHI38Ty10Qwb0yO_xlw=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2026-05-19",
-            "u": "https://photos.app.goo.gl/AJ2VNtN6rz9CnuRz7"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "ubaye-salida-de-las-gorges-de-saint-paul-a-les-thuiles-siguiente-rapido-mekong-p",
@@ -1017,13 +979,7 @@
         "g": null,
         "k": 28.86,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMPRCf1q4mlLndPWmMqjH7f4iTQRAsxhtTpwDT55zoqJZ7QdU1SiL41RAKuwP6Mo_J_ENzgU1-orb_23iDqcctpU--ZF_BK9fyL4OJW9IpXiwAA6ic",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-05-15",
-            "u": "https://photos.app.goo.gl/s4Vkry52tTETCe5B6"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "gyronde-t1-vallouise-les-vigneaux",
@@ -1053,13 +1009,7 @@
         "g": "III-IV",
         "k": 5.5,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNq4j3gPyaqSxfJEHS7iMig5IZLcR0qQ8Vg8g0nURzTy4vA1rRDadHq5Pp7Xy6xnl5RWqJUP45GIordArsroNSPqmex-j4WKiBVj72U0Smvlw4f2us3nEDxGxexT62N9Z5PmK7Zpfu1XZ_CeWVD0diwHQ=w1600-h1600-no-gm",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-05-14",
-            "u": "https://photos.app.goo.gl/JPqppDNbfp2ujEs8A"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "gyronde-durance-ruta-completa-porteando-el-infranqueable",
@@ -1070,6 +1020,138 @@
         "k": 10.2,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNq4j3gPyaqSxfJEHS7iMig5IZLcR0qQ8Vg8g0nURzTy4vA1rRDadHq5Pp7Xy6xnl5RWqJUP45GIordArsroNSPqmex-j4WKiBVj72U0Smvlw4f2us3nEDxGxexT62N9Z5PmK7Zpfu1XZ_CeWVD0diwHQ=w1600-h1600-no-gm",
         "b": 2
+      }
+    ],
+    "log": [
+      {
+        "d": "2026-05-14",
+        "id": "gyronde-durance-t3b-les-vigneaux-l-argentiere-basin-eslalom",
+        "k": 5.5,
+        "f": [
+          "https://photos.app.goo.gl/JPqppDNbfp2ujEs8A"
+        ]
+      },
+      {
+        "d": "2026-05-15",
+        "id": "ubaye-salida-de-las-gorges-de-saint-paul-a-les-thuiles-siguiente-rapido-mekong-p",
+        "k": 28.86,
+        "f": [
+          "https://photos.app.goo.gl/s4Vkry52tTETCe5B6"
+        ]
+      },
+      {
+        "d": "2026-05-19",
+        "id": "una-kostel-to-bosanska-krupa",
+        "k": 52.4,
+        "f": [
+          "https://photos.app.goo.gl/AJ2VNtN6rz9CnuRz7"
+        ]
+      },
+      {
+        "d": "2026-05-22",
+        "id": "piva-tramo-final-hasta-confluencia-con-el-rio-tara",
+        "k": 9.1,
+        "f": [
+          "https://photos.app.goo.gl/oBnsoJmUxJNDT2mWA"
+        ]
+      },
+      {
+        "d": "2026-05-26",
+        "id": "komarnica-komarnica-canyon",
+        "k": 12.8,
+        "f": [
+          "https://photos.app.goo.gl/xrRorsqzUSWaztwX8"
+        ]
+      },
+      {
+        "d": "2026-05-27",
+        "id": "moraca-middle",
+        "k": 9.4,
+        "f": [
+          "https://photos.app.goo.gl/s9TAKHNyELQ48eyLA",
+          "https://photos.app.goo.gl/JVhQtQaGEPgyjx9r5"
+        ]
+      },
+      {
+        "d": "2026-05-28",
+        "id": "moraca-platje-canyon",
+        "k": 19.9,
+        "f": [
+          "https://photos.app.goo.gl/trxgX3wNXNUDg1Zt6",
+          "https://photos.app.goo.gl/JVhQtQaGEPgyjx9r5"
+        ]
+      },
+      {
+        "d": "2026-05-29",
+        "id": "moraca-lower",
+        "k": 12.3,
+        "f": [
+          "https://photos.app.goo.gl/vqFfmBSPpsGjTCAb7",
+          "https://photos.app.goo.gl/JVhQtQaGEPgyjx9r5"
+        ]
+      },
+      {
+        "d": "2026-06-01",
+        "id": "sesia-clasico",
+        "k": 9.1,
+        "f": [
+          "https://photos.app.goo.gl/F6Y551w3JAGmfEy29"
+        ]
+      },
+      {
+        "d": "2026-06-01",
+        "id": "sesia-de-piode-a-boss-kayak",
+        "k": 7
+      },
+      {
+        "d": "2026-06-07",
+        "id": "durance-t2-gorges-du-pont-d-asfeld-le-fontenil-briancon",
+        "k": 3
+      },
+      {
+        "d": "2026-06-07",
+        "id": "durance-t3-briancon-prelles-pont-du-villaret",
+        "k": 5
+      },
+      {
+        "d": "2026-06-08",
+        "id": "guil-t2-aiguilles-a-ville-vieille-chateau-queyras",
+        "k": 5.7,
+        "f": [
+          "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
+        ]
+      },
+      {
+        "d": "2026-06-08",
+        "id": "guil-t3-combes-du-guil-chateau-queyras-ange-gardien",
+        "k": 6.5,
+        "f": [
+          "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
+        ]
+      },
+      {
+        "d": "2026-06-08",
+        "id": "guil-t4-clasic-la-triple-chute-la-chapelue-la-grille",
+        "k": 4.4,
+        "f": [
+          "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
+        ]
+      },
+      {
+        "d": "2026-06-08",
+        "id": "guil-t5-la-grille-lac-de-la-maison-du-roy",
+        "k": 5,
+        "f": [
+          "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
+        ]
+      },
+      {
+        "d": "2026-06-08",
+        "id": "guil-t6-combe-chauve-barrage-maison-du-roy-guillestre",
+        "k": 3.7,
+        "f": [
+          "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
+        ]
       }
     ]
   },
@@ -1108,16 +1190,35 @@
         "g": "III-IV",
         "k": 2,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczOfcQPRBba4sssH1lbmIzZQ9tHvkNYuqC_i9ILzcOIPbP_ylZN0gOUfy3w7a2pkFvsMHc8DTh4jGbluKzZPTIWIoW3s2Urq2g5p8EgPilcy6Ichgm95",
-        "b": 1,
+        "b": 1
+      }
+    ],
+    "log": [
+      {
+        "d": "2026-03-20",
+        "id": "mijares-clasico-el-chorro-estrecho-chillapajaros",
+        "k": 2,
         "f": [
-          {
-            "d": "2026-03-20",
-            "u": "https://photos.app.goo.gl/SWUrmP97N1xTv2g66"
-          },
-          {
-            "d": "2026-03-20",
-            "u": "https://photos.app.goo.gl/B41638QWHxxCwJKx6"
-          }
+          "https://photos.app.goo.gl/SWUrmP97N1xTv2g66",
+          "https://photos.app.goo.gl/B41638QWHxxCwJKx6"
+        ]
+      },
+      {
+        "d": "2026-03-21",
+        "id": "mijares-clasico-el-chorro-estrecho-chillapajaros",
+        "k": 2,
+        "f": [
+          "https://photos.app.goo.gl/SWUrmP97N1xTv2g66",
+          "https://photos.app.goo.gl/B41638QWHxxCwJKx6"
+        ]
+      },
+      {
+        "d": "2026-03-22",
+        "id": "mijares-clasico-el-chorro-estrecho-chillapajaros",
+        "k": 2,
+        "f": [
+          "https://photos.app.goo.gl/SWUrmP97N1xTv2g66",
+          "https://photos.app.goo.gl/B41638QWHxxCwJKx6"
         ]
       }
     ]
@@ -1166,13 +1267,7 @@
         "g": "IV",
         "k": 1.75,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczO6Deko5-WRDZdDXXnmEWFeg71wqWiQGdemD5DuI8SaWt6ZunIXPbuq3O_Dz1zCEELlwdYsa64krNPuyCnoqGYOMPxbsQ0-_71iU9yVZ5Mqg12jjaqE",
-        "b": 0,
-        "f": [
-          {
-            "d": "2026-02-02",
-            "u": "https://photos.app.goo.gl/WERnAnfmKjHAbjQe6"
-          }
-        ]
+        "b": 0
       },
       {
         "id": "colorado-t15-1-de-202-mile-a-223-mile-camp-grand-canyon",
@@ -1182,13 +1277,7 @@
         "g": "III",
         "k": 36.5,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNoQlBvXFIJ166jrkbp_tFXFIL0ftXzq8QdZKJXb0FWGkAJplHqPaM8nvnS1eQCFsRDmEVWjjNhGx3P4tkI7ffvjfw4p7Lu0PKPDrzQcn9YsdO9iw6d",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-02-01",
-            "u": "https://photos.app.goo.gl/5Q8LCYRjNzpVNpAU9"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "colorado-t14-grand-canyon-packraft-de-whitmore-a-202-canyon-camp",
@@ -1198,13 +1287,7 @@
         "g": "III",
         "k": 27.25,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMNVdnXPc8iPikXqnRWeXeYEalAfOUtupCTunILYtMcQhP7p6C201YU5lJ4iZB3jTW1UbAqsUSWXJRPw8v2JY_tPtAbMe2WCb1nFf5HmjgOD094aidh",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-01-27",
-            "u": "https://photos.app.goo.gl/GCDKgKK3qqXi4UMd7"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "colorado-t13-de-tuckup-canyon-camp-a-whitmore-wash-camp",
@@ -1214,17 +1297,7 @@
         "g": "IV",
         "k": 37.8,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNyxXtJbNGwhdn7DlRGxdkiYf6geO9WKaaaCdrSg1A11iFVwGnb_-ynCg3GJzUDhfTO9oIMKlNVTripoAX0wM-p_dKysWQmwlEhvt61x-B5KZrGxIGD",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-01-26",
-            "u": "https://photos.app.goo.gl/C3E9MpYjXw7rdbkYA"
-          },
-          {
-            "d": "2026-01-26",
-            "u": "https://photos.app.goo.gl/YAyM6jUgJ8wkHdJa8"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "colorado-t12-de-matkab-hotel-a-tuckup-canyon-camp",
@@ -1234,13 +1307,7 @@
         "g": "IV",
         "k": 26.2,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNlB4oevMlAFq1cX_UJQ1tG2USOldaHBBIvS0UVD4gWB67shj_fsw9c9MlHyKB0HfKd5lEp-mC5JGa-56FaJeqxvdtfmHs7mSZcPm3sYxLhJaYDuMcH",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-01-25",
-            "u": "https://photos.app.goo.gl/UvBiNQXsexpKHdax6"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "colorado-t11-de-granite-narrows-a-matkab-hotel-camp",
@@ -1250,13 +1317,7 @@
         "g": "IV",
         "k": 19.14,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMy8oGbsY97djRSjqsHcpITKpvcV4A6dIS4LdFTXbVXbmtoDkKZYHoJU44qqEhjpD-3BSos0YSMyqGS0Lot5flPmpzDyb69KJDWMqoPbPPZA77YAUB3",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-01-24",
-            "u": "https://photos.app.goo.gl/agbw1vnx9RKgDDNZ7"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "colorado-t10-grand-canyon-de-blacktail-camp-a-deer-creek",
@@ -1266,13 +1327,7 @@
         "g": "III-IV",
         "k": 26.7,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPr2uyyJbX987891wWFRqGaQCIZwSPDlXA4Je07pKs6wmIG6IiU1XB0Bt-6uGFHOhP1sNb9liKLaj_aPhJtjZYIFFnRWOkE74ULD9-yeGWxiLXohfN3",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-01-23",
-            "u": "https://photos.app.goo.gl/dXZWfLYLLVBUETto6"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "colorado-t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp",
@@ -1282,13 +1337,7 @@
         "g": "III-IV",
         "k": 18.65,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPTjXAFhLUKkEubZ8BQKNGP-2bcOT66m0u1cHs-iEierZuJ1GDPOXAPHSbAdk7ShwIYQ2HKH_AJzQvozpjsx-SjhksodoXQi0syqa84k5264t2DoaSo",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-01-22",
-            "u": "https://photos.app.goo.gl/uNGjzNntvWvM3qzV8"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "colorado-t8-boucher-camp-a-bass-camp",
@@ -1298,17 +1347,7 @@
         "g": "IV",
         "k": 19.06,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMj3cwMHNZN9hRHRjgjo-Uk4zw9MDE5bkfOho_0MM6QjqJh_QuM1twPIZQfSKnP-8S-yhRekUdOGxz_Oz5uCn9If1my8M1hkt-ZrbwytG_I0TO3bhu4",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-01-21",
-            "u": "https://photos.app.goo.gl/ta2fuyAJoEwi7UKB6"
-          },
-          {
-            "d": "2026-01-21",
-            "u": "https://photos.app.goo.gl/GVdraxrJw6uqiAiz7"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "colorado-t7-de-clear-creek-camp-a-boucher-camp-phantom-ranch",
@@ -1318,13 +1357,7 @@
         "g": "IV",
         "k": 20.5,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMKIehZ2xSiadPJ6pqdCNNC40eNgNoj-UnLSR5DDs_irkxSNtz0O85f7Wwslw_yGy-FvjWDMe4Lv-mWMzK9M8oUb-sH5U09NNIEhWemiw_cT0rYVwz1",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-01-20",
-            "u": "https://photos.app.goo.gl/YR2vyiaQj5YeWLmB7"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "colorado-t6-grand-canyon-tanner-a-clear-creek-camp",
@@ -1334,13 +1367,7 @@
         "g": "IV",
         "k": 25.1,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPvnKJkWbhPblfATij_MzSLE8yIau9O0HgB-8XVIlu8Xvwj-XpqYtx_WdLihkqoquelQLn15jrBtsSag2P466EdKaVoZWrMcljP4qoqD38nkj2CX8wc",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-01-19",
-            "u": "https://photos.app.goo.gl/KNUxKP8vqgBgKgFV7"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "colorado-t4-grand-canyon-eminence-camp-a-kwagunt-camp",
@@ -1350,13 +1377,7 @@
         "g": "II",
         "k": 15.2,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPWx39Jiji1qcnPT4qYy6CAOKUKjLqesoxcSRAce25pErNWqc2VYAHYv5u9GYZ2vMR-qDpefB7V1hUnyuPmdX-TwGafSIQzAN0FAsjGqhMfCOBg35gLtot6a1iMQVTz0hoA4Ci7nYCk0H8TTgbMA4zItA=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2026-01-18",
-            "u": "https://photos.app.goo.gl/Yms7juw3Jeav7DA58"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "colorado-t5-grand-canyon-nankoweap-a-tanner-camp-little-colorado-river-marble-ca",
@@ -1366,13 +1387,7 @@
         "g": "II-III",
         "k": 25.26,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczOnOwnahwzkqPAWqxKGJKGyWx3hI6G38pA2zOWFqXNXi59fCUld81cbPO1WWItGJrs2F7N-XKJo8mWxsBOrjLyGkfjGB_XEgx6jmjdtGTHr7IIYV0zX",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-01-18",
-            "u": "https://photos.app.goo.gl/rWRUutnTj73djJNf6"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "colorado-t3-shinumo-a-eminence-camp-dia-4-grand-canyon-packraft-expedition-2026",
@@ -1382,17 +1397,7 @@
         "g": "II-III",
         "k": 23.68,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczOTuUPZ4y3af9I53RhfYKEQwK2hbIKat5PxdflUZewHCks3ZI0cl5wVQIkHvVR10_UgM1yaqaHHlN2tzq4FqsRH7HuzQOS0gzUbL0v9tIzIYOVr13LlVzozWfIoB6d7geZ938VGRij2tGRTzvF3_RXdpw=w1600-h1600-no-gm",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-01-16",
-            "u": "https://photos.app.goo.gl/Hq1inaQbmivfvEpz8"
-          },
-          {
-            "d": "2026-01-16",
-            "u": "https://photos.app.goo.gl/fL44HR3ZKaBXKPCn8"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "colorado-t2-soap-creek-a-shinumo-wash-camp-day-2-roaring-tweenties-marble-canyon",
@@ -1402,17 +1407,7 @@
         "g": "III-IV",
         "k": 29.35,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczP5jLVFwvEW3ciW9R5PfPmtJ3B9_fJu6nY3KKiTgsg_s9R3D6PeRqm7Y1CCfLez--_iPw7OQ5JyvltO1Z8akY99InZQwqIrMr5GrIArWybNVAx5JARk8gN1K5W3LqfD6nNSrv6A8DuMq9-G7-NyQOLiIg=w1600-h1600-no-gm",
-        "b": 2,
-        "f": [
-          {
-            "d": "2026-01-15",
-            "u": "https://photos.app.goo.gl/2krSUsfGVvsUvJ737"
-          },
-          {
-            "d": "2026-01-15",
-            "u": "https://photos.app.goo.gl/QKJRJRYpoZR5Y5cU6"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "colorado-t1-lees-ferry-a-soap-creek-camp-day-1-marble-canyon",
@@ -1422,12 +1417,140 @@
         "g": "II-III",
         "k": 18.3,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczN1K7dyojX9Ik_SH5emloLb_GIuJ1Zry81yjCMlxpwj8zY59EbquV3Ku8QrkLOqxIammvAvzAkYraMYEY-39eHZaVE_SlYnyKeXg_C8vm57x_Qk7kzCx95F-BJHVvVOGjX04ooT1GNR0KbtPsYo59Bf=w1600-h1600-no-gm",
-        "b": 2,
+        "b": 2
+      }
+    ],
+    "log": [
+      {
+        "d": "2026-01-14",
+        "id": "colorado-t1-lees-ferry-a-soap-creek-camp-day-1-marble-canyon",
+        "k": 18.3,
         "f": [
-          {
-            "d": "2026-01-14",
-            "u": "https://photos.app.goo.gl/oRkqRQcjq4kpAMsB6"
-          }
+          "https://photos.app.goo.gl/oRkqRQcjq4kpAMsB6"
+        ]
+      },
+      {
+        "d": "2026-01-15",
+        "id": "colorado-t2-soap-creek-a-shinumo-wash-camp-day-2-roaring-tweenties-marble-canyon",
+        "k": 29.35,
+        "f": [
+          "https://photos.app.goo.gl/2krSUsfGVvsUvJ737",
+          "https://photos.app.goo.gl/QKJRJRYpoZR5Y5cU6"
+        ]
+      },
+      {
+        "d": "2026-01-16",
+        "id": "colorado-t3-shinumo-a-eminence-camp-dia-4-grand-canyon-packraft-expedition-2026",
+        "k": 23.68,
+        "f": [
+          "https://photos.app.goo.gl/Hq1inaQbmivfvEpz8",
+          "https://photos.app.goo.gl/fL44HR3ZKaBXKPCn8"
+        ]
+      },
+      {
+        "d": "2026-01-18",
+        "id": "colorado-t4-grand-canyon-eminence-camp-a-kwagunt-camp",
+        "k": 15.2,
+        "f": [
+          "https://photos.app.goo.gl/Yms7juw3Jeav7DA58"
+        ]
+      },
+      {
+        "d": "2026-01-18",
+        "id": "colorado-t5-grand-canyon-nankoweap-a-tanner-camp-little-colorado-river-marble-ca",
+        "k": 25.26,
+        "f": [
+          "https://photos.app.goo.gl/rWRUutnTj73djJNf6"
+        ]
+      },
+      {
+        "d": "2026-01-19",
+        "id": "colorado-t6-grand-canyon-tanner-a-clear-creek-camp",
+        "k": 25.1,
+        "f": [
+          "https://photos.app.goo.gl/KNUxKP8vqgBgKgFV7"
+        ]
+      },
+      {
+        "d": "2026-01-20",
+        "id": "colorado-t7-de-clear-creek-camp-a-boucher-camp-phantom-ranch",
+        "k": 20.5,
+        "f": [
+          "https://photos.app.goo.gl/YR2vyiaQj5YeWLmB7"
+        ]
+      },
+      {
+        "d": "2026-01-21",
+        "id": "colorado-t8-boucher-camp-a-bass-camp",
+        "k": 19,
+        "f": [
+          "https://photos.app.goo.gl/ta2fuyAJoEwi7UKB6",
+          "https://photos.app.goo.gl/GVdraxrJw6uqiAiz7"
+        ]
+      },
+      {
+        "d": "2026-01-22",
+        "id": "colorado-t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp",
+        "k": 18.7,
+        "f": [
+          "https://photos.app.goo.gl/uNGjzNntvWvM3qzV8"
+        ]
+      },
+      {
+        "d": "2026-01-23",
+        "id": "colorado-t10-grand-canyon-de-blacktail-camp-a-deer-creek",
+        "k": 26.7,
+        "f": [
+          "https://photos.app.goo.gl/dXZWfLYLLVBUETto6"
+        ]
+      },
+      {
+        "d": "2026-01-24",
+        "id": "colorado-t11-de-granite-narrows-a-matkab-hotel-camp",
+        "k": 19.15,
+        "f": [
+          "https://photos.app.goo.gl/agbw1vnx9RKgDDNZ7"
+        ]
+      },
+      {
+        "d": "2026-01-25",
+        "id": "colorado-t12-de-matkab-hotel-a-tuckup-canyon-camp",
+        "k": 26.2,
+        "f": [
+          "https://photos.app.goo.gl/UvBiNQXsexpKHdax6"
+        ]
+      },
+      {
+        "d": "2026-01-26",
+        "id": "colorado-t13-de-tuckup-canyon-camp-a-whitmore-wash-camp",
+        "k": 34.8,
+        "f": [
+          "https://photos.app.goo.gl/C3E9MpYjXw7rdbkYA",
+          "https://photos.app.goo.gl/YAyM6jUgJ8wkHdJa8"
+        ]
+      },
+      {
+        "d": "2026-01-27",
+        "id": "colorado-t14-grand-canyon-packraft-de-whitmore-a-202-canyon-camp",
+        "k": 22.3,
+        "f": [
+          "https://photos.app.goo.gl/GCDKgKK3qqXi4UMd7"
+        ]
+      },
+      {
+        "d": "2026-02-01",
+        "id": "colorado-t15-1-de-202-mile-a-223-mile-camp-grand-canyon",
+        "k": 36.5,
+        "f": [
+          "https://photos.app.goo.gl/5Q8LCYRjNzpVNpAU9"
+        ]
+      },
+      {
+        "d": "2026-02-02",
+        "id": "colorado-t16-232-mile-camp-a-diamond-creek",
+        "k": 2,
+        "f": [
+          "https://photos.app.goo.gl/WERnAnfmKjHAbjQe6"
         ]
       }
     ]
@@ -1477,17 +1600,7 @@
         "g": "II",
         "k": 19.4,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPBtqIpEI-xeJmhjcqxTypzLRrHDjjoxKJwariGqfmj0zf7wIVXxjL-2Io6LqkDTTTMIlecXWCnnum2Ao6Qy4jamyG--S1-lMoahrl_fZZbP1yvZeBygA_IR5epIzx87hqyJE9DZVbroGFyIQCzvtQzuw=w1600-h1600-no-gm",
-        "b": 2,
-        "f": [
-          {
-            "d": "2025-10-24",
-            "u": "https://photos.app.goo.gl/xkejfA8EV9kP7PUX9"
-          },
-          {
-            "d": "2025-10-24",
-            "u": "https://photos.app.goo.gl/FFAhj5qfKStWi8wP8"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "neretva-t2-canon-del-neretva-de-glavaticevo-a-polje-bijela-a-konjic",
@@ -1497,17 +1610,7 @@
         "g": "III",
         "k": 17,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNLpQfdcP4Cz5LFvtzdSdYw8exVJIAeyON4QtAiDESWL_C7EnfU6x5u5yOcuQonCeH9kMMaHik2XMFCeghOU8i2pjh45SDFlIf4BtbXENyzX6WladLg",
-        "b": 1,
-        "f": [
-          {
-            "d": "2025-10-21",
-            "u": "https://photos.app.goo.gl/D4W7TdL3NsaqHbtF9"
-          },
-          {
-            "d": "2025-10-21",
-            "u": "https://photos.app.goo.gl/VJhCTTGePECodEZx7"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "neretva-t3-de-mostar-a-zitomislici-pasando-por-el-bunski-canal",
@@ -1517,17 +1620,7 @@
         "g": "II",
         "k": 20,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczODbHdLx_lkSu-83rUBEj87CdMZmzkfHTgkBJihqbzCZXK45ipMaJcBRylicDra4gywYhGTFim34LNE3Ghd9thctHVABq6LKIZTW_chhPGXbLKSyThm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2025-10-19",
-            "u": "https://photos.app.goo.gl/P6qbEmk559jVxuq38"
-          },
-          {
-            "d": "2025-10-19",
-            "u": "https://photos.app.goo.gl/nBbysNHHAg2DwE2E8"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "vjosa-t6-delta-de-vjosa",
@@ -1537,13 +1630,7 @@
         "g": "I",
         "k": 17.7,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNtAd8CNDiq2bGXSdN5jap-jcx8P6SKaYccB-pI1492fwpjDqNMbrO1P7sJd2ZnfEicGtvxFNXPatKGrlPNLK1pkJUx7y2dYqog841d87cBLfT2lmAo",
-        "b": 2,
-        "f": [
-          {
-            "d": "2025-10-13",
-            "u": "https://photos.app.goo.gl/Y9rBHeBZNy2GFzQv9"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "vjosa-t5-campamento-de-maserak-a-campamento-cerca-del-delta-en-dellinje",
@@ -1553,13 +1640,7 @@
         "g": "I",
         "k": 35,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczN1D4_YRN7Fp1tyN7RbJMYQZA5K4VGNv54WknD2ZiUy_-k0uFfL_xCwl2_O3wJjsQfa4io484nRnvyNMdpvt6hZ37yb89zDiW7y5P4f82ENKizo-UwV",
-        "b": 2,
-        "f": [
-          {
-            "d": "2025-10-12",
-            "u": "https://photos.app.goo.gl/FZrBQxWHpwgZpuhb6"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "vjosa-t4-del-campamento-de-kalivac-al-campamento-de-mesarak",
@@ -1569,17 +1650,7 @@
         "g": "I-II",
         "k": 39.7,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMrnq3886jK0z0VTXaihcQ_11bTmbZYpe52CLsZ0B2zn0TXdFu20RleiadWc5Hbonf-PXVjaPuikGvMhvtorwHE1w8ueEht_AeSCaa-nkxJdCJ_tX4i",
-        "b": 2,
-        "f": [
-          {
-            "d": "2025-10-11",
-            "u": "https://photos.app.goo.gl/42tVRv9Ei4jzcznz9"
-          },
-          {
-            "d": "2025-10-11",
-            "u": "https://photos.app.goo.gl/FZrBQxWHpwgZpuhb6"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "vjosa-t3-del-campamento-despues-del-canon-de-kelcyre-al-campamento-en-kalivac",
@@ -1589,17 +1660,7 @@
         "g": "II",
         "k": 43,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPo_-rvkZUQdIxA7xnAoAK7eAdZGrAcwumOQHmub5iZeGl255yQapb5tS863eyXzwSPx9JHBJ19S61wvyWYox8VXKob5Gomuq9xo_3ScSMvRkbOd3iI",
-        "b": 2,
-        "f": [
-          {
-            "d": "2025-10-10",
-            "u": "https://photos.app.goo.gl/1aS2H6mv95Ssc3Bz8"
-          },
-          {
-            "d": "2025-10-10",
-            "u": "https://photos.app.goo.gl/FZrBQxWHpwgZpuhb6"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "vjosa-t2-de-permet-al-campamento-despues-del-canon-de-kelcyre",
@@ -1609,17 +1670,7 @@
         "g": "II",
         "k": 26.25,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNh-4Yp9xfGg52S4XDmeXDSeIFT9XlzOYSyWg243GkaBvHb1WLNS4T37muVUYZs5xcZ7Uj1cCS4LtmXw-z0S6bUV44-2a6gqSE7ZqF6QXpCWQNDlyGN",
-        "b": 2,
-        "f": [
-          {
-            "d": "2025-10-09",
-            "u": "https://photos.app.goo.gl/9gzqgj7iiexjHaTu6"
-          },
-          {
-            "d": "2025-10-09",
-            "u": "https://photos.app.goo.gl/FZrBQxWHpwgZpuhb6"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "vjosa-t1-frontera-albana-hasta-campamento-antes-de-permet",
@@ -1629,17 +1680,7 @@
         "g": "II-III",
         "k": 38.52,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczOZvBtPvhUb0MYff-SuRErZKC4W2_OSl_c3P2kNpTiGtZyewQsG6QGCB1U0Sk04V3A6CwMagRk6buZhi1StptJn0eNxwOgG245o8gdFvBjEpZBAb_We",
-        "b": 2,
-        "f": [
-          {
-            "d": "2025-10-08",
-            "u": "https://photos.app.goo.gl/zRF8r4y6yo3jt5aF9"
-          },
-          {
-            "d": "2025-10-08",
-            "u": "https://photos.app.goo.gl/FZrBQxWHpwgZpuhb6"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "aoos-middle-aoos-de-palioseli-a-konitsa",
@@ -1649,13 +1690,7 @@
         "g": "IV",
         "k": 16.6,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNMkLntNndODMofN_2v31W8Wo4UYGMXVblcrN_S-KrB9FXTRW7LbBSNJvWoT8A4-etoIyhLh_tnjzLtUpKMY3iezoiAKbsBFE-3wEciDSk_8A43jTiK54wvEvpoSCj5-9R7ix9rpW-PzL4Mj3ps0OZXig=w1600-h1600-no-gm",
-        "b": 2,
-        "f": [
-          {
-            "d": "2025-10-07",
-            "u": "https://photos.app.goo.gl/FQ3RuiJuzzXgG9s97"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "aoos-upper-aoos-de-vovousa-a-palioseli",
@@ -1727,6 +1762,95 @@
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPZupqaq86Bp8xWvptS8txwki0lVBQYNBxwygJIK4-IQI55BdrDIrQK2fsd6h_NSP5pZfKUbTyKzfISoaJpdgQX2up7HpJBt7rHX8jKnL6-V9jh75lJ",
         "b": 2
       }
+    ],
+    "log": [
+      {
+        "d": "2025-10-07",
+        "id": "aoos-middle-aoos-de-palioseli-a-konitsa",
+        "k": 16.6,
+        "f": [
+          "https://photos.app.goo.gl/FQ3RuiJuzzXgG9s97"
+        ]
+      },
+      {
+        "d": "2025-10-08",
+        "id": "vjosa-t1-frontera-albana-hasta-campamento-antes-de-permet",
+        "k": 38.52,
+        "f": [
+          "https://photos.app.goo.gl/zRF8r4y6yo3jt5aF9",
+          "https://photos.app.goo.gl/FZrBQxWHpwgZpuhb6"
+        ]
+      },
+      {
+        "d": "2025-10-09",
+        "id": "vjosa-t2-de-permet-al-campamento-despues-del-canon-de-kelcyre",
+        "k": 26.25,
+        "f": [
+          "https://photos.app.goo.gl/9gzqgj7iiexjHaTu6",
+          "https://photos.app.goo.gl/FZrBQxWHpwgZpuhb6"
+        ]
+      },
+      {
+        "d": "2025-10-10",
+        "id": "vjosa-t3-del-campamento-despues-del-canon-de-kelcyre-al-campamento-en-kalivac",
+        "k": 43,
+        "f": [
+          "https://photos.app.goo.gl/1aS2H6mv95Ssc3Bz8",
+          "https://photos.app.goo.gl/FZrBQxWHpwgZpuhb6"
+        ]
+      },
+      {
+        "d": "2025-10-11",
+        "id": "vjosa-t4-del-campamento-de-kalivac-al-campamento-de-mesarak",
+        "k": 39.7,
+        "f": [
+          "https://photos.app.goo.gl/42tVRv9Ei4jzcznz9",
+          "https://photos.app.goo.gl/FZrBQxWHpwgZpuhb6"
+        ]
+      },
+      {
+        "d": "2025-10-12",
+        "id": "vjosa-t5-campamento-de-maserak-a-campamento-cerca-del-delta-en-dellinje",
+        "k": 35,
+        "f": [
+          "https://photos.app.goo.gl/FZrBQxWHpwgZpuhb6"
+        ]
+      },
+      {
+        "d": "2025-10-13",
+        "id": "vjosa-t6-delta-de-vjosa",
+        "k": 17.7,
+        "f": [
+          "https://photos.app.goo.gl/Y9rBHeBZNy2GFzQv9"
+        ]
+      },
+      {
+        "d": "2025-10-19",
+        "id": "neretva-t3-de-mostar-a-zitomislici-pasando-por-el-bunski-canal",
+        "k": 20,
+        "f": [
+          "https://photos.app.goo.gl/P6qbEmk559jVxuq38",
+          "https://photos.app.goo.gl/nBbysNHHAg2DwE2E8"
+        ]
+      },
+      {
+        "d": "2025-10-21",
+        "id": "neretva-t2-canon-del-neretva-de-glavaticevo-a-polje-bijela-a-konjic",
+        "k": 17,
+        "f": [
+          "https://photos.app.goo.gl/D4W7TdL3NsaqHbtF9",
+          "https://photos.app.goo.gl/VJhCTTGePECodEZx7"
+        ]
+      },
+      {
+        "d": "2025-10-24",
+        "id": "cetina-t2-tramo-inferior-despues-de-la-presa-hasta-omis",
+        "k": 19.4,
+        "f": [
+          "https://photos.app.goo.gl/xkejfA8EV9kP7PUX9",
+          "https://photos.app.goo.gl/FFAhj5qfKStWi8wP8"
+        ]
+      }
     ]
   },
   {
@@ -1782,17 +1906,7 @@
         "g": null,
         "k": 6.3,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPYyGJ5zFaMatGXJZ9ivg7DMYJ4x8sDrLPgPch0gPkZu9kqygZIVOrpMeMAfKG6YA1P4t4T54BxCBN9oX49gfqu3xHp5LAvqPGu7bYW7IkSBYEisV15",
-        "b": 2,
-        "f": [
-          {
-            "d": "2025-08-22",
-            "u": "https://photos.google.com/u/1/share/AF1QipP4TMFjZ9AZO7QN57x7kWV6gSywdjiYqv-orEZuDzsBsBB-_vGFTAvmi6vcsioo7g?hl=es&key=RUJPdmxPbS1kSVZlN2E1MDREQ1ZzNFpOT1RNd0N3"
-          },
-          {
-            "d": "2025-08-22",
-            "u": "https://photos.app.goo.gl/qnwJfF8r9L6koKh7A"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "langarica-langarica-canyon",
@@ -1802,13 +1916,7 @@
         "g": "III",
         "k": 5,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPTzMW8PLhC07at7_75o5OI5v81Q290S7UhcJEyn98QEweZ1zRMynAgjDN41IxH8Q5U-H9JwayCCxw6atdhp9voVHTbNX8GwmATCH5X_KW1GA_Zv6ZR",
-        "b": 2,
-        "f": [
-          {
-            "d": "2025-08-21",
-            "u": "https://photos.app.goo.gl/KVwueSnQuuEhGG6SA"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "lumi-i-shales-t2-de-ura-e-re-a-lago-koman-lumi-i-shales-resorts",
@@ -1828,17 +1936,7 @@
         "g": "IV",
         "k": 9.1,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczOesrMGfbk_ptGB5A7BSATWSgOXMKUcrQqa_vtXvB8mzmupM7pG1pCA2brhEciLMZwSbaVWMN2Ys1pf3oa4-clbNcPysVzdAXbO67fUVy0Il7FjfzpT",
-        "b": 1,
-        "f": [
-          {
-            "d": "2025-08-17",
-            "u": "https://photos.google.com/u/1/share/AF1QipOcEjJm8MnpW3SMw1EDqMp39mv-xzTVI1Kq1K77MlCTuoEKOM_YKrYZuoR_mZYBMg?hl=es&key=UjRCQnJ5U3FYb1hCUi1zQ1dySWstc2pzZjBlbzVR"
-          },
-          {
-            "d": "2025-08-17",
-            "u": "https://photos.google.com/u/1/share/AF1QipODbKNc79dLJeI_tB4qNZbjTSEOjBQ_d-DEIswfpKxn0H__8RWxYvZj7qAeB2IJlQ?hl=es&key=QU5rR21sT3RvLTUyYmlIX3RMaVE5VnpmZXhyS19n"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "lumi-i-shales-t1-t2-mas-vuelta-en-ferry-y-bus-a-teth-via-skhroder",
@@ -1868,17 +1966,7 @@
         "g": "II-III",
         "k": 26,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNrb6D-yih82tmEWTKWSAezoY0dZY0eQZQMzMM2Lug2zsOmcYoZjwpiGU8RfTa1oNpPESOygcbZYFWciPghrYnuRZIGfdIE5bQcuW0wYsWF3-aVw2u0",
-        "b": 2,
-        "f": [
-          {
-            "d": "2025-08-06",
-            "u": "https://photos.app.goo.gl/xQhpxBRPgvz4NvYHA"
-          },
-          {
-            "d": "2025-08-06",
-            "u": "https://photos.app.goo.gl/n22UP8NMQDPum4m18"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "tara-de-hotel-porto-tara-radovan-luka-a-camping-grab",
@@ -1888,17 +1976,7 @@
         "g": "II-III",
         "k": 24.5,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczM2y5qRNIKWd3GWHZaQ7NAc-3v1rqh-Z6f6TQ4LDP7IFyPS0Nwj1AekmQqWniY8RbmoTdjm0bFvXOV2T-kTFk2YRky5sNQ7rHZLbyipbbFHZA762TmK",
-        "b": 2,
-        "f": [
-          {
-            "d": "2025-08-05",
-            "u": "https://photos.google.com/u/1/share/AF1QipO3fNmwUAe42QLTwHaaJKd8tw4TkCIzrrkwH7n-TOmiydfDFN3Kw4SXRwTbOEdTGw?hl=es&key=LW5kQVFUMVJFUWxKeXhJd1NnUWFlVG0yZ1QxNjFR"
-          },
-          {
-            "d": "2025-08-05",
-            "u": "https://photos.app.goo.gl/n22UP8NMQDPum4m18"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "tara-del-camping-grab-a-scepan-polje",
@@ -1908,17 +1986,7 @@
         "g": "III-IV",
         "k": 7.6,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMMjxI3YilinVAcRam8y6ExGvR9Zsy_k09-lJb9B9ahZv0vfrAQ2Js8fP0PqnAJXQQoG_pFMiEPQXYbN4QoA0S9DhyGvdepJVU1e5lE33CgBl1G1ze-",
-        "b": 2,
-        "f": [
-          {
-            "d": "2025-08-04",
-            "u": "https://photos.app.goo.gl/WP6xpzr7wcppQB1s7"
-          },
-          {
-            "d": "2025-08-04",
-            "u": "https://photos.app.goo.gl/n22UP8NMQDPum4m18"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "una-t2-tramo-clasico-en-el-pn-des-de-la-cascada-strbacki-buk-a-lohovo",
@@ -1928,17 +1996,7 @@
         "g": "III",
         "k": 13,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczOV40jZwuXa93Ores07oQpVo_c1ZNTv0cN7Sz25ARl4yg0kVw0_ueauOBHwURGlJ8KAY1pDDyprE7Uuwpr8QTIoL-BHl3kSWUOZQpvUCKRcDKxBv0Aa",
-        "b": 1,
-        "f": [
-          {
-            "d": "2025-08-02",
-            "u": "https://photos.app.goo.gl/8aXcWiEDeSYRSoc6A"
-          },
-          {
-            "d": "2025-08-02",
-            "u": "https://photos.app.goo.gl/tBjVh2koZEpCwxUz5"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "mreznica-lower-mrzenica",
@@ -1948,17 +2006,7 @@
         "g": "IV",
         "k": 22,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNVm7A3ayl6VL59arPJAmOhVlIW8jHtzR0ku2eiz2dTeXG-QUbLkdP9QExOhMkI5M8LjBvDW4Ghyi1OrfhGICxL0W_wB7ZWMCN9ktGIZyen0MQAMqaY",
-        "b": 1,
-        "f": [
-          {
-            "d": "2025-07-31",
-            "u": "https://photos.app.goo.gl/Hxd9PbidwMWYCVix8"
-          },
-          {
-            "d": "2025-07-31",
-            "u": "https://photos.app.goo.gl/rnp9CxJHL6zhJTzF9"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "mreznica-tramo-superior-no-realizado-pero-documentado",
@@ -1968,17 +2016,7 @@
         "g": "I",
         "k": 3.1,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMGhLHTRkt97xBA-nndwQV5CSsHHbr3j2ON0uG7mmek0g9zas_PXv6dOSWJiJD6gNZc7a0I9RmZomfG7adPkVz03Tj-kaf8GGL8D8oS-qJiCzX-XHRF",
-        "b": 1,
-        "f": [
-          {
-            "d": "2025-07-31",
-            "u": "https://photos.app.goo.gl/rnp9CxJHL6zhJTzF9"
-          },
-          {
-            "d": "2025-07-31",
-            "u": "https://photos.app.goo.gl/Hxd9PbidwMWYCVix8"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "sava-bohinjka-lago-bohinj-a-presa",
@@ -1988,13 +2026,7 @@
         "g": null,
         "k": 18.7,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczM4oEn2KrkurAHGDCTCvvVHHlNl80V1GrCSKvXpDNht82rZxB-knZO2pGteEzH7eFVPKaqc0aWN36K4Bj-gSEUZvZdrcR0doIuEVHEcGTsmWwPCNI72",
-        "b": 2,
-        "f": [
-          {
-            "d": "2025-07-28",
-            "u": "https://photos.app.goo.gl/RnvMcNU8Y41QhF1B6"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "sava-bohinjka-presa-a-bohinjka-bela",
@@ -2004,13 +2036,7 @@
         "g": "III",
         "k": 4.4,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNf8bYgR8EkTOee6lyT2Z9waR95fwgyLb53vJZDy8GC4hwPWPSp5F8hxgiVUBwSXVdhmxGSKRp36b83mWkX8CI9ee6Sae3OJpdS5u_42eGPxJ3zA2Qz",
-        "b": 2,
-        "f": [
-          {
-            "d": "2025-07-28",
-            "u": "https://photos.app.goo.gl/RnvMcNU8Y41QhF1B6"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "saalach-integral-con-porteo-de-la-devil-s-gorge-de-euring-a-schneizlreuth",
@@ -2020,12 +2046,112 @@
         "g": "III",
         "k": 38,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczOk0SP8aK1dBpbVGZe3hVlIlFwOsyvujxWqlQFGyf-KxYn5F7uc8vSvShO8bM0wiJai-9L-gw8fx7CuFAtYRnLSbh_poocmXDH8zTfo17KscDn1Jsqc",
-        "b": 2,
+        "b": 2
+      }
+    ],
+    "log": [
+      {
+        "d": "2025-07-25",
+        "id": "saalach-integral-con-porteo-de-la-devil-s-gorge-de-euring-a-schneizlreuth",
+        "k": 38,
         "f": [
-          {
-            "d": "2025-07-25",
-            "u": "https://photos.app.goo.gl/JauRJVdX8598Ydyv5"
-          }
+          "https://photos.app.goo.gl/JauRJVdX8598Ydyv5"
+        ]
+      },
+      {
+        "d": "2025-07-28",
+        "id": "sava-bohinjka-lago-bohinj-a-presa",
+        "k": 18.7,
+        "f": [
+          "https://photos.app.goo.gl/RnvMcNU8Y41QhF1B6"
+        ]
+      },
+      {
+        "d": "2025-07-28",
+        "id": "sava-bohinjka-presa-a-bohinjka-bela",
+        "k": 4.4,
+        "f": [
+          "https://photos.app.goo.gl/RnvMcNU8Y41QhF1B6"
+        ]
+      },
+      {
+        "d": "2025-07-31",
+        "id": "mreznica-lower-mrzenica",
+        "k": 22,
+        "f": [
+          "https://photos.app.goo.gl/Hxd9PbidwMWYCVix8",
+          "https://photos.app.goo.gl/rnp9CxJHL6zhJTzF9"
+        ]
+      },
+      {
+        "d": "2025-07-31",
+        "id": "mreznica-tramo-superior-no-realizado-pero-documentado",
+        "k": 3.1,
+        "f": [
+          "https://photos.app.goo.gl/rnp9CxJHL6zhJTzF9",
+          "https://photos.app.goo.gl/Hxd9PbidwMWYCVix8"
+        ]
+      },
+      {
+        "d": "2025-08-02",
+        "id": "una-t2-tramo-clasico-en-el-pn-des-de-la-cascada-strbacki-buk-a-lohovo",
+        "k": 13,
+        "f": [
+          "https://photos.app.goo.gl/8aXcWiEDeSYRSoc6A",
+          "https://photos.app.goo.gl/tBjVh2koZEpCwxUz5"
+        ]
+      },
+      {
+        "d": "2025-08-04",
+        "id": "tara-del-camping-grab-a-scepan-polje",
+        "k": 7.6,
+        "f": [
+          "https://photos.app.goo.gl/WP6xpzr7wcppQB1s7",
+          "https://photos.app.goo.gl/n22UP8NMQDPum4m18"
+        ]
+      },
+      {
+        "d": "2025-08-05",
+        "id": "tara-de-hotel-porto-tara-radovan-luka-a-camping-grab",
+        "k": 24.5,
+        "f": [
+          "https://photos.google.com/u/1/share/AF1QipO3fNmwUAe42QLTwHaaJKd8tw4TkCIzrrkwH7n-TOmiydfDFN3Kw4SXRwTbOEdTGw?hl=es&key=LW5kQVFUMVJFUWxKeXhJd1NnUWFlVG0yZ1QxNjFR",
+          "https://photos.app.goo.gl/n22UP8NMQDPum4m18"
+        ]
+      },
+      {
+        "d": "2025-08-06",
+        "id": "tara-embarque-rafting-y-compra-de-tiquets-durmitor-np-a-radovan-luka-hotel-porto",
+        "k": 26,
+        "f": [
+          "https://photos.app.goo.gl/xQhpxBRPgvz4NvYHA",
+          "https://photos.app.goo.gl/n22UP8NMQDPum4m18"
+        ]
+      },
+      {
+        "d": "2025-08-17",
+        "id": "lumi-i-shales-t1-de-nderlysaj-a-ura-e-re",
+        "k": 22,
+        "f": [
+          "https://photos.google.com/u/1/share/AF1QipOcEjJm8MnpW3SMw1EDqMp39mv-xzTVI1Kq1K77MlCTuoEKOM_YKrYZuoR_mZYBMg?hl=es&key=UjRCQnJ5U3FYb1hCUi1zQ1dySWstc2pzZjBlbzVR",
+          "https://photos.google.com/u/1/share/AF1QipODbKNc79dLJeI_tB4qNZbjTSEOjBQ_d-DEIswfpKxn0H__8RWxYvZj7qAeB2IJlQ?hl=es&key=QU5rR21sT3RvLTUyYmlIX3RMaVE5VnpmZXhyS19n"
+        ]
+      },
+      {
+        "d": "2025-08-21",
+        "id": "langarica-langarica-canyon",
+        "k": 10,
+        "f": [
+          "https://photos.app.goo.gl/KVwueSnQuuEhGG6SA"
+        ]
+      },
+      {
+        "d": "2025-08-22",
+        "id": "voidomatis-vikos-gorge-hikerafting-en-seco-solo-navegable-a-partir-de-la-tercera",
+        "k": 6.3,
+        "f": [
+          "https://photos.google.com/u/1/share/AF1QipP4TMFjZ9AZO7QN57x7kWV6gSywdjiYqv-orEZuDzsBsBB-_vGFTAvmi6vcsioo7g?hl=es&key=RUJPdmxPbS1kSVZlN2E1MDREQ1ZzNFpOT1RNd0N3",
+          "https://photos.app.goo.gl/qnwJfF8r9L6koKh7A"
         ]
       }
     ]
@@ -2072,17 +2198,7 @@
         "g": "III-IV",
         "k": 23,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczOXV-KVjERlVfK3B9CQyzLNG2HDxZBX8a8-ZdlS0u_kV6znReMmAO5xChZ6a0827n0vUIoAk0T4N6pk7Epqng2x7Jya6DbrhEEJI-HUx1nltO9gA_Ez",
-        "b": 1,
-        "f": [
-          {
-            "d": "2025-07-19",
-            "u": "https://photos.app.goo.gl/gUU7DFFXjYHX5Fcr9"
-          },
-          {
-            "d": "2025-07-19",
-            "u": "https://photos.app.goo.gl/weRGex28nkAWPi2e8"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "kitkajoki-t5-juuma-myllykoski-rapids-refugio-pahkana",
@@ -2092,17 +2208,7 @@
         "g": "III-IV",
         "k": 25,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczND2gjN7GJhRAF68jQXl97P_E4i_mb-PE_Ln7y5y0rzivMVfxy4dOSExF5kpB_vLgXs9SSb1yYj67p7avjGHTMidi_pCnyw2dW8WuJGDHeF8AnhiJjZ",
-        "b": 1,
-        "f": [
-          {
-            "d": "2025-07-17",
-            "u": "https://photos.app.goo.gl/39HUuAT28uSMALkV9"
-          },
-          {
-            "d": "2025-07-17",
-            "u": "https://photos.app.goo.gl/Pi9TyoAzh8DvJKio6"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "oulankajoki-t3-lower-part-centro-visitantes-rusia",
@@ -2112,17 +2218,7 @@
         "g": "II-III",
         "k": 26,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPl037d6gpi5-xZTO0_D6WE_fN8Ofousgd6oo7ZN8vjT2CtJSSaeOIuOHToGGRhBH22SogQI0bK1Fe_1idpBoZaXtt3jF4BxgzFo1nc_6Cob9Xtn8yv",
-        "b": 1,
-        "f": [
-          {
-            "d": "2025-07-16",
-            "u": "https://photos.app.goo.gl/j8sY88ujdAfZVTEL8"
-          },
-          {
-            "d": "2025-07-16",
-            "u": "https://photos.app.goo.gl/M7gVsc4vJvKHLoKKA"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "savinajoki-koutajoki-t1-karkunhierros-entrada-norte-oulankajoki",
@@ -2132,17 +2228,7 @@
         "g": "I-II",
         "k": 18,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczN2uDv2KqcMZbnAzg9AhjaAQ9YOl2ayJJy29b2Vw04yxLDjVn98XVFv5gJidRxOFnKwzYKjODlQtwRgmhImDImyGGIQ-21RDlwF6siei5t9LU7BakWL",
-        "b": 1,
-        "f": [
-          {
-            "d": "2025-07-13",
-            "u": "https://photos.app.goo.gl/ry2RmdHX6GH6nhsJA"
-          },
-          {
-            "d": "2025-07-13",
-            "u": "https://photos.app.goo.gl/weRGex28nkAWPi2e8"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "kitkajoki-t4-kaila-harjakoski-rapids-to-base-camp-oulanka-beach",
@@ -2152,16 +2238,53 @@
         "g": "II-III",
         "k": 15,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczM-01-W1xQ25erkwUnmrp516v9xIrmHurC8rQ9g6-zQS-Ed5tB7oJmkR9EE45n82QMFggwsQWnSKmTvN1lMpm3T8Q1Ljr9Gtl79qrPJTjEnQYZWTP_p",
-        "b": 1,
+        "b": 1
+      }
+    ],
+    "log": [
+      {
+        "d": "2025-07-12",
+        "id": "kitkajoki-t4-kaila-harjakoski-rapids-to-base-camp-oulanka-beach",
+        "k": 13,
         "f": [
-          {
-            "d": "2025-07-12",
-            "u": "https://photos.app.goo.gl/Vbc17kswUHWFFpw57"
-          },
-          {
-            "d": "2025-07-12",
-            "u": "https://photos.app.goo.gl/WZZR3jYsfqjGWtAU6"
-          }
+          "https://photos.app.goo.gl/Vbc17kswUHWFFpw57",
+          "https://photos.app.goo.gl/WZZR3jYsfqjGWtAU6"
+        ]
+      },
+      {
+        "d": "2025-07-13",
+        "id": "savinajoki-koutajoki-t1-karkunhierros-entrada-norte-oulankajoki",
+        "k": 16,
+        "f": [
+          "https://photos.app.goo.gl/ry2RmdHX6GH6nhsJA",
+          "https://photos.app.goo.gl/weRGex28nkAWPi2e8"
+        ]
+      },
+      {
+        "d": "2025-07-16",
+        "id": "oulankajoki-t3-lower-part-centro-visitantes-rusia",
+        "k": 24,
+        "f": [
+          "https://photos.app.goo.gl/j8sY88ujdAfZVTEL8",
+          "https://photos.app.goo.gl/M7gVsc4vJvKHLoKKA"
+        ]
+      },
+      {
+        "d": "2025-07-17",
+        "id": "kitkajoki-t5-juuma-myllykoski-rapids-refugio-pahkana",
+        "k": 12,
+        "f": [
+          "https://photos.app.goo.gl/39HUuAT28uSMALkV9",
+          "https://photos.app.goo.gl/Pi9TyoAzh8DvJKio6"
+        ]
+      },
+      {
+        "d": "2025-07-19",
+        "id": "oulankajoki-t2-upper-part-oulanka-centro-visitantes",
+        "k": 23,
+        "f": [
+          "https://photos.app.goo.gl/gUU7DFFXjYHX5Fcr9",
+          "https://photos.app.goo.gl/weRGex28nkAWPi2e8"
         ]
       }
     ]
@@ -2216,13 +2339,7 @@
         "g": "III-IV",
         "k": 4.8,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczO0BbLZWhRpSOobnCE-uDTrkd3Gbjk0Azs_eun4hDAc60J3i9qqRexgnv3uhZx7L7sflMHzn4dEDciPlWhxQpXafNctr8l7ViEA32mlB45fPi9JWEP7",
-        "b": 2,
-        "f": [
-          {
-            "d": "2025-07-07",
-            "u": "https://photos.app.goo.gl/cPTbGLCoE3XXf1Es6"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "inn-immsterslucht",
@@ -2232,13 +2349,7 @@
         "g": "II-III",
         "k": 13.5,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczO0BbLZWhRpSOobnCE-uDTrkd3Gbjk0Azs_eun4hDAc60J3i9qqRexgnv3uhZx7L7sflMHzn4dEDciPlWhxQpXafNctr8l7ViEA32mlB45fPi9JWEP7",
-        "b": 1,
-        "f": [
-          {
-            "d": "2025-07-06",
-            "u": "https://photos.app.goo.gl/cPTbGLCoE3XXf1Es6"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "sanna-unterhalb-zusammenfluss-landeck",
@@ -2248,13 +2359,7 @@
         "g": "III-IV",
         "k": 6.6,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMvfbKpraSfPGum8mcFKJwTyhSa3OMSBUKUQLiGoO06goWXadtkmVFM6gDn9_pmIll8Tp7NsANqSqJRJ1MEQkePToNTxH6x6Ab82u_T803IRikMDcK5",
-        "b": 2,
-        "f": [
-          {
-            "d": "2025-07-06",
-            "u": "https://photos.app.goo.gl/cPTbGLCoE3XXf1Es6"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "soca-t3-slalom-section-tronovo1-tronov2",
@@ -2264,17 +2369,7 @@
         "g": "IV",
         "k": 1,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNEySX3YeLB3rGFb8nC8lGX_DWmPQd_uciA69OIhsX6ZcLdQwWxTSLu-Mc8XUo-fw79GJLFGCeSF_-udsPwkEVxUhUcbawH-EIUr2KL9P7sp3Ke6lwM",
-        "b": 1,
-        "f": [
-          {
-            "d": "2025-07-05",
-            "u": "https://photos.app.goo.gl/oNHh81zvmya8dyK98"
-          },
-          {
-            "d": "2025-07-05",
-            "u": "https://photos.app.goo.gl/i9VirxBazeEBKpHF9"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "koritnica-t1-fort-kluze-to-soca",
@@ -2284,21 +2379,7 @@
         "g": "III-IV",
         "k": 5.25,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczN5WEnp5JPC8RQXqDsekIvXeO5rn-WvjuxrUYxSgu1wASQObYPd8iXmxTnYDIH72b70XTl7eEvMG-etcGLUKDK7hXYKmoEtv6nVnP0UPe3W9VEa3E69",
-        "b": 1,
-        "f": [
-          {
-            "d": "2025-06-24",
-            "u": "https://photos.app.goo.gl/MLLxzQaoyEDwM9Xx9"
-          },
-          {
-            "d": "2025-06-24",
-            "u": "https://photos.app.goo.gl/dyG9bFropKwLTaMU6"
-          },
-          {
-            "d": "2025-06-28",
-            "u": "https://photos.app.goo.gl/KbbAkH17YqL2hYdJ9"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "soca-t1-camping-liza-koritnica-sprenica-1",
@@ -2308,21 +2389,7 @@
         "g": "II",
         "k": 12,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczN8l0KYf5ev7VA5Rrss8OEdJUKxfsDIBHLm18adOHhThOrB_EvSgh07sGQ6YpmtHzk0wTPyW2AeVJkkexuEavQGYG_AFWB6MueoDDQlycErBbU4hT1_",
-        "b": 1,
-        "f": [
-          {
-            "d": "2025-06-29",
-            "u": "https://photos.app.goo.gl/rWsLLdMn2yYNGPLQ6"
-          },
-          {
-            "d": "2025-06-29",
-            "u": "https://photos.app.goo.gl/DdUhbpnaNwKqZa9S6"
-          },
-          {
-            "d": "2025-06-29",
-            "u": "https://photos.app.goo.gl/R3Nb6vZM5wi5yZpL6"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "sava-camp-eslalom-de-lbjiana-tacen-whitewater-course",
@@ -2332,12 +2399,86 @@
         "g": "III-IV",
         "k": 1,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczOKQjv1Y3hatO3d24_ZBy6vnuQpm_5FTK8BDDmO6OpzezTalYVvkk4OpHsQK-WXiLMNQVL99VWirJRKAbXjn_fUxrNPlDid5YesSoTmh0SIfC-GKuKp",
-        "b": 2,
+        "b": 2
+      }
+    ],
+    "log": [
+      {
+        "d": "2025-06-24",
+        "id": "koritnica-t1-fort-kluze-to-soca",
+        "k": 5.25,
         "f": [
-          {
-            "d": "2025-06-26",
-            "u": "https://photos.app.goo.gl/Ly89w7teR14jf7Xw6"
-          }
+          "https://photos.app.goo.gl/MLLxzQaoyEDwM9Xx9",
+          "https://photos.app.goo.gl/dyG9bFropKwLTaMU6"
+        ]
+      },
+      {
+        "d": "2025-06-26",
+        "id": "sava-camp-eslalom-de-lbjiana-tacen-whitewater-course",
+        "k": 1,
+        "f": [
+          "https://photos.app.goo.gl/Ly89w7teR14jf7Xw6"
+        ]
+      },
+      {
+        "d": "2025-06-28",
+        "id": "koritnica-t1-fort-kluze-to-soca",
+        "k": 5.25,
+        "f": [
+          "https://photos.app.goo.gl/KbbAkH17YqL2hYdJ9",
+          "https://photos.app.goo.gl/dyG9bFropKwLTaMU6"
+        ]
+      },
+      {
+        "d": "2025-06-29",
+        "id": "soca-t1-camping-liza-koritnica-sprenica-1",
+        "k": 24,
+        "f": [
+          "https://photos.app.goo.gl/rWsLLdMn2yYNGPLQ6",
+          "https://photos.app.goo.gl/DdUhbpnaNwKqZa9S6",
+          "https://photos.app.goo.gl/R3Nb6vZM5wi5yZpL6"
+        ]
+      },
+      {
+        "d": "2025-07-02",
+        "id": "koritnica-t1-fort-kluze-to-soca",
+        "k": 5.25,
+        "f": [
+          "https://photos.app.goo.gl/KbbAkH17YqL2hYdJ9",
+          "https://photos.app.goo.gl/dyG9bFropKwLTaMU6"
+        ]
+      },
+      {
+        "d": "2025-07-05",
+        "id": "soca-t3-slalom-section-tronovo1-tronov2",
+        "k": 1,
+        "f": [
+          "https://photos.app.goo.gl/oNHh81zvmya8dyK98",
+          "https://photos.app.goo.gl/i9VirxBazeEBKpHF9"
+        ]
+      },
+      {
+        "d": "2025-07-06",
+        "id": "inn-immsterslucht",
+        "k": 13.5,
+        "f": [
+          "https://photos.app.goo.gl/cPTbGLCoE3XXf1Es6"
+        ]
+      },
+      {
+        "d": "2025-07-06",
+        "id": "sanna-unterhalb-zusammenfluss-landeck",
+        "k": 6.6,
+        "f": [
+          "https://photos.app.goo.gl/cPTbGLCoE3XXf1Es6"
+        ]
+      },
+      {
+        "d": "2025-07-07",
+        "id": "loisach-griesenschlucht",
+        "k": 4.8,
+        "f": [
+          "https://photos.app.goo.gl/cPTbGLCoE3XXf1Es6"
         ]
       }
     ]
@@ -2387,13 +2528,7 @@
         "g": "III-IV",
         "k": 8,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNw_isjcwBEkyXKcTiQ4Cq7XR12vvs4z6ppGx5m4MQ7UxopB_aFd22B_MuSL4SLdn2XjuTSs5Ot75MjXjj-e1V0xiiABgr5plo1dbfRHVFFJlUJZ3hm",
-        "b": 2,
-        "f": [
-          {
-            "d": "2025-06-21",
-            "u": "https://photos.app.goo.gl/Fg8Y7uYcpLdxiGgD6"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "dora-baltea-t4-pre-saint-didier-morgex-clase-iii-iv",
@@ -2443,13 +2578,7 @@
         "g": "IV",
         "k": 0.6,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPidKapYL5GGRXKhLWM3oJkR55shxMZGwvCeF0b2u3HqnHo1wZ3MWDsRVw9acov2IkLxtQgUZtQVR0i3oQb6dmNGuG_ZwKc1Ab8EYv65NCz2RgMWHqr",
-        "b": 1,
-        "f": [
-          {
-            "d": "2025-06-07",
-            "u": "https://photos.app.goo.gl/LhiQi87i1PZ9y72fA"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "egua-ferrate-a-salto-del-cilindro",
@@ -2459,13 +2588,7 @@
         "g": "V",
         "k": 1.5,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNouHUYsGgfwAbVURMInYRC3FxDaRPZR_PGF5qQFsgSSZtbKhu6yGVV8UxYqcYYEKCXj9QVPMq3nLCXfPrRz6L85a5kwwhFj5LXMWj-FRRdysLUB--Q",
-        "b": 2,
-        "f": [
-          {
-            "d": "2025-06-05",
-            "u": "https://photos.app.goo.gl/Rxj4pesWr9oDThv69"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "drac-saint-jean-saint-nicolas-camping-rivieres-du-drac",
@@ -2475,13 +2598,7 @@
         "g": "III",
         "k": 14.4,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMJKFDYbzIIU_pNOVDrlVkOmRgWMfuJ9-M3nO2OzPh3IClM0819y3gVyQJV3jVThEOGR-XneYzeibdvi_gaBcQFoRls_-AeHJMll-wtDfCzD_OtU0kB",
-        "b": 1,
-        "f": [
-          {
-            "d": "2025-05-29",
-            "u": "https://photos.app.goo.gl/SKeEkynqvWyZDACd8"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "gardon-gorges-del-gardon",
@@ -2491,16 +2608,49 @@
         "g": "I-II",
         "k": 22,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNYdljXrj8ClOxbPfvJQSIqBn2cm9HAuIDkQ1PicREYY0lHe6xdN6wU882WGnlrJc00WIrmmigsYpHBDGjVnV4LmmbbBGLzQk-URYurg9DHW3Q6Pyga",
-        "b": 1,
+        "b": 1
+      }
+    ],
+    "log": [
+      {
+        "d": "2025-05-28",
+        "id": "gardon-gorges-del-gardon",
+        "k": 22,
         "f": [
-          {
-            "d": "2025-05-28",
-            "u": "https://photos.app.goo.gl/wW3PkLcsTAth1fmD8"
-          },
-          {
-            "d": "2025-05-28",
-            "u": "https://photos.app.goo.gl/5JkPgunZGguevV2k8"
-          }
+          "https://photos.app.goo.gl/wW3PkLcsTAth1fmD8",
+          "https://photos.app.goo.gl/5JkPgunZGguevV2k8"
+        ]
+      },
+      {
+        "d": "2025-05-29",
+        "id": "drac-saint-jean-saint-nicolas-camping-rivieres-du-drac",
+        "k": 14.4,
+        "f": [
+          "https://photos.app.goo.gl/SKeEkynqvWyZDACd8"
+        ]
+      },
+      {
+        "d": "2025-06-05",
+        "id": "egua-ferrate-a-salto-del-cilindro",
+        "k": 0.1,
+        "f": [
+          "https://photos.app.goo.gl/Rxj4pesWr9oDThv69"
+        ]
+      },
+      {
+        "d": "2025-06-07",
+        "id": "sorba-y-ronda-tramo-corto-alrededor-del-pueblo-de-rassa",
+        "k": 0.6,
+        "f": [
+          "https://photos.app.goo.gl/LhiQi87i1PZ9y72fA"
+        ]
+      },
+      {
+        "d": "2025-06-21",
+        "id": "ubaye-tramo-clasico-de-le-martinet-le-lauzet",
+        "k": 8,
+        "f": [
+          "https://photos.app.goo.gl/Fg8Y7uYcpLdxiGgD6"
         ]
       }
     ]
@@ -2548,13 +2698,7 @@
         "g": "III-IV",
         "k": 4.7,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczOSezaWosZHcvIPUUtW4ue6N58lMx1Nn0sKwu-qBX-M3OqSiUdmRVrRSVqEvHdh1INyJXEvbNgc6OfE-OjXRvYhdlG2klf0CyPIdIaiGZFHiZsv_JOCIK6fViZAt2x9tdomwYuG8i6402IVe6AaMuq6Mg=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2025-04-24",
-            "u": "https://photos.app.goo.gl/3P3KzbUStQZSRJM69"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "jerte-bajo-jerte",
@@ -2564,13 +2708,7 @@
         "g": "II-III",
         "k": 4.7,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczO_cwpww4OAsBQK5zVEzhn-hW6gmpV5YlCFgwh2b4996WTxPFDpyWxayKyP4WZP68IvAkcXU05a4pEeFqPh_lvt0KqRpgI2qwDsGkKT9j5NtQVANSnOwv4fbmQfCcQ3_ZczNScBLTHwbF6TkSgS5jLXUg=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2025-04-24",
-            "u": "https://photos.app.goo.gl/3P3KzbUStQZSRJM69"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "alberche-t3-puentearco-a-puentenueva-burgohondo-iii-3",
@@ -2580,13 +2718,7 @@
         "g": "III-IV",
         "k": 4.15,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMFj9giA6Wrb82hv6PWklLQtCz2YBiaO2Rx25Fb-VAQFTZI1dTjdnsrQn07Ox3iT7jaUg2XeS22Wgqjq8ysBdzF7NhEW_PG_uXJPAZct7E80OSRIv2Se56Ck0n5SODMWphMa5NxySWZFW9hn1SDsMIKoA=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2025-04-25",
-            "u": "https://photos.app.goo.gl/HB7Qa8SvAjZavtL69"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "tormes-alto-tormes",
@@ -2596,12 +2728,40 @@
         "g": "III (IV)",
         "k": 14.2,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPxYeCmj22Qstf9PLTYLQ1KkMvngZ8V4ChhFrjeKz9mcbAZfEU0kYAfU2RUpMRkbSw0u_ydvPu-CV5F3sI56AOjNQP4kyJ3qIOahOSDd-k5nmniQE7gNlQ7G8m66-aq9wpNt0huw6ylhbFLaknbiAQ0Mg=w1600-h1600-no-gm",
-        "b": 1,
+        "b": 1
+      }
+    ],
+    "log": [
+      {
+        "d": "2025-04-24",
+        "id": "jerte-alto-jerte",
+        "k": 4.7,
         "f": [
-          {
-            "d": "2025-04-26",
-            "u": "https://photos.app.goo.gl/uYPsmemvtJbcKv227"
-          }
+          "https://photos.app.goo.gl/3P3KzbUStQZSRJM69"
+        ]
+      },
+      {
+        "d": "2025-04-24",
+        "id": "jerte-bajo-jerte",
+        "k": 4.7,
+        "f": [
+          "https://photos.app.goo.gl/3P3KzbUStQZSRJM69"
+        ]
+      },
+      {
+        "d": "2025-04-25",
+        "id": "alberche-t3-puentearco-a-puentenueva-burgohondo-iii-3",
+        "k": 4.15,
+        "f": [
+          "https://photos.app.goo.gl/HB7Qa8SvAjZavtL69"
+        ]
+      },
+      {
+        "d": "2025-04-26",
+        "id": "tormes-alto-tormes",
+        "k": 14.2,
+        "f": [
+          "https://photos.app.goo.gl/uYPsmemvtJbcKv227"
         ]
       }
     ]
@@ -2647,13 +2807,7 @@
         "g": "IV",
         "k": 3.5,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPj6XynzLHxHhd-BWIUq4FYv8iZFBFPoqGYmxJw_za2tpRS4h1p8Xn8dBUH4fUZzoOJnw11mhhVjBdEuAiKOdTwLz-Rj7XVB3WDrq3AGuuSSzU7TA9oyWsWwY3bHbjvkTaYag3KSIc8_D_t3Ne4FUXHVQ=w1600-h1600-no-gm",
-        "b": 2,
-        "f": [
-          {
-            "d": "2025-02-28",
-            "u": "https://photos.app.goo.gl/UZSqNZnZLMTot5ns6"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "ulla-mitico",
@@ -2663,17 +2817,7 @@
         "g": "III",
         "k": 8,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNfEqfm67HvF64pPLmegWuYC96J6au5ZLcvew75Zi4ildtupkDrRDA4hGu12K6gq2TDi9AuBHLphZdvB5zmV_HKgp0bPfma2KjJt9oWPAafd9VpxJr3137F_qAjCp2lz7w8-LIpGhFC7cu4Rm1_sBTqtw=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2025-02-28",
-            "u": "https://photos.app.goo.gl/UZSqNZnZLMTot5ns6"
-          },
-          {
-            "d": "2025-02-28",
-            "u": "https://photos.app.goo.gl/dQgjrX168Yjgg1q3A"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "deza-t5-bajo-deza",
@@ -2683,17 +2827,7 @@
         "g": "III",
         "k": 8,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPmEjzGvFlW264XlXtu1sHWsk-5sfoqtTnZNbgfghg7fwzrRRh48M_RN4Roqdf64M9WVJbMgUS_I1hQIbFr8rUN9NOHHlZImpVDR9dEQyLinnyTvRQa",
-        "b": 2,
-        "f": [
-          {
-            "d": "2025-02-27",
-            "u": "https://photos.app.goo.gl/mshWi81SvTyZAdcj9"
-          },
-          {
-            "d": "2025-02-27",
-            "u": "https://photos.app.goo.gl/f5UDvwVbqysRw6uq7"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "arnego-tramo-clasico",
@@ -2703,13 +2837,7 @@
         "g": "III-IV",
         "k": 9.5,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNGRLfed1ZQtml4fu_eRMI9RAZpEbspTWtdT3ZGk64TEkrNZQIH1yFW5xk8FLK9HN1cmjyoigK0ei6IQ4_V10YqXl99lX55Dv0GN2Gnz2SDZ3EErkCd6HHUHEvUyqWDrh5sQZRkiaznklvTu2shehAuyA=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2025-02-26",
-            "u": "https://photos.app.goo.gl/RBab9GgEqKNxxvzK6"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "arnego-bajo-arnego",
@@ -2719,13 +2847,7 @@
         "g": "III-IV",
         "k": 6.1,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczM2La3yF8AMiXKzmamkv7GJb64bKEDPMAfBumLDMBrwJYg9Eui47TdqVx-Vvw5TbGOr_DMobEyNVhlB_bcngGQiB8-raA-HCNBl8UaPv1-K2mZXiZQAh6ml3MGcdINffmrlP_rbwxklkhjMRbcsP7nQlA=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2025-02-26",
-            "u": "https://photos.app.goo.gl/RBab9GgEqKNxxvzK6"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "arnego-2-ultimos-tramos-clasico-y-bajo-arnego",
@@ -2735,13 +2857,7 @@
         "g": "III-IV",
         "k": 13.5,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPG8XOsLZzjLjxWxD9jBB9c5oL5F-gvTynDWdVofGIN_CgvilRcMN9XfOvyyy7ZNg2ima8OsXDgEVWQgax3lXICW0sqbMIQctoZPjFgC0ucnlWu0S0WCI0KsMbUUtQ3Q_5pmbqY6mRimc9-bhKBS_PI1g=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2025-02-26",
-            "u": "https://photos.app.goo.gl/RBab9GgEqKNxxvzK6"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "lor-tramo-alto",
@@ -2751,17 +2867,7 @@
         "g": "III",
         "k": 15.6,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNVRzpaqOztZnLSh4MofI-whMiQf2eMSiNjJXT4CcbRy25CorJgTqp_Z1_TN1XUxZE4oJQdbx1Ns-TRrwDMd6VELPAaNkcGnpIQY4WQZmah0tbSohRmBwoEoQyjbVPmaqjEjxXYKH6ZPNGdB28iVQ6uBA=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2025-02-25",
-            "u": "https://photos.app.goo.gl/iKF9EWfXQQT4FVyg7"
-          },
-          {
-            "d": "2025-02-25",
-            "u": "https://photos.app.goo.gl/xCHRciNKiG1i1nMY8"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "lor-tramo-bajo-iv-continuado-confluencia-rio-sil",
@@ -2771,17 +2877,7 @@
         "g": "II-III (IV)",
         "k": 10,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMXAlLMtqr2i1sVcYGKfXMCCJmOBsVYTCL6R9FcMamZFeJqtJHy4oYPoPNj6lcoNfCqA8AFYorP9tieeT2mS23A0wwJSFMZoMP2HewjqOZMCbqbt0eyJS1hzQ6cr_YNNt1AOMQ25zfPjJEnJ2Q8BzXZlQ=w1600-h1600-no-gm",
-        "b": 2,
-        "f": [
-          {
-            "d": "2025-02-24",
-            "u": "https://photos.app.goo.gl/iKF9EWfXQQT4FVyg7"
-          },
-          {
-            "d": "2025-02-24",
-            "u": "https://photos.app.goo.gl/xCHRciNKiG1i1nMY8"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "deza-tres-tramos-superiores-t1-t2-y-t3-train-section-upper-section-y-el-clasico-",
@@ -2791,17 +2887,7 @@
         "g": "III-IV",
         "k": 17.3,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczOe-5dhrObZ0AtCrXxlXEqcbGNFrl6iITLtUrv0H-aozt2TyWdTbPzSrmB-Q-T_emALTCZADPtpg3r9wK07NgP-Qfrb57R-o7do5Pub2Jjw2BOmhEC1RB-jdR_AcEn2jr_EnG01yQGr5jY2YYGjQV7GLg=w1600-h1600-no-gm",
-        "b": 2,
-        "f": [
-          {
-            "d": "2025-02-23",
-            "u": "https://photos.app.goo.gl/iwoWiVLni8rW88bJA"
-          },
-          {
-            "d": "2025-02-23",
-            "u": "https://photos.app.goo.gl/f5UDvwVbqysRw6uq7"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "deza-t1-train-section",
@@ -2811,17 +2897,7 @@
         "g": "III",
         "k": 9.8,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNDwGZ279lWhmCNByaVtOD639FuflbHMfOfBKTOEsSKANggyL6Gkh_mg0aEFmM8itPenNQXvnGxgLcH_6PvFtd9_tE4cSii9P-Hme8IPxLHbJySXdPGHj1rWNRaAjmZWTwh-B_HXj64OVKtn5_mTZV3Yw=w1600-h1600-no-gm",
-        "b": 2,
-        "f": [
-          {
-            "d": "2025-02-23",
-            "u": "https://photos.app.goo.gl/iwoWiVLni8rW88bJA"
-          },
-          {
-            "d": "2025-02-23",
-            "u": "https://photos.app.goo.gl/f5UDvwVbqysRw6uq7"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "deza-t2-alto-deza",
@@ -2831,17 +2907,7 @@
         "g": "III",
         "k": 5,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczP6aJkifdbcPmnbgICNIeMr2quURInRhGnanFCmV8MEZ8KcotNC9bvcFzs7nb8-7eoqcYZpy0rEq5e-5S1xaE9Yw9HWBAEvymI19TFv0vEwC-SIDlspC9hgj74lKURwi_PZec1LNj82qLZNjgGJLhT3=w1600-h1600-no-gm",
-        "b": 2,
-        "f": [
-          {
-            "d": "2025-02-23",
-            "u": "https://photos.app.goo.gl/iwoWiVLni8rW88bJA"
-          },
-          {
-            "d": "2025-02-23",
-            "u": "https://photos.app.goo.gl/f5UDvwVbqysRw6uq7"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "deza-t3-clasico-clase-iii",
@@ -2851,16 +2917,112 @@
         "g": "III",
         "k": 2,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPdaZT3zovWIbrzsPpFgoodHPx_rUpOM_Y2Uqmk5Z6OxzdhSecDyK7_httigbhvfNJmyWJxdzSJ02pB1nTgcCnPwdX97AuX4b4QQJvjAUik1idMARvd9cLcU0zxj051iee6f86Vd0MrVNFGB2tUdUXrqw=w1600-h1600-no-gm",
-        "b": 2,
+        "b": 2
+      }
+    ],
+    "log": [
+      {
+        "d": "2025-02-23",
+        "id": "deza-tres-tramos-superiores-t1-t2-y-t3-train-section-upper-section-y-el-clasico-",
+        "k": 17.3,
         "f": [
-          {
-            "d": "2025-02-23",
-            "u": "https://photos.app.goo.gl/iwoWiVLni8rW88bJA"
-          },
-          {
-            "d": "2025-02-23",
-            "u": "https://photos.app.goo.gl/f5UDvwVbqysRw6uq7"
-          }
+          "https://photos.app.goo.gl/iwoWiVLni8rW88bJA",
+          "https://photos.app.goo.gl/f5UDvwVbqysRw6uq7"
+        ]
+      },
+      {
+        "d": "2025-02-23",
+        "id": "deza-t1-train-section",
+        "k": 9.8,
+        "f": [
+          "https://photos.app.goo.gl/iwoWiVLni8rW88bJA",
+          "https://photos.app.goo.gl/f5UDvwVbqysRw6uq7"
+        ]
+      },
+      {
+        "d": "2025-02-23",
+        "id": "deza-t2-alto-deza",
+        "k": 5,
+        "f": [
+          "https://photos.app.goo.gl/iwoWiVLni8rW88bJA",
+          "https://photos.app.goo.gl/f5UDvwVbqysRw6uq7"
+        ]
+      },
+      {
+        "d": "2025-02-23",
+        "id": "deza-t3-clasico-clase-iii",
+        "k": 2,
+        "f": [
+          "https://photos.app.goo.gl/iwoWiVLni8rW88bJA",
+          "https://photos.app.goo.gl/f5UDvwVbqysRw6uq7"
+        ]
+      },
+      {
+        "d": "2025-02-24",
+        "id": "lor-tramo-bajo-iv-continuado-confluencia-rio-sil",
+        "k": 10.4,
+        "f": [
+          "https://photos.app.goo.gl/iKF9EWfXQQT4FVyg7",
+          "https://photos.app.goo.gl/xCHRciNKiG1i1nMY8"
+        ]
+      },
+      {
+        "d": "2025-02-25",
+        "id": "lor-tramo-alto",
+        "k": 15.6,
+        "f": [
+          "https://photos.app.goo.gl/iKF9EWfXQQT4FVyg7",
+          "https://photos.app.goo.gl/xCHRciNKiG1i1nMY8"
+        ]
+      },
+      {
+        "d": "2025-02-26",
+        "id": "arnego-tramo-clasico",
+        "k": 9.5,
+        "f": [
+          "https://photos.app.goo.gl/RBab9GgEqKNxxvzK6"
+        ]
+      },
+      {
+        "d": "2025-02-26",
+        "id": "arnego-bajo-arnego",
+        "k": 6.1,
+        "f": [
+          "https://photos.app.goo.gl/RBab9GgEqKNxxvzK6"
+        ]
+      },
+      {
+        "d": "2025-02-26",
+        "id": "arnego-2-ultimos-tramos-clasico-y-bajo-arnego",
+        "k": 13.5,
+        "f": [
+          "https://photos.app.goo.gl/RBab9GgEqKNxxvzK6"
+        ]
+      },
+      {
+        "d": "2025-02-27",
+        "id": "deza-t5-bajo-deza",
+        "k": 8,
+        "f": [
+          "https://photos.app.goo.gl/mshWi81SvTyZAdcj9",
+          "https://photos.app.goo.gl/f5UDvwVbqysRw6uq7"
+        ]
+      },
+      {
+        "d": "2025-02-28",
+        "id": "deza-t4-canon-del-deza-clasico-clase-iv",
+        "k": 3.5,
+        "f": [
+          "https://photos.app.goo.gl/UZSqNZnZLMTot5ns6"
+        ]
+      },
+      {
+        "d": "2025-02-28",
+        "id": "ulla-mitico",
+        "k": 8,
+        "f": [
+          "https://photos.app.goo.gl/UZSqNZnZLMTot5ns6",
+          "https://photos.app.goo.gl/dQgjrX168Yjgg1q3A"
         ]
       }
     ]
@@ -2896,13 +3058,7 @@
         "g": "I",
         "k": 9,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczO04368J04hBAyvw2LL-QuhlRj-JSLtKUo0mhuyWfuneeG-R5soI9h5LoViOQw9_Y0YKCsiimqkicqQk-gQqeWObVPcw8AHKaz4k1vBKPbFYXj2lGO8",
-        "b": 1,
-        "f": [
-          {
-            "d": "2025-01-24",
-            "u": "https://photos.app.goo.gl/Yf1GonkHnWoyfA3k6"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "nilo-vuelta-a-la-isla-del-templo-de-philae",
@@ -2912,13 +3068,7 @@
         "g": "I",
         "k": 3.5,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNGqX1p5U-5WZhH0XVqGoNvs_ow40TtXtRLlUOXN_HT8sRmEzCVyPijgDrgfW5PIFMb23fLGj4g7RshLPvetg68IoRKX_8yquxRpVhLm_-dME3t1fiI",
-        "b": 2,
-        "f": [
-          {
-            "d": "2025-01-23",
-            "u": "https://photos.app.goo.gl/iBE1mjbWnqqCoKcV9"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "siwa-siwa-oasis",
@@ -2928,12 +3078,32 @@
         "g": "AT",
         "k": 1,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMAIvi7Jr0uY49xdLFEEz0CTO2lIaL6qq2CcSPg0qrGb_sjDx9-y8y1BExRKY33G7UHdEzZLYqLjjzIra01waxyMYySvdE8FRFdz0Hm3xfr5yyAYQsn",
-        "b": 2,
+        "b": 2
+      }
+    ],
+    "log": [
+      {
+        "d": "2025-01-06",
+        "id": "siwa-siwa-oasis",
+        "k": 1,
         "f": [
-          {
-            "d": "2025-01-06",
-            "u": "https://photos.app.goo.gl/vNMHTgktfeczcHYt6"
-          }
+          "https://photos.app.goo.gl/vNMHTgktfeczcHYt6"
+        ]
+      },
+      {
+        "d": "2025-01-23",
+        "id": "nilo-vuelta-a-la-isla-del-templo-de-philae",
+        "k": 3.5,
+        "f": [
+          "https://photos.app.goo.gl/iBE1mjbWnqqCoKcV9"
+        ]
+      },
+      {
+        "d": "2025-01-24",
+        "id": "nilo-islas-de-aswan",
+        "k": 9,
+        "f": [
+          "https://photos.app.goo.gl/Yf1GonkHnWoyfA3k6"
         ]
       }
     ]
@@ -2984,17 +3154,7 @@
         "g": "III-IV",
         "k": 30,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNy3GKq9IsnTtjWG-fuoo1w5JyrebkKbufPQK6Pk3EqjFcGhyTNl7gNtLeWZTXeHew2S1Gsjr5JAmm-nRjRGgsp2_yxM_bAoWcZoZfohym9FYTyhnMQ",
-        "b": 2,
-        "f": [
-          {
-            "d": "2024-07-05",
-            "u": "https://photos.app.goo.gl/J4oEAvnpSZPcjNgv6"
-          },
-          {
-            "d": "2024-07-05",
-            "u": "https://photos.app.goo.gl/n22UP8NMQDPum4m18"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "tara-t2-desde-la-caseta-de-venta-de-tickets-del-parque-nacional-hasta-el-fin-de-",
@@ -3004,17 +3164,7 @@
         "g": "III-IV",
         "k": 36,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMClCjKZMJFZbcya0qxWeBFelASP2RhUsPAIF5Ee5YzGj0fxl4zdRhbPUeuavEa_iIohtuGrXFN1hLUnz_434__KAx-Lw8yOKdGJXls_jwT1AFRELTx",
-        "b": 2,
-        "f": [
-          {
-            "d": "2024-07-04",
-            "u": "https://photos.app.goo.gl/J4oEAvnpSZPcjNgv6"
-          },
-          {
-            "d": "2024-07-04",
-            "u": "https://photos.app.goo.gl/n22UP8NMQDPum4m18"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "tara-t1-desde-el-fin-de-la-senda-del-camping-hasta-la-caseta-de-venta-de-tickets",
@@ -3024,17 +3174,7 @@
         "g": "III-IV",
         "k": 20,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczO_uw3hhavUIlw1t8gHwi4D-LMifLyR0uPs7Hwy1r1QhM7HdJeyLlXOGRh5u2iXbaq_-rH9U1h3_L0uTO0E7WkhK7ZNWHiKxtA0zyNp7KbsDufXCdpF",
-        "b": 2,
-        "f": [
-          {
-            "d": "2024-07-03",
-            "u": "https://photos.app.goo.gl/J4oEAvnpSZPcjNgv6"
-          },
-          {
-            "d": "2024-07-03",
-            "u": "https://photos.app.goo.gl/n22UP8NMQDPum4m18"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "cemit-canyon-cijevna",
@@ -3044,13 +3184,7 @@
         "g": "IV",
         "k": 8,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczN249x17P0FPObipwwC5fKNvxjBYVyUr_S2Ab9TD-XPMcVfBSY4SFfVWmLVdcp7GRFHImBskudoQH_lIi91QdFGQJTLR-MiDNj-DhZuHKaWNs8MwZN-",
-        "b": 2,
-        "f": [
-          {
-            "d": "2024-07-01",
-            "u": "https://photos.app.goo.gl/1broVxLtkUoGj85z8"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "osum-osum-canyon",
@@ -3060,13 +3194,7 @@
         "g": "III",
         "k": 18,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPwwdQzYY56qwiMLWyybs4VpwBdflGNd6SgcBusolVqVFJsrjMsnbMuWSKxU8bqkW7b5x9R-O_U1PpAul5oyrbCqFqUajZJgVcDexJ1yTtUOkEXH7Z7x7320AvCw8YsLds7EtWFtdZeS1OCpfUfJX2I=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2024-06-25",
-            "u": "https://photos.app.goo.gl/s2FNUUYjCp1x34hB7"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "vjosa-blue-eye-section-kelcire",
@@ -3076,13 +3204,7 @@
         "g": "II-III",
         "k": 33,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMWg5PcgsTQI50WkCV_jK9Vp0ZteQK5Eid5Cmblu5bx2sguSY0zsl2FjWZP1K3z_x5lKKmLYvW-5pnUzKsG3LJ0HNQMTg-diITqg7k1eTMBEDwskl8f",
-        "b": 1,
-        "f": [
-          {
-            "d": "2024-06-12",
-            "u": "https://photos.app.goo.gl/wvo4bouijoTQejcu6"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "kalarritikos-arachthos-kalarritikos-gorgas-puente",
@@ -3092,13 +3214,7 @@
         "g": "III-IV",
         "k": 50,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNfAsKV3GnZYbloglGFtSACBjyj-4wLNIwn3J2LTpgcf8yhXffAfH9B4tWa58Ja8IpgIxCvGOy3ysx5wd1OfYkB8kvuuDagEHR6RF3N5CX7dKiC6TTN",
-        "b": 2,
-        "f": [
-          {
-            "d": "2024-06-08",
-            "u": "https://photos.app.goo.gl/yZW4ztHZEWRUtgGN8"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "arachthos-arachtos-gorge",
@@ -3108,13 +3224,7 @@
         "g": "III",
         "k": 9,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMNhjN75jsyVPWdX-t9iAbX7S0NUNWxgYG-RjsMVRtBJr8_aEASuhFgzM2cs5wdt98PpfHiOxKKDCKU63dswiIRjuJ7YDOZEwFVfeR6BzaQgIpBd2ncV2dBcSJtxuISW6Tmu_LrWH3bDBj5X-sQG37D=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2024-06-07",
-            "u": "https://photos.app.goo.gl/CY9crMMRBeLahvzf7"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "acheront-aqueronte-springs",
@@ -3124,13 +3234,7 @@
         "g": "IV",
         "k": 5,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczOHt15Is5ND0ObH0j5tH655eAm-K3kZ20Sr93Gh8nqwNvi3p3mDmB63wY2DgjdSV_5GydvnvEShPj2-to3sw36-lM3Le2WiTe5l-4ar33nJqBGEH7MH-EEndRxSAgjrjqQ_hL_7PZzNZoM3Rk45ihKcTg=w1600-h1600-no-gm",
-        "b": 2,
-        "f": [
-          {
-            "d": "2024-06-06",
-            "u": "https://photos.app.goo.gl/snjQccWc62fuKygN8"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "thyamis-kalamas-thyamis-kalamas-river-kayak-y-bicicleta-vrosina-epirus-greece",
@@ -3140,12 +3244,91 @@
         "g": "II-III",
         "k": 49,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPo_kHyL4utPMxqETed6b9joOQ0_iCMylDSxySWWIa90w6K1RRJowOyTRvnfUsyOCZd1OREhjQDEf4CKOzB7ZzcLvpgxdkpzAwBRkqPT9rerVHQLVu_",
-        "b": 2,
+        "b": 2
+      }
+    ],
+    "log": [
+      {
+        "d": "2024-06-05",
+        "id": "thyamis-kalamas-thyamis-kalamas-river-kayak-y-bicicleta-vrosina-epirus-greece",
+        "k": 25,
         "f": [
-          {
-            "d": "2024-06-05",
-            "u": "https://photos.app.goo.gl/rMwmQHqj58i8GW5p6"
-          }
+          "https://photos.app.goo.gl/rMwmQHqj58i8GW5p6"
+        ]
+      },
+      {
+        "d": "2024-06-06",
+        "id": "acheront-aqueronte-springs",
+        "k": 0,
+        "f": [
+          "https://photos.app.goo.gl/snjQccWc62fuKygN8"
+        ]
+      },
+      {
+        "d": "2024-06-07",
+        "id": "arachthos-arachtos-gorge",
+        "k": 0,
+        "f": [
+          "https://photos.app.goo.gl/CY9crMMRBeLahvzf7"
+        ]
+      },
+      {
+        "d": "2024-06-08",
+        "id": "kalarritikos-arachthos-kalarritikos-gorgas-puente",
+        "k": 22,
+        "f": [
+          "https://photos.app.goo.gl/yZW4ztHZEWRUtgGN8"
+        ]
+      },
+      {
+        "d": "2024-06-12",
+        "id": "vjosa-blue-eye-section-kelcire",
+        "k": 16.5,
+        "f": [
+          "https://photos.app.goo.gl/wvo4bouijoTQejcu6"
+        ]
+      },
+      {
+        "d": "2024-06-25",
+        "id": "osum-osum-canyon",
+        "k": 9,
+        "f": [
+          "https://photos.app.goo.gl/s2FNUUYjCp1x34hB7"
+        ]
+      },
+      {
+        "d": "2024-07-01",
+        "id": "cemit-canyon-cijevna",
+        "k": 4,
+        "f": [
+          "https://photos.app.goo.gl/1broVxLtkUoGj85z8"
+        ]
+      },
+      {
+        "d": "2024-07-03",
+        "id": "tara-t1-desde-el-fin-de-la-senda-del-camping-hasta-la-caseta-de-venta-de-tickets",
+        "k": 20,
+        "f": [
+          "https://photos.app.goo.gl/J4oEAvnpSZPcjNgv6",
+          "https://photos.app.goo.gl/n22UP8NMQDPum4m18"
+        ]
+      },
+      {
+        "d": "2024-07-04",
+        "id": "tara-t2-desde-la-caseta-de-venta-de-tickets-del-parque-nacional-hasta-el-fin-de-",
+        "k": 36,
+        "f": [
+          "https://photos.app.goo.gl/J4oEAvnpSZPcjNgv6",
+          "https://photos.app.goo.gl/n22UP8NMQDPum4m18"
+        ]
+      },
+      {
+        "d": "2024-07-05",
+        "id": "tara-t3-desde-el-punto-de-final-del-parque-nacional-hasta-el-puente-de-la-fronte",
+        "k": 30,
+        "f": [
+          "https://photos.app.goo.gl/J4oEAvnpSZPcjNgv6",
+          "https://photos.app.goo.gl/n22UP8NMQDPum4m18"
         ]
       }
     ]
@@ -3186,13 +3369,7 @@
         "g": "III",
         "k": 2.2,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPm2_G5-ES0A6YLycO1rv8ikeIDpoIIYmqJrJdbxfE29z3lusMEIzzBGmXYTHePaoKrAP6MqkzXJijsZt1W99TAjbUucWx_89sfWKCCTf4wi55iGgPq",
-        "b": 1,
-        "f": [
-          {
-            "d": "2024-06-04",
-            "u": "https://photos.app.goo.gl/LhiQi87i1PZ9y72fA"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "sermenza-canon-del-sermenza-a-rapido-de-balmuccia",
@@ -3202,13 +3379,7 @@
         "g": "IV",
         "k": 2.2,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMeWbq-apWjukEU3f7n1ItNLaXP04V4ZJhwZnEB5SiLsF6kg4GUImtUTeR6ynqpHifVfZHH2tUclL5ojm9dBEfoojffZRvkGWPH7l0poQOmgo2xy8OV",
-        "b": 1,
-        "f": [
-          {
-            "d": "2024-06-04",
-            "u": "https://photos.app.goo.gl/LhiQi87i1PZ9y72fA"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "sesia-de-piode-a-boss-kayak",
@@ -3218,12 +3389,32 @@
         "g": "III-IV",
         "k": 7,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNHS_J9uWPFbDg0083zMPwUfz2wquNQuBp-oN2PlmwlvHdrdl927kJMr8v8ZsJ_G4VL-TycBpBiVYKElBbZt1crjuIs7SH_7LjCtNFEvNAviKqX-r1C",
-        "b": 2,
+        "b": 2
+      }
+    ],
+    "log": [
+      {
+        "d": "2024-06-03",
+        "id": "sesia-de-piode-a-boss-kayak",
+        "k": 14,
         "f": [
-          {
-            "d": "2024-06-03",
-            "u": "https://photos.app.goo.gl/FjynonBmZtBGB58G8"
-          }
+          "https://photos.app.goo.gl/FjynonBmZtBGB58G8"
+        ]
+      },
+      {
+        "d": "2024-06-04",
+        "id": "sermenza-tramo-boccioleto-entrada-del-canyon",
+        "k": 2.2,
+        "f": [
+          "https://photos.app.goo.gl/LhiQi87i1PZ9y72fA"
+        ]
+      },
+      {
+        "d": "2024-06-04",
+        "id": "sermenza-canon-del-sermenza-a-rapido-de-balmuccia",
+        "k": 2.28,
+        "f": [
+          "https://photos.app.goo.gl/LhiQi87i1PZ9y72fA"
         ]
       }
     ]
@@ -3271,13 +3462,7 @@
         "g": "III",
         "k": 1,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPlGelgRDqSiUD5eIreLe31YoXI2PE1brH-UxeAwHFaqt5YHQu892MoTR1_0dVUv05gxRG8uOGtZKSF-zyKHULnVqaU3T0ClV3nUNRUIC6RJ5WJR5RC",
-        "b": 2,
-        "f": [
-          {
-            "d": "2024-05-14",
-            "u": "https://photos.app.goo.gl/mzBie5zHrJAW57228"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "drac-clasico-mekong-camping-rives-du-drac-a-pont-guinguette",
@@ -3287,13 +3472,7 @@
         "g": "III",
         "k": 20,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMG6aMvHdfgHRK9Pj8c91BDAHr4sHfpTpgEnltQ49lNc0BNf97-I9DvBJcLzT8QDkkFnRKVWcMSA85CdB0iT0u-5wYWh-tDsvmqaomVU-CtHe8DXG1HP1-7yTx7O1-oDeIZkLWEyJnQLpsSxnrkusvA=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2024-05-12",
-            "u": "https://photos.app.goo.gl/rwGvCwQRVsK8c1Wp8"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "severaisse-clasico-le-bourg-a-puente-antes-presa",
@@ -3303,17 +3482,7 @@
         "g": "III-IV",
         "k": 14,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMsb93STAIFBqyH814Ek1FtG0MvwjglhiBbLH94Pyfne81YTO72pV_dGINgw3vfbhE0KpWYDOGRj672q1v-Rus4acg-ngFDnGddNWiM4PJwgN4Cc7ZotSgWNksCdIti6fzOiIqzwI_t1T3QkGLQ6d4z=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2024-05-12",
-            "u": "https://photos.google.com/u/1/share/AF1QipNsIC0YlX1eghdYXwtmh3TdzytQVfugY9-TbjX7_q6ulmrdNm7ZW6D7tU0Tr6nJUg?key=UmlzWTBzQVRJd0hHbXExRGRELWxNVFF0eVVHSXVn&hl=es"
-          },
-          {
-            "d": "2024-05-12",
-            "u": "https://photos.app.goo.gl/BTdJpurCuNrZywjz8"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "souloise-de-les-gorges-de-l-infernet-al-pantano-de-sautet",
@@ -3323,13 +3492,7 @@
         "g": "IV",
         "k": 10,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczP6YLZn517cCFJ-vNjDgCapU1XdLcKsGlBXElYuBlLcBBjXRwwD8IEVtAu7TQxeJI8Jhp1AvN6yKc3dW2rONnOQJBbEexbZqgiV4JfEeCTEpgFmORQwQIIN_L52j-rgItFrYWHdag_W-PGu8KPK8vR44w=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2024-05-11",
-            "u": "https://photos.app.goo.gl/5psECnVg6NSfwsiG9"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "durance-clasico-confluencia-gil-a-embrun",
@@ -3339,17 +3502,7 @@
         "g": "III-IV",
         "k": 39,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNOZ8-9caImOh42w2qoq91SHPTEjM9CNwzQlpK5k2cW1OCxnEe-IfwEDw7dcO5ibcQqdC0E0TY-OWjvD7rHgmFWLeT4yaMBymdmZ41ljJXpqB_wTODBHhxQUCjJo68wIZoZrpg1ZoPFzYp7Z3XgkHtV_A=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2024-05-10",
-            "u": "https://photos.app.goo.gl/qscj81D6QhefgZcR8"
-          },
-          {
-            "d": "2024-05-10",
-            "u": "https://photos.app.goo.gl/H3a5h4XAjVgtuj3g7"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "drac-blanc-tramo-clasico",
@@ -3359,12 +3512,58 @@
         "g": "III-IV",
         "k": 5,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczOuUEqfKWtUgdwk_wHrrHVatyWmXvaGrccedEYaEyslrArqEC0Le4lRFSQ6zJdfgtIoWC6CMyZpiIx9lk1O0edi-Y7Hb4rDJ9xkvJhqGX8z3ksV9sq8vBC5k9iW4SuODvOoy_ymQjwH7d17v01FlIb2=w1600-h1600-no-gm",
-        "b": 1,
+        "b": 1
+      }
+    ],
+    "log": [
+      {
+        "d": "2024-05-09",
+        "id": "drac-blanc-tramo-clasico",
+        "k": 5,
         "f": [
-          {
-            "d": "2024-05-09",
-            "u": "https://photos.app.goo.gl/RqcQQmDycdLZGgZf6"
-          }
+          "https://photos.app.goo.gl/RqcQQmDycdLZGgZf6"
+        ]
+      },
+      {
+        "d": "2024-05-10",
+        "id": "durance-clasico-confluencia-gil-a-embrun",
+        "k": 24,
+        "f": [
+          "https://photos.app.goo.gl/qscj81D6QhefgZcR8",
+          "https://photos.app.goo.gl/H3a5h4XAjVgtuj3g7"
+        ]
+      },
+      {
+        "d": "2024-05-11",
+        "id": "souloise-de-les-gorges-de-l-infernet-al-pantano-de-sautet",
+        "k": 10,
+        "f": [
+          "https://photos.app.goo.gl/5psECnVg6NSfwsiG9"
+        ]
+      },
+      {
+        "d": "2024-05-12",
+        "id": "drac-clasico-mekong-camping-rives-du-drac-a-pont-guinguette",
+        "k": 40,
+        "f": [
+          "https://photos.app.goo.gl/rwGvCwQRVsK8c1Wp8"
+        ]
+      },
+      {
+        "d": "2024-05-12",
+        "id": "severaisse-clasico-le-bourg-a-puente-antes-presa",
+        "k": 7,
+        "f": [
+          "https://photos.google.com/u/1/share/AF1QipNsIC0YlX1eghdYXwtmh3TdzytQVfugY9-TbjX7_q6ulmrdNm7ZW6D7tU0Tr6nJUg?key=UmlzWTBzQVRJd0hHbXExRGRELWxNVFF0eVVHSXVn&hl=es",
+          "https://photos.app.goo.gl/BTdJpurCuNrZywjz8"
+        ]
+      },
+      {
+        "d": "2024-05-14",
+        "id": "verdon-eslalom-vinon-sur-verdon",
+        "k": 1,
+        "f": [
+          "https://photos.app.goo.gl/mzBie5zHrJAW57228"
         ]
       }
     ]
@@ -3408,13 +3607,7 @@
         "g": "III-IV",
         "k": 4,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNACECoQyVgCHWqXJa8sRVh0KG8TiatoYEkkOyuNcNs0pSPgGYD-GWC5ZHSJ2Wawiey_QUvrP0fexJXsPi8lc6bWA5GN3wdUTYGEefrag-kre2K1iJj",
-        "b": 2,
-        "f": [
-          {
-            "d": "2024-04-07",
-            "u": "https://photos.app.goo.gl/4p8hHNciMMUy9Qrv7"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "ahansal-tiloguite-gorgas",
@@ -3424,13 +3617,7 @@
         "g": "III-IV",
         "k": 32,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMPGH2p1ZqwjvrDzTLIK5iG18EGEwOSipDLvjzREY7QS-bFiyPFO-_TRw20Rrk1HgoFl4rpvfsym6jcZ5b0Cm5j3f1ULnD0u6HNnp1nDwsZwpGoJcF_",
-        "b": 2,
-        "f": [
-          {
-            "d": "2024-04-03",
-            "u": "https://photos.app.goo.gl/frz4xRyR6vBWbxBE6"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "melloul-puente-hierro-ahansal-dunachale-tilouguite",
@@ -3440,13 +3627,7 @@
         "g": "III-IV",
         "k": 15,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNaICxMkuCRAylKi1E-L0-WeXK6GeA4ZrtQAy4KanVTJVycb-s4uMxFcxmHngAHw9WOGhsXVMXZFiXADNQnt2vCLHptGpvvJ7kvs2TyBKq2YZxWVZsR",
-        "b": 2,
-        "f": [
-          {
-            "d": "2024-04-02",
-            "u": "https://photos.app.goo.gl/z1XQvrTBS9eSfGrt9"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "ahansal-tramo-1-zahouit-ahansal-gite-catedrale",
@@ -3456,17 +3637,7 @@
         "g": "IV",
         "k": 13,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczOUilay7xqJvesXWZmZP_W2NWA6-2SnmUL9H_z8G4PkTZHR7PphO4PjoctD6KPFehQvESvIeLM9Id06GW9Wk96sGVwvWIZ4SwC7UkQh6na4zh477ngf",
-        "b": 2,
-        "f": [
-          {
-            "d": "2024-04-01",
-            "u": "https://photos.app.goo.gl/j2517STjxyioCpgZ7"
-          },
-          {
-            "d": "2024-04-01",
-            "u": "https://photos.app.goo.gl/3Tjsme9fWYrMJBsF7"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "ahansal-gite-catedral-tilloguite-rapidos-ahansal-rio-dunachale",
@@ -3476,13 +3647,7 @@
         "g": "III-IV",
         "k": 25,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczOEDiHAWKTtzrl9rrqjG5s76jmoErUjZEbDIx1vEle-Sdj4F35ed2BEJ70npn4t4r7ykZACdnbb3EWKEpjnCGaec05ca8-aakx0GfKAchLpRf3D3iTg",
-        "b": 2,
-        "f": [
-          {
-            "d": "2024-03-31",
-            "u": "https://photos.app.goo.gl/WCQ7QDtz9mHmQbue7"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "ahansal-gite-catedral-tilloguite",
@@ -3492,13 +3657,7 @@
         "g": "III",
         "k": 10,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczOjY0VPf8uY111VOzXMPAvrFMlfqQ9Rb046lVY0mr638SQgWqUeka-nPzEJUjFnR3wFaR3xNHR9JL7LaoOHpkd3Gy1TLarULRVxNNduuxd3DDrak82A",
-        "b": 2,
-        "f": [
-          {
-            "d": "2024-03-28",
-            "u": "https://photos.app.goo.gl/erLx8QsNXcfavHqM6"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "melloul-puente-de-hierro-catedral",
@@ -3508,12 +3667,65 @@
         "g": "III-IV",
         "k": 7,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczOgF8Xd17sdhiPgdf37tVLH8UWUy_1Iq5XdpEcT-IhWE0NDu1xA77weBeIpZvbEg8MyZExencc1K0R_Aaf2bwIIfiU3fzovYx2-ibg4FAkLseV4KxOy",
-        "b": 2,
+        "b": 2
+      }
+    ],
+    "log": [
+      {
+        "d": "2024-03-28",
+        "id": "ahansal-gite-catedral-tilloguite",
+        "k": 10,
         "f": [
-          {
-            "d": "2024-03-28",
-            "u": "https://photos.app.goo.gl/MoyzXrcVnB1gGxDD7"
-          }
+          "https://photos.app.goo.gl/erLx8QsNXcfavHqM6"
+        ]
+      },
+      {
+        "d": "2024-03-28",
+        "id": "melloul-puente-de-hierro-catedral",
+        "k": 7,
+        "f": [
+          "https://photos.app.goo.gl/MoyzXrcVnB1gGxDD7"
+        ]
+      },
+      {
+        "d": "2024-03-31",
+        "id": "ahansal-gite-catedral-tilloguite-rapidos-ahansal-rio-dunachale",
+        "k": 25,
+        "f": [
+          "https://photos.app.goo.gl/WCQ7QDtz9mHmQbue7"
+        ]
+      },
+      {
+        "d": "2024-04-01",
+        "id": "ahansal-tramo-1-zahouit-ahansal-gite-catedrale",
+        "k": 13,
+        "f": [
+          "https://photos.app.goo.gl/j2517STjxyioCpgZ7",
+          "https://photos.app.goo.gl/3Tjsme9fWYrMJBsF7"
+        ]
+      },
+      {
+        "d": "2024-04-02",
+        "id": "melloul-puente-hierro-ahansal-dunachale-tilouguite",
+        "k": 15,
+        "f": [
+          "https://photos.app.goo.gl/z1XQvrTBS9eSfGrt9"
+        ]
+      },
+      {
+        "d": "2024-04-03",
+        "id": "ahansal-tiloguite-gorgas",
+        "k": 32,
+        "f": [
+          "https://photos.app.goo.gl/frz4xRyR6vBWbxBE6"
+        ]
+      },
+      {
+        "d": "2024-04-07",
+        "id": "oum-er-ribia-tramo-1-desde-despues-sources-a-puente",
+        "k": 4,
+        "f": [
+          "https://photos.app.goo.gl/4p8hHNciMMUy9Qrv7"
         ]
       }
     ]
@@ -3558,17 +3770,7 @@
         "g": "III-IV",
         "k": 118,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczM7uNKYBhLLwA6k6k3Z6ZR7CNJ7Ifr1csE4VxGIUl-6N7KLeJy56CwwsWCb0Z62C3zjmdWgRlEKDPc57nnn96ccRBJ0j7_COfgwuDRKSIbn2-zl7LHb",
-        "b": 1,
-        "f": [
-          {
-            "d": "2023-08-21",
-            "u": "https://photos.app.goo.gl/XCAeAKG4D3QdmVia8"
-          },
-          {
-            "d": "2023-08-21",
-            "u": "https://photos.app.goo.gl/ouV743DCJnGtBtBu5"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "voxnan-t2-rullbo-a-rastplats-voxbron-carretera-310",
@@ -3618,13 +3820,7 @@
         "g": "III-IV",
         "k": 25,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczND2gjN7GJhRAF68jQXl97P_E4i_mb-PE_Ln7y5y0rzivMVfxy4dOSExF5kpB_vLgXs9SSb1yYj67p7avjGHTMidi_pCnyw2dW8WuJGDHeF8AnhiJjZ",
-        "b": 1,
-        "f": [
-          {
-            "d": "2023-08-18",
-            "u": "https://photos.app.goo.gl/Pi9TyoAzh8DvJKio6"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "kuusinkijoki-t6-kuusinkijoki",
@@ -3644,17 +3840,7 @@
         "g": "III-IV",
         "k": 23,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczOXV-KVjERlVfK3B9CQyzLNG2HDxZBX8a8-ZdlS0u_kV6znReMmAO5xChZ6a0827n0vUIoAk0T4N6pk7Epqng2x7Jya6DbrhEEJI-HUx1nltO9gA_Ez",
-        "b": 1,
-        "f": [
-          {
-            "d": "2023-08-18",
-            "u": "https://photos.app.goo.gl/gUU7DFFXjYHX5Fcr9"
-          },
-          {
-            "d": "2023-08-18",
-            "u": "https://photos.app.goo.gl/G9TUnSYkJmBRnRox6"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "oulankajoki-t3-lower-part-centro-visitantes-rusia",
@@ -3664,17 +3850,7 @@
         "g": "II-III",
         "k": 26,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPl037d6gpi5-xZTO0_D6WE_fN8Ofousgd6oo7ZN8vjT2CtJSSaeOIuOHToGGRhBH22SogQI0bK1Fe_1idpBoZaXtt3jF4BxgzFo1nc_6Cob9Xtn8yv",
-        "b": 1,
-        "f": [
-          {
-            "d": "2023-08-18",
-            "u": "https://photos.app.goo.gl/M7gVsc4vJvKHLoKKA"
-          },
-          {
-            "d": "2023-08-18",
-            "u": "https://photos.app.goo.gl/weRGex28nkAWPi2e8"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "oulankajoki-oulanka-integral",
@@ -3694,17 +3870,7 @@
         "g": "I-II",
         "k": 18,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczN2uDv2KqcMZbnAzg9AhjaAQ9YOl2ayJJy29b2Vw04yxLDjVn98XVFv5gJidRxOFnKwzYKjODlQtwRgmhImDImyGGIQ-21RDlwF6siei5t9LU7BakWL",
-        "b": 1,
-        "f": [
-          {
-            "d": "2023-08-18",
-            "u": "https://photos.app.goo.gl/ry2RmdHX6GH6nhsJA"
-          },
-          {
-            "d": "2023-08-18",
-            "u": "https://photos.app.goo.gl/weRGex28nkAWPi2e8"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "juutuanjoki-ultimo-tramo-janikoski-rapids-ivaloki-lake-inari",
@@ -3714,17 +3880,7 @@
         "g": "III-IV",
         "k": 20,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczO_TdeYOkNWrDwnEu78D1eTxjBP3cAtneiCIIVnx96cCmNCIAWRK3oS5pfCITw691is2fJucsPsjJAP6Xy7EljJrtq08z8fFaoUFQaB3FJoXqOdnb1i",
-        "b": 2,
-        "f": [
-          {
-            "d": "2023-08-13",
-            "u": "https://photos.app.goo.gl/hBbxJ3dmHctk7son9"
-          },
-          {
-            "d": "2023-08-13",
-            "u": "https://photos.app.goo.gl/xpxhL29a9gCzxwk59"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "abiskojakka-abisko-canyon",
@@ -3734,13 +3890,7 @@
         "g": "IV",
         "k": 5,
         "im": null,
-        "b": 2,
-        "f": [
-          {
-            "d": "2023-07-30",
-            "u": "https://photos.app.goo.gl/gvpjnE9qcMTcaGGTA"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "mar-kayak-fiordo-naeyrodfjord-en-noruega",
@@ -3750,13 +3900,7 @@
         "g": "AT",
         "k": 5,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczM0AHc1UqmyVfpgOTrlc5WHqDlwupRD2oM0okngJxvLr8R_B80VsomuKPJgiacWr4oSIa8nLc2drLTBupLNxGaCQH78RwzF1uagysdz6-shGnEKruqD",
-        "b": 2,
-        "f": [
-          {
-            "d": "2023-07-18",
-            "u": "https://photos.app.goo.gl/AWzrdNqgkg4XxxnE9"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "gudbrandsdalslagen-hunderfossen-section-lillehammer",
@@ -3766,13 +3910,7 @@
         "g": "III-IV",
         "k": 14,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczN8Nv5hRLyj-UQbQLuULWrvYt2OIqhai-BfKT3ZQaKUSUR3PBnVxFfMazooXxAujJrB1LKxl8WYyDZrRAne31149dKeR9Y6nAUY45rHIjm_xKw4nKzG",
-        "b": 1,
-        "f": [
-          {
-            "d": "2023-07-11",
-            "u": "https://photos.app.goo.gl/1wh1YV6iPUaAW1Qx8"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "mar-suecia-arixipielago-bohuslan-costa-oeste",
@@ -3783,6 +3921,100 @@
         "k": 28,
         "im": null,
         "b": 0
+      }
+    ],
+    "log": [
+      {
+        "d": "2023-07-07",
+        "id": "mar-suecia-arixipielago-bohuslan-costa-oeste",
+        "k": 28
+      },
+      {
+        "d": "2023-07-11",
+        "id": "gudbrandsdalslagen-hunderfossen-section-lillehammer",
+        "k": 7,
+        "f": [
+          "https://photos.app.goo.gl/1wh1YV6iPUaAW1Qx8"
+        ]
+      },
+      {
+        "d": "2023-07-18",
+        "id": "mar-kayak-fiordo-naeyrodfjord-en-noruega",
+        "k": 5,
+        "f": [
+          "https://photos.app.goo.gl/AWzrdNqgkg4XxxnE9"
+        ]
+      },
+      {
+        "d": "2023-07-30",
+        "id": "abiskojakka-abisko-canyon",
+        "k": 5,
+        "f": [
+          "https://photos.app.goo.gl/gvpjnE9qcMTcaGGTA"
+        ]
+      },
+      {
+        "d": "2023-08-13",
+        "id": "juutuanjoki-ultimo-tramo-janikoski-rapids-ivaloki-lake-inari",
+        "k": 10,
+        "f": [
+          "https://photos.app.goo.gl/hBbxJ3dmHctk7son9",
+          "https://photos.app.goo.gl/xpxhL29a9gCzxwk59"
+        ]
+      },
+      {
+        "d": "2023-08-18",
+        "id": "kitkajoki-t4-kaila-harjakoski-rapids-to-base-camp-oulanka-beach",
+        "k": 15
+      },
+      {
+        "d": "2023-08-18",
+        "id": "kitkajoki-t5-juuma-myllykoski-rapids-refugio-pahkana",
+        "k": 12,
+        "f": [
+          "https://photos.app.goo.gl/Pi9TyoAzh8DvJKio6"
+        ]
+      },
+      {
+        "d": "2023-08-18",
+        "id": "kuusinkijoki-t6-kuusinkijoki",
+        "k": 16
+      },
+      {
+        "d": "2023-08-18",
+        "id": "oulankajoki-t2-upper-part-oulanka-centro-visitantes",
+        "k": 23,
+        "f": [
+          "https://photos.app.goo.gl/gUU7DFFXjYHX5Fcr9",
+          "https://photos.app.goo.gl/G9TUnSYkJmBRnRox6"
+        ]
+      },
+      {
+        "d": "2023-08-18",
+        "id": "oulankajoki-t3-lower-part-centro-visitantes-rusia",
+        "k": 26,
+        "f": [
+          "https://photos.app.goo.gl/M7gVsc4vJvKHLoKKA",
+          "https://photos.app.goo.gl/weRGex28nkAWPi2e8"
+        ]
+      },
+      {
+        "d": "2023-08-18",
+        "id": "savinajoki-koutajoki-t1-karkunhierros-entrada-norte-oulankajoki",
+        "k": 18,
+        "f": [
+          "https://photos.app.goo.gl/ry2RmdHX6GH6nhsJA",
+          "https://photos.app.goo.gl/weRGex28nkAWPi2e8"
+        ]
+      },
+      {
+        "d": "2023-08-21",
+        "id": "voxnan-del-rapido-6-al-60-vinstrommen",
+        "k": 60,
+        "f": [
+          "https://photos.app.goo.gl/XCAeAKG4D3QdmVia8",
+          "https://photos.app.goo.gl/ouV743DCJnGtBtBu5"
+        ]
       }
     ]
   },
@@ -3828,21 +4060,7 @@
         "g": "III-IV",
         "k": 6,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPAhzQ6l9EbXO4HZgkJxnk4ul2RjCN6K96-amwA93OssTwhPGK3WlXZr6BhD08BcuERoMC9qhho60PaF2a13sn5eb9Kaq3FzwPgyqTUfwpBNwvV7G3N",
-        "b": 1,
-        "f": [
-          {
-            "d": "2023-06-27",
-            "u": "https://photos.app.goo.gl/oJFVDYW4WCfNQ3Hr8"
-          },
-          {
-            "d": "2023-06-29",
-            "u": "https://photos.app.goo.gl/oNHh81zvmya8dyK98"
-          },
-          {
-            "d": "2023-06-29",
-            "u": "https://photos.app.goo.gl/i9VirxBazeEBKpHF9"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "soca-t3-slalom-section-tronovo1-tronov2",
@@ -3852,13 +4070,7 @@
         "g": "IV",
         "k": 1,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNEySX3YeLB3rGFb8nC8lGX_DWmPQd_uciA69OIhsX6ZcLdQwWxTSLu-Mc8XUo-fw79GJLFGCeSF_-udsPwkEVxUhUcbawH-EIUr2KL9P7sp3Ke6lwM",
-        "b": 1,
-        "f": [
-          {
-            "d": "2023-06-29",
-            "u": "https://photos.app.goo.gl/i9VirxBazeEBKpHF9"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "soca-t6-kobarid-tolmin",
@@ -3878,13 +4090,7 @@
         "g": "III-IV",
         "k": 5,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczOm35A0g_tjUXIU-o4O4mX0eRU8H9SgjnS9V2ij8HnFExkkivSW7HWIPtFtUu5H9SUWtKzdotVMvT9tSn6SuBIUrHpbPGG7AQirmRu4w0SD7hRdTLsUJFEodvYnzHpwatqsYk09mZET97XyJ47gR6pcyg=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2023-06-28",
-            "u": "https://photos.app.goo.gl/riM6sb1NL9SznRQv7"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "koritnica-t1-fort-kluze-to-soca",
@@ -3894,21 +4100,7 @@
         "g": "III-IV",
         "k": 5.25,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczN5WEnp5JPC8RQXqDsekIvXeO5rn-WvjuxrUYxSgu1wASQObYPd8iXmxTnYDIH72b70XTl7eEvMG-etcGLUKDK7hXYKmoEtv6nVnP0UPe3W9VEa3E69",
-        "b": 1,
-        "f": [
-          {
-            "d": "2023-06-07",
-            "u": "https://photos.app.goo.gl/whyPzUuYTABziHvn7"
-          },
-          {
-            "d": "2023-06-07",
-            "u": "https://photos.app.goo.gl/dyG9bFropKwLTaMU6"
-          },
-          {
-            "d": "2023-06-25",
-            "u": "https://photos.app.goo.gl/y5kJhnMP5Bx4UDFf6"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "soca-t1-camping-liza-koritnica-sprenica-1",
@@ -3918,17 +4110,7 @@
         "g": "II",
         "k": 12,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczN8l0KYf5ev7VA5Rrss8OEdJUKxfsDIBHLm18adOHhThOrB_EvSgh07sGQ6YpmtHzk0wTPyW2AeVJkkexuEavQGYG_AFWB6MueoDDQlycErBbU4hT1_",
-        "b": 1,
-        "f": [
-          {
-            "d": "2023-06-24",
-            "u": "https://photos.app.goo.gl/rWsLLdMn2yYNGPLQ6"
-          },
-          {
-            "d": "2023-06-24",
-            "u": "https://photos.app.goo.gl/DdUhbpnaNwKqZa9S6"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "sava-kranjska-gora-dovje",
@@ -3938,17 +4120,7 @@
         "g": "II-III",
         "k": 22,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczO5d8YxEeUwGsFacGwg1HHl1oYgMmWL8-ib1o-42flVWhTpmSav4vLhD5563GuA2FcAKGKFKWZk4_7CUTWguvBdEKmQ9YNRGNoQqIKVFY1fnI6eqBip",
-        "b": 2,
-        "f": [
-          {
-            "d": "2023-06-21",
-            "u": "https://photos.app.goo.gl/aUibvKqmzKwMwQ5T8"
-          },
-          {
-            "d": "2023-06-21",
-            "u": "https://photos.app.goo.gl/SbY74EfoQCcrHFwF8"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "soca-t0-upper-soca-gorge",
@@ -3958,17 +4130,7 @@
         "g": "III-IV",
         "k": 14,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczM-oWjh_rkBQC8wpT5yNpqgKBa_GozYAyRccYipVWDQ3ldS7kdnEYCsEqdSfw6eTK_6MuDG6vuAS_QI7akehCTntyBLMPsxPS_U3N3tFGY9s-O3_2nPqqDiKV9BUWg2eFyV5oouS0-hPOBHIjBZH0Kzpw=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2023-06-06",
-            "u": "https://photos.app.goo.gl/6MmGeQSeMPW5A3rPA"
-          },
-          {
-            "d": "2023-06-06",
-            "u": "https://photos.app.goo.gl/KscAkEMcyhvTt6AD6"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "soca-t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom",
@@ -3978,13 +4140,7 @@
         "g": "III-IV",
         "k": 9,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPAhzQ6l9EbXO4HZgkJxnk4ul2RjCN6K96-amwA93OssTwhPGK3WlXZr6BhD08BcuERoMC9qhho60PaF2a13sn5eb9Kaq3FzwPgyqTUfwpBNwvV7G3N",
-        "b": 1,
-        "f": [
-          {
-            "d": "2023-06-08",
-            "u": "https://photos.app.goo.gl/oJFVDYW4WCfNQ3Hr8"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "soca-t1-koritnica-t2-soca-to-slap-boka",
@@ -3994,13 +4150,148 @@
         "g": "II",
         "k": 9,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNvHlCm_KWCdOkyijdtfHwBPo-_pyWplSnBnl0TFD8AUl37cnS9sZppS9ItV34gIcNNjuPXsUoNc-AbcWqp8rzKtfoVGXxGd_5qSNNkcWRrToOfQ9kg",
-        "b": 1,
+        "b": 1
+      }
+    ],
+    "log": [
+      {
+        "d": "2023-06-06",
+        "id": "soca-t0-upper-soca-gorge",
+        "k": 9,
         "f": [
-          {
-            "d": "2023-06-07",
-            "u": "https://photos.app.goo.gl/DdUhbpnaNwKqZa9S6"
-          }
+          "https://photos.app.goo.gl/6MmGeQSeMPW5A3rPA",
+          "https://photos.app.goo.gl/KscAkEMcyhvTt6AD6"
         ]
+      },
+      {
+        "d": "2023-06-07",
+        "id": "koritnica-t1-fort-kluze-to-soca",
+        "k": 5.25,
+        "f": [
+          "https://photos.app.goo.gl/whyPzUuYTABziHvn7",
+          "https://photos.app.goo.gl/dyG9bFropKwLTaMU6"
+        ]
+      },
+      {
+        "d": "2023-06-07",
+        "id": "soca-t1-koritnica-t2-soca-to-slap-boka",
+        "k": 9,
+        "f": [
+          "https://photos.app.goo.gl/DdUhbpnaNwKqZa9S6"
+        ]
+      },
+      {
+        "d": "2023-06-08",
+        "id": "koritnica-t1-fort-kluze-to-soca",
+        "k": 5.25,
+        "f": [
+          "https://photos.app.goo.gl/whyPzUuYTABziHvn7",
+          "https://photos.app.goo.gl/dyG9bFropKwLTaMU6"
+        ]
+      },
+      {
+        "d": "2023-06-08",
+        "id": "soca-t2-tramo-slap-boka-a-tronovo-1-puente-entrada-a-slalom",
+        "k": 9,
+        "f": [
+          "https://photos.app.goo.gl/oJFVDYW4WCfNQ3Hr8"
+        ]
+      },
+      {
+        "d": "2023-06-09",
+        "id": "soca-t0-upper-soca-gorge",
+        "k": 9,
+        "f": [
+          "https://photos.app.goo.gl/6MmGeQSeMPW5A3rPA",
+          "https://photos.app.goo.gl/KscAkEMcyhvTt6AD6"
+        ]
+      },
+      {
+        "d": "2023-06-21",
+        "id": "sava-kranjska-gora-dovje",
+        "k": 22,
+        "f": [
+          "https://photos.app.goo.gl/aUibvKqmzKwMwQ5T8",
+          "https://photos.app.goo.gl/SbY74EfoQCcrHFwF8"
+        ]
+      },
+      {
+        "d": "2023-06-24",
+        "id": "soca-t1-camping-liza-koritnica-sprenica-1",
+        "k": 12,
+        "f": [
+          "https://photos.app.goo.gl/rWsLLdMn2yYNGPLQ6",
+          "https://photos.app.goo.gl/DdUhbpnaNwKqZa9S6"
+        ]
+      },
+      {
+        "d": "2023-06-25",
+        "id": "soca-t0-upper-soca-bunkerji-koritnica",
+        "k": 7,
+        "f": [
+          "https://photos.app.goo.gl/xvQLHJR87TZqFrpu6",
+          "https://photos.app.goo.gl/6MmGeQSeMPW5A3rPA"
+        ],
+        "r": "Soča",
+        "s": "T0 Upper Soca - Bunkerji - Koritnica"
+      },
+      {
+        "d": "2023-06-25",
+        "id": "koritnica-t1-fort-kluze-to-soca",
+        "k": 5.25,
+        "f": [
+          "https://photos.app.goo.gl/y5kJhnMP5Bx4UDFf6",
+          "https://photos.app.goo.gl/whyPzUuYTABziHvn7"
+        ]
+      },
+      {
+        "d": "2023-06-26",
+        "id": "soca-t0-upper-soca-bunkerji-koritnica",
+        "k": 7,
+        "f": [
+          "https://photos.app.goo.gl/xvQLHJR87TZqFrpu6",
+          "https://photos.app.goo.gl/6MmGeQSeMPW5A3rPA"
+        ],
+        "r": "Soča",
+        "s": "T0 Upper Soca - Bunkerji - KOritnica"
+      },
+      {
+        "d": "2023-06-27",
+        "id": "soca-t2-sprenica-1-tronovo-1",
+        "k": 6,
+        "f": [
+          "https://photos.app.goo.gl/oJFVDYW4WCfNQ3Hr8"
+        ]
+      },
+      {
+        "d": "2023-06-28",
+        "id": "soca-t5-otona-section-otona-puente-napoleon",
+        "k": 5,
+        "f": [
+          "https://photos.app.goo.gl/riM6sb1NL9SznRQv7"
+        ]
+      },
+      {
+        "d": "2023-06-29",
+        "id": "soca-t2-sprenica-1-tronovo-1",
+        "k": 6,
+        "f": [
+          "https://photos.app.goo.gl/oNHh81zvmya8dyK98",
+          "https://photos.app.goo.gl/i9VirxBazeEBKpHF9"
+        ]
+      },
+      {
+        "d": "2023-06-29",
+        "id": "soca-t3-slalom-section-tronovo1-tronov2",
+        "k": 1,
+        "f": [
+          "https://photos.app.goo.gl/i9VirxBazeEBKpHF9"
+        ]
+      },
+      {
+        "d": "2023-06-29",
+        "id": "soca-t6-kobarid-tolmin",
+        "k": 14
       }
     ]
   },
@@ -4047,13 +4338,7 @@
         "g": "IV",
         "k": 9,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczOuVeYxqw3UWadSkK2y98AXA9LNGkRt_lrZe12BCt8Rg-bm0wwlyU48VC__LiJydSawH61q-uZM4AUriQ5Q1apScgZjc1DgSH8OxMh7_MFmWnaSBZoV",
-        "b": 2,
-        "f": [
-          {
-            "d": "2022-09-25",
-            "u": "https://photos.app.goo.gl/vZipAYARVnBvHnsUA"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "fontauliere-ardeche-presa-la-fontoliere-a-ardeche-chateau-ventadour",
@@ -4063,13 +4348,7 @@
         "g": "IV",
         "k": 5,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPA3eJ8xmSDdTsRT66b6GbL1i750fqVia_3QtsPubpeYf_Oq1Mwkt7OghAAbM59REHjmyGUx7CDMqfMAnie9amz7eEHzQuuIqWWq8HTrbLVsUBU8KIC",
-        "b": 2,
-        "f": [
-          {
-            "d": "2022-09-24",
-            "u": "https://photos.app.goo.gl/vZipAYARVnBvHnsUA"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "tarn-les-vignes-le-rozier",
@@ -4079,13 +4358,7 @@
         "g": "I-II",
         "k": 12,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNE2m9ECVwrvTcNyw3NLlQ5ekczeVMofiDFc3ONV02_UL0lEaCflPdsDEd2XqqBhwI1YqYJYIg3cbZt1eIZs3DEy202i5i-tI8Q2uNM4xaylTDOachV",
-        "b": 2,
-        "f": [
-          {
-            "d": "2022-09-22",
-            "u": "https://photos.app.goo.gl/uxKQmptDTcSMUdKT9"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "ardeche-clasico-gorgas-ardeche",
@@ -4095,17 +4368,7 @@
         "g": "II",
         "k": 28,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNt6_zs78olFmHfTNr5E1zLan6V9lYcoEt_iH__DEAJFUHUF3DWYmWJCWp8A2HCv5J0OM1ylo8g7N_gZKqg7u1tuBV6VdQ2TdkmAvt7BPyUKN94VX9lYQcp0TPg2tNr4fj76FBxTzQl-l24xx6ekV2d5w=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2022-09-21",
-            "u": "https://photos.app.goo.gl/32ETGpjjiQTdDXtK9"
-          },
-          {
-            "d": "2022-09-21",
-            "u": "https://photos.app.goo.gl/qEBaeYbu3L3oL9RQA"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "ardeche-tram-del-pont-d-arc",
@@ -4115,17 +4378,7 @@
         "g": "I-II",
         "k": 6,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNQy6opM1uD0PGVGUTWH0WWxCMnHSUiJEXPkSLbj_OzXVXsFI1S_xh_qgkikzpuSN0K9xhjoiPYQk_0_ItHg-ujvBtG_A6tmQ_KyZ2Rw5iFWiNy6iwX",
-        "b": 1,
-        "f": [
-          {
-            "d": "2022-09-20",
-            "u": "https://photos.app.goo.gl/s1Nb1PWZAbb3LKLv9"
-          },
-          {
-            "d": "2022-09-20",
-            "u": "https://photos.app.goo.gl/JMB6Ko6rMvKGwthw9"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "drome-de-die-a-salhans-t2-drome-die-pontaix-saillans-ii-iii",
@@ -4135,13 +4388,7 @@
         "g": "II",
         "k": 26,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczP5SmAm20yoAuxliSxtvRFFJV8YtQKKDnZhcRxpHJab80D-01cFEU9uYJ2VY96H1LzzOco22mKA_1t9ih8Ho2UZ5-KEpHmCA73wTuzqnLd5mnefSDEB",
-        "b": 2,
-        "f": [
-          {
-            "d": "2022-09-19",
-            "u": "https://photos.app.goo.gl/pN99mayUW5xV1EhM9"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "isere-clasico-bourg-de-saint-maurice-aime",
@@ -4171,13 +4418,7 @@
         "g": "III-IV",
         "k": 7,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczOyS8aoT2M0bk416y_g2JX1TVb_swmF6bz084KGs8M_nCZZOD5mPtt_QqGweGIavvoK3vglCZRxyYD9XxVuA1RMSCB6lS_RTQeHPPnXtRv_MQv9ShSp",
-        "b": 1,
-        "f": [
-          {
-            "d": "2022-09-16",
-            "u": "https://photos.app.goo.gl/A6gBki6DNgzMbLcy5"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "aar-thun-berna",
@@ -4187,13 +4428,7 @@
         "g": "II-III",
         "k": 58,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMnVn6Ni6N8iTmWb64G8_nXpKuGsY52U9HQIzgGHSn1Y60xyiCz7_cjPfgOLDDKgWT-o-5FNMVJWwR8bLvkwjwjGV9g8-ldZqkSL7IRw6AV3k2c6BOd",
-        "b": 2,
-        "f": [
-          {
-            "d": "2022-09-13",
-            "u": "https://photos.app.goo.gl/111Lnw5jh9EqJshu9"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "doubs-soubey-camping-tariche",
@@ -4203,13 +4438,7 @@
         "g": "I-II",
         "k": 18,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPHhwYT3PwjHptbmHWhVy3134VUb8nJGXjYsoK6j8u10oEcWQx96-fCOqUpd8kBMp3ynax1tgoW0JvgL8oejBkRsWPdxRNrbwr0Ta6PzVJ2_ZLhTyV_",
-        "b": 2,
-        "f": [
-          {
-            "d": "2022-09-11",
-            "u": "https://photos.app.goo.gl/kVpjdvkGBMta2cdu9"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "doubs-presa-grobois-a-saint-hippolyte",
@@ -4219,13 +4448,7 @@
         "g": "II-III",
         "k": 13,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPYLvcpWBdb7DiP1rb-1TNg44t2mP8VXZc3sr0CEaer2cg6uj4Q5S5Os0b6vOnmjCl0k5dcsLjCy2b_r6jP01yFfZSBDSbbqEzpuEjqOJE_FtcoEIcR",
-        "b": 2,
-        "f": [
-          {
-            "d": "2022-09-10",
-            "u": "https://photos.app.goo.gl/dADEMthFvjpGNeNi9"
-          }
-        ]
+        "b": 2
       },
       {
         "id": "trent-slalom-park",
@@ -4235,12 +4458,108 @@
         "g": "IV",
         "k": 1,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczPBH9WEMA507CGGc4yL7kF2xoWzK1kUTf0VCGnKfBJrCVUcCiF_-hiJi167yJyWIZ1Et38TYfoknsGFPkYl69wYkAazaxSUNNr2H7pFAsW6I6YhVyF-",
-        "b": 2,
+        "b": 2
+      }
+    ],
+    "log": [
+      {
+        "d": "2022-09-04",
+        "id": "trent-slalom-park",
+        "k": 1,
         "f": [
-          {
-            "d": "2022-09-04",
-            "u": "https://photos.app.goo.gl/cAaf7FRfZMho2uS98"
-          }
+          "https://photos.app.goo.gl/cAaf7FRfZMho2uS98"
+        ]
+      },
+      {
+        "d": "2022-09-10",
+        "id": "doubs-presa-grobois-a-saint-hippolyte",
+        "k": 7,
+        "f": [
+          "https://photos.app.goo.gl/dADEMthFvjpGNeNi9"
+        ]
+      },
+      {
+        "d": "2022-09-11",
+        "id": "doubs-soubey-camping-tariche",
+        "k": 9,
+        "f": [
+          "https://photos.app.goo.gl/kVpjdvkGBMta2cdu9"
+        ]
+      },
+      {
+        "d": "2022-09-13",
+        "id": "aar-thun-berna",
+        "k": 26,
+        "f": [
+          "https://photos.app.goo.gl/111Lnw5jh9EqJshu9"
+        ]
+      },
+      {
+        "d": "2022-09-16",
+        "id": "giffre-gorges-tines-sixt-fer-a-cheval-samoens",
+        "k": 7,
+        "f": [
+          "https://photos.app.goo.gl/A6gBki6DNgzMbLcy5"
+        ]
+      },
+      {
+        "d": "2022-09-18",
+        "id": "isere-clasico-bourg-de-saint-maurice-aime",
+        "k": 10
+      },
+      {
+        "d": "2022-09-18",
+        "id": "isere-campo-slalom-bourg-de-sant-maurice",
+        "k": 1
+      },
+      {
+        "d": "2022-09-19",
+        "id": "drome-de-die-a-salhans-t2-drome-die-pontaix-saillans-ii-iii",
+        "k": 26,
+        "f": [
+          "https://photos.app.goo.gl/pN99mayUW5xV1EhM9"
+        ]
+      },
+      {
+        "d": "2022-09-20",
+        "id": "ardeche-tram-del-pont-d-arc",
+        "k": 6,
+        "f": [
+          "https://photos.app.goo.gl/s1Nb1PWZAbb3LKLv9",
+          "https://photos.app.goo.gl/JMB6Ko6rMvKGwthw9"
+        ]
+      },
+      {
+        "d": "2022-09-21",
+        "id": "ardeche-clasico-gorgas-ardeche",
+        "k": 28,
+        "f": [
+          "https://photos.app.goo.gl/32ETGpjjiQTdDXtK9",
+          "https://photos.app.goo.gl/qEBaeYbu3L3oL9RQA"
+        ]
+      },
+      {
+        "d": "2022-09-22",
+        "id": "tarn-les-vignes-le-rozier",
+        "k": 12,
+        "f": [
+          "https://photos.app.goo.gl/uxKQmptDTcSMUdKT9"
+        ]
+      },
+      {
+        "d": "2022-09-24",
+        "id": "fontauliere-ardeche-presa-la-fontoliere-a-ardeche-chateau-ventadour",
+        "k": 5,
+        "f": [
+          "https://photos.app.goo.gl/vZipAYARVnBvHnsUA"
+        ]
+      },
+      {
+        "d": "2022-09-25",
+        "id": "fontauliere-ardeche-todo-ruta-domingo",
+        "k": 9,
+        "f": [
+          "https://photos.app.goo.gl/vZipAYARVnBvHnsUA"
         ]
       }
     ]
@@ -4278,13 +4597,7 @@
         "g": "IV",
         "k": 2,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMkuXSoGzZX39OTVIn0d1Nwwqv8JqjzciWux2doMs6tok2Up-PfUyAEbw1s6u4Re39Ki_DsLIVND64uHnQVM56-zhQUuw2pKz3R_HBOOSvxwpx78y8q-SNWnR1N3p_oCOAzE8JQHWsr-NZl0LVznYI=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2022-08-07",
-            "u": "https://photos.app.goo.gl/xWUsR5y6cbQen9qA6"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "tryweryn-lower-tryweryn-from-national-whitewater-center-to-bala",
@@ -4294,13 +4607,7 @@
         "g": "IV",
         "k": 7,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMkuXSoGzZX39OTVIn0d1Nwwqv8JqjzciWux2doMs6tok2Up-PfUyAEbw1s6u4Re39Ki_DsLIVND64uHnQVM56-zhQUuw2pKz3R_HBOOSvxwpx78y8q-SNWnR1N3p_oCOAzE8JQHWsr-NZl0LVznYI=w1600-h1600-no-gm",
-        "b": 1,
-        "f": [
-          {
-            "d": "2022-08-07",
-            "u": "https://photos.app.goo.gl/sD2nn3YrzCbx4qoE9"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "dee-horseshoe-llangollen",
@@ -4310,13 +4617,7 @@
         "g": "IV",
         "k": 7,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMc3ERDldwv8dMYcm-yt794sLXFShyRSrsl0Y26Yzn3q2GWyZ43kONGLunNJ3coVCm7OwZCPJ7aHJCFarTSGdgtcpM7AfhGejSqr_2JPs9UDvGGbVHi",
-        "b": 1,
-        "f": [
-          {
-            "d": "2022-08-02",
-            "u": "https://photos.app.goo.gl/yZtoJV7vt4jMqH3R9"
-          }
-        ]
+        "b": 1
       },
       {
         "id": "dee-tramo-superior-de-corwen-a-horseshoe-falls",
@@ -4326,12 +4627,45 @@
         "g": "II-III",
         "k": 35,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczNx-MYkrNCJ1bXz2vc2GN6asuGmqda8duEPfvd7O8C28DFEwxBIdlVdeiIYrnfIKWwilMhS8s4kk5OTmPnR8p2eNhzxQ8yrzbFTytq3ZSCwo9zc6hZB",
-        "b": 1,
+        "b": 1
+      }
+    ],
+    "log": [
+      {
+        "d": "2022-08-02",
+        "id": "dee-horseshoe-llangollen",
+        "k": 7,
         "f": [
-          {
-            "d": "2022-08-03",
-            "u": "https://photos.app.goo.gl/5s6R1WQxnSp6uN1E9"
-          }
+          "https://photos.app.goo.gl/yZtoJV7vt4jMqH3R9"
+        ]
+      },
+      {
+        "d": "2022-08-03",
+        "id": "dee-tramo-superior-de-corwen-a-horseshoe-falls",
+        "k": 18,
+        "f": [
+          "https://photos.app.goo.gl/5s6R1WQxnSp6uN1E9"
+        ]
+      },
+      {
+        "d": "2022-08-06",
+        "id": "dee-horseshoe-llangollen",
+        "k": 7
+      },
+      {
+        "d": "2022-08-07",
+        "id": "tryweryn-national-whitewater-center-slalom",
+        "k": 2,
+        "f": [
+          "https://photos.app.goo.gl/xWUsR5y6cbQen9qA6"
+        ]
+      },
+      {
+        "d": "2022-08-07",
+        "id": "tryweryn-lower-tryweryn-from-national-whitewater-center-to-bala",
+        "k": 7,
+        "f": [
+          "https://photos.app.goo.gl/sD2nn3YrzCbx4qoE9"
         ]
       }
     ]
