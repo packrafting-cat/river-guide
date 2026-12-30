@@ -256,7 +256,6 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
     !s.slalom && s.track?.loop && ['Track', loopBadge(s) + loopToggleHtml(s.split)],
     rates.length && ['Valoración', rates.map(([k, n]) => `<span class="fact-rate"><span>${k}</span> <span class="stars">${stars(n)}</span></span>`).join('')],
     (s.basin || s.basinChain) && ['Cuenca', basinHtml(s.basin, s.basinChain)],
-    ['Descensos', `<a href="#descensos">${all.length}</a>${all.length ? `<span class="fact-sub">Último descenso</span><span class="fact-note">${esc(fmtDate(all[0]))}</span>` : ''}`],
   ].filter(Boolean);
   // Lo que decide si se va: arriba, junto al caudal. El resto, en la tabla de «Información».
   const key = facts.filter(([k]) => ['Dificultad', 'Distancia', 'Duración'].includes(k));
@@ -436,7 +435,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
             </div>
             <p class="note">${s.links?.bhWhiteWaterGpx ? 'GPX externo de BH White Water, descargado desde su web. No es un track propio de Packrafting.cat. ' : ''}${s.links?.gpx ? 'El GPX del descenso es el track registrado y aportado a Packrafting.cat. ' : s.track ? `El GPX ${s.links?.kml ? 'del cauce sale' : 'y el KML del cauce salen'} de OpenStreetMap y ${s.links?.kml ? 'es orientativo' : 'son orientativos'}. ` : ''}${s.links?.kml ? 'El KML se abre con Google Earth Pro o, en Google Earth web, desde Proyectos → Abrir → Importar archivo KML. ' : ''}${s.links?.wikiloc ? 'También está en Wikiloc.' : ''}</p>
           </section>
-          <section id="descensos" class="tr-block"><h2>Nuestros descensos <small>${days.length}</small></h2>
+          <section id="descensos" class="tr-block"><h2>Descensos <small>${all.length}</small></h2>
             ${rows.length ? '' : s.rivermap ? '<p class="tr-none">Aún no lo hemos bajado: los datos son de RiverMap.</p>' : '<p class="tr-none">Aún no lo hemos bajado: la información viene de otras fuentes y de nuestro reconocimiento del tramo.</p>'}
             <ul class="tr-descents" data-descents${rows.length ? '' : ' hidden'}>${rows.map((x) => descentHtml(x)).join('')}</ul>${restCrew(s, rows, crewOf(s))}
             <p class="tr-add"><button type="button" class="btn" data-add-descent>+ Añadir un descenso</button></p>

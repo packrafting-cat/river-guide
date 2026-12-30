@@ -676,7 +676,6 @@ small.est { font-weight: 500; color: var(--muted); border-bottom: 1px dotted cur
 /* Casillas con varios datos (Topo Dirk, Cuenca, Descensos): dato principal, enlaces y explicación */
 .fact-sub { display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; font-weight: 600; }
 .fact-note { display: block; margin-top: 2px; font-size: 11px; line-height: 1.35; font-weight: 400; color: var(--muted, #667); }
-.fact-go { font: inherit; padding: 0; border: 0; background: none; color: var(--accent-ink); text-decoration: underline; cursor: pointer; }
 
 /* Descensos en las dos fichas (descensos.js pone la clase card-descents) */
 /* Jerarquía por peso y color antes que por tamaño: fecha y caudal en negrita, compañeros en color de texto y el resto en gris. */
