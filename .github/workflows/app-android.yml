@@ -1,0 +1,39 @@
+name: App de Android
+
+# Compila la app de Google Play (carpeta android/). No publica nada ni tiene la clave de firma: deja los archivos sin firmar
+# en «Artifacts» y quien sube la versión los firma fuera de GitHub. Cómo: README, «La app de Google Play».
+on:
+  push:
+    paths: ['android/**', '.github/workflows/app-android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm i --no-save --no-package-lock --ignore-scripts @bubblewrap/core@1.28.1
+      - run: node android/generar.mjs "$RUNNER_TEMP/app"
+      - run: ./gradlew --no-daemon assembleRelease bundleRelease
+        working-directory: ${{ runner.temp }}/app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-sin-firmar
+          path: |
+            ${{ runner.temp }}/app/app/build/outputs/apk/release/*.apk
+            ${{ runner.temp }}/app/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
+          retention-days: 14
