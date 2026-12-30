@@ -2,9 +2,10 @@
  * Quién hace la petición y qué puede hacer. ÚNICO sitio donde se comprueba el acceso: ninguna otra función
  * debe leer ADMIN_TOKEN ni la cookie de sesión (lo vigila scripts/auth.test.mjs).
  *
- * Dos formas de entrar:
+ * Tres formas de entrar:
  *   1. Authorization: Bearer ADMIN_TOKEN → procesos automáticos (Apps Script…). Puede todo.
  *   2. Cookie de sesión → personas. Se abre con una passkey o, en una emergencia, con ADMIN_TOKEN (una hora).
+ *   3. El conector de Claude (/mcp): actúa por la persona responsable que le dio permiso (_lib/conector.js), sin la zona «accesos».
  * Los workflows de GitHub no pasan por aquí: usan OIDC (_lib/ingest-oidc.js y /api/push).
  *
  * Uso en una función:
@@ -113,14 +114,18 @@ export function whoami(request, env) {
   if (!seen.has(request)) seen.set(request, resolve(request, env));
   return seen.get(request);
 }
+/** Da por identificada una petición interna del conector. Solo la llama functions/mcp.js, tras comprobar su permiso. */
+export function actAs(request, who) { seen.set(request, Promise.resolve(who)); return request; }
+/** El conector no entra en «accesos» ni aunque lo haya conectado la persona responsable: no puede dar ni quitar permisos. */
+const may = (who, area) => canRole(who.role, area) && !(who.via === 'conector' && area === 'accesos');
 export async function allowed(request, env, area) {
   const who = await whoami(request, env);
-  return who && canRole(who.role, area) ? who : null;
+  return who && may(who, area) ? who : null;
 }
 /** null si puede; si no, la respuesta de error que hay que devolver. */
 export async function deny(request, env, area) {
   const who = await whoami(request, env);
-  if (who) return canRole(who.role, area) ? null : json({ error: 'Tu acceso no incluye esta parte.' }, 403);
+  if (who) return may(who, area) ? null : json({ error: 'Tu acceso no incluye esta parte.' }, 403);
   if (!env.ADMIN_TOKEN) return json({ error: 'Entra con tu passkey. (Falta la variable ADMIN_TOKEN en Cloudflare para los procesos automáticos.)' }, 503);
   return json({ error: 'no autorizado' }, 401);
 }
