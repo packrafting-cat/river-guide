@@ -61,6 +61,12 @@ test('solo se puede conectar Claude, y darse de alta no guarda nada', async () =
   assert.equal((await api(env, 'alta', 'POST', JSON.stringify({ redirect_uris: ['https://malo.example/x'] }))).s, 400);
   for (const more of [{ redirect_uri: 'https://malo.example/x' }, { code_challenge_method: 'plain' }, { code_challenge: '' }, { resource: 'https://malo.example/mcp' }, { client_id: 'otro' }]) assert.equal((await api(env, 'permitir', 'POST', await wish(more), { cookie: env.cookie })).s, 400);
 });
+test('Claude también puede presentarse con su identidad publicada', async () => {
+  const env = await setup(), id = 'https://claude.ai/oauth/mcp-oauth-client-metadata';
+  assert.equal((await server({ request: new Request(SITE) }).json()).client_id_metadata_document_supported, true);
+  const u = new URL((await api(env, 'permitir', 'POST', await wish({ client_id: id }), { cookie: env.cookie })).j.url);
+  assert.equal((await token(env, { grant_type: 'authorization_code', client_id: id, code: u.searchParams.get('code'), redirect_uri: BACK, code_verifier: VERIFIER })).s, 200);
+});
 test('el permiso lo da la persona responsable, con la passkey reciente y desde la guía', async () => {
   const env = await setup(), ed = await setup('editor');
   assert.equal((await api(env, 'permitir', 'POST', await wish())).s, 401);

@@ -12,6 +12,8 @@ import { now, random, sha } from './auth.js';
 /** Únicas direcciones a las que vuelve el permiso. https://claude.com/docs/connectors/building/authentication */
 export const CALLBACKS = ['https://claude.ai/api/mcp/auth_callback', 'https://claude.com/api/mcp/auth_callback'];
 export const CLIENT = 'claude';
+/** Cómo se presenta Claude: dado de alta aquí, o con su identidad publicada (CIMD), que es la opción recomendada al añadir el conector. */
+const CLIENTS = [CLIENT, 'https://claude.ai/oauth/mcp-oauth-client-metadata'];
 export const ACCESS_SECONDS = 3600, REFRESH_SECONDS = 90 * 86400, CODE_SECONDS = 120;
 const GRACE_SECONDS = 600; // la renovación anterior sigue valiendo un rato, por si la respuesta se pierde o se piden dos a la vez
 const LOG_DAYS = 90;
@@ -31,7 +33,7 @@ export async function ensureConector(db) {
 
 /** Qué pide Claude, comprobado. → { error } o los datos que se guardan con el código. */
 export function readRequest(q, origin) {
-  if (q.client_id !== CLIENT || !CALLBACKS.includes(q.redirect_uri)) return { error: 'Esta petición no viene de Claude.' };
+  if (!CLIENTS.includes(q.client_id) || !CALLBACKS.includes(q.redirect_uri)) return { error: 'Esta petición no viene de Claude.' };
   if (q.response_type !== 'code' || q.code_challenge_method !== 'S256' || !TOKEN.test(q.code_challenge || '')) return { error: 'Petición incompleta. Vuelve a empezar desde Claude.' };
   if (q.resource && q.resource.replace(/\/$/, '') !== `${origin}/mcp`) return { error: 'Esta petición es para otra web.' };
   return { redirect: q.redirect_uri, challenge: q.code_challenge };
@@ -63,7 +65,7 @@ const BAD = { error: 'invalid_grant' };
 /** Cambia el código, o una renovación, por tokens. f: lo que manda Claude. */
 export async function exchange(db, f) {
   const t = now();
-  if (f.client_id && f.client_id !== CLIENT) return { error: 'invalid_client' };
+  if (f.client_id && !CLIENTS.includes(f.client_id)) return { error: 'invalid_client' };
   if (f.grant_type === 'authorization_code') {
     if (!TOKEN.test(f.code || '') || !f.code_verifier) return BAD;
     const row = await db.prepare("DELETE FROM auth_challenges WHERE hash = ? AND kind = 'conector' AND expires > ? RETURNING subject").bind(await sha(f.code), t).first();
