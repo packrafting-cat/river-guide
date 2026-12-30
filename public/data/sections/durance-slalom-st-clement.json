@@ -3,7 +3,7 @@
   "river": "Durance",
   "section": "Slalom St.Clément",
   "country": "Francia",
-  "region": "Ecrins. Alps Franceses",
+  "region": "Ecrins",
   "area": "Saint Clément",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance",
@@ -169,5 +169,11 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes"
+  ]
 }

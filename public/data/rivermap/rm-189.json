@@ -3,7 +3,7 @@
   "river": "Valserine",
   "section": "Sous Niaizet - La Rivière",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -120,5 +120,9 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Ain"
+  ]
 }

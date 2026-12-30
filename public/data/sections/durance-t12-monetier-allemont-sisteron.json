@@ -3,7 +3,7 @@
   "river": "Durance",
   "section": "T12 Monetier Allemont - Sisteron",
   "country": "Francia",
-  "region": "Ecrins. Alps Franceses",
+  "region": "Ecrins",
   "area": "Sisteron",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance",
@@ -115,5 +115,12 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes-de-Haute-Provence",
+    "Alpes"
+  ]
 }

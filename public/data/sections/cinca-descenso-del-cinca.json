@@ -234,5 +234,10 @@
     "max": 4.5,
     "text": "3–4,5 h",
     "basis": "pendiente media de 1,5 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Aragón",
+    "Zaragoza",
+    "Huesca"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Cèze",
   "section": "Passerelle d'Aujac (D134) - Lac de Sénéchas",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -120,5 +120,12 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Occitania",
+    "Gard",
+    "Cevennes",
+    "Auvernia-Ródano-Alpes",
+    "Ardèche"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Grand Buëch",
   "section": "Saint Julien en Beauchêne -Serres",
   "country": "Francia",
-  "region": null,
+  "region": "Provenza-Alpes-Costa Azul",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -92,5 +92,10 @@
     "max": 7.5,
     "text": "5–7,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes"
+  ]
 }

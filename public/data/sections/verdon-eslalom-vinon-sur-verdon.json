@@ -3,7 +3,7 @@
   "river": "Verdon",
   "section": "Eslalom Vinon-sur-Verdon",
   "country": "Francia",
-  "region": "Departamento de Var",
+  "region": "Var",
   "area": "Vinon de Verdon",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance › Verdon",
@@ -180,5 +180,10 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Var",
+    "Alpes"
+  ]
 }

@@ -207,5 +207,11 @@
     "max": 7,
     "text": "5–7 h",
     "basis": "pendiente media de 1,8 m/km y dificultad y 20,8 km en bici"
-  }
+  },
+  "zones": [
+    "Cataluña",
+    "Lleida",
+    "Aragón",
+    "Huesca"
+  ]
 }

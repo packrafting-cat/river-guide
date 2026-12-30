@@ -3,7 +3,7 @@
   "river": "Chavanon",
   "section": "Gorges (Pont D1089 - Lac de Bort les Orgues)",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,11 @@
     "max": 5,
     "text": "3,5–5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Puy-de-Dôme",
+    "Nueva Aquitania",
+    "Corrèze"
+  ]
 }

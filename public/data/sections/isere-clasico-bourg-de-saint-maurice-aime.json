@@ -3,7 +3,7 @@
   "river": "Isère",
   "section": "Clàsico - Bourg de Saint Maurice - Aime",
   "country": "Francia",
-  "region": "Alpes Franceses",
+  "region": "Alpes",
   "area": "Val Isere",
   "basin": "Ródano",
   "basinChain": "Ródano › Isère",
@@ -212,5 +212,10 @@
     "max": 4.5,
     "text": "3–4,5 h",
     "basis": "pendiente media de 10,4 m/km y dificultad y 11,2 km en bici"
-  }
+  },
+  "zones": [
+    "Alpes",
+    "Auvernia-Ródano-Alpes",
+    "Savoie"
+  ]
 }

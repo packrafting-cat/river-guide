@@ -337,5 +337,12 @@
     "top": 117.6,
     "src": "gpx"
   },
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Cataluña",
+    "Lleida",
+    "Aragón",
+    "Huesca",
+    "Pirineos"
+  ]
 }

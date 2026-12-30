@@ -3,7 +3,7 @@
   "river": "Veral",
   "section": "Puente de Zabalcochs - Anso",
   "country": "España",
-  "region": null,
+  "region": "Aragón",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -116,5 +116,10 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Aragón",
+    "Huesca",
+    "Pirineos"
+  ]
 }

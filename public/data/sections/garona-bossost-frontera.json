@@ -281,5 +281,10 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "pendiente media de 13,6 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Cataluña",
+    "Lleida",
+    "Pirineos"
+  ]
 }

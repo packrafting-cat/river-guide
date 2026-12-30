@@ -3,7 +3,7 @@
   "river": "Maronne",
   "section": "Saint Martin Valmeroux - Retenue d'Enchanet (D42)",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -112,5 +112,9 @@
     "indirect": true,
     "date": "2026-12-21"
   },
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Cantal"
+  ]
 }

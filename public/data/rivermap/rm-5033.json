@@ -3,7 +3,7 @@
   "river": "Leizaran",
   "section": "Tramo sin nombre",
   "country": "España",
-  "region": null,
+  "region": "País Vasco",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,9 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "País Vasco",
+    "Gipuzkoa"
+  ]
 }

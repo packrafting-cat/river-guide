@@ -3,7 +3,7 @@
   "river": "Hérault",
   "section": "T4 Cañón del Diable",
   "country": "Francia",
-  "region": "Departamento Herault",
+  "region": "Hérault",
   "area": "Saint-Guilhem-le-Désert",
   "basin": "Hérault",
   "basinChain": null,
@@ -392,5 +392,9 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "pendiente media de 4,7 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Occitania",
+    "Hérault"
+  ]
 }

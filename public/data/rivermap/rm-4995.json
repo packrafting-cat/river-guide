@@ -3,7 +3,7 @@
   "river": "Ain",
   "section": "Pont-d'Ain - Anthon",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -120,5 +120,10 @@
     "max": 9,
     "text": "6–9 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Ain",
+    "Isère"
+  ]
 }

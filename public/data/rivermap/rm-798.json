@@ -3,7 +3,7 @@
   "river": "Solenzara",
   "section": "Parking de la D268 - Solenzara",
   "country": "Francia",
-  "region": null,
+  "region": "Córcega",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -120,5 +120,10 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Córcega",
+    "Haute-Corse",
+    "Corse-du-Sud"
+  ]
 }

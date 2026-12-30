@@ -3,7 +3,7 @@
   "river": "Orb",
   "section": "T3- CEPS - CESSENON",
   "country": "Francia",
-  "region": "Sud de Francia",
+  "region": "Occitania",
   "area": "Orb",
   "basin": "Orb",
   "basinChain": null,
@@ -312,5 +312,9 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Occitania",
+    "Hérault"
+  ]
 }

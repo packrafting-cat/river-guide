@@ -110,5 +110,12 @@
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Castilla y León",
+    "Ávila",
+    "Castilla-La Mancha",
+    "Toledo",
+    "Sierra de Gredos"
+  ]
 }

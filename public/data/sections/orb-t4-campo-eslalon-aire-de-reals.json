@@ -3,7 +3,7 @@
   "river": "Orb",
   "section": "T4 Campo Eslalón Aire de Reals",
   "country": "Francia",
-  "region": "Sud de Francia",
+  "region": "Occitania",
   "area": "Orb",
   "basin": "Orb",
   "basinChain": null,
@@ -254,5 +254,9 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Occitania",
+    "Hérault"
+  ]
 }

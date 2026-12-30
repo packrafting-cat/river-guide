@@ -3,7 +3,7 @@
   "river": "Cère",
   "section": "La Roquebrou - Lamativie gare",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -120,5 +120,13 @@
     "max": 5.5,
     "text": "4–5,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Cantal",
+    "Nueva Aquitania",
+    "Corrèze",
+    "Occitania",
+    "Lot"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Ebron",
   "section": "Sendon - Confluence avec le Drac",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -72,5 +72,10 @@
     "indirect": false,
     "date": "2026-12-21"
   },
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Isère",
+    "Alpes"
+  ]
 }

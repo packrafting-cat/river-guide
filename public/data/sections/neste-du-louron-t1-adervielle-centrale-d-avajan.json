@@ -3,7 +3,7 @@
   "river": "Neste du Louron",
   "section": "T1 Adervielle - Centrale d'Avajan",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": "Avajan",
   "basin": "Garona",
   "basinChain": "Garona › Neste",
@@ -170,5 +170,10 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Occitania",
+    "Hautes-Pyrénées",
+    "Pirineos"
+  ]
 }

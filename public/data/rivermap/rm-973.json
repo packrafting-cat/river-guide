@@ -3,7 +3,7 @@
   "river": "Dunières",
   "section": "Pont du Terrières (D500) - Barrage de Cublaise",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -120,5 +120,9 @@
     "max": 4.5,
     "text": "3,5–4,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Haute-Loire"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Sorgue",
   "section": "T2 de Isle a Entraigues",
   "country": "Francia",
-  "region": "Avignon",
+  "region": "Vaucluse",
   "area": null,
   "basin": "Ródano",
   "basinChain": "Ródano › Sorgue",
@@ -138,5 +138,9 @@
     "max": 4.5,
     "text": "3–4,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Vaucluse"
+  ]
 }

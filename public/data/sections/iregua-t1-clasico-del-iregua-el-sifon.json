@@ -3,7 +3,7 @@
   "river": "Iregua",
   "section": "T1 Clásico del Iregua. El Sifón",
   "country": "España",
-  "region": "Norte",
+  "region": "La Rioja",
   "area": null,
   "basin": "Ebro",
   "basinChain": "Ebro › Iregua › Arroyo De Los Albercos",
@@ -105,5 +105,8 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "La Rioja"
+  ]
 }

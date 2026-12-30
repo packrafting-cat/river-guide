@@ -3,7 +3,7 @@
   "river": "Giffre",
   "section": "Gorges Tines - Sixt Fer a cheval - Samoens",
   "country": "Francia",
-  "region": "Alpes Franceses",
+  "region": "Alpes",
   "area": "Cerca Chamonix",
   "basin": "Ródano",
   "basinChain": "Ródano › Arve › Giffre",
@@ -220,5 +220,10 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "pendiente media de 12 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Alpes",
+    "Auvernia-Ródano-Alpes",
+    "Haute-Savoie"
+  ]
 }

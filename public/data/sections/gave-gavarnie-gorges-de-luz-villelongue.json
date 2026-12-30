@@ -3,7 +3,7 @@
   "river": "Gave Gavarnie",
   "section": "Gorges de Luz - Villelongue",
   "country": "Francia",
-  "region": "Pirineos franceses",
+  "region": "Pirineos",
   "area": null,
   "basin": "Adour",
   "basinChain": "Adour › Gave de Pau › Gave de Gavarnie",
@@ -129,5 +129,10 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Pirineos",
+    "Occitania",
+    "Hautes-Pyrénées"
+  ]
 }

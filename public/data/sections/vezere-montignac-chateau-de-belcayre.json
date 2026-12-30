@@ -3,7 +3,7 @@
   "river": "Vézère",
   "section": "Montignac- Chateau de Belcayre",
   "country": "Francia",
-  "region": "Vezere",
+  "region": "Nueva Aquitania",
   "area": "Montinhac",
   "basin": "Dordoña",
   "basinChain": "Dordoña › Vézère",
@@ -166,5 +166,9 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "pendiente media de 1,1 m/km y dificultad y 9,2 km en bici"
-  }
+  },
+  "zones": [
+    "Nueva Aquitania",
+    "Dordogne"
+  ]
 }

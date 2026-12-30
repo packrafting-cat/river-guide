@@ -3,7 +3,7 @@
   "river": "Gyronde + Durance",
   "section": "T3B Les Vigneaux - L'Argentière basin eslalom",
   "country": "Francia",
-  "region": "Ecrins. Alps Franceses",
+  "region": "Ecrins",
   "area": "Durance",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance",
@@ -186,5 +186,11 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes"
+  ]
 }

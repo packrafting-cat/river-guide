@@ -3,7 +3,7 @@
   "river": "Nive/Irrobi",
   "section": "Stade d'Eaux Vives Itxassou",
   "country": "Francia",
-  "region": "Pais Vasco Frances",
+  "region": "País Vasco francés",
   "area": "Nive",
   "basin": "Adour",
   "basinChain": "Adour › Nive",
@@ -233,5 +233,11 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "País Vasco francés",
+    "Nueva Aquitania",
+    "Pyrénées-Atlantiques",
+    "Pirineos"
+  ]
 }

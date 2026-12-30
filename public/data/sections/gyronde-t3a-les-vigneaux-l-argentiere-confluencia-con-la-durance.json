@@ -3,7 +3,7 @@
   "river": "Gyronde",
   "section": "T3A Les Vigneaux - L'Argentière confluencia con la Durance",
   "country": "Francia",
-  "region": "Ecrins. Alps Franceses",
+  "region": "Ecrins",
   "area": "Durance",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance › Gyronde",
@@ -192,5 +192,11 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "pendiente media de 16,7 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Ubaye",
   "section": "T0 Gorges de St.Paul",
   "country": "Francia",
-  "region": "Alpes Franceses",
+  "region": "Alpes",
   "area": "Saint-Paul-sur-Ubaye",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance › Ubaye",
@@ -112,5 +112,10 @@
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Alpes",
+    "Provenza-Alpes-Costa Azul",
+    "Alpes-de-Haute-Provence"
+  ]
 }

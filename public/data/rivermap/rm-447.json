@@ -3,7 +3,7 @@
   "river": "Lison",
   "section": "Source du Lison - Chiprey",
   "country": "Francia",
-  "region": null,
+  "region": "Borgoña-Franco Condado",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -104,5 +104,9 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Borgoña-Franco Condado",
+    "Doubs"
+  ]
 }

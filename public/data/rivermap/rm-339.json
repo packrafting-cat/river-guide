@@ -3,7 +3,7 @@
   "river": "Guiers Mort",
   "section": "Pont de St.Bruno - Tunnel Fourvoirie",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,10 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Isère",
+    "Alpes"
+  ]
 }

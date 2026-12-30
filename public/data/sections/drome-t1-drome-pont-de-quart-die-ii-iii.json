@@ -3,7 +3,7 @@
   "river": "Drôme",
   "section": "T1 Drôme Pont de Quart - Die II (III)",
   "country": "Francia",
-  "region": "Alpes Franceses",
+  "region": "Alpes",
   "area": "Drôme",
   "basin": "Ródano",
   "basinChain": "Ródano › Drôme",
@@ -107,5 +107,10 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Alpes",
+    "Auvernia-Ródano-Alpes",
+    "Drôme"
+  ]
 }

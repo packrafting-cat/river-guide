@@ -3,7 +3,7 @@
   "river": "Allier",
   "section": "P19 – Dallet – Joze",
   "country": "Francia",
-  "region": "Auvergne-Rhône-Alpes",
+  "region": "Auvernia-Ródano-Alpes",
   "area": "Puy-de-Dôme",
   "basin": "Loira",
   "basinChain": "Loira › Allier",
@@ -175,5 +175,9 @@
     "top": 4.9,
     "src": "gpx"
   },
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Puy-de-Dôme"
+  ]
 }

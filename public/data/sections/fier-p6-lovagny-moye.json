@@ -3,7 +3,7 @@
   "river": "Fier",
   "section": "P6 Lovagny - Moye",
   "country": "Francia",
-  "region": "Alpes Franceses",
+  "region": "Alpes",
   "area": "Annecy",
   "basin": "Ródano",
   "basinChain": "Ródano › Fier",
@@ -129,5 +129,10 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Alpes",
+    "Auvernia-Ródano-Alpes",
+    "Haute-Savoie"
+  ]
 }

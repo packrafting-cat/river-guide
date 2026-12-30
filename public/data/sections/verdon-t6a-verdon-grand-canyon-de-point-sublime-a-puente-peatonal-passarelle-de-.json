@@ -3,7 +3,7 @@
   "river": "Verdon",
   "section": "T6a Verdon Grand Canyon de Point Sublime a Puente peatonal Passarelle de l'Estellier y salida por Blanc Martel",
   "country": "Francia",
-  "region": "Var Department",
+  "region": "Var",
   "area": "Gorges Verdon",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance › Verdon",
@@ -441,5 +441,11 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "pendiente media de 6,5 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Var",
+    "Alpes-de-Haute-Provence",
+    "Alpes"
+  ]
 }

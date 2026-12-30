@@ -3,7 +3,7 @@
   "river": "Irati",
   "section": "Chalet Pedro - Lac d'Iraty",
   "country": "España",
-  "region": null,
+  "region": "Navarra",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,9 @@
     "indirect": false,
     "date": "2026-12-21"
   },
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Navarra",
+    "Pirineos"
+  ]
 }

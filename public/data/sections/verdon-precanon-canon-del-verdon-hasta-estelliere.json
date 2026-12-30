@@ -443,5 +443,12 @@
     "top": 19.6,
     "src": "gpx"
   },
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Alpes Marítimos",
+    "Alpes-de-Haute-Provence",
+    "Var",
+    "Alpes"
+  ]
 }

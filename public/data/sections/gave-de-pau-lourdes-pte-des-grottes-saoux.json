@@ -3,7 +3,7 @@
   "river": "Gave de Pau",
   "section": "Lourdes - Pte des Grottes (Saoux)",
   "country": "Francia",
-  "region": "Pirineos franceses",
+  "region": "Pirineos",
   "area": null,
   "basin": "Adour",
   "basinChain": "Adour › Gave de Pau",
@@ -132,5 +132,12 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Pirineos",
+    "Occitania",
+    "Hautes-Pyrénées",
+    "Nueva Aquitania",
+    "Pyrénées-Atlantiques"
+  ]
 }

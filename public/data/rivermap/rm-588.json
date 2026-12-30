@@ -3,7 +3,7 @@
   "river": "Golo",
   "section": "Scala di Santa Regina haute (Sous le barrage de Corscia - Ruines de Santa Regina)",
   "country": "Francia",
-  "region": null,
+  "region": "Córcega",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -93,5 +93,9 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Córcega",
+    "Haute-Corse"
+  ]
 }

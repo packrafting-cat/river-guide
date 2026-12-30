@@ -3,7 +3,7 @@
   "river": "Ariège",
   "section": "Mérens les Vals (Pont de l'Arène) - Ax les Thermes",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,10 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Occitania",
+    "Ariège",
+    "Pirineos"
+  ]
 }

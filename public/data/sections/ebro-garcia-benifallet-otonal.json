@@ -210,5 +210,10 @@
     "max": 9,
     "text": "6,5–9 h",
     "basis": "pendiente media de 0,4 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Cataluña",
+    "Terres de l’Ebre",
+    "Tarragona"
+  ]
 }

@@ -384,5 +384,10 @@
       "desc": "Variante «Congost de Collegats»",
       "src": "variante"
     }
+  ],
+  "zones": [
+    "Cataluña",
+    "Lleida",
+    "Pirineos"
   ]
 }

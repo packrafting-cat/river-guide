@@ -159,5 +159,10 @@
     "max": 5,
     "text": "3,5–5 h",
     "basis": "pendiente media de 0,6 m/km y dificultad y 12,3 km en bici"
-  }
+  },
+  "zones": [
+    "Cataluña",
+    "Tarragona",
+    "Terres de l’Ebre"
+  ]
 }

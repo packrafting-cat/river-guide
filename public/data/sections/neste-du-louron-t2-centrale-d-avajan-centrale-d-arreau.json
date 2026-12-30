@@ -3,7 +3,7 @@
   "river": "Neste du Louron",
   "section": "T2 - Centrale d'Avajan - Centrale d'Arreau",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": "Avajan",
   "basin": "Garona",
   "basinChain": "Garona › Neste",
@@ -176,5 +176,10 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Occitania",
+    "Hautes-Pyrénées",
+    "Pirineos"
+  ]
 }

@@ -252,5 +252,9 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "pendiente media de 3,4 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Galicia",
+    "Ourense"
+  ]
 }

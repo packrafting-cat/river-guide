@@ -157,5 +157,10 @@
     "top": 7.3,
     "src": "gpx"
   },
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Castilla y León",
+    "Sierra de Gredos",
+    "Ávila"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Allier",
   "section": "P11 – Prades – Chanteuges",
   "country": "Francia",
-  "region": "Auvergne-Rhône-Alpes",
+  "region": "Auvernia-Ródano-Alpes",
   "area": "Haute-Loire",
   "basin": "Loira",
   "basinChain": "Loira › Allier",
@@ -149,5 +149,9 @@
     "top": 5.7,
     "src": "gpx"
   },
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Haute-Loire"
+  ]
 }

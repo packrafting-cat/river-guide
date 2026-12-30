@@ -3,7 +3,7 @@
   "river": "Gyronde",
   "section": "T2 Rapide des Vigneaux",
   "country": "Francia",
-  "region": "Ecrins. Alps Franceses",
+  "region": "Ecrins",
   "area": "Durance",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance › Gyronde",
@@ -219,5 +219,11 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "pendiente media de 39,1 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes"
+  ]
 }

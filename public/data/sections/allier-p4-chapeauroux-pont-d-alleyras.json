@@ -3,7 +3,7 @@
   "river": "Allier",
   "section": "P4 – Chapeauroux – Pont d’Alleyras",
   "country": "Francia",
-  "region": "Auvergne-Rhône-Alpes",
+  "region": "Auvernia-Ródano-Alpes",
   "area": "Haute-Loire",
   "basin": "Loira",
   "basinChain": "Loira › Allier",
@@ -176,5 +176,11 @@
     "top": 11.1,
     "src": "gpx"
   },
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Haute-Loire",
+    "Occitania",
+    "Lozère"
+  ]
 }

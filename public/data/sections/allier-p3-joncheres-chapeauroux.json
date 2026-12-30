@@ -3,7 +3,7 @@
   "river": "Allier",
   "section": "P3 – Jonchères – Chapeauroux",
   "country": "Francia",
-  "region": "Auvergne-Rhône-Alpes",
+  "region": "Auvernia-Ródano-Alpes",
   "area": "Haute-Loire / Lozère (límite)",
   "basin": "Loira",
   "basinChain": "Loira › Allier",
@@ -190,5 +190,11 @@
     "top": 16.7,
     "src": "gpx"
   },
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Haute-Loire",
+    "Occitania",
+    "Lozère"
+  ]
 }

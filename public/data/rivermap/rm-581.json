@@ -3,7 +3,7 @@
   "river": "Travo",
   "section": "Haut (Pont de Chisa - Pont de Ghjineparu)",
   "country": "Francia",
-  "region": null,
+  "region": "Córcega",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -120,5 +120,9 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Córcega",
+    "Haute-Corse"
+  ]
 }

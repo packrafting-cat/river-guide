@@ -3,7 +3,7 @@
   "river": "Vézère",
   "section": "Gorges de la Virolle (Viam - Treignac)",
   "country": "Francia",
-  "region": null,
+  "region": "Nueva Aquitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -120,5 +120,9 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Nueva Aquitania",
+    "Corrèze"
+  ]
 }

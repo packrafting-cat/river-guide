@@ -3,7 +3,7 @@
   "river": "Durance",
   "section": "T2 Gorges du Pont d'Asfeld (Le Fontenil - Briançon)",
   "country": "Francia",
-  "region": "Ecrins. Alps Franceses",
+  "region": "Ecrins",
   "area": "Briançon",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance",
@@ -400,5 +400,11 @@
     "max": 10,
     "text": "7–10 h (varias jornadas)",
     "basis": "pendiente media de 4,2 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Ecrins",
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes"
+  ]
 }

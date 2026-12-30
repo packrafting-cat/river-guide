@@ -3,7 +3,7 @@
   "river": "Ubaye",
   "section": "T6 Ubaye Infrans du bas (Le Lauzet - Le Lac)",
   "country": "Francia",
-  "region": "Alpes Franceses",
+  "region": "Alpes",
   "area": "Le Lauzet-Ubaye",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance › Ubaye",
@@ -179,5 +179,10 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Alpes",
+    "Provenza-Alpes-Costa Azul",
+    "Alpes-de-Haute-Provence"
+  ]
 }

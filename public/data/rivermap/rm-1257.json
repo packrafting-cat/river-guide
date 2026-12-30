@@ -3,7 +3,7 @@
   "river": "Luech",
   "section": "Pont du Goubelet - Camping de Peyremale",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -120,5 +120,10 @@
     "max": 4,
     "text": "3–4 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Occitania",
+    "Gard",
+    "Cevennes"
+  ]
 }

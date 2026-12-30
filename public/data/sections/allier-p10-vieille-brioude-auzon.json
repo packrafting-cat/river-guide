@@ -3,7 +3,7 @@
   "river": "Allier",
   "section": "P10 – Vieille-Brioude – Auzon",
   "country": "Francia",
-  "region": "Auvergne-Rhône-Alpes",
+  "region": "Auvernia-Ródano-Alpes",
   "area": "Haute-Loire",
   "basin": "Loira",
   "basinChain": "Loira › Allier",
@@ -142,5 +142,9 @@
     "top": 9.9,
     "src": "gpx"
   },
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Haute-Loire"
+  ]
 }

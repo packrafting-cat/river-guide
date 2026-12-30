@@ -87,5 +87,10 @@
     "max": 5.5,
     "text": "3,5–5,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Cataluña",
+    "Lleida",
+    "Pirineos"
+  ]
 }

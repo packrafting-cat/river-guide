@@ -3,7 +3,7 @@
   "river": "Rhue",
   "section": "Barrage des Essarts - Confluence avec la Petite Rhue",
   "country": "Francia",
-  "region": null,
+  "region": "Auvernia-Ródano-Alpes",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -120,5 +120,9 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Cantal"
+  ]
 }

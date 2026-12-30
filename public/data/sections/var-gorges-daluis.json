@@ -291,5 +291,10 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "pendiente media de 16,8 m/km y dificultad y 8,2 km en bici"
-  }
+  },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Alpes Marítimos",
+    "Alpes"
+  ]
 }

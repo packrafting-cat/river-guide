@@ -372,5 +372,11 @@
     "max": 4.5,
     "text": "3–4,5 h",
     "basis": "pendiente media de 16,4 m/km y dificultad y 7,6 km a pie"
-  }
+  },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Hautes-Alpes",
+    "Alpes",
+    "Ecrins"
+  ]
 }

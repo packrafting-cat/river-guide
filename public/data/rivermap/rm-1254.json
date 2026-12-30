@@ -3,7 +3,7 @@
   "river": "Altier",
   "section": "Pont des Rochettes Basses - Lac de Villefort",
   "country": "Francia",
-  "region": null,
+  "region": "Occitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -120,5 +120,10 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Occitania",
+    "Lozère",
+    "Cevennes"
+  ]
 }

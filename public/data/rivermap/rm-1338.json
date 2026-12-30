@@ -3,7 +3,7 @@
   "river": "Vienne",
   "section": "Usine Electrique de Bussy - Gare de Châteauneuf Bujaleuf",
   "country": "Francia",
-  "region": null,
+  "region": "Nueva Aquitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -120,5 +120,9 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Nueva Aquitania",
+    "Haute-Vienne"
+  ]
 }

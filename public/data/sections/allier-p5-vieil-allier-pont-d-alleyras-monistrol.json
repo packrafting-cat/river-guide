@@ -3,7 +3,7 @@
   "river": "Allier",
   "section": "P5 – Vieil Allier (Pont d’Alleyras – Monistrol)",
   "country": "Francia",
-  "region": "Auvergne-Rhône-Alpes",
+  "region": "Auvernia-Ródano-Alpes",
   "area": "Haute-Loire",
   "basin": "Loira",
   "basinChain": "Loira › Allier",
@@ -177,5 +177,9 @@
     "top": 14.1,
     "src": "gpx"
   },
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Auvernia-Ródano-Alpes",
+    "Haute-Loire"
+  ]
 }

@@ -115,5 +115,12 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "pendiente media de 5,2 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Cataluña",
+    "Tarragona",
+    "Comunitat Valenciana",
+    "Castellón",
+    "Terres de l’Ebre"
+  ]
 }

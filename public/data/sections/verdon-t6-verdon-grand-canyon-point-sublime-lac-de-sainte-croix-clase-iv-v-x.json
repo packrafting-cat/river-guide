@@ -3,7 +3,7 @@
   "river": "Verdon",
   "section": "T6 Verdon Grand Canyon (Point Sublime - Lac de Sainte Croix). Clase IV-V (X)",
   "country": "Francia",
-  "region": "Var Department",
+  "region": "Var",
   "area": "Gorges Verdon",
   "basin": "Ródano",
   "basinChain": "Ródano › Durance › Verdon",
@@ -437,5 +437,11 @@
     "max": 7.5,
     "text": "5,5–7,5 h",
     "basis": "pendiente media de 5,9 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Provenza-Alpes-Costa Azul",
+    "Var",
+    "Alpes-de-Haute-Provence",
+    "Alpes"
+  ]
 }

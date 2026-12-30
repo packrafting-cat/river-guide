@@ -199,5 +199,9 @@
     "max": 4,
     "text": "2,5–4 h",
     "basis": "pendiente media de 6,9 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Galicia",
+    "Lugo"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Luzège",
   "section": "Pont de l'Herme - Pont des Bouyges",
   "country": "Francia",
-  "region": null,
+  "region": "Nueva Aquitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -163,5 +163,9 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Nueva Aquitania",
+    "Corrèze"
+  ]
 }

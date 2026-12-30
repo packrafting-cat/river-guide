@@ -3,7 +3,7 @@
   "river": "Saint-Bonnette",
   "section": "Pont sous Bussière - Confluence avec la Saint Bonnette",
   "country": "Francia",
-  "region": null,
+  "region": "Nueva Aquitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -120,5 +120,9 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Nueva Aquitania",
+    "Corrèze"
+  ]
 }

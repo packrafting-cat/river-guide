@@ -3,7 +3,7 @@
   "river": "Gave de Pau",
   "section": "Vilellongue - Lourdes",
   "country": "Francia",
-  "region": "Pirineos centrales",
+  "region": "Pirineos",
   "area": "Gave",
   "basin": "Adour",
   "basinChain": "Adour › Gave de Pau",
@@ -379,5 +379,10 @@
     "max": 4.5,
     "text": "3–4,5 h",
     "basis": "pendiente media de 4,8 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Pirineos",
+    "Occitania",
+    "Hautes-Pyrénées"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Vienne",
   "section": "Tarnac (Pont de Guillaume, D 109) - Pont D69a vers le Pont",
   "country": "Francia",
-  "region": null,
+  "region": "Nueva Aquitania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -93,5 +93,10 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Nueva Aquitania",
+    "Corrèze",
+    "Haute-Vienne"
+  ]
 }
