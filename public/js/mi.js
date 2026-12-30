@@ -160,7 +160,7 @@ async function render(giftNote = '', duckNote = '') {
   const follows = st.follows || [];
   // Rutas y mejoras enviadas desde /proponer/ y /editar/ (con su clave, guardada en este navegador).
   const local = (() => { try { return JSON.parse(localStorage.getItem('rg-propuestas')) || []; } catch { return []; } })();
-  // Las de la cuenta vienen con su estado; la clave para seguir editándolas solo la tiene el navegador que las envió.
+  // Las de la cuenta vienen con su estado.
   const own = (mine.proposals || []).map((x) => {
     const s = index.get(x.sid), name = [x.river || s?.r, x.section || s?.s].filter(Boolean).join(' · ');
     return { ...x, name: x.kind === 'edit' ? `Mejora: ${name}` : name, key: local.find((l) => l.id === x.id)?.key || '' };
@@ -168,6 +168,7 @@ async function render(giftNote = '', duckNote = '') {
   const props = [...own, ...await Promise.all(local.filter((p) => !own.some((x) => x.id === p.id)).slice(0, 30)
     .map((p) => fetch(`/api/propuestas/${p.id}?key=${encodeURIComponent(p.key)}`).then((x) => (x.ok ? x.json() : null)).then((d) => ({ ...p, status: d?.status || 'desconocido' })).catch(() => ({ ...p, status: 'desconocido' }))))]
     .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const editUrl = (p) => `/proponer/?id=${p.id}${p.key ? `&key=${encodeURIComponent(p.key)}` : ''}`; // sin clave, con la cuenta
   const PST = { pending: ['en revisión', ''], approved: ['aprobada', 'ok'], imported: ['publicada', 'ok'], rejected: ['descartada', 'no'], desconocido: ['—', ''] };
   const r = mine.ratings || [], v = mine.votes || [], c = mine.corrections || [];
   const cp=mine.companionProposals||[], ds=mine.descents||[], hz=mine.hazards||[], covers=mine.coverProposals||[];
@@ -204,7 +205,7 @@ async function render(giftNote = '', duckNote = '') {
     ${section('descensos','Mis descensos aportados',ds.length,`<ul class="mi-list">${ds.map(x=>card(x.sid,`<div>${tag(x.status)} <small>Descenso: ${date(x.day) || 'sin fecha'}</small></div>${why(x)}`)).join('')}</ul>`,'Todavía no has aportado descensos. <a href="/proponer/?descenso">Añadir un descenso</a>')}
     ${section('peligros', '⚠️ Mis avisos de peligro', hz.length, `<ul class="mi-list">${hz.map((x) => card(x.sid, `<div>${hzTag(x.status)} <small>${date(x.day)}</small></div><p class="mi-text"><b>${HAZARD[x.kind] || HAZARD.other}</b> · <span>${esc(x.place)}</span></p>${why(x)}`)).join('')}</ul>`, 'No has avisado de ningún peligro.')}
     ${section('portadas','Mis fotos de eventos y expediciones',covers.length,`<ul class="mi-list mi-props">${covers.map(x=>`<li>${esc(x.label)} ${tag(x.status)} <small>${date(x.date)}</small></li>`).join('')}</ul>`,'Todavía no has propuesto portadas.')}
-    ${section('aportaciones', '🛶 Mis rutas y mejoras de fichas', props.length, `<ul class="mi-list mi-props">${props.map((p) => `<li>${p.kind === 'edit' || p.key ? `<a href="${p.kind === 'edit' ? `/?t=${encodeURIComponent(p.sid || '')}` : `/proponer/?id=${p.id}&key=${encodeURIComponent(p.key)}`}">${esc(p.name || `Propuesta ${p.id}`)}</a>` : `<b>${esc(p.name || `Propuesta ${p.id}`)}</b>`} <span class="mi-tag ${PST[p.status]?.[1] || ''}">${esc(PST[p.status]?.[0] || p.status)}</span> <small>${date(p.date)}</small></li>`).join('')}</ul>`, 'Todavía no has aportado ninguna ruta. <a href="/proponer/">Aporta una ruta con tu GPX</a> o pulsa «✏️ Editar la ficha» en cualquier tramo.')}
+    ${section('aportaciones', '🛶 Mis rutas y mejoras de fichas', props.length, `<ul class="mi-list mi-props">${props.map((p) => `<li><a href="${p.kind === 'edit' ? `/?t=${encodeURIComponent(p.sid || '')}` : editUrl(p)}">${esc(p.name || `Propuesta ${p.id}`)}</a> <span class="mi-tag ${PST[p.status]?.[1] || ''}">${esc(PST[p.status]?.[0] || p.status)}</span> <small>${date(p.date)}</small>${p.kind !== 'edit' && p.status !== 'rejected' ? ` <a class="btn-link" href="${editUrl(p)}">Editar la ruta</a>` : ''}</li>`).join('')}</ul>`, 'Todavía no has aportado ninguna ruta. <a href="/proponer/">Aporta una ruta con tu GPX</a> o pulsa «✏️ Editar la ficha» en cualquier tramo.')}
     ${mine.gotas ? '<p class="muted mi-note">Tus aportaciones, favoritos, listas, tramos que sigues y ajustes están en tu cuenta: los tendrás en cualquier dispositivo en el que entres.</p>' : `<p class="muted mi-note">Esta página muestra lo que has hecho desde este navegador (y quién has dicho que eres). Para verlo en otro dispositivo, copia tu código en <a href="/ajustes/">Ajustes → Tus datos</a> y pégalo allí.</p>`}`;
   bindMe();
   mountCommunityNotices($('#mi-notices'), cid());

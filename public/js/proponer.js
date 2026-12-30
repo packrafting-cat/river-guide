@@ -4,7 +4,7 @@
 import { enviar } from './humano.js?v=1';
 import { editarWait } from '/js/silueta.js?v=1';
 import { readGpx, computeStats, thin, wikilocLink, guessRiver, placeNames } from '/js/gpx-stats.js?v=2';
-import { mountFicha, fieldsFromStats, LABELS } from '/js/ficha-editable.js?v=16';
+import { mountFicha, fieldsFromStats, diffFields, FIELD_HEADERS, LABELS } from '/js/ficha-editable.js?v=16';
 import { runWizard, tellScreen, existingHtml, newHtml, rmButtons, missingSteps, pointsOf, today, flowError } from '/js/ruta-asistente.js?v=12';
 import { loadIndex, findSections, countriesOf, riverKey } from '/js/tramo-existente.js?v=5';
 import { mountSources, keepSource, setSource } from '/js/puntos-fuentes.js?v=4';
@@ -20,6 +20,9 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const root = $('#proponer');
 const MINE = 'rg-propuestas';
 const mine = () => { try { return JSON.parse(localStorage.getItem(MINE)) || []; } catch { return []; } };
+/** Dirección de una propuesta; sin clave se abre con la cuenta de quien la envió. */
+const linkOf = (p) => `/proponer/?id=${encodeURIComponent(p.id)}${p.key ? `&key=${encodeURIComponent(p.key)}` : ''}`;
+const apiOf = (p, more = '') => `/api/propuestas/${encodeURIComponent(p.id)}${more}${p.key ? `?key=${encodeURIComponent(p.key)}` : ''}`;
 const remember = (p) => { try { localStorage.setItem(MINE, JSON.stringify([p, ...mine().filter((x) => x.id !== p.id)].slice(0, 50))); } catch { /* nada */ } };
 
 const fresh = () => ({ gpxText: null, gpxNew: false, stats: null, track: [], ficha: null, usedAi: false, aiSafety: [], auto: {}, contact: {}, id: null, key: null, status: 'pending' });
@@ -52,7 +55,7 @@ const track = (e) => { try { navigator.sendBeacon?.('/api/propuestas/uso', JSON.
 
 const STATUS = { pending: 'Pendiente de revisión', approved: 'Validada', rejected: 'Descartada', imported: 'Incorporada a la hoja' };
 const badge = status => `<span class="pp-status pp-${STATUS[status] ? status : 'unknown'}">${STATUS[status] || 'Consultando estado…'}</span>`;
-const statusUrl = p => `/api/propuestas/${encodeURIComponent(p.id)}/avisos?key=${encodeURIComponent(p.key)}`;
+const statusUrl = p => apiOf(p, '/avisos');
 async function proposalStatus(p, endpoint, on) {
   const r = await fetch(statusUrl(p), { method: 'POST', headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ endpoint, ...(typeof on === 'boolean' ? { on } : {}) }), cache: 'no-store' });
@@ -106,7 +109,7 @@ const OPTIONS = [
 ];
 function intro() {
   placesFor = ''; dupKey = ''; lookedAt = '';
-  const list = mine(), draft = readDraft();
+  const draft = readDraft();
   const dname = draft && ([draft.fields?.river, draft.fields?.section].filter(Boolean).join(' · ') || (draft.fields?.story || '').slice(0, 60));
   state = fresh();
   root.innerHTML = `
@@ -128,12 +131,30 @@ function intro() {
       <li>Te damos un enlace para seguir editándola o añadir el GPX más adelante.</li>
     </ol>
   </section>
-  ${list.length ? `<section class="pp-step"><h2>Tus propuestas</h2><div id="pp-mine">${list.map(p => proposalRow(p, `<a href="/proponer/?id=${encodeURIComponent(p.id)}&key=${encodeURIComponent(p.key)}">${esc(p.name || `Propuesta ${p.id}`)}</a><small>Enviada: ${esc((p.date || '').slice(0, 10))}</small>`)).join('')}</div></section>` : ''}`;
-  if (list.length) document.querySelectorAll('#pp-mine .pp-proposal').forEach((row, i) => mountProposal(row, list[i]));
+  <div id="pp-list"></div>`;
+  showMine(mine());
+  accountProposals().then((own) => { if (own.length && $('#pp-list')) showMine([...mine(), ...own]); });
   $('#dgo')?.addEventListener('click', () => resume(draft));
   $('#ddel')?.addEventListener('click', () => { dropDraft(); intro(); });
   root.querySelectorAll('[data-opt]').forEach((b) => b.addEventListener('click', () => choose(b.dataset.opt)));
   bindDrop($('#drop'), $('#file'), load);
+}
+function showMine(list) {
+  if (!list.length) return;
+  $('#pp-list').innerHTML = `<section class="pp-step"><h2>Tus propuestas</h2><p>Puedes cambiarlas cuando quieras, también después de aprobarlas. Revisaremos lo que cambies.</p><div id="pp-mine">${list.map((p) => proposalRow(p, `<a href="${esc(linkOf(p))}">${esc(p.name || `Propuesta ${p.id}`)}</a><small>Enviada: ${esc((p.date || '').slice(0, 10))}</small>`)).join('')}</div></section>`;
+  document.querySelectorAll('#pp-mine .pp-proposal').forEach((row, i) => mountProposal(row, list[i]));
+}
+/** Las de la cuenta que no están en este navegador: enviadas desde otro, o asignadas por el equipo. */
+async function accountProposals() {
+  let has = false;
+  try { has = !!localStorage.getItem('rg-con-cuenta'); } catch { /* sin almacenamiento */ }
+  if (!has) return [];
+  const d = await fetch('/api/propuestas/mias', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const known = new Set(mine().map((p) => p.id));
+  return (d?.proposals || []).filter((p) => !known.has(p.id)).map((p) => {
+    const name = [p.river, p.section].filter(Boolean).join(' · ') || p.sid || '';
+    return { id: p.id, name: p.kind === 'edit' ? `Mejora: ${name}` : name, date: p.created };
+  });
 }
 function bindDrop(drop, input, fn) {
   drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
@@ -251,11 +272,12 @@ async function addGpx(file) {
 
 function editor(fields) {
   srcKey = ''; picked = null; lockedTo = '';
-  const editing = !!state.id, open = !editing || state.status === 'pending';
+  const editing = !!state.id, open = !editing || state.status !== 'rejected';
   root.innerHTML = `
     <p class="pp-msg" id="msg2" hidden></p>
     ${editing ? `<section class="pp-step" id="pp-existing"><h2>Estado de tu propuesta</h2>${proposalRow({ id: state.id, key: state.key })}<p><a href="/proponer/">← Tus propuestas</a></p></section>` : ''}
-    ${editing && state.status !== 'pending' ? '<p class="pp-msg">Esta propuesta ya se ha revisado. Ya no se puede cambiar; escríbenos si hay que corregir algo.</p>' : ''}
+    ${open ? '' : '<p class="pp-msg">Esta propuesta se descartó y ya no se puede cambiar. Escríbenos si crees que es un error.</p>'}
+    ${editing && ['approved', 'imported'].includes(state.status) ? '<p class="pp-msg">Tu ruta ya está aprobada y puedes seguir cambiándola. Revisaremos los cambios antes de publicarlos.</p>' : ''}
     ${open ? `<p class="pp-msg">Pulsa sobre cualquier apartado para escribir o corregir. Lo que está en gris y cursiva está vacío.</p>
     <div class="pp-tools">${editing ? '' : '<button type="button" class="pp-btn alt" id="back">← Empezar de otra forma</button>'}<label class="pp-btn alt">📍 ${state.track.length ? 'Cambiar el GPX' : 'Añadir el GPX (opcional)'}<input type="file" id="gpx2" accept=".gpx,application/gpx+xml,application/xml,text/xml" class="pp-file"></label></div>` : ''}
     <div id="clock"></div>
@@ -277,7 +299,7 @@ function editor(fields) {
     <div class="pp-bar">
       <span class="grow" id="meter"></span>
       <button type="button" class="pp-btn ai" id="ai">✨ Ayúdame con la IA</button>
-      <button type="button" class="pp-btn" id="send" ${editing && state.status !== 'pending' ? 'disabled' : ''}>${editing ? 'Guardar cambios' : 'Enviar a revisión'}</button>
+      <button type="button" class="pp-btn" id="send" ${open ? '' : 'disabled'}>${editing ? 'Guardar cambios' : 'Enviar a revisión'}</button>
     </div>`;
   state.ficha = mountFicha($('#ficha'), { fields, stats: state.stats, track: state.track, pick: open, onChange: changed,
     storyPh: 'Cuéntanos la ruta con tus palabras y pulsa «✨ Ayúdame con la IA»: rellena lo que esté vacío. Esto no se publica tal cual.' });
@@ -479,18 +501,33 @@ async function send() {
   const b = $('#send'); b.disabled = true;
   try {
     let r;
-    if (state.id) r = await fetch(`/api/propuestas/${state.id}?key=${encodeURIComponent(state.key)}`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ fields: f, origin: origins(f), contact, ai: state.usedAi, ...(state.gpxNew ? { gpx: state.gpxText, stats: state.stats } : {}) }) });
+    // Ya está en la hoja, pero aún no en la guía: va como mejora de su ficha.
+    if (state.status === 'imported') {
+      const keys = [...Object.keys(FIELD_HEADERS), 'water'], c = diffFields(state.sent, f, keys);
+      if (!Object.keys(c).length && !state.gpxNew) { say('No has cambiado nada todavía: pulsa sobre un apartado para editarlo.', true); b.disabled = false; return; }
+      const orig = Object.fromEntries(Object.keys(c).map((k) => [k, state.sent[k] ?? '']));
+      for (const k of Object.keys(c)) if (!c[k]) c[k] = '(vacío)';
+      r = await enviar('/api/propuestas', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: 'edit', sid: state.sid, fields: c, orig, contact, ...(state.gpxNew ? { gpx: state.gpxText, stats: state.stats } : {}) }) });
+    } else if (state.id) r = await fetch(apiOf(state), { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ fields: { ...Object.fromEntries(Object.keys(state.sent).map((k) => [k, ''])), ...f }, origin: origins(f), contact, ai: state.usedAi, ...(state.gpxNew ? { gpx: state.gpxText, stats: state.stats } : {}) }) });
     else r = await enviar('/api/propuestas', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ gpx: state.gpxText || undefined, fields: f, origin: origins(f), stats: state.stats || undefined, contact, mail: readMail(root), ai: state.usedAi }) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { say(d.error || 'No se ha podido enviar. Inténtalo más tarde.', true); b.disabled = false; return; }
     rememberContact(contact, $('#cremember').checked, !!state.id);
-    if (state.id) { state.gpxNew = false; say('✓ Cambios guardados.'); b.disabled = false; mineForm?.subirFotos(`propuesta:${state.id}`); return; }
+    if (state.id) {
+      const again = state.status === 'imported' || (state.status === 'approved' && d.status === 'pending');
+      if (state.status === 'imported') remember({ id: d.id, key: d.key, name: `Mejora: ${[f.river, f.section].filter(Boolean).join(' · ')}`, date: new Date().toISOString(), kind: 'edit', sid: state.sid });
+      else state.status = d.status || state.status;
+      state.gpxNew = false; state.sent = sentFields(f); b.disabled = false;
+      say(again ? '✓ Cambios enviados. Los revisaremos antes de publicarlos.' : '✓ Cambios guardados.');
+      mountProposal($('#pp-existing .pp-proposal'), { id: state.id, key: state.key });
+      mineForm?.subirFotos(`propuesta:${state.id}`); return;
+    }
     dropDraft();
     const name = [f.river, f.section].filter(Boolean).join(' · ');
     remember({ id: d.id, key: d.key, name, date: new Date().toISOString() });
     const link = `${location.origin}/proponer/?id=${d.id}&key=${d.key}`;
     root.innerHTML = `<section class="pp-step pp-done"><h2>¡Gracias! 🛶</h2><p>Hemos recibido <b>${esc(name || 'tu ruta')}</b>. La revisaremos y, cuando esté validada, aparecerá en The River Guide.</p><div data-subida></div>
-      <p>Guarda este enlace para ver o seguir editando tu propuesta mientras está en revisión:</p><code>${esc(link)}</code>
+      <p>Guarda este enlace para ver o seguir editando tu propuesta cuando quieras:</p><code>${esc(link)}</code>
       <div id="pp-confirm">${proposalRow({ id: d.id, key: d.key })}</div>
       <p><button type="button" class="pp-btn" id="copy">Copiar el enlace</button> <a class="pp-btn alt" href="/proponer/">Aportar otra ruta</a></p></section>`;
     mineForm?.subirFotos(`propuesta:${d.id}`, $('[data-subida]'));
@@ -499,19 +536,31 @@ async function send() {
   } catch { say('No se ha podido enviar. Inténtalo más tarde.', true); b.disabled = false; }
 }
 
+const sentFields = (f) => Object.fromEntries(Object.entries(f).filter(([k]) => !k.startsWith('_')));
+/** La ficha publicada de una ruta ya incorporada. */
+async function published(p) {
+  if (p.sid) return fetch(`/data/sections/${encodeURIComponent(p.sid)}.json`).then((r) => (r.ok ? p.sid : null)).catch(() => null);
+  const n = (v) => riverKey(v || ''), same = (await loadIndex()).filter((s) => s.ok && n(s.r) === n(p.fields.river) && n(s.s) === n(p.fields.section));
+  return same.length === 1 ? same[0].id : null;
+}
+
 async function openExisting(id, key) {
   root.innerHTML = editarWait();
-  const r = await fetch(`/api/propuestas/${id}?key=${encodeURIComponent(key)}`);
+  const r = await fetch(apiOf({ id, key }), { cache: 'no-store' });
+  if (r.status === 401 && !key) { root.innerHTML = '<p class="pp-msg"><span>Entra con tu cuenta para ver y editar esta ruta.</span> <a href="/mi/">Entrar</a></p>'; return; }
   if (!r.ok) { root.innerHTML = '<p class="pp-msg err">No encontramos esta propuesta o el enlace no es correcto.</p>'; return; }
   const p = await r.json();
-  remember({ id: p.id, key, name: mine().find(x => x.id === p.id)?.name || [p.fields.river, p.fields.section].filter(Boolean).join(' · ') || `Propuesta ${p.id}`, date: p.created, kind: p.kind, sid: p.sid });
-  const t = p.gpx ? await fetch(`/api/gpx/${p.gpx}.json`, { headers: { 'x-proposal-key': key } }).then((x) => (x.ok ? x.json() : { pts: [] })).catch(() => ({ pts: [] })) : { pts: [] };
-  state = { ...fresh(), id, key, status: p.status, contact: { name: p.name || '' }, stats: p.stats, track: thin(t.pts || []) };
+  if (key) remember({ id: p.id, key, name: mine().find(x => x.id === p.id)?.name || [p.fields.river, p.fields.section].filter(Boolean).join(' · ') || `Propuesta ${p.id}`, date: p.created, kind: p.kind, sid: p.sid });
+  // Lo que ya está en la guía se edita en su ficha, con lo que hay publicado.
+  const sid = p.kind === 'edit' ? p.sid : p.status === 'imported' ? await published(p) : null;
+  if (sid) { location.replace(`/editar/?t=${encodeURIComponent(sid)}`); return; }
+  const t = p.gpx ? await fetch(`/api/gpx/${p.gpx}.json`, key ? { headers: { 'x-proposal-key': key } } : {}).then((x) => (x.ok ? x.json() : { pts: [] })).catch(() => ({ pts: [] })) : { pts: [] };
+  state = { ...fresh(), id, key, status: p.status, sid: p.sid, sent: p.fields, contact: { name: p.name || '' }, stats: p.stats, track: thin(t.pts || []) };
   for (const [k, s] of Object.entries(p.origin || {})) if (s !== 'autor') filled({ [k]: p.fields[k] }, s);
   editor(p.fields);
 }
 
 const q = new URLSearchParams(location.search);
-if (q.get('id') && q.get('key')) openExisting(Number(q.get('id')), q.get('key'));
+if (q.get('id')) openExisting(Number(q.get('id')), q.get('key') || '');
 else if (q.has('descenso')) { track('descenso'); descent(q.get('descenso'), /^\d{4}-\d{2}-\d{2}$/.test(q.get('dia') || '') ? q.get('dia') : ''); }
 else { intro(); track('abrir'); }

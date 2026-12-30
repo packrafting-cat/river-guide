@@ -73,6 +73,7 @@ function proposal(x, ctx) {
     const p = st || point([f.startLat, f.startLon].map((v) => (v ? Number(v) : NaN)));
     if (!p) c.push({ ok: false, text: 'No lleva punto de embarque.' });
     const same = [...ctx.index.values()].find((s) => plain(s.r) === plain(f.river) && (p && point(s.p) ? near(point(s.p), p) < 0.3 : plain(s.s) === plain(f.section)));
+    if (Object.keys(x.orig || {}).length) c.push({ ok: false, text: 'Ya estaba aprobada: su autor la ha cambiado después.', soft: true });
     if (same) c.push({ ok: false, text: `Puede estar repetida: ${same.r} · ${same.s}.` });
   }
   const text = Object.entries(f).filter(([k]) => !['descent', 'privateNotes'].includes(k)).map(([, v]) => v);
