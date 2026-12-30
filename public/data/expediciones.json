@@ -1068,7 +1068,7 @@
     ],
     "days": 11,
     "descents": 17,
-    "km": 176,
+    "km": 174,
     "companions": [
       "luis-mora",
       "javi",
@@ -1436,18 +1436,6 @@
       {
         "d": "2026-06-08",
         "id": "guil-t2-aiguilles-a-ville-vieille-chateau-queyras",
-        "k": 5.7,
-        "p": [
-          "sergi-tur",
-          "luis-mora"
-        ],
-        "f": [
-          "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
-        ]
-      },
-      {
-        "d": "2026-06-08",
-        "id": "guil-t3-combes-du-guil-chateau-queyras-ange-gardien",
         "k": 6.5,
         "p": [
           "sergi-tur",
@@ -1459,7 +1447,7 @@
       },
       {
         "d": "2026-06-08",
-        "id": "guil-t4-clasic-la-triple-chute-la-chapelue-la-grille",
+        "id": "guil-t3-combes-du-guil-chateau-queyras-ange-gardien",
         "k": 4.4,
         "p": [
           "sergi-tur",
@@ -1471,8 +1459,20 @@
       },
       {
         "d": "2026-06-08",
-        "id": "guil-t5-la-grille-lac-de-la-maison-du-roy",
+        "id": "guil-t4-clasic-la-triple-chute-la-chapelue-la-grille",
         "k": 5,
+        "p": [
+          "sergi-tur",
+          "luis-mora"
+        ],
+        "f": [
+          "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
+        ]
+      },
+      {
+        "d": "2026-06-08",
+        "id": "guil-t5-la-grille-lac-de-la-maison-du-roy",
+        "k": 3.7,
         "p": [
           "sergi-tur",
           "luis-mora"
@@ -1597,9 +1597,9 @@
     "rivers": [
       "Colorado"
     ],
-    "days": 15,
+    "days": 16,
     "descents": 16,
-    "km": 363,
+    "km": 366,
     "companions": [
       "holt",
       "chris",
@@ -1830,7 +1830,7 @@
         ]
       },
       {
-        "d": "2026-01-16",
+        "d": "2026-01-17",
         "id": "colorado-t3-shinumo-a-eminence-camp-dia-4-grand-canyon-packraft-expedition-2026",
         "k": 23.68,
         "p": [
@@ -1854,7 +1854,7 @@
         ]
       },
       {
-        "d": "2026-01-18",
+        "d": "2026-01-19",
         "id": "colorado-t4-grand-canyon-eminence-camp-a-kwagunt-camp",
         "k": 15.2,
         "p": [
@@ -1877,7 +1877,7 @@
         ]
       },
       {
-        "d": "2026-01-18",
+        "d": "2026-01-20",
         "id": "colorado-t5-grand-canyon-nankoweap-a-tanner-camp-little-colorado-river-marble-ca",
         "k": 25.26,
         "p": [
@@ -1900,7 +1900,7 @@
         ]
       },
       {
-        "d": "2026-01-19",
+        "d": "2026-01-21",
         "id": "colorado-t6-grand-canyon-tanner-a-clear-creek-camp",
         "k": 25.1,
         "p": [
@@ -1923,7 +1923,7 @@
         ]
       },
       {
-        "d": "2026-01-20",
+        "d": "2026-01-22",
         "id": "colorado-t7-de-clear-creek-camp-a-boucher-camp-phantom-ranch",
         "k": 20.5,
         "p": [
@@ -1946,7 +1946,7 @@
         ]
       },
       {
-        "d": "2026-01-21",
+        "d": "2026-01-23",
         "id": "colorado-t8-boucher-camp-a-bass-camp",
         "k": 19,
         "p": [
@@ -1970,7 +1970,7 @@
         ]
       },
       {
-        "d": "2026-01-22",
+        "d": "2026-01-25",
         "id": "colorado-t9-grand-canyon-packraft-2026-bass-camp-a-blacktail-camp",
         "k": 18.7,
         "p": [
@@ -1993,7 +1993,7 @@
         ]
       },
       {
-        "d": "2026-01-23",
+        "d": "2026-01-26",
         "id": "colorado-t10-grand-canyon-de-blacktail-camp-a-deer-creek",
         "k": 26.7,
         "p": [
@@ -2016,7 +2016,7 @@
         ]
       },
       {
-        "d": "2026-01-24",
+        "d": "2026-01-27",
         "id": "colorado-t11-de-granite-narrows-a-matkab-hotel-camp",
         "k": 19.15,
         "p": [
@@ -2039,7 +2039,7 @@
         ]
       },
       {
-        "d": "2026-01-25",
+        "d": "2026-01-28",
         "id": "colorado-t12-de-matkab-hotel-a-tuckup-canyon-camp",
         "k": 26.2,
         "p": [
@@ -2062,9 +2062,9 @@
         ]
       },
       {
-        "d": "2026-01-26",
+        "d": "2026-01-29",
         "id": "colorado-t13-de-tuckup-canyon-camp-a-whitmore-wash-camp",
-        "k": 34.8,
+        "k": 37.8,
         "p": [
           "sergi-tur",
           "holt",
@@ -2086,7 +2086,7 @@
         ]
       },
       {
-        "d": "2026-01-27",
+        "d": "2026-01-31",
         "id": "colorado-t14-grand-canyon-packraft-de-whitmore-a-202-canyon-camp",
         "k": 22.3,
         "p": [
