@@ -133,7 +133,14 @@ function intro() {
   </section>
   <div id="pp-list"></div>`;
   showMine(mine());
-  accountProposals().then((own) => { if (own.length && $('#pp-list')) showMine([...mine(), ...own]); });
+  accountProposals().then((own) => {
+    const list = $('#pp-list');
+    if (own.length && list) showMine([...mine(), ...own]);
+    else if (list && !withAccount()) { // sin sesión en este navegador: sus rutas no se ven y no se sabe por qué
+      list.insertAdjacentHTML('beforeend', '<p class="pp-msg"><span>¿Ya nos enviaste alguna ruta? Entra con tu cuenta para verla y editarla.</span> <button type="button" class="btn-link" data-enter>Entrar</button> <a href="/mi/#cuenta">¿No puedes entrar?</a></p>');
+      enter(() => intro());
+    }
+  });
   $('#dgo')?.addEventListener('click', () => resume(draft));
   $('#ddel')?.addEventListener('click', () => { dropDraft(); intro(); });
   root.querySelectorAll('[data-opt]').forEach((b) => b.addEventListener('click', () => choose(b.dataset.opt)));
@@ -144,11 +151,26 @@ function showMine(list) {
   $('#pp-list').innerHTML = `<section class="pp-step"><h2>Tus propuestas</h2><p>Puedes cambiarlas cuando quieras, también después de aprobarlas. Revisaremos lo que cambies.</p><div id="pp-mine">${list.map((p) => proposalRow(p, `<a href="${esc(linkOf(p))}">${esc(p.name || `Propuesta ${p.id}`)}</a><small>Enviada: ${esc((p.date || '').slice(0, 10))}</small>`)).join('')}</div></section>`;
   document.querySelectorAll('#pp-mine .pp-proposal').forEach((row, i) => mountProposal(row, list[i]));
 }
+const withAccount = () => { try { return !!localStorage.getItem('rg-con-cuenta'); } catch { return false; } };
+/** «Entrar» sin salir de la página: con la passkey y, al terminar, sigue donde estaba. */
+function enter(then) {
+  const b = $('[data-enter]'), box = b.closest('.pp-msg');
+  b.onclick = async () => {
+    b.disabled = true;
+    try {
+      const { login } = await import('./passkey.js?v=2');
+      await login();
+      try { localStorage.setItem('rg-con-cuenta', '1'); } catch { /* sin almacenamiento */ }
+      then();
+    } catch (x) {
+      b.disabled = false; box.classList.add('err');
+      box.querySelector('span').textContent = x.code === 'unknown' ? 'Esta passkey no es de ninguna cuenta de la guía.' : x.message || 'Ahora mismo no se puede entrar. Prueba más tarde.';
+    }
+  };
+}
 /** Las de la cuenta que no están en este navegador: enviadas desde otro, o asignadas por el equipo. */
 async function accountProposals() {
-  let has = false;
-  try { has = !!localStorage.getItem('rg-con-cuenta'); } catch { /* sin almacenamiento */ }
-  if (!has) return [];
+  if (!withAccount()) return [];
   const d = await fetch('/api/propuestas/mias', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const known = new Set(mine().map((p) => p.id));
   return (d?.proposals || []).filter((p) => !known.has(p.id)).map((p) => {
@@ -547,7 +569,7 @@ async function published(p) {
 async function openExisting(id, key) {
   root.innerHTML = editarWait();
   const r = await fetch(apiOf({ id, key }), { cache: 'no-store' });
-  if (r.status === 401 && !key) { root.innerHTML = '<p class="pp-msg"><span>Entra con tu cuenta para ver y editar esta ruta.</span> <a href="/mi/">Entrar</a></p>'; return; }
+  if (r.status === 401 && !key) { root.innerHTML = '<p class="pp-msg"><span>Entra con tu cuenta para ver y editar esta ruta.</span> <button type="button" class="btn-link" data-enter>Entrar</button> <a href="/mi/#cuenta">¿No puedes entrar?</a></p>'; enter(() => openExisting(id, key)); return; }
   if (!r.ok) { root.innerHTML = '<p class="pp-msg err">No encontramos esta propuesta o el enlace no es correcto.</p>'; return; }
   const p = await r.json();
   if (key) remember({ id: p.id, key, name: mine().find(x => x.id === p.id)?.name || [p.fields.river, p.fields.section].filter(Boolean).join(' · ') || `Propuesta ${p.id}`, date: p.created, kind: p.kind, sid: p.sid });
