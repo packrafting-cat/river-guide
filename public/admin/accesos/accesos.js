@@ -32,12 +32,13 @@ $('#close').onclick = () => $('#link').close();
 
 async function load() {
   $('#app').hidden = false;
-  const [mine, team, pub] = await Promise.all([me.user.id ? call('devices') : null, can('accesos') ? call('users') : null, can('accesos') ? call('cuentas') : null]);
+  const [mine, team, pub, claude] = await Promise.all([me.user.id ? call('devices') : null, can('accesos') ? call('users') : null, can('accesos') ? call('cuentas') : null, can('accesos') ? call('../conector') : null]);
   people = team?.users || [];
   $('#old').hidden = !(me.user.id && oldKey());
   $('#first').hidden = !!me.user.id || people.some((u) => u.role === 'owner' && u.devices.length);
   $('#mine').hidden = !mine; $('#team').hidden = !team || !$('#first').hidden;
   accounts = pub?.accounts || []; $('#public').hidden = !pub; paintAccounts();
+  $('#claude').hidden = !claude; if (claude) paintClaude(claude);
   if (mine) {
     max = mine.max;
     const n = mine.devices.length;
@@ -102,6 +103,20 @@ $('#firstForm').onsubmit = async (ev) => {
 };
 $('#oldCopy').onclick = async () => { try { await navigator.clipboard.writeText(oldKey()); say('Clave copiada. Pégala en tu gestor de contraseñas antes de borrarla.'); } catch { say('Este navegador no deja copiarla.', true); } };
 $('#oldDel').onclick = () => { if (confirm('¿Ya tienes la clave en tu gestor de contraseñas? Si no, no la podrás recuperar de aquí.')) { forgetOldKey(); $('#old').hidden = true; say('Clave borrada de este navegador.'); } };
+
+// ---------- Conector de Claude ----------
+const DID = { POST: 'Enviar', PUT: 'Cambiar', PATCH: 'Cambiar', DELETE: 'Borrar' };
+function paintClaude({ connections, log }) {
+  $('#links').innerHTML = connections.map((c) => `<div class="dev"><span>Conectado por ${esc(c.name)}<small>Desde el ${day(c.created)}${c.used ? ` · usado el ${day(c.used)}` : ''}</small></span><button type="button" class="no" data-cut="${esc(c.id)}">Desconectar</button></div>`).join('') || '<p class="muted">Claude no está conectado.</p>';
+  $('#log').innerHTML = log.map((x) => `<div class="dev"><span>${DID[x.method] || esc(x.method)} ${esc(x.path.replace(/^\/api\//, ''))}${x.status >= 400 ? ' <b>(no se hizo)</b>' : ''}<small>${when(x.at)}</small></span></div>`).join('');
+  $('#did').hidden = !log.length; $('#how').open = !connections.length;
+  $('#mcp').value = `${location.origin}/mcp`;
+}
+$('#mcpCopy').onclick = async () => { try { await navigator.clipboard.writeText($('#mcp').value); $('#mcpCopy').textContent = 'Copiada'; } catch { $('#mcp').select(); } };
+$('#links').onclick = (ev) => {
+  const b = ev.target.closest('[data-cut]');
+  if (b && confirm('¿Desconectar Claude de la guía? Deja de poder entrar ahora mismo.')) act(b, () => sensitive(`../conector/${b.dataset.cut}`, 'DELETE'), 'Claude ya no puede entrar.');
+};
 
 // ---------- Cuentas públicas ----------
 const plain = (v) => String(v).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();

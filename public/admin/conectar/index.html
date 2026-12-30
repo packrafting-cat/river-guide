@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Conectar Claude · administración · The River Guide</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/admin/accesos/accesos.css?v=3">
+</head>
+<body><div id="rg-barra" style="height:52px;background:#0b2230"></div>
+  <header><h1>Conectar Claude</h1><a href="/admin/">← Admin</a><button type="button" id="conn" class="off">○ Sin entrar</button></header>
+  <main id="app" hidden>
+    <p id="msg" class="msg" role="status" hidden></p>
+    <section id="ask" class="box card" hidden>
+      <h2 style="margin-top:0">¿Dejar que Claude lleve la guía por ti?</h2>
+      <p>Podrá <b>ver y cambiar</b> lo mismo que tú en administración: mensajes, propuestas, fotos, tramos, quedadas, compras, redes…</p>
+      <p><b>No podrá</b> dar ni quitar accesos, borrar cuentas ni ver la lista de socios.</p>
+      <p class="muted">El permiso va a <b id="host"></b>. Acéptalo solo si acabas de empezar tú la conexión desde Claude. Lo quitas cuando quieras en <a href="/admin/accesos/">Accesos</a>.</p>
+      <div class="acts"><button type="button" id="yes" class="go">Permitir</button></div>
+      <p class="muted" style="margin:12px 0 0">Si no has sido tú, cierra esta página.</p>
+    </section>
+  </main>
+  <script type="module" src="/admin/conectar/conectar.js?v=1"></script>
+</body>
+</html>
