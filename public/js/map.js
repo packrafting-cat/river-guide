@@ -25,7 +25,7 @@ import { wwMarker, wwNote, searchKey as wwSearchKey } from './wwguide-layer.js?v
 import { loadCanada } from './canada-layer.js?v=1';
 import { riverMapUrl, riverMapLink } from './rivermap-enlace.js';
 import { placePath, placeMapHref, countryList, mainCountry, filterPlace, placesOf, regionIsCountry } from './places.js';
-import { byLevel, currentZone, inZone, noTr, zonesOf, zoneTrail } from './zonas.js';
+import { byCountry, byLevel, currentZone, inZone, noTr, zonesOf, zoneTrail } from './zonas.js';
 import { ignoreUrlLayers } from './bienvenida-modelo.js?v=4';
 import { WATER, paintOf, FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=11';
 import { SOURCES, rangeInBlock } from './rango-modelo.js?v=2';
@@ -706,7 +706,7 @@ function countBy(list, key) {
 function fillZones(list) {
   const m = new Map();
   for (const s of list) for (const z of zonesOf(s)) m.set(z, (m.get(z) || 0) + 1);
-  const all = [...m].sort((a, b) => a[0].localeCompare(b[0], 'es')), groups = byLevel(all, ([z]) => z, state.country);
+  const all = [...m].sort((a, b) => a[0].localeCompare(b[0], 'es')), groups = state.country ? byLevel(all, ([z]) => z, state.country) : byCountry(all, ([z]) => z, state.region);
   const options = (l) => l.map(([v, n]) => `<option value="${esc(v)}"${v === state.region ? ' selected' : ''}${noTr(v)}>${esc(v)} (${n})</option>`).join('');
   $('#f-region').innerHTML = '<option value="">Todas</option>' + (groups.length > 1 ? groups.map(([t, l]) => `<optgroup label="${t}">${options(l)}</optgroup>`).join('') : options(all));
 }

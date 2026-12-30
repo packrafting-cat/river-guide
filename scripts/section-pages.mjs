@@ -917,8 +917,9 @@ export function aboutPlace(p, books = []) {
 export function placePage(g, parent, t, site, more = []) {
   const isRegion = !!g.country, ww = g.list.every((s) => s.wwguide === true), rm = ww || g.list.every((s) => s.rivermap); // rm: país que solo tiene tramos importados; ww: y son de whitewater.guide
   const allOf = (r) => r.list.concat(r.more || []); // con lo importado de esa zona, como en las cifras de arriba
-  const levels = (l) => byLevel(l, (r) => r.name, isRegion ? g.country : g.name), cards = (l, h) => `<ul class="basin-cards">${l.map((r) => `<li><a href="${r.path}"><b${noTr(r.name)}>${esc(r.name)}</b><small>${h ? `${plural(byRiverOf(allOf(r)).length, 'río', 'ríos')} · ` : ''}${plural(allOf(r).length, 'tramo', 'tramos')}</small></a></li>`).join('')}</ul>`;
-  const zone = isRegion ? zoneInfo(g.name) : null, up = zone?.parent && [...parent.regions.values()].find((r) => r.name === zone.parent), inside = isRegion ? [...parent.regions.values()].filter((r) => zoneInfo(r.name)?.parent === g.name).sort((a, b) => allOf(b).length - allOf(a).length || coll.compare(a.name, b.name)) : [];
+  const zonesOn = (p) => [...p.regions.values(), ...(p.mapZones || [])]; // las que solo tienen tramos importados no tienen página: abren el mapa filtrado
+  const levels = (l) => byLevel(l, (r) => r.name, isRegion ? g.country : g.name), cards = (l, h) => `<ul class="basin-cards">${l.map((r) => `<li><a href="${esc(r.path)}"><b${noTr(r.name)}>${esc(r.name)}</b><small>${h ? `${plural(byRiverOf(allOf(r)).length, 'río', 'ríos')} · ` : ''}${plural(allOf(r).length, 'tramo', 'tramos')}</small></a></li>`).join('')}</ul>`;
+  const zone = isRegion ? zoneInfo(g.name) : null, up = zone?.parent && [...parent.regions.values()].find((r) => r.name === zone.parent), inside = isRegion ? zonesOn(parent).filter((r) => zoneInfo(r.name)?.parent === g.name).sort((a, b) => allOf(b).length - allOf(a).length || coll.compare(a.name, b.name)) : [];
   const mapHref = rm && !more.length ? importedMapHref(g.name, ww ? 'wwguide' : 'rivermap') : placeMapHref(isRegion ? g.country : g.name, isRegion ? g.name : ''), from = ww ? 'whitewater.guide' : 'RiverMap';
   const list = [...g.list], total = list.concat(more), nTotal = `${thousands(total.length)} ${total.length === 1 ? 'tramo' : 'tramos'}`, nRivers = byRiverOf(total).length;
   const rivers = byRiverOf(list);
@@ -927,7 +928,7 @@ export function placePage(g, parent, t, site, more = []) {
   const h = heroPic(img);
   const known = isRegion ? [g.name, g.country, up?.name].filter(Boolean) : [g.name]; // lo que ya dice la página
   const crumbs = [['/guia/', 'Guía'], ['/paises/', 'Países'], isRegion && [parent.path, parent.name], up && [up.path, up.name], [g.path, g.name]].filter(Boolean);
-  const regions = isRegion ? [] : [...g.regions.values()].sort((a, b) => allOf(b).length - allOf(a).length || coll.compare(a.name, b.name));
+  const regions = isRegion ? [] : zonesOn(g).sort((a, b) => allOf(b).length - allOf(a).length || coll.compare(a.name, b.name));
   const basins = basinGroups(list).sort((a, b) => b[1].length - a[1].length);
   const siblings = isRegion ? [...parent.regions.values()].filter((r) => r.path !== g.path && zoneInfo(r.name)?.kind === zone?.kind && zoneInfo(r.name)?.parent === zone?.parent).sort((a, b) => allOf(b).length - allOf(a).length) : [];
   const about = aboutPlace(g.path, t.books);
@@ -954,10 +955,10 @@ export function placePage(g, parent, t, site, more = []) {
 
       ${mapBlock(list, { title: `Mapa de ${esc(g.name)}`, note: `Cada tramo con el color de su clase. Toca un tramo para abrir su ficha, o <a href="${esc(mapHref)}">abre el mapa completo</a> con el filtro de ${esc(g.name)} para usar capas, filtros y buscador.` })}
 
-      ${about}${regions.length > 1 ? `<section id="regiones" class="tr-block">${levels(regions).map(([t2, l]) => (zoneInfo(l[0].name)?.kind === 'provincia' && l.length > 6 // muchas: plegadas, para llegar a los ríos sin bajar tanto
+      ${about}${regions.length > 1 ? `<section id="regiones" class="tr-block">${levels(regions).map(([t2, l], i) => (i && zoneInfo(l[0].name)?.kind === 'provincia' && l.length > 6 // muchas: plegadas, para llegar a los ríos sin bajar tanto
     ? `<details class="zone-more"><summary><h2>${t2} <small>${l.length}</small></h2></summary>${cards(l, true)}</details>`
     : `<h2>${t2} <small>${l.length}</small></h2>
-        ${cards(l, true)}`)).join('\n        ')}${zoneCountry(g.name) ? '\n        <p class="note">Un tramo puede estar en varias zonas, pero en el total del país cuenta una sola vez.</p>' : ''}
+        ${cards(l.length > 12 ? l.slice(0, 10) : l, true)}${l.length > 12 ? `<details class="zone-more"><summary>Ver ${l.length - 10} más</summary>${cards(l.slice(10), true)}</details>` : ''}`)).join('\n        ')}${zoneCountry(g.name) ? '\n        <p class="note">Un tramo puede estar en varias zonas, pero en el total del país cuenta una sola vez.</p>' : ''}
       </section>` : ''}${inside.length ? `<section id="regiones" class="tr-block">${levels(inside).map(([t2, l]) => `<h2>${t2} <small>${l.length}</small></h2>
         ${cards(l, true)}`).join('')}
       </section>` : ''}
@@ -1130,7 +1131,14 @@ export async function buildSectionPages(sections, { publicDir, site, writeIfChan
   const moreIn = (g) => { const own = new Set(g.list.map((s) => s.id)); return [...imported, ...wwguide].filter((s) => !own.has(s.id) && countryList(s.country, s.countries).includes(g.name)); };
   const byZone = new Map(); // lo importado de cada zona, por la dirección de su página
   for (const s of [...imported, ...wwguide]) for (const [c, z] of placesOf(s)) { const p = placePath(c, z); byZone.set(p, [...(byZone.get(p) || []), s]); }
-  for (const g of places) for (const r of g.regions.values()) r.more = byZone.get(r.path) || [];
+  for (const g of [...places, ...extras]) for (const r of g.regions.values()) { const own = new Set(r.list.map((s) => s.id)); r.more = (byZone.get(r.path) || []).filter((s) => !own.has(s.id)); }
+  for (const g of [...places, ...extras]) {
+    const m = new Map();
+    for (const s of [...imported, ...wwguide]) for (const [c, z] of placesOf(s)) if (c === g.name && zoneInfo(z) && !g.regions.has(placePath(c, z)) && !regionIsCountry(z, [c])) m.set(z, [...(m.get(z) || []), s]);
+    const own = new Map(); // un tramo nuestro suelto en una zona sin página también cuenta en ella
+    for (const s of g.list) if (!s.rivermap && !s.wwguide) for (const [c, z] of placesOf(s)) if (c === g.name && m.has(z)) own.set(z, [...(own.get(z) || []), s]);
+    g.mapZones = [...m].map(([name, more]) => ({ name, country: g.name, path: placeMapHref(g.name, name), list: own.get(name) || [], more }));
+  }
   const pDir = path.join(publicDir, 'paises');
   const keepP = new Set([path.join(pDir, 'index.html')]);
   if (await writeIfChanged(path.join(pDir, 'index.html'), placesIndexPage(places, t, site, imported, extras, wwguide))) n++;

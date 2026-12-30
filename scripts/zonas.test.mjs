@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { applyZones, zonesAt } from './zonas.mjs';
-import { byLevel, currentZone, inZone, zoneInfo, zonesOf, zoneTrail } from '../public/js/zonas.js';
+import { WORLD } from '../public/js/zonas-mundo.js';
+import { byCountry, byLevel, currentZone, inZone, zoneCountry, zoneInfo, zonesOf, zoneTrail } from '../public/js/zonas.js';
 import { filterPlace, placesOf } from '../public/js/places.js';
 import { placeGroups, zoneLines } from './section-pages.mjs';
 
@@ -22,11 +23,36 @@ test('la hoja añade zonas y no quita; los nombres mal escritos y los que no son
   assert.ok(zonesAt({ ...MONTREBEI, region: 'La Franja' }).zones.includes('La Franja'));
   assert.equal(zonesAt({ country: 'Francia', region: 'Ecrins. Alps Franceses', start: [44.87, 6.48] }).main, 'Ecrins');
   assert.deepEqual(zonesAt({ country: 'Francia', region: 'Occitanie' }).zones, ['Occitania']); // sin coordenadas, lo escrito
-  assert.equal(zonesAt({ country: 'Italia', region: 'Alpes Italianos', start: [45, 7] }), null);
+  assert.equal(zonesAt({ country: 'Bulgaria', region: 'Mar negro', start: [43.5, 28.6] }), null); // un país sin zonas se queda con lo de la hoja
   assert.equal(currentZone('Occitanie'), 'Occitania');
   assert.equal(currentZone('Laponia'), 'Laponia');
   const s = applyZones({ ...MONTREBEI }), again = applyZones(structuredClone(s));
   assert.deepEqual(again, s);
+});
+
+test('los demás países: región, provincia y zonas; los nombres repetidos llevan el país', () => {
+  const at = (x) => zonesAt(x).zones;
+  assert.deepEqual(at({ country: 'Italia', region: 'Alpes Italianos', start: [45.82, 8.05] }), ['Alpes', 'Piamonte', 'Vercelli']);
+  assert.deepEqual(at({ country: 'Argentina', start: [-31.4, -64.2] }), ['Córdoba (Argentina)']);
+  assert.ok(at({ country: 'Chile', start: [-45.57, -72.07] }).includes('Patagonia'));
+  assert.deepEqual(at({ country: 'India', region: 'Nueva Delhi', start: [30.14, 78.6] }), ['Uttarakhand', 'Himalaya']);
+  assert.deepEqual(at({ country: 'España-Portugal', region: 'Galicia', start: [42.12, -8.25] }).filter((z) => z !== 'Pontevedra' && z !== 'Ourense'), ['Galicia', 'Viana do Castelo']);
+  assert.equal(currentZone('Córdoba', 'Argentina'), 'Córdoba (Argentina)');
+  assert.equal(currentZone('Córdoba', 'España'), 'Córdoba');
+  assert.equal(currentZone('Glasgow', 'Escocia'), 'Glasgow');
+  assert.equal(currentZone('Epirus', 'Grecia'), 'Epiro');
+  const s = { country: 'Reino Unido', countries: ['Reino Unido', 'Escocia'], zones: ['Escocia', 'Highland', 'Highlands'] };
+  assert.deepEqual(placesOf(s), [['Reino Unido', 'Escocia'], ['Reino Unido', 'Highland'], ['Escocia', 'Highland'], ['Reino Unido', 'Highlands'], ['Escocia', 'Highlands']]);
+  assert.deepEqual(byCountry(['Lleida', 'Pirineos', 'Arizona', 'Siwa'], (x) => x, '').map(([t]) => t), ['Estados Unidos', 'Zonas de varios países', 'Otras regiones']);
+  assert.deepEqual(byCountry(['Lleida'], (x) => x, 'Lleida'), [['España', ['Lleida']]]);
+});
+
+test('ningún nombre de zona está en dos países, y los límites y los nombres casan', () => {
+  const names = Object.entries(WORLD).flatMap(([, [, u]]) => (typeof u === 'string' ? u.split('|') : Object.entries(u).flatMap(([n, l]) => [n, ...(l ? l.split('|') : [])])));
+  assert.equal(new Set(names).size, names.length);
+  const lim = JSON.parse(readFileSync(new URL('./limites-mundo.json', import.meta.url), 'utf8'));
+  assert.deepEqual(Object.keys(lim), Object.keys(WORLD));
+  for (const [c, l] of Object.entries(lim)) for (const n of Object.keys(l)) assert.deepEqual(zoneInfo(n)?.in, [c], n);
 });
 
 test('cada tramo de España y Francia tiene comunidad, sin zonas repetidas, y su provincia va siempre con ella', () => {
@@ -36,6 +62,11 @@ test('cada tramo de España y Francia tiene comunidad, sin zonas repetidas, y su
     assert.ok(z.some((n) => zoneInfo(n)?.kind === 'comunidad'), `${s.id}: ${z}`);
     for (const n of z) if (zoneInfo(n)?.parent) assert.ok(z.includes(zoneInfo(n).parent), `${s.id}: ${n}`);
   }
+});
+
+test('en los demás países con zonas, casi todos tienen su región', () => {
+  const l = all.filter((x) => zoneCountry(x.c)), none = l.filter((s) => !zonesOf(s).some((n) => zoneInfo(n)?.kind === 'comunidad'));
+  assert.ok(none.length < 20, none.map((s) => s.id).join(', ')); // Crimea y el nacimiento del Oum er Rbia se quedan sin región a propósito
 });
 
 test('ningún tramo se pierde ni cuenta dos veces', () => {
