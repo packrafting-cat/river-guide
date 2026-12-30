@@ -1,13 +1,15 @@
 /**
  * Avisos al equipo de lo que llega para revisar, sin que un aluvión se convierta en un aluvión de notificaciones.
  * El primero avisa al momento. Los que llegan después se cuentan y salen juntos en un resumen: el primero al cabo de una hora y, si no para,
- * cada vez más espaciados (2, 4, 8 horas). Los peligros van por su lado, para que nada los tape.
+ * cada vez más espaciados (2, 4, 8 horas). Los peligros van por su lado, para que nada los tape, y los
+ * que han quedado en «Apartados» (sin comprobar que hay una persona, o pasado el tope), por otro: ahí puede haber un robot.
  */
 import { digestMessage, pendingWork } from './digest.js';
 import { notifyAdmins, schema } from './push.js';
 
 const HOUR = 3600e3, MAX = 8 * HOUR;
-const LANES = { peligro: ['aviso de peligro más', 'avisos de peligro más'], nuevo: ['envío más', 'envíos más'] };
+export const APARTADOS = '/admin/revision/#held';
+const LANES = { peligro: ['aviso de peligro más', 'avisos de peligro más'], apartado: ['aviso de peligro más', 'avisos de peligro más'], nuevo: ['envío más', 'envíos más'] };
 const key = (lane) => `avisos-equipo:${lane}`;
 const read = async (db, lane) => { const raw = (await db.prepare('SELECT v FROM config WHERE k = ?').bind(key(lane)).first())?.v ?? null; return { raw, at: 0, n: 0, gap: HOUR, ...(raw ? JSON.parse(raw) : {}) }; };
 /** Solo guarda si nadie lo ha cambiado entre medias: así no salen dos avisos a la vez. */
@@ -16,6 +18,11 @@ const swap = async (db, lane, raw, next) => !!(await (raw === null
   : db.prepare('UPDATE config SET v = ? WHERE k = ? AND v = ?').bind(JSON.stringify(next), key(lane), raw)).run()).meta.changes;
 
 async function summary(db, lane, n, now) {
+  if (lane === 'apartado') {
+    const total = (await db.prepare("SELECT COUNT(*) AS n FROM apartados WHERE ruta = 'hazard'").first()).n;
+    if (total) await notifyAdmins(db, { title: `⚠️ ${n} ${LANES[lane][n === 1 ? 0 : 1]} en «Apartados»`, body: `En total: ${total}. Sin comprobar si los envía una persona. No se ven en la guía.`, url: APARTADOS });
+    return;
+  }
   const [one, many] = LANES[lane], work = (await pendingWork(db)).filter((x) => lane !== 'peligro' || x.table === 'hazards');
   if (!work.length) return; // ya se ha revisado todo
   await notifyAdmins(db, { title: `${lane === 'peligro' ? '⚠️' : '📥'} ${n} ${n === 1 ? one : many} por revisar`, body: `En total: ${digestMessage(work, now).body}`, url: '/admin/revision/' });

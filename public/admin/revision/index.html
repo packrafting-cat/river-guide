@@ -58,7 +58,7 @@
     <p id="mark" hidden><button type="button">Marcar lo enviado sin cuenta, menos los peligros</button></p>
     <div id="list"></div>
     <section id="light" hidden></section>
-    <details id="held" hidden><summary></summary><p class="meta">Llegaron por encima del tope de envíos sin cuenta. No te avisan y se borran solos a los 30 días. Si hay alguno bueno, pásalo a la lista de arriba.</p><div class="acts"><button type="button" class="no" data-held-all="borrar">Borrar todos</button><button type="button" data-held-all="pasar">Pasar todos a revisión</button></div><div></div></details>
+    <details id="held" hidden><summary></summary><p class="meta">Llegaron por encima del tope de envíos sin cuenta, o de alguien a quien un bloqueador no dejó comprobar que es una persona. Solo avisan los peligros, que salen los primeros. Se borran solos a los 30 días. Si hay alguno bueno, pásalo a la lista de arriba.</p><div class="acts"><button type="button" class="no" data-held-all="borrar">Borrar todos</button><button type="button" data-held-all="pasar">Pasar todos a revisión</button></div><div></div></details>
     <section id="accepted" hidden></section>
     <div id="push" class="bulk" hidden></div>
     <details id="auto" hidden><summary></summary><p class="meta">De personas de confianza, en los últimos 30 días. Han pasado las comprobaciones, pero nadie lo ha leído antes. Se marcan en <a href="/admin/reconocimientos/">Reconocimientos</a>.</p><div></div></details>
@@ -67,6 +67,6 @@
     <details id="shield"><summary>Freno a los envíos masivos</summary><p class="meta" id="human"></p><p class="meta">Si te están atacando, puedes cerrar los envíos sin cuenta. Se puede seguir enviando con cuenta.</p><button type="button" class="no" data-pause="1">Pausar los envíos sin cuenta</button></details>
   </main>
   <div id="lote" hidden role="region" aria-label="Lo marcado"><b></b><button type="button" class="no" data-lote>Descartar</button><button type="button" class="no" data-lote="block">Descartar y bloquear</button><button type="button" data-lote="clear">Desmarcar</button></div>
-  <script type="module" src="/admin/revision/revision.js?v=15"></script>
+  <script type="module" src="/admin/revision/revision.js?v=16"></script>
 </body>
 </html>

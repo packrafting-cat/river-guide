@@ -6,9 +6,10 @@
  *   2. Bloqueos: el navegador o la conexión de algo descartado con «Descartar y bloquear», 7 días.
  *   3. Turnstile (Cloudflare), si están TURNSTILE_SITEKEY y TURNSTILE_SECRET. La página lo resuelve una vez (public/js/humano.js), lo cambia
  *      en POST /api/humano por un pase de una hora y repite el envío.
- *   4. Topes de toda la guía, por hora y por día. Lo que pasa del tope se guarda en «apartados», sin aviso ni sitio en la lista, o se rechaza.
+ *   4. Topes de toda la guía, por hora y por día. Lo que pasa del tope se guarda en «apartados», sin sitio en la lista, o se rechaza. Solo avisan los peligros, agrupados.
  */
 import { whoami } from './auth.js';
+import { APARTADOS, noticeNew } from './avisos-equipo.js';
 import { notifyAdmins } from './push.js';
 
 /** [por hora, por día], entre todas las personas sin cuenta. */
@@ -110,11 +111,12 @@ export async function pasar(request, env, db, cubo, { cid = '', guardar = null }
     const body = JSON.stringify({ ...guardar.body, cid: undefined }); // el identificador del navegador, solo su huella
     if (body.length > LIMITES.texto) return false;
     const r = await db.prepare('INSERT INTO apartados (ruta, body, cid, ip, created) SELECT ?1, ?2, ?3, ?4, ?5 WHERE (SELECT COUNT(*) FROM apartados) < ?6 AND NOT EXISTS (SELECT 1 FROM apartados WHERE ruta = ?1 AND body = ?2)').bind(guardar.ruta, body, cid || '', ip, new Date(now).toISOString(), max).run();
+    if (r.meta.changes && guardar.ruta === 'hazard') await noticeNew(db, { title: '⚠️ Aviso de peligro en «Apartados»', body: `Sin comprobar si lo envía una persona. No se ve en la guía. ${[guardar.body.place, guardar.body.text].filter((x) => typeof x === 'string' && x).join(' · ')}`.trim().slice(0, 200), url: APARTADOS }, 'apartado', now).catch((e) => console.error('aviso:', e?.message));
     return !!(r.meta.changes || await db.prepare('SELECT 1 AS x FROM apartados WHERE ruta = ? AND body = ?').bind(guardar.ruta, body).first());
   };
   if (await probada(env, db) && !await gastarPase(db, request)) {
-    // Un bloqueador de anuncios (también por DNS) impide la comprobación: el texto se puede mandar igualmente, a «Apartados» y sin aviso. Solo llena la mitad.
-    if (guardar && request.headers.get('x-sin-comprobar') === '1' && await apartar(LIMITES.apartados / 2)) return json({ ok: true, pending: true });
+    // Un bloqueador de anuncios (también por DNS) impide la comprobación: el texto se puede mandar igualmente, a «Apartados». Solo los peligros avisan y pueden llenarlo; el resto, la mitad.
+    if (guardar && request.headers.get('x-sin-comprobar') === '1' && await apartar(LIMITES.apartados / (guardar.ruta === 'hazard' ? 1 : 2))) return json({ ok: true, pending: true });
     return json({ error: 'Falta comprobar que eres una persona. Vuelve a intentarlo o entra con tu cuenta.', code: 'humano', sitekey: sitekey(env), apartar: !!guardar }, 403);
   }
   if (!await lleno(db, cubo, now)) {

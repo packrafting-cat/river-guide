@@ -641,7 +641,7 @@ async function rejectMany(request, env, db, { items, block }) {
 /** Lo que pasó del tope. Las rutas son las de este archivo que aceptan «guardar». */
 const APARTABLES = { rate, comment, correction, hazard, descent: addDescent, 'companion-proposal': companionProposal };
 async function shield(env, db) {
-  const { results } = await db.prepare('SELECT id, ruta, body, created FROM apartados ORDER BY id LIMIT 200').all();
+  const { results } = await db.prepare("SELECT id, ruta, body, created FROM apartados ORDER BY ruta <> 'hazard', id LIMIT 200").all();
   return { paused: await enPausa(db), human: await probada(env, db), test: conTurnstile(env) ? sitekey(env) : null, held: results.map(({ body: raw, ruta, created, id }) => {
     const b = JSON.parse(raw), text = [b.place, b.text, b.date, Array.isArray(b.companions) ? b.companions.join(', ') : b.companions, b.notes, b.hazards].filter((x) => typeof x === 'string' && x).join(' · ');
     return { id, type: ruta, sid: typeof b.sid === 'string' ? b.sid : '', text: text.slice(0, 300), date: created };

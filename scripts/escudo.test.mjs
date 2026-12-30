@@ -117,7 +117,7 @@ test('en pausa solo se envía con cuenta', async () => {
 test('Turnstile: sin pase no se envía; el pase vale para varios envíos y caduca', async (t) => {
   const { c, env, db } = site({ TURNSTILE_SITEKEY: 'publica', TURNSTILE_SECRET: 'secreta' });
   let reply = { success: true, hostname: 't.example', action: 'envio' }, asked;
-  t.mock.method(globalThis, 'fetch', async (u, o) => { asked = JSON.parse(o.body); if (!reply) throw new Error('caído'); return Response.json(reply); });
+  t.mock.method(globalThis, 'fetch', async (u, o) => { if (String(u).startsWith('https://push.')) return new Response('', { status: 201 }); asked = JSON.parse(o.body); if (!reply) throw new Error('caído'); return Response.json(reply); });
   const pass = async (token = 'x') => { const r = await humano({ request: new Request(`${HOST}/api/humano`, { method: 'POST', body: JSON.stringify({ token }) }), env }); return { s: r.status, cookie: (r.headers.get('set-cookie') || '').split(';')[0] }; };
   assert.equal((await c('vote', {})).s, 200, 'hasta que alguien la supera no se exige');
   await pass();
@@ -130,6 +130,16 @@ test('Turnstile: sin pase no se envía; el pase vale para varios envíos y caduc
   const sin = { sin: true }, n = (t) => db.prepare(`SELECT COUNT(*) AS n FROM ${t}`).first().then((x) => x.n), antes = await n('comments');
   assert.equal((await c('vote', {}, sin)).s, 403, 'un voto sin comprobar no entra');
   assert.equal((await c('comment', { text: 'sin comprobar' }, sin)).s, 200); assert.deepEqual([await n('apartados'), await n('comments')], [1, antes], 'el texto queda apartado');
+  await noticeTick(db); db.sql.exec("INSERT INTO subs (endpoint, admin) VALUES ('https://push.example/jefe', 1)");
+  const titles = () => db.sql.prepare("SELECT title, url FROM messages WHERE title LIKE '⚠️%' ORDER BY id").all();
+  assert.equal(titles().length, 0, 'un comentario apartado no avisa');
+  const hz = (place) => c('hazard', { kind: 'tree', place, day: new Date().toISOString().slice(0, 10) }, sin);
+  for (let i = 0; i < 6; i++) assert.equal((await hz(`puente ${i}`)).s, 200);
+  await hz('puente 5');
+  assert.deepEqual(titles().map((x) => ({ ...x })), [{ title: '⚠️ Aviso de peligro en «Apartados»', url: '/admin/revision/#held' }], 'seis peligros seguidos, un aviso');
+  await noticeTick(db, Date.now() + 3601e3);
+  assert.equal(titles()[1].title, '⚠️ 5 avisos de peligro más en «Apartados»');
+  assert.equal(await n('hazards'), 0, 'no se publican');
   for (reply of [{ success: false, 'error-codes': ['invalid-input-response'] }, { success: true, hostname: 'otra.example', action: 'envio' }, { success: true, hostname: 't.example', action: 'otra' }]) assert.equal((await pass()).s, 403);
   assert.equal((await pass('')).s, 400);
   reply = null; assert.equal((await pass()).s, 200, 'si Cloudflare no contesta no se cierra la puerta: siguen los topes y la revisión');
