@@ -1,14 +1,14 @@
 name: App de Android
 
 # Compila la app de Google Play (carpeta android/). No publica nada ni tiene la clave de firma: deja los archivos sin firmar
-# en «Artifacts» y quien sube la versión los firma fuera de GitHub. Cómo: README, «La app de Google Play».
+# en un borrador de «Releases» y quien sube la versión los firma fuera de GitHub. Cómo: README, «La app de Google Play».
 on:
   push:
     paths: ['android/**', '.github/workflows/app-android.yml']
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # solo para guardar el borrador con los archivos
 
 jobs:
   compilar:
@@ -29,11 +29,11 @@ jobs:
       - run: node android/generar.mjs "$RUNNER_TEMP/app"
       - run: ./gradlew --no-daemon assembleRelease bundleRelease
         working-directory: ${{ runner.temp }}/app
-      - uses: actions/upload-artifact@v4
-        with:
-          name: app-sin-firmar
-          path: |
-            ${{ runner.temp }}/app/app/build/outputs/apk/release/*.apk
-            ${{ runner.temp }}/app/app/build/outputs/bundle/release/*.aab
-          if-no-files-found: error
-          retention-days: 14
+      # Borrador de «release»: solo lo ve quien puede escribir en el repositorio. Cada compilación sustituye a la anterior.
+      - name: Guardar los archivos
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh api "repos/$GH_REPO/releases?per_page=100" --jq '.[] | select(.draft and .name == "App de Android sin firmar") | .id' | while read -r id; do gh api -X DELETE "repos/$GH_REPO/releases/$id"; done
+          gh release create "app-android-$GITHUB_RUN_NUMBER" --draft --title "App de Android sin firmar" --notes "Compilada desde $GITHUB_SHA. No se instala sin firmar." "$RUNNER_TEMP"/app/app/build/outputs/apk/release/*.apk "$RUNNER_TEMP"/app/app/build/outputs/bundle/release/*.aab
