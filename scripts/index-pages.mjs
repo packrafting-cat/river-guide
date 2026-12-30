@@ -737,6 +737,11 @@ function sourcesPage(list, t, site) {
   ` + t.foot;
 }
 
+/** Va también, escrito a mano, en public/quedadas/index.html. */
+const TRADUCE_EN_NAVEGADOR = String.raw`  <!-- En /en/, /ca/… esta página sale sin pasar por functions/ (public/_routes.json): se traduce aquí, en el navegador. -->
+  <script>(function(){var m=location.pathname.match(/^\/(en|ca|fr|it|pl)(?=\/)/);if(!m||window.RG_LANG)return;window.RG_LANG=m[1];document.documentElement.lang=m[1];var s=document.createElement("script");s.src="/js/i18n-runtime.js?v=2";s.async=false;document.addEventListener("DOMContentLoaded",function(){document.head.append(s)})})()</script>
+`;
+
 function shellPage(t, site, { path: p, title, desc, h1, lead, body, script, tabs, extra = '' }) {
   return meta(t.head, { title: `${title} · The River Guide by Packrafting.cat`, desc, url: `${site}/${p}/` })
     .replace('</title>', '</title>\n  <meta name="robots" content="noindex">') + `<section class="hero-guide hero-index">
@@ -942,7 +947,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
     h1: 'Mejora esta ficha', lead: 'Corrige o completa lo que sepas directamente sobre la ficha. Revisamos cada cambio antes de publicarlo.',
     body: `<div id="editar">${editarWait()}</div>`, script: '/js/editar.js?v=14',
   }).replace('<link rel="stylesheet" href="/css/app.css', '<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/css/propuesta.css?v=14">\n  <link rel="stylesheet" href="/css/app.css')
-    .replace('<script type="module" src="/js/editar.js', '<script src="/vendor/leaflet/leaflet.js"></script>\n  <script type="module" src="/js/editar.js'))) n++;
+    .replace('<script type="module" src="/js/editar.js', '<script src="/vendor/leaflet/leaflet.js"></script>\n  <script type="module" src="/js/editar.js').replace('</head>', () => `${TRADUCE_EN_NAVEGADOR}</head>`))) n++;
   const srcList = await readFile(path.join(publicDir, 'data', 'fuentes.json'), 'utf8').then(JSON.parse).catch(() => null);
   const matData = await readFile(path.join(publicDir, 'data', 'material.json'), 'utf8').then(JSON.parse).catch(() => null);
   // /eventos/ es un alias permanente a /calendario/; no regenerar una agenda paralela.
