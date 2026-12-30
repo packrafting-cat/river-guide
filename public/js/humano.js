@@ -26,7 +26,9 @@ export function check(sitekey, conApartar = false) {
     d.innerHTML = '<h2 id="hm-t">Comprobando que eres una persona</h2><p role="status">Tarda un momento. Es para frenar a los robots.</p><div></div><button type="button">Cancelar</button>';
     const say = (t) => { d.querySelector('p').textContent = t; };
     const fallo = (code) => {
-      say(`No se ha podido comprobar: suele ser un bloqueador de anuncios. ${conApartar ? 'Puedes enviarlo igualmente, aunque tardaremos más en revisarlo.' : 'Quítalo para esta página o entra con tu cuenta.'} (Código: ${code})`);
+      // 110200: el dominio no está autorizado en el widget; las demás, clave que no vale. No depende de quien envía.
+      const nuestro = /^(1101|1102|4000)/.test(code), causa = nuestro ? 'es un fallo de configuración de la guía, no tuyo' : 'suele ser un bloqueador de anuncios';
+      say(`No se ha podido comprobar: ${causa}. ${conApartar ? 'Puedes enviarlo igualmente, aunque tardaremos más en revisarlo.' : nuestro ? 'Entra con tu cuenta para enviarlo.' : 'Quítalo para esta página o entra con tu cuenta.'} (Código: ${code})`);
       if (!conApartar || d.querySelector('.hm-ya')) return;
       const b = document.createElement('button'); b.type = 'button'; b.className = 'hm-ya'; b.textContent = 'Enviar igualmente'; b.onclick = () => end('apartar'); d.querySelector('button').before(b, ' ');
     };
