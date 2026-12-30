@@ -29,6 +29,7 @@ import { ignoreUrlLayers } from './bienvenida-modelo.js?v=4';
 import { WATER, paintOf, FLOW_LEVELS, ensureLevels, flowReady, flowOf, flowInfo, flowTipHtml } from './flow-levels.js?v=11';
 import { SOURCES, rangeInBlock } from './rango-modelo.js?v=2';
 import { mainPick, setMain } from './rango-segun.js?v=2';
+import { courseColor, courseIcon, courseMark, showCourse } from './marca-canal.js?v=1';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -199,16 +200,17 @@ const grouped = (s) => clusterOn && clustered.get(s.id)?.__parent?._zoom >= map.
 const flowCoords = (s) => (s.rm ? rmTracksData?.[s.id] : tracksData?.[s.id]?.c);
 // Las capas cambian cómo se ve cada tramo, no cuáles se ven (Sergi, 25/12/2026): lo que no tiene línea en una capa sale en ella
 // como un punto en el embarque. Con «Puntos de inicio» puesta ya tiene el suyo, y solo se repite si dice algo más: una lectura.
-const spot = (s) => !!s.p && !map.hasLayer(pointsLayer);
+const spot = (s) => !!s.p && !s.sl && !map.hasLayer(pointsLayer); // los canales de slalom llevan su rombo
 /** Sale en la capa de caudal. Mar y lagos también, con su propio color. Los de whitewater.guide no tienen lectura (Sergi, 29/12/2026). */
-const hasFlowLine = (s) => !s.ww && flowReady() && (!!flowCoords(s) || spot(s) || (!!s.p && flowOf(s)?.v != null));
+const hasFlowLine = (s) => !s.ww && flowReady() && (!!flowCoords(s) || spot(s) || (!!s.p && !s.sl && flowOf(s)?.v != null));
 /** Sale en «Trazados». Sin trazado, un punto con el color de la dificultad, salvo que ya lo ponga otra capa. */
 const hasTrack = (s, tracks) => !!tracks?.[s.id] || (!!tracks && spot(s) && !(map.hasLayer(flowLayer) && flowReady()));
 /** Trazado de un tramo importado. Los de whitewater.guide sin trazado no salen en «Trazados»: su punto va en «Puntos de inicio». */
 const rmTrack = (s) => (s.ww ? wwTracksData?.[s.id.slice(3)] : rmTracksData?.[s.id]);
 const hasRmTrack = (s) => (s.ww ? !!rmTrack(s) : hasTrack(s, rmTracksData));
 const flowRm = () => (!state.ownOnly && map.hasLayer(flowLayer) && flowReady() && rmAll ? rmFiltered().filter((s) => s.f) : []);
-function fillPoints(list, rm = []) {
+function fillPoints(every, rm = []) {
+  const list = every.filter((s) => !s.sl); // los canales, aparte: tampoco entran en los círculos
   // Sin «Puntos de inicio» no sale ninguno, sea de la fuente que sea: quedan los trazados, que también abren la ficha.
   const points = map.hasLayer(pointsLayer), tracks = map.hasLayer(tracksLayer), flow = map.hasLayer(flowLayer);
   let pairs = [];
@@ -237,6 +239,7 @@ function paint(list = filtered(), rm = visibleRiverMap()) {
   fillPoints(list, rm);
   renderTracks(list);
   renderFlow(list);
+  renderCourses(list);
 }
 // Al cambiar el zoom, unos tramos entran en los círculos y otros salen. Desde el 11 ya no se agrupa y no cambia nada.
 let lineZoom = null;
@@ -364,6 +367,27 @@ function renderFlow(list) {
   }
   if (added) arrangeLines();
 }
+// Canales de slalom: un rombo con una puerta, encima de todo. La capa «Canales de slalom» es la única que sí esconde lo suyo
+// (excepción decidida por Sergi, 30/12/2026: un canal es un sitio, no un descenso). Va marcada de entrada (`slalom` en settings.js).
+const coursesLayer = L.layerGroup(); // solo dice si la capa está puesta; los rombos van en courseMarks
+const courseMarks = L.layerGroup().addTo(map);
+const courses = new Map();
+const CourseMark = courseMark(Dot);
+const courseLevel = (s) => (map.hasLayer(flowLayer) && flowReady() ? paintOf(s) : null);
+function renderCourses(list) {
+  const want = new Map(list.filter((s) => s.sl && s.p).map((s) => [s.id, s]));
+  for (const [id, m] of courses) if (!want.has(id)) courseMarks.removeLayer(m);
+  for (const [id, s] of want) {
+    const color = courseColor(s, courseLevel(s), flowInfo);
+    let m = courses.get(id);
+    if (!m) {
+      courses.set(id, m = new CourseMark(s.p, { ...CANVAS, radius: 11, color: '#fff', weight: 1.5, fillColor: color, fillOpacity: s.ok ? 1 : 0.6 })
+        .bindTooltip(() => `<b>${esc(s.r)}</b><br>${esc(s.s)}${s.g ? ` · ${esc(s.g)}` : ''}<br><small>Canal de slalom</small>${courseLevel(s) ? flowTipHtml(s) : ''}${s.nr ? '<br>🧭 Tramo de guía: aún no lo hemos bajado' : ''}${s.hz ? '<br>⚠️ Rápidos y peligros: ver ficha' : ''}`, { direction: 'top', offset: [0, -8] })
+        .on('click', () => openTramo(s.id)));
+    } else if (m.options.fillColor !== color) m.setStyle({ fillColor: color });
+    if (!courseMarks.hasLayer(m)) courseMarks.addLayer(m); else m.bringToFront();
+  }
+}
 /** Niveles nuevos: se repinta la capa y, si hay filtro de caudal, también los puntos. */
 const onLevels = () => (state.flow.size ? render() : paint());
 let standIn = false; // los trazados están puestos solo porque no han llegado los caudales
@@ -480,6 +504,11 @@ map.on('overlayadd overlayremove', async (e) => {
     if (e.type === 'overlayadd') { layersOn.add(ext); saveLayers(); await loadExternal(ext); } else { layersOn.delete(ext); saveLayers(); }
     return;
   }
+  if (e.layer === coursesLayer) {
+    if (layersReady) setSettings({ slalom: e.type === 'overlayadd' });
+    buildLegend(); render();
+    return;
+  }
   const key = e.layer === pointsLayer ? 'puntos' : e.layer === tracksLayer ? 'trazados' : e.layer === returnsLayer ? 'vueltas' : e.layer === flowLayer ? 'caudales' : null;
   if (!key) return;
   if (key === 'trazados') buildLegend();
@@ -499,7 +528,7 @@ map.on('overlayadd overlayremove', async (e) => {
   }
 });
 const layersControl = L.control.layers(mains.named,
-  { 'Puntos de inicio': pointsLayer, 'Trazados (GPS o cauce)': tracksLayer, 'Caudal actual en el cauce': flowLayer, '<span title="En las rutas circulares, el trazado muestra solo el tramo por el río. Activa esta capa para ver también la aproximación y la vuelta fuera del agua (a pie, en bici…).">↻ Vueltas de las rutas circulares</span>': returnsLayer, 'Guías externas: Sierra Ríos (México)': guidesLayer, 'Estaciones: Mayan Whitewater': stationsLayer, 'Guías externas: Canada Rivers Guidebook (Canadá)': canadaLayer }, { position: 'topright' });
+  { 'Puntos de inicio': pointsLayer, 'Trazados (GPS o cauce)': tracksLayer, 'Caudal actual en el cauce': flowLayer, [`${courseIcon} <span>Canales de slalom</span> <a class="sl-link" href="/canales-slalom/">Ver lista</a>`]: coursesLayer, '<span title="En las rutas circulares, el trazado muestra solo el tramo por el río. Activa esta capa para ver también la aproximación y la vuelta fuera del agua (a pie, en bici…).">↻ Vueltas de las rutas circulares</span>': returnsLayer, 'Guías externas: Sierra Ríos (México)': guidesLayer, 'Estaciones: Mayan Whitewater': stationsLayer, 'Guías externas: Canada Rivers Guidebook (Canadá)': canadaLayer }, { position: 'topright' });
 // La lista del desplegable de fondos se abre fuera del panel: mientras tiene el foco, el panel no se cierra solo.
 const collapseLayers = layersControl.collapse;
 layersControl.collapse = function collapse() { return document.activeElement?.id === 'rg-base' ? this : collapseLayers.call(this); };
@@ -536,7 +565,7 @@ layersControl.addTo(map);
 }
 // Lo que se elige en la bienvenida (bienvenida-mapa.js) se ve al momento. Poner o quitar la capa basta: los avisos de Leaflet hacen el resto.
 const wished = []; // elegido antes de que el mapa acabe de abrirse
-function applyWish({ base, layer, on, cluster: group }) {
+function applyWish({ base, layer, on, cluster: group, slalom }) {
   if (group !== undefined && group !== clusterOn) { setClustering(group); const b = $('.rg-cluster-opt input'); if (b) b.checked = group; }
   if (base && mains.byId[base] && !map.hasLayer(mains.byId[base])) {
     for (const l of Object.values(mains.byId)) map.removeLayer(l);
@@ -544,6 +573,7 @@ function applyWish({ base, layer, on, cluster: group }) {
   }
   const set = (l, yes) => { if (l && map.hasLayer(l) !== yes) map[yes ? 'addLayer' : 'removeLayer'](l); };
   if (layer === 'trazados' && on && standIn) { standIn = false; layersOn.add(layer); saveLayers(); } // ya se veían: ahora son una elección
+  if (slalom !== undefined) set(coursesLayer, slalom);
   if (layer) set({ puntos: pointsLayer, trazados: tracksLayer, caudales: flowLayer }[layer], on);
 }
 document.addEventListener('rg:mapa', (e) => { if (layersReady) applyWish(e.detail); else wished.push(e.detail); });
@@ -602,6 +632,7 @@ function filtered() {
   return all.filter((s) =>
     (!expIds || expIds.has(s.id)) &&
     byStatus(s) &&
+    (!s.sl || showCourse({ on: map.hasLayer(coursesLayer), q: state.q, tags: state.tags, exp: expIds })) &&
     (!state.done || !s.nr) &&
     (!state.country || inCountry(s, state.country)) &&
     (!state.region || s.rg === state.region) &&
@@ -719,6 +750,7 @@ function buildLegend() {
   const tracks = map.hasLayer(tracksLayer);
   $('#legend').innerHTML = flow + '<span class="legend-grades">' + GRADES.map((g) => `<span><i style="background:${g.color}"></i>${g.label}</span>`).join('')
     + '<span title="Tramo de guía: aún no lo hemos bajado"><i class="nr-ring"></i>No realizado</span>' + (tracks && !flow ? dashItem : '')
+    + (map.hasLayer(coursesLayer) ? `<a class="legend-sl" href="/canales-slalom/" title="Ver la lista de canales de slalom">${courseIcon}<span>Canales de slalom</span><b aria-hidden="true">›</b></a>` : '')
     + '<span class="legend-rm" title="Tramo importado de RiverMap"><i class="rm-dot"></i><img class="rm-ico" src="/img/fuentes/rivermap.png" alt=""> RiverMap</span></span>' + (flow ? `<p class="fn-note" id="nota-caudal-mapa" hidden>${noteText}</p>` : '')
     + (flow || tracks ? `<p class="fn-note" id="nota-discontinua" hidden>${dashText({ flow, tracks })}</p>` : '');
   $('#lg-rango')?.addEventListener('change', (e) => setMain(e.target.value));
@@ -1206,6 +1238,7 @@ const wait = (ms) => new Promise((ok) => { setTimeout(ok, ms); });
       firstRender = true;
     } else state.exp = '';
   }
+  if (SET.slalom) map.addLayer(coursesLayer);
   if (layersOn.has('puntos')) map.addLayer(pointsLayer);
   // Los de RiverMap llegan después y se añaden solos: no retrasan el mapa. Si solo se piden ellos, se esperan.
   if (state.onlyRm || state.onlyWw) await ensureRiverMap();
