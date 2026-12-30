@@ -199,6 +199,17 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/aviso-legal/"/>
   </url>
   <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/borrar-cuenta/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/borrar-cuenta/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/borrar-cuenta/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/borrar-cuenta/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/borrar-cuenta/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/borrar-cuenta/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/borrar-cuenta/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/borrar-cuenta/"/>
+  </url>
+  <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/caudales/</loc>
     <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/caudales/"/>
@@ -5560,6 +5571,17 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/rios/xabrina/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/rios/xabrina/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/xabrina/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/rios/arquillo/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/arquillo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/rios/arquillo/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/arquillo/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/rios/arquillo/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/rios/arquillo/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/rios/arquillo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/arquillo/"/>
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/cuencas/</loc>
@@ -20899,6 +20921,28 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/rios/noguera-pallaresa/tremp-terradets-camarasa/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/rios/noguera-pallaresa/tremp-terradets-camarasa/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/noguera-pallaresa/tremp-terradets-camarasa/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/rios/genil/isla-alta-palenciana/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/genil/isla-alta-palenciana/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/rios/genil/isla-alta-palenciana/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/genil/isla-alta-palenciana/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/rios/genil/isla-alta-palenciana/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/rios/genil/isla-alta-palenciana/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/rios/genil/isla-alta-palenciana/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/genil/isla-alta-palenciana/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/rios/arquillo/ruta-estreno-alpacka-aleutian/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/arquillo/ruta-estreno-alpacka-aleutian/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/rios/arquillo/ruta-estreno-alpacka-aleutian/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/arquillo/ruta-estreno-alpacka-aleutian/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/rios/arquillo/ruta-estreno-alpacka-aleutian/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/rios/arquillo/ruta-estreno-alpacka-aleutian/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/rios/arquillo/ruta-estreno-alpacka-aleutian/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/arquillo/ruta-estreno-alpacka-aleutian/"/>
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/rios/wiese/</loc>

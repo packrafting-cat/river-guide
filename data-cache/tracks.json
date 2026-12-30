@@ -524,6 +524,14 @@
   "matched": true,
   "at": "2026-12-29T05:48:22.945Z"
  },
+ "arquillo-ruta-estreno-alpacka-aleutian": {
+  "key": "4996b07db772",
+  "status": "ok",
+  "km": 9.1,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-30T22:55:21.768Z"
+ },
  "arroyo-de-pozo-negro-dinamita-salto": {
   "key": "712e2d0b1c18",
   "status": "ok",
@@ -2289,6 +2297,14 @@
   "km": 7.44,
   "matched": true,
   "at": "2026-12-24T11:51:01.552Z"
+ },
+ "genil-isla-alta-palenciana": {
+  "key": "12990f66b0e5",
+  "status": "ok",
+  "km": 32.91,
+  "matched": true,
+  "source": "wikiloc",
+  "at": "2026-12-30T22:55:20.642Z"
  },
  "giffre-gorges-tines-sixt-fer-a-cheval-samoens": {
   "key": "789f43f71cba",

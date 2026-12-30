@@ -1,0 +1,82 @@
+{
+  "id": "arquillo-ruta-estreno-alpacka-aleutian",
+  "river": "Arquillo",
+  "section": "Ruta estreno Alpacka Aleutian",
+  "country": "España",
+  "region": "Aragón",
+  "area": "Comunidad de Teruel",
+  "basin": null,
+  "basinChain": null,
+  "putIn": "Teruel",
+  "takeOut": "Teruel",
+  "start": [
+    40.364672,
+    -1.207047
+  ],
+  "end": [
+    40.363765,
+    -1.206907
+  ],
+  "km": 9.1,
+  "duration": "2h",
+  "transport": null,
+  "extra": null,
+  "author": {
+    "name": "Carlos Izquierdo",
+    "id": "carlos-izquierdo",
+    "avatar": null
+  },
+  "grade": "AT",
+  "gmin": 1,
+  "gmax": 1,
+  "category": null,
+  "kind": "lake",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": 1,
+  "ratingScenery": 3,
+  "highlights": "Ojo con los pescadores en las zonas más estrechas, porque tienen líneas que puedes enganchar.",
+  "description": "Perímetro parcial del embalse.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "storeGpx": "p11",
+  "flatwater": true,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1423
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/p11.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/p11.kml"
+  },
+  "zones": [
+    "Aragón",
+    "Teruel"
+  ],
+  "countries": null,
+  "track": {
+    "km": 9.1,
+    "matched": true,
+    "source": "gpx",
+    "loop": true
+  },
+  "page": "/rios/arquillo/ruta-estreno-alpacka-aleutian/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

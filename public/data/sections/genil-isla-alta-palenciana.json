@@ -1,0 +1,103 @@
+{
+  "id": "genil-isla-alta-palenciana",
+  "river": "Genil",
+  "section": "Isla Alta – Palenciana",
+  "country": "España",
+  "region": "Andalucía",
+  "area": null,
+  "basin": "Guadalquivir",
+  "basinChain": "Guadalquivir › Genil",
+  "putIn": "Isla Alta",
+  "takeOut": "Palenciana",
+  "start": [
+    37.276246,
+    -4.396206
+  ],
+  "end": [
+    37.254796,
+    -4.577591
+  ],
+  "km": 32.9,
+  "duration": "5 h",
+  "transport": "Dos coches",
+  "extra": null,
+  "author": {
+    "name": null
+  },
+  "grade": "III",
+  "gmin": 3,
+  "gmax": 3,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": 3,
+  "ratingScenery": 2,
+  "highlights": "Últimos 5 km, zona de descenso de rafting, rápidos grado III. Se puede pasar, aunque hay algunos tramos con bastantes ramas y troncos (24/8/2026).",
+  "description": "Tramo de 33 km realizado en packraft por el río Genil a 20 m³/s. El inicio está un kilómetro por debajo de la presa de Iznájar. Los 12 primeros kilómetros, hasta la noria de Zurreón, el río está totalmente limpio. Desde ahí hasta la fuente la Dehesilla hay muchos árboles caídos, pero ningún tapón: se puede pasar bien. El último tramo, hasta Palenciana, es el tramo comercial de rafting.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "storeGpx": "p10",
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1422
+  },
+  "flow": {
+    "gauge": null,
+    "gaugeUrl": null,
+    "min": null,
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": null,
+        "gmin": 20,
+        "gmax": 20,
+        "max": null
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/p10.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/p10.kml"
+  },
+  "zones": [
+    "Andalucía",
+    "Málaga",
+    "Córdoba"
+  ],
+  "countries": null,
+  "track": {
+    "km": 32.91,
+    "matched": true,
+    "source": "gpx"
+  },
+  "page": "/rios/genil/isla-alta-palenciana/",
+  "engagement": null,
+  "split": null,
+  "profile": {
+    "km": 32.2,
+    "drop": 56,
+    "grad": 1.7,
+    "top": 5.4,
+    "src": "gpx"
+  },
+  "durationEst": null
+}

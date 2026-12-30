@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-30T22:39:38.910Z",
-  "sourceModified": "2026-12-30T22:35:37.620Z",
+  "generatedAt": "2026-12-30T22:55:29.536Z",
+  "sourceModified": "2026-12-30T22:50:37.633Z",
   "picksHash": "da942c478c04",
-  "version": "02e7d5f68c3418f5",
+  "version": "670741602615aa73",
   "counts": {
-    "sections": 1084,
-    "rivers": 458,
+    "sections": 1086,
+    "rivers": 459,
     "countries": 34,
-    "km": 10754
+    "km": 10796
   },
   "hashes": {
     "sella-descenso-internacional-del-sella": "e1aeeec7775461f8",
@@ -1093,6 +1093,8 @@
     "vez-tramo-bajo": "8e1227747b02a567",
     "xabrina-xabrina-fun": "8c8bdf0213bb51a0",
     "ter-cervia-de-ter-sant-jordi-desvalls": "82c097220ad6a78b",
-    "noguera-pallaresa-tremp-terradets-camarasa": "a75eeed6917a3157"
+    "noguera-pallaresa-tremp-terradets-camarasa": "a75eeed6917a3157",
+    "genil-isla-alta-palenciana": "b62262d860ea12fc",
+    "arquillo-ruta-estreno-alpacka-aleutian": "5f461ce16d6d63fe"
   }
 }
