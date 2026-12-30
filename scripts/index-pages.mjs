@@ -8,7 +8,7 @@
 import { readFile, readdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { mapBlock, mapScript, riverSlug } from './section-pages.mjs';
+import { mapBlock, mapScript, riverSlug, totalBox } from './section-pages.mjs';
 import { initials } from '../public/js/cabecera-modelo.js';
 import { gradeClass } from '../public/js/config.js';
 import { compareSections } from './river-order.mjs';
@@ -119,8 +119,6 @@ const SOURCE_FILTERS = `<label>Fuente
       <button type="button" class="btn idx-more" id="idx-more" aria-expanded="false" aria-controls="idx-tools">Más filtros y orden</button>`;
 const RM_NOTE = `<p class="note rm-credit"><span>Los tramos con el icono de RiverMap no los hemos comprobado en el río. Datos:</span> <a href="https://rivermap.org/" target="_blank" rel="noopener">RiverMap</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>)</p>
     <p class="note rm-credit"><span>Los de whitewater.guide tampoco. Su licencia y su autor están en cada ficha. Datos:</span> <a href="https://whitewater.guide/" target="_blank" rel="noopener">whitewater.guide</a></p>`;
-/** El total de un índice, en una tarjeta como las de /guia/. Va detrás de la entradilla, sin recuento por fuentes. */
-const totalBox = (label, n) => `<dl class="stats stats1"><div><dt>${label}</dt><dd>${thousands(n)}</dd></div></dl>`;
 const thousands = (n) => n.toLocaleString('es-ES', { useGrouping: 'always' });
 
 const RIVER_BAR = `<div class="idx-tools" id="idx-tools">
@@ -205,7 +203,7 @@ function riversPage(rivers, total, t, site, imported, wwguide) {
     title: 'Índice de ríos A–Z · The River Guide by Packrafting.cat',
     desc: more ? `Índice alfabético de ${thousands(all)} ríos de packraft y kayak: ${rivers.length} de la guía de Packrafting.cat y ${thousands(more)} importados de RiverMap y whitewater.guide.` : `Índice alfabético de los ${rivers.length} ríos de la guía de packraft y kayak de Packrafting.cat, con sus ${total} tramos documentados.`,
     url: `${site}/rios/`,
-  }) + hero('Índice de ríos', `<span>Despliega un río para ver sus tramos o ábrelo en el mapa.</span> <span>También por</span> <a href="/cuencas/">cuencas hidrográficas</a>.`, `${thousands(all)} ríos`, 'Filtra por río, país o tramo…', hasCompanions(rivers.flatMap((r) => r.list)), `\n      ${totalBox('Ríos', all)}`)
+  }) + hero('Índice de ríos', `<span>Despliega un río para ver sus tramos o ábrelo en el mapa.</span> <span>También por</span> <a href="/cuencas/">cuencas hidrográficas</a>.`, `${thousands(all)} ríos`, 'Filtra por río, país o tramo…', hasCompanions(rivers.flatMap((r) => r.list)), `\n      ${totalBox(['Ríos', all])}`)
     + `\n  <main class="wrap idx">\n    ${recentSlot()}${RIVER_BAR}\n    <p class="muted">La valoración de cada río es la media de sus tramos valorados.</p>\n    ${RM_NOTE}\n    <div id="idx-list">\n    ${letterNav(letters)}\n    ${body}\n    </div>\n    <p class="idx-empty" hidden>No hay ríos que coincidan con la búsqueda.</p>\n  </main>\n\n  ` + t.foot;
 }
 
@@ -222,7 +220,7 @@ function sectionsPage(list, rivers, t, site, imported, wwguide) {
     title: 'Índice de tramos · The River Guide by Packrafting.cat',
     desc: imported.length ? `${thousands(all)} tramos de río para packraft y kayak: ${list.length} de la guía de Packrafting.cat, ${thousands(imported.length)} de RiverMap y ${thousands(wwguide.length)} de whitewater.guide. Grado, kilómetros y país.` : `Los ${list.length} tramos de río para packraft y kayak documentados por Packrafting.cat: grado, kilómetros, país y crónica en el blog.`,
     url: `${site}/tramos/`,
-  }) + hero('Índice de tramos', imported.length ? `<span>${thousands(all)} tramos: ${list.length} de la guía, ${thousands(imported.length)} de RiverMap y ${thousands(wwguide.length)} de whitewater.guide.</span> <span>Ordénalos y agrúpalos como quieras; pulsa un tramo para abrir su ficha en el mapa.</span> <a href="/canales-slalom/">Canales de slalom</a>` : `${list.length} tramos de ${rivers.length} ríos. Ordénalos y agrúpalos como quieras; pulsa un tramo para abrir su ficha en el mapa.`, `${thousands(all)} tramos`, 'Filtra por río, tramo, región, grado…', hasCompanions(list))
+  }) + hero('Índice de tramos', `<span>Ordénalos y agrúpalos como quieras; pulsa un tramo para abrir su ficha en el mapa.</span> <a href="/canales-slalom/">Canales de slalom</a>`, `${thousands(all)} tramos`, 'Filtra por río, tramo, región, grado…', hasCompanions(list), `\n      ${totalBox(['Tramos', all])}`)
     + `\n  <main class="wrap idx">\n    ${recentSlot(' with-modes')}${SORT_BAR}\n    ${RM_NOTE}\n    <div id="idx-list">\n    ${letterNav(letters)}\n    ${body}\n    </div>\n    <p class="idx-empty" hidden>No hay tramos que coincidan con la búsqueda.</p>\n  </main>\n\n  ` + t.foot;
 }
 

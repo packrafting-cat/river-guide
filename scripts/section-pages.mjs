@@ -879,6 +879,8 @@ export const importedPlaces = (sections, imported) => {
 };
 const RM_CREDIT = 'Datos: <a href="https://rivermap.org/" target="_blank" rel="noopener">RiverMap</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>), Riverzone y Jonathan Riddell.';
 const thousands = (n) => n.toLocaleString('es-ES', { useGrouping: 'always' });
+/** Los totales de un índice, en tarjetas como las de /guia/ y detrás de la entradilla: [rótulo, número]. Sin recuento por fuentes. */
+export const totalBox = (...totals) => `<dl class="stats stats1">${totals.map(([label, n]) => `<div><dt>${label}</dt><dd>${thousands(n)}</dd></div>`).join('')}</dl>`;
 const rmCount = (n) => (n === 1 ? '1 tramo de RiverMap' : `${thousands(n)} tramos de RiverMap`);
 const wwCount = (n) => (n === 1 ? '1 tramo de whitewater.guide' : `${thousands(n)} tramos de whitewater.guide`);
 const WW_ICO = '<img class="rm-ico" src="/img/fuentes/whitewater-guide.png" alt="" width="14" height="14">';
@@ -1004,7 +1006,8 @@ function placesIndexPage(groups, t, site, imported = [], extras = [], wwguide = 
     <section class="hero-guide hero-index"><div class="wrap">
       <p class="eyebrow"><a href="/guia/">Guía</a></p>
       <h1>Países y regiones</h1>
-      <p class="lead">${rm.size ? `<span>${nCountries} países.</span> <span>${thousands(sum(total))} tramos: ${total} de la guía, ${thousands(imported.length)} de RiverMap y ${thousands(wwguide.length)} de whitewater.guide.</span> <span>También por</span>` : `${nCountries} países · ${total} tramos. También por`} <a href="/cuencas/">cuencas hidrográficas</a> y en el <a href="/rios/">índice de ríos</a>.</p>
+      <p class="lead"><span>También por</span> <a href="/cuencas/">cuencas hidrográficas</a> y en el <a href="/rios/">índice de ríos</a>.</p>
+      ${totalBox(['Países', nCountries], ['Tramos', sum(total)])}
     </div></section>
     <div class="wrap idx basin-index">
       ${groups.sort((a, b) => b.list.length - a.list.length || coll.compare(a.name, b.name)).map((g) => `<h2><a href="${g.path}">${esc(g.name)}</a> <small>${plural(g.list.length, 'tramo', 'tramos')}</small></h2>${rmLine(g.name)}${g.regions.size ? `<ul class="basin-cards">${mainZones([...g.regions.values()], (r) => r.name).sort((a, b) => b.list.length - a.list.length || coll.compare(a.name, b.name)).map((r) => `<li><a href="${r.path}"><b>${esc(r.name)}</b><small>${plural(r.list.length, 'tramo', 'tramos')}</small></a></li>`).join('')}</ul>` : ''}`).join('\n      ')}
