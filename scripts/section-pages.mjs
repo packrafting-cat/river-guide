@@ -859,7 +859,6 @@ const thousands = (n) => n.toLocaleString('es-ES', { useGrouping: 'always' });
 const rmCount = (n) => (n === 1 ? '1 tramo de RiverMap' : `${thousands(n)} tramos de RiverMap`);
 const wwCount = (n) => (n === 1 ? '1 tramo de whitewater.guide' : `${thousands(n)} tramos de whitewater.guide`);
 const WW_ICO = '<img class="rm-ico" src="/img/fuentes/whitewater-guide.png" alt="" width="14" height="14">';
-const WW_CREDIT = 'Datos: <a href="https://whitewater.guide/" target="_blank" rel="noopener">whitewater.guide</a>. <span>La licencia y el autor de cada tramo están en su ficha.</span>';
 const RM_ICO = '<img class="rm-ico" src="/img/fuentes/rivermap.png" alt="" width="14" height="14">';
 
 function placeStats(list) {
@@ -921,7 +920,7 @@ function placePage(g, parent, t, site, extra = 0, extraWw = 0) {
       <p class="eyebrow"><a href="/paises/">Países</a>${isRegion ? ` › <a href="${parent.path}">${esc(parent.name)}</a>` : ''}</p>
       <h1>Packraft y kayak en ${esc(g.name)}</h1>
       <p class="lead">${isRegion ? `${esc(g.country)} · ` : ''}${plural(rivers.length, 'río', 'ríos')} · ${plural(list.length, 'tramo', 'tramos')}${regions.length > 1 ? ` · ${plural(regions.length, 'región', 'regiones')}` : ''}</p>
-      ${rm ? `<p class="place-rm">${ww ? WW_ICO : RM_ICO} <span>Tramos importados de ${from}, aún sin comprobar por nosotros.</span></p>` : extra ? `<p class="place-rm"><a href="${esc(importedMapHref(g.name))}">${RM_ICO} <span>${extra === 1 ? 'Además, 1 tramo importado de RiverMap' : `Además, ${thousands(extra)} tramos importados de RiverMap`}</span></a></p>` : ''}${wwLine}
+      ${ww ? '' : rm ? `<p class="place-rm">${RM_ICO} <span>Tramos importados de RiverMap, aún sin comprobar por nosotros.</span></p>` : extra ? `<p class="place-rm"><a href="${esc(importedMapHref(g.name))}">${RM_ICO} <span>${extra === 1 ? 'Además, 1 tramo importado de RiverMap' : `Además, ${thousands(extra)} tramos importados de RiverMap`}</span></a></p>` : ''}${wwLine}
       <div class="cta"><a class="btn primary big" href="${esc(mapHref)}">Abrir en el mapa completo</a><a class="btn big ghost" href="#rios">Ver los tramos</a></div>
     </div></section>
     <div class="wrap idx">
@@ -978,7 +977,7 @@ function placesIndexPage(groups, t, site, imported = [], extras = [], wwguide = 
     <div class="wrap idx basin-index">
       ${groups.sort((a, b) => b.list.length - a.list.length || coll.compare(a.name, b.name)).map((g) => `<h2><a href="${g.path}">${esc(g.name)}</a> <small>${plural(g.list.length, 'tramo', 'tramos')}</small></h2>${rmLine(g.name)}${g.regions.size ? `<ul class="basin-cards">${[...g.regions.values()].sort((a, b) => b.list.length - a.list.length || coll.compare(a.name, b.name)).map((r) => `<li><a href="${r.path}"><b>${esc(r.name)}</b><small>${plural(r.list.length, 'tramo', 'tramos')}</small></a></li>`).join('')}</ul>` : ''}`).join('\n      ')}
       ${extras.sort((a, b) => b.list.length - a.list.length).map((g) => `<h2><a href="${g.path}">${esc(g.name)}</a></h2>${rmLine(g.name)}`).join('\n      ')}
-      ${rm.size ? `<p class="note">${RM_CREDIT}</p>` : ''}${wg.size ? `<p class="note">${WW_CREDIT}</p>` : ''}
+      ${rm.size ? `<p class="note">${RM_CREDIT}</p>` : ''}
     </div>
   </main>
   ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '');
