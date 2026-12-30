@@ -183,6 +183,18 @@
    "example": "/rios/ahansal/tramo-1-zahouit-ahansal-gite-catedrale/"
   },
   {
+   "t": "libro",
+   "pages": 211,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/agadon/monsagro-puente-nuevo/"
+  },
+  {
    "t": "Rivers Publishing",
    "pages": 210,
    "langs": [
@@ -361,18 +373,6 @@
     "pl"
    ],
    "example": "/companeros/luis-mora/"
-  },
-  {
-   "t": "libro",
-   "pages": 78,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/alagon/camping-francia-cabaloria/"
   },
   {
    "t": "White Water South Alps",
