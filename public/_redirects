@@ -741,3 +741,9 @@
 /fr/rios/var/gorges-daluis-2/ /fr/rios/var/gorges-daluis/ 301
 /it/rios/var/gorges-daluis-2/ /it/rios/var/gorges-daluis/ 301
 /pl/rios/var/gorges-daluis-2/ /pl/rios/var/gorges-daluis/ 301
+# Páginas en otros idiomas cuando functions/ no contesta.
+/ca/* /:splat 200
+/en/* /:splat 200
+/fr/* /:splat 200
+/it/* /:splat 200
+/pl/* /:splat 200

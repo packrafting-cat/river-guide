@@ -508,7 +508,24 @@ async function status(db, env, request) {
 const FRESH = 6 * HOUR;
 /** Cuánto vale una lectura como «actual»: 6 h, o las que diga la fuente (`staleHours`; SYKE solo da la media diaria). */
 const freshMs = (src) => (SOURCES[src]?.staleHours ? SOURCES[src].staleHours * HOUR : FRESH);
+/**
+ * El mapa pide esto en cada visita y leer todas las estaciones gasta una fila de la D1 por cada una (el plan gratuito da
+ * 5 millones al día): la respuesta se guarda LEVELS_TTL segundos en la caché de Cloudflare, para todas las visitas.
+ * Con ?rm=… (el navegador acaba de poner al día los medidores de RiverMap) se vuelve a leer y se guarda lo nuevo.
+ */
+const LEVELS_TTL = 120, LEVELS_KEY = 'https://flow-levels.invalid/v1';
 async function levels(db, env, request) {
+  const c = typeof caches !== 'undefined' ? caches.default : null;
+  if (c && !new URL(request.url).searchParams.has('rm')) {
+    const hit = await c.match(LEVELS_KEY).catch(() => null);
+    if (hit) return json(await hit.json(), 200, 'public, max-age=30');
+  }
+  await ensureFlow(db);
+  const r = await readLevels(db, env, request);
+  if (c) await c.put(LEVELS_KEY, new Response(r.clone().body, { headers: { 'content-type': 'application/json', 'cache-control': `public, max-age=${LEVELS_TTL}` } })).catch(() => {});
+  return r;
+}
+async function readLevels(db, env, request) {
   const allowedList = await stationList(env, request);
   const ar = await env.ASSETS.fetch(new URL('/data/flow-alerts.json', request.url));
   const alerts = new Map((ar.ok ? await ar.json() : []).map((a) => [a.id, a]));
@@ -599,13 +616,13 @@ export async function onRequest({ request, env, params }) {
     if (parts[0] === 'refresh' && await redesDue(env.DB, env)) {
       try { for (let i = 0; i < 4 && await redesTick(env.DB, env); i++) await new Promise((ok) => setTimeout(ok, 2100)); return json({ skipped: 'redes' }); } catch (e) { console.error('redes:', e?.message); }
     }
+    if (parts[0] === 'levels') return await levels(env.DB, env, request);
     await ensureFlow(env.DB);
     if (parts[0] === 'sources') return json(Object.fromEntries(Object.entries(SOURCES).map(([k, s]) => [k, { name: s.name, country: s.country, license: s.license, ...(s.licenseUrl ? { licenseUrl: s.licenseUrl, changes: s.changes } : {}), credit: s.credit, home: s.home }])), 200, 'public, max-age=3600');
     if (parts[0] === 'refresh') return await refreshAll(env.DB, env, request);
     if (parts[0] === 'rivermap' && parts.length === 1) {
       return new URL(request.url).searchParams.get('fuentes') ? json(await redSources(env.DB, env, request), 200, 'public, max-age=300') : json({ ...(await refreshRed(env.DB, env, request)), ttl: RED_TTL });
     }
-    if (parts[0] === 'levels') return await levels(env.DB, env, request);
     if (parts[0] === 'day') {
       const q = new URL(request.url).searchParams, sid = q.get('t') || '';
       if (!/^[a-z0-9-]{1,140}$/.test(sid)) return json({ error: 'tramo no válido' }, 400);

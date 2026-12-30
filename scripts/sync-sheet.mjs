@@ -1721,7 +1721,10 @@ async function writeRepeatRedirects(sections) {
   }
   const file = path.join(ROOT, 'public', '_redirects');
   const head = '# Generado por scripts/sync-sheet.mjs: fichas unidas a otra (descensos repetidos del mismo tramo).\n';
-  const txt = head + lines.join('\n') + '\n';
+  // Agotado el límite diario de Cloudflare, functions/<idioma>/ no contesta y Pages busca el archivo: sin esto enseñaba el mapa
+  // en cualquier página traducida; así sale la misma página en castellano. Con functions/ en marcha estas líneas no se usan.
+  const langs = '# Páginas en otros idiomas cuando functions/ no contesta.\n' + ['ca', 'en', 'fr', 'it', 'pl'].map((l) => `/${l}/* /:splat 200\n`).join('');
+  const txt = head + lines.join('\n') + '\n' + langs;
   const prev = existsSync(file) ? await readFile(file, 'utf8') : '';
   if (prev !== txt) await writeFile(file, txt);
 }

@@ -1,4 +1,19 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+# La API y las direcciones con «?» (filtros y fichas del mapa, repetidas en cada idioma) gastan el límite diario de
+# Cloudflare y no son páginas para un buscador: cada tramo, río y país tiene la suya, en el sitemap.
+Disallow: /api/
+Disallow: /?
+Disallow: /*/?
+
+# Vistas previas de los enlaces compartidos: una dirección cada vez, también con «?».
+User-agent: facebookexternalhit
+User-agent: Twitterbot
+User-agent: LinkedInBot
+User-agent: TelegramBot
+User-agent: WhatsApp
+Allow: /
+Disallow: /admin/
+
 Sitemap: https://kayak-whitewater-river-guide.packrafting.cat/sitemap.xml
