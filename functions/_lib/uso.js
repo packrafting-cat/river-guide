@@ -35,7 +35,8 @@ async function ensure(db) {
 }
 async function save(db, request) {
   await ensure(db);
-  const now = Date.now(), red = String(request.cf?.asOrganization || '?').slice(0, 60);
+  const now = Date.now(), { asOrganization: org, asn, country } = request.cf || {};
+  const red = `${String(org || '?').slice(0, 60)} (AS${asn || '?'}, ${country || '?'})`; // con el número y el país se puede frenar en Cloudflare
   await db.prepare('INSERT INTO uso (h, ruta, quien, red, n) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(h, ruta, quien, red) DO UPDATE SET n = n + ?5')
     .bind(hourOf(now), routeOf(request.url), agentOf(request.headers.get('user-agent')), red, SAMPLE).run();
   if (Math.random() < 0.01) await db.prepare('DELETE FROM uso WHERE h < ?1').bind(hourOf(now - KEEP * DAY)).run();

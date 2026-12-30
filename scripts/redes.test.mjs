@@ -146,7 +146,7 @@ test('conectar: el permiso vale una vez, la clave se guarda cifrada y se elige p
   const st = await state(), r = await S.go('vuelta', 'POST', { code: 'c', state: st }); assert.equal(r.j.choose.length, 2); assert.equal((await S.go('vuelta', 'POST', { code: 'c', state: st })).s, 400);
   assert.equal((await S.go()).j.choose[1].instagram, 'packrafting_cat'); assert.equal((await S.go('elegir', 'POST', { page: 'Z' })).s, 400);
   assert.deepEqual((await S.go('elegir', 'POST', { page: 'B' })).j.account, { page: 'Packrafting.cat', instagram: 'packrafting_cat' });
-  const { data } = S.env.DB.sql.prepare('SELECT data FROM redes_cuenta').get(); assert.ok(!data.includes('tb')); assert.equal((await unseal(S.env, data)).token, 'tb'); assert.equal(await unseal({ META_APP_SECRET: 'otra' }, data), null);
+  const { data } = S.env.DB.sql.prepare('SELECT data FROM redes_cuenta').get(); assert.ok(!/"tb"/.test(data)); assert.equal((await unseal(S.env, data)).token, 'tb'); assert.equal(await unseal({ META_APP_SECRET: 'otra' }, data), null);
   granted = ['pages_show_list']; assert.match((await S.go('vuelta', 'POST', { code: 'c', state: await state() })).j.error, /pages_manage_posts/);
   await S.go('conexion', 'DELETE'); assert.equal((await S.go()).j.account, null);
 });
