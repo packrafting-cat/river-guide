@@ -157,3 +157,11 @@ test('limpieza: contadores, pases y apartados con plazo', async () => {
   await limpiarEscudo(db);
   for (const t of ['escudo_uso', 'apartados']) assert.equal(db.sql.prepare(`SELECT COUNT(*) AS n FROM ${t}`).get().n, 0, t);
 });
+
+test('GET /api/humano dice si las claves llegan, sin enseñar sus valores', async () => {
+  const { onRequestGet } = await import('../functions/api/humano.js');
+  const ver = async (env) => { const t = await onRequestGet({ env }).text(); assert.ok(!t.includes('0x4')); return JSON.parse(t); };
+  assert.deepEqual(await ver({ EMAIL_SECRET: 'x', DB: {} }), { activo: false, variables: [] });
+  assert.deepEqual(await ver({ TURNSTILE_SITEKEY: '0x4AAAa', 'Secret Key': '0x4AAAb' }), { activo: false, variables: ['TURNSTILE_SITEKEY', 'Secret Key'] });
+  assert.equal((await ver({ TURNSTILE_SITEKEY: '0x4AAAa', TURNSTILE_SECRET: '0x4AAAb' })).activo, true);
+});
