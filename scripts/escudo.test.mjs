@@ -176,8 +176,8 @@ test('limpieza: contadores, pases y apartados con plazo', async () => {
 test('GET /api/humano dice si las claves llegan, sin enseñar sus valores', async () => {
   const { onRequestGet } = await import('../functions/api/humano.js');
   const ver = async (env) => { const t = await (await onRequestGet({ env })).text(); assert.ok(!t.includes('0x4')); return JSON.parse(t); };
-  assert.deepEqual(await ver({ EMAIL_SECRET: 'x', DB: {} }), { claves: false, activo: false, variables: [] });
-  assert.deepEqual(await ver({ TURNSTILE_SITEKEY: '0x4AAAa', 'Secret Key': '0x4AAAb' }), { claves: false, activo: false, variables: ['TURNSTILE_SITEKEY', 'Secret Key'] });
+  assert.deepEqual(await ver({ EMAIL_SECRET: 'x', DB: {} }), { claves: false, activo: false, acaba: '', variables: [] });
+  assert.deepEqual(await ver({ TURNSTILE_SITEKEY: '0x4AAAaBBBBBB', 'Secret Key': '0x4AAAb' }), { claves: false, activo: false, acaba: 'BBBBBB', variables: ['TURNSTILE_SITEKEY', 'Secret Key'] });
   assert.equal((await ver({ TURNSTILE_SITEKEY: '0x4AAAa', TURNSTILE_SECRET: '0x4AAAb' })).claves, true);
   assert.equal((await ver({ TURNSTILE_SITE_KEY: '0x4AAAa', TURNSTILE_SECRET: '0x4AAAb' })).claves, true);
   assert.equal((await ver({ TURNSTILE_SITE_KEY: '0x4' + 'A'.repeat(32), TURNSTILE_SECRET: '0x4AAAb' })).claves, false); // cambiadas: la secreta no sale
