@@ -2186,4 +2186,12 @@ export default [
   ["Más formas de participar", "More ways to take part", "Més maneres de participar", "Autres façons de participer", "Altri modi di partecipare", "Inne sposoby udziału"],
   ["Ese día varió entre", "That day it ranged between", "Aquell dia va variar entre", "Ce jour-là, il a varié entre", "Quel giorno è variato tra", "Tego dnia wahał się między"],
   ["Ver el caudal", "See the flow", "Veure el cabal", "Voir le débit", "Vedi la portata", "Zobacz przepływ"],
+  ["Yo estuve", "I was there", "Jo hi vaig ser", "J'y étais", "Io c'ero", "Byłem tam"],
+  ["¿Faltas tú?", "Are you missing?", "Hi faltes tu?", "Il manque quelqu'un ? Vous ?", "Manchi tu?", "Brakuje ciebie?"],
+  ["¿Qué días estuviste?", "Which days were you there?", "Quins dies hi vas ser?", "Quels jours y étiez-vous ?", "In quali giorni c'eri?", "W które dni tam byłeś?"],
+  ["Ya sales", "You're already listed", "Ja hi surts", "Vous y êtes déjà", "Ci sei già", "Już tu jesteś"],
+  ["Marca al menos un día.", "Tick at least one day.", "Marca almenys un dia.", "Cochez au moins un jour.", "Seleziona almeno un giorno.", "Zaznacz co najmniej jeden dzień."],
+  ["Volver a la expedición", "Back to the expedition", "Torna a l'expedició", "Retour à l'expédition", "Torna alla spedizione", "Wróć do wyprawy"],
+  ["No se han podido enviar estos días:", "These days could not be sent:", "No s'han pogut enviar aquests dies:", "Ces jours n'ont pas pu être envoyés :", "Non è stato possibile inviare questi giorni:", "Nie udało się wysłać tych dni:"],
+  ["{n} días", "{n} days", "{n} dies", "{n} jours", "{n} giorni", "{n} dni"],
 ];

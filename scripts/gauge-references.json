@@ -118,5 +118,12 @@
       "label": "Ulla-Teo",
       "note": "Mide aguas arriba, a unos 1,4 km en línea recta del embarque."
     }
+  ],
+  "mino-t2-de-melgacao-a-arbo-frontera-con-portugal": [
+    {
+      "url": "https://saih.chminosil.es/index.php?url=/datos/ficha/estacion:N015/area:HID",
+      "label": "Miño en Salvaterra do Miño",
+      "note": "Mide aguas abajo, en Salvaterra, a unos 13 km en línea recta del desembarque: recoge también el agua que entra por el camino. El nivel puede cambiar unos 2 m en pocas horas: mira la gráfica, no solo el último dato."
+    }
   ]
 }

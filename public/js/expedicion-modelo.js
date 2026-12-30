@@ -39,3 +39,17 @@ export function nowLevel(last, day, flow, now = Date.now()) {
 }
 /** Entre qué valores se movió ese día, si cambió de verdad (más de un 15 %). */
 export const swing = (d) => (d.min != null && d.max != null && d.max - d.min > 0.15 * Math.abs(d.x.v) ? [d.min, d.max] : null);
+
+/** log: [{ d, id }] de la expedición → sus salidas del Remanso, por fecha y sin repetir. */
+export function tripPosts(posts, log) {
+  return [...new Set([...log].sort((a, b) => a.d.localeCompare(b.d)).map((x) => posts.find((o) => o.d === x.d && o.sections.some((s) => s.id === x.id))).filter(Boolean))];
+}
+/** Los demás días, uno a uno. Se para en el primer fallo de verdad; «ya sales» no lo es. → { sent, failed } */
+export async function joinRest(list, who, send, onDone = () => {}) {
+  let sent = 0;
+  for (const [i, o] of list.entries()) {
+    const r = await send(o, who);
+    if (r.ok) { sent++; onDone(o); } else if (r.code !== 'ya') return { sent, failed: list.slice(i) };
+  }
+  return { sent, failed: [] };
+}

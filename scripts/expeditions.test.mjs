@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { expeditionData } from './expeditions.mjs';
 import { expeditionPage, expeditionsPage } from './index-pages.mjs';
-import { dayLevel, nowLevel, sample, swing, viewerPhotos } from '../public/js/expedicion-modelo.js';
+import { dayLevel, joinRest, nowLevel, sample, swing, tripPosts, viewerPhotos } from '../public/js/expedicion-modelo.js';
 
 const entries = [
   { id: 'ulla', r: 'Ulla', s: 'T3', d: '2026-12-28', n: 1, kp: 7.9, p: ['ana'], f: ['https://a/u1', 'https://a/u1'] },
@@ -39,7 +39,7 @@ test('de la lista a la página y de la página a la lista, con la anterior y la 
   assert.match(html, /<link rel="canonical" href="https:\/\/x\/expediciones\/b\/"/);
 });
 test('la fecha, el tramo y su álbum van en el mismo recuadro', () => {
-  const box = expeditionPage(list[0], list, T, 'https://x').match(/<li class="exp-day">.*?<\/li>/s)[0];
+  const box = expeditionPage(list[0], list, T, 'https://x').match(/<li class="exp-day".*?<\/li>/s)[0];
   assert.match(box, /27.*diciembre.*Lor.*10 km.*https:\/\/a\/l1/s);
 });
 
@@ -47,7 +47,7 @@ test('los socios van delante, y la coorganización sale con su enlace', () => {
   const people = new Map([['ana', { id: 'ana', name: 'Ana Ruiz' }], ['zoe', { id: 'zoe', name: 'Zoe Gil', socio: true }]]);
   const e = mk('d', '2026-12-28', { log: [{ d: '2026-12-28', id: 'lor', k: 10, p: ['ana', 'zoe'] }], with: ['govin'] });
   const html = expeditionPage(e, [e], T, 'https://x', people, { partners: [{ id: 'govin', name: 'Govin Kayak', web: 'https://kayakgalicia.es/' }] });
-  const day = html.match(/<li class="exp-day">.*?<\/li>/s)[0];
+  const day = html.match(/<li class="exp-day".*?<\/li>/s)[0];
   assert.ok(day.indexOf('Zoe') < day.indexOf('Ana'));
   assert.match(html, /Organizada con.*href="https:\/\/kayakgalicia\.es\/".*Govin Kayak/s);
 });
@@ -86,4 +86,10 @@ test('caudal del día: con rango en su medidor, sin rango en uno orientativo y c
   assert.equal(nowLevel({ q: 30, tq: 1e12 }, d, flow, 1e12 + 1).l, 'good');
   assert.equal(nowLevel({ q: 30, tq: 1e12 }, d, flow, 1e12 + 13 * 36e5), null);
   assert.equal(dayLevel([], flow), null);
+});
+test('«Yo estuve»: las salidas del viaje, sin repetir, y los demás días hasta el primer fallo', async () => {
+  const posts = [{ id: 'b', d: '2026-12-28', sections: [{ id: 'ulla' }] }, { id: 'a', d: '2026-12-27', sections: [{ id: 'lor' }, { id: 'sil' }] }, { id: 'z', d: '2025-01-01', sections: [{ id: 'lor' }] }];
+  assert.deepEqual(tripPosts(posts, [{ d: '2026-12-28', id: 'ulla' }, { d: '2026-12-27', id: 'lor' }, { d: '2026-12-27', id: 'sil' }, { d: '2026-12-29', id: 'x' }]).map((o) => o.id), ['a', 'b']);
+  const r = { 1: { ok: true }, 2: { ok: false, code: 'ya' }, 3: { ok: true }, 4: { ok: false, status: 429 }, 5: { ok: true } };
+  assert.deepEqual(await joinRest([1, 2, 3, 4, 5], {}, async (o) => r[o]), { sent: 2, failed: [4, 5] });
 });

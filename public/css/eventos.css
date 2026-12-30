@@ -168,3 +168,13 @@
 .exp-fl i b{width:9px;height:9px;border-radius:2px;opacity:.22}
 .exp-fl i b.on{opacity:1;box-shadow:0 0 0 1px var(--ink)}
 .exp-flow .exp-fl-src{margin-top:6px;font-size:12px;line-height:1.4;color:var(--muted)}
+/* «Yo estuve». */
+.exp-was-p{align-items:center}
+.exp-was-f{display:grid;gap:4px}
+.exp-was-f label{display:flex;gap:10px;align-items:center;min-height:44px}
+.exp-was-f input{width:20px;height:20px;flex:none}
+.exp-was-f small{color:var(--muted)}
+.es .exp-av{width:56px;height:56px}
+/* Colores que usa la hoja del Remanso (el-rio.css no se carga aquí). */
+:root{--er-bg:#fff;--er-soft:#eef3f5}
+[data-theme=dark]{--er-bg:#172a35;--er-soft:#20394a}

@@ -1,6 +1,6 @@
 // Página de una expedición: el álbum de cada día como galería y, para el equipo, escoger las fotos de la ficha.
 import { openGallery } from './gallery.js?v=2';
-import { dayLevel, nowLevel, sample, size, swing, viewerPhotos } from './expedicion-modelo.js?v=2';
+import { dayLevel, nowLevel, sample, size, swing, viewerPhotos } from './expedicion-modelo.js?v=3';
 import { gauge } from './el-rio-caudal.js';
 import { LOCALE } from './idioma.js';
 import { isTeam } from './equipo.js?v=1';
@@ -134,3 +134,19 @@ if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); water(e.target.querySelector('.exp-flow')); } }), { rootMargin: '400px' });
   flows.forEach((el) => io.observe(el.parentElement));
 } else flows.forEach(water);
+
+// ---------------------------------------------------------------- «Yo estuve»: todo el viaje o un día
+const log = [...document.querySelectorAll('.exp-day[data-d]')].map((el) => ({ d: el.dataset.d, id: el.dataset.id }));
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-was]');
+  if (!b) return;
+  const li = b.closest('.exp-day[data-d]'), one = li ? { d: li.dataset.d, id: li.dataset.id } : null;
+  b.disabled = true;
+  try {
+    const m = await import('./expedicion-estuve.js?v=1');
+    const ok = await m.start({ log, name: card.dataset.name, one, onJoin: () => { b.querySelector('span').textContent = '✓ Enviado'; } });
+    // Un día sin fotos no está en el Remanso: se aporta con el formulario de siempre.
+    if (!ok) location.href = `/proponer/?descenso=${encodeURIComponent((one || log[0]).id)}&dia=${(one || log[0]).d}`;
+  } catch { alert('No se ha podido abrir. Prueba otra vez.'); }
+  b.disabled = false;
+});

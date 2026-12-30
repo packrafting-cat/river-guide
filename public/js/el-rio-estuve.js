@@ -156,7 +156,7 @@ export async function openJoin(x) {
     leave = () => { flush(true); };
     async function next() { i++; if (i < qs.length) { step(); return; }
       const el = show(d, '<h2>Enviando…</h2>'), r = await flush(); if (!d.open) return;
-      if (r === true) { leave = null; show(d, `<h2>${name ? T('¡Buenísimo, {a}!', { a: first() }) : '¡Buenísimo!'}</h2><p class="es-sub">${sent ? 'Lo revisamos y lo añadimos al descenso. A quien baje después le vendrá muy bien.' : 'Otra vez será. ¡Nos vemos en el río!'}</p><div class="es-acts"><button type="button" class="btn primary" data-x>Volver al Remanso</button></div>`); return; }
+      if (r === true) { leave = null; show(d, `<h2>${name ? T('¡Buenísimo, {a}!', { a: first() }) : '¡Buenísimo!'}</h2><p class="es-sub">${sent ? 'Lo revisamos y lo añadimos al descenso. A quien baje después le vendrá muy bien.' : 'Otra vez será. ¡Nos vemos en el río!'}</p><div class="es-acts"><button type="button" class="btn primary" data-x>${x.volver || 'Volver al Remanso'}</button></div>`); return; }
       show(d, `<h2>No se ha podido enviar</h2><p class="es-sub">${esc(r)}</p><div class="es-acts"><button type="button" class="btn primary" data-again>Reintentar</button></div>`).querySelector('[data-again]').onclick = () => { i = qs.length - 1; next(); }; el.blur?.(); }
     function step() {
       const s = qs[i], old = got[s.id] || {}, stars = { ...(s.stars ? { stars: mine[sid()]?.stars || 0 } : {}), ...old.stars };
