@@ -84,3 +84,9 @@
 [data-vista=descensos] #descents-panel,[data-vista=calendario] #events-month-view{display:block!important}
 /* Los desplegables se rellenan al llegar los datos: con su ancho reservado, los filtros no cambian de línea */
 #ev-country{min-width:10.5em}#ev-type{min-width:11em}#ev-year{min-width:5em}
+/* Álbumes de cada tramo de una expedición, debajo de su tarjeta. */
+.exp-body .exp-alb{display:flex;flex-wrap:wrap;gap:0 14px;margin:0;padding:0 2px 2px}
+.sections li .exp-alb a{display:inline-flex;gap:5px;align-items:center;min-height:36px;padding:0;background:none;box-shadow:none;font-size:13.5px;font-weight:600;color:var(--accent-ink)}
+.sections li .exp-alb a>span:not(.bm):not(.th){flex:none}
+.sections li .exp-alb a:hover{box-shadow:none;text-decoration:underline}
+.sections li .exp-alb small{display:inline;font-weight:400}

@@ -273,7 +273,7 @@ function statsPage(t, site) {
 }
 
 function calendarPage(t, site) {
-  return meta(t.head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=7">\n</head>'), {
+  return meta(t.head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=8">\n</head>'), {
     title: 'Calendario y eventos · The River Guide by Packrafting.cat',
     desc: 'Encuentros, festivales, cursos y expediciones de packraft y kayak. Consulta los próximos eventos y nuestros descensos realizados.',
     url: `${site}/calendario/`,
@@ -438,12 +438,12 @@ function expeditionsPage(list, t, site, people = new Map()) {
         ${crew(e)}
         ${e.rivers.length && !e.sections.length ? `<p class="exp-rivers">${esc(e.rivers.join(', '))}</p>` : ''}
         <p class="exp-links">${e.blog ? `<a class="btn primary" href="${esc(e.blog)}" target="_blank" rel="noopener">${e.status === 'futura' ? 'Información e inscripción' : 'Crónica en el blog'}</a>` : ''}${e.sections.length ? `<a class="btn" href="/?exp=${encodeURIComponent(e.id)}">Ver en el mapa</a>` : ''}</p>
-        ${e.sections.length ? `<details class="exp-secs"><summary>Tramos (${e.sections.length})</summary><ol class="sections">${e.sections.map((x) => `<li><a class="card" href="${esc(x.page || `/?t=${encodeURIComponent(x.id)}`)}">${x.im ? `<img class="th" src="${esc(thumbUrl(x.im))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${LOGO}=w160-h160-c';this.classList.add('th-logo')">` : `<img class="th th-logo" src="${LOGO}=w160-h160-c" alt="" loading="lazy">`}<span class="cb"><span class="nm"><b>${esc(x.r)}</b> · ${esc(x.s)}</span><small>${esc([x.g, x.k && `${fmtKm(x.k)} km`].filter(Boolean).join(' · '))}${x.b === 1 ? ' · 📝 artículo' : x.b === 2 ? ' · 🛠️ en construcción' : ''}</small></span></a></li>`).join('')}</ol></details>` : ''}
+        ${e.sections.length ? `<details class="exp-secs"${e.status === 'hecha' && e.sections.length <= 6 ? ' open' : ''}><summary>Tramos (${e.sections.length})</summary><ol class="sections">${e.sections.map((x) => `<li><a class="card" href="${esc(x.page || `/?t=${encodeURIComponent(x.id)}`)}">${x.im ? `<img class="th" src="${esc(thumbUrl(x.im))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${LOGO}=w160-h160-c';this.classList.add('th-logo')">` : `<img class="th th-logo" src="${LOGO}=w160-h160-c" alt="" loading="lazy">`}<span class="cb"><span class="nm"><b>${esc(x.r)}</b> · ${esc(x.s)}</span><small>${esc([x.g, x.k && `${fmtKm(x.k)} km`].filter(Boolean).join(' · '))}${x.b === 1 ? ' · 📝 artículo' : x.b === 2 ? ' · 🛠️ en construcción' : ''}</small></span></a>${x.f?.length ? `<p class="exp-alb">${x.f.map((a) => `<a href="${esc(a.u)}" target="_blank" rel="noopener">📷 <span>Álbum de fotos</span> <small>${esc(a.d.split('-').reverse().join('/'))}</small></a>`).join('')}</p>` : ''}</li>`).join('')}</ol></details>` : ''}
       </div>
     </article>`;
   const years = [...new Set(done.map((e) => (e.start || '').slice(0, 4)).filter(Boolean))].sort().reverse();
   const section = (id, title, items, lead = '') => items.length ? `<section class="sect exp-group" id="${id}"><h2>${title} <small>${items.length}</small></h2>${lead ? `<p class="muted">${lead}</p>` : ''}<div class="exp-grid">${items.map(card).join('')}</div></section>` : '';
-  return meta(t.head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=7">\n</head>'), {
+  return meta(t.head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=8">\n</head>'), {
     title: 'Expediciones · The River Guide by Packrafting.cat',
     desc: `Las expediciones y viajes de packraft de Packrafting.cat: ${done.length} realizadas por ${countries.size} países, las próximas y nuestra lista de deseos.`,
     url: `${site}/expediciones/`,

@@ -27,6 +27,7 @@
 import { grade, gradesOf } from './grades.mjs';
 import { buildDashboardQuality, buildImportedDashboardQuality } from './dashboard-quality.mjs';
 import { mergeCommunity } from './community-descents.mjs';
+import { expeditionData } from './expeditions.mjs';
 import { createSign, createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
@@ -825,9 +826,7 @@ async function writeExpeditions(sections) {
     if (!name || g('p').toLowerCase() === 'n') continue;
     const id = slugify(g('id') || name);
     const start = isoDate(g('a')), end = isoDate(g('b'));
-    const ids = g('ids').split(/[,\s]+/).filter((x) => byId.has(x));
-    const set = new Set(ids);
-    const desc = calendar.entries.filter((e) => e.id && !e.v && !e.cm && set.has(e.id) && (!start || e.d >= start) && (!end || e.d <= end));
+    const { ids, descents: desc, albums } = expeditionData({ ids: g('ids').split(/[,\s]+/).filter(Boolean), entries: calendar.entries, start, end, has: (x) => byId.has(x), fix: repeatOf, owner: sheetOwner()?.id });
     const days = new Set(desc.map((e) => e.d)).size;
     const km = Math.round(desc.reduce((t, e) => t + (e.kp || 0), 0));
     const secs = ids.map((x) => byId.get(x)).filter((s) => s.verified);
@@ -837,7 +836,7 @@ async function writeExpeditions(sections) {
       id, name, status: (g('st') || 'hecha').toLowerCase(), start, end,
       countries: g('c').split(/,\s*/).filter(Boolean), regions: g('rg'), rivers: g('r').split(/,\s*/).filter(Boolean),
       days, descents: desc.length, km, companions: [...new Set(desc.flatMap((e) => e.p || []))], blog: url(g('u')), description: g('d'), image: img, posts: blogs,
-      sections: secs.map((s) => ({ id: s.id, r: s.river, s: s.section, page: s.page, g: s.grade, k: s.km, im: s.image && !isPlaceholderImg(s.image) ? s.image : null, b: s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0 })),
+      sections: secs.map((s) => ({ id: s.id, r: s.river, s: s.section, page: s.page, g: s.grade, k: s.km, im: s.image && !isPlaceholderImg(s.image) ? s.image : null, b: s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0, ...(albums.has(s.id) ? { f: albums.get(s.id) } : {}) })),
     });
   }
   const order = { futura: 0, hecha: 1, explorada: 2, deseo: 3 };
@@ -1551,6 +1550,7 @@ function sectionsFromRows(rows) {
 // conserva el id más limpio del grupo. Fechas y compañeros de todas las filas cuentan en ella.
 /** Alias de id: id antiguo (fila repetida) → id de la ficha que queda. Para las redirecciones. */
 const REPEATS = new Map();
+const repeatOf = (id) => { for (let i = 0; i < 6 && REPEATS.has(id) && REPEATS.get(id).to !== id; i++) id = REPEATS.get(id).to; return id; };
 const repeatKey = (txt) => { const [r, ...t] = String(txt).split('|'); return descentKey(r, t.join('|')); };
 function loadRepeatAliases() {
   try {
@@ -1826,7 +1826,7 @@ async function loadCommunity() {
   }
 }
 async function addCommunity(sections) {
-  const fix = (id) => { for (let i = 0; i < 6 && REPEATS.has(id) && REPEATS.get(id).to !== id; i++) id = REPEATS.get(id).to; return id; };
+  const fix = repeatOf;
   CMSUM = mergeCommunity(calendar.entries, COMMUNITY, { sections, fix, owner: sheetOwner()?.id, albums: JSON.parse(await readFile(path.join(ROOT, 'scripts', 'albumes-comunidad.json'), 'utf8')), people: JSON.parse(await readFile(path.join(ROOT, 'scripts', 'companeros-comunidad.json'), 'utf8')) });
   await writeIfChanged(path.join(OUT, 'descensos-aprox.json'), CMSUM.approx);
   console.log(`Descensos de la comunidad: ${CMSUM.added} añadidos (${CMSUM.approx.length} sin día exacto), ${CMSUM.joined} unidos a uno que ya constaba, ${CMSUM.skipped} sin ficha.`);
