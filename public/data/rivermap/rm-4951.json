@@ -3,7 +3,7 @@
   "river": "Dee",
   "section": "Grampian Drumoak",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -115,5 +115,10 @@
     "max": 4,
     "text": "2,5–4 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Escocia",
+    "Aberdeenshire",
+    "Aberdeen"
+  ]
 }

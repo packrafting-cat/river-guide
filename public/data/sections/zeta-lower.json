@@ -3,7 +3,7 @@
   "river": "Zeta",
   "section": "Lower",
   "country": "Montenegro",
-  "region": null,
+  "region": "Danilovgrad",
   "area": null,
   "basin": "Bojana (Drin-Buna)",
   "basinChain": "Bojana › Lago Skadar › Morača › Zeta",
@@ -71,5 +71,9 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Danilovgrad",
+    "Podgorica"
+  ]
 }

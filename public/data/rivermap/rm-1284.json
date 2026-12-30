@@ -3,7 +3,7 @@
   "river": "Inn",
   "section": "Scuol - Martina",
   "country": "Suiza",
-  "region": null,
+  "region": "Grisones",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -116,5 +116,9 @@
     "max": 4,
     "text": "2,5–4 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Grisones",
+    "Alpes"
+  ]
 }

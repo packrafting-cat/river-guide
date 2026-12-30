@@ -3,7 +3,7 @@
   "river": "Aoos",
   "section": "Upper Aoos. De Vovousa a Palioseli",
   "country": "Grecia",
-  "region": "Epirus",
+  "region": "Epiro",
   "area": "Vovousa",
   "basin": "Vjosa (Aoos)",
   "basinChain": null,
@@ -190,5 +190,9 @@
     "max": 8.5,
     "text": "6–8,5 h",
     "basis": "pendiente media de 12,6 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Epiro",
+    "Macedonia Occidental"
+  ]
 }

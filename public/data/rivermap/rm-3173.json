@@ -3,7 +3,7 @@
   "river": "Noce Lucano",
   "section": "Ponte Rivello - Centrale",
   "country": "Italia",
-  "region": null,
+  "region": "Basilicata",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,12 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Basilicata",
+    "Potenza",
+    "Apeninos",
+    "Calabria",
+    "Cosenza"
+  ]
 }

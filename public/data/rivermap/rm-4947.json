@@ -3,7 +3,7 @@
   "river": "Kirk Burn",
   "section": "Tramo sin nombre",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -111,5 +111,9 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Escocia",
+    "East Dunbartonshire"
+  ]
 }

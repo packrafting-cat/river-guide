@@ -93,5 +93,12 @@
     "max": 9.5,
     "text": "7–9,5 h (varias jornadas)",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Bosnia Oriental",
+    "República Srpska",
+    "Foča",
+    "Federación de Bosnia y Herzegovina",
+    "Podrinje bosnio"
+  ]
 }

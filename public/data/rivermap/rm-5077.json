@@ -3,7 +3,7 @@
   "river": "Bystrica",
   "section": "Nová Bystrica - Krásno nad Kysucou",
   "country": "Eslovaquia",
-  "region": null,
+  "region": "Žilina",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,8 @@
     "max": 4.5,
     "text": "3–4,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Žilina"
+  ]
 }

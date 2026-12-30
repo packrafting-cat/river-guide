@@ -3,7 +3,7 @@
   "river": "Necker",
   "section": "Mittlerer (St. Peterzell - Anzenwil)",
   "country": "Suiza",
-  "region": null,
+  "region": "San Galo",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,8 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "San Galo"
+  ]
 }

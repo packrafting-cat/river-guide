@@ -3,7 +3,7 @@
   "river": "Orchy",
   "section": "Middle",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -123,5 +123,10 @@
     "max": 4.5,
     "text": "3–4,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Escocia",
+    "Argyll y Bute",
+    "Highlands"
+  ]
 }

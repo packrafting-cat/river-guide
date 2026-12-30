@@ -3,7 +3,7 @@
   "river": "Ayr",
   "section": "Tramo sin nombre",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -111,5 +111,10 @@
     "max": 5.5,
     "text": "3,5–5,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Escocia",
+    "East Ayrshire",
+    "South Ayrshire"
+  ]
 }

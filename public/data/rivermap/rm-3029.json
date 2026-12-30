@@ -3,7 +3,7 @@
   "river": "Taro",
   "section": "Classico (Ostia Parmense - Ghiare)",
   "country": "Italia",
-  "region": null,
+  "region": "Emilia-Romaña",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,10 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Emilia-Romaña",
+    "Parma",
+    "Apeninos"
+  ]
 }

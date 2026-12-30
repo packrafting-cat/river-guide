@@ -61,5 +61,8 @@
   "slalom": true,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Viana do Castelo"
+  ]
 }

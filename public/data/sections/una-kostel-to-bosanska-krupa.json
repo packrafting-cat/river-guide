@@ -3,7 +3,7 @@
   "river": "Una",
   "section": "Kostel to Bosanska Krupa",
   "country": "Bosnia y Herzegovina",
-  "region": "Bihac",
+  "region": "Una-Sana",
   "area": null,
   "basin": "Danubio",
   "basinChain": "Danubio › Sava › Una",
@@ -298,5 +298,9 @@
     "max": 5.5,
     "text": "4–5,5 h",
     "basis": "pendiente media de 2,2 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Federación de Bosnia y Herzegovina",
+    "Una-Sana"
+  ]
 }

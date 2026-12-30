@@ -3,7 +3,7 @@
   "river": "Kitkajoki",
   "section": "T4 Kaïla - Harjakoski rapids to Base camp Oulanka Beach",
   "country": "Finlandia",
-  "region": "Oulanka NP",
+  "region": "Oulanka",
   "area": "Oulankajoki",
   "basin": "Koutajoki (Kovda)",
   "basinChain": "Koutajoki › Kitkajoki",
@@ -166,5 +166,9 @@
     "max": 4.5,
     "text": "3–4,5 h",
     "basis": "pendiente media de 1,1 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Oulanka",
+    "Ostrobotnia del Norte"
+  ]
 }

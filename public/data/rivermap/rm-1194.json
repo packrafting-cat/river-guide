@@ -3,7 +3,7 @@
   "river": "Sarca",
   "section": "Alto (Strembo - Tione)",
   "country": "Italia",
-  "region": null,
+  "region": "Trentino-Alto Adigio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,10 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Trentino-Alto Adigio",
+    "Trento",
+    "Alpes"
+  ]
 }

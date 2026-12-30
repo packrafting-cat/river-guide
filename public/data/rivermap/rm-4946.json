@@ -3,7 +3,7 @@
   "river": "Don",
   "section": "Middle",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -123,5 +123,10 @@
     "max": 12.5,
     "text": "9–12,5 h (varias jornadas)",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Escocia",
+    "Aberdeenshire",
+    "Highlands"
+  ]
 }

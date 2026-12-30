@@ -3,7 +3,7 @@
   "river": "Engelberger Aa",
   "section": "Stausee Obermatt - Strassenbrücke Mettlen",
   "country": "Suiza",
-  "region": null,
+  "region": "Obwalden",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,10 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Obwalden",
+    "Nidwalden",
+    "Alpes"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Prägbach",
   "section": "Wasserfall - Rest. Sonnenhof, Präg",
   "country": "Alemania",
-  "region": null,
+  "region": "Baden-Wurtemberg",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -309,5 +309,8 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Baden-Wurtemberg"
+  ]
 }

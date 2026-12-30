@@ -3,7 +3,7 @@
   "river": "Lima",
   "section": "T4 Media (Ponte Nero - Ponte militare di Cevoli)",
   "country": "Italia",
-  "region": "Apenins Toscano-Emilians",
+  "region": "Apeninos",
   "area": "Casoli",
   "basin": "Serchio",
   "basinChain": "Serchio › Lima",
@@ -247,5 +247,10 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "pendiente media de 14,6 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Apeninos",
+    "Toscana",
+    "Lucca"
+  ]
 }

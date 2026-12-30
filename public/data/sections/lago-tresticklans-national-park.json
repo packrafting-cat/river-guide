@@ -3,7 +3,7 @@
   "river": "Lago",
   "section": "Tresticklans National Park",
   "country": "Suecia",
-  "region": "Tresticklans National Park",
+  "region": "Tresticklan",
   "area": "Ravmarken",
   "basin": "Lago",
   "basinChain": null,
@@ -112,5 +112,9 @@
     "max": 5,
     "text": "3,5–5 h",
     "basis": "aguas sin corriente"
-  }
+  },
+  "zones": [
+    "Tresticklan",
+    "Västra Götaland"
+  ]
 }

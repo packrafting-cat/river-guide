@@ -3,7 +3,7 @@
   "river": "Dolo",
   "section": "Gole (Case Rossi - Ponte Dolo)",
   "country": "Italia",
-  "region": null,
+  "region": "Emilia-Romaña",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -92,5 +92,11 @@
     "max": 4,
     "text": "3–4 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Emilia-Romaña",
+    "Reggio Emilia",
+    "Módena",
+    "Apeninos"
+  ]
 }

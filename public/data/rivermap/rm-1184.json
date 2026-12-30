@@ -3,7 +3,7 @@
   "river": "Vanoi",
   "section": "Basso (Canal San Bovo - Moline)",
   "country": "Italia",
-  "region": null,
+  "region": "Trentino-Alto Adigio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -309,5 +309,13 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Trentino-Alto Adigio",
+    "Trento",
+    "Alpes",
+    "Dolomitas",
+    "Véneto",
+    "Belluno"
+  ]
 }

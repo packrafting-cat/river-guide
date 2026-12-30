@@ -3,7 +3,7 @@
   "river": "Colorado",
   "section": "T7 de Clear Creek Camp a Boucher Camp. Phantom Ranch",
   "country": "Estados Unidos",
-  "region": "Coconino County, Arizona",
+  "region": "Arizona",
   "area": "Grand Canyon",
   "basin": "Colorado",
   "basinChain": null,
@@ -785,5 +785,9 @@
     "max": 8,
     "text": "6–8 h",
     "basis": "pendiente media de 1,9 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Arizona",
+    "Gran Cañón"
+  ]
 }

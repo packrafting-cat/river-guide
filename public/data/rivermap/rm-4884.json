@@ -3,7 +3,7 @@
   "river": "Water of Minnoch",
   "section": "Middle",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -123,5 +123,10 @@
     "max": 7,
     "text": "5–7 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Escocia",
+    "Dumfries y Galloway",
+    "South Ayrshire"
+  ]
 }

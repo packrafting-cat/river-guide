@@ -3,7 +3,7 @@
   "river": "Basento",
   "section": "Campomaggiore - Tricarico",
   "country": "Italia",
-  "region": null,
+  "region": "Basilicata",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -92,5 +92,10 @@
     "max": 5,
     "text": "3,5–5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Basilicata",
+    "Potenza",
+    "Matera"
+  ]
 }

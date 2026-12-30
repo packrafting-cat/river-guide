@@ -3,7 +3,7 @@
   "river": "Anza",
   "section": "Ceppo Morelli - Calasca",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -92,5 +92,10 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Piamonte",
+    "Verbano-Cusio-Ossola",
+    "Alpes"
+  ]
 }

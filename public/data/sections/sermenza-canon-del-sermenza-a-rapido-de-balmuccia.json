@@ -3,7 +3,7 @@
   "river": "Sermenza",
   "section": "Cañón del Sermenza a rápido de Balmuccia.",
   "country": "Italia",
-  "region": "Alpes Italianos",
+  "region": "Alpes",
   "area": "Valsesia",
   "basin": "Po",
   "basinChain": "Po › Sesia › Sermenza",
@@ -253,5 +253,10 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "pendiente media de 17,7 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Alpes",
+    "Piamonte",
+    "Vercelli"
+  ]
 }

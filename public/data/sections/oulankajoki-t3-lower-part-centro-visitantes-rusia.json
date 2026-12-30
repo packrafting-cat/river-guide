@@ -3,7 +3,7 @@
   "river": "Oulankajoki",
   "section": "T3 Lower Part- Centro visitantes - Rusia",
   "country": "Finlandia",
-  "region": "Oulanka NP",
+  "region": "Oulanka",
   "area": "Oulankajoki",
   "basin": "Koutajoki (Kovda)",
   "basinChain": "Koutajoki › Oulankajoki",
@@ -364,5 +364,9 @@
     "max": 9.5,
     "text": "7–9,5 h (varias jornadas)",
     "basis": "pendiente media de 0,8 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Oulanka",
+    "Ostrobotnia del Norte"
+  ]
 }

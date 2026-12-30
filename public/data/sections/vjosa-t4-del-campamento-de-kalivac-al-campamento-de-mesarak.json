@@ -3,7 +3,7 @@
   "river": "Vjosa",
   "section": "T4 Del campamento de Kalivac al campamento de Mesarak",
   "country": "Albania",
-  "region": "Sud de Albania",
+  "region": "Vjosa",
   "area": "Segundo cañón del Vjosa",
   "basin": "Vjosa (Aoos)",
   "basinChain": null,
@@ -189,5 +189,11 @@
     "max": 9.5,
     "text": "6,5–9,5 h (varias jornadas)",
     "basis": "pendiente media de 1,4 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Vjosa",
+    "Gjirokastër",
+    "Vlorë",
+    "Fier"
+  ]
 }

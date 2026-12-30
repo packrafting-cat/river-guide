@@ -3,7 +3,7 @@
   "river": "Ayasse",
   "section": "Trambesere - La Chataigne",
   "country": "Italia",
-  "region": "Alpes Italianos",
+  "region": "Alpes",
   "area": "Valsesia",
   "basin": "Po",
   "basinChain": "Po › Dora Baltea › Ayasse",
@@ -172,5 +172,9 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Alpes",
+    "Valle de Aosta"
+  ]
 }

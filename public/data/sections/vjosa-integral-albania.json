@@ -3,7 +3,7 @@
   "river": "Vjosa",
   "section": "Integral Albania",
   "country": "Albania",
-  "region": "Sud de Albania",
+  "region": "Vjosa",
   "area": "Vjosa",
   "basin": "Vjosa",
   "basinChain": null,
@@ -125,5 +125,9 @@
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Vjosa",
+    "Gjirokastër"
+  ]
 }

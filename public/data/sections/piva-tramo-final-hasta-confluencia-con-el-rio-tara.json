@@ -3,7 +3,7 @@
   "river": "Piva",
   "section": "Tramo final hasta confluencia con el río Tara",
   "country": "Montenegro",
-  "region": "Parque Nacional Durmitor",
+  "region": "Durmitor",
   "area": "Scepan Polje",
   "basin": "Danubio",
   "basinChain": "Danubio › Sava › Drina › Piva",
@@ -212,5 +212,9 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "pendiente media de 9,4 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Durmitor",
+    "Plužine"
+  ]
 }

@@ -236,5 +236,9 @@
     "top": 3.9,
     "src": "gpx"
   },
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Manawatū-Whanganui",
+    "Isla Norte"
+  ]
 }

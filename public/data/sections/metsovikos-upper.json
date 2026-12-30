@@ -3,7 +3,7 @@
   "river": "Metsovikos",
   "section": "Upper",
   "country": "Grecia",
-  "region": "Epirus",
+  "region": "Epiro",
   "area": "Metsovo",
   "basin": "Arachthos",
   "basinChain": "Arachthos › Metsovitikos",
@@ -101,5 +101,8 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Epiro"
+  ]
 }

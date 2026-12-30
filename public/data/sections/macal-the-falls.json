@@ -3,7 +3,7 @@
   "river": "Macal",
   "section": "The Falls",
   "country": "Belice",
-  "region": null,
+  "region": "Cayo",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -60,5 +60,8 @@
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Cayo"
+  ]
 }

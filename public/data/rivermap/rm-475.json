@@ -3,7 +3,7 @@
   "river": "Frutz",
   "section": "Innerlaternser Schlucht (Innerlaterns - Bonacker)",
   "country": "Austria",
-  "region": null,
+  "region": "Vorarlberg",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -120,5 +120,9 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Vorarlberg",
+    "Alpes"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Arno",
   "section": "Alto Casentino (Ponte a Poppi - Rassina)",
   "country": "Italia",
-  "region": null,
+  "region": "Toscana",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,10 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Toscana",
+    "Arezzo",
+    "Apeninos"
+  ]
 }

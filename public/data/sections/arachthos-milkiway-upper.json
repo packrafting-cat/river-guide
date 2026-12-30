@@ -3,7 +3,7 @@
   "river": "Arachthos",
   "section": "Milkiway ( Upper )",
   "country": "Grecia",
-  "region": "Epirus",
+  "region": "Epiro",
   "area": "Tzourmerka",
   "basin": "Arachthos",
   "basinChain": null,
@@ -151,5 +151,8 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Epiro"
+  ]
 }

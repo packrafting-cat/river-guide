@@ -3,7 +3,7 @@
   "river": "North Esk",
   "section": "Lothian",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -123,5 +123,10 @@
     "max": 5.5,
     "text": "4–5,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Escocia",
+    "Midlothian",
+    "East Lothian"
+  ]
 }

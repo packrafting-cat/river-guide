@@ -3,7 +3,7 @@
   "river": "Egua",
   "section": "Ferrate a salto del Cilindro",
   "country": "Italia",
-  "region": "Alpes Italianos",
+  "region": "Alpes",
   "area": "Valsesia",
   "basin": "Po",
   "basinChain": "Po › Sesia › Sermenza › Egua",
@@ -476,5 +476,10 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "pendiente media de 66,3 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Alpes",
+    "Piamonte",
+    "Vercelli"
+  ]
 }

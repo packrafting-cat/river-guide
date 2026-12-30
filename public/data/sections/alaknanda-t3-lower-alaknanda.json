@@ -427,5 +427,9 @@
     "top": 17.7,
     "src": "gpx"
   },
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Uttarakhand",
+    "Himalaya"
+  ]
 }

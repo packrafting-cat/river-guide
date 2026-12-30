@@ -3,7 +3,7 @@
   "river": "Colorado",
   "section": "T6 Grand Canyon Tanner a Clear Creek Camp",
   "country": "Estados Unidos",
-  "region": "Coconino County, Arizona",
+  "region": "Arizona",
   "area": "Grand Canyon",
   "basin": "Colorado",
   "basinChain": null,
@@ -624,5 +624,9 @@
     "max": 10,
     "text": "7–10 h (varias jornadas)",
     "basis": "pendiente media de 2,7 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Arizona",
+    "Gran Cañón"
+  ]
 }

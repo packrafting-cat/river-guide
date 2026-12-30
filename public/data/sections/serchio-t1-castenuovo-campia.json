@@ -3,7 +3,7 @@
   "river": "Serchio",
   "section": "T1 Castenuovo -Campia",
   "country": "Italia",
-  "region": "Apenins Toscano-Emilians",
+  "region": "Apeninos",
   "area": "Castenuovo",
   "basin": "Serchio",
   "basinChain": null,
@@ -146,5 +146,10 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Apeninos",
+    "Toscana",
+    "Lucca"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Krka",
   "section": "Šmihel - Žužemberk",
   "country": "Eslovenia",
-  "region": null,
+  "region": "Eslovenia Sudoriental",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -159,5 +159,8 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Eslovenia Sudoriental"
+  ]
 }

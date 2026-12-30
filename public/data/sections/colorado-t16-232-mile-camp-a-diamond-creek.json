@@ -3,7 +3,7 @@
   "river": "Colorado",
   "section": "T16 232 Mile Camp a Diamond Creek",
   "country": "Estados Unidos",
-  "region": "Yavapai County",
+  "region": "Arizona",
   "area": "Lower Granite Gorge",
   "basin": "Colorado",
   "basinChain": null,
@@ -214,5 +214,9 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "pendiente media de 1,4 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Arizona",
+    "Gran Cañón"
+  ]
 }

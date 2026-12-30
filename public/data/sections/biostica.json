@@ -3,7 +3,7 @@
   "river": "Bioštica",
   "section": "Žunovi – Olovo",
   "country": "Bosnia y Herzegovina",
-  "region": null,
+  "region": "República Srpska",
   "area": null,
   "basin": "Bosna",
   "basinChain": "Danubio › Sava › Bosna › Krivaja › Bioštica",
@@ -119,5 +119,11 @@
     "max": 4.5,
     "text": "3–4,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "República Srpska",
+    "Sarajevo-Romanija",
+    "Federación de Bosnia y Herzegovina",
+    "Zenica-Doboj"
+  ]
 }

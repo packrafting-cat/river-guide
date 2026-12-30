@@ -3,7 +3,7 @@
   "river": "Fiora",
   "section": "Vulci - Montalto di Castro",
   "country": "Italia",
-  "region": null,
+  "region": "Lacio",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,9 @@
     "max": 6,
     "text": "4–6 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Lacio",
+    "Viterbo"
+  ]
 }

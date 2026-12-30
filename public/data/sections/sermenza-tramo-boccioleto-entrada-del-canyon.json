@@ -3,7 +3,7 @@
   "river": "Sermenza",
   "section": "Tramo Boccioleto - Entrada del Canyon",
   "country": "Italia",
-  "region": "Alpes Italianos",
+  "region": "Alpes",
   "area": "Valsesia",
   "basin": "Po",
   "basinChain": "Po › Sesia › Sermenza",
@@ -259,5 +259,10 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "pendiente media de 17,6 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Alpes",
+    "Piamonte",
+    "Vercelli"
+  ]
 }

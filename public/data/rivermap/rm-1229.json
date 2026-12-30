@@ -3,7 +3,7 @@
   "river": "Cordevole",
   "section": "Ponte Mas - Bribano",
   "country": "Italia",
-  "region": null,
+  "region": "Véneto",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,11 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Véneto",
+    "Belluno",
+    "Alpes",
+    "Dolomitas"
+  ]
 }

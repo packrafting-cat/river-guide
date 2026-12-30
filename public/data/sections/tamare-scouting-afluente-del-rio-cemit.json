@@ -3,7 +3,7 @@
   "river": "Tamare",
   "section": "Scouting. Afluente del río Cemit",
   "country": "Albania",
-  "region": "Valle del Cem i Selcës",
+  "region": "Shkodër",
   "area": "Tamare",
   "basin": "Bojana (Drin-Buna)",
   "basinChain": "Bojana › Lago Skadar › Cijevna/Cem",
@@ -215,5 +215,8 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "pendiente media de 37,5 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Shkodër"
+  ]
 }

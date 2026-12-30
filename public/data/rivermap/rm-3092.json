@@ -3,7 +3,7 @@
   "river": "Pavone",
   "section": "Montecastelli - Berignone",
   "country": "Italia",
-  "region": null,
+  "region": "Toscana",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,9 @@
     "max": 5,
     "text": "3,5–5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Toscana",
+    "Pisa"
+  ]
 }

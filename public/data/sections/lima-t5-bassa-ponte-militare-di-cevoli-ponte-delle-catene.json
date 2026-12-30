@@ -3,7 +3,7 @@
   "river": "Lima",
   "section": "T5 Bassa (Ponte militare di Cevoli - Ponte delle Catene)",
   "country": "Italia",
-  "region": "Apenins Toscano-Emilians",
+  "region": "Apeninos",
   "area": "Cevoli",
   "basin": "Serchio",
   "basinChain": "Serchio › Lima",
@@ -450,5 +450,10 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "pendiente media de 9,5 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Apeninos",
+    "Toscana",
+    "Lucca"
+  ]
 }

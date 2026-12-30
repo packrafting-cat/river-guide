@@ -3,7 +3,7 @@
   "river": "Tara",
   "section": "Embarque rafting y compra de tiquets Durmitor NP a Radovan Luka (Hotel Porto Tara)",
   "country": "Montenegro",
-  "region": "Parque Nacional Durmitor",
+  "region": "Durmitor",
   "area": "Tara Canyon",
   "basin": "Danubio",
   "basinChain": "Danubio › Sava › Drina › Tara",
@@ -265,5 +265,10 @@
     "max": 6.5,
     "text": "4,5–6,5 h",
     "basis": "pendiente media de 3,3 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Durmitor",
+    "Pljevlja",
+    "Žabljak"
+  ]
 }

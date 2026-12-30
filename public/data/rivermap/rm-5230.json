@@ -3,7 +3,7 @@
   "river": "Vrbas",
   "section": "Kanjon",
   "country": "Bosnia y Herzegovina",
-  "region": null,
+  "region": "República Srpska",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -92,5 +92,9 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "República Srpska",
+    "Banja Luka"
+  ]
 }

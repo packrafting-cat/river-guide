@@ -3,7 +3,7 @@
   "river": "Agogna",
   "section": "Gignese - Bolzano Novarese",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -92,5 +92,11 @@
     "max": 4,
     "text": "3–4 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Piamonte",
+    "Verbano-Cusio-Ossola",
+    "Novara",
+    "Alpes"
+  ]
 }

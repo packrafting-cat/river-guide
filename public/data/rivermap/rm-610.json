@@ -3,7 +3,7 @@
   "river": "Erymanthos",
   "section": "Lower (Bidiaki - Brdige Elea)",
   "country": "Grecia",
-  "region": null,
+  "region": "Peloponeso",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -92,5 +92,8 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Peloponeso"
+  ]
 }

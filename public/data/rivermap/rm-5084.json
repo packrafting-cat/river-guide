@@ -3,7 +3,7 @@
   "river": "Hornád - Gorge",
   "section": "Prielom Hornádu Hrabušice - Sp. Tomášovce",
   "country": "Eslovaquia",
-  "region": null,
+  "region": "Košice",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,8 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Košice"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Murg",
   "section": "Münchwilen - Aumühle",
   "country": "Suiza",
-  "region": null,
+  "region": "Turgovia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,8 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Turgovia"
+  ]
 }

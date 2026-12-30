@@ -3,7 +3,7 @@
   "river": "Colorado",
   "section": "T4 Grand Canyon. Eminence camp a Kwagunt Camp",
   "country": "Estados Unidos",
-  "region": "Coconino County, Arizona",
+  "region": "Arizona",
   "area": "Marble Canyon",
   "basin": "Colorado",
   "basinChain": null,
@@ -459,5 +459,9 @@
     "max": 4.5,
     "text": "3–4,5 h",
     "basis": "pendiente media de 0,9 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Arizona",
+    "Gran Cañón"
+  ]
 }

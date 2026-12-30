@@ -3,7 +3,7 @@
   "river": "Reuss",
   "section": "Luzern - Unterlunkhofen",
   "country": "Suiza",
-  "region": null,
+  "region": "Lucerna",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,10 @@
     "max": 8,
     "text": "5,5–8 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Lucerna",
+    "Alpes",
+    "Argovia"
+  ]
 }

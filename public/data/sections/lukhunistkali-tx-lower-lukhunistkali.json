@@ -3,7 +3,7 @@
   "river": "Lukhunistkali",
   "section": "TX Lower Lukhunistkali",
   "country": "Georgia",
-  "region": "Racha National Park",
+  "region": "Racha-Lechkhumi y Kvemo Svaneti",
   "area": "Abari",
   "basin": "Rioni",
   "basinChain": "Rioni › Lukhunistkali",
@@ -81,5 +81,8 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Racha-Lechkhumi y Kvemo Svaneti"
+  ]
 }

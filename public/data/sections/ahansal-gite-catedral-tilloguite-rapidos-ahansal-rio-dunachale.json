@@ -430,5 +430,9 @@
     "max": 8.5,
     "text": "6–8,5 h",
     "basis": "pendiente media de 7,6 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Atlas Medio",
+    "Beni Mellal-Jenifra"
+  ]
 }

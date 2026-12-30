@@ -3,7 +3,7 @@
   "river": "Aoos",
   "section": "Middle Aoos de Palioseli a Konitsa",
   "country": "Grecia",
-  "region": "Epirus",
+  "region": "Epiro",
   "area": "Palioseli",
   "basin": "Vjosa (Aoos)",
   "basinChain": null,
@@ -238,5 +238,8 @@
     "max": 5,
     "text": "3,5–5 h",
     "basis": "pendiente media de 10,9 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Epiro"
+  ]
 }

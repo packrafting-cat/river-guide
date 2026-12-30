@@ -3,7 +3,7 @@
   "river": "Voidomatis",
   "section": "Vikos Gorge",
   "country": "Grecia",
-  "region": "Epirus",
+  "region": "Epiro",
   "area": "Vikos",
   "basin": "Vjosa (Aoos)",
   "basinChain": "Vjosa › Voidomatis",
@@ -195,5 +195,8 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "pendiente media de 27,5 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Epiro"
+  ]
 }

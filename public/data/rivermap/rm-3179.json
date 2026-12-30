@@ -3,7 +3,7 @@
   "river": "Tanagro",
   "section": "Ponte per Sicignano - Stazione di Contursi",
   "country": "Italia",
-  "region": null,
+  "region": "Campania",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,10 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Campania",
+    "Salerno",
+    "Apeninos"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Kleine Sölk",
   "section": "Sagschneider - Stausee",
   "country": "Austria",
-  "region": null,
+  "region": "Estiria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -92,5 +92,9 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Estiria",
+    "Alpes"
+  ]
 }

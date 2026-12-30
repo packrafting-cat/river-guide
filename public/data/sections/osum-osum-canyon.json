@@ -224,5 +224,8 @@
     "top": 46.1,
     "src": "gpx"
   },
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Berat"
+  ]
 }

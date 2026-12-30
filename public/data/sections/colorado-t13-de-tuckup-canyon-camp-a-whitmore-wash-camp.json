@@ -3,7 +3,7 @@
   "river": "Colorado",
   "section": "T13 de Tuckup Canyon Camp a Whitmore Wash Camp",
   "country": "Estados Unidos",
-  "region": "Yavapai County",
+  "region": "Arizona",
   "area": "Lower Granite Gorge",
   "basin": "Colorado",
   "basinChain": null,
@@ -724,5 +724,9 @@
     "max": 15,
     "text": "10,5–15 h (varias jornadas)",
     "basis": "pendiente media de 1,7 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Arizona",
+    "Gran Cañón"
+  ]
 }

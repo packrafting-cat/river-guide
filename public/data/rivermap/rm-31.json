@@ -3,7 +3,7 @@
   "river": "Rotbach",
   "section": "Bühler - Mündung in Sitter",
   "country": "Suiza",
-  "region": null,
+  "region": "Appenzell Rodas Exteriores",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,11 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Appenzell Rodas Exteriores",
+    "San Galo",
+    "Appenzell Rodas Interiores",
+    "Alpes"
+  ]
 }

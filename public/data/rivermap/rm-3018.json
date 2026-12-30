@@ -3,7 +3,7 @@
   "river": "Panaro",
   "section": "Confluenza Leo-Scoltenna - Ponte Samone",
   "country": "Italia",
-  "region": null,
+  "region": "Emilia-Romaña",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -92,5 +92,10 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Emilia-Romaña",
+    "Módena",
+    "Apeninos"
+  ]
 }

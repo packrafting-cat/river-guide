@@ -3,7 +3,7 @@
   "river": "Rio Grande (Belice)",
   "section": "San Miguel / San Pedro – Big Falls",
   "country": "Belice",
-  "region": null,
+  "region": "Toledo (Belice)",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -71,5 +71,8 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Toledo (Belice)"
+  ]
 }

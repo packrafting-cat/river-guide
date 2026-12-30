@@ -3,7 +3,7 @@
   "river": "Hauka",
   "section": "Lower (Håggån - Snøan)",
   "country": "Noruega",
-  "region": null,
+  "region": "Trøndelag",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,8 @@
     "max": 4,
     "text": "2,5–4 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Trøndelag"
+  ]
 }

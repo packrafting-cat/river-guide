@@ -3,7 +3,7 @@
   "river": "Savinajoki/Koutajoki",
   "section": "T1 Karkunhierros entrada norte - Oulankajoki",
   "country": "Finlandia",
-  "region": "Oulanka NP",
+  "region": "Oulanka",
   "area": "Oulankajoki",
   "basin": "Koutajoki (Kovda)",
   "basinChain": null,
@@ -315,5 +315,9 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "pendiente media de 3,5 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Oulanka",
+    "Laponia"
+  ]
 }

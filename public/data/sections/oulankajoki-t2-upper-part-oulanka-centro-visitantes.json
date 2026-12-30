@@ -3,7 +3,7 @@
   "river": "Oulankajoki",
   "section": "T2 Upper Part- Oulanka - Centro visitantes",
   "country": "Finlandia",
-  "region": "Oulanka NP",
+  "region": "Oulanka",
   "area": "Oulankajoki",
   "basin": "Koutajoki (Kovda)",
   "basinChain": "Koutajoki › Oulankajoki",
@@ -595,5 +595,10 @@
     "max": 9,
     "text": "6,5–9 h",
     "basis": "pendiente media de 2,5 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Oulanka",
+    "Laponia",
+    "Ostrobotnia del Norte"
+  ]
 }

@@ -142,5 +142,8 @@
     "max": 4,
     "text": "3–4 h",
     "basis": "pendiente media de 2,5 m/km y dificultad y 13 km en bici"
-  }
+  },
+  "zones": [
+    "Laponia"
+  ]
 }

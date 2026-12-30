@@ -197,5 +197,9 @@
     "max": 11,
     "text": "8–11 h (varias jornadas)",
     "basis": "pendiente media de 1,9 m/km y dificultad y 29,1 km en bici"
-  }
+  },
+  "zones": [
+    "Berna",
+    "Alpes"
+  ]
 }

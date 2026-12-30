@@ -3,7 +3,7 @@
   "river": "Farma",
   "section": "Ponte SP73 - Bagni di Petriolo",
   "country": "Italia",
-  "region": null,
+  "region": "Toscana",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,10 @@
     "max": 4.5,
     "text": "3–4,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Toscana",
+    "Grosseto",
+    "Siena"
+  ]
 }

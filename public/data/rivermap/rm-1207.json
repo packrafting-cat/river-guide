@@ -3,7 +3,7 @@
   "river": "Rutor",
   "section": "Promise - La Thuile",
   "country": "Italia",
-  "region": null,
+  "region": "Valle de Aosta",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -92,5 +92,9 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Valle de Aosta",
+    "Alpes"
+  ]
 }

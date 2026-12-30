@@ -3,7 +3,7 @@
   "river": "Sorba y Ronda",
   "section": "Tramo corto alrededor del pueblo de Rassa",
   "country": "Italia",
-  "region": "Alpes Italianos",
+  "region": "Alpes",
   "area": "Valsesia",
   "basin": "Po",
   "basinChain": "Po › Sesia › Sorba",
@@ -319,5 +319,10 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Alpes",
+    "Piamonte",
+    "Vercelli"
+  ]
 }

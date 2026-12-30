@@ -3,7 +3,7 @@
   "river": "Stura di Valgrande",
   "section": "Pialpetta - Chialamberto",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,10 @@
     "max": 4,
     "text": "3–4 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Piamonte",
+    "Turín",
+    "Alpes"
+  ]
 }

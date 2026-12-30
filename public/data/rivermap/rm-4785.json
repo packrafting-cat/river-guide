@@ -3,7 +3,7 @@
   "river": "Bystrá",
   "section": "Trojanovice",
   "country": "Chequia",
-  "region": null,
+  "region": "Moravia-Silesia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,8 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Moravia-Silesia"
+  ]
 }

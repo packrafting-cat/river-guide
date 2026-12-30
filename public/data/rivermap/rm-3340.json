@@ -3,7 +3,7 @@
   "river": "Stura di Demonte",
   "section": "Pietraporzio - Pianche",
   "country": "Italia",
-  "region": null,
+  "region": "Piamonte",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -92,5 +92,10 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Piamonte",
+    "Cuneo",
+    "Alpes"
+  ]
 }

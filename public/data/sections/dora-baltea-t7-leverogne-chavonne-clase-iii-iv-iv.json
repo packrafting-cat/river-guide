@@ -3,7 +3,7 @@
   "river": "Dora Baltea",
   "section": "T7 Leverogne - Chavonne. Clase III-IV (IV)",
   "country": "Italia",
-  "region": "Alpes Italianos",
+  "region": "Alpes",
   "area": "Montblanc",
   "basin": "Po",
   "basinChain": "Po › Dora Baltea",
@@ -233,5 +233,9 @@
     "max": 2,
     "text": "1,5–2 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Alpes",
+    "Valle de Aosta"
+  ]
 }

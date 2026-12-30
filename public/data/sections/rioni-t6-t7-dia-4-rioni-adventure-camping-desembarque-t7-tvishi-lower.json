@@ -3,7 +3,7 @@
   "river": "Rioni",
   "section": "T6–T7 · Día 4: Rioni Adventure Camping – desembarque T7 (Tvishi Lower)",
   "country": "Georgia",
-  "region": "Racha-Lechkhumi y Kvemo Svaneti / Imereti",
+  "region": "Racha-Lechkhumi y Kvemo Svaneti",
   "area": "Alpana / Tvishi",
   "basin": "Rioni",
   "basinChain": null,
@@ -283,5 +283,9 @@
     "max": 5,
     "text": "3,5–5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Racha-Lechkhumi y Kvemo Svaneti",
+    "Imereti"
+  ]
 }

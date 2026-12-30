@@ -3,7 +3,7 @@
   "river": "Trent",
   "section": "Slalom Park",
   "country": "Reino Unido",
-  "region": "Nottingham",
+  "region": "Nottinghamshire",
   "area": "Holme Pierrepont",
   "basin": "Humber",
   "basinChain": "Humber › Trent",
@@ -108,5 +108,9 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Inglaterra",
+    "Nottinghamshire"
+  ]
 }

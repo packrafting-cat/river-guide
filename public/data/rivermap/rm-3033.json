@@ -3,7 +3,7 @@
   "river": "Acquabianca",
   "section": "Acquabianca - Abbadia di Tiglieto",
   "country": "Italia",
-  "region": null,
+  "region": "Liguria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,11 @@
     "max": 2.5,
     "text": "1,5–2,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Liguria",
+    "Savona",
+    "Génova",
+    "Apeninos"
+  ]
 }

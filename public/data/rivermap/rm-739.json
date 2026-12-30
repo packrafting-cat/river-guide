@@ -3,7 +3,7 @@
   "river": "Radovna",
   "section": "Vintgar",
   "country": "Eslovenia",
-  "region": null,
+  "region": "Alta Carniola",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -120,5 +120,10 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Alta Carniola",
+    "Alpes",
+    "Alpes Julianos"
+  ]
 }

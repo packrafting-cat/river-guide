@@ -3,7 +3,7 @@
   "river": "Bladen – Monkey",
   "section": "Tramo inferior hacia Monkey River",
   "country": "Belice",
-  "region": null,
+  "region": "Toledo (Belice)",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -71,5 +71,8 @@
     "max": 11,
     "text": "8–11 h (varias jornadas)",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Toledo (Belice)"
+  ]
 }

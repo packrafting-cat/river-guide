@@ -3,7 +3,7 @@
   "river": "Blackwater",
   "section": "Perthshire",
   "country": "Reino Unido",
-  "region": null,
+  "region": "Escocia",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -103,5 +103,10 @@
     "indirect": false,
     "date": "2026-12-21"
   },
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Escocia",
+    "Perth y Kinross",
+    "Highlands"
+  ]
 }

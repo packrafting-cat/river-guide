@@ -3,7 +3,7 @@
   "river": "Colorado",
   "section": "T3. Shinumo a Eminence Camp. Dia 4. Grand canyon Packraft Expedition 2026.",
   "country": "Estados Unidos",
-  "region": "Coconino County, Arizona",
+  "region": "Arizona",
   "area": "Marble Canyon",
   "basin": "Colorado",
   "basinChain": null,
@@ -692,5 +692,9 @@
     "max": 7,
     "text": "5–7 h",
     "basis": "pendiente media de 1 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Arizona",
+    "Gran Cañón"
+  ]
 }

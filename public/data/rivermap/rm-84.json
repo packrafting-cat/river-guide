@@ -3,7 +3,7 @@
   "river": "Chirel",
   "section": "Horboden - Oey",
   "country": "Suiza",
-  "region": null,
+  "region": "Berna",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -92,5 +92,9 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Berna",
+    "Alpes"
+  ]
 }

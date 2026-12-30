@@ -3,7 +3,7 @@
   "river": "Dabar",
   "section": "Nacimiento del Dabar – acceso final",
   "country": "Bosnia y Herzegovina",
-  "region": null,
+  "region": "Federación de Bosnia y Herzegovina",
   "area": null,
   "basin": "Una",
   "basinChain": "Danubio › Sava › Una › Sana › Dabar",
@@ -131,5 +131,9 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Federación de Bosnia y Herzegovina",
+    "Una-Sana"
+  ]
 }

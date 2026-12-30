@@ -3,7 +3,7 @@
   "river": "Waldaist",
   "section": "Weitersfelden - Schwaighof",
   "country": "Austria",
-  "region": null,
+  "region": "Alta Austria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -115,5 +115,8 @@
     "indirect": false,
     "date": "2026-12-21"
   },
-  "durationEst": null
+  "durationEst": null,
+  "zones": [
+    "Alta Austria"
+  ]
 }

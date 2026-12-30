@@ -3,7 +3,7 @@
   "river": "Isar",
   "section": "Isarburg (Sylvensteinspeicher - Arzbach)",
   "country": "Alemania",
-  "region": null,
+  "region": "Baviera",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,9 @@
     "max": 4,
     "text": "2,5–4 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Baviera",
+    "Alpes"
+  ]
 }

@@ -187,5 +187,9 @@
     "max": 6.5,
     "text": "4,5–6,5 h",
     "basis": "pendiente media de 2,7 m/km y dificultad y 16,5 km en bici"
-  }
+  },
+  "zones": [
+    "Vjosa",
+    "Gjirokastër"
+  ]
 }

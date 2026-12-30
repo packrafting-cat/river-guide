@@ -3,7 +3,7 @@
   "river": "Colorado",
   "section": "T9 Grand Canyon Packraft 2026 Bass Camp a Blacktail Camp",
   "country": "Estados Unidos",
-  "region": "Coconino County, Arizona",
+  "region": "Arizona",
   "area": "Granite Gorge",
   "basin": "Colorado",
   "basinChain": null,
@@ -590,5 +590,9 @@
     "max": 7.5,
     "text": "5,5–7,5 h",
     "basis": "pendiente media de 1 m/km y dificultad"
-  }
+  },
+  "zones": [
+    "Arizona",
+    "Gran Cañón"
+  ]
 }

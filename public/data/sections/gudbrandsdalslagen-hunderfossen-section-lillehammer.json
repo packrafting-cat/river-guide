@@ -3,7 +3,7 @@
   "river": "Gudbrandsdalslågen",
   "section": "Hunderfossen section. Lillehammer",
   "country": "Noruega",
-  "region": "Cerca parque atracciones",
+  "region": "Innlandet",
   "area": "Lillehammer",
   "basin": "Glomma",
   "basinChain": "Glomma › Gudbrandsdalslågen",
@@ -237,5 +237,8 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "pendiente media de 6,2 m/km y dificultad y 7,2 km en bici"
-  }
+  },
+  "zones": [
+    "Innlandet"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Brembo",
   "section": "San Giovanni Bianco - San Pellegrino",
   "country": "Italia",
-  "region": null,
+  "region": "Lombardía",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,10 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Lombardía",
+    "Bérgamo",
+    "Alpes"
+  ]
 }

@@ -3,7 +3,7 @@
   "river": "Divoká Desná",
   "section": "Dlouhé stráně - Kouty nad Desnou",
   "country": "Chequia",
-  "region": null,
+  "region": "Olomouc",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -108,5 +108,8 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Olomouc"
+  ]
 }

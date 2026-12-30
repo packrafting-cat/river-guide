@@ -3,7 +3,7 @@
   "river": "Brugga",
   "section": "- Oberried",
   "country": "Alemania",
-  "region": null,
+  "region": "Baden-Wurtemberg",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -92,5 +92,8 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Baden-Wurtemberg"
+  ]
 }

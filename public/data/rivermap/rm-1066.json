@@ -3,7 +3,7 @@
   "river": "Große Mühl",
   "section": "Untere",
   "country": "Austria",
-  "region": null,
+  "region": "Alta Austria",
   "area": null,
   "basin": null,
   "basinChain": null,
@@ -120,5 +120,8 @@
     "max": 3,
     "text": "2–3 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Alta Austria"
+  ]
 }

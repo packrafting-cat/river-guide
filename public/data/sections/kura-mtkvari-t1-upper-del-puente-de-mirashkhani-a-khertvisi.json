@@ -3,7 +3,7 @@
   "river": "Kura (Mtkvari)",
   "section": "T1 Upper del puente de Mirashkhani a Khertvisi",
   "country": "Georgia",
-  "region": null,
+  "region": "Samtskhe-Javakheti",
   "area": null,
   "basin": "Kura",
   "basinChain": null,
@@ -90,5 +90,8 @@
     "max": 5,
     "text": "3,5–5 h",
     "basis": "distancia y dificultad"
-  }
+  },
+  "zones": [
+    "Samtskhe-Javakheti"
+  ]
 }
