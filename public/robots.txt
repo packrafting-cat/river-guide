@@ -13,6 +13,10 @@ User-agent: Twitterbot
 User-agent: LinkedInBot
 User-agent: TelegramBot
 User-agent: WhatsApp
+User-agent: Slackbot
+User-agent: Slackbot-LinkExpanding
+User-agent: Discordbot
+User-agent: Pinterestbot
 Allow: /
 Disallow: /admin/
 

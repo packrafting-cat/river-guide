@@ -4,6 +4,7 @@
  * Lo que pinta el JavaScript lo traduce en el navegador /js/i18n-runtime.js con el mismo diccionario.
  */
 import { makeTranslator, prefixPath, LANGS } from '../../public/js/i18n-core.js';
+import { note } from './uso.js';
 
 const SITE = 'https://kayak-whitewater-river-guide.packrafting.cat';
 const dicts = new Map();
@@ -18,7 +19,9 @@ async function dictFor(env, lang, url) {
   return tr;
 }
 
-export async function onRequest({ request, env }) {
+export async function onRequest(ctx) {
+  const { request, env } = ctx;
+  note(ctx);
   const url = new URL(request.url);
   const m = url.pathname.match(/^\/(en|ca|fr|it|pl)(\/.*|$)/);
   if (!m) return env.ASSETS.fetch(request);

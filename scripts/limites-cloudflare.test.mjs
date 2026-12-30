@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { onRequest } from '../functions/api/flow/[[path]].js';
 
+import { agentOf, note, routeOf } from '../functions/_lib/uso.js';
+
 const pub = (f) => readFileSync(new URL(`../public/${f}`, import.meta.url), 'utf8');
 
 /** ¿Puede entrar un robot? Reglas de Google: gana la más larga y, si empatan, Allow. */
@@ -47,4 +49,15 @@ test('/api/flow/levels: muchas visitas leen las estaciones una sola vez', async 
     await ask(); assert.equal(scans, 2);
     assert.match([...kept.values()][0].headers.get('cache-control'), /max-age=120/);
   } finally { if (before) globalThis.caches = before; else delete globalThis.caches; }
+});
+
+test('/api/uso: agrupa rutas y robots, y apunta solo una muestra', () => {
+  for (const [u, r] of [['/en/rios/tara/x/', '/en/rios/'], ['/pl/?t=tara', '/pl/?t'], ['/api/flow/levels', '/api/flow/levels'], ['/api/flow/hubeau/X1', '/api/flow/…'], ['/api/community/tramo/tara', '/api/community/tramo'], ['/api/mensajes', '/api/mensajes'], ['/fr', '/fr/']]) assert.equal(routeOf(`https://x${u}`), r);
+  assert.equal(agentOf('Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'), 'Googlebot');
+  assert.equal(agentOf('Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; meta-externalagent/1.1) Chrome/130 Safari/537.36'), 'meta-externalagent');
+  assert.equal(agentOf('Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 Version/19.0 Mobile Safari/604.1'), 'navegador');
+  assert.equal(agentOf('python-requests/2.32'), 'python-requests');
+  let n = 0; const ctx = { request: new Request('https://x/api/mensajes'), env: { DB: { prepare: () => ({ run: async () => {}, bind: () => ({ run: async () => {} }) }) } }, waitUntil: () => { n++; } };
+  note(ctx, () => 0.5); assert.equal(n, 0); note(ctx, () => 0.01); assert.equal(n, 1);
+  note({ ...ctx, env: {} }, () => 0); assert.equal(n, 1, 'sin base de datos no apunta');
 });
