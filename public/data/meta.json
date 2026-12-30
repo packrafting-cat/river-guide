@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-30T22:08:29.547Z",
-  "sourceModified": "2026-12-30T22:06:40.897Z",
+  "generatedAt": "2026-12-30T22:10:44.385Z",
+  "sourceModified": "2026-12-30T22:09:54.358Z",
   "picksHash": "da942c478c04",
-  "version": "719498605640915e",
+  "version": "a72c4dc35cc6aced",
   "counts": {
     "sections": 1084,
     "rivers": 458,
@@ -137,8 +137,8 @@
     "cabrera-llamas-de-cabrera-pombriego": "aeba190fe33c5c69",
     "deza-de-cernadela-al-puente-de-forjados-brey-s-l-tramo-interesante-del-bajo-deza": "3f6e32af5ba9de1c",
     "burbia-paradaseca-villafranca-del-bierzo": "7281074cf472e842",
-    "lor-tramo-medio-area-decreativa-de-froxan-a-pension-pacita-c-b": "69f39dd7bbf83a9e",
-    "lor-tramo-bajo-iv-continuado-confluencia-rio-sil": "0903fabf8c68adeb",
+    "lor-tramo-medio-area-decreativa-de-froxan-a-pension-pacita-c-b": "1883e1f2a8fd7470",
+    "lor-tramo-bajo-iv-continuado-confluencia-rio-sil": "5a1a566746c3809e",
     "ahansal-gite-catedral-tilloguite": "2a3f45bc804d60e3",
     "melloul-puente-de-hierro-catedral": "d6d90a05cdb51140",
     "ahansal-gite-catedral-tilloguite-rapidos-ahansal-rio-dunachale": "752b15b404ada326",
@@ -1093,6 +1093,6 @@
     "vez-tramo-bajo": "8e1227747b02a567",
     "xabrina-xabrina-fun": "8c8bdf0213bb51a0",
     "ter-cervia-de-ter-sant-jordi-desvalls": "82c097220ad6a78b",
-    "noguera-pallaresa-tremp-terradets-camarasa": "25d4fce46a33b723"
+    "noguera-pallaresa-tremp-terradets-camarasa": "a75eeed6917a3157"
   }
 }

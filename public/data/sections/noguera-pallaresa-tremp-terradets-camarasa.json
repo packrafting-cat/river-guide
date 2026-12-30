@@ -7,15 +7,15 @@
   "area": "Pallars Jussà",
   "basin": "Ebro",
   "basinChain": null,
-  "putIn": "Puente 1,5 km por debajo del de Tremp, a la altura de Palau de Noguera (por ubicar)",
-  "takeOut": "Pantano de Camarasa, junto al puente de la carretera de Àger (por ubicar)",
+  "putIn": "Puente del Pla de Palau, 1,5 km por debajo del de Tremp (aprox., por comprobar)",
+  "takeOut": "La Passarel·la, puente de la C-12 en el cruce con la C-13, cola del pantano de Camarasa (aprox., por comprobar)",
   "start": [
-    42.168078,
-    0.906114
+    42.15531,
+    0.90652
   ],
   "end": [
-    42.004898,
-    0.85412
+    42.00752,
+    0.87352
   ],
   "km": 20,
   "duration": null,
@@ -89,7 +89,7 @@
     "Catalunya"
   ],
   "track": {
-    "km": 22.18,
+    "km": 18.88,
     "matched": true
   },
   "page": "/rios/noguera-pallaresa/tremp-terradets-camarasa/",
@@ -97,9 +97,9 @@
   "split": null,
   "profile": null,
   "durationEst": {
-    "min": 3.5,
-    "max": 5,
-    "text": "3,5–5 h",
+    "min": 3,
+    "max": 4,
+    "text": "3–4 h",
     "basis": "distancia y dificultad"
   }
 }

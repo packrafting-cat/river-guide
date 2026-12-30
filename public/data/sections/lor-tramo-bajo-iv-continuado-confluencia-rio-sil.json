@@ -89,7 +89,7 @@
   "flatwater": false,
   "verified": true,
   "done": true,
-  "blogState": "draft",
+  "blogState": "published",
   "source": {
     "sheet": "Rutas",
     "row": 159
@@ -158,7 +158,7 @@
     }
   ],
   "links": {
-    "blog": "https://blog.packrafting.cat/packraft-en-el-rio-lor",
+    "blog": "https://blog.packrafting.cat/packraft-kayak-en-el-rio-lor-galicia",
     "wikiloc": "https://www.wikiloc.com/rafting-trails/packrafting-galicia-tramo-bajo-rio-lor-barxa-de-lor-augasmestas-164059426",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1UK3JpeayNKx_Y0kxRukog0W41VUF1Ec",
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Lor",
