@@ -41,10 +41,10 @@ export function wwDetail(x, line = null) {
  * Los elegidos, salvo los que ya salen en el mapa como tramo nuestro o de RiverMap (saldrían dos veces), los de coordenadas
  * erróneas y las pruebas de whitewater.guide: en el panel se pueden elegir todos de golpe.
  */
-export function layer(sections, chosen) {
+export function layer(sections, chosen, live = new Set()) { // live: ids que ya salen en la guía; la lista de candidatos puede ser anterior a ellos
   const want = new Set(chosen);
   return sections.filter((x) => want.has(x.uuid) && x.light !== 'rojo' && x.rg !== 'Test region'
-    && !(['enlazado', 'mismo'].includes(x.kind) && x.targets.some((t) => t.map)) && x.p && x.r);
+    && !(['enlazado', 'mismo'].includes(x.kind) && x.targets.some((t) => t.map || live.has(t.id))) && x.p && x.r);
 }
 
 async function main() {
@@ -56,7 +56,8 @@ async function main() {
   if (!Array.isArray(uuids)) throw new Error('Respuesta sin la lista de elegidos: se queda lo que había.');
   const data = JSON.parse(await readFile(path.join(ROOT, 'public/data/wwguide-candidatos.json'), 'utf8'));
   const paths = JSON.parse(await readFile(path.join(ROOT, 'public/data/wwguide-trazados.json'), 'utf8')).paths || {};
-  const l = layer(data.sections, uuids), save = async (file, text) => { if (text !== await readFile(file, 'utf8').catch(() => '')) await writeFile(file, text); };
+  const live = new Set(JSON.parse(await readFile(path.join(ROOT, 'public/data/index.json'), 'utf8')).filter((s) => s.ok).map((s) => s.id));
+  const l = layer(data.sections, uuids, live), save = async (file, text) => { if (text !== await readFile(file, 'utf8').catch(() => '')) await writeFile(file, text); };
   await save(OUT, `{"source":${JSON.stringify(data.source)},\n"sections":[\n${l.map((x) => JSON.stringify(wwSection(x, paths[x.uuid]))).join(',\n')}\n]}\n`);
   // Las fichas van repartidas en unos 256 archivos, por las dos primeras cifras del uuid.
   const parts = new Map();
