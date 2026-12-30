@@ -215,6 +215,30 @@ export async function buildAudit(sections, { dataDir = path.join(ROOT, 'public',
   return counts;
 }
 
+/**
+ * Sin leer la hoja también se calculan trazados: se apuntan en la auditoría guardada los tramos que lo han ganado o perdido desde
+ * entonces, y lo demás se queda como estaba. Si no, el panel seguía dando por pendientes tramos que ya lo tenían. → ¿ha cambiado?
+ */
+export async function refreshTrackAudit(sections, { dataDir = path.join(ROOT, 'public', 'data') } = {}) {
+  const file = path.join(dataDir, 'auditoria.json'), before = await readFile(file, 'utf8'), a = JSON.parse(before);
+  const has = new Set();
+  let gps = 0;
+  for (const s of sections) {
+    const tf = path.join(dataDir, 'tracks', `${s.id}.json`);
+    if (!s.track || !existsSync(tf)) continue;
+    has.add(s.id);
+    if (JSON.parse(await readFile(tf, 'utf8')).source === 'GPX') gps++;
+  }
+  Object.assign(a.counts, { total: sections.length, track: has.size, gps, osm: has.size - gps, missing: sections.length - has.size });
+  a.missing = a.missing.filter((x) => !has.has(x.id));
+  a.review = a.review.filter((x) => x.kind !== 'sinTrazado' || !has.has(x.id));
+  a.counts.review = a.review.length;
+  const after = JSON.stringify(a) + '\n';
+  if (after === before) return false;
+  await writeFile(file, after);
+  return true;
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const dir = path.join(ROOT, 'public', 'data', 'sections');
   const sections = [];
