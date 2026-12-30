@@ -1,6 +1,7 @@
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { descentInfo, descentInfoHtml, publicNote, dropCopiedNotes, shownAlbums } from './descent-info.mjs';
+import { descentInfo, descentInfoHtml, publicNote, dropCopiedNotes } from './descent-info.mjs';
 const card = { section: 'Tramo clásico', km: 5, grade: 'III-IV', putIn: 'Puente', takeOut: 'Playa', transport: 'Dos coches', rating: 4, description: 'La ficha', links: { wikiloc: 'https://www.wikiloc.com/x/ruta-123456', blog: 'https://blog.packrafting.cat/a' }, videos: [{ url: 'https://youtu.be/aaaaaaaaaaa' }] };
 const same = { section: 'Tramo clasico', km: 5.2, grade: 'III-IV', putIn: 'Puente', takeOut: 'playa', transport: 'Dos coches', rating: 4, description: 'La ficha', wikiloc: 'https://es.wikiloc.com/y/ruta-123456', blog: 'https://blog.packrafting.cat/a/', videos: [{ url: 'https://youtu.be/aaaaaaaaaaa' }] };
 test('un descenso igual que la ficha no añade nada', () => assert.equal(descentInfo(same, card), null));
@@ -29,9 +30,7 @@ test('el HTML escapa y no sale vacío', () => {
   const h = descentInfoHtml({ nm: '<b>', k: 9.5, s: 4 });
   assert.match(h, /&lt;b&gt;/); assert.match(h, /9,5 km/); assert.match(h, /4 de 5/);
 });
-test('sin artículo propio, solo salen los álbumes que la ficha ya enseña', () => {
-  const links = { photos: 'https://photos.app.goo.gl/A', photos2: 'https://photos.app.goo.gl/B' };
-  assert.deepEqual(shownAlbums(['https://photos.app.goo.gl/B', 'https://photos.app.goo.gl/B', 'https://photos.app.goo.gl/C'], links), ['https://photos.app.goo.gl/B']);
-  assert.deepEqual(shownAlbums(['https://photos.app.goo.gl/B'], {}), []);
-  assert.deepEqual(shownAlbums(undefined, undefined), []);
+test('los álbumes de la hoja salen con artículo o sin él', () => {
+  const src = readFileSync(new URL('./sync-sheet.mjs', import.meta.url), 'utf8');
+  for (const l of src.split('\n').filter((x) => /get\('photos2?Url'\)/.test(x))) assert.doesNotMatch(l, /hasPost|blogOk|blogState|published \?/);
 });

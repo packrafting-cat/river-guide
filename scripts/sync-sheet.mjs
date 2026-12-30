@@ -56,7 +56,7 @@ import { parseCompanions, needsReview, companionIndex, applyPanel, nameKey, norm
 import { applyPoints, project, distKm } from './points.mjs';
 import { fixEndNames } from './alt-points.mjs';
 import { CHARACTER, CHARACTER_KEYS, addTags, cleanTags, tagIds } from '../public/js/caracter.js';
-import { descentInfo, dropCopiedNotes, shownAlbums } from './descent-info.mjs';
+import { descentInfo, dropCopiedNotes } from './descent-info.mjs';
 import { findIssues } from './sheet-issues.mjs';
 import { citedBook, flowRanges, fromSheet } from './flow-ranges.mjs';
 import { extractRange, matchRangeGauge, useRiverMapGauge } from './range-gauge.mjs';
@@ -529,8 +529,8 @@ function buildSection(get, id, sourceRow) {
       eauxVivesSection: url(get('__ev2')) || (/\/parcours:\d+/.test(get('eauxVivesUrl') || '') ? url(get('eauxVivesUrl')) : null),
       ...riverGuruLinks(url(get('riverGuruUrl')), url(get('__ksPdf'))),
       video: url(get('videoUrl')),
-      photos: hasPost ? url(get('photosUrl')) : null,
-      photos2: hasPost ? url(get('photos2Url')) : null,
+      photos: url(get('photosUrl')), // con artículo o sin él (Sergi, 30/12/2026)
+      photos2: url(get('photos2Url')),
       topoDirk: url(get('Topo Dirk URL')),
       wwGuide: url(get('wwGuideUrl')),
       riverApp: url(get('riverAppUrl')),
@@ -1621,9 +1621,6 @@ function mergeRepeats(sections) {
     // Descenso sin foto: la del tramo, para que salga en Remanso y en el calendario.
     const pic = cardOf.get(e.id)?.image;
     if (!e.im && !e.v && pic && !isPlaceholderImg(pic)) e.im = /^https:\/\/lh3\.googleusercontent\.com\//.test(pic) ? pic.replace(/=[^/=]*$/, '') : pic;
-    // Descenso sin artículo propio: sus álbumes salen si la ficha ya los enseña.
-    const f = e.f ? [] : shownAlbums(DESCENT.get(e)?.albums, cardOf.get(e.id)?.links);
-    if (f.length) e.f = f;
   }
   // Una descripción repetida en varios descensos es del tramo, no de ese día.
   const said = new Map(), sayKey = (e) => `${e.id}|${e.x.x}`;
@@ -1780,9 +1777,9 @@ function calendarRow(get, s, row) {
     ...(s ? { id: s.id, ok: s.verified ? 1 : 0 } : {}),
     ...(blogOk ? { u: blog, b: pub ? 1 : 2 } : { b: 0 }),
     ...(ROWCOMP.get(row)?.pub.length ? { p: ROWCOMP.get(row).pub } : {}),
-    // Compañeros sin nombre público (solo el número) y álbumes de fotos (solo si la fila tiene artículo, como en la ficha).
+    // Compañeros sin nombre público (solo el número) y álbumes de fotos, tenga o no artículo la fila.
     ...(() => { const c = ROWCOMP.get(row); const n = c ? c.ids.length - c.pub.length + c.unknown.length : 0; return n > 0 ? { po: n } : {}; })(),
-    ...(() => { const f = s?.blogState || blogOk ? [...new Set([url(get('photosUrl')), url(get('photos2Url'))].filter(Boolean))] : []; return f.length ? { f } : {}; })(),
+    ...(() => { const f = [...new Set([url(get('photosUrl')), url(get('photos2Url'))].filter(Boolean))]; return f.length ? { f } : {}; })(),
   };
   calendar.entries.push(entry);
   // Datos de esta fila, para ver en qué se diferencia de la ficha en la que cuenta (123).
