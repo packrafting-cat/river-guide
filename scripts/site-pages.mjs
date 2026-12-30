@@ -150,7 +150,7 @@ async function updateLastmod(sections, cacheFile, seen) {
  * Va un archivo por idioma (sitemap-es.xml…) y sitemap.xml es el índice: Cloudflare Pages no admite
  * archivos de más de 25 MiB y, con seis idiomas juntos, se pasaría.
  */
-export function sitemap(sections, site, lastmod, imported = [], langs = SITEMAP_LANGS, wwguide = []) {
+export function sitemap(sections, site, lastmod, imported = [], langs = SITEMAP_LANGS, wwguide = [], expeditions = []) {
   const verified = sections.filter((s) => s.verified);
   const day = (t) => (t ? t.slice(0, 10) : '');
   const newest = (list) => list.map((s) => lastmod[s.id]).filter(Boolean).sort().pop();
@@ -158,6 +158,7 @@ export function sitemap(sections, site, lastmod, imported = [], langs = SITEMAP_
   const pages = [
     ...['/', '/guia/', '/rios/', '/tramos/', '/calendario/', '/quedadas/', '/estadisticas/', '/wrapped/', '/expediciones/', '/participa/', '/borradores/', '/fuentes/', '/material/', '/colaboradores/', '/libros/', '/app-antigua/', '/privacidad/', '/aviso-legal/', '/caudales/', '/reto/', '/podios/', '/gotas/', '/canales-slalom/'].map((p) => ({ p, t: all })),
   ];
+  for (const e of expeditions) pages.push({ p: `/expediciones/${e.id}/` });
   const byRiver = new Map();
   for (const s of verified) {
     const p = `/rios/${riverSlug(s)}/`;
@@ -213,7 +214,8 @@ export async function buildSitePages(sections, { publicDir, cacheDir, site, base
   await buildSectionPages(sections, { publicDir, site, writeIfChanged, imported, wwguide });
   const lastmod = await updateLastmod(sections, path.join(cacheDir, 'lastmod.json'), seen);
   await writeIfChanged(path.join(publicDir, 'sitemap.xml'), sitemapIndex(site));
-  for (const l of SITEMAP_LANGS) await writeIfChanged(path.join(publicDir, `sitemap-${l}.xml`), sitemap(sections, site, lastmod, imported, [l], wwguide));
+  const expeditions = await readFile(path.join(publicDir, 'data', 'expediciones.json'), 'utf8').then(JSON.parse).catch(() => []);
+  for (const l of SITEMAP_LANGS) await writeIfChanged(path.join(publicDir, `sitemap-${l}.xml`), sitemap(sections, site, lastmod, imported, [l], wwguide, expeditions));
   return { written, fresh };
 }
 

@@ -30,7 +30,7 @@ const loadRm = () => (rm ||= get('/data/rivermap.json').then((d) => { for (const
 const known = (type, id) => (type === 'river' ? rivers : type === 'expedition' ? trips : byId).has(id);
 const label = (type, id) => {
   if (type === 'river') return `<a href="/rios/${esc(id)}/"><b>${esc(rivers.get(id) || id)}</b></a>`;
-  if (type === 'expedition') return `<a href="/expediciones/#${esc(id)}"><b>${esc(trips.get(id)?.name || id)}</b></a>`;
+  if (type === 'expedition') return `<a href="/expediciones/${esc(id)}/"><b>${esc(trips.get(id)?.name || id)}</b></a>`;
   const s = byId.get(id);
   return `<a href="/?t=${encodeURIComponent(id)}"><b>${esc(s?.r || id)}</b>${s ? ` · ${esc(s.s)}` : ''}</a>`;
 };

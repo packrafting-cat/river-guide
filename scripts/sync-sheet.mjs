@@ -826,7 +826,7 @@ async function writeExpeditions(sections) {
     if (!name || g('p').toLowerCase() === 'n') continue;
     const id = slugify(g('id') || name);
     const start = isoDate(g('a')), end = isoDate(g('b'));
-    const { ids, descents: desc, albums } = expeditionData({ ids: g('ids').split(/[,\s]+/).filter(Boolean), entries: calendar.entries, start, end, has: (x) => byId.has(x), fix: repeatOf, owner: sheetOwner()?.id });
+    const { ids, descents: desc, log } = expeditionData({ ids: g('ids').split(/[,\s]+/).filter(Boolean), entries: calendar.entries, start, end, has: (x) => byId.has(x), fix: repeatOf, owner: sheetOwner()?.id });
     const days = new Set(desc.map((e) => e.d)).size;
     const km = Math.round(desc.reduce((t, e) => t + (e.kp || 0), 0));
     const secs = ids.map((x) => byId.get(x)).filter((s) => s.verified);
@@ -836,7 +836,8 @@ async function writeExpeditions(sections) {
       id, name, status: (g('st') || 'hecha').toLowerCase(), start, end,
       countries: g('c').split(/,\s*/).filter(Boolean), regions: g('rg'), rivers: g('r').split(/,\s*/).filter(Boolean),
       days, descents: desc.length, km, companions: [...new Set(desc.flatMap((e) => e.p || []))], blog: url(g('u')), description: g('d'), image: img, posts: blogs,
-      sections: secs.map((s) => ({ id: s.id, r: s.river, s: s.section, page: s.page, g: s.grade, k: s.km, im: s.image && !isPlaceholderImg(s.image) ? s.image : null, b: s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0, ...(albums.has(s.id) ? { f: albums.get(s.id) } : {}) })),
+      sections: secs.map((s) => ({ id: s.id, r: s.river, s: s.section, page: s.page, g: s.grade, k: s.km, im: s.image && !isPlaceholderImg(s.image) ? s.image : null, b: s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0 })),
+      ...(log.length ? { log: log.map(({ r: river, s: name, ...x }) => (secs.some((s) => s.id === x.id) ? x : { ...x, r: river, s: name })) } : {}),
     });
   }
   const order = { futura: 0, hecha: 1, explorada: 2, deseo: 3 };

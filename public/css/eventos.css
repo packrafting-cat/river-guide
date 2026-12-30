@@ -84,9 +84,31 @@
 [data-vista=descensos] #descents-panel,[data-vista=calendario] #events-month-view{display:block!important}
 /* Los desplegables se rellenan al llegar los datos: con su ancho reservado, los filtros no cambian de línea */
 #ev-country{min-width:10.5em}#ev-type{min-width:11em}#ev-year{min-width:5em}
-/* Álbumes de cada tramo de una expedición, debajo de su tarjeta. */
-.exp-body .exp-alb{display:flex;flex-wrap:wrap;gap:0 14px;margin:0;padding:0 2px 2px}
-.sections li .exp-alb a{display:inline-flex;gap:5px;align-items:center;min-height:36px;padding:0;background:none;box-shadow:none;font-size:13.5px;font-weight:600;color:var(--accent-ink)}
-.sections li .exp-alb a>span:not(.bm):not(.th){flex:none}
-.sections li .exp-alb a:hover{box-shadow:none;text-decoration:underline}
-.sections li .exp-alb small{display:inline;font-weight:400}
+/* Lista de expediciones: al volver de una página, su tarjeta queda por debajo de la barra fija. */
+.exp-grid .exp-card{scroll-margin-top:150px}
+.exp-body h3 a{color:inherit;text-decoration:none}
+.exp-body h3 a:hover{text-decoration:underline}
+.exp-body .exp-rivers{font-size:13px;color:var(--muted)}
+/* Página de una expedición: cada descenso es un recuadro con su fecha, su tramo y su álbum. */
+.exp-back{display:inline-flex;gap:6px;align-items:center;min-height:44px;font-weight:600}
+.exp-top{margin:0}
+.exp-top .exp-back{color:#fff;text-decoration:none}
+.exp-page{padding-top:18px}
+.exp-days{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.exp-day{background:#fff;border-radius:var(--radius);box-shadow:0 1px 4px rgba(0,0,0,.12);overflow:hidden;display:flex;flex-direction:column}
+.exp-date{margin:0;padding:8px 14px;background:var(--deep);color:#fff;font-size:14px}
+.exp-date b{font-size:20px}
+.exp-date small{opacity:.75}
+.exp-sec{display:flex;gap:12px;align-items:center;padding:12px 14px;color:var(--ink);text-decoration:none}
+.exp-sec .th{width:76px;height:76px;border-radius:8px;object-fit:cover;flex:none}
+.exp-sec .th-logo{object-fit:contain}
+.exp-sec .cb{display:flex;flex-direction:column;gap:4px;min-width:0}
+.exp-sec small{color:var(--muted);font-size:13px}
+.exp-day .exp-alb{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0 14px 14px}
+.exp-people{display:flex;flex-wrap:wrap;gap:8px}
+.exp-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0 8px}
+.exp-nav a{display:flex;flex-direction:column;gap:2px;min-height:44px;padding:10px 14px;background:#fff;border-radius:var(--radius);box-shadow:0 1px 3px rgba(0,0,0,.08);color:var(--ink);text-decoration:none}
+.exp-nav a[rel=next]{grid-column:2;text-align:right}
+.exp-nav small{color:var(--muted)}
+[data-theme=dark] :is(.exp-day,.exp-nav a){background:#213a47}
+.exp-page .sect>h2{margin:0 0 12px}

@@ -1263,7 +1263,7 @@ const wait = (ms) => new Promise((ok) => { setTimeout(ok, ms); });
       expIds = new Set(e.sections.map((x) => x.id));
       const bar = document.createElement('div');
       bar.className = 'exp-banner';
-      bar.innerHTML = `<span>Expedición: <b>${esc(e.name)}</b> · ${expIds.size} tramos</span> <a href="/expediciones/#${encodeURIComponent(e.id)}">Ver ficha</a> <button type="button" class="btn-link">Quitar</button>`;
+      bar.innerHTML = `<span>Expedición: <b>${esc(e.name)}</b> · ${expIds.size} tramos</span> <a href="/expediciones/${encodeURIComponent(e.id)}/">Ver ficha</a> <button type="button" class="btn-link">Quitar</button>`;
       bar.querySelector('button').onclick = () => { expIds = null; state.exp = ''; bar.remove(); render({ fit: true }); };
       document.body.appendChild(bar);
       firstRender = true;

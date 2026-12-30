@@ -213,7 +213,7 @@ function renderProfile(cur, people, cal, index) {
   const fav = (cur.lists.fav || []).map((id) => byId.get(id)).filter(Boolean), go = (cur.lists.go || []).map((id) => byId.get(id)).filter(Boolean);
   const listBox = (title, items, empty) => `<div class="cp-list-box"><h3><span>${title}</span> <small>${items.length}</small></h3>${items.length ? `<ul>${items.map((s) => `<li><a href="/?t=${encodeURIComponent(s.id)}"><b>${esc(s.r)}</b> · ${esc(s.s)}</a><small>${esc([s.rg, s.c].filter(Boolean).join(', '))}${s.g ? ` · ${esc(s.g)}` : ''}</small></li>`).join('')}</ul>` : `<p class="muted">${empty}</p>`}</div>`;
   const topName = (c, x) => (c.type === 'river' ? riverNames.get(x) : c.type === 'expedition' ? tripNames.get(x) : byTop.has(x) ? `${byTop.get(x).r} · ${byTop.get(x).s}` : '');
-  const topHref = (c, x) => (c.type === 'river' ? `/rios/${x}/` : c.type === 'expedition' ? `/expediciones/#${x}` : `/?t=${encodeURIComponent(x)}`);
+  const topHref = (c, x) => (c.type === 'river' ? `/rios/${x}/` : c.type === 'expedition' ? `/expediciones/${x}/` : `/?t=${encodeURIComponent(x)}`);
   const topCats = CATS.map((c) => [c, (picks[c.id] || []).filter((x) => topName(c, x))]).filter(([, l]) => l.length);
   const topHTML = topCats.length ? `<section class="sect" id="cp-top"><h2>Su top 5</h2><div class="cp-lists">${topCats.map(([c, l]) => `<div class="cp-list-box"><h3><span>${c.title}</span></h3><ol>${l.map((x) => `<li><a href="${esc(topHref(c, x))}">${esc(topName(c, x))}</a></li>`).join('')}</ol></div>`).join('')}</div>${isMe ? '<p class="cp-more"><a class="btn" href="/participa/#pa-elige">Cambiar mi top 5</a></p>' : ''}</section>` : '';
   const hasLists = fav.length || go.length || isMe;
