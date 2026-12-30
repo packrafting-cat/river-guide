@@ -5347,6 +5347,13 @@
   "source": "gpx",
   "at": "2026-12-16T18:51:40.709Z"
  },
+ "ter-cervia-de-ter-sant-jordi-desvalls": {
+  "key": "92acf08c40e7",
+  "status": "ok",
+  "km": 7.68,
+  "matched": true,
+  "at": "2026-12-30T21:48:55.319Z"
+ },
  "ter-gorges-del-ter-de-susqueda-al-panta-de-pasteral": {
   "key": "806d2c9c2c86",
   "status": "ok",

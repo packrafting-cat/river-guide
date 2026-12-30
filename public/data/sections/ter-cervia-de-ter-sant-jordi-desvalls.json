@@ -7,14 +7,24 @@
   "area": "Cervià de Ter",
   "basin": "Cuencas Internas de Cataluña",
   "basinChain": null,
-  "putIn": "Puente de Cervià de Ter (por ubicar)",
-  "takeOut": "Puente de Sant Jordi Desvalls (por ubicar)",
-  "start": null,
-  "end": null,
+  "putIn": "Passera de Bordils, entre Bordils y Cervià de Ter",
+  "takeOut": "Passera de Sobrànigues, entre Flaçà y Sant Jordi Desvalls",
+  "start": [
+    42.056128,
+    2.899982
+  ],
+  "end": [
+    42.059643,
+    2.959849
+  ],
   "km": 8,
   "duration": null,
   "transport": null,
   "extra": null,
+  "topo": {
+    "name": null,
+    "url": null
+  },
   "grade": null,
   "gmin": null,
   "gmax": null,
@@ -24,8 +34,8 @@
   "rating": null,
   "ratingWW": null,
   "ratingScenery": null,
-  "highlights": "No tenemos información de azudes, porteos ni accesos de este tramo. Infórmate y reconoce el río antes de bajar.",
-  "description": "Tramo bajo del Ter, 8 km, del puente de Cervià de Ter al de Sant Jordi Desvalls. Los puntos exactos de embarque y desembarque están por confirmar.",
+  "highlights": "Según el croquis de Dirk, hay una presa justo antes del desembarque: reconócela desde tierra. La passera de Sobrànigues es un paso de cemento bajo que el río puede cubrir con caudal alto: sal antes de llegar a ella. Orilla de porteo sin confirmar.",
+  "description": "Tramo del Baix Ter, 8 km con meandros entre la passera de Bordils y la de Sobrànigues. Se puede volver a pie al embarque por la orilla izquierda, unos 6,5 km.",
   "year": 2026,
   "date": "2026-02-07",
   "wikilocId": null,
@@ -59,7 +69,10 @@
     "España",
     "Catalunya"
   ],
-  "track": null,
+  "track": {
+    "km": 7.68,
+    "matched": true
+  },
   "page": "/rios/ter/cervia-de-ter-sant-jordi-desvalls/",
   "engagement": null,
   "split": null,
