@@ -2,6 +2,11 @@
  "version": 1,
  "include": [
   "/api/*",
+  "/mcp",
+  "/.well-known/oauth-authorization-server",
+  "/.well-known/oauth-authorization-server/*",
+  "/.well-known/oauth-protected-resource",
+  "/.well-known/oauth-protected-resource/*",
   "/quedadas",
   "/quedadas/",
   "/remar-hoy",

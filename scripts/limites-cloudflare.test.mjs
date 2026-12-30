@@ -71,6 +71,7 @@ test('_routes.json: todo functions/ sigue atendido, menos «editar» y «quedada
   const urls = readdirSync(new URL('../functions/', import.meta.url), { recursive: true }).map(String).filter((f) => f.endsWith('.js') && !f.startsWith('_') && !f.includes('_middleware'))
     .map((f) => `/${f.slice(0, -3).replace(/\[\[.+\]\]$/, 'x').replace(/\[.+\]$/, 'x').replace(/(^|\/)index$/, '$1')}`);
   for (const u of [...urls, '/', '/rios/tara/', '/b/x.js', '/data/index.json', '/editar/', '/en/', '/fr/rios/tara/', '/quedadas/']) assert.equal(served(u), files(u), u);
+  for (const u of ['/mcp', '/.well-known/oauth-authorization-server', '/.well-known/oauth-protected-resource', '/.well-known/oauth-protected-resource/mcp']) assert.ok(served(u), `conector de Claude: ${u}`);
   for (const l of ['en', 'ca', 'fr', 'it', 'pl']) for (const p of ['editar', 'quedadas']) assert.ok(!served(`/${l}/${p}/`), `/${l}/${p}/`);
   for (const p of ['editar', 'quedadas']) assert.match(pub(`${p}/index.html`), /window\.RG_LANG=m\[1\][\s\S]*i18n-runtime\.js[\s\S]*<\/head>/);
 });
