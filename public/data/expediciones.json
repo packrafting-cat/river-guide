@@ -1067,8 +1067,8 @@
       "Gyronde + Durance"
     ],
     "days": 11,
-    "descents": 18,
-    "km": 200,
+    "descents": 17,
+    "km": 176,
     "companions": [
       "luis-mora",
       "javi",
@@ -1314,14 +1314,11 @@
       {
         "d": "2026-05-19",
         "id": "una-kostel-to-bosanska-krupa",
-        "k": 52.4,
+        "k": 28.8,
         "p": [
           "sergi-tur",
           "dirk-howing",
           "luis-mora"
-        ],
-        "f": [
-          "https://photos.app.goo.gl/AJ2VNtN6rz9CnuRz7"
         ]
       },
       {
