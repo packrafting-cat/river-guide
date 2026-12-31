@@ -7,7 +7,8 @@ import { openGallery, tramoPhotos } from './gallery.js?v=2';
 import { chroniclesHtml } from './cronicas.js';
 import { hazardBox, hazardInfo } from './peligros.js?v=1';
 import { CHARACTER, CHARACTER_KEYS, characterFacts, matchTags } from './caracter.js?v=1';
-import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge, riverMapNote } from './tramo-info.js?v=24';
+import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge, riverMapNote } from './tramo-info.js?v=25';
+import { shuttleHtml } from './lanzadera.js?v=1';
 import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=23';
 import { dashItem, dashText, noteText, starButton } from './nota-caudal.js?v=1';
 import { MORE, baseLayer, mainLayers, mapName } from './fondos.js';
@@ -1008,7 +1009,7 @@ function detailHtml(d) {
   const rates = [d.rating && ['General', star(d.rating)], d.ratingWW && ['Aguas bravas', star(d.ratingWW)], d.ratingScenery && ['Paisaje', star(d.ratingScenery)]].filter(Boolean);
   const facts = [
     ...characterFacts(d),
-    d.transport && ['Transporte', transportHtml(d.transport)],
+    (d.transport || shuttleHtml(d)) && ['Transporte', transportHtml(d.transport) + shuttleHtml(d, fmtDist)],
     d.packrafts?.length && [d.packrafts.length > 1 ? 'Packrafts' : 'Packraft', boatsHtml(d.packrafts)],
     d.topo && ['Topo Dirk©', topoHtml(d.topo, d)],
     d.slalom && ['Track', '<span class="loop-badge" title="Campo de slalom: se rema en circuito, con embarque y desembarque en el mismo sitio. La distancia y la duración son orientativas.">🏁 Campo de slalom</span>'],
