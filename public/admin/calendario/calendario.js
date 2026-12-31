@@ -42,10 +42,10 @@ gate('calendario', async () => {
   const leer = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(`no se ha podido leer ${u}`); return r.json(); };
   const [ev, festivos, bajadas, gente] = await Promise.all([leer('/data/eventos.json'), leer(`/admin/calendario/festivos-${ANYO}.json`), leer('/data/calendar.json'), leer('/data/companeros.json').catch(() => []), versiones.leer(), opciones.leer(), document.fonts.load('400 20px "Open Sans"'), document.fonts.load('700 20px "Open Sans"')]);
   datos = { eventos: conPais(ev), festivos };
-  // Lo que ya se sabe de una foto: las candidatas y, si la hay, la lista Top del equipo.
+  // Lo que ya se sabe de una foto: las candidatas y lo elegido en «Fotos favoritas», con quién sale.
   const pedir = async (u) => { const r = await api(u); return r.ok ? (await r.json()).fotos || [] : []; };
   pie = montarPie($('#propuesta'), { rows: bajadas, nombres: new Map(gente.map((g) => [g.id, g.name])),
-    sabidas: async () => (await Promise.all(['equipo', 'foton'].map((x) => pedir(`/api/calfotos/${x}`).catch(() => [])))).flat(),
+    sabidas: async () => (await Promise.all(['equipo', 'seleccion'].map((x) => pedir(`/api/calfotos/${x}`).catch(() => [])))).flat(),
     poner: (t) => editor.cambiar((p) => { p.pie = t; }) });
   elegir = montarElegir($('#escoger'), { anyo: ANYO - 1,
     filas: async () => { const p = can('companeros') ? await api('/api/companions/data').then((r) => (r.ok ? r.json() : null)).catch(() => null) : null; return filas(bajadas, p?.rows); },

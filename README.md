@@ -482,9 +482,23 @@ Un formulario nuevo que admita envíos sin cuenta tiene que llamar a `pasar()` e
 
 **Propuesta de pie** (`pie-propuesto.js` y `pie-pantalla.js`): debajo del pie, con el descenso de ese día y de ese álbum, el título del álbum y lo que se sepa de la candidata. Se tocan las piezas y se pone; no escribe nada sola. Los nombres son de quien iba en el descenso, no de quien sale: por eso van sin marcar. El permiso del autor y de las personas se da por supuesto (Sergi, 29/12/2026): no hay casilla ni se exige para dar un calendario por acabado.
 
+## Fotos favoritas (`/admin/favoritas/`)
+
+Repasar las fotos de los descensos y decir cuáles valen. Zona «calendario». Reglas en `public/admin/favoritas/modelo.js`; servidor, `functions/_lib/foton.js` y `/api/calfotos/seleccion`.
+
+- **Nivel**, uno por foto (`foto_top.nivel`): 1 ♥ Favorita, 2 ★ Top, 3 ★★ Imprescindible, -1 descartada. De Top para arriba es la lista de los fotones, la que ofrece el calendario. **Aparte**, candidata a Packrafters o a Paisajes: va a `cal_fotos` «Por revisar», en el mes de la foto. Una foto solo puede estar en uno de los dos, y lo ya aceptado o propuesto por un socio se cambia en «Candidatas».
+- **Quién sale** (`foto_top.quien`): se abre al marcar Packrafters. Ofrece a quien iba ese día, «Los de antes» y un buscador; siempre lo pone una persona, nunca se reconocen caras. En «Montar láminas», esos nombres entran ya puestos en la propuesta de pie.
+- **Filtros:** año, mes, río o persona, y qué ver. «Todas» y «Sin marcar» salen de los álbumes, día a día al bajar; las demás vistas, de lo ya elegido, sin abrir ningún álbum.
+- **Ayudas**, cada una se puede apagar y siempre dice cuántas esconde: borrosas u oscuras (`calidad.js`, y `medirBien` para las muy desenfocadas), no imprimibles (`uso`, el mismo filtro de «Fotos por descensos») y parecidas apiladas (menos de 2 minutos y una huella casi igual). De la pila se enseña la de más nivel o, si no hay, la más nítida. Lo ya marcado no se esconde.
+- **Gasto:** para medir la nitidez, las copias pequeñas pasan por `/api/calfotos/muestras` de doce en doce, porque cada petición cuenta para el límite de Cloudflare. Lo medido se recuerda en el navegador.
+- **Vistas:** mosaico, cuadrícula o una tira por día, con cinco tamaños de miniatura; en grande, tira de fotos y lupa. Se recuerdan en el navegador.
+- **Teclas:** se marca igual desde las miniaturas que en grande. La lista está en `TECLAS` (`modelo.js`) y sale como leyenda con «?» o «Teclas»: al cambiar una, cambiarla también ahí.
+
+Pruebas: `node --test scripts/favoritas.test.mjs scripts/calendario-fotos.test.mjs scripts/calendario-pie.test.mjs`.
+
 ## Calendario en papel: fotos por descensos (`/admin/calendario/explorar/`)
 
-**«Fotón»** (`public/js/foton.js`, `functions/_lib/foton.js`): botón «+ Fotón» en el visor de la guía (`gallery.js`) y en el de administración (`visor.js`) que guarda la foto en la lista Top del equipo (tabla `foto_top`, `/api/calfotos/foton`, zona «calendario»). En la guía solo se carga en los dispositivos del equipo (`isTeam`). Si la foto no está en ningún álbum conocido, el servidor toma las medidas del archivo. Una foto subida desde la guía sale de la lista si deja de estar compartida. Los fotones salen en la galería de favoritas, junto a las del álbum.
+**«Fotón»** (`public/js/foton.js`, `functions/_lib/foton.js`): botón «+ Fotón» en el visor de la guía (`gallery.js`) y en el de administración (`visor.js`) que guarda la foto en la lista Top del equipo (tabla `foto_top`, `/api/calfotos/foton`, zona «calendario»). En la guía solo se carga en los dispositivos del equipo (`isTeam`). Si la foto no está en ningún álbum conocido, el servidor toma las medidas del archivo. Una foto subida desde la guía sale de la lista si deja de estar compartida. Los fotones salen en la galería de favoritas, junto a las del álbum. Un fotón es una foto de nivel Top de «Fotos favoritas».
 
 Arriba del todo, la galería de favoritas del equipo: un álbum compartido de Google Fotos (`PUT /api/calfotos/galeria`, guardado en la D1) filtrado por el mes que se prepara (o cualquiera; en la portada, el año entero) y por su propio año (`deGaleria`). Se marca, se prueba y se filtra igual que las demás, y en grande dice de qué día y de qué río es.
 

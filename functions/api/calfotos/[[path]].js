@@ -18,6 +18,8 @@
  *   GET    /api/calfotos/anteriores     → { 2026: { paisajes: { mes: src } } } láminas de otros años, que ven los socios · PUT lo mismo, entero
  *   GET    /api/calfotos/galeria        → { u } el álbum de favoritas de «Fotos por descensos» · PUT { u }
  *   GET    /api/calfotos/foton          → { fotos } la lista Top, marcada desde cualquier visor (public/js/foton.js) · PUT { src, si, w?, h?, t?, album?, donde?, pagina? }
+ *   GET    /api/calfotos/seleccion      → { fotos: [{ src, nivel, quien… }], cals } lo elegido en /admin/favoritas/ · PUT { fotos: [{ src, w, h, t?, album?, donde?, mes? }] hasta 40, nivel?: -1 descartada, 0, 1 favorita, 2 top, 3 imprescindible, quien?: [nombres], cal?: tipo o '' }
+ *   POST   /api/calfotos/muestras       { u: [hasta 12 fotos] } → sus copias pequeñas en JPEG, seguidas; lo que ocupa cada una, en la cabecera x-tallas (0: no se ha podido)
  *   GET    /api/calfotos/personas       → { personas: [{ name, also?, socio? }] } para «De quién es la foto». «socio», solo para responsables
  *   POST   /api/calfotos/describir      { id, otra? } → { vista } la IA describe lo que se ve; otra: true cambia la que ya hay
  * Pedidos y forma de pago (zona «compras»):
@@ -33,7 +35,7 @@ import { today } from '../../_lib/mensajes.js';
 import { isMember } from '../../_lib/references.js';
 import { accountId } from '../../_lib/accounts.js';
 import { dejarDeCompartir, ensureFotos, paraCalendario } from '../../_lib/fotos.js';
-import { fotones, marcarFoton } from '../../_lib/foton.js';
+import { elegirFotos, fotones, marcarFoton, seleccion } from '../../_lib/foton.js';
 import { leerMio } from '../../../public/js/calendario-mio-modelo.js';
 import { ANYO, CIERRE, esClave, esOpcion, leerPedido, texto } from '../../../public/js/calendario-fotos-modelo.js';
 
@@ -89,6 +91,18 @@ export async function onRequest({ request, env, params }) {
     if (no) return no;
     if (id !== undefined) return json({ error: 'no encontrado' }, 404);
     return m === 'GET' ? json(await fotones(db)) : m === 'PUT' ? dar(await marcarFoton(db, b)) : json({ error: 'método no permitido' }, 405);
+  }
+
+  if (que === 'seleccion' || que === 'muestras') {
+    const no = await deny(request, env, 'calendario');
+    if (no) return no;
+    if (id !== undefined) return json({ error: 'no encontrado' }, 404);
+    if (que === 'seleccion') return m === 'GET' ? json(await seleccion(db)) : m === 'PUT' ? dar(await elegirFotos(db, b)) : json({ error: 'método no permitido' }, 405);
+    if (m !== 'POST') return json({ error: 'método no permitido' }, 405);
+    // Varias por petición: cada una cuenta para el límite diario de Cloudflare.
+    if (!Array.isArray(b.u) || !b.u.length || b.u.length > 12) return json({ error: 'De 1 a 12 fotos.' }, 400);
+    const l = await Promise.all(b.u.map(async (u) => { const r = await traerFoto(u, 640); return r.error ? new ArrayBuffer(0) : new Response(r.body).arrayBuffer().catch(() => new ArrayBuffer(0)); }));
+    return new Response(new Blob(l), { headers: { 'content-type': 'application/octet-stream', 'x-content-type-options': 'nosniff', 'cache-control': 'no-store', 'x-tallas': l.map((x) => x.byteLength).join(',') } });
   }
 
   if (que === 'galeria') {
