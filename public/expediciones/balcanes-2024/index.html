@@ -27,7 +27,7 @@
   <meta name="twitter:image" content="https://lh3.googleusercontent.com/pw/AP1GczNy3GKq9IsnTtjWG-fuoo1w5JyrebkKbufPQK6Pk3EqjFcGhyTNl7gNtLeWZTXeHew2S1Gsjr5JAmm-nRjRGgsp2_yxM_bAoWcZoZfohym9FYTyhnMQ=w800-h450-c">
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
-<link rel="stylesheet" href="/css/eventos.css?v=13">
+<link rel="stylesheet" href="/css/eventos.css?v=14">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/rio.css">
 </head>
@@ -95,6 +95,7 @@
     <nav class="exp-nav" aria-label="Expediciones"><a rel="prev" href="/expediciones/valsesia-2024/"><small>← <span>Anterior</span></small><b>Valsesia 2024: Sesia y Sermenza</b></a><a rel="next" href="/expediciones/egipto-2025/"><small><span>Siguiente</span> →</small><b>Egipto 2025: Siwa y el Nilo</b></a></nav>
     <p><a class="exp-back" href="/expediciones/#balcanes-2024">← <span>Todas las expediciones</span></a></p>
   </main>
+  <button type="button" class="exp-share" data-share aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Compartir</span></button>
   <script type="application/json" id="rio-data">{"map":[{"id":"thyamis-kalamas-thyamis-kalamas-river-kayak-y-bicicleta-vrosina-epirus-greece","n":"Thyamis/Kalamas · Thyamis (Kalamas) river. Kayak y bicicleta. Vrosína, Epirus (Greece)","p":"/rios/thyamis-kalamas/thyamis-kalamas-river-kayak-y-bicicleta-vrosina-epirus-greece/","g":"II-III","c":"#2378c8","s":[39.646034,20.51674],"e":[39.53319,20.4427],"t":true,"k":49},{"id":"acheront-aqueronte-springs","n":"Acheront · Aqueronte Springs","p":"/rios/acheront/aqueronte-springs/","g":"IV","c":"#e0671f","s":[39.331865,20.636919],"e":[39.32658,20.61717],"t":true,"k":5},{"id":"arachthos-arachtos-gorge","n":"Arachthos · Arachtos Gorge","p":"/rios/arachthos/arachtos-gorge/","g":"III","c":"#2378c8","s":[39.511978,21.006879],"e":[39.452906,21.034821],"t":true,"k":9},{"id":"kalarritikos-arachthos-kalarritikos-gorgas-puente","n":"Kalarritikos + Arachthos · Kalarritikos + Gorgas + Puente","p":"/rios/kalarritikos-arachthos/kalarritikos-gorgas-puente/","g":"III-IV","c":"#e0671f","s":[39.539365,21.057701],"e":[39.45274,21.03458],"t":true,"k":50},{"id":"vjosa-blue-eye-section-kelcire","n":"Vjosa · Blue Eye Section Këlcïre","p":"/rios/vjosa/blue-eye-section-kelcire/","g":"II-III","c":"#2378c8","s":[40.2918,20.232731],"e":[40.29348,20.07942],"t":true,"k":33},{"id":"osum-osum-canyon","n":"Osum · Osum Canyon","p":"/rios/osum/osum-canyon/","g":"III","c":"#2378c8","s":[40.448654,20.274047],"e":[40.495191,20.225644],"t":true,"k":18},{"id":"cemit-canyon-cijevna","n":"Cemit · Canyon Cijevna","p":"/rios/cemit/canyon-cijevna/","g":"IV","c":"#e0671f","s":[42.400465,19.311469],"e":[42.3837,19.279346],"t":true,"k":8},{"id":"tara-t1-desde-el-fin-de-la-senda-del-camping-hasta-la-caseta-de-venta-de-tickets","n":"Tara · T1. Desde el fin de la senda del camping hasta la caseta de venta de tickets del Parque Nacional.","p":"/rios/tara/t1-desde-el-fin-de-la-senda-del-camping-hasta-la-caseta-de-venta-de-tickets/","g":"III-IV","c":"#e0671f","s":[43.051835,19.385913],"e":[43.12868,19.31036],"t":true,"k":20},{"id":"tara-t2-desde-la-caseta-de-venta-de-tickets-del-parque-nacional-hasta-el-fin-de-","n":"Tara · T2. Desde la caseta de venta de tickets del Parque Nacional hasta el fin de Parque Nacional de Durmitor.","p":"/rios/tara/t2-desde-la-caseta-de-venta-de-tickets-del-parque-nacional-hasta-el-fin-de-/","g":"III-IV","c":"#e0671f","s":[43.12868,19.31036],"e":[43.211703,19.116995],"t":true,"k":36},{"id":"tara-t3-desde-el-punto-de-final-del-parque-nacional-hasta-el-puente-de-la-fronte","n":"Tara · T3. Desde el punto de final del Parque Nacional hasta el puente de la frontera de Bosnia con Montenegro.","p":"/rios/tara/t3-desde-el-punto-de-final-del-parque-nacional-hasta-el-puente-de-la-fronte/","g":"III-IV","c":"#e0671f","s":[43.211703,19.116995],"e":[43.348884,18.838785],"t":true,"k":30}],"flow":[]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
@@ -133,7 +134,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/expedition-covers.js?v=4"></script><script type="module" src="/js/rio.js?v=6"></script><script type="module" src="/js/expedicion.js?v=4"></script>
+  <script type="module" src="/js/expedition-covers.js?v=4"></script><script type="module" src="/js/rio.js?v=6"></script><script type="module" src="/js/expedicion.js?v=5"></script>
   <script type="module" src="/js/remanso-portada.js?v=1"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=3"></script>

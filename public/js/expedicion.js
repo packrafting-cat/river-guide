@@ -150,3 +150,24 @@ document.addEventListener('click', async (e) => {
   } catch { alert('No se ha podido abrir. Prueba otra vez.'); }
   b.disabled = false;
 });
+
+// ---------------------------------------------------------------- compartir la expedición
+const shareBtn = document.querySelector('[data-share]');
+if (shareBtn) shareBtn.onclick = async () => {
+  const url = `${location.origin}${location.pathname}`, title = card.dataset.name;
+  const text = [`🛶 ${title}`, card.querySelector('.exp-text')?.textContent.trim()].filter(Boolean).join('\n');
+  // En el móvil, el menú del teléfono; en el ordenador, que lo tiene escondido o no lo tiene, una ventana con lo de siempre.
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+    try { await navigator.share({ title, text, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const q = encodeURIComponent, d = document.createElement('dialog');
+  d.className = 'exp-share-d';
+  d.setAttribute('aria-label', 'Compartir');
+  const nets = [['WhatsApp', `https://wa.me/?text=${q(`${text}\n${url}`)}`, 'wa'], ['Telegram', `https://t.me/share/url?url=${q(url)}&text=${q(text)}`, 'tg'], ['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${q(url)}`, 'fb'], ['X', `https://x.com/intent/post?url=${q(url)}&text=${q(`🛶 ${title}`)}`, 'x']];
+  d.innerHTML = `<header><h2>Compartir</h2><form method="dialog"><button aria-label="Cerrar">×</button></form></header><div class="share-row">${nets.map(([n, h, c]) => `<a class="sh sh-${c}" href="${esc(h)}" target="_blank" rel="noopener">${n}</a>`).join('')}<button type="button" class="sh" data-link>Copiar enlace</button></div>`;
+  d.querySelector('[data-link]').onclick = async (e) => { const b = e.target; b.textContent = await navigator.clipboard.writeText(url).then(() => '¡Copiado!', () => url); };
+  d.onclick = (e) => { if (e.target === d) d.close(); };
+  d.onclose = () => d.remove();
+  document.body.append(d);
+  d.showModal();
+};

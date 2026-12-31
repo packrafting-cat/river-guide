@@ -27,7 +27,7 @@
   <meta name="twitter:image" content="https://lh3.googleusercontent.com/pw/AP1GczPj6XynzLHxHhd-BWIUq4FYv8iZFBFPoqGYmxJw_za2tpRS4h1p8Xn8dBUH4fUZzoOJnw11mhhVjBdEuAiKOdTwLz-Rj7XVB3WDrq3AGuuSSzU7TA9oyWsWwY3bHbjvkTaYag3KSIc8_D_t3Ne4FUXHVQ=w800-h450-c">
   <link rel="stylesheet" href="/css/app.css?v=42">
   <link rel="stylesheet" href="/css/guia.css?v=5">
-<link rel="stylesheet" href="/css/eventos.css?v=13">
+<link rel="stylesheet" href="/css/eventos.css?v=14">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/rio.css">
 </head>
@@ -95,6 +95,7 @@
     <nav class="exp-nav" aria-label="Expediciones"><a rel="prev" href="/expediciones/egipto-2025/"><small>← <span>Anterior</span></small><b>Egipto 2025: Siwa y el Nilo</b></a><a rel="next" href="/expediciones/gredos-2025/"><small><span>Siguiente</span> →</small><b>Gredos 2025: Jerte, Alberche y Tormes</b></a></nav>
     <p><a class="exp-back" href="/expediciones/#galicia-2025">← <span>Todas las expediciones</span></a></p>
   </main>
+  <button type="button" class="exp-share" data-share aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Compartir</span></button>
   <script type="application/json" id="rio-data">{"map":[{"id":"deza-tres-tramos-superiores-t1-t2-y-t3-train-section-upper-section-y-el-clasico-","n":"Deza · Tres tramos superiores, T1, T2 y T3. Train section, upper section y el clásico III","p":"/rios/deza/tres-tramos-superiores-t1-t2-y-t3-train-section-upper-section-y-el-clasico-/","g":"III-IV","c":"#e0671f","s":[42.679493,-8.20992],"e":[42.762483,-8.257391],"t":true,"k":17.3},{"id":"deza-t1-train-section","n":"Deza · T1 Train section","p":"/rios/deza/t1-train-section/","g":"III","c":"#2378c8","s":[42.68081,-8.20669],"e":[42.73415,-8.23029],"t":true,"k":9.8},{"id":"deza-t2-alto-deza","n":"Deza · T2 Alto Deza","p":"/rios/deza/t2-alto-deza/","g":"III","c":"#2378c8","s":[42.73434,-8.23021],"e":[42.755499,-8.246135],"t":true,"k":5},{"id":"deza-t3-clasico-clase-iii","n":"Deza · T3 Clásico clase III","p":"/rios/deza/t3-clasico-clase-iii/","g":"III","c":"#2378c8","s":[42.755499,-8.246135],"e":[42.762483,-8.257391],"t":true,"k":2},{"id":"lor-tramo-bajo-iv-continuado-confluencia-rio-sil","n":"Lor · Tramo Bajo - Confluencia rio Sil","p":"/rios/lor/tramo-bajo-iv-continuado-confluencia-rio-sil/","g":"II-III (IV)","c":"#2378c8","s":[42.509466,-7.344562],"e":[42.456889,-7.355493],"t":true,"k":10},{"id":"lor-tramo-alto","n":"Lor · Tramo Alto","p":"/rios/lor/tramo-alto/","g":"III","c":"#2378c8","s":[42.622469,-7.171584],"e":[42.54326,-7.25448],"t":true,"k":15.6},{"id":"arnego-tramo-clasico","n":"Arnego · Tramo clásico","p":"/rios/arnego/tramo-clasico/","g":"III-IV","c":"#e0671f","s":[42.747228,-8.050701],"e":[42.772125,-8.103822],"t":true,"k":9.5},{"id":"arnego-bajo-arnego","n":"Arnego · Bajo Arnego","p":"/rios/arnego/bajo-arnego/","g":"III-IV","c":"#e0671f","s":[42.772148,-8.103845],"e":[42.8009,-8.1078],"t":true,"k":6.1},{"id":"arnego-2-ultimos-tramos-clasico-y-bajo-arnego","n":"Arnego · 2 últimos tramos, claśico y bajo Arnego","p":"/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/","g":"III-IV","c":"#e0671f","s":[42.74733,-8.05078],"e":[42.79053,-8.114323],"t":true,"k":13.5},{"id":"deza-t5-bajo-deza","n":"Deza · T5 Bajo Deza","p":"/rios/deza/t5-bajo-deza/","g":"III","c":"#2378c8","s":[42.765707,-8.281786],"e":[42.777489,-8.338725],"t":true,"k":8},{"id":"deza-t4-canon-del-deza-clasico-clase-iv","n":"Deza · T4 Canón del Deza. Clásico clase IV","p":"/rios/deza/t4-canon-del-deza-clasico-clase-iv/","g":"IV","c":"#e0671f","s":[42.762617,-8.257367],"e":[42.76586,-8.28151],"t":true,"k":3.5},{"id":"ulla-mitico","n":"Ulla · Mítico","p":"/rios/ulla/mitico/","g":"III","c":"#2378c8","s":[42.840203,-8.032156],"e":[42.85366,-8.07977],"t":true,"k":8}],"flow":[]}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <footer class="site-footer">
@@ -133,7 +134,7 @@
     <p class="wrap small" id="updated"></p>
   </footer>
 
-  <script type="module" src="/js/expedition-covers.js?v=4"></script><script type="module" src="/js/rio.js?v=6"></script><script type="module" src="/js/expedicion.js?v=4"></script>
+  <script type="module" src="/js/expedition-covers.js?v=4"></script><script type="module" src="/js/rio.js?v=6"></script><script type="module" src="/js/expedicion.js?v=5"></script>
   <script type="module" src="/js/remanso-portada.js?v=1"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=3"></script>

@@ -272,7 +272,7 @@ function statsPage(t, site) {
 }
 
 function calendarPage(t, site) {
-  return meta(t.head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=13">\n</head>'), {
+  return meta(t.head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=14">\n</head>'), {
     title: 'Calendario y eventos · The River Guide by Packrafting.cat',
     desc: 'Encuentros, festivales, cursos y expediciones de packraft y kayak. Consulta los próximos eventos y nuestros descensos realizados.',
     url: `${site}/calendario/`,
@@ -423,7 +423,7 @@ const bigImg = (u) => (/^https:\/\/lh3\.googleusercontent\.com\//.test(u) ? u.re
 const stockExpedition = e => { const p=stockPhoto({...e,expeditionId:e.id,type:'expedicion',discipline:'packraft'});return `<figure class="event-media expedition-media"><img class="exp-img" src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy"><figcaption class="event-photo-credit">Imagen ilustrativa · <a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(p.author)}</a> · <a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener">${esc(p.license)}</a></figcaption></figure>`; };
 const expPath = (e) => `/expediciones/${encodeURIComponent(e.id)}/`;
 const EXP_COVERS = '<script type="module" src="/js/expedition-covers.js?v=4"></script>';
-const expHead = (head) => head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=13">\n</head>');
+const expHead = (head) => head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=14">\n</head>');
 const expFoot = (foot, extra = '') => foot.replace(/<script type="module" src="\/js\/indice.js[^"]*"><\/script>/, EXP_COVERS + extra);
 /** Logo de quien coorganiza: el de la pestaña «Colaboradores» o, si falta, el icono de su web. */
 const expLogo = (c, px) => { const src = c.logo || (c.web ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(new URL(c.web).hostname)}&sz=128` : ''); return src ? `<img class="exp-logo" src="${esc(src)}" alt="" width="${px}" height="${px}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''; };
@@ -508,8 +508,9 @@ export function expeditionPage(e, list, t, site, people = new Map(), { sections 
     <nav class="exp-nav" aria-label="Expediciones">${prev ? `<a rel="prev" href="${expPath(prev)}"><small>← <span>Anterior</span></small><b>${esc(prev.name)}</b></a>` : ''}${next ? `<a rel="next" href="${expPath(next)}"><small><span>Siguiente</span> →</small><b>${esc(next.name)}</b></a>` : ''}</nav>
     <p>${back}</p>
   </main>
+  <button type="button" class="exp-share" data-share aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Compartir</span></button>
   ${onMap.length ? mapScript(onMap) : ''}
-  ` + expFoot(t.foot, `${onMap.length ? '<script type="module" src="/js/rio.js?v=6"></script>' : ''}<script type="module" src="/js/expedicion.js?v=4"></script>`);
+  ` + expFoot(t.foot, `${onMap.length ? '<script type="module" src="/js/rio.js?v=6"></script>' : ''}<script type="module" src="/js/expedicion.js?v=5"></script>`);
 }
 const EXP_MARK = '<!-- expedición generada -->';
 
