@@ -3103,6 +3103,13 @@
   "matched": true,
   "at": "2026-12-29T05:51:36.815Z"
  },
+ "lieser-lieserschlucht": {
+  "key": "8cee680c65ae",
+  "status": "ok",
+  "km": 1.55,
+  "matched": true,
+  "at": "2026-12-31T09:21:47.865Z"
+ },
  "lima-t1-alta-superiore-ponte-sospeso-centrale-di-lucchio": {
   "key": "f6b51a8eb274",
   "status": "ok",
@@ -4158,13 +4165,6 @@
   "error": "sin camino por el cauce",
   "tries": 12,
   "at": "2026-12-30T06:13:56.332Z"
- },
- "paiva-canon-de-paiva": {
-  "key": "90fb544169ff",
-  "status": "ok",
-  "km": 8.29,
-  "matched": true,
-  "at": "2026-12-31T09:07:28.503Z"
  },
  "paiva-despues-de-sex-up-1-parte": {
   "key": "654324addd1e",
