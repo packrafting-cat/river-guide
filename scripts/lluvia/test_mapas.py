@@ -44,6 +44,15 @@ class Lluvia(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             from PIL import Image
             m.png(np.array([[0, 6, np.nan]], np.float32), f'{t}/a.png'); p = Image.open(f'{t}/a.png').convert('RGBA'); self.assertEqual([p.getpixel((i, 0))[3] for i in range(3)], [0, 255, 48])
+    def test_bloques(self):
+        data, asked = bytes(range(256)) * 10, []
+        class Falso(m.Trozos):
+            def size(self, path): return len(data)
+            def cat_file(self, path, start=None, end=None, **_): asked.append((start, end)); return data[start:end]
+        class B(m.Bloques, Falso): pass
+        f = B(100)
+        for a, b in ((5, 9), (90, 310), (0, 400), (2500, None), (2559, 2560)): self.assertEqual(f.cat_file('x', a, b), data[a:b])
+        self.assertEqual(asked, [(0, 100), (100, 400), (2500, 2560)], 'cada byte se baja una vez')
     def test_viento(self):
         k = 5.0  # m/s = 18 km/h
         self.assertEqual(m.arrows(np.array([[0, k, 0, -k, k, 1, np.nan]]), np.array([[k, 0, -k, 0, k, 0, k]])), 'aeimc..')  # hacia el norte, este, sur, oeste y nordeste; calma; sin dato

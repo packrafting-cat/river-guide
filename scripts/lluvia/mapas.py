@@ -173,6 +173,25 @@ class Trozos:
     def cat_file(self, path, start=None, end=None, **_):
         return get(path, rango=f'bytes={start or 0}-{"" if end is None else end - 1}')
 
+class Bloques(Trozos):
+    """Lo mismo, de megas en megas y recordando lo bajado. El viento se guarda en trozos muy pequeños: sueltos, son cientos de
+    peticiones y más de 2 minutos por hora de viento. Vale para un solo fichero: se crea otro para cada uno."""
+    def __init__(self, tam=2 ** 20): self.tam, self.hay, self.largo = tam, {}, None
+    def size(self, path):
+        if self.largo is None: self.largo = super().size(path)
+        return self.largo
+    def cat_file(self, path, start=None, end=None, **_):
+        start, end = start or 0, self.size(path) if end is None else end
+        a, b = start // self.tam, (end - 1) // self.tam; i = a
+        while i <= b:
+            if i in self.hay: i += 1; continue
+            j = i
+            while j < b and j + 1 not in self.hay: j += 1
+            d = super().cat_file(path, i * self.tam, min((j + 1) * self.tam, self.size(path)))
+            for k in range(i, j + 1): self.hay[k] = d[(k - i) * self.tam:(k - i + 1) * self.tam]
+            i = j + 1
+        return b''.join(self.hay[k] for k in range(a, b + 1))[start - a * self.tam:end - a * self.tam]
+
 iso = lambda t: t.strftime('%Y-%m-%dT%H:%MZ')
 parse = lambda s: datetime.fromisoformat(s.replace('Z', '+00:00'))
 
@@ -180,9 +199,10 @@ def model():
     """Última pasada del modelo: → (pasada, [horas], leer(hora, variables) = [valores de nuestra zona])."""
     from omfiles import OmFileReader
     j = json.loads(get(f'{OM}/latest.json')); run = parse(j['reference_time']); valid = [parse(t) for t in j['valid_times']]
-    a, b = ifs_window(); fs = Trozos()
+    a, b = ifs_window(); una = Trozos()
     def read(t, names):
         for i in range(3):
+            fs = Bloques() if len(names) > 1 else una
             try:
                 with OmFileReader.from_fsspec(fs, f'{OM}/{run:%Y/%m/%d/%H%MZ}/{t:%Y-%m-%dT%H%M}.om') as r:
                     res = []
