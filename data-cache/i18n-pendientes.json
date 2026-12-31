@@ -1,10 +1,10 @@
 {
- "pages": 6236,
- "missing": 6112,
+ "pages": 6238,
+ "missing": 6113,
  "list": [
   {
    "t": "Menú",
-   "pages": 5142,
+   "pages": 5144,
    "langs": [
     "en",
     "ca",
@@ -16,7 +16,7 @@
   },
   {
    "t": "Remanso",
-   "pages": 5137,
+   "pages": 5139,
    "langs": [
     "en",
     "ca",
@@ -544,7 +544,7 @@
   },
   {
    "t": "Miguel Ángel Hernandez",
-   "pages": 46,
+   "pages": 47,
    "langs": [
     "en",
     "ca",
@@ -2775,18 +2775,6 @@
    "example": "/companeros/jose-mijares/"
   },
   {
-   "t": "Josemi Fortea",
-   "pages": 12,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/josemi-fortea/"
-  },
-  {
    "t": "Nuria Izquierdo",
    "pages": 12,
    "langs": [
@@ -3601,6 +3589,18 @@
     "pl"
    ],
    "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
+  },
+  {
+   "t": "Josemi Fortea",
+   "pages": 10,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/josemi-fortea/"
   }
  ]
 }

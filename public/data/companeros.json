@@ -155,12 +155,12 @@
     "avatar": null,
     "socio": true,
     "role": "socio",
-    "descents": 47,
-    "days": 35,
+    "descents": 49,
+    "days": 37,
     "first": "2023-06-21",
     "last": "2026-07-02",
     "rivers": 21,
-    "km": 534,
+    "km": 552,
     "countries": [
       "Eslovenia",
       "España",
@@ -671,22 +671,6 @@
     ]
   },
   {
-    "id": "josemi-fortea",
-    "name": "Josemi Fortea",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "descents": 13,
-    "days": 12,
-    "first": "2025-04-05",
-    "last": "2026-12-20",
-    "rivers": 7,
-    "km": 94,
-    "countries": [
-      "España"
-    ]
-  },
-  {
     "id": "migui",
     "name": "Migui",
     "avatar": null,
@@ -699,6 +683,22 @@
     "countries": [
       "España",
       "India"
+    ]
+  },
+  {
+    "id": "josemi-fortea",
+    "name": "Josemi Fortea",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 12,
+    "days": 11,
+    "first": "2025-04-05",
+    "last": "2026-12-20",
+    "rivers": 6,
+    "km": 90,
+    "countries": [
+      "España"
     ]
   },
   {
@@ -1110,6 +1110,20 @@
     ]
   },
   {
+    "id": "matthew-neale",
+    "name": "Matthew Neale",
+    "avatar": null,
+    "descents": 4,
+    "days": 3,
+    "first": "2025-04-24",
+    "last": "2025-04-26",
+    "rivers": 3,
+    "km": 28,
+    "countries": [
+      "España"
+    ]
+  },
+  {
     "id": "noa",
     "name": "Noa",
     "avatar": null,
@@ -1374,20 +1388,6 @@
     ]
   },
   {
-    "id": "jorge-de-gecko",
-    "name": "Jorge de Gecko",
-    "avatar": null,
-    "descents": 2,
-    "days": 2,
-    "first": "2025-03-18",
-    "last": "2025-04-24",
-    "rivers": 1,
-    "km": 9,
-    "countries": [
-      "España"
-    ]
-  },
-  {
     "id": "juanjo",
     "name": "Juanjo",
     "avatar": null,
@@ -1489,6 +1489,20 @@
     "last": "2026-12-28",
     "rivers": 1,
     "km": 8,
+    "countries": [
+      "España"
+    ]
+  },
+  {
+    "id": "jorge-de-gecko",
+    "name": "Jorge de Gecko",
+    "avatar": null,
+    "descents": 1,
+    "days": 1,
+    "first": "2025-03-18",
+    "last": "2025-03-18",
+    "rivers": 1,
+    "km": 5,
     "countries": [
       "España"
     ]
