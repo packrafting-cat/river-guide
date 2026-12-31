@@ -42,4 +42,17 @@ export function podiums(events, expeditions, profiles, year) {
   for (const x of expeditions) if (x.status === 'hecha' && String(x.start || '').startsWith(`${year}`)) for (const p of new Set(x.companions || [])) if (known.has(p) && !owners.has(p)) n.set(p, (n.get(p) || 0) + 1);
   return [...out, board('expeditions', [...n])];
 }
+/**
+ * Packrafters del año: los tres con mejor puesto medio en todos los podios del año (`boards`, lo que da podiums).
+ * Quien no puntúa en uno cuenta como el siguiente al último. Si empatan de media, deciden los km; si también, comparten escalón.
+ * → [{ id, mean, place }], de mejor a peor. Puede haber más de tres si empatan en el último escalón.
+ */
+export function packrafters(boards) {
+  const used = boards.map((b) => [...b.list, ...b.rest]).filter((r) => r.length), sum = new Map();
+  const km = new Map(boards.filter((b) => b.id === 'km').flatMap((b) => [...b.list, ...b.rest]).map((x) => [x.id, x.v]));
+  for (const id of new Set(used.flat().map((x) => x.id))) sum.set(id, used.reduce((n, r) => n + (r.find((x) => x.id === id)?.place ?? r.length + 1), 0));
+  const better = (a, b) => sum.get(a) - sum.get(b) || (km.get(b) || 0) - (km.get(a) || 0);
+  const ids = [...sum.keys()].sort((a, b) => better(a, b) || a.localeCompare(b, 'es'));
+  return ids.map((id) => ({ id, mean: sum.get(id) / used.length, place: 1 + ids.filter((x) => better(x, id) < 0).length })).filter((x) => x.place <= 3);
+}
 export const years = (events) => [...new Set(events.filter((e) => !e.v).map((e) => String(e.d || '').slice(0, 4)).filter((y) => /^\d{4}$/.test(y)))].sort().reverse();
