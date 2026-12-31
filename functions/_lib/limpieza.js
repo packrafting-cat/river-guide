@@ -27,6 +27,7 @@ export async function sweep(db, now = Date.now()) {
   for (const t of IP_TABLES) await run(t, `UPDATE ${t} SET ip = '' WHERE ip <> '' AND created < ?`, old);
   await run('proposals', 'UPDATE proposals SET iph = NULL WHERE iph IS NOT NULL AND created < ?', old);
   await run('preguntas', 'DELETE FROM preguntas WHERE created < ?', new Date(now - 365 * 24 * HOUR).toISOString());
+  await run('home_invites', 'DELETE FROM home_invites WHERE choice IS NULL AND created < ?', new Date(now - 365 * 24 * HOUR).toISOString());
   await run('fotos', "DELETE FROM fotos WHERE estado = 'subiendo' AND created < ?", new Date(now - 2 * 24 * HOUR).toISOString());
   await run('ai_use', 'DELETE FROM ai_use WHERE ts < ?', now - 24 * HOUR);
   // Lo contado de quien lo ha desactivado (por si algo llegó mientras lo desactivaba).
