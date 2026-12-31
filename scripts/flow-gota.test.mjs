@@ -8,7 +8,7 @@ import { GOTA, gotaFetch, gotaRows, sumRows } from '../functions/_lib/flow-gota.
 import { gaugeStations } from './gauges.mjs';
 import { parseDaily } from './anuario-aforos-historico.mjs';
 import { build, parseSai } from './sai-cantabrico-historico.mjs';
-import { mountFlow } from '../public/js/flow-live.js';
+import { mountFlow, mountFlowStatus } from '../public/js/flow-live.js';
 
 const HOUR = 36e5, T = Math.floor(Date.now() / 6e5) * 6e5;
 const chart = (unit, v, n = 280) => ({ dates: Array.from({ length: n }, (_, i) => new Date(T - (n - i) * 6e5).toISOString().replace('.000Z', '+00:00')), values: Array(n).fill(v), productUnits: unit });
@@ -152,4 +152,33 @@ test('con los datos del repositorio: valor actual, histórico con su hueco, día
 });
 test('cada estación con código ROEA tiene su histórico guardado', async () => {
   for (const src of Object.keys(GOTA)) for (const [id, s] of Object.entries(GOTA[src])) if (s.roea) assert.ok(JSON.parse(await readFile(new URL(`../public/data/caudal-historico/${src}/${id}.json`, import.meta.url), 'utf8')).days.length > 300, `${src} ${id}`);
+});
+
+test('cuenca entera sin datos en GOTA: la API lo dice, la ficha avisa con la web de la confederación y se quita al volver', async () => {
+  const e = env(), LAST = Date.now() - 50 * HOUR;
+  const at = (t) => async (u) => Response.json(String(u).includes('75e6-bddc') ? { dates: [new Date(t).toISOString()], values: [5.4], productUnits: 'm³/s' } : { dates: [], values: [], productUnits: '' });
+  const expire = (key) => e.DB.prepare('UPDATE flow_stations SET fetched = ?1 WHERE key LIKE ?2').bind(Date.now() - 2 * HOUR, key).run();
+  await withFetch(at(LAST), () => call('saih-tajo/AR21?days=1', e));
+  await withFetch(at(LAST), async () => {
+    assert.equal((await call('saih-tajo/AR21?days=1', e)).basinOut, undefined); // una sola estación conocida no basta
+    await call('saih-tajo/31279?days=1', e);
+    const x = await call('saih-tajo/AR21?days=1', e);
+    assert.equal(x.basinOut, true);
+    const d = JSON.parse(await readFile(new URL('../public/data/sections/alberche-california.json', import.meta.url), 'utf8'));
+    globalThis.fetch = async () => ({ json: async () => x });
+    for (const [where, text] of [['page', /no está enviando datos de esta cuenca/], ['map', /fs-mini[\s\S]*El Ministerio no envía datos/]]) {
+      const root = { innerHTML: '', querySelector: () => null };
+      await mountFlowStatus(root, d, where);
+      assert.match(root.innerHTML, text); assert.match(root.innerHTML, /href="https:\/\/saihtajo\.chtajo\.es\/[^"]*"[^>]*>SAIH Tajo ↗/);
+    }
+  });
+  // GOTA caído (error) no es lo mismo: no se le echa la culpa a la cuenca.
+  await expire('saih-tajo:%');
+  await e.DB.prepare("UPDATE flow_stations SET error = 'GOTA: HTTP 500'").bind().run();
+  await withFetch(async () => new Response('', { status: 500 }), async () => assert.equal((await call('saih-tajo/AR21?days=1', e)).basinOut, undefined));
+  // Vuelve otra estación de la cuenca: el aviso se quita también en la que sigue parada.
+  await expire('saih-tajo:31279');
+  await withFetch(at(Date.now() - 2 * HOUR), () => call('saih-tajo/31279?days=1', e));
+  await expire('saih-tajo:AR21');
+  await withFetch(at(LAST), async () => { const x = await call('saih-tajo/AR21?days=1', e); assert.equal(x.error, null); assert.equal(x.basinOut, undefined); });
 });
