@@ -111,6 +111,14 @@ function count(x, n, k, px0, y, { px, color, max, d = 0, tail = '', head = '' })
 const big = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const muted = (pal, alpha = 'c8') => pal.ink + alpha;
 
+/** Medalla en redondo, con su puesto. */
+const METAL = { 1: ['#f5c542', '#3b2a00'], 2: ['#cfd6dc', '#22292e'], 3: ['#d08a4e', '#2f1700'] };
+const MEDAL_SHORT = { descents: 'descensos', km: 'km', rivers: 'ríos', sections: 'tramos', countries: 'países', regions: 'regiones', expeditions: 'expediciones' };
+function medal(x, place, cx, cy, rad, pal) {
+  const on = METAL[place] || [pal.b, pal.bg[0]], ring = rad * 0.8; x.fillStyle = on[0]; x.beginPath(); x.arc(cx, cy, rad, 0, Math.PI * 2); x.fill(); x.strokeStyle = `${on[1]}55`; x.lineWidth = rad * 0.087; x.beginPath(); x.arc(cx, cy, ring, 0, Math.PI * 2); x.stroke();
+  line(x, place, cx, cy + rad * 0.39, { f: F.black, px: Math.round(rad * 1.09), color: on[1], align: 'center', max: rad * 1.3 });
+}
+
 const DRAW = {
   portada(x, s) {
     const { w, pal, bg } = s, hPhoto = 1010;
@@ -123,7 +131,16 @@ const DRAW = {
     const kw = count(x, w.km, s.k(0, 0.42), L - 6, 1270, { px: 236, color: pal.a, max: R - L - 130 });
     line(x, 'km', L + kw + 12, 1270, { f: F.black, px: 76, color: pal.a });
     const cells = [[w.n, many(w.n, 'descenso', 'descensos')], [w.days, many(w.days, 'día', 'días')], [w.rivers, many(w.rivers, 'río', 'ríos')], w.places.length > 1 ? [w.places.length, 'países'] : [w.active, many(w.active, 'mes', 'meses')]];
-    cells.forEach(([n, t], i) => enter(x, s.k(2 + i), () => { const cx = L + (i % 2) * 470, cy = 1320 + (i >> 1) * 160; x.fillStyle = `${pal.ink}40`; x.fillRect(cx, cy, 440, 2); line(x, fmt(n), cx, cy + 104, { f: F.black, px: 104, color: pal.ink, max: 230 }); font(x, F.black, 104); const nw = Math.min(230, x.measureText(fmt(n)).width); line(x, t, cx + nw + 18, cy + 104, { px: 36, color: muted(pal), max: 440 - nw - 18 }); }));
+    const ten = w.medals.length ? [] : w.ranks.list.filter((r) => r.place <= 10), top = w.medals.length ? w.medals.slice(0, 3) : ten, up = top.length ? 1 : 0, num = up ? 94 : 104; // medallas o, sin ellas, sus puestos entre los diez primeros: las cifras se juntan un poco para dejarles sitio
+    cells.forEach(([n, t], i) => enter(x, s.k(2 + i), () => { const cx = L + (i % 2) * 470, cy = 1320 - up * 26 + (i >> 1) * (160 - up * 32); x.fillStyle = `${pal.ink}40`; x.fillRect(cx, cy, 440, 2); line(x, fmt(n), cx, cy + num, { f: F.black, px: num, color: pal.ink, max: 230 }); font(x, F.black, num); const nw = Math.min(230, x.measureText(fmt(n)).width); line(x, t, cx + nw + 18, cy + num, { px: 36, color: muted(pal), max: 440 - nw - 18 }); }));
+    if (!up) return;
+    const rest = Math.max(0, w.medals.length - top.length), end = rest ? R - 100 : R, names = top.map((m) => tr(MEDAL_SHORT[m.id])), size = (px) => { font(x, F.text, px); return names.reduce((a, n) => a + 78 + x.measureText(n).width, 0) + 34 * (names.length - 1); };
+    let px = 40; while (px > 24 && size(px) > end - L) px -= 1; size(px); const wide = names.map((n) => 78 + x.measureText(n).width + 34); // todos los nombres, del mismo tamaño
+    enter(x, s.k(6), () => {
+      x.fillStyle = `${pal.ink}40`; x.fillRect(L, 1546, R - L, 2); line(x, ten.length ? (w.all ? 'Entre los diez primeros' : `En el top 10 de ${w.year}`) : titleOf('podio', w), L, 1590, { px: 30, color: pal.b });
+      let cx = L; top.forEach((m, i) => { medal(x, m.place, cx + 31, 1642, 31, pal); line(x, names[i], cx + 76, 1642 + px * 0.35, { px, color: pal.ink }); cx += wide[i]; });
+      if (rest) line(x, `+${rest}`, R, 1658, { f: F.black, px: 44, color: pal.a, align: 'right', max: 90 });
+    });
   },
   lugares(x, s) {
     const { w, pal } = s; let y = s.heading();
@@ -279,9 +296,7 @@ const DRAW = {
   podio(x, s) {
     const { w, pal } = s; let y = s.heading() + 6; const list = w.medals.slice(0, 6), now = !w.all && Number(w.year) >= new Date().getFullYear();
     list.forEach((m, i) => enter(x, s.k(i), () => {
-      const cx = L + (i % 2) * 470, cy = y + (i >> 1) * 128, on = { 1: ['#f5c542', '#3b2a00'], 2: ['#cfd6dc', '#22292e'], 3: ['#d08a4e', '#2f1700'] }[m.place];
-      x.fillStyle = on[0]; x.beginPath(); x.arc(cx + 46, cy + 50, 46, 0, Math.PI * 2); x.fill(); x.strokeStyle = `${on[1]}55`; x.lineWidth = 4; x.beginPath(); x.arc(cx + 46, cy + 50, 37, 0, Math.PI * 2); x.stroke();
-      line(x, m.place, cx + 46, cy + 68, { f: F.black, px: 50, color: on[1], align: 'center', max: 60 });
+      const cx = L + (i % 2) * 470, cy = y + (i >> 1) * 128; medal(x, m.place, cx + 46, cy + 50, 46);
       line(x, fmt(m.v), cx + 112, cy + 46, { f: F.black, px: 48, color: pal.ink, max: 320 }); line(x, MEDALS[m.id], cx + 112, cy + 88, { px: 32, color: muted(pal), max: 320 });
     }));
     if (list.length) { y += Math.ceil(list.length / 2) * 128 + 10; if (now) { line(x, 'Provisional hasta que acabe el año.', L, y + 24, { px: 30, color: muted(pal) }); y += 50; } y += 20; }

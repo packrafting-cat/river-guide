@@ -1,4 +1,5 @@
 // Wrapped del año (/wrapped/): cifras, lugares, aventuras y lo que se puede cambiar.
+import { podiums } from '../public/js/podios-model.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
@@ -47,11 +48,15 @@ test('todos los años juntos', () => {
   assert.deepEqual([w.all, w.km, w.ever.years.map((y) => y.y)], [true, 900, ['2025', '2026']]);
   assert.deepEqual(wrapped(cal, people[1], people, trips, 'todos').adventures.map((a) => a.years), [['2026'], ['2026'], ['2026']]);
 });
-test('medallas y comparativa: con pocos compañeros no se compara, y la titular no compite', () => {
+test('medallas y comparativa: con pocos compañeros no se compara, y la titular solo ve medallas en el suyo', () => {
   const many = [...people, ...['a', 'b', 'c', 'd', 'e'].map((id) => ({ id, name: id }))], c2 = [...cal, ...['a', 'b', 'c', 'd', 'e'].map((id) => row('2026-06-01', 'Tay', 2, { p: [id] }))];
   assert.equal(wrapped(cal, people[1], people, trips, '2026').versus, null);
   const w = wrapped(c2, many[1], many, trips, '2026'); assert.ok(w.medals.some((m) => m.id === 'km' && m.place === 1)); assert.ok(w.versus[0].beats > 0.8 && w.versus[0].mine > w.versus[0].mean);
-  assert.equal(wrapped(c2, many[0], many, trips, '2026').medals.length, 0);
+  // La titular ve las suyas en su Wrapped, contando solo lo que remó, y no le quita el puesto a nadie en el de los demás.
+  const own = wrapped(c2, many[0], many, trips, '2026'); assert.equal(own.medals.find((m) => m.id === 'km')?.v, Math.round(own.km));
+  // Cada uno, con su puesto: contando a la titular solo en el suyo.
+  assert.equal(own.ranks.list[0].place, 1); assert.equal(w.ranks.list.find((r) => r.id === 'km').place, 1); assert.equal(own.ranks.of, w.ranks.of + 1);
+  assert.ok(!podiums(c2, trips, many, '2026').some((p) => p.list.some((x) => x.id === many[0].id)));
 });
 test('año anterior, estrenos, el más largo y el reto', () => {
   const now = new Date(2026, 11, 27), c2 = [...cal, row('2025-06-01', 'Segre', 3, { p: ['leo'], cs: ['España', 'Catalunya'] })], w = wrapped(c2, people[1], people, trips, '2026', now);
