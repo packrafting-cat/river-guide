@@ -16,8 +16,9 @@ on:
     branches: ['claude/lluvia*']
     paths: ['scripts/lluvia/**', '.github/workflows/lluvia.yml']
 
+# Una rama de pruebas tiene su propia cola: si no, una prueba larga retrasa los mapas de verdad.
 concurrency:
-  group: lluvia
+  group: lluvia-${{ github.ref }}
 
 permissions:
   contents: write
@@ -40,6 +41,9 @@ jobs:
           if git ls-remote --exit-code --heads "$URL" datos-lluvia >/dev/null; then git clone -q --depth 1 --branch datos-lluvia "$URL" ../datos
           else [ $? -eq 2 ] || exit 1; git init -q ../datos; git -C ../datos remote add origin "$URL"; fi
       - run: python3 scripts/lluvia/mapas.py ../datos
+      # Aparte y con límite: si el viento falla o se atasca, la lluvia se guarda igual y quedan los mapas de viento de antes.
+      - name: Viento
+        run: timeout -k 10 480 python3 scripts/lluvia/mapas.py ../datos --viento || echo '::warning::sin viento nuevo'
       - name: Guardar para la vista previa
         if: github.ref != 'refs/heads/main'
         run: |
