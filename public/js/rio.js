@@ -12,7 +12,9 @@ const el = document.getElementById('rio-map');
 const secs = (data.map || []).filter((s) => s.s);
 if (el && window.L && secs.length) {
   const mains = mainLayers(L);
-  const map = L.map(el, { layers: [mains.byId.topo], scrollWheelZoom: false });
+  // En las expediciones, de entrada el topográfico claro (pedido por Sergi, 31/12/2026); en el resto, el de siempre.
+  const base = el.closest('.exp-page') ? 'esri' : 'topo';
+  const map = L.map(el, { layers: [mains.byId[base]], scrollWheelZoom: false });
   L.control.layers(mains.named, null, { position: 'topright' }).addTo(map);
   map.on('focus click', () => map.scrollWheelZoom.enable());
   map.on('blur mouseout', () => map.scrollWheelZoom.disable());
