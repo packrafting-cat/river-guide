@@ -26,3 +26,21 @@ export function expeditionData({ ids, entries, start, end, has, fix = (id) => id
   const days = [...log.values()].sort((a, b) => a.d.localeCompare(b.d) || own.indexOf(a.id) - own.indexOf(b.id));
   return { ids: own, descents, log: days.map(({ p, f, ...x }) => ({ ...x, ...(p.length ? { p } : {}), ...(f.length ? { f } : {}) })) };
 }
+
+/**
+ * Subexpediciones: las filas con «Dentro de» van en su expedición (parts), con todos sus datos. Tienen su propia página y su tarjeta,
+ * pero sus km y descensos ya están en los de la grande: en los totales solo se suma la lista de arriba.
+ * Si la expedición no está publicada, la fila se queda como una más.
+ */
+export function nestParts(list) {
+  const top = new Map(list.filter((e) => !e.within).map((e) => [e.id, e]));
+  const out = [];
+  for (const { within, ...e } of list) {
+    const up = within && top.get(within);
+    if (up) (up.parts ||= []).push(e); else out.push(top.get(e.id) || e);
+  }
+  for (const e of out) e.parts?.sort((a, b) => (a.start || '').localeCompare(b.start || ''));
+  return out;
+}
+/** Todas las expediciones, cada subexpedición detrás de la suya y con inside: { id, name }. */
+export const flatExpeditions = (list) => list.flatMap((e) => [e, ...(e.parts || []).map((x) => ({ ...x, inside: { id: e.id, name: e.name } }))]);
