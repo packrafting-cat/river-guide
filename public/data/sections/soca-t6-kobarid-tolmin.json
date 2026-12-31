@@ -197,5 +197,11 @@
     "max": 3.5,
     "text": "2,5–3,5 h",
     "basis": "pendiente media de 2,9 m/km y dificultad"
+  },
+  "shuttle": {
+    "car": {
+      "km": 15.6,
+      "min": 16
+    }
   }
 }

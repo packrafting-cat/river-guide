@@ -289,6 +289,12 @@
     "text": "3–4 h",
     "basis": "pendiente media de 8,4 m/km y dificultad"
   },
+  "shuttle": {
+    "car": {
+      "km": 13.9,
+      "min": 14
+    }
+  },
   "variants": [
     {
       "id": "noguera-pallaresa-rialp-sort",

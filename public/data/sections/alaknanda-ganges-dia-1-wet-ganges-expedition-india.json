@@ -247,5 +247,11 @@
     "top": 16.3,
     "src": "gpx"
   },
-  "durationEst": null
+  "durationEst": null,
+  "shuttle": {
+    "car": {
+      "km": 34.4,
+      "min": 52
+    }
+  }
 }

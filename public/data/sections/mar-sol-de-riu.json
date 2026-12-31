@@ -105,5 +105,11 @@
     "max": 1,
     "text": "0,5–1 h",
     "basis": "aguas sin corriente"
+  },
+  "shuttle": {
+    "foot": {
+      "km": 0.7,
+      "min": 9
+    }
   }
 }

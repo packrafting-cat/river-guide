@@ -1,6 +1,6 @@
 {
  "pages": 6239,
- "missing": 6131,
+ "missing": 6141,
  "list": [
   {
    "t": "Menú",
@@ -939,6 +939,18 @@
    "example": "/paises/chequia/bohemia-central/"
   },
   {
+   "t": "(whitewater.guide)",
+   "pages": 32,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/aoos/middle-aoos-de-palioseli-a-konitsa/"
+  },
+  {
    "t": "Curro González",
    "pages": 31,
    "langs": [
@@ -1009,18 +1021,6 @@
     "pl"
    ],
    "example": "/rios/ahansal/ahansal-integral/"
-  },
-  {
-   "t": "(whitewater.guide)",
-   "pages": 29,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/aoos/middle-aoos-de-palioseli-a-konitsa/"
   },
   {
    "t": "Cesar Pasadas",
@@ -2019,6 +2019,30 @@
    "example": "/paises/francia/auvernia-rodano-alpes/"
   },
   {
+   "t": "≈ 15 min",
+   "pages": 17,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/alagon/s7-el-batan-rincon-del-obispo/"
+  },
+  {
+   "t": "(Eaux-Vives)",
+   "pages": 17,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/allier/p19-dallet-joze/"
+  },
+  {
    "t": "Oberer",
    "pages": 17,
    "langs": [
@@ -2343,6 +2367,18 @@
    "example": "/paises/noruega/"
   },
   {
+   "t": "≈ 10 min",
+   "pages": 16,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/ahansal/gite-catedral-tilloguite/"
+  },
+  {
    "t": "Waldschlucht",
    "pages": 16,
    "langs": [
@@ -2353,18 +2389,6 @@
     "pl"
    ],
    "example": "/rios/albula/bellaluna-filisur-rm11/"
-  },
-  {
-   "t": "(Eaux-Vives)",
-   "pages": 16,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/allier/p19-dallet-joze/"
   },
   {
    "t": "RiverApp: II-III",
@@ -2895,7 +2919,7 @@
    "example": "/paises/italia/"
   },
   {
-   "t": "(whitewater.guide).",
+   "t": "≈ 20 min",
    "pages": 12,
    "langs": [
     "en",
@@ -2904,7 +2928,7 @@
     "it",
     "pl"
    ],
-   "example": "/rios/ancares/vilarbon-moreda/"
+   "example": "/rios/alagon/camping-francia-cabaloria/"
   },
   {
    "t": "Rivermap · Lower",
@@ -3568,30 +3592,6 @@
   },
   {
    "t": "Trun - Tavanasa",
-   "pages": 11,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
-  },
-  {
-   "t": "Tavanasa - Rueun",
-   "pages": 11,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
-  },
-  {
-   "t": "Rueun - Ilanz",
    "pages": 11,
    "langs": [
     "en",

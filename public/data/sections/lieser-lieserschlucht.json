@@ -98,10 +98,16 @@
     ]
   },
   "profileRef": null,
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
+  "image": "https://lh3.googleusercontent.com/pw/AP1GczPkoTGwra32CIonefcyiKeELevcJeGjUi59QhgqQuvUWwVKwp7vuedT6CuG7S5YnLTNjVrG2H48Exm91gWAO7c9Regy64kf44NyJq56WyJjThrK3UhT",
+  "imageFull": "https://lh3.googleusercontent.com/pw/AP1GczPkoTGwra32CIonefcyiKeELevcJeGjUi59QhgqQuvUWwVKwp7vuedT6CuG7S5YnLTNjVrG2H48Exm91gWAO7c9Regy64kf44NyJq56WyJjThrK3UhT",
+  "gallery": [
+    "https://lh3.googleusercontent.com/pw/AP1GczPkoTGwra32CIonefcyiKeELevcJeGjUi59QhgqQuvUWwVKwp7vuedT6CuG7S5YnLTNjVrG2H48Exm91gWAO7c9Regy64kf44NyJq56WyJjThrK3UhT",
+    "https://lh3.googleusercontent.com/pw/AP1GczPHEHSXvJ-mZ9MqeeiDudVCf6sD2U4OmkHNJEpyVg-_iIBYuQoU80mV8Ks4qLo3dqHFeyOIap2VZvpycwvCLJBFVbFhhtucKhk2JQZ6cY7aI0Kqqlth",
+    "https://lh3.googleusercontent.com/pw/AP1GczP5RaJHs3LKHmI-SYxl5hozckYYXIP-Lq7z8gr44eyC9bTdJ-f5FZwUqqdzk4u0ShKC0a0zA7-Fi330geSlFehNcrTae42EMEYLrMUv45z6fvVWxNjW"
+  ],
+  "albums": [
+    "https://photos.app.goo.gl/QthVg6Ze5S52ikKh6"
+  ],
   "imageCaption": null,
   "imageAlt": null,
   "videos": null,
