@@ -3,7 +3,7 @@
 .vs { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; overflow: hidden; }
 .vs::backdrop { background: none; }
 .vs-dim { position: absolute; inset: 0; width: 100%; height: 100%; }
-.vs-shade { fill: rgba(6, 20, 30, .74); fill-rule: evenodd; } .vs-ring { fill: none; stroke: #2ccdc4; stroke-width: 3; }
+.vs-shade { fill: rgba(6, 20, 30, .74); fill-rule: evenodd; } .vs-clear .vs-shade { fill: rgba(6, 20, 30, .3); } .vs-ring { fill: none; stroke: #2ccdc4; stroke-width: 3; }
 .vs-card { position: absolute; box-sizing: border-box; width: min(400px, calc(100vw - 24px)); padding: 8px 16px 16px; border-radius: 16px; background: #fff; color: #0f1f2a; box-shadow: 0 12px 40px rgba(0, 0, 0, .45); }
 .vs-head { display: flex; align-items: center; justify-content: space-between; } .vs-step { margin: 0; font-size: 14px; color: #52626c; }
 .vs-quit { min-width: 44px; min-height: 44px; padding: 0 4px; border: 0; background: none; color: #52626c; font: inherit; font-size: 15px; text-decoration: underline; cursor: pointer; }
