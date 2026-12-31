@@ -66,8 +66,8 @@
   "key": "95d7a685f4aa",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 2,
-  "at": "2026-12-31T13:53:17.566Z"
+  "tries": 3,
+  "at": "2026-12-31T18:55:16.962Z"
  },
  "rm-4808": {
   "key": "9cd9f4bd1262",
@@ -87,8 +87,8 @@
   "key": "ce5ccc6b50c0",
   "status": "fail",
   "error": "el embarque está a 0.5 km del río",
-  "tries": 2,
-  "at": "2026-12-31T14:43:33.045Z"
+  "tries": 3,
+  "at": "2026-12-31T18:55:28.470Z"
  },
  "rm-4871": {
   "key": "bec8181c276b",
@@ -122,8 +122,8 @@
   "key": "5caab16b89b4",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 2,
-  "at": "2026-12-31T14:43:27.461Z"
+  "tries": 3,
+  "at": "2026-12-31T18:55:23.000Z"
  },
  "rm-5206": {
   "key": "fb46d6326de3",

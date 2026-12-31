@@ -607,6 +607,22 @@
     ]
   },
   {
+    "id": "alvaro",
+    "name": "Alvaro",
+    "avatar": null,
+    "descents": 15,
+    "days": 13,
+    "first": "2024-06-03",
+    "last": "2026-11-20",
+    "rivers": 11,
+    "km": 175,
+    "countries": [
+      "Italia",
+      "Francia",
+      "India"
+    ]
+  },
+  {
     "id": "ester",
     "name": "Ester",
     "avatar": null,
@@ -793,22 +809,6 @@
     "km": 130,
     "countries": [
       "España"
-    ]
-  },
-  {
-    "id": "alvaro",
-    "name": "Alvaro",
-    "avatar": null,
-    "descents": 9,
-    "days": 7,
-    "first": "2024-06-03",
-    "last": "2026-11-20",
-    "rivers": 7,
-    "km": 45,
-    "countries": [
-      "Italia",
-      "Francia",
-      "India"
     ]
   },
   {
