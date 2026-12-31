@@ -359,7 +359,7 @@ function openAvatar(id) {
 $('#av-load').addEventListener('click', async () => {
   const u = $('#av-album').value; if (!u) return;
   $('#av-msg').textContent = 'Cargando el álbum…'; $('#av-grid').innerHTML = '';
-  const j = await fetch(`/api/album?u=${encodeURIComponent(u)}`).then((r) => r.json()).catch(() => ({ error: 'sin conexión' }));
+  const j = await fetch(`/api/album?todas=1&u=${encodeURIComponent(u)}`).then((r) => r.json()).catch(() => ({ error: 'sin conexión' }));
   if (j.error) { $('#av-msg').textContent = `No se pudo abrir: ${j.error}`; return; }
   const photos = (j.photos || []).filter((p) => !p.v);
   $('#av-msg').textContent = `${photos.length} fotos de «${j.title || 'álbum'}». Toca la que quieras (se recorta en círculo).`;

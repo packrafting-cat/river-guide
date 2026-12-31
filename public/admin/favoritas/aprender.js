@@ -6,8 +6,8 @@ export const HACEN_FALTA = 200, DE_CADA = 40, REPASO = 20;
 /** Por debajo de este acierto no se propone nada: 0,5 es echarlo a suertes. */
 export const ACIERTO = 0.65;
 
-/** Lo que enseña: con nivel, sí; descartada, no. Estar en un calendario no cuenta: muchas candidatas se cargaron de golpe. */
-export const ejemplos = (marcas) => marcas.filter((m) => m.nivel !== 0);
+/** Lo que enseña: con nivel, sí; descartada, no. Descartada por un defecto no cuenta: la escena podía gustar. Estar en un calendario no cuenta: muchas candidatas se cargaron de golpe. */
+export const ejemplos = (marcas) => marcas.filter((m) => m.nivel > 0 || (m.nivel < 0 && !m.defecto));
 /** { si, no, n, faltan, texto } */
 export function progreso(marcas) {
   const l = ejemplos(marcas), si = l.filter((m) => m.nivel > 0).length, no = l.length - si, a = Math.max(0, DE_CADA - si), b = Math.max(0, DE_CADA - no), faltan = Math.max(HACEN_FALTA - l.length, a + b, 0);

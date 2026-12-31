@@ -3,6 +3,7 @@
  *   GET    /api/fotos?ctx=tramo:<id>       → { fotos } públicas
  *   GET    /api/fotos/como                 → { client, casa: 'socio' | 'app' | '', google, club, directo, app, socio, cuenta } cómo puede subir quien pregunta
  *   GET    /api/fotos/mias · /ver/<id>     las suyas (con cid si no hay cuenta) y la imagen de las que no son públicas
+ *   GET    /api/fotos/ocultas              → { k } las que el equipo ha escondido de la app: el final de su dirección
  *   POST   /api/fotos/club                 { code } el socio da el permiso de su cuenta, una vez · DELETE lo quita
  *   POST   /api/fotos/subir                { ctx, type, size, web, w, h, t, vis, pie, casa?, cid } → { id, orig, web } direcciones de subida. casa «app»: al Drive de la guía
  *   POST   /api/fotos/subir/<id>           { orig, web, cid } ya han llegado
@@ -20,6 +21,7 @@ import { activar, crearLlave, delegada, estadoLlave, olvidar, tokenSocio } from 
 import { pasar } from '../../_lib/escudo.js';
 import { isTrusted } from '../../_lib/confianza.js';
 import { isMember } from '../../_lib/references.js';
+import { clavesOcultas } from '../../_lib/ocultas.js';
 import { abrir, cambiar, cerrar, conectado, conectar, cuentaApp, desconectar, ensureFotos, ipOf, mias, pendientes, publicas, quitar, retirar, revisar, ver } from '../../_lib/fotos.js';
 
 const json = (data, status = 200, cache = 'no-store') => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': cache } });
@@ -70,6 +72,7 @@ export async function onRequest({ request, env, params }) {
       try { await tokenSocio(db, env, address); } catch (e) { return json({ error: `No funciona todavía. ${String(e.message).slice(0, 300)}` }, 409); }
       return json({ ...(b.accion === 'activar' ? await activar(db, true) : await estadoLlave(db)), probada: address });
     }
+    if (que === 'ocultas' && m === 'GET') return json(await clavesOcultas(db), 200, 'public, max-age=60');
     const who = await whoami(request, env), quien = await identity(request, env, m === 'GET' ? request.headers.get('x-rg-cid') : b.cid);
     const google = async () => (env.GOOGLE_CLIENT_SECRET && who?.id && env.EMAIL_SECRET ? (await googleOf(db, env, who.id))?.address || '' : '');
     const socio = !!who?.id && await isMember(db, who.id);

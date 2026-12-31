@@ -13,6 +13,7 @@ test('cuántas faltan: 200 y al menos 40 de cada; las candidatas a calendario no
   assert.deepEqual([progreso(m(100, 60)).faltan, progreso(m(100, 100)).faltan, progreso(m(195, 5)).faltan, progreso(m(190, 5)).faltan], [40, 0, 35, 35]);
   assert.match(progreso(m(195, 5)).texto, /faltan 35 fotos; entre ellas, al menos 35 descartadas\.$/); assert.match(progreso(m(100, 99)).texto, /falta 1 foto\.$/); assert.equal(progreso(m(100, 100)).texto, '');
 });
+test('una descartada por borrosa o por otro defecto no enseña nada; con nivel, sí', () => assert.equal(ejemplos([{ nivel: -1 }, { nivel: -1, defecto: 'borrosa' }, { nivel: 0, defecto: 'otro' }, { nivel: 2, defecto: 'otro' }]).length, 2));
 test('aprende un gusto y lo aplica a fotos que no ha visto', async () => {
   const x = await aprender(muchas(220, 5)); assert.ok(x.acierto > 0.8, `acierto ${x.acierto}`);
   const l = muchas(200, 5), p = l.map((e) => puntuar(x, e.v)); assert.ok(acierto(p, l.map((e) => e.si)) > 0.8);

@@ -68,7 +68,7 @@ $('#more').onclick=()=>{showAll=true;document.querySelectorAll('#albums .alb').f
 $('#order').onchange=()=>{albumGeneration++;days=sortDays(days,$('#order').value);renderDays();loadDays()};
 const albumCache=new Map();
 function album(u,fresh){
- if(!albumCache.has(u))albumCache.set(u,fetch('/api/album?u='+encodeURIComponent(u),fresh?{cache:'reload'}:{}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw Error(j.error||'no se pudo abrir');return {url:u,cut:(j.photos||[]).length>=FULL,photos:(j.photos||[]).filter(p=>!p.v&&url(p.u))}}).catch(e=>{albumCache.delete(u);return {url:u,error:e.message,photos:[]}}));
+ if(!albumCache.has(u))albumCache.set(u,fetch('/api/album?todas=1&u='+encodeURIComponent(u),fresh?{cache:'reload'}:{}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw Error(j.error||'no se pudo abrir');return {url:u,cut:(j.photos||[]).length>=FULL,photos:(j.photos||[]).filter(p=>!p.v&&url(p.u))}}).catch(e=>{albumCache.delete(u);return {url:u,error:e.message,photos:[]}}));
  return albumCache.get(u);
 }
 /** Lee los álbumes de un día y se queda con sus fotos. */

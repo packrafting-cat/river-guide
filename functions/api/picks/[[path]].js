@@ -2,12 +2,13 @@
  * Fotos elegidas con el asistente (/admin/fotos/): imagen destacada y galería de cada tramo.
  * Solo se guarda lo mínimo: las URL directas de Google Fotos (lh3…, sin sufijo de tamaño).
  *
- *   GET    /api/picks          → { picks: { <clave>: { row, feature, gallery[], updated } } }  (público)
+ *   GET    /api/picks          → { picks: { <clave>: { row, feature, gallery[], updated } } }  (público), sin las escondidas de la app (_lib/ocultas.js); con «?todas», también esas
  *   PUT    /api/picks/<clave>  → guarda { row, feature, gallery[] }        (requiere la zona «fotos»)
  *   DELETE /api/picks/<clave>  → borra (deshacer)                          (requiere la zona «fotos»)
  *
  * <clave> es el id fijo del tramo o «fila-N» si la fila no tiene id.
  */
+import { ocultas } from '../../_lib/ocultas.js';
 import { deny } from '../../_lib/auth.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
@@ -30,8 +31,8 @@ export async function onRequest({ request, env, params }) {
 
   if (m === 'GET' && !key) {
     const { results } = await db.prepare('SELECT key, row, feature, gallery, updated, force FROM picks').all();
-    const picks = {};
-    for (const r of results) picks[r.key] = { row: r.row, feature: r.feature, gallery: JSON.parse(r.gallery || '[]'), updated: r.updated, ...(r.force ? { force: 1 } : {}) };
+    const picks = {}, es = new URL(request.url).searchParams.has('todas') ? () => false : await ocultas(db);
+    for (const r of results) picks[r.key] = { row: r.row, feature: r.feature && es({ src: r.feature }) ? null : r.feature, gallery: JSON.parse(r.gallery || '[]').filter((u) => !es({ src: u })), updated: r.updated, ...(r.force ? { force: 1 } : {}) };
     return json({ picks });
   }
   if (m === 'GET' && key === 'auth') {
