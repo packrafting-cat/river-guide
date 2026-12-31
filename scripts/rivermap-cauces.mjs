@@ -39,6 +39,15 @@ export async function writeRiverMapTracksLayer(out) {
   return Object.keys(layer).length;
 }
 
+/**
+ * Tramos cuyo cauce lleva otro nombre en OpenStreetMap y que alguien que conoce el río ha confirmado: no se les exige el
+ * nombre, pero sí el resto (extremos junto al río, aguas abajo y longitud plausible).
+ */
+const CONFIRMED = {
+  'rm-5043': 'Irati, de Chalet Pedro al embalse de Irabia (confirmado por Sergi el 31/12/2026)',
+};
+export const nameCheck = (id) => (Object.hasOwn(CONFIRMED, id) ? { dataSource: 'RiverMap' } : { strictTrack: true });
+
 /** Tramos publicados que RiverMap da sin trazado. */
 export const withoutPath = (sections, paths) => sections.filter((s) => !(paths[s.uuid]?.length > 1));
 
@@ -51,7 +60,7 @@ async function main() {
   if (!list.length || !paths) { console.log('RiverMap: sin datos publicados; no se calcula nada.'); return; }
   const todo = withoutPath(list, paths);
   const cacheFile = path.join(cache, 'rivermap-cauces.json');
-  const ok = await updateTracks(todo.filter((s) => s.p && s.e).map((s) => ({ id: s.id, river: s.r, start: s.p, end: s.e, kind: 'river', km: s.k || null, strictTrack: true })),
+  const ok = await updateTracks(todo.filter((s) => s.p && s.e).map((s) => ({ id: s.id, river: s.r, start: s.p, end: s.e, kind: 'river', km: s.k || null, ...nameCheck(s.id) })),
     { outDir: dirOf(cache), cacheFile, max, budgetMin: 6, maxWaitH: 24 * 30 });
   const state = await readJson(cacheFile, {});
   const review = todo.filter((s) => !ok.has(s.id)).map((s) => ({ id: s.id, rm: s.rm, r: s.r, s: s.s, c: s.c, p: s.p, e: s.e || null,
