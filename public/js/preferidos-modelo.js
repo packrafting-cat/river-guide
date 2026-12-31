@@ -1,7 +1,9 @@
 // «Elige tus ríos»: categorías, puntos y top de la comunidad. Sin DOM: lo usan la página /participa/ y la API /api/preferidos.
 export const SIZE = 5;
-/** Personas que hacen falta para enseñar el top de una categoría. */
-export const MIN_VOTERS = 5;
+/** Personas que hacen falta para enseñar el top de una categoría: se ve desde la primera (Sergi, 31/12/2026). */
+export const MIN_VOTERS = 1;
+/** Para el premio del año sí hacen falta cinco: con menos sería el gusto de una o dos personas. */
+export const MIN_AWARD = 5;
 /** Cuántos puestos se enseñan. */
 export const SHOWN = 10;
 /** Primer año con premios. El resultado se guarda al acabar el año y el top sigue abierto. */

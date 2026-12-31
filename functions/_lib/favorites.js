@@ -6,7 +6,7 @@
  * Por defecto se enseña siempre, también el que se eligió cuando era privado (Sergi, 23/12/2026): la página lo avisa y se
  * puede retirar. «top5-ver:<uid>» → { show: false } guarda quién ha pedido que no salga.
  */
-import { CATS, FIRST_AWARDS, SIZE, catOf, fits, rank, riverId } from '../../public/js/preferidos-modelo.js';
+import { CATS, FIRST_AWARDS, MIN_AWARD, SIZE, catOf, fits, rank, riverId } from '../../public/js/preferidos-modelo.js';
 import { photoId } from './companion-photos.js';
 import { ownerOf, publicFichaOf } from './links.js';
 
@@ -70,7 +70,7 @@ export async function closeYear(db, tops, now) {
   if (year < FIRST_AWARDS || await db.prepare('SELECT 1 AS x FROM top_awards WHERE year = ? LIMIT 1').bind(year).first()) return;
   // La fila «_» marca el año como cerrado aunque ninguna categoría haya llegado al mínimo.
   await db.batch([db.prepare("INSERT OR IGNORE INTO top_awards VALUES (?, '_', 0, '', 0, 0)").bind(year),
-    ...Object.entries(tops).flatMap(([cat, t]) => (t.top || []).slice(0, SIZE).map((x, i) => db.prepare('INSERT OR IGNORE INTO top_awards VALUES (?, ?, ?, ?, ?, ?)').bind(year, cat, i + 1, x.item, x.points, t.voters)))]);
+    ...Object.entries(tops).flatMap(([cat, t]) => (t.voters >= MIN_AWARD ? t.top || [] : []).slice(0, SIZE).map((x, i) => db.prepare('INSERT OR IGNORE INTO top_awards VALUES (?, ?, ?, ?, ?, ?)').bind(year, cat, i + 1, x.item, x.points, t.voters)))]);
 }
 export async function awardsByYear(db) {
   const out = {};

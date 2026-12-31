@@ -45,9 +45,10 @@ async function site(...people) {
   return { env, sql, go: call(api, 'preferidos'), com: call(community, 'community') };
 }
 
-test('puntos: 5 al primero y 1 al quinto; el top se abre con 5 personas y los empates comparten puesto', () => {
+test('puntos: 5 al primero y 1 al quinto; el top se abre con la primera persona y los empates comparten puesto', () => {
   const v = (uid, ...items) => items.map((item, i) => ({ uid, item, pos: i + 1 }));
-  assert.deepEqual(rank([...v('a', 'x'), ...v('b', 'x'), ...v('c', 'x'), ...v('d', 'x')]), { voters: 4, top: null });
+  assert.deepEqual(rank([]), { voters: 0, top: null });
+  assert.deepEqual(rank(v('a', 'x')), { voters: 1, top: [{ item: 'x', points: 5, n: 1, place: 1 }] });
   const r = rank([...v('a', 'x', 'y'), ...v('b', 'y', 'x'), ...v('c', 'z'), ...v('d', 'z'), ...v('e', '1', '2', '3', '4', 'w')]);
   assert.equal(r.voters, 5);
   assert.deepEqual(r.top.slice(0, 3).map((x) => [x.item, x.points, x.place]), [['z', 10, 1], ['x', 9, 2], ['y', 9, 2]]);
@@ -87,7 +88,7 @@ test('público: sin nombres ni cuentas, y las que se dan de baja dejan de contar
   assert.equal(r.j.cats.tramo.top, null); assert.equal(r.j.figures.choosers, 5);
   assert.doesNotMatch(JSON.stringify(r.j), /"(uid|a1|b1)"/);
   await deleteAccount(env.DB, 'a1');
-  assert.deepEqual((await go('')).j.cats.rio, { voters: 4, top: null });
+  assert.deepEqual((await go('')).j.cats.rio, { voters: 4, top: [{ item: 'ara', points: 20, n: 4, place: 1 }] });
 });
 
 test('en la ficha pública solo sale cuando el equipo comprueba que la cuenta es de esa persona', async () => {
@@ -134,6 +135,7 @@ test('por defecto se enseña siempre el top 5; el quitado y el descartado, no', 
 
 test('premios: se guarda el año que acaba, una sola vez, y desde 2027', async () => {
   const p = ['a2', 'b2', 'c2', 'd2', 'e2'], { go, env } = await site(...p), db = env.DB;
+  await go('mios', 'a2', 'PUT', { cat: 'tramo', items: ['ara-t1'] }); // con menos de cinco personas se ve, pero no hay premio
   for (const x of p) await go('mios', x, 'PUT', { cat: 'rio', items: ['ara'] });
   await closeYear(db, await tops(db), '2027-06-01T00:00:00Z');
   assert.deepEqual(await awardsByYear(db), {}, 'no hay premios de 2026');
