@@ -30,7 +30,10 @@
 .bv-foot > :first-child { justify-self: start; } .bv-foot > :last-child { grid-column: 3; justify-self: end; } .bv-dots { grid-column: 2; display: flex; gap: 6px; }
 .bv-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line, #c9d5db); } .bv-dots i.on { background: #19a7a0; }
 .bv :focus-visible, .bv-resume :focus-visible { outline: 3px solid #19a7a0; outline-offset: 2px; } .bv h2:focus-visible { outline: none; }
-@media (max-height: 620px) { .bv-art { height: 76px; font-size: 34px; } }
+/* Primera ficha: foto de portada de packrafting.cat, con velo solo en la esquina, para no tapar caras y que se lea «1 de 5». */
+.bv-art.has-photo { position: relative; display: block; height: clamp(152px, 41.7vw, 200px); padding: 0; } .bv-art.has-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.bv-art.has-photo::after { content: ""; position: absolute; inset: 0 auto auto 0; width: 110px; height: 72px; background: radial-gradient(ellipse farthest-side at 30px 28px, rgba(11, 34, 48, .85) 45%, transparent); }
+@media (max-height: 620px) { .bv-art { height: 76px; font-size: 34px; } .bv-art.has-photo { height: 112px; } }
 /* Fichas que eligen el mapa: la cabecera es un mapa de ejemplo con lo marcado. */
 .bv-art.has-map { display: block; padding: 0; background: #dfe7e4; } .bv-map { position: relative; width: 100%; height: 100%; overflow: hidden; }
 .bv-map::after { content: ""; position: absolute; inset: 0 0 auto; height: 60px; background: linear-gradient(rgba(11, 34, 48, .85), rgba(11, 34, 48, .6) 60%, transparent); }

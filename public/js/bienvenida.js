@@ -33,7 +33,7 @@ function detour(text, href) {
 }
 let styles;
 const css = () => (styles ||= new Promise((done) => {
-  const l = el('link'); l.rel = 'stylesheet'; l.href = '/css/bienvenida.css?v=3'; l.onload = l.onerror = done; document.head.append(l);
+  const l = el('link'); l.rel = 'stylesheet'; l.href = '/css/bienvenida.css?v=4'; l.onload = l.onerror = done; document.head.append(l);
 }));
 
 const get = (url) => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -54,7 +54,14 @@ let found = null; // lo que había en la cuenta al entrar
 let mapa; // bienvenida-mapa.js, cargado al abrir
 /** Ficha que elige algo del mapa. Si el módulo no llega, se manda a Ajustes. */
 const mapCard = (title, card) => ({ icon: '🗺️', title, art: () => mapa?.preview(), body: (_, art) => mapa?.[card](art) || [el('p', '', anchor('', 'Elígelo en Ajustes', '/ajustes/'))] });
-const HELLO = { icon: '🛶', title: 'Te damos la bienvenida', next: 'Empezar', body: (go) => [
+/** Foto de portada de packrafting.cat. Si no llega, queda el icono sobre el degradado. */
+function photo(art) {
+  const i = el('img'); i.alt = ''; i.width = 960; i.height = 400; i.decoding = 'async';
+  i.onerror = () => { if (i.isConnected) { art.classList.remove('has-photo'); art.replaceChildren(HELLO.icon); } };
+  i.src = '/img/bienvenida.webp';
+  return i;
+}
+const HELLO = { icon: '🛶', photo, title: 'Te damos la bienvenida', next: 'Empezar', body: (go) => [
     p('La guía de ríos de packraft y kayak de Packrafting.cat: gratuita y hecha por quienes los reman.'),
     ...(hasAccount() ? [] : [signIn(go)]),
     later('bv-stats', ({ sum, descents }) => sum && [[sum.sections, 'tramos'], [sum.km, 'km de río'], [sum.countries, 'países'], [descents, 'descensos registrados']] // las cifras de /guia/: muchos tramos vienen de otras guías, no son «revisados»
@@ -173,7 +180,7 @@ async function open(start) {
     close(); if (map) location.href = window.rgPath?.('/') || '/'; // «Ver el mapa», desde otra página
   });
   const go = { close, known: (got) => { found = got; cards = got.map ? [HELLO, FINISH] : BACK; show(1); }, tour: () => { d.close(); openTour(); } };
-  const paintArt = () => { const m = cards[at].art?.(); art.classList.toggle('has-map', !!m); art.replaceChildren(m || cards[at].icon); };
+  const paintArt = () => { const c = cards[at], m = c.art?.(); art.classList.toggle('has-map', !!m); art.classList.toggle('has-photo', !!c.photo); art.replaceChildren(m || c.photo?.(art) || c.icon); };
   function show(n) {
     at = n;
     const c = cards[n], last = n === cards.length - 1, hello = c === HELLO;
