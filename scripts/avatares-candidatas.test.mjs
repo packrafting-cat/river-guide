@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { onRequest } from '../functions/api/companions/[[path]].js';
 import { DatabaseSync } from 'node:sqlite';
-import { daysOf, googleDay, lacking, pendingAlbums, photosOn, sheetAlbums, sortDays, toggle, tripKey } from '../public/admin/companeros/fotos/albumes.js';
+import { daysOf, googleDay, lacking, marcadasDe, pendingAlbums, photosOn, sheetAlbums, sortDays, toggle, tripKey } from '../public/admin/companeros/fotos/albumes.js';
 import { normalizePhotoSelection, publicPhotoSelections } from '../functions/_lib/companion-photos.js';
 
 const at = (d) => ({ t: Date.parse(d + 'T12:00:00Z') });
@@ -75,4 +75,11 @@ test('descensos sin fotos de su día: cada fila por separado, y el álbum de otr
   const rows = [{ row: 1, albums: ['bueno'] }, { row: 2, albums: ['viejo'] }, { row: 3 }, { row: 4, albums: ['sinfecha'] }, { row: 5, albums: ['roto'] }, { row: 6, albums: ['viejo'] }];
   const x = lacking(rows, '2026-06-08', of, { settled: (r) => r.row === 6 });
   assert.deepEqual(x.rows.map((r) => r.row), [2, 3, 5]); assert.deepEqual(x.use, ['bueno']);
+});
+
+test('fotos donde se ha dicho que sale: primero sin nadie más, y nunca las descartadas, con defecto o escondidas', () => {
+  const f = (src, quien, x = {}) => ({ src, quien, nivel: 1, defecto: '', oculta: 0, t: 1, ...x });
+  const l = marcadasDe([f('grupo', ['Ana', 'Leo'], { nivel: 3 }), f('sola', ['Ana']), f('top', ['Ana'], { nivel: 2 }), f('sin nivel', ['Ana'], { nivel: 0 }), f('no', ['Ana'], { nivel: -1 }), f('movida', ['Ana'], { defecto: 'borrosa' }), f('oculta', ['Ana'], { oculta: 1 }), f('otra', ['Leo'])], (n) => n === 'Ana');
+  assert.deepEqual(l.map((x) => x.src), ['top', 'sola', 'sin nivel', 'grupo']);
+  assert.deepEqual(l.at(-1).con, ['Leo']);
 });
