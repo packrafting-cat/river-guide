@@ -110,11 +110,24 @@ function show(i) {
   }
 }
 
+// Lo que el equipo ha escondido de la app (/admin/favoritas/) sale del visor aunque el navegador tenga guardada la galería. Se pregunta una vez por página, al abrirlo.
+let ocultas = null, preguntado = null;
+const seVe = (x) => !ocultas?.size || !ocultas.has(String(x.src).replace(/=[^/=]*$/, '').slice(-14));
+function quitarOcultas() {
+  preguntado ||= fetch('/api/fotos/ocultas').then((r) => r.json()).then((j) => { ocultas = new Set(j.k); }).catch(() => {});
+  preguntado.then(() => {
+    if (root.hidden || items.every(seVe)) return;
+    const ahora = items[at], mosaico = mosaicOpen(); items = items.filter(seVe); if (!items.length) { closeGallery(); return; }
+    root.querySelector('.lb-mosaic').innerHTML = ''; show(Math.max(0, items.indexOf(ahora))); toggleMosaic(mosaico);
+  });
+}
+
 export function openGallery(list, index = 0, { mosaic = false, albums = [] } = {}) {
   if (!root) build();
   root.querySelector('.lb-albums').innerHTML = (albums || []).map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">Álbum completo${albums.length > 1 ? ` ${i + 1}` : ''} en Google Fotos ↗</a>`).join('');
-  items = (list || []).filter((x) => x && x.src);
+  const elegida = (list || [])[index]; items = (list || []).filter((x) => x && x.src && seVe(x));
   if (!items.length) return;
+  index = Math.max(0, items.indexOf(elegida));
   albumes = albums || [];
   lastFocus = document.activeElement;
   root.hidden = false;
@@ -125,6 +138,7 @@ export function openGallery(list, index = 0, { mosaic = false, albums = [] } = {
   show(index);
   if (mosaic && items.length > 1) { root.dataset.startMosaic = ''; toggleMosaic(true); } else delete root.dataset.startMosaic;
   root.querySelector('.lb-close').focus();
+  if (!ocultas) quitarOcultas();
 }
 
 export function closeGallery() {

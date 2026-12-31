@@ -12,6 +12,7 @@ import { accountId } from './accounts.js';
 import { googleOf } from './cuentas-google.js';
 import { open, seal } from './emails.js';
 import { LLAVE_TABLE, delegada, tokenSocio } from './google-socios.js';
+import { ocultas } from './ocultas.js';
 import { publicFichasOf } from './links.js';
 import { CTX, DRIVE_ID, LADO_CAL, MAX_ORIGINAL, MAX_WEB, TIPOS, reducir } from '../../public/js/fotos-modelo.js';
 
@@ -244,7 +245,7 @@ const src = (web) => `https://lh3.googleusercontent.com/d/${web}`;
 const vista = (f) => ({ id: f.id, src: src(f.web), w: f.w, h: f.h, t: f.t, pie: f.pie, autor: f.autor });
 export async function publicas(db, ctx) {
   if (!CTX.test(ctx || '') || /^(?:propuesta:|persona:|calendario$)/.test(ctx)) return no('no encontrado', 404);
-  return { fotos: (await db.prepare("SELECT * FROM fotos WHERE ctx = ? AND estado = 'ok' AND vis = 'si' ORDER BY COALESCE(t, 0) DESC, created DESC LIMIT 300").bind(ctx).all()).results.map(vista) };
+  return { fotos: (await db.prepare("SELECT * FROM fotos WHERE ctx = ? AND estado = 'ok' AND vis = 'si' ORDER BY COALESCE(t, 0) DESC, created DESC LIMIT 300").bind(ctx).all()).results.filter(((es) => (f) => !es({ src: src(f.web), t: f.t, w: f.w, h: f.h }))(await ocultas(db))).map(vista) };
 }
 const propia = (f) => ({ ...vista(f), src: f.vis === 'si' && f.estado === 'ok' ? src(f.web) : `/api/fotos/ver/${f.id}`, ctx: f.ctx, casa: f.casa, vis: f.vis, estado: f.estado });
 export const mias = async (db, quien) => ({ uso: (await gasto(db, quien)).bytes, max: LIMITE.bytes, fotos: (await db.prepare("SELECT * FROM fotos WHERE quien = ? AND estado <> 'subiendo' ORDER BY created DESC LIMIT 500").bind(quien).all()).results.map(propia) });

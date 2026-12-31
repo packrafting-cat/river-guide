@@ -3,6 +3,7 @@
  *   GET    /api/fotos?ctx=tramo:<id>       → { fotos } públicas
  *   GET    /api/fotos/como                 → { client, casa: 'socio' | 'app' | '', google, club, directo, app, socio, cuenta } cómo puede subir quien pregunta
  *   GET    /api/fotos/mias · /ver/<id>     las suyas (con cid si no hay cuenta) y la imagen de las que no son públicas
+ *   GET    /api/fotos/ocultas              → { k } las que el equipo ha escondido de la app: el final de su dirección
  *   GET    /api/fotos/tuyas                → { fotos } en las que el equipo ha dicho que sale quien pregunta · PUT { src } «no soy yo»: quita su nombre
  *   POST   /api/fotos/club                 { code } el socio da el permiso de su cuenta, una vez · DELETE lo quita
  *   POST   /api/fotos/subir                { ctx, type, size, web, w, h, t, vis, pie, casa?, cid } → { id, orig, web } direcciones de subida. casa «app»: al Drive de la guía
@@ -21,6 +22,7 @@ import { activar, crearLlave, delegada, estadoLlave, olvidar, tokenSocio } from 
 import { pasar } from '../../_lib/escudo.js';
 import { isTrusted } from '../../_lib/confianza.js';
 import { isMember } from '../../_lib/references.js';
+import { clavesOcultas } from '../../_lib/ocultas.js';
 import { fotosDe, noSoyYo } from '../../_lib/fotos-tuyas.js';
 import { abrir, cambiar, cerrar, conectado, conectar, cuentaApp, desconectar, ensureFotos, ipOf, mias, pendientes, publicas, quitar, retirar, revisar, ver } from '../../_lib/fotos.js';
 
@@ -72,6 +74,7 @@ export async function onRequest({ request, env, params }) {
       try { await tokenSocio(db, env, address); } catch (e) { return json({ error: `No funciona todavía. ${String(e.message).slice(0, 300)}` }, 409); }
       return json({ ...(b.accion === 'activar' ? await activar(db, true) : await estadoLlave(db)), probada: address });
     }
+    if (que === 'ocultas' && m === 'GET') return json(await clavesOcultas(db), 200, 'public, max-age=60');
     const who = await whoami(request, env), quien = await identity(request, env, m === 'GET' ? request.headers.get('x-rg-cid') : b.cid);
     if (que === 'tuyas') {
       if (!who?.id) return json({ error: 'Entra con tu passkey.' }, 401);

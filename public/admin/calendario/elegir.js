@@ -12,7 +12,7 @@ const fecha = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('es-ES', { we
 const FUENTES = { descensos: 'Descensos', top: 'Top', candidatas: 'Candidatas', enlace: 'Pegar enlace' };
 const cache = new Map();
 function album(u) {
-  if (!cache.has(u)) cache.set(u, fetch(`/api/album?v=3&u=${encodeURIComponent(u)}`).then((r) => r.json()).then((j) => {
+  if (!cache.has(u)) cache.set(u, fetch(`/api/album?todas=1&v=3&u=${encodeURIComponent(u)}`).then((r) => r.json()).then((j) => {
     if (j.error) throw new Error(j.error);
     return { titulo: j.title || '', corto: (j.photos || []).length >= FULL, fotos: (j.photos || []).filter((p) => !p.v).map((p) => ({ src: p.u, w: p.w, h: p.h, t: p.t, album: u })) };
   }).catch((e) => { cache.delete(u); return { error: e.message || 'sin conexión', fotos: [] }; }));

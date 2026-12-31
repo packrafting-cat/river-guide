@@ -38,10 +38,10 @@ function porNombre(list) {
   for (const c of list) for (const k of new Set([c.name, ...(Array.isArray(c.variants) ? c.variants : [])].map(nameKey).filter(Boolean))) m.set(k, m.has(k) && m.get(k) !== c.id ? null : c.id);
   return m;
 }
-/** Todas las fotos con alguien puesto, con las fichas de quien sale. Las descartadas no se enseñan. */
+/** Todas las fotos con alguien puesto, con las fichas de quien sale. Las descartadas y las escondidas de la app no se enseñan. */
 async function conGente(db) {
   await ensureFoton(db); await ensureTuyas(db);
-  const [{ results }, { list }] = await Promise.all([db.prepare(`SELECT s.src, s.w, s.h, s.t, s.donde, s.quien FROM foto_top s WHERE s.quien <> '[]' AND s.nivel <> -1 AND ${VIVA} ORDER BY s.t DESC`).all(), roster(db)]), de = porNombre(list);
+  const [{ results }, { list }] = await Promise.all([db.prepare(`SELECT s.src, s.w, s.h, s.t, s.donde, s.quien FROM foto_top s WHERE s.quien <> '[]' AND s.nivel <> -1 AND s.oculta = 0 AND ${VIVA} ORDER BY s.t DESC`).all(), roster(db)]), de = porNombre(list);
   return results.map(({ quien, ...f }) => ({ ...f, ids: [...new Set(JSON.parse(quien).map((n) => de.get(nameKey(n))).filter(Boolean))] }));
 }
 /** Para «Mi guía»: las suyas, menos las que ha dicho que no son. */

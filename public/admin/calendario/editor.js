@@ -187,7 +187,7 @@ const limpiarRejilla = () => { vistas = []; $('#rejilla').innerHTML = $('#criba-
 async function verAlbum(u) {
   const turno = ++abierto; limpiarRejilla(); $('#aviso').textContent = 'Abriendo el álbum…';
   let a;
-  try { a = await (await fetch(`/api/album?v=3&u=${encodeURIComponent(u)}`)).json(); } catch { a = { error: 'sin conexión' }; }
+  try { a = await (await fetch(`/api/album?todas=1&v=3&u=${encodeURIComponent(u)}`)).json(); } catch { a = { error: 'sin conexión' }; }
   if (turno !== abierto) return;
   enseñar((a.photos || []).filter((f) => !f.v), u, a.error);
 }

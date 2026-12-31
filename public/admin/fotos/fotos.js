@@ -25,7 +25,7 @@ const albumCache = new Map();
 
 function loadAlbum(u) {
   if (!albumCache.has(u)) {
-    albumCache.set(u, fetch(`/api/album?v=2&u=${encodeURIComponent(u)}`).then((r) => r.json()).catch(() => ({ error: 'sin conexión', photos: [] })));
+    albumCache.set(u, fetch(`/api/album?todas=1&v=2&u=${encodeURIComponent(u)}`).then((r) => r.json()).catch(() => ({ error: 'sin conexión', photos: [] })));
   }
   return albumCache.get(u);
 }
@@ -228,7 +228,7 @@ setInterval(() => { if (Object.keys(store.outbox).length) flush(); }, 15000);
   try {
     const [list, srv] = await Promise.all([
       fetch('/data/fotos.json', { cache: 'no-cache' }).then((r) => r.json()),
-      fetch('/api/picks', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({ picks: {} })),
+      fetch('/api/picks?todas', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({ picks: {} })),
     ]);
     queue = list;
     serverDone = new Set(Object.keys(srv.picks || {}));

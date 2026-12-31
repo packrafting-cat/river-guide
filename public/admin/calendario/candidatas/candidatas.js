@@ -116,7 +116,7 @@ $('#view').addEventListener('submit', async (e) => {
   if (!esAlbum(u)) { di('Pega el enlace para compartir de un álbum de Google Fotos.', true); return; }
   if (b) b.disabled = true; di('Abriendo el álbum…');
   try {
-    const a = await (await fetch(`/api/album?v=3&u=${encodeURIComponent(u)}`)).json();
+    const a = await (await fetch(`/api/album?todas=1&v=3&u=${encodeURIComponent(u)}`)).json();
     if (a.error) throw new Error(a.error);
     const fotos = (a.photos || []).filter((p) => !p.v), estado = x.estado.value;
     const r = await pedir('equipo', 'POST', { fotos: fotos.map((p) => ({ src: p.u, w: p.w, h: p.h, t: p.t, mes: mesDe(p.t) })), tipo: x.tipo.value, album: u, autor: x.autor.value, estado });
