@@ -544,5 +544,6 @@ La fila «Logística» de la ficha del mapa y de la completa dice los km y el ti
 
 - **Distancia y tiempo:** `scripts/lanzadera.mjs`, con el servidor de rutas de FOSSGIS (OSRM, datos de OpenStreetMap; sin clave). Cada ruta se pide una vez y queda en `data-cache/lanzadera.json`, por modo y puntos; al corregir un punto se vuelve a pedir. La sincronización calcula hasta 40 nuevas; su política pide como mucho una por segundo y nada de uso intensivo.
 - **Sin tiempo, solo enlace,** si un punto está a más de 400 m de un camino para ese modo o el rodeo no es creíble. El motivo queda en el mismo archivo (`no`): sirve para repasar coordenadas, aunque a veces es que el acceso acaba a pie.
+- **Distancia a la carretera:** en coche, si un punto está a más de 400 m de la carretera y a 200 m o menos de un sendero, la ficha lo dice («El embarque queda a unos 850 m de la carretera, en línea recta»). Sin sendero cerca no se dice nada, porque puede ser una coordenada equivocada; tampoco en travesías de varios días. Medidas de cada punto (carretera, sendero): `far`, en el mismo archivo.
 - **Rellenar muchas de golpe:** Actions → «Lanzadera (distancias y tiempos)», y después sincronizar con `force`.
 - Los tramos importados de RiverMap llevan el enlace, sin tiempo.

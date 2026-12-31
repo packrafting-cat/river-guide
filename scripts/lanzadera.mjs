@@ -16,6 +16,7 @@ const FILE = path.join(ROOT, 'data-cache', 'lanzadera.json');
 const UA = 'TheRiverGuide/1.0 (+https://kayak-whitewater-river-guide.packrafting.cat)';
 const BASE = { car: 'routed-car', bike: 'routed-bike', foot: 'routed-foot' };
 const PROFILE = { car: 'driving', bike: 'bike', foot: 'foot' };
+const PATH_NEAR = 200; // y a esta distancia o menos de un sendero: el punto está bien y el último trozo es andando
 const MAX_OFF = 400; // metros del punto al camino más cercano: más lejos, el tiempo engañaría
 const r5 = (p) => p.map((x) => Number(x).toFixed(5)).join(',');
 const wait = (ms) => new Promise((r) => { setTimeout(r, ms); });
@@ -35,10 +36,23 @@ export function readRoute(j, s) {
   return { km, min: Math.round(r.duration / 60) };
 }
 
+/**
+ * Puntos lejos de la carretera pero junto a un sendero → { start?: metros, end?: metros }. `far` lleva, por punto, los metros
+ * en línea recta a la carretera y al sendero. Sin sendero cerca no se dice nada: puede ser una coordenada equivocada.
+ */
+export function walkIn(far) {
+  const out = {};
+  for (const k of ['start', 'end']) if (far?.[k]?.[0] > MAX_OFF && far[k][1] != null && far[k][1] <= PATH_NEAR) out[k] = far[k][0];
+  return Object.keys(out).length ? out : null;
+}
+
 /** Pone s.shuttle = { car: { km, min } } en los tramos ya calculados. */
 export function applyShuttle(sections, routes) {
   for (const s of sections) {
-    delete s.shuttle;
+    delete s.shuttle; delete s.walkIn;
+    // En una travesía de varios días el punto es un campamento: no se dice.
+    const w = /MultiDay/.test(s.transport || '') || !shuttleModes(s).includes('car') ? null : walkIn(routes[routeKey(s, 'car')]?.far);
+    if (w) s.walkIn = w;
     const found = shuttleModes(s).filter((m) => TIMED.includes(m)).map((m) => [m, routes[routeKey(s, m)]]).filter(([, x]) => x?.km);
     if (found.length) s.shuttle = Object.fromEntries(found.map(([m, x]) => [m, { km: x.km, min: x.min }]));
   }
@@ -59,6 +73,18 @@ export async function updateShuttle(sections, { max = 40, get = fetch, pause = 1
       const r = await get(`https://routing.openstreetmap.de/${BASE[m]}/route/v1/${PROFILE[m]}/${at(s.end)};${at(s.start)}?overview=false`, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(20000) });
       const x = r.ok || r.status === 400 ? readRoute(await r.json(), s) : null;
       if (!x) throw new Error(`respuesta ${r.status}`);
+      if (x.no && m === 'car') {
+        x.far = {};
+        for (const p of ['start', 'end']) {
+          x.far[p] = [];
+          for (const f of ['car', 'foot']) {
+            await wait(pause);
+            const n = await get(`https://routing.openstreetmap.de/${BASE[f]}/nearest/v1/${PROFILE[f]}/${at(s[p])}?number=1`, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(20000) });
+            const d = n.ok ? (await n.json()).waypoints?.[0]?.distance : null;
+            x.far[p].push(Number.isFinite(d) ? Math.round(d) : null);
+          }
+        }
+      }
       routes[k] = x; done++; fails = 0;
     } catch (e) {
       console.log(`Lanzadera: ${s.id} (${m}): ${e.message}`);

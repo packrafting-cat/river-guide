@@ -99,5 +99,8 @@
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": null,
+  "walkIn": {
+    "end": 450
+  }
 }
