@@ -107,3 +107,8 @@ test('organizador sin web: su nombre lleva a su Instagram', () => {
   const e = mk('w', '2026-11-09', { with: ['wet'] }), ig = 'https://www.instagram.com/wet/';
   assert.ok(expeditionPage(e, [e], T, 'https://x', new Map(), { partners: [{ id: 'wet', name: 'WET', instagram: ig }] }).includes(`<h3><a href="${ig}" target="_blank" rel="noopener">WET</a></h3>`));
 });
+
+test('«Visita, sin remar» solo si no hay nadie apuntado', () => {
+  const page = (x) => expeditionPage(mk('v', '2025-08-18', { log: [{ d: '2025-08-18', id: 'lor', k: 0, v: 1, ...x }] }), [], T, 'https://x');
+  assert.match(page({}), /Visita, sin remar/); assert.doesNotMatch(page({ p: ['borja'] }), /exp-off/);
+});
