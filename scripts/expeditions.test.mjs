@@ -102,3 +102,8 @@ test('«Yo estuve»: las salidas del viaje, sin repetir, y los demás días hast
   const r = { 1: { ok: true }, 2: { ok: false, code: 'ya' }, 3: { ok: true }, 4: { ok: false, status: 429 }, 5: { ok: true } };
   assert.deepEqual(await joinRest([1, 2, 3, 4, 5], {}, async (o) => r[o]), { sent: 2, failed: [4, 5] });
 });
+
+test('organizador sin web: su nombre lleva a su Instagram', () => {
+  const e = mk('w', '2026-11-09', { with: ['wet'] }), ig = 'https://www.instagram.com/wet/';
+  assert.ok(expeditionPage(e, [e], T, 'https://x', new Map(), { partners: [{ id: 'wet', name: 'WET', instagram: ig }] }).includes(`<h3><a href="${ig}" target="_blank" rel="noopener">WET</a></h3>`));
+});
