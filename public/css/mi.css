@@ -269,3 +269,6 @@
 @media (max-width: 720px) { .mi-id p span:nth-child(3) { display: none; } #mi > #cuenta { margin: 16px 0 8px; padding: 16px; } }
 #mi-cuenta > .mi-me:not(.set) > .set { margin-bottom: 24px; }
 @media (max-width: 720px) { .mi-view .mi-me-kpis { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 8px; } .mi-view .mi-me-kpis dt { font-size: 12px; } }
+/* Fotos en las que sales */
+.ft-l { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin: 12px 0; padding: 0; list-style: none; } .ft-l li { display: grid; gap: 4px; align-content: start; justify-items: start; font-size: 13px; }
+.ft-v { width: 100%; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: none; cursor: zoom-in; } .ft-v img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }

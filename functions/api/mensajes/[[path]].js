@@ -29,6 +29,7 @@ import { meetTick } from '../../_lib/quedadas-avisos.js';
 import { noticeTick } from '../../_lib/avisos-equipo.js';
 import { newsTick, newsVisit } from '../../_lib/companeros-avisos.js';
 import { askTick, askVisit } from '../../_lib/fotos-pedir.js';
+import { tuyasTick, tuyasVisit } from '../../_lib/fotos-tuyas.js';
 import { redesTick } from '../../_lib/redes.js';
 import { sweep } from '../../_lib/limpieza.js';
 import { ensureMensajes, stamp, today } from '../../_lib/mensajes.js';
@@ -136,7 +137,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
     // El nombre sale del contenido: no cambia nunca.
     return data ? new Response(data, { headers: { 'content-type': 'image/jpeg', 'x-content-type-options': 'nosniff', 'cache-control': cut ? 'public, max-age=31536000, immutable' : 'private, no-store' } }) : json({ error: 'no existe' }, 404);
   }
-  if (due) { await noticeTick(db).catch((e) => console.error('avisos al equipo:', e?.message)); const pending = await sendDue(db) || await redesTick(db, env).catch((e) => { console.error('redes:', e?.message); return false; }) || await newsTick(db, env, new URL(request.url).origin) || !!await meetTick(db) || await remindTick(db, env, new URL(request.url).origin) || await askTick(db, env, new URL(request.url).origin); if (!pending) { await buyTick(db); await sweep(db).catch((e) => console.error('limpieza:', e?.message)); } return json({ pending }); }
+  if (due) { await noticeTick(db).catch((e) => console.error('avisos al equipo:', e?.message)); const pending = await sendDue(db) || await redesTick(db, env).catch((e) => { console.error('redes:', e?.message); return false; }) || await newsTick(db, env, new URL(request.url).origin) || !!await meetTick(db) || await remindTick(db, env, new URL(request.url).origin) || await askTick(db, env, new URL(request.url).origin) || await tuyasTick(db, env, new URL(request.url).origin); if (!pending) { await buyTick(db); await sweep(db).catch((e) => console.error('limpieza:', e?.message)); } return json({ pending }); }
   if (own) {
     if (method !== 'POST') return json({ error: 'no existe' }, 404);
     await schema(db);
@@ -162,7 +163,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
   if (open) {
     const now = stamp(), day = now.slice(0, 10);
     // Los push programados y los avisos de compras salen con la primera visita que llega a su hora (y, sin visitas, con mensajes-programados.yml).
-    waitUntil?.(sendDue(db).catch((e) => console.log('push programado:', e.message)).then(() => buyVisit(db)).then(() => newsVisit(db, env, new URL(request.url).origin)).then(() => askVisit(db, env, new URL(request.url).origin)));
+    waitUntil?.(sendDue(db).catch((e) => console.log('push programado:', e.message)).then(() => buyVisit(db)).then(() => newsVisit(db, env, new URL(request.url).origin)).then(() => askVisit(db, env, new URL(request.url).origin)).then(() => tuyasVisit(db, env, new URL(request.url).origin)));
     const { results } = await db.prepare("SELECT * FROM mensajes WHERE status = 'published' AND starts || 'T' || COALESCE(NULLIF(hour, ''), '00:00') <= ? AND ends >= date(?, '-1 year') ORDER BY starts DESC, hour DESC, id DESC LIMIT 90").bind(now, day).all();
     // Cinco minutos en el navegador: lo pide cada página que se abre.
     return json({ messages: results.map(parse).map((m) => ({ id: m.id, kind: m.kind, title: m.title, body: m.body, url: m.url, cta: m.cta, tr: m.tr, date: m.starts, live: isLive(m, now), pop: m.mode === 'flotante', ...(m.rev && { rev: m.rev }), ...(m.img && { img: { src: `/api/mensajes/imagen/${m.img}`, r: m.crop.r, alt: m.alt } }) })) }, 200, 'public, max-age=300');
