@@ -2634,6 +2634,13 @@
   "source": "wikiloc",
   "at": "2026-12-22T09:53:25.610Z"
  },
+ "isel-scouting-de-a-lienz": {
+  "key": "de69e6e1ea7d",
+  "status": "ok",
+  "km": 14.82,
+  "matched": true,
+  "at": "2026-12-31T09:07:35.152Z"
+ },
  "isere-campo-slalom-bourg-de-sant-maurice": {
   "key": "efea5f13e134",
   "status": "ok",
@@ -4151,6 +4158,13 @@
   "error": "sin camino por el cauce",
   "tries": 12,
   "at": "2026-12-30T06:13:56.332Z"
+ },
+ "paiva-canon-de-paiva": {
+  "key": "90fb544169ff",
+  "status": "ok",
+  "km": 8.29,
+  "matched": true,
+  "at": "2026-12-31T09:07:28.503Z"
  },
  "paiva-despues-de-sex-up-1-parte": {
   "key": "654324addd1e",
@@ -5762,6 +5776,13 @@
   "km": 6.02,
   "matched": true,
   "at": "2026-12-29T05:59:19.709Z"
+ },
+ "umia": {
+  "key": "dec616781457",
+  "status": "ok",
+  "km": 0.25,
+  "matched": true,
+  "at": "2026-12-31T09:07:22.241Z"
  },
  "una-kostel-to-bosanska-krupa": {
   "key": "3f267f0c5815",

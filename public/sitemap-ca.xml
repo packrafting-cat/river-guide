@@ -1372,7 +1372,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/bergantes/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/bergantes/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/rios/bergantes/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/bergantes/"/>
@@ -7147,7 +7147,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/espana/comunitat-valenciana/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/espana/comunitat-valenciana/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/espana/comunitat-valenciana/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/espana/comunitat-valenciana/"/>
@@ -7158,7 +7158,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/espana/castellon/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/espana/castellon/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/espana/castellon/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/espana/castellon/"/>
@@ -7180,7 +7180,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/espana/valencia/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/espana/valencia/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/espana/valencia/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/espana/valencia/"/>
@@ -8466,17 +8466,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/portugal/"/>
   </url>
   <url>
-    <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/portugal/viana-do-castelo/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/portugal/viana-do-castelo/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/portugal/viana-do-castelo/"/>
-    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/portugal/viana-do-castelo/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/portugal/viana-do-castelo/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/portugal/viana-do-castelo/"/>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/portugal/viana-do-castelo/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/portugal/viana-do-castelo/"/>
-  </url>
-  <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/portugal/aveiro/</loc>
     <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/portugal/aveiro/"/>
@@ -8486,6 +8475,17 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/portugal/aveiro/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/portugal/aveiro/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/portugal/aveiro/"/>
+  </url>
+  <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/portugal/viana-do-castelo/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/portugal/viana-do-castelo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/portugal/viana-do-castelo/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/portugal/viana-do-castelo/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/paises/portugal/viana-do-castelo/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/paises/portugal/viana-do-castelo/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/paises/portugal/viana-do-castelo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/portugal/viana-do-castelo/"/>
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/portugal/viseu/</loc>
@@ -10903,7 +10903,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/bergantes/forcall-frontera-castello-teruel/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/bergantes/forcall-frontera-castello-teruel/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/rios/bergantes/forcall-frontera-castello-teruel/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/bergantes/forcall-frontera-castello-teruel/"/>

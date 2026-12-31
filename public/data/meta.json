@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-31T09:03:24.946Z",
-  "sourceModified": "2026-12-31T08:58:37.256Z",
+  "generatedAt": "2026-12-31T09:07:45.796Z",
+  "sourceModified": "2026-12-31T09:02:44.731Z",
   "picksHash": "da942c478c04",
-  "version": "ba02d6704c8e7066",
+  "version": "2cd991703d6c080d",
   "counts": {
-    "sections": 1087,
+    "sections": 1090,
     "rivers": 460,
     "countries": 34,
-    "km": 11196
+    "km": 11181
   },
   "hashes": {
     "sella-descenso-internacional-del-sella": "e1aeeec7775461f8",
@@ -172,7 +172,7 @@
     "tajo-tramo-fte-berro-al-puente-penalen": "e48414df25c34f80",
     "esera-tramo-campo-a-final-piramides": "fb69a4cbfe3431c5",
     "mijares-tramo-de-monzona-a-campos-arenoso-embalse": "05c6ed10163a99d6",
-    "bergantes-forcall-frontera-castello-teruel": "1ce4a24338e6d967",
+    "bergantes-forcall-frontera-castello-teruel": "704502b1bd32aaf3",
     "ebro-garcia-benifallet-otonal": "51d99c6b3852d39e",
     "orb-tobogan-de-colombiers-aire-de-reals": "2509a01624c102a3",
     "neste-d-aure-st-lary-soulan-a-arreau": "383c74de3b530ec8",
@@ -194,6 +194,8 @@
     "deza-t5-bajo-deza": "2b4e48a300b486e6",
     "ulla-mitico": "005a307d77444c3b",
     "deza-t4-canon-del-deza-clasico-clase-iv": "4ef98a35afe63418",
+    "umia": "a11ae6cb9b77f8dd",
+    "paiva-canon-de-paiva": "bfcd54940abde907",
     "jerte-alto-jerte": "30c08f4c9380a3e1",
     "jerte-bajo-jerte": "194d13284771ed9c",
     "tormes-alto-tormes": "25d8a3670b9eae6d",
@@ -226,6 +228,7 @@
     "sanna-unterhalb-zusammenfluss-landeck": "89355af4f0f7f795",
     "loisach-griesenschlucht": "7a3f3438b9184795",
     "saalach-integral-con-porteo-de-la-devil-s-gorge-de-euring-a-schneizlreuth": "dc0b38e0b3a10918",
+    "isel-scouting-de-a-lienz": "30435f7bede61bf0",
     "sava-bohinjka-lago-bohinj-a-presa": "3df34a45cb96b3f6",
     "sava-bohinjka-presa-a-bohinjka-bela": "0d2f0bc2c1117271",
     "mreznica-lower-mrzenica": "3c23cfc42430bc9c",

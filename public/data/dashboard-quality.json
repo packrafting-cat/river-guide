@@ -2114,7 +2114,7 @@
       "description": false,
       "image": true,
       "gallery": true,
-      "duration": true,
+      "duration": false,
       "grade": true,
       "source": true,
       "gauge": false,
@@ -2392,6 +2392,32 @@
       "source": true,
       "gauge": false,
       "ranges": true
+    },
+    "umia": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": false,
+      "image": true,
+      "gallery": true,
+      "duration": false,
+      "grade": true,
+      "source": true,
+      "gauge": false,
+      "ranges": false
+    },
+    "paiva-canon-de-paiva": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": false,
+      "image": true,
+      "gallery": true,
+      "duration": false,
+      "grade": true,
+      "source": true,
+      "gauge": false,
+      "ranges": false
     },
     "jerte-alto-jerte": {
       "gps": true,
@@ -2807,6 +2833,19 @@
       "grade": true,
       "source": true,
       "gauge": true,
+      "ranges": false
+    },
+    "isel-scouting-de-a-lienz": {
+      "gps": false,
+      "gpx": false,
+      "kml": false,
+      "description": false,
+      "image": true,
+      "gallery": true,
+      "duration": false,
+      "grade": false,
+      "source": true,
+      "gauge": false,
       "ranges": false
     },
     "sava-bohinjka-lago-bohinj-a-presa": {
