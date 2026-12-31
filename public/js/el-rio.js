@@ -6,7 +6,6 @@ import { recent } from '/js/compartir-modelo.js';
 import { MEDALS, bare, isUsable } from '/js/wrapped-modelo.js';
 import { flagUrl } from '/js/wrapped-lienzo.js';
 import { getMe } from '/js/me.js?v=2';
-import { reportDialog } from '/js/denuncia.js?v=1';
 import { cid, wishlist, toggleGo } from '/js/comunidad.js?v=7';
 import { gauge, rightNow, thatDay } from '/js/el-rio-caudal.js';
 import { LOCALE, PREFIX, T, ready } from '/js/idioma.js';
@@ -116,7 +115,7 @@ function outing(o) {
     <div class="er-body"><dl class="er-facts">${o.km ? `<div><dd>${(Math.round(o.km * 10) / 10).toLocaleString(LOCALE)}</dd><dt>km</dt></div>` : ''}${o.grade ? `<div><dd>${esc(shortGrade(o.grade))}</dd><dt>grado</dt></div>` : ''}<div><dd>${crew.length + o.others || 1}</dd><dt>en el agua</dt></div></dl>
     <div class="er-flow" data-flow hidden></div>
     ${team(crew, o.others)}
-    <div class="er-acts">${first ? `<a class="btn" href="/?t=${q(first.id)}">Ver el tramo</a>` : ''}${o.blog ? `<a class="er-link" href="${esc(o.blog)}" target="_blank" rel="noopener">Crónica</a>` : ''}${first ? `<button type="button" class="er-link" data-was="${esc(o.id)}">${wasIn(o)}</button>` : ''}<button type="button" class="er-link" data-report="${esc(o.id)}">Denunciar</button></div></div></article>`;
+    <div class="er-acts">${first ? `<a class="btn" href="/?t=${q(first.id)}">Ver el tramo</a>` : ''}${o.blog ? `<a class="er-link" href="${esc(o.blog)}" target="_blank" rel="noopener">Crónica</a>` : ''}${first ? `<button type="button" class="er-link" data-was="${esc(o.id)}">${wasIn(o)}</button>` : ''}</div></div></article>`;
 }
 /** Las que ha subido la gente a esta salida. Solo se piden si hay. */
 const sent = new Map();
@@ -195,7 +194,6 @@ box.addEventListener('click', async (e) => {
   if (b.dataset.relay) relayIt(b.dataset.relay);
   if (b.dataset.send) send(b.dataset.send);
   if (b.dataset.was) wasThere(b);
-  if (b.dataset.report) { const o = posts.find((p) => p.id === b.dataset.report); reportDialog({ what: `Remanso · ${o ? `${listOf(o.rivers)} · ${o.d}` : b.dataset.report}`, sid: o?.sections[0]?.id || '', url: `/remanso/?salida=${q(b.dataset.report)}` }); }
   if (b.dataset.mine) wasThere(b, 'fotos');
   if (b.dataset.all) gallery(b);
   if (b.dataset.save) { toggleGo(b.dataset.save); const on = wishlist().has(b.dataset.save); box.querySelectorAll('[data-save]').forEach((x) => { if (x.dataset.save === b.dataset.save) { x.setAttribute('aria-pressed', String(on)); x.innerHTML = SAVE(on); } }); }
