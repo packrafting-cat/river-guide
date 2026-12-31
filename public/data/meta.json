@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-31T16:12:12.991Z",
-  "sourceModified": "2026-12-31T16:08:00.986Z",
+  "generatedAt": "2026-12-31T16:23:05.039Z",
+  "sourceModified": "2026-12-31T16:18:10.597Z",
   "picksHash": "8d346a4d25be",
-  "version": "31d660f9761c45c9",
+  "version": "79385c25a7ad3ca7",
   "counts": {
     "sections": 1090,
     "rivers": 460,
@@ -103,7 +103,7 @@
     "gudbrandsdalslagen-hunderfossen-section-lillehammer": "55cca1a9a5980be0",
     "mar-kayak-fiordo-naeyrodfjord-en-noruega": "7f77fdf6cced28b3",
     "abiskojakka-abisko-canyon": "e2083572ae2b0106",
-    "kaitum-de-kungsleden-kaitum-river-sft-kaitumjaure-lappesuando": "da241bc706e83248",
+    "kaitum-de-kungsleden-kaitum-river-sft-kaitumjaure-lappesuando": "a4a7455675f597fa",
     "juutuanjoki-ultimo-tramo-janikoski-rapids-ivaloki-lake-inari": "a821e5ccd0519365",
     "oulankajoki-t2-upper-part-oulanka-centro-visitantes": "87338773147b4202",
     "oulankajoki-t3-lower-part-centro-visitantes-rusia": "53bb68d1a895da4f",
