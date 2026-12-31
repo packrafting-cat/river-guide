@@ -44,6 +44,15 @@ class Lluvia(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             from PIL import Image
             m.png(np.array([[0, 6, np.nan]], np.float32), f'{t}/a.png'); p = Image.open(f'{t}/a.png').convert('RGBA'); self.assertEqual([p.getpixel((i, 0))[3] for i in range(3)], [0, 255, 48])
+    def test_viento(self):
+        k = 5.0  # m/s = 18 km/h
+        self.assertEqual(m.arrows(np.array([[0, k, 0, -k, k, 1, np.nan]]), np.array([[k, 0, -k, 0, k, 0, k]])), 'aeimc..')  # hacia el norte, este, sur, oeste y nordeste; calma; sin dato
+        self.assertEqual(m.arrows(np.full((2, 3), k), np.zeros((2, 3))), 'eee\neee')
+        self.assertEqual(m.classes(np.array([5.9, 6, 40, 200, np.nan]), m.CLASES_VIENTO).tolist(), [0, 1, 5, len(m.CLASES_VIENTO), 255])
+        t = datetime(2026, 12, 31, 6, tzinfo=timezone.utc); v = [t + timedelta(hours=i) for i in range(90)]
+        w = m.wind_times(v, t + timedelta(hours=7, minutes=30))
+        self.assertEqual((w[0], w[1], len(w)), (t + timedelta(hours=7), t + timedelta(hours=10), 25))
+        self.assertEqual(len(m.wind_times(v[:30], t)), 10, 'las horas que el modelo no trae no se inventan')
     def test_historico(self):
         t0 = datetime(2026, 12, 1, tzinfo=timezone.utc)
         with tempfile.TemporaryDirectory() as d:

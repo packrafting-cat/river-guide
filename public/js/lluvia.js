@@ -1,9 +1,11 @@
-// Capa de lluvia del mapa: el botón de la nube, al lado de «Filtros». Pinta bajo los ríos la lluvia que ha caído (radar) o la que
-// se espera (previsión). Las imágenes y su index.json los hace scripts/lluvia/mapas.py; aquí solo se enseñan (functions/api/lluvia).
+import { getSettings } from './settings.js';
+// Capas de meteo del mapa (lluvia y viento): el botón de la nube, al lado de «Filtros». Pinta bajo los ríos la lluvia que ha caído (radar) o la que
+// se espera (previsión), o el viento previsto, con flechas. Las imágenes y su index.json los hace scripts/lluvia/mapas.py; aquí solo se enseñan (functions/api/lluvia).
 const DIR = '/api/lluvia/';
 const KEY = 'rg-lluvia'; // intensidad elegida, en este navegador
 const saved = () => { try { const v = Number(localStorage.getItem(KEY)); return v >= 20 && v <= 100 ? v : 60; } catch { return 60; } };
 const CREDIT = {
+  viento: 'Viento previsto: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a> (ECMWF, CC BY 4.0)',
   prevista: 'Lluvia prevista: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a> (ECMWF, CC BY 4.0)',
   caida: 'Radar: <a href="https://eumetnet.eu/" target="_blank" rel="noopener">EUMETNET OPERA</a> (CC BY 4.0)',
 };
@@ -16,19 +18,55 @@ const CLOUD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a4.500 
 const when = (iso) => new Date(iso).toLocaleString(window.RG_LANG || 'es', { weekday: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 const label = (h) => (h < 48 ? `${h} h` : `${h / 24} días`);
 const CHEVRON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+// Viento: qué se pinta, y cuánto falta para la hora de cada botón.
+const WIND = [['viento', 'Viento medio'], ['racha', 'Rachas']], AHEAD = [[0, 'Ahora'], [24, '24 h'], [48, '48 h']];
+const mph = () => getSettings().units.dist === 'mi';
 const SHORTCUTS = [24, 72, 168]; // con botón propio; los demás días, con la barra
+
+/** Mapa de viento más cercano a una hora: si los mapas se retrasan, «Ahora» sigue siendo ahora. */
+export const nearest = (maps, t) => maps.reduce((best, m, i) => (Math.abs(Date.parse(m.t) - t) < Math.abs(Date.parse(maps[best].t) - t) ? i : best), 0);
+const merc = (lat) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+/** Rumbo (0–15, hacia dónde va el viento; 0 = norte) en un punto de la rejilla de letras; null si está en calma o fuera. */
+export function heading(rows, [[s, w], [n, e]], lat, lng) {
+  const r = Math.floor(((merc(n) - merc(lat)) / (merc(n) - merc(s))) * rows.length), c = Math.floor(((lng - w) / (e - w)) * rows[0].length);
+  const k = (rows[r]?.charCodeAt(c) ?? NaN) - 97;
+  return k >= 0 && k < 16 ? k : null;
+}
+const STEP = 58; // píxeles entre flechas
+/** Flechas del viento sobre el mapa, a la misma distancia en cualquier zoom. */
+function arrowLayer(L, map) {
+  const cv = L.DomUtil.create('canvas', 'wind-arrows leaflet-zoom-hide', map.getPane('lluvia')); cv.style.zIndex = 1; cv.setAttribute('aria-hidden', 'true');
+  let rows = null, limits = null;
+  function draw() {
+    const { x: w, y: h } = map.getSize(), d = Math.min(window.devicePixelRatio || 1, 2), g = cv.getContext('2d');
+    cv.width = w * d; cv.height = h * d; cv.style.width = `${w}px`; cv.style.height = `${h}px`; L.DomUtil.setPosition(cv, map.containerPointToLayerPoint([0, 0]));
+    if (!rows) return;
+    const o = map.getPixelBounds().min, x0 = STEP / 2 - (((o.x % STEP) + STEP) % STEP), y0 = STEP / 2 - (((o.y % STEP) + STEP) % STEP); // fijas al terreno al mover
+    g.lineCap = g.lineJoin = 'round';
+    for (let y = y0; y < h + STEP; y += STEP) for (let x = x0; x < w + STEP; x += STEP) {
+      const p = map.containerPointToLatLng([x, y]), k = heading(rows, limits, p.lat, p.lng);
+      if (k == null) continue;
+      g.setTransform(d, 0, 0, d, x * d, y * d); g.rotate((k * Math.PI) / 8);
+      g.beginPath(); g.moveTo(0, 10); g.lineTo(0, -10); g.moveTo(-5, -4); g.lineTo(0, -10); g.lineTo(5, -4);
+      g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 4.5; g.stroke(); g.strokeStyle = '#2b1710'; g.lineWidth = 1.8; g.stroke();
+    }
+  }
+  map.on('moveend zoomend resize viewreset', draw);
+  return { set(next, lim) { rows = next; limits = lim; draw(); } };
+}
 
 export function initRain(L, map) {
   map.createPane('lluvia').style.cssText = 'z-index:250;pointer-events:none';
   const btn = document.createElement('button'), bar = document.createElement('section');
-  btn.type = 'button'; btn.className = 'rain-btn'; btn.innerHTML = CLOUD; btn.title = 'Lluvia'; btn.setAttribute('aria-label', 'Lluvia');
+  btn.type = 'button'; btn.className = 'rain-btn'; btn.innerHTML = CLOUD; btn.title = 'Lluvia y viento'; btn.setAttribute('aria-label', 'Lluvia y viento');
   btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'rain-bar');
-  bar.id = 'rain-bar'; bar.className = 'rain-bar'; bar.hidden = true; bar.setAttribute('aria-label', 'Lluvia');
+  bar.id = 'rain-bar'; bar.className = 'rain-bar'; bar.hidden = true; bar.setAttribute('aria-label', 'Lluvia y viento');
   document.querySelector('.searchbox').after(btn, bar);
   // Lo que va debajo de la tira (el botón de capas y «Ver la ficha de…») se coloca según lo que ocupe en cada pantalla e idioma.
   const place = () => document.documentElement.style.setProperty('--rain-bottom', `${Math.ceil(bar.getBoundingClientRect().bottom)}px`);
   new ResizeObserver(() => { if (!bar.hidden) place(); }).observe(bar);
   let info = null, layer = null, layers = [], credit = '', strength = saved(), folded = false;
+  let kind = 'lluvia', wind = 'viento', at = 0, arrows = null, turn = 0; // viento: qué se pinta, qué hora y sus flechas
 
   const setCredit = (next) => {
     if (credit) map.attributionControl.removeAttribution(credit);
@@ -39,12 +77,15 @@ export function initRain(L, map) {
     folded = next; bar.classList.toggle('is-folded', folded);
     bar.querySelector('.rain-fold')?.setAttribute('aria-expanded', String(!folded));
   }
-  function show(id) {
-    const m = info.mapas.find((x) => x.id === id) || info.mapas[0];
-    const next = L.imageOverlay(`${DIR}${m.img}?v=${Date.parse(m.desde) / 36e5}`, info.limites, { pane: 'lluvia', opacity: strength / 100 }).addTo(map);
+  function paint(img, t) {
+    const next = L.imageOverlay(`${DIR}${img}?v=${Date.parse(t) / 36e5}`, info.limites, { pane: 'lluvia', opacity: strength / 100 }).addTo(map);
     // Las de antes se quitan cuando la nueva ya se ve: sin parpadeo. Al arrastrar la barra se piden varias: manda la última.
     layer = next; layers.push(next);
     next.once('load error', () => { if (layer !== next) return; layers.forEach((l) => l !== next && map.removeLayer(l)); layers = [next]; });
+  }
+  function show(id) {
+    const m = info.mapas.find((x) => x.id === id) || info.mapas[0];
+    paint(m.img, m.desde);
     setCredit(CREDIT[m.tipo]);
     bar.querySelectorAll('[data-id]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === m.id)));
     const list = info.mapas.filter((x) => x.tipo === m.tipo), days = bar.querySelector('.rain-days'), range = days.querySelector('input');
@@ -58,35 +99,64 @@ export function initRain(L, map) {
       + ` · ${SOURCE[m.tipo]}`
       + (late ? ` · <strong>Mapa sin actualizar desde el</strong> <b>${when(info.hecho)}</b>` : '');
   }
+  /** Viento a la hora n de la lista. Las flechas llegan aparte: si tardan, nunca quedan las de otra hora. */
+  async function showWind(n) {
+    const list = info.viento.mapas, m = list[at = Math.min(Math.max(n, 0), list.length - 1)], mine = ++turn;
+    paint(m[wind], m.t); setCredit(CREDIT.viento); arrows ||= arrowLayer(L, map);
+    bar.querySelectorAll('[data-viento]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.viento === wind)));
+    bar.querySelectorAll('[data-en]').forEach((b) => b.setAttribute('aria-pressed', String(nearest(list, Date.now() + b.dataset.en * 36e5) === at)));
+    const range = bar.querySelector('.wind-hour input'), old = Date.now() - Date.parse(info.viento.pasada) > 30 * 36e5; range.value = at; range.setAttribute('aria-valuetext', when(m.t));
+    bar.querySelector('.wind-hour b').textContent = when(m.t);
+    bar.querySelector('.rain-now').innerHTML = `<span>${wind === 'racha' ? 'Rachas' : 'Viento'}</span> <b>${when(m.t)}</b>`;
+    bar.querySelector('.rain-when').innerHTML = `<span>Es una previsión: en lagos y costa puede soplar más.</span> ${SOURCE.prevista}`
+      + (old ? ` · <strong>Mapa sin actualizar desde el</strong> <b>${when(info.viento.pasada)}</b>` : '');
+    const rows = await fetch(`${DIR}${m.flechas}?v=${Date.parse(m.t) / 36e5}`).then((r) => (r.ok ? r.text() : null)).catch(() => null);
+    if (mine === turn) arrows.set(rows?.split('\n') || null, info.limites);
+  }
+  function choose(next) {
+    kind = next; bar.dataset.capa = kind;
+    bar.querySelectorAll('[data-capa]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.capa === kind)));
+    bar.querySelectorAll('[data-de]').forEach((x) => { x.hidden = x.dataset.de !== kind; });
+    if (kind === 'viento') showWind(nearest(info.viento.mapas, Date.now()));
+    else { turn++; arrows?.set(null); show('p72'); }
+  }
+  const scale = (list, unit, de) => `<div class="rain-scale" data-de="${de}">${list.map(([v, c]) => `<span><i style="background:${c}"></i>${v}</span>`).join('')}<em>${unit}</em></div>`;
   function build() {
     const group = (tipo, name) => {
       const list = info.mapas.filter((m) => m.tipo === tipo && SHORTCUTS.includes(m.horas));
       return list.length ? `<div class="rain-g" role="group" aria-label="${name}"><span>${name}</span>${list.map((m) => `<button type="button" data-id="${m.id}" aria-pressed="false">${label(m.horas)}</button>`).join('')}</div>` : '';
     };
-    bar.innerHTML = `<div class="rain-pick">${group('caida', 'Ya caída')}${group('prevista', 'Prevista')}</div>
-      <label class="rain-fade rain-days"><span>Días</span><input type="range" min="0" step="1"><b></b></label>
-      <div class="rain-scale">${info.escala.map(([mm, c]) => `<span><i style="background:${c}"></i>${mm}</span>`).join('')}<em>mm</em></div>
+    const v = info.viento?.mapas?.length ? info.viento : null, press = (key, list) => list.map(([id, name]) => `<button type="button" data-${key}="${id}" aria-pressed="false">${name}</button>`).join('');
+    bar.innerHTML = `${v ? `<div class="rain-tabs" role="group" aria-label="Lluvia y viento">${press('capa', [['lluvia', 'Lluvia'], ['viento', 'Viento']])}</div>` : ''}
+      <div data-de="lluvia"><div class="rain-pick">${group('caida', 'Ya caída')}${group('prevista', 'Prevista')}</div>
+        <label class="rain-fade rain-days"><span>Días</span><input type="range" min="0" step="1"><b></b></label></div>
+      ${v ? `<div data-de="viento"><div class="rain-pick"><div class="rain-g" role="group" aria-label="Viento">${press('viento', WIND)}</div><div class="rain-g" role="group" aria-label="Hora">${press('en', AHEAD)}</div></div>
+        <label class="rain-fade wind-hour"><span>Hora</span><input type="range" min="0" step="1" max="${v.mapas.length - 1}"><b></b></label></div>` : ''}
+      ${scale(info.escala, 'mm', 'lluvia')}${v ? scale(v.escala.map(([k, c]) => [mph() ? Math.round(k * 0.621371) : k, c]), mph() ? 'mph' : 'km/h', 'viento') : ''}
       <label class="rain-fade rain-strength"><span>Intensidad</span><input type="range" min="20" max="100" step="5" value="${strength}"></label>
       <div class="rain-foot"><p class="rain-when"></p><button type="button" class="rain-fold" aria-expanded="true"><span class="rain-now"></span><span class="rain-hide">Ocultar</span>${CHEVRON}</button></div>`;
     bar.querySelector('.rain-fold').addEventListener('click', () => fold(!folded));
     bar.querySelector('.rain-days input').addEventListener('input', (e) => show(info.mapas.filter((m) => m.tipo === bar.dataset.tipo)[e.target.value]?.id));
+    bar.querySelector('.wind-hour input')?.addEventListener('input', (e) => showWind(Number(e.target.value)));
     const range = bar.querySelector('.rain-strength input');
     range.addEventListener('input', () => { strength = Number(range.value); layer?.setOpacity(strength / 100); });
     range.addEventListener('change', () => { try { localStorage.setItem(KEY, String(strength)); } catch { /* sin almacenamiento */ } });
-    bar.addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) show(b.dataset.id); });
+    bar.addEventListener('click', (e) => { const b = e.target.closest('button'), d = b?.dataset; if (!d) return;
+      if (d.id) show(d.id); else if (d.capa) choose(d.capa); else if (d.viento) { wind = d.viento; showWind(at); } else if (d.en) showWind(nearest(info.viento.mapas, Date.now() + d.en * 36e5));
+    });
   }
   async function toggle() {
     const open = bar.hidden;
     fold(false); // al volver a poner la lluvia, la tira sale entera
     bar.hidden = !open; btn.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('rain-on', open);
-    if (!open) { layers.forEach((l) => map.removeLayer(l)); layers = []; layer = null; setCredit(''); return; }
+    if (!open) { layers.forEach((l) => map.removeLayer(l)); layers = []; layer = null; turn++; arrows?.set(null); setCredit(''); return; }
     if (!info) {
       bar.innerHTML = '<p class="rain-when" role="status">Cargando…</p>';
       info = await fetch(`${DIR}index.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-      if (!info?.mapas?.length) { info = null; bar.innerHTML = '<p class="rain-when" role="status">No se ha podido cargar la lluvia. Inténtalo más tarde.</p>'; return; }
+      if (!info?.mapas?.length) { info = null; bar.innerHTML = '<p class="rain-when" role="status">No se ha podido cargar el mapa de lluvia y viento. Inténtalo más tarde.</p>'; return; }
       build();
     }
-    if (!bar.hidden) show('p72');
+    if (!bar.hidden) choose(info.viento?.mapas?.length ? kind : 'lluvia');
   }
   btn.addEventListener('click', toggle);
 }
