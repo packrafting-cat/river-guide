@@ -5,6 +5,10 @@ import { BORROSA, avisos, medir } from '../calendario/calidad.js';
 /** nivel → [signo, nombre, tecla]. -1 es «descartada» y 0, sin marcar. */
 export const NIVELES = { 1: ['♥', 'Favorita', 'F'], 2: ['★', 'Top', 'T'], 3: ['★★', 'Imprescindible', 'I'] };
 export const VER = { '': 'Todas', nuevas: 'Sin marcar', propuestas: 'Propuestas para ti', 1: '♥ Favoritas o mejores', 2: '★ Top o mejores', 3: '★★ Imprescindibles', packrafters: 'Calendario Packrafters', paisajes: 'Calendario Paisajes', '-1': 'Descartadas' };
+/** Marcas de packraft que se ofrecen. La primera tiene botón propio y la tecla M. */
+export const BARCOS = ['Mekong', 'Alpacka', 'Aoraki', 'Kokopelli', 'Rowild', 'Itiwit', 'MRS', 'Anfibio'];
+/** Las vistas por marca: Mekong siempre; las demás, si hay alguna foto. → [[clave, nombre]] */
+export const verBarcos = (marcas) => [...new Set([BARCOS[0], ...marcas.flatMap((r) => r.barcos).sort((a, b) => a.localeCompare(b, 'es'))])].map((b) => [`barco:${b}`, `Packraft ${b}`]);
 /** «Todas», «Sin marcar» y «Propuestas» salen de los álbumes; las demás, de lo ya elegido. */
 export const deAlbumes = (ver) => ['', 'nuevas', 'propuestas'].includes(ver);
 export const FORMAS = { mosaico: 'Mosaico', cuadros: 'Cuadrícula', tiras: 'Una tira por día' };
@@ -12,7 +16,7 @@ export const FORMAS = { mosaico: 'Mosaico', cuadros: 'Cuadrícula', tiras: 'Una 
 export const ALTOS = [72, 112, 168, 240, 340];
 /** La leyenda: [apartado, [[tecla, qué hace]]]. */
 export const TECLAS = [
-  ['En todas partes', [['F', '♥ Favorita'], ['T', '★ Top'], ['I', '★★ Imprescindible'], ['X', 'Descartar y pasar a la siguiente'], ['P', 'Calendario Packrafters, y quién sale'], ['S', 'Calendario Paisajes'], ['Z', 'Deshacer'], ['J K', 'Día siguiente, día anterior'], ['N', 'Siguiente sin marcar'], ['?', 'Esta leyenda']]],
+  ['En todas partes', [['F', '♥ Favorita'], ['T', '★ Top'], ['I', '★★ Imprescindible'], ['X', 'Descartar y pasar a la siguiente'], ['P', 'Calendario Packrafters, y quién sale'], ['S', 'Calendario Paisajes'], ['M', 'Sale un Mekong'], ['Z', 'Deshacer'], ['J K', 'Día siguiente, día anterior'], ['N', 'Siguiente sin marcar'], ['?', 'Esta leyenda']]],
   ['En las miniaturas', [['← → ↑ ↓', 'Moverse'], ['Intro', 'Ver en grande'], ['− +', 'Tamaño'], ['V', 'Cambiar de vista']]],
   ['En grande', [['← →', 'Foto anterior, siguiente'], ['↑ ↓', 'Entre las parecidas'], ['L', 'Lupa: ver si está nítida'], ['V', 'Tira de fotos'], ['Q', 'Buscar quién sale'], ['1 a 9', 'Poner o quitar a esa persona'], ['R', 'Los mismos de antes'], ['Esc', 'Volver a las miniaturas']]],
 ];
@@ -80,8 +84,8 @@ const llave = (f) => (f.t == null ? '' : `${f.t}|${f.w}|${f.h}`);
 export function crearMarcas({ fotos = [], cals = [] } = {}) {
   const porSrc = new Map(), porHora = new Map(), todas = new Set();
   const de = (f) => porSrc.get(f.src) || (llave(f) && porHora.get(llave(f))) || null;
-  const meter = (f) => { let r = de(f); if (!r) { r = { src: f.src, w: f.w, h: f.h, t: f.t ?? null, album: f.album || '', donde: f.donde || '', nivel: 0, quien: [], cal: '', fija: false }; todas.add(r); if (llave(r)) porHora.set(llave(r), r); } porSrc.set(f.src, r); return r; };
-  for (const f of fotos) Object.assign(meter(f), { src: f.src, nivel: f.nivel, quien: f.quien || [] });
+  const meter = (f) => { let r = de(f); if (!r) { r = { src: f.src, w: f.w, h: f.h, t: f.t ?? null, album: f.album || '', donde: f.donde || '', nivel: 0, quien: [], barcos: [], cal: '', fija: false }; todas.add(r); if (llave(r)) porHora.set(llave(r), r); } porSrc.set(f.src, r); return r; };
+  for (const f of fotos) Object.assign(meter(f), { src: f.src, nivel: f.nivel, quien: f.quien || [], barcos: f.barcos || [] });
   for (const c of cals) Object.assign(meter(c), { cal: c.tipo, fija: c.estado === 'si' || !!c.socio });
   return { de, meter, nivel: (f) => de(f)?.nivel || 0, lista: () => [...todas] };
 }
@@ -91,6 +95,7 @@ export function entra(r, ver) {
   if (ver === '') return r.nivel !== -1;
   if (ver === 'propuestas') return !r.nivel;
   if (ver === 'nuevas') return !r.nivel && !r.cal;
+  if (ver.startsWith('barco:')) return r.barcos.includes(ver.slice(6));
   if (ver === '-1') return r.nivel === -1;
   return ver in NIVELES ? r.nivel >= Number(ver) : r.cal === ver;
 }

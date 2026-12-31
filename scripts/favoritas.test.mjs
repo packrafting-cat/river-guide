@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { apilar, contar, crearMarcas, distancia, entra, huella, medirBien, mejor, ofrecer, pega, vecina } from '../public/admin/favoritas/modelo.js';
+import { apilar, contar, crearMarcas, distancia, entra, huella, medirBien, mejor, ofrecer, pega, vecina, verBarcos } from '../public/admin/favoritas/modelo.js';
 
 const t0 = Date.parse('2026-05-10T10:00:00Z'), f = (n, s, x) => ({ src: `f${n}`, w: 4000, h: 3000, t: t0 + s * 1000, ...x });
 const A = 'ffffffffffffffff', B = 'fffffffffffffff0', C = '0000000000000000';
@@ -44,4 +44,9 @@ test('una foto muy desenfocada está borrosa; un cielo liso o en degradado, no',
 test('arriba y abajo: la más cercana de la fila de al lado', () => {
   const c = [{ x: 50, y: 50 }, { x: 200, y: 50 }, { x: 80, y: 150 }, { x: 300, y: 150 }, { x: 60, y: 250 }];
   assert.deepEqual([vecina(c, 1, 1), vecina(c, 0, 1), vecina(c, 3, -1), vecina(c, 4, -1), vecina(c, 0, -1), vecina(c, 4, 1)], [3, 2, 1, 2, -1, -1]);
+});
+test('packraft: vista por marca, con Mekong siempre', () => {
+  const m = crearMarcas({ fotos: [{ ...f(1, 0), nivel: 0, quien: [], barcos: ['Mekong', 'Rowild'] }, { ...f(2, 9), nivel: 1, quien: [] }] }), l = m.lista();
+  assert.deepEqual(verBarcos([]).map(([k]) => k), ['barco:Mekong']); assert.deepEqual(verBarcos(l), [['barco:Mekong', 'Packraft Mekong'], ['barco:Rowild', 'Packraft Rowild']]);
+  assert.deepEqual(['barco:Mekong', 'barco:Rowild', 'barco:MRS'].map((v) => l.filter((r) => entra(r, v)).length), [1, 1, 0]); assert.equal(entra(null, 'barco:Mekong'), false);
 });
