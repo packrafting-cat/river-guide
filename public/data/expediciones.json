@@ -700,7 +700,7 @@
   },
   {
     "id": "georgia-2026",
-    "name": "Georgia 2026: Packraftariada",
+    "name": "Georgia Packraft Tour 2026",
     "status": "hecha",
     "start": "2026-10-21",
     "end": "2026-10-31",
@@ -725,7 +725,7 @@
       "maxim"
     ],
     "blog": null,
-    "description": "Packraftariada y ríos del Cáucaso: Rioni, Tskhenitskhali, Tekhuri, Kintrishi y Supsa.",
+    "description": "Once días de ríos por el oeste de Georgia: el Tskhenitskhali, la Packraftariada en el Rioni con la comunidad polaca y, después, Tekhuri, Khobistskali, Machakhela, Kintrishi y Supsa.",
     "image": "https://lh3.googleusercontent.com/pw/AP1GczNwlanA2k4F4Bd1HOxh7PCXtPCKgSE1zTqzVxYJ9L2mYzMm2WOiEO6fG1RvrjIkwsLtCZq9AMcZr3BATjdt_bjev8FdA9XoUJBMayDPT3UegyJO1D28sa7_hgGljdnnsNjAmrSp4g9hFUbjhzGkv2PCgQ=w1600-h1600-no-gm",
     "posts": 0,
     "sections": [
@@ -1011,6 +1011,171 @@
         "p": [
           "sergi-tur",
           "lluis-carbo"
+        ]
+      }
+    ],
+    "parts": [
+      {
+        "id": "packraftariada-2026",
+        "name": "Packraftariada 2026",
+        "status": "hecha",
+        "start": "2026-10-22",
+        "end": "2026-10-26",
+        "countries": [
+          "Georgia"
+        ],
+        "regions": "Racha-Lechkhumi y Kvemo Svaneti, Imereti",
+        "rivers": [
+          "Rioni"
+        ],
+        "days": 4,
+        "descents": 4,
+        "km": 43,
+        "companions": [
+          "lluis-carbo"
+        ],
+        "blog": "https://blog.packrafting.cat/packraftariada-2026-packraft-con-la-comunidad-polaca-en-georgia",
+        "description": "El encuentro polaco de packraft, por primera vez fuera de Polonia: unas 40 personas en el río Rioni, con base en el Adventure Camping de Zogishi, tres días de curso y grupos por nivel.",
+        "image": "https://lh3.googleusercontent.com/pw/AP1GczOY5sSaura0tGuaMihcv_QfSwnmWnjMhbTmwX00QTGg-q1JR5ekm0wE8b3FmtOSVBoV2mZMjD6jzmn_M75eH5nij4GK4ZF2bWJIlPjYLlAXImjcnbjK",
+        "posts": 0,
+        "with": [
+          "packraftowo"
+        ],
+        "sections": [
+          {
+            "id": "rioni-t5-scenic-run-dia-1-ghviara-chrebalo",
+            "r": "Rioni",
+            "s": "T5 – Scenic Run · Día 1: Ghviara – Chrebalo",
+            "page": "/rios/rioni/t5-scenic-run-dia-1-ghviara-chrebalo/",
+            "g": "II",
+            "k": 10.6,
+            "im": "https://lh3.googleusercontent.com/pw/AP1GczN6gDSq5x-TgFErRPtVyE0T444w7LTG6j0bn_sMIYRS6nYoPabO6w0GXxcNi84lcn8qTs9vdewtUzlmbis4_WEr3NYq3IIKaJj1m3X42yANBsb-1z6Z",
+            "b": 2
+          },
+          {
+            "id": "rioni-t5-scenic-run-dia-2-chrebalo-ach-ara-alpana",
+            "r": "Rioni",
+            "s": "T5 – Scenic Run · Día 2: Chrebalo – Ach’ara (Alpana)",
+            "page": "/rios/rioni/t5-scenic-run-dia-2-chrebalo-ach-ara-alpana/",
+            "g": "II",
+            "k": 7.3,
+            "im": "https://lh3.googleusercontent.com/pw/AP1GczOx_1KM7rRJTW06U8t94vK-qD-BTZmuNu2Qe19rGs1N5y2Cvi7j6aBK9j8hfL7yvQAYB3Oh_nLJUnalYD_UJQExu9xq22uPPjnXyx93I-7OA791dCYa",
+            "b": 2
+          },
+          {
+            "id": "rioni-t6-tvishi-upper-dia-3-sharaula-rioni-adventure-camping-alpana",
+            "r": "Rioni",
+            "s": "T6 – Tvishi Upper · Día 3: Sharaula – Rioni Adventure Camping (Alpana)",
+            "page": "/rios/rioni/t6-tvishi-upper-dia-3-sharaula-rioni-adventure-camping-alpana/",
+            "g": "II",
+            "k": 6,
+            "im": "https://lh3.googleusercontent.com/pw/AP1GczOY5sSaura0tGuaMihcv_QfSwnmWnjMhbTmwX00QTGg-q1JR5ekm0wE8b3FmtOSVBoV2mZMjD6jzmn_M75eH5nij4GK4ZF2bWJIlPjYLlAXImjcnbjK",
+            "b": 2
+          },
+          {
+            "id": "rioni-t6-t7-dia-4-rioni-adventure-camping-desembarque-t7-tvishi-lower",
+            "r": "Rioni",
+            "s": "T6–T7 · Día 4: Rioni Adventure Camping – desembarque T7 (Tvishi Lower)",
+            "page": "/rios/rioni/t6-t7-dia-4-rioni-adventure-camping-desembarque-t7-tvishi-lower/",
+            "g": "III",
+            "k": 19,
+            "im": "https://lh3.googleusercontent.com/pw/AP1GczPiXmoZMeBPYn4_9kEzzEtOmGCbGr4NmISgmaxpfz8XVxoa39e3p4QDPCjnmBfIFOxcBolB-ue3SHIN7bn8ZGivaUGi0ewNKWvLKIsH-nOdv4xSbxHw",
+            "b": 2
+          },
+          {
+            "id": "rioni-t6-tvishi-upper-13-9-km-ii-iii",
+            "r": "Rioni",
+            "s": "T6 – Tvishi Upper: 13,9 km · II–III ⭐⭐⭐⭐",
+            "page": "/rios/rioni/t6-tvishi-upper-13-9-km-ii-iii/",
+            "g": "II-III",
+            "k": 14,
+            "im": "https://lh3.googleusercontent.com/pw/AP1GczPpGJMmr4yVAMzhe3W_MoFrhdOuJSvI-ls7A38Cn5Agp7Z3HR9n9VBmcdbkqnwXOrz6sELaV6SP2lVMaHueNU83D4MliKgpy9bLRd9nz7brC-l_c3-x",
+            "b": 2
+          },
+          {
+            "id": "rioni-t7-tvishi-lower-11-8-km-iii-iii",
+            "r": "Rioni",
+            "s": "T7 – Tvishi Lower: 11,8 km · III (III+) ⭐⭐⭐⭐⭐",
+            "page": "/rios/rioni/t7-tvishi-lower-11-8-km-iii-iii/",
+            "g": "III",
+            "k": 11.8,
+            "im": "https://lh3.googleusercontent.com/pw/AP1GczPDHeTJSzvfL7UlAluhNYOOxvHf3bCYKfxBaVPd1YBXYB6KvK2CBW-0fqEIhpYyZ_euSqk4ImCsfqjT7BLDPDwAIwRRRYz2_iBCYJD4aMtRkbb8wg92",
+            "b": 2
+          }
+        ],
+        "log": [
+          {
+            "d": "2026-10-23",
+            "id": "rioni-t5-scenic-run-dia-1-ghviara-chrebalo",
+            "k": 10.6,
+            "p": [
+              "sergi-tur",
+              "lluis-carbo"
+            ],
+            "f": [
+              "https://photos.app.goo.gl/iBaofsduGVuQiNLS8",
+              "https://photos.app.goo.gl/HXvGAp5SzNtY1oNk8"
+            ]
+          },
+          {
+            "d": "2026-10-24",
+            "id": "rioni-t5-scenic-run-dia-2-chrebalo-ach-ara-alpana",
+            "k": 7.3,
+            "p": [
+              "sergi-tur",
+              "lluis-carbo"
+            ],
+            "f": [
+              "https://photos.app.goo.gl/tb5ARC7GZ1mnDxVw6",
+              "https://photos.app.goo.gl/HXvGAp5SzNtY1oNk8"
+            ]
+          },
+          {
+            "d": "2026-10-25",
+            "id": "rioni-t6-tvishi-upper-dia-3-sharaula-rioni-adventure-camping-alpana",
+            "k": 6,
+            "p": [
+              "sergi-tur",
+              "lluis-carbo"
+            ],
+            "f": [
+              "https://photos.app.goo.gl/occjDtmDHx2sNtSy9",
+              "https://photos.app.goo.gl/HXvGAp5SzNtY1oNk8"
+            ]
+          },
+          {
+            "d": "2026-10-26",
+            "id": "rioni-t6-t7-dia-4-rioni-adventure-camping-desembarque-t7-tvishi-lower",
+            "k": 19,
+            "p": [
+              "sergi-tur",
+              "lluis-carbo"
+            ],
+            "f": [
+              "https://photos.app.goo.gl/2y6G55PrVaEfriGx8",
+              "https://photos.app.goo.gl/HXvGAp5SzNtY1oNk8"
+            ]
+          },
+          {
+            "d": "2026-10-26",
+            "id": "rioni-t6-tvishi-upper-13-9-km-ii-iii",
+            "k": 0,
+            "v": 1,
+            "f": [
+              "https://photos.app.goo.gl/2y6G55PrVaEfriGx8",
+              "https://photos.app.goo.gl/HXvGAp5SzNtY1oNk8"
+            ]
+          },
+          {
+            "d": "2026-10-26",
+            "id": "rioni-t7-tvishi-lower-11-8-km-iii-iii",
+            "k": 0,
+            "v": 1,
+            "f": [
+              "https://photos.app.goo.gl/2y6G55PrVaEfriGx8",
+              "https://photos.app.goo.gl/HXvGAp5SzNtY1oNk8"
+            ]
+          }
         ]
       }
     ]

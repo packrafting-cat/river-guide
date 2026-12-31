@@ -1,10 +1,10 @@
 {
- "pages": 6242,
- "missing": 6163,
+ "pages": 6243,
+ "missing": 6166,
  "list": [
   {
    "t": "Menú",
-   "pages": 5148,
+   "pages": 5149,
    "langs": [
     "en",
     "ca",
@@ -16,7 +16,7 @@
   },
   {
    "t": "Remanso",
-   "pages": 5143,
+   "pages": 5144,
    "langs": [
     "en",
     "ca",
@@ -124,7 +124,7 @@
   },
   {
    "t": "Sergi Tur",
-   "pages": 443,
+   "pages": 444,
    "langs": [
     "en",
     "ca",
@@ -1215,6 +1215,18 @@
    "example": "/rios/ardeche/astet-aleyrac-rm718/"
   },
   {
+   "t": "Sergi",
+   "pages": 24,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/expediciones/alpes-2025/"
+  },
+  {
    "t": "White Water North Alps",
    "pages": 24,
    "langs": [
@@ -1275,18 +1287,6 @@
    "example": "/companeros/raquel-linares/"
   },
   {
-   "t": "Sergi",
-   "pages": 23,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/expediciones/alpes-2025/"
-  },
-  {
    "t": "Peter Knowles y Pete Bandtock",
    "pages": 23,
    "langs": [
@@ -1309,6 +1309,18 @@
     "pl"
    ],
    "example": "/rios/bregenzerach/au-bezau-rm1502/"
+  },
+  {
+   "t": "Lluís Carbó",
+   "pages": 22,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/lluis-carbo/"
   },
   {
    "t": "Prešov",
@@ -1357,18 +1369,6 @@
     "pl"
    ],
    "example": "/rios/allier/p2-saint-etienne-du-vigan-joncheres/"
-  },
-  {
-   "t": "Lluís Carbó",
-   "pages": 21,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/lluis-carbo/"
   },
   {
    "t": "Vysočina",
