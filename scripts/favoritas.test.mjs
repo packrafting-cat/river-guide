@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { apilar, contar, crearMarcas, distancia, entra, huella, medirBien, mejor, ofrecer, pega, vecina, verBarcos } from '../public/admin/favoritas/modelo.js';
+import { apilar, contar, crearMarcas, distancia, entra, huella, medirBien, mejor, ofrecer, pega, plegado, vecina, verBarcos } from '../public/admin/favoritas/modelo.js';
 
 const t0 = Date.parse('2026-05-10T10:00:00Z'), f = (n, s, x) => ({ src: `f${n}`, w: 4000, h: 3000, t: t0 + s * 1000, ...x });
 const A = 'ffffffffffffffff', B = 'fffffffffffffff0', C = '0000000000000000';
@@ -34,6 +34,7 @@ test('marcas: la misma foto en otro álbum, y qué entra en cada vista', () => {
   const v = (ver) => m.lista().filter((x) => entra(x, ver)).length; assert.deepEqual(['', 'nuevas', '1', '2', '3', 'packrafters', 'paisajes', '-1'].map(v), [2, 0, 1, 1, 0, 1, 1, 1]);
   assert.equal(entra(null, 'nuevas'), true); assert.equal(entra(null, '1'), false);
 });
+test('día revisado: plegado al repasar, salvo que se abra', () => { const r = new Map([['2026-05-02', 9]]), x = { d: '2026-05-02' }; assert.ok(plegado(x, r, '') && plegado(x, r, 'nuevas')); for (const [y, ver] of [[x, 'propuestas'], [x, '2'], [{ ...x, abierto: true }, ''], [{ d: '' }, ''], [{ d: '2026-05-03' }, '']]) assert.ok(!plegado(y, r, ver)); });
 test('a quién se ofrece: quien iba y los ya puestos, sin repetir', () => assert.deepEqual(ofrecer(['Ana', 'Leo'], ['Leo', 'Eva']), ['Ana', 'Leo', 'Eva']));
 test('una foto muy desenfocada está borrosa; un cielo liso o en degradado, no', () => {
   const W = 480, H = 320, px = (g) => { const p = new Uint8ClampedArray(W * H * 4); for (let i = 0; i < W * H; i++) p.fill(g(i % W, Math.floor(i / W)), i * 4, i * 4 + 3); return p; };

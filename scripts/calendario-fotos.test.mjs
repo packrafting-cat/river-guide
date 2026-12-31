@@ -294,6 +294,13 @@ test('favoritas: nivel, quién sale y calendario; solo cambia lo que viene, y so
   assert.equal((await pon({ nivel: 1 }, [{ ...f, src: 'https://example.com/x.jpg' }])).s, 400);
   assert.equal((await pon({ cal: 'packrafters' }, [foto(4, { w: 500, h: 400 })])).s, 409);
 });
+test('favoritas: un día revisado, para todo el equipo, y se puede quitar', async () => {
+  const { go } = await sitio(), pon = (b, q = 'edu') => go('seleccion', q, 'PUT', b), ve = async () => (await go('seleccion', 'edu')).j.dias;
+  assert.ok((await pon({ dia: '2026-05-02', revisado: true }, 'ana')).s >= 401);
+  await pon({ dia: '2026-05-02', revisado: true, n: 12 }); await pon({ dia: '2026-05-02', revisado: true, n: 14 }); assert.deepEqual((await ve()).map((x) => ({ ...x })), [{ dia: '2026-05-02', n: 14 }]);
+  await pon({ dia: '2026-05-02', revisado: false }); assert.deepEqual(await ve(), []);
+  for (const b of [{ dia: 'ayer', revisado: true }, { dia: '2026-05-02' }, { dia: null, revisado: true }]) assert.equal((await pon(b)).s, 400);
+});
 test('favoritas: no toca una candidata aceptada ni la de un socio', async () => {
   const { go, equipo } = await sitio(); await equipo(1); await go('propias', 'ana', 'POST', propia(2));
   for (const n of [1, 2]) { assert.equal((await go('seleccion', 'edu', 'PUT', { fotos: [foto(n)], cal: '' })).s, 409); assert.equal((await go('seleccion', 'edu', 'PUT', { fotos: [foto(n)], cal: 'packrafters' })).s, 200, 'ya lo es'); }
