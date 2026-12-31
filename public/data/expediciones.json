@@ -17,9 +17,12 @@
     "km": 0,
     "companions": [],
     "blog": null,
-    "description": "Expedición al cañón del río La Venta (III+, unos 80 km) dentro del Packrafting.cat México Tour.",
+    "description": "Expedición al cañón del río La Venta (III+, unos 80 km) dentro del Packrafting.cat México Tour, con El Refugio, de San Cristóbal de las Casas (organizador: Salvador Morales Arriaga, «Chava»).",
     "image": null,
     "posts": 0,
+    "with": [
+      "el-refugio-chiapas"
+    ],
     "sections": []
   },
   {
@@ -6070,7 +6073,7 @@
         "r": "Kaitum",
         "s": "De kungsleden Kaitum River - SFT Kaitumjaure - Lappesuando",
         "page": "/rios/kaitum/de-kungsleden-kaitum-river-sft-kaitumjaure-lappesuando/",
-        "g": "III-IV",
+        "g": "III-IV (VI)",
         "k": 151,
         "im": null,
         "b": 2
