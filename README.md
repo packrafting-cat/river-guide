@@ -443,12 +443,13 @@ Sigue las instrucciones de `docs/apps-script.gs`: la hoja avisa a GitHub tras 3 
 - [x] Trazado por el cauce (OpenStreetMap)
 - [x] Compartir en redes con tarjetas Open Graph, favicon e iconos de la app
 - [x] Avisos de rutas nuevas (notificaciones push con Cloudflare Pages Functions + D1)
-- [ ] Páginas estáticas por región y por tramo (SEO, compartir en redes)
-- [ ] Catalán e inglés
-- [ ] Caudales en tiempo real (Rivermap / SAIH)
+- [x] Páginas estáticas por país, región, río y tramo (SEO, compartir en redes)
+- [x] Catalán, inglés, francés, italiano y polaco
+- [x] Caudales en tiempo real (SAIH, Hub'Eau, ACA, ARSO, RiverMap y otras fuentes)
 - [x] Tramos de whitewater.guide: «Auditorías externas» (`wwguide-tramos`) los baja todos por su API pública, sin token (`scripts/external/wwguide-tramos.mjs`), y los cruza con la hoja y con RiverMap. Se eligen en `/admin/wwguide/` (D1, tabla `wwguide_decisions`); los elegidos salen en el mapa con la sincronización de cada hora, menos los que ya están en el mapa, los de coordenadas erróneas y las pruebas (`scripts/wwguide-capa.mjs` → `/data/wwguide.json` y las fichas en `/data/ww/<dos primeras cifras>.json`, filtro `?fuente=wwguide`), en «Puntos de inicio» y, si tienen trazado, en «Trazados»; al tocarlos se abre la ficha de siempre (`?t=ww-<uuid>`). No tienen página propia: con miles más, la web pasaría de los 20.000 archivos que admite Cloudflare Pages, pero no pasan a la hoja ni cuentan en índices y estadísticas. Cada tramo lleva su licencia: varias regiones, Galicia entre ellas, tienen los derechos reservados y de esas no se guarda ningún texto
 - [x] Tramos de RiverMap: la Action «Auditorías externas» los descarga (ODbL) y cruza con la guía; se validan en `/admin/rivermap/`; `scripts/apps-script/importar-rivermap.gs` los pasa a la pestaña «RiverMap» de la hoja y la sincronización los publica en `/data/rivermap.json` (capa y filtro «Fuente de los tramos»)
-- [ ] PWA con uso sin conexión
+- [x] Instalar la guía como app en el móvil
+- [ ] Uso sin conexión (hoy `public/sw.js` solo enseña «Sin conexión»)
 - [ ] Normalizar regiones en la hoja (Occitania/Occitanie, Catalunya como país, Escocia…)
 
 ## Correcciones, avisos de peligro y comentarios
