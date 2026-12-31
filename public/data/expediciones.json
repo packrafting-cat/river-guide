@@ -296,8 +296,11 @@
     ],
     "blog": null,
     "description": "El Ganges en Rishikesh y los ríos del Himalaya: Alaknanda, Bhagirathi, Pindar y Mandakini.",
-    "image": "https://lh3.googleusercontent.com/pw/AP1GczPd3Gt_0t1wQTYNruAv9vUWi2UlOIsxLqxxEWxLJcpI7DhK8VkwIEt-KF2-snX1wHxOdB7Fvsneb8dvjt9jEu8e9aRyQJH9BiOWXUpfqnsnasUmhjID",
+    "image": "https://lh3.googleusercontent.com/pw/AP1GczPzp8mLuMC6L27ZWyqqj6uIWzuF78fpM9gMq1KQQcVq-Oi5rnOikx4a4Ck6pXyiUn3CrKbAFjVWH3d9e5Skz4Eu5gPjwsMd8_ifs6HtE84uJaiBxhYL",
     "posts": 1,
+    "with": [
+      "wet"
+    ],
     "sections": [
       {
         "id": "mandakini-t1-lower-mandakini",
