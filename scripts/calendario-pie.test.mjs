@@ -27,3 +27,7 @@ test('dos fotos en la lámina', () => {
   assert.equal(juntar(['A', 'A']), 'A'); assert.equal(juntar(['A', 'B']), 'Izquierda: A. Derecha: B'); assert.equal(juntar(['', 'B']), 'B'); assert.equal(juntar([]), '');
   assert.ok(juntar(['palabra '.repeat(60)]).length <= 220);
 });
+test('quien se ha dicho que sale en la foto entra puesto en el pie; el resto solo se ofrece', () => {
+  const p = pistas({ t, album: A, quien: ['Leo', 'Zoe'] }, rows, n); assert.deepEqual([p.personas, p.mas], [['Leo', 'Zoe', 'Ana'], 1]);
+  assert.equal(de(p), 'Mijares, Castellón. Leo y Zoe. Marzo de 2026');
+});

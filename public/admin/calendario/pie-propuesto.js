@@ -10,8 +10,8 @@ const y = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} y ${
 const zona = (r) => limpio(r.c === 'España' ? r.rg || r.c : r.c);
 
 /**
- * Lo que se sabe de una foto. f: { t, album, titulo, autor, vista, donde } · rows: descensos de calendar.json · nombres: Map id → nombre
- * → { dia, lugar, tramos, personas, mas, autor, vista, titulo, de }. de: «dia» (hay descenso ese día), «album» (solo lo dice su álbum) o ''.
+ * Lo que se sabe de una foto. f: { t, album, titulo, autor, vista, donde, quien } · rows: descensos de calendar.json · nombres: Map id → nombre
+ * → { dia, lugar, tramos, personas, salen, mas, autor, vista, titulo, de }. salen: los que alguien ha dicho que salen («Fotos favoritas»); el resto solo iba en el descenso. de: «dia» (hay descenso ese día), «album» (solo lo dice su álbum) o ''.
  */
 export function pistas(f, rows, nombres = new Map()) {
   const d = dia(f.t), delAlbum = f.album ? rows.filter((r) => [r.f || []].flat().includes(f.album)) : [], hoy = d ? rows.filter((r) => r.d === d && !r.v) : [];
@@ -19,10 +19,10 @@ export function pistas(f, rows, nombres = new Map()) {
   const mios = hoy.filter((r) => delAlbum.includes(r)), rios = unicos(delAlbum.map((r) => r.r));
   const l = mios.length ? mios : hoy.length ? hoy : rios.length === 1 ? delAlbum : [], de = hoy.length ? 'dia' : l.length ? 'album' : '';
   const sitios = new Map(l.map((r) => [limpio(r.r), zona(r)])), zonas = unicos([...sitios.values()]);
-  const ids = de === 'dia' ? unicos(l.flatMap((r) => r.p || [])) : [], personas = unicos(ids.map((i) => nombres.get(i)));
+  const ids = de === 'dia' ? unicos(l.flatMap((r) => r.p || [])) : [], iban = unicos(ids.map((i) => nombres.get(i))), salen = unicos(f.quien || []);
   return {
     dia: d, de, lugar: sitios.size ? `${y([...sitios.keys()])}${zonas.length === 1 ? `, ${zonas[0]}` : ''}` : limpio(f.donde),
-    tramos: de === 'dia' ? unicos(l.map((r) => limpio(r.s))) : [], personas, mas: ids.length - personas.length,
+    tramos: de === 'dia' ? unicos(l.map((r) => limpio(r.s))) : [], personas: unicos([...salen, ...iban]), salen, mas: ids.length - iban.length,
     autor: limpio(f.autor), vista: limpio(f.vista), titulo: limpio(f.titulo),
   };
 }
@@ -32,7 +32,7 @@ export function piezas(p) {
   if (p.lugar) l.push({ k: 'lugar', t: p.lugar, si: true });
   if (p.titulo) l.push({ k: 'titulo', t: p.titulo, si: !p.lugar, x: 'álbum' });
   p.tramos.forEach((t, i) => l.push({ k: `tramo-${i}`, t, si: false, x: 'tramo' }));
-  p.personas.forEach((t, i) => l.push({ k: `persona-${i}`, t, si: false }));
+  p.personas.forEach((t, i) => l.push({ k: `persona-${i}`, t, si: p.salen.includes(t) }));
   if (p.vista) l.push({ k: 'vista', t: p.vista, si: false, x: 'IA' });
   if (p.dia) l.push({ k: 'fecha', t: `${MESES[m - 1]} de ${a}`, si: true });
   if (p.autor) l.push({ k: 'autor', t: `Foto: ${p.autor}`, si: true });

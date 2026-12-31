@@ -275,3 +275,24 @@ test('fotón sin medidas: las toma del principio del archivo', async () => {
   try { assert.equal((await go('foton', 'edu', 'PUT', { src: src(9), si: true })).s, 200); } finally { globalThis.fetch = antes; }
   const [f] = (await go('foton', 'edu')).j.fotos; assert.deepEqual([f.w, f.h, f.t], [4000, 3000, null]);
 });
+test('favoritas: nivel, quién sale y calendario; solo cambia lo que viene, y solo el equipo', async () => {
+  const { go } = await sitio(), f = foto(1), pon = (x, fotos = [f]) => go('seleccion', 'edu', 'PUT', { fotos, ...x }), ve = async () => (await go('seleccion', 'edu')).j;
+  for (const q of ['ana', null]) for (const [r, m, b] of [['seleccion', 'GET'], ['seleccion', 'PUT', { fotos: [f], nivel: 1 }], ['muestras', 'POST', { u: [f.src] }]]) assert.ok((await go(r, q, m, b)).s >= 401);
+  assert.equal((await pon({ nivel: 1 })).s, 200); await pon({ quien: ['Ana', ' Leo ', 'Ana'] });
+  let r = await ve(); assert.deepEqual([r.fotos.length, r.fotos[0].nivel, r.fotos[0].quien, r.cals], [1, 1, ['Ana', 'Leo'], []]);
+  assert.equal((await go('foton', 'edu')).j.fotos.length, 0, 'una favorita no es de la lista Top');
+  await pon({ nivel: 3 }); await go('foton', 'edu', 'PUT', { ...f, si: true }); assert.equal((await ve()).fotos[0].nivel, 3, 'el fotón no baja el nivel'); assert.equal((await go('foton', 'edu')).j.fotos.length, 1);
+  await pon({ nivel: 0 }); assert.equal((await ve()).fotos.length, 1, 'queda quién sale'); await pon({ quien: [] }); assert.equal((await ve()).fotos.length, 0);
+  await pon({ cal: 'packrafters' }); r = await ve(); assert.deepEqual([r.fotos.length, r.cals.length, r.cals[0].tipo, r.cals[0].mes, r.cals[0].estado], [0, 1, 'packrafters', 5, 'nueva']);
+  await pon({ cal: 'paisajes' }); r = await ve(); assert.deepEqual([r.cals.length, r.cals[0].tipo], [1, 'paisajes']);
+  await pon({ cal: '' }); assert.equal((await ve()).cals.length, 0); await pon({ cal: 'packrafters' }); assert.equal((await ve()).cals.length, 1);
+  await pon({ nivel: -1 }, [foto(2), foto(3)]); assert.deepEqual((await ve()).fotos.map((x) => x.nivel), [-1, -1]);
+  for (const x of [{}, { nivel: 9 }, { cal: 'otro' }, { quien: 'Ana' }]) assert.equal((await pon(x)).s, 400);
+  assert.equal((await pon({ nivel: 1 }, [{ ...f, src: 'https://example.com/x.jpg' }])).s, 400);
+  assert.equal((await pon({ cal: 'packrafters' }, [foto(4, { w: 500, h: 400 })])).s, 409);
+});
+test('favoritas: no toca una candidata aceptada ni la de un socio', async () => {
+  const { go, equipo } = await sitio(); await equipo(1); await go('propias', 'ana', 'POST', propia(2));
+  for (const n of [1, 2]) { assert.equal((await go('seleccion', 'edu', 'PUT', { fotos: [foto(n)], cal: '' })).s, 409); assert.equal((await go('seleccion', 'edu', 'PUT', { fotos: [foto(n)], cal: 'packrafters' })).s, 200, 'ya lo es'); }
+  assert.deepEqual((await go('seleccion', 'edu')).j.cals.map((c) => [c.estado, c.socio]), [['si', 0], ['nueva', 1]]);
+});

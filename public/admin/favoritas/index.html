@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Fotos favoritas · The River Guide</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/admin/calendario/calendario.css">
+  <link rel="stylesheet" href="/admin/favoritas/favoritas.css?v=1">
+</head>
+<body><div id="rg-barra" style="height:52px;background:#0b2230"></div>
+  <header>
+    <h1>Fotos favoritas</h1>
+    <a href="/admin/calendario/candidatas/">Candidatas y votos</a> <a href="/admin/calendario/">Montar láminas</a>
+    <span id="estado" role="status"></span>
+    <button type="button" id="conn" class="off">○ Sin entrar</button>
+  </header>
+  <main hidden>
+    <div class="barra">
+      <select id="anyo" aria-label="Año"></select>
+      <select id="mes" aria-label="Mes"></select>
+      <select id="ver" aria-label="Qué fotos ver"></select>
+      <input type="search" id="q" placeholder="Río o persona" aria-label="Buscar por río o por persona">
+      <div class="seg" id="ayudas" role="group" aria-label="Ayudas">
+        <button type="button" data-a="borrosas">Sin borrosas</button><button type="button" data-a="imprenta">Solo imprimibles</button><button type="button" data-a="pilas">Apilar parecidas</button>
+      </div>
+      <div class="vista"><select id="forma" aria-label="Vista"></select><button type="button" data-t="-1" aria-label="Miniaturas más pequeñas">−</button><button type="button" data-t="1" aria-label="Miniaturas más grandes">+</button><button type="button" data-teclas>Teclas</button></div>
+    </div>
+    <p class="nota" id="cuantas" role="status"></p>
+    <div id="dias"></div>
+  </main>
+  <dialog id="v" aria-label="Foto en grande">
+    <div class="v-t"><span id="v-n"></span><button type="button" data-tira aria-pressed="false">Tira</button><button type="button" data-teclas>Teclas</button><button type="button" data-cerrar aria-label="Cerrar">×</button></div>
+    <div class="v-f"><img id="v-img" alt="" referrerpolicy="no-referrer"><button type="button" class="v-go" data-paso="-1" aria-label="Anterior">‹</button><button type="button" class="v-go" data-paso="1" aria-label="Siguiente">›</button></div>
+    <div id="v-s" hidden></div>
+    <div id="v-p" hidden></div>
+    <div id="v-m"></div>
+  </dialog>
+  <dialog id="ley" aria-label="Teclas"></dialog>
+  <script type="module" src="/admin/favoritas/favoritas.js?v=1"></script>
+</body>
+</html>
