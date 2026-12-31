@@ -277,5 +277,11 @@
     "max": 5.5,
     "text": "4–5,5 h",
     "basis": "pendiente media de 1,1 m/km y dificultad"
+  },
+  "shuttle": {
+    "bike": {
+      "km": 15.3,
+      "min": 60
+    }
   }
 }

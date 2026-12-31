@@ -1,10 +1,10 @@
 {
- "pages": 6239,
- "missing": 6145,
+ "pages": 6240,
+ "missing": 6157,
  "list": [
   {
    "t": "Menú",
-   "pages": 5145,
+   "pages": 5146,
    "langs": [
     "en",
     "ca",
@@ -16,7 +16,7 @@
   },
   {
    "t": "Remanso",
-   "pages": 5140,
+   "pages": 5141,
    "langs": [
     "en",
     "ca",
@@ -243,6 +243,18 @@
    "example": "/rios/agua-azul-shumulja/"
   },
   {
+   "t": "≈ 15 min",
+   "pages": 123,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/alagon/s7-el-batan-rincon-del-obispo/"
+  },
+  {
    "t": "White Water Pyrenees",
    "pages": 121,
    "langs": [
@@ -267,6 +279,18 @@
    "example": "/paises/albania/"
   },
   {
+   "t": "≈ 5 min",
+   "pages": 120,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/agua-azul-shumulja/agua-azul-chiapas-mexico-sacred-kayaking-river-rio-tulija-y-r/"
+  },
+  {
    "t": "Patrick Santal (Association Rivières Sauvages)",
    "pages": 120,
    "langs": [
@@ -277,6 +301,18 @@
     "pl"
    ],
    "example": "/rios/ara/broto-fiscal/"
+  },
+  {
+   "t": "≈ 10 min",
+   "pages": 118,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/ahansal/gite-catedral-tilloguite/"
   },
   {
    "t": "Rivières nature en France",
@@ -397,6 +433,18 @@
     "pl"
    ],
    "example": "/rios/ayasse/cascate-serquere-hone-rm626/"
+  },
+  {
+   "t": "≈ 20 min",
+   "pages": 78,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/alagon/camping-francia-cabaloria/"
   },
   {
    "t": "Packrafting.cat: II-III",
@@ -577,6 +625,18 @@
     "pl"
    ],
    "example": "/paises/francia/"
+  },
+  {
+   "t": "≈ 25 min",
+   "pages": 45,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/alagon/s5-valrio-arroyo-las-monjas/"
   },
   {
    "t": "Vanessa Boldú",
@@ -879,6 +939,18 @@
    "example": "/paises/francia/alpes-de-haute-provence/"
   },
   {
+   "t": "≈ 30 min",
+   "pages": 34,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/alaknanda/t3-lower-alaknanda/"
+  },
+  {
    "t": "Augas de Galicia",
    "pages": 34,
    "langs": [
@@ -985,6 +1057,18 @@
     "pl"
    ],
    "example": "/paises/argentina/"
+  },
+  {
+   "t": "≈ 35 min",
+   "pages": 31,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/ahansal/tramo-1-zahouit-ahansal-gite-catedrale/"
   },
   {
    "t": "Savoie",
@@ -1251,18 +1335,6 @@
    "example": "/paises/italia/"
   },
   {
-   "t": "≈ 15 min",
-   "pages": 22,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/alagon/s7-el-batan-rincon-del-obispo/"
-  },
-  {
    "t": "RiverMap: III-IV",
    "pages": 22,
    "langs": [
@@ -1383,7 +1455,7 @@
    "example": "/paises/chequia/bohemia-central/"
   },
   {
-   "t": "≈ 10 min",
+   "t": "≈ 40 min",
    "pages": 20,
    "langs": [
     "en",
@@ -1392,7 +1464,7 @@
     "it",
     "pl"
    ],
-   "example": "/rios/ahansal/gite-catedral-tilloguite/"
+   "example": "/rios/alaknanda/t2-middle-alaknanda/"
   },
   {
    "t": "RiverMap: III",
@@ -1597,18 +1669,6 @@
     "pl"
    ],
    "example": "/paises/irlanda/carlow/"
-  },
-  {
-   "t": "≈ 20 min",
-   "pages": 19,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/alagon/camping-francia-cabaloria/"
   },
   {
    "t": "Packrafting.cat: I-II",
@@ -2703,6 +2763,18 @@
    "example": "/rios/ason/vegacorredor-gibaja/"
   },
   {
+   "t": "≈ 55 min",
+   "pages": 14,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/bhagirathi/t2-lower-bhagirathi-de-koteshwar-dam-to-devprayag-ganges/"
+  },
+  {
    "t": "AVP Sava (Bosnia)",
    "pages": 14,
    "langs": [
@@ -2761,6 +2833,18 @@
     "pl"
    ],
    "example": "/paises/"
+  },
+  {
+   "t": "≈ 50 min",
+   "pages": 13,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/alaknanda-ganges/dia-1-wet-ganges-expedition-india/"
   },
   {
    "t": "RiverMap: III (IV)",
@@ -3517,90 +3601,6 @@
     "pl"
    ],
    "example": "/rios/tarn/"
-  },
-  {
-   "t": "Marsal - Les Avalats",
-   "pages": 11,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/tarn/"
-  },
-  {
-   "t": "Cumpadials - Trun",
-   "pages": 11,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
-  },
-  {
-   "t": "Tschamut - Rueras",
-   "pages": 11,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
-  },
-  {
-   "t": "Sedrun - Disentis",
-   "pages": 11,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
-  },
-  {
-   "t": "Disentis - Madernal",
-   "pages": 11,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
-  },
-  {
-   "t": "Madernal - Cumpadials",
-   "pages": 11,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
-  },
-  {
-   "t": "Trun - Tavanasa",
-   "pages": 11,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/vorderrhein/cumpadials-trun-rm13/"
   }
  ]
 }

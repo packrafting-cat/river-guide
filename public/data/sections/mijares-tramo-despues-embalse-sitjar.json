@@ -322,6 +322,12 @@
     "text": "0,5–1 h",
     "basis": "pendiente media de 8 m/km y dificultad"
   },
+  "shuttle": {
+    "car": {
+      "km": 8.5,
+      "min": 14
+    }
+  },
   "experts": [
     {
       "id": "carlos-izquierdo",

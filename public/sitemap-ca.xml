@@ -525,6 +525,16 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/expediciones/gales-2022/"/>
   </url>
   <url>
+    <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/expediciones/kaitum-kungsleden/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/expediciones/kaitum-kungsleden/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/expediciones/kaitum-kungsleden/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/expediciones/kaitum-kungsleden/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kayak-whitewater-river-guide.packrafting.cat/fr/expediciones/kaitum-kungsleden/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kayak-whitewater-river-guide.packrafting.cat/it/expediciones/kaitum-kungsleden/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kayak-whitewater-river-guide.packrafting.cat/pl/expediciones/kaitum-kungsleden/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayak-whitewater-river-guide.packrafting.cat/expediciones/kaitum-kungsleden/"/>
+  </url>
+  <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/expediciones/usumacinta/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/expediciones/usumacinta/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/expediciones/usumacinta/"/>
@@ -1394,7 +1404,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/neste-d-aure/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/neste-d-aure/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/rios/neste-d-aure/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/neste-d-aure/"/>
@@ -1416,7 +1426,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/siwa/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/siwa/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/rios/siwa/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/siwa/"/>
@@ -1427,7 +1437,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/nilo/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/nilo/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/rios/nilo/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/nilo/"/>
@@ -1460,7 +1470,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/arnego/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/arnego/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/rios/arnego/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/arnego/"/>
@@ -5981,7 +5991,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/cuencas/nilo/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/cuencas/nilo/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/cuencas/nilo/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/cuencas/nilo/"/>
@@ -6905,7 +6915,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/egipto/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/egipto/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/egipto/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/egipto/"/>
@@ -6916,7 +6926,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/egipto/aswan/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/paises/egipto/aswan/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/paises/egipto/aswan/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/paises/egipto/aswan/"/>
@@ -10892,7 +10902,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/mijares/tramo-de-monzona-a-campos-arenoso-embalse/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/mijares/tramo-de-monzona-a-campos-arenoso-embalse/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/rios/mijares/tramo-de-monzona-a-campos-arenoso-embalse/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/mijares/tramo-de-monzona-a-campos-arenoso-embalse/"/>
@@ -10914,7 +10924,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/ebro/garcia-benifallet-otonal/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/ebro/garcia-benifallet-otonal/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/rios/ebro/garcia-benifallet-otonal/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/ebro/garcia-benifallet-otonal/"/>
@@ -10936,7 +10946,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/neste-d-aure/st-lary-soulan-a-arreau/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/neste-d-aure/st-lary-soulan-a-arreau/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/rios/neste-d-aure/st-lary-soulan-a-arreau/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/neste-d-aure/st-lary-soulan-a-arreau/"/>
@@ -10947,7 +10957,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/gave-de-pau/vilellongue-lourdes/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/gave-de-pau/vilellongue-lourdes/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/rios/gave-de-pau/vilellongue-lourdes/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/gave-de-pau/vilellongue-lourdes/"/>
@@ -10958,7 +10968,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/siwa/siwa-oasis/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/siwa/siwa-oasis/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/rios/siwa/siwa-oasis/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/siwa/siwa-oasis/"/>
@@ -10980,7 +10990,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/nilo/islas-de-aswan/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/nilo/islas-de-aswan/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/rios/nilo/islas-de-aswan/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/nilo/islas-de-aswan/"/>
@@ -10991,7 +11001,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/cinca/fraga-a-las-pasarelas-del-segre/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/cinca/fraga-a-las-pasarelas-del-segre/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/rios/cinca/fraga-a-las-pasarelas-del-segre/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/cinca/fraga-a-las-pasarelas-del-segre/"/>
@@ -11024,7 +11034,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/deza/tres-tramos-superiores-t1-t2-y-t3-train-section-upper-section-y-el-clasico-/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/deza/tres-tramos-superiores-t1-t2-y-t3-train-section-upper-section-y-el-clasico-/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/rios/deza/tres-tramos-superiores-t1-t2-y-t3-train-section-upper-section-y-el-clasico-/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/deza/tres-tramos-superiores-t1-t2-y-t3-train-section-upper-section-y-el-clasico-/"/>
@@ -11035,7 +11045,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/deza/t1-train-section/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/deza/t1-train-section/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/rios/deza/t1-train-section/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/deza/t1-train-section/"/>
@@ -11046,7 +11056,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/deza/t2-alto-deza/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/deza/t2-alto-deza/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/rios/deza/t2-alto-deza/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/deza/t2-alto-deza/"/>
@@ -11057,7 +11067,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/deza/t3-clasico-clase-iii/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/deza/t3-clasico-clase-iii/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/rios/deza/t3-clasico-clase-iii/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/deza/t3-clasico-clase-iii/"/>
@@ -11068,7 +11078,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/lor/tramo-alto/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/lor/tramo-alto/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/rios/lor/tramo-alto/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/lor/tramo-alto/"/>
@@ -11079,7 +11089,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/arnego/tramo-clasico/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/arnego/tramo-clasico/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/rios/arnego/tramo-clasico/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/arnego/tramo-clasico/"/>
@@ -11090,7 +11100,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/arnego/bajo-arnego/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/arnego/bajo-arnego/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/rios/arnego/bajo-arnego/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/arnego/bajo-arnego/"/>
@@ -11101,7 +11111,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/arnego/2-ultimos-tramos-clasico-y-bajo-arnego/"/>
@@ -11112,7 +11122,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/deza/t5-bajo-deza/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/deza/t5-bajo-deza/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/rios/deza/t5-bajo-deza/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/deza/t5-bajo-deza/"/>
@@ -11123,7 +11133,7 @@
   </url>
   <url>
     <loc>https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/ulla/mitico/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://kayak-whitewater-river-guide.packrafting.cat/rios/ulla/mitico/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kayak-whitewater-river-guide.packrafting.cat/en/rios/ulla/mitico/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://kayak-whitewater-river-guide.packrafting.cat/ca/rios/ulla/mitico/"/>
