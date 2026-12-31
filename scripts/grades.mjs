@@ -1,12 +1,17 @@
 // Dificultad de un tramo según cada fuente («grades» de la ficha). La principal (grade, gmin, gmax) no cambia: es la del
 // mapa, los filtros y las listas. Aquí se guarda, además, lo que dice cada una, para el selector de public/js/grades.js.
 const clean = (v) => String(v ?? '').replace(/\s+/g, ' ').trim();
+/** «IV(5) 2X», «IV, 1X» y «IV +X»: los infranqueables escritos fuera del paréntesis pasan dentro, «IV (5, 2X)». */
+const foldX = (v) => {
+  const m = clean(v).match(/^([IV][IV+\-–—/ ]*?)\s*(?:\(([^()]*)\))?(?:\s*,|\s+\+)?\s*(\d*)\s*X(?![A-Za-z])/i);
+  return m ? `${m[1].trim()} (${[m[2]?.trim(), `${m[3]}X`].filter(Boolean).join(', ')})` : v;
+};
 const ROMAN = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6 };
 const toRoman = (n) => Object.keys(ROMAN).find((k) => ROMAN[k] === n);
 
 /** Extrae el rango de dificultad principal: «III-IV (V)» → {min:3,max:4,label:'III-IV (V)'} */
 export function grade(...candidates) {
-  for (const c of candidates) {
+  for (const c of candidates.map(foldX)) {
     const s = clean(c).toUpperCase();
     if (!s) continue;
     const main = s.replace(/\(.*?\)/g, ' ');
@@ -24,14 +29,14 @@ export function grade(...candidates) {
 
 /** El grado tal como lo escribe la fuente, con sus «+» y «−», sin restos de la página: «II-III(IV)  zoom…» → «II-III (IV)». */
 export function gradeLabel(v) {
-  const t = clean(v).toUpperCase().replace(/&AMP;/g, '&').replace(/[–—]/g, '-').replace(/\s*&\s*/g, '-').replace(/\bIII\.IV\b/, 'III-IV').replace(/\s*-\s*(?=[IV])/g, '-');
+  const t = clean(foldX(v)).toUpperCase().replace(/&AMP;/g, '&').replace(/[–—]/g, '-').replace(/\s*&\s*/g, '-').replace(/\bIII\.IV\b/, 'III-IV').replace(/\s*-\s*(?=[IV])/g, '-');
   const m = t.match(/^(?:VI|IV|V|I{1,3})[+-]?(?:\s*[-/]\s*(?:VI|IV|V|I{1,3})[+-]?(?![A-Z]))*(?![A-Z])/);
   if (!m) return null;
   let main = m[0].replace(/\s*\/\s*/g, '-');
   const p = main.split(/(?<=[+IV])-(?=[IV])/);
   if (p.length === 2 && p[0] === p[1]) main = p[0];
   const extra = t.slice(m[0].length).match(/^\s*\(([^()]*)\)/)?.[1].trim();
-  return extra && /^[-+IVXPO\d, /]+$/.test(extra) ? `${main} (${extra.replace(' O ', ' o ')})` : main;
+  return extra && /^[-+IVXPORU\d, /]+$/.test(extra) ? `${main} (${extra.replace(/ O[RU]? /, ' o ')})` : main;
 }
 
 // De quién es el grado de «river_class» y «WW» en las filas sacadas de otra guía («Fuente de datos»).
