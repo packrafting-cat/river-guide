@@ -20,6 +20,7 @@ test('la API sirve viento, rachas y flechas, y nada más', async () => {
   try {
     assert.deepEqual(await go('viento-3.png'), [200, 'image/png']); assert.deepEqual(await go('racha-24.png'), [200, 'image/png']);
     assert.deepEqual(await go('viento-3.txt'), [200, 'text/plain; charset=utf-8']);
-    for (const f of ['racha-3.txt', 'viento.txt', 'viento-3.js', '../x.png']) assert.equal((await go(f))[0], 404, f);
+    assert.deepEqual(await go('radar-202612311330.png'), [200, 'image/png']); assert.equal((await go('radar.json'))[0], 200);
+    for (const f of ['radar-1.png', 'radar-202612311330.txt', 'racha-3.txt', 'viento.txt', 'viento-3.js', '../x.png']) assert.equal((await go(f))[0], 404, f);
   } finally { globalThis.fetch = old; }
 });

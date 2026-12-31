@@ -24,6 +24,14 @@ test('Lluvia: instalar avisa una vez y deja un solo activador, sin tocar los dem
   assert.equal(x.calls[0].headers.Authorization, 'Bearer x');
 });
 
+test('Radar: el script de la hoja avisa con lo que escucha su workflow, cada 10 minutos', () => {
+  const calls = [], made = [], gs = new Function('ScriptApp', 'PropertiesService', 'UrlFetchApp', 'console', `${read('scripts/apps-script/radar-cada-10-min.gs')}; return riverGuideInstalarRadar;`)(
+    { getProjectTriggers: () => [], newTrigger: (name) => ({ timeBased: () => ({ everyMinutes: (m) => ({ create: () => made.push([name, m]) }) }) }) },
+    { getScriptProperties: () => ({ getProperty: () => 'x' }) }, { fetch: (u, o) => { calls.push(o); return { getResponseCode: () => 204 }; } }, { log() {} });
+  gs(); assert.deepEqual(made, [['riverGuideRadar', 10]]);
+  assert.match(read('.github/workflows/radar.yml'), new RegExp(`types: \\[${JSON.parse(calls[0].payload).event_type}\\]`));
+});
+
 test('Lluvia: sin clave o con un error de GitHub, falla a la vista y no instala nada', () => {
   for (const o of [{ token: null }, { code: 401 }]) {
     const x = load(o);
