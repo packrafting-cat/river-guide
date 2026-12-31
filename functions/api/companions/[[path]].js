@@ -15,12 +15,14 @@
  *   POST /api/companions/avatar/<id>          guarda el avatar ya recortado (JPEG) → { url }. Zona «companeros».
  *   GET  /api/companions/avatar/<id>/<huella> la imagen: pública solo si es el avatar actual de una ficha publicada.
  *   GET  /api/companions/source?u=  trae una foto de Google Fotos o del blog para recortarla. Zona «companeros».
+ *   GET  /api/companions/salen/<id>  → { fotos: [{ url, title }] } donde el equipo ha dicho que sale, en /admin/favoritas/. Solo fichas publicadas.
  *   GET  /api/companions/public-lists  ríos favoritos y ríos donde quiere ir, aprobados para la ficha pública.
  *
  * Nada de lo demás es público: la web solo usa /data/companeros.json, con los compañeros que tienen Publicar = s.
  */
 import { photoId, photoURL, normalizePhotoSelection, publicPhotoSelections } from '../../_lib/companion-photos.js';
 import { fetchSource, isProposed, readAvatar, saveAvatar, sweepAvatars } from '../../_lib/companion-avatars.js';
+import { salenEn } from '../../_lib/companion-salen.js';
 import { publicLists } from '../../_lib/companion-lists.js';
 import { allowed, deny } from '../../_lib/auth.js';
 import { clearPublished, publishedHere, publishWithAvatar, settled, withdrawn } from '../../_lib/companion-publish.js';
@@ -40,10 +42,10 @@ export async function onRequest({ request, env, params, waitUntil }) {
   const db = env.DB;
   // Las ramas de prueba no tienen base de datos: las fotos de perfil, que ya son públicas, se leen de la guía publicada.
   const part = (params.path || [])[0], home = 'kayak-whitewater-river-guide.packrafting.cat';
-  if (!db && request.method === 'GET' && ['public-photos', 'avatar'].includes(part) && new URL(request.url).hostname !== home) { const r = await fetch(`https://${home}/api/companions/${params.path.map(encodeURIComponent).join('/')}`); return new Response(r.body, { status: r.status, headers: { 'content-type': r.headers.get('content-type') || 'application/json', 'x-content-type-options': 'nosniff', 'cache-control': 'public, max-age=300' } }); }
+  if (!db && request.method === 'GET' && ['public-photos', 'salen', 'avatar'].includes(part) && new URL(request.url).hostname !== home) { const r = await fetch(`https://${home}/api/companions/${params.path.map(encodeURIComponent).join('/')}`); return new Response(r.body, { status: r.status, headers: { 'content-type': r.headers.get('content-type') || 'application/json', 'x-content-type-options': 'nosniff', 'cache-control': 'public, max-age=300' } }); }
   if (!db) return json({ error: 'falta la base de datos D1 (binding DB)' }, 500);
   const key = (params.path || [])[0] || '';
-  if (!['data', 'decisions', 'photos', 'public-photos', 'public-lists', 'avatar', 'source', 'publicar', 'albumes', 'albumes-hoja', 'albumes-log', 'sin-fotos'].includes(key)) return json({ error: 'no encontrado' }, 404);
+  if (!['data', 'decisions', 'photos', 'public-photos', 'salen', 'public-lists', 'avatar', 'source', 'publicar', 'albumes', 'albumes-hoja', 'albumes-log', 'sin-fotos'].includes(key)) return json({ error: 'no encontrado' }, 404);
   const m = request.method;
 
   if (m === 'POST' && key === 'data') {
@@ -122,6 +124,14 @@ export async function onRequest({ request, env, params, waitUntil }) {
     await ensure(db);
     const [data, decisions, selected] = await Promise.all([read('data'),read('decisions'),photos()]);
     return json(publicPhotoSelections(selected, data.companions, decisions.comp));
+  }
+  if (key === 'salen') {
+    if (m !== 'GET') return json({ error: 'método no permitido' }, 405);
+    await ensure(db);
+    const id = params.path[1], [data, decisions] = await Promise.all([read('data'), read('decisions')]);
+    // Las mismas condiciones que las demás fotos públicas de la ficha.
+    if (params.path.length !== 2 || !photoId(id) || !Object.hasOwn(publicPhotoSelections({ [id]: {} }, data.companions, decisions.comp), id)) return json({ error: 'no encontrado' }, 404);
+    return json({ fotos: await salenEn(db, id, { companions: data.companions, decisions: decisions.comp, selection: await read('photo:' + id) }) });
   }
   if (key === 'avatar' && m === 'GET') {
     await ensure(db);

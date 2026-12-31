@@ -1,7 +1,7 @@
 // Página de un río (/rios/<río>/, backlog 99), y también de país, región y cuenca (56): mapa con todos los tramos coloreados por clase y
 // estado del caudal ahora de cada tramo (se monta al llegar a la vista, las estaciones se piden una vez).
 import './incrustado.js'; // mapas de Google: se cargan al pulsar
-import { mainLayers } from './fondos.js';
+import { DEFAULT_MAP, mainLayers } from './fondos.js';
 import { mountFlowStatus } from './flow-live.js?v=23';
 
 const data = JSON.parse(document.getElementById('rio-data')?.textContent || '{}');
@@ -12,9 +12,7 @@ const el = document.getElementById('rio-map');
 const secs = (data.map || []).filter((s) => s.s);
 if (el && window.L && secs.length) {
   const mains = mainLayers(L);
-  // En las expediciones, de entrada el topográfico claro (pedido por Sergi, 31/12/2026); en el resto, el de siempre.
-  const base = el.closest('.exp-page') ? 'esri' : 'topo';
-  const map = L.map(el, { layers: [mains.byId[base]], scrollWheelZoom: false });
+  const map = L.map(el, { layers: [mains.byId[DEFAULT_MAP]], scrollWheelZoom: false });
   L.control.layers(mains.named, null, { position: 'topright' }).addTo(map);
   map.on('focus click', () => map.scrollWheelZoom.enable());
   map.on('blur mouseout', () => map.scrollWheelZoom.disable());

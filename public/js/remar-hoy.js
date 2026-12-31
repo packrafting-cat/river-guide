@@ -8,6 +8,7 @@ import { getMe, meFromAccount, descentsOf } from './me.js';
 import { cid, favorites, wishlist } from './comunidad.js';
 import { pickFor } from './rango-segun.js';
 import { viewBy } from './rango-modelo.js';
+import { baseLayer } from './fondos.js';
 
 const $=id=>document.getElementById(id);
 const read=async(url)=>{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.json();};
@@ -22,7 +23,7 @@ function getChoice(group){return choices[group].find(v=>$(group+'-'+v).checked)|
 const settings=getSettings();setChoice('grade',settings.maxGrade);setChoice('mode','explore');
 if(window.L){
   map=L.map('map-hoy',{scrollWheelZoom:false}).setView([41.3,-1],5);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
+  baseLayer(L).addTo(map);
   map.on('click',e=>{sequence++;setPoint([e.latlng.lat,e.latlng.wrap().lng],'Punto del mapa',false);});
 }
 function setPoint(p,name,zoom=true){
@@ -58,7 +59,7 @@ for(const id of ['radius','radius-slider']){
 for(const [group,values] of Object.entries(choices))for(const value of values)$(group+'-'+value).addEventListener('change',()=>{if($(group+'-'+value).checked){setChoice(group,value);updateSearch();}});
 $('refresh').addEventListener('click',refresh);
 const opts=()=>({point,radius:radiusKm,grade:Number(getChoice('grade')),mode:getChoice('mode')});
-const tile=()=>L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'});
+const tile=()=>baseLayer(L);
 function card(x,rank=0){
   const {s,km,flow,state,candidate,visited,wished,favorite}=x,href='/?t='+encodeURIComponent(s.id);
   const number=Number.isFinite(flow?.v)&&Number.isFinite(flow?.t);

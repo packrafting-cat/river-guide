@@ -38,7 +38,8 @@ export function photoProposalPatch(kind, data, current={}) {
   if(kind==='avatar') {const p=normalizePhoto(data?.photo); if(!p)throw Error('Foto no válida'); return {avatar:p};}
   if(kind==='remove-avatar') return {avatar:null};
   const gallery=Array.isArray(current.gallery)?current.gallery:[];
-  if(kind==='remove-photo') return {gallery:gallery.filter(p=>p.url!==data.url)};
+  // «fuera»: tampoco vuelve a salir por estar marcada con su nombre en /admin/favoritas/ (companion-salen.js).
+  if(kind==='remove-photo') return {gallery:gallery.filter(p=>p.url!==data.url),fuera:[...new Set([...(Array.isArray(current.fuera)?current.fuera:[]),data.url])].slice(-200)};
   if(kind==='add-photo'){
     const p=normalizePhoto(data?.photo);if(!p)throw Error('Foto no válida');
     if(gallery.some(x=>x.url===p.url))return {gallery};

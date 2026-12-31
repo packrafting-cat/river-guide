@@ -13,7 +13,7 @@ test('photo approvals patch only the relevant slot; deduplicate and remove by UR
  const current={avatar:p,gallery:[p]};
  const q={url:'https://example.com/another.jpg'};
  assert.deepEqual(photoProposalPatch('remove-avatar',{},current),{avatar:null});
- assert.deepEqual(photoProposalPatch('remove-photo',{url:p.url},current),{gallery:[]});
+ assert.deepEqual(photoProposalPatch('remove-photo',{url:p.url},current),{gallery:[],fuera:[p.url]});
  assert.equal(photoProposalPatch('add-photo',{photo:p},current).gallery.length,1);
  assert.equal(photoProposalPatch('add-photo',{photo:q},current).gallery.length,2);
  assert.throws(()=>photoProposalPatch('noindex',{},current));
