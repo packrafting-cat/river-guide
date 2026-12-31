@@ -141,7 +141,7 @@
    56.5626,
    -3.3973
   ],
-  "why": "pendiente de calcular"
+  "why": "sin camino por el cauce"
  },
  {
   "id": "rm-5091",
@@ -157,23 +157,7 @@
    49.415,
    20.7273
   ],
-  "why": "pendiente de calcular"
- },
- {
-  "id": "rm-5043",
-  "rm": 5043,
-  "r": "Irati",
-  "s": "Chalet Pedro - Lac d'Iraty",
-  "c": "España",
-  "p": [
-   43.037,
-   -1.075
-  ],
-  "e": [
-   43.0046,
-   -1.1434
-  ],
-  "why": "pendiente de calcular"
+  "why": "sin camino por el cauce"
  },
  {
   "id": "rm-4842",
@@ -189,6 +173,6 @@
    58.1557,
    -5.2366
   ],
-  "why": "pendiente de calcular"
+  "why": "el embarque está a 0.5 km del río"
  }
 ]
