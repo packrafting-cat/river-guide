@@ -65,6 +65,19 @@
     "order": 5
   },
   {
+    "id": "el-refugio-chiapas",
+    "name": "El Refugio",
+    "type": "Tienda de deportes de aventura",
+    "featured": false,
+    "description": "Tienda de escalada, senderismo y acampada en San Cristóbal de las Casas (Chiapas), con Salvador Morales Arriaga, «Chava», al frente. También organiza cursos y expediciones en packraft.",
+    "together": "México Tour 2027 con Packrafting.cat: río La Venta",
+    "web": "https://www.elrefugiosancris.com/",
+    "instagram": null,
+    "logo": null,
+    "zone": "Chiapas (México)",
+    "order": 6
+  },
+  {
     "id": "packrafting-spain",
     "name": "Packrafting Spain",
     "type": "Web amiga",

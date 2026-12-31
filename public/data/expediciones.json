@@ -17,9 +17,12 @@
     "km": 0,
     "companions": [],
     "blog": null,
-    "description": "Expedición al cañón del río La Venta (III+, unos 80 km) dentro del Packrafting.cat México Tour.",
+    "description": "Expedición al cañón del río La Venta (III+, unos 80 km) dentro del Packrafting.cat México Tour, con El Refugio, de San Cristóbal de las Casas (organizador: Salvador Morales Arriaga, «Chava»).",
     "image": null,
     "posts": 0,
+    "with": [
+      "el-refugio-chiapas"
+    ],
     "sections": []
   },
   {
@@ -92,11 +95,11 @@
       "jose-mijares",
       "angel-benedito",
       "max-prieto",
+      "fredy",
       "edu-garcia-roman",
       "dani-de-madrid",
       "abel",
       "alvaro-normand",
-      "fredy",
       "eli",
       "lluis-naval",
       "javi-velasco",
@@ -203,7 +206,8 @@
           "maria",
           "lia",
           "eli",
-          "jesus"
+          "jesus",
+          "fredy"
         ],
         "f": [
           "https://photos.app.goo.gl/vk6hkVzPL6hVU8T97"
@@ -241,7 +245,8 @@
           "raquel-linares",
           "jose-mijares",
           "angel-benedito",
-          "max-prieto"
+          "max-prieto",
+          "fredy"
         ],
         "f": [
           "https://photos.app.goo.gl/5nTt4Mm11CFnZYgu9"
@@ -598,7 +603,9 @@
         "id": "alaknanda-t2-middle-alaknanda",
         "k": 17.3,
         "p": [
-          "sergi-tur"
+          "sergi-tur",
+          "fredy",
+          "chris-cuozzo"
         ],
         "f": [
           "https://photos.app.goo.gl/g2QCiZoqo4xQoSUL6"
@@ -1395,7 +1402,8 @@
         "k": 9.1,
         "p": [
           "sergi-tur",
-          "luis-mora"
+          "luis-mora",
+          "fredy"
         ],
         "f": [
           "https://photos.app.goo.gl/F6Y551w3JAGmfEy29"
@@ -3643,6 +3651,7 @@
       "miguel-angel-hernandez",
       "chris-cuozzo",
       "javi-de-alicante",
+      "fredy",
       "david-fabregat"
     ],
     "blog": null,
@@ -3783,7 +3792,8 @@
           "jules-galende",
           "miguel-angel-hernandez",
           "chris-cuozzo",
-          "javi-de-alicante"
+          "javi-de-alicante",
+          "fredy"
         ],
         "f": [
           "https://photos.app.goo.gl/iwoWiVLni8rW88bJA",
@@ -3801,7 +3811,8 @@
           "jules-galende",
           "miguel-angel-hernandez",
           "chris-cuozzo",
-          "javi-de-alicante"
+          "javi-de-alicante",
+          "fredy"
         ],
         "f": [
           "https://photos.app.goo.gl/iwoWiVLni8rW88bJA",
@@ -3819,7 +3830,8 @@
           "jules-galende",
           "miguel-angel-hernandez",
           "chris-cuozzo",
-          "javi-de-alicante"
+          "javi-de-alicante",
+          "fredy"
         ],
         "f": [
           "https://photos.app.goo.gl/iwoWiVLni8rW88bJA",
@@ -3837,7 +3849,8 @@
           "jules-galende",
           "miguel-angel-hernandez",
           "chris-cuozzo",
-          "javi-de-alicante"
+          "javi-de-alicante",
+          "fredy"
         ],
         "f": [
           "https://photos.app.goo.gl/iwoWiVLni8rW88bJA",
@@ -3856,7 +3869,8 @@
           "jules-galende",
           "miguel-angel-hernandez",
           "chris-cuozzo",
-          "javi-de-alicante"
+          "javi-de-alicante",
+          "fredy"
         ],
         "f": [
           "https://photos.app.goo.gl/iKF9EWfXQQT4FVyg7",
@@ -3875,7 +3889,8 @@
           "jules-galende",
           "miguel-angel-hernandez",
           "chris-cuozzo",
-          "javi-de-alicante"
+          "javi-de-alicante",
+          "fredy"
         ],
         "f": [
           "https://photos.app.goo.gl/iKF9EWfXQQT4FVyg7",
@@ -3894,7 +3909,8 @@
           "jules-galende",
           "miguel-angel-hernandez",
           "chris-cuozzo",
-          "javi-de-alicante"
+          "javi-de-alicante",
+          "fredy"
         ],
         "f": [
           "https://photos.app.goo.gl/RBab9GgEqKNxxvzK6"
@@ -3912,7 +3928,8 @@
           "jules-galende",
           "miguel-angel-hernandez",
           "chris-cuozzo",
-          "javi-de-alicante"
+          "javi-de-alicante",
+          "fredy"
         ],
         "f": [
           "https://photos.app.goo.gl/RBab9GgEqKNxxvzK6"
@@ -3930,7 +3947,8 @@
           "jules-galende",
           "miguel-angel-hernandez",
           "chris-cuozzo",
-          "javi-de-alicante"
+          "javi-de-alicante",
+          "fredy"
         ],
         "f": [
           "https://photos.app.goo.gl/RBab9GgEqKNxxvzK6"
@@ -3948,7 +3966,8 @@
           "jules-galende",
           "miguel-angel-hernandez",
           "chris-cuozzo",
-          "javi-de-alicante"
+          "javi-de-alicante",
+          "fredy"
         ],
         "f": [
           "https://photos.app.goo.gl/mshWi81SvTyZAdcj9",
@@ -3966,7 +3985,8 @@
           "jules-galende",
           "miguel-angel-hernandez",
           "chris-cuozzo",
-          "javi-de-alicante"
+          "javi-de-alicante",
+          "fredy"
         ],
         "f": [
           "https://photos.app.goo.gl/UZSqNZnZLMTot5ns6"
@@ -3984,7 +4004,8 @@
           "jules-galende",
           "miguel-angel-hernandez",
           "chris-cuozzo",
-          "javi-de-alicante"
+          "javi-de-alicante",
+          "fredy"
         ],
         "f": [
           "https://photos.app.goo.gl/UZSqNZnZLMTot5ns6",
@@ -6070,7 +6091,7 @@
         "r": "Kaitum",
         "s": "De kungsleden Kaitum River - SFT Kaitumjaure - Lappesuando",
         "page": "/rios/kaitum/de-kungsleden-kaitum-river-sft-kaitumjaure-lappesuando/",
-        "g": "III-IV",
+        "g": "III-IV (VI)",
         "k": 151,
         "im": null,
         "b": 2

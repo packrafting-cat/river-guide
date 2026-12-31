@@ -2,7 +2,7 @@
 // Los datos no se editan aquí: salen de /data/calendar.json, igual que en /estadisticas/. Si algo falla, se corrige el descenso.
 import { nOf, kmOf, isDay, countriesOf, forCrew } from './cifras.js';
 import { isInnerCountry, countryList } from './places.js';
-import { podiums } from './podios-model.js';
+import { podiums, ranks } from './podios-model.js';
 
 const plain = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 const sum = (list, f) => Math.round(list.reduce((a, e) => a + f(e), 0) * 100) / 100;
@@ -149,8 +149,11 @@ export function wrapped(cal, person, people, expeditions, year, now = new Date()
   w.firsts = w.all || w.debut ? { rivers: [], places: [] } : firsts(rows, all.filter((e) => e.d < `${year}-01-01`));
   w.best = kmOf(top) ? { row: top, km: kmOf(top), places: nearest(top), crew: [...(top.p || []), ...(owner && !top.cm && nOf(top) ? [owner.id] : [])].filter((id, i, l) => id !== person.id && byId.has(id) && l.indexOf(id) === i).map((id) => byId.get(id).name) } : null;
   w.next = w.all ? thisYear + 1 : Number(year) + 1 >= thisYear ? Number(year) + 1 : 0; // un reto solo tiene sentido hacia delante
-  // Las mismas medallas que en /podios/: quien administra la guía no compite.
-  w.medals = podiums(cal, expeditions, people, year === ALL ? '' : year).flatMap((p) => p.list.filter((x) => x.id === person.id).map((x) => ({ id: p.id, place: x.place, v: x.v }))).sort((a, b) => a.place - b.place);
+  // Las mismas medallas que en /podios/, donde quien administra la guía no compite. En su propio Wrapped sí ve las suyas,
+  // sin quitarle el puesto a nadie: a los demás se les sigue contando sin ella.
+  const mine = person.owner ? forCrew(cal).map((e) => (e.cm ? e : { ...e, p: [...new Set([...(e.p || []), person.id])] })) : cal, field = person.owner ? people.map((p) => (p.id === person.id ? { ...p, owner: 0 } : p)) : people;
+  w.medals = podiums(mine, expeditions, field, year === ALL ? '' : year).flatMap((p) => p.list.filter((x) => x.id === person.id).map((x) => ({ id: p.id, place: x.place, v: x.v }))).sort((a, b) => a.place - b.place);
+  w.ranks = ranks(mine, field, year === ALL ? '' : year, person.id);
   if (w.all) for (const k of ['km', 'n', 'days', 'rivers']) w[k] = w.ever[k];
   w.versus = versus(cal, person, people, year, w);
   w.personas = PERSONAS.filter((p) => p.when(w)).map((p) => p.id);

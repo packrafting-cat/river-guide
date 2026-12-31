@@ -4,7 +4,7 @@ import { mkdtemp, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { minutesText, shuttleHtml, shuttleModes, shuttleUrl } from '../public/js/lanzadera.js';
-import { readRoute, routeKey, updateShuttle } from './lanzadera.mjs';
+import { applyShuttle, readRoute, routeKey, updateShuttle, walkIn } from './lanzadera.mjs';
 
 const s = { id: 'x', verified: true, start: [42.1, 0.5], end: [42, 0.6], transport: 'Dos coches' };
 const ok = (km, min, off = 10) => ({ code: 'Ok', routes: [{ distance: km * 1000, duration: min * 60 }], waypoints: [{ distance: off }, { distance: 5 }] });
@@ -47,4 +47,19 @@ test('cada ruta se pide una vez, y con el servidor caído no se pierde lo guarda
   await updateShuttle(more, { get: down, pause: 0, file });
   assert.equal(calls, 3);
   assert.ok(JSON.parse(await readFile(file, 'utf8'))[routeKey(s, 'car')]);
+});
+test('lejos de la carretera y junto a un sendero, la ficha lo dice; sin sendero o en una travesía, no', async () => {
+  assert.deepEqual(walkIn({ start: [860, 65], end: [0, 0] }), { start: 860 });
+  assert.equal(walkIn({ start: [2905, 2905], end: [10, 10] }), null);
+  const file = path.join(await mkdtemp(path.join(tmpdir(), 'lz-')), 'l.json');
+  const get = async (u) => ({ ok: true, status: 200, json: async () => (u.includes('/nearest/') ? { waypoints: [{ distance: u.includes('0.5,42.1') ? (u.includes('car') ? 860 : 65) : 3 }] } : ok(9, 15, 860)) });
+  const a = { ...s };
+  const routes = await updateShuttle([a], { get, pause: 0, file });
+  assert.deepEqual(a.walkIn, { start: 860 });
+  assert.match(shuttleHtml(a), /El embarque queda a unos 850 m de la carretera/);
+  assert.doesNotMatch(shuttleHtml(a), /El desembarque queda/);
+  const camp = { ...s, transport: 'Packraft MultiDay' };
+  applyShuttle([camp], routes);
+  assert.equal(camp.walkIn, undefined);
+  assert.doesNotThrow(() => applyShuttle([{ ...s, start: null, end: null }], routes));
 });

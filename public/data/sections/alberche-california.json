@@ -138,5 +138,8 @@
     "top": 45.4,
     "src": "gpx"
   },
-  "durationEst": null
+  "durationEst": null,
+  "walkIn": {
+    "start": 860
+  }
 }

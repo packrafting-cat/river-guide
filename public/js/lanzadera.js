@@ -43,6 +43,9 @@ export function minutesText(min) {
   return [h && `${h} h`, m % 60 && `${m % 60} min`].filter(Boolean).join(' ');
 }
 
+/** Metros → «850 m», «1,5 km». */
+export const metersText = (m) => (m < 950 ? `${Math.round(m / 50) * 50} m` : `${String(Math.round(m / 100) / 10).replace('.', ',')} km`);
+
 const TIP = 'Se abre en Google Maps, del desembarque al embarque. La distancia y el tiempo son orientativos: no cuentan el tráfico, el estado de las pistas, el desnivel ni el peso del material.';
 /** Valor de la fila «Lanzadera»: km y tiempo por tierra entre los dos puntos, uno por modo, y qué trayecto es. fmt: función que formatea los km. */
 export function shuttleHtml(s, fmt = (k) => `${String(k).replace('.', ',')} km`) {
@@ -51,5 +54,6 @@ export function shuttleHtml(s, fmt = (k) => `${String(k).replace('.', ',')} km`)
     const text = x ? `<b>${fmt(x.km)} · <span translate="no">≈ ${minutesText(x.min)}</span></b> <span>${how}</span>` : `<span>${see}</span>`;
     return `<a class="shuttle" href="${esc(shuttleUrl(s, m))}" target="_blank" rel="noopener" title="${TIP}"><span aria-hidden="true">${icon}</span> ${text} <span aria-hidden="true">↗</span></a>`;
   });
-  return rows.length ? `${rows.join('')}<small class="shuttle-what">Entre embarque y desembarque</small>` : '';
+  const far = [['start', 'El embarque'], ['end', 'El desembarque']].filter(([k]) => s.walkIn?.[k]).map(([k, who]) => `<small class="shuttle-what">${who} queda a unos ${metersText(s.walkIn[k])} de la carretera, en línea recta</small>`);
+  return rows.length ? `${rows.join('')}<small class="shuttle-what">Entre embarque y desembarque</small>${far.join('')}` : '';
 }
