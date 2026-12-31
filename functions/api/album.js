@@ -5,8 +5,11 @@
  * «t»: cuándo se hizo, en milisegundos y con la hora de allí (no siempre viene).
  * «u» es la URL directa de la imagen (lh3.googleusercontent.com), sin sufijo de tamaño.
  * Solo acepta enlaces de Google Fotos (no es un proxy abierto) y guarda la respuesta 12 h en caché.
+ * Sin las que el equipo ha escondido de la app (_lib/ocultas.js), salvo con «todas=1», que usa la administración.
  * Lo usa el asistente de imágenes destacadas (/admin/fotos/).
  */
+import { ocultas } from '../_lib/ocultas.js';
+
 const OK_HOSTS = /^(photos\.app\.goo\.gl|photos\.google\.com|goo\.gl)$/;
 
 const json = (data, status = 200, extra = {}) => new Response(JSON.stringify(data), {
@@ -14,8 +17,14 @@ const json = (data, status = 200, extra = {}) => new Response(JSON.stringify(dat
   headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=43200', ...extra },
 });
 
-export async function onRequestGet({ request, waitUntil }) {
-  const u = new URL(request.url).searchParams.get('u') || '';
+/** La copia guardada las lleva todas: se quitan al contestar, así esconder una vale enseguida. */
+async function sinOcultas(res, env, todas) {
+  const es = todas ? null : await ocultas(env?.DB); if (!es) return res;
+  const j = await res.clone().json(), photos = j.photos.filter((p) => !es(p)); return photos.length === j.photos.length ? res : json({ ...j, photos });
+}
+
+export async function onRequestGet({ request, env, waitUntil }) {
+  const q = new URL(request.url).searchParams, u = q.get('u') || '', todas = q.has('todas');
   let target;
   try { target = new URL(u); } catch { return json({ error: 'enlace no válido' }, 400); }
   if (target.protocol !== 'https:' || !OK_HOSTS.test(target.hostname)) return json({ error: 'solo enlaces de Google Fotos' }, 400);
@@ -23,7 +32,7 @@ export async function onRequestGet({ request, waitUntil }) {
   const cache = caches.default;
   const key = new Request(`https://album-cache.local/v3/${encodeURIComponent(target.href)}`);
   const hit = await cache.match(key);
-  if (hit) return hit;
+  if (hit) return sinOcultas(hit, env, todas);
 
   let res;
   try {
@@ -47,5 +56,5 @@ export async function onRequestGet({ request, waitUntil }) {
   const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1]?.replace(/\s*-\s*Google (Fotos|Photos)\s*$/, '') || '';
   const out = json({ title, photos, album: res.url });
   if (photos.length) waitUntil(cache.put(key, out.clone()));
-  return out;
+  return sinOcultas(out, env, todas);
 }

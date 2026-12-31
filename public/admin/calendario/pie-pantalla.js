@@ -4,7 +4,7 @@ import { juntar, piezas, pistas, redactar } from './pie-propuesto.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const cache = new Map();
-const album = (u) => { if (!cache.has(u)) cache.set(u, fetch(`/api/album?v=3&u=${encodeURIComponent(u)}`).then((r) => r.json()).then((j) => { if (j.error) throw new Error(j.error); return j; }).catch(() => { cache.delete(u); return null; })); return cache.get(u); };
+const album = (u) => { if (!cache.has(u)) cache.set(u, fetch(`/api/album?todas=1&v=3&u=${encodeURIComponent(u)}`).then((r) => r.json()).then((j) => { if (j.error) throw new Error(j.error); return j; }).catch(() => { cache.delete(u); return null; })); return cache.get(u); };
 
 /** rows: descensos · nombres: Map id → nombre · sabidas(): fotos de las que ya se sabe algo ({ src, t, album, autor, vista, donde }) · poner(texto) */
 export function montarPie(el, { rows, nombres, sabidas, poner }) {

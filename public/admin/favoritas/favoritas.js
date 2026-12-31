@@ -85,7 +85,7 @@ function pintarAprende(t = '') {
 
 // --------------------------------------------------------------- los días
 function album(u) {
-  if (!albumes.has(u)) albumes.set(u, fetch(`/api/album?v=3&u=${encodeURIComponent(u)}`).then((r) => r.json()).then((j) => {
+  if (!albumes.has(u)) albumes.set(u, fetch(`/api/album?todas=1&v=3&u=${encodeURIComponent(u)}`).then((r) => r.json()).then((j) => {
     if (j.error) throw new Error(j.error);
     return { corto: (j.photos || []).length >= FULL, fotos: (j.photos || []).filter((p) => !p.v).map((p) => ({ src: p.u, w: p.w, h: p.h, t: p.t ?? null, album: u })) };
   }).catch((e) => { albumes.delete(u); return { error: e.message || 'sin conexión', fotos: [] }; }));
@@ -110,7 +110,7 @@ function repartir(x) {
   if (op.ver === 'propuestas' && x.notas) x.pilas = x.pilas.map((p) => ({ ...p, nota: x.notas.get(p.f) ?? 0 })).filter((p) => p.nota >= saber.umbral);
 }
 const signo = (r) => (r?.nivel > 0 ? NIVELES[r.nivel][0] : '♡');
-const pie = (r) => (r ? [r.defecto ? DEFECTOS[r.defecto][0].toLowerCase() : r.nivel === -1 && 'descartada', r.cal && TIPOS[r.cal], r.quien.join(', '), r.barcos.join(', ')].filter(Boolean).join(' · ') : '');
+const pie = (r) => (r ? [r.defecto ? DEFECTOS[r.defecto][0].toLowerCase() : r.nivel === -1 && 'descartada', r.oculta && 'no se ve en la app', r.cal && TIPOS[r.cal], r.quien.join(', '), r.barcos.join(', ')].filter(Boolean).join(' · ') : '');
 function celda(p, k) {
   const r = marcas.de(p.f), n = p.fs.length;
   return `<div class="ft${r?.nivel === -1 ? ' x' : ''}" data-k="${k}" style="--r:${Math.min(3, p.f.w / p.f.h || 1).toFixed(3)}"><button type="button" data-ver aria-label="Ver en grande${n > 1 ? `: ${n} parecidas` : ''}"><img loading="lazy" src="${esc(p.f.src)}=h${op.alto > 2 ? 680 : 340}" alt="" referrerpolicy="no-referrer"></button>${n > 1 ? `<b>+${n - 1}</b>` : ''}<button type="button" class="cor" data-cor aria-pressed="${r?.nivel > 0}" aria-label="Favorita">${signo(r)}</button>${pie(r) || p.nota ? `<i>${esc([p.nota && `✨ ${Math.round(p.nota * 100)}`, pie(r)].filter(Boolean).join(' · '))}</i>` : ''}</div>`;
@@ -162,7 +162,7 @@ async function empezar() {
 
 // --------------------------------------------------------------- guardar
 let cola = Promise.resolve(), pendientes = 0; const hechas = [];
-const estado = (f) => { const r = marcas.de(f); return { nivel: r?.nivel || 0, quien: r?.quien || [], barcos: r?.barcos || [], defecto: r?.defecto || '', cal: r?.cal || '' }; };
+const estado = (f) => { const r = marcas.de(f); return { nivel: r?.nivel || 0, quien: r?.quien || [], barcos: r?.barcos || [], defecto: r?.defecto || '', oculta: !!r?.oculta, cal: r?.cal || '' }; };
 /** Se ve al momento y se guarda detrás, en orden: se puede pasar a la siguiente sin esperar. */
 function marcar(p, fs, cambio, deshacer = false) {
   if ('cal' in cambio && fs.some((f) => marcas.de(f)?.fija)) { avisar('Ya está aceptada o la propuso un socio. Cámbiala en «Candidatas».'); return false; }
@@ -206,7 +206,7 @@ function pintarV() {
   const otros = v.barcos || e.barcos.some((b) => b !== BARCOS[0]), gente = v.gente || e.cal === 'packrafters' || e.quien.length > 0, n = gente ? nombres() : [], mismos = ultimos.length && ultimos.join() !== e.quien.join();
   $('#v-m').innerHTML = `${v.mal ? `<p id="v-mal" role="alert">${esc(v.mal)}</p>` : ''}
     <div class="fila" role="group" aria-label="Nivel">${Object.entries(NIVELES).map(([k, [s, t, c]]) => boton(`data-nivel="${k}"`, e.nivel === Number(k), `${s} ${t}`, c)).join('')}${boton('data-nivel="-1"', e.nivel === -1, '✕<span> Descartar</span>', 'X').replace('>', ' aria-label="Descartar">')}${Object.entries(DEFECTOS).map(([k, [t, c]]) => boton(`data-defecto="${k}"`, e.defecto === k, t, c)).join('')}</div>
-    <div class="fila" role="group" aria-label="Calendario y personas">${boton('data-cal="packrafters"', e.cal === 'packrafters', 'Cal. Packrafters', 'P')}${boton('data-cal="paisajes"', e.cal === 'paisajes', 'Cal. Paisajes', 'S')}${gente ? '' : '<button type="button" data-gente>¿Quién sale?<kbd>Q</kbd></button>'}${boton(`data-barco="${BARCOS[0]}"`, e.barcos.includes(BARCOS[0]), BARCOS[0], 'M')}${otros ? '' : '<button type="button" data-otros>Otro packraft…</button>'}</div>
+    <div class="fila" role="group" aria-label="Calendario y personas">${boton('data-cal="packrafters"', e.cal === 'packrafters', 'Cal. Packrafters', 'P')}${boton('data-cal="paisajes"', e.cal === 'paisajes', 'Cal. Paisajes', 'S')}${gente ? '' : '<button type="button" data-gente>¿Quién sale?<kbd>Q</kbd></button>'}${boton(`data-barco="${BARCOS[0]}"`, e.barcos.includes(BARCOS[0]), BARCOS[0], 'M')}${otros ? '' : '<button type="button" data-otros>Otro packraft…</button>'}${boton('data-oculta', e.oculta, 'No mostrar en la app', 'H')}</div>
     ${otros ? `<div class="fila" role="group" aria-label="Marca del packraft">${[...new Set([...BARCOS.slice(1), ...marcas.lista().flatMap((r) => r.barcos), ...e.barcos])].filter((b) => b !== BARCOS[0]).map((b) => boton(`data-barco="${esc(b)}"`, e.barcos.includes(b), esc(b))).join('')}<button type="button" data-escribe>Otra marca…</button></div>` : ''}
     ${gente ? `<div class="fila gente" role="group" aria-label="Quién sale">${mismos && !v.q ? `<button type="button" data-mismos>↻ Los de antes: ${esc(ultimos.slice(0, 3).join(', '))}${ultimos.length > 3 ? ` y ${ultimos.length - 3} más` : ''}<kbd>R</kbd></button>` : ''}${n.map((x, k) => boton(`data-n="${esc(x)}"`, e.quien.includes(x), esc(x), !v.q && k < 9 ? k + 1 : '')).join('')}<input id="v-q" type="search" value="${esc(v.q)}" placeholder="Otra persona…" aria-label="Buscar a otra persona" autocomplete="off" enterkeyhint="done"></div>` : ''}`;
   if (escribe) { const q = $('#v-q'); q?.focus(); q?.setSelectionRange(q.value.length, q.value.length); } else if (tocado) [...$('#v-m').querySelectorAll('button')].find((b) => Object.entries(tocado).every(([k, x]) => b.dataset[k] === x))?.focus();
@@ -241,6 +241,8 @@ const nivel = (k) => {
 function seguir(p, f) {
   const otra = p.fs.slice(p.fs.indexOf(f) + 1).concat(p.fs).find((x) => estado(x).nivel !== -1); if (otra && !p.fs.some((x) => estado(x).nivel > 0)) { v.f = otra; pintarV(); } else paso(1);
 }
+/** Fuera de las galerías de la guía. No la descarta: puede valer para el calendario. */
+function ocultar(p = v.p, f = v.f) { marcar(p, [f], { oculta: !estado(f).oculta }); if (v.p) pintarV(); }
 /** Marcar un defecto descarta la foto, salvo que ya tenga nivel. Quitarlo la recupera. → ¿se ha descartado? */
 function defecto(k, p = v.p, f = v.f) {
   const e = estado(f), quita = e.defecto === k, baja = !quita && e.nivel < 1; marcar(p, [f], { defecto: quita ? '' : k, ...(baja ? { nivel: -1 } : quita && e.nivel === -1 ? { nivel: 0 } : {}) });
@@ -253,7 +255,7 @@ const persona = (n) => { const l = estado(v.f).quien; gente(l.includes(n) ? l.fi
 function pedirGente() { v.gente = true; if (!personas) pedir('/api/calfotos/personas').then((j) => { personas = j.personas; if (v.q) pintarV(); }, () => {}); }
 function deshacer() {
   const h = hechas.pop(); if (!h) return;
-  for (const [f, e] of h.fs) marcar(h.p, [f], marcas.de(f)?.fija || estado(f).cal === e.cal ? { nivel: e.nivel, quien: e.quien, barcos: e.barcos, defecto: e.defecto } : e, true);
+  for (const [f, e] of h.fs) marcar(h.p, [f], marcas.de(f)?.fija || estado(f).cal === e.cal ? { nivel: e.nivel, quien: e.quien, barcos: e.barcos, defecto: e.defecto, oculta: e.oculta } : e, true);
   if (!v.p) return;
   if (h.p.x.pilas?.includes(h.p)) { v.p = h.p; v.f = h.f; } pintarV();
 }
@@ -261,7 +263,7 @@ d.onclick = (e) => {
   if (e.target.id === 'v-img') { const r = e.target.getBoundingClientRect(), { w, h } = v.f, k = Math.min(r.width / w, r.height / h), en = (p, lado, foto) => Math.min(1, Math.max(0, (p - (lado - foto * k) / 2) / (foto * k))); lupa(en(e.clientX - r.left, r.width, w), en(e.clientY - r.top, r.height, h)); return; }
   const b = e.target.closest('button'); if (!b) return; const s = b.dataset;
   if ('cerrar' in s) d.close(); else if ('teclas' in s) leyenda(); else if ('tira' in s) { op.tira = !op.tira; recordar(); pintarV(); } else if (s.s) abrirV(serie()[s.s]); else if (s.paso) paso(Number(s.paso)); else if (s.nivel) nivel(Number(s.nivel)); else if (s.cal) { pedirGente(); v.gente = s.cal === 'packrafters'; cal(s.cal); }
-  else if (s.defecto) defecto(s.defecto); else if (s.barco) barco(s.barco); else if ('otros' in s) { v.barcos = true; pintarV(); }
+  else if (s.defecto) defecto(s.defecto); else if ('oculta' in s) ocultar(); else if (s.barco) barco(s.barco); else if ('otros' in s) { v.barcos = true; pintarV(); }
   else if ('escribe' in s) { const n = prompt('¿Qué marca es?')?.trim().slice(0, 40); v.barcos = true; if (n) { const ya = [...BARCOS, ...marcas.lista().flatMap((r) => r.barcos)].find((b) => b.toLowerCase() === n.toLowerCase()) || n; if (!estado(v.f).barcos.includes(ya)) barco(ya); } }
   else if ('gente' in s) { pedirGente(); pintarV(); } else if ('mismos' in s) gente(ultimos); else if (s.n) persona(s.n);
   else if (s.pila) { v.f = v.p.fs[s.pila]; pintarV(); } else if ('otras' in s) { const l = v.p.fs.filter((f) => f !== v.f && estado(f).nivel < 1 && !estado(f).cal); if (l.length) { marcar(v.p, l, { nivel: -1 }); pintarV(); } }
@@ -271,7 +273,7 @@ d.onkeydown = (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.target.id === 'v-q') { if (e.key === 'Enter') { e.preventDefault(); const n = v.q.trim() && (nombres()[0] || v.q.trim()); if (n) persona(n); } else if (e.key === 'Escape') { e.preventDefault(); v.q = ''; d.focus(); pintarV(); } else if (!v.q && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); d.focus(); paso(e.key === 'ArrowRight' ? 1 : -1); } return; }
   const k = e.key.toLowerCase(), n = Object.keys(NIVELES).find((x) => NIVELES[x][2].toLowerCase() === k), hecho = () => e.preventDefault();
-  if (k === 'arrowright' || (k === ' ' && e.target === d)) { hecho(); paso(1); } else if (k === 'arrowleft') { hecho(); paso(-1); } else if (n) nivel(Number(n)); else if (k === 'x') nivel(-1); else if (k === 'z') deshacer(); else if (k === 'm') barco(BARCOS[0]); else if (k === 'b') defecto('borrosa'); else if (k === 'o') defecto('otro'); else if (k === '?') leyenda(); else if (k === 'l') lupa(); else if (k === 'v') { op.tira = !op.tira; recordar(); pintarV(); } else if (k === 'j' || k === 'pagedown') { hecho(); saltar(1); } else if (k === 'k' || k === 'pageup') { hecho(); saltar(-1); } else if (k === 'n') saltar(0);
+  if (k === 'arrowright' || (k === ' ' && e.target === d)) { hecho(); paso(1); } else if (k === 'arrowleft') { hecho(); paso(-1); } else if (n) nivel(Number(n)); else if (k === 'x') nivel(-1); else if (k === 'z') deshacer(); else if (k === 'm') barco(BARCOS[0]); else if (k === 'h') ocultar(); else if (k === 'b') defecto('borrosa'); else if (k === 'o') defecto('otro'); else if (k === '?') leyenda(); else if (k === 'l') lupa(); else if (k === 'v') { op.tira = !op.tira; recordar(); pintarV(); } else if (k === 'j' || k === 'pagedown') { hecho(); saltar(1); } else if (k === 'k' || k === 'pageup') { hecho(); saltar(-1); } else if (k === 'n') saltar(0);
   else if (k === 'p' || k === 's') { pedirGente(); v.gente = k === 'p'; cal(k === 'p' ? 'packrafters' : 'paisajes'); } else if (k === 'q') { hecho(); pedirGente(); pintarV(); $('#v-q').focus(); } else if (k === 'r' && ultimos.length) gente(ultimos);
   else if (/^[1-9]$/.test(k) && $('#v-q')) { const x = nombres()[k - 1]; if (x) persona(x); }
   else if ((k === 'arrowdown' || k === 'arrowup') && v.p.fs.length > 1) { hecho(); const l = v.p.fs; v.f = l[(l.indexOf(v.f) + (k === 'arrowdown' ? 1 : l.length - 1)) % l.length]; pintarV(); }
@@ -310,6 +312,7 @@ document.addEventListener('keydown', async (e) => {
   else if (n || k === 'x') { const a = n ? Number(n) : -1; marcar(p, [p.f], { nivel: estado(p.f).nivel === a ? 0 : a }); const baja = estado(p.f).nivel === -1; repintarCelda(p); enfocar(baja && l[i + 1] ? l[i + 1] : p); }
   else if (k === 's') { marcar(p, [p.f], { cal: estado(p.f).cal === 'paisajes' ? '' : 'paisajes' }); repintarCelda(p); enfocar(p); }
   else if (k === 'b' || k === 'o') { const baja = defecto(k === 'b' ? 'borrosa' : 'otro', p, p.f); repintarCelda(p); enfocar(baja && l[i + 1] ? l[i + 1] : p); }
+  else if (k === 'h') { ocultar(p, p.f); repintarCelda(p); enfocar(p); }
   else if (k === 'm') { barco(BARCOS[0], p, p.f); repintarCelda(p); enfocar(p); }
   else if (k === 'p' || k === 'q') { hecho(); abrirV(p); pedirGente(); if (k === 'p' && estado(p.f).cal !== 'packrafters') cal('packrafters'); else pintarV(); if (k === 'q') $('#v-q').focus(); }
   else if (k === 'j' || k === 'k' || k === 'n') { const q = await lejos(p, { j: 1, k: -1, n: 0 }[k]); if (q && enFoco() === p) enfocar(q); }
@@ -320,7 +323,7 @@ const opcion = (k, t, y) => `<option value="${esc(k)}"${k === y ? ' selected' : 
 function pintarVer() {
   const barcos = verBarcos(marcas.lista()); if (op.ver.startsWith('barco:') && !barcos.some(([k]) => k === op.ver)) barcos.push([op.ver, `Packraft ${op.ver.slice(6)}`]);
   // Con claves numéricas, Object.entries las pone delante: el orden se dice aquí.
-  $('#ver').innerHTML = [...['', 'nuevas', 'propuestas', '1', '2', '3', 'packrafters', 'paisajes'].map((k) => [k, VER[k]]), ...barcos, ...['-1', 'defecto:borrosa', 'defecto:otro'].map((k) => [k, VER[k]])].map(([k, t]) => opcion(k, t, op.ver)).join('');
+  $('#ver').innerHTML = [...['', 'nuevas', 'propuestas', '1', '2', '3', 'packrafters', 'paisajes'].map((k) => [k, VER[k]]), ...barcos, ...['-1', 'defecto:borrosa', 'defecto:otro', 'ocultas'].map((k) => [k, VER[k]])].map(([k, t]) => opcion(k, t, op.ver)).join('');
 }
 $('#dias').onclick = (e) => {
   const b = e.target.closest('button'); if (!b) return; const x = dias[b.closest('.dia').dataset.i];

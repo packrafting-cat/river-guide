@@ -26,7 +26,7 @@ async function pedir(path, method = 'GET', body) {
 
 // --------------------------------------------------------------- álbumes
 function album(u) {
-  if (!cache.has(u)) cache.set(u, fetch(`/api/album?v=3&u=${encodeURIComponent(u)}`).then((r) => r.json()).then((j) => {
+  if (!cache.has(u)) cache.set(u, fetch(`/api/album?todas=1&v=3&u=${encodeURIComponent(u)}`).then((r) => r.json()).then((j) => {
     if (j.error) throw new Error(j.error);
     return { u, titulo: j.title || '', corto: (j.photos || []).length >= FULL, fotos: (j.photos || []).filter((p) => !p.v).map((p) => ({ src: p.u, w: p.w, h: p.h, t: p.t, album: u })) };
   }).catch((e) => { cache.delete(u); return { u, error: e.message || 'sin conexión', fotos: [] }; }));
