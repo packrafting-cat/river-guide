@@ -508,6 +508,11 @@ Componente para cualquier página (`public/js/fotos.js`, estilos en `public/css/
 - **Configurar:** en Google Cloud (`river-guide-517907`), cliente OAuth de tipo aplicación web, audiencia «Interna», con el dominio de la guía como origen de JavaScript y la API de Drive activa. En Cloudflare Pages, `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET` (secreto). Después, en `/admin/galeria/`, «Conectar la cuenta»; el permiso duradero se guarda cifrado con `EMAIL_SECRET`.
 - **Prueba:** `node --test scripts/fotos.test.mjs`.
 
+
+### Infranqueables y pasos de más nivel
+
+`gradeSteps` (`public/js/peligros.js`) lee el paréntesis de la dificultad de cada fuente: «IV (V, 2X)». Basta con que una ponga la X para que salga «Peligros importantes» con quién la pone, aunque la hoja no tenga texto de peligros. Los pasos de más nivel que el general van en una línea, sin aviso, y solo si la etiqueta de la dificultad no los enseña. Los tramos de RiverMap llevan su propio aviso (`riverMapNote`). Prueba: `scripts/peligros.test.mjs`.
+
 ## Tipo de río, tipo de kayak y suministro
 
 Columnas «Tipo de río», «Tipo de kayak» y «Suministro del río» de «Rutas», con uno o varios valores separados por comas. La lista y lo que quiere decir cada uno están en `public/js/caracter.js`; también vale el nombre en inglés de las guías («Pool-drop», «Snowmelt»), y lo que no se conoce no sale. Se marcan en `/proponer/` y `/editar/` y pasan por la misma revisión que el resto. Salen en la ficha y como filtros del mapa (`?como=canon,lluvia`: en un grupo basta con uno, entre grupos hacen falta todos), que solo enseñan los valores que ya tiene algún tramo. Lo que la ficha no dice y hay que confirmar está en `public/admin/tipos/dudas.json` y se revisa en `/admin/tipos/` (zona «hoja»): lo confirmado se guarda en la D1 (`river_tags`, `/api/tipos`) y la sincronización lo suma a lo de la hoja, sin escribir en ella. Traducciones en `i18n/caracter.mjs`. Pruebas: `scripts/caracter.test.mjs`.

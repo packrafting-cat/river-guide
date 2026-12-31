@@ -21,16 +21,43 @@ const KINDS = [
 /** «Sin sifones», «ningún porteo» o «Porteos: ninguno» no son un peligro. */
 const NOT = /\b(?:sin|ningun[oa]?s?|no hay|no tiene)\s+(?:(?!de\b)[a-z]+\s+){0,1}(?:sifon\w*|presas?|azud\w*|porteos?|rebufos?|troncos?|arbol\w*|infranqueabl\w*|peligros?)|\b(?:porteos?|presas?|sifon\w*|peligros?):\s*ningun\w*/g;
 
-/** @returns {null | {level: 'alert'|'warn'|'info', tags: string[], text: string}} */
+const ROMAN = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6 }, toRoman = (n) => Object.keys(ROMAN)[n - 1];
+/**
+ * Lo puntual que cada fuente pone entre paréntesis en la dificultad: «IV (V, 2X)» → un paso de V y dos infranqueables. Basta con
+ * que lo diga una: es un tema de seguridad. Los tramos de RiverMap llevan su propio aviso (riverMapNote).
+ * @returns {{x: string[]|null, porteo: boolean, steps: {g: string, src: string[]}|null}} x = quién la pone ([] = no consta); null = nadie
+ */
+export function gradeSteps(s) {
+  const out = { x: null, porteo: false, steps: null };
+  if (!s || s.flatwater || s.rivermap) return out;
+  let top = Math.floor(Number(s.gmax)) || 0;
+  if (!top) return out;
+  for (const { src, g } of s.grades?.length ? s.grades : [{ src: '', g: s.grade }]) {
+    const inside = [...String(g || '').toUpperCase().matchAll(/\(([^)]*)\)/g)].map((m) => m[1]).join(',');
+    if (/(?:^|[^A-Z])X(?![A-Z])/.test(inside)) { out.x ||= []; if (src) out.x.push(src); }
+    if (/(?:^|[^A-Z])P(?![A-Z])/.test(inside)) out.porteo = true;
+    const n = Math.max(0, ...[...inside.replace(/\d+\s*X/g, ' ').matchAll(/VI|IV|V|I{1,3}|[1-6]/g)].map(([v]) => ROMAN[v] || Number(v)));
+    if (n > top) { top = n; out.steps = { g: toRoman(n), src: src ? [src] : [] }; } else if (n && n === top && out.steps && src) out.steps.src.push(src);
+  }
+  return out;
+}
+
+/** @returns {null | {level: 'alert'|'warn'|'info', tags: string[], text: string, marks: object}} */
 export function hazardInfo(s) {
-  const text = String(s?.highlights || '').trim();
-  if (!text) return null;
+  const text = String(s?.highlights || '').trim(), marks = gradeSteps(s);
+  if (!text && !marks.x && !marks.porteo) return null;
   const t = plain(text).replace(NOT, ' ');
-  const found = KINDS.filter(([, , re]) => re.test(t));
-  // La X del grado («IV (5, X)») es un paso infranqueable aunque el texto no lo diga.
-  if (/\([^)]*\bX\b[^)]*\)/.test(String(s.grade || '')) && !found.some(([k]) => k === 'Infranqueable')) found.push(KINDS[1]);
+  const found = KINDS.filter(([k, , re]) => re.test(t) || (k === 'Infranqueable' && marks.x) || (k === 'Porteos' && marks.porteo));
   const top = Math.max(0, ...found.map(([, n]) => n), text.includes('⛔') ? 2 : 0, text.includes('⚠') ? 1 : 0);
-  return { level: ['info', 'warn', 'alert'][top], tags: KINDS.filter((k) => top && k[0] && found.includes(k)).map(([k]) => k), text };
+  return { level: ['info', 'warn', 'alert'][top], tags: found.filter(([k]) => top && k).map(([k]) => k), text, marks };
+}
+const who = (src) => (src.length ? ` (${esc(src.join(', '))})` : ''); // cada frase va en su propio nodo, para que se traduzca
+const xHtml = ({ x }) => (x ? `<p><b>Marcado con una X: paso infranqueable</b>${who(x)}. <span>Localízalo y mira por dónde se portea antes de embarcar.</span></p>` : '');
+/** Pasos de más nivel que no se ven en la etiqueta de la dificultad. Es un dato, no un aviso: va en una línea suelta. */
+function stepsHtml(s) {
+  const { steps } = gradeSteps(s);
+  if (!steps || gradeSteps({ grade: s.grade, gmax: s.gmax }).steps?.g === steps.g) return '';
+  return `<p class="hz-steps"><span>Con pasos de más nivel:</span> <b>${steps.g}</b>${who(steps.src)}</p>`;
 }
 
 const TITLE = { alert: '⚠️ Peligros importantes', warn: '⚠️ Rápidos y peligros', info: 'Rápidos y puntos de interés' };
@@ -39,10 +66,11 @@ const tagsHtml = (tags) => (tags.length ? `<span class="hz-tags">${tags.map((k) 
 /** Bloque bajo el título. En el mapa, un aviso largo que no es grave se abre al tocarlo; lo grave va siempre abierto. */
 export function hazardBox(s, { compact = false } = {}) {
   const h = hazardInfo(s);
-  if (!h || h.level === 'info') return '';
-  const head = `<b class="hz-title">${TITLE[h.level]}</b>${tagsHtml(h.tags)}`;
-  if (compact && h.level === 'warn' && h.text.length > 160) return `<details class="hz-box hz-warn"><summary>${head}</summary><p>${esc(h.text)}</p></details>`;
-  return `<section class="hz-box hz-${h.level}"${compact ? '' : ' id="peligros"'} aria-label="Peligros del tramo"><div class="hz-head">${head}</div><p>${esc(h.text)}</p></section>`;
+  const steps = stepsHtml(s);
+  if (!h || h.level === 'info') return steps;
+  const head = `<b class="hz-title">${TITLE[h.level]}</b>${tagsHtml(h.tags)}`, body = xHtml(h.marks) + (h.text ? `<p>${esc(h.text)}</p>` : '');
+  if (compact && h.level === 'warn' && h.text.length > 160) return `<details class="hz-box hz-warn"><summary>${head}</summary>${body}</details>${steps}`;
+  return `<section class="hz-box hz-${h.level}"${compact ? '' : ' id="peligros"'} aria-label="Peligros del tramo"><div class="hz-head">${head}</div>${body}</section>${steps}`;
 }
 
 /** Línea para las listas de tramos: solo lo grave, para que destaque. */
