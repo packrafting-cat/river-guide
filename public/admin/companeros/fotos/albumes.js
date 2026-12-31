@@ -67,3 +67,12 @@ export const pendingAlbums = (rows, fixes) => rows.filter((r) => fixes[tripKey(r
 /** Añade la foto a las candidatas, o la quita si ya estaba. */
 export const toggle = (list, p) => (list.some((x) => x.url === p.url) ? list.filter((x) => x.url !== p.url) : [...list, p]);
 export const MAX_CANDIDATES = 40;
+/**
+ * Fotos donde el equipo ha dicho que sale esta persona, en /admin/favoritas/ («quien», puesto a mano; no se reconocen caras).
+ * fotos: las de /api/calfotos/seleccion · es(nombre): si ese nombre es el suyo. Fuera las descartadas, con defecto o escondidas de la app.
+ * → en el orden que sirve para un avatar: primero donde sale sin nadie más, después por nivel y, al final, lo más reciente. «con»: los demás.
+ */
+export function marcadasDe(fotos, es) {
+  return fotos.filter((f) => f.nivel !== -1 && !f.defecto && !f.oculta && (f.quien || []).some(es)).map((f) => ({ ...f, con: f.quien.filter((n) => !es(n)) }))
+    .sort((a, b) => a.con.length - b.con.length || (b.nivel || 0) - (a.nivel || 0) || (b.t || 0) - (a.t || 0));
+}
