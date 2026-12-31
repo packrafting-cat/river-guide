@@ -341,7 +341,8 @@ function buildSection(get, id, sourceRow) {
   if (!start && !(clean(get('Map')) === '1' && (clean(get('Río')) || clean(get('River'))) && (clean(get('Tramo')) || clean(get('Section'))))) return null;
   let end = start && point(get('LatitudFin'), get('LongitudFin'));
   // La hoja tiene filas donde LatitudFin repite la longitud: se descartan finales imposibles.
-  if (end && (end[0] === end[1] || haversineKm(start, end) > 80 || haversineKm(start, end) < 0.05)) end = null;
+  // A más de 80 km en línea recta solo vale si los km del tramo dan para ello (travesías como el Utukok).
+  if (end && (end[0] === end[1] || haversineKm(start, end) > Math.max(80, num(get('km')) || 0) || haversineKm(start, end) < 0.05)) end = null;
 
   const river = clean(get('Río')) || clean(get('River'));
   const section = clean(get('Tramo')) || clean(get('Section'));
