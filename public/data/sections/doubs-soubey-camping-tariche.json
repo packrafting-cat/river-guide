@@ -70,15 +70,15 @@
   "flow": {
     "gauge": null,
     "gaugeUrl": "https://www.hydro.eaufrance.fr/stationhydro/U214201001/fiche",
-    "min": "4",
+    "min": "7",
     "good": "24-95",
     "max": "150",
-    "units": null,
+    "units": "m³/s",
     "ranges": [
       {
         "src": "Rivermap",
         "on": "q",
-        "min": 4,
+        "min": 7,
         "gmin": 24,
         "gmax": 95,
         "max": 150

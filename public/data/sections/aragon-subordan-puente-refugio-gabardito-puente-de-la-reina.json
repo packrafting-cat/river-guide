@@ -100,7 +100,7 @@
     "min": "15",
     "good": "30-60",
     "max": null,
-    "units": null,
+    "units": "m³/s",
     "ranges": [
       {
         "src": "Rivermap",

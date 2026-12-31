@@ -93,7 +93,7 @@
     "gauge": null,
     "gaugeUrl": "https://www.hydro.eaufrance.fr/stationhydro/Q931251001/fiche",
     "min": "30",
-    "good": "50-150",
+    "good": "50-100",
     "max": "150",
     "units": "cm",
     "ranges": [
@@ -102,7 +102,7 @@
         "on": "h",
         "min": 0.3,
         "gmin": 0.5,
-        "gmax": 1.5,
+        "gmax": 1,
         "max": 1.5
       }
     ],

@@ -907,8 +907,8 @@
   "key": "1c0246f2c3ed",
   "status": "fail",
   "error": "longitud distinta de la de su guía (14.9 km y 7)",
-  "tries": 4,
-  "at": "2026-12-30T15:11:52.794Z"
+  "tries": 5,
+  "at": "2026-12-31T09:02:52.133Z"
  },
  "cacahuano-balneario-amador-hernandez": {
   "key": "7e50b1f6e2a0",
@@ -1362,8 +1362,8 @@
   "key": "2ba5e5f8de88",
   "status": "fail",
   "error": "el desembarque está a 1.2 km del río",
-  "tries": 4,
-  "at": "2026-12-30T15:11:58.490Z"
+  "tries": 5,
+  "at": "2026-12-31T09:02:57.795Z"
  },
  "crna-reka-rio-negro-el-canon-del-crna-reka": {
   "key": "202427c9eb73",
@@ -4135,8 +4135,8 @@
   "key": "52d8acaa9f5e",
   "status": "fail",
   "error": "el embarque está a 1.2 km del río",
-  "tries": 4,
-  "at": "2026-12-30T15:12:03.957Z"
+  "tries": 5,
+  "at": "2026-12-31T09:03:03.290Z"
  },
  "ouro-tamega-tramo-medio": {
   "key": "076600e73bb9",
@@ -4262,8 +4262,8 @@
   "key": "7201842b51cc",
   "status": "fail",
   "error": "el embarque está a 1.4 km del río",
-  "tries": 4,
-  "at": "2026-12-30T15:12:09.543Z"
+  "tries": 5,
+  "at": "2026-12-31T09:03:08.970Z"
  },
  "perla-tramo-bajo": {
   "key": "b6108411b7f8",
@@ -5104,8 +5104,8 @@
   "key": "2302b45e216b",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 4,
-  "at": "2026-12-30T15:12:15.239Z"
+  "tries": 5,
+  "at": "2026-12-31T09:03:14.661Z"
  },
  "tambre-tramo-alto": {
   "key": "35964a36037d",
