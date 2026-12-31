@@ -17,7 +17,7 @@ export async function ensureFoton(db) {
   ready.add(db);
 }
 /** Las subidas a la guía solo cuentan mientras sigan compartidas: si quien la subió la quita o la esconde, sale de la lista. */
-const VIVA = "(instr(s.src, '/d/') = 0 OR EXISTS (SELECT 1 FROM fotos f WHERE f.web = substr(s.src, instr(s.src, '/d/') + 3) AND f.estado = 'ok' AND f.vis = 'si'))";
+export const VIVA = "(instr(s.src, '/d/') = 0 OR EXISTS (SELECT 1 FROM fotos f WHERE f.web = substr(s.src, instr(s.src, '/d/') + 3) AND f.estado = 'ok' AND f.vis = 'si'))";
 /** Solo de Top para arriba: es la galería que ofrece el calendario. */
 export async function fotones(db) {
   await ensureFoton(db);
