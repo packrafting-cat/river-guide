@@ -5,7 +5,7 @@ import { loadIndex, loadSection, loadTrack, matches, stars, esc } from './data.j
 import { fichaWait, filasWait } from './silueta.js?v=1';
 import { openGallery, tramoPhotos } from './gallery.js?v=2';
 import { chroniclesHtml } from './cronicas.js';
-import { hazardBox, hazardInfo } from './peligros.js?v=1';
+import { hazardBox, hazardInfo } from './peligros.js?v=2';
 import { CHARACTER, CHARACTER_KEYS, characterFacts, matchTags } from './caracter.js?v=1';
 import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointsListHtml, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, POINT_TYPE, loopBadge, riverMapNote } from './tramo-info.js?v=25';
 import { shuttleHtml } from './lanzadera.js?v=1';

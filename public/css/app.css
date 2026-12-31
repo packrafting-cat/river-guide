@@ -417,6 +417,7 @@ body.detail-open .leaflet-right { right: 412px; }
 .hz-tags { display: flex; flex-wrap: wrap; gap: 4px; }
 .hz-tags span { padding: 1px 8px; border-radius: 999px; background: #fff; border: 1px solid currentColor; font-size: 12px; font-weight: 600; white-space: nowrap; }
 .hz-box p { margin: 6px 0 0; }
+.hz-steps { margin: 8px 0; font-size: 14px; }
 .hz-box summary { min-height: 28px; cursor: pointer; list-style: none; position: relative; padding-right: 22px; }
 .hz-box summary::-webkit-details-marker { display: none; }
 .hz-box summary::after { content: '▾'; position: absolute; right: 2px; top: 4px; font-size: 16px; }
