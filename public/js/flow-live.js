@@ -554,6 +554,8 @@ export async function mountFlowStatus(el, d, where = 'page') {
   const tr = T && T.dir ? (T.dir === 'up' ? '↗ sube' : T.dir === 'down' ? '↘ baja' : '→ estable') : '';
   const stName = o.src === 'rivermap' ? x.station?.name || o.label : o.label;
   const gaugeUrl = x.station?.url || o.url; // la página de la estación que da esta lectura
+  // La cuenca entera sin datos en el visor del Ministerio (basinOut, en la API): se dice y se enlaza la web de la confederación.
+  const outLink = `<a href="${esc(gaugeUrl)}" target="_blank" rel="noopener">${esc(x.source?.name || stName)} ↗</a>`;
   const bindToggle = () => el.querySelector('.fs-toggle')?.addEventListener('click', () => {
     compact[where] = !compact[where];
     try { localStorage.setItem(CKEY[where], compact[where] ? '1' : '0'); } catch { /* nada */ }
@@ -581,7 +583,7 @@ export async function mountFlowStatus(el, d, where = 'page') {
       <div class="fs-row fs-mini ${cls}${stale ? ' stale' : ''}">
         <span class="fs-dot ${cls}" role="img" aria-label="${esc(state)}" title="${esc(state)}"></span>
         <div class="fs-line"><span class="fs-now"><b class="fs-val">${esc(fmtV(v, on))}</b>${arrow ? `<span class="fs-trend" role="img" aria-label="${esc(tr.slice(2))}" title="${esc(tr.slice(2))}">${arrow}</span>` : ''}${risk ? `<span role="img" aria-label="${esc(LEVELS.vhigh.t)}" title="${esc(LEVELS.vhigh.t)}">⚠️</span>` : ''}${faulty ? '<span role="img" aria-label="Estación con avisos" title="Estación con avisos">⚠️</span>' : ''}</span>
-          <span class="fs-lims">${plain ? hintMini(o, r) : `${rangeMini(r)}${starHtml}`}</span>${stale ? `<small class="fs-warn">⚠️ ${esc(ago(t))}</small>` : ''}</div>
+          <span class="fs-lims">${plain ? hintMini(o, r) : `${rangeMini(r)}${starHtml}`}</span>${stale ? `<small class="fs-warn">⚠️ ${esc(ago(t))}</small>${x.basinOut ? `<small class="fs-out"><span>El Ministerio no envía datos.</span> <span>Caudal de ahora:</span> ${outLink}</small>` : ''}` : ''}</div>
         ${toggleHtml(true)}
       </div>`;
       bindToggle(); linkNote(el);
@@ -594,7 +596,7 @@ export async function mountFlowStatus(el, d, where = 'page') {
           <div class="fs-top"><b class="fs-state">${esc(state)}</b><span class="fs-val" title="${on === 'q' ? 'Caudal' : 'Nivel'}">${esc(fmtV(v, on))}</span></div>
           ${L2 && r && !o.reference ? barHtml(r, v) : ''}
           <small class="fs-desc">${o.reference ? esc(o.note || 'La estación no mide este tramo.') + ' No determina la navegabilidad.' : L2 ? `${esc(L2.d)}${esc(gTxt)}.` : r ? 'No tenemos el máximo de este tramo: no sabemos si ahora lleva demasiada agua.' : other ? 'El rango de este tramo es de otra estación y no sirve para esta lectura.' : 'No tenemos rango de navegación para este tramo: valora el caudal con la fuente o con tu experiencia.'}</small>
-          ${stale ? `<small class="fs-warn">⚠️ Valor no actualizado: es del ${esc(new Date(t).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))} (${esc(ago(t))}).</small>` : `<small class="fs-time">${dayMean(x) ? esc(dayText(t)) : `${on === 'q' ? 'Caudal' : 'Nivel'} ${esc(ago(t))}`}${tr ? ` · <span class="fs-trend">${tr}</span>` : ''} · ${gaugeUrl ? `<a href="${esc(gaugeUrl)}" target="_blank" rel="noopener">${esc(stName)} ↗</a>` : esc(stName)}${o.src === 'rivermap' && x.source?.credit ? ` · ${esc(x.source.short || x.source.credit)}` : ''}</small>`}
+          ${stale ? `<small class="fs-warn">⚠️ Valor no actualizado: es del ${esc(new Date(t).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))} (${esc(ago(t))}).</small>${x.basinOut ? `<small class="fs-out"><span>El Ministerio no está enviando datos de esta cuenca.</span> <span>Caudal de ahora:</span> ${outLink}</small>` : ''}` : `<small class="fs-time">${dayMean(x) ? esc(dayText(t)) : `${on === 'q' ? 'Caudal' : 'Nivel'} ${esc(ago(t))}`}${tr ? ` · <span class="fs-trend">${tr}</span>` : ''} · ${gaugeUrl ? `<a href="${esc(gaugeUrl)}" target="_blank" rel="noopener">${esc(stName)} ↗</a>` : esc(stName)}${o.src === 'rivermap' && x.source?.credit ? ` · ${esc(x.source.short || x.source.credit)}` : ''}</small>`}
           ${r ? `<small class="fs-range">${rangeHtml(r)}${pick ? '' : ` <span class="fs-src"><span>según</span> <span>${esc(r.src)}</span>${starHtml}</span>`}</small>` : ''}
           ${!ranges.length && !o.reference && !/^rm-/.test(d.id) ? `<small><a href="/editar/?t=${encodeURIComponent(d.id)}#rango">¿Sabes con cuánta agua se baja? Pon su rango</a></small>` : ''}
           ${pick}
