@@ -17,7 +17,6 @@ import { favoritesOnDelete } from './favorites.js';
 import { activityOnDelete } from './activity.js';
 import { linksOnDelete } from './links.js';
 import { askOnDelete } from './fotos-pedir.js';
-import { tuyasOnDelete } from './fotos-tuyas.js';
 import { newsOnDelete } from './companeros-avisos.js';
 import { fotosOnDelete } from './fotos.js';
 import { savedOnDelete } from './guardado.js';
@@ -216,7 +215,7 @@ export async function deleteAccount(db, uid, { all = false } = {}) {
   for (const q of savedOnDelete) if (tables.has('guardado')) run.push(db.prepare(q).bind(uid));
   for (const q of linksOnDelete) if (tables.has('account_fichas')) run.push(db.prepare(q).bind(uid));
   for (const q of newsOnDelete) if (tables.has('comp_news')) run.push(db.prepare(q).bind(uid));
-  for (const x of [...askOnDelete, ...tuyasOnDelete]) if (tables.has(x)) run.push(db.prepare(`DELETE FROM ${x} WHERE uid = ?`).bind(uid));
+  for (const x of askOnDelete) if (tables.has(x)) run.push(db.prepare(`DELETE FROM ${x} WHERE uid = ?`).bind(uid));
   if (tables.has('socios')) run.push(db.prepare('DELETE FROM socios WHERE uid = ?').bind(uid));
   if (tables.has('avisos')) run.push(db.prepare('DELETE FROM avisos WHERE cid = ?').bind(id));
   if (tables.has('subs') && names.has('avisos')) run.push(db.prepare('UPDATE subs SET uid = NULL WHERE uid = ?').bind(uid));

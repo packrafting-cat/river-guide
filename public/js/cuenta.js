@@ -178,7 +178,7 @@ export function mountAccount(el, { unlinked = 0, own = [], reload, exit, open = 
       ${a.staff ? '<div class="set-row"><p>Tu acceso también es de administración: tus dispositivos se gestionan en <a href="/admin/accesos/">Accesos</a>.</p></div>' : `${!state.mail ? '' : a.email ? row('Email de recuperación', `<b translate="no">${esc(a.email)}</b>`, '<button type="button" class="btn-link" data-nomail>Quitar</button>')
     : '<div class="set-row is-col"><div><small>Email de recuperación</small><p>Opcional. Si pierdes tus dispositivos, con él podrás volver a entrar. Se guarda cifrado. También te avisaremos ahí cuando alguien te apunte en un descenso, y puedes quitarlo.</p></div><form class="ac-new" data-mail novalidate><label>Email<input name="email" type="email" maxlength="120" autocomplete="email"></label><button class="btn">Guardar</button></form></div>'}
       <div data-devices></div>`}`)}
-    ${a.email ? group('Avisos por email', `${toggle('data-crewmail', a.mailCompanion, 'Avísame por email cuando me apunten en un descenso')}${toggle('data-photomail', a.mailPhotos, 'Pregúntame por email si tengo fotos de mis descensos sin fotos')}${toggle('data-tuyasmail', a.mailTuyas, 'Avísame por email cuando haya fotos nuevas en las que salgo')}`) : ''}
+    ${a.email ? group('Avisos por email', `${toggle('data-crewmail', a.mailCompanion, 'Avísame por email cuando me apunten en un descenso')}${toggle('data-photomail', a.mailPhotos, 'Pregúntame por email si tengo fotos de mis descensos sin fotos')}`) : ''}
     ${group('Salir', `${row('', '<p>Cierra tu cuenta solo en este dispositivo.</p>', '<button type="button" class="btn" data-logout>Salir</button>')}
       ${a.staff ? '' : '<details class="set-row is-col"><summary>Borrar mi cuenta</summary><p>Se borran tu nombre, tus fotos privadas, tus dispositivos, tus votos y las propuestas de fotos o de perfil sin revisar. Lo demás que has aportado se queda en la guía sin tu nombre. No se puede deshacer.</p><button type="button" class="btn danger" data-delete>Borrar mi cuenta para siempre</button></details>'}`)}`;
   on('[data-link]', async () => { await call('link', 'POST', { cid: cid(), proposals: saved() }); tried(saved().map((x) => x.id)); await again('Hecho: ya están en tu cuenta.'); });
@@ -187,7 +187,7 @@ export function mountAccount(el, { unlinked = 0, own = [], reload, exit, open = 
     await call('email', 'PUT', { email: mf.elements.email.value, lang: lang() });
     say('Te hemos enviado un email: abre el enlace para confirmarlo. Mira también en el correo no deseado.', false);
   });
-  for (const [cm, key] of [[$('[data-crewmail]'), 'companion'], [$('[data-photomail]'), 'photos'], [$('[data-tuyasmail]'), 'tuyas']]) if (cm) cm.onchange = async () => {
+  for (const [cm, key] of [[$('[data-crewmail]'), 'companion'], [$('[data-photomail]'), 'photos']]) if (cm) cm.onchange = async () => {
     cm.disabled = true;
     try { await call('avisos', 'PUT', { [key]: cm.checked, lang: lang() }); say(cm.checked ? 'Te avisaremos por email.' : 'Ya no te avisaremos por email. Lo verás en la campana.', false); } catch (x) { cm.checked = !cm.checked; say(x.message); }
     cm.disabled = false;
