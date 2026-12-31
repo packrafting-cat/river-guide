@@ -5,7 +5,7 @@
 // Los enlaces de las fichas no cortan el recorrido: en el navegador se abren en otra pestaña y, en la app instalada, que no tiene
 // pestañas, se abren en la misma ventana y queda un botón «Seguir con la guía» (sessionStorage «rg-bienvenida-paso»).
 import { asksTour, asksWelcome, examples, isEntry, inviteAgain, liveCount, resumeStep, aliasOf } from './bienvenida-modelo.js?v=4';
-import { STEPS } from './visita-modelo.js?v=3';
+import { STEPS } from './visita-modelo.js?v=4';
 
 const KEY = 'rg-bienvenida';
 const today = () => new Date().toLocaleDateString('sv');
@@ -183,7 +183,7 @@ function account() {
   return box;
 }
 export const openWelcome = (start = 0) => open(start);
-export const openTour = () => { remember(); return import('./visita.js?v=3').then((m) => m.startVisit()); };
+export const openTour = () => { remember(); return import('./visita.js?v=4').then((m) => m.startVisit()); };
 
 async function open(start) {
   if (document.querySelector('.bv')) return;
@@ -256,7 +256,7 @@ const visiting = () => { try { return sessionStorage.getItem('rg-visita') !== nu
 export async function initWelcome(url) {
   if (window.self !== window.top) return;
   if (asksWelcome(url)) { openWelcome(); return; }
-  if (visiting() && (await import('./visita.js?v=3')).resumeVisit()) return;
+  if (visiting() && (await import('./visita.js?v=4')).resumeVisit()) return;
   if (asksTour(url)) { openTour(); return; }
   // Al volver atrás, el navegador puede enseñar la página guardada sin cargarla de nuevo.
   window.addEventListener('pageshow', (e) => { if (e.persisted) showResume(); });
