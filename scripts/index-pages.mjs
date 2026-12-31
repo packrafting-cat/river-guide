@@ -118,7 +118,7 @@ const SOURCE_FILTERS = `<label>Fuente
         <select id="idx-pais"><option value="">Todos</option></select>
       </label>
       <button type="button" class="btn idx-more" id="idx-more" aria-expanded="false" aria-controls="idx-tools">Más filtros y orden</button>`;
-const RM_NOTE = `<p class="note rm-credit"><span>Los tramos con el icono de RiverMap no los hemos comprobado en el río. Datos:</span> <a href="https://rivermap.org/" target="_blank" rel="noopener">RiverMap</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>)</p>
+const RM_NOTE = `<p class="note rm-credit"><span>Los tramos con la etiqueta de RiverMap no los hemos comprobado en el río. Datos:</span> <a href="https://rivermap.org/" target="_blank" rel="noopener">RiverMap</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>)</p>
     <p class="note rm-credit"><span>Los de whitewater.guide tampoco. Su licencia y su autor están en cada ficha. Datos:</span> <a href="https://whitewater.guide/" target="_blank" rel="noopener">whitewater.guide</a></p>`;
 const thousands = (n) => n.toLocaleString('es-ES', { useGrouping: 'always' });
 
