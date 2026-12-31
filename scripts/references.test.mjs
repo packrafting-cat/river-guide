@@ -19,6 +19,16 @@ test('medallas: empates compartidos, sin podio si empatan más de tres, y nada c
   assert.equal(m({ a: 5, b: 4, c: 3, d: 3, e: 1 }), 'a1 b2 c3 d3');
   assert.equal(m({ a: 2, b: 1, c: 1, d: 1, e: 1 }), 'a1'); assert.equal(m({ a: 0 }), '');
 });
+test('podios: la clasificación completa sigue donde acaban las medallas, sin repetir ni perder a nadie', () => {
+  const people = ['a', 'b', 'c', 'd', 'e', 'f'].map((id) => ({ id })), out = (n) => {
+    const e = Object.entries(n).flatMap(([p, k]) => Array.from({ length: k }, (_, i) => ({ id: `t${i}`, d: '2026-01-02', r: 'Ésera', c: 'España', k: 1, n: 1, p: [p] })));
+    const { list, rest } = podiums(e, [], people, 2026).find((x) => x.id === 'descents');
+    return [list, rest].map((l) => l.map((x) => `${x.id}${x.place}`).join(' '));
+  };
+  assert.deepEqual(out({ a: 5, b: 4, c: 3, d: 2, e: 2, f: 1 }), ['a1 b2 c3', 'd4 e4 f6']);
+  assert.deepEqual(out({ a: 3, b: 2, c: 2, d: 2, e: 2, f: 1 }), ['a1', 'b2 c2 d2 e2 f6'], 'si empatan más de tres, no hay medalla, pero sí puesto');
+  assert.deepEqual(out({ a: 3, b: 2 }), ['a1 b2', '']);
+});
 test('podios: quien administra no compite, las visitas no cuentan y solo salen perfiles públicos', () => {
   const people = [{ id: 'jefe', owner: 1 }, { id: 'ana' }, { id: 'leo' }];
   const e = [
