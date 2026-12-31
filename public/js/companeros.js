@@ -11,7 +11,7 @@ import { countryList } from './places.js';
 import { companionPath, companionRoute, directoryResults } from './companion-directory.js';
 import { chroniclesHtml, latestHtml } from './cronicas.js';
 import { getMe, setMe, meIsLinked, descentsOf } from './me.js?v=2';
-import { CATS, riverId } from './preferidos-modelo.js?v=1';
+import { CATS, riverId } from './preferidos-modelo.js?v=3';
 
 const box = document.getElementById('cp');
 /** Top 5 de la ficha abierta y los nombres para pintarlo. */
