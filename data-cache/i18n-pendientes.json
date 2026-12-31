@@ -1,10 +1,10 @@
 {
- "pages": 6234,
- "missing": 6111,
+ "pages": 6237,
+ "missing": 6113,
  "list": [
   {
    "t": "Menú",
-   "pages": 5140,
+   "pages": 5143,
    "langs": [
     "en",
     "ca",
@@ -16,7 +16,7 @@
   },
   {
    "t": "Remanso",
-   "pages": 5135,
+   "pages": 5138,
    "langs": [
     "en",
     "ca",
@@ -28,7 +28,7 @@
   },
   {
    "t": "RiverMap",
-   "pages": 3150,
+   "pages": 3152,
    "langs": [
     "en",
     "ca",
@@ -40,7 +40,7 @@
   },
   {
    "t": "Lat / Lon",
-   "pages": 2951,
+   "pages": 2952,
    "langs": [
     "en",
     "ca",
@@ -52,7 +52,7 @@
   },
   {
    "t": "/fuentes/",
-   "pages": 2951,
+   "pages": 2952,
    "langs": [
     "en",
     "ca",
@@ -64,7 +64,7 @@
   },
   {
    "t": "(ODbL)",
-   "pages": 2270,
+   "pages": 2271,
    "langs": [
     "en",
     "ca",
@@ -76,7 +76,7 @@
   },
   {
    "t": "ODbL 1.0",
-   "pages": 1984,
+   "pages": 1985,
    "langs": [
     "en",
     "ca",
@@ -88,7 +88,7 @@
   },
   {
    "t": "Nuestro fichero derivado",
-   "pages": 1861,
+   "pages": 1862,
    "langs": [
     "en",
     "ca",

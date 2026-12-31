@@ -1,0 +1,102 @@
+{
+  "id": "rm-1186",
+  "river": "Travignolo",
+  "section": "Alto / Illegale",
+  "country": "Italia",
+  "region": "Trentino-Alto Adigio",
+  "area": null,
+  "basin": null,
+  "basinChain": null,
+  "putIn": null,
+  "takeOut": null,
+  "start": [
+    46.3097,
+    11.7563
+  ],
+  "end": [
+    46.3063,
+    11.7461
+  ],
+  "km": 1,
+  "duration": null,
+  "transport": null,
+  "extra": null,
+  "grade": "IV-V",
+  "gmin": 4,
+  "gmax": 5,
+  "category": null,
+  "kind": "river",
+  "craft": "packraft",
+  "rating": null,
+  "ratingWW": null,
+  "ratingScenery": null,
+  "highlights": null,
+  "description": null,
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "kmlId": null,
+  "storeGpx": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "RiverMap",
+    "row": 1869
+  },
+  "flow": {
+    "stations": [
+      {
+        "src": "rivermap",
+        "id": "f9be38d2-7e2a-43d9-984c-46f9bd359b45",
+        "api": true,
+        "name": "Medidor de RiverMap",
+        "label": null,
+        "url": "https://graph.rivermap.org/calibration/f9be38d2-7e2a-43d9-984c-46f9bd359b45"
+      }
+    ]
+  },
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": null,
+  "links": {
+    "rivermap": "https://rivermap.org/hinweise.php?id=1186",
+    "rivermapGauge": "https://graph.rivermap.org/calibration/f9be38d2-7e2a-43d9-984c-46f9bd359b45"
+  },
+  "zones": [
+    "Trentino-Alto Adigio",
+    "Trento",
+    "Alpes",
+    "Dolomitas"
+  ],
+  "countries": null,
+  "split": null,
+  "profile": null,
+  "points": [],
+  "track": {
+    "km": 1,
+    "matched": true
+  },
+  "page": "/rios/travignolo/alto-illegale-rm1186/",
+  "rivermap": {
+    "id": 1186,
+    "type": "section",
+    "spots": null,
+    "ban": true,
+    "indirect": true,
+    "date": "2026-12-23"
+  },
+  "durationEst": {
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "distancia y dificultad"
+  }
+}
