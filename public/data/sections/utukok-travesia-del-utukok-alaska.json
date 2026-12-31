@@ -1,0 +1,80 @@
+{
+  "id": "utukok-travesia-del-utukok-alaska",
+  "river": "Utukok",
+  "section": "Travesía del Utukok (Alaska)",
+  "country": "Estados Unidos",
+  "region": "Alaska",
+  "area": "Brooks Range",
+  "basin": "Utukok",
+  "basinChain": "Utukok",
+  "putIn": "Cabecera del Utukok, cerca de las montañas De Long",
+  "takeOut": "Point Lay",
+  "start": [
+    68.857326,
+    -161.159821
+  ],
+  "end": null,
+  "km": 400,
+  "duration": "20 días",
+  "transport": null,
+  "extra": {
+    "stay": "Hay que acampar y buscar opciones sobre la marcha, ya que el río cambia año tras año.",
+    "eat": "Un buen hornillo de gas y comida liofilizada.",
+    "do": "El terreno es difícil para el trekking: al ser todo tundra hay muchas zonas húmedas, pero si consigues acampar en suelo duro y cerca de algún montículo se puede ganar algo de altura y explorar. Lo más interesante es la gran variedad de aves, pero ojo con los osos grizzly. Es el lugar con mayor concentración de ellos en el norte de Alaska."
+  },
+  "author": {
+    "name": "Marta Bretó",
+    "id": "marta-breto",
+    "avatar": null
+  },
+  "grade": "I-II",
+  "gmin": 1,
+  "gmax": 2,
+  "category": "Packraft WW I-II",
+  "kind": "river",
+  "craft": "packraft",
+  "rating": 0,
+  "ratingWW": 2,
+  "ratingScenery": 3,
+  "highlights": "Los peligros de este río son básicamente lo remoto que es y el deshielo, que provoca crecidas desmesuradas y dificulta encontrar campamento. Desde el inicio hasta Carbon Creek es lo más entretenido en cuanto a río. A partir de Carbon Creek se pierde tanto desnivel que los últimos días es un no parar de remar, casi llano. Al llegar al océano hay que ir con mucho cuidado de no desviarse a la derecha. También cubre muy poco y bajo el agua solo hay hielo y barro, así que cuidadín con ponerse de pie. Ojo con los grizzlies (todo el recorrido) y los osos polares (solo en el tramo final).",
+  "description": "Travesía en packraft de unos 400 km por el río Utukok, en Alaska, realizada en 2025. Dificultad I-II según Marta Bretó. Logística: Bush plane (avioneta). Se puede contratar en Kotzebue.",
+  "year": null,
+  "date": null,
+  "wikilocId": null,
+  "gpxId": null,
+  "flatwater": false,
+  "verified": true,
+  "done": false,
+  "blogState": null,
+  "source": {
+    "sheet": "Rutas",
+    "row": 1083
+  },
+  "flow": null,
+  "profileRef": null,
+  "image": null,
+  "imageFull": null,
+  "gallery": null,
+  "albums": null,
+  "imageCaption": null,
+  "imageAlt": null,
+  "videos": [
+    {
+      "url": "https://indomitus.eu/alaska-salvaje/",
+      "title": null
+    }
+  ],
+  "links": {
+    "video": "https://indomitus.eu/alaska-salvaje/"
+  },
+  "zones": [
+    "Alaska"
+  ],
+  "countries": null,
+  "track": null,
+  "page": "/rios/utukok/travesia-del-utukok-alaska/",
+  "engagement": null,
+  "split": null,
+  "profile": null,
+  "durationEst": null
+}

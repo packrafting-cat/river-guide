@@ -1,10 +1,10 @@
 {
- "pages": 6221,
- "missing": 6112,
+ "pages": 6226,
+ "missing": 6113,
  "list": [
   {
    "t": "Menú",
-   "pages": 5131,
+   "pages": 5135,
    "langs": [
     "en",
     "ca",
@@ -16,7 +16,7 @@
   },
   {
    "t": "Remanso",
-   "pages": 5126,
+   "pages": 5130,
    "langs": [
     "en",
     "ca",
@@ -40,7 +40,7 @@
   },
   {
    "t": "Lat / Lon",
-   "pages": 2947,
+   "pages": 2948,
    "langs": [
     "en",
     "ca",
@@ -52,7 +52,7 @@
   },
   {
    "t": "/fuentes/",
-   "pages": 2947,
+   "pages": 2948,
    "langs": [
     "en",
     "ca",
@@ -112,7 +112,7 @@
   },
   {
    "t": "Abrir el tramo en el mapa",
-   "pages": 1086,
+   "pages": 1087,
    "langs": [
     "en",
     "ca",
