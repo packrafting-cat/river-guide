@@ -12,7 +12,7 @@ test('rumbo: norte arriba, en Mercator, y nada fuera del mapa o en calma', () =>
   const rows = ['ae', 'i.'], lim = [[27, -25], [71.5, 50]];
   assert.equal(heading(rows, lim, 70, -20), 0); assert.equal(heading(rows, lim, 70, 40), 4); assert.equal(heading(rows, lim, 30, -20), 8);
   assert.equal(heading(rows, lim, 30, 40), null); assert.equal(heading(rows, lim, 80, 0), null); assert.equal(heading(rows, lim, 40, -40), null);
-  assert.equal(heading(rows, lim, 53.5, -20), 0); assert.equal(heading(rows, lim, 52, -20), 8); // mitad del mapa en Mercator (unos 53°), no en grados (49°)
+  assert.equal(heading(rows, lim, 55.5, -20), 0); assert.equal(heading(rows, lim, 54, -20), 8); // mitad del mapa en Mercator (unos 55°), no en grados (49°)
 });
 test('la API sirve viento, rachas y flechas, y nada más', async () => {
   const old = globalThis.fetch; globalThis.fetch = async () => new Response('x');
