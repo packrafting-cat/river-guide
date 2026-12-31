@@ -209,5 +209,11 @@
     "top": 36.5,
     "src": "gpx"
   },
-  "durationEst": null
+  "durationEst": null,
+  "shuttle": {
+    "bike": {
+      "km": 4.9,
+      "min": 20
+    }
+  }
 }

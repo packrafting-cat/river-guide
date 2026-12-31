@@ -129,5 +129,11 @@
     "max": 1.5,
     "text": "1–1,5 h",
     "basis": "distancia y dificultad"
+  },
+  "shuttle": {
+    "car": {
+      "km": 5.4,
+      "min": 5
+    }
   }
 }

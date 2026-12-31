@@ -207,5 +207,11 @@
   },
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": null,
+  "shuttle": {
+    "car": {
+      "km": 5.2,
+      "min": 6
+    }
+  }
 }

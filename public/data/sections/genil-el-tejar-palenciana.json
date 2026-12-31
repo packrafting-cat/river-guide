@@ -109,5 +109,11 @@
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": null,
+  "shuttle": {
+    "car": {
+      "km": 7.8,
+      "min": 22
+    }
+  }
 }

@@ -6043,6 +6043,41 @@
     ]
   },
   {
+    "id": "kaitum-kungsleden",
+    "name": "Laponia: Kungsleden a pie y río Kaitum en packraft",
+    "status": "deseo",
+    "start": null,
+    "end": null,
+    "countries": [
+      "Suecia"
+    ],
+    "regions": "Laponia",
+    "rivers": [
+      "Kaitum",
+      "Abiskojåkka"
+    ],
+    "days": 0,
+    "descents": 0,
+    "km": 0,
+    "companions": [],
+    "blog": null,
+    "description": "Viaje híbrido: salir de Abisko, caminar varios días hacia el sur por el Kungsleden con el packraft en la mochila hasta Kaitumjaure y bajar el Kaitum hasta la vía del tren (pueblo de Kaitum) o hasta la carretera E10 (Lappesuando). La guía local marca rápidos de hasta clase VI, que hay que portear. Por estudiar: remar un tramo del cañón de Abisko.",
+    "image": null,
+    "posts": 0,
+    "sections": [
+      {
+        "id": "kaitum-de-kungsleden-kaitum-river-sft-kaitumjaure-lappesuando",
+        "r": "Kaitum",
+        "s": "De kungsleden Kaitum River - SFT Kaitumjaure - Lappesuando",
+        "page": "/rios/kaitum/de-kungsleden-kaitum-river-sft-kaitumjaure-lappesuando/",
+        "g": "III-IV",
+        "k": 151,
+        "im": null,
+        "b": 2
+      }
+    ]
+  },
+  {
     "id": "usumacinta",
     "name": "Usumacinta",
     "status": "deseo",

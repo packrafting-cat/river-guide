@@ -116,5 +116,11 @@
     "max": 2.5,
     "text": "2–2,5 h",
     "basis": "distancia y dificultad"
+  },
+  "shuttle": {
+    "bike": {
+      "km": 10.2,
+      "min": 48
+    }
   }
 }

@@ -74,5 +74,11 @@
     "max": 10.5,
     "text": "7,5–10,5 h (varias jornadas)",
     "basis": "distancia y dificultad"
+  },
+  "shuttle": {
+    "car": {
+      "km": 24.7,
+      "min": 34
+    }
   }
 }
