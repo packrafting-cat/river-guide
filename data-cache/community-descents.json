@@ -116,5 +116,25 @@
     "d": "2026-12-27",
     "p": [],
     "po": 1
+  },
+  {
+    "sid": "genil-isla-alta-palenciana",
+    "d": "2026-08-24",
+    "p": [],
+    "po": 0
+  },
+  {
+    "sid": "arquillo-ruta-estreno-alpacka-aleutian",
+    "d": "2026-12-25",
+    "p": [
+      "carlos-izquierdo"
+    ],
+    "po": 0
+  },
+  {
+    "sid": "utukok-travesia-del-utukok-alaska",
+    "d": "2025-06-10",
+    "p": [],
+    "po": 0
   }
 ]
