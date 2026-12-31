@@ -2297,5 +2297,5 @@ export default [
   ["Buscar río", "Search river", "Cerca riu", "Chercher une rivière", "Cerca fiume", "Szukaj rzeki"],
   ["Buscar río…", "Search river…", "Cerca riu…", "Chercher une rivière…", "Cerca fiume…", "Szukaj rzeki…"],
   ["Aquí no hay ningún río con ese nombre.", "No river with that name here.", "Aquí no hi ha cap riu amb aquest nom.", "Aucune rivière de ce nom ici.", "Qui non c'è nessun fiume con quel nome.", "Nie ma tu rzeki o tej nazwie."],
-  ["Los tramos con la etiqueta de RiverMap no los hemos comprobado en el río. Datos:", "We have not checked the sections labelled RiverMap on the river. Data:", "Els trams amb l'etiqueta de RiverMap no els hem comprovat al riu. Dades:", "Nous n'avons pas vérifié sur l'eau les tronçons marqués RiverMap. Données :", "I tratti con l'etichetta RiverMap non li abbiamo verificati sul fiume. Dati:", "Odcinków z etykietą RiverMap nie sprawdziliśmy na rzece. Dane:"],
+  ["Los tramos con la etiqueta de RiverMap no los hemos comprobado en el río. Datos:", "We have not checked the sections labelled RiverMap on the river. Data:", "Els trams amb l'etiqueta de RiverMap no els hem comprovat al riu. Dades:", "Nous n'avons pas vérifié sur l'eau les tronçons marqués RiverMap. Données :", "I tratti con l'etichetta RiverMap non li abbiamo verificati sul fiume. Dati:"],
 ];
