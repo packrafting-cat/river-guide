@@ -1,10 +1,10 @@
 // Peligros de la ficha: nivel, etiquetas y bloque. node --test scripts/peligros.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { hazardInfo, hazardBox, hazardLine } from '../public/js/peligros.js';
+import { gradeSteps, hazardInfo, hazardBox, hazardLine } from '../public/js/peligros.js';
 import { creditsHtml, tramoItems } from './section-pages.mjs';
 
-const h = (highlights, grade) => hazardInfo({ highlights, grade });
+const h = (highlights, grade) => { const i = hazardInfo({ highlights, grade, gmax: 4 }); if (i) delete i.marks; return i; };
 
 test('lo grave sale en rojo: infranqueables, sifones y prohibiciones', () => {
   assert.equal(h('Hay un infranqueable al final, salir antes').level, 'alert');
@@ -39,4 +39,30 @@ test('los tramos del libro de SUP dicen de dónde salen', () => {
   assert.match(creditsHtml({ links: {}, flow: {}, source: { row: 2 }, dataSource: 'sup-embalses-rios' }), /SUP en embalses y ríos.*aún no los ha comprobado/);
   assert.doesNotMatch(creditsHtml({ links: {}, flow: {}, source: { row: 2 }, dataSource: 'sup-embalses-rios' }), /, de /); // por decisión de Sergi, sin el nombre del autor
   assert.match(creditsHtml({ links: {}, flow: {}, source: { row: 2 }, dataSource: 'al-sur-del-pirineo' }), /Al sur del Pirineo<\/a> \(2013\).*aún no los ha comprobado/);
+});
+test('la X de cualquier fuente avisa aunque no haya texto ni la ponga la principal', () => {
+  const s = { grade: 'IV', gmax: 4, grades: [{ src: 'Packrafting.cat', g: 'IV' }, { src: 'RiverApp', g: 'III-IV (V+, X)' }, { src: 'RiverMap', g: 'III-IV (5,X)' }] };
+  assert.deepEqual(gradeSteps(s), { x: ['RiverApp', 'RiverMap'], porteo: false, steps: { g: 'V', src: ['RiverApp', 'RiverMap'] } });
+  assert.equal(hazardInfo(s).level, 'alert');
+  assert.match(hazardBox(s), /hz-alert.*Infranqueable.*\(RiverApp, RiverMap\).*<b>V<\/b> \(RiverApp, RiverMap\)/);
+  assert.match(hazardLine(s), /Infranqueable/);
+});
+test('se leen «2X», «6 - 1X» y «P, X»; el número de infranqueables no es un grado', () => {
+  const g = (grade, gmax = 4) => gradeSteps({ grade, gmax });
+  assert.deepEqual(g('IV (V, 2X)'), { x: [], porteo: false, steps: { g: 'V', src: [] } });
+  assert.deepEqual(g('IV-V (5X)', 5).steps, null);
+  assert.equal(g('IV-V (6 - 1X)', 5).steps.g, 'VI');
+  assert.deepEqual(g('V (P, X)', 5), { x: [], porteo: true, steps: null });
+  assert.equal(g('III-IV (IV+)').steps, null, 'no pasa del nivel general');
+  assert.equal(g('III (IV)', 3).steps.g, 'IV');
+});
+test('los pasos de más nivel van en una línea, no en un aviso, y solo si la etiqueta no los enseña', () => {
+  const s = { grade: 'III', gmax: 3, grades: [{ src: 'Packrafting.cat', g: 'III' }, { src: 'RiverMap', g: 'III (4)' }] };
+  assert.equal(hazardInfo(s), null);
+  assert.match(hazardBox(s), /^<p class="hz-steps">.*<b>IV<\/b> \(RiverMap\)/);
+  assert.equal(hazardBox({ grade: 'III (4)', gmax: 3 }), '');
+});
+test('sin marcas no hay aviso, y los de RiverMap llevan el suyo', () => {
+  assert.equal(hazardInfo({ grade: 'IV', gmax: 4 }), null);
+  assert.equal(hazardInfo({ grade: 'IV (X)', gmax: 4, rivermap: { id: 1 } }), null);
 });
