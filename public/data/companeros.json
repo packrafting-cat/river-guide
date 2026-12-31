@@ -945,6 +945,20 @@
     ]
   },
   {
+    "id": "francesco-sali",
+    "name": "Francesco Sali",
+    "avatar": null,
+    "descents": 7,
+    "days": 7,
+    "first": "2026-11-09",
+    "last": "2026-11-15",
+    "rivers": 4,
+    "km": 144,
+    "countries": [
+      "India"
+    ]
+  },
+  {
     "id": "marta-breto",
     "name": "Marta Bretó",
     "avatar": null,
@@ -1431,6 +1445,20 @@
     "countries": [
       "España",
       "Catalunya"
+    ]
+  },
+  {
+    "id": "maxim",
+    "name": "Maxim",
+    "avatar": null,
+    "descents": 2,
+    "days": 1,
+    "first": "2026-10-29",
+    "last": "2026-10-29",
+    "rivers": 1,
+    "km": 10,
+    "countries": [
+      "Georgia"
     ]
   },
   {
