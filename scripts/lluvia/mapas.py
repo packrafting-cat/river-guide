@@ -13,10 +13,10 @@ Mapas de lluvia acumulada y de viento para la capa del mapa (botón de la nube).
 Carpeta de datos (rama «datos-lluvia», ver .github/workflows/lluvia.yml):
   mapas/  un PNG por mapa, ya en Mercator para ponerlo sobre el mapa, e index.json
   horas/  AAAAMMDDHH.npz, la hora que acaba entonces (UTC), 8 días · dias/ AAAAMMDD.npz, el total de cada día UTC
-Uso: python3 scripts/lluvia/mapas.py <carpeta de datos>
+Uso: python3 scripts/lluvia/mapas.py <carpeta de datos> [--viento]
 Pruebas: python3 -m unittest discover -s scripts/lluvia -p "test_*.py"
 """
-import glob, io, json, math, os, sys, time, urllib.error, urllib.request
+import faulthandler, glob, io, json, math, os, shutil, sys, tempfile, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 import numpy as np
@@ -218,6 +218,7 @@ def wind(now, out):
     with ThreadPoolExecutor(6) as pool:
         for t, (u, v, g) in pool.map(get_t, wind_times(valid, now)):
             if not np.isfinite(g).any(): continue  # la primera hora de una pasada no trae rachas
+            print('viento', iso(t), flush=True)
             i = len(maps); m = {'t': iso(t), 'viento': f'viento-{i}.png', 'racha': f'racha-{i}.png', 'flechas': f'viento-{i}.txt'}
             u2, v2 = color(u), color(v); media = np.hypot(u2, v2) * 3.6; racha = np.fmax(color(g) * 3.6, media)
             png(media, f"{out}/{m['viento']}", CLASES_VIENTO); png(racha, f"{out}/{m['racha']}", CLASES_VIENTO)
@@ -296,13 +297,25 @@ def main(data):
         try: info, m = forecast(now, out, lats, lons); maps += m
         except Exception as e: print('::warning::previsión:', repr(e)); maps += was
     if not maps: sys.exit('Sin mapas de lluvia')
-    # El viento, también cada 3 horas y sin parar lo demás si falla. Lleva sus horas: la web enseña siempre la de ahora.
-    blow = old.get('viento')
-    if not blow or now - parse(blow['mapas'][0]['t']) >= timedelta(hours=3):
-        try: blow = wind(now, out)
-        except Exception as e: print('::warning::viento:', repr(e))
+    blow = old.get('viento')  # lo cambia main_wind, en su propio paso
     with open(f'{out}/index.json', 'w') as f: json.dump({'hecho': iso(now), 'limites': [[S, W], [N, E]], 'escala': CLASES, **info, 'mapas': maps, **({'viento': blow} if blow else {})}, f, ensure_ascii=False)
     for m in maps: print(m, os.path.getsize(f"{out}/{m['img']}") // 1024, 'KB')
     print('datos:', sum(os.path.getsize(p) for p in glob.glob(f'{data}/*/*')) // 1024, 'KB')
 
-if __name__ == '__main__': main(sys.argv[1])
+def main_wind(data):
+    """Viento, cada 3 horas y en un paso aparte con límite de tiempo: si falla o se atasca, la lluvia sigue. Los mapas se hacen en otra
+    carpeta y se cambian todos a la vez: si se corta a medias, quedan los de antes, que llevan sus horas."""
+    out = f'{data}/mapas'; now = datetime.now(timezone.utc)
+    with open(f'{out}/index.json') as f: info = json.load(f)
+    old = info.get('viento')
+    if old and now - parse(old['mapas'][0]['t']) < timedelta(hours=3): print('viento: al día'); return
+    with tempfile.TemporaryDirectory() as tmp:
+        info['viento'] = wind(now, tmp)
+        for p in glob.glob(f'{out}/viento-*') + glob.glob(f'{out}/racha-*'): os.remove(p)
+        for p in glob.glob(f'{tmp}/*'): shutil.copy(p, out)
+    with open(f'{out}/index.json', 'w') as f: json.dump(info, f, ensure_ascii=False)
+    print('viento:', info['viento']['pasada'], len(info['viento']['mapas']), 'mapas', info['viento']['mapas'][0], sum(os.path.getsize(p) for p in glob.glob(f'{out}/viento-*') + glob.glob(f'{out}/racha-*')) // 1024, 'KB')
+
+if __name__ == '__main__':
+    if '--viento' in sys.argv: faulthandler.dump_traceback_later(240, repeat=True); main_wind(sys.argv[1]); faulthandler.cancel_dump_traceback_later()
+    else: main(sys.argv[1])
