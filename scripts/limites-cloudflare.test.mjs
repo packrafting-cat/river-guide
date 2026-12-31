@@ -2,7 +2,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
 import { onRequest } from '../functions/api/flow/[[path]].js';
+import { onRequest as stats } from '../functions/api/stats/[[path]].js';
 
 import { leerRutas } from './gasto-functions.mjs';
 import { agentOf, note, routeOf } from '../functions/_lib/uso.js';
@@ -74,4 +76,54 @@ test('_routes.json: todo functions/ sigue atendido, menos «editar» y «quedada
   for (const u of ['/mcp', '/.well-known/oauth-authorization-server', '/.well-known/oauth-protected-resource', '/.well-known/oauth-protected-resource/mcp']) assert.ok(served(u), `conector de Claude: ${u}`);
   for (const l of ['en', 'ca', 'fr', 'it', 'pl']) for (const p of ['editar', 'quedadas']) assert.ok(!served(`/${l}/${p}/`), `/${l}/${p}/`);
   for (const p of ['editar', 'quedadas']) assert.match(pub(`${p}/index.html`), /window\.RG_LANG=m\[1\][\s\S]*i18n-runtime\.js[\s\S]*<\/head>/);
+});
+
+test('/api/flow/refresh: repasa la tabla de estaciones una vez cada 15 minutos, no en cada tanda', async (t) => {
+  const sql = new DatabaseSync(':memory:'); let scans = 0, now = Date.now() + 864e5; const asked = [];
+  const list = Array.from({ length: 20 }, (_, i) => ({ src: 'hubeau', id: `Q${i}`, name: `Q${i}`, url: 'https://x', tramos: [`t${i}`] }));
+  const st = (q, a = []) => ({ bind: (...b) => st(q, b), run: async () => { sql.prepare(q).run(...a); return { meta: { rows_written: 1 } }; }, first: async () => sql.prepare(q).get(...a) || null, all: async () => { if (/^SELECT key, fetched FROM flow_stations$/.test(q)) scans++; return { results: sql.prepare(q).all(...a) }; } });
+  const env = { DB: { prepare: (q) => st(q), batch: async (l) => { const out = []; for (const x of l) out.push(await x.run()); return out; } }, ASSETS: { fetch: async () => Response.json(list) } };
+  t.mock.method(Date, 'now', () => now); t.mock.method(globalThis, 'fetch', async (u) => { asked.push(new URL(u).searchParams.get('code_entite')); return Response.json({ data: [] }); });
+  const go = async (path = 'refresh') => { const u = new URL(`https://x/api/flow/${path}`); return (await onRequest({ request: new Request(u), env, params: { path: u.pathname.split('/').slice(3) } })).json(); };
+
+  const a = await go(); assert.deepEqual([a.refreshed, a.pending], [8, 12]);
+  now += 3 * 6e4; const b = await go(); assert.deepEqual([b.refreshed, b.pending], [8, 4]);
+  now += 3 * 6e4; const c = await go(); assert.deepEqual([c.refreshed, c.pending], [4, 0]);
+  assert.equal(new Set([a, b, c].flatMap((r) => r.done.map((x) => x.station))).size, 20, 'todas, sin repetir ninguna');
+  now += 3 * 6e4; assert.equal((await go()).refreshed, 0); assert.equal(scans, 1);
+  now += 12 * 6e4; const d = await go(); assert.equal(scans, 2); assert.equal(d.refreshed, 8, 'a los 20 minutos vuelven a tocar las primeras');
+  assert.deepEqual(d.done.map((x) => x.station).sort(), a.done.map((x) => x.station).sort());
+  // Una ficha abierta mientras espera en la cola ya la ha puesto al día: no se pide dos veces.
+  now += 3 * 6e4; const due = JSON.parse(sql.prepare("SELECT v FROM flow_meta WHERE k = 'cola'").get().v).keys[0][0];
+  sql.prepare('UPDATE flow_stations SET fetched = ? WHERE key = ?').run(now, due);
+  assert.ok(!(await go()).done.some((x) => x.station === due));
+});
+
+test('hit.js: una ficha cuenta al tocar, desplazar o usar el teclado, no al abrirse', async () => {
+  const code = pub('js/hit.js').replace(/import .*\n/, "const openedFrom = () => 'fuera', origin = 'google', send = (p, d) => globalThis.__sent.push(d);\n");
+  const on = new Map(), kept = new Map(), before = { a: globalThis.addEventListener, r: globalThis.removeEventListener, s: Object.getOwnPropertyDescriptor(globalThis, 'sessionStorage') };
+  globalThis.__sent = []; globalThis.addEventListener = (t, f) => on.set(t, f); globalThis.removeEventListener = (t) => on.delete(t);
+  Object.defineProperty(globalThis, 'sessionStorage', { configurable: true, value: { getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, v) } });
+  try {
+    const { hit } = await import(`data:text/javascript,${encodeURIComponent(code)}`), sent = globalThis.__sent;
+    hit('tara', 'ficha'); hit('tara', 'ficha'); assert.equal(sent.length, 0);
+    on.get('wheel')({ isTrusted: false }); assert.equal(sent.length, 0, 'un gesto simulado por código no vale');
+    on.get('wheel')({ isTrusted: true }); assert.deepEqual(sent, [{ id: 'tara', via: 'ficha', from: 'fuera', src: 'google' }]); assert.equal(on.size, 0);
+    hit('ter', 'mapa'); hit('ter', 'mapa'); assert.equal(sent.length, 2, 'después, al momento y una vez');
+  } finally {
+    globalThis.addEventListener = before.a; globalThis.removeEventListener = before.r; delete globalThis.__sent;
+    if (before.s) Object.defineProperty(globalThis, 'sessionStorage', before.s); else delete globalThis.sessionStorage;
+  }
+});
+
+test('limpieza del robot: las fichas del 29 al 31/12 pasan a tablas aparte, una sola vez', async () => {
+  const sql = new DatabaseSync(':memory:'), make = (q, a = []) => ({ bind: (...v) => make(q, v), first: async () => sql.prepare(q).get(...a) ?? null, all: async () => ({ results: sql.prepare(q).all(...a) }), run: async () => { sql.prepare(q).run(...a); return {}; } });
+  sql.exec("CREATE TABLE tramo_views (day TEXT, id TEXT, via TEXT, n INTEGER, PRIMARY KEY (day, id, via)); INSERT INTO tramo_views VALUES ('2026-12-28','a','mapa',3),('2026-12-29','a','mapa',900),('2026-12-31','b','ficha',7); CREATE TABLE tramo_sources (day TEXT, id TEXT, how TEXT, src TEXT, n INTEGER, PRIMARY KEY (day, id, how, src)); INSERT INTO tramo_sources VALUES ('2026-12-28','a','mapa','google',3),('2026-12-30','a','fuera','directo',900)");
+  const world = () => ({ DB: { prepare: (q) => make(q), batch: async (l) => { for (const x of l) await x.run(); } } });
+  const go = (env) => stats({ env, params: { path: ['hit'] }, request: new Request('https://x/api/stats/hit', { method: 'POST', body: JSON.stringify({ id: 'c', via: 'mapa' }), headers: { 'user-agent': 'Mozilla/5.0' } }) });
+  const n = (t) => sql.prepare(`SELECT COALESCE(SUM(n), 0) AS n FROM ${t} WHERE id != 'c'`).get().n;
+  await go(world());
+  assert.deepEqual(['tramo_views', 'tramo_views_robot', 'tramo_sources', 'tramo_sources_robot'].map(n), [3, 907, 3, 900]);
+  sql.exec("INSERT INTO tramo_views VALUES ('2026-12-31','d','mapa',5)");
+  await go(world()); assert.equal(n('tramo_views'), 8, 'lo que se cuenta después se queda');
 });

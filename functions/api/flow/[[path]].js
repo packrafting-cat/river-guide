@@ -50,6 +50,7 @@ const ttlOf = (src) => SOURCES[src]?.ttl || TTL;
 const LAZY_TTL = 2.5 * HOUR;       // las `lazy` (tramos de RiverMap): con el recolector horario, una lectura cada 3 h
 const BACKFILL = 7 * DAY;         // la primera vez se piden los últimos 7 días (si la fuente los tiene)
 const DAY_ROWS = 40000;           // filas que el caudal puede escribir al día (UTC); el resto queda para las cuentas y lo demás
+const QUEUE_TTL = 15 * 60e3;       // cuánto vale la cola de estaciones por leer antes de volver a repasar la tabla entera
 const KEEP = 400 * DAY;           // lecturas guardadas (lo anterior queda en flow_daily, por días)
 
 const json = (data, status = 200, cache = 'no-store') => new Response(JSON.stringify(data), {
@@ -406,6 +407,31 @@ async function station(db, env, request, src, sid) {
   }, 200, 'public, max-age=300');
 }
 
+/** Cuándo le toca a una estación: al pasar su plazo desde la última consulta. Sin consultar nunca, ya. */
+const dueAt = (s, row) => (row ? (row.fetched || 0) + (s.lazy ? LAZY_TTL : ttlOf(s.src)) : 0);
+/**
+ * Estaciones que tocan ahora o en los próximos QUEUE_TTL, por orden, guardadas en flow_meta: repasar la tabla entera gasta
+ * una fila por estación, y se hacía en cada tanda (unas 1.000 al día). Una cola para el mapa y otra para el recolector,
+ * que pide también las `lazy`. Devuelve { keys: [[clave, cuándo]], stations, save }.
+ */
+async function dueQueue(db, list, imported) {
+  const k = imported ? 'cola:importados' : 'cola', now = Date.now(), stations = new Map(list.map((s) => [`${s.src}:${s.id}`, s]));
+  const write = (t) => (keys) => db.prepare('INSERT INTO flow_meta (k, v) VALUES (?1, ?2) ON CONFLICT(k) DO UPDATE SET v = excluded.v').bind(k, JSON.stringify({ t, keys })).run();
+  const saved = await db.prepare('SELECT v FROM flow_meta WHERE k = ?1').bind(k).first();
+  let q = null;
+  try { q = JSON.parse(saved?.v || 'null'); } catch { /* se rehace */ }
+  if (q && Array.isArray(q.keys) && now - q.t >= 0 && now - q.t < QUEUE_TTL) return { keys: q.keys.filter(([key]) => stations.has(key)), stations, save: write(q.t) };
+  const { results } = await db.prepare('SELECT key, fetched FROM flow_stations').all();
+  const byKey = new Map((results || []).map((r) => [r.key, r]));
+  const keys = [...stations].map(([key, s]) => ({ key, s, due: dueAt(s, byKey.get(key)), fetched: byKey.get(key)?.fetched || 0 }))
+    .filter((x) => x.due <= now + QUEUE_TTL)
+    .sort((a, b) => !!a.s.lazy - !!b.s.lazy || a.fetched - b.fetched)
+    .map((x) => [x.key, x.due]);
+  const save = write(now);
+  await save(keys);
+  return { keys, stations, save };
+}
+
 /**
  * Pone al día una tanda de las estaciones más atrasadas. El recolector horario la llama varias veces seguidas,
  * hasta que `pending` llega a 0. Tandas pequeñas porque Cloudflare limita las consultas externas de cada petición
@@ -421,21 +447,22 @@ async function refreshAll(db, env, request) {
   // `pending: 0` para que quien llama por tandas (el mapa, el recolector) no siga insistiendo.
   if (!await hasRoom(db)) return json({ stations: list.length, refreshed: 0, pending: 0, done: [], paused: `El caudal ya ha escrito hoy ${DAY_ROWS} filas: sigue a las 00:00 UTC` });
   let rows = written(await setMeta(db, 'refresh'));
-  const { results } = await db.prepare('SELECT key, fetched FROM flow_stations').all();
-  const byKey = new Map((results || []).map((r) => [r.key, r]));
-  const late = list.map((s) => ({ s, row: byKey.get(`${s.src}:${s.id}`) }))
-    .filter(({ s, row }) => !row || Date.now() - (row.fetched || 0) > (s.lazy ? LAZY_TTL : ttlOf(s.src)))
-    .sort((a, b) => !!a.s.lazy - !!b.s.lazy || (a.row?.fetched || 0) - (b.row?.fetched || 0));
-  const todo = late.slice(0, max);
+  const queue = await dueQueue(db, list, imported), now = Date.now();
+  const late = queue.keys.filter(([, due]) => due <= now).map(([key]) => ({ s: queue.stations.get(key), row: null }));
+  const todo = late.slice(0, max), taken = new Set(todo.map(({ s }) => `${s.src}:${s.id}`));
   if (todo.length) {
-    const { results: full } = await db.prepare(`SELECT * FROM flow_stations WHERE key IN (${todo.map(() => '?').join(', ')})`).bind(...todo.map(({ s }) => `${s.src}:${s.id}`)).all();
+    // Se apunta antes de leer: si llega otra tanda mientras tanto, sigue con las siguientes.
+    rows += written(await queue.save(queue.keys.filter(([key]) => !taken.has(key))));
+    const { results: full } = await db.prepare(`SELECT * FROM flow_stations WHERE key IN (${todo.map(() => '?').join(', ')})`).bind(...taken).all();
     for (const x of todo) x.row = (full || []).find((r) => r.key === `${x.s.src}:${x.s.id}`);
   }
+  // Las que alguien ha leído después de hacer la cola (al abrir su ficha) ya están al día.
+  const ready = todo.filter(({ s, row }) => dueAt(s, row) <= now);
   const start = Date.now();
   const done = [];
   // De 4 en 4 en paralelo, con un tope de tiempo total para no pasar del límite de una petición.
-  for (let i = 0; i < todo.length && Date.now() - start < 60e3; i += 4) {
-    const part = await Promise.all(todo.slice(i, i + 4).map(async ({ s, row }) => {
+  for (let i = 0; i < ready.length && Date.now() - start < 60e3; i += 4) {
+    const part = await Promise.all(ready.slice(i, i + 4).map(async ({ s, row }) => {
       const { points, ...r } = await withTimeout(refresh(db, env, s.src, s.id, row), 25000);
       return { station: `${s.src}:${s.id}`, ...r };
     }));
@@ -452,7 +479,7 @@ async function refreshAll(db, env, request) {
   }
   rows += done.reduce((n, r) => n + (r.rows || 0), 0);
   await countRows(db, rows);
-  return json({ stations: list.length, refreshed: done.length, pending: Math.max(late.length - done.length, 0), rows, done });
+  return json({ stations: list.length, refreshed: done.length, pending: late.length - todo.length + ready.length - done.length, rows, done });
 }
 
 /**

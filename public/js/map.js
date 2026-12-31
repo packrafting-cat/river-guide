@@ -13,7 +13,7 @@ import { dashItem, dashText, noteText, starButton } from './nota-caudal.js?v=1';
 import { MORE, baseLayer, mainLayers, mapName } from './fondos.js';
 import { DEFAULTS, layersReset, getSettings, setSettings, fmtDist } from './settings.js?v=3';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=7';
-import { hit } from './hit.js?v=2';
+import { hit } from './hit.js?v=3';
 import { abreCapa, cierraCapa } from './atras.js';
 import { initRain } from './lluvia.js?v=4';
 import { initNear } from './remar-cerca.js?v=1';
