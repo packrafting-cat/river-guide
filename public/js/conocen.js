@@ -5,8 +5,10 @@ const label = (u) => { const m = u.match(/^https:\/\/www\.instagram\.com\/([\w.]
 /** Sin contacto propio, el email va a la asociación, que hace de puente. */
 const mailTo = (name, sid) => `mailto:info@packrafting.cat?subject=${encodeURIComponent(`The River Guide · pregunta para ${name} (juega en casa, ${sid})`)}`;
 
-export async function mountKnow(block, sid) {
+export async function mountKnow(block, sid, experts = []) {
   const r = await fetch(`/api/referencias/tramo/${encodeURIComponent(sid)}`).then((x) => (x.ok ? x.json() : null)).catch(() => null);
+  // Quien ya sale en los datos de la ficha (los que se ponen a mano, por río) no se repite.
+  if (r?.people) r.people = r.people.filter((p) => !experts.some((x) => x.name === p.name));
   if (!r?.people?.length || !block.isConnected || block.querySelector('.kn-box')) return;
   block.insertAdjacentHTML('beforeend', `<div class="cr-thanks kn-box"><h3>🏡 Juega en casa</h3><ul>${r.people.map((p) => `<li><b>${esc(p.name)}</b> ${p.contact ? `<a href="${esc(p.contact)}" target="_blank" rel="noopener nofollow ugc">${esc(label(p.contact))}</a>` : `<a href="${esc(mailTo(p.name, sid))}">Preguntar a través de Packrafting.cat</a>`}</li>`).join('')}</ul><small>Conoce bien este tramo y puedes preguntarle. Es orientación entre compañeros, no un servicio de guía: decide siempre con lo que veas en el río.</small></div>`);
 }

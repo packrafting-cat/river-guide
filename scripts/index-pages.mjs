@@ -917,6 +917,14 @@ export async function compartirPage(publicDir, site) {
   }).replace('</head>', '  <link rel="stylesheet" href="/css/compartir.css?v=1">\n</head>');
 }
 
+/** /juega-en-casa/: responder a la invitación recibida por email (js/juega-en-casa.js). No se indexa. */
+export async function homeInvitePage(publicDir, site) {
+  return shellPage(await template(publicDir, 'juega-en-casa'), site, {
+    path: 'juega-en-casa', title: 'Juega en casa', desc: 'Di si quieres salir en «Juega en casa», para que otras personas puedan preguntarte por un río que conoces bien.',
+    h1: 'Juega en casa', lead: 'Para que quien vaya a un río pueda preguntar a alguien que lo conoce.', body: '<section class="mi-me" id="jc"><p>Cargando…</p></section>', script: '/js/juega-en-casa.js?v=1',
+  }).replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=5">\n</head>');
+}
+
 /** /quedadas/: «Hoy vamos a remar» (js/quedadas.js). La vista previa de cada quedada al compartirla la pone functions/quedadas/. */
 export async function meetsPage(publicDir, site) {
   return shellPage(await template(publicDir, 'quedadas'), site, {
@@ -992,6 +1000,7 @@ export async function buildIndexPages(sections, { publicDir, site, writeIfChange
   if (await writeIfChanged(path.join(publicDir, 'wrapped', 'index.html'), await wrappedPage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'remanso', 'index.html'), await elRioPage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'compartir', 'index.html'), await compartirPage(publicDir, site))) n++;
+  if (await writeIfChanged(path.join(publicDir, 'juega-en-casa', 'index.html'), await homeInvitePage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'quedadas', 'index.html'), await meetsPage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'participa', 'index.html'), await participatePage(publicDir, site))) n++;
   if (await writeIfChanged(path.join(publicDir, 'reto', 'index.html'), await challengePage(publicDir, site))) n++;

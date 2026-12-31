@@ -3,7 +3,7 @@ import { dataNote } from './aviso-datos.js?v=1';
 import { reportButton, reportDialog } from './denuncia.js?v=1';
 import { creditHtml, mountCredit, readCredit, mountCredits } from './credits.js?v=2';
 import { lineaWait } from './silueta.js?v=1';
-import { mountKnow } from './conocen.js?v=2';
+import { mountKnow } from './conocen.js?v=3';
 import { mountHazards, hazardDialog } from './hazards.js?v=1';
 import { mountCommunityNotices } from './community-notices.js?v=2';
 // Comunidad: favoritos y «Quiero ir» (en el navegador y, con cuenta, en ella: guardado.js), valoraciones con comentario moderado, seguir un tramo
@@ -315,7 +315,7 @@ export function bindCommunity(root, d) {
   }
   // Si se edita desde «Mi River Guide» (#comunidad), se lleva la vista al formulario.
   const block = root.querySelector(`[data-cm-block="${CSS.escape(d.id)}"]`);
-  if (block) mountCredits(block, d.id).then(() => mountKnow(block, d.id));
+  if (block) mountCredits(block, d.id).then(() => mountKnow(block, d.id, d.experts || []));
   if (block) { bindForm(block, d); bindFree(block, d); loadBlock(block, d); }
 }
 

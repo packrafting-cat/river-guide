@@ -4,12 +4,17 @@
  *   GET  /api/referencias/tramo/<id>   → { people: [{ name, contact }] } a quién preguntar (público, con las cuentas abiertas); contact '' = a través de Packrafting.cat
  *   GET  /api/referencias              → { on, contact, sids, home } mi permiso, los tramos que bajo a menudo y aquellos en los que salgo por invitación
  *   PUT  /api/referencias              { on, contact | via } da o retira el permiso; { home: <id> } deja de salir en ese tramo
+ *   GET|PUT /api/referencias/invitacion/<código> → la invitación recibida por email; { choice: 'yes' | 'no', contact | via } responde (sin cuenta)
+ *   GET  /api/referencias/admin/invitar → { invites } invitaciones enviadas y su respuesta             (zona «regalos»)
+ *   POST /api/referencias/admin/invitar { name, river, sids, live? } le envía la invitación por email  (zona «regalos»)
  *   GET  /api/referencias/admin        → { people, max } todas las cuentas activas                     (zona «regalos»)
  *   POST /api/referencias/admin        { uid, kind: 'pionero' | 'honor' | 'socio', on }                (zona «regalos»; { kind: 'confianza' }, zona «accesos»)
  */
 import { allowed, deny, whoami } from '../../_lib/auth.js';
 import { signupOpen } from '../../_lib/accounts.js';
 import { contributors } from '../../_lib/awards.js';
+import { answerInvite, inviteHome, listInvites, readInvite } from '../../_lib/home-invites.js';
+import { sectionFile } from '../../_lib/section-file.js';
 import { HONORS, cleanContact, ensureReferences, homeOf, knownBy, setHonor, whoKnows } from '../../_lib/references.js';
 
 const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers } });
@@ -25,9 +30,26 @@ export async function onRequest({ request, env, params }) {
       return json({ people: signupOpen(request, env) ? await whoKnows(db, id, t) : [] }, 200, { 'cache-control': 'public, max-age=300' });
     }
     const body = ['POST', 'PUT'].includes(m) ? await request.json().catch(() => ({})) || {} : {};
+    if (area === 'invitacion') {
+      const inv = await readInvite(db, id);
+      if (!inv) return fail('Este enlace no es válido.', 404);
+      if (m === 'GET') return json(inv.view);
+      if (m !== 'PUT') return fail('método no permitido', 405);
+      const r = await answerInvite(db, inv, body, t);
+      return r.error ? fail(r.error, r.status) : json(r);
+    }
     if (area === 'admin') {
       const no = await deny(request, env, 'regalos');
       if (no) return no;
+      if (id === 'invitar') {
+        if (m === 'GET') return json({ invites: await listInvites(db) });
+        if (m !== 'POST') return fail('método no permitido', 405);
+        const name = String(body.name || '').trim(), river = String(body.river || '').trim(), sids = Array.isArray(body.sids) ? [...new Set(body.sids)].slice(0, 20) : [];
+        if (!name || name.length > 80 || !sids.length) return fail('Datos no válidos.');
+        for (const s of sids) if ((await sectionFile(env, request, s))?.river !== river) return fail(`Ese tramo no es del río ${river}.`);
+        const r = await inviteHome(db, env, { name, river, sids, live: body.live === true, origin: new URL(request.url).origin });
+        return r.error ? fail(r.error, r.status) : json(r, 201);
+      }
       if (m === 'POST') {
         if (!Object.hasOwn(HONORS, body.kind) || typeof body.uid !== 'string' || typeof body.on !== 'boolean') return fail('Datos no válidos.');
         // Quien es de confianza publica sin revisión: lo decide solo quien es responsable.

@@ -1,6 +1,6 @@
 /**
  * Emails automáticos con Mailjet. Solo los imprescindibles: confirmar una dirección, recuperar una cuenta
- * avisar a alguien de que lo han apuntado en un descenso (_lib/companeros-avisos.js), preguntarle los lunes si tiene fotos de los que no tienen ninguna (_lib/fotos-pedir.js), recordar una sola vez una cuenta a medias (_lib/estuve.js), invitar a un socio, darle la bienvenida a su cuenta de @packrafting.cat (los dos los envía a mano una persona responsable
+ * avisar a alguien de que lo han apuntado en un descenso (_lib/companeros-avisos.js), preguntarle los lunes si tiene fotos de los que no tienen ninguna (_lib/fotos-pedir.js), recordar una sola vez una cuenta a medias (_lib/estuve.js), preguntar a alguien si quiere salir en «Juega en casa» (_lib/home-invites.js), invitar a un socio, darle la bienvenida a su cuenta de @packrafting.cat (los dos los envía a mano una persona responsable
  * desde /admin/socios/), recordarle cuál es, cuando lo pide, y decirle a quien lo pidió que su propuesta está aprobada.
  * Los envíos a mucha gente no van por aquí: se hacen desde info@packrafting.cat.
  *
@@ -14,7 +14,7 @@ export const CAPS = {
   /** Confirmar direcciones e invitar, juntos, no pueden gastar lo reservado para recuperar cuentas. */
   verifyDay: 100,
   /** Por dirección en 24 horas, cada tipo por su lado: confirmar no puede dejar a nadie sin recuperar su cuenta. */
-  address: { verify: 5, recover: 3, invite: 3, gwelcome: 3, gremind: 3, approved: 5, companion: 2, askphotos: 1, alta: 1 },
+  address: { verify: 5, recover: 3, invite: 3, gwelcome: 3, gremind: 3, approved: 5, companion: 2, askphotos: 1, alta: 1, home: 2 },
   /** Por conexión. */
   ipHour: 10,
 };
@@ -181,9 +181,23 @@ const ALTA = {
   it: ['Manca un passo per il tuo account', 'Ciao {n},', 'Grazie per averci detto che eri su {r}.', 'Per salvare quell’uscita nel tuo account devi solo crearlo. Non c’è password: si entra con l’impronta, il volto o il PIN del telefono.', 'Completa il mio account', 'Ti scriviamo perché hai lasciato la tua email su The River Guide. È l’unico promemoria. Il link vale 14 giorni e poi cancelliamo il tuo indirizzo.', 'Cancella ora la mia email'],
   pl: ['Został jeden krok do Twojego konta', 'Cześć, {n}!', 'Dziękujemy za informację o udziale w spływie: {r}.', 'Aby zachować ten spływ na swoim koncie, wystarczy je utworzyć. Bez hasła: logujesz się odciskiem palca, twarzą lub PIN-em telefonu.', 'Dokończ zakładanie konta', 'Piszemy, bo podano ten e-mail w The River Guide. To jedyne przypomnienie. Link działa 14 dni, potem usuwamy adres.', 'Usuń teraz mój e-mail'],
 };
+/** «Juega en casa»: [asunto, saludo, qué es, por qué tú, cómo, botón, ya sale, pie]. {r}: el río. */
+const HOME = {
+  es: ['¿Juegas en casa en el río {r}?', 'Hola, {n}:', 'Hemos estrenado «Juega en casa» en The River Guide, nuestra guía de ríos. En la ficha de cada tramo sale alguien que lo conoce bien, para que otras personas puedan preguntarle antes de ir.', 'He pensado en ti para el río {r}. ¿Te apetece salir? No hace falta ser experto ni hacer de guía: es orientación entre compañeros.', 'Tú eliges cómo te preguntan: por tu Instagram, por tu web o a través de Packrafting.cat. No publicamos tu email ni tu teléfono.', 'Decir que sí o que no', 'Ya te hemos puesto en la ficha para enseñártelo. Si prefieres no salir, dímelo en ese enlace y te quito.', 'El enlace es personal, no lo reenvíes. Guárdalo: con él puedes cambiar tu respuesta cuando quieras.'],
+  ca: ['Jugues a casa al riu {r}?', 'Hola, {n}:', 'Hem estrenat «Juga a casa» a The River Guide, la nostra guia de rius. A la fitxa de cada tram hi surt algú que el coneix bé, perquè altres persones li puguin preguntar abans d’anar-hi.', 'He pensat en tu per al riu {r}. Et ve de gust sortir-hi? No cal ser expert ni fer de guia: és orientació entre companys.', 'Tu tries com et pregunten: pel teu Instagram, per la teva web o a través de Packrafting.cat. No publiquem el teu correu ni el teu telèfon.', 'Dir que sí o que no', 'Ja t’hem posat a la fitxa per ensenyar-t’ho. Si prefereixes no sortir-hi, digues-m’ho en aquest enllaç i et trec.', 'L’enllaç és personal, no el reenviïs. Guarda’l: amb ell pots canviar la resposta quan vulguis.'],
+  en: ['Is the {r} your home river?', 'Hi {n},', 'We have launched “Home river” on The River Guide, our river guide. Each section’s page shows someone who knows it well, so other people can ask them before they go.', 'I thought of you for the {r}. Would you like to be listed? You do not need to be an expert or act as a guide: it is just advice between paddlers.', 'You choose how people reach you: your Instagram, your website or through Packrafting.cat. We do not publish your email or phone number.', 'Say yes or no', 'We have already put you on the page to show you how it looks. If you would rather not appear, tell me through that link and I will remove you.', 'The link is personal, please do not forward it. Keep it: you can use it to change your answer at any time.'],
+};
 const SHOWN = 10; // descensos en un mismo email
 
-export function compose(kind, lang, url, { name = '', google = '', again = false, route = '', edit = false, trips = [], prefs = '', first = false } = {}) {
+export function compose(kind, lang, url, { name = '', google = '', again = false, route = '', edit = false, trips = [], prefs = '', first = false, live = false } = {}) {
+  if (kind === 'home') {
+    const l = Object.hasOwn(HOME, lang) ? lang : mailLang(lang) === 'es' ? 'es' : 'en', [subject, hello, what, why, how, button, shown, foot] = HOME[l], hi = hello.replace('{n}', () => name), text = [what, why.replace('{r}', () => route), how, ...(live ? [shown] : [])];
+    return {
+      Subject: subject.replace('{r}', () => route),
+      TextPart: `${hi}\n\n${text.join('\n\n')}\n\n${button}: ${url}\n\n${foot}\n\nSergi, Packrafting.cat`,
+      HTMLPart: `<div lang="${l}" style="font:16px/1.5 sans-serif;color:#1d2b33;max-width:520px"><p>${esc(hi)}</p>${text.map((p) => `<p>${esc(p)}</p>`).join('')}<p><a href="${esc(url)}" style="display:inline-block;background:#0d5f82;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none">${button}</a></p><p style="font-size:14px;color:#52626c">${foot}</p><p>Sergi, Packrafting.cat</p></div>`,
+    };
+  }
   if (kind === 'companion') {
     const l = mailLang(lang), [one, fresh, many, hello, line, by, button, wrong, foot, change] = COMPANION[l], n = trips.length, hi = hello.replace('{n}', () => name);
     const subject = n > 1 ? many.replace('{n}', n) : trips[0]?.fresh ? fresh : one, small = 'font-size:14px;color:#52626c';
