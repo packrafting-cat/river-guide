@@ -1,6 +1,6 @@
 {
  "pages": 6239,
- "missing": 6141,
+ "missing": 6145,
  "list": [
   {
    "t": "Menú",
@@ -1251,6 +1251,18 @@
    "example": "/paises/italia/"
   },
   {
+   "t": "≈ 15 min",
+   "pages": 22,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/alagon/s7-el-batan-rincon-del-obispo/"
+  },
+  {
    "t": "RiverMap: III-IV",
    "pages": 22,
    "langs": [
@@ -1369,6 +1381,18 @@
     "pl"
    ],
    "example": "/paises/chequia/bohemia-central/"
+  },
+  {
+   "t": "≈ 10 min",
+   "pages": 20,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/ahansal/gite-catedral-tilloguite/"
   },
   {
    "t": "RiverMap: III",
@@ -1573,6 +1597,18 @@
     "pl"
    ],
    "example": "/paises/irlanda/carlow/"
+  },
+  {
+   "t": "≈ 20 min",
+   "pages": 19,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/alagon/camping-francia-cabaloria/"
   },
   {
    "t": "Packrafting.cat: I-II",
@@ -2019,18 +2055,6 @@
    "example": "/paises/francia/auvernia-rodano-alpes/"
   },
   {
-   "t": "≈ 15 min",
-   "pages": 17,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/alagon/s7-el-batan-rincon-del-obispo/"
-  },
-  {
    "t": "(Eaux-Vives)",
    "pages": 17,
    "langs": [
@@ -2365,18 +2389,6 @@
     "pl"
    ],
    "example": "/paises/noruega/"
-  },
-  {
-   "t": "≈ 10 min",
-   "pages": 16,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/ahansal/gite-catedral-tilloguite/"
   },
   {
    "t": "Waldschlucht",
@@ -2917,18 +2929,6 @@
     "pl"
    ],
    "example": "/paises/italia/"
-  },
-  {
-   "t": "≈ 20 min",
-   "pages": 12,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/alagon/camping-francia-cabaloria/"
   },
   {
    "t": "Rivermap · Lower",
