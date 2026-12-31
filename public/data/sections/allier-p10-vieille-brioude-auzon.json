@@ -1,150 +1,156 @@
 {
-  "id": "allier-p10-vieille-brioude-auzon",
-  "river": "Allier",
-  "section": "P10 – Vieille-Brioude – Auzon",
-  "country": "Francia",
-  "region": "Auvernia-Ródano-Alpes",
-  "area": "Haute-Loire",
-  "basin": "Loira",
-  "basinChain": "Loira › Allier",
-  "putIn": "Vieille-Brioude – puente (referencia; playa pendiente)",
-  "takeOut": "Pont d’Auzon – referencia; margen pendiente",
-  "start": [
-    45.260613,
-    3.40825
-  ],
-  "end": [
-    45.385662,
-    3.356459
-  ],
-  "km": 17,
-  "duration": "3–4 h (EVO)",
-  "transport": "Dos coches",
-  "extra": null,
-  "author": {
-    "name": "Sergi Tur",
-    "org": "Packrafting.cat",
-    "id": "sergi-tur"
+ "id": "allier-p10-vieille-brioude-auzon",
+ "river": "Allier",
+ "section": "P10 – Vieille-Brioude – Auzon",
+ "country": "Francia",
+ "region": "Auvernia-Ródano-Alpes",
+ "area": "Haute-Loire",
+ "basin": "Loira",
+ "basinChain": "Loira › Allier",
+ "putIn": "Vieille-Brioude – puente (referencia; playa pendiente)",
+ "takeOut": "Pont d’Auzon – referencia; margen pendiente",
+ "start": [
+  45.260613,
+  3.40825
+ ],
+ "end": [
+  45.385662,
+  3.356459
+ ],
+ "km": 17,
+ "duration": "3–4 h (EVO)",
+ "transport": "Dos coches",
+ "extra": null,
+ "author": {
+  "name": "Sergi Tur",
+  "org": "Packrafting.cat",
+  "id": "sergi-tur"
+ },
+ "topo": {
+  "name": "Allier",
+  "url": null
+ },
+ "grade": "I-II",
+ "gmin": 1,
+ "gmax": 2,
+ "grades": [
+  {
+   "src": "Packrafting.cat",
+   "g": "I-II",
+   "max": 2
   },
-  "topo": {
-    "name": "Allier",
-    "url": null
+  {
+   "src": "Eaux-Vives",
+   "g": "I-II",
+   "max": 2
+  }
+ ],
+ "category": "Packraft WW I-II",
+ "kind": "river",
+ "craft": "packraft",
+ "rating": 0,
+ "ratingWW": 0,
+ "ratingScenery": 0,
+ "highlights": "La Bageasse: porteo izquierdo obligatorio según orden 2024-409; ferralla en puente Lamothe, ramas, derivación de agua y bajo caudal estival.",
+ "description": "La Bageasse: porteo izquierdo obligatorio según orden 2024-409; ferralla en puente Lamothe, ramas, derivación de agua y bajo caudal estival.",
+ "year": null,
+ "date": null,
+ "wikilocId": "299648542",
+ "gpxId": null,
+ "flatwater": false,
+ "verified": true,
+ "done": false,
+ "blogState": null,
+ "source": {
+  "sheet": "Rutas",
+  "row": 796
+ },
+ "flow": {
+  "gauge": "Vieille-Brioude",
+  "gaugeUrl": "https://www.riverapp.net/fr/station/52a0ca00e4b03f58295e734e",
+  "min": null,
+  "good": null,
+  "max": null,
+  "units": null,
+  "station": {
+   "src": "riverapp",
+   "id": "52a0ca00e4b03f58295e734e",
+   "api": false
   },
-  "grade": "I-II",
-  "gmin": 1,
-  "gmax": 2,
-  "grades": [
-    {
-      "src": "Packrafting.cat",
-      "g": "I-II",
-      "max": 2
-    },
-    {
-      "src": "Eaux-Vives",
-      "g": "I-II",
-      "max": 2
-    }
-  ],
-  "category": "Packraft WW I-II",
-  "kind": "river",
-  "craft": "packraft",
-  "rating": 0,
-  "ratingWW": 0,
-  "ratingScenery": 0,
-  "highlights": "La Bageasse: porteo izquierdo obligatorio según orden 2024-409; ferralla en puente Lamothe, ramas, derivación de agua y bajo caudal estival.",
-  "description": "La Bageasse: porteo izquierdo obligatorio según orden 2024-409; ferralla en puente Lamothe, ramas, derivación de agua y bajo caudal estival.",
-  "year": null,
-  "date": null,
-  "wikilocId": "299648542",
-  "gpxId": null,
-  "flatwater": false,
-  "verified": true,
-  "done": false,
-  "blogState": null,
-  "source": {
-    "sheet": "Rutas",
-    "row": 796
-  },
-  "flow": {
-    "gauge": "Vieille-Brioude",
-    "gaugeUrl": "https://www.riverapp.net/fr/station/52a0ca00e4b03f58295e734e",
-    "min": null,
-    "good": null,
-    "max": null,
-    "units": null,
-    "station": {
-      "src": "riverapp",
-      "id": "52a0ca00e4b03f58295e734e",
-      "api": false
-    },
-    "stations": [
-      {
-        "src": "riverapp",
-        "id": "52a0ca00e4b03f58295e734e",
-        "api": false,
-        "name": "RiverApp",
-        "url": "https://www.riverapp.net/fr/station/52a0ca00e4b03f58295e734e",
-        "label": "Vieille-Brioude"
-      },
-      {
-        "src": "hubeau",
-        "id": "K233081001",
-        "api": true,
-        "name": "Hub'Eau / Vigicrues (Francia)",
-        "url": "https://www.hydro.eaufrance.fr/stationhydro/K233081001/fiche",
-        "label": null
-      }
-    ]
-  },
-  "profileRef": null,
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
-  "imageCaption": null,
-  "imageAlt": "Logo Packrafting.cat — imagen provisional",
-  "videos": null,
-  "links": {
-    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p10-vieille-brioude-auzon-mapa-de-referencia-299648542",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1u0LwsC2Vgd9462IsLB5DN5l9PGncV-0",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier",
-    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/allier/parcours:2748",
-    "riverApp": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648542.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648542.kml",
-    "trailCode": "https://thetrailcode.com/rios/allier/vieille-brioude-a-pont-d-auzon"
-  },
-  "points": [
-    {
-      "type": "info",
-      "name": "ALL-WP-041 La Bageasse – ROE9867",
-      "grade": null,
-      "lat": 45.28031,
-      "lon": 3.4072,
-      "pk": 2.41,
-      "desc": null,
-      "src": "gpx"
-    }
-  ],
-  "zones": [
-    "Auvernia-Ródano-Alpes",
-    "Haute-Loire"
-  ],
-  "countries": null,
-  "track": {
-    "km": 18.87,
-    "matched": true,
-    "source": "gpx"
-  },
-  "page": "/rios/allier/p10-vieille-brioude-auzon/",
-  "engagement": null,
-  "split": null,
-  "profile": {
-    "km": 18.9,
-    "drop": 32,
-    "grad": 1.7,
-    "top": 9.9,
-    "src": "gpx"
-  },
-  "durationEst": null
+  "stations": [
+   {
+    "src": "riverapp",
+    "id": "52a0ca00e4b03f58295e734e",
+    "api": false,
+    "name": "RiverApp",
+    "url": "https://www.riverapp.net/fr/station/52a0ca00e4b03f58295e734e",
+    "label": "Vieille-Brioude"
+   },
+   {
+    "src": "hubeau",
+    "id": "K233081001",
+    "api": true,
+    "name": "Hub'Eau / Vigicrues (Francia)",
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/K233081001/fiche",
+    "label": null
+   }
+  ]
+ },
+ "profileRef": null,
+ "image": null,
+ "imageFull": null,
+ "gallery": null,
+ "albums": null,
+ "imageCaption": null,
+ "imageAlt": "Logo Packrafting.cat — imagen provisional",
+ "videos": null,
+ "links": {
+  "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p10-vieille-brioude-auzon-mapa-de-referencia-299648542",
+  "myMaps": "https://www.google.com/maps/d/viewer?mid=1u0LwsC2Vgd9462IsLB5DN5l9PGncV-0",
+  "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier",
+  "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/allier/parcours:2748",
+  "riverApp": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324",
+  "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648542.gpx",
+  "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648542.kml",
+  "trailCode": "https://thetrailcode.com/rios/allier/vieille-brioude-a-pont-d-auzon"
+ },
+ "points": [
+  {
+   "type": "info",
+   "name": "ALL-WP-041 La Bageasse – ROE9867",
+   "grade": null,
+   "lat": 45.28031,
+   "lon": 3.4072,
+   "pk": 2.41,
+   "desc": null,
+   "src": "gpx"
+  }
+ ],
+ "zones": [
+  "Auvernia-Ródano-Alpes",
+  "Haute-Loire"
+ ],
+ "countries": null,
+ "track": {
+  "km": 18.87,
+  "matched": true,
+  "source": "gpx"
+ },
+ "page": "/rios/allier/p10-vieille-brioude-auzon/",
+ "engagement": null,
+ "split": null,
+ "profile": {
+  "km": 18.9,
+  "drop": 32,
+  "grad": 1.7,
+  "top": 9.9,
+  "src": "gpx"
+ },
+ "durationEst": null,
+ "shuttle": {
+  "car": {
+   "km": 17,
+   "min": 18
+  }
+ }
 }

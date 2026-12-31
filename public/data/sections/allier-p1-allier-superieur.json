@@ -1,183 +1,189 @@
 {
-  "id": "allier-p1-allier-superieur",
-  "river": "Allier",
-  "section": "P1 – Allier Supérieur",
-  "country": "Francia",
-  "region": "Auvernia-Ródano-Alpes",
-  "area": "Haute-Loire / Lozère (límite)",
-  "basin": "Loira",
-  "basinChain": "Loira › Allier",
-  "putIn": "Naussac – confluencia Donazau, margen izquierda (guía)",
-  "takeOut": "Saint-Étienne-du-Vigan",
-  "start": [
-    44.753612,
-    3.829998
+ "id": "allier-p1-allier-superieur",
+ "river": "Allier",
+ "section": "P1 – Allier Supérieur",
+ "country": "Francia",
+ "region": "Auvernia-Ródano-Alpes",
+ "area": "Haute-Loire / Lozère (límite)",
+ "basin": "Loira",
+ "basinChain": "Loira › Allier",
+ "putIn": "Naussac – confluencia Donazau, margen izquierda (guía)",
+ "takeOut": "Saint-Étienne-du-Vigan",
+ "start": [
+  44.753612,
+  3.829998
+ ],
+ "end": [
+  44.7735,
+  3.8215
+ ],
+ "km": 4,
+ "duration": "1 h (EVO)",
+ "transport": "Dos coches",
+ "extra": null,
+ "books": [
+  {
+   "id": "rivieres-nature",
+   "title": "Rivières nature en France",
+   "note": "e · Haut Allier (pp. 41–46)",
+   "author": "Laurent Nicolet",
+   "lang": "Francés",
+   "cover": "/img/libros/rivieres-nature.jpg",
+   "ours": true
+  }
+ ],
+ "author": {
+  "name": "Sergi Tur",
+  "org": "Packrafting.cat",
+  "id": "sergi-tur"
+ },
+ "topo": {
+  "name": "Allier",
+  "url": null
+ },
+ "grade": "II-III (IV+)",
+ "gmin": 2,
+ "gmax": 3,
+ "grades": [
+  {
+   "src": "Eaux-Vives",
+   "g": "II-III (IV+)",
+   "max": 3
+  },
+  {
+   "src": "RiverMap",
+   "g": "II-III (X)",
+   "max": 3
+  },
+  {
+   "src": "whitewater.guide",
+   "g": "II-III (IV)",
+   "max": 3
+  }
+ ],
+ "category": "Kayak",
+ "kind": "river",
+ "craft": "kayak",
+ "rating": 0,
+ "ratingWW": 0,
+ "ratingScenery": 0,
+ "highlights": "Garganta progresiva; antiguo azud de Saint-Étienne-du-Vigan, rápidos técnicos y árboles.",
+ "description": "Garganta progresiva; antiguo azud de Saint-Étienne-du-Vigan, rápidos técnicos y árboles.",
+ "year": null,
+ "date": null,
+ "wikilocId": "299648030",
+ "gpxId": null,
+ "flatwater": false,
+ "verified": true,
+ "done": false,
+ "blogState": null,
+ "source": {
+  "sheet": "Rutas",
+  "row": 787
+ },
+ "flow": {
+  "gauge": "Naussac [La Valette]",
+  "gaugeUrl": "https://www.vigicrues.gouv.fr/station/K208082001",
+  "min": "7",
+  "good": "20",
+  "max": "40",
+  "units": "m³/s",
+  "ranges": [
+   {
+    "src": "Rivermap",
+    "on": "q",
+    "min": 7,
+    "gmin": 13.5,
+    "gmax": 30,
+    "max": 40
+   },
+   {
+    "src": "whitewater.guide",
+    "on": "q",
+    "min": 6,
+    "max": 40,
+    "gmin": 10.5,
+    "gmax": 27.5
+   }
   ],
-  "end": [
-    44.7735,
-    3.8215
-  ],
-  "km": 4,
-  "duration": "1 h (EVO)",
-  "transport": "Dos coches",
-  "extra": null,
-  "books": [
-    {
-      "id": "rivieres-nature",
-      "title": "Rivières nature en France",
-      "note": "e · Haut Allier (pp. 41–46)",
-      "author": "Laurent Nicolet",
-      "lang": "Francés",
-      "cover": "/img/libros/rivieres-nature.jpg",
-      "ours": true
-    }
-  ],
-  "author": {
-    "name": "Sergi Tur",
-    "org": "Packrafting.cat",
-    "id": "sergi-tur"
+  "station": {
+   "src": "hubeau",
+   "id": "K208082001",
+   "api": true
   },
-  "topo": {
-    "name": "Allier",
-    "url": null
-  },
-  "grade": "II-III (IV+)",
-  "gmin": 2,
-  "gmax": 3,
-  "grades": [
-    {
-      "src": "Eaux-Vives",
-      "g": "II-III (IV+)",
-      "max": 3
-    },
-    {
-      "src": "RiverMap",
-      "g": "II-III (X)",
-      "max": 3
-    },
-    {
-      "src": "whitewater.guide",
-      "g": "II-III (IV)",
-      "max": 3
-    }
-  ],
-  "category": "Kayak",
-  "kind": "river",
-  "craft": "kayak",
-  "rating": 0,
-  "ratingWW": 0,
-  "ratingScenery": 0,
-  "highlights": "Garganta progresiva; antiguo azud de Saint-Étienne-du-Vigan, rápidos técnicos y árboles.",
-  "description": "Garganta progresiva; antiguo azud de Saint-Étienne-du-Vigan, rápidos técnicos y árboles.",
-  "year": null,
-  "date": null,
-  "wikilocId": "299648030",
-  "gpxId": null,
-  "flatwater": false,
-  "verified": true,
-  "done": false,
-  "blogState": null,
-  "source": {
-    "sheet": "Rutas",
-    "row": 787
-  },
-  "flow": {
-    "gauge": "Naussac [La Valette]",
-    "gaugeUrl": "https://www.vigicrues.gouv.fr/station/K208082001",
-    "min": "7",
-    "good": "20",
-    "max": "40",
-    "units": "m³/s",
-    "ranges": [
-      {
-        "src": "Rivermap",
-        "on": "q",
-        "min": 7,
-        "gmin": 13.5,
-        "gmax": 30,
-        "max": 40
-      },
-      {
-        "src": "whitewater.guide",
-        "on": "q",
-        "min": 6,
-        "max": 40,
-        "gmin": 10.5,
-        "gmax": 27.5
-      }
-    ],
-    "station": {
-      "src": "hubeau",
-      "id": "K208082001",
-      "api": true
-    },
-    "stations": [
-      {
-        "src": "hubeau",
-        "id": "K208082001",
-        "api": true,
-        "name": "Hub'Eau / Vigicrues (Francia)",
-        "url": "https://www.vigicrues.gouv.fr/station/K208082001",
-        "label": "Naussac [La Valette]"
-      },
-      {
-        "src": "rivermap",
-        "id": "33e994c8-b2a4-4f5e-bb4f-56e15b61ea56",
-        "api": true,
-        "name": "Medidor de RiverMap",
-        "label": null,
-        "url": "https://graph.rivermap.org/calibration/33e994c8-b2a4-4f5e-bb4f-56e15b61ea56"
-      }
-    ]
-  },
-  "profileRef": {
-    "drop": 20,
-    "grad": 5,
-    "top": null,
-    "src": "RiverApp"
-  },
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
-  "imageCaption": null,
-  "imageAlt": "Logo Packrafting.cat — imagen provisional",
-  "videos": null,
-  "links": {
-    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p1-allier-superieur-mapa-de-referencia-299648030",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1u0LwsC2Vgd9462IsLB5DN5l9PGncV-0",
-    "rivermap": "https://rivermap.org/hinweise.php?id=716",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier",
-    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/allier/parcours:2706",
-    "riverApp": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648030.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648030.kml",
-    "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d59a24c8-2925-11e9-b3c9-43846239a78c"
-  },
-  "zones": [
-    "Auvernia-Ródano-Alpes",
-    "Occitania",
-    "Lozère",
-    "Haute-Loire"
-  ],
-  "countries": null,
-  "track": {
-    "km": 4.5,
-    "matched": true,
-    "source": "gpx"
-  },
-  "page": "/rios/allier/p1-allier-superieur/",
-  "engagement": {
-    "v": "E1",
-    "src": "Eaux-Vives"
-  },
-  "split": null,
-  "profile": {
-    "km": 4.5,
-    "drop": 21,
-    "grad": 4.7,
-    "top": 9.5,
-    "src": "gpx"
-  },
-  "durationEst": null
+  "stations": [
+   {
+    "src": "hubeau",
+    "id": "K208082001",
+    "api": true,
+    "name": "Hub'Eau / Vigicrues (Francia)",
+    "url": "https://www.vigicrues.gouv.fr/station/K208082001",
+    "label": "Naussac [La Valette]"
+   },
+   {
+    "src": "rivermap",
+    "id": "33e994c8-b2a4-4f5e-bb4f-56e15b61ea56",
+    "api": true,
+    "name": "Medidor de RiverMap",
+    "label": null,
+    "url": "https://graph.rivermap.org/calibration/33e994c8-b2a4-4f5e-bb4f-56e15b61ea56"
+   }
+  ]
+ },
+ "profileRef": {
+  "drop": 20,
+  "grad": 5,
+  "top": null,
+  "src": "RiverApp"
+ },
+ "image": null,
+ "imageFull": null,
+ "gallery": null,
+ "albums": null,
+ "imageCaption": null,
+ "imageAlt": "Logo Packrafting.cat — imagen provisional",
+ "videos": null,
+ "links": {
+  "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p1-allier-superieur-mapa-de-referencia-299648030",
+  "myMaps": "https://www.google.com/maps/d/viewer?mid=1u0LwsC2Vgd9462IsLB5DN5l9PGncV-0",
+  "rivermap": "https://rivermap.org/hinweise.php?id=716",
+  "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier",
+  "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/allier/parcours:2706",
+  "riverApp": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324",
+  "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648030.gpx",
+  "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648030.kml",
+  "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d59a24c8-2925-11e9-b3c9-43846239a78c"
+ },
+ "zones": [
+  "Auvernia-Ródano-Alpes",
+  "Occitania",
+  "Lozère",
+  "Haute-Loire"
+ ],
+ "countries": null,
+ "track": {
+  "km": 4.5,
+  "matched": true,
+  "source": "gpx"
+ },
+ "page": "/rios/allier/p1-allier-superieur/",
+ "engagement": {
+  "v": "E1",
+  "src": "Eaux-Vives"
+ },
+ "split": null,
+ "profile": {
+  "km": 4.5,
+  "drop": 21,
+  "grad": 4.7,
+  "top": 9.5,
+  "src": "gpx"
+ },
+ "durationEst": null,
+ "shuttle": {
+  "car": {
+   "km": 16.7,
+   "min": 22
+  }
+ }
 }

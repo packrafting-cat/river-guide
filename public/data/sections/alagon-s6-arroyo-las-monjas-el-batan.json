@@ -1,108 +1,114 @@
 {
-  "id": "alagon-s6-arroyo-las-monjas-el-batan",
-  "river": "Alagón",
-  "section": "S6 · Arroyo Las Monjas – El Batán",
-  "country": "España",
-  "region": "Extremadura",
-  "area": null,
-  "basin": "Tajo",
-  "basinChain": "Tajo › Alagón",
-  "putIn": "Arroyo Las Monjas",
-  "takeOut": "Puente El Batán",
-  "start": [
-    39.961311,
-    -6.286672
-  ],
-  "end": [
-    39.942108,
-    -6.364448
-  ],
-  "km": 8.1,
-  "duration": "2 h 40 min",
-  "transport": null,
-  "extra": null,
-  "books": [
-    {
-      "id": "sup-embalses-rios",
-      "title": "Rutas SUP en embalses y ríos",
-      "note": "sector 6, p. 324",
-      "publisher": "Autoedición",
-      "year": "2015",
-      "lang": "Castellano",
-      "isbn": "9788460669968",
-      "cover": "/img/libros/sup-embalses-rios.jpg",
-      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
-      "ours": true
-    }
-  ],
-  "grade": "I-II (2+)",
-  "gmin": 1,
-  "gmax": 2,
-  "category": null,
-  "dataSource": "sup-embalses-rios",
-  "kind": "river",
-  "craft": "packraft",
-  "rating": null,
-  "ratingWW": null,
-  "ratingScenery": null,
-  "highlights": "Hacia el km 3, rápidos y dos azudes que se pueden portear por la izquierda. Pasos con vegetación.",
-  "description": "Tramo tranquilo con un poco de chispa: hacia el km 3 aparecen los rápidos y dos azudes que se pueden portear por la izquierda. Son 8 km de grado I-II, con algún paso de 2+. Todo el año; mejor de octubre a junio. Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
-  "year": null,
-  "date": null,
-  "wikilocId": null,
-  "gpxId": null,
-  "flatwater": false,
-  "verified": true,
-  "done": false,
-  "blogState": null,
-  "source": {
-    "sheet": "Rutas",
-    "row": 1206
+ "id": "alagon-s6-arroyo-las-monjas-el-batan",
+ "river": "Alagón",
+ "section": "S6 · Arroyo Las Monjas – El Batán",
+ "country": "España",
+ "region": "Extremadura",
+ "area": null,
+ "basin": "Tajo",
+ "basinChain": "Tajo › Alagón",
+ "putIn": "Arroyo Las Monjas",
+ "takeOut": "Puente El Batán",
+ "start": [
+  39.961311,
+  -6.286672
+ ],
+ "end": [
+  39.942108,
+  -6.364448
+ ],
+ "km": 8.1,
+ "duration": "2 h 40 min",
+ "transport": null,
+ "extra": null,
+ "books": [
+  {
+   "id": "sup-embalses-rios",
+   "title": "Rutas SUP en embalses y ríos",
+   "note": "sector 6, p. 324",
+   "publisher": "Autoedición",
+   "year": "2015",
+   "lang": "Castellano",
+   "isbn": "9788460669968",
+   "cover": "/img/libros/sup-embalses-rios.jpg",
+   "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
+   "ours": true
+  }
+ ],
+ "grade": "I-II (2+)",
+ "gmin": 1,
+ "gmax": 2,
+ "category": null,
+ "dataSource": "sup-embalses-rios",
+ "kind": "river",
+ "craft": "packraft",
+ "rating": null,
+ "ratingWW": null,
+ "ratingScenery": null,
+ "highlights": "Hacia el km 3, rápidos y dos azudes que se pueden portear por la izquierda. Pasos con vegetación.",
+ "description": "Tramo tranquilo con un poco de chispa: hacia el km 3 aparecen los rápidos y dos azudes que se pueden portear por la izquierda. Son 8 km de grado I-II, con algún paso de 2+. Todo el año; mejor de octubre a junio. Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+ "year": null,
+ "date": null,
+ "wikilocId": null,
+ "gpxId": null,
+ "flatwater": false,
+ "verified": true,
+ "done": false,
+ "blogState": null,
+ "source": {
+  "sheet": "Rutas",
+  "row": 1206
+ },
+ "flow": {
+  "gauge": "AR-43 Jerte en Galisteo; AR-48 Las Monjas",
+  "gaugeUrl": "https://saihtajo.chtajo.es/#estacion=29461",
+  "min": null,
+  "good": null,
+  "max": null,
+  "units": null,
+  "station": {
+   "src": "saih-tajo",
+   "id": "29461",
+   "api": true
   },
-  "flow": {
-    "gauge": "AR-43 Jerte en Galisteo; AR-48 Las Monjas",
-    "gaugeUrl": "https://saihtajo.chtajo.es/#estacion=29461",
-    "min": null,
-    "good": null,
-    "max": null,
-    "units": null,
-    "station": {
-      "src": "saih-tajo",
-      "id": "29461",
-      "api": true
-    },
-    "stations": [
-      {
-        "src": "saih-tajo",
-        "id": "29461",
-        "api": true,
-        "name": "SAIH Tajo",
-        "url": "https://saihtajo.chtajo.es/#estacion=29461",
-        "label": "Galisteo"
-      }
-    ]
-  },
-  "profileRef": null,
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
-  "imageCaption": null,
-  "imageAlt": null,
-  "videos": null,
-  "links": {},
-  "zones": [
-    "Extremadura",
-    "Cáceres"
-  ],
-  "countries": null,
-  "track": {
-    "km": 8.29,
-    "matched": true
-  },
-  "page": "/rios/alagon/s6-arroyo-las-monjas-el-batan/",
-  "engagement": null,
-  "split": null,
-  "profile": null,
-  "durationEst": null
+  "stations": [
+   {
+    "src": "saih-tajo",
+    "id": "29461",
+    "api": true,
+    "name": "SAIH Tajo",
+    "url": "https://saihtajo.chtajo.es/#estacion=29461",
+    "label": "Galisteo"
+   }
+  ]
+ },
+ "profileRef": null,
+ "image": null,
+ "imageFull": null,
+ "gallery": null,
+ "albums": null,
+ "imageCaption": null,
+ "imageAlt": null,
+ "videos": null,
+ "links": {},
+ "zones": [
+  "Extremadura",
+  "Cáceres"
+ ],
+ "countries": null,
+ "track": {
+  "km": 8.29,
+  "matched": true
+ },
+ "page": "/rios/alagon/s6-arroyo-las-monjas-el-batan/",
+ "engagement": null,
+ "split": null,
+ "profile": null,
+ "durationEst": null,
+ "shuttle": {
+  "car": {
+   "km": 8.1,
+   "min": 10
+  }
+ }
 }

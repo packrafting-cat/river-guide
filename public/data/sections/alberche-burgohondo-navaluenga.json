@@ -1,166 +1,172 @@
 {
-  "id": "alberche-burgohondo-navaluenga",
-  "river": "Alberche",
-  "section": "T4 Burgohondo - Navaluenga",
-  "country": "España",
-  "region": "Castilla y León",
-  "area": "Sierra de Gredos",
-  "basin": "Tajo",
-  "basinChain": null,
-  "putIn": "Puente Nueva (Burgohondo)",
-  "takeOut": "Puente de Navaluenga",
-  "start": [
-    40.398733,
-    -4.77005
-  ],
-  "end": [
-    40.408017,
-    -4.708233
-  ],
-  "km": 6,
-  "duration": "2h",
-  "transport": null,
-  "extra": {
-    "contact": {
-      "name": "Freddy de Govin Kayak Gredos"
-    }
+ "id": "alberche-burgohondo-navaluenga",
+ "river": "Alberche",
+ "section": "T4 Burgohondo - Navaluenga",
+ "country": "España",
+ "region": "Castilla y León",
+ "area": "Sierra de Gredos",
+ "basin": "Tajo",
+ "basinChain": null,
+ "putIn": "Puente Nueva (Burgohondo)",
+ "takeOut": "Puente de Navaluenga",
+ "start": [
+  40.398733,
+  -4.77005
+ ],
+ "end": [
+  40.408017,
+  -4.708233
+ ],
+ "km": 6,
+ "duration": "2h",
+ "transport": null,
+ "extra": {
+  "contact": {
+   "name": "Freddy de Govin Kayak Gredos"
+  }
+ },
+ "books": [
+  {
+   "id": "sup-embalses-rios",
+   "title": "Rutas SUP en embalses y ríos",
+   "river": true,
+   "note": "trata este río",
+   "publisher": "Autoedición",
+   "year": "2015",
+   "lang": "Castellano",
+   "isbn": "9788460669968",
+   "cover": "/img/libros/sup-embalses-rios.jpg",
+   "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
+   "ours": true
+  }
+ ],
+ "author": {
+  "name": null
+ },
+ "grade": "II",
+ "gmin": 2,
+ "gmax": 2,
+ "grades": [
+  {
+   "src": "Packrafting.cat",
+   "g": "II",
+   "max": 2
   },
-  "books": [
-    {
-      "id": "sup-embalses-rios",
-      "title": "Rutas SUP en embalses y ríos",
-      "river": true,
-      "note": "trata este río",
-      "publisher": "Autoedición",
-      "year": "2015",
-      "lang": "Castellano",
-      "isbn": "9788460669968",
-      "cover": "/img/libros/sup-embalses-rios.jpg",
-      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
-      "ours": true
-    }
+  {
+   "src": "whitewater.guide",
+   "g": "II",
+   "max": 2
+  }
+ ],
+ "category": "II",
+ "kind": "river",
+ "craft": "packraft",
+ "rating": 0,
+ "ratingWW": 0,
+ "ratingScenery": 0,
+ "highlights": "Un azud y una presa que se puede saltar o no según el caudal. Con menos de 30 m³/s es casi llano.",
+ "description": null,
+ "year": null,
+ "date": null,
+ "wikilocId": "212399067",
+ "gpxId": null,
+ "flatwater": false,
+ "verified": true,
+ "done": false,
+ "blogState": "published",
+ "source": {
+  "sheet": "Rutas",
+  "row": 836
+ },
+ "flow": {
+  "gauge": "AR 21 Alberche en Navaluenga",
+  "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR21#nav",
+  "min": "15",
+  "good": null,
+  "max": "100",
+  "units": null,
+  "ranges": [
+   {
+    "src": "Packrafting.cat",
+    "on": "q",
+    "min": 15,
+    "gmin": null,
+    "gmax": null,
+    "max": 100
+   }
   ],
-  "author": {
-    "name": null
+  "station": {
+   "src": "saih-tajo",
+   "id": "AR21",
+   "api": true
   },
-  "grade": "II",
-  "gmin": 2,
-  "gmax": 2,
-  "grades": [
-    {
-      "src": "Packrafting.cat",
-      "g": "II",
-      "max": 2
-    },
-    {
-      "src": "whitewater.guide",
-      "g": "II",
-      "max": 2
-    }
-  ],
-  "category": "II",
-  "kind": "river",
-  "craft": "packraft",
-  "rating": 0,
-  "ratingWW": 0,
-  "ratingScenery": 0,
-  "highlights": "Un azud y una presa que se puede saltar o no según el caudal. Con menos de 30 m³/s es casi llano.",
-  "description": null,
-  "year": null,
-  "date": null,
-  "wikilocId": "212399067",
-  "gpxId": null,
-  "flatwater": false,
-  "verified": true,
-  "done": false,
-  "blogState": "published",
-  "source": {
-    "sheet": "Rutas",
-    "row": 836
-  },
-  "flow": {
-    "gauge": "AR 21 Alberche en Navaluenga",
-    "gaugeUrl": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR21#nav",
-    "min": "15",
-    "good": null,
-    "max": "100",
-    "units": null,
-    "ranges": [
-      {
-        "src": "Packrafting.cat",
-        "on": "q",
-        "min": 15,
-        "gmin": null,
-        "gmax": null,
-        "max": 100
-      }
-    ],
-    "station": {
-      "src": "saih-tajo",
-      "id": "AR21",
-      "api": true
-    },
-    "stations": [
-      {
-        "src": "saih-tajo",
-        "id": "AR21",
-        "api": true,
-        "name": "SAIH Tajo",
-        "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR21#nav",
-        "label": "Navaluenga"
-      }
-    ]
-  },
-  "profileRef": null,
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
-  "imageCaption": null,
-  "imageAlt": null,
-  "videos": null,
-  "chronicles": [
-    {
-      "a": "curro",
-      "n": "Curro González",
-      "b": "Sobreescalada",
-      "url": "https://sobreescalada.com/2021/03/02/packraft-en-el-alberche-de-picadas-al-limite-provincial/",
-      "title": "Packraft en el Alberche, de Picadas al límite provincial",
-      "y": 2021
-    }
-  ],
-  "links": {
-    "blog": "https://blog.packrafting.cat/kayak-packraft-en-el-rio-alberche#section-6719699",
-    "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-kayak-hinchable-rio-alberche-t4-tramo-de-burgohondo-a-navaluenga-212399067",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=11dIvX_G_1-9sAR-IwV6JDNwSnSg7R6A",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Alberche",
-    "kayakingSpain": "https://drive.google.com/file/d/1Ws_hD0T1yQlYsFeH6j0Bnn_Sp9V91J2y/view?usp=sharing",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/212399067.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/212399067.kml"
-  },
-  "companions": [
-    "miguel-angel-hernandez"
-  ],
-  "zones": [
-    "Castilla y León",
-    "Sierra de Gredos",
-    "Ávila"
-  ],
-  "countries": null,
-  "track": {
-    "km": 6.09,
-    "matched": true,
-    "source": "gpx"
-  },
-  "page": "/rios/alberche/burgohondo-navaluenga/",
-  "engagement": null,
-  "split": null,
-  "profile": {
-    "km": 6.1,
-    "drop": 25,
-    "grad": 4.2,
-    "top": 7.3,
-    "src": "gpx"
-  },
-  "durationEst": null
+  "stations": [
+   {
+    "src": "saih-tajo",
+    "id": "AR21",
+    "api": true,
+    "name": "SAIH Tajo",
+    "url": "https://saihtajo.chtajo.es/index.php?url=/tr/mapas/estacion:AR21#nav",
+    "label": "Navaluenga"
+   }
+  ]
+ },
+ "profileRef": null,
+ "image": null,
+ "imageFull": null,
+ "gallery": null,
+ "albums": null,
+ "imageCaption": null,
+ "imageAlt": null,
+ "videos": null,
+ "chronicles": [
+  {
+   "a": "curro",
+   "n": "Curro González",
+   "b": "Sobreescalada",
+   "url": "https://sobreescalada.com/2021/03/02/packraft-en-el-alberche-de-picadas-al-limite-provincial/",
+   "title": "Packraft en el Alberche, de Picadas al límite provincial",
+   "y": 2021
+  }
+ ],
+ "links": {
+  "blog": "https://blog.packrafting.cat/kayak-packraft-en-el-rio-alberche#section-6719699",
+  "wikiloc": "https://www.wikiloc.com/rafting-trails/packraft-kayak-hinchable-rio-alberche-t4-tramo-de-burgohondo-a-navaluenga-212399067",
+  "myMaps": "https://www.google.com/maps/d/viewer?mid=11dIvX_G_1-9sAR-IwV6JDNwSnSg7R6A",
+  "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Alberche",
+  "kayakingSpain": "https://drive.google.com/file/d/1Ws_hD0T1yQlYsFeH6j0Bnn_Sp9V91J2y/view?usp=sharing",
+  "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/212399067.gpx",
+  "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/212399067.kml"
+ },
+ "companions": [
+  "miguel-angel-hernandez"
+ ],
+ "zones": [
+  "Castilla y León",
+  "Sierra de Gredos",
+  "Ávila"
+ ],
+ "countries": null,
+ "track": {
+  "km": 6.09,
+  "matched": true,
+  "source": "gpx"
+ },
+ "page": "/rios/alberche/burgohondo-navaluenga/",
+ "engagement": null,
+ "split": null,
+ "profile": {
+  "km": 6.1,
+  "drop": 25,
+  "grad": 4.2,
+  "top": 7.3,
+  "src": "gpx"
+ },
+ "durationEst": null,
+ "shuttle": {
+  "car": {
+   "km": 8.8,
+   "min": 14
+  }
+ }
 }

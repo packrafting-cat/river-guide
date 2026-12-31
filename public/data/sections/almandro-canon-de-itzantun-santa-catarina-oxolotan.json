@@ -1,79 +1,85 @@
 {
-  "id": "almandro-canon-de-itzantun-santa-catarina-oxolotan",
-  "river": "Almandro",
-  "section": "Cañón de Itzantún: Santa Catarina – Oxolotán",
-  "country": "México",
-  "region": "Chiapas",
-  "area": null,
-  "basin": "Grijalva-Usumacinta",
-  "basinChain": null,
-  "putIn": "Puente Santa Catarina (Huitiupán)",
-  "takeOut": "Oxolotán",
-  "start": [
-    17.185025,
-    -92.672252
-  ],
-  "end": [
-    17.37635,
-    -92.7475
-  ],
-  "km": 29,
-  "duration": null,
-  "transport": null,
-  "extra": null,
-  "grade": "IV-V",
-  "gmin": 4,
-  "gmax": 5,
-  "category": null,
-  "dataSource": "mayan-whitewater",
-  "kind": "river",
-  "craft": "packraft",
-  "rating": null,
-  "ratingWW": null,
-  "ratingScenery": null,
-  "highlights": "Porteos: un par.",
-  "description": "Temporada: de junio a febrero. Pendiente media: 6 m/km.",
-  "year": null,
-  "date": null,
-  "wikilocId": null,
-  "gpxId": null,
-  "flatwater": false,
-  "verified": true,
-  "done": false,
-  "blogState": null,
-  "source": {
-    "sheet": "Rutas",
-    "row": 1157
-  },
-  "flow": null,
-  "profileRef": null,
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
-  "imageCaption": null,
-  "imageAlt": null,
-  "videos": null,
-  "links": {
-    "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/almandro-lower.html"
-  },
-  "zones": [
-    "Chiapas",
-    "Tabasco"
-  ],
-  "countries": null,
-  "track": {
-    "km": 28.74,
-    "matched": false
-  },
-  "page": "/rios/almandro/canon-de-itzantun-santa-catarina-oxolotan/",
-  "engagement": null,
-  "split": null,
-  "profile": null,
-  "durationEst": {
-    "min": 9,
-    "max": 13,
-    "text": "9–13 h (varias jornadas)",
-    "basis": "distancia y dificultad"
+ "id": "almandro-canon-de-itzantun-santa-catarina-oxolotan",
+ "river": "Almandro",
+ "section": "Cañón de Itzantún: Santa Catarina – Oxolotán",
+ "country": "México",
+ "region": "Chiapas",
+ "area": null,
+ "basin": "Grijalva-Usumacinta",
+ "basinChain": null,
+ "putIn": "Puente Santa Catarina (Huitiupán)",
+ "takeOut": "Oxolotán",
+ "start": [
+  17.185025,
+  -92.672252
+ ],
+ "end": [
+  17.37635,
+  -92.7475
+ ],
+ "km": 29,
+ "duration": null,
+ "transport": null,
+ "extra": null,
+ "grade": "IV-V",
+ "gmin": 4,
+ "gmax": 5,
+ "category": null,
+ "dataSource": "mayan-whitewater",
+ "kind": "river",
+ "craft": "packraft",
+ "rating": null,
+ "ratingWW": null,
+ "ratingScenery": null,
+ "highlights": "Porteos: un par.",
+ "description": "Temporada: de junio a febrero. Pendiente media: 6 m/km.",
+ "year": null,
+ "date": null,
+ "wikilocId": null,
+ "gpxId": null,
+ "flatwater": false,
+ "verified": true,
+ "done": false,
+ "blogState": null,
+ "source": {
+  "sheet": "Rutas",
+  "row": 1157
+ },
+ "flow": null,
+ "profileRef": null,
+ "image": null,
+ "imageFull": null,
+ "gallery": null,
+ "albums": null,
+ "imageCaption": null,
+ "imageAlt": null,
+ "videos": null,
+ "links": {
+  "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/almandro-lower.html"
+ },
+ "zones": [
+  "Chiapas",
+  "Tabasco"
+ ],
+ "countries": null,
+ "track": {
+  "km": 28.74,
+  "matched": false
+ },
+ "page": "/rios/almandro/canon-de-itzantun-santa-catarina-oxolotan/",
+ "engagement": null,
+ "split": null,
+ "profile": null,
+ "durationEst": {
+  "min": 9,
+  "max": 13,
+  "text": "9–13 h (varias jornadas)",
+  "basis": "distancia y dificultad"
+ },
+ "shuttle": {
+  "car": {
+   "km": 59.6,
+   "min": 87
   }
+ }
 }

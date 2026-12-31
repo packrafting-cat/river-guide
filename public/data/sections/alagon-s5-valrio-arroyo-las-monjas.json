@@ -1,108 +1,114 @@
 {
-  "id": "alagon-s5-valrio-arroyo-las-monjas",
-  "river": "Alagón",
-  "section": "S5 · Valrío – arroyo Las Monjas",
-  "country": "España",
-  "region": "Extremadura",
-  "area": null,
-  "basin": "Tajo",
-  "basinChain": "Tajo › Alagón",
-  "putIn": "Valrío",
-  "takeOut": "Arroyo Las Monjas",
-  "start": [
-    40.007749,
-    -6.327441
-  ],
-  "end": [
-    39.961311,
-    -6.286672
-  ],
-  "km": 9.4,
-  "duration": "3 h",
-  "transport": null,
-  "extra": null,
-  "books": [
-    {
-      "id": "sup-embalses-rios",
-      "title": "Rutas SUP en embalses y ríos",
-      "note": "sector 5, p. 322",
-      "publisher": "Autoedición",
-      "year": "2015",
-      "lang": "Castellano",
-      "isbn": "9788460669968",
-      "cover": "/img/libros/sup-embalses-rios.jpg",
-      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
-      "ours": true
-    }
-  ],
-  "grade": "I-II",
-  "gmin": 1,
-  "gmax": 2,
-  "category": null,
-  "dataSource": "sup-embalses-rios",
-  "kind": "river",
-  "craft": "packraft",
-  "rating": null,
-  "ratingWW": null,
-  "ratingScenery": null,
-  "highlights": "Azud con porteo de unos 700 m por la orilla derecha. Posible tronco que corta el paso. Orillas muy cerradas: cuesta salir del río.",
-  "description": "El Alagón baja de tono: 9,4 km de grado I-II para remar sin prisas. Lo que más cuesta no es el agua, sino el porteo del azud, de unos 700 m, y unas orillas tan cerradas que no es fácil salir del río. Todo el año; mejor de octubre a junio. Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
-  "year": null,
-  "date": null,
-  "wikilocId": null,
-  "gpxId": null,
-  "flatwater": false,
-  "verified": true,
-  "done": false,
-  "blogState": null,
-  "source": {
-    "sheet": "Rutas",
-    "row": 1205
+ "id": "alagon-s5-valrio-arroyo-las-monjas",
+ "river": "Alagón",
+ "section": "S5 · Valrío – arroyo Las Monjas",
+ "country": "España",
+ "region": "Extremadura",
+ "area": null,
+ "basin": "Tajo",
+ "basinChain": "Tajo › Alagón",
+ "putIn": "Valrío",
+ "takeOut": "Arroyo Las Monjas",
+ "start": [
+  40.007749,
+  -6.327441
+ ],
+ "end": [
+  39.961311,
+  -6.286672
+ ],
+ "km": 9.4,
+ "duration": "3 h",
+ "transport": null,
+ "extra": null,
+ "books": [
+  {
+   "id": "sup-embalses-rios",
+   "title": "Rutas SUP en embalses y ríos",
+   "note": "sector 5, p. 322",
+   "publisher": "Autoedición",
+   "year": "2015",
+   "lang": "Castellano",
+   "isbn": "9788460669968",
+   "cover": "/img/libros/sup-embalses-rios.jpg",
+   "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
+   "ours": true
+  }
+ ],
+ "grade": "I-II",
+ "gmin": 1,
+ "gmax": 2,
+ "category": null,
+ "dataSource": "sup-embalses-rios",
+ "kind": "river",
+ "craft": "packraft",
+ "rating": null,
+ "ratingWW": null,
+ "ratingScenery": null,
+ "highlights": "Azud con porteo de unos 700 m por la orilla derecha. Posible tronco que corta el paso. Orillas muy cerradas: cuesta salir del río.",
+ "description": "El Alagón baja de tono: 9,4 km de grado I-II para remar sin prisas. Lo que más cuesta no es el agua, sino el porteo del azud, de unos 700 m, y unas orillas tan cerradas que no es fácil salir del río. Todo el año; mejor de octubre a junio. Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+ "year": null,
+ "date": null,
+ "wikilocId": null,
+ "gpxId": null,
+ "flatwater": false,
+ "verified": true,
+ "done": false,
+ "blogState": null,
+ "source": {
+  "sheet": "Rutas",
+  "row": 1205
+ },
+ "flow": {
+  "gauge": "AR-47 (solo nivel, no caudal)",
+  "gaugeUrl": "https://saihtajo.chtajo.es/#estacion=29461",
+  "min": null,
+  "good": null,
+  "max": null,
+  "units": null,
+  "station": {
+   "src": "saih-tajo",
+   "id": "29461",
+   "api": true
   },
-  "flow": {
-    "gauge": "AR-47 (solo nivel, no caudal)",
-    "gaugeUrl": "https://saihtajo.chtajo.es/#estacion=29461",
-    "min": null,
-    "good": null,
-    "max": null,
-    "units": null,
-    "station": {
-      "src": "saih-tajo",
-      "id": "29461",
-      "api": true
-    },
-    "stations": [
-      {
-        "src": "saih-tajo",
-        "id": "29461",
-        "api": true,
-        "name": "SAIH Tajo",
-        "url": "https://saihtajo.chtajo.es/#estacion=29461",
-        "label": "Galisteo"
-      }
-    ]
-  },
-  "profileRef": null,
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
-  "imageCaption": null,
-  "imageAlt": null,
-  "videos": null,
-  "links": {},
-  "zones": [
-    "Extremadura",
-    "Cáceres"
-  ],
-  "countries": null,
-  "track": {
-    "km": 9.11,
-    "matched": true
-  },
-  "page": "/rios/alagon/s5-valrio-arroyo-las-monjas/",
-  "engagement": null,
-  "split": null,
-  "profile": null,
-  "durationEst": null
+  "stations": [
+   {
+    "src": "saih-tajo",
+    "id": "29461",
+    "api": true,
+    "name": "SAIH Tajo",
+    "url": "https://saihtajo.chtajo.es/#estacion=29461",
+    "label": "Galisteo"
+   }
+  ]
+ },
+ "profileRef": null,
+ "image": null,
+ "imageFull": null,
+ "gallery": null,
+ "albums": null,
+ "imageCaption": null,
+ "imageAlt": null,
+ "videos": null,
+ "links": {},
+ "zones": [
+  "Extremadura",
+  "Cáceres"
+ ],
+ "countries": null,
+ "track": {
+  "km": 9.11,
+  "matched": true
+ },
+ "page": "/rios/alagon/s5-valrio-arroyo-las-monjas/",
+ "engagement": null,
+ "split": null,
+ "profile": null,
+ "durationEst": null,
+ "shuttle": {
+  "car": {
+   "km": 13.5,
+   "min": 24
+  }
+ }
 }

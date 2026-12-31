@@ -1,179 +1,185 @@
 {
-  "id": "allier-p7-prades-langeac",
-  "river": "Allier",
-  "section": "P7 – Prades – Langeac",
-  "country": "Francia",
-  "region": "Auvernia-Ródano-Alpes",
-  "area": "Haute-Loire",
-  "basin": "Loira",
-  "basinChain": "Loira › Allier",
-  "putIn": "Prades – playa izquierda antes puente D48 (guía)",
-  "takeOut": "Langeac",
-  "start": [
-    45.029086,
-    3.595445
-  ],
-  "end": [
-    45.100222,
-    3.499417
-  ],
-  "km": 13.5,
-  "duration": "1 h 30–2 h (EVO)",
-  "transport": "Dos coches",
-  "extra": {
-    "stay": "Camping des Gorges de l’Allier (Langeac) — guía, comprobar apertura"
+ "id": "allier-p7-prades-langeac",
+ "river": "Allier",
+ "section": "P7 – Prades – Langeac",
+ "country": "Francia",
+ "region": "Auvernia-Ródano-Alpes",
+ "area": "Haute-Loire",
+ "basin": "Loira",
+ "basinChain": "Loira › Allier",
+ "putIn": "Prades – playa izquierda antes puente D48 (guía)",
+ "takeOut": "Langeac",
+ "start": [
+  45.029086,
+  3.595445
+ ],
+ "end": [
+  45.100222,
+  3.499417
+ ],
+ "km": 13.5,
+ "duration": "1 h 30–2 h (EVO)",
+ "transport": "Dos coches",
+ "extra": {
+  "stay": "Camping des Gorges de l’Allier (Langeac) — guía, comprobar apertura"
+ },
+ "books": [
+  {
+   "id": "rivieres-nature",
+   "title": "Rivières nature en France",
+   "note": "e · Gorges de l’Allier (pp. 48–52)",
+   "author": "Laurent Nicolet",
+   "lang": "Francés",
+   "cover": "/img/libros/rivieres-nature.jpg",
+   "ours": true
+  }
+ ],
+ "author": {
+  "name": "Sergi Tur",
+  "org": "Packrafting.cat",
+  "id": "sergi-tur"
+ },
+ "topo": {
+  "name": "Allier",
+  "url": null
+ },
+ "grade": "I-II",
+ "gmin": 1,
+ "gmax": 2,
+ "grades": [
+  {
+   "src": "Packrafting.cat",
+   "g": "I-II",
+   "max": 2
   },
-  "books": [
-    {
-      "id": "rivieres-nature",
-      "title": "Rivières nature en France",
-      "note": "e · Gorges de l’Allier (pp. 48–52)",
-      "author": "Laurent Nicolet",
-      "lang": "Francés",
-      "cover": "/img/libros/rivieres-nature.jpg",
-      "ours": true
-    }
-  ],
-  "author": {
-    "name": "Sergi Tur",
-    "org": "Packrafting.cat",
-    "id": "sergi-tur"
+  {
+   "src": "Eaux-Vives",
+   "g": "I-II (III)",
+   "max": 2
   },
-  "topo": {
-    "name": "Allier",
-    "url": null
+  {
+   "src": "whitewater.guide",
+   "g": "I-II (III)",
+   "max": 2
+  }
+ ],
+ "category": "Packraft WW I-II",
+ "kind": "river",
+ "craft": "packraft",
+ "rating": 0,
+ "ratingWW": 0,
+ "ratingScenery": 0,
+ "highlights": "Iglesia Saint-Julien-des-Chazes; azud Île d’Amour si se alcanza: dispositivo derecho exclusivamente. P11/P12 subdivisiones.",
+ "description": "Iglesia Saint-Julien-des-Chazes; azud Île d’Amour si se alcanza: dispositivo derecho exclusivamente. P11/P12 subdivisiones.",
+ "year": null,
+ "date": null,
+ "wikilocId": "299648449",
+ "gpxId": null,
+ "flatwater": false,
+ "verified": true,
+ "done": false,
+ "blogState": null,
+ "source": {
+  "sheet": "Rutas",
+  "row": 793
+ },
+ "flow": {
+  "gauge": "Langeac",
+  "gaugeUrl": "https://www.riverapp.net/en/station/52a0ca00e4b03f58295e734a",
+  "min": null,
+  "good": null,
+  "max": null,
+  "units": null,
+  "station": {
+   "src": "riverapp",
+   "id": "52a0ca00e4b03f58295e734a",
+   "api": false
   },
-  "grade": "I-II",
-  "gmin": 1,
-  "gmax": 2,
-  "grades": [
-    {
-      "src": "Packrafting.cat",
-      "g": "I-II",
-      "max": 2
-    },
-    {
-      "src": "Eaux-Vives",
-      "g": "I-II (III)",
-      "max": 2
-    },
-    {
-      "src": "whitewater.guide",
-      "g": "I-II (III)",
-      "max": 2
-    }
-  ],
-  "category": "Packraft WW I-II",
-  "kind": "river",
-  "craft": "packraft",
-  "rating": 0,
-  "ratingWW": 0,
-  "ratingScenery": 0,
-  "highlights": "Iglesia Saint-Julien-des-Chazes; azud Île d’Amour si se alcanza: dispositivo derecho exclusivamente. P11/P12 subdivisiones.",
-  "description": "Iglesia Saint-Julien-des-Chazes; azud Île d’Amour si se alcanza: dispositivo derecho exclusivamente. P11/P12 subdivisiones.",
-  "year": null,
-  "date": null,
-  "wikilocId": "299648449",
-  "gpxId": null,
-  "flatwater": false,
-  "verified": true,
-  "done": false,
-  "blogState": null,
-  "source": {
-    "sheet": "Rutas",
-    "row": 793
+  "stations": [
+   {
+    "src": "riverapp",
+    "id": "52a0ca00e4b03f58295e734a",
+    "api": false,
+    "name": "RiverApp",
+    "url": "https://www.riverapp.net/en/station/52a0ca00e4b03f58295e734a",
+    "label": "Langeac"
+   },
+   {
+    "src": "hubeau",
+    "id": "K224082001",
+    "api": true,
+    "name": "Hub'Eau / Vigicrues (Francia)",
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/K224082001/fiche",
+    "label": null
+   }
+  ]
+ },
+ "profileRef": null,
+ "image": null,
+ "imageFull": null,
+ "gallery": null,
+ "albums": null,
+ "imageCaption": null,
+ "imageAlt": "Logo Packrafting.cat — imagen provisional",
+ "videos": null,
+ "links": {
+  "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p7-prades-langeac-mapa-de-referencia-299648449",
+  "myMaps": "https://www.google.com/maps/d/viewer?mid=1u0LwsC2Vgd9462IsLB5DN5l9PGncV-0",
+  "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier",
+  "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/allier/parcours:2169",
+  "riverApp": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324",
+  "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648449.gpx",
+  "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648449.kml",
+  "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/2c15cb5c-8db5-11ed-8c5c-e39a2dd51e1c",
+  "trailCode": "https://thetrailcode.com/rios/allier/prades-a-langeac"
+ },
+ "points": [
+  {
+   "type": "info",
+   "name": "ALL-WP-052 Chapelle Sainte-Marie-des-Chazes",
+   "grade": null,
+   "lat": 45.04595,
+   "lon": 3.59162,
+   "pk": 2.54,
+   "desc": null,
+   "src": "gpx"
   },
-  "flow": {
-    "gauge": "Langeac",
-    "gaugeUrl": "https://www.riverapp.net/en/station/52a0ca00e4b03f58295e734a",
-    "min": null,
-    "good": null,
-    "max": null,
-    "units": null,
-    "station": {
-      "src": "riverapp",
-      "id": "52a0ca00e4b03f58295e734a",
-      "api": false
-    },
-    "stations": [
-      {
-        "src": "riverapp",
-        "id": "52a0ca00e4b03f58295e734a",
-        "api": false,
-        "name": "RiverApp",
-        "url": "https://www.riverapp.net/en/station/52a0ca00e4b03f58295e734a",
-        "label": "Langeac"
-      },
-      {
-        "src": "hubeau",
-        "id": "K224082001",
-        "api": true,
-        "name": "Hub'Eau / Vigicrues (Francia)",
-        "url": "https://www.hydro.eaufrance.fr/stationhydro/K224082001/fiche",
-        "label": null
-      }
-    ]
-  },
-  "profileRef": null,
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
-  "imageCaption": null,
-  "imageAlt": "Logo Packrafting.cat — imagen provisional",
-  "videos": null,
-  "links": {
-    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p7-prades-langeac-mapa-de-referencia-299648449",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1u0LwsC2Vgd9462IsLB5DN5l9PGncV-0",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier",
-    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/allier/parcours:2169",
-    "riverApp": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648449.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648449.kml",
-    "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/2c15cb5c-8db5-11ed-8c5c-e39a2dd51e1c",
-    "trailCode": "https://thetrailcode.com/rios/allier/prades-a-langeac"
-  },
-  "points": [
-    {
-      "type": "info",
-      "name": "ALL-WP-052 Chapelle Sainte-Marie-des-Chazes",
-      "grade": null,
-      "lat": 45.04595,
-      "lon": 3.59162,
-      "pk": 2.54,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "ALL-WP-037 Île d’Amour – ROE9949",
-      "grade": null,
-      "lat": 45.09381,
-      "lon": 3.5045,
-      "pk": 12.88,
-      "desc": null,
-      "src": "gpx"
-    }
-  ],
-  "zones": [
-    "Auvernia-Ródano-Alpes",
-    "Haute-Loire"
-  ],
-  "countries": null,
-  "track": {
-    "km": 13.91,
-    "matched": true,
-    "source": "gpx"
-  },
-  "page": "/rios/allier/p7-prades-langeac/",
-  "engagement": null,
-  "split": null,
-  "profile": {
-    "km": 13.9,
-    "drop": 50,
-    "grad": 3.6,
-    "top": 7.6,
-    "src": "gpx"
-  },
-  "durationEst": null
+  {
+   "type": "info",
+   "name": "ALL-WP-037 Île d’Amour – ROE9949",
+   "grade": null,
+   "lat": 45.09381,
+   "lon": 3.5045,
+   "pk": 12.88,
+   "desc": null,
+   "src": "gpx"
+  }
+ ],
+ "zones": [
+  "Auvernia-Ródano-Alpes",
+  "Haute-Loire"
+ ],
+ "countries": null,
+ "track": {
+  "km": 13.91,
+  "matched": true,
+  "source": "gpx"
+ },
+ "page": "/rios/allier/p7-prades-langeac/",
+ "engagement": null,
+ "split": null,
+ "profile": {
+  "km": 13.9,
+  "drop": 50,
+  "grad": 3.6,
+  "top": 7.6,
+  "src": "gpx"
+ },
+ "durationEst": null,
+ "shuttle": {
+  "car": {
+   "km": 14.5,
+   "min": 18
+  }
+ }
 }

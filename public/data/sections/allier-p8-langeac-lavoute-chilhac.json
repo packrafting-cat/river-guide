@@ -1,190 +1,196 @@
 {
-  "id": "allier-p8-langeac-lavoute-chilhac",
-  "river": "Allier",
-  "section": "P8 – Langeac – Lavoûte-Chilhac",
-  "country": "Francia",
-  "region": "Auvernia-Ródano-Alpes",
-  "area": "Haute-Loire",
-  "basin": "Loira",
-  "basinChain": "Loira › Allier",
-  "putIn": "Langeac – base de canoa (RES; comprobar acceso)",
-  "takeOut": "Lavoûte-Chilhac – base de canoa (RES)",
-  "start": [
-    45.09305,
-    3.50387
-  ],
-  "end": [
-    45.14977,
-    3.40482
-  ],
-  "km": 15.5,
-  "duration": "2 h (EVO)",
-  "transport": "Dos coches",
-  "extra": {
-    "contact": {
-      "name": "Canoë Kayak Val d’Allier"
-    },
-    "stay": "Camping Au Fil de l’Eau (Chilhac); municipal Lavoûte-Chilhac — guía, comprobar apertura"
+ "id": "allier-p8-langeac-lavoute-chilhac",
+ "river": "Allier",
+ "section": "P8 – Langeac – Lavoûte-Chilhac",
+ "country": "Francia",
+ "region": "Auvernia-Ródano-Alpes",
+ "area": "Haute-Loire",
+ "basin": "Loira",
+ "basinChain": "Loira › Allier",
+ "putIn": "Langeac – base de canoa (RES; comprobar acceso)",
+ "takeOut": "Lavoûte-Chilhac – base de canoa (RES)",
+ "start": [
+  45.09305,
+  3.50387
+ ],
+ "end": [
+  45.14977,
+  3.40482
+ ],
+ "km": 15.5,
+ "duration": "2 h (EVO)",
+ "transport": "Dos coches",
+ "extra": {
+  "contact": {
+   "name": "Canoë Kayak Val d’Allier"
   },
-  "books": [
-    {
-      "id": "rivieres-nature",
-      "title": "Rivières nature en France",
-      "note": "e · Gorges de l’Allier (pp. 48–52)",
-      "author": "Laurent Nicolet",
-      "lang": "Francés",
-      "cover": "/img/libros/rivieres-nature.jpg",
-      "ours": true
-    }
-  ],
-  "author": {
-    "name": "Sergi Tur",
-    "org": "Packrafting.cat",
-    "id": "sergi-tur"
+  "stay": "Camping Au Fil de l’Eau (Chilhac); municipal Lavoûte-Chilhac — guía, comprobar apertura"
+ },
+ "books": [
+  {
+   "id": "rivieres-nature",
+   "title": "Rivières nature en France",
+   "note": "e · Gorges de l’Allier (pp. 48–52)",
+   "author": "Laurent Nicolet",
+   "lang": "Francés",
+   "cover": "/img/libros/rivieres-nature.jpg",
+   "ours": true
+  }
+ ],
+ "author": {
+  "name": "Sergi Tur",
+  "org": "Packrafting.cat",
+  "id": "sergi-tur"
+ },
+ "topo": {
+  "name": "Allier",
+  "url": null
+ },
+ "grade": "I-II",
+ "gmin": 1,
+ "gmax": 2,
+ "grades": [
+  {
+   "src": "Packrafting.cat",
+   "g": "I-II",
+   "max": 2
   },
-  "topo": {
-    "name": "Allier",
-    "url": null
+  {
+   "src": "Eaux-Vives",
+   "g": "I-II",
+   "max": 2
   },
-  "grade": "I-II",
-  "gmin": 1,
-  "gmax": 2,
-  "grades": [
-    {
-      "src": "Packrafting.cat",
-      "g": "I-II",
-      "max": 2
-    },
-    {
-      "src": "Eaux-Vives",
-      "g": "I-II",
-      "max": 2
-    },
-    {
-      "src": "whitewater.guide",
-      "g": "I-II",
-      "max": 2
-    }
-  ],
-  "category": "Packraft WW I-II",
-  "kind": "river",
-  "craft": "packraft",
-  "rating": 0,
-  "ratingWW": 0,
-  "ratingScenery": 0,
-  "highlights": "Île d’Amour: paso acondicionado derecho; Chambon de Cerzat: paso acondicionado izquierdo según orden 2024-409, peligroso en crecida; azud Chilhac a reconocer.",
-  "description": "Île d’Amour: paso acondicionado derecho; Chambon de Cerzat: paso acondicionado izquierdo según orden 2024-409, peligroso en crecida; azud Chilhac a reconocer.",
-  "year": null,
-  "date": null,
-  "wikilocId": "299648459",
-  "gpxId": null,
-  "flatwater": false,
-  "verified": true,
-  "done": false,
-  "blogState": null,
-  "source": {
-    "sheet": "Rutas",
-    "row": 794
+  {
+   "src": "whitewater.guide",
+   "g": "I-II",
+   "max": 2
+  }
+ ],
+ "category": "Packraft WW I-II",
+ "kind": "river",
+ "craft": "packraft",
+ "rating": 0,
+ "ratingWW": 0,
+ "ratingScenery": 0,
+ "highlights": "Île d’Amour: paso acondicionado derecho; Chambon de Cerzat: paso acondicionado izquierdo según orden 2024-409, peligroso en crecida; azud Chilhac a reconocer.",
+ "description": "Île d’Amour: paso acondicionado derecho; Chambon de Cerzat: paso acondicionado izquierdo según orden 2024-409, peligroso en crecida; azud Chilhac a reconocer.",
+ "year": null,
+ "date": null,
+ "wikilocId": "299648459",
+ "gpxId": null,
+ "flatwater": false,
+ "verified": true,
+ "done": false,
+ "blogState": null,
+ "source": {
+  "sheet": "Rutas",
+  "row": 794
+ },
+ "flow": {
+  "gauge": "Langeac",
+  "gaugeUrl": "https://www.riverapp.net/en/station/52a0ca00e4b03f58295e734a",
+  "min": null,
+  "good": null,
+  "max": null,
+  "units": null,
+  "station": {
+   "src": "riverapp",
+   "id": "52a0ca00e4b03f58295e734a",
+   "api": false
   },
-  "flow": {
-    "gauge": "Langeac",
-    "gaugeUrl": "https://www.riverapp.net/en/station/52a0ca00e4b03f58295e734a",
-    "min": null,
-    "good": null,
-    "max": null,
-    "units": null,
-    "station": {
-      "src": "riverapp",
-      "id": "52a0ca00e4b03f58295e734a",
-      "api": false
-    },
-    "stations": [
-      {
-        "src": "riverapp",
-        "id": "52a0ca00e4b03f58295e734a",
-        "api": false,
-        "name": "RiverApp",
-        "url": "https://www.riverapp.net/en/station/52a0ca00e4b03f58295e734a",
-        "label": "Langeac"
-      },
-      {
-        "src": "hubeau",
-        "id": "K230081001",
-        "api": true,
-        "name": "Hub'Eau / Vigicrues (Francia)",
-        "url": "https://www.hydro.eaufrance.fr/stationhydro/K230081001/fiche",
-        "label": null
-      }
-    ]
+  "stations": [
+   {
+    "src": "riverapp",
+    "id": "52a0ca00e4b03f58295e734a",
+    "api": false,
+    "name": "RiverApp",
+    "url": "https://www.riverapp.net/en/station/52a0ca00e4b03f58295e734a",
+    "label": "Langeac"
+   },
+   {
+    "src": "hubeau",
+    "id": "K230081001",
+    "api": true,
+    "name": "Hub'Eau / Vigicrues (Francia)",
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/K230081001/fiche",
+    "label": null
+   }
+  ]
+ },
+ "profileRef": {
+  "drop": 20,
+  "grad": 1.29,
+  "top": null,
+  "src": "RiverApp"
+ },
+ "image": null,
+ "imageFull": null,
+ "gallery": null,
+ "albums": null,
+ "imageCaption": null,
+ "imageAlt": "Logo Packrafting.cat — imagen provisional",
+ "videos": null,
+ "links": {
+  "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p8-langeac-lavoute-chilhac-mapa-de-referencia-299648459",
+  "myMaps": "https://www.google.com/maps/d/viewer?mid=1u0LwsC2Vgd9462IsLB5DN5l9PGncV-0",
+  "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier",
+  "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/allier/parcours:2170",
+  "riverApp": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324",
+  "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648459.gpx",
+  "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648459.kml",
+  "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/9d47dc52-8db5-11ed-814b-6768c22bddb4",
+  "trailCode": "https://thetrailcode.com/rios/allier/langeac-a-lavoute-chilhac"
+ },
+ "points": [
+  {
+   "type": "info",
+   "name": "ALL-WP-038 Chambon de Cerzat – ROE9934",
+   "grade": null,
+   "lat": 45.14125,
+   "lon": 3.47293,
+   "pk": 7.24,
+   "desc": null,
+   "src": "gpx"
   },
-  "profileRef": {
-    "drop": 20,
-    "grad": 1.29,
-    "top": null,
-    "src": "RiverApp"
-  },
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
-  "imageCaption": null,
-  "imageAlt": "Logo Packrafting.cat — imagen provisional",
-  "videos": null,
-  "links": {
-    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p8-langeac-lavoute-chilhac-mapa-de-referencia-299648459",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1u0LwsC2Vgd9462IsLB5DN5l9PGncV-0",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier",
-    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/allier/parcours:2170",
-    "riverApp": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648459.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648459.kml",
-    "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/9d47dc52-8db5-11ed-814b-6768c22bddb4",
-    "trailCode": "https://thetrailcode.com/rios/allier/langeac-a-lavoute-chilhac"
-  },
-  "points": [
-    {
-      "type": "info",
-      "name": "ALL-WP-038 Chambon de Cerzat – ROE9934",
-      "grade": null,
-      "lat": 45.14125,
-      "lon": 3.47293,
-      "pk": 7.24,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "ALL-WP-039 Moulin de Chilhac – ROE35892",
-      "grade": null,
-      "lat": 45.15526,
-      "lon": 3.42901,
-      "pk": 13.36,
-      "desc": null,
-      "src": "gpx"
-    }
-  ],
-  "zones": [
-    "Auvernia-Ródano-Alpes",
-    "Haute-Loire"
-  ],
-  "countries": null,
-  "track": {
-    "km": 17.51,
-    "matched": true,
-    "source": "gpx"
-  },
-  "page": "/rios/allier/p8-langeac-lavoute-chilhac/",
-  "engagement": {
-    "v": "E1",
-    "src": "Eaux-Vives"
-  },
-  "split": null,
-  "profile": {
-    "km": 17.5,
-    "drop": 37,
-    "grad": 2.1,
-    "top": 5.8,
-    "src": "gpx"
-  },
-  "durationEst": null
+  {
+   "type": "info",
+   "name": "ALL-WP-039 Moulin de Chilhac – ROE35892",
+   "grade": null,
+   "lat": 45.15526,
+   "lon": 3.42901,
+   "pk": 13.36,
+   "desc": null,
+   "src": "gpx"
+  }
+ ],
+ "zones": [
+  "Auvernia-Ródano-Alpes",
+  "Haute-Loire"
+ ],
+ "countries": null,
+ "track": {
+  "km": 17.51,
+  "matched": true,
+  "source": "gpx"
+ },
+ "page": "/rios/allier/p8-langeac-lavoute-chilhac/",
+ "engagement": {
+  "v": "E1",
+  "src": "Eaux-Vives"
+ },
+ "split": null,
+ "profile": {
+  "km": 17.5,
+  "drop": 37,
+  "grad": 2.1,
+  "top": 5.8,
+  "src": "gpx"
+ },
+ "durationEst": null,
+ "shuttle": {
+  "car": {
+   "km": 14.5,
+   "min": 16
+  }
+ }
 }

@@ -1,272 +1,278 @@
 {
-  "id": "allier-p6-monistrol-prades",
-  "river": "Allier",
-  "section": "P6 – Monistrol – Prades",
-  "country": "Francia",
-  "region": "Auvernia-Ródano-Alpes",
-  "area": "Haute-Loire",
-  "basin": "Loira",
-  "basinChain": "Loira › Allier",
-  "putIn": "Monistrol-d’Allier",
-  "takeOut": "Prades – playa izquierda antes puente D48 (guía)",
-  "start": [
-    44.9691,
-    3.6441
+ "id": "allier-p6-monistrol-prades",
+ "river": "Allier",
+ "section": "P6 – Monistrol – Prades",
+ "country": "Francia",
+ "region": "Auvernia-Ródano-Alpes",
+ "area": "Haute-Loire",
+ "basin": "Loira",
+ "basinChain": "Loira › Allier",
+ "putIn": "Monistrol-d’Allier",
+ "takeOut": "Prades – playa izquierda antes puente D48 (guía)",
+ "start": [
+  44.9691,
+  3.6441
+ ],
+ "end": [
+  45.029086,
+  3.595445
+ ],
+ "km": 12,
+ "duration": "3 h (EVO)",
+ "transport": "Dos coches",
+ "extra": {
+  "stay": "Camping Les Escargots Bleus (Prades) — guía, comprobar apertura"
+ },
+ "books": [
+  {
+   "id": "rivieres-nature",
+   "title": "Rivières nature en France",
+   "note": "e · Haut Allier (pp. 41–46)",
+   "author": "Laurent Nicolet",
+   "lang": "Francés",
+   "cover": "/img/libros/rivieres-nature.jpg",
+   "ours": true
+  }
+ ],
+ "author": {
+  "name": "Sergi Tur",
+  "org": "Packrafting.cat",
+  "id": "sergi-tur"
+ },
+ "topo": {
+  "name": "Allier",
+  "url": null
+ },
+ "grade": "III-IV",
+ "gmin": 3,
+ "gmax": 4,
+ "grades": [
+  {
+   "src": "Packrafting.cat",
+   "g": "III-IV",
+   "max": 4
+  },
+  {
+   "src": "Eaux-Vives",
+   "g": "III-IV",
+   "max": 4
+  },
+  {
+   "src": "RiverMap",
+   "g": "III (III+)",
+   "max": 3
+  },
+  {
+   "src": "whitewater.guide",
+   "g": "III (IV)",
+   "max": 3
+  }
+ ],
+ "category": "Packraft WW III-IV",
+ "kind": "river",
+ "craft": "packraft",
+ "rating": 0,
+ "ratingWW": 0,
+ "ratingScenery": 0,
+ "highlights": "Km 2,5 Roche qui pleure (IV); km 3,5 Baraque à Ponnet (IV); km 7,5 Grille de Chardassac (III), según EVO. La Benne: cambios y riesgo de atrapamiento tras crecidas.",
+ "description": "Km 2,5 Roche qui pleure (IV); km 3,5 Baraque à Ponnet (IV); km 7,5 Grille de Chardassac (III), según EVO. La Benne: cambios y riesgo de atrapamiento tras crecidas.",
+ "year": null,
+ "date": null,
+ "wikilocId": "299648384",
+ "gpxId": null,
+ "flatwater": false,
+ "verified": true,
+ "done": false,
+ "blogState": null,
+ "source": {
+  "sheet": "Rutas",
+  "row": 792
+ },
+ "flow": {
+  "gauge": "Prades [Pont amont Seuges]",
+  "gaugeUrl": "https://www.riverapp.net/en/station/52a0c9ffe4b03f58295e7342",
+  "min": "6",
+  "good": "10–30",
+  "max": "100",
+  "units": "m³/s",
+  "ranges": [
+   {
+    "src": "Rivermap",
+    "on": "q",
+    "min": 6,
+    "gmin": 10,
+    "gmax": 30,
+    "max": null
+   },
+   {
+    "src": "whitewater.guide",
+    "on": "q",
+    "min": 6,
+    "max": 40,
+    "gmin": 10.5,
+    "gmax": 27.5
+   },
+   {
+    "src": "Packrafting.cat",
+    "on": "q",
+    "min": 7,
+    "gmin": null,
+    "gmax": null,
+    "max": 100
+   }
   ],
-  "end": [
-    45.029086,
-    3.595445
-  ],
-  "km": 12,
-  "duration": "3 h (EVO)",
-  "transport": "Dos coches",
-  "extra": {
-    "stay": "Camping Les Escargots Bleus (Prades) — guía, comprobar apertura"
+  "station": {
+   "src": "riverapp",
+   "id": "52a0c9ffe4b03f58295e7342",
+   "api": false
   },
-  "books": [
-    {
-      "id": "rivieres-nature",
-      "title": "Rivières nature en France",
-      "note": "e · Haut Allier (pp. 41–46)",
-      "author": "Laurent Nicolet",
-      "lang": "Francés",
-      "cover": "/img/libros/rivieres-nature.jpg",
-      "ours": true
-    }
-  ],
-  "author": {
-    "name": "Sergi Tur",
-    "org": "Packrafting.cat",
-    "id": "sergi-tur"
+  "stations": [
+   {
+    "src": "riverapp",
+    "id": "52a0c9ffe4b03f58295e7342",
+    "api": false,
+    "name": "RiverApp",
+    "url": "https://www.riverapp.net/en/station/52a0c9ffe4b03f58295e7342",
+    "label": "Prades [Pont amont Seuges]"
+   },
+   {
+    "src": "hubeau",
+    "id": "K224082001",
+    "api": true,
+    "name": "Hub'Eau / Vigicrues (Francia)",
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/K224082001/fiche",
+    "label": null
+   },
+   {
+    "src": "rivermap",
+    "id": "8adcb954-9ac5-415f-bb6d-275462c735bc",
+    "api": true,
+    "name": "Medidor de RiverMap",
+    "label": null,
+    "url": "https://graph.rivermap.org/calibration/8adcb954-9ac5-415f-bb6d-275462c735bc"
+   }
+  ]
+ },
+ "profileRef": null,
+ "image": null,
+ "imageFull": null,
+ "gallery": null,
+ "albums": null,
+ "imageCaption": null,
+ "imageAlt": "Logo Packrafting.cat — imagen provisional",
+ "videos": null,
+ "links": {
+  "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p6-monistrol-prades-mapa-de-referencia-299648384",
+  "myMaps": "https://www.google.com/maps/d/viewer?mid=1u0LwsC2Vgd9462IsLB5DN5l9PGncV-0",
+  "rivermap": "https://rivermap.org/hinweise.php?id=706",
+  "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier",
+  "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/allier/parcours:1285",
+  "riverApp": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324",
+  "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648384.gpx",
+  "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648384.kml",
+  "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d58d21d8-2925-11e9-b3c9-e30731673b47",
+  "trailCode": "https://thetrailcode.com/rios/allier/monistrol-a-prades"
+ },
+ "points": [
+  {
+   "type": "info",
+   "name": "ALL-WP-034 Trou du Curé",
+   "grade": null,
+   "lat": 44.97333,
+   "lon": 3.64431,
+   "pk": 0.69,
+   "desc": null,
+   "src": "gpx"
   },
-  "topo": {
-    "name": "Allier",
-    "url": null
+  {
+   "type": "info",
+   "name": "ALL-WP-033 La Benne",
+   "grade": null,
+   "lat": 44.98025,
+   "lon": 3.63962,
+   "pk": 1.72,
+   "desc": null,
+   "src": "gpx"
   },
-  "grade": "III-IV",
-  "gmin": 3,
-  "gmax": 4,
-  "grades": [
-    {
-      "src": "Packrafting.cat",
-      "g": "III-IV",
-      "max": 4
-    },
-    {
-      "src": "Eaux-Vives",
-      "g": "III-IV",
-      "max": 4
-    },
-    {
-      "src": "RiverMap",
-      "g": "III (III+)",
-      "max": 3
-    },
-    {
-      "src": "whitewater.guide",
-      "g": "III (IV)",
-      "max": 3
-    }
-  ],
-  "category": "Packraft WW III-IV",
-  "kind": "river",
-  "craft": "packraft",
-  "rating": 0,
-  "ratingWW": 0,
-  "ratingScenery": 0,
-  "highlights": "Km 2,5 Roche qui pleure (IV); km 3,5 Baraque à Ponnet (IV); km 7,5 Grille de Chardassac (III), según EVO. La Benne: cambios y riesgo de atrapamiento tras crecidas.",
-  "description": "Km 2,5 Roche qui pleure (IV); km 3,5 Baraque à Ponnet (IV); km 7,5 Grille de Chardassac (III), según EVO. La Benne: cambios y riesgo de atrapamiento tras crecidas.",
-  "year": null,
-  "date": null,
-  "wikilocId": "299648384",
-  "gpxId": null,
-  "flatwater": false,
-  "verified": true,
-  "done": false,
-  "blogState": null,
-  "source": {
-    "sheet": "Rutas",
-    "row": 792
+  {
+   "type": "info",
+   "name": "ALL-WP-032 La Table",
+   "grade": null,
+   "lat": 44.98104,
+   "lon": 3.63702,
+   "pk": 1.94,
+   "desc": null,
+   "src": "gpx"
   },
-  "flow": {
-    "gauge": "Prades [Pont amont Seuges]",
-    "gaugeUrl": "https://www.riverapp.net/en/station/52a0c9ffe4b03f58295e7342",
-    "min": "6",
-    "good": "10–30",
-    "max": "100",
-    "units": "m³/s",
-    "ranges": [
-      {
-        "src": "Rivermap",
-        "on": "q",
-        "min": 6,
-        "gmin": 10,
-        "gmax": 30,
-        "max": null
-      },
-      {
-        "src": "whitewater.guide",
-        "on": "q",
-        "min": 6,
-        "max": 40,
-        "gmin": 10.5,
-        "gmax": 27.5
-      },
-      {
-        "src": "Packrafting.cat",
-        "on": "q",
-        "min": 7,
-        "gmin": null,
-        "gmax": null,
-        "max": 100
-      }
-    ],
-    "station": {
-      "src": "riverapp",
-      "id": "52a0c9ffe4b03f58295e7342",
-      "api": false
-    },
-    "stations": [
-      {
-        "src": "riverapp",
-        "id": "52a0c9ffe4b03f58295e7342",
-        "api": false,
-        "name": "RiverApp",
-        "url": "https://www.riverapp.net/en/station/52a0c9ffe4b03f58295e7342",
-        "label": "Prades [Pont amont Seuges]"
-      },
-      {
-        "src": "hubeau",
-        "id": "K224082001",
-        "api": true,
-        "name": "Hub'Eau / Vigicrues (Francia)",
-        "url": "https://www.hydro.eaufrance.fr/stationhydro/K224082001/fiche",
-        "label": null
-      },
-      {
-        "src": "rivermap",
-        "id": "8adcb954-9ac5-415f-bb6d-275462c735bc",
-        "api": true,
-        "name": "Medidor de RiverMap",
-        "label": null,
-        "url": "https://graph.rivermap.org/calibration/8adcb954-9ac5-415f-bb6d-275462c735bc"
-      }
-    ]
+  {
+   "type": "info",
+   "name": "ALL-WP-028 Roche qui Pleure",
+   "grade": null,
+   "lat": 44.98289,
+   "lon": 3.63519,
+   "pk": 2.19,
+   "desc": null,
+   "src": "gpx"
   },
-  "profileRef": null,
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
-  "imageCaption": null,
-  "imageAlt": "Logo Packrafting.cat — imagen provisional",
-  "videos": null,
-  "links": {
-    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p6-monistrol-prades-mapa-de-referencia-299648384",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1u0LwsC2Vgd9462IsLB5DN5l9PGncV-0",
-    "rivermap": "https://rivermap.org/hinweise.php?id=706",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier",
-    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/allier/parcours:1285",
-    "riverApp": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648384.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648384.kml",
-    "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d58d21d8-2925-11e9-b3c9-e30731673b47",
-    "trailCode": "https://thetrailcode.com/rios/allier/monistrol-a-prades"
+  {
+   "type": "info",
+   "name": "ALL-WP-029 Baraque à Ponnet",
+   "grade": null,
+   "lat": 44.98958,
+   "lon": 3.62721,
+   "pk": 3.29,
+   "desc": null,
+   "src": "gpx"
   },
-  "points": [
-    {
-      "type": "info",
-      "name": "ALL-WP-034 Trou du Curé",
-      "grade": null,
-      "lat": 44.97333,
-      "lon": 3.64431,
-      "pk": 0.69,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "ALL-WP-033 La Benne",
-      "grade": null,
-      "lat": 44.98025,
-      "lon": 3.63962,
-      "pk": 1.72,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "ALL-WP-032 La Table",
-      "grade": null,
-      "lat": 44.98104,
-      "lon": 3.63702,
-      "pk": 1.94,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "ALL-WP-028 Roche qui Pleure",
-      "grade": null,
-      "lat": 44.98289,
-      "lon": 3.63519,
-      "pk": 2.19,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "ALL-WP-029 Baraque à Ponnet",
-      "grade": null,
-      "lat": 44.98958,
-      "lon": 3.62721,
-      "pk": 3.29,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "ALL-WP-031 Petite Grille",
-      "grade": null,
-      "lat": 45.00778,
-      "lon": 3.63089,
-      "pk": 5.64,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "info",
-      "name": "ALL-WP-030 Grande Grille",
-      "grade": null,
-      "lat": 45.017,
-      "lon": 3.62354,
-      "pk": 6.86,
-      "desc": null,
-      "src": "gpx"
-    }
-  ],
-  "zones": [
-    "Auvernia-Ródano-Alpes",
-    "Haute-Loire"
-  ],
-  "countries": null,
-  "track": {
-    "km": 9.83,
-    "matched": true,
-    "source": "gpx"
+  {
+   "type": "info",
+   "name": "ALL-WP-031 Petite Grille",
+   "grade": null,
+   "lat": 45.00778,
+   "lon": 3.63089,
+   "pk": 5.64,
+   "desc": null,
+   "src": "gpx"
   },
-  "page": "/rios/allier/p6-monistrol-prades/",
-  "engagement": {
-    "v": "E1",
-    "src": "Eaux-Vives"
-  },
-  "split": null,
-  "profile": {
-    "km": 9.8,
-    "drop": 49,
-    "grad": 5,
-    "top": 10.2,
-    "src": "gpx"
-  },
-  "durationEst": null
+  {
+   "type": "info",
+   "name": "ALL-WP-030 Grande Grille",
+   "grade": null,
+   "lat": 45.017,
+   "lon": 3.62354,
+   "pk": 6.86,
+   "desc": null,
+   "src": "gpx"
+  }
+ ],
+ "zones": [
+  "Auvernia-Ródano-Alpes",
+  "Haute-Loire"
+ ],
+ "countries": null,
+ "track": {
+  "km": 9.83,
+  "matched": true,
+  "source": "gpx"
+ },
+ "page": "/rios/allier/p6-monistrol-prades/",
+ "engagement": {
+  "v": "E1",
+  "src": "Eaux-Vives"
+ },
+ "split": null,
+ "profile": {
+  "km": 9.8,
+  "drop": 49,
+  "grad": 5,
+  "top": 10.2,
+  "src": "gpx"
+ },
+ "durationEst": null,
+ "shuttle": {
+  "car": {
+   "km": 16.2,
+   "min": 24
+  }
+ }
 }

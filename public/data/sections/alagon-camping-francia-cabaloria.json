@@ -1,131 +1,137 @@
 {
-  "id": "alagon-camping-francia-cabaloria",
-  "river": "Alagón",
-  "section": "S3 · Sotoserrano – Cabaloria",
-  "country": "España",
-  "region": "Castilla y León",
-  "area": null,
-  "basin": "Tajo",
-  "basinChain": "Tajo › Alagón",
-  "putIn": "Puentes de Sotoserrano",
-  "takeOut": "Puente de Cabaloria",
-  "start": [
-    40.431435,
-    -6.007149
-  ],
-  "end": [
-    40.403921,
-    -6.074302
-  ],
-  "km": 8.7,
-  "duration": "2 h 36 min",
-  "transport": null,
-  "extra": null,
-  "books": [
-    {
-      "id": "al-sur-del-pirineo",
-      "title": "Al sur del Pirineo",
-      "note": "recorrido 153, p. 290",
-      "author": "Fernando Alonso y Mario Calvo",
-      "year": "2013",
-      "lang": "Castellano",
-      "cover": "/img/libros/al-sur-del-pirineo.jpg",
-      "ours": true
-    },
-    {
-      "id": "sup-embalses-rios",
-      "title": "Rutas SUP en embalses y ríos",
-      "river": true,
-      "note": "trata este río",
-      "publisher": "Autoedición",
-      "year": "2015",
-      "lang": "Castellano",
-      "isbn": "9788460669968",
-      "cover": "/img/libros/sup-embalses-rios.jpg",
-      "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
-      "ours": true
-    }
-  ],
-  "grade": "II",
-  "gmin": 2,
-  "gmax": 2,
-  "category": null,
-  "dataSource": "sup-embalses-rios",
-  "kind": "river",
-  "craft": "packraft",
-  "rating": null,
-  "ratingWW": null,
-  "ratingScenery": null,
-  "highlights": "Rápidos de II y trenes de olas antes del puente de Riomalo.",
-  "description": "Casi 9 km de grado II desde los puentes de Sotoserrano hasta Cabaloria, con trenes de olas antes del puente de Riomalo. Un tramo alegre para coger confianza en aguas bravas. De octubre a abril; caudal ideal, 20–40 m³/s. Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
-  "year": null,
-  "date": null,
-  "wikilocId": null,
-  "gpxId": null,
-  "flatwater": false,
-  "verified": true,
-  "done": false,
-  "blogState": null,
-  "source": {
-    "sheet": "Rutas",
-    "row": 973
+ "id": "alagon-camping-francia-cabaloria",
+ "river": "Alagón",
+ "section": "S3 · Sotoserrano – Cabaloria",
+ "country": "España",
+ "region": "Castilla y León",
+ "area": null,
+ "basin": "Tajo",
+ "basinChain": "Tajo › Alagón",
+ "putIn": "Puentes de Sotoserrano",
+ "takeOut": "Puente de Cabaloria",
+ "start": [
+  40.431435,
+  -6.007149
+ ],
+ "end": [
+  40.403921,
+  -6.074302
+ ],
+ "km": 8.7,
+ "duration": "2 h 36 min",
+ "transport": null,
+ "extra": null,
+ "books": [
+  {
+   "id": "al-sur-del-pirineo",
+   "title": "Al sur del Pirineo",
+   "note": "recorrido 153, p. 290",
+   "author": "Fernando Alonso y Mario Calvo",
+   "year": "2013",
+   "lang": "Castellano",
+   "cover": "/img/libros/al-sur-del-pirineo.jpg",
+   "ours": true
   },
-  "flow": {
-    "gauge": "AR-35 Garcibuey + AR-6 Francia + AR-37 Cuerpo de Hombre",
-    "gaugeUrl": "https://saihtajo.chtajo.es/#estacion=AR35-AR06-AR37",
+  {
+   "id": "sup-embalses-rios",
+   "title": "Rutas SUP en embalses y ríos",
+   "river": true,
+   "note": "trata este río",
+   "publisher": "Autoedición",
+   "year": "2015",
+   "lang": "Castellano",
+   "isbn": "9788460669968",
+   "cover": "/img/libros/sup-embalses-rios.jpg",
+   "url": "https://www.libreriadesnivel.com/libros/rutas-sup-en-embalses-y-rios/9788460669968/",
+   "ours": true
+  }
+ ],
+ "grade": "II",
+ "gmin": 2,
+ "gmax": 2,
+ "category": null,
+ "dataSource": "sup-embalses-rios",
+ "kind": "river",
+ "craft": "packraft",
+ "rating": null,
+ "ratingWW": null,
+ "ratingScenery": null,
+ "highlights": "Rápidos de II y trenes de olas antes del puente de Riomalo.",
+ "description": "Casi 9 km de grado II desde los puentes de Sotoserrano hasta Cabaloria, con trenes de olas antes del puente de Riomalo. Un tramo alegre para coger confianza en aguas bravas. De octubre a abril; caudal ideal, 20–40 m³/s. Aún no lo hemos comprobado en el río: si lo bajas, cuéntanoslo. En la cuenca del Tajo hay que presentar la declaración responsable de navegación y comprobar antes que el tramo está permitido.",
+ "year": null,
+ "date": null,
+ "wikilocId": null,
+ "gpxId": null,
+ "flatwater": false,
+ "verified": true,
+ "done": false,
+ "blogState": null,
+ "source": {
+  "sheet": "Rutas",
+  "row": 973
+ },
+ "flow": {
+  "gauge": "AR-35 Garcibuey + AR-6 Francia + AR-37 Cuerpo de Hombre",
+  "gaugeUrl": "https://saihtajo.chtajo.es/#estacion=AR35-AR06-AR37",
+  "min": null,
+  "good": null,
+  "max": null,
+  "units": null,
+  "ranges": [
+   {
+    "src": "Rutas SUP en embalses y ríos",
+    "on": "q",
     "min": null,
-    "good": null,
-    "max": null,
-    "units": null,
-    "ranges": [
-      {
-        "src": "Rutas SUP en embalses y ríos",
-        "on": "q",
-        "min": null,
-        "gmin": 20,
-        "gmax": 40,
-        "max": null
-      }
-    ],
-    "station": {
-      "src": "saih-tajo",
-      "id": "AR35-AR06-AR37",
-      "api": true
-    },
-    "stations": [
-      {
-        "src": "saih-tajo",
-        "id": "AR35-AR06-AR37",
-        "api": true,
-        "name": "SAIH Tajo",
-        "url": "https://saihtajo.chtajo.es/#estacion=AR35-AR06-AR37",
-        "label": "Alagón + Francia + Cuerpo de Hombre"
-      }
-    ]
-  },
-  "profileRef": null,
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
-  "imageCaption": null,
-  "imageAlt": null,
-  "videos": null,
-  "links": {},
-  "zones": [
-    "Castilla y León",
-    "Salamanca",
-    "Extremadura",
-    "Cáceres"
+    "gmin": 20,
+    "gmax": 40,
+    "max": null
+   }
   ],
-  "countries": null,
-  "track": {
-    "km": 8.82,
-    "matched": true
+  "station": {
+   "src": "saih-tajo",
+   "id": "AR35-AR06-AR37",
+   "api": true
   },
-  "page": "/rios/alagon/camping-francia-cabaloria/",
-  "engagement": null,
-  "split": null,
-  "profile": null,
-  "durationEst": null
+  "stations": [
+   {
+    "src": "saih-tajo",
+    "id": "AR35-AR06-AR37",
+    "api": true,
+    "name": "SAIH Tajo",
+    "url": "https://saihtajo.chtajo.es/#estacion=AR35-AR06-AR37",
+    "label": "Alagón + Francia + Cuerpo de Hombre"
+   }
+  ]
+ },
+ "profileRef": null,
+ "image": null,
+ "imageFull": null,
+ "gallery": null,
+ "albums": null,
+ "imageCaption": null,
+ "imageAlt": null,
+ "videos": null,
+ "links": {},
+ "zones": [
+  "Castilla y León",
+  "Salamanca",
+  "Extremadura",
+  "Cáceres"
+ ],
+ "countries": null,
+ "track": {
+  "km": 8.82,
+  "matched": true
+ },
+ "page": "/rios/alagon/camping-francia-cabaloria/",
+ "engagement": null,
+ "split": null,
+ "profile": null,
+ "durationEst": null,
+ "shuttle": {
+  "car": {
+   "km": 10.9,
+   "min": 19
+  }
+ }
 }

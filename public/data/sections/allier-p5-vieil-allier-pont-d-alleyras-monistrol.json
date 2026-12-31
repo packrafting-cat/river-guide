@@ -1,185 +1,191 @@
 {
-  "id": "allier-p5-vieil-allier-pont-d-alleyras-monistrol",
-  "river": "Allier",
-  "section": "P5 – Vieil Allier (Pont d’Alleyras – Monistrol)",
-  "country": "Francia",
-  "region": "Auvernia-Ródano-Alpes",
-  "area": "Haute-Loire",
-  "basin": "Loira",
-  "basinChain": "Loira › Allier",
-  "putIn": "Pont d’Alleyras – margen derecha (guía)",
-  "takeOut": "Monistrol – base aguas bravas, derecha antes puente (guía)",
-  "start": [
-    44.918902,
-    3.671888
+ "id": "allier-p5-vieil-allier-pont-d-alleyras-monistrol",
+ "river": "Allier",
+ "section": "P5 – Vieil Allier (Pont d’Alleyras – Monistrol)",
+ "country": "Francia",
+ "region": "Auvernia-Ródano-Alpes",
+ "area": "Haute-Loire",
+ "basin": "Loira",
+ "basinChain": "Loira › Allier",
+ "putIn": "Pont d’Alleyras – margen derecha (guía)",
+ "takeOut": "Monistrol – base aguas bravas, derecha antes puente (guía)",
+ "start": [
+  44.918902,
+  3.671888
+ ],
+ "end": [
+  44.968379,
+  3.649196
+ ],
+ "km": 13,
+ "duration": "3–4 h (estimación; porteo)",
+ "transport": "Dos coches",
+ "extra": {
+  "stay": "Camping Le Vivier (Monistrol) — guía, comprobar apertura"
+ },
+ "books": [
+  {
+   "id": "rivieres-nature",
+   "title": "Rivières nature en France",
+   "note": "e · Haut Allier (pp. 41–46)",
+   "author": "Laurent Nicolet",
+   "lang": "Francés",
+   "cover": "/img/libros/rivieres-nature.jpg",
+   "ours": true
+  }
+ ],
+ "author": {
+  "name": "Sergi Tur",
+  "org": "Packrafting.cat",
+  "id": "sergi-tur"
+ },
+ "topo": {
+  "name": "Allier",
+  "url": null
+ },
+ "grade": "III",
+ "gmin": 3,
+ "gmax": 3,
+ "grades": [
+  {
+   "src": "Packrafting.cat",
+   "g": "III",
+   "max": 3
+  },
+  {
+   "src": "Eaux-Vives",
+   "g": "II-III",
+   "max": 3
+  },
+  {
+   "src": "RiverMap",
+   "g": "III",
+   "max": 3
+  },
+  {
+   "src": "whitewater.guide",
+   "g": "III",
+   "max": 3
+  }
+ ],
+ "category": "Packraft WW III",
+ "kind": "river",
+ "craft": "packraft",
+ "rating": 0,
+ "ratingWW": 0,
+ "ratingScenery": 0,
+ "highlights": "Presa de Poutès: porteo obligatorio por escalera margen derecha según orden 2024-409; prohibido pasar en embarcación incluso con compuertas abiertas. Sifón Les Marionnettes, régimen de caudal variable.",
+ "description": "Presa de Poutès: porteo obligatorio por escalera margen derecha según orden 2024-409; prohibido pasar en embarcación incluso con compuertas abiertas. Sifón Les Marionnettes, régimen de caudal variable.",
+ "year": null,
+ "date": null,
+ "wikilocId": "299648358",
+ "gpxId": null,
+ "flatwater": false,
+ "verified": true,
+ "done": false,
+ "blogState": null,
+ "source": {
+  "sheet": "Rutas",
+  "row": 791
+ },
+ "flow": {
+  "gauge": "Alleyras [Pont D33]",
+  "gaugeUrl": "https://www.hydro.eaufrance.fr/stationhydro/K221084301/fiche",
+  "min": "15",
+  "good": "20–50",
+  "max": null,
+  "units": "m³/s",
+  "ranges": [
+   {
+    "src": "Rivermap",
+    "on": "q",
+    "min": 15,
+    "gmin": 20,
+    "gmax": 50,
+    "max": null
+   }
   ],
-  "end": [
-    44.968379,
-    3.649196
-  ],
-  "km": 13,
-  "duration": "3–4 h (estimación; porteo)",
-  "transport": "Dos coches",
-  "extra": {
-    "stay": "Camping Le Vivier (Monistrol) — guía, comprobar apertura"
+  "station": {
+   "src": "hubeau",
+   "id": "K221084301",
+   "api": true
   },
-  "books": [
-    {
-      "id": "rivieres-nature",
-      "title": "Rivières nature en France",
-      "note": "e · Haut Allier (pp. 41–46)",
-      "author": "Laurent Nicolet",
-      "lang": "Francés",
-      "cover": "/img/libros/rivieres-nature.jpg",
-      "ours": true
-    }
-  ],
-  "author": {
-    "name": "Sergi Tur",
-    "org": "Packrafting.cat",
-    "id": "sergi-tur"
-  },
-  "topo": {
-    "name": "Allier",
-    "url": null
-  },
-  "grade": "III",
-  "gmin": 3,
-  "gmax": 3,
-  "grades": [
-    {
-      "src": "Packrafting.cat",
-      "g": "III",
-      "max": 3
-    },
-    {
-      "src": "Eaux-Vives",
-      "g": "II-III",
-      "max": 3
-    },
-    {
-      "src": "RiverMap",
-      "g": "III",
-      "max": 3
-    },
-    {
-      "src": "whitewater.guide",
-      "g": "III",
-      "max": 3
-    }
-  ],
-  "category": "Packraft WW III",
-  "kind": "river",
-  "craft": "packraft",
-  "rating": 0,
-  "ratingWW": 0,
-  "ratingScenery": 0,
-  "highlights": "Presa de Poutès: porteo obligatorio por escalera margen derecha según orden 2024-409; prohibido pasar en embarcación incluso con compuertas abiertas. Sifón Les Marionnettes, régimen de caudal variable.",
-  "description": "Presa de Poutès: porteo obligatorio por escalera margen derecha según orden 2024-409; prohibido pasar en embarcación incluso con compuertas abiertas. Sifón Les Marionnettes, régimen de caudal variable.",
-  "year": null,
-  "date": null,
-  "wikilocId": "299648358",
-  "gpxId": null,
-  "flatwater": false,
-  "verified": true,
-  "done": false,
-  "blogState": null,
-  "source": {
-    "sheet": "Rutas",
-    "row": 791
-  },
-  "flow": {
-    "gauge": "Alleyras [Pont D33]",
-    "gaugeUrl": "https://www.hydro.eaufrance.fr/stationhydro/K221084301/fiche",
-    "min": "15",
-    "good": "20–50",
-    "max": null,
-    "units": "m³/s",
-    "ranges": [
-      {
-        "src": "Rivermap",
-        "on": "q",
-        "min": 15,
-        "gmin": 20,
-        "gmax": 50,
-        "max": null
-      }
-    ],
-    "station": {
-      "src": "hubeau",
-      "id": "K221084301",
-      "api": true
-    },
-    "stations": [
-      {
-        "src": "hubeau",
-        "id": "K221084301",
-        "api": true,
-        "name": "Hub'Eau / Vigicrues (Francia)",
-        "url": "https://www.hydro.eaufrance.fr/stationhydro/K221084301/fiche",
-        "label": "Alleyras [Pont D33]"
-      },
-      {
-        "src": "rivermap",
-        "id": "977684e1-0846-3b0b-b562-1cae35d461b6",
-        "api": true,
-        "name": "Medidor de RiverMap (indirecto: lejos del tramo o en otro río)",
-        "label": null,
-        "url": "https://graph.rivermap.org/calibration/977684e1-0846-3b0b-b562-1cae35d461b6"
-      }
-    ]
-  },
-  "profileRef": null,
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
-  "imageCaption": null,
-  "imageAlt": "Logo Packrafting.cat — imagen provisional",
-  "videos": null,
-  "links": {
-    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p5-vieil-allier-pont-dalleyras-monistrol-mapa-de-referencia-299648358",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1u0LwsC2Vgd9462IsLB5DN5l9PGncV-0",
-    "rivermap": "https://rivermap.org/hinweise.php?id=5200",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier",
-    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/allier/parcours:2747",
-    "riverApp": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648358.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648358.kml",
-    "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/ce99c4a2-8db3-11ed-b089-939686d8eab5",
-    "trailCode": "https://thetrailcode.com/rios/allier/alleyras-a-monistrol-d-allier"
-  },
-  "points": [
-    {
-      "type": "info",
-      "name": "ALL-WP-036 Poutès – ROE28711",
-      "grade": null,
-      "lat": 44.9471,
-      "lon": 3.67298,
-      "pk": 3.78,
-      "desc": null,
-      "src": "gpx"
-    }
-  ],
-  "zones": [
-    "Auvernia-Ródano-Alpes",
-    "Haute-Loire"
-  ],
-  "countries": null,
-  "track": {
-    "km": 12.51,
-    "matched": true,
-    "source": "gpx"
-  },
-  "page": "/rios/allier/p5-vieil-allier-pont-d-alleyras-monistrol/",
-  "engagement": null,
-  "split": null,
-  "profile": {
-    "km": 12.5,
-    "drop": 63,
-    "grad": 5,
-    "top": 14.1,
-    "src": "gpx"
-  },
-  "durationEst": null
+  "stations": [
+   {
+    "src": "hubeau",
+    "id": "K221084301",
+    "api": true,
+    "name": "Hub'Eau / Vigicrues (Francia)",
+    "url": "https://www.hydro.eaufrance.fr/stationhydro/K221084301/fiche",
+    "label": "Alleyras [Pont D33]"
+   },
+   {
+    "src": "rivermap",
+    "id": "977684e1-0846-3b0b-b562-1cae35d461b6",
+    "api": true,
+    "name": "Medidor de RiverMap (indirecto: lejos del tramo o en otro río)",
+    "label": null,
+    "url": "https://graph.rivermap.org/calibration/977684e1-0846-3b0b-b562-1cae35d461b6"
+   }
+  ]
+ },
+ "profileRef": null,
+ "image": null,
+ "imageFull": null,
+ "gallery": null,
+ "albums": null,
+ "imageCaption": null,
+ "imageAlt": "Logo Packrafting.cat — imagen provisional",
+ "videos": null,
+ "links": {
+  "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p5-vieil-allier-pont-dalleyras-monistrol-mapa-de-referencia-299648358",
+  "myMaps": "https://www.google.com/maps/d/viewer?mid=1u0LwsC2Vgd9462IsLB5DN5l9PGncV-0",
+  "rivermap": "https://rivermap.org/hinweise.php?id=5200",
+  "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier",
+  "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/allier/parcours:2747",
+  "riverApp": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324",
+  "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648358.gpx",
+  "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648358.kml",
+  "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/ce99c4a2-8db3-11ed-b089-939686d8eab5",
+  "trailCode": "https://thetrailcode.com/rios/allier/alleyras-a-monistrol-d-allier"
+ },
+ "points": [
+  {
+   "type": "info",
+   "name": "ALL-WP-036 Poutès – ROE28711",
+   "grade": null,
+   "lat": 44.9471,
+   "lon": 3.67298,
+   "pk": 3.78,
+   "desc": null,
+   "src": "gpx"
+  }
+ ],
+ "zones": [
+  "Auvernia-Ródano-Alpes",
+  "Haute-Loire"
+ ],
+ "countries": null,
+ "track": {
+  "km": 12.51,
+  "matched": true,
+  "source": "gpx"
+ },
+ "page": "/rios/allier/p5-vieil-allier-pont-d-alleyras-monistrol/",
+ "engagement": null,
+ "split": null,
+ "profile": {
+  "km": 12.5,
+  "drop": 63,
+  "grad": 5,
+  "top": 14.1,
+  "src": "gpx"
+ },
+ "durationEst": null,
+ "shuttle": {
+  "car": {
+   "km": 16.1,
+   "min": 18
+  }
+ }
 }

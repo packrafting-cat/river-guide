@@ -1,146 +1,152 @@
 {
-  "id": "ahansal-ahansal-integral",
-  "river": "Ahansal",
-  "section": "Ahansal Integral",
-  "country": "Marruecos",
-  "region": "Atlas Medio",
-  "area": "Ahansal",
-  "basin": "Oum Er-Rbia",
-  "basinChain": "Oum Er-Rbia › El Abid › Ahansal",
-  "putIn": "Zaouiat Ahansal",
-  "takeOut": "Final del track GPS",
-  "start": [
-    31.833126,
-    -6.104334
-  ],
-  "end": [
-    32.07731,
-    -6.44091
-  ],
-  "km": 80.4,
-  "duration": null,
-  "transport": "Packraft MultiDay",
-  "extra": null,
-  "author": {
-    "name": "Sergi Tur",
-    "org": "Packrafting.cat",
-    "id": "sergi-tur"
-  },
-  "spotify": {
-    "id": "2aIB1CdRRG7YLBu9hNw9nR",
-    "title": "Marylin Manson - The beautiful People"
-  },
-  "grade": "IV",
-  "gmin": 4,
-  "gmax": 4,
-  "category": "Packraft WW IV",
-  "kind": "river",
-  "craft": "packraft",
-  "rating": 5,
-  "ratingWW": 5,
-  "ratingScenery": 5,
-  "highlights": null,
-  "description": null,
-  "year": null,
-  "date": null,
-  "wikilocId": "151754417",
-  "gpxId": null,
-  "flatwater": false,
-  "verified": true,
-  "done": true,
-  "blogState": "draft",
-  "source": {
-    "sheet": "Rutas",
-    "row": 167
-  },
-  "flow": null,
-  "profileRef": null,
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
-  "imageCaption": null,
-  "imageAlt": null,
-  "videos": [
-    {
-      "url": "https://youtube.com/playlist?list=PLuexzl_SbqeRTS6TQYNFBTkqrkmyIChlk&si=epa_xqqPqjQoLhdW",
-      "title": "Rowild packraft Playlist Marruecos 2024"
-    }
-  ],
-  "chronicles": [
-    {
-      "a": "carlos-izquierdo",
-      "n": "Carlos Izquierdo",
-      "b": "La vida es silbar",
-      "url": "https://lavidaessilbar.blogspot.com/2024/04/marruecos-en-packraft-rios-ahansal-y.html",
-      "title": "Marruecos en packraft. Ríos Ahansal y Melloul",
-      "y": 2024
-    }
-  ],
-  "links": {
-    "blog": "https://blog.packrafting.cat/packrafting-marruecos-rios-ah0ansal-melloul-y-dunachale",
-    "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-integral-riu-ahansal-zaouiat-ahansal-catedral-imsfrane-tilouguite-bin-el-ouidane-151754417",
-    "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/oued-ahansal",
-    "video": "https://youtube.com/playlist?list=PLuexzl_SbqeRTS6TQYNFBTkqrkmyIChlk&si=epa_xqqPqjQoLhdW",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/151754417.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/151754417.kml"
-  },
-  "companions": [
-    "carlos-izquierdo",
-    "nicolas",
-    "borja-ramos",
-    "luis-mora",
-    "jules-galende",
-    "miquel",
-    "ivan-casanovas"
-  ],
-  "auto": {},
-  "points": [
-    {
-      "type": "info",
-      "name": "Aiguabarrei amb riu Melloul",
-      "grade": null,
-      "lat": 32.00037,
-      "lon": -6.15635,
-      "pk": 27.91,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "takeout",
-      "name": "Pont traditionnel sur oued ahensal",
-      "grade": null,
-      "lat": 32.02594,
-      "lon": -6.39073,
-      "pk": 67.97,
-      "desc": null,
-      "src": "auto"
-    }
-  ],
-  "zones": [
-    "Atlas Medio",
-    "Beni Mellal-Jenifra"
-  ],
-  "countries": null,
-  "track": {
-    "km": 80.35,
-    "matched": true,
-    "source": "gpx"
-  },
-  "page": "/rios/ahansal/ahansal-integral/",
-  "engagement": null,
-  "split": null,
-  "profile": {
-    "km": 80.3,
-    "drop": 827,
-    "grad": 10.3,
-    "top": 57.3,
-    "src": "gpx"
-  },
-  "durationEst": {
-    "min": 17.5,
-    "max": 24.5,
-    "text": "17,5–24,5 h (varias jornadas)",
-    "basis": "pendiente media de 10,3 m/km y dificultad"
+ "id": "ahansal-ahansal-integral",
+ "river": "Ahansal",
+ "section": "Ahansal Integral",
+ "country": "Marruecos",
+ "region": "Atlas Medio",
+ "area": "Ahansal",
+ "basin": "Oum Er-Rbia",
+ "basinChain": "Oum Er-Rbia › El Abid › Ahansal",
+ "putIn": "Zaouiat Ahansal",
+ "takeOut": "Final del track GPS",
+ "start": [
+  31.833126,
+  -6.104334
+ ],
+ "end": [
+  32.07731,
+  -6.44091
+ ],
+ "km": 80.4,
+ "duration": null,
+ "transport": "Packraft MultiDay",
+ "extra": null,
+ "author": {
+  "name": "Sergi Tur",
+  "org": "Packrafting.cat",
+  "id": "sergi-tur"
+ },
+ "spotify": {
+  "id": "2aIB1CdRRG7YLBu9hNw9nR",
+  "title": "Marylin Manson - The beautiful People"
+ },
+ "grade": "IV",
+ "gmin": 4,
+ "gmax": 4,
+ "category": "Packraft WW IV",
+ "kind": "river",
+ "craft": "packraft",
+ "rating": 5,
+ "ratingWW": 5,
+ "ratingScenery": 5,
+ "highlights": null,
+ "description": null,
+ "year": null,
+ "date": null,
+ "wikilocId": "151754417",
+ "gpxId": null,
+ "flatwater": false,
+ "verified": true,
+ "done": true,
+ "blogState": "draft",
+ "source": {
+  "sheet": "Rutas",
+  "row": 167
+ },
+ "flow": null,
+ "profileRef": null,
+ "image": null,
+ "imageFull": null,
+ "gallery": null,
+ "albums": null,
+ "imageCaption": null,
+ "imageAlt": null,
+ "videos": [
+  {
+   "url": "https://youtube.com/playlist?list=PLuexzl_SbqeRTS6TQYNFBTkqrkmyIChlk&si=epa_xqqPqjQoLhdW",
+   "title": "Rowild packraft Playlist Marruecos 2024"
   }
+ ],
+ "chronicles": [
+  {
+   "a": "carlos-izquierdo",
+   "n": "Carlos Izquierdo",
+   "b": "La vida es silbar",
+   "url": "https://lavidaessilbar.blogspot.com/2024/04/marruecos-en-packraft-rios-ahansal-y.html",
+   "title": "Marruecos en packraft. Ríos Ahansal y Melloul",
+   "y": 2024
+  }
+ ],
+ "links": {
+  "blog": "https://blog.packrafting.cat/packrafting-marruecos-rios-ah0ansal-melloul-y-dunachale",
+  "wikiloc": "https://ca.wikiloc.com/rutes-rafting/packraft-integral-riu-ahansal-zaouiat-ahansal-catedral-imsfrane-tilouguite-bin-el-ouidane-151754417",
+  "eauxVives": "https://www.eauxvives.org/en/rivieres/voir/oued-ahansal",
+  "video": "https://youtube.com/playlist?list=PLuexzl_SbqeRTS6TQYNFBTkqrkmyIChlk&si=epa_xqqPqjQoLhdW",
+  "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/151754417.gpx",
+  "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/151754417.kml"
+ },
+ "companions": [
+  "carlos-izquierdo",
+  "nicolas",
+  "borja-ramos",
+  "luis-mora",
+  "jules-galende",
+  "miquel",
+  "ivan-casanovas"
+ ],
+ "auto": {},
+ "points": [
+  {
+   "type": "info",
+   "name": "Aiguabarrei amb riu Melloul",
+   "grade": null,
+   "lat": 32.00037,
+   "lon": -6.15635,
+   "pk": 27.91,
+   "desc": null,
+   "src": "gpx"
+  },
+  {
+   "type": "takeout",
+   "name": "Pont traditionnel sur oued ahensal",
+   "grade": null,
+   "lat": 32.02594,
+   "lon": -6.39073,
+   "pk": 67.97,
+   "desc": null,
+   "src": "auto"
+  }
+ ],
+ "zones": [
+  "Atlas Medio",
+  "Beni Mellal-Jenifra"
+ ],
+ "countries": null,
+ "track": {
+  "km": 80.35,
+  "matched": true,
+  "source": "gpx"
+ },
+ "page": "/rios/ahansal/ahansal-integral/",
+ "engagement": null,
+ "split": null,
+ "profile": {
+  "km": 80.3,
+  "drop": 827,
+  "grad": 10.3,
+  "top": 57.3,
+  "src": "gpx"
+ },
+ "durationEst": {
+  "min": 17.5,
+  "max": 24.5,
+  "text": "17,5–24,5 h (varias jornadas)",
+  "basis": "pendiente media de 10,3 m/km y dificultad"
+ },
+ "shuttle": {
+  "car": {
+   "km": 110.5,
+   "min": 188
+  }
+ }
 }

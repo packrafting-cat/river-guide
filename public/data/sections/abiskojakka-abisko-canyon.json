@@ -1,159 +1,165 @@
 {
-  "id": "abiskojakka-abisko-canyon",
-  "river": "Abiskojåkka",
-  "section": "Abisko Canyon",
-  "country": "Suecia",
-  "region": "Abisko",
-  "area": "Abisko Canyon",
-  "basin": "Torne",
-  "basinChain": "Torne › Torneträsk › Abiskojåkka",
-  "putIn": "Inicio del track GPS",
-  "takeOut": "Final del track GPS",
-  "start": [
-    68.33629,
-    18.75744
-  ],
-  "end": [
-    68.36817,
-    18.79339
-  ],
-  "km": 5,
-  "duration": null,
-  "transport": "Packraft Solo",
-  "extra": {
-    "do": "Inicio del tramo norte del Kungsleden"
+ "id": "abiskojakka-abisko-canyon",
+ "river": "Abiskojåkka",
+ "section": "Abisko Canyon",
+ "country": "Suecia",
+ "region": "Abisko",
+ "area": "Abisko Canyon",
+ "basin": "Torne",
+ "basinChain": "Torne › Torneträsk › Abiskojåkka",
+ "putIn": "Inicio del track GPS",
+ "takeOut": "Final del track GPS",
+ "start": [
+  68.33629,
+  18.75744
+ ],
+ "end": [
+  68.36817,
+  18.79339
+ ],
+ "km": 5,
+ "duration": null,
+ "transport": "Packraft Solo",
+ "extra": {
+  "do": "Inicio del tramo norte del Kungsleden"
+ },
+ "author": {
+  "name": "Sergi Tur",
+  "org": "Packrafting.cat",
+  "id": "sergi-tur"
+ },
+ "spotify": {
+  "id": "25tZHMv3ctlzqDaHAeuU9c",
+  "title": "Pink Floyd - The great gig on the Sky"
+ },
+ "grade": "IV",
+ "gmin": 4,
+ "gmax": 4,
+ "category": "Packraft WW IV",
+ "kind": "river",
+ "craft": "packraft",
+ "rating": 5,
+ "ratingWW": 5,
+ "ratingScenery": 5,
+ "highlights": "NO HECHO, pura fantasia",
+ "description": "No se ni si se puede realizar, és parque nacional pero que sitio más bonito para hacer packraft",
+ "year": 2023,
+ "date": "2023-07-30",
+ "wikilocId": "180784996",
+ "gpxId": null,
+ "flatwater": false,
+ "verified": true,
+ "done": true,
+ "blogState": "draft",
+ "source": {
+  "sheet": "Rutas",
+  "row": 114
+ },
+ "flow": {
+  "gauge": "SMHI Övre Abiskojokk",
+  "gaugeUrl": "https://www.smhi.se/en/weather/observations/observations#tab=vatten,param=waterflow,stationid=957,type=water",
+  "min": null,
+  "good": null,
+  "max": null,
+  "units": null,
+  "station": {
+   "src": "smhi",
+   "id": "957",
+   "api": true
   },
-  "author": {
-    "name": "Sergi Tur",
-    "org": "Packrafting.cat",
-    "id": "sergi-tur"
+  "stations": [
+   {
+    "src": "smhi",
+    "id": "957",
+    "api": true,
+    "name": "SMHI (Suecia)",
+    "url": "https://www.smhi.se/en/weather/observations/observations#tab=vatten,param=waterflow,stationid=957,type=water",
+    "label": "SMHI Övre Abiskojokk"
+   }
+  ]
+ },
+ "profileRef": null,
+ "image": null,
+ "imageFull": null,
+ "gallery": null,
+ "albums": null,
+ "imageCaption": null,
+ "imageAlt": null,
+ "videos": null,
+ "links": {
+  "blog": "https://blog.packrafting.cat/canon-abisko-national-park-suecia-packraft-e-inicio-del-tramo-del-camino-del-rei-kungsleden-suecia",
+  "wikiloc": "https://www.wikiloc.com/rafting-trails/ojo-no-se-ni-si-de-puede-hacerpackrafting-abisko-pura-fantasia-180784996",
+  "photos": "https://photos.app.goo.gl/gvpjnE9qcMTcaGGTA",
+  "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180784996.gpx",
+  "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180784996.kml"
+ },
+ "companions": [],
+ "companionsOthers": 1,
+ "auto": {
+  "end": "gpx"
+ },
+ "points": [
+  {
+   "type": "putin",
+   "name": "Cañon de Abisko",
+   "grade": null,
+   "lat": 68.3574,
+   "lon": 18.7727,
+   "pk": 2.75,
+   "desc": null,
+   "src": "auto"
   },
-  "spotify": {
-    "id": "25tZHMv3ctlzqDaHAeuU9c",
-    "title": "Pink Floyd - The great gig on the Sky"
+  {
+   "type": "takeout",
+   "name": "Cañon de Abisko",
+   "grade": null,
+   "lat": 68.35815,
+   "lon": 18.7727,
+   "pk": 2.82,
+   "desc": null,
+   "src": "auto"
   },
-  "grade": "IV",
-  "gmin": 4,
-  "gmax": 4,
-  "category": "Packraft WW IV",
-  "kind": "river",
-  "craft": "packraft",
-  "rating": 5,
-  "ratingWW": 5,
-  "ratingScenery": 5,
-  "highlights": "NO HECHO, pura fantasia",
-  "description": "No se ni si se puede realizar, és parque nacional pero que sitio más bonito para hacer packraft",
-  "year": 2023,
-  "date": "2023-07-30",
-  "wikilocId": "180784996",
-  "gpxId": null,
-  "flatwater": false,
-  "verified": true,
-  "done": true,
-  "blogState": "draft",
-  "source": {
-    "sheet": "Rutas",
-    "row": 114
-  },
-  "flow": {
-    "gauge": "SMHI Övre Abiskojokk",
-    "gaugeUrl": "https://www.smhi.se/en/weather/observations/observations#tab=vatten,param=waterflow,stationid=957,type=water",
-    "min": null,
-    "good": null,
-    "max": null,
-    "units": null,
-    "station": {
-      "src": "smhi",
-      "id": "957",
-      "api": true
-    },
-    "stations": [
-      {
-        "src": "smhi",
-        "id": "957",
-        "api": true,
-        "name": "SMHI (Suecia)",
-        "url": "https://www.smhi.se/en/weather/observations/observations#tab=vatten,param=waterflow,stationid=957,type=water",
-        "label": "SMHI Övre Abiskojokk"
-      }
-    ]
-  },
-  "profileRef": null,
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
-  "imageCaption": null,
-  "imageAlt": null,
-  "videos": null,
-  "links": {
-    "blog": "https://blog.packrafting.cat/canon-abisko-national-park-suecia-packraft-e-inicio-del-tramo-del-camino-del-rei-kungsleden-suecia",
-    "wikiloc": "https://www.wikiloc.com/rafting-trails/ojo-no-se-ni-si-de-puede-hacerpackrafting-abisko-pura-fantasia-180784996",
-    "photos": "https://photos.app.goo.gl/gvpjnE9qcMTcaGGTA",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180784996.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/180784996.kml"
-  },
-  "companions": [],
-  "companionsOthers": 1,
-  "auto": {
-    "end": "gpx"
-  },
-  "points": [
-    {
-      "type": "putin",
-      "name": "Cañon de Abisko",
-      "grade": null,
-      "lat": 68.3574,
-      "lon": 18.7727,
-      "pk": 2.75,
-      "desc": null,
-      "src": "auto"
-    },
-    {
-      "type": "takeout",
-      "name": "Cañon de Abisko",
-      "grade": null,
-      "lat": 68.35815,
-      "lon": 18.7727,
-      "pk": 2.82,
-      "desc": null,
-      "src": "auto"
-    },
-    {
-      "type": "info",
-      "name": "Tunel xungo de cojones",
-      "grade": null,
-      "lat": 68.35955,
-      "lon": 18.77524,
-      "pk": 3.02,
-      "desc": null,
-      "src": "gpx"
-    }
-  ],
-  "zones": [
-    "Abisko",
-    "Norrbotten"
-  ],
-  "countries": null,
-  "track": {
-    "km": 4.41,
-    "matched": true,
-    "source": "gpx"
-  },
-  "page": "/rios/abiskojakka/abisko-canyon/",
-  "engagement": null,
-  "split": null,
-  "profile": {
-    "km": 4.4,
-    "drop": 51,
-    "grad": 11.6,
-    "top": 26.7,
-    "src": "gpx"
-  },
-  "durationEst": {
-    "min": 1,
-    "max": 1.5,
-    "text": "1–1,5 h",
-    "basis": "pendiente media de 11,6 m/km y dificultad"
+  {
+   "type": "info",
+   "name": "Tunel xungo de cojones",
+   "grade": null,
+   "lat": 68.35955,
+   "lon": 18.77524,
+   "pk": 3.02,
+   "desc": null,
+   "src": "gpx"
   }
+ ],
+ "zones": [
+  "Abisko",
+  "Norrbotten"
+ ],
+ "countries": null,
+ "track": {
+  "km": 4.41,
+  "matched": true,
+  "source": "gpx"
+ },
+ "page": "/rios/abiskojakka/abisko-canyon/",
+ "engagement": null,
+ "split": null,
+ "profile": {
+  "km": 4.4,
+  "drop": 51,
+  "grad": 11.6,
+  "top": 26.7,
+  "src": "gpx"
+ },
+ "durationEst": {
+  "min": 1,
+  "max": 1.5,
+  "text": "1–1,5 h",
+  "basis": "pendiente media de 11,6 m/km y dificultad"
+ },
+ "shuttle": {
+  "foot": {
+   "km": 4.1,
+   "min": 58
+  }
+ }
 }

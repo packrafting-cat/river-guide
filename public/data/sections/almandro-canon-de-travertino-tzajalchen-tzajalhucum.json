@@ -1,78 +1,84 @@
 {
-  "id": "almandro-canon-de-travertino-tzajalchen-tzajalhucum",
-  "river": "Almandro",
-  "section": "Cañón de travertino: Tzajalchén – Tzajalhucum",
-  "country": "México",
-  "region": "Chiapas",
-  "area": null,
-  "basin": "Grijalva-Usumacinta",
-  "basinChain": null,
-  "putIn": "Puente Tzajalchén",
-  "takeOut": "Puente colgante de Tzajalhucum",
-  "start": [
-    16.938063,
-    -92.353443
-  ],
-  "end": [
-    16.98575,
-    -92.34698
-  ],
-  "km": 7,
-  "duration": null,
-  "transport": null,
-  "extra": null,
-  "grade": "V",
-  "gmin": 5,
-  "gmax": 5,
-  "category": null,
-  "dataSource": "mayan-whitewater",
-  "kind": "river",
-  "craft": "packraft",
-  "rating": null,
-  "ratingWW": null,
-  "ratingScenery": null,
-  "highlights": "Porteos: cuatro.",
-  "description": "Temporada: de junio a enero. Pendiente media: 25 m/km.",
-  "year": null,
-  "date": null,
-  "wikilocId": null,
-  "gpxId": null,
-  "flatwater": false,
-  "verified": true,
-  "done": false,
-  "blogState": null,
-  "source": {
-    "sheet": "Rutas",
-    "row": 1192
-  },
-  "flow": null,
-  "profileRef": null,
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
-  "imageCaption": null,
-  "imageAlt": null,
-  "videos": null,
-  "links": {
-    "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/almandro-upper.html"
-  },
-  "zones": [
-    "Chiapas"
-  ],
-  "countries": null,
-  "track": {
-    "km": 7.41,
-    "matched": false
-  },
-  "page": "/rios/almandro/canon-de-travertino-tzajalchen-tzajalhucum/",
-  "engagement": null,
-  "split": null,
-  "profile": null,
-  "durationEst": {
-    "min": 2.5,
-    "max": 3.5,
-    "text": "2,5–3,5 h",
-    "basis": "distancia y dificultad"
+ "id": "almandro-canon-de-travertino-tzajalchen-tzajalhucum",
+ "river": "Almandro",
+ "section": "Cañón de travertino: Tzajalchén – Tzajalhucum",
+ "country": "México",
+ "region": "Chiapas",
+ "area": null,
+ "basin": "Grijalva-Usumacinta",
+ "basinChain": null,
+ "putIn": "Puente Tzajalchén",
+ "takeOut": "Puente colgante de Tzajalhucum",
+ "start": [
+  16.938063,
+  -92.353443
+ ],
+ "end": [
+  16.98575,
+  -92.34698
+ ],
+ "km": 7,
+ "duration": null,
+ "transport": null,
+ "extra": null,
+ "grade": "V",
+ "gmin": 5,
+ "gmax": 5,
+ "category": null,
+ "dataSource": "mayan-whitewater",
+ "kind": "river",
+ "craft": "packraft",
+ "rating": null,
+ "ratingWW": null,
+ "ratingScenery": null,
+ "highlights": "Porteos: cuatro.",
+ "description": "Temporada: de junio a enero. Pendiente media: 25 m/km.",
+ "year": null,
+ "date": null,
+ "wikilocId": null,
+ "gpxId": null,
+ "flatwater": false,
+ "verified": true,
+ "done": false,
+ "blogState": null,
+ "source": {
+  "sheet": "Rutas",
+  "row": 1192
+ },
+ "flow": null,
+ "profileRef": null,
+ "image": null,
+ "imageFull": null,
+ "gallery": null,
+ "albums": null,
+ "imageCaption": null,
+ "imageAlt": null,
+ "videos": null,
+ "links": {
+  "mayanWhitewater": "https://www.mayanwhitewater.com/rivers/chiapas/almandro-upper.html"
+ },
+ "zones": [
+  "Chiapas"
+ ],
+ "countries": null,
+ "track": {
+  "km": 7.41,
+  "matched": false
+ },
+ "page": "/rios/almandro/canon-de-travertino-tzajalchen-tzajalhucum/",
+ "engagement": null,
+ "split": null,
+ "profile": null,
+ "durationEst": {
+  "min": 2.5,
+  "max": 3.5,
+  "text": "2,5–3,5 h",
+  "basis": "distancia y dificultad"
+ },
+ "shuttle": {
+  "car": {
+   "km": 25.3,
+   "min": 59
   }
+ }
 }

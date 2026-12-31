@@ -1,203 +1,209 @@
 {
-  "id": "allier-p2-saint-etienne-du-vigan-joncheres",
-  "river": "Allier",
-  "section": "P2 – Saint-Étienne-du-Vigan – Jonchères",
-  "country": "Francia",
-  "region": "Auvernia-Ródano-Alpes",
-  "area": "Haute-Loire / Lozère (límite)",
-  "basin": "Loira",
-  "basinChain": "Loira › Allier",
-  "putIn": "Saint-Étienne-du-Vigan",
-  "takeOut": "Pont de Jonchères",
-  "start": [
-    44.7735,
-    3.8215
+ "id": "allier-p2-saint-etienne-du-vigan-joncheres",
+ "river": "Allier",
+ "section": "P2 – Saint-Étienne-du-Vigan – Jonchères",
+ "country": "Francia",
+ "region": "Auvernia-Ródano-Alpes",
+ "area": "Haute-Loire / Lozère (límite)",
+ "basin": "Loira",
+ "basinChain": "Loira › Allier",
+ "putIn": "Saint-Étienne-du-Vigan",
+ "takeOut": "Pont de Jonchères",
+ "start": [
+  44.7735,
+  3.8215
+ ],
+ "end": [
+  44.7932,
+  3.7876
+ ],
+ "km": 7,
+ "duration": "1 h 30 (EVO)",
+ "transport": "Dos coches",
+ "extra": null,
+ "books": [
+  {
+   "id": "rivieres-nature",
+   "title": "Rivières nature en France",
+   "note": "e · Haut Allier (pp. 41–46)",
+   "author": "Laurent Nicolet",
+   "lang": "Francés",
+   "cover": "/img/libros/rivieres-nature.jpg",
+   "ours": true
+  }
+ ],
+ "author": {
+  "name": "Sergi Tur",
+  "org": "Packrafting.cat",
+  "id": "sergi-tur"
+ },
+ "topo": {
+  "name": "Allier",
+  "url": null
+ },
+ "grade": "III-IV",
+ "gmin": 3,
+ "gmax": 4,
+ "grades": [
+  {
+   "src": "Packrafting.cat",
+   "g": "III-IV",
+   "max": 4
+  },
+  {
+   "src": "Eaux-Vives",
+   "g": "III-IV",
+   "max": 4
+  },
+  {
+   "src": "RiverMap",
+   "g": "III-IV",
+   "max": 4
+  },
+  {
+   "src": "whitewater.guide",
+   "g": "III-IV",
+   "max": 4
+  }
+ ],
+ "category": "Packraft WW III-IV",
+ "kind": "river",
+ "craft": "packraft",
+ "rating": 0,
+ "ratingWW": 0,
+ "ratingScenery": 0,
+ "highlights": "Garganta encajada; rápido del S y triple salto, reconocimiento necesario.",
+ "description": "Garganta encajada; rápido del S y triple salto, reconocimiento necesario.",
+ "year": null,
+ "date": null,
+ "wikilocId": "299648067",
+ "gpxId": null,
+ "flatwater": false,
+ "verified": true,
+ "done": false,
+ "blogState": null,
+ "source": {
+  "sheet": "Rutas",
+  "row": 788
+ },
+ "flow": {
+  "gauge": "Naussac [La Valette]",
+  "gaugeUrl": "https://www.vigicrues.gouv.fr/station/K208082001",
+  "min": "7",
+  "good": "20",
+  "max": "40",
+  "units": "m³/s",
+  "ranges": [
+   {
+    "src": "Rivermap",
+    "on": "q",
+    "min": 7,
+    "gmin": 13.5,
+    "gmax": 30,
+    "max": 40
+   },
+   {
+    "src": "Packrafting.cat",
+    "on": "q",
+    "min": 7,
+    "gmin": null,
+    "gmax": null,
+    "max": null
+   }
   ],
-  "end": [
-    44.7932,
-    3.7876
-  ],
-  "km": 7,
-  "duration": "1 h 30 (EVO)",
-  "transport": "Dos coches",
-  "extra": null,
-  "books": [
-    {
-      "id": "rivieres-nature",
-      "title": "Rivières nature en France",
-      "note": "e · Haut Allier (pp. 41–46)",
-      "author": "Laurent Nicolet",
-      "lang": "Francés",
-      "cover": "/img/libros/rivieres-nature.jpg",
-      "ours": true
-    }
-  ],
-  "author": {
-    "name": "Sergi Tur",
-    "org": "Packrafting.cat",
-    "id": "sergi-tur"
+  "station": {
+   "src": "hubeau",
+   "id": "K208082001",
+   "api": true
   },
-  "topo": {
-    "name": "Allier",
-    "url": null
+  "stations": [
+   {
+    "src": "hubeau",
+    "id": "K208082001",
+    "api": true,
+    "name": "Hub'Eau / Vigicrues (Francia)",
+    "url": "https://www.vigicrues.gouv.fr/station/K208082001",
+    "label": "Naussac [La Valette]"
+   },
+   {
+    "src": "rivermap",
+    "id": "33e994c8-b2a4-4f5e-bb4f-56e15b61ea56",
+    "api": true,
+    "name": "Medidor de RiverMap",
+    "label": null,
+    "url": "https://graph.rivermap.org/calibration/33e994c8-b2a4-4f5e-bb4f-56e15b61ea56"
+   }
+  ]
+ },
+ "profileRef": null,
+ "image": null,
+ "imageFull": null,
+ "gallery": null,
+ "albums": null,
+ "imageCaption": null,
+ "imageAlt": "Logo Packrafting.cat — imagen provisional",
+ "videos": null,
+ "links": {
+  "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p2-saint-etienne-du-vigan-joncheres-mapa-de-referencia-299648067",
+  "myMaps": "https://www.google.com/maps/d/viewer?mid=1u0LwsC2Vgd9462IsLB5DN5l9PGncV-0",
+  "rivermap": "https://rivermap.org/hinweise.php?id=710",
+  "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier",
+  "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/allier/parcours:1015",
+  "riverApp": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324",
+  "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648067.gpx",
+  "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648067.kml",
+  "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d5929956-2925-11e9-b3c9-df331ea9e455",
+  "trailCode": "https://thetrailcode.com/rios/allier/st-etienne-du-vigan-a-pont-de-joncheres"
+ },
+ "points": [
+  {
+   "type": "rapid",
+   "name": "ALL-WP-027 Triple Chute",
+   "grade": null,
+   "lat": 44.77755,
+   "lon": 3.80327,
+   "pk": 3.3,
+   "desc": null,
+   "src": "gpx"
   },
-  "grade": "III-IV",
-  "gmin": 3,
-  "gmax": 4,
-  "grades": [
-    {
-      "src": "Packrafting.cat",
-      "g": "III-IV",
-      "max": 4
-    },
-    {
-      "src": "Eaux-Vives",
-      "g": "III-IV",
-      "max": 4
-    },
-    {
-      "src": "RiverMap",
-      "g": "III-IV",
-      "max": 4
-    },
-    {
-      "src": "whitewater.guide",
-      "g": "III-IV",
-      "max": 4
-    }
-  ],
-  "category": "Packraft WW III-IV",
-  "kind": "river",
-  "craft": "packraft",
-  "rating": 0,
-  "ratingWW": 0,
-  "ratingScenery": 0,
-  "highlights": "Garganta encajada; rápido del S y triple salto, reconocimiento necesario.",
-  "description": "Garganta encajada; rápido del S y triple salto, reconocimiento necesario.",
-  "year": null,
-  "date": null,
-  "wikilocId": "299648067",
-  "gpxId": null,
-  "flatwater": false,
-  "verified": true,
-  "done": false,
-  "blogState": null,
-  "source": {
-    "sheet": "Rutas",
-    "row": 788
-  },
-  "flow": {
-    "gauge": "Naussac [La Valette]",
-    "gaugeUrl": "https://www.vigicrues.gouv.fr/station/K208082001",
-    "min": "7",
-    "good": "20",
-    "max": "40",
-    "units": "m³/s",
-    "ranges": [
-      {
-        "src": "Rivermap",
-        "on": "q",
-        "min": 7,
-        "gmin": 13.5,
-        "gmax": 30,
-        "max": 40
-      },
-      {
-        "src": "Packrafting.cat",
-        "on": "q",
-        "min": 7,
-        "gmin": null,
-        "gmax": null,
-        "max": null
-      }
-    ],
-    "station": {
-      "src": "hubeau",
-      "id": "K208082001",
-      "api": true
-    },
-    "stations": [
-      {
-        "src": "hubeau",
-        "id": "K208082001",
-        "api": true,
-        "name": "Hub'Eau / Vigicrues (Francia)",
-        "url": "https://www.vigicrues.gouv.fr/station/K208082001",
-        "label": "Naussac [La Valette]"
-      },
-      {
-        "src": "rivermap",
-        "id": "33e994c8-b2a4-4f5e-bb4f-56e15b61ea56",
-        "api": true,
-        "name": "Medidor de RiverMap",
-        "label": null,
-        "url": "https://graph.rivermap.org/calibration/33e994c8-b2a4-4f5e-bb4f-56e15b61ea56"
-      }
-    ]
-  },
-  "profileRef": null,
-  "image": null,
-  "imageFull": null,
-  "gallery": null,
-  "albums": null,
-  "imageCaption": null,
-  "imageAlt": "Logo Packrafting.cat — imagen provisional",
-  "videos": null,
-  "links": {
-    "wikiloc": "https://www.wikiloc.com/kayaking-canoeing-trails/packraft-rio-allier-p2-saint-etienne-du-vigan-joncheres-mapa-de-referencia-299648067",
-    "myMaps": "https://www.google.com/maps/d/viewer?mid=1u0LwsC2Vgd9462IsLB5DN5l9PGncV-0",
-    "rivermap": "https://rivermap.org/hinweise.php?id=710",
-    "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/allier",
-    "eauxVivesSection": "https://www.eauxvives.org/fr/rivieres/voir/allier/parcours:1015",
-    "riverApp": "https://www.riverapp.net/en/river/52a0c9fee4b03f58295e7324",
-    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648067.gpx",
-    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/api/gpx/299648067.kml",
-    "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d5929956-2925-11e9-b3c9-df331ea9e455",
-    "trailCode": "https://thetrailcode.com/rios/allier/st-etienne-du-vigan-a-pont-de-joncheres"
-  },
-  "points": [
-    {
-      "type": "rapid",
-      "name": "ALL-WP-027 Triple Chute",
-      "grade": null,
-      "lat": 44.77755,
-      "lon": 3.80327,
-      "pk": 3.3,
-      "desc": null,
-      "src": "gpx"
-    },
-    {
-      "type": "bridge",
-      "name": "ALL-WP-048 Pont de Jonchères – referencia CNL",
-      "grade": null,
-      "lat": 44.79317,
-      "lon": 3.78806,
-      "pk": 5.61,
-      "desc": null,
-      "src": "gpx"
-    }
-  ],
-  "zones": [
-    "Auvernia-Ródano-Alpes",
-    "Haute-Loire",
-    "Occitania",
-    "Lozère"
-  ],
-  "countries": null,
-  "track": {
-    "km": 5.64,
-    "matched": true,
-    "source": "gpx"
-  },
-  "page": "/rios/allier/p2-saint-etienne-du-vigan-joncheres/",
-  "engagement": null,
-  "split": null,
-  "profile": {
-    "km": 5.6,
-    "drop": 43,
-    "grad": 7.5,
-    "top": 14.7,
-    "src": "gpx"
-  },
-  "durationEst": null
+  {
+   "type": "bridge",
+   "name": "ALL-WP-048 Pont de Jonchères – referencia CNL",
+   "grade": null,
+   "lat": 44.79317,
+   "lon": 3.78806,
+   "pk": 5.61,
+   "desc": null,
+   "src": "gpx"
+  }
+ ],
+ "zones": [
+  "Auvernia-Ródano-Alpes",
+  "Haute-Loire",
+  "Occitania",
+  "Lozère"
+ ],
+ "countries": null,
+ "track": {
+  "km": 5.64,
+  "matched": true,
+  "source": "gpx"
+ },
+ "page": "/rios/allier/p2-saint-etienne-du-vigan-joncheres/",
+ "engagement": null,
+ "split": null,
+ "profile": {
+  "km": 5.6,
+  "drop": 43,
+  "grad": 7.5,
+  "top": 14.7,
+  "src": "gpx"
+ },
+ "durationEst": null,
+ "shuttle": {
+  "car": {
+   "km": 6.9,
+   "min": 11
+  }
+ }
 }
