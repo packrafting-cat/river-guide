@@ -36,3 +36,6 @@
 @media (hover: none) { [data-teclas] { display: none; } }
 /* Cuánto falta para que pueda proponer. */
 #aprende { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: #e8f1ef; font-size: 14px; } #aprende progress { flex: 0 1 160px; height: 8px; accent-color: #0d6f6a; } #aprende b { white-space: nowrap; } #aprende span { flex: 1 1 260px; } #aprende button { min-height: 40px; padding: 4px 12px; font-weight: 600; background: #0d6f6a; color: #fff; }
+/* Un día revisado: una sola línea. */
+.dia.pl { margin-top: 4px; scroll-margin-top: 60px; } .doblez { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px; padding: 0 12px; border-radius: 6px; background: #e6eef0; color: #1d2b33; font-size: 13px; font-weight: 400; text-align: left; } .doblez b { font-weight: 600; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } .doblez span { flex: none; color: #52626d; } .doblez::after { content: "▾"; margin-left: auto; }
+.pie-dia { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } .pie-dia .rev { min-height: 40px; padding: 4px 16px; font-size: 14px; background: #e6eef0; color: #0a4f6e; } @media (hover: none) { .doblez { min-height: 40px; } .pie-dia button { min-height: 44px !important; } }

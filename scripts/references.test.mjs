@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
-import { medals, podiums, years } from '../public/js/podios-model.js';
+import { medals, packrafters, podiums, years } from '../public/js/podios-model.js';
 import { onRequest } from '../functions/api/referencias/[[path]].js';
 import { ensureAuth, openSession } from '../functions/_lib/auth.js';
 import { ensureDescents } from '../functions/_lib/descents.js';
@@ -18,6 +18,22 @@ test('medallas: empates compartidos, sin podio si empatan más de tres, y nada c
   assert.equal(m({ a: 5, b: 5, c: 3, d: 2 }), 'a1 b1 c3');
   assert.equal(m({ a: 5, b: 4, c: 3, d: 3, e: 1 }), 'a1 b2 c3 d3');
   assert.equal(m({ a: 2, b: 1, c: 1, d: 1, e: 1 }), 'a1'); assert.equal(m({ a: 0 }), '');
+});
+test('podios: la clasificación completa sigue donde acaban las medallas, sin repetir ni perder a nadie', () => {
+  const people = ['a', 'b', 'c', 'd', 'e', 'f'].map((id) => ({ id })), out = (n) => {
+    const e = Object.entries(n).flatMap(([p, k]) => Array.from({ length: k }, (_, i) => ({ id: `t${i}`, d: '2026-01-02', r: 'Ésera', c: 'España', k: 1, n: 1, p: [p] })));
+    const { list, rest } = podiums(e, [], people, 2026).find((x) => x.id === 'descents');
+    return [list, rest].map((l) => l.map((x) => `${x.id}${x.place}`).join(' '));
+  };
+  assert.deepEqual(out({ a: 5, b: 4, c: 3, d: 2, e: 2, f: 1 }), ['a1 b2 c3', 'd4 e4 f6']);
+  assert.deepEqual(out({ a: 3, b: 2, c: 2, d: 2, e: 2, f: 1 }), ['a1', 'b2 c2 d2 e2 f6'], 'si empatan más de tres, no hay medalla, pero sí puesto');
+  assert.deepEqual(out({ a: 3, b: 2 }), ['a1 b2', '']);
+});
+test('packrafters del año: puesto medio de todos los podios; desempatan los km y, si no, comparten escalón', () => {
+  const b = (id, o) => ({ id, list: [], rest: Object.entries(o).map(([k, [place, v]]) => ({ id: k, place, v })) }), out = (...x) => packrafters(x).map((p) => `${p.id}${p.place} ${p.mean}`);
+  assert.deepEqual(out(b('km', { a: [1, 9], b: [2, 8], c: [3, 7], d: [4, 1] }), b('rivers', { b: [1, 5], a: [2, 4], c: [3, 3] }), b('expeditions', {})), ['a1 1.5', 'b2 1.5', 'c3 3'], 'a gana por km; d, sin ríos, cuenta como cuarto');
+  assert.deepEqual(out(b('km', { a: [1, 9], b: [1, 9], c: [3, 7], d: [4, 1] })), ['a1 1', 'b1 1', 'c3 3']);
+  assert.deepEqual(packrafters([]), []);
 });
 test('podios: quien administra no compite, las visitas no cuentan y solo salen perfiles públicos', () => {
   const people = [{ id: 'jefe', owner: 1 }, { id: 'ana' }, { id: 'leo' }];

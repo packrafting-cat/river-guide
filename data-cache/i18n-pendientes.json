@@ -1,10 +1,10 @@
 {
- "pages": 6240,
- "missing": 6159,
+ "pages": 6242,
+ "missing": 6163,
  "list": [
   {
    "t": "Menú",
-   "pages": 5146,
+   "pages": 5148,
    "langs": [
     "en",
     "ca",
@@ -16,7 +16,7 @@
   },
   {
    "t": "Remanso",
-   "pages": 5141,
+   "pages": 5143,
    "langs": [
     "en",
     "ca",
@@ -1239,6 +1239,18 @@
    "example": "/rios/ara/paso-de-la-chicane/"
   },
   {
+   "t": "Alvaro",
+   "pages": 23,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/alvaro/"
+  },
+  {
    "t": "Chris",
    "pages": 23,
    "langs": [
@@ -2053,18 +2065,6 @@
     "pl"
    ],
    "example": "/rios/mar/ampolla-far-del-fangar-mejilloneras-badia/"
-  },
-  {
-   "t": "Alvaro",
-   "pages": 17,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/alvaro/"
   },
   {
    "t": "Edu Porras",

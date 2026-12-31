@@ -2,7 +2,8 @@
 
 /**
  * page: apartado al que se entra · show: lo que queda a la vista (varios selectores = lo que ocupan juntos) · open: lo que se
- * abre mientras dura el paso (filtros, capas, ficha, menu, web, cuenta) · top: hasta dónde se baja la página · name: su enlace en el menú
+ * abre mientras dura el paso (filtros, capas, meteo, ficha, menu, web, cuenta) · top: hasta dónde se baja la página · name: su enlace en el menú
+ * clear: oscurece menos el resto, porque lo que se explica se ve en todo el mapa
  * out: botón que abre otra web en otra pestaña · party: el final, con la escena animada y cómo apoyar la guía; no señala nada.
  */
 export const STEPS = [
@@ -11,6 +12,7 @@ export const STEPS = [
   { page: '/', show: ['.searchbox'], title: 'El buscador', text: 'Escribe un río, un tramo o una región y elige un resultado para ir directo.' },
   { page: '/', show: ['#filters'], open: 'filtros', title: 'Los filtros', text: 'Acota por país, región, cuenca, dificultad o tipo. Con «Caudal ahora» ves solo los ríos que están como los buscas.' },
   { page: '/', show: ['.leaflet-control-layers'], open: 'capas', title: 'Las capas', text: 'Cambia el mapa de fondo y elige qué se dibuja encima: el caudal actual, los trazados, los puntos de inicio…' },
+  { page: '/', show: ['.rain-btn', '#rain-bar'], open: 'meteo', clear: 1, title: 'La meteo', text: 'Con el botón de la nube pintas en el mapa la lluvia y el viento. Lluvia: la que ya ha caído, medida por radar, y la prevista. Viento: medio o rachas, con flechas que dicen hacia dónde sopla. Mueve la barra para cambiar de día u hora.' },
   { page: '/', show: ['#detail'], open: 'ficha', title: 'La ficha de un tramo', text: 'Lo que necesitas antes de bajar: caudal, dificultad, peligros y cómo llegar. También puedes guardar el río, seguirlo o avisar de un peligro.' },
   { page: '/', show: ['#mainnav'], open: 'menu', title: 'El menú', text: 'Desde aquí llegas a los demás apartados. Vamos a entrar en cada uno.' },
   { page: '/guia/', name: 1, top: '#regiones', title: 'Guía y regiones', text: 'La portada de la guía. Explora los ríos por países y regiones, mira los mejor valorados y encuentra recursos para preparar el descenso.' },

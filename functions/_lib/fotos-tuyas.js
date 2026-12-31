@@ -14,6 +14,7 @@ import { EMAIL_TABLES, indexes, open as openEmail } from './emails.js';
 import { VIVA, ensureFoton } from './foton.js';
 import { ensureLinks, fichaOf, roster } from './links.js';
 import { MAIL_TABLES, dayText, mailLang, mailReady, sendMail } from './mail.js';
+import { ocultas } from './ocultas.js';
 import { notifyAdmins, pushTo, saveMessage, schema } from './push.js';
 
 const HOURS = [19, 22], PEOPLE = 2, MAX_MAILS = 40, SHOWN = 3;
@@ -41,8 +42,8 @@ function porNombre(list) {
 /** Todas las fotos con alguien puesto, con las fichas de quien sale. Las descartadas y las escondidas de la app no se enseñan. */
 async function conGente(db) {
   await ensureFoton(db); await ensureTuyas(db);
-  const [{ results }, { list }] = await Promise.all([db.prepare(`SELECT s.src, s.w, s.h, s.t, s.donde, s.quien FROM foto_top s WHERE s.quien <> '[]' AND s.nivel <> -1 AND s.oculta = 0 AND ${VIVA} ORDER BY s.t DESC`).all(), roster(db)]), de = porNombre(list);
-  return results.map(({ quien, ...f }) => ({ ...f, ids: [...new Set(JSON.parse(quien).map((n) => de.get(nameKey(n))).filter(Boolean))] }));
+  const [{ results }, { list }, oculta] = await Promise.all([db.prepare(`SELECT s.src, s.w, s.h, s.t, s.donde, s.quien FROM foto_top s WHERE s.quien <> '[]' AND s.nivel <> -1 AND s.oculta = 0 AND ${VIVA} ORDER BY s.t DESC`).all(), roster(db), ocultas(db)]), de = porNombre(list);
+  return results.filter((f) => !oculta(f)).map(({ quien, ...f }) => ({ ...f, ids: [...new Set(JSON.parse(quien).map((n) => de.get(nameKey(n))).filter(Boolean))] }));
 }
 /** Para «Mi guía»: las suyas, menos las que ha dicho que no son. */
 export async function fotosDe(db, uid) {

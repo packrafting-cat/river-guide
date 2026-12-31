@@ -99,8 +99,7 @@
     "https://lh3.googleusercontent.com/pw/AP1GczOL0QnlPHFBtSNXO1dQMxx7B9u7bw32qNiR8BGUa_FHiW7cDkmlJU_xUekpbXDrGDO1yxojMHAfbKWmL9lGdVkOMZUIZWyVk8kLn9hu9EdF39PliwXb"
   ],
   "albums": [
-    "https://photos.app.goo.gl/j6PhNjb16BsMYDqZ8",
-    "https://photos.app.goo.gl/Ba1wsZXyosFjnGWx5"
+    "https://photos.app.goo.gl/j6PhNjb16BsMYDqZ8"
   ],
   "imageCaption": null,
   "imageAlt": null,
@@ -115,7 +114,6 @@
     "wikiloc": "https://loc.wiki/t/298060101?wa=sc",
     "myMaps": "https://www.google.com/maps/d/viewer?mid=1A6H4CDrM9_Clez2CsTt4EoWJwTQEnlU",
     "photos": "https://photos.app.goo.gl/j6PhNjb16BsMYDqZ8",
-    "photos2": "https://photos.app.goo.gl/Ba1wsZXyosFjnGWx5",
     "gpx": "https://drive.google.com/uc?export=download&id=1onXFwglTWMXn3N2s4LvczQTwynOcV0L9",
     "kml": "https://drive.google.com/uc?export=download&id=1eeB4cuKcGTADjFck9i2or7UClo3YqFTH",
     "trailCode": "https://thetrailcode.com/rios/alaknanda/rampur-a-ramkund-snan-ghat"
@@ -136,9 +134,10 @@
     "eagle",
     "matau",
     "naina",
-    "amit"
+    "amit",
+    "francesco-sali",
+    "alvaro"
   ],
-  "companionsOthers": 1,
   "points": [
     {
       "type": "rapid",

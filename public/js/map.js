@@ -11,7 +11,7 @@ import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml
 import { shuttleHtml } from './lanzadera.js?v=2';
 import { mountFlow, hasLiveFlow, mountFlowStatus } from './flow-live.js?v=23';
 import { dashItem, dashText, noteText, starButton } from './nota-caudal.js?v=1';
-import { MORE, baseLayer, mainLayers, mapName } from './fondos.js';
+import { DEFAULT_MAP, MORE, baseLayer, mainLayers, mapName } from './fondos.js';
 import { DEFAULTS, layersReset, getSettings, setSettings, fmtDist } from './settings.js?v=3';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=7';
 import { hit } from './hit.js?v=3';
@@ -91,7 +91,7 @@ function syncUrl() {
 const mains = mainLayers(L);
 /** Fondo del desplegable (mapas de cada país), si se ha elegido uno. */
 let extraBase = MORE.includes(SET.base) ? baseLayer(L, SET.base) : null;
-const map = L.map('map', { zoomControl: false, layers: [extraBase || mains.byId[SET.base] || mains.byId.topo], worldCopyJump: true })
+const map = L.map('map', { zoomControl: false, layers: [extraBase || mains.byId[SET.base] || mains.byId[DEFAULT_MAP]], worldCopyJump: true })
   .setView(CONFIG.initialView.center, CONFIG.initialView.zoom);
 L.control.zoom({ position: 'bottomright' }).addTo(map);
 L.control.scale({ imperial: false, position: 'bottomright' }).addTo(map);
@@ -556,13 +556,13 @@ layersControl.addTo(map);
     const id = sel.value;
     dropExtra();
     for (const l of Object.values(mains.byId)) map.removeLayer(l);
-    if (id) map.addLayer(extraBase = baseLayer(L, id)); else map.addLayer(mains.byId.topo);
-    setSettings({ base: id || 'topo' });
+    if (id) map.addLayer(extraBase = baseLayer(L, id)); else map.addLayer(mains.byId[DEFAULT_MAP]);
+    setSettings({ base: id || DEFAULT_MAP });
     sel.blur();
   });
   map.on('baselayerchange', (e) => {
     dropExtra(); sel.value = '';
-    setSettings({ base: Object.keys(mains.byId).find((id) => mains.byId[id] === e.layer) || 'topo' });
+    setSettings({ base: Object.keys(mains.byId).find((id) => mains.byId[id] === e.layer) || DEFAULT_MAP });
   });
 }
 // Lo que se elige en la bienvenida (bienvenida-mapa.js) se ve al momento. Poner o quitar la capa basta: los avisos de Leaflet hacen el resto.

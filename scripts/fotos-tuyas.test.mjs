@@ -43,7 +43,9 @@ test('una vez al día, todas juntas, por campana, push y email; sin nuevas, nada
   assert.deepEqual(w.bell('angel').map((x) => x.title), ['📸 Hay 2 fotos nuevas tuyas', '📸 Hay una foto nueva tuya']); assert.doesNotMatch(w.mails[0].TextPart, /solo para recuperar/);
 });
 test('no avisa de las descartadas, de las escondidas de la app, de las que se corrigen antes ni de un nombre de dos personas', async (t) => {
-  const w = await world(t); await w.pon(1, ['Angel'], { nivel: -1 }); await w.pon(2, ['Angel']); await w.pon(2, []); await w.pon(3, ['Eva']); await w.pon(4, ['Angel'], { oculta: true }); await w.tick(4);
+  const w = await world(t); await w.pon(1, ['Angel'], { nivel: -1 }); await w.pon(2, ['Angel']); await w.pon(2, []); await w.pon(3, ['Eva']); await w.pon(4, ['Angel'], { oculta: true });
+  await elegirFotos(w.db, { fotos: [{ ...foto(5), t: foto(4).t }], quien: ['Angel'] }); // la escondida, en otro álbum
+  await w.tick(4);
   assert.deepEqual([w.bell('angel').length, w.bell('eva').length, w.mails.length], [0, 0, 0]);
 });
 test('ve las suyas y «No soy yo» quita su nombre, y solo el suyo', async (t) => {

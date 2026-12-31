@@ -20,7 +20,7 @@ export const FORMAS = { mosaico: 'Mosaico', cuadros: 'Cuadrícula', tiras: 'Una 
 export const ALTOS = [72, 112, 168, 240, 340];
 /** La leyenda: [apartado, [[tecla, qué hace]]]. */
 export const TECLAS = [
-  ['En todas partes', [['F', '♥ Favorita'], ['T', '★ Top'], ['I', '★★ Imprescindible'], ['X', 'Descartar y pasar a la siguiente'], ['P', 'Calendario Packrafters'], ['S', 'Calendario Paisajes'], ['M', 'Sale un Mekong'], ['B', 'Está borrosa, y descartar'], ['O', 'Tiene otro defecto, y descartar'], ['C', 'Álbum Carnage'], ['H', 'No mostrar en la app'], ['Z', 'Deshacer'], ['J K', 'Día siguiente, día anterior'], ['N', 'Siguiente sin marcar'], ['?', 'Esta leyenda']]],
+  ['En todas partes', [['F', '♥ Favorita'], ['T', '★ Top'], ['I', '★★ Imprescindible'], ['X', 'Descartar y pasar a la siguiente'], ['P', 'Calendario Packrafters'], ['S', 'Calendario Paisajes'], ['M', 'Sale un Mekong'], ['B', 'Está borrosa, y descartar'], ['O', 'Tiene otro defecto, y descartar'], ['C', 'Álbum Carnage'], ['H', 'No mostrar en la app'], ['Z', 'Deshacer'], ['J K', 'Día siguiente, día anterior'], ['N', 'Siguiente sin marcar'], ['E', 'Día revisado: plegarlo y seguir'], ['?', 'Esta leyenda']]],
   ['En las miniaturas', [['← → ↑ ↓', 'Moverse'], ['Intro', 'Ver en grande'], ['− +', 'Tamaño'], ['V', 'Cambiar de vista']]],
   ['En grande', [['← →', 'Foto anterior, siguiente'], ['↑ ↓', 'Entre las parecidas'], ['L', 'Lupa: ver si está nítida'], ['V', 'Tira de fotos'], ['Q', 'Buscar quién sale'], ['1 a 9', 'Poner o quitar a esa persona; el 0, a la décima'], ['R', 'Los mismos de antes'], ['Esc', 'Volver a las miniaturas']]],
 ];
@@ -93,6 +93,8 @@ export function crearMarcas({ fotos = [], cals = [] } = {}) {
   for (const c of cals) Object.assign(meter(c), { cal: c.tipo, fija: c.estado === 'si' || !!c.socio });
   return { de, meter, nivel: (f) => de(f)?.nivel || 0, lista: () => [...todas] };
 }
+/** Un día revisado sale plegado, salvo que se abra; solo donde se repasan los álbumes, no en las propuestas ni en lo ya elegido. */
+export const plegado = (x, revisados, ver) => ['', 'nuevas'].includes(ver) && !!x.d && revisados.has(x.d) && !x.abierto;
 /** Si una marca entra en lo que se quiere ver. */
 export function entra(r, ver) {
   if (!r) return deAlbumes(ver);

@@ -112,6 +112,7 @@
 [data-theme=dark] :is(.exp-day,.exp-nav a){background:#213a47}
 .exp-page .sect>h2{margin:0 0 12px}
 /* Gente de la expedición: foto o iniciales, con los socios delante y con anillo. */
+.exp-off{margin:-4px 14px 10px;color:var(--muted);font-size:13px}
 .exp-faces{list-style:none;margin:0;padding:0 14px 12px;display:flex;flex-wrap:wrap;gap:8px 6px}
 .exp-faces a{display:flex;flex-direction:column;align-items:center;gap:3px;width:56px;min-height:44px;color:var(--ink);text-decoration:none;font-size:11.5px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
 .exp-av{width:40px;height:40px;border-radius:50%;overflow:hidden;display:grid;place-items:center;flex:none;background:#d5eaf0;color:#0d4f6c;font-size:14px;font-weight:700}
@@ -125,6 +126,8 @@
 .exp-logo{border-radius:8px;object-fit:contain;background:#fff;flex:none}
 .exp-by{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13.5px}
 .exp-partner{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:var(--radius);padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.exp-partner-logo{gap:16px}
+.exp-partner-logo .exp-logo{width:clamp(104px,28vw,144px);height:auto;aspect-ratio:1}
 .exp-partner h3{margin:0 0 2px;font-size:18px}
 .exp-partner p{margin:0 0 8px}
 .exp-partner h3 a{color:inherit}

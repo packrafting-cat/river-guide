@@ -272,7 +272,7 @@ function statsPage(t, site) {
 }
 
 function calendarPage(t, site) {
-  return meta(t.head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=14">\n</head>'), {
+  return meta(t.head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=16">\n</head>'), {
     title: 'Calendario y eventos · The River Guide by Packrafting.cat',
     desc: 'Encuentros, festivales, cursos y expediciones de packraft y kayak. Consulta los próximos eventos y nuestros descensos realizados.',
     url: `${site}/calendario/`,
@@ -423,7 +423,7 @@ const bigImg = (u) => (/^https:\/\/lh3\.googleusercontent\.com\//.test(u) ? u.re
 const stockExpedition = e => { const p=stockPhoto({...e,expeditionId:e.id,type:'expedicion',discipline:'packraft'});return `<figure class="event-media expedition-media"><img class="exp-img" src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy"><figcaption class="event-photo-credit">Imagen ilustrativa · <a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(p.author)}</a> · <a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener">${esc(p.license)}</a></figcaption></figure>`; };
 const expPath = (e) => `/expediciones/${encodeURIComponent(e.id)}/`;
 const EXP_COVERS = '<script type="module" src="/js/expedition-covers.js?v=4"></script>';
-const expHead = (head) => head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=14">\n</head>');
+const expHead = (head) => head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=16">\n</head>');
 const expFoot = (foot, extra = '') => foot.replace(/<script type="module" src="\/js\/indice.js[^"]*"><\/script>/, EXP_COVERS + extra);
 /** Logo de quien coorganiza: el de la pestaña «Colaboradores» o, si falta, el icono de su web. */
 const expLogo = (c, px) => { const src = c.logo || (c.web ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(new URL(c.web).hostname)}&sz=128` : ''); return src ? `<img class="exp-logo" src="${esc(src)}" alt="" width="${px}" height="${px}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''; };
@@ -493,10 +493,10 @@ export function expeditionPage(e, list, t, site, people = new Map(), { sections 
         <p class="exp-links">${e.blog ? `<a class="btn primary" href="${esc(e.blog)}" target="_blank" rel="noopener">${e.status === 'futura' ? 'Información e inscripción' : 'Crónica en el blog'}</a>` : ''}${log.length ? wasBtn('btn primary') : ''}</p>
       </div>
     </article>
-    ${withs.map((c) => `<section class="sect exp-with"><h2>Organizada con</h2><div class="exp-partner">${expLogo(c, 72)}<div><h3>${c.web ? `<a href="${esc(c.web)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name)}</h3>${c.type ? `<p class="muted">${esc(c.type)}</p>` : ''}${c.description ? `<p>${esc(c.description)}</p>` : ''}<p class="exp-links">${c.web ? `<a class="btn" href="${esc(c.web)}" target="_blank" rel="noopener">${esc(new URL(c.web).hostname.replace(/^www\./, ''))} ↗</a>` : ''}${c.instagram ? `<a class="btn" href="${esc(c.instagram)}" target="_blank" rel="noopener">Instagram ↗</a>` : ''}</p></div></div></section>`).join('')}
+    ${withs.map((c) => `<section class="sect exp-with"><h2>Organizada con</h2><div class="exp-partner${c.logo ? ' exp-partner-logo' : ''}">${expLogo(c, c.logo ? 144 : 72)}<div><h3>${c.web || c.instagram ? `<a href="${esc(c.web || c.instagram)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name)}</h3>${c.type ? `<p class="muted">${esc(c.type)}</p>` : ''}${c.description ? `<p>${esc(c.description)}</p>` : ''}<p class="exp-links">${c.web ? `<a class="btn" href="${esc(c.web)}" target="_blank" rel="noopener">${esc(new URL(c.web).hostname.replace(/^www\./, ''))} ↗</a>` : ''}${c.instagram ? `<a class="btn" href="${esc(c.instagram)}" target="_blank" rel="noopener">Instagram ↗</a>` : ''}</p></div></div></section>`).join('')}
     ${onMap.length ? `${mapBlock(onMap, { title: 'Mapa', note: 'Cada tramo con el color de su clase: línea continua, track GPS o cauce; discontinua, solo embarque y desembarque. Toca un tramo para abrir su ficha.' })}
     <p class="exp-links"><a class="btn primary" href="/?exp=${encodeURIComponent(e.id)}">Ver en el mapa</a></p>` : ''}
-    ${log.length ? `<section class="sect"><h2>Día a día</h2><ol class="exp-days">${log.map((x) => `<li class="exp-day" data-d="${x.d}" data-id="${esc(x.id)}">${day(x.d)}${row(secs.get(x.id) || x, x.k)}${gauged(x.id) ? `<div class="exp-flow" data-sid="${esc(x.id)}" data-d="${x.d}" hidden></div>` : ''}${x.p?.length ? faces(crew(x.p)) : ''}${albums(x.f, `${(secs.get(x.id) || x).r} · ${(secs.get(x.id) || x).s}`)}${collab(secs.get(x.id), x.d)}</li>`).join('')}</ol></section>` : ''}
+    ${log.length ? `<section class="sect"><h2>Día a día</h2><ol class="exp-days">${log.map((x) => `<li class="exp-day" data-d="${x.d}" data-id="${esc(x.id)}">${day(x.d)}${row(secs.get(x.id) || x, x.k)}${x.cp || (x.v && !x.p?.length) ? `<p class="exp-off">${x.cp ? 'Lo remaron los compañeros' : 'Visita, sin remar'}</p>` : ''}${gauged(x.id) ? `<div class="exp-flow" data-sid="${esc(x.id)}" data-d="${x.d}" hidden></div>` : ''}${x.p?.length ? faces(crew(x.p)) : ''}${albums(x.f, `${(secs.get(x.id) || x).r} · ${(secs.get(x.id) || x).s}`)}${collab(secs.get(x.id), x.d)}</li>`).join('')}</ol></section>` : ''}
     ${rest.length ? `<section class="sect"><h2>${log.length ? 'Otros tramos del viaje' : 'Tramos'}</h2><ol class="exp-days">${rest.map((x) => `<li class="exp-day">${row(x, x.k)}${collab(x)}</li>`).join('')}</ol></section>` : ''}
     ${club.length ? `<section class="sect"><h2>Socios de Packrafting.cat <small>${club.length}</small></h2>${faces(club, true)}</section>` : ''}
     ${others.length ? `<section class="sect"><h2>Compañeros de ruta <small>${others.length}</small></h2>${faces(others, true)}</section>` : ''}
@@ -510,7 +510,7 @@ export function expeditionPage(e, list, t, site, people = new Map(), { sections 
   </main>
   <button type="button" class="exp-share" data-share aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Compartir</span></button>
   ${onMap.length ? mapScript(onMap) : ''}
-  ` + expFoot(t.foot, `${onMap.length ? '<script type="module" src="/js/rio.js?v=6"></script>' : ''}<script type="module" src="/js/expedicion.js?v=5"></script>`);
+  ` + expFoot(t.foot, `${onMap.length ? '<script type="module" src="/js/rio.js?v=7"></script>' : ''}<script type="module" src="/js/expedicion.js?v=5"></script>`);
 }
 const EXP_MARK = '<!-- expedición generada -->';
 
@@ -714,7 +714,7 @@ function colabsPage(list, t, site) {
   const card = (c) => {
     const icon = c.logo || (c.web ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host(c.web))}&sz=64` : '');
     return `<article class="src-card col-card${c.featured ? ' col-top' : ''}" id="${esc(c.id)}">
-      <h3>${icon ? `<img src="${esc(icon)}" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}${esc(c.name)}</h3>
+      <h3>${icon ? `<img src="${esc(icon)}" alt="" width="${c.logo ? 72 : 28}" height="${c.logo ? 72 : 28}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}${esc(c.name)}</h3>
       ${c.description ? `<p>${esc(c.description)}</p>` : ''}
       ${c.together ? `<p class="muted">🤝 ${esc(c.together)}</p>` : ''}
       <p class="src-chips">${[c.type && `<span class="src-chip">${esc(c.type)}</span>`, c.zone && `<span class="src-chip">📍 ${esc(c.zone)}</span>`].filter(Boolean).join('')}</p>
@@ -874,13 +874,13 @@ export async function slalomPage(publicDir, site, sections) {
     .replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/canales.css?v=1">\n</head>');
 }
 
-/** /podios/: medallas del año (js/podios.js). */
+/** /podios/: medallas del año (js/podios.js). La vista previa al compartir es una imagen fija del podio de 2026: hay que rehacerla si cambia o al cerrar otro año. */
 export async function podiumPage(publicDir, site) {
   return shellPage(await template(publicDir, 'podios'), site, {
     path: 'podios', title: 'Podios del año', desc: 'Medallas del año entre los compañeros de Packrafting.cat: descensos, km, ríos, países, regiones y expediciones.',
     h1: 'Podios del año', lead: 'Quién ha salido más al río cada año. No hay medallas por dificultad, por caudal ni por velocidad.',
     body: `<div id="podios">${podiosWait()}</div><p class="muted">Cuentan los descensos con fecha de quienes tienen ficha pública. Quien administra la guía no compite. Si sales y no quieres, escríbenos a info@packrafting.cat.</p><section class="sect" id="actividad"><h2>Actividad en la guía</h2><p>Los ríos y tramos consultados y los días de uso se cuentan por separado, no como descensos.</p><p><a class="btn" href="/podios/actividad/">Ver el top de actividad en la guía →</a></p></section>`, script: '/js/podios.js?v=3', extra: PODIUM_TABS('podios'),
-  }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=3">\n</head>');
+  }).replace('\n  <meta name="robots" content="noindex">', '').replaceAll('/img/og-default.jpg', '/img/og-podios-2026.jpg').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=3">\n</head>');
 }
 /** /podios/actividad/: el top de uso de la guía, aparte de los descensos (js/actividad.js). */
 export async function activityPage(publicDir, site) {

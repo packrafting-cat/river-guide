@@ -1,6 +1,7 @@
 // Ficha de tramo editable «en sitio»: se ve como quedará y cada apartado se edita directamente
 // (lo que ves es lo que se guarda). La usan /proponer/ (colaboradores) y /admin/propuestas/ (validación).
 // Con pick = true, el embarque y el desembarque se marcan en el mapa (rutas sin GPX).
+import { baseLayer } from '/js/fondos.js';
 import { mountPicker } from '/js/point-picker.js?v=2';
 import { sourceList } from '/js/puntos-fuentes.js?v=4';
 import { durationText } from '/js/gpx-stats.js?v=2';
@@ -160,7 +161,7 @@ export function mountFicha(root, { fields = {}, stats = null, track = [], admin 
       } });
   } else if (window.L && track.length) { // Mapa con el track y los puntos de embarque y desembarque.
     const map = L.map(root.querySelector('#pf-map'), { scrollWheelZoom: false });
-    L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '© OpenStreetMap, SRTM | OpenTopoMap' }).addTo(map);
+    baseLayer(L).addTo(map);
     const line = L.polyline(track.map((p) => [p[0], p[1]]), { color: '#1565c0', weight: 4 }).addTo(map);
     map.fitBounds(line.getBounds(), { padding: [20, 20] });
     const mk = (lat, lon, color, kl, kn) => {

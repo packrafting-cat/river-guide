@@ -36,6 +36,11 @@ test('la ficha nunca se sale de la pantalla ni tapa lo señalado', () => {
   }
   assert.equal(place(null, { w: 366, h: 250 }, { w: 390, h: 844 }).hole, null);
 });
+test('la meteo: tras las capas, abre el botón de la nube de verdad y deja ver el mapa', () => {
+  const n = STEPS.findIndex((s) => s.open === 'meteo'), rain = read('public/js/lluvia.js');
+  assert.equal(STEPS[n - 1].open, 'capas'); assert.ok(STEPS[n].clear && read('public/css/visita.css').includes('.vs-clear'));
+  assert.ok(rain.includes("btn.className = 'rain-btn'") && rain.includes("bar.id = 'rain-bar'") && rain.includes("'aria-expanded', String(open)"));
+});
 test('acaba felicitando, sin señalar nada, con la escena de «¡Gracias!» y los enlaces de apoyo', async () => {
   assert.ok(STEPS.at(-1).party && !STEPS.at(-1).show.length); assert.equal(STEPS.filter((s) => s.party).length, 1);
   const { DROPS, SCENE } = await import('../public/js/gracias.js'), css = read('public/css/escena.css');

@@ -18,7 +18,7 @@
  *   GET    /api/calfotos/anteriores     → { 2026: { paisajes: { mes: src } } } láminas de otros años, que ven los socios · PUT lo mismo, entero
  *   GET    /api/calfotos/galeria        → { u } el álbum de favoritas de «Fotos por descensos» · PUT { u }
  *   GET    /api/calfotos/foton          → { fotos } la lista Top, marcada desde cualquier visor (public/js/foton.js) · PUT { src, si, w?, h?, t?, album?, donde?, pagina? }
- *   GET    /api/calfotos/seleccion      → { fotos: [{ src, nivel, quien… }], cals } lo elegido en /admin/favoritas/ · PUT { fotos: [{ src, w, h, t?, album?, donde?, mes? }] hasta 40, nivel?: -1 descartada, 0, 1 favorita, 2 top, 3 imprescindible, quien?: [nombres], barcos?: [marcas], defecto?: 'borrosa', 'otro' o '', oculta?: true no se enseña en la app, listas?: [álbumes propios], cal?: tipo o '' }
+ *   GET    /api/calfotos/seleccion      → { fotos: [{ src, nivel, quien… }], cals, dias: [{ dia, n }] ya revisados } lo elegido en /admin/favoritas/ · PUT { fotos: [{ src, w, h, t?, album?, donde?, mes? }] hasta 40, nivel?: -1 descartada, 0, 1 favorita, 2 top, 3 imprescindible, quien?: [nombres], barcos?: [marcas], defecto?: 'borrosa', 'otro' o '', oculta?: true no se enseña en la app, listas?: [álbumes propios], cal?: tipo o '' } · PUT { dia, revisado, n? } un día entero
  *   POST   /api/calfotos/muestras       { u: [hasta 12 fotos] } → sus copias pequeñas en JPEG, seguidas; lo que ocupa cada una, en la cabecera x-tallas (0: no se ha podido)
  *   GET    /api/calfotos/personas       → { personas: [{ name, also?, socio? }] } para «De quién es la foto». «socio», solo para responsables
  *   POST   /api/calfotos/describir      { id, otra? } → { vista } la IA describe lo que se ve; otra: true cambia la que ya hay
@@ -35,7 +35,7 @@ import { today } from '../../_lib/mensajes.js';
 import { isMember } from '../../_lib/references.js';
 import { accountId } from '../../_lib/accounts.js';
 import { dejarDeCompartir, ensureFotos, paraCalendario } from '../../_lib/fotos.js';
-import { elegirFotos, fotones, marcarFoton, seleccion } from '../../_lib/foton.js';
+import { elegirFotos, fotones, marcarFoton, revisarDia, seleccion } from '../../_lib/foton.js';
 import { leerMio } from '../../../public/js/calendario-mio-modelo.js';
 import { ANYO, CIERRE, esClave, esOpcion, leerPedido, texto } from '../../../public/js/calendario-fotos-modelo.js';
 
@@ -97,7 +97,7 @@ export async function onRequest({ request, env, params }) {
     const no = await deny(request, env, 'calendario');
     if (no) return no;
     if (id !== undefined) return json({ error: 'no encontrado' }, 404);
-    if (que === 'seleccion') return m === 'GET' ? json(await seleccion(db)) : m === 'PUT' ? dar(await elegirFotos(db, b)) : json({ error: 'método no permitido' }, 405);
+    if (que === 'seleccion') return m === 'GET' ? json(await seleccion(db)) : m === 'PUT' ? dar(await (b.dia === undefined ? elegirFotos : revisarDia)(db, b)) : json({ error: 'método no permitido' }, 405);
     if (m !== 'POST') return json({ error: 'método no permitido' }, 405);
     // Varias por petición: cada una cuenta para el límite diario de Cloudflare.
     if (!Array.isArray(b.u) || !b.u.length || b.u.length > 12) return json({ error: 'De 1 a 12 fotos.' }, 400);

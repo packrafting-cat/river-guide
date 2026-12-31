@@ -15,6 +15,7 @@ export async function ensureFoton(db) {
   await ensureFotos(db);
   await db.prepare("CREATE TABLE IF NOT EXISTS foto_top (src TEXT PRIMARY KEY, w INTEGER NOT NULL, h INTEGER NOT NULL, t INTEGER, album TEXT NOT NULL DEFAULT '', donde TEXT NOT NULL DEFAULT '', pagina TEXT NOT NULL DEFAULT '', created TEXT NOT NULL)").run();
   for (const c of ['nivel INTEGER NOT NULL DEFAULT 2', "quien TEXT NOT NULL DEFAULT '[]'", "barcos TEXT NOT NULL DEFAULT '[]'", "defecto TEXT NOT NULL DEFAULT ''", 'oculta INTEGER NOT NULL DEFAULT 0', "listas TEXT NOT NULL DEFAULT '[]'"]) await db.prepare(`ALTER TABLE foto_top ADD COLUMN ${c}`).run().catch((e) => { if (!/duplicate column/i.test(String(e?.message || e))) throw e; });
+  await db.prepare('CREATE TABLE IF NOT EXISTS foto_dias (dia TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0, created TEXT NOT NULL)').run();
   ready.add(db);
 }
 /** Las subidas a la guía solo cuentan mientras sigan compartidas: si quien la subió la quita o la esconde, sale de la lista. */
@@ -68,11 +69,12 @@ export async function marcarFoton(db, b) {
 const limpiar = (db) => db.prepare("DELETE FROM foto_top WHERE nivel = 0 AND quien = '[]' AND barcos = '[]' AND defecto = '' AND oculta = 0 AND listas = '[]'").run();
 export async function seleccion(db) {
   await ensureFoton(db); await ensureCalFotos(db);
-  const [f, c] = await Promise.all([
+  const [f, c, d] = await Promise.all([
     db.prepare(`SELECT s.src, s.w, s.h, s.t, s.album, s.donde, s.nivel, s.quien, s.barcos, s.defecto, s.oculta, s.listas FROM foto_top s WHERE ${VIVA} ORDER BY s.created DESC LIMIT 20000`).all(),
     db.prepare("SELECT src, w, h, t, album, mes, tipo, estado, uid IS NOT NULL AS socio FROM cal_fotos WHERE estado <> 'no'").all(),
+    db.prepare('SELECT dia, n FROM foto_dias').all(),
   ]);
-  return { fotos: f.results.map((x) => ({ ...x, quien: JSON.parse(x.quien), barcos: JSON.parse(x.barcos), listas: JSON.parse(x.listas) })), cals: c.results };
+  return { fotos: f.results.map((x) => ({ ...x, quien: JSON.parse(x.quien), barcos: JSON.parse(x.barcos), listas: JSON.parse(x.listas) })), cals: c.results, dias: d.results };
 }
 /** Una foto solo puede ser candidata de un calendario. Lo que ya está aceptado o propuso un socio no se toca desde aquí. */
 async function candidata(db, f, cal) {
@@ -83,6 +85,14 @@ async function candidata(db, f, cal) {
   if (c.estado === 'si' || c.uid) return 'Ya está aceptada o la propuso un socio. Cámbiala en «Candidatas».';
   await db.prepare('UPDATE cal_fotos SET estado = ?, tipo = ? WHERE id = ?').bind(cal ? 'nueva' : 'no', cal || c.tipo, c.id).run();
   return null;
+}
+/** Un día ya repasado: sale plegado en /admin/favoritas/. n: cuántas fotos tenía. */
+export async function revisarDia(db, b) {
+  if (!/^\d{4}-\d\d-\d\d$/.test(String(b.dia)) || typeof b.revisado !== 'boolean') return { error: 'Falta el día.' };
+  await ensureFoton(db);
+  if (!b.revisado) await db.prepare('DELETE FROM foto_dias WHERE dia = ?').bind(b.dia).run();
+  else await db.prepare('INSERT INTO foto_dias (dia, n, created) VALUES (?1, ?2, ?3) ON CONFLICT (dia) DO UPDATE SET n = ?2').bind(b.dia, Number.isInteger(b.n) && b.n > 0 ? b.n : 0, new Date().toISOString()).run();
+  return { ok: true };
 }
 /** { fotos: [{ src, w, h, t?, album?, donde?, mes? }], nivel?, quien?, barcos?, defecto?, oculta?, listas?, cal? }: solo cambia lo que venga. cal: 'packrafters', 'paisajes' o '' para quitarla. */
 export async function elegirFotos(db, b) {

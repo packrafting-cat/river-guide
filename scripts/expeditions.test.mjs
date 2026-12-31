@@ -17,7 +17,16 @@ test('día a día: por fecha, con los km y los álbumes de cada descenso', () =>
   assert.deepEqual(expeditionData({ ...base, ids: ['ulla', 'lor', 'deza'] }).log, [
     { d: '2026-12-27', id: 'lor', r: 'Lor', s: 'Bajo', k: 10, p: ['sergi', 'ana'], f: ['https://a/l1'] },
     { d: '2026-12-28', id: 'ulla', r: 'Ulla', s: 'T3', k: 7.9, p: ['sergi', 'ana'], f: ['https://a/u1'] },
+    { d: '2026-12-30', id: 'deza', r: 'Deza', s: 'Bajo', k: 0, f: ['https://a/visita'], v: 1 },
   ]);
+});
+test('un río que solo remaron los compañeros sale en el día a día, sin el titular y sin sumar en las cifras', () => {
+  const pindar = { id: 'pindar', r: 'Pindar', s: 'T1', d: '2026-12-29', k: 16.7, kp: 0, v: 1, cp: 1, p: ['ana'] };
+  const o = expeditionData({ ...base, entries: [...entries, pindar], ids: ['ulla', 'pindar'] });
+  assert.deepEqual(o.log.at(-1), { d: '2026-12-29', id: 'pindar', r: 'Pindar', s: 'T1', k: 16.7, p: ['ana'], v: 1, cp: 1 });
+  assert.deepEqual(o.descents.map((e) => e.id), ['ulla']);
+  const html = expeditionPage(mk('i', '2026-12-29', { log: o.log }), [], T, 'https://x');
+  assert.match(html, /Lo remaron los compañeros/);
 });
 test('un descenso aportado desde la web cuenta si iba el titular', () => {
   assert.deepEqual(expeditionData({ ...base, ids: ['lor', 'ulla', 'mino'] }).descents.map((e) => e.id), ['ulla', 'lor']);
@@ -92,4 +101,21 @@ test('«Yo estuve»: las salidas del viaje, sin repetir, y los demás días hast
   assert.deepEqual(tripPosts(posts, [{ d: '2026-12-28', id: 'ulla' }, { d: '2026-12-27', id: 'lor' }, { d: '2026-12-27', id: 'sil' }, { d: '2026-12-29', id: 'x' }]).map((o) => o.id), ['a', 'b']);
   const r = { 1: { ok: true }, 2: { ok: false, code: 'ya' }, 3: { ok: true }, 4: { ok: false, status: 429 }, 5: { ok: true } };
   assert.deepEqual(await joinRest([1, 2, 3, 4, 5], {}, async (o) => r[o]), { sent: 2, failed: [4, 5] });
+});
+
+test('organizador sin web: su nombre lleva a su Instagram', () => {
+  const e = mk('w', '2026-11-09', { with: ['wet'] }), ig = 'https://www.instagram.com/wet/';
+  assert.ok(expeditionPage(e, [e], T, 'https://x', new Map(), { partners: [{ id: 'wet', name: 'WET', instagram: ig }] }).includes(`<h3><a href="${ig}" target="_blank" rel="noopener">WET</a></h3>`));
+});
+
+test('«Visita, sin remar» solo si no hay nadie apuntado', () => {
+  const page = (x) => expeditionPage(mk('v', '2025-08-18', { log: [{ d: '2025-08-18', id: 'lor', k: 0, v: 1, ...x }] }), [], T, 'https://x');
+  assert.match(page({}), /Visita, sin remar/); assert.doesNotMatch(page({ p: ['borja'] }), /exp-off/);
+});
+
+test('organizador con logo propio: sale en grande; sin él, el icono pequeño', () => {
+  const e = mk('w', '2026-11-09', { with: ['wet'] });
+  const html = (c) => expeditionPage(e, [e], T, 'https://x', new Map(), { partners: [{ id: 'wet', name: 'WET', ...c }] });
+  assert.match(html({ logo: 'https://x/img/marcas/wet.webp' }), /exp-partner-logo"><img class="exp-logo" src="https:\/\/x\/img\/marcas\/wet\.webp" alt="" width="144"/);
+  assert.match(html({ web: 'https://wet.example/' }), /class="exp-partner"><img class="exp-logo"[^>]* width="72"/);
 });
