@@ -1,8 +1,10 @@
 // Ajustes de cada usuario (se guardan en este navegador). Los usan el mapa, las fichas y /ajustes/.
+import { DEFAULT_MAP } from './fondos.js';
+
 const KEY = 'rg-settings';
 
 export const DEFAULTS = {
-  base: 'osm', // id de fondos.js · callejero y solo caudal de entrada: prueba de Sergi, 24/12/2026 (antes, topo con puntos y trazados)
+  base: DEFAULT_MAP, // id de fondos.js · topográfico claro (Sergi, 31/12/2026; del 24 al 31/12, a prueba, el callejero)
   fade: 100, // intensidad del mapa de fondo, de 20 a 100
   layers: ['caudales'], // puntos, trazados, caudales, vueltas
   slalom: true, // capa «Canales de slalom»: aparte de layers, para que también la vea puesta quien ya tenía capas guardadas
@@ -50,6 +52,23 @@ export function migrateLayers(store) {
   } catch { return false; /* sin almacenamiento */ }
 }
 export const layersReset = typeof localStorage !== 'undefined' && migrateLayers(localStorage);
+
+/**
+ * Del 24 al 31/12/2026 el mapa de entrada fue el callejero, y cambiar cualquier otro ajuste lo dejaba guardado sin haberlo
+ * elegido. Una sola vez, ese valor se toma como «sin elegir», salvo que la cuenta tenga un fondo elegido («rg-guardado»).
+ * Los demás fondos los eligió la persona y no se tocan. Devuelve si se ha quitado.
+ */
+export function migrateBase(store) {
+  try {
+    if (store.getItem('rg-fondo-v')) return false;
+    store.setItem('rg-fondo-v', '2');
+    const s = JSON.parse(store.getItem(KEY) || 'null');
+    if (s?.base !== 'osm' || JSON.parse(store.getItem('rg-guardado') || 'null')?.doc?.set?.base) return false;
+    delete s.base; store.setItem(KEY, JSON.stringify(s));
+    return true;
+  } catch { return false; /* sin almacenamiento */ }
+}
+if (typeof localStorage !== 'undefined') migrateBase(localStorage);
 
 export function getSettings() {
   try { return merge(DEFAULTS, JSON.parse(localStorage.getItem(KEY)) || {}); } catch { return clone(DEFAULTS); }

@@ -1,6 +1,8 @@
 // Mapa para marcar el embarque y el desembarque sin GPX: tocando el mapa, arrastrando los puntos, con la
 // ubicación del móvil o pegando unas coordenadas o un enlace de Google Maps. Lo usan la ficha editable y
 // el asistente de /proponer/. También pinta el track si lo hay.
+import { DEFAULT_MAP, mainLayers } from './fondos.js';
+
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 const valid = (a, b) => {
@@ -62,10 +64,9 @@ export function mountPicker(el, { start = null, end = null, track = [], wpts = [
   if (!window.L) { hint.textContent = 'No se ha podido cargar el mapa.'; return { set() {}, get: () => pt, lookAt() {}, access() {} }; }
 
   const map = L.map($('.pk-map'), { scrollWheelZoom: false });
-  const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '© OpenStreetMap, SRTM | OpenTopoMap' });
-  const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, attribution: 'Tiles © Esri' });
-  topo.addTo(map);
-  L.control.layers({ Topográfico: topo, Satélite: sat }).addTo(map);
+  const mains = mainLayers(L);
+  mains.byId[DEFAULT_MAP].addTo(map);
+  L.control.layers(mains.named).addTo(map);
   if (track.length) L.polyline(track.map((p) => [p[0], p[1]]), { color: '#1565c0', weight: 4, interactive: false }).addTo(map);
   for (const w of wpts) L.circleMarker([w.lat, w.lon], { radius: 4, color: '#f9a825' }).bindTooltip(esc(w.name)).addTo(map);
   const line = L.polyline([], { color: '#5b6b76', weight: 2, dashArray: '4 6', interactive: false }).addTo(map);

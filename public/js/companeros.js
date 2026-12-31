@@ -6,6 +6,7 @@ import { proposeCompanion, publishLists } from './companion-proposals.js';
 import { profileWizard } from './companion-wizard.js';
 import { shareProfile } from './companion-share.js';
 import { gradeColor, gradeClass } from './config.js';
+import { baseLayer } from './fondos.js';
 import { loadIndex, esc } from './data.js';
 import { countryList } from './places.js';
 import { companionPath, companionRoute, directoryResults } from './companion-directory.js';
@@ -262,12 +263,18 @@ function renderProfile(cur, people, cal, index) {
       ${years.map((y, yi) => { const ds = days.filter((e) => e.d.startsWith(y)); return `<details class="cp-year"${yi === 0 ? ' open' : ''} data-y="${y}"><summary><b>${y}</b><span>${ds.length} descenso${ds.length > 1 ? 's' : ''} · ${fmtKm(ds.reduce((t, e) => t + kmOf(e), 0))} km · ${new Set(ds.map((e) => e.r)).size} ríos</span></summary><ol class="cp-tl">${ds.map((e) => ride(e, cur, byId, pById, riverHref)).join('')}</ol></details>`; }).join('')}
     </section>
     <section class="sect" id="cp-rios"><h2>Ríos <small>${rivers.length}</small></h2><div class="cp-river-tags">${topRivers.map(([r, n]) => `<a href="${esc(riverHref(r))}">${esc(r)}${n > 1 ? ` <small>×${n}</small>` : ''}</a>`).join('')}</div>${cur.owner ? '' : `<p class="cp-more"><a href="/rios/?con=${encodeURIComponent(cur.id)}">Ver sus ríos en el índice A–Z →</a></p>`}</section>
-    <section class="sect cp-gallery" id="cp-galeria"><div class="cp-gallery-head"><h2>Galería${cur.gallery.length ? ` <small>${cur.gallery.length}</small>` : ''}</h2><div class="cp-actions"><button class="btn" type="button" data-propose="add-photo">+ Proponer foto</button>${cur.gallery.length ? '<button class="btn btn-ghost" type="button" data-propose="remove-photo">Solicitar retirar foto</button>' : ''}</div></div>${cur.gallery.length ? `<div class="cp-gallery-grid">${cur.gallery.filter((p) => safePhoto(p.url)).map((p) => `<figure><a href="${esc(photothumb(safePhoto(p.url), 1600))}" target="_blank" rel="noopener"><img src="${esc(photothumb(safePhoto(p.url), 650))}" alt="${esc(p.title || cur.name)}" loading="lazy" referrerpolicy="no-referrer"></a>${p.title || p.credit ? `<figcaption>${esc(p.title || '')}${p.credit && p.credit !== p.title ? `<small>${esc(p.credit)}</small>` : ''}</figcaption>` : ''}</figure>`).join('')}</div>` : `<p class="muted">Todavía no hay fotos de ${esc(fn)}. ¿Tienes alguna de un descenso juntos? Propónla.</p>`}</section>
+    <section class="sect cp-gallery" id="cp-galeria">${galleryHTML(cur, fn)}</section>
     ${ctaBlock(cur)}`;
 
   tools.bind(box.querySelector('.cp-others'), cur.id);
   renderCalendar(days, cur);
   drawMap(secs).catch(() => { const el = document.getElementById('cp-map'); if (el) el.textContent = 'No se pudo cargar el mapa.'; });
+
+  // Fotos en las que el equipo ha dicho que sale: se piden al acercarse a la galería.
+  const gal = document.getElementById('cp-galeria'), paintGallery = () => { gal.innerHTML = galleryHTML(cur, fn); };
+  const more = () => fetch(`/api/companions/salen/${encodeURIComponent(cur.id)}`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j?.fotos?.length) { cur.gallery = [...cur.gallery, ...j.fotos]; paintGallery(); } }).catch(() => {});
+  if ('IntersectionObserver' in window) new IntersectionObserver((es, io) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); more(); } }, { rootMargin: '600px' }).observe(gal); else more();
+  gal.addEventListener('click', (e) => { if (!e.target.closest('[data-more-photos]')) return; cur.allPhotos = true; paintGallery(); gal.querySelectorAll('.cp-gallery-grid a')[FIRST_PHOTOS]?.focus(); });
 
   box.addEventListener('click', (e) => {
     if (e.target.closest('[data-report]')) { reportDialog({ what: `Ficha de ${cur.name}`, quote: cur.about || '' }); return; }
@@ -285,6 +292,13 @@ function renderProfile(cur, people, cal, index) {
       rivers: fav.length ? [...new Set(fav.map((s) => s.r))] : topRivers.map(([r]) => r),
     });
   });
+}
+
+const FIRST_PHOTOS = 12;
+function galleryHTML(cur, fn) {
+  const all = cur.gallery.filter((p) => safePhoto(p.url)), n = all.length, list = cur.allPhotos ? all : all.slice(0, FIRST_PHOTOS);
+  const figure = (p) => `<figure><a href="${esc(photothumb(safePhoto(p.url), 1600))}" target="_blank" rel="noopener"><img src="${esc(photothumb(safePhoto(p.url), 650))}" alt="${esc(p.title || cur.name)}" loading="lazy" referrerpolicy="no-referrer"></a>${p.title || p.credit ? `<figcaption>${esc(p.title || '')}${p.credit && p.credit !== p.title ? `<small>${esc(p.credit)}</small>` : ''}</figcaption>` : ''}</figure>`;
+  return `<div class="cp-gallery-head"><h2>Galería${n ? ` <small>${n}</small>` : ''}</h2><div class="cp-actions"><button class="btn" type="button" data-propose="add-photo">+ Proponer foto</button>${n ? '<button class="btn btn-ghost" type="button" data-propose="remove-photo">Solicitar retirar foto</button>' : ''}</div></div>${n ? `<div class="cp-gallery-grid">${list.map(figure).join('')}</div>${n > list.length ? `<p class="cp-more"><button type="button" class="btn" data-more-photos>Ver más fotos (${n - list.length})</button></p>` : ''}` : `<p class="muted">Todavía no hay fotos de ${esc(fn)}. ¿Tienes alguna de un descenso juntos? Propónla.</p>`}`;
 }
 
 function ride(e, cur, byId, pById, riverHref) {
@@ -358,15 +372,27 @@ async function drawMap(secs) {
   await loadLeaflet();
   if (map) { map.remove(); map = null; }
   map = L.map(el, { scrollWheelZoom: false });
-  L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '&copy; OpenStreetMap, SRTM | OpenTopoMap (CC-BY-SA)' }).addTo(map);
+  baseLayer(L).addTo(map);
+  // Cada tramo por su cauce (o su track GPS), como en el mapa general. Mientras llega, o si no hay, discontinua de embarque a desembarque.
+  const lines = L.featureGroup().addTo(map), pins = L.featureGroup().addTo(map);
+  const tracks = secs.some((s) => s.tr) ? fetch('/data/tracks-all.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})) : null;
   const pts = [];
   for (const s of secs) {
     if (!s.p) continue;
-    const color = s.at ? '#4fb3d9' : gradeColor(s.g1);
+    const color = s.at ? '#4fb3d9' : gradeColor(s.g1), name = `${esc(s.r)} · ${esc(s.s)}`;
+    const go = () => { location.href = `/?t=${encodeURIComponent(s.id)}`; };
     L.circleMarker(s.p, { radius: 7, color: '#fff', weight: 2, fillColor: color, fillOpacity: 1 })
-      .bindTooltip(`${s.r} · ${s.s}`).on('click', () => { location.href = `/?t=${encodeURIComponent(s.id)}`; }).addTo(map);
-    if (s.e) L.polyline([s.p, s.e], { color, weight: 3, opacity: 0.8 }).addTo(map);
-    pts.push(s.p);
+      .bindTooltip(name).on('click', go).addTo(pins);
+    const dash = s.e && L.polyline([s.p, s.e], { color, weight: 3, opacity: 0.8, dashArray: '8 7' }).bindTooltip(name, { sticky: true }).on('click', go).addTo(lines);
+    if (s.tr) tracks.then((all) => {
+      const c = all[s.id]?.c;
+      if (!c?.length) return;
+      if (dash) lines.removeLayer(dash);
+      L.polyline(c, { color: '#fff', weight: 7, opacity: 0.85, interactive: false }).addTo(lines);
+      L.polyline(c, { color, weight: 4, opacity: 0.95 }).bindTooltip(name, { sticky: true }).on('click', go).addTo(lines);
+      pins.bringToFront();
+    });
+    pts.push(s.p, ...(s.e ? [s.e] : []));
   }
   if (pts.length > 1) map.fitBounds(pts, { padding: [30, 30], maxZoom: 11 }); else if (pts.length) map.setView(pts[0], 10); else map.setView([40, 0], 4);
   map.on('focus click', () => map.scrollWheelZoom.enable());

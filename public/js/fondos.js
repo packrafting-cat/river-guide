@@ -24,6 +24,8 @@ const MAPS = {
   'basemap-de': ['Alemania · basemap.de', 'https://sgx.geodatenzentrum.de/wmts_basemapde/tile/1.0.0/de_basemapde_web_raster_farbe/default/GLOBAL_WEBMERCATOR/{z}/{y}/{x}.png', 18, link('https://basemap.de/', 'basemap.de / BKG (CC BY 4.0)'), [[47.2, 5.8], [55.1, 15.1]]],
   kartverket: ['Noruega · Kartverket', 'https://cache.kartverket.no/v1/wmts/1.0.0/topo/default/webmercator/{z}/{y}/{x}.png', 18, link('https://www.kartverket.no/', 'Kartverket (CC BY 4.0)'), [[57.8, 4], [71.4, 31.5]]],
 };
+/** El que sale de entrada en todos los mapas de la guía: el topográfico claro (Sergi, 31/12/2026). */
+export const DEFAULT_MAP = 'esri';
 export const MAIN = ['topo', 'esri', 'osm', 'sat'];
 export const MORE = Object.keys(MAPS).filter((id) => !MAIN.includes(id));
 export const mapName = (id) => MAPS[id][0];
@@ -32,9 +34,9 @@ export const isMap = (id) => Object.hasOwn(MAPS, id);
 /** Dirección de una tesela suelta de uno de los cuatro principales (la muestra de la bienvenida). */
 export const tileUrl = (id, z, x, y) => MAPS[id][1].replace('{s}', 'a').replace('{z}', z).replace('{x}', x).replace('{y}', y);
 
-/** Capa de fondo de Leaflet; con un id desconocido, el topográfico. */
+/** Capa de fondo de Leaflet; sin id o con uno desconocido, el de entrada. */
 export function baseLayer(L, id) {
-  const [, url, maxZoom, attribution, bounds] = MAPS[isMap(id) ? id : 'topo'];
+  const [, url, maxZoom, attribution, bounds] = MAPS[isMap(id) ? id : DEFAULT_MAP];
   // Fuera de las ciudades, Esri no tiene mapa más allá del 16: se amplía el último.
   const layer = L.tileLayer(url, { maxZoom, attribution, ...(id === 'esri' || id === 'gris' ? { maxNativeZoom: 16 } : {}), ...(bounds ? { bounds } : {}) });
   return bounds ? L.layerGroup([baseLayer(L, 'esri').setZIndex(0), layer.setZIndex(1)]) : layer;
