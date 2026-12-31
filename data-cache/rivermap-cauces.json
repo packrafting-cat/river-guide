@@ -59,15 +59,15 @@
   "key": "382b787e90a2",
   "status": "fail",
   "error": "el desembarque está a 1.0 km del río",
-  "tries": 1,
-  "at": "2026-12-31T11:51:15.257Z"
+  "tries": 2,
+  "at": "2026-12-31T13:53:11.665Z"
  },
  "rm-4806": {
   "key": "95d7a685f4aa",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-31T11:53:01.199Z"
+  "tries": 2,
+  "at": "2026-12-31T13:53:17.566Z"
  },
  "rm-4808": {
   "key": "9cd9f4bd1262",
@@ -101,8 +101,8 @@
   "key": "dcc22a101ab2",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 1,
-  "at": "2026-12-31T11:51:09.619Z"
+  "tries": 2,
+  "at": "2026-12-31T13:53:05.718Z"
  },
  "rm-4938": {
   "key": "9aff0ba8d752",
