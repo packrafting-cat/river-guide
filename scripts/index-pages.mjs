@@ -272,7 +272,7 @@ function statsPage(t, site) {
 }
 
 function calendarPage(t, site) {
-  return meta(t.head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=14">\n</head>'), {
+  return meta(t.head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=15">\n</head>'), {
     title: 'Calendario y eventos · The River Guide by Packrafting.cat',
     desc: 'Encuentros, festivales, cursos y expediciones de packraft y kayak. Consulta los próximos eventos y nuestros descensos realizados.',
     url: `${site}/calendario/`,
@@ -423,7 +423,7 @@ const bigImg = (u) => (/^https:\/\/lh3\.googleusercontent\.com\//.test(u) ? u.re
 const stockExpedition = e => { const p=stockPhoto({...e,expeditionId:e.id,type:'expedicion',discipline:'packraft'});return `<figure class="event-media expedition-media"><img class="exp-img" src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy"><figcaption class="event-photo-credit">Imagen ilustrativa · <a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(p.author)}</a> · <a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener">${esc(p.license)}</a></figcaption></figure>`; };
 const expPath = (e) => `/expediciones/${encodeURIComponent(e.id)}/`;
 const EXP_COVERS = '<script type="module" src="/js/expedition-covers.js?v=4"></script>';
-const expHead = (head) => head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=14">\n</head>');
+const expHead = (head) => head.replace('</head>', '<link rel="stylesheet" href="/css/eventos.css?v=15">\n</head>');
 const expFoot = (foot, extra = '') => foot.replace(/<script type="module" src="\/js\/indice.js[^"]*"><\/script>/, EXP_COVERS + extra);
 /** Logo de quien coorganiza: el de la pestaña «Colaboradores» o, si falta, el icono de su web. */
 const expLogo = (c, px) => { const src = c.logo || (c.web ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(new URL(c.web).hostname)}&sz=128` : ''); return src ? `<img class="exp-logo" src="${esc(src)}" alt="" width="${px}" height="${px}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''; };
@@ -496,7 +496,7 @@ export function expeditionPage(e, list, t, site, people = new Map(), { sections 
     ${withs.map((c) => `<section class="sect exp-with"><h2>Organizada con</h2><div class="exp-partner">${expLogo(c, 72)}<div><h3>${c.web ? `<a href="${esc(c.web)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name)}</h3>${c.type ? `<p class="muted">${esc(c.type)}</p>` : ''}${c.description ? `<p>${esc(c.description)}</p>` : ''}<p class="exp-links">${c.web ? `<a class="btn" href="${esc(c.web)}" target="_blank" rel="noopener">${esc(new URL(c.web).hostname.replace(/^www\./, ''))} ↗</a>` : ''}${c.instagram ? `<a class="btn" href="${esc(c.instagram)}" target="_blank" rel="noopener">Instagram ↗</a>` : ''}</p></div></div></section>`).join('')}
     ${onMap.length ? `${mapBlock(onMap, { title: 'Mapa', note: 'Cada tramo con el color de su clase: línea continua, track GPS o cauce; discontinua, solo embarque y desembarque. Toca un tramo para abrir su ficha.' })}
     <p class="exp-links"><a class="btn primary" href="/?exp=${encodeURIComponent(e.id)}">Ver en el mapa</a></p>` : ''}
-    ${log.length ? `<section class="sect"><h2>Día a día</h2><ol class="exp-days">${log.map((x) => `<li class="exp-day" data-d="${x.d}" data-id="${esc(x.id)}">${day(x.d)}${row(secs.get(x.id) || x, x.k)}${gauged(x.id) ? `<div class="exp-flow" data-sid="${esc(x.id)}" data-d="${x.d}" hidden></div>` : ''}${x.p?.length ? faces(crew(x.p)) : ''}${albums(x.f, `${(secs.get(x.id) || x).r} · ${(secs.get(x.id) || x).s}`)}${collab(secs.get(x.id), x.d)}</li>`).join('')}</ol></section>` : ''}
+    ${log.length ? `<section class="sect"><h2>Día a día</h2><ol class="exp-days">${log.map((x) => `<li class="exp-day" data-d="${x.d}" data-id="${esc(x.id)}">${day(x.d)}${row(secs.get(x.id) || x, x.k)}${x.v ? `<p class="exp-off">${x.cp ? 'Lo remaron los compañeros' : 'Visita, sin remar'}</p>` : ''}${gauged(x.id) ? `<div class="exp-flow" data-sid="${esc(x.id)}" data-d="${x.d}" hidden></div>` : ''}${x.p?.length ? faces(crew(x.p)) : ''}${albums(x.f, `${(secs.get(x.id) || x).r} · ${(secs.get(x.id) || x).s}`)}${collab(secs.get(x.id), x.d)}</li>`).join('')}</ol></section>` : ''}
     ${rest.length ? `<section class="sect"><h2>${log.length ? 'Otros tramos del viaje' : 'Tramos'}</h2><ol class="exp-days">${rest.map((x) => `<li class="exp-day">${row(x, x.k)}${collab(x)}</li>`).join('')}</ol></section>` : ''}
     ${club.length ? `<section class="sect"><h2>Socios de Packrafting.cat <small>${club.length}</small></h2>${faces(club, true)}</section>` : ''}
     ${others.length ? `<section class="sect"><h2>Compañeros de ruta <small>${others.length}</small></h2>${faces(others, true)}</section>` : ''}
