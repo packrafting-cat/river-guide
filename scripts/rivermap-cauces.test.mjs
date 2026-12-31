@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { routeAlongRiver, trackDoubt } from './river-tracks.mjs';
-import { withoutPath } from './rivermap-cauces.mjs';
+import { withoutPath, nameCheck } from './rivermap-cauces.mjs';
 import { placeEnds } from './auto-coords.mjs';
 
 // Río recto de norte a sur (OSM lo dibuja aguas abajo), con un nodo cada ~550 m.
@@ -30,4 +30,8 @@ test('el sitio de «Fin» da el desembarque antes de calcular el cauce, sin pisa
   assert.equal(placeEnds(l, { raw: { x: p, y: p, z: p }, fixed: ['z'] }), 1);
   assert.deepEqual(l.map((s) => s.end), [[45.05, 7], [45.1, 7], null]);
   assert.equal(l[0].auto.end, 'sitio');
+});
+test('el nombre solo se perdona en los tramos confirmados', () => {
+  assert.deepEqual(nameCheck('rm-5043'), { dataSource: 'RiverMap' });
+  assert.deepEqual(nameCheck('rm-925'), { strictTrack: true });
 });
