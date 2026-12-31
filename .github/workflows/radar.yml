@@ -1,0 +1,50 @@
+name: Radar de lluvia
+
+# Radar de las dos últimas horas (scripts/lluvia/radar.py), en la rama «datos-radar»: un solo commit, sin histórico.
+# Lo avisa la hoja cada 10 minutos (scripts/apps-script/radar-cada-10-min.gs); el horario de aquí es el respaldo, y GitHub lo retrasa.
+# En una rama de pruebas («claude/radar…») deja las imágenes en public/data/lluvia-prueba (borrarlas antes de unirla).
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  repository_dispatch:
+    types: [radar]
+  workflow_dispatch:
+  push:
+    branches: ['claude/radar*']
+    paths: ['scripts/lluvia/**', '.github/workflows/radar.yml']
+
+concurrency:
+  group: radar-${{ github.ref }}
+
+permissions:
+  contents: write
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/lluvia }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q numpy pillow h5py
+      - name: Lo que ya hay
+        env: { URL: 'https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}' }
+        run: git clone -q --depth 1 --branch datos-radar "$URL" ../datos || { git init -q ../datos; git -C ../datos remote add origin "$URL"; }
+      - run: python3 scripts/lluvia/radar.py ../datos
+      - name: Guardar para la vista previa
+        if: github.ref != 'refs/heads/main'
+        run: |
+          rm -rf public/data/lluvia-prueba; mkdir -p public/data/lluvia-prueba && cp ../datos/radar* public/data/lluvia-prueba/
+          git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -A public/data/lluvia-prueba && git commit -qm 'data: radar de prueba' && git push -q
+      - name: Guardar
+        if: github.ref == 'refs/heads/main'
+        working-directory: ../datos
+        run: |
+          git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git rev-parse -q --verify HEAD >/dev/null && git diff --cached --quiet HEAD; then echo 'Nada nuevo'; exit 0; fi
+          git checkout -q --orphan nueva && git add -A && git commit -qm "[CF-Pages-Skip] Radar $(date -u +%FT%H:%MZ)"
+          git push -q --force origin nueva:datos-radar
