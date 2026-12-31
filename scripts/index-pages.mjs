@@ -885,11 +885,11 @@ export async function podiumPage(publicDir, site) {
 /** /podios/actividad/: el top de uso de la guía, aparte de los descensos (js/actividad.js). */
 export async function activityPage(publicDir, site) {
   return shellPage(await template(publicDir, 'podios'), site, {
-    path: 'podios/actividad', title: 'Actividad en la guía', desc: 'Clasificación voluntaria del uso de River Guide: ríos y tramos consultados y días de actividad este año.',
+    path: 'podios/actividad', title: 'Actividad en la guía', desc: 'Clasificación del uso de River Guide: ríos y tramos consultados y días de actividad este año.',
     h1: 'Actividad en la guía', lead: 'Quién más usa la aplicación este año. Las consultas y los días de uso no son descensos ni dan gotas.',
-    body: `<section class="sect" id="actividad"><h2>Los más activos</h2><p>Ríos y tramos distintos consultados y días de uso este año. Participan quienes han activado el conteo y no han elegido ocultarse; nunca se muestra qué han consultado. Quien administra no compite.</p><div id="actividad-top" role="status"><p>Cargando…</p></div></section>`, script: '', extra: PODIUM_TABS('actividad'),
+    body: `<section class="sect" id="actividad"><h2>Los más activos</h2><p>Ríos y tramos distintos consultados y días de uso este año. Salen las cuentas de la guía, salvo quien se oculta o desactiva el conteo en «Mi guía»; nunca se muestra qué han consultado. Quien administra no compite.</p><div id="actividad-top" role="status"><p>Cargando…</p></div></section>`, script: '', extra: PODIUM_TABS('actividad'),
   }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=3">\n</head>')
-    .replace('<script type="module" src=""></script>', '<script type="module">import { mountActivityTop } from "/js/actividad.js?v=3"; await mountActivityTop(document.querySelector("#actividad-top"));</script>');
+    .replace('<script type="module" src=""></script>', '<script type="module">import { mountActivityTop } from "/js/actividad.js?v=4"; await mountActivityTop(document.querySelector("#actividad-top"));</script>');
 }
 
 /** /wrapped/: el resumen del año de cada compañero, en láminas para compartir (js/wrapped.js). */

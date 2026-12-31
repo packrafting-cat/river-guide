@@ -29,8 +29,8 @@ export async function sweep(db, now = Date.now()) {
   await run('preguntas', 'DELETE FROM preguntas WHERE created < ?', new Date(now - 365 * 24 * HOUR).toISOString());
   await run('fotos', "DELETE FROM fotos WHERE estado = 'subiendo' AND created < ?", new Date(now - 2 * 24 * HOUR).toISOString());
   await run('ai_use', 'DELETE FROM ai_use WHERE ts < ?', now - 24 * HOUR);
-  // Lo contado sin haberlo activado (hasta el 24/12/2026 se contaba por defecto).
-  for (const t of ['act_views', 'act_days']) await run(t, `DELETE FROM ${t} WHERE uid NOT IN (SELECT uid FROM act_people WHERE off = 0)`);
+  // Lo contado de quien lo ha desactivado (por si algo llegó mientras lo desactivaba).
+  for (const t of ['act_views', 'act_days']) await run(t, `DELETE FROM ${t} WHERE uid IN (SELECT uid FROM act_people WHERE off = 1)`);
   await limpiarEscudo(db, now).catch((e) => console.error('limpieza escudo:', e?.message));
   await tidyMeets(db).catch((e) => console.error('limpieza quedadas:', e?.message));
   await tidyNews(db, now).catch((e) => console.error('limpieza avisos a compañeros:', e?.message));

@@ -77,6 +77,12 @@ async function load() {
     can('estadisticas') && j('/api/stats?days=7'),
   ]);
   const props = can('propuestas') && await j('/api/propuestas');
+  if (me.user.role === 'owner') j('/api/actividad/admin').then((d) => { // solo lo ve el responsable
+    if (!d?.totals) return;
+    const { today, week, joined } = d.totals, n = (x, one, many) => `<b>${x}</b> ${x === 1 ? one : many}`;
+    $('#act').innerHTML = `<span>📊 <b>Actividad</b></span><span>${n(today, 'cuenta activa', 'cuentas activas')} hoy</span><span>${n(week, 'activa', 'activas')} en 7 días</span><span>${n(joined, 'alta nueva', 'altas nuevas')} en 7 días</span><a href="/admin/estadisticas/#account-activity">Ver el detalle</a><a href="/admin/revision/">Últimas aportaciones</a>`;
+    $('#act').hidden = false;
+  });
   const hoja = can('hoja') && await j('/api/hoja/summary');
   const [tp, dudas] = can('hoja') ? await Promise.all([j('/api/tipos'), j('/admin/tipos/dudas.json', { cache: 'no-store' })]) : [];
   const back = can('backlog') && await j('/api/backlog');

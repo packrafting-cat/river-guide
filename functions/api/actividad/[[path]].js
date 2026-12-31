@@ -1,7 +1,7 @@
 /**
  * Uso de la guía con cuenta (_lib/activity.js).
  *
- *   GET /api/actividad/top   → { year, people, min, lists } los más activos del año que han aceptado salir (público)
+ *   GET /api/actividad/top   → { year, people, min, lists } los más activos del año, sin quien se oculta (público)
  *   GET /api/actividad       → { on, public, show, owner, name } lo mío                                        (cuenta)
  *   PUT /api/actividad       { on, show } contar o no mi actividad, y salir o no en el top               (cuenta)
  */

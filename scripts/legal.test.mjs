@@ -37,13 +37,13 @@ test('la huella de la IP se borra antes de 7 días y lo demás no se toca', asyn
   assert.equal(await sweep(db, NOW + 3600e3), false, 'como mucho una vez cada 6 horas');
   assert.equal(await sweep(db, NOW + 6 * 3600e3), true);
 });
-test('se borra la actividad contada sin haberla activado', async () => {
+test('se borra la actividad de quien la ha desactivado; por defecto se guarda', async () => {
   const db = d1(), { sql } = db;
   await ensureActivity(db);
   sql.exec("INSERT INTO act_people VALUES ('si', 0, 0), ('no', 1, 0)");
   for (const u of ['si', 'no', 'nunca']) sql.exec(`INSERT INTO act_days VALUES ('${u}', '2026-12-23'); INSERT INTO act_views VALUES ('${u}', 2026, 'a', 'r', '2026-12-23')`);
   await sweep(db, NOW);
-  for (const t of ['act_days', 'act_views']) assert.deepEqual(sql.prepare(`SELECT uid FROM ${t}`).all().map((x) => x.uid), ['si'], t);
+  for (const t of ['act_days', 'act_views']) assert.deepEqual(sql.prepare(`SELECT uid FROM ${t}`).all().map((x) => x.uid).sort(), ['nunca', 'si'], t);
 });
 test('todos los formularios que piden datos llevan el resumen', () => {
   assert.match(dataNote('compra'), /Responsable.*borrarlos.*href="\/privacidad\/"/s);
