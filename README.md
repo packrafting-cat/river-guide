@@ -236,6 +236,10 @@ Quien sale como compañero en un descenso y tiene la cuenta enlazada con su fich
 
 El email va encendido para todas las cuentas y cada persona lo quita en «Mi guía» (tabla `mail_avisos`). A quien dio su email cuando se decía que era solo para recuperar la cuenta, el primer email le explica el cambio. Pruebas: `node --test scripts/companeros-avisos.test.mjs`.
 
+### «Hay fotos nuevas tuyas»
+
+A quien el equipo pone en una foto en `/admin/favoritas/` y tiene la cuenta enlazada con su ficha le llega un aviso, **una vez al día como mucho**, entre las 19 y las 22 h: en la campana, por push (el mismo interruptor que sus descensos) y por email, que va encendido y se quita en «Mi guía» (`mail_tuyas`; sin elegir, sigue a `mail_avisos`). Sin fotos nuevas no sale nada; las descartadas y las que tienen un nombre que vale para dos fichas no avisan; al responsable tampoco. Las ve en «Mi guía», «Fotos en las que sales» (`GET /api/fotos/tuyas`), y con «No soy yo» quita su nombre. Código: `functions/_lib/fotos-tuyas.js`. Pruebas: `node --test scripts/fotos-tuyas.test.mjs`.
+
 «Avisos en este dispositivo» se activa también en `/admin/` y en `/admin/revision/` (`public/admin/avisos-equipo.js`), que dicen cuántos dispositivos del equipo los reciben. La barra de `/admin/` enseña siempre cuánto espera revisión: `GET /api/pendiente`, con la misma cuenta que el resumen y solo de las zonas del papel de cada persona (`area` en `SOURCES`). Se actualiza tras cada cambio (`COUNTED`, en `session.js`). La bandeja separa arriba lo que se revisa ahí de lo que espera en otras páginas (`pendingSplit`, en `review-checks.js`), para que las dos cuentas cuadren. Una aportación de un tipo nuevo tiene que añadirse a `SOURCES`.
 
 ## Revisar una propuesta (/admin/propuestas/)

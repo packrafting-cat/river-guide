@@ -16,6 +16,7 @@ import { thank } from './gracias.js?v=1';
 import { mountDucks, pendingOuting } from './patos.js?v=2';
 import { mountGifts, mountRiver } from './regalos.js?v=1';
 import { gotasHtml } from './gotas.js?v=5';
+import { mountTuyas } from './fotos-tuyas.js?v=1';
 import { montarGaleria } from './fotos.js?v=10';
 import { HAZARD } from './hazards.js?v=1';
 import { profileWizard } from './companion-wizard.js';
@@ -265,7 +266,7 @@ async function render(giftNote = '', duckNote = '') {
     ${section('quiero-ir', '📌 Ríos donde quiero ir', gos.length, `<ul class="mi-list">${gos.map((id) => card(id, `<button type="button" class="btn-link" data-ungo="${esc(id)}">Quitar de la lista</button>`)).join('')}</ul>`, 'Todavía no has guardado ninguno. Pulsa «📌 Quiero ir» en la ficha de un tramo.')}
     ${section('sigo', '🔔 Tramos que sigo', follows.length, `<ul class="mi-list">${follows.map((id) => card(id, `${(st.flowFollows || []).includes(id) ? '<span class="mi-flow" title="Aviso cuando el caudal está en su punto">🌊 aviso de caudal</span> · ' : ''}<button type="button" class="btn-link" data-unfollow="${esc(id)}">Dejar de seguir</button>`)).join('')}</ul>`, 'No sigues ningún tramo. Con «🔔 Seguir» te avisamos cuando un tramo cambia, y con «🌊 Aviso de caudal», cuando está en su punto.')}
     ${me ? '<p><button type="button" class="btn" data-publish-lists>📤 Publicar mis listas en mi ficha</button></p>' : favs.length || gos.length ? '<p class="mi-foot">Estas dos listas solo las ves tú. Si tienes ficha en Compañeros de ruta, <a href="#yo">dinos quién eres</a> y podrás publicarlas en ella.</p>' : ''}`)}
-    ${panel('diario', `${meSection()}<section class="mi-me" id="mis-fotos" hidden></section>`)}
+    ${panel('diario', `${meSection()}<section class="mi-me" id="fotos-tuyas" hidden></section><section class="mi-me" id="mis-fotos" hidden></section>`)}
     ${panel('aportaciones', `${contributions(given)}<div class="mi-two">${mine.gotas ? '<section class="mi-me" id="conozco"></section>' : ''}<section class="mi-me" id="patos" hidden></section></div>${account ? '' : notices}`)}
     ${panel('gotas', `${gotasHtml(mine.gotas, mine.badges, (id) => { const s = index.get(id); return s ? `${s.r} · ${s.s}` : id; })}<div class="mi-two"><section class="mi-me" id="regalos"></section><section class="mi-me" id="rio-comun" hidden></section></div>`)}
     ${panel('cuenta', `${accountHtml}${notices}
@@ -281,6 +282,7 @@ async function render(giftNote = '', duckNote = '') {
   const parts = [mountAsks($('#preguntas'))], open = (id) => () => goSection(id);
   if ($('#actividad')) parts.push(mountActivity($('#actividad')));
   if ($('#conozco')) parts.push(mountPermission($('#conozco'), { index }));
+  if (account) parts.push(mountTuyas($('#fotos-tuyas')));
   parts.push(mountMyPhotos($('#mis-fotos'), !!account?.google));
   const patos = $('#patos');
   parts.push(mountDucks(patos, { index, account, note: duckNote, reload: (t) => render('', t).then(() => goSection('patos')) }).then(() => { patos.hidden = false; }));
