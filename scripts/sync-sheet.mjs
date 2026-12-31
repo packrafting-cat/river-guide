@@ -75,6 +75,9 @@ const SECTIONS = path.join(OUT, 'sections');
 const TRACKS = path.join(OUT, 'tracks');
 const CACHE = path.join(ROOT, 'data-cache');
 // Resultados de las auditorías externas (scripts/external, Action «Auditorías externas»).
+/** Croquis con anotaciones de cada tramo (scripts/croquis.json): los primeros de su galería. */
+const CROQUIS = (() => { try { return JSON.parse(readFileSync(path.join(ROOT, 'scripts', 'croquis.json'), 'utf8')); } catch { return {}; } })();
+const sketches = (id) => (Array.isArray(CROQUIS[id]) ? CROQUIS[id] : []).map((x) => ({ ...x, src: `${SITE}${x.src}` }));
 /** Unidad de los rangos de RiverMap según su extracto oficial, para las filas en que la hoja no la dice. */
 const RM_SECTIONS = (() => { try { return JSON.parse(readFileSync(path.join(ROOT, 'public', 'data', 'rivermap-candidatos.json'), 'utf8')).sections; } catch { return []; } })();
 const RM_UNITS = new Map(RM_SECTIONS.filter((x) => x.flow?.units).map((x) => [String(x.id), x.flow.units]));
@@ -516,7 +519,7 @@ function buildSection(get, id, sourceRow) {
     // Foto entera (sin recortar) para la ficha y versión grande para el visor.
     image: featureSrc ? lh3(featureSrc, 1600, 1600, false) : null,
     imageFull: featureSrc ? lh3(featureSrc, 2400, 2400, false) : null,
-    gallery: [...(pick?.gallery || []), ...externalGallery].length ? [...(pick?.gallery || []), ...externalGallery] : null,
+    gallery: [...sketches(id), ...(pick?.gallery || []), ...externalGallery].length ? [...sketches(id), ...(pick?.gallery || []), ...externalGallery] : null,
     // Álbumes completos de Google Fotos (para el enlace desde la galería).
     albums: pick?.gallery?.length ? [url(get('photosUrl')), url(get('photos2Url'))].filter((u) => u && /photos\.(app\.goo\.gl|google\.com)/.test(u)) : null,
     imageCaption: (hasPost || routeAuthor) ? clean(get('feature_image_caption')) || null : null,

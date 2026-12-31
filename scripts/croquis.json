@@ -1,0 +1,29 @@
+{
+  "_info": "Croquis y fotos con anotaciones de un tramo, guardados en public/img/croquis/. Salen los primeros de su galería. Lo lee scripts/sync-sheet.mjs.",
+  "mijares-tramo-despues-embalse-sitjar": [
+    {
+      "src": "/img/croquis/mijares-sitjar-1-embarque.jpg",
+      "caption": "Embarque bajo la presa de Sitjar y rápido de clase III: paso por el centro derecha. (Croquis de agosto de 2026)"
+    },
+    {
+      "src": "/img/croquis/mijares-sitjar-2-colmenar.jpg",
+      "caption": "PELIGRO: rulo que retiene en el azud de la central El Colmenar. Porteo por la orilla marcada con la línea discontinua. (Croquis de agosto de 2026)"
+    },
+    {
+      "src": "/img/croquis/mijares-sitjar-3-sin-dificultad.jpg",
+      "caption": "Paso sin dificultad. (Croquis de agosto de 2026)"
+    },
+    {
+      "src": "/img/croquis/mijares-sitjar-4-compuertas.jpg",
+      "caption": "Salida del tramo corto. Más abajo, STOP antes de las compuertas: hay que mirar cuál está abierta. (Croquis de agosto de 2026)"
+    },
+    {
+      "src": "/img/croquis/mijares-sitjar-5-azud-final.jpg",
+      "caption": "De las compuertas al azud final: la flecha marca el paso y la X, por dónde no ir. (Croquis de agosto de 2026)"
+    },
+    {
+      "src": "/img/croquis/mijares-sitjar-6-salida.jpg",
+      "caption": "Salida a pie desde el azud final hasta la valla, por la urbanización Sant Chils. (Croquis de agosto de 2026)"
+    }
+  ]
+}
