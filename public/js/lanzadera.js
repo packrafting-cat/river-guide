@@ -4,12 +4,12 @@ import { splitTransport } from './tramo-info.js?v=25';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-/** Modo → icono, texto y modo de Google Maps. En bus o tren no hay tiempo: depende del horario. */
+/** Modo → icono, cómo se dice, enlace cuando no hay tiempo y modo de Google Maps. En bus o tren no hay tiempo: depende del horario. */
 const MODES = {
-  car: ['🚗', 'Ruta en coche al embarque', 'driving'],
-  bike: ['🚲', 'Ruta en bici al embarque', 'bicycling'],
-  foot: ['🥾', 'Ruta a pie al embarque', 'walking'],
-  transit: ['🚌', 'Ruta en transporte público al embarque', 'transit'],
+  car: ['🚗', 'en coche', 'Ver la ruta en coche', 'driving'],
+  bike: ['🚲', 'en bici', 'Ver la ruta en bici', 'bicycling'],
+  foot: ['🥾', 'a pie', 'Ver la ruta a pie', 'walking'],
+  transit: ['🚌', 'en transporte público', 'Ver la ruta en transporte público', 'transit'],
 };
 export const TIMED = ['car', 'bike', 'foot'];
 const BY_TRANSPORT = {
@@ -35,7 +35,7 @@ export function shuttleModes(s) {
   return [...new Set((own.length ? own : list).map((t) => (t in BY_TRANSPORT ? BY_TRANSPORT[t] : 'car')).filter(Boolean))];
 }
 
-export const shuttleUrl = (s, mode) => `https://www.google.com/maps/dir/?api=1&origin=${s.end[0]},${s.end[1]}&destination=${s.start[0]},${s.start[1]}&travelmode=${MODES[mode][2]}`;
+export const shuttleUrl = (s, mode) => `https://www.google.com/maps/dir/?api=1&origin=${s.end[0]},${s.end[1]}&destination=${s.start[0]},${s.start[1]}&travelmode=${MODES[mode][3]}`;
 
 /** Minutos → «20 min», «1 h 30 min»: de 5 en 5 hasta dos horas y de 15 en 15 después. */
 export function minutesText(min) {
@@ -44,10 +44,12 @@ export function minutesText(min) {
 }
 
 const TIP = 'Se abre en Google Maps, del desembarque al embarque. La distancia y el tiempo son orientativos: no cuentan el tráfico, el estado de las pistas, el desnivel ni el peso del material.';
-/** Enlaces de la lanzadera, uno por modo, para debajo del transporte. fmt: función que formatea los km. */
+/** Valor de la fila «Lanzadera»: km y tiempo por tierra entre los dos puntos, uno por modo, y qué trayecto es. fmt: función que formatea los km. */
 export function shuttleHtml(s, fmt = (k) => `${String(k).replace('.', ',')} km`) {
-  return shuttleModes(s).map((m) => {
-    const x = s.shuttle?.[m];
-    return `<a class="fact-sub shuttle" href="${esc(shuttleUrl(s, m))}" target="_blank" rel="noopener" title="${TIP}"><span aria-hidden="true">${MODES[m][0]}</span> <span>${MODES[m][1]}</span>${x ? ` <span class="shuttle-t">${fmt(x.km)} · <span translate="no">≈ ${minutesText(x.min)}</span></span>` : ''} <span aria-hidden="true">↗</span></a>`;
-  }).join('');
+  const rows = shuttleModes(s).map((m) => {
+    const x = s.shuttle?.[m], [icon, how, see] = MODES[m];
+    const text = x ? `<b>${fmt(x.km)} · <span translate="no">≈ ${minutesText(x.min)}</span></b> <span>${how}</span>` : `<span>${see}</span>`;
+    return `<a class="shuttle" href="${esc(shuttleUrl(s, m))}" target="_blank" rel="noopener" title="${TIP}"><span aria-hidden="true">${icon}</span> ${text} <span aria-hidden="true">↗</span></a>`;
+  });
+  return rows.length ? `${rows.join('')}<small class="shuttle-what">Entre embarque y desembarque</small>` : '';
 }

@@ -21,8 +21,9 @@ test('el enlace va del desembarque al embarque', () => {
 });
 test('tiempo redondeado, y sin tiempo queda el enlace', () => {
   assert.deepEqual([2, 21, 58, 92, 130].map(minutesText), ['5 min', '20 min', '1 h', '1 h 30 min', '2 h 15 min']);
-  assert.match(shuttleHtml({ ...s, shuttle: { car: { km: 14.2, min: 21 } } }), /14,2 km · .*≈ 20 min/);
+  assert.match(shuttleHtml({ ...s, shuttle: { car: { km: 14.2, min: 21 } } }), /14,2 km · .*≈ 20 min.*en coche.*Entre embarque y desembarque/);
   assert.doesNotMatch(shuttleHtml(s), /≈/);
+  assert.match(shuttleHtml(s), /Ver la ruta en coche/);
 });
 test('se descartan los puntos lejos del camino y los rodeos imposibles', () => {
   assert.deepEqual(readRoute(ok(18, 25), s), { km: 18, min: 25 });

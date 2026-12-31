@@ -549,8 +549,8 @@ body.detail-open .leaflet-right { right: 412px; }
 
 /* Datos del tramo: transporte y duración estimada (ficha del mapa y ficha completa) */
 .transport { white-space: normal; }
-#detail .fact-sub.shuttle, #informacion .fact-sub.shuttle { display: block; margin: 2px 0 0; padding: 4px 0; }
-.shuttle-t { font-weight: 400; color: var(--ink); white-space: nowrap; }
+.shuttle { display: block; padding: 4px 0; }
+.shuttle-what { display: block; font-size: 13px; line-height: 1.35; font-weight: 400; color: var(--muted); }
 small.est { font-weight: 500; color: var(--muted); border-bottom: 1px dotted currentColor; cursor: help; }
 .lang-sw { position: relative; margin-left: 4px; }
 .lang-btn { font: inherit; font-size: 13px; color: #d6e6ee; background: transparent; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 6px 8px; cursor: pointer; white-space: nowrap; }
