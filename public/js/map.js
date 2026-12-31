@@ -1010,7 +1010,7 @@ function detailHtml(d) {
   const facts = [
     ...characterFacts(d),
     d.transport && ['Transporte', transportHtml(d.transport)],
-    shuttleHtml(d) && ['Lanzadera', shuttleHtml(d, fmtDist)],
+    shuttleHtml(d) && ['Logística', shuttleHtml(d, fmtDist)],
     d.packrafts?.length && [d.packrafts.length > 1 ? 'Packrafts' : 'Packraft', boatsHtml(d.packrafts)],
     d.topo && ['Topo Dirk©', topoHtml(d.topo, d)],
     d.slalom && ['Track', '<span class="loop-badge" title="Campo de slalom: se rema en circuito, con embarque y desembarque en el mismo sitio. La distancia y la duración son orientativas.">🏁 Campo de slalom</span>'],

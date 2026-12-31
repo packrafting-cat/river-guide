@@ -519,7 +519,7 @@ Columnas «Tipo de río», «Tipo de kayak» y «Suministro del río» de «Ruta
 
 ## Lanzadera: del desembarque al embarque
 
-La fila «Lanzadera» de la ficha del mapa y de la completa dice los km y el tiempo por tierra entre el embarque y el desembarque, y enlaza la ruta en Google Maps en el modo que toca (`public/js/lanzadera.js`): coche, bici, a pie o transporte público. Sin transporte en la hoja, en coche. No sale en rutas circulares, campos de slalom, con los dos puntos a menos de 300 m, sin desembarque ni en avioneta.
+La fila «Logística» de la ficha del mapa y de la completa dice los km y el tiempo por tierra entre el embarque y el desembarque, y enlaza la ruta en Google Maps en el modo que toca (`public/js/lanzadera.js`): coche, bici, a pie o transporte público. Sin transporte en la hoja, en coche. No sale en rutas circulares, campos de slalom, con los dos puntos a menos de 300 m, sin desembarque ni en avioneta.
 
 - **Distancia y tiempo:** `scripts/lanzadera.mjs`, con el servidor de rutas de FOSSGIS (OSRM, datos de OpenStreetMap; sin clave). Cada ruta se pide una vez y queda en `data-cache/lanzadera.json`, por modo y puntos; al corregir un punto se vuelve a pedir. La sincronización calcula hasta 40 nuevas; su política pide como mucho una por segundo y nada de uso intensivo.
 - **Sin tiempo, solo enlace,** si un punto está a más de 400 m de un camino para ese modo o el rodeo no es creíble. El motivo queda en el mismo archivo (`no`): sirve para repasar coordenadas, aunque a veces es que el acceso acaba a pie.
