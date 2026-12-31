@@ -490,11 +490,12 @@ Repasar las fotos de los descensos y decir cuáles valen. Zona «calendario». R
 - **Quién sale** (`foto_top.quien`): se abre al marcar Packrafters. Ofrece a quien iba ese día, «Los de antes» y un buscador; siempre lo pone una persona, nunca se reconocen caras. En «Montar láminas», esos nombres entran ya puestos en la propuesta de pie.
 - **Filtros:** año, mes, río o persona, y qué ver. «Todas» y «Sin marcar» salen de los álbumes, día a día al bajar; las demás vistas, de lo ya elegido, sin abrir ningún álbum.
 - **Ayudas**, cada una se puede apagar y siempre dice cuántas esconde: borrosas u oscuras (`calidad.js`, y `medirBien` para las muy desenfocadas), no imprimibles (`uso`, el mismo filtro de «Fotos por descensos») y parecidas apiladas (menos de 2 minutos y una huella casi igual). De la pila se enseña la de más nivel o, si no hay, la más nítida. Lo ya marcado no se esconde.
+- **Aprender del criterio** (`aprender.js`, `vision.js`): con 200 fotos con nivel o descartadas, y al menos 40 de cada, aparece «Propuestas para ti». Todo corre en el navegador: MobileNetV2 (`/vendor/mobilenetv2-12/`, sobre ONNX Runtime Web) resume cada foto en 1.280 números y una regresión logística compara las que gustan con las descartadas. No reconoce personas ni manda fotos a ninguna IA. El acierto se mide con días que no ha visto; por debajo del 65 % no propone. Enseña las que puntúan como la mejor mitad de las elegidas. Vuelve a aprender cada 20 marcas, al abrir la vista. Las candidatas a calendario no cuentan como ejemplo: 278 se cargaron de golpe. Aprende de lo que marca todo el equipo, porque no se guarda quién marca cada foto.
 - **Gasto:** para medir la nitidez, las copias pequeñas pasan por `/api/calfotos/muestras` de doce en doce, porque cada petición cuenta para el límite de Cloudflare. Lo medido se recuerda en el navegador.
 - **Vistas:** mosaico, cuadrícula o una tira por día, con cinco tamaños de miniatura; en grande, tira de fotos y lupa. Se recuerdan en el navegador.
 - **Teclas:** se marca igual desde las miniaturas que en grande. La lista está en `TECLAS` (`modelo.js`) y sale como leyenda con «?» o «Teclas»: al cambiar una, cambiarla también ahí.
 
-Pruebas: `node --test scripts/favoritas.test.mjs scripts/calendario-fotos.test.mjs scripts/calendario-pie.test.mjs`.
+Pruebas: `node --test scripts/favoritas.test.mjs scripts/favoritas-aprender.test.mjs scripts/calendario-fotos.test.mjs scripts/calendario-pie.test.mjs`.
 
 ## Calendario en papel: fotos por descensos (`/admin/calendario/explorar/`)
 

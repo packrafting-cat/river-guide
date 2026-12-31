@@ -1,0 +1,1 @@
+huella.onnx: mobilenetv2-12-int8 de https://github.com/onnx/models (Apache 2.0), modificado: se ha quitado la ultima capa, la que pone nombre a las cosas, y devuelve los 1.280 numeros anteriores.
