@@ -2190,6 +2190,8 @@ export default [
   ["¿No puedes entrar?", "Can't sign in?", "No pots entrar?", "Vous n'arrivez pas à vous connecter ?", "Non riesci ad accedere?", "Nie możesz się zalogować?"],
   ["Todas las expediciones", "All expeditions", "Totes les expedicions", "Toutes les expéditions", "Tutte le spedizioni", "Wszystkie wyprawy"],
   ["Día a día", "Day by day", "Dia a dia", "Jour par jour", "Giorno per giorno", "Dzień po dniu"],
+  ["Lo remaron los compañeros", "Paddled by the rest of the group", "El van remar els companys", "Descendu par les compagnons", "Pagaiato dai compagni", "Spłynęła reszta grupy"],
+  ["Visita, sin remar", "Visited, not paddled", "Visita, sense remar", "Visite, sans naviguer", "Visita, senza pagaiare", "Odwiedzone, bez spływu"],
   ["Otros tramos del viaje", "Other sections of the trip", "Altres trams del viatge", "Autres tronçons du voyage", "Altri tratti del viaggio", "Inne odcinki wyprawy"],
   ["Crónica en el blog", "Story on the blog", "Crònica al blog", "Récit sur le blog", "Racconto sul blog", "Relacja na blogu"],
   ["Anterior", "Previous", "Anterior", "Précédente", "Precedente", "Poprzednia"],
