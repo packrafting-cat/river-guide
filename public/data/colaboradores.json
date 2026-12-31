@@ -141,5 +141,18 @@
     "logo": null,
     "zone": null,
     "order": 14
+  },
+  {
+    "id": "packraftowo",
+    "name": "Packraftowo",
+    "type": "Tienda y viajes de packraft",
+    "featured": false,
+    "description": "Con Dominik Szmajda, Bartosz Księżopolski y Agnieszka Kozłowska.",
+    "together": "Packraftariada 2026 en Georgia",
+    "web": "https://packraftowo.pl/",
+    "instagram": null,
+    "logo": null,
+    "zone": "Polonia",
+    "order": 15
   }
 ]
