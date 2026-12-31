@@ -45,7 +45,7 @@
 .bv-in { display: grid; gap: 8px; margin-bottom: 16px; } .bv-in .btn { justify-self: start; } .bv-in a { display: inline-flex; align-items: center; min-height: 44px; } .bv-in [hidden] { display: none; }
 .bv-acct form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; margin-bottom: 12px; } .bv-acct label span { display: block; margin-bottom: 4px; font-size: 14px; }
 .bv-acct input { box-sizing: border-box; width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid #7f919b; border-radius: 10px; background: transparent; color: inherit; font: inherit; font-size: 16px; }
-.bv-body .bv-acct .bv-warn { margin-bottom: 12px; } .bv-body .bv-done { font-weight: 600; } .bv-more { margin: 16px 0 12px; padding-top: 16px; border-top: 1px solid var(--line, #e2e8ec); } .bv-body .bv-more p { margin-bottom: 8px; }
+.bv-body .bv-acct .bv-warn { margin-bottom: 12px; } .bv-body .bv-done { font-weight: 600; } .bv-more { margin: 16px 0 12px; padding-top: 16px; border-top: 1px solid var(--line, #e2e8ec); } .bv-body .bv-more p { margin-bottom: 8px; } .bv-more .bv-list { margin-bottom: 8px; } .bv-more .bv-list li { padding: 4px 0; } .bv-more .bv-list div span { font-size: 14px; line-height: 1.35; }
 .bv-cr { position: absolute; left: 0; bottom: 0; padding: 0 6px; background: rgba(255, 255, 255, .85); color: #0f1f2a; font-size: 11px; line-height: 1.5; }
 .bv-layer { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; box-sizing: border-box; padding: 8px 0; cursor: pointer; }
 .bv-layer input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: #0d6f6a; } .bv-layer b, .bv-layer > span > span { display: block; } .bv-layer > span > span { font-size: 14px; line-height: 1.4; }
