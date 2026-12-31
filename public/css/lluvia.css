@@ -7,6 +7,8 @@
 .rain-bar[hidden] { display: none; }
 .rain-tabs { display: flex; gap: 4px; margin-bottom: 10px; padding: 3px; border-radius: 999px; background: var(--bg, #eef2f4); } .rain-bar [data-de][hidden] { display: none; }
 .rain-tabs button { flex: 1; min-height: 38px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; } .rain-tabs button[aria-pressed=true] { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(10, 30, 45, .25); }
+.radar-row { display: flex; align-items: center; gap: 12px; } .radar-row .rain-fade { flex: 1; min-width: 0; margin: 0; } .radar-hour > span { width: auto; } .radar-hour b { min-width: 44px; text-align: right; color: var(--ink); }
+.radar-play { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--deep); color: #fff; cursor: pointer; } .radar-play svg { width: 24px; height: 24px; fill: currentColor; }
 .wind-hour b { min-width: 96px; text-align: right; color: var(--ink); }
 .rain-pick { display: flex; flex-wrap: wrap; gap: 8px 16px; }
 .rain-g { display: flex; align-items: center; gap: 4px; } .rain-g > span { margin-right: 4px; font-weight: 600; color: var(--muted); }
@@ -41,3 +43,4 @@
 [data-theme=dark] .rain-g button { background: #0f1c24; border-color: #3a5361; } [data-theme=dark] .rain-g button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #04201e; }
 .rain-when a { color: var(--accent-ink); }
 [data-theme=dark] .rain-tabs { background: #0f1c24; } [data-theme=dark] .rain-tabs button[aria-pressed=true] { background: #2b4555; color: var(--ink); }
+[data-theme=dark] .radar-play { background: var(--accent); color: #04201e; }
