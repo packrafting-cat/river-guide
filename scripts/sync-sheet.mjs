@@ -585,7 +585,7 @@ const indexBasin = (b) => { const n = basinName(b); return n && !/^(mar|lago)\b/
 const toIndex = (s) => ({
   id: s.id, r: s.river, s: s.section, c: s.country, rg: s.region, ...indexZones(s), a: s.area, ...(s.countries ? { cs: s.countries } : {}), ...(indexBasin(s.basin) ? { cu: indexBasin(s.basin) } : {}),
   ...(s.start ? { p: s.start, e: s.end } : {}), k: s.km, g: s.grade, g0: s.gmin, g1: s.gmax,
-  t: s.kind, cr: s.craft, ...(s.flatwater ? { at: 1 } : {}), ...(s.highlights ? { hz: 1 } : {}), v: s.rating, b: s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0, ok: s.verified ? 1 : 0,
+  t: s.kind, cr: s.craft, ...(s.flatwater ? { at: 1 } : {}), ...(s.highlights ? { hz: 1 } : {}), v: s.rating, ...(s.ratingScenery ? { vp: s.ratingScenery } : {}), ...(s.ratingWW ? { vw: s.ratingWW } : {}), b: s.blogState === 'published' ? 1 : s.blogState === 'draft' ? 2 : 0, ok: s.verified ? 1 : 0,
   pi: s.putIn, to: s.takeOut, ...(s.track ? { tr: 1 } : {}), ...(s.companions?.length ? { cp: s.companions } : {}),
   ...(s.done === false ? { nr: 1 } : {}), ...(s.variants?.length ? { va: s.variants.length } : {}), ...(tagIds(s).length ? { tg: tagIds(s) } : {}), ...(isCourse(s) ? { sl: 1 } : {}),
 });
