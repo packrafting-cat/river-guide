@@ -874,13 +874,13 @@ export async function slalomPage(publicDir, site, sections) {
     .replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/canales.css?v=1">\n</head>');
 }
 
-/** /podios/: medallas del año (js/podios.js). */
+/** /podios/: medallas del año (js/podios.js). La vista previa al compartir es una imagen fija del podio de 2026: hay que rehacerla si cambia o al cerrar otro año. */
 export async function podiumPage(publicDir, site) {
   return shellPage(await template(publicDir, 'podios'), site, {
     path: 'podios', title: 'Podios del año', desc: 'Medallas del año entre los compañeros de Packrafting.cat: descensos, km, ríos, países, regiones y expediciones.',
     h1: 'Podios del año', lead: 'Quién ha salido más al río cada año. No hay medallas por dificultad, por caudal ni por velocidad.',
     body: `<div id="podios">${podiosWait()}</div><p class="muted">Cuentan los descensos con fecha de quienes tienen ficha pública. Quien administra la guía no compite. Si sales y no quieres, escríbenos a info@packrafting.cat.</p><section class="sect" id="actividad"><h2>Actividad en la guía</h2><p>Los ríos y tramos consultados y los días de uso se cuentan por separado, no como descensos.</p><p><a class="btn" href="/podios/actividad/">Ver el top de actividad en la guía →</a></p></section>`, script: '/js/podios.js?v=3', extra: PODIUM_TABS('podios'),
-  }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=3">\n</head>');
+  }).replace('\n  <meta name="robots" content="noindex">', '').replaceAll('/img/og-default.jpg', '/img/og-podios-2026.jpg').replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=3">\n</head>');
 }
 /** /podios/actividad/: el top de uso de la guía, aparte de los descensos (js/actividad.js). */
 export async function activityPage(publicDir, site) {
