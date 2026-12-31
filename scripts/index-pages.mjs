@@ -714,7 +714,7 @@ function colabsPage(list, t, site) {
   const card = (c) => {
     const icon = c.logo || (c.web ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host(c.web))}&sz=64` : '');
     return `<article class="src-card col-card${c.featured ? ' col-top' : ''}" id="${esc(c.id)}">
-      <h3>${icon ? `<img src="${esc(icon)}" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}${esc(c.name)}</h3>
+      <h3>${icon ? `<img src="${esc(icon)}" alt="" width="${c.logo ? 72 : 28}" height="${c.logo ? 72 : 28}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}${esc(c.name)}</h3>
       ${c.description ? `<p>${esc(c.description)}</p>` : ''}
       ${c.together ? `<p class="muted">🤝 ${esc(c.together)}</p>` : ''}
       <p class="src-chips">${[c.type && `<span class="src-chip">${esc(c.type)}</span>`, c.zone && `<span class="src-chip">📍 ${esc(c.zone)}</span>`].filter(Boolean).join('')}</p>
