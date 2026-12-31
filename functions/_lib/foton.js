@@ -1,6 +1,6 @@
 /**
  * Las fotos elegidas por el equipo (/admin/favoritas/) y su lista Top («Fotón», public/js/foton.js: marcar una desde cualquier visor).
- * nivel: 1 favorita, 2 top, 3 imprescindible, 0 sin nivel, -1 descartada · quien: quién sale, puesto a mano · barcos: marcas de packraft que se ven · defecto: 'borrosa', 'otro' o '' · oculta: no se enseña en la app (_lib/ocultas.js). No guarda quién la marcó.
+ * nivel: 1 favorita, 2 top, 3 imprescindible, 0 sin nivel, -1 descartada · quien: quién sale, puesto a mano · barcos: marcas de packraft que se ven · defecto: 'borrosa', 'otro' o '' · listas: álbumes propios, como Carnage · oculta: no se enseña en la app (_lib/ocultas.js). No guarda quién la marcó.
  */
 import { LH3, esAlbum } from '../../public/admin/calendario/paginas.js';
 import { TIPOS, mesDe, texto } from '../../public/js/calendario-fotos-modelo.js';
@@ -14,7 +14,7 @@ export async function ensureFoton(db) {
   if (ready.has(db)) return;
   await ensureFotos(db);
   await db.prepare("CREATE TABLE IF NOT EXISTS foto_top (src TEXT PRIMARY KEY, w INTEGER NOT NULL, h INTEGER NOT NULL, t INTEGER, album TEXT NOT NULL DEFAULT '', donde TEXT NOT NULL DEFAULT '', pagina TEXT NOT NULL DEFAULT '', created TEXT NOT NULL)").run();
-  for (const c of ['nivel INTEGER NOT NULL DEFAULT 2', "quien TEXT NOT NULL DEFAULT '[]'", "barcos TEXT NOT NULL DEFAULT '[]'", "defecto TEXT NOT NULL DEFAULT ''", 'oculta INTEGER NOT NULL DEFAULT 0']) await db.prepare(`ALTER TABLE foto_top ADD COLUMN ${c}`).run().catch((e) => { if (!/duplicate column/i.test(String(e?.message || e))) throw e; });
+  for (const c of ['nivel INTEGER NOT NULL DEFAULT 2', "quien TEXT NOT NULL DEFAULT '[]'", "barcos TEXT NOT NULL DEFAULT '[]'", "defecto TEXT NOT NULL DEFAULT ''", 'oculta INTEGER NOT NULL DEFAULT 0', "listas TEXT NOT NULL DEFAULT '[]'"]) await db.prepare(`ALTER TABLE foto_top ADD COLUMN ${c}`).run().catch((e) => { if (!/duplicate column/i.test(String(e?.message || e))) throw e; });
   ready.add(db);
 }
 /** Las subidas a la guía solo cuentan mientras sigan compartidas: si quien la subió la quita o la esconde, sale de la lista. */
@@ -65,14 +65,14 @@ export async function marcarFoton(db, b) {
 }
 
 // ------------------------------------------------------------- /admin/favoritas/
-const limpiar = (db) => db.prepare("DELETE FROM foto_top WHERE nivel = 0 AND quien = '[]' AND barcos = '[]' AND defecto = '' AND oculta = 0").run();
+const limpiar = (db) => db.prepare("DELETE FROM foto_top WHERE nivel = 0 AND quien = '[]' AND barcos = '[]' AND defecto = '' AND oculta = 0 AND listas = '[]'").run();
 export async function seleccion(db) {
   await ensureFoton(db); await ensureCalFotos(db);
   const [f, c] = await Promise.all([
-    db.prepare(`SELECT s.src, s.w, s.h, s.t, s.album, s.donde, s.nivel, s.quien, s.barcos, s.defecto, s.oculta FROM foto_top s WHERE ${VIVA} ORDER BY s.created DESC LIMIT 20000`).all(),
+    db.prepare(`SELECT s.src, s.w, s.h, s.t, s.album, s.donde, s.nivel, s.quien, s.barcos, s.defecto, s.oculta, s.listas FROM foto_top s WHERE ${VIVA} ORDER BY s.created DESC LIMIT 20000`).all(),
     db.prepare("SELECT src, w, h, t, album, mes, tipo, estado, uid IS NOT NULL AS socio FROM cal_fotos WHERE estado <> 'no'").all(),
   ]);
-  return { fotos: f.results.map((x) => ({ ...x, quien: JSON.parse(x.quien), barcos: JSON.parse(x.barcos) })), cals: c.results };
+  return { fotos: f.results.map((x) => ({ ...x, quien: JSON.parse(x.quien), barcos: JSON.parse(x.barcos), listas: JSON.parse(x.listas) })), cals: c.results };
 }
 /** Una foto solo puede ser candidata de un calendario. Lo que ya está aceptado o propuso un socio no se toca desde aquí. */
 async function candidata(db, f, cal) {
@@ -84,7 +84,7 @@ async function candidata(db, f, cal) {
   await db.prepare('UPDATE cal_fotos SET estado = ?, tipo = ? WHERE id = ?').bind(cal ? 'nueva' : 'no', cal || c.tipo, c.id).run();
   return null;
 }
-/** { fotos: [{ src, w, h, t?, album?, donde?, mes? }], nivel?, quien?, barcos?, defecto?, oculta?, cal? }: solo cambia lo que venga. cal: 'packrafters', 'paisajes' o '' para quitarla. */
+/** { fotos: [{ src, w, h, t?, album?, donde?, mes? }], nivel?, quien?, barcos?, defecto?, oculta?, listas?, cal? }: solo cambia lo que venga. cal: 'packrafters', 'paisajes' o '' para quitarla. */
 export async function elegirFotos(db, b) {
   const l = (Array.isArray(b.fotos) ? b.fotos : []).filter((f) => LH3.test(String(f?.src || '')) && lado(f.w) && lado(f.h)).map((f) => {
     const t = Number.isInteger(f.t) ? f.t : null;
@@ -96,17 +96,18 @@ export async function elegirFotos(db, b) {
   if (cal !== undefined && cal !== '' && !Object.hasOwn(TIPOS, cal)) return { error: 'Ese calendario no existe.' };
   if (b.quien !== undefined && !Array.isArray(b.quien)) return { error: 'Falta quién sale.' };
   if (b.barcos !== undefined && !Array.isArray(b.barcos)) return { error: 'Falta la marca del packraft.' };
-  const lista = (l, largo, tope) => (l ? JSON.stringify([...new Set(l.map((n) => texto(n, largo)).filter(Boolean))].slice(0, tope)) : null), quien = lista(b.quien, 60, 30), barcos = lista(b.barcos, 40, 10);
+  if (b.listas !== undefined && !Array.isArray(b.listas)) return { error: 'Falta el álbum.' };
+  const lista = (l, largo, tope) => (l ? JSON.stringify([...new Set(l.map((n) => texto(n, largo)).filter(Boolean))].slice(0, tope)) : null), quien = lista(b.quien, 60, 30), barcos = lista(b.barcos, 40, 10), listas = lista(b.listas, 40, 10);
   if (b.defecto !== undefined && !['', 'borrosa', 'otro'].includes(b.defecto)) return { error: 'Ese defecto no existe.' };
   if (b.oculta !== undefined && typeof b.oculta !== 'boolean') return { error: 'Falta si se esconde.' };
   const defecto = b.defecto ?? null, oculta = b.oculta === undefined ? null : Number(b.oculta);
-  if (nivel === null && quien === null && barcos === null && defecto === null && oculta === null && cal === undefined) return { error: 'No hay nada que cambiar.' };
+  if (nivel === null && quien === null && barcos === null && defecto === null && oculta === null && listas === null && cal === undefined) return { error: 'No hay nada que cambiar.' };
   await ensureFoton(db); await ensureCalFotos(db);
   if (cal !== undefined) for (const f of l) { const error = await candidata(db, f, cal); if (error) return { error, status: 409 }; }
-  if (nivel !== null || quien !== null || barcos !== null || defecto !== null || oculta !== null) {
+  if (nivel !== null || quien !== null || barcos !== null || defecto !== null || oculta !== null || listas !== null) {
     const at = new Date().toISOString();
-    await db.batch(l.map((f) => db.prepare("INSERT INTO foto_top (src, w, h, t, album, donde, created, nivel, quien, barcos, defecto, oculta) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, COALESCE(?8, 0), COALESCE(?9, '[]'), COALESCE(?10, '[]'), COALESCE(?11, ''), COALESCE(?12, 0)) ON CONFLICT (src) DO UPDATE SET nivel = COALESCE(?8, nivel), quien = COALESCE(?9, quien), barcos = COALESCE(?10, barcos), defecto = COALESCE(?11, defecto), oculta = COALESCE(?12, oculta)")
-      .bind(f.src, f.w, f.h, f.t, f.album, f.donde, at, nivel, quien, barcos, defecto, oculta)));
+    await db.batch(l.map((f) => db.prepare("INSERT INTO foto_top (src, w, h, t, album, donde, created, nivel, quien, barcos, defecto, oculta, listas) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, COALESCE(?8, 0), COALESCE(?9, '[]'), COALESCE(?10, '[]'), COALESCE(?11, ''), COALESCE(?12, 0), COALESCE(?13, '[]')) ON CONFLICT (src) DO UPDATE SET nivel = COALESCE(?8, nivel), quien = COALESCE(?9, quien), barcos = COALESCE(?10, barcos), defecto = COALESCE(?11, defecto), oculta = COALESCE(?12, oculta), listas = COALESCE(?13, listas)")
+      .bind(f.src, f.w, f.h, f.t, f.album, f.donde, at, nivel, quien, barcos, defecto, oculta, listas)));
     await limpiar(db); if (oculta !== null) olvidarOcultas(db);
   }
   return { ok: true };

@@ -13,4 +13,6 @@ export async function ocultas(db) {
   const es = l.length ? (f) => srcs.has(f.src || f.u) || (f.t != null && horas.has(`${f.t}|${f.w}|${f.h}`)) : NADA;
   memo.set(db, { at: Date.now(), es }); return es;
 }
+/** Para el visor, por si el navegador tiene guardada la galería: solo el final de cada dirección, que no sirve para abrir la foto. */
+export const clavesOcultas = async (db) => ({ k: (await db.prepare('SELECT src FROM foto_top WHERE oculta = 1').all().catch(() => ({ results: [] }))).results.map((x) => x.src.slice(-14)) });
 export const olvidarOcultas = (db) => memo.delete(db);

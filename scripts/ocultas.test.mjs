@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { elegirFotos } from '../functions/_lib/foton.js';
-import { ocultas } from '../functions/_lib/ocultas.js';
+import { clavesOcultas, ocultas } from '../functions/_lib/ocultas.js';
 import { publicas } from '../functions/_lib/fotos.js';
 import { onRequestGet as album } from '../functions/api/album.js';
 import { onRequest as picks } from '../functions/api/picks/[[path]].js';
@@ -28,6 +28,7 @@ test('la misma foto en otro álbum también, y no es lo mismo que descartarla', 
   const { db, sql } = base(); await pon(db, 1, true); const es = await ocultas(db);
   assert.deepEqual([es({ u: src(9), t: T + 1, w: 4000, h: 3000 }), es({ u: src(9), t: T + 1, w: 40, h: 30 }), es({ u: src(9) })], [true, false, false]);
   assert.equal(sql.prepare('SELECT nivel FROM foto_top').get().nivel, 0); assert.equal((await elegirFotos(db, { fotos: [{ src: src(1), w: 1, h: 1 }], oculta: 'si' })).error, 'Falta si se esconde.');
+  assert.deepEqual(await clavesOcultas(db), { k: [src(1).slice(-14)] });
   assert.equal((await ocultas(null))({ u: src(1) }), false);
 });
 test('galería y destacada de un tramo, y fotos subidas', async () => {
