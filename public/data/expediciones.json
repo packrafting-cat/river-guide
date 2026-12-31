@@ -3666,8 +3666,9 @@
       {
         "d": "2025-06-07",
         "id": "sesia-alpine-sprint",
-        "k": 0,
+        "k": 2.8,
         "v": 1,
+        "cp": 1,
         "p": [
           "fredy",
           "chris-cuozzo",
@@ -3698,6 +3699,7 @@
         "id": "dora-baltea-t1-courmayeur-ponte-di-legno-clase-v",
         "k": 0,
         "v": 1,
+        "cp": 1,
         "p": [
           "fredy",
           "chris-cuozzo",
@@ -3713,6 +3715,7 @@
         "id": "dora-baltea-t3-champex-pre-saint-didier-clase-iv",
         "k": 0,
         "v": 1,
+        "cp": 1,
         "p": [
           "fredy",
           "chris-cuozzo",
@@ -3728,6 +3731,7 @@
         "id": "dora-baltea-t4-pre-saint-didier-morgex-clase-iii-iv",
         "k": 0,
         "v": 1,
+        "cp": 1,
         "p": [
           "fredy",
           "chris-cuozzo",

@@ -110,6 +110,27 @@
     ]
   },
   {
+    "id": "fredy",
+    "name": "Fredy",
+    "avatar": null,
+    "role": "honor",
+    "about": "Nos abre las puertas de Govin Kayak (Galicia y Gredos) y de Rafting Ésera: el Galicia Packraft Tour, los descensos en Gredos y el Ésera.",
+    "descents": 65,
+    "days": 47,
+    "first": "2024-03-05",
+    "last": "2026-12-30",
+    "rivers": 24,
+    "km": 524,
+    "countries": [
+      "España",
+      "Italia",
+      "Francia",
+      "Portugal",
+      "Catalunya",
+      "India"
+    ]
+  },
+  {
     "id": "jules-galende",
     "name": "Jules Galende",
     "avatar": null,
@@ -126,27 +147,6 @@
       "Marruecos",
       "Francia",
       "Estados Unidos"
-    ]
-  },
-  {
-    "id": "fredy",
-    "name": "Fredy",
-    "avatar": null,
-    "role": "honor",
-    "about": "Nos abre las puertas de Govin Kayak (Galicia y Gredos) y de Rafting Ésera: el Galicia Packraft Tour, los descensos en Gredos y el Ésera.",
-    "descents": 61,
-    "days": 44,
-    "first": "2024-03-05",
-    "last": "2026-12-30",
-    "rivers": 23,
-    "km": 521,
-    "countries": [
-      "España",
-      "Italia",
-      "Francia",
-      "Portugal",
-      "Catalunya",
-      "India"
     ]
   },
   {
@@ -211,6 +211,25 @@
     ]
   },
   {
+    "id": "chris-cuozzo",
+    "name": "Chris Cuozzo",
+    "avatar": null,
+    "role": "honor",
+    "about": "Fundador de WET (Whitewater Expedition Travel): Valsesia 2025, India y el Ganges 2026.",
+    "descents": 43,
+    "days": 30,
+    "first": "2024-06-03",
+    "last": "2026-11-20",
+    "rivers": 19,
+    "km": 380,
+    "countries": [
+      "España",
+      "Italia",
+      "Francia",
+      "India"
+    ]
+  },
+  {
     "id": "carlos-izquierdo",
     "name": "Carlos Izquierdo",
     "avatar": null,
@@ -233,25 +252,6 @@
       "Montenegro",
       "Finlandia",
       "Catalunya"
-    ]
-  },
-  {
-    "id": "chris-cuozzo",
-    "name": "Chris Cuozzo",
-    "avatar": null,
-    "role": "honor",
-    "about": "Fundador de WET (Whitewater Expedition Travel): Valsesia 2025, India y el Ganges 2026.",
-    "descents": 39,
-    "days": 27,
-    "first": "2024-06-03",
-    "last": "2026-11-20",
-    "rivers": 18,
-    "km": 378,
-    "countries": [
-      "España",
-      "Italia",
-      "Francia",
-      "India"
     ]
   },
   {
@@ -399,6 +399,22 @@
     ]
   },
   {
+    "id": "javi-de-alicante",
+    "name": "Javi de Alicante",
+    "avatar": null,
+    "descents": 25,
+    "days": 16,
+    "first": "2024-06-03",
+    "last": "2026-12-27",
+    "rivers": 11,
+    "km": 163,
+    "countries": [
+      "España",
+      "Italia",
+      "Francia"
+    ]
+  },
+  {
     "id": "lluis-carbo",
     "name": "Lluís Carbó",
     "avatar": null,
@@ -466,19 +482,19 @@
     ]
   },
   {
-    "id": "javi-de-alicante",
-    "name": "Javi de Alicante",
+    "id": "alvaro",
+    "name": "Alvaro",
     "avatar": null,
     "descents": 21,
-    "days": 13,
+    "days": 18,
     "first": "2024-06-03",
-    "last": "2026-12-27",
-    "rivers": 10,
-    "km": 160,
+    "last": "2026-11-20",
+    "rivers": 12,
+    "km": 216,
     "countries": [
-      "España",
       "Italia",
-      "Francia"
+      "Francia",
+      "India"
     ]
   },
   {
@@ -548,22 +564,6 @@
       "Montenegro",
       "España",
       "Finlandia"
-    ]
-  },
-  {
-    "id": "alvaro",
-    "name": "Alvaro",
-    "avatar": null,
-    "descents": 17,
-    "days": 15,
-    "first": "2024-06-03",
-    "last": "2026-11-20",
-    "rivers": 11,
-    "km": 213,
-    "countries": [
-      "Italia",
-      "Francia",
-      "India"
     ]
   },
   {
