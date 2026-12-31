@@ -91,6 +91,10 @@
     "kml": "https://drive.google.com/uc?export=download&id=1-tHdAOT48nufMWnynUt7C4vSzsIwIcMA",
     "trailCode": "https://thetrailcode.com/rios/alaknanda/alaknanda-adventure-resort-al-puente-de-narsu-lagasari"
   },
+  "companions": [
+    "fredy",
+    "chris-cuozzo"
+  ],
   "points": [
     {
       "type": "camp",

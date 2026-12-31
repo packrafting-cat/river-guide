@@ -519,6 +519,18 @@
    "example": "/companeros/carlos-izquierdo/"
   },
   {
+   "t": "Fredy",
+   "pages": 56,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/fredy/"
+  },
+  {
    "t": "Packrafting.cat: III",
    "pages": 54,
    "langs": [
@@ -652,7 +664,7 @@
   },
   {
    "t": "Chris Cuozzo",
-   "pages": 41,
+   "pages": 42,
    "langs": [
     "en",
     "ca",
@@ -697,18 +709,6 @@
     "pl"
    ],
    "example": "/paises/italia/"
-  },
-  {
-   "t": "Fredy",
-   "pages": 37,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/fredy/"
   },
   {
    "t": "Pyrénées-Atlantiques",

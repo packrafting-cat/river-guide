@@ -73,12 +73,12 @@
     "avatar": null,
     "socio": true,
     "role": "socio",
-    "descents": 72,
-    "days": 67,
+    "descents": 73,
+    "days": 68,
     "first": "2024-12-06",
     "last": "2026-12-30",
     "rivers": 36,
-    "km": 802,
+    "km": 806,
     "countries": [
       "Francia",
       "España",
@@ -126,6 +126,27 @@
       "Marruecos",
       "Francia",
       "Estados Unidos"
+    ]
+  },
+  {
+    "id": "fredy",
+    "name": "Fredy",
+    "avatar": null,
+    "role": "honor",
+    "about": "Nos abre las puertas de Govin Kayak (Galicia y Gredos) y de Rafting Ésera: el Galicia Packraft Tour, los descensos en Gredos y el Ésera.",
+    "descents": 59,
+    "days": 42,
+    "first": "2024-03-05",
+    "last": "2026-12-30",
+    "rivers": 23,
+    "km": 488,
+    "countries": [
+      "España",
+      "Italia",
+      "Francia",
+      "Portugal",
+      "Catalunya",
+      "India"
     ]
   },
   {
@@ -220,37 +241,16 @@
     "avatar": null,
     "role": "honor",
     "about": "Fundador de WET (Whitewater Expedition Travel): Valsesia 2025, India y el Ganges 2026.",
-    "descents": 36,
-    "days": 24,
+    "descents": 37,
+    "days": 25,
     "first": "2024-06-03",
     "last": "2026-11-20",
     "rivers": 18,
-    "km": 322,
+    "km": 339,
     "countries": [
       "España",
       "Italia",
       "Francia",
-      "India"
-    ]
-  },
-  {
-    "id": "fredy",
-    "name": "Fredy",
-    "avatar": null,
-    "role": "honor",
-    "about": "Nos abre las puertas de Govin Kayak (Galicia y Gredos) y de Rafting Ésera: el Galicia Packraft Tour, los descensos en Gredos y el Ésera.",
-    "descents": 35,
-    "days": 28,
-    "first": "2024-03-08",
-    "last": "2026-12-29",
-    "rivers": 19,
-    "km": 289,
-    "countries": [
-      "España",
-      "Italia",
-      "Francia",
-      "Portugal",
-      "Catalunya",
       "India"
     ]
   },
@@ -260,12 +260,12 @@
     "avatar": null,
     "socio": true,
     "role": "socio",
-    "descents": 34,
-    "days": 22,
+    "descents": 35,
+    "days": 23,
     "first": "2023-09-02",
     "last": "2026-09-27",
     "rivers": 14,
-    "km": 414,
+    "km": 418,
     "countries": [
       "España",
       "Catalunya",
@@ -326,12 +326,12 @@
     "avatar": null,
     "socio": true,
     "role": "socio",
-    "descents": 30,
-    "days": 26,
+    "descents": 31,
+    "days": 27,
     "first": "2022-06-25",
     "last": "2026-09-27",
     "rivers": 9,
-    "km": 481,
+    "km": 485,
     "countries": [
       "España",
       "Catalunya",
@@ -1063,6 +1063,20 @@
     ]
   },
   {
+    "id": "matthew-neale",
+    "name": "Matthew Neale",
+    "avatar": null,
+    "descents": 5,
+    "days": 4,
+    "first": "2025-04-24",
+    "last": "2025-10-22",
+    "rivers": 3,
+    "km": 32,
+    "countries": [
+      "España"
+    ]
+  },
+  {
     "id": "diego-kersting",
     "name": "Diego Kersting",
     "avatar": null,
@@ -1107,20 +1121,6 @@
       "España",
       "Catalunya",
       "Francia"
-    ]
-  },
-  {
-    "id": "matthew-neale",
-    "name": "Matthew Neale",
-    "avatar": null,
-    "descents": 4,
-    "days": 3,
-    "first": "2025-04-24",
-    "last": "2025-04-26",
-    "rivers": 3,
-    "km": 28,
-    "countries": [
-      "España"
     ]
   },
   {
@@ -1359,6 +1359,20 @@
     ]
   },
   {
+    "id": "david-meneses",
+    "name": "David Meneses",
+    "avatar": null,
+    "descents": 2,
+    "days": 2,
+    "first": "2025-04-25",
+    "last": "2025-10-22",
+    "rivers": 1,
+    "km": 8,
+    "countries": [
+      "España"
+    ]
+  },
+  {
     "id": "eli",
     "name": "Eli",
     "avatar": null,
@@ -1449,20 +1463,6 @@
     "countries": [
       "España",
       "Catalunya"
-    ]
-  },
-  {
-    "id": "david-meneses",
-    "name": "David Meneses",
-    "avatar": null,
-    "descents": 1,
-    "days": 1,
-    "first": "2025-04-25",
-    "last": "2025-04-25",
-    "rivers": 1,
-    "km": 4,
-    "countries": [
-      "España"
     ]
   },
   {
