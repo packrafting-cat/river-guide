@@ -510,7 +510,7 @@ export function expeditionPage(e, list, t, site, people = new Map(), { sections 
   </main>
   <button type="button" class="exp-share" data-share aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Compartir</span></button>
   ${onMap.length ? mapScript(onMap) : ''}
-  ` + expFoot(t.foot, `${onMap.length ? '<script type="module" src="/js/rio.js?v=6"></script>' : ''}<script type="module" src="/js/expedicion.js?v=5"></script>`);
+  ` + expFoot(t.foot, `${onMap.length ? '<script type="module" src="/js/rio.js?v=7"></script>' : ''}<script type="module" src="/js/expedicion.js?v=5"></script>`);
 }
 const EXP_MARK = '<!-- expedición generada -->';
 
