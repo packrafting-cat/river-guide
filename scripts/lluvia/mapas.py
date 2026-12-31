@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
 """
-Mapas de lluvia acumulada para la capa del mapa (botón de la nube).
+Mapas de lluvia acumulada y de viento para la capa del mapa (botón de la nube).
 
   Prevista: ECMWF IFS a 9 km, de los datos abiertos de Open-Meteo en AWS (CC BY 4.0). Un mapa por cada número de días, de 1 a 10.
   Caída:    lluvia por hora medida por la red europea de radares, EUMETNET OPERA (CC BY 4.0). El servidor solo guarda unas
             40 horas, así que cada hora se añade a un histórico propio y de ahí salen las sumas de 1 a 7 días: una
             suma no sale hasta que están sus horas. (Hay un archivo desde 2012, openradar-archive, pero va con semanas de retraso.)
 
+  Viento:   el mismo modelo, a 10 m de altura: velocidad media y rachas cada 3 horas, de ahora a 3 días. La dirección va aparte, en
+            texto, para que la web dibuje las flechas.
+
 Carpeta de datos (rama «datos-lluvia», ver .github/workflows/lluvia.yml):
   mapas/  un PNG por mapa, ya en Mercator para ponerlo sobre el mapa, e index.json
   horas/  AAAAMMDDHH.npz, la hora que acaba entonces (UTC), 8 días · dias/ AAAAMMDD.npz, el total de cada día UTC
-Uso: python3 scripts/lluvia/mapas.py <carpeta de datos>
+Uso: python3 scripts/lluvia/mapas.py <carpeta de datos> [--viento]
 Pruebas: python3 -m unittest discover -s scripts/lluvia -p "test_*.py"
 """
-import glob, io, json, math, os, sys, time, urllib.error, urllib.request
+import faulthandler, glob, io, json, math, os, shutil, sys, tempfile, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 import numpy as np
@@ -28,6 +31,10 @@ PX = 20                                  # píxeles por grado de longitud
 # Límite inferior de cada clase, en mm, y su color. Por debajo de 1 mm no se pinta.
 CLASES = [(1, '#d3ecf5'), (5, '#a5d5ec'), (10, '#74b5e0'), (20, '#5a8fd2'), (30, '#6a6cc6'), (50, '#8a4db6'), (75, '#a8359c'), (100, '#8c1d6d'), (150, '#560d45')]
 SIN_RADAR = 255
+VIENTO = range(0, 73, 3)                 # horas desde ahora de cada mapa de viento
+PX_VIENTO, PX_FLECHA = 10, 5             # el modelo es de 0,1°: más píxeles no añaden nada
+# km/h, en ocres: no se confunden con la lluvia ni con los colores del caudal. Por debajo de 6 no se pinta ni lleva flecha.
+CLASES_VIENTO = [(6, '#fff1c2'), (12, '#fbdc93'), (20, '#f0b862'), (29, '#dc9040'), (39, '#b8652b'), (50, '#8a411d'), (62, '#5c2614'), (75, '#30120b')]
 
 
 # ------------------------------------------------------------------ rejilla de salida (Mercator)
@@ -126,18 +133,25 @@ def clean(mm, k=7):
         if mm[y, x] > 3 * med + 10: out[y, x] = med
     return out
 
-def classes(mm):
+def classes(mm, clases=CLASES):
     """0 = nada que pintar, 1… = clase, SIN_RADAR = sin dato."""
-    out = np.digitize(np.nan_to_num(mm, nan=0), [c[0] for c in CLASES]).astype(np.uint8)
+    out = np.digitize(np.nan_to_num(mm, nan=0), [c[0] for c in clases]).astype(np.uint8)
     out[~np.isfinite(mm)] = SIN_RADAR
     return out
 
-def png(mm, path):
+def png(mm, path, clases=CLASES):
     from PIL import Image
-    im = Image.fromarray(classes(mm), 'P'); pal, alpha = [0, 0, 0], [0]
-    for _, c in CLASES: pal += [int(c[i:i + 2], 16) for i in (1, 3, 5)]; alpha.append(255)
+    im = Image.fromarray(classes(mm, clases), 'P'); pal, alpha = [0, 0, 0], [0]
+    for _, c in clases: pal += [int(c[i:i + 2], 16) for i in (1, 3, 5)]; alpha.append(255)
     pal += [0] * (765 - len(pal)) + [90, 100, 106]; alpha += [0] * (255 - len(alpha)) + [48]
     im.putpalette(pal); im.save(path, optimize=True, transparency=bytes(alpha))
+
+
+def arrows(u, v):
+    """Hacia dónde va el viento, una letra por punto: a = norte, e = este, i = sur, m = oeste (16 rumbos). «.» = casi en calma o sin dato."""
+    kmh = np.hypot(u, v) * 3.6; ok = np.isfinite(kmh) & (np.nan_to_num(kmh) >= CLASES_VIENTO[0][0])
+    n = np.round(np.degrees(np.arctan2(np.nan_to_num(u), np.nan_to_num(v))) / 22.5).astype(int) % 16
+    return '\n'.join(''.join(r) for r in np.where(ok, np.array(list('abcdefghijklmnop'))[n], '.'))
 
 
 # ------------------------------------------------------------------ descarga
@@ -159,21 +173,50 @@ class Trozos:
     def cat_file(self, path, start=None, end=None, **_):
         return get(path, rango=f'bytes={start or 0}-{"" if end is None else end - 1}')
 
+class Bloques(Trozos):
+    """Lo mismo, de megas en megas y recordando lo bajado. El viento se guarda en trozos muy pequeños: sueltos, son cientos de
+    peticiones y más de 2 minutos por hora de viento. Vale para un solo fichero: se crea otro para cada uno."""
+    def __init__(self, tam=2 ** 20): self.tam, self.hay, self.largo = tam, {}, None
+    def size(self, path):
+        if self.largo is None: self.largo = super().size(path)
+        return self.largo
+    def cat_file(self, path, start=None, end=None, **_):
+        start, end = start or 0, self.size(path) if end is None else end
+        a, b = start // self.tam, (end - 1) // self.tam; i = a
+        while i <= b:
+            if i in self.hay: i += 1; continue
+            j = i
+            while j < b and j + 1 not in self.hay: j += 1
+            d = super().cat_file(path, i * self.tam, min((j + 1) * self.tam, self.size(path)))
+            for k in range(i, j + 1): self.hay[k] = d[(k - i) * self.tam:(k - i + 1) * self.tam]
+            i = j + 1
+        return b''.join(self.hay[k] for k in range(a, b + 1))[start - a * self.tam:end - a * self.tam]
+
 iso = lambda t: t.strftime('%Y-%m-%dT%H:%MZ')
 parse = lambda s: datetime.fromisoformat(s.replace('Z', '+00:00'))
 
-def forecast(now, out, lats, lons):
+def model():
+    """Última pasada del modelo: → (pasada, [horas], leer(hora, variables) = [valores de nuestra zona])."""
     from omfiles import OmFileReader
     j = json.loads(get(f'{OM}/latest.json')); run = parse(j['reference_time']); valid = [parse(t) for t in j['valid_times']]
-    a, b = ifs_window(); sample = ifs_sampler(lats, lons, a); fs = Trozos()
-    def one(t):
+    a, b = ifs_window(); una = Trozos()
+    def read(t, names):
         for i in range(3):
+            fs = Bloques() if len(names) > 1 else una
             try:
-                with OmFileReader.from_fsspec(fs, f'{OM}/{run:%Y/%m/%d/%H%MZ}/{t:%Y-%m-%dT%H%M}.om') as r, r.get_child_by_name('precipitation') as v:
-                    return np.nan_to_num(np.asarray(v[0, a:b] if len(v.shape) == 2 else v[a:b], np.float32).ravel())
+                with OmFileReader.from_fsspec(fs, f'{OM}/{run:%Y/%m/%d/%H%MZ}/{t:%Y-%m-%dT%H%M}.om') as r:
+                    res = []
+                    for n in names:
+                        with r.get_child_by_name(n) as v: res.append(np.asarray(v[0, a:b] if len(v.shape) == 2 else v[a:b], np.float32).ravel())
+                    return res
             except Exception:
                 if i == 2: raise
                 time.sleep(3 * (i + 1))
+    return run, valid, read
+
+def forecast(now, out, lats, lons):
+    run, valid, read = model(); a, b = ifs_window(); sample = ifs_sampler(lats, lons, a)
+    one = lambda t: np.nan_to_num(read(t, ['precipitation'])[0])
     t0, use, _ = steps(valid, now, PREVISTA[-1]); maps, total, done = [], np.zeros(b - a, np.float32), 0
     with ThreadPoolExecutor(8) as pool:
         for hours in PREVISTA:
@@ -182,6 +225,27 @@ def forecast(now, out, lats, lons):
             done = len(want); name = f'prevista-{hours}.png'; mm = sample(total); png(mm, f'{out}/{name}')
             maps.append({'id': f'p{hours}', 'tipo': 'prevista', 'horas': hours, 'img': name, 'desde': iso(t0), 'hasta': iso(end), 'max': round(float(mm.max()))})
     return {'modelo': 'ECMWF IFS 9 km', 'pasada': iso(run)}, maps
+
+def wind_times(valid, now):
+    """Horas del modelo de los mapas de viento: la última que ya ha pasado y, desde ahí, cada 3 horas."""
+    past = [t for t in valid if t <= now]; t0 = past[-1] if past else valid[0]
+    return [t for t in (t0 + timedelta(hours=h) for h in VIENTO) if t in set(valid)]
+
+def wind(now, out):
+    run, valid, read = model(); a, _ = ifs_window()
+    color, arrow = (ifs_sampler(*grid(px), a) for px in (PX_VIENTO, PX_FLECHA)); maps = []
+    get_t = lambda t: (t, read(t, ['wind_u_component_10m', 'wind_v_component_10m', 'wind_gusts_10m']))
+    with ThreadPoolExecutor(6) as pool:
+        for t, (u, v, g) in pool.map(get_t, wind_times(valid, now)):
+            if not np.isfinite(g).any(): continue  # la primera hora de una pasada no trae rachas
+            print('viento', iso(t), flush=True)
+            i = len(maps); m = {'t': iso(t), 'viento': f'viento-{i}.png', 'racha': f'racha-{i}.png', 'flechas': f'viento-{i}.txt'}
+            u2, v2 = color(u), color(v); media = np.hypot(u2, v2) * 3.6; racha = np.fmax(color(g) * 3.6, media)
+            png(media, f"{out}/{m['viento']}", CLASES_VIENTO); png(racha, f"{out}/{m['racha']}", CLASES_VIENTO)
+            with open(f"{out}/{m['flechas']}", 'w') as f: f.write(arrows(arrow(u), arrow(v)))
+            maps.append({**m, 'max': [round(float(np.nanmax(media))), round(float(np.nanmax(racha)))]})
+    if not maps: raise ValueError('sin viento en la pasada')
+    return {'pasada': iso(run), 'escala': CLASES_VIENTO, 'mapas': maps}
 
 # ------------------------------------------------------------------ histórico del radar, ya en nuestra rejilla
 def pack(path, mm):
@@ -253,8 +317,25 @@ def main(data):
         try: info, m = forecast(now, out, lats, lons); maps += m
         except Exception as e: print('::warning::previsión:', repr(e)); maps += was
     if not maps: sys.exit('Sin mapas de lluvia')
-    with open(f'{out}/index.json', 'w') as f: json.dump({'hecho': iso(now), 'limites': [[S, W], [N, E]], 'escala': CLASES, **info, 'mapas': maps}, f, ensure_ascii=False)
+    blow = old.get('viento')  # lo cambia main_wind, en su propio paso
+    with open(f'{out}/index.json', 'w') as f: json.dump({'hecho': iso(now), 'limites': [[S, W], [N, E]], 'escala': CLASES, **info, 'mapas': maps, **({'viento': blow} if blow else {})}, f, ensure_ascii=False)
     for m in maps: print(m, os.path.getsize(f"{out}/{m['img']}") // 1024, 'KB')
     print('datos:', sum(os.path.getsize(p) for p in glob.glob(f'{data}/*/*')) // 1024, 'KB')
 
-if __name__ == '__main__': main(sys.argv[1])
+def main_wind(data):
+    """Viento, cada 3 horas y en un paso aparte con límite de tiempo: si falla o se atasca, la lluvia sigue. Los mapas se hacen en otra
+    carpeta y se cambian todos a la vez: si se corta a medias, quedan los de antes, que llevan sus horas."""
+    out = f'{data}/mapas'; now = datetime.now(timezone.utc)
+    with open(f'{out}/index.json') as f: info = json.load(f)
+    old = info.get('viento')
+    if old and now - parse(old['mapas'][0]['t']) < timedelta(hours=3): print('viento: al día'); return
+    with tempfile.TemporaryDirectory() as tmp:
+        info['viento'] = wind(now, tmp)
+        for p in glob.glob(f'{out}/viento-*') + glob.glob(f'{out}/racha-*'): os.remove(p)
+        for p in glob.glob(f'{tmp}/*'): shutil.copy(p, out)
+    with open(f'{out}/index.json', 'w') as f: json.dump(info, f, ensure_ascii=False)
+    print('viento:', info['viento']['pasada'], len(info['viento']['mapas']), 'mapas', info['viento']['mapas'][0], sum(os.path.getsize(p) for p in glob.glob(f'{out}/viento-*') + glob.glob(f'{out}/racha-*')) // 1024, 'KB')
+
+if __name__ == '__main__':
+    if '--viento' in sys.argv: faulthandler.dump_traceback_later(240, repeat=True); main_wind(sys.argv[1]); faulthandler.cancel_dump_traceback_later()
+    else: main(sys.argv[1])
