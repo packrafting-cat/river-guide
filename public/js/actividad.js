@@ -18,11 +18,12 @@ export async function mountActivityTop(el) {
 export async function mountActivity(el, note = '') {
   const d = await get('/api/actividad');
   if (!d) { el.remove(); return; }
-  el.innerHTML = `<h2>📊 Tu actividad</h2><p>Contamos qué tramos distintos consultas y qué días entras en la guía, para tus insignias y el top. Está activado por defecto y lo puedes desactivar aquí. No da gotas. Administración puede ver tus cifras, aunque no salgas en el top; nunca qué has consultado.</p>
-    <div class="pd-topics"><label><input type="checkbox" name="on"${d.on ? ' checked' : ''}> <span>Contar mi actividad</span></label>
-    ${d.owner ? '' : `<label><input type="checkbox" name="hide"${d.show === false ? ' checked' : ''}> <span>No quiero aparecer en el top de los más activos</span></label>`}</div>
+  el.innerHTML = `<h2>Tu actividad</h2><div class="set-body"><div class="set-row"><p>Contamos qué tramos distintos consultas y qué días entras en la guía, para tus insignias y el top. Está activado por defecto y lo puedes desactivar aquí. No da gotas. Administración puede ver tus cifras, aunque no salgas en el top; nunca qué has consultado.</p></div>
+    <label class="set-row set-sw"><span>Contar mi actividad</span><input type="checkbox" role="switch" name="on"${d.on ? ' checked' : ''}></label>
+    ${d.owner ? '' : `<label class="set-row set-sw"><span>No quiero aparecer en el top de los más activos</span><input type="checkbox" role="switch" name="hide"${d.show === false ? ' checked' : ''}></label>`}
+    <div class="set-row is-col">
     ${d.owner ? '<p class="muted">Quien administra la guía no compite.</p>' : `<p class="muted"><span>Tu nombre y tus cifras aparecen en el top, salvo que marques la opción anterior:</span> <b translate="no">${esc(d.name)}</b></p>`}
-    <p class="ac-msg" role="status" data-amsg>${esc(note)}</p><p><a href="/podios/actividad/">Ver el top de actividad en la guía →</a></p>`;
+    <p class="ac-msg" role="status" data-amsg>${esc(note)}</p><p><a href="/podios/actividad/">Ver el top de actividad en la guía →</a></p></div></div>`;
   const on = el.querySelector('[name=on]'), hide = el.querySelector('[name=hide]');
   const warning = 'Si desactivas el conteo, no podrás participar en las funciones sociales basadas en el uso de la guía (top de actividad e insignias de actividad). Se borrará lo contado hasta ahora. ¿Continuar?';
   const save = (input) => async () => {

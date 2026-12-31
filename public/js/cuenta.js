@@ -49,12 +49,16 @@ export const loadAccount = async () => {
   return state?.account || null;
 };
 
-/** unlinked: aportaciones de este navegador que no están en la cuenta. own: rutas propuestas que ya lo están. reload: vuelve a pintar la página. */
-export function mountAccount(el, { unlinked = 0, own = [], reload }) {
+/** Hay algo que hacer o que leer en la cuenta: /mi/ abre su pestaña de entrada. */
+export const attention = () => !!(confirmCode || member || notice);
+
+/** unlinked: aportaciones de este navegador que no están en la cuenta. own: rutas propuestas que ya lo están. reload: vuelve a pintar la página.
+ *  exit: hueco del final para «Salir» y «Borrar mi cuenta». open: enseña el bloque si está en una pestaña cerrada. flag: deja una señal en la pestaña porque hay algo pendiente. */
+export function mountAccount(el, { unlinked = 0, own = [], reload, exit, open = () => {}, flag = () => {} }) {
   const a = state?.account;
   if (!state || !state.passkeys || (!a && !state.signup && !invite && !confirmCode && !member)) { el.remove(); return; }
   const $ = (s) => el.querySelector(s);
-  const say = (t, bad = true) => { const m = $('[data-msg]'); m.textContent = t; m.classList.toggle('is-bad', bad); m.classList.remove('is-good'); };
+  const say = (t, bad = true) => { const m = $('[data-msg]'); m.textContent = t; m.classList.toggle('is-bad', bad); m.classList.remove('is-good'); if (t && bad) m.scrollIntoView({ block: 'nearest' }); };
   const again = async (text = '', ok = false) => { notice = text; good = ok; await loadAccount(); await reload(); };
   /** Ejecuta una acción con el botón desactivado. Si el servidor pide confirmar quién eres, pasa la passkey y repite. */
   const act = (b, fn) => async (e) => {
@@ -68,6 +72,7 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
   const on = (s, fn) => { const b = $(s); if (b) b.onclick = act(b, fn); };
   const news = a && !notice && takeNews(); // recién creada desde «Entrar»
   if (news) { notice = news.text; good = news.ok; }
+  if (notice && el.closest('[hidden]')) open();
   const msg = `<p class="ac-msg${good ? ' is-good' : ''}" role="status" data-msg>${esc(notice)}</p>`; notice = ''; good = false;
   if (show) { show = false; setTimeout(() => el.scrollIntoView({ block: 'center' })); }
 
@@ -127,15 +132,15 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
     return;
   }
   if (!a) {
-    el.innerHTML = `<h2>👤 Tu cuenta</h2>
+    el.innerHTML = `<div class="ac-out"><div><h2>👤 Tu cuenta</h2>
       <p>Con una cuenta tus aportaciones te siguen en cualquier dispositivo. Es opcional: puedes seguir usando la guía sin ella.</p>
-      <form class="ac-new" novalidate>${emailField}<button class="btn primary">Crear mi cuenta</button></form>${emailNote(getSettings().alias)}
-      <p><button type="button" class="btn" data-login>Ya tengo cuenta: entrar</button></p>${msg}
+      <form class="ac-new" novalidate>${emailField}<span class="ac-pair"><button class="btn primary">Crear mi cuenta</button><button type="button" class="btn" data-login>Ya tengo cuenta: entrar</button></span></form>${msg}${emailNote(getSettings().alias)}</div>
+      <div class="ac-help">
       <details><summary>¿Entras desde otro dispositivo?</summary><p>¿Te sale un código QR? Este dispositivo aún no conoce tu cuenta. Escanéalo con la cámara del móvil en el que la creaste y confirma allí: se abrirá aquí. Los dos necesitan el Bluetooth encendido.</p><p>También puedes abrir «Mi guía» en ese móvil, ir a «Dispositivos y recuperación» y crear un enlace para este dispositivo.</p></details>
       ${state.mail ? '<details><summary>He perdido mi dispositivo</summary><form class="ac-new" data-recover novalidate><label>Tu email de recuperación<input name="email" type="email" maxlength="120" autocomplete="email"></label><button class="btn">Enviarme un enlace</button></form></details><details><summary>Soy socio y he olvidado mi cuenta @packrafting.cat</summary><form class="ac-new" data-forgot novalidate><label>El email que diste a la asociación<input name="email" type="email" maxlength="120" autocomplete="email"></label><button class="btn">Recordarme mi cuenta</button></form></details>' : ''}
       <details><summary>Cómo funciona y qué guardamos</summary>
         <p>Entras con la huella, la cara o el PIN de tu dispositivo (una passkey). No hay contraseña y tu huella nunca sale del dispositivo.</p>
-        <p>Guardamos tu nombre o alias, la clave pública de cada dispositivo y qué aportaciones son tuyas. ${state.mail ? 'El email es opcional: se guarda cifrado y sirve para recuperar la cuenta y avisarte cuando te apunten en un descenso.' : 'No pedimos email.'} Puedes borrar la cuenta cuando quieras.</p><p><a href="/privacidad/">Política de privacidad</a></p></details>`;
+        <p>Guardamos tu nombre o alias, la clave pública de cada dispositivo y qué aportaciones son tuyas. ${state.mail ? 'El email es opcional: se guarda cifrado y sirve para recuperar la cuenta y avisarte cuando te apunten en un descenso.' : 'No pedimos email.'} Puedes borrar la cuenta cuando quieras.</p><p><a href="/privacidad/">Política de privacidad</a></p></details></div></div>`;
     showEmail(el, state.mail);
     const f = $('form');
     f.onsubmit = act(f.querySelector('button'), async () => {
@@ -152,22 +157,30 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
       await call('google', 'POST', { email: gf.elements.email.value, lang: lang() });
       say('Si ese email es de un socio con cuenta, le llegará cuál es en unos minutos y avisaremos al equipo. Mira también en el correo no deseado.', false);
     });
-    on('[data-login]', async () => { await login(); await again('Has entrado.'); });
+    on('[data-login]', async () => { await login(); await again(); });
     return;
   }
 
   invite = '';
-  // Plegado para no empujar el resto de la página. devices() lo abre si aún hay algo que hacer para no perder la cuenta.
-  el.innerHTML = `<div class="ac-head"><div class="ac-who"><button type="button" class="ac-foto" data-photo aria-label="Cambiar la foto"><span class="ac-face" translate="no">${esc(initials(a.name))}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
-    <div><h2>Tu cuenta</h2><p>Has entrado como <b>${esc(a.name)}</b></p><p class="ac-links"><button type="button" class="btn-link" data-photo>Cambiar la foto</button> <button type="button" class="btn-link" data-photo-history>Historial de fotos</button>${a.photo ? '<button type="button" class="btn-link" data-nophoto>Quitar la foto</button>' : ''}</p></div></div>
-    <div class="ac-acts">${a.staff ? '' : '<button type="button" class="btn" data-rename>Cambiar el nombre</button>'}<button type="button" class="btn" data-logout>Salir</button></div></div>
-    ${unlinked || saved().some((x) => !own.includes(x.id) && !tried().includes(x.id)) ? `<div class="ac-link"><p>En este navegador hay aportaciones enviadas sin cuenta. Únelas solo si son tuyas.</p><button type="button" class="btn primary" data-link>Unirlas a mi cuenta</button></div>` : ''}
-    ${a.google ? `<div class="ac-goo"><p><span>Tu cuenta de Packrafting.cat</span><br><b>${esc(a.google.address)}</b></p>${a.google.help ? '<p class="muted">Hemos avisado al equipo: te ayudarán a entrar.</p>' : '<button type="button" class="btn-link" data-google>No puedo entrar en ella</button>'}</div>` : ''}
-    ${a.email ? `<label class="ac-aviso"><input type="checkbox" data-crewmail${a.mailCompanion ? ' checked' : ''}> <span>Avísame por email cuando me apunten en un descenso</span></label><label class="ac-aviso"><input type="checkbox" data-photomail${a.mailPhotos ? ' checked' : ''}> <span>Pregúntame por email si tengo fotos de mis descensos sin fotos</span></label>` : ''}
-    ${msg}
-    ${a.staff ? '<p class="muted">Tu acceso también es de administración: tus dispositivos se gestionan en <a href="/admin/accesos/">Accesos</a>.</p>' : `<details data-manage><summary>Dispositivos y recuperación</summary><div data-devices></div>
-    ${!state.mail ? '' : a.email ? `<h3>Email de recuperación</h3><p><span>${esc(a.email)}</span> <button type="button" class="btn-link" data-nomail>Quitar</button></p>` : '<h3>Email de recuperación</h3><p>Opcional. Si pierdes tus dispositivos, con él podrás volver a entrar. Se guarda cifrado. También te avisaremos ahí cuando alguien te apunte en un descenso, y puedes quitarlo.</p><form class="ac-new" data-mail novalidate><label>Email<input name="email" type="email" maxlength="120" autocomplete="email"></label><button class="btn">Guardar</button></form>'}
-    <details><summary>Borrar mi cuenta</summary><p>Se borran tu nombre, tus fotos privadas, tus dispositivos, tus votos y las propuestas de fotos o de perfil sin revisar. Lo demás que has aportado se queda en la guía sin tu nombre. No se puede deshacer.</p><button type="button" class="btn" data-delete>Borrar mi cuenta para siempre</button></details></details>`}`;
+  // Como unos ajustes: grupos con su nombre, y en cada fila el dato a la izquierda y lo que se puede hacer a la derecha.
+  const row = (label, value, acts = '', cls = '') => `<div class="set-row${cls}"><div>${label ? `<small>${label}</small>` : ''}${value}</div>${acts ? `<div class="set-acts">${acts}</div>` : ''}</div>`;
+  const group = (title, body) => `<div class="set"><h2>${title}</h2><div class="set-body">${body}</div></div>`;
+  const toggle = (attr, on, text) => `<label class="set-row set-sw"><span>${text}</span><input type="checkbox" role="switch" ${attr}${on ? ' checked' : ''}></label>`;
+  const loose = unlinked || saved().some((x) => !own.includes(x.id) && !tried().includes(x.id));
+  if (loose) flag();
+  el.innerHTML = `${msg}
+    ${loose ? '<div class="ac-link"><p>En este navegador hay aportaciones enviadas sin cuenta. Únelas solo si son tuyas.</p><button type="button" class="btn primary" data-link>Unirlas a mi cuenta</button></div>' : ''}
+    ${group('Perfil', `<div class="set-row"><button type="button" class="ac-foto" data-photo aria-label="Cambiar la foto"><span class="ac-face" translate="no">${esc(initials(a.name))}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+      <div class="set-acts is-start"><button type="button" class="btn" data-photo>Cambiar la foto</button><button type="button" class="btn-link" data-photo-history>Historial de fotos</button>${a.photo ? '<button type="button" class="btn-link" data-nophoto>Quitar la foto</button>' : ''}</div></div>
+      ${row('Nombre o alias', `<b translate="no">${esc(a.name)}</b>`, a.staff ? '' : '<button type="button" class="btn" data-rename>Cambiar el nombre</button>')}
+      ${a.staff ? '' : `<form class="set-row ac-new" data-name hidden novalidate><label>Nombre o alias<input name="name" maxlength="40" autocomplete="nickname" value="${esc(a.name)}"></label><button class="btn primary">Guardar</button></form>`}`)}
+    ${group('Acceso y recuperación', `${a.google ? row('Tu cuenta de Packrafting.cat', `<b translate="no">${esc(a.google.address)}</b>${a.google.help ? '<p>Hemos avisado al equipo: te ayudarán a entrar.</p>' : ''}`, a.google.help ? '' : '<button type="button" class="btn-link" data-google>No puedo entrar en ella</button>') : ''}
+      ${a.staff ? '<div class="set-row"><p>Tu acceso también es de administración: tus dispositivos se gestionan en <a href="/admin/accesos/">Accesos</a>.</p></div>' : `${!state.mail ? '' : a.email ? row('Email de recuperación', `<b translate="no">${esc(a.email)}</b>`, '<button type="button" class="btn-link" data-nomail>Quitar</button>')
+    : '<div class="set-row is-col"><div><small>Email de recuperación</small><p>Opcional. Si pierdes tus dispositivos, con él podrás volver a entrar. Se guarda cifrado. También te avisaremos ahí cuando alguien te apunte en un descenso, y puedes quitarlo.</p></div><form class="ac-new" data-mail novalidate><label>Email<input name="email" type="email" maxlength="120" autocomplete="email"></label><button class="btn">Guardar</button></form></div>'}
+      <div data-devices></div>`}`)}
+    ${a.email ? group('Avisos por email', `${toggle('data-crewmail', a.mailCompanion, 'Avísame por email cuando me apunten en un descenso')}${toggle('data-photomail', a.mailPhotos, 'Pregúntame por email si tengo fotos de mis descensos sin fotos')}`) : ''}
+    ${group('Salir', `${row('', '<p>Cierra tu cuenta solo en este dispositivo.</p>', '<button type="button" class="btn" data-logout>Salir</button>')}
+      ${a.staff ? '' : '<details class="set-row is-col"><summary>Borrar mi cuenta</summary><p>Se borran tu nombre, tus fotos privadas, tus dispositivos, tus votos y las propuestas de fotos o de perfil sin revisar. Lo demás que has aportado se queda en la guía sin tu nombre. No se puede deshacer.</p><button type="button" class="btn danger" data-delete>Borrar mi cuenta para siempre</button></details>'}`)}`;
   on('[data-link]', async () => { await call('link', 'POST', { cid: cid(), proposals: saved() }); tried(saved().map((x) => x.id)); await again('Hecho: ya están en tu cuenta.'); });
   const mf = $('[data-mail]');
   if (mf) mf.onsubmit = act(mf.querySelector('button'), async () => {
@@ -199,27 +212,35 @@ export function mountAccount(el, { unlinked = 0, own = [], reload }) {
     if (!confirm('¿Quitar tu foto de perfil? Podrás recuperarla desde el historial.')) return;
     await (await import('./foto-perfil.js')).removePhoto(); await again('Foto quitada.');
   });
-  on('[data-rename]', async () => {
-    const name = prompt('Nombre o alias', a.name);
-    if (name == null || name.trim() === a.name) return;
-    await call('account', 'PUT', { name }); await again('Nombre cambiado.');
-  });
+  const nf = $('[data-name]');
+  if (nf) {
+    const field = nf.elements.name, b = $('[data-rename]');
+    b.onclick = () => { b.closest('.set-row').hidden = true; nf.hidden = false; field.focus(); field.select(); };
+    nf.onsubmit = act(nf.querySelector('button'), async () => {
+      const name = field.value.trim();
+      if (!name) { field.focus(); throw new Error('Pon un nombre o alias.'); }
+      if (name === a.name) { nf.hidden = true; b.closest('.set-row').hidden = false; return; }
+      await call('account', 'PUT', { name }); await again('Nombre cambiado.');
+    });
+  }
   on('[data-delete]', async () => {
     if (!confirm('¿Borrar tu cuenta para siempre?')) return;
     const gone = () => call('account', 'DELETE');
     try { await gone(); } catch (x) { if (x.code !== 'verify') throw x; await login(); await gone(); }
     tried(null); await again('Tu cuenta se ha borrado. Quita también la passkey en los ajustes de tu dispositivo.');
   });
+  if (exit) exit.replaceChildren(el.lastElementChild);
   return a.staff ? undefined : devices();
 
   async function devices() {
     const box = $('[data-devices]'), d = await call('devices').catch(() => null);
     if (!d || !box) return;
     const one = d.devices.length < 2;
-    if (one && !a.email && !d.devices[0]?.synced) $('[data-manage]').open = true;
-    box.innerHTML = `<h3>Dispositivos</h3><ul class="ac-dev">${d.devices.map((x) => `<li><span><b>${esc(x.label)}</b>${x.current ? ' <small>este</small>' : ''}<br><small>Añadido el ${day(x.created)}</small></span>${one ? '' : `<button type="button" class="btn-link" data-del="${esc(x.id)}">Quitar</button>`}</li>`).join('')}</ul>
-      ${one ? `<p>${a.email ? 'Si lo pierdes, podrás volver a entrar con tu email.' : d.devices[0]?.synced ? 'Tu passkey se guarda también en tu cuenta de Google, Apple o tu gestor de contraseñas. Aun así, conviene añadir otro dispositivo.' : '⚠️ Tu passkey solo está en este dispositivo. Si lo pierdes, no podremos recuperar tu cuenta: añade otro.'}</p>` : ''}
-      ${d.devices.length < d.max ? '<button type="button" class="btn" data-add>Añadir otro dispositivo</button><div data-url hidden><p>Abre este enlace en el otro dispositivo. Vale una hora y una sola vez. No lo compartas con nadie: da acceso a tu cuenta.</p><input readonly aria-label="Enlace para el otro dispositivo"><button type="button" class="btn" data-copy>Copiar el enlace</button></div>' : ''}`;
+    const risk = one && !a.email && !d.devices[0]?.synced; // si pierde este dispositivo, pierde la cuenta
+    if (risk) flag();
+    box.innerHTML = `<div class="set-row is-col"><div><small>Dispositivos</small><ul class="ac-dev">${d.devices.map((x) => `<li><span><b translate="no">${esc(x.label)}</b>${x.current ? ' <span class="mi-tag ok">este</span>' : ''}<br><small>Añadido el ${day(x.created)}</small></span>${one ? '' : `<button type="button" class="btn-link" data-del="${esc(x.id)}">Quitar</button>`}</li>`).join('')}</ul>
+      ${one ? `<p${risk ? ' class="ac-warn"' : ''}>${a.email ? 'Si lo pierdes, podrás volver a entrar con tu email.' : d.devices[0]?.synced ? 'Tu passkey se guarda también en tu cuenta de Google, Apple o tu gestor de contraseñas. Aun así, conviene añadir otro dispositivo.' : '⚠️ Tu passkey solo está en este dispositivo. Si lo pierdes, no podremos recuperar tu cuenta: añade otro.'}</p>` : ''}</div>
+      ${d.devices.length < d.max ? '<button type="button" class="btn" data-add>Añadir otro dispositivo</button><div data-url hidden><p>Abre este enlace en el otro dispositivo. Vale una hora y una sola vez. No lo compartas con nadie: da acceso a tu cuenta.</p><input readonly aria-label="Enlace para el otro dispositivo"><button type="button" class="btn" data-copy>Copiar el enlace</button></div>' : ''}</div>`;
     on('[data-add]', async () => {
       const { url } = await call('devices/invite', 'POST', {}), u = box.querySelector('[data-url]'), i = u.querySelector('input');
       i.value = url; u.hidden = false; box.querySelector('[data-add]').hidden = true;

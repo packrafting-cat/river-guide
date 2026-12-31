@@ -6,14 +6,16 @@ import { labels as companionLabels, publishLists } from './companion-proposals.j
 import { cid, favorites, toggleFav, wishlist, toggleGo } from './comunidad.js?v=7';
 import { pushState, setFollow } from './push.js?v=3';
 import { getMe, setMe, meFromAccount, meIsLinked, descentsOf } from './me.js?v=2';
-import { loadAccount, mountAccount } from './cuenta.js?v=7';
-import { mountActivity } from './actividad.js?v=4';
+import { attention, loadAccount, mountAccount } from './cuenta.js?v=8';
+import { photo } from './foto-cuenta.js';
+import { initials } from './cabecera-modelo.js';
+import { mountActivity } from './actividad.js?v=5';
 import { mountPermission } from './conocen.js?v=3';
 import { mountAsks } from './preguntas.js?v=1';
 import { thank } from './gracias.js?v=1';
-import { mountDucks } from './patos.js?v=2';
+import { mountDucks, pendingOuting } from './patos.js?v=2';
 import { mountGifts, mountRiver } from './regalos.js?v=1';
-import { gotasHtml } from './gotas.js?v=4';
+import { gotasHtml } from './gotas.js?v=5';
 import { montarGaleria } from './fotos.js?v=10';
 import { HAZARD } from './hazards.js?v=1';
 import { profileWizard } from './companion-wizard.js';
@@ -35,7 +37,14 @@ const card = (id, extra = '') => {
   const s = index.get(id);
   return `<li class="mi-item">${thumb(s)}<div class="mi-body"><a href="/?t=${encodeURIComponent(id)}"><b>${esc(s ? s.r : id)}</b>${s ? ` · ${esc(s.s)}` : ''}</a>${s ? `<small>${esc([s.rg, s.c].filter(Boolean).join(', '))}${s.g ? ` · ${esc(s.g)}` : ''}</small>` : ''}${extra}</div></li>`;
 };
-const section = (id, title, n, inner, empty) => `<section class="mi-sec" id="${id}"><h2>${title} <small>${n}</small></h2>${n ? inner : `<p class="muted">${empty}</p>`}</section>`;
+const FEW = 6; // elementos a la vista de cada lista; el resto, con «Ver los N»
+const section = (id, title, n, inner, empty) => `<section class="mi-sec" id="${id}"><h2>${title}${n ? ` <small>${n}</small>` : ''}</h2>${n ? `${inner}${n > FEW ? `<button type="button" class="mi-more" data-more>Ver los ${n}</button>` : ''}` : `<p class="mi-empty">${empty}</p>`}</section>`;
+/** Apartados de aportaciones: los que tienen algo, uno detrás de otro; los vacíos, juntos y plegados. */
+const contributions = (list) => {
+  const none = list.filter((x) => !x[2]);
+  return `${list.filter((x) => x[2]).map((x) => section(...x)).join('')}
+    ${none.length ? `<details class="mi-none"${none.length === list.length ? ' open' : ''}><summary>Lo que aún no has probado <small>${none.length}</small></summary><ul>${none.map(([id, title, , , empty]) => `<li id="${id}"><b>${title}</b><span>${empty}</span></li>`).join('')}</ul></details>` : ''}`;
+};
 
 const imgs = new Map();
 async function loadImages(ids) {
@@ -90,22 +99,76 @@ function meSection() {
   const yDays = days.filter((e) => e.d.startsWith(thisYear));
   const pById = new Map(people.map((c) => [c.id, c]));
   const kpis = [['Descensos', Math.max(days.length, cur.descents || 0)], ['Km', Math.round(km).toLocaleString('es-ES')], ['Días de río', new Set(days.map((e) => e.d)).size], ['Ríos', new Set(days.map((e) => plain(e.r))).size], ['Países', new Set(days.flatMap((e) => countryList(e.c, e.cs))).size]];
-  const ride = (e) => {
+  const ride = (e, hide) => {
     const s = e.id && index.get(e.id);
     const mates = (e.p || []).filter((o) => o !== cur.id).map((o) => pById.get(o)).filter(Boolean);
-    return `<li><time datetime="${e.d}">${fmtDate(e.d)}</time> ${s ? `<a href="/?t=${encodeURIComponent(e.id)}">${esc(e.r)}${e.s ? ` · ${esc(e.s)}` : ''}</a>` : `${esc(e.r)}${e.s ? ` · ${esc(e.s)}` : ''}`}${kmOf(e) ? ` <small>${fmtKm(kmOf(e))} km</small>` : ''}${mates.length ? ` <small class="muted">con ${mates.map((o) => `<a href="/companeros/${encodeURIComponent(o.id)}/">${esc(o.name)}</a>`).join(', ')}</small>` : ''}</li>`;
+    const who = (o) => `<a href="/companeros/${encodeURIComponent(o.id)}/">${esc(o.name)}</a>`, first = mates.length > 4 ? 3 : mates.length;
+    return `<li${hide ? ' class="is-more"' : ''}><time datetime="${e.d}">${fmtDate(e.d)}</time><div>${s ? `<a href="/?t=${encodeURIComponent(e.id)}">${esc(e.r)}${e.s ? ` · ${esc(e.s)}` : ''}</a>` : `${esc(e.r)}${e.s ? ` · ${esc(e.s)}` : ''}`}${mates.length ? `<small>con ${mates.slice(0, first).map(who).join(', ')}${mates.length > first ? `<span hidden>, ${mates.slice(first).map(who).join(', ')}</span> <button type="button" class="mi-mates" data-mates>y ${mates.length - first} más</button>` : ''}</small>` : ''}</div>${kmOf(e) ? `<span class="mi-km">${fmtKm(kmOf(e))} km</span>` : ''}</li>`;
   };
+  const LOG = 10; // descensos a la vista al abrir un año
   return `<section class="mi-me" id="yo">
-      <div class="mi-me-head">${av(cur, 72)}<div><h2>${esc(cur.name)}</h2>
-        <p class="muted">${cur.socio || cur.role === 'socio' ? '🤝 Socio de Packrafting.cat · ' : ''}${cur.first ? `remando desde ${cur.first.slice(0, 4)}` : ''}${cur.last ? ` · último descenso el ${fmtDate(cur.last)}` : ''}</p>
-        <p class="mi-me-actions"><a class="btn" href="/companeros/${encodeURIComponent(cur.id)}/">Ver mi ficha pública</a> <a class="btn" href="/wrapped/?quien=${encodeURIComponent(cur.id)}">🎁 Mi Wrapped del año</a> <button type="button" class="btn" data-me-wizard>✏️ ${cur.about || Object.keys(cur.links || {}).length ? 'Actualizar' : 'Completar'} mi ficha</button> ${meIsLinked() ? '' : `<button type="button" class="btn-link" data-me-clear>No soy ${esc(cur.name.split(/\s+/)[0])}</button>`}</p></div></div>
       <dl class="mi-me-kpis">${kpis.map(([l, v]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>
       ${yDays.length ? `<p class="mi-me-year">${thisYear}: <b>${yDays.length}</b> descensos · <b>${fmtKm(yDays.reduce((t, e) => t + kmOf(e), 0))}</b> km · <b>${new Set(yDays.map((e) => plain(e.r))).size}</b> ríos</p>` : ''}
-      <h3>🛶 Mi paddle log <small>${days.length}</small></h3>
-      ${days.length ? years.map((y, i) => { const ds = days.filter((e) => e.d.startsWith(y)); return `<details class="mi-log"${i === 0 ? ' open' : ''}><summary><b>${y}</b> <small>${ds.length} descenso${ds.length > 1 ? 's' : ''} · ${fmtKm(ds.reduce((t, e) => t + kmOf(e), 0))} km</small></summary><ol>${ds.map(ride).join('')}</ol></details>`; }).join('') : '<p class="muted">Todavía no hay descensos con fecha a tu nombre.</p>'}
-      <p class="muted"><small>Calendario, mapa y «Lo más destacado» en <a href="/companeros/${encodeURIComponent(cur.id)}/">tu ficha</a>. ¿Falta algún descenso? <a href="/proponer/?descenso">Apórtalo aquí</a>.${meIsLinked() ? ' Tu cuenta está enlazada con esta ficha. Si no es la tuya, <a href="mailto:info@packrafting.cat">escríbenos</a>.' : ' Lo de «quién eres» solo se guarda en este navegador.'}</small></p>
+      <p class="mi-me-actions"><a class="btn" href="/wrapped/?quien=${encodeURIComponent(cur.id)}">🎁 Mi Wrapped del año</a> <button type="button" class="btn" data-me-wizard>✏️ ${cur.about || Object.keys(cur.links || {}).length ? 'Actualizar' : 'Completar'} mi ficha</button> ${meIsLinked() ? '' : `<button type="button" class="btn-link" data-me-clear>No soy ${esc(cur.name.split(/\s+/)[0])}</button>`}</p>
+    </section>
+    <section class="mi-me" id="paddle-log"><h2>🛶 Mi paddle log <small>${days.length}</small></h2>
+      ${days.length ? years.map((y, i) => { const ds = days.filter((e) => e.d.startsWith(y)); return `<details class="mi-log"${i === 0 ? ' open' : ''}><summary><b>${y}</b> <small>${ds.length} descenso${ds.length > 1 ? 's' : ''} · ${fmtKm(ds.reduce((t, e) => t + kmOf(e), 0))} km</small></summary><ol>${ds.map((e, n) => ride(e, n >= LOG)).join('')}</ol>${ds.length > LOG ? `<button type="button" class="mi-more" data-more>Ver los ${ds.length}</button>` : ''}</details>`; }).join('') : '<p class="mi-empty">Todavía no hay descensos con fecha a tu nombre.</p>'}
+      <p class="mi-foot">Calendario, mapa y «Lo más destacado» en <a href="/companeros/${encodeURIComponent(cur.id)}/">tu ficha</a>. ¿Falta algún descenso? <a href="/proponer/?descenso">Apórtalo aquí</a>.${meIsLinked() ? ' Tu cuenta está enlazada con esta ficha. Si no es la tuya, <a href="mailto:info@packrafting.cat">escríbenos</a>.' : ' Lo de «quién eres» solo se guarda en este navegador.'}</p>
     </section>`;
 }
+
+/** Quién eres, una sola vez y arriba: la cuenta y, si la hay, la ficha de compañero. Sin ninguna de las dos no sale. */
+function headHtml(account) {
+  const cur = people.find((c) => c.id === getMe());
+  if (!account && !cur) return '';
+  const name = account?.name || cur.name;
+  const facts = cur ? [cur.socio || cur.role === 'socio' ? '<span>🤝 Socio de Packrafting.cat</span>' : '', cur.first ? `<span>remando desde ${cur.first.slice(0, 4)}</span>` : '', cur.last ? `<span>último descenso el ${fmtDate(cur.last)}</span>` : ''].filter(Boolean) : [];
+  return `<header class="mi-id"><span class="mi-id-face" data-face>${cur ? av(cur, 64) : `<span class="mi-av mi-av-ini" translate="no">${esc(initials(name))}</span>`}</span>
+    <div><h2 translate="no">${esc(name)}</h2>${facts.length ? `<p>${facts.join(' ')}</p>` : ''}</div>
+    <p class="mi-id-acts">${cur ? `<a class="btn" href="/companeros/${encodeURIComponent(cur.id)}/">Ver mi ficha pública</a>` : ''}${account ? '<a class="btn primary" href="/participa/">🙌 Participa</a>' : ''}</p></header>`;
+}
+
+// ------------------------------------------------------------------ Vistas: la página se reparte en pestañas
+// Cada enlace a un apartado (/mi/#regalos, los avisos de la campana…) abre la suya: basta con que el apartado esté dentro.
+let view = '';
+function showView(name, { focus = false } = {}) {
+  const panels = [...document.querySelectorAll('#mi [data-view]')];
+  if (!panels.some((p) => p.dataset.view === name)) name = panels[0]?.dataset.view;
+  if (!name) return;
+  view = name;
+  panels.forEach((p) => { p.hidden = p.dataset.view !== name; });
+  document.querySelectorAll('#mi-tabs [role=tab]').forEach((t) => {
+    const on = t.dataset.tab === name;
+    t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+    if (on) { if (focus) t.focus({ preventScroll: true }); const bar = t.parentElement; bar.scrollLeft = t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2; }
+  });
+}
+/** Abre la vista (y lo plegado) donde está el apartado y salta a él. */
+function goSection(id) {
+  const el = id && document.getElementById(id);
+  if (!el || !el.closest('#mi')) return false;
+  const panel = el.closest('[data-view]');
+  if (panel) showView(panel.dataset.view);
+  for (let d = el.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+  // Lo primero de su vista se enseña con las pestañas a la vista; lo demás, desde su título.
+  (panel && (el === panel || el === panel.firstElementChild) ? $('#mi-tabs') : el).scrollIntoView({ block: 'start' });
+  return true;
+}
+function bindTabs() {
+  const bar = $('#mi-tabs');
+  bar.onclick = (e) => { const t = e.target.closest('[data-tab]'); if (!t) return; showView(t.dataset.tab); history.replaceState(null, '', `#${t.getAttribute('aria-controls')}`); };
+  bar.onkeydown = (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!step) return;
+    const all = [...bar.querySelectorAll('[data-tab]')], i = all.findIndex((t) => t.dataset.tab === view);
+    e.preventDefault(); showView(all[(i + step + all.length) % all.length].dataset.tab, { focus: true });
+  };
+  $('#mi').onclick = (e) => {
+    const more = e.target.closest('[data-more]'), mates = e.target.closest('[data-mates]');
+    if (more) { more.parentElement.classList.add('is-all'); more.remove(); }
+    if (mates) { mates.previousElementSibling.hidden = false; mates.remove(); }
+  };
+}
+addEventListener('hashchange', () => { if (!['#preguntas', '#gracias'].includes(location.hash)) goSection(location.hash.slice(1)); });
 
 function bindMe() {
   const root = $('#yo');
@@ -172,58 +235,63 @@ async function render(giftNote = '', duckNote = '') {
   const PST = { pending: ['en revisión', ''], approved: ['aprobada', 'ok'], imported: ['publicada', 'ok'], rejected: ['descartada', 'no'], desconocido: ['—', ''] };
   const r = mine.ratings || [], v = mine.votes || [], c = mine.corrections || [];
   const cp=mine.companionProposals||[], ds=mine.descents||[], hz=mine.hazards||[], covers=mine.coverProposals||[];
-  const comments = r.filter((x) => x.text), free = mine.comments || [];
+  const free = mine.comments || [];
   await loadImages([...new Set([...favs, ...gos, ...follows, ...r.map((x) => x.sid), ...v.map((x) => x.sid), ...c.map((x) => x.sid), ...ds.map(x => x.sid), ...hz.map((x) => x.sid), ...free.map((x) => x.sid)])].slice(0, 120));
+  const me = people.find((x) => x.id === getMe()), logged = me ? Math.max(descentsOf(cal, me).length, me.descents || 0) : 0;
+  const given = [
+    ['valoraciones', '⭐ Mis valoraciones y comentarios', r.length, `<ul class="mi-list">${r.map((x) => card(x.sid, `<div class="mi-rate"><span class="stars">${stars(x.stars)}</span> ${[['Paisaje', x.scenery], ['Aguas bravas', x.ww]].filter(([, n]) => n).map(([t, n]) => `<small><span>${t}</span> <span class="stars">${stars(n)}</span></small> `).join('')}${x.text || x.status !== 'ok' ? tag(x.status) : ''} <small>${date(x.date)}</small></div>${x.text ? `<p class="mi-text">${esc(x.text)}</p>` : ''}<a class="btn-link" href="/?t=${encodeURIComponent(x.sid)}">Editar en la ficha</a>`)).join('')}</ul>`, 'Aún no has valorado ningún tramo.'],
+    ['comentarios', '💬 Mis comentarios', free.length, `<ul class="mi-list">${free.map((x) => card(x.sid, `<div>${tag(x.status)} <small>${date(x.date)}</small></div><p class="mi-text">${esc(x.text)}</p>${why(x)}`)).join('')}</ul>`, 'Aún no has dejado ningún comentario.'],
+    ['descensos', 'Mis descensos aportados', ds.length, `<ul class="mi-list">${ds.map((x) => card(x.sid, `<div>${tag(x.status)} <small>Descenso: ${date(x.day) || 'sin fecha'}</small></div>${why(x)}`)).join('')}</ul>`, 'Todavía no has aportado descensos. <a href="/proponer/?descenso">Añadir un descenso</a>'],
+    ['aportaciones', '🛶 Mis rutas y mejoras de fichas', props.length, `<ul class="mi-list mi-props">${props.map((p) => `<li><a href="${p.kind === 'edit' ? `/?t=${encodeURIComponent(p.sid || '')}` : editUrl(p)}">${esc(p.name || `Propuesta ${p.id}`)}</a> <span class="mi-tag ${PST[p.status]?.[1] || ''}">${esc(PST[p.status]?.[0] || p.status)}</span> <small>${date(p.date)}</small>${p.kind !== 'edit' && p.status !== 'rejected' ? ` <a class="btn-link" href="${editUrl(p)}">Editar la ruta</a>` : ''}</li>`).join('')}</ul>`, 'Todavía no has aportado ninguna ruta. <a href="/proponer/">Aporta una ruta con tu GPX</a> o pulsa «✏️ Editar la ficha» en cualquier tramo.'],
+    ['correcciones', '✎ Mis correcciones propuestas', c.length, `<ul class="mi-list">${c.map((x) => card(x.sid, `<div>${tag(x.status)} <small>${date(x.date)}</small></div><p class="mi-text">${esc(x.text)}</p>${why(x)}`)).join('')}</ul>`, 'No has propuesto ninguna corrección.'],
+    ['peligros', '⚠️ Mis avisos de peligro', hz.length, `<ul class="mi-list">${hz.map((x) => card(x.sid, `<div>${hzTag(x.status)} <small>${date(x.day)}</small></div><p class="mi-text"><b>${HAZARD[x.kind] || HAZARD.other}</b> · <span>${esc(x.place)}</span></p>${why(x)}`)).join('')}</ul>`, 'No has avisado de ningún peligro.'],
+    ['votos', '♥ Mis votos a próximos artículos', v.length, `<ul class="mi-list">${v.map((x) => card(x.sid, `<small>${x.total} voto${x.total === 1 ? '' : 's'} en total · votado el ${date(x.date)}</small>`)).join('')}</ul>`, 'No has votado ningún artículo. <a href="/borradores/">Vota los próximos artículos</a>.'],
+    ['companeros', 'Propuestas de compañeros', cp.length, `<ul class="mi-list mi-props">${cp.map((p) => `<li><a href="/companeros/${encodeURIComponent(p.companion)}/">${esc(p.label)}</a> · ${esc(companionLabels[p.kind] || p.kind)} ${tag(p.status)} <small>${date(p.date)}</small></li>`).join('')}</ul>`, 'No has propuesto cambios en compañeros.'],
+    ['portadas', 'Mis fotos de eventos y expediciones', covers.length, `<ul class="mi-list mi-props">${covers.map((x) => `<li>${esc(x.label)} ${tag(x.status)} <small>${date(x.date)}</small></li>`).join('')}</ul>`, 'Todavía no has propuesto portadas.'],
+  ];
+  const total = given.reduce((t, x) => t + x[2], 0);
+  // Pestaña: [vista, id del panel, nombre, cifra]. El id es también la dirección (/mi/#cuenta).
+  const tabs = [['rios', 'mis-rios', 'Mis ríos', favs.length + gos.length + follows.length], ['diario', 'mi-diario', 'Mi diario', logged], ['aportaciones', 'aportaciones-todas', 'Aportaciones', total],
+    ...(mine.gotas ? [['gotas', 'mis-gotas', 'Gotas y regalos', mine.gotas.total]] : []), ...(account ? [['cuenta', 'mi-cuenta', 'Cuenta', 0]] : [])];
+  const panel = (name, html) => { const t = tabs.find((x) => x[0] === name); return t ? `<div class="mi-view" role="tabpanel" id="${t[1]}" data-view="${name}" aria-labelledby="tab-${name}" hidden>${html}</div>` : ''; };
+  const notices = '<section class="mi-me set" id="avisos"><h2>Avisos en este dispositivo</h2><div class="set-body" id="mi-notices"></div></section>';
+  const accountHtml = '<section class="mi-me" id="cuenta"></section>';
   $('#mi').innerHTML = `
-    ${mine.gotas ? `<div class="mi-bar"><a class="btn primary" href="/participa/"><span class="mi-long">🙌 Participa: qué puedes hacer hoy</span><span class="mi-short">🙌 Participa</span></a><nav class="mi-jump" aria-label="En esta página">${[['gotas', 'Gotas'], ['insignias', 'Insignias'], ['regalos', 'Regalos'], ['patos', 'Salidas'], ['favoritos', 'Favoritos'], ['aportaciones-todas', 'Aportaciones']].map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav></div>` : ''}
+    ${headHtml(account)}
     <section class="mi-me" id="preguntas" hidden></section>
-    <section class="mi-me" id="cuenta"></section>
-    ${gotasHtml(mine.gotas, mine.badges, (id) => { const s = index.get(id); return s ? `${s.r} · ${s.s}` : id; })}
-    ${mine.gotas ? '<section class="mi-me" id="actividad"></section><section class="mi-me" id="regalos"></section>' : ''}
-    ${mine.gotas ? '<section class="mi-me" id="compras"><h2>🛒 Compras conjuntas</h2><p>Si eres socio, puedes proponer un pedido en grupo y gestionarlo.</p><p><a class="btn" href="/compras/">Mis compras conjuntas</a></p></section>' : ''}
-    ${mine.gotas ? '<section class="mi-me" id="conozco"></section>' : ''}
-    <section class="mi-me" id="mis-fotos" hidden></section>
-    <section class="mi-me" id="patos" hidden></section>
-    <section class="mi-me" id="rio-comun" hidden></section>
-    ${meSection()}
-    <section class="mi-sec" id="avisos"><h2>🔔 Avisos de mis propuestas</h2><div id="mi-notices"></div></section>
-    <div class="mi-stats" id="aportaciones-todas">
-      <a href="#favoritos"><b>${favs.length}</b>favoritos</a><a href="#quiero-ir"><b>${gos.length}</b>donde quiero ir</a><a href="#sigo"><b>${follows.length}</b>tramos que sigo</a>
-      <a href="#valoraciones"><b>${r.length}</b>valoraciones${comments.length ? ` · ${comments.length} con comentario` : ''}</a>
-      <a href="#comentarios"><b>${free.length}</b>comentarios</a>
-      <a href="#votos"><b>${v.length}</b>votos a artículos</a><a href="#correcciones"><b>${c.length}</b>correcciones propuestas</a><a href="#aportaciones"><b>${props.length}</b>rutas y mejoras</a><a href="#companeros"><b>${cp.length}</b>propuestas de compañeros</a><a href="#descensos"><b>${ds.length}</b>descensos aportados</a><a href="#peligros"><b>${hz.length}</b>avisos de peligro</a><a href="#portadas"><b>${covers.length}</b>fotos propuestas</a>
-    </div>
-    ${section('favoritos', '★ Ríos favoritos', favs.length, `<ul class="mi-list">${favs.map((id) => card(id, `<button type="button" class="btn-link" data-unfav="${esc(id)}">Quitar de favoritos</button>`)).join('')}</ul>`, 'Todavía no tienes favoritos. Pulsa «☆ Favorito» en la ficha de un tramo.')}
+    ${account ? '' : accountHtml}
+    <div class="mi-tabs" id="mi-tabs" role="tablist" aria-label="En esta página">${tabs.map(([name, id, label, n]) => `<button type="button" role="tab" id="tab-${name}" data-tab="${name}" aria-controls="${id}"><span>${label}</span>${n ? ` <small>${n.toLocaleString('es-ES')}</small>` : ''}</button>`).join('')}</div>
+    ${panel('rios', `${section('favoritos', '★ Ríos favoritos', favs.length, `<ul class="mi-list">${favs.map((id) => card(id, `<button type="button" class="btn-link" data-unfav="${esc(id)}">Quitar de favoritos</button>`)).join('')}</ul>`, 'Todavía no tienes favoritos. Pulsa «☆ Favorito» en la ficha de un tramo.')}
     ${section('quiero-ir', '📌 Ríos donde quiero ir', gos.length, `<ul class="mi-list">${gos.map((id) => card(id, `<button type="button" class="btn-link" data-ungo="${esc(id)}">Quitar de la lista</button>`)).join('')}</ul>`, 'Todavía no has guardado ninguno. Pulsa «📌 Quiero ir» en la ficha de un tramo.')}
-    ${people.some((x) => x.id === getMe()) ? '<p><button type="button" class="btn" data-publish-lists>📤 Publicar mis listas en mi ficha</button></p>' : favs.length || gos.length ? '<p class="muted">Estas dos listas solo las ves tú. Si tienes ficha en Compañeros de ruta, <a href="#yo">dinos quién eres</a> y podrás publicarlas en ella.</p>' : ''}
     ${section('sigo', '🔔 Tramos que sigo', follows.length, `<ul class="mi-list">${follows.map((id) => card(id, `${(st.flowFollows || []).includes(id) ? '<span class="mi-flow" title="Aviso cuando el caudal está en su punto">🌊 aviso de caudal</span> · ' : ''}<button type="button" class="btn-link" data-unfollow="${esc(id)}">Dejar de seguir</button>`)).join('')}</ul>`, 'No sigues ningún tramo. Con «🔔 Seguir» te avisamos cuando un tramo cambia, y con «🌊 Aviso de caudal», cuando está en su punto.')}
-    ${section('valoraciones', '⭐ Mis valoraciones y comentarios', r.length, `<ul class="mi-list">${r.map((x) => card(x.sid, `<div class="mi-rate"><span class="stars">${stars(x.stars)}</span> ${[['Paisaje', x.scenery], ['Aguas bravas', x.ww]].filter(([, n]) => n).map(([t, n]) => `<small><span>${t}</span> <span class="stars">${stars(n)}</span></small> `).join('')}${x.text || x.status !== 'ok' ? tag(x.status) : ''} <small>${date(x.date)}</small></div>${x.text ? `<p class="mi-text">${esc(x.text)}</p>` : ''}<a class="btn-link" href="/?t=${encodeURIComponent(x.sid)}">Editar en la ficha</a>`)).join('')}</ul>`, 'Aún no has valorado ningún tramo.')}
-    ${section('comentarios', '💬 Mis comentarios', free.length, `<ul class="mi-list">${free.map((x) => card(x.sid, `<div>${tag(x.status)} <small>${date(x.date)}</small></div><p class="mi-text">${esc(x.text)}</p>${why(x)}`)).join('')}</ul>`, 'Aún no has dejado ningún comentario.')}
-    ${section('votos', '♥ Mis votos a próximos artículos', v.length, `<ul class="mi-list">${v.map((x) => card(x.sid, `<small>${x.total} voto${x.total === 1 ? '' : 's'} en total · votado el ${date(x.date)}</small>`)).join('')}</ul>`, 'No has votado ningún artículo. <a href="/borradores/">Vota los próximos artículos</a>.')}
-    ${section('correcciones', '✎ Mis correcciones propuestas', c.length, `<ul class="mi-list">${c.map((x) => card(x.sid, `<div>${tag(x.status)} <small>${date(x.date)}</small></div><p class="mi-text">${esc(x.text)}</p>${why(x)}`)).join('')}</ul>`, 'No has propuesto ninguna corrección.')}
-    ${section('companeros','Propuestas de compañeros',cp.length,`<ul class="mi-list mi-props">${cp.map(p=>`<li><a href="/companeros/${encodeURIComponent(p.companion)}/">${esc(p.label)}</a> · ${esc(companionLabels[p.kind]||p.kind)} ${tag(p.status)} <small>${date(p.date)}</small></li>`).join('')}</ul>`,'No has propuesto cambios en compañeros.')}
-    ${section('descensos','Mis descensos aportados',ds.length,`<ul class="mi-list">${ds.map(x=>card(x.sid,`<div>${tag(x.status)} <small>Descenso: ${date(x.day) || 'sin fecha'}</small></div>${why(x)}`)).join('')}</ul>`,'Todavía no has aportado descensos. <a href="/proponer/?descenso">Añadir un descenso</a>')}
-    ${section('peligros', '⚠️ Mis avisos de peligro', hz.length, `<ul class="mi-list">${hz.map((x) => card(x.sid, `<div>${hzTag(x.status)} <small>${date(x.day)}</small></div><p class="mi-text"><b>${HAZARD[x.kind] || HAZARD.other}</b> · <span>${esc(x.place)}</span></p>${why(x)}`)).join('')}</ul>`, 'No has avisado de ningún peligro.')}
-    ${section('portadas','Mis fotos de eventos y expediciones',covers.length,`<ul class="mi-list mi-props">${covers.map(x=>`<li>${esc(x.label)} ${tag(x.status)} <small>${date(x.date)}</small></li>`).join('')}</ul>`,'Todavía no has propuesto portadas.')}
-    ${section('aportaciones', '🛶 Mis rutas y mejoras de fichas', props.length, `<ul class="mi-list mi-props">${props.map((p) => `<li><a href="${p.kind === 'edit' ? `/?t=${encodeURIComponent(p.sid || '')}` : editUrl(p)}">${esc(p.name || `Propuesta ${p.id}`)}</a> <span class="mi-tag ${PST[p.status]?.[1] || ''}">${esc(PST[p.status]?.[0] || p.status)}</span> <small>${date(p.date)}</small>${p.kind !== 'edit' && p.status !== 'rejected' ? ` <a class="btn-link" href="${editUrl(p)}">Editar la ruta</a>` : ''}</li>`).join('')}</ul>`, 'Todavía no has aportado ninguna ruta. <a href="/proponer/">Aporta una ruta con tu GPX</a> o pulsa «✏️ Editar la ficha» en cualquier tramo.')}
-    ${mine.gotas ? '<p class="muted mi-note">Tus aportaciones, favoritos, listas, tramos que sigues y ajustes están en tu cuenta: los tendrás en cualquier dispositivo en el que entres.</p>' : `<p class="muted mi-note">Esta página muestra lo que has hecho desde este navegador (y quién has dicho que eres). Para verlo en otro dispositivo, copia tu código en <a href="/ajustes/">Ajustes → Tus datos</a> y pégalo allí.</p>`}`;
+    ${me ? '<p><button type="button" class="btn" data-publish-lists>📤 Publicar mis listas en mi ficha</button></p>' : favs.length || gos.length ? '<p class="mi-foot">Estas dos listas solo las ves tú. Si tienes ficha en Compañeros de ruta, <a href="#yo">dinos quién eres</a> y podrás publicarlas en ella.</p>' : ''}`)}
+    ${panel('diario', `${meSection()}<section class="mi-me" id="mis-fotos" hidden></section>`)}
+    ${panel('aportaciones', `${contributions(given)}<div class="mi-two">${mine.gotas ? '<section class="mi-me" id="conozco"></section>' : ''}<section class="mi-me" id="patos" hidden></section></div>${account ? '' : notices}`)}
+    ${panel('gotas', `${gotasHtml(mine.gotas, mine.badges, (id) => { const s = index.get(id); return s ? `${s.r} · ${s.s}` : id; })}<div class="mi-two"><section class="mi-me" id="regalos"></section><section class="mi-me" id="rio-comun" hidden></section></div>`)}
+    ${panel('cuenta', `${accountHtml}${notices}
+    ${mine.gotas ? '<section class="mi-me set" id="actividad"></section><section class="mi-me set" id="compras"><h2>Compras conjuntas</h2><div class="set-body"><div class="set-row"><p>Si eres socio, puedes proponer un pedido en grupo y gestionarlo.</p><a class="btn" href="/compras/">Mis compras conjuntas</a></div></div></section>' : ''}<div class="mi-me" id="salir"></div>`)}
+    ${mine.gotas ? '<p class="mi-foot">Tus aportaciones, favoritos, listas, tramos que sigues y ajustes están en tu cuenta: los tendrás en cualquier dispositivo en el que entres.</p>' : `<p class="mi-foot">Esta página muestra lo que has hecho desde este navegador (y quién has dicho que eres). Para verlo en otro dispositivo, copia tu código en <a href="/ajustes/">Ajustes → Tus datos</a> y pégalo allí.</p>`}`;
+  bindTabs();
+  showView(view || (account && attention() ? 'cuenta' : pendingOuting() ? 'aportaciones' : ''));
+  // La foto de la cuenta manda sobre la de la ficha, que puede ser otra.
+  if (account) photo().then((url) => { const f = $('[data-face]'); if (!url || !f) return; const i = new Image(); i.alt = ''; i.className = 'mi-av'; i.referrerPolicy = 'no-referrer'; i.onload = () => f.replaceChildren(i); i.src = url; });
   bindMe();
   mountCommunityNotices($('#mi-notices'), cid());
-  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
-  const parts = [mountAsks($('#preguntas'))];
+  if (goTo) goSection(goTo);
+  const parts = [mountAsks($('#preguntas'))], open = (id) => () => goSection(id);
   if ($('#actividad')) parts.push(mountActivity($('#actividad')));
   if ($('#conozco')) parts.push(mountPermission($('#conozco'), { index }));
   parts.push(mountMyPhotos($('#mis-fotos'), !!account?.google));
   const patos = $('#patos');
-  parts.push(mountDucks(patos, { index, account, note: duckNote, reload: (t) => render('', t).then(() => $('#patos')?.scrollIntoView({ block: 'start' })) }).then(() => { patos.hidden = false; }));
-  const rio = $('#rio-comun'); parts.push(mountRiver(rio).then(() => { rio.hidden = false; }));
-  if ($('#regalos')) parts.push(mountGifts($('#regalos'), (t) => render(t).then(() => $('#regalos')?.scrollIntoView({ block: 'start' })), giftNote));
-  parts.push(mountAccount($('#cuenta'), { unlinked: mine.unlinked || 0, own: own.map((x) => x.id), reload: () => render() }));
+  parts.push(mountDucks(patos, { index, account, note: duckNote, reload: (t) => render('', t).then(() => goSection('patos')) }).then(() => { patos.hidden = false; }));
+  const rio = $('#rio-comun'); if (rio) parts.push(mountRiver(rio).then(() => { rio.hidden = false; }));
+  if ($('#regalos')) parts.push(mountGifts($('#regalos'), (t) => render(t).then(open('regalos')), giftNote));
+  parts.push(mountAccount($('#cuenta'), { unlinked: mine.unlinked || 0, own: own.map((x) => x.id), reload: () => render(), exit: $('#salir'), open: open('cuenta'), flag: () => { const t = $('#tab-cuenta'); if (t && !t.querySelector('i')) t.insertAdjacentHTML('beforeend', '<i><span class="sr-only">Tienes algo pendiente aquí</span></i>'); } }));
   const replay = goTo === 'gracias'; if (replay) goTo = '';
   const thanks = () => thank(own.map((x) => ({ ...x, name: [x.river || index.get(x.sid)?.r, x.section || index.get(x.sid)?.s].filter(Boolean).join(' · ') })), { again: replay, who: account?.name, index, asks: !$('#preguntas').hidden });
   parts[0].then(thanks);
   // Los avisos llevan a un apartado (/mi/#regalos): se salta cuando ya está todo pintado, y solo la primera vez.
-  if (goTo) { const id = goTo; goTo = ''; Promise.allSettled(parts).then(() => document.getElementById(id)?.scrollIntoView({ block: 'start' })); }
+  if (goTo) { const id = goTo; goTo = ''; Promise.allSettled(parts).then(() => goSection(id)); }
   $('#mi').querySelectorAll('[data-unfav]').forEach((b) => { b.onclick = () => { toggleFav(b.dataset.unfav); render(); }; });
   $('#mi').querySelectorAll('[data-ungo]').forEach((b) => { b.onclick = () => { toggleGo(b.dataset.ungo); render(); }; });
   const pub = $('#mi [data-publish-lists]'); if (pub) pub.onclick = () => publishLists(people.find((x) => x.id === getMe()));
