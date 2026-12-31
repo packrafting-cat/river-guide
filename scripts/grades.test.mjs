@@ -7,7 +7,7 @@ const row = (o) => (k) => o[k] || '';
 
 test('grado: se escribe como lo da la fuente, sin restos de su página', () => {
   for (const [v, want] of [['II-III(IV)  zoom-selected-section', 'II-III (IV)'], ['III+(4)', 'III+ (4)'], ['III.IV', 'III-IV'], ['II-II', 'II'], ['II–III (+)', 'II-III (+)'],
-    ['IV- 1X', 'IV-'], ['IV(V,X)', 'IV (V,X)'], ['I & II (I &a ...', 'I-II'], ['I - II', 'I-II'], ['II (?)', 'II'], ['IV / V+', 'IV-V+'], ['III-III+', 'III-III+'], ['?', null], ['⭐⭐⭐', null], ['Kayak', null], ['', null]]) assert.equal(gradeLabel(v), want, v);
+    ['IV- 1X', 'IV- (1X)'], ['IV(V,X)', 'IV (V,X)'], ['I & II (I &a ...', 'I-II'], ['I - II', 'I-II'], ['II (?)', 'II'], ['IV / V+', 'IV-V+'], ['III-III+', 'III-III+'], ['?', null], ['⭐⭐⭐', null], ['Kayak', null], ['', null]]) assert.equal(gradeLabel(v), want, v);
 });
 
 test('fuentes: la nuestra la primera; sin dos fuentes no hay nada que elegir', () => {
@@ -31,4 +31,12 @@ test('ficha: por defecto la primera, las demás en el desplegable; sin datos por
   assert.match(h, /<option value="V &quot;&lt;" data-src="RiverMap" data-cls="gr-5">RiverMap: V &quot;&lt;<\/option>/);
   assert.equal(gradeHtml({ grade: 'III-IV', gmax: 4 }), '<span class="grade gr-4">III-IV</span>');
   assert.equal(gradeHtml({ ...s, flatwater: true }), '<span class="grade gr-at">AT · aguas tranquilas</span>');
+});
+
+test('los infranqueables escritos fuera del paréntesis no se pierden', () => {
+  for (const [v, label] of [['IV 1X', 'IV (1X)'], ['IV(5) 2X', 'IV (5, 2X)'], ['II+(3)1X', 'II (3, 1X)'], ['IV +X', 'IV (X)'], ['IV (V, X)', 'IV (V, X)'], ['III', 'III']]) assert.equal(grade(v).label, label, v);
+  assert.equal(gradeLabel('IV+(5) 2X'), 'IV+ (5, 2X)');
+  assert.equal(gradeLabel('II+ 1X'), 'II+ (1X)');
+  assert.equal(gradeLabel('III-IV (5 or X)'), 'III-IV (5 o X)');
+  assert.equal(gradeLabel('IV-V (6 ou X)  zoom'), 'IV-V (6 o X)');
 });
