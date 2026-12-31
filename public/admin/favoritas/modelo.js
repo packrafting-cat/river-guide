@@ -4,9 +4,9 @@ import { BORROSA, avisos, medir } from '../calendario/calidad.js';
 
 /** nivel → [signo, nombre, tecla]. -1 es «descartada» y 0, sin marcar. */
 export const NIVELES = { 1: ['♥', 'Favorita', 'F'], 2: ['★', 'Top', 'T'], 3: ['★★', 'Imprescindible', 'I'] };
-export const VER = { '': 'Todas', nuevas: 'Sin marcar', 1: '♥ Favoritas o mejores', 2: '★ Top o mejores', 3: '★★ Imprescindibles', packrafters: 'Calendario Packrafters', paisajes: 'Calendario Paisajes', '-1': 'Descartadas' };
-/** «Todas» y «Sin marcar» salen de los álbumes; las demás, de lo ya elegido. */
-export const deAlbumes = (ver) => ver === '' || ver === 'nuevas';
+export const VER = { '': 'Todas', nuevas: 'Sin marcar', propuestas: 'Propuestas para ti', 1: '♥ Favoritas o mejores', 2: '★ Top o mejores', 3: '★★ Imprescindibles', packrafters: 'Calendario Packrafters', paisajes: 'Calendario Paisajes', '-1': 'Descartadas' };
+/** «Todas», «Sin marcar» y «Propuestas» salen de los álbumes; las demás, de lo ya elegido. */
+export const deAlbumes = (ver) => ['', 'nuevas', 'propuestas'].includes(ver);
 export const FORMAS = { mosaico: 'Mosaico', cuadros: 'Cuadrícula', tiras: 'Una tira por día' };
 /** Altos de miniatura, en px. */
 export const ALTOS = [72, 112, 168, 240, 340];
@@ -89,6 +89,7 @@ export function crearMarcas({ fotos = [], cals = [] } = {}) {
 export function entra(r, ver) {
   if (!r) return deAlbumes(ver);
   if (ver === '') return r.nivel !== -1;
+  if (ver === 'propuestas') return !r.nivel;
   if (ver === 'nuevas') return !r.nivel && !r.cal;
   if (ver === '-1') return r.nivel === -1;
   return ver in NIVELES ? r.nivel >= Number(ver) : r.cal === ver;

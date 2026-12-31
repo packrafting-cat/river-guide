@@ -33,3 +33,5 @@
 @media (min-width: 700px) { #ley[open] { grid-template-columns: 1fr 1fr; } #ley section:first-of-type { grid-row: 1 / 3; } }
 /* Sin teclado no hace falta la leyenda. */
 @media (hover: none) { [data-teclas] { display: none; } }
+/* Cuánto falta para que pueda proponer. */
+#aprende { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: #e8f1ef; font-size: 14px; } #aprende progress { flex: 0 1 160px; height: 8px; accent-color: #0d6f6a; } #aprende b { white-space: nowrap; } #aprende span { flex: 1 1 260px; } #aprende button { min-height: 40px; padding: 4px 12px; font-weight: 600; background: #0d6f6a; color: #fff; }

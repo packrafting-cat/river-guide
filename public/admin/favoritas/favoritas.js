@@ -6,6 +6,8 @@ import { FULL, daysOf, photosOn } from '/admin/companeros/fotos/albumes.js?v=4';
 import { anyos, anyosDe, diaDe, filas } from '../calendario/explorar/explorar-modelo.js?v=4';
 import { LADO } from '../calendario/calidad.js';
 import { buscar } from '../calendario/candidatas/personas.js';
+import { ACIERTO, HACEN_FALTA, aprender, ejemplos, progreso, puntuar, toca, vector } from './aprender.js';
+import { guardar as guardarRasgos, leer as leerRasgos, rasgos } from './vision.js';
 import { ALTOS, FORMAS, NIVELES, TECLAS, VER, apilar, contar, crearMarcas, deAlbumes, entra, huella, medirBien, mejor, misma, ofrecer, pega, resumir, vecina } from './modelo.js';
 
 const $ = (s) => document.querySelector(s), esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -33,21 +35,52 @@ async function mirarFoto(blob) {
   const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(b, 0, 0, c.width, c.height); b.close();
   const px = x.getImageData(0, 0, c.width, c.height).data; return resumir(medirBien(px, c.width, c.height), huella(px, c.width, c.height));
 }
-async function docena(l) {
+async function docena(l, conVista = false) {
   await turnoRed();
   try {
     if (fallos >= 5) return; // cinco seguidos: sin conexión o sin cupo, no se insiste
     const r = await api('/api/calfotos/muestras', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ u: l.map((f) => f.src) }) }), tallas = r.headers.get('x-tallas')?.split(',').map(Number);
     if (!r.ok || tallas?.length !== l.length) throw new Error(String(r.status));
     const todo = await r.blob(); let p = 0; fallos = 0;
-    for (const [i, n] of tallas.entries()) { const b = todo.slice(p, p += n, 'image/jpeg'); if (n) await mirarFoto(b).then((m) => { medidas[clave(l[i])] = m; }, () => {}); }
+    for (const [i, n] of tallas.entries()) { const b = todo.slice(p, p += n, 'image/jpeg'); if (!n) continue; const k = clave(l[i]); if (!medidas[k]) await mirarFoto(b).then((m) => { medidas[k] = m; }, () => {}); if (conVista) await guardarRasgos(k, await rasgos(b)); }
     clearTimeout(tarda); tarda = setTimeout(() => guardarLocal('rg-nitidez', medidas), 1500);
-  } catch { fallos++; } finally { soltar(); }
+  } catch (e) { fallos++; if (conVista) sinVista = e.message; } finally { soltar(); }
 }
 async function medirDia(x, avisa) {
   const l = x.fotos.filter((f) => !medida(f) && !(op.imprenta && pega(f, medida, { borrosas: false }))), grupos = Array.from({ length: Math.ceil(l.length / 12) }, (_, i) => l.slice(i * 12, i * 12 + 12)); let n = 0;
   await Promise.all(grupos.map(async (g) => { await docena(g); n += g.length; avisa(n, l.length); }));
   x.sinMedir = l.filter((f) => !medida(f)).length;
+}
+
+// --------------------------------------------------------------- aprender del criterio
+let saber = (() => { const m = leerLocal('rg-criterio'); return m.w ? { ...m, w: Float32Array.from(m.w) } : null; })(), aprendiendo = null, sinVista = '';
+/** Trae los rasgos que falten. avisa(hechas, total). */
+async function mirarBien(fs, avisa = () => {}) {
+  const v = await leerRasgos(fs.map(clave)), l = fs.filter((f) => !v.has(clave(f))), g = Array.from({ length: Math.ceil(l.length / 12) }, (_, i) => l.slice(i * 12, i * 12 + 12)); let n = 0;
+  await Promise.all(g.map(async (x) => { await docena(x, true); n += x.length; avisa(n, l.length); }));
+  return v;
+}
+const vectorDe = (v, f) => { const r = v.get(clave(f)); return r ? vector(r, f, medida(f)) : null; };
+/** Aprende si toca. → el modelo o null si aún no se puede. */
+function estudiar(avisa) {
+  const marcas0 = marcas.lista(), p = progreso(marcas0); if (p.faltan) return Promise.resolve(null);
+  if (!toca(saber, p.n)) return Promise.resolve(saber);
+  return (aprendiendo ||= (async () => {
+    const l = ejemplos(marcas0), v = await mirarBien(l, (n, de) => avisa(`Mirando tus elecciones: ${n} de ${de}…`));
+    const e = l.map((r) => ({ v: vectorDe(v, r), si: r.nivel > 0, dia: diaDe(r) || r.album })).filter((x) => x.v);
+    if (e.length < HACEN_FALTA * 0.9 || new Set(e.map((x) => x.si)).size < 2) throw new Error(sinVista ? `no se han podido mirar las fotos (${sinVista})` : 'no se han podido abrir bastantes fotos');
+    avisa('Aprendiendo…'); const m = await aprender(e, () => new Promise((ok) => setTimeout(ok)));
+    saber = { ...m, n: p.n }; guardarLocal('rg-criterio', { ...saber, w: [...saber.w].map((q) => Math.round(q * 1e4) / 1e4) }); return saber;
+  })().finally(() => { aprendiendo = null; }));
+}
+let listoAntes = null;
+function pintarAprende(t = '') {
+  const p = progreso(marcas.lista()), c = $('#aprende'), en = op.ver === 'propuestas', de10 = saber && Math.round(saber.acierto * 10); c.hidden = false;
+  c.innerHTML = t ? `<span>${esc(t)}</span>` : p.faltan ? `<b>${p.n} de ${HACEN_FALTA}</b><progress max="${p.n + p.faltan}" value="${p.n}"></progress><span>${esc(p.texto)} Cuentan las que tienen nivel (${p.si}) y las descartadas (${p.no}).</span>`
+    : en ? `<span>${saber ? (saber.acierto < ACIERTO ? 'Todavía no distingo bien lo que te gusta: sigue eligiendo y descartando, y lo vuelvo a intentar.' : `He aprendido de ${saber.n} fotos. Entre una que te gusta y otra que no, acierto ${de10} de cada 10 veces. Marcar o descartar estas me ayuda a afinar.`) : ''}</span>`
+      : `<span>Ya puedo proponerte fotos: tengo ${p.n} elecciones tuyas.</span><button type="button" data-propuestas>Ver propuestas</button>`;
+  if (listoAntes === false && !p.faltan) avisar('¡Ya tengo bastantes! Puedes ver mis propuestas en «Propuestas para ti».');
+  listoAntes = !p.faltan;
 }
 
 // --------------------------------------------------------------- los días
@@ -74,12 +107,13 @@ function repartir(x) {
   x.pegas = con.map(([, p]) => p).filter(Boolean);
   const fotos = con.filter(([, p]) => !p || x.todas).map(([f]) => f);
   x.pilas = (filtrar && op.pilas ? apilar(fotos, medida) : fotos.map((f) => [f])).map((fs) => ({ fs, f: mejor(fs, medida, marcas.nivel), x }));
+  if (op.ver === 'propuestas' && x.notas) x.pilas = x.pilas.map((p) => ({ ...p, nota: x.notas.get(p.f) ?? 0 })).filter((p) => p.nota >= saber.umbral);
 }
 const signo = (r) => (r?.nivel > 0 ? NIVELES[r.nivel][0] : '♡');
 const pie = (r) => (r ? [r.nivel === -1 && 'descartada', r.cal && TIPOS[r.cal], r.quien.join(', ')].filter(Boolean).join(' · ') : '');
 function celda(p, k) {
   const r = marcas.de(p.f), n = p.fs.length;
-  return `<div class="ft${r?.nivel === -1 ? ' x' : ''}" data-k="${k}" style="--r:${Math.min(3, p.f.w / p.f.h || 1).toFixed(3)}"><button type="button" data-ver aria-label="Ver en grande${n > 1 ? `: ${n} parecidas` : ''}"><img loading="lazy" src="${esc(p.f.src)}=h${op.alto > 2 ? 680 : 340}" alt="" referrerpolicy="no-referrer"></button>${n > 1 ? `<b>+${n - 1}</b>` : ''}<button type="button" class="cor" data-cor aria-pressed="${r?.nivel > 0}" aria-label="Favorita">${signo(r)}</button>${pie(r) ? `<i>${esc(pie(r))}</i>` : ''}</div>`;
+  return `<div class="ft${r?.nivel === -1 ? ' x' : ''}" data-k="${k}" style="--r:${Math.min(3, p.f.w / p.f.h || 1).toFixed(3)}"><button type="button" data-ver aria-label="Ver en grande${n > 1 ? `: ${n} parecidas` : ''}"><img loading="lazy" src="${esc(p.f.src)}=h${op.alto > 2 ? 680 : 340}" alt="" referrerpolicy="no-referrer"></button>${n > 1 ? `<b>+${n - 1}</b>` : ''}<button type="button" class="cor" data-cor aria-pressed="${r?.nivel > 0}" aria-label="Favorita">${signo(r)}</button>${pie(r) || p.nota ? `<i>${esc([p.nota && `✨ ${Math.round(p.nota * 100)}`, pie(r)].filter(Boolean).join(' · '))}</i>` : ''}</div>`;
 }
 const caja = (x) => $(`.dia[data-i="${dias.indexOf(x)}"]`);
 const cabeza = (x) => `<h2>${esc(titulo(x))}<small>${esc(fecha(x.d))}</small></h2>`;
@@ -88,7 +122,7 @@ function pintar(x) {
   const hay = x.pegas.length;
   c.innerHTML = `${cabeza(x)}${x.pilas.length ? `<div class="muro">${x.pilas.map(celda).join('')}</div>` : `<p>${x.error ? 'No se ha podido abrir su álbum.' : hay ? 'Todas están escondidas.' : x.fotos.length ? 'Nada que ver con este filtro.' : 'Su álbum no tiene fotos de ese día.'}</p>`}
     ${hay ? `<button type="button" class="esc" data-esc>${x.todas ? 'Volver a esconder' : 'Ver las escondidas'}: ${esc(contar(x.pegas))}</button>` : ''}${x.sinMedir && op.borrosas ? `<p>${plural(x.sinMedir, 'foto', 'fotos')} sin comprobar la nitidez.</p>` : ''}${x.corto ? `<p>Google solo da las ${FULL} primeras fotos del álbum.</p>` : ''}`;
-  c.style.minHeight = '0'; resumen();
+  c.style.minHeight = '0'; c.hidden = op.ver === 'propuestas' && !x.pilas.length; resumen(); // un día sin propuestas no estorba
 }
 function cargar(x) {
   return (x.carga ||= (async () => {
@@ -97,7 +131,12 @@ function cargar(x) {
       for (const [i, a] of l.entries()) for (const f of photosOn(a.fotos, x.d, taken.get(x.albums[i])).list) if (!v.some((y) => misma(y, f))) v.push(f);
       x.fotos = v; x.error = !v.length && l.some((a) => a.error); x.corto = l.some((a) => a.corto);
       if (op.borrosas || op.pilas) await medirDia(x, (n, de) => { const s = yo === turno && caja(x)?.querySelector('[data-va]'); if (s) s.textContent = `Mirando la nitidez: ${n} de ${de}…`; });
-      x.listo = true;
+      if (op.ver === 'propuestas') {
+        // Solo la mejor de cada pila que pase los filtros: es la que se enseñaría.
+        repartir(x); const fs = x.pilas.map((p) => p.f); x.pilas = null; const va = await mirarBien(fs, (n, de) => { const s = yo === turno && caja(x)?.querySelector('[data-va]'); if (s) s.textContent = `Buscando propuestas: ${n} de ${de}…`; });
+        x.notas = new Map(fs.map((f) => { const q = vectorDe(va, f); return [f, q ? puntuar(saber, q) : 0]; }));
+      }
+      if (yo !== turno) return; x.listo = true;
     }
     pintar(x);
   })());
@@ -106,11 +145,17 @@ const ve = new IntersectionObserver((l) => { for (const e of l) if (e.isIntersec
 function resumen() {
   const l = dias.filter((x) => x.pilas), n = l.reduce((s, x) => s + x.pilas.length, 0), m = marcas.lista().filter((r) => enFecha(diaDe(r))), de = (k) => m.filter((r) => r.nivel === k).length;
   $('#cuantas').textContent = !dias.length ? 'No hay ninguna foto con estos filtros.' : [plural(dias.length, 'día', 'días'), `${plural(n, 'foto', 'fotos')} a la vista${l.length < dias.length ? ' (baja para cargar más)' : ''}`, ...[1, 2, 3].map((k) => `${NIVELES[k][0]} ${de(k)}`)].join(' · ');
+  pintarAprende();
 }
-function empezar() {
+async function empezar() {
   turno++; ve.disconnect(); dias = hacerDias(); recordar();
   for (const b of $('#ayudas').children) b.setAttribute('aria-pressed', op[b.dataset.a]);
   $('#ayudas').hidden = !deAlbumes(op.ver);
+  if (op.ver === 'propuestas') {
+    const yo = turno, espera0 = dias; dias = []; $('#dias').innerHTML = ''; $('#cuantas').textContent = '';
+    try { pintarAprende(progreso(marcas.lista()).faltan ? '' : 'Preparando las propuestas. La primera vez tarda un poco…'); const m = await estudiar((t) => { if (yo === turno) pintarAprende(t); }); if (yo !== turno) return; pintarAprende(); if (!m || m.acierto < ACIERTO) return; } catch (e) { if (yo === turno) pintarAprende(`No he podido aprender: ${e.message}. Prueba otra vez más tarde.`); return; }
+    dias = espera0;
+  }
   $('#dias').innerHTML = dias.map((x, i) => `<section class="dia" data-i="${i}">${cabeza(x)}<p data-va>Cargando…</p></section>`).join('');
   resumen(); for (const c of $('#dias').children) ve.observe(c);
 }
@@ -123,7 +168,7 @@ function marcar(p, fs, cambio, deshacer = false) {
   if ('cal' in cambio && fs.some((f) => marcas.de(f)?.fija)) { avisar('Ya está aceptada o la propuso un socio. Cámbiala en «Candidatas».'); return false; }
   if (!deshacer) hechas.push({ p, f: fs[0], fs: fs.map((f) => [f, estado(f)]) });
   const cuerpo = fs.map((f) => { const r = marcas.meter(f), d = p.x.d; Object.assign(r, cambio); return { src: r.src, w: r.w, h: r.h, t: r.t, album: f.album || r.album, donde: r.donde || [...new Set(p.x.trips.map((t) => t.r))].join(' + '), mes: Number((diaDe(f) || d).slice(5, 7)) || 0 }; });
-  pendientes++; di('Guardando…');
+  pintarAprende(); pendientes++; di('Guardando…');
   cola = cola.then(async () => {
     try { for (let i = 0; i < cuerpo.length; i += 40) await pedir('/api/calfotos/seleccion', 'PUT', { fotos: cuerpo.slice(i, i + 40), ...cambio }); if (!--pendientes) di('✓ Guardado'); } catch (e) {
       pendientes--; di('No se ha guardado'); avisar(`No se ha guardado: ${e.message}`);
@@ -148,7 +193,7 @@ function pintarV() {
   const img = $('#v-img');
   if (img.dataset.src !== src) { img.dataset.src = src; img.src = `${f.src}=h340`; const g = new Image(); g.referrerPolicy = 'no-referrer'; g.onload = () => { if (img.dataset.src === src) img.src = src; }; g.src = src; for (const n of [l[i + 1], l[i - 1]]) if (n) { const y = new Image(); y.referrerPolicy = 'no-referrer'; y.src = `${n.f.src}=w1800`; } }
   const m = medida(f), peg = pega(f, medida);
-  $('#v-n').innerHTML = `<b>${esc(titulo(p.x))}</b><span>${esc([fecha(p.x.d), `${i + 1} de ${l.length}`, `${f.w} × ${f.h}`, peg && (m?.a === peg ? peg : `no imprimible: ${peg}`)].filter(Boolean).join(' · '))}</span>`;
+  $('#v-n').innerHTML = `<b>${esc(titulo(p.x))}</b><span>${esc([fecha(p.x.d), `${i + 1} de ${l.length}`, `${f.w} × ${f.h}`, p.nota && `✨ propuesta ${Math.round(p.nota * 100)}`, (() => { const a = progreso(marcas.lista()); return a.faltan && `aprendo con ${a.n} de ${HACEN_FALTA}`; })(), peg && (m?.a === peg ? peg : `no imprimible: ${peg}`)].filter(Boolean).join(' · '))}</span>`;
   $('.v-f').classList.remove('lupa');
   $('[data-tira]').setAttribute('aria-pressed', op.tira); $('#v-s').hidden = !op.tira;
   if (op.tira) {
@@ -263,6 +308,7 @@ $('#dias').onclick = (e) => {
   const c = b.closest('.ft'), k = c.dataset.k, p = x.pilas[k]; if ('ver' in b.dataset) { abrirV(p); return; }
   marcar(p, [p.f], { nivel: estado(p.f).nivel > 0 ? 0 : 1 }); c.outerHTML = celda(p, k); caja(x).querySelector(`[data-k="${k}"] [data-cor]`).focus(); resumen();
 };
+$('#aprende').onclick = (e) => { if ('propuestas' in e.target.dataset) { op.ver = $('#ver').value = 'propuestas'; empezar(); } };
 for (const k of ['anyo', 'mes', 'ver']) $(`#${k}`).onchange = (e) => { op[k] = e.target.value; empezar(); };
 let teclea = 0; $('#q').oninput = (e) => { clearTimeout(teclea); teclea = setTimeout(() => { op.q = e.target.value; empezar(); }, 300); };
 $('.vista').onclick = (e) => { const { t, teclas } = e.target.dataset; if (t) tamanyo(Number(t)); if (teclas !== undefined) leyenda(); }; $('#forma').onchange = (e) => cambiarVista({ forma: e.target.value });
@@ -280,6 +326,6 @@ gate('calendario', async () => {
   $('#anyo').innerHTML = opcion('', 'Todos los años', op.anyo) + l.map((y) => opcion(y, y, op.anyo)).join('');
   $('#mes').innerHTML = opcion('', 'Todo el año', op.mes) + MESES.map((t, i) => opcion(String(i + 1).padStart(2, '0'), t, op.mes)).join('');
   // Con claves numéricas, Object.entries las pone delante: el orden se dice aquí.
-  $('#ver').innerHTML = ['', 'nuevas', '1', '2', '3', 'packrafters', 'paisajes', '-1'].map((k) => opcion(k, VER[k], op.ver)).join('');
+  $('#ver').innerHTML = ['', 'nuevas', 'propuestas', '1', '2', '3', 'packrafters', 'paisajes', '-1'].map((k) => opcion(k, VER[k], op.ver)).join('');
   $('#forma').innerHTML = Object.entries(FORMAS).map(([k, t]) => opcion(k, t, op.forma)).join(''); $('main').hidden = false; vista(); empezar();
 });
