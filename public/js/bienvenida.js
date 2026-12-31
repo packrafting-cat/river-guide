@@ -5,6 +5,7 @@
 // Los enlaces de las fichas no cortan el recorrido: en el navegador se abren en otra pestaña y, en la app instalada, que no tiene
 // pestañas, se abren en la misma ventana y queda un botón «Seguir con la guía» (sessionStorage «rg-bienvenida-paso»).
 import { asksTour, asksWelcome, examples, isEntry, inviteAgain, liveCount, resumeStep, aliasOf } from './bienvenida-modelo.js?v=4';
+import { STEPS } from './visita-modelo.js?v=3';
 
 const KEY = 'rg-bienvenida';
 const today = () => new Date().toLocaleDateString('sv');
@@ -33,7 +34,7 @@ function detour(text, href) {
 }
 let styles;
 const css = () => (styles ||= new Promise((done) => {
-  const l = el('link'); l.rel = 'stylesheet'; l.href = '/css/bienvenida.css?v=5'; l.onload = l.onerror = done; document.head.append(l);
+  const l = el('link'); l.rel = 'stylesheet'; l.href = '/css/bienvenida.css?v=6'; l.onload = l.onerror = done; document.head.append(l);
 }));
 
 const get = (url) => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -93,8 +94,16 @@ const FIND = { icon: '🔎', title: 'Encuentra tu próximo río', body: () => [
 const FINISH = { icon: '⭐', title: 'Todo listo', next: 'Empezar la visita virtual', body: () => [
     ...(hasAccount() ? [p(found?.map ? 'Ya tienes aquí tu mapa, como lo dejaste.' : 'Ya has entrado en tu cuenta: tu mapa y tus favoritos te seguirán en todos tus dispositivos.'),
       ...(found?.n ? [el('p', '', anchor('', 'Ver mis ríos guardados', '/mi/#favoritos'))] : [])] : [account()]),
-    el('div', 'bv-more', p('¿Te enseñamos la web, apartado por apartado?')), // el botón es el principal, al pie (Sergi, 31/12/2026)
-    p('Los dos recorridos están siempre en el menú de tu cuenta y en «Entrar».', 'bv-note'),
+    // El botón es el principal, al pie. Con cuenta no hay formulario y la ficha quedaba vacía: se adelanta qué enseña (Sergi, 31/12/2026).
+    el('div', 'bv-more', p('¿Te enseñamos la web, apartado por apartado?', 'bv-sub'),
+      ...(hasAccount() ? [list([
+        ['🗺️', 'El mapa', 'Leyenda, buscador, filtros y capas'],
+        ['💧', 'La ficha de un tramo', 'Caudal, dificultad y peligros'],
+        ['📚', 'Los apartados', 'Ríos, calendario, libros y más'],
+        ['🙌', 'Participa y aporta', 'Valora, apunta y añade ríos'],
+      ])] : []),
+      el('p', 'bv-note', el('b', '', nf(STEPS.length)), ' ', el('span', '', hasAccount() ? 'pasos cortos, siempre en tu menú.' : 'pasos cortos. Puedes salir cuando quieras.'))),
+    ...(hasAccount() ? [] : [p('Los dos recorridos están siempre en el menú de tu cuenta y en «Entrar».', 'bv-note')]),
   ] };
 /** Quien entra desde un dispositivo nuevo ya conoce la guía: si su cuenta aún no tiene un mapa guardado, solo lo elige. */
 const START = () => [HELLO, LAYERS, BASE, FIND, FINISH], BACK = [HELLO, LAYERS, BASE, FINISH];
