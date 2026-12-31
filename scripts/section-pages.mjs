@@ -14,6 +14,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { characterFacts } from '../public/js/caracter.js';
 import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointRows, pk2, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, loopBadge, riverMapNote } from '../public/js/tramo-info.js';
+import { shuttleHtml } from '../public/js/lanzadera.js';
 import { gradeClass } from '../public/js/config.js';
 import { hazardBox, hazardInfo, hazardLine } from '../public/js/peligros.js';
 import { embedHtml } from '../public/js/incrustado.js';
@@ -105,6 +106,7 @@ export function creditsHtml(s) {
   else if (s.dataSource === 'slalom-fernando-alonso') li.push(`<b>Datos del tramo:</b> <a href="${SLALOM_MAP}" target="_blank" rel="noopener">mapa de canales de slalom</a> de Fernando Alonso Gutiérrez (2021), con permiso de su autor. Packrafting.cat aún no los ha comprobado.`);
   else li.push(`<b>Datos del tramo:</b> hoja de rutas de Packrafting.cat${s.author ? ` · ruta aportada por ${authorHtml(s.author)}` : ''}${s.reviewed ? ` · revisada por ${reviewedHtml(s.reviewed)}` : ''}.`);
   if (s.track) li.push(`<b>Trazado:</b> ${s.track.source === 'gpx' || s.links?.gpx ? `track GPS grabado en el descenso${s.links?.wikiloc ? ` (publicado en ${src('wikiloc', 'Wikiloc')})` : ''}` : `cauce de ${src('openstreetmap', 'OpenStreetMap')} © colaboradores de OpenStreetMap`}.`);
+  if (s.shuttle) li.push('<b>Logística:</b> distancia y tiempo calculados con OSRM (servidor de FOSSGIS) y datos de OpenStreetMap. <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Corregir el mapa</a>');
   if (s.points?.some((p) => p.src === 'gpx')) li.push('<b>Rápidos y puntos:</b> waypoints del track grabado; el PK lo calcula la guía sobre el trazado.');
   const ext = [...new Set(Object.keys(s.links || {}).map((k) => LINK_SRC[k]).filter((id) => id && id !== 'wikiloc' && id !== s.dataSource))];
   if (ext.length) li.push(`<b>Información enlazada:</b> ${ext.map((id) => src(id)).join(', ')}. Solo enlazamos: el contenido es de cada fuente.`);
@@ -260,6 +262,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
     (s.duration || s.durationEst) && ['Duración', durationHtml(s)],
     ...characterFacts(s),
     s.transport && ['Transporte', transportHtml(s.transport)],
+    shuttleHtml(s) && ['Logística', shuttleHtml(s, (k) => `<span data-km="${k}">${fmtKm(k)} km</span>`)],
     s.packrafts?.length && [s.packrafts.length > 1 ? 'Packrafts' : 'Packraft', boatsHtml(s.packrafts)],
     s.topo && ['Topo Dirk©', topoHtml(s.topo, s)],
     s.slalom && ['Track', '<span class="loop-badge" title="Campo de slalom: se rema en circuito, con embarque y desembarque en el mismo sitio. La distancia y la duración son orientativas.">🏁 Campo de slalom</span> <a class="fact-sub" href="/canales-slalom/">Todos los canales</a>'],

@@ -1,0 +1,43 @@
+name: Lanzadera (distancias y tiempos)
+
+# Calcula las rutas en tierra que faltan (scripts/lanzadera.mjs) y guarda solo data-cache/lanzadera.json en la rama. La
+# sincronización ya calcula las de los tramos nuevos; esto sirve para la primera vez. Las fichas las cambia la siguiente
+# sincronización con «force».
+on:
+  workflow_dispatch:
+    inputs:
+      max:
+        description: 'Máximo de rutas nuevas (una cada 1,5 s)'
+        type: number
+        default: 200
+  push:
+    branches: ['claude/lanzadera*']
+    paths: ['scripts/lanzadera.mjs', '.github/workflows/lanzadera.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lanzadera
+  cancel-in-progress: false
+
+jobs:
+  calcular:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/lanzadera.mjs --max=${{ inputs.max || 40 }}
+      - name: Guardar
+        run: |
+          [ -n "$(git status --porcelain data-cache/lanzadera.json)" ] || exit 0
+          git config user.name "river-guide-bot"
+          git config user.email "river-guide-bot@users.noreply.github.com"
+          git add data-cache/lanzadera.json
+          git commit -m "data: rutas de la lanzadera"
+          for i in 1 2 3; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push && break; [ "$i" = 3 ] && exit 1; sleep 5; done

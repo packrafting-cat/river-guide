@@ -53,6 +53,7 @@ import { syncEvents } from './sync-events.mjs';
 import { pagePath, descentKey, riverSlug, zoneLines, NO_AUTHOR } from './section-pages.mjs';
 import { buildRiverOrder } from './river-order.mjs';
 import { estimateDuration, cleanTransport, cleanExtra } from '../public/js/tramo-info.js';
+import { updateShuttle } from './lanzadera.mjs';
 import { basinName } from '../public/js/basins.js';
 import { riverMapLink } from '../public/js/rivermap-enlace.js';
 import { parseCompanions, needsReview, companionIndex, applyPanel, nameKey, norm as normName } from './companions.mjs';
@@ -711,6 +712,8 @@ async function main() {
     s.profile = gpsProfile(s);
     s.durationEst = sectionDuration(s, trackOf(s));
   }
+  // Lanzadera: pocas rutas nuevas por ejecución; un fallo no para la sincronización.
+  try { await updateShuttle(sections); } catch (e) { console.log(`Lanzadera: ${e.message}`); }
   await extractVariants(sections, tracks);
   if (rows) await addCommunity(sections);
   // Configuración editorial independiente de la hoja; nunca convierte una referencia en medidor propio.

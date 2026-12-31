@@ -516,3 +516,12 @@ Componente para cualquier página (`public/js/fotos.js`, estilos en `public/css/
 ## Tipo de río, tipo de kayak y suministro
 
 Columnas «Tipo de río», «Tipo de kayak» y «Suministro del río» de «Rutas», con uno o varios valores separados por comas. La lista y lo que quiere decir cada uno están en `public/js/caracter.js`; también vale el nombre en inglés de las guías («Pool-drop», «Snowmelt»), y lo que no se conoce no sale. Se marcan en `/proponer/` y `/editar/` y pasan por la misma revisión que el resto. Salen en la ficha y como filtros del mapa (`?como=canon,lluvia`: en un grupo basta con uno, entre grupos hacen falta todos), que solo enseñan los valores que ya tiene algún tramo. Lo que la ficha no dice y hay que confirmar está en `public/admin/tipos/dudas.json` y se revisa en `/admin/tipos/` (zona «hoja»): lo confirmado se guarda en la D1 (`river_tags`, `/api/tipos`) y la sincronización lo suma a lo de la hoja, sin escribir en ella. Traducciones en `i18n/caracter.mjs`. Pruebas: `scripts/caracter.test.mjs`.
+
+## Lanzadera: del desembarque al embarque
+
+La fila «Logística» de la ficha del mapa y de la completa dice los km y el tiempo por tierra entre el embarque y el desembarque, y enlaza la ruta en Google Maps en el modo que toca (`public/js/lanzadera.js`): coche, bici, a pie o transporte público. Sin transporte en la hoja, en coche. No sale en rutas circulares, campos de slalom, con los dos puntos a menos de 300 m, sin desembarque ni en avioneta.
+
+- **Distancia y tiempo:** `scripts/lanzadera.mjs`, con el servidor de rutas de FOSSGIS (OSRM, datos de OpenStreetMap; sin clave). Cada ruta se pide una vez y queda en `data-cache/lanzadera.json`, por modo y puntos; al corregir un punto se vuelve a pedir. La sincronización calcula hasta 40 nuevas; su política pide como mucho una por segundo y nada de uso intensivo.
+- **Sin tiempo, solo enlace,** si un punto está a más de 400 m de un camino para ese modo o el rodeo no es creíble. El motivo queda en el mismo archivo (`no`): sirve para repasar coordenadas, aunque a veces es que el acceso acaba a pie.
+- **Rellenar muchas de golpe:** Actions → «Lanzadera (distancias y tiempos)», y después sincronizar con `force`.
+- Los tramos importados de RiverMap llevan el enlace, sin tiempo.

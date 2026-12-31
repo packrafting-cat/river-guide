@@ -4,7 +4,7 @@
 import { mountPicker } from '/js/point-picker.js?v=2';
 import { sourceList } from '/js/puntos-fuentes.js?v=4';
 import { durationText } from '/js/gpx-stats.js?v=2';
-import { TRANSPORT, splitTransport } from '/js/tramo-info.js?v=24';
+import { TRANSPORT, splitTransport } from '/js/tramo-info.js?v=25';
 import { CHARACTER, CHARACTER_KEYS, tagPicker, cleanTags } from '/js/caracter.js?v=1';
 import { countryPicker, countryLabel, canonicalCountry } from '/js/paises.js?v=4';
 import { ownFields, ownRange, rangeText } from '/js/rango.js?v=1';
