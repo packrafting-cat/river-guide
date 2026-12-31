@@ -36,7 +36,7 @@ async function texts() {
     const s = await readJson(path.join(dir, f), {});
     ['description', 'highlights', 'imageCaption', 'imageAlt'].forEach((k) => add(s[k]));
   }
-  for (const e of await readJson(path.join(root, 'public/data/expediciones.json'), [])) { add(e.name); add(e.description); }
+  for (const e of await readJson(path.join(root, 'public/data/expediciones.json'), [])) { for (const x of [e, ...(e.parts || [])]) { add(x.name); add(x.description); } }
   return out;
 }
 

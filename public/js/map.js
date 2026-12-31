@@ -1260,7 +1260,7 @@ const wait = (ms) => new Promise((ok) => { setTimeout(ok, ms); });
   for (const s of all) if (s.p) markers.set(s.id, markerFor(s));
   if (state.exp) {
     const exps = await fetch('/data/expediciones.json').then((r) => r.json()).catch(() => []);
-    const e = exps.find((x) => x.id === state.exp);
+    const e = exps.flatMap((x) => [x, ...(x.parts || [])]).find((x) => x.id === state.exp);
     if (e) {
       expIds = new Set(e.sections.map((x) => x.id));
       const bar = document.createElement('div');

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { expeditionData } from './expeditions.mjs';
+import { expeditionData, flatExpeditions, nestParts } from './expeditions.mjs';
 import { expeditionPage, expeditionsPage } from './index-pages.mjs';
 import { dayLevel, joinRest, nowLevel, sample, swing, tripPosts, viewerPhotos } from '../public/js/expedicion-modelo.js';
 
@@ -118,4 +118,20 @@ test('organizador con logo propio: sale en grande; sin él, el icono pequeño', 
   const html = (c) => expeditionPage(e, [e], T, 'https://x', new Map(), { partners: [{ id: 'wet', name: 'WET', ...c }] });
   assert.match(html({ logo: 'https://x/img/marcas/wet.webp' }), /exp-partner-logo"><img class="exp-logo" src="https:\/\/x\/img\/marcas\/wet\.webp" alt="" width="144"/);
   assert.match(html({ web: 'https://wet.example/' }), /class="exp-partner"><img class="exp-logo"[^>]* width="72"/);
+});
+
+test('una subexpedición va dentro de su viaje: destacada, con sus días marcados y sin contar dos veces', () => {
+  const log = ['2026-10-21', '2026-10-23', '2026-10-23', '2026-10-31'].map((d) => ({ d, id: 'lor', k: 5 }));
+  const out = nestParts([mk('zlot', '2026-10-22', { name: 'Zlot 2026', end: '2026-10-26', within: 'tour', with: ['org'] }), mk('tour', '2026-10-21', { end: '2026-10-31', log }), mk('suelta', '2026-01-01', { within: 'no-esta' })]);
+  assert.deepEqual(out.map((e) => e.id), ['tour', 'suelta']);
+  assert.ok(out.every((e) => !('within' in e)));
+  const html = expeditionPage(out[0], out, T, 'https://x', new Map(), { partners: [{ id: 'org', name: 'Los de la casa', web: 'https://www.org.pl/' }] });
+  assert.match(html, /exp-part" id="zlot".*Zlot 2026.*Los de la casa.*href="\/expediciones\/zlot\/".*href="#dia-2026-10-23"/s);
+  assert.equal(html.match(/class="exp-tag"/g).length, 2);
+  assert.equal(html.match(/id="dia-2026-10-23"/g).length, 1);
+  const [, zlot] = flatExpeditions(out), own = expeditionPage(zlot, out, T, 'https://x', new Map(), { partners: [{ id: 'org', name: 'Los de la casa', web: 'https://www.org.pl/' }] });
+  assert.match(own, /<h1>Zlot 2026<\/h1>.*Dentro de<\/span> <a href="\/expediciones\/tour\/".*Organizada con.*org\.pl/s);
+  const page = expeditionsPage(out, T, 'https://x');
+  assert.match(page, /id="tour".*Incluye<\/span> <a href="\/expediciones\/zlot\/".*id="zlot".*Dentro de/s);
+  assert.match(page, /<dt>Expediciones<\/dt><dd>3<.*<dt>Km remados<\/dt><dd>20</s);
 });
