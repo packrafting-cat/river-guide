@@ -284,6 +284,7 @@ test('favoritas: nivel, quién sale y calendario; solo cambia lo que viene, y so
   await pon({ nivel: 3 }); await go('foton', 'edu', 'PUT', { ...f, si: true }); assert.equal((await ve()).fotos[0].nivel, 3, 'el fotón no baja el nivel'); assert.equal((await go('foton', 'edu')).j.fotos.length, 1);
   await pon({ nivel: 0 }); assert.equal((await ve()).fotos.length, 1, 'queda quién sale'); await pon({ quien: [] }); assert.equal((await ve()).fotos.length, 0);
   await pon({ barcos: ['Mekong', 'Mekong', ' '] }); r = await ve(); assert.deepEqual([r.fotos.length, r.fotos[0].barcos, r.fotos[0].nivel], [1, ['Mekong'], 0]); await pon({ barcos: [] }); assert.equal((await ve()).fotos.length, 0); assert.equal((await pon({ barcos: 'Mekong' })).s, 400);
+  await pon({ defecto: 'borrosa', nivel: -1 }); r = await ve(); assert.deepEqual([r.fotos[0].defecto, r.fotos[0].nivel], ['borrosa', -1]); await pon({ defecto: '', nivel: 0 }); assert.equal((await ve()).fotos.length, 0); assert.equal((await pon({ defecto: 'fea' })).s, 400);
   await pon({ cal: 'packrafters' }); r = await ve(); assert.deepEqual([r.fotos.length, r.cals.length, r.cals[0].tipo, r.cals[0].mes, r.cals[0].estado], [0, 1, 'packrafters', 5, 'nueva']);
   await pon({ cal: 'paisajes' }); r = await ve(); assert.deepEqual([r.cals.length, r.cals[0].tipo], [1, 'paisajes']);
   await pon({ cal: '' }); assert.equal((await ve()).cals.length, 0); await pon({ cal: 'packrafters' }); assert.equal((await ve()).cals.length, 1);

@@ -18,7 +18,7 @@
  *   GET    /api/calfotos/anteriores     → { 2026: { paisajes: { mes: src } } } láminas de otros años, que ven los socios · PUT lo mismo, entero
  *   GET    /api/calfotos/galeria        → { u } el álbum de favoritas de «Fotos por descensos» · PUT { u }
  *   GET    /api/calfotos/foton          → { fotos } la lista Top, marcada desde cualquier visor (public/js/foton.js) · PUT { src, si, w?, h?, t?, album?, donde?, pagina? }
- *   GET    /api/calfotos/seleccion      → { fotos: [{ src, nivel, quien… }], cals } lo elegido en /admin/favoritas/ · PUT { fotos: [{ src, w, h, t?, album?, donde?, mes? }] hasta 40, nivel?: -1 descartada, 0, 1 favorita, 2 top, 3 imprescindible, quien?: [nombres], barcos?: [marcas], cal?: tipo o '' }
+ *   GET    /api/calfotos/seleccion      → { fotos: [{ src, nivel, quien… }], cals } lo elegido en /admin/favoritas/ · PUT { fotos: [{ src, w, h, t?, album?, donde?, mes? }] hasta 40, nivel?: -1 descartada, 0, 1 favorita, 2 top, 3 imprescindible, quien?: [nombres], barcos?: [marcas], defecto?: 'borrosa', 'otro' o '', cal?: tipo o '' }
  *   POST   /api/calfotos/muestras       { u: [hasta 12 fotos] } → sus copias pequeñas en JPEG, seguidas; lo que ocupa cada una, en la cabecera x-tallas (0: no se ha podido)
  *   GET    /api/calfotos/personas       → { personas: [{ name, also?, socio? }] } para «De quién es la foto». «socio», solo para responsables
  *   POST   /api/calfotos/describir      { id, otra? } → { vista } la IA describe lo que se ve; otra: true cambia la que ya hay
