@@ -52,23 +52,6 @@ async function isTeam(request, env, body) {
 async function ensure(db) {
   for (const p of PREFIX) await db.prepare(`CREATE TABLE IF NOT EXISTS ${p}tramo_views (day TEXT, id TEXT, via TEXT, n INTEGER, PRIMARY KEY (day, id, via))`).run();
 }
-/**
- * Limpieza única del 31/12/2026, pedida por Sergi: un robot abrió fichas como si fuera una persona desde el 29/12.
- * Las aperturas de esos días pasan a tablas aparte, `…_robot`. Si ya existen, la tanda falla entera y no se borra nada.
- */
-const cleaned = new WeakSet();
-async function cleanRobot(db) {
-  if (cleaned.has(db)) return;
-  await ensureSources(db);
-  const old = await db.prepare("SELECT 1 AS n FROM sqlite_master WHERE type = 'table' AND name = 'tramo_views_robot'").first();
-  if (!old) {
-    await db.batch(['tramo_views', 'tramo_sources'].flatMap((t) => [
-      db.prepare(`CREATE TABLE ${t}_robot AS SELECT * FROM ${t} WHERE day BETWEEN '2026-12-29' AND '2026-12-31'`),
-      db.prepare(`DELETE FROM ${t} WHERE day BETWEEN '2026-12-29' AND '2026-12-31'`),
-    ]));
-  }
-  cleaned.add(db);
-}
 async function ensurePages(db) {
   await db.prepare('CREATE TABLE IF NOT EXISTS team_pages (day TEXT, path TEXT, country TEXT, device TEXT, views INTEGER, visits INTEGER, PRIMARY KEY (day, path, country, device))').run();
 }
@@ -149,7 +132,6 @@ async function hit(request, env) {
   const id = String(b.id || ''); const via = String(b.via || '');
   if (!SID.test(id) || !VIAS.has(via)) return json({ error: 'datos' }, 400);
   await ensure(env.DB);
-  await cleanRobot(env.DB).catch((e) => console.error('limpieza:', e?.message));
   const p = await isTeam(request, env, b) ? 'team_' : '';
   await env.DB.prepare(`INSERT INTO ${p}tramo_views (day, id, via, n) VALUES (?, ?, ?, 1)
     ON CONFLICT(day, id, via) DO UPDATE SET n = n + 1`).bind(day(new Date()), id, via).run();

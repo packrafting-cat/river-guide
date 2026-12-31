@@ -4,7 +4,6 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { onRequest } from '../functions/api/flow/[[path]].js';
-import { onRequest as stats } from '../functions/api/stats/[[path]].js';
 
 import { leerRutas } from './gasto-functions.mjs';
 import { agentOf, note, routeOf } from '../functions/_lib/uso.js';
@@ -114,16 +113,4 @@ test('hit.js: una ficha cuenta al tocar, desplazar o usar el teclado, no al abri
     globalThis.addEventListener = before.a; globalThis.removeEventListener = before.r; delete globalThis.__sent;
     if (before.s) Object.defineProperty(globalThis, 'sessionStorage', before.s); else delete globalThis.sessionStorage;
   }
-});
-
-test('limpieza del robot: las fichas del 29 al 31/12 pasan a tablas aparte, una sola vez', async () => {
-  const sql = new DatabaseSync(':memory:'), make = (q, a = []) => ({ bind: (...v) => make(q, v), first: async () => sql.prepare(q).get(...a) ?? null, all: async () => ({ results: sql.prepare(q).all(...a) }), run: async () => { sql.prepare(q).run(...a); return {}; } });
-  sql.exec("CREATE TABLE tramo_views (day TEXT, id TEXT, via TEXT, n INTEGER, PRIMARY KEY (day, id, via)); INSERT INTO tramo_views VALUES ('2026-12-28','a','mapa',3),('2026-12-29','a','mapa',900),('2026-12-31','b','ficha',7); CREATE TABLE tramo_sources (day TEXT, id TEXT, how TEXT, src TEXT, n INTEGER, PRIMARY KEY (day, id, how, src)); INSERT INTO tramo_sources VALUES ('2026-12-28','a','mapa','google',3),('2026-12-30','a','fuera','directo',900)");
-  const world = () => ({ DB: { prepare: (q) => make(q), batch: async (l) => { for (const x of l) await x.run(); } } });
-  const go = (env) => stats({ env, params: { path: ['hit'] }, request: new Request('https://x/api/stats/hit', { method: 'POST', body: JSON.stringify({ id: 'c', via: 'mapa' }), headers: { 'user-agent': 'Mozilla/5.0' } }) });
-  const n = (t) => sql.prepare(`SELECT COALESCE(SUM(n), 0) AS n FROM ${t} WHERE id != 'c'`).get().n;
-  await go(world());
-  assert.deepEqual(['tramo_views', 'tramo_views_robot', 'tramo_sources', 'tramo_sources_robot'].map(n), [3, 907, 3, 900]);
-  sql.exec("INSERT INTO tramo_views VALUES ('2026-12-31','d','mapa',5)");
-  await go(world()); assert.equal(n('tramo_views'), 8, 'lo que se cuenta después se queda');
 });

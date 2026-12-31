@@ -308,6 +308,17 @@ async function rollup(db) {
   return written(r);
 }
 
+/**
+ * ¿GOTA ha dejado de recibir la cuenca entera? Contesta sin error (alguna consulta buena en las últimas 3 h), pero ninguna estación de la fuente
+ * tiene lecturas de las últimas 6 h. Una sola estación parada no cuenta: puede ser suya. Se mira solo con una lectura ya antigua.
+ */
+async function basinOut(db, src, last) {
+  if (SOURCES[src].via !== 'gota' || !last || Date.now() - last.t <= FRESH) return false;
+  const r = await db.prepare('SELECT COUNT(last_t) AS n, MAX(last_t) AS t, MAX(CASE WHEN error IS NULL THEN fetched END) AS ok FROM flow_stations WHERE key >= ?1 AND key < ?2')
+    .bind(`${src}:`, `${src};`).first(); // «;» va justo detrás de «:»: solo las claves de esta fuente
+  return r?.n > 1 && Date.now() - r.t > FRESH && Date.now() - (r.ok || 0) < 3 * HOUR;
+}
+
 async function station(db, env, request, src, sid) {
   const list = await stationList(env, request);
   // Medidores de RiverMap: solo los de sus tramos y si se sabe de qué organismo son los datos.
@@ -396,10 +407,11 @@ async function station(db, env, request, src, sid) {
     if (p.h != null && p.t >= (th || 0)) { vh = p.h; th = p.t; }
   }
   const last = tq || th ? { t: Math.max(tq || 0, th || 0), q: vq, tq, h: vh, th } : null;
+  const out = await basinOut(db, src, last).catch(() => false);
   return json({
     station: { src, id: sid, name: info.name, url: src === 'augas-galicia' ? S.page(sid) : info.url || S.page(sid), tramos: info.tramos?.length || 0 },
     source: { name: S.name, country: S.country, license: S.license, ...(S.licenseUrl ? { licenseUrl: S.licenseUrl, changes: S.changes } : {}), credit: S.credit, ...(S.short ? { short: S.short } : {}), home: S.home, ...(S.step ? { step: S.step } : {}), ...(S.staleHours ? { staleHours: S.staleHours } : {}) },
-    last, trend: { q: trend(recent, 1), h: trend(recent, 2) }, stale: last ? Date.now() - last.t > freshMs(src) : null,
+    last, trend: { q: trend(recent, 1), h: trend(recent, 2) }, stale: last ? Date.now() - last.t > freshMs(src) : null, ...(out ? { basinOut: true } : {}),
     series, days: all ? 'all' : days, stats, step: step ? step / DAY : long ? 1 : null,
     since: Number.isFinite(first) ? first : null,
     daily,

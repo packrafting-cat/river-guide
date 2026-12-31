@@ -299,21 +299,21 @@ export const SOURCES = {
     name: 'SAIH Júcar', country: 'España',
     license: 'Reutilización citando la fuente (Ley 37/2007); datos en tiempo real sin validar', credit: 'SAIH Júcar (CHJ), a través del Observatorio GOTA · MITECO', home: 'https://observatorioagua.miteco.es/hidrologia/',
     page: (id) => `https://saih.chj.es/aforos/${id}/chart`,
-    fetch: gotaFetch('saih-jucar'),
+    fetch: gotaFetch('saih-jucar'), via: 'gota',
   },
   // ------------------------------------------------------------------ España · Confederación Hidrográfica del Cantábrico (flow-gota.js)
   'saih-cantabrico': {
     name: 'SAI Cantábrico', country: 'España',
     license: 'Reutilización citando la fuente (Ley 37/2007); datos en tiempo real sin validar', credit: 'SAI CH Cantábrico, a través del Observatorio GOTA · MITECO', home: 'https://observatorioagua.miteco.es/hidrologia/',
     page: (id) => `https://visor.saichcantabrico.es/#estacion=${id}`,
-    fetch: gotaFetch('saih-cantabrico'),
+    fetch: gotaFetch('saih-cantabrico'), via: 'gota',
   },
   // ------------------------------------------------------------------ España · Confederación Hidrográfica del Tajo (flow-gota.js)
   'saih-tajo': {
     name: 'SAIH Tajo', country: 'España',
     license: 'Reutilización citando la fuente (Ley 37/2007); datos en tiempo real sin validar', credit: 'SAIH Tajo (CHT), a través del Observatorio GOTA · MITECO', home: 'https://observatorioagua.miteco.es/hidrologia/',
     page: () => 'https://saihtajo.chtajo.es/', // su web ya no abre una estación desde un enlace
-    fetch: gotaFetch('saih-tajo'),
+    fetch: gotaFetch('saih-tajo'), via: 'gota',
   },
   // ------------------------------------------------------------------ España · Confederación Hidrográfica del Ebro
   'saih-ebro': {

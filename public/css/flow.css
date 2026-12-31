@@ -144,6 +144,8 @@
 .fs-now .fs-trend { font-size: 18px; line-height: 1; }
 .fs-lims { font-size: 13px; color: #5b6b76; }
 .fs-mini .fs-warn { margin-top: 0; }
+.fs-mini .fs-out { flex-basis: 100%; }
+.fs-out a { white-space: nowrap; }
 :root[data-theme="dark"] .fs-toggle, :root[data-theme="dark"] .fs-lims { color: #b7c4cc; }
 :root[data-theme="dark"] .fs-toggle:hover { background: rgba(255,255,255,.08); }
 :root[data-theme="dark"] .fs-row .fs-warn { background: #4a3510; color: #ffd28a; }

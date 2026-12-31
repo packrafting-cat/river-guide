@@ -33,7 +33,7 @@ function detour(text, href) {
 }
 let styles;
 const css = () => (styles ||= new Promise((done) => {
-  const l = el('link'); l.rel = 'stylesheet'; l.href = '/css/bienvenida.css?v=3'; l.onload = l.onerror = done; document.head.append(l);
+  const l = el('link'); l.rel = 'stylesheet'; l.href = '/css/bienvenida.css?v=5'; l.onload = l.onerror = done; document.head.append(l);
 }));
 
 const get = (url) => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -46,15 +46,33 @@ const list = (rows) => el('ul', 'bv-list', ...rows.map(([icon, title, text]) => 
 /** Hueco para lo que llega después de abrir la ficha; si no llega, se quita. */
 function later(cls, fill) {
   const box = el('div', cls); box.setAttribute('aria-busy', 'true');
-  load().then((d) => { const kids = fill(d); if (kids?.length) { box.append(...kids); box.removeAttribute('aria-busy'); } else box.remove(); }).catch(() => box.remove());
+  load().then(fill).then((kids) => { if (kids?.length) { box.append(...kids); box.removeAttribute('aria-busy'); } else box.remove(); }).catch(() => box.remove());
   return box;
 }
 
+/** Foto pequeña de un tramo, de su ficha; null si no tiene una de verdad. */
+const photoOf = async (id) => {
+  const [d, c] = await Promise.all([get(`/data/sections/${encodeURIComponent(id)}.json`), import('./config.js')]), url = c.realImage(d?.image);
+  return url && (/googleusercontent\.com/.test(url) ? `${url.replace(/=[^/=]*$/, '')}=w192-h144-c` : url);
+};
+/** Miniatura de adorno: el nombre del río va al lado. Sin foto, o si no carga, queda la piragua. */
+function thumb(src) {
+  const box = el('span', 'bv-th', '🛶'); box.setAttribute('aria-hidden', 'true');
+  if (src) { const i = Object.assign(el('img'), { alt: '', decoding: 'async', referrerPolicy: 'no-referrer', src }); i.onerror = () => i.remove(); box.append(i); }
+  return box;
+}
 let found = null; // lo que había en la cuenta al entrar
 let mapa; // bienvenida-mapa.js, cargado al abrir
 /** Ficha que elige algo del mapa. Si el módulo no llega, se manda a Ajustes. */
 const mapCard = (title, card) => ({ icon: '🗺️', title, art: () => mapa?.preview(), body: (_, art) => mapa?.[card](art) || [el('p', '', anchor('', 'Elígelo en Ajustes', '/ajustes/'))] });
-const HELLO = { icon: '🛶', title: 'Te damos la bienvenida', next: 'Empezar', body: (go) => [
+/** Foto de portada de packrafting.cat. Si no llega, queda el icono sobre el degradado. */
+function photo(art) {
+  const i = el('img'); i.alt = ''; i.width = 960; i.height = 400; i.decoding = 'async';
+  i.onerror = () => { if (i.isConnected) { art.classList.remove('has-photo'); art.replaceChildren(HELLO.icon); } };
+  i.src = '/img/bienvenida.webp';
+  return i;
+}
+const HELLO = { icon: '🛶', photo, title: 'Te damos la bienvenida', next: 'Empezar', body: (go) => [
     p('La guía de ríos de packraft y kayak de Packrafting.cat: gratuita y hecha por quienes los reman.'),
     ...(hasAccount() ? [] : [signIn(go)]),
     later('bv-stats', ({ sum, descents }) => sum && [[sum.sections, 'tramos'], [sum.km, 'km de río'], [sum.countries, 'países'], [descents, 'descensos registrados']] // las cifras de /guia/: muchos tramos vienen de otras guías, no son «revisados»
@@ -63,17 +81,19 @@ const HELLO = { icon: '🛶', title: 'Te damos la bienvenida', next: 'Empezar', 
 const LAYERS = mapCard('¿Qué quieres ver en el mapa?', 'layersCard'), BASE = mapCard('¿Sobre qué mapa?', 'baseCard');
 const FIND = { icon: '🔎', title: 'Encuentra tu próximo río', body: () => [
     p('Busca por nombre o filtra por país, dificultad y caudal de ahora mismo.'),
-    later('bv-live', ({ index, levels }) => {
-      const n = liveCount(levels), ex = examples(index || [], levels);
+    later('bv-live', async ({ index, levels }) => {
+      // De los seis primeros, tres: antes los que tienen foto (Sergi, 31/12/2026).
+      const n = liveCount(levels), six = await Promise.all(examples(index || [], levels, 6).map(async (s) => ({ ...s, src: await photoOf(s.id).catch(() => null) })));
+      const ex = six.sort((a, b) => !!b.src - !!a.src).slice(0, 3);
       return [...(n ? [el('p', 'bv-count', el('b', '', nf(n)), ' ', el('span', '', 'tramos con el caudal en directo'))] : []),
-        ...(ex.length ? [p('En su nivel ideal ahora', 'bv-sub'), el('ul', 'bv-rivers', ...ex.map((s) => el('li', '', detour(`${s.r} · ${s.s}`, `/?t=${encodeURIComponent(s.id)}`), el('small', '', `${s.c} · ${s.g}`))))] : [])];
+        ...(ex.length ? [p('En su nivel ideal ahora', 'bv-sub'), el('ul', 'bv-rivers', ...ex.map((s) => el('li', '', thumb(s.src), el('div', '', detour(`${s.r} · ${s.s}`, `/?t=${encodeURIComponent(s.id)}`), el('small', '', `${s.c} · ${s.g}`)))))] : [])];
     }),
     p('La guía orienta, pero decides tú: mira siempre el río antes de embarcar.', 'bv-note'),
   ] };
-const FINISH = { icon: '⭐', title: 'Todo listo', next: 'Ver el mapa', body: (go) => [
+const FINISH = { icon: '⭐', title: 'Todo listo', next: 'Empezar la visita virtual', body: () => [
     ...(hasAccount() ? [p(found?.map ? 'Ya tienes aquí tu mapa, como lo dejaste.' : 'Ya has entrado en tu cuenta: tu mapa y tus favoritos te seguirán en todos tus dispositivos.'),
       ...(found?.n ? [el('p', '', anchor('', 'Ver mis ríos guardados', '/mi/#favoritos'))] : [])] : [account()]),
-    el('div', 'bv-more', p('¿Te enseñamos la web, apartado por apartado?'), button('btn', 'Empezar la visita virtual', go.tour)),
+    el('div', 'bv-more', p('¿Te enseñamos la web, apartado por apartado?')), // el botón es el principal, al pie (Sergi, 31/12/2026)
     p('Los dos recorridos están siempre en el menú de tu cuenta y en «Entrar».', 'bv-note'),
   ] };
 /** Quien entra desde un dispositivo nuevo ya conoce la guía: si su cuenta aún no tiene un mapa guardado, solo lo elige. */
@@ -121,7 +141,7 @@ function field(label, props) {
 /** Crear la cuenta sin salir de la guía. Solo se pide el email, y es opcional; el alias sale de él y se cambia en «Mi guía» (Sergi, 25/12/2026). */
 function account() {
   const box = el('div', 'bv-acct');
-  const [l, i] = field('Email (opcional)', { name: 'email', type: 'email', maxLength: 120, autocomplete: 'email' }), b = el('button', 'btn primary', 'Crear mi cuenta'), msg = status(), f = el('form', '', l, b);
+  const [l, i] = field('Email (opcional)', { name: 'email', type: 'email', maxLength: 120, autocomplete: 'email' }), b = el('button', 'btn', 'Crear mi cuenta'), msg = status(), f = el('form', '', l, b);
   const why = p('Añade tu email para no perder la cuenta si cambias de dispositivo. Si eres socio, pon el que diste a la asociación y te reconoceremos.', 'bv-note');
   const safe = el('span', '', 'Se guarda cifrado. Solo te escribiremos por tu cuenta y cuando alguien te apunte en un descenso, y eso puedes quitarlo.'), link = anchor('', 'Privacidad', '/privacidad/'); link.target = '_blank'; link.rel = 'noopener';
   const alias = p('Si creas la cuenta solo con el email, tu alias es lo que va antes de la @. Puedes cambiarlo en «Mi guía».', 'bv-note');
@@ -167,24 +187,27 @@ async function open(start) {
   d.setAttribute('aria-labelledby', 'bv-t');
   const art = el('div', 'bv-art'), step = el('p', 'bv-step'), h = el('h2'), body = el('div', 'bv-body'), dots = el('div', 'bv-dots');
   h.id = 'bv-t'; h.tabIndex = -1; art.setAttribute('aria-hidden', 'true'); dots.setAttribute('aria-hidden', 'true');
-  const skip = button('bv-skip', 'Saltar', close), later = button('btn', 'Ahora no', close), back = button('btn', 'Atrás', () => show(at - 1)), next = button('btn primary', 'Siguiente', () => {
-    if (at < cards.length - 1) { show(at + 1); return; }
+  const skip = button('bv-skip', 'Saltar', () => {
     const map = cards[at] === FINISH && !document.querySelector('.page-map');
     close(); if (map) location.href = window.rgPath?.('/') || '/'; // «Ver el mapa», desde otra página
+  }), later = button('btn', 'Ahora no', close), back = button('btn', 'Atrás', () => show(at - 1)), next = button('btn primary', 'Siguiente', () => {
+    if (at < cards.length - 1) { show(at + 1); return; }
+    go.tour();
   });
+  const foot = el('div', 'bv-foot', el('div', '', later, back), dots, next);
   const go = { close, known: (got) => { found = got; cards = got.map ? [HELLO, FINISH] : BACK; show(1); }, tour: () => { d.close(); openTour(); } };
-  const paintArt = () => { const m = cards[at].art?.(); art.classList.toggle('has-map', !!m); art.replaceChildren(m || cards[at].icon); };
+  const paintArt = () => { const c = cards[at], m = c.art?.(); art.classList.toggle('has-map', !!m); art.classList.toggle('has-photo', !!c.photo); art.replaceChildren(m || c.photo?.(art) || c.icon); };
   function show(n) {
     at = n;
     const c = cards[n], last = n === cards.length - 1, hello = c === HELLO;
     paintArt(); step.textContent = `${n + 1} de ${cards.length}`; h.textContent = c.title;
     body.replaceChildren(...c.body(go, paintArt)); body.scrollTop = 0;
     dots.replaceChildren(...cards.map((_, i) => el('i', i === n ? 'on' : '')));
-    later.hidden = !hello; back.hidden = !n; skip.hidden = last || hello;
-    next.textContent = c.next || (last ? 'Cerrar' : 'Siguiente'); next.classList.toggle('primary', !last);
+    later.hidden = !hello; back.hidden = !n; skip.hidden = hello; skip.textContent = last ? 'Ver el mapa' : 'Saltar';
+    next.textContent = c.next || 'Siguiente'; foot.classList.toggle('is-last', last);
     h.focus({ preventScroll: true });
   }
-  d.append(el('div', 'bv-head', step, skip), art, h, body, el('div', 'bv-foot', el('div', '', later, back), dots, next));
+  d.append(el('div', 'bv-head', step, skip), art, h, body, foot);
   // Los enlaces que abren otra pestaña dejan la guía donde está. Los demás navegan aquí: se cierra, para no encontrarla
   // abierta al volver atrás, y en la app se apunta por dónde iba.
   d.addEventListener('click', (e) => {
