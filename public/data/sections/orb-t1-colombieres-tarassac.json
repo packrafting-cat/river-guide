@@ -17,7 +17,7 @@
     43.558296,
     2.974997
   ],
-  "km": 35.17,
+  "km": 4.7,
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
@@ -596,9 +596,9 @@
     "src": "gpx"
   },
   "durationEst": {
-    "min": 5,
-    "max": 7,
-    "text": "5–7 h",
-    "basis": "pendiente media de 3,3 m/km y dificultad"
+    "min": 0.5,
+    "max": 1,
+    "text": "0,5–1 h",
+    "basis": "pendiente media de 5,4 m/km y dificultad"
   }
 }
