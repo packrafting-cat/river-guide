@@ -2,7 +2,7 @@
  * Uso de la guía con cuenta: insignias Rastreador, Lector y Habitual, el top de los más activos y las gotas por activar los push.
  *
  * act_views: cada tramo abierto, una vez al año por cuenta (repetir la ficha no suma). act_days: días en que se ha entrado.
- * act_people: solo se cuenta a quien lo ha activado (off = 0); «public» conserva la preferencia del top (por defecto sí); solo se publica si off = 0. Sin fila: no se cuenta nada.
+ * act_people: preferencias de quien las ha cambiado. Sin fila: se cuenta y se sale en el top (decisión de Sergi, 31/12/2026). off = 1: no se cuenta nada; public = 0: no sale en el top.
  * Desactivarlo borra lo contado.
  * La lista de tramos de una persona no la devuelve ninguna ruta; administración solo ve cifras agregadas. Sin cuenta no se guarda nada aquí.
  * La actividad no da gotas.
@@ -14,7 +14,7 @@ import { riverId } from '../../public/js/preferidos-modelo.js';
 export const PUSH_GOTAS = 20;
 /** Tramos nuevos que cuentan en un día: abrir fichas sin leerlas no sirve para subir en el top. */
 export const DAY_CAP = 60;
-/** Personas que tienen que haber aceptado para que el top se vea, y puestos que enseña. */
+/** Personas que tienen que participar para que el top se vea, y puestos que enseña. */
 export const MIN_PEOPLE = 3, TOP = 5;
 
 const ready = new WeakSet();
@@ -34,7 +34,7 @@ export const activityOnDelete = ['act_views', 'act_days', 'act_people', 'push_go
 
 /** Día en España, AAAA-MM-DD. */
 export const today = (d = new Date()) => d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
-const ON = 'EXISTS (SELECT 1 FROM act_people WHERE uid = ?1 AND off = 0)';
+const ON = 'NOT EXISTS (SELECT 1 FROM act_people WHERE uid = ?1 AND off = 1)';
 
 export async function seenDay(db, uid, day = today()) {
   await ensureActivity(db);
@@ -71,8 +71,8 @@ export async function activityOf(db, uids) {
 export async function settingsOf(db, uid) {
   await ensureActivity(db);
   const r = await db.prepare('SELECT off, public FROM act_people WHERE uid = ?').bind(uid).first();
-  const on = r?.off === 0, show = r ? !!r.public : true;
-  return { on, public: on && show, show, initial: !r };
+  const on = r?.off !== 1, show = r ? !!r.public : true;
+  return { on, public: on && show, show };
 }
 /** Dejar de contar borra lo contado y quita del top. */
 export async function saveSettings(db, uid, { on, show }) {
@@ -85,12 +85,13 @@ export async function saveSettings(db, uid, { on, show }) {
   return { on, public: on && !!pub, show: !!pub };
 }
 
-/** Top del año, solo con quien ha aceptado. Quien administra la guía no compite. → { year, people, min, lists } · lists: null si faltan personas. */
+/** Top del año, sin quien se ha ocultado o no quiere que se cuente. Quien administra la guía no compite. → { year, people, min, lists } · lists: null si faltan personas. */
 export async function activityTop(db, year = Number(today().slice(0, 4))) {
   await ensureActivity(db);
-  const WHO = "JOIN act_people p ON p.uid = a.uid AND p.public = 1 AND p.off = 0 JOIN auth_users u ON u.id = a.uid AND u.status = 'active' AND u.role <> 'owner'";
+  const IN = "u.status = 'active' AND u.role <> 'owner' AND NOT EXISTS (SELECT 1 FROM act_people p WHERE p.uid = u.id AND (p.off = 1 OR p.public = 0))";
+  const WHO = `JOIN auth_users u ON u.id = a.uid AND ${IN}`;
   const [n, v, d] = await Promise.all([
-    db.prepare("SELECT COUNT(*) AS n FROM act_people p JOIN auth_users u ON u.id = p.uid AND u.status = 'active' AND u.role <> 'owner' WHERE p.public = 1 AND p.off = 0").all(),
+    db.prepare(`SELECT COUNT(*) AS n FROM auth_users u WHERE ${IN}`).all(),
     db.prepare(`SELECT u.name, COUNT(DISTINCT a.river) AS rios, COUNT(*) AS tramos FROM act_views a ${WHO} WHERE a.year = ? GROUP BY a.uid`).bind(year).all(),
     db.prepare(`SELECT u.name, COUNT(*) AS dias FROM act_days a ${WHO} WHERE a.day LIKE ? GROUP BY a.uid`).bind(`${year}-%`).all(),
   ]);
@@ -99,19 +100,23 @@ export async function activityTop(db, year = Number(today().slice(0, 4))) {
   return { year, people, min: MIN_PEOPLE, lists: people < MIN_PEOPLE ? null : { rios: rank(v.results, 'rios'), tramos: rank(v.results, 'tramos'), dias: rank(d.results, 'dias') } };
 }
 
-/** Solo para el responsable: cifras anuales por cuenta que activó el conteo, incluidas las ocultas del top. Sin historial de navegación ni identificadores. */
-export async function activityAdmin(db, year = Number(today().slice(0, 4))) {
+/** Solo para el responsable: totales para la portada y cifras anuales por cuenta que no ha desactivado el conteo, incluidas las ocultas del top. Sin historial de navegación ni identificadores. */
+export async function activityAdmin(db, year = Number(today().slice(0, 4)), now = Date.now()) {
   await ensureActivity(db);
+  const WEEK = 7 * 24 * 3600e3, day = today(new Date(now)), from = today(new Date(now - WEEK + 24 * 3600e3)), OTHERS = "u.status = 'active' AND u.role <> 'owner'";
+  const totals = await db.prepare(`SELECT (SELECT COUNT(*) FROM act_days a JOIN auth_users u ON u.id = a.uid AND ${OTHERS} WHERE a.day = ?1) AS today,
+    (SELECT COUNT(DISTINCT a.uid) FROM act_days a JOIN auth_users u ON u.id = a.uid AND ${OTHERS} WHERE a.day BETWEEN ?2 AND ?1) AS week,
+    (SELECT COUNT(*) FROM auth_users u WHERE ${OTHERS} AND u.created >= ?3) AS joined`).bind(day, from, now - WEEK).first();
   const { results } = await db.prepare(`SELECT u.name, u.role, p.off, p.public,
-    CASE WHEN p.off = 0 THEN COALESCE(v.rios, 0) END AS rios,
-    CASE WHEN p.off = 0 THEN COALESCE(v.tramos, 0) END AS tramos,
-    CASE WHEN p.off = 0 THEN COALESCE(d.dias, 0) END AS dias
+    CASE WHEN COALESCE(p.off, 0) = 0 THEN COALESCE(v.rios, 0) END AS rios,
+    CASE WHEN COALESCE(p.off, 0) = 0 THEN COALESCE(v.tramos, 0) END AS tramos,
+    CASE WHEN COALESCE(p.off, 0) = 0 THEN COALESCE(d.dias, 0) END AS dias
     FROM auth_users u LEFT JOIN act_people p ON p.uid = u.id
     LEFT JOIN (SELECT uid, COUNT(DISTINCT river) AS rios, COUNT(*) AS tramos FROM act_views WHERE year = ? GROUP BY uid) v ON v.uid = u.id
     LEFT JOIN (SELECT uid, COUNT(*) AS dias FROM act_days WHERE day LIKE ? GROUP BY uid) d ON d.uid = u.id
     WHERE u.status = 'active' ORDER BY COALESCE(d.dias,0) DESC, COALESCE(v.tramos,0) DESC, u.name`).bind(year, `${year}-%`).all();
-  return { year, people: results.map(({ name, role, off, public: pub, rios, tramos, dias }) => ({
-    name, counting: off === 0, public: off === 0 && !!pub && role !== 'owner', rios, tramos, dias,
+  return { year, totals, people: results.map(({ name, role, off, public: pub, rios, tramos, dias }) => ({
+    name, counting: off !== 1, public: off !== 1 && pub !== 0 && role !== 'owner', rios, tramos, dias,
   })) };
 }
 

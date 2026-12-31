@@ -38,16 +38,13 @@ async function setup() {
     const r = await fn({ env, params: { path: path.split('/').filter(Boolean) }, request: new Request(`${SITE}/api/x/${path}`, { method, headers: { origin: SITE, 'user-agent': 'Firefox', ...(as ? { cookie: cookies[as] } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) }) });
     return { s: r.status, j: await r.json() };
   };
-  /** Contar es voluntario: sin esto no se apunta nada. */
+  /** Contar, sin salir en el top. */
   const count = async (...uids) => { for (const u of uids) await go(actividad, '', u, 'PUT', { on: true, show: false }); };
   return { env, sql, go, count };
 }
 
 test('se cuentan tramos y ríos distintos, solo con cuenta y de tramos que existen', async () => {
-  const { env, sql, go, count } = await setup();
-  await go(stats, 'hit', 'ana', 'POST', { id: 'a1', via: 'ficha' }); await go(mensajes, 'mios', 'ana', 'POST', {});
-  assert.deepEqual((await activityOf(env.DB, ['ana'])).ana, { rios: 0, tramos: 0, dias: 0 }, 'por defecto no se cuenta');
-  sql.exec("DELETE FROM tramo_views"); await count('ana');
+  const { env, sql, go } = await setup(); // sin tocar las preferencias: por defecto se cuenta
   for (const [id, as] of [['a1', 'ana'], ['a1', 'ana'], ['a2', 'ana'], ['rm-7', 'ana'], ['inventado', 'ana'], ['a1', null]]) assert.equal((await go(stats, 'hit', as, 'POST', { id, via: 'ficha' })).s, 200);
   await go(mensajes, 'mios', 'ana', 'POST', {}); await go(mensajes, 'mios', 'ana', 'POST', {});
   assert.deepEqual((await activityOf(env.DB, ['ana'])).ana, { rios: 2, tramos: 3, dias: 1 });
@@ -65,13 +62,13 @@ test('tope diario e insignias por niveles, sin gotas', async () => {
   assert.deepEqual([b.rastreador, b.lector, b.habitual], [[1, 12, 50], [1, DAY_CAP, 100], [0, 9, 10]]);
   assert.equal(balance(rows).total, 0);
 });
-test('top: solo quien acepta, con tres personas como mínimo, y sin quien administra', async () => {
+test('top: por defecto salen todos menos quien se oculta, desactiva el conteo o administra; tres personas como mínimo', async () => {
   const { env, go, count } = await setup(), d = today();
-  assert.deepEqual((await go(actividad, '', 'ana')).j, { on: false, public: false, show: true, initial: true, owner: false, name: 'ana' });
+  assert.deepEqual((await go(actividad, '', 'ana')).j, { on: true, public: true, show: true, owner: false, name: 'ana' });
   await count('ana', 'leo', 'mar', 'jefe');
   for (const [u, n] of [['ana', 3], ['leo', 3], ['mar', 1], ['jefe', 9]]) for (let i = 0; i < n; i++) await seenSection(env.DB, u, `t${i}`, async () => `R${i}`, d);
   assert.equal((await go(actividad, '', null)).s, 401);
-  assert.deepEqual((await go(actividad, '', 'ana')).j, { on: true, public: false, show: false, initial: false, owner: false, name: 'ana' });
+  assert.deepEqual((await go(actividad, '', 'ana')).j, { on: true, public: false, show: false, owner: false, name: 'ana' });
   for (const u of ['ana', 'leo', 'jefe']) await go(actividad, '', u, 'PUT', { on: true, show: true });
   let t = (await go(actividad, 'top')).j; assert.deepEqual([t.people, t.lists], [2, null]);
   await go(actividad, '', 'mar', 'PUT', { on: true, show: true });
@@ -110,20 +107,21 @@ test('preferencia pública por defecto, exclusión persistente y cifras privadas
   const { env, go } = await setup();
   const day = today();
   assert.equal((await go(actividad, '', 'ana')).j.show, true);
-  assert.equal((await go(actividad, '', 'ana')).j.initial, true);
   await go(actividad, '', 'ana', 'PUT', { on: true, show: false });
   await seenSection(env.DB, 'ana', 't-privado', async () => 'Río privado', day);
   await seenDay(env.DB, 'ana', day);
   const r = await go(actividad, 'admin', 'jefe');
   assert.equal(r.s, 200);
   assert.deepEqual(r.j.people.find(x => x.name === 'ana'), { name:'ana', counting:true, public:false, rios:1, tramos:1, dias:1 });
-  assert.equal(r.j.people.find(x => x.name === 'leo').rios, null);
+  assert.equal(r.j.people.find(x => x.name === 'leo').rios, 0);
+  assert.deepEqual(r.j.people.find(x => x.name === 'leo'), { name:'leo', counting:true, public:true, rios:0, tramos:0, dias:0 });
+  assert.deepEqual([r.j.totals.today, r.j.totals.week, r.j.totals.joined], [1, 1, 0]);
   assert.ok(!JSON.stringify(r.j).includes('t-privado') && !JSON.stringify(r.j).includes('Río privado'));
   assert.equal((await go(actividad, 'admin', 'ana')).s, 403);
   assert.equal((await go(actividad, 'admin', null)).s, 401);
-  assert.equal((await go(actividad, 'top')).j.people, 0);
+  assert.equal((await go(actividad, 'top')).j.people, 2);
   await go(actividad, '', 'ana', 'PUT', { on: false, show: false });
   assert.equal((await go(actividad, '', 'ana')).j.show, false);
-  assert.equal((await go(actividad, '', 'ana')).j.initial, false);
+  assert.equal((await go(actividad, '', 'ana')).j.on, false);
   assert.equal((await go(actividad, 'admin', 'jefe')).j.people.find(x => x.name === 'ana').tramos, null);
 });

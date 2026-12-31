@@ -4,7 +4,7 @@
  */
 import { OWNER, ownerHtml } from './legal-page.mjs';
 
-export const UPDATED = '30/12/2026';
+export const UPDATED = '31/12/2026';
 const MAIL = `<a href="mailto:${OWNER.mail}">${OWNER.mail}</a>`;
 
 export const SECTIONS = [
@@ -32,7 +32,7 @@ export const SECTIONS = [
     'Los avisos personales de la campana, como los de un tramo que sigues o una aportación aceptada. Los guardamos tres meses, unidos a tu cuenta si has entrado con ella.',
     'Quedadas: los días que convocas o a los que te apuntas, y lo que escribas sobre el punto de encuentro, coches y material. El río, el día y el nivel los ve cualquiera; el punto de encuentro, solo quien se apunta; tu nombre y el resto, quien tiene cuenta. El punto de encuentro, las notas, los coches y el material se borran 30 días después. En «Tengo ganas de remar» tus fechas y tu zona las ven los socios hasta que pasan.',
     'Si dictas una ruta o pides ayuda a la IA, el audio y el texto se procesan en Cloudflare para rellenar el formulario. El audio no se guarda.',
-    'Cuántas veces se abre cada ficha y desde qué web o app llegan las visitas (por ejemplo, Instagram o Google), sin guardar quién lo hace, salvo que actives «Contar mi actividad» en tu cuenta, y estadísticas de visitas de Cloudflare sin cookies.',
+    'Cuántas veces se abre cada ficha y desde qué web o app llegan las visitas (por ejemplo, Instagram o Google), sin guardar quién lo hace, salvo si has entrado con tu cuenta y no has desactivado «Contar mi actividad», y estadísticas de visitas de Cloudflare sin cookies.',
   ]],
   ['Si tienes una cuenta', [
     'Guardamos tu nombre o alias, la clave pública de cada dispositivo y qué aportaciones son tuyas. Tu huella o tu cara nunca salen de tu dispositivo, y no hay contraseña.',
@@ -43,8 +43,8 @@ export const SECTIONS = [
     'Si sales en un descenso sin fotos y tienes cuenta, te preguntamos si tienes alguna: los lunes, en la campana, por push y por email, y como mucho tres veces por descenso. Guardamos cuántas veces te lo hemos preguntado. El email se quita en «Mi guía».',
     'Guardamos qué notificaciones de la campana has leído, para que no te salgan otra vez en tus otros dispositivos.',
     'Tus gotas solo las ves tú y el equipo de la guía. Tus insignias salen junto a tu nombre donde elegiste aparecer en los agradecimientos.',
-    'La opción «Contar mi actividad» aparece marcada inicialmente en «Mi guía»; no empezamos a contar hasta que confirmas tus preferencias. Al activarla, guardamos qué tramos distintos consultas y qué días entras, para tus insignias. El responsable de administración ve tus cifras de actividad, aunque elijas no salir en el top; no puede consultar qué tramos has mirado. Si desactivas el conteo, lo borramos y dejas de participar en el top de actividad y en las insignias de uso de la guía.',
-    'Al activar el conteo, sales por defecto en el top de los más activos, salvo que marques «No quiero aparecer». Se ven tu nombre o alias y cuántos ríos, tramos y días llevas en el año. Puedes ocultarte en cualquier momento.',
+    'Contamos por defecto tu actividad en la guía: qué tramos distintos consultas y qué días entras, para tus insignias y el top de los más activos. Lo hacemos por nuestro interés legítimo en animar la comunidad y puedes oponerte cuando quieras desmarcando «Contar mi actividad» en «Mi guía»: borramos lo contado y dejas de participar en el top y en las insignias de uso. El responsable de administración ve tus cifras, aunque elijas no salir en el top; no puede consultar qué tramos has mirado.',
+    'Por defecto sales en el top de los más activos, que es público. Se ven tu nombre o alias y cuántos ríos, tramos y días llevas en el año, nunca qué has consultado. Puedes quitarte cuando quieras en «Mi guía», con «No quiero aparecer».',
     'Si activas las notificaciones push con tu cuenta, guardamos que ya te hemos dado las gotas y una huella cifrada de ese dispositivo, para no darlas dos veces.',
     'Si canjeas gotas por un regalo, guardamos qué pediste y un código. No guardamos tu dirección: si pides que te lo enviemos, la usamos solo para eso.',
     'Si apuntas una salida acompañada, guardamos el tramo, el día y quién la confirma. Tu nombre lo ven quien abre el enlace y las personas de esa salida.',
