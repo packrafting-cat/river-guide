@@ -289,6 +289,12 @@
     "text": "3–4 h",
     "basis": "pendiente media de 8,4 m/km y dificultad"
   },
+  "shuttle": {
+    "car": {
+      "km": 13.9,
+      "min": 14
+    }
+  },
   "variants": [
     {
       "id": "noguera-pallaresa-rialp-sort",
@@ -362,7 +368,10 @@
       "track": true,
       "gps": true,
       "loop": false,
-      "days": [],
+      "days": [
+        "2026-08-01",
+        "2026-10-09"
+      ],
       "drop": 121,
       "grad": 6.9,
       "links": {
@@ -373,12 +382,6 @@
       }
     }
   ],
-  "shuttle": {
-    "car": {
-      "km": 13.9,
-      "min": 14
-    }
-  },
   "points": [
     {
       "type": "putin",
