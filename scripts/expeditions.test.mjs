@@ -112,3 +112,10 @@ test('«Visita, sin remar» solo si no hay nadie apuntado', () => {
   const page = (x) => expeditionPage(mk('v', '2025-08-18', { log: [{ d: '2025-08-18', id: 'lor', k: 0, v: 1, ...x }] }), [], T, 'https://x');
   assert.match(page({}), /Visita, sin remar/); assert.doesNotMatch(page({ p: ['borja'] }), /exp-off/);
 });
+
+test('organizador con logo propio: sale en grande; sin él, el icono pequeño', () => {
+  const e = mk('w', '2026-11-09', { with: ['wet'] });
+  const html = (c) => expeditionPage(e, [e], T, 'https://x', new Map(), { partners: [{ id: 'wet', name: 'WET', ...c }] });
+  assert.match(html({ logo: 'https://x/img/marcas/wet.webp' }), /exp-partner-logo"><img class="exp-logo" src="https:\/\/x\/img\/marcas\/wet\.webp" alt="" width="144"/);
+  assert.match(html({ web: 'https://wet.example/' }), /class="exp-partner"><img class="exp-logo"[^>]* width="72"/);
+});
