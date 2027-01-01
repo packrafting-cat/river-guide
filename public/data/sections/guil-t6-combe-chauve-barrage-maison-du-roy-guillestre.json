@@ -17,7 +17,7 @@
     44.6716,
     6.6452
   ],
-  "km": 3.7,
+  "km": null,
   "duration": null,
   "transport": "Dos coches",
   "extra": null,
@@ -82,13 +82,13 @@
   "ratingScenery": 0,
   "highlights": null,
   "description": null,
-  "year": 2026,
-  "date": "2026-06-08",
+  "year": null,
+  "date": null,
   "wikilocId": null,
   "gpxId": null,
   "flatwater": false,
   "verified": true,
-  "done": true,
+  "done": false,
   "blogState": "draft",
   "source": {
     "sheet": "Rutas",
@@ -199,9 +199,6 @@
     "riverApp": "https://www.riverapp.net/en/river/647f2c4e0c31075056bc77dc",
     "wwGuide": "https://whitewater.guide/regions/aec6a5aa-f50a-11e8-9ac2-e7fb43b0e96b/sections/d5214e68-2925-11e9-b3c9-db5b0074eb21"
   },
-  "companions": [
-    "luis-mora"
-  ],
   "zones": [
     "Ecrins",
     "Provenza-Alpes-Costa Azul",

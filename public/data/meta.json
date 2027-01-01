@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2027-01-01T13:11:41.419Z",
-  "sourceModified": "2027-01-01T17:43:25.516Z",
+  "generatedAt": "2027-01-01T18:06:20.739Z",
+  "sourceModified": "2027-01-01T18:02:22.534Z",
   "picksHash": "1587570d7da6",
-  "version": "851683ba7722db77",
+  "version": "fb4dacc7b40f9f1d",
   "counts": {
     "sections": 1090,
     "rivers": 460,
     "countries": 34,
-    "km": 11161
+    "km": 11157
   },
   "hashes": {
     "sella-descenso-internacional-del-sella": "3cead6ee8cdc535d",
@@ -467,7 +467,7 @@
     "guil-t3-combes-du-guil-chateau-queyras-ange-gardien": "398bec94b2f1a560",
     "guil-t4-clasic-la-triple-chute-la-chapelue-la-grille": "6c68898b6c9ed42b",
     "guil-t5-la-grille-lac-de-la-maison-du-roy": "0c9dee570389c345",
-    "guil-t6-combe-chauve-barrage-maison-du-roy-guillestre": "618c40819b539af7",
+    "guil-t6-combe-chauve-barrage-maison-du-roy-guillestre": "7cab33d7f91cdc24",
     "guil-t7-vallee-des-masques-guillestre-saint-clement": "991a886b16f617bf",
     "lot-t1-de-st-laurent-a-st-genies": "757d8abfcc7af327",
     "iregua-t1-clasico-del-iregua-el-sifon": "0bd6e49b1646b2b0",

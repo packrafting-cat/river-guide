@@ -1360,8 +1360,8 @@
       "Gyronde + Durance"
     ],
     "days": 11,
-    "descents": 17,
-    "km": 170,
+    "descents": 16,
+    "km": 167,
     "companions": [
       "luis-mora",
       "javi",
@@ -1423,7 +1423,7 @@
         "s": "T6 Combe Chauve (Barrage Maison du Roy - Guillestre)",
         "page": "/rios/guil/t6-combe-chauve-barrage-maison-du-roy-guillestre/",
         "g": "IV",
-        "k": 3.7,
+        "k": null,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczMZCyko4DsKcpkQ5IqpMovVamHmR2Z7Dlc4sBUN5gq474pu6I2atZLmF8GVHi-rxpfCykskFkguA7eauQjx3sUJbTLAe0fWYUCM3ok1ZuMd-1qkXX_B9_TFFJNgSGnVjeeFF27UDILblklw3UaFPzJDWw=w1600-h1600-no-gm",
         "b": 2
       },
@@ -1805,18 +1805,6 @@
       {
         "d": "2026-06-08",
         "id": "guil-t5-la-grille-lac-de-la-maison-du-roy",
-        "k": 3.7,
-        "p": [
-          "sergi-tur",
-          "luis-mora"
-        ],
-        "f": [
-          "https://photos.app.goo.gl/5bmQ5tk1eMH2jtLD7"
-        ]
-      },
-      {
-        "d": "2026-06-08",
-        "id": "guil-t6-combe-chauve-barrage-maison-du-roy-guillestre",
         "k": 3.7,
         "p": [
           "sergi-tur",
