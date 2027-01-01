@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { groupOutings, pastMeets } from './quedadas-hechas.mjs';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { groupOutings, pastMeets, writePastMeets } from './quedadas-hechas.mjs';
 
 const e = (d, r, p = [], o = {}) => ({ d, r, s: 'T', c: 'España', n: 1, id: r, ok: 1, p, ...o });
 const at = { A: [42, 0], B: [42.2, 0.3], Lejos: [43, -8] }, pos = (x) => at[x.r];
@@ -34,4 +36,10 @@ test('lo que remó otra persona esos días en otro río no entra en la expedici�
   const go = (p) => pastMeets({ sections: [], people: [{ id: 'ana', name: 'Ana' }, { id: 'eva', name: 'Eva' }, { id: 'sergi-tur', name: 'Sergi Tur' }], expeditions: [x], calendar: [e('2026-03-20', 'A', ['ana']), e('2026-03-21', 'B', p, { n: 0, cp: 1 })] }).find((m) => m.x).r;
   assert.deepEqual(go(['eva']), ['A']);
   assert.deepEqual(go(['ana']), ['A', 'B']);
+});
+test('el archivo se escribe como texto y el publicado no está vacío', async () => {
+  const dir = fileURLToPath(new URL('../public', import.meta.url)); let sent;
+  await writePastMeets(dir, async (f, v) => { sent = v; });
+  assert.equal(typeof sent, 'string'); assert.ok(JSON.parse(sent).length > 50);
+  assert.ok(JSON.parse(readFileSync(`${dir}/data/quedadas-hechas.json`, 'utf8')).length > 50);
 });
