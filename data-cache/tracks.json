@@ -5632,6 +5632,13 @@
   "matched": true,
   "at": "2026-12-24T17:24:25.068Z"
  },
+ "turia-tx-de-las-rinconadas-al-embalse-de-benageber": {
+  "key": "ea0d00215046",
+  "status": "ok",
+  "km": 19.7,
+  "matched": true,
+  "at": "2027-01-01T11:58:34.201Z"
+ },
  "tzaconeja-alto-puente-naranjal-puente-de-la-carretera": {
   "key": "7bd7d6851faa",
   "status": "ok",

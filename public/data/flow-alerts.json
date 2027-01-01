@@ -5492,6 +5492,26 @@
     ]
   },
   {
+    "id": "turia-tx-de-las-rinconadas-al-embalse-de-benageber",
+    "river": "Turia",
+    "section": "Las Rinconadas – Puente de Zagra",
+    "grade": "II (III)",
+    "url": "/rios/turia/tx-de-las-rinconadas-al-embalse-de-benageber/",
+    "stations": [
+      "saih-jucar:13670"
+    ],
+    "ranges": [
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 5,
+        "gmin": 8,
+        "gmax": 10,
+        "max": null
+      }
+    ]
+  },
+  {
     "id": "ubaye-de-la-salida-de-la-gorga-de-st-paul-a-thuiles",
     "river": "Ubaye",
     "section": "De la salida de la Gorga de St Paul a Thuiles",

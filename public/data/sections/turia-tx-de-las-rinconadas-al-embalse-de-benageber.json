@@ -1,34 +1,46 @@
 {
   "id": "turia-tx-de-las-rinconadas-al-embalse-de-benageber",
   "river": "Turia",
-  "section": "TX de las Rinconadas al embalse de Benageber",
+  "section": "Las Rinconadas – Puente de Zagra",
   "country": "España",
-  "region": "Valencia",
+  "region": "Comunitat Valenciana",
   "area": null,
   "basin": "Júcar",
   "basinChain": "Turia O Guadalaviar",
-  "putIn": null,
-  "takeOut": null,
+  "putIn": "Las Rinconadas, junto al puente",
+  "takeOut": "Puente de Zagra",
   "start": [
     39.952257,
     -1.219092
   ],
-  "end": null,
-  "km": null,
+  "end": [
+    39.8375,
+    -1.14538
+  ],
+  "km": 19.7,
   "duration": null,
   "transport": null,
   "extra": null,
-  "grade": null,
-  "gmin": null,
-  "gmax": null,
-  "category": null,
+  "author": {
+    "name": "Dirk Howing",
+    "id": "dirk-howing",
+    "avatar": null
+  },
+  "topo": {
+    "name": "Turia",
+    "url": null
+  },
+  "grade": "II (III)",
+  "gmin": 2,
+  "gmax": 2,
+  "category": "Packraft WW II-III",
   "kind": "river",
   "craft": "packraft",
   "rating": 0,
   "ratingWW": 0,
   "ratingScenery": 0,
-  "highlights": null,
-  "description": null,
+  "highlights": "⚠️ Ojo con los tapones de árboles. Presa antigua (III) hacia el km 9. Zipe Zape (III), pasada la antigua piscifactoría: míralo antes desde tierra. Presa y aforo de Zagra, medio kilómetro antes del puente final.",
+  "description": "Un tramo bonito y salvaje del Turia, entre cañones y pistas forestales. Empieza en el cañón de Las Rinconadas, bajo un puente a unos 70 m de altura, y guarda lo mejor para La Caballera y el estrecho de los Conquetes. Se puede partir: hay accesos hacia el km 3,5, en el puente Márquez (km 11,3) y en La Caballera (km 15,1). Según la Topo Dirk©: II con pasos de III; mínimo 5 m³/s en el aforo de Zagra y óptimo entre 8 y 10; con 6,4 lo encontró bien. Dirk no había bajado los primeros 3,5 km ni del puente Márquez a La Caballera: ahí no hay grado comprobado. El croquis es de 2022: antes de ir, comprueba los troncos, el estado de las pistas y si está permitido navegar.",
   "year": null,
   "date": null,
   "wikilocId": null,
@@ -41,7 +53,39 @@
     "sheet": "Rutas",
     "row": 409
   },
-  "flow": null,
+  "flow": {
+    "gauge": "Aforo de Zagra (ROEA 8116)",
+    "gaugeUrl": "https://saih.chj.es/aforos/13670/chart",
+    "min": "5",
+    "good": null,
+    "max": null,
+    "units": null,
+    "ranges": [
+      {
+        "src": "Packrafting.cat",
+        "on": "q",
+        "min": 5,
+        "gmin": 8,
+        "gmax": 10,
+        "max": null
+      }
+    ],
+    "station": {
+      "src": "saih-jucar",
+      "id": "13670",
+      "api": true
+    },
+    "stations": [
+      {
+        "src": "saih-jucar",
+        "id": "13670",
+        "api": true,
+        "name": "SAIH Júcar",
+        "url": "https://saih.chj.es/aforos/13670/chart",
+        "label": "Zagra"
+      }
+    ]
+  },
   "profileRef": null,
   "image": null,
   "imageFull": null,
@@ -53,17 +97,113 @@
   "links": {
     "blog": "https://blog.packrafting.cat/packraft-en-el-rio-turia"
   },
+  "points": [
+    {
+      "type": "info",
+      "name": "Cañón de Las Rinconadas",
+      "grade": null,
+      "lat": 39.94488,
+      "lon": -1.21362,
+      "pk": 1.2,
+      "desc": "Cañón estrecho nada más salir de Las Rinconadas. El puente de la carretera pasa unos 70 m por encima del río.",
+      "src": "hoja"
+    },
+    {
+      "type": "putin",
+      "name": "Acceso del km 3,5 (aprox.)",
+      "grade": null,
+      "lat": 39.93172,
+      "lon": -1.20721,
+      "pk": 3.5,
+      "desc": "Acceso marcado en la Topo Dirk©. Según OpenStreetMap, un sendero llega cerca del río. Comprueba la pista y la orilla.",
+      "src": "hoja"
+    },
+    {
+      "type": "weir",
+      "name": "Presa antigua (aprox.)",
+      "grade": "III",
+      "lat": 39.89904,
+      "lon": -1.18794,
+      "pk": 9.2,
+      "desc": "Restos de una presa antigua, III según la Topo Dirk©. Posición aproximada: ve atento desde antes.",
+      "src": "hoja"
+    },
+    {
+      "type": "putin",
+      "name": "Puente Márquez",
+      "grade": null,
+      "lat": 39.88794,
+      "lon": -1.17406,
+      "pk": 11.3,
+      "desc": "Puente de pista con acceso al río. Sirve para partir el tramo: de aquí a La Caballera son 3,8 km que Dirk no había bajado.",
+      "src": "hoja"
+    },
+    {
+      "type": "putin",
+      "name": "La Caballera",
+      "grade": null,
+      "lat": 39.8669,
+      "lon": -1.15796,
+      "pk": 15.1,
+      "desc": "Área recreativa con refugio. Desde aquí hasta el puente de Zagra queda el tramo corto, con el estrecho de los Conquetes.",
+      "src": "hoja"
+    },
+    {
+      "type": "info",
+      "name": "Estrecho de los Conquetes",
+      "grade": "II",
+      "lat": 39.86029,
+      "lon": -1.15812,
+      "pk": 16,
+      "desc": "Estrecho entre paredes, justo después de La Caballera. II según la Topo Dirk©, que lo describe como precioso.",
+      "src": "hoja"
+    },
+    {
+      "type": "rapid",
+      "name": "Zipe Zape (aprox.)",
+      "grade": "III",
+      "lat": 39.8435,
+      "lon": -1.14447,
+      "pk": 18.8,
+      "desc": "Bloques caídos en el cauce, pasada la antigua piscifactoría. III: míralo antes desde tierra. Posición aproximada.",
+      "src": "hoja"
+    },
+    {
+      "type": "weir",
+      "name": "Presa y aforo de Zagra",
+      "grade": null,
+      "lat": 39.84,
+      "lon": -1.14647,
+      "pk": 19.25,
+      "desc": "Estación de aforo que da el caudal del tramo. Queda a unos 450 m del desembarque, en el puente de Zagra.",
+      "src": "hoja"
+    }
+  ],
   "zones": [
     "Comunitat Valenciana",
-    "Valencia",
     "Castilla-La Mancha",
-    "Cuenca"
+    "Cuenca",
+    "Valencia"
   ],
   "countries": null,
-  "track": null,
+  "track": {
+    "km": 19.7,
+    "matched": true
+  },
   "page": "/rios/turia/tx-de-las-rinconadas-al-embalse-de-benageber/",
   "engagement": null,
   "split": null,
   "profile": null,
-  "durationEst": null
+  "durationEst": {
+    "min": 3,
+    "max": 4.5,
+    "text": "3–4,5 h",
+    "basis": "distancia y dificultad"
+  },
+  "shuttle": {
+    "car": {
+      "km": 40.9,
+      "min": 103
+    }
+  }
 }

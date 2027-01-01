@@ -1,10 +1,10 @@
 {
- "pages": 6246,
- "missing": 6286,
+ "pages": 6247,
+ "missing": 6287,
  "list": [
   {
    "t": "Menú",
-   "pages": 5152,
+   "pages": 5153,
    "langs": [
     "en",
     "ca",
@@ -16,7 +16,7 @@
   },
   {
    "t": "Remanso",
-   "pages": 5147,
+   "pages": 5148,
    "langs": [
     "en",
     "ca",
@@ -64,7 +64,7 @@
   },
   {
    "t": "(ODbL)",
-   "pages": 2272,
+   "pages": 2273,
    "langs": [
     "en",
     "ca",
@@ -340,7 +340,7 @@
   },
   {
    "t": "Topo Dirk©",
-   "pages": 101,
+   "pages": 102,
    "langs": [
     "en",
     "ca",
@@ -352,7 +352,7 @@
   },
   {
    "t": "Topo:",
-   "pages": 101,
+   "pages": 102,
    "langs": [
     "en",
     "ca",
@@ -567,6 +567,18 @@
    "example": "/paises/austria/"
   },
   {
+   "t": "Dirk Howing",
+   "pages": 49,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/dirk-howing/"
+  },
+  {
    "t": "David Fabregat",
    "pages": 48,
    "langs": [
@@ -577,18 +589,6 @@
     "pl"
    ],
    "example": "/companeros/david-fabregat/"
-  },
-  {
-   "t": "Dirk Howing",
-   "pages": 48,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/dirk-howing/"
   },
   {
    "t": "Main",
