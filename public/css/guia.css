@@ -161,8 +161,6 @@
 .gb { font-style: normal; font-size: 12px; font-weight: 700; padding: 3px 7px; border-radius: 6px; min-width: 46px; text-align: center; flex: none; }
 .bm { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; flex: none; }
 .bm.rm { background: #e6eef7; color: #1d4f86; }
-.sections li a.card .th-rm { background: var(--bg) url(/img/fuentes/rivermap.png) center / 22px no-repeat; }
-.sections li a.card .th-ww { background-image: url(/img/fuentes/whitewater-guide.png); }
 .rm-more { grid-column: 1 / -1; font-style: normal; font-size: 12px; color: var(--muted); padding-left: 19px; background: url(/img/fuentes/rivermap.png) left center / 14px no-repeat; }
 .rm-more.ww { background-image: url(/img/fuentes/whitewater-guide.png); }
 .place-rm { margin: 8px 0 0; font-size: 14px; }
@@ -341,3 +339,20 @@ a.cal-item:hover b { text-decoration: underline; }
 .rm-cta-t small { margin-top: 4px; font-size: 14px; font-weight: 600; color: #0b6b72; }
 .rm-cta:hover small { text-decoration: underline; }
 @media (min-width: 721px) { .rm-cta { min-height: 200px; } .rm-cta-t { padding: 24px; } .rm-cta-t b { font-size: 24px; } }
+
+/* Ríos top por tipo (/guia/) */
+#rios-top:empty { display: none; }
+.tops { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px 24px; }
+.tops h3 { margin: 0 0 8px; font-size: 16px; }
+.tops .toplist { grid-template-columns: 1fr; gap: 4px; }
+.tops .toplist a { padding: 8px 12px; }
+.top-n { min-width: 18px; text-align: right; color: var(--muted); font-size: 14px; }
+.tops .toplist em { color: var(--ink); font-weight: 650; }
+.tops .toplist em span { flex: none; color: #f2a900; }
+
+/* Buscador de países y regiones (/guia/ y /paises/) */
+.place-find { margin: 12px 0 16px; border: 1px solid var(--line); }
+.place-find:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+[data-lugares] [hidden], .basin-rivers li[hidden], .basin-river[hidden] { display: none; }
+.countries[data-lugares] { align-items: start; }
+.basin-index .basin-cards { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }

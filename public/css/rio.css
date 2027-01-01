@@ -57,5 +57,6 @@
   .rio .tr-river-list .tl .bm.draft { display: none; } /* que falte el artículo no ayuda a elegir río; ocupa otra línea */
 }
 /* Provincias de un país: plegadas, porque pueden ser más de treinta. */
+.place .basin-cards { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 .zone-more > summary { cursor: pointer; padding: 6px 0; }
 .zone-more > summary h2 { display: inline; }

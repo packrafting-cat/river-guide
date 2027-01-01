@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { fillGuide, statsHtml } from '../public/js/guia-modelo.js';
+import { fillGuide, statsHtml, topRivers, topRiversHtml } from '../public/js/guia-modelo.js';
 
 const page = await readFile(new URL('../public/guia/index.html', import.meta.url), 'utf8');
 const list = [
@@ -17,7 +17,9 @@ test('la página real tiene todos los huecos y queda sin nada pendiente', () => 
   assert.ok(out);
   assert.doesNotMatch(out, /aria-busy|class="sk"/);
   assert.match(out, /<dd data-k="sections">5<\/dd>/);
-  assert.match(out, /pais=Chile&amp;fuente=wwguide"[^>]*><img[^>]*whitewater-guide\.png[^>]*><span>1 tramo de whitewater\.guide</);
+  assert.match(out, /href="\/paises\/espana\/">\s*<h3>España<\/h3>\s*<span>3 tramos · 1 río</); // un solo total, sin decir de qué fuente
+  assert.match(out, /<h3>Chile<\/h3>\s*<span>1 tramo · 1 río</);
+  assert.doesNotMatch(out.slice(out.indexOf('id="countries"'), out.indexOf('rm-credit')), /RiverMap|whitewater\.guide|fuente=/);
   assert.match(out, /href="\/paises\/espana\/aragon\/"/);
   assert.match(out, /Datos actualizados el 24 de diciembre de 2026\./);
   assert.doesNotMatch(out, /Borrador|No sale/);
@@ -67,4 +69,13 @@ test('la fecha del pie sale entera en todos los idiomas', async () => {
     const dict = JSON.parse(await readFile(new URL(`../public/i18n/${l}.json`, import.meta.url), 'utf8'));
     assert.equal(makeTranslator(dict).text('Datos actualizados el 24 de diciembre de 2026.'), want);
   }
+});
+
+test('ríos top por tipo: media con tres tramos o más, sin mar ni borradores', () => {
+  const x = (r, vp, vw, o = {}) => ({ id: r + vp + vw, ok: 1, r, c: 'España', t: 'river', vp, vw, ...o });
+  const l = [x('Ara', 5, 3), x('Ara', 5, 3), x('Ara', 5, 2), x('Lor', 3, 5), x('Lor', 3, 5), x('Lor', 4, 5), x('Solo', 5, 5), ...[5, 5, 5].map((v) => x('Mar', v, v, { t: 'sea' })), ...[5, 5, 5].map((v) => x('Nada', v, v, { ok: 0 }))];
+  assert.deepEqual(topRivers(l, 'vp').map((r) => [r.r, r.mean.toFixed(1)]), [['Ara', '5.0'], ['Lor', '3.3']]);
+  assert.equal(topRivers(l, 'vw')[0].r, 'Lor');
+  assert.match(topRiversHtml(l), /Por paisaje.*\/rios\/ara\/.*5,0.*Por aguas bravas.*\/rios\/lor\//s);
+  assert.equal(topRiversHtml(list), '');
 });

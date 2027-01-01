@@ -685,7 +685,7 @@ function riverPage(name, list, t, site, days = []) {
   </main>
   <script type="application/json" id="rio-data">${JSON.stringify({ river: name, map: mapData, flow: flowData }).replace(/</g, '\\u003c')}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/rio.js?v=7"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/rio.js?v=7"></script>\n  <script type="module" src="/js/filtro-listas.js"></script>');
 }
 
 /** Lo que comparten todos los tramos de una lista (región, país): se dice una vez en el título y no en cada fila. */
@@ -715,6 +715,8 @@ const mainCountry = (list) => {
   return [...c].sort((a, b) => b[1] - a[1])[0]?.[0] || '';
 };
 
+const byRiverName = (a, b) => coll.compare(a[0].river || '', b[0].river || ''); // las listas de ríos, por orden alfabético (Sergi, 1/1/2027)
+const findRiver = (rivers) => (rivers.length > 8 ? `<label class="idx-search place-find"><span class="sr">Buscar río</span><input type="search" id="rio-q" placeholder="Buscar río…" autocomplete="off" enterkeyhint="search"></label><p class="note" id="rio-no" role="status" hidden>Aquí no hay ningún río con ese nombre.</p>` : '');
 /** Página de una cuenca: /cuencas/<cuenca>/ con sus ríos y tramos y, en España, el enlace al SAIH. */
 function basinPage(name, list, t, site) {
   const es = spanishBasin(name);
@@ -730,7 +732,7 @@ function basinPage(name, list, t, site) {
     if (!byRiver.has(r)) byRiver.set(r, []);
     byRiver.get(r).push(s);
   }
-  const rivers = [...byRiver.values()].sort((a, b) => b.length - a.length || coll.compare(a[0].river || '', b[0].river || ''));
+  const rivers = [...byRiver.values()].sort(byRiverName);
   const h = heroPic(img);
   const known = countries.length === 1 ? countries : []; // lo que ya dice la cabecera
   const chainOf = (rl) => {
@@ -763,7 +765,7 @@ function basinPage(name, list, t, site) {
     </div></section>
     <div class="wrap idx">
       ${mapBlock(list, { title: 'Mapa de la cuenca', note: `Cada tramo con el color de su clase. Toca un tramo para abrir su ficha, o <a href="/?${new URLSearchParams({ cuenca: name })}">abre el mapa completo</a> filtrado por esta cuenca.` })}
-      <nav class="basin-rivers" aria-label="Ríos de la cuenca"><h2>Ríos</h2><ul>${rivers.map((rl) => `<li><a href="#r-${riverSlug(rl[0])}">${esc(rl[0].river)}</a> <small>${rl.length}</small></li>`).join('')}</ul></nav>
+      <nav class="basin-rivers" aria-label="Ríos de la cuenca"><h2>Ríos</h2>${findRiver(rivers)}<ul>${rivers.map((rl) => `<li><a href="#r-${riverSlug(rl[0])}">${esc(rl[0].river)}</a> <small>${rl.length}</small></li>`).join('')}</ul></nav>
       ${rivers.map((rl) => {
         rl.sort(compareSections);
         const c = chainOf(rl);
@@ -772,7 +774,7 @@ function basinPage(name, list, t, site) {
     </div>
   </main>
   ${mapScript(list)}
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/rio.js?v=7"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/rio.js?v=7"></script>\n  <script type="module" src="/js/filtro-listas.js"></script>');
 }
 
 /** Índice de cuencas: /cuencas/. Primero las demarcaciones españolas; después, el resto por país. */
@@ -780,9 +782,9 @@ function basinIndexPage(groups, t, site) {
   const card = ([name, list]) => {
     const es = spanishBasin(name);
     const rivers = new Set(list.map((s) => riverSlug(s))).size;
-    return `<li><a href="${basinPath(name)}"><b>${esc(name)}</b><small>${rivers} río${rivers > 1 ? 's' : ''} · ${list.length} tramo${list.length > 1 ? 's' : ''}${es ? ` · ${esc(es.src)}` : ''}</small></a></li>`;
+    return `<li data-q="${esc([...new Set(list.map((s) => s.river))].join(' '))}"><a href="${basinPath(name)}"><b>${esc(name)}</b><small>${rivers} río${rivers > 1 ? 's' : ''} · ${list.length} tramo${list.length > 1 ? 's' : ''}${es ? ` · ${esc(es.src)}` : ''}</small></a></li>`;
   };
-  const spain = groups.filter(([n]) => spanishBasin(n)).sort((a, b) => b[1].length - a[1].length);
+  const spain = groups.filter(([n]) => spanishBasin(n)).sort((a, b) => coll.compare(a[0], b[0]));
   const rest = new Map();
   for (const g of groups.filter(([n]) => !spanishBasin(n))) {
     const c = mainCountry(g[1]) || 'Otros';
@@ -803,12 +805,12 @@ function basinIndexPage(groups, t, site) {
       <p class="lead">${groups.length} cuencas · ${total} tramos. En España, cada demarcación hidrográfica con su sistema de datos en tiempo real (SAIH); fuera, la cuenca del río que llega al mar.</p>
     </div></section>
     <div class="wrap idx basin-index">
-      <h2>España</h2>
-      <ul class="basin-cards">${spain.map(card).join('')}</ul>
-      ${restSorted.map(([c, gs]) => `<h2>${esc(c)}</h2><ul class="basin-cards">${gs.sort((a, b) => b[1].length - a[1].length || coll.compare(a[0], b[0])).map(card).join('')}</ul>`).join('\n      ')}
+      <label class="idx-search place-find"><span class="sr">Buscar cuenca o río</span><input type="search" id="lugar-q" placeholder="Buscar cuenca o río…" autocomplete="off" enterkeyhint="search"></label>
+      <p class="note" id="lugar-no" role="status" hidden>No hay ninguna cuenca ni ningún río con ese nombre.</p>
+      <div data-lugares>${[['España', spain], ...restSorted].filter(([, l]) => l.length).map(([c, l]) => `<section><h2>${esc(c)}</h2><ul class="basin-cards">${l.sort((a, b) => coll.compare(a[0], b[0])).map(card).join('')}</ul></section>`).join('\n      ')}</div>
     </div>
   </main>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/filtro-listas.js"></script>');
 }
 
 /** Migas de pan para Google (schema.org BreadcrumbList). */
@@ -884,9 +886,6 @@ const RM_CREDIT = 'Datos: <a href="https://rivermap.org/" target="_blank" rel="n
 const thousands = (n) => n.toLocaleString('es-ES', { useGrouping: 'always' });
 /** Los totales de un índice, en tarjetas como las de /guia/ y detrás de la entradilla: [rótulo, número]. Sin recuento por fuentes. */
 export const totalBox = (...totals) => `<dl class="stats stats1">${totals.map(([label, n]) => `<div><dt>${label}</dt><dd>${thousands(n)}</dd></div>`).join('')}</dl>`;
-const rmCount = (n) => (n === 1 ? '1 tramo de RiverMap' : `${thousands(n)} tramos de RiverMap`);
-const wwCount = (n) => (n === 1 ? '1 tramo de whitewater.guide' : `${thousands(n)} tramos de whitewater.guide`);
-const WW_ICO = '<img class="rm-ico" src="/img/fuentes/whitewater-guide.png" alt="" width="14" height="14">';
 const RM_ICO = '<img class="rm-ico" src="/img/fuentes/rivermap.png" alt="" width="14" height="14">';
 
 function placeStats(list) {
@@ -920,24 +919,25 @@ export function aboutPlace(p, books = []) {
       </section>`;
 }
 
+const byName = (a, b) => coll.compare(a.name, b.name); // las regiones, siempre por orden alfabético (Sergi, 1/1/2027)
 /** more: tramos importados del país que no se listan aquí. Suman en las cifras, sin separar por fuente (Sergi, 30/12/2026). */
 export function placePage(g, parent, t, site, more = []) {
   const isRegion = !!g.country, ww = g.list.every((s) => s.wwguide === true), rm = ww || g.list.every((s) => s.rivermap); // rm: país que solo tiene tramos importados; ww: y son de whitewater.guide
   const allOf = (r) => r.list.concat(r.more || []); // con lo importado de esa zona, como en las cifras de arriba
   const zonesOn = (p) => [...p.regions.values(), ...(p.mapZones || [])]; // las que solo tienen tramos importados no tienen página: abren el mapa filtrado
   const levels = (l) => byLevel(l, (r) => r.name, isRegion ? g.country : g.name), cards = (l, h) => `<ul class="basin-cards">${l.map((r) => `<li><a href="${esc(r.path)}"><b${noTr(r.name)}>${esc(r.name)}</b><small>${h ? `${plural(byRiverOf(allOf(r)).length, 'río', 'ríos')} · ` : ''}${plural(allOf(r).length, 'tramo', 'tramos')}</small></a></li>`).join('')}</ul>`;
-  const zone = isRegion ? zoneInfo(g.name) : null, up = zone?.parent && [...parent.regions.values()].find((r) => r.name === zone.parent), inside = isRegion ? zonesOn(parent).filter((r) => zoneInfo(r.name)?.parent === g.name).sort((a, b) => allOf(b).length - allOf(a).length || coll.compare(a.name, b.name)) : [];
+  const zone = isRegion ? zoneInfo(g.name) : null, up = zone?.parent && [...parent.regions.values()].find((r) => r.name === zone.parent), inside = isRegion ? zonesOn(parent).filter((r) => zoneInfo(r.name)?.parent === g.name).sort(byName) : [];
   const mapHref = rm && !more.length ? importedMapHref(g.name, ww ? 'wwguide' : 'rivermap') : placeMapHref(isRegion ? g.country : g.name, isRegion ? g.name : ''), from = ww ? 'whitewater.guide' : 'RiverMap';
   const list = [...g.list], total = list.concat(more), nTotal = `${thousands(total.length)} ${total.length === 1 ? 'tramo' : 'tramos'}`, nRivers = byRiverOf(total).length;
-  const rivers = byRiverOf(list);
+  const rivers = byRiverOf(list).sort(byRiverName);
   const where = isRegion ? `${g.name} (${g.country})` : g.name;
   const img = list.find((s) => s.image && s.verified) || list.find((s) => s.image);
   const h = heroPic(img);
   const known = isRegion ? [g.name, g.country, up?.name].filter(Boolean) : [g.name]; // lo que ya dice la página
   const crumbs = [['/guia/', 'Guía'], ['/paises/', 'Países'], isRegion && [parent.path, parent.name], up && [up.path, up.name], [g.path, g.name]].filter(Boolean);
-  const regions = isRegion ? [] : zonesOn(g).sort((a, b) => allOf(b).length - allOf(a).length || coll.compare(a.name, b.name));
+  const regions = isRegion ? [] : zonesOn(g).sort(byName);
   const basins = basinGroups(list).sort((a, b) => b[1].length - a[1].length);
-  const siblings = isRegion ? [...parent.regions.values()].filter((r) => r.path !== g.path && zoneInfo(r.name)?.kind === zone?.kind && zoneInfo(r.name)?.parent === zone?.parent).sort((a, b) => allOf(b).length - allOf(a).length) : [];
+  const siblings = isRegion ? [...parent.regions.values()].filter((r) => r.path !== g.path && zoneInfo(r.name)?.kind === zone?.kind && zoneInfo(r.name)?.parent === zone?.parent).sort(byName) : [];
   const about = aboutPlace(g.path, t.books);
   const nav = [['#mapa', 'Mapa'], about && ['#como-es', ABOUT_NAV[0]], regions.length > 1 && ['#regiones', 'Regiones'], inside.length && ['#regiones', levels(inside)[0][0]], ['#rios', 'Ríos y tramos'], basins.length && ['#cuencas', 'Cuencas'], siblings.length && ['#otras', `Más en ${esc((up || parent).name)}`]].filter(Boolean);
   const gradeTxt = (() => { const st = placeStats(total).find(([k]) => k === 'Aguas bravas'); return st ? ` de ${st[1].replace(/<small>.*$/, '').toLowerCase()}` : ''; })();
@@ -965,14 +965,14 @@ export function placePage(g, parent, t, site, more = []) {
       ${about}${regions.length > 1 ? `<section id="regiones" class="tr-block">${levels(regions).map(([t2, l], i) => (i && zoneInfo(l[0].name)?.kind === 'provincia' && l.length > 6 // muchas: plegadas, para llegar a los ríos sin bajar tanto
     ? `<details class="zone-more"><summary><h2>${t2} <small>${l.length}</small></h2></summary>${cards(l, true)}</details>`
     : `<h2>${t2} <small>${l.length}</small></h2>
-        ${cards(l.length > 12 ? l.slice(0, 10) : l, true)}${l.length > 12 ? `<details class="zone-more"><summary>Ver ${l.length - 10} más</summary>${cards(l.slice(10), true)}</details>` : ''}`)).join('\n        ')}${zoneCountry(g.name) ? '\n        <p class="note">Un tramo puede estar en varias zonas, pero en el total del país cuenta una sola vez.</p>' : ''}
+        ${cards(l, true)}`)).join('\n        ')}${zoneCountry(g.name) ? '\n        <p class="note">Un tramo puede estar en varias zonas, pero en el total del país cuenta una sola vez.</p>' : ''}
       </section>` : ''}${inside.length ? `<section id="regiones" class="tr-block">${levels(inside).map(([t2, l]) => `<h2>${t2} <small>${l.length}</small></h2>
         ${cards(l, true)}`).join('')}
       </section>` : ''}
 
       <section id="rios" class="tr-block"><h2>Ríos y tramos${more.length ? '' : ` <small>${list.length}</small>`}</h2>${more.length ? `
         <p class="note"><span>Aquí salen ${thousands(list.length)} de los ${nTotal}.</span> <a href="${esc(mapHref)}">Ver todos en el mapa</a></p>` : ''}
-        <nav class="basin-rivers" aria-label="Ríos"><ul>${rivers.map((rl) => `<li><a href="#r-${riverSlug(rl[0])}">${esc(rl[0].river)}</a> <small>${rl.length}</small></li>`).join('')}</ul></nav>
+        ${findRiver(rivers)}<nav class="basin-rivers" aria-label="Ríos"><ul>${rivers.map((rl) => `<li><a href="#r-${riverSlug(rl[0])}">${esc(rl[0].river)}</a> <small>${rl.length}</small></li>`).join('')}</ul></nav>
         ${rivers.map((rl) => { rl.sort(compareSections); return `<section class="basin-river" id="r-${riverSlug(rl[0])}">${riverHead('h3', rl, known)}<ol class="sections tr-river-list">${tramoItems(rl, { source: false, hide: [...known, ...commonPlace(rl)] })}</ol></section>`; }).join('\n        ')}
       </section>
 
@@ -989,13 +989,20 @@ export function placePage(g, parent, t, site, more = []) {
     </div>
   </main>
   ${mapScript(list)}
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/rio.js?v=7"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/rio.js?v=7"></script>\n  <script type="module" src="/js/filtro-listas.js"></script>');
 }
 
 /** Índice /paises/: cada país con sus regiones. */
 function placesIndexPage(groups, t, site, imported = [], extras = [], wwguide = []) {
   const rm = importedByCountry(imported), wg = importedByCountry(wwguide), sum = (own) => own + imported.length + wwguide.length;
-  const rmLine = (name) => (rm.has(name) ? `<p class="place-rm"><a href="${esc(importedMapHref(name))}">${RM_ICO} ${rmCount(rm.get(name).n)}</a></p>` : '') + (wg.has(name) ? `<p class="place-rm"><a href="${esc(importedMapHref(name, 'wwguide'))}">${WW_ICO} ${wwCount(wg.get(name).n)}</a></p>` : '');
+  // Un solo total por país y por región, con lo importado y sin decir cuánto es de cada fuente (Sergi, 1/1/2027). Países, de más a menos tramos; regiones, por orden alfabético.
+  const n = (x) => x.list.length + (x.more || []).length, tramos = (x) => `<small>${n(x) === 1 ? '1 tramo' : `${thousands(n(x))} tramos`}</small>`;
+  // Solo salen al buscarlas (data-mas): provincias y zonas que ya están dentro de otra, y las que abren el mapa.
+  const item = (r, extra) => `<li${extra ? ' data-mas hidden' : ''}><a href="${esc(r.path)}"><b${noTr(r.name)}>${esc(r.name)}</b>${tramos(r)}</a></li>`;
+  const card = (g) => {
+    const all = [...g.regions.values()], main = new Set(mainZones(all, (r) => r.name)), extra = [...all.filter((r) => !main.has(r)), ...(g.mapZones || [])];
+    return `<section class="place-country"><h2><a href="${g.path}">${esc(g.name)}</a> ${tramos(g)}</h2>${all.length + extra.length ? `<ul class="basin-cards">${[...main].sort(byName).map((r) => item(r)).join('')}${extra.sort(byName).map((r) => item(r, true)).join('')}</ul>` : ''}</section>`;
+  };
   // Las mismas cifras que /guia/: tramos revisados, y los ríos frontera cuentan en sus dos países.
   const own = [...new Map(groups.flatMap((g) => g.list.filter((s) => s.verified).map((s) => [s.id, s]))).values()], total = own.length;
   const nCountries = new Set([...own.flatMap((s) => countryList(s.country, s.countries)), ...rm.keys(), ...wg.keys()]).size;
@@ -1013,12 +1020,13 @@ function placesIndexPage(groups, t, site, imported = [], extras = [], wwguide = 
       ${totalBox(['Países', nCountries], ['Tramos', sum(total)])}
     </div></section>
     <div class="wrap idx basin-index">
-      ${groups.sort((a, b) => b.list.length - a.list.length || coll.compare(a.name, b.name)).map((g) => `<h2><a href="${g.path}">${esc(g.name)}</a> <small>${plural(g.list.length, 'tramo', 'tramos')}</small></h2>${rmLine(g.name)}${g.regions.size ? `<ul class="basin-cards">${mainZones([...g.regions.values()], (r) => r.name).sort((a, b) => b.list.length - a.list.length || coll.compare(a.name, b.name)).map((r) => `<li><a href="${r.path}"><b>${esc(r.name)}</b><small>${plural(r.list.length, 'tramo', 'tramos')}</small></a></li>`).join('')}</ul>` : ''}`).join('\n      ')}
-      ${extras.sort((a, b) => b.list.length - a.list.length).map((g) => `<h2><a href="${g.path}">${esc(g.name)}</a></h2>${rmLine(g.name)}`).join('\n      ')}
+      <label class="idx-search place-find"><span class="sr">Buscar país o región</span><input type="search" id="lugar-q" placeholder="Buscar país o región…" autocomplete="off" enterkeyhint="search"></label>
+      <p class="note" id="lugar-no" role="status" hidden>No hay ningún país ni región con ese nombre.</p>
+      <div data-lugares>${[...groups, ...extras].sort((a, b) => n(b) - n(a) || byName(a, b)).map(card).join('\n      ')}</div>
       ${rm.size ? `<p class="note">${RM_CREDIT}</p>` : ''}
     </div>
   </main>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/filtro-listas.js"></script>');
 }
 
 /** Tramos agrupados por cuenca (nombre oficial en España). Sin cuenca o «Mar»/«Lago»: fuera. */
@@ -1147,13 +1155,14 @@ export async function buildSectionPages(sections, { publicDir, site, writeIfChan
     for (const s of g.list) if (!s.rivermap && !s.wwguide) for (const [c, z] of placesOf(s)) if (c === g.name && m.has(z)) own.set(z, [...(own.get(z) || []), s]);
     g.mapZones = [...m].map(([name, more]) => ({ name, country: g.name, path: placeMapHref(g.name, name), list: own.get(name) || [], more }));
   }
+  for (const g of [...places, ...extras]) g.more = moreIn(g);
   const pDir = path.join(publicDir, 'paises');
   const keepP = new Set([path.join(pDir, 'index.html')]);
   if (await writeIfChanged(path.join(pDir, 'index.html'), placesIndexPage(places, t, site, imported, extras, wwguide))) n++;
   for (const g of [...places, ...extras]) {
     const f = path.join(publicDir, g.path, 'index.html');
     keepP.add(f);
-    if (await writeIfChanged(f, placePage(g, null, t, site, moreIn(g)))) n++;
+    if (await writeIfChanged(f, placePage(g, null, t, site, g.more))) n++;
     for (const r of g.regions.values()) {
       const fr = path.join(publicDir, r.path, 'index.html');
       keepP.add(fr);

@@ -2,7 +2,7 @@
 // se pide nada. Sin compilar, enseña la silueta de las cifras (.sk) mientras llegan los datos.
 import { loadIndex } from './data.js';
 import { figuresReady, figuresFailed } from './cifras.js';
-import { statsHtml, countriesHtml, topHtml, updatedText } from './guia-modelo.js';
+import { statsHtml, countriesHtml, topHtml, topRiversHtml, updatedText } from './guia-modelo.js';
 
 const box = document.getElementById('stats');
 const json = (url) => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -14,6 +14,7 @@ async function load() {
     const stats = statsHtml(list, rm);
     box.querySelectorAll('[data-k]').forEach((el) => { el.innerHTML = stats[el.dataset.k]; });
     document.getElementById('countries').innerHTML = countriesHtml(list, rm);
+    document.getElementById('rios-top').innerHTML = topRiversHtml(list);
     document.getElementById('top').innerHTML = topHtml(list);
     if (meta?.generatedAt) document.getElementById('updated').textContent = updatedText(meta.generatedAt);
     figuresReady(box);

@@ -4,7 +4,7 @@
 import { countryList, countRivers, placesOf, regionCountries, riverSlugOf } from './places.js';
 import { mainZones } from './zonas.js';
 import { novedadesWait } from './silueta.js?v=1';
-import { gradeClass } from './config.js';
+import { PLACEHOLDER_LOGO, gradeClass } from './config.js';
 const favSet = () => { try { return new Set(JSON.parse(localStorage.getItem('rg-favs')) || []); } catch { return new Set(); } };
 const norm = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -303,6 +303,8 @@ if (managed && input) {
 const kmText = (k) => (Math.round(k * 10) / 10).toString().replace('.', ',');
 const row = (o, html) => ({ dataset: Object.fromEntries(Object.entries(o).map(([k, v]) => [k, String(v ?? '')])), node: null, html });
 const gradeTag = (s) => `<i class="gb ${gradeClass(s)}" translate="no">${esc(s.g || '–')}</i>`;
+// Sin foto, nuestro logo, como en los tramos de la guía. La fuente la dice su etiqueta (Sergi, 1/1/2027).
+const THUMB = `<img class="th th-logo" src="${PLACEHOLDER_LOGO.replace(/=w[^/]*$/, '')}=w160-h160-c" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="64" height="48">`;
 const TAG = { rivermap: '<span class="bm rm">RiverMap</span>', wwguide: '<span class="bm rm ww">whitewater.guide</span>' };
 const srcOf = (s) => (s.ww ? 'wwguide' : 'rivermap');
 const moreText = (src, n) => (src === 'wwguide' ? (n === 1 ? '1 tramo de whitewater.guide' : `${n} tramos de whitewater.guide`) : n === 1 ? '1 tramo de RiverMap' : `${n} tramos de RiverMap`);
@@ -311,7 +313,7 @@ const nodes = (html) => { const t = document.createElement('template'); t.innerH
 function importedSections(list) {
   return list.map((s) => {
     const cs = countryList(s.c, s.cs);
-    return row({ id: s.id, rn: norm(s.r), src: srcOf(s), q: norm([s.r, s.s, ...cs, ...(s.z || []), s.g].join(' ')), r: norm(`${s.r} ${s.s || ''}`), gx: s.g1, gn: s.g0, km: s.k, c: s.c, cs: cs.join('|'), rg: '', z: (s.z || []).join('|'), b: s.ww ? 'wg' : 'rm', img: 0 }, `<li data-id="${esc(s.id)}"><a class="card" href="/?t=${s.id}"><span class="th th-rm${s.ww ? ' th-ww' : ''}"></span><span class="cb"><span class="nm" translate="no"><b>${esc(s.r)}</b> · ${esc(s.s)}</span><small>${esc(cs.join(', '))}${s.k ? `<span translate="no"> · ${kmText(s.k)} km</span>` : ''}</small><span class="tags">${gradeTag(s)}${TAG[srcOf(s)]}</span></span></a></li>`);
+    return row({ id: s.id, rn: norm(s.r), src: srcOf(s), q: norm([s.r, s.s, ...cs, ...(s.z || []), s.g].join(' ')), r: norm(`${s.r} ${s.s || ''}`), gx: s.g1, gn: s.g0, km: s.k, c: s.c, cs: cs.join('|'), rg: '', z: (s.z || []).join('|'), b: s.ww ? 'wg' : 'rm', img: 0 }, `<li data-id="${esc(s.id)}"><a class="card" href="/?t=${s.id}">${THUMB}<span class="cb"><span class="nm" translate="no"><b>${esc(s.r)}</b> · ${esc(s.s)}</span><small>${esc(cs.join(', '))}${s.k ? `<span translate="no"> · ${kmText(s.k)} km</span>` : ''}</small><span class="tags">${gradeTag(s)}${TAG[srcOf(s)]}</span></span></a></li>`);
   });
 }
 /** Un río que ya está en la guía no se repite: sus tramos importados se intercalan en su lista, en el orden del río. */
