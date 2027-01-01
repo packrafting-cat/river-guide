@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2027-01-01T12:41:55.936Z",
-  "sourceModified": "2027-01-01T12:37:37.888Z",
+  "generatedAt": "2027-01-01T12:48:54.961Z",
+  "sourceModified": "2027-01-01T12:45:25.917Z",
   "picksHash": "81b2a2a1ce5f",
-  "version": "8d88f83665de302a",
+  "version": "095d4c9227ff558b",
   "counts": {
     "sections": 1090,
     "rivers": 460,
     "countries": 34,
-    "km": 11166
+    "km": 11161
   },
   "hashes": {
     "sella-descenso-internacional-del-sella": "3cead6ee8cdc535d",
@@ -149,7 +149,7 @@
     "ahansal-ahansal-integral": "fa8de9da897d4b9f",
     "esera-integral-campo-a-perrarua": "02e3368ce535d1a7",
     "drac-blanc-tramo-clasico": "4af6a1df3775f6c2",
-    "souloise-de-les-gorges-de-l-infernet-al-pantano-de-sautet": "9c44e7826d44af0e",
+    "souloise-de-les-gorges-de-l-infernet-al-pantano-de-sautet": "29501fee4def1bd6",
     "drac-clasico-mekong-camping-rives-du-drac-a-pont-guinguette": "6f4ec6f3a57ef3df",
     "severaisse-clasico-le-bourg-a-puente-antes-presa": "0513f6dd46bb7767",
     "verdon-eslalom-vinon-sur-verdon": "0faa6fb8ab4f0557",

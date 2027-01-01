@@ -17,7 +17,7 @@
     44.781025,
     5.918736
   ],
-  "km": 10,
+  "km": 5,
   "duration": null,
   "transport": "Packraft trek",
   "riverType": "Cañón",
@@ -81,8 +81,8 @@
   "rating": 5,
   "ratingWW": 5,
   "ratingScenery": 5,
-  "highlights": "Infranqueable de les Gorges de l'Infernet. Rápidos de clase IV despues del infran",
-  "description": "Se puede realizar con guias contratados en el Mekong Packraft Festival",
+  "highlights": "Infranqueable en las Gorges de l'Infernet, justo debajo del puente: peligro mortal. Porteo obligatorio por la orilla derecha, en la salida marcada con un cartel; no llegues hasta el puente, porque después no hay salida. Arriba, en las surgencias de Gillardes, rápidos de IV+ con bloques y posibles sifones o drosajes. Rápidos de clase IV después del infranqueable.",
+  "description": "El río se puede empezar en tres sitios. 1) En las surgencias de Gillardes: es el recorrido más largo, pero empieza con un campo de bloques de IV+ y sube el nivel casi a clase V. 2) Después de esos rápidos: 1 km tranquilo de clase II hasta la salida obligatoria del Infernet. Es lo ideal en packraft, porque permite hacer los dos trozos y ver las gorgas desde el puente. 3) Después del Infernet: lo recomendable en kayak, porque el porteo tiene un sube y baja incómodo. Desde ahí quedan unos 2,5 km hasta el Pont du Mas. Se puede realizar con guías contratados en el Mekong Packraft Festival.",
   "year": 2024,
   "date": "2024-05-11",
   "wikilocId": "167409745",
@@ -195,6 +195,108 @@
     "javi"
   ],
   "repeats": 2,
+  "points": [
+    {
+      "type": "rapid",
+      "name": "Rápidos de las surgencias de Gillardes",
+      "grade": "IV+",
+      "lat": 44.76043,
+      "lon": 5.8884,
+      "pk": 0.42,
+      "desc": "Campo de bloques importante, con algún posible sifón o drosaje. Solo si embarcas arriba, en las surgencias: sube el nivel del río casi a clase V. Mira los rápidos antes desde tierra.",
+      "src": "hoja"
+    },
+    {
+      "type": "rapid",
+      "name": "Final de los rápidos de las surgencias",
+      "grade": "IV+",
+      "lat": 44.76111,
+      "lon": 5.89039,
+      "pk": 0.6,
+      "desc": "Últimos rápidos fuertes antes del tramo tranquilo.",
+      "src": "hoja"
+    },
+    {
+      "type": "putin",
+      "name": "Después de los rápidos de las surgencias",
+      "grade": null,
+      "lat": 44.7619,
+      "lon": 5.89163,
+      "pk": 0.74,
+      "desc": "Embarque recomendado en packraft: 1 km tranquilo de clase II hasta la salida obligatoria del Infernet. Permite hacer los dos trozos y ver las gorgas desde el puente.",
+      "src": "hoja"
+    },
+    {
+      "type": "portage",
+      "name": "Salida obligatoria antes del Infernet: orilla derecha",
+      "grade": null,
+      "lat": 44.76693,
+      "lon": 5.90047,
+      "pk": 1.76,
+      "desc": "Sal aquí, por la orilla derecha: un cartel avisa de que hay que portear. El camino pasa junto al puente y tiene un sube y baja incómodo con un kayak.",
+      "src": "hoja"
+    },
+    {
+      "type": "hazard",
+      "name": "Última poza antes del infranqueable",
+      "grade": null,
+      "lat": 44.7672,
+      "lon": 5.90134,
+      "pk": 1.84,
+      "desc": "No llegues nunca hasta aquí. Queda un último remanso junto al puente, pero entre paredes altas: no se puede salir andando y tendrían que sacarte con cuerdas.",
+      "src": "hoja"
+    },
+    {
+      "type": "hazard",
+      "name": "Infranqueable de las Gorges de l'Infernet",
+      "grade": "X",
+      "lat": 44.76716,
+      "lon": 5.90194,
+      "pk": 1.88,
+      "desc": "Empieza justo debajo del puente. Peligro mortal: porteo obligatorio por la orilla derecha.",
+      "src": "hoja"
+    },
+    {
+      "type": "info",
+      "name": "Mirador del infranqueable",
+      "grade": null,
+      "lat": 44.7674,
+      "lon": 5.90215,
+      "pk": 1.93,
+      "desc": "Las gorgas del Infernet, vistas desde tierra durante el porteo.",
+      "src": "hoja"
+    },
+    {
+      "type": "putin",
+      "name": "Después del Infernet",
+      "grade": null,
+      "lat": 44.76779,
+      "lon": 5.90229,
+      "pk": 2,
+      "desc": "Reembarque tras el porteo. Recomendado para empezar en kayak, porque evita el porteo. Quedan unos 2,5 km hasta el Pont du Mas.",
+      "src": "hoja"
+    },
+    {
+      "type": "info",
+      "name": "Entrada en la garganta inferior, sin salida",
+      "grade": null,
+      "lat": 44.76928,
+      "lon": 5.90396,
+      "pk": 2.24,
+      "desc": "A partir de aquí la garganta es muy aislada y no tiene salidas hasta el final. Lo más difícil viene después.",
+      "src": "hoja"
+    },
+    {
+      "type": "escape",
+      "name": "Casa y punto de escape",
+      "grade": null,
+      "lat": 44.77889,
+      "lon": 5.91609,
+      "pk": 4.07,
+      "desc": "Salida de la garganta. Posible salida de emergencia por la orilla izquierda.",
+      "src": "hoja"
+    }
+  ],
   "zones": [
     "Alpes",
     "Auvernia-Ródano-Alpes",
