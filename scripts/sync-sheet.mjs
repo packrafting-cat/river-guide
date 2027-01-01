@@ -336,13 +336,13 @@ const BOOK_NOTE = {
 const bookNote = (text, src) => { const n = BOOK_NOTE[(src || '').toLowerCase()]; return n ? [text, n].filter(Boolean).join(' ') : text; };
 
 /** Lista blanca: lo único que se publica de cada fila. */
-function buildSection(get, id, sourceRow) {
+function buildSection(get, id, sourceRow, preview = false) {
   const pick = pickFor(id, sourceRow);
   const sheetImg = url(get('feature_image')) || url(get('featureImageUrl')) || '';
   const sheetIsPlaceholder = isPlaceholderImg(sheetImg);
   const start = point(get('Latitud_inicio'), get('Longitud_inicio'));
   // Sin embarque no hay sitio en el mapa, pero con Map = 1 tiene ficha y sale en el buscador, los índices, su río y su región (Sergi, 30/12/2026).
-  if (!start && !(clean(get('Map')) === '1' && (clean(get('Río')) || clean(get('River'))) && (clean(get('Tramo')) || clean(get('Section'))))) return null;
+  if (!start && !preview && !(clean(get('Map')) === '1' && (clean(get('Río')) || clean(get('River'))) && (clean(get('Tramo')) || clean(get('Section'))))) return null;
   let end = start && point(get('LatitudFin'), get('LongitudFin'));
   // La hoja tiene filas donde LatitudFin repite la longitud: se descartan finales imposibles.
   // A más de 80 km en línea recta solo vale si los km del tramo dan para ello (travesías como el Utukok).
@@ -1225,11 +1225,38 @@ async function autoFixRows(rows) {
   } catch (e) { console.error(`::warning title=Coordenadas automáticas::${String(e.message).replace(/[\r\n]/g, ' ')}`); return rows; }
 }
 
+/** Fila → dirección de su ficha, también si se ha unido a otra fila o es una variante. */
+function pagesByRow(sections) {
+  const byId = new Map(sections.flatMap((s) => [[s.id, s.page], ...(s.variants || []).map((v) => [v.id, s.page])]));
+  const out = new Map(sections.filter((s) => s.source?.row).map((s) => [s.source.row, s.page]));
+  for (const c of ROWCOMP.values()) if (!out.has(c.row) && byId.get(c.id)) out.set(c.row, byId.get(c.id));
+  return out;
+}
+/** Filas sin ficha: cómo quedaría, para /admin/hoja/vista/. Solo va a la D1, nunca a public/data. */
+function previewSections(rows, list) {
+  const col = new Map();
+  rows[0].forEach((h, i) => { for (const k of [String(h), clean(h)]) if (!col.has(k)) col.set(k, i); });
+  const out = {};
+  for (const x of list) {
+    const r = rows[x.row - 1], get = (n) => { const i = col.get(n); return i == null ? '' : r[i] ?? ''; };
+    try {
+      const s = buildSection(get, slugify(x.id || `${x.r} ${x.s}`) || `fila-${x.row}`, x.row, true);
+      if (!s) continue;
+      const cs = countriesOf(s);
+      s.countries = cs.length > 1 ? cs : null;
+      s.durationEst = sectionDuration(s, null);
+      out[x.row] = { s, d: parseDate(clean(get('Dia'))) || null };
+    } catch (e) { console.log(`  Vista previa de la fila ${x.row}: ${e.message}`); }
+  }
+  return out;
+}
+
 /** Errores de la hoja (123): lista privada para /admin/hoja/, en la D1. Nunca se escribe en el repositorio. */
 async function writeSheetIssues(rows, sections) {
   try {
     const rules = JSON.parse(await readFile(path.join(ROOT, 'scripts', 'tramos-repetidos.json'), 'utf8'));
-    const res = findIssues(rows, { rules, parseDate, links: AUTO.links, fixes: AUTO.fixes, sections, noGpx: (w) => !WLGPX[w] });
+    const res = findIssues(rows, { rules, parseDate, links: AUTO.links, fixes: AUTO.fixes, sections, noGpx: (w) => !WLGPX[w], pages: pagesByRow(sections) });
+    res.fichas = previewSections(rows, res.rows.filter((x) => !x.page));
     console.log(`Errores de la hoja: ${res.rows.length} filas de ${res.checked} (${Object.entries(res.counts).map(([k, n]) => `${k} ${n}`).join(', ')}).`);
     if (csvPath || !hasActionsOIDC()) { console.log('Errores de la hoja: ejecución local; no se envían.'); return; }
     const url = (process.env.PUSH_BASE || SITE).replace(/\/$/, '') + '/api/hoja/data';

@@ -3,6 +3,7 @@
  *
  *   POST   /api/hoja/data        la sincronización deja aquí la lista. OIDC del workflow sync-data.yml (o ADMIN_TOKEN).
  *   GET    /api/hoja             → { data, marks }                              Zona «hoja».
+ *   GET    /api/hoja/ficha/<fila> → { s, d } cómo quedaría la ficha de una fila que no la tiene. Zona «hoja».
  *   GET    /api/hoja/summary     → { total, counts, updated } (portada)         Zona «hoja».
  *   PUT    /api/hoja/marks/<key> { mark: 'luego' | 'no-tramo', note }           Zona «hoja».
  *   DELETE /api/hoja/marks/<key> quita la marca                                 Zona «hoja».
@@ -39,8 +40,11 @@ export async function onRequest({ request, env, params }) {
     // Una lectura fallida de la hoja no debe borrar la lista anterior.
     if (!Array.isArray(data?.rows) || !(data.checked > 0)) return json({ error: 'Datos incompletos; se conserva la última lista' }, 400);
     await ensure(db);
-    await db.prepare('INSERT INTO sheet_issues (key, body, updated) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET body = excluded.body, updated = excluded.updated')
-      .bind('data', text, new Date().toISOString()).run();
+    // Las fichas de prueba van aparte: la lista se lee entera en cada visita y ellas, de una en una.
+    const { fichas, ...list } = data, at = new Date().toISOString();
+    const save = (key, body) => db.prepare('INSERT INTO sheet_issues (key, body, updated) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET body = excluded.body, updated = excluded.updated').bind(key, body, at).run();
+    await save('data', JSON.stringify(list));
+    if (fichas) await save('fichas', JSON.stringify(fichas));
     return json({ ok: true, auth, rows: data.rows.length });
   }
 
@@ -58,6 +62,11 @@ export async function onRequest({ request, env, params }) {
     const counts = {};
     for (const x of open) for (const q of x.issues) counts[q.k] = (counts[q.k] || 0) + 1;
     return json({ total: data ? open.length : null, counts, auto: data?.auto?.length || 0, updated: data?.updated || null });
+  }
+  if (m === 'GET' && area === 'ficha') {
+    const row = /^\d{1,6}$/.test(key) ? await db.prepare('SELECT body FROM sheet_issues WHERE key = ?').bind('fichas').first() : null;
+    const f = row?.body ? JSON.parse(row.body)[key] : null;
+    return f ? json(f) : json({ error: 'no encontrado' }, 404);
   }
   if (area === 'marks') {
     if (!/^[a-z0-9-]{1,160}$/.test(key)) return json({ error: 'id no válido' }, 400);

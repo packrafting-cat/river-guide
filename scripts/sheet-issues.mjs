@@ -32,6 +32,9 @@ const http = (v) => (/^https?:\/\//i.test(clean(v)) ? clean(v) : null);
 export const wikilocId = (id, u) => (/^\d{4,}$/.test(clean(id)) ? clean(id)
   : (clean(u).match(/loc\.wiki\/t\/(\d+)/) || clean(u).match(/[?&]id=(\d{4,})/) || clean(u).match(/-(\d{4,})(?:[/?#]|$)/) || [])[1] || null);
 
+const BEFORE = 3, AFTER = 2; // filas de la hoja de antes y de después que se enseñan como contexto
+const albumsOf = (g) => [...new Set([http(g('photosUrl')), http(g('photos2Url'))].filter(Boolean))];
+
 /** Tipos de error: texto, columnas que hay que mirar y peso (los que impiden publicar, primero). */
 export const TYPES = {
   'sin-inicio': { t: 'Sin embarque', d: 'Sin coordenadas de inicio la fila no sale en el mapa. Con Map = 1 sale en el buscador, los índices, su río y su región.', cols: ['Latitud_inicio', 'Longitud_inicio'], w: 100 },
@@ -50,8 +53,9 @@ export const TYPES = {
 /**
  * rows: hoja con cabecera. rules: scripts/tramos-repetidos.json. parseDate: el de la sincronización.
  * links: { enlace de Google Maps: [lat, lon] | null } de las columnas Inicio y Fin.
+ * pages: fila → dirección de su ficha publicada. noGpx: id de Wikiloc → true si su GPX no está subido.
  */
-export function findIssues(rows, { rules = {}, parseDate, links = {}, fixes = new Map(), sections = [], noGpx = null } = {}) {
+export function findIssues(rows, { rules = {}, parseDate, links = {}, fixes = new Map(), sections = [], noGpx = null, pages = new Map() } = {}) {
   const autoOf = new Map(sections.filter((s) => s.auto && s.source?.row).map((s) => [s.source.row, s.auto])); // extremos corregidos en la web
   const col = new Map();
   rows[0].forEach((h, i) => { for (const k of [String(h), clean(h)]) if (!col.has(k)) col.set(k, i); });
@@ -74,10 +78,21 @@ export function findIssues(rows, { rules = {}, parseDate, links = {}, fixes = ne
     const endOk = !!(start && end && end[0] !== end[1] && km(start, end) <= 80 && km(start, end) >= 0.05);
     list.push({ row: i + 2, r, g, river, section, key: section ? alias.get(key) || key : `fila ${i + 2}`, start, end: endOk ? end : null });
   }
-  const groups = new Map(), ids = new Map();
+  const groups = new Map(), ids = new Map(), near = {};
+  // Contexto: todas las filas con río o tramo, en el orden de la hoja, también las que no se revisan.
+  const all = rows.slice(1).map((r, i) => ({ row: i + 2, r })).filter(({ r }) => (get(r, 'Río') || get(r, 'Tramo')) && !/^totales?$/i.test(get(r, 'Río')) && !/^(19|20)\d[\dX]$/i.test(get(r, 'Río')));
+  const pageFor = (x) => pages.get(x.row) || groups.get(x.key)?.map((y) => pages.get(y.row)).find(Boolean) || null;
+  const around = (row) => {
+    const at = all.findIndex((x) => x.row === row), take = (l) => l.map((x) => {
+      const date = get(x.r, 'Dia'), page = pages.get(x.row), photos = albumsOf((n) => get(x.r, n));
+      near[x.row] ||= { r: get(x.r, 'Río'), ...(get(x.r, 'Tramo') ? { s: get(x.r, 'Tramo').slice(0, 120) } : {}), ...(date ? { d: date } : {}), ...(page ? { page } : {}), ...(photos.length ? { f: photos } : {}) };
+      return x.row;
+    });
+    return { before: take(all.slice(Math.max(0, at - BEFORE), at)), after: take(all.slice(at + 1, at + 1 + AFTER)) };
+  };
   for (const x of list) {
     groups.set(x.key, [...(groups.get(x.key) || []), x]);
-    const id = x.g('id'); if (id) ids.set(id, (ids.get(id) || 0) + 1);
+    const id = x.g('id'); if (id) ids.set(id, [...(ids.get(id) || []), x.row]);
   }
 
   const out = [], auto = [];
@@ -114,7 +129,10 @@ export function findIssues(rows, { rules = {}, parseDate, links = {}, fixes = ne
     if (g('Dia') && parseDate && !parseDate(g('Dia'))) add('fecha', g('Dia'));
     if (g('Publish').toLowerCase() === 's' && !http(g('blogURL'))) add('publish');
     const id = g('id');
-    if (!id || ids.get(id) > 1) add('id', id);
+    if (!id || ids.get(id).length > 1) {
+      add('id', id);
+      if (id) issues.at(-1).rows = ids.get(id).filter((n) => n !== x.row);
+    }
     const bad = r.map((v, i) => (ERR.test(clean(v)) && !NOT_FORMULA.has(clean(rows[0][i])) ? i : -1)).filter((i) => i >= 0);
     if (bad.length) issues.push({ k: 'formula', now: bad.map((i) => `${letter(i)} «${clean(rows[0][i])}»: ${clean(r[i])}`).join(' · ').slice(0, 300), at: letter(bad[0]) });
     // Lo que la sincronización ya corrige sola no pide nada: va a «Corregidas solas».
@@ -137,8 +155,14 @@ export function findIssues(rows, { rules = {}, parseDate, links = {}, fixes = ne
     // Lo primero, lo que no se ve en la web y hemos bajado o tiene artículo.
     const score = Math.max(...issues.map((q) => TYPES[q.k].w)) + (n ? 50 : 0)
       + (blog && /blog\.packrafting\.cat/.test(blog) ? (pub === 's' ? 40 : 30) : 0) + (g('Dia') ? 15 : 0) + (wl ? 10 : 0) + (props.length ? 10 : 0);
+    // Sin embarque, el desembarque no se puede comprobar con él: se enseña tal cual.
+    const rawEnd = x.start ? null : point(g('LatitudFin'), g('LongitudFin'));
+    const end = x.end || (rawEnd && rawEnd[0] !== rawEnd[1] ? rawEnd : null);
+    const photos = albumsOf(g), page = pageFor(x), who = g('Compañeros lista') || g('Compañeros'), note = g('Descripción') || g('feature_image_caption');
+    // «g»: 1 = hay GPX (propio o de Wikiloc ya subido) · 0 = solo el enlace de Wikiloc, sin subir.
+    const gpx = http(g('GPX')) || (wl && noGpx && !noGpx(wl)) ? 1 : wl ? 0 : null;
     out.push({
-      key: id && ids.get(id) === 1 ? id : `fila-${x.row}`, row: x.row, id: id || null, r: x.river, s: x.section, c: g('País') || null,
+      key: id && ids.get(id).length === 1 ? id : `fila-${x.row}`, row: x.row, id: id || null, r: x.river, s: x.section, c: g('País') || null,
       score, issues, ...(idea ? { idea: 1 } : {}), ...(wl && !x.start && noGpx?.(wl) ? { up: 1 } : {}), ...(props.length ? { props } : {}),
       ...(n ? { n } : {}), ...(g('Dia') ? { d: g('Dia') } : {}),
       ...(blog ? { blog, b: pub === 's' ? 1 : 2 } : {}),
@@ -146,8 +170,10 @@ export function findIssues(rows, { rules = {}, parseDate, links = {}, fixes = ne
       ...(http(g('googleMapUrl')) ? { mm: http(g('googleMapUrl')) } : {}),
       ...(g('Inicio') ? { in: g('Inicio').slice(0, 120) } : {}), ...(g('Fin') ? { out: g('Fin').slice(0, 120) } : {}),
       ...(http(g('__inicioLink')) ? { inUrl: http(g('__inicioLink')) } : {}), ...(http(g('__finLink')) ? { outUrl: http(g('__finLink')) } : {}),
-      ...(x.start ? { start: x.start } : {}), ...(x.end ? { end: x.end } : {}),
+      ...(x.start ? { start: x.start } : {}), ...(end ? { end } : {}),
       ...(num(g('km')) > 0 ? { km: num(g('km')) } : {}),
+      ...(gpx == null ? {} : { g: gpx }), ...(photos.length ? { f: photos } : {}), ...(page ? { page } : {}),
+      ...(who ? { who: who.slice(0, 300) } : {}), ...(note ? { note: note.slice(0, 300) } : {}), ...around(x.row),
     });
   }
   out.sort((a, b) => b.score - a.score || a.row - b.row);
@@ -155,5 +181,5 @@ export function findIssues(rows, { rules = {}, parseDate, links = {}, fixes = ne
   for (const k of Object.keys(TYPES)) { const c = out.filter((x) => !x.idea && x.issues.some((q) => q.k === k)).length; if (c) counts[k] = c; }
   const cols = {};
   for (const n of new Set(Object.values(TYPES).flatMap((t) => t.cols))) if (col.has(n)) cols[n] = letter(col.get(n));
-  return { v: 2, updated: new Date().toISOString(), checked: list.length, counts, types: TYPES, cols, auto, rows: out };
+  return { v: 3, updated: new Date().toISOString(), checked: list.length, counts, types: TYPES, cols, auto, near, rows: out };
 }
