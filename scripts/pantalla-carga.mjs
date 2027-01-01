@@ -2,11 +2,13 @@
  * Pantalla de carga de la app instalada: logo, packrafting.cat, lema y «Cargando…».
  *
  * La pantalla de arranque la pone Android y solo admite icono, nombre y color; dura hasta que la página pinta algo. Esta es lo
- * primero que pinta la página, con el mismo fondo, y tapa el resto hasta que está listo. No alarga la espera: sale antes de que
- * lleguen las hojas de estilo y se quita sola en cuanto hay algo que ver debajo.
+ * primero que pinta la página, con el mismo fondo, y tapa el resto hasta que está listo. Sale antes de que lleguen las hojas de
+ * estilo y se quita sola en cuanto hay algo que ver debajo, pero dura al menos 0,9 s: una ficha completa ya trae su contenido
+ * y, sin ese mínimo, no daba tiempo a verla (Sergi, 1/1/2027). Lo de debajo sigue cargando mientras tanto.
  *
  *  - Todas las páginas: la compilación (scripts/build.mjs) mete `loaderScript()` delante de la primera hoja de estilo. Solo hace
  *    algo en la app instalada y en la primera página de cada arranque (`rg-dentro` en sessionStorage).
+ *  - Dice qué se abre: el tramo con su grado, km y región, o el título de la página. Sale del <title> y de la descripción.
  *  - /t/<id>/: `loaderMarkup()` va escrita en la página, con el nombre del tramo (sharePage, en site-pages.mjs).
  *  - /admin/: sigue hasta que la página tiene sus datos o pide entrar. session.js pone `rgEspera` y avisa con «rg:listo».
  *  - A los 8 segundos se quita pase lo que pase.
@@ -44,12 +46,21 @@ function boot(css, html, T) {
     s.setItem('rg-dentro', '1'); s.removeItem('rg-tramo');
     if (!(force || (app && first))) return;
     // Lo que se escribe abre <body>: las hojas de estilo que vienen detrás ya no retrasan este primer pintado.
+    // Qué se abre: lo que dejó /t/<id>/ o, si no, el título de la página (sin el nombre de la guía) y, en un tramo, sus datos.
+    if (!name[0] && !/^\/admin\//.test(location.pathname)) {
+      var full = String(d.title || ''), short = full.replace(/ · The River Guide( by Packrafting\.cat)?$/, '');
+      if (short !== full) name[0] = short;
+      if (name[0] && /\/rios\/[^/]+\/[^/]+\/?$/.test(location.pathname)) {
+        var m = d.querySelector('meta[name=description]'), f = (m ? m.content : '').split('. ')[0];
+        if (f.indexOf(' · ') > 0 && f.length < 90) name[1] = f;
+      }
+    }
     d.write('<style>' + css + '</style><body>' + html);
     var el = d.getElementById('rg-carga'), l = d.documentElement.lang, q = function (c) { return el.querySelector(c); };
     q('em').textContent = T[0][l] || T[0].es; q('.c').textContent = T[1][l] || T[1].es; q('.t').textContent = name[0]; q('.d').textContent = name[1] || '';
     var end = function () {
       if (over) return; over = 1;
-      setTimeout(function () { el.style.opacity = 0; el.style.pointerEvents = 'none'; setTimeout(function () { el.remove(); }, 200); }, force ? Math.max(0, 3000 - (Date.now() - t0)) : 0);
+      setTimeout(function () { el.style.opacity = 0; el.style.pointerEvents = 'none'; setTimeout(function () { el.remove(); }, 200); }, Math.max(0, (force ? 3000 : 900) - (Date.now() - t0)));
     };
     // Se quita en cuanto hay algo que ver debajo: el contenido de la página o, si el enlace es de un tramo, su ficha.
     var tramo = /[?&]t=\w/.test(location.search), admin = /^\/admin\//.test(location.pathname);
