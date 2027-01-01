@@ -732,8 +732,8 @@
   "key": "462536dc1faf",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 9,
-  "at": "2026-12-31T12:56:02.085Z"
+  "tries": 10,
+  "at": "2027-01-01T20:55:38.054Z"
  },
  "bombana-alto": {
   "key": "0244975906d7",
@@ -811,8 +811,8 @@
   "key": "9256934547e4",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 9,
-  "at": "2026-12-31T12:55:40.048Z"
+  "tries": 10,
+  "at": "2027-01-01T20:55:14.898Z"
  },
  "cabe-t1-alto-cabe": {
   "key": "598eb9376c21",
@@ -1078,15 +1078,15 @@
   "key": "3068d5483426",
   "status": "fail",
   "error": "el recorrido va aguas arriba: embarque y desembarque pueden estar cambiados",
-  "tries": 9,
-  "at": "2026-12-31T12:55:45.450Z"
+  "tries": 10,
+  "at": "2027-01-01T20:55:20.423Z"
  },
  "chancala-cascada-welib-ha-chocolja": {
   "key": "d638c323466e",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 9,
-  "at": "2026-12-31T12:55:56.670Z"
+  "tries": 10,
+  "at": "2027-01-01T20:55:32.282Z"
  },
  "chavarria-chavarria-chicoasen": {
   "key": "424c765e6ba5",
@@ -3207,8 +3207,8 @@
   "key": "607056760b7d",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 9,
-  "at": "2026-12-31T12:55:34.339Z"
+  "tries": 10,
+  "at": "2027-01-01T20:55:08.975Z"
  },
  "louredo-tramo-alto": {
   "key": "6b3463646365",
@@ -4163,8 +4163,8 @@
   "key": "cdcccbdd5293",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 13,
-  "at": "2026-12-31T12:55:28.512Z"
+  "tries": 14,
+  "at": "2027-01-01T20:55:02.684Z"
  },
  "paiva-despues-de-sex-up-1-parte": {
   "key": "654324addd1e",
@@ -4392,8 +4392,8 @@
   "key": "6aa4a6823735",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 9,
-  "at": "2026-12-31T12:55:51.013Z"
+  "tries": 10,
+  "at": "2027-01-01T20:55:26.211Z"
  },
  "quiroga-cascada-de-pombar": {
   "key": "d71f4b478a01",
@@ -4998,8 +4998,8 @@
   "key": "5a03531a99e8",
   "status": "fail",
   "error": "longitud no plausible (7.7 km)",
-  "tries": 13,
-  "at": "2026-12-31T12:55:22.931Z"
+  "tries": 14,
+  "at": "2027-01-01T20:54:56.902Z"
  },
  "sorba-y-ronda-tramo-corto-alrededor-del-pueblo-de-rassa": {
   "key": "990195792055",

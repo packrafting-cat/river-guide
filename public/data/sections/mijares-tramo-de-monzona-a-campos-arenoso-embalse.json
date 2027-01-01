@@ -537,12 +537,6 @@
     "src": "gpx"
   },
   "durationEst": null,
-  "shuttle": {
-    "car": {
-      "km": 8.8,
-      "min": 11
-    }
-  },
   "experts": [
     {
       "id": "carlos-izquierdo",
@@ -551,5 +545,11 @@
       "why": null,
       "contact": null
     }
-  ]
+  ],
+  "shuttle": {
+    "car": {
+      "km": 8.8,
+      "min": 11
+    }
+  }
 }
