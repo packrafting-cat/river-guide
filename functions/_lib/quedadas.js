@@ -7,6 +7,7 @@
  * El punto de encuentro, las notas, los coches y el material se borran 30 días después (tidyMeets); /privacidad/ dice ese plazo.
  * Las gotas se calculan al leer (meetRows), como las de los push: solo quedadas con la asistencia confirmada y dos personas o más.
  */
+import { schema } from './push.js';
 import { GOTAS, RULES, coincide, plusDays, todayIn } from '../../public/js/quedadas-modelo.js';
 
 const ready = new WeakSet();
@@ -57,6 +58,18 @@ export const upcoming = async (db, today = todayIn()) => (await db.prepare(`SELE
 export const recentOf = async (db, uid, today = todayIn()) => (await db.prepare("SELECT * FROM meets WHERE (day < ?1 OR (day = ?1 AND status = 'done')) AND day >= ?2 AND status NOT IN ('cancelled', 'pending', 'rejected') AND id IN (SELECT meet FROM meet_people WHERE uid = ?3 AND out = 0) ORDER BY day DESC, id DESC LIMIT 20").bind(today, plusDays(today, -RULES.confirmDays), uid).all()).results;
 /** En revisión: todas para el equipo (uid null) o las de una cuenta. */
 export const pendingMeets = async (db, uid = null, today = todayIn()) => (await db.prepare("SELECT * FROM meets WHERE status = 'pending' AND day >= ?1 AND (?2 IS NULL OR uid = ?2) ORDER BY day, id LIMIT 50").bind(today, uid).all()).results;
+/** Invitación al grupo de WhatsApp de las quedadas. Está en la base de datos y no en el código, que es público: solo la recibe quien ha entrado (Sergi, 1/1/2027). */
+const GROUP = 'quedadas:grupo';
+export const groupLink = async (db) => (await db.prepare('SELECT v FROM config WHERE k = ?').bind(GROUP).first().catch(() => null))?.v || '';
+/** '' la quita. → el enlace limpio, o null si no es una invitación de WhatsApp */
+export async function setGroupLink(db, v) {
+  const code = String(v ?? '').trim().match(/^https:\/\/chat\.whatsapp\.com\/([A-Za-z0-9]{16,40})(?:[/?#].*)?$/)?.[1];
+  if (!code && String(v ?? '').trim()) return null;
+  const url = code ? `https://chat.whatsapp.com/${code}` : '';
+  await schema(db);
+  await db.prepare('INSERT INTO config (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v').bind(GROUP, url).run();
+  return url;
+}
 export const meetById = (db, id) => db.prepare('SELECT * FROM meets WHERE id = ?').bind(id).first();
 
 /** { [quedada]: personas }, en el orden en que se apuntaron. */

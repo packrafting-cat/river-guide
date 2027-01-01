@@ -13,6 +13,7 @@
  *   POST   /api/quedadas/<id>/asistencia { who: [] } (quien convoca, desde el día de la quedada)
  *   POST   /api/quedadas/ganas           { start, end, zone, note? } (socios)
  *   DELETE /api/quedadas/ganas/<id>
+ *   PUT    /api/quedadas/grupo           { url } (zona «comunidad») invitación al grupo de WhatsApp; '' la quita. Sale en «me.group», solo con cuenta
  *   POST   /api/quedadas/bloqueos        { meet, who } o { want }: bloquea a esa persona. En los dos sentidos: no se ve lo que convoca o dice la otra
  *   DELETE /api/quedadas/bloqueos/<n>
  *
@@ -22,7 +23,7 @@ import { sectionFile } from '../../_lib/section-file.js';
 import { canRole, whoami } from '../../_lib/auth.js';
 import { signupOpen } from '../../_lib/accounts.js';
 import { isMember } from '../../_lib/references.js';
-import { EDIT, addWant, answer, attendance, blockPerson, blocksOf, createMeet, editMeet, ensureMeets, meetById, pendingMeets, peopleOf, recentOf, upcoming, wantsOf } from '../../_lib/quedadas.js';
+import { EDIT, addWant, answer, attendance, blockPerson, blocksOf, createMeet, editMeet, ensureMeets, groupLink, meetById, pendingMeets, peopleOf, recentOf, setGroupLink, upcoming, wantsOf } from '../../_lib/quedadas.js';
 import { tellCame, tellChange, tellLead, tellMatch, tellNew, tellOut, tellReviewed, tellTeam } from '../../_lib/quedadas-avisos.js';
 import { RULES, plusDays, readAnswer, readMeet, readWant, todayIn } from '../../../public/js/quedadas-modelo.js';
 
@@ -57,11 +58,16 @@ export async function onRequest({ request, env, params, waitUntil }) {
       const { away, mine: blocked } = await blocksOf(db, who.id), seen = (l) => l.filter((x) => !away.has(x.uid)), list = seen(next);
       const recent = seen(await recentOf(db, who.id, today)), pending = await pendingMeets(db, mod ? null : who.id, today), people = await peopleOf(db, [...list, ...recent, ...pending].map((m) => m.id)), show = (m) => inside(m, m.uid === who.id ? people[m.id] : seen(people[m.id]), who, mod);
       const wants = member ? seen(await wantsOf(db, today)).map((w) => ({ id: w.id, name: w.name, start: w.start, end: w.end, zone: w.zone, note: w.note, mine: w.uid === who.id })) : [];
-      return json({ me: { member, direct }, list: list.map(show), recent: recent.map(show), wants, blocked, pending: pending.map((m) => inside(m, people[m.id], who, mod)) });
+      return json({ me: { member, direct, group: await groupLink(db) }, list: list.map(show), recent: recent.map(show), wants, blocked, pending: pending.map((m) => inside(m, people[m.id], who, mod)) });
     }
     if (!who?.id) return fail('Entra en tu cuenta.', 401);
     const body = ['POST', 'PUT'].includes(method) ? await request.json().catch(() => null) || {} : {};
 
+    if (a === 'grupo' && !b && method === 'PUT') {
+      if (!mod) return fail('Solo lo cambia el equipo.', 403);
+      const url = await setGroupLink(db, body.url);
+      return url === null ? fail('Tiene que ser una invitación de WhatsApp: https://chat.whatsapp.com/…') : json({ ok: true, url });
+    }
     if (a === 'bloqueos') {
       if (method === 'DELETE' && /^\d{1,9}$/.test(b || '')) { await db.prepare('DELETE FROM meet_blocks WHERE id = ? AND uid = ?').bind(Number(b), who.id).run(); return json({ ok: true }); }
       if (method !== 'POST' || b) return fail('no encontrado', 404);
