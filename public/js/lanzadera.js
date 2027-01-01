@@ -58,7 +58,7 @@ const TIP = 'Se abre en Google Maps, del desembarque al embarque. La distancia y
 export function shuttleHtml(s, fmt = (k) => `${String(k).replace('.', ',')} km`) {
   const rows = shuttleModes(s).map((m) => {
     const x = s.shuttle?.[m], [icon, how, see] = MODES[m];
-    const text = slowRoute(x, m) ? `<b><span translate="no">≈ </span>${fmt(Math.round(x.km))}</b> <span>${how}</span>`
+    const text = slowRoute(x, m) ? `<b><span translate="no">≈ </span>${fmt(Math.round(x.km)).replace(/[.,]0(?=\s)/, '')}</b> <span>${how}</span>`
       : x ? `<b>${fmt(x.km)} · <span translate="no">≈ ${minutesText(x.min)}</span></b> <span>${how}</span>` : `<span>${see}</span>`;
     return `<a class="shuttle" href="${esc(shuttleUrl(s, m))}" target="_blank" rel="noopener" title="${TIP}"><span aria-hidden="true">${icon}</span> ${text} <span aria-hidden="true">↗</span></a>`;
   });

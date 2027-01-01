@@ -29,6 +29,7 @@ test('en una ruta en coche muy lenta no se enseña el tiempo, y se dice por qué
   const html = shuttleHtml({ ...s, shuttle: { car: { km: 40.9, min: 103 } } }); // Turia, Las Rinconadas – Zagra
   assert.match(html, /≈ <\/span>41 km<\/b> <span>en coche/);
   assert.match(html, /Ruta lenta/);
+  assert.match(shuttleHtml({ ...s, shuttle: { car: { km: 40.9, min: 103 } } }, (k) => `${k.toFixed(1).replace('.', ',')} km`), /<\/span>41 km</, 'sin «41,0»');
   assert.doesNotMatch(html, /1 h|min</);
   assert.doesNotMatch(shuttleHtml({ ...s, shuttle: { car: { km: 14.2, min: 21 } } }), /Ruta lenta/);
   assert.equal(slowRoute({ km: 1.2, min: 5 }, 'car'), false, 'muy corta');
