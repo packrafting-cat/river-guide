@@ -3402,5 +3402,16 @@
  "Ya no caben más fotos.": "Nie zmieści się więcej zdjęć.",
  "Leemos el medidor del tramo. Si no da un dato reciente y el tramo está en RiverMap, usamos el medidor de RiverMap.": "Odczytujemy wodowskaz odcinka. Jeśli nie ma świeżego odczytu, a odcinek jest w RiverMap, używamy wodowskazu RiverMap.",
  "~Tramos importados de RiverMap: {n}": "~Odcinki zaimportowane z RiverMap: {n}",
- "RiverMap tiene un rango para parte o todo el tramo": "RiverMap ma zakres dla całości lub części odcinka"
+ "RiverMap tiene un rango para parte o todo el tramo": "RiverMap ma zakres dla całości lub części odcinka",
+"Denunciar contenido": "Zgłoś treść",
+"Una foto, un comentario, un aviso, una ficha o una persona: si algo no debería estar en la guía, dínoslo aquí.": "Zdjęcie, komentarz, ostrzeżenie, strona lub osoba: jeśli coś nie powinno znaleźć się w przewodniku, napisz nam tutaj.",
+"Formulario para denunciar cualquier contenido o persona de The River Guide by Packrafting.cat.": "Formularz do zgłaszania dowolnych treści lub osób w The River Guide by Packrafting.cat.",
+"¿Qué quieres denunciar?": "Co chcesz zgłosić?",
+"Por ejemplo: el comentario de… o la segunda foto": "Na przykład: komentarz użytkownika… albo drugie zdjęcie",
+"Página donde está (opcional)": "Strona, na której się znajduje (opcjonalnie)",
+"Pega el enlace o escribe el río y el tramo": "Wklej link albo wpisz rzekę i odcinek",
+"Dinos qué quieres denunciar.": "Napisz, co chcesz zgłosić.",
+"¿Prefieres escribirnos?": "Wolisz do nas napisać?",
+"Si ves algo que no debería estar, dínoslo en": "Jeśli widzisz coś, czego nie powinno tu być, powiedz nam o tym na stronie",
+"o escríbenos. Lo revisamos y, si incumple estas normas, lo quitamos.": "lub napisz do nas. Sprawdzimy to i usuniemy, jeśli narusza te zasady."
 }

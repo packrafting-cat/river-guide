@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { HIDDEN, PACKAGE, PLAY_HEAD, withPlay } from './app-play.mjs';
-import { deleteMain, legalMain } from './legal-page.mjs';
+import { deleteMain, legalMain, reportMain } from './legal-page.mjs';
 import { onRequest as community } from '../functions/api/community/[[path]].js';
 
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'), SITE = 'https://kayak-whitewater-river-guide.packrafting.cat';
@@ -68,4 +68,11 @@ test('borrar la cuenta: página propia con el nombre de la app, enlazada, y norm
     const known = JSON.parse(read(`public/i18n/${l}.json`));
     for (const h of [deleteMain(), ...legalMain().match(/<section class="sect" id="normas">.*?<\/section>/s)]) for (const t of h.split(/<[^>]+>/).map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean)) assert.ok(t in known || /^info@/.test(t), `${l}: ${t}`);
   }
+});
+test('un solo formulario para denunciar cualquier cosa, enlazado en el pie y en las normas, con los mismos motivos', async () => {
+  const main = reportMain(), { WHY } = await import('../public/js/denuncia.js');
+  for (const [k, t] of WHY) assert.ok(main.includes(`<option value="${k}">${t}</option>`), k);
+  for (const f of ['public/guia/index.html', 'public/remanso/index.html']) assert.match(read(f), /<a href="\/denunciar\/">Denunciar contenido<\/a>/);
+  assert.match(legalMain(), /id="normas".*href="\/denunciar\/"/s);
+  assert.match(read('public/js/quedadas.js'), /reportDialog\(.*block:/s); // en las quedadas se queda: también bloquea
 });

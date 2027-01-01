@@ -356,3 +356,11 @@ a.cal-item:hover b { text-decoration: underline; }
 [data-lugares] [hidden], .basin-rivers li[hidden], .basin-river[hidden] { display: none; }
 .countries[data-lugares] { align-items: start; }
 .basin-index .basin-cards { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+
+/* /denunciar/ */
+.dn-form { display: grid; gap: 12px; max-width: 560px; margin-top: 16px; }
+.dn-form p { margin: 0; }
+.dn-form label { display: grid; gap: 4px; font-weight: 600; font-size: 14px; }
+.dn-form :is(select, textarea, input[type=text]) { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card, #fff); color: inherit; font: inherit; font-weight: 400; font-size: 16px; }
+.dn-hp { position: absolute; left: -9999px; }
+.dn-ok { font-weight: 600; }

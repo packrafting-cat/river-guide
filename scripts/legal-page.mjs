@@ -22,7 +22,7 @@ const SECTIONS = [
     'Publica lo que ayude a otras personas a remar: datos del río, fotos tuyas y opiniones con respeto.',
     'No se admiten insultos, acoso, odio, violencia, contenido sexual, nada que ponga en peligro a menores, datos privados de otras personas, publicidad, engaños ni nada ilegal.',
     'Envía solo lo que sea tuyo o tengas permiso para publicar.',
-    'Si ves algo que no debería estar, pulsa «Denunciar» junto a ese contenido o escríbenos. Lo revisamos y, si incumple estas normas, lo quitamos.',
+    'Si ves algo que no debería estar, dínoslo en <a href="/denunciar/">Denunciar contenido</a> o escríbenos. Lo revisamos y, si incumple estas normas, lo quitamos.',
     'En las quedadas también puedes bloquear a una persona: dejáis de ver lo que convoca y escribe la otra.',
     'Podemos retirar lo que incumpla estas normas y cerrar la cuenta de quien no las respete.',
   ], 'normas'],
@@ -35,6 +35,23 @@ export const deleteMain = () => `<main class="wrap idx prv">
     <section class="sect"><h2>Qué se borra</h2><ul><li>Tu nombre, tu email y tus dispositivos.</li><li>Tus fotos privadas, votos, favoritos y listas.</li><li>Las propuestas de fotos o de perfil que estén sin revisar.</li><li>Las quedadas que tengas convocadas se cancelan.</li></ul></section>
     <section class="sect"><h2>Qué se queda</h2><ul><li>Lo que ya has aportado a la guía, como comentarios, valoraciones, descensos y rutas, se queda sin tu nombre.</li><li>Una huella de tu dirección IP, usada para frenar abusos, se borra como mucho al cabo de una semana.</li><li>Si eres socio, tus datos de alta en la asociación no dependen de esta cuenta. Escríbenos si también quieres borrarlos.</li></ul><p>¿Solo quieres borrar una parte, como una foto o un comentario? Escríbenos y la quitamos sin borrar tu cuenta.</p></section>
     <section class="sect"><h2>Más información</h2><ul><li><a href="/privacidad/">Privacidad</a></li><li><a href="/aviso-legal/">Aviso legal</a></li></ul></section>
+  </main>
+
+  `;
+/** /denunciar/: un solo sitio para denunciar cualquier contenido, enlazado en el pie. Motivos: los de public/js/denuncia.js. */
+const WHY = [['insulto', 'Insultos o acoso'], ['sexual', 'Contenido sexual'], ['violencia', 'Odio o violencia'], ['privado', 'Datos privados de alguien'], ['spam', 'Publicidad o engaño'], ['falso', 'Información falsa o peligrosa'], ['otro', 'Otro motivo']];
+export const REPORT_TITLE = 'Denunciar contenido', REPORT_LEAD = 'Una foto, un comentario, un aviso, una ficha o una persona: si algo no debería estar en la guía, dínoslo aquí.', REPORT_DESC = 'Formulario para denunciar cualquier contenido o persona de The River Guide by Packrafting.cat.';
+export const reportMain = () => `<main class="wrap idx prv">
+    <form class="dn-form" id="denunciar" novalidate>
+      <label><span>¿Qué pasa?</span><select name="why"><option value="">Elige un motivo</option>${WHY.map(([k, t]) => `<option value="${k}">${t}</option>`).join('')}</select></label>
+      <label><span>¿Qué quieres denunciar?</span><textarea name="what" rows="4" maxlength="1000" placeholder="Por ejemplo: el comentario de… o la segunda foto"></textarea></label>
+      <label><span>Página donde está (opcional)</span><input type="text" name="where" maxlength="400" inputmode="url" autocomplete="off" placeholder="Pega el enlace o escribe el río y el tramo"></label>
+      <input name="web" class="dn-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="note"><span>Lo revisa el equipo de la guía. No diremos quién lo ha denunciado.</span> <a href="/aviso-legal/#normas">Normas para participar</a></p>
+      <p><button type="submit" class="btn primary">Enviar</button></p>
+      <p class="dn-msg" role="status"></p>
+    </form>
+    <p class="note"><span>¿Prefieres escribirnos?</span> <a href="mailto:${OWNER.mail}" translate="no">${OWNER.mail}</a></p>
   </main>
 
   `;
