@@ -1,7 +1,8 @@
 // Fotos subidas desde la guía: revisar las de quien no es socio, conectar la cuenta de Google de la guía y probar el componente.
 import { api, can, gate, sensitive } from '/admin/session.js?v=1';
-import { montarGaleria, montarSubida } from '/js/fotos.js?v=10';
-import { pedirCodigo, preparar } from '/js/fotos-drive.js?v=2';
+import { montarGaleria, montarSubida } from '/js/fotos.js?v=11';
+import { idDescenso } from '/js/fotos-modelo.js?v=4';
+import { pedirCodigo, preparar } from '/js/fotos-drive.js?v=3';
 
 const $ = (s) => document.querySelector(s), say = (t) => { $('#msg').textContent = t; };
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -13,9 +14,11 @@ async function get(path, method = 'GET', body) {
 /** La página donde sale cada foto. La de un tramo está en su archivo de datos; los importados de RiverMap solo tienen ficha en el mapa. */
 const tramos = new Map();
 const tramo = (id) => { if (!tramos.has(id)) tramos.set(id, fetch(`/data/sections/${encodeURIComponent(id)}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null)); return tramos.get(id); };
+let dias; const calendario = () => dias ||= fetch('/data/calendar.json').then((r) => (r.ok ? r.json() : [])).catch(() => []);
 async function sitio(ctx) {
   const [, que, id] = /^(\w+):(.+)$/.exec(ctx) || [];
   if (que === 'tramo') { const s = await tramo(id); return { t: s ? `${s.river} · ${s.section}` : id.startsWith('rm-') ? 'Tramo de RiverMap' : id, href: s?.page ? `${s.page}#fotos` : `/?t=${encodeURIComponent(id)}` }; }
+  if (que === 'descenso') { const e = (await calendario()).find((x) => x.id && idDescenso(x.d, x.r) === id); if (e) return { t: `${e.r}, ${id.slice(0, 10).split('-').reverse().join('/')}`, href: `/?t=${encodeURIComponent(e.id)}` }; }
   if (que === 'descenso') return { t: `Remanso, ${id.slice(0, 10).split('-').reverse().join('/')}`, href: `/remanso/?salida=${encodeURIComponent(id)}` };
   if (que === 'propuesta') return { t: `Propuesta ${id}`, href: `/admin/propuestas/#${encodeURIComponent(id)}` };
   return que === 'rio' ? { t: id, href: `/rios/${encodeURIComponent(id)}/` } : null;
@@ -25,9 +28,9 @@ const enlace = (href, t) => `<a class="ult-a" href="${esc(href)}" target="_blank
 const autor = (f) => (f.ficha ? enlace(`/companeros/${encodeURIComponent(f.ficha)}/`, f.autor) : f.cuenta && can('accesos') ? enlace(`/admin/accesos/#cuenta=${encodeURIComponent(f.cuenta)}`, `${f.autor} (cuenta)`) : `<span class="ult-a">${esc(f.autor || 'Sin nombre')}</span>`);
 async function pendientes() {
   const { fotos, ultimas = [] } = await get('equipo');
-  const sitios = await Promise.all(ultimas.map((f) => sitio(f.ctx)));
+  const [sitios, donde] = await Promise.all([ultimas, fotos].map((l) => Promise.all(l.map((f) => sitio(f.ctx)))));
   $('#ult').innerHTML = ultimas.length ? `<ul class="fgal-list">${ultimas.map((f, i) => `<li><a class="fgal-pic" href="${esc(f.src)}=w2048" target="_blank" rel="noopener"><img src="${esc(f.src)}=w400-h300-c" alt="" loading="lazy" referrerpolicy="no-referrer"></a>${sitios[i] ? enlace(sitios[i].href, sitios[i].t) : `<span class="ult-a">${esc(f.ctx)}</span>`}${autor(f)}<div class="pend"><button type="button" class="btn" data-ret="${esc(f.id)}">Retirar</button></div></li>`).join('')}</ul>` : '<p>Todavía no hay ninguna.</p>';
-  $('#rev').innerHTML = fotos.length ? `<ul class="fgal-list">${fotos.map((f) => `<li><a class="fgal-pic" href="${esc(f.src)}" target="_blank" rel="noopener"><img src="${esc(f.src)}" alt="" loading="lazy"></a><small>${esc([f.autor || 'Sin nombre', f.ctx].join(' · '))}</small><div class="pend"><button type="button" class="btn" data-si="${esc(f.id)}">Publicar</button><button type="button" class="btn" data-no="${esc(f.id)}">Descartar</button></div></li>`).join('')}</ul>` : '<p>No hay ninguna.</p>';
+  $('#rev').innerHTML = fotos.length ? `<ul class="fgal-list">${fotos.map((f, i) => `<li><a class="fgal-pic" href="${esc(f.src)}" target="_blank" rel="noopener"><img src="${esc(f.src)}" alt="" loading="lazy"></a><small>${esc(f.autor || 'Sin nombre')}</small>${donde[i] ? enlace(donde[i].href, donde[i].t) : `<small>${esc(f.ctx)}</small>`}<div class="pend"><button type="button" class="btn" data-si="${esc(f.id)}">Publicar</button><button type="button" class="btn" data-no="${esc(f.id)}">Descartar</button></div></li>`).join('')}</ul>` : '<p>No hay ninguna.</p>';
 }
 $('#rev').onclick = async (e) => {
   const b = e.target.closest('button'); if (!b) return;

@@ -6,6 +6,8 @@ import { cid } from './comunidad.js?v=7';
 import { creditHtml, mountCredit, readCredit } from './credits.js?v=2';
 import { mountDescentForm, sendDescent, dateHtml, flowText, durationText, isVideo, FEEL, CRAFT, esc } from './descenso-form.js?v=3';
 
+import { idDescenso } from './fotos-modelo.js?v=4';
+
 const API = '/api/community';
 
 /** x: descenso de la comunidad. known: compañeros que ya salen en ese día de la lista (sus enlaces). */
@@ -27,8 +29,9 @@ function details(x, known = new Set()) {
 }
 const item = (x) => `<li data-d="${esc(x.d)}" data-cm><span class="tr-d-date">${dateHtml(x.d)}</span> <span class="tr-d-tag">Comunidad</span>${details(x)}</li>`;
 
-async function loadCommunity(list, sid) {
-  const r = await fetch(`${API}/descents/${encodeURIComponent(sid)}`).then((x) => (x.ok ? x.json() : null)).catch(() => null);
+/** → { día: cuántas fotos ha subido la gente a ese descenso } */
+async function loadCommunity(list, sid, river) {
+  const rio = idDescenso('2000-01-01', river).slice(11), r = await fetch(`${API}/descents/${encodeURIComponent(sid)}${rio ? `?r=${rio}` : ''}`).then((x) => (x.ok ? x.json() : null)).catch(() => null);
   for (const x of r?.descents || []) {
     // Mismo día que uno de la lista: es el mismo descenso; se completan sus datos.
     const same = x.d.length === 10 && [...list.children].find((li) => li.dataset.d === x.d);
@@ -45,6 +48,7 @@ async function loadCommunity(list, sid) {
     const n = list.closest('section')?.querySelector(':is(h2, h3) small');
     if (n) n.textContent = list.children.length;
   }
+  return r?.fotos || {};
 }
 
 function openForm(d) {
@@ -88,12 +92,32 @@ export function mountDescents(d) {
   document.querySelector('[data-add-descent]')?.addEventListener('click', () => openForm(d));
   const box = list.closest('section');
   box.classList.add('card-descents');
-  loadCommunity(list, d.id).finally(() => {
+  loadCommunity(list, d.id, d.river).then((fotos) => {
+    addPhotos(list, d, fotos);
     compactList(list, (more) => list.after(more));
     // Con los de la comunidad que acaban de llegar.
     const count = box.querySelector('h2 small');
     if (count && list.children.length > Number(count.textContent)) count.textContent = list.children.length;
   });
+}
+
+/** «+ Fotos» en cada descenso con día exacto y, si la gente ya ha subido alguna, cuántas. Va con los enlaces de los álbumes. */
+function addPhotos(list, d, fotos) {
+  for (const li of list.children) {
+    const day = li.dataset.d, id = idDescenso(day, d.river);
+    if (!id) continue;
+    let n = fotos[day] || 0;
+    const p = Object.assign(document.createElement('p'), { className: 'tr-albums' });
+    const button = (label, name) => { const b = Object.assign(document.createElement('button'), { type: 'button', className: 'cd-photo', textContent: label }); b.title = name; b.setAttribute('aria-label', name); b.onclick = open; return b; };
+    const see = button('', 'Fotos de la comunidad'), add = button('+ Fotos', 'Añadir fotos'), paint = () => { see.textContent = `📷 ${n}`; see.hidden = !n; };
+    async function open() {
+      add.disabled = true;
+      const date = new Date(`${day}T12:00:00Z`).toLocaleDateString(window.RG_LANG || 'es', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+      await import('./descenso-fotos.js?v=1').then((m) => m.abrirFotos({ id, title: d.title, day: date, n, alSubir: (k) => { n += k; paint(); } })).catch(() => {});
+      add.disabled = false;
+    }
+    paint(); p.append(see, add); li.append(p);
+  }
 }
 
 const CARD_MAX = 5; // descensos a la vista en las dos fichas; el resto, con un botón
@@ -130,7 +154,7 @@ function compact(li) {
   }
   // Álbumes en corto: «📷 Fotos · 2». Si solo hay enlaces y la primera línea tiene sitio, van en ella.
   [...meta.querySelectorAll('a')].filter((a) => a.textContent.startsWith('📷')).forEach((a, i) => { a.title = a.textContent; a.textContent = i ? `${i + 1}` : '📷 Fotos'; });
-  const inHead = meta.children.length && !head.querySelector('.cd-flow') && [...meta.children].every((n) => n.matches('a'));
+  const only = (s) => [...meta.children].every((n) => n.hidden || n.matches(s)), inHead = meta.children.length && (head.querySelector('.cd-flow') ? only('.cd-photo') : only('a, .cd-photo'));
   if (inHead) head.append(meta);
   li.replaceChildren(...[head, crew, !inHead && meta.children.length && meta, ...hazards, text.children.length && text].filter(Boolean));
 }
@@ -160,7 +184,7 @@ export async function mountCardDescents(root, d) {
     const rest = src.querySelector(':scope > .tr-crew'); // compañeros sin fecha
     if (rest) list.after(rest);
   }
-  await loadCommunity(list, d.id);
+  addPhotos(list, { ...d, title: `${d.river} · ${d.section}` }, await loadCommunity(list, d.id, d.river));
   const rows = [...list.children], n = rows.length;
   list.hidden = !n;
   if (!n) {
