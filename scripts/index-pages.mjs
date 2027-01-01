@@ -943,7 +943,7 @@ export async function compartirPage(publicDir, site) {
 export async function homeInvitePage(publicDir, site) {
   return shellPage(await template(publicDir, 'juega-en-casa'), site, {
     path: 'juega-en-casa', title: 'Juega en casa', desc: 'Di si quieres salir en «Juega en casa», para que otras personas puedan preguntarte por un río que conoces bien.',
-    h1: 'Juega en casa', lead: 'Para que quien vaya a un río pueda preguntar a alguien que lo conoce.', body: '<section class="mi-me" id="jc"><p>Cargando…</p></section>', script: '/js/juega-en-casa.js?v=1',
+    h1: 'Juega en casa', lead: 'Para que quien vaya a un río pueda preguntar a alguien que lo conoce.', body: '<section class="mi-me" id="jc"><p>Cargando…</p></section>', script: '/js/juega-en-casa.js?v=2',
   }).replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=5">\n</head>');
 }
 

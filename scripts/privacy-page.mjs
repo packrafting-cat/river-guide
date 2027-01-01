@@ -4,7 +4,7 @@
  */
 import { OWNER, ownerHtml } from './legal-page.mjs';
 
-export const UPDATED = '31/12/2026';
+export const UPDATED = '01/01/2027';
 const MAIL = `<a href="mailto:${OWNER.mail}">${OWNER.mail}</a>`;
 
 export const SECTIONS = [
@@ -49,7 +49,7 @@ export const SECTIONS = [
     'Si activas las notificaciones push con tu cuenta, guardamos que ya te hemos dado las gotas y una huella cifrada de ese dispositivo, para no darlas dos veces.',
     'Si canjeas gotas por un regalo, guardamos qué pediste y un código. No guardamos tu dirección: si pides que te lo enviemos, la usamos solo para eso.',
     'Si apuntas una salida acompañada, guardamos el tramo, el día y quién la confirma. Tu nombre lo ven quien abre el enlace y las personas de esa salida.',
-    'Si nos das permiso para salir en «Juega en casa», publicamos en la ficha tu nombre o alias y, si lo eliges, tu web o tu Instagram. Puedes dejar de aparecer cuando quieras.',
+    'Si nos das permiso para salir en «Juega en casa», publicamos en la ficha tu nombre o alias y, si lo eliges, tus redes o tu web. Si pones tu WhatsApp o tu teléfono, los guardamos cifrados y solo los ve quien entra con su cuenta. Puedes cambiarlo o dejar de aparecer cuando quieras.',
     'Si eres socio de la asociación, lo anotamos en tu cuenta para aplicarte su precio en los regalos.',
     'Si eres socio y tienes ficha de compañero, enlazamos tu cuenta con ella para saber cuál es la tuya. Enlazarla no publica la ficha. Si no es la tuya, escríbenos y lo cambiamos.',
     'Si eres socio, podemos enviarte una invitación con el email que diste a la asociación. Guardamos tu nombre, tu número de socio y tu email cifrado. Si no la aceptas, lo borramos 30 días después de que caduque.',

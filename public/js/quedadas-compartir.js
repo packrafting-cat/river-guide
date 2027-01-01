@@ -5,7 +5,7 @@ import { isTeam } from './equipo.js?v=1';
 import { toNets } from './a-redes.js?v=1';
 
 /** Invitación al grupo: a quien ya está dentro, se lo abre. WhatsApp no deja llevar el mensaje escrito a un grupo, así que va copiado. */
-const GROUP = 'https://chat.whatsapp.com/FMzUjIZKoBX3cNWxTMSUNy';
+const GROUP = 'https://chat.whatsapp.com/Gr6aZIH90NG2Og97DxJjJm';
 /** Una web no puede pasarle la imagen a Instagram: en el móvil se abre la cámara de historias, con la imagen ya en la galería. */
 const INSTAGRAM = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'instagram://story-camera' : 'https://www.instagram.com/';
 const W = 1080, H = 1920, L = 84;
