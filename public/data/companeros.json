@@ -399,22 +399,6 @@
     ]
   },
   {
-    "id": "javi-de-alicante",
-    "name": "Javi Cardenas",
-    "avatar": null,
-    "descents": 25,
-    "days": 16,
-    "first": "2024-06-03",
-    "last": "2026-12-27",
-    "rivers": 11,
-    "km": 163,
-    "countries": [
-      "España",
-      "Italia",
-      "Francia"
-    ]
-  },
-  {
     "id": "lluis-carbo",
     "name": "Lluís Carbó",
     "avatar": null,
@@ -447,6 +431,22 @@
       "Francia",
       "España",
       "Catalunya"
+    ]
+  },
+  {
+    "id": "javi-de-alicante",
+    "name": "Javi Cárdenas",
+    "avatar": null,
+    "descents": 24,
+    "days": 15,
+    "first": "2024-06-03",
+    "last": "2025-06-21",
+    "rivers": 11,
+    "km": 153,
+    "countries": [
+      "España",
+      "Italia",
+      "Francia"
     ]
   },
   {
