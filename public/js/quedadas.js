@@ -1,6 +1,6 @@
 // /quedadas/: «Hoy vamos a remar el río…». Convocar (exprés: tramo y día), apuntarse, coches y material, quién fue y «Tengo ganas de remar».
 // Reglas y textos: quedadas-modelo.js · servidor: functions/api/quedadas/ · nombres y textos de la gente: translate="no".
-import { ANYWHERE, GOTAS, GRADES, LIMITS, RULES, STATUS, calendarUrl, carsOf, daysTo, firstDay, leadOf, longDay, plusDays, shortDay, todayIn } from './quedadas-modelo.js?v=1';
+import { ANYWHERE, GOTAS, GRADES, LIMITS, RULES, STATUS, calendarUrl, carsOf, daysTo, firstDay, leadOf, longDay, plusDays, shortDay, todayIn, whenOf } from './quedadas-modelo.js?v=1';
 import { demoCall, demoOn, role, setRole } from './quedadas-demo.js?v=1';
 import { reportButton, reportDialog } from './denuncia.js?v=1';
 import { openShare } from './quedadas-compartir.js?v=2';
@@ -13,7 +13,7 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const own = (v, tag = 'span') => `<${tag} translate="no">${esc(v)}</${tag}>`; // no se traduce
 const lang = window.RG_LANG === 'en' ? 'en-GB' : window.RG_LANG || 'es'; // las fechas salen ya en el idioma de la página
 const demo = demoOn(), today = todayIn(), q = new URLSearchParams(location.search);
-let data = null, index = [], picked = null, open = Number(q.get('q')) || 0, answering = 0, editing = 0, wantOpen = false;
+let data = null, index = [], picked = null, open = Number(q.get('q')) || 0, answering = 0, editing = 0, wantOpen = false, newOpen = false; // newOpen: el formulario, abierto en el móvil
 
 async function api(path = '', method = 'GET', body) {
   if (demo) return demoCall(path, method, body, index);
@@ -50,7 +50,7 @@ function form(m = null) {
       <label><span>Notas</span><textarea name="note" rows="2" maxlength="${LIMITS.note}">${esc(m?.note)}</textarea></label></div></details>
     <p class="qd-err" role="alert" hidden></p>
     <div class="qd-acts"><button class="btn primary">${m ? 'Guardar los cambios' : '🛶 Convocar y compartir'}</button>${m ? '<button type="button" class="btn" data-act="noedit">Dejarlo como está</button>' : ''}</div>
-    ${m ? '' : '<p class="qd-small">Avisa a todos los que tienen cuenta en la guía. Es una salida entre compañeros, no una actividad guiada: cada persona es responsable de sí misma.</p><p class="qd-small"><a href="/aviso-legal/#normas" target="_blank" rel="noopener">Al enviarlo aceptas las normas para participar</a></p>'}</form>`;
+    ${m ? '' : '<p class="qd-small">Avisa a todos los que tienen cuenta en la guía. Es una salida entre compañeros, no una actividad guiada: cada persona es responsable de sí misma.</p><p class="qd-small qd-rules"><a href="/aviso-legal/#normas" target="_blank" rel="noopener">Al enviarlo aceptas las normas para participar</a></p>'}</form>`;
 }
 const readForm = (f) => {
   const v = Object.fromEntries(new FormData(f));
@@ -73,8 +73,11 @@ function flow(m) {
 }
 const count = (m) => {
   const yes = m.people.filter((p) => p.answer === 'yes').length, maybe = m.people.length - yes;
-  return `<span class="qd-n"><b>${yes}</b> <span>${yes === 1 ? 'va' : 'van'}</span></span>${maybe ? ` <span class="qd-n"><b>${maybe}</b> <span>quizás</span></span>` : ''}`;
+  return [`<span class="qd-n"><b>${yes}</b> <span>${yes === 1 ? 'va' : 'van'}</span></span>`, maybe && `<span class="qd-n"><b>${maybe}</b> <span>quizás</span></span>`];
 };
+/** Lo que no dice ya la casilla del día: «Mañana · 10:00 · 3 van · 1 quizás». */
+const facts = (m) => [daysTo(m.day, today) < 7 && `<b>${whenOf(m.day, today)}</b>`, data.me && (m.time ? `<b translate="no">${esc(m.time)}</b>` : '<span>hora por decidir</span>'), ...(data.me && !m.out ? count(m) : [])].filter(Boolean).join(' · ');
+const part = (day, o) => esc(new Date(`${day}T12:00:00Z`).toLocaleDateString(lang, { timeZone: 'UTC', ...o }));
 const person = (p, m) => `<li>${own(p.name)}${p.lead ? ' <small>convoca</small>' : p.answer === 'maybe' ? ' <small>quizás</small>' : ''}
   ${m.cars && p.car ? `<small>🚗 <b>${p.seats}</b> <span>${p.seats === 1 ? 'plaza libre' : 'plazas libres'}</span></small>` : ''}${m.cars && p.ride ? '<small>🙋 <span>busca sitio en un coche</span></small>' : ''}
   ${p.lend ? `<small>🎒 <span>presta:</span> ${own(p.lend)}</small>` : ''}${p.need ? `<small>🔎 <span>necesita:</span> ${own(p.need)}</small>` : ''}
@@ -94,14 +97,14 @@ function answerForm(m) {
 }
 /** Botones de quien mira: apuntarse, cambiar lo suyo o entrar en la cuenta. */
 function actions(m) {
-  const share = '<button type="button" class="btn" data-act="share">Compartir</button>';
+  const share = '<button type="button" class="btn qd-quiet" data-act="share">Compartir</button>';
   if (!live(m)) return '';
-  if (!data.me) return `<div class="qd-acts"><button type="button" class="btn primary" data-act="login">Entrar para apuntarme</button>${share}</div>`;
+  if (!data.me) return `<div class="qd-acts"><button type="button" class="btn" data-act="login">Entrar para apuntarme</button>${share}</div>`;
   if (m.out) return '<p class="qd-small">Quien convoca ha dicho que esta vez no puedes ir.</p>';
   if (answering === m.id) return answerForm(m);
   if (m.mine) return `<div class="qd-acts"><button type="button" class="btn primary" data-act="share">Compartir</button>${m.cars || m.lending ? '<button type="button" class="btn" data-act="answer">Mi coche y material</button>' : ''}</div>`;
   if (m.who === 'socios' && !data.me.member) return `<div class="qd-acts"><span class="qd-small">Esta quedada es solo para socios.</span>${share}</div>`;
-  if (m.me) return `<div class="qd-acts"><span class="qd-going">${m.me.answer === 'yes' ? '✓ Vas' : 'Quizás vas'}</span><button type="button" class="btn" data-act="answer">Cambiar</button><button type="button" class="btn" data-act="leave">No voy</button>${share}</div>`;
+  if (m.me) return `<div class="qd-acts"><span class="qd-going">${m.me.answer === 'yes' ? '✓ Vas' : 'Quizás vas'}</span><button type="button" class="btn" data-act="answer">Cambiar</button><button type="button" class="btn qd-quiet" data-act="leave">No voy</button>${share}</div>`;
   return `<div class="qd-acts"><button type="button" class="btn primary" data-act="go">Me apunto</button><button type="button" class="btn" data-act="maybe">Quizás</button>${share}</div>`;
 }
 function details(m) {
@@ -112,22 +115,21 @@ function details(m) {
       ${m.note ? `<div><dt>Notas</dt><dd class="qd-note">${own(m.note)}</dd></div>` : ''}
       ${cars ? `<div><dt>Coches</dt><dd><b>${cars.cars}</b> <span>${cars.cars === 1 ? 'coche' : 'coches'}</span> · <b>${cars.seats}</b> <span>${cars.seats === 1 ? 'plaza libre' : 'plazas libres'}</span>${cars.riders ? ` · <b>${cars.riders}</b> <span>${cars.riders === 1 ? 'persona busca sitio' : 'personas buscan sitio'}</span>` : ''}</dd></div>` : ''}</dl>
     ${m.people.length ? `<ul class="qd-people">${m.people.map((p) => person(p, m)).join('')}</ul>` : ''}
-    <p class="qd-links">${s ? `<a href="${esc(sectionHref(s))}">Ficha del tramo</a>` : ''}<a href="${esc(calendarUrl(m, urlOf(m)))}" target="_blank" rel="noopener">Añadir a mi calendario</a>${m.people.some((p) => !p.me) || !m.mine ? '<button type="button" class="btn-link" data-act="report">Denunciar o bloquear</button>' : ''}</p>
-    ${live(m) && (m.mine || m.mod) ? `<div class="qd-acts qd-lead">${m.mine ? `<button type="button" class="btn" data-act="${m.status === 'sure' ? 'unsure' : 'sure'}">${m.status === 'sure' ? 'Vuelve a buscar gente' : '✅ Sale seguro'}</button><button type="button" class="btn" data-act="edit">Cambiar datos</button>` : ''}<button type="button" class="btn danger" data-act="cancel">Cancelar la quedada</button></div>` : ''}`;
+    <p class="qd-links">${s ? `<a href="${esc(sectionHref(s))}">Ficha del tramo</a>` : ''}<a href="${esc(calendarUrl(m, urlOf(m)))}" target="_blank" rel="noopener">Añadir a mi calendario</a>${m.people.some((p) => !p.me) || !m.mine ? '<button type="button" class="btn-link qd-soft" data-act="report">Denunciar o bloquear</button>' : ''}</p>
+    ${live(m) && (m.mine || m.mod) ? `<div class="qd-acts qd-lead">${m.mine ? `<button type="button" class="btn" data-act="${m.status === 'sure' ? 'unsure' : 'sure'}">${m.status === 'sure' ? 'Vuelve a buscar gente' : '✅ Sale seguro'}</button><button type="button" class="btn" data-act="edit">Cambiar datos</button>` : ''}<button type="button" class="btn qd-quiet" data-act="cancel">Cancelar la quedada</button></div>` : ''}`;
 }
 function card(m) {
   const [label, kind] = STATUS[m.status];
   return `<article class="qd-card is-${kind}${m.id === open ? ' is-open' : ''}" data-id="${m.id}" id="q-${m.id}">
-    <div class="qd-top"><time datetime="${m.day}"><b>${m.day.slice(8).replace(/^0/, '')}</b><span translate="no">${esc(new Date(`${m.day}T12:00:00Z`).toLocaleDateString(lang, { month: 'short', timeZone: 'UTC' }))}</span></time>
-      <div><h3><span>${leadOf(m, today)}</span> ${own(m.river)}</h3><p>${own(m.section)}</p>
-      <p class="qd-meta"><span translate="no">${esc(longDay(m.day, lang))}</span>${data.me ? ` · ${m.time ? `<b>${esc(m.time)}</b>` : '<span>hora por decidir</span>'}` : ''}</p></div></div>
-    <p class="qd-tags"><span class="qd-tag qd-st">${label}</span>${m.level ? `<span class="qd-tag"><span>Nivel mínimo:</span> ${GRADES[m.level]}</span>` : m.grade ? `<span class="qd-tag"><span>Grado</span> ${esc(m.grade)}</span>` : ''}${m.who === 'socios' ? '<span class="qd-tag">Solo socios</span>' : ''}${flow(m)}${data.me && !m.out ? count(m) : ''}</p>
+    <div class="qd-top"><time datetime="${m.day}" translate="no"><small>${part(m.day, { weekday: 'short' })}</small><b>${part(m.day, { day: 'numeric' }).match(/\d+/)[0]}</b><small>${part(m.day, { month: 'short' })}</small></time>
+      <div><h3>${own(m.river)}</h3><p>${own(m.section)}</p><p class="qd-meta">${facts(m)}</p></div></div>
+    <p class="qd-tags"><span class="qd-tag qd-st">${label}</span>${m.grade ? `<span class="qd-tag"><span>Grado</span> ${esc(m.grade)}</span>` : ''}${m.level ? `<span class="qd-tag"><span>Nivel mínimo:</span> ${GRADES[m.level]}</span>` : ''}${m.who === 'socios' && data.me?.member ? '<span class="qd-tag">Solo socios</span>' : ''}${flow(m)}</p>
     ${editing === m.id ? form(m) : `${actions(m)}${data.me && !m.out ? `<details class="qd-det"${m.id === open ? ' open' : ''}><summary>Punto de encuentro y quién va</summary>${details(m)}</details>` : ''}`}</article>`;
 }
 /** Después de remar: quien convoca dice quién fue; a los demás, apuntar el descenso. */
 function after(m) {
   const log = `/proponer/?descenso=${encodeURIComponent(m.sid)}&dia=${m.day}`, head = `<h3>${own(m.river)} · ${own(m.section)}</h3><p class="qd-meta"><span translate="no">${esc(longDay(m.day, lang))}</span></p>`;
-  if (m.mine && !m.confirmed) return `<article class="qd-card qd-after" data-id="${m.id}" id="q-${m.id}">${head}<form class="qd-form" data-form="came"><fieldset><legend>¿Quién fue al río?</legend>${m.people.map((p) => `<label class="qd-check"><input type="checkbox" name="k" value="${p.k}"${p.answer === 'yes' ? ' checked' : ''}><span translate="no">${esc(p.name)}</span></label>`).join('')}</fieldset>
+  if (m.mine && !m.confirmed) return `<article class="qd-card qd-after" data-id="${m.id}" id="q-${m.id}">${head}<form class="qd-form" data-form="came"><fieldset><legend>¿Quién fue al río?</legend><div class="qd-came">${m.people.map((p) => `<label class="qd-check"><input type="checkbox" name="k" value="${p.k}"${p.answer === 'yes' ? ' checked' : ''}><span translate="no">${esc(p.name)}</span></label>`).join('')}</div></fieldset>
     <p class="qd-err" role="alert" hidden></p><div class="qd-acts"><button class="btn primary">Confirmar quién fue</button></div><p class="qd-small"><b>+${GOTAS.lead}</b> <span>gotas por convocar y</span> <b>+${GOTAS.go}</b> <span>para cada persona que fue, si fuisteis dos o más.</span></p></form></article>`;
   if (m.confirmed && m.me?.came !== 1) return '';
   return `<article class="qd-card qd-after" data-id="${m.id}" id="q-${m.id}">${head}<div class="qd-acts"><a class="btn primary" href="${esc(log)}">Apuntar el descenso y las fotos</a></div></article>`;
@@ -143,21 +145,21 @@ function wants() {
       <label><span>Zona</span><select name="zone"><option value="${ANYWHERE}">${ANYWHERE}</option>${zones.map((z) => `<option>${esc(z)}</option>`).join('')}</select></label>
       <label><span>Notas</span><input name="note" maxlength="${LIMITS.want}" autocomplete="off" placeholder="Qué te apetece, si tienes coche…"></label><p class="qd-err" role="alert" hidden></p>
       <div class="qd-acts"><button class="btn primary">Decirlo</button><button type="button" class="btn" data-act="nowant">Cancelar</button></div></form>` : ''}
-    ${data.wants.length ? `<ul class="qd-wants">${data.wants.map((w) => `<li><span>${own(w.name, 'b')} · <span translate="no">${esc(span(w))}</span> · <span>${esc(w.zone)}</span>${w.note ? `<small translate="no">${esc(w.note)}</small>` : ''}</span>${w.mine ? `<button type="button" class="btn-link" data-act="unwant" data-w="${w.id}">Quitar</button>` : `<button type="button" class="btn-link" data-act="reportwant" data-w="${w.id}">Denunciar o bloquear</button>`}</li>`).join('')}</ul>` : '<p class="qd-small">Di qué días puedes y dónde. Si coincides con otro socio, os avisamos.</p>'}</section>`;
+    ${data.wants.length ? `<ul class="qd-wants">${data.wants.map((w) => `<li><span>${own(w.name, 'b')} · <span translate="no">${esc(span(w))}</span> · <span>${esc(w.zone)}</span>${w.note ? `<small translate="no">${esc(w.note)}</small>` : ''}</span>${w.mine ? `<button type="button" class="btn-link" data-act="unwant" data-w="${w.id}">Quitar</button>` : `<button type="button" class="btn-link qd-soft" data-act="reportwant" data-w="${w.id}">Denunciar o bloquear</button>`}</li>`).join('')}</ul>` : '<p class="qd-small">Di qué días puedes y dónde. Si coincides con otro socio, os avisamos.</p>'}</section>`;
 }
 
 // ------------------------------------------------------------------ página
 function door() {
   if (!data.me) return `<div class="qd-door"><p>Entra para ver quién va y apuntarte.</p><button type="button" class="btn primary" data-act="login">Entrar o crear cuenta</button></div>`;
-  return data.me.member ? '' : '<p class="qd-small qd-door">Las quedadas las convocan los socios de Packrafting.cat. Tú puedes apuntarte a las que estén abiertas.</p>';
+  return data.me.member ? '' : '<p class="qd-small">Las quedadas las convocan los socios de Packrafting.cat. Tú puedes apuntarte a las que estén abiertas.</p>';
 }
 /** El formulario exprés se conserva al repintar, con lo que ya esté escrito. */
 function render({ fresh = false } = {}) {
   const old = !fresh && $('[data-form=new]'), list = data.list, todo = data.recent.map(after).join('');
   root.innerHTML = `${demo ? `<div class="qd-demo"><b>Demostración: nada se guarda ni se avisa a nadie.</b> <span>Ver como</span> ${seg('role', [['socio', 'Socio'], ['cuenta', 'Con cuenta'], ['fuera', 'Sin cuenta']], role)}</div>` : ''}
-    <div class="qd-cols"><div>${data.me?.member ? form() : door()}</div>
-    <div>${todo ? `<section class="sect"><h2>¿Qué tal fue?</h2>${todo}</section>` : ''}
-    <section class="sect"><h2>Próximas quedadas</h2>${list.length ? list.map(card).join('') : `<p class="qd-none">${data.me?.member ? 'No hay ninguna todavía. ¿Convocas la primera?' : 'No hay ninguna todavía.'}</p>`}</section>
+    <div class="qd-cols${newOpen ? ' is-new' : ''}${data.me && !data.me.member ? ' is-one' : ''}">${data.me && !data.me.member ? '' : `<div>${data.me ? `<button type="button" class="btn primary qd-open" data-act="new"><span aria-hidden="true">🛶</span> <span>Convocar una quedada</span></button>${form()}` : door()}</div>`}
+    <div><section class="sect"><h2>Próximas quedadas</h2>${list.length ? list.map(card).join('') : `<p class="qd-none">${data.me?.member ? 'No hay ninguna todavía. ¿Convocas la primera?' : 'No hay ninguna todavía.'}</p>`}${data.me && !data.me.member ? door() : ''}</section>
+    ${todo ? `<section class="sect"><h2>¿Qué tal fue?</h2>${todo}</section>` : ''}
     ${wants()}
     ${data.blocked?.length ? `<section class="sect"><h2>Personas bloqueadas</h2><ul class="qd-wants">${data.blocked.map((x) => `<li>${own(x.name, 'b')}<button type="button" class="btn-link" data-act="unblock" data-b="${x.id}">Desbloquear</button></li>`).join('')}</ul></section>` : ''}</div></div>`;
   if (old) $('[data-form=new]')?.replaceWith(old);
@@ -175,6 +177,7 @@ async function enter() {
 const share = (m, fresh = false) => openShare(m, { today, url: urlOf(m), fresh });
 
 const ACTS = {
+  new: () => { newOpen = true; $('.qd-cols').classList.add('is-new'); ($('#qd-q') || $('[data-form=new] .primary')).focus(); },
   pick: (b) => { picked = secOf(b.dataset.sid); $('#qd-pick').innerHTML = pick(); },
   unpick: () => { picked = null; $('#qd-pick').innerHTML = pick(); $('#qd-q').focus(); },
   login: enter,
@@ -201,7 +204,7 @@ const SEND = {
   async new(f) {
     if (!picked) { $('#qd-q')?.focus(); throw new Error('Elige un tramo de la lista.'); }
     const { id } = await api('', 'POST', { ...readForm(f), sid: picked.id });
-    picked = null; open = id; data = await api(); render({ fresh: true }); share(byId(id), true);
+    picked = null; newOpen = false; open = id; data = await api(); render({ fresh: true }); share(byId(id), true);
   },
   async edit(f, m) { await api(`${m.id}`, 'PUT', readForm(f)); editing = 0; open = m.id; await reload('Cambios guardados.'); },
   async answer(f, m) { const v = Object.fromEntries(new FormData(f)); await api(`${m.id}/ir`, 'POST', { ...v, answer: v.answer || 'yes', ready: !!v.ready, car: !!v.car, ride: !!v.ride, seats: Number(v.seats) || 0 }); answering = 0; open = m.id; await reload('Guardado.'); },
@@ -232,7 +235,7 @@ try {
   if (demo) await wait;
   await load();
   await wait;
-  picked = secOf(q.get('nueva')) || null;
+  picked = secOf(q.get('nueva')) || null; newOpen = !!picked;
   if (picked && $('#qd-pick')) $('#qd-pick').innerHTML = pick();
   render();
   if (open) $(`#q-${open}`)?.scrollIntoView({ block: 'start' });

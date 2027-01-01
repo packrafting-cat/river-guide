@@ -1,5 +1,5 @@
 /* /quedadas/: quedadas hechas */
-#hechas h2 small{color:var(--muted);font-size:16px;font-weight:600}
+#hechas{padding-top:32px;background:none}#hechas h2{margin:0 0 8px;font-size:20px}#hechas h2 small{color:var(--muted);font-size:14px;font-weight:600}
 .qh-y{max-width:760px;border-top:1px solid var(--line)}
 .qh-y>summary{display:flex;align-items:baseline;gap:12px;min-height:44px;padding:10px 0;box-sizing:border-box;cursor:pointer;color:var(--muted);font-size:14px;list-style:none}
 .qh-y>summary b{color:var(--ink);font-size:16px}
