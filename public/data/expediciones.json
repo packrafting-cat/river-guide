@@ -2931,9 +2931,9 @@
       "Lieser",
       "Saalach"
     ],
-    "days": 10,
-    "descents": 12,
-    "km": 196,
+    "days": 11,
+    "descents": 13,
+    "km": 194,
     "companions": [
       "borja-ramos",
       "grigori"
@@ -2969,7 +2969,7 @@
         "s": "T2 De Ura e Re a lago Koman (Lumi i Shales resorts)",
         "page": "/rios/lumi-i-shales/t2-de-ura-e-re-a-lago-koman-lumi-i-shales-resorts/",
         "g": "IV",
-        "k": 15.97,
+        "k": 13.44,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczOLbtXeOjonxzxlYtqLOd5p4pNSvwRKZgr-PrJ5fJAobls_faprSQrVcbpZqt6lKK1GXrXaMLC0cpGL5tqJLjM0SwJstXG8CETlKX2o9ME9ub2IDFNQ",
         "b": 1
       },
@@ -3226,7 +3226,7 @@
       {
         "d": "2025-08-17",
         "id": "lumi-i-shales-t1-de-nderlysaj-a-ura-e-re",
-        "k": 22,
+        "k": 12.4,
         "p": [
           "sergi-tur",
           "borja-ramos"
@@ -3252,9 +3252,9 @@
       {
         "d": "2025-08-18",
         "id": "lumi-i-shales-t2-de-ura-e-re-a-lago-koman-lumi-i-shales-resorts",
-        "k": 0,
-        "v": 1,
+        "k": 7.5,
         "p": [
+          "sergi-tur",
           "borja-ramos"
         ],
         "f": [
