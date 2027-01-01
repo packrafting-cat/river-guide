@@ -1,6 +1,6 @@
 // Reparto de un GPX entre el río y la parte en tierra (rutas circulares y con aproximación, 93) y
 // entrada de la capa ligera de trazados (tracks-all.json). Lo usan sync-sheet.mjs y rebuild-splits.mjs.
-import { profileStats, riverProfile } from '../public/js/profile-clean.js';
+import { hasEle, profileStats, riverProfile } from '../public/js/profile-clean.js';
 import { splitCoords, hasLandPart, km as haversineKm } from '../public/js/split-coords.js';
 import { simplify } from './river-tracks.mjs';
 import { estimateDuration } from '../public/js/tramo-info.js';
@@ -131,7 +131,7 @@ export function trackProfile(s, t) {
   const d = [], e = [];
   let acc = 0;
   coords.forEach((p, i) => { if (i) acc += haversineKm(coords[i - 1], p); if (ele[i] != null) { d.push(acc); e.push(ele[i]); } });
-  if (e.length < 10 || !(acc > 0.5)) return null;
+  if (e.length < 10 || !(acc > 0.5) || !hasEle(e)) return null;
   const st = profileStats(riverProfile(d, e, { loop: !!s.track.loop }));
   if (!st || st.km < 0.5) return null;
   const r1 = (x) => (x == null ? null : Math.round(x * 10) / 10);
