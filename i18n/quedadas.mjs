@@ -174,4 +174,14 @@ export default [
     'Sorties : les jours que vous proposez ou auxquels vous vous inscrivez, et ce que vous écrivez sur le rendez-vous, les voitures et le matériel. Tout le monde voit la rivière, le jour et le niveau ; le rendez-vous n’est visible que par les inscrits ; votre nom et le reste, par les personnes ayant un compte. Le rendez-vous, les notes, les voitures et le matériel sont effacés 30 jours après. Dans « J’ai envie de naviguer », les membres voient vos dates et votre zone jusqu’à ce qu’elles soient passées.',
     'Uscite: i giorni che proponi o a cui partecipi, e ciò che scrivi su punto d’incontro, auto e attrezzatura. Fiume, giorno e livello li vede chiunque; il punto d’incontro, solo chi partecipa; il tuo nome e il resto, chi ha un account. Punto d’incontro, note, auto e attrezzatura si cancellano dopo 30 giorni. In «Ho voglia di pagaiare» i soci vedono le tue date e la tua zona finché non passano.',
     'Wypady: dni, które ogłaszasz lub na które się zapisujesz, oraz to, co piszesz o miejscu zbiórki, autach i sprzęcie. Rzekę, dzień i poziom widzi każdy; miejsce zbiórki tylko zapisani, a Twoje imię i resztę osoby z kontem. Miejsce zbiórki, notatki, auta i sprzęt są usuwane po 30 dniach. W „Mam ochotę popływać” członkowie widzą Twoje daty i region, dopóki nie miną.'],
+  // Quedadas hechas
+  ['Quedadas hechas', 'Past meetups', 'Quedades fetes', 'Sorties passées', 'Uscite fatte', 'Wypady za nami'],
+  ['~{n} quedadas', '{n} meetups', '{n} quedades', '{n} sorties', '{n} uscite', '{n:wypad|wypady|wypadów}'],
+  ['~{n} quedada', '{n} meetup', '{n} quedada', '{n} sortie', '{n} uscita', '{n:wypad|wypady|wypadów}'],
+  ['~{n} personas', '{n} people', '{n} persones', '{n} personnes', '{n} persone', '{n:osoba|osoby|osób}'],
+  ['~{n} persona', '{n} person', '{n} persona', '{n} personne', '{n} persona', '{n:osoba|osoby|osób}'],
+  ['~y {n} más', 'and {n} more', 'i {n} més', 'et {n} de plus', 'e altri {n}', 'i jeszcze {n}'],
+  ['Expedición', 'Expedition', 'Expedició', 'Expédition', 'Spedizione', 'Wyprawa'],
+  ['Ver la expedición', 'See the expedition', 'Mostra l’expedició', 'Voir l’expédition', 'Vedi la spedizione', 'Zobacz wyprawę'],
+  ['Fue más gente; faltan los nombres.', 'More people came; their names are missing.', 'Hi va anar més gent; falten els noms.', 'D’autres personnes étaient là ; leurs noms manquent.', 'C’era altra gente; mancano i nomi.', 'Było więcej osób; brakuje ich nazwisk.'],
 ];

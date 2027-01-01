@@ -32,6 +32,7 @@
   <link rel="stylesheet" href="/css/quedadas.css?v=2">
   <!-- En /en/, /ca/… esta página sale sin pasar por functions/ (public/_routes.json): se traduce aquí, en el navegador. -->
   <script>(function(){var m=location.pathname.match(/^\/(en|ca|fr|it|pl)(?=\/)/);if(!m||window.RG_LANG)return;window.RG_LANG=m[1];document.documentElement.lang=m[1];var s=document.createElement("script");s.src="/js/i18n-runtime.js?v=2";s.async=false;document.addEventListener("DOMContentLoaded",function(){document.head.append(s)})})()</script>
+  <link rel="stylesheet" href="/css/quedadas-hechas.css?v=1">
 </head>
 <body class="page-guide page-index">
   <header class="topbar">
@@ -67,7 +68,7 @@
       
     </div>
   </section>
-  <main class="wrap idx"><p class="qd-say" id="qd-say" role="status" hidden></p><div id="quedadas"><p class="qd-none">Cargando…</p></div></main>
+  <main class="wrap idx"><p class="qd-say" id="qd-say" role="status" hidden></p><div id="quedadas"><p class="qd-none">Cargando…</p></div><div id="quedadas-hechas"></div></main>
 
   <footer class="site-footer">
     <div class="wrap foot-grid">
@@ -108,5 +109,6 @@
   <script type="module" src="/js/quedadas.js?v=3"></script>
   <script type="module" src="/js/push.js?v=3"></script>
   <script type="module" src="/js/lang.js?v=3"></script>
+  <script type="module" src="/js/quedadas-hechas.js?v=1"></script>
 </body>
 </html>
