@@ -29,3 +29,9 @@ test('un descenso aportado por otra persona no se junta con el del titular del d
   assert.equal(groupOutings([dani, { ...mine, p: ['dani'] }]).length, 1);
   assert.equal(groupOutings([dani, { ...dani, d: '2026-07-22' }]).length, 1);
 });
+test('lo que remó otra persona esos días en otro río no entra en la expedición', () => {
+  const x = { id: 'x', name: 'X', status: 'hecha', start: '2026-03-20', end: '2026-03-22', countries: ['España'], companions: ['ana'] };
+  const go = (p) => pastMeets({ sections: [], people: [{ id: 'ana', name: 'Ana' }, { id: 'eva', name: 'Eva' }, { id: 'sergi-tur', name: 'Sergi Tur' }], expeditions: [x], calendar: [e('2026-03-20', 'A', ['ana']), e('2026-03-21', 'B', p, { n: 0, cp: 1 })] }).find((m) => m.x).r;
+  assert.deepEqual(go(['eva']), ['A']);
+  assert.deepEqual(go(['ana']), ['A', 'B']);
+});

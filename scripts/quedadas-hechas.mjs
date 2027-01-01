@@ -40,7 +40,9 @@ export function pastMeets({ calendar, expeditions, sections, people }) {
   const at = new Map(sections.map((s) => [s.id, s.p])), nameOf = new Map(people.map((c) => [c.id, c.name]));
   // Una visita sin remar no es un descenso de nadie (cp: lo remaron los compañeros).
   const rows = calendar.filter((e) => e.n || e.cp), done = expeditions.filter((x) => x.status === 'hecha' && x.start && x.end);
-  const tripOf = (e) => done.find((x) => x.start <= e.d && e.d <= x.end && ((x.sections || []).some((s) => s.id === e.id) || (x.countries || []).some((c) => e.c.includes(c))));
+  // Por el país solo entra lo que remó el titular o alguien de la expedición: esos días otra persona pudo estar en otro río.
+  const went = (x, e) => (e.n && !e.cm) || (e.p || []).some((p) => (x.companions || []).includes(p));
+  const tripOf = (e) => done.find((x) => x.start <= e.d && e.d <= x.end && ((x.sections || []).some((s) => s.id === e.id) || (went(x, e) && (x.countries || []).some((c) => e.c.includes(c)))));
   const trips = new Map(), rest = [];
   for (const e of rows) { const x = tripOf(e); if (x) trips.set(x, [...(trips.get(x) || []), e]); else rest.push(e); }
   const make = (list, extra = [], all = list) => {
