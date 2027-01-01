@@ -304,7 +304,7 @@
   },
   {
     "id": "javi",
-    "name": "Javi",
+    "name": "Javi Merseguer",
     "avatar": null,
     "descents": 32,
     "days": 25,
@@ -1091,6 +1091,39 @@
     ]
   },
   {
+    "id": "agnieszka-kozlowska",
+    "name": "Agnieszka Kozłowska",
+    "avatar": null,
+    "about": "Ayudó a preparar la Packraftariada 2026 en Georgia, el encuentro polaco de packraft en el río Rioni.",
+    "descents": 4,
+    "days": 4,
+    "first": "2026-10-23",
+    "last": "2026-10-26",
+    "rivers": 1,
+    "km": 43,
+    "countries": [
+      "Georgia"
+    ]
+  },
+  {
+    "id": "bartosz-ksiezopolski",
+    "name": "Bartosz Księżopolski",
+    "avatar": null,
+    "about": "Suya fue la idea de llevar la Packraftariada 2026 a Georgia, y se encargó de la logística allí. Instructor en M-CANOE, con experiencia en ríos de hasta clase V.",
+    "links": {
+      "web": "https://www.m-canoe.pl/o-nas"
+    },
+    "descents": 4,
+    "days": 4,
+    "first": "2026-10-23",
+    "last": "2026-10-26",
+    "rivers": 1,
+    "km": 43,
+    "countries": [
+      "Georgia"
+    ]
+  },
+  {
     "id": "diego-kersting",
     "name": "Diego Kersting",
     "avatar": null,
@@ -1102,6 +1135,25 @@
     "km": 21,
     "countries": [
       "España"
+    ]
+  },
+  {
+    "id": "dominik-szmajda",
+    "name": "Dominik Szmajda",
+    "avatar": null,
+    "about": "Organizador de la Packraftariada 2026 en Georgia. De Poznań, lleva la tienda packraftowo.pl y organiza expediciones. Un programa de Gdynia lo presenta como pionero del packraft en Polonia.",
+    "links": {
+      "web": "https://dominikszmajda.com/",
+      "youtube": "https://www.youtube.com/@DominikSzmajda"
+    },
+    "descents": 4,
+    "days": 4,
+    "first": "2026-10-23",
+    "last": "2026-10-26",
+    "rivers": 1,
+    "km": 43,
+    "countries": [
+      "Georgia"
     ]
   },
   {

@@ -1,10 +1,10 @@
 {
- "pages": 6243,
- "missing": 6279,
+ "pages": 6247,
+ "missing": 6287,
  "list": [
   {
    "t": "Menú",
-   "pages": 5149,
+   "pages": 5153,
    "langs": [
     "en",
     "ca",
@@ -16,7 +16,7 @@
   },
   {
    "t": "Remanso",
-   "pages": 5144,
+   "pages": 5148,
    "langs": [
     "en",
     "ca",
@@ -891,18 +891,6 @@
    "example": "/companeros/ivan-casanovas/"
   },
   {
-   "t": "Javi",
-   "pages": 35,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/companeros/javi/"
-  },
-  {
    "t": "Alpes-de-Haute-Provence",
    "pages": 35,
    "langs": [
@@ -1033,6 +1021,18 @@
     "pl"
    ],
    "example": "/companeros/curro/"
+  },
+  {
+   "t": "Javi Merseguer",
+   "pages": 31,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/javi/"
   },
   {
    "t": "Óscar Pérez",
