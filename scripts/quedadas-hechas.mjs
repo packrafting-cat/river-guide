@@ -69,6 +69,6 @@ export async function writePastMeets(publicDir, writeIfChanged) {
   const read = (f) => readFile(path.join(publicDir, 'data', `${f}.json`), 'utf8').then(JSON.parse);
   const [calendar, expeditions, sections, people] = await Promise.all(['calendar', 'expediciones', 'index', 'companeros'].map(read));
   const list = pastMeets({ calendar, expeditions, sections, people });
-  await writeIfChanged(path.join(publicDir, 'data', 'quedadas-hechas.json'), list);
+  await writeIfChanged(path.join(publicDir, 'data', 'quedadas-hechas.json'), `${JSON.stringify(list)}\n`); // texto: quien escribe las páginas no lo convierte, y con una lista deja el archivo vacío
   console.log(`Quedadas hechas: ${list.length} (${list.filter((m) => m.x).length} expediciones).`);
 }

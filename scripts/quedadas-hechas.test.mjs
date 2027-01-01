@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { groupOutings, pastMeets } from './quedadas-hechas.mjs';
+import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { groupOutings, pastMeets, writePastMeets } from './quedadas-hechas.mjs';
 
 const e = (d, r, p = [], o = {}) => ({ d, r, s: 'T', c: 'España', n: 1, id: r, ok: 1, p, ...o });
 const at = { A: [42, 0], B: [42.2, 0.3], Lejos: [43, -8] }, pos = (x) => at[x.r];
@@ -34,4 +37,13 @@ test('lo que remó otra persona esos días en otro río no entra en la expedici�
   const go = (p) => pastMeets({ sections: [], people: [{ id: 'ana', name: 'Ana' }, { id: 'eva', name: 'Eva' }, { id: 'sergi-tur', name: 'Sergi Tur' }], expeditions: [x], calendar: [e('2026-03-20', 'A', ['ana']), e('2026-03-21', 'B', p, { n: 0, cp: 1 })] }).find((m) => m.x).r;
   assert.deepEqual(go(['eva']), ['A']);
   assert.deepEqual(go(['ana']), ['A', 'B']);
+});
+test('al guardar queda un JSON que se puede leer, no un archivo vacío', async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'qh-')), file = (f) => path.join(dir, 'data', `${f}.json`);
+  await mkdir(path.join(dir, 'data'));
+  const data = { calendar: [e('2026-01-03', 'A', ['x', 'y'])], expediciones: [], index: [{ id: 'A', p: at.A }], companeros: [{ id: 'x', name: 'X' }, { id: 'y', name: 'Y' }] };
+  for (const [f, v] of Object.entries(data)) await writeFile(file(f), JSON.stringify(v));
+  await writePastMeets(dir, (f, text) => writeFile(f, text)); // como site-pages.mjs
+  assert.equal(JSON.parse(await readFile(file('quedadas-hechas'), 'utf8')).length, 1);
+  assert.ok(JSON.parse(await readFile(new URL('../public/data/quedadas-hechas.json', import.meta.url), 'utf8')).length > 100, 'el publicado tiene datos');
 });
