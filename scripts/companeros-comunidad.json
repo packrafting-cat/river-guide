@@ -1,4 +1,4 @@
 {
   "_": "Correcciones de compañeros en descensos apuntados desde la web, que no tienen fila en la hoja. Clave: día|id de la ficha. «quita» y «pon»: ids de la pestaña «Compañeros».",
-  "2026-12-27|lor-tramo-bajo-iv-continuado-confluencia-rio-sil": { "quita": ["el-holandes-errante"], "pon": ["max-prieto", "edu-garcia-roman", "dani-de-madrid", "jesus"] }
+  "2026-12-27|lor-tramo-bajo-iv-continuado-confluencia-rio-sil": { "quita": ["el-holandes-errante"], "pon": ["javi-de-alicante", "max-prieto", "edu-garcia-roman", "dani-de-madrid", "jesus"] }
 }
