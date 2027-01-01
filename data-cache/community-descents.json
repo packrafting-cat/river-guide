@@ -135,5 +135,98 @@
     "d": "2025-06-10",
     "p": [],
     "po": 0
+  },
+  {
+    "sid": "mijares-clasico-el-chorro-estrecho-chillapajaros",
+    "d": "2026-07-11",
+    "p": [
+      "daniel-velilla"
+    ],
+    "po": 0
+  },
+  {
+    "sid": "mijares-caos-de-la-cola-del-pantano-de-arenoso",
+    "d": "2026-01-03",
+    "p": [
+      "daniel-velilla",
+      "carlos-izquierdo"
+    ],
+    "po": 0
+  },
+  {
+    "sid": "gallego-murillo-puente-santa-eulalia-gallego",
+    "d": "2026-05-08",
+    "p": [
+      "daniel-velilla"
+    ],
+    "po": 0
+  },
+  {
+    "sid": "mijares-clasico-el-chorro-estrecho-chillapajaros",
+    "d": "2026-07-18",
+    "p": [
+      "daniel-velilla"
+    ],
+    "po": 1
+  },
+  {
+    "sid": "mijares-clasico-el-chorro-estrecho-chillapajaros",
+    "d": "2026-07-19",
+    "p": [
+      "daniel-velilla",
+      "carlos-izquierdo"
+    ],
+    "po": 0
+  },
+  {
+    "sid": "irati-foz-de-lumbier",
+    "d": "2026-07-21",
+    "p": [
+      "daniel-velilla"
+    ],
+    "po": 0
+  },
+  {
+    "sid": "mijares-clasico-el-chorro-estrecho-chillapajaros",
+    "d": "2026-08-10",
+    "p": [
+      "daniel-velilla"
+    ],
+    "po": 1
+  },
+  {
+    "sid": "mijares-clasico-el-chorro-estrecho-chillapajaros",
+    "d": "2026-08-13",
+    "p": [
+      "daniel-velilla"
+    ],
+    "po": 1
+  },
+  {
+    "sid": "mijares-clasico-el-chorro-estrecho-chillapajaros",
+    "d": "2026-08-14",
+    "p": [
+      "daniel-velilla"
+    ],
+    "po": 1
+  },
+  {
+    "sid": "bergantes-forcall-frontera-castello-teruel",
+    "d": "2026-03-13",
+    "p": [
+      "daniel-velilla",
+      "david-fabregat",
+      "josemi-fortea"
+    ],
+    "po": 1
+  },
+  {
+    "sid": "mijares-clasico-el-chorro-estrecho-chillapajaros",
+    "d": "2026-07-17",
+    "p": [
+      "daniel-velilla",
+      "raul-colom"
+    ],
+    "po": 0
   }
 ]
