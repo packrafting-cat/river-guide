@@ -103,7 +103,7 @@ test('juega en casa: solo si dice que sí y el equipo lo acepta; y se quita cuan
   assert.deepEqual(await who(), [], 'falta el visto bueno');
   assert.equal((await go(`preguntas/admin/${h}`, 'admin', 'PUT', { publish: true })).s, 200);
   assert.deepEqual(await who(), [{ name: 'ana', contact: '' }]);
-  assert.deepEqual((await go('referencias', 'ana')).j.home, [{ sid: SID, contact: '' }]);
+  assert.deepEqual((await go('referencias', 'ana')).j.home, [{ sid: SID, how: { instagram: '', web: '', wa: '', tel: '' } }]);
   for (const n of [1, 5, 9]) sql.prepare("INSERT INTO descents (sid, date, companions, albums, status, created, cid) VALUES (?, ?, '[]', '[]', 'ok', '2026-01-01', 'u:ana')").run(SID, new Date(Date.now() - n * 864e5).toISOString().slice(0, 10));
   await go('referencias', 'ana', 'PUT', { on: true, contact: '@ana' }); assert.equal((await who()).length, 1, 'por los dos caminos, una vez');
   await go('referencias', 'ana', 'PUT', { on: false });

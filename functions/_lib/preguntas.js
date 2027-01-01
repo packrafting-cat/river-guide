@@ -8,7 +8,7 @@
  */
 import { kindsOf, record } from './avisos.js';
 import { pushTo, saveMessage, schema } from './push.js';
-import { cleanContact } from './references.js';
+import { packContact, publicContact } from './contactos.js';
 
 export const LIMITS = { items: 8, q: 400, a: 800 };
 /** Apartados a los que se puede pasar una respuesta. */
@@ -39,15 +39,15 @@ export function cleanAnswers(items, list) {
   return answer.some(Boolean) ? { answer } : { error: 'Escribe al menos una respuesta.' };
 }
 /** Respuesta a la invitación → { answer: { choice, contact? } } o { error }. contact '' = a través de Packrafting.cat. */
-export function cleanHome(b) {
+export async function cleanHome(env, b) {
   if (!HOME_CHOICES.includes(b?.choice)) return { error: 'Elige una respuesta.' };
   if (b.choice !== 'yes') return { answer: { choice: b.choice } };
-  if (b.via === true) return { answer: { choice: 'yes', contact: '' } };
-  const contact = cleanContact(b.contact);
-  return contact ? { answer: { choice: 'yes', contact } } : { error: 'Pon tu usuario de Instagram o la dirección de tu web. No publicamos emails ni teléfonos.' };
+  const { contact, error } = await packContact(env, b);
+  return error ? { error } : { answer: { choice: 'yes', contact } };
 }
 
-export const askView = (r) => ({ id: r.id, ref: r.ref, kind: r.kind, items: JSON.parse(r.items), answer: JSON.parse(r.answer || 'null'), status: r.status, ...(r.cid?.startsWith('s:') ? { held: true } : {}), created: r.created, answered: r.answered });
+const shown = (a) => (a?.contact ? { ...a, ...publicContact(a.contact) } : a);
+export const askView = (r) => ({ id: r.id, ref: r.ref, kind: r.kind, items: JSON.parse(r.items), answer: shown(JSON.parse(r.answer || 'null')), status: r.status, ...(r.cid?.startsWith('s:') ? { held: true } : {}), created: r.created, answered: r.answered });
 
 /** Aviso a una persona: siempre queda en su campana y sale por push donde haya activado «aportaciones». Un fallo aquí no deshace nada. */
 export async function tellPerson(db, cid, m) {

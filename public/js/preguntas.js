@@ -1,5 +1,6 @@
 // Preguntas del equipo sobre lo que has enviado, en /mi/. Sale solo si hay alguna sin responder.
 import { cid } from './comunidad.js?v=7';
+import { showPhone } from './telefono.js';
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const name = (a) => [a.river, a.section].filter(Boolean).join(' · ');
 
@@ -14,17 +15,24 @@ const homeForm = (a) => `<form data-home="${a.id}" novalidate><h2>🏡 ¿Es tu p
   <div data-contact hidden>${contactFields('pq')}<div class="pq-acts"><button class="btn primary">Pueden preguntarme</button><button type="button" class="btn-link" data-back>Volver</button></div></div>
   <p class="ac-msg" role="status"></p></form>`;
 
-/** Cómo pueden preguntarle. También lo usa «Juega en casa» (conocen.js). */
-export function contactFields(id) {
+/** Cómo pueden preguntarle. También lo usa «Juega en casa» (conocen.js y juega-en-casa.js). how: lo que ya tiene puesto. */
+export function contactFields(id, how = {}) {
+  const own = ['instagram', 'web', 'wa', 'tel'].some((k) => how[k]), ig = (how.instagram || '').match(/instagram\.com\/([\w.]+)/)?.[1];
+  const field = (k, text, value, more) => `<label for="${id}-${k}"><span>${text}</span><input id="${id}-${k}" name="${k}" maxlength="200" value="${esc(value)}" ${more}></label>`;
   return `<fieldset class="pq-how"><legend>¿Cómo pueden preguntarte?</legend>
-    <label><input type="radio" name="how" value="via" checked> <span>A través de Packrafting.cat</span></label>
-    <label><input type="radio" name="how" value="own"> <span>En mi Instagram o mi web</span></label>
-    <label class="pq-own" for="${id}-contact" hidden><span>Instagram o web que se publicará</span><input id="${id}-contact" name="contact" maxlength="200" autocapitalize="off" spellcheck="false" placeholder="@usuario"></label></fieldset>`;
+    <label><input type="radio" name="how" value="via"${own ? '' : ' checked'}> <span>A través de Packrafting.cat</span></label>
+    <label><input type="radio" name="how" value="own"${own ? ' checked' : ''}> <span>Directamente a mí</span></label>
+    <div class="pq-own"${own ? '' : ' hidden'}><p>Rellena solo lo que quieras.</p>
+      ${field('instagram', 'Instagram', ig ? `@${ig}` : '', 'autocapitalize="off" spellcheck="false" placeholder="@usuario"')}
+      ${field('web', 'Otra red o web', how.web || '', 'inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://"')}
+      ${field('wa', 'WhatsApp', showPhone(how.wa || ''), 'type="tel" autocomplete="tel"')}
+      ${field('tel', 'Teléfono', showPhone(how.tel || ''), 'type="tel" autocomplete="tel"')}
+      <p>Las redes y la web las ve todo el mundo. El WhatsApp y el teléfono, solo quien entra con su cuenta.</p></div></fieldset>`;
 }
 export function bindContact(form) {
   form.addEventListener('change', (e) => { if (e.target.name !== 'how') return; const own = form.querySelector('.pq-own'); own.hidden = form.elements.how.value !== 'own'; if (!own.hidden) own.querySelector('input').focus(); });
 }
-export const readContact = (form) => (form.elements.how.value === 'via' ? { via: true } : { contact: form.elements.contact.value });
+export const readContact = (form) => (form.elements.how.value === 'via' ? { via: true } : { contacts: Object.fromEntries(['instagram', 'web', 'wa', 'tel'].map((k) => [k, form.elements[k].value])) });
 
 export async function mountAsks(el) {
   const d = await fetch(`/api/preguntas/mias?cid=${encodeURIComponent(cid())}`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
