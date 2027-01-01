@@ -1,10 +1,10 @@
 {
- "pages": 6243,
- "missing": 6279,
+ "pages": 6244,
+ "missing": 6280,
  "list": [
   {
    "t": "Menú",
-   "pages": 5149,
+   "pages": 5150,
    "langs": [
     "en",
     "ca",
@@ -16,7 +16,7 @@
   },
   {
    "t": "Remanso",
-   "pages": 5144,
+   "pages": 5145,
    "langs": [
     "en",
     "ca",
@@ -1131,7 +1131,7 @@
    "example": "/companeros/cesar-pasadas/"
   },
   {
-   "t": "Javi de Alicante",
+   "t": "Javi Cardenas",
    "pages": 28,
    "langs": [
     "en",
