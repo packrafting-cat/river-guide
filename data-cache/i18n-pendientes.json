@@ -1,10 +1,10 @@
 {
- "pages": 6243,
- "missing": 6166,
+ "pages": 6242,
+ "missing": 6165,
  "list": [
   {
    "t": "Menú",
-   "pages": 5149,
+   "pages": 5148,
    "langs": [
     "en",
     "ca",
@@ -16,7 +16,7 @@
   },
   {
    "t": "Remanso",
-   "pages": 5144,
+   "pages": 5143,
    "langs": [
     "en",
     "ca",
@@ -3459,6 +3459,18 @@
    "example": "/rios/burbia/"
   },
   {
+   "t": "≈ 45 min",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/cehotina/vikoc-foca/"
+  },
+  {
    "t": "Golo",
    "pages": 11,
    "langs": [
@@ -3589,18 +3601,6 @@
     "pl"
    ],
    "example": "/rios/reuss/amsteg-autobahnrastplatz-erstfeld-rm35/"
-  },
-  {
-   "t": "Trébas - Courris",
-   "pages": 11,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/tarn/"
   }
  ]
 }
