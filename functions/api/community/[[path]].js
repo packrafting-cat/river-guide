@@ -11,7 +11,7 @@
  *   POST /api/community/correction         → { sid, text, email?, cid?, web? }
  *   POST /api/community/report             → { why, what, quote?, text?, sid?, url?, web? } denuncia; se revisa con las correcciones y no guarda quién la envía
  *   GET  /api/community/descents           → todos los aprobados, para la sincronización: { descents: [{ sid, d, p: [ids públicos], po }] }
- *   GET  /api/community/descents/<id>      → { descents: [{ d, crew: [{ n, id }], others, albums, time?, flow?, feel?, notes?, portage?, portages?, hazards?, minutes?, craft? }] } (solo aprobados)
+ *   GET  /api/community/descents/<id>?r=<río> → { fotos: { día: cuántas ha subido la gente a los descensos de ese río }, descents: [{ d, crew: [{ n, id }], others, albums, time?, flow?, feel?, notes?, portage?, portages?, hazards?, minutes?, craft? }] } (solo aprobados)
  *   POST /api/community/descent            → { sid, date | unknown, time?, companions?, albums?, flow?, feel?, notes?, portage?, portages?, hazards?, minutes?, craft?, cid?, web? }
  *   GET  /api/community/credits/<id>       → { credits: [{ name, kinds, badges? }] } a quién dar las gracias en la ficha (solo aprobado)
  *   POST /api/community/hazard             → { sid, cid, kind, place, day, text?, credit? } aviso de peligro: con cuenta, al momento como «sin confirmar»; sin cuenta (pending: true), al revisarlo
@@ -59,6 +59,7 @@ import { spentBy } from '../../_lib/gifts.js';
 import { settle, awardsOf, catchUp, balance, badgesOf, sectionReader } from '../../_lib/awards.js';
 import { COMMENT_MAX, COMMENT_STATUSES, addComment, commentList, ensureComments, publicComments } from '../../_lib/comentarios.js';
 import { ensureHazards, normalizeHazard, addHazard, insertHazard, publicHazards, hazardList, HAZARD_STATUSES } from '../../_lib/hazards.js';
+import { cuantas } from '../../_lib/fotos-descenso.js';
 import { normalizeDescent, withTexts, resolveFlow, ensureDescents, nameKey } from '../../_lib/descents.js';
 import { descentApproved, descentWithdrawn } from '../../_lib/companeros-avisos.js';
 import { moveDescents } from '../../_lib/descenso-autor.js';
@@ -361,12 +362,12 @@ async function allDescents(request, env, db) {
   const list = await descentList(db, "status = 'ok' ORDER BY id");
   return json({ descents: list.flatMap((x) => { const p = [...new Set(x.companions.map((n) => people.get(nameKey(n))).filter(Boolean))]; const f = x.albums.filter((u) => /^https:\/\/photos\.(app\.goo\.gl|google\.com)\//.test(u)); return sidsOf(x.sid, x.extra).map((sid) => ({ sid, d: x.day, p, po: x.companions.length - p.length, ...(f.length ? { f } : {}) })); }) });
 }
-async function publicDescents(request, env, db, sid) {
+async function publicDescents(request, env, db, sid, rio) {
   if (!SID.test(sid)) return json({ error: 'tramo no válido' }, 400);
   const list = await descentList(db, "sid = ? AND status = 'ok' ORDER BY day DESC LIMIT 100", sid);
   // Solo salen con su nombre quienes tienen ficha pública en «Compañeros»; el resto se cuenta sin nombrarlo.
   const people = (list.some((x) => x.companions.length) && await publicPeople(request, env)) || new Map();
-  return json({ descents: list.map((x) => {
+  return json({ fotos: await cuantas(db, rio), descents: list.map((x) => {
     const crew = x.companions.map((n) => ({ n, id: people.get(nameKey(n)) })).filter((c) => c.id);
     const { flow, time, feel, notes, portage, portages, hazards, minutes, craft } = x.extra;
     return { d: x.day, crew, others: x.companions.length - crew.length, albums: x.albums, time, feel, notes, portage, portages, hazards, minutes, craft, flow: flow && { on: flow.on, v: flow.v, src: flow.src, name: flow.name } };
@@ -811,7 +812,7 @@ export async function onRequest({ request, env, params }) {
     if (m === 'GET' && route === 'stats') return stats(db);
     if (m === 'GET' && route.startsWith('tramo/')) return tramoInfo(db, route.slice(6));
     if (m === 'GET' && route === 'descents') return allDescents(request, env, db);
-    if (m === 'GET' && route.startsWith('descents/')) return publicDescents(request, env, db, route.slice(9));
+    if (m === 'GET' && route.startsWith('descents/')) return publicDescents(request, env, db, route.slice(9), new URL(request.url).searchParams.get('r'));
     if (m === 'GET' && route.startsWith('credits/')) {
       const sid = route.slice(8);
       return SID.test(sid) ? json({ credits: await tramoCredits(db, sid, signupOpen(request, env)) }, 200, { 'cache-control': 'public, max-age=60' }) : json({ error: 'tramo no válido' }, 400);

@@ -7,7 +7,7 @@ import { drawTrack, hasLandPart, loopToggleHtml, setLoopToggle } from './track-d
 import { CONFIG, colorFor } from './config.js';
 import { baseLayer, mainLayers } from './fondos.js';
 import { getSettings, toTemp, fmtDist } from './settings.js?v=3';
-import { mountDescents } from './descensos.js?v=8';
+import { mountDescents } from './descensos.js?v=9';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=7';
 import { riverProfile, gradeBucket, hasEle } from './profile-clean.js?v=3';
 import { perfilWait, tiempoWait } from './silueta.js?v=1';

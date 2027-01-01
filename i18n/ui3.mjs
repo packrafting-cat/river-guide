@@ -2311,4 +2311,10 @@ export default [
   ["¿Prefieres escribirnos?", "Would you rather write to us?", "T'estimes més escriure'ns?", "Vous préférez nous écrire ?", "Preferisci scriverci?"],
   ["Si ves algo que no debería estar, dínoslo en", "If you see something that should not be here, tell us at", "Si veus res que no hi hauria de ser, digues-nos-ho a", "Si vous voyez quelque chose qui ne devrait pas être là, dites-le-nous sur", "Se vedi qualcosa che non dovrebbe esserci, diccelo in"],
   ["o escríbenos. Lo revisamos y, si incumple estas normas, lo quitamos.", "or write to us. We review it and remove it if it breaks these rules.", "o escriu-nos. Ho revisem i, si incompleix aquestes normes, ho traiem.", "ou écrivez-nous. Nous vérifions et, s'il enfreint ces règles, nous le retirons.", "o scrivici. Lo controlliamo e, se viola queste regole, lo togliamo."],
+  // Fotos de un descenso desde la ficha (descenso-fotos.js)
+  ["+ Fotos", "+ Photos", "+ Fotos", "+ Photos", "+ Foto"],
+  ["Fotos del descenso", "Photos of the descent", "Fotos del descens", "Photos de la descente", "Foto della discesa"],
+  ["¿Ibas en este descenso?", "Were you on this descent?", "Hi anaves, en aquest descens?", "Vous étiez de cette descente ?", "C'eri in questa discesa?"],
+  ["Entra con tu cuenta", "Sign in to your account", "Entra amb el teu compte", "Connectez-vous à votre compte", "Accedi al tuo account"],
+  ["y tus fotos saldrán al momento.", "and your photos will appear right away.", "i les teves fotos sortiran a l'instant.", "et vos photos apparaîtront aussitôt.", "e le tue foto usciranno subito."],
 ];
