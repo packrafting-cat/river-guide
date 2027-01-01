@@ -1350,6 +1350,24 @@
     ]
   },
   {
+    "id": "jesus",
+    "name": "Jesús Fariñas",
+    "avatar": null,
+    "links": {
+      "instagram": "https://www.instagram.com/donsardina/"
+    },
+    "descents": 3,
+    "days": 3,
+    "first": "2026-12-27",
+    "last": "2026-12-29",
+    "rivers": 3,
+    "km": 20,
+    "countries": [
+      "España",
+      "Portugal"
+    ]
+  },
+  {
     "id": "lia",
     "name": "Lia",
     "avatar": null,
@@ -1451,20 +1469,6 @@
     "countries": [
       "España",
       "Portugal"
-    ]
-  },
-  {
-    "id": "jesus",
-    "name": "Jesús Fariñas",
-    "avatar": null,
-    "descents": 2,
-    "days": 2,
-    "first": "2026-12-27",
-    "last": "2026-12-28",
-    "rivers": 2,
-    "km": 18,
-    "countries": [
-      "España"
     ]
   },
   {
