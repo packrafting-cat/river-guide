@@ -156,7 +156,7 @@ export function sitemap(sections, site, lastmod, imported = [], langs = SITEMAP_
   const newest = (list) => list.map((s) => lastmod[s.id]).filter(Boolean).sort().pop();
   const all = newest(verified);
   const pages = [
-    ...['/', '/guia/', '/rios/', '/tramos/', '/calendario/', '/quedadas/', '/estadisticas/', '/wrapped/', '/expediciones/', '/participa/', '/borradores/', '/fuentes/', '/material/', '/colaboradores/', '/libros/', '/app-antigua/', '/privacidad/', '/aviso-legal/', '/borrar-cuenta/', '/caudales/', '/reto/', '/podios/', '/gotas/', '/canales-slalom/'].map((p) => ({ p, t: all })),
+    ...['/', '/guia/', '/rios/', '/tramos/', '/calendario/', '/quedadas/', '/estadisticas/', '/wrapped/', '/expediciones/', '/participa/', '/borradores/', '/fuentes/', '/material/', '/colaboradores/', '/libros/', '/app-antigua/', '/privacidad/', '/aviso-legal/', '/borrar-cuenta/', '/denunciar/', '/caudales/', '/reto/', '/podios/', '/gotas/', '/canales-slalom/'].map((p) => ({ p, t: all })),
   ];
   for (const e of expeditions.flatMap((x) => [x, ...(x.parts || [])])) pages.push({ p: `/expediciones/${e.id}/` });
   const byRiver = new Map();

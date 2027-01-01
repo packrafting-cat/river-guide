@@ -359,7 +359,7 @@ Una app de Android que abre la guía publicada (Trusted Web Activity): no lleva 
 - `public/.well-known/assetlinks.json`: huellas de las claves que pueden abrir la guía sin barra de direcciones. Están las de la clave de subida; al crear la app en Play Console hay que **añadir la de la clave de firma de Google** (Integridad de la app), o Chrome cierra la app.
 - `scripts/app-play.mjs`: dentro de la app no salen el café, «Hazte socio» ni el pedido de Topos Dirk, porque Google Play no deja enlazar pagos de fuera por contenido digital. Para verla así en un navegador: `/?app=play` (dura lo que la pestaña).
 - `public/sw.js` enseña «Sin conexión» cuando no hay red; no guarda la guía.
-- Lo que pide la tienda: `/borrar-cuenta/`, las normas en `/aviso-legal/#normas`, «Denunciar» (`public/js/denuncia.js`, llega a /admin/revision/ con las correcciones y con los mismos topes) y bloquear a personas en las quedadas (`meet_blocks`).
+- Lo que pide la tienda: `/borrar-cuenta/`, las normas en `/aviso-legal/#normas`, un solo formulario para denunciar cualquier contenido en `/denunciar/`, enlazado en el pie (`reportMain` y `public/js/denunciar.js`; en las quedadas hay además un botón, `public/js/denuncia.js`; llega a /admin/revision/ con las correcciones y con los mismos topes) y bloquear a personas en las quedadas (`meet_blocks`).
 
 ## Mensajes destacados (/admin/mensajes/)
 

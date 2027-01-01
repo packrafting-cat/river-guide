@@ -1,6 +1,5 @@
 import { enviar } from './humano.js?v=1';
 import { dataNote } from './aviso-datos.js?v=1';
-import { reportButton, reportDialog } from './denuncia.js?v=1';
 import { creditHtml, mountCredit, readCredit, mountCredits } from './credits.js?v=2';
 import { lineaWait } from './silueta.js?v=1';
 import { mountKnow } from './conocen.js?v=3';
@@ -177,8 +176,7 @@ async function loadBlock(block, d) {
   sum.innerHTML = info.n
     ? `<span class="stars">${starsTxt(info.avg)}</span> <b>${String(info.avg).replace('.', ',')}</b> de 5 · ${info.n} valoración${info.n > 1 ? 'es' : ''}`
     : 'Todavía nadie lo ha valorado. ¡Sé el primero!';
-  block.querySelector('.cm-comments').innerHTML = info.comments.map((c, i) => `<blockquote class="cm-comment"><p>${esc(c.text).replace(/\n/g, '<br>')}</p><footer>${c.stars ? `<span class="stars">${starsTxt(c.stars)}</span> ` : ''}${esc(c.name || 'Anónimo')} · ${esc(c.date.split('-').reverse().join('/'))} · ${reportButton(`data-report="${i}"`)}</footer></blockquote>`).join('');
-  block.querySelectorAll('.cm-comments [data-report]').forEach((b) => { const c = info.comments[b.dataset.report]; b.onclick = () => reportDialog({ what: `Comentario de ${c.name || 'Anónimo'} · ${d.river} · ${d.section}`, quote: c.text, sid: d.id }); });
+  block.querySelector('.cm-comments').innerHTML = info.comments.map((c, i) => `<blockquote class="cm-comment"><p>${esc(c.text).replace(/\n/g, '<br>')}</p><footer>${c.stars ? `<span class="stars">${starsTxt(c.stars)}</span> ` : ''}${esc(c.name || 'Anónimo')} · ${esc(c.date.split('-').reverse().join('/'))}</footer></blockquote>`).join('');
   return info;
 }
 

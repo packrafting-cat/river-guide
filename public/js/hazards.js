@@ -1,7 +1,6 @@
 // Avisos de peligro: con cuenta se ven en la ficha en cuanto se envían, como «sin confirmar»; sin cuenta, cuando el equipo los mira.
 import { enviar } from './humano.js?v=1';
 import { dataNote } from './aviso-datos.js?v=1';
-import { reportButton, reportDialog } from './denuncia.js?v=1';
 import { creditHtml, mountCredit, readCredit } from './credits.js?v=2';
 import { mountCommunityNotices } from './community-notices.js?v=2';
 
@@ -19,8 +18,7 @@ export async function mountHazards(bar, sid) {
   if (!r.hazards.length) return;
   const open = r.hazards.some((x) => !x.confirmed);
   bar.insertAdjacentHTML('afterend', `<section class="hz-live"><h3>⚠️ Avisos de peligro</h3><ul>${r.hazards.map((x, i) => `<li><b>${HAZARD[x.kind] || HAZARD.other}</b> <span class="hz-tag${x.confirmed ? ' is-ok' : ''}">${x.confirmed ? 'Confirmado' : 'Sin confirmar'}</span>
-    <p>${esc(x.place)}</p>${x.text ? `<p>${esc(x.text)}</p>` : ''}<small><span>Visto el ${day(x.day)}</span> · ${reportButton(`data-report="${i}"`)}</small></li>`).join('')}</ul>${open ? '<small>Los avisos sin confirmar los envían otras personas y todavía no los hemos comprobado. Mira siempre el río antes de bajar.</small>' : ''}</section>`);
-  bar.nextElementSibling.querySelectorAll('[data-report]').forEach((b) => { const x = r.hazards[b.dataset.report]; b.onclick = () => reportDialog({ what: `Aviso de peligro del ${day(x.day)} · ${HAZARD[x.kind] || HAZARD.other}`, quote: `${x.place} ${x.text || ''}`, sid }); });
+    <p>${esc(x.place)}</p>${x.text ? `<p>${esc(x.text)}</p>` : ''}<small><span>Visto el ${day(x.day)}</span></small></li>`).join('')}</ul>${open ? '<small>Los avisos sin confirmar los envían otras personas y todavía no los hemos comprobado. Mira siempre el río antes de bajar.</small>' : ''}</section>`);
 }
 
 /** `text`: lo que ya había escrito en «Proponer una corrección», para no perderlo. */
