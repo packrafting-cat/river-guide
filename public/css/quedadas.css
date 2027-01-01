@@ -1,30 +1,33 @@
 /* /quedadas/ (js/quedadas.js) y ventana de compartir (js/quedadas-compartir.js). El aviso del mapa y de las fichas está en app.css. */
 @font-face{font-family:"RG Archivo";font-weight:850;src:url(/fonts/archivo/black-latin.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"RG Archivo Text";font-weight:600;src:url(/fonts/archivo/text-latin.woff2) format("woff2");font-display:swap}
-.qd-cols{display:grid;gap:16px;align-items:start}
+.qd-cols{display:grid;gap:24px;align-items:start}
 .qd-cols>div{min-width:0}
-@media (min-width:960px){.qd-cols{grid-template-columns:minmax(320px,400px) minmax(0,1fr);gap:28px}.qd-cols>div:first-child{position:sticky;top:calc(var(--top) + 16px)}}
+@media (min-width:960px){.qd-cols{grid-template-columns:minmax(320px,400px) minmax(0,1fr);gap:32px}.qd-cols>div:first-child{position:sticky;top:calc(var(--top) + 16px)}}
 .qd-small{margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.45}
-.qd-cols .sect{padding:0 0 26px;background:none}.qd-cols .sect h2{margin:0 0 12px}.qd-cols .qd-row h2{margin:0}
-.qd-none{padding:18px 0;color:var(--muted)}
+/* Móvil: primero, las quedadas. El formulario se abre con su botón. */
+
+@media (max-width:959.98px){.qd-cols:not(.is-new) [data-form=new]{display:none}}
+.qd-cols .sect{padding:0 0 32px;background:none}.qd-cols .sect:last-child{padding-bottom:0}.qd-cols .sect h2{margin:0 0 12px;font-size:20px;line-height:1.25}.qd-cols .qd-row h2{margin:0}
+.qd-none{margin:0;padding:16px 0;color:var(--muted)}
 .qd-say{position:fixed;z-index:1200;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);margin:0;padding:12px 18px;border-radius:12px;background:#0b2230;color:#fff;font-weight:600;box-shadow:var(--shadow)}
 .qd-say.bad{background:#8e2318}
 .qd-say[hidden]{display:none}
-.qd-demo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#fff1cc;color:#5a4200;font-size:13px}
+.qd-demo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:16px 0;padding:8px 12px;border-radius:12px;background:#fff1cc;color:#5a4200;font-size:13px}
 .qd-demo b{flex:1 1 100%}
 
 /* Formularios */
 .qd-form{display:grid;gap:12px}
 .qd-form>*,.qd-more>div>*{min-width:0}
-.qd-form[data-form=new]{padding:16px;border-radius:16px;background:#fff;box-shadow:0 1px 3px rgba(10,30,45,.1),0 8px 24px rgba(10,30,45,.07)}
-.qd-form h2{margin:0;font-size:22px;line-height:1.2;letter-spacing:-.01em}
+.qd-form[data-form=new]{padding:16px;border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(10,30,45,.1),0 8px 24px rgba(10,30,45,.07)}
+.qd-form h2{margin:0;font-size:20px;line-height:1.2;letter-spacing:-.01em}
 .qd-form label:not(.qd-check,.qd-seg label),.qd-more>div{display:grid;gap:5px}
 .qd-more>div{gap:14px;padding-top:12px}
 .qd-form label>span,.qd-form legend{font-size:13px;font-weight:600;color:var(--muted)}
 .qd-form fieldset{margin:0;padding:0;border:0}
 .qd-form legend{padding:0 0 5px}
 .qd-form :is(input:not([type=radio],[type=checkbox]),select,textarea){width:100%;min-height:46px;padding:10px 12px;border:1px solid #c5d2d9;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:16px;box-sizing:border-box}
-.qd-form #qd-q{min-height:52px;font-size:17px}
+.qd-form #qd-q{min-height:48px}
 .qd-form :is(input,select,textarea):focus-visible{outline:3px solid rgba(25,167,160,.4);border-color:var(--accent)}
 .qd-half :is(input,select){max-width:180px}
 .qd-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -35,10 +38,11 @@
 .qd-more summary::-webkit-details-marker,.qd-det summary::-webkit-details-marker{display:none}
 .qd-more summary small{color:var(--muted);font-weight:400}
 .qd-check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
-.qd-form .qd-check>span{font-size:15px;font-weight:500;color:var(--ink)}
+.qd-form .qd-check>span{font-size:16px;font-weight:500;color:var(--ink)}
 .qd-check input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--accent-btn)}
+.qd-came{display:flex;flex-wrap:wrap;gap:0 24px}
 .qd-err{margin:0;padding:10px 12px;border-radius:10px;background:#fbe3e0;color:#8e2318;font-size:14px;font-weight:600}
-.qd-form[data-form=new] .primary{flex:1;min-height:52px;font-size:17px}
+.qd-form[data-form=new] .primary{flex:1;min-height:48px;font-size:16px}.qd-form>.qd-small{margin:0}.qd-form>.qd-rules{margin-top:-8px}
 .qd-when{display:grid;gap:8px}
 .qd-seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:#e8eef1}
 .qd-seg label{position:relative;display:flex;flex:1;cursor:pointer}
@@ -53,27 +57,29 @@
 .qd-sel b{font-size:19px}
 
 /* Quedadas */
-.qd-card{margin:0 0 14px;padding:16px;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(10,30,45,.12);scroll-margin-top:calc(var(--top) + 12px)}
-.qd-card:last-child{margin-bottom:0}
+.qd-card{margin:0 0 12px;padding:16px;border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(10,30,45,.12);scroll-margin-top:calc(var(--top) + 12px)}
+.qd-card:last-of-type{margin-bottom:0}.qd-card+.qd-small{margin-top:12px}
+.qd-card:has(>.qd-det){padding-bottom:4px}
 .qd-card.is-open{box-shadow:0 0 0 2px var(--accent)}
-.qd-card.is-cancelada{opacity:.7}.qd-card.is-cancelada h3{text-decoration:line-through}
-.qd-top{display:flex;gap:14px;align-items:flex-start}
+.qd-card.is-cancelada h3{text-decoration:line-through}.qd-card.is-cancelada .qd-top{opacity:.7}
+.qd-top{display:flex;gap:12px;align-items:flex-start}
 .qd-top>div{min-width:0}
-.qd-top time{flex:none;width:54px;padding:7px 0;border-radius:12px;background:#0b2230;color:#fff;text-align:center;line-height:1.1}
-.qd-top time b{display:block;font-size:24px}.qd-top time span{font-size:12px;text-transform:uppercase;color:#9fe3dd}
-.qd-card h3{margin:0;font-size:19px;line-height:1.25;letter-spacing:-.01em}
-.qd-card p{margin:3px 0 0}.qd-meta{color:var(--muted);font-size:14px}.qd-meta b{color:var(--ink)}
-.qd-card .qd-tags{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:12px 0 0;font-size:13px}
-.qd-tag{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:#e3ebef;color:#304450;font-size:13px;font-weight:600}
+.qd-top time{flex:none;width:56px;padding:8px 0;border-radius:12px;background:#0b2230;color:#fff;text-align:center}
+.qd-top time b{display:block;font-size:26px;line-height:1.1}.qd-top time small{display:block;font-size:13px;line-height:1.2;color:#9fe3dd}
+.qd-card h3{margin:0;font-size:20px;line-height:1.25;letter-spacing:-.01em;overflow-wrap:anywhere}
+.qd-card p{margin:0}.qd-top p{font-size:16px;line-height:1.35}.qd-card .qd-meta{margin-top:4px;color:var(--muted);font-size:14px}.qd-meta b{color:var(--ink);font-weight:600}.qd-after .qd-small{margin-top:0}
+.qd-card .qd-tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0}
+.qd-tag{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:999px;background:#e3ebef;color:#304450;font-size:13px;font-weight:600}
 .qd-tag i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
-.is-busca .qd-st{background:#fff1cc;color:#5a4200}.is-segura .qd-st{background:#d3f0de;color:#0f5130}.is-cancelada .qd-st{background:#f6dcd8;color:#8e2318}
-.qd-n{padding:0 3px}
+.is-busca .qd-st{background:#fff1cc;color:#5a4200}.is-revision .qd-st{background:#dbe7f5;color:#173d66}.is-segura .qd-st{background:#d3f0de;color:#0f5130}.is-cancelada .qd-st{background:#f6dcd8;color:#8e2318}
+.qd-n{white-space:nowrap}
 .qd-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.qd-card>.qd-acts,.qd-card>.qd-form{margin-top:14px}
-.qd-acts .btn,.qd-door .btn,.qd-row .btn{min-height:44px;font-size:15px;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.qd-card>.qd-acts,.qd-card>.qd-form{margin-top:12px}
+.qd-acts .btn,.qd-open.btn,.qd-door .btn,.qd-row .btn{min-height:44px;gap:8px;font-size:14px;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.qd-acts>.qd-small{margin:0}.btn.qd-quiet{padding-inline:8px;border-color:transparent;background:none;color:var(--accent-ink)}.btn-link.qd-soft{color:var(--muted);font-size:13px;font-weight:400}
 .qd-going{padding:0 6px;color:var(--accent-ink);font-weight:700}
 .qd-answer .qd-seg{max-width:300px}
-.qd-det{margin-top:8px}
+.qd-det{margin-top:4px}
 .qd-det>summary{display:flex;align-items:center;gap:6px;min-height:44px;color:var(--accent-ink);font-weight:600;font-size:14px;cursor:pointer}
 .qd-det dl{display:grid;gap:10px;margin:4px 0 14px}.qd-det dt{color:var(--muted);font-size:13px}.qd-det dd{margin:1px 0 0;overflow-wrap:anywhere}
 .qd-note{white-space:pre-line}
@@ -86,8 +92,9 @@
 .qd-row+.qd-form{margin-top:12px}
 .qd-wants li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.qd-wants li:first-child{border:0}
 .qd-wants small{display:block;color:var(--muted)}
-.qd-door{padding:16px;border-radius:16px;background:#fff;box-shadow:0 1px 3px rgba(10,30,45,.1)}.qd-door p{margin:0 0 12px;font-weight:600}.qd-door .btn+.btn{margin-left:8px}
-p.qd-door{margin:0}
+.qd-door{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px;border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(10,30,45,.12)}.qd-door p{flex:1 1 180px;margin:0;font-weight:600}.qd-door .btn+.btn{margin-left:8px}
+
+.qd-open.btn{width:100%;min-height:48px;font-size:16px}.is-new .qd-open.btn{display:none}@media (min-width:960px){.qd-open.btn{display:none}}
 
 /* Compartir */
 .qd-share{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:20px;border:0;border-radius:18px;background:#fff;color:var(--ink);box-shadow:var(--shadow);box-sizing:border-box}
@@ -110,3 +117,5 @@ p.qd-door{margin:0}
 :root[data-theme=dark] .qd-tag:not(.qd-st){background:#20394a;color:#d6e6ee}
 .qd-gear{justify-self:start;margin-top:-4px;padding:4px 0;font-size:13px;font-weight:600}
 .qd-share-go [hidden]{display:none}
+:root[data-theme=dark] .qd-top time{background:#0b2230}:root[data-theme=dark] .btn.qd-quiet,:root[data-theme=dark] .qd-going{color:#7fd6cf}
+#revisar{scroll-margin-top:calc(var(--top) + 16px)}

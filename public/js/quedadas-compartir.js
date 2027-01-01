@@ -1,6 +1,6 @@
 // Compartir una quedada: historia de Instagram (imagen de 1080 × 1920), grupo de WhatsApp, otro chat, Facebook y enlace.
 // La imagen y los textos llevan solo lo que se ve sin cuenta: río, tramo, día y nivel. Ni punto de encuentro ni nombres.
-import { GRADES, longDay, shareText, whatsappUrl, whenOf } from './quedadas-modelo.js?v=2';
+import { GRADES, longDay, shareText, whatsappUrl, whenOf } from './quedadas-modelo.js?v=3';
 import { isTeam } from './equipo.js?v=1';
 import { toNets } from './a-redes.js?v=1';
 

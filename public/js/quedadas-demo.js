@@ -1,6 +1,6 @@
 // Demostración de /quedadas/ sin servidor: solo en localhost y en las vistas previas (*.pages.dev), con ?demo=1.
 // Personas y quedadas inventadas. Nada sale del navegador; lo que se cambia se pierde al recargar.
-import { coincide, plusDays, readAnswer, readMeet, readWant, todayIn } from './quedadas-modelo.js?v=2';
+import { coincide, plusDays, readAnswer, readMeet, readWant, todayIn } from './quedadas-modelo.js?v=3';
 
 const HERE = /^(localhost|127\.0\.0\.1)$|\.pages\.dev$/.test(location.hostname), KEY = 'rg-quedadas-demo';
 /** Se queda puesta en la pestaña, para verla también en el mapa y en las fichas. */
@@ -31,11 +31,12 @@ export const demoNext = () => meets.filter((m) => m.day >= today && ['open', 'su
 
 /** Como /api/quedadas, con las mismas comprobaciones (js/quedadas-modelo.js). */
 export async function demoCall(path, method, body, index) {
-  const [a = '', b = ''] = path.split('/'), m = meets.find((x) => x.id === Number(a)), member = role === 'socio';
+  const [a = '', b = ''] = path.split('/'), m = meets.find((x) => x.id === Number(a)), member = role === 'socio', mod = role === 'equipo', direct = member || mod;
   if (method === 'GET') {
     const off = (n) => blocked.some((x) => x.name === n), leadName = (x) => x.people.find((p) => p.lead)?.name;
-    const list = meets.filter((x) => x.day >= today && x.status !== 'done' && !off(leadName(x))).sort((x, y) => x.day.localeCompare(y.day));
-    return role === 'fuera' ? { me: null, list: list.map(bare), recent: [], wants: [] } : { me: { member }, list: list.map(view).map((x) => ({ ...x, people: x.people.filter((p) => !off(p.name)) })), recent: meets.filter((x) => !list.includes(x) && meOf(x)).map(view), wants: member ? wants.filter((x) => !off(x.name)) : [], blocked };
+    const wait = meets.filter((x) => x.status === 'pending' && x.day >= today && (mod || x.mine));
+    const list = meets.filter((x) => x.day >= today && !['done', 'pending', 'rejected'].includes(x.status) && !off(leadName(x))).sort((x, y) => x.day.localeCompare(y.day));
+    return role === 'fuera' ? { me: null, list: list.map(bare), recent: [], wants: [] } : { me: { member, direct }, pending: wait.map((x) => (mod ? { ...view({ ...x, mine: false }), place: x.place, map: x.map, hidden: false, mod: true } : view(x))), list: list.map(view).map((x) => ({ ...x, people: x.people.filter((p) => !off(p.name)) })), recent: meets.filter((x) => !list.includes(x) && !['pending', 'rejected'].includes(x.status) && meOf(x)).map(view), wants: member ? wants.filter((x) => !off(x.name)) : [], blocked };
   }
   if (a === 'bloqueos') {
     if (method === 'DELETE') { blocked = blocked.filter((x) => x.id !== Number(b)); return {}; }
@@ -51,9 +52,10 @@ export async function demoCall(path, method, body, index) {
     const { m: x, error } = readMeet(body, today); if (error) fail(error);
     if (m) { Object.assign(m, x); return {}; }
     const s = index.find((i) => i.id === body.sid); if (!s) fail('Elige un tramo de la lista.');
-    const id = next++; meets.push({ ...base, ...x, id, sid: s.id, river: s.r, section: s.s, region: s.rg || '', kind: s.t, grade: s.g || '', mine: true, lead: 'Tú', people: [who(next++, 'Tú', { lead: true, me: true })] }); return { id };
+    const id = next++; meets.push({ ...base, ...x, status: direct ? 'open' : 'pending', id, sid: s.id, river: s.r, section: s.s, region: s.rg || '', kind: s.t, grade: s.g || '', mine: true, lead: 'Tú', people: [who(next++, 'Tú', { lead: true, me: true })] }); return { id, pending: !direct };
   }
-  if (b === 'estado') m.status = body.status;
+  if (b === 'revision') m.status = body.ok ? 'open' : 'rejected';
+  if (b === 'estado') m.status = m.status === 'pending' ? 'rejected' : body.status;
   if (b === 'fuera') m.people = m.people.filter((p) => p.k !== body.who);
   if (b === 'asistencia') { m.people.forEach((p) => { p.came = body.who.includes(p.k) ? 1 : 0; }); m.confirmed = true; m.status = 'done'; }
   if (b === 'ir' && method === 'DELETE') m.people = m.people.filter((p) => !p.me);

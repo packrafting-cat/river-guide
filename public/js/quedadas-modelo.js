@@ -4,7 +4,7 @@ export const LIMITS = { place: 120, map: 300, note: 500, gear: 160, lend: 120, n
 export const RULES = { open: 5, day: 3, ahead: 180, people: 60, seats: 8, wants: 3, wantDays: 60, confirmDays: 30 };
 /** Gotas al confirmar quién fue. */
 export const GOTAS = { lead: 20, go: 5 };
-export const STATUS = { open: ['Se busca gente', 'busca'], sure: ['Sale seguro', 'segura'], cancelled: ['Cancelada', 'cancelada'], done: ['Hecha', 'hecha'] };
+export const STATUS = { open: ['Se busca gente', 'busca'], sure: ['Sale seguro', 'segura'], cancelled: ['Cancelada', 'cancelada'], done: ['Hecha', 'hecha'], pending: ['En revisión', 'revision'] };
 export const GRADES = ['', 'I', 'II', 'III', 'IV', 'V'];
 /** Zonas de «Tengo ganas de remar» que no son una región. */
 export const ANYWHERE = 'Donde sea';
