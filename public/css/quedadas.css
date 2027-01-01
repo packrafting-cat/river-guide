@@ -2,8 +2,9 @@
 @font-face{font-family:"RG Archivo";font-weight:850;src:url(/fonts/archivo/black-latin.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"RG Archivo Text";font-weight:600;src:url(/fonts/archivo/text-latin.woff2) format("woff2");font-display:swap}
 .qd-cols{display:grid;gap:24px;align-items:start}
+.qd-cols:first-child{padding-top:16px} /* aire bajo la cabecera; con el aviso de la demostración, ya lo pone él */
 .qd-cols>div{min-width:0}
-@media (min-width:960px){.qd-cols{grid-template-columns:minmax(320px,400px) minmax(0,1fr);gap:32px}.qd-cols>div:first-child{position:sticky;top:calc(var(--top) + 16px)}}
+@media (min-width:960px){.qd-cols{grid-template-columns:minmax(320px,400px) minmax(0,1fr);gap:32px}.qd-cols:first-child{padding-top:24px}.qd-cols>div:first-child{position:sticky;top:calc(var(--top) + 16px)}}
 .qd-small{margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.45}
 /* Móvil: primero, las quedadas. El formulario se abre con su botón. */
 
