@@ -43,7 +43,7 @@
  * solo lo ve el administrador.
  */
 import { sectionFile } from '../../_lib/section-file.js';
-import { autoLink, fichaOf, ownerOf } from '../../_lib/links.js';
+import { autoLink, fichaOf, ownerOf, roster } from '../../_lib/links.js';
 import { autoList, autoPublish, isTrusted } from '../../_lib/confianza.js';
 import { isHazard } from '../../../public/js/review-checks.js';
 import { noticePreference, notifyCommunityAccepted } from '../../_lib/community-notices.js';
@@ -348,16 +348,27 @@ const descentRow = (x) => ({ ...x, companions: JSON.parse(x.companions), albums:
 async function descentList(db, where, ...args) {
   return (await db.prepare(`SELECT id, sid, date AS day, companions, albums, data, status, created AS date, updated, credit, note, ${ANON} FROM descents WHERE ${where}`).bind(...args).all()).results.map(descentRow);
 }
-/** Personas con ficha pública: clave del nombre → id. */
+/**
+ * Personas con ficha pública: clave del nombre → { id, name }. También por sus «Variantes» de la hoja (un nombre antiguo, un apodo),
+ * para que cambiar el nombre de alguien no le quite lo apuntado desde la web. Manda el nombre público; una variante que vale
+ * para dos personas, o que es el nombre de otra sin ficha pública, no cuenta. Las variantes no salen nunca en la respuesta.
+ */
 async function publicPeople(request, env) {
   const r = await env.ASSETS.fetch(new URL('/data/companeros.json', request.url)).catch(() => null);
-  return r?.ok ? new Map((await r.json()).map((c) => [nameKey(c.name), c.id])) : null;
+  if (!r?.ok) return null;
+  const list = await r.json(), shown = new Map(list.map((c) => [c.id, { id: c.id, name: c.name }])), people = new Map(list.map((c) => [nameKey(c.name), shown.get(c.id)]));
+  let all = [];
+  try { all = (await roster(env.DB)).list; } catch (e) { if (!/no such table/i.test(String(e?.message))) throw e; } // sin datos de la hoja todavía
+  const owners = new Map();
+  for (const c of all) for (const k of new Set([c.name, ...(Array.isArray(c.variants) ? c.variants : [])].map(nameKey).filter(Boolean))) owners.set(k, owners.has(k) ? null : c.id);
+  for (const [k, id] of owners) if (!people.has(k) && shown.has(id)) people.set(k, shown.get(id));
+  return people;
 }
 async function allDescents(request, env, db) {
   const people = await publicPeople(request, env);
   if (!people) return json({ error: 'No se ha podido leer la lista de compañeros' }, 503);
   const list = await descentList(db, "status = 'ok' ORDER BY id");
-  return json({ descents: list.flatMap((x) => { const p = [...new Set(x.companions.map((n) => people.get(nameKey(n))).filter(Boolean))]; const f = x.albums.filter((u) => /^https:\/\/photos\.(app\.goo\.gl|google\.com)\//.test(u)); return sidsOf(x.sid, x.extra).map((sid) => ({ sid, d: x.day, p, po: x.companions.length - p.length, ...(f.length ? { f } : {}) })); }) });
+  return json({ descents: list.flatMap((x) => { const p = [...new Set(x.companions.map((n) => people.get(nameKey(n))?.id).filter(Boolean))]; const f = x.albums.filter((u) => /^https:\/\/photos\.(app\.goo\.gl|google\.com)\//.test(u)); return sidsOf(x.sid, x.extra).map((sid) => ({ sid, d: x.day, p, po: x.companions.filter((n) => !people.get(nameKey(n))).length, ...(f.length ? { f } : {}) })); }) });
 }
 async function publicDescents(request, env, db, sid) {
   if (!SID.test(sid)) return json({ error: 'tramo no válido' }, 400);
@@ -365,9 +376,9 @@ async function publicDescents(request, env, db, sid) {
   // Solo salen con su nombre quienes tienen ficha pública en «Compañeros»; el resto se cuenta sin nombrarlo.
   const people = (list.some((x) => x.companions.length) && await publicPeople(request, env)) || new Map();
   return json({ descents: list.map((x) => {
-    const crew = x.companions.map((n) => ({ n, id: people.get(nameKey(n)) })).filter((c) => c.id);
+    const crew = [...new Set(x.companions.map((n) => people.get(nameKey(n))).filter(Boolean))].map((c) => ({ n: c.name, id: c.id })); // con su nombre de ahora
     const { flow, time, feel, notes, portage, portages, hazards, minutes, craft } = x.extra;
-    return { d: x.day, crew, others: x.companions.length - crew.length, albums: x.albums, time, feel, notes, portage, portages, hazards, minutes, craft, flow: flow && { on: flow.on, v: flow.v, src: flow.src, name: flow.name } };
+    return { d: x.day, crew, others: x.companions.filter((n) => !people.get(nameKey(n))).length, albums: x.albums, time, feel, notes, portage, portages, hazards, minutes, craft, flow: flow && { on: flow.on, v: flow.v, src: flow.src, name: flow.name } };
   }) }, 200, { 'cache-control': 'public, max-age=60' });
 }
 
