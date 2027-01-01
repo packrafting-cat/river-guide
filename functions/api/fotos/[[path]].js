@@ -1,7 +1,7 @@
 /**
  * Fotos subidas desde la guía (functions/_lib/fotos.js).
  *   GET    /api/fotos?ctx=tramo:<id>       → { fotos } públicas
- *   GET    /api/fotos/como                 → { client, casa: 'socio' | 'app' | '', google, club, directo, app, socio, cuenta } cómo puede subir quien pregunta
+ *   GET    /api/fotos/como?ctx=            → { client, casa: 'socio' | 'app' | '', google, club, directo, app, socio, iba, cuenta } cómo puede subir quien pregunta. iba: consta en ese descenso
  *   GET    /api/fotos/mias · /ver/<id>     las suyas (con cid si no hay cuenta) y la imagen de las que no son públicas
  *   GET    /api/fotos/ocultas              → { k } las que el equipo ha escondido de la app: el final de su dirección
  *   GET    /api/fotos/tuyas                → { fotos } en las que el equipo ha dicho que sale quien pregunta · PUT { src } «no soy yo»: quita su nombre
@@ -21,6 +21,7 @@ import { googleOf } from '../../_lib/cuentas-google.js';
 import { activar, crearLlave, delegada, estadoLlave, olvidar, tokenSocio } from '../../_lib/google-socios.js';
 import { pasar } from '../../_lib/escudo.js';
 import { isTrusted } from '../../_lib/confianza.js';
+import { avisar, iba } from '../../_lib/fotos-descenso.js';
 import { isMember } from '../../_lib/references.js';
 import { clavesOcultas } from '../../_lib/ocultas.js';
 import { fotosDe, noSoyYo } from '../../_lib/fotos-tuyas.js';
@@ -86,7 +87,7 @@ export async function onRequest({ request, env, params }) {
       if (!que) return dar(await publicas(db, url.searchParams.get('ctx')));
       if (que === 'como') {
         const address = await google(), app = env.GOOGLE_CLIENT_SECRET && await cuentaApp(db);
-        return json({ client: env.GOOGLE_CLIENT_ID || '', casa: address ? 'socio' : app ? 'app' : '', google: address, club: await conectado(db, quien, address), directo: !!address && await delegada(db), app: !!app, socio, cuenta: !!who?.id });
+        return json({ client: env.GOOGLE_CLIENT_ID || '', casa: address ? 'socio' : app ? 'app' : '', google: address, club: await conectado(db, quien, address), directo: !!address && await delegada(db), app: !!app, socio, ...(url.searchParams.has('ctx') ? { iba: await iba(db, env, who?.id, url.searchParams.get('ctx')) } : {}), cuenta: !!who?.id });
       }
       if (que === 'mias') return json(quien ? await mias(db, quien) : { fotos: [] });
       if (que === 'ver' && id) return await ver(db, env, id, { quien, equipo: !!await allowed(request, env, 'fotos'), comunidad: !!await allowed(request, env, 'comunidad') }) || json({ error: 'no encontrado' }, 404);
@@ -99,9 +100,11 @@ export async function onRequest({ request, env, params }) {
       return m === 'POST' ? dar(await conectar(db, env, b.code, quien, address)) : m === 'DELETE' ? dar(await desconectar(db, env, quien)) : json({ error: 'método no permitido' }, 405);
     }
     const directa = socio || await isTrusted(db, quien); // sin revisión: socios y personas de confianza
+    // Quien iba en el descenso tampoco espera. De lo que sale sin revisar en un descenso se avisa al equipo, salvo que lo suba alguien del equipo.
+    const yo = { quien, who, socio: directa, suya: (ctx) => iba(db, env, who?.id, ctx), aviso: async (f) => { if (!who || who.role === 'user') await avisar(db, f).catch((e) => console.error('aviso de fotos:', e?.message)); } };
     if (m === 'POST' && que === 'subir' && !id) { const stop = await pasar(request, env, db, 'foto', { cid: quien }); if (stop) return stop; }
-    if (m === 'POST' && que === 'subir') return dar(id ? await cerrar(db, env, { quien, who, socio: directa }, id, b) : await abrir(db, env, { quien, who, ip: await ipOf(request), origin: url.origin, club: await conectado(db, quien, await google()) }, b));
-    if (m === 'PUT' && que && !id) return dar(await cambiar(db, env, { quien, who, socio: directa }, que, b));
+    if (m === 'POST' && que === 'subir') return dar(id ? await cerrar(db, env, yo, id, b) : await abrir(db, env, { quien, who, ip: await ipOf(request), origin: url.origin, club: await conectado(db, quien, await google()) }, b));
+    if (m === 'PUT' && que && !id) return dar(await cambiar(db, env, yo, que, b));
     if (m === 'DELETE' && que && !id) { const r = await quitar(db, env, quien, que); if (r.calendario && who?.id) await retirarSrc(db, who.id, r.calendario); if (r.persona) await quitarDePersona(db, r.persona, r.url, que); return dar(r.error ? r : { ok: true }); }
     return json({ error: 'no encontrado' }, 404);
   } catch (e) {

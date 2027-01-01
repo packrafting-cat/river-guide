@@ -2,7 +2,7 @@
 import { call } from '/js/passkey.js?v=3';
 import { entrar as pedirEntrada } from '/js/entrar.js?v=1';
 import { dataNote } from '/js/aviso-datos.js?v=1';
-import { montarSubida } from '/js/fotos.js?v=10';
+import { montarSubida } from '/js/fotos.js?v=11';
 import { ANYO, CIERRE, ENTREGA, MAX, MESES, TIPOS, conjunta, corto, largo, mesDe, talla, tipoDe } from '/js/calendario-fotos-modelo.js';
 
 const $ = (s) => document.querySelector(s), esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);

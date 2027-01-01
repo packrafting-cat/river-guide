@@ -12,8 +12,10 @@ import { linkBrowser } from '../functions/_lib/accounts.js';
 import { onRequest as comunidad } from '../functions/api/community/[[path]].js';
 import { pendingWork } from '../functions/_lib/digest.js';
 import { forgetToken, fotosDePropuesta, fotosOnDelete } from '../functions/_lib/fotos.js';
+import { ensureLinks } from '../functions/_lib/links.js';
+import { cuantas } from '../functions/_lib/fotos-descenso.js';
 import { olvidar } from '../functions/_lib/google-socios.js';
-import { CTX, fechaExif, paraVisor, reducir, siguiente } from '../public/js/fotos-modelo.js';
+import { CTX, fechaExif, idDescenso, paraVisor, reducir, siguiente } from '../public/js/fotos-modelo.js';
 
 const SITE = 'https://kayak-whitewater-river-guide.packrafting.cat', id = (n) => `DriveFile${String(n).padStart(24, '0')}`, CID = 'navegador-de-prueba-1234';
 const app = (x) => ({ ctx: 'tramo:x', type: 'image/jpeg', size: 5e6, web: 4e5, w: 4000, h: 3000, vis: 'si', ...x });
@@ -205,4 +207,21 @@ test('ficha de compañero: se comparte al aprobar la propuesta, y deja de estarl
   assert.equal((await go(a.id, 'ana', 'DELETE', {})).s, 200); assert.equal(ficha().gallery.length, 0); assert.ok(ficha().avatar);
   await go(d.id, 'ana', 'DELETE', {}); assert.equal(ficha().avatar, null);
   const e = await sube(); await pide('add-photo', [e.id]); await go(e.id, 'ana', 'DELETE', {}); assert.equal(lista().at(-1).status, 'rejected');
+});
+test('fotos de un descenso: quien iba las publica al momento y el equipo recibe un aviso; el resto, a revisión', async (t) => {
+  const { go, subir, sql, env, web } = await sitio(t); await ensureLinks(env.DB);
+  const cal = [{ d: '2026-12-13', r: 'Noguera Pallaresa', id: 't1', p: ['leo-ficha'], n: 1 }, { d: '2026-12-14', r: 'Ter', id: 't2', p: ['otra'] }, { d: '2026-12-15', r: 'Ter', id: 't2', p: ['leo-ficha'], v: 1 }];
+  env.ASSETS = { fetch: async (u) => Response.json(String(u).includes('calendar') ? cal : [{ id: 'jefe', name: 'Jefe', owner: true }]) };
+  sql.exec("INSERT INTO subs (endpoint, admin) VALUES ('https://push.test/1', 1)");
+  const avisos = () => sql.prepare("SELECT v FROM config WHERE k LIKE 'foto-aviso:%'").all().length, ctx = `descenso:${idDescenso('2026-12-13', 'Noguera Pallaresa')}`, una = async (as, x) => { const s = await subir(as, { ctx, ...x }); return [(await s.fin()).j.estado, s.a]; };
+  assert.equal(ctx, 'descenso:2026-12-13-noguera-pallaresa'); assert.equal(idDescenso('2026-12', 'Ter'), '');
+  assert.equal((await una('leo'))[0], 'rev', 'sin ficha enlazada no se sabe quién es'); assert.equal((await una(''))[0], 'rev'); assert.equal(avisos(), 0);
+  sql.exec("INSERT INTO account_fichas VALUES ('leo', 'leo-ficha', 'team', '')");
+  assert.equal((await go(`como?ctx=${ctx}`, 'leo')).j.iba, true); assert.equal((await go('como?ctx=descenso:2026-12-14-ter', 'leo')).j.iba, false); assert.equal((await go(`como?ctx=${ctx}`)).j.iba, false);
+  const [st, a] = await una('leo'); assert.equal(st, 'ok'); assert.ok(web(a).publica); await una('leo'); assert.equal(avisos(), 1, 'dos fotos, un aviso');
+  for (const c of ['descenso:2026-12-14-ter', 'descenso:2026-12-15-ter', 'tramo:t1']) assert.equal((await una('leo', { ctx: c }))[0], 'rev', c);
+  assert.equal((await una('edu'))[0], 'ok'); assert.equal(avisos(), 1, 'lo que sube el equipo no se avisa');
+  const [, p] = await una('leo', { vis: 'no', ctx: 'descenso:2026-12-14-ter' }); await go(p.id, 'leo', 'PUT', { vis: 'si' }); assert.equal(sql.prepare('SELECT estado FROM fotos WHERE id = ?').get(p.id).estado, 'rev', 'no se salta la revisión');
+  assert.deepEqual(await cuantas(env.DB, 'noguera-pallaresa'), { '2026-12-13': 3 }); assert.deepEqual(await cuantas(env.DB, 'pallaresa'), {});
+  delete env.ASSETS; assert.equal((await una('leo'))[0], 'rev', 'sin datos, a revisión');
 });

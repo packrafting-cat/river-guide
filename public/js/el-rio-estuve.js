@@ -18,7 +18,7 @@ const passkey = () => import('/js/passkey.js?v=3');
 const PRIVACY = '<a href="/privacidad/" target="_blank" rel="noopener">Privacidad</a>';
 /** Subir fotos de la salida, con el componente de siempre (fotos.js): las de socios salen ya y las demás, cuando el equipo las revisa. */
 async function upload(el, o, { demo, name = '', onDone = () => {} }) {
-  const m = await import('/js/fotos.js?v=10'); if (!el.isConnected) return;
+  const m = await import('/js/fotos.js?v=11'); if (!el.isConnected) return;
   m.montarSubida(el, { ctx: `descenso:${o.id}`, firma: name || null, alAcabar: onDone });
   if (!demo) return;
   el.classList.add('es-fake'); el.addEventListener('click', (e) => { if (e.target.closest('[data-go]')) { e.stopPropagation(); onDone([]); } }, true);

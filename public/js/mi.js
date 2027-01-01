@@ -17,7 +17,8 @@ import { mountDucks, pendingOuting } from './patos.js?v=2';
 import { mountGifts, mountRiver } from './regalos.js?v=1';
 import { gotasHtml } from './gotas.js?v=5';
 import { mountTuyas } from './fotos-tuyas.js?v=1';
-import { montarGaleria } from './fotos.js?v=10';
+import { montarGaleria } from './fotos.js?v=11';
+import { idDescenso } from './fotos-modelo.js?v=4';
 import { HAZARD } from './hazards.js?v=1';
 import { profileWizard } from './companion-wizard.js';
 
@@ -195,7 +196,7 @@ function bindMe() {
 const mountMyPhotos = (el, member) => new Promise((ok) => {
   el.innerHTML = '<h2>📷 Mis fotos</h2><div data-gal></div><p class="muted" data-uso hidden></p>';
   const peso = (n) => { const g = n >= 1e9; return `${(n / (g ? 1e9 : 1e6)).toLocaleString(document.documentElement.lang || 'es', { maximumFractionDigits: 1 })} ${g ? 'GB' : 'MB'}`; }, uso = el.querySelector('[data-uso]');
-  const sitio = (ctx) => { if (ctx === 'calendario') return { t: 'Calendario 2027', href: '/calendario-2027/#propias' }; const cp = /^persona:(.+)/.exec(ctx || '')?.[1]; if (cp) return { t: people.find((c) => c.id === cp)?.name || cp, href: `/companeros/${encodeURIComponent(cp)}/#cp-galeria` }; const out = /^descenso:((\d{4})-(\d\d)-(\d\d).*)/.exec(ctx || ''); if (out) return { t: `Remanso, ${out[4]}/${out[3]}/${out[2]}`, href: `/remanso/?salida=${encodeURIComponent(out[1])}` }; const id = /^tramo:(.+)/.exec(ctx || '')?.[1], s = id && index.get(id); return s ? { t: `${s.r} · ${s.s}`, href: `/?t=${encodeURIComponent(id)}` } : null; };
+  const sitio = (ctx) => { if (ctx === 'calendario') return { t: 'Calendario 2027', href: '/calendario-2027/#propias' }; const cp = /^persona:(.+)/.exec(ctx || '')?.[1]; if (cp) return { t: people.find((c) => c.id === cp)?.name || cp, href: `/companeros/${encodeURIComponent(cp)}/#cp-galeria` }; const out = /^descenso:((\d{4})-(\d\d)-(\d\d).*)/.exec(ctx || ''); const day = out && cal.find((e) => e.id && idDescenso(e.d, e.r) === out[1]); if (day) return { t: `${day.r}, ${out[4]}/${out[3]}/${out[2]}`, href: `/?t=${encodeURIComponent(day.id)}` }; if (out) return { t: `Remanso, ${out[4]}/${out[3]}/${out[2]}`, href: `/remanso/?salida=${encodeURIComponent(out[1])}` }; const id = /^tramo:(.+)/.exec(ctx || '')?.[1], s = id && index.get(id); return s ? { t: `${s.r} · ${s.s}`, href: `/?t=${encodeURIComponent(id)}` } : null; };
   montarGaleria(el.querySelector('[data-gal]'), { mias: true, max: 6, sitio, vacio: 'Todavía no has subido ninguna. Entra en la ficha de un tramo y pulsa «Añadir fotos».', alCargar: (r) => {
     el.hidden = !member && !r.fotos.length; uso.hidden = !r.uso;
     if (r.uso) uso.textContent = `Ocupan ${peso(r.uso)} de ${peso(r.max)}.`;

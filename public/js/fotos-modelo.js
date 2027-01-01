@@ -7,6 +7,9 @@ export const DRIVE_ID = /^[\w-]{20,100}$/;
 /** A qué va la foto. «prueba» solo se usa en /admin/galeria/; «propuesta» pasa a «tramo» cuando la ruta entra en la guía. */
 export const CTX = /^(?:prueba|calendario|(?:tramo|rio|descenso|persona|propuesta):[\w./-]{1,120})$/;
 
+/** «2026-12-13-ter»: un descenso es un río y un día, como una salida del Remanso (outings, el-rio-modelo.js). Sin día exacto, ''. */
+export const idDescenso = (d, rio) => (/^\d{4}-\d{2}-\d{2}$/.test(d || '') && rio ? `${d}-${String(rio).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-')}` : '');
+
 /** Fecha en que se hizo, de los datos EXIF de un JPEG (hora de la cámara, guardada como UTC), o null. b: los primeros bytes. */
 export function fechaExif(b) {
   const v = new DataView(b.buffer, b.byteOffset, b.byteLength), n = b.length;

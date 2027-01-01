@@ -6,8 +6,8 @@
  * Los estilos están en /css/fotos.css. A dónde va cada archivo: functions/_lib/fotos.js.
  */
 import { enviar } from './humano.js?v=1';
-import { LADO, LADO_CAL, MAX_ORIGINAL, MAX_WEB, TIPOS, fechaExif, paraVisor, reducir } from './fotos-modelo.js?v=3';
-import * as drive from './fotos-drive.js?v=2';
+import { LADO, LADO_CAL, MAX_ORIGINAL, MAX_WEB, TIPOS, fechaExif, paraVisor, reducir } from './fotos-modelo.js?v=4';
+import * as drive from './fotos-drive.js?v=3';
 import { openGallery } from './gallery.js?v=2';
 import { call } from './passkey.js?v=3';
 import { dataNote } from './aviso-datos.js?v=1';
@@ -28,6 +28,8 @@ async function api(path, method = 'GET', body) {
 }
 let modo;
 const como = () => modo ||= api('/como').catch((e) => { modo = null; throw e; });
+/** En un descenso se pregunta además si quien mira iba en él. */
+const comoEn = (ctx) => (String(ctx).startsWith('descenso:') ? api(`/como?ctx=${encodeURIComponent(ctx)}`) : como());
 /** ¿Es socio quien mira? De momento, las páginas públicas solo enseñan el botón de subir a los socios. */
 export const esSocio = async () => { const x = await como().catch(() => null); return !!x && (x.casa === 'socio' || (x.socio && !!x.casa)); };
 
@@ -43,7 +45,7 @@ async function copia(file, lado) {
 const fecha = async (f) => fechaExif(new Uint8Array(await f.slice(0, 256e3).arrayBuffer()));
 
 /** Botón «Añadir fotos», miniaturas con su estado y «Subir». Móvil: abre la galería del teléfono, con selección múltiple. Ordenador: también arrastrando. */
-/** nota: qué pasa con las fotos, si no es lo de siempre · vale(ancho, alto): si no, la foto se quita y sale el texto «noVale» · max: cuántas caben, un número o una función · alCambiar(cuántas hay) · alAcabar([{ id, w, h, t }]).
+/** nota: qué pasa con las fotos, si no es lo de siempre · vale(ancho, alto): si no, la foto se quita y sale el texto «noVale» · max: cuántas caben, un número o una función · alCambiar(cuántas hay) · alAcabar([{ id, w, h, t, estado }]).
  * firma: el nombre con el que salen, si quien sube no tiene cuenta pero ya ha dicho cómo se llama.
  * enForm: dentro de otro formulario. No tiene botón propio: las fotos se eligen y se mandan con enviar(ctx), cuando lo demás ya ha llegado. */
 export function montarSubida(el, { ctx, enForm = false, nota: texto = '', vale = null, noVale = '', max = Infinity, firma: conNombre = null, alCambiar = () => {}, alAcabar = () => {} }) {
@@ -68,7 +70,7 @@ export function montarSubida(el, { ctx, enForm = false, nota: texto = '', vale =
   const quedan = () => list.filter((x) => x.st !== 'ok');
   const nota = () => {
     if (!info) return;
-    $('[data-note]').textContent = !info.casa ? 'Ahora no se pueden subir fotos.' : texto || (info.casa === 'socio' || info.socio ? info.directo ? 'Se ven en la guía. Los originales se guardan en tu Drive del club, sin compartir.' : 'Se ven en la guía. Los originales no se comparten.' : 'Se ven en la guía cuando el equipo las revisa.');
+    $('[data-note]').textContent = !info.casa ? 'Ahora no se pueden subir fotos.' : texto || (info.casa === 'socio' || info.socio || info.iba ? info.directo ? 'Se ven en la guía. Los originales se guardan en tu Drive del club, sin compartir.' : 'Se ven en la guía. Los originales no se comparten.' : 'Se ven en la guía cuando el equipo las revisa.');
     $('[data-en]').hidden = !info.club || info.directo; $('[data-cta]').textContent = info.google; $('[data-fuera]').disabled = busy;
     $('.fsub-priv').hidden = !info.cuenta || enForm; input.disabled = !info.casa || busy; $('.fsub-add').classList.toggle('off', input.disabled);
   };
@@ -114,9 +116,9 @@ export function montarSubida(el, { ctx, enForm = false, nota: texto = '', vale =
     const av = (i, size) => (p) => { hecho[i] = p * size; bar.value = (hecho[0] + hecho[1]) / all; };
     const s = await api('/subir', 'POST', { ctx, casa, type: x.f.type, size: x.f.size, web: blob.size, w, h, t, vis, ...(firma === null ? {} : { firma }) });
     const web = await drive.mandar(s.web, blob, av(0, blob.size)), orig = await drive.mandar(s.orig, x.f, av(1, x.f.size));
-    await api(`/subir/${s.id}`, 'POST', { orig, web });
+    const r = await api(`/subir/${s.id}`, 'POST', { orig, web });
     estado(x, 'ok');
-    return { id: s.id, w, h, t };
+    return { id: s.id, w, h, t, estado: r.estado };
   }
   const aviso = (e) => { e.preventDefault(); };
   const despierta = async () => { try { lock = await navigator.wakeLock?.request('screen'); } catch { /* el móvil no deja */ } };
@@ -150,7 +152,7 @@ export function montarSubida(el, { ctx, enForm = false, nota: texto = '', vale =
     }));
     busy = false; removeEventListener('beforeunload', aviso); document.removeEventListener('visibilitychange', alVolver); lock?.release?.().catch(() => {}); lock = null;
     const mal = list.filter((x) => x.st === 'mal').length;
-    say(stop || (mal ? `${mal === 1 ? 'Una foto no se ha subido' : `${mal} fotos no se han subido`}. Pulsa «Reintentar».` : casa === 'app' && vis === 'si' && !info.socio ? '¡Gracias! Se verán cuando el equipo las revise.' : vis === 'no' ? 'Guardadas solo para ti. Están en «Mis fotos».' : bien === 1 ? 'Foto subida.' : 'Fotos subidas.'));
+    say(stop || (mal ? `${mal === 1 ? 'Una foto no se ha subido' : `${mal} fotos no se han subido`}. Pulsa «Reintentar».` : hechas.some((x) => x.estado === 'rev') ? '¡Gracias! Se verán cuando el equipo las revise.' : vis === 'no' ? 'Guardadas solo para ti. Están en «Mis fotos».' : bien === 1 ? 'Foto subida.' : 'Fotos subidas.'));
     if (bien) { for (const x of list.filter((y) => y.st === 'ok')) { URL.revokeObjectURL(x.url); x.li.remove(); } list = quedan(); } // ya salen en la galería
     pintar(); if (casa === 'socio' && !info.club && !enForm) explicar(true);
     if (bien) return alAcabar(hechas);
@@ -158,7 +160,7 @@ export function montarSubida(el, { ctx, enForm = false, nota: texto = '', vale =
   }
   /** firma: el nombre con el que salen, o '' si no quiere salir; null, el de su cuenta. En un formulario no se para a explicar nada: si el Drive del socio no está conectado, van al de la guía. */
   const enviar = (a, f = null) => { if (a) { ctx = a; firma = f; } espera = false; return quedan().length ? todas(info?.casa === 'socio' && !info.club ? 'app' : info?.casa) : undefined; };
-  como().then((x) => { info = x; pintar(); }).catch((e) => say(e.message));
+  comoEn(ctx).then((x) => { info = x; pintar(); }).catch((e) => say(e.message));
   return { anadir, enviar, hay: () => quedan().length > 0 };
 }
 
