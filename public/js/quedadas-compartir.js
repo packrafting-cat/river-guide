@@ -4,8 +4,6 @@ import { GRADES, longDay, shareText, whatsappUrl, whenOf } from './quedadas-mode
 import { isTeam } from './equipo.js?v=1';
 import { toNets } from './a-redes.js?v=1';
 
-/** Invitación al grupo: a quien ya está dentro, se lo abre. WhatsApp no deja llevar el mensaje escrito a un grupo, así que va copiado. */
-const GROUP = 'https://chat.whatsapp.com/Gr6aZIH90NG2Og97DxJjJm';
 /** Una web no puede pasarle la imagen a Instagram: en el móvil se abre la cámara de historias, con la imagen ya en la galería. */
 const INSTAGRAM = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'instagram://story-camera' : 'https://www.instagram.com/';
 const W = 1080, H = 1920, L = 84;
@@ -69,8 +67,12 @@ export async function drawStory(cv, m, today) {
 }
 
 const canShare = (file) => { try { return !!navigator.canShare?.({ files: [file] }); } catch { return false; } };
-/** Ventana para compartir. fresh: recién convocada. */
-export function openShare(m, { today, url, section = '', fresh = false }) {
+/**
+ * Ventana para compartir. fresh: recién convocada.
+ * group: invitación al grupo, que el servidor solo da a quien ha entrado; sin ella no sale el botón. A quien ya está dentro, se lo abre.
+ * WhatsApp no deja llevar el mensaje escrito a un grupo, así que va copiado.
+ */
+export function openShare(m, { today, url, section = '', group = '', fresh = false }) {
   const d = document.createElement('dialog'), text = shareText(m, today, url, section);
   d.className = 'qd-share';
   d.innerHTML = `<form method="dialog"><button class="qd-x" aria-label="Cerrar">×</button></form>
@@ -79,8 +81,8 @@ export function openShare(m, { today, url, section = '', fresh = false }) {
       <div class="qd-share-go">
         <button type="button" class="btn qd-ig" data-ig disabled>📸 <span>Historia de Instagram</span></button>
         <a class="btn qd-open" data-open href="${INSTAGRAM}"${INSTAGRAM.startsWith('https') ? ' target="_blank" rel="noopener"' : ''} hidden>↗ <span>Abrir Instagram</span></a>
-        <a class="btn wa-btn" data-group href="${GROUP}" target="_blank" rel="noopener">👥 <span>Grupo de WhatsApp</span></a>
-        <a class="btn" href="${esc(whatsappUrl(text))}" target="_blank" rel="noopener">💬 <span>Otro chat de WhatsApp</span></a>
+        ${group ? `<a class="btn wa-btn" data-group href="${esc(group)}" target="_blank" rel="noopener">👥 <span>Grupo de WhatsApp</span></a>` : ''}
+        <a class="btn${group ? '' : ' wa-btn'}" href="${esc(whatsappUrl(text))}" target="_blank" rel="noopener">💬 <span>Otro chat de WhatsApp</span></a>
         <a class="btn qd-fb" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">👍 <span>Facebook</span></a>
         <button type="button" class="btn" data-copy>🔗 <span>Copiar enlace</span></button>
         ${isTeam() ? '<button type="button" class="btn" data-nets disabled>🗓️ <span>Programar en redes</span></button>' : ''}
@@ -95,7 +97,8 @@ export function openShare(m, { today, url, section = '', fresh = false }) {
   const copy = async (t = url) => { try { await navigator.clipboard.writeText(t); return true; } catch { return false; } };
   d.querySelector('[data-copy]').onclick = async () => say(await copy() ? 'Enlace copiado.' : 'No se ha podido copiar.');
   // Se copia al pulsar, antes de que la pestaña del grupo se ponga delante.
-  d.querySelector('[data-group]').onclick = async () => say(await copy(text) ? 'Mensaje copiado: pégalo en el grupo.' : 'No se ha podido copiar.');
+  const toGroup = d.querySelector('[data-group]');
+  if (toGroup) toGroup.onclick = async () => say(await copy(text) ? 'Mensaje copiado: pégalo en el grupo.' : 'No se ha podido copiar.');
   const cv = d.querySelector('canvas');
   drawStory(cv, m, today).then(() => new Promise((ok) => { cv.toBlob(ok, 'image/jpeg', 0.92); })).then((blob) => {
     if (!blob) throw new Error('sin imagen');

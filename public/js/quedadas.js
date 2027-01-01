@@ -1,9 +1,9 @@
 // /quedadas/: «Hoy vamos a remar el río…». Convocar (exprés: tramo y día), apuntarse, coches y material, quién fue y «Tengo ganas de remar».
 // Reglas y textos: quedadas-modelo.js · servidor: functions/api/quedadas/ · nombres y textos de la gente: translate="no".
 import { ANYWHERE, GOTAS, GRADES, LIMITS, RULES, STATUS, calendarUrl, carsOf, daysTo, firstDay, leadOf, longDay, plusDays, shortDay, todayIn, whenOf } from './quedadas-modelo.js?v=3';
-import { demoCall, demoOn, role, setRole } from './quedadas-demo.js?v=2';
+import { demoCall, demoOn, role, setRole } from './quedadas-demo.js?v=3';
 import { reportButton, reportDialog } from './denuncia.js?v=1';
-import { openShare } from './quedadas-compartir.js?v=4';
+import { openShare } from './quedadas-compartir.js?v=5';
 import { call, login, supported } from './passkey.js?v=2';
 import { loadIndex, riverKey, sectionHref } from './tramo-existente.js?v=5';
 import { ensureLevels, flowInfo, flowOf } from './flow-levels.js';
@@ -177,7 +177,7 @@ async function enter() {
   try { await login(); const { account } = await call('me'); document.dispatchEvent(new CustomEvent('rg:cuenta', { detail: account })); await load(); }
   catch (e) { say(`${e.message}`, true); $('.qd-door')?.insertAdjacentHTML('beforeend', '<a class="btn" href="/mi/#cuenta">Crear una cuenta</a>'); }
 }
-const share = (m, fresh = false) => { const s = secOf(m.sid); openShare(m, { today, url: urlOf(m), section: s ? location.origin + sectionHref(s) : '', fresh }); };
+const share = (m, fresh = false) => { const s = secOf(m.sid); openShare(m, { today, url: urlOf(m), section: s ? location.origin + sectionHref(s) : '', group: data.me?.group || '', fresh }); };
 
 const ACTS = {
   new: () => { newOpen = true; $('.qd-cols').classList.add('is-new'); ($('#qd-q') || $('[data-form=new] .primary')).focus(); },

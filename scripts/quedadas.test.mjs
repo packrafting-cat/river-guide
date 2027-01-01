@@ -210,3 +210,14 @@ test('sin ser socio se propone: nadie la ve ni recibe aviso hasta que el equipo 
   assert.equal((await ask('rio-b')).s, 429, 'las descartadas también cuentan para el tope');
   const d = (await go('', 'eva', 'POST', { sid: 'rio-b', day: soon })).j.id; await deleteAccount(env.DB, 'eva'); assert.equal(state(d), 'rejected');
 });
+test('grupo de WhatsApp: el enlace solo lo recibe quien ha entrado, y solo lo cambia el equipo', async () => {
+  const { env, go } = await site(), url = 'https://chat.whatsapp.com/AbCdEfGhIjKlMnOpQrStUv';
+  assert.equal((await go('grupo', null, 'PUT', { url })).s, 401); assert.equal((await go('grupo', 'ana', 'PUT', { url })).s, 403);
+  env.DB.sql.prepare("UPDATE auth_users SET role = 'owner' WHERE id = 'leo'").run();
+  for (const bad of ['http://chat.whatsapp.com/AbCdEfGhIjKlMnOpQrStUv', 'https://chat.whatsapp.com.evil.test/AbCdEfGhIjKlMnOpQrStUv', 'javascript:alert(1)']) assert.equal((await go('grupo', 'leo', 'PUT', { url: bad })).s, 400, bad);
+  assert.equal((await go('', 'pau')).j.me.group, '');
+  assert.equal((await go('grupo', 'leo', 'PUT', { url: `${url}?s=cl&p=a` })).j.url, url);
+  assert.equal((await go('', 'pau')).j.me.group, url);
+  for (const p of ['', 'proximas']) assert.doesNotMatch(JSON.stringify((await go(p)).j), /whatsapp/);
+  await go('grupo', 'leo', 'PUT', { url: '' }); assert.equal((await go('', 'pau')).j.me.group, '');
+});

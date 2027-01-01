@@ -36,7 +36,7 @@ export async function demoCall(path, method, body, index) {
     const off = (n) => blocked.some((x) => x.name === n), leadName = (x) => x.people.find((p) => p.lead)?.name;
     const wait = meets.filter((x) => x.status === 'pending' && x.day >= today && (mod || x.mine));
     const list = meets.filter((x) => x.day >= today && !['done', 'pending', 'rejected'].includes(x.status) && !off(leadName(x))).sort((x, y) => x.day.localeCompare(y.day));
-    return role === 'fuera' ? { me: null, list: list.map(bare), recent: [], wants: [] } : { me: { member, direct }, pending: wait.map((x) => (mod ? { ...view({ ...x, mine: false }), place: x.place, map: x.map, hidden: false, mod: true } : view(x))), list: list.map(view).map((x) => ({ ...x, people: x.people.filter((p) => !off(p.name)) })), recent: meets.filter((x) => !list.includes(x) && !['pending', 'rejected'].includes(x.status) && meOf(x)).map(view), wants: member ? wants.filter((x) => !off(x.name)) : [], blocked };
+    return role === 'fuera' ? { me: null, list: list.map(bare), recent: [], wants: [] } : { me: { member, direct, group: 'https://chat.whatsapp.com/' }, pending: wait.map((x) => (mod ? { ...view({ ...x, mine: false }), place: x.place, map: x.map, hidden: false, mod: true } : view(x))), list: list.map(view).map((x) => ({ ...x, people: x.people.filter((p) => !off(p.name)) })), recent: meets.filter((x) => !list.includes(x) && !['pending', 'rejected'].includes(x.status) && meOf(x)).map(view), wants: member ? wants.filter((x) => !off(x.name)) : [], blocked };
   }
   if (a === 'bloqueos') {
     if (method === 'DELETE') { blocked = blocked.filter((x) => x.id !== Number(b)); return {}; }
