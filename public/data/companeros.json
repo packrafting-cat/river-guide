@@ -6,12 +6,12 @@
     "socio": true,
     "role": "socio",
     "owner": 1,
-    "descents": 428,
-    "days": 360,
+    "descents": 429,
+    "days": 361,
     "first": "2003-08-18",
     "last": "2026-12-30",
     "rivers": 134,
-    "km": 5141,
+    "km": 5139,
     "countries": [
       "España",
       "Portugal",
@@ -283,12 +283,12 @@
     "links": {
       "wikiloc": "https://www.wikiloc.com/wikiloc/user.do?id=749106"
     },
-    "descents": 33,
-    "days": 29,
+    "descents": 34,
+    "days": 30,
     "first": "2023-09-09",
     "last": "2026-07-02",
     "rivers": 20,
-    "km": 549,
+    "km": 547,
     "countries": [
       "España",
       "Marruecos",

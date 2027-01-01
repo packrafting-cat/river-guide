@@ -2931,9 +2931,9 @@
       "Lieser",
       "Saalach"
     ],
-    "days": 10,
-    "descents": 12,
-    "km": 196,
+    "days": 11,
+    "descents": 13,
+    "km": 194,
     "companions": [
       "borja-ramos",
       "grigori"
@@ -2969,7 +2969,7 @@
         "s": "T2 De Ura e Re a lago Koman (Lumi i Shales resorts)",
         "page": "/rios/lumi-i-shales/t2-de-ura-e-re-a-lago-koman-lumi-i-shales-resorts/",
         "g": "IV",
-        "k": 15.97,
+        "k": 13.44,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczOLbtXeOjonxzxlYtqLOd5p4pNSvwRKZgr-PrJ5fJAobls_faprSQrVcbpZqt6lKK1GXrXaMLC0cpGL5tqJLjM0SwJstXG8CETlKX2o9ME9ub2IDFNQ",
         "b": 1
       },
@@ -3226,14 +3226,13 @@
       {
         "d": "2025-08-17",
         "id": "lumi-i-shales-t1-de-nderlysaj-a-ura-e-re",
-        "k": 22,
+        "k": 12.4,
         "p": [
           "sergi-tur",
           "borja-ramos"
         ],
         "f": [
-          "https://photos.google.com/u/1/share/AF1QipOcEjJm8MnpW3SMw1EDqMp39mv-xzTVI1Kq1K77MlCTuoEKOM_YKrYZuoR_mZYBMg?hl=es&key=UjRCQnJ5U3FYb1hCUi1zQ1dySWstc2pzZjBlbzVR",
-          "https://photos.google.com/u/1/share/AF1QipODbKNc79dLJeI_tB4qNZbjTSEOjBQ_d-DEIswfpKxn0H__8RWxYvZj7qAeB2IJlQ?hl=es&key=QU5rR21sT3RvLTUyYmlIX3RMaVE5VnpmZXhyS19n"
+          "https://photos.google.com/u/1/share/AF1QipOcEjJm8MnpW3SMw1EDqMp39mv-xzTVI1Kq1K77MlCTuoEKOM_YKrYZuoR_mZYBMg?hl=es&key=UjRCQnJ5U3FYb1hCUi1zQ1dySWstc2pzZjBlbzVR"
         ]
       },
       {
@@ -3252,13 +3251,12 @@
       {
         "d": "2025-08-18",
         "id": "lumi-i-shales-t2-de-ura-e-re-a-lago-koman-lumi-i-shales-resorts",
-        "k": 0,
-        "v": 1,
+        "k": 7.5,
         "p": [
+          "sergi-tur",
           "borja-ramos"
         ],
         "f": [
-          "https://photos.google.com/u/1/share/AF1QipOcEjJm8MnpW3SMw1EDqMp39mv-xzTVI1Kq1K77MlCTuoEKOM_YKrYZuoR_mZYBMg?hl=es&key=UjRCQnJ5U3FYb1hCUi1zQ1dySWstc2pzZjBlbzVR",
           "https://photos.google.com/u/1/share/AF1QipODbKNc79dLJeI_tB4qNZbjTSEOjBQ_d-DEIswfpKxn0H__8RWxYvZj7qAeB2IJlQ?hl=es&key=QU5rR21sT3RvLTUyYmlIX3RMaVE5VnpmZXhyS19n"
         ]
       },
@@ -5036,7 +5034,7 @@
         "s": "De les Gorges de l'Infernet al pantano de Sautet",
         "page": "/rios/souloise/de-les-gorges-de-l-infernet-al-pantano-de-sautet/",
         "g": "IV",
-        "k": 10,
+        "k": 5,
         "im": "https://lh3.googleusercontent.com/pw/AP1GczP6YLZn517cCFJ-vNjDgCapU1XdLcKsGlBXElYuBlLcBBjXRwwD8IEVtAu7TQxeJI8Jhp1AvN6yKc3dW2rONnOQJBbEexbZqgiV4JfEeCTEpgFmORQwQIIN_L52j-rgItFrYWHdag_W-PGu8KPK8vR44w=w1600-h1600-no-gm",
         "b": 1
       },

@@ -9,7 +9,7 @@ import { baseLayer, mainLayers } from './fondos.js';
 import { getSettings, toTemp, fmtDist } from './settings.js?v=3';
 import { mountDescents } from './descensos.js?v=8';
 import { communityBar, communityBlock, supportBlock, bindCommunity } from './comunidad.js?v=7';
-import { riverProfile, gradeBucket } from './profile-clean.js?v=2';
+import { riverProfile, gradeBucket, hasEle } from './profile-clean.js?v=3';
 import { perfilWait, tiempoWait } from './silueta.js?v=1';
 import './grades.js?v=1'; // elegir la dificultad según la fuente
 import { hit } from './hit.js?v=3';
@@ -486,7 +486,7 @@ async function profile(trackP = trackPromise, ctx = data) {
   // Sin trazado por el cauce, una línea recta cruzaría montañas: solo se dan la altitud de
   // embarque y desembarque y la pendiente media con los km de la hoja.
   // Track GPS con altitud: perfil directo, sin pedir altitudes a nadie.
-  if (t?.ele && t.ele.length === t.coords?.length && t.ele.filter((e) => e != null).length > 5) {
+  if (t?.ele && t.ele.length === t.coords?.length && (hasEle(t.ele) || (ctx.kind && ctx.kind !== 'river'))) {
     // GPX grabado aguas arriba (split.rev, ajuste manual en track-split.mjs): se recorre al revés para que
     // el perfil vaya del embarque al desembarque y el río sea la parte que baja.
     const rev = !!ctx.split?.rev;

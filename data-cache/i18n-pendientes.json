@@ -1,6 +1,6 @@
 {
  "pages": 6247,
- "missing": 6287,
+ "missing": 6285,
  "list": [
   {
    "t": "Menú",
@@ -243,18 +243,6 @@
    "example": "/rios/agua-azul-shumulja/"
   },
   {
-   "t": "≈ 15 min",
-   "pages": 123,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/alagon/s7-el-batan-rincon-del-obispo/"
-  },
-  {
    "t": "White Water Pyrenees",
    "pages": 121,
    "langs": [
@@ -303,8 +291,20 @@
    "example": "/rios/ara/broto-fiscal/"
   },
   {
+   "t": "≈ 15 min",
+   "pages": 119,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/alagon/s7-el-batan-rincon-del-obispo/"
+  },
+  {
    "t": "≈ 10 min",
-   "pages": 118,
+   "pages": 112,
    "langs": [
     "en",
     "ca",
@@ -435,18 +435,6 @@
    "example": "/rios/ayasse/cascate-serquere-hone-rm626/"
   },
   {
-   "t": "≈ 20 min",
-   "pages": 78,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/alagon/camping-francia-cabaloria/"
-  },
-  {
    "t": "Packrafting.cat: II-III",
    "pages": 77,
    "langs": [
@@ -469,6 +457,18 @@
     "pl"
    ],
    "example": "/caudales/"
+  },
+  {
+   "t": "≈ 20 min",
+   "pages": 73,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/alagon/camping-francia-cabaloria/"
   },
   {
    "t": "Autoedición",
@@ -639,18 +639,6 @@
    "example": "/paises/francia/"
   },
   {
-   "t": "≈ 25 min",
-   "pages": 45,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/alagon/s5-valrio-arroyo-las-monjas/"
-  },
-  {
    "t": "Vanessa Boldú",
    "pages": 44,
    "langs": [
@@ -673,6 +661,18 @@
     "pl"
    ],
    "example": "/companeros/chris-cuozzo/"
+  },
+  {
+   "t": "≈ 25 min",
+   "pages": 42,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/alagon/s5-valrio-arroyo-las-monjas/"
   },
   {
    "t": "Haute-Savoie",
@@ -927,18 +927,6 @@
    "example": "/companeros/laia-vidal/"
   },
   {
-   "t": "≈ 30 min",
-   "pages": 34,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/alaknanda/t3-lower-alaknanda/"
-  },
-  {
    "t": "Augas de Galicia",
    "pages": 34,
    "langs": [
@@ -1083,18 +1071,6 @@
    "example": "/paises/"
   },
   {
-   "t": "≈ 35 min",
-   "pages": 31,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/ahansal/tramo-1-zahouit-ahansal-gite-catedrale/"
-  },
-  {
    "t": "La vida es silbar",
    "pages": 30,
    "langs": [
@@ -1119,6 +1095,18 @@
    "example": "/paises/"
   },
   {
+   "t": "≈ 30 min",
+   "pages": 29,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/alaknanda/t3-lower-alaknanda/"
+  },
+  {
    "t": "Cesar Pasadas",
    "pages": 28,
    "langs": [
@@ -1141,6 +1129,18 @@
     "pl"
    ],
    "example": "/companeros/javi-de-alicante/"
+  },
+  {
+   "t": "≈ 35 min",
+   "pages": 28,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/ahansal/tramo-1-zahouit-ahansal-gite-catedrale/"
   },
   {
    "t": "Canyon",
@@ -1657,18 +1657,6 @@
     "pl"
    ],
    "example": "/paises/"
-  },
-  {
-   "t": "≈ 40 min",
-   "pages": 20,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/alaknanda/t2-middle-alaknanda/"
   },
   {
    "t": "RiverMap: III",
@@ -2487,6 +2475,18 @@
    "example": "/paises/"
   },
   {
+   "t": "≈ 40 min",
+   "pages": 16,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/alaknanda/t2-middle-alaknanda/"
+  },
+  {
    "t": "Waldschlucht",
    "pages": 16,
    "langs": [
@@ -2763,18 +2763,6 @@
    "example": "/rios/ason/vegacorredor-gibaja/"
   },
   {
-   "t": "≈ 55 min",
-   "pages": 14,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/bhagirathi/t2-lower-bhagirathi-de-koteshwar-dam-to-devprayag-ganges/"
-  },
-  {
    "t": "AVP Sava (Bosnia)",
    "pages": 14,
    "langs": [
@@ -2893,18 +2881,6 @@
     "pl"
    ],
    "example": "/paises/"
-  },
-  {
-   "t": "≈ 50 min",
-   "pages": 13,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/alaknanda-ganges/dia-1-wet-ganges-expedition-india/"
   },
   {
    "t": "RiverMap: III (IV)",
@@ -3145,6 +3121,18 @@
     "pl"
    ],
    "example": "/paises/"
+  },
+  {
+   "t": "≈ 55 min",
+   "pages": 12,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/bhagirathi/t2-lower-bhagirathi-de-koteshwar-dam-to-devprayag-ganges/"
   },
   {
    "t": "Rivermap · Lower",
@@ -3601,6 +3589,18 @@
     "pl"
    ],
    "example": "/paises/"
+  },
+  {
+   "t": "≈ 50 min",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/rios/alaknanda-ganges/dia-1-wet-ganges-expedition-india/"
   }
  ]
 }

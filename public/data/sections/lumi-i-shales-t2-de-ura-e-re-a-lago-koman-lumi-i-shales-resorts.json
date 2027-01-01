@@ -7,17 +7,17 @@
   "area": "Valle de Lumi i Shales",
   "basin": "Drin",
   "basinChain": "Drin › Shala",
-  "putIn": "Inicio del track GPS",
-  "takeOut": "Lumi i Shales",
+  "putIn": "Ura e Re",
+  "takeOut": "Final del track GPS",
   "start": [
-    42.355,
-    19.77707
+    42.288453,
+    19.796827
   ],
   "end": [
-    42.2418,
-    19.80798
+    42.198032,
+    19.809281
   ],
-  "km": 15.97,
+  "km": 13.44,
   "duration": null,
   "transport": "Packraft MultiDay",
   "extra": {
@@ -69,6 +69,8 @@
   "date": "2025-08-18",
   "wikilocId": "227489472",
   "gpxId": "1icsSRRBx4UEoV4pMAUAcicMigbUTX74q",
+  "publicGpx": "https://kayak-whitewater-river-guide.packrafting.cat/data/gpx/lumi-i-shales-t2-de-ura-e-re-a-lago-koman-lumi-i-shales-resorts.gpx",
+  "publicKml": "https://kayak-whitewater-river-guide.packrafting.cat/data/gpx/lumi-i-shales-t2-de-ura-e-re-a-lago-koman-lumi-i-shales-resorts.kml",
   "flatwater": false,
   "verified": true,
   "done": true,
@@ -163,7 +165,6 @@
     "https://lh3.googleusercontent.com/pw/AP1GczMTuZDGQofoOh_rvO24vEPAWvhKheycWGQGYXecHg6aCahBm6pfyDC2XoYTOGQkfPATgZLcf3SkEyPyUCinkQZA3-wSpsE5qwhi0cvWNIaNCLKnLNpm"
   ],
   "albums": [
-    "https://photos.google.com/u/1/share/AF1QipOcEjJm8MnpW3SMw1EDqMp39mv-xzTVI1Kq1K77MlCTuoEKOM_YKrYZuoR_mZYBMg?hl=es&key=UjRCQnJ5U3FYb1hCUi1zQ1dySWstc2pzZjBlbzVR",
     "https://photos.google.com/u/1/share/AF1QipODbKNc79dLJeI_tB4qNZbjTSEOjBQ_d-DEIswfpKxn0H__8RWxYvZj7qAeB2IJlQ?hl=es&key=QU5rR21sT3RvLTUyYmlIX3RMaVE5VnpmZXhyS19n"
   ],
   "imageCaption": "Lumi i Shales Albania packrafting",
@@ -182,26 +183,22 @@
     "eauxVives": "https://www.eauxvives.org/fr/rivieres/voir/Lumi_i_Shales",
     "eauxVivesSection": "https://www.eauxvives.org/en/rivieres/voir/Lumi_i_Shales/parcours:3210",
     "video": "https://vimeo.com/319483561?fl=pl&fe=sh",
-    "photos": "https://photos.google.com/u/1/share/AF1QipOcEjJm8MnpW3SMw1EDqMp39mv-xzTVI1Kq1K77MlCTuoEKOM_YKrYZuoR_mZYBMg?hl=es&key=UjRCQnJ5U3FYb1hCUi1zQ1dySWstc2pzZjBlbzVR",
-    "photos2": "https://photos.google.com/u/1/share/AF1QipODbKNc79dLJeI_tB4qNZbjTSEOjBQ_d-DEIswfpKxn0H__8RWxYvZj7qAeB2IJlQ?hl=es&key=QU5rR21sT3RvLTUyYmlIX3RMaVE5VnpmZXhyS19n",
-    "gpx": "https://drive.google.com/uc?export=download&id=1icsSRRBx4UEoV4pMAUAcicMigbUTX74q",
-    "kml": "https://drive.google.com/uc?export=download&id=1lZa2M9gscrchozcZ1_MBmGd9_t5xHvgT"
+    "photos": "https://photos.google.com/u/1/share/AF1QipODbKNc79dLJeI_tB4qNZbjTSEOjBQ_d-DEIswfpKxn0H__8RWxYvZj7qAeB2IJlQ?hl=es&key=QU5rR21sT3RvLTUyYmlIX3RMaVE5VnpmZXhyS19n",
+    "gpx": "https://kayak-whitewater-river-guide.packrafting.cat/data/gpx/lumi-i-shales-t2-de-ura-e-re-a-lago-koman-lumi-i-shales-resorts.gpx",
+    "kml": "https://kayak-whitewater-river-guide.packrafting.cat/data/gpx/lumi-i-shales-t2-de-ura-e-re-a-lago-koman-lumi-i-shales-resorts.kml"
   },
   "companions": [
     "borja-ramos"
   ],
-  "auto": {
-    "start": "gpx",
-    "end": "gpx"
-  },
+  "auto": {},
   "points": [
     {
-      "type": "putin",
-      "name": "Ura e Re",
+      "type": "takeout",
+      "name": "Lumi i Shales",
       "grade": null,
-      "lat": 42.28842,
-      "lon": 19.79675,
-      "pk": 9.43,
+      "lat": 42.19991,
+      "lon": 19.80561,
+      "pk": 12.94,
       "desc": null,
       "src": "auto"
     }
@@ -212,7 +209,7 @@
   ],
   "countries": null,
   "track": {
-    "km": 15.97,
+    "km": 13.44,
     "matched": true,
     "source": "gpx"
   },
@@ -220,16 +217,16 @@
   "engagement": null,
   "split": null,
   "profile": {
-    "km": 15.1,
-    "drop": 275,
-    "grad": 18.3,
-    "top": 63.7,
+    "km": 13.4,
+    "drop": 122,
+    "grad": 9.1,
+    "top": 31.7,
     "src": "gpx"
   },
   "durationEst": {
-    "min": 3.5,
-    "max": 5,
-    "text": "3,5–5 h",
-    "basis": "pendiente media de 18,3 m/km y dificultad"
+    "min": 3,
+    "max": 4,
+    "text": "3–4 h",
+    "basis": "pendiente media de 9,1 m/km y dificultad"
   }
 }

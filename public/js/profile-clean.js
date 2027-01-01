@@ -13,6 +13,12 @@
 // En una ruta circular solo es río hasta el punto más bajo; la vuelta (a pie o en bici) se deja tal
 // cual, suavizada, y no cuenta para el desnivel ni la pendiente.
 
+/** ¿Trae altitud de verdad? Un GPX dibujado o de un reloj sin altímetro la lleva a cero: con menos de 1 m de diferencia no vale. */
+export function hasEle(e) {
+  const v = (e || []).filter((x) => x != null);
+  return v.length > 5 && v.reduce((m, x) => Math.max(m, x), -Infinity) - v.reduce((m, x) => Math.min(m, x), Infinity) >= 1;
+}
+
 /** Puntos a distancias iguales: d = km acumulados, e = altitud. */
 export function resampleProfile(d, e, n) {
   const total = d[d.length - 1];

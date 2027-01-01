@@ -14,7 +14,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { characterFacts } from '../public/js/caracter.js';
 import { durationHtml, transportHtml, splitHtml, trackFact, extraHtml, boatsHtml, booksSectionHtml, pointRows, pk2, keyPoints, authorHtml, reviewedHtml, spotifyHtml, topoHtml, loopBadge, riverMapNote } from '../public/js/tramo-info.js';
-import { shuttleHtml } from '../public/js/lanzadera.js';
+import { shuttleHtml, slowRoute } from '../public/js/lanzadera.js';
 import { gradeClass } from '../public/js/config.js';
 import { hazardBox, hazardInfo, hazardLine } from '../public/js/peligros.js';
 import { embedHtml } from '../public/js/incrustado.js';
@@ -106,7 +106,7 @@ export function creditsHtml(s) {
   else if (s.dataSource === 'slalom-fernando-alonso') li.push(`<b>Datos del tramo:</b> <a href="${SLALOM_MAP}" target="_blank" rel="noopener">mapa de canales de slalom</a> de Fernando Alonso Gutiérrez (2021), con permiso de su autor. Packrafting.cat aún no los ha comprobado.`);
   else li.push(`<b>Datos del tramo:</b> hoja de rutas de Packrafting.cat${s.author ? ` · ruta aportada por ${authorHtml(s.author)}` : ''}${s.reviewed ? ` · revisada por ${reviewedHtml(s.reviewed)}` : ''}.`);
   if (s.track) li.push(`<b>Trazado:</b> ${s.track.source === 'gpx' || s.links?.gpx ? `track GPS grabado en el descenso${s.links?.wikiloc ? ` (publicado en ${src('wikiloc', 'Wikiloc')})` : ''}` : `cauce de ${src('openstreetmap', 'OpenStreetMap')} © colaboradores de OpenStreetMap`}.`);
-  if (s.shuttle) li.push('<b>Logística:</b> distancia y tiempo calculados con OSRM (servidor de FOSSGIS) y datos de OpenStreetMap. <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Corregir el mapa</a>');
+  if (s.shuttle) li.push(`<b>Logística:</b> ${Object.entries(s.shuttle).every(([m, x]) => slowRoute(x, m)) ? 'distancia calculada' : 'distancia y tiempo calculados'} con OSRM (servidor de FOSSGIS) y datos de OpenStreetMap. <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Corregir el mapa</a>`);
   if (s.points?.some((p) => p.src === 'gpx')) li.push('<b>Rápidos y puntos:</b> waypoints del track grabado; el PK lo calcula la guía sobre el trazado.');
   const ext = [...new Set(Object.keys(s.links || {}).map((k) => LINK_SRC[k]).filter((id) => id && id !== 'wikiloc' && id !== s.dataSource))];
   if (ext.length) li.push(`<b>Información enlazada:</b> ${ext.map((id) => src(id)).join(', ')}. Solo enlazamos: el contenido es de cada fuente.`);
@@ -473,7 +473,7 @@ function sectionPage(s, siblings, t, site, rows = [], crewOf = () => []) {
   </main>
   <script type="application/json" id="tramo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=42"></script>');
+  ` + t.foot.replace('<script type="module" src="/js/guia.js"></script>', '<script type="module" src="/js/tramo.js?v=43"></script>');
 }
 
 /**
