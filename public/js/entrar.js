@@ -9,7 +9,7 @@ const lang = () => document.documentElement.lang.slice(0, 2);
 /** En las vistas previas no hay base de datos: se enseña entero sin enviar nada (entrar-demo.js). */
 const DEMO = /\.river-guide\.pages\.dev$/.test(location.hostname);
 let api = null;
-const load = async () => (api ||= DEMO ? (await import('./entrar-demo.js?v=1')).demo(passkey) : passkey);
+const load = async () => (api ||= DEMO ? (await import('./entrar-demo.js?v=2')).demo(passkey) : passkey);
 
 /** Con la passkey de este dispositivo, en un toque. → true si ha entrado; false si aquí no hay o no se puede saber. */
 export async function probar() {
@@ -22,13 +22,13 @@ export async function probar() {
  */
 export async function entrar({ status = null, extra = '', pintado = () => {}, dentro = () => {} } = {}) {
   let bad = '', now = status;
-  try { if (await probar()) { await dentro(); return { como: 'entra' }; } if (!now) now = DEMO ? { mail: true, signup: true, passkeys: true } : await (await load()).call('me'); } catch (x) { bad = x.message || 'Ahora mismo no se puede entrar. Prueba más tarde.'; }
+  try { if (await probar()) { if (DEMO) { alert('Vista previa: has entrado con la huella. Aquí no queda ninguna sesión abierta.'); return null; } await dentro(); return { como: 'entra' }; } if (!now) now = DEMO ? { mail: true, signup: true, passkeys: true } : await (await load()).call('me'); } catch (x) { bad = x.message || 'Ahora mismo no se puede entrar. Prueba más tarde.'; }
   return new Promise((ok) => {
     const d = document.createElement('dialog'); let r = null;
     d.className = 'push-dialog acct-dialog'; d.setAttribute('aria-labelledby', 'acct-t');
     d.innerHTML = `<form method="dialog" class="pd-close"><button aria-label="Cerrar">×</button></form><div data-in></div>${extra}`;
     d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
-    d.onclose = () => { d.remove(); ok(r); }; // cerrar a medias, ya dentro, también es haber entrado
+    d.onclose = () => { d.remove(); if (DEMO && r) alert('Vista previa: ha funcionado. Aquí no queda ninguna sesión abierta.'); ok(DEMO ? null : r); }; // cerrar a medias, ya dentro, también es haber entrado
     document.body.append(d); pintado(d); d.showModal();
     const box = d.querySelector('[data-in]');
     if (bad) { box.innerHTML = `<h2 id="acct-t">Entrar en la guía</h2><p class="en-msg" role="alert">${esc(bad)}</p>`; return; }

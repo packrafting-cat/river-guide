@@ -39,7 +39,7 @@ test('los textos de la cabecera están en todos los idiomas', async () => {
 
 test('la pantalla de «Entrar» está en todos los idiomas y no pregunta el alias', async () => {
   const src = (await readFile(new URL('../public/js/entrar.js', import.meta.url), 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '');
-  const texts = [...new Set([...src.matchAll(/>([A-ZÁ¿¡][^<>$`{}]{4,})</g), ...src.matchAll(/(?:Error|say|H)\('([^']+)'/g), ...src.matchAll(/\['([^']+)', '([^']*)'\]/g)].flatMap((m) => m.slice(1)).map((t) => t?.trim()).filter((t) => t && !t.startsWith('Responsable')))];
+  const texts = [...new Set([...src.matchAll(/>([A-ZÁ¿¡][^<>$`{}]{4,})</g), ...src.matchAll(/(?:Error|say|H)\('([^']+)'/g), ...src.matchAll(/\['([^']+)', '([^']*)'\]/g)].flatMap((m) => m.slice(1)).map((t) => t?.trim()).filter((t) => t && !t.startsWith('Responsable') && t !== 'NotAllowedError'))];
   assert.ok(texts.length >= 25 && !texts.some((t) => /alias/.test(t)), String(texts.length));
   for (const l of ['en', 'ca', 'fr', 'it', 'pl']) { const d = JSON.parse(await readFile(new URL(`../public/i18n/${l}.json`, import.meta.url), 'utf8')); for (const t of texts) assert.ok(d[t] || ui3.some((r) => r[0] === t), `${l}: ${t}`); }
 });
