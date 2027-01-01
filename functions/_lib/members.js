@@ -83,6 +83,24 @@ export async function memberConfirmed(db, env, uid, idx, t) {
   const row = await db.prepare(`SELECT * FROM socios WHERE idx IN (${marks(idx)}) AND accepted IS NULL`).bind(...idx).first();
   if (row) await settle(db, env, row, uid, t, false);
 }
+/**
+ * Alguien ha demostrado, con un código, que es suyo el email de una invitación: estrena la cuenta preparada, sin necesitar el enlace.
+ * → { uid }, { taken: true } si esa invitación ya se aceptó, o null si el email no es de ningún socio.
+ */
+export async function memberByEmail(db, env, idx, t) {
+  await ensureMembers(db);
+  const row = await db.prepare(`SELECT * FROM socios WHERE idx IN (${marks(idx)})`).bind(...idx).first();
+  if (!row) return null;
+  if (row.accepted) return { taken: true };
+  const uid = row.uid || random(16);
+  await db.batch([
+    db.prepare("INSERT OR IGNORE INTO auth_users (id, name, role, status, created) VALUES (?, ?, 'user', 'invited', ?)").bind(uid, row.name, t),
+    db.prepare("UPDATE auth_users SET status = 'active' WHERE id = ? AND role = 'user' AND status = 'invited'").bind(uid),
+    db.prepare('DELETE FROM auth_invites WHERE user_id = ?').bind(uid), // los enlaces enviados ya no abren esta cuenta
+  ]);
+  await settle(db, env, row, uid, t, true);
+  return { uid };
+}
 /** ¿Es una invitación de socio sin estrenar? → { name, email } */
 export async function memberInvite(db, env, uid) {
   await ensureMembers(db);

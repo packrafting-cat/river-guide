@@ -14,11 +14,15 @@ export const CAPS = {
   /** Confirmar direcciones e invitar, juntos, no pueden gastar lo reservado para recuperar cuentas. */
   verifyDay: 100,
   /** Por dirección en 24 horas, cada tipo por su lado: confirmar no puede dejar a nadie sin recuperar su cuenta. */
-  address: { verify: 5, recover: 3, invite: 3, gwelcome: 3, gremind: 3, approved: 5, companion: 2, askphotos: 1, yourphotos: 1, alta: 1, home: 2 },
+  address: { verify: 5, recover: 3, code: 8, invite: 3, gwelcome: 3, gremind: 3, approved: 5, companion: 2, askphotos: 1, yourphotos: 1, alta: 1, home: 2 },
   /** Por conexión. */
   ipHour: 10,
+  /** Códigos para entrar: en un encuentro mucha gente comparte la misma wifi. */
+  ipCodes: 40,
 };
 const WARN = 0.8;
+/** Los que hacen falta para entrar: tienen sitio reservado. */
+const ACCESS = ['recover', 'code'];
 
 export const mailReady = (env) => !!(env.MAILJET_API_KEY && env.MAILJET_SECRET_KEY && env.MAIL_FROM && /(^|,)\s*\d+:[^,]{32,}/.test(env.EMAIL_SECRET || ''));
 
@@ -30,17 +34,17 @@ export const MAIL_TABLES = [
 ];
 
 /** Intentos por conexión, haya o no haya envío. */
-export async function tryAllowed(db, ip, t) {
+export async function tryAllowed(db, ip, t, max = CAPS.ipHour) {
   if (!ip) return true;
   await db.prepare('DELETE FROM mail_tries WHERE at <= ?').bind(t - 3600).run();
-  return !!await db.prepare('INSERT INTO mail_tries (at, ip) SELECT ?1, ?2 WHERE (SELECT COUNT(*) FROM mail_tries WHERE ip = ?2) < ?3 RETURNING at').bind(t, ip, CAPS.ipHour).first();
+  return !!await db.prepare('INSERT INTO mail_tries (at, ip) SELECT ?1, ?2 WHERE (SELECT COUNT(*) FROM mail_tries WHERE ip = ?2) < ?3 RETURNING at').bind(t, ip, max).first();
 }
 
 const dayStart = (t) => t - (t % 86400);
 /** ¿Queda sitio hoy para este tipo de email? */
 export async function roomFor(db, kind, t) {
-  const n = await db.prepare("SELECT COUNT(*) AS month, SUM(at >= ?1) AS day, SUM(at >= ?1 AND kind <> 'recover') AS verify FROM mail_log WHERE at > ?2").bind(dayStart(t), t - 31 * 86400).first();
-  return n.month < CAPS.month && (n.day || 0) < CAPS.day && (kind === 'recover' || (n.verify || 0) < CAPS.verifyDay);
+  const n = await db.prepare("SELECT COUNT(*) AS month, SUM(at >= ?1) AS day, SUM(at >= ?1 AND kind NOT IN ('recover', 'code')) AS verify FROM mail_log WHERE at > ?2").bind(dayStart(t), t - 31 * 86400).first();
+  return n.month < CAPS.month && (n.day || 0) < CAPS.day && (ACCESS.includes(kind) || (n.verify || 0) < CAPS.verifyDay);
 }
 /** Aparta un envío en una sola instrucción, para que dos a la vez no se pasen del tope. → id, o null si no cabe. */
 async function reserve(db, kind, who, t) {
@@ -48,7 +52,7 @@ async function reserve(db, kind, who, t) {
   const r = await db.prepare(`INSERT INTO mail_log (at, kind, who) SELECT ?1, ?2, ?3
     WHERE (SELECT COUNT(*) FROM mail_log WHERE at > ?1 - 2678400) < ?5
       AND (SELECT COUNT(*) FROM mail_log WHERE at >= ?4) < ?6
-      AND (?2 = 'recover' OR (SELECT COUNT(*) FROM mail_log WHERE at >= ?4 AND kind <> 'recover') < ?7)
+      AND (?2 IN ('recover', 'code') OR (SELECT COUNT(*) FROM mail_log WHERE at >= ?4 AND kind NOT IN ('recover', 'code')) < ?7)
       AND (SELECT COUNT(*) FROM mail_log WHERE at > ?1 - 86400 AND who = ?3 AND kind = ?2 AND failed = 0) < ?8
     RETURNING id`).bind(t, kind, who, dayStart(t), CAPS.month, CAPS.day, CAPS.verifyDay, CAPS.address[kind]).first();
   return r?.id || null;
@@ -71,6 +75,15 @@ const TEXT = {
     it: ['Recupera il tuo account', 'Apri questo link sul dispositivo con cui vuoi accedere a The River Guide. Vale 30 minuti e una sola volta. Al termine, i dispositivi precedenti non avranno più accesso.', 'Recupera il mio account'],
     pl: ['Odzyskaj swoje konto', 'Otwórz ten link na urządzeniu, na którym chcesz logować się do The River Guide. Działa przez 30 minut i tylko raz. Potem poprzednie urządzenia stracą dostęp.', 'Odzyskaj moje konto'],
   },
+};
+/** Código para entrar: [asunto, frase, cuánto vale, no lo compartas]. */
+const CODE = {
+  es: ['{c} es tu código', 'Escribe este código en The River Guide para entrar:', 'Vale 10 minutos y una sola vez.', 'No se lo des a nadie: quien lo tenga puede entrar en tu cuenta. Nunca te lo pediremos.'],
+  en: ['{c} is your code', 'Type this code in The River Guide to sign in:', 'It works once, for 10 minutes.', 'Do not share it: anyone who has it can sign in to your account. We will never ask you for it.'],
+  ca: ['{c} és el teu codi', 'Escriu aquest codi a The River Guide per entrar:', 'Val 10 minuts i un sol cop.', 'No el donis a ningú: qui el tingui pot entrar al teu compte. Mai no te’l demanarem.'],
+  fr: ['{c} est votre code', 'Saisissez ce code dans The River Guide pour vous connecter :', 'Il est valable 10 minutes et une seule fois.', 'Ne le donnez à personne : il permet d’entrer dans votre compte. Nous ne vous le demanderons jamais.'],
+  it: ['{c} è il tuo codice', 'Scrivi questo codice in The River Guide per accedere:', 'Vale 10 minuti e una sola volta.', 'Non darlo a nessuno: chi lo ha può entrare nel tuo account. Non te lo chiederemo mai.'],
+  pl: ['{c} to Twój kod', 'Wpisz ten kod w The River Guide, aby się zalogować:', 'Działa przez 10 minut i tylko raz.', 'Nie podawaj go nikomu: kto go ma, może wejść na Twoje konto. Nigdy o niego nie poprosimy.'],
 };
 const IGNORE = {
   es: 'Si no lo has pedido tú, ignora este email: no pasará nada.', en: 'If you did not ask for this, ignore this email: nothing will happen.',
@@ -198,13 +211,21 @@ const HOME = {
 };
 const SHOWN = 10; // descensos en un mismo email
 
-export function compose(kind, lang, url, { name = '', google = '', again = false, route = '', edit = false, trips = [], prefs = '', first = false, live = false } = {}) {
+export function compose(kind, lang, url, { name = '', google = '', again = false, route = '', edit = false, trips = [], prefs = '', first = false, live = false, code = '' } = {}) {
   if (kind === 'home') {
     const l = Object.hasOwn(HOME, lang) ? lang : mailLang(lang) === 'es' ? 'es' : 'en', [subject, hello, what, why, how, button, shown, foot] = HOME[l], hi = hello.replace('{n}', () => name), text = [what, why.replace('{r}', () => route), how, ...(live ? [shown] : [])];
     return {
       Subject: subject.replace('{r}', () => route),
       TextPart: `${hi}\n\n${text.join('\n\n')}\n\n${button}: ${url}\n\n${foot}\n\nSergi, Packrafting.cat`,
       HTMLPart: `<div lang="${l}" style="font:16px/1.5 sans-serif;color:#1d2b33;max-width:520px"><p>${esc(hi)}</p>${text.map((p) => `<p>${esc(p)}</p>`).join('')}<p><a href="${esc(url)}" style="display:inline-block;background:#0d5f82;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none">${button}</a></p><p style="font-size:14px;color:#52626c">${foot}</p><p>Sergi, Packrafting.cat</p></div>`,
+    };
+  }
+  if (kind === 'code') {
+    const l = mailLang(lang), [subject, line, time, warn] = CODE[l], small = 'font-size:14px;color:#52626c';
+    return {
+      Subject: `${subject.replace('{c}', () => code)} · The River Guide`,
+      TextPart: `${line}\n\n${code}\n\n${time}\n\n${warn}\n\n${IGNORE[l]}\n\nThe River Guide · Packrafting.cat`,
+      HTMLPart: `<div lang="${l}" style="font:16px/1.5 sans-serif;color:#1d2b33;max-width:520px"><p>${line}</p><p style="font-size:34px;font-weight:700;letter-spacing:6px;margin:16px 0">${code}</p><p>${time}</p><p style="${small}">${warn}</p><p style="${small}">${IGNORE[l]}</p><p style="${small}">The River Guide · Packrafting.cat</p></div>`,
     };
   }
   if (kind === 'companion') {

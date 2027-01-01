@@ -837,3 +837,67 @@ test('cuentas de socio: lo pegado se empareja por nombre completo', () => {
   const r = readAccounts('eva mar soler, EvaMar\nLeo Mar\tleo@packrafting.cat\nAna Sol, ana\nEva, eva\nLeo Mar, leo@gmail.com\n\nEva Mar Soler, otra', people);
   assert.deepEqual(r.list, [{ id: '1', name: 'Éva Mar Soler', google: 'evamar@packrafting.cat', was: '' }]); assert.equal(r.same, 1); assert.equal(r.bad.length, 4);
 });
+
+// ------------------------------------------------------------------ entrar con un código por email
+const pin = (x) => x.m.Subject.match(/^(\d{6}) /)[1];
+/** Pide un código y lo escribe, como haría una persona. */
+async function byCode(env, sent, email, { go = browser(env), ...more } = {}) {
+  const a = await go('code', 'POST', { email, ...more }); if (a.s !== 200) return { go, r: a };
+  return { go, ticket: a.j.ticket, r: await go('code/verify', 'POST', { ticket: a.j.ticket, code: pin(sent.at(-1)) }) };
+}
+test('código: crea la cuenta, y desde otro dispositivo entra en la misma sin cortar nada', async (t) => {
+  const sent = mailbox(t), env = mailSite(), one = await byCode(env, sent, ' Marta.Puig+rio@Example.com ');
+  assert.deepEqual(one.r.j, { ok: true, como: 'nueva', name: 'marta.puig', passkey: true }); assert.match(one.go.cookie, /Max-Age=31536000;/);
+  let me = (await one.go('me')).j; assert.deepEqual([me.account.name, me.account.email, me.account.devices, me.account.staff, me.areas, me.user], ['marta.puig', 'm•••@example.com', 0, false, [], null]);
+  const two = await byCode(env, sent, 'marta.puig+rio@example.com'); assert.equal(two.r.j.como, 'entra'); assert.equal(count(env, 'auth_users'), 1);
+  assert.equal((await one.go('me')).j.account.name, 'marta.puig', 'la primera sesión sigue');
+  assert.equal((await two.go('code', 'POST', { email: 'x@example.com' })).s, 409); assert.equal((await byCode(env, sent, 'no vale')).r.s, 400);
+  // Guarda la passkey y la próxima vez entra con ella.
+  const dev = await device(), o = await two.go('passkey/options', 'POST', {}); assert.equal((await two.go('passkey/verify', 'POST', { credential: await dev.create(o.j.publicKey), label: 'Móvil' })).s, 201);
+  const again = browser(env); assert.equal((await enter(again, dev)).s, 200); assert.equal((await again('me')).j.account.devices, 1);
+  await one.go('logout/otros', 'POST', {}); assert.deepEqual([(await one.go('me')).j.account.devices, (await two.go('me')).j.account, (await again('me')).j.account], [1, null, null]);
+  assert.ok(!/example\.com/.test(dumpOf(env)), 'el email no está en claro');
+});
+test('código: quitar el dispositivo corta también la sesión que guardó en él la passkey', async (t) => {
+  const sent = mailbox(t), env = mailSite(), a = await byCode(env, sent, 'a@example.com'), b = await byCode(env, sent, 'a@example.com');
+  for (const go of [a.go, b.go]) { const o = await go('passkey/options', 'POST', {}); await go('passkey/verify', 'POST', { credential: await (await device()).create(o.j.publicKey) }); }
+  assert.equal((await a.go('passkey/options', 'POST', {})).j.code, 'full'); assert.equal((await byCode(env, sent, 'a@example.com')).r.j.passkey, false, 'sin sitio, no se ofrece');
+  const d = (await a.go('devices')).j.devices.find((x) => !x.current); await a.go(`devices/${d.id}`, 'DELETE'); assert.equal((await b.go('me')).j.account, null);
+});
+test('código: cinco intentos, diez minutos, una vez y solo con su resguardo', async (t) => {
+  const sent = mailbox(t), env = mailSite(), go = browser(env), ask = async () => { const { j } = await go('code', 'POST', { email: 'a@example.com' }); return { ticket: j.ticket, code: pin(sent.at(-1)) }; }, bad = (c) => String((Number(c) + 1) % 1e6).padStart(6, '0');
+  let c = await ask(); for (let i = 1; i <= 5; i++) assert.equal((await go('code/verify', 'POST', { ...c, code: bad(c.code) })).j.code, i < 5 ? 'wrong' : 'old'); assert.equal((await go('code/verify', 'POST', c)).j.code, 'old', 'ya ni el bueno');
+  c = await ask(); env.DB.sql.exec('UPDATE auth_codes SET expires = expires - 601'); assert.equal((await go('code/verify', 'POST', c)).j.code, 'old');
+  c = await ask(); const other = await ask(); assert.equal((await go('code/verify', 'POST', { ticket: other.ticket, code: c.code === other.code ? bad(c.code) : c.code })).j.code, 'wrong', 'cada código, con su navegador');
+  for (const x of [{}, { ticket: 'x', code: c.code }, { ticket: 'a'.repeat(43), code: c.code }]) assert.equal((await go('code/verify', 'POST', x)).s, 410);
+  assert.ok(!dumpOf(env).includes(c.ticket) && !dumpOf(env).includes(`"${c.code}"`), 'en la base de datos no hay nada con lo que entrar'); assert.equal(count(env, 'auth_users'), 0);
+  const all = await Promise.all([1, 2, 3].map(() => browser(env)('code/verify', 'POST', c))); assert.equal(all.filter((x) => x.s === 200).length, 1, 'a la vez, solo uno');
+});
+test('código: un socio invitado estrena su cuenta, sin buscar la invitación; los enlaces dejan de valer', async (t) => {
+  const sent = mailbox(t), env = mailSite(), { go } = await person(env, 'owner');
+  await go('socios', 'POST', { people: [eva, { ...eva, name: 'Pau Ros', email: 'pau@example.com', paid: false }] }); const p = (await go('socios')).j.people.find((x) => x.name === eva.name); await go(`socios/${p.id}/send`, 'POST', {}); const link = sent[0].code;
+  const who = await browser(env)('code', 'POST', { email: 'nadie@example.com' }), soc = await browser(env)('code', 'POST', { email: 'eva@example.com' }); assert.deepEqual([who.s, Object.keys(who.j)], [soc.s, Object.keys(soc.j)], 'antes del código no se sabe quién es socio');
+  const e = await byCode(env, sent, 'eva@example.com'); assert.deepEqual([e.r.j.como, e.r.j.name], ['socio', 'Eva Mar Soler']); assert.equal((await e.go('me')).j.account.email, 'e•••@example.com');
+  assert.equal(count(env, "ref_honors WHERE kind = 'socio'"), 1); assert.equal((await accept(env, link)).r.s, 410);
+  const n = await byCode(env, sent, 'pau@example.com'); assert.equal(n.r.j.como, 'socio', 'aunque no se le hubiera enviado'); assert.equal(count(env, 'ref_honors'), 1, 'sin cuota pagada, sin marca');
+  assert.ok((await go('socios')).j.people.every((x) => x.state === 'accepted')); assert.equal((await byCode(env, sent, 'eva@example.com')).r.j.como, 'entra');
+  // Aceptó por WhatsApp: el email de la lista no está comprobado y no abre su cuenta.
+  await go('socios', 'POST', { people: [{ ...eva, name: 'Noa', email: 'noa@example.com' }] }); const q = (await go('socios')).j.people.find((x) => x.name === 'Noa'), wa = (await go(`socios/${q.id}/link`, 'POST', {})).j.text.match(/#socio=([\w-]{43})/)[1];
+  assert.equal((await accept(env, wa)).r.s, 201); assert.equal((await byCode(env, sent, 'noa@example.com')).r.j.code, 'taken');
+});
+test('código: nunca abre administración, y lo delicado pide confirmar otra vez', async (t) => {
+  const sent = mailbox(t), env = mailSite(), a = await byCode(env, sent, 'a@example.com');
+  env.DB.sql.exec('UPDATE auth_sessions SET verified = 5'); assert.equal((await a.go('email', 'DELETE')).j.code, 'verify'); assert.equal((await a.go('passkey/options', 'POST', {})).j.code, 'verify');
+  const own = (await a.go('code/own', 'POST', {})).j; assert.equal(own.sent, 'a•••@example.com');
+  assert.equal((await browser(env)('code/verify', 'POST', { ticket: own.ticket, code: pin(sent.at(-1)) })).s, 410, 'no sirve para entrar');
+  const own2 = (await a.go('code/own', 'POST', {})).j; assert.equal((await a.go('code/verify', 'POST', { ticket: own2.ticket, code: pin(sent.at(-1)) })).s, 200); assert.equal((await a.go('passkey/options', 'POST', {})).s, 200);
+  env.DB.sql.exec("UPDATE auth_users SET role = 'owner'"); assert.deepEqual([(await a.go('me')).j.user, (await a.go('users')).s], [null, 401], 'si pasa al equipo, su sesión por código se acaba');
+  assert.equal((await byCode(env, sent, 'a@example.com')).r.j.code, 'staff');
+  assert.equal((await browser(openSite())('code', 'POST', { email: 'a@example.com' })).s, 503);
+  const shut = { ...mailSite(), ACCOUNTS: '' }; assert.equal((await byCode(shut, sent, 'n@example.com')).r.j.code, 'closed');
+});
+test('código: tope por dirección, y textos en seis idiomas', async (t) => {
+  const sent = mailbox(t), env = mailSite(); for (let i = 0; i < CAPS.address.code; i++) assert.equal((await browser(env)('code', 'POST', { email: 'a@example.com' })).s, 200);
+  assert.equal((await browser(env)('code', 'POST', { email: 'a@example.com' })).j.code, 'address'); assert.equal(sent.length, CAPS.address.code); assert.equal(count(env, 'auth_codes'), CAPS.address.code, 'sin envío no queda código');
+  for (const l of ['es', 'en', 'ca', 'fr', 'it', 'pl']) { const m = compose('code', l, '', { code: '012345' }); assert.ok(m.Subject.startsWith('012345 ') && m.TextPart.includes('012345') && m.HTMLPart.includes(`lang="${l}"`)); }
+});

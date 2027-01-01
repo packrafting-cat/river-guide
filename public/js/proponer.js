@@ -152,19 +152,19 @@ function showMine(list) {
   document.querySelectorAll('#pp-mine .pp-proposal').forEach((row, i) => mountProposal(row, list[i]));
 }
 const withAccount = () => { try { return !!localStorage.getItem('rg-con-cuenta'); } catch { return false; } };
-/** «Entrar» sin salir de la página: con la passkey y, al terminar, sigue donde estaba. */
+/** «Entrar» sin salir de la página (entrar.js) y, al terminar, sigue donde estaba. */
 function enter(then) {
   const b = $('[data-enter]'), box = b.closest('.pp-msg');
   b.onclick = async () => {
     b.disabled = true;
     try {
-      const { login } = await import('./passkey.js?v=2');
-      await login();
+      const { entrar } = await import('./entrar.js?v=1');
+      if (!await entrar()) { b.disabled = false; return; }
       try { localStorage.setItem('rg-con-cuenta', '1'); } catch { /* sin almacenamiento */ }
       then();
     } catch (x) {
       b.disabled = false; box.classList.add('err');
-      box.querySelector('span').textContent = x.code === 'unknown' ? 'Esta passkey no es de ninguna cuenta de la guía.' : x.message || 'Ahora mismo no se puede entrar. Prueba más tarde.';
+      box.querySelector('span').textContent = x.message || 'Ahora mismo no se puede entrar. Prueba más tarde.';
     }
   };
 }

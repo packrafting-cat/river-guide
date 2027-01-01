@@ -13,9 +13,9 @@ import { APARTADOS, noticeNew } from './avisos-equipo.js';
 import { notifyAdmins } from './push.js';
 
 /** [por hora, por día], entre todas las personas sin cuenta. */
-export const TOPES = { peligro: [10, 30], texto: [30, 100], ligero: [60, 300], ruta: [10, 30], foto: [100, 300], ia: [60, 200], alta: [60, 300], correo: [20, 60] };
+export const TOPES = { peligro: [10, 30], texto: [30, 100], ligero: [60, 300], ruta: [10, 30], foto: [100, 300], ia: [60, 200], alta: [60, 300], correo: [20, 60], codigo: [60, 150] };
 export const LIMITES = { apartados: 200, texto: 6000, pase: 3600, usos: 80, bloqueo: 7 * 864e5, guardar: 30 * 864e5, aviso: 12 * 3600e3 };
-const HOUR = 3600e3, COOKIE = 'rg_pase', SIEMPRE = ['alta', 'correo']; // con los envíos en pausa hay que poder entrar
+const HOUR = 3600e3, COOKIE = 'rg_pase', SIEMPRE = ['alta', 'correo', 'codigo']; // con los envíos en pausa hay que poder entrar
 
 const json = (data, status = 200, extra = {}) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...extra } });
 const sha = async (s) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, '0')).join('');
