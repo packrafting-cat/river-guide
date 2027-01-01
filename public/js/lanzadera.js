@@ -46,14 +46,23 @@ export function minutesText(min) {
 /** Metros → «850 m», «1,5 km». */
 export const metersText = (m) => (m < 950 ? `${Math.round(m / 50) * 50} m` : `${String(Math.round(m / 100) / 10).replace('.', ',')} km`);
 
+/**
+ * Ruta en coche demasiado lenta para fiarse del tiempo: OSRM pone las pistas a 5-10 km/h y Google Maps da la mitad o menos.
+ * En esas no se enseña el tiempo y los km van redondos. Las muy cortas no cuentan: pocos minutos de error, y son calles.
+ */
+const SLOW = { kmh: 25, km: 3 };
+export const slowRoute = (x, mode) => mode === 'car' && x?.km >= SLOW.km && x.min > 0 && x.km / (x.min / 60) < SLOW.kmh;
+
 const TIP = 'Se abre en Google Maps, del desembarque al embarque. La distancia y el tiempo son orientativos: no cuentan el tráfico, el estado de las pistas, el desnivel ni el peso del material.';
 /** Valor de la fila «Lanzadera»: km y tiempo por tierra entre los dos puntos, uno por modo, y qué trayecto es. fmt: función que formatea los km. */
 export function shuttleHtml(s, fmt = (k) => `${String(k).replace('.', ',')} km`) {
   const rows = shuttleModes(s).map((m) => {
     const x = s.shuttle?.[m], [icon, how, see] = MODES[m];
-    const text = x ? `<b>${fmt(x.km)} · <span translate="no">≈ ${minutesText(x.min)}</span></b> <span>${how}</span>` : `<span>${see}</span>`;
+    const text = slowRoute(x, m) ? `<b><span translate="no">≈ </span>${fmt(Math.round(x.km)).replace(/[.,]0(?=\s)/, '')}</b> <span>${how}</span>`
+      : x ? `<b>${fmt(x.km)} · <span translate="no">≈ ${minutesText(x.min)}</span></b> <span>${how}</span>` : `<span>${see}</span>`;
     return `<a class="shuttle" href="${esc(shuttleUrl(s, m))}" target="_blank" rel="noopener" title="${TIP}"><span aria-hidden="true">${icon}</span> ${text} <span aria-hidden="true">↗</span></a>`;
   });
   const far = [['start', 'El embarque'], ['end', 'El desembarque']].filter(([k]) => s.walkIn?.[k]).map(([k, who]) => `<small class="shuttle-what">${who} queda a unos ${metersText(s.walkIn[k])} de la carretera, en línea recta</small>`);
-  return rows.length ? `${rows.join('')}<small class="shuttle-what">Entre embarque y desembarque</small>${far.join('')}` : '';
+  const slow = shuttleModes(s).some((m) => slowRoute(s.shuttle?.[m], m)) ? '<small class="shuttle-what">Ruta lenta, seguramente con pistas: mira el tiempo en Google Maps</small>' : '';
+  return rows.length ? `${rows.join('')}<small class="shuttle-what">Entre embarque y desembarque</small>${slow}${far.join('')}` : '';
 }
