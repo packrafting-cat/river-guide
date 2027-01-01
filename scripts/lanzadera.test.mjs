@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { minutesText, shuttleHtml, shuttleModes, shuttleUrl } from '../public/js/lanzadera.js';
+import { minutesText, shuttleHtml, shuttleModes, shuttleUrl, slowRoute } from '../public/js/lanzadera.js';
 import { applyShuttle, readRoute, routeKey, updateShuttle, walkIn } from './lanzadera.mjs';
 
 const s = { id: 'x', verified: true, start: [42.1, 0.5], end: [42, 0.6], transport: 'Dos coches' };
@@ -24,6 +24,15 @@ test('tiempo redondeado, y sin tiempo queda el enlace', () => {
   assert.match(shuttleHtml({ ...s, shuttle: { car: { km: 14.2, min: 21 } } }), /14,2 km · .*≈ 20 min.*en coche.*Entre embarque y desembarque/);
   assert.doesNotMatch(shuttleHtml(s), /≈/);
   assert.match(shuttleHtml(s), /Ver la ruta en coche/);
+});
+test('en una ruta en coche muy lenta no se enseña el tiempo, y se dice por qué', () => {
+  const html = shuttleHtml({ ...s, shuttle: { car: { km: 40.9, min: 103 } } }); // Turia, Las Rinconadas – Zagra
+  assert.match(html, /≈ <\/span>41 km<\/b> <span>en coche/);
+  assert.match(html, /Ruta lenta/);
+  assert.doesNotMatch(html, /1 h|min</);
+  assert.doesNotMatch(shuttleHtml({ ...s, shuttle: { car: { km: 14.2, min: 21 } } }), /Ruta lenta/);
+  assert.equal(slowRoute({ km: 1.2, min: 5 }, 'car'), false, 'muy corta');
+  assert.equal(slowRoute({ km: 12, min: 50 }, 'bike'), false, 'en bici ir despacio es lo normal');
 });
 test('se descartan los puntos lejos del camino y los rodeos imposibles', () => {
   assert.deepEqual(readRoute(ok(18, 25), s), { km: 18, min: 25 });
