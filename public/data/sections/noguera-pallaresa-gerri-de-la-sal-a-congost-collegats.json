@@ -249,6 +249,12 @@
     "text": "1,5–2 h",
     "basis": "pendiente media de 5,7 m/km y dificultad"
   },
+  "shuttle": {
+    "car": {
+      "km": 7.8,
+      "min": 8
+    }
+  },
   "variants": [
     {
       "id": "noguera-pallaresa-congost-de-collegats",
@@ -298,7 +304,10 @@
       "track": true,
       "gps": true,
       "loop": false,
-      "days": [],
+      "days": [
+        "2025-08-06",
+        "2026-09-15"
+      ],
       "drop": 52,
       "grad": 5.8,
       "links": {
@@ -327,7 +336,9 @@
       "track": true,
       "gps": false,
       "loop": false,
-      "days": [],
+      "days": [
+        "2026-09-25"
+      ],
       "drop": null,
       "grad": null,
       "links": {
@@ -353,7 +364,9 @@
       "track": true,
       "gps": false,
       "loop": false,
-      "days": [],
+      "days": [
+        "2026-09-26"
+      ],
       "drop": null,
       "grad": null,
       "links": {
@@ -361,12 +374,6 @@
       }
     }
   ],
-  "shuttle": {
-    "car": {
-      "km": 7.8,
-      "min": 8
-    }
-  },
   "points": [
     {
       "type": "takeout",
