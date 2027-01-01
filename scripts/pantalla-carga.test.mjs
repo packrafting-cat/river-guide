@@ -22,13 +22,13 @@ test('es un solo script, con el lema en los seis idiomas', () => {
 });
 
 /** Ejecuta el script con un navegador de mentira y devuelve lo que escribe. */
-const run = ({ app = false, store = {}, search = '' }) => {
+const run = ({ app = false, store = {}, search = '', pathname = '/', title = '', desc = '' }) => {
   const out = [], node = { style: {}, remove() {} };
   const el = { style: {}, parts: {}, remove() {}, querySelector(c) { return (this.parts[c] ||= { ...node }); } };
   const s = { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; }, removeItem: (k) => { delete store[k]; } };
   const win = { addEventListener() {} };
-  const document = { write: (x) => out.push(x), getElementById: () => el, documentElement: { lang: 'ca' }, addEventListener() {} };
-  new Function('document', 'window', 'sessionStorage', 'location', 'navigator', 'matchMedia', 'setTimeout', 'requestAnimationFrame', script.replace(/^<script>|<\/script>$/g, ''))(document, win, s, { search, pathname: '/' }, {}, () => ({ matches: app }), () => 0, () => 0);
+  const document = { title, querySelector: () => ({ content: desc }), write: (x) => out.push(x), getElementById: () => el, documentElement: { lang: 'ca' }, addEventListener() {} };
+  new Function('document', 'window', 'sessionStorage', 'location', 'navigator', 'matchMedia', 'setTimeout', 'requestAnimationFrame', script.replace(/^<script>|<\/script>$/g, ''))(document, win, s, { search, pathname }, {}, () => ({ matches: app }), () => 0, () => 0);
   return { shown: out.length > 0, el, store };
 };
 
@@ -45,4 +45,14 @@ test('sigue con el tramo que dejó /t/<id>/, en el idioma de la página', () => 
   assert.equal(el.parts['.d'].textContent, 'Grado III');
   assert.match(el.parts.em.textContent, /explicades per qui les rema/);
   assert.equal(store['rg-tramo'], undefined);
+});
+
+test('dice qué se abre: el tramo con sus datos, o el título de la página', () => {
+  const t = (o) => { const { el } = run({ app: true, ...o }); return [el.parts['.t'].textContent, el.parts['.d'].textContent]; };
+  const desc = 'Grado II (III) · 19,7 km · Comunitat Valenciana, España. Un tramo bonito.';
+  assert.deepEqual(t({ pathname: '/rios/turia/zagra/', title: 'Turia · Zagra · The River Guide', desc }), ['Turia · Zagra', 'Grado II (III) · 19,7 km · Comunitat Valenciana, España']);
+  assert.deepEqual(t({ pathname: '/en/rios/turia/zagra/', title: 'Turia · Zagra · The River Guide', desc }), ['Turia · Zagra', 'Grado II (III) · 19,7 km · Comunitat Valenciana, España']);
+  assert.deepEqual(t({ pathname: '/remanso/', title: 'Remanso · The River Guide by Packrafting.cat', desc }), ['Remanso', '']);
+  assert.deepEqual(t({ title: 'The River Guide by Packrafting.cat' }), ['', '']); // el mapa: solo la marca
+  assert.deepEqual(t({ pathname: '/admin/', title: 'Panel · The River Guide' }), ['', '']);
 });
