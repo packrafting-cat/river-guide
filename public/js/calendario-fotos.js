@@ -1,5 +1,6 @@
 // /calendario-2027/: los socios votan las fotos, proponen las suyas, completan los pies y piden su calendario.
-import { call, login, supported } from '/js/passkey.js?v=2';
+import { call } from '/js/passkey.js?v=3';
+import { entrar as pedirEntrada } from '/js/entrar.js?v=1';
 import { dataNote } from '/js/aviso-datos.js?v=1';
 import { montarSubida } from '/js/fotos.js?v=11';
 import { ANYO, CIERRE, ENTREGA, MAX, MESES, TIPOS, conjunta, corto, largo, mesDe, talla, tipoDe } from '/js/calendario-fotos-modelo.js';
@@ -20,8 +21,8 @@ async function api(path = '', method = 'GET', body) {
 // ------------------------------------------------------------- entrar
 function puerta(t = '') {
   $('#view').innerHTML = `<section class="cf-box"><h2>Entra en tu cuenta de socio</h2><p>Aquí los socios de Packrafting.cat eligen las fotos del calendario.</p><p class="bad" role="alert"${t ? '' : ' hidden'}>${esc(t)}</p>
-    <p class="cf-acts">${supported() ? '<button type="button" class="btn primary" id="in">Entrar</button>' : ''}<a class="btn" href="/mi/#cuenta">Crear una cuenta</a></p></section>`;
-  if ($('#in')) $('#in').onclick = async (e) => { e.target.disabled = true; try { await login(); await entrar(); } catch (x) { puerta(x.message); } };
+    <p class="cf-acts"><button type="button" class="btn primary" id="in">Entrar o crear cuenta</button></p></section>`;
+  $('#in').onclick = async (e) => { e.target.disabled = true; try { if (await pedirEntrada()) await entrar(); else e.target.disabled = false; } catch (x) { puerta(x.message); } };
 }
 async function entrar() {
   const { account } = await call('me');

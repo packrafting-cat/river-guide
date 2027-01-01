@@ -39,7 +39,7 @@ export const SECTIONS = [
     'Si pones una foto de perfil, guardamos solo el recorte, sin la ubicación ni los datos de la cámara. Las fotos anteriores se guardan en tu historial privado para recuperarlas o eliminarlas. Si tienes ficha pública vinculada, la nueva foto se envía a revisión para publicarla. Puedes quitarla cuando quieras.',
     'Si creas la cuenta solo con el email, tu alias es lo que va antes de la @. Puedes cambiarlo en «Mi guía».',
     'Si abres una compra conjunta después de entrar en tu cuenta, la unimos a ella para avisarte de cómo va. Al borrar la cuenta, se separan.',
-    'El email de recuperación es opcional. Se guarda cifrado y se usa para confirmar la dirección, para que recuperes la cuenta y, si marcas la casilla al enviar una propuesta, para avisarte cuando se apruebe. También te avisamos ahí cuando alguien te apunta en un descenso; puedes quitarlo en «Mi guía».',
+    'El email de la cuenta es opcional. Se guarda cifrado y se usa para enviarte un código cuando quieras entrar y, si marcas la casilla al enviar una propuesta, para avisarte cuando se apruebe. También te avisamos ahí cuando alguien te apunta en un descenso; puedes quitarlo en «Mi guía».',
     'Si sales en un descenso sin fotos y tienes cuenta, te preguntamos si tienes alguna: los lunes, en la campana, por push y por email, y como mucho tres veces por descenso. Guardamos cuántas veces te lo hemos preguntado. El email se quita en «Mi guía».',
     'Si el equipo de la guía marca que sales en una foto y tienes cuenta, la verás en «Mi guía» y te avisamos en la campana, por push y por email, como mucho una vez al día. Lo marca una persona: no usamos reconocimiento de caras. Con «No soy yo» quitas tu nombre. El email se quita en «Mi guía».',
     'Guardamos qué notificaciones de la campana has leído, para que no te salgan otra vez en tus otros dispositivos.',
@@ -82,7 +82,7 @@ export const SECTIONS = [
   ['Quién más interviene', [
     'Cloudflare, de Estados Unidos, aloja la guía y su base de datos.',
     'Si envías algo sin cuenta, Cloudflare (Turnstile) puede comprobar que eres una persona. Para eso ve tu dirección IP y datos técnicos de tu navegador.',
-    'Mailjet, con servidores en la Unión Europea, envía los emails para confirmar una dirección, recuperar una cuenta, avisar de que una propuesta está aprobada o de que te han apuntado en un descenso, invitar a un socio o hablarle de su cuenta @packrafting.cat.',
+    'Mailjet, con servidores en la Unión Europea, envía los emails con el código para entrar y los que sirven para confirmar una dirección, avisar de que una propuesta está aprobada o de que te han apuntado en un descenso, invitar a un socio o hablarle de su cuenta @packrafting.cat.',
     'Google guarda en Drive las fotos que subes y las cuentas @packrafting.cat.',
     'Los avisos te llegan a través del servicio de tu navegador: Google, Apple, Mozilla o Microsoft.',
     'Los mapas, el tiempo, el caudal del Ebro, las fotos, los vídeos y la música vienen de otras webs: OpenStreetMap, OpenTopoMap, Esri, Open-Meteo, Windy, SAIH Ebro, Google, Wikiloc, Spotify, YouTube, WordPress, Exposure y Ghost. Al cargarlos ven tu dirección IP. El reproductor de Spotify sale en las fichas que tienen canción y puede usar cookies. Los mapas de Google y los tracks de Wikiloc, que también pueden usarlas, solo se cargan si los pulsas, y el tiempo de Windy solo si lo eliges.',

@@ -104,6 +104,8 @@ async function resolve(request, env) {
     WHERE s.hash = ?`).bind(hash).first().catch(() => null);
   if (!s || s.expires <= now()) return null;
   if (!s.user_id) return env.ADMIN_TOKEN ? { via: 'emergency', role: 'owner', id: null, name: '', verified: s.verified, session: hash } : null;
+  // Ha entrado con un código por email (_lib/codigo.js): sin passkey. Solo para cuentas públicas; si pasa a ser del equipo, deja de valer.
+  if (!s.credential_id) return s.status === 'active' && s.role === 'user' ? { via: 'codigo', role: s.role, id: s.user_id, name: s.name, verified: s.verified, credential: null, session: hash } : null;
   // Retirar a la persona o su dispositivo corta la sesión en la siguiente petición.
   if (s.status !== 'active' || !s.cred || !ROLES.includes(s.role)) return null;
   return { via: 'passkey', role: s.role, id: s.user_id, name: s.name, verified: s.verified, credential: s.credential_id, session: hash };
@@ -145,7 +147,7 @@ export async function openSession(db, { userId = null, credentialId = null, role
  * haber usado la passkey: lo delicado la sigue pidiendo. → cabecera set-cookie, o null.
  */
 export async function renewSession(request, db, who) {
-  if (who?.via !== 'passkey' || who.role !== 'user') return null;
+  if (!['passkey', 'codigo'].includes(who?.via) || who.role !== 'user') return null;
   const t = now(), life = sessionLife('user');
   const r = await db.prepare('UPDATE auth_sessions SET expires = ? WHERE hash = ? AND expires < ? RETURNING hash').bind(t + life, who.session, t + life - 86400).first().catch(() => null); // si la base de datos no deja escribir, la sesión sigue valiendo
   return r ? sessionCookie(cookie(request), life) : null;

@@ -33,18 +33,34 @@ function explain(e, creating) {
   return Object.assign(new Error(text || 'El dispositivo no ha podido usar la passkey. Vuelve a intentarlo.'), { code: e.name });
 }
 
+const KNOWN = 'rg-passkey'; // en este dispositivo ya se ha entrado con passkey; se queda al salir de la cuenta
+export const known = () => { try { return localStorage.getItem(KNOWN) === '1'; } catch { return false; } };
+const keep = () => { try { localStorage.setItem(KNOWN, '1'); } catch { /* sin almacenamiento */ } };
+
 export async function login() {
-  try {
-    const { publicKey: o } = await call('login/options', 'POST', {});
-    const c = await navigator.credentials.get({ publicKey: { ...o, challenge: bytes(o.challenge), allowCredentials: [] } });
-    const r = c.response;
-    await call('login/verify', 'POST', {
-      credential: {
-        id: c.id,
-        response: { clientDataJSON: b64u(r.clientDataJSON), authenticatorData: b64u(r.authenticatorData), signature: b64u(r.signature), userHandle: r.userHandle?.byteLength ? b64u(r.userHandle) : null },
-      },
-    });
-  } catch (e) { throw explain(e, false); }
+  try { await enter(); } catch (e) { throw explain(e, false); }
+}
+/**
+ * Entrar sin preguntar nada si la passkey está en este dispositivo. → false si no hay, se ha cerrado o el navegador no sabe decirlo sin enseñar
+ * su ventana de «No hay llaves de acceso». Hay que llamarla al pulsar un botón.
+ */
+export async function quick() {
+  if (!supported()) return false;
+  const can = await window.PublicKeyCredential.getClientCapabilities?.().catch(() => null);
+  if (!can?.immediateGet) return false;
+  try { await enter({ uiMode: 'immediate' }); return true; } catch (e) { if (e.name === 'NotAllowedError') return false; throw explain(e, false); }
+}
+async function enter(more = {}) {
+  const { publicKey: o } = await call('login/options', 'POST', {});
+  const c = await navigator.credentials.get({ publicKey: { ...o, challenge: bytes(o.challenge), allowCredentials: [] }, ...more });
+  const r = c.response;
+  await call('login/verify', 'POST', {
+    credential: {
+      id: c.id,
+      response: { clientDataJSON: b64u(r.clientDataJSON), authenticatorData: b64u(r.authenticatorData), signature: b64u(r.signature), userHandle: r.userHandle?.byteLength ? b64u(r.userHandle) : null },
+    },
+  });
+  keep();
 }
 
 async function create(o, path, extra) {
@@ -53,7 +69,7 @@ async function create(o, path, extra) {
   });
   const r = c.response;
   if (!r.getPublicKey?.()) throw Object.assign(new Error(), { name: 'NotSupportedError' });
-  return call(path, 'POST', {
+  const saved = await call(path, 'POST', {
     ...extra,
     credential: {
       id: c.id,
@@ -63,6 +79,12 @@ async function create(o, path, extra) {
       },
     },
   });
+  keep();
+  return saved;
+}
+/** Guarda la passkey de este dispositivo en la cuenta con la que ya se ha entrado. */
+export async function add(label) {
+  try { return await create((await call('passkey/options', 'POST', {})).publicKey, 'passkey/verify', { label }); } catch (e) { throw explain(e, true); }
 }
 /** options: lo que devuelve register/options para esta invitación. */
 export async function register(invite, options, label) {

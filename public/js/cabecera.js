@@ -1,6 +1,5 @@
 // Zona derecha de la cabecera: café, idioma, campana y cuenta. Sin sitio para la barra ancha, el idioma va en el menú; el café, solo en el móvil.
 // Se monta aquí porque las páginas son estáticas. Sin sesión: «Entrar». Con sesión: foto o iniciales, con su menú.
-import { emailField, emailNote, keepNews, showEmail, signupByEmail } from './alta-email.js';
 import { meFromAccount } from './me.js?v=2';
 import { openPush } from './push.js?v=3';
 import { initials, needsCheck } from './cabecera-modelo.js';
@@ -21,7 +20,6 @@ export const MORE = [['Remanso', '/remanso/'], ['Quedadas', '/quedadas/'], ['Tu 
 let name = read(local, FLAG) ? read(local, NAME) || '' : '';
 // Solo para enseñar el enlace desde el principio: quién puede administrar lo decide siempre el servidor.
 let staff = !!name && read(local, STAFF) === '1';
-let fault = ''; // por qué no se ha podido preguntar por la sesión, la última vez
 let status = null; // última respuesta de /api/auth/me: dice si se pueden abrir cuentas
 
 function face() {
@@ -40,48 +38,20 @@ function face() {
   return f;
 }
 
-function signDialog() {
-  const d = el('dialog', 'push-dialog acct-dialog');
-  d.setAttribute('aria-labelledby', 'acct-t');
-  d.innerHTML = `<form method="dialog" class="pd-close"><button aria-label="Cerrar">×</button></form>
-    <h2 id="acct-t">Entrar en la guía</h2>
-    <p class="pd-text">Con la huella, la cara o el PIN de tu dispositivo. Sin contraseña.</p>
-    <div data-ways><button type="button" class="btn primary" data-login>Ya tengo cuenta: entrar</button>
-    <details class="acct-qr"><summary>¿Entras desde otro dispositivo?</summary><p>¿Te sale un código QR? Este dispositivo aún no conoce tu cuenta. Escanéalo con la cámara del móvil en el que la creaste y confirma allí: se abrirá aquí. Los dos necesitan el Bluetooth encendido.</p><p>También puedes abrir «Mi guía» en ese móvil, ir a «Dispositivos y recuperación» y crear un enlace para este dispositivo.</p></details>
-    <form class="acct-new" data-new novalidate><h3>¿Es tu primera vez?</h3>${emailField}<button class="btn">Crear mi cuenta</button>${emailNote()}</form></div>
-    <p class="pd-msg" role="status"></p>
-    <p class="acct-more"><a href="/mi/">Abrir Mi guía sin cuenta</a><a href="/mi/#cuenta" data-lost>He perdido mi dispositivo</a><a href="/?bienvenida=1" data-how>Guía de inicio</a><a href="/?tour=1" data-tour>Visita virtual</a></p>`;
-  const $ = (s) => d.querySelector(s), msg = $('.pd-msg'), buttons = d.querySelectorAll('[data-ways] button');
-  $('[data-how]').onclick = openHow; $('[data-tour]').onclick = openTour;
-  const key = import('./passkey.js?v=2');
-  const act = (fn) => async (e) => {
-    e.preventDefault(); msg.textContent = '';
-    buttons.forEach((b) => { b.disabled = true; });
-    try { await fn(await key); } catch (x) { msg.textContent = x.code === 'unknown' ? 'Esta passkey no es de ninguna cuenta de la guía.' : x.message; if (x.code === 'NotAllowedError' && e.type === 'click') $('.acct-qr').open = true; }
-    buttons.forEach((b) => { b.disabled = false; });
-  };
-  $('[data-login]').onclick = act(async (k) => {
-    await k.login(); await check();
-    d.close();
-    if (onMine) location.reload(); // «Mi guía» se pinta entera con los datos de la cuenta
+/** «Entrar»: con la passkey de este dispositivo, directo; si no, el email y un código (entrar.js). */
+async function enter(b) {
+  b.disabled = true;
+  let m; try { m = await import('./entrar.js?v=1'); } catch { b.disabled = false; return; }
+  const free = setTimeout(() => { b.disabled = false; }, 4000);
+  const r = await m.entrar({
+    status, dentro: check,
+    extra: '<p class="acct-more"><a href="/mi/">Abrir Mi guía sin cuenta</a><a href="/?bienvenida=1" data-how>Guía de inicio</a><a href="/?tour=1" data-tour>Visita virtual</a></p>',
+    pintado: (d) => { d.querySelector('[data-how]').onclick = (e) => { d.close(); openHow(e); }; d.querySelector('[data-tour]').onclick = (e) => { d.close(); openTour(e); }; },
   });
-  $('[data-new]').onsubmit = act(async (k) => {
-    keepNews(await signupByEmail(k, d.querySelector('input'), document.documentElement.lang.slice(0, 2)));
-    await check();
-    d.close();
-    // Allí se dice qué ha pasado con el email y se unen las aportaciones de este navegador.
-    if (onMine) location.reload(); else location.href = window.rgPath?.('/mi/#cuenta') || '/mi/#cuenta';
-  });
-  const allow = () => {
-    if (!status) { if (fault) { msg.textContent = fault; $('[data-new]').hidden = true; } return; } // queda «entrar», para reintentar
-    $('[data-new]').hidden = !status.signup; showEmail(d, status.mail);
-    if (!status.passkeys) { $('[data-ways]').hidden = true; msg.textContent = 'Las passkeys no funcionan en esta dirección.'; }
-  };
-  allow(); if (!status) check().then(allow);
-  key.then((k) => { if (!k.supported()) { $('[data-ways]').hidden = true; msg.textContent = 'Este navegador no puede usar passkeys. Abre la guía en Chrome, Safari, Edge o Firefox, con el bloqueo de pantalla activado.'; } }).catch(() => {});
-  d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('a')) d.close(); });
-  d.onclose = () => d.remove();
-  document.body.append(d); d.showModal(); $('[data-login]').focus();
+  clearTimeout(free); b.disabled = false;
+  if (!r) return;
+  // «Mi guía» se pinta entera con los datos de la cuenta; a quien la estrena se le lleva allí, donde se unen las aportaciones de este navegador.
+  if (onMine) location.reload(); else if (r.como !== 'entra') location.href = window.rgPath?.('/mi/#cuenta') || '/mi/#cuenta';
 }
 
 // Iconos del menú de la cuenta: libro con marcapáginas y rueda dentada, con el color del texto (también en modo oscuro).
@@ -115,7 +85,7 @@ function walk(e, which) {
 async function logout(b) {
   b.disabled = true;
   try {
-    const { call } = await import('./passkey.js?v=2');
+    const { call } = await import('./passkey.js?v=3');
     await call('logout', 'POST', {});
   } catch (x) { b.disabled = false; box.querySelector('.acct-msg').textContent = x.message; return; }
   write(local, 'rg-sin-leer', null); write(local, 'rg-linked', null); write(session, 'rg-mios', null);
@@ -152,7 +122,7 @@ function paint() {
   bar.classList.remove('acct-open');
   if (!name) {
     const old = box.querySelector('.acct-in'), b = old || el('button', 'acct-in', 'Entrar'); b.type = 'button'; b.setAttribute('aria-haspopup', 'dialog');
-    b.onclick = () => { closeNav(); signDialog(); };
+    b.onclick = () => { closeNav(); enter(b); };
     if (!old || box.children.length > 1) box.replaceChildren(b);
     if (touring) { const m = accountMenu(); m.hidden = false; box.append(m); bar.classList.add('acct-open'); }
     return;
@@ -183,10 +153,9 @@ function apply(account) {
 }
 async function check() {
   try {
-    const { call } = await import('./passkey.js?v=2');
-    status = await call('me'); fault = ''; apply(status.account);
-  } catch (x) { // sin conexión o con la API caída: se queda como estaba y no se insiste en cada página
-    if (x.status !== undefined) fault = x.message;
+    const { call } = await import('./passkey.js?v=3');
+    status = await call('me'); apply(status.account);
+  } catch { // sin conexión o con la API caída: se queda como estaba y no se insiste en cada página
     write(session, SEEN, String(Date.now()));
   }
 }

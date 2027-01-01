@@ -1,5 +1,6 @@
 // /compras/: los socios proponen compras conjuntas y cada organizador gestiona las suyas. Se entra con la cuenta de la guía.
-import { call, login, supported } from '/js/passkey.js?v=2';
+import { call } from '/js/passkey.js?v=3';
+import { entrar } from '/js/entrar.js?v=1';
 import { start } from '/js/compras-gestion.js?v=12';
 import { openPush } from '/js/push.js?v=3';
 
@@ -7,11 +8,11 @@ const $ = (s) => document.querySelector(s);
 function door(text = '') {
   $('#view').innerHTML = `<section class="item"><h2>Entra en tu cuenta</h2><p>Para organizar una compra necesitas una cuenta de la guía y ser socio de Packrafting.cat.</p>
     <p class="bad" role="alert"${text ? '' : ' hidden'}></p>
-    <div class="acts">${supported() ? '<button type="button" class="ok" id="in">Entrar</button>' : ''}<a class="btn" href="/mi/#cuenta">Crear una cuenta</a></div>
+    <div class="acts"><button type="button" class="ok" id="in">Entrar o crear cuenta</button></div>
     <p class="meta">Si te han enviado el enlace de una compra para pedir algo, no te hace falta cuenta: abre ese enlace.</p></section>`;
   $('#view .bad').textContent = text;
   const b = $('#in');
-  if (b) b.onclick = async () => { b.disabled = true; try { await login(); await enter(); } catch (e) { door(e.message); } };
+  if (b) b.onclick = async () => { b.disabled = true; try { if (await entrar()) await enter(); else b.disabled = false; } catch (e) { door(e.message); } };
 }
 async function enter() {
   const { account } = await call('me');
