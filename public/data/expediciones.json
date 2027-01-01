@@ -4601,15 +4601,10 @@
       "Acheront",
       "Thyamis/Kalamas"
     ],
-    "days": 10,
-    "descents": 10,
-    "km": 163,
-    "companions": [
-      "carlos-izquierdo",
-      "curro",
-      "nicolas",
-      "miguel-angel-hernandez"
-    ],
+    "days": 7,
+    "descents": 7,
+    "km": 77,
+    "companions": [],
     "blog": null,
     "description": "Del Epiro griego al Vjosa en Albania y el Tara en Montenegro.",
     "image": "https://lh3.googleusercontent.com/pw/AP1GczNy3GKq9IsnTtjWG-fuoo1w5JyrebkKbufPQK6Pk3EqjFcGhyTNl7gNtLeWZTXeHew2S1Gsjr5JAmm-nRjRGgsp2_yxM_bAoWcZoZfohym9FYTyhnMQ",
@@ -4798,8 +4793,9 @@
         "d": "2024-07-03",
         "id": "tara-t1-desde-el-fin-de-la-senda-del-camping-hasta-la-caseta-de-venta-de-tickets",
         "k": 20,
+        "v": 1,
+        "cp": 1,
         "p": [
-          "sergi-tur",
           "carlos-izquierdo",
           "curro",
           "nicolas",
@@ -4814,8 +4810,9 @@
         "d": "2024-07-04",
         "id": "tara-t2-desde-la-caseta-de-venta-de-tickets-del-parque-nacional-hasta-el-fin-de-",
         "k": 36,
+        "v": 1,
+        "cp": 1,
         "p": [
-          "sergi-tur",
           "carlos-izquierdo",
           "curro",
           "nicolas",
@@ -4830,8 +4827,9 @@
         "d": "2024-07-05",
         "id": "tara-t3-desde-el-punto-de-final-del-parque-nacional-hasta-el-puente-de-la-fronte",
         "k": 30,
+        "v": 1,
+        "cp": 1,
         "p": [
-          "sergi-tur",
           "carlos-izquierdo",
           "curro",
           "nicolas",

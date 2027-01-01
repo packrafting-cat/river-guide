@@ -192,12 +192,12 @@
   },
   "companions": [
     "laia-vidal",
-    "ivan-casanovas",
     "virginie-simarro",
     "angel-benedito",
     "daniel-morales",
     "fredy"
   ],
+  "companionsOthers": 1,
   "zones": [
     "Aragón",
     "Huesca",

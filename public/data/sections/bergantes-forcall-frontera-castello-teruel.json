@@ -175,10 +175,12 @@
   },
   "companions": [
     "david-fabregat",
-    "luis-mora",
     "carlos-izquierdo",
-    "diego-kersting"
+    "diego-kersting",
+    "pau-bordes",
+    "luis-mora"
   ],
+  "companionsOthers": 1,
   "repeats": 4,
   "zones": [
     "Comunitat Valenciana",
