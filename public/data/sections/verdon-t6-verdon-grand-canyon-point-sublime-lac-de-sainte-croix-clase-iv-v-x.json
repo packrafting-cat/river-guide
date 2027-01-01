@@ -85,7 +85,7 @@
   "rating": 5,
   "ratingWW": 5,
   "ratingScenery": 5,
-  "highlights": "Múltiples sifones",
+  "highlights": "Múltiples sifones, sobre todo en el Couloir Samson con mucha agua. El Imbut es infranqueable: porteo obligatorio. Está después de la pasarela de l'Estellier.",
   "description": null,
   "year": null,
   "date": null,
@@ -373,14 +373,14 @@
       "src": "gpx"
     },
     {
-      "type": "info",
-      "name": "Imbut",
-      "grade": null,
+      "type": "hazard",
+      "name": "Imbut: infranqueable",
+      "grade": "X",
       "lat": 43.75696,
       "lon": 6.31856,
       "pk": 13.42,
-      "desc": null,
-      "src": "gpx"
+      "desc": "Porteo obligatorio. Está después de la pasarela de l'Estellier.",
+      "src": "hoja"
     },
     {
       "type": "rapid",
