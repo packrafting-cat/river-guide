@@ -1,6 +1,7 @@
 // Errores de la hoja (tarea 123, fase 1): lista, propuestas y marcas. No escribe en la hoja: copia el valor
 // y abre la celda exacta para pegarlo. Los datos los deja la sincronización en /api/hoja (privado).
 import { api as request, gate } from '/admin/session.js?v=1';
+import { googleDay } from '/admin/companeros/fotos/albumes.js?v=4';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -36,6 +37,21 @@ const cellOf = (what, row) => {
   return `${L[0]}${row}:${L[1]}${row}`;
 };
 const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+// La fecha de la hoja («28/3/2025») → 2025-03-28; null si no es un día concreto.
+const iso = (d) => { const m = String(d || '').match(/^(\d{1,2})\/(\d{1,2})\/(20\d\d)$/); return m && !Number.isNaN(Date.parse(`${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`)) ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : null; };
+const dayText = (d) => { const k = iso(d); return k ? new Date(`${k}T12:00:00Z`).toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : String(d || ''); };
+const nameOf = (x) => `${x.r || '(sin río)'}${x.s ? ` · ${x.s}` : ''}`;
+const photosHtml = (f) => (f || []).map((u, i) => link(u, `📷 Álbum${f.length > 1 ? ` ${i + 1}` : ''}`)).join(' · ');
+/** De un vistazo: qué trae la fila y qué le falta. */
+const hasHtml = (x) => `<p class="tags">${[
+  ['Embarque', x.start], ['Desembarque', x.end], [x.g === 0 ? 'GPX sin subir' : 'GPX', x.g === 1], ['Fecha', x.d], ['Km', x.km], ['Fotos', x.f], ['Artículo', x.blog], ['Ficha', x.page],
+].map(([t, ok]) => `<span class="tag ${ok ? 'ok' : ''}">${ok ? '✓' : '✗'} ${t}<span class="sr">${ok ? '' : ' (falta)'}</span></span>`).join('')}</p>`;
+/** Las filas de la hoja de antes y de después, con esta en medio. */
+function aroundHtml(x) {
+  const line = (n) => { const y = data.near?.[n]; return y ? `<li><a href="${esc(`${SHEET}A${n}`)}" target="_blank" rel="noopener">Fila ${n}</a> <span class="muted">${esc(dayText(y.d) || 'sin fecha')}</span><br>${esc(nameOf(y))}${y.page || y.f ? `<br>${[y.page && link(y.page, 'Ficha'), photosHtml(y.f)].filter(Boolean).join(' · ')}` : ''}</li>` : ''; };
+  const me = `<li class="me"><b>Fila ${x.row}, esta</b> <span class="muted">${esc(dayText(x.d) || 'sin fecha')}</span><br>${esc(nameOf(x))}</li>`;
+  return x.before || x.after ? `<h3>Filas de alrededor</h3><ol class="near">${(x.before || []).map(line).join('')}${me}${(x.after || []).map(line).join('')}</ol>` : '';
+}
 const gmaps = (p) => `https://www.google.com/maps/search/?api=1&query=${p[0]},${p[1]}`;
 
 function propHtml(x, p) {
@@ -47,27 +63,34 @@ function body(x) {
   const props = [...(x.props || []), ...(gpxProps[x.key] || [])];
   const links = [
     x.blog && link(x.blog, x.b === 1 ? 'Artículo del blog' : 'Artículo del blog (borrador)'), x.wl && link(x.wl, 'Wikiloc'), x.gpx && link(x.gpx, 'GPX'),
-    x.mm && link(x.mm, 'Google My Maps'), x.start && link(gmaps(x.start), 'Embarque actual'), x.end && link(gmaps(x.end), 'Desembarque actual'),
+    x.mm && link(x.mm, 'Google My Maps'), x.start && link(gmaps(x.start), 'Embarque actual'), x.end && link(gmaps(x.end), x.start ? 'Desembarque actual' : 'Desembarque de la hoja'),
   ].filter(Boolean);
   const place = (t, name, u) => (name || u ? `<p><b>${t}:</b> ${u ? link(u, name || 'enlace') : esc(name)}</p>` : '');
-  const mark = marks[x.key]?.mark;
-  return `<h3>Qué pasa</h3>${x.issues.map((q) => {
+  const mark = marks[x.key]?.mark, day = iso(x.d);
+  const photos = [x.f ? photosHtml(x.f) : '<span class="muted">sin álbum en la hoja</span>', day && link(googleDay(day), 'Buscar ese día en Google Fotos')].filter(Boolean).join(' · ');
+  return `${hasHtml(x)}<h3>Qué pasa</h3>${x.issues.map((q) => {
     const t = data.types[q.k], c = q.at || data.cols[t.cols[0]];
-    return `<p><b>${esc(t.t)}.</b> ${esc(t.d)}${q.now ? ` Ahora pone: <code>${esc(q.now)}</code>.` : ''} ${c ? link(`${SHEET}${c}${x.row}`, `Abrir la celda ${c}${x.row}`) : ''}</p>`;
+    return `<p><b>${esc(t.t)}.</b> ${esc(t.d)}${q.now ? ` Ahora pone: <code>${esc(q.now)}</code>.` : ''}${q.rows?.length ? ` Lo tiene${q.rows.length > 1 ? 'n' : ''} también la${q.rows.length > 1 ? 's' : ''} fila${q.rows.length > 1 ? 's' : ''} ${q.rows.map((n) => link(`${SHEET}${c}${n}`, n)).join(', ')}.` : ''} ${c ? link(`${SHEET}${c}${x.row}`, `Abrir la celda ${c}${x.row}`) : ''}</p>`;
   }).join('')}
   ${props.length ? `<h3>Propuesta</h3>${props.map((p) => propHtml(x, p)).join('')}` : ''}
   ${x.up ? `<p><b>El GPX de esta ruta de Wikiloc no está subido.</b> ${link('/admin/gpx/', 'Súbelo en GPX de Wikiloc')} y el embarque y el desembarque se pondrán solos.</p>` : ''}
   ${x.w && !x.up && !x.start && !gpxProps[x.key] ? `<div class="acts"><button type="button" data-gpx="${esc(x.key)}">Buscar embarque y desembarque en el GPX</button></div>` : ''}
-  <h3>Lo que sabemos</h3>${place('Inicio', x.in, x.inUrl)}${place('Fin', x.out, x.outUrl)}
+  <h3>Lo que sabemos</h3>
+  <p><b>Fecha:</b> ${x.d ? `${esc(dayText(x.d))}${day ? ` · ${link(`/calendario/?dia=${day}`, 'Ver ese día en el calendario')}` : ''}` : '<span class="muted">sin fecha</span>'}</p>
+  ${x.who ? `<p><b>Con:</b> ${esc(x.who)}</p>` : ''}
+  <p><b>Fotos:</b> ${photos}</p>
+  <p><b>Ficha:</b> ${x.page ? link(x.page, 'Ver la ficha publicada') : `<span class="muted">no tiene</span> · ${link(`/admin/hoja/vista/?fila=${x.row}`, 'Ver cómo quedaría')}`}</p>
+  ${x.note ? `<p><b>Descripción:</b> ${esc(x.note)}</p>` : ''}${place('Inicio', x.in, x.inUrl)}${place('Fin', x.out, x.outUrl)}
   ${x.km ? `<p><b>Distancia:</b> ${esc(String(x.km).replace('.', ','))} km</p>` : ''}
   <p>${links.join(' · ') || '<span class="muted">Sin artículo, Wikiloc ni GPX.</span>'}</p>
+  ${aroundHtml(x)}
   <div class="acts">${mark
     ? `<button type="button" data-unmark="${esc(x.key)}">Volver a «Por revisar»</button>`
     : `<button type="button" data-mark="luego" data-k="${esc(x.key)}">Más tarde</button><button type="button" data-mark="no-tramo" data-k="${esc(x.key)}">No es un tramo</button>`}
     <a class="btn" href="${esc(`${SHEET}A${x.row}`)}" target="_blank" rel="noopener">Abrir la fila ${x.row}</a></div>`;
 }
-const item = (x) => `<details class="it" data-key="${esc(x.key)}"><summary><b>${esc(x.r || '(sin río)')} · ${esc(x.s || '(sin tramo)')}</b> <span class="muted">fila ${x.row}${x.c ? ` · ${esc(x.c)}` : ''}</span>
-  <span class="tags">${x.issues.map((q) => `<span class="tag bad">${esc(data.types[q.k].t)}</span>`).join('')}${x.n ? `<span class="tag">${x.n === 1 ? '1 descenso' : `${x.n} descensos`}</span>` : ''}${x.blog ? '<span class="tag">Blog</span>' : ''}${x.wl || x.gpx ? '<span class="tag">Wikiloc / GPX</span>' : ''}${x.props ? '<span class="tag ok">Con propuesta</span>' : ''}</span></summary><div class="body"></div></details>`;
+const item = (x) => `<details class="it" data-key="${esc(x.key)}"><summary><b>${esc(x.r || '(sin río)')} · ${esc(x.s || '(sin tramo)')}</b> <span class="muted">fila ${x.row}${x.d ? ` · ${esc(dayText(x.d))}` : ''}${x.c ? ` · ${esc(x.c)}` : ''}</span>
+  <span class="tags">${x.issues.map((q) => `<span class="tag bad">${esc(data.types[q.k].t)}</span>`).join('')}${x.n ? `<span class="tag">${x.n === 1 ? '1 descenso' : `${x.n} descensos`}</span>` : ''}${x.blog ? '<span class="tag">Blog</span>' : ''}${x.wl || x.gpx ? '<span class="tag">Wikiloc / GPX</span>' : ''}${x.end && !x.start ? '<span class="tag">Con desembarque</span>' : ''}${x.f ? '<span class="tag">Fotos</span>' : ''}${x.props ? '<span class="tag ok">Con propuesta</span>' : ''}</span></summary><div class="body"></div></details>`;
 
 function render() {
   const base = data.rows.filter((x) => pass(x, true));
@@ -127,7 +150,11 @@ async function load() {
   data = j.data; marks = j.marks || {};
   if (!data) { $('#panel').innerHTML = '<p>Todavía no hay datos. Aparecerán después de la próxima sincronización con la hoja.</p>'; return; }
   $('#info').textContent = `${data.checked} filas revisadas el ${new Date(data.updated).toLocaleString('es-ES', { dateStyle: 'long', timeStyle: 'short' })}. Lo que corrijas en la hoja desaparece de aquí en la siguiente sincronización.`;
+  // Al volver de la vista previa (?fila=246) se abre esa fila.
+  const back = new URLSearchParams(location.search).get('fila'), one = back && data.rows.find((x) => String(x.row) === back);
+  if (one) { $('#q').value = back; $('#mark').value = marks[one.key]?.mark || (one.idea ? 'idea' : ''); }
   render();
+  if (one) { const d = $('#list details'); if (d) d.open = true; }
   const did = data.auto || [];
   if (did.length) {
     const from = { gpx: 'del GPX', fila: 'de la fila', sitio: 'del sitio de Google Maps' }, what = { ...NAMES, km: 'Distancia', map: 'Sale en el mapa' };

@@ -73,3 +73,26 @@ test('API: exige la clave, guarda la lista y las marcas, y no borra con datos va
   assert.equal((await call('GET', ''))[1].data.rows.length, 3);
   assert.deepEqual((await call('GET', ''))[1].marks, {});
 });
+
+test('contexto: filas de alrededor, ficha, fotos, GPX, desembarque sin embarque y quién comparte el id', () => {
+  const H2 = [...H, 'photosUrl', 'photos2Url', 'Compañeros', 'wikiloc_id'];
+  const mk = (o) => { const x = { ...base, ...o }; return H2.map((h) => x[h] ?? ''); };
+  const rows = [H2, mk({ Río: 'A', Tramo: 'a', id: 'a', Dia: '1/3/2025', photosUrl: 'https://photos.app.goo.gl/a' }), mk({ Río: '2025' }), mk({ Río: 'B', Tramo: 'b', id: 'b' }),
+    mk({ Río: 'M', Tramo: 'm', id: 'm', ...none, LatitudFin: '40,5', LongitudFin: '-0,5', Dia: '28/3/2025', '#': '1', photosUrl: 'https://photos.app.goo.gl/x', photos2Url: 'https://photos.app.goo.gl/x', Compañeros: 'Ana', wikiloc_id: '12345' }),
+    mk({ Río: 'N', Tramo: 'n', id: 'm', ...none, wikiloc_id: '99999' })];
+  const r = findIssues(rows, { parseDate, pages: new Map([[2, '/rios/a/a/']]), noGpx: (w) => w === '99999' });
+  const m = r.rows.find((x) => x.row === 5), n = r.rows.find((x) => x.row === 6);
+  assert.deepEqual([m.before, m.after, m.f, m.who, m.g, m.end, m.start], [[2, 4], [6], ['https://photos.app.goo.gl/x'], 'Ana', 1, [40.5, -0.5], undefined]);
+  assert.deepEqual(m.issues.find((q) => q.k === 'id').rows, [6]);
+  assert.equal(n.g, 0);
+  assert.deepEqual(r.near[2], { r: 'A', s: 'a', d: '1/3/2025', page: '/rios/a/a/', f: ['https://photos.app.goo.gl/a'] });
+});
+test('API: la ficha de prueba va aparte de la lista y solo la ve el equipo', async () => {
+  const env = { DB: fakeDB(), ADMIN_TOKEN: 'clave' };
+  const call = (method, p, body, tok = 'clave') => onRequest({ env, params: { path: p ? p.split('/') : undefined }, request: new Request(`https://x.test/api/hoja/${p}`, { method, headers: { authorization: `Bearer ${tok}` }, ...(body ? { body: JSON.stringify(body) } : {}) }) });
+  assert.equal((await call('POST', 'data', { checked: 1, rows: [], fichas: { 246: { s: { id: 'm' }, d: null } } })).status, 200);
+  assert.equal((await (await call('GET', '')).json()).data.fichas, undefined);
+  assert.equal((await (await call('GET', 'ficha/246')).json()).s.id, 'm');
+  assert.equal((await call('GET', 'ficha/1')).status, 404);
+  assert.equal((await call('GET', 'ficha/246', null, 'otra')).status, 401);
+});

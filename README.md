@@ -378,7 +378,7 @@ Pruebas: `node --test scripts/redes.test.mjs`.
 
 ## Errores de la hoja (/admin/hoja/)
 
-`scripts/sheet-issues.mjs` revisa en cada lectura de la hoja todas las filas de «Rutas», también las que no se publican por no tener embarque, y envía la lista a la D1 con el token OIDC de la Action (`POST /api/hoja/data`). Es privada: no se escribe en `public/data`. El panel ordena por importancia, propone coordenadas (otra fila del mismo tramo, enlaces de Inicio/Fin, GPX), las copia y abre la celda. «Más tarde» y «No es un tramo» se guardan en la D1. **No escribe en la hoja.** Pruebas: `node --test scripts/sheet-issues.test.mjs`.
+`scripts/sheet-issues.mjs` revisa en cada lectura de la hoja todas las filas de «Rutas», también las que no se publican por no tener embarque, y envía la lista a la D1 con el token OIDC de la Action (`POST /api/hoja/data`). Es privada: no se escribe en `public/data`. El panel ordena por importancia, propone coordenadas (otra fila del mismo tramo, enlaces de Inicio/Fin, GPX), las copia y abre la celda. Cada fila lleva su contexto: qué trae y qué le falta (embarque, desembarque, GPX, fecha, km, fotos, artículo y ficha), con quién se bajó, los álbumes del día, las tres filas de antes y las dos de después, y el enlace a su ficha o, si no tiene, a cómo quedaría (`/admin/hoja/vista/?fila=<n>`, con la plantilla de las fichas: `public/js/vista-ficha.js`). «Más tarde» y «No es un tramo» se guardan en la D1. **No escribe en la hoja.** Pruebas: `node --test scripts/sheet-issues.test.mjs`.
 
 ### Coordenadas que se corrigen solas
 
