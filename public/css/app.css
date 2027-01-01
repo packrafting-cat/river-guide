@@ -921,6 +921,7 @@ a.cm-btn { text-decoration: none; }
 .cr-field small { display: block; margin-top: 6px; opacity: .8; }
 .cr-thanks { margin-top: 16px; }
 .cr-route { margin: 0 0 10px; }
+.kn-box ul { flex-direction: column; gap: 12px; } .kn-box li { display: flex; gap: 10px; align-items: center; }
 .kn-box small { display: block; margin: 6px 0 16px; }
 .cr-thanks h3 { font-size: 15px; margin: 0 0 6px; }
 .cr-thanks ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }

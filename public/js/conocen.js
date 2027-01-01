@@ -1,5 +1,6 @@
 // «Juega en casa»: a quién preguntar en la ficha, y el permiso en /mi/ (_lib/references.js).
 import { bindContact, contactFields, readContact } from './preguntas.js?v=2';
+import { initials, photoOf } from './cabecera-modelo.js';
 import { showPhone } from './telefono.js';
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const label = (u) => { const m = u.match(/^https:\/\/www\.instagram\.com\/([\w.]+)\/$/); return m ? `@${m[1]}` : u.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, ''); };
@@ -12,9 +13,19 @@ export async function mountKnow(block, sid, experts = []) {
   if (r?.people) r.people = r.people.filter((p) => !experts.some((x) => x.name === p.name));
   if (!r?.people?.length || !block.isConnected || block.querySelector('.kn-box')) return;
   const ways = (p) => [p.contact, ...(p.more || [])].filter(Boolean).map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener nofollow ugc" translate="no">${esc(label(u))}</a>`).join(' · ');
-  const line = (p, i) => `<li><b translate="no">${esc(p.name)}</b> ${[ways(p), p.phone && `<button type="button" class="btn-link" data-tel="${i}">WhatsApp o teléfono</button>`].filter(Boolean).join(' · ') || `<a href="${esc(mailTo(p.name, sid))}">Preguntar a través de Packrafting.cat</a>`}</li>`;
+  const face = await faces();
+  if (!block.isConnected || block.querySelector('.kn-box')) return;
+  const line = (p, i) => `<li>${face(p.name)}<span><b translate="no">${esc(p.name)}</b><br>${[ways(p), p.phone && `<button type="button" class="btn-link" data-tel="${i}">WhatsApp o teléfono</button>`].filter(Boolean).join(' · ') || `<a href="${esc(mailTo(p.name, sid))}">Preguntar a través de Packrafting.cat</a>`}</span></li>`;
   block.insertAdjacentHTML('beforeend', `<div class="cr-thanks kn-box"><h3>🏡 Juega en casa</h3><ul>${r.people.map(line).join('')}</ul><small>Conoce bien este tramo y puedes preguntarle. Es orientación entre compañeros, no un servicio de guía: decide siempre con lo que veas en el río.</small></div>`);
   block.querySelectorAll('[data-tel]').forEach((b) => { b.onclick = () => showTel(b, sid, r.people[b.dataset.tel].name); });
+}
+/** Su avatar, si tiene ficha pública con ese nombre; si no, sus iniciales. */
+async function faces() {
+  const get = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null), [roster, photos] = await Promise.all([get('/data/companeros.json'), get('/api/companions/public-photos')]);
+  return (name) => {
+    const hits = (roster || []).filter((c) => c.name === name), src = hits.length === 1 ? photoOf(hits[0].id, roster, photos || {}) : '';
+    return src ? `<img class="ex-av" src="${esc(src)}" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">` : `<span class="ex-av ex-ini" aria-hidden="true" translate="no">${esc(initials(name))}</span>`;
+  };
 }
 /** El teléfono no viaja con la ficha: se pide al pulsar y solo se da a quien ha entrado en su cuenta. */
 async function showTel(b, sid, name) {
