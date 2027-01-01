@@ -10,7 +10,7 @@ import { awardsOf, balance } from '../functions/_lib/awards.js';
 import { ensureReferences } from '../functions/_lib/references.js';
 import { meetTick } from '../functions/_lib/quedadas-avisos.js';
 import { tidyMeets } from '../functions/_lib/quedadas.js';
-import { ANYWHERE, calendarUrl, coincide, firstDay, leadOf, mapUrl, plusDays, readAnswer, readMeet, shareText, titleOf, todayIn } from '../public/js/quedadas-modelo.js';
+import { ANYWHERE, calendarUrl, coincide, firstDay, leadOf, mapUrl, plusDays, readAnswer, readMeet, shareText, titleOf, todayIn, whatsappUrl } from '../public/js/quedadas-modelo.js';
 
 const SITE = 'https://kayak-whitewater-river-guide.packrafting.cat', today = todayIn(), soon = plusDays(today, 3);
 function d1() {
@@ -175,6 +175,7 @@ test('textos: título, WhatsApp sin punto de encuentro, calendario y mapas', () 
   assert.match(leadOf(m, '2026-12-23'), /^El domingo vamos/); assert.match(leadOf(m, '2026-12-28'), /^Ayer remamos/);
   assert.equal(titleOf({ ...m, river: 'Cap de Creus', kind: 'sea' }, '2026-12-27'), 'Hoy vamos a remar en Cap de Creus'); assert.equal(titleOf({ ...m, river: 'Río Negro' }, '2026-12-27'), 'Hoy vamos a remar Río Negro');
   const t = shareText(m, '2026-12-27', 'https://x.test/q'); assert.doesNotMatch(t, /Puente/); assert.match(t, /grado III/); assert.ok(t.endsWith('https://x.test/q'));
+  const both = shareText(m, '2026-12-27', 'https://x.test/q', 'https://x.test/t/esera/'); assert.ok(both.indexOf('/q') < both.indexOf('/t/esera/')); assert.equal(decodeURIComponent(whatsappUrl(both).split('text=')[1]), both); assert.doesNotMatch(whatsappUrl(both), /wa\.me/);
   assert.match(calendarUrl(m, 'u'), /dates=20261227%2F20261228/);
   assert.equal(firstDay(new Date('2026-12-27T08:00:00Z')), '2026-12-27'); assert.equal(firstDay(new Date('2026-12-27T12:00:00Z')), '2026-12-28');
   assert.ok(mapUrl('https://maps.app.goo.gl/abc')); for (const u of ['http://maps.google.com/x', 'https://evil.test/maps', 'https://google.com/url?q=x', 'javascript:alert(1)']) assert.equal(mapUrl(u), '', u);

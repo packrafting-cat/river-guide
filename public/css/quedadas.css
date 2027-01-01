@@ -108,3 +108,5 @@ p.qd-door{margin:0}
 :root[data-theme=dark] .qd-sel{background:#123a40}
 :root[data-theme=dark] .qd-seg{background:#0f1c24}:root[data-theme=dark] .qd-seg label span{color:#b9cbd5}:root[data-theme=dark] .qd-seg input:checked+span{background:#2d4b5c;color:#fff}
 :root[data-theme=dark] .qd-tag:not(.qd-st){background:#20394a;color:#d6e6ee}
+.qd-gear{justify-self:start;margin-top:-4px;padding:4px 0;font-size:13px;font-weight:600}
+.qd-share-go [hidden]{display:none}
