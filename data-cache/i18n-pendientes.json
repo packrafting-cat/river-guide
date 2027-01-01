@@ -1,10 +1,10 @@
 {
- "pages": 6246,
- "missing": 6286,
+ "pages": 6247,
+ "missing": 6287,
  "list": [
   {
    "t": "Menú",
-   "pages": 5152,
+   "pages": 5153,
    "langs": [
     "en",
     "ca",
@@ -16,7 +16,7 @@
   },
   {
    "t": "Remanso",
-   "pages": 5147,
+   "pages": 5148,
    "langs": [
     "en",
     "ca",
@@ -1132,7 +1132,7 @@
   },
   {
    "t": "Javi Cárdenas",
-   "pages": 27,
+   "pages": 28,
    "langs": [
     "en",
     "ca",
