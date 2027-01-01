@@ -77,9 +77,23 @@ export async function montarEntrar(el, { status, alEntrar, dentro = () => {}, ti
       if (!email || !f.elements.email.checkValidity()) { f.elements.email.focus(); throw new Error('Revisa el email: parece que no está bien escrito.'); }
       await mandar(); cifras();
     });
-    on('[data-key]', async () => { await k.login(); await dentro({ como: 'entra' }); alEntrar({ como: 'entra' }); });
-    on('[data-sin]', async () => { await k.signup(undefined, k.deviceName()); await dentro({ como: 'nueva' }); alEntrar({ como: 'nueva' }); });
+    on('[data-key]', async () => {
+      try { await k.login(); } catch (x) { if (!['NotAllowedError', 'unknown'].includes(x.code)) throw x; sinLlave(); return; }
+      await dentro({ como: 'entra' }); alEntrar({ como: 'entra' });
+    });
+    on('[data-sin]', crear);
     if (foco && f && !quick) f.elements.email.focus();
+  }
+  async function crear() { await k.signup(undefined, k.deviceName()); await dentro({ como: 'nueva' }); alEntrar({ como: 'nueva' }); }
+  /** Ha probado con la huella y aquí no hay llave (o lo ha cancelado: el navegador no distingue). En vez de dejarlo en un error, se crea aquí. */
+  function sinLlave() {
+    show(`${H('Aquí no está tu llave')}<p class="en-lead">Este dispositivo no tiene ninguna llave de la guía, o se ha cancelado.</p>
+      ${mail ? '<button type="button" class="btn primary" data-code>Ya tengo cuenta: enviarme un código</button><p class="en-note">Entras con tu email y después activas la huella en este dispositivo.</p>' : ''}
+      ${status.signup ? `<button type="button" class="btn${mail ? '' : ' primary'} en-two" data-sin>Es mi primera vez: crear cuenta con la huella</button><p class="en-note">Crea la llave y entras en el mismo paso. Después puedes añadir tu email en «Mi guía», para no perder la cuenta.</p>` : ''}
+      ${MSG}<p class="en-links"><button type="button" class="btn-link" data-retry>Volver a probar con la huella</button></p>`);
+    on('[data-sin]', crear); on('[data-retry]', async () => { await k.login(); await dentro({ como: 'entra' }); alEntrar({ como: 'entra' }); });
+    if ($('[data-code]')) $('[data-code]').onclick = () => { inicio(); $('#en-mail').focus(); };
+    $('h2').focus();
   }
   async function mandar() { ({ ticket } = await k.call('code', 'POST', { email, lang: lang() })); }
 

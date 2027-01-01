@@ -158,7 +158,7 @@ function enter(then) {
   b.onclick = async () => {
     b.disabled = true;
     try {
-      const { entrar } = await import('./entrar.js?v=1');
+      const { entrar } = await import('./entrar.js?v=2');
       if (!await entrar()) { b.disabled = false; return; }
       try { localStorage.setItem('rg-con-cuenta', '1'); } catch { /* sin almacenamiento */ }
       then();

@@ -173,7 +173,7 @@ async function load() { data = await api(); render(); }
 const reload = async (text) => { await load(); if (text) say(text); };
 async function enter() {
   if (demo) { say('En la demostración no se entra: cambia «Ver como».'); return; }
-  try { const { entrar } = await import('./entrar.js?v=1'); if (!await entrar()) return; const { account } = await call('me'); document.dispatchEvent(new CustomEvent('rg:cuenta', { detail: account })); await load(); }
+  try { const { entrar } = await import('./entrar.js?v=2'); if (!await entrar()) return; const { account } = await call('me'); document.dispatchEvent(new CustomEvent('rg:cuenta', { detail: account })); await load(); }
   catch (e) { say(`${e.message}`, true); }
 }
 const share = (m, fresh = false) => { const s = secOf(m.sid); openShare(m, { today, url: urlOf(m), section: s ? location.origin + sectionHref(s) : '', group: data.me?.group || '', fresh }); };

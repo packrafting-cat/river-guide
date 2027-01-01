@@ -3475,5 +3475,12 @@
 "Fotos del descenso": "Zdjęcia ze spływu",
 "¿Ibas en este descenso?": "Byłeś na tym spływie?",
 "Entra con tu cuenta": "Zaloguj się na swoje konto",
-"y tus fotos saldrán al momento.": "a twoje zdjęcia pojawią się od razu."
+"y tus fotos saldrán al momento.": "a twoje zdjęcia pojawią się od razu.",
+"Aquí no está tu llave": "Nie ma tu Twojego klucza",
+"Este dispositivo no tiene ninguna llave de la guía, o se ha cancelado.": "To urządzenie nie ma klucza do przewodnika albo anulowano operację.",
+"Ya tengo cuenta: enviarme un código": "Mam już konto: wyślij mi kod",
+"Entras con tu email y después activas la huella en este dispositivo.": "Logujesz się e-mailem, a potem włączasz odcisk palca na tym urządzeniu.",
+"Es mi primera vez: crear cuenta con la huella": "Jestem tu pierwszy raz: utwórz konto odciskiem palca",
+"Crea la llave y entras en el mismo paso. Después puedes añadir tu email en «Mi guía», para no perder la cuenta.": "Tworzy klucz i od razu Cię loguje. Potem możesz dodać e-mail w „Moim przewodniku”, aby nie stracić konta.",
+"Volver a probar con la huella": "Spróbuj ponownie odciskiem palca"
 }

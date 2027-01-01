@@ -41,7 +41,7 @@ function face() {
 /** «Entrar»: con la passkey de este dispositivo, directo; si no, el email y un código (entrar.js). */
 async function enter(b) {
   b.disabled = true;
-  let m; try { m = await import('./entrar.js?v=1'); } catch { b.disabled = false; return; }
+  let m; try { m = await import('./entrar.js?v=2'); } catch { b.disabled = false; return; }
   const free = setTimeout(() => { b.disabled = false; }, 4000);
   const r = await m.entrar({
     status, dentro: check,
