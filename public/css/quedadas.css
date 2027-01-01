@@ -3,7 +3,7 @@
 @font-face{font-family:"RG Archivo Text";font-weight:600;src:url(/fonts/archivo/text-latin.woff2) format("woff2");font-display:swap}
 .qd-cols{display:grid;gap:24px;align-items:start}
 .qd-cols>div{min-width:0}
-@media (min-width:960px){.qd-cols{grid-template-columns:minmax(320px,400px) minmax(0,1fr);gap:32px}.qd-cols.is-one{grid-template-columns:minmax(0,760px)}.qd-cols>div:first-child{position:sticky;top:calc(var(--top) + 16px)}}
+@media (min-width:960px){.qd-cols{grid-template-columns:minmax(320px,400px) minmax(0,1fr);gap:32px}.qd-cols>div:first-child{position:sticky;top:calc(var(--top) + 16px)}}
 .qd-small{margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.45}
 /* Móvil: primero, las quedadas. El formulario se abre con su botón. */
 
@@ -71,7 +71,7 @@
 .qd-card .qd-tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0}
 .qd-tag{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:999px;background:#e3ebef;color:#304450;font-size:13px;font-weight:600}
 .qd-tag i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
-.is-busca .qd-st{background:#fff1cc;color:#5a4200}.is-segura .qd-st{background:#d3f0de;color:#0f5130}.is-cancelada .qd-st{background:#f6dcd8;color:#8e2318}
+.is-busca .qd-st{background:#fff1cc;color:#5a4200}.is-revision .qd-st{background:#dbe7f5;color:#173d66}.is-segura .qd-st{background:#d3f0de;color:#0f5130}.is-cancelada .qd-st{background:#f6dcd8;color:#8e2318}
 .qd-n{white-space:nowrap}
 .qd-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .qd-card>.qd-acts,.qd-card>.qd-form{margin-top:12px}
@@ -115,4 +115,7 @@
 :root[data-theme=dark] .qd-sel{background:#123a40}
 :root[data-theme=dark] .qd-seg{background:#0f1c24}:root[data-theme=dark] .qd-seg label span{color:#b9cbd5}:root[data-theme=dark] .qd-seg input:checked+span{background:#2d4b5c;color:#fff}
 :root[data-theme=dark] .qd-tag:not(.qd-st){background:#20394a;color:#d6e6ee}
+.qd-gear{justify-self:start;margin-top:-4px;padding:4px 0;font-size:13px;font-weight:600}
+.qd-share-go [hidden]{display:none}
 :root[data-theme=dark] .qd-top time{background:#0b2230}:root[data-theme=dark] .btn.qd-quiet,:root[data-theme=dark] .qd-going{color:#7fd6cf}
+#revisar{scroll-margin-top:calc(var(--top) + 16px)}

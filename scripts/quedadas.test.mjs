@@ -10,7 +10,7 @@ import { awardsOf, balance } from '../functions/_lib/awards.js';
 import { ensureReferences } from '../functions/_lib/references.js';
 import { meetTick } from '../functions/_lib/quedadas-avisos.js';
 import { tidyMeets } from '../functions/_lib/quedadas.js';
-import { ANYWHERE, calendarUrl, coincide, firstDay, leadOf, mapUrl, plusDays, readAnswer, readMeet, shareText, titleOf, todayIn } from '../public/js/quedadas-modelo.js';
+import { ANYWHERE, calendarUrl, coincide, firstDay, leadOf, mapUrl, plusDays, readAnswer, readMeet, shareText, titleOf, todayIn, whatsappUrl } from '../public/js/quedadas-modelo.js';
 
 const SITE = 'https://kayak-whitewater-river-guide.packrafting.cat', today = todayIn(), soon = plusDays(today, 3);
 function d1() {
@@ -42,10 +42,9 @@ async function site() {
   return { env, go, bell };
 }
 
-test('exprés: con el tramo y el día basta, solo para socios, y avisa a todas las cuentas', async () => {
+test('exprés: con el tramo y el día basta; la de un socio sale al momento y avisa a todas las cuentas', async () => {
   const { go, bell } = await site();
   assert.equal((await go('', null, 'POST', { sid: 'rio-a', day: soon })).s, 401);
-  assert.equal((await go('', 'pau', 'POST', { sid: 'rio-a', day: soon })).s, 403);
   assert.equal((await go('', 'ana', 'POST', { sid: 'nada', day: soon })).s, 400);
   const { s, j } = await go('', 'ana', 'POST', { sid: 'rio-a', day: soon, who: 'todos' });
   assert.equal(s, 201);
@@ -175,9 +174,39 @@ test('textos: título, WhatsApp sin punto de encuentro, calendario y mapas', () 
   assert.match(leadOf(m, '2026-12-23'), /^El domingo vamos/); assert.match(leadOf(m, '2026-12-28'), /^Ayer remamos/);
   assert.equal(titleOf({ ...m, river: 'Cap de Creus', kind: 'sea' }, '2026-12-27'), 'Hoy vamos a remar en Cap de Creus'); assert.equal(titleOf({ ...m, river: 'Río Negro' }, '2026-12-27'), 'Hoy vamos a remar Río Negro');
   const t = shareText(m, '2026-12-27', 'https://x.test/q'); assert.doesNotMatch(t, /Puente/); assert.match(t, /grado III/); assert.ok(t.endsWith('https://x.test/q'));
+  const both = shareText(m, '2026-12-27', 'https://x.test/q', 'https://x.test/t/esera/'); assert.ok(both.indexOf('/q') < both.indexOf('/t/esera/')); assert.equal(decodeURIComponent(whatsappUrl(both).split('text=')[1]), both); assert.doesNotMatch(whatsappUrl(both), /wa\.me/);
   assert.match(calendarUrl(m, 'u'), /dates=20261227%2F20261228/);
   assert.equal(firstDay(new Date('2026-12-27T08:00:00Z')), '2026-12-27'); assert.equal(firstDay(new Date('2026-12-27T12:00:00Z')), '2026-12-28');
   assert.ok(mapUrl('https://maps.app.goo.gl/abc')); for (const u of ['http://maps.google.com/x', 'https://evil.test/maps', 'https://google.com/url?q=x', 'javascript:alert(1)']) assert.equal(mapUrl(u), '', u);
   assert.ok(readMeet({ day: today }, today).m); assert.ok(readMeet({ day: '2020-01-01' }, today).error); assert.ok(readMeet({ day: today, time: '99:00' }, today).error);
   assert.equal(readAnswer({ answer: 'yes', car: true, seats: 3 }, { cars: 0 }).a.car, 0);
+});
+test('sin ser socio se propone: nadie la ve ni recibe aviso hasta que el equipo la publica', async () => {
+  const { env, go, bell } = await site(), sql = env.DB.sql, state = (id) => sql.prepare('SELECT status FROM meets WHERE id = ?').get(id).status;
+  const ask = (sid, more) => go('', 'pau', 'POST', { sid, day: soon, place: 'Bar del Puente', who: 'socios', ...more }), list = async (as) => (await go('', as)).j;
+  const r = await ask('rio-a'), id = r.j.id;
+  assert.deepEqual([r.s, r.j.pending, state(id)], [201, true, 'pending']);
+  assert.equal((await ask('rio-a')).s, 409, 'repetida, también en revisión');
+  for (const as of ['ana', 'eva', null]) { const j = await list(as); assert.deepEqual([j.list.length, j.pending.length], [0, 0]); }
+  assert.equal((await go('proximas')).j.list.length, 0); assert.deepEqual([bell('ana').length, bell('eva').length], [0, 0]);
+  const own = await list('pau'); assert.deepEqual([own.me.direct, own.pending[0].place, own.pending[0].who], [false, 'Bar del Puente', 'todos']);
+  // Nadie más la toca, ni se apunta, ni da gotas.
+  assert.equal((await go(`${id}/ir`, 'eva', 'POST', { answer: 'yes' })).s, 404);
+  assert.equal((await go(`${id}/revision`, 'pau', 'POST', { ok: true })).s, 403); assert.equal((await go(`${id}/revision`, 'ana', 'POST', { ok: true })).s, 404);
+  assert.equal((await go(`${id}/asistencia`, 'pau', 'POST', { who: [] })).s, 409);
+  assert.equal((await go(`${id}/estado`, 'pau', 'POST', { status: 'sure' })).s, 409, 'no se publica sola');
+  assert.equal((await go(`${id}`, 'pau', 'PUT', { day: soon, place: 'Playa', who: 'socios' })).s, 200);
+  // El equipo: la ve entera, la publica y entonces avisa.
+  sql.prepare("UPDATE auth_users SET role = 'owner' WHERE id = 'leo'").run(); sql.prepare("DELETE FROM ref_honors WHERE uid = 'leo'").run();
+  const team = await list('leo'); assert.deepEqual([team.me.direct, team.pending[0].place, team.pending[0].mod, team.pending[0].who], [true, 'Playa', true, 'todos']);
+  assert.equal((await go(`${id}/revision`, 'leo', 'POST', {})).s, 400);
+  assert.equal((await go(`${id}/revision`, 'leo', 'POST', { ok: true })).s, 200); assert.equal((await go(`${id}/revision`, 'leo', 'POST', { ok: true })).s, 409);
+  assert.equal(state(id), 'open'); assert.match(bell('eva')[0], /vamos a remar/); assert.ok(bell('pau').some((t) => /ya está publicada/.test(t)));
+  assert.equal((await go(`${id}/ir`, 'eva', 'POST', { answer: 'yes' })).s, 200);
+  // Descartada, retirada y borrado de cuenta.
+  const b = (await ask('rio-b')).j.id; await go(`${b}/revision`, 'leo', 'POST', { ok: false, note: 'Ese día hay suelta.' });
+  assert.equal(state(b), 'rejected'); assert.ok(bell('pau').some((t) => /No hemos publicado/.test(t))); assert.equal((await list('pau')).pending.length, 0);
+  const c = (await ask('rio-b')).j.id; await go(`${c}/estado`, 'pau', 'POST', { status: 'cancelled' }); assert.equal(state(c), 'rejected'); assert.equal((await list('eva')).list.length, 1);
+  assert.equal((await ask('rio-b')).s, 429, 'las descartadas también cuentan para el tope');
+  const d = (await go('', 'eva', 'POST', { sid: 'rio-b', day: soon })).j.id; await deleteAccount(env.DB, 'eva'); assert.equal(state(d), 'rejected');
 });

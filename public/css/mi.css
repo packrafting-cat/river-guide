@@ -149,7 +149,7 @@
 .pq-q { display: grid; gap: 5px; margin: 0 0 14px; } .pq-q > span { font-weight: 600; font-size: 15px; }
 .pq-q textarea, .pq-own input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); field-sizing: content; min-height: 44px; }
 .pq-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; } .pq-acts[hidden] { display: none; } .pq-acts .btn { min-height: 44px; }
-.pq-how { border: 0; padding: 0; margin: 10px 0; } .pq-how legend { font-weight: 600; padding: 0; } .pq-how label:not(.pq-own) { display: flex; gap: 8px; align-items: center; min-height: 40px; } .pq-own { display: grid; gap: 4px; font-size: 14px; } .pq-own[hidden] { display: none; }
+.pq-how { border: 0; padding: 0; margin: 10px 0; } .pq-how legend { font-weight: 600; padding: 0; } .pq-how label:not(.pq-own) { display: flex; gap: 8px; align-items: center; min-height: 40px; } .pq-own { display: grid; gap: 12px; max-width: 420px; margin: 4px 0 12px; font-size: 14px; } .pq-own p { margin: 0; color: var(--muted); } .pq-how .pq-own label { display: grid; gap: 4px; } .kn-edit summary { cursor: pointer; padding: 10px 0; font-size: 14px; } .pq-own[hidden] { display: none; }
 
 /* /mi/ · ¡Gracias! animado (gracias.js) */
 .gx { border: 0; padding: 0; width: min(420px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); border-radius: 18px; background: #fff; color: var(--ink); overflow: hidden auto; box-shadow: 0 20px 60px rgba(4,24,34,.45); }

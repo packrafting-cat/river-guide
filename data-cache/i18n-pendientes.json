@@ -3351,6 +3351,18 @@
    "example": "/companeros/javi-infantes/"
   },
   {
+   "t": "Josemi Fortea",
+   "pages": 11,
+   "langs": [
+    "en",
+    "ca",
+    "fr",
+    "it",
+    "pl"
+   ],
+   "example": "/companeros/josemi-fortea/"
+  },
+  {
    "t": "Ródano › Durance › Ubaye",
    "pages": 11,
    "langs": [
@@ -3589,18 +3601,6 @@
     "pl"
    ],
    "example": "/paises/"
-  },
-  {
-   "t": "≈ 50 min",
-   "pages": 11,
-   "langs": [
-    "en",
-    "ca",
-    "fr",
-    "it",
-    "pl"
-   ],
-   "example": "/rios/alaknanda-ganges/dia-1-wet-ganges-expedition-india/"
   }
  ]
 }

@@ -1,10 +1,10 @@
 // La próxima quedada, destacada en el mapa, y las de cada tramo en su ficha. Sin cuenta: solo río, día y tramo.
-import { daysTo, leadOf, todayIn, whenOf } from './quedadas-modelo.js?v=1';
+import { daysTo, leadOf, todayIn, whenOf } from './quedadas-modelo.js?v=3';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 let list = null;
 const next = () => (list ||= (async () => {
-  if (/^(localhost|127\.0\.0\.1)$|\.pages\.dev$/.test(location.hostname)) { const d = await import('./quedadas-demo.js?v=1'); if (d.demoOn()) return d.demoNext(); }
+  if (/^(localhost|127\.0\.0\.1)$|\.pages\.dev$/.test(location.hostname)) { const d = await import('./quedadas-demo.js?v=2'); if (d.demoOn()) return d.demoNext(); }
   const r = await fetch('/api/quedadas/proximas');
   return r.ok ? (await r.json()).list || [] : [];
 })().catch(() => []));

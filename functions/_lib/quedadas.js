@@ -1,5 +1,6 @@
 /**
- * Quedadas «Hoy vamos a remar» (/quedadas/). Convocan los socios; se apunta quien diga quien convoca (socios o cualquiera con
+ * Quedadas «Hoy vamos a remar» (/quedadas/). Los socios convocan al momento; cualquiera con cuenta propone, y sale cuando el equipo lo
+ * revisa (Sergi, 1/1/2027): «pending» hasta entonces y «rejected» si se descarta o se retira. Ninguna de las dos sale en las listas. Se apunta quien diga quien convoca (socios o cualquiera con
  * cuenta). Sin cuenta solo se ven río, día y nivel.
  *
  * meets: la quedada · meet_people: quién va, y sus coches y material (quien convoca también es una fila) · meet_wants: «Tengo ganas de remar».
@@ -29,6 +30,7 @@ export async function ensureMeets(db) {
 }
 /** Al borrar una cuenta: sus quedadas por venir se cancelan y las pasadas se quedan sin su nombre. */
 export const meetsOnDelete = [
+  "UPDATE meets SET status = 'rejected' WHERE uid = ?1 AND status = 'pending'",
   "UPDATE meets SET status = 'cancelled' WHERE uid = ?1 AND status IN ('open', 'sure') AND day >= date('now')",
   "UPDATE meets SET uid = '', place = '', map = '', note = '' WHERE uid = ?1",
   'DELETE FROM meet_people WHERE uid = ?1',
@@ -48,11 +50,13 @@ export const blockPerson = (db, uid, other, now, today = todayIn()) => db.batch(
   db.prepare('DELETE FROM meet_people WHERE uid = ?1 AND out = 0 AND meet IN (SELECT id FROM meets WHERE uid = ?2 AND day >= ?3)').bind(uid, other, today),
 ]);
 
-const LIVE = "('open', 'sure')";
+const ASKED = "('open', 'sure', 'pending')";
 /** Por venir (y las canceladas de los próximos días), de la más cercana a la más lejana. */
 export const upcoming = async (db, today = todayIn()) => (await db.prepare(`SELECT * FROM meets WHERE day >= ? AND status IN ('open', 'sure', 'cancelled') ORDER BY status = 'cancelled', day, time, id LIMIT 100`).bind(today).all()).results;
 /** Mías ya pasadas: para confirmar quién fue y apuntar el descenso. */
-export const recentOf = async (db, uid, today = todayIn()) => (await db.prepare("SELECT * FROM meets WHERE (day < ?1 OR (day = ?1 AND status = 'done')) AND day >= ?2 AND status <> 'cancelled' AND id IN (SELECT meet FROM meet_people WHERE uid = ?3 AND out = 0) ORDER BY day DESC, id DESC LIMIT 20").bind(today, plusDays(today, -RULES.confirmDays), uid).all()).results;
+export const recentOf = async (db, uid, today = todayIn()) => (await db.prepare("SELECT * FROM meets WHERE (day < ?1 OR (day = ?1 AND status = 'done')) AND day >= ?2 AND status NOT IN ('cancelled', 'pending', 'rejected') AND id IN (SELECT meet FROM meet_people WHERE uid = ?3 AND out = 0) ORDER BY day DESC, id DESC LIMIT 20").bind(today, plusDays(today, -RULES.confirmDays), uid).all()).results;
+/** En revisión: todas para el equipo (uid null) o las de una cuenta. */
+export const pendingMeets = async (db, uid = null, today = todayIn()) => (await db.prepare("SELECT * FROM meets WHERE status = 'pending' AND day >= ?1 AND (?2 IS NULL OR uid = ?2) ORDER BY day, id LIMIT 50").bind(today, uid).all()).results;
 export const meetById = (db, id) => db.prepare('SELECT * FROM meets WHERE id = ?').bind(id).first();
 
 /** { [quedada]: personas }, en el orden en que se apuntaron. */
@@ -67,14 +71,14 @@ export async function peopleOf(db, ids) {
 }
 
 const COLS = ['sid', 'river', 'section', 'region', 'kind', 'grade', 'day', 'time', 'place', 'map', 'note', 'who', 'level', 'gear', 'cars', 'lending'];
-export async function createMeet(db, uid, m, now, today = todayIn()) {
-  const n = await db.prepare(`SELECT COALESCE(SUM(status IN ${LIVE} AND day >= ?2), 0) AS open, COALESCE(SUM(created > ?3), 0) AS recent, COALESCE(SUM(status IN ${LIVE} AND sid = ?4 AND day = ?5), 0) AS same FROM meets WHERE uid = ?1`)
+export async function createMeet(db, uid, m, now, today = todayIn(), status = 'open') {
+  const n = await db.prepare(`SELECT COALESCE(SUM(status IN ${ASKED} AND day >= ?2), 0) AS open, COALESCE(SUM(created > ?3), 0) AS recent, COALESCE(SUM(status IN ${ASKED} AND sid = ?4 AND day = ?5), 0) AS same FROM meets WHERE uid = ?1`)
     .bind(uid, today, new Date(Date.parse(now) - 864e5).toISOString(), m.sid, m.day).first();
   if (n.same) return { error: 'Ya has convocado este tramo ese día.', status: 409 };
   if (n.open >= RULES.open) return { error: `Ya tienes ${RULES.open} quedadas por delante. Espera a que pase alguna.`, status: 429 };
   // Cada quedada avisa a todo el mundo: cancelar y volver a convocar también cuenta.
   if (n.recent >= RULES.day) return { error: 'Has convocado varias quedadas hoy. Prueba mañana.', status: 429 };
-  const { id } = await db.prepare(`INSERT INTO meets (uid, created, ${COLS}) VALUES (?, ?, ${COLS.map(() => '?')}) RETURNING id`).bind(uid, now, ...COLS.map((k) => m[k])).first();
+  const { id } = await db.prepare(`INSERT INTO meets (uid, created, status, ${COLS}) VALUES (?, ?, ?, ${COLS.map(() => '?')}) RETURNING id`).bind(uid, now, status, ...COLS.map((k) => m[k])).first();
   await db.prepare("INSERT INTO meet_people (meet, uid, answer, created) VALUES (?, ?, 'yes', ?)").bind(id, uid, now).run();
   return { id };
 }

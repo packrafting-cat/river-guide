@@ -39,7 +39,7 @@ export async function onRequest({ request, env, params }) {
       const cid = await identity(request, env, body.cid);
       const r = cid && await db.prepare('SELECT * FROM preguntas WHERE id = ? AND cid = ?').bind(Number(area), cid).first();
       if (!r) return fail('No encontramos esta pregunta.', 404);
-      const { answer, error } = r.kind === 'home' ? cleanHome(body) : cleanAnswers(JSON.parse(r.items), body.answers);
+      const { answer, error } = r.kind === 'home' ? await cleanHome(env, body) : cleanAnswers(JSON.parse(r.items), body.answers);
       if (error) return fail(error);
       const done = await db.prepare("UPDATE preguntas SET answer = ?, status = 'answered', answered = ? WHERE id = ? AND status = 'sent'").bind(JSON.stringify(answer), t, r.id).run();
       if (!done.meta.changes) return fail('Ya habías respondido.', 409);

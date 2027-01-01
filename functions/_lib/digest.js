@@ -24,6 +24,7 @@ const SOURCES = [
   { table: 'rio_paladas', area: 'comunidad', where: 'vale = 0', at: 'created', one: 'palada sin cuenta', many: 'paladas sin cuenta', url: REVIEW },
   // Hasta que alguien la confirma, una salida no se puede aprobar.
   { table: 'duck_outings', area: 'comunidad', where: "status = 'open' AND EXISTS (SELECT 1 FROM duck_people p WHERE p.outing = duck_outings.id)", at: 'created', one: 'salida acompañada', many: 'salidas acompañadas', url: REVIEW },
+  { table: 'meets', area: 'comunidad', where: "status = 'pending' AND day >= date('now')", at: 'created', one: 'quedada propuesta', many: 'quedadas propuestas', url: '/quedadas/#revisar' },
   { table: 'cover_proposals', area: 'comunidad', where: "status = 'open'", at: 'created', one: 'foto', many: 'fotos', url: COMMUNITY },
   { table: 'fotos', area: 'fotos', where: "estado = 'rev' AND vis = 'si' AND ctx NOT LIKE 'persona:%'", at: 'created', one: 'foto subida', many: 'fotos subidas', url: '/admin/galeria/' },
   { table: 'companion_proposals', area: 'comunidad', where: "status = 'open'", at: 'created', one: 'cambio de perfil', many: 'cambios de perfil', url: COMMUNITY },

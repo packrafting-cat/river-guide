@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { onRequest } from '../functions/api/referencias/[[path]].js';
-import { ensureAuth } from '../functions/_lib/auth.js';
+import { ensureAuth, openSession } from '../functions/_lib/auth.js';
 import { EMAIL_TABLES, seal } from '../functions/_lib/emails.js';
 import { MAIL_TABLES, compose } from '../functions/_lib/mail.js';
 import { ensureMembers } from '../functions/_lib/members.js';
@@ -39,13 +39,31 @@ test('se invita por email a un socio, responde sin entrar y puede quitarse', asy
 
   const link = `invitacion/${code}`, who = async (sid) => (await go(`tramo/${sid}`)).j.people;
   assert.equal((await go('invitacion/no-es-un-codigo-valido-de-verdad')).s, 404);
-  assert.deepEqual((await go(link)).j, { name: 'David Riu', river: 'Bergantes', sids: ['bergantes', 'bergantes-2'], choice: null, contact: '' });
+  assert.deepEqual((await go(link)).j, { name: 'David Riu', river: 'Bergantes', sids: ['bergantes', 'bergantes-2'], choice: null, how: { instagram: '', web: '', wa: '', tel: '' } });
   assert.deepEqual(await who('bergantes'), [], 'sin su sí no sale');
   assert.equal((await go(link, false, 'PUT', { choice: 'yes', contact: 'a@b.es' })).s, 400); assert.equal((await go(link, false, 'PUT', { choice: 'little' })).s, 400);
   assert.equal((await go(link, false, 'PUT', { choice: 'yes', contact: '@david' })).s, 200);
   for (const s of ['bergantes', 'bergantes-2']) assert.deepEqual(await who(s), [{ name: 'David Riu', contact: 'https://www.instagram.com/david/' }]);
   assert.deepEqual(await who('mijares'), []);
   assert.equal((await go('admin/invitar', true)).j.invites[0].choice, 'yes');
+  // Varias formas de contacto: las redes las ve todo el mundo; el teléfono se guarda cifrado y solo lo ve quien ha entrado.
+  for (const c of [{ tel: '123' }, { web: 'a@b.es' }, { instagram: 'https://x.es' }, {}]) assert.equal((await go(link, false, 'PUT', { choice: 'yes', contacts: c })).s, 400, JSON.stringify(c));
+  assert.equal((await go(link, false, 'PUT', { choice: 'yes', contacts: { instagram: '@david', web: 'facebook.com/david', wa: '600 11 22 33' } })).s, 200);
+  assert.deepEqual(await who('bergantes'), [{ name: 'David Riu', contact: 'https://www.instagram.com/david/', more: ['https://facebook.com/david'], phone: true }]);
+  assert.ok(!sql.prepare('SELECT contact FROM home_invites').get().contact.includes('600112233'));
+  assert.ok(!JSON.stringify((await go('admin/invitar', true)).j).includes('600112233')); assert.equal((await go('telefono/bergantes')).s, 401);
+  assert.equal((await go(link)).j.how.wa, '34600112233');
+  // Más tarde acepta su cuenta: ve el teléfono y lo cambia desde «Mi guía».
+  sql.exec("INSERT INTO auth_users VALUES ('u9', 'David', 'user', 'active', 1, NULL), ('u8', 'Otra', 'user', 'active', 1, NULL); UPDATE socios SET uid = 'u9', accepted = 2 WHERE id = 's0'");
+  const as = {}; for (const id of ['u9', 'u8']) { sql.prepare("INSERT INTO auth_credentials (id, user_id, rp_id, public_key, alg, created) VALUES (?, ?, 'x', 'x', -7, 1)").run(`c-${id}`, id); as[id] = (await openSession(env.DB, { userId: id, credentialId: `c-${id}`, role: 'user' })).split(';')[0]; }
+  const mine = async (path, id, method = 'GET', body) => { const r = await onRequest({ env, params: { path: path ? path.split('/') : [] }, request: new Request(`${SITE}/api/referencias/${path}`, { method, headers: { origin: SITE, cookie: as[id] }, ...(body ? { body: JSON.stringify(body) } : {}) }) }); return { s: r.status, j: await r.json() }; };
+  assert.deepEqual((await mine('telefono/bergantes', 'u8')).j.people, [{ name: 'David Riu', wa: '34600112233', tel: '' }]);
+  const [inv] = (await mine('', 'u9')).j.river; assert.equal(inv.river, 'Bergantes'); assert.deepEqual((await mine('', 'u8')).j.river, []);
+  assert.equal((await mine('', 'u8', 'PUT', { river: inv.id, via: true })).s, 404, 'nadie cambia el de otra persona');
+  assert.equal((await mine('', 'u9', 'PUT', { river: inv.id, via: true })).s, 200); assert.deepEqual(await who('bergantes'), [{ name: 'David Riu', contact: '' }]);
+  // Con share no se envía nada: devuelve el texto y el enlace, sin la dirección.
+  const before = mails.length; await go(link, false, 'PUT', { choice: 'no' });
+  const sh = await ask({ share: true }); assert.equal(sh.s, 201); assert.equal(mails.length, before); assert.match(sh.j.url, /#i=[\w-]+$/); assert.ok(sh.j.text.includes(sh.j.url) && !JSON.stringify(sh.j).includes('example.org'));
   await go(link, false, 'PUT', { choice: 'no' }); assert.deepEqual(await who('bergantes'), []);
 });
 test('el email, en los seis idiomas y con los nombres escapados', () => {

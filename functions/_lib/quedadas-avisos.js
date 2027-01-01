@@ -5,6 +5,7 @@
  */
 import { accountId } from './accounts.js';
 import { KEEP_DAYS, kindsOf, record } from './avisos.js';
+import { noticeNew } from './avisos-equipo.js';
 import { blocksOf, ensureMeets, peopleOf } from './quedadas.js';
 import { pushTo, saveMessage, schema } from './push.js';
 import { longDay, plusDays, titleOf, todayIn } from '../../public/js/quedadas-modelo.js';
@@ -56,6 +57,10 @@ const going = async (db, m) => (await peopleOf(db, [m.id]))[m.id].filter((p) => 
 const about = (m) => `${m.river} · ${m.section}, ${longDay(m.day)}`;
 /** Alguien se apunta o se borra: a quien convoca. */
 export const tellLead = quietly((db, m, name, what) => send(db, [m.uid], { title: `🛶 ${name} ${{ yes: 'se apunta', maybe: 'quizás va', off: 'ya no va' }[what]}`, body: about(m), url: meetPath(m.id) }));
+/** Propuesta de alguien que no es socio: al equipo al llegar, y a quien la propuso al revisarla. */
+export const tellTeam = quietly((db, m, name, what = 'new') => noticeNew(db, { title: what === 'new' ? `🛶 Quedada por revisar · ${m.river}` : `🛶 Cambios en una quedada publicada · ${m.river}`, body: `${m.section} · ${dayTime(m)}. ${what === 'new' ? 'Propone' : 'La cambia'} ${name}.`, url: meetPath(m.id) }));
+export const tellReviewed = quietly((db, m, ok, note = '') => send(db, [m.uid], ok ? { title: '✅ Tu quedada ya está publicada', body: `${about(m)}. Compártela para que se apunte gente.`, url: meetPath(m.id) }
+  : { title: '🛶 No hemos publicado tu quedada', body: `${about(m)}.${note ? ` ${note}` : ' Si tienes dudas, escríbenos.'}`, url: '/quedadas/' }));
 export const tellOut = quietly((db, m, uid) => send(db, [uid], { title: '🛶 No puedes ir a esta quedada', body: `Quien convoca ha dicho que esta vez no: ${about(m)}. Hay más quedadas en la guía.`, url: '/quedadas/' }));
 /** Cambios que afectan a quien va: día, hora, sitio o estado. by: quien lo cambia. */
 export const tellChange = quietly(async (db, m, what, by) => {

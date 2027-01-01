@@ -24,14 +24,15 @@ export async function ensureReferences(db) {
   await db.batch([
     db.prepare('CREATE TABLE IF NOT EXISTS ref_people (uid TEXT PRIMARY KEY, contact TEXT NOT NULL, created TEXT NOT NULL)'),
     db.prepare('CREATE TABLE IF NOT EXISTS ref_home (uid TEXT NOT NULL, sid TEXT NOT NULL, contact TEXT NOT NULL, created TEXT NOT NULL, PRIMARY KEY (uid, sid))'),
-    db.prepare('CREATE TABLE IF NOT EXISTS home_invites (hash TEXT PRIMARY KEY, uid TEXT, name TEXT NOT NULL, river TEXT NOT NULL, sids TEXT NOT NULL, choice TEXT, contact TEXT, created TEXT NOT NULL, answered TEXT)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS home_invites (hash TEXT PRIMARY KEY, uid TEXT, name TEXT NOT NULL, river TEXT NOT NULL, sids TEXT NOT NULL, choice TEXT, contact TEXT, created TEXT NOT NULL, answered TEXT, socio TEXT)'),
     db.prepare('CREATE TABLE IF NOT EXISTS ref_honors (uid TEXT NOT NULL, kind TEXT NOT NULL, created TEXT NOT NULL, PRIMARY KEY (uid, kind))'),
   ]);
+  try { await db.prepare('ALTER TABLE home_invites ADD COLUMN socio TEXT').run(); } catch { /* ya existe */ }
   ready.add(db);
 }
 export const referencesOnDelete = ['DELETE FROM ref_people WHERE uid = ?', 'DELETE FROM ref_honors WHERE uid = ?', 'DELETE FROM home_invites WHERE uid = ?'];
 
-/** Contacto que se publica: @usuario de Instagram o una web. Ni emails ni teléfonos. → URL o '' */
+/** Enlace que se publica: @usuario de Instagram, otra red o una web. Ni emails ni teléfonos, que van aparte y cifrados (_lib/contactos.js). → URL o '' */
 export function cleanContact(v) {
   const s = String(v ?? '').trim();
   if (/^@?[A-Za-z0-9_](?:[A-Za-z0-9_.]{0,28}[A-Za-z0-9_])?$/.test(s) && (s.startsWith('@') || !s.includes('.'))) return `https://www.instagram.com/${s.replace('@', '')}/`;
@@ -49,7 +50,7 @@ export const knownBy = async (db, uid, now) => (await db.prepare(`SELECT sid FRO
 export const homeOf = async (db, uid) => (await db.prepare('SELECT sid, contact FROM ref_home WHERE uid = ? ORDER BY sid').bind(uid).all()).results;
 /** Lo pone el equipo cuando la persona ha dicho que sí. → false si la cuenta ya no está. */
 export const setHome = async (db, uid, sid, contact, now) => !!(await db.prepare("INSERT INTO ref_home (uid, sid, contact, created) SELECT id, ?2, ?3, ?4 FROM auth_users WHERE id = ?1 AND status = 'active' ON CONFLICT(uid, sid) DO UPDATE SET contact = excluded.contact").bind(uid, sid, contact, now).run()).meta.changes;
-/** A quién preguntar por un tramo: solo quien ha dado permiso. Quien está por los dos caminos sale una vez. */
+/** A quién preguntar por un tramo: solo quien ha dado permiso. Quien está por los dos caminos sale una vez. contact, tal como se guarda: no enviarlo así (_lib/contactos.js). */
 export async function whoKnows(db, sid, now) {
   const { results } = await db.prepare(`SELECT u.id AS uid, u.name, x.contact FROM (
       SELECT uid, contact, created, 0 AS o FROM ref_home WHERE sid = ?1

@@ -1,3 +1,4 @@
+import { ensureMeets } from '../functions/_lib/quedadas.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -89,7 +90,7 @@ test('las consultas valen con las tablas reales', async () => {
   const get = (fn, path) => fn({ request: new Request(`https://t.example/api/${path}`, { headers: { authorization: 'Bearer fixture' } }), env, params: { path: path.split('/').slice(1) } });
   assert.equal((await get(community, 'community/admin')).status, 200);
   assert.equal((await get(proposals, 'propuestas')).status, 200);
-  await ensureDucks(db); await ensureGifts(db); await ensureBuys(db); await ensureFotos(db);
+  await ensureDucks(db); await ensureGifts(db); await ensureBuys(db); await ensureFotos(db); await ensureMeets(db);
   const tables = new Set(db.sql.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all().map((x) => x.name));
   const src = readFileSync(new URL('../functions/_lib/digest.js', import.meta.url), 'utf8');
   for (const [, t] of src.matchAll(/table: '(\w+)'/g)) assert.ok(tables.has(t), `falta la tabla ${t}`);

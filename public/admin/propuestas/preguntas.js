@@ -28,7 +28,7 @@ export async function mountAsk(el, { p, ficha, say, changed, assigned }) {
     const acts = a.status === 'sent' ? '<button type="button" data-drop>Retirar</button>'
       : a.status === 'answered' ? (a.kind === 'home' && a.answer.choice === 'yes' ? '<button type="button" class="ok" data-publish>Publicar en la ficha</button> <button type="button" data-done>Ahora no</button>' : '<button type="button" data-done>✓ Revisada</button>') : '';
     const inner = a.kind === 'home'
-      ? (a.answer ? `<p>${CHOICE[a.answer.choice] || ''}${a.answer.choice === 'yes' ? ` · ${a.answer.contact ? `<a href="${esc(a.answer.contact)}" target="_blank" rel="noopener">${esc(a.answer.contact)}</a>` : 'A través de Packrafting.cat'}` : ''}</p>` : '')
+      ? (a.answer ? `<p>${CHOICE[a.answer.choice] || ''}${a.answer.choice === 'yes' ? ` · ${[...[a.answer.contact, ...(a.answer.more || [])].filter(Boolean).map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`), a.answer.phone && 'WhatsApp o teléfono'].filter(Boolean).join(' · ') || 'A través de Packrafting.cat'}` : ''}</p>` : '')
       : `<dl class="aq-list">${a.items.map((x, i) => `<dt>${esc(x.q)}</dt>${a.answer ? `<dd>${a.answer[i] ? `<span>${esc(a.answer[i])}</span>${a.status === 'answered' ? ` <button type="button" data-use="${i}">→ ${TO[x.field] || TO.privateNotes}</button>` : ''}` : '<i>Sin respuesta</i>'}</dd>` : ''}`).join('')}</dl>`;
     return `<article class="aq" data-id="${a.id}">${head}${inner}${acts ? `<p class="aq-acts">${acts}</p>` : ''}</article>`;
   };

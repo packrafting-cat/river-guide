@@ -1,9 +1,13 @@
-// Compartir una quedada: historia de Instagram (imagen de 1080 × 1920), WhatsApp, Facebook y enlace.
+// Compartir una quedada: historia de Instagram (imagen de 1080 × 1920), grupo de WhatsApp, otro chat, Facebook y enlace.
 // La imagen y los textos llevan solo lo que se ve sin cuenta: río, tramo, día y nivel. Ni punto de encuentro ni nombres.
-import { GRADES, longDay, shareText, whenOf } from './quedadas-modelo.js?v=1';
+import { GRADES, longDay, shareText, whatsappUrl, whenOf } from './quedadas-modelo.js?v=3';
 import { isTeam } from './equipo.js?v=1';
 import { toNets } from './a-redes.js?v=1';
 
+/** Invitación al grupo: a quien ya está dentro, se lo abre. WhatsApp no deja llevar el mensaje escrito a un grupo, así que va copiado. */
+const GROUP = 'https://chat.whatsapp.com/Gr6aZIH90NG2Og97DxJjJm';
+/** Una web no puede pasarle la imagen a Instagram: en el móvil se abre la cámara de historias, con la imagen ya en la galería. */
+const INSTAGRAM = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'instagram://story-camera' : 'https://www.instagram.com/';
 const W = 1080, H = 1920, L = 84;
 const BLACK = '850 100px "RG Archivo"', TEXT = '600 100px "RG Archivo Text"';
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -66,15 +70,17 @@ export async function drawStory(cv, m, today) {
 
 const canShare = (file) => { try { return !!navigator.canShare?.({ files: [file] }); } catch { return false; } };
 /** Ventana para compartir. fresh: recién convocada. */
-export function openShare(m, { today, url, fresh = false }) {
-  const d = document.createElement('dialog'), text = shareText(m, today, url);
+export function openShare(m, { today, url, section = '', fresh = false }) {
+  const d = document.createElement('dialog'), text = shareText(m, today, url, section);
   d.className = 'qd-share';
   d.innerHTML = `<form method="dialog"><button class="qd-x" aria-label="Cerrar">×</button></form>
     <h2>${fresh ? '¡Convocada! Ahora, compártela' : 'Compartir la quedada'}</h2>
     <div class="qd-share-in"><canvas role="img" aria-label="Imagen para la historia" width="${W}" height="${H}"></canvas>
       <div class="qd-share-go">
         <button type="button" class="btn qd-ig" data-ig disabled>📸 <span>Historia de Instagram</span></button>
-        <a class="btn wa-btn" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">💬 <span>WhatsApp</span></a>
+        <a class="btn qd-open" data-open href="${INSTAGRAM}"${INSTAGRAM.startsWith('https') ? ' target="_blank" rel="noopener"' : ''} hidden>↗ <span>Abrir Instagram</span></a>
+        <a class="btn wa-btn" data-group href="${GROUP}" target="_blank" rel="noopener">👥 <span>Grupo de WhatsApp</span></a>
+        <a class="btn" href="${esc(whatsappUrl(text))}" target="_blank" rel="noopener">💬 <span>Otro chat de WhatsApp</span></a>
         <a class="btn qd-fb" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">👍 <span>Facebook</span></a>
         <button type="button" class="btn" data-copy>🔗 <span>Copiar enlace</span></button>
         ${isTeam() ? '<button type="button" class="btn" data-nets disabled>🗓️ <span>Programar en redes</span></button>' : ''}
@@ -86,13 +92,15 @@ export function openShare(m, { today, url, fresh = false }) {
   d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
   d.showModal();
   const ig = d.querySelector('[data-ig]'), down = d.querySelector('[data-down]'), note = d.querySelector('[role=status]'), say = (t) => { note.textContent = t; note.classList.add('is-on'); };
-  const copy = async () => { try { await navigator.clipboard.writeText(url); return true; } catch { return false; } };
+  const copy = async (t = url) => { try { await navigator.clipboard.writeText(t); return true; } catch { return false; } };
   d.querySelector('[data-copy]').onclick = async () => say(await copy() ? 'Enlace copiado.' : 'No se ha podido copiar.');
+  // Se copia al pulsar, antes de que la pestaña del grupo se ponga delante.
+  d.querySelector('[data-group]').onclick = async () => say(await copy(text) ? 'Mensaje copiado: pégalo en el grupo.' : 'No se ha podido copiar.');
   const cv = d.querySelector('canvas');
   drawStory(cv, m, today).then(() => new Promise((ok) => { cv.toBlob(ok, 'image/jpeg', 0.92); })).then((blob) => {
     if (!blob) throw new Error('sin imagen');
     const file = new File([blob], `quedada-${slug(m.river)}-${m.day}.jpg`, { type: 'image/jpeg' });
-    const save = () => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: file.name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+    const save = () => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: file.name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); d.querySelector('[data-open]').hidden = false; };
     const nets = d.querySelector('[data-nets]'); // el equipo: a /admin/redes/, como borrador
     if (nets) { nets.disabled = false; nets.onclick = async () => { nets.disabled = true; say('Preparando el borrador…'); try { await toNets({ kind: 'story', files: [file] }); } catch (e) { say(e.message); nets.disabled = false; } }; }
     ig.disabled = false; down.hidden = false;
