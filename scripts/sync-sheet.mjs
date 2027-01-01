@@ -593,7 +593,7 @@ const toIndex = (s) => ({
 // ----------------------------------------------------------------- escritura
 
 async function writeIfChanged(file, data) {
-  const json = JSON.stringify(data, null, /(index|calendar|fotos|wikiloc)\.json$/.test(file) ? 0 : 2) + '\n';
+  const json = JSON.stringify(data, null, /(index|calendar|fotos|wikiloc|quedadas-hechas)\.json$/.test(file) ? 0 : 2) + '\n';
   const prev = existsSync(file) ? await readFile(file, 'utf8') : null;
   if (prev === json) return false;
   await writeFile(file, json);

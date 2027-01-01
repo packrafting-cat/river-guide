@@ -1,0 +1,70 @@
+/**
+ * «Quedadas hechas» de /quedadas/: no se guardan en la base de datos, se calculan con los descensos de la hoja en cada sincronización.
+ * Una expedición es una quedada; el resto, una por cada grupo de días seguidos. Solo nombres con ficha pública (los que ya trae calendar.json).
+ */
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+
+const FAR = 250; // km en línea recta: más lejos de un día para otro, y sin nadie en común, son dos salidas
+/** Encuentros y pruebas con más gente, aunque en la hoja falten los nombres (primer día). Propuesta del 1/1/2027. */
+const CROWD = new Set(['2003-08-18', '2025-03-28', '2026-09-12']);
+const ME = 'sergi-tur'; // la hoja es su registro: no se apunta a sí mismo
+
+const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+export function kmBetween(a, b) {
+  const r = (x) => x * Math.PI / 180, h = Math.sin(r(b[0] - a[0]) / 2) ** 2 + Math.cos(r(a[0])) * Math.cos(r(b[0])) * Math.sin(r(b[1] - a[1]) / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+}
+const uniq = (l) => [...new Set(l)];
+const names = (l) => uniq(l.flatMap((e) => e.p || []));
+
+/** Salidas: días seguidos, salvo que no coincida nadie o que esté lejos y nadie repita. */
+export function groupOutings(list, posOf = () => null) {
+  const out = [];
+  for (const e of [...list].sort((a, b) => a.d.localeCompare(b.d))) {
+    const g = out.slice(-4).reverse().find((x) => {
+      const last = x.at(-1), gap = days(last.d, e.d);
+      if (gap > 1) return false;
+      const was = names(x.filter((y) => y.d === last.d)), now = names([e]), same = now.some((n) => was.includes(n)), a = posOf(last), b = posOf(e);
+      if (was.length && now.length && !same) return false;
+      return same || !a || !b || kmBetween(a, b) <= FAR;
+    });
+    if (g) g.push(e); else out.push([e]);
+  }
+  return out;
+}
+
+export function pastMeets({ calendar, expeditions, sections, people }) {
+  const at = new Map(sections.map((s) => [s.id, s.p])), nameOf = new Map(people.map((c) => [c.id, c.name]));
+  // Una visita sin remar no es un descenso de nadie (cp: lo remaron los compañeros).
+  const rows = calendar.filter((e) => e.n || e.cp), done = expeditions.filter((x) => x.status === 'hecha' && x.start && x.end);
+  const tripOf = (e) => done.find((x) => x.start <= e.d && e.d <= x.end && ((x.sections || []).some((s) => s.id === e.id) || (x.countries || []).some((c) => e.c.includes(c))));
+  const trips = new Map(), rest = [];
+  for (const e of rows) { const x = tripOf(e); if (x) trips.set(x, [...(trips.get(x) || []), e]); else rest.push(e); }
+  const make = (list, extra = [], all = list) => {
+    const ids = uniq([...(all.some((e) => e.n && !e.cm) ? [ME] : []), ...names(all), ...extra]).filter((id) => nameOf.has(id));
+    const seen = new Map();
+    for (const e of [...list].sort((a, b) => a.d.localeCompare(b.d))) {
+      const k = e.id || `${e.r}|${e.s}`, old = seen.get(k);
+      if (old) old.f = uniq([...old.f, ...(e.f || [])]); else seen.set(k, { ...(e.ok && e.id ? { id: e.id } : {}), r: e.r, s: e.s, ...(e.g ? { g: e.g } : {}), f: [...(e.f || [])] });
+    }
+    const more = Math.max(0, ...all.map((e) => e.po || 0));
+    return { c: uniq(list.map((e) => e.c)), r: uniq(list.map((e) => e.r)), p: ids.map((id) => [id, nameOf.get(id)]), ...(more ? { more } : {}), t: [...seen.values()].map(({ f, ...t }) => ({ ...t, ...(f.length ? { f } : {}) })) };
+  };
+  const out = [...trips].map(([x, list]) => ({ d: x.start, e: x.end, x: x.id, name: x.name, ...make(list, x.companions || []) }));
+  for (const g of groupOutings(rest, (e) => at.get(e.id))) {
+    const crowd = CROWD.has(g[0].d);
+    const m = make(g);
+    if (!crowd && m.p.length + (m.more || 0) < 2) continue; // en solitario, o no se sabe si iba alguien más
+    out.push({ d: g[0].d, e: g.at(-1).d, ...m, ...(crowd ? { crowd: 1 } : {}) });
+  }
+  return out.sort((a, b) => b.d.localeCompare(a.d) || b.e.localeCompare(a.e));
+}
+
+export async function writePastMeets(publicDir, writeIfChanged) {
+  const read = (f) => readFile(path.join(publicDir, 'data', `${f}.json`), 'utf8').then(JSON.parse);
+  const [calendar, expeditions, sections, people] = await Promise.all(['calendar', 'expediciones', 'index', 'companeros'].map(read));
+  const list = pastMeets({ calendar, expeditions, sections, people });
+  await writeIfChanged(path.join(publicDir, 'data', 'quedadas-hechas.json'), list);
+  console.log(`Quedadas hechas: ${list.length} (${list.filter((m) => m.x).length} expediciones).`);
+}
