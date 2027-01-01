@@ -1,9 +1,9 @@
 // /quedadas/: «Hoy vamos a remar el río…». Convocar (exprés: tramo y día), apuntarse, coches y material, quién fue y «Tengo ganas de remar».
 // Reglas y textos: quedadas-modelo.js · servidor: functions/api/quedadas/ · nombres y textos de la gente: translate="no".
-import { ANYWHERE, GOTAS, GRADES, LIMITS, RULES, STATUS, calendarUrl, carsOf, daysTo, firstDay, leadOf, longDay, plusDays, shortDay, todayIn } from './quedadas-modelo.js?v=1';
+import { ANYWHERE, GOTAS, GRADES, LIMITS, RULES, STATUS, calendarUrl, carsOf, daysTo, firstDay, leadOf, longDay, plusDays, shortDay, todayIn } from './quedadas-modelo.js?v=2';
 import { demoCall, demoOn, role, setRole } from './quedadas-demo.js?v=1';
 import { reportButton, reportDialog } from './denuncia.js?v=1';
-import { openShare } from './quedadas-compartir.js?v=2';
+import { openShare } from './quedadas-compartir.js?v=3';
 import { call, login, supported } from './passkey.js?v=2';
 import { loadIndex, riverKey, sectionHref } from './tramo-existente.js?v=5';
 import { ensureLevels, flowInfo, flowOf } from './flow-levels.js';
@@ -45,6 +45,7 @@ function form(m = null) {
       <fieldset><legend>¿Quién puede apuntarse?</legend>${seg('who', [['todos', 'Cualquiera con cuenta'], ['socios', 'Solo socios']], m?.who || 'todos')}</fieldset>
       <label class="qd-half"><span>Nivel mínimo</span><select name="level">${GRADES.map((g, i) => `<option value="${i}"${(m?.level || 0) === i ? ' selected' : ''}>${i ? `Grado ${g}` : 'Sin mínimo'}</option>`).join('')}</select></label>
       <label><span>Material obligatorio</span><input name="gear" maxlength="${LIMITS.gear}" placeholder="Casco, chaleco, traje seco…" value="${esc(m?.gear)}"></label>
+      <a class="qd-gear" href="/material/#equipo" target="_blank" rel="noopener">¿Qué llevar? Nuestra lista de material</a>
       <label class="qd-check"><input type="checkbox" name="cars"${m?.cars ? ' checked' : ''}><span>🚗 Organizar coches y plazas</span></label>
       <label class="qd-check"><input type="checkbox" name="lending"${m?.lending ? ' checked' : ''}><span>🎒 Prestarnos material</span></label>
       <label><span>Notas</span><textarea name="note" rows="2" maxlength="${LIMITS.note}">${esc(m?.note)}</textarea></label></div></details>
@@ -108,7 +109,7 @@ function details(m) {
   const s = secOf(m.sid), cars = m.cars ? carsOf(m.people) : null;
   return `<dl>
       <div><dt>Punto de encuentro</dt><dd>${m.place ? own(m.place) : `<span>${m.hidden ? 'Lo verás al apuntarte' : 'Por decidir'}</span>`}${m.map ? ` · <a href="${esc(m.map)}" target="_blank" rel="noopener">Ver en el mapa</a>` : ''}</dd></div>
-      ${m.gear ? `<div><dt>Material obligatorio</dt><dd>${own(m.gear)}</dd></div>` : ''}
+      ${m.gear ? `<div><dt>Material obligatorio</dt><dd>${own(m.gear)} · <a href="/material/#equipo" target="_blank" rel="noopener">Ver material</a></dd></div>` : ''}
       ${m.note ? `<div><dt>Notas</dt><dd class="qd-note">${own(m.note)}</dd></div>` : ''}
       ${cars ? `<div><dt>Coches</dt><dd><b>${cars.cars}</b> <span>${cars.cars === 1 ? 'coche' : 'coches'}</span> · <b>${cars.seats}</b> <span>${cars.seats === 1 ? 'plaza libre' : 'plazas libres'}</span>${cars.riders ? ` · <b>${cars.riders}</b> <span>${cars.riders === 1 ? 'persona busca sitio' : 'personas buscan sitio'}</span>` : ''}</dd></div>` : ''}</dl>
     ${m.people.length ? `<ul class="qd-people">${m.people.map((p) => person(p, m)).join('')}</ul>` : ''}
@@ -172,7 +173,7 @@ async function enter() {
   try { await login(); const { account } = await call('me'); document.dispatchEvent(new CustomEvent('rg:cuenta', { detail: account })); await load(); }
   catch (e) { say(`${e.message}`, true); $('.qd-door')?.insertAdjacentHTML('beforeend', '<a class="btn" href="/mi/#cuenta">Crear una cuenta</a>'); }
 }
-const share = (m, fresh = false) => openShare(m, { today, url: urlOf(m), fresh });
+const share = (m, fresh = false) => { const s = secOf(m.sid); openShare(m, { today, url: urlOf(m), section: s ? location.origin + sectionHref(s) : '', fresh }); };
 
 const ACTS = {
   pick: (b) => { picked = secOf(b.dataset.sid); $('#qd-pick').innerHTML = pick(); },

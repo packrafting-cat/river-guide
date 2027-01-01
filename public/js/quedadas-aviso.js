@@ -1,5 +1,5 @@
 // La próxima quedada, destacada en el mapa, y las de cada tramo en su ficha. Sin cuenta: solo río, día y tramo.
-import { daysTo, leadOf, todayIn, whenOf } from './quedadas-modelo.js?v=1';
+import { daysTo, leadOf, todayIn, whenOf } from './quedadas-modelo.js?v=2';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 let list = null;

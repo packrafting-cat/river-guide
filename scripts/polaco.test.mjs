@@ -24,7 +24,7 @@ test('cada patrón en polaco usa los mismos huecos que en castellano', () => {
 });
 test('un texto nuevo de la interfaz necesita también el polaco', async () => {
   const known = { ...json('i18n/pl/interfaz.json'), ...json('i18n/pl/hoja.json') };
-  for (const f of ['ui', 'ui2', 'ui3', 'proponer', 'privacidad', 'places', 'wrapped', 'remanso', 'caracter']) for (const row of (await import(`../i18n/${f}.mjs`)).default) assert.ok(row[5] || known[row[0]], `falta en i18n/pl/interfaz.json: ${row[0]}`);
+  for (const f of ['ui', 'ui2', 'ui3', 'proponer', 'privacidad', 'places', 'wrapped', 'remanso', 'caracter', 'material']) for (const row of (await import(`../i18n/${f}.mjs`)).default) assert.ok(row[5] || known[row[0]], `falta en i18n/pl/interfaz.json: ${row[0]}`);
 });
 test('cada idioma tiene su carpeta de rutas y los enlaces llevan prefijo', () => {
   for (const l of LANGS.filter((x) => x !== 'es')) assert.ok(existsSync(at(`functions/${l}/[[path]].js`)), l);

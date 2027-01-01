@@ -38,11 +38,13 @@ export const leadOf = (m, today) => `${whenOf(m.day, today)} ${daysTo(m.day, tod
 export const firstDay = (now = new Date()) => { const t = todayIn(now), h = Number(now.toLocaleTimeString('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', hourCycle: 'h23' }).slice(0, 2)); return h < 12 ? t : plusDays(t, 1); };
 export const titleOf = (m, today) => `${leadOf(m, today)} ${m.river}`;
 
-/** Quedada para el grupo de WhatsApp. El punto de encuentro no va: se ve al entrar en la guía. */
-export function shareText(m, today, url) {
+/** Quedada para el grupo de WhatsApp. El punto de encuentro no va: se ve al entrar en la guía. El enlace de la quedada va antes que el del tramo: WhatsApp enseña la vista previa del primero. */
+export function shareText(m, today, url, section = '') {
   return [`🛶 ${titleOf(m, today)}`, m.section, `📅 ${longDay(m.day)}${m.time ? ` · ${m.time}` : ''}`, m.level ? `Nivel mínimo: grado ${GRADES[m.level]}` : '',
-    m.status === 'cancelled' ? '❌ Cancelada' : m.status === 'sure' ? '✅ Sale seguro' : '¿Quién se apunta?', url].filter(Boolean).join('\n');
+    m.status === 'cancelled' ? '❌ Cancelada' : m.status === 'sure' ? '✅ Sale seguro' : '¿Quién se apunta?', `\n👉 La quedada: ${url}`, section && `🗺️ El tramo: ${section}`].filter(Boolean).join('\n');
 }
+/** WhatsApp con el mensaje escrito, para elegir el chat. No usar wa.me: al redirigir puede cambiar los emojis por «�». */
+export const whatsappUrl = (text) => `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
 /** Enlace para añadirla a Google Calendar. No sabemos la hora de vuelta: se reservan seis horas, o el día entero si falta la hora. */
 export function calendarUrl(m, url) {
   const from = new Date(`${m.day}T${m.time || '10:00'}:00Z`), at = (d) => d.toISOString().slice(0, 19).replace(/[-:]/g, '');

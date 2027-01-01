@@ -1,6 +1,6 @@
 // Demostración de /quedadas/ sin servidor: solo en localhost y en las vistas previas (*.pages.dev), con ?demo=1.
 // Personas y quedadas inventadas. Nada sale del navegador; lo que se cambia se pierde al recargar.
-import { coincide, plusDays, readAnswer, readMeet, readWant, todayIn } from './quedadas-modelo.js?v=1';
+import { coincide, plusDays, readAnswer, readMeet, readWant, todayIn } from './quedadas-modelo.js?v=2';
 
 const HERE = /^(localhost|127\.0\.0\.1)$|\.pages\.dev$/.test(location.hostname), KEY = 'rg-quedadas-demo';
 /** Se queda puesta en la pestaña, para verla también en el mapa y en las fichas. */
